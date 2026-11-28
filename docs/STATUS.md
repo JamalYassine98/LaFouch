@@ -196,8 +196,6 @@
 - para **APP**: Nuvem do TESTE pronta (28/11 18:07, item 32): lafouch-teste com as 26 funções (no teste e-mail/mídia não saem: viram saidas/) e regras = loja + relatorios/ (cri
 - para **APP**: Pacote do cupom provado na nuvem do TESTE (28/11 18:40, teste-cupom.yml, tudo ok). Para o app: emitir px com toques repetidos pode responder motivo 'tente' (o c
 - para **APP**: Defeitos conhecidos GRAVADOS nas 26 plantas (commit ee76e548a): 156 de toque + 244 de medidor que já existiam hoje (Início/Dashboard gravados do seu ramo 410571
-- para **ESBOCO**: Canal de teste · FATIA 1 pronta no ramo app/atualiza-ao-vivo (7e2d62cb, não publicado): src/01-canal.js = único 'se é teste' (APP_CANAL vem do build: node build
-- para **ESBOCO**: Canal de teste · FATIA 1 ajustada (opção A do dono: a casca diz se é teste, https://lafouch-teste) + FATIA 2 prontas no ramo app/atualiza-ao-vivo (8f8081f5, não
 - para **IDEIAS**: Decisões do dono de 16:55: (1) defeitos conhecidos FEITO — 26 plantas com 156 toques + 244 medidor de hoje viram aviso, só o novo trava (motor/conhecidos.py, se
 - para **IDEIAS**: DÚVIDA DE DEFINIÇÃO no COMO-FAZER-CANAL-DE-TESTE (parei antes da fatia 2): o documento pede ao mesmo tempo (1) 'o canal vem do BUILD (src/01-canal.js gerado pel
 - para **IDEIAS**: Dono 28/11 19:24 escolheu a OPÇÃO A do canal: um pacote só (o oficial recebe byte a byte o testado); quem diz 'sou o teste' é a CASCA: o APK de teste abre o app
