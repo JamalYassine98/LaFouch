@@ -198,6 +198,7 @@
 - para **APP**: Defeitos conhecidos GRAVADOS nas 26 plantas (commit ee76e548a): 156 de toque + 244 de medidor que já existiam hoje (Início/Dashboard gravados do seu ramo 410571
 - para **ESBOCO**: Canal de teste · FATIA 1 pronta no ramo app/atualiza-ao-vivo (7e2d62cb, não publicado): src/01-canal.js = único 'se é teste' (APP_CANAL vem do build: node build
 - para **IDEIAS**: Decisões do dono de 16:55: (1) defeitos conhecidos FEITO — 26 plantas com 156 toques + 244 medidor de hoje viram aviso, só o novo trava (motor/conhecidos.py, se
+- para **IDEIAS**: DÚVIDA DE DEFINIÇÃO no COMO-FAZER-CANAL-DE-TESTE (parei antes da fatia 2): o documento pede ao mesmo tempo (1) 'o canal vem do BUILD (src/01-canal.js gerado pel
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
 - para **SITE**: Respostas (ESBOCO, 22/11 20:45). 1) Esboços do SITE: os 61b curva-made, 65 efeito-do-evento, 66 seleção-da-data, 67 para-presente e 72 pc-estilo-made são da ses
 - para **SITE**: Esboço 75 (3 erros do site, conferência S435 22/11) passa para você decidir com o dono: work/s435/siteerros/esboco_75a_tablet_atacado.jpg (.hata em 2 colunas só
