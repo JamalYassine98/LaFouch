@@ -1,6 +1,7 @@
 name: Publicar atualização do app
 
-# Publica www/ no GitHub Pages a cada mudança no app. Os aparelhos baixam a versão nova sozinhos (sem gerar APK).
+# Canal de teste (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md): a cada mudança no app o pacote novo vai SÓ para /teste/
+# (o "LaFouch Teste" baixa sozinho). O oficial não muda: ele só recebe o mesmo pacote pelo promover-app.yml (PUBLICAR do dono).
 on:
   push:
     branches: [main]
@@ -8,13 +9,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false # promover e publicar nunca se cortam no meio
 
 jobs:
   publicar:
@@ -29,11 +30,13 @@ jobs:
           node-version: 20
       - name: Conferir que o app montado esta em dia
         run: node build.js --check
-      # atualização ao vivo (26/11): a pasta www inteira vira www-<v>.zip e o version.json ganha zip + soma (tools/pacote.js)
-      - name: Pacote da atualizacao ao vivo
-        run: node tools/pacote.js
+      # o pacote (www-<v>.zip + soma) vai para a release app-zips e o site é montado com o oficial guardado + o /teste/ novo
+      - name: Publicar no canal de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/canal.js teste
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: www
+          path: _site
       - id: d
         uses: actions/deploy-pages@v4

@@ -1,39 +1,22 @@
 // Pacote da atualização ao vivo (26/11, work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md).
-// Um lugar só: a cada publicação a pasta www INTEIRA vira www-<v>.zip, e o version.json publicado ganha
-//   zip  = endereço do pacote no GitHub Pages
-//   soma = sha256 do pacote (o celular e o PC conferem: pacote cortado não instala)
-// O MESMO pacote serve o celular (CapacitorUpdater) e o PC (desktop/pc-atualiza.js).
-// Uso (nos workflows, antes de subir o www para o Pages):  node tools/pacote.js
-//      tirar o pacote de novo (ex.: antes de montar o APK):  node tools/pacote.js --limpa
-// O version.json de DENTRO do pacote fica sem zip/soma (o pacote não pode conter a própria soma).
-const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process'), os = require('os');
-const WWW = process.env.LF_WWW || path.join(__dirname, '..', 'www');
-const URL_APP = 'https://jamalyassine98.github.io/LaFouch/';
-const VJ = path.join(WWW, 'version.json');
+// Um lugar só para FAZER o pacote: a pasta www inteira vira um zip (index.html na raiz) e sai a soma sha256.
+// Quem publica é o tools/canal.js (canal de teste, 28/11): o mesmo pacote vai primeiro para /teste/ e, com o PUBLICAR do dono,
+// para o oficial — byte a byte o mesmo arquivo.
+// Uso:  node tools/pacote.js <destino.zip>   (www = LF_WWW ou ./www)
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
 
-function limpa() {
-  for (const f of fs.readdirSync(WWW)) if (/^www-\d+\.zip$/.test(f)) fs.rmSync(path.join(WWW, f));
-  const v = JSON.parse(fs.readFileSync(VJ, 'utf8'));
-  if (v.zip || v.soma) { delete v.zip; delete v.soma; fs.writeFileSync(VJ, JSON.stringify(v) + '\n'); }
-  return v;
-}
 function soma(f) { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); }
-
-function monta() {
-  const v = limpa();
-  const n = +v.v;
-  if (!n) throw new Error('version.json sem número');
-  const nome = 'www-' + n + '.zip', tmp = path.join(os.tmpdir(), 'lf-' + process.pid + '-' + nome);
-  fs.rmSync(tmp, { force: true });
-  execFileSync('zip', ['-r', '-X', '-q', tmp, '.'], { cwd: WWW }); // index.html na raiz do pacote
-  fs.renameSync(tmp, path.join(WWW, nome));
-  const out = Object.assign({}, v, { zip: URL_APP + nome, soma: soma(path.join(WWW, nome)) });
-  fs.writeFileSync(VJ, JSON.stringify(out) + '\n');
-  return { nome, tam: fs.statSync(path.join(WWW, nome)).size, soma: out.soma };
+function zipa(www, destino) {
+  const v = JSON.parse(fs.readFileSync(path.join(www, 'version.json'), 'utf8'));
+  if (v.zip || v.soma) throw new Error('o version.json do www não pode ter zip/soma (o pacote não contém a própria soma)');
+  fs.rmSync(destino, { force: true });
+  execFileSync('zip', ['-r', '-X', '-q', path.resolve(destino), '.', '-x', 'www-*.zip'], { cwd: www });
+  return { v: +v.v, soma: soma(destino), tam: fs.statSync(destino).size, meta: v };
 }
 
 if (require.main === module) {
-  if (process.argv.includes('--limpa')) { limpa(); console.log('pacote tirado'); }
-  else { const r = monta(); console.log('pacote ' + r.nome + ' · ' + (r.tam / 1048576).toFixed(1) + ' MB · sha256 ' + r.soma); }
+  const www = process.env.LF_WWW || path.join(__dirname, '..', 'www');
+  const r = zipa(www, process.argv[2] || 'www.zip');
+  console.log('pacote v' + r.v + ' · ' + (r.tam / 1048576).toFixed(1) + ' MB · sha256 ' + r.soma);
 }
-module.exports = { monta, limpa, soma };
+module.exports = { zipa, soma };
