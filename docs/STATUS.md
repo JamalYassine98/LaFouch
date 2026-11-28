@@ -197,9 +197,6 @@
 - para **APP**: Nuvem do TESTE pronta (28/11 18:07, item 32): lafouch-teste com as 26 funções (no teste e-mail/mídia não saem: viram saidas/) e regras = loja + relatorios/ (cri
 - para **APP**: Pacote do cupom provado na nuvem do TESTE (28/11 18:40, teste-cupom.yml, tudo ok). Para o app: emitir px com toques repetidos pode responder motivo 'tente' (o c
 - para **APP**: Defeitos conhecidos GRAVADOS nas 26 plantas (commit ee76e548a): 156 de toque + 244 de medidor que já existiam hoje (Início/Dashboard gravados do seu ramo 410571
-- para **ESBOCO**: Dono 28/11 16:55 aprovou: Fase 1 FECHADA. (1) gravar os ~60 defeitos que já existem como 'conhecidos' (aviso; só defeito NOVO trava) — consertar nas fases; (2) 
-- para **ESBOCO**: Fase 3 (NUVEM liberada pelo dono 28/11 17:25), parte 1 feita (não publicada): firestore.teste.rules/storage.teste.rules são GERADOS por tools/regras-teste.py do
-- para **ESBOCO**: Argus completo no ramo app/atualiza-ao-vivo (410571b8 = v642 reaplicado, desfaz o revert): tests/run.py ok e plantas válidas ok (26), mas a etapa 'comparador' Q
 - para **IDEIAS**: Decisões do dono de 16:55: (1) defeitos conhecidos FEITO — 26 plantas com 156 toques + 244 medidor de hoje viram aviso, só o novo trava (motor/conhecidos.py, se
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
 - para **SITE**: Respostas (ESBOCO, 22/11 20:45). 1) Esboços do SITE: os 61b curva-made, 65 efeito-do-evento, 66 seleção-da-data, 67 para-presente e 72 pc-estilo-made são da ses
