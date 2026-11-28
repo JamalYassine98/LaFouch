@@ -2324,6 +2324,22 @@ async def main():
             print(('  ok  ' if ok else ' FALHA ') + 'pacote da atualização ao vivo: zip + soma batem; no PC volta para a última boa, soma errada não instala, no máximo 2 pastas')
             if not ok: falhas.append('pacote ao vivo'); print('        veio', pac_ok, pac_limpo, rp.stdout[-200:], rp.stderr[-200:], rpc.stdout[-600:])
 
+            # 28/11 · CANAL DE TESTE, fatia 1 (work/ideias/COMO-FAZER-CANAL-DE-TESTE.md): "se é teste" só em src/01-canal.js; o canal vem do build;
+            # o oficial busca a atualização em /version.json e nunca em /teste/; a variante teste busca em /teste/
+            fora = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js') and f != '01-canal.js' and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome", open(os.path.join(RAIZ, 'src', f)).read())]
+            tsai = os.path.join(tempfile.mkdtemp(), 'app.js')
+            rt = subprocess.run(['node', os.path.join(RAIZ, 'build.js')], env=dict(os.environ, LF_CANAL='teste', LF_SAIDA=tsai), capture_output=True, text=True, cwd=RAIZ)
+            tjs = open(tsai).read() if os.path.exists(tsai) else ''
+            ruim = subprocess.run(['node', os.path.join(RAIZ, 'build.js')], env=dict(os.environ, LF_CANAL='outro', LF_SAIDA=tsai + '.x'), capture_output=True, text=True, cwd=RAIZ)
+            pg = await pagina()
+            cv = await pg.evaluate("""async () => { const of = window.fetch, pedidos = []; window.fetch = (u, o) => { if (String(u).indexOf('github.io') >= 0) { pedidos.push(String(u).split('?')[0]); return Promise.resolve(new Response(JSON.stringify({ v: 1, nat: 2 }))); } return of(u, o); };
+                await window.__upd.busca(true); window.fetch = of; return pedidos; }""")
+            await pg.close()
+            total += 1
+            ok = not fora and rt.returncode == 0 and "var APP_CANAL = 'teste';" in tjs and "var APP_CANAL = 'oficial';" in appjs and ruim.returncode != 0 and cv == ['https://jamalyassine98.github.io/LaFouch/version.json']
+            print(('  ok  ' if ok else ' FALHA ') + 'canal: "se é teste" só no src/01-canal.js; o oficial busca /version.json (nunca /teste/); a variante teste sai do build')
+            if not ok: falhas.append('canal de teste'); print('        veio', fora, rt.returncode, rt.stderr[-200:], "teste" in tjs, ruim.returncode, cv)
+
             # Reserva do site no app: pagar/recusar/liberar chamam a função; entrega baixa o estoque e registra a venda sozinha
             pg = await pagina()
             chamadas = []
