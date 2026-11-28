@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SRC = path.join(__dirname, 'src');
-const OUT = path.join(__dirname, 'www', 'app.js');
+const OUT = process.env.LF_SAIDA || path.join(__dirname, 'www', 'app.js'); // LF_SAIDA: o Argus monta a variante teste fora do www
 
 const modulos = fs.readdirSync(SRC).filter((f) => f.endsWith('.js')).sort();
 const corpo = modulos.map((f) => fs.readFileSync(path.join(SRC, f), 'utf8')).join('');
@@ -29,7 +29,10 @@ const NOME = String(NOV.nome || BUILD);
 // 13/11/2026 (bug do dono: 'a versão trava na 5.9.0'): o nome e as novidades vêm de docs/novidades.json e são manuais. Se o número do sw.js subiu e o arquivo não, avisa bem alto.
 if (NOV.build !== BUILD) console.warn('\n*** ATENÇÃO: docs/novidades.json é da versão ' + (NOV.build || '?') + ' e o sw.js está na ' + BUILD + '. Atualize "nome", "build" e "notas" — senão o app continua mostrando ' + NOME + ' ***\n');
 const NOTAS = NOV.notas || [];
-const saida = '(function () {\n' + corpo.replace('__APP_BUILD__', BUILD).replace('__APP_NOME__', NOME).replace('__APP_LIBS__', () => LIBS) + '})();\n';
+// canal (28/11): oficial (padrão) ou teste — o app de teste é o mesmo código; só src/01-canal.js lê este valor
+const CANAL = process.env.LF_CANAL || 'oficial';
+if (CANAL !== 'oficial' && CANAL !== 'teste') throw new Error('LF_CANAL deve ser oficial ou teste (veio ' + CANAL + ')');
+const saida = '(function () {\n' + corpo.replace('__APP_CANAL__', CANAL).replace('__APP_BUILD__', BUILD).replace('__APP_NOME__', NOME).replace('__APP_LIBS__', () => LIBS) + '})();\n';
 const NAT = +((corpo.match(/var APP_NAT = (\d+)/) || [0, 1])[1]);
 const VER = JSON.stringify(Object.assign({ v: BUILD, nat: NAT, nome: NOME }, NOTAS.length ? { notas: NOTAS } : {})) + '\n';
 

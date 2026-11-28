@@ -1095,6 +1095,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (!APP_LIB_PRONTA[nome]) APP_LIB_PRONTA[nome] = new Function(APP_LIBS[nome] + '\nreturn ' + exporta + ';')();
     return APP_LIB_PRONTA[nome];
   }
+  // ===== CANAL (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md): o app oficial e o "LaFouch Teste" são o MESMO código. =====
+  // O canal vem do BUILD, nunca de uma escolha dentro do app: `node build.js` = oficial; `LF_CANAL=teste node build.js` = teste.
+  // ÚNICO lugar que sabe "se é teste": daqui saem o endereço da atualização ao vivo (e, nas próximas fatias, a nuvem e a marca).
+  var APP_CANAL = 'oficial';
+  var CANAL = APP_CANAL === 'teste'
+    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/' }
+    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/' };
   // ===== Marcação do menu Adicionar feita pelo app (v418) =====
   // A atualização automática troca só app.js e style.css; o index.html continua o do APK.
   // Por isso o menu é montado aqui: assim o celular recebe o desenho novo sem precisar de APK.
@@ -28502,7 +28509,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   //  · PC (Windows): o servidor local (desktop/pc-atualiza.js) baixa o MESMO pacote e serve o app inteiro da última pasta boa.
   //  · navegador (PWA): segue com o sw.js; "Atualizar agora" só recarrega.
   // "Abriu bem" = appPronto(), UM lugar só, no fim do primeiro desenho (não por tempo). No aparelho ficam no máximo duas versões.
-  var UPD_URL = 'https://jamalyassine98.github.io/LaFouch/';
+  var UPD_URL = CANAL.atualiza; // oficial: /version.json · teste: /teste/version.json (src/01-canal.js)
   var UPD = { pronta: 0, msg: '', busy: false, nat: false, t: 0, ok: false, ult: 0 };
   function updCU() { // o plugin da atualização ao vivo (só no APK novo)
     var C = window.Capacitor;
