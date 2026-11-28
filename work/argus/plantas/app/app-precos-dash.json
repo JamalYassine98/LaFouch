@@ -2313,5 +2313,21 @@
    "faz": "sai para: Histórico [dash]"
   }
  ],
- "lugar_mapa": "Preços [dash]"
+ "lugar_mapa": "Preços [dash]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Preços [dash]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | DIV | # px",
+   "L# espaço fora de #/#/#/#/# | lbl tiLb | # px",
+   "L# espaço fora de #/#/#/#/# | nvLista tiD | # px",
+   "L# espaço fora de #/#/#/#/# | nvLista tiSe | # px",
+   "L# texto cortado | contas, taxas, meta e cotação da loja |",
+   "L# texto cortado | nenhuma no ar · automático desligado |",
+   "texto aparece através de outro (camada sem fundo ou textos encavalados) | “›” por cima de “contas, taxas, meta e cotação da loja” |",
+   "texto pouco legível sobre o fundo (contraste) | # com sugestão · # sem custo | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:45"
+ }
 }

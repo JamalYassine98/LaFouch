@@ -14,7 +14,7 @@ Sem internet: tudo vem do localhost; login e conta são de teste; nada vai para 
 import sys, os, json, subprocess, shutil, time, socket
 from playwright.sync_api import sync_playwright
 K=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.abspath(os.path.join(K,'..','..'))
-SITE_SRC=os.path.join(os.path.dirname(RAIZ),'catalogo'); SITE='/tmp/kitsite'; PS,PA=8811,8812
+SITE_SRC=os.path.join(os.path.dirname(RAIZ),'catalogo'); SITE='/tmp/kitsite'; PS,PA=int(os.environ.get('ARGUS_PORTA_SITE',8811)),int(os.environ.get('ARGUS_PORTA_APP',8812))   # 28/11: portas por processo = Argus em paralelo
 EXE='/opt/pw-browsers/chromium'
 def serve(d,p):
     s=socket.socket()

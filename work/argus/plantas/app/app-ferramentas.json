@@ -1279,5 +1279,23 @@
    "faz": "abre tela por cima: (sem título)"
   }
  ],
- "esboco_aprovado": "66"
+ "esboco_aprovado": "66",
+ "conhecidos": {
+  "toques": [
+   "botão \"Calculadora de preço antes de comprar: q\" | faz \"abre a janela de baixo: Calculadora de preço\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Calculadora de preço antes de comprar: q\" | o \"›\" promete outra tela, mas abre a janela de baixo: Calculadora de preço",
+   "botão \"E se…? dólar, fornecedor, cupom e mais ›\" | faz \"abre a janela de baixo: E se…?\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"E se…? dólar, fornecedor, cupom e mais ›\" | o \"›\" promete outra tela, mas abre a janela de baixo: E se…?",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Ferramentas [dash]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | DIV | # px",
+   "L# espaço fora de #/#/#/#/# | dHdS | # px",
+   "L# espaço fora de #/#/#/#/# | hint tiVz | # px",
+   "L# texto cortado | antes de comprar: quanto cobrar |",
+   "L# texto cortado | dólar, fornecedor, cupom e mais |",
+   "texto pouco legível sobre o fundo (contraste) | Contas rápidas do Titan | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:17"
+ }
 }

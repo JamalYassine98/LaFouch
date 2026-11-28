@@ -4619,5 +4619,30 @@
    "faz": "abre ali"
   }
  ],
- "lugar_mapa": "Despesas [desp]"
+ "lugar_mapa": "Despesas [desp]",
+ "conhecidos": {
+  "toques": [
+   "botão \"+ Nova\" | depois de toques rápidos o botão para de responder",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Despesas [desp]\""
+  ],
+  "medidor": [
+   "\"+\" de adicionar não é o redondo | + Nova | #×# cantos #",
+   "L# espaço fora de #/#/#/#/# | col | # px",
+   "L# espaço fora de #/#/#/#/# | cxL g# | # px",
+   "L# espaço fora de #/#/#/#/# | cxSaldo cx# | # px",
+   "L# espaço fora de #/#/#/#/# | fxG | # px",
+   "L# espaço fora de #/#/#/#/# | g# | # px",
+   "L# texto quebrou a linha | Aluguel da loja | # linhas",
+   "L# texto quebrou a linha | Contas de casa | # linhas",
+   "L# texto quebrou a linha | Gasto G$ # de G$ # · # registrado(s) | # linhas",
+   "L# texto quebrou a linha | Provisão de imprevistos | # linhas",
+   "L# texto quebrou a linha | Salário (retirada) | # linhas",
+   "L# texto quebrou a linha | fixa · vence dia # | # linhas",
+   "L# texto quebrou a linha | venceu há # dias | # linhas",
+   "L# texto quebrou a linha | · informe o valor | # linhas",
+   "toque menor que # px | Marcar como paga neste mês | #×#",
+   "toque menor que # px | Pago neste mês. Toque para desfazer | #×#"
+  ],
+  "gravado": "28/11/2026 18:18"
+ }
 }

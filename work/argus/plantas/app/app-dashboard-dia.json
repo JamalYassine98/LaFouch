@@ -3794,5 +3794,31 @@
   }
  ],
  "lugar_mapa": "Dashboard [dia]",
- "commit": "410571b8be176f09db37a02438f0f322ab1a38da"
+ "commit": "410571b8be176f09db37a02438f0f322ab1a38da",
+ "conhecidos": {
+  "toques": [
+   "botão \"#× SL# C# · Preto V-# · #/# às #\" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"#× SL# C# · Preto V-# · #/# às #\" | depois de toques rápidos o botão para de responder",
+   "botão \"#× YS# C# · Marrom V-# · #/# às \" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"#× YS# C# · Preto V-# · #/# às #\" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"#× YS# C# · Preto V-# · #/# às #\" | depois de toques rápidos o botão para de responder",
+   "botão \"#× YS# C# · Verde V-# · #/# às #\" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"#× YS# C# · Verde V-# · #/# às #\" | depois de toques rápidos o botão para de responder",
+   "botão \"Dias anteriores no Histórico ›\" | o voltar não volta ao mesmo ponto (rolagem # → #)",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Dashboard [dia]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | dHdS | # px",
+   "L# espaço fora de #/#/#/#/# | hint | # px",
+   "L# espaço fora de #/#/#/#/# | sl# | # px",
+   "L# sai da tela | Dias anteriores no Histórico › |",
+   "L# texto quebrou a linha | #/# de G$ # por mês | # linhas",
+   "L# texto quebrou a linha | #× YS# C# · Preto | # linhas",
+   "L# texto quebrou a linha | #× YS# C# · Verde | # linhas",
+   "L# texto quebrou a linha | Contas do dia | # linhas",
+   "L# texto quebrou a linha | V-# · #/# às #:# · Solares | # linhas",
+   "texto pouco legível sobre o fundo (contraste) | Terça-feira, # de novembro | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:13"
+ }
 }

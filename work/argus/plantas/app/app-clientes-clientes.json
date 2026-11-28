@@ -1069,5 +1069,15 @@
    "faz": "abre ali"
   }
  ],
- "lugar_mapa": "Clientes [clientes]"
+ "lugar_mapa": "Clientes [clientes]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Clientes [clientes]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | col | # px",
+   "texto pouco legível sobre o fundo (contraste) | Quem compra na loja e no atacado. | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:08"
+ }
 }

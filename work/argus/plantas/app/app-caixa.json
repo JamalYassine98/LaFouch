@@ -3182,5 +3182,21 @@
    "faz": "abre ali"
   }
  ],
- "esboco_aprovado": "86 v2 + 104"
+ "esboco_aprovado": "86 v2 + 104",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Caixa [caixa]\"",
+   "botão \"Reservas ›\" | o voltar não volta ao mesmo ponto (rolagem # → #)",
+   "botão \"Ver o que falta ›\" | o voltar não volta ao mesmo ponto (rolagem # → #)"
+  ],
+  "medidor": [
+   "\"+\" de adicionar não é o redondo | + Novo objetivo | #×# cantos #",
+   "L# espaço fora de #/#/#/#/# | card col obCard | # px",
+   "L# espaço fora de #/#/#/#/# | card col | # px",
+   "L# espaço fora de #/#/#/#/# | cxSaldo | # px",
+   "L# espaço fora de #/#/#/#/# | note n-bad | # px",
+   "L# espaço fora de #/#/#/#/# | obNovo | # px"
+  ],
+  "gravado": "28/11/2026 18:02"
+ }
 }

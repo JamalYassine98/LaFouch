@@ -7011,5 +7011,53 @@
    "faz": "troca a escolha"
   }
  ],
- "lugar_mapa": "Catálogo [vendas] | janela: Ajustes do catálogo"
+ "lugar_mapa": "Catálogo [vendas] | janela: Ajustes do catálogo",
+ "conhecidos": {
+  "toques": [
+   "botão \"Ajustes do catálogo\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Armação ## G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Armação Armani de acetato feminino G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Armação Gucci de metal feminino G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Armação Ray-Ban de metal masculino G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Buscar com a câmera\" | outra coisa está por cima: o dedo pega \"div\"",
+   "botão \"Compartilhar\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Lote Kazwini G$ #\" | outra coisa está por cima: o dedo pega \"VER COMO Mais vendidos\"",
+   "botão \"Modo cliente (iPad da loja)\" | outra coisa está por cima: o dedo pega \"div\"",
+   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"div\"",
+   "botão \"Óculos de leitura ## G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Óculos de leitura Kazwini de acetato mas\" | outra coisa está por cima: o dedo pega \"Oferta\"",
+   "botão \"Óculos de leitura de acetato unissex G$ \" | outra coisa está por cima: o dedo pega \"Encalhada\"",
+   "botão \"Óculos de leitura de acetato unissex G$ \" | outra coisa está por cima: o dedo pega \"div\"",
+   "botão \"Óculos de leitura de plástico feminino G\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Óculos solar ## G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Óculos solar Kazwini de tr# feminino G$\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
+   "botão \"Óculos solar Ray-Ban de metal masculino \" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | list | # px",
+   "L# espaço fora de #/#/#/#/# | main | # px",
+   "L# espaço fora de #/#/#/#/# | pcard | # px",
+   "L# espaço fora de #/#/#/#/# | vsub | # px",
+   "L# texto cortado | # mil |",
+   "L# texto cortado | Armação |",
+   "L# texto cortado | Encalhada |",
+   "L# texto cortado | Feminino |",
+   "L# texto cortado | Masculino |",
+   "L# texto cortado | Novidade |",
+   "L# texto cortado | Unissex |",
+   "L# texto cortado | · Varejo · G$ |",
+   "L# texto quebrou a linha | Armação Armani de acetato feminino | # linhas",
+   "L# texto quebrou a linha | Armação Gucci de metal feminino | # linhas",
+   "L# texto quebrou a linha | Armação Ray-Ban de metal masculino | # linhas",
+   "L# texto quebrou a linha | Ver como | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura Kazwini de acetato masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de acetato unissex | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de plástico feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Kazwini de tr# feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas",
+   "L# ícone fora do centro da linha | Lote Kazwini G$ # | -# px",
+   "texto pouco legível sobre o fundo (contraste) | Escolha a peça e venda. | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:08"
+ }
 }

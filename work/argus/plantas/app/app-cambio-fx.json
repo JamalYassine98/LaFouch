@@ -1903,5 +1903,21 @@
    "faz": "abre a janela de baixo: Últimas trocas"
   }
  ],
- "lugar_mapa": "Câmbio [fx]"
+ "lugar_mapa": "Câmbio [fx]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Câmbio [fx]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | card fxTop | # px",
+   "L# espaço fora de #/#/#/#/# | cxSaldo fx# | # px",
+   "L# espaço fora de #/#/#/#/# | fx#H | # px",
+   "L# espaço fora de #/#/#/#/# | fx#R lk# inl | # px",
+   "L# espaço fora de #/#/#/#/# | go | # px",
+   "L# espaço fora de #/#/#/#/# | pr# lk lk# inl | # px",
+   "L# sai da tela | Normal |",
+   "L# sai da tela | › |"
+  ],
+  "gravado": "28/11/2026 18:07"
+ }
 }

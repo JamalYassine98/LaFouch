@@ -1801,5 +1801,24 @@
    "faz": "abre ali"
   }
  ],
- "lugar_mapa": "Reservas [dash]"
+ "lugar_mapa": "Reservas [dash]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Reservas [dash]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | DIV | # px",
+   "L# espaço fora de #/#/#/#/# | dHdS | # px",
+   "L# espaço fora de #/#/#/#/# | fxG | # px",
+   "L# espaço fora de #/#/#/#/# | lv#F | # px",
+   "L# espaço fora de #/#/#/#/# | lv#N | # px",
+   "L# espaço fora de #/#/#/#/# | lv#X | # px",
+   "L# texto quebrou a linha | Livre para você | # linhas",
+   "L# texto quebrou a linha | Saldo G$ # · contas em PYG pedem troca | # linhas",
+   "L# texto quebrou a linha | o que já tem dono: reposição, contas, colchão | # linhas",
+   "texto pouco legível sobre o fundo (contraste) | Caixa, contas e reserva | #:# (mínimo #:#)",
+   "texto pouco legível sobre o fundo (contraste) | Saldo G$ # · contas em PYG pedem troca | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:33"
+ }
 }

@@ -2101,5 +2101,20 @@
    "faz": "não tocado (perigo)"
   }
  ],
- "lugar_mapa": "Peças [grp] | janela: Grupo"
+ "lugar_mapa": "Peças [grp] | janela: Grupo",
+ "conhecidos": {
+  "toques": [
+   "botão \"Compras Lista de compras e fornecedores \" | outra coisa está por cima: o dedo pega \"Grupo\"",
+   "botão \"Estúdio Fotos das peças ›\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \"",
+   "botão \"Gerenciar grupo ›\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \"",
+   "botão \"Inventário Cadastro, estoque e preço de \" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \"",
+   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \""
+  ],
+  "medidor": [
+   "L# texto cortado | Cadastro, estoque e preço de cada peça |",
+   "L# texto cortado | Lista de compras e fornecedores |",
+   "texto pouco legível sobre o fundo (contraste) | Inventário, estúdio e compras | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:27"
+ }
 }

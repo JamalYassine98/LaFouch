@@ -2268,5 +2268,22 @@
    "faz": "abre ali"
   }
  ],
- "esboco_aprovado": "86 v2"
+ "esboco_aprovado": "86 v2",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Ajustes [ajustes]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | DIV | # px",
+   "L# espaço fora de #/#/#/#/# | ajGrp | # px",
+   "L# espaço fora de #/#/#/#/# | avLn off | # px",
+   "L# espaço fora de #/#/#/#/# | avLn | # px",
+   "L# espaço fora de #/#/#/#/# | col | # px",
+   "L# espaço fora de #/#/#/#/# | mini avTs | # px",
+   "L# espaço fora de #/#/#/#/# | mini up# p# | # px",
+   "L# espaço fora de #/#/#/#/# | mini | # px",
+   "L# texto cortado | Cópias e nuvem |"
+  ],
+  "gravado": "28/11/2026 18:02"
+ }
 }

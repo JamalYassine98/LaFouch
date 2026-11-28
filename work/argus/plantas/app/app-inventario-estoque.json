@@ -6907,5 +6907,45 @@
    "faz": "abre ali"
   }
  ],
- "lugar_mapa": "Inventário [estoque]"
+ "lugar_mapa": "Inventário [estoque]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Lote Kazwini Pré-graduados G$ # #\" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"Lote Kazwini Pré-graduados G$ # #\" | depois do toque, “− G$ #” aparece através de “G$ #” (camada sem fundo ou textos encavalados)",
+   "botão \"Lote Kazwini Pré-graduados G$ # #\" | depois do toque, “− IVA da venda (#%)” aparece através de “De onde vem o preço G$ #” (camada sem fundo ou textos encavalados)",
+   "botão \"Lote Kazwini Pré-graduados G$ # #\" | toques rápidos deixam pela metade (# px)",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Inventário [estoque]\"",
+   "botão \"Óculos de leitura ## Pré-graduados G$ #\" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"Óculos de leitura ## Pré-graduados G$ #\" | depois de toques rápidos o botão para de responder",
+   "botão \"Óculos de leitura Kazwini de acetato mas\" | abre ali mas não fecha no #º toque (# → # → # px)",
+   "botão \"Óculos de leitura Kazwini de acetato mas\" | toques rápidos deixam pela metade (# px)"
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | hint | # px",
+   "L# espaço fora de #/#/#/#/# | list | # px",
+   "L# espaço fora de #/#/#/#/# | main | # px",
+   "L# espaço fora de #/#/#/#/# | pcard | # px",
+   "L# espaço fora de #/#/#/#/# | vsub | # px",
+   "L# texto cortado | # dos mais valiosos sem conferir há #+ dias |",
+   "L# texto cortado | Nada sem vender há #+ dias |",
+   "L# texto quebrou a linha | Armação Armani de acetato feminino | # linhas",
+   "L# texto quebrou a linha | Armação Gucci de metal feminino | # linhas",
+   "L# texto quebrou a linha | Armação Ray-Ban de metal masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura Kazwini de acetato masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de acetato unissex | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de plástico feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Kazwini de tr# feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas",
+   "L# ícone fora do centro da linha | Lote Kazwini Pré-graduados G$ # # em estoque | -# px",
+   "L# ícone fora do centro da linha | Óculos de leitura ## Pré-graduados G$ # # em estoque | # px",
+   "L# ícone fora do centro da linha | Óculos de leitura Kazwini de acetato masculino Código SP# | # px",
+   "L# ícone fora do centro da linha | Óculos de leitura de plástico feminino Código SP# Pré-gr | # px",
+   "cor fora da paleta oficial | ! | rgb(# # #)",
+   "texto pouco legível sobre o fundo (contraste) | ! | #:# (mínimo #:#)",
+   "texto pouco legível sobre o fundo (contraste) | # referências · US$ # a custo | #:# (mínimo #:#)",
+   "texto pouco legível sobre o fundo (contraste) | # | #:# (mínimo #:#)",
+   "texto pouco legível sobre o fundo (contraste) | US$ # | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:40"
+ }
 }

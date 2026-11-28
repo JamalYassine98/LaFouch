@@ -1406,5 +1406,19 @@
    "faz": "abre a janela de baixo: Grupo"
   }
  ],
- "esboco_aprovado": "48a"
+ "esboco_aprovado": "48a",
+ "conhecidos": {
+  "toques": [
+   "botão \"Gerenciar grupo ›\" | a janela não fecha tocando fora",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Peças [grp]\""
+  ],
+  "medidor": [
+   "L# texto cortado | Cadastro, estoque e preço de cada peça |",
+   "L# texto cortado | Lista de compras e fornecedores |",
+   "texto aparece através de outro (camada sem fundo ou textos encavalados) | “›” por cima de “Cadastro, estoque e preço de cada peça” |",
+   "texto aparece através de outro (camada sem fundo ou textos encavalados) | “›” por cima de “Lista de compras e fornecedores” |",
+   "texto pouco legível sobre o fundo (contraste) | Inventário, estúdio e compras | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:26"
+ }
 }

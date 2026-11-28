@@ -4404,5 +4404,29 @@
    "faz": "abre ali"
   }
  ],
- "lugar_mapa": "Catálogo [vendas]"
+ "lugar_mapa": "Catálogo [vendas]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Modo cliente (iPad da loja)\" | o voltar (voltar do aparelho) foi para \" [vendas]\", não para \"Catálogo [vendas]\"",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Catálogo [vendas]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | list | # px",
+   "L# espaço fora de #/#/#/#/# | main | # px",
+   "L# espaço fora de #/#/#/#/# | pcard | # px",
+   "L# espaço fora de #/#/#/#/# | vsub | # px",
+   "L# texto cortado | · Varejo · G$ |",
+   "L# texto quebrou a linha | Armação Armani de acetato feminino | # linhas",
+   "L# texto quebrou a linha | Armação Gucci de metal feminino | # linhas",
+   "L# texto quebrou a linha | Armação Ray-Ban de metal masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura Kazwini de acetato masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de acetato unissex | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de plástico feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Kazwini de tr# feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas",
+   "L# ícone fora do centro da linha | Lote Kazwini G$ # | -# px",
+   "texto pouco legível sobre o fundo (contraste) | Escolha a peça e venda. | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:13"
+ }
 }

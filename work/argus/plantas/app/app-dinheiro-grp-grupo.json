@@ -2447,5 +2447,21 @@
    "faz": "não tocado (perigo)"
   }
  ],
- "lugar_mapa": "Dinheiro [grp] | janela: Grupo"
+ "lugar_mapa": "Dinheiro [grp] | janela: Grupo",
+ "conhecidos": {
+  "toques": [
+   "botão \"Caixa O dinheiro da loja, por moeda ›\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Caixa Tirar Reservas Tirar Despesas Tir\"",
+   "botão \"Câmbio Cotações e trocas ›\" | outra coisa está por cima: o dedo pega \"Caixa Tirar\"",
+   "botão \"Despesas Contas do mês e imprevistos ›\" | outra coisa está por cima: o dedo pega \"Nome do grupo\"",
+   "botão \"Gerenciar grupo ›\" | outra coisa está por cima: o dedo pega \"Reservas Tirar\"",
+   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Caixa Tirar Reservas Tirar Despesas Tir\"",
+   "botão \"Reservas Livre e separado ›\" | outra coisa está por cima: o dedo pega \"Grupo\""
+  ],
+  "medidor": [
+   "L# texto cortado | Contas do mês e imprevistos |",
+   "L# texto cortado | O dinheiro da loja, por moeda |",
+   "texto pouco legível sobre o fundo (contraste) | Caixa, reservas, despesas e câmbio | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:20"
+ }
 }

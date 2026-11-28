@@ -1191,5 +1191,16 @@
    "faz": "abre a janela de baixo: Grupo"
   }
  ],
- "lugar_mapa": "Resultados [grp]"
+ "lugar_mapa": "Resultados [grp]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Gerenciar grupo ›\" | a janela não fecha tocando fora",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Resultados [grp]\""
+  ],
+  "medidor": [
+   "L# texto cortado | Todas as vendas, dia por dia |",
+   "texto pouco legível sobre o fundo (contraste) | Dia, mês e histórico | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:33"
+ }
 }

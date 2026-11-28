@@ -2789,5 +2789,33 @@
    "faz": "não tocado (perigo)"
   }
  ],
- "lugar_mapa": "Pendências [notif]"
+ "lugar_mapa": "Pendências [notif]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Completar\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pendências [notif]\"",
+   "botão \"Conferir\" | o voltar (botão ‹) foi para \"Dinheiro [grp]\", não para \"Pendências [notif]\"",
+   "botão \"Fazer\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pendências [notif]\"",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \"/version.json\", não para \"Pendências [notif]\"",
+   "botão \"SP#\" | o voltar (botão ‹) foi para \"Inventário [estoque]\", não para \"Pendências [notif]\"",
+   "botão \"Ver compras\" | o voltar (botão ‹) foi para \"Peças [grp]\", não para \"Pendências [notif]\"",
+   "botão \"Ver conta\" | o voltar (botão ‹) foi para \"Dinheiro [grp]\", não para \"Pendências [notif]\"",
+   "botão \"Ver margem\" | o voltar (botão ‹) foi para \"Dinheiro [grp]\", não para \"Pendências [notif]\"",
+   "botão \"Ver preços\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pendências [notif]\"",
+   "botão \"Ver\" | o voltar (botão ‹) foi para \"Peças [grp]\", não para \"Pendências [notif]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | card | # px",
+   "L# espaço fora de #/#/#/#/# | gBtn ntGd lk# c# | # px",
+   "L# espaço fora de #/#/#/#/# | hint | # px",
+   "L# espaço fora de #/#/#/#/# | lbl | # px",
+   "L# espaço fora de #/#/#/#/# | sel | # px",
+   "L# sai da tela | Ver todas as conferências do Titan › |",
+   "L# texto quebrou a linha | Ver compras | # linhas",
+   "L# texto quebrou a linha | Ver conta | # linhas",
+   "L# texto quebrou a linha | Ver margem | # linhas",
+   "L# texto quebrou a linha | Ver preços | # linhas",
+   "texto pouco legível sobre o fundo (contraste) | O que precisa de você agora. | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:48"
+ }
 }

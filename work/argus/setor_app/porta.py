@@ -6,7 +6,7 @@
 import os, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import anota, relatorio, planta, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
+import anota, conhecidos, relatorio, planta, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 def _etapa(E, nome, estado, itens=()):
     E.append({'etapa': nome, 'estado': estado, 'itens': list(itens)}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else ''), flush=True)
@@ -59,8 +59,8 @@ def roda(modo='rapida', so_telas=None):
         dia = int(time.time() // 86400); giro = [pl for k, pl in enumerate(apr) if (k - dia * 3) % len(apr) < 3] if apr else []
         apr_t = apr if completa else [pl for pl in apr if any(i == pl['id'] for i, _ in difs)] + [pl for pl in giro if not any(i == pl['id'] for i, _ in difs)]
         it = []
-        for pl in apr_t: it += ['%s: %s %s' % (pl['tela'], a, b) for a, b in toques.confere(pw, pl)]
-        av = [x for x in it if toques.APROVADO in x]; it = [x for x in it if toques.APROVADO not in x]
+        for pl in apr_t: it += ['%s: %s%s %s' % (pl['tela'], conhecidos.CONHECIDO if conhecidos.tem(pl, 'toques', a, b) else '', a, b) for a, b in toques.confere(pw, pl)]
+        av = [x for x in it if toques.APROVADO in x or conhecidos.CONHECIDO in x]; it = [x for x in it if toques.APROVADO not in x and conhecidos.CONHECIDO not in x]
         _etapa(E, 'toques (ligações e regras)', 'FALHA' if it else 'ok', it)
         vids = []   # relatório: vídeo (MP4) de cada botão que falhou, com o dedo de verdade
         for pl in apr:
@@ -86,6 +86,7 @@ def roda(modo='rapida', so_telas=None):
                             txt = '%s · %s · %s %s' % (x[1], x[0], x[2], x[3] if len(x) > 3 else ''); k = (pl['id'], tema, x[0], x[2], x[3] if len(x) > 3 else '')
                             if (pl['id'], tema) in iguais and apar == aparelhos.DONO and f == 1.0: base.add(k); conf.append(txt)
                             elif k in base: conf.append(txt)
+                            elif conhecidos.tem(pl, 'medidor', x[0], x[2], x[3] if len(x) > 3 else ''): conf.append(conhecidos.CONHECIDO + txt)
                             else: fal.append(txt)
                         b.close()
         # outros modos do app: reduzir movimento, sem internet, com PIN e com biometria

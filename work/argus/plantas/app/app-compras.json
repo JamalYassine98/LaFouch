@@ -6360,5 +6360,44 @@
    "faz": "sai para: Fornecedores [estoque]"
   }
  ],
- "esboco_aprovado": "51 + 51b"
+ "esboco_aprovado": "51 + 51b",
+ "conhecidos": {
+  "toques": [
+   "botão \"Armações · Feminino · Metal faltam # · \" | faz \"abre a janela de baixo: Armações · Feminino · Metal\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Armações · Feminino · Metal faltam # · \" | faz \"abre a janela de baixo: No lugar de YM#\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Armações · Feminino · Metal faltam # · \" | o \"›\" promete outra tela, mas abre a janela de baixo: Armações · Feminino · Metal",
+   "botão \"Armações · Feminino · Metal faltam # · \" | o \"›\" promete outra tela, mas abre a janela de baixo: No lugar de YM#",
+   "botão \"Fornecedores # compra · # para conferir \" | o voltar não volta ao mesmo ponto (rolagem # → #)",
+   "botão \"Pedir · # vagas sem fechar\" | faz \"abre a janela de baixo: Pedir\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Compras [comp]\"",
+   "botão \"Pré-graduados · +# faltam # · # paco\" | faz \"abre a janela de baixo: Pré-graduados · +#\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Pré-graduados · +# faltam # · # paco\" | o \"›\" promete outra tela, mas abre a janela de baixo: Pré-graduados · +#",
+   "botão \"Pré-graduados · +# faltam # · # pacot\" | faz \"abre a janela de baixo: Pré-graduados · +#\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Pré-graduados · +# faltam # · # pacot\" | o \"›\" promete outra tela, mas abre a janela de baixo: Pré-graduados · +#",
+   "botão \"Solares faltam # · até US$ # estrela\" | faz \"abre a janela de baixo: Solares\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Solares faltam # · até US$ # estrela\" | o \"›\" promete outra tela, mas abre a janela de baixo: Solares",
+   "botão \"Solares · Feminino · TR# faltam # · at\" | faz \"abre a janela de baixo: Solares · Feminino · TR#\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Solares · Feminino · TR# faltam # · at\" | o \"›\" promete outra tela, mas abre a janela de baixo: Solares · Feminino · TR#",
+   "botão \"Solares · Masculino · Metal faltam # · \" | faz \"abre a janela de baixo: Solares · Masculino · Metal\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Solares · Masculino · Metal faltam # · \" | o \"›\" promete outra tela, mas abre a janela de baixo: Solares · Masculino · Metal"
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | cpLs | # px",
+   "L# espaço fora de #/#/#/#/# | cpPedir | # px",
+   "L# espaço fora de #/#/#/#/# | lbl cpT | # px",
+   "L# espaço fora de #/#/#/#/# | nvLista cpFim | # px",
+   "L# texto cortado | Armações · Feminino · Metal |",
+   "L# texto cortado | Solares · Feminino · TR# |",
+   "L# texto cortado | Solares · Masculino · Metal |",
+   "L# texto cortado | estrela · repor o mesmo BR# |",
+   "L# texto cortado | estrela · repor o mesmo SL# |",
+   "L# texto cortado | estrela · repor o mesmo YS# |",
+   "L# texto cortado | no lugar de YM# que vendeu pouco |",
+   "L# texto quebrou a linha | Pedir · # vagas sem fechar | # linhas",
+   "texto pouco legível sobre o fundo (contraste) | estrela · repor o mesmo BR# | #:# (mínimo #:#)",
+   "texto pouco legível sobre o fundo (contraste) | estrela · repor o mesmo SL# | #:# (mínimo #:#)",
+   "texto pouco legível sobre o fundo (contraste) | estrela · repor o mesmo YS# | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:31"
+ }
 }

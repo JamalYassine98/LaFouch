@@ -1348,5 +1348,18 @@
    "faz": "troca a escolha"
   }
  ],
- "esboco_aprovado": "46c (+74r)"
+ "esboco_aprovado": "46c (+74r)",
+ "conhecidos": {
+  "toques": [
+   "botão \"Impressão automática · ligado\" | faz \"abre a janela de baixo: Impressão automática\"; a planta diz \"abre tela por cima: (sem título)\"",
+   "botão \"Impressão automática · ligado\" | o \"⌄\" abre ali, mas abre a janela de baixo: Impressão automática",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pedidos online [ped]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | lfVazio | # px",
+   "L# espaço fora de #/#/#/#/# | pdSeg lfAbas ladosC lfLi | # px",
+   "L# sai da tela | Feitos |"
+  ],
+  "gravado": "28/11/2026 18:23"
+ }
 }

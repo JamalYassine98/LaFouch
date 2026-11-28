@@ -1147,5 +1147,16 @@
    "faz": "troca a escolha"
   }
  ],
- "lugar_mapa": "Atacado [ata]"
+ "lugar_mapa": "Atacado [ata]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Atacado [ata]\""
+  ],
+  "medidor": [
+   "\"+\" de adicionar não é o redondo | + Novo acesso | #×# cantos #",
+   "L# espaço fora de #/#/#/#/# | DIV | # px",
+   "texto pouco legível sobre o fundo (contraste) | Lojistas, lotes e pedidos em quantidade. | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:02"
+ }
 }

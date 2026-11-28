@@ -4921,5 +4921,48 @@
    "faz": "abre tela por cima: Foto da armação"
   }
  ],
- "lugar_mapa": "Catálogo [vendas] | janela: Ler haste"
+ "lugar_mapa": "Catálogo [vendas] | janela: Ler haste",
+ "conhecidos": {
+  "toques": [
+   "botão \"Ajustes do catálogo\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Armação ## G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Armação Armani de acetato feminino G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Armação Gucci de metal feminino G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Armação Ray-Ban de metal masculino G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Buscar com a câmera\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Compartilhar\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Ler haste código gravado\" | a janela não fecha com Esc",
+   "botão \"Ler haste código gravado\" | a janela tem \"Fechar\" (a regra é fechar arrastando, tocando fora ou com Esc)",
+   "botão \"Ler haste código gravado\" | abre uma caixa no meio da tela, não a janela de baixo (regra #)",
+   "botão \"Lote Kazwini G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Modo cliente (iPad da loja)\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Óculos de leitura ## G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Óculos de leitura Kazwini de acetato mas\" | outra coisa está por cima: o dedo pega \"Ler haste\"",
+   "botão \"Óculos de leitura de acetato unissex G$ \" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Óculos de leitura de acetato unissex G$ \" | outra coisa está por cima: o dedo pega \"Foto da armação\"",
+   "botão \"Óculos de leitura de plástico feminino G\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Óculos solar ## G$ #\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Óculos solar Kazwini de tr# feminino G$\" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\"",
+   "botão \"Óculos solar Ray-Ban de metal masculino \" | outra coisa está por cima: o dedo pega \"Buscar com a câmera Ler haste código gravado Foto da armação\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | list | # px",
+   "L# espaço fora de #/#/#/#/# | main | # px",
+   "L# espaço fora de #/#/#/#/# | pcard | # px",
+   "L# espaço fora de #/#/#/#/# | vsub | # px",
+   "L# texto cortado | · Varejo · G$ |",
+   "L# texto quebrou a linha | Armação Armani de acetato feminino | # linhas",
+   "L# texto quebrou a linha | Armação Gucci de metal feminino | # linhas",
+   "L# texto quebrou a linha | Armação Ray-Ban de metal masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura Kazwini de acetato masculino | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de acetato unissex | # linhas",
+   "L# texto quebrou a linha | Óculos de leitura de plástico feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Kazwini de tr# feminino | # linhas",
+   "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas",
+   "L# ícone fora do centro da linha | Lote Kazwini G$ # | -# px",
+   "texto pouco legível sobre o fundo (contraste) | Escolha a peça e venda. | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:14"
+ }
 }

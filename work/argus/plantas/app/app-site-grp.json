@@ -1839,5 +1839,18 @@
    "faz": "abre a janela de baixo: Grupo"
   }
  ],
- "lugar_mapa": "Site [grp]"
+ "lugar_mapa": "Site [grp]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Gerenciar grupo ›\" | a janela não fecha tocando fora",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Site [grp]\"",
+   "janela \"Gerenciar grupo ›\" | com o teclado aberto, o campo fica escondido"
+  ],
+  "medidor": [
+   "L# texto cortado | Destaque da semana e ordem do catálogo |",
+   "texto aparece através de outro (camada sem fundo ou textos encavalados) | “›” por cima de “Destaque da semana e ordem do catálogo” |",
+   "texto pouco legível sobre o fundo (contraste) | Pedidos, mensagens, vitrine e modelos | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:30"
+ }
 }

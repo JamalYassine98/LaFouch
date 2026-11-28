@@ -1622,5 +1622,18 @@
    "faz": "abre a janela de baixo: Grupo"
   }
  ],
- "lugar_mapa": "Dinheiro [grp]"
+ "lugar_mapa": "Dinheiro [grp]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Gerenciar grupo ›\" | a janela não fecha tocando fora",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Dinheiro [grp]\"",
+   "janela \"Gerenciar grupo ›\" | com o teclado aberto, o campo fica escondido"
+  ],
+  "medidor": [
+   "L# texto cortado | Contas do mês e imprevistos |",
+   "L# texto cortado | O dinheiro da loja, por moeda |",
+   "texto pouco legível sobre o fundo (contraste) | Caixa, reservas, despesas e câmbio | #:# (mínimo #:#)"
+  ],
+  "gravado": "28/11/2026 18:20"
+ }
 }

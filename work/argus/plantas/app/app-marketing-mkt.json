@@ -3071,5 +3071,47 @@
    "faz": "nada"
   }
  ],
- "lugar_mapa": "Marketing [mkt]"
+ "lugar_mapa": "Marketing [mkt]",
+ "conhecidos": {
+  "toques": [
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Marketing [mkt]\"",
+   "janela \"Carrossel\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Marca La Fouch · PT e ES\" | com o teclado aberto, o \"Salvar\" fica escondido",
+   "janela \"Post\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Qua · Carrossel · #h Carrosse\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Qui · Story · #h Bastidores /\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Seg · Post · #h Peça do objet\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Sex · Vídeo · #h Vídeo de # \" | com o teclado aberto, o campo fica escondido",
+   "janela \"Status\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Story\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Sáb · Post · #h Oferta ou mai\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Ter · Status · #h Status do d\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Vídeo\" | com o teclado aberto, o campo fica escondido",
+   "janela \"Óculos solar Ray-Ban de metal \" | com o teclado aberto, o campo fica escondido"
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | hint | # px",
+   "L# espaço fora de #/#/#/#/# | mk# | # px",
+   "L# espaço fora de #/#/#/#/# | mkCr | # px",
+   "L# espaço fora de #/#/#/#/# | mkDtG | # px",
+   "L# espaço fora de #/#/#/#/# | mkPi | # px",
+   "L# espaço fora de #/#/#/#/# | mkPl | # px",
+   "L# espaço fora de #/#/#/#/# | mkSt | # px",
+   "L# espaço fora de #/#/#/#/# | nvLista | # px",
+   "L# espaço fora de #/#/#/#/# | split | # px",
+   "L# sai da tela | Roteiro |",
+   "L# sai da tela | Status |",
+   "L# texto quebrou a linha | # vendidas em # dias · R$ # na moeda do cliente | # linhas",
+   "L# texto quebrou a linha | Bastidores / chegada — Óculos solar ## | # linhas",
+   "L# texto quebrou a linha | Carrossel com # peças — Óculos solar ## Óculos de leitura de plástico feminino | # linhas",
+   "L# texto quebrou a linha | Girar o parado | # linhas",
+   "L# texto quebrou a linha | Novos clientes BR | # linhas",
+   "L# texto quebrou a linha | Oferta ou mais vendido — Armação Ray-Ban de metal masculino | # linhas",
+   "L# texto quebrou a linha | Peça do objetivo — Óculos solar Ray-Ban de metal masculino | # linhas",
+   "L# texto quebrou a linha | Status do dia — Óculos de leitura Kazwini de acetato masculino | # linhas",
+   "L# texto quebrou a linha | Vídeo de # s — Óculos de leitura ## Armação Gucci de metal feminino… | # linhas",
+   "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas"
+  ],
+  "gravado": "28/11/2026 18:39"
+ }
 }
