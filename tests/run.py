@@ -2305,24 +2305,40 @@ async def main():
             print(('  ok  ' if ok else ' FALHA ') + 'atualização ao vivo: sem o carregador velho; "pronto" 1 vez no 1º desenho; baixa o pacote com a soma; troca; não volta para versão ruim; no máximo 2 pacotes')
             if not ok: falhas.append('atualização ao vivo'); print('        veio', sem_velho, u1, u2, u3, u4, erros_u)
 
-            # 26/11 · trava da atualização ao vivo, parte 2: o pacote publicado bate com o version.json (zip + soma sha256) e o version.json
-            # de dentro do pacote fica sem zip/soma; o PC (desktop/teste-pc.js): A boa → B sem "pronto" volta para A, soma errada não instala, ≤ 2 pastas
+            # 26/11 + 28/11 · trava do pacote e do CANAL (tools/canal.js, guarda local no lugar da release): publicar vai SÓ para /teste/
+            # (o oficial não muda); promover copia o MESMO pacote (mesma soma, mesmos bytes); pacote de versão já publicada não muda;
+            # versão que não passou pelo teste não é promovida; o version.json de dentro do pacote não tem zip/soma
             import tempfile, shutil, hashlib, zipfile
-            tw = tempfile.mkdtemp(); shutil.copytree(os.path.join(RAIZ, 'www'), os.path.join(tw, 'www'))
-            rp = subprocess.run(['node', os.path.join(RAIZ, 'tools', 'pacote.js')], env=dict(os.environ, LF_WWW=os.path.join(tw, 'www')), capture_output=True, text=True)
-            vj = json.load(open(os.path.join(tw, 'www', 'version.json'))); zn = 'www-%d.zip' % vj['v']; zf = os.path.join(tw, 'www', zn)
-            pac_ok = rp.returncode == 0 and os.path.exists(zf) and vj.get('zip') == 'https://jamalyassine98.github.io/LaFouch/' + zn and vj.get('soma') == hashlib.sha256(open(zf, 'rb').read()).hexdigest()
-            if pac_ok:
-                with zipfile.ZipFile(zf) as z: dentro = json.loads(z.read('version.json')); nomes = set(z.namelist())
-                pac_ok = 'zip' not in dentro and 'soma' not in dentro and {'index.html', 'app.js', 'style.css', 'sw.js'} <= nomes and not any(n.startswith('www-') for n in nomes)
-            subprocess.run(['node', os.path.join(RAIZ, 'tools', 'pacote.js'), '--limpa'], env=dict(os.environ, LF_WWW=os.path.join(tw, 'www')), capture_output=True)
-            pac_limpo = not any(f.endswith('.zip') for f in os.listdir(os.path.join(tw, 'www'))) and 'soma' not in json.load(open(os.path.join(tw, 'www', 'version.json')))
+            tw = tempfile.mkdtemp(); W1 = os.path.join(tw, 'w1'); W2 = os.path.join(tw, 'w2'); SI = os.path.join(tw, 'site'); GU = os.path.join(tw, 'guarda')
+            shutil.copytree(os.path.join(RAIZ, 'www'), W1, ignore=shutil.ignore_patterns('loja', 'tess*', '*.mp4'))
+            v1 = json.load(open(os.path.join(W1, 'version.json')))['v']; shutil.copytree(W1, W2)
+            vj2 = json.load(open(os.path.join(W2, 'version.json'))); vj2['v'] = v1 + 1; json.dump(vj2, open(os.path.join(W2, 'version.json'), 'w'))
+            def canal(www, *a):
+                return subprocess.run(['node', os.path.join(RAIZ, 'tools', 'canal.js')] + list(a), env=dict(os.environ, LF_WWW=www, LF_SITE=SI, LF_GUARDA=GU), capture_output=True, text=True)
+            sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+            lj = lambda f: json.load(open(f)) if os.path.exists(f) else {}
+            OF, TE = 'https://jamalyassine98.github.io/LaFouch/', 'https://jamalyassine98.github.io/LaFouch/teste/'
+            c1 = canal(W1, 'teste'); r1 = lj(os.path.join(SI, 'version.json')); t1 = lj(os.path.join(SI, 'teste', 'version.json'))
+            z1 = os.path.join(SI, 'teste', 'www-%d.zip' % v1)
+            passo1 = c1.returncode == 0 and 'soma' not in r1 and t1.get('zip') == TE + 'www-%d.zip' % v1 and os.path.exists(z1) and t1.get('soma') == sha(z1)
+            if passo1:
+                with zipfile.ZipFile(z1) as z: dentro = json.loads(z.read('version.json')); nomes = set(z.namelist())
+                passo1 = 'zip' not in dentro and 'soma' not in dentro and {'index.html', 'app.js', 'style.css', 'sw.js'} <= nomes and not any(n.startswith('www-') for n in nomes)
+            c2 = canal(W1, 'promover', str(v1)); r2 = lj(os.path.join(SI, 'version.json'))
+            passo2 = c2.returncode == 0 and r2.get('zip') == OF + 'www-%d.zip' % v1 and r2.get('soma') == t1.get('soma') and sha(os.path.join(SI, 'www-%d.zip' % v1)) == t1.get('soma') and os.path.exists(os.path.join(SI, 'index.html'))
+            c3 = canal(W2, 'teste'); r3 = lj(os.path.join(SI, 'version.json')); t3 = lj(os.path.join(SI, 'teste', 'version.json'))
+            passo3 = c3.returncode == 0 and r3.get('v') == v1 and r3.get('soma') == t1.get('soma') and t3.get('v') == v1 + 1 and t3.get('zip') == TE + 'www-%d.zip' % (v1 + 1)
+            open(os.path.join(W1, 'app.js'), 'a').write('\n// mudou sem subir a versão\n')
+            c4 = canal(W1, 'teste'); passo4 = c4.returncode == 0 and 'AVISO' in c4.stderr and sha(os.path.join(GU, 'www-%d.zip' % v1)) == t1.get('soma')
+            c5 = canal(W1, 'promover', str(v1 + 7)); passo5 = c5.returncode != 0 and lj(os.path.join(SI, 'version.json')).get('v') == v1
+            pac_ok, pac_limpo = passo1 and passo2 and passo3, passo4 and passo5
+            rp = c1
             shutil.rmtree(tw, ignore_errors=True)
             rpc = subprocess.run(['node', os.path.join(RAIZ, 'desktop', 'teste-pc.js')], capture_output=True, text=True, timeout=120)
             total += 1
             ok = pac_ok and pac_limpo and rpc.returncode == 0
-            print(('  ok  ' if ok else ' FALHA ') + 'pacote da atualização ao vivo: zip + soma batem; no PC volta para a última boa, soma errada não instala, no máximo 2 pastas')
-            if not ok: falhas.append('pacote ao vivo'); print('        veio', pac_ok, pac_limpo, rp.stdout[-200:], rp.stderr[-200:], rpc.stdout[-600:])
+            print(('  ok  ' if ok else ' FALHA ') + 'pacote e canal: publicar só em /teste/ (oficial igual); promover = mesmo pacote e mesma soma; pacote publicado não muda; no PC volta para a última boa, soma errada não instala, ≤ 2 pastas')
+            if not ok: falhas.append('pacote ao vivo'); print('        veio', passo1, passo2, passo3, passo4, passo5, c1.stderr[-200:], c2.stderr[-200:], c3.stderr[-200:], rpc.stdout[-600:])
 
             # 28/11 · CANAL DE TESTE, fatia 1 (work/ideias/COMO-FAZER-CANAL-DE-TESTE.md, opção A): o MESMO pacote nos dois apps; quem diz
             # "sou o teste" é a casca (endereço interno https://lafouch-teste); "se é teste" só em src/01-canal.js;

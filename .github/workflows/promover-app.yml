@@ -1,0 +1,40 @@
+name: Promover versão do app ao oficial
+
+# Canal de teste (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md): só com o PUBLICAR do dono. O oficial passa a ser o MESMO
+# pacote (mesma soma) que já passou no "LaFouch Teste" — nada é reconstruído. Voltar atrás = promover a versão anterior.
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Número da versão (já no canal de teste) que vai para o oficial'
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # promover e publicar nunca se cortam no meio
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Promover ao oficial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/canal.js promover "${{ inputs.versao }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4
