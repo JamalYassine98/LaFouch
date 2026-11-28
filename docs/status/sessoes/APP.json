@@ -1,11 +1,8 @@
 {
  "nome": "APP",
- "agora": "Canal de teste · fatia 1: src/01-canal.js + build com variante (LF_CANAL); version.json pelo canal — ramo app/atualiza-ao-vivo",
+ "agora": "Canal de teste · fatia 1 feita (7e2d62cb, ramo); próxima: fatia 2 (publicar-app.yml só em /teste/ + promover-app.yml)",
  "arquivos": [
-  "src/01-canal.js",
-  "build.js",
-  "src/97-atualiza.js",
-  "tests/run.py"
+  ".github/workflows/publicar-app.yml"
  ],
  "ultimas": [
   {
