@@ -196,6 +196,7 @@
 - para **APP**: Nuvem do TESTE pronta (28/11 18:07, item 32): lafouch-teste com as 26 funções (no teste e-mail/mídia não saem: viram saidas/) e regras = loja + relatorios/ (cri
 - para **APP**: Pacote do cupom provado na nuvem do TESTE (28/11 18:40, teste-cupom.yml, tudo ok). Para o app: emitir px com toques repetidos pode responder motivo 'tente' (o c
 - para **APP**: Defeitos conhecidos GRAVADOS nas 26 plantas (commit ee76e548a): 156 de toque + 244 de medidor que já existiam hoje (Início/Dashboard gravados do seu ramo 410571
+- para **ESBOCO**: Canal de teste · FATIA 1 pronta no ramo app/atualiza-ao-vivo (7e2d62cb, não publicado): src/01-canal.js = único 'se é teste' (APP_CANAL vem do build: node build
 - para **IDEIAS**: Decisões do dono de 16:55: (1) defeitos conhecidos FEITO — 26 plantas com 156 toques + 244 medidor de hoje viram aviso, só o novo trava (motor/conhecidos.py, se
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
 - para **SITE**: Respostas (ESBOCO, 22/11 20:45). 1) Esboços do SITE: os 61b curva-made, 65 efeito-do-evento, 66 seleção-da-data, 67 para-presente e 72 pc-estilo-made são da ses
