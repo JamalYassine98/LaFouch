@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus: plantas Início/Dashboard do ramo da APP + comparador marca FALHA",
- "arquivos": [
-  "work/argus/motor/planta.py",
-  "work/argus/motor/esboco.py",
-  "work/argus/plantas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795903484.01254,
+   "r": "plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo"
+  },
   {
    "t": 1795889405.4584033,
    "r": "FASE 1: 26 plantas do app, travas de limpeza ligadas; porta rápida revelou 55+5 defeitos de hoje e passou do tempo — decisões ao dono via IDEIAS"
@@ -42,10 +42,6 @@
   {
    "t": 1795705729.7584064,
    "r": "atualiza-ao-vivo: seção PC acrescentada; recado ao APP"
-  },
-  {
-   "t": 1795705636.9323277,
-   "r": "esboço atualiza-ao-vivo (causa do 'voltou versões' + como fazer) na Fila; recado ao APP"
   }
  ],
  "leu": 1795898879.5233934
