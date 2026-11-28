@@ -70,16 +70,16 @@ async function entra(custom) {
     ok((await post({ acao: 'ver', cod }, Bt)).motivo === 'outro', 'outra cliente logada → recusado');
     ok((await post({ acao: 'ver', cod, email: em('a') }, Bt)).motivo === 'outro', 'outra cliente digitando o e-mail da dona → recusado (vale só o login)');
     ok((await post({ acao: 'ver', cod }, A)).ok === true, 'a dona logada → vale');
-    const usos = await Promise.all([1, 2, 3, 4, 5].map((n) => post({ acao: 'usar', cod, pid: 'pp-' + rnd + '-' + n, total: 200000, desc: 20000 }, A)));
-    ok(usos.filter((r) => r.ok).length === 1, 'usar 5 vezes ao mesmo tempo → só 1 uso', usos.map((r) => r.ok || r.motivo));
-    ok((await post({ acao: 'usar', cod, pid: 'pp-' + rnd + '-9', total: 200000, desc: 20000 }, A)).motivo === 'usado', 'usar de novo depois → "usado"');
-    console.log('== E-mail do dia 7: no teste NÃO sai (fica em saidas/)');
+    console.log('== E-mail do dia 7 (antes do uso, como na vida real): no teste NÃO sai (fica em saidas/)');
     await db.doc('cupons/' + cod).update({ aviso: 'pend' });
     execFileSync('gcloud', ['scheduler', 'jobs', 'run', 'firebase-schedule-presentes-southamerica-east1', '--location=southamerica-east1', '--project=' + PROJ], { stdio: 'inherit' });
     let saiu = null;
     for (let i = 0; i < 30 && !saiu; i++) { await espera(4000); saiu = (await db.collection('saidas').where('ts', '>=', inicio).get()).docs.map((d) => d.data()).find((s) => s.tipo === 'email' && s.resumo && s.resumo.para === em('a')); }
     ok(!!saiu, 'o diário "enviou" o e-mail do cartão → registrado em saidas/, nada saiu para fora', saiu && saiu.resumo);
     ok((await db.doc('cupons/' + cod).get()).data().aviso === 'env', 'marcado como enviado (não manda duas vezes)');
+    const usos = await Promise.all([1, 2, 3, 4, 5].map((n) => post({ acao: 'usar', cod, pid: 'pp-' + rnd + '-' + n, total: 200000, desc: 20000 }, A)));
+    ok(usos.filter((r) => r.ok).length === 1, 'usar 5 vezes ao mesmo tempo → só 1 uso', usos.map((r) => r.ok || r.motivo));
+    ok((await post({ acao: 'usar', cod, pid: 'pp-' + rnd + '-9', total: 200000, desc: 20000 }, A)).motivo === 'usado', 'usar de novo depois → "usado"');
     console.log('== Venda desfeita');
     ok((await post({ acao: 'lojaDesfaz', venda: v1 }, D)).usado === true, 'cartão já usado → não mexe e avisa o dono');
     const w1 = venda('w1'), e1 = await post({ acao: 'emitir', tipo: 'px', email: em('b'), venda: w1, total: 150000 }, D);
