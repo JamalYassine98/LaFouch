@@ -29,6 +29,7 @@ jobs:
           npm install --legacy-peer-deps
           node build.js
           npx cap add android
+          sed -i -E 's/(compileSdkVersion *= *)[0-9]+/\135/' android/variables.gradle && grep -n compileSdk android/variables.gradle
           npx cap sync android
       - name: Firebase (igual ao APK de verdade)
         env:
