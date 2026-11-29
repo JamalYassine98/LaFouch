@@ -21,7 +21,7 @@ D06 (só a janela do backup) e D07 (Pendências) precisam primeiro de esboço da
 - **Causa (12a):** o número da versão foi subido no sw.js e no version.json DEPOIS do `node build.js`, e o app.js não foi montado de novo. O selo do Argus não roda o `build.js --check`, por isso a publicação passou.
 - **Jeito natural (12b–d):** o número mora num lugar só. O `build.js` grava o número no sw.js, no app.js e no version.json no mesmo passo, e ninguém sobe número à mão. A regra 21 passa a dizer "subir o número = rodar o build".
   - A v642 (Fase 2) troca o sistema de atualização, mas tem de sair montada certa. O main de hoje continua quebrado até lá.
-- **Prova nova no Argus (12e):** `setor_app/porta.py` (rápida e completa) roda `node build.js --check` e confere que APP_BUILD do app.js = v do sw.js = v do version.json = build do docs/novidades.json. Se um dos quatro for diferente, não há selo.
+- **Prova no Argus (12e) — FEITA 29/11 (`work/argus/setor_app/versao.py`, prova `parte9b_versao.py` 5/5):** `setor_app/porta.py` (rápida e completa) roda `node build.js --check` e confere que APP_BUILD do app.js = v do sw.js = v do version.json = build do docs/novidades.json. Se um dos quatro for diferente, não há selo.
 - **É conserto por dentro (6b):** nenhuma tela muda. Vai à APP agora, por recado, para entrar na v642.
 
 ## D01 · Voltar e "‹ Início" — imagem D01_voltar_sem_inicio.jpg

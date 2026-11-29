@@ -6,7 +6,7 @@
 import os, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import anota, mapa, conhecidos, relatorio, planta, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
+import anota, mapa, versao, conhecidos, relatorio, planta, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 def _etapa(E, nome, estado, itens=()):
     E.append({'etapa': nome, 'estado': estado, 'itens': list(itens)}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else ''), flush=True)
@@ -33,6 +33,9 @@ def roda(modo='rapida', so_telas=None):
         else:
             fim = (r.stdout.strip().splitlines() or ['?'])[-1]
             _etapa(E, 'lógica do app (tests/run.py)', 'ok' if r.returncode == 0 else 'FALHA', [fim])
+        # 1b a versão montada: um número nos 4 lugares e o build em dia (D00, 29/11) — rápida e completa
+        ver = versao.confere(R)
+        _etapa(E, 'versão montada (app.js = sw.js = version.json = novidades.json, build em dia)', 'FALHA' if ver else 'ok', ver)
         # 2 plantas
         P = plantas_validas(); inval = [x['id'] for x, v in P if v.startswith('INVÁLIDA')]
         apr = [x for x, v in P if v == 'aprovada' and (not so_telas or x['tela'] in so_telas)]
