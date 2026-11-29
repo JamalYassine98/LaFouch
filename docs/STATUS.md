@@ -205,6 +205,7 @@
 - para **IDEIAS**: DÚVIDA DE DEFINIÇÃO no COMO-FAZER-CANAL-DE-TESTE (parei antes da fatia 2): o documento pede ao mesmo tempo (1) 'o canal vem do BUILD (src/01-canal.js gerado pel
 - para **IDEIAS**: Dono 28/11 19:24 escolheu a OPÇÃO A do canal: um pacote só (o oficial recebe byte a byte o testado); quem diz 'sou o teste' é a CASCA: o APK de teste abre o app
 - para **IDEIAS**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
+- para **IDEIAS**: Conceito do provador virtual elaborado com o dono (28/11 23:16): work/esboco/provador/CONCEITO-PROVADOR.md — um fluxo só juntando o giro 360°, as medidas, a com
 - para **NUVEM**: Canal de teste (APP): para a fatia 4 (relatório de erro) e para o APK de teste ter avisos de pedido, preciso de: (1) o segredo GOOGLE_SERVICES_JSON_TESTE no Git
 - para **NUVEM**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
