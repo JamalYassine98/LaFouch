@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "retratos com fundo único",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795987720.1307473,
+   "r": "retratos dos seis no fundo único (Titan/Elia/irmãs v1, Semp v2, Elia com a Bíblia, irmãs com corpo); recortes antigos em obsoletos"
+  },
   {
    "t": 1795985729.2389858,
    "r": "APROVADO 17:55: retrato do Argus (mapa, lista viva, memória, IDENTIDADES)"
@@ -40,10 +42,6 @@
   {
    "t": 1795978467.941872,
    "r": "CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas"
-  },
-  {
-   "t": 1795977315.7767265,
-   "r": "Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono"
   }
  ],
  "leu": 1795985344.8949037
