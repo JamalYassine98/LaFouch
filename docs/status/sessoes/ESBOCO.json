@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "retrato do Argus: opção 1",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos/argus.jpg"
+ ],
  "ultimas": [
   {
    "t": 1795982979.060982,
@@ -44,5 +46,5 @@
    "r": "troca de conta: CONTINUAR-AQUI.md da ESBOCO escrito; pendente a reclamação de 24/11 (alinhamento e voltar)"
   }
  ],
- "leu": 1795982641.209814
+ "leu": 1795985344.8949037
 }
