@@ -220,6 +220,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 13:54 — ESBOCO: troca de conta: CONTINUAR-AQUI.md da ESBOCO escrito; pendente a reclamação de 24/11 (alinhamento e voltar)
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
@@ -244,4 +245,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 17:30 — NUVEM: Fase 3 partes 1 (regras do teste geradas + relatórios) e 2 (ambiente.js: no teste nada sai para fora). 27/27 testes ok. Nada publicado.
 - 28/11 17:24 — NUVEM: Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa).
 - 28/11 17:06 — NUVEM: Passos do projeto lafouch-teste mandados à IDEIAS (work/nuvem/PASSOS-CRIAR-LAFOUCH-TESTE.md). Nada implementado (pausa).
-- 28/11 15:10 — ESBOCO: FASE 1: 26 plantas do app, travas de limpeza ligadas; porta rápida revelou 55+5 defeitos de hoje e passou do tempo — decisões ao dono via IDEIAS
