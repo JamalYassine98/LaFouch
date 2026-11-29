@@ -1,3 +1,4 @@
+/* B1 v13 (dono 29/11 12:10: bolinhas discretas como na capa; logo claro demais perto do botão; outro nome no lugar de "Combina com"; armações alinhadas, arrastar por blocos; peça de grau sem o Teste de leitura) */
 /* B1 v12 (dono 29/11 12:06: bolinhas fora da foto; o logo brigava com os botões tinta) → bolinhas DENTRO da foto, no pé (como as bolinhas dos cartões do site, .dots); o que se toca em VINHO PROFUNDO #5A2443 = o mesmo matiz do logo (326°), só mais escuro: logo e botões da mesma família de cor */
 /* B1 v11 (dono 29/11 12:01: sem a legenda; o rosto estava cortado; por que 1/3 e não as bolinhas das outras páginas?) → as MESMAS bolinhas do site (.hdots: 8 px, a aberta vira traço de 22 px — família, regra 13), na cor tinta; galeria quadrada (390 px) para o rosto caber */
 /* B1 v10 (dono 29/11 11:57: seletores demais; o botão tinta briga com o vinho do resto) → a galeria só diz "1 / 3" (sem seletor); o vinho fica SÓ no logo (Hermès: a cor da marca vive na peça e no logo, não nos botões); tudo que se toca em tinta */
@@ -11,7 +12,9 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pgm=$('.scrim.pg .pgm'); if(!pgm||$('.lx6'))return;
 /* dados reais da página antes de esconder */
-const pr=($('.pr')||{}).textContent||'';
+const pr=($('.dp .pr')||$('.pr')||{}).textContent||'';
+const fotoSite=($('.big img.pf')||{}).src||'';
+if(!F.estudio) F.estudio=fotoSite;
 const meds=$$('.med').map(m=>[(m.querySelector('span')||{}).textContent,(m.querySelector('b')||{}).firstChild?.textContent]);
 const cores=F.cores||$$('.cth button').filter(b=>b.offsetParent).map(b=>({n:b.getAttribute('aria-label'),f:(b.querySelector('.cim')||{}).style?.backgroundImage||''}));
 const mat=$$('.chips .bd').map(e=>e.textContent.trim()).filter(t=>!/unissex|feminino|masculino/i.test(t)).join(' · ');
@@ -33,9 +36,10 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-gal figure.lx-rosto img{object-fit:cover;object-position:50% 30%;mix-blend-mode:normal}
 /* as bolinhas do site (as mesmas do destaque do início), centradas embaixo da foto, fora dela */
 .lx6 .lx-galw{position:relative}
-.lx6 .lx-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:6px;justify-content:center;height:8px;pointer-events:none}
-.lx6 .lx-dots i{width:8px;height:8px;border-radius:8px;background:#d8c3d0}
-.lx6 .lx-dots i.on{width:22px;background:var(--acao)}
+.lx6 .lx-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:16px;justify-content:center;height:8px;pointer-events:none}
+/* a mesma medida das bolinhas da capa aprovada (8 px, 16 entre elas, a aberta 24): discretas, só translúcidas — na foto clara, tinta clarinha; na capa, branco */
+.lx6 .lx-dots i{width:8px;height:8px;border-radius:8px;background:rgba(42,31,39,.18)}
+.lx6 .lx-dots i.on{width:24px;background:rgba(42,31,39,.5)}
 /* nome · frase · preço (com seletor de cor, o nome da cor fica só no rótulo COR; sem seletor, "Cor · preço" como nos cartões aprovados) */
 .lx6 h1{font:500 32px/1.1 Fraunces,serif;margin:24px 0 0;letter-spacing:-.01em}
 .lx6 .lx-frase{font:400 15px/1.45 Inter,sans-serif;color:var(--cinza);margin:8px 0 0}
@@ -47,6 +51,14 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-cores button{width:72px;height:44px;border:0;background:transparent;padding:0;position:relative}
 .lx6 .lx-cores span{position:absolute;inset:4px 0;background-size:contain;background-position:center;background-repeat:no-repeat;mix-blend-mode:multiply}
 .lx6 .lx-cores button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tinta)}
+/* grau = linha fina de valores (B1 aprovado) + o Teste de leitura logo abaixo, onde a dúvida nasce (o teste diz o grau) */
+.lx6 .lx-graus{display:flex;justify-content:space-between;border-bottom:1px solid var(--linha)}
+.lx6 .lx-graus button{height:44px;border:0;background:transparent;padding:0 4px;font:400 15px/1 Inter,sans-serif;color:var(--cinza);position:relative;font-variant-numeric:tabular-nums}
+.lx6 .lx-graus button.on{color:var(--tinta);font-weight:500}
+.lx6 .lx-graus button.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:1px;background:var(--tinta)}
+.lx6 .lx-teste{display:flex;align-items:center;gap:12px;height:44px;margin-top:8px;border:0;background:transparent;padding:0;font:400 13px/1 Inter,sans-serif;color:var(--cinza)}
+.lx6 .lx-teste b{font-weight:500;color:var(--acao)}
+.lx6 .lx-teste svg{width:28px;height:20px;color:var(--tinta)}
 /* UM botão cheio */
 /* convenção do luxo: tinta sólida, cantos quase retos (Cartier 0 px, Farfetch preto); o vinho fica no logo e nos detalhes (§36: 10%) */
 .lx6 .lx-comprar{display:block;width:100%;height:52px;margin:32px 0 0;border:0;border-radius:2px;color:#fff;background:var(--acao);font:var(--rot);letter-spacing:var(--tr);text-transform:uppercase}
@@ -68,12 +80,20 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .relm::before,.scrim.pg .relm::after,.scrim.pg .rel::before,.scrim.pg .rel::after{display:none!important}
 .scrim.pg .navrh{font:500 20px/1.2 Fraunces,serif!important;color:#2A1F27!important}
 .scrim.pg .navrh a{font:400 15px/1 Inter,sans-serif!important;color:#5A2443!important}
-.scrim.pg .ri{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left}
+.scrim.pg .relm{display:flex!important;gap:16px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:0!important;margin:16px 0 0!important;scrollbar-width:none}
+/* duas armações por vez, alinhadas nas margens; arrastar anda de duas em duas (um bloco) */
+.scrim.pg .ri{flex:0 0 calc((100% - 16px)/2)!important;width:auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left;scroll-snap-align:none}
+.scrim.pg .ri:nth-child(odd){scroll-snap-align:start}
+.scrim.pg .ri .rth{display:block!important;height:96px!important;width:100%!important}
+.scrim.pg .ri .rth img{width:100%!important;height:100%!important;object-fit:contain!important}
+.scrim.pg .ri .lux-n,.scrim.pg .ri .lux-c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scrim.pg .ri .rth{background:transparent!important;border-radius:0!important}
 .scrim.pg .ri img.pf{mix-blend-mode:multiply}
 .scrim.pg .ri small,.scrim.pg .ri>b{display:none!important}
 .scrim.pg .ri .lux-n{display:block;font:400 15px/1.3 Inter,sans-serif;color:#2A1F27;margin-top:8px}
 .scrim.pg .ri .lux-c{display:block;font:400 13px/1.4 Inter,sans-serif;color:#7d6f77}
+/* logo no vinho profundo, o mesmo do botão: a marca e a ação numa cor só (o desenho do logo vira máscara) */
+.logo{background:#5A2443!important;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 /* ambiente: o vinho só no logo; o que se toca em tinta (voltar, ver todas, número da sacola) */
 .scrim.pg .pgback,.scrim.pg .pgback *{color:#5A2443!important}
 .lxb .badge{background:#5A2443!important}
@@ -84,10 +104,11 @@ const sel=F.sel||0;
 const m=meds.map(x=>x[1]).join(' · ');
 const s=document.createElement('section'); s.className='lx6';
 s.innerHTML=`
-<div class=lx-galw><div class=lx-gal><figure><img src="${(F.cores&&F.cores[sel].g)||F.estudio}" alt="${F.nome}, ${corNome}"></figure><figure class=lx-rosto><img src="${F.rosto}" alt="${F.nome} no rosto"></figure><figure class=lx-giro><div><b>360°</b>${F.nome} girando devagar, sozinho<br>(fotos do giro: o Semp faz)</div></figure></div>
-<div class=lx-dots>${[0,1,2].map(i=>`<i class="${(F.galeria||0)==i?'on':''}"></i>`).join('')}</div></div>
+<div class=lx-galw><div class=lx-gal><figure><img src="${(F.cores&&F.cores[sel].g)||F.estudio}" alt="${F.nome}, ${corNome}"></figure>${F.rosto?`<figure class=lx-rosto><img src="${F.rosto}" alt="${F.nome} no rosto"></figure>`:''}<figure class=lx-giro><div><b>360°</b>${F.nome} girando devagar, sozinho<br>(fotos do giro: o Semp faz)</div></figure></div>
+<div class=lx-dots>${(F.rosto?[0,1,2]:[0,1]).map(i=>`<i class="${(F.galeria||0)==i?'on':''}"></i>`).join('')}</div></div>
 <h1>${F.nome}</h1><p class=lx-frase>${F.frase}</p><p class=lx-cp>${cores.length>1?pr:corNome+' · '+pr}</p>
 ${cores.length>1?`<div class=lx-rot>Cor<b>${cores[sel].n}</b></div><div class=lx-cores>${cores.map((c,i)=>`<button class="${i==sel?'on':''}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
+${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx-graus>${F.graus.map((g,i)=>`<button class="${i==(F.grau||1)?'on':''}">${g}</button>`).join('')}</div><button class=lx-teste><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width=".6"><circle cx="9.7" cy="5" r="3.5"/><circle cx="18.3" cy="5" r="3.5"/><path d="M13.2 4.6q.8-1.1 1.6 0M4.6 4.6h1.6M21.8 4.6h1.6M5 12h18M8 15.5h12M11 19h6"/></svg><span>Não sabe o seu grau? <b>Teste de leitura ›</b></span></button>`:''}
 <button class=lx-comprar>Adicionar à sacola</button>
 <div class=lx-acoes><button>${ICP}Provador virtual</button><button>${COR}Guardar</button><button>${ENV}Compartilhar</button></div>
 <div class=lx-linhas>
@@ -99,7 +120,7 @@ ${cores.length>1?`<div class=lx-rot>Cor<b>${cores[sel].n}</b></div><div class=lx
 pgm.prepend(s);
 /* ambiente: o que ainda sai na cor do logo dentro da página (links do rodapé) passa para o vinho profundo — o vinho claro fica só no logo */
 $$('.scrim.pg a, .scrim.pg button').forEach(e=>{const c=getComputedStyle(e).color;if(c=='rgb(148, 61, 111)'||c=='rgb(141, 58, 105)'){e.style.setProperty('color','#5A2443','important');e.style.setProperty('border-color','#5A2443','important')}});
-const nr=$('.navrh'); if(nr&&nr.firstChild&&nr.firstChild.nodeType==3) nr.firstChild.textContent='Combina com o '+F.nome+' ';
+const nr=$('.navrh'); if(nr&&nr.firstChild&&nr.firstChild.nodeType==3) nr.firstChild.textContent='Você também pode gostar ';
 const rm=$('#relm'); if(rm) rm.scrollLeft=0;
 const SEMP={AC1055:['Céleste','Rosé'],GR3340:['Bastien','Ônix'],GR3350:['Clémence','Cristal'],SL2250:['Sabine','Ouro'],SL2255:['Marceau','Grafite'],SL2260:['Juliette','Ônix'],AC1050:['Élise','Ametista'],SL2265:['Colette','Pérola'],SL2285:['Rémy','Ônix'],SL2300:['Inès','Conhaque'],SL2290:['Lucien','Âmbar']};
 $$('.ri').forEach(r=>{if(r.querySelector('.lux-n'))return;const sm=r.querySelector('small');const code=sm?[...sm.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join('').trim():'';const p=(r.querySelector(':scope>b')||{}).textContent||'';const [n,c]=SEMP[code]||[code,''];
