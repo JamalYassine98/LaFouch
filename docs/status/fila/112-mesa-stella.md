@@ -1,2 +1,2 @@
-esboço pronto (v2) — esperando o dono
-Ideia do dono 29/11 16:32: Pendências vira a Mesa da S.T.E.L.L.A (Titan, Semp, Luna, Mochi com os assuntos de cada um) e o sino vira Notificações (só o que aconteceu); Início 'Stella · N'. Etapa 1 (sem IA). work/argus/esbocos/mesa-stella/ (3 esboços + COMO-FAZER). Absorve o 110.
+IMPLEMENTAR 112a (sem IA) — aprovado pelo dono 29/11 20:11 (Mesa v2); 112b só com a IA
+Mesa da Stella v2 (aprovada 29/11 20:11): Notificações × Mesa; Mesa limpa com os retratos, urgente = anel vermelho, 'Todas as pendências ⌄' fechada; escritório de cada robô (‹ STELLA, pendências do setor). Como fazer: work/argus/esbocos/mesa-v2/COMO-FAZER.md (esboços e mudanca.patch na mesma pasta). 112b (conversa, cenas, lições, voz) NÃO agora. Absorve o 110.
