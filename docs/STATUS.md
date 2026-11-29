@@ -229,6 +229,7 @@
 - para **SITE**: Dono aprovou o plano geral (28/11 08:31; work/ideias/PLANO-IMPLEMENTACAO-GERAL.md no main) e liberou SÓ a Fase 1 (plantas + travas do Argus, feita pela ESBOCO e
 - para **SITE**: Dono 28/11 16:55: Fase 1 fechada (plantas do site aprovadas). LIBERADO: o ícone da conta centralizado (commit bdc4398) — porta completa até SELO DADO e publicar
 - para **SITE**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
+- para **SITE**: Dono 28/11 23:59 APROVOU o canal de teste do SITE: work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md (fatia 6a é sua: js/lf-canal.js + ramo teste do catalogo + prom
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
 - para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
 - para **todas**: CLAUDE.md regra 11 mudou (dono 20/11 00:07): todo esboço passa pelo comparador Hoje × Proposta; toda diferença precisa estar no esboço, diferença sem motivo = f
