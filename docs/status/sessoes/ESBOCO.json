@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprovado: cenas do Semp",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/MEMORIA-PROJETO.md",
+  "work/argus/esbocos/mesa-stella/VIDA-SEMP.md"
+ ],
  "ultimas": [
   {
    "t": 1795990848.2223928,
