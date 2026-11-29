@@ -3825,6 +3825,9 @@
    "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
    "sem internet | L# espaço fora de #/#/#/#/# | sl#"
   ],
-  "android": []
+  "android": [],
+  "tempo": [
+   "muda sozinha"
+  ]
  }
 }

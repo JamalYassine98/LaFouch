@@ -1302,6 +1302,9 @@
   ],
   "android": [
    "escuro | # | muda sozinha"
+  ],
+  "tempo": [
+   "muda sozinha"
   ]
  }
 }

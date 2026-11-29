@@ -4651,6 +4651,9 @@
    "sem internet | toque menor que # px | Marcar como paga neste mês",
    "sem internet | toque menor que # px | Pago neste mês. Toque para desfazer"
   ],
-  "android": []
+  "android": [],
+  "tempo": [
+   "muda sozinha"
+  ]
  }
 }

@@ -2822,6 +2822,9 @@
    "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
    "sem internet | L# texto quebrou a linha | Ver margem"
   ],
-  "android": []
+  "android": [],
+  "tempo": [
+   "muda sozinha"
+  ]
  }
 }

@@ -2306,6 +2306,9 @@
    "escuro | # | L# espaço fora de #/#/#/#/# | mini up# p# | # px",
    "escuro | # | L# espaço fora de #/#/#/#/# | mini | # px",
    "escuro | # | muda sozinha"
+  ],
+  "tempo": [
+   "muda sozinha"
   ]
  }
 }

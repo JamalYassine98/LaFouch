@@ -7065,6 +7065,9 @@
    "sem internet | L# espaço fora de #/#/#/#/# | main",
    "sem internet | L# espaço fora de #/#/#/#/# | vsub"
   ],
-  "android": []
+  "android": [],
+  "tempo": [
+   "muda sozinha"
+  ]
  }
 }

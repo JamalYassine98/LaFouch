@@ -3207,6 +3207,9 @@
    "claro | # | L# espaço fora de #/#/#/#/# | obNovo | # px",
    "escuro | # | L# espaço fora de #/#/#/#/# | obNovo | # px",
    "escuro | # | muda sozinha"
+  ],
+  "tempo": [
+   "muda sozinha"
   ]
  }
 }

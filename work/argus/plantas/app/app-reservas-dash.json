@@ -1826,6 +1826,9 @@
    "sem internet | L# espaço fora de #/#/#/#/# | lv#N",
    "sem internet | L# espaço fora de #/#/#/#/# | lv#X"
   ],
-  "android": []
+  "android": [],
+  "tempo": [
+   "muda sozinha"
+  ]
  }
 }

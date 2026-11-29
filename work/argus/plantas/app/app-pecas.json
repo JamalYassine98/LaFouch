@@ -1427,6 +1427,9 @@
    "claro | # | L# texto cortado | Cadastro, estoque e preço de cada peça |",
    "escuro | # | L# texto cortado | Cadastro, estoque e preço de cada peça |",
    "escuro | # | muda sozinha"
+  ],
+  "tempo": [
+   "muda sozinha"
   ]
  }
 }
