@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | mover para obsoletos os 6 documentos velhos de aprovados e os 2 programas que os recriam (backup backup-2026-11-29-antes-organizar-aprovados conferido) | docs/INVENTARIO-APROVADOS.md, docs/APROVADOS-POR-FAMILIA.md, docs/FAMILIAS-BOTOES-APROVADOS.md, docs/RELATORIO-APROVADO-17-11.md, docs/RELATORIO-APROVADO-E-PENDENTE-15-11.md, docs/FALTA-APROVAR-13-11.md, work/verif/inventario.py, work/verif/familias2.py |
 
 ## Fila
 
@@ -226,6 +225,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 16:05 — ESBOCO: limpeza com backup: 6 documentos velhos de aprovados + 2 programas para obsoletos (backup conferido, docs 65→59, nada apagado); FALTA-PARA-LANCAR.md espera o dono
 - 29/11 15:59 — ESBOCO: mapa único (app e site) em docs/APP-MAPA.md, de todas as fontes; D06 Instagram corrigido; conflitos do site em S3; nada apagado
 - 29/11 15:54 — ESBOCO: CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas
 - 29/11 15:35 — ESBOCO: Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono
@@ -249,5 +249,4 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
 - 28/11 23:21 — ESBOCO: conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP
 - 28/11 22:10 — ESBOCO: aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM
-- 28/11 19:04 — ESBOCO: plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo
 - 28/11 18:36 — NUVEM: Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada.
