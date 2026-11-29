@@ -1,3 +1,4 @@
+/* B1 v11 (dono 29/11 12:01: sem a legenda; o rosto estava cortado; por que 1/3 e não as bolinhas das outras páginas?) → as MESMAS bolinhas do site (.hdots: 8 px, a aberta vira traço de 22 px — família, regra 13), na cor tinta; galeria quadrada (390 px) para o rosto caber */
 /* B1 v10 (dono 29/11 11:57: seletores demais; o botão tinta briga com o vinho do resto) → a galeria só diz "1 / 3" (sem seletor); o vinho fica SÓ no logo (Hermès: a cor da marca vive na peça e no logo, não nos botões); tudo que se toca em tinta */
 /* B1 v9 (dono 29/11 11:53: a beirada ficou feia; como volta do 360°?) → sem beirada; embaixo da foto, os nomes das fotos (Peça · No rosto · 360°): mostram que tem mais, onde está e voltam com um toque */
 /* classes com o prefixo da família (lx-): o site já usa .leg, .cores etc. e uma regra dele empurrava a legenda 76 px */
@@ -23,18 +24,18 @@ const st=document.createElement('style'); st.textContent=`
 /* galeria: nada por cima; desliza; o marcador fica FORA da foto */
 .lx6 .lx-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -15px;scrollbar-width:none}
 .lx6 .lx-gal::-webkit-scrollbar{display:none}
-.lx6 .lx-gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;height:300px;display:grid;place-items:center;padding:0 24px;box-sizing:border-box}
+.lx6 .lx-gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;height:390px;display:grid;place-items:center;padding:0 24px;box-sizing:border-box}
 .lx6 .lx-gal figure.lx-giro{background:var(--pedra);color:var(--cinza);font:400 13px/1.5 Inter,sans-serif;text-align:center}
 .lx6 .lx-gal figure.lx-giro b{display:block;font:500 28px/1 Fraunces,serif;color:var(--tinta);margin-bottom:8px}
 .lx6 .lx-gal img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .lx6 .lx-gal figure.lx-rosto{padding:0}
-.lx6 .lx-gal figure.lx-rosto img{object-fit:cover;mix-blend-mode:normal}
-/* posição da galeria em texto, como a Oliver Peoples ("1 / 6"): não é um seletor, só avisa que tem mais e onde está */
-.lx6 .lx-fotos{display:flex;align-items:center;justify-content:space-between;margin:8px 0 0;height:24px;font:400 13px/1 Inter,sans-serif;color:var(--cinza);font-variant-numeric:tabular-nums}
-.lx6 .lx-leg{font:400 13px/1 Inter,sans-serif;color:var(--cinza);white-space:nowrap}
-.lx6 .lx-leg b{font-weight:500;color:var(--tinta)}
+.lx6 .lx-gal figure.lx-rosto img{object-fit:cover;object-position:50% 30%;mix-blend-mode:normal}
+/* as bolinhas do site (as mesmas do destaque do início), centradas embaixo da foto, fora dela */
+.lx6 .lx-dots{display:flex;gap:6px;justify-content:center;margin:16px 0 0;height:8px}
+.lx6 .lx-dots i{width:8px;height:8px;border-radius:8px;background:#d8c3d0}
+.lx6 .lx-dots i.on{width:22px;background:var(--tinta)}
 /* nome · frase · preço (com seletor de cor, o nome da cor fica só no rótulo COR; sem seletor, "Cor · preço" como nos cartões aprovados) */
-.lx6 h1{font:500 32px/1.1 Fraunces,serif;margin:16px 0 0;letter-spacing:-.01em}
+.lx6 h1{font:500 32px/1.1 Fraunces,serif;margin:24px 0 0;letter-spacing:-.01em}
 .lx6 .lx-frase{font:400 15px/1.45 Inter,sans-serif;color:var(--cinza);margin:8px 0 0}
 .lx6 .lx-cp{font:400 17px/1.3 Inter,sans-serif;margin:16px 0 0;font-variant-numeric:tabular-nums}
 /* cor (só quando há 2 ou mais) */
@@ -82,7 +83,7 @@ const m=meds.map(x=>x[1]).join(' · ');
 const s=document.createElement('section'); s.className='lx6';
 s.innerHTML=`
 <div class=lx-gal><figure><img src="${(F.cores&&F.cores[sel].g)||F.estudio}" alt="${F.nome}, ${corNome}"></figure><figure class=lx-rosto><img src="${F.rosto}" alt="${F.nome} no rosto"></figure><figure class=lx-giro><div><b>360°</b>${F.nome} girando devagar, sozinho<br>(fotos do giro: o Semp faz)</div></figure></div>
-<div class=lx-fotos><span class=lx-leg>${F.galeria==1?`Ele usa ${F.nome} em ${(corNome||'').toLowerCase()}`:F.galeria==2?`${F.nome}, de todos os lados`:''}</span><span>${(F.galeria||0)+1} / 3</span></div>
+<div class=lx-dots>${[0,1,2].map(i=>`<i class="${(F.galeria||0)==i?'on':''}"></i>`).join('')}</div>
 <h1>${F.nome}</h1><p class=lx-frase>${F.frase}</p><p class=lx-cp>${cores.length>1?pr:corNome+' · '+pr}</p>
 ${cores.length>1?`<div class=lx-rot>Cor<b>${cores[sel].n}</b></div><div class=lx-cores>${cores.map((c,i)=>`<button class="${i==sel?'on':''}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
 <button class=lx-comprar>Adicionar à sacola</button>
