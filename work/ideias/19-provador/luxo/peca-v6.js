@@ -1,3 +1,4 @@
+/* B1 v21 (dono 29/11 12:56: as fotos das sugestões "puxam para fora" e não alinham com os nomes — causa: cada foto tem margem branca e enquadramento diferentes, e a imagem ficava centrada) → a foto é recortada pelo contorno da armação (o que é branco sai) e encosta na margem do nome; no site, isso é feito UMA vez, ao subir a foto */
 /* B1 v20 (dono 29/11 12:53: sugestões sem sinal de que dá para arrastar) → as mesmas bolinhas discretas da galeria, uma por bloco de duas armações */
 /* B1 v19 (dono 29/11 12:50: vídeo só o que o Semp recomendar preparar; tirar o "Ver todas" das sugestões — arrastar ali mesmo) */
 /* B1 v18 (dono 29/11 12:46: "‹ Solar" desalinhado — o alinhamento já combinado no esboço 122: ☰ e a seta do voltar na mesma linha vertical) → a seta do voltar fica sob o ☰ (a mesma grade dos ícones da direita) */
@@ -108,7 +109,7 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .ri{flex:0 0 calc((100% - 16px)/2)!important;width:auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left;scroll-snap-align:none}
 .scrim.pg .ri:nth-child(odd){scroll-snap-align:start}
 .scrim.pg .ri .rth{display:block!important;height:96px!important;width:100%!important}
-.scrim.pg .ri .rth img{width:100%!important;height:100%!important;object-fit:contain!important}
+.scrim.pg .ri .rth img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:left center!important}
 .scrim.pg .ri .lux-n,.scrim.pg .ri .lux-c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scrim.pg .ri .rth{background:transparent!important;border-radius:0!important}
 .scrim.pg .ri img.pf{mix-blend-mode:multiply}
@@ -162,6 +163,8 @@ const bb=$('#bagbtn'); if(bb){const sv=bb.querySelector('svg'); if(sv) sv.outerH
 $$('.scrim.pg a, .scrim.pg button').forEach(e=>{const c=getComputedStyle(e).color;if(c=='rgb(148, 61, 111)'||c=='rgb(141, 58, 105)'){e.style.setProperty('color','#5A2443','important');e.style.setProperty('border-color','#5A2443','important')}});
 const nr=$('.navrh'); if(nr&&nr.firstChild&&nr.firstChild.nodeType==3) nr.firstChild.textContent='Você também pode gostar ';
 const rm=$('#relm'); if(rm){rm.scrollLeft=0;
+  /* recorte pelo contorno: acha a caixa da armação (o que não é fundo claro) e mostra só ela */
+  rm.querySelectorAll('.ri img').forEach(im=>{const go=()=>{try{const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data;let a=W,b=H,e=0,f=0;for(let y=0;y<H;y+=2)for(let X=0;X<W;X+=2){const i=(y*W+X)*4;if(d[i]+d[i+1]+d[i+2]<690){if(X<a)a=X;if(X>e)e=X;if(y<b)b=y;if(y>f)f=y}}if(e>a&&f>b)im.style.objectViewBox=`inset(${b}px ${W-e}px ${H-f}px ${a}px)`}catch(_){}};im.complete?go():im.addEventListener('load',go)});
   /* poucas e escolhidas: 6 armações (3 blocos), sem repetir — o site repete a lista para dar volta */
   const vistos=new Set(); [...rm.querySelectorAll('.ri')].forEach(r=>{const k=r.textContent.trim(); if(vistos.has(k)||vistos.size>=6) r.remove(); else vistos.add(k)}); if(!$('.lx-relpts')){const n=Math.ceil(rm.querySelectorAll('.ri').length/2), q=document.createElement('div'); q.className='lx-relpts'; q.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join(''); rm.after(q);
   rm.addEventListener('scroll',()=>{const i=Math.round(rm.scrollLeft/rm.clientWidth);[...q.children].forEach((e,j)=>e.classList.toggle('on',j===i))},{passive:true})}}
