@@ -1,4 +1,4 @@
-# APP — MAPA DOS APROVADOS (o lugar ÚNICO do "certo" do app)
+# MAPA DOS APROVADOS — app e site (o lugar ÚNICO do "certo")
 Pedido do dono em 18/11/2026 ("o estudo do app + todos os aprovados num lugar só"). Refeito pela ESBOCO em 29/11/2026, com o "sim" do dono às 15:00.
 O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-11.md` (histórico, não vale).
 
@@ -6,6 +6,8 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 - **Uma tela = uma linha:** o ÚLTIMO esboço aprovado dela, o estado no app e o desvio conhecido. Se não está aqui, não está aprovado.
 - **Toda aprovação do dono atualiza este mapa no MESMO commit.** Também atualiza a lista viva (`docs/FALTA-APROVAR-15-11.md`), que é o histórico completo, e a memória. Este mapa é o retrato de agora.
 - **Aprovado novo substitui o antigo nesta linha.** O antigo vai para `work/obsoletos/` (regra 7).
+- **Regra da base (dono 25/11 10:29):** o que está APROVADO, mesmo ainda não implementado, é a base; onde não há esboço aprovado, a base é o app real. Nem o app de hoje nem um esboço antigo são a verdade sozinhos: cada diferença é decidida pelo aprovado mais novo + regras 13–17 (dono 25/11 08:15).
+- **Ordem de implementação:** não mora aqui. Está na Fila (docs/STATUS.md) e no plano geral (`work/ideias/PLANO-IMPLEMENTACAO-GERAL.md`). Hoje: Fase 2/3 (v642, APP) → Fase 4 modularização → consertos do Início → Titan câmbio → … → Fila 108 (desvios).
 - **Quem implementa** abre a linha da tela e faz EXATAMENTE o esboço dela + as regras do §1.
 - **Quem confere** compara a foto com o esboço da linha.
 - **O índice do plano de 23/11** (`work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md`) aponta para cá. A cópia antiga dele está em obsoletos.
@@ -18,12 +20,13 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 | 100 | Botão principal só contorno (o acetinado foi descartado) | decisão 23/11 11:25 | publicado v632 |
 | 80/80b | Barras: um trilho 140C | `work/s435/barras/esboco_80_*`, `esboco_80b_*` | publicado v632 |
 | 81 | Família dos botões (principal, pequeno, perigo com "Voltar" embaixo). Apagar foto = aviso "Foto na lixeira · Desfazer", sem janela | `work/s435/botoes/esboco_81_*`, `esboco_81b_*` | publicado v632 |
-| 82 | Campos em linha fina (a busca fica como está) | `work/s435/varredura/esboco_82_*` | publicado v632 |
+| 82 | Campos em linha fina (a busca fica como está, sem a palavra "Buscar" — dono 23/11 15:44) | `work/s435/varredura/esboco_82_*` | publicado v632 |
 | 83 | Textos explicativos saem (lista `work/s435/varredura/TEXTOS-EXPLICATIVOS.md`). **+ dono 24/11 02:28: as frases embaixo do título também saem ("sim, saem")** | `work/s435/varredura/esboco_83_*` (v3) | v632 em parte · **D02** |
-| 84 | Ícones: um conjunto, traço 1,6, sem emoji | `work/s435/varredura/icones/esboco_84_*` | publicado v632 |
+| 84 | Ícones: um conjunto, traço 1,6, caixa 24 × 24, centro do ícone no centro do texto (prova no Argus, 1 px); NENHUM emoji na tela; nas mensagens ao cliente fica no máximo 1 emoji discreto no fim (dono 23/11) | `work/s435/varredura/icones/esboco_84_*` | publicado v632 |
 | 85 | Avisos de dois tipos; o aviso com Desfazer é neutro | `work/s435/varredura/avisos/esboco_85_*` (v2) | publicado v632 |
 | 86 | Um rótulo e uma linha de lista (título 16/500 · frase 13/400) | `work/s435/varredura/titulos/esboco_86_*` (v2) | v632 em parte · **D03, D05, D08** |
 | 87 | Pílulas ▾ viram linhas com janela | `work/s435/varredura/pilulas/esboco_87_*` | publicado v632 |
+| 88-formato | Canto "Lente" 14 px na família de botões (23/11 11:05) — marcado "SITE e APP"; ver o conflito em S3 | `work/ideias/11-formato/` | espera "implementar" |
 | 89a | Bolinha de atenção #e0ac00; texto de atenção #b7791f | `work/s435/pendentes/esboco_89a_*` (v3) | publicado v632 |
 | 104 | Tela sem cartão (também Caixa e Vender; catálogo em 2 colunas) | `work/s435/semcartao/esboco_104_*` | publicado v632 |
 | 100-traço | Traço da última linha: COM traço sempre, uma regra só para todas as listas (saem `.nvLista .nvL:last-child{border-bottom:0}` e a exceção `#invFim`) | `work/argus/esbocos/traco-ultima-linha/` (25/11 08:13) | espera "implementar" |
@@ -55,13 +58,14 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Ferramentas | 66 · `work/s435/titan/esboco_66*` + E se…? fica "dólar, fornecedor, cupom e mais" (25/11, `work/argus/esbocos/ese-texto-inteiro/`) | v639 | — |
 | Histórico do Titan | 67 · `work/s435/titan/esboco_67*` | a conferir (não achei a versão) | — |
 | Preço de mercado | 95 · `work/s435/preco56/esboco_95_*` | espera | — |
-| Titan e câmbio | `work/esboco/titan/COMO-FAZER-TITAN-MERCADO.md`, `esboco_titan_cambio.jpg`, `esboco_titan_precos.jpg` | **pausa** (27/11 10:37) | — |
+| Titan que aprende o mercado | APROVADO 27/11 10:31, SEM placar na tela (acertos, erros e lições por dentro, no Histórico do Titan) · `work/esboco/titan/COMO-FAZER-TITAN-MERCADO.md`, `esboco_titan_cambio.jpg`, `esboco_titan_precos.jpg` · cérebro: `work/esboco/cambio/PROPOSTA-TITAN-CAMBIO.md` (teto US$ 10/mês, 27/11 10:21) | **pausa** (27/11 10:37) · depois do cérebro na NUVEM | — |
 | Escada de preços | 77 · `work/s435/escada/esboco_77_*` (degraus de G$ 10.000) | espera (vai com o Completar peça) | — |
 
 ### Vender
 | Tela | Último aprovado | Estado | Desvio |
 |---|---|---|---|
 | Catálogo | 104 (2 colunas) + 96 v5 (`work/s435/oferta96/esboco_96_oferta_na_loja_v5_*`: oferta vale na loja e no site, sem opções de desconto na peça em oferta) | 104 v632 · 96 espera | D02 · D09 (16a) |
+| Compartilhar peças | "Separado para você" FICA (link `lafouch.com/s/REF.REF~Nome`, par do compartilhar de várias peças; dono 19/11 12:19 — não mexer) | publicado | — |
 | Peça aberta no Catálogo | 147 (um título, um voltar) | v562 | D09 (15a, a conferir) |
 | Carrinho e janela Desconto | **98 v6** · `work/s435/oferta96/esboco_98_carrinho_simples_v6_*` | espera (Parte 5; depende da NUVEM) | — |
 | Pagamento | 96d v2 (`esboco_96d_pagamento_cliente_v2_*`) + 93 tudo arredondado (`work/s435/preco56/esboco_93_*`) | espera (Parte 5) | — |
@@ -77,7 +81,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Adicionar | **44a** · `work/s435/cadastro/esboco_44a_adicionar.jpg` (janela de baixo) | v634 com desvio | **D04** |
 | Chegou mercadoria | troca o conteúdo da mesma janela, etapa "‹ Adicionar" (44/88) | v634 com desvio | **D04** |
 | Nova peça (Preencher à mão) | 44b/44c + 88 passos 1 e 2 · `work/s435/cadastro/esboco_44*`, `work/s435/duasportas/esboco_88_*` ("Continuar · cores"; cada cor "sem foto") | v634 | D04 (janela) |
-| Estúdio | 43 (`work/s435/giro/COMO-FAZER-43.md`) + 45 fluxo + 88 passos 3 e 4 | **fora** até o dono liberar | — |
+| Estúdio | 43 (`work/s435/giro/COMO-FAZER-43.md`: tela do grupo Peças com "‹ PEÇAS", "?" redondo, barra de baixo, sem "×") + 45 fluxo + 88 passos 3 e 4 | **fora** até o dono liberar · o app de hoje é o ANTIGO (abre por cima com "?" e "×", ESBOCO 25/11 10:27) | (antigo, não é D) |
 | Compras | 51 + 51b · `work/s435/implementar/COMO-FAZER-COMPRAS-51.md` | v629–v631 | D09 (9a vagas repetidas) |
 | Fornecedores | **89b** · `work/s435/pendentes/esboco_89b_*` (menos a frase do título, 24/11) | v633 | D02 |
 
@@ -105,15 +109,16 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Site (grupo) | B3 "Resumo" (v572) | publicado | D02 · D09 (20b ícone) |
 | Pedidos online | 46c (`work/s435/switch/esboco_46c_pedidos.jpg`) + 74r | v633 / v640 | — |
 | Painel do site no app | 58a–58h (vai no item 67) | espera | — |
-| Marketing do Semp | 70 / 70b / 73s · `work/s435/semp/esboco_70*`, `esboco_73s_*`, `COMO-FAZER-MARKETING-70.md`; Destaque 71 | Parte 7 · **o dono pôs o Semp na gaveta em 26/11 11:51** (confirmar se o 70 também) | D09 (23a) |
-| Cartões | 96e (`esboco_96e_*`) + 97a (`esboco_97a_*`) | espera (Parte 7) | — |
+| Semp · Marketing › Criar | Semp parte 1 APROVADA 26/11 11:29 (`work/esboco/semp/esboco_S1*`, `COMO-FAZER-SEMP-1-CRIAR.md`) e parte 2 (Estúdio ↔ Marketing) guardada · decisões de 25/11 (Flow, elenco, agenda, "o Marketing de hoje tem botões demais") na lista viva | **gaveta** (dono 26/11 11:51) | — |
+| Marketing do Semp | 70 / 70b / 73s · `work/s435/semp/esboco_70*`, `esboco_73s_*`, `COMO-FAZER-MARKETING-70.md`; Destaque da semana 71 (= 68 / 53, `work/s435/implementar/COMO-FAZER-DESTAQUE-53.md`) | Parte 7 · **o dono pôs o Semp na gaveta em 26/11 11:51** (confirmar se o 70 também) | D09 (23a) |
+| Cartões | 96e (`esboco_96e_*`) + 97a (`esboco_97a_*`) + regras do cupom Próxima compra e das datas festivas (dono 23/11 09:36–09:37: ganha, não se dá; um por vez; 7 dias + 30 dias; não soma; o Titan decide 5% ou 10%; na data, gesto e não desconto maior) | espera (Parte 7) | — |
 | Temática, Natal e Kits | 103 v3 (`work/s435/lote99/esboco_103_natal_e_kits_v3_*`: toda data com ›) + 106 ofertas da data (`work/s435/ofertasdata/esboco_106_*`) | espera (Parte 7) | — |
 | Para presente | 67 v4 | esboço pronto — esperando o dono | — |
 
 ### Ajustes
 | Tela | Último aprovado | Estado | Desvio |
 |---|---|---|---|
-| Ajustes | 46d (`work/s435/switch/esboco_46d_ajustes.jpg`) + 89a: Contas ligadas e Este aparelho | v633 | D06 (Instagram sem ⌄) |
+| Ajustes | 46d (`work/s435/switch/esboco_46d_ajustes.jpg`) + 89a: Contas ligadas e Este aparelho. **Instagram sem ⌄ FICA** (linha só de estado; "por enquanto não faz nada porque não tenho Instagram", dono 25/11 08:13 e 09:55) | v633 | — |
 | Cópias e nuvem (aberta) | 82 (campos) + 86 v2 (linhas) | v632/v633 | **D06** |
 | Janela "Arquivo de backup" | NENHUM esboço aprovado | precisa de esboço | **D06** |
 | Segurança, Atualização | 83, 86 v2 | v632 | D06 (4e, 4f) |
@@ -124,16 +129,73 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Lista viva só com o último aprovado (28/11 22:10): depois da Fase 3.
 - Colmeia S.T.E.L.L.A, falar com o Semp e o Titan, vozes (28/11): ideias, sem esboço.
 
+## 3b. Decisões pendentes do dono (anotadas, sem resposta ainda)
+- "Gerenciar grupo ›" abre janela de baixo: é o APROVADO (48a, navegação 19/11), mas conflita com a regra 16 (tarefa = janela, botão sem ›) — ESBOCO 25/11 10:25.
+- Marketing do Semp (70): entra na gaveta do Semp de 26/11 ou continua na Fila? (ESBOCO 29/11)
+- Lote 1 das plantas (dono 25/11 08:13): ficam como hoje a bolinha amarela, Instagram sem ⌄, sem ★, sem rótulo FERRAMENTAS e "Contas" maiúscula — decidido; nada pendente.
+
 ## 4. Não implementar (superados, reprovados, na gaveta) — tudo em work/obsoletos/
 - **Superados:** 55, 65d, 78, 97b, 99a, 99c, 99d (janela), 100 acetinado, 102, 96 v1–v4, 98 v1–v5, 49b/49c, 50, 74 (pelo 74r), 81c.
 - **Reprovados:** 36 logo leve, 49a, 76c, 76d, 72c/72d.
 - **Gaveta (dono 26/11 11:51):** Semp 1 (criar) e Semp 2 (Estúdio) · `work/esboco/semp/`.
 - **Os aprovados de 18–19/11 (132–150):** entraram no "implementar tudo" (v563–v624) ou foram trocados pelas varreduras 80–89 (23/11). O mapa antigo com eles está em `work/obsoletos/APP-MAPA-19-11.md`.
 
-## 5. Ferramentas de hoje
+## 5. Argus (aprovado, por dentro do conferidor — não muda tela)
+- Toque de dedo (25/11 08:13: `work/argus/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `motor/mapa.py`) · versão montada (29/11, `setor_app/versao.py`).
+
+## 5b. Ferramentas de hoje
 - Simulador e plantas: Argus (`work/argus/LEIA.md`; abrir o app: `work/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
 - Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
 - Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).
+
+## S. SITE (lafouch.com) — o mesmo mapa, a parte do site
+O detalhe de cada bloco mora no "como fazer" da sessão (IDEIAS em `work/ideias/`, SITE em `work/s429/`). Aqui fica a linha do "certo" de cada página e para onde apontar.
+Como o código do site funciona: `docs/SITE-COMO-FUNCIONA.md` e `docs/ATLAS-SITE.md` (não repetem este mapa).
+No ar: site **1795685498** (catalogo 17f3e97, 26/11). Plantas do Argus: 59, do site de hoje (aprovadas 28/11 16:55; falta gravar o campo de aprovação — ver o "continuar daqui" da PLANTAS).
+
+### S1. Ambiente e regras do site inteiro (o mais novo vale)
+| Regra | Último aprovado / onde | Estado |
+|---|---|---|
+| Cor no site | Logo em versão escura **#5A2443** no site; ação ("o que se toca": botão principal, ‹ voltar, links, número da sacola, links do rodapé) **#5A2443**; a oficial #943D6F fica na placa, sacola e Instagram (dono 29/11 12:18) · `work/ideias/19-provador/luxo/COMO-FAZER-B1.md` fatia 1 | Fila 34 · implementar |
+| Fundos | Creme rosé só no que é de OLHAR (capa, campanha, fotos); branco quente em tudo o que se USA (topo, camadas, campos, sacola, pagamento); topo e camadas com o mesmo fundo; o ✕ de toda camada fica no lugar da sacola (dono 29/11 15:20–15:21 com a IDEIAS — **registro da IDEIAS ainda não enviado ao repositório**). Antes: ambiente "B ponte" (28/11 07:50: papel #F4EEEC, pedra #E9DFDC, tinta #2A1F27) e "fundo branco nas datas" (23/11 14:03) | a IDEIAS registra |
+| Botão principal | Cheio #5A2443, cantos 2 px, 52 px, Inter 500 13 px caixa alta .12em, "ADICIONAR À SACOLA" (29/11 12:10–12:58; fatia 2 do B1) | Fila 34 |
+| Bolinhas | Regra única no site inteiro: medida da capa 8·16·24; neutras (branco translúcido sobre foto, tinta translúcida no papel); vinho só no logo e no que se toca (29/11 13:11, fatia 14) | Fila 34 |
+| Identidade "revista" | Revista no conteúdo, função clara no resto; a folha; o choque é a divisão; ferramenta ≠ revista · `work/ideias/18-inicio-inteiro/APROVADOS-INICIO.md` | aprovado |
+| Nomes e cores das peças (Semp) | Nome francês próprio por peça + frase de efeito; cor = uma palavra de material precioso (26–27/11) · APROVADOS-INICIO.md | aprovado |
+| Imagens fixas × ligadas à peça | Guias com foto fixa; blocos ligados a uma peça acompanham a peça (28/11 06:15–06:18) · APROVADOS-INICIO.md | aprovado |
+| Fotos do Semp | Padrão 3/4 com a peça inteira (29/11 12:58); regras de esgotado (28/11 08:11) | aprovado |
+| Últimas unidades | Estilo calmo; NUNCA "não volta" (28/11 08:02); uma função só (achado 28/11 08:04 → modularização) | Fase 4 |
+| WhatsApp → Atendente de IA | Atendente no lugar do WhatsApp, mesmo lugar e tamanho em todas as páginas (28/11 16:46, v94) · APROVADOS-INICIO.md | Fila 31 · depois da modularização |
+| Família de botões, cor e formato (23/11) | 75 (09q acetinado) · 87 (cor oficial) · 88 (canto "Lente" 14 px) — **ver S3: conflitam com o B1 de 29/11** | a decidir |
+
+### S2. Página por página
+| Página | Último aprovado | Estado |
+|---|---|---|
+| Início | Redesenho inteiro (capa Margaux/Odéon, faixa colada com Provador e Teste de leitura, Feminino \| Masculino, Novidades e Os mais pedidos 2 por bloco, Lucien, Para lojistas, rodapé) · `work/ideias/18-inicio-inteiro/APROVADOS-INICIO.md` | conceito · implementar com o redesenho (depois do Semp) |
+| Página da peça | **B1 v21 de luxo** (29/11 12:58) · `work/ideias/19-provador/luxo/COMO-FAZER-B1.md` (14 fatias) | Fila 34 · implementar |
+| Provador virtual | Parte 1 (28/11 23:50) · `work/ideias/19-provador/APROVADOS-PROVADOR.md` · partes 2 e 3 = esboço pronto, esperando o dono · B2 (telas no ambiente de luxo) em esboço | Fila 33 · implementa quando as 3 partes estiverem aprovadas |
+| Formato do rosto (Descubra seu formato) | IDEIAS 01 (21/11 17:25) — **substituído pelo Provador** (28/11 23:50) | superado |
+| Menu (celular) | 08g enxuto (22/11 22:47) · `work/ideias/08-menu-luxo/` | espera "implementar" |
+| Camadas (menu, busca, sacola) | 61 um movimento (22/11) + 61c pelo lado do botão (23/11, apaga a regra v452 do topo fixo) · `work/ideias/08-menu-luxo/COMO-FAZER.md` | espera "implementar" |
+| Busca, conta e sacola | 74 (23/11 00:17 e 00:30) · "carrinho" vira "sacola" no site inteiro (29/11, esboço a fazer) | espera / esboço |
+| Idioma e rodapé | 73b (23/11 11:28) | espera "implementar" |
+| Temáticas | 12e (6 datas na cor oficial profunda) + 95 sem enfeite (24/11 00:35–00:38: IMPLEMENTAR) + 64 campanha + 65 efeito do evento (06d) · `work/ideias/12-tematica-base/`, `06-tematica/` | Fila do SITE, na ordem |
+| Seleção da data | 66 · esboço pronto — esperando o dono | esperando |
+| Prévias de link | 15c (rosé suave, só a foto) · esboço pronto — esperando o dono | esperando |
+| PC estilo Madë | 72 · esboço pronto — esperando o dono (PC só depois do design próprio) | esperando |
+| Ícone da conta no menu | centralizado (26/11 06:55) · `work/s429/icone-conta-menu/` | implementado, esperando o selo |
+| Ano Novo noite | o ícone da conta some do topo (achado da PLANTAS, 28/11) | conserto: esboço primeiro |
+| Desconto exato | sem cortar no milhar (NUVEM/dono 24/11) | esboço a fazer |
+| Presentes da data no site | pedido 23/11 11:02 (base: 99d do app; cartão de luxo do e-mail) | esboço a fazer |
+| Avaliações | ideia de 29/11 13:26 (ESTUDO §44): 2 esboços a fazer, nunca avaliação inventada | ideia |
+| Ferramentas que pegam antes | IDEIAS 04 (22/11 04:55) · `work/ideias/04-ferramentas/ESBOCO.md` | espera "implementar" |
+| Canal de teste do site | 6ª parte (28/11 23:59) · `work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md` | depois das 5 fatias do app |
+| Painel do site | sai quando tudo estiver no app (58 no app, item 67) | depois |
+
+### S3. Conflitos achados entre aprovados do site (o mais novo vale; o dono confirma)
+- **Botão principal:** 75/87 (23/11: acetinado, cor oficial) e 88 (23/11: canto "Lente" 14 px na família toda) × B1 (29/11: cheio #5A2443, cantos 2 px). Pela regra 7 vale o de 29/11 no site. O 88 também está marcado "SITE e APP": no app, o botão principal é só contorno (100, 23/11 11:25).
+- **Cor de ação no site:** 87 (#943D6F) × 29/11 (#5A2443 no que se toca). Vale o de 29/11 no site; no app continua #943D6F (101).
+- **Fundo:** 64 (22/11: fundo padrão branco) × B ponte (28/11) × fundos de 29/11 15:20. Vale o de 29/11.
 
 ## 6. Plantas do Argus × desvios abertos (o Argus lê ESTA tabela: `work/argus/motor/mapa.py`)
 As 26 plantas de `work/argus/plantas/app/` foram gravadas do app de 26/11 ("planta = hoje", dono 26/11 12:28). Onde a planta guardou um erro, ele está aqui.
@@ -163,7 +225,7 @@ A diferença continua FALHA (nada passa sozinho).
 | app-pecas | Peças | D02 |
 | app-site-grp | Site | D02 D09 |
 | app-resultados-grp | Resultados | D02 |
-| app-ajustes | Ajustes | D06 |
+| app-ajustes | Ajustes | — |
 | app-dashboard-dia | Dashboard | — |
 | app-dinheiro-grp | Dinheiro | — |
 | app-dinheiro-grp-grupo | Dinheiro › Grupo | — |

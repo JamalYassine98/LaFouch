@@ -80,7 +80,7 @@ D06 (só a janela do backup) e D07 (Pendências) precisam primeiro de esboço da
 
 ## D06 · Ajustes › Cópias e nuvem e a janela "Arquivo de backup" — imagem D06
 - **Desvios (itens 4a–4f da lista de 24/11, todos ainda no v641):**
-  - Instagram sem "⌄" (no 89a tem).
+  - ~~Instagram sem "⌄"~~ — CORRIGIDO 29/11: não é desvio. O dono decidiu em 25/11 08:13 e 09:55 que fica assim (linha só de estado; ele ainda não tem Instagram).
   - Aberta: título grande serifado "Ainda sem cópia" + "sem cópia ainda". Repete a linha (src/98z-pc-s244.js:52 e :64).
   - As linhas de dentro começam na margem; nas outras dobras, no eixo do texto (L1).
   - "30/10/2026, 16:30" → "30/10 · 16:30" (regra 17).

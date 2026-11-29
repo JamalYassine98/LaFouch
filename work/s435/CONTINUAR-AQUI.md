@@ -44,6 +44,12 @@ Responde em português, curto, e diz sempre o que foi testado no simulador e o q
 4. ⏳ Trava no Argus: sem selo se uma aprovação entrar sem o mapa atualizado no mesmo commit.
 Cada parte com o "sim" do dono antes da próxima.
 
+## Pendências da ESBOCO achadas em 29/11
+- Travas do setor do SITE no Argus ("uma regra só por assunto", `.ulin` 3× no loja.html): são da ESBOCO (recado de 28/11, citado no continuar-daqui da PLANTAS).
+- Esboços sem aprovado: janela "Arquivo de backup" (D06) e Pendências (D07).
+- Trava do mapa no Argus (aviso até a v642 publicada; depois FALHA): sem selo sem a aprovação na lista viva e no mapa, ou com outro arquivo de aprovados.
+- Mover para obsoletos (com BACKUP antes, regra 8): os 6 documentos velhos de aprovados e os 2 programas que os recriam (work/verif/inventario.py, familias2.py).
+
 ## Outras pendências
 - NUVEM: perguntas do dono de 23/11 13:39 sobre o cupom que sai da conta da cliente, a sincronização e o cadastro no balcão (resposta ainda não vista).
 - Decisão do dono: os subtítulos explicativos que ficaram (Catálogo, Clientes, Fornecedores) saem?

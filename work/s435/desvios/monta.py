@@ -61,7 +61,7 @@ figura('D06_copias_e_backup.jpg','D06 · Ajustes › Cópias e nuvem e a janela 
  ('APROVADO · 89a','Ajustes (linhas fechadas)',(E+'pendentes/esboco_89a_aviso_amarelo_escuro.jpg',(840,100,1620,1790))),
  ('PUBLICADO · v641','Cópias e nuvem aberta',(P('copias'),None,1700)),
  ('PUBLICADO · v641','Arquivo de backup',('pub_backup_esc.png',(0,1000,780,2134),None))],
- ['1. Instagram sem "⌄" (no 89a tem). 2. Aberta: título grande serifado "Ainda sem cópia" + "sem cópia ainda" (repete a linha).',
+ ['1. (Instagram sem "⌄" fica: decisão do dono 25/11.) 2. Aberta: título grande serifado "Ainda sem cópia" + "sem cópia ainda" (repete a linha).',
   '3. As linhas de dentro começam na margem (nas outras dobras, no eixo do texto). 4. "30/10/2026, 16:30" → "30/10 · 16:30".',
   '5. Janela: "Voltar no tempo" centrado com o "›" solto embaixo (e repete a linha da dobra); Exportar e Importar em botões grandes.',
   '   Esta janela não tem esboço aprovado: a ESBOCO faz o esboço antes (regra 5).'])
