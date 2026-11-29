@@ -4,6 +4,8 @@
 - 20/11/2026 09:40 (dono): quando o porteiro estiver com 0 falhas, vai ao ar a CÓPIA LIMPA INTEIRA (não os itens 9 e 20 refeitos no site de hoje).
 Este arquivo é lido no início de cada sessão (CLAUDE.md aponta para ele). Atualizar a cada decisão nova.
 
+- IDEIAS (troca de conta do dono): começar por work/ideias/CONTINUAR-AQUI.md.
+
 ## Regras de trabalho
 - SITE REAL E BASE APROVADA (18/11/2026, ordem do dono, depois de os esboços 121/130/131 saírem com a lista reserva do código em vez das peças reais — cartão real = "Acetato" + código "AC1055" em negrito, 18 peças): (1) todo esboço/medida do site usa o site real com as peças da nuvem, tirado pelo GitHub Actions (esta máquina não acessa o firestore); proibido lista reserva ou peças de exemplo; conferir com a Prévia do site antes de mandar; (2) a base é o site + todos os ajustes aprovados (mesmo não implementados), e a proposta vai por cima sem contrariar nenhum. Fala do dono: "primeiro você precisa usar o site real, eu solicitei isso e você ignorou, segundo você precisa considerar todos os ajustes aprovados, para um ajuste e detalhamento preciso". 121/130/131 precisam ser refeitos assim.
 - REGRA DE OURO DO DONO (04/11/2026, palavras dele): "Sempre vamos elaborar esboços. Eu vou avisar quando implementar. Tudo que for aprovado você guarda na memória. Eu NÃO quero mudanças que não foram solicitadas. Se você der um esboço e eu quero ele assim, tem que me entregar exatamente conforme solicitado."

@@ -373,3 +373,20 @@ Regras para o guia:
 - No luxo, a escassez POR QUANTIDADE funciona melhor que a por tempo (contagem regressiva, "só hoje").
 - O que é de loja comum é a URGÊNCIA (contador, piscar, vermelho, "corra!"), e mensagens de estoque baixo podem sair pela culatra.
 - Para a LaFouch (corrigido pelo dono 28/11 08:02): o aviso já é verdadeiro e já segue as regras do sistema (o número real, pelas regras de estoque que existem) — nada a mudar nisso. APROVADO: estilo calmo — informação, não alarme (tom secundário, sem cor de alerta, sem contador). NÃO usar "não volta": às vezes a peça volta, o mercado é difícil de prever.
+
+## §38 · Atendente de IA: botão, movimento e abertura (pesquisa 28/11)
+**O que as casas de luxo fazem:** tratam o chat como uma pessoa da casa, não como "suporte": Cartier usa "Live chat — fale com um Embaixador Cartier, quando disponível"; Oliver Peoples fala em "Client Advisor". O atendimento é apresentado como serviço da casa.
+**Movimento (dados):** HubSpot/Greenlit: botão com movimento sutil gera mais conversas que o parado. Recart (teste A/B, várias marcas): "pulinho" no botão deu resultado misto (umas ganharam, outras perderam); fundo animado diminuiu a conversão. Shopify (guia de chat): evitar animação chamativa. → Movimento sutil SIM (para não passar despercebido — o dono tem razão); chamativo (pular, piscar, girar) NÃO.
+**Fin/Intercom (botão de agente de IA):** o movimento é a personalidade do agente — pequenos sinais quando ele está pensando/escrevendo; a cor pega o tom de destaque da página; rejeitaram vidro fosco genérico ("glassmorphism") e degradês porque envelhecem rápido; fecha tocando fora.
+**Regras para a LaFouch:**
+1. A esfera é nossa porque é uma LENTE (vidro + luz = óptica) na cor do logo — não um vidro genérico. Risco anotado: "vidro brilhante" envelhece se virar enfeite; por isso o vidro só existe na esfera, em nenhum outro lugar do site.
+2. Movimento do botão: um reflexo de luz que passa pelo vidro, lento e de tempos em tempos (como luz batendo numa lente) — nunca pulo, giro ou pisca.
+3. Movimento com função: a esfera do topo da conversa "respira" enquanto a atendente escreve (sinal de que está pensando).
+4. Abertura: um gesto só, no padrão da janela de baixo; a página sai de foco e a conversa chega nítida (história da ótica: foco).
+5. A atendente se apresenta como da casa e deixa claro que é IA, sempre com o caminho para uma pessoa (WhatsApp) — luxo e transparência.
+
+## §39 · Lições da esfera do atendente (28/11)
+- Material produzido (vidro, luz) não se desenha com degradê nem se anima com efeito colado por cima (faixa, anel, manchas) — fica enfeite. O movimento tem de ser do próprio objeto.
+- Diminuir a força de um vídeo depois de pronto, comparando com a imagem parada, corta os fios (pedaço forte, pedaço fraco). Depois do vídeo só emenda, recorte e descanso.
+- Flow: com liberdade inventa fios/bolinhas/fumaça; apertado demais anima um fio só; leva comparações ao pé da letra ("fitas de seda" virou fita de verdade; "redemoinho" vira espiral). O que funcionou: CAMADAS — fundo vazio (edição da imagem aprovada, tirando só as linhas finas), fios sozinhos sobre preto animados no Flow (sem óculos para estragar), óculos com os pixels exatos por cima; quadro inicial e final = a própria camada (loop perfeito); prova em números contra a imagem aprovada antes de mostrar.
+- Sentido do giro: horário lê como "pensando/trabalhando" (relógio, indicadores de IA) — escolha do dono (v93).

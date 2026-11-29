@@ -83,3 +83,13 @@ Oficial: nenhuma muda. Teste: faixa fina "TESTE · vNNN" no topo e ícone com a 
 
 ## Não testado
 Estudo e desenho. Nada rodado no simulador nem em aparelho.
+
+## Decisão posterior do dono (28/11 19:24) — OPÇÃO A (registrada pela IDEIAS; o resto acima continua valendo)
+- Um pacote só: o oficial recebe byte a byte o testado. Quem diz "sou o teste" é a CASCA do APK: o de teste abre o app em
+  `https://lafouch-teste` (capacitor.config da variante teste), o oficial em `https://localhost`; `src/01-canal.js` lê
+  `location.hostname` (sem espera, sem rede). O pacote leva as configurações das duas nuvens.
+- A trava da NUVEM passa a ser "o canal teste nunca escreve no projeto real" (01-canal + regras), no lugar de
+  "o APK de teste não contém o identificador do projeto real".
+- Pages: os pacotes ficam numa release `app-zips` (+ teste.json / oficial.json); publicar e promover montam o site do mesmo
+  jeito, num lugar só (`tools/canal.js`); o build-apk.yml deixa de publicar o Pages.
+- O 2º "se é teste" de hoje (`#projteste` em src/97-nuvem.js) passa para o 01-canal.js na fatia 4, com a NUVEM.

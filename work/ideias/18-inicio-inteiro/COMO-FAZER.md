@@ -304,3 +304,170 @@ Estudado com os plugins frontend-design e design-elevation (evitar o "kit de car
 
 ## v56 — Os mais pedidos igual às Novidades (dono 07:57 'grade 1 por 2'): .lfx-grade sai; o bloco usa a MESMA vitrine .lfx-grande (2 por bloco, PC 4, arrasta por bloco, pontinhos; sem pontinho quando há 1 bloco só). Mantidos do v55: linha de aviso reservada e 'Últimas N' discreto. v55 → obsoletos.
 - v56 ajuste (07:58): volta o texto completo 'Últimas 3 unidades', com o estilo discreto.
+
+## v57–v60 · Atendente de IA (esfera) — 28/11
+- v57/v58 (esfera feita em CSS) REPROVADAS pelo dono: degradê vira "bola de plástico"; óculos em traço viraram "∞". Lição: material produzido (vidro, luz) não se desenha com degradê — usa-se imagem produzida, como as fotos.
+- Base do dono: esfera de luz flutuante (atendente-esfera/base-dono-roxa.jpg) e a versão de fundo branco (base-dono-fundo-branco.jpg) — prova de que fundo claro não é desculpa.
+- v59: a imagem do dono recolorida por código (matiz +45°, saturação ×0,8; fundo vira papel #F4EEEC exato). Medido: matiz 326,7° × vinho do logo 325,5°; saturação 0,60 × 0,59.
+- v60: anel claro da borda tirado (máscara em 0,985 do raio: some o "adesivo" sobre fotos escuras); traço dos óculos realçado só na região dos óculos (fica legível em 56 px).
+- Óculos QUADRADOS mantidos (escolha do dono): o redondo já é o ícone do Provador virtual — mesmo símbolo para duas funções confundiria.
+- Botão: imagem 224 px (webp ~9 KB) em .lfat 56 px, mesmo lugar do WhatsApp aprovado (direita 16, baixo 16); luz de dentro respira 7 s (::after, screen); parado com reduzir movimento.
+- Esboços: esboco-18-v60-esfera-celular.jpg e -pc.jpg.
+
+## v61 · Abertura do atendente — 28/11
+- Uma esfera só: ao tocar, a própria esfera voa (curva suave: sobe e depois vai para a esquerda) até o lugar dela no topo da conversa; o botão some enquanto a conversa está aberta (nunca aparece duas vezes). Ao fechar, ela volta ao canto pelo mesmo caminho.
+- A conversa nasce da esfera: abre em círculo a partir dela (clip-path circle), o fundo escurece de leve, e o conteúdo aparece em seguida, de cima para baixo (70 ms entre itens).
+- Uma curva e um tempo para tudo: cubic-bezier(.22,.8,.16,1), 640 ms (regra 17); com "reduzir movimento" abre direto, sem voo.
+- Fecha tocando fora ou Esc. PC: o painel fica no lugar do botão (direita 16, baixo 16).
+- Vídeos: esboco-18-v61-atendente-abrir-celular.mp4, -celular-camera-lenta.mp4, -pc.mp4.
+
+## v62 · Abertura do atendente, versão simples (dono 28/11 11:16) — substitui a v61
+- v61 (esfera voando + abertura em círculo) reprovada: muitas peças se mexendo em direções diferentes = cara de bug. Lição: luxo é contenção; tarefa abre sempre na janela de baixo padrão.
+- Celular: ao tocar, a esfera se apaga no lugar (opacidade + escala 0,92); a janela de baixo sobe igual a todas as outras do site; o conteúdo aparece junto (30% depois). Fechar = o contrário, e a esfera volta a acender no canto.
+- PC: painel no canto do botão aparece subindo 8 px.
+- Mesma curva e tempo (cubic-bezier(.22,.8,.16,1), 640 ms); reduzir movimento = sem animação.
+- Vídeo: esboco-18-v62-atendente-abrir-celular.mp4 (v61 movida para work/obsoletos/).
+
+## v63 · Atendente: reflexo de lente + abertura do foco (dono 28/11 11:23; pesquisa no ESTUDO §38) — substitui v62
+- Botão: no lugar da respiração, um reflexo de luz atravessa o vidro (faixa clara inclinada, screen) uma vez a cada 12 s, ~2 s de passagem (como luz batendo numa lente); nunca pula/gira/pisca. Parado com reduzir movimento.
+- Toque: a luz da esfera acende e ela se apaga no lugar; a página SAI DE FOCO (desfoque 10 px, tom quente leve, sem cinza); a janela de baixo sobe nítida, com um brilho rosé na borda de cima que se desfaz em papel; a esfera do topo acende ao chegar.
+- A atendente escreve: três pontinhos vinho (a esfera do topo respira enquanto escreve) → a saudação. Conversa nova começa só com a saudação + 3 escolhas (Óculos de sol · Para ler · Armação de grau).
+- Fechar (tocar fora/Esc/arrastar): conteúdo some, janela desce, a página volta ao foco, a esfera reacende no canto.
+- Mesma curva e tempo do site. Vídeo: esboco-18-v63-atendente-celular.mp4 (v62 em work/obsoletos/).
+
+## v64 · Atendente: luz líquida de IA + troca de foco (dono 28/11 12:01) — substitui v63
+- v63 reprovada: a faixa de brilho no botão = efeito de jogo; janela subindo = genérica.
+- Botão: a luz de dentro flui como tinta na água (duas camadas de manchas vinho/rosé/pérola girando devagar, 12 s e 17 s, soft-light + screen, recortadas no vidro); vidro e óculos parados e legíveis. Sinal de "pensando": a esfera do topo flui mais rápido (4 s/6 s) enquanto a atendente escreve.
+- Abertura = troca de foco: a janela nasce da esfera (cresce a partir dela, chega desfocada e entra em foco) enquanto a página sai de foco; a esfera do canto se desfaz. Fechar: a janela volta para dentro da esfera, a página volta ao foco, a esfera reaparece. Depois de aberta é a janela de baixo padrão (arrasta/toca fora/Esc).
+- Bug achado e corrigido no esboço: a esfera do topo estava sem posição própria e as manchas de luz vazavam para a janela inteira (cb .lfat precisa de position:relative).
+- Vídeo: esboco-18-v64-atendente-celular.mp4 (v63 em work/obsoletos/).
+
+## v65 · Atendente: anel de luz de IA (dono 28/11 12:07) — substitui v64
+- v64: luz líquida por dentro ficou invisível no tamanho real (cor parecida com o vidro).
+- Botão: anel fino de luz (cometa vinho→rosé→pérola, conic-gradient com máscara de anel + um brilho desfocado por fora) girando em volta da borda, 1 volta a cada 7 s, contínuo. Vidro e óculos parados. É a linguagem que o cliente já lê como IA (Apple Intelligence, Gemini). Esfera do topo: anel a 2,4 s enquanto a atendente escreve. Parado com reduzir movimento.
+- Abertura/fechamento: troca de foco da v64 (mantida).
+- Escolhas iniciais cabem numa linha: Óculos de sol · Para ler · De grau.
+- Vídeo: esboco-18-v65-atendente-celular.mp4 (v64 em work/obsoletos/).
+
+## v66 · Atendente: o movimento é do próprio vidro (simulação antes do vídeo do Flow) — dono 28/11 12:10
+- v65 (anel) reprovado. Causa raiz das 3 tentativas (faixa, luz líquida, anel): movimento feito em código POR CIMA da imagem fotográfica = enfeite separado do objeto. Regra: o movimento tem de ser do próprio material.
+- Simulação: a partir da esfera aprovada, os óculos foram separados (máscara do traço claro) e o miolo do vidro gira devagar (1 volta/12 s) com borda, reflexos da borda e óculos parados; quadros prontos (não CSS).
+- Próximo: vídeo curto no Flow (imagem → vídeo) da esfera aprovada, só a luz de dentro se mexendo; no site: <video> mudo, em repetição, leve; imagem parada para "reduzir movimento".
+- Vídeos: esboco-18-v66-atendente-celular.mp4 e esboco-18-v66-esfera-perto.mp4 (v65 em work/obsoletos/).
+
+## v67 · Esfera sem o brilho vinho em volta (dono 28/11 12:15)
+- Revisão de conflitos: tirado o brilho vinho ao redor (peso a mais sem função); fica só a sombra suave e quente (.05em .1em .24em -.1em #4a2a3a40), a mesma direção de luz das fotos.
+- Regras que ficam: vidro brilhante SÓ na esfera do atendente (é a assinatura); cobrir conteúdo é o mesmo caso do WhatsApp aprovado (o fim de cada página já tem o espaço livre).
+- Animação: vai ser vídeo do Flow (imagem → vídeo) da esfera aprovada, a luz correndo pelos próprios fios; óculos, vidro e borda parados.
+
+## v68–v69 · Menos 3D → círculo plano (dono 28/11 12:19–12:21)
+- v68 (suavizar volume/reflexos da esfera): quase invisível no tamanho real e, de perto, só apaga a luz — descartado (atendente-esfera/esfera-grande-v68*.jpg).
+- v69 (ideia do dono: circunferência no lugar da esfera): óculos separados por máscara e reaplicados; volume tirado por inteiro (luz e cor grandes viram planas); só os fios claros ganham força (detalhe claro ×2,4); recorte em 0,86 do raio (some o reflexo da borda do vidro) com borda fina rosada. Arquivo: atendente-esfera/circulo-c.jpg → esfera-224.webp.
+- Esboço: esboco-18-v69-circulo-plano.jpg. A imagem de partida do vídeo do Flow passa a ser o círculo, se aprovado.
+
+## v70 · Círculo aceso (dono 28/11 12:23)
+- O que faltava no v69 (pelo estudo): a LUZ (o disco apagou e virou moeda), o PESO (maior bloco de vinho denso da página; no site o vinho é detalhe) e a VIDA (vem com o vídeo).
+- Luz nascendo de baixo do centro (pérola-rosé #e2b3c9 → #a14d7e → vinho #7e2f5c só na borda), fios claros ×2,6 por cima; os óculos ficam na parte mais escura (em cima) para manter a leitura. Plano, sem volume. Arquivo: atendente-esfera/circulo-d.jpg.
+- Esboço: esboco-18-v70-circulo-aceso.jpg.
+
+## v71 · A mesma esfera, menos esférica (dono 28/11 12:25–12:26)
+- v70 reprovado: mudou os fios (cor rosa e corte nas pontas). Base dada pelo dono: teste-vinho-perto (a esfera vinho). Pedido: só menos esférica, mais 2D.
+- Feito sem redesenhar nada: tirado só o PERFIL RADIAL (o clareamento/escurecimento igual em volta toda, que é o que dá a cara de bola) da faixa da borda para fora; o que não é simétrico (fios, óculos, faíscas) fica intacto. Névoa de fora tirada; círculo limpo em 0,97 do raio. Óculos realçados como no v60.
+- Arquivo: atendente-esfera/circulo-g2.jpg. Esboço: esboco-18-v71-menos-esferica.jpg.
+- Resultado honesto: no tamanho real continua com cara de bola e ficou mais escuro; o que sobra de 3D é a luz assimétrica (borda escura embaixo à esquerda, brilho à direita), que é parte dos próprios fios — editar a imagem não separa. Caminho: edição no Flow pedindo só 'plano'. Botão voltou para a esfera v60.
+
+## v72–v73 · Círculo plano do Flow corrigido (dono 28/11 12:28–12:31)
+- O dono gerou no Flow o círculo plano a partir da base (atendente-esfera/flow-circulo-plano.jpg): plano de verdade e fios fiéis; veio saturado (matiz 320°, sat 0,75), fundo creme #F4F1EA, borda dupla e óculos finos demais.
+- Correção: matiz +6° e saturação ×0,79 → vinho do logo (326°, 0,59 medidos); fios claros dessaturados para pérola/creme (sem girar o matiz: girar passava pelo azul e fazia arco-íris — bug achado e corrigido); fundo papel exato; recorte em 0,955 do raio (sai a borda dupla); traço dos óculos engrossado só na região dos óculos.
+- Arquivo: atendente-esfera/flow-circulo-final.jpg → esfera-224.webp. Esboço: esboco-18-v73-circulo-corrigido.jpg.
+
+## v74 · Vinho igual ao do logo (dono 28/11 12:32)
+- Medido: o corpo do círculo v73 era #7A315B (mesmo matiz e saturação do logo, mas mais escuro); o logo é #943D6F (CMYK C47 M91 Y29 K8). Clareado só o corpo vinho (brilho ×1,21 onde a saturação é alta) → mediana #943D6F; fios e óculos intactos.
+- Arquivo: atendente-esfera/flow-circulo-final2.jpg → esfera-224.webp. Esboço: esboco-18-v74-cor-do-logo.jpg.
+- Dono 28/11 12:34: "Excelente, agora vamos pro flow" — círculo v74 aceito como imagem de partida do vídeo (atendente-esfera/partida-video-circulo.jpg, 1600×1600, fundo papel).
+
+## v75 · Óculos finos de novo (dono 28/11 12:36: "repare na diferença do óculos")
+- Causa: o reforço do v73/v74 ENGROSSAVA o traço (dilatação) — as plaquetas do nariz viraram garras e a ponte ficou pesada; os óculos da base são de arame fino e delicado.
+- Correção: parte do círculo sem reforço; o traço original só fica mais claro (pérola), sem engrossar; pontinhos e faíscas fora (só traços longos). Imagem de partida do vídeo refeita com ele.
+- Arquivo: atendente-esfera/flow-circulo-final3.jpg; esboço: esboco-18-v75-oculos-fino.jpg.
+
+## v76 · Volta à esfera (dono 28/11 12:37–12:40)
+- Dono: "até agora a esfera tá mais bonita e elegante". Tentativas de 2D (v68–v75 e edição do Flow) perdem a definição: os fios finos e a borda nítida SÃO a elegância (precisão = ótica), não defeito de 3D.
+- Decisão: fica a esfera da base (teste-vinho-papel), óculos originais suaves (sem reforço branco). O excesso de brilho de vidro se suaviza no vídeo ("luz suave, sem reflexos duros").
+- Imagem de partida do vídeo: atendente-esfera/partida-video-esfera.jpg. Os círculos ficam como estudo (atendente-esfera/flow-circulo-*, circulo-*).
+
+## v77 · Esfera animada pelo Flow (dono 28/11 12:45: "quase perfeito eu acho")
+- Vídeo do Flow (Frames, 9:16, 720p, 6 s, 18 créditos): óculos e vidro parados, luz correndo pelos fios; cor medida 327° / 0,57 (logo 325,5° / 0,59). Original: atendente-esfera/flow-video-esfera-original.mp4.
+- Emenda: o último quadro diferia do primeiro (2,4 × a diferença normal entre quadros) → 12 quadros finais misturados nos 12 primeiros = repetição sem pulo (132 quadros, 5,5 s).
+- No site: vídeo 224 px mudo em repetição dentro do círculo de 56 px (mesmo recorte da esfera); imagem parada para "reduzir movimento". Arquivo do botão: atendente-esfera/esfera-loop-224.mp4.
+- Ponto a decidir: no pico (meio do ciclo) os fios cruzam os óculos e eles somem por um instante.
+- Esboços: esboco-18-v77-esfera-animada-site.mp4 e -perto.mp4.
+
+## v78 · Primeira animação, mais suave + descanso (dono 28/11 12:53: "gostei da primeira animação mas ficou extremamente forte")
+- 2º vídeo do Flow (prompt "brilho que desliza pelos fios") reprovado: virou um cometa de luz correndo e cruzando os óculos. Lição: "deslizar/drift" = o modelo cria um ponto viajando; descrever luz que respira no lugar. Arquivo: /mnt/user-data/uploads/f16de1c3-videoplayback_3.mp4 (não guardado).
+- Sobre o 1º vídeo (v77): só a luz que se MOVE fica a 45% (quadro = parado + 0,45 × diferença); óculos e vidro idênticos. No site: luz passa uma vez (5,5 s) e a esfera fica parada 10 s, igual à imagem aprovada; reduzir movimento = sempre parada.
+- Esboços: esboco-18-v78-esfera-suave-site.mp4 e -perto.mp4.
+
+## v79 · Mais suave ainda (dono 28/11 12:54: "quase perfeito, deixa mais suave ainda")
+- Luz que se move a 25% (era 45%); resto igual ao v78 (descanso de 10 s). Arquivo do botão refeito: atendente-esfera/esfera-loop-224.mp4. Esboços: esboco-18-v79-esfera-mais-suave-site.mp4 e -perto.mp4.
+
+## v80 · Fios da direita mais suaves (dono 28/11 12:56: "Muito BOM!" + suavizar os fios de luz da parte direita)
+- Na metade direita (transição suave a partir do meio), o que é mais claro que o entorno (o redemoinho creme) vai 60% em direção à luz média do lugar; os óculos ficam protegidos (máscara do traço fino). Aplicado igual em todos os quadros e na imagem parada.
+- Arquivos do botão: atendente-esfera/esfera-loop-224.mp4 (animação, luz a 25%) e esfera-parada-224.webp (reduzir movimento). Esboços: esboco-18-v80-esfera-final-site.mp4 e -perto.mp4.
+
+## v81 · Luz equilibrada (dono 28/11 12:57–12:58: a luz do canto de baixo à direita forte demais, as outras fracas demais) — substitui v80
+- Parte do v79 (luz que se move a 25%). Mancha marcada pelo dono (centro ~0,78 × 0,68 do quadro): o excesso de claro vai 85% em direção à luz média do lugar; óculos protegidos. Fora da mancha, os fios claros ganham +30% (equilíbrio). Igual em todos os quadros e na imagem parada.
+- Arquivos: atendente-esfera/esfera-loop-224.mp4 e esfera-parada-224.webp. Esboços: esboco-18-v81-esfera-equilibrada-site.mp4 e -perto.mp4 (v80 em work/obsoletos/).
+
+## v82 · Prompt final do vídeo (dono 28/11 13:03–13:04)
+- v81: a mistura parada 75% + vídeo 25% faz a luz andar por caminhos que não são os fios (duas camadas) = remendo. Raiz: o movimento suave tem de nascer no vídeo, com os próprios fios ondulando no lugar.
+- Imagem de partida final: atendente-esfera/partida-video-final.jpg (esfera da base + o equilíbrio de luz do v81 em alta resolução). Mesma imagem no quadro inicial e no final; Frames, 9:16, 720p, 6 s, x1.
+
+## v83 · Vídeo final do Flow (dono 28/11 13:11: "Show, agora só você corrigir") — substitui v77–v81
+- Prompt que funcionou: o do 1º vídeo (luz correndo pelos caminhos dos fios) + BAIXA INTENSIDADE, sem linhas novas, nada cruzando os óculos; partida = partida-video-final.jpg no quadro inicial e final; Frames, 9:16, 720p, 6 s. Lição: pedir 'fios ondulando no lugar' faz o Flow inventar ondas novas; 'deslizar um brilho' vira cometa.
+- Conferido: cor 327,8° / 0,59 (logo 325,5° / 0,59); óculos estáveis (variação do traço ≤ 0,07); emenda último×primeiro = 2× o passo normal → 12 quadros misturados (sem pulo). SEM mistura com imagem parada (o movimento é do próprio vídeo).
+- Site: luz passa uma vez (5,5 s), esfera parada 10 s; reduzir movimento = imagem parada (1º quadro). Arquivos: atendente-esfera/esfera-loop-224.mp4, esfera-parada-224.webp; original: flow-video-final-original.mp4.
+- Esboços: esboco-18-v83-esfera-final-site.mp4 e -perto.mp4 (v77–v81 em work/obsoletos/).
+
+## v84 · Luz da animação mais suave, sem camadas (dono 28/11 13:13)
+- Em CADA quadro do vídeo v83: a luz por cima do fundo vinho fica a 60% e nenhum brilho passa do claro máximo do quadro parado (o que passa é comprimido a 40%); óculos protegidos. Não mistura imagem parada com vídeo: a luz continua andando pelos próprios fios.
+- Arquivos: atendente-esfera/esfera-loop-224.mp4 e esfera-parada-224.webp. Esboços: esboco-18-v84-esfera-luz-suave-site.mp4 e -perto.mp4.
+
+## v85 · Intensidade da luz ~25% (dono 28/11 13:14: 'como aquela vez que deixou 25%') — substitui v84
+- Em cada quadro do v83: onde o quadro fica mais escuro que o parado, entra inteiro (o fio sai do lugar de verdade); o brilho novo que aparece entra a 25%. O 1º quadro (e a imagem parada) fica idêntico ao aprovado; não sobra fio parado 'fantasma' (o erro do v79/v81).
+- Arquivos: atendente-esfera/esfera-loop-224.mp4 e esfera-parada-224.webp. Esboços: esboco-18-v85-esfera-luz-25-site.mp4 e -perto.mp4 (v84 em work/obsoletos/).
+
+## v85 descartado (dono 28/11 13:16: 'a animação corta e não segue os fios')
+- Causa estudada: qualquer redução feita ponto a ponto depois do vídeo (25%, mínimo com o quadro parado, fundo fixo) deixa o mesmo fio com brilhos diferentes conforme passa por cima do que era claro ou escuro no quadro parado → o fio aparece cortado e a luz não acompanha o desenho; a tentativa com fundo fixo ainda esverdeou a luz. Regra: a intensidade tem de vir do próprio vídeo; depois do vídeo só se faz emenda, recorte e descanso.
+- Botão voltou para o vídeo v83 (atendente-esfera/esfera-loop-224.mp4, esfera-parada-224.webp).
+
+## v86 · Vídeo v83 com UMA curva de luz (dono 28/11 13:22)
+- 4º vídeo do Flow (prompt 'quase invisível'): loop ok, mas o movimento mudou (bolinhas viajando, linhas novas) e usou só 2 fios — não usado. O Flow sorteia o movimento a cada geração; o v83 é o que segue os fios.
+- Intensidade sem cortar: uma ÚNICA curva de brilho, igual para todos os pontos e todos os quadros (só os claros acima de 150/255 descem a 45%), aplicada só dentro do vidro com peso fixo. Como a regra não olha o quadro parado, o fio não fica com pedaços fortes e fracos (o erro do v85).
+- Arquivos: atendente-esfera/esfera-loop-224.mp4 e esfera-parada-224.webp. Esboços: esboco-18-v86-esfera-curva-site.mp4 e -perto.mp4.
+
+## v87 · Os próprios fios acendendo, por código (dono 28/11 14:06)
+- Flow: com liberdade inventa fios/bolinhas; apertado anima um fio só. Aqui: mapa dos fios que existem na imagem (só traços compridos; pontinhos e óculos fora), e uma onda de luz creme percorre TODOS ao mesmo tempo, girando no sentido do redemoinho (1 volta em 6 s), entrando e saindo suave (sen²) → 1º e último quadro = a imagem aprovada (loop perfeito). Intensidade ~45% no pico, dentro do próprio traço.
+- Esboços: esboco-18-v87-fios-por-codigo-perto.mp4 (3 voltas) e -site.mp4 (com descanso de 10 s).
+
+## v88 · Os próprios fios se movendo, por código (dono 28/11 15:42) — v87 (acender) reprovado: ele pediu MOVIMENTO
+- Fios separados da imagem em camada própria (mapa do v87; o lugar deles preenchido com o vinho em volta); vidro, fundo e óculos numa camada parada. Os fios deslizam pelo próprio caminho (giro de ±7° em volta do centro, ida e volta) com uma ondulação leve; 6 s por ciclo, contínuo; 1º e último quadro = imagem aprovada (loop perfeito). Sem fios novos, sem bolinhas.
+- Esboços: esboco-18-v88-fios-em-movimento-perto.mp4 e -site.mp4.
+
+## v89–v91 · Botão em camadas (dono 28/11 15:44–16:26)
+- Ideia do dono: separar em camadas e juntar num único botão. Camadas em atendente-esfera/camadas/: 3-oculos.png (pixels exatos dos óculos da esfera aprovada, isolados como peça única — v89 pegava pedaços de fio), 2-fios.png (só as linhas finas de dentro, sem a borda do vidro), 1-fundo-flow.png (esfera vazia).
+- Fundo: Flow 1 tirou também a luz creme (é a iluminação da esfera, não fio) e encolheu a esfera → reprovado (diferença 47). Flow 2 (tirar só as linhas FINAS, manter a luz larga): alinhado em tamanho/posição e corrigida só a luz grande (desfoque 18 px) → limpo, sem sombra dos óculos; junção × esfera aprovada = 8 (escala 0–255).
+- Próximo: vídeo SÓ dos fios sobre preto, com 2-fios como quadro inicial e final; depois juntar fundo + fios em movimento + óculos.
+- Esboço: esboco-18-v91-fundo-limpo.jpg.
+
+## v92 · Camadas juntas: fundo do Flow + fios animados no Flow + óculos exatos (dono 28/11 16:31–16:33)
+- Fios: vídeo do Flow só dos fios sobre preto (partida-fios.png no quadro inicial e final; prompt 'movimento PEQUENO, cada fio no seu lugar, sem fumaça'). 1º vídeo (liberdade demais) virou fumaça espalhada — reprovado.
+- Junção: fios voltam à força e à cor originais (mesma regra para todos os quadros), limitados ao vidro; óculos por cima, sempre os pixels exatos. Prova: quadro 0 × esfera aprovada = 7,9; emenda último×primeiro 0,19 (+ 8 quadros misturados).
+- Esboços: esboco-18-v92-camadas-perto.mp4 e -site.mp4. Camadas e vídeo em atendente-esfera/camadas/.
+
+## v93 · Sentido inverso (dono 28/11 16:35) — o mesmo v92 tocado de trás para frente (começa e termina na imagem aprovada; loop igual). Esboços: esboco-18-v93-sentido-inverso-perto.mp4 e -site.mp4.
+
+## v94 · Interação completa com a atendente (dono 28/11 16:38) — botão = v93 (aprovado: 'vamos de v93')
+- Botão: esfera em camadas, fios no sentido horário (v93), contínuo. Toque → troca de foco (v64): a página sai de foco e a conversa nasce da esfera; a esfera do topo é a mesma animação. Saudação escrita na hora → cliente toca 'Óculos de sol' → a bolha dele entra, as 3 escolhas saem, a esfera do topo gira 2× mais rápido enquanto os 3 pontinhos escrevem → resposta (Céleste, Rosé) + novas escolhas (Ver a Céleste · Provar com a câmera) → fecha tocando fora: a conversa volta para a esfera.
+- Correção achada no esboço: a janela crescia a cada mensagem (pulo); agora altura fixa (64% no celular, 560 px no PC) e as mensagens rolam dentro.
+- Vídeo: esboco-18-v94-atendente-interacao.mp4.

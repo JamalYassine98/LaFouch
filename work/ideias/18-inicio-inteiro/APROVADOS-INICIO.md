@@ -48,3 +48,11 @@ Par de fotos Feminino | Masculino (mesma luz, óculos como estrela, nada nas mã
 | Novidades (era "Acabou de chegar") | v52 | 28/11 07:31 | 2 peças por bloco (PC 4); o cliente arrasta um bloco inteiro de cada vez (a armação sempre inteira); pontinhos mostram o bloco. |
 | Capa sem botão | v54 | 28/11 07:52 | A capa inteira leva à peça; "Ver a peça" vira convite discreto (letra fina + linha fina), igual nas duas lâminas. |
 | Os mais pedidos | v56 | 28/11 08:00 | Mesma vitrine das Novidades (2 por bloco, arrasta por bloco); cartões da mesma altura; 'Últimas N unidades' discreto. |
+
+## Atendente de IA (substitui o botão do WhatsApp) — APROVADO 28/11 16:46 (v94)
+- **Botão:** a esfera de vidro vinho com os óculos quadrados gravados em luz (base do dono, cor do logo #943D6F, fundo papel). Mesmo lugar e tamanho do WhatsApp aprovado (direita 16, baixo 16, 56 px), igual em todas as páginas.
+- **Feito em camadas, juntas num só botão:** fundo (esfera vazia, Flow) + fios (vídeo do Flow só dos fios) + óculos (pixels exatos da esfera aprovada, sempre por cima e firmes). Arquivos: atendente-esfera/botao-final-v93-224.mp4 (≈6 s, loop perfeito) e botao-final-parado-224.webp (reduzir movimento); camadas em atendente-esfera/camadas/.
+- **Animação (v93):** os próprios fios giram devagar no sentido horário, contínuo, sem bolinhas nem fios novos; começa e termina na imagem aprovada.
+- **Toque:** troca de foco — a página sai de foco (desfoque quente) e a conversa nasce da esfera; o botão some enquanto a conversa está aberta (nunca duas esferas). Fecha tocando fora, arrastando ou Esc: a conversa volta para a esfera.
+- **Conversa:** janela de baixo do padrão (altura fixa 64% no celular; painel 400×560 no PC no lugar do botão); topo com a esfera animada + "Atendimento LaFouch · Responde na hora · ou fale com uma pessoa"; a IA escreve a saudação na hora; 3 escolhas (Óculos de sol · Para ler · De grau); enquanto pensa, os 3 pontinhos e os fios da esfera do topo giram 2× mais rápido; caminho para uma pessoa sempre visível ("Falar com uma pessoa no WhatsApp").
+- Esboço aprovado: esboco-18-v94-atendente-interacao.mp4. Estudo: ESTUDO §38. Como foi feito: COMO-FAZER v57–v94.

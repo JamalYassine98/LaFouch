@@ -1,0 +1,76 @@
+"""IDEIAS 19 — provador virtual (site). Esboço sobre os aprovados (faixa das ferramentas, ícone ICP) — CONCEITO em work/esboco/provador/CONCEITO-PROVADOR.md."""
+import base64, os, json
+AQ=os.path.dirname(os.path.abspath(__file__))
+def b64(p): return 'data:image/jpeg;base64,'+base64.b64encode(open(os.path.join(AQ,p),'rb').read()).decode()
+P=[('GR3340','R$ 95'),('GR3345','R$ 90'),('AC1050','R$ 100'),('AC1055','R$ 100'),('BR44145','R$ 110'),('SL2280','R$ 120')]
+T=[('SL2290','R$ 120'),('GR3350','R$ 120'),('SL2250','R$ 110'),('SL2270','R$ 120'),('SL2300','R$ 120')]
+import shutil
+for k,f in [('SL2290','SL2290_503348613.jpg'),('GR3350','GR3350_4116154764.jpg'),('SL2250','SL2250_1471049022.jpg'),('SL2300','SL2300_2388903172.jpg')]:
+    pass
+IM={k:b64(f'p-{k}.jpg') for k,_ in P+T}
+ROSTO=b64('rosto.jpg')
+CSS=r"""
+#prv{position:fixed;inset:0;z-index:2147483600;background:#f4eeec;font-family:Inter,system-ui,sans-serif;color:#2a1f27;overflow:hidden}
+#prv .cam{position:absolute;left:0;right:0;top:0;height:568px;background:#ddd center/cover no-repeat;overflow:hidden}
+#prv .cam::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a1f2766,#2a1f2700 22%,#2a1f2700 70%,#2a1f2740)}
+#prv .vol{position:absolute;left:16px;top:16px;z-index:3;color:#fff;font:500 15px/44px Inter;display:flex;gap:6px;align-items:center;text-shadow:0 1px 6px #0006}
+#prv .tit{position:absolute;left:0;right:0;top:16px;z-index:3;text-align:center;color:#fff;font:400 17px/44px Fraunces,Georgia,serif;letter-spacing:.01em;text-shadow:0 1px 6px #0006}
+#prv .arm{position:absolute;z-index:2;mix-blend-mode:multiply;filter:contrast(1.05)}
+#prv .chip{position:absolute;left:16px;top:484px;z-index:3;display:flex;align-items:center;gap:8px;padding:0 14px;height:36px;border-radius:18px;background:#2a1f2759;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 13px Inter}
+#prv .chip i{width:6px;height:6px;border-radius:50%;background:#f3dbe6}
+#prv .oval{position:absolute;z-index:2;border:1.5px solid #fff9;border-radius:50%}
+#prv .barra{position:absolute;left:16px;right:16px;top:528px;height:2px;border-radius:1px;background:#ffffff40;z-index:3;overflow:hidden}
+#prv .barra b{display:block;height:100%;width:62%;background:#fff}
+#prv .folha{position:absolute;left:0;right:0;top:540px;bottom:0;background:#f4eeec;border-radius:24px 24px 0 0;padding:24px 16px 0}
+#prv h2{margin:0;font:400 23px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em}
+#prv .lin{display:flex;align-items:baseline;justify-content:space-between}
+#prv .lin small{font:400 13px Inter;color:#6b5a66;font-variant-numeric:tabular-nums}
+#prv .fil{display:flex;gap:8px;margin:16px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+#prv .fil span{flex:none;width:72px;height:72px;border-radius:16px;background:#e9dfdc;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px transparent}
+#prv .fil span img{width:60px;mix-blend-mode:multiply}
+#prv .fil span.on{box-shadow:inset 0 0 0 1.5px #943d6f}
+#prv .pc{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;font:400 15px Inter}
+#prv .pc b{font-weight:500}
+#prv .pc a{color:#943d6f;text-decoration:none;font-weight:500}
+#prv .rod{display:flex;align-items:center;gap:6px;margin-top:16px;font:400 12px Inter;color:#6b5a66}
+#prv .fil span.tod{width:96px;flex-direction:column;gap:2px;background:transparent;box-shadow:inset 0 0 0 1px #d6c8c4;font:500 13px/1.25 Inter;color:#943d6f;text-align:center}
+#prv .fil span .pt{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:#943d6f}
+#prv .fil span{position:relative}
+#prv p.txt{margin:8px 0 0;font:400 15px/1.45 Inter;color:#4a3a45}
+"""
+JS=r"""(()=>{const IM=__IM__,P=__P__,T=__T__,R='__R__';
+let s=document.getElementById('prv');if(s)s.remove();s=document.createElement('div');s.id='prv';
+const st=document.createElement('style');st.textContent=`__CSS__`;s.appendChild(st);document.body.appendChild(s);
+const lock='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const cab=`<div class=cam style="background-image:url(${R})"></div><div class=vol>‹ Início</div><div class=tit>Provador</div>`;
+window.__estado=(e,sel=0)=>{
+  const imgW=390, imgH=585, camH=568, k=imgW/390, oy=(imgH*k-camH)/2;
+  const ex=188, ey=218*k-oy;
+  if(e==='lendo'){
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
+    `<div class=oval style="left:${ex-104}px;top:${ey-128}px;width:208px;height:268px"></div>
+     <div class=chip><i></i>Lendo o seu rosto…</div><div class=barra><b></b></div>
+     <div class=folha><h2>Olhe de frente</h2><p class=txt>Em 2 segundos a gente lê o formato e o tamanho do seu rosto e mostra as peças que combinam com você.</p>
+     <div class=rod>${lock}A imagem fica só no seu celular. Nada é enviado.</div></div>`)}
+  if(e==='todas'){
+    const L=P.concat(T), [ref,pr]=L[sel], w=196;
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
+    `<img class=arm src="${IM[ref]}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
+     <div class=chip><i></i>Rosto oval · tamanho ideal</div>
+     <div class=folha><div class=lin><h2>Todas as peças</h2><small>17 · <span style="color:#943d6f">●</span> combinam</small></div>
+     <div class=fil>${L.map(([r],i)=>`<span class="${i===sel?'on':''}">${i<P.length?'<i class=pt></i>':''}<img src="${IM[r]}"></span>`).join('')}</div>
+     <div class=pc><span><b>${ref}</b> · ${pr}</span><a>Ver a peça ›</a></div>
+     <div class=rod>‹ Voltar às que combinam</div></div>`)}
+  if(e==='provando'){
+    const [ref,pr]=P[sel], w=196;
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
+    `<img class=arm src="${IM[ref]}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
+     <div class=chip><i></i>Rosto oval · tamanho ideal</div>
+     <div class=folha><div class=lin><h2>Combinam com você</h2><small>6 de 17</small></div>
+     <div class=fil>${P.map(([r],i)=>`<span class="${i===sel?'on':''}"><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
+     <div class=pc><span><b>${ref}</b> · ${pr}</span><a>Ver a peça ›</a></div>
+     <div class=rod>${lock}A imagem fica só no seu celular. Nada é enviado.</div></div>`)}
+  const f=s.querySelector('.fil');if(f&&window.__desl)f.scrollLeft=window.__desl;
+};return 'ok'})()"""
+out=JS.replace('__IM__',json.dumps(IM)).replace('__P__',json.dumps(P)).replace('__T__',json.dumps(T)).replace('__R__',ROSTO).replace('__CSS__',CSS)
+open(os.path.join(AQ,'provador.js'),'w').write(out); print(len(out)//1024,'KB')

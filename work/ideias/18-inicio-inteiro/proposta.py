@@ -33,7 +33,8 @@ JS = r"""(()=>{const F=__F__, P=__P__, PF=__PF__;
 const css = `
 /* família de cor (dono 26/11 22:17): UMA cor de destaque, a oficial da loja (CMYK C47 M91 Y29 K8 = #943D6F), num lugar só — logo, links, itálicos, botões e detalhes.
    As temáticas de evento ([data-ev]) continuam com as cores delas. */
-:root:not([data-ev]){--ac:#943d6f;--ac2:#943d6f;--logo:url(${F.logo})}
+:root:not([data-ev]){--ac:#943d6f;--ac2:#943d6f;--logo:url(${F.logo});--bg:#f4eeec;--pedra:#e9dfdc;--tinta:#2a1f27}
+html:not([data-ev]) body{background:var(--bg)!important}  /* AMBIENTE B PONTE (aprovado 28/11 07:50): papel = fundo fixo; pedra = fundo das fotos das peças e das folhas; tinta = texto; vinho só em ação (ESTUDO §34–36) */
 #hdst{display:none!important}
 main > .wrap{min-width:0;max-width:100%}#home{min-width:0}  /* as fileiras que deslizam não podem alargar a coluna (itens flex: min-width 0) */
 .lfx-capa{position:relative;overflow:hidden;cursor:pointer;color:#fff}
@@ -62,7 +63,7 @@ main > .wrap{min-width:0;max-width:100%}#home{min-width:0}  /* as fileiras que d
 /* v40 — LaFouch como revista, UMA página só (ESTUDO §29): retrato e peça moram na MESMA folha branca — o que está na mesma região se lê como uma coisa só.
    A foto sangra até as bordas de cima e dos lados da folha; embaixo, no branco da folha, a peça (o branco da foto de estúdio É o branco da folha: a sombra natural fica),
    o nome, a frase e uma linha com a cor e o preço. Sem sombra na folha: papel sobre a mesa. Sem legenda de crédito (repetia o nome). */
-#home .lfx-vf{background:#fff;border-radius:18px;overflow:hidden}
+#home .lfx-vf{background:var(--pedra);border-radius:18px;overflow:hidden}
 #home .lfx-vf .ftv{aspect-ratio:4/5}
 #home .lfx-vf .ftv img{width:100%;height:100%;object-fit:cover;display:block}
 #home .lfx-vf .pag2{display:block;padding:32px 24px 48px;text-align:center;text-decoration:none;color:inherit}
@@ -80,8 +81,9 @@ main > .wrap{min-width:0;max-width:100%}#home{min-width:0}  /* as fileiras que d
 /* CARTÃO DE PEÇA v51 (ESTUDO §28–30; aprovados de 27/11): cada peça numa FOLHA branca — a foto de estúdio já é branca, então ela é o próprio papel
    (saem o multiply e a sombra desenhada embaixo, que flutuava sem chão). Texto do sistema aprovado: o NOME do Semp (Fraunces) e uma linha
    "Cor · preço" — a mesma linha do bloco do Lucien (um lugar só). Sem a descrição técnica ("Redonda rosa"); bolinhas de cor só quando há 2 cores ou mais. */
-#home .hc{display:grid!important;grid-template-columns:1fr;align-items:start;background:#fff!important;border:0!important;border-radius:18px!important;overflow:hidden!important;padding:16px 16px 24px!important}
+#home .hc{display:grid!important;grid-template-columns:1fr;align-items:start;background:var(--pedra)!important;border:0!important;border-radius:18px!important;overflow:hidden!important;padding:16px 16px 24px!important}
 #home .hc .hci{grid-column:1/-1;margin:0 0 16px!important;background:transparent!important;overflow:visible!important;position:relative}
+#home .hc .hci img,#home .lfx-vf .pag2 img{mix-blend-mode:multiply}  /* simula a peça fotografada no fundo pedra (o Semp fará assim) */
 #home .hc .hci img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;transform:none!important}
 #home .hc .hn{display:contents!important}
 #home .hc .lfx-cod{grid-column:1;grid-row:2;font:500 18px/1.2 Fraunces,Georgia,serif;color:#2a1f27;min-width:0}
