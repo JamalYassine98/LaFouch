@@ -1,0 +1,19 @@
+diff -ruN a/src/99c-navegacao-s435.js gerenciar-grupo/b/src/99c-navegacao-s435.js
+--- a/src/99c-navegacao-s435.js	2026-11-29 16:22:37.397919964 -0300
++++ b/src/99c-navegacao-s435.js	2026-11-29 16:26:32.285840413 -0300
+@@ -106,13 +106,12 @@
+     }
+     // ---------- índice do grupo ----------
+     function nvGrpHtml(g) {
+-      var fr = g.frase || g.itens.map(nvNome).join(' · ');
+-      return '<div class="top"><div><h1>' + esc(g.nome) + '</h1><div class="crumb">' + esc(fr) + '</div></div></div>' +
++      return '<div class="top"><div><h1>' + esc(g.nome) + '</h1></div></div>' +
+         '<section class="nvLista" aria-label="Telas do grupo">' +
+         g.itens.map(function (t) {
+           return '<button type="button" class="nvL" data-act="nvIr" data-id="' + t + '"><span class="nvIc">' + ico(t, 22) + '</span><span class="nvTx"><b>' + esc(nvNome(t)) + '</b>' + (GRP_FRASE[t] ? '<small>' + esc(GRP_FRASE[t]) + '</small>' : '') + '</span><i aria-hidden="true">›</i></button>';
+         }).join('') +
+-        '</section><button type="button" class="nvGer" data-act="nvGer">Gerenciar grupo ›</button>';
++        '</section><button type="button" class="nvGer" data-act="nvGer">Gerenciar grupo</button>';
+     }
+     function nvGrpRender() {
+       var el = $('v-grp');

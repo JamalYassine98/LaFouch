@@ -44,7 +44,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 |---|---|---|---|
 | Início | Consertos do Início (26/11): quadrados numa linha, mesma altura, subtítulo curto, plural, espaço 16, › iguais · `work/esboco/inicio/COMO-FAZER-INICIO.md`, `esboco_inicio_1/2/3.jpg` (base: 149n 19/11 e Titan no Início) | **pausa** (dono 27/11 10:37: antes a modularização) | D08 (quadrados, "3 venda(s)") |
 | Início › aviso | IDEIA 28/11 22:43: "Titan · N coisas" vira "Stella · N coisas", com quem pediu | sem esboço | — |
-| Pendências | NENHUM esboço aprovado da tela inteira (só as regras) | precisa de esboço | D07 · D01 (sem "‹ Início") |
+| Pendências | esboço `work/argus/esbocos/pendencias/` (29/11: linhas da família + ponto do 85, frase curta, conserto do "Caixa de hoje não bate", "Fechar o dia?" leva ao fechamento) | esboço pronto — esperando o dono (Fila 110) | D07 · D01 (sem "‹ Início") |
 | Sino / reserva suspeita | 74r v3 · `work/s435/titan/reserva/esboco_74r_*` | v640 | — |
 
 ### Preços (Titan)
@@ -120,7 +120,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 |---|---|---|---|
 | Ajustes | 46d (`work/s435/switch/esboco_46d_ajustes.jpg`) + 89a: Contas ligadas e Este aparelho. **Instagram sem ⌄ FICA** (linha só de estado; "por enquanto não faz nada porque não tenho Instagram", dono 25/11 08:13 e 09:55) | v633 | — |
 | Cópias e nuvem (aberta) | 82 (campos) + 86 v2 (linhas) | v632/v633 | **D06** |
-| Janela "Arquivo de backup" | NENHUM esboço aprovado | precisa de esboço | **D06** |
+| Janela "Arquivo de backup" | esboço `work/argus/esbocos/backup-janela/` (29/11: Exportar e Importar em linhas; sai o Voltar no tempo enxertado) | esboço pronto — esperando o dono (Fila 111) | **D06** |
 | Segurança, Atualização | 83, 86 v2 | v632 | D06 (4e, 4f) |
 
 ## 3. Aprovado como caminho, sem tela ainda (não é para implementar sem o dono)
@@ -131,7 +131,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Elia (29/11 16:15): IA só do dono, para conversar e se aproximar do Senhor, com o versículo do dia (texto exato da tradução escolhida). Sem esboço.
 
 ## 3b. Decisões pendentes do dono (anotadas, sem resposta ainda)
-- "Gerenciar grupo ›" abre janela de baixo: é o APROVADO (48a, navegação 19/11), mas conflita com a regra 16 (tarefa = janela, botão sem ›) — ESBOCO 25/11 10:25.
+- "Gerenciar grupo ›" abre janela de baixo (48a) × regra 16: o dono pediu o esboço da opção "sem ›" (29/11 16:20) → `work/argus/esbocos/gerenciar-grupo/`, Fila 109, esperando o dono.
 - Lote 1 das plantas (dono 25/11 08:13): ficam como hoje a bolinha amarela, Instagram sem ⌄, sem ★, sem rótulo FERRAMENTAS e "Contas" maiúscula — decidido; nada pendente.
 
 ## 4. Não implementar (superados, reprovados, na gaveta) — tudo em work/obsoletos/

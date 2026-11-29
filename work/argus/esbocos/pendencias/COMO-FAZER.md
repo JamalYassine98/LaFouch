@@ -1,0 +1,12 @@
+# Pendências na família (ESBOCO 29/11, ponto 3a; desvio D07) — esperando o dono
+Esboço: `esboco.jpg` (Hoje v641 × Proposta, escuro e claro, celular 407 × 832, a barra de baixo escondida só na foto inteira). Mudança: `mudanca.patch`.
+Aprovados incluídos: 86 v2 (linha de lista), 85 (aviso que fica = ponto da cor do tipo), 83 + 24/11 02:28 (frase embaixo do título sai), L1/L4, regra 16 (› leva a um lugar), 101 cor oficial.
+Comparador (os dois temas iguais): SAI a frase do título, os 12 botões de texto (Ver margem, Ver conta ×2, Ver preços, Conferir, Ver, Completar, Fechar, Ver compras, Fazer, Ver, Ver), a barra colorida da esquerda, "Caixa de hoje não bate", as frases longas do histórico · ENTRA uma linha por aviso (ponto + título + frase curta + ›), "Conferir o caixa · ainda não conferiu", histórico em linhas (título + data). Tocar em cada linha leva ao mesmo lugar do botão de antes (testado: Despesas, Preços para corrigir, Caixa, Ajustes); "Fechar o dia?" leva ao Dashboard › Hoje.
+Como fazer (regra 12):
+1. `src/89-notificacoes.js` `renderNotif`: os cartões com estilo escrito na linha (`style="border-left…"`, botão `.mini p`) saem; cada aviso usa a linha `.nvLista .nvL` (o `lfCabe` já faz a frase caber) com o ponto do tipo (`.ntPt`, 8 px, cor do aviso). O histórico usa linhas finas. Uma função de linha só, que serve as duas listas.
+2. A FRASE curta nasce no próprio aviso (campo `s` curto, numa linha), não cortada na tela: no esboço o corte foi feito na tela só para mostrar.
+3. Lógica (6b): `src/97w-guardiao.js` usava `window.__fechoAlerta()` como "caixa que não bate", mas essa função também devolve a sugestão "Fechar o dia?". Jeito natural: duas funções em `src/98-fechamento.js` — `caixaSemConferir()` (fechamento sem conferência) e `sugereFecharDia()` — e o Titan só lê a primeira. Sai o `__fechoAlerta` de dois sentidos.
+4. "Fechar o dia?" leva ao fechamento (`view` `dia`): hoje o `ACT.fechar` fecha o dia num toque, sem perguntar.
+5. CSS: a cor "principal" é por CLASSE (`.pri`), nunca pelo nome da ação: sai `[data-act="fechar"]` (e conferir `[data-act="clinovo"]`, `#btnAdd`) da regra com `!important` (linha ~1658 do style.css), que pintava de rosa qualquer coisa com essa ação.
+Provas novas no Argus: nenhum botão quebra em 2 linhas (L4 nos botões) · nenhum texto a menos de 8 px de borda/barra vizinha · dois avisos com a mesma frase na mesma tela = falha · cor de ação nunca por `[data-act=…]`.
+Fica para outro passo: o plural "12 produto(s)" (D08, uma função de plural só).

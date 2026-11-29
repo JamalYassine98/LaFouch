@@ -1,0 +1,38 @@
+diff -ruN a/src/59-seguranca.js backup-janela/b/src/59-seguranca.js
+--- a/src/59-seguranca.js	2026-11-29 16:22:37.395030383 -0300
++++ b/src/59-seguranca.js	2026-11-29 16:22:37.444674387 -0300
+@@ -171,14 +171,14 @@
+ 
+   // Cartão único de backup: arquivo manual + cópias automáticas do celular.
+   function backupHtml() {
++    // ESBOÇO (ESBOCO 29/11): a janela é tarefa — linhas da família (86), sem "›" (a ação acontece aqui), estado numa linha só
+     var dias = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : -1,
+-      h =
+-        '<section class="card col"><div><h2 style="margin:0;font-size:16px">Backup</h2></div><div class="hint" style="margin:0">' +
+-        (dias < 0 ? 'Nenhum backup feito ainda.' : 'Último backup: ' + (dias === 0 ? 'hoje' : 'há ' + dias + ' dia(s)') + '.') +
+-        '</div><div style="display:flex;gap:8px"><button class="mini" style="flex:1" data-act="bkexp" aria-label="Exportar backup">Exportar</button><button class="mini" style="flex:1" data-act="bkimp" aria-label="Importar backup">Importar</button></div>' +
+-        (S.bkText ? '<textarea class="in" readonly rows="5" style="width:100%;font-size:12px">' + esc(S.bkText) + '</textarea>' : '');
+-    h += '</section>';
+-    return h;
++      sv = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; },
++      lin = function (act, ic, t, s) { return '<button type="button" class="nvL" data-act="' + act + '"><span class="nvIc">' + sv(ic) + '</span><span class="nvTx"><b>' + t + '</b><small>' + s + '</small></span></button>'; };
++    return '<section class="nvLista">' +
++      lin('bkexp', '<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>', 'Exportar', dias < 0 ? 'nenhum backup ainda' : 'último ' + (dias === 0 ? 'hoje' : 'há ' + nDias(dias))) +
++      lin('bkimp', '<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12"/>', 'Importar', 'trocar os dados pelos de um arquivo') +
++      '</section>' + (S.bkText ? '<textarea class="in" readonly rows="5" style="width:100%;font-size:12px">' + esc(S.bkText) + '</textarea>' : '');
+   }
+ 
+   // ---------- tela de bloqueio
+diff -ruN a/src/97z-voltar-tempo.js backup-janela/b/src/97z-voltar-tempo.js
+--- a/src/97z-voltar-tempo.js	2026-11-29 16:22:37.396436886 -0300
++++ b/src/97z-voltar-tempo.js	2026-11-29 16:22:37.444965639 -0300
+@@ -179,9 +179,4 @@
+     return true;
+   }
+   // entrada em Ajustes › Cópias e nuvem
+-  var _bhVT = backupHtml;
+-  backupHtml = function () {
+-    var h = _bhVT.apply(this, arguments);
+-    return h.replace('<section class="card col">', '<section class="card col"><button type="button" class="vtE' + lkCls(true) + '" data-act="vtAbre"><span><b>Voltar no tempo</b><small>mudanças de produto guardadas neste aparelho</small></span><i>›</i></button>');
+-  };
+   window.__vt = { registra: vtRegistra, log: function () { return VT.log; }, restaura: vtRestaura, pronto: function () { return VT.ok; } };
