@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1795919049.4769368,
+   "r": "Provador virtual parte 1 em rascunho (work/ideias/19-provador); COMO-FAZER-CANAL-DE-TESTE ganhou o registro da opção A (19:24) no fim, sem mudar o aprovado"
+  },
+  {
    "t": 1795898879.905168,
    "r": "Subiu o COMO-FAZER-CANAL-DE-TESTE.md no main (bf835f8) + recado à APP; NUVEM: parte do dono no lafouch-teste concluída (projeto já existia), espera a Fase 3"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795864131.8949292,
    "r": "site incluído no plano modular; fragmentação máxima"
-  },
-  {
-   "t": 1795863902.1132314,
-   "r": "achado: últimas unidades duplicado (limiar 3×2, estilo em 3 camadas)"
   }
  ],
  "leu": 1795918740.814907
