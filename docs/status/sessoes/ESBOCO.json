@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "CLAUDE.md: complementos das regras 2, 6, 7, 8 e 13 (um lugar para cada coisa; backup antes de limpeza) — dono 29/11 15:44–15:52",
- "arquivos": [
-  "CLAUDE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795978467.941872,
+   "r": "CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas"
+  },
   {
    "t": 1795977315.7767265,
    "r": "Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1795889405.4584033,
    "r": "FASE 1: 26 plantas do app, travas de limpeza ligadas; porta rápida revelou 55+5 defeitos de hoje e passou do tempo — decisões ao dono via IDEIAS"
-  },
-  {
-   "t": 1795786723.4203842,
-   "r": "plano de modularização; Fila de implementação pausada (dono 10:37)"
   }
  ],
  "leu": 1795978461.3169315
