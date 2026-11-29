@@ -111,6 +111,9 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .ri .rth{display:block!important;height:96px!important;width:100%!important}
 .scrim.pg .ri .rth img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:left center!important}
 .scrim.pg .ri .lux-n,.scrim.pg .ri .lux-c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* cores nas sugestões = as do cartão aprovado do início (.hsw): anéis de 12 px, 8 entre eles, só com 2 cores ou mais; a linha fica RESERVADA em todo cartão, para a fileira ficar reta */
+.scrim.pg .ri .lux-sw{display:flex;gap:8px;height:12px;margin-top:8px}
+.scrim.pg .ri .lux-sw i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #fff,0 0 0 2px #d9c6d1}
 .scrim.pg .ri .rth{background:transparent!important;border-radius:0!important}
 .scrim.pg .ri img.pf{mix-blend-mode:multiply}
 .scrim.pg .ri small,.scrim.pg .ri>b{display:none!important}
@@ -170,5 +173,5 @@ const rm=$('#relm'); if(rm){rm.scrollLeft=0;
   rm.addEventListener('scroll',()=>{const i=Math.round(rm.scrollLeft/rm.clientWidth);[...q.children].forEach((e,j)=>e.classList.toggle('on',j===i))},{passive:true})}}
 const SEMP={AC1055:['Céleste','Rosé'],GR3340:['Bastien','Ônix'],GR3350:['Clémence','Cristal'],SL2250:['Sabine','Ouro'],SL2255:['Marceau','Grafite'],SL2260:['Juliette','Ônix'],AC1050:['Élise','Ametista'],SL2265:['Colette','Pérola'],SL2285:['Rémy','Ônix'],SL2300:['Inès','Conhaque'],SL2290:['Lucien','Âmbar']};
 $$('.ri').forEach(r=>{if(r.querySelector('.lux-n'))return;const sm=r.querySelector('small');const code=sm?[...sm.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join('').trim():'';const p=(r.querySelector(':scope>b')||{}).textContent||'';const [n,c]=SEMP[code]||[code,''];
- const a=document.createElement('span');a.className='lux-n';a.textContent=n;const b=document.createElement('span');b.className='lux-c';b.textContent=(c?c+' · ':'')+p;r.append(a,b)});
+ const a=document.createElement('span');a.className='lux-n';a.textContent=n;const b=document.createElement('span');b.className='lux-c';b.textContent=(c?c+' · ':'')+p;const w=document.createElement('span');w.className='lux-sw';const cs=(F.relCores||{})[code]||[];if(cs.length>1)w.innerHTML=cs.map(x=>`<i style="background:${x}"></i>`).join('');r.append(a,b,w)});
 })
