@@ -1,3 +1,4 @@
+/* B1 v16 (dono 29/11 12:29: Guardar/Compartilhar ainda amontoados) → os dois sobem para a barra da página, à direita do "‹ voltar" (Apple: voltar na ponta de início da barra, Compartilhar na ponta final; ações da página inteira ficam ali). Na peça de grau, Teste de leitura vem primeiro (descobrir o grau → depois provar) */
 /* B1 v15 (dono 29/11 12:22: o botão do teste briga com o Adicionar; o provador também é ferramenta; carrinho → sacola; a bolinha do número maior que o ícone) → as FERRAMENTAS juntas (Provador virtual · Teste de leitura), em placas de contorno fino, como a faixa de ferramentas aprovada do início; Guardar e Compartilhar numa linha pequena embaixo; ícone de sacola; número da sacola pequeno e só quando há peça */
 /* B1 v14 (dono 29/11 12:17–12:18: o link do teste era miúdo para quem já tem dificuldade de ler; versão escura do logo APROVADA) → Teste de leitura vira botão de contorno na largura toda, 56 px, letra normal 17 px em tinta */
 /* B1 v13 (dono 29/11 12:10: bolinhas discretas como na capa; logo claro demais perto do botão; outro nome no lugar de "Combina com"; armações alinhadas, arrastar por blocos; peça de grau sem o Teste de leitura) */
@@ -68,16 +69,18 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-ferr.um{grid-template-columns:1fr}
 .lx6 .lx-ferr button{display:flex;align-items:center;justify-content:center;gap:12px;height:64px;border:1px solid var(--linha);border-radius:2px;background:transparent;padding:0 12px;font:400 15px/1.2 Inter,sans-serif;color:var(--tinta)}
 .lx6 .lx-ferr svg{width:28px;height:20px;flex:none;display:block;color:var(--acao)}
-/* guardar e compartilhar: secundários, uma linha pequena */
-.lx6 .lx-mini{display:flex;justify-content:center;gap:32px;margin:8px 0 0}
-.lx6 .lx-mini button{display:flex;align-items:center;gap:8px;height:44px;border:0;background:transparent;padding:0;font:400 15px/1 Inter,sans-serif;color:var(--tinta)}
-.lx6 .lx-mini svg{width:20px;height:20px;display:block;flex:none}
+/* guardar e compartilhar = ações da PÁGINA: na barra, à direita do voltar, ícones de traço fino com área de toque de 44 px */
+.scrim.pg .pgbar{display:flex!important;align-items:center!important}
+.lx-barra{margin-left:auto;display:flex;gap:4px;margin-right:-11px}
+.lx-barra button{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;color:#2A1F27;padding:0}
+.lx-barra svg{width:22px;height:22px;display:block}
+.lx-barra svg *{stroke-width:1.2px;vector-effect:non-scaling-stroke}
 /* as outras ações: um grupo só, iguais, sem caixa (ícone em cima, nome embaixo) */
 .lx6 .lx-acoes{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 0}
 .lx6 .lx-acoes button{height:64px;border:0;background:transparent;display:grid;justify-items:center;align-content:center;gap:8px;color:var(--tinta);font:400 13px/1 Inter,sans-serif;padding:0}
 .lx6 .lx-acoes svg{width:24px;height:22px}
 /* detalhes em linhas finas que abrem no lugar */
-.lx6 .lx-linhas{margin:40px 0 0;border-top:1px solid var(--linha)}
+.lx6 .lx-linhas{margin:48px 0 0;border-top:1px solid var(--linha)}
 .lx6 .lx-lin{display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:1px solid var(--linha);font:400 15px/1 Inter,sans-serif}
 .lx6 .lx-lin small{font:400 13px/1 Inter,sans-serif;color:var(--cinza);margin-left:auto;margin-right:16px;font-variant-numeric:tabular-nums}
 .lx6 .lx-lin i{font-style:normal;color:var(--cinza)}
@@ -123,8 +126,7 @@ s.innerHTML=`
 ${cores.length>1?`<div class=lx-rot>Cor<b>${cores[sel].n}</b></div><div class=lx-cores>${cores.map((c,i)=>`<button class="${i==sel?'on':''}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
 ${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx-graus>${F.graus.map((g,i)=>`<button class="${i==(F.grau||1)?'on':''}">${g}</button>`).join('')}</div>`:''}
 <button class=lx-comprar>Adicionar à sacola</button>
-<div class="lx-ferr${F.graus?'':' um'}"><button>${ICP}<span>Provador virtual</span></button>${F.graus?`<button>${ICL}<span>Teste de leitura</span></button>`:''}</div>
-<div class=lx-mini><button>${COR}Guardar</button><button>${ENV}Compartilhar</button></div>
+<div class="lx-ferr${F.graus?'':' um'}">${F.graus?`<button>${ICL}<span>Teste de leitura</span></button>`:''}<button>${ICP}<span>Provador virtual</span></button></div>
 <div class=lx-linhas>
  <div class="lx-lin${F.abre=='peca'?' lx-aberta':''}">A peça<i>${F.abre=='peca'?'⌃':'⌄'}</i></div>${F.abre=='peca'?`<p class=lx-txt>${F.historia}</p>`:''}
  <div class=lx-lin>Detalhes e medidas<small>${m} mm</small><i>⌄</i></div>
@@ -132,6 +134,7 @@ ${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx
  <div class=lx-lin>Retirada e troca<i>⌄</i></div>
 </div>`;
 pgm.prepend(s);
+const pb=$('.scrim.pg .pgbar'); if(pb&&!$('.lx-barra')){const d=document.createElement('div');d.className='lx-barra';d.innerHTML=`<button aria-label="Guardar">${COR}</button><button aria-label="Compartilhar">${ENV}</button>`;pb.appendChild(d)}
 const bb=$('#bagbtn'); if(bb){const sv=bb.querySelector('svg'); if(sv) sv.outerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'; bb.setAttribute('aria-label','Abrir a sacola'); const bd=bb.querySelector('.badge'); if(bd){ if(F.sacola){bd.textContent=F.sacola;bd.classList.remove('lx-zero')} else bd.classList.add('lx-zero') } }
 /* ambiente: o que ainda sai na cor do logo dentro da página (links do rodapé) passa para o vinho profundo — o vinho claro fica só no logo */
 $$('.scrim.pg a, .scrim.pg button').forEach(e=>{const c=getComputedStyle(e).color;if(c=='rgb(148, 61, 111)'||c=='rgb(141, 58, 105)'){e.style.setProperty('color','#5A2443','important');e.style.setProperty('border-color','#5A2443','important')}});
