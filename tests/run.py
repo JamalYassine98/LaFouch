@@ -2341,12 +2341,12 @@ async def main():
             if not ok: falhas.append('pacote ao vivo'); print('        veio', passo1, passo2, passo3, passo4, passo5, c1.stderr[-200:], c2.stderr[-200:], c3.stderr[-200:], rpc.stdout[-600:])
 
             # 28/11 · CANAL DE TESTE, fatia 1 (work/ideias/COMO-FAZER-CANAL-DE-TESTE.md, opção A): o MESMO pacote nos dois apps; quem diz
-            # "sou o teste" é a casca (endereço interno https://lafouch-teste); "se é teste" só em src/01-canal.js;
+            # "sou o teste" é a casca (endereço interno https://lafouch-teste); "se é teste" só em src/nucleo/canal.js;
             # o oficial busca a atualização em /version.json e nunca em /teste/; o teste busca em /teste/
-            # (fatia 4: a nuvem de teste também é escolhida só no 01-canal.js — '#projteste' dos testes de sincronização incluído)
-            fora = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js') and f != '01-canal.js' and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome|lafouch-teste|projteste", open(os.path.join(RAIZ, 'src', f)).read())]
-            cjs = open(os.path.join(RAIZ, 'src', '01-canal.js')).read()
-            rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>{const ap=[];const doc={body:{appendChild:e=>ap.push(e.textContent)},getElementById:()=>null,createElement:()=>({setAttribute(){}}),addEventListener(){}};return new Function('location','document','APP_BUILD','ap',s+';return [APP_CANAL,CANAL.atualiza,CANAL.apk,ap]')({hostname:h},doc,642,ap)};console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', '01-canal.js')], capture_output=True, text=True)
+            # (fatia 4: a nuvem de teste também é escolhida só no src/nucleo/canal.js — '#projteste' dos testes de sincronização incluído)
+            todos_src = sorted(glob.glob(os.path.join(RAIZ, 'src', '**', '*.js'), recursive=True))
+            fora = [os.path.relpath(f, os.path.join(RAIZ, 'src')) for f in todos_src if not f.endswith(os.path.join('nucleo', 'canal.js')) and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome|lafouch-teste|projteste", open(f).read())]
+            rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>{const ap=[];const doc={readyState:'loading',body:{appendChild:e=>ap.push(e.textContent)},getElementById:()=>null,createElement:()=>({setAttribute(){}}),addEventListener(ev,fn){fn()}};return new Function('location','document','APP_BUILD','ap',s+';return [APP_CANAL,CANAL.atualiza,CANAL.apk,ap]')({hostname:h},doc,642,ap)};console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', 'nucleo', 'canal.js')], capture_output=True, text=True)
             byml = open(os.path.join(RAIZ, '.github', 'workflows', 'build-apk.yml')).read()
             apk2 = 'patch-android-canal.py' in byml and 'assembleOficialDebug' in byml and 'assembleTesteDebug' in byml and 'LaFouch-Teste-$N.apk' in byml and 'assembleDebug\n' not in byml
             pg = await pagina()
@@ -2357,7 +2357,7 @@ async def main():
             OF, TE = 'https://jamalyassine98.github.io/LaFouch/', 'https://jamalyassine98.github.io/LaFouch/teste/'
             total += 1
             ok = not fora and rc.returncode == 0 and json.loads(rc.stdout) == [['oficial', OF, 'LaFouch-', []], ['teste', TE, 'LaFouch-Teste-', ['TESTE · v642']], ['oficial', OF, 'LaFouch-', []]] and cv == [OF + 'version.json'] and sem_faixa and apk2
-            print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/01-canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois')
+            print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/nucleo/canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois')
             if not ok: falhas.append('canal de teste'); print('        veio', fora, rc.stdout[-400:], rc.stderr[-300:], cv, sem_faixa, apk2)
 
             # 28/11 · CANAL DE TESTE, fatia 4: relatório de erro SÓ no "LaFouch Teste" (abre em https://lafouch-teste) → login anônimo e

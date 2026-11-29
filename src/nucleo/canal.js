@@ -7,7 +7,7 @@
   //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
   //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
-  //   dado de cliente) · relatorio = gravar erro + tela na área de testes (src/97-relatorio.js), só no teste
+  //   dado de cliente) · relatorio = gravar erro + tela na área de testes (src/nucleo/relatorio.js), só no teste
   // A nuvem de teste também vale quando o endereço tem #projteste (lido uma vez na abertura): é o que os testes da sincronização
   // (tests/sync-*.py) usam no navegador — sem trocar o canal da atualização nem a faixa.
   var NUVEM_LOJA = { p: 'lafouch-2f6bd', k: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' };
@@ -27,5 +27,6 @@
       f.textContent = 'TESTE · v' + APP_BUILD;
       document.body.appendChild(f);
     };
-    if (document.body) canalFaixa(); else document.addEventListener('DOMContentLoaded', canalFaixa);
+    // o núcleo roda antes do resto do app (o número da versão ainda não existe): a faixa entra quando a página termina de carregar
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canalFaixa); else setTimeout(canalFaixa, 0);
   }

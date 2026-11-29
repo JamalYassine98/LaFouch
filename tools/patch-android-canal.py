@@ -2,7 +2,7 @@
 """Canal de teste, fatia 3 (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md, opção A): o MESMO projeto Android gera os DOIS apps.
   oficial = com.lafouch.app (como sempre)
   teste   = com.lafouch.app.teste — instala AO LADO do oficial (outro armazenamento), nome "LaFouch Teste", ícone com a marca T e
-            abre o app no endereço interno https://lafouch-teste: é por ele que o src/01-canal.js sabe que é o teste
+            abre o app no endereço interno https://lafouch-teste: é por ele que o src/nucleo/canal.js sabe que é o teste
             (o pacote do app é o mesmo nos dois).
 Roda DEPOIS do `npx cap sync android` (o sync reescreve a configuração do main; a do teste mora em src/teste/ e fica).
 Uso: python3 tools/patch-android-canal.py android"""
