@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "App Android de teste com.lafouch.app.teste no lafouch-teste + google-services.json",
+ "arquivos": [
+  ".github/workflows/app-android-teste.yml"
+ ],
  "ultimas": [
   {
    "t": 1795901805.4466722,
@@ -44,5 +46,5 @@
    "r": "VIP só com e-mail (dono 24/11). Testes 25/25 ok. Não publicado."
   }
  ],
- "leu": 1795901348.6150231
+ "leu": 1795918703.4540825
 }

@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Canal de teste · fatia 1 feita (7e2d62cb, ramo); próxima: fatia 2 (publicar-app.yml só em /teste/ + promover-app.yml) | .github/workflows/publicar-app.yml |
+| NUVEM | App Android de teste com.lafouch.app.teste no lafouch-teste + google-services.json | .github/workflows/app-android-teste.yml |
 | SITE | Ícone da conta no menu centralizado (aprovado e implementar, dono 26/11 06:55) | catalogo/index.html, catalogo/version.json, docs/SITE-COMO-FUNCIONA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
