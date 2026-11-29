@@ -6,9 +6,18 @@
   var APP_CANAL = location.hostname === 'lafouch-teste' ? 'teste' : 'oficial';
   //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
+  //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
+  //   dado de cliente) · relatorio = gravar erro + tela na área de testes (src/97-relatorio.js), só no teste
+  // A nuvem de teste também vale quando o endereço tem #projteste (lido uma vez na abertura): é o que os testes da sincronização
+  // (tests/sync-*.py) usam no navegador — sem trocar o canal da atualização nem a faixa.
+  var NUVEM_LOJA = { p: 'lafouch-2f6bd', k: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' };
+  var NUVEM_TESTE = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
+  var CANAL_NUVEM_TESTE = APP_CANAL === 'teste' || /projteste/.test(location.hash);
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false };
+    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, relatorio: true }
+    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, relatorio: false };
+  CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
+  CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
     var canalFaixa = function () {
       if (document.getElementById('canalFaixa')) return;

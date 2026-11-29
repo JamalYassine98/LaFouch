@@ -2343,8 +2343,8 @@ async def main():
             # 28/11 · CANAL DE TESTE, fatia 1 (work/ideias/COMO-FAZER-CANAL-DE-TESTE.md, opção A): o MESMO pacote nos dois apps; quem diz
             # "sou o teste" é a casca (endereço interno https://lafouch-teste); "se é teste" só em src/01-canal.js;
             # o oficial busca a atualização em /version.json e nunca em /teste/; o teste busca em /teste/
-            # (a nuvem de teste ainda escolhe por '#projteste' no src/97-nuvem.js: passa para o 01-canal.js na fatia 4, e aí esta trava inclui 'lafouch-teste')
-            fora = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js') and f != '01-canal.js' and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome", open(os.path.join(RAIZ, 'src', f)).read())]
+            # (fatia 4: a nuvem de teste também é escolhida só no 01-canal.js — '#projteste' dos testes de sincronização incluído)
+            fora = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js') and f != '01-canal.js' and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome|lafouch-teste|projteste", open(os.path.join(RAIZ, 'src', f)).read())]
             cjs = open(os.path.join(RAIZ, 'src', '01-canal.js')).read()
             rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>{const ap=[];const doc={body:{appendChild:e=>ap.push(e.textContent)},getElementById:()=>null,createElement:()=>({setAttribute(){}}),addEventListener(){}};return new Function('location','document','APP_BUILD','ap',s+';return [APP_CANAL,CANAL.atualiza,CANAL.apk,ap]')({hostname:h},doc,642,ap)};console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', '01-canal.js')], capture_output=True, text=True)
             byml = open(os.path.join(RAIZ, '.github', 'workflows', 'build-apk.yml')).read()
@@ -2359,6 +2359,44 @@ async def main():
             ok = not fora and rc.returncode == 0 and json.loads(rc.stdout) == [['oficial', OF, 'LaFouch-', []], ['teste', TE, 'LaFouch-Teste-', ['TESTE · v642']], ['oficial', OF, 'LaFouch-', []]] and cv == [OF + 'version.json'] and sem_faixa and apk2
             print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/01-canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois')
             if not ok: falhas.append('canal de teste'); print('        veio', fora, rc.stdout[-400:], rc.stderr[-300:], cv, sem_faixa, apk2)
+
+            # 28/11 · CANAL DE TESTE, fatia 4: relatório de erro SÓ no "LaFouch Teste" (abre em https://lafouch-teste) → login anônimo e
+            # documento em relatorios/ do lafouch-teste (id <uid>_<hora>_<0-19>, campos da regra, hora do servidor); no máximo 20 por hora;
+            # o mesmo erro em seguida conta 1; o oficial não manda nada e fala com a loja; o teste nunca fala com o projeto da loja
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
+            rel_res = {}
+            for host in ('lafouch-teste', 'localhost'):
+                ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+                pedidos = []
+                async def pega(route, *_, pedidos=pedidos):
+                    u = route.request.url; pedidos.append((u.split('?')[0] + ('?key=' + u.split('key=')[1][:13] if 'key=' in u else ''), route.request.post_data or ''))
+                    if 'accounts:signUp' in u: await route.fulfill(status=200, content_type='application/json', body=json.dumps({'localId': 'uidT', 'idToken': 'tok', 'refreshToken': 'rt', 'expiresIn': '3600'}))
+                    else: await route.fulfill(status=200, content_type='application/json', body='{}')
+                await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), pega)
+                await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+                pr = await ctx_r.new_page()
+                await pr.goto('http://%s:%d/index.html#test' % (host, PORTA)); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(800)
+                await pr.evaluate("""async () => { const w = t => new Promise(r => setTimeout(r, t));
+                    for (let i = 0; i < 2; i++) setTimeout(() => { throw new Error('quebrou igual'); }, 0);
+                    await w(300); for (let i = 0; i < 24; i++) { setTimeout(() => { throw new Error('quebrou ' + i); }, 0); await w(70); } await w(1500); }""")
+                rel_res[host] = [x for x in pedidos]
+                await ctx_r.close()
+            await bt.close()
+            com = [json.loads(d) for u, d in rel_res['lafouch-teste'] if u.endswith('documents:commit')]
+            ids = [c['writes'][0]['update']['name'].rsplit('/', 1)[1] for c in com]
+            hora = int(time.time() // 3600)
+            f0 = com[0]['writes'][0] if com else {}
+            campos = sorted((f0.get('update') or {}).get('fields', {}).keys())
+            rel_ok = (len(com) == 20 and all(re.match(r'^uidT_(%d|%d)_(1?[0-9])$' % (hora, hora + 1), i) for i in ids) and len(set(ids)) == 20
+                      and all('lafouch-teste' in u for u, d in rel_res['lafouch-teste'] if 'firestore' in u) and all('key=AIzaSyDifvgzl' in u for u, d in rel_res['lafouch-teste'] if 'accounts:' in u)
+                      and not any('lafouch-2f6bd' in u for u, d in rel_res['lafouch-teste'])
+                      and campos == ['acao', 'aparelho', 'canal', 'erro', 'foto', 'pilha', 'tela', 'v'] and f0['update']['fields']['canal'] == {'stringValue': 'teste'}
+                      and f0.get('updateTransforms') == [{'fieldPath': 'ts', 'setToServerValue': 'REQUEST_TIME'}] and f0.get('currentDocument') == {'exists': False}
+                      and sum(1 for c in com if 'quebrou igual' in c['writes'][0]['update']['fields']['erro']['stringValue']) == 1
+                      and not any('relatorios' in d or 'accounts:signUp' in u for u, d in rel_res['localhost'].__iter__()))
+            total += 1
+            print(('  ok  ' if rel_ok else ' FALHA ') + 'relatório de erro: só no LaFouch Teste, na nuvem de teste (login anônimo, campos da regra, hora do servidor), no máximo 20 por hora, repetido conta 1; o oficial não manda nada')
+            if not rel_ok: falhas.append('relatório de erro'); print('        veio', len(com), ids[:3], campos, [u for u, d in rel_res['localhost']][:5])
 
             # Reserva do site no app: pagar/recusar/liberar chamam a função; entrega baixa o estoque e registra a venda sozinha
             pg = await pagina()
