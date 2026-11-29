@@ -35,3 +35,4 @@
 - Alinhamento medido: foto, botão, Grau e Comprar em 15–375 (margem 16). Desalinhado era o estado 'grau' (folha subida sobre os selos) — saiu.
 - grau-peca.js monta o Grau com a mesma marcação do site (grauSec), porque o catálogo de teste não tem peça de leitura. Esboço: esboco-19-parte3-leitura.jpg.
 - 09:32 (dono recomendou): Grau logo abaixo da Cor (as duas escolhas juntas, perto da foto e do Provador virtual); sai o Grau de perto das Medidas (um lugar só). Medido: margem 16. esboco-19-parte3-leitura.jpg refeito.
+- 29/11 09:40 Redesenho de luxo (dono: refazer as duas páginas, fica/sai/refaz) — Parte A inventário: luxo/inventario-A1-peca.jpg (20 itens) e luxo/inventario-A2-provador.jpg (19 itens), com achados medidos (luxo/cap.py + inv.js medem letra, raios, traço dos ícones, transições). Próximo: B (telas paradas Hoje × Proposta), C (movimento e toque).
