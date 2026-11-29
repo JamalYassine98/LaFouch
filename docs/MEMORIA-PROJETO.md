@@ -3921,3 +3921,5 @@ Testar TUDO, com muita calma, antes de dizer que está pronto ou de publicar: ca
 - 29/11/2026 17:18 · DONO: a ELIA é mulher (voz feminina, calma e baixa). Símbolos: pode ser um pedido ÚNICO no Flow com os seis numa folha (IDENTIDADES.md), só para os ícones.
 
 - 29/11/2026 17:21–17:22 · DONO: os símbolos abstratos não ficaram claros; ele imaginava a colmeia 'meio humanoide' → retratos de androides elegantes e tecnológicos, mesma série, cor e símbolo de cada um no visual (pedido único do Flow em work/argus/esbocos/mesa-stella/IDENTIDADES.md). A Mochi do teste de leitura é um 'disfarce' por enquanto: ele vai reformular depois; a Laulinet ganha visual novo.
+
+- 29/11/2026 17:23 · DONO: LAULINET É a Mochi (a mesma) — 'Mochi' é o apelido carinhoso, mais fácil de lembrar; 'Laulinet' é o nome verdadeiro e diz a função dela. O mesmo vale para Lulinet = Luna. O desenho atual da Mochi no teste de leitura é o 'disfarce' dela por enquanto.
