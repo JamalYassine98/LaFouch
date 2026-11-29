@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa da S.T.E.L.L.A v2: mesa tecnológica + Argus e Elia (dono 29/11 17:03)",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella"
+ ],
  "ultimas": [
   {
    "t": 1795981493.3267336,
@@ -44,5 +46,5 @@
    "r": "falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila"
   }
  ],
- "leu": 1795980848.929987
+ "leu": 1795982641.209814
 }

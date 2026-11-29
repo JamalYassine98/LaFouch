@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Mesa da S.T.E.L.L.A v2: mesa tecnológica + Argus e Elia (dono 29/11 17:03) | work/argus/esbocos/mesa-stella |
 
 ## Fila
 
