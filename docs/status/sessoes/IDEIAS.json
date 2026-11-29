@@ -1,7 +1,9 @@
 {
  "nome": "IDEIAS",
- "agora": "",
- "arquivos": [],
+ "agora": "Provador: parte A — inventário luxo (página da peça + provador)",
+ "arquivos": [
+  "work/ideias/19-provador"
+ ],
  "ultimas": [
   {
    "t": 1795955720.9907732,
@@ -44,5 +46,5 @@
    "r": "celular de testes aprovado"
   }
  ],
- "leu": 1795927981.8125687
+ "leu": 1795955757.7943583
 }
