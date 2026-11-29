@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "quadro STELLA dos retratos",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos"
+ ],
  "ultimas": [
   {
    "t": 1795987720.1307473,
