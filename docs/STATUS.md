@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | APP-MAPA.md atualizado até hoje como lugar único dos aprovados do app (pedido do dono 18/11; sim 29/11 15:00) | docs/APP-MAPA.md, work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md |
 
 ## Fila
 

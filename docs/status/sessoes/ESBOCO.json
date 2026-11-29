@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "APP-MAPA.md atualizado até hoje como lugar único dos aprovados do app (pedido do dono 18/11; sim 29/11 15:00)",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md"
+ ],
  "ultimas": [
   {
    "t": 1795973968.3753788,
@@ -44,5 +47,5 @@
    "r": "esboço Titan mercado (câmbio + preços luxo) pronto; item da nuvem na Fila"
   }
  ],
- "leu": 1795972820.7707837
+ "leu": 1795975283.19746
 }
