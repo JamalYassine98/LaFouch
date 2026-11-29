@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Elia com espaço acima",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos"
+ ],
  "ultimas": [
   {
    "t": 1795987872.3868127,

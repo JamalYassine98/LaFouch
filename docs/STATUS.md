@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Elia com espaço acima | work/argus/esbocos/mesa-stella/retratos |
 
 ## Fila
 
