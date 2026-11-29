@@ -250,6 +250,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 10:45 — IDEIAS: B1 v7 Lucien — esperando o dono
 - 29/11 10:44 — ESBOCO: falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila
 - 29/11 10:25 — IDEIAS: B1 v6 refeita (Lucien) — esperando o dono
 - 29/11 10:16 — IDEIAS: B1 v5 da página da peça (ESTUDO §42) — esperando o dono
@@ -261,7 +262,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 01:58 — IDEIAS: Provador partes 2 e 3 — esboço pronto, esperando o dono (Fila 33); tudo enviado ao GitHub
 - 29/11 00:00 — IDEIAS: Canal de teste do SITE aprovado (23:59) → recados SITE/APP/NUVEM; work/ideias/CONTINUAR-AQUI.md para a troca de conta (falta o push, com autorização do dono)
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
-- 28/11 23:24 — IDEIAS: Provador virtual parte 1 em rascunho (work/ideias/19-provador); COMO-FAZER-CANAL-DE-TESTE ganhou o registro da opção A (19:24) no fim, sem mudar o aprovado
 - 28/11 23:21 — ESBOCO: conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP
 - 28/11 22:10 — ESBOCO: aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM
 - 28/11 19:04 — ESBOCO: plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo
