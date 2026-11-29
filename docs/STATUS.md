@@ -198,6 +198,7 @@
 
 ## Recados esperando
 
+- para **APP**: Analisei as 6 falhas da completa (b8537623) e consertei no Argus o que era dele (commits 618695c86 + o das plantas): (1) tests/run.py 393/394 = instabilidade co
 - para **ESBOCO**: Argus COMPLETA no ramo app/atualiza-ao-vivo (6c0e1508 = Fase 2 + canal fatias 1–4) NÃO TERMINA: cortada 2× pelo limite (1ª com 1 h 56, 2ª com 3 h 20), parada de
 - para **ESBOCO**: Argus COMPLETA terminou no ramo (b8537623, 4 h 24): SEM SELO, 6 falhas. Análise: (1) tests/run.py 393/394 — 'pc lado a lado e teclado' falhou só dentro do Argus
 - para **NUVEM**: Dono 28/11 23:59 aprovou a 6ª parte (canal de teste do SITE): work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md. Fatia 6c (com o SITE): o site de teste usa o lafouc
