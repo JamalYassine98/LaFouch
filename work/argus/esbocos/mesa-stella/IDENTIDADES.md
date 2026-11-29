@@ -16,7 +16,14 @@ Fichas **aprovadas pelo dono em 29/11 17:14** ("todos estão corretos… vamos p
 - Vozes: cada um com voz própria, no PC do dono (28/11). A Laulinet tem as falas da Mochi do teste de leitura como base.
 - Falta o dono dizer: a voz da Elia é feminina ou masculina.
 
-## Pedidos para o Google Flow (Nano Banana Pro) — colar exatamente
+## Pedido ÚNICO para o Google Flow (dono 29/11 17:17: "não dá pra fazer um único prompt?") — o preferido
+Uma folha com os seis juntos: sai tudo da mesma família (mesmo traço, mesmo tamanho), como a folha de opções do ícone do Provador.
+```
+A refined icon sheet of six minimal luxury emblems arranged in a 3 by 2 grid on a deep charcoal background (#141414), each emblem centered in its own square with generous empty space. All six drawn in the same style: one continuous thin line (monoline, hairline stroke), same stroke weight, same size, elegant and technological, like a high-end watch brand. Perfect symmetry, no text, no letters, no gradients, no 3D, no shadows, no glow, flat. Top row, left to right: 1) a perfect circle made of small evenly spaced open eyes, cool silver; 2) a slender classical column with a simple capital and base, antique gold; 3) a four-pointed star sparkle with long fine rays, soft rosé. Bottom row, left to right: 4) a thin crescent moon facing right, pearl white; 5) a round reading lens with a short handle, soft pink, the moon and the lens look like two halves of the same circle; 6) a small calm flame rising from a simple oil lamp, light gold.
+```
+Ordem na folha: 1 Argus · 2 Titan · 3 Semp · 4 Lulinet · 5 Laulinet · 6 Elia.
+
+## Pedidos um por um (reserva, se algum símbolo da folha não sair bom)
 Fazer os seis com o MESMO começo, para saírem da mesma família. Gerar 4 opções de cada; escolher uma; depois ela é redesenhada em vetor.
 
 Começo comum (vem antes de cada símbolo):
