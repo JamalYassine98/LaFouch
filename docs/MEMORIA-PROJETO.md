@@ -3887,3 +3887,5 @@ Testar TUDO, com muita calma, antes de dizer que está pronto ou de publicar: ca
 - REPROVADO/aprendido: "Comprar liso" já era reprovado (13/11) e eu repropus — conferir reprovados antes; favoritar ao lado do comprar (não); legenda "Ele usa…" na galeria (inútil); indicador "1/3" e fileira de nomes (usar as bolinhas que o site já tem); beirada da próxima foto (feia); carrossel que passa sozinho (Nielsen: não).
 - Regra nova do dono (memória): toda proposta com o PORQUÊ e a FONTE de cada escolha; perguntas do dono = dúvidas a responder, não ordens de mudar. Estudos: work/ideias/16-padrao-luxo/ESTUDO.md §40–§43.
 - Próximo (combinado 13:14): em partes, cada uma com inventário → desenho: 1 provador (B2), 2 catálogo, 3 sacola + pagamento ("carrinho" → "sacola"), 4 Minha conta.
+
+- 29/11 14:00 · ESBOCO: troca de conta do dono → work/s435/CONTINUAR-AQUI.md (onde parei: plano do app Partes 1–3 publicadas v632–v634; conferência em conf634; PENDENTE a reclamação do dono de 24/11 02:28 — botões desalinhados, telas diferentes dos esboços, voltar não funciona — descrita em texto, prints fora do repositório público).
