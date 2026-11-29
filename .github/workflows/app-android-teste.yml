@@ -1,0 +1,58 @@
+name: App Android do projeto de teste
+
+# 28/11/2026 (NUVEM; dono 23:17): cria no lafouch-teste (só nele) o app Android com.lafouch.app.teste, se ainda não existe,
+# e entrega o google-services.json dele como artefato (o dono guarda no segredo GOOGLE_SERVICES_JSON_TESTE). Só quando chamado.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: nuvem-teste
+  cancel-in-progress: false
+
+jobs:
+  app:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conta do teste
+        id: conta
+        run: |
+          P=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['provedor'])")
+          C=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['conta_publica'])")
+          [ "$C" = github-publica@lafouch-teste.iam.gserviceaccount.com ] || { echo "conta do teste não configurada"; exit 1; }
+          echo "provedor=$P" >> "$GITHUB_OUTPUT"; echo "conta=$C" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ steps.conta.outputs.provedor }}
+          service_account: ${{ steps.conta.outputs.conta }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Criar (se não existe) e baixar a configuração
+        run: |
+          set -e
+          F="npx --yes firebase-tools"
+          PK=com.lafouch.app.teste
+          ID=$($F apps:list ANDROID --project lafouch-teste --json | python3 -c "import json,sys;a=[x['appId'] for x in json.load(sys.stdin).get('result',[]) if x.get('packageName')=='$PK'];print(a[0] if a else '')")
+          if [ -z "$ID" ]; then $F apps:create ANDROID "LaFouch Teste" --package-name "$PK" --project lafouch-teste --non-interactive; fi
+          ID=$($F apps:list ANDROID --project lafouch-teste --json | python3 -c "import json,sys;a=[x['appId'] for x in json.load(sys.stdin).get('result',[]) if x.get('packageName')=='$PK'];print(a[0])")
+          mkdir -p "$RUNNER_TEMP/gs"
+          $F apps:sdkconfig ANDROID "$ID" --project lafouch-teste --out "$RUNNER_TEMP/gs/google-services.json"
+          python3 - "$RUNNER_TEMP/gs/google-services.json" <<'PY'
+          import json,sys
+          g=json.load(open(sys.argv[1]))
+          assert g['project_info']['project_id']=='lafouch-teste', 'não é o projeto de teste'
+          assert any(c['client_info']['android_client_info']['package_name']=='com.lafouch.app.teste' for c in g['client']), 'pacote errado'
+          print('ok: lafouch-teste / com.lafouch.app.teste')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-services-teste
+          path: ${{ runner.temp }}/gs/google-services.json
+          retention-days: 1
