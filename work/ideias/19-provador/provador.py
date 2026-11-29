@@ -8,6 +8,7 @@ import shutil
 for k,f in [('SL2290','SL2290_503348613.jpg'),('GR3350','GR3350_4116154764.jpg'),('SL2250','SL2250_1471049022.jpg'),('SL2300','SL2300_2388903172.jpg')]:
     pass
 IM={k:b64(f'p-{k}.jpg') for k,_ in P+T}
+for r in ['AC1055','GR3340','GR3345','BR44145']: IM['C'+r]=b64(f'cmp-{r}.jpg')
 for a in [5,25,45,325,345]: IM[f'G{a}']=b64(f'g-BR44140-{a}.jpg')
 ROSTO=b64('rosto.jpg')
 CSS=r"""
@@ -56,6 +57,15 @@ CSS=r"""
 #prv .neg-p small{font:400 12px Inter;color:#6b5a66;display:flex;gap:8px;align-items:center}
 #prv .vol.cl,#prv .tit.cl{color:#2a1f27;text-shadow:none}
 #prv a.lk{display:inline-block;margin-top:16px;color:#943d6f;font:500 15px Inter;text-decoration:none}
+#prv .cmpc{position:absolute;right:16px;top:484px;z-index:3;display:flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#f4eeec;color:#943d6f;font:500 13px Inter}
+#prv .pc .ac{display:flex;gap:16px}#prv .pc .ac a.g{color:#2a1f27;font-weight:400}
+#prv .grd{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:80px 16px 24px}
+#prv .grd figure{margin:0}#prv .grd img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
+#prv .grd figcaption{margin-top:8px;font:400 13px/1.4 Inter;color:#6b5a66}
+#prv .grd figcaption b{display:block;font:500 15px Inter;color:#2a1f27}
+#prv .grd figcaption a{color:#943d6f;font-weight:500;text-decoration:none}
+#prv .topo{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;font:400 19px Fraunces,Georgia,serif;border-bottom:1px solid #e3d8d5}
+#prv .topo span{position:absolute;left:16px;font:500 15px Inter;color:#943d6f}
 #prv p.txt{margin:8px 0 0;font:400 15px/1.45 Inter;color:#4a3a45}
 """
 JS=r"""(()=>{const IM=__IM__,P=__P__,T=__T__,R='__R__';
@@ -104,6 +114,21 @@ window.__estado=(e,sel=0)=>{
      <p class=txt>Veja cada peça girando e com as medidas. Para provar no rosto, é só permitir a câmera.</p>
      <div class=fil>${P.map(([r],i)=>`<span><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
      <a class=lk>Permitir a câmera ›</a></div>`)}
+  if(e==='peca'){
+    const L=[['AC1055','R$ 100'],...P.filter(([r])=>r!=='AC1055')], [ref,pr]=L[sel], w=196;
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab.replace('‹ Início','‹ AC1055')+
+    `<img class=arm src="${IM[ref]}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
+     <div class=chip><i></i>Rosto oval · tamanho ideal</div><a class=cmpc>Comparar (3) ›</a>
+     <div class=folha><div class=lin><h2>Esta e as que combinam</h2><small>6 de 17</small></div>
+     <div class=fil>${L.map(([r],i)=>`<span class="${i===sel?'on':''}"><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
+     <div class=pc><span><b>${ref}</b> · ${pr}</span><span class=ac><a class=g>Guardada ✓</a><a>Ver a peça ›</a></span></div>
+     <div class=rod>${lock}As fotos guardadas ficam só no seu celular e somem ao sair.</div></div>`)}
+  if(e==='comparar'){
+    const C=[['AC1055','R$ 100','48 · 21 · 145'],['GR3340','R$ 95','52 · 19 · 145'],['GR3345','R$ 90','54 · 17 · 140']];
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',
+    `<div class=topo><span>‹ Provador</span>Comparar</div>
+     <p class=txt style="position:absolute;top:72px;left:16px;font-size:13px;color:#6b5a66">3 guardadas · medidas: lente · ponte · haste</p><div class=grd style="padding-top:104px">${C.map(([r,p,m])=>`<figure><img src="${IM['C'+r]}"><figcaption><b>${r} · ${p}</b>${m} mm<br><a>Ver a peça ›</a> &nbsp; <span>Tirar</span></figcaption></figure>`).join('')}</div>
+     <div class=rod style="position:absolute;left:16px;bottom:24px">${lock}As fotos ficam só no seu celular e somem ao sair.</div>`)}
   if(e==='provando'){
     const [ref,pr]=P[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+

@@ -12,3 +12,10 @@
 - Página da peça (real: MEDIDAS 48·21·145 já existem): abaixo delas, 2 linhas finas — "Provar no meu rosto ›" (ícone ICP aprovado; abre o provador nesta peça) e "Comparar com o meu óculos ›" (janela de baixo: onde achar os números na haste, 3 campos, resposta simples + as duas frentes desenhadas uma sobre a outra).
 - Achado no esboço: o site tem `.res{display:none}` — classe nova precisa de nome próprio (usei pvres) para não herdar regra antiga.
 - Arquivos: provador.py (estado 'negada'), part3.py → part3.js (injeção na página da peça). Esboço: esboco-19-parte3-negada-peca.jpg.
+## Parte 3 refeita (dono 29/11 08:47–08:52) — substitui a parte 3 da madrugada (movida para work/obsoletos/)
+- Sem câmera = sem provador: o cliente continua na página onde estava, com o aviso curto "Para provar no rosto, é preciso permitir a câmera." Sai a tela da peça girando sem câmera.
+- Cada peça tem o seu provador: botão "Provar no rosto" (vinho, ícone ICP) na própria foto, ao lado de "Toque para ampliar"; abre o provador já nesta peça, a fileira começa por ela e segue com as que combinam.
+- Comparador novo: "Guardar esta" no provador; com 2+ guardadas, "Comparar (n) ›" → as fotos do cliente lado a lado (até 4) com código · preço · medidas mm, "Ver a peça ›" e "Tirar". Fotos só no aparelho; somem ao sair.
+- Sai o comparador antigo (⇆ na página da peça + "Escolha mais um modelo para comparar") e todo o código dele no mesmo passo. Sai também o "Comparar com o meu óculos" (números).
+- Na peça real os elementos são .big (foto) e .big .zh ("Toque para ampliar").
+- Esboço: esboco-19-parte3-peca-comparar.jpg (provador.py estados 'peca' e 'comparar'; part3b.py → part3b.js).
