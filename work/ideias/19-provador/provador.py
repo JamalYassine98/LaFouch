@@ -160,16 +160,6 @@ window.__estado=(e,sel=0)=>{
      <div class=pv-bx><div class=ln><span><b>${nm(r)}</b><small>${cr(r)} · ${p} · ${m} mm</small></span><a>Ver a peça ›</a></div>
      <div class=mi>${C.map(([x],i)=>`<img class="${i===sel?'on':''}" src="${IM['C'+x]}">`).join('')}</div></div></div>`);
     const t=s.querySelector('.pv-tr');t.scrollLeft=sel*t.clientWidth}
-  if(e==='grau'){
-    const w=196, cores=[['Rosa','#e6b7bd'],['Ônix','#2a2627'],['Âmbar','#8a5a33']];
-    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab.replace('‹ Início','‹ Céleste')+
-    `<img class=arm src="${IM['AC1055']}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
-     <div class=pv-chip><i></i>Rosto oval · tamanho ideal</div><div class=pvcmp>Comparar (2) ›</div>
-     <div class=folha style="top:500px"><div class=lin><h2>Céleste · R$ 100</h2><a style="color:#943d6f;font:500 15px Inter">Ver a peça ›</a></div>
-     <div class=pv-sec><div class=pv-dl>Cor<b>Rosé</b></div><div class=pv-cores>${cores.map(([n,c],i)=>`<i class="${i===0?'on':''}" style="background:${c}"></i>`).join('')}</div></div>
-     <div class=pv-sec><div class=pv-dl>Grau<b>+1,50</b></div><div class=pv-gr>${['+1,00','+1,50','+2,00','+2,50','+3,00','+3,50'].map((g,i)=>`<span class="${i===1?'on':''}">${g}</span>`).join('')}</div></div>
-     <div class=pc style="margin-top:16px"><span class=ac><a class=g>Guardada ✓ · Rosé · +1,50</a></span></div>
-     <div class=rod>${lock}As fotos guardadas ficam só no seu celular e somem ao sair.</div></div>`)}
   if(e==='provando'){
     const [ref,pr]=P[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+

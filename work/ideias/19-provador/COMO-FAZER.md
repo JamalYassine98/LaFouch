@@ -30,3 +30,7 @@
 - Topo do provador: sai o título "Provador" (desalinhado, sobrando); fica só "‹ <peça>". Comparar: "‹ Provador" sozinho na barra e o título "Comparar" embaixo, à esquerda (padrão das páginas do site).
 - Leitura: estado 'grau' — Cor (bolinhas, nomes do Semp) e Grau (+1,00…, mesma família dos botões de grau da página da peça); a foto guardada leva cor e grau. Catálogo de teste não tem peça de leitura: usado o Céleste como exemplo de tela.
 - Botão "Provador virtual" (luxo): contorno fino, mesma altura/curva do "Comprar", ícone aprovado, sem sombra/brilho; o "Comprar" continua o único cheio.
+## 29/11 09:30–09:35 — leitura = página da peça com Grau (dono: "na aba onde tem grau como ficaria")
+- Retirado o estado 'grau' do provador (não era o que o dono queria). Esboço da PÁGINA da peça de leitura: "Provador virtual" no mesmo lugar de todas as peças (abaixo da foto); Cor e Grau ficam como hoje; o grau escolhido vai junto para o provador/foto guardada.
+- Alinhamento medido: foto, botão, Grau e Comprar em 15–375 (margem 16). Desalinhado era o estado 'grau' (folha subida sobre os selos) — saiu.
+- grau-peca.js monta o Grau com a mesma marcação do site (grauSec), porque o catálogo de teste não tem peça de leitura. Esboço: esboco-19-parte3-leitura.jpg.
