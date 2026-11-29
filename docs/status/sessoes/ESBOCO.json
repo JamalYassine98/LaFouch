@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus: falhas da completa da APP (versão nos toques, tela que muda sozinha, mapa, Android conhecidos)",
+ "arquivos": [
+  "motor/toques.py",
+  "setor_app/porta.py",
+  "setor_app/emulador.py",
+  "setor_app/defeitos_conhecidos.py"
+ ],
  "ultimas": [
   {
    "t": 1795918911.3686056,
@@ -44,5 +49,5 @@
    "r": "aprovações 12:28 registradas (lista viva, memória, plantas lote 1 aprovadas, Fila, recado APP)"
   }
  ],
- "leu": 1795918629.1649642
+ "leu": 1795956226.4487615
 }

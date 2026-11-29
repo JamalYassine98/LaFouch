@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Canal de teste · fatia 1 feita (7e2d62cb, ramo); próxima: fatia 2 (publicar-app.yml só em /teste/ + promover-app.yml) | .github/workflows/publicar-app.yml |
+| ESBOCO | Argus: falhas da completa da APP (versão nos toques, tela que muda sozinha, mapa, Android conhecidos) | motor/toques.py, setor_app/porta.py, setor_app/emulador.py, setor_app/defeitos_conhecidos.py |
 | SITE | Ícone da conta no menu centralizado (aprovado e implementar, dono 26/11 06:55) | catalogo/index.html, catalogo/version.json, docs/SITE-COMO-FUNCIONA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
