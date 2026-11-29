@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | esboço Mesa da S.T.E.L.L.A (Pendências) + Notificações só o que aconteceu (ideia do dono 29/11 16:32) | work/argus/esbocos/mesa-stella |
 
 ## Fila
 
