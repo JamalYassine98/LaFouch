@@ -18,23 +18,20 @@ const st=document.createElement('style'); st.textContent=`
 /* ícones: uma família, traço 1,2 px visível em qualquer tamanho */
 .scrim.pg .pgl svg *,.scrim.pg .det svg *{vector-effect:non-scaling-stroke;stroke-width:1.2px!important;stroke-linecap:butt;stroke-linejoin:miter}
 .scrim.pg .dmi{display:none!important}
-/* favoritar = decisão de compra → ao lado do COMPRAR, botão redondo de contorno (mesma família do Provador virtual) */
-.scrim.pg .lux-compra{display:flex;gap:8px;align-items:center}
-.scrim.pg .lux-compra .bb.p{flex:1!important;width:auto!important}
-.scrim.pg .lux-compra .fav{position:static!important;inset:auto!important;flex:none;width:50px!important;height:50px!important;border-radius:50%!important;border:1px solid var(--vinho)!important;background:transparent!important;box-shadow:none!important;display:grid!important;place-items:center!important;color:var(--vinho)!important;margin:0!important}
-.scrim.pg .lux-compra .fav svg{width:22px!important;height:22px!important}
-/* serviço da loja, calmo, logo abaixo da compra */
-.scrim.pg .lux-serv{margin:24px 0 0;padding:0;list-style:none}
-.scrim.pg .lux-serv li{font:400 15px/1.4 Inter,sans-serif;color:var(--tinta);padding:8px 0}
-.scrim.pg .lux-serv li span{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--cinza)}
+/* favoritar e compartilhar: AÇÕES SOBRE A PEÇA → no canto da foto, junto da armação, na margem do conteúdo (o dono: o problema era o espaço até a armação) */
+.scrim.pg .big .fav,.scrim.pg .big .lux-sh{position:absolute!important;top:8px!important;bottom:auto!important;left:auto!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;color:var(--tinta)!important;z-index:2}
+.scrim.pg .big .fav{right:4px!important}
+.scrim.pg .big .lux-sh{right:48px!important}
+.scrim.pg .big .fav svg,.scrim.pg .big .lux-sh svg{width:22px!important;height:22px!important}
+/* atendimento pessoal logo abaixo do COMPRAR (JMM: "Contact an advisor" ao lado do "Add to bag") */
+.scrim.pg .lux-at{display:block;width:100%;height:44px;margin-top:8px;background:transparent;border:0;font:var(--rotulo);letter-spacing:var(--trilha);text-transform:uppercase;color:var(--vinho)}
+/* embalagem, retirada e troca, cuidados: linhas que abrem no lugar (regra 16: ler = ⌄), como as seções da JMM e da Oliver Peoples */
+.scrim.pg .lux-lin{display:flex;justify-content:space-between;align-items:center;height:48px;border-bottom:1px solid var(--linha);font:400 15px/1 Inter,sans-serif;color:var(--tinta)}
+.scrim.pg .lux-lin i{font-style:normal;color:var(--cinza)}
 /* a peça no rosto (pose de capa do Semp, §21) com legenda de crédito (§28) */
 .scrim.pg .lux-rosto{margin:48px -15px 0;height:440px;background:#E9DFDC;display:grid;place-items:center;color:var(--cinza);font:400 13px/1.5 Inter,sans-serif;text-align:center}
 .scrim.pg .lux-cred{font:400 13px/1.4 Inter,sans-serif;color:var(--cinza);margin:8px 0 0}
 .scrim.pg .lux-cred b{font-weight:500;color:var(--tinta)}
-/* compartilhar: secundário, fim da página, linha fina */
-.scrim.pg .lux-share{display:flex!important;align-items:center;gap:8px;height:48px;border-bottom:1px solid var(--linha);margin-top:0;font:400 15px/1 Inter,sans-serif;color:var(--tinta)}
-.scrim.pg .lux-share button{position:static!important;width:44px!important;height:44px!important;margin:0 0 0 -11px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--tinta)!important;display:grid!important;place-items:center!important}
-.scrim.pg .lux-share svg{width:22px!important;height:22px!important}
 .scrim.pg .pv-ent svg{width:28px;height:20px}
 /* 8 · cor = bolinha da cor real */
 .scrim.pg{--rotulo:500 13px/1 Inter,sans-serif;--trilha:.12em}
@@ -52,7 +49,10 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .dgr .gb.on{color:var(--tinta)!important;font-weight:500!important}
 .scrim.pg .dgr .gb.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:1px;background:var(--tinta)}
 /* 10–12 · linha da categoria, nome em Fraunces, preço calmo */
-.scrim.pg .det{margin-top:32px!important}
+.scrim.pg .det{margin-top:0!important}
+.scrim.pg .pgl .dh{margin-top:24px!important}
+#layer .pgl .buy{margin-top:32px!important} /* o site zera a margem com "#layer .buy" (id + !important): o espaço do bloco fica num lugar só */
+.scrim.pg .pgl .lux-frase{margin-bottom:0}
 .scrim.pg .dm{font-size:13px!important}
 .scrim.pg .dm .ref,.scrim.pg .dm i{display:none!important}
 .scrim.pg .dm .lux-cat{font:400 13px/1.4 Inter,sans-serif;color:var(--cinza);flex:1}
@@ -96,16 +96,15 @@ const dm=$('.dm'); if(dm&&!$('.lux-cat',dm)){const s=document.createElement('spa
 const dp=$('.dp'); if(dp&&!$('.lux-frase')){const p=document.createElement('p');p.className='lux-frase';p.textContent='Leve como um céu de manhã.';dp.after(p)}
 /* 17 · Comprar logo depois da frase; medidas descem como detalhe */
 const buy=$('.buy'), fr=$('.lux-frase'); if(buy&&fr) fr.after(buy);
-/* favoritar ao lado do COMPRAR (NN/g: wishlist fica, em geral, perto do "adicionar") */
-const bb=$('.bb.p'), fav=$('.big .fav'); if(bb&&fav&&!$('.lux-compra')){const row=document.createElement('div');row.className='lux-compra';bb.before(row);row.append(bb,fav)}
-/* serviço da loja (fatos do projeto; texto a confirmar pelo dono) */
-if(buy&&!$('.lux-serv')){const u=document.createElement('ul');u.className='lux-serv';
-  u.innerHTML='<li>Vai com estojo, flanela e líquido de limpeza</li><li>Retire na loja<span>Galeria Jebai Center · seg. a sáb., 7h30–15h</span></li><li>Troca na loja, na retirada</li>';buy.after(u)}
-/* a peça no rosto + legenda de crédito */
-const serv=$('.lux-serv'); if(serv&&!$('.lux-rosto')){const f=document.createElement('div');f.className='lux-rosto';f.innerHTML='Foto da peça no rosto<br>(pose de capa, o Semp faz · §21)';const c=document.createElement('p');c.className='lux-cred';c.innerHTML='Ela usa <b>Céleste</b>, rosé';serv.after(f);f.after(c)}
-/* compartilhar no fim, numa linha */
-const sh=$('.dmi button[aria-label=Compartilhar]'), meds=$('.det .dsec'); if(sh&&meds&&!$('.lux-share')){const l=document.createElement('div');l.className='lux-share';l.append(sh,document.createTextNode('Compartilhar'));meds.after(l)}
-/* 18 · cartões com nome do Semp */
-$$('.ri').forEach(r=>{ if(r.querySelector('.lux-n'))return; const sm=r.querySelector('small'); const code=sm?[...sm.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join('').trim():''; const pr=(r.querySelector(':scope>b')?.textContent||'').trim(); const [n,c]=SEMP[code]||[code,''];
-  const a=document.createElement('span');a.className='lux-n';a.textContent=n; const b=document.createElement('span');b.className='lux-c';b.textContent=(c?c+' · ':'')+pr; r.append(a,b) });
+/* ordem das casas de luxo (JMM, Oliver Peoples, Moscot): foto → nome → preço → cor → tamanho/grau → comprar */
+const dh=$('.dh'), pv=$('.pv-ent'), fr2=$('.lux-frase'); if(dh&&pv){pv.after(dh); if(fr2) dh.after(fr2)}
+const dgr=$('.dgr'); if(buy&&dgr) dgr.after(buy);
+/* compartilhar sobe para o canto da foto, ao lado do coração */
+const sh=$('.dmi button[aria-label=Compartilhar]'), big=$('.big'); if(sh&&big&&!$('.big .lux-sh')){sh.classList.add('lux-sh');big.appendChild(sh)}
+/* atendimento pessoal */
+if(buy&&!$('.lux-at')){const a=document.createElement('button');a.className='lux-at';a.textContent='Falar com a atendente';buy.after(a)}
+/* a peça no rosto, com a legenda que diz cor e tamanho usados (Moscot, Oliver Peoples) */
+const at=$('.lux-at'); if(at&&!$('.lux-rosto')){const f=document.createElement('div');f.className='lux-rosto';f.innerHTML='Foto da peça no rosto<br>(pose de capa, o Semp faz · §21)';const c=document.createElement('p');c.className='lux-cred';c.innerHTML='Ela usa <b>Céleste</b> em rosé, tamanho 48';at.after(f);f.after(c)}
+/* medidas, depois as linhas que abrem no lugar */
+const meds=$('.det .dsec'); if(meds&&!$('.lux-lin')){[['Embalagem','estojo, flanela e líquido'],['Retirada e troca','na loja'],['Cuidados','']].reverse().forEach(([t])=>{const l=document.createElement('div');l.className='lux-lin';l.innerHTML=t+'<i>⌄</i>';meds.after(l)})}
 })();

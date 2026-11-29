@@ -4,18 +4,18 @@ F='/usr/share/fonts/opentype/inter/'
 f=ImageFont.truetype(F+'Inter-Regular.otf',26); fb=ImageFont.truetype(F+'Inter-SemiBold.otf',30); ft=ImageFont.truetype(F+'Inter-SemiBold.otf',42)
 k=0.46; H=Image.open('/tmp/inv/b1-hoje.png'); P=Image.open('/tmp/inv/b1-prop.png')
 H=H.resize((int(H.width*k),int(H.height*k))); P=P.resize((int(P.width*k),int(P.height*k)))
-comp=[('Favoritar','vai para o lado do COMPRAR, redondo de contorno (família do Provador virtual) — por quê: NN/g (pesquisa em 49 lojas): o favorito costuma ficar perto do "adicionar"; é a decisão "guardo para depois"'),
-('Compartilhar','sai do alto e vai para o fim, numa linha fina — por quê: é secundário; não disputa com o nome (a estrela)'),
-('Serviço','3 linhas calmas logo abaixo da compra: estojo/flanela/líquido, retire na loja, troca na retirada — por quê: NN/g (luxo = serviço); Baymard: a área de compra é a mais fraca das páginas. Fatos do projeto (brindes, retirada, termos); TEXTO A CONFIRMAR'),
-('A peça no rosto','foto grande de quem usa, com legenda de crédito "Ela usa Céleste, rosé" — por quê: NN/g (mostrar a peça usada; ajuda a julgar o tamanho); nossa linguagem de revista (§21 pose de capa, §28 legenda). Lugar reservado: o Semp faz a foto'),
-('Respiro','48 entre os blocos grandes (compra · rosto · medidas · mais armações)'),
-('Letra','botões e rótulos em caixa alta 13 px 0,12 em (Yu et al. 2022; Cartier; Madë) — rótulos curtos só: NN/g avisa que texto longo cinza em caixa alta cansa'),
-('Mantido da v3','cor em miniatura alinhada, grau em linha, foto solta, nome manda, degradê do Comprar'),
-('Atenção','a Madë tem uma peça chamada "Celeste": o nome provisório precisa mudar (inspiração, nunca cópia)'),
-('Fontes','ESTUDO.md §40 e §41')]
+comp=[('Pesquisa','páginas de 4 casas de óculos: Jacques Marie Mage, Oliver Peoples, Moscot e Madë (ESTUDO §42)'),
+('Ordem','foto → nome → preço → cor → grau → COMPRAR — por quê: é a ordem das 4 (JMM, Oliver Peoples, Moscot, Madë); antes o nome vinha depois das escolhas'),
+('Favoritar','volta para a foto, no canto, colado na armação e na margem — por quê: seu ponto era o espaço até a armação (a foto ficou mais baixa, 256 px); ao lado do COMPRAR não faz sentido (reprovado 10:12)'),
+('Compartilhar','junto do coração, no canto da foto — as duas ações sobre a peça num lugar só. Nas 4 casas não há compartilhar: se quiser, ele sai'),
+('Atendente','"FALAR COM A ATENDENTE" logo abaixo do COMPRAR — por quê: JMM põe "Contact an advisor" junto do "Add to bag" (atendimento pessoal = luxo, NN/g); usa a atendente aprovada'),
+('Peça no rosto','foto grande + legenda "Ela usa Céleste em rosé, tamanho 48" — por quê: Moscot e Oliver Peoples dizem a cor e o tamanho que a modelo usa; NN/g: mostrar a peça usada'),
+('Seções','Medidas · Embalagem ⌄ · Retirada e troca ⌄ · Cuidados ⌄ — por quê: JMM (Produto, Detalhes, Embalagem, Cuidados, Feitio) e Oliver Peoples ("Premium packaging", "Shipping, warranties"); regra 16 (ler = ⌄). Sai a lista solta de serviço da v4'),
+('Mantido','cor em miniatura, grau em linha, letra dos botões, degradê do Comprar, foto solta'),
+('Atenção','a Madë tem "Celeste": o nome provisório precisa mudar')]
 W=48+H.width+40+P.width+60+1040; HH=max(H.height,P.height)+220
 o=Image.new('RGB',(W,HH),'#f4eeec'); d=ImageDraw.Draw(o)
-d.text((48,36),'Parte B1 v4 · página da peça · celular · Hoje × Proposta, com o porquê e a fonte',fill='#2a1f27',font=ft)
+d.text((48,36),'Parte B1 v5 · página da peça · celular · Hoje × Proposta, com o porquê e a fonte',fill='#2a1f27',font=ft)
 d.text((48,110),'HOJE (aprovado)',fill='#2a1f27',font=fb); d.text((48+H.width+40,110),'PROPOSTA',fill='#943d6f',font=fb)
 o.paste(H,(48,160)); o.paste(P,(48+H.width+40,160))
 x=48+H.width+40+P.width+60; y=160; d.text((x,y),'Comparador · o que muda, por quê e de onde',fill='#2a1f27',font=fb); y+=60
