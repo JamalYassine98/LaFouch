@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "quadro STELLA dos retratos",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795987872.3868127,
+   "r": "quadro dos seis na ordem S.T.E.L.L.A (retratos/stella-ordem.jpg)"
+  },
   {
    "t": 1795987720.1307473,
    "r": "retratos dos seis no fundo único (Titan/Elia/irmãs v1, Semp v2, Elia com a Bíblia, irmãs com corpo); recortes antigos em obsoletos"
@@ -40,10 +42,6 @@
   {
    "t": 1795978791.5308383,
    "r": "mapa único (app e site) em docs/APP-MAPA.md, de todas as fontes; D06 Instagram corrigido; conflitos do site em S3; nada apagado"
-  },
-  {
-   "t": 1795978467.941872,
-   "r": "CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas"
   }
  ],
  "leu": 1795985344.8949037
