@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | desvios da reclamação de 24/11 02:28: app real v641 × aprovado, causa e prova do Argus, para a Fila da APP (depois da Fase 3) | work/s435/desvios |
 
 ## Fila
 

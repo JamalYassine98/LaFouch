@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "desvios da reclamação de 24/11 02:28: app real v641 × aprovado, causa e prova do Argus, para a Fila da APP (depois da Fase 3)",
+ "arquivos": [
+  "work/s435/desvios"
+ ],
  "ultimas": [
   {
    "t": 1795971284.6786296,
@@ -44,5 +46,5 @@
    "r": "proposta Titan (câmbio+preços, luxo) e Semp: cérebro pela API, teto US$ 10/mês autorizado"
   }
  ],
- "leu": 1795971250.964217
+ "leu": 1795972820.7707837
 }
