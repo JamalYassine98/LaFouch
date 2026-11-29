@@ -1,0 +1,203 @@
+diff -ruN a/src/40-formatos-venda.js mesa/b/src/40-formatos-venda.js
+--- a/src/40-formatos-venda.js	2026-11-29 16:22:37.394591344 -0300
++++ b/src/40-formatos-venda.js	2026-11-29 16:37:32.094780713 -0300
+@@ -72,7 +72,8 @@
+     ['ped', 'Pedidos online'],
+     ['onl', 'Loja online'],
+     ['clientes', 'Clientes'],
+-    ['notif', 'Pendências'],
++    ['notif', 'Notificações'],
++    ['mesa', 'Stella'],
+     ['ajustes', 'Ajustes']
+   ];
+ 
+diff -ruN a/src/89-notificacoes.js mesa/b/src/89-notificacoes.js
+--- a/src/89-notificacoes.js	2026-11-29 16:22:37.395343494 -0300
++++ b/src/89-notificacoes.js	2026-11-29 16:42:52.572155167 -0300
+@@ -127,46 +127,56 @@
+       return Date.now() - x.ts < 60 * DAY;
+     }).slice(0, 60);
+   }
++  // ESBOÇO Mesa da S.T.E.L.L.A (ESBOCO 29/11, ideia do dono 16:32): o sino = NOTIFICAÇÕES (só o que aconteceu); as PENDÊNCIAS = a MESA,
++  // onde cada robô senta com os assuntos dele e o dono decide. Uma lista só (notifAgora), separada por quem é dono do assunto.
++  var JANELA = { temaVer: 1 }; // o que abre janela (tarefa/ler) não leva "›" — regra 16
++  function ehAviso(i) { return i.id === 'novo' || i.id === 'upd'; } // aconteceu (pedido novo, atualização pronta) → Notificações
++  function roboDe(i) { return i.act === 'temaVer' ? 'semp' : (i.id === 'ajustes' || i.pix) ? 'luna' : 'titan'; }
++  var MESA = [['titan', 'Titan', 'preços e contas', 'T'], ['semp', 'Semp', 'marketing', 'S'], ['luna', 'Luna', 'loja e clientes', 'L'], ['mochi', 'Mochi', 'teste de leitura', 'M']];
+   function notifContagem() {
+     var n = 0;
+-    try {
+-      n = notifAgora().length;
+-    } catch (e) {}
+-    return n + S.notifs.filter(function (x) {
+-      return !x.lida;
+-    }).length;
++    try { n = notifAgora().filter(ehAviso).length; } catch (e) {}
++    return n + S.notifs.filter(function (x) { return !x.lida; }).length;
++  }
++  function mesaContagem() { try { return notifAgora().filter(function (i) { return !ehAviso(i); }).length; } catch (e) { return 0; } }
++  function frase(s) { s = String(s || '').split(/\.\s/)[0].replace(/\.$/, '').replace(/ · veja por quê$/, ''); return /^[A-ZÀ-Ú](?![A-ZÀ-Ú0-9])/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
++  function linhaAv(i) {
++    return '<button type="button" class="nvL ntL" data-act="' + i.act + '" data-id="' + esc(i.id || '') + '"><span class="nvIc"><i class="ntPt" style="background:' + i.c + '"></i></span><span class="nvTx"><b>' + esc(i.t) + '</b>' +
++      (i.s ? '<small>' + esc(frase(i.s)) + '</small>' : '') + '</span>' + (JANELA[i.act] ? '' : '<i aria-hidden="true">›</i>') + '</button>';
+   }
+   function renderNotif() {
+     var el = $('v-notif');
+     if (!el || S.view !== 'notif') return;
+-    var ag = notifAgora(),
+-      h = '<div class="top"><div><h1>Pendências</h1><div class="crumb">O que precisa de você agora.</div></div></div>';
+-    function cartao(i) {
+-      return (
+-        '<section class="card" style="border-left:4px solid ' + i.c + ';display:flex;align-items:center;gap:10px;justify-content:space-between"><div><b style="font-size:15px' + (i.prim ? ';color:var(--bad)' : '') + '">' + esc(i.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(i.s) + '</div></div>' +
+-        '<button type="button" class="mini p" data-act="' + i.act + '" data-id="' + i.id + '">' + esc(i.b) + '</button></section>'
+-      );
++    var ev = notifAgora().filter(ehAviso),
++      h = '<div class="top"><div><h1>Notificações</h1></div></div>';
++    if (!ev.length && !S.notifs.length) h += lfVazioHtml(ICO_D.notif, 'Nenhuma notificação', 'Pedidos, mensagens e pagamentos aparecem aqui assim que chegam.');
++    if (ev.length) h += '<section class="nvLista">' + ev.map(linhaAv).join('') + '</section>';
++    if (S.notifs.length) {
++      h += (ev.length ? '<div class="lbl">Antes</div>' : '') + '<section class="nvLista">' + S.notifs.map(function (x) {
++        return '<div class="ntH"><b>' + esc(x.t) + '</b><small>' + fd(x.ts) + ' · ' + fh(x.ts) + '</small>' +
++          (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</div>';
++      }).join('') + '</section><div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar</button></div>';
+     }
+-    var urg = ag.filter(urgente),
+-      acomp = ag.filter(function (i) {
+-        return !urgente(i);
+-      });
+-    h += '<div class="lbl" style="color:' + (urg.length ? 'var(--bad)' : 'var(--mute)') + '">' + LF_TITAN + ' · precisa de você agora · ' + urg.length + '</div>';
+-    h += urg.length ? urg.map(cartao).join('') : '<section class="card"><b>Tudo em ordem.</b><div class="hint" style="margin:2px 0 0">Nada urgente agora.</div></section>';
+-    if (acomp.length) h += '<div class="lbl">Para acompanhar · ' + acomp.length + '</div>' + acomp.map(cartao).join('');
+-    if (typeof ACT.guardAbre === 'function') h += '<button type="button" class="gBtn ntGd' + lkCls(true) + '" data-act="guardAbre">Ver todas as conferências do ' + LF_TITAN + ' ›</button>';
+-    h += '<div class="lbl">Histórico</div>';
+-    h += S.notifs.length
+-      ? S.notifs
+-          .map(function (x) {
+-            return '<section class="card"><b style="font-size:15px">' + esc(x.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(x.s) + '</div><div class="hint" style="margin:4px 0 0">' + fd(x.ts) + ' ' + fh(x.ts) + '</div>' +
+-              (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</section>';
+-          })
+-          .join('') +
+-        '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
+-      : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
+     el.innerHTML = h;
+-    S.notifs.forEach(function (x) {
+-      x.lida = true;
++    S.notifs.forEach(function (x) { x.lida = true; });
++  }
++  function renderMesa() {
++    var el = $('v-mesa');
++    if (!el || S.view !== 'mesa') return;
++    var it = notifAgora().filter(function (i) { return !ehAviso(i); }),
++      por = {}, h = '<div class="top"><div><h1>Stella</h1></div></div><div class="msMesa">';
++    MESA.forEach(function (r) { por[r[0]] = it.filter(function (i) { return roboDe(i) === r[0]; }).sort(function (a, b) { return (b.urg ? 1 : 0) - (a.urg ? 1 : 0); }); });
++    MESA.forEach(function (r) {
++      var n = por[r[0]].length;
++      h += '<button type="button" class="msS' + (n ? ' on' : '') + '" data-act="msVer" data-id="' + r[0] + '"><span class="msA">' + r[3] + '</span><b>' + r[1] + '</b><small>' + (n ? n : '—') + '</small></button>';
+     });
++    h += '</div>';
++    MESA.forEach(function (r) {
++      var L = por[r[0]];
++      h += '<div class="lbl" id="ms-' + r[0] + '">' + r[1] + ' · ' + r[2] + (L.length ? ' · ' + L.length : '') + '</div>';
++      h += L.length ? '<section class="nvLista">' + L.map(linhaAv).join('') + '</section>' : '<div class="note n-ok">nada para você agora</div>';
++      if (r[0] === 'titan' && typeof ACT.guardAbre === 'function') h += '<button type="button" class="gBtn ntGd' + lkCls(true) + '" data-act="guardAbre">Ver todas as conferências do ' + LF_TITAN + ' ›</button>';
++    });
++    el.innerHTML = h;
+   }
++
+diff -ruN a/src/97w-guardiao.js mesa/b/src/97w-guardiao.js
+--- a/src/97w-guardiao.js	2026-11-29 16:22:37.396372605 -0300
++++ b/src/97w-guardiao.js	2026-11-29 16:36:55.872662907 -0300
+@@ -12,7 +12,7 @@
+     var ag = Date.now(), L = [];
+     var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
+     // Dinheiro
+-    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta();
++    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta(); if (fal && fal.id !== 'caixa') fal = null; // ESBOÇO: 'Fechar o dia?' é sugestão, não caixa que não bate
+     add('Dinheiro', 'caixa', 'Caixa conferido', fal ? 1 : cc >= 7 ? 1 : 0, { tp: fal ? 'Caixa de hoje não bate' : 'Conferir o caixa', s: fal ? fal.s || 'o caixa de hoje não bate' : cc === Infinity ? 'ainda não conferiu' : cc >= 7 ? 'faz ' + cc + ' dias' : '', b: 'Conferir', act: 'view', id: 'caixa', urg: !!fal });
+     var venc = typeof avisosVenc === 'function' ? avisosVenc(3) : [];
+     add('Dinheiro', 'contas', 'Contas vencendo em 3 dias', venc.length, { s: venc.slice(0, 2).map(function (a) { return a.e.nome; }).join(', '), b: 'Ver', act: 'view', id: 'desp' });
+@@ -63,8 +63,10 @@
+     // S265 (14/11/2026): no Início o Guardião é UMA linha que abre as Pendências; a lista mora lá (uma lista só)
+     var nG = pr.length; // o número é o mesmo que as Pendências mostram em "precisa de você agora"
+     try { if (typeof notifAgora === 'function' && typeof urgente === 'function') nG = Math.max(nG, notifAgora().filter(urgente).length); } catch (e) {}
+-    return '<section class="card guardC guard1 noconta" data-act="view" data-id="notif" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>' + LF_TITAN + ' · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
++    return '<section class="card guardC guard1 noconta" data-act="view" data-id="mesa" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>Stella · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
+   }
++  // Mesa da S.T.E.L.L.A: tocar num robô leva ao assunto dele (ESBOÇO 29/11)
++  ACT.msVer = function (k) { var e = document.getElementById('ms-' + k); if (e) e.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); };
+   // todas as conferências por assunto
+   ACT.guardAbre = function () {
+     lfJanela({
+diff -ruN a/src/98-fechamento.js mesa/b/src/98-fechamento.js
+--- a/src/98-fechamento.js	2026-11-29 16:22:37.396668032 -0300
++++ b/src/98-fechamento.js	2026-11-29 16:35:55.556957367 -0300
+@@ -86,7 +86,7 @@
+         return dayKey(x.ts) === hoje && !x.estorno;
+       });
+     if (!fechoDia(hoje) && vs.length && h >= 14 && Date.now() - Math.max.apply(null, vs.map(function (x) { return x.ts; })) > 3600000)
+-      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'fechar', id: '' };
++      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'view', id: 'dia' }; // ESBOÇO: leva ao fechamento, nunca fecha num toque
+     return null;
+   };
+   ACT.fechoadia = function () {
+diff -ruN a/src/99-render-persistencia.js mesa/b/src/99-render-persistencia.js
+--- a/src/99-render-persistencia.js	2026-11-29 16:22:37.397905454 -0300
++++ b/src/99-render-persistencia.js	2026-11-29 16:35:55.556154690 -0300
+@@ -52,6 +52,7 @@
+     renderClientes();
+     pagCliRender();
+     renderNotif();
++    renderMesa();
+     renderDash();
+     renderCaixa();
+     renderDesp();
+diff -ruN a/style.css mesa/b/style.css
+--- a/www/style.css	2026-11-29 16:22:37.399481737 -0300
++++ b/www/style.css	2026-11-29 16:40:15.243377983 -0300
+@@ -1655,11 +1655,11 @@
+ /* botões: secundário por padrão (contorno cinza) */
+ .pdB1,.bsolid{background:transparent!important;background-image:none!important;border:1px solid var(--sec-bd)!important;color:var(--fg)!important;box-shadow:none!important;text-shadow:none!important}
+ /* principal = B1 */
+-#btnAdd,[data-act="clinovo"],[data-act="fechar"],.pri{border-color:var(--pri-bd)!important;color:var(--pri)!important}
++#btnAdd,[data-act="clinovo"],.pri{border-color:var(--pri-bd)!important;color:var(--pri)!important}
+ /* afundar ao tocar (volta com mola ao soltar) */
+ .go,.mini,.chip,.tl,.mn,.pdB1,.bsolid,.tab,.trkB,.ib{transition:transform .32s cubic-bezier(.2,1.25,.35,1),background-color .18s,border-color .18s,color .18s!important}
+ .go:not(:disabled):active,.mini:not(:disabled):active,.pdB1:active,.bsolid:active,.chip:active,.tab:active,.ib:active{transform:scale(.96) translateY(1px)!important;transition-duration:.1s!important;background-color:var(--sec-tint)!important;border-color:var(--sec-bdA)!important}
+-#btnAdd:active,[data-act="clinovo"]:active,[data-act="fechar"]:active,.pri:active{background-color:var(--pri-tint)!important;border-color:var(--pri-bdA)!important}
++#btnAdd:active,[data-act="clinovo"]:active,.pri:active{background-color:var(--pri-tint)!important;border-color:var(--pri-bdA)!important}
+ .tl:active{transform:scale(.97) translateY(1px)!important;transition-duration:.1s!important}
+ .mn:active{transform:scale(.94)!important;transition-duration:.1s!important}
+ .rip{display:none!important}
+@@ -2720,7 +2720,7 @@
+ /* S374 (104c): no Histórico, valor e "›" juntos no meio da linha; a frase de baixo só quebra entre as partes */
+ .d71 .vl{grid-row:1/3;grid-column:2;align-self:center}.d71 .mt{grid-column:1/2}.d71 .mt .p104{white-space:nowrap}
+ /* S374 · 105 (aprovado 17/11 18:16): botões de ação — principal sem "›" com cantos 14 px; secundárias 15 px negrito; perigo em texto vermelho; links rosa */
+-#v-notif .gBtn.ntGd.lk100,#v-notif .gBtn.ntGd.lk100 *{color:var(--accent-fg)!important}
++#v-mesa .gBtn.ntGd.lk100,#v-mesa .gBtn.ntGd.lk100 *{color:var(--accent-fg)!important} /* ESBOÇO: o link mudou de tela com a Mesa; a família dos links (lk100 / .view .gBtn com !important) se arruma na modularização */
+ #v-fx .fxLk{border-radius:14px!important;min-height:52px!important;font-size:16px!important;font-weight:600!important}
+ .obNovo{font-size:15px!important;font-weight:600!important}
+ .dz105{font-size:15px!important;font-weight:600!important;background:none!important;border:0!important;color:var(--bad)!important;min-height:44px;padding:0 4px!important;box-shadow:none!important;cursor:pointer;font-family:inherit}
+@@ -3144,3 +3144,12 @@
+ /* 74r · reserva suspeita: o pedido no topo de Pedidos em vermelho; a janela com as linhas do que é cancelado */
+ .susL .nvTx b{color:var(--bad)}.susL{margin:8px 0 4px}
+ .cf418L{min-height:52px}.cf418L b{font-weight:500;font-size:16px;text-align:right;line-height:1.35}.cf418L b.r{color:var(--bad)}
++
++/* ESBOÇO Mesa da S.T.E.L.L.A + Notificações (ESBOCO 29/11) */
++.ntL .nvIc{justify-content:center}.ntPt{display:block;width:8px;height:8px;border-radius:50%}
++.ntH{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line2,var(--line))}.ntH b{font-size:16px;font-weight:500}.ntH small{font-size:13px;color:var(--mute)}
++.msMesa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 32px}
++.msS{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;color:var(--fg);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
++.msA{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--line2,var(--line));color:var(--mute);font:400 24px var(--display,Georgia,serif)}
++.msS.on .msA{border-color:var(--accent-fg);color:var(--accent-fg)}
++.msS b{font-size:15px;font-weight:500}.msS small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+diff -ruN a/www/index.html mesa/b/www/index.html
+--- a/www/index.html	2026-11-29 16:35:55.525798800 -0300
++++ b/www/index.html	2026-11-29 16:35:55.555964859 -0300
+@@ -155,6 +155,7 @@
+   <div id="v-onl" class="view" hidden></div>
+   <div id="v-clientes" class="view" hidden></div>
+   <div id="v-notif" class="view" hidden></div>
++  <div id="v-mesa" class="view" hidden></div>
+   <div id="v-caixa" class="view"></div>
+   <div id="v-desp" class="view"></div>
+   <div id="v-fx" class="view"></div>
