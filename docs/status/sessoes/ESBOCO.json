@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aprovado: retratos dos seis",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/MEMORIA-PROJETO.md",
-  "work/argus/esbocos/mesa-stella/IDENTIDADES.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795988410.5563734,
+   "r": "APROVADO 18:39: retratos dos seis na ordem S.T.E.L.L.A (mapa, lista viva, memória)"
+  },
   {
    "t": 1795988255.407918,
    "r": "Elia com a cabeça completa e espaço acima; quadro S.T.E.L.L.A atualizado"
@@ -43,10 +42,6 @@
   {
    "t": 1795980622.4904726,
    "r": "3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono"
-  },
-  {
-   "t": 1795979113.6602752,
-   "r": "limpeza com backup: 6 documentos velhos de aprovados + 2 programas para obsoletos (backup conferido, docs 65→59, nada apagado); FALTA-PARA-LANCAR.md espera o dono"
   }
  ],
  "leu": 1795985344.8949037

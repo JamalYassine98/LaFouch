@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | aprovado: retratos dos seis | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md, work/argus/esbocos/mesa-stella/IDENTIDADES.md |
 
 ## Fila
 
@@ -230,6 +229,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 18:40 — ESBOCO: APROVADO 18:39: retratos dos seis na ordem S.T.E.L.L.A (mapa, lista viva, memória)
 - 29/11 18:37 — ESBOCO: Elia com a cabeça completa e espaço acima; quadro S.T.E.L.L.A atualizado
 - 29/11 18:31 — ESBOCO: quadro dos seis na ordem S.T.E.L.L.A (retratos/stella-ordem.jpg)
 - 29/11 18:28 — ESBOCO: retratos dos seis no fundo único (Titan/Elia/irmãs v1, Semp v2, Elia com a Bíblia, irmãs com corpo); recortes antigos em obsoletos
@@ -239,7 +239,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 17:09 — ESBOCO: Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112
 - 29/11 16:44 — ESBOCO: esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono
 - 29/11 16:30 — ESBOCO: 3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono
-- 29/11 16:05 — ESBOCO: limpeza com backup: 6 documentos velhos de aprovados + 2 programas para obsoletos (backup conferido, docs 65→59, nada apagado); FALTA-PARA-LANCAR.md espera o dono
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
