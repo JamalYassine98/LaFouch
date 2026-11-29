@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboços: Gerenciar grupo sem › (ponto 2), Pendências e janela do Arquivo de backup (ponto 3) — work/argus/esbocos/",
- "arquivos": [
-  "work/argus/esbocos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795980622.4904726,
+   "r": "3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono"
+  },
   {
    "t": 1795979113.6602752,
    "r": "limpeza com backup: 6 documentos velhos de aprovados + 2 programas para obsoletos (backup conferido, docs 65→59, nada apagado); FALTA-PARA-LANCAR.md espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1795918911.3686056,
    "r": "conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP"
-  },
-  {
-   "t": 1795914644.4954762,
-   "r": "aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM"
   }
  ],
  "leu": 1795980043.3142774
