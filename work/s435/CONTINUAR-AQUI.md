@@ -8,15 +8,12 @@ Faz só esboço, estudo e conferência do APP (o app de gestão da loja). Nunca 
 O site é da SITE e as ideias são da IDEIAS: a ESBOCO não mostra ao dono coisa do site.
 Responde em português, curto, e diz sempre o que foi testado no simulador e o que NÃO foi testado em aparelho real.
 
-## Ferramentas (lugar único)
-- `work/s435/varredura/aprovados.py`: o estado APROVADO que todo esboço aplica, em `aplica(pg)` e `ajustes(pg)`.
-  - Contém: barras, botões, campos, ícones, títulos, avisos, textos, sem emoji e a cor oficial (CORES/CORLIT).
-  - Toda aprovação nova entra aqui.
-- `work/s435/varredura/cartao_luxo.js`: o cartão de cupom de LUXO que o cliente recebe (functions/email.js luxo()).
-  - Temas: vinho no tom oficial, preto e ouro, Natal, Mães e Pais.
-- Simulador: `work/s349/ap.py` (`ap.abre(pw, tela, escuro, 'celular', base=False)` = o app de hoje).
-- Medidor: `work/kit/mede.py` (`M.percorre`).
-  - Ele NÃO pega um texto encostando num botão da mesma linha: conferir sempre olhando a imagem.
+## Ferramentas (lugar único) — atualizado 29/11 15:10
+- **O "certo" do app é `docs/APP-MAPA.md`** (uma linha por tela: último aprovado, estado, desvio). Toda aprovação nova entra lá no mesmo commit.
+- O `aprovados.py`, o `base_app.py` e o `ap.py` foram aposentados em 24/11 (work/obsoletos/gabaritos-trocados-pelo-argus-parte5-24-11/); quem os trocou foi o Argus (`work/argus/LEIA.md`).
+- `work/s435/varredura/cartao_luxo.js`: o cartão de cupom de LUXO (functions/email.js luxo()).
+- Conferir o app publicado: `work/s435/desvios/ap2.py` (abre o www/ do main, 407×832), `checa.py`, `fotos.py`.
+- Medidor: `work/kit/mede.py` (não pega texto encostando num botão da mesma linha: olhar a imagem).
 
 ## Regras que o dono repetiu (não errar de novo)
 1. Esboço SEMPRE no estado aprovado (aprovados.py). Imagem antiga de outra sessão NUNCA vai ao dono sem refazer.
@@ -37,22 +34,15 @@ Responde em português, curto, e diz sempre o que foi testado no simulador e o q
 - Conferência das Partes 1–3: `work/s435/conf634/`.
   - Recado à APP com 4 achados: Despesas "+ Nova" em pílula; Fornecedores com "Editar" e a lixeira no título do lote; Sons e avisos não abriu; subtítulos explicativos.
 
-## PENDENTE — o dono reclamou (24/11 02:28) e ainda NÃO foi tratado
-Ele mandou 6 prints do app real, já com a Parte 4. Os prints NÃO estão no repositório, porque o repositório é público e eles têm contas da loja.
-Recado dele: "olha quantos botões ficaram desalinhados e não está como a gente aprovou nos esboços, o sistema de navegação usando botão voltar não funciona… do que adianta se vocês erram e no final ficam gastando token à toa".
-O que aparece nos prints:
-- **Fornecedores:** a frase "Compras e lotes, de cada distribuidora" fica em cima do título (sobreposta). O botão é "+ Adicionar" em pílula (devia ser o + redondo). O vazio usa uma bolinha rosa e um texto longo.
-- **Pendências:** os botões "Ver margem" e "Ver conta" quebram em 2 linhas (L4). Os textos são longos e repetidos. "Conferir o caixa" e "Caixa de hoje não bate" estão duplicados.
-- **Regras (Preços › Regras):** os campos da taxa ficam numa caixa com um arco embaixo (não é a linha fina do 82). O "∧" está desalinhado. O texto explicativo ficou embaixo.
-- **Ajustes › Cópias e nuvem › janela "Arquivo de backup":**
-  - "Voltar no tempo" está centrado, com o "›" solto embaixo (devia ser uma linha);
-  - "Exportar" e "Importar" estão como dois botões grandes;
-  - a janela abre por cima da lista.
-- **Preços e Atacado:** parecem certos (Titan), com o ⏻ verde e as linhas.
-- **O botão voltar (do aparelho e o "‹")** não funciona na navegação, segundo o dono.
+## Reclamação de 24/11 02:28 — TRATADA 29/11 (Fila 108)
+`work/s435/desvios/DESVIOS-24-11.md`: D00–D09 com imagem Aprovado × Publicado (v641), a causa e a prova do Argus. D00 (app.js 640 × sw 641: o APK não atualiza) foi por recado à APP, para a v642. O resto entra depois da Fase 3. D06 (janela do backup) e D07 (Pendências) esperam esboço da ESBOCO.
 
-Próximo passo da ESBOCO: conferir com o app REAL (v635+), listar cada desvio com imagem Aprovado × Publicado e levar à APP, com a causa de cada um (regra 12: lógica, não remendo).
-Pedir uma prova nova ao Argus para cada desvio (navegação voltar, L4 em botões, sobreposição de subtítulo).
+## Pedido do dono 29/11 15:00 ("sim") — em partes
+1. ✅ APP-MAPA.md refeito como lugar único (29/11).
+2. ✅ O índice do plano aponta para o mapa.
+3. ⏳ O Argus passa a ler o mapa (plantas com D = erro guardado; regravar do aprovado quando a APP consertar).
+4. ⏳ Trava no Argus: sem selo se uma aprovação entrar sem o mapa atualizado no mesmo commit.
+Cada parte com o "sim" do dono antes da próxima.
 
 ## Outras pendências
 - NUVEM: perguntas do dono de 23/11 13:39 sobre o cupom que sai da conta da cliente, a sincronização e o cadastro no balcão (resposta ainda não vista).

@@ -1,86 +1,137 @@
-# APP — MAPA RÁPIDO (ler PRIMEIRO em qualquer trabalho do app)
-Criado em 18/11/2026 19:40 a pedido do dono: o estudo do app + tudo o que foi aprovado, num lugar só.
-Manter ATUALIZADO a cada aprovação, mudança ou implementação (no mesmo commit). A lista viva (FALTA-APROVAR-15-11.md) continua sendo o histórico completo; este arquivo é o retrato de agora.
+# APP — MAPA DOS APROVADOS (o lugar ÚNICO do "certo" do app)
+Pedido do dono em 18/11/2026 ("o estudo do app + todos os aprovados num lugar só"). Refeito pela ESBOCO em 29/11/2026, com o "sim" do dono às 15:00.
+O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-11.md` (histórico, não vale).
 
-## 1. Onde está cada coisa
-- Regras (alinhamento 1–11, padrões de luxo P1–P6, A1–A6, W/N/C/T/E, formulários, confirmação, símbolos › e ⌄): CLAUDE.md.
-- Botões de cada tela (o que cada um FAZ, tocado de verdade, e a CARA): docs/APP-BOTOES.md (63 telas, 1.179 toques). Dados brutos: work/verif/res/.
-- Achados da varredura dos padrões: docs/VARREDURA-PADROES-18-11.md.
-- Base aprovada (o que já foi aprovado e ainda não está no app, aplicada sozinha no simulador): work/kit/base_app.py.
-- Última versão publicada do app: v563 / 5.46.0 (19/11). Tudo aprovado ANTES dela foi publicado ou consta como sobra na lista viva.
+## 0. Como usar (vale para TODAS as sessões)
+- **Uma tela = uma linha:** o ÚLTIMO esboço aprovado dela, o estado no app e o desvio conhecido. Se não está aqui, não está aprovado.
+- **Toda aprovação do dono atualiza este mapa no MESMO commit.** Também atualiza a lista viva (`docs/FALTA-APROVAR-15-11.md`), que é o histórico completo, e a memória. Este mapa é o retrato de agora.
+- **Aprovado novo substitui o antigo nesta linha.** O antigo vai para `work/obsoletos/` (regra 7).
+- **Quem implementa** abre a linha da tela e faz EXATAMENTE o esboço dela + as regras do §1.
+- **Quem confere** compara a foto com o esboço da linha.
+- **O índice do plano de 23/11** (`work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md`) aponta para cá. A cópia antiga dele está em obsoletos.
+- **O Argus vai ler este mapa** (passo 3 do pedido de 29/11, ainda a fazer).
+  - Hoje as plantas de 24 telas (`work/argus/plantas/app/`) foram gravadas do app de 26/11 ("planta = hoje", dono 26/11 12:28). Onde a coluna "Desvio" tem um D, a planta guardou o erro junto.
 
-## 2. Padrões do app (resumo para decidir rápido)
-| Coisa | Padrão |
-|---|---|
-| Adicionar | "+" redondo ao lado do título (P1). Dentro do conteúdo: "+ …" em texto branco, sem sublinhado, à esquerda (141). |
-| Criar/editar | janela de baixo, um "Salvar", sem × nem Fechar; "Sair sem salvar?" só se mudou (formulários). |
-| Confirmação | janela própria: botão vermelho + "Voltar" escrito embaixo. |
-| Campos | linha fina, nome à esquerda, valor à direita (P3). |
-| Escolher 2–5 opções | padrão C suave (140C, aprovado): trilho quase invisível sem contorno, escolhida = placa da cor do cartão levemente elevada, 14 px; a placa desliza. Exceção: Câmbio "Venda ⇅" botão único. |
-| Botão secundário | contorno fino 1 px, sem fundo (.btn-sc de luxo). Principal: contorno rosa, largura toda. |
-| Links | "›" sai (outra tela ou janela de baixo); "⌄" abre no lugar. Link sozinho = centralizado no fim do bloco. |
-| Tela vazia | ícone + frase + explicação, centralizados (P5). |
-| Distâncias | escala 8/12/16/24/32/48; abas → 1º conteúdo = 32 px. Toque 44 px = área (desenho pode ser menor). |
-| Sem caixas | nada de cartão envolvendo tela/ficha; linhas finas e versalete (padrão do Dashboard). |
-
-## 3. APROVADO, esperando "implementar" (app) — tudo na base
-| Item | Tela | O que muda | Esboço |
+## 1. Regras aprovadas que valem para TODAS as telas (aplicar sempre por cima do esboço da tela)
+| # | Regra | Esboço / onde está | Estado |
 |---|---|---|---|
-| 132 | Guardião | grupos em versalete, linhas finas; ✓ verde à direita; "Ver ›"/"Conferir ›" rosa; "Silenciar 7 dias" cinza | work/s419 |
-| 133a + 133j | Clientes › Novo cliente / ficha | linhas finas, título à esquerda, campos sem repetir o nome; abre na janela de baixo | work/s419 |
-| 133b | Atacado › Tabela/Lojistas/Lotes/Mensagens | sem o fundo do grupo | work/s419 |
-| 134 | Inventário › ficha | sem cartão e sem caixas; "Sem detalhe" fino; abas Histórico/Site/Preço; links no fim; 32 px abas→conteúdo | work/s420/r |
-| 134b | Inventário › Fornecedores | compra em linha fina; Editar/lixeira alinhados; "Ver peças ⌄" centralizado | work/s420/r |
-| 134c/134d | Inventário › Adicionar / Editar produto | janela de baixo; Ler haste + Foto lado a lado; um Salvar | work/s420/r |
-| 32 px | todas as abas | 32 px entre a linha das abas e o 1º conteúdo | — |
-| links | vários | ⌄ em Ver peças, Carregar mais 30 dias, como calcula, ver os 14, Ver todos os movimentos | — |
-| 135a | Despesas | "+" redondo no título; linhas | work/s425 |
-| 135b | Caixa › Objetivos/aviso/Movimentos | sem cartão; aviso em frase vermelha com linha acima; Movimentos em linhas | work/s425 |
-| 135c | Atacado › Lojistas | "+" redondo; tela vazia centralizada | work/s425 |
-| 135d | Giro | dobras sem cartão | work/s425 |
-| 135e | Caixa › Retirada do dono | moeda em escolha; campos em linha (o controle muda se o 138m for aprovado) | work/s425 |
-| 135f | Câmbio › Registrar troca | De/Para em escolha; campos em linha (idem 138m) | work/s425 |
-| 135g | Pendências | linhas; "Ver ›" rosa | work/s425 |
-| 135h | Preços | números na letra do texto; "1 dia" | work/s425 |
-| 135i | Câmbio | botão único Venda ⇅/Compra ⇅, 36 px, toque 44, no centro do título | work/s425 |
-| 136a | Inventário › ficha | "Lucro real" e "De onde vem o preço" com ⌄ | work/s425 |
-| 136b | Inventário › Fornecedores | lixeira usa a janela de confirmação única | work/s425 |
-| 136c | Inventário | "EM ESTOQUE (FILTRO) ⌄" | work/s425 |
-| 136d | Despesas › Nova despesa | janela de baixo, campos em linha, um Salvar | work/s425 |
-| 140C | todas as escolhas | padrão C suave (Pagamento, Marketing, Paraguaio/Estrangeiro, impressora, Retirada, Registrar troca, Livre para você) | work/s429 |
-| 141 | Pagamento | "+ Receber parte em outra moeda" branco, sem sublinhado, à esquerda (grupo dos "+" em texto) | work/s429 |
-| 142st | Carrinho e Pagamento | título próprio + "‹ voltar"; sem cartão; campos em linha; aviso em frase; "+ Adicionar outra peça" centralizado sem sublinhado (142e/h/i/s/t) | work/s431 |
-Obs.: 132 na base é só visual (ao implementar, ligar as ações de verdade).
+| 101 | Só a cor da marca troca pela oficial: claro #943d6f; escuro, letra e link #bf8ba9. Fundos, cinzas e avisos ficam. Também a cor solta no CSS (#8d3a69, #8a2f66, #a2447c, #b4528a) | `work/s435/oferta96/esboco_101_so_a_cor_oficial.jpg` | publicado v632 |
+| 100 | Botão principal só contorno (o acetinado foi descartado) | decisão 23/11 11:25 | publicado v632 |
+| 80/80b | Barras: um trilho 140C | `work/s435/barras/esboco_80_*`, `esboco_80b_*` | publicado v632 |
+| 81 | Família dos botões (principal, pequeno, perigo com "Voltar" embaixo). Apagar foto = aviso "Foto na lixeira · Desfazer", sem janela | `work/s435/botoes/esboco_81_*`, `esboco_81b_*` | publicado v632 |
+| 82 | Campos em linha fina (a busca fica como está) | `work/s435/varredura/esboco_82_*` | publicado v632 |
+| 83 | Textos explicativos saem (lista `work/s435/varredura/TEXTOS-EXPLICATIVOS.md`). **+ dono 24/11 02:28: as frases embaixo do título também saem ("sim, saem")** | `work/s435/varredura/esboco_83_*` (v3) | v632 em parte · **D02** |
+| 84 | Ícones: um conjunto, traço 1,6, sem emoji | `work/s435/varredura/icones/esboco_84_*` | publicado v632 |
+| 85 | Avisos de dois tipos; o aviso com Desfazer é neutro | `work/s435/varredura/avisos/esboco_85_*` (v2) | publicado v632 |
+| 86 | Um rótulo e uma linha de lista (título 16/500 · frase 13/400) | `work/s435/varredura/titulos/esboco_86_*` (v2) | v632 em parte · **D03, D05, D08** |
+| 87 | Pílulas ▾ viram linhas com janela | `work/s435/varredura/pilulas/esboco_87_*` | publicado v632 |
+| 89a | Bolinha de atenção #e0ac00; texto de atenção #b7791f | `work/s435/pendentes/esboco_89a_*` (v3) | publicado v632 |
+| 104 | Tela sem cartão (também Caixa e Vender; catálogo em 2 colunas) | `work/s435/semcartao/esboco_104_*` | publicado v632 |
+| 100-traço | Traço da última linha: COM traço sempre, uma regra só para todas as listas (saem `.nvLista .nvL:last-child{border-bottom:0}` e a exceção `#invFim`) | `work/argus/esbocos/traco-ultima-linha/` (25/11 08:13) | espera "implementar" |
+| 107 | Estado "sem internet": faixa única abaixo do logo, igual em todas as telas | `work/s435/semnet/` (24/11 11:15) | espera "implementar" |
+| 147/voltar | Navegação: "‹ <de onde veio>" em versalete; um voltar só (seta, navegador e Android fazem o mesmo passo) | `work/s434/147-*`; `work/s435/voltar/COMO-FAZER-VOLTAR.md` | v641 · **D00, D01** |
+| cartão | Cartão de cupom = o de LUXO do cliente (`functions/email.js luxo()`; componente `work/s435/varredura/cartao_luxo.js`). Pessoal vinho oficial (#562340 → #341527 → #1f0d17); VIP e aniversário preto e ouro; evento na cor do evento; o `.cupCard` simples sai | 98 v5/v6, 103 v3 | espera (Partes 5 e 7) |
+| L1–L4, 15, 16, 17 | Alinhamento, mesma função = mesmo botão, três tipos de link, palavras/números/estados | CLAUDE.md | regras fixas |
 
-## 4. ESPERANDO decisão do dono (app)
-- IDEIA APROVADA, falta esboço (fase acabamento; dono 19/11 12:33, recado do SITE): BIBLIOTECA DE VÍDEOS única — a aba Marketing gera o vídeo nos dois formatos (9:16 e 16:9) e guarda na biblioteca, com "Usar no destaque do site ›"; a aba Site (modo Vídeo do destaque) escolhe da MESMA biblioteca (miniatura + data), sem colar endereço. Quem manda é o destaque do site. NÃO MEXER: link "Separado para você" (`lafouch.com/s/REF.REF~Nome`). NADA no app sobre o formato do rosto do cliente (a loja não vê).
-- 138 (com a cara 140C): c Reservas 30/60/90 vira escolha · d Novo acesso vira escolha · e Usar G$/Informar · f Me lembra · l moeda do Dashboard. (138m/138o resolvidos pelo 140C.) "+ Receber parte em outra moeda" fica como hoje.
-- (137a substituído pelo 150i, 19/11) · 137b ficha Voltar/Editar redondos + toque 44 no "Ficha 4/6" · 137g Vitrine · 137h Conferir o caixa sem Fechar · 137i Novo objetivo "Salvar" · 137j "+ Criar lote".
-- Sugestões: "+" dentro do conteúdo (hoje texto; o dono rejeitou rosa centralizado no 137k) · "Salvar" só quando só salva dados, senão o verbo da ação.
-- Sobras da lista S384 (Catálogo, Marketing, Preços Contador) e varredura tablet/PC/letra grande.
+## 2. Tela por tela (celular; PC e notebook terão design próprio depois)
+Estado: "v6xx" = publicado nessa versão · "espera" = aprovado, falta o "implementar" ou a vez · "pausa"/"gaveta" = o dono parou.
+Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 
-## 4b. Esperando (18/11 21:20)
-- 142a–d, f, g, j–r (correções da revisão das 48 telas, work/s431) e 138d (com a tabela embaixo de "O que vê"; 142r refeito por cima dele se aprovado).
+### Início e Pendências
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Início | Consertos do Início (26/11): quadrados numa linha, mesma altura, subtítulo curto, plural, espaço 16, › iguais · `work/esboco/inicio/COMO-FAZER-INICIO.md`, `esboco_inicio_1/2/3.jpg` (base: 149n 19/11 e Titan no Início) | **pausa** (dono 27/11 10:37: antes a modularização) | D08 (quadrados, "3 venda(s)") |
+| Início › aviso | IDEIA 28/11 22:43: "Titan · N coisas" vira "Stella · N coisas", com quem pediu | sem esboço | — |
+| Pendências | NENHUM esboço aprovado da tela inteira (só as regras) | precisa de esboço | D07 · D01 (sem "‹ Início") |
+| Sino / reserva suspeita | 74r v3 · `work/s435/titan/reserva/esboco_74r_*` | v640 | — |
 
-## 5. Mudanças que o dono quer fazer em aprovados (18/11 19:37)
-(espaço para os pontos que ele vai mandar — anotar aqui e na lista viva)
-1. Barras deslizantes harmoniosas → 139 A/B reprovados; **140C APROVADO** (na base).
+### Preços (Titan)
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Preços (escritório) | 54 · `work/s435/guardiao/esboco_54_*` (nome Titan) | v635 | D01 (sem "‹ Início") |
+| Regras | 62 · `work/s435/titan/esboco_62*` | v636 | **D05** · D02 |
+| Ofertas | 63 · `work/s435/titan/esboco_63*` | v637 | D09 (22a texto, a conferir) |
+| Ficha e janela Oferta | 64 + 94 de/por honesto (`work/s435/preco56/esboco_94_*`) + 96c "Na loja e no site" (`work/s435/oferta96/esboco_96c_*`) | v637 | — |
+| Atacado (margens) | 65 + 65b · `work/s435/titan/esboco_65*` | v638 | — |
+| Ferramentas | 66 · `work/s435/titan/esboco_66*` + E se…? fica "dólar, fornecedor, cupom e mais" (25/11, `work/argus/esbocos/ese-texto-inteiro/`) | v639 | — |
+| Histórico do Titan | 67 · `work/s435/titan/esboco_67*` | a conferir (não achei a versão) | — |
+| Preço de mercado | 95 · `work/s435/preco56/esboco_95_*` | espera | — |
+| Titan e câmbio | `work/esboco/titan/COMO-FAZER-TITAN-MERCADO.md`, `esboco_titan_cambio.jpg`, `esboco_titan_precos.jpg` | **pausa** (27/11 10:37) | — |
+| Escada de preços | 77 · `work/s435/escada/esboco_77_*` (degraus de G$ 10.000) | espera (vai com o Completar peça) | — |
 
-## 6. Ferramentas
-- Simulador: work/s349/ap.py (abre(pw, tela, escuro, base=True)); telas e passos: tools/teste-android/telas.py.
-- Olho: work/kit/olho.js · alinhamento: work/verif/alin2.js · abas: work/kit/abas_dist.js.
-- Função dos botões: work/verif/botoes.py → work/verif/res/botoes_*.json · cara: work/verif/estilos.py → res/estilos.json · regerar docs/APP-BOTOES.md com o script do commit S425 (18/11 19:40).
-- Celular real: .github/workflows/teste-celular.yml (cota grátis 30 min/dia).
+### Vender
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Catálogo | 104 (2 colunas) + 96 v5 (`work/s435/oferta96/esboco_96_oferta_na_loja_v5_*`: oferta vale na loja e no site, sem opções de desconto na peça em oferta) | 104 v632 · 96 espera | D02 · D09 (16a) |
+| Peça aberta no Catálogo | 147 (um título, um voltar) | v562 | D09 (15a, a conferir) |
+| Carrinho e janela Desconto | **98 v6** · `work/s435/oferta96/esboco_98_carrinho_simples_v6_*` | espera (Parte 5; depende da NUVEM) | — |
+| Pagamento | 96d v2 (`esboco_96d_pagamento_cliente_v2_*`) + 93 tudo arredondado (`work/s435/preco56/esboco_93_*`) | espera (Parte 5) | — |
+| Depois da venda | 96f v2 (`esboco_96f_depois_da_venda_v2_*`): só o aviso "Presente de 10% na conta da Ana" | espera (Parte 5) | — |
+| Lembrete do kit | 99d v2, quadros 2 e 3 (`work/s435/lote99/esboco_99d_presentes_da_data_v2_*`) | espera | — |
 
-## INVENTÁRIO = MEMÓRIA DAS TELAS (19/11/2026)
-- App atual: docs/INVENTARIO-ATUAL.md · Aprovados: docs/INVENTARIO-APROVADOS.md (64 telas, cada botão tocado 3x com toque real, famílias, regras quebradas, campos, alinhamento, fotos claro/escuro em work/verif/inv/<modo>/img).
-- Dados por tela: work/verif/inv/atual|aprov/<tela>.json. Atualizar SÓ a tela mexida: `MODO=atual SO=<tela> python3 work/verif/passada.py` e depois `python3 work/verif/inventario.py atual`.
+### Peças
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Peças (grupo) | 48a · `work/s435/compras/esboco_48a*` | v629 | D02 |
+| Inventário | 52b/52d/52e + 58h · `work/s435/implementar/COMO-FAZER-INVENTARIO-52.md` | v625–v628 | D09 (8a: falta "Parados e sobrando") |
+| Ficha da peça | 134 + 136a (19/11), com o voltar 149v | publicado antes de 23/11 (versão a conferir) | D09 (7a/7b, a conferir) |
+| Adicionar | **44a** · `work/s435/cadastro/esboco_44a_adicionar.jpg` (janela de baixo) | v634 com desvio | **D04** |
+| Chegou mercadoria | troca o conteúdo da mesma janela, etapa "‹ Adicionar" (44/88) | v634 com desvio | **D04** |
+| Nova peça (Preencher à mão) | 44b/44c + 88 passos 1 e 2 · `work/s435/cadastro/esboco_44*`, `work/s435/duasportas/esboco_88_*` ("Continuar · cores"; cada cor "sem foto") | v634 | D04 (janela) |
+| Estúdio | 43 (`work/s435/giro/COMO-FAZER-43.md`) + 45 fluxo + 88 passos 3 e 4 | **fora** até o dono liberar | — |
+| Compras | 51 + 51b · `work/s435/implementar/COMO-FAZER-COMPRAS-51.md` | v629–v631 | D09 (9a vagas repetidas) |
+| Fornecedores | **89b** · `work/s435/pendentes/esboco_89b_*` (menos a frase do título, 24/11) | v633 | D02 |
 
-## Navegação B refinada (implementada v562, 19/11/2026)
-- Esboços aprovados: work/s434/146B-*, 147-1…147-8. Código: src/99c-navegacao-s435.js + bloco S435 no fim de www/style.css. Ver docs/APP-COMO-FUNCIONA.md.
-- 149v Família Voltar — ✅ PUBLICADO v563 (Peça e Ficha); o Pagamento espera o 142st (base 149v-pag). 150i Ícone redondo ✅ PUBLICADO v563. Esboços: work/s437/esboco_voltar_*.jpg + work/s436/esboco_voltar_*.jpg.
-- 149l Família Link › (aprovado 19/11 13:16, esperando implementar): work/s437/esboco_link_*.jpg.
-- 149i Família Linha de lista (aprovado 19/11 13:31, esperando implementar): work/s437/esboco_linha_*.jpg.
-- 149d Família Dobra ⌄ (aprovado 19/11 13:34, esperando implementar): work/s437/esboco_dobra_historico_*.jpg.
-- 149a Famílias Adicionar + / "+" em texto (aprovado 19/11 13:42, esperando implementar): work/s437/esboco_mais_*.jpg.
-- 149f Fechar × e 149t Título (aprovados 19/11 13:59, esperando implementar): work/s437/esboco_fechar_conferir_*.jpg.
+### Dinheiro
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Caixa | 86 v2 + 104 · Objetivos com "+" redondo | v632 com desvio | **D03** |
+| Pode tirar e imprevistos | 79 v4 · `work/s435/gavetas/esboco_79_*` | espera (Parte 6) | — |
+| Reservas | 86 v2 | v632 | D02 · D09 (12a, 13b) |
+| Despesas | 86 v2 ("+" redondo; "venceu há 9 dias · sem valor") | v632 com desvio | **D03** · D08 |
+| Câmbio | 62 (só o dólar e as trocas) + 135i | v636 | D09 (12a) |
+| Lucro real | 99b v2 · `work/s435/lote99/esboco_99b_lucro_real_v2_*` (linha "Descontos") | espera (Parte 6) | — |
+
+### Resultados, Clientes, Atacado
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Resultados (grupo), Dashboard | 65f (Desempenho do mês ⌄, Curva ABC ⌄) | v628 | D02 |
+| Histórico | 86 v2 | v632 | D08 (linha quebra) |
+| Clientes | 133a/133j (19/11) + tela vazia P5 | publicado antes de 23/11 (versão a conferir) | D01 · D02 |
+| Atacado (lojistas) | 135c ("+" redondo, tela vazia) | publicado antes de 23/11 com desvio | **D03** · D01 · D02 · D09 (21b) |
+
+### Site (no app), Marketing
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Site (grupo) | B3 "Resumo" (v572) | publicado | D02 · D09 (20b ícone) |
+| Pedidos online | 46c (`work/s435/switch/esboco_46c_pedidos.jpg`) + 74r | v633 / v640 | — |
+| Painel do site no app | 58a–58h (vai no item 67) | espera | — |
+| Marketing do Semp | 70 / 70b / 73s · `work/s435/semp/esboco_70*`, `esboco_73s_*`, `COMO-FAZER-MARKETING-70.md`; Destaque 71 | Parte 7 · **o dono pôs o Semp na gaveta em 26/11 11:51** (confirmar se o 70 também) | D09 (23a) |
+| Cartões | 96e (`esboco_96e_*`) + 97a (`esboco_97a_*`) | espera (Parte 7) | — |
+| Temática, Natal e Kits | 103 v3 (`work/s435/lote99/esboco_103_natal_e_kits_v3_*`: toda data com ›) + 106 ofertas da data (`work/s435/ofertasdata/esboco_106_*`) | espera (Parte 7) | — |
+| Para presente | 67 v4 | esboço pronto — esperando o dono | — |
+
+### Ajustes
+| Tela | Último aprovado | Estado | Desvio |
+|---|---|---|---|
+| Ajustes | 46d (`work/s435/switch/esboco_46d_ajustes.jpg`) + 89a: Contas ligadas e Este aparelho | v633 | D06 (Instagram sem ⌄) |
+| Cópias e nuvem (aberta) | 82 (campos) + 86 v2 (linhas) | v632/v633 | **D06** |
+| Janela "Arquivo de backup" | NENHUM esboço aprovado | precisa de esboço | **D06** |
+| Segurança, Atualização | 83, 86 v2 | v632 | D06 (4e, 4f) |
+
+## 3. Aprovado como caminho, sem tela ainda (não é para implementar sem o dono)
+- Modularização (27/11 10:40): `work/esboco/modular/PLANO-MODULAR.md`.
+- Atualização ao vivo + canal de teste (Fase 2): `work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md`, `work/ideias/COMO-FAZER-CANAL-DE-TESTE.md` (APP fazendo a v642).
+- Lista viva só com o último aprovado (28/11 22:10): depois da Fase 3.
+- Colmeia S.T.E.L.L.A, falar com o Semp e o Titan, vozes (28/11): ideias, sem esboço.
+
+## 4. Não implementar (superados, reprovados, na gaveta) — tudo em work/obsoletos/
+- **Superados:** 55, 65d, 78, 97b, 99a, 99c, 99d (janela), 100 acetinado, 102, 96 v1–v4, 98 v1–v5, 49b/49c, 50, 74 (pelo 74r), 81c.
+- **Reprovados:** 36 logo leve, 49a, 76c, 76d, 72c/72d.
+- **Gaveta (dono 26/11 11:51):** Semp 1 (criar) e Semp 2 (Estúdio) · `work/esboco/semp/`.
+- **Os aprovados de 18–19/11 (132–150):** entraram no "implementar tudo" (v563–v624) ou foram trocados pelas varreduras 80–89 (23/11). O mapa antigo com eles está em `work/obsoletos/APP-MAPA-19-11.md`.
+
+## 5. Ferramentas de hoje
+- Simulador e plantas: Argus (`work/argus/LEIA.md`; abrir o app: `work/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
+- Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
+- Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).
