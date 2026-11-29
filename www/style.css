@@ -3144,3 +3144,5 @@ p.cpE{margin:0 0 8px;font-size:14px}
 /* 74r · reserva suspeita: o pedido no topo de Pedidos em vermelho; a janela com as linhas do que é cancelado */
 .susL .nvTx b{color:var(--bad)}.susL{margin:8px 0 4px}
 .cf418L{min-height:52px}.cf418L b{font-weight:500;font-size:16px;text-align:right;line-height:1.35}.cf418L b.r{color:var(--bad)}
+/* canal de teste (28/11): a faixa fina "TESTE · vNNN" no topo, só no "LaFouch Teste" (src/01-canal.js); não pega toque */
+#canalFaixa{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:10000;pointer-events:none;text-align:center;font-size:.6875rem;line-height:1.5;letter-spacing:.12em;font-weight:600;background:var(--fg);color:var(--bg)}

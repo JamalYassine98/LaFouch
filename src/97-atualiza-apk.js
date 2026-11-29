@@ -13,7 +13,7 @@
     var c = navigator.connection || {};
     return c.type === 'cellular' || c.saveData === true;
   }
-  function apkNome() { return 'LaFouch-' + APK.n + '.apk'; }
+  function apkNome() { return CANAL.apk + APK.n + '.apk'; } // cada app acha o SEU APK (oficial ou teste: src/01-canal.js)
   function apkPronto() {
     APK.est = 'pronto';
     APK.msg = '';
@@ -86,7 +86,7 @@
       })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (rel) {
-        var a = ((rel && rel.assets) || []).map(function (x) { var m = /^LaFouch-(\d+)\.apk$/.exec(String(x.name || '')); return m && x.state !== 'starter' ? { n: +m[1], url: String(x.browser_download_url || ''), tam: +x.size || 0 } : null; })
+        var a = ((rel && rel.assets) || []).map(function (x) { var m = String(x.name || '').indexOf(CANAL.apk) === 0 && /^(\d+)\.apk$/.exec(String(x.name).slice(CANAL.apk.length)); return m && x.state !== 'starter' ? { n: +m[1], url: String(x.browser_download_url || ''), tam: +x.size || 0 } : null; })
           .filter(Boolean).sort(function (x, y) { return y.n - x.n; })[0];
         if (!a || a.n <= APK.emb || a.tam < 1000000 || a.url.indexOf('https://github.com/JamalYassine98/LaFouch/releases/download/') !== 0) {
           APK.est = ''; APK.n = 0;
