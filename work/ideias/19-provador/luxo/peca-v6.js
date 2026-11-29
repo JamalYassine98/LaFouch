@@ -1,3 +1,4 @@
+/* B1 v18 (dono 29/11 12:46: "‹ Solar" desalinhado — o alinhamento já combinado no esboço 122: ☰ e a seta do voltar na mesma linha vertical) → a seta do voltar fica sob o ☰ (a mesma grade dos ícones da direita) */
 /* B1 v17 (dono 29/11 12:32–12:41) → coração e compartilhar na MESMA coluna dos ícones de cima (coração sob a busca, compartilhar sob a sacola): os quatro formam uma grade; o toque no coração usa a resposta que o site já tem ("Salvo nos favoritos") */
 /* B1 v16 (dono 29/11 12:29: Guardar/Compartilhar ainda amontoados) → os dois sobem para a barra da página, à direita do "‹ voltar" (Apple: voltar na ponta de início da barra, Compartilhar na ponta final; ações da página inteira ficam ali). Na peça de grau, Teste de leitura vem primeiro (descobrir o grau → depois provar) */
 /* B1 v15 (dono 29/11 12:22: o botão do teste briga com o Adicionar; o provador também é ferramenta; carrinho → sacola; a bolinha do número maior que o ícone) → as FERRAMENTAS juntas (Provador virtual · Teste de leitura), em placas de contorno fino, como a faixa de ferramentas aprovada do início; Guardar e Compartilhar numa linha pequena embaixo; ícone de sacola; número da sacola pequeno e só quando há peça */
@@ -142,6 +143,10 @@ const pb=$('.scrim.pg .pgbar'); if(pb&&!$('.lx-barra')){const d=document.createE
   const sac=$('#bagbtn'), pr=pb.getBoundingClientRect();
   if(busca&&sac){pb.style.position='relative';d.style.cssText='position:absolute;top:50%;transform:translateY(-50%);left:0;right:0;height:44px;margin:0';
     const z=pr.width/pb.offsetWidth||1; /* a página da peça tem zoom próprio: converter da tela para a medida dela */
+    /* coluna da esquerda: a seta do "‹ voltar" sob o ☰ (esboço 122) */
+    const menu=[...document.querySelectorAll('header button, .lxb, [class*=hdr] button, button')].find(b=>{const r=b.getBoundingClientRect();return r.top<70&&r.left<60&&r.width>20});
+    const bk=$('.scrim.pg .pgback'), sv=bk&&bk.querySelector('svg');
+    if(menu&&sv){const dx=(cx(menu)-cx(sv))/z; bk.style.setProperty('margin-left',(parseFloat(getComputedStyle(bk).marginLeft)||0)+dx+'px','important')}
     const [h,c]=d.children; h.style.cssText='position:absolute;left:'+((cx(busca)-pr.left)/z-22)+'px'; c.style.cssText='position:absolute;left:'+((cx(sac)-pr.left)/z-22)+'px'}}
 const bb=$('#bagbtn'); if(bb){const sv=bb.querySelector('svg'); if(sv) sv.outerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'; bb.setAttribute('aria-label','Abrir a sacola'); const bd=bb.querySelector('.badge'); if(bd){ if(F.sacola){bd.textContent=F.sacola;bd.classList.remove('lx-zero')} else bd.classList.add('lx-zero') } }
 /* ambiente: o que ainda sai na cor do logo dentro da página (links do rodapé) passa para o vinho profundo — o vinho claro fica só no logo */
