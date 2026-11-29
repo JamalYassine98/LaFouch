@@ -4,21 +4,18 @@ F='/usr/share/fonts/opentype/inter/'
 f=ImageFont.truetype(F+'Inter-Regular.otf',26); fb=ImageFont.truetype(F+'Inter-SemiBold.otf',30); ft=ImageFont.truetype(F+'Inter-SemiBold.otf',42)
 k=0.46; H=Image.open('/tmp/inv/b1-hoje.png'); P=Image.open('/tmp/inv/b1-prop.png')
 H=H.resize((int(H.width*k),int(H.height*k))); P=P.resize((int(P.width*k),int(P.height*k)))
-comp=[('Fica','topo, ‹ Início, botão Provador virtual, rodapé, atendente; degradê do Comprar — por quê: identidade; reprovado o liso (dono 13/11)'),
-('—','sai: "Toque para ampliar", marca d\'água, etiquetas, descrição automática, quantidade, trilha (inventário A aprovado)'),
-('Botões e rótulos','COMPRAR, PROVADOR VIRTUAL, COR, GRAU, MEDIDAS: caixa alta 13 px espaçada 0,12 em, UMA medida — por quê: caixa alta parece mais premium (Yu et al. 2022, J. of Retailing); Cartier 13 px/1,5 px; Madë usa assim'),
-('Cor','miniatura da peça na cor, sem caixa, traço fino na escolhida — por quê: bolinha não mostra tartaruga nem lente (guia de variantes 2026; Baymard óculos; GoodUI 95); padrão do site'),
-('Alinhamento','miniatura na margem 15 — causa achada: folga de 6 px da caixa antiga (inset 6); sem caixa, sem folga'),
-('Coração','coração e compartilhar juntos ao lado do nome, centrados nele — por quê: proximidade (Gestalt) e L2; na foto ficava longe da armação'),
-('Foto','solta no papel, largura toda, 256 px — por quê: o nome e o preço cabem na 1ª tela; a peça é a estrela (§19)'),
-('Grau','linha fina com os 6 valores inteiros — por quê: L4 (nada cortado); mesma marca de escolhido da cor'),
-('Nome e preço','Fraunces 32 manda, preço Inter 17 normal — por quê: preço grosso grita oferta; luxo não grita (§1, §24)'),
-('Frase','"Leve como um céu de manhã." (provisória; método do Semp §18)'),
-('Letra','Inter 13 / 15 / 17 + Fraunces 32 e 20: 5 combinações (antes 14) — só letras que o site já carrega'),
-('Fontes','ESTUDO.md §40 (com as referências)')]
+comp=[('Favoritar','vai para o lado do COMPRAR, redondo de contorno (família do Provador virtual) — por quê: NN/g (pesquisa em 49 lojas): o favorito costuma ficar perto do "adicionar"; é a decisão "guardo para depois"'),
+('Compartilhar','sai do alto e vai para o fim, numa linha fina — por quê: é secundário; não disputa com o nome (a estrela)'),
+('Serviço','3 linhas calmas logo abaixo da compra: estojo/flanela/líquido, retire na loja, troca na retirada — por quê: NN/g (luxo = serviço); Baymard: a área de compra é a mais fraca das páginas. Fatos do projeto (brindes, retirada, termos); TEXTO A CONFIRMAR'),
+('A peça no rosto','foto grande de quem usa, com legenda de crédito "Ela usa Céleste, rosé" — por quê: NN/g (mostrar a peça usada; ajuda a julgar o tamanho); nossa linguagem de revista (§21 pose de capa, §28 legenda). Lugar reservado: o Semp faz a foto'),
+('Respiro','48 entre os blocos grandes (compra · rosto · medidas · mais armações)'),
+('Letra','botões e rótulos em caixa alta 13 px 0,12 em (Yu et al. 2022; Cartier; Madë) — rótulos curtos só: NN/g avisa que texto longo cinza em caixa alta cansa'),
+('Mantido da v3','cor em miniatura alinhada, grau em linha, foto solta, nome manda, degradê do Comprar'),
+('Atenção','a Madë tem uma peça chamada "Celeste": o nome provisório precisa mudar (inspiração, nunca cópia)'),
+('Fontes','ESTUDO.md §40 e §41')]
 W=48+H.width+40+P.width+60+1040; HH=max(H.height,P.height)+220
 o=Image.new('RGB',(W,HH),'#f4eeec'); d=ImageDraw.Draw(o)
-d.text((48,36),'Parte B1 v3 · página da peça · celular · Hoje × Proposta, com o porquê e a fonte',fill='#2a1f27',font=ft)
+d.text((48,36),'Parte B1 v4 · página da peça · celular · Hoje × Proposta, com o porquê e a fonte',fill='#2a1f27',font=ft)
 d.text((48,110),'HOJE (aprovado)',fill='#2a1f27',font=fb); d.text((48+H.width+40,110),'PROPOSTA',fill='#943d6f',font=fb)
 o.paste(H,(48,160)); o.paste(P,(48+H.width+40,160))
 x=48+H.width+40+P.width+60; y=160; d.text((x,y),'Comparador · o que muda, por quê e de onde',fill='#2a1f27',font=fb); y+=60

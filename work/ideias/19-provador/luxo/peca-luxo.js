@@ -17,12 +17,24 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .big .zh{display:none!important}
 /* ícones: uma família, traço 1,2 px visível em qualquer tamanho */
 .scrim.pg .pgl svg *,.scrim.pg .det svg *{vector-effect:non-scaling-stroke;stroke-width:1.2px!important;stroke-linecap:butt;stroke-linejoin:miter}
-.scrim.pg .lux-nome{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-.scrim.pg .lux-nome h2{margin:0!important}
-.scrim.pg .lux-acoes{display:flex;gap:4px;flex:none}
-.scrim.pg .lux-acoes button{position:static!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--tinta)!important;margin:0!important;inset:auto!important}
-.scrim.pg .lux-acoes svg{width:22px!important;height:22px!important}
 .scrim.pg .dmi{display:none!important}
+/* favoritar = decisão de compra → ao lado do COMPRAR, botão redondo de contorno (mesma família do Provador virtual) */
+.scrim.pg .lux-compra{display:flex;gap:8px;align-items:center}
+.scrim.pg .lux-compra .bb.p{flex:1!important;width:auto!important}
+.scrim.pg .lux-compra .fav{position:static!important;inset:auto!important;flex:none;width:50px!important;height:50px!important;border-radius:50%!important;border:1px solid var(--vinho)!important;background:transparent!important;box-shadow:none!important;display:grid!important;place-items:center!important;color:var(--vinho)!important;margin:0!important}
+.scrim.pg .lux-compra .fav svg{width:22px!important;height:22px!important}
+/* serviço da loja, calmo, logo abaixo da compra */
+.scrim.pg .lux-serv{margin:24px 0 0;padding:0;list-style:none}
+.scrim.pg .lux-serv li{font:400 15px/1.4 Inter,sans-serif;color:var(--tinta);padding:8px 0}
+.scrim.pg .lux-serv li span{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--cinza)}
+/* a peça no rosto (pose de capa do Semp, §21) com legenda de crédito (§28) */
+.scrim.pg .lux-rosto{margin:48px -15px 0;height:440px;background:#E9DFDC;display:grid;place-items:center;color:var(--cinza);font:400 13px/1.5 Inter,sans-serif;text-align:center}
+.scrim.pg .lux-cred{font:400 13px/1.4 Inter,sans-serif;color:var(--cinza);margin:8px 0 0}
+.scrim.pg .lux-cred b{font-weight:500;color:var(--tinta)}
+/* compartilhar: secundário, fim da página, linha fina */
+.scrim.pg .lux-share{display:flex!important;align-items:center;gap:8px;height:48px;border-bottom:1px solid var(--linha);margin-top:0;font:400 15px/1 Inter,sans-serif;color:var(--tinta)}
+.scrim.pg .lux-share button{position:static!important;width:44px!important;height:44px!important;margin:0 0 0 -11px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--tinta)!important;display:grid!important;place-items:center!important}
+.scrim.pg .lux-share svg{width:22px!important;height:22px!important}
 .scrim.pg .pv-ent svg{width:28px;height:20px}
 /* 8 · cor = bolinha da cor real */
 .scrim.pg{--rotulo:500 13px/1 Inter,sans-serif;--trilha:.12em}
@@ -57,7 +69,7 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .bb.p{width:100%!important;justify-content:center!important;padding:0 22px!important}
 .scrim.pg .bb.p small.bt,.scrim.pg .bb.p em{display:none!important}
 /* 15 · medidas em linhas finas */
-.scrim.pg .det .dsec{margin:32px 0 0!important}
+.scrim.pg .det .dsec{margin:48px 0 0!important}
 .scrim.pg .dsl{font:var(--rotulo)!important;letter-spacing:var(--trilha)!important;text-transform:uppercase!important;color:var(--cinza)!important;display:block;margin-bottom:8px}
 .scrim.pg .meds{display:block!important}
 .scrim.pg .med{display:flex!important;flex-direction:row-reverse!important;justify-content:space-between!important;align-items:baseline!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--linha)!important;box-shadow:none!important;border-radius:0!important;padding:0!important;height:48px;align-items:center!important}
@@ -78,15 +90,21 @@ const st=document.createElement('style'); st.textContent=`
 `; document.head.appendChild(st);
 /* 8, 9 · rótulo "Cor  Rosé" e "Grau  +1,50" sem o ponto (a bolinha é a cor que o próprio site já guarda na peça) */
 $$('.cthl,.dgr .dl').forEach(l=>[...l.childNodes].forEach(n=>{if(n.nodeType==3)n.textContent=''}));
-/* coração e compartilhar: as duas ações da peça juntas, ao lado do nome, centradas nele (L2) */
-const h2=$('.dh h2'); if(h2&&!$('.lux-nome')){const row=document.createElement('div');row.className='lux-nome';h2.before(row);row.appendChild(h2);
-  const ac=document.createElement('div');ac.className='lux-acoes';const fav=$('.big .fav'),sh=$('.dmi button[aria-label=Compartilhar]');if(fav)ac.appendChild(fav);if(sh)ac.appendChild(sh);row.appendChild(ac)}
 /* 10 · categoria em frase calma (o código sai) */
 const dm=$('.dm'); if(dm&&!$('.lux-cat',dm)){const s=document.createElement('span');s.className='lux-cat';s.textContent='Armação redonda · acetato';dm.prepend(s)}
 /* 14 · a frase da peça (Semp; provisória) */
 const dp=$('.dp'); if(dp&&!$('.lux-frase')){const p=document.createElement('p');p.className='lux-frase';p.textContent='Leve como um céu de manhã.';dp.after(p)}
 /* 17 · Comprar logo depois da frase; medidas descem como detalhe */
 const buy=$('.buy'), fr=$('.lux-frase'); if(buy&&fr) fr.after(buy);
+/* favoritar ao lado do COMPRAR (NN/g: wishlist fica, em geral, perto do "adicionar") */
+const bb=$('.bb.p'), fav=$('.big .fav'); if(bb&&fav&&!$('.lux-compra')){const row=document.createElement('div');row.className='lux-compra';bb.before(row);row.append(bb,fav)}
+/* serviço da loja (fatos do projeto; texto a confirmar pelo dono) */
+if(buy&&!$('.lux-serv')){const u=document.createElement('ul');u.className='lux-serv';
+  u.innerHTML='<li>Vai com estojo, flanela e líquido de limpeza</li><li>Retire na loja<span>Galeria Jebai Center · seg. a sáb., 7h30–15h</span></li><li>Troca na loja, na retirada</li>';buy.after(u)}
+/* a peça no rosto + legenda de crédito */
+const serv=$('.lux-serv'); if(serv&&!$('.lux-rosto')){const f=document.createElement('div');f.className='lux-rosto';f.innerHTML='Foto da peça no rosto<br>(pose de capa, o Semp faz · §21)';const c=document.createElement('p');c.className='lux-cred';c.innerHTML='Ela usa <b>Céleste</b>, rosé';serv.after(f);f.after(c)}
+/* compartilhar no fim, numa linha */
+const sh=$('.dmi button[aria-label=Compartilhar]'), meds=$('.det .dsec'); if(sh&&meds&&!$('.lux-share')){const l=document.createElement('div');l.className='lux-share';l.append(sh,document.createTextNode('Compartilhar'));meds.after(l)}
 /* 18 · cartões com nome do Semp */
 $$('.ri').forEach(r=>{ if(r.querySelector('.lux-n'))return; const sm=r.querySelector('small'); const code=sm?[...sm.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join('').trim():''; const pr=(r.querySelector(':scope>b')?.textContent||'').trim(); const [n,c]=SEMP[code]||[code,''];
   const a=document.createElement('span');a.className='lux-n';a.textContent=n; const b=document.createElement('span');b.className='lux-c';b.textContent=(c?c+' · ':'')+pr; r.append(a,b) });
