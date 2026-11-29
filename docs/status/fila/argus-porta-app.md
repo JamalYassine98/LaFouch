@@ -1,4 +1,11 @@
-SEM SELO · completa · 2026-11-26 13:20 · 2 falha(s) · 56.4 min · commit 68c235fdb · passou do limite de 30 min
-- FALHA plantas aprovadas para conferir — nenhuma planta aprovada ainda (Parte 6)
-- FALHA mapa: lugar sem planta aprovada —  [inicio]
-- aviso código morto (para o dono ver; não trava) — 2259 de 4250 funções nunca rodaram no passeio
+SEM SELO · completa · 2026-11-29 09:29 · 6 falha(s) · 263.8 min · commit b85376236 · passou do limite de 30 min
+- FALHA lógica do app (tests/run.py) — 393/394 testes passaram  |  FALHARAM: pc lado a lado e teclado
+- FALHA toques (ligações e regras) — Ajustes: botão "Atualização 5.60.0" falta no app (a planta tem: abre ali)
+- aviso relatório: vídeos dos toques que falharam — /tmp/argus/relatorio/app/app-ajustes_toque_Atualização-5-61-0.mp4
+- aviso toques: regra × aprovado (o dono decide; não trava) — Ajustes: defeito conhecido (consertar nas fases): botão "Pendências" o voltar (voltar do aparelho) foi para " [inicio]", não para "Ajustes [ajustes]"
+- aviso regra × aprovado (o dono decide; não trava) — Ajustes · Xiaomi 13T (dono) · claro · letra 1.0 · L3 espaço fora de 8/16/24/32/48 · ajGrp 18 px
+- FALHA tempo com a loja cheia — Ajustes: abrir com a loja cheia levou 9791 ms
+- FALHA mapa: lugar sem planta aprovada — Catálogo [vendas] | janela: Ler haste
+- aviso código morto (para o dono ver; não trava) — 2265 de 4255 funções nunca rodaram no passeio
+- FALHA limpeza: nada pode piorar — arquivo novo fora de família: src/01-canal.js (vai em src/familias/<família>/ ou nucleo/estilo/cerebro/atualiza)
+- FALHA Android emulado (failure) — Ajustes · claro · letra 1.15 (Android) · L3 espaço fora de 8/16/24/32/48 mini 130 px
