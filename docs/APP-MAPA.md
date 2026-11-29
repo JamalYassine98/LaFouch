@@ -9,8 +9,7 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 - **Quem implementa** abre a linha da tela e faz EXATAMENTE o esboço dela + as regras do §1.
 - **Quem confere** compara a foto com o esboço da linha.
 - **O índice do plano de 23/11** (`work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md`) aponta para cá. A cópia antiga dele está em obsoletos.
-- **O Argus vai ler este mapa** (passo 3 do pedido de 29/11, ainda a fazer).
-  - Hoje as plantas de 24 telas (`work/argus/plantas/app/`) foram gravadas do app de 26/11 ("planta = hoje", dono 26/11 12:28). Onde a coluna "Desvio" tem um D, a planta guardou o erro junto.
+- **O Argus lê este mapa** (`work/argus/motor/mapa.py`, desde 29/11). As plantas de 26/11 (`work/argus/plantas/app/`) são o app daquele dia ("planta = hoje"). A §6 diz quais erros cada uma guardou, e a porta avisa até a ESBOCO regravar a planta com o conserto.
 
 ## 1. Regras aprovadas que valem para TODAS as telas (aplicar sempre por cima do esboço da tela)
 | # | Regra | Esboço / onde está | Estado |
@@ -135,3 +134,46 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Simulador e plantas: Argus (`work/argus/LEIA.md`; abrir o app: `work/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
 - Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
 - Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).
+
+## 6. Plantas do Argus × desvios abertos (o Argus lê ESTA tabela: `work/argus/motor/mapa.py`)
+As 26 plantas de `work/argus/plantas/app/` foram gravadas do app de 26/11 ("planta = hoje", dono 26/11 12:28). Onde a planta guardou um erro, ele está aqui.
+**Como fecha um desvio:**
+1. A APP conserta (commit sem push) e manda as fotos.
+2. A ESBOCO confere as fotos com o esboço da linha da tela (§2) e dá o "OK ESBOCO Dxx".
+3. A ESBOCO regrava a planta desta tela com o app consertado (`planta.substitui`: a antiga vai para obsoletos) e tira o D desta tabela, no mesmo commit.
+4. A APP roda a porta completa, recebe o selo e publica.
+
+Enquanto o D estiver aberto, a porta do app mostra o aviso "desvio aberto" e, se a tela mudar, avisa que a mudança precisa do OK da ESBOCO.
+A diferença continua FALHA (nada passa sozinho).
+
+| planta | tela | desvios abertos |
+|---|---|---|
+| app-inicio | Início | D08 |
+| app-pendencias-notif | Pendências | D07 D01 D02 |
+| app-precos-dash | Preços | D01 |
+| app-clientes-clientes | Clientes | D01 D02 |
+| app-atacado-ata | Atacado | D01 D02 D03 D09 |
+| app-caixa | Caixa | D03 |
+| app-despesas-desp | Despesas | D03 D08 |
+| app-reservas-dash | Reservas | D02 D09 |
+| app-cambio-fx | Câmbio | D09 |
+| app-catalogo-vendas | Catálogo | D02 D09 |
+| app-compras | Compras | D09 |
+| app-inventario-estoque | Inventário | D09 |
+| app-pecas | Peças | D02 |
+| app-site-grp | Site | D02 D09 |
+| app-resultados-grp | Resultados | D02 |
+| app-ajustes | Ajustes | D06 |
+| app-dashboard-dia | Dashboard | — |
+| app-dinheiro-grp | Dinheiro | — |
+| app-dinheiro-grp-grupo | Dinheiro › Grupo | — |
+| app-pecas-grp-grupo | Peças › Grupo | — |
+| app-ferramentas | Preços › Ferramentas | — |
+| app-marketing-mkt | Marketing | — |
+| app-pedidos-online | Pedidos online | — |
+| app-vendas | Vendas | — |
+| app-catalogo-vendas-ajustes-do-catalogo | Catálogo › Ajustes do catálogo | — |
+| app-catalogo-vendas-ler-haste | Catálogo › Ler haste | — |
+
+**Telas com desvio e SEM planta** (o explorador do Argus já marca "lugar sem planta"; a planta nasce do app consertado, depois do OK ESBOCO):
+Regras (D05 D02) · Fornecedores (D02) · Histórico (D08) · Ajustes › Cópias e nuvem, Segurança, Atualização e a janela do backup (D06) · Adicionar e Chegou mercadoria (D04) · Ofertas.

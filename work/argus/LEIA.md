@@ -143,3 +143,11 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - Gravar de novo / folhas: work/argus/plantas/lotes/site/grava_site.py <parte> <partes> | folhas (folhas em plantas/lotes/site/folhas/, uma por planta com as 9 temáticas).
 - Visto ao gravar (é o site de hoje, entra assim na planta): no Ano Novo noite o ícone da conta some do topo; o ⚡/emoji da faixa sai como quadrado no simulador (falta a fonte de emoji na máquina, não é o site).
 - 29/11 (PLANTAS, troca de conta): o dono aprovou as 59 plantas em 28/11 16:55; o campo 'aprovacao' das plantas ainda está vazio (gravação bloqueada na máquina em 29/11) — próximo passo em work/argus/plantas/lotes/site/CONTINUAR-AQUI.md.
+
+## Parte 9 · o mapa dos aprovados (29/11, pedido do dono 15:00 e "sim" 15:07)
+- O "certo" do app mora em UM lugar: `docs/APP-MAPA.md`. As plantas de 26/11 são o app daquele dia ("planta = hoje") e guardaram erros; a §6 do mapa diz, planta por planta, os desvios D que ela guardou (lista em `work/s435/desvios/DESVIOS-24-11.md`).
+- motor/mapa.py — lê a §6 (`le`, `abertos`, `sem_mapa`, `avisos`). Sem a §6 a rodada para.
+- setor_app/porta.py, etapa 3b "desvios abertos no mapa dos aprovados": só AVISO. Mostra cada planta com D aberto e, se a tela mudou, diz que é para a ESBOCO conferir com o esboço e regravar a planta. Não libera nada: a diferença continua FALHA no comparador.
+- Como fecha um D: APP conserta → fotos → ESBOCO "OK ESBOCO Dxx" → ESBOCO regrava a planta (`planta.substitui`) e tira o D da §6 no mesmo commit → APP roda a completa → selo.
+- provas/parte9_mapa.py — 11 de 11 (mapa real lido; casos estragados numa pasta de teste em /tmp).
+- Falta a Parte 10 (trava): sem selo se uma aprovação entrar sem o mapa atualizado no mesmo commit — com o "sim" do dono.

@@ -6,7 +6,7 @@
 import os, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import anota, conhecidos, relatorio, planta, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
+import anota, mapa, conhecidos, relatorio, planta, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 def _etapa(E, nome, estado, itens=()):
     E.append({'etapa': nome, 'estado': estado, 'itens': list(itens)}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else ''), flush=True)
@@ -48,6 +48,10 @@ def roda(modo='rapida', so_telas=None):
                 if not D: iguais.add((pl['id'], tema))
                 else: difs.add((pl['id'], tema))
         _etapa(E, 'comparador (app × planta)', 'FALHA' if it else 'ok', it)
+        # 3b o MAPA dos aprovados (docs/APP-MAPA.md §6): planta com desvio D aberto guardou o erro de 26/11 — só AVISO aqui;
+        #    a diferença dela continua FALHA acima até a ESBOCO conferir com o esboço e regravar a planta (dono 29/11 15:07)
+        av_m = mapa.avisos([x for x, _ in P], difs)
+        _etapa(E, 'desvios abertos no mapa dos aprovados', 'aviso' if av_m else 'ok', av_m)
         REL = os.path.join('/tmp/argus/relatorio', 'app'); fotos = []   # relatório: foto marcada de cada tela diferente (hoje × planta)
         for pl in apr:
             for tm in [t for (i, t) in sorted(difs) if i == pl['id']][:2]:
