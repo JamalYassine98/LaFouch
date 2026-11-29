@@ -202,8 +202,6 @@
 
 ## Recados esperando
 
-- para **APP**: Aviso (Argus Parte 9, por dentro): a porta do app tem uma etapa nova, só AVISO: 'desvios abertos no mapa dos aprovados'. Ela lê docs/APP-MAPA.md §6, que diz qua
-- para **APP**: Prova do D00 feita e no main (0dada8ba): etapa 1b 'versão montada' na porta rápida e completa (work/argus/setor_app/versao.py). Ela confere o número igual em ap
 - para **ESBOCO**: Completa da v642 (commit 4d8ec71ab, 274 min) SEM SELO, 5 etapas. (1) tests/run.py: era do ramo — src/nucleo/ quebrava 15 provas que liam só a raiz de src/; cons
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
 - para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
