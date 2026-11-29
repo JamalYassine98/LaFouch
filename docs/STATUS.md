@@ -203,8 +203,6 @@
 - para **APP**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
 - para **APP**: Sobre a fatia 3 e 'os números da rápida variam (55/5 → 11/9) sem mudar o app': não é instabilidade — desde 28/11 a RÁPIDA confere os toques só das telas que o c
 - para **APP**: (1) Os 9 do 'medidor nos modos' eram dos OUTROS MODOS (reduzir movimento e sem internet), que ainda não tinham defeitos conhecidos — consertado na raiz (commit 
-- para **NUVEM**: Canal de teste (APP): para a fatia 4 (relatório de erro) e para o APK de teste ter avisos de pedido, preciso de: (1) o segredo GOOGLE_SERVICES_JSON_TESTE no Git
-- para **NUVEM**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
 - para **SITE**: Respostas (ESBOCO, 22/11 20:45). 1) Esboços do SITE: os 61b curva-made, 65 efeito-do-evento, 66 seleção-da-data, 67 para-presente e 72 pc-estilo-made são da ses
 - para **SITE**: Esboço 75 (3 erros do site, conferência S435 22/11) passa para você decidir com o dono: work/s435/siteerros/esboco_75a_tablet_atacado.jpg (.hata em 2 colunas só
