@@ -412,3 +412,12 @@ Regra nova: toda proposta leva, ao lado de cada mudança, o PORQUÊ e a FONTE (p
 - **Moscot (Lemtosh):** "Try-On" na galeria; legenda das fotos com tamanho e cor usados; nome; preço; cores com nome; tamanhos; sem favoritar e sem compartilhar; Details, Story, Measurements, Style & Fit, Shipping & returns; "cada armação vem com estojo, sacola e mini baú".
 - **Madë (Orion):** galeria; nome; preço; "Cor:" com nomes; "Adicionar ao carrinho"; "PROVADOR VIRTUAL"; selos de serviço; Descrição / Especificações / Trocas; sem favoritar e sem compartilhar.
 - **Lições:** (1) a ordem é sempre foto → nome → preço → cor → tamanho → comprar; (2) favoritar/compartilhar são raros — quando há, ficam perto do nome/foto, nunca como botão grande na compra; (3) o luxo está no ATENDIMENTO (JMM "Contact an advisor"), na EMBALAGEM e na HISTÓRIA, em seções que abrem no lugar; (4) a foto de modelo diz cor e tamanho usados.
+
+## §43 · Página da peça refeita do zero (dono 29/11 10:19: "botões conflitantes, poluído, refazer; testar com o Lucien")
+Por que as versões 1–5 poluíram: cada correção ACRESCENTOU uma peça (botão de contorno, ícone na foto, ícone na linha, linhas de serviço, foto reservada) — três desenhos diferentes de botão brigando e coisas em cima da foto. Isso é remendo (regra 12): o jeito natural é refazer com poucas regras e deixar cada coisa num lugar só.
+As 4 regras da v6:
+1. **Nada em cima da foto.** A foto é a estrela (§19); coração, compartilhar, aviso e marca saem da foto. A galeria desliza (estúdio → no rosto, NN/g) e o marcador fica embaixo, fora dela.
+2. **UM botão cheio por tela** (COMPRAR, degradê da identidade). Fontes: Visa ("um botão principal por tela; vários distraem e deixam o usuário em dúvida"), SAP Fiori ("só uma ação no estilo principal"), Meta ("um principal por tela para hierarquia clara").
+3. **As outras ações num grupo só, iguais e sem peso**: Provador virtual · Guardar · Compartilhar, ícone fino em cima e nome embaixo, sem caixa (botões "fantasma" abaixo do principal — Meta: "junte o principal com botões secundários ou sem borda").
+4. **Detalhes em linhas que abrem no lugar** (regra 16; JMM, Oliver Peoples, Moscot — §42): Detalhes e medidas · Embalagem · Retirada e troca · Falar com a atendente (esfera aprovada).
+Texto do bloco = o mesmo dos cartões aprovados do início: nome + frase + "Cor · preço". Cor só com 2+ cores (regra aprovada).
