@@ -1,3 +1,4 @@
+/* B1 v20 (dono 29/11 12:53: sugestões sem sinal de que dá para arrastar) → as mesmas bolinhas discretas da galeria, uma por bloco de duas armações */
 /* B1 v19 (dono 29/11 12:50: vídeo só o que o Semp recomendar preparar; tirar o "Ver todas" das sugestões — arrastar ali mesmo) */
 /* B1 v18 (dono 29/11 12:46: "‹ Solar" desalinhado — o alinhamento já combinado no esboço 122: ☰ e a seta do voltar na mesma linha vertical) → a seta do voltar fica sob o ☰ (a mesma grade dos ícones da direita) */
 /* B1 v17 (dono 29/11 12:32–12:41) → coração e compartilhar na MESMA coluna dos ícones de cima (coração sob a busca, compartilhar sob a sacola): os quatro formam uma grade; o toque no coração usa a resposta que o site já tem ("Salvo nos favoritos") */
@@ -89,6 +90,10 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-lin i{font-style:normal;color:var(--cinza)}
 .lx6 .lx-lin.lx-aberta{border-bottom:0}
 .lx6 .lx-txt{font:400 15px/1.5 Inter,sans-serif;margin:0;padding:0 0 16px;border-bottom:1px solid var(--linha)}
+/* bolinhas das sugestões: a mesma regra das da galeria (e da capa), uma por bloco de duas */
+.lx-relpts{display:flex;gap:16px;justify-content:center;margin:16px 0 0;height:8px}
+.lx-relpts i{width:8px;height:8px;border-radius:8px;background:rgba(42,31,39,.18)}
+.lx-relpts i.on{width:24px;background:rgba(42,31,39,.5)}
 /* vídeo da peça: só quando o Semp recomendar e preparar; sem som, toca só quando aparece, foto parada antes; no site leve fica só a foto */
 .lx6 .lx-video{margin:48px -15px 0;aspect-ratio:4/5;background:var(--pedra);display:grid;place-items:center;text-align:center;font:400 13px/1.5 Inter,sans-serif;color:var(--cinza)}
 .lx6 .lx-video b{display:block;font:500 20px/1.2 Fraunces,serif;color:var(--tinta);margin-bottom:8px}
@@ -156,7 +161,10 @@ const bb=$('#bagbtn'); if(bb){const sv=bb.querySelector('svg'); if(sv) sv.outerH
 /* ambiente: o que ainda sai na cor do logo dentro da página (links do rodapé) passa para o vinho profundo — o vinho claro fica só no logo */
 $$('.scrim.pg a, .scrim.pg button').forEach(e=>{const c=getComputedStyle(e).color;if(c=='rgb(148, 61, 111)'||c=='rgb(141, 58, 105)'){e.style.setProperty('color','#5A2443','important');e.style.setProperty('border-color','#5A2443','important')}});
 const nr=$('.navrh'); if(nr&&nr.firstChild&&nr.firstChild.nodeType==3) nr.firstChild.textContent='Você também pode gostar ';
-const rm=$('#relm'); if(rm) rm.scrollLeft=0;
+const rm=$('#relm'); if(rm){rm.scrollLeft=0;
+  /* poucas e escolhidas: 6 armações (3 blocos), sem repetir — o site repete a lista para dar volta */
+  const vistos=new Set(); [...rm.querySelectorAll('.ri')].forEach(r=>{const k=r.textContent.trim(); if(vistos.has(k)||vistos.size>=6) r.remove(); else vistos.add(k)}); if(!$('.lx-relpts')){const n=Math.ceil(rm.querySelectorAll('.ri').length/2), q=document.createElement('div'); q.className='lx-relpts'; q.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join(''); rm.after(q);
+  rm.addEventListener('scroll',()=>{const i=Math.round(rm.scrollLeft/rm.clientWidth);[...q.children].forEach((e,j)=>e.classList.toggle('on',j===i))},{passive:true})}}
 const SEMP={AC1055:['Céleste','Rosé'],GR3340:['Bastien','Ônix'],GR3350:['Clémence','Cristal'],SL2250:['Sabine','Ouro'],SL2255:['Marceau','Grafite'],SL2260:['Juliette','Ônix'],AC1050:['Élise','Ametista'],SL2265:['Colette','Pérola'],SL2285:['Rémy','Ônix'],SL2300:['Inès','Conhaque'],SL2290:['Lucien','Âmbar']};
 $$('.ri').forEach(r=>{if(r.querySelector('.lux-n'))return;const sm=r.querySelector('small');const code=sm?[...sm.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join('').trim():'';const p=(r.querySelector(':scope>b')||{}).textContent||'';const [n,c]=SEMP[code]||[code,''];
  const a=document.createElement('span');a.className='lux-n';a.textContent=n;const b=document.createElement('span');b.className='lux-c';b.textContent=(c?c+' · ':'')+p;r.append(a,b)});
