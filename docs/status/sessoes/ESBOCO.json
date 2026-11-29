@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "vídeos parados: Titan e Semp",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/videos"
+ ],
  "ultimas": [
   {
    "t": 1795989614.441776,
