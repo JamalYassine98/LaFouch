@@ -1,3 +1,4 @@
+/* B1 v14 (dono 29/11 12:17–12:18: o link do teste era miúdo para quem já tem dificuldade de ler; versão escura do logo APROVADA) → Teste de leitura vira botão de contorno na largura toda, 56 px, letra normal 17 px em tinta */
 /* B1 v13 (dono 29/11 12:10: bolinhas discretas como na capa; logo claro demais perto do botão; outro nome no lugar de "Combina com"; armações alinhadas, arrastar por blocos; peça de grau sem o Teste de leitura) */
 /* B1 v12 (dono 29/11 12:06: bolinhas fora da foto; o logo brigava com os botões tinta) → bolinhas DENTRO da foto, no pé (como as bolinhas dos cartões do site, .dots); o que se toca em VINHO PROFUNDO #5A2443 = o mesmo matiz do logo (326°), só mais escuro: logo e botões da mesma família de cor */
 /* B1 v11 (dono 29/11 12:01: sem a legenda; o rosto estava cortado; por que 1/3 e não as bolinhas das outras páginas?) → as MESMAS bolinhas do site (.hdots: 8 px, a aberta vira traço de 22 px — família, regra 13), na cor tinta; galeria quadrada (390 px) para o rosto caber */
@@ -56,9 +57,9 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-graus button{height:44px;border:0;background:transparent;padding:0 4px;font:400 15px/1 Inter,sans-serif;color:var(--cinza);position:relative;font-variant-numeric:tabular-nums}
 .lx6 .lx-graus button.on{color:var(--tinta);font-weight:500}
 .lx6 .lx-graus button.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:1px;background:var(--tinta)}
-.lx6 .lx-teste{display:flex;align-items:center;gap:12px;height:44px;margin-top:8px;border:0;background:transparent;padding:0;font:400 13px/1 Inter,sans-serif;color:var(--cinza)}
-.lx6 .lx-teste b{font-weight:500;color:var(--acao)}
-.lx6 .lx-teste svg{width:28px;height:20px;color:var(--tinta)}
+/* letra de leitura fácil: 17 px, normal (sem caixa alta), tinta; alvo grande (quem procura leitura enxerga mal de perto — 16 px no mínimo, 19 px para público mais velho) */
+.lx6 .lx-teste{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;margin-top:24px;border:1px solid var(--acao);border-radius:2px;background:transparent;padding:0 16px;font:400 17px/1 Inter,sans-serif;color:var(--tinta)}
+.lx6 .lx-teste svg{width:32px;height:23px;color:var(--acao)}
 /* UM botão cheio */
 /* convenção do luxo: tinta sólida, cantos quase retos (Cartier 0 px, Farfetch preto); o vinho fica no logo e nos detalhes (§36: 10%) */
 .lx6 .lx-comprar{display:block;width:100%;height:52px;margin:32px 0 0;border:0;border-radius:2px;color:#fff;background:var(--acao);font:var(--rot);letter-spacing:var(--tr);text-transform:uppercase}
@@ -108,7 +109,7 @@ s.innerHTML=`
 <div class=lx-dots>${(F.rosto?[0,1,2]:[0,1]).map(i=>`<i class="${(F.galeria||0)==i?'on':''}"></i>`).join('')}</div></div>
 <h1>${F.nome}</h1><p class=lx-frase>${F.frase}</p><p class=lx-cp>${cores.length>1?pr:corNome+' · '+pr}</p>
 ${cores.length>1?`<div class=lx-rot>Cor<b>${cores[sel].n}</b></div><div class=lx-cores>${cores.map((c,i)=>`<button class="${i==sel?'on':''}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
-${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx-graus>${F.graus.map((g,i)=>`<button class="${i==(F.grau||1)?'on':''}">${g}</button>`).join('')}</div><button class=lx-teste><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width=".6"><circle cx="9.7" cy="5" r="3.5"/><circle cx="18.3" cy="5" r="3.5"/><path d="M13.2 4.6q.8-1.1 1.6 0M4.6 4.6h1.6M21.8 4.6h1.6M5 12h18M8 15.5h12M11 19h6"/></svg><span>Não sabe o seu grau? <b>Teste de leitura ›</b></span></button>`:''}
+${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx-graus>${F.graus.map((g,i)=>`<button class="${i==(F.grau||1)?'on':''}">${g}</button>`).join('')}</div><button class=lx-teste><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width=".6"><circle cx="9.7" cy="5" r="3.5"/><circle cx="18.3" cy="5" r="3.5"/><path d="M13.2 4.6q.8-1.1 1.6 0M4.6 4.6h1.6M21.8 4.6h1.6M5 12h18M8 15.5h12M11 19h6"/></svg><span>Fazer o teste de leitura</span></button>`:''}
 <button class=lx-comprar>Adicionar à sacola</button>
 <div class=lx-acoes><button>${ICP}Provador virtual</button><button>${COR}Guardar</button><button>${ENV}Compartilhar</button></div>
 <div class=lx-linhas>

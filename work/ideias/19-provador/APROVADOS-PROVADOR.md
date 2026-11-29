@@ -8,3 +8,7 @@
 
 ## Redesenho de luxo — Parte A (inventário) · aprovada 29/11 09:45 ("Excelente, vamos a suas ideias")
 - luxo/inventario-A1-peca.jpg (20 itens) e luxo/inventario-A2-provador.jpg (19 itens): cada FICA / SAI / REFAZ como está nas folhas.
+
+## Ambiente do site — logo versão escura · APROVADO 29/11 12:18 ("Gostei demais da versão escura do logo, sim")
+- No site, o logo usa a versão escura #5A2443 (o mesmo desenho, o mesmo matiz do logo oficial, mais fundo). A cor oficial #943D6F segue em placa, sacola e Instagram.
+- O botão principal em vinho profundo #5A2443, cantos quase retos (2 px), "ADICIONAR À SACOLA" (dono 12:10: "eu AMEI esse botão"). Vale como base da página da peça (B1 v13/v14); a regra para o site inteiro (o que se toca em #5A2443) entra junto quando a B1 for aprovada.
