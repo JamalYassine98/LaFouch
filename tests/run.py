@@ -2373,6 +2373,24 @@ async def main():
             print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/nucleo/canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois')
             if not ok: falhas.append('canal de teste'); print('        veio', fora, rc.stdout[-400:], rc.stderr[-300:], cv, sem_faixa, apk2)
 
+            # 29/11 · ANDROID num lugar só: a atualização ao vivo (@capgo/capacitor-updater) só compila no Android 35 com mínimo 23
+            # (o Argus no Android e o APK quebravam no ramo da v642). Todo workflow que cria o projeto Android roda o
+            # tools/patch-android-sdk.py logo depois do `npx cap add android`, e o componente fica numa versão fixa.
+            sem_sdk = []
+            for f in sorted(glob.glob(os.path.join(RAIZ, '.github', 'workflows', '*.yml'))):
+                y = open(f, encoding='utf-8').read()
+                for m in re.finditer(r'npx cap add android', y):
+                    if 'python3 tools/patch-android-sdk.py android' not in y[m.end():m.end() + 120]: sem_sdk.append(os.path.basename(f))
+            dep = json.load(open(os.path.join(RAIZ, 'package.json')))['dependencies'].get('@capgo/capacitor-updater', '')
+            vg = os.path.join('/tmp', 'lf-variables-gradle'); os.makedirs(vg, exist_ok=True)
+            open(os.path.join(vg, 'variables.gradle'), 'w').write('ext {\n    minSdkVersion = 22\n    compileSdkVersion = 34\n    targetSdkVersion = 34\n}\n')
+            ps = subprocess.run(['python3', os.path.join(RAIZ, 'tools', 'patch-android-sdk.py'), vg], capture_output=True, text=True)
+            gv = open(os.path.join(vg, 'variables.gradle')).read()
+            total += 1
+            ok = not sem_sdk and re.fullmatch(r'\d+\.\d+\.\d+', dep) and ps.returncode == 0 and 'compileSdkVersion = 35' in gv and 'minSdkVersion = 23' in gv and 'targetSdkVersion = 34' in gv
+            print(('  ok  ' if ok else ' FALHA ') + 'Android num lugar só: todo workflow que cria o Android roda o patch-android-sdk (compile 35, mínimo 23); atualização ao vivo em versão fixa')
+            if not ok: falhas.append('android sdk'); print('        veio', sem_sdk, dep, ps.stdout, ps.stderr, gv)
+
             # 28/11 · CANAL DE TESTE, fatia 4: relatório de erro SÓ no "LaFouch Teste" (abre em https://lafouch-teste) → login anônimo e
             # documento em relatorios/ do lafouch-teste (id <uid>_<hora>_<0-19>, campos da regra, hora do servidor); no máximo 20 por hora;
             # o mesmo erro em seguida conta 1; o oficial não manda nada e fala com a loja; o teste nunca fala com o projeto da loja
