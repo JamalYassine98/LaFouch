@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "retrato do Argus humano",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos/argus.jpg"
+ ],
  "ultimas": [
   {
    "t": 1795985348.733877,
