@@ -5,7 +5,7 @@ depois o CLAUDE.md (raiz) e docs/MEMORIA-PROJETO.md. Rodar `python3 tools/status
 
 ## Quem é a IDEIAS
 Só esboço/estudo em work/ideias/ (nunca src/, www/, catalogo, functions/, firestore.rules). Português, ~8 linhas,
-sempre dizer o que foi testado no simulador e o que NÃO foi testado em aparelho real. Push só com autorização do dono.
+sempre dizer o que foi testado no simulador e o que NÃO foi testado em aparelho real. Push: o dono deu (29/11 00:02) autorização FIXA para enviar ao GitHub os arquivos da IDEIAS (work/ideias, work/obsoletos dos esboços da IDEIAS, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md) logo depois de cada aprovação. Código do site/app/nuvem continua sem essa autorização.
 Trazer SEMPRE a minha recomendação de designer (o dono não quer escolher entre opções que não domina); construir em cima
 do estudo de luxo (work/ideias/16-padrao-luxo/ESTUDO.md §24–§39) e dos aprovados — nunca jogar fora.
 
