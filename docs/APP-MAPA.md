@@ -128,6 +128,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Atualização ao vivo + canal de teste (Fase 2): `work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md`, `work/ideias/COMO-FAZER-CANAL-DE-TESTE.md` (APP fazendo a v642).
 - Lista viva só com o último aprovado (28/11 22:10): depois da Fase 3.
 - Colmeia S.T.E.L.L.A, falar com o Semp e o Titan, vozes (28/11): ideias, sem esboço.
+- Elia (29/11 16:15): IA só do dono, para conversar e se aproximar do Senhor, com o versículo do dia (texto exato da tradução escolhida). Sem esboço.
 
 ## 3b. Decisões pendentes do dono (anotadas, sem resposta ainda)
 - "Gerenciar grupo ›" abre janela de baixo: é o APROVADO (48a, navegação 19/11), mas conflita com a regra 16 (tarefa = janela, botão sem ›) — ESBOCO 25/11 10:25.
