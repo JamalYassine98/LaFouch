@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1795921233.6684327,
+   "r": "Canal de teste do SITE aprovado (23:59) → recados SITE/APP/NUVEM; work/ideias/CONTINUAR-AQUI.md para a troca de conta (falta o push, com autorização do dono)"
+  },
+  {
    "t": 1795919049.4769368,
    "r": "Provador virtual parte 1 em rascunho (work/ideias/19-provador); COMO-FAZER-CANAL-DE-TESTE ganhou o registro da opção A (19:24) no fim, sem mudar o aprovado"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795864204.98287,
    "r": "Margaux existe na loja (falta cadastro)"
-  },
-  {
-   "t": 1795864131.8949292,
-   "r": "site incluído no plano modular; fragmentação máxima"
   }
  ],
  "leu": 1795918740.814907
