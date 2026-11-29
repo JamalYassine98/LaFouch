@@ -40,7 +40,7 @@ jobs:
           F="npx --yes firebase-tools"
           PK=com.lafouch.app.teste
           ID=$($F apps:list ANDROID --project lafouch-teste --json | python3 -c "import json,sys;a=[x['appId'] for x in json.load(sys.stdin).get('result',[]) if x.get('packageName')=='$PK'];print(a[0] if a else '')")
-          if [ -z "$ID" ]; then $F apps:create ANDROID "LaFouch Teste" --package-name "$PK" --project lafouch-teste --non-interactive --debug 2>&1 | grep -E "HTTP Error|403|PERMISSION|Created|appId" | head -20; fi
+          if [ -z "$ID" ]; then $F apps:create ANDROID "LaFouch Teste" --package-name "$PK" --project lafouch-teste --non-interactive; fi
           ID=$($F apps:list ANDROID --project lafouch-teste --json | python3 -c "import json,sys;a=[x['appId'] for x in json.load(sys.stdin).get('result',[]) if x.get('packageName')=='$PK'];print(a[0])")
           mkdir -p "$RUNNER_TEMP/gs"
           $F apps:sdkconfig ANDROID "$ID" --project lafouch-teste --out "$RUNNER_TEMP/gs/google-services.json"
