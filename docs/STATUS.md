@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | retrato do Argus: opção 1 | work/argus/esbocos/mesa-stella/retratos/argus.jpg |
 
 ## Fila
 
@@ -230,6 +229,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 17:49 — ESBOCO: Argus novo (opção 1, dono 17:48) no retratos/argus.jpg; antigos em work/obsoletos/retratos-29-11
 - 29/11 17:09 — ESBOCO: Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112
 - 29/11 16:44 — ESBOCO: esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono
 - 29/11 16:30 — ESBOCO: 3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono
@@ -239,7 +239,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 15:35 — ESBOCO: Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono
 - 29/11 15:04 — ESBOCO: APP-MAPA.md refeito como lugar único do 'certo' do app (partes 1–2 do pedido de 29/11 15:00); faltam 3 (Argus lê o mapa) e 4 (trava do mapa), com o sim do dono
 - 29/11 14:39 — ESBOCO: reclamação 24/11 02:28 conferida no v641: DESVIOS-24-11.md (D00–D09) na Fila 108 (depois da Fase 3); D00 urgente por recado à APP (app.js 640 × sw 641: o APK não atualiza); D06 janela e D07 Pendências esperam esboço da ESBOCO
-- 29/11 13:54 — ESBOCO: troca de conta: CONTINUAR-AQUI.md da ESBOCO escrito; pendente a reclamação de 24/11 (alinhamento e voltar)
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
