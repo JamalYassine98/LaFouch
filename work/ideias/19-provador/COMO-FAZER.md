@@ -20,3 +20,7 @@
 - Na peça real os elementos são .big (foto) e .big .zh ("Toque para ampliar").
 - Esboço: esboco-19-parte3-peca-comparar.jpg (provador.py estados 'peca' e 'comparar'; part3b.py → part3b.js).
 - Galeria do comparar (dono 29/11 08:59): tocar numa foto abre tela cheia; desliza livre entre as fotos (cada uma assenta inteira), '2 de 3' no topo, miniaturas embaixo, código·preço·medidas + 'Ver a peça ›'; '‹ Comparar' volta à grade. Esboço: esboco-19-parte3-galeria.jpg (estado 'galeria').
+## Correções 29/11 09:03–09:05
+- "Provador virtual ›" na foto da peça com o ícone EXATO da faixa aprovada (traço .6, cantos de câmera, óculos redondos com hastes) e na família do chip "Toque para ampliar" (mesma cor, letra e altura) — não pílula vinho.
+- "Comparar (3) ›" na mesma família e linha do selo da câmera. Causa raiz: o site já tem `.chip` (borda) e `.cmpc` (coluna); todas as classes do provador que batiam com o site ganharam o prefixo `pv-` (achadas por busca no loja.html + lf-site.js). Regra para a implementação: classes novas sempre com prefixo da família.
+- Voltar (dono perguntou): recomendação = manter o nome do destino em todo o site (família única, regra 13; padrão da Apple) + arrastar para baixo fecha a galeria.

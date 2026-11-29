@@ -18,9 +18,9 @@ CSS=r"""
 #prv .vol{position:absolute;left:16px;top:16px;z-index:3;color:#fff;font:500 15px/44px Inter;display:flex;gap:6px;align-items:center;text-shadow:0 1px 6px #0006}
 #prv .tit{position:absolute;left:0;right:0;top:16px;z-index:3;text-align:center;color:#fff;font:400 17px/44px Fraunces,Georgia,serif;letter-spacing:.01em;text-shadow:0 1px 6px #0006}
 #prv .arm{position:absolute;z-index:2;mix-blend-mode:multiply;filter:contrast(1.05)}
-#prv .chip{position:absolute;left:16px;top:484px;z-index:3;display:flex;align-items:center;gap:8px;padding:0 14px;height:36px;border-radius:18px;background:#2a1f2759;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 13px Inter}
-#prv .chip i{width:6px;height:6px;border-radius:50%;background:#f3dbe6}
-#prv .oval{position:absolute;z-index:2;border:1.5px solid #fff9;border-radius:50%}
+#prv .pv-chip{position:absolute;box-sizing:border-box;left:16px;top:484px;z-index:3;display:flex;align-items:center;gap:8px;padding:0 14px;height:36px;border-radius:18px;background:#2a1f2759;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 13px Inter}
+#prv .pv-chip i{width:6px;height:6px;border-radius:50%;background:#f3dbe6}
+#prv .pv-oval{position:absolute;z-index:2;border:1.5px solid #fff9;border-radius:50%}
 #prv .barra{position:absolute;left:16px;right:16px;top:528px;height:2px;border-radius:1px;background:#ffffff40;z-index:3;overflow:hidden}
 #prv .barra b{display:block;height:100%;width:62%;background:#fff}
 #prv .folha{position:absolute;left:0;right:0;top:540px;bottom:0;background:#f4eeec;border-radius:24px 24px 0 0;padding:24px 16px 0}
@@ -36,13 +36,13 @@ CSS=r"""
 #prv .pc a{color:#943d6f;text-decoration:none;font-weight:500}
 #prv .rod{display:flex;align-items:center;gap:6px;margin-top:16px;font:400 12px Inter;color:#6b5a66}
 #prv .fil span.tod{width:96px;flex-direction:column;gap:2px;background:transparent;box-shadow:inset 0 0 0 1px #d6c8c4;font:500 13px/1.25 Inter;color:#943d6f;text-align:center}
-#prv .fil span .pt{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:#943d6f}
+#prv .fil span .pv-pt{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:#943d6f}
 #prv .fil span{position:relative}
-#prv .chip b{font-weight:400;opacity:.85}
-#prv .med{margin-top:16px;padding-top:16px;border-top:1px solid #e3d8d5}
-#prv .esc{position:relative;height:2px;background:#d9ccc8;border-radius:1px;margin:24px 0 8px}
-#prv .esc i{position:absolute;left:33.3%;width:33.4%;top:0;height:2px;background:#943d6f}
-#prv .esc b{position:absolute;left:50%;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#943d6f;box-shadow:0 0 0 3px #f4eeec}
+#prv .pv-chip b{font-weight:400;opacity:.85}
+#prv .pv-med{margin-top:16px;padding-top:16px;border-top:1px solid #e3d8d5}
+#prv .pv-esc{position:relative;height:2px;background:#d9ccc8;border-radius:1px;margin:24px 0 8px}
+#prv .pv-esc i{position:absolute;left:33.3%;width:33.4%;top:0;height:2px;background:#943d6f}
+#prv .pv-esc b{position:absolute;left:50%;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#943d6f;box-shadow:0 0 0 3px #f4eeec}
 #prv .escl{display:flex;justify-content:space-between;font:400 12px Inter;color:#6b5a66}
 #prv .escl span:nth-child(2){color:#943d6f;font-weight:500}
 #prv .num{display:flex;gap:24px;margin-top:16px;font:400 13px Inter;color:#6b5a66}
@@ -55,9 +55,9 @@ CSS=r"""
 #prv .neg-p{position:absolute;left:0;right:0;top:140px;display:flex;flex-direction:column;align-items:center;gap:16px}
 #prv .neg-p img{width:300px;mix-blend-mode:multiply}
 #prv .neg-p small{font:400 12px Inter;color:#6b5a66;display:flex;gap:8px;align-items:center}
-#prv .vol.cl,#prv .tit.cl{color:#2a1f27;text-shadow:none}
-#prv a.lk{display:inline-block;margin-top:16px;color:#943d6f;font:500 15px Inter;text-decoration:none}
-#prv .cmpc{position:absolute;right:16px;top:484px;z-index:3;display:flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#f4eeec;color:#943d6f;font:500 13px Inter}
+#prv .vol.pv-cl,#prv .tit.pv-cl{color:#2a1f27;text-shadow:none}
+#prv a.pv-lk{display:inline-block;margin-top:16px;color:#943d6f;font:500 15px Inter;text-decoration:none}
+#prv .pvcmp{position:absolute;right:16px;top:484px;z-index:3;display:flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#2a1f2759;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 13px Inter;box-sizing:border-box;margin:0;text-decoration:none}
 #prv .pc .ac{display:flex;gap:16px}#prv .pc .ac a.g{color:#2a1f27;font-weight:400}
 #prv .grd{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:80px 16px 24px}
 #prv .grd figure{margin:0}#prv .grd img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
@@ -67,14 +67,14 @@ CSS=r"""
 #prv .topo{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;font:400 19px Fraunces,Georgia,serif;border-bottom:1px solid #e3d8d5}
 #prv .topo span{position:absolute;left:16px;font:500 15px Inter;color:#943d6f}
 #prv .gal{position:absolute;inset:0;background:#2a1f27}
-#prv .gal .tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-#prv .gal .tr img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
-#prv .gal .tp{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font:500 15px Inter;background:linear-gradient(#2a1f2780,#2a1f2700)}
-#prv .gal .bx{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 32px;background:linear-gradient(#2a1f2700,#2a1f27cc 40%);color:#fff}
-#prv .gal .bx b{display:block;font:400 23px Fraunces,Georgia,serif}
-#prv .gal .bx small{font:400 13px Inter;opacity:.8;font-variant-numeric:tabular-nums}
-#prv .gal .bx .ln{display:flex;justify-content:space-between;align-items:flex-end}
-#prv .gal .bx a{color:#fff;font:500 15px Inter}
+#prv .gal .pv-tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#prv .gal .pv-tr img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+#prv .gal .pv-tp{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font:500 15px Inter;background:linear-gradient(#2a1f2780,#2a1f2700)}
+#prv .gal .pv-bx{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 32px;background:linear-gradient(#2a1f2700,#2a1f27cc 40%);color:#fff}
+#prv .gal .pv-bx b{display:block;font:400 23px Fraunces,Georgia,serif}
+#prv .gal .pv-bx small{font:400 13px Inter;opacity:.8;font-variant-numeric:tabular-nums}
+#prv .gal .pv-bx .ln{display:flex;justify-content:space-between;align-items:flex-end}
+#prv .gal .pv-bx a{color:#fff;font:500 15px Inter}
 #prv .gal .pts{display:flex;gap:6px;justify-content:center;margin-top:16px}
 #prv .gal .pts i{width:6px;height:6px;border-radius:50%;background:#ffffff55}#prv .gal .pts i.on{background:#fff;width:18px;border-radius:3px}
 #prv .gal .mi{display:flex;gap:8px;justify-content:center;margin-top:16px}
@@ -91,27 +91,27 @@ window.__estado=(e,sel=0)=>{
   const ex=188, ey=218*k-oy;
   if(e==='lendo'){
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
-    `<div class=oval style="left:${ex-104}px;top:${ey-128}px;width:208px;height:268px"></div>
-     <div class=chip><i></i>Lendo o seu rosto…</div><div class=barra><b></b></div>
+    `<div class=pv-oval style="left:${ex-104}px;top:${ey-128}px;width:208px;height:268px"></div>
+     <div class=pv-chip><i></i>Lendo o seu rosto…</div><div class=barra><b></b></div>
      <div class=folha><h2>Olhe de frente</h2><p class=txt>Em 2 segundos a gente lê o formato e o tamanho do seu rosto e mostra as peças que combinam com você.</p>
      <div class=rod>${lock}A imagem fica só no seu celular. Nada é enviado.</div></div>`)}
   if(e==='todas'){
     const L=P.concat(T), [ref,pr]=L[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
     `<img class=arm src="${IM[ref]}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
-     <div class=chip><i></i>Rosto oval · tamanho ideal</div>
+     <div class=pv-chip><i></i>Rosto oval · tamanho ideal</div>
      <div class=folha><div class=lin><h2>Todas as peças</h2><small>17 · <span style="color:#943d6f">●</span> combinam</small></div>
-     <div class=fil>${L.map(([r],i)=>`<span class="${i===sel?'on':''}">${i<P.length?'<i class=pt></i>':''}<img src="${IM[r]}"></span>`).join('')}</div>
+     <div class=fil>${L.map(([r],i)=>`<span class="${i===sel?'on':''}">${i<P.length?'<i class=pv-pt></i>':''}<img src="${IM[r]}"></span>`).join('')}</div>
      <div class=pc><span><b>${ref}</b> · ${pr}</span><a>Ver a peça ›</a></div>
      <div class=rod>‹ Voltar às que combinam</div></div>`)}
   if(e==='medidas'||e==='giro'){
     const w=200, fr=e==='giro'?(window.__ang||'G5'):'G5';
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
     `<img class=arm src="${IM[fr]}" style="left:${ex-w/2}px;top:${ey-w*0.24}px;width:${w}px">
-     <div class=chip><i></i>Rosto oval · tamanho ideal <b>${e==='medidas'?'⌃':'⌄'}</b></div>
+     <div class=pv-chip><i></i>Rosto oval · tamanho ideal <b>${e==='medidas'?'⌃':'⌄'}</b></div>
      <div class=folha>`+(e==='medidas'?
      `<div class=lin><h2>Tamanho ideal</h2><small>BR44140</small></div>
-      <div class=esc><i></i><b></b></div><div class=escl><span>Justa</span><span>Ideal</span><span>Larga</span></div>
+      <div class=pv-esc><i></i><b></b></div><div class=escl><span>Justa</span><span>Ideal</span><span>Larga</span></div>
       <p class=txt>A frente da armação tem quase a largura do seu rosto: fica firme sem apertar as têmporas.</p>
       <div class=num><span><b>53</b>aro</span><span><b>18</b>ponte</span><span><b>140</b>haste</span><span><b>136</b>frente (mm)</span></div>`
      :
@@ -121,17 +121,17 @@ window.__estado=(e,sel=0)=>{
      `</div>`)}
   if(e==='negada'){
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',
-    `<div class="cam neg"></div><div class="vol cl">‹ Início</div><div class="tit cl">Provador</div>
+    `<div class="cam neg"></div><div class="vol pv-cl">‹ Início</div><div class="tit pv-cl">Provador</div>
      <div class=neg-p><img src="${IM['G25']}"><small>‹ arraste para girar ›</small></div>
      <div class=folha><div class=lin><h2>Sem câmera, tudo bem</h2><small>BR44140</small></div>
      <p class=txt>Veja cada peça girando e com as medidas. Para provar no rosto, é só permitir a câmera.</p>
      <div class=fil>${P.map(([r],i)=>`<span><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
-     <a class=lk>Permitir a câmera ›</a></div>`)}
+     <a class=pv-lk>Permitir a câmera ›</a></div>`)}
   if(e==='peca'){
     const L=[['AC1055','R$ 100'],...P.filter(([r])=>r!=='AC1055')], [ref,pr]=L[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab.replace('‹ Início','‹ AC1055')+
     `<img class=arm src="${IM[ref]}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
-     <div class=chip><i></i>Rosto oval · tamanho ideal</div><a class=cmpc>Comparar (3) ›</a>
+     <div class=pv-chip><i></i>Rosto oval · tamanho ideal</div><div class=pvcmp>Comparar (3) ›</div>
      <div class=folha><div class=lin><h2>Esta e as que combinam</h2><small>6 de 17</small></div>
      <div class=fil>${L.map(([r],i)=>`<span class="${i===sel?'on':''}"><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
      <div class=pc><span><b>${ref}</b> · ${pr}</span><span class=ac><a class=g>Guardada ✓</a><a>Ver a peça ›</a></span></div>
@@ -145,16 +145,16 @@ window.__estado=(e,sel=0)=>{
   if(e==='galeria'){
     const C=[['AC1055','R$ 100','48 · 21 · 145'],['GR3340','R$ 95','52 · 19 · 145'],['GR3345','R$ 90','54 · 17 · 140']], [r,p,m]=C[sel];
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',
-    `<div class=gal><div class=tr>${C.map(([x])=>`<img src="${IM['C'+x]}">`).join('')}</div>
-     <div class=tp><span>‹ Comparar</span><span>${sel+1} de ${C.length}</span></div>
-     <div class=bx><div class=ln><span><b>${r}</b><small>${p} · ${m} mm</small></span><a>Ver a peça ›</a></div>
+    `<div class=gal><div class=pv-tr>${C.map(([x])=>`<img src="${IM['C'+x]}">`).join('')}</div>
+     <div class=pv-tp><span>‹ Comparar</span><span>${sel+1} de ${C.length}</span></div>
+     <div class=pv-bx><div class=ln><span><b>${r}</b><small>${p} · ${m} mm</small></span><a>Ver a peça ›</a></div>
      <div class=mi>${C.map(([x],i)=>`<img class="${i===sel?'on':''}" src="${IM['C'+x]}">`).join('')}</div></div></div>`);
-    const t=s.querySelector('.tr');t.scrollLeft=sel*t.clientWidth}
+    const t=s.querySelector('.pv-tr');t.scrollLeft=sel*t.clientWidth}
   if(e==='provando'){
     const [ref,pr]=P[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
     `<img class=arm src="${IM[ref]}" style="left:${ex-w/2}px;top:${ey-w*0.20}px;width:${w}px">
-     <div class=chip><i></i>Rosto oval · tamanho ideal</div>
+     <div class=pv-chip><i></i>Rosto oval · tamanho ideal</div>
      <div class=folha><div class=lin><h2>Combinam com você</h2><small>6 de 17</small></div>
      <div class=fil>${P.map(([r],i)=>`<span class="${i===sel?'on':''}"><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
      <div class=pc><span><b>${ref}</b> · ${pr}</span><a>Ver a peça ›</a></div>
