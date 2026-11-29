@@ -186,6 +186,7 @@
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
 - **modularizacao** — APROVADO como caminho 27/11 10:40 — começa amanhã pelo P0 (com o dono); nada de implementar hoje
 - **motores-semp-titan** — decidido 28/11 20:59: Groq grátis (volume) no lugar da Meta; Claude cérebro; Haiku reserva
+- **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
