@@ -178,6 +178,7 @@
 - **argus-porta-site** — SEM SELO · completa · 2026-11-26 07:13 · 3 falha(s) · 18.0 min · commit bdc439863
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
+- **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **inicio-feminino-masculino** — aprovado 27/11 09:08 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
