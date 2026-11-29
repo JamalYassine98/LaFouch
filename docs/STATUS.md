@@ -255,6 +255,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 01:58 — IDEIAS: Provador partes 2 e 3 — esboço pronto, esperando o dono (Fila 33); tudo enviado ao GitHub
 - 29/11 00:00 — IDEIAS: Canal de teste do SITE aprovado (23:59) → recados SITE/APP/NUVEM; work/ideias/CONTINUAR-AQUI.md para a troca de conta (falta o push, com autorização do dono)
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
 - 28/11 23:24 — IDEIAS: Provador virtual parte 1 em rascunho (work/ideias/19-provador); COMO-FAZER-CANAL-DE-TESTE ganhou o registro da opção A (19:24) no fim, sem mudar o aprovado
@@ -277,6 +278,5 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 08:25 — IDEIAS: plano de implementação geral (rascunho) + recados a todas as sessões
 - 28/11 08:22 — IDEIAS: celular de testes aprovado
 - 28/11 08:21 — IDEIAS: regras do Semp para peça esgotada (guia e capa)
-- 28/11 08:10 — IDEIAS: Margaux existe na loja (falta cadastro)
 - 28/11 05:33 — NUVEM: Pausa do dono: pacote não publicado movido para o ramo nuvem/pacote-cupom-24-11; functions/ do main igual ao publicado (testes ok). Nenhum dado tocado. Parado até o dono liberar.
 - 27/11 10:38 — ESBOCO: plano de modularização; Fila de implementação pausada (dono 10:37)
