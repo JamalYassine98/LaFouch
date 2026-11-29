@@ -7,18 +7,18 @@ H=H.resize((int(H.width*k),int(H.height*k))); P=P.resize((int(P.width*k),int(P.h
 comp=[('Fica','topo, ‹ Início, botão Provador virtual (aprovado), rodapé, atendente'),
 ('—','sai: aviso "Toque para ampliar", marca d\'água, etiquetas Feminino/Acetato, descrição automática, quantidade − 1 +, trilha Catálogo › … (5, 6, 13, 14, 16, 19)'),
 ('3','foto solta no papel, largura toda, sem cartão branco nem borda; mais baixa (256 px), para o nome e o preço caberem na 1ª tela'),
-('4 · 7 · 10','ícones numa família só: traço de 1,2 px visível em qualquer tamanho (coração, Provador, compartilhar)'),
-('8','cor = bolinha da cor que o site já guarda na peça, anel fino na escolhida; rótulo "Cor  Rosé" sem caixa alta e sem ponto'),
+('4 · 7 · 10','ícones numa família só: traço de 1,2 px visível em qualquer tamanho; coração e compartilhar juntos ao lado do nome, centrados nele (saem da foto e da linha do código)'),
+('8','cor = miniatura da peça na cor (o padrão do site em sol, armação e leitura), sem caixa; a escolhida com traço fino embaixo, igual ao grau; rótulo "Cor  Rosé" sem caixa alta e sem ponto'),
 ('9','grau = linha fina com os 6 valores inteiros (nada cortado), o escolhido em tinta com traço embaixo'),
 ('10','"Armação redonda · acetato" no lugar de "AC1055 · ARMAÇÃO · ACETATO"'),
 ('11 · 12','nome em Fraunces 32 manda; preço em Inter 17, peso normal'),
 ('14','a frase da peça (3 a 6 palavras, método §18): "Leve como um céu de manhã." — provisória, o Semp escreve'),
-('17','Comprar sólido, sem degradê, brilho, preço repetido nem ícone; sobe para logo depois da frase (escolhe, vê o preço, compra)'),
+('17','Comprar com o degradê da identidade (o liso foi reprovado em 13/11); sai só o preço repetido e o ícone da sacola; sobe para logo depois da frase'),
 ('15','medidas em linhas finas: Lente 48 mm · Ponte 21 mm · Haste 145 mm, depois do Comprar (detalhe para quem quer)'),
 ('18','Mais armações: cartões aprovados do início, sem caixa: nome · cor · preço'),
 ('Letra','de 14 para 5 combinações: Inter 13 / 15 / 17 (400 e 500) + Fraunces 32 e 20 (500) — só letras que o site já carrega'),
 ('Espaço','só 8 / 16 / 24 / 32 / 48 entre os blocos'),
-('Cantos','dois: botão redondo e círculo (antes 8)'),
+('Cantos','só o botão redondo; foto e miniaturas sem canto (antes 8 tipos)'),
 ('Medido','tudo na margem 15–375; grau 15–375 sem corte; linha ≥ 44 px em cor, grau e medidas')]
 W=48+H.width+40+P.width+60+1040; HH=max(H.height,P.height)+220
 o=Image.new('RGB',(W,HH),'#f4eeec'); d=ImageDraw.Draw(o)

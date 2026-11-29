@@ -1,6 +1,6 @@
 /* Parte B1 do redesenho de luxo — página da peça (dono 29/11 09:45: "vamos a suas ideias").
    Aplica sobre o site aprovado (atendente.js + aprov-peca.js + part3b.js + grau-peca.js) cada FICA/SAI/REFAZ
-   do inventário A1. Uma escala só: letra 13/15/17 + Fraunces 32 (nome) e 20 (título de seção); só as letras que o site já carrega (Inter 400/500, Fraunces 500);
+   do inventário A1. Uma escala só (cor = miniatura da peça na cor, padrão do site; escolhido = traço fino embaixo, em cor e grau): letra 13/15/17 + Fraunces 32 (nome) e 20 (título de seção); só as letras que o site já carrega (Inter 400/500, Fraunces 500);
    espaços 8/16/24/32/48; traço de ícone 1,2 px visível em qualquer tamanho; dois cantos: botão redondo e círculo. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -17,15 +17,20 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .big .zh{display:none!important}
 /* ícones: uma família, traço 1,2 px visível em qualquer tamanho */
 .scrim.pg .pgl svg *,.scrim.pg .det svg *{vector-effect:non-scaling-stroke;stroke-width:1.2px!important;stroke-linecap:butt;stroke-linejoin:miter}
-.scrim.pg .fav svg{width:24px;height:24px}
+.scrim.pg .lux-nome{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.scrim.pg .lux-nome h2{margin:0!important}
+.scrim.pg .lux-acoes{display:flex;gap:4px;flex:none}
+.scrim.pg .lux-acoes button{position:static!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--tinta)!important;margin:0!important;inset:auto!important}
+.scrim.pg .lux-acoes svg{width:22px!important;height:22px!important}
+.scrim.pg .dmi{display:none!important}
 .scrim.pg .pv-ent svg{width:28px;height:20px}
 /* 8 · cor = bolinha da cor real */
 .scrim.pg .cthl{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--cinza)!important;margin:24px 0 8px!important;font-weight:400!important}
 .scrim.pg .cthl b{color:var(--tinta)!important;font-weight:500!important;margin-left:8px}
-.scrim.pg .cth button{width:44px!important;height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;display:grid;place-items:center;border-radius:50%!important}
-.scrim.pg .cth button .cim{display:none!important}
-.scrim.pg .cth button i{width:28px!important;height:28px!important;border-radius:50%!important;display:block!important;position:static!important;box-shadow:inset 0 0 0 1px rgba(42,31,39,.12)}
-.scrim.pg .cth button.on i{box-shadow:inset 0 0 0 1px rgba(42,31,39,.12),0 0 0 3px var(--papel),0 0 0 4px var(--tinta)}
+.scrim.pg .cth{gap:16px!important}
+.scrim.pg .cth button{width:72px!important;height:48px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;position:relative;display:grid;place-items:center}
+.scrim.pg .cth button .cim{width:72px!important;height:40px!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;mix-blend-mode:multiply;border:0!important;border-radius:0!important;box-shadow:none!important}
+.scrim.pg .cth button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;background:var(--tinta)}
 /* 9 · grau = linha fina de valores */
 .scrim.pg .dgr{margin:24px 0 0!important;border:0!important;padding:0!important}
 .scrim.pg .dgr .dl{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--cinza)!important;font-weight:400!important}
@@ -45,11 +50,11 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .lux-frase{font:400 17px/1.45 Inter,sans-serif;color:var(--tinta);margin:16px 0 0}
 /* 13, 14, 16, 19 · saem */
 .scrim.pg .chips,.scrim.pg .pdesc,.scrim.pg .mq,.scrim.pg nav.lfcam{display:none!important}
-/* 17 · Comprar: único botão cheio, sólido, logo depois do preço */
+/* 17 · Comprar: o degradê da identidade fica (o liso foi REPROVADO pelo dono em 13/11 e de novo em 29/11); sai o preço repetido e o ícone */
 .scrim.pg .buy{margin:32px 0 0!important;padding:0!important;background:transparent!important;box-shadow:none!important;position:static!important}
 .scrim.pg .buyrow{display:block!important}
-.scrim.pg .bb.p{width:100%!important;background:var(--vinho)!important;background-image:none!important;box-shadow:none!important;border:0!important;justify-content:center!important;font:500 15px/1 Inter,sans-serif!important;letter-spacing:0!important}
-.scrim.pg .bb.p .shn,.scrim.pg .bb.p small.bt,.scrim.pg .bb.p em{display:none!important}
+.scrim.pg .bb.p{width:100%!important;justify-content:center!important;padding:0 22px!important;font:500 15px/1 Inter,sans-serif!important;letter-spacing:0!important}
+.scrim.pg .bb.p small.bt,.scrim.pg .bb.p em{display:none!important}
 /* 15 · medidas em linhas finas */
 .scrim.pg .det .dsec{margin:32px 0 0!important}
 .scrim.pg .dsl{font:400 13px/1 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--cinza)!important;display:block;margin-bottom:8px}
@@ -72,6 +77,9 @@ const st=document.createElement('style'); st.textContent=`
 `; document.head.appendChild(st);
 /* 8, 9 · rótulo "Cor  Rosé" e "Grau  +1,50" sem o ponto (a bolinha é a cor que o próprio site já guarda na peça) */
 $$('.cthl,.dgr .dl').forEach(l=>[...l.childNodes].forEach(n=>{if(n.nodeType==3)n.textContent=''}));
+/* coração e compartilhar: as duas ações da peça juntas, ao lado do nome, centradas nele (L2) */
+const h2=$('.dh h2'); if(h2&&!$('.lux-nome')){const row=document.createElement('div');row.className='lux-nome';h2.before(row);row.appendChild(h2);
+  const ac=document.createElement('div');ac.className='lux-acoes';const fav=$('.big .fav'),sh=$('.dmi button[aria-label=Compartilhar]');if(fav)ac.appendChild(fav);if(sh)ac.appendChild(sh);row.appendChild(ac)}
 /* 10 · categoria em frase calma (o código sai) */
 const dm=$('.dm'); if(dm&&!$('.lux-cat',dm)){const s=document.createElement('span');s.className='lux-cat';s.textContent='Armação redonda · acetato';dm.prepend(s)}
 /* 14 · a frase da peça (Semp; provisória) */
