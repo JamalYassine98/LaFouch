@@ -250,6 +250,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 10:10 — IDEIAS: B1 v4 da página da peça (ESTUDO §41) — esperando o dono
 - 29/11 10:03 — IDEIAS: B1 v3 da página da peça com fundamentos (ESTUDO §40) — esperando o dono
 - 29/11 09:52 — IDEIAS: Redesenho de luxo: parte A aprovada (09:45); parte B1 página da peça enviada (esboco-B1-peca*.jpg) — esperando o dono
 - 29/11 09:44 — IDEIAS: Redesenho de luxo da página da peça + provador: parte A (inventário fica/sai/refaz) enviada ao dono
@@ -269,7 +270,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 17:24 — NUVEM: Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa).
 - 28/11 17:06 — NUVEM: Passos do projeto lafouch-teste mandados à IDEIAS (work/nuvem/PASSOS-CRIAR-LAFOUCH-TESTE.md). Nada implementado (pausa).
 - 28/11 16:59 — IDEIAS: Canal de teste APROVADO → APP implementa (5 fatias com a Fase 2); NUVEM vai mandar os passos do projeto lafouch-teste para o dono
-- 28/11 16:51 — IDEIAS: Atendente de IA APROVADO (v94: botão em camadas v93 + troca de foco + conversa) → Fila 31-atendente-ia; recados da Fase 1 lidos e resumidos em work/ideias/RECADOS-FASE1-28-11.md (decisões levadas ao dono)
 - 28/11 15:10 — ESBOCO: FASE 1: 26 plantas do app, travas de limpeza ligadas; porta rápida revelou 55+5 defeitos de hoje e passou do tempo — decisões ao dono via IDEIAS
 - 28/11 12:12 — PLANTAS: F1: 59 plantas do site de hoje gravadas (pendentes do dono), folhas, mapa coberto
 - 28/11 08:37 — NUVEM: Respondi à IDEIAS: guardado no ramo, proposta da área de testes (projeto Firebase separado), atropelos. Nada implementado/publicado.
