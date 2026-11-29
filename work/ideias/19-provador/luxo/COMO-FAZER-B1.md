@@ -18,6 +18,8 @@ Regra 12: fazer como se tivesse sido feito certo desde o começo — cada regra 
 12. **Fotos:** recorte pelo contorno da armação **uma vez, ao subir a foto** (no app/nuvem), para todas as telas; padrão de foto do Semp: **3/4, a peça inteira** (dono 12:58).
 13. **Topo:** ícone de **sacola** (não carrinho), traço fino como os outros ícones do site; número com 16 px, **só quando há peça**. A troca de "carrinho" → "sacola" nos textos do site inteiro vai em esboço próprio (falta).
 
+14. **Bolinhas (site inteiro, regra única — APROVADA 29/11 13:11):** a medida da capa aprovada em TODO carrossel (capa, galeria da peça, sugestões, destaque, cartões): 8 px · 16 px entre elas · a aberta 24 px; cor neutra (branco translúcido sobre foto, tinta translúcida 18%/50% no papel); num lugar só do código; as versões antigas (`.hdots` 6/22 vinho, `.dots` 2 px) saem no mesmo passo. Esboço: `luxo/esboco-bolinhas-regra-unica.jpg`.
+
 ## Dados para conferir no app (achados)
 - `?ref=AC1055` mostra "Armação redonda rosa" R$ 75 e 47·22·140; o cartão do início mostra AC1055 a R$ 100.
 - O Lucien (SL2290) aparece a R$ 125 no início aprovado e a R$ 95 no site; duas cores "Tartaruga" iguais no cadastro.

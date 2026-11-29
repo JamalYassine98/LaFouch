@@ -17,3 +17,4 @@
 - Esboços: luxo/esboco-B1v20-completa.jpg + luxo/esboco-B1v21-sugestoes.jpg (barra: v17/v18). Como fazer: luxo/COMO-FAZER-B1.md.
 - Padrão de foto do Semp: 3/4, a peça inteira (dono 12:58).
 - Substitui: a parte 3 antiga (provador na foto da peça, "Provar no rosto" sobre a foto) e as versões B1 v1–v19 (obsoletos).
+- Regra única das bolinhas · APROVADA 29/11 13:11 (fatia 14 do COMO-FAZER-B1).
