@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço vida do Semp",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/VIDA-SEMP.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795990709.1703591,
+   "r": "esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono"
+  },
   {
    "t": 1795990099.851653,
    "r": "vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus"
@@ -40,10 +42,6 @@
   {
    "t": 1795985348.733877,
    "r": "Argus novo (opção 1, dono 17:48) no retratos/argus.jpg; antigos em work/obsoletos/retratos-29-11"
-  },
-  {
-   "t": 1795982979.060982,
-   "r": "Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112"
   }
  ],
  "leu": 1795985344.8949037
