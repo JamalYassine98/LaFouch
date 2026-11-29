@@ -13,8 +13,12 @@ const path = require('path');
 const SRC = path.join(__dirname, 'src');
 const OUT = path.join(__dirname, 'www', 'app.js');
 
-const modulos = fs.readdirSync(SRC).filter((f) => f.endsWith('.js')).sort();
-const corpo = modulos.map((f) => fs.readFileSync(path.join(SRC, f), 'utf8')).join('');
+// ordem (PLANO-MODULAR): as pastas novas primeiro — núcleo → estilo → famílias → cérebro → atualiza — e depois os módulos antigos da raiz
+// de src/ (ordem alfabética = ordem de execução), que vão sendo levados para as pastas, parte por parte
+const PASTAS = ['nucleo', 'estilo', 'familias', 'cerebro', 'atualiza'];
+const anda = (d) => fs.existsSync(d) ? fs.readdirSync(d).sort().flatMap((f) => { const a = path.join(d, f); return fs.statSync(a).isDirectory() ? anda(a) : f.endsWith('.js') ? [a] : []; }) : [];
+const modulos = PASTAS.flatMap((p) => anda(path.join(SRC, p))).concat(fs.readdirSync(SRC).filter((f) => f.endsWith('.js')).sort().map((f) => path.join(SRC, f)));
+const corpo = modulos.map((f) => fs.readFileSync(f, 'utf8')).join('');
 const sw = fs.readFileSync(path.join(__dirname, 'www', 'sw.js'), 'utf8');
 const BUILD = +(sw.match(/lafouch-v(\d+)/) || [0, 0])[1];
 const LIB = path.join(__dirname, 'lib');

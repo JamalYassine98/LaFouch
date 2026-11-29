@@ -13,7 +13,7 @@
     var c = navigator.connection || {};
     return c.type === 'cellular' || c.saveData === true;
   }
-  function apkNome() { return CANAL.apk + APK.n + '.apk'; } // cada app acha o SEU APK (oficial ou teste: src/01-canal.js)
+  function apkNome() { return CANAL.apk + APK.n + '.apk'; } // cada app acha o SEU APK (oficial ou teste: src/nucleo/canal.js)
   function apkPronto() {
     APK.est = 'pronto';
     APK.msg = '';
