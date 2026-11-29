@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "vídeos parados: Titan e Semp",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/videos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795990099.851653,
+   "r": "vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus"
+  },
   {
    "t": 1795989614.441776,
    "r": "retratos em quadro 16:9 com folga (retratos/169/) para os vídeos do Flow não cortarem"
@@ -40,10 +42,6 @@
   {
    "t": 1795982979.060982,
    "r": "Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112"
-  },
-  {
-   "t": 1795981493.3267336,
-   "r": "esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono"
   }
  ],
  "leu": 1795985344.8949037

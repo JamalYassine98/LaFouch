@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | vídeos parados: Titan e Semp | work/argus/esbocos/mesa-stella/videos |
 
 ## Fila
 
@@ -230,6 +229,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 19:08 — ESBOCO: vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus
 - 29/11 19:00 — ESBOCO: retratos em quadro 16:9 com folga (retratos/169/) para os vídeos do Flow não cortarem
 - 29/11 18:40 — ESBOCO: APROVADO 18:39: retratos dos seis na ordem S.T.E.L.L.A (mapa, lista viva, memória)
 - 29/11 18:37 — ESBOCO: Elia com a cabeça completa e espaço acima; quadro S.T.E.L.L.A atualizado
@@ -239,7 +239,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 17:53 — ESBOCO: Argus humano (dono 17:53: cabelo grisalho, olhos sem brilho) no retratos/argus.jpg; prateado em obsoletos
 - 29/11 17:49 — ESBOCO: Argus novo (opção 1, dono 17:48) no retratos/argus.jpg; antigos em work/obsoletos/retratos-29-11
 - 29/11 17:09 — ESBOCO: Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112
-- 29/11 16:44 — ESBOCO: esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
