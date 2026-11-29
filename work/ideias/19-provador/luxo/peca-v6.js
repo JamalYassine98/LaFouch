@@ -8,7 +8,7 @@ const pgm=$('.scrim.pg .pgm'); if(!pgm||$('.lx6'))return;
 /* dados reais da página antes de esconder */
 const pr=($('.pr')||{}).textContent||'';
 const meds=$$('.med').map(m=>[(m.querySelector('span')||{}).textContent,(m.querySelector('b')||{}).firstChild?.textContent]);
-const cores=$$('.cth button').filter(b=>b.offsetParent).map(b=>({n:b.getAttribute('aria-label'),f:(b.querySelector('.cim')||{}).style?.backgroundImage||''}));
+const cores=F.cores||$$('.cth button').filter(b=>b.offsetParent).map(b=>({n:b.getAttribute('aria-label'),f:(b.querySelector('.cim')||{}).style?.backgroundImage||''}));
 const mat=$$('.chips .bd').map(e=>e.textContent.trim()).filter(t=>!/unissex|feminino|masculino/i.test(t)).join(' · ');
 const ICP='<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width=".6"><path d="M1 5V1h4.5M23 1h4v4M27 15v4h-4.5M5.5 19H1v-4"/><circle cx="9.7" cy="10.6" r="3.5"/><circle cx="18.3" cy="10.6" r="3.5"/><path d="M13.2 10.2q.8-1.1 1.6 0M4.6 10.2h1.6M21.8 10.2h1.6"/></svg>';
 const COR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
@@ -35,7 +35,7 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .rot b{font:400 15px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--tinta);margin-left:8px}
 .lx6 .cores{display:flex;gap:16px}
 .lx6 .cores button{width:72px;height:44px;border:0;background:transparent;padding:0;position:relative}
-.lx6 .cores span{position:absolute;inset:0;background-size:100% auto;background-position:center;background-repeat:no-repeat;mix-blend-mode:multiply}
+.lx6 .cores span{position:absolute;inset:4px 0;background-size:contain;background-position:center;background-repeat:no-repeat;mix-blend-mode:multiply}
 .lx6 .cores button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tinta)}
 /* UM botão cheio */
 .lx6 .comprar{display:block;width:100%;height:50px;margin:32px 0 0;border:0;border-radius:999px;color:#fff;background:linear-gradient(125deg,#6f2250,#b4528a 58%,#dc92bc);box-shadow:0 10px 24px rgba(60,20,45,.18),inset 0 1px 0 rgba(255,255,255,.35);font:var(--rot);letter-spacing:var(--tr);text-transform:uppercase}
@@ -62,20 +62,20 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .ri .lux-c{display:block;font:400 13px/1.4 Inter,sans-serif;color:#7d6f77}
 `; document.head.appendChild(st);
 const corNome=F.cor||cores[0]?.n||'';
+const sel=F.sel||0;
 const m=meds.map(x=>x[1]).join(' · ');
 const s=document.createElement('section'); s.className='lx6';
 s.innerHTML=`
-<div class=gal><figure><img src="${F.estudio}" alt="${F.nome}, ${corNome}"></figure><figure class=rosto><img src="${F.rosto}" alt="${F.nome} no rosto"></figure></div>
+<div class=gal><figure><img src="${(F.cores&&F.cores[sel].g)||F.estudio}" alt="${F.nome}, ${corNome}"></figure><figure class=rosto><img src="${F.rosto}" alt="${F.nome} no rosto"></figure></div>
 <div class=marca><i class=on></i><i></i></div>
 <h1>${F.nome}</h1><p class=frase>${F.frase}</p><p class=cp>${cores.length>1?pr:corNome+' · '+pr}</p>
-${cores.length>1?`<div class=rot>Cor<b>${corNome}</b></div><div class=cores>${cores.map((c,i)=>`<button class="${i?'':'on'}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
+${cores.length>1?`<div class=rot>Cor<b>${cores[sel].n}</b></div><div class=cores>${cores.map((c,i)=>`<button class="${i==sel?'on':''}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
 <button class=comprar>Comprar</button>
 <div class=acoes><button>${ICP}Provador virtual</button><button>${COR}Guardar</button><button>${ENV}Compartilhar</button></div>
 <div class=linhas>
  <div class=lin>Detalhes e medidas<small>${m} mm</small><i>⌄</i></div>
  <div class=lin>Embalagem<i>⌄</i></div>
  <div class=lin>Retirada e troca<i>⌄</i></div>
- <div class=lin>Falar com a atendente${F.esfera?`<img src="${F.esfera}" alt="">`:''}</div>
 </div>`;
 pgm.prepend(s);
 const SEMP={AC1055:['Céleste','Rosé'],GR3340:['Bastien','Ônix'],GR3350:['Clémence','Cristal'],SL2250:['Sabine','Ouro'],SL2255:['Marceau','Grafite'],SL2260:['Juliette','Ônix'],AC1050:['Élise','Ametista'],SL2265:['Colette','Pérola'],SL2285:['Rémy','Ônix'],SL2300:['Inès','Conhaque'],SL2290:['Lucien','Âmbar']};
