@@ -13,7 +13,7 @@ diff -ruN a/src/40-formatos-venda.js mesa/b/src/40-formatos-venda.js
  
 diff -ruN a/src/89-notificacoes.js mesa/b/src/89-notificacoes.js
 --- a/src/89-notificacoes.js	2026-11-29 16:22:37.395343494 -0300
-+++ b/src/89-notificacoes.js	2026-11-29 17:04:30.064177166 -0300
++++ b/src/89-notificacoes.js	2026-11-29 17:37:13.236474336 -0300
 @@ -127,46 +127,75 @@
        return Date.now() - x.ts < 60 * DAY;
      }).slice(0, 60);
@@ -25,7 +25,7 @@ diff -ruN a/src/89-notificacoes.js mesa/b/src/89-notificacoes.js
 +  function roboDe(i) { return i.act === 'temaVer' ? 'semp' : (i.id === 'ajustes' || i.pix) ? 'luna' : 'titan'; }
 +  // a mesa: os seis da colmeia em volta (Argus na cabeceira, Elia ao pé, do lado do dono); papel curto de cada um
 +  var MESA = [['argus', 'Argus', 'confere cada versão', 'A', -90], ['titan', 'Titan', 'preços e contas', 'T', 210], ['semp', 'Semp', 'marketing', 'S', 150],
-+    ['luna', 'Luna', 'loja e clientes', 'L', 330], ['mochi', 'Mochi', 'teste de leitura', 'M', 30], ['elia', 'Elia', 'só sua', 'E', 90]];
++    ['luna', 'Lulinet', 'loja e clientes', 'L', 330], ['mochi', 'Laulinet', 'teste de leitura', 'L', 30], ['elia', 'Elia', 'só sua', 'E', 90]];
    function notifContagem() {
      var n = 0;
 -    try {

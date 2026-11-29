@@ -1422,3 +1422,5 @@ Não são esquecimento (estavam na lista, parados de propósito ou por ordem do 
 - 29/11/2026 17:23 · DONO: LAULINET É a Mochi (a mesma) — 'Mochi' é o apelido carinhoso, mais fácil de lembrar; 'Laulinet' é o nome verdadeiro e diz a função dela. O mesmo vale para Lulinet = Luna. O desenho atual da Mochi no teste de leitura é o 'disfarce' dela por enquanto.
 
 - 29/11/2026 17:25 · DONO: o apelido da Laulinet passa a ser LANA (no lugar de Mochi): Lulinet = Luna, Laulinet = Lana — gêmeas, só uma letra muda, como nos nomes verdadeiros. O dono gostou muito: 'lana' é lã em espanhol e lembra os cordeiros. (A Mochi atual do teste de leitura é o disfarce dela; vira Lana quando o dono reformular.)
+
+- 29/11/2026 17:40 · ESBOCO: PRÉVIA (não aprovada, dono 17:34) da Mesa com os retratos do Flow recortados das duas folhas do dono (17:31; escolhas: Argus, Lulinet e Laulinet da 1ª; Titan, Semp e Elia da 2ª — o dono preferiu a Elia da 2ª): work/argus/esbocos/mesa-stella/esboco_7_previa_retratos.jpg; folhas em …/flow/, recortes em …/retratos/. Mesa com os nomes verdadeiros (Lulinet, Laulinet).
