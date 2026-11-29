@@ -41,3 +41,10 @@ do estudo de luxo (work/ideias/16-padrao-luxo/ESTUDO.md §24–§39) e dos aprov
 - Nunca diminuir a força de um vídeo comparando com a imagem parada (corta os fios).
 - As outras sessões só trabalham quando o dono as abre — recado não acorda ninguém.
 - Google AI Plus: o dono cancelou o teste (28/11); Flow volta aos 50 créditos grátis por dia.
+
+
+## 29/11 13:00 — onde paramos (IDEIAS)
+- Página da peça de luxo APROVADA (12:58): work/ideias/19-provador/luxo/COMO-FAZER-B1.md → Fila 34 'implementar' (SITE), recado enviado.
+- Ambiente aprovado: logo versão escura #5A2443 no site; ação #5A2443; padrão de foto do Semp 3/4.
+- Próximo: B2 = telas do provador no mesmo ambiente (inventário A2 aprovado); esboço 'carrinho → sacola' no site inteiro; parte 2 (giro/medidas) ainda espera o dono.
+- Lições do dia: fundamentar toda proposta (ESTUDO §40–43); conferir reprovados antes; usar o componente que o site já tem (bolinhas); classes com prefixo de família.
