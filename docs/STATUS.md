@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | mapa único (app e site): ler todas as fontes e juntar no docs/APP-MAPA.md — só leitura e escrita no mapa, nada apagado (dono 29/11 15:55) | docs/APP-MAPA.md |
 
 ## Fila
 
