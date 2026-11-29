@@ -57,3 +57,5 @@ Cada parte com o "sim" do dono antes da próxima.
 - NUVEM: perguntas do dono de 23/11 13:39 sobre o cupom que sai da conta da cliente, a sincronização e o cadastro no balcão (resposta ainda não vista).
 - Decisão do dono: os subtítulos explicativos que ficaram (Catálogo, Clientes, Fornecedores) saem?
 - Fora: o Estúdio (até o dono liberar). Post do Semp: 76c reprovado, novo rumo a definir.
+
+- 29/11 19:21 LIÇÃO: o `status.py fim` NÃO grava arquivos JÁ EXISTENTES que mudaram (só os novos e o status). Depois de editar mapa/lista viva/memória, fazer `git commit` + `git push` próprio e conferir `git status` limpo.
