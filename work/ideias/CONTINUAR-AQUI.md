@@ -1,4 +1,4 @@
-# IDEIAS — continuar daqui (troca de conta do dono) · atualizado 29/11/2026 00:05
+# IDEIAS — continuar daqui (troca de conta do dono) · atualizado 29/11/2026 02:30
 
 O dono vai trocar de conta do Claude quando os créditos acabarem. Uma sessão nova da IDEIAS começa por ESTE arquivo,
 depois o CLAUDE.md (raiz) e docs/MEMORIA-PROJETO.md. Rodar `python3 tools/status.py ler IDEIAS` antes de tudo.
@@ -27,11 +27,11 @@ do estudo de luxo (work/ideias/16-padrao-luxo/ESTUDO.md §24–§39) e dos aprov
 - Lista viva de aprovações: docs/FALTA-APROVAR-15-11.md (regra 8; vai mudar para "só o último aprovado" depois da Fase 3).
 
 ## Em aberto (próximos passos da IDEIAS)
-1. Provador parte 2: a armação acompanha a cabeça usando a foto do giro de 360° no mesmo ângulo + medidas (justa/ideal/larga).
-   Decisão do dono (23:55–23:57): os testes REAIS do provador são no LaFouch Teste (é o laboratório de tudo); os esboços seguem
-   aqui. O rosto do esboço ainda é provisório (modelo de óculos) — sem foto do dono no repositório (é PÚBLICO).
-2. Provador parte 3: câmera negada (não redireciona; aprovado 27/11) + página da peça: "Provar esta", medidas aro·ponte·haste,
-   "Comparar com o meu óculos" (inspiração Previaly/Madë, nunca cópia).
+1. Provador partes 2 (tamanho + giro: esboco-19-parte2-giro-medidas.jpg) e 3 (câmera negada + página da peça:
+   esboco-19-parte3-negada-peca.jpg) — ESBOÇO PRONTO, esperando o dono aprovar em lote. Depois de aprovadas as 3, a Fila 33 vira
+   "implementar" (SITE). Os testes REAIS do provador são no LaFouch Teste (dono 23:55). O rosto do esboço é provisório
+   (modelo de óculos) — sem foto do dono no repositório (é PÚBLICO).
+2. Achado útil: o site tem regras antigas por nome de classe (ex.: `.res{display:none}`) — classes novas com nome próprio.
 3. Quando a APP/NUVEM avisarem: levar ao dono, mastigado, o que depender dele (PUBLICAR, instalar o LaFouch Teste).
 4. Fotos do Semp a refazer no ambiente B ponte (capas, Feminino|Masculino, Para cada uso, Como fica no rosto).
 

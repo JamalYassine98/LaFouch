@@ -40,6 +40,12 @@ const st=document.createElement('style');st.textContent=`
 #prv .gir span{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 11px Inter;color:#6b5a66;font-variant-numeric:tabular-nums}
 #prv .gir span img{width:64px;mix-blend-mode:multiply;opacity:.55}
 #prv .gir span.on{color:#943d6f;font-weight:500}#prv .gir span.on img{opacity:1;width:76px}
+#prv .cam.neg{background:#e9dfdc!important}#prv .cam.neg::after{display:none}
+#prv .neg-p{position:absolute;left:0;right:0;top:140px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#prv .neg-p img{width:300px;mix-blend-mode:multiply}
+#prv .neg-p small{font:400 12px Inter;color:#6b5a66;display:flex;gap:8px;align-items:center}
+#prv .vol.cl,#prv .tit.cl{color:#2a1f27;text-shadow:none}
+#prv a.lk{display:inline-block;margin-top:16px;color:#943d6f;font:500 15px Inter;text-decoration:none}
 #prv p.txt{margin:8px 0 0;font:400 15px/1.45 Inter;color:#4a3a45}
 `;s.appendChild(st);document.body.appendChild(s);
 const lock='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -77,6 +83,14 @@ window.__estado=(e,sel=0)=>{
       <p class=txt>A armação vira junto: em cada ângulo aparece a foto real dela naquele mesmo ângulo.</p>
       <div class=gir>${[['G325','−35°'],['G345','−15°'],['G5','frente'],['G25','15°'],['G45','35°']].map(([g,t])=>`<span class="${g===fr?'on':''}"><img src="${IM[g]}">${t}</span>`).join('')}</div>`)+
      `</div>`)}
+  if(e==='negada'){
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',
+    `<div class="cam neg"></div><div class="vol cl">‹ Início</div><div class="tit cl">Provador</div>
+     <div class=neg-p><img src="${IM['G25']}"><small>‹ arraste para girar ›</small></div>
+     <div class=folha><div class=lin><h2>Sem câmera, tudo bem</h2><small>BR44140</small></div>
+     <p class=txt>Veja cada peça girando e com as medidas. Para provar no rosto, é só permitir a câmera.</p>
+     <div class=fil>${P.map(([r],i)=>`<span><img src="${IM[r]}"></span>`).join('')}<span class=tod>Provar todas<br>(17) ›</span></div>
+     <a class=lk>Permitir a câmera ›</a></div>`)}
   if(e==='provando'){
     const [ref,pr]=P[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
