@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Canal de teste · fatia 1 feita (7e2d62cb, ramo); próxima: fatia 2 (publicar-app.yml só em /teste/ + promover-app.yml) | .github/workflows/publicar-app.yml |
-| ESBOCO | Argus: falhas da completa da APP (versão nos toques, tela que muda sozinha, mapa, Android conhecidos) | motor/toques.py, setor_app/porta.py, setor_app/emulador.py, setor_app/defeitos_conhecidos.py |
 | SITE | Ícone da conta no menu centralizado (aprovado e implementar, dono 26/11 06:55) | catalogo/index.html, catalogo/version.json, docs/SITE-COMO-FUNCIONA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
@@ -251,6 +250,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 10:44 — ESBOCO: falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila
 - 29/11 10:25 — IDEIAS: B1 v6 refeita (Lucien) — esperando o dono
 - 29/11 10:16 — IDEIAS: B1 v5 da página da peça (ESTUDO §42) — esperando o dono
 - 29/11 10:10 — IDEIAS: B1 v4 da página da peça (ESTUDO §41) — esperando o dono
@@ -275,4 +275,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 12:12 — PLANTAS: F1: 59 plantas do site de hoje gravadas (pendentes do dono), folhas, mapa coberto
 - 28/11 08:37 — NUVEM: Respondi à IDEIAS: guardado no ramo, proposta da área de testes (projeto Firebase separado), atropelos. Nada implementado/publicado.
 - 28/11 05:33 — NUVEM: Pausa do dono: pacote não publicado movido para o ramo nuvem/pacote-cupom-24-11; functions/ do main igual ao publicado (testes ok). Nenhum dado tocado. Parado até o dono liberar.
-- 27/11 10:38 — ESBOCO: plano de modularização; Fila de implementação pausada (dono 10:37)

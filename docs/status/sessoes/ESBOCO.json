@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus: falhas da completa da APP (versão nos toques, tela que muda sozinha, mapa, Android conhecidos)",
- "arquivos": [
-  "motor/toques.py",
-  "setor_app/porta.py",
-  "setor_app/emulador.py",
-  "setor_app/defeitos_conhecidos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795959883.7624946,
+   "r": "falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila"
+  },
   {
    "t": 1795918911.3686056,
    "r": "conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP"
@@ -43,10 +42,6 @@
   {
    "t": 1795784343.6629007,
    "r": "OK ESBOCO atualiza-ao-vivo; status não publica mais ramos (trava); proposta Titan câmbio"
-  },
-  {
-   "t": 1795706993.7886853,
-   "r": "aprovações 12:28 registradas (lista viva, memória, plantas lote 1 aprovadas, Fila, recado APP)"
   }
  ],
  "leu": 1795956226.4487615
