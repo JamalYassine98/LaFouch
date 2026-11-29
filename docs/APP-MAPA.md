@@ -43,6 +43,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Tela | Último aprovado | Estado | Desvio |
 |---|---|---|---|
 | Início | Consertos do Início (26/11): quadrados numa linha, mesma altura, subtítulo curto, plural, espaço 16, › iguais · `work/esboco/inicio/COMO-FAZER-INICIO.md`, `esboco_inicio_1/2/3.jpg` (base: 149n 19/11 e Titan no Início) | **pausa** (dono 27/11 10:37: antes a modularização) | D08 (quadrados, "3 venda(s)") |
+| Notificações × Pendências | IDEIA 29/11 16:32: sino = Notificações (só o que aconteceu: pedido, mensagem, pagamento); Pendências = a MESA da S.T.E.L.L.A (falar e ver os robôs, cada item com quem pediu) | ideia · o esboço 110 fica parado | — |
 | Início › aviso | IDEIA 28/11 22:43: "Titan · N coisas" vira "Stella · N coisas", com quem pediu | sem esboço | — |
 | Pendências | esboço `work/argus/esbocos/pendencias/` (29/11: linhas da família + ponto do 85, frase curta, conserto do "Caixa de hoje não bate", "Fechar o dia?" leva ao fechamento) | esboço pronto — esperando o dono (Fila 110) | D07 · D01 (sem "‹ Início") |
 | Sino / reserva suspeita | 74r v3 · `work/s435/titan/reserva/esboco_74r_*` | v640 | — |
