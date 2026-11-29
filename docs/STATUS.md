@@ -258,6 +258,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 28/11 23:21 — ESBOCO: conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP
 - 28/11 22:10 — ESBOCO: aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM
 - 28/11 19:04 — ESBOCO: plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo
 - 28/11 18:36 — NUVEM: Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada.
@@ -282,4 +283,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 05:33 — NUVEM: Pausa do dono: pacote não publicado movido para o ramo nuvem/pacote-cupom-24-11; functions/ do main igual ao publicado (testes ok). Nenhum dado tocado. Parado até o dono liberar.
 - 27/11 10:38 — ESBOCO: plano de modularização; Fila de implementação pausada (dono 10:37)
 - 27/11 10:33 — ESBOCO: Titan mercado aprovado sem placar; Fila + recado APP
-- 27/11 10:26 — ESBOCO: esboço Titan mercado (câmbio + preços luxo) pronto; item da nuvem na Fila
