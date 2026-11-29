@@ -252,6 +252,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 13:00 — IDEIAS: Página da peça de luxo APROVADA (12:58) → Fila 34 implementar (SITE); próximo: B2 telas do provador
 - 29/11 12:20 — IDEIAS: B1 v14; logo versão escura aprovada (12:18)
 - 29/11 12:04 — IDEIAS: B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')
 - 29/11 10:54 — IDEIAS: B1 v8 Lucien — esperando o dono
@@ -262,7 +263,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 10:10 — IDEIAS: B1 v4 da página da peça (ESTUDO §41) — esperando o dono
 - 29/11 10:03 — IDEIAS: B1 v3 da página da peça com fundamentos (ESTUDO §40) — esperando o dono
 - 29/11 09:52 — IDEIAS: Redesenho de luxo: parte A aprovada (09:45); parte B1 página da peça enviada (esboco-B1-peca*.jpg) — esperando o dono
-- 29/11 09:44 — IDEIAS: Redesenho de luxo da página da peça + provador: parte A (inventário fica/sai/refaz) enviada ao dono
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
 - 28/11 23:21 — ESBOCO: conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP
 - 28/11 22:10 — ESBOCO: aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM
