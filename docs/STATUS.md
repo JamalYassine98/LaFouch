@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | aprovado: personalidade do Semp | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md, work/argus/esbocos/mesa-stella/PERSONALIDADE-SEMP.md |
 
 ## Fila
 

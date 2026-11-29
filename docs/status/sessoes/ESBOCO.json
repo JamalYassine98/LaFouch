@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprovado: personalidade do Semp",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/MEMORIA-PROJETO.md",
+  "work/argus/esbocos/mesa-stella/PERSONALIDADE-SEMP.md"
+ ],
  "ultimas": [
   {
    "t": 1795991389.3244994,
