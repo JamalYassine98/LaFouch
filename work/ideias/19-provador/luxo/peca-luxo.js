@@ -1,6 +1,6 @@
 /* Parte B1 do redesenho de luxo — página da peça (dono 29/11 09:45: "vamos a suas ideias").
    Aplica sobre o site aprovado (atendente.js + aprov-peca.js + part3b.js + grau-peca.js) cada FICA/SAI/REFAZ
-   do inventário A1. Uma escala só (cor = miniatura da peça na cor, padrão do site; escolhido = traço fino embaixo, em cor e grau): letra 13/15/17 + Fraunces 32 (nome) e 20 (título de seção); só as letras que o site já carrega (Inter 400/500, Fraunces 500);
+   do inventário A1. Fundamentos: ESTUDO.md §40. Uma escala só (cor = miniatura da peça na cor, padrão do site; escolhido = traço fino embaixo, em cor e grau): letra 13/15/17 + Fraunces 32 (nome) e 20 (título de seção); só as letras que o site já carrega (Inter 400/500, Fraunces 500);
    espaços 8/16/24/32/48; traço de ícone 1,2 px visível em qualquer tamanho; dois cantos: botão redondo e círculo. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -25,16 +25,16 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .dmi{display:none!important}
 .scrim.pg .pv-ent svg{width:28px;height:20px}
 /* 8 · cor = bolinha da cor real */
-.scrim.pg .cthl{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--cinza)!important;margin:24px 0 8px!important;font-weight:400!important}
-.scrim.pg .cthl b{color:var(--tinta)!important;font-weight:500!important;margin-left:8px}
+.scrim.pg{--rotulo:500 13px/1 Inter,sans-serif;--trilha:.12em}
+.scrim.pg .cthl{font:var(--rotulo)!important;letter-spacing:var(--trilha)!important;text-transform:uppercase!important;color:var(--cinza)!important;margin:24px 0 8px!important}
+.scrim.pg .cthl b,.scrim.pg .dgr .dl b{font:400 15px/1 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--tinta)!important;margin-left:8px}
 .scrim.pg .cth{gap:16px!important}
-.scrim.pg .cth button{width:72px!important;height:48px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;position:relative;display:grid;place-items:center}
-.scrim.pg .cth button .cim{width:72px!important;height:40px!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;mix-blend-mode:multiply;border:0!important;border-radius:0!important;box-shadow:none!important}
-.scrim.pg .cth button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:1px;background:var(--tinta)}
+.scrim.pg .cth button{width:72px!important;height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;position:relative;display:grid;place-items:center}
+.scrim.pg .cth button .cim{inset:0!important;width:100%!important;height:100%!important;background-size:100% auto!important;background-position:center!important;background-repeat:no-repeat!important;mix-blend-mode:multiply;border:0!important;border-radius:0!important;box-shadow:none!important}
+.scrim.pg .cth button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--tinta)}
 /* 9 · grau = linha fina de valores */
 .scrim.pg .dgr{margin:24px 0 0!important;border:0!important;padding:0!important}
-.scrim.pg .dgr .dl{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--cinza)!important;font-weight:400!important}
-.scrim.pg .dgr .dl b{color:var(--tinta)!important;font-weight:500!important;margin-left:8px}
+.scrim.pg .dgr .dl{font:var(--rotulo)!important;letter-spacing:var(--trilha)!important;text-transform:uppercase!important;color:var(--cinza)!important}
 .scrim.pg .dgr .grr{display:flex!important;justify-content:space-between!important;gap:0!important;overflow:visible!important;margin-top:8px!important;border-bottom:1px solid var(--linha)}
 .scrim.pg .dgr .gb{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;min-width:0!important;height:44px!important;padding:0 4px!important;font:400 15px/1 Inter,sans-serif!important;color:var(--cinza)!important;font-variant-numeric:tabular-nums;position:relative}
 .scrim.pg .dgr .gb.on{color:var(--tinta)!important;font-weight:500!important}
@@ -53,11 +53,12 @@ const st=document.createElement('style'); st.textContent=`
 /* 17 · Comprar: o degradê da identidade fica (o liso foi REPROVADO pelo dono em 13/11 e de novo em 29/11); sai o preço repetido e o ícone */
 .scrim.pg .buy{margin:32px 0 0!important;padding:0!important;background:transparent!important;box-shadow:none!important;position:static!important}
 .scrim.pg .buyrow{display:block!important}
-.scrim.pg .bb.p{width:100%!important;justify-content:center!important;padding:0 22px!important;font:500 15px/1 Inter,sans-serif!important;letter-spacing:0!important}
+.scrim.pg .bb.p,.scrim.pg .pv-ent{font:var(--rotulo)!important;letter-spacing:var(--trilha)!important;text-transform:uppercase!important}
+.scrim.pg .bb.p{width:100%!important;justify-content:center!important;padding:0 22px!important}
 .scrim.pg .bb.p small.bt,.scrim.pg .bb.p em{display:none!important}
 /* 15 · medidas em linhas finas */
 .scrim.pg .det .dsec{margin:32px 0 0!important}
-.scrim.pg .dsl{font:400 13px/1 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--cinza)!important;display:block;margin-bottom:8px}
+.scrim.pg .dsl{font:var(--rotulo)!important;letter-spacing:var(--trilha)!important;text-transform:uppercase!important;color:var(--cinza)!important;display:block;margin-bottom:8px}
 .scrim.pg .meds{display:block!important}
 .scrim.pg .med{display:flex!important;flex-direction:row-reverse!important;justify-content:space-between!important;align-items:baseline!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--linha)!important;box-shadow:none!important;border-radius:0!important;padding:0!important;height:48px;align-items:center!important}
 .scrim.pg .med span{font:400 15px/1 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--tinta)!important}
