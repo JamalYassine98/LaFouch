@@ -13,6 +13,19 @@ import asyncio, glob, json, os, re, subprocess, sys, time
 from playwright.async_api import async_playwright
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def fontes_src():
+    """Os módulos do app na MESMA ordem do build.js (pastas núcleo → estilo → famílias → cérebro → atualiza, depois a raiz de src/):
+    {caminho dentro de src/: texto}. Um lugar só para as provas que leem o código (as pastas novas entram sozinhas)."""
+    S = os.path.join(RAIZ, 'src'); out = {}
+    def anda(d):
+        for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            a = os.path.join(d, f)
+            if os.path.isdir(a): anda(a)
+            elif f.endswith('.js'): out[os.path.relpath(a, S)] = open(a, encoding='utf-8').read()
+    for pasta in ('nucleo', 'estilo', 'familias', 'cerebro', 'atualiza'): anda(os.path.join(S, pasta))
+    for f in sorted(os.listdir(S)):
+        if f.endswith('.js'): out[f] = open(os.path.join(S, f), encoding='utf-8').read()
+    return out
 PORTA = 8799
 PRE = """
 const L = window.__LF, S = L.S;
@@ -3863,7 +3876,7 @@ async def main():
                 const B = L.appLib(n, g), alvo = new B.ArrayBufferTarget(), m = new B.Muxer(Object.assign({ target: alvo, video: cfg }, n === 'mp4-muxer' ? { fastStart: 'in-memory' } : {}));
                 R.push(typeof B.Muxer === 'function' && typeof m.addVideoChunk === 'function' && typeof m.finalize === 'function' && L.appLib(n, g) === B && typeof window[g] === 'undefined'); }
               return R; }""")
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             carrega = sorted(f for f, t in fontes.items() if "createElement('script')" in t or 'createElement("script")' in t or 'importScripts' in t)
             apk = set(json.load(open(os.path.join(RAIZ, 'tests', 'www-do-apk.json'), encoding='utf-8'))['arquivos'])
             novos = sorted(p for p in (os.path.join(d, f).replace(os.sep, '/')[len(RAIZ) + 1:] for d, _, fs in os.walk(os.path.join(RAIZ, 'www')) for f in fs) if not p.startswith('www/loja/') and p not in apk)
@@ -3887,7 +3900,7 @@ async def main():
                 for (const [a, m, d] of [[2027, 10, 1], [2027, 11, 1], [2027, 11, 20], [2027, 11, 26], [2027, 11, 27], [2028, 11, 1], [2028, 11, 24]]) { em(a, m, d); const o = olha(); if (o.join('')) R.sem.push([a, m, d, o]); }
               } finally { window.Date = D; }
               return R; }""")
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             tabela = sorted(f for f, t in fontes.items() if re.search(r'\bBF_CDE\s*=', t))
             total += 1
             ok = got['com'][0] == '19-22' and 'Black Friday CDE' in got['com'][1] and got['com'][2] == 'Black Friday CDE 19/11/2026' and got['sem'] == [] and tabela == ['97-cupons.js'] and not pg.erros
@@ -3898,7 +3911,7 @@ async def main():
             # Item 30 (20/11/2026): vistas pela análise — o app pede o resumo de 30 dias à função analise (login do dono) e NÃO lê mais vistas/;
             # a chamada à análise mora num lugar só (analiseResumo)
             total += 1
-            fonte = ''.join(open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js'))
+            fonte = ''.join(fontes_src().values())
             umLugar = fonte.count('cloudfunctions.net/analise') == 1 and "'vistas?" not in fonte
             pg = await pagina()
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
@@ -3921,7 +3934,7 @@ async def main():
             # Item 29 (20/11/2026): remendos parte 4a — Dashboard, dia, Histórico e Pendências com UMA função cada (ninguém as troca);
             # a folha VER serve família, Dashboard e grupo comum; soltar um arraste da barra não escolhe aba
             total += 1
-            troca = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if re.search(r'^\s*(renderDash|renderDay|histLista|dashCompose|atencaoItens) = function', open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read(), re.M)]
+            troca = [f for f, t in fontes_src().items() if re.search(r'^\s*(renderDash|renderDay|histLista|dashCompose|atencaoItens) = function', t, re.M)]
             pg = await pagina(fam=True)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = [];
               S.per = 'hoje'; S.dTab = 'hoje'; L.setView('dash'); await w(300); R.push(S.per === 'mes' && !!document.querySelector('#v-dash .dHd'));
@@ -3958,7 +3971,7 @@ async def main():
             # Item 27 (20/11/2026): remendos parte 2c — ninguém troca o setView; nome/frase de tela escrito UMA vez
             # (chave que já está na lista inicial de BARRA_NOME, GRP_FRASE ou DT_FRASE não pode ser escrita de novo em outro lugar)
             total += 1
-            fonte = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fonte = fontes_src()
             tudo = ''.join(fonte.values()); rep = []
             for T in ('BARRA_NOME', 'GRP_FRASE', 'DT_FRASE'):
                 lit = re.search(r'var %s = \{(.*?)\};' % T, tudo, re.S).group(1); chaves = set(re.findall(r'(?:^|[,{\s])(\w+): \'', lit))
@@ -3973,7 +3986,7 @@ async def main():
             # Reservas mora em Dinheiro. Aparelho novo recebe o arranjo padrão; aparelho de antes mantém barra e Início e só troca a tabela;
             # grupo em que o dono mexeu (S.famMex) não é tocado quando a tabela sobe de versão; a versão é guardada (antes a tabela voltava a cada abertura).
             total += 1
-            troca = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if re.search(r'^\s*(iniLista|grpAbre|famAplica) = function|\bFAM[67]\b[^+]|fam[67]Aplica|S\.fam(7b?|6|63|80|95)\b|NV_GF', open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read(), re.M)]
+            troca = [f for f, t in fontes_src().items() if re.search(r'^\s*(iniLista|grpAbre|famAplica) = function|\bFAM[67]\b[^+]|fam[67]Aplica|S\.fam(7b?|6|63|80|95)\b|NV_GF', t, re.M)]
             pg = await pagina(fam=True)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
               const it = id => (S.grupos.find(g => g.id === id) || { itens: [] }).itens.join(), fr = id => (S.grupos.find(g => g.id === id) || {}).frase;
@@ -4002,7 +4015,7 @@ async def main():
             # Item 25 (20/11/2026): remendos parte 2a — inicioGo e navOn são UMA função cada (src/89-inicio.js); ninguém as troca.
             # Cada destino abre a tela certa e acende o botão certo (tabela conferida antes × depois em work/s436/remendos/equiv_nav.py)
             total += 1
-            troca = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if re.search(r'^\s*(inicioGo|navOn) = function', open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read(), re.M)]
+            troca = [f for f, t in fontes_src().items() if re.search(r'^\s*(inicioGo|navOn) = function', t, re.M)]
             pg = await pagina(fam=True)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = [];
               for (const [id, view, aceso] of [['hoje', 'dia', 'hoje'], ['repo', 'comp', 'repo'], ['cli', 'clientes', 'cli'], ['site', 'site', 'site'], ['cup', 'cup', 'cup'], ['vit', 'onl', 'vit'], ['anl', 'onl', 'g:mkt'], ['caixa', 'caixa', 'caixa'], ['lotes', 'estoque', 'lotes']]) {
@@ -4017,7 +4030,7 @@ async def main():
             # Item 24 (20/11/2026): remendos parte 3 — cada confirmação mora num lugar só (arquivo da família): sem guarda da ação velha (A0),
             # sem calar o window.confirm e sem o "toque de novo"; a janela pergunta, Voltar não faz nada e confirmar faz UMA vez
             total += 1
-            fonte = ''.join(open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js'))
+            fonte = ''.join(fontes_src().values())
             sobras = [k for k in (' A0.', 'semConfirm', 'window.confirm = ', 'S.confEst', 'S._syncDel', 'S.pinOffConf', 'S._syncDesc', 'S._pedDel', 'S._impDel', 'S.bkImpConf') if k in fonte]
             duas = [k for k in ('pedcanc', 'pedrecus', 'estorno', 'syncdesl', 'pinoff', 'nvSair', 'bkimp', 'ataCanc', 'ataLoteCanc', 'syncdesc', 'peddel', 'cartclear', 'notifLimpa', 'inicioReset', 'impdel')
                     if len(re.findall(r'ACT\.%s = function|\n    %s: function' % (k, k), fonte)) != 1]
@@ -4066,7 +4079,7 @@ async def main():
             # Item 23 (20/11/2026): remendos parte 1 — ninguém troca o render (os acabamentos entram por antesRender/aposRender, num lugar só);
             # quem guardou o render cedo (campos do Adicionar: oninput = render) agora redesenha com TODOS os acabamentos
             total += 1
-            troca = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if re.search(r'^\s*render = function', open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read(), re.M)]
+            troca = [f for f, t in fontes_src().items() if re.search(r'^\s*render = function', t, re.M)]
             pg = await pagina(fam=True)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
               L.setView('site'); await w(300); const v = document.getElementById('v-site'); const antes = !!v.querySelector('h1');
@@ -5011,7 +5024,7 @@ async def main():
             # Sem os 4 números, "O TITAN DECIDE HOJE · N" conta as linhas, os setores Regras · Ofertas · Atacado · Ferramentas · Histórico em linhas ›
             # (≥ 64 px, ícone cinza como a frase), no Atacado cada tabela abre a janela dela, nas Ofertas o "ver um por um" aceita e ignora uma por vez,
             # nenhum "1 peças"/"1 preços"; o nome sai da constante LF_TITAN e nenhum "Guardião" aparece.
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             troca = sorted(f for f, t in fontes.items() if re.search(r'^\s*(precosTelaHtml|contadorHtml|cntDecisoes|titanDecide) = function|_cnt\d+ = |function contadorHtml|pgrPrecos|pgrAjusta|prePe|cntKpi|x66ab', t, re.M))
             nomeSolto = sorted(f for f, t in fontes.items() if re.search(r"'[^'\n]*Guardião[^'\n]*'", t))
             pg = await pagina(fam=True, tudo=False)
@@ -5054,7 +5067,7 @@ async def main():
             # 62 (setor Regras do Titan): tudo o que o preço cobre num lugar só — CADA VENDA COBRE (Contas do mês › Despesas, Taxas ⌄, IVA ⌄, Colchão ⌄),
             # DÓLAR DA LOJA (Cotação nos preços ⌄), O TITAN APRENDE COM VOCÊ (Vendas por mês ⌄, Seu jeito de cobrar ⌄), SEU OBJETIVO (Meta, só mostra).
             # Saíram: "Contas e contagem", "Divisão das contas", a barra da meta e o cartão de taxas; do Câmbio, "Preços no site" e "Como o app te protege".
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             velho = sorted(f for f, t in fontes.items() if re.search(r'function (precosCfgHtml|precosMetaHtml|paMetaHtml|pagamentoHtml|fjProtHtml)\b|data-id="(site|prot)"><span>(Preços no site|Como o app)', t))
             pg = await pagina(fam=True, tudo=False)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
@@ -5091,7 +5104,7 @@ async def main():
               S.sales = S.sales.filter(x => x.id !== 'tde');
               R.semVenda = L.deHonesto(ref);
               return R; }""")
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             velho = sorted(f for f, t in fontes.items() if re.search(r'function ofertaModal|S\.ofOpen|pp && pp\.ant > v\.preco \? pp\.ant', t))
             total += 1
             ok = (got['mais'] and got['lb'] == 'OFERTAS NO AR|CUPONS|COMO O TITAN DECIDE' and got['jan'] and got['novo'][0] == 0 and 'há 5 dias' in got['novo'][1]
@@ -5103,7 +5116,7 @@ async def main():
             # 65 + 65b (Atacado do Titan): margem = (1 + colchão 3%) ÷ (10/11 − lucro alvo) − 1 → 56/45/36/32/29/27%; o preço de atacado usa essa margem
             # (sem o chão do varejo) e a conta do exemplo de US$ 5 fecha; a tela Atacado tem 3 abas (sem Tabela) com "Enviar catálogo" em Lojistas;
             # a conta do lojista tem "Tabela de preço ›" e o dono escolhe; editar margens saiu.
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             velho = sorted(f for f, t in fontes.items() if re.search(r"ACT\.tabedit|data-in=\"tabm|\(1 \+ T\.m\)|'tab', 'Tabela'\]", t))
             pg = await pagina(fam=True, tudo=False)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
@@ -5130,7 +5143,7 @@ async def main():
 
             # 66 (Ferramentas do Titan): Calculadora em linhas finas (Custo · Tipo › · Peças) com Loja e site, Mínimo, Atacado das tabelas do 65b (ataConta)
             # e o lucro, sem faixa fixa nem "Usar estes preços"; E se…? em linhas ⌄ (Dólar da casa, Fornecedor sobe, Cupom, Contas sobem, Meta do mês).
-            fontes = {f: open(os.path.join(RAIZ, 'src', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js')}
+            fontes = fontes_src()
             velho = sorted(f for f, t in fontes.items() if re.search(r"cntCalcUsa|ML_CALC|Faixa ' \+ esc|Vender tudo parado|data-ese=", t))
             pg = await pagina(fam=True, tudo=False)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
