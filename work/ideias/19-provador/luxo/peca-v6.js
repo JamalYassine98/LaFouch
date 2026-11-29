@@ -1,3 +1,4 @@
+/* B1 v19 (dono 29/11 12:50: vídeo só o que o Semp recomendar preparar; tirar o "Ver todas" das sugestões — arrastar ali mesmo) */
 /* B1 v18 (dono 29/11 12:46: "‹ Solar" desalinhado — o alinhamento já combinado no esboço 122: ☰ e a seta do voltar na mesma linha vertical) → a seta do voltar fica sob o ☰ (a mesma grade dos ícones da direita) */
 /* B1 v17 (dono 29/11 12:32–12:41) → coração e compartilhar na MESMA coluna dos ícones de cima (coração sob a busca, compartilhar sob a sacola): os quatro formam uma grade; o toque no coração usa a resposta que o site já tem ("Salvo nos favoritos") */
 /* B1 v16 (dono 29/11 12:29: Guardar/Compartilhar ainda amontoados) → os dois sobem para a barra da página, à direita do "‹ voltar" (Apple: voltar na ponta de início da barra, Compartilhar na ponta final; ações da página inteira ficam ali). Na peça de grau, Teste de leitura vem primeiro (descobrir o grau → depois provar) */
@@ -88,12 +89,15 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-lin i{font-style:normal;color:var(--cinza)}
 .lx6 .lx-lin.lx-aberta{border-bottom:0}
 .lx6 .lx-txt{font:400 15px/1.5 Inter,sans-serif;margin:0;padding:0 0 16px;border-bottom:1px solid var(--linha)}
+/* vídeo da peça: só quando o Semp recomendar e preparar; sem som, toca só quando aparece, foto parada antes; no site leve fica só a foto */
+.lx6 .lx-video{margin:48px -15px 0;aspect-ratio:4/5;background:var(--pedra);display:grid;place-items:center;text-align:center;font:400 13px/1.5 Inter,sans-serif;color:var(--cinza)}
+.lx6 .lx-video b{display:block;font:500 20px/1.2 Fraunces,serif;color:var(--tinta);margin-bottom:8px}
 /* mais armações = cartões aprovados do início */
 .scrim.pg .rel{margin-top:48px!important;background:var(--papel)!important}
 .scrim.pg .relm{background:var(--papel)!important;-webkit-mask-image:none!important;mask-image:none!important}
 .scrim.pg .relm::before,.scrim.pg .relm::after,.scrim.pg .rel::before,.scrim.pg .rel::after{display:none!important}
 .scrim.pg .navrh{font:500 20px/1.2 Fraunces,serif!important;color:#2A1F27!important}
-.scrim.pg .navrh a{font:400 15px/1 Inter,sans-serif!important;color:#5A2443!important}
+.scrim.pg .navrh a{display:none!important} /* sem "Ver todas": arrastar ali mesmo (dono 12:50) */
 .scrim.pg .relm{display:flex!important;gap:16px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:0!important;margin:16px 0 0!important;scrollbar-width:none}
 /* duas armações por vez, alinhadas nas margens; arrastar anda de duas em duas (um bloco) */
 .scrim.pg .ri{flex:0 0 calc((100% - 16px)/2)!important;width:auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left;scroll-snap-align:none}
@@ -134,7 +138,7 @@ ${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx
  <div class=lx-lin>Detalhes e medidas<small>${m} mm</small><i>⌄</i></div>
  <div class=lx-lin>Embalagem e cuidados<i>⌄</i></div>
  <div class=lx-lin>Retirada e troca<i>⌄</i></div>
-</div>`;
+</div>${F.video?`<div class=lx-video><div><b>Vídeo da peça</b>só quando o Semp recomendar e preparar<br>sem som · toca quando aparece na tela</div></div>`:''}`;
 pgm.prepend(s);
 const pb=$('.scrim.pg .pgbar'); if(pb&&!$('.lx-barra')){const d=document.createElement('div');d.className='lx-barra';d.innerHTML=`<button aria-label="Guardar">${COR}</button><button aria-label="Compartilhar">${ENV}</button>`;pb.appendChild(d);
   /* alinhamento: cada ícone da barra exatamente sob o ícone do topo (o centro da busca e o centro da sacola) — uma grade de duas colunas */

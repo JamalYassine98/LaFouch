@@ -56,3 +56,4 @@
 - 29/11 12:29 dono: Guardar/Compartilhar amontoados; ferramentas: sol/armação=Provador, grau=Teste+Provador → B1 v16: Guardar/Compartilhar na barra da página à direita do voltar (Apple HIG); grau com Teste à esquerda (ordem de uso).
 - 29/11 12:41 dono: resposta ao toque já existe (CERTO: toast 'Salvo nos favoritos · Ver no carrinho ›' em lf-site.js) → B1 v17: coração sob a busca e compartilhar sob a sacola (mesmos centros; a página tem zoom próprio, a conta converte). Detalhe: 'Guardar' × 'Salvo' — uma palavra só.
 - 29/11 12:46 dono: '‹ Solar' desalinhado (alinhamento do esboço 122: ☰ e a seta na mesma vertical) → B1 v18: seta sob o ☰. Página completa: esboco-B1v18-completa.jpg. Consulta: vídeo comercial embaixo → recomendação: um só, curto, editorial, sem som, toca só quando visível; vaga reservada até o Semp fazer.
+- 29/11 12:50 dono: vídeo só o que o Semp recomendar; tirar 'Ver todas' → B1 v19 completa (esboco-B1v19-completa.jpg).
