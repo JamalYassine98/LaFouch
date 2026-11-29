@@ -50,6 +50,9 @@ Cada parte com o "sim" do dono antes da próxima.
 - Trava do mapa no Argus (aviso até a v642 publicada; depois FALHA): sem selo sem a aprovação na lista viva e no mapa, ou com outro arquivo de aprovados.
 - ✅ 29/11 16:15: os 6 documentos velhos de aprovados e os 2 programas foram para work/obsoletos/aprovados-velhos-29-11/ (backup backup-2026-11-29-antes-organizar-aprovados conferido). Falta o dono decidir docs/FALTA-PARA-LANCAR.md.
 
+## Cuidado aprendido (29/11)
+- O `tools/status.py` faz commit de TUDO o que estiver preparado (git add) no main. Preparar (git add / git mv) só logo antes do meu próprio commit, nunca antes de rodar `comeco`/`fim`. Em 29/11 isso dividiu a mudança dos aprovados velhos em dois commits (completada no 79a8aa50; nada perdido).
+
 ## Outras pendências
 - NUVEM: perguntas do dono de 23/11 13:39 sobre o cupom que sai da conta da cliente, a sincronização e o cadastro no balcão (resposta ainda não vista).
 - Decisão do dono: os subtítulos explicativos que ficaram (Catálogo, Clientes, Fornecedores) saem?
