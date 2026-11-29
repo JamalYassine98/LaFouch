@@ -3129,7 +3129,19 @@
    "sem internet | L# texto quebrou a linha | Vídeo de # s — Óculos de leitura ## Armação Gucci de metal feminino…",
    "sem internet | L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino"
   ],
-  "android": [],
+  "android": [
+   "claro | # | L# espaço fora de #/#/#/#/# | mkCr | # px",
+   "claro | # | L# espaço fora de #/#/#/#/# | mkPl | # px",
+   "claro | # | L# espaço fora de #/#/#/#/# | mkSt | # px",
+   "claro | # | L# espaço fora de #/#/#/#/# | split | # px",
+   "claro | # | L# texto quebrou a linha | Peça do objetivo — Óculos solar Ray-Ban de metal masculino | # linhas",
+   "escuro | # | L# espaço fora de #/#/#/#/# | mkCr | # px",
+   "escuro | # | L# espaço fora de #/#/#/#/# | mkPl | # px",
+   "escuro | # | L# espaço fora de #/#/#/#/# | mkSt | # px",
+   "escuro | # | L# espaço fora de #/#/#/#/# | split | # px",
+   "escuro | # | L# texto quebrou a linha | Peça do objetivo — Óculos solar Ray-Ban de metal masculino | # linhas",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

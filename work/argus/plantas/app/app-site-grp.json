@@ -1855,7 +1855,11 @@
   "modos": [
    "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
   ],
-  "android": [],
+  "android": [
+   "claro | # | L# texto cortado | Destaque da semana e ordem do catálogo |",
+   "escuro | # | L# texto cortado | Destaque da semana e ordem do catálogo |",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

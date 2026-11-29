@@ -2334,7 +2334,11 @@
    "sem internet | L# espaço fora de #/#/#/#/# | DIV",
    "sem internet | L# espaço fora de #/#/#/#/# | nvLista tiSe"
   ],
-  "android": [],
+  "android": [
+   "claro | # | L# espaço fora de #/#/#/#/# | nvLista tiSe | # px",
+   "escuro | # | L# espaço fora de #/#/#/#/# | nvLista tiSe | # px",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

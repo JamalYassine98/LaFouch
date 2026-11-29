@@ -1163,7 +1163,11 @@
    "sem internet | \"+\" de adicionar não é o redondo | + Novo acesso",
    "sem internet | L# espaço fora de #/#/#/#/# | DIV"
   ],
-  "android": [],
+  "android": [
+   "claro | # | \"+\" de adicionar não é o redondo | + Novo acesso | #×# cantos #",
+   "escuro | # | \"+\" de adicionar não é o redondo | + Novo acesso | #×# cantos #",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

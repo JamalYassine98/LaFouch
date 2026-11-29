@@ -4651,7 +4651,21 @@
    "sem internet | toque menor que # px | Marcar como paga neste mês",
    "sem internet | toque menor que # px | Pago neste mês. Toque para desfazer"
   ],
-  "android": [],
+  "android": [
+   "claro | # | \"+\" de adicionar não é o redondo | + Nova | #×# cantos #",
+   "claro | # | L# texto quebrou a linha | Gasto G$ # de G$ # · # registrado(s) | # linhas",
+   "claro | # | L# texto quebrou a linha | Provisão de imprevistos | # linhas",
+   "claro | # | L# texto quebrou a linha | · informe o valor | # linhas",
+   "claro | # | toque menor que # px | Marcar como paga neste mês | #×#",
+   "claro | # | toque menor que # px | Pago neste mês. Toque para desfazer | #×#",
+   "escuro | # | \"+\" de adicionar não é o redondo | + Nova | #×# cantos #",
+   "escuro | # | L# texto quebrou a linha | Gasto G$ # de G$ # · # registrado(s) | # linhas",
+   "escuro | # | L# texto quebrou a linha | Provisão de imprevistos | # linhas",
+   "escuro | # | L# texto quebrou a linha | · informe o valor | # linhas",
+   "escuro | # | muda sozinha",
+   "escuro | # | toque menor que # px | Marcar como paga neste mês | #×#",
+   "escuro | # | toque menor que # px | Pago neste mês. Toque para desfazer | #×#"
+  ],
   "tempo": [
    "muda sozinha"
   ]

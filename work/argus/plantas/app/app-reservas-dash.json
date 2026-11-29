@@ -1826,7 +1826,15 @@
    "sem internet | L# espaço fora de #/#/#/#/# | lv#N",
    "sem internet | L# espaço fora de #/#/#/#/# | lv#X"
   ],
-  "android": [],
+  "android": [
+   "claro | # | L# espaço fora de #/#/#/#/# | lv#F | # px",
+   "claro | # | L# texto quebrou a linha | Saldo G$ # · contas em PYG pedem troca | # linhas",
+   "claro | # | L# texto quebrou a linha | o que já tem dono: reposição, contas, colchão | # linhas",
+   "escuro | # | L# espaço fora de #/#/#/#/# | lv#F | # px",
+   "escuro | # | L# texto quebrou a linha | Saldo G$ # · contas em PYG pedem troca | # linhas",
+   "escuro | # | L# texto quebrou a linha | o que já tem dono: reposição, contas, colchão | # linhas",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

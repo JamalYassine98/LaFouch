@@ -6954,7 +6954,9 @@
    "sem internet | L# espaço fora de #/#/#/#/# | list",
    "sem internet | L# espaço fora de #/#/#/#/# | vsub"
   ],
-  "android": [],
+  "android": [
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

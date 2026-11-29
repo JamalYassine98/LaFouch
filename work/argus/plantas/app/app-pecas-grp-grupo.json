@@ -2119,7 +2119,11 @@
   "modos": [
    "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
   ],
-  "android": [],
+  "android": [
+   "claro | # | L# texto cortado | Cadastro, estoque e preço de cada peça |",
+   "escuro | # | L# texto cortado | Cadastro, estoque e preço de cada peça |",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

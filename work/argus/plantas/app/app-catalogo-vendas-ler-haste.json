@@ -4970,7 +4970,9 @@
    "sem internet | L# espaço fora de #/#/#/#/# | main",
    "sem internet | L# espaço fora de #/#/#/#/# | vsub"
   ],
-  "android": [],
+  "android": [
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]

@@ -3825,7 +3825,18 @@
    "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
    "sem internet | L# espaço fora de #/#/#/#/# | sl#"
   ],
-  "android": [],
+  "android": [
+   "claro | # | L# espaço fora de #/#/#/#/# | card guardC guard# nocon | # px",
+   "claro | # | L# espaço fora de #/#/#/#/# | hero | # px",
+   "claro | # | L# espaço fora de #/#/#/#/# | tgrid | # px",
+   "claro | # | L# fora do eixo do bloco | Vendido hoje · # venda(s) G$ # › | +# px",
+   "claro | # | texto pouco legível sobre o fundo (contraste) | › | #:# (mínimo #:#)",
+   "escuro | # | L# espaço fora de #/#/#/#/# | card guardC guard# nocon | # px",
+   "escuro | # | L# espaço fora de #/#/#/#/# | hero | # px",
+   "escuro | # | L# espaço fora de #/#/#/#/# | tgrid | # px",
+   "escuro | # | L# fora do eixo do bloco | Vendido hoje · # venda(s) G$ # › | +# px",
+   "escuro | # | muda sozinha"
+  ],
   "tempo": [
    "muda sozinha"
   ]
