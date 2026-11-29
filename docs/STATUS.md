@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | aprovado: personalidade do Semp | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md, work/argus/esbocos/mesa-stella/PERSONALIDADE-SEMP.md |
 
 ## Fila
 
@@ -229,6 +228,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 19:44 — ESBOCO: APROVADO 19:42: personalidade do Semp; respondi a completa v642 da APP
 - 29/11 19:29 — ESBOCO: APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)
 - 29/11 19:20 — ESBOCO: APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória
 - 29/11 19:18 — ESBOCO: esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono
@@ -238,7 +238,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 18:37 — ESBOCO: Elia com a cabeça completa e espaço acima; quadro S.T.E.L.L.A atualizado
 - 29/11 18:31 — ESBOCO: quadro dos seis na ordem S.T.E.L.L.A (retratos/stella-ordem.jpg)
 - 29/11 18:28 — ESBOCO: retratos dos seis no fundo único (Titan/Elia/irmãs v1, Semp v2, Elia com a Bíblia, irmãs com corpo); recortes antigos em obsoletos
-- 29/11 17:55 — ESBOCO: APROVADO 17:55: retrato do Argus (mapa, lista viva, memória, IDENTIDADES)
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
