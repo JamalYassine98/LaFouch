@@ -1,13 +1,12 @@
 {
  "nome": "SITE",
- "agora": "Ícone da conta no menu centralizado (aprovado e implementar, dono 26/11 06:55)",
- "arquivos": [
-  "catalogo/index.html",
-  "catalogo/version.json",
-  "docs/SITE-COMO-FUNCIONA.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795969676.7085648,
+   "r": "guardado para a troca de conta"
+  },
   {
    "t": 1795380356.5253747,
    "r": "Ferramentas parte 2 (2a+2b): medidor único work/kit/mede.js; comparador/fiscal/Argus usam; 5 de 5 erros de referência; 4 erros existentes achados (recado à ESBOCO). Próximo: 2c com a ESBOCO, depois parte 3."
@@ -43,10 +42,6 @@
   {
    "t": 1795274908.4082344,
    "r": "Esboço 39 (preço exato) publicado no site 1795274857; porteiro 232 provas, 0 falhas. Dono 12:04: depois do 39, terminar as pendências e só então os testes de fluidez. PENDÊNCIAS DA SITE, na ordem: (1) janelas não conferidas contra 19/11 (resultado do rosto, pagamento, portal do atacado, separado, foto ampliada); (2) provas das áreas sem medição + suspeitos de código morto com imagem; (3) plano das ferramentas 1→4→2→3; (4) esboços para o dono: bugs da Mochi, animação no lugar do brilho. Dono 11:13: otimização = gargalos, travadas e bugs (não carregamento)."
-  },
-  {
-   "t": 1795270331.2005324,
-   "r": "Parte 2 (consulta em pedaço): PARADO antes de mexer — a medida com a Mochi separada mostra ganho de 33 KB (~1,3 s no 4G fraco), não ~3 s como eu tinha dito ao dono. Esperando o dono decidir: seguir assim mesmo, ou trocar pelas letras guardadas no próprio site. Nada foi mudado no site."
   }
  ],
  "leu": 1795865788.4326916
