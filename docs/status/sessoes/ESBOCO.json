@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Elia com espaço acima",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795988255.407918,
+   "r": "Elia com a cabeça completa e espaço acima; quadro S.T.E.L.L.A atualizado"
+  },
   {
    "t": 1795987872.3868127,
    "r": "quadro dos seis na ordem S.T.E.L.L.A (retratos/stella-ordem.jpg)"
@@ -40,10 +42,6 @@
   {
    "t": 1795979113.6602752,
    "r": "limpeza com backup: 6 documentos velhos de aprovados + 2 programas para obsoletos (backup conferido, docs 65→59, nada apagado); FALTA-PARA-LANCAR.md espera o dono"
-  },
-  {
-   "t": 1795978791.5308383,
-   "r": "mapa único (app e site) em docs/APP-MAPA.md, de todas as fontes; D06 Instagram corrigido; conflitos do site em S3; nada apagado"
   }
  ],
  "leu": 1795985344.8949037
