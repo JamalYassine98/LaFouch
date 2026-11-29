@@ -2346,16 +2346,19 @@ async def main():
             # (a nuvem de teste ainda escolhe por '#projteste' no src/97-nuvem.js: passa para o 01-canal.js na fatia 4, e aí esta trava inclui 'lafouch-teste')
             fora = [f for f in sorted(os.listdir(os.path.join(RAIZ, 'src'))) if f.endswith('.js') and f != '01-canal.js' and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome", open(os.path.join(RAIZ, 'src', f)).read())]
             cjs = open(os.path.join(RAIZ, 'src', '01-canal.js')).read()
-            rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>new Function('location',s+';return [APP_CANAL,CANAL.atualiza]')({hostname:h});console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', '01-canal.js')], capture_output=True, text=True)
+            rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>{const ap=[];const doc={body:{appendChild:e=>ap.push(e.textContent)},getElementById:()=>null,createElement:()=>({setAttribute(){}}),addEventListener(){}};return new Function('location','document','APP_BUILD','ap',s+';return [APP_CANAL,CANAL.atualiza,CANAL.apk,ap]')({hostname:h},doc,642,ap)};console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', '01-canal.js')], capture_output=True, text=True)
+            byml = open(os.path.join(RAIZ, '.github', 'workflows', 'build-apk.yml')).read()
+            apk2 = 'patch-android-canal.py' in byml and 'assembleOficialDebug' in byml and 'assembleTesteDebug' in byml and 'LaFouch-Teste-$N.apk' in byml and 'assembleDebug\n' not in byml
             pg = await pagina()
             cv = await pg.evaluate("""async () => { const of = window.fetch, pedidos = []; window.fetch = (u, o) => { if (String(u).indexOf('github.io') >= 0) { pedidos.push(String(u).split('?')[0]); return Promise.resolve(new Response(JSON.stringify({ v: 1, nat: 2 }))); } return of(u, o); };
                 await window.__upd.busca(true); window.fetch = of; return pedidos; }""")
+            sem_faixa = await pg.evaluate("() => !document.getElementById('canalFaixa')")
             await pg.close()
             OF, TE = 'https://jamalyassine98.github.io/LaFouch/', 'https://jamalyassine98.github.io/LaFouch/teste/'
             total += 1
-            ok = not fora and rc.returncode == 0 and json.loads(rc.stdout) == [['oficial', OF], ['teste', TE], ['oficial', OF]] and cv == [OF + 'version.json']
-            print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/01-canal.js; o oficial busca /version.json (nunca /teste/), o teste busca /teste/')
-            if not ok: falhas.append('canal de teste'); print('        veio', fora, rc.stdout[-300:], rc.stderr[-300:], cv)
+            ok = not fora and rc.returncode == 0 and json.loads(rc.stdout) == [['oficial', OF, 'LaFouch-', []], ['teste', TE, 'LaFouch-Teste-', ['TESTE · v642']], ['oficial', OF, 'LaFouch-', []]] and cv == [OF + 'version.json'] and sem_faixa and apk2
+            print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/01-canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois')
+            if not ok: falhas.append('canal de teste'); print('        veio', fora, rc.stdout[-400:], rc.stderr[-300:], cv, sem_faixa, apk2)
 
             # Reserva do site no app: pagar/recusar/liberar chamam a função; entrega baixa o estoque e registra a venda sozinha
             pg = await pagina()
