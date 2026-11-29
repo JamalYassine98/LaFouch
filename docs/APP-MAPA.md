@@ -110,7 +110,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Pedidos online | 46c (`work/s435/switch/esboco_46c_pedidos.jpg`) + 74r | v633 / v640 | — |
 | Painel do site no app | 58a–58h (vai no item 67) | espera | — |
 | Semp · Marketing › Criar | Semp parte 1 APROVADA 26/11 11:29 (`work/esboco/semp/esboco_S1*`, `COMO-FAZER-SEMP-1-CRIAR.md`) e parte 2 (Estúdio ↔ Marketing) guardada · decisões de 25/11 (Flow, elenco, agenda, "o Marketing de hoje tem botões demais") na lista viva | **gaveta** (dono 26/11 11:51) | — |
-| Marketing do Semp | 70 / 70b / 73s · `work/s435/semp/esboco_70*`, `esboco_73s_*`, `COMO-FAZER-MARKETING-70.md`; Destaque da semana 71 (= 68 / 53, `work/s435/implementar/COMO-FAZER-DESTAQUE-53.md`) | Parte 7 · **o dono pôs o Semp na gaveta em 26/11 11:51** (confirmar se o 70 também) | D09 (23a) |
+| Marketing do Semp | 70 / 70b / 73s · `work/s435/semp/esboco_70*`, `esboco_73s_*`, `COMO-FAZER-MARKETING-70.md`; Destaque da semana 71 (= 68 / 53, `work/s435/implementar/COMO-FAZER-DESTAQUE-53.md`) | **gaveta** junto com o resto do Semp (dono 29/11 16:11: na hora de implementar, os robôs viram IAs da colmeia S.T.E.L.L.A) | D09 (23a) |
 | Cartões | 96e (`esboco_96e_*`) + 97a (`esboco_97a_*`) + regras do cupom Próxima compra e das datas festivas (dono 23/11 09:36–09:37: ganha, não se dá; um por vez; 7 dias + 30 dias; não soma; o Titan decide 5% ou 10%; na data, gesto e não desconto maior) | espera (Parte 7) | — |
 | Temática, Natal e Kits | 103 v3 (`work/s435/lote99/esboco_103_natal_e_kits_v3_*`: toda data com ›) + 106 ofertas da data (`work/s435/ofertasdata/esboco_106_*`) | espera (Parte 7) | — |
 | Para presente | 67 v4 | esboço pronto — esperando o dono | — |
@@ -131,7 +131,6 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 
 ## 3b. Decisões pendentes do dono (anotadas, sem resposta ainda)
 - "Gerenciar grupo ›" abre janela de baixo: é o APROVADO (48a, navegação 19/11), mas conflita com a regra 16 (tarefa = janela, botão sem ›) — ESBOCO 25/11 10:25.
-- Marketing do Semp (70): entra na gaveta do Semp de 26/11 ou continua na Fila? (ESBOCO 29/11)
 - Lote 1 das plantas (dono 25/11 08:13): ficam como hoje a bolinha amarela, Instagram sem ⌄, sem ★, sem rótulo FERRAMENTAS e "Contas" maiúscula — decidido; nada pendente.
 
 ## 4. Não implementar (superados, reprovados, na gaveta) — tudo em work/obsoletos/
