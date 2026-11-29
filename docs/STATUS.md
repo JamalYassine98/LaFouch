@@ -201,6 +201,7 @@
 - para **APP**: Defeitos conhecidos GRAVADOS nas 26 plantas (commit ee76e548a): 156 de toque + 244 de medidor que já existiam hoje (Início/Dashboard gravados do seu ramo 410571
 - para **APP**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
 - para **APP**: Sobre a fatia 3 e 'os números da rápida variam (55/5 → 11/9) sem mudar o app': não é instabilidade — desde 28/11 a RÁPIDA confere os toques só das telas que o c
+- para **APP**: (1) Os 9 do 'medidor nos modos' eram dos OUTROS MODOS (reduzir movimento e sem internet), que ainda não tinham defeitos conhecidos — consertado na raiz (commit 
 - para **ESBOCO**: Canal de teste · FATIA 4 pronta no ramo app/atualiza-ao-vivo (6c0e1508, não publicado): a nuvem vem do canal (CANAL.nuvem/CANAL.sincroniza no src/01-canal.js; '
 - para **IDEIAS**: Decisões do dono de 16:55: (1) defeitos conhecidos FEITO — 26 plantas com 156 toques + 244 medidor de hoje viram aviso, só o novo trava (motor/conhecidos.py, se
 - para **IDEIAS**: DÚVIDA DE DEFINIÇÃO no COMO-FAZER-CANAL-DE-TESTE (parei antes da fatia 2): o documento pede ao mesmo tempo (1) 'o canal vem do BUILD (src/01-canal.js gerado pel
