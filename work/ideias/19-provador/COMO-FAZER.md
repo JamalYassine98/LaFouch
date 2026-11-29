@@ -19,3 +19,4 @@
 - Sai o comparador antigo (⇆ na página da peça + "Escolha mais um modelo para comparar") e todo o código dele no mesmo passo. Sai também o "Comparar com o meu óculos" (números).
 - Na peça real os elementos são .big (foto) e .big .zh ("Toque para ampliar").
 - Esboço: esboco-19-parte3-peca-comparar.jpg (provador.py estados 'peca' e 'comparar'; part3b.py → part3b.js).
+- Galeria do comparar (dono 29/11 08:59): tocar numa foto abre tela cheia; desliza livre entre as fotos (cada uma assenta inteira), '2 de 3' no topo, miniaturas embaixo, código·preço·medidas + 'Ver a peça ›'; '‹ Comparar' volta à grade. Esboço: esboco-19-parte3-galeria.jpg (estado 'galeria').

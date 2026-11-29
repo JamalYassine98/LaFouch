@@ -55,6 +55,19 @@ const st=document.createElement('style');st.textContent=`
 #prv .grd figcaption a{color:#943d6f;font-weight:500;text-decoration:none}
 #prv .topo{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:center;font:400 19px Fraunces,Georgia,serif;border-bottom:1px solid #e3d8d5}
 #prv .topo span{position:absolute;left:16px;font:500 15px Inter;color:#943d6f}
+#prv .gal{position:absolute;inset:0;background:#2a1f27}
+#prv .gal .tr{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#prv .gal .tr img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+#prv .gal .tp{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font:500 15px Inter;background:linear-gradient(#2a1f2780,#2a1f2700)}
+#prv .gal .bx{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 32px;background:linear-gradient(#2a1f2700,#2a1f27cc 40%);color:#fff}
+#prv .gal .bx b{display:block;font:400 23px Fraunces,Georgia,serif}
+#prv .gal .bx small{font:400 13px Inter;opacity:.8;font-variant-numeric:tabular-nums}
+#prv .gal .bx .ln{display:flex;justify-content:space-between;align-items:flex-end}
+#prv .gal .bx a{color:#fff;font:500 15px Inter}
+#prv .gal .pts{display:flex;gap:6px;justify-content:center;margin-top:16px}
+#prv .gal .pts i{width:6px;height:6px;border-radius:50%;background:#ffffff55}#prv .gal .pts i.on{background:#fff;width:18px;border-radius:3px}
+#prv .gal .mi{display:flex;gap:8px;justify-content:center;margin-top:16px}
+#prv .gal .mi img{width:44px;height:58px;object-fit:cover;border-radius:8px;opacity:.5}#prv .gal .mi img.on{opacity:1;box-shadow:0 0 0 1.5px #fff}
 #prv p.txt{margin:8px 0 0;font:400 15px/1.45 Inter;color:#4a3a45}
 `;s.appendChild(st);document.body.appendChild(s);
 const lock='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -115,6 +128,14 @@ window.__estado=(e,sel=0)=>{
     `<div class=topo><span>‹ Provador</span>Comparar</div>
      <p class=txt style="position:absolute;top:72px;left:16px;font-size:13px;color:#6b5a66">3 guardadas · medidas: lente · ponte · haste</p><div class=grd style="padding-top:104px">${C.map(([r,p,m])=>`<figure><img src="${IM['C'+r]}"><figcaption><b>${r} · ${p}</b>${m} mm<br><a>Ver a peça ›</a> &nbsp; <span>Tirar</span></figcaption></figure>`).join('')}</div>
      <div class=rod style="position:absolute;left:16px;bottom:24px">${lock}As fotos ficam só no seu celular e somem ao sair.</div>`)}
+  if(e==='galeria'){
+    const C=[['AC1055','R$ 100','48 · 21 · 145'],['GR3340','R$ 95','52 · 19 · 145'],['GR3345','R$ 90','54 · 17 · 140']], [r,p,m]=C[sel];
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',
+    `<div class=gal><div class=tr>${C.map(([x])=>`<img src="${IM['C'+x]}">`).join('')}</div>
+     <div class=tp><span>‹ Comparar</span><span>${sel+1} de ${C.length}</span></div>
+     <div class=bx><div class=ln><span><b>${r}</b><small>${p} · ${m} mm</small></span><a>Ver a peça ›</a></div>
+     <div class=mi>${C.map(([x],i)=>`<img class="${i===sel?'on':''}" src="${IM['C'+x]}">`).join('')}</div></div></div>`);
+    const t=s.querySelector('.tr');t.scrollLeft=sel*t.clientWidth}
   if(e==='provando'){
     const [ref,pr]=P[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
