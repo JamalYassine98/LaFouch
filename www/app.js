@@ -1101,9 +1101,22 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // build-apk.yml, variante teste); o oficial, em https://localhost. Sem espera e sem rede: o canal já vale no primeiro instante.
   // ÚNICO lugar que sabe "se é teste": daqui saem o endereço da atualização ao vivo (e, nas próximas fatias, a nuvem e a marca).
   var APP_CANAL = location.hostname === 'lafouch-teste' ? 'teste' : 'oficial';
+  //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
+  //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/' }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/' };
+    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true }
+    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false };
+  if (CANAL.marca) {
+    var canalFaixa = function () {
+      if (document.getElementById('canalFaixa')) return;
+      var f = document.createElement('div');
+      f.id = 'canalFaixa';
+      f.setAttribute('aria-hidden', 'true');
+      f.textContent = 'TESTE · v' + APP_BUILD;
+      document.body.appendChild(f);
+    };
+    if (document.body) canalFaixa(); else document.addEventListener('DOMContentLoaded', canalFaixa);
+  }
   // ===== Marcação do menu Adicionar feita pelo app (v418) =====
   // A atualização automática troca só app.js e style.css; o index.html continua o do APK.
   // Por isso o menu é montado aqui: assim o celular recebe o desenho novo sem precisar de APK.
@@ -28287,7 +28300,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var c = navigator.connection || {};
     return c.type === 'cellular' || c.saveData === true;
   }
-  function apkNome() { return 'LaFouch-' + APK.n + '.apk'; }
+  function apkNome() { return CANAL.apk + APK.n + '.apk'; } // cada app acha o SEU APK (oficial ou teste: src/01-canal.js)
   function apkPronto() {
     APK.est = 'pronto';
     APK.msg = '';
@@ -28360,7 +28373,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function (rel) {
-        var a = ((rel && rel.assets) || []).map(function (x) { var m = /^LaFouch-(\d+)\.apk$/.exec(String(x.name || '')); return m && x.state !== 'starter' ? { n: +m[1], url: String(x.browser_download_url || ''), tam: +x.size || 0 } : null; })
+        var a = ((rel && rel.assets) || []).map(function (x) { var m = String(x.name || '').indexOf(CANAL.apk) === 0 && /^(\d+)\.apk$/.exec(String(x.name).slice(CANAL.apk.length)); return m && x.state !== 'starter' ? { n: +m[1], url: String(x.browser_download_url || ''), tam: +x.size || 0 } : null; })
           .filter(Boolean).sort(function (x, y) { return y.n - x.n; })[0];
         if (!a || a.n <= APK.emb || a.tam < 1000000 || a.url.indexOf('https://github.com/JamalYassine98/LaFouch/releases/download/') !== 0) {
           APK.est = ''; APK.n = 0;
