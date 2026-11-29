@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | quadros 16:9 para vídeo | work/argus/esbocos/mesa-stella/retratos/169 |
 
 ## Fila
 

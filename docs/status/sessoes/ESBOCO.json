@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "quadros 16:9 para vídeo",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos/169"
+ ],
  "ultimas": [
   {
    "t": 1795988410.5563734,
