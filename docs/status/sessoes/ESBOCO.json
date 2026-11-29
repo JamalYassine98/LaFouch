@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprovado: retrato do Argus",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/MEMORIA-PROJETO.md",
+  "work/argus/esbocos/mesa-stella/IDENTIDADES.md"
+ ],
  "ultimas": [
   {
    "t": 1795985636.4074233,
