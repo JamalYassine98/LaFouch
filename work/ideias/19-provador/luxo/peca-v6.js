@@ -104,9 +104,9 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .relm::before,.scrim.pg .relm::after,.scrim.pg .rel::before,.scrim.pg .rel::after{display:none!important}
 .scrim.pg .navrh{font:500 20px/1.2 Fraunces,serif!important;color:#2A1F27!important}
 .scrim.pg .navrh a{display:none!important} /* sem "Ver todas": arrastar ali mesmo (dono 12:50) */
-.scrim.pg .relm{display:flex!important;gap:16px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:0!important;margin:16px 0 0!important;scrollbar-width:none}
-/* duas armações por vez, alinhadas nas margens; arrastar anda de duas em duas (um bloco) */
-.scrim.pg .ri{flex:0 0 calc((100% - 16px)/2)!important;width:auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left;scroll-snap-align:none}
+.scrim.pg .relm{display:flex!important;gap:32px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:0!important;margin:16px 0 0!important;scrollbar-width:none}
+/* duas armações por vez, alinhadas nas margens; arrastar anda de duas em duas (um bloco); 32 entre elas (dono 13:04: estavam coladas) */
+.scrim.pg .ri{flex:0 0 calc((100% - 32px)/2)!important;width:auto!important;min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left;scroll-snap-align:none}
 .scrim.pg .ri:nth-child(odd){scroll-snap-align:start}
 .scrim.pg .ri .rth{display:block!important;height:96px!important;width:100%!important}
 .scrim.pg .ri .rth img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:left center!important}
@@ -170,7 +170,7 @@ const rm=$('#relm'); if(rm){rm.scrollLeft=0;
   rm.querySelectorAll('.ri img').forEach(im=>{const go=()=>{try{const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data;let a=W,b=H,e=0,f=0;for(let y=0;y<H;y+=2)for(let X=0;X<W;X+=2){const i=(y*W+X)*4;if(d[i]+d[i+1]+d[i+2]<690){if(X<a)a=X;if(X>e)e=X;if(y<b)b=y;if(y>f)f=y}}if(e>a&&f>b)im.style.objectViewBox=`inset(${b}px ${W-e}px ${H-f}px ${a}px)`}catch(_){}};im.complete?go():im.addEventListener('load',go)});
   /* poucas e escolhidas: 6 armações (3 blocos), sem repetir — o site repete a lista para dar volta */
   const vistos=new Set(); [...rm.querySelectorAll('.ri')].forEach(r=>{const k=r.textContent.trim(); if(vistos.has(k)||vistos.size>=6) r.remove(); else vistos.add(k)}); if(!$('.lx-relpts')){const n=Math.ceil(rm.querySelectorAll('.ri').length/2), q=document.createElement('div'); q.className='lx-relpts'; q.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i?'':'on'}"></i>`).join(''); rm.after(q);
-  rm.addEventListener('scroll',()=>{const i=Math.round(rm.scrollLeft/rm.clientWidth);[...q.children].forEach((e,j)=>e.classList.toggle('on',j===i))},{passive:true})}}
+  rm.addEventListener('scroll',()=>{const i=Math.round(rm.scrollLeft/(rm.clientWidth+32));[...q.children].forEach((e,j)=>e.classList.toggle('on',j===i))},{passive:true})}}
 const SEMP={AC1055:['Céleste','Rosé'],GR3340:['Bastien','Ônix'],GR3350:['Clémence','Cristal'],SL2250:['Sabine','Ouro'],SL2255:['Marceau','Grafite'],SL2260:['Juliette','Ônix'],AC1050:['Élise','Ametista'],SL2265:['Colette','Pérola'],SL2285:['Rémy','Ônix'],SL2300:['Inès','Conhaque'],SL2290:['Lucien','Âmbar']};
 $$('.ri').forEach(r=>{if(r.querySelector('.lux-n'))return;const sm=r.querySelector('small');const code=sm?[...sm.childNodes].filter(n=>n.nodeType==3).map(n=>n.textContent).join('').trim():'';const p=(r.querySelector(':scope>b')||{}).textContent||'';const [n,c]=SEMP[code]||[code,''];
  const a=document.createElement('span');a.className='lux-n';a.textContent=n;const b=document.createElement('span');b.className='lux-c';b.textContent=(c?c+' · ':'')+p;const w=document.createElement('span');w.className='lux-sw';const cs=(F.relCores||{})[code]||[];if(cs.length>1)w.innerHTML=cs.map(x=>`<i style="background:${x}"></i>`).join('');r.append(a,b,w)});

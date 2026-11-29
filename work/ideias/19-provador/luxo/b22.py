@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     print(pg.evaluate("(()=>{const r=document.querySelector('#relm');return [r.scrollLeft,getComputedStyle(r).paddingLeft,r.firstElementChild.getBoundingClientRect().left, r.getBoundingClientRect().left, getComputedStyle(r).transform]})()"))
     pg.wait_for_timeout(300)
     pg.screenshot(path=f'/tmp/inv/b22-{gal}.png')
-    pg.evaluate("(()=>{const r=document.querySelector('#relm');r.style.scrollSnapType='none';r.scrollLeft=r.clientWidth+16;const q=document.querySelector('.lx-relpts');[...q.children].forEach((e,j)=>e.classList.toggle('on',j===1))})()")
+    pg.evaluate("(()=>{const r=document.querySelector('#relm');r.style.scrollSnapType='none';r.scrollLeft=r.clientWidth+32;const q=document.querySelector('.lx-relpts');[...q.children].forEach((e,j)=>e.classList.toggle('on',j===1))})()")
     pg.wait_for_timeout(300); pg.screenshot(path='/tmp/inv/b22-bloco2.png')
     print(pg.evaluate("[...document.querySelectorAll('.lx6 > *')].map(e=>{const r=e.getBoundingClientRect();return e.className+'@'+Math.round(r.top)+'-'+Math.round(r.bottom)})"))
     b.close()
