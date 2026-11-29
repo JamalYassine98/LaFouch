@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço Mesa da S.T.E.L.L.A (Pendências) + Notificações só o que aconteceu (ideia do dono 29/11 16:32)",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795981493.3267336,
+   "r": "esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono"
+  },
   {
    "t": 1795980622.4904726,
    "r": "3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1795959883.7624946,
    "r": "falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila"
-  },
-  {
-   "t": 1795918911.3686056,
-   "r": "conceito do provador (IDEIAS); conhecidos dos outros modos no Argus; OK ESBOCO da Fase 2+3 ao APP"
   }
  ],
  "leu": 1795980848.929987
