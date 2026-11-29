@@ -25,3 +25,8 @@
 - "Comparar (3) ›" na mesma família e linha do selo da câmera. Causa raiz: o site já tem `.chip` (borda) e `.cmpc` (coluna); todas as classes do provador que batiam com o site ganharam o prefixo `pv-` (achadas por busca no loja.html + lf-site.js). Regra para a implementação: classes novas sempre com prefixo da família.
 - Voltar (dono perguntou): recomendação = manter o nome do destino em todo o site (família única, regra 13; padrão da Apple) + arrastar para baixo fecha a galeria.
 - 09:09–09:12 (dono: batia na marca d'água, não parecia ação, feio para o luxo): entrada refeita — botão de largura toda logo abaixo da foto, mesma altura/curva do 'Comprar', contorno fino vinho (par provar contorno · comprar cheio), ícone aprovado + 'Provador virtual'; câmera negada = uma linha cinza centrada abaixo do botão.
+## 29/11 09:21–09:30 — base = site APROVADO (dono: "comparar com o site APROVADO, não a versão antiga")
+- Hoje × Proposta agora com atendente.js (proposta.js: B ponte, atendente) + aprov-peca.js (nome do Semp no título, nome de cor do Semp) na página da peça. Legendas do provador com nome · cor · preço (NOME = mapa do Semp do proposta.py), nunca o código.
+- Topo do provador: sai o título "Provador" (desalinhado, sobrando); fica só "‹ <peça>". Comparar: "‹ Provador" sozinho na barra e o título "Comparar" embaixo, à esquerda (padrão das páginas do site).
+- Leitura: estado 'grau' — Cor (bolinhas, nomes do Semp) e Grau (+1,00…, mesma família dos botões de grau da página da peça); a foto guardada leva cor e grau. Catálogo de teste não tem peça de leitura: usado o Céleste como exemplo de tela.
+- Botão "Provador virtual" (luxo): contorno fino, mesma altura/curva do "Comprar", ícone aprovado, sem sombra/brilho; o "Comprar" continua o único cheio.
