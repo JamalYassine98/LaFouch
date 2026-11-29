@@ -1,3 +1,4 @@
+/* B1 v10 (dono 29/11 11:57: seletores demais; o botão tinta briga com o vinho do resto) → a galeria só diz "1 / 3" (sem seletor); o vinho fica SÓ no logo (Hermès: a cor da marca vive na peça e no logo, não nos botões); tudo que se toca em tinta */
 /* B1 v9 (dono 29/11 11:53: a beirada ficou feia; como volta do 360°?) → sem beirada; embaixo da foto, os nomes das fotos (Peça · No rosto · 360°): mostram que tem mais, onde está e voltam com um toque */
 /* classes com o prefixo da família (lx-): o site já usa .leg, .cores etc. e uma regra dele empurrava a legenda 76 px */
 /* B1 v8 (dono 29/11 10:49: só o seletor de cores, deslizar a foto com a beirada da próxima, 360° como 3ª foto, botão tinta quase reto) · v7 (dono 29/11 10:42 "Sim": sacola, miniaturas da galeria com legenda, "A peça", 4 linhas, vinho sólido) — página da peça limpa (dono 29/11 10:19: "os botões parecem conflitantes… está poluído… refazer; usar o Lucien").
@@ -28,12 +29,9 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-gal img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .lx6 .lx-gal figure.lx-rosto{padding:0}
 .lx6 .lx-gal figure.lx-rosto img{object-fit:cover;mix-blend-mode:normal}
-/* os nomes das fotos, fora da foto: a aberta em tinta com o traço fino (a marca de "escolhido" da página); tocar leva àquela foto; deslizar também */
-.lx6 .lx-fotos{display:flex;align-items:center;gap:24px;margin:8px 0 0;height:44px}
-.lx6 .lx-fotos button{height:44px;padding:0;border:0;background:transparent;font:400 13px/1 Inter,sans-serif;color:var(--cinza);position:relative}
-.lx6 .lx-fotos button.on{color:var(--tinta);font-weight:500}
-.lx6 .lx-fotos button.on::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--tinta)}
-.lx6 .lx-leg{margin-left:auto;font:400 13px/1 Inter,sans-serif;color:var(--cinza);white-space:nowrap}
+/* posição da galeria em texto, como a Oliver Peoples ("1 / 6"): não é um seletor, só avisa que tem mais e onde está */
+.lx6 .lx-fotos{display:flex;align-items:center;justify-content:space-between;margin:8px 0 0;height:24px;font:400 13px/1 Inter,sans-serif;color:var(--cinza);font-variant-numeric:tabular-nums}
+.lx6 .lx-leg{font:400 13px/1 Inter,sans-serif;color:var(--cinza);white-space:nowrap}
 .lx6 .lx-leg b{font-weight:500;color:var(--tinta)}
 /* nome · frase · preço (com seletor de cor, o nome da cor fica só no rótulo COR; sem seletor, "Cor · preço" como nos cartões aprovados) */
 .lx6 h1{font:500 32px/1.1 Fraunces,serif;margin:16px 0 0;letter-spacing:-.01em}
@@ -66,13 +64,17 @@ const st=document.createElement('style'); st.textContent=`
 .scrim.pg .relm{background:var(--papel)!important;-webkit-mask-image:none!important;mask-image:none!important}
 .scrim.pg .relm::before,.scrim.pg .relm::after,.scrim.pg .rel::before,.scrim.pg .rel::after{display:none!important}
 .scrim.pg .navrh{font:500 20px/1.2 Fraunces,serif!important;color:#2A1F27!important}
-.scrim.pg .navrh a{font:400 15px/1 Inter,sans-serif!important;color:#943D6F!important}
+.scrim.pg .navrh a{font:400 15px/1 Inter,sans-serif!important;color:#2A1F27!important}
 .scrim.pg .ri{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:left}
 .scrim.pg .ri .rth{background:transparent!important;border-radius:0!important}
 .scrim.pg .ri img.pf{mix-blend-mode:multiply}
 .scrim.pg .ri small,.scrim.pg .ri>b{display:none!important}
 .scrim.pg .ri .lux-n{display:block;font:400 15px/1.3 Inter,sans-serif;color:#2A1F27;margin-top:8px}
 .scrim.pg .ri .lux-c{display:block;font:400 13px/1.4 Inter,sans-serif;color:#7d6f77}
+/* ambiente: o vinho só no logo; o que se toca em tinta (voltar, ver todas, número da sacola) */
+.scrim.pg .pgback,.scrim.pg .pgback *{color:#2A1F27!important}
+.lxb .badge{background:#2A1F27!important}
+.scrim.pg footer a,.scrim.pg [class*=foot] a,.scrim.pg [class*=rod] a{color:#2A1F27!important;border-color:#2A1F27!important;text-decoration-color:#2A1F27!important}
 `; document.head.appendChild(st);
 const corNome=F.cor||cores[0]?.n||'';
 const sel=F.sel||0;
@@ -80,7 +82,7 @@ const m=meds.map(x=>x[1]).join(' · ');
 const s=document.createElement('section'); s.className='lx6';
 s.innerHTML=`
 <div class=lx-gal><figure><img src="${(F.cores&&F.cores[sel].g)||F.estudio}" alt="${F.nome}, ${corNome}"></figure><figure class=lx-rosto><img src="${F.rosto}" alt="${F.nome} no rosto"></figure><figure class=lx-giro><div><b>360°</b>${F.nome} girando devagar, sozinho<br>(fotos do giro: o Semp faz)</div></figure></div>
-<div class=lx-fotos>${['Peça','No rosto','360°'].map((t,i)=>`<button class="${(F.galeria||0)==i?'on':''}">${t}</button>`).join('')}<span class=lx-leg>${F.galeria==1?`Ele usa ${(corNome||'').toLowerCase()}`:''}</span></div>
+<div class=lx-fotos><span class=lx-leg>${F.galeria==1?`Ele usa ${F.nome} em ${(corNome||'').toLowerCase()}`:F.galeria==2?`${F.nome}, de todos os lados`:''}</span><span>${(F.galeria||0)+1} / 3</span></div>
 <h1>${F.nome}</h1><p class=lx-frase>${F.frase}</p><p class=lx-cp>${cores.length>1?pr:corNome+' · '+pr}</p>
 ${cores.length>1?`<div class=lx-rot>Cor<b>${cores[sel].n}</b></div><div class=lx-cores>${cores.map((c,i)=>`<button class="${i==sel?'on':''}" aria-label="${c.n}"><span style='background-image:${c.f}'></span></button>`).join('')}</div>`:''}
 <button class=lx-comprar>Adicionar à sacola</button>
