@@ -8,6 +8,7 @@ import shutil
 for k,f in [('SL2290','SL2290_503348613.jpg'),('GR3350','GR3350_4116154764.jpg'),('SL2250','SL2250_1471049022.jpg'),('SL2300','SL2300_2388903172.jpg')]:
     pass
 IM={k:b64(f'p-{k}.jpg') for k,_ in P+T}
+for a in [5,25,45,325,345]: IM[f'G{a}']=b64(f'g-BR44140-{a}.jpg')
 ROSTO=b64('rosto.jpg')
 CSS=r"""
 #prv{position:fixed;inset:0;z-index:2147483600;background:#f4eeec;font-family:Inter,system-ui,sans-serif;color:#2a1f27;overflow:hidden}
@@ -36,6 +37,19 @@ CSS=r"""
 #prv .fil span.tod{width:96px;flex-direction:column;gap:2px;background:transparent;box-shadow:inset 0 0 0 1px #d6c8c4;font:500 13px/1.25 Inter;color:#943d6f;text-align:center}
 #prv .fil span .pt{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:#943d6f}
 #prv .fil span{position:relative}
+#prv .chip b{font-weight:400;opacity:.85}
+#prv .med{margin-top:16px;padding-top:16px;border-top:1px solid #e3d8d5}
+#prv .esc{position:relative;height:2px;background:#d9ccc8;border-radius:1px;margin:24px 0 8px}
+#prv .esc i{position:absolute;left:33.3%;width:33.4%;top:0;height:2px;background:#943d6f}
+#prv .esc b{position:absolute;left:50%;top:-5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#943d6f;box-shadow:0 0 0 3px #f4eeec}
+#prv .escl{display:flex;justify-content:space-between;font:400 12px Inter;color:#6b5a66}
+#prv .escl span:nth-child(2){color:#943d6f;font-weight:500}
+#prv .num{display:flex;gap:24px;margin-top:16px;font:400 13px Inter;color:#6b5a66}
+#prv .num b{display:block;font:400 22px/1.1 Fraunces,Georgia,serif;color:#2a1f27;font-variant-numeric:tabular-nums}
+#prv .gir{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
+#prv .gir span{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 11px Inter;color:#6b5a66;font-variant-numeric:tabular-nums}
+#prv .gir span img{width:64px;mix-blend-mode:multiply;opacity:.55}
+#prv .gir span.on{color:#943d6f;font-weight:500}#prv .gir span.on img{opacity:1;width:76px}
 #prv p.txt{margin:8px 0 0;font:400 15px/1.45 Inter;color:#4a3a45}
 """
 JS=r"""(()=>{const IM=__IM__,P=__P__,T=__T__,R='__R__';
@@ -61,6 +75,21 @@ window.__estado=(e,sel=0)=>{
      <div class=fil>${L.map(([r],i)=>`<span class="${i===sel?'on':''}">${i<P.length?'<i class=pt></i>':''}<img src="${IM[r]}"></span>`).join('')}</div>
      <div class=pc><span><b>${ref}</b> · ${pr}</span><a>Ver a peça ›</a></div>
      <div class=rod>‹ Voltar às que combinam</div></div>`)}
+  if(e==='medidas'||e==='giro'){
+    const w=200, fr=e==='giro'?(window.__ang||'G5'):'G5';
+    s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
+    `<img class=arm src="${IM[fr]}" style="left:${ex-w/2}px;top:${ey-w*0.24}px;width:${w}px">
+     <div class=chip><i></i>Rosto oval · tamanho ideal <b>${e==='medidas'?'⌃':'⌄'}</b></div>
+     <div class=folha>`+(e==='medidas'?
+     `<div class=lin><h2>Tamanho ideal</h2><small>BR44140</small></div>
+      <div class=esc><i></i><b></b></div><div class=escl><span>Justa</span><span>Ideal</span><span>Larga</span></div>
+      <p class=txt>A frente da armação tem quase a largura do seu rosto: fica firme sem apertar as têmporas.</p>
+      <div class=num><span><b>53</b>aro</span><span><b>18</b>ponte</span><span><b>140</b>haste</span><span><b>136</b>frente (mm)</span></div>`
+     :
+     `<div class=lin><h2>Vire o rosto devagar</h2><small>BR44140</small></div>
+      <p class=txt>A armação vira junto: em cada ângulo aparece a foto real dela naquele mesmo ângulo.</p>
+      <div class=gir>${[['G325','−35°'],['G345','−15°'],['G5','frente'],['G25','15°'],['G45','35°']].map(([g,t])=>`<span class="${g===fr?'on':''}"><img src="${IM[g]}">${t}</span>`).join('')}</div>`)+
+     `</div>`)}
   if(e==='provando'){
     const [ref,pr]=P[sel], w=196;
     s.innerHTML='';s.appendChild(st);s.insertAdjacentHTML('beforeend',cab+
