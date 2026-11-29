@@ -15,6 +15,8 @@ def _abre(pw, nav, tela, porta, extra=()):
     for i in extra:
         dedo.toque(pg, i); pg.wait_for_timeout(1000)
     return b, pg
+import re as _re
+NOME = lambda n: _re.sub(r'\d[\d.,]*', '#', n or '')   # números mudam com os dados e a versão; o botão é o mesmo (28/11, versão 5.60.0 × 5.61.0)
 def confere(pw, pl, porta=None):
     """Grava as ligações do app e compara com as da planta; depois roda as regras de toque. Devolve a lista de problemas."""
     tela = planta.tela_de(pl)
@@ -23,10 +25,10 @@ def confere(pw, pl, porta=None):
     def chaves(L):   # o botão é reconhecido pelo que APARECE (o nome), e pela ordem quando o nome se repete — nunca pelo nome do código
         vistos = {}; out = {}
         for l in L:
-            n = l['nome']; vistos[n] = vistos.get(n, 0) + 1; out[('', '', n if vistos[n] == 1 else '%s (%dª)' % (n, vistos[n]))] = l['faz']
+            n = NOME(l['nome']); vistos[n] = vistos.get(n, 0) + 1; out[('', '', n if vistos[n] == 1 else '%s (%dª)' % (n, vistos[n]))] = l['faz']
         return out
     def chave_de(L, i):
-        n = L[i]['nome']; k = sum(1 for x in L[:i + 1] if x['nome'] == n); return ('', '', n if k == 1 else '%s (%dª)' % (n, k))
+        n = NOME(L[i]['nome']); k = sum(1 for x in L[:i + 1] if NOME(x['nome']) == n); return ('', '', n if k == 1 else '%s (%dª)' % (n, k))
     app = chaves(lig); pla = chaves(pl.get('ligacoes') or [])
     for k, faz in pla.items():
         if k not in app: P.append(('botão "%s"' % k[2][:40], 'falta no app (a planta tem: %s)' % faz))

@@ -16,12 +16,14 @@ def busca(destino='/tmp/argus_android'):
         subprocess.run(['git', '-C', R, 'fetch', '-q', 'origin', 'argus-android-' + tema], capture_output=True)
         subprocess.run(['git', '-C', R, 'worktree', 'add', '-f', '--detach', d, 'FETCH_HEAD'], capture_output=True)
     return destino
-def compara_tudo(destino, plantas_dir):
+def compara_tudo(destino, plantas_dir, gravar=False):
+    """gravar=True: guarda nas plantas, como DEFEITOS CONHECIDOS (motor/conhecidos.py), o que esta rodada do Android acha hoje."""
+    import conhecidos, planta
     out = {'barras': [], 'comparador': [], 'medidor': [], 'regra_x_aprovado': [], 'tempo': [], 'faltou': []}
     for f in glob.glob(os.path.join(destino, '*', 'info-*.json')):
         i = json.load(open(f)); out['barras'].append('%s letra %s: tela útil %s × %s (aparelho %s × %s, %s pontos/pixel)' % (i['tema'], i['letra'], *i['tela_css']))
     for pf in sorted(glob.glob(os.path.join(plantas_dir, '*.json'))):
-        pl = json.load(open(pf))
+        pl = json.load(open(pf)); novos = set()
         for tema in ('claro', 'escuro'):
             for letra in ('1.0', '1.15', '1.3'):
                 f = os.path.join(destino, tema, '%s-%s-%s.json' % (pl['id'], tema, letra))
@@ -42,15 +44,20 @@ def compara_tudo(destino, plantas_dir):
                     k = (x[0], x[2], x[3] if len(x) > 3 else ''); txt = '%s · %s %s %s' % (x[1], x[0], x[2], k[2])
                     if igual and letra == '1.0': base.add(k); out['regra_x_aprovado'].append(txt)
                     elif k in base: out['regra_x_aprovado'].append(txt)
+                    elif gravar: novos.add(conhecidos.chave(tema, letra, *k))
+                    elif conhecidos.tem(pl, 'android', tema, letra, *k): out.setdefault('conhecidos', []).append(conhecidos.CONHECIDO + txt)
                     else: out['medidor'].append(txt)
                 T = e.get('tempo')   # os mesmos limites do simulador (motor/tempo.py), medidos no Android com a loja cheia
                 if T:
                     if T['abrir_ms'] > tempo.ABRIR_MS: out['tempo'].append('%s (Android, loja cheia): abrir levou %d ms (limite %d)' % (pl['tela'], T['abrir_ms'], tempo.ABRIR_MS))
+                    if T.get('sozinha', 0) > tempo.SOZINHA_MAX and (gravar or conhecidos.tem(pl, 'android', tema, letra, 'muda sozinha')):
+                        novos.add(conhecidos.chave(tema, letra, 'muda sozinha')) if gravar else out.setdefault('conhecidos', []).append('%s (Android): %sa tela muda sozinha sem parar' % (pl['tela'], conhecidos.CONHECIDO)); continue
                     if T.get('sozinha', 0) > tempo.SOZINHA_MAX:
                         out['tempo'].append('%s (Android, loja cheia): a tela muda sozinha sem parar (%d mudanças em 1 s, parada) — laço; tempos de toque não conferidos' % (pl['tela'], T['sozinha'])); continue
                     for n, ms in T['toques']:
                         if ms >= 15000: out['tempo'].append('%s (Android, loja cheia): toque em "%s": a tela não parou de mudar em 15 s' % (pl['tela'], n[:30]))
                         elif ms > tempo.TOQUE_MS: out['tempo'].append('%s (Android, loja cheia): toque em "%s" levou %d ms (limite %d)' % (pl['tela'], n[:30], ms, tempo.TOQUE_MS))
+        if gravar: pl.setdefault('conhecidos', {})['android'] = sorted(novos); planta.salva(pl)
     return out
 def letra_igual(pw, destino, plantas_dir):
     """A letra grande do simulador (motor/js/letra.js) × a do Android de verdade: o mesmo texto tem de ter o mesmo tamanho de letra

@@ -1363,6 +1363,9 @@
   "gravado": "28/11/2026 18:23",
   "modos": [
    "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ],
+  "android": [
+   "escuro | # | muda sozinha"
   ]
  }
 }

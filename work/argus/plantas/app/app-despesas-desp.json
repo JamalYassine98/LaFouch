@@ -4650,6 +4650,7 @@
    "sem internet | L# texto quebrou a linha | · informe o valor",
    "sem internet | toque menor que # px | Marcar como paga neste mês",
    "sem internet | toque menor que # px | Pago neste mês. Toque para desfazer"
-  ]
+  ],
+  "android": []
  }
 }

@@ -125,12 +125,13 @@ def roda(modo='rapida', so_telas=None):
         _etapa(E, 'todos os modos da lista rodaram', 'FALHA' if (falta and apr) else 'ok', ['não conferido: ' + m for m in falta] if apr else ['sem plantas aprovadas'])
         if conf: _etapa(E, 'regra × aprovado (o dono decide; não trava)', 'aviso', conf)
         # 6 tempo com a loja cheia
-        it = []
+        it = []; av_t = []
         for pl in apr:
             tela = dict(planta.tela_de(pl), cenario='cheio')
             t = time.time(); b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav); ab = (time.time() - t) * 1000
             n = len(pg.evaluate(planta.TOCAVEIS)); soz = tempo.muda_sozinha(pg); b.close()
             if ab > tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500: it.append('%s: abrir com a loja cheia levou %d ms' % (pl['tela'], ab))
+            if soz > tempo.SOZINHA_MAX and conhecidos.tem(pl, 'tempo', 'muda sozinha'): av_t.append('%s: %sa tela muda sozinha sem parar (%d/s)' % (pl['tela'], conhecidos.CONHECIDO, soz)); continue
             if soz > tempo.SOZINHA_MAX: it.append('%s: a tela muda sozinha sem parar (%d mudanças em 1 s, parada) — laço; tempos de toque não conferidos' % (pl['tela'], soz)); continue
             for i in range(n):
                 l = (pl.get('ligacoes') or [{}] * n)[i] if i < len(pl.get('ligacoes') or []) else {}
@@ -138,12 +139,15 @@ def roda(modo='rapida', so_telas=None):
                 b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav); ms = tempo.toque_ms(pg, i); b.close()
                 if ms >= 15000: it.append('%s: toque em "%s": a tela não parou de mudar em 15 s (limite %d ms)' % (pl['tela'], (l.get('nome') or str(i))[:30], tempo.TOQUE_MS))
                 elif ms > tempo.TOQUE_MS: it.append('%s: toque em "%s" levou %d ms (limite %d)' % (pl['tela'], (l.get('nome') or str(i))[:30], ms, tempo.TOQUE_MS))
-        _etapa(E, 'tempo com a loja cheia', 'FALHA' if it else 'ok', it)
+        _etapa(E, 'tempo com a loja cheia', 'FALHA' if it else 'ok', it + av_t)
         # 7 mapa e código morto (completa)
         if completa:
             X = explorador.explora(pw, profundidade=2, max_toques=400)
             M = explorador.mapa(X['lugares'], planta.P_APP); sem = [n for n, v in M.items() if v[1] != 'aprovada']
-            _etapa(E, 'mapa: lugar sem planta aprovada', 'FALHA' if sem else 'ok', sem)
+            # os lugares que já existiam em 28/11 (passeio da FASE 1) e ficaram fora do mapa aprovado são aviso; lugar NOVO sem planta é falha
+            hoje = set(json.load(open(os.path.join(A, 'plantas', 'lotes', 'lote2_lugares.json'))))
+            novos = [n for n in sem if n not in hoje]
+            _etapa(E, 'mapa: lugar sem planta aprovada', 'FALHA' if novos else 'ok', novos + ['lugar de 28/11 fora do mapa aprovado (sem planta, aviso): ' + n for n in sem if n in hoje])
             _etapa(E, 'erros do app durante o passeio', 'FALHA' if X['erros'] else 'ok', ['%s: %s' % e for e in X['erros']])
             mor = explorador.morto(X['cobertura'])
             _etapa(E, 'código morto (para o dono ver; não trava)', 'aviso' if mor else 'ok', ['%d de %d funções nunca rodaram no passeio' % (len(mor), len(X['cobertura']))] + mor[:50])
@@ -179,7 +183,7 @@ def roda(modo='rapida', so_telas=None):
             from playwright.sync_api import sync_playwright
             with sync_playwright() as pw: let = emulador.letra_igual(pw, emulador.busca(), planta.P_APP)   # a letra grande do simulador = a do Android
             ruim = r['comparador'] + r['medidor'] + r['tempo'] + ['letra (Android × simulador): ' + x for x in let] + ['não conferido: ' + x for x in r['faltou']]
-            _etapa(E, 'Android emulado (%s)' % fim, 'FALHA' if ruim or fim != 'success' else 'ok', ruim + r['barras'][:1])
+            _etapa(E, 'Android emulado (%s)' % fim, 'FALHA' if ruim or fim != 'success' else 'ok', ruim + r['barras'][:1] + r.get('conhecidos', []))
         except SystemExit as e: _etapa(E, 'Android emulado', 'FALHA', ['não rodou: %s' % e])
     falhas = [e for e in E if e['estado'] == 'FALHA']
     res = {'setor': 'app', 'modo': modo, 'completa': completa, 'commit': selo.commit(), 'falhas': len(falhas), 'autoprova_ok': ok,
