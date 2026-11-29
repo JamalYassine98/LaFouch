@@ -5,7 +5,7 @@
   //  · PC (Windows): o servidor local (desktop/pc-atualiza.js) baixa o MESMO pacote e serve o app inteiro da última pasta boa.
   //  · navegador (PWA): segue com o sw.js; "Atualizar agora" só recarrega.
   // "Abriu bem" = appPronto(), UM lugar só, no fim do primeiro desenho (não por tempo). No aparelho ficam no máximo duas versões.
-  var UPD_URL = CANAL.atualiza; // oficial: /version.json · teste: /teste/version.json (src/01-canal.js)
+  var UPD_URL = CANAL.atualiza; // oficial: /version.json · teste: /teste/version.json (src/nucleo/canal.js)
   var UPD = { pronta: 0, msg: '', busy: false, nat: false, t: 0, ok: false, ult: 0 };
   function updCU() { // o plugin da atualização ao vivo (só no APK novo)
     var C = window.Capacitor;

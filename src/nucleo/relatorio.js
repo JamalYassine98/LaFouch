@@ -1,5 +1,5 @@
   // ===== RELATÓRIO DE ERRO do "LaFouch Teste" (28/11, canal de teste fatia 4; nuvem: docs/NUVEM-COMO-FUNCIONA.md) =====
-  // Só no app de teste (CANAL.relatorio, src/01-canal.js): todo erro do app (error, unhandledrejection) vira um documento em
+  // Só no app de teste (CANAL.relatorio, src/nucleo/canal.js): todo erro do app (error, unhandledrejection) vira um documento em
   // relatorios/ da nuvem de teste (CANAL.nuvem) — versão, tela, último toque, mensagem, pilha e aparelho; a hora é a do servidor.
   // As sessões leem com `python3 tools/relatorios.py`. O app oficial nunca liga isto (nada sai do celular do dono).
   // Regras da nuvem (firestore.teste.rules): só cria, com login anônimo; id <uid>_<hora>_<0-19> → no máximo 20 por hora.

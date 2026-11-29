@@ -1,5 +1,5 @@
   // ===== Nuvem: backup diário no Firebase (mesmo login do catálogo) e cotação da loja publicada no site. =====
-  // o projeto (loja real ou o de teste) vem do canal: src/01-canal.js (o único lugar que sabe "se é teste")
+  // o projeto (loja real ou o de teste) vem do canal: src/nucleo/canal.js (o único lugar que sabe "se é teste")
   function nvCfg() {
     return CANAL.nuvem;
   }
