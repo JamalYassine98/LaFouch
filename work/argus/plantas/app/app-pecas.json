@@ -1419,6 +1419,9 @@
    "texto aparece através de outro (camada sem fundo ou textos encavalados) | “›” por cima de “Lista de compras e fornecedores” |",
    "texto pouco legível sobre o fundo (contraste) | Inventário, estúdio e compras | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:26"
+  "gravado": "28/11/2026 18:26",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

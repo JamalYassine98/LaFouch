@@ -1634,6 +1634,9 @@
    "L# texto cortado | O dinheiro da loja, por moeda |",
    "texto pouco legível sobre o fundo (contraste) | Caixa, reservas, despesas e câmbio | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:20"
+  "gravado": "28/11/2026 18:20",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

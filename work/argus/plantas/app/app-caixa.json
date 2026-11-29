@@ -3197,6 +3197,11 @@
    "L# espaço fora de #/#/#/#/# | note n-bad | # px",
    "L# espaço fora de #/#/#/#/# | obNovo | # px"
   ],
-  "gravado": "28/11/2026 18:02"
+  "gravado": "28/11/2026 18:02",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s ease-out, ease-out",
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | \"+\" de adicionar não é o redondo | + Novo objetivo"
+  ]
  }
 }

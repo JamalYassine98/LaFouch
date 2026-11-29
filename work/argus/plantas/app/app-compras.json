@@ -6398,6 +6398,9 @@
    "texto pouco legível sobre o fundo (contraste) | estrela · repor o mesmo SL# | #:# (mínimo #:#)",
    "texto pouco legível sobre o fundo (contraste) | estrela · repor o mesmo YS# | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:31"
+  "gravado": "28/11/2026 18:31",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

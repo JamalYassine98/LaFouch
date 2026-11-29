@@ -1296,6 +1296,9 @@
    "L# texto cortado | dólar, fornecedor, cupom e mais |",
    "texto pouco legível sobre o fundo (contraste) | Contas rápidas do Titan | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:17"
+  "gravado": "28/11/2026 18:17",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

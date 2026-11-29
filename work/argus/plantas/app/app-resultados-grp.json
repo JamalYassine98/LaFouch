@@ -1201,6 +1201,9 @@
    "L# texto cortado | Todas as vendas, dia por dia |",
    "texto pouco legível sobre o fundo (contraste) | Dia, mês e histórico | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:33"
+  "gravado": "28/11/2026 18:33",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

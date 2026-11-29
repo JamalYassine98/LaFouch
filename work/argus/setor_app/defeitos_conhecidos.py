@@ -18,10 +18,20 @@ def grava(pw, pl):
     finally: nav.close()
     pl['conhecidos'] = {'toques': tq, 'medidor': sorted(md), 'gravado': __import__('time').strftime('%d/%m/%Y %H:%M')}
     planta.salva(pl); return len(tq), len(md)
+def grava_modos(pw, pl):
+    """Só os 'outros modos' da porta (reduzir movimento, sem internet) — o mesmo medidor e o mesmo filtro da porta."""
+    tela = planta.tela_de(pl); md = set()
+    b, pg = planta._abre_tela(pw, tela, 'escuro', None, reduzir_movimento=True)
+    md |= {conhecidos.chave('reduzir', x[0], x[2]) for x in familia.mede_tela(pl['tela'], pg.evaluate(familia.COLETA), True) if x[0].startswith('mexe')}; b.close()
+    b, pg = planta._abre_tela(pw, tela, 'escuro', None, sem_internet=True)
+    md |= {conhecidos.chave('sem internet', x[0], x[2]) for x in familia.mede_tela(pl['tela'], pg.evaluate(familia.COLETA))}; b.close()
+    pl.setdefault('conhecidos', {})['modos'] = sorted(md); planta.salva(pl); return len(md)
 if __name__ == '__main__':
     from playwright.sync_api import sync_playwright
     ids = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(planta.P_APP) if f.endswith('.json'))
     with sync_playwright() as pw:
         for id_ in ids:
-            pl = json.load(open(os.path.join(planta.P_APP, id_ + '.json'))); n = grava(pw, pl)
-            print('conhecidos', id_, '· toques %d · medidor %d' % n, flush=True)
+            pl = json.load(open(os.path.join(planta.P_APP, id_ + '.json')))
+            if os.environ.get('SO_MODOS'): print('conhecidos (modos)', id_, '·', grava_modos(pw, pl), flush=True); continue
+            n = grava(pw, pl); n2 = grava_modos(pw, pl)
+            print('conhecidos', id_, '· toques %d · medidor %d · modos %d' % (n + (n2,)), flush=True)

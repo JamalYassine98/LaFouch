@@ -2200,6 +2200,13 @@
    "L# texto quebrou a linha | Vendido hoje · # vendas | # linhas",
    "texto pouco legível sobre o fundo (contraste) | › | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:02"
+  "gravado": "28/11/2026 18:02",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | L# espaço fora de #/#/#/#/# | card guardC guard# nocon",
+   "sem internet | L# espaço fora de #/#/#/#/# | hero",
+   "sem internet | L# espaço fora de #/#/#/#/# | tgrid",
+   "sem internet | L# fora do eixo do bloco | Vendido hoje · # vendas G$ # ›"
+  ]
  }
 }

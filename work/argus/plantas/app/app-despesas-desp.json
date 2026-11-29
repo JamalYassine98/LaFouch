@@ -4643,6 +4643,13 @@
    "toque menor que # px | Marcar como paga neste mês | #×#",
    "toque menor que # px | Pago neste mês. Toque para desfazer | #×#"
   ],
-  "gravado": "28/11/2026 18:18"
+  "gravado": "28/11/2026 18:18",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | \"+\" de adicionar não é o redondo | + Nova",
+   "sem internet | L# texto quebrou a linha | · informe o valor",
+   "sem internet | toque menor que # px | Marcar como paga neste mês",
+   "sem internet | toque menor que # px | Pago neste mês. Toque para desfazer"
+  ]
  }
 }

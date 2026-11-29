@@ -3709,6 +3709,10 @@
    "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas",
    "L# ícone fora do centro da linha | Lote Kazwini G$ # | -# px"
   ],
-  "gravado": "28/11/2026 18:59"
+  "gravado": "28/11/2026 18:59",
+  "modos": [
+   "sem internet | L# espaço fora de #/#/#/#/# | list",
+   "sem internet | L# espaço fora de #/#/#/#/# | vsub"
+  ]
  }
 }

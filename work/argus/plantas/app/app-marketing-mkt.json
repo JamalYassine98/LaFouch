@@ -3112,6 +3112,22 @@
    "L# texto quebrou a linha | Vídeo de # s — Óculos de leitura ## Armação Gucci de metal feminino… | # linhas",
    "L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino | # linhas"
   ],
-  "gravado": "28/11/2026 18:39"
+  "gravado": "28/11/2026 18:39",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | L# espaço fora de #/#/#/#/# | hint",
+   "sem internet | L# espaço fora de #/#/#/#/# | mkCr",
+   "sem internet | L# espaço fora de #/#/#/#/# | mkDtG",
+   "sem internet | L# espaço fora de #/#/#/#/# | mkPi",
+   "sem internet | L# espaço fora de #/#/#/#/# | mkPl",
+   "sem internet | L# espaço fora de #/#/#/#/# | mkSt",
+   "sem internet | L# espaço fora de #/#/#/#/# | split",
+   "sem internet | L# texto quebrou a linha | # vendidas em # dias · R$ # na moeda do cliente",
+   "sem internet | L# texto quebrou a linha | Carrossel com # peças — Óculos solar ## Óculos de leitura de plástico feminino",
+   "sem internet | L# texto quebrou a linha | Oferta ou mais vendido — Armação Ray-Ban de metal masculino",
+   "sem internet | L# texto quebrou a linha | Status do dia — Óculos de leitura Kazwini de acetato masculino",
+   "sem internet | L# texto quebrou a linha | Vídeo de # s — Óculos de leitura ## Armação Gucci de metal feminino…",
+   "sem internet | L# texto quebrou a linha | Óculos solar Ray-Ban de metal masculino"
+  ]
  }
 }

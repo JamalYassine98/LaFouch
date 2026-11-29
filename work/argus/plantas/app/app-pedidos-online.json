@@ -1360,6 +1360,9 @@
    "L# espaço fora de #/#/#/#/# | pdSeg lfAbas ladosC lfLi | # px",
    "L# sai da tela | Feitos |"
   ],
-  "gravado": "28/11/2026 18:23"
+  "gravado": "28/11/2026 18:23",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

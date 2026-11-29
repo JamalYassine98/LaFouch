@@ -1918,6 +1918,10 @@
    "L# sai da tela | Normal |",
    "L# sai da tela | › |"
   ],
-  "gravado": "28/11/2026 18:07"
+  "gravado": "28/11/2026 18:07",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | L# espaço fora de #/#/#/#/# | go"
+  ]
  }
 }

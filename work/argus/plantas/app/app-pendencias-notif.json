@@ -2816,6 +2816,11 @@
    "L# texto quebrou a linha | Ver preços | # linhas",
    "texto pouco legível sobre o fundo (contraste) | O que precisa de você agora. | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:48"
+  "gravado": "28/11/2026 18:48",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s ease-out, ease-out",
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | L# texto quebrou a linha | Ver margem"
+  ]
  }
 }

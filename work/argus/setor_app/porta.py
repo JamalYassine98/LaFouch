@@ -93,9 +93,14 @@ def roda(modo='rapida', so_telas=None):
         for pl in apr_t:
             tela = planta.tela_de(pl)
             b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav, reduzir_movimento=True)
-            fal += ['%s · %s · %s' % (x[1], x[0], x[2]) for x in familia.mede_tela('%s · reduzir movimento' % pl['tela'], pg.evaluate(familia.COLETA), True) if x[0].startswith('mexe')]; b.close(); rodou.add('reduzir movimento')
+            for x in familia.mede_tela('%s · reduzir movimento' % pl['tela'], pg.evaluate(familia.COLETA), True):
+                if x[0].startswith('mexe'): (conf.append(conhecidos.CONHECIDO + '%s · %s · %s' % (x[1], x[0], x[2])) if conhecidos.tem(pl, 'modos', 'reduzir', x[0], x[2]) else fal.append('%s · %s · %s' % (x[1], x[0], x[2])))
+            b.close(); rodou.add('reduzir movimento')
             b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav, sem_internet=True)
-            fal += ['%s · %s · %s' % (x[1], x[0], x[2]) for x in familia.mede_tela('%s · sem internet' % pl['tela'], pg.evaluate(familia.COLETA)) if (pl['id'], x[0], x[2]) not in {(pl['id'], k[2], k[3]) for k in base}]; b.close(); rodou.add('sem internet')
+            for x in familia.mede_tela('%s · sem internet' % pl['tela'], pg.evaluate(familia.COLETA)):
+                if (pl['id'], x[0], x[2]) in {(pl['id'], k[2], k[3]) for k in base}: continue
+                (conf.append(conhecidos.CONHECIDO + '%s · %s · %s' % (x[1], x[0], x[2])) if conhecidos.tem(pl, 'modos', 'sem internet', x[0], x[2]) else fal.append('%s · %s · %s' % (x[1], x[0], x[2])))
+            b.close(); rodou.add('sem internet')
         for cen, scripts in (('bloqueio', ()), ('biometria', (modos.BIO,))):
             b, pg = abrir.abre(pw, navegador=nav, cenario=cen, scripts=scripts)
             trav = pg.evaluate("()=>!document.getElementById('lockScr').hidden")

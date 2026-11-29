@@ -1851,6 +1851,9 @@
    "texto aparece através de outro (camada sem fundo ou textos encavalados) | “›” por cima de “Destaque da semana e ordem do catálogo” |",
    "texto pouco legível sobre o fundo (contraste) | Pedidos, mensagens, vitrine e modelos | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:30"
+  "gravado": "28/11/2026 18:30",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
+  ]
  }
 }

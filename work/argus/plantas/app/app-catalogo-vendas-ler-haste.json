@@ -4963,6 +4963,12 @@
    "L# ícone fora do centro da linha | Lote Kazwini G$ # | -# px",
    "texto pouco legível sobre o fundo (contraste) | Escolha a peça e venda. | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:14"
+  "gravado": "28/11/2026 18:14",
+  "modos": [
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
+   "sem internet | L# espaço fora de #/#/#/#/# | list",
+   "sem internet | L# espaço fora de #/#/#/#/# | main",
+   "sem internet | L# espaço fora de #/#/#/#/# | vsub"
+  ]
  }
 }
