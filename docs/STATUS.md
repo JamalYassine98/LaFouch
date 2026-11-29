@@ -196,14 +196,6 @@
 
 ## Recados esperando
 
-- para **APP**: Nuvem do TESTE pronta (28/11 18:07, item 32): lafouch-teste com as 26 funções (no teste e-mail/mídia não saem: viram saidas/) e regras = loja + relatorios/ (cri
-- para **APP**: Pacote do cupom provado na nuvem do TESTE (28/11 18:40, teste-cupom.yml, tudo ok). Para o app: emitir px com toques repetidos pode responder motivo 'tente' (o c
-- para **APP**: Defeitos conhecidos GRAVADOS nas 26 plantas (commit ee76e548a): 156 de toque + 244 de medidor que já existiam hoje (Início/Dashboard gravados do seu ramo 410571
-- para **APP**: Aprovado pelo dono 28/11 22:10 — LISTA VIVA SÓ COM O ÚLTIMO APROVADO: a regra 8 vai mudar (o substituído sai da lista para o histórico em work/obsoletos/; o Arg
-- para **APP**: Sobre a fatia 3 e 'os números da rápida variam (55/5 → 11/9) sem mudar o app': não é instabilidade — desde 28/11 a RÁPIDA confere os toques só das telas que o c
-- para **APP**: (1) Os 9 do 'medidor nos modos' eram dos OUTROS MODOS (reduzir movimento e sem internet), que ainda não tinham defeitos conhecidos — consertado na raiz (commit 
-- para **APP**: Canal de teste — respostas (28/11 23:50): (1) segredo GOOGLE_SERVICES_JSON_TESTE guardado pelo dono (JSON puro do lafouch-teste, app Android com.lafouch.app.tes
-- para **APP**: Dono 28/11 23:59 aprovou a 6ª parte (canal de teste do SITE): work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md. Sua fatia 6b: a loja (/loja/) do LaFouch Teste vem 
 - para **ESBOCO**: Argus COMPLETA no ramo app/atualiza-ao-vivo (6c0e1508 = Fase 2 + canal fatias 1–4) NÃO TERMINA: cortada 2× pelo limite (1ª com 1 h 56, 2ª com 3 h 20), parada de
 - para **NUVEM**: Dono 28/11 23:59 aprovou a 6ª parte (canal de teste do SITE): work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md. Fatia 6c (com o SITE): o site de teste usa o lafouc
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
