@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aprovado: retrato do Argus",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/MEMORIA-PROJETO.md",
-  "work/argus/esbocos/mesa-stella/IDENTIDADES.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795985729.2389858,
+   "r": "APROVADO 17:55: retrato do Argus (mapa, lista viva, memória, IDENTIDADES)"
+  },
   {
    "t": 1795985636.4074233,
    "r": "Argus humano (dono 17:53: cabelo grisalho, olhos sem brilho) no retratos/argus.jpg; prateado em obsoletos"
@@ -43,10 +42,6 @@
   {
    "t": 1795977315.7767265,
    "r": "Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono"
-  },
-  {
-   "t": 1795975476.8981483,
-   "r": "APP-MAPA.md refeito como lugar único do 'certo' do app (partes 1–2 do pedido de 29/11 15:00); faltam 3 (Argus lê o mapa) e 4 (trava do mapa), com o sim do dono"
   }
  ],
  "leu": 1795985344.8949037

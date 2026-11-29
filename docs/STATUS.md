@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | aprovado: retrato do Argus | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md, work/argus/esbocos/mesa-stella/IDENTIDADES.md |
 
 ## Fila
 
@@ -230,6 +229,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 17:55 — ESBOCO: APROVADO 17:55: retrato do Argus (mapa, lista viva, memória, IDENTIDADES)
 - 29/11 17:53 — ESBOCO: Argus humano (dono 17:53: cabelo grisalho, olhos sem brilho) no retratos/argus.jpg; prateado em obsoletos
 - 29/11 17:49 — ESBOCO: Argus novo (opção 1, dono 17:48) no retratos/argus.jpg; antigos em work/obsoletos/retratos-29-11
 - 29/11 17:09 — ESBOCO: Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112
@@ -239,7 +239,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 15:59 — ESBOCO: mapa único (app e site) em docs/APP-MAPA.md, de todas as fontes; D06 Instagram corrigido; conflitos do site em S3; nada apagado
 - 29/11 15:54 — ESBOCO: CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas
 - 29/11 15:35 — ESBOCO: Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono
-- 29/11 15:04 — ESBOCO: APP-MAPA.md refeito como lugar único do 'certo' do app (partes 1–2 do pedido de 29/11 15:00); faltam 3 (Argus lê o mapa) e 4 (trava do mapa), com o sim do dono
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
