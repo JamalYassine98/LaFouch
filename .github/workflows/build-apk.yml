@@ -64,7 +64,7 @@ jobs:
       # promover-app.yml (oficial, PUBLICAR do dono) — tools/canal.js
 
       - name: Criar projeto Android
-        run: npx cap add android
+        run: npx cap add android && python3 tools/patch-android-sdk.py android
 
       # o número da versão vira o versionName do Android: o app lê (CapacitorUpdater.current().native) para saber qual APK está instalado
       - name: Numero do APK

@@ -36,6 +36,7 @@ jobs:
           npm install --legacy-peer-deps
           node build.js
           npx cap add android
+          python3 tools/patch-android-sdk.py android
           npx cap sync android
       - name: Firebase do app (igual ao APK de verdade)
         env:
