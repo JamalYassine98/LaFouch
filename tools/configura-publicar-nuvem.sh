@@ -45,7 +45,7 @@ for R in roles/cloudfunctions.admin roles/run.admin roles/iam.serviceAccountUser
 # próprio projeto de teste, então a NUVEM roda este script pelo GitHub (configurar-teste.yml). Na loja real, nunca.
 if [ "$ONDE" = teste ]; then
   for R in roles/resourcemanager.projectIamAdmin roles/iam.serviceAccountAdmin roles/serviceusage.serviceUsageAdmin roles/secretmanager.admin \
-           roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin; do papel "$SA" "$R"; done
+           roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin roles/firebase.admin; do papel "$SA" "$R"; done
 fi
 
 if [ "$ONDE" = teste ]; then
