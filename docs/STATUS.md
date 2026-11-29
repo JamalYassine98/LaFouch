@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | aprovado: cenas do Semp | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md, work/argus/esbocos/mesa-stella/VIDA-SEMP.md |
 
 ## Fila
 
@@ -230,6 +229,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 19:29 — ESBOCO: APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)
 - 29/11 19:20 — ESBOCO: APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória
 - 29/11 19:18 — ESBOCO: esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono
 - 29/11 19:08 — ESBOCO: vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus
@@ -239,7 +239,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 18:31 — ESBOCO: quadro dos seis na ordem S.T.E.L.L.A (retratos/stella-ordem.jpg)
 - 29/11 18:28 — ESBOCO: retratos dos seis no fundo único (Titan/Elia/irmãs v1, Semp v2, Elia com a Bíblia, irmãs com corpo); recortes antigos em obsoletos
 - 29/11 17:55 — ESBOCO: APROVADO 17:55: retrato do Argus (mapa, lista viva, memória, IDENTIDADES)
-- 29/11 17:53 — ESBOCO: Argus humano (dono 17:53: cabelo grisalho, olhos sem brilho) no retratos/argus.jpg; prateado em obsoletos
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta

@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aprovado: cenas do Semp",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/MEMORIA-PROJETO.md",
-  "work/argus/esbocos/mesa-stella/VIDA-SEMP.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795991389.3244994,
+   "r": "APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)"
+  },
   {
    "t": 1795990848.2223928,
    "r": "APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória"
@@ -43,10 +42,6 @@
   {
    "t": 1795985729.2389858,
    "r": "APROVADO 17:55: retrato do Argus (mapa, lista viva, memória, IDENTIDADES)"
-  },
-  {
-   "t": 1795985636.4074233,
-   "r": "Argus humano (dono 17:53: cabelo grisalho, olhos sem brilho) no retratos/argus.jpg; prateado em obsoletos"
   }
  ],
  "leu": 1795985344.8949037
