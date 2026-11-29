@@ -250,6 +250,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 10:25 — IDEIAS: B1 v6 refeita (Lucien) — esperando o dono
 - 29/11 10:16 — IDEIAS: B1 v5 da página da peça (ESTUDO §42) — esperando o dono
 - 29/11 10:10 — IDEIAS: B1 v4 da página da peça (ESTUDO §41) — esperando o dono
 - 29/11 10:03 — IDEIAS: B1 v3 da página da peça com fundamentos (ESTUDO §40) — esperando o dono
@@ -265,7 +266,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 19:04 — ESBOCO: plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo
 - 28/11 18:36 — NUVEM: Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada.
 - 28/11 18:13 — NUVEM: Fase 3 parte 4 feita: lafouch-teste configurado sem chave (github-publica + github-le), regras do teste (Firestore+Storage) e funções publicadas no teste pelo GitHub (run 46189656938, Deploy complete). Leitor tools/relatorios.py testado no teste real. Loja real intocada.
-- 28/11 17:47 — IDEIAS: Subiu o COMO-FAZER-CANAL-DE-TESTE.md no main (bf835f8) + recado à APP; NUVEM: parte do dono no lafouch-teste concluída (projeto já existia), espera a Fase 3
 - 28/11 17:43 — NUVEM: Fase 3 parte 3 feita (não publicada): tools/le-teste.py + ler-teste.yml (só quando chamado, conta só-leitura do teste) + tools/relatorios.py para as sessões; leituras em work/relatorios/ (fora do repo); prova teste-le-teste.js; 28/28 provas ok. Falta parte 4 (conta sem chave no teste + 1ª publicação).
 - 28/11 17:30 — NUVEM: Fase 3 partes 1 (regras do teste geradas + relatórios) e 2 (ambiente.js: no teste nada sai para fora). 27/27 testes ok. Nada publicado.
 - 28/11 17:24 — NUVEM: Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa).
