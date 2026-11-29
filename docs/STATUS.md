@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | CLAUDE.md: complementos das regras 2, 6, 7, 8 e 13 (um lugar para cada coisa; backup antes de limpeza) — dono 29/11 15:44–15:52 | CLAUDE.md |
 
 ## Fila
 

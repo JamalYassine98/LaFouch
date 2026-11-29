@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "CLAUDE.md: complementos das regras 2, 6, 7, 8 e 13 (um lugar para cada coisa; backup antes de limpeza) — dono 29/11 15:44–15:52",
+ "arquivos": [
+  "CLAUDE.md"
+ ],
  "ultimas": [
   {
    "t": 1795977315.7767265,
@@ -44,5 +46,5 @@
    "r": "plano de modularização; Fila de implementação pausada (dono 10:37)"
   }
  ],
- "leu": 1795975283.19746
+ "leu": 1795978383.2034068
 }
