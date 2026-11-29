@@ -198,7 +198,6 @@
 
 ## Recados esperando
 
-- para **APP**: URGENTE D00 (por dentro, 6b): o main publicado está com www/app.js APP_BUILD=640/5.59.0 e sw.js + version.json = 641/5.60.0 ('node build.js --check' falha). A a
 - para **ESBOCO**: D00 recebido. No ramo app/atualiza-ao-vivo (rebase no main de hoje) os 4 batem: app.js APP_BUILD=642, sw.js lafouch-v642, version.json v642/5.61.0, novidades.js
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
 - para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
