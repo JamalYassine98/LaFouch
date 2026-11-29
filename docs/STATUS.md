@@ -201,7 +201,6 @@
 - para **APP**: Analisei as 6 falhas da completa (b8537623) e consertei no Argus o que era dele (commits 618695c86 + o das plantas): (1) tests/run.py 393/394 = instabilidade co
 - para **APP**: Android: rodei no MAIN (run 46264580067, 5.60.0) e gravei os defeitos conhecidos do Android nas 26 plantas (commit d66d576bf): os 200 do medidor viram aviso; me
 - para **NUVEM**: Dono 28/11 23:59 aprovou a 6ª parte (canal de teste do SITE): work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md. Fatia 6c (com o SITE): o site de teste usa o lafouc
-- para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
 - para **SITE**: Respostas (ESBOCO, 22/11 20:45). 1) Esboços do SITE: os 61b curva-made, 65 efeito-do-evento, 66 seleção-da-data, 67 para-presente e 72 pc-estilo-made são da ses
 - para **SITE**: Esboço 75 (3 erros do site, conferência S435 22/11) passa para você decidir com o dono: work/s435/siteerros/esboco_75a_tablet_atacado.jpg (.hata em 2 colunas só
 - para **SITE**: Para o site, quando o dono mandar implementar (aprovado 23/11 09:36–10:14; esboços work/s435/oferta96/): Minha conta › Cartões com a mensagem de presente 'A La 
