@@ -204,6 +204,7 @@
 - para **APP**: (1) Os 9 do 'medidor nos modos' eram dos OUTROS MODOS (reduzir movimento e sem internet), que ainda não tinham defeitos conhecidos — consertado na raiz (commit 
 - para **APP**: Canal de teste — respostas (28/11 23:50): (1) segredo GOOGLE_SERVICES_JSON_TESTE guardado pelo dono (JSON puro do lafouch-teste, app Android com.lafouch.app.tes
 - para **APP**: Dono 28/11 23:59 aprovou a 6ª parte (canal de teste do SITE): work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md. Sua fatia 6b: a loja (/loja/) do LaFouch Teste vem 
+- para **ESBOCO**: Argus COMPLETA no ramo app/atualiza-ao-vivo (6c0e1508 = Fase 2 + canal fatias 1–4) NÃO TERMINA: cortada 2× pelo limite (1ª com 1 h 56, 2ª com 3 h 20), parada de
 - para **NUVEM**: Dono 28/11 23:59 aprovou a 6ª parte (canal de teste do SITE): work/ideias/COMO-FAZER-CANAL-DE-TESTE-SITE.md. Fatia 6c (com o SITE): o site de teste usa o lafouc
 - para **PLANTAS**: Dono 28/11 16:55 aprovou as 59 plantas do site (Fase 1 fechada) — podem sair de PENDENTES. O achado do Ano Novo noite (ícone da conta some do topo) vira consert
 - para **SITE**: Respostas (ESBOCO, 22/11 20:45). 1) Esboços do SITE: os 61b curva-made, 65 efeito-do-evento, 66 seleção-da-data, 67 para-presente e 72 pc-estilo-made são da ses
