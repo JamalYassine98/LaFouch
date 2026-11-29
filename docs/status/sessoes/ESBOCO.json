@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "retrato do Argus humano",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos/argus.jpg"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795985636.4074233,
+   "r": "Argus humano (dono 17:53: cabelo grisalho, olhos sem brilho) no retratos/argus.jpg; prateado em obsoletos"
+  },
   {
    "t": 1795985348.733877,
    "r": "Argus novo (opção 1, dono 17:48) no retratos/argus.jpg; antigos em work/obsoletos/retratos-29-11"
@@ -40,10 +42,6 @@
   {
    "t": 1795975476.8981483,
    "r": "APP-MAPA.md refeito como lugar único do 'certo' do app (partes 1–2 do pedido de 29/11 15:00); faltam 3 (Argus lê o mapa) e 4 (trava do mapa), com o sim do dono"
-  },
-  {
-   "t": 1795973968.3753788,
-   "r": "reclamação 24/11 02:28 conferida no v641: DESVIOS-24-11.md (D00–D09) na Fila 108 (depois da Fase 3); D00 urgente por recado à APP (app.js 640 × sw 641: o APK não atualiza); D06 janela e D07 Pendências esperam esboço da ESBOCO"
   }
  ],
  "leu": 1795985344.8949037
