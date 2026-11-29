@@ -1,0 +1,705 @@
+{
+ "inicio": {
+  "h1": [],
+  "crumb": [],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Preços2 a decidir",
+   "Clientes0 cadastrados",
+   "AtacadoOrçamentos"
+  ],
+  "largos": [],
+  "plural": [
+   "3 venda(s)"
+  ],
+  "ano": [],
+  "quebraLinha": [
+   "Dia, mês e histórico",
+   "Pedidos, mensagens, vitrine e modelos",
+   "Posts, vídeos, temática, cartões e visitas"
+  ],
+  "fechar": 0,
+  "passos": [],
+  "erros": []
+ },
+ "pendencias": {
+  "h1": [
+   "Pendências"
+  ],
+  "crumb": [
+   "O que precisa de você agora."
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Ver margem",
+   "Ver conta",
+   "Ver conta",
+   "Ver preços",
+   "Conferir",
+   "Ver",
+   "Completar",
+   "Fechar",
+   "Ver compras",
+   "Fazer",
+   "Ver",
+   "Limpar histórico"
+  ],
+  "largos": [],
+  "plural": [
+   "12 produto(s)"
+  ],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 1,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "precos": {
+  "h1": [
+   "Preços"
+  ],
+  "crumb": [],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "regras": {
+  "h1": [
+   "Regras"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Preços"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Preços"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "ofertas": {
+  "h1": [
+   "Ofertas"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Preços"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Preços"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "clientes": {
+  "h1": [
+   "Clientes"
+  ],
+  "crumb": [
+   "Quem compra na loja e no atacado."
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "atacado": {
+  "h1": [
+   "Atacado"
+  ],
+  "crumb": [
+   "Lojistas, lotes e pedidos em quantidade."
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "+ Novo acesso"
+  ],
+  "largos": [
+   "+ Novo acesso w141"
+  ],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "site": {
+  "h1": [
+   "Site"
+  ],
+  "crumb": [
+   "Pedidos, mensagens, vitrine e modelos"
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "ResumoResumo da loja online›",
+   "MensagensContato e atacado›",
+   "ModelosO que aparece no site›",
+   "Gerenciar grupo ›"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "marketing": {
+  "h1": [
+   "Marketing"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Marketing"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Marketing",
+   "MarcaLa Fouch · PT e ES",
+   "Girar o parado",
+   "Novos clientes BR",
+   "Mais solar",
+   "Lançamentos",
+   "Post",
+   "Story",
+   "Status",
+   "Carrossel",
+   "Vídeo",
+   "Roteiro"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [
+   "Peça do objetivo — Óculos solar Kazwini de tr90 feminino",
+   "Status do dia — Óculos solar Ray-Ban de metal masculino",
+   "Carrossel com 4 peças — Óculos solar #13, Óculos solar #14…"
+  ],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "pecas": {
+  "h1": [
+   "Peças"
+  ],
+  "crumb": [
+   "Inventário, estúdio e compras"
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "EstúdioFotos das peças›",
+   "Gerenciar grupo ›"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "inventario": {
+  "h1": [
+   "Inventário"
+  ],
+  "crumb": [
+   "16 referências · US$ 113 a custo"
+  ],
+  "seta": [
+   "‹Peças"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Peças"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "compras": {
+  "h1": [
+   "Compras"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Peças"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Peças",
+   "Pedir · 23 vagas sem fechar"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "fornecedores": {
+  "h1": [
+   "Fornecedores"
+  ],
+  "crumb": [
+   "Compras e lotes, de cada distribuidora"
+  ],
+  "seta": [
+   "‹Compras"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Compras",
+   "Editar",
+   "Ver peças (57) ›"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "adicionar": {
+  "h1": [
+   "Inventário"
+  ],
+  "crumb": [
+   "16 referências · US$ 113 a custo"
+  ],
+  "seta": [
+   "‹Peças"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Peças"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "chegou": {
+  "h1": [
+   "Inventário"
+  ],
+  "crumb": [
+   "16 referências · US$ 113 a custo"
+  ],
+  "seta": [
+   "‹Peças"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Peças"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "erros": []
+ },
+ "caixa": {
+  "h1": [
+   "Caixa"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Dinheiro"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Dinheiro",
+   "Reservas ›",
+   "+ Novo objetivo",
+   "Desfazer",
+   "Desfazer",
+   "Desfazer",
+   "Desfazer",
+   "Desfazer",
+   "Desfazer",
+   "Ver todos os movimentos ›"
+  ],
+  "largos": [
+   "+ Novo objetivo w359"
+  ],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "reservas": {
+  "h1": [
+   "Reservas"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Dinheiro"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Dinheiro",
+   "G$",
+   "R$",
+   "US$"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "despesas": {
+  "h1": [
+   "Despesas"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Dinheiro"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Dinheiro",
+   "+ Nova"
+  ],
+  "largos": [
+   "+ Nova w89"
+  ],
+  "plural": [
+   "1 registrado(s)",
+   "5 conta(s)"
+  ],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "cambio": {
+  "h1": [
+   "Câmbio"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Dinheiro"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Dinheiro",
+   "DólarG$ 6.487— estável",
+   "RealG$ 1.196▼ 0,7% 7 dias",
+   "Registrar troca"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "ajustes": {
+  "h1": [
+   "Ajustes"
+  ],
+  "crumb": [],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Instagramnão ligado",
+   "Cópias e nuvemAinda sem cópia",
+   "ImpressoraNenhuma",
+   "TemaAuto",
+   "SegurançaDesligada",
+   "Sons e avisosLigados",
+   "Atualização5.59.0"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "copias": {
+  "h1": [
+   "Ajustes"
+  ],
+  "crumb": [],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Instagramnão ligado",
+   "Cópias e nuvemAinda sem cópia",
+   "ImpressoraNenhuma",
+   "TemaAuto",
+   "SegurançaDesligada",
+   "Sons e avisosLigados",
+   "Atualização5.59.0"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [
+   "30/10/2026"
+  ],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "backup": {
+  "h1": [
+   "Ajustes"
+  ],
+  "crumb": [],
+  "seta": [],
+  "janela": 1,
+  "btnQuebra": [
+   "Exportar",
+   "Importar"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "seguranca": {
+  "h1": [
+   "Ajustes"
+  ],
+  "crumb": [],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Instagramnão ligado",
+   "Cópias e nuvemAinda sem cópia",
+   "ImpressoraNenhuma",
+   "TemaAuto",
+   "SegurançaDesligada",
+   "Sons e avisosLigados",
+   "Atualização5.59.0"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "atualizacao": {
+  "h1": [
+   "Ajustes"
+  ],
+  "crumb": [],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Instagramnão ligado",
+   "Cópias e nuvemAinda sem cópia",
+   "ImpressoraNenhuma",
+   "TemaAuto",
+   "SegurançaDesligada",
+   "Sons e avisosLigados",
+   "Atualização5.59.0",
+   "Buscar atualização"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ },
+ "catalogo": {
+  "h1": [
+   "Catálogo"
+  ],
+  "crumb": [
+   "Escolha a peça e venda."
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Lote KazwiniG$ 25.000+",
+   "Armação #10G$ 45.000+",
+   "Armação #11G$ 45.000+",
+   "Armação #12G$ 45.000+",
+   "Óculos solar #13G$ 60.000+",
+   "Óculos solar #14G$ 60.000+"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "resultados": {
+  "h1": [
+   "Resultados"
+  ],
+  "crumb": [
+   "Dia, mês e histórico"
+  ],
+  "seta": [],
+  "janela": 0,
+  "btnQuebra": [
+   "Gerenciar grupo ›"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true
+  ],
+  "erros": []
+ },
+ "historico": {
+  "h1": [
+   "Histórico"
+  ],
+  "crumb": [],
+  "seta": [
+   "‹Resultados"
+  ],
+  "janela": 0,
+  "btnQuebra": [
+   "‹Resultados",
+   "Carregar mais 30 dias ›"
+  ],
+  "largos": [],
+  "plural": [],
+  "ano": [],
+  "quebraLinha": [],
+  "fechar": 0,
+  "passos": [
+   true,
+   true
+  ],
+  "erros": []
+ }
+}

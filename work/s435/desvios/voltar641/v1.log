@@ -1,0 +1,102 @@
+== Preços › Regras · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Preços → dash prec  | Preços | seta:  | pilha: prec #dash
+    Regras → dash prec regras | Regras | seta: ‹Preços | pilha: prec>ti:regras #dash
+    voltar/seta → dash prec  | Preços | seta:  | pilha: prec #dash
+    voltar/seta (sem seta) → dash prec  | Preços | seta:  | pilha: prec #dash
+== Preços › Regras · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Preços → dash prec  | Preços | seta:  | pilha: prec #dash
+    Regras → dash prec regras | Regras | seta: ‹Preços | pilha: prec>ti:regras #dash
+    voltar/navegador (ok (historico 3)) → dash prec  | Preços | seta:  | pilha: prec #dash
+    voltar/navegador (ok (historico 3)) → inicio prec  |  | seta:  | pilha:  #inicio
+== Preços › Regras · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Preços → dash prec  | Preços | seta:  | pilha: prec #dash
+    Regras → dash prec regras | Regras | seta: ‹Preços | pilha: prec>ti:regras #dash
+    voltar/android → dash prec  | Preços | seta:  | pilha: prec #dash
+    voltar/android → inicio prec  |  | seta:  | pilha:  #inicio
+== Preços › Ofertas · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Preços → dash prec  | Preços | seta:  | pilha: prec #dash
+    Ofertas → dash prec ofertas | Ofertas | seta: ‹Preços | pilha: prec>ti:ofertas #dash
+    voltar/seta → dash prec  | Preços | seta:  | pilha: prec #dash
+    voltar/seta (sem seta) → dash prec  | Preços | seta:  | pilha: prec #dash
+== Preços › Ofertas · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Preços → dash prec  | Preços | seta:  | pilha: prec #dash
+    Ofertas → dash prec ofertas | Ofertas | seta: ‹Preços | pilha: prec>ti:ofertas #dash
+    voltar/navegador (ok (historico 3)) → dash prec  | Preços | seta:  | pilha: prec #dash
+    voltar/navegador (ok (historico 3)) → inicio prec  |  | seta:  | pilha:  #inicio
+== Preços › Ofertas · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Preços → dash prec  | Preços | seta:  | pilha: prec #dash
+    Ofertas → dash prec ofertas | Ofertas | seta: ‹Preços | pilha: prec>ti:ofertas #dash
+    voltar/android → dash prec  | Preços | seta:  | pilha: prec #dash
+    voltar/android → inicio prec  |  | seta:  | pilha:  #inicio
+== Site › Pedidos · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Site → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+    Pedidos → ped hoje  | Pedidos online | seta: ‹Site | pilha: grp:g:site>ped #ped
+    voltar/seta → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+    voltar/seta (sem seta) → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+== Site › Pedidos · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Site → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+    Pedidos → ped hoje  | Pedidos online | seta: ‹Site | pilha: grp:g:site>ped #ped
+    voltar/navegador (ok (historico 3)) → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+    voltar/navegador (ok (historico 3)) → inicio hoje  |  | seta:  | pilha:  #inicio
+== Site › Pedidos · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Site → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+    Pedidos → ped hoje  | Pedidos online | seta: ‹Site | pilha: grp:g:site>ped #ped
+    voltar/android → grp hoje  | Site | seta:  | pilha: grp:g:site #grp
+    voltar/android → inicio hoje  |  | seta:  | pilha:  #inicio
+== Resultados · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Resultados → grp hoje  | Resultados | seta:  | pilha: grp:g:res #grp
+    voltar/seta (sem seta) → grp hoje  | Resultados | seta:  | pilha: grp:g:res #grp
+== Resultados · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Resultados → grp hoje  | Resultados | seta:  | pilha: grp:g:res #grp
+    voltar/navegador (ok (historico 3)) → inicio hoje  |  | seta:  | pilha:  #inicio
+== Resultados · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Resultados → grp hoje  | Resultados | seta:  | pilha: grp:g:res #grp
+    voltar/android → inicio hoje  |  | seta:  | pilha:  #inicio
+== Clientes · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Clientes → clientes hoje  | Clientes | seta:  | pilha: cli #clientes
+    voltar/seta (sem seta) → clientes hoje  | Clientes | seta:  | pilha: cli #clientes
+== Clientes · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Clientes → clientes hoje  | Clientes | seta:  | pilha: cli #clientes
+    voltar/navegador (ok (historico 3)) → inicio hoje  |  | seta:  | pilha:  #inicio
+== Clientes · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Clientes → clientes hoje  | Clientes | seta:  | pilha: cli #clientes
+    voltar/android → inicio hoje  |  | seta:  | pilha:  #inicio
+== Marketing · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Marketing → mkt hoje  | Marketing | seta: ‹Marketing | pilha: grp:g:mkt>mkt #mkt
+    voltar/seta → grp hoje  | Marketing | seta:  | pilha: grp:g:mkt #grp
+== Marketing · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Marketing → mkt hoje  | Marketing | seta: ‹Marketing | pilha: grp:g:mkt>mkt #mkt
+    voltar/navegador (ok (historico 3)) → grp hoje  | Marketing | seta:  | pilha: grp:g:mkt #grp
+== Marketing · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Marketing → mkt hoje  | Marketing | seta: ‹Marketing | pilha: grp:g:mkt>mkt #mkt
+    voltar/android → grp hoje  | Marketing | seta:  | pilha: grp:g:mkt #grp
+== Atacado · seta
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Atacado → ata hoje  | Atacado | seta:  | pilha: ata #ata
+    voltar/seta (sem seta) → ata hoje  | Atacado | seta:  | pilha: ata #ata
+== Atacado · navegador
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Atacado → ata hoje  | Atacado | seta:  | pilha: ata #ata
+    voltar/navegador (ok (historico 3)) → inicio hoje  |  | seta:  | pilha:  #inicio
+== Atacado · android
+    início → inicio hoje  |  | seta:  | pilha:  #test
+    Atacado → ata hoje  | Atacado | seta:  | pilha: ata #ata
+    voltar/android → inicio hoje  |  | seta:  | pilha:  #inicio

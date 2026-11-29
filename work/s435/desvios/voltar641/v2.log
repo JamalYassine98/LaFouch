@@ -1,0 +1,25 @@
+== Vender linhas ›: []
+== Peças linhas ›: ['InventárioCadastro, estoque e preço de c', 'EstúdioFotos das peças›', 'ComprasLista de compras e fornecedores›', 'Gerenciar grupo ›']
+   OK  Peças › InventárioCadastro, estoque  · seta | abriu: Inventário  seta: ‹Peças | voltou a: Peças  
+   OK  Peças › InventárioCadastro, estoque  · navegador | abriu: Inventário  seta: ‹Peças | voltou a: Peças  
+   OK  Peças › InventárioCadastro, estoque  · android | abriu: Inventário  seta: ‹Peças | voltou a: Peças  
+   OK  Peças › EstúdioFotos das peças› · seta | abriu: Peças (janela) seta:  | voltou a: Peças (janela ainda aberta) sem seta
+   OK  Peças › EstúdioFotos das peças› · navegador | abriu: Peças (janela) seta:  | voltou a: Peças  
+   OK  Peças › EstúdioFotos das peças› · android | abriu: Peças (janela) seta:  | voltou a: Peças  
+   OK  Peças › ComprasLista de compras e fo · seta | abriu: Compras  seta: ‹Peças | voltou a: Peças  
+   OK  Peças › ComprasLista de compras e fo · navegador | abriu: Compras  seta: ‹Peças | voltou a: Peças  
+   OK  Peças › ComprasLista de compras e fo · android | abriu: Compras  seta: ‹Peças | voltou a: Peças  
+== Dinheiro linhas ›: ['CaixaO dinheiro da loja, por moeda›', 'ReservasLivre e separado›', 'DespesasContas do mês e imprevistos›', 'CâmbioCotações e trocas›', 'Gerenciar grupo ›']
+   OK  Dinheiro › CaixaO dinheiro da loja, por · seta | abriu: Caixa  seta: ‹Dinheiro | voltou a: Dinheiro  
+   OK  Dinheiro › CaixaO dinheiro da loja, por · navegador | abriu: Caixa  seta: ‹Dinheiro | voltou a: Dinheiro  
+   OK  Dinheiro › CaixaO dinheiro da loja, por · android | abriu: Caixa  seta: ‹Dinheiro | voltou a: Dinheiro  
+   ERRO Dinheiro › ReservasLivre e separado› · seta | abriu: Reservas  seta: ‹Dinheiro | voltou a: Dinheiro  
+   ERRO Dinheiro › ReservasLivre e separado› · navegador | abriu: Reservas  seta: ‹Dinheiro | voltou a: Dinheiro  
+   ERRO Dinheiro › ReservasLivre e separado› · android | abriu: Reservas  seta: ‹Dinheiro | voltou a: Dinheiro  
+   OK  Dinheiro › DespesasContas do mês e impr · seta | abriu: Despesas  seta: ‹Dinheiro | voltou a: Dinheiro  
+   OK  Dinheiro › DespesasContas do mês e impr · navegador | abriu: Despesas  seta: ‹Dinheiro | voltou a: Dinheiro  
+   OK  Dinheiro › DespesasContas do mês e impr · android | abriu: Despesas  seta: ‹Dinheiro | voltou a: Dinheiro  
+== Ajustes linhas ›: ['Voltar no tempomudanças de produto guard']
+   OK  Ajustes › Voltar no tempomudanças de p · seta | abriu: Ajustes (janela) seta:  | voltou a: Ajustes (janela ainda aberta) sem seta
+   OK  Ajustes › Voltar no tempomudanças de p · navegador | abriu: Ajustes (janela) seta:  | voltou a: Ajustes  
+   OK  Ajustes › Voltar no tempomudanças de p · android | abriu: Ajustes (janela) seta:  | voltou a: Ajustes  
