@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | esboços: Gerenciar grupo sem › (ponto 2), Pendências e janela do Arquivo de backup (ponto 3) — work/argus/esbocos/ | work/argus/esbocos |
 
 ## Fila
 

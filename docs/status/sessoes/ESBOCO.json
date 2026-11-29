@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboços: Gerenciar grupo sem › (ponto 2), Pendências e janela do Arquivo de backup (ponto 3) — work/argus/esbocos/",
+ "arquivos": [
+  "work/argus/esbocos"
+ ],
  "ultimas": [
   {
    "t": 1795979113.6602752,
@@ -44,5 +46,5 @@
    "r": "aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM"
   }
  ],
- "leu": 1795978909.4095259
+ "leu": 1795980043.3142774
 }
