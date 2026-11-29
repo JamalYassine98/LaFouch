@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "quadros 16:9 para vídeo",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos/169"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795989614.441776,
+   "r": "retratos em quadro 16:9 com folga (retratos/169/) para os vídeos do Flow não cortarem"
+  },
   {
    "t": 1795988410.5563734,
    "r": "APROVADO 18:39: retratos dos seis na ordem S.T.E.L.L.A (mapa, lista viva, memória)"
@@ -40,10 +42,6 @@
   {
    "t": 1795981493.3267336,
    "r": "esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono"
-  },
-  {
-   "t": 1795980622.4904726,
-   "r": "3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono"
   }
  ],
  "leu": 1795985344.8949037
