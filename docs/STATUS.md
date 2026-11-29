@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | APP-MAPA.md atualizado até hoje como lugar único dos aprovados do app (pedido do dono 18/11; sim 29/11 15:00) | docs/APP-MAPA.md, work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md |
 
 ## Fila
 
@@ -224,6 +223,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 15:04 — ESBOCO: APP-MAPA.md refeito como lugar único do 'certo' do app (partes 1–2 do pedido de 29/11 15:00); faltam 3 (Argus lê o mapa) e 4 (trava do mapa), com o sim do dono
 - 29/11 14:39 — ESBOCO: reclamação 24/11 02:28 conferida no v641: DESVIOS-24-11.md (D00–D09) na Fila 108 (depois da Fase 3); D00 urgente por recado à APP (app.js 640 × sw 641: o APK não atualiza); D06 janela e D07 Pendências esperam esboço da ESBOCO
 - 29/11 13:54 — ESBOCO: troca de conta: CONTINUAR-AQUI.md da ESBOCO escrito; pendente a reclamação de 24/11 (alinhamento e voltar)
 - 29/11 13:27 — SITE: guardado para a troca de conta
@@ -248,4 +248,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 18:13 — NUVEM: Fase 3 parte 4 feita: lafouch-teste configurado sem chave (github-publica + github-le), regras do teste (Firestore+Storage) e funções publicadas no teste pelo GitHub (run 46189656938, Deploy complete). Leitor tools/relatorios.py testado no teste real. Loja real intocada.
 - 28/11 17:43 — NUVEM: Fase 3 parte 3 feita (não publicada): tools/le-teste.py + ler-teste.yml (só quando chamado, conta só-leitura do teste) + tools/relatorios.py para as sessões; leituras em work/relatorios/ (fora do repo); prova teste-le-teste.js; 28/28 provas ok. Falta parte 4 (conta sem chave no teste + 1ª publicação).
 - 28/11 17:30 — NUVEM: Fase 3 partes 1 (regras do teste geradas + relatórios) e 2 (ambiente.js: no teste nada sai para fora). 27/27 testes ok. Nada publicado.
-- 28/11 17:24 — NUVEM: Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa).
