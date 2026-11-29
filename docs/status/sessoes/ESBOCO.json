@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "retratos com fundo único",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos"
+ ],
  "ultimas": [
   {
    "t": 1795985729.2389858,
