@@ -34,3 +34,4 @@
 - Retirado o estado 'grau' do provador (não era o que o dono queria). Esboço da PÁGINA da peça de leitura: "Provador virtual" no mesmo lugar de todas as peças (abaixo da foto); Cor e Grau ficam como hoje; o grau escolhido vai junto para o provador/foto guardada.
 - Alinhamento medido: foto, botão, Grau e Comprar em 15–375 (margem 16). Desalinhado era o estado 'grau' (folha subida sobre os selos) — saiu.
 - grau-peca.js monta o Grau com a mesma marcação do site (grauSec), porque o catálogo de teste não tem peça de leitura. Esboço: esboco-19-parte3-leitura.jpg.
+- 09:32 (dono recomendou): Grau logo abaixo da Cor (as duas escolhas juntas, perto da foto e do Provador virtual); sai o Grau de perto das Medidas (um lugar só). Medido: margem 16. esboco-19-parte3-leitura.jpg refeito.
