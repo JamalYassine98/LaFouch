@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | mover para obsoletos os 6 documentos velhos de aprovados e os 2 programas que os recriam (backup backup-2026-11-29-antes-organizar-aprovados conferido) | docs/INVENTARIO-APROVADOS.md, docs/APROVADOS-POR-FAMILIA.md, docs/FAMILIAS-BOTOES-APROVADOS.md, docs/RELATORIO-APROVADO-17-11.md, docs/RELATORIO-APROVADO-E-PENDENTE-15-11.md, docs/FALTA-APROVAR-13-11.md, work/verif/inventario.py, work/verif/familias2.py |
 
 ## Fila
 
