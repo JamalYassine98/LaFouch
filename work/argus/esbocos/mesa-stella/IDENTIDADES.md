@@ -62,3 +62,8 @@ ELIA: a small calm flame of light rising from a simple oil lamp, serene and warm
 1. O dono (ou a IDEIAS) gera e escolhe; as imagens vão para `work/argus/esbocos/mesa-stella/flow/`.
 2. A ESBOCO refaz cada um em vetor (24 × 24, traço 1,6, como o ícone do Provador) e troca as letras da Mesa pelos símbolos, cada um na sua cor.
 3. Esboço novo da Mesa com os símbolos → o dono aprova.
+
+## Retratos (29/11)
+- Argus: APROVADO 17:55 — retratos/argus.jpg (humano, grisalho, óculos, aro de olhos, olhos sem brilho).
+- Titan, Semp, Elia (2ª opção), Lulinet, Laulinet: recortes em retratos/, em ajuste.
+- 18:39: os SEIS APROVADOS, ordem S.T.E.L.L.A (retratos/stella-ordem.jpg); substitui a seção "Depois do Flow" (símbolos em vetor não serão feitos).

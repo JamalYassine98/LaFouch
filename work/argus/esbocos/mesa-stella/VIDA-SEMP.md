@@ -1,4 +1,4 @@
-# Dar vida ao Semp — esboço (ESBOCO 29/11 19:18, esperando o dono)
+# Dar vida ao Semp — esboço (ESBOCO 29/11 19:18; APROVADO pelo dono 19:20, com as camadas abaixo)
 
 Objetivo: terminar o Semp inteiro e ver se fica bom antes dos outros 5. Créditos: ~178 nesta conta; cada cena 8 s 720p = 24.
 
@@ -21,3 +21,11 @@ Total novo: 72 créditos → sobram ~106 para começar os outros.
 
 ## Como o app escolhe (para a implementação, depois)
 Fila de cenas por estado; no fim de cada cena, se o estado não mudou, sorteia a próxima entre as do estado (sem repetir a mesma duas vezes); se mudou, toca a do novo estado. Troca sempre no quadro neutro.
+
+## Camadas de naturalidade (aprovadas 19:20, sem crédito)
+1. Ritmo irregular: pausa variável (1–4 s) no quadro neutro entre cenas; cada cena toca 0,95–1,05× da velocidade.
+2. Reação aos colegas: quando outro robô fala na Mesa, o Semp toca "ouvindo".
+3. Respiração na fala: pausas, "hmm" e respiro na voz (parte da voz, no PC do dono).
+4. Jeito próprio de falar: ficha de personalidade decide as palavras; lembra a conversa; cumprimenta conforme a hora (parte da personalidade).
+5. Transição suave: esmaecimento curto entre cenas.
+6. "Reduzir movimento" ligado → retrato parado (regra 17).
