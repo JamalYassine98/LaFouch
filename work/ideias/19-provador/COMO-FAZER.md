@@ -62,3 +62,4 @@
 - 29/11 13:00 dono: faltou o esboço das cores nas sugestões → esboco-B1v22-sugestoes-cores.jpg (anéis de 12 px do cartão aprovado, só com 2+, linha reservada). Entra na Fila 34 se aprovado.
 - 29/11 13:04 dono: 'Excelente' para as cores nas sugestões; pediu mais espaço entre as peças → 32 px (esboço atualizado). Entra na Fila 34 (fatia 11).
 - 29/11 13:08 dono: como ficaria a regra única das bolinhas → esboco-bolinhas-regra-unica.jpg (hoje: destaque do site no ar 6/22 vinho; proposta: capa aprovada 8/16/24 branco translúcido, galeria e sugestões 8/16/24 tinta translúcida).
+- 29/11 13:14 dono: mostrar o vídeo hipotético → esboco-B1-video-hipotetico.jpg (quadro = foto do Lucien do Semp; som desligado no canto). Pediu também considerar o site inteiro: catálogo, Minha conta, pagamento.

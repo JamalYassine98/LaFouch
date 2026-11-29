@@ -98,6 +98,11 @@ const st=document.createElement('style'); st.textContent=`
 /* vídeo da peça: só quando o Semp recomendar e preparar; sem som, toca só quando aparece, foto parada antes; no site leve fica só a foto */
 .lx6 .lx-video{margin:48px -15px 0;aspect-ratio:4/5;background:var(--pedra);display:grid;place-items:center;text-align:center;font:400 13px/1.5 Inter,sans-serif;color:var(--cinza)}
 .lx6 .lx-video b{display:block;font:500 20px/1.2 Fraunces,serif;color:var(--tinta);margin-bottom:8px}
+.lx6 .lx-video.tem{position:relative;overflow:hidden;display:block}
+.lx6 .lx-video.tem img{width:100%;height:100%;object-fit:cover;display:block}
+/* o único sinal sobre o vídeo: o som (desligado), discreto no canto; tocar liga o som */
+.lx6 .lx-video .lx-som{position:absolute;right:16px;bottom:16px;width:32px;height:32px;border-radius:50%;background:rgba(42,31,39,.28);display:grid;place-items:center;color:#fff}
+.lx6 .lx-video .lx-som svg{width:16px;height:16px}
 /* mais armações = cartões aprovados do início */
 .scrim.pg .rel{margin-top:48px!important;background:var(--papel)!important}
 .scrim.pg .relm{background:var(--papel)!important;-webkit-mask-image:none!important;mask-image:none!important}
@@ -147,7 +152,7 @@ ${F.graus?`<div class=lx-rot>Grau<b>${F.graus[F.grau||1]}</b></div><div class=lx
  <div class=lx-lin>Detalhes e medidas<small>${m} mm</small><i>⌄</i></div>
  <div class=lx-lin>Embalagem e cuidados<i>⌄</i></div>
  <div class=lx-lin>Retirada e troca<i>⌄</i></div>
-</div>${F.video?`<div class=lx-video><div><b>Vídeo da peça</b>só quando o Semp recomendar e preparar<br>sem som · toca quando aparece na tela</div></div>`:''}`;
+</div>${F.video?(typeof F.video=='string'?`<div class="lx-video tem"><img src="${F.video}" alt="Vídeo do ${F.nome}"><span class=lx-som><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></span></div>`:`<div class=lx-video><div><b>Vídeo da peça</b>só quando o Semp recomendar e preparar<br>sem som · toca quando aparece na tela</div></div>`):''}`;
 pgm.prepend(s);
 const pb=$('.scrim.pg .pgbar'); if(pb&&!$('.lx-barra')){const d=document.createElement('div');d.className='lx-barra';d.innerHTML=`<button aria-label="Guardar">${COR}</button><button aria-label="Compartilhar">${ENV}</button>`;pb.appendChild(d);
   /* alinhamento: cada ícone da barra exatamente sob o ícone do topo (o centro da busca e o centro da sacola) — uma grade de duas colunas */
