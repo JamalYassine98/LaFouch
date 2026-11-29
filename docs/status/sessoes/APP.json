@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "v642: atualização ao vivo + canal de teste — rebase no main e Argus completo",
+ "arquivos": [
+  "src",
+  "www"
+ ],
  "ultimas": [
   {
    "t": 1795969661.910691,
