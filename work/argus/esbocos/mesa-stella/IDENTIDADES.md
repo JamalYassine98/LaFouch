@@ -9,12 +9,12 @@ Fichas **aprovadas pelo dono em 29/11 17:14** ("todos estão corretos… vamos p
 | Semp | o marketing: posts, campanhas, vendas | criativo, entusiasmado sem exagero; a elegância de um mordomo impecável (o dono pensou nisso) | jovem, com energia | brilho de quatro pontas | rosé |
 | Lulinet (a Luna) | a secretária de luxo: loja, pedidos, clientes | cortês, discreta, organizada | feminina, clara e suave | lua crescente | pérola |
 | Laulinet (a Mochi) | a irmãzinha: teste de leitura, cuida dos mais velhos | carinhosa e paciente, de coração | feminina, doce e calma | lente redonda | rosa suave |
-| Elia | só do dono: fé, versículo do dia | serena, acolhedora, inspira | calma e baixa | chama de luz | ouro claro |
+| Elia | só do dono: fé, versículo do dia | serena, acolhedora, inspira | feminina, calma e baixa | chama de luz | ouro claro |
 
 - Gêmeas: a lua de Lulinet e a lente de Laulinet são as duas metades do mesmo círculo.
 - Na Mesa: quem tem assunto acende na sua cor; quando dois conversam entre si, o fio entre os dois acende, e tocar no fio mostra a conversa (o dono confere tudo ali).
 - Vozes: cada um com voz própria, no PC do dono (28/11). A Laulinet tem as falas da Mochi do teste de leitura como base.
-- Falta o dono dizer: a voz da Elia é feminina ou masculina.
+- A Elia é mulher (dono 29/11 17:18): voz feminina, calma e baixa.
 
 ## Pedido ÚNICO para o Google Flow (dono 29/11 17:17: "não dá pra fazer um único prompt?") — o preferido
 Uma folha com os seis juntos: sai tudo da mesma família (mesmo traço, mesmo tamanho), como a folha de opções do ícone do Provador.
