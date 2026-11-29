@@ -17,6 +17,7 @@ def _abre(pw, nav, tela, porta, extra=()):
     return b, pg
 import re as _re
 NOME = lambda n: _re.sub(r'\d[\d.,]*', '#', n or '')   # números mudam com os dados e a versão; o botão é o mesmo (28/11, versão 5.60.0 × 5.61.0)
+ROTULO = lambda n: 'botão "%s"' % NOME(n)[:40]   # um jeito só de nomear o botão num achado: primeiro tira os números, depois corta (29/11)
 def confere(pw, pl, porta=None):
     """Grava as ligações do app e compara com as do retrato; depois roda as regras de toque. Devolve a lista de problemas."""
     tela = retrato.tela_de(pl)
@@ -31,10 +32,10 @@ def confere(pw, pl, porta=None):
         n = NOME(L[i]['nome']); k = sum(1 for x in L[:i + 1] if NOME(x['nome']) == n); return ('', '', n if k == 1 else '%s (%dª)' % (n, k))
     app = chaves(lig); pla = chaves(pl.get('ligacoes') or [])
     for k, faz in pla.items():
-        if k not in app: P.append(('botão "%s"' % k[2][:40], 'falta no app (o retrato tem: %s)' % faz))
-        elif app[k] != faz: P.append(('botão "%s"' % k[2][:40], 'faz "%s"; o retrato diz "%s"' % (app[k], faz)))
+        if k not in app: P.append((ROTULO(k[2]), 'falta no app (o retrato tem: %s)' % faz))
+        elif app[k] != faz: P.append((ROTULO(k[2]), 'faz "%s"; o retrato diz "%s"' % (app[k], faz)))
     for k, faz in app.items():
-        if k not in pla: P.append(('botão "%s"' % k[2][:40], 'sobra no app (faz: %s)' % faz))
+        if k not in pla: P.append((ROTULO(k[2]), 'sobra no app (faz: %s)' % faz))
     nav = sim.navegador(pw)
     try:
         for i, l in enumerate(lig): P += regras(pw, nav, tela, porta, l, tit0, aprovado=pla.get(chave_de(lig, i)) == l['faz'])   # o aprovado faz o mesmo: a regra vira aviso ao dono
@@ -54,7 +55,7 @@ def abas(lig, pla):
     return P
 def regras(pw, nav, tela, porta, l, tit0, aprovado=False):
     """As regras de toque do motor para UM botão, pelo que ele faz."""
-    P = []; nome = 'botão "%s"' % l['nome'][:40]; faz = l['faz']; sinal = l.get('sinal', ''); R = []   # R: regras de sinal × destino (viram aviso se o aprovado é igual)
+    P = []; nome = ROTULO(l['nome']); faz = l['faz']; sinal = l.get('sinal', ''); R = []   # R: regras de sinal × destino (viram aviso se o aprovado é igual)
     if faz.startswith('coberto por'): P.append((nome, 'outra coisa está por cima: o dedo pega "%s"' % faz.split(' · ')[0][13:]))
     if faz == 'nada': R.append('não faz nada (botão que não faz nada é falha; linha só de estado não pode ser botão)')
     # regra 16: o sinal tem de bater com o destino
