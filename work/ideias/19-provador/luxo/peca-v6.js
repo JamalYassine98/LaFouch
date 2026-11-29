@@ -100,8 +100,8 @@ const st=document.createElement('style'); st.textContent=`
 .lx6 .lx-video b{display:block;font:500 20px/1.2 Fraunces,serif;color:var(--tinta);margin-bottom:8px}
 .lx6 .lx-video.tem{position:relative;overflow:hidden;display:block}
 .lx6 .lx-video.tem img{width:100%;height:100%;object-fit:cover;display:block}
-/* o único sinal sobre o vídeo: o som (desligado), discreto no canto; tocar liga o som */
-.lx6 .lx-video .lx-som{position:absolute;right:16px;bottom:16px;width:32px;height:32px;border-radius:50%;background:rgba(42,31,39,.28);display:grid;place-items:center;color:#fff}
+/* o único sinal sobre o vídeo: o som (desligado), no canto SUPERIOR direito (dono 13:20: embaixo a esfera da atendente cobre; Stories/Reels põem o som em cima); tocar liga o som */
+.lx6 .lx-video .lx-som{position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:50%;background:rgba(42,31,39,.28);display:grid;place-items:center;color:#fff}
 .lx6 .lx-video .lx-som svg{width:16px;height:16px}
 /* mais armações = cartões aprovados do início */
 .scrim.pg .rel{margin-top:48px!important;background:var(--papel)!important}

@@ -48,3 +48,12 @@ do estudo de luxo (work/ideias/16-padrao-luxo/ESTUDO.md §24–§39) e dos aprov
 - Ambiente aprovado: logo versão escura #5A2443 no site; ação #5A2443; padrão de foto do Semp 3/4.
 - Próximo: B2 = telas do provador no mesmo ambiente (inventário A2 aprovado); esboço 'carrinho → sacola' no site inteiro; parte 2 (giro/medidas) ainda espera o dono.
 - Lições do dia: fundamentar toda proposta (ESTUDO §40–43); conferir reprovados antes; usar o componente que o site já tem (bolinhas); classes com prefixo de família.
+
+## 29/11 13:20 — PARADA PARA TROCA DE CONTA (dono: créditos acabando) — começar por aqui
+- Tudo está no GitHub (main). Ler: CLAUDE.md, docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md (fim), este arquivo, e work/ideias/19-provador/COMO-FAZER.md (log do dia, mais novo embaixo).
+- APROVADO hoje (IDEIAS): página da peça de luxo (Fila 34, 14 fatias: work/ideias/19-provador/luxo/COMO-FAZER-B1.md), logo versão escura #5A2443 no site, ação #5A2443, bolinhas com regra única, cores nas sugestões, padrão de foto 3/4; vídeo da peça com o som no canto superior direito (13:20, concordado).
+- Combinado com o dono (13:14–13:18): seguir EM PARTES, cada uma começando com inventário fica/sai/refaz e depois o desenho, com fundamento e fonte em cada escolha:
+  1. Provador (B2) — as 8 telas no ambiente aprovado (inventário A2 já aprovado: luxo/inventario-A2-provador.jpg);
+  2. Catálogo; 3. Sacola + pagamento ("carrinho" → "sacola"); 4. Minha conta.
+- Código do esboço: luxo/peca-v6.js (roda com luxo/b23.py e luxo/b19g.py; kit em work/ideias/18-inicio-inteiro/roda.py).
+- Lições: fundamentar tudo (ESTUDO §40–43); conferir REPROVADOS antes de propor; usar o componente que o site já tem; prefixo de família nas classes; responder dúvida com fundamento, sem mudar nada.
