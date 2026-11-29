@@ -1,3 +1,5 @@
+> SUPERADO em 29/11 20:12 pelo `work/argus/esbocos/mesa-v2/COMO-FAZER.md` (Mesa v2 aprovada). Os itens 1–5 daqui continuam valendo, como diz o novo.
+
 # Mesa da S.T.E.L.L.A + Notificações (ESBOCO 29/11, ideia do dono 16:32; v2 17:05 "como se já fossem") — esperando o dono
 Esboços: `esboco_1_mesa.jpg` (Pendências → a Mesa com os seis), `esboco_2_notificacoes.jpg` (o sino), `esboco_3_inicio.jpg` (a linha do Início), `esboco_4_conversa_titan.jpg`, `esboco_5_conversa_elia.jpg`, `esboco_6_argus.jpg`.
 v2 (dono 17:03–17:05): a mesa "tecnológica" com os SEIS (Argus na cabeceira, Elia ao lado do dono, Titan e Semp à esquerda, Luna e Mochi à direita); tocar abre a CONVERSA com cada um (janela de baixo como o atendente do site, texto + voz), menos o Argus, que SÓ INFORMA. As conversas são EXEMPLO (eles ainda não são IA), com os números do app de teste. Hoje v641 × Proposta, escuro e claro, celular 407 × 832. Mudança: `mudanca.patch` (motor do Argus; base em `base.txt`).
