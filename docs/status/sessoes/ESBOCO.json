@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa da S.T.E.L.L.A v2: mesa tecnológica + Argus e Elia (dono 29/11 17:03)",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795982979.060982,
+   "r": "Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112"
+  },
   {
    "t": 1795981493.3267336,
    "r": "esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1795971284.6786296,
    "r": "troca de conta: CONTINUAR-AQUI.md da ESBOCO escrito; pendente a reclamação de 24/11 (alinhamento e voltar)"
-  },
-  {
-   "t": 1795959883.7624946,
-   "r": "falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila"
   }
  ],
  "leu": 1795982641.209814

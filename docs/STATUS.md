@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Mesa da S.T.E.L.L.A v2: mesa tecnológica + Argus e Elia (dono 29/11 17:03) | work/argus/esbocos/mesa-stella |
 
 ## Fila
 
@@ -230,6 +229,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 17:09 — ESBOCO: Mesa da S.T.E.L.L.A v2 (seis na mesa, conversa com cada um como exemplo, Argus só informa) — Fila 112
 - 29/11 16:44 — ESBOCO: esboço da Mesa da S.T.E.L.L.A + Notificações (Fila 112), esperando o dono
 - 29/11 16:30 — ESBOCO: 3 esboços prontos (Fila 109 Gerenciar grupo sem ›, 110 Pendências, 111 janela do backup), esperando o dono
 - 29/11 16:05 — ESBOCO: limpeza com backup: 6 documentos velhos de aprovados + 2 programas para obsoletos (backup conferido, docs 65→59, nada apagado); FALTA-PARA-LANCAR.md espera o dono
@@ -249,7 +249,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 12:04 — IDEIAS: B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')
 - 29/11 10:54 — IDEIAS: B1 v8 Lucien — esperando o dono
 - 29/11 10:45 — IDEIAS: B1 v7 Lucien — esperando o dono
-- 29/11 10:44 — ESBOCO: falhas da completa da APP: 5 consertadas no Argus (versão, tela que muda sozinha, mapa, conhecidos do Android/modos); barra-anima-sem-parar na Fila
 - 29/11 10:25 — IDEIAS: B1 v6 refeita (Lucien) — esperando o dono
 - 29/11 10:16 — IDEIAS: B1 v5 da página da peça (ESTUDO §42) — esperando o dono
 - 29/11 10:10 — IDEIAS: B1 v4 da página da peça (ESTUDO §41) — esperando o dono
