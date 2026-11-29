@@ -47,7 +47,7 @@
 - **108-desvios-24-11** — na fila — APP depois da Fase 3 (dono 29/11 14:18) · D00 já na v642
 - **109-gerenciar-grupo-sem-seta** — esboço pronto — esperando o dono
 - **11-s1-s2-parte-3-nuvem-depois-dos-itens-9-e** — ✅ publicado 20/11 13:58 (run 44777476972: funções + regras; limpeza do token rodada na hora; sonda 0 falhas) — usuarios/ fechada, token só em reservasTok
-- **110-pendencias-familia** — esboço pronto — esperando o dono
+- **110-pendencias-familia** — PARADO — o dono teve a ideia da Mesa S.T.E.L.L.A (29/11 16:32); esperando decidir
 - **111-backup-janela** — esboço pronto — esperando o dono
 - **12-p1b-orfas-nuvem-dono-implementar-16-12-e** — ✅ publicado pelo dono 19/11 16:21; conferido: `orfas` sem login = sem-permissao · NUVEM · pedido 19/11 16:12
 - **13-p1b-orfas-app-depois-do-item-12-publicad** — ✅ v567 (19/11) · APP · pedido 19/11 16:12
