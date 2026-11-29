@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "App Android de teste com.lafouch.app.teste no lafouch-teste + google-services.json",
- "arquivos": [
-  ".github/workflows/app-android-teste.yml"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795920591.7064989,
+   "r": "App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório."
+  },
   {
    "t": 1795901805.4466722,
    "r": "Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada."
@@ -40,10 +42,6 @@
   {
    "t": 1795531895.1311297,
    "r": "Telefone completo com o país (fone.js) no lugar dos 9/6 últimos dígitos; 26/26 arquivos de teste ok (teste-fone novo com trava). Pacote do cupom + telefone NÃO publicado: espera APP/SITE + OK ESBOCO."
-  },
-  {
-   "t": 1795531684.3195813,
-   "r": "VIP só com e-mail (dono 24/11). Testes 25/25 ok. Não publicado."
   }
  ],
  "leu": 1795920577.7476966
