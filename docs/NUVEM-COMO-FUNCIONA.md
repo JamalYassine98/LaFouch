@@ -3,6 +3,8 @@
 Atualizado em 20/11/2026 pela sessão NUVEM · implementa (estado e pendências: 24/11). Quem mexe aqui é só a NUVEM (CLAUDE.md 1b).
 Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow; o dono pode rodar no PC).
 
+> Onde parei (troca de conta 29/11): `work/nuvem/CONTINUAR-AQUI.md`. Também: app Android com.lafouch.app.teste no lafouch-teste (`app-android-teste.yml`, segredo GOOGLE_SERVICES_JSON_TESTE).
+
 ## Projeto de TESTE lafouch-teste (Fase 3, liberada pelo dono 28/11 17:25)
 - Regras: `firestore.teste.rules` e `storage.teste.rules` são GERADAS por `python3 tools/regras-teste.py` a partir do `firestore.rules`
   (mesmas regras, dono do teste, + só a área `relatorios/` — o app de teste só cria; ninguém lê pelo celular). Nunca editar à mão;
