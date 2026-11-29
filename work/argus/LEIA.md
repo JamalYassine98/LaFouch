@@ -142,3 +142,4 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - Ficam PENDENTES (sem aprovação): o dono aprova o fim da fase; aí cada planta recebe o trecho da linha de aprovação (campo 'aprovacao') e a porta passa a conferir. O mapa já fica coberto (nenhuma página sem planta).
 - Gravar de novo / folhas: work/argus/plantas/lotes/site/grava_site.py <parte> <partes> | folhas (folhas em plantas/lotes/site/folhas/, uma por planta com as 9 temáticas).
 - Visto ao gravar (é o site de hoje, entra assim na planta): no Ano Novo noite o ícone da conta some do topo; o ⚡/emoji da faixa sai como quadrado no simulador (falta a fonte de emoji na máquina, não é o site).
+- 29/11 (PLANTAS, troca de conta): o dono aprovou as 59 plantas em 28/11 16:55; o campo 'aprovacao' das plantas ainda está vazio (gravação bloqueada na máquina em 29/11) — próximo passo em work/argus/plantas/lotes/site/CONTINUAR-AQUI.md.
