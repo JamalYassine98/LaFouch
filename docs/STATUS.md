@@ -182,6 +182,7 @@
 - **inicio-ferramentas-icones** — aprovado 27/11 09:42 (v48: faixa com ferramentas + serviços; WhatsApp sempre no canto) — implementar com o redesenho (depois do Semp)
 - **inicio-peca-no-modelo-folha** — aprovado 27/11 08:34 — conceito do redesenho do Início; implementar quando o redesenho entrar (depois do Semp)
 - **inicio-vitrine-cartao-folha** — aprovado 27/11 09:56 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
+- **lista-viva-ultimo-aprovado** — APROVADO 28/11 22:10 — fazer depois do app de testes (Fase 3): regra 8 nova + setor lista viva no Argus + limpeza por assunto (só a ESBOCO)
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
 - **modularizacao** — APROVADO como caminho 27/11 10:40 — começa amanhã pelo P0 (com o dono); nada de implementar hoje
 - **motores-semp-titan** — decidido 28/11 20:59: Groq grátis (volume) no lugar da Meta; Claude cérebro; Haiku reserva
