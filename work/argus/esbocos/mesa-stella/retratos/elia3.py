@@ -4,7 +4,7 @@ from rembg import remove, new_session
 src=open('fundo.py').read()
 exec(src[src.index('S=512'):src.index('ses=')])
 im=Image.open('/mnt/user-data/uploads/0c685566-image.jpg').convert('RGB')
-sq=im.crop((395,128,1035,768)).resize((S,S),Image.LANCZOS)
+sq=im.crop((380,28,1120,768)).resize((S,S),Image.LANCZOS)
 cut=remove(sq,session=new_session('isnet-general-use'),post_process_mask=True)
 A=np.asarray(sq).astype(float);a1=np.asarray(cut)[...,3]/255.
 bgc=np.median(np.concatenate([A[:12,:12].reshape(-1,3),A[:12,-12:].reshape(-1,3)]),0)
