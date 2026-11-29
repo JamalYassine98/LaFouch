@@ -421,3 +421,12 @@ As 4 regras da v6:
 3. **As outras ações num grupo só, iguais e sem peso**: Provador virtual · Guardar · Compartilhar, ícone fino em cima e nome embaixo, sem caixa (botões "fantasma" abaixo do principal — Meta: "junte o principal com botões secundários ou sem borda").
 4. **Detalhes em linhas que abrem no lugar** (regra 16; JMM, Oliver Peoples, Moscot — §42): Detalhes e medidas · Embalagem · Retirada e troca · Falar com a atendente (esfera aprovada).
 Texto do bloco = o mesmo dos cartões aprovados do início: nome + frase + "Cor · preço". Cor só com 2+ cores (regra aprovada).
+
+## §44 · Avaliações: como o site faz hoje (estudado 29/11 13:25) e a proposta
+**Hoje (v451, aprovado 07/11; www/loja/js/lf-site.js `avalCarrega/avalPinta/avalForm`; função `avaliacao` na nuvem):**
+- Página da peça (menos acessórios): seção com média (número + ★★★★★), "N avaliações de quem comprou", barras 5★…1★ com % (não clicáveis), botão "Escrever avaliação" e a lista (nome · cidade · estrelas · "✓ Compra verificada · retirou na loja/delivery" · texto).
+- Sem avaliações: "Ainda sem avaliações. Comprou esta peça? Conte o que achou." + o botão.
+- Escrever: precisa estar logado e com e-mail confirmado; a nuvem confere se a pessoa comprou a peça (pedido entregue); estrelas 1–5 + texto opcional (500) → "Publicar avaliação".
+- Minha conta › Pedidos: pedido "Entregue" ganha "Avaliar a compra ›" (aprovado 16–17/11). App › Site › Avaliações: "Para revisar" e "Publicadas" (o dono modera; 58g).
+**Pesquisa:** 95% usam avaliações (Baymard); a distribuição pesa mais que os textos e as barras devem filtrar ao tocar; nota alta com poucas avaliações gera desconfiança; as negativas aumentam a confiança; fotos dos clientes ajudam. Luxo: Moscot mostra (nota + resumo), JMM e Madë não na página da peça; a Madë (referência do dono) tem no início o bloco "Quem usa, aprova!" com uma avaliação + a peça.
+**Proposta:** (1) na página da peça a seção vira a 5ª linha ⌄ "Avaliações · 4,8 (23)" no ambiente aprovado; barras que filtram; 3 mais recentes + "Ver todas" na janela de baixo; foto opcional da cliente; a nota só aparece com 5+ avaliações (antes: "Seja a primeira a contar" calmo, sem estrelas vazias). (2) No início: NÃO estrelas em cada cartão (poucas avaliações por peça = desconfiança); SIM um bloco só de avaliações verdadeiras das peças do momento (o dono escolhe "destacar" em Site › Avaliações), cada uma com a peça, nome, cidade, texto e "Compra verificada". Nunca avaliação inventada.
