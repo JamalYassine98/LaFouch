@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Canal de teste · fatia 1 feita (7e2d62cb, ramo); próxima: fatia 2 (publicar-app.yml só em /teste/ + promover-app.yml) | .github/workflows/publicar-app.yml |
-| IDEIAS | Provador: parte A — inventário luxo (página da peça + provador) | work/ideias/19-provador |
 | SITE | Ícone da conta no menu centralizado (aprovado e implementar, dono 26/11 06:55) | catalogo/index.html, catalogo/version.json, docs/SITE-COMO-FUNCIONA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
@@ -250,6 +249,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 09:44 — IDEIAS: Redesenho de luxo da página da peça + provador: parte A (inventário fica/sai/refaz) enviada ao dono
 - 29/11 09:35 — IDEIAS: Provador parte 3: página da peça de leitura com Grau logo abaixo da Cor (esboco-19-parte3-leitura.jpg); esperando aprovação das partes 2 e 3
 - 29/11 01:58 — IDEIAS: Provador partes 2 e 3 — esboço pronto, esperando o dono (Fila 33); tudo enviado ao GitHub
 - 29/11 00:00 — IDEIAS: Canal de teste do SITE aprovado (23:59) → recados SITE/APP/NUVEM; work/ideias/CONTINUAR-AQUI.md para a troca de conta (falta o push, com autorização do dono)
@@ -272,6 +272,5 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 08:37 — NUVEM: Respondi à IDEIAS: guardado no ramo, proposta da área de testes (projeto Firebase separado), atropelos. Nada implementado/publicado.
 - 28/11 08:32 — IDEIAS: plano aprovado; Fase 1 liberada (ESBOCO + PLANTAS); arquivos no main
 - 28/11 08:25 — IDEIAS: plano de implementação geral (rascunho) + recados a todas as sessões
-- 28/11 08:22 — IDEIAS: celular de testes aprovado
 - 28/11 05:33 — NUVEM: Pausa do dono: pacote não publicado movido para o ramo nuvem/pacote-cupom-24-11; functions/ do main igual ao publicado (testes ok). Nenhum dado tocado. Parado até o dono liberar.
 - 27/11 10:38 — ESBOCO: plano de modularização; Fila de implementação pausada (dono 10:37)

@@ -1,10 +1,12 @@
 {
  "nome": "IDEIAS",
- "agora": "Provador: parte A — inventário luxo (página da peça + provador)",
- "arquivos": [
-  "work/ideias/19-provador"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795956285.6009128,
+   "r": "Redesenho de luxo da página da peça + provador: parte A (inventário fica/sai/refaz) enviada ao dono"
+  },
   {
    "t": 1795955720.9907732,
    "r": "Provador parte 3: página da peça de leitura com Grau logo abaixo da Cor (esboco-19-parte3-leitura.jpg); esperando aprovação das partes 2 e 3"
@@ -40,10 +42,6 @@
   {
    "t": 1795865143.9207017,
    "r": "plano de implementação geral (rascunho) + recados a todas as sessões"
-  },
-  {
-   "t": 1795864940.9976969,
-   "r": "celular de testes aprovado"
   }
  ],
  "leu": 1795955757.7943583
