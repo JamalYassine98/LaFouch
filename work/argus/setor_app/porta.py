@@ -145,7 +145,8 @@ def roda(modo='rapida', so_telas=None):
             tela = dict(retrato.tela_de(pl), cenario='cheio')
             t = time.time(); b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav); ab = (time.time() - t) * 1000
             n = len(pg.evaluate(retrato.TOCAVEIS)); soz = tempo.muda_sozinha(pg); b.close()
-            if ab > tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500: it.append('%s: abrir com a loja cheia levou %d ms' % (pl['tela'], ab))
+            lento, txt = tempo.abrir_confere(pw, tela, nav, ab, tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500)   # motor/tempo.py
+            if txt: (it if lento else av_t).append('%s: %s' % (pl['tela'], txt))
             if soz > tempo.SOZINHA_MAX and conhecidos.tem(pl, 'tempo', 'muda sozinha'): av_t.append('%s: %sa tela muda sozinha sem parar (%d/s)' % (pl['tela'], conhecidos.CONHECIDO, soz)); continue
             if soz > tempo.SOZINHA_MAX: it.append('%s: a tela muda sozinha sem parar (%d mudanças em 1 s, parada) — laço; tempos de toque não conferidos' % (pl['tela'], soz)); continue
             for i in range(n):
