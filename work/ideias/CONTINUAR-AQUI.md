@@ -57,3 +57,9 @@ do estudo de luxo (work/ideias/16-padrao-luxo/ESTUDO.md §24–§39) e dos aprov
   2. Catálogo; 3. Sacola + pagamento ("carrinho" → "sacola"); 4. Minha conta.
 - Código do esboço: luxo/peca-v6.js (roda com luxo/b23.py e luxo/b19g.py; kit em work/ideias/18-inicio-inteiro/roda.py).
 - Lições: fundamentar tudo (ESTUDO §40–43); conferir REPROVADOS antes de propor; usar o componente que o site já tem; prefixo de família nas classes; responder dúvida com fundamento, sem mudar nada.
+
+## 29/11 13:26 — últimas ideias guardadas antes da troca de conta
+- AVALIAÇÕES (dono gostou da ideia; falta o esboço): estudo + proposta em work/ideias/16-padrao-luxo/ESTUDO.md §44. Base já existe no site (média, barras, "Compra verificada", só quem comprou, moderação em Site › Avaliações). Fazer 2 esboços com textos marcados EXEMPLO: (1) página da peça: 5ª linha ⌄ "Avaliações · 4,8 (23)", barras que filtram, 3 recentes + "Ver todas" na janela de baixo, nota só com 5+, foto opcional; (2) início: um bloco de até 3 avaliações verdadeiras das peças do momento ("destacar" no app), sem estrelas nos cartões. Nunca avaliação inventada.
+- Vídeo da peça: som no canto superior direito (concordado 13:20; o esboço ainda mostra embaixo).
+- Ordem combinada depois disso: provador (B2) → catálogo → sacola + pagamento → Minha conta (cada parte: inventário → desenho, com fundamento).
+- O dono avisou todas as sessões com o prompt de "guardar tudo" (13:23).
