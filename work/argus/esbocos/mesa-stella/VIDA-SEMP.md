@@ -12,9 +12,9 @@ Objetivo: terminar o Semp inteiro e ver se fica bom antes dos outros 5. Crédito
 |---|---|---|---|
 | parado 1 | sempre que nada acontece | FEITO 19:15 | 0 |
 | parado 2 (de graça) | sorteio com o parado 1 | o parado 1 tocado ao contrário (vai e volta) | 0 |
-| ouvindo | enquanto o dono fala ou digita | inclina a cabeça, olhar atento, acena de leve | 24 |
-| pensando | enquanto a IA prepara a resposta | olhar para o lado, leve "hmm", volta | 24 |
-| contente | boa notícia (venda, meta) | sorriso aberto, pequeno aceno de cabeça | 24 |
+| ouvindo | enquanto o dono fala ou digita | FEITO e APROVADO 19:29 | 24 |
+| pensando | enquanto a IA prepara a resposta | FEITO e APROVADO 19:29 | 24 |
+| contente | boa notícia (venda, meta) | FEITO e APROVADO 19:29 (sorriso bem aberto) | 24 |
 | falando | — | NÃO no Flow: gerado na hora no PC do dono, com a voz (boca certa) | 0 |
 
 Total novo: 72 créditos → sobram ~106 para começar os outros.
