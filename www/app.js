@@ -1103,9 +1103,18 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   var APP_CANAL = location.hostname === 'lafouch-teste' ? 'teste' : 'oficial';
   //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
+  //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
+  //   dado de cliente) · relatorio = gravar erro + tela na área de testes (src/97-relatorio.js), só no teste
+  // A nuvem de teste também vale quando o endereço tem #projteste (lido uma vez na abertura): é o que os testes da sincronização
+  // (tests/sync-*.py) usam no navegador — sem trocar o canal da atualização nem a faixa.
+  var NUVEM_LOJA = { p: 'lafouch-2f6bd', k: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' };
+  var NUVEM_TESTE = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
+  var CANAL_NUVEM_TESTE = APP_CANAL === 'teste' || /projteste/.test(location.hash);
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false };
+    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, relatorio: true }
+    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, relatorio: false };
+  CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
+  CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
     var canalFaixa = function () {
       if (document.getElementById('canalFaixa')) return;
@@ -38592,12 +38601,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   };
   if (/#test/.test(location.hash)) window.__nvSeg = { exclMarca: exclMarca, exclMorto: exclMorto, exclLimpa: exclLimpa, exclConfere: exclConfere, apApagaTudo: apApagaTudo, apConfere: apConfere, apReg: apReg, nvAoConectar: nvAoConectar, nvAuto2: nvAuto2, bemVindo: nvBemVindoHtml, apCard: apCardHtml };
   // ===== Nuvem: backup diário no Firebase (mesmo login do catálogo) e cotação da loja publicada no site. =====
-  var NV = { p: 'lafouch-2f6bd', k: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' };
-  // Projeto de teste (lafouch-teste): só quando a URL tem #projteste. Nunca mistura com a loja real.
-  var NV_T = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
-  var NV_TESTE = /projteste/.test(location.hash); // lido uma vez na abertura (a navegação interna troca o #)
+  // o projeto (loja real ou o de teste) vem do canal: src/01-canal.js (o único lugar que sabe "se é teste")
   function nvCfg() {
-    return NV_TESTE ? NV_T : NV;
+    return CANAL.nuvem;
   }
   function nvDb() {
     return 'https://firestore.googleapis.com/v1/projects/' + nvCfg().p + '/databases/(default)/documents/';
@@ -40632,6 +40638,75 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) pushIniciar();
   });
+  // ===== RELATÓRIO DE ERRO do "LaFouch Teste" (28/11, canal de teste fatia 4; nuvem: docs/NUVEM-COMO-FUNCIONA.md) =====
+  // Só no app de teste (CANAL.relatorio, src/01-canal.js): todo erro do app (error, unhandledrejection) vira um documento em
+  // relatorios/ da nuvem de teste (CANAL.nuvem) — versão, tela, último toque, mensagem, pilha e aparelho; a hora é a do servidor.
+  // As sessões leem com `python3 tools/relatorios.py`. O app oficial nunca liga isto (nada sai do celular do dono).
+  // Regras da nuvem (firestore.teste.rules): só cria, com login anônimo; id <uid>_<hora>_<0-19> → no máximo 20 por hora.
+  // Foto da tela: ainda não (o campo foto vai false) — o app não tem como fotografar a própria tela sem um plugin.
+  function relLiga() {
+    if (!CANAL.relatorio) return;
+    var R = { acao: '', ult: '', ultT: 0, fila: Promise.resolve() };
+    var K = CANAL.nuvem.k, P = CANAL.nuvem.p;
+    var corta = function (t, n) { t = String(t == null ? '' : t); return t.length > n ? t.slice(0, n) : t; };
+    var le = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    var grava = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    // o último toque (para saber "o que o dono fez" antes do erro)
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('[data-act],button,a');
+      if (a) R.acao = corta((a.getAttribute('data-act') || '') + ' ' + (a.textContent || '').trim().replace(/\s+/g, ' '), 80).trim();
+    }, true);
+    // login anônimo no projeto de teste (guardado no aparelho; renova sozinho)
+    function chave() {
+      var c = le('lf_rel_conta');
+      if (c && c.tok && c.exp > Date.now() + 60000) return Promise.resolve(c);
+      var url = c && c.rt ? 'https://securetoken.googleapis.com/v1/token?key=' + K : 'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + K;
+      var corpo = c && c.rt ? 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(c.rt) : JSON.stringify({ returnSecureToken: true });
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': c && c.rt ? 'application/x-www-form-urlencoded' : 'application/json' }, body: corpo })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var n = { uid: j.localId || j.user_id, tok: j.idToken || j.id_token, rt: j.refreshToken || j.refresh_token, exp: Date.now() + (+(j.expiresIn || j.expires_in) || 3600) * 1000 };
+          if (!n.uid || !n.tok) throw new Error('sem login');
+          grava('lf_rel_conta', n);
+          return n;
+        });
+    }
+    // até 20 por hora (o número 0–19 do id, contado no aparelho)
+    function vaga(uid) {
+      var h = Math.floor(Date.now() / 3600000), c = le('lf_rel_hora') || {};
+      if (c.h !== h) c = { h: h, n: 0 };
+      if (c.n > 19) return null;
+      var id = uid + '_' + h + '_' + c.n;
+      c.n++; grava('lf_rel_hora', c);
+      return id;
+    }
+    function envia(erro, pilha) {
+      var msg = corta(erro || 'erro sem mensagem', 500);
+      if (msg === R.ult && Date.now() - R.ultT < 60000) return; // o mesmo erro repetido em seguida conta uma vez
+      R.ult = msg; R.ultT = Date.now();
+      var tela = corta((S.view || '') + (S.nvP && S.nvP.length ? ' · ' + S.nvP[S.nvP.length - 1] : ''), 60);
+      R.fila = R.fila.then(function () {
+        return chave().then(function (c) {
+          var id = vaga(c.uid);
+          if (!id) return;
+          var s = function (v) { return { stringValue: v }; };
+          var doc = 'projects/' + P + '/databases/(default)/documents/relatorios/' + id;
+          return fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents:commit', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok },
+            body: JSON.stringify({ writes: [{
+              update: { name: doc, fields: { canal: s('teste'), v: s(corta(APP_BUILD, 20)), tela: s(tela), acao: s(R.acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), foto: { booleanValue: false } } },
+              currentDocument: { exists: false },
+              updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
+            }] })
+          });
+        });
+      }).catch(function () {}); // o relatório nunca derruba o app
+    }
+    window.addEventListener('error', function (e) { envia(e.message || (e.error && e.error.message), e.error && e.error.stack || (e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : '')); });
+    window.addEventListener('unhandledrejection', function (e) { var r = e.reason; envia('promessa recusada: ' + (r && r.message || r), r && r.stack || ''); });
+    if (/#test/.test(location.hash)) window.__rel = { envia: envia };
+  }
+  relLiga();
   // ===== Site automático + chave "No site" (v427, aprovado 04/11/2026) =====
   // O produto completo (foto em todas as cores, custo, estoque e nome) entra no site sozinho, com a descrição
   // feita pelo app quando não tiver uma. Aviso no sino com "Desfazer". Desligar a chave tira do site e o app
@@ -41327,7 +41402,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   if (/#test/.test(location.hash)) window.__syncApp = { zeraRev: function () { syncRevT = 0; }, lista: syncListaAp, reg: syncReg, base: syncCriaBase, entra: syncEntra, totais: syncTotais, card: syncCard, liga: syncLiga, desliga: syncDesliga, ciclo: syncCiclo, info: SYNC_INFO };
   // ---- tela em Ajustes (só aparece no ambiente de teste ou depois de ligada; a loja real espera a migração guiada)
   function syncVisivel() {
-    return !!S.syncOn || NV_TESTE;
+    return !!S.syncOn || CANAL.sincroniza; // na nuvem de teste sincroniza sempre (src/01-canal.js)
   }
   function syncEstadoTxt() {
     var i = SYNC_INFO,

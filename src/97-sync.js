@@ -332,7 +332,7 @@
   if (/#test/.test(location.hash)) window.__syncApp = { zeraRev: function () { syncRevT = 0; }, lista: syncListaAp, reg: syncReg, base: syncCriaBase, entra: syncEntra, totais: syncTotais, card: syncCard, liga: syncLiga, desliga: syncDesliga, ciclo: syncCiclo, info: SYNC_INFO };
   // ---- tela em Ajustes (só aparece no ambiente de teste ou depois de ligada; a loja real espera a migração guiada)
   function syncVisivel() {
-    return !!S.syncOn || NV_TESTE;
+    return !!S.syncOn || CANAL.sincroniza; // na nuvem de teste sincroniza sempre (src/01-canal.js)
   }
   function syncEstadoTxt() {
     var i = SYNC_INFO,

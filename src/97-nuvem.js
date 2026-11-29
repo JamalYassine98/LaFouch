@@ -1,10 +1,7 @@
   // ===== Nuvem: backup diário no Firebase (mesmo login do catálogo) e cotação da loja publicada no site. =====
-  var NV = { p: 'lafouch-2f6bd', k: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' };
-  // Projeto de teste (lafouch-teste): só quando a URL tem #projteste. Nunca mistura com a loja real.
-  var NV_T = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
-  var NV_TESTE = /projteste/.test(location.hash); // lido uma vez na abertura (a navegação interna troca o #)
+  // o projeto (loja real ou o de teste) vem do canal: src/01-canal.js (o único lugar que sabe "se é teste")
   function nvCfg() {
-    return NV_TESTE ? NV_T : NV;
+    return CANAL.nuvem;
   }
   function nvDb() {
     return 'https://firestore.googleapis.com/v1/projects/' + nvCfg().p + '/databases/(default)/documents/';
