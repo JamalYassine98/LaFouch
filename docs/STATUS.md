@@ -228,6 +228,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 20:12 — ESBOCO: 112 Mesa v2 aprovada → Fila IMPLEMENTAR 112a; recado à APP
 - 29/11 19:44 — ESBOCO: APROVADO 19:42: personalidade do Semp; respondi a completa v642 da APP
 - 29/11 19:29 — ESBOCO: APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)
 - 29/11 19:20 — ESBOCO: APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória
@@ -237,7 +238,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 18:40 — ESBOCO: APROVADO 18:39: retratos dos seis na ordem S.T.E.L.L.A (mapa, lista viva, memória)
 - 29/11 18:37 — ESBOCO: Elia com a cabeça completa e espaço acima; quadro S.T.E.L.L.A atualizado
 - 29/11 18:31 — ESBOCO: quadro dos seis na ordem S.T.E.L.L.A (retratos/stella-ordem.jpg)
-- 29/11 18:28 — ESBOCO: retratos dos seis no fundo único (Titan/Elia/irmãs v1, Semp v2, Elia com a Bíblia, irmãs com corpo); recortes antigos em obsoletos
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
