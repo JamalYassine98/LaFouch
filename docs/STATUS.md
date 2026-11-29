@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | mapa único (app e site): ler todas as fontes e juntar no docs/APP-MAPA.md — só leitura e escrita no mapa, nada apagado (dono 29/11 15:55) | docs/APP-MAPA.md |
 
 ## Fila
 
@@ -226,6 +225,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 15:59 — ESBOCO: mapa único (app e site) em docs/APP-MAPA.md, de todas as fontes; D06 Instagram corrigido; conflitos do site em S3; nada apagado
 - 29/11 15:54 — ESBOCO: CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas
 - 29/11 15:35 — ESBOCO: Argus Parte 9 (lê o APP-MAPA, aviso) + trava da versão montada (D00, FALHA) na porta do app; provas 11/11 e 5/5; falta a Parte 4 (trava do mapa) com o sim do dono
 - 29/11 15:04 — ESBOCO: APP-MAPA.md refeito como lugar único do 'certo' do app (partes 1–2 do pedido de 29/11 15:00); faltam 3 (Argus lê o mapa) e 4 (trava do mapa), com o sim do dono
@@ -250,4 +250,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/11 22:10 — ESBOCO: aprovado: lista viva só com o último aprovado (depois da Fase 3); avisadas IDEIAS, APP, SITE, NUVEM
 - 28/11 19:04 — ESBOCO: plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo
 - 28/11 18:36 — NUVEM: Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada.
-- 28/11 18:13 — NUVEM: Fase 3 parte 4 feita: lafouch-teste configurado sem chave (github-publica + github-le), regras do teste (Firestore+Storage) e funções publicadas no teste pelo GitHub (run 46189656938, Deploy complete). Leitor tools/relatorios.py testado no teste real. Loja real intocada.

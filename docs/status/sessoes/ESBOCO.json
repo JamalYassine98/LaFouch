@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "mapa único (app e site): ler todas as fontes e juntar no docs/APP-MAPA.md — só leitura e escrita no mapa, nada apagado (dono 29/11 15:55)",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1795978791.5308383,
+   "r": "mapa único (app e site) em docs/APP-MAPA.md, de todas as fontes; D06 Instagram corrigido; conflitos do site em S3; nada apagado"
+  },
   {
    "t": 1795978467.941872,
    "r": "CLAUDE.md: regras 2, 6, 7, 8 e 13 complementadas (um lugar para cada coisa; backup antes de toda limpeza); recado a todas"
@@ -40,11 +42,7 @@
   {
    "t": 1795903484.01254,
    "r": "plantas Início/Dashboard do ramo da APP; comparador marca FALHA; defeitos conhecidos gravados (26 plantas); portas por processo"
-  },
-  {
-   "t": 1795889405.4584033,
-   "r": "FASE 1: 26 plantas do app, travas de limpeza ligadas; porta rápida revelou 55+5 defeitos de hoje e passou do tempo — decisões ao dono via IDEIAS"
   }
  ],
- "leu": 1795978461.3169315
+ "leu": 1795978791.034972
 }
