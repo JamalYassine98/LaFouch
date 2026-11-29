@@ -3923,3 +3923,5 @@ Testar TUDO, com muita calma, antes de dizer que está pronto ou de publicar: ca
 - 29/11/2026 17:21–17:22 · DONO: os símbolos abstratos não ficaram claros; ele imaginava a colmeia 'meio humanoide' → retratos de androides elegantes e tecnológicos, mesma série, cor e símbolo de cada um no visual (pedido único do Flow em work/argus/esbocos/mesa-stella/IDENTIDADES.md). A Mochi do teste de leitura é um 'disfarce' por enquanto: ele vai reformular depois; a Laulinet ganha visual novo.
 
 - 29/11/2026 17:23 · DONO: LAULINET É a Mochi (a mesma) — 'Mochi' é o apelido carinhoso, mais fácil de lembrar; 'Laulinet' é o nome verdadeiro e diz a função dela. O mesmo vale para Lulinet = Luna. O desenho atual da Mochi no teste de leitura é o 'disfarce' dela por enquanto.
+
+- 29/11/2026 17:25 · DONO: o apelido da Laulinet passa a ser LANA (no lugar de Mochi): Lulinet = Luna, Laulinet = Lana — gêmeas, só uma letra muda, como nos nomes verdadeiros. O dono gostou muito: 'lana' é lã em espanhol e lembra os cordeiros. (A Mochi atual do teste de leitura é o disfarce dela; vira Lana quando o dono reformular.)
