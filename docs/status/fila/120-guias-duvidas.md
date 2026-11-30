@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-propostas 24a dúvidas (⌄) · 24b dicas · 24c guia como página
+implementar
+Guias e dúvidas 24a/24b/24c (APP-MAPA §S2)

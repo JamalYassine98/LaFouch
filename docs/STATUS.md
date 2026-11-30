@@ -59,7 +59,7 @@
 - **118-site-6-sacola-pagamento** — implementar (SITE) · ordem 6 de 8 — APROVADO 29/11 18:29
 - **119-site-7-minha-conta** — implementar (SITE) · ordem 7 de 8 — APROVADO 29/11 19:38
 - **12-p1b-orfas-nuvem-dono-implementar-16-12-e** — ✅ publicado pelo dono 19/11 16:21; conferido: `orfas` sem login = sem-permissao · NUVEM · pedido 19/11 16:12
-- **120-guias-duvidas** — esboço pronto — esperando o dono
+- **120-guias-duvidas** — implementar
 - **121-revelar-ao-rolar** — esboço pronto — esperando o dono
 - **122-avaliacoes-inicio** — esboço pronto — esperando o dono
 - **13-p1b-orfas-app-depois-do-item-12-publicad** — ✅ v567 (19/11) · APP · pedido 19/11 16:12
