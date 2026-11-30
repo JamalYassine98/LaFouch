@@ -1,11 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "estudo da sala (Fila 123) + proposta de saída do GitHub + saidas no retrato",
- "arquivos": [
-  "work/nuvem",
-  "work/argus/setor_nuvem"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796073727.2877276,
+   "r": "estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado."
+  },
   {
    "t": 1796058417.5300357,
    "r": "destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada."
@@ -41,10 +42,6 @@
   {
    "t": 1795896383.535611,
    "r": "Passos do projeto lafouch-teste mandados à IDEIAS (work/nuvem/PASSOS-CRIAR-LAFOUCH-TESTE.md). Nada implementado (pausa)."
-  },
-  {
-   "t": 1795865846.794674,
-   "r": "Respondi à IDEIAS: guardado no ramo, proposta da área de testes (projeto Firebase separado), atropelos. Nada implementado/publicado."
   }
  ],
  "leu": 1796073326.9682903
