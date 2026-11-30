@@ -23,7 +23,7 @@ function monta(){const st=document.createElement('style');st.textContent=`
 .lxv-go{margin-top:32px;height:52px;border-radius:2px;background:#5A2443;color:#fff;font:600 13px/52px Inter,sans-serif;letter-spacing:.12em;text-align:center}
 .lxv-no{margin-top:16px;font:400 13px/1.5 Inter,sans-serif;color:#72656D;text-align:center}.lxv-no u{color:#2A1F27;text-underline-offset:3px}
 .lxv-fim{text-align:center;padding:24px 0 16px}.lxv-fim h2{margin:24px 0 8px}.lxv-fim p{margin:0 auto;max-width:300px;font:400 15px/1.55 Inter,sans-serif;color:#72656D}.lxv-fim p.s{margin-top:16px;font-size:13px}
-.lxv-dedo{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#2A1F27;opacity:0;z-index:2147483647;pointer-events:none}`;document.head.appendChild(st);
+.lxv-dedo{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px #2A1F27;opacity:0;z-index:2147483647;pointer-events:none}`;document.head.appendChild(st);
  const cand=[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&/ainda não fez nenhum pedido/i.test(e.textContent)&&/Ver catálogo/.test(e.textContent)).sort((a,b)=>a.textContent.length-b.textContent.length);
  ped=document.createElement('div');ped.className='lxj-ped';ped.innerHTML='<div class=a>Pedido 7 <span>Entregue · 24/11</span></div><div class=b><i></i><span><b>Odile</b><small>Jade · R$ 125</small></span></div><div class=c><div class=ca>Avaliar a compra <span>›</span></div><div class=cb>Opinião enviada ✓ <span></span></div></div>';
  cand[0].replaceWith(ped);cA=ped.querySelector('.ca');cB=ped.querySelector('.cb');
@@ -35,7 +35,7 @@ function monta(){const st=document.createElement('style');st.textContent=`
  hF=fm.scrollHeight+20;hO=ob.scrollHeight+20;H=innerHeight;sh.style.height=hF+'px';
  dedo=document.createElement('div');dedo.className='lxv-dedo';document.body.appendChild(dedo);RF(0);return [hF,hO]}
 const pos=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-function toque(t,t0,el,dx=0){const k=seg(t,t0-.18,t0),o=seg(t,t0+.12,t0+.32);const a=Math.min(k,1-o)*.18;if(a<=0)return false;const [x,y]=pos(el);dedo.style.left=(x+dx)+'px';dedo.style.top=y+'px';dedo.style.opacity=a;dedo.style.transform='scale('+(1-.15*seg(t,t0,t0+.12))+')';return true}
+function toque(t,t0,el,dx=0){const k=seg(t,t0-.30,t0),o=seg(t,t0+.15,t0+.45);const a=Math.min(E(k),1-E(o))*.45;if(a<=0)return false;const [x,y]=pos(el);dedo.style.left=(x+dx)+'px';dedo.style.top=y+'px';dedo.style.opacity=a;dedo.style.transform='scale('+(1-.15*seg(t,t0,t0+.12))+')';return true}
 function RF(t){
  /* 1 abrir: 1,0 → 1,7 s (0,7 s na curva) · véu 0 → .4 · conteúdo 250 ms depois */
  const ab=E(seg(t,1.0,1.7)), fe=E(seg(t,8.95,9.65)), arr=seg(t,8.6,8.95);
@@ -47,9 +47,9 @@ function RF(t){
  fm.style.opacity=(ct*(1-seg(t,5.15,5.40))).toFixed(3);
  const ok=E(seg(t,5.40,6.10));ob.style.opacity=(ok*(1-seg(t,8.95,9.15))).toFixed(3);ob.style.transform='translateY('+((1-ok)*8).toFixed(2)+'px)';
  /* 2 estrelas: toque na 5ª em 2,3 s; acendem uma depois da outra (40 ms) */
- stars.forEach((s,i)=>{const q=E(seg(t,2.32+i*.04,2.52+i*.04));s.style.color=q>0.5?'#2A1F27':'#D9CDCA';s.style.transform='scale('+(1+.12*Math.sin(Math.PI*q))+')'});
+ stars.forEach((s,i)=>{const q=E(seg(t,2.32+i*.04,2.52+i*.04));const c=(a,b)=>Math.round(a+(b-a)*q);s.style.color='rgb('+c(0xD9,0x2A)+','+c(0xCD,0x1F)+','+c(0xCA,0x27)+')';s.style.transform='scale('+(1+.12*Math.sin(Math.PI*q))+')'});
  /* 3 texto: toque no campo 2,9 s; letras 3,05 → 4,55 s */
- const nl=Math.round(TX.length*seg(t,3.05,4.55));if(t<2.95){txt.className='lxv-tx';txt.textContent='Conte como ficou (opcional)'}else{txt.className='lxv-tx on';txt.innerHTML=TX.slice(0,nl)+(t<4.9&&Math.floor(t*2)%2==0?'<i></i>':'')}
+ const nl=Math.round(TX.length*seg(t,3.05,4.55));if(t<2.95){txt.className='lxv-tx';txt.textContent='Conte como ficou (opcional)'}else{txt.className='lxv-tx on';txt.innerHTML=TX.slice(0,nl)+(t<4.75?'<i></i>':'')}
  /* botão: aperto 4,95 s */
  go.style.filter='brightness('+(1-.12*Math.sin(Math.PI*seg(t,4.92,5.12)))+')';
  /* 5 pedido: depois de fechar, a linha troca no lugar 9,65 → 10,15 */
@@ -57,6 +57,6 @@ function RF(t){
  /* dedo (só para entender o vídeo) */
  dedo.style.opacity=0;
  toque(t,0.95,cA)||toque(t,2.30,stars[4])||toque(t,2.92,txt)||toque(t,4.95,go);
- if(t>=8.45&&t<9.05){const [x]=pos(sh.querySelector('.lxv-pu'));const k=seg(t,8.45,8.6),o=seg(t,8.95,9.05);dedo.style.opacity=(Math.min(k,1-o)*.18).toFixed(3);dedo.style.left=x+'px';dedo.style.top=(sh.getBoundingClientRect().top+14)+'px';dedo.style.transform='scale(1)'}
+ if(t>=8.45&&t<9.05){const [x]=pos(sh.querySelector('.lxv-pu'));const k=seg(t,8.45,8.6),o=seg(t,8.95,9.05);dedo.style.opacity=(Math.min(k,1-o)*.45).toFixed(3);dedo.style.left=x+'px';dedo.style.top=(sh.getBoundingClientRect().top+14)+'px';dedo.style.transform='scale(1)'}
 }
 return {monta,RF}})();
