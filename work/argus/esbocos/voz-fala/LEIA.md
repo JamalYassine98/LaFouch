@@ -25,3 +25,9 @@ Tudo grátis, roda só no PC do dono (jamal-pc, RTX 4060 Ti 8 GB). Nada de Eleve
 - Juntar com as cenas aprovadas (pensando → fala → contente) e o ritmo irregular (VIDA-SEMP.md).
 - Assinatura da voz do dono (modo visita) — parte 2.
 - Ligar no app só depois de "implementar" (fila 112b).
+
+## Onde paramos (29/11 23:52)
+- Instalado no PC: voz (venv-voz, placa OK), boca (venv-fala, mmpose OK), pesos do MuseTalk (1c-pesos, curl do Windows por causa do Kaspersky).
+- Vozes v1 recusadas (Lulinet saiu ~170 Hz = masculina; sotaque "argentino"; palavras erradas). v2 pronta: modelos pt-br e espanhol latino, Lulinet da voz da Mochi mais grave, Titan grave, conferência com Whisper (refaz até 3x, nota ≥ 93%), dicionario.json e banco.json.
+- Dono quer um robô por vez: começar com 2-voz-semp.bat (amanhã; pode ser pelo celular com o PC ligado e o app do Claude aberto).
+- Sotaque paraguaio de verdade só com 15 s de uma pessoa paraguaia (com permissão) — o dono decide depois de ouvir a v2.
