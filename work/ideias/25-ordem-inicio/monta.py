@@ -6,7 +6,7 @@ ft=ImageFont.truetype(Fo+'Inter-SemiBold.otf',30); fh=ImageFont.truetype(Fo+'Int
 a=Image.open('/tmp/io-hoje.png'); b=Image.open('/tmp/io-prop.png'); a,b=[i.resize((i.width//2,i.height//2)) for i in (a,b)]
 G=32; W=G+a.width+G+b.width+G
 T=[('1 · Ordem','capa · faixa · PARA CADA USO · Novidades · Lucien · FEMININO | MASCULINO · Os mais pedidos · Como fica no rosto · Quem já usa · lojistas · avisos · rodapé. A escolha principal (sol, leitura, armação) vem logo depois da faixa; Feminino | Masculino vira a pausa com pessoas entre as duas fileiras.'),
- ('2 · Para cada uso em mosaico','de 735 px para ~320 px SEM perder o toque de revista: Solar grande à esquerda, Leitura e Armações empilhadas à direita (tamanhos diferentes; as 3 iguais viravam tabela — ver esboco-25b, A × B); nome em Fraunces sobre a foto com ›.'),
+ ('2 · Para cada uso em mosaico','de 735 px para ~320 px SEM perder o toque de revista: Solar grande à esquerda, Leitura e Armações empilhadas à direita (tamanhos diferentes; as 3 iguais viravam tabela — ver esboco-25b, A × B); nome em Fraunces sobre a foto, sem flecha.'),
  ('3 · Uma peça, uma vez','"Os mais pedidos" pula toda peça que já aparece acima (Novidades, Lucien, Quem já usa) e completa com as próximas mais pedidas — a regra do dono de 28/11 17:17 vira lógica, num lugar só. Aqui: Élise sai (já está em Novidades) e entram Colette e Rémy.'),
  ('4 · Nome do Semp no vídeo','"Como fica no rosto" mostra Élise · Ametista · R$ 40 em vez de AC1050 · R$ 40, igual a todo cartão de peça. Exceção a decidir: o vídeo mostra peças que também estão em Novidades (são as que têm vídeo).'),
  ('5 · Avisos','título "Antes de todo mundo" (es: "Antes que nadie") — não repete "Novidades".')]

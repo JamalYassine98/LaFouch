@@ -13,7 +13,7 @@ with sync_playwright() as pw:
 Fo='/usr/share/fonts/opentype/inter/'; ft=ImageFont.truetype(Fo+'Inter-SemiBold.otf',30); fh=ImageFont.truetype(Fo+'Inter-SemiBold.otf',24); f=ImageFont.truetype(Fo+'Inter-Regular.otf',21)
 ims=[Image.open(p).convert('RGB') for p in ('/tmp/u0.png','/tmp/uA.png','/tmp/uB.png')]; ims=[i.resize((i.width//2,i.height//2)) for i in ims]
 G=32; W=G+3*(ims[0].width+G)
-T='O 735 px de hoje tinha o toque de revista (uma foto grande e duas pequenas), só era alto demais; as 3 fotos iguais lado a lado viravam tabela. A · MOSAICO (recomendado): Solar grande à esquerda e Leitura e Armações empilhadas à direita — tamanhos diferentes, como página de revista, ~320 px. B · Solar deitado em cima e as duas embaixo — mais perto do de hoje, ~420 px. Nos dois: nome em Fraunces sobre a foto com ›, o grande em 28 e os pequenos em 18 (cabem sem quebrar).'
+T='O 735 px de hoje tinha o toque de revista (uma foto grande e duas pequenas), só era alto demais; as 3 fotos iguais lado a lado viravam tabela. A · MOSAICO (recomendado): Solar grande à esquerda e Leitura e Armações empilhadas à direita — tamanhos diferentes, como página de revista, ~320 px. B · Solar deitado em cima e as duas embaixo — mais perto do de hoje, ~420 px. Nos dois: nome em Fraunces sobre a foto, sem flecha (dono 07:36), o grande em 28 e os pequenos em 18 (cabem sem quebrar).'
 dm=ImageDraw.Draw(Image.new('RGB',(1,1))); ls=[];l=''
 for w in T.split():
   if dm.textlength(l+' '+w,font=f)>W-2*G: ls.append(l); l=w

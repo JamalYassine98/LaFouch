@@ -24,7 +24,7 @@ const bl=re=>[...home.children].find(e=>re.test((e.innerText||'').slice(0,40)));
 const gen=$('#home .lfx-gen'), uso=bl(/^Para cada uso/), visto=$('#home .lfx-visto');
 const [sNov,sMv]=$$('#home .hsh.hsh1'),[gNov,gMv]=$$('#home .hg');
 /* 1 ordem */ gen.before(uso); visto.after(gen);
-/* 2 compacto */ const rv=uso.querySelector('.lfx-rev'); rv.classList.add('lxo-uso','lxo-'+(D.uso||'A')); rv.querySelectorAll('b').forEach(b=>{if(!/›/.test(b.textContent))b.textContent=b.textContent.trim()+' ›'});
+/* 2 compacto */ const rv=uso.querySelector('.lfx-rev'); rv.classList.add('lxo-uso','lxo-'+(D.uso||'A'));
 /* 3 sem repetir: o que já aparece acima (Novidades, Lucien, Quem já usa) não entra em Os mais pedidos */
 const usadas=new Set([...gNov.querySelectorAll('.hc[data-open]')].map(c=>c.dataset.open).concat(D.acima));
 const base=gNov.children[0];const cart=r=>{const c=base.cloneNode(true),p=D.P[r],n=D.SEMP[r];c.dataset.open=r;c.querySelector('.hci img').src=p.foto;c.querySelector('.lfx-cod').textContent=n[0];c.querySelector('.hp').textContent=n[1]+' · R$ '+Math.round(p.n/1050/5)*5;c.querySelectorAll('.ulin').forEach(u=>u.remove());return c};
