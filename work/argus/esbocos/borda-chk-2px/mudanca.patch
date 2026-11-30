@@ -1,0 +1,22 @@
+--- a/www/style.css
++++ b/www/style.css
+@@ -861,7 +861,7 @@
+ .ic.pe:not(:disabled):active{background:var(--red);border-color:var(--red);color:#fff}
+ .ic.wa{color:#25d366}.ic.wa:not(:disabled):active{background:#25d366;border-color:#25d366;color:#052e16}
+ .chip.on{background:var(--pr-bg);border-color:var(--accent);color:var(--pr-fg)}
+-.chk{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:transparent;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .28s var(--padrao),border-color .28s,transform .14s}
++.chk{width:40px;height:40px;flex:none;border-radius:50%;border:2px solid var(--line);background:transparent;color:transparent;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .28s var(--padrao),border-color .28s,transform .14s}
+ .chk svg{width:20px;height:20px}.chk:active{transform:scale(.88);border-color:var(--okb)}
+ .chk.on{background:#1d7a4f;border-color:var(--okb);color:#fff}.chk.on svg{animation:chkPop .28s var(--mola)}
+ @keyframes chkPop{from{transform:scale(0)}to{transform:scale(1)}}
+@@ -2561,8 +2561,8 @@
+ .esLn.slVai.mpg73{justify-content:flex-start!important;min-height:44px;margin-top:-6px}
+ .esLn.slVai.mpg73 b{color:var(--accent-fg)!important;font-weight:600!important}
+ #v-desp h2{font-family:inherit!important;font-size:16px!important;font-weight:600!important;letter-spacing:0}
+-#v-desp .chk.on{background:none!important;border:1.5px solid var(--ok)!important;color:var(--ok)!important}
+-#v-desp .chk{border-width:1.5px!important}
++#v-desp .chk.on{background:none!important;border:2px solid var(--ok)!important;color:var(--ok)!important}
++#v-desp .chk{border-width:2px!important}
+ #v-desp .paga-nome{text-decoration:none!important;color:var(--mute)!important;font-weight:600}
+ /* S374 · esboço 74 (Câmbio, aprovado 16/11 18:12): "Registrar troca" = a principal (contorno rosa, largura toda), "Normal ›" em texto
+    na cor do estado (continua abrindo "Por que está normal"), cotações com "›". */
