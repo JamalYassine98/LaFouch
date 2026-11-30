@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "gaveta: foto de perfil da cliente",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796057290.1080086,
+   "r": "gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)"
+  },
   {
    "t": 1796055072.5930998,
    "r": "Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; PLANTAS avisada"
@@ -40,10 +42,6 @@
   {
    "t": 1795992246.1721303,
    "r": "APROVADO 19:42: personalidade do Semp; respondi a completa v642 da APP"
-  },
-  {
-   "t": 1795991389.3244994,
-   "r": "APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)"
   }
  ],
  "leu": 1796057283.4451754
