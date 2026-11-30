@@ -70,7 +70,10 @@ def letra_igual(pw, destino, plantas_dir):
             for letra in ('1.15', '1.3'):
                 f = os.path.join(destino, 'escuro', '%s-escuro-%s.json' % (pl['id'], letra))
                 if not os.path.exists(f): out.append('%s · letra %s: o Android não trouxe' % (pl['tela'], letra)); continue
-                e = json.load(open(f)); b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav, letra=float(letra)); s_ = pg.evaluate(planta.COLETA); b.close()
+                e = json.load(open(f))
+                try: b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav, letra=float(letra))
+                except planta.NaoAbre as x: out.append('%s · letra %s: não conferido — %s' % (pl['tela'], letra, x)); continue   # uma tela que não abre não derruba as outras
+                s_ = pg.evaluate(planta.COLETA); b.close()
                 tam = lambda L: {p['texto']: float(p['letra'][0][:-2]) for p in L if p['tipo'] == 'texto' and p['texto'] and p['letra'][0].endswith('px')}
                 a, s2 = tam(e['pecas']), tam(s_)
                 out += ['%s · letra %s: "%s" Android %.1f px, simulador %.1f px' % (pl['tela'], letra, t[:30], a[t], s2[t]) for t in a if t in s2 and abs(a[t] - s2[t]) > 0.5]
