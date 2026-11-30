@@ -38,3 +38,9 @@ Tudo grátis, roda só no PC do dono (jamal-pc, RTX 4060 Ti 8 GB). Nada de Eleve
 - Caminho em teste: fala com jeito humano nativo (Qwen3-TTS + voz humana) → conversor de timbre (Chatterbox VC) para a voz original do Semp. voz2 já saiu com "noitchi" brasileiro mas embolou palavras.
 - Próximo: régua automática (palavras + marcas BR + timbre igual ao Semp + nota de naturalidade UTMOS), gerar ~10 versões e mandar só as 2 melhores.
 - Créditos: CML-TTS / Multilingual LibriSpeech (CC-BY 4.0) se alguma voz do banco for usada como base de fala.
+
+## 30/11 02:05 — régua parte 1 + calibragem
+- regua.py: palavra por palavra (sons esperados × ouvidos) + sílaba forte; regua_forte.py: jeito 2 (Whisper por palavra + picos de volume).
+- Calibragem (calibrar.py) em vozes naturais (4 do MLS + Mochi, 191 palavras): alarme falso de SOM 21%; de SÍLABA FORTE 36–51% (= não confiável). Conclusão: a sílaba forte ainda NÃO pode julgar nada.
+- Próximo: (1) listar as palavras que dão alarme falso em voz natural e separar variação regional × ruído da régua; (2) sílaba forte com alinhador profissional (Montreal Forced Aligner, modelo pt-BR) medindo duração e tom de cada vogal; meta: alarme falso < 5% antes de usar.
+- Fonemas formais do Semp aprovados como direção: v14a (dono 01:49: "melhorou muito, ainda não perfeita").

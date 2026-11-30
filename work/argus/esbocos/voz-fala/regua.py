@@ -14,7 +14,9 @@ VOGAIS = set("aeiouɐɛɔəɪʊɨʌæ")
 # símbolos curtos do Kokoro -> IPA
 KOK = {"A": "eɪ", "I": "aɪ", "O": "oʊ", "W": "aʊ", "Y": "ɔɪ", "ʧ": "tʃ", "ʤ": "dʒ"}
 # sons que contam como iguais (variação normal, não erro)
-IGUAL = {"ɾ": "r", "ɹ": "r", "ʊ": "u", "ɪ": "i", "ɐ": "a", "ə": "a", "ʌ": "a", "ɨ": "ɨ", "ː": "", "j": "i", "w": "u", "ŋ": "n"}
+IGUAL = {"ɾ": "r", "ɹ": "r", "ʊ": "u", "ɪ": "i", "ɐ": "a", "ə": "a", "ʌ": "a", "ɨ": "ɨ", "ː": "", "j": "i", "w": "u", "ŋ": "n", "y": "i", "æ": "a", "ɛ": "ɛ"}
+CALIB = {"tʃ": "t", "dʒ": "d", "ʃ": "s", "ʒ": "ʒ", "ɨ": "i", "h": "r", "x": "r"}  # variações regionais (só na calibragem)
+MODO = {"calib": False}
 
 _cache = {}
 
@@ -61,7 +63,9 @@ def base(s):
 def ouvir(wav, lingua="pt"):
     o = ouvidos()
     y, _ = librosa.load(wav, sr=16000)
-    palavras = o["asr"](y.copy(), generate_kwargs={"language": {"pt": "portuguese", "es": "spanish"}[lingua], "task": "transcribe"})["text"].strip()
+    r = o["asr"](y.copy(), return_timestamps="word", generate_kwargs={"language": {"pt": "portuguese", "es": "spanish"}[lingua], "task": "transcribe"})
+    palavras = r["text"].strip()
+    _cache["ts"] = [(c["text"].strip(), c["timestamp"][0], c["timestamp"][1] or c["timestamp"][0] + 0.3) for c in r["chunks"]]
     with torch.no_grad():
         ids = o["m"](o["fe"](y, sampling_rate=16000, return_tensors="pt").input_values).logits.argmax(-1)[0].tolist()
     seq, t = [], 0
@@ -75,6 +79,8 @@ def ouvir(wav, lingua="pt"):
                 for c in pedacos:
                     seq.append((c, t * 0.02, (t + n) * 0.02))
         t += n
+    # CTC marca cada som num "pico" curto: a duração real vai do início deste som ao início do próximo
+    seq = [(c, a, (seq[i + 1][1] if i + 1 < len(seq) and seq[i + 1][1] > a else b)) for i, (c, a, b) in enumerate(seq)]
     return y, palavras, seq
 
 
@@ -90,8 +96,10 @@ def forca_vogal(y, ini, fim):
     return rms, f0, fim - ini
 
 
-def medir(wav, esperado, lingua="pt"):
+def medir(wav, esperado, lingua="pt", texto=None):
     y, palavras, seq = ouvir(wav, lingua)
+    import regua_forte
+    fortes2 = regua_forte.medir(y, 16000, _cache["ts"], texto or palavras, esperado)
     ouv = [s for s, _, _ in seq]
     blocos = [w for w in re.split(r"\s+", esperado) if w.strip(".,?!¿¡")]
     exp_all, mapa, fortes = [], [], []
@@ -126,8 +134,9 @@ def medir(wav, esperado, lingua="pt"):
                     medidas.append((ei, r, f0, d))
                 r = np.array([m[1] for m in medidas]); f = np.array([m[2] for m in medidas]); d = np.array([m[3] for m in medidas])
                 z = lambda x: (x - x.mean()) / (x.std() + 1e-9)
-                score = z(r) + z(f) + z(d)
+                score = 1.0 * z(d) + 1.0 * z(r) + 0.5 * z(f)  # PT: a forte é mais longa e mais forte; o tom pesa menos
                 forte_ok = medidas[int(score.argmax())][0] == fortes[i]
+        forte_ok = fortes2.get(i, None)  # jeito 2 (Whisper + picos de volume) substitui o jeito 1
         rel.append({"palavra": w, "esperado": " ".join(e), "ouvido": " ".join(o_), "nota": round(nota, 2), "forte_ok": forte_ok})
     return palavras, rel
 
