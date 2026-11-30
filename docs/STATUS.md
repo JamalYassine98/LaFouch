@@ -139,7 +139,7 @@
 - **60-voz-aviso-qr** — ✅ publicado no site 1795341195 (22/11): opção 1 do aviso (PT e ES) + volume padronizado nas 390 falas; dono: tom não precisa regravar
 - **61-camadas-um-movimento** — SUPERADO pelo 21 movimento v3 (29/11 15:34) → Fila 116 — regra 7, último aprovado
 - **61b-curva-made** — RETIRADO 23/11 11:28 — já está dentro do 61c
-- **61c-camada-do-lado** — aprovado 23/11 11:28 + conserto do topo 12:17 — espera o 'implementar' (SITE)
+- **61c-camada-do-lado** — SUPERADO pelo 21 movimento v3 (29/11 15:34) → Fila 116; a regra v452 do destaque que sobe 91 px sai junto no 116
 - **64-tematica-campanha** — aprovado 22/11 14:07 — espera o 'implementar' (SITE)
 - **65-efeito-do-evento** — aprovado 23/11 11:28 (06d campanha em câmera lenta) — espera o 'implementar' (SITE) e as fotos da data
 - **65-familia-inventario-lista** — 65a ✅ v625 · 65b/65c ✅ v626 · 65e ✅ v627 · 65f ✅ v628 (Dashboard › Detalhes: Desempenho do mês ⌄ e Curva ABC ⌄) · falta: 65d (janela Adicionar — dúvida com o ESBOCO) e tirar a tela Giro (vai junto com o 66, quando Compras tiver a Lista de compras)
