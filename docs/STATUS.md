@@ -205,6 +205,7 @@
 - **argus-porta-app** — SEM SELO · completa · 2026-11-30 14:41 · 2 falha(s) · 351.3 min · commit 165e4ce73 · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
+- **argus-repartido** — NA GAVETA (ideia do dono 30/11 15:45) — não esboçar nem mexer no Argus até o dono tirar da gaveta
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
