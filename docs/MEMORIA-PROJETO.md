@@ -4003,3 +4003,5 @@ Testar TUDO, com muita calma, antes de dizer que está pronto ou de publicar: ca
 - 30/11/2026 14:42 · DONO: ideia ORÇAMENTO POR VALOR no Atacado — NA GAVETA (sem esboço): para um lojista, o dono monta um orçamento especial a partir do valor que ele tem (US$ 200, 300, 400…). Mapa (ideias) e Fila orcamento-por-valor-atacado.
 
 - 30/11/2026 14:48 · DONO: gostou das 3 propostas do orçamento por valor (Titan sugere a montagem e mostra o que sobra · validade pelo câmbio, com peças separadas se quiser · link/PDF de luxo no WhatsApp e "fazer de novo") — continua NA GAVETA; cuidado: sem duplicados na aba Atacado (refazer atualiza o que existe).
+
+- 30/11/2026 15:45 · DONO: ideia ARGUS REPARTIDO — NA GAVETA (sem esboço): um Argus só reparte a porta em pacotes que rodam juntos; o computador do dono ajuda quando estiver ligado (Linux no WSL, igual ao daqui); medida de tempo sempre numa máquina só; selo só com todos os pacotes; antes de valer, roda numa cópia lado a lado com o Argus de hoje até dar o mesmo resultado. Mapa (ideias) e Fila argus-repartido.
