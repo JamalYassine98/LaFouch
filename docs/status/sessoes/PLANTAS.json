@@ -1,7 +1,9 @@
 {
  "nome": "PLANTAS",
- "agora": "",
- "arquivos": [],
+ "agora": "Parte C: Projetos (work/argus/projetos)",
+ "arquivos": [
+  "work/argus/projetos"
+ ],
  "ultimas": [
   {
    "t": 1796045022.9279313,
@@ -28,5 +30,5 @@
    "r": "plano das plantas do site (34 telas, 7 lotes) enviado ao dono"
   }
  ],
- "leu": 1796049728.065057
+ "leu": 1796050480.7045686
 }

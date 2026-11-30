@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| PLANTAS | Parte C: Projetos (work/argus/projetos) | work/argus/projetos |
 
 ## Fila
 
