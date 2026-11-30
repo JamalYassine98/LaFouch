@@ -1,10 +1,12 @@
 {
  "nome": "PLANTAS",
- "agora": "Parte C: Projetos (work/argus/projetos)",
- "arquivos": [
-  "work/argus/projetos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796050634.7259398,
+   "r": "Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO"
+  },
   {
    "t": 1796045022.9279313,
    "r": "Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site"

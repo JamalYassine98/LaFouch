@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| PLANTAS | Parte C: Projetos (work/argus/projetos) | work/argus/projetos |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
@@ -267,6 +266,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 11:57 — PLANTAS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
 - 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nas 59 plantas do site (valida=aprovada nas 59); work/argus/plantas/site liberada
 - 30/11 11:44 — ESBOCO: origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
@@ -291,4 +291,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
 - 29/11 13:20 — IDEIAS: PARADA para troca de conta: tudo no main; ver work/ideias/CONTINUAR-AQUI.md (13:20)
 - 29/11 13:06 — IDEIAS: Sugestões com cores (anéis do cartão) e 32 px aprovadas — na Fila 34
-- 29/11 13:00 — IDEIAS: Página da peça de luxo APROVADA (12:58) → Fila 34 implementar (SITE); próximo: B2 telas do provador
