@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | gaveta: foto de perfil da cliente | docs/APP-MAPA.md |
 | PLANTAS | Parte C: 3 Projetos (mesa-112a, traco-ultima-linha, inicio-stella-cruz) | work/argus/projetos |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
