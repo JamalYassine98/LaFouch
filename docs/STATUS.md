@@ -238,6 +238,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
 - 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
 - 29/11 21:50 — ESBOCO: voz e fala dos 4 robôs: instalador e testes no PC (Downloads\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis
 - 29/11 21:30 — ESBOCO: fichas Titan/Lulinet/Laulinet aprovadas; atendentes com sacola; recado à IDEIAS sobre a Laulinet; recado da APP respondido (Argus Android = item 113)
@@ -260,6 +261,5 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 10:45 — IDEIAS: B1 v7 Lucien — esperando o dono
 - 29/11 10:25 — IDEIAS: B1 v6 refeita (Lucien) — esperando o dono
 - 29/11 10:16 — IDEIAS: B1 v5 da página da peça (ESTUDO §42) — esperando o dono
-- 29/11 10:10 — IDEIAS: B1 v4 da página da peça (ESTUDO §41) — esperando o dono
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
 - 28/11 18:36 — NUVEM: Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada.
