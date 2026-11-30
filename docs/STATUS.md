@@ -228,6 +228,7 @@
 - para **APP**: Diagnóstico (só leitura) dos 2 testes que barraram o APK: (1) 65e — tudo certo menos 'lados': ['fFaixas','3',1] → nas escolhas de faixa (Econômico · Intermediár
 - para **ESBOCO**: Porta completa do site (catalogo df36fb9, 30/11): comparador deu 141 achados, TODOS alarme falso de coisa que se mexe sozinha: (1) Mochi que pisca ao acaso em d
 - para **ESBOCO**: Dono 30/11 09:27 pediu para alinharmos o Argus. Proposta da IDEIAS (dono gostou, quer garantir que NÃO é emenda nem conflita com suas partes 1–3, bordas, tempo 
+- para **ESBOCO**: Parte A pronta (30/11): 18 Retratos do Mochi (site-descubra-o-grau e site-descubri-tu-graduacion, 9 temáticas) refotografados com o tempo de mentira via planta.
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
 - para **SITE**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
