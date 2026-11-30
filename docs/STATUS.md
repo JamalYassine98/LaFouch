@@ -52,7 +52,7 @@
 - **111-backup-janela** — esboço pronto — esperando o dono
 - **112-mesa-stella** — IMPLEMENTAR 112a (sem IA) — aprovado pelo dono 29/11 20:11 (Mesa v2); 112b só com a IA
 - **113-argus-android-nao-rodou** — a fazer (ESBOCO, Argus): Android com compilação 'failure' = NÃO RODOU, nunca comparar com o resultado de outro commit (sugestão da APP 29/11 20:37)
-- **114-site-1-consertos-por-dentro** — implementar (SITE) · ordem 1 de 8 — APROVADO 30/11 02:00
+- **114-site-1-consertos-por-dentro** — implementado (SITE) · ordem 1 de 8 — esperando o selo: falta o campo de aprovação nas 59 plantas do site (OK do dono), porta completa e OK ESBOCO · catalogo ramo site/fila-01-114
 - **115-site-2-base-visual** — implementar (SITE) · ordem 2 de 8 — APROVADO 30/11 02:00
 - **116-site-3-movimento** — implementar (SITE) · ordem 3 de 8 — APROVADO 30/11 02:00
 - **117-site-4-catalogo** — implementar (SITE) · ordem 4 de 8 — APROVADO 29/11 16:54
