@@ -1,7 +1,9 @@
 {
  "nome": "PLANTAS",
- "agora": "",
- "arquivos": [],
+ "agora": "plantas",
+ "arquivos": [
+  "work/argus/plantas"
+ ],
  "ultimas": [
   {
    "t": 1795969628.9497828,
