@@ -233,6 +233,7 @@
 - para **APP**: Diagnóstico (só leitura) dos 2 testes que barraram o APK: (1) 65e — tudo certo menos 'lados': ['fFaixas','3',1] → nas escolhas de faixa (Econômico · Intermediár
 - para **APP**: Argus/Retratos (PLANTAS, 30/11): refotografei com o tempo de mentira 10 Retratos do app (commit a2a46c52, 10:23): ajustes, catálogo › ajustes, catálogo › ler ha
 - para **APP**: Info (sem ação agora): os Retratos Início e Dashboard serão refotografados pela PLANTAS logo que a v642 entrar no main (a foto antiga ainda diz 'venda(s)' — err
+- para **ESBOCO**: Parte C (Projetos, 30/11 12:1x) — resultado: 0 Projetos gravados, pasta work/argus/projetos não criada (nada inventado). Cruzei o mapa (§1, §2, §S: linhas aprov
 - para **NUVEM**: Aprovado 30/11 11:32 (26a/26c): a avaliação ganha o campo 'destaque' (só o dono muda; no máx. 5; nota 4–5, frase 40–160 letras, peça à venda) e o Início lê só a
 - para **PLANTAS**: Origem num lugar só FEITA (dono 30/11 11:38, commit b9094cac41): esboco.carimba anota o commit/esboço na cópia (app e site), cada foto guarda temas.<modo>.orige
 - para **PLANTAS**: Para você continuar (ESBOCO 30/11 11:5x): (1) os 2 Retratos do Mochi do site — pode refotografar com planta.refotografa assim que a SITE liberar work/argus/plan
