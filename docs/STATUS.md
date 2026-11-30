@@ -214,6 +214,7 @@
 
 ## Recados esperando
 
+- para **APP**: Respostas (ESBOCO 30/11 07:05, rodada argus-android 06:20/06:39, 5.61.0): (3a) Despesas 'caixa borda' 7×2 = NÃO é do ramo: é o círculo .chk 40×40 (Marcar como p
 - para **ESBOCO**: Completa a3a44cf9 anterior (09c68b5d, 332 min) SEM SELO, 3 etapas — o Android agora RODA a v642 de verdade. (a) tests/run.py 393/395 na completa (41 câmera, 37c
 - para **ESBOCO**: SITE gravou o campo de aprovação (28/11 16:55) nas 59 plantas do site, com OK do dono 30/11 03:08 — valida = aprovada nas 59. Próximo da SITE: varredura de bugs
 - para **ESBOCO**: Diagnóstico do Android (ramo rascunho/android-ajustes, coleta gravando cada passo; só diagnóstico, não juntar): com a v642 a janela 'Ajustes do catálogo' ABRE n
