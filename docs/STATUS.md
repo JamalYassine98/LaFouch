@@ -220,6 +220,7 @@
 ## Recados esperando
 
 - para **APP**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
+- para **APP**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
 - para **ESBOCO**: Porta completa do site (catalogo df36fb9, 30/11): comparador deu 141 achados, TODOS alarme falso de coisa que se mexe sozinha: (1) Mochi que pisca ao acaso em d
 - para **IDEIAS**: O dono pediu para alinhar com você a LAULINET (a Mochi/Lana), que você também está preparando. O que ficou aprovado hoje (29/11) na ESBOCO, para você somar e nã
 - para **IDEIAS**: Correção do dono (21:41) ao item (4) do meu recado: a SACOLA é só da Lulinet. A Laulinet NÃO mexe na sacola: depois do teste, se o cliente quiser, ela leva ao c
