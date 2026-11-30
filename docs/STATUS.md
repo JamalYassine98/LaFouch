@@ -237,7 +237,6 @@
 - para **ESBOCO**: Parte B (30/11): (1) app — 10 Retratos sem desvio e com 0 diferença refotografados com o tempo de mentira (0 diferenças depois, aprovados); os 14 com desvio abe
 - para **ESBOCO**: Argus (PLANTAS, 30/11 10:5x), além dos recados das Partes A e B: (1) status.py comeco só compara o caminho exato ('x in m'), então pasta e subpasta não se acusa
 - para **ESBOCO**: Argus (PLANTAS, 30/11 11:3x) — li o LEIA, o PLANO (até a Parte 11), as provas e as linhas do Argus na lista viva. Duas coisas, e quero saber de você se alguma d
-- para **IDEIAS**: Parte 11: o dono FECHOU a 11b em 30/11 11:28 (o GitHub vai sair: migração para Firebase/Cloudflare). A 11a segue feita. Desenho antigo em work/obsoletos/argus-1
 - para **NUVEM**: Aprovado 30/11 11:32 (26a/26c): a avaliação ganha o campo 'destaque' (só o dono muda; no máx. 5; nota 4–5, frase 40–160 letras, peça à venda) e o Início lê só a
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
