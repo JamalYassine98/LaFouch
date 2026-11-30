@@ -156,7 +156,7 @@
 - **67-para-presente** — esboço pronto — esperando o dono
 - **68-destaque-da-semana-semp** — liberado com o 70 — é a parte 6 do COMO-FAZER-MARKETING-70.md (esboço 71)
 - **70-marketing-do-semp** — 'implementar' do dono 22/11 15:49 · setores aprovados 21:56 · COMO FAZER pronto: work/s435/implementar/COMO-FAZER-MARKETING-70.md (6 partes, a 6ª é o 68) · APP
-- **72-pc-estilo-made** — esboço pronto — esperando o dono
+- **72-pc-estilo-made** — obsoleto
 - **73-menu-enxuto-luxo** — aprovado 22/11 22:47 (08g) — espera o 'implementar' (SITE)
 - **73-setores-semp** — aprovado 22/11 21:56 — vai no item 70 (COMO-FAZER-MARKETING-70.md)
 - **73b-idioma-rodape** — aprovado 23/11 11:28 — espera o 'implementar' (SITE)
