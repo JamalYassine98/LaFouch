@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | troca planta → retrato (Argus, regras, mapa, Fila, sessão) | work/argus, CLAUDE.md, docs/APP-MAPA.md, docs/status/fila, docs/status/cabecalho.md, docs/status/sessoes, docs/SITE-COMO-FUNCIONA.md, tools, .github |
 
 ## Fila
 

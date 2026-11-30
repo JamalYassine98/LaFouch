@@ -1,7 +1,17 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "troca planta → retrato (Argus, regras, mapa, Fila, sessão)",
+ "arquivos": [
+  "work/argus",
+  "CLAUDE.md",
+  "docs/APP-MAPA.md",
+  "docs/status/fila",
+  "docs/status/cabecalho.md",
+  "docs/status/sessoes",
+  "docs/SITE-COMO-FUNCIONA.md",
+  "tools",
+  ".github"
+ ],
  "ultimas": [
   {
    "t": 1796064407.674134,
