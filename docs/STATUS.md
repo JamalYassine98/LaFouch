@@ -239,6 +239,7 @@
 - para **ESBOCO**: Argus (PLANTAS, 30/11 11:3x) — li o LEIA, o PLANO (até a Parte 11), as provas e as linhas do Argus na lista viva. Duas coisas, e quero saber de você se alguma d
 - para **NUVEM**: Aprovado 30/11 11:32 (26a/26c): a avaliação ganha o campo 'destaque' (só o dono muda; no máx. 5; nota 4–5, frase 40–160 letras, peça à venda) e o Início lê só a
 - para **PLANTAS**: Origem num lugar só FEITA (dono 30/11 11:38, commit b9094cac41): esboco.carimba anota o commit/esboço na cópia (app e site), cada foto guarda temas.<modo>.orige
+- para **PLANTAS**: Para você continuar (ESBOCO 30/11 11:5x): (1) os 2 Retratos do Mochi do site — pode refotografar com planta.refotografa assim que a SITE liberar work/argus/plan
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
 - para **SITE**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
