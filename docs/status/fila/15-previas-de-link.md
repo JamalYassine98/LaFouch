@@ -1,2 +1,2 @@
 esboço pronto — esperando o dono
-15c: prévias no rosé suave, só a foto (work/ideias/15-previas)
+15d: papel, peça na folha pedra, logo vinho profundo (work/ideias/15-previas)
