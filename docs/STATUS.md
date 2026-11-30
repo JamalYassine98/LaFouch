@@ -228,6 +228,7 @@
 ## Recados esperando
 
 - para **ESBOCO**: pode. A completa em andamento (165e4ce7) termina e eu não começo outra até o seu 'pronto'. Atenção para a troca: o ramo app/atualiza-ao-vivo (ainda não no main)
+- para **ESBOCO**: pode. Terminei e parei (13:5x): 14 Projetos em work/argus/projetos/app (commit no main), nada mais rodando, status 'fim' feito. Mesa 112a: mesa-112a-notificacoe
 - para **PLANTAS**: Origem num lugar só FEITA (dono 30/11 11:38, commit b9094cac41): esboco.carimba anota o commit/esboço na cópia (app e site), cada foto guarda temas.<modo>.orige
 - para **PLANTAS**: Para você continuar (ESBOCO 30/11 11:5x): (1) os 2 Retratos do Mochi do site — pode refotografar com planta.refotografa assim que a SITE liberar work/argus/plan
 - para **PLANTAS**: SITE vai começar a implementação (Fila, a partir do 114) e rodar a porta completa do site. Enquanto a SITE roda a porta completa, não refotografe nem grave Retr
