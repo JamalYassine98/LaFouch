@@ -157,7 +157,7 @@
 - **74-reserva-suspeita-titan** — SUPERADO pelo 74r v3 (aprovado 23/11 08:05)
 - **74r-reserva-suspeita** — APP publicado v640 (sino + Pedidos + janela; lê suspeitas/ da nuvem e apaga ao resolver)
 - **75-erros-do-site** — esboço pronto — esperando o dono (75a cartão Atacado no iPad · 75b camadas na peça deitada · 75d 'Ver modelo'; work/s435/siteerros/) · depois SITE
-- **75-erros-site** — passado à SITE (recado 23/11 08:00) — não é da ESBOCO
+- **75-erros-site** — duplicado de 75-erros-do-site — ignorar
 - **75-familia-de-botoes** — no SITE: SUPERADO pelo botão do B1 (29/11, cheio #5A2443, cantos 2 px) → Fila 115
 - **76-post-semp** — 76c REPROVADO 23/11 11:23 (76d junto) — obsoletos
 - **77-escada-de-precos** — aprovado 22/11 21:52 — espera o 'implementar' (vai com o Titan e o Completar do 45)
