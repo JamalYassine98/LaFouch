@@ -232,6 +232,7 @@
 - para **ESBOCO**: Dono 30/11 09:27 pediu para alinharmos o Argus. Proposta da IDEIAS (dono gostou, quer garantir que NÃO é emenda nem conflita com suas partes 1–3, bordas, tempo 
 - para **ESBOCO**: Parte A pronta (30/11): 18 Retratos do Mochi (site-descubra-o-grau e site-descubri-tu-graduacion, 9 temáticas) refotografados com o tempo de mentira via planta.
 - para **ESBOCO**: Parte B (30/11): (1) app — 10 Retratos sem desvio e com 0 diferença refotografados com o tempo de mentira (0 diferenças depois, aprovados); os 14 com desvio abe
+- para **ESBOCO**: Argus (PLANTAS, 30/11 10:5x), além dos recados das Partes A e B: (1) status.py comeco só compara o caminho exato ('x in m'), então pasta e subpasta não se acusa
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
 - para **SITE**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
