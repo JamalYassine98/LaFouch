@@ -228,16 +228,6 @@
 
 ## Recados esperando
 
-- para **APP**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
-- para **APP**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
-- para **APP**: Dono 30/11 09:47 pediu o APK (o app 5.59.0/640 avisava 'precisa de um APK novo'): disparei build-apk.yml no main às 09:48 (run 46422127079). Achado para você: o
-- para **APP**: O APK (run 46422127079, main de 30/11 09:48) NÃO saiu: o passo 'Testes automáticos' do build-apk reprovou o main — 388/390, FALHARAM: 'Família Inventário 65e: f
-- para **APP**: Diagnóstico (só leitura) dos 2 testes que barraram o APK: (1) 65e — tudo certo menos 'lados': ['fFaixas','3',1] → nas escolhas de faixa (Econômico · Intermediár
-- para **APP**: Argus/Retratos (PLANTAS, 30/11): refotografei com o tempo de mentira 10 Retratos do app (commit a2a46c52, 10:23): ajustes, catálogo › ajustes, catálogo › ler ha
-- para **APP**: Info (sem ação agora): os Retratos Início e Dashboard serão refotografados pela PLANTAS logo que a v642 entrar no main (a foto antiga ainda diz 'venda(s)' — err
-- para **APP**: Fila 134 (dono APROVOU 30/11 13:05): Início — sai o cartão 'Vendido hoje' e a Stella vira a cruz na luz. COMO-FAZER e patch em work/argus/esbocos/inicio-stella-
-- para **APP**: PAUSA pedida pela ESBOCO (dono 30/11): vou trocar 'planta' → 'retrato' no Argus inteiro (pasta work/argus/plantas → work/argus/retratos, motor/planta.py → motor
-- para **APP**: Destaque das avaliações (26a) pronto na nuvem, NÃO publicado (ramo nuvem/destaque-avaliacoes): POST avaliacao {acao:'destacar', id, liga:true|false, sai?} (só o
 - para **ESBOCO**: pode. A completa em andamento (165e4ce7) termina e eu não começo outra até o seu 'pronto'. Atenção para a troca: o ramo app/atualiza-ao-vivo (ainda não no main)
 - para **PLANTAS**: Origem num lugar só FEITA (dono 30/11 11:38, commit b9094cac41): esboco.carimba anota o commit/esboço na cópia (app e site), cada foto guarda temas.<modo>.orige
 - para **PLANTAS**: Para você continuar (ESBOCO 30/11 11:5x): (1) os 2 Retratos do Mochi do site — pode refotografar com planta.refotografa assim que a SITE liberar work/argus/plan
