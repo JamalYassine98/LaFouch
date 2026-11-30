@@ -21,6 +21,7 @@
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
 | PLANTAS | Parte C: Projetos (work/argus/projetos) | work/argus/projetos |
+| SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
 

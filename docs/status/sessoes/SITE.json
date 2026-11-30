@@ -1,7 +1,9 @@
 {
  "nome": "SITE",
- "agora": "",
- "arquivos": [],
+ "agora": "114 + ícone do menu: porta completa até SELO DADO",
+ "arquivos": [
+  "catalogo"
+ ],
  "ultimas": [
   {
    "t": 1796050373.4059393,
@@ -44,5 +46,5 @@
    "r": "Pendências parte 1 FECHADA: janelas 'Separado para você' e portal do atacado iguais à versão de 19/11 (fora os cartões novos). Site no ar 1795274857 (esboço 39). PRÓXIMA: parte 2 — provas das áreas sem medição (recibo, pedido pago, câmera do rosto por dentro, atacado por dentro, código por e-mail, Google) e suspeitos de código morto com imagem; depois parte 3 (ferramentas) e parte 4 (esboços Mochi e animação). No fim: lista única do que o dono precisa fazer e testar."
   }
  ],
- "leu": 1796050369.6719062
+ "leu": 1796050591.4329026
 }
