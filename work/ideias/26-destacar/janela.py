@@ -1,7 +1,7 @@
 # IDEIAS 26c · Avaliar a compra como TAREFA na janela de baixo (regra 16), por cima de Minha conta › Pedidos APROVADO (22c):
 # 1 a janela aberta · 2 o obrigado na própria janela (sem voltar sozinho) · 3 fechada: o pedido mostra "Opinião enviada" → esboco-26c-avaliar-janela.jpg
 import sys,os
-G22='/home/claude/lafouch/work/ideias/22-padrao-telas'; src=open(G22+'/roda-conta.py').read()
+G22='/home/claude/lf-sync/work/ideias/22-padrao-telas'; src=open(G22+'/roda-conta.py').read()
 exec(src[:src.index("def grava(prop,pre):")])
 AQ=os.path.dirname(os.path.abspath('/home/claude/lf-sync/work/ideias/26-destacar/janela.py')); AQ26=AQ
 JS=r"""(modo)=>{const st=document.createElement('style');st.textContent=`
