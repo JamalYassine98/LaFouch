@@ -4001,3 +4001,5 @@ Testar TUDO, com muita calma, antes de dizer que está pronto ou de publicar: ca
 - 30/11/2026 13:47 · DONO: ideia FOTO DE PERFIL DA CLIENTE — NA GAVETA (sem esboço): círculo do perfil na Minha conta abre a câmera do site (opcional); permissões separadas; termos de uso da imagem com consentimento claro; aparece direto nas avaliações (sem aprovação); a cliente tem autoridade total — removeu, o sistema OBRIGATORIAMENTE apaga a foto de tudo (perfil e avaliações). Mapa (ideias) e Fila foto-perfil-cliente.
 
 - 30/11/2026 14:42 · DONO: ideia ORÇAMENTO POR VALOR no Atacado — NA GAVETA (sem esboço): para um lojista, o dono monta um orçamento especial a partir do valor que ele tem (US$ 200, 300, 400…). Mapa (ideias) e Fila orcamento-por-valor-atacado.
+
+- 30/11/2026 14:48 · DONO: gostou das 3 propostas do orçamento por valor (Titan sugere a montagem e mostra o que sobra · validade pelo câmbio, com peças separadas se quiser · link/PDF de luxo no WhatsApp e "fazer de novo") — continua NA GAVETA; cuidado: sem duplicados na aba Atacado (refazer atualiza o que existe).
