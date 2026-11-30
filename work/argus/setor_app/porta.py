@@ -144,9 +144,7 @@ def roda(modo='rapida', so_telas=None):
             t = time.time(); b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav); ab = (time.time() - t) * 1000
             n = len(pg.evaluate(planta.TOCAVEIS)); soz = tempo.muda_sozinha(pg); b.close()
             lim = tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500; am = None
-            if ab > lim and tempo.porta_main():   # passou do limite: a mesma tela no main, nesta máquina (motor/tempo.py)
-                try: t = time.time(); bm, pm = planta._abre_tela(pw, tela, 'escuro', tempo.porta_main(), navegador=nav); am = (time.time() - t) * 1000; bm.close()
-                except planta.NaoAbre: am = None   # a tela não existe no main: sem comparação, vale só o limite
+            if ab > lim: am = tempo.abrir_main(pw, tela, nav)   # passou do limite: a mesma tela no main, nesta máquina (motor/tempo.py)
             lento, txt = tempo.abrir_lento(ab, lim, am)
             if txt: (it if lento else av_t).append('%s: %s' % (pl['tela'], txt))
             if soz > tempo.SOZINHA_MAX and conhecidos.tem(pl, 'tempo', 'muda sozinha'): av_t.append('%s: %sa tela muda sozinha sem parar (%d/s)' % (pl['tela'], conhecidos.CONHECIDO, soz)); continue

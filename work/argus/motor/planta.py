@@ -36,11 +36,11 @@ def _abre_tela(pw, tela, tema, porta, aparelho=aparelhos.DONO, navegador=None, *
     for k, p in enumerate(tela['passos'], 1):
         try: pg.evaluate(p)
         except Exception as e:   # a tela não chega onde a planta diz: é FALHA da tela (quem chama decide), nunca um erro que derruba a rodada
-            b.close(); raise NaoAbre('não abre como na planta (passo %d de %d): %s' % (k, len(tela['passos']), str(e).split('\n')[0].replace('Page.evaluate: ', '').replace('Error: ', '')[:160]))
+            b.close(); x = NaoAbre('não abre como na planta (passo %d de %d): %s' % (k, len(tela['passos']), str(e).split('\n')[0].replace('Page.evaluate: ', '').replace('Error: ', '')[:160])); x.passo = k; raise x
         abrir.anda(pg, 1000)   # foto: 1 s de mentira (sempre o mesmo); senão 1 s de verdade
     abrir.anda(pg, 500); return b, pg
 class NaoAbre(Exception):
-    """A tela da planta não pôde ser aberta pelos passos dela (ex.: um botão do caminho mudou de nome)."""
+    """A tela da planta não pôde ser aberta pelos passos dela (ex.: um botão do caminho mudou de nome). .passo = o passo que falhou."""
 def abre_ok(pw, pl, porta=None):
     """None se a tela da planta abre pelos passos; senão a frase do problema. A porta usa antes das etapas (28/11: o comparador
     quebrava com exceção em 'planta: não achei …' em vez de marcar FALHA)."""

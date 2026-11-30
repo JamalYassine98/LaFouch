@@ -16,6 +16,20 @@ def porta_main():
         _MAIN['porta'] = None if not m or m == sh('rev-parse', 'HEAD') else esboco.serve(esboco._monta('/tmp/argus_main_' + m[:12], m), PORTA_MAIN)
         _MAIN['commit'] = m[:9]
     return _MAIN['porta']
+def abrir_main(pw, tela, navegador):
+    """A mesma tela aberta no main, em ms. Se o main não chega lá (a tela mudou no commit conferido, ex.: o texto de um botão do
+    caminho), mede até o último passo que ele alcança e soma 1 s por passo que faltou — a mesma conta do limite. None = sem main."""
+    import time, planta
+    if not porta_main(): return None
+    p = list(tela['passos'])
+    while True:
+        t = time.time()
+        try: b, pg = planta._abre_tela(pw, dict(tela, passos=p), 'escuro', porta_main(), navegador=navegador)
+        except planta.NaoAbre as e:
+            if not getattr(e, 'passo', 0): return None
+            p = p[:e.passo - 1]; continue
+        ms = (time.time() - t) * 1000; b.close()
+        return ms + 1000 * (len(tela['passos']) - len(p))
 def abrir_lento(ms, limite, ms_main):
     """(é falha?, texto). ms_main = a mesma tela aberta no main nesta máquina (None = sem comparação)."""
     if ms <= limite: return False, ''
