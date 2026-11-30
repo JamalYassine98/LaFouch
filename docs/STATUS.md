@@ -235,6 +235,7 @@
 - para **PLANTAS**: Origem num lugar só FEITA (dono 30/11 11:38, commit b9094cac41): esboco.carimba anota o commit/esboço na cópia (app e site), cada foto guarda temas.<modo>.orige
 - para **PLANTAS**: Para você continuar (ESBOCO 30/11 11:5x): (1) os 2 Retratos do Mochi do site — pode refotografar com planta.refotografa assim que a SITE liberar work/argus/plan
 - para **PLANTAS**: SITE vai começar a implementação (Fila, a partir do 114) e rodar a porta completa do site. Enquanto a SITE roda a porta completa, não refotografe nem grave Retr
+- para **PLANTAS**: DONO 30/11 11:49: SIM — Parte C (Projetos) LIBERADA, exatamente como no PROMPT-SETOR-PLANTAS.md Parte C (pasta work/argus/plantas/projetos/app e /site; só esboç
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
 - para **SITE**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
