@@ -1,0 +1,84 @@
+
+@font-face{font-family:Fraunces;font-weight:100 400;src:url(/lx/fr400.woff2)}
+@font-face{font-family:Fraunces;font-weight:500 700;src:url(/lx/fr600.woff2)}
+:root{--papel:#F9F6F5;--tinta:#2A1F27;--cinza:#72656D;--vinho:#5A2443;--linha:#e0d5d2}
+#lxdemo,#lxdemo *{box-sizing:border-box;margin:0}
+#lxdemo{width:390px;height:844px;background:var(--papel);font:400 18px/1.5 Inter,sans-serif;color:var(--tinta);overflow:hidden;position:relative}
+#lxdemo .topo{display:block;width:390px;height:75px}
+#lxdemo .bar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px}
+#lxdemo .bar a{font:400 18px/1 Inter;color:var(--tinta);text-decoration:none}
+#lxdemo .bar .et{font-size:15px;color:var(--cinza)}
+#lxdemo .som{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+#lxdemo .som svg{width:24px;height:24px}
+#lxdemo .tela{display:none;padding:0 24px}
+#lxdemo .lana{display:flex;align-items:flex-start;gap:12px;margin:8px 0 24px}
+#lxdemo .lana img{width:92px;height:auto;flex:none;margin-left:-8px}
+#lxdemo .leg{padding-top:10px;font:400 20px/1.45 Inter;color:var(--tinta)}
+#lxdemo .ouve{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--cinza);margin:-8px 0 20px}
+#lxdemo .ouve i{display:flex;gap:3px;align-items:center;height:18px}
+#lxdemo .ouve i b{width:3px;border-radius:2px;background:var(--vinho)}
+h1{font:400 28px/1.25 Fraunces,serif;margin:0 0 20px}
+#lxdemo .quadro{background:#fff;border:1px solid var(--tinta);border-radius:2px;padding:20px;margin:0 0 24px;position:relative}
+#lxdemo .quadro p{margin:0 0 10px}.quadro p:last-child{margin:0}
+#lxdemo .quadro .mu{color:var(--cinza)}
+#lxdemo .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border-radius:2px;font:500 15px/1 Inter;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;border:0}
+#lxdemo .btn.p{background:var(--vinho);color:#fff}
+#lxdemo .btn.s{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+#lxdemo .btn svg{width:22px;height:22px}
+#lxdemo .nota{font-size:15px;color:var(--cinza);text-align:center;margin-top:4px}
+#lxdemo .op{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--linha);font-size:20px}
+#lxdemo .op:first-of-type{border-top:1px solid var(--linha)}
+#lxdemo .op.on{color:var(--vinho)}
+#lxdemo .op span{font-size:18px;color:var(--cinza)}
+#lxdemo .link{display:block;margin-top:20px;font-size:18px;color:var(--vinho);text-decoration:none}
+#lxdemo .lente{white-space:nowrap;position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--papel);padding:0 12px;font:500 15px/28px Inter;color:var(--tinta);letter-spacing:.04em}
+#lxdemo .frase{font:400 30px/1.3 Fraunces,serif;text-align:center;padding:40px 0}
+#lxdemo .ok{display:flex;align-items:center;gap:8px;font-size:18px;color:#2f6b47;margin:-8px 0 20px}
+#lxdemo .re{box-shadow:0 0 0 6px #2f6b4718,0 0 26px #2f6b4730}
+#lxdemo .dist{display:flex;justify-content:space-between;font-size:15px;color:var(--cinza);margin:-10px 0 24px}
+#lxdemo .dist b{color:#2f6b47;font-weight:500}
+#lxdemo .grau{font:400 72px/1 Fraunces,serif;text-align:center;margin:4px 0 8px}
+#lxdemo .faixa{text-align:center;color:var(--cinza);font-size:18px;margin-bottom:16px}
+#lxdemo .aj{display:flex;align-items:center;justify-content:center;gap:28px;margin-bottom:20px}
+#lxdemo .aj button{width:56px;height:56px;border:1px solid var(--tinta);border-radius:50%;background:none;font:300 28px/1 Inter;color:var(--tinta)}
+#lxdemo .aj .v{font-size:15px;color:var(--cinza);text-align:center;width:110px}
+#lxdemo .rec{display:flex;justify-content:space-between;align-items:flex-end;padding:16px 20px}
+#lxdemo .rec small{display:block;font-size:15px;color:var(--cinza)}
+#lxdemo .rec .g{font:400 32px/1 Fraunces,serif}
+#lxdemo .wa{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px;color:var(--tinta);text-decoration:none}
+#lxdemo .wa svg{width:22px;height:22px}
+
+#lxdemo .tela{display:block;position:absolute;left:0;right:0;top:0;padding:0 24px;opacity:0}
+#palco{position:relative}
+#lxdemo .lw{position:relative;flex:none;width:106px;height:88px;margin-left:-8px;display:block}
+#lxdemo .lw img{width:92px!important;margin:0!important;display:block}
+#lxdemo .boca{position:absolute;left:50.6%;top:73.5%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#8B2F63}
+#ap{position:absolute;left:240px;top:57px;width:133px}
+#ap img{width:133px;display:block}
+#ap .boca{left:63.7%;top:74.4%}
+#lxdemo .op3{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--linha);font-size:20px}
+#lxdemo .op3:first-of-type{border-top:1px solid var(--linha)}
+#comum .lana{min-height:130px;margin:8px 0 8px!important}
+#linha{position:relative;height:28px;margin:0 0 16px}
+#linha>*{position:absolute;left:0;top:0;margin:0!important}
+#comum{padding:0 24px}
+#lxdemo .tr{font-size:18px;color:var(--cinza);margin:-8px 0 16px;min-height:27px}
+#lxdemo .tr b{font-weight:400;color:var(--tinta)}
+#rip{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#2A1F27;opacity:0;pointer-events:none}
+#lxdemo .quadro{transition:none}
+
+#lxdemo{position:fixed;left:0;top:0;z-index:2147483000;background:#F9F6F5;font:400 18px/1.5 Inter,sans-serif;color:#2A1F27;overflow:hidden}
+#lxdemo h1{font:400 28px/1.25 Fraunces,serif;margin:0 0 20px}
+#lxdemo .mochi{width:106px;height:88px}
+#lxdemo .bdj{display:flex;justify-content:space-between;margin:0 0 20px;height:40px}
+#lxdemo .bdj i{width:40px;height:40px;border-radius:50%;border:1px solid #2A1F27;display:grid;place-items:center;font:500 13px/1 Inter;font-style:normal;color:#2A1F27;background:radial-gradient(circle at 35% 30%,#fff,#efe9ee 70%)}
+#lxdemo .bdj i.us{opacity:.35}
+#lxdemo .bdj i.vez{background:#5A2443;color:#fff;border-color:#5A2443}
+#lxdemo .voa{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid #2A1F27;background:radial-gradient(circle at 35% 30%,#fff,#e9e0e6 70%);box-shadow:0 6px 14px rgba(42,31,39,.18);z-index:5;opacity:0;pointer-events:none}
+#lxdemo #rec{display:none}
+
+#lxdemo #leg{flex:1 1 auto;width:auto;max-width:none;text-align:left;padding-top:10px;font:400 20px/1.45 Inter,sans-serif;color:#2A1F27;margin:0}
+#lxdemo p{text-align:left}
+#lxdemo .nota{text-align:center}
+#lxdemo .faixa{text-align:center}
+#lxdemo .bdj i{width:44px;height:44px;font-size:12px}

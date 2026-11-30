@@ -63,3 +63,5 @@
 - 29/11 13:04 dono: 'Excelente' para as cores nas sugestões; pediu mais espaço entre as peças → 32 px (esboço atualizado). Entra na Fila 34 (fatia 11).
 - 29/11 13:08 dono: como ficaria a regra única das bolinhas → esboco-bolinhas-regra-unica.jpg (hoje: destaque do site no ar 6/22 vinho; proposta: capa aprovada 8/16/24 branco translúcido, galeria e sugestões 8/16/24 tinta translúcida).
 - 29/11 13:14 dono: mostrar o vídeo hipotético → esboco-B1-video-hipotetico.jpg (quadro = foto do Lucien do Semp; som desligado no canto). Pediu também considerar o site inteiro: catálogo, Minha conta, pagamento.
+- 30/11 00:40 B2 provador parado: esboço pronto (luxo/esboco-B2-provador-1/2.jpg, b2-prop.js), esperando o dono.
+- 30/11 01:01 · B2 APROVADO (ver docs/FALTA-APROVAR). Próximo: C (movimento e toque do provador) ou guias e dúvidas.

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- IDEIAS 23 · a conversa da Lana na tela (roteiro aprovado 29/11 20:19 + fluidez 20:24). Esboço estático, 5 etapas: ?t=1..5 -->
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<style>
+@font-face{font-family:Fraunces;font-weight:100 400;src:url(../21-movimento/fraunces-latin-400-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:500 700;src:url(../../argus/motor/letras/site/fraunces-latin-600-normal.woff2)}
+:root{--papel:#F9F6F5;--tinta:#2A1F27;--cinza:#72656D;--vinho:#5A2443;--linha:#e0d5d2}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;background:var(--papel);font:400 18px/1.5 Inter,sans-serif;color:var(--tinta);overflow:hidden;position:relative}
+.topo{display:block;width:390px;height:75px}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px}
+.bar a{font:400 18px/1 Inter;color:var(--tinta);text-decoration:none}
+.bar .et{font-size:15px;color:var(--cinza)}
+.som{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+.som svg{width:24px;height:24px}
+.tela{display:none;padding:0 24px}
+.lana{display:flex;align-items:flex-start;gap:12px;margin:8px 0 24px}
+.lana img{width:92px;height:auto;flex:none;margin-left:-8px}
+.leg{padding-top:10px;font:400 20px/1.45 Inter;color:var(--tinta)}
+.ouve{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--cinza);margin:-8px 0 20px}
+.ouve i{display:flex;gap:3px;align-items:center;height:18px}
+.ouve i b{width:3px;border-radius:2px;background:var(--vinho)}
+h1{font:400 28px/1.25 Fraunces,serif;margin:0 0 20px}
+.quadro{background:#fff;border:1px solid var(--tinta);border-radius:2px;padding:20px;margin:0 0 24px;position:relative}
+.quadro p{margin:0 0 10px}.quadro p:last-child{margin:0}
+.quadro .mu{color:var(--cinza)}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border-radius:2px;font:500 15px/1 Inter;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;border:0}
+.btn.p{background:var(--vinho);color:#fff}
+.btn.s{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+.btn svg{width:22px;height:22px}
+.nota{font-size:15px;color:var(--cinza);text-align:center;margin-top:4px}
+.op{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--linha);font-size:20px}
+.op:first-of-type{border-top:1px solid var(--linha)}
+.op.on{color:var(--vinho)}
+.op span{font-size:18px;color:var(--cinza)}
+.link{display:block;margin-top:20px;font-size:18px;color:var(--vinho);text-decoration:none}
+.lente{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--papel);padding:0 12px;font:500 15px/28px Inter;color:var(--tinta);letter-spacing:.04em}
+.frase{font:400 30px/1.3 Fraunces,serif;text-align:center;padding:40px 0}
+.ok{display:flex;align-items:center;gap:8px;font-size:18px;color:#2f6b47;margin:-8px 0 20px}
+.re{box-shadow:0 0 0 6px #2f6b4718,0 0 26px #2f6b4730}
+.dist{display:flex;justify-content:space-between;font-size:15px;color:var(--cinza);margin:-10px 0 24px}
+.dist b{color:#2f6b47;font-weight:500}
+.grau{font:400 72px/1 Fraunces,serif;text-align:center;margin:4px 0 8px}
+.faixa{text-align:center;color:var(--cinza);font-size:18px;margin-bottom:16px}
+.aj{display:flex;align-items:center;justify-content:center;gap:28px;margin-bottom:20px}
+.aj button{width:56px;height:56px;border:1px solid var(--tinta);border-radius:50%;background:none;font:300 28px/1 Inter;color:var(--tinta)}
+.aj .v{font-size:15px;color:var(--cinza);text-align:center;width:110px}
+.rec{display:flex;justify-content:space-between;align-items:flex-end;padding:16px 20px}
+.rec small{display:block;font-size:15px;color:var(--cinza)}
+.rec .g{font:400 32px/1 Fraunces,serif}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px;color:var(--tinta);text-decoration:none}
+.wa svg{width:22px;height:22px}
+</style></head><body>
+<img class="topo" src="topo.png" alt="">
+
+<!-- 1 · CHEGADA -->
+<section class="tela" id="t1">
+ <div class="bar" style="margin:0 -24px"><a>‹ Início</a><span class="som"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></div>
+ <div class="lana"><img src="lana.png" alt=""><p class="leg">Oi, Maria! Eu sou a Lana. Vou te ajudar a descobrir o grau do seu óculos de leitura.</p></div>
+ <h1>Descubra o grau do seu óculos de leitura</h1>
+ <div class="quadro"><p>Serve só para ler de perto.</p><p><b style="font-weight:500">Não serve</b> para miopia, astigmatismo ou multifocal.</p><p class="mu">Não substitui a consulta.</p></div>
+ <button class="btn p"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Quero falar</button>
+ <button class="btn s">Prefiro tocar</button>
+ <p class="nota">Eu só escuto durante o teste. Nada é gravado.</p>
+</section>
+
+<!-- 2 · IDADE -->
+<section class="tela" id="t2">
+ <div class="bar" style="margin:0 -24px"><a>‹ Voltar</a><span class="et">Etapa 1 de 4</span><span class="som"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></div>
+ <div class="lana"><img src="lana.png" alt=""><p class="leg">Pra eu começar do jeito certo: quantos anos você tem?</p></div>
+ <div class="ouve"><i><b style="height:6px"></b><b style="height:14px"></b><b style="height:9px"></b><b style="height:16px"></b><b style="height:7px"></b></i>Estou ouvindo…</div>
+ <div class="op">Menos de 45<span>›</span></div>
+ <div class="op">45 a 49<span>›</span></div>
+ <div class="op">50 a 54<span>›</span></div>
+ <div class="op">55 a 59<span>›</span></div>
+ <div class="op on">60 ou mais<span style="color:#5A2443">›</span></div>
+ <a class="link">Prefiro não dizer</a>
+ <p class="nota" style="text-align:left;margin-top:12px">A idade só escolhe por onde começar. Não fica guardada.</p>
+</section>
+
+<!-- 3 · PREPARAR -->
+<section class="tela" id="t3">
+ <div class="bar" style="margin:0 -24px"><a>‹ Voltar</a><span class="et">Etapa 2 de 4</span><span class="som"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></div>
+ <div class="lana"><img src="lana.png" alt=""><p class="leg">Agora tire os óculos e segure o celular a um palmo do rosto.</p></div>
+ <div class="quadro re" style="height:250px;display:grid;place-items:center;text-align:center">
+  <div><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#2A1F27" stroke-width="1.2"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M21 37h6"/></svg>
+  <p style="margin-top:12px;font-size:22px;font-family:Fraunces,serif">Assim está ótimo!</p><p class="mu" style="font-size:15px">≈ 30 cm · um palmo</p></div></div>
+ <div class="dist"><span>Mais perto</span><b>● Na medida</b><span>Mais longe</span></div>
+ <button class="btn p">Estou pronta</button>
+ <p class="nota">A câmera só mede a distância. <a style="color:#5A2443">Fazer sem câmera</a></p>
+</section>
+
+<!-- 4 · MEDIDA -->
+<section class="tela" id="t4">
+ <div class="bar" style="margin:0 -24px"><a>‹ Voltar</a><span class="et">Etapa 3 de 4</span><span class="som"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></div>
+ <div class="lana"><img src="lana.png" alt=""><p class="leg">Lê pra mim o que está escrito no quadro.</p></div>
+ <div class="quadro" style="margin-top:8px"><span class="lente">LENTE +2.00</span><p class="frase">Leia a bula antes.</p></div>
+ <div class="ok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f6b47" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>“Leia a bula antes.” Leu certinho!</div>
+ <button class="btn s">Consigo ler</button>
+ <button class="btn s">Está embaçado</button>
+ <p class="nota">Pode falar quando quiser: “repete”, “mais devagar”, “letra maior”.</p>
+</section>
+
+<!-- 5 · RESULTADO -->
+<section class="tela" id="t5">
+ <div class="bar" style="margin:0 -24px"><a>‹ Início</a><span class="et">Etapa 4 de 4</span><span class="som"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></div>
+ <div class="lana" style="margin-bottom:12px"><img src="lana.png" alt=""><p class="leg">Pronto, Maria! O grau que mais combina com você é +1.75.</p></div>
+ <div class="grau">+1.75</div>
+ <p class="faixa">Faixa provável: +1.75 a +2.00<br>Na dúvida entre dois, fique com o menor.</p>
+ <div class="quadro rec"><div><small>Receitinha da Lana · 29/11/2026</small>Maria · para ler de perto</div><span class="g">+1.75</span></div>
+ <button class="btn p">Ver óculos +1.75</button>
+ <button class="btn s">Guardar meu grau</button>
+ <a class="wa"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.9L4 20z"/></svg>Mandar no WhatsApp</a>
+</section>
+<script>const t=new URLSearchParams(location.search).get('t')||'1';document.getElementById('t'+t).style.display='block'</script>
+</body></html>

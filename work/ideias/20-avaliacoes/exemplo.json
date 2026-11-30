@@ -1,0 +1,9 @@
+{"n":23,"media":4.8,"dist":[19,3,1,0,0],
+ "itens":[
+  {"nome":"EXEMPLO · Cliente A","cidade":"Asunción","nota":5,"via":"loja","data":"24/11","txt":"EXEMPLO de texto da cliente, com duas linhas para mostrar como fica um comentário de tamanho médio."},
+  {"nome":"EXEMPLO · Cliente B","cidade":"Ciudad del Este","nota":4,"via":"delivery","data":"19/11","txt":"EXEMPLO de texto curto."},
+  {"nome":"EXEMPLO · Cliente C","cidade":"Encarnación","nota":5,"via":"loja","data":"12/11","txt":""},
+  {"nome":"EXEMPLO · Cliente D","cidade":"Luque","nota":5,"via":"delivery","data":"08/11","txt":"EXEMPLO de texto da cliente."},
+  {"nome":"EXEMPLO · Cliente E","cidade":"Asunción","nota":3,"via":"loja","data":"02/11","txt":"EXEMPLO de avaliação com nota 3, para mostrar que as notas baixas também aparecem."},
+  {"nome":"EXEMPLO · Cliente F","cidade":"San Lorenzo","nota":4,"via":"loja","data":"28/10","txt":"EXEMPLO de texto da cliente."}
+ ]}

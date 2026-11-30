@@ -63,3 +63,40 @@ do estudo de luxo (work/ideias/16-padrao-luxo/ESTUDO.md §24–§39) e dos aprov
 - Vídeo da peça: som no canto superior direito (concordado 13:20; o esboço ainda mostra embaixo).
 - Ordem combinada depois disso: provador (B2) → catálogo → sacola + pagamento → Minha conta (cada parte: inventário → desenho, com fundamento).
 - O dono avisou todas as sessões com o prompt de "guardar tudo" (13:23).
+
+## 29/11 14:45 — nova conta (IDEIAS)
+- Esta conta só LÊ o GitHub (push negado): tudo abaixo está só na cópia local até alguém enviar. status.py precisa de LF_RAIZ=<pasta do clone>.
+- AVALIAÇÕES (work/ideias/20-avaliacoes): inventário aprovado 14:13 (foto da cliente = estudo à parte); página da peça v5 — seção à vista, sem barras, sem selo em cada uma, ordem linhas → vídeo → Avaliações → sugestões; dono 14:41 "até agora está tudo perfeito" (confirmar se é APROVADO). Próximo: bloco no Início.
+- Vídeo da peça: estudo e proposta hipotética em ESTUDO §45 (pausa obrigatória — WCAG 2.2.2; som + pausa no canto de cima).
+- Regra nova (dono 14:41): todo estudo guarda "Aprendizados para o Semp" no ESTUDO.md.
+- 14:46 dono APROVOU Avaliações v5 (lista viva atualizada local). Começada a parte Movimento/vídeo/acessibilidade: inventário em 21-movimento/inventario-movimento.jpg (esperando o dono).
+
+## 29/11 18:30 — onde paramos (IDEIAS, conta só de leitura no GitHub: nada disto foi enviado)
+- APROVADOS hoje à tarde: Avaliações v5 (20-avaliacoes) · movimento/vídeo/acessibilidade (21-movimento: camadas descem do topo com ✕ na sacola, fundos papel/papel claro, cinza #72656D, recorte das fotos, vídeo cinema com ícone único, família do som) · revisão tela a tela JUNTO com o dono (22-padrao-telas): catálogo (22a) e sacola→entrega→pagamento (22b). Lista viva atualizada (local).
+- Próximo: Minha conta (mapa do hoje → esboço), depois as ferramentas (Mochi: botão "Começar" fora do padrão, formato, provador, guias, dúvidas).
+- Regras novas: estudos sempre com "Aprendizados para o Semp" (ESTUDO §44–§49); nomes de peça conferidos pelo Semp (§49); dicionário único de cores.
+
+## 29/11 18:50 · Minha conta: esboço pronto (aguarda aprovação)
+- 22-padrao-telas/conta.js + roda-conta.py → esboco-22c-minha-conta-celular.jpg (os 17 itens do mapa inventario-conta.jpg aplicados).
+- Próximo: ferramentas (botão "Começar" da Mochi, formato, provador, guias, dúvidas), cada uma com mapa → esboço.
+
+## 29/11 19:38 · Minha conta APROVADA (Sair à direita, opção B). Próximo: ferramentas, começando pelo botão "Começar" da Mochi (mapa → esboço).
+- 19:45 · 23-ferramentas: mapa da Mochi (abertura) pronto → inventario-mochi.jpg (13 pontos; ponto 4 = dono decide a fala). Abre com [data-gzopen]; botão #gzcom.
+- 19:50 · Mochi: esboço pronto → 23-ferramentas/mochi.js + roda-mochi.py → esboco-23a-mochi-celular.jpg (ponto 4 = legenda sem caixa, escolha do dono). A voz da Mochi é a do navegador (speechSynthesis): mudar a fala não custa gravação.
+- 19:55 · Dono: a Mochi agora se chama LANA (nome verdadeiro Laulinet); ele vai reformular a Lana inteira (animação e criatividade). Esboço 23a refeito com escala de letra única (título 24, textos 15, botão 13 caixa alta).
+- 20:00 · Lana v3: o vão vinha do site reservar 4,6 linhas para a fala (#gzc padding-top fixo) → na proposta o espaço acompanha a fala de agora. O aviso É O QUADRO DO CONSULTÓRIO para onde a Lana aponta (dono 19:52): fica, branco, moldura fina tinta, cantos 2 px.
+- 20:10 · Estudo do teste inteiro do grau: 23-ferramentas/percorre.py (fotos em hoje/) → estudo-grau-hoje.jpg (12 pontos). Próximo: refinar os conceitos com o dono antes de qualquer esboço.
+- 20:15 · Dono: a Lana (Laulinet) vai ser IA → mais liberdade na conversa. Proposto "a IA conversa, a régua mede" (ESTUDO §54).
+- 20:20 · Roteiro da conversa da Lana → 23-ferramentas/ROTEIRO-LANA.md (7 etapas, régua fixa: partida pela idade, passos de 0,50 e ajuste de 0,25, 1 confirmação; 5 a 8 perguntas). Aguarda o dono.
+- 20:25 · 7 ideias de fluidez aprovadas e postas no ROTEIRO-LANA.md. Próximo: aparência da conversa na tela (esboço), com texto 18 e botões 56 px.
+- 21:00 · Esboço da conversa da Lana na tela → 23-ferramentas/conversa.html + roda-conversa.py → esboco-23b-conversa-lana.jpg (5 etapas). Aguarda o dono.
+- 21:45 · Vídeo da conversa inteira → 23-ferramentas/conversa-anim.html + conversa-anim.js (F(t) quadro a quadro) + grava-conversa.py → esboco-23c-conversa-lana.mp4 (58 s, 30 fps, sem som). Aguarda o dono.
+- 22:00 · Conversa v2 (dono 21:41): pergunta perto/longe, falas mais humanas, Lana aponta para o quadro, boca animada, logo oficial do WhatsApp (Simple Icons, verde #25D366) → esboco-23c-conversa-lana.mp4 (74 s) + ROTEIRO-LANA.md atualizado.
+- 22:30 · Conversa v3 com a LANA DE VERDADE: 23-ferramentas/lana-real/ (expoe.py só na cópia do kit /tmp/kitsite; demo-body.html + demo.css + demo.js; grava.py com relógio controlado do Playwright = quadro a quadro exato) → esboco-23d-conversa-lana-real.mp4. Lana em cima (quadro livre), tchau, ajusta os óculos, joinha, pega a lente na bandeja e lança no quadro, ponteiro mira a frase, sim com a cabeça, inclina ao acalmar, palminha, comemora; sem WhatsApp; Luna por trás. O v2 (foto parada) é superado.
+- 22:48 · DONO APROVOU a conversa 23d (Lana de verdade). 23a/23b/23c em work/obsoletos/ideias-23/. Próximo: ferramentas que faltam — formato, provador, guias, dúvidas (mapa → esboço). Fila do status.py não atualizada: esta conta só lê o GitHub.
+- 00:22 (30/11) · CORREÇÃO do dono: o "Descubra seu formato" já foi SUBSTITUÍDO pelo PROVADOR (19-provador, parte 1 aprovada 28/11 23:50: a câmera lê formato e tamanho em ~2 s, sem os 6 desenhos). O mapa dele já existe e está aprovado (19-provador/luxo/inventario-A2-provador.jpg, 29/11 09:45). Próximo = B2 (provador parado) com os 19 itens + aprovados de 29/11. Rascunho 23-ferramentas/formato/ descartado.
+- 00:40 · Provador B2 (parado) → 19-provador/luxo/b2-prop.js + b2.py → esboco-B2-provador-1.jpg e -2.jpg (8 estados, HOJE aprovado × PROPOSTA com os REFAZ do mapa A2 + aprovados de 29/11). Aguarda o dono.
+- 00:45 · Provador B2 v2: sem coração, Comparar automático (5 fotos: 4 que combinam + 1 provada), "Comparar ›" na folha. Aguarda o dono.
+- 00:55 · Provador B2 v3: fileira única (Esta peça · Você viu · Combinam · Outras), título "Deslize para provar", Comparar com "Tirar". Aguarda o dono.
+- 01:01 · Provador B2 APROVADO. Próximo da revisão: guias e dúvidas (mapa → esboço); depois a parte C do provador (movimento). Fila: esta conta só lê o GitHub.
+- 30/11 01:20 · Vídeo "Ver a peça" sobe de baixo → work/ideias/19-provador/luxo/esboco-B2-ver-a-peca-sobe.mp4 (sobe/fotos.py + video.py; 0,7 s na curva aprovada, linha vinho na borda da frente, conteúdo 250 ms depois; "‹ Provador" some o conteúdo em 200 ms e desce). Aguarda o dono.

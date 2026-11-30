@@ -88,3 +88,7 @@ Comparador no PC e no tablet: 0 falhas novas. As diferenças são só três: o m
 - **Jeito natural:**
   - uma regra só, a da família "linha com ›", serve ao menu e à busca;
   - a cor da busca sai no mesmo passo.
+
+## 29/11 15:07 (IDEIAS, dono) — vídeos de movimento do 05 foram para work/obsoletos/ideias-05/
+- O movimento 'cresce do botão' (05) foi superado pelo 08k/61c (camada vem do lado do botão, 23/11). Os vídeos esboco-05c-bf-* mostravam o movimento antigo e o menu antigo (superado pelo 08g, menu enxuto). Continua valendo do 05: a parte de TEMÁTICA (as camadas leem as variáveis do tema) e a setinha › cinza.
+- Dono 15:07 recomenda as camadas abrirem DE CIMA PARA BAIXO, com o ✕ no mesmo lugar — esboço novo em work/ideias/21-movimento.

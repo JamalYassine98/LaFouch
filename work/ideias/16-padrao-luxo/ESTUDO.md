@@ -430,3 +430,116 @@ Texto do bloco = o mesmo dos cartões aprovados do início: nome + frase + "Cor 
 - Minha conta › Pedidos: pedido "Entregue" ganha "Avaliar a compra ›" (aprovado 16–17/11). App › Site › Avaliações: "Para revisar" e "Publicadas" (o dono modera; 58g).
 **Pesquisa:** 95% usam avaliações (Baymard); a distribuição pesa mais que os textos e as barras devem filtrar ao tocar; nota alta com poucas avaliações gera desconfiança; as negativas aumentam a confiança; fotos dos clientes ajudam. Luxo: Moscot mostra (nota + resumo), JMM e Madë não na página da peça; a Madë (referência do dono) tem no início o bloco "Quem usa, aprova!" com uma avaliação + a peça.
 **Proposta:** (1) na página da peça a seção vira a 5ª linha ⌄ "Avaliações · 4,8 (23)" no ambiente aprovado; barras que filtram; 3 mais recentes + "Ver todas" na janela de baixo; foto opcional da cliente; a nota só aparece com 5+ avaliações (antes: "Seja a primeira a contar" calmo, sem estrelas vazias). (2) No início: NÃO estrelas em cada cartão (poucas avaliações por peça = desconfiança); SIM um bloco só de avaliações verdadeiras das peças do momento (o dono escolhe "destacar" em Site › Avaliações), cada uma com a peça, nome, cidade, texto e "Compra verificada". Nunca avaliação inventada.
+
+**§44 — o que o dono decidiu depois (29/11 14:13–14:36; vale mais que a proposta acima):** foto da cliente fica para um estudo à parte (Minha conta, política de privacidade — Lei 7593/2025, plena em nov/2027 —, e a promessa das câmeras: nada sai do celular). Avaliações NÃO são retráteis: seção sempre à vista. SEM barras 5★…1★ e sem filtro (poucas avaliações por peça; luxo mostra só nota e número). SEM selo "Compra verificada" em cada uma (só quem comprou avalia; o resumo "N avaliações de quem comprou" diz uma vez). Ordem da página: linhas → vídeo → Avaliações → "Você também pode gostar". "Ver todas" = tela própria (lista longa = lugar). Esboço: work/ideias/20-avaliacoes (v5).
+**Aprendizados para o Semp (avaliações):** (1) prova de confiança fica à vista, nunca escondida; (2) com volume baixo, menos números = mais confiança (nota só com 5+); (3) um selo que aparece em tudo não distingue nada — diga a regra uma vez; (4) não mostrar dado da cliente que não ajuda a decidir (jeito de entrega).
+
+## §45 · Vídeo da peça: como apresentar e integrar ao ambiente (dono 29/11 14:41: "hipoteticamente, como o vídeo seria apresentado e integrado para ficar parte do ambiente? estude mais marcas de luxo, Apple e lojas de óculos; SEMPRE guardar os aprendizados para alimentar o Semp")
+**O que as fontes dizem:**
+- Apple (apple.com): vídeos que tocam sozinhos quando aparecem na tela, sem barra de controles, com UM botão pequeno de tocar/pausar no canto; a equipe da Apple desliga o movimento de fundo quando o aparelho pede "reduzir movimento" (WebKit, "Responsive Design for Motion").
+- iPhone/Safari (WebKit, "New video policies for iOS"): vídeo mudo pode tocar sozinho e pausa sozinho quando sai da tela; se ganhar som sem o toque da pessoa, ele pausa.
+- Acessibilidade (WCAG 2.2.2, nível A): movimento que começa sozinho, dura mais de 5 s e divide a tela com outro conteúdo PRECISA de um jeito de pausar — vale para vídeo curto que repete em laço. Sem pausa = falha.
+- Reduzir movimento: com "reduzir movimento" ligado, mostrar a imagem parada (pôster) e tocar só com o toque; erro comum é tirar as transições e deixar o vídeo rodando.
+- Baymard (vídeo na página do produto): 41% procuram vídeo e, para eles, faz grande diferença para imaginar a peça na própria vida; vídeo longe da galeria é difícil de achar — o ideal é estar NA galeria e, se quiser, repetido mais abaixo.
+- Óculos de luxo: Oliver Peoples e Gentle Monster tratam o vídeo como FILME de campanha (história, elenco, diretor), em páginas de campanha — não como demonstração; Gentle Monster leva a mesma linguagem para loja, embalagem e site (um sistema só: produto, espaço, estilo, campanha, serviço).
+**Proposta (hipotética) para a LaFouch — o vídeo como parte do ambiente:**
+1. Dois papéis, dois lugares: o que é informação da peça (girar, ver de todos os lados) já está na galeria como 360°; o vídeo de baixo é o FILME (clima, a peça no rosto em movimento). Não repetir o filme na galeria.
+2. Mesmo ambiente: filmado no cenário do Semp (B ponte, padrão de foto 3/4, luz quente), mesma largura da galeria, sem caixa nem borda, com 48 px acima e abaixo; o primeiro quadro é IGUAL à foto parada (sem tela preta piscando).
+3. Toca só quando aparece (metade na tela), mudo, em laço curto (6–10 s), para quando sai da tela; entra com a mesma curva e o mesmo tempo de todo movimento do site.
+4. Controles: um grupo só no canto de cima à direita (onde já ficou o som, aprovado 13:20): pausar/tocar e som, círculos translúcidos de 44 px — a pausa é obrigatória (WCAG 2.2.2).
+5. Reduzir movimento ou economia de dados: fica a foto parada com o botão de tocar; arquivo leve (720p, pôster em webp).
+6. Uma legenda curta embaixo, na letra da página, cinza, 13 px (ex.: "Lucien em âmbar") — como etiqueta de museu; sem título de seção.
+**Aprendizados para o Semp (vídeo):** o vídeo é filme, não anúncio; mesmo cenário, luz e paleta das fotos; laço curto sem corte brusco; começar e terminar no mesmo quadro; sem texto em cima; pensar que a maioria vê SEM som.
+Fontes: webkit.org (políticas de vídeo do iOS; Responsive Design for Motion) · w3.org WCAG 2.2 Understanding 2.2.2 · baymard.com (Embedding product page videos) · oliverpeoples.com (campanhas) · materiais sobre Gentle Monster (PSSCS).
+
+## §46 · Dois fundos: de olhar e de usar (dono 29/11 15:20–15:21: o creme rosé é "lindo para capa de revista, mas horroroso pros botões"; concordou com os fundamentos "porque vi isso sendo aplicado")
+- **Regra:** o fundo diz o que a superfície é. Creme rosé (papel #F4EEEC) = de OLHAR: capa, campanha, história da peça, fotos do ambiente do Semp. Branco quente (#FFFCFB) = de USAR: camadas (menu, busca, conta, sacola), campos, sacola, pagamento, listas. O topo acompanha a camada aberta (a camada é a continuação do topo).
+- **Por quê:** botões, campos e o vinho cheio têm mais contraste no branco (vinho sobre rosé é da mesma família e embola); Apple, Hermès, Cartier e Jacques Marie Mage deixam a parte de comprar em branco e guardam cor/textura para imagem e campanha.
+- **Aprendizados para o Semp:** o fundo colorido é da foto/campanha, não da interface; peças de campanha podem usar o creme rosé como "papel de revista"; tudo que tem botão vive no branco.
+- Também decidido (15:20): o ✕ de toda camada fica SEMPRE onde está a sacola (um lugar só para fechar); ao abrir, logo, ícones e flutuantes somem (foco, como a Apple).
+
+## §47 · Por que a Apple, a Madë e as casas de luxo não têm conflito entre fundos (dono 29/11 15:54: "estuda, por favor")
+- **Apple:** a página alterna faixas de branco puro (#FFFFFF), um cinza muito claro levemente azulado (#F5F5F7, o "parchment") e preto; o botão secundário usa um quase-branco (#FAFAFC). A diferença entre o branco e o #F5F5F7 é mínima — só o bastante para dar ritmo. Todos são da MESMA família (neutros frios, quase sem cor): muda a claridade, nunca a cor.
+- **Madë (madeglasses.com, conferido 27/11, §16):** página cinza claro (#F0F0F0) com o painel da peça em branco; as fotos de modelo com parede cinza/oliva fria. Tudo frio, tudo junto (ESTUDO §16: "cada marca escolhe UMA família e não sai dela" — Lindberg neutro quente, JMM areia, Madë fria).
+- **O que causa o nosso conflito:** o creme rosé é um neutro QUENTE e com cor (matiz 15°, saturação 27%); o branco quente #FFFCFB é quase sem cor. Ao lado do creme, ele parece frio: o olho lê troca de COR, não de claridade. Na Apple e na Madë o fundo base é quase sem cor, por isso o branco ao lado não destoa.
+- **Regra para a LaFouch (o mesmo princípio):** uma família só, a do creme rosé, em dois degraus de claridade com o MESMO matiz: papel #F4EEEC (olhar) e papel claro #F9F6F5 (usar: topo e camadas). Muda só a claridade, como Apple (#F5F5F7 → #FFFFFF) e Madë (#F0F0F0 → #FFFFFF).
+- **Aprendizados para o Semp:** fotos e campanhas na mesma temperatura do site (quente); nunca misturar um branco frio ou um cinza azulado com o creme; superfícies diferentes = mesmo tom, outra claridade.
+
+**§45 — decidido pelo dono (29/11 16:12–16:19):** UM ícone pequeno e translúcido no canto de cima (II tocando · ▶ pausado), como Apple e Oliver Peoples; tocar no próprio filme também pausa (costume do Instagram); nada no centro da imagem (o ▶ grande no meio é linguagem de rede social e cobre o rosto e a peça); sem botão de som; nome invisível para leitor de tela; só toque sem arrastar.
+**Aprendizado para o Semp:** filmes pensados para ver sem som, com o rosto e a peça longe do canto de cima à direita (onde fica o ícone).
+**§45 — som (dono 16:25):** o botão de som só aparece quando o filme tem som (o Semp marca "com som" no app); o filme sempre começa mudo e o som só liga com o toque. Família "som" (proposta 21f): o mesmo ícone (traço fino 1,4, como os outros ícones) para o filme, a Mochi e a Luna; sempre no canto de cima à direita da superfície; no papel sem círculo, sobre imagem círculo translúcido; a escolha da cliente é lembrada uma vez para Mochi e Luna.
+
+## §48 · Mylan (mmylan.com, concorrente no Paraguai) — prints do dono 29/11 16:51
+- O que eles fazem: fundos cinza-claro e branco frios (topo, faixa cinza com "Home › Catálogo"), botões de contorno genéricos, ☰ numa caixa com borda, barra escura fixa embaixo (início, conta, coração, carrinho) + WhatsApp verde grande; no catálogo com o filtro "Mujeres", a página mostrou "No se encontraron productos".
+- O que está bom e serve de alerta para nós: a foto de capa é forte (rosto, armação no olho, luz quente).
+- Dono: antes via a Mylan como referência superior; agora sente o nosso ambiente "MUITO mais luxuoso". Por quê: uma família de cor com identidade (papel/pedra/vinho), nomes do Semp, nada de caixa de app, um movimento só.
+- Aprendizado para o Semp: o que nos separa da loja comum é o SISTEMA (cor, letra, movimento, palavras) somado a fotos fortes; sem a foto forte, o sistema sozinho não basta — as fotos do Semp precisam estar no nível da capa deles ou acima.
+
+## §49 · Nomes das peças e das cores: o Semp CONFERE antes de dar (dono 29/11 16:54)
+- Achado do dono: alguns nomes do esboço existem como modelos REAIS de outras marcas (ex.: "Juliette" ≈ o Juliet da Oakley; "Céleste" é peça da Madë, §41). Nome de peça precisa ser lindo E livre.
+- **Conferência do Semp antes de dar um nome:** (1) buscar "nome + óculos / gafas / eyewear / sunglasses" e nos catálogos das marcas de referência e concorrentes (Oakley, Ray-Ban, Persol, Oliver Peoples, JMM, Moscot, Gentle Monster, Madë, Mylan…); se já for nome de modelo, troca; (2) soar bem e não ter sentido ruim em português e espanhol; (3) único na LaFouch (nunca repetir); (4) combinar com o formato e o clima da peça.
+- **Cores: um dicionário só da casa.** A mesma cor = o MESMO nome em todas as peças (ex.: preto = Ônix; dourado = Ouro; transparente = Cristal). Cada nome tem a sua definição ("Âmbar" = tartaruga clara ou lente âmbar; "Conhaque" = tartaruga escura), e o Semp só cria nome novo quando aparece um tom que o dicionário não tem. O nome da cor segue o tom que domina (acetato + lente), nunca a estampa.
+- No esboço do catálogo, os nomes que faltavam eram provisórios e NÃO foram conferidos: valem só para ver o desenho.
+
+## §50 · Minha conta (29/11)
+- Nome da marca: sempre "La Fouch", separado (nunca "LaFouch") em textos que o cliente lê.
+- Ação de encerrar fica na mesma linha da coisa que ela encerra (padrão de linha de configuração: rótulo à esquerda, ação em texto à direita); a linha já diz o objeto, então o botão pode ser só "Sair".
+- Botão principal em telas de formulário: 44 px de altura basta; 56 px pesa demais numa tela calma.
+- Tela vazia sempre explica o que vai aparecer ali e quando (ex.: Cartões de desconto).
+
+### Aprendizados para o Semp
+- Ao escrever qualquer texto, usar "La Fouch" separado.
+- Ações de sessão (Sair) agrupadas com a conta que encerram, à direita.
+
+## §51 · Lana (antiga Mochi) e escala de letra (29/11)
+- O dono achou estranho misturar letras muito pequenas (13) com muito grandes (28) na mesma tela curta: numa tela de ferramenta, usar no máximo 3 tamanhos (título 24, texto 15, botão 13 em caixa alta).
+
+### Aprendizados para o Semp
+- A personagem do teste de leitura se chama Lana (nome verdadeiro Laulinet); nunca mais "Mochi".
+- Telas curtas: poucos tamanhos de letra; o contraste vem do peso e da cor, não de tamanhos extremos.
+
+- Lana: o aviso é o "quadro do consultório" para onde ela aponta (é cenário, não caixa decorativa). Antes de tirar uma caixa, perguntar se ela conta uma história.
+
+## §52 · A aba da Lana: amor em vez de luxo? (29/11 19:54)
+Pergunta do dono: a Lana ajuda pessoas de mais idade a descobrir o grau; a aba deve ser mais "amor" que "luxo"?
+- Hermès (jan/2026) pôs ilustrações feitas à mão por uma artista (Linda Merad) no próprio e-commerce, com personagens brincalhões guiando a navegação; a imprensa chamou de "o luxo máximo" e de ligação emocional online (Fast Company, Domus, Buro247). Calor e brincadeira não brigam com luxo: o luxo está no cuidado e no feito à mão.
+- Warby Parker vende o teste de visão como "fácil, acessível e até divertido"; a Apple elogiou a simplicidade.
+- Pessoas de mais idade (NN/g, Smashing, revisões científicas): letra de 16 px ou mais, entrelinha 1,4 ou mais, contraste 4,5:1, alvos de toque maiores que 44 px (maiores ainda depois dos 70), simplificar, deixar a pessoa aumentar a letra, sem sons que assustam. Toque funciona melhor que mouse para eles.
+- Conclusão: a casa é a mesma (topo, cores, letras), mas a sala da Lana é aconchegante. Aqui a regra de tamanhos muda: texto 18, botão 56 px, uma coisa por tela, sem pressa.
+
+### Aprendizados para o Semp
+- Amor e luxo não são opostos: o luxo pode ser caloroso (Hermès). O que define luxo é cuidado, não frieza.
+- Para quem tem mais de 40/60 anos, o padrão de letra e botão é MAIOR que o do resto do site — é cuidado, não exceção ao padrão.
+- Personagem que guia deve ser desenhada por ilustrador/animador de verdade (Hermès encomendou a uma artista), não por código.
+
+## §53 · Estudo do "Descubra o seu grau" inteiro (29/11 20:10) — estudo-grau-hoje.jpg
+- Percorri o teste no simulador (percorre.py): 41 telas; com grau baixo, 36 perguntas (começa em +3.00, desce 0,25 por vez, 2–3 confirmações por lente). Promete "em 1 minuto".
+- Já é muito bom: frases da vida real no quadro, o quadro como "lente" com o grau, câmera que só mede distância e confere a luz, QR do computador para o celular, resultado com faixa provável e "na dúvida fique com o menor", voz com legenda.
+- Problemas para o público de mais idade: teste longo, não pergunta a idade (melhor ponto de partida), botões que parecem desligados enquanto a Lana fala, letras de ≈10 px, progresso em 16 bolinhas pequenas.
+
+### Aprendizados para o Semp
+- Antes de propor, percorrer a ferramenta inteira: metade das ideias "novas" já existia (frases da vida real).
+- Em teste para pessoas de mais idade, o cansaço é o maior inimigo: menos perguntas vale mais que qualquer enfeite.
+
+## §54 · A Lana como IA (Laulinet) no teste do grau (29/11 20:12)
+- Dono: a Lana vai virar IA, então a conversa pode ser muito mais fluida.
+- Princípio proposto: "a IA conversa, a régua mede". A conversa (voz, ritmo, explicação, dúvidas) fica com a IA; a medida do grau segue um caminho fixo e conferido, igual para todos, para o resultado ser confiável.
+- Botões grandes continuam como plano B (barulho, vergonha de falar, sem microfone).
+- Limites que não mudam: não substitui o oftalmologista, nada de diagnóstico; câmera e voz sem gravar e com aviso claro (lei de dados do Paraguai 7593/2025).
+
+### Aprendizados para o Semp
+- IA que atende cliente: deixa a conversa livre, mas a parte que decide (grau, preço) segue regra fixa e conferida.
+
+## §55 · Mais fluidez para a Lana (29/11 20:19)
+- Achado: tocar no botão obriga a mexer o celular e muda a distância medida; responder pela voz mantém o celular parado no palmo.
+- Ler em voz alta a frase do quadro é uma resposta objetiva (a Lana confere as palavras), melhor que "consigo", que depende do otimismo da pessoa.
+- Poder interromper a Lana a qualquer momento, pedir "repete", "mais devagar", "letra maior".
+
+### Aprendizados para o Semp
+- Em teste de medida, a forma de responder não pode atrapalhar a medida.
+
+- WhatsApp: só o logo oficial, sem mudar desenho nem cor (regras da marca da Meta); o nome sempre "WhatsApp" com W e A maiúsculos.
+- Personagem que guia: não pode "perder" o que a caracteriza (o ponteiro da Lana) nem ficar com o rosto parado enquanto fala.
+
+- A Lana de verdade já tem um motor de animação completo no site (pula, flutua, olha para o ponto, ponteiro que mira, boca que mexe com o volume da voz, tchau, comemora, joinha, bandeja de lentes que ela pega e lança no quadro). Esboço novo usa esse motor, nunca uma foto parada no lugar dela.
+- A voz da Lana hoje é gravada (MP3 em lafouch.com/media/voz), com a voz do navegador só de reserva: frase nova = gravação nova. Plano aprovado 28/11: vozes abertas no PC do dono (grátis) e cérebro no Groq (grátis); a Meta saiu do plano.

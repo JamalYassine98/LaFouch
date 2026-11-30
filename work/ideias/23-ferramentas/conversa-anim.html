@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- IDEIAS 23 · a conversa da Lana do começo ao fim, animada quadro a quadro (F(t) em segundos). Roteiro aprovado 29/11 20:19 + fluidez 20:24. -->
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><style>
+@font-face{font-family:Fraunces;font-weight:100 400;src:url(../21-movimento/fraunces-latin-400-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:500 700;src:url(../../argus/motor/letras/site/fraunces-latin-600-normal.woff2)}
+:root{--papel:#F9F6F5;--tinta:#2A1F27;--cinza:#72656D;--vinho:#5A2443;--linha:#e0d5d2}
+*{box-sizing:border-box;margin:0}
+body{width:390px;height:844px;background:var(--papel);font:400 18px/1.5 Inter,sans-serif;color:var(--tinta);overflow:hidden;position:relative}
+.topo{display:block;width:390px;height:75px}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px}
+.bar a{font:400 18px/1 Inter;color:var(--tinta);text-decoration:none}
+.bar .et{font-size:15px;color:var(--cinza)}
+.som{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+.som svg{width:24px;height:24px}
+.tela{display:none;padding:0 24px}
+.lana{display:flex;align-items:flex-start;gap:12px;margin:8px 0 24px}
+.lana img{width:92px;height:auto;flex:none;margin-left:-8px}
+.leg{padding-top:10px;font:400 20px/1.45 Inter;color:var(--tinta)}
+.ouve{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--cinza);margin:-8px 0 20px}
+.ouve i{display:flex;gap:3px;align-items:center;height:18px}
+.ouve i b{width:3px;border-radius:2px;background:var(--vinho)}
+h1{font:400 28px/1.25 Fraunces,serif;margin:0 0 20px}
+.quadro{background:#fff;border:1px solid var(--tinta);border-radius:2px;padding:20px;margin:0 0 24px;position:relative}
+.quadro p{margin:0 0 10px}.quadro p:last-child{margin:0}
+.quadro .mu{color:var(--cinza)}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border-radius:2px;font:500 15px/1 Inter;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;border:0}
+.btn.p{background:var(--vinho);color:#fff}
+.btn.s{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+.btn svg{width:22px;height:22px}
+.nota{font-size:15px;color:var(--cinza);text-align:center;margin-top:4px}
+.op{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--linha);font-size:20px}
+.op:first-of-type{border-top:1px solid var(--linha)}
+.op.on{color:var(--vinho)}
+.op span{font-size:18px;color:var(--cinza)}
+.link{display:block;margin-top:20px;font-size:18px;color:var(--vinho);text-decoration:none}
+.lente{white-space:nowrap;position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--papel);padding:0 12px;font:500 15px/28px Inter;color:var(--tinta);letter-spacing:.04em}
+.frase{font:400 30px/1.3 Fraunces,serif;text-align:center;padding:40px 0}
+.ok{display:flex;align-items:center;gap:8px;font-size:18px;color:#2f6b47;margin:-8px 0 20px}
+.re{box-shadow:0 0 0 6px #2f6b4718,0 0 26px #2f6b4730}
+.dist{display:flex;justify-content:space-between;font-size:15px;color:var(--cinza);margin:-10px 0 24px}
+.dist b{color:#2f6b47;font-weight:500}
+.grau{font:400 72px/1 Fraunces,serif;text-align:center;margin:4px 0 8px}
+.faixa{text-align:center;color:var(--cinza);font-size:18px;margin-bottom:16px}
+.aj{display:flex;align-items:center;justify-content:center;gap:28px;margin-bottom:20px}
+.aj button{width:56px;height:56px;border:1px solid var(--tinta);border-radius:50%;background:none;font:300 28px/1 Inter;color:var(--tinta)}
+.aj .v{font-size:15px;color:var(--cinza);text-align:center;width:110px}
+.rec{display:flex;justify-content:space-between;align-items:flex-end;padding:16px 20px}
+.rec small{display:block;font-size:15px;color:var(--cinza)}
+.rec .g{font:400 32px/1 Fraunces,serif}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-size:18px;color:var(--tinta);text-decoration:none}
+.wa svg{width:22px;height:22px}
+
+.tela{display:block;position:absolute;left:0;right:0;top:0;padding:0 24px;opacity:0}
+#palco{position:relative}
+.lw{position:relative;flex:none;width:92px;margin-left:-8px;display:block}
+.lw img{width:92px!important;margin:0!important;display:block}
+.boca{position:absolute;left:50.6%;top:73.5%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#8B2F63}
+#ap{position:absolute;left:240px;top:57px;width:133px}
+#ap img{width:133px;display:block}
+#ap .boca{left:63.7%;top:74.4%}
+.op3{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid var(--linha);font-size:20px}
+.op3:first-of-type{border-top:1px solid var(--linha)}
+#comum .lana{min-height:118px;margin:8px 0 8px!important}
+#linha{position:relative;height:28px;margin:0 0 16px}
+#linha>*{position:absolute;left:0;top:0;margin:0!important}
+#comum{padding:0 24px}
+.tr{font-size:18px;color:var(--cinza);margin:-8px 0 16px;min-height:27px}
+.tr b{font-weight:400;color:var(--tinta)}
+#rip{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#2A1F27;opacity:0;pointer-events:none}
+.quadro{transition:none}
+</style></head><body>
+<img class="topo" src="topo.png" alt="">
+<div class="bar"><a id="back">‹ Início</a><span class="et" id="et"></span><span class="som"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="1.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></div>
+<div id="comum"><div class="lana"><span class="lw" id="lw"><img id="lan" src="lana-sb.png" alt=""><i class="boca" id="boca"></i></span><p class="leg" id="leg"></p></div>
+<div id="linha"><div class="ouve" id="ouve" style="opacity:0"><i id="wav"><b></b><b></b><b></b><b></b><b></b></i>Estou ouvindo…</div>
+<p class="tr" id="tr"></p></div></div>
+<div id="palco">
+
+<section class="tela" id="s1">
+ <h1>Descubra o grau do seu óculos de leitura</h1>
+ <div class="quadro"><p>Serve só para ler de perto.</p><p><b style="font-weight:500">Não serve</b> para miopia, astigmatismo ou multifocal.</p><p class="mu">Não substitui a consulta.</p></div>
+ <button class="btn p" id="b1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Quero falar</button>
+ <button class="btn s">Prefiro tocar</button>
+ <p class="nota">Eu só escuto durante o teste. Nada é gravado.</p>
+</section>
+<section class="tela" id="s9">
+ <div class="op3" id="pp1">Só de perto<span>›</span></div><div class="op3">De longe também<span>›</span></div><div class="op3">Não sei dizer<span>›</span></div>
+ <p class="nota" style="text-align:left;margin-top:16px">De perto: ler o celular, a bula, um cardápio. De longe: placas, televisão, o rosto das pessoas.</p>
+</section>
+<section class="tela" id="s2">
+ <div class="op">Menos de 45<span>›</span></div><div class="op">45 a 49<span>›</span></div><div class="op">50 a 54<span>›</span></div><div class="op">55 a 59<span>›</span></div><div class="op" id="o60">60 ou mais<span>›</span></div>
+ <a class="link">Prefiro não dizer</a>
+ <p class="nota" style="text-align:left;margin-top:12px">A idade só escolhe por onde começar. Não fica guardada.</p>
+</section>
+<section class="tela" id="s3">
+ <div class="quadro" id="q3" style="height:250px;display:grid;place-items:center;text-align:center">
+  <div><svg id="cel" viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#2A1F27" stroke-width="1.2"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M21 37h6"/></svg>
+  <p id="d3" style="margin-top:12px;font-size:22px;font-family:Fraunces,serif">Um pouco mais longe…</p><p class="mu" style="font-size:15px" id="d3b">≈ 22 cm</p></div></div>
+ <div class="dist"><span>Mais perto</span><b id="dm" style="color:#72656D">● Na medida</b><span>Mais longe</span></div>
+ <button class="btn p" id="b3">Estou pronta</button>
+ <p class="nota">A câmera só mede a distância. <a style="color:#5A2443">Fazer sem câmera</a></p>
+</section>
+<section class="tela" id="s4">
+ <div class="quadro" style="margin-top:8px;width:240px"><span class="lente" id="lente">LENTE +2.50</span><p class="frase" id="frase" style="height:130px;display:grid;place-items:center;padding:0">Bom café!</p></div>
+ <div id="ap"><img src="lana-aponta-sb.png" alt=""><i class="boca" id="boca2"></i></div>
+ <div class="ok" id="ok" style="opacity:0"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f6b47" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Leu certinho!</span></div>
+ <button class="btn s">Consigo ler</button>
+ <button class="btn s">Está embaçado</button>
+ <p class="nota">Pode falar quando quiser: “repete”, “mais devagar”, “letra maior”.</p>
+</section>
+<section class="tela" id="s5">
+ <div class="grau" id="grau">+1.75</div>
+ <p class="faixa">Faixa provável: +1.75 a +2.00<br>Na dúvida entre dois, fique com o menor.</p>
+ <div class="quadro rec" id="rec"><div><small>Receitinha da Lana · 29/11/2026</small>Maria · para ler de perto</div><span class="g">+1.75</span></div>
+ <button class="btn p" id="b5">Ver óculos +1.75</button>
+ <button class="btn s">Guardar meu grau</button>
+ <a class="wa"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Mandar no WhatsApp</a>
+</section>
+</div><div id="rip"></div>
+<script src="conversa-anim.js"></script>
+</body></html>

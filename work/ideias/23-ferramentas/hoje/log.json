@@ -1,0 +1,501 @@
+[
+ {
+  "n": 1,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "comeca:Começar"
+  ],
+  "bal": "Antes, um aviso importante: este teste é só para óculos de leitura. Não serve para miopia, astigmatismo nem multifocal, e não substitui o oftalmologista.",
+  "c": "DESCUBRA O SEU GRAU\nDescubra o grau do seu óculos de leitura em 1 minuto\n\nServe só para ler de perto.\n\nNão funciona para miopia, astigmatismo ou multifocal.\n\nNão substitui a consulta.\n\nComeçar"
+ },
+ "clica comeca",
+ {
+  "n": 2,
+  "bs": [
+   "x:Início",
+   "mudo:Som"
+  ],
+  "bal": "…e segure o celular a 30 centímetros, um palmo.",
+  "c": "PREPARANDO\nTire os óculos e segure o celular a 30 cm\n\nUm palmo do rosto. Lente de contato pode ficar."
+ },
+ {
+  "n": 3,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "…e segure o celular a 30 centímetros, um palmo.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica nao",
+ {
+  "n": 4,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Consegue ler a frase aqui na minha frente, sem esforço?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica nao",
+ "clica sim",
+ {
+  "n": 5,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +3.00. E esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ "clica sim",
+ "clica sim",
+ "clica sim",
+ "clica sim",
+ "clica sim",
+ "clica sim",
+ {
+  "n": 6,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +3.00. Consegue ler a última frase?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 7,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Só para confirmar: e esta outra?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 8,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Muito bem. Agora vou tirando um pouquinho de grau, até achar o mais leve que ainda funciona.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 9,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +2.75. E esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ "clica sim",
+ {
+  "n": 10,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora esta, para conferir.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 11,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Mais um passinho para baixo.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 12,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora com +2.50. Ainda consegue ler?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 13,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Confirma para mim: e esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 14,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Mais leve agora.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 15,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Esta é +2.25. E agora?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 16,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "E esta outra aqui?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 17,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Vamos para uma mais suave.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 18,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +2.00. Consegue ler a última frase?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 19,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Mais uma, para ter certeza.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 20,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Só para ter certeza: e com esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 21,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Esta é +1.75. E agora?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 22,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Só para confirmar: e esta outra?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 23,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Vou tirar mais um pouquinho.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 24,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +1.50. Consegue ler a última frase?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 25,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Confirma para mim: e esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 26,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora uma mais fraca.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 27,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora com +1.25. Ainda consegue ler?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 28,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "E esta outra aqui?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 29,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Vou tirar mais um pouquinho.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 30,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +1.00. E esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 31,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Mais uma, para ter certeza.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 32,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Mais leve agora.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 33,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora com +0.75. Ainda consegue ler?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 34,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora esta, para conferir.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 35,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Mais um passinho para baixo.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 36,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Com a lente +0.50. E esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 37,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Só para confirmar: e esta outra?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 38,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Só para ter certeza: e com esta?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 39,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Esta é +0.25. E agora?",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 40,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "sim:Consigo ler",
+   "nao:Não consigo"
+  ],
+  "bal": "Agora esta, para conferir.",
+  "c": "PREPARANDOTire os óculos e segure o celular a 30 cmUm palmo do rosto. Lente de contato pode ficar."
+ },
+ "clica sim",
+ {
+  "n": 41,
+  "bs": [
+   "x:Início",
+   "mudo:Som",
+   "menos:−",
+   "mais:+",
+   "ver:Ver óculos de leitura +0.25",
+   "guarda:Guardar meu grau"
+  ],
+  "bal": "Pronto! O grau que mais combina com você é +0.25.",
+  "c": "SEU GRAU PARA COMEÇAR\n+0.25\n\nCom a lente +0.25 você leu até a última frase.\nFaixa provável: +0.25 a +0.50\n\nQuer escolher outro?\n\n−\n+0.25\nsugerido\n+\n\nNa dúvida entre dois graus, fique com o menor. Este grau é para ler a uns 30 cm, como o celular.\n\nVer óculos de leitura +0.25\nGuardar meu grau\n\nServe p"
+ },
+ "clica ver",
+ "fechou"
+]
