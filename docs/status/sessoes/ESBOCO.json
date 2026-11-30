@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço Início: sai o Vendido hoje, Stella mais bonita",
- "arquivos": [
-  "work/argus/esbocos/inicio-stella-a",
-  "work/argus/esbocos/inicio-stella-b"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796054742.614698,
+   "r": "esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134"
+  },
   {
    "t": 1796049878.0673816,
    "r": "origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site"
@@ -41,10 +42,6 @@
   {
    "t": 1795990848.2223928,
    "r": "APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória"
-  },
-  {
-   "t": 1795990709.1703591,
-   "r": "esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono"
   }
  ],
  "leu": 1796054710.5405455

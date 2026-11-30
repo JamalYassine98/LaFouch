@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | esboço Início: sai o Vendido hoje, Stella mais bonita | work/argus/esbocos/inicio-stella-a, work/argus/esbocos/inicio-stella-b |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
@@ -268,6 +267,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 13:05 — ESBOCO: esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134
 - 30/11 11:57 — PLANTAS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
 - 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nas 59 plantas do site (valida=aprovada nas 59); work/argus/plantas/site liberada
 - 30/11 11:44 — ESBOCO: origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site
@@ -287,7 +287,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 19:44 — ESBOCO: APROVADO 19:42: personalidade do Semp; respondi a completa v642 da APP
 - 29/11 19:29 — ESBOCO: APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)
 - 29/11 19:20 — ESBOCO: APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória
-- 29/11 19:18 — ESBOCO: esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
