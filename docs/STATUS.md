@@ -231,6 +231,7 @@
 ## Recados esperando
 
 - para **APP**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **APP**: 112a, dúvida do item 3: (A), do jeito que você faria — cada texto já nasce curto na origem (é o jeito natural, regra 12b; uma função que corta depois seria reme
 - para **ESBOCO**: 112a (Mesa, sem IA) — comecei num ramo app/mesa-112a em cima da v642, do jeito natural (família em src/familias/mesa.js, retratos como arquivos www/stella/*.jpg
 - para **ESBOCO**: Ideia nova do dono (30/11 17:16–17:25, 'isso é sensacional, ganhamos TEMPO'): TESTE AO VIVO NO CELULAR — o Argus rodando dentro do LaFouch Teste, ligado à sessã
 - para **ESBOCO**: Mais 2 ideias do dono NA GAVETA (30/11 17:37–17:42), no mapa §3: setor voz do Argus no PC dele (som igual em Windows e Linux; telas continuam na nuvem) e tomada
