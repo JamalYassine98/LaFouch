@@ -7,6 +7,8 @@ Mudança: `mudanca.patch`, base = commit em `base.txt`.
 aconteceu — por isso 12 → 1) · retratos dos seis (29/11 18:39, ordem S.T.E.L.L.A) · tela sem cartão (104: o conteúdo fica nas
 margens da tela) · **Consertos do Início (26/11, em pausa, `work/esboco/inicio/COMO-FAZER-INICIO.md`)** — faltaram na 1ª versão deste esboço (dono 12:20) e entraram: quadrados da mesma altura, linha de baixo alinhada, subtítulo numa linha (frases curtas, FAM_V 5), "Nenhum ainda", espaço 16, "›" iguais. O plural "vendas" (v642) não aparece: o cartão que o usava sai.
 
+**APROVADO pelo dono 30/11 13:05.** ATENÇÃO para quem implementa: o `mudanca.patch` traz a Mesa v2 inteira como base (inclui o EXEMPLO da 112b — conversa, lições, caderno): implementar só o Início desta pasta + a 112a; a 112b só com a IA.
+
 ## Versão 4 (dono 30/11 13:02: "me dá o esboço da sua sugestão") — o símbolo C ajustado: a CRUZ NA LUZ
 S.T.E.L.L.A = "Señor, Tu Eres La Luz, Amén" (homenagem do dono a Jesus Cristo). Entre as 5 propostas do símbolo
 (`esboco_simbolo_propostas.jpg`, `simbolos.py`) a ESBOCO recomendou a C (a E parece o símbolo comum de "IA" e não mostra quem tem
