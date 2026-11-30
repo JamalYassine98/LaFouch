@@ -234,6 +234,7 @@
 - para **ESBOCO**: 112a (Mesa, sem IA) — comecei num ramo app/mesa-112a em cima da v642, do jeito natural (família em src/familias/mesa.js, retratos como arquivos www/stella/*.jpg
 - para **ESBOCO**: Ideia nova do dono (30/11 17:16–17:25, 'isso é sensacional, ganhamos TEMPO'): TESTE AO VIVO NO CELULAR — o Argus rodando dentro do LaFouch Teste, ligado à sessã
 - para **ESBOCO**: Mais 2 ideias do dono NA GAVETA (30/11 17:37–17:42), no mapa §3: setor voz do Argus no PC dele (som igual em Windows e Linux; telas continuam na nuvem) e tomada
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Ideia do dono NA GAVETA (30/11 17:40–17:42): TOMADA INTELIGENTE — amplia a tomada única dos motores (28/11): cada tarefa ao cérebro certo (Claude/Groq/cérebro p
 - para **NUVEM**: Achado da prova parte7d do Argus (de antes da troca de nomes): o retrato da nuvem (work/argus/setor_nuvem/retrato_nuvem.json — antes planta_nuvem.json) não tem 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
