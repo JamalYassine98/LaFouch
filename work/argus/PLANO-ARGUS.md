@@ -68,7 +68,7 @@ Por quê: a limpeza de 19/11 e a do site (29/11, 650 linhas) apagaram código es
 - **11b · selo obrigatório (a "ligação no publicar" da Parte 8, nunca feita):** o selo passa a ser publicado junto do commit (forma a desenhar: marca no git / arquivo que o GitHub lê) e uma verificação do GitHub recusa o push no main sem selo do MESMO commit. A proteção do main só é ligada pelo DONO, e só DEPOIS que a verificação existir e for provada (ligar antes trava todas as sessões).
 - **Telas iguais antes e depois:** já existe (plantas + comparador) — não se escreve de novo.
 - **Ordem aprovada:** (1) travas 11a e 11b, com prova cada uma · (2) implementar família por família na ordem da Fila — cada família entra no novo, os desvios D dela são consertados no mesmo passo e o código velho dela sai, tudo com selo · (3) varredura final: o que sobrar sem dono vai ao dono como "sai ou fica", com foto, e sai em fatias com selo.
-- **Respostas da ESBOCO (30/11 09:45) — entram no plano, esperando o sim do dono:**
+- **Respostas da ESBOCO (30/11 09:35) — no plano; 11a FEITA pela ESBOCO 30/11 09:45 (commit 7bc694da, prova parte11a 11/11):**
   · a cobertura hoje é SÓ do app.js; para a 11a valer no site, o MESMO explorador abre o site (mesma função, outro setor) e junta a cobertura de lf-site.js, lf-i18n.js e lf-mochi-datas.js;
   · a cobertura é medida no relógio DE VERDADE (nunca com o tempo de mentira da foto), senão código de temporizador parece morto — vira prova;
   · motor/bordas.py (catraca de bordas de 30/11) muda para DENTRO da limpeza.py como item 6 (um lugar só);
