@@ -44,3 +44,12 @@ PLANTAS: plantas do site · IDEIAS: este plano, esboços do site, guia de luxo.
 - O que está pela metade agora (arquivo, commit, o que falta)?
 - Algo neste plano atropela o seu trabalho ou está na ordem errada?
 - Quanto tempo/créditos a sua parte pede?
+
+## Planejamento rápido antes da implementação total — APROVADO pelo dono 30/11/2026 18:09
+Caminho mais curto até o LaFouch Teste no celular do dono; depois, implementação total testando tudo ao vivo.
+1. APP: terminar Fases 2+3 (nomes novos do Argus → porta completa até SELO → PUBLICAR do dono → /teste/ e os 2 APKs). Nada novo para a APP até o selo.
+2. Sessão do PC (proposta "PC · ferramentas", nome a confirmar): preparar no PC do dono o caminho sem GitHub (Firebase, Cloudflare, APKs) — o dono decidiu tirar o GitHub da equação (30/11).
+3. ESBOCO: esboço do TESTE AO VIVO NO CELULAR já (Fila 123; work/s429/teste-ao-vivo/CONCEITO.md).
+4. NUVEM: a sala da nuvem de testes só depois do esboço aprovado (regra 5).
+5. SITE: porta completa do 114 já; 115 pronto no ramo; 116 em diante só com o Projeto montável da ESBOCO (regra 11).
+Fora até o LaFouch Teste estar instalado: frentes novas (Semp, vozes, Início do app etc.).
