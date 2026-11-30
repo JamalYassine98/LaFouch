@@ -11,4 +11,17 @@ ok('passou do limite, igual ao main (a máquina) = aviso', tempo.abrir_lento(120
 ok('até 15% mais lento que o main = aviso', not tempo.abrir_lento(13700, 5500, 12000)[0])
 ok('mais de 15% mais lento que o main = falha, com os dois tempos', tempo.abrir_lento(14000, 5500, 12000)[0] and '12000 ms' in tempo.abrir_lento(14000, 5500, 12000)[1])
 ok('no próprio main não há comparação (porta None)', (lambda: (tempo._MAIN.update(porta=None), tempo.porta_main())[1] is None)())
+# o main não chega na tela (o botão do caminho mudou no commit conferido): mede até o passo que alcança + 1 s por passo que faltou
+import planta
+class _B:
+    def close(self): pass
+chamadas = []
+def _abre(pw, tela, tema, porta, navegador=None):
+    chamadas.append(len(tela['passos']))
+    if len(tela['passos']) >= 2: e = planta.NaoAbre('não abre (passo 2 de 2)'); e.passo = 2; raise e
+    return _B(), None
+_orig, planta._abre_tela = planta._abre_tela, _abre; tempo._MAIN.update(porta=8841)
+ms = tempo.abrir_main(None, {'passos': ['aba', 'toca "Vendido hoje · # vendas"']}, None)
+planta._abre_tela = _orig
+ok('main sem o botão novo: mede até o passo 1 e soma 1 s pelo passo que faltou', chamadas == [2, 1] and 1000 <= ms < 1500)
 print('\n%d de %d' % (sum(RS), len(RS))); sys.exit(0 if all(RS) else 1)
