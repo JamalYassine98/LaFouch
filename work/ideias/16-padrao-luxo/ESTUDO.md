@@ -543,3 +543,15 @@ Pergunta do dono: a Lana ajuda pessoas de mais idade a descobrir o grau; a aba d
 
 - A Lana de verdade já tem um motor de animação completo no site (pula, flutua, olha para o ponto, ponteiro que mira, boca que mexe com o volume da voz, tchau, comemora, joinha, bandeja de lentes que ela pega e lança no quadro). Esboço novo usa esse motor, nunca uma foto parada no lugar dela.
 - A voz da Lana hoje é gravada (MP3 em lafouch.com/media/voz), com a voz do navegador só de reserva: frase nova = gravação nova. Plano aprovado 28/11: vozes abertas no PC do dono (grátis) e cérebro no Groq (grátis); a Meta saiu do plano.
+
+## §56 · "Quem já usa" no Início — análise crítica (30/11 03:33)
+- Forte: família do Início, bloco inteiro (a armação nunca quebra), quem primeiro, um toque leva à peça, nada passa sozinho.
+- Risco 1 · o bloco depende do texto real: frase curta ("Chegou no mesmo dia") deixa o cartão da peça mandar e vira anúncio. Regra para "destacar": frase de 40 a 160 letras, sem editar a fala.
+- Risco 2 · repetição: logo depois de "Os mais pedidos" aparece de novo a mesma folha pedra com uma peça → Início mais longo e repetido. Melhor lugar: depois de "Como fica no rosto" (rosto → prova social → lojistas).
+- Risco 3 · estrelas sempre 5 viram enfeite; a credibilidade vem do nome real e da fala, não da nota.
+- Risco 4 · contagem: 0 = sem bloco; 1 = sem bolinhas; 3 a 5 = carrossel.
+- Risco 5 · consentimento e língua: publicar nome e cidade só com o sim da cliente no momento da avaliação; mostrar a fala na língua em que foi escrita (traduzir é mudar as palavras dela).
+- Risco 6 · PC e acessibilidade: no PC, 3 blocos lado a lado (sem carrossel); bolinhas com área de toque de 44 px; leitor de tela lê "avaliação 1 de 3".
+### Aprendizados para o Semp
+- Depoimento é a voz da cliente: nunca reescrever, encurtar com "…" ou traduzir; escolher as que já são boas.
+- Cada bloco do Início precisa de um papel diferente; se dois blocos mostram a mesma coisa (peça na folha pedra), um deles está no lugar errado.
