@@ -188,7 +188,7 @@
 - **99-lucro-kit-realista** — 99b v2 aprovado · do 99d v2 só a contagem e 'Kit de Natal na caixa' (aprovado 13:47); janela superada pelo 103 · 99a cancelado (cartão de luxo no 98 v6)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-plantas-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (planta = hoje) e o Início (= esboço) o ESBOCO grava em seguida
-- **argus-plantas-site** — plantas gravadas — esperando o dono (fim da Fase 1)
+- **argus-plantas-site** — APROVADAS e gravadas nas 59 (30/11 03:08, OK do dono)
 - **argus-porta-app** — SEM SELO · completa · 2026-11-30 02:09 · 3 falha(s) · 331.9 min · commit 09c68b5dd · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
