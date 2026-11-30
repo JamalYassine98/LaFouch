@@ -27,7 +27,6 @@ def site(pw,prop,out):
   pk=dict(foto='/media/i/2c4d351d1f1c.jpg',ds='Solar hexagonal verde',nome='Odile',cor='Jade')
   pg.evaluate("a=>LXAV(a[0],a[1])",[prop,pk]); pg.wait_for_timeout(1500); print(pg.evaluate("(()=>{const e=document.querySelector('#pkok .opd, #pkok h2');return e?[e.getBoundingClientRect().top,getComputedStyle(e).opacity,getComputedStyle(document.querySelector('#pkok')).zIndex]:'nada'})()")); pg.screenshot(path=out); b.close()
 with sync_playwright() as pw:
-  app(pw,'site',0,'/tmp/a0.png'); app(pw,'site',1,'/tmp/a1.png'); app(pw,'ped',1,'/tmp/a2.png')
   site(pw,0,'/tmp/s0.png'); site(pw,1,'/tmp/s1.png'); site(pw,2,'/tmp/s2.png')
 Fo='/usr/share/fonts/opentype/inter/'; ft=ImageFont.truetype(Fo+'Inter-SemiBold.otf',30); fh=ImageFont.truetype(Fo+'Inter-SemiBold.otf',24); f=ImageFont.truetype(Fo+'Inter-Regular.otf',21)
 def monta(arqs,rot,tit,T,nome):
@@ -45,11 +44,7 @@ def monta(arqs,rot,tit,T,nome):
   y=116+Hm+24
   for l in ls: d.text((G,y),l,fill='#2A1F27',font=f); y+=28
   o.save(os.path.join(AQ,nome),quality=88); print(nome,o.size)
-monta(['/tmp/a0.png','/tmp/a1.png','/tmp/a2.png'],['HOJE · Site › Resumo','PROPOSTA · Resumo','PROPOSTA · Avaliações'],'App · Site › Avaliações com "Destacar no Início" (celular, claro)',
- ['Resumo: o cartão de cima ganha a linha "Avaliações · 1 nova ›" (mesma linha de Estado e Prévia). Ela abre a tela nova Site › Avaliações, que SUBSTITUI o bloco de avaliações do painel do site (o painel sai quando tudo estiver no app).',
-  'Avaliações: abas "No Início · N" e "Todas · N" · cada avaliação: estrelas e data → a frase (nunca editável) → nome · cidade · peça → "Destacar no Início" com a chave do app. A chave só liga se: nota 4 ou 5, frase de 40 a 160 letras, peça à venda; senão fica apagada e diz o MOTIVO em amarelo. No máximo 5 no Início (a ordem no Início = a ordem em que foram destacadas, a mais nova primeiro); ao ligar a 6ª, o app pergunta qual sai. Peça repetida = aviso. "Ocultar do site" continua como hoje (na linha, ao tocar e segurar).',
-  'Nomes, notas e textos de EXEMPLO. Nuvem: o campo "destaque" só o dono muda.'],'esboco-26a-app-avaliacoes.jpg')
 monta(['/tmp/s0.png','/tmp/s1.png','/tmp/s2.png'],['HOJE · opinião no pedido','PROPOSTA','PROPOSTA · depois de enviar'],'Site · Avaliar a compra (celular)',
  ['Aparece só depois que a loja marca ENTREGUE (como hoje). No padrão aprovado (Minha conta 22c): papel claro, "‹ Pedido 7", título Fraunces 24, a peça com nome do Semp e cor, estrelas em tinta, botão cheio vinho 2 px · "Conte como ficou" é um campo de linha fina: o texto senta NA linha (dono 08:55).',
   'SEM chave de permissão (dono 08:55): quem envia aceita os termos — a linha embaixo do botão diz como a opinião aparece (primeiro nome, inicial e cidade: só o necessário) e leva aos Termos e privacidade. Em Minha conta a cliente pode apagar a opinião quando quiser.',
-  'Depois de enviar: a tela vira o AGRADECIMENTO — o mesmo traço do ✓ das telas de sucesso, "Obrigado, María." (Fraunces 24), por que importa (ajuda outras clientes) e quando aparece; "Voltar ao pedido". Sem cupom em troca da opinião.'],'esboco-26b-site-avaliar.jpg')
+  'Depois de enviar: o AGRADECIMENTO no lugar, sem levar a cliente embora sozinho — ✓ fino, "Obrigado, María." (Fraunces 24), "Ficamos felizes que a Odile tenha encontrado você." e, menor, quando a opinião aparece; "Voltar ao pedido" quando ela quiser.'],'esboco-26b-site-avaliar.jpg')
