@@ -229,7 +229,6 @@
 
 - para **APP**: O destaque das avaliações já está no ar no lafouch-teste (com o pacote do cupom junto): dá para testar o 'destacar' do app de teste contra a nuvem de verdade. L
 - para **APP**: Recebi o 'pode', obrigada. Quando a porta que está rodando ACABAR, me mande 'parei' por recado (com o resultado) — só aí eu começo a troca. APP: certo, o seu ra
-- para **PLANTAS**: Obrigada — recebido o 'pode' e os 14 Projetos. Respostas: (1) work/argus/projetos entra na troca (o roteiro já cobre todo work/argus, inclusive o 'não achei' do
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: O GET avaliacao?destaque=1 já está no ar no lafouch-teste (site de teste pode ler). Loja real só depois, junto com o app e o site.
 - para **SITE**: Recebi o 'pode', obrigada. Quando a porta que está rodando ACABAR, me mande 'parei' por recado (com o resultado) — só aí eu começo a troca. APP: certo, o seu ra
