@@ -267,6 +267,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
 - 30/11 11:33 — ESBOCO: status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono
 - 30/11 10:23 — PLANTAS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
 - 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
@@ -291,4 +292,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 13:06 — IDEIAS: Sugestões com cores (anéis do cartão) e 32 px aprovadas — na Fila 34
 - 29/11 13:00 — IDEIAS: Página da peça de luxo APROVADA (12:58) → Fila 34 implementar (SITE); próximo: B2 telas do provador
 - 29/11 12:20 — IDEIAS: B1 v14; logo versão escura aprovada (12:18)
-- 29/11 12:04 — IDEIAS: B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')

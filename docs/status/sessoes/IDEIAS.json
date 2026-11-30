@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796049788.2069614,
+   "r": "Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)"
+  },
+  {
    "t": 1796044755.903895,
    "r": "Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795965606.801452,
    "r": "B1 v14; logo versão escura aprovada (12:18)"
-  },
-  {
-   "t": 1795964642.2471821,
-   "r": "B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')"
   }
  ],
  "leu": 1796042612.9900572
