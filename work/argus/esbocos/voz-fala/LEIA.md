@@ -31,3 +31,10 @@ Tudo grátis, roda só no PC do dono (jamal-pc, RTX 4060 Ti 8 GB). Nada de Eleve
 - Vozes v1 recusadas (Lulinet saiu ~170 Hz = masculina; sotaque "argentino"; palavras erradas). v2 pronta: modelos pt-br e espanhol latino, Lulinet da voz da Mochi mais grave, Titan grave, conferência com Whisper (refaz até 3x, nota ≥ 93%), dicionario.json e banco.json.
 - Dono quer um robô por vez: começar com 2-voz-semp.bat (amanhã; pode ser pelo celular com o PC ligado e o app do Claude aberto).
 - Sotaque paraguaio de verdade só com 15 s de uma pessoa paraguaia (com permissão) — o dono decide depois de ouvir a v2.
+
+## 30/11 01:19 — achado: a "régua" (regua-ouvir.py)
+- Whisper (palavras) + wav2vec2 fonético (sons IPA): mostra o sotaque. Kokoro e Qwen "Portuguese" falam com marcas de PORTUGAL (ɨ em "noitɨ/dɨ", s final ʃ); brasileiro = tʃi/dʒi.
+- Dono odiou as vozes humanas do banco (MLS/CML-TTS); quer MANTER o timbre da voz-base original do Semp (Kokoro pm_alex, limpa, sem estouro/eco).
+- Caminho em teste: fala com jeito humano nativo (Qwen3-TTS + voz humana) → conversor de timbre (Chatterbox VC) para a voz original do Semp. voz2 já saiu com "noitchi" brasileiro mas embolou palavras.
+- Próximo: régua automática (palavras + marcas BR + timbre igual ao Semp + nota de naturalidade UTMOS), gerar ~10 versões e mandar só as 2 melhores.
+- Créditos: CML-TTS / Multilingual LibriSpeech (CC-BY 4.0) se alguma voz do banco for usada como base de fala.
