@@ -1,0 +1,27 @@
+# Voz e fala dos 4 robôs (Semp, Titan, Lulinet, Laulinet) — ESBOCO 29/11 21:50
+
+Tudo grátis, roda só no PC do dono (jamal-pc, RTX 4060 Ti 8 GB). Nada de ElevenLabs nem chave paga (regra 23).
+
+## Ferramentas (licença boa para uso comercial)
+- **Voz: Chatterbox Multilingual V3** (Resemble, código e modelo MIT; marca d'água inaudível em todo áudio). Copia um timbre de ~10 s e fala PT e ES com a MESMA voz. Resemble parou de vender em ago/2026, mas o modelo segue aberto.
+- **Voz-base: Kokoro-82M** (Apache-2.0). Só serve para criar o timbre inicial de Semp, Titan e Lulinet (pm_alex, pm_santa, pf_dora, com o tom ajustado). A Laulinet usa a voz atual da Mochi (refs/laulinet-*.wav, 12 s de work/s410).
+- **Boca: MuseTalk 1.5** (Tencent, código MIT; usa ~4 GB da placa; refaz só a região da boca, rosto 256 px). Peças de terceiros (whisper MIT, VAE, DWPose, face-parse) seguem as licenças delas; os dados de teste do MuseTalk são só para pesquisa — nós não usamos.
+- Fora: Wav2Lip (sem licença). LatentSync 1.6 (Apache, mais bonito) pede ~18 GB e não cabe nos 8 GB.
+
+## Vozes (fichas aprovadas)
+| Robô | Ficha | Candidata A | Candidata B |
+|---|---|---|---|
+| Semp | masculina, jovem, calorosa, sorriso na voz | pm_alex | pm_santa um pouco mais agudo |
+| Titan | masculina 35–45, grave e firme, calma | pm_santa mais grave | pm_alex bem grave |
+| Lulinet | feminina 28–35, clara, elegante, "de recepção" | pf_dora | pf_dora um pouco mais grave |
+| Laulinet | voz da Mochi, doce, calma, mais jovem | Mochi | — |
+
+## Passos no PC (pasta Downloads\LaFouch-voz)
+1. `1-instalar.bat` — instala Python 3.10, git, ffmpeg, as duas partes e os pesos (~20 GB, 20–40 min). Gera instalar-log.txt.
+2. `2-vozes.bat` — 14 áudios de teste em saida\vozes (cada robô, A/B, PT e ES). O dono escolhe A ou B.
+3. `3-fala.bat semp=A titan=B lulinet=A` — vídeo falando em saida\fala, sobre o vídeo "parado" (ida e volta, sem emenda), com 0,35 s de silêncio no fim para a boca fechar.
+
+## Depois do teste (não feito ainda)
+- Juntar com as cenas aprovadas (pensando → fala → contente) e o ritmo irregular (VIDA-SEMP.md).
+- Assinatura da voz do dono (modo visita) — parte 2.
+- Ligar no app só depois de "implementar" (fila 112b).

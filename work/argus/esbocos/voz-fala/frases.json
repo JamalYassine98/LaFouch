@@ -1,0 +1,31 @@
+{
+  "_leia": "Frase de teste de cada robô, nas duas línguas. Candidatas de voz: A e B (a Laulinet usa a voz da Mochi).",
+  "semp": {
+    "candidatas": {"A": {"kokoro": "pm_alex", "tom": 1.0}, "B": {"kokoro": "pm_santa", "tom": 1.06}},
+    "ritmo": {"exaggeration": 0.6, "cfg_weight": 0.5},
+    "pt": "Boa noite, senhor. Já preparei três ideias para a campanha do fim de semana. Quer que eu mostre a primeira?",
+    "es": "Buenas noches, señor. Ya preparé tres ideas para la campaña del fin de semana. ¿Quiere que le muestre la primera?"
+  },
+  "titan": {
+    "candidatas": {"A": {"kokoro": "pm_santa", "tom": 0.9}, "B": {"kokoro": "pm_alex", "tom": 0.86}},
+    "ritmo": {"exaggeration": 0.4, "cfg_weight": 0.4},
+    "pt": "Senhor, conferi as contas de hoje. A margem está saudável, mas dois produtos precisam de ajuste de preço.",
+    "es": "Señor, revisé las cuentas de hoy. El margen está sano, pero dos productos necesitan un ajuste de precio."
+  },
+  "lulinet": {
+    "candidatas": {"A": {"kokoro": "pf_dora", "tom": 1.0}, "B": {"kokoro": "pf_dora", "tom": 0.95}},
+    "ritmo": {"exaggeration": 0.5, "cfg_weight": 0.5},
+    "pt": "Olá, seja bem-vinda à LaFouch. Posso ajudar a encontrar a armação ideal para você?",
+    "es": "Hola, bienvenida a LaFouch. ¿Puedo ayudarle a encontrar el armazón ideal para usted?"
+  },
+  "laulinet": {
+    "candidatas": {"A": {"mochi": true}},
+    "ritmo": {"exaggeration": 0.5, "cfg_weight": 0.35},
+    "pt": "Oi! Vamos fazer o teste de leitura juntos? Com calma, um passo de cada vez.",
+    "es": "¡Hola! ¿Hacemos juntos la prueba de lectura? Con calma, un paso a la vez."
+  },
+  "_texto_referencia": {
+    "pt": "Bom dia. Hoje o tempo está bonito, a loja abriu cedo e as novas armações chegaram. Vamos conferir tudo com calma, uma coisa de cada vez, para que nada fique de fora.",
+    "es": "Buenos días. Hoy el tiempo está bonito, la tienda abrió temprano y llegaron los nuevos armazones. Vamos a revisar todo con calma, una cosa a la vez, para que nada quede afuera."
+  }
+}
