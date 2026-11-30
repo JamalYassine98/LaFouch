@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw, ImageFont
 def u(p,m='image/png'): return f'data:{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 P='/home/claude/lafouch/work/ideias/19-provador/'
-X={'itens':[dict(txt='EXEMPLO de texto da cliente, com duas linhas para mostrar como fica um comentário de tamanho médio.',nome='EXEMPLO · Cliente A',cidade='Asunción',peca='Lucien em âmbar',foto=u(I+'/semp/SL2290-recorte.png')),
- dict(txt='EXEMPLO de texto curto.',nome='EXEMPLO · Cliente B',cidade='Ciudad del Este',peca='Céleste em rosé',foto=u(P+'p-AC1055.jpg','image/jpeg')),
- dict(txt='EXEMPLO de texto da cliente.',nome='EXEMPLO · Cliente D',cidade='Luque',peca='Bastien em ônix',foto=u(P+'p-GR3340.jpg','image/jpeg'))]}
+X={'media':'4,8','n':23,'itens':[dict(nota=5,data='24/11',txt='Leve, bonito e a lente escura de verdade. Já pedi o segundo.',nome='María G.',cidade='Asunción',peca='Lucien',cor='Âmbar',foto=u(I+'/semp/SL2290-recorte.png')),
+ dict(nota=5,data='19/11',txt='Chegou no mesmo dia e serviu perfeito.',nome='Lucía B.',cidade='Ciudad del Este',peca='Céleste',cor='Rosé',foto=u(P+'p-AC1055.jpg','image/jpeg')),
+ dict(nota=4,data='08/11',txt='Muito confortável para o dia todo.',nome='Carlos R.',cidade='Luque',peca='Bastien',cor='Ônix',foto=u(P+'p-GR3340.jpg','image/jpeg'))]}
 def abre(pw,prop):
   b,pg=roda.abre(pw); pg.set_viewport_size({'width':390,'height':1150}); pg.evaluate(PRE); AT=open(I+'/atendente.js').read(); i=AT.find("\n(()=>{const st=document.createElement('style')"); pg.evaluate("s=>{try{eval(s)}catch(e){}}",AT[:i]); pg.evaluate("s=>{try{eval(s)}catch(e){}}",AT[i:]); pg.wait_for_timeout(800)
   pg.evaluate("([f,g])=>{const s=document.createElement('style');s.textContent='@font-face{font-family:Fraunces;font-weight:500 700;src:url(data:font/woff2;base64,'+f+')}@font-face{font-family:Fraunces;font-weight:100 400;src:url(data:font/woff2;base64,'+g+')}';document.head.appendChild(s)}",[FR,F3])
@@ -32,7 +32,7 @@ d.text((G,24),'Início · avaliações (celular) · HOJE × PROPOSTA',fill='#2a1
 d.text((G,78),'HOJE (Início aprovado)',fill='#72656D',font=fh); d.text((G+a.width+G,78),'PROPOSTA',fill='#5A2443',font=fh)
 o.paste(a,(G,116)); o.paste(b,(G+a.width+G,116))
 for x in (G,G+a.width+G): d.rectangle((x,116,x+a.width-1,116+a.height-1),outline='#e0d5d2')
-T='Um bloco só, depois de "Os mais pedidos": "Quem já usa" (Fraunces 28) · a frase da cliente em Fraunces 22, como citação de revista · embaixo a peça na folha pedra, o nome e a cidade, e "›" para a peça · uma por vez, deslizando, bolinhas da regra única · sem estrelas, sem nota e sem selo · só avaliações VERDADEIRAS que você marcar "destacar" (app › Site › Avaliações); sem destaque, o bloco não existe. Texto e nomes aqui são EXEMPLO.'
+T='Um bloco só, depois de "Os mais pedidos": "Quem já usa" + a nota da loja (4,8 ★★★★★ · N avaliações de quem comprou) · cada avaliação na MESMA família da página da peça (aprovada v5): estrelas e data → a frase da cliente (Fraunces 22) → QUEM: inicial + nome + cidade → a peça que ela comprou, com "Ver a peça ›" · uma por vez, deslizando · só avaliações VERDADEIRAS que você marcar "destacar"; sem destaque, o bloco não existe. Nomes, notas e textos aqui são de EXEMPLO.'
 y=116+a.height+20; l=''
 for w in T.split():
   if d.textlength(l+' '+w,font=f)>W-2*G: d.text((G,y),l,fill='#2a1f27',font=f); y+=30; l=w
