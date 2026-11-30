@@ -1,4 +1,8 @@
 (function () {
+  // ===== A tabela única das ações dos botões (data-act), no núcleo (PLANO-MODULAR) =====
+  // Nasce aqui, vazia, antes de todas as famílias: cada família registra as ações dela neste mesmo objeto (ACT.x = …), e o
+  // src/94-acoes.js junta as ações antigas nele. Nunca criar outro ACT.
+  var ACT = {};
   // ===== CANAL (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md · opção A aprovada pelo dono 19:24) =====
   // O app oficial e o "LaFouch Teste" rodam o MESMO pacote (o oficial recebe byte a byte o que foi testado). Quem diz "sou o teste"
   // é a CASCA instalada, não o pacote: o APK de teste abre o app no endereço interno https://lafouch-teste (capacitor.config do
@@ -100,6 +104,87 @@
     if (/#test/.test(location.hash)) window.__rel = { envia: envia };
   }
   relLiga();
+  // ===== Mesa da S.T.E.L.L.A + escritório de cada robô (112a, aprovado pelo dono 29/11 20:11; work/argus/esbocos/mesa-112a) =====
+  // As PENDÊNCIAS moram na Mesa (tela `mesa`, título "Stella"): os seis da colmeia em volta da mesa, cada um com os assuntos dele.
+  // O sino ficou só com o que aconteceu (src/89-notificacoes.js). A lista é UMA (notifAgora); cada aviso já nasce dizendo de quem é
+  // (campo `robo`). Tocar num retrato = o ESCRITÓRIO dele (tela `robo`, lugar ›, "‹ Stella" pela família Voltar).
+  // A conversa, as cenas, as lições e a voz são a 112b: só quando a S.T.E.L.L.A virar IA — nada disso aparece antes.
+  // Uma regra para os seis: [id, nome, papel, ângulo na mesa (graus; -90 = cabeceira, 90 = ao pé, do lado do dono)].
+  var MESA = [
+    ['argus', 'Argus', 'confere cada versão', -90],
+    ['titan', 'Titan', 'preços e contas', 210],
+    ['semp', 'Semp', 'marketing', 150],
+    ['luna', 'Lulinet', 'loja e clientes', 330],
+    ['mochi', 'Laulinet', 'teste de leitura', 30],
+    ['elia', 'Elia', 'só sua', 90]
+  ];
+  var MESA_ORDEM = ['titan', 'semp', 'luna', 'mochi', 'argus', 'elia']; // ordem das pendências em "Todas as pendências"
+  function mesaRobo(k) { return MESA.filter(function (r) { return r[0] === k; })[0]; }
+  function mesaFoto(k) { return 'stella/' + k + '.jpg'; } // retratos aprovados (29/11 18:39), 216 px em www/stella/
+  // o que o Argus tem para a mesa hoje: só dado de verdade do app (nada inventado)
+  function mesaExtra(k) {
+    if (k === 'argus') return [{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes', robo: 'argus' }];
+    return [];
+  }
+  // as pendências de cada um: o urgente primeiro
+  function itensMesa() {
+    var it = notifAgora().filter(function (i) { return !i.aviso; }), por = {};
+    MESA.forEach(function (r) {
+      por[r[0]] = it.filter(function (i) { return i.robo === r[0]; }).sort(function (a, b) { return (b.urg ? 1 : 0) - (a.urg ? 1 : 0); }).concat(mesaExtra(r[0]));
+    });
+    return por;
+  }
+  ACT.msVer = function (k) {
+    if (!mesaRobo(k)) return;
+    S.rbK = k;
+    return ACT.view('robo');
+  };
+  // ===== Mesa da S.T.E.L.L.A · a tela (112a): o desenho da mesa, a Mesa e o escritório de cada robô (lógica: logica.js) =====
+  // a mesa: desenho de linhas (elipse, anel, fio do centro até quem tem assunto), o retrato de cada um num círculo de 52 px,
+  // nome · número embaixo; quem tem urgente ganha o anel vermelho; quem tem assunto pulsa devagar (parado com "reduzir movimento")
+  function mesaSvg(por) {
+    var cx = 180, cy = 146, rx = 112, ry = 66, tot = 0, cad = '', fio = '', clip = '';
+    MESA.forEach(function (r) { tot += por[r[0]].length; });
+    MESA.forEach(function (r) {
+      var a = r[3] * Math.PI / 180, x = (cx + (rx + 34) * Math.cos(a)).toFixed(1), y = cy + (ry + 40) * Math.sin(a), n = por[r[0]].length,
+        ur = por[r[0]].some(function (i) { return i.urg; });
+      clip += '<clipPath id="msCl-' + r[0] + '"><circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="26"/></clipPath>';
+      if (n) fio += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y.toFixed(1) + '" class="msFio"/>';
+      cad += '<g class="msC' + (n ? ' on' : '') + (ur ? ' ur' : '') + '" data-act="msVer" data-id="' + r[0] + '" role="button" tabindex="0" aria-label="' + r[1] + (n ? ', ' + n : '') + '">' +
+        '<image href="' + mesaFoto(r[0]) + '" x="' + (x - 26).toFixed(1) + '" y="' + (y - 26).toFixed(1) + '" width="52" height="52" clip-path="url(#msCl-' + r[0] + ')" preserveAspectRatio="xMidYMid slice"/>' +
+        '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="26" class="msBola"/>' +
+        '<text x="' + x + '" y="' + (y + (r[3] === -90 ? -36 : 46)).toFixed(1) + '" class="msNome">' + r[1] + (n ? ' · ' + n : '') + '</text></g>';
+    });
+    return '<svg class="msSvg" viewBox="0 0 360 300" role="group" aria-label="Mesa da Stella"><defs>' + clip + '</defs>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" class="msMesaT"/>' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (rx - 14) + '" ry="' + (ry - 10) + '" class="msAnel"/>' + fio +
+      '<text x="' + cx + '" y="' + (cy - 8) + '" class="msMarca">STELLA</text><text x="' + cx + '" y="' + (cy + 24) + '" class="msTot">' + tot + '</text>' + cad + '</svg>';
+  }
+  var MESA_SETA = '<span class="dbSt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+  function renderMesa() {
+    var el = $('v-mesa');
+    if (!el || S.view !== 'mesa') return;
+    var por = itensMesa(), tot = 0, urg = 0;
+    MESA.forEach(function (r) { tot += por[r[0]].length; urg += por[r[0]].filter(function (i) { return i.urg; }).length; });
+    // embaixo da mesa, UMA linha que abre no lugar (⌄), fechada: "Todas as pendências", à direita os urgentes em vermelho · o total
+    var h = '<div class="top"><div><h1>Stella</h1></div></div>' + mesaSvg(por) +
+      '<details class="col rbD msTodas"><summary class="dbS"><b>Todas as pendências</b><b class="dbV">' + (urg ? '<span class="msUr">' + urg + (urg === 1 ? ' urgente' : ' urgentes') + '</span> · ' : '') + tot + '</b>' + MESA_SETA + '</summary>';
+    MESA_ORDEM.forEach(function (k) {
+      var L = por[k];
+      if (L.length) h += '<div class="lbl">' + mesaRobo(k)[1] + ' · ' + L.length + '</div><section class="nvLista">' + L.map(avisoLinha).join('') + '</section>';
+    });
+    el.innerHTML = h + '</details>';
+  }
+  // o escritório: título = nome; retrato 72 px + papel + "aprende com o senhor" (o Argus só informa); as pendências do setor
+  function renderRobo() {
+    var el = $('v-robo');
+    if (!el || S.view !== 'robo') return;
+    var r = mesaRobo(S.rbK) || mesaRobo('titan'), k = r[0], L = itensMesa()[k];
+    el.innerHTML = '<div class="top"><div><h1>' + r[1] + '</h1></div></div>' +
+      '<div class="rbCab"><img class="rbFoto" src="' + mesaFoto(k) + '" alt="' + r[1] + '"><div><b>' + r[2].charAt(0).toUpperCase() + r[2].slice(1) + '</b><small>' + (k === 'argus' ? 'só informa' : 'aprende com o senhor') + '</small></div></div>' +
+      '<div class="lbl rbLb">Pendências' + (L.length ? ' · ' + L.length : '') + '</div>' +
+      (L.length ? '<section class="nvLista">' + L.map(avisoLinha).join('') + '</section>' : '<div class="note n-ok">nada para o senhor agora</div>');
+  }
   // ===== Estado global (S), tipos de peça, utilitários de DOM/texto e regras de dados (limpeza, lotes no caixa). =====
   // Tipos de peça base: preço de venda, reposição e custo (US$).
   var TIPOS = [
@@ -7201,7 +7286,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     ['ped', 'Pedidos online'],
     ['onl', 'Loja online'],
     ['clientes', 'Clientes'],
-    ['notif', 'Pendências'],
+    ['notif', 'Notificações'],
+    ['mesa', 'Stella'],
+    ['robo', 'Escritório'],
     ['ajustes', 'Ajustes']
   ];
 
@@ -20908,7 +20995,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: a.dias < 0 ? 'var(--bad)' : 'var(--warn)',
         b: 'Ver conta',
         act: 'view',
-        id: 'desp'
+        id: 'desp',
+        robo: 'titan'
       });
     });
     var fal = window.__fechoAlerta && window.__fechoAlerta();
@@ -20922,7 +21010,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         urg: true,
         b: 'Conferir',
         act: 'view',
-        id: 'caixa'
+        id: 'caixa',
+        robo: 'titan'
       });
     var dv = dolarFavoravel();
     if (dv && (dv.barato || dv.caro))
@@ -20932,7 +21021,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: dv.barato ? 'var(--ok)' : 'var(--warn)',
         b: 'Ver câmbio',
         act: 'view',
-        id: 'fx'
+        id: 'fx',
+        robo: 'titan'
       });
     // 52d (22/11): os preços para corrigir moram aqui (saíram da barra do Inventário); vermelho quando algum já não cobre custo e contas
     var pc = typeof invPrecosAcorrigir === 'function' ? invPrecosAcorrigir().length : 0,
@@ -20944,7 +21034,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: pp ? 'var(--bad)' : 'var(--warn)',
         b: 'Ver preços',
         act: 'pcAbre',
-        id: 'prec'
+        id: 'prec',
+        robo: 'titan'
       });
     var rp = reposicao().length;
     if (rp)
@@ -20953,7 +21044,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         s: rp + ' produto(s) vão acabar logo',
         c: 'var(--warn)',
         b: 'Ver compras',
-        act: 'cpAbre'
+        act: 'cpAbre',
+        robo: 'titan'
       });
     var pa = invParados().length;
     if (pa)
@@ -20962,7 +21054,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         s: pa + ' produto(s) sem vender há 60 dias ou mais',
         c: 'var(--warn)',
         b: 'Ver peças',
-        act: 'invParSob'
+        act: 'invParSob',
+        robo: 'titan'
       });
     var dias = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : Infinity;
     if (S.sales.length && dias >= 7)
@@ -20972,7 +21065,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: 'var(--warn)',
         b: 'Fazer',
         act: 'view',
-        id: 'ajustes'
+        id: 'ajustes',
+        robo: 'luna'
       });
     // avisos das outras famílias: a temática que vem aí e tudo o que o Guardião achou
     try {
@@ -21862,7 +21956,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         b: 'Atualizar agora',
         act: 'updagora',
         id: 'upd',
-        urg: true
+        urg: true,
+        aviso: true
       });
     if (mx > FX_AVISO)
       l.push({
@@ -21871,7 +21966,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: 'var(--warn)',
         b: 'Ver margem',
         act: 'view',
-        id: 'fx'
+        id: 'fx',
+        robo: 'titan'
       });
     var tp = trocarPlano();
     barMoedas(tp).forEach(function (m) {
@@ -21881,7 +21977,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: 'var(--ok)',
         b: 'Trocar',
         act: 'view',
-        id: 'fx'
+        id: 'fx',
+        robo: 'titan'
       });
     });
     if (pedNovos())
@@ -21891,7 +21988,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         c: 'var(--accent)',
         b: 'Ver pedidos',
         act: 'pedver',
-        id: 'novo'
+        id: 'novo',
+        aviso: true
       });
     try {
       atencaoItens().forEach(function (i) {
@@ -21948,48 +22046,33 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return Date.now() - x.ts < 60 * DAY;
     }).slice(0, 60);
   }
+  // 112a: o sino = NOTIFICAÇÕES, só o que aconteceu (aviso:true: pedido novo, atualização pronta) + o registro dos alertas do dólar;
+  // o resto da lista são as pendências, que moram na Mesa (src/familias/mesa.js)
   function notifContagem() {
     var n = 0;
-    try {
-      n = notifAgora().length;
-    } catch (e) {}
-    return n + S.notifs.filter(function (x) {
-      return !x.lida;
-    }).length;
+    try { n = notifAgora().filter(function (i) { return i.aviso; }).length; } catch (e) {}
+    return n + S.notifs.filter(function (x) { return !x.lida; }).length;
+  }
+  // a linha de um aviso, a mesma no sino, na Mesa e no escritório: o ponto da cor (85), o título, a frase curta do aviso e o "›"
+  // quando leva a outra tela (o que abre janela, janela:true, não leva "›" — regra 16)
+  function avisoLinha(i) {
+    return '<button type="button" class="nvL ntL" data-act="' + i.act + '" data-id="' + esc(i.id || '') + '"><span class="nvIc"><i class="ntPt" style="background:' + i.c + '"></i></span><span class="nvTx"><b>' + esc(i.t) + '</b>' +
+      (i.s ? '<small>' + esc(i.s) + '</small>' : '') + '</span>' + (i.janela ? '' : '<i aria-hidden="true">›</i>') + '</button>';
   }
   function renderNotif() {
     var el = $('v-notif');
     if (!el || S.view !== 'notif') return;
-    var ag = notifAgora(),
-      h = '<div class="top"><div><h1>Pendências</h1><div class="crumb">O que precisa de você agora.</div></div></div>';
-    function cartao(i) {
-      return (
-        '<section class="card" style="border-left:4px solid ' + i.c + ';display:flex;align-items:center;gap:10px;justify-content:space-between"><div><b style="font-size:15px' + (i.prim ? ';color:var(--bad)' : '') + '">' + esc(i.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(i.s) + '</div></div>' +
-        '<button type="button" class="mini p" data-act="' + i.act + '" data-id="' + i.id + '">' + esc(i.b) + '</button></section>'
-      );
-    }
-    var urg = ag.filter(urgente),
-      acomp = ag.filter(function (i) {
-        return !urgente(i);
-      });
-    h += '<div class="lbl" style="color:' + (urg.length ? 'var(--bad)' : 'var(--mute)') + '">' + LF_TITAN + ' · precisa de você agora · ' + urg.length + '</div>';
-    h += urg.length ? urg.map(cartao).join('') : '<section class="card"><b>Tudo em ordem.</b><div class="hint" style="margin:2px 0 0">Nada urgente agora.</div></section>';
-    if (acomp.length) h += '<div class="lbl">Para acompanhar · ' + acomp.length + '</div>' + acomp.map(cartao).join('');
-    if (typeof ACT.guardAbre === 'function') h += '<button type="button" class="gBtn ntGd' + lkCls(true) + '" data-act="guardAbre">Ver todas as conferências do ' + LF_TITAN + ' ›</button>';
-    h += '<div class="lbl">Histórico</div>';
-    h += S.notifs.length
-      ? S.notifs
-          .map(function (x) {
-            return '<section class="card"><b style="font-size:15px">' + esc(x.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(x.s) + '</div><div class="hint" style="margin:4px 0 0">' + fd(x.ts) + ' ' + fh(x.ts) + '</div>' +
-              (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</section>';
-          })
-          .join('') +
-        '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
-      : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
+    var ev = notifAgora().filter(function (i) { return i.aviso; }),
+      h = '<div class="top"><div><h1>Notificações</h1></div></div>';
+    if (!ev.length && !S.notifs.length) h += lfVazioHtml(ICO_D.notif, 'Nenhuma notificação', 'Pedidos, mensagens e pagamentos aparecem aqui assim que chegam.');
+    if (ev.length) h += '<section class="nvLista">' + ev.map(avisoLinha).join('') + '</section>';
+    if (S.notifs.length)
+      h += (ev.length ? '<div class="lbl">Antes</div>' : '') + '<section class="nvLista">' + S.notifs.map(function (x) {
+        return '<div class="ntH"><b>' + esc(x.t) + '</b><small>' + fd(x.ts) + ' · ' + fh(x.ts) + '</small>' +
+          (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + '</section><div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar</button></div>';
     el.innerHTML = h;
-    S.notifs.forEach(function (x) {
-      x.lida = true;
-    });
+    S.notifs.forEach(function (x) { x.lida = true; });
   }
   // ===== Navegação entre abas e Dashboard. =====
   // Troca de aba.
@@ -23357,7 +23440,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // ---------- eventos
   // ===== Ações dos botões (data-act) e eventos globais. =====
   // Ações dos botões, por data-act.
-  var ACT = {
+  Object.assign(ACT, { // a tabela nasce no núcleo (src/nucleo/acoes.js); aqui entram as ações antigas
     cxmenu: function () {
       S.cxMenu = !S.cxMenu;
       renderCaixa();
@@ -23877,7 +23960,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       lancarImprevisto(d, v);
       renderDesp();
     }
-  };
+  });
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
     if (!t) return;
@@ -43057,7 +43140,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   };
   // avisa no sino também (chamado por atencaoItens)
   function atencaoTema(it) {
-    var t = temaAtual(); if (t && t.tema !== 'halloween' && t.dias <= 20 && !S.temaNao[temaAno(t)] && !(S.temaOf && S.temaOf.tema === t.tema)) it.push({ t: t.nome + (t.dias ? ' em ' + nDias(t.dias) : ''), s: temaSugestao(t).n ? 'sugestão de desconto pronta' : 'nenhuma peça entra no desconto pela regra · veja por quê', c: 'var(--ac)', b: 'Ver', act: 'temaVer', id: '' });
+    var t = temaAtual(); if (t && t.tema !== 'halloween' && t.dias <= 20 && !S.temaNao[temaAno(t)] && !(S.temaOf && S.temaOf.tema === t.tema)) it.push({ t: t.nome + (t.dias ? ' em ' + nDias(t.dias) : ''), s: temaSugestao(t).n ? 'sugestão de desconto pronta' : 'nenhuma peça entra no desconto pela regra · veja por quê', c: 'var(--ac)', b: 'Ver', act: 'temaVer', id: '', robo: 'semp', janela: true }); // a data abre numa janela: a linha não leva "›"
   }
   // e-mail aos inscritos no começo do tema (1 vez; a função "novidades" guarda que já foi)
   var TEMA_TXT = { natal: ['Natal na La Fouch 🎄', 'Presentes com desconto e retirada no mesmo dia em Ciudad del Este.', 'Navidad en La Fouch 🎄', 'Regalos con descuento y retiro el mismo día en Ciudad del Este.'],
@@ -44025,7 +44108,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var ag = Date.now(), L = [];
     var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
     // Dinheiro
-    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta();
+    var cc = typeof ccDias === 'function' ? ccDias() : 0, fa = window.__fechoAlerta && window.__fechoAlerta(), fal = fa && fa.id === 'caixa' ? fa : null; // só o caixa que não bate conta aqui; 'Fechar o dia?' é sugestão (112a)
     add('Dinheiro', 'caixa', 'Caixa conferido', fal ? 1 : cc >= 7 ? 1 : 0, { tp: fal ? 'Caixa de hoje não bate' : 'Conferir o caixa', s: fal ? fal.s || 'o caixa de hoje não bate' : cc === Infinity ? 'ainda não conferiu' : cc >= 7 ? 'faz ' + cc + ' dias' : '', b: 'Conferir', act: 'view', id: 'caixa', urg: !!fal });
     var venc = typeof avisosVenc === 'function' ? avisosVenc(3) : [];
     add('Dinheiro', 'contas', 'Contas vencendo em 3 dias', venc.length, { s: venc.slice(0, 2).map(function (a) { return a.e.nome; }).join(', '), b: 'Ver', act: 'view', id: 'desp' });
@@ -44058,7 +44141,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (typeof ataLotesVencendo === 'function') add('Site e pedidos', 'atalote', 'Lote de atacado vence amanhã', ltv.length, { s: ltv.slice(0, 2).map(function (a) { return a.nome; }).join(', '), b: 'Ver', act: 'ataLotes' });
     // Aparelhos e cópias
     var sy = typeof syncVisivel === 'function' && syncVisivel() && typeof syncEstadoTxt === 'function' ? syncEstadoTxt() : null;
-    if (sy) add('Aparelhos e cópias', 'sync', 'Sincronização', sy[0] === 'bad' ? 1 : 0, { tp: 'Sincronização com erro', s: sy[1], b: 'Ver', act: 'view', id: 'ajustes' });
+    if (sy) add('Aparelhos e cópias', 'sync', 'Sincronização', sy[0] === 'bad' ? 1 : 0, { tp: 'Sincronização com erro', s: sy[1], b: 'Ver', act: 'view', id: 'ajustes', robo: 'luna' });
     var bkd = S.backupTs ? Math.floor((ag - S.backupTs) / (24 * GUARD_H)) : -1;
     add('Aparelhos e cópias', 'bk', 'Cópia de segurança', bkd < 0 || bkd > 7 ? 1 : 0, { tp: 'Fazer cópia de segurança', s: bkd < 0 ? 'nenhuma cópia' : 'há ' + bkd + ' dia(s)', b: 'Fazer', act: 'view', id: 'ajustes' });
     var semDet = (S.grp || []).reduce(function (a, g) { return a + (typeof grpFalta === 'function' ? grpFalta(g) : 0); }, 0);
@@ -44076,7 +44159,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // S265 (14/11/2026): no Início o Guardião é UMA linha que abre as Pendências; a lista mora lá (uma lista só)
     var nG = pr.length; // o número é o mesmo que as Pendências mostram em "precisa de você agora"
     try { if (typeof notifAgora === 'function' && typeof urgente === 'function') nG = Math.max(nG, notifAgora().filter(urgente).length); } catch (e) {}
-    return '<section class="card guardC guard1 noconta" data-act="view" data-id="notif" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>' + LF_TITAN + ' · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
+    return '<section class="card guardC guard1 noconta" data-act="view" data-id="mesa" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>Stella · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
   }
   // todas as conferências por assunto
   ACT.guardAbre = function () {
@@ -44111,7 +44194,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       if (it.some(function (x) { return x.t === tt || x.t === c.t; })) return;
       if (c.k === 'contas' && it.some(function (x) { return /venc/i.test((x.s || '') + ' ' + (x.t || '')); })) return;
       if (c.k === 'bk' && it.some(function (x) { return /backup|cópia/i.test(x.t || ''); })) return;
-      var x = { t: tt + (c.n > 1 ? ' · ' + c.n : ''), s: c.s || '', c: c.urg ? 'var(--bad)' : 'var(--warn)', urg: true, b: c.b || 'Ver', act: c.act, id: c.id || '', guard: c.k, prim: !!c.prim };
+      var x = { t: tt + (c.n > 1 ? ' · ' + c.n : ''), s: c.s || '', c: c.urg ? 'var(--bad)' : 'var(--warn)', urg: true, b: c.b || 'Ver', act: c.act, id: c.id || '', guard: c.k, prim: !!c.prim, robo: c.robo || 'titan' };
       if (c.prim) it.unshift(x); else it.push(x); // 74r: a reserva suspeita é a 1ª linha
     });
   }
@@ -44519,7 +44602,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     return pixAbertos().map(function (x) {
       var sp = x.motivo === 'sem-peca';
       return { t: pixNome(x) + (sp ? ' · pedido ' + pixPedNum(x.pedido) : ' sem pedido'), s: (PIX_MOTIVO[x.motivo] || PIX_MOTIVO['sem-pedido'])(x) + ' · ' + pixHora(x.ts),
-        c: 'var(--bad)', urg: true, b: sp ? 'Ver pedido' : 'Ligar', act: sp ? 'pixVerPed' : 'pixLigar', id: x.id };
+        c: 'var(--bad)', urg: true, b: sp ? 'Ver pedido' : 'Ligar', act: sp ? 'pixVerPed' : 'pixLigar', id: x.id, robo: 'titan' };
     });
   }
   // os pedidos do site que ainda esperam pagamento (os mesmos que o app confere em pixEmailCheca) e o valor de cada um na moeda do pagamento
@@ -48538,7 +48621,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       fh = fechoDia(hoje),
       h = '<section class="card col" style="gap:8px"><b>Fechamento do caixa</b>';
     if (fh) h += '<div class="hint">Hoje fechado' + (fh.auto ? ' automaticamente' : '') + ' · ' + fh.n + (fh.n === 1 ? ' venda' : ' vendas') + (fh.cash ? ' · Caixa ' + fmtM(fh.cash.pyg, 'pyg') + ' · ' + fmtM(fh.cash.brl, 'brl') + ' · ' + fmtM(fh.cash.usd, 'usd') : '') + '</div>';
-    else h += '<button type="button" class="mini" data-act="fechar">Fechar o dia agora</button>';
+    else h += '<button type="button" class="mini pri" data-act="fechar">Fechar o dia agora</button>';
     var pc0 = S.fechos.filter(function (f) {
       return !f.cc && f.cash;
     })[0];
@@ -48568,14 +48651,14 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var pend = S.fechos.filter(function (x) {
       return !x.cc && x.cash;
     })[0];
-    if (pend) return { t: 'Conferir o caixa', s: 'Fechamento de ' + pend.id.split('-').reverse().join('/') + ' sem conferência', c: 'var(--warn)', urg: true, b: 'Conferir', act: 'view', id: 'caixa' };
+    if (pend) return { t: 'Conferir o caixa', s: 'Fechamento de ' + pend.id.split('-').reverse().join('/') + ' sem conferência', c: 'var(--warn)', urg: true, b: 'Conferir', act: 'view', id: 'caixa', robo: 'titan' };
     var hoje = dayKey(Date.now()),
       h = new Date().getHours(),
       vs = (S.sales || []).filter(function (x) {
         return dayKey(x.ts) === hoje && !x.estorno;
       });
     if (!fechoDia(hoje) && vs.length && h >= 14 && Date.now() - Math.max.apply(null, vs.map(function (x) { return x.ts; })) > 3600000)
-      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'fechar', id: '' };
+      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'view', id: 'dia', robo: 'titan' }; // a sugestão leva à tela do fechamento; fechar o dia nunca acontece num toque (112a)
     return null;
   };
   ACT.fechoadia = function () {
@@ -52493,6 +52576,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     renderClientes();
     pagCliRender();
     renderNotif();
+    renderMesa();
+    renderRobo();
     renderDash();
     renderCaixa();
     renderDesp();
@@ -53044,7 +53129,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       lotesHist: lotesHist, periodSales: periodSales, sumBy: sumBy, saveSoon: saveSoon, mkMatch: mkMatch,
       setView: setView, mkCanvas: mkCanvas, lancarCompra: lancarCompra,
       lancarMelhoria: lancarMelhoria, lancarImprevisto: lancarImprevisto, lancarPagamento: lancarPagamento,
-      desfazerPagamento: desfazerPagamento, hashPinAntigo: hashPinAntigo, confereHash: confereHash, pisoPeca: pisoPeca, faixaOf: faixaOf, contasPeca: contasPeca, volTipos: volTipos, nvDestaque: nvDestaque, vitProduto: vitProduto, ofertaManut: ofertaManut, ofertaFim: ofertaFim, vitConfere: vitConfere, pixEmailCheca: pixEmailCheca, c149Trava: c149Trava, appLib: appLib, estFotoServe: estFotoServe, cntDecisoes: cntDecisoes, pixSemParItens: pixSemParItens, rowLabel: rowLabel, renderDetail: function (ref, opt) { return renderDetail(ref, opt); }, nDias: nDias, precosTelaHtml: precosTelaHtml, lkSolto: lkSolto, lkLinha: lkLinha, camNivelDe: camNivelDe, confereGiro: confereGiro, estTem: estTem, pn: pn, invPrecosAcorrigir: invPrecosAcorrigir, notifAgora: notifAgora, invResumo: invResumo, invParados: invParados, lfJanela: lfJanela, popErr: popErr, lcThumb: lcThumb, contVelhos: contVelhos, paginas: paginas, cpVagas: cpVagas, cpFluxo: cpFluxo, cpMensagem: cpMensagem, aprendeFator: aprendeFator, primeiraCompraTipos: primeiraCompraTipos, estGaleria: estGaleria, corNova: corNova, coresDaLoja: coresDaLoja, corProximaClasse: corProximaClasse, estGiroGuarda: estGiroGuarda, galQuadro: galQuadro, galGrausPorPx: galGrausPorPx, estCamTag: estCamTag, c149Cabe: c149Cabe, medeQuadro: medeQuadro, cupTemaProx: cupTemaProx, semanaTema: semanaTema, giroGrava: giroGrava, estGiroEscolhe: estGiroEscolhe, vistasBusca: vistasBusca, vitNuvemTira: vitNuvemTira, siteFaltaDados: siteFaltaDados, pTesteMigra: pTesteMigra, siteAviso: siteAviso, siteSet: siteSet, vitSync: vitSync, fillAdd: fillAdd, sazonFator: sazonFator, calcPacote: calcPacote, prodStats: prodStats, reposicao: reposicao, parados: parados, curvaAbc: curvaAbc, sugestoes: sugestoes, metaInfo: metaInfo, backupDados: backupDados, volumeEfetivo: volumeEfetivo, restaurarDados: restaurarDados, abaixoDoPiso: abaixoDoPiso, perdasPropositais: perdasPropositais, ACT: ACT, logDespesa: logDespesa, entradaEstoque: entradaEstoque, syncTipos: syncTipos, avisosVenc: avisosVenc, efeitoCambio: efeitoCambio, reservaCambioContas: reservaCambioContas, expOrig: expOrig, proxVenc: proxVenc, resultadoMes: resultadoMes, fluxoCaixa: fluxoCaixa, capitalEstoque: capitalEstoque, dolarFavoravel: dolarFavoravel, cotacaoPar: cotacaoPar, primeiroUso: primeiroUso, precoPerigoso: precoPerigoso, formaSel: formaSel, hashPin: hashPin, exigirAuth: exigirAuth, pinAtivo: pinAtivo, resultadoCsv: resultadoCsv, ccDias: ccDias, addSale: addSale, periodoAtual: periodoAtual, vendasPeriodo: vendasPeriodo, showSplit: showSplit, cartFinalizar: cartFinalizar, totFmt: totFmt, rFmt: rFmt, livre3: livre3, trocarPlano: trocarPlano, trocarRegistrar: trocarRegistrar, trocarDesfazer: trocarDesfazer, trocarLivre: trocarLivre, fonteDolar: fonteDolar, separacaoMoedas: separacaoMoedas, rateDe: rateDe, fxLoja: fxLoja, FX_MARGEM: FX_MARGEM, tFor: tFor, cartPrevia: cartPrevia, gs: gs, tipoOf: tipoOf, descartar: descartar, ajusteEstoque: ajusteEstoque, exclusaoEstoque: exclusaoEstoque, limpaRefExcluido: limpaRefExcluido, refAuto: refAuto, pisoDoRef: pisoDoRef, siteCheck: siteCheck, quickOpen: quickOpen, quickGo: quickGo, simRank: simRank, imgSig: imgSig, lfEntrada: lfEntrada, cloneDe: cloneDe, rascunhoGuardar: rascunhoGuardar, warpDoc: warpDoc
+      desfazerPagamento: desfazerPagamento, hashPinAntigo: hashPinAntigo, confereHash: confereHash, pisoPeca: pisoPeca, faixaOf: faixaOf, contasPeca: contasPeca, volTipos: volTipos, nvDestaque: nvDestaque, vitProduto: vitProduto, ofertaManut: ofertaManut, ofertaFim: ofertaFim, vitConfere: vitConfere, pixEmailCheca: pixEmailCheca, c149Trava: c149Trava, appLib: appLib, estFotoServe: estFotoServe, cntDecisoes: cntDecisoes, pixSemParItens: pixSemParItens, rowLabel: rowLabel, renderDetail: function (ref, opt) { return renderDetail(ref, opt); }, nDias: nDias, precosTelaHtml: precosTelaHtml, lkSolto: lkSolto, lkLinha: lkLinha, camNivelDe: camNivelDe, confereGiro: confereGiro, estTem: estTem, pn: pn, invPrecosAcorrigir: invPrecosAcorrigir, notifAgora: notifAgora, notifContagem: notifContagem, invResumo: invResumo, invParados: invParados, lfJanela: lfJanela, popErr: popErr, lcThumb: lcThumb, contVelhos: contVelhos, paginas: paginas, cpVagas: cpVagas, cpFluxo: cpFluxo, cpMensagem: cpMensagem, aprendeFator: aprendeFator, primeiraCompraTipos: primeiraCompraTipos, estGaleria: estGaleria, corNova: corNova, coresDaLoja: coresDaLoja, corProximaClasse: corProximaClasse, estGiroGuarda: estGiroGuarda, galQuadro: galQuadro, galGrausPorPx: galGrausPorPx, estCamTag: estCamTag, c149Cabe: c149Cabe, medeQuadro: medeQuadro, cupTemaProx: cupTemaProx, semanaTema: semanaTema, giroGrava: giroGrava, estGiroEscolhe: estGiroEscolhe, vistasBusca: vistasBusca, vitNuvemTira: vitNuvemTira, siteFaltaDados: siteFaltaDados, pTesteMigra: pTesteMigra, siteAviso: siteAviso, siteSet: siteSet, vitSync: vitSync, fillAdd: fillAdd, sazonFator: sazonFator, calcPacote: calcPacote, prodStats: prodStats, reposicao: reposicao, parados: parados, curvaAbc: curvaAbc, sugestoes: sugestoes, metaInfo: metaInfo, backupDados: backupDados, volumeEfetivo: volumeEfetivo, restaurarDados: restaurarDados, abaixoDoPiso: abaixoDoPiso, perdasPropositais: perdasPropositais, ACT: ACT, logDespesa: logDespesa, entradaEstoque: entradaEstoque, syncTipos: syncTipos, avisosVenc: avisosVenc, efeitoCambio: efeitoCambio, reservaCambioContas: reservaCambioContas, expOrig: expOrig, proxVenc: proxVenc, resultadoMes: resultadoMes, fluxoCaixa: fluxoCaixa, capitalEstoque: capitalEstoque, dolarFavoravel: dolarFavoravel, cotacaoPar: cotacaoPar, primeiroUso: primeiroUso, precoPerigoso: precoPerigoso, formaSel: formaSel, hashPin: hashPin, exigirAuth: exigirAuth, pinAtivo: pinAtivo, resultadoCsv: resultadoCsv, ccDias: ccDias, addSale: addSale, periodoAtual: periodoAtual, vendasPeriodo: vendasPeriodo, showSplit: showSplit, cartFinalizar: cartFinalizar, totFmt: totFmt, rFmt: rFmt, livre3: livre3, trocarPlano: trocarPlano, trocarRegistrar: trocarRegistrar, trocarDesfazer: trocarDesfazer, trocarLivre: trocarLivre, fonteDolar: fonteDolar, separacaoMoedas: separacaoMoedas, rateDe: rateDe, fxLoja: fxLoja, FX_MARGEM: FX_MARGEM, tFor: tFor, cartPrevia: cartPrevia, gs: gs, tipoOf: tipoOf, descartar: descartar, ajusteEstoque: ajusteEstoque, exclusaoEstoque: exclusaoEstoque, limpaRefExcluido: limpaRefExcluido, refAuto: refAuto, pisoDoRef: pisoDoRef, siteCheck: siteCheck, quickOpen: quickOpen, quickGo: quickGo, simRank: simRank, imgSig: imgSig, lfEntrada: lfEntrada, cloneDe: cloneDe, rascunhoGuardar: rascunhoGuardar, warpDoc: warpDoc
     };
   }
   var lfBootT = setTimeout(lfBoot, 1500);

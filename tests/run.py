@@ -1348,11 +1348,11 @@ async def main():
             await pg.evaluate("""() => { const L = window.__LF, S = L.S; S.items = [{tipo:'pre',ref:'T1',grau:'+0.25',cor:'Preto',qty:4,fmt:'',med:'',vr:'',lote:'G1'}];
               S.grp = [{id:'G1',forn:'Kaz',tipo:'pre',qty:12,usd:0.5,totalUsd:6,moeda:'usd',sold:0,ts:Date.now()}]; S.lotesView = false; L.setView('inicio'); L.render(); }""")
             await pg.wait_for_timeout(400)
-            # S374 (esboço 57a, R8): o aviso saiu do Início e mora no Guardião (Pendências), que leva às Compras
+            # S374 (esboço 57a, R8): o aviso saiu do Início e mora no Guardião, que leva às Compras (112a: no escritório do Titan, na Mesa)
             semIni = await pg.evaluate("() => !document.querySelector('#v-inicio section[data-id=lotes]')")
-            await pg.evaluate("() => window.__LF.setView('notif')"); await pg.wait_for_timeout(500)
-            ini = ('8 peças da compra de ' if semIni else '') + await pg.evaluate("() => { const b = [...document.querySelectorAll('#v-notif [data-act=inicio][data-id=lotes]')][0]; const c = b && (b.closest('.card,section,li') || b.parentElement); return c ? c.innerText.replace(/\\s+/g,' ') : '' }")
-            await pg.click('#v-notif [data-act=inicio][data-id=lotes]'); await pg.wait_for_timeout(500)
+            await pg.evaluate("() => window.__LF.ACT.msVer('titan')"); await pg.wait_for_timeout(500)
+            ini = ('8 peças da compra de ' if semIni else '') + await pg.evaluate("() => { const b = [...document.querySelectorAll('#v-robo [data-act=inicio][data-id=lotes]')][0]; return b ? b.innerText.replace(/\\s+/g,' ') : '' }")
+            await pg.click('#v-robo [data-act=inicio][data-id=lotes]'); await pg.wait_for_timeout(500)
             irc = await pg.evaluate("() => [window.__LF.S.view, window.__LF.S.lotesView, document.querySelector('#v-estoque > .top h1').innerText]")  # 66: um título por tela
             ok = ('8 peças da compra de' in ini and 'sem detalhe' in ini.lower() and irc == ['estoque', True, 'Fornecedores'] and not pg.erros)
             total += 1
@@ -3113,13 +3113,35 @@ async def main():
             if not ok: falhas.append('resumo moedas'); print('        veio', r, pg.erros)
             await pg.close()
 
+            # 112a (Mesa da Stella, aprovado 29/11 20:11): o sino = Notificações (só o que aconteceu); as pendências moram na Mesa, cada
+            # uma com o seu robô; retrato de cada assento; urgente = anel vermelho e "N urgentes" na linha fechada "Todas as pendências";
+            # tocar no retrato = o escritório do mesmo robô ("‹ Stella" volta à Mesa); nada da 112b (conversa, exemplo) na tela.
             pg = await pagina()
-            await pg.evaluate("() => { const L = window.__LF; L.setView('notif'); }"); await pg.wait_for_timeout(400)
-            tx = await pg.inner_text('#v-notif')
+            got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
+              const ag = L.notifAgora(); R.semRobo = ag.filter(i => !i.aviso && !i.robo).map(i => i.t);
+              R.robos = [...new Set(ag.filter(i => !i.aviso).map(i => i.robo))].every(k => ['argus','titan','semp','luna','mochi','elia'].includes(k));
+              R.sino = L.notifContagem() === ag.filter(i => i.aviso).length + S.notifs.filter(x => !x.lida).length;
+              L.setView('notif'); await w(400); const vn = document.getElementById('v-notif');
+              R.notif = [vn.querySelector('h1').textContent, ag.filter(i => !i.aviso).every(i => !vn.querySelector('[data-act="' + i.act + '"][data-id="' + (i.id || '') + '"]') || ag.some(a => a.aviso && a.act === i.act))];
+              L.setView('mesa'); await w(500); const vm = document.getElementById('v-mesa'), d = vm.querySelector('details.msTodas');
+              R.mesa = [vm.querySelector('h1').textContent, vm.querySelectorAll('.msC').length, !d.open];
+              const fotos = [...vm.querySelectorAll('.msC image')].map(i => i.getAttribute('href'));
+              R.fotos = (await Promise.all(fotos.map(u => fetch(u).then(r => r.ok && /image/.test(r.headers.get('content-type') || '')).catch(() => false)))).every(Boolean) && fotos.length === 6;
+              const urg = ag.filter(i => !i.aviso && i.urg).length, ur = [...vm.querySelectorAll('.msC.ur')].map(g => g.dataset.id);
+              R.urg = [urg > 0, (d.querySelector('summary').textContent.match(/(\\d+) urgentes?/) || [0, -1])[1] == urg, ur.every(k => ag.some(i => i.robo === k && i.urg))];
+              R.sem112b = !/EXEMPLO|Falar com todos|Lições|Caderno|Aulas/.test(vm.innerText + document.body.innerHTML.slice(0, 0));
+              vm.querySelector('.msC[data-id=titan]').dispatchEvent(new MouseEvent('click', { bubbles: true })); await w(500);
+              const vr = document.getElementById('v-robo');
+              R.robo = [S.view, vr.querySelector('h1').textContent, !!vr.querySelector('.rbFoto[src="stella/titan.jpg"]'), vr.querySelectorAll('.nvL').length === ag.filter(i => !i.aviso && i.robo === 'titan').length];
+              L.ACT.nvVolta(); await w(500); R.volta = S.view;
+              S.rbK = 'mochi'; L.setView('robo'); await w(400); R.vazio = /nada para o senhor agora/.test(document.getElementById('v-robo').innerText);
+              return R; }""")
             total += 1
-            ok = 'precisa de você agora' in tx.lower() and 'avisos anteriores' not in tx.lower() and not pg.erros
-            print(('  ok  ' if ok else ' FALHA ') + 'Notificações: grupos "Precisa de você agora" / "Para acompanhar"')
-            if not ok: falhas.append('notif grupos'); print('        veio', tx[:200], pg.erros)
+            ok = (got['semRobo'] == [] and got['robos'] and got['sino'] and got['notif'] == ['Notificações', True] and got['mesa'] == ['Stella', 6, True] and got['fotos']
+                  and got['urg'] == [True, True, True] and got['sem112b'] and got['robo'] == ['robo', 'Titan', True, True] and got['volta'] == 'mesa' and got['vazio']
+                  and not re.search(r'data:image/', open(os.path.join(RAIZ, 'src', 'familias', 'mesa', 'logica.js')).read() + open(os.path.join(RAIZ, 'src', 'familias', 'mesa', 'tela.js')).read()) and not pg.erros)
+            print(('  ok  ' if ok else ' FALHA ') + '112a Mesa da Stella: sino só com o que aconteceu; cada pendência com o seu robô; 6 retratos; urgente = anel e "N urgentes"; Todas fechada; retrato abre o escritório e "‹ Stella" volta')
+            if not ok: falhas.append('112a mesa'); print('        veio', got, pg.erros)
             await pg.close()
 
             # contagem de estoque no cartão "Em estoque": por valor, com resumo e aplicação
@@ -3885,8 +3907,9 @@ async def main():
             await pg.close()
 
             # Item 35 (20/11/2026, celular do dono: o tratamento do giro parava no meio). Causa: ele pedia giro/mp4-muxer.js, arquivo que entrou
-            # no projeto DEPOIS do APK instalado — e a atualização automática só leva app.js e style.css. Agora as bibliotecas vão dentro do app.js
-            # (lib/*.js → APP_LIBS, como texto: aparelho antigo não precisa entendê-las para abrir o app) e nenhum arquivo novo pode aparecer em www/.
+            # no projeto DEPOIS do APK instalado — e a atualização automática só levava app.js e style.css. As bibliotecas vão dentro do app.js
+            # (lib/*.js → APP_LIBS, como texto). Desde a v642 a atualização ao vivo leva a pasta www INTEIRA (tools/pacote.js): arquivo novo em
+            # www/ (ex.: os retratos da Mesa, 112a) chega ao aparelho junto — a trava agora confere que o pacote leva todo arquivo do www/.
             pg = await pagina()
             await pg.route('**/giro/**', lambda r: r.abort())
             got = await pg.evaluate("""async () => { const L = window.__LF, R = [];
@@ -3896,13 +3919,14 @@ async def main():
               return R; }""")
             fontes = fontes_src()
             carrega = sorted(f for f, t in fontes.items() if "createElement('script')" in t or 'createElement("script")' in t or 'importScripts' in t)
-            apk = set(json.load(open(os.path.join(RAIZ, 'tests', 'www-do-apk.json'), encoding='utf-8'))['arquivos'])
-            novos = sorted(p for p in (os.path.join(d, f).replace(os.sep, '/')[len(RAIZ) + 1:] for d, _, fs in os.walk(os.path.join(RAIZ, 'www')) for f in fs) if not p.startswith('www/loja/') and p not in apk)
+            zp = os.path.join('/tmp', 'lf-pacote-item35.zip'); subprocess.run(['node', os.path.join(RAIZ, 'tools', 'pacote.js'), zp], capture_output=True)
+            import zipfile; noz = set(zipfile.ZipFile(zp).namelist()) if os.path.exists(zp) else set()
+            novos = sorted(p for p in (os.path.relpath(os.path.join(d, f), os.path.join(RAIZ, 'www')).replace(os.sep, '/') for d, _, fs in os.walk(os.path.join(RAIZ, 'www')) for f in fs) if not p.startswith('www-') and p not in noz and './' + p not in noz)  # todo arquivo do www/ vai no pacote
             appjs = open(os.path.join(RAIZ, 'www', 'app.js'), encoding='utf-8').read()
             total += 1
             lin = [l for l in appjs.split('\n') if 'var Mp4Muxer' in l or 'var WebMMuxer' in l]  # as bibliotecas estão no app.js só como TEXTO, numa linha
             ok = got == [True, True] and carrega == ['30-ocr-leitura.js'] and not novos and len(lin) == 1 and lin[0].startswith('  var APP_LIBS = {') and not os.path.exists(os.path.join(RAIZ, 'www', 'giro')) and not pg.erros
-            print(('  ok  ' if ok else ' FALHA ') + 'Item 35: as bibliotecas do giro vão dentro do app.js (sem arquivo solto), nenhum módulo carrega .js de fora e não há arquivo novo em www/ que o APK instalado não tenha')
+            print(('  ok  ' if ok else ' FALHA ') + 'Item 35: as bibliotecas do giro vão dentro do app.js (sem arquivo solto), nenhum módulo carrega .js de fora e todo arquivo do www/ vai no pacote da atualização ao vivo')
             if not ok: falhas.append('item 35 bibliotecas dentro do app'); print('        veio', got, carrega, novos, pg.erros)
             await pg.close()
 
@@ -5070,13 +5094,13 @@ async def main():
                 d.querySelector('[data-act=cntIgnora]').click(); await w(400); R.pa.push(q('.cntPc').length === n0 - 2); } else R.pa = 'sem ofertas no cenário';
               L.ACT.tiAbre('ferr'); await w(400); R.ferr = q('.tiS .nvL').map(b => b.dataset.act).join();
               L.ACT.tiAbre('hist'); await w(400); R.hist = document.querySelector('#v-dash .dHdT').textContent === 'Histórico' && !!d.querySelector('.tiS[data-ti=hist]');
-              // nenhum "Guardião" visível (Início, Pendências, sino)
-              const vis = []; for (const v of ['inicio', 'notif']) { L.setView(v); await w(400); vis.push(!/Guardião/.test(document.getElementById('v-' + v).innerText)); }
+              // nenhum "Guardião" visível (Início, Mesa da Stella, sino)
+              const vis = []; for (const v of ['inicio', 'notif', 'mesa']) { L.setView(v); await w(400); vis.push(!/Guardião/.test(document.getElementById('v-' + v).innerText)); }
               R.nome = vis.join();
               return R; }""")
             total += 1
             ok = (got['sem'] == [True] * 5 and got['n'] and got['set'] == 'Regras|Ofertas|Atacado|Ferramentas|Histórico|true' and got['tab'] and got['alvo'] == 'true,true,true'
-                  and got['pa'] == [True] * 6 and got['ferr'] == 'cntCalc,cntEse' and got['hist'] and got['nome'] == 'true,true' and troca == [] and nomeSolto == []
+                  and got['pa'] == [True] * 6 and got['ferr'] == 'cntCalc,cntEse' and got['hist'] and got['nome'] == 'true,true,true' and troca == [] and nomeSolto == []
                   and not os.path.exists(os.path.join(RAIZ, 'src', '98z-precos-s52.js')) and not pg.erros)
             print(('  ok  ' if ok else ' FALHA ') + '54: Preços = escritório do Titan — sem os 4 números, "O Titan decide hoje · N", 5 setores em linhas ›, cada tabela abre a sua, ofertas uma por vez, nenhum "Guardião"')
             if not ok: falhas.append('54 escritorio do Titan'); print('        veio', got, troca, nomeSolto, pg.erros)
@@ -5193,7 +5217,7 @@ async def main():
               const it = S.items.find(i => i.qty > 0 && !i.bulk);
               S.pedidos = (S.pedidos || []).concat([{ id: 'psx', sid: 'SX1', num: 1043, cli: 'Teste', tel: '', itens: [{ ref: it.ref, cor: it.cor, grau: it.grau || '', q: 5, preco: 1000 }], st: 'novo', pg: 'pagar', orig: 'site', ts: ag - 12 * 60000 }]);
               S.suspeitas = { SX1: { ts: ag - 12 * 60000, pedido: 'SX1', motivos: ['iguais'], iguais: 5, abertas: [], exp: ag + 18 * 60000, itens: [{ ref: it.ref, cor: it.cor, q: 5 }] } };
-              L.setView('notif'); await w(500); const c = document.querySelector('#v-notif section.card');
+              L.ACT.msVer('titan'); await w(500); const c = document.querySelector('#v-robo .nvL'); // 112a: as pendências do Titan moram no escritório dele
               R.sino = [c.querySelector('b').textContent, /5 peças iguais sem pagar · solta sozinha em 1[78] min/.test(c.innerText), getComputedStyle(c.querySelector('b')).color === getComputedStyle(document.body).getPropertyValue('--bad').trim() || /rgb/.test(getComputedStyle(c.querySelector('b')).color)];
               L.setView('ped'); await w(500); const r = document.querySelector('#v-ped .susL .nvL'); R.ped = !!r && /Pedido 1043 · reserva suspeita/.test(r.textContent);
               r.click(); await w(600); const j = document.querySelector('.lfCf:not(.ljSai)');
@@ -5607,10 +5631,10 @@ async def main():
               S.pedidos = [P(9001, 'k7q2aaaa', 'K7Q2', 'João Teste', 'pix', 178.9, 250000), P(9002, 'm2x8aaaa', 'M2X8', 'Ana Ruiz', 'pix', 210, 290000), P(9003, 't5b1aaaa', 'T5B1', 'Carlos Gómez', 'alias', 0, 180000), P(9004, 'h3p9aaaa', 'H3P9', 'Bia', 'pix', 95, 130000)];
               S.pixSemPar = [{ id: 'px1', valor: 178.9, moeda: 'brl', ts: n - 6e5, n: 0, motivo: 'sem-pedido', de: 'Maria S' }, { id: 'px2', valor: 120, moeda: 'brl', ts: n - 9e5, n: 2, motivo: 'empate' },
                 { id: 'px3', valor: 95, moeda: 'brl', ts: n - 9e5, n: 1, motivo: 'sem-peca', pedido: 'h3p9aaaa' }, { id: 'px4', valor: 250000, moeda: 'pyg', ts: n - 7e5, n: 0, motivo: 'sem-pedido' }, { id: 'px5', valor: 10, moeda: 'brl', ts: n, n: 0, motivo: 'sem-pedido', ligado: true }];
-              L.setView('notif'); await w(600); const linhas = () => [...document.querySelectorAll('#v-notif section')].map(s => s.innerText.split(String.fromCharCode(10)).map(x => x.trim()).filter(Boolean));
-              const l0 = linhas(); R.txt = l0.slice(0, 4).map(x => x[0] + ' | ' + x[1].replace(/ · (hoje )?[0-9/ :]+$/, '') + ' | ' + x[2]);
+              L.ACT.msVer('titan'); await w(600); const linhas = () => [...document.querySelectorAll('#v-robo .nvL')].map(s => s.innerText.split(String.fromCharCode(10)).map(x => x.trim()).filter(Boolean)); // 112a: no escritório do Titan
+              const l0 = linhas(); R.txt = l0.slice(0, 4).map(x => x[0] + ' | ' + x[1].replace(/ · (hoje )?[0-9/ :]+$/, ''));
               R.n = l0.filter(x => /^(PIX|Transferência) de /.test(x[0])).length;
-              document.querySelector('[data-act=pixVerPed][data-id=px3]').click(); await w(500); R.ver = [S.view, S.pedSel]; L.setView('notif'); await w(500);
+              document.querySelector('[data-act=pixVerPed][data-id=px3]').click(); await w(500); R.ver = [S.view, S.pedSel]; L.ACT.msVer('titan'); await w(500);
               document.querySelector('[data-act=pixLigar][data-id=px1]').click(); await w(700); const j = document.querySelector('.ljJn.pxJn');
               R.jan = [...j.querySelectorAll('.lbl, .pxT b, .pxOk')].map(e => e.textContent).join(' | '); R.sel = j.querySelector('.pxL[aria-checked=true]').dataset.sid;
               R.h = [...j.querySelectorAll('.pxL')].every(b => b.getBoundingClientRect().height >= 64);
@@ -5624,7 +5648,7 @@ async def main():
               await w(500); R.depois = [document.querySelectorAll('.ljJn').length, linhas().filter(x => /^(PIX|Transferência) de /.test(x[0])).length, !document.querySelector('[data-act=pixLigar][data-id=px1]')];
               return R; }""")
             total += 1
-            ok = (got['txt'] == ['PIX de R$ 178,90 sem pedido | não bate com nenhum pedido aberto | Ligar', 'PIX de R$ 120,00 sem pedido | bate com 2 pedidos do mesmo valor | Ligar', 'PIX de R$ 95,00 · pedido H3P9 | pagou, mas a peça já foi vendida | Ver pedido', 'Transferência de Gs. 250.000 sem pedido | não bate com nenhum pedido aberto | Ligar']
+            ok = (got['txt'] == ['PIX de R$ 178,90 sem pedido | não bate com nenhum pedido aberto', 'PIX de R$ 120,00 sem pedido | bate com 2 pedidos do mesmo valor', 'PIX de R$ 95,00 · pedido H3P9 | pagou, mas a peça já foi vendida', 'Transferência de Gs. 250.000 sem pedido | não bate com nenhum pedido aberto']
                   and got['n'] == 4 and got['jan'] == 'PEDIDOS A PAGAR · MESMO VALOR | Pedido K7Q2 · João Teste | OUTROS PEDIDOS A PAGAR | Pedido M2X8 · Ana Ruiz | Pedido T5B1 · Carlos Gómez | Pedido H3P9 · Bia | Ligar ao pedido K7Q2'
                   and got['sel'] == 'k7q2aaaa' and got['h'] and got['troca'] == 'Ligar ao pedido M2X8' and got['env'] == '[{"acao":"ligar","pix":"px1","pedido":"k7q2aaaa"}]' and got['naoPaga']
                   and got['depois'] == [0, 3, True] and got['ver'] == ['ped', 9004] and len(re.findall(r"'sem-pedido':", ''.join(fontes.values()))) == 1 and not pg.erros)

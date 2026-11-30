@@ -1,6 +1,6 @@
   // ===== Ações dos botões (data-act) e eventos globais. =====
   // Ações dos botões, por data-act.
-  var ACT = {
+  Object.assign(ACT, { // a tabela nasce no núcleo (src/nucleo/acoes.js); aqui entram as ações antigas
     cxmenu: function () {
       S.cxMenu = !S.cxMenu;
       renderCaixa();
@@ -520,7 +520,7 @@
       lancarImprevisto(d, v);
       renderDesp();
     }
-  };
+  });
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
     if (!t) return;

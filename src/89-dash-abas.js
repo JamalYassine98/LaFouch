@@ -40,7 +40,8 @@
         c: a.dias < 0 ? 'var(--bad)' : 'var(--warn)',
         b: 'Ver conta',
         act: 'view',
-        id: 'desp'
+        id: 'desp',
+        robo: 'titan'
       });
     });
     var fal = window.__fechoAlerta && window.__fechoAlerta();
@@ -54,7 +55,8 @@
         urg: true,
         b: 'Conferir',
         act: 'view',
-        id: 'caixa'
+        id: 'caixa',
+        robo: 'titan'
       });
     var dv = dolarFavoravel();
     if (dv && (dv.barato || dv.caro))
@@ -64,7 +66,8 @@
         c: dv.barato ? 'var(--ok)' : 'var(--warn)',
         b: 'Ver câmbio',
         act: 'view',
-        id: 'fx'
+        id: 'fx',
+        robo: 'titan'
       });
     // 52d (22/11): os preços para corrigir moram aqui (saíram da barra do Inventário); vermelho quando algum já não cobre custo e contas
     var pc = typeof invPrecosAcorrigir === 'function' ? invPrecosAcorrigir().length : 0,
@@ -76,7 +79,8 @@
         c: pp ? 'var(--bad)' : 'var(--warn)',
         b: 'Ver preços',
         act: 'pcAbre',
-        id: 'prec'
+        id: 'prec',
+        robo: 'titan'
       });
     var rp = reposicao().length;
     if (rp)
@@ -85,7 +89,8 @@
         s: rp + ' produto(s) vão acabar logo',
         c: 'var(--warn)',
         b: 'Ver compras',
-        act: 'cpAbre'
+        act: 'cpAbre',
+        robo: 'titan'
       });
     var pa = invParados().length;
     if (pa)
@@ -94,7 +99,8 @@
         s: pa + ' produto(s) sem vender há 60 dias ou mais',
         c: 'var(--warn)',
         b: 'Ver peças',
-        act: 'invParSob'
+        act: 'invParSob',
+        robo: 'titan'
       });
     var dias = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : Infinity;
     if (S.sales.length && dias >= 7)
@@ -104,7 +110,8 @@
         c: 'var(--warn)',
         b: 'Fazer',
         act: 'view',
-        id: 'ajustes'
+        id: 'ajustes',
+        robo: 'luna'
       });
     // avisos das outras famílias: a temática que vem aí e tudo o que o Guardião achou
     try {

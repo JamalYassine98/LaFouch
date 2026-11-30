@@ -41,7 +41,8 @@
         b: 'Atualizar agora',
         act: 'updagora',
         id: 'upd',
-        urg: true
+        urg: true,
+        aviso: true
       });
     if (mx > FX_AVISO)
       l.push({
@@ -50,7 +51,8 @@
         c: 'var(--warn)',
         b: 'Ver margem',
         act: 'view',
-        id: 'fx'
+        id: 'fx',
+        robo: 'titan'
       });
     var tp = trocarPlano();
     barMoedas(tp).forEach(function (m) {
@@ -60,7 +62,8 @@
         c: 'var(--ok)',
         b: 'Trocar',
         act: 'view',
-        id: 'fx'
+        id: 'fx',
+        robo: 'titan'
       });
     });
     if (pedNovos())
@@ -70,7 +73,8 @@
         c: 'var(--accent)',
         b: 'Ver pedidos',
         act: 'pedver',
-        id: 'novo'
+        id: 'novo',
+        aviso: true
       });
     try {
       atencaoItens().forEach(function (i) {
@@ -127,46 +131,31 @@
       return Date.now() - x.ts < 60 * DAY;
     }).slice(0, 60);
   }
+  // 112a: o sino = NOTIFICAÇÕES, só o que aconteceu (aviso:true: pedido novo, atualização pronta) + o registro dos alertas do dólar;
+  // o resto da lista são as pendências, que moram na Mesa (src/familias/mesa.js)
   function notifContagem() {
     var n = 0;
-    try {
-      n = notifAgora().length;
-    } catch (e) {}
-    return n + S.notifs.filter(function (x) {
-      return !x.lida;
-    }).length;
+    try { n = notifAgora().filter(function (i) { return i.aviso; }).length; } catch (e) {}
+    return n + S.notifs.filter(function (x) { return !x.lida; }).length;
+  }
+  // a linha de um aviso, a mesma no sino, na Mesa e no escritório: o ponto da cor (85), o título, a frase curta do aviso e o "›"
+  // quando leva a outra tela (o que abre janela, janela:true, não leva "›" — regra 16)
+  function avisoLinha(i) {
+    return '<button type="button" class="nvL ntL" data-act="' + i.act + '" data-id="' + esc(i.id || '') + '"><span class="nvIc"><i class="ntPt" style="background:' + i.c + '"></i></span><span class="nvTx"><b>' + esc(i.t) + '</b>' +
+      (i.s ? '<small>' + esc(i.s) + '</small>' : '') + '</span>' + (i.janela ? '' : '<i aria-hidden="true">›</i>') + '</button>';
   }
   function renderNotif() {
     var el = $('v-notif');
     if (!el || S.view !== 'notif') return;
-    var ag = notifAgora(),
-      h = '<div class="top"><div><h1>Pendências</h1><div class="crumb">O que precisa de você agora.</div></div></div>';
-    function cartao(i) {
-      return (
-        '<section class="card" style="border-left:4px solid ' + i.c + ';display:flex;align-items:center;gap:10px;justify-content:space-between"><div><b style="font-size:15px' + (i.prim ? ';color:var(--bad)' : '') + '">' + esc(i.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(i.s) + '</div></div>' +
-        '<button type="button" class="mini p" data-act="' + i.act + '" data-id="' + i.id + '">' + esc(i.b) + '</button></section>'
-      );
-    }
-    var urg = ag.filter(urgente),
-      acomp = ag.filter(function (i) {
-        return !urgente(i);
-      });
-    h += '<div class="lbl" style="color:' + (urg.length ? 'var(--bad)' : 'var(--mute)') + '">' + LF_TITAN + ' · precisa de você agora · ' + urg.length + '</div>';
-    h += urg.length ? urg.map(cartao).join('') : '<section class="card"><b>Tudo em ordem.</b><div class="hint" style="margin:2px 0 0">Nada urgente agora.</div></section>';
-    if (acomp.length) h += '<div class="lbl">Para acompanhar · ' + acomp.length + '</div>' + acomp.map(cartao).join('');
-    if (typeof ACT.guardAbre === 'function') h += '<button type="button" class="gBtn ntGd' + lkCls(true) + '" data-act="guardAbre">Ver todas as conferências do ' + LF_TITAN + ' ›</button>';
-    h += '<div class="lbl">Histórico</div>';
-    h += S.notifs.length
-      ? S.notifs
-          .map(function (x) {
-            return '<section class="card"><b style="font-size:15px">' + esc(x.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(x.s) + '</div><div class="hint" style="margin:4px 0 0">' + fd(x.ts) + ' ' + fh(x.ts) + '</div>' +
-              (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</section>';
-          })
-          .join('') +
-        '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
-      : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
+    var ev = notifAgora().filter(function (i) { return i.aviso; }),
+      h = '<div class="top"><div><h1>Notificações</h1></div></div>';
+    if (!ev.length && !S.notifs.length) h += lfVazioHtml(ICO_D.notif, 'Nenhuma notificação', 'Pedidos, mensagens e pagamentos aparecem aqui assim que chegam.');
+    if (ev.length) h += '<section class="nvLista">' + ev.map(avisoLinha).join('') + '</section>';
+    if (S.notifs.length)
+      h += (ev.length ? '<div class="lbl">Antes</div>' : '') + '<section class="nvLista">' + S.notifs.map(function (x) {
+        return '<div class="ntH"><b>' + esc(x.t) + '</b><small>' + fd(x.ts) + ' · ' + fh(x.ts) + '</small>' +
+          (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + '</section><div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar</button></div>';
     el.innerHTML = h;
-    S.notifs.forEach(function (x) {
-      x.lida = true;
-    });
+    S.notifs.forEach(function (x) { x.lida = true; });
   }

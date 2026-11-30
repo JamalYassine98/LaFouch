@@ -12,7 +12,7 @@
     var ag = Date.now(), L = [];
     var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
     // Dinheiro
-    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta();
+    var cc = typeof ccDias === 'function' ? ccDias() : 0, fa = window.__fechoAlerta && window.__fechoAlerta(), fal = fa && fa.id === 'caixa' ? fa : null; // só o caixa que não bate conta aqui; 'Fechar o dia?' é sugestão (112a)
     add('Dinheiro', 'caixa', 'Caixa conferido', fal ? 1 : cc >= 7 ? 1 : 0, { tp: fal ? 'Caixa de hoje não bate' : 'Conferir o caixa', s: fal ? fal.s || 'o caixa de hoje não bate' : cc === Infinity ? 'ainda não conferiu' : cc >= 7 ? 'faz ' + cc + ' dias' : '', b: 'Conferir', act: 'view', id: 'caixa', urg: !!fal });
     var venc = typeof avisosVenc === 'function' ? avisosVenc(3) : [];
     add('Dinheiro', 'contas', 'Contas vencendo em 3 dias', venc.length, { s: venc.slice(0, 2).map(function (a) { return a.e.nome; }).join(', '), b: 'Ver', act: 'view', id: 'desp' });
@@ -45,7 +45,7 @@
     if (typeof ataLotesVencendo === 'function') add('Site e pedidos', 'atalote', 'Lote de atacado vence amanhã', ltv.length, { s: ltv.slice(0, 2).map(function (a) { return a.nome; }).join(', '), b: 'Ver', act: 'ataLotes' });
     // Aparelhos e cópias
     var sy = typeof syncVisivel === 'function' && syncVisivel() && typeof syncEstadoTxt === 'function' ? syncEstadoTxt() : null;
-    if (sy) add('Aparelhos e cópias', 'sync', 'Sincronização', sy[0] === 'bad' ? 1 : 0, { tp: 'Sincronização com erro', s: sy[1], b: 'Ver', act: 'view', id: 'ajustes' });
+    if (sy) add('Aparelhos e cópias', 'sync', 'Sincronização', sy[0] === 'bad' ? 1 : 0, { tp: 'Sincronização com erro', s: sy[1], b: 'Ver', act: 'view', id: 'ajustes', robo: 'luna' });
     var bkd = S.backupTs ? Math.floor((ag - S.backupTs) / (24 * GUARD_H)) : -1;
     add('Aparelhos e cópias', 'bk', 'Cópia de segurança', bkd < 0 || bkd > 7 ? 1 : 0, { tp: 'Fazer cópia de segurança', s: bkd < 0 ? 'nenhuma cópia' : 'há ' + bkd + ' dia(s)', b: 'Fazer', act: 'view', id: 'ajustes' });
     var semDet = (S.grp || []).reduce(function (a, g) { return a + (typeof grpFalta === 'function' ? grpFalta(g) : 0); }, 0);
@@ -63,7 +63,7 @@
     // S265 (14/11/2026): no Início o Guardião é UMA linha que abre as Pendências; a lista mora lá (uma lista só)
     var nG = pr.length; // o número é o mesmo que as Pendências mostram em "precisa de você agora"
     try { if (typeof notifAgora === 'function' && typeof urgente === 'function') nG = Math.max(nG, notifAgora().filter(urgente).length); } catch (e) {}
-    return '<section class="card guardC guard1 noconta" data-act="view" data-id="notif" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>' + LF_TITAN + ' · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
+    return '<section class="card guardC guard1 noconta" data-act="view" data-id="mesa" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>Stella · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
   }
   // todas as conferências por assunto
   ACT.guardAbre = function () {
@@ -98,7 +98,7 @@
       if (it.some(function (x) { return x.t === tt || x.t === c.t; })) return;
       if (c.k === 'contas' && it.some(function (x) { return /venc/i.test((x.s || '') + ' ' + (x.t || '')); })) return;
       if (c.k === 'bk' && it.some(function (x) { return /backup|cópia/i.test(x.t || ''); })) return;
-      var x = { t: tt + (c.n > 1 ? ' · ' + c.n : ''), s: c.s || '', c: c.urg ? 'var(--bad)' : 'var(--warn)', urg: true, b: c.b || 'Ver', act: c.act, id: c.id || '', guard: c.k, prim: !!c.prim };
+      var x = { t: tt + (c.n > 1 ? ' · ' + c.n : ''), s: c.s || '', c: c.urg ? 'var(--bad)' : 'var(--warn)', urg: true, b: c.b || 'Ver', act: c.act, id: c.id || '', guard: c.k, prim: !!c.prim, robo: c.robo || 'titan' };
       if (c.prim) it.unshift(x); else it.push(x); // 74r: a reserva suspeita é a 1ª linha
     });
   }

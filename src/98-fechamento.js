@@ -49,7 +49,7 @@
       fh = fechoDia(hoje),
       h = '<section class="card col" style="gap:8px"><b>Fechamento do caixa</b>';
     if (fh) h += '<div class="hint">Hoje fechado' + (fh.auto ? ' automaticamente' : '') + ' · ' + fh.n + (fh.n === 1 ? ' venda' : ' vendas') + (fh.cash ? ' · Caixa ' + fmtM(fh.cash.pyg, 'pyg') + ' · ' + fmtM(fh.cash.brl, 'brl') + ' · ' + fmtM(fh.cash.usd, 'usd') : '') + '</div>';
-    else h += '<button type="button" class="mini" data-act="fechar">Fechar o dia agora</button>';
+    else h += '<button type="button" class="mini pri" data-act="fechar">Fechar o dia agora</button>';
     var pc0 = S.fechos.filter(function (f) {
       return !f.cc && f.cash;
     })[0];
@@ -79,14 +79,14 @@
     var pend = S.fechos.filter(function (x) {
       return !x.cc && x.cash;
     })[0];
-    if (pend) return { t: 'Conferir o caixa', s: 'Fechamento de ' + pend.id.split('-').reverse().join('/') + ' sem conferência', c: 'var(--warn)', urg: true, b: 'Conferir', act: 'view', id: 'caixa' };
+    if (pend) return { t: 'Conferir o caixa', s: 'Fechamento de ' + pend.id.split('-').reverse().join('/') + ' sem conferência', c: 'var(--warn)', urg: true, b: 'Conferir', act: 'view', id: 'caixa', robo: 'titan' };
     var hoje = dayKey(Date.now()),
       h = new Date().getHours(),
       vs = (S.sales || []).filter(function (x) {
         return dayKey(x.ts) === hoje && !x.estorno;
       });
     if (!fechoDia(hoje) && vs.length && h >= 14 && Date.now() - Math.max.apply(null, vs.map(function (x) { return x.ts; })) > 3600000)
-      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'fechar', id: '' };
+      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'view', id: 'dia', robo: 'titan' }; // a sugestão leva à tela do fechamento; fechar o dia nunca acontece num toque (112a)
     return null;
   };
   ACT.fechoadia = function () {

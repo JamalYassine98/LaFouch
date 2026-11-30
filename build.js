@@ -3,7 +3,7 @@
  * Monta www/app.js a partir dos módulos em src/ (ordem alfabética = ordem de execução).
  * Todos os módulos ficam dentro de UMA função, compartilhando o mesmo escopo (estado `S`, helpers).
  * As bibliotecas de terceiros (lib/*.js) entram no app.js como TEXTO (var APP_LIBS em src/01-build.js; quem lê é o appLib):
- * a atualização automática dos aparelhos só leva app.js e style.css, então tudo o que o app precisa tem de ir dentro deles.
+ * (até a v641 a atualização só levava app.js e style.css; desde a v642 ela leva a pasta www inteira — tools/pacote.js).
  * Uso:  node build.js          -> gera www/app.js
  *       node build.js --check  -> falha se www/app.js estiver desatualizado
  */

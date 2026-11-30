@@ -100,7 +100,7 @@
     return pixAbertos().map(function (x) {
       var sp = x.motivo === 'sem-peca';
       return { t: pixNome(x) + (sp ? ' · pedido ' + pixPedNum(x.pedido) : ' sem pedido'), s: (PIX_MOTIVO[x.motivo] || PIX_MOTIVO['sem-pedido'])(x) + ' · ' + pixHora(x.ts),
-        c: 'var(--bad)', urg: true, b: sp ? 'Ver pedido' : 'Ligar', act: sp ? 'pixVerPed' : 'pixLigar', id: x.id };
+        c: 'var(--bad)', urg: true, b: sp ? 'Ver pedido' : 'Ligar', act: sp ? 'pixVerPed' : 'pixLigar', id: x.id, robo: 'titan' };
     });
   }
   // os pedidos do site que ainda esperam pagamento (os mesmos que o app confere em pixEmailCheca) e o valor de cada um na moeda do pagamento
