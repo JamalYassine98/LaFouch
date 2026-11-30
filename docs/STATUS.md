@@ -76,6 +76,7 @@
 - **131-avaliar-a-compra** — implementar
 - **132-avaliacoes-destacar** — implementar
 - **133-retrato-foto-e-dados-juntos** — esboço pronto — esperando o dono
+- **134-inicio-stella-cruz-na-luz** — IMPLEMENTAR (APP) — aprovado pelo dono 30/11 13:05; na ordem: depois da Mesa 112a e junto dos consertos do Início (em pausa até a modularização)
 - **14-urgente-interruptor-do-site-some-no-pain** — ✅ publicado no site (catalogo ef883de, 19/11 19:28); CONFERIDO pela S435 no simulador: com o site ligado e desligado o cartão do interruptor fica no topo (prova.py). Dono testou no celular 19/11 19:45: funcionou ✓ · SITE · pedido 19/11 19:03
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
