@@ -56,3 +56,15 @@ Ordem: primeiro o App (prioridade do dono), depois o Site.
 - Ponte app × site: o mesmo produto com o mesmo preço, estoque e foto.
 - Rodada rápida (só o mexido + autoprova) a cada passo da implementadora; rodada completa antes de publicar, com limite de tempo.
 - CLAUDE.md: regras 20 e 21 passam a citar o Argus novo e o selo (texto para o dono aprovar, reescrito no lugar, sem emenda).
+
+## Parte 11 · Limpeza protegida e o selo obrigatório no GitHub (dono 30/11 09:32: "sim" — direção e ordem; proposta IDEIAS)
+Por quê: a limpeza de 19/11 e a do site (29/11, 650 linhas) apagaram código essencial; o selo existe mas ninguém o OBRIGA (main sem proteção, conferido 30/11 09:23). Nada aqui é robô novo: cada peça entra no lugar que já existe (regra 12c).
+- **11a · limpeza.py FASE 2 (mesmo arquivo, mesma catraca):**
+  · o que o commit APAGA em src/, www/, catalogo e functions/ é cruzado com a cobertura do explorador (o que RODOU em alguma planta) → apagou código que roda = FALHA (sem selo);
+  · todo corte precisa estar na LISTA DE CORTES aprovada pelo dono ("sai", com a foto de onde veio — regra 12d); corte fora da lista = FALHA;
+  · nº de testes (tests/run.py e provas do Argus) só pode subir;
+  · commit que apaga exige o ramo backup-AAAA-MM-DD-antes-<assunto> existente e conferido (abre e roda) — regra 8.
+- **11b · selo obrigatório (a "ligação no publicar" da Parte 8, nunca feita):** o selo passa a ser publicado junto do commit (forma a desenhar: marca no git / arquivo que o GitHub lê) e uma verificação do GitHub recusa o push no main sem selo do MESMO commit. A proteção do main só é ligada pelo DONO, e só DEPOIS que a verificação existir e for provada (ligar antes trava todas as sessões).
+- **Telas iguais antes e depois:** já existe (plantas + comparador) — não se escreve de novo.
+- **Ordem aprovada:** (1) travas 11a e 11b, com prova cada uma · (2) implementar família por família na ordem da Fila — cada família entra no novo, os desvios D dela são consertados no mesmo passo e o código velho dela sai, tudo com selo · (3) varredura final: o que sobrar sem dono vai ao dono como "sai ou fica", com foto, e sai em fatias com selo.
+- **Perguntas abertas (ESBOCO, recado 30/11 09:27):** a cobertura do explorador inclui o lf-site.js do site? Alguma das partes de 30/11 (letra grande, coleta Android, tempo de mentira, bordas, planta.refotografa) já faz parte disto ou conflita?
