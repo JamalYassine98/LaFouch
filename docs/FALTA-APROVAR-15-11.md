@@ -1450,3 +1450,5 @@ Não são esquecimento (estavam na lista, parados de propósito ou por ordem do 
 - 29/11/2026 20:56 · APROVADO (dono: "sim ele também"): as 4 cenas do TITAN (parado, ouvindo, pensando, satisfeito — sorriso discreto) — work/argus/esbocos/mesa-stella/videos/titan/.
 
 - 29/11/2026 21:00 · APROVADO (dono): novo recorte do retrato da ELIA — mais perto (rosto do tamanho dos outros), sem o corte reto do lado direito (o círculo corta livro e ombro de leve, natural). Para o vídeo, o quadro 16:9 é a imagem inteira (retratos/169/elia.jpg) e o recorte da Mesa é crop=544:544:421:131. Antigas em work/obsoletos/retratos-29-11/.
+
+- 29/11/2026 21:24 · APROVADO (dono): cenas da ELIA (lendo [feita], levanta os olhos para o dono, oração de olhos fechados, sorriso sereno ao ler o versículo, vira a página) e do ARGUS (parado [feito], ouvindo, conferindo — o aro gira mais rápido e os olhinhos acendem um a um, aprovado — aceno calmo com todos os olhinhos acesos = o selo, alerta — o aro para e um olhinho fica aceso). Fazer amanhã com os créditos novos (~192). Agora: terminar tudo que falta dos outros quatro (Semp, Titan, Lulinet, Laulinet).
