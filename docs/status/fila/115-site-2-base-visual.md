@@ -1,0 +1,2 @@
+implementar (SITE) · ordem 2 de 8 — APROVADO 30/11 02:00
+Base visual do site inteiro: fundos (papel #F4EEEC de olhar · papel claro #F9F6F5 de usar · pedra · tinta · cinza #72656D), logo #5A2443, ação #5A2443, botão principal, letra (Fraunces 400 completa, poucos tamanhos), marca 'La Fouch'. Detalhe: docs/APP-MAPA.md §S1 (linhas Cor no site, Fundos e cores de apoio, Botão principal, Letra, Marca). Uma regra num lugar só (tokens), apaga o que substitui.
