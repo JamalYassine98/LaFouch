@@ -1,1 +1,1 @@
-elia: o quadro 16:9 é a imagem inteira; o recorte da Mesa nos vídeos da Elia = crop=544:544:421:131 (não o 600:600:340:120 dos outros)
+elia: o quadro 16:9 é a imagem inteira; o recorte da Mesa nos vídeos da Elia = crop=560:560:413:100 (não o 600:600:340:120 dos outros)
