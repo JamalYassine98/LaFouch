@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Projetos: 112a só, base do Traço, Início sobre a 112a",
+ "arquivos": [
+  "CLAUDE.md",
+  "work/argus/esbocos/mesa-112a",
+  "work/argus/esbocos/traco-ultima-linha",
+  "work/argus/esbocos/inicio-stella-cruz"
+ ],
  "ultimas": [
   {
    "t": 1796054742.614698,

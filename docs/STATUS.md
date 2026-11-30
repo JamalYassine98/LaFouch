@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Projetos: 112a só, base do Traço, Início sobre a 112a | CLAUDE.md, work/argus/esbocos/mesa-112a, work/argus/esbocos/traco-ultima-linha, work/argus/esbocos/inicio-stella-cruz |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
