@@ -28,7 +28,7 @@ const cand=[...document.querySelectorAll('body *')].filter(e=>e.getClientRects()
 if(lista){lista.replaceWith(ped)}else{(box||alvo).appendChild(ped)}
 if(modo==3)return 'ok';
 const sc=document.createElement('div');sc.className='lxj-sc';document.body.appendChild(sc);const sh=document.createElement('div');sh.className='lxj-sh';
-sh.innerHTML='<div class=pu></div>'+(modo==1?'<h2>Avaliar a compra</h2><div class=lxj-pc><i></i><span><b>Odile</b><small>Jade</small></span></div><div class=lxj-q>O que achou?</div><div class=lxj-st>★ ★ ★ ★ ★</div><div class=lxj-tx>Conte como ficou (opcional)</div><div class=lxj-go>ENVIAR OPINIÃO</div><div class=lxj-no>Sua opinião aparece com o primeiro nome, a inicial e a cidade (María G. · Asunción), depois de uma revisão rápida. <u>Termos e privacidade</u></div>'
+sh.innerHTML='<div class=pu></div>'+(modo==1?'<h2>Avaliar a compra</h2><div class=lxj-pc><i></i><span><b>Odile</b><small>Jade</small></span></div><div class=lxj-q>O que achou?</div><div class=lxj-st>★ ★ ★ ★ ★</div><div class=lxj-tx>Conte como ficou (opcional)</div><div class=lxj-go>ENVIAR</div><div class=lxj-no>Sua opinião aparece com o primeiro nome, a inicial e a cidade (María G. · Asunción), depois de uma revisão rápida. <u>Termos e privacidade</u></div>'
  :'<div class=lxj-fim><svg viewBox="0 0 48 48" width=48 height=48 aria-hidden=true><circle cx=24 cy=24 r=22.5 fill=none stroke=#2A1F27 stroke-width=1.5 /><path d="M15 24.5l6 6 12-13" fill=none stroke=#2A1F27 stroke-width=1.5 /></svg><h2>Obrigado, María.</h2><p>Ficamos felizes que a Odile tenha encontrado você.</p><p class=s>Sua opinião aparece na página da peça depois de uma revisão rápida.</p></div>');
 document.body.appendChild(sh);return 'ok'}"""
 def grava(modo,out):

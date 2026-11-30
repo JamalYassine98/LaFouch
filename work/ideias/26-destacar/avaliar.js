@@ -22,7 +22,7 @@ const st=document.createElement('style');st.textContent=`
 const prop=`<a class=lxav-v>‹ Pedido 7</a><h2>Avaliar a compra</h2><div class=lxav-pc><i style="background-image:url(${peca.foto})"></i><span><b>${peca.nome}</b><small>${peca.cor}</small></span></div>
 <div class=lxav-q>O que achou?</div><div class=lxav-st>${[1,2,3,4,5].map(k=>`<span class="${k<=5?'':'off'}">★</span>`).join('')}</div>
 <div class=lxav-tx><em>Conte como ficou (opcional)</em></div>
-<div class=lxav-go>ENVIAR OPINIÃO</div><div class=lxav-ok>Sua opinião aparece com o primeiro nome, a inicial e a cidade (María G. · Asunción), depois de uma revisão rápida. <u>Termos e privacidade</u></div>`;
+<div class=lxav-go>ENVIAR</div><div class=lxav-ok>Sua opinião aparece com o primeiro nome, a inicial e a cidade (María G. · Asunción), depois de uma revisão rápida. <u>Termos e privacidade</u></div>`;
 const obg=`<a class=lxav-v>‹ Pedido 7</a><div class=lxav-fim><svg viewBox="0 0 48 48" width=48 height=48 aria-hidden=true><circle cx=24 cy=24 r=22.5 fill=none stroke=#2A1F27 stroke-width=1.5 /><path d="M15 24.5l6 6 12-13" fill=none stroke=#2A1F27 stroke-width=1.5 /></svg><h2>Obrigado, María.</h2><p>Ficamos felizes que a Odile tenha encontrado você.</p><p class=lxav-s>Sua opinião aparece na página da peça depois de uma revisão rápida.</p><a class=lxav-l>Voltar ao pedido</a></div>`;
 if(modo==2){o.className='lxav';o.innerHTML=obg}else if(modo){o.className='lxav';o.innerHTML=prop}else{o.innerHTML='<div class=pkb style="width:100%;max-width:420px">'+hoje+'</div>'}
 document.body.appendChild(o)};

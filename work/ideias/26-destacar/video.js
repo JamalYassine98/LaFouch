@@ -29,7 +29,7 @@ function monta(){const st=document.createElement('style');st.textContent=`
  cand[0].replaceWith(ped);cA=ped.querySelector('.ca');cB=ped.querySelector('.cb');
  sc=document.createElement('div');sc.className='lxv-sc';document.body.appendChild(sc);
  sh=document.createElement('div');sh.className='lxv-sh';sh.innerHTML='<div class=lxv-pu></div>'+
-  '<div class="lxv-pn lxv-fm"><h2>Avaliar a compra</h2><div class=lxv-pc><i></i><span><b>Odile</b><small>Jade</small></span></div><div class=lxv-q>O que achou?</div><div class=lxv-st>'+'<span>★</span>'.repeat(5)+'</div><div class=lxv-tx>Conte como ficou (opcional)</div><div class=lxv-go>ENVIAR OPINIÃO</div><div class=lxv-no>Sua opinião aparece com o primeiro nome, a inicial e a cidade (María G. · Asunción), depois de uma revisão rápida. <u>Termos e privacidade</u></div></div>'+
+  '<div class="lxv-pn lxv-fm"><h2>Avaliar a compra</h2><div class=lxv-pc><i></i><span><b>Odile</b><small>Jade</small></span></div><div class=lxv-q>O que achou?</div><div class=lxv-st>'+'<span>★</span>'.repeat(5)+'</div><div class=lxv-tx>Conte como ficou (opcional)</div><div class=lxv-go>ENVIAR</div><div class=lxv-no>Sua opinião aparece com o primeiro nome, a inicial e a cidade (María G. · Asunción), depois de uma revisão rápida. <u>Termos e privacidade</u></div></div>'+
   '<div class="lxv-pn lxv-ob"><div class=lxv-fim><svg viewBox="0 0 48 48" width=48 height=48 aria-hidden=true><circle cx=24 cy=24 r=22.5 fill=none stroke=#2A1F27 stroke-width=1.5 /><path d="M15 24.5l6 6 12-13" fill=none stroke=#2A1F27 stroke-width=1.5 /></svg><h2>Obrigado, María.</h2><p>Ficamos felizes que a Odile tenha encontrado você.</p><p class=s>Sua opinião aparece na página da peça depois de uma revisão rápida.</p></div></div>';
  document.body.appendChild(sh);fm=sh.querySelector('.lxv-fm');ob=sh.querySelector('.lxv-ob');stars=[...sh.querySelectorAll('.lxv-st span')];txt=sh.querySelector('.lxv-tx');go=sh.querySelector('.lxv-go');
  hF=fm.scrollHeight+20;hO=ob.scrollHeight+20;H=innerHeight;sh.style.height=hF+'px';
@@ -44,14 +44,14 @@ function RF(t){
  const drag=t<8.95?S(arr)*40:40; const y=(1-ab)*(h+24)+drag+fe*(h+24-drag);
  sh.style.transform='translateY('+y+'px)';sc.style.opacity=(.4*ab*(1-fe)).toFixed(3);
  const ct=E(seg(t,1.25,1.7))*(1-seg(t,8.95,9.15));
- fm.style.opacity=(ct*(1-seg(t,5.15,5.40))).toFixed(3);
- const ok=E(seg(t,5.40,6.10));ob.style.opacity=(ok*(1-seg(t,8.95,9.15))).toFixed(3);ob.style.transform='translateY('+((1-ok)*8).toFixed(2)+'px)';
+ fm.style.opacity=(ct*(1-S(seg(t,5.05,5.60)))).toFixed(3);
+ const ok=S(seg(t,5.30,6.05));ob.style.opacity=(ok*(1-seg(t,8.95,9.15))).toFixed(3);ob.style.transform='translateY('+((1-ok)*8).toFixed(2)+'px)';
  /* 2 estrelas: toque na 5ª em 2,3 s; acendem uma depois da outra (40 ms) */
  stars.forEach((s,i)=>{const q=E(seg(t,2.32+i*.04,2.52+i*.04));const c=(a,b)=>Math.round(a+(b-a)*q);s.style.color='rgb('+c(0xD9,0x2A)+','+c(0xCD,0x1F)+','+c(0xCA,0x27)+')';s.style.transform='scale('+(1+.12*Math.sin(Math.PI*q))+')'});
  /* 3 texto: toque no campo 2,9 s; letras 3,05 → 4,55 s */
  const nl=Math.round(TX.length*seg(t,3.05,4.55));if(t<2.95){txt.className='lxv-tx';txt.textContent='Conte como ficou (opcional)'}else{txt.className='lxv-tx on';txt.innerHTML=TX.slice(0,nl)+(t<4.75?'<i></i>':'')}
  /* botão: aperto 4,95 s */
- go.style.filter='brightness('+(1-.12*Math.sin(Math.PI*seg(t,4.92,5.12)))+')';
+ go.style.opacity=(1-.08*Math.sin(Math.PI*seg(t,4.92,5.12))).toFixed(3);
  /* 5 pedido: depois de fechar, a linha troca no lugar 9,65 → 10,15 */
  const tr=E(seg(t,9.65,10.15));cA.style.opacity=(1-tr).toFixed(3);cB.style.opacity=tr.toFixed(3);
  /* dedo (só para entender o vídeo) */
