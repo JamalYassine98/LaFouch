@@ -131,6 +131,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Lista viva só com o último aprovado (28/11 22:10): depois da Fase 3.
 - Colmeia S.T.E.L.L.A, falar com o Semp e o Titan, vozes (28/11): ideias, sem esboço.
 - Elia (29/11 16:15): IA só do dono, para conversar e se aproximar do Senhor, com o versículo do dia (texto exato da tradução escolhida). Sem esboço.
+- Foto de perfil da cliente (ideia do dono 30/11 13:44–13:47, NA GAVETA, sem esboço): a cliente toca no círculo do perfil na Minha conta e tira a foto com a câmera que o site já tem (opcional); permissões separadas e desmarcadas (perfil · avaliações públicas); termos de uso da imagem atualizados com consentimento claro; aparece direto nas avaliações (sem aprovação do dono); AUTORIDADE TOTAL da cliente: a foto mora num lugar só (as avaliações só guardam quem escreveu), remover = o arquivo e as miniaturas apagados e a foto some de tudo na hora; nunca copiada para posts/Semp; sem foto = a inicial num círculo; menores sem foto pública; prova no Argus da remoção.
 
 ## 3b. Decisões pendentes do dono (anotadas, sem resposta ainda)
 - "Gerenciar grupo ›" abre janela de baixo (48a) × regra 16: o dono pediu o esboço da opção "sem ›" (29/11 16:20) → `work/argus/esbocos/gerenciar-grupo/`, Fila 109, esperando o dono.
