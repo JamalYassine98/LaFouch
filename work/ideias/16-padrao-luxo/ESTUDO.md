@@ -562,3 +562,11 @@ Pergunta do dono: a Lana ajuda pessoas de mais idade a descobrir o grau; a aba d
 - Achados: Para cada uso alto demais (735 px) para um bloco de escolha; uma peça aparece UMA vez só no Início (Novidades × Os mais pedidos); "Como fica no rosto" com referência no lugar do nome do Semp; o título "Novidades e ofertas primeiro" repete "Novidades".
 ### Aprendizados para o Semp
 - Página de revista alterna: escolha, peças, cena. Dois blocos do mesmo tipo seguidos cansam; a decisão que mais separa os clientes vem primeiro.
+
+## §58 · Fotos do mosaico "Para cada uso" (30/11 07:40) — o que o Semp precisa saber
+- As 3 caixas do mosaico A têm quase a MESMA proporção vertical (grande ~233×328, pequenas ~117×160 → ~5:7): uma só ficha de foto serve para as três.
+- Ficha: vertical 3:4, 1800×2400; óculos e rosto no terço de cima/meio; o terço de baixo calmo (é onde ficam o véu e o nome); mesma luz quente de cima à esquerda das fotos do Início.
+- As pequenas aparecem com ~117 px de largura: foto FECHADA (rosto + óculos enchendo o quadro); plano aberto vira borrão. Hoje "Armações" (homem de longe, contra a luz) e o Solar (rosto cortado no nariz) não passariam.
+- Uma foto por uso, nenhuma peça repetida do resto do Início; a peça da foto deve existir no catálogo (tocar = a lista daquele uso).
+### Aprendizados para o Semp
+- Antes de fotografar, saber o tamanho da caixa onde a foto vai morar: o mesmo retrato que funciona em 360 px some em 117 px.
