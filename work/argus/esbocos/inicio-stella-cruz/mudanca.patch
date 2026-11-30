@@ -226,7 +226,7 @@ diff -ruN is0/src/89-notificacoes.js is_cruz/src/89-notificacoes.js
 +
 diff -ruN is0/src/97w-guardiao.js is_cruz/src/97w-guardiao.js
 --- a/src/97w-guardiao.js	2026-11-30 12:02:16.000000000 -0300
-+++ b/src/97w-guardiao.js	2026-11-30 12:32:32.830931573 -0300
++++ b/src/97w-guardiao.js	2026-11-30 13:02:24.510417593 -0300
 @@ -12,7 +12,7 @@
      var ag = Date.now(), L = [];
      var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
@@ -253,13 +253,13 @@ diff -ruN is0/src/97w-guardiao.js is_cruz/src/97w-guardiao.js
 +      var ag = notifAgora(); nG = Math.max(nG, ag.filter(urgente).length);
 +      ag.filter(urgente).forEach(function (i) { nU++; if (urg.indexOf(roboDe(i)) < 0) urg.push(roboDe(i)); });
 +    } catch (e) {}
-+    // S.T.E.L.L.A = "Señor, Tu Eres La Luz, Amén" (dono 30/11 12:31): os seis num símbolo só — a LUZ no centro e um raio por robô,
++    // S.T.E.L.L.A = "Señor, Tu Eres La Luz, Amén" (dono 30/11 12:31): os seis num símbolo só — a cruz na luz e um raio por robô,
 +    // na ordem do nome, a partir de cima; o raio de quem tem urgente fica vermelho.
 +    var raios = STELLA.map(function (k, n) {
 +      var a = (n * 60 - 90) * Math.PI / 180, c = Math.cos(a), s2 = Math.sin(a), f = function (v) { return Math.round(v * 100) / 100; };
-+      return '<line class="stRa' + (urg.indexOf(k) >= 0 ? ' stU' : '') + '" x1="' + f(12 + 7.4 * c) + '" y1="' + f(12 + 7.4 * s2) + '" x2="' + f(12 + 11.6 * c) + '" y2="' + f(12 + 11.6 * s2) + '"/>';
++      return '<line class="stRa' + (urg.indexOf(k) >= 0 ? ' stU' : '') + '" x1="' + f(12 + 7.8 * c) + '" y1="' + f(12 + 7.8 * s2) + '" x2="' + f(12 + 11.8 * c) + '" y2="' + f(12 + 11.8 * s2) + '"/>';
 +    }).join('');
-+    var luz = '<svg class="stLuz" viewBox="0 0 24 24" aria-hidden="true"><circle class="stBr" cx="12" cy="12" r="6"/>' + '<path class="stX" d="M12 7.6v8.8M9.2 10.4h5.6"/>' + '<circle class="stCe" cx="12" cy="12" r="1.1"/>' + raios + '</svg>';
++    var luz = '<svg class="stLuz" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.8"/><path class="stX" d="M12 8.7v6.6M9.7 11h4.6"/>' + raios + '</svg>'; // a cruz nunca muda de cor: o vermelho é só do raio
 +    var olhar = nG ? nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar' : 'Tudo em ordem', ur = nU ? ' · <em>' + nU + (nU === 1 ? ' urgente' : ' urgentes') + '</em>' : '';
 +    var rot = 'Stella: ' + olhar + (nU ? ', ' + nU + ' urgentes' : '');
 +    return '<section class="card stC noconta" data-act="view" data-id="mesa" role="button" tabindex="0" aria-label="' + rot + '">' + luz +
@@ -387,7 +387,7 @@ diff -ruN is0/www/index.html is_cruz/www/index.html
    <div id="v-fx" class="view"></div>
 diff -ruN is0/www/style.css is_cruz/www/style.css
 --- a/www/style.css	2026-11-30 12:02:16.000000000 -0300
-+++ b/www/style.css	2026-11-30 12:32:32.818847359 -0300
++++ b/www/style.css	2026-11-30 13:02:24.664547234 -0300
 @@ -111,12 +111,13 @@
  .mn .mi{display:flex;transition:transform .2s var(--ease)}
  .mn.on{background:var(--accent-soft);color:var(--accent-fg)}.mn.on .mi{transform:translateY(-2px) scale(1.1)}
@@ -642,11 +642,11 @@ diff -ruN is0/www/style.css is_cruz/www/style.css
 +.msTodas{margin-top:32px}.msUr{color:var(--bad)}
 +.rbLb{margin-top:32px}.rbDs{margin-top:24px}
 +
-+/* Início · a Stella (esboço 30/11 v3, "Señor, Tu Eres La Luz, Amén"): entre dois fios finos — a luz com um raio por robô, o nome em Fraunces e a frase */
++/* Início · a Stella (esboço 30/11 v3, "Señor, Tu Eres La Luz, Amén"): entre dois fios finos — a cruz na luz com um raio por robô, o nome em Fraunces e a frase */
 +.view .stC{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);cursor:pointer}
 +.stLuz{width:56px;height:56px;flex:none;color:var(--accent-fg);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;overflow:visible}
 +.stLuz *{vector-effect:non-scaling-stroke}
-+.stBr{fill:var(--accent-fg);fill-opacity:.16;stroke:none}.stCe{fill:currentColor;stroke:none}.stX{stroke-width:2}
++.stX{stroke:currentColor}
 +.stRa.stU{stroke:var(--bad);stroke-width:2}
 +.stTx{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
 +.stT{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:22px;line-height:1.1;letter-spacing:-.01em}
