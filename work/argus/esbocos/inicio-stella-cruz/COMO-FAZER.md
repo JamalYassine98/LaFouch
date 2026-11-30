@@ -1,4 +1,4 @@
-# Início · sai o cartão "Vendido hoje", a Stella ganha os seis retratos (ESBOCO 30/11 12:0x, ideia do dono 11:59)
+# Início · sai o cartão "Vendido hoje", a Stella vira a cruz na luz (ESBOCO 30/11, ideia do dono 11:59; v4 13:02)
 
 Esboço: `esboco_inicio_stella.jpg` (celular do dono: Hoje × Proposta, claro e escuro).
 Mudança: `mudanca.patch`, base = commit em `base.txt`.
