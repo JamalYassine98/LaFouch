@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | esboço 123 Teste ao vivo no celular | work/argus/esbocos/teste-ao-vivo |
 | NUVEM | estudo da sala (Fila 123) + proposta de saída do GitHub + saidas no retrato | work/nuvem, work/argus/setor_nuvem |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
@@ -265,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 18:21 — ESBOCO: esboço 123 Teste ao vivo pronto — esperando o dono
 - 30/11 17:53 — ESBOCO: troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)
 - 30/11 15:46 — ESBOCO: gaveta: Argus repartido; SITE parou
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
@@ -288,5 +288,4 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar retrato na limpeza, selo como status de commit argus/selo); esperando o sim do dono
 - 30/11 09:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
 - 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
-- 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
 - 29/11 13:27 — SITE: guardado para a troca de conta

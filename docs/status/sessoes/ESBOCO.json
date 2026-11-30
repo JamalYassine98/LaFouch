@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço 123 Teste ao vivo no celular",
- "arquivos": [
-  "work/argus/esbocos/teste-ao-vivo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796073710.9437888,
+   "r": "esboço 123 Teste ao vivo pronto — esperando o dono"
+  },
   {
    "t": 1796072010.5362113,
    "r": "troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)"
@@ -40,10 +42,6 @@
   {
    "t": 1796049226.3941174,
    "r": "status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono"
-  },
-  {
-   "t": 1796007168.5174375,
-   "r": "voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro"
   }
  ],
  "leu": 1796073253.8590195
