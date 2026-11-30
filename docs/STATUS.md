@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| NUVEM | publicar no lafouch-teste: destaque + pacote do cupom (ramo nuvem/teste-30-11) | work/nuvem |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
@@ -259,6 +258,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
 - 30/11 13:57 — PLANTAS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
 - 30/11 13:48 — ESBOCO: gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)
 - 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
@@ -283,4 +283,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 19:44 — ESBOCO: APROVADO 19:42: personalidade do Semp; respondi a completa v642 da APP
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
-- 29/11 13:27 — PLANTAS: guardado para a troca de conta
