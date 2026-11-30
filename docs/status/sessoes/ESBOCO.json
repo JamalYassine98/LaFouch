@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "gaveta: Argus repartido (PC do dono)",
+ "arquivos": [
+  "docs/APP-MAPA.md"
+ ],
  "ultimas": [
   {
    "t": 1796060945.9970956,
