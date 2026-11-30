@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | origem dos Retratos num lugar só (dono 11:38) | work/argus/motor/planta.py, work/argus/motor/esboco.py, work/argus/motor/js/origem.js, work/argus/setor_site/lfsite.py, work/argus/plantas/lotes/regrava.py, work/argus/plantas/lotes/site/grava_site.py, work/argus/plantas/app, work/argus/provas/parte11c_origem.py |
 | SITE | gravar a aprovação de 28/11 16:55 nas 59 plantas do site (OK do dono 30/11 03:08) | work/argus/plantas/site |
 
 ## Fila
@@ -269,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 11:44 — ESBOCO: origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
 - 30/11 11:33 — ESBOCO: status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono
 - 30/11 10:23 — PLANTAS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
@@ -286,7 +286,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 19:29 — ESBOCO: APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)
 - 29/11 19:20 — ESBOCO: APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória
 - 29/11 19:18 — ESBOCO: esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono
-- 29/11 19:08 — ESBOCO: vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta

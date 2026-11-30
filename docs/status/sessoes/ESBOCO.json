@@ -1,17 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "origem dos Retratos num lugar só (dono 11:38)",
- "arquivos": [
-  "work/argus/motor/planta.py",
-  "work/argus/motor/esboco.py",
-  "work/argus/motor/js/origem.js",
-  "work/argus/setor_site/lfsite.py",
-  "work/argus/plantas/lotes/regrava.py",
-  "work/argus/plantas/lotes/site/grava_site.py",
-  "work/argus/plantas/app",
-  "work/argus/provas/parte11c_origem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796049878.0673816,
+   "r": "origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site"
+  },
   {
    "t": 1796049226.3941174,
    "r": "status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono"
@@ -47,10 +42,6 @@
   {
    "t": 1795990709.1703591,
    "r": "esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono"
-  },
-  {
-   "t": 1795990099.851653,
-   "r": "vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus"
   }
  ],
  "leu": 1796049529.7868676
