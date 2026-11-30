@@ -33,6 +33,7 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 | 107 | Estado "sem internet": faixa única abaixo do logo, igual em todas as telas | `work/s435/semnet/` (24/11 11:15) | espera "implementar" |
 | 147/voltar | Navegação: "‹ <de onde veio>" em versalete; um voltar só (seta, navegador e Android fazem o mesmo passo) | `work/s434/147-*`; `work/s435/voltar/COMO-FAZER-VOLTAR.md` | v641 · **D00, D01** |
 | cartão | Cartão de cupom = o de LUXO do cliente (`functions/email.js luxo()`; componente `work/s435/varredura/cartao_luxo.js`). Pessoal vinho oficial (#562340 → #341527 → #1f0d17); VIP e aniversário preto e ouro; evento na cor do evento; o `.cupCard` simples sai | 98 v5/v6, 103 v3 | espera (Partes 5 e 7) |
+| bordas-inteiras | Nenhuma borda, contorno ou anel com número quebrado: 1,5/1,6 px → 1 px; rodinhas de carregando (2,4/2,5 px) → 2 px (dono 30/11 07:30, opção A) | `work/argus/esbocos/bordas-inteiras/` (COMO-FAZER.md, mudanca.patch) · visual `work/argus/esbocos/borda-chk/` | implementar (Fila 125) |
 | L1–L4, 15, 16, 17 | Alinhamento, mesma função = mesmo botão, três tipos de link, palavras/números/estados | CLAUDE.md | regras fixas |
 
 ## 2. Tela por tela (celular; PC e notebook terão design próprio depois)
@@ -142,6 +143,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - **Os aprovados de 18–19/11 (132–150):** entraram no "implementar tudo" (v563–v624) ou foram trocados pelas varreduras 80–89 (23/11). O mapa antigo com eles está em `work/obsoletos/APP-MAPA-19-11.md`.
 
 ## 5. Argus (aprovado, por dentro do conferidor — não muda tela)
+- 30/11 07:30: prova "borda com meio pixel" (border/outline/anel com número quebrado = FALHA) · borda comparada em pontos do aparelho no Android · relógio parado de verdade na FOTO e adiantado pelo Argus em passos nos testes de movimento · letra grande cresce UMA vez só (prova).
 - Toque de dedo (25/11 08:13: `work/argus/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `motor/mapa.py`) · versão montada (29/11, `setor_app/versao.py`).
 
 ## 5b. Ferramentas de hoje
