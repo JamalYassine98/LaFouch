@@ -1,7 +1,10 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo da sala (Fila 123) + proposta de saída do GitHub + saidas no retrato",
+ "arquivos": [
+  "work/nuvem",
+  "work/argus/setor_nuvem"
+ ],
  "ultimas": [
   {
    "t": 1796058417.5300357,

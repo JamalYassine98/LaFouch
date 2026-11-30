@@ -21,6 +21,7 @@
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
 | ESBOCO | esboço 123 Teste ao vivo no celular | work/argus/esbocos/teste-ao-vivo |
+| NUVEM | estudo da sala (Fila 123) + proposta de saída do GitHub + saidas no retrato | work/nuvem, work/argus/setor_nuvem |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
