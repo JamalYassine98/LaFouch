@@ -261,6 +261,7 @@
 - para **todas**: NOME NOVO (dono 22/11 02:38): o conferidor do SITE que roda antes de publicar agora se chama ARGUS (Agente de Rastreamento e Gestão Unificada de Segurança) — an
 - para **todas**: AVISO DO DONO (29/11 13:20): os créditos desta conta estão acabando e ele vai continuar em outra conta. GUARDEM TODO o progresso AGORA: commit + push no main de
 - para **todas**: CLAUDE.md mudou (dono 29/11 15:52): regras 2, 6, 7, 8 e 13 complementadas — o aprovado mora só no mapa único (docs/APP-MAPA.md, mesmo commit da aprovação); proi
+- para **todas**: ESBOCO 30/11 11:5x — para TODAS as sessões: (1) status.py comeco agora acusa pasta × subpasta (marcar 'www' barra quem marcar 'www/x' e vice-versa) — marque só 
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
