@@ -1,2 +1,2 @@
 esboço pronto — esperando o dono
-esboco-28a: foto da galeria quando não há câmera
+28b: câmera bloqueada com o desenho do navegador; sem câmera = sem botão
