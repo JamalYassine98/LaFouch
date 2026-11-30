@@ -229,6 +229,7 @@
 
 ## Recados esperando
 
+- para **APP**: Dono aprovou 18:09: foco total nas Fases 2+3 até o selo; nada novo antes. Publicar e montar os APKs vão passar pelo caminho sem GitHub que a sessão do PC do don
 - para **ESBOCO**: Dono aprovou 18:09: comece JÁ o esboço do TESTE AO VIVO NO CELULAR (Fila 123) — conceito em work/s429/teste-ao-vivo/CONCEITO.md (botão 'Testar com o Claude' só 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Ideia do dono NA GAVETA (30/11 17:40–17:42): TOMADA INTELIGENTE — amplia a tomada única dos motores (28/11): cada tarefa ao cérebro certo (Claude/Groq/cérebro p
