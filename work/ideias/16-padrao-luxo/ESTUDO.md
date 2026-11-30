@@ -555,3 +555,10 @@ Pergunta do dono: a Lana ajuda pessoas de mais idade a descobrir o grau; a aba d
 ### Aprendizados para o Semp
 - Depoimento é a voz da cliente: nunca reescrever, encurtar com "…" ou traduzir; escolher as que já são boas.
 - Cada bloco do Início precisa de um papel diferente; se dois blocos mostram a mesma coisa (peça na folha pedra), um deles está no lugar errado.
+
+## §57 · Ordem dos blocos do Início (30/11 07:12) — work/ideias/25-ordem-inicio/inventario-ordem-inicio.jpg
+- Hoje: capa · faixa (ferramentas + garantias) · Feminino|Masculino · Novidades · Lucien · Para cada uso · Os mais pedidos · Como fica no rosto · Quem já usa · lojistas · avisos · rodapé.
+- Proposta: a escolha PRINCIPAL (Para cada uso: sol, leitura, armação são produtos diferentes) sobe para logo depois da faixa; Feminino|Masculino (escolha secundária em óculos) desce para entre Lucien e Os mais pedidos, como pausa com fotos de pessoas. Ritmo: escolha → peças → cena → escolha com pessoas → peças → vídeo → prova → lojista → avisos.
+- Achados: Para cada uso alto demais (735 px) para um bloco de escolha; uma peça aparece UMA vez só no Início (Novidades × Os mais pedidos); "Como fica no rosto" com referência no lugar do nome do Semp; o título "Novidades e ofertas primeiro" repete "Novidades".
+### Aprendizados para o Semp
+- Página de revista alterna: escolha, peças, cena. Dois blocos do mesmo tipo seguidos cansam; a decisão que mais separa os clientes vem primeiro.
