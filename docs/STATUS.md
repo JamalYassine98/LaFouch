@@ -174,7 +174,7 @@
 - **87-cores-padronizadas** — APP publicado v632 (cor oficial); no SITE SUPERADO pelo 29/11 (ação #5A2443, oficial só no físico) → Fila 115
 - **87-varredura-pilulas** — publicado v632 (APP)
 - **88-duas-portas** — passos 1 e 2 publicados v634; passos 3 e 4 (Estúdio) esperam o Estúdio
-- **88-formato-do-botao** — aprovado 23/11 11:05 (D · Lente 14 px) — espera o 'implementar' (SITE e APP)
+- **88-formato-do-botao** — no SITE: SUPERADO pelo B1 (29/11, cantos 2 px) → Fila 115; no APP vale o 100 (só contorno) — conferir com a ESBOCO
 - **89-aviso-amarelo-e-fornecedores** — publicado: 89a v632 · 89b v633 (APP)
 - **93-tudo-arredondado** — aprovado 23/11 08:36 — espera o 'implementar'
 - **94-de-por-honesto** — publicado v637 (de/por honesto: Catálogo, site, cartões, Marketing e a janela Oferta)
