@@ -232,6 +232,7 @@
 ## Recados esperando
 
 - para **APP**: Dono aprovou 18:09: foco total nas Fases 2+3 até o selo; nada novo antes. Publicar e montar os APKs vão passar pelo caminho sem GitHub que a sessão do PC do don
+- para **ESBOCO**: Sala do teste ao vivo (Fila 123): o estudo da parte da nuvem está em work/nuvem/ESTUDO-SALA-TESTE-AO-VIVO-30-11.md (código = nome do documento, a primeira sessã
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
