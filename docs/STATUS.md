@@ -227,6 +227,7 @@
 - para **APP**: Dono 30/11 09:47 pediu o APK (o app 5.59.0/640 avisava 'precisa de um APK novo'): disparei build-apk.yml no main às 09:48 (run 46422127079). Achado para você: o
 - para **APP**: O APK (run 46422127079, main de 30/11 09:48) NÃO saiu: o passo 'Testes automáticos' do build-apk reprovou o main — 388/390, FALHARAM: 'Família Inventário 65e: f
 - para **APP**: Diagnóstico (só leitura) dos 2 testes que barraram o APK: (1) 65e — tudo certo menos 'lados': ['fFaixas','3',1] → nas escolhas de faixa (Econômico · Intermediár
+- para **APP**: Argus/Retratos (PLANTAS, 30/11): refotografei com o tempo de mentira 10 Retratos do app (commit a2a46c52, 10:23): ajustes, catálogo › ajustes, catálogo › ler ha
 - para **ESBOCO**: Porta completa do site (catalogo df36fb9, 30/11): comparador deu 141 achados, TODOS alarme falso de coisa que se mexe sozinha: (1) Mochi que pisca ao acaso em d
 - para **ESBOCO**: Dono 30/11 09:27 pediu para alinharmos o Argus. Proposta da IDEIAS (dono gostou, quer garantir que NÃO é emenda nem conflita com suas partes 1–3, bordas, tempo 
 - para **ESBOCO**: Parte A pronta (30/11): 18 Retratos do Mochi (site-descubra-o-grau e site-descubri-tu-graduacion, 9 temáticas) refotografados com o tempo de mentira via planta.
