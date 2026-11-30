@@ -1,2 +1,2 @@
-aprovado 23/11 10:23; cor trocada pela oficial no 87 (10:52) — espera o 'implementar' (SITE)
+no SITE: SUPERADO pelo botão do B1 (29/11, cheio #5A2443, cantos 2 px) → Fila 115
 Família de botões do site (09q + acetinado), agora na cor oficial do 87
