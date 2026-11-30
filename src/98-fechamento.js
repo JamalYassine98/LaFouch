@@ -100,5 +100,9 @@
   };
   window.__fechoAuto = fechoAuto;
   window.__fechoHtml = fechoHtml;
-  setTimeout(fechoAuto, 8000);
-  setInterval(fechoAuto, 300000);
+  // sozinho: 8 s depois de abrir e a cada 5 min. No modo de teste (#test) não, como os outros relógios do app: o mundo do teste não
+  // muda sozinho no meio de uma prova (30/11: depois das 17h o dia fechava no meio da 37c); as provas chamam window.__fechoAuto.
+  if (!/#test/.test(location.hash)) {
+    setTimeout(fechoAuto, 8000);
+    setInterval(fechoAuto, 300000);
+  }

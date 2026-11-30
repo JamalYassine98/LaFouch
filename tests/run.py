@@ -1701,6 +1701,19 @@ async def main():
             if not ok: falhas.append('pedsync'); print('        veio', r4)
             await pg.close()
 
+            # 30/11: no modo de teste nenhum relógio do app muda os dados sozinho — às 18h, 9 s depois de abrir, o dia NÃO fecha sozinho
+            # (era o que fazia a 37c falhar de noite: o fechamento automático entrava no meio da prova); as provas chamam window.__fechoAuto.
+            ctx18 = await b.new_context(viewport={'width': 420, 'height': 900}, service_workers='block')
+            await ctx18.add_init_script("(function(){var R=Date,d=new R(),t=new R(d);t.setHours(18,0,0,0);var off=t-d;function D(){if(!arguments.length)return new R(R.now()+off);return new (Function.prototype.bind.apply(R,[null].concat([].slice.call(arguments))))();}D.prototype=R.prototype;D.now=function(){return R.now()+off};D.UTC=R.UTC;D.parse=R.parse;window.Date=D;})()")
+            await ctx18.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
+            pg18 = await ctx18.new_page(); await pg18.goto(f'http://localhost:{PORTA}/index.html#test'); await pg18.wait_for_function('window.__LF', timeout=10000)
+            n18 = await pg18.evaluate("async () => { const S = window.__LF.S, k = new Date().toDateString(), antes = S.fechos.length; await new Promise(r => setTimeout(r, 9000)); return [new Date().getHours(), S.fechos.length - antes]; }")
+            await ctx18.close()
+            total += 1
+            ok = n18 == [18, 0]
+            print(('  ok  ' if ok else ' FALHA ') + 'modo de teste: às 18h o dia não fecha sozinho no meio de uma prova (fechoAuto só pelas provas)')
+            if not ok: falhas.append('fechoAuto no teste'); print('        veio', n18)
+
             # Fechamento do caixa: dia passado fecha sozinho (sem saldo), hoje fecha pelo botão com o saldo
             pg = await pagina(relogio=True)
             await pg.evaluate("() => { const S = window.__LF.S; S.cash.pyg = 500000; S.sales = [{id:'V-1', ts: Date.now() - 3*86400000, price: 100000, livre: 40000, forma:'din', moeda:'pyg', itens:[]}, {id:'V-2', ts: Date.now(), price: 200000, livre: 90000, forma:'din', moeda:'pyg', itens:[]}]; S.fechos = []; }")
