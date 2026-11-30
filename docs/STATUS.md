@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| SITE | 01-icone-conta-menu: porta completa e publicar | catalogo/index.html, catalogo/version.json |
 
 ## Fila
 
@@ -186,7 +187,7 @@
 - **argus-plantas-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (planta = hoje) e o Início (= esboço) o ESBOCO grava em seguida
 - **argus-plantas-site** — plantas gravadas — esperando o dono (fim da Fase 1)
 - **argus-porta-app** — SEM SELO · completa · 2026-11-30 02:09 · 3 falha(s) · 331.9 min · commit 09c68b5dd · passou do limite de 30 min
-- **argus-porta-site** — SEM SELO · completa · 2026-11-26 07:13 · 3 falha(s) · 18.0 min · commit bdc439863
+- **argus-porta-site** — SEM SELO · completa · 2026-11-29 14:35 · 4 falha(s) · 15.0 min · commit 3935e092d
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
