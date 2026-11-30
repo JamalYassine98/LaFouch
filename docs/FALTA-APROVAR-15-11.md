@@ -1514,3 +1514,4 @@ Não são esquecimento (estavam na lista, parados de propósito ou por ordem do 
 - 30/11 03:06 · DONO: a ordem da avaliação no Início estava errada → refeita: QUEM primeiro (inicial + nome + cidade) → estrelas → a frase → a peça comprada; sem data (esboco-20c). Esperando o dono.
 - 30/11 03:09 · DONO: tirar o botão "Ver a peça" e o quadro pedra atrás da peça → a linha inteira da peça leva a ela, só com "›" (como as outras linhas), foto recortada direto no papel (esboco-20c). Esperando o dono.
 - 30/11 03:10 · DONO: a frase da avaliação estava em negrito escandaloso (Fraunces 22) → agora Inter 15 normal em tinta, a mesma letra das avaliações da página da peça (esboco-20c). Esperando o dono.
+- 30/11 03:11 · DONO: avaliações muito espremidas → espaços da régua: 32 entre título, quem, frase e peça; 24 entre quem e as estrelas; 16 entre estrelas e frase; linha da peça com 24 em cima e embaixo (esboco-20c). Esperando o dono.
