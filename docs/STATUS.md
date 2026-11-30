@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| PLANTAS | plantas Parte B (Retratos do app) | work/argus/plantas |
 | SITE | gravar a aprovação de 28/11 16:55 nas 59 plantas do site (OK do dono 30/11 03:08) | work/argus/plantas/site |
 
 ## Fila
@@ -260,6 +259,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 10:23 — PLANTAS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
 - 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
 - 30/11 10:08 — PLANTAS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-plantas
 - 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
@@ -284,4 +284,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 13:00 — IDEIAS: Página da peça de luxo APROVADA (12:58) → Fila 34 implementar (SITE); próximo: B2 telas do provador
 - 29/11 12:20 — IDEIAS: B1 v14; logo versão escura aprovada (12:18)
 - 29/11 12:04 — IDEIAS: B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')
-- 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
