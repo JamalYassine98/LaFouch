@@ -5,7 +5,7 @@ G22='/home/claude/lafouch/work/ideias/22-padrao-telas'; src=open(G22+'/roda-cont
 exec(src[:src.index("def grava(prop,pre):")])
 AQ=os.path.dirname(os.path.abspath('/home/claude/lf-sync/work/ideias/26-destacar/janela.py')); AQ26=AQ
 JS=r"""(modo)=>{const st=document.createElement('style');st.textContent=`
-.lxj-ped{border-bottom:1px solid #D9CDCA;padding:16px 0}.lxj-ped .a{display:flex;justify-content:space-between;font:500 15px/1.3 Inter,sans-serif;color:#2A1F27}.lxj-ped .a span{font-weight:400;color:#72656D;font-size:13px}
+.lxj-ped{border-bottom:1px solid #D9CDCA;padding:16px 0}.lxj-ped .a{display:flex;justify-content:space-between;align-items:baseline;font:500 17px/1.3 Fraunces,serif;color:#2A1F27}.lxj-ped .a span{font:400 13px Inter,sans-serif;color:#72656D}
 .lxj-ped .b{display:flex;align-items:center;gap:16px;margin-top:12px}.lxj-ped .b i{flex:none;width:64px;height:48px;background:url(/media/i/2c4d351d1f1c.jpg) center/contain no-repeat;mix-blend-mode:multiply}
 .lxj-ped .b b{display:block;font:500 18px/1.2 Fraunces,serif;color:#2A1F27}.lxj-ped .b small{display:block;margin-top:4px;font:400 13px Inter,sans-serif;color:#72656D}
 .lxj-ped .c{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:8px;font:400 15px Inter,sans-serif;color:#5A2443}.lxj-ped .c.ok{color:#72656D}
@@ -53,7 +53,7 @@ from PIL import Image,ImageDraw,ImageFont
 Fo='/usr/share/fonts/opentype/inter/'; ft=ImageFont.truetype(Fo+'Inter-SemiBold.otf',30); fh=ImageFont.truetype(Fo+'Inter-SemiBold.otf',22); f=ImageFont.truetype(Fo+'Inter-Regular.otf',21)
 ims=[Image.open(p).convert('RGB') for p in ('/tmp/s0.png','/tmp/j1.png','/tmp/j2.png','/tmp/j3.png')]; ims=[i.resize((i.width//2,i.height//2)) for i in ims]
 rot=['HOJE','1 · a janela abre','2 · obrigado na janela','3 · fechou: volta ao pedido']
-T=['Avaliar a compra é uma TAREFA (regra 16): abre na janela de baixo por cima do pedido, em Minha conta › Pedidos (22c aprovado). Fecha arrastando ou tocando fora e volta ao mesmo ponto.',
+T=['Aprovados incluídos: Minha conta 22c (29/11: pedidos em linhas finas, número em Fraunces 17, situação em texto pequeno, "Avaliar a compra ›" no entregue) · regras 15 e 16. Avaliar a compra é uma TAREFA (regra 16): abre na janela de baixo por cima do pedido. Fecha arrastando ou tocando fora e volta ao mesmo ponto.',
  'Depois de enviar, o obrigado aparece NA PRÓPRIA janela: ✓ fino, "Obrigado, María." e "Ficamos felizes que a Odile tenha encontrado você."; nada some nem leva a cliente embora sozinho (quem lê devagar lê até o fim). Ao fechar, o pedido mostra "Opinião enviada ✓" no lugar de "Avaliar a compra ›".',
  'Sem chave de permissão: a linha embaixo do botão diz como a opinião aparece e leva aos Termos e privacidade. Nome e texto de EXEMPLO.']
 G=32; w=ims[0].width; W=G+4*(w+G); dm=ImageDraw.Draw(Image.new('RGB',(1,1))); ls=[]
