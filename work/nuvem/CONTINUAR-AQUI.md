@@ -19,6 +19,11 @@ docs/PUBLICAR-NUVEM-GITHUB.md, este arquivo. Começo de cada pedido: `python3 to
 7. App Android `com.lafouch.app.teste` criado no lafouch-teste (`app-android-teste.yml`); dono guardou o segredo GOOGLE_SERVICES_JSON_TESTE.
    Recado à APP com a regra do relatório (28/11 23:50).
 
+8. (30/11) Destaque das avaliações no Início (26a/26c, por dentro 6b): ramo `nuvem/destaque-avaliacoes` (7085b900; Argus no emulador
+   1558/1558, estragos 5/5, run 46462596623). No teste roda o ramo `nuvem/teste-30-11` = destaque + pacote do cupom (cherry-pick do 538be4df):
+   publicado no lafouch-teste 30/11 (run 46468187419, 26 funções) e cupom real 27/27 (run 46468869941). Loja real: junto com APP e SITE,
+   com OK ESBOCO + PUBLICAR do dono (decidido 30/11 13:57). Daqui em diante o teste usa nuvem/teste-30-11 (não mais nuvem/pacote-teste).
+
 ## Aprovado e esperando outros
 - Pacote do cupom da loja + VIP só com e-mail (aprovado 24/11): parte da nuvem PRONTA e provada no teste. Espera APP (emitir px com email/venda/total;
   repetir em motivo 'tente'; lojaDesfaz) + SITE (motivo 'conta' → Entrar/Criar conta) + OK ESBOCO + ordem do dono → então merge do ramo no main e publicar na loja.
