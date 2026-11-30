@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-15d: papel, peça na folha pedra, logo vinho profundo (work/ideias/15-previas)
+descartado — analisar o porquê
+dono 30/11 10:58
