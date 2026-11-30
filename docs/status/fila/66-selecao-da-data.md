@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-refeita como 'Coleção de Natal' sobre o catálogo 22a (work/ideias/29-colecao-data/esboco-29a)
+descartado
+dono 30/11 10:58: temáticas do zero depois da modularização
