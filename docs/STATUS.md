@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | troca planta → retrato (Argus, regras, mapa, Fila, sessão) | work/argus, CLAUDE.md, docs/APP-MAPA.md, docs/status/fila, docs/status/cabecalho.md, docs/status/sessoes, docs/SITE-COMO-FUNCIONA.md, tools, .github |
+| ESBOCO | troca retrato → retrato (Argus, regras, mapa, Fila, sessão) | work/argus, CLAUDE.md, docs/APP-MAPA.md, docs/status/fila, docs/status/cabecalho.md, docs/status/sessoes, docs/SITE-COMO-FUNCIONA.md, tools, .github |
 
 ## Fila
 
@@ -52,7 +52,7 @@
 - **111-backup-janela** — esboço pronto — esperando o dono
 - **112-mesa-stella** — IMPLEMENTAR 112a (sem IA) — aprovado pelo dono 29/11 20:11 (Mesa v2); 112b só com a IA
 - **113-argus-android-nao-rodou** — a fazer (ESBOCO, Argus): Android com compilação 'failure' = NÃO RODOU, nunca comparar com o resultado de outro commit (sugestão da APP 29/11 20:37)
-- **114-site-1-consertos-por-dentro** — implementado (SITE) · ordem 1 de 8 — esperando o selo: falta o campo de aprovação nas 59 plantas do site (OK do dono), porta completa e OK ESBOCO · catalogo ramo site/fila-01-114
+- **114-site-1-consertos-por-dentro** — implementado (SITE) · ordem 1 de 8 — esperando o selo: falta o campo de aprovação nos 59 retratos do site (OK do dono), porta completa e OK ESBOCO · catalogo ramo site/fila-01-114
 - **115-site-2-base-visual** — implementar (SITE) · ordem 2 de 8 — APROVADO 30/11 02:00
 - **116-site-3-movimento** — implementar (SITE) · ordem 3 de 8 — APROVADO 30/11 02:00
 - **117-site-4-catalogo** — implementar (SITE) · ordem 4 de 8 — APROVADO 29/11 16:54
@@ -201,12 +201,12 @@
 - **98-carrinho-simples** — aprovado 23/11 13:37 (v6) — espera o 'implementar'
 - **99-lucro-kit-realista** — 99b v2 aprovado · do 99d v2 só a contagem e 'Kit de Natal na caixa' (aprovado 13:47); janela superada pelo 103 · 99a cancelado (cartão de luxo no 98 v6)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
-- **argus-plantas-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (planta = hoje) e o Início (= esboço) o ESBOCO grava em seguida
-- **argus-plantas-site** — APROVADAS e gravadas nas 59 (30/11 03:08, OK do dono)
 - **argus-porta-app** — SEM SELO · completa · 2026-11-30 14:41 · 2 falha(s) · 351.3 min · commit 165e4ce73 · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **argus-repartido** — NA GAVETA (ideia do dono 30/11 15:45) — não esboçar nem mexer no Argus até o dono tirar da gaveta
+- **argus-retratos-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (retrato = hoje) e o Início (= esboço) o ESBOCO grava em seguida
+- **argus-retratos-site** — APROVADAS e gravadas nas 59 (30/11 03:08, OK do dono)
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
@@ -230,6 +230,7 @@
 
 ## Recados esperando
 
+- para **APP**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **ESBOCO**: 112a (Mesa, sem IA) — comecei num ramo app/mesa-112a em cima da v642, do jeito natural (família em src/familias/mesa.js, retratos como arquivos www/stella/*.jpg
 - para **ESBOCO**: Ideia nova do dono (30/11 17:16–17:25, 'isso é sensacional, ganhamos TEMPO'): TESTE AO VIVO NO CELULAR — o Argus rodando dentro do LaFouch Teste, ligado à sessã
 - para **ESBOCO**: Mais 2 ideias do dono NA GAVETA (30/11 17:37–17:42), no mapa §3: setor voz do Argus no PC dele (som igual em Windows e Linux; telas continuam na nuvem) e tomada
@@ -267,21 +268,21 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 14:49 — ESBOCO: gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)
 - 30/11 14:42 — ESBOCO: gaveta: orçamento por valor no Atacado
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
-- 30/11 13:57 — PLANTAS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
+- 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
 - 30/11 13:48 — ESBOCO: gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)
 - 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
-- 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; PLANTAS avisada
+- 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; RETRATOS avisada
 - 30/11 13:05 — ESBOCO: esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134
-- 30/11 11:57 — PLANTAS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
-- 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nas 59 plantas do site (valida=aprovada nas 59); work/argus/plantas/site liberada
-- 30/11 11:44 — ESBOCO: origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site
+- 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
+- 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
+- 30/11 11:44 — ESBOCO: origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar retratos/site
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
 - 30/11 11:33 — ESBOCO: status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono
-- 30/11 10:23 — PLANTAS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
+- 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
 - 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
-- 30/11 10:08 — PLANTAS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-plantas
+- 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
 - 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
-- 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar planta na limpeza, selo como status de commit argus/selo); esperando o sim do dono
+- 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar retrato na limpeza, selo como status de commit argus/selo); esperando o sim do dono
 - 30/11 09:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
 - 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
 - 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
