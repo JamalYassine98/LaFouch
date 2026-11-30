@@ -11,10 +11,10 @@
 .lxah .ah-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:24px}
 .lxah .ah-tr::-webkit-scrollbar{display:none}
 .lxah .ah-it{flex:0 0 100%;box-sizing:border-box;padding:0 16px;scroll-snap-align:start;margin:0}
-.lxah .ah-top{border-top:1px solid #D9CDCA;padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.lxah .ah-top{margin-top:16px;display:flex;justify-content:space-between;align-items:center}
 .lxah .ah-top time{font:400 13px/1 Inter,sans-serif;color:#72656D;font-variant-numeric:tabular-nums}
-.lxah blockquote{margin:16px 0 0;font:400 22px/1.4 Fraunces,serif;color:#2A1F27}
-.lxah .ah-quem{display:flex;align-items:center;gap:12px;margin-top:16px}
+.lxah blockquote{margin:8px 0 0;font:400 22px/1.4 Fraunces,serif;color:#2A1F27}
+.lxah .ah-quem{display:flex;align-items:center;gap:12px;border-top:1px solid #D9CDCA;padding-top:24px}
 .lxah .ah-quem i{flex:none;width:40px;height:40px;border-radius:50%;background:#E9DFDC;font:500 15px/40px Fraunces,serif;color:#5A2443;text-align:center;font-style:normal}
 .lxah .ah-quem b{display:block;font:500 15px/1.3 Inter,sans-serif;color:#2A1F27}
 .lxah .ah-quem small{display:block;font:400 13px/1.3 Inter,sans-serif;color:#72656D}
@@ -27,5 +27,5 @@
 `;document.head.appendChild(st);
 const sec=document.createElement('section');sec.className='lxah';
 const es=k=>'<span class=ah-est aria-label="'+k+' de 5">'+'★'.repeat(k)+'<em>'+'★'.repeat(5-k)+'</em></span>';
-sec.innerHTML='<h2>Quem já usa</h2><div class=ah-tr>'+X.itens.map(x=>`<div class=ah-it><div class=ah-top>${es(x.nota)}<time>${x.data}</time></div><blockquote>“${x.txt}”</blockquote><div class=ah-quem><i>${x.nome[0]}</i><span><b>${x.nome}</b><small>${x.cidade}</small></span></div><div class=ah-pc><i style="background-image:url(${x.foto})"></i><span>${x.peca}<small>${x.cor}</small></span><a>Ver a peça ›</a></div></div>`).join('')+'</div><div class=ah-pts>'+X.itens.map((_,i)=>`<i class="${i?'':'ah-on'}"></i>`).join('')+'</div>';
+sec.innerHTML='<h2>Quem já usa</h2><div class=ah-tr>'+X.itens.map(x=>`<div class=ah-it><div class=ah-quem><i>${x.nome[0]}</i><span><b>${x.nome}</b><small>${x.cidade}</small></span></div><div class=ah-top>${es(x.nota)}</div><blockquote>“${x.txt}”</blockquote><div class=ah-pc><i style="background-image:url(${x.foto})"></i><span>${x.peca}<small>${x.cor}</small></span><a>Ver a peça ›</a></div></div>`).join('')+'</div><div class=ah-pts>'+X.itens.map((_,i)=>`<i class="${i?'':'ah-on'}"></i>`).join('')+'</div>';
 const c=[...document.querySelectorAll('h2')].find(e=>/Como fica no rosto/.test(e.textContent));let r=c;while(r.parentElement&&r.parentElement.id!=='home'&&r.parentElement.tagName!=='MAIN')r=r.parentElement;r.before(sec);return sec.getBoundingClientRect().top+scrollY})
