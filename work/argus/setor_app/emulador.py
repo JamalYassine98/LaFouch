@@ -32,9 +32,9 @@ def compara_tudo(destino, plantas_dir, gravar=False):
                 if not isinstance(e.get('pecas'), list): out['faltou'].append('%s · %s · letra %s (erro: %s)' % (pl['tela'], tema, letra, str(e.get('pecas'))[:80])); continue
                 if letra == '1.0': base = set(); igual = False
                 if letra == '1.0' and tema in pl['temas']:
-                    t0 = compara.TOL; compara.TOL = TOL_ANDROID
+                    t0 = compara.TOL; compara.TOL = TOL_ANDROID; compara.BORDA_PONTOS = 1.0
                     try: D = compara.compara(compara.mesma_versao(pl['temas'][tema]['pecas'], pl.get('versao_app'), e.get('versao')), e['pecas'])
-                    finally: compara.TOL = t0
+                    finally: compara.TOL = t0; compara.BORDA_PONTOS = 0.0
                     # no Android as letras do sistema desenham com outra largura: lá vale o que FALTA e o que SOBRA; tamanho e posição ficam como informação
                     ruins = [(a, b) for a, b, *_ in D if b.startswith(('falta', 'sobra', 'desenho', 'cor', 'fundo', 'borda'))]; igual = not ruins
                     out['comparador'] += ['%s (%s, Android): %s %s' % (pl['tela'], tema, a, b) for a, b in ruins]

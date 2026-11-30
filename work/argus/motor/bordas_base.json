@@ -1,0 +1,137 @@
+[
+[
+"style.css",
+"#estCam.ecP .ecLista i",
+"border: 1.5px solid rgba(255,255,255,.55)"
+],
+[
+"style.css",
+"#inLixo",
+"border: 1.5px solid color-mix(in srgb,var(--red) 55%,var(--line))"
+],
+[
+"style.css",
+"#mainnav .qph",
+"border: 1.5px dashed rgba(191,139,169,.55)"
+],
+[
+"style.css",
+"#v-desp .chk",
+"border-width: 1.5px!important"
+],
+[
+"style.css",
+"#v-desp .chk.on",
+"border: 1.5px solid var(--ok)!important"
+],
+[
+"style.css",
+"#v-inicio .tl.qphT",
+"border: 1.5px dashed rgba(191,139,169,.55)!important"
+],
+[
+"style.css",
+".ata418T button.on",
+"border: 1.5px solid var(--accent)"
+],
+[
+"style.css",
+".av77.g",
+"border: 1.5px solid var(--accent)"
+],
+[
+"style.css",
+".avdentro",
+"border: 1.5px solid var(--accent)"
+],
+[
+"style.css",
+".chk",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+".egIc.go",
+"border: 1.5px solid var(--accent)"
+],
+[
+"style.css",
+".estMk i",
+"border: 1.5px solid var(--mute)"
+],
+[
+"style.css",
+".fiBtn",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+".fiCh span",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+".fiPe .fiH",
+"border: 1.5px solid var(--ac,#943d6f)"
+],
+[
+"style.css",
+".fmSem",
+"border: 1.5px dashed var(--line)"
+],
+[
+"style.css",
+".impSp",
+"border: 2.5px solid var(--line)"
+],
+[
+"style.css",
+".main.invDuo #rows .pcard.invAb",
+"outline-offset: -1.5px"
+],
+[
+"style.css",
+".main.invDuo #rows .pcard.invAb",
+"outline: 1.5px solid var(--pri)"
+],
+[
+"style.css",
+".mkCk",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+".nvSp",
+"border: 2.4px solid currentColor"
+],
+[
+"style.css",
+".okMini",
+"border: 1.5px solid var(--ok)"
+],
+[
+"style.css",
+".pdKey b",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+".rg75",
+"border: 1.6px solid color-mix(in srgb,var(--accent) 25%,transparent)"
+],
+[
+"style.css",
+".s185G button",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+".vcor",
+"border: 1.5px solid var(--line)"
+],
+[
+"style.css",
+"from",
+"box-shadow: 0 0 0 1.5px var(--accent)"
+]
+]

@@ -6,6 +6,17 @@ import os, sys
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
 import planta, aparelhos
 TOL = 1.0   # px
+BORDA_PONTOS = 0.0   # px; 0 = borda exata. No Android (setor_app/emulador.py) = 1: cada tela arredonda a borda para os PONTOS dela
+                     # (PC 1 ponto por px, celular 3): 1,5 px vira 1 px num e 1,33 px no outro — o mesmo desenho (dono 30/11 07:22)
+import re as _re
+def _borda(v):
+    """'1.33333px rgb(..) / 1px rgb(..)' -> [(largura, cor), ...]"""
+    return [(float(m.group(1)), m.group(2).strip()) for m in (_re.match(r'\s*([\d.]+)px\s+(.*)', x) for x in (v or '').split(' / ')) if m]
+def borda_igual(a, b):
+    if a == b: return True
+    if not BORDA_PONTOS: return False
+    A, B = _borda(a), _borda(b)
+    return len(A) == len(B) and all(ca == cb and abs(la - lb) < BORDA_PONTOS for (la, ca), (lb, cb) in zip(A, B))
 CAMPOS = ('cor', 'fundo', 'borda', 'raio', 'letra')
 def _nome(p):
     if p['tipo'] == 'icone': return 'ícone'
@@ -37,6 +48,7 @@ def compara(pl_pecas, app_pecas, ruido=()):
         if abs(dw) > TOL or abs(dh) > TOL: D.append((_nome(p), 'tamanho', p['caixa'][2:], q['caixa'][2:], q['caixa']))
         if abs(dx) > TOL or abs(dy) > TOL: desl.append((p['caixa'][1], _nome(p), round(dx, 1), round(dy, 1), q['caixa']))
         for c in CAMPOS:
+            if c == 'borda' and borda_igual(p.get(c), q.get(c)): continue
             if p.get(c) != q.get(c): D.append((_nome(p), c, p.get(c), q.get(c), q['caixa']))
         if p['tipo'] == 'icone':
             if p['icone']['geo'] != q['icone']['geo']: D.append((_nome(p), 'desenho do ícone diferente', None, None, q['caixa']))

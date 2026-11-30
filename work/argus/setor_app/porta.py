@@ -36,6 +36,11 @@ def roda(modo='rapida', so_telas=None):
         # 1b a versão montada: um número nos 4 lugares e o build em dia (D00, 29/11) — rápida e completa
         ver = versao.confere(R)
         _etapa(E, 'versão montada (app.js = sw.js = version.json = novidades.json, build em dia)', 'FALHA' if ver else 'ok', ver)
+        # 1c bordas inteiras (dono 30/11 07:30): borda/contorno/anel com px quebrado — a nova trava, a de 30/11 avisa até a Fila 125
+        import bordas
+        bn, bk = bordas.confere([os.path.join(R, 'www', 'style.css')])
+        _etapa(E, 'bordas inteiras (nenhuma borda com meio pixel)', 'FALHA' if bn else ('aviso' if bk else 'ok'),
+               ['NOVA: %s · %s { %s }' % x for x in bn] + ['conhecida (Fila 125): %s { %s }' % x[1:] for x in bk])
         # 2 plantas
         P = plantas_validas(); inval = [x['id'] for x, v in P if v.startswith('INVÁLIDA')]
         apr = [x for x, v in P if v == 'aprovada' and (not so_telas or x['tela'] in so_telas)]
