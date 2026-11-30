@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | troca retrato → retrato (Argus, regras, mapa, Fila, sessão) | work/argus, CLAUDE.md, docs/APP-MAPA.md, docs/status/fila, docs/status/cabecalho.md, docs/status/sessoes, docs/SITE-COMO-FUNCIONA.md, tools, .github |
 
 ## Fila
 
@@ -265,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 17:53 — ESBOCO: troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)
 - 30/11 15:46 — ESBOCO: gaveta: Argus repartido; SITE parou
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:49 — ESBOCO: gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)
@@ -288,5 +288,4 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 09:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
 - 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
 - 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
-- 29/11 21:50 — ESBOCO: voz e fala dos 4 robôs: instalador e testes no PC (Downloads\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis
 - 29/11 13:27 — SITE: guardado para a troca de conta

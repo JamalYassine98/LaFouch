@@ -1,18 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "troca retrato → retrato (Argus, regras, mapa, Fila, sessão)",
- "arquivos": [
-  "work/argus",
-  "CLAUDE.md",
-  "docs/APP-MAPA.md",
-  "docs/status/fila",
-  "docs/status/cabecalho.md",
-  "docs/status/sessoes",
-  "docs/SITE-COMO-FUNCIONA.md",
-  "tools",
-  ".github"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796072010.5362113,
+   "r": "troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)"
+  },
   {
    "t": 1796064407.674134,
    "r": "gaveta: Argus repartido; SITE parou"
@@ -48,10 +42,6 @@
   {
    "t": 1796007168.5174375,
    "r": "voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro"
-  },
-  {
-   "t": 1795999813.8655944,
-   "r": "voz e fala dos 4 robôs: instalador e testes no PC (Downloads\\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis"
   }
  ],
  "leu": 1796071992.6079342
