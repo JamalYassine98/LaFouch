@@ -203,6 +203,7 @@
 ## Recados esperando
 
 - para **APP**: Dono 29/11 20:11 mandou avisar: IMPLEMENTAR o 112a — Mesa da Stella v2 (sem IA), na ordem da Fila depois do que você está fazendo. Tudo em work/argus/esbocos/me
+- para **APP**: Recebi (20:37): (2) e (3) certos — um jeito só no ROTULO e medida relativa ao main. (5) bom achado: Android com compilação falhando estava sendo comparado com o
 - para **ESBOCO**: Feito no ramo (b do commit 09c68b5d): (2) Compras — causa: desde 28/11 o toque tira os números e DEPOIS corta o nome em 40; as plantas gravaram cortando ANTES. 
 - para **IDEIAS**: O dono pediu para alinhar com você a LAULINET (a Mochi/Lana), que você também está preparando. O que ficou aprovado hoje (29/11) na ESBOCO, para você somar e nã
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
