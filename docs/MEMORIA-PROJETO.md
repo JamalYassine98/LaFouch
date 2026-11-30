@@ -3999,3 +3999,5 @@ Testar TUDO, com muita calma, antes de dizer que está pronto ou de publicar: ca
 - 30/11/2026 13:1x · ESBOCO (decisão do dono 13:07): esboço montável da Mesa SÓ com a 112a em work/argus/esbocos/mesa-112a/ (sem conversa, EXEMPLO, Lições/Caderno/Aulas); base do Traço da última linha atualizada para o app de hoje; o Início 134 (cruz na luz) refeito por cima da 112a, igual pixel a pixel. PLANTAS avisada para gravar os 3 Projetos.
 
 - 30/11/2026 13:47 · DONO: ideia FOTO DE PERFIL DA CLIENTE — NA GAVETA (sem esboço): círculo do perfil na Minha conta abre a câmera do site (opcional); permissões separadas; termos de uso da imagem com consentimento claro; aparece direto nas avaliações (sem aprovação); a cliente tem autoridade total — removeu, o sistema OBRIGATORIAMENTE apaga a foto de tudo (perfil e avaliações). Mapa (ideias) e Fila foto-perfil-cliente.
+
+- 30/11/2026 14:42 · DONO: ideia ORÇAMENTO POR VALOR no Atacado — NA GAVETA (sem esboço): para um lojista, o dono monta um orçamento especial a partir do valor que ele tem (US$ 200, 300, 400…). Mapa (ideias) e Fila orcamento-por-valor-atacado.
