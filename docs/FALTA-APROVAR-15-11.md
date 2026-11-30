@@ -1448,3 +1448,5 @@ Não são esquecimento (estavam na lista, parados de propósito ou por ordem do 
 - 29/11/2026 20:56 · APROVADO (dono: "no começo achava debochada a Laulinet, mas depois de ver com mais calma gostei demais de tudo"): as 4 cenas da LULINET e as 4 da LAULINET (parado, ouvindo, pensando, contente; mudas no app; luz e fundo fixos) — work/argus/esbocos/mesa-stella/videos/lulinet/ e /laulinet/ (originais 16:9 com som em 16x9/). Faltam Elia (consertar antes o corte do lado direito do retrato) e Argus. Os vídeos baixados pelo navegador do Claude caem em Downloads\Claude outputs (pasta ligada à conversa).
 
 - 29/11/2026 20:56 · APROVADO (dono: "sim ele também"): as 4 cenas do TITAN (parado, ouvindo, pensando, satisfeito — sorriso discreto) — work/argus/esbocos/mesa-stella/videos/titan/.
+
+- 29/11/2026 21:00 · APROVADO (dono): novo recorte do retrato da ELIA — mais perto (rosto do tamanho dos outros), sem o corte reto do lado direito (o círculo corta livro e ombro de leve, natural). Para o vídeo, o quadro 16:9 é a imagem inteira (retratos/169/elia.jpg) e o recorte da Mesa é crop=544:544:421:131. Antigas em work/obsoletos/retratos-29-11/.
