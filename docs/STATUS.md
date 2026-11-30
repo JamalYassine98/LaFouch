@@ -213,6 +213,7 @@
 
 ## Recados esperando
 
+- para **ESBOCO**: Completa a3a44cf9 anterior (09c68b5d, 332 min) SEM SELO, 3 etapas — o Android agora RODA a v642 de verdade. (a) tests/run.py 393/395 na completa (41 câmera, 37c
 - para **IDEIAS**: O dono pediu para alinhar com você a LAULINET (a Mochi/Lana), que você também está preparando. O que ficou aprovado hoje (29/11) na ESBOCO, para você somar e nã
 - para **IDEIAS**: Correção do dono (21:41) ao item (4) do meu recado: a SACOLA é só da Lulinet. A Laulinet NÃO mexe na sacola: depois do teste, se o cliente quiser, ela leva ao c
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
