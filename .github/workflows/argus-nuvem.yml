@@ -2,7 +2,7 @@ name: Argus - setor Nuvem (regras do banco no emulador do Firebase + testes das 
 
 # 25/11/2026 (Parte 7d do Argus): não toca na nuvem de verdade — o banco é o EMULADOR do Firebase, vazio, dentro do GitHub.
 # 1) as regras (firestore.rules) × o retrato da nuvem (work/argus/setor_nuvem/retrato_nuvem.json), para cada pessoa e cada ação,
-#    e 4 estragos de propósito que têm de ser vistos; 2) todos os testes das funções (functions/teste-*.js).
+#    e os estragos de propósito (lista em regras.mjs) que têm de ser vistos; 2) todos os testes das funções (functions/teste-*.js).
 # Chamado só à mão ou pelo Argus (gh api ... dispatches). Fecha por padrão: se algo não roda, o resultado é falha.
 on:
   workflow_dispatch:

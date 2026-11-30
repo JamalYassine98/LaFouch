@@ -168,6 +168,8 @@ const ESTRAGOS = [
   ['Stella: pedido que mexe na loja sem a digital', (t) => t.replace('(!(request.resource.data.acao in mexe()) || digitalOk(request.resource.data.digital))', 'true')],
   ['Stella: crachá vencido ainda vale', (t) => t.replace("function vale(t) { return 'ate' in t && t.ate is int && t.ate > request.time.toMillis(); }", "function vale(t) { return true; }")],
   ['Stella: o PC escreve a máquina da nuvem', (t) => t.replace('allow create, update: if cracha() && request.auth.token.onde == onde', 'allow create, update: if cracha()')],
+  // 30/11 (destaque 26a): o destaque das avaliações só muda pela nuvem (porta avaliacao, só o dono) — nenhum aparelho grava em avaliacoes/
+  ['avaliações abertas para quem tem login (destaque mudado fora da nuvem)', (t) => t.replace(/match \/databases\/\{database\}\/documents \{/, (m) => m + '\n    match /avaliacoes/{d} { allow update: if request.auth != null; }')],,
 ];
 
 const regras = fs.readFileSync(ARQ_REGRAS, 'utf8');

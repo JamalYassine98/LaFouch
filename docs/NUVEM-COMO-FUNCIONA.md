@@ -87,6 +87,17 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - Prazos de apagar (TTL no campo `expira`, posto por quem escreve; a regra aceita ±1 dia): entrada 90 dias, estudos 30 dias.
 - Provas: os casos da Stella e os 4 estragos novos no `regras.mjs` do Argus, mais robôs e sessões na matriz de todas as coleções.
 
+## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
+- `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);
+  o dono lê (`recentes`), oculta/mostra (`Loja.visivel`: ocultar também tira do Início) e destaca.
+- **Destaque** (`{acao:'destacar', id, liga, sai?}`, só o dono): regra num lugar só (`Loja.DESTAQUE`, `naoDestaca`): publicada, nota 4–5, frase de 40 a 160
+  letras, peça à venda (`Presente.esg`, a mesma regra do presente). No máximo 5, decidido numa transação (7 pedidos juntos = 5); a 6ª só com `sai`
+  (a que sai, na mesma transação); cheio → `409 cheio` com `destacadas` para o app perguntar; fora da regra → `409 regra` com `porque`
+  (oculta · nota · frase · peca). A cliente reescrever a avaliação tira o destaque (o dono escolheu aquela frase).
+- Início (site): `GET avaliacao?destaque=1` → só as destacadas que AINDA passam (peça esgotada some sozinha), campos públicos (ref, nome, cidade,
+  nota, txt, ts). Termos: enviar = aceitar (26c), sem campo de permissão na nuvem.
+- Travas: `teste-loja.js` (regra, 7 ao mesmo tempo = 5, troca, reescrever) e o estrago "avaliações abertas" no `regras.mjs` do Argus (emulador).
+
 ## Pagamento automático pelo e-mail do banco (pix.js; atualizado em 20/11/2026)
 - **Ficha do pedido:** `conferePedido` confere o pedido do site com o catálogo e o valor a pagar com a cotação de `config/site` (`Presente.confere` → `pagar`). Pedido dentro da regra ganha a ficha `pixEspera/<pedido>` (`tipo: 'site'`, `conf: true`, `moeda`, `valor` = o preço do carrinho, sem final único — 39, 21/11; `nome`, `itens`), que o app não apaga. Pedido suspeito, de teste ou com erro não ganha ficha e nunca é confirmado sozinho.
 - **Robô (`Pix.recebe`):** uma regra só para Nubank, Itaú e Banco Familiar. Só o VALOR EXATO acha o pedido; vários iguais → vale o único com a reserva aberta (`Reserva.aberta`), depois nome e hora. O resto vai para `pixSemPar` com `motivo`: `sem-pedido`, `empate` (com `ids`) ou `sem-peca`.
