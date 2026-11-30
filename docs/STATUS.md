@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| PLANTAS | plantas | work/argus/plantas |
 | SITE | gravar a aprovação de 28/11 16:55 nas 59 plantas do site (OK do dono 30/11 03:08) | work/argus/plantas/site |
 
 ## Fila
@@ -257,6 +256,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 10:08 — PLANTAS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-plantas
 - 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
 - 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar planta na limpeza, selo como status de commit argus/selo); esperando o sim do dono
 - 30/11 09:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
@@ -281,4 +281,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 12:04 — IDEIAS: B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')
 - 29/11 10:54 — IDEIAS: B1 v8 Lucien — esperando o dono
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
-- 28/11 18:36 — NUVEM: Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada.
