@@ -1,0 +1,20 @@
+# ARGUS · prova da Parte 10d (dono 30/11 09:11): refotografar uma planta troca SÓ as peças e as fotos — aprovação, conhecidos,
+# ligações e o resto ficam; os outros temas não mudam; o site de hoje × a planta refotografada = 0 diferenças
+import sys, json, shutil, os
+sys.path.insert(0,'/home/claude/lafouch/work/argus/motor')
+import planta, compara
+planta.P_SITE = '/tmp/argus_plantas_site_teste'; planta.OBS='/tmp/argus_obs_teste'
+shutil.rmtree('/tmp/argus_plantas_site_teste', ignore_errors=True); os.makedirs('/tmp/argus_plantas_site_teste')
+src='/home/claude/lafouch/work/argus/plantas/site/site-descubra-o-grau'
+for f in os.listdir(os.path.dirname(src)):
+    if f.startswith('site-descubra-o-grau'): shutil.copy(os.path.join(os.path.dirname(src),f), '/tmp/argus_plantas_site_teste/')
+pl=json.load(open('/tmp/argus_plantas_site_teste/site-descubra-o-grau.json'))
+from playwright.sync_api import sync_playwright
+R = []
+def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
+with sync_playwright() as pw:
+    n=planta.refotografa(pw, pl, temas=['sem'])
+    keep=[k for k in pl if k!='temas' and pl[k]!=n.get(k)]; ok('fora as peças e fotos, nada mudou (aprovação, conhecidos, ligações)', not keep, str(keep))
+    ok('os outros temas não mudaram', all(n['temas'][t]==pl['temas'][t] for t in pl['temas'] if t!='sem'))
+    r=compara.confere(pw, json.load(open(planta.caminho(n))), temas=['sem']); ok('site de hoje × planta refotografada = 0 diferenças', not r['sem'], str(len(r['sem'])))
+print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

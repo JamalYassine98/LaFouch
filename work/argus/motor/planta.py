@@ -72,6 +72,20 @@ def grava(pw, id_, tela, porta=None, aprovacao=None, com_ligacoes=True, temas=No
     return pl
 def pasta(pl): return globals()[setor(pl)['pasta']]
 def caminho(pl): return os.path.join(pasta(pl), pl['id'] + '.json')
+def refotografa(pw, pl, temas=None, porta=None):
+    """Fotografa de novo uma planta que JÁ existe (tempo de mentira da foto, dono 30/11 08:30), trocando SÓ as peças, o título e a
+    foto de cada tema — a aprovação, os defeitos conhecidos, as ligações, o lugar no mapa e o resto ficam como estão (planta.grava
+    faria a planta do zero e perderia esses campos). A anterior vai para work/obsoletos (salva). Devolve a planta nova."""
+    novo = json.loads(json.dumps(pl)); tela = tela_de(pl)
+    for tema in (temas or list(pl['temas'])):
+        b, pg = _abre_tela(pw, tela, tema, porta, foto=True); abrir.pronta_para_foto(pg)
+        novo['temas'][tema] = dict(pl['temas'].get(tema, {}), titulo=pg.evaluate(TITULO), pecas=pg.evaluate(COLETA))
+        v = pg.evaluate(VERSAO)
+        if v: novo['versao_app'] = v
+        f = '/tmp/argus_foto_%s_%s.jpg' % (pl['id'], tema); pg.screenshot(path='/tmp/_pl.png', full_page=True); b.close()
+        from PIL import Image; Image.open('/tmp/_pl.png').convert('RGB').save(f, quality=82); novo['temas'][tema]['_foto'] = f
+    novo['refotografada'] = time.strftime('%d/%m/%Y %H:%M') + ' (tempo de mentira da foto)'
+    salva(novo); return novo
 def salva(pl):
     """Guarda a planta; se já existe uma com o mesmo id, a anterior vai para work/obsoletos (só a última vale)."""
     os.makedirs(pasta(pl), exist_ok=True)
