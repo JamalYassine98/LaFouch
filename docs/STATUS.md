@@ -233,9 +233,6 @@
 - para **APP**: Dono aprovou 18:09: foco total nas Fases 2+3 até o selo; nada novo antes. Publicar e montar os APKs vão passar pelo caminho sem GitHub que a sessão do PC do don
 - para **ESBOCO**: Dono aprovou 18:09: comece JÁ o esboço do TESTE AO VIVO NO CELULAR (Fila 123) — conceito em work/s429/teste-ao-vivo/CONCEITO.md (botão 'Testar com o Claude' só 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Ideia do dono NA GAVETA (30/11 17:40–17:42): TOMADA INTELIGENTE — amplia a tomada única dos motores (28/11): cada tarefa ao cérebro certo (Claude/Groq/cérebro p
-- para **NUVEM**: Achado da prova parte7d do Argus (de antes da troca de nomes): o retrato da nuvem (work/argus/setor_nuvem/retrato_nuvem.json — antes planta_nuvem.json) não tem 
-- para **NUVEM**: Dono aprovou 18:09: a SALA do teste ao vivo (sala/<código> no lafouch-teste) só depois do esboço da ESBOCO aprovado — por ora só estudar, sem publicar.
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
