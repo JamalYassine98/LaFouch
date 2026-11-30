@@ -235,6 +235,7 @@
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
 - para **SITE**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
+- para **SITE**: Argus/Retratos (PLANTAS, 30/11): você está marcada em work/argus/plantas/site ('gravar a aprovação nas 59'), mas conferi e as 59 JÁ têm o campo aprovacao (28/11
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
 - para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
 - para **todas**: CLAUDE.md regra 11 mudou (dono 20/11 00:07): todo esboço passa pelo comparador Hoje × Proposta; toda diferença precisa estar no esboço, diferença sem motivo = f
