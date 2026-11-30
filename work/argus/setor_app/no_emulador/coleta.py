@@ -51,8 +51,12 @@ def abre(cen, passos):
     d = loja.cenario(cen); cdp('Page.navigate', url=base + '?a=%d#test' % N[0]); time.sleep(3); espera("()=>!!window.__LF")
     ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
     cdp('Page.navigate', url=base + '?b=%d#test' % N[0]); time.sleep(1); espera("()=>!!window.__LF&&!!window.__argus"); ms = int((time.time() - t) * 1000); time.sleep(1.5)
-    for p in passos: ev(p); time.sleep(1.2)
+    DBG.clear()
+    for p in passos:
+        DBG.append({'passo': p[:90], 'deu': ev(p), 'botoes': ev("()=>window.__argus.tocaveis().map(x=>window.__argus.nome(x)).filter(n=>/Ajust|catál/i.test(n))")}); time.sleep(1.2)
+        DBG[-1]['janela_1s'] = ev("()=>window.__argus.janelaInfo()")
     time.sleep(1); return ms
+DBG = []
 pasta = os.environ.get('ARGUS_PLANTAS') or os.path.join(ARG, 'plantas', 'app')
 plantas = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(pasta, '*.json')))] or [{'id': 'inicio', 'tela': 'Início', 'passos': [], 'cenario': 'normal'}]
 json.dump({'tema': TEMA, 'letra': LETRA, 'tela_css': ev("()=>[innerWidth,innerHeight,screen.width,screen.height,devicePixelRatio]"), 'ua': ev("()=>navigator.userAgent")},
@@ -67,6 +71,7 @@ for pl in plantas:
             if perigo.perigoso(t): continue
             abre('cheio', pl['passos']); r['tempo']['toques'].append((t['nome'], tempo.toque_ms(MAO, t['i'])))
     nome = '%s-%s-%s' % (pl['id'], TEMA, LETRA)
+    r['_passos'] = list(DBG); r['_janela_fim'] = ev("()=>window.__argus.janelaInfo()")
     json.dump(r, open(os.path.join(OUT, nome + '.json'), 'w'), ensure_ascii=False)
     open(os.path.join(OUT, nome + '.png'), 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
     print('ok', nome, flush=True)
