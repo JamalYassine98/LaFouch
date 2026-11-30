@@ -570,3 +570,13 @@ Pergunta do dono: a Lana ajuda pessoas de mais idade a descobrir o grau; a aba d
 - Uma foto por uso, nenhuma peça repetida do resto do Início; a peça da foto deve existir no catálogo (tocar = a lista daquele uso).
 ### Aprendizados para o Semp
 - Antes de fotografar, saber o tamanho da caixa onde a foto vai morar: o mesmo retrato que funciona em 360 px some em 117 px.
+
+## §59 · O que fez o vídeo do Avaliar a compra ficar fluido (dono 30/11 11:32: "que sirva de aprendizado")
+- Quadro exato a 60 q/s: cada quadro é desenhado por uma função do tempo (RF(t)), nunca pelo relógio da página — nada engasga nem pula.
+- UMA curva para tudo (.165,.84,.44,1) nos movimentos; para APAGAR um bloco grande e escuro (o botão), curva de entrada e saída (devagar no começo) — a curva rápida no começo faz o bloco sumir de uma vez e parece piscada.
+- Duas coisas que trocam no lugar SE CRUZAM (a nova começa a acender antes de a velha sumir): a tela nunca fica vazia.
+- A janela muda de altura na mesma curva, ao mesmo tempo que a troca: nada de tranco.
+- Nada pisca: cursor parado, estrelas passam de cor aos poucos, o dedo é um anel que aparece e some devagar; aperto do botão = clarear 8 %, não escurecer.
+- Conferir a luz quadro a quadro (média da região) — salto de luz = piscada que o olho vê.
+### Aprendizados para o Semp
+- Em vídeo de produto, o que o olho percebe como "luxo" é continuidade: nada aparece ou some de uma vez; toda troca tem um começo suave e um cruzamento.
