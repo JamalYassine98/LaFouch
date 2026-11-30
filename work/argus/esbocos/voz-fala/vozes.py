@@ -15,9 +15,8 @@ import soundfile as sf
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-if not os.path.exists(os.path.join(AQUI, "pk_pt")):
-    import zipfile
-    zipfile.ZipFile(os.path.join(AQUI, "pacotes.zip")).extractall(AQUI)
+import zipfile
+zipfile.ZipFile(os.path.join(AQUI, "pacotes.zip")).extractall(AQUI)  # sempre a cópia conferida
 REFS, BASE = os.path.join(AQUI, "refs2"), os.path.join(AQUI, "refs")
 SAIDA = os.path.join(AQUI, "saida", "vozes")
 os.makedirs(REFS, exist_ok=True)
