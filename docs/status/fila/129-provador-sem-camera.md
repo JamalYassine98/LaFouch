@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-28b: câmera bloqueada com o desenho do navegador; sem câmera = sem botão
+implementar
+28b: sem câmera = sem botão; câmera bloqueada = guia do navegador (APP-MAPA §S2 Provador); conferir em Android e iPhone reais

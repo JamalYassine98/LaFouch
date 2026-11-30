@@ -70,7 +70,7 @@
 - **126-esfera-movimento** — implementar
 - **127-destacar-avaliacoes** — esboço pronto — esperando o dono
 - **128-argus-parte-11** — implementar
-- **129-provador-sem-camera** — esboço pronto — esperando o dono
+- **129-provador-sem-camera** — implementar
 - **13-p1b-orfas-app-depois-do-item-12-publicad** — ✅ v567 (19/11) · APP · pedido 19/11 16:12
 - **130-aviso-atualizacao** — descartado
 - **131-avaliar-a-compra** — implementar
