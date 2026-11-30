@@ -14,7 +14,7 @@ diff -ruN is0/src/40-formatos-venda.js isb/src/40-formatos-venda.js
  
 diff -ruN is0/src/89-inicio.js isb/src/89-inicio.js
 --- a/src/89-inicio.js	2026-11-30 12:02:16.000000000 -0300
-+++ b/src/89-inicio.js	2026-11-30 12:04:04.411077134 -0300
++++ b/src/89-inicio.js	2026-11-30 12:21:34.204373279 -0300
 @@ -18,7 +18,6 @@
      p_mes: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h2M8 18h2M12 18h2"/>',
      p_30: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
@@ -23,6 +23,15 @@ diff -ruN is0/src/89-inicio.js isb/src/89-inicio.js
      comp: '<path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>'
    };
    function ico(k, px) {
+@@ -173,7 +172,7 @@
+       novo: ['Novo produto', ['Cadastrar', '']],
+       cont: ['Contagem', ['Conferir estoque', '']],
+       lotes: ['Fornecedores', ['Compras', '']],
+-      cli: ['Clientes', [S.clientes.length + (S.clientes.length === 1 ? ' cadastrado' : ' cadastrados'), '']],
++      cli: ['Clientes', [S.clientes.length ? S.clientes.length + (S.clientes.length === 1 ? ' cadastrado' : ' cadastrados') : 'Nenhum ainda', '']],
+       ped: ['Pedidos online', [pedNovos() + ' novos', pedNovos() ? 'w' : '']],
+       onl: ['Loja online', ['Catálogo e site', '']],
+       notif: ['Pendências', [notifContagem() + ' avisos', notifContagem() ? 'w' : '']],
 @@ -190,8 +189,7 @@
      if (!el || S.view !== 'inicio') return;
      // v441: enquanto digita na busca única, o Início não é redesenhado (não perde o teclado)
@@ -336,6 +345,39 @@ diff -ruN is0/src/98-fechamento.js isb/src/98-fechamento.js
      return null;
    };
    ACT.fechoadia = function () {
+diff -ruN is0/src/98z-s374.js isb/src/98z-s374.js
+--- a/src/98z-s374.js	2026-11-30 12:02:16.000000000 -0300
++++ b/src/98z-s374.js	2026-11-30 12:22:48.554017753 -0300
+@@ -13,13 +13,13 @@
+   // o aparelho com S.famV menor recebe a tabela UMA vez (a mesma função na 1ª vez e em cada mudança). Família em que o dono
+   // mexeu à mão (S.famMex[id], marcado por grpAdd/grpTira/grpDesfaz/renomear) não é tocada. As frases dos grupos moram só aqui.
+   // Antes eram duas tabelas e cinco acertos em fila no iniLista, com marcas que não eram guardadas: docs/APP-COMO-FUNCIONA.md.
+-  var FAM_V = 4, // 2: Peças ganha Compras (66, 22/11) · 3: a tela Giro sai · 4: "Giro e preços" sai e Preços vira linha do Início (52a, Titan)
++  var FAM_V = 5, // 2: Peças ganha Compras (66, 22/11) · 3: a tela Giro sai · 4: "Giro e preços" sai e Preços vira linha do Início (52a, Titan) · 5: frases curtas (consertos do Início, 26/11)
+     FAMILIAS = [
+       { id: 'g:pecas', nome: 'Peças', ico: 'estoque', frase: 'Inventário, estúdio e compras', itens: ['estoque', 'est', 'comp'] },
+       { id: 'g:din', nome: 'Dinheiro', ico: 'caixa', frase: 'Caixa, reservas, despesas e câmbio', itens: ['caixa', 'din', 'desp', 'fx'] }, // 149r: Reservas mora em Dinheiro
+-      { id: 'g:res', nome: 'Resultados', ico: 'hoje', frase: 'Dia, mês e histórico', itens: ['hoje', 'hist'] },
+-      { id: 'g:site', nome: 'Site', ico: 'onl', frase: 'Pedidos, mensagens, vitrine e modelos', itens: ['site', 'ped', 'msg', 'vit', 'prod'] },
+-      { id: 'g:mkt', nome: 'Marketing', ico: 'mkt', frase: 'Posts, vídeos, temática, cartões e visitas', itens: ['mkt', 'tem', 'cup', 'anl'] }
++      { id: 'g:res', nome: 'Resultados', ico: 'hoje', frase: 'Dia e mês', itens: ['hoje', 'hist'] },
++      { id: 'g:site', nome: 'Site', ico: 'onl', frase: 'Pedidos e vitrine', itens: ['site', 'ped', 'msg', 'vit', 'prod'] },
++      { id: 'g:mkt', nome: 'Marketing', ico: 'mkt', frase: 'Posts e vídeos', itens: ['mkt', 'tem', 'cup', 'anl'] }
+     ],
+     FAM_BARRA = ['vendas', 'g:pecas', 'g:din', 'ajustes'],
+     FAM_INICIO = ['g:res', 'prec', 'g:site', 'g:mkt', 'cli', 'ata'],
+diff -ruN is0/src/98z-s374d-padrao.js isb/src/98z-s374d-padrao.js
+--- a/src/98z-s374d-padrao.js	2026-11-30 12:02:16.000000000 -0300
++++ b/src/98z-s374d-padrao.js	2026-11-30 12:21:34.654489484 -0300
+@@ -40,7 +40,7 @@
+   }
+   // as linhas "lugar" (.nvLista: índice do grupo, Dashboard, fim do Inventário) e as vagas de Compras (.cpLs)
+   // 46 e 89b: as linhas de interruptor das janelas de liga e desliga (.lgJn) e a linha "Investido em <mês>" (.lt89)
+-  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b']]; // listas de linhas: a lista inteira é um grupo
++  var LISTAS_CABE = [['.tgrid', '.tl .tn,.tl .tp'], ['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b']]; // listas de linhas: a lista inteira é um grupo
+   function nvListaCabe(v) {
+     LISTAS_CABE.forEach(function (lc) { [].forEach.call(v.querySelectorAll(lc[0]), function (l) {
+       var tx = l.querySelectorAll(lc[1]);
 diff -ruN is0/src/99-render-persistencia.js isb/src/99-render-persistencia.js
 --- a/src/99-render-persistencia.js	2026-11-30 12:02:16.000000000 -0300
 +++ b/src/99-render-persistencia.js	2026-11-30 12:04:04.374253235 -0300
@@ -362,8 +404,27 @@ diff -ruN is0/www/index.html isb/www/index.html
    <div id="v-fx" class="view"></div>
 diff -ruN is0/www/style.css isb/www/style.css
 --- a/www/style.css	2026-11-30 12:02:16.000000000 -0300
-+++ b/www/style.css	2026-11-30 12:05:16.499538894 -0300
-@@ -128,9 +128,6 @@
++++ b/www/style.css	2026-11-30 12:21:34.656818917 -0300
+@@ -111,12 +111,13 @@
+ .mn .mi{display:flex;transition:transform .2s var(--ease)}
+ .mn.on{background:var(--accent-soft);color:var(--accent-fg)}.mn.on .mi{transform:translateY(-2px) scale(1.1)}
+ body{padding-bottom:86px}
+-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tgrid.g5{grid-template-columns:repeat(5,1fr);gap:6px}
+-.tl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 4px 0;min-height:104px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;overflow:hidden;color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.14);font:inherit}
++.tgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px}.tgrid.g5{grid-template-columns:repeat(5,1fr);gap:6px}
++.tl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 4px 0;min-height:104px;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;gap:8px;position:relative;overflow:hidden;color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.14);font:inherit}
+ .tl .ti{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+-.tl .tn{font-size:13px;font-weight:700}
+-.tl .tp{margin-top:auto;width:calc(100% + 8px);padding:4px 0;text-align:center;font-size:10.5px;font-weight:700;background:var(--accent);color:#fff}
+-.tl .tp.w{background:#7a5200;color:#ffe2a8}.tl .tp.g{background:#0f6b43;color:#fff}
++.tl .tn{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;max-width:100%}
++.tl .tp{grid-row:4;align-self:end;width:calc(100% + 8px);padding:4px 0;text-align:center;font-size:10.5px;font-weight:500;color:var(--mute);border-top:1px solid var(--line2);white-space:nowrap;overflow:hidden}
++.tl .tp.g{color:var(--ok)}
++.tgrid[data-cabe='1'] .tp{font-size:10px}.tgrid[data-cabe='2'] .tp{font-size:9.5px}.tgrid[data-cabe='3'] .tp{font-size:9px}
+ .tl.sm{min-height:74px;padding:9px 2px 8px;gap:5px;border-radius:14px}.tl.sm .ti{width:30px;height:30px;border-radius:9px}.tl.sm .tn{font-size:11.5px;white-space:nowrap}
+ .tl.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+ .twrap{position:relative}.twrap .tl{opacity:1;width:100%;pointer-events:none;animation:lfSobe .32s cubic-bezier(.16,1,.3,1) both}
+@@ -128,9 +129,6 @@
  .logo-top{position:relative}
  .sino{position:absolute;right:0;top:6px;color:var(--accent-fg);z-index:3}
  .sino i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#d33;color:#fff;font:700 11px/20px system-ui;text-align:center;padding:0 5px}
@@ -373,7 +434,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
  .tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:560px}
  .tb th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);padding:6px 10px 8px 0;border-bottom:1px solid var(--line)}
-@@ -211,7 +208,7 @@
+@@ -211,7 +209,7 @@
  #lockScr:not([hidden]){animation:fadein .2s ease-out}
  #lockScr.sai{opacity:0;transition:opacity .2s ease-in;pointer-events:none}
  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.pcard:hover{transform:none}}
@@ -382,7 +443,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  
  /* Animações dos botões */
  .ripc{position:relative;overflow:hidden}.ripo{overflow:hidden}
-@@ -223,7 +220,7 @@
+@@ -223,7 +221,7 @@
  .mainnav.sl-ok .mn.on{background:transparent}
  @keyframes pulinho{0%{transform:scale(1)}40%{transform:translateY(-4px) scale(1.25)}100%{transform:scale(1)}}
  @keyframes pulinhoN{0%{transform:translateY(-2px) scale(1.1)}40%{transform:translateY(-7px) scale(1.3)}100%{transform:translateY(-2px) scale(1.1)}}
@@ -391,7 +452,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  @keyframes cas{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
  .okflash{background:#0f6b43!important;color:#fff!important;display:inline-flex;align-items:center;gap:6px;animation:okb .35s}
  @keyframes okb{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-@@ -238,7 +235,7 @@
+@@ -238,7 +236,7 @@
  @keyframes pulinho2{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
  body.arrastando{user-select:none}
  .twrap.arr{z-index:20;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}.twrap.arr .tl{animation:none;opacity:1}
@@ -400,7 +461,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  
  .gone{display:none!important}
  .mainnav{touch-action:manipulation;-webkit-user-select:none;user-select:none}.dayrow{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.dayrow .dtxt{flex:1 1 auto;text-align:center;font-weight:700;font-size:15px;white-space:nowrap;min-width:0}.dayrow .chip{flex:0 0 auto;padding-left:12px;padding-right:12px}#dayIn{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
-@@ -1374,7 +1371,7 @@
+@@ -1374,7 +1372,7 @@
  .ebCk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--acc,#943d6f);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;animation:ebPop .28s cubic-bezier(.3,1.6,.5,1);z-index:2}
  #vRows .pcard:not(.ebOn) .ebCk{display:none}
  @keyframes ebPop{from{transform:scale(0)}to{transform:scale(1)}}
@@ -409,7 +470,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .ebBar.in{transform:none}
  .ebBar .ebX{border:0;background:none;font-size:22px;color:inherit;width:28px}
  .ebBar .ebN{flex:1;font-size:14px}
-@@ -1400,7 +1397,7 @@
+@@ -1400,7 +1398,7 @@
  .ebLk{font-size:11px;font-weight:600}
  .ebEst{display:flex;gap:10px;justify-content:center;margin:10px 0 4px}
  .ebEst button{width:24px;height:24px;border-radius:50%;border:1px solid rgba(128,128,128,.4);padding:0}
@@ -418,7 +479,15 @@ diff -ruN is0/www/style.css isb/www/style.css
  .ebDica{text-align:center;font-size:11px}
  .ebTx{width:100%;box-sizing:border-box;margin:6px 0 10px}
  .ebEnv{width:100%}
-@@ -1655,19 +1652,17 @@
+@@ -1578,7 +1576,6 @@
+ .lcVira{color:var(--bad,#ff8f8f)!important}.lcOfV{color:var(--sub)}
+ .lcPedBox{margin-top:8px}.lcPedBox .lbl{margin-bottom:4px}
+ /* v441 busca única no Início */
+-.buBox{margin-bottom:12px}
+ .buIn{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--sub)}
+ .buIn:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+ .buIn input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:inherit;font-size:15px;outline:0;height:100%} /* 82: busca com a mesma letra do campo (15) — a frase cabe (L4) */
+@@ -1655,22 +1652,18 @@
  /* botões: secundário por padrão (contorno cinza) */
  .pdB1,.bsolid{background:transparent!important;background-image:none!important;border:1px solid var(--sec-bd)!important;color:var(--fg)!important;box-shadow:none!important;text-shadow:none!important}
  /* principal = B1 */
@@ -438,9 +507,12 @@ diff -ruN is0/www/style.css isb/www/style.css
 -.hero{background:var(--sel-bg)!important;background-image:none!important;border:1px solid var(--sel-bd)!important;color:var(--fg)!important;box-shadow:none!important}
 -.hero *{box-shadow:none!important;text-shadow:none!important}
  .tl{background:var(--panel)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
- .tl .tp,.tl .tp.w,.tl .tp.g{background:transparent!important;color:var(--mute)!important;font-weight:500!important;border-top:1px solid var(--line2)!important}
- .tl .tp.g{color:var(--ok)!important}
-@@ -1962,8 +1957,8 @@
+-.tl .tp,.tl .tp.w,.tl .tp.g{background:transparent!important;color:var(--mute)!important;font-weight:500!important;border-top:1px solid var(--line2)!important}
+-.tl .tp.g{color:var(--ok)!important}
+ .tl.on{background:var(--sel-bg)!important;border-color:var(--sel-bd)!important;color:var(--pri)!important}.tl.on .ti{color:var(--pri)}
+ /* barra de baixo: aba atual só com o ícone e o texto em rosa claro, sem quadrado */
+ #mainnav .slider,.tgrid .slider{display:none!important}
+@@ -1962,8 +1955,8 @@
  .s185{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.s185 .lbl{margin:4px 0 0}
  
  
@@ -451,7 +523,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  #s185Print{display:none}
  @media print{body.s185imp>*:not(#s185Print){display:none!important}body.s185imp #s185Print{display:block!important;color:#111;background:#fff;font:13px/1.4 Arial,sans-serif}}
  .s185ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #943d6f;padding-bottom:6px;margin-bottom:8px}.s185ph b{font:700 20px Georgia,serif;letter-spacing:2px}.s185ph span{color:#943d6f;font-weight:600}
-@@ -1980,7 +1975,7 @@
+@@ -1980,7 +1973,7 @@
  .fnLk{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:2px}
  #v-dash .kpi{cursor:pointer;position:relative}#v-dash .kpi .lbl::after{content:' ›';opacity:.55}
  /* S190 ficha única */
@@ -460,7 +532,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .fiBtn b{color:var(--ok)}.fiBtn.fal b{color:var(--warn)}
  .fiId{display:flex;gap:12px;align-items:center}.fiId img,.fiId>span{width:72px;height:56px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff;flex:none}.fiId small{display:block;color:var(--mu)}
  .fiBar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.fiBar i{display:block;height:100%;background:var(--ac,#943d6f);border-radius:9px}
-@@ -1989,7 +1984,7 @@
+@@ -1989,7 +1982,7 @@
  .fiT small{display:block;color:var(--mu);font-size:12.5px}.fiOk{color:var(--ok);font-weight:700}.fiFal{color:var(--warn);font-weight:800}
  .fiAv{border-left:4px solid var(--warn);display:flex;flex-direction:column;gap:4px}.fiAv small{color:var(--mu)}
  .fiPe{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fiPe button{border-radius:999px;min-height:46px;font-family:inherit;font-weight:600;font-size:15px}
@@ -469,7 +541,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .fiFotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fiFo{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;display:flex;flex-direction:column;gap:2px}
  .fiFo img{width:100%;height:64px;object-fit:contain}.fiFo small{color:#555;font-size:11px}.fiSem{height:64px;display:grid;place-items:center;color:#999;font-size:12px}
  .fiFo i{position:absolute;top:6px;right:6px;font-style:normal;font-size:10px;font-weight:700;color:#fff;border-radius:999px;padding:2px 7px}.fiFo i.ok{background:#1f8a4c}.fiFo i.rf{background:#c62828}
-@@ -2005,7 +2000,7 @@
+@@ -2005,7 +1998,7 @@
  /* S182 teclado do PIN */
  #pinKb{display:flex;flex-direction:column;align-items:center;gap:18px;margin:8px 0}.pkHid{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important}
  .pkDots{display:flex;gap:14px;min-height:18px}.pkDots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ac,#943d6f)}.pkDots i.on{background:var(--ac,#943d6f)}
@@ -478,7 +550,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .pkGrid button:active{transform:scale(.94)}.pkGrid .pkBio{background:var(--ac,#943d6f);color:#fff}.pkGrid .pkDel{background:none;box-shadow:none;font-size:24px;color:var(--mu)}
  
  /* PIN v2 (13/11/2026, aprovado): teclas legíveis no claro e no escuro; digital no canto, no mesmo estilo do apagar; sem Entrar */
-@@ -2102,11 +2097,11 @@
+@@ -2102,14 +2095,14 @@
  .view .crumb{font-size:13.5px!important;opacity:.85;margin-top:4px}
  .view h2,.view .card>b:first-child{font-family:Fraunces,Georgia,serif;font-weight:500}
  /* 2 · cartões sem contorno pesado: fundo limpo, sombra quase invisível, mais respiro */
@@ -491,8 +563,12 @@ diff -ruN is0/www/style.css isb/www/style.css
 +.view .kpi b,.view .kpi strong,.view .cxSaldo b,.view .num,.view .v{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
  /* 4 · botão secundário em fio fino (o principal vem logo abaixo, S247) */
  /* 5 · atalhos do Início: ícone fino, sem caixa em volta (a cor é a da regra única dos ícones de lista — esboço 37b) */
- #v-inicio .tl{background:var(--panel)!important}
-@@ -2126,7 +2121,7 @@
+-#v-inicio .tl{background:var(--panel)!important}
++#v-inicio{gap:16px}#v-inicio .tl{background:var(--panel)!important}
+ /* 6 · busca e campos: fio fino, cantos iguais aos dos cartões */
+ .view .buIn{border-radius:16px!important;border-color:color-mix(in srgb,currentColor 14%,transparent)!important;box-shadow:none!important}
+ /* 7 · barra de baixo e menu ao lado: sem sombra, fio fino, item ativo com um ponto */
+@@ -2126,7 +2119,7 @@
  /* movimento: 1 só ao abrir a tela (0,2 s); fila curta nos atalhos do Início */
  @keyframes lfEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
  .view.enter{animation:lfEntra .2s cubic-bezier(.2,.8,.2,1)}
@@ -501,7 +577,16 @@ diff -ruN is0/www/style.css isb/www/style.css
  @media (prefers-reduced-motion:reduce){.view.enter{animation:none}.view #btnAdd:active,.view .gBtn:active{transform:none!important}}
  #v-ped .top .crumb,#v-fx .top .crumb{opacity:1!important}
  
-@@ -2375,7 +2370,7 @@
+@@ -2161,7 +2154,7 @@
+ /* ===== S265 (14/11/2026) · Guardião: 1 linha no Início; a lista fica nas Pendências ===== */
+ .guard1,.view .guard1{padding:0!important;gap:0!important;cursor:pointer}
+ .guard1 .guardT{min-height:56px;cursor:inherit}
+-.guardCh{margin-left:auto;font-style:normal;font-size:22px;line-height:1;opacity:.5}
++.guardCh{margin-left:auto;font-style:normal;font-size:22px;line-height:1;color:var(--mute)}
+ .ntGd{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:2px 0 6px}
+ /* ===== S265 (14/11/2026) · famílias: Dinheiro e Dashboard numa tela só ===== */
+ .famS{margin:14px 2px -4px}
+@@ -2375,7 +2368,7 @@
  :root{--lux-in:cubic-bezier(.16,1,.3,1);--lux-out:cubic-bezier(.4,0,.2,1);--mola:var(--lux-in)}
  .enter{animation-timing-function:var(--lux-in)}
  .view.enter{animation-timing-function:var(--lux-in)}
@@ -510,7 +595,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .lfVazio svg path,.lfVazio svg circle,.lfVazio svg rect{animation-duration:.6s;animation-timing-function:var(--lux-out)}
  .lfVazio b{animation-delay:.45s;animation-timing-function:var(--lux-in)}.lfVazio span{animation-delay:.55s;animation-timing-function:var(--lux-in)}
  .cjOdo>span{transition-timing-function:var(--lux-in)}
-@@ -2720,7 +2715,7 @@
+@@ -2720,7 +2713,7 @@
  /* S374 (104c): no Histórico, valor e "›" juntos no meio da linha; a frase de baixo só quebra entre as partes */
  .d71 .vl{grid-row:1/3;grid-column:2;align-self:center}.d71 .mt{grid-column:1/2}.d71 .mt .p104{white-space:nowrap}
  /* S374 · 105 (aprovado 17/11 18:16): botões de ação — principal sem "›" com cantos 14 px; secundárias 15 px negrito; perigo em texto vermelho; links rosa */
@@ -519,7 +604,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  #v-fx .fxLk{border-radius:14px!important;min-height:52px!important;font-size:16px!important;font-weight:600!important}
  .obNovo{font-size:15px!important;font-weight:600!important}
  .dz105{font-size:15px!important;font-weight:600!important;background:none!important;border:0!important;color:var(--bad)!important;min-height:44px;padding:0 4px!important;box-shadow:none!important;cursor:pointer;font-family:inherit}
-@@ -2875,7 +2870,7 @@
+@@ -2875,7 +2868,7 @@
  .nvLista .nvL:active{opacity:.6}
  .nvLista .nvIc{flex:none;display:flex;width:22px}
  /* esboço 37b (dono 20/11 23:23): ícone de linha de lista = cinza, em todo lugar — a cor mora só aqui */
@@ -528,7 +613,7 @@ diff -ruN is0/www/style.css isb/www/style.css
  .nvLista .nvTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
  .nvLista .nvTx b{font-size:16px;font-weight:500}
  .nvLista .nvTx small{font-size:13px;color:var(--mute)}
-@@ -3144,3 +3139,53 @@
+@@ -3144,3 +3137,53 @@
  /* 74r · reserva suspeita: o pedido no topo de Pedidos em vermelho; a janela com as linhas do que é cancelado */
  .susL .nvTx b{color:var(--bad)}.susL{margin:8px 0 4px}
  .cf418L{min-height:52px}.cf418L b{font-weight:500;font-size:16px;text-align:right;line-height:1.35}.cf418L b.r{color:var(--bad)}
