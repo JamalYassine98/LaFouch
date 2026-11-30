@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| NUVEM | destaque das avaliações (26a/26c, por dentro 6b) | functions, work/argus/setor_nuvem, docs/NUVEM-COMO-FUNCIONA.md |
 | PLANTAS | Parte C: 3 Projetos (mesa-112a, traco-ultima-linha, inicio-stella-cruz) | work/argus/projetos |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 

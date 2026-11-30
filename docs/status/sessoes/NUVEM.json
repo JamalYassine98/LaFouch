@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "destaque das avaliações (26a/26c, por dentro 6b)",
+ "arquivos": [
+  "functions",
+  "work/argus/setor_nuvem",
+  "docs/NUVEM-COMO-FUNCIONA.md"
+ ],
  "ultimas": [
   {
    "t": 1795920591.7064989,
