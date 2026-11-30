@@ -171,7 +171,7 @@
 - **84-varredura-icones** — publicado v632 (APP)
 - **85-varredura-avisos** — publicado v632 (APP)
 - **86-varredura-titulos-linhas** — publicado v632 + Ajustes aprovado v633 (APP)
-- **87-cores-padronizadas** — APP publicado v632 (cor oficial); SITE falta
+- **87-cores-padronizadas** — APP publicado v632 (cor oficial); no SITE SUPERADO pelo 29/11 (ação #5A2443, oficial só no físico) → Fila 115
 - **87-varredura-pilulas** — publicado v632 (APP)
 - **88-duas-portas** — passos 1 e 2 publicados v634; passos 3 e 4 (Estúdio) esperam o Estúdio
 - **88-formato-do-botao** — aprovado 23/11 11:05 (D · Lente 14 px) — espera o 'implementar' (SITE e APP)
