@@ -32,7 +32,7 @@ d.text((G,24),'Início · avaliações (celular) · HOJE × PROPOSTA',fill='#2a1
 d.text((G,78),'HOJE (Início aprovado)',fill='#72656D',font=fh); d.text((G+a.width+G,78),'PROPOSTA',fill='#5A2443',font=fh)
 o.paste(a,(G,116)); o.paste(b,(G+a.width+G,116))
 for x in (G,G+a.width+G): d.rectangle((x,116,x+a.width-1,116+a.height-1),outline='#e0d5d2')
-T='Um bloco só, depois de "Os mais pedidos": "Quem já usa" + a nota da loja (4,8 ★★★★★ · N avaliações de quem comprou) · cada avaliação na MESMA família da página da peça (aprovada v5): estrelas e data → a frase da cliente (Fraunces 22) → QUEM: inicial + nome + cidade → a peça que ela comprou, com "Ver a peça ›" · uma por vez, deslizando · só avaliações VERDADEIRAS que você marcar "destacar"; sem destaque, o bloco não existe. Nomes, notas e textos aqui são de EXEMPLO.'
+T='Um bloco só, depois de "Os mais pedidos": "Quem já usa" · SEM a nota da loja · carrossel de 3 a 5 clientes satisfeitas, uma por vez, deslizando com o dedo, bolinhas da regra única, SEM passar sozinho · cada uma na família da avaliação da peça (v5): estrelas e data → a frase (Fraunces 22) → inicial + nome + cidade → a peça comprada com "Ver a peça ›" · só avaliações VERDADEIRAS que você marcar "destacar"; sem destaque, o bloco não existe. Nomes e textos aqui são de EXEMPLO.'
 y=116+a.height+20; l=''
 for w in T.split():
   if d.textlength(l+' '+w,font=f)>W-2*G: d.text((G,y),l,fill='#2a1f27',font=f); y+=30; l=w
