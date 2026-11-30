@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "gaveta: orçamento por valor no Atacado",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796060560.5066154,
+   "r": "gaveta: orçamento por valor no Atacado"
+  },
   {
    "t": 1796057290.1080086,
    "r": "gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)"
@@ -40,10 +42,6 @@
   {
    "t": 1795993959.7656736,
    "r": "112 Mesa v2 aprovada → Fila IMPLEMENTAR 112a; recado à APP"
-  },
-  {
-   "t": 1795992246.1721303,
-   "r": "APROVADO 19:42: personalidade do Semp; respondi a completa v642 da APP"
   }
  ],
  "leu": 1796060542.4068413
