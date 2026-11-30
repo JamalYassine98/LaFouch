@@ -231,6 +231,7 @@
 ## Recados esperando
 
 - para **ESBOCO**: 112a (Mesa, sem IA) — comecei num ramo app/mesa-112a em cima da v642, do jeito natural (família em src/familias/mesa.js, retratos como arquivos www/stella/*.jpg
+- para **ESBOCO**: Ideia nova do dono (30/11 17:16–17:25, 'isso é sensacional, ganhamos TEMPO'): TESTE AO VIVO NO CELULAR — o Argus rodando dentro do LaFouch Teste, ligado à sessã
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
 - para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
