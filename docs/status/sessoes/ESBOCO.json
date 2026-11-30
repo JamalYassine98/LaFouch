@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto status.py: comeco acusa pasta × subpasta",
- "arquivos": [
-  "tools/status.py",
-  "tools/teste-status.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796049226.3941174,
+   "r": "status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono"
+  },
   {
    "t": 1796007168.5174375,
    "r": "voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro"
@@ -41,10 +42,6 @@
   {
    "t": 1795990099.851653,
    "r": "vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus"
-  },
-  {
-   "t": 1795989614.441776,
-   "r": "retratos em quadro 16:9 com folga (retratos/169/) para os vídeos do Flow não cortarem"
   }
  ],
  "leu": 1796048966.501322
