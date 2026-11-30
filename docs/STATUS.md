@@ -140,7 +140,7 @@
 - **61-camadas-um-movimento** — SUPERADO pelo 21 movimento v3 (29/11 15:34) → Fila 116 — regra 7, último aprovado
 - **61b-curva-made** — RETIRADO 23/11 11:28 — já está dentro do 61c
 - **61c-camada-do-lado** — SUPERADO pelo 21 movimento v3 (29/11 15:34) → Fila 116; a regra v452 do destaque que sobe 91 px sai junto no 116
-- **64-tematica-campanha** — aprovado 22/11 14:07 — espera o 'implementar' (SITE)
+- **64-tematica-campanha** — campanha espera o 'implementar' (SITE); o 'fundo branco' SUPERADO pelos fundos de 29/11 (papel / papel claro) → Fila 115
 - **65-efeito-do-evento** — aprovado 23/11 11:28 (06d campanha em câmera lenta) — espera o 'implementar' (SITE) e as fotos da data
 - **65-familia-inventario-lista** — 65a ✅ v625 · 65b/65c ✅ v626 · 65e ✅ v627 · 65f ✅ v628 (Dashboard › Detalhes: Desempenho do mês ⌄ e Curva ABC ⌄) · falta: 65d (janela Adicionar — dúvida com o ESBOCO) e tirar a tela Giro (vai junto com o 66, quando Compras tiver a Lista de compras)
 - **66-familia-compras** — parte 1 ✅ v629 · parte 2 ✅ v630 · parte 3 ✅ v631 (aprende sozinho; saem meta por dia, dias de loja e volume; Lista de compras sai do Giro) · falta só tirar a tela Giro (espera o ESBOCO: Perdas e sobras e Vitrine)
