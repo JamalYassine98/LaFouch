@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw, ImageFont
 def u(p,m='image/png'): return f'data:{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 P='/home/claude/lafouch/work/ideias/19-provador/'
-X={'media':'4,8','n':23,'itens':[dict(nota=5,data='24/11',txt='Leve, bonito e a lente escura de verdade. Já pedi o segundo.',nome='María G.',cidade='Asunción',peca='Lucien',cor='Âmbar',foto=u(I+'/semp/SL2290-recorte.png')),
- dict(nota=5,data='19/11',txt='Chegou no mesmo dia e serviu perfeito.',nome='Lucía B.',cidade='Ciudad del Este',peca='Céleste',cor='Rosé',foto=u(P+'p-AC1055.jpg','image/jpeg')),
- dict(nota=4,data='08/11',txt='Muito confortável para o dia todo.',nome='Carlos R.',cidade='Luque',peca='Bastien',cor='Ônix',foto=u(P+'p-GR3340.jpg','image/jpeg'))]}
+X={'itens':[dict(txt='Procurava um óculos de sol que não pesasse no rosto e achei. Uso todos os dias para dirigir.',nome='María G.',cidade='Asunción',peca='Inès',cor='Conhaque',foto=u(P+'p-SL2300.jpg','image/jpeg')),
+ dict(txt='Chegou no mesmo dia, bem embalado, e a cor é ainda mais bonita pessoalmente.',nome='Lucía B.',cidade='Ciudad del Este',peca='Odile',cor='Jade',foto=u(P+'p-SL2270.jpg','image/jpeg')),
+ dict(txt='Comprei para ler à noite e não cansa a vista. O atendimento me ajudou a escolher o grau.',nome='Carlos R.',cidade='Luque',peca='Gaspard',cor='Conhaque',foto=u(P+'p-GR3345.jpg','image/jpeg'))]}
 def abre(pw,prop):
   b,pg=roda.abre(pw); pg.set_viewport_size({'width':390,'height':1150}); pg.evaluate(PRE); AT=open(I+'/atendente.js').read(); i=AT.find("\n(()=>{const st=document.createElement('style')"); pg.evaluate("s=>{try{eval(s)}catch(e){}}",AT[:i]); pg.evaluate("s=>{try{eval(s)}catch(e){}}",AT[i:]); pg.wait_for_timeout(800)
   pg.evaluate("([f,g])=>{const s=document.createElement('style');s.textContent='@font-face{font-family:Fraunces;font-weight:500 700;src:url(data:font/woff2;base64,'+f+')}@font-face{font-family:Fraunces;font-weight:100 400;src:url(data:font/woff2;base64,'+g+')}';document.head.appendChild(s)}",[FR,F3])
@@ -19,7 +19,7 @@ def abre(pw,prop):
   y=None
   if prop: y=pg.evaluate("X=>("+open(AQ+'/aval-inicio.js').read().split('*/',1)[1].strip()+")(X)",X)
   ref=pg.evaluate("(()=>{const c=[...document.querySelectorAll('h2')].find(e=>/Como fica no rosto/.test(e.textContent));const m=[...document.querySelectorAll('h2,.h2')].find(e=>/mais pedidos/i.test(e.textContent));return [m?m.getBoundingClientRect().top+scrollY:0, c.getBoundingClientRect().top+scrollY]})()")
-  pg.evaluate('y=>scrollTo(0,y)',ref[0]-24); pg.wait_for_timeout(900)
+  pg.evaluate('y=>scrollTo(0,y)',ref[1]-24); pg.wait_for_timeout(900)
   pg.screenshot(path=f'/tmp/h/ai-{prop}.png'); b.close(); return ref,y
 with sync_playwright() as pw:
   r0,_=abre(pw,0); r1,y1=abre(pw,1)
@@ -32,7 +32,7 @@ d.text((G,24),'Início · avaliações (celular) · HOJE × PROPOSTA',fill='#2a1
 d.text((G,78),'HOJE (Início aprovado)',fill='#72656D',font=fh); d.text((G+a.width+G,78),'PROPOSTA',fill='#5A2443',font=fh)
 o.paste(a,(G,116)); o.paste(b,(G+a.width+G,116))
 for x in (G,G+a.width+G): d.rectangle((x,116,x+a.width-1,116+a.height-1),outline='#e0d5d2')
-T='Vitrine por BLOCOS: cada cliente é um bloco inteiro da largura da tela (nada cortado, a armação nunca quebra), o dedo passa um bloco por vez e para nele, bolinhas da regra única · ordem: nome · cidade → estrelas → a frase → embaixo o cartão da peça que ela comprou (família do Início: folha pedra, nome e cor) · tocar no cartão = a peça · sem linhas, sem inicial, sem nota da loja, sem passar sozinho. Nomes e textos de EXEMPLO.'
+T='Aprovado 06:57 e ajustado: o bloco sai de perto de "Os mais pedidos" e vai para DEPOIS de "Como fica no rosto" (rosto → quem já usa → lojistas) · sem estrelas · carrossel de 3 a 5 blocos inteiros, um por vez (0 = sem bloco; 1 = sem bolinhas) · cada bloco uma peça DIFERENTE, de preferência uma que não aparece nas fileiras de cima (aqui Inès, Odile e Gaspard) · ordem: nome · cidade → a frase (40 a 160 letras, sem editar) → o cartão da peça; tocar = a peça · nome e cidade só com o sim da cliente; a frase na língua em que ela escreveu. Nomes e textos de EXEMPLO.'
 y=116+a.height+20; l=''
 for w in T.split():
   if d.textlength(l+' '+w,font=f)>W-2*G: d.text((G,y),l,fill='#2a1f27',font=f); y+=30; l=w
