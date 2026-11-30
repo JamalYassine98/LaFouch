@@ -98,7 +98,7 @@
 - **32-urgente-camera-desfocada-ao-gravar** — ✅ v585 (5.50.10, 20/11) — falta o dono testar no celular real · APP
 - **33-provador-virtual** — implementar (SITE) · ordem 8 de 8 — parte 1 (28/11 23:50) + B2 APROVADO 30/11 01:01
 - **33-urgente-giro-no-celular-real** — ✅ v586 (5.50.11, 20/11) — falta o dono testar no celular real
-- **34-pagina-da-peca-luxo** — implementar (SITE) · ordem 5 de 8 — APROVADO 29/11 12:58 (B1 v21) + Avaliações v5 (29/11 14:46)
+- **34-pagina-da-peca-luxo** — implementar (SITE) · ordem 5 de 8 — B1 v21 + Avaliações v5; as fatias 1, 2 e 14 (cor, botão, bolinhas) vão no 115 e a 13 (carrinho → sacola) no 118
 - **34-plano-das-ferramentas** — partes 1 e 4 ✅ · APROVADO 22/11 02:22: próxima = comparador/portão com todas as telas do site (~25) → um jeito de medir → telas do app · dono quer renomear o 'porteiro' (esperando o nome)
 - **34-qual-e-a-frente-com-o-tratamento-do-giro** — ✅ v587 (5.50.12, 20/11) — pedido do dono 20/11 22:18 ('corrija'); falta o dono testar no celular real
 - **35-tratamento-do-giro-parava-no-celular** — ✅ v587 (5.50.12, 20/11) — falta o dono testar no celular real
