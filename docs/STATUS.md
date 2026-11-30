@@ -68,7 +68,7 @@
 - **125-achados-inicio** — implementar
 - **125-bordas-inteiras** — IMPLEMENTAR — aprovado pelo dono 30/11 07:30 (bordas inteiras)
 - **126-esfera-movimento** — implementar
-- **127-destacar-avaliacoes** — esboço pronto — esperando o dono
+- **127-destacar-avaliacoes** — aprovado 30/11 11:32 — vai no 132 (APP) e no 122 (SITE); parte da nuvem: recado à NUVEM
 - **128-argus-parte-11** — implementar
 - **129-provador-sem-camera** — implementar
 - **13-p1b-orfas-app-depois-do-item-12-publicad** — ✅ v567 (19/11) · APP · pedido 19/11 16:12
