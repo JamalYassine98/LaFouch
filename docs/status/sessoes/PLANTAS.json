@@ -1,10 +1,12 @@
 {
  "nome": "PLANTAS",
- "agora": "Parte C: 3 Projetos (mesa-112a, traco-ultima-linha, inicio-stella-cruz)",
- "arquivos": [
-  "work/argus/projetos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796057851.9128923,
+   "r": "Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO"
+  },
   {
    "t": 1796050634.7259398,
    "r": "Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO"
@@ -34,5 +36,5 @@
    "r": "plano das plantas do site (34 telas, 7 lotes) enviado ao dono"
   }
  ],
- "leu": 1796055194.5674036
+ "leu": 1796057001.9052234
 }

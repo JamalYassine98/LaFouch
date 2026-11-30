@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| PLANTAS | Parte C: 3 Projetos (mesa-112a, traco-ultima-linha, inicio-stella-cruz) | work/argus/projetos |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
@@ -263,6 +262,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 13:57 — PLANTAS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
 - 30/11 13:48 — ESBOCO: gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)
 - 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
 - 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; PLANTAS avisada
@@ -287,4 +287,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
-- 29/11 13:20 — IDEIAS: PARADA para troca de conta: tudo no main; ver work/ideias/CONTINUAR-AQUI.md (13:20)
