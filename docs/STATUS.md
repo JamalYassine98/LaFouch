@@ -67,6 +67,7 @@
 - **125-achados-inicio** — implementar
 - **125-bordas-inteiras** — IMPLEMENTAR — aprovado pelo dono 30/11 07:30 (bordas inteiras)
 - **126-esfera-movimento** — implementar
+- **126-retrato-foto-e-dados-juntos** — esboço pronto — esperando o dono
 - **127-destacar-avaliacoes** — esboço pronto — esperando o dono
 - **128-argus-parte-11** — implementar
 - **129-provador-sem-camera** — implementar
