@@ -31,7 +31,7 @@ Confira antes: comparador hoje × planta dá exatamente as diferenças do Mochi/
 
 ## Parte C — PROJETOS (o que está aprovado e ainda não foi implementado)
 Explicação para o dono: o RETRATO é o app/site COMO ESTÁ. O PROJETO é a foto do **esboço aprovado** (a tela como VAI ficar). Ela não trava a publicação: o Argus mostra "falta implementar" tela por tela; quando a APP/SITE implementa, o Projeto vira Retrato (com o OK ESBOCO).
-1. Pasta nova: `work/argus/plantas/projetos/app/` e `.../site/` (mesmo formato; campo `aprovacao` = o trecho da lista viva; campo `esboco` = a pasta do esboço).
+1. Pasta nova: `work/argus/projetos/app/` e `.../site/` (dono 30/11 11:50: nada novo com o nome "planta") (mesmo formato; campo `aprovacao` = o trecho da lista viva; campo `esboco` = a pasta do esboço).
 2. Fonte: o mapa (`docs/APP-MAPA.md` §1, §2 e §S) — cada linha com estado "aprovado · implementar", "implementar", "espera implementar". Para cada uma:
    - tem `mudanca.patch` (app): `esboco.prepara('<id>')` → `planta.grava(pw, id, tela, porta=<porta do esboço>, aprovacao=...)` direto na pasta projetos (planta nova, pode usar grava);
    - só tem imagens/vídeo (site, ideias): NÃO inventar planta; listar para o dono como "Projeto sem esboço montável" (a sessão que fez o esboço precisa montar).
