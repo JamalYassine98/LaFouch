@@ -32,7 +32,7 @@ d.text((G,24),'Início · avaliações (celular) · HOJE × PROPOSTA',fill='#2a1
 d.text((G,78),'HOJE (Início aprovado)',fill='#72656D',font=fh); d.text((G+a.width+G,78),'PROPOSTA',fill='#5A2443',font=fh)
 o.paste(a,(G,116)); o.paste(b,(G+a.width+G,116))
 for x in (G,G+a.width+G): d.rectangle((x,116,x+a.width-1,116+a.height-1),outline='#e0d5d2')
-T='Um bloco só, depois de "Os mais pedidos": "Quem já usa" · SEM a nota da loja · carrossel de 3 a 5 clientes satisfeitas, uma por vez, deslizando com o dedo, bolinhas da regra única, SEM passar sozinho · cada uma: QUEM primeiro (inicial + nome + cidade) → as estrelas → a frase (Fraunces 22) → a peça comprada; sem data com "Ver a peça ›" · só avaliações VERDADEIRAS que você marcar "destacar"; sem destaque, o bloco não existe. Nomes e textos aqui são de EXEMPLO.'
+T='Um bloco só, depois de "Os mais pedidos": "Quem já usa" · SEM a nota da loja · carrossel de 3 a 5 clientes satisfeitas, uma por vez, deslizando com o dedo, bolinhas da regra única, SEM passar sozinho · cada uma: QUEM primeiro (inicial + nome + cidade) → as estrelas → a frase (Fraunces 22) → a peça comprada — a LINHA INTEIRA leva à peça, só com "›" (sem botão "Ver a peça") e a foto recortada direto no papel (sem o quadro pedra); sem data com "Ver a peça ›" · só avaliações VERDADEIRAS que você marcar "destacar"; sem destaque, o bloco não existe. Nomes e textos aqui são de EXEMPLO.'
 y=116+a.height+20; l=''
 for w in T.split():
   if d.textlength(l+' '+w,font=f)>W-2*G: d.text((G,y),l,fill='#2a1f27',font=f); y+=30; l=w
