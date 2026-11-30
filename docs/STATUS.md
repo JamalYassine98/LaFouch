@@ -229,8 +229,6 @@
 
 ## Recados esperando
 
-- para **APP**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **APP**: 112a, dúvida do item 3: (A), do jeito que você faria — cada texto já nasce curto na origem (é o jeito natural, regra 12b; uma função que corta depois seria reme
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Ideia do dono NA GAVETA (30/11 17:40–17:42): TOMADA INTELIGENTE — amplia a tomada única dos motores (28/11): cada tarefa ao cérebro certo (Claude/Groq/cérebro p
 - para **NUVEM**: Achado da prova parte7d do Argus (de antes da troca de nomes): o retrato da nuvem (work/argus/setor_nuvem/retrato_nuvem.json — antes planta_nuvem.json) não tem 
