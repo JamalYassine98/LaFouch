@@ -47,38 +47,56 @@ cdp('Page.enable')
 cdp('Network.enable'); cdp('Network.setBlockedURLs', urls=['*://*.*/*'])   # 'localhost' (o app) não tem ponto no nome e continua passando
 for s in (js('base'), js('relogio').replace('__T0__', str(T0))): cdp('Page.addScriptToEvaluateOnNewDocument', source=s)
 base = ev("()=>location.href.split('#')[0].split('?')[0]")
+# o TEMPO DE MENTIRA da foto (dono 30/11 08:30; motor/js/tempo_mentira.js): entra só nas aberturas de FOTO; nas de tempo e toque, sai
+_FOTO = [js('tempo_mentira_lib'), js('tempo_mentira').replace('__T0__', str(T0))]; _FOTO_IDS = []
+def modo_foto(sim):
+    if sim and not _FOTO_IDS: _FOTO_IDS.extend(cdp('Page.addScriptToEvaluateOnNewDocument', source=s)['result']['identifier'] for s in _FOTO)
+    if not sim:
+        for i in _FOTO_IDS: cdp('Page.removeScriptToEvaluateOnNewDocument', identifier=i)
+        del _FOTO_IDS[:]
+def anda(ms):
+    """FOTO: o tempo de mentira anda ms em passos de 0,1 s (o mesmo de motor/abrir.py: anda); sem ele, espera a tela parar."""
+    if not ev("()=>!!window.__argusTempo"): return parada()
+    for _ in range(max(1, ms // 100)): ev("(ms)=>window.__argusTempo.avanca(ms)", 100); time.sleep(.02)
+    ev("()=>window.__argus.parar()")
 PASSOS_ERRO = []   # o resultado de cada passo (dono 30/11 08:30): o passo que falha fica gravado — nunca some
 def parada():
     """Espera a tela PARAR de mudar (motor/js/base.js: vigia/parou — 150 ms sem mudança, no máximo 15 s), não um tempo fixo."""
     ev("()=>window.__argus.vigia()"); return ev("()=>window.__argus.parou()")
-def abre(cen, passos):
-    del PASSOS_ERRO[:]
+def abre(cen, passos, foto=False):
+    del PASSOS_ERRO[:]; modo_foto(foto)
     d = loja.cenario(cen); cdp('Page.navigate', url=base + '?a=%d#test' % N[0]); espera("()=>!!window.__LF")
     ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
     cdp('Page.navigate', url=base + '?b=%d#test' % N[0])
+    if foto:   # o app só anda quando o tempo de mentira anda
+        espera("()=>!!window.__argus&&!!window.__argusTempo")
+        for _ in range(200):
+            if ev("()=>!!window.__LF"): break
+            anda(100)
     if not espera("()=>!!window.__LF&&!!window.__argus"): PASSOS_ERRO.append('o app não abriu em 40 s'); return int((time.time() - t) * 1000)
-    ms = int((time.time() - t) * 1000); parada()
+    ms = int((time.time() - t) * 1000); anda(1200) if foto else parada()
     for k, p in enumerate(passos, 1):
         r = ev(p)
         if isinstance(r, dict) and '_erro' in r: PASSOS_ERRO.append('passo %d de %d falhou: %s' % (k, len(passos), r['_erro'][:160])); break   # tela errada: não segue
-        parada()
+        anda(1000) if foto else parada()
+    if foto: anda(500); ev(js('foto'))   # pronta para a foto (motor/js/foto.js)
     return ms
 pasta = os.environ.get('ARGUS_PLANTAS') or os.path.join(ARG, 'plantas', 'app')
 plantas = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(pasta, '*.json')))] or [{'id': 'inicio', 'tela': 'Início', 'passos': [], 'cenario': 'normal'}]
 json.dump({'tema': TEMA, 'letra': LETRA, 'tela_css': ev("()=>[innerWidth,innerHeight,screen.width,screen.height,devicePixelRatio]"), 'ua': ev("()=>navigator.userAgent"), 'conectado': ev("()=>navigator.onLine")},
           open(os.path.join(OUT, 'info-%s-%s.json' % (TEMA, LETRA)), 'w'))
 for pl in plantas:
-    abre(pl.get('cenario') or 'normal', pl['passos'])
+    abre(pl.get('cenario') or 'normal', pl['passos'], foto=True)
     if PASSOS_ERRO:   # a tela não chegou onde a planta diz: grava o motivo e NÃO fotografa a tela errada
         json.dump({'id': pl['id'], 'tela': pl['tela'], 'passos_erro': list(PASSOS_ERRO)}, open(os.path.join(OUT, '%s-%s-%s.json' % (pl['id'], TEMA, LETRA)), 'w'), ensure_ascii=False); print('NÃO ABRE', pl['id'], PASSOS_ERRO[0], flush=True); continue
     r = {'id': pl['id'], 'tela': pl['tela'], 'titulo': ev("()=>window.__argus.titulo()"), 'pecas': ev(js('planta')), 'familia': ev(js('familia')), 'versao': ev(js('versao'))}
+    nome = '%s-%s-%s' % (pl['id'], TEMA, LETRA)
+    open(os.path.join(OUT, nome + '.png'), 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)   # a foto É desta abertura (antes das de tempo)
     if LETRA == '1.0' and TEMA == 'escuro':   # tempo no Android, com a loja cheia
         r['tempo'] = {'abrir_ms': abre('cheio', pl['passos']), 'toques': [], 'sozinha': tempo.muda_sozinha(MAO)}
         toc = (ev(js('tocaveis')) or []) if r['tempo']['sozinha'] <= tempo.SOZINHA_MAX else []   # tela que não para (laço): os toques não conferem nada (uma causa, um achado)
         for t in toc:
             if perigo.perigoso(t): continue
             abre('cheio', pl['passos']); r['tempo']['toques'].append((t['nome'], tempo.toque_ms(MAO, t['i'])))
-    nome = '%s-%s-%s' % (pl['id'], TEMA, LETRA)
     json.dump(r, open(os.path.join(OUT, nome + '.json'), 'w'), ensure_ascii=False)
-    open(os.path.join(OUT, nome + '.png'), 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
     print('ok', nome, flush=True)

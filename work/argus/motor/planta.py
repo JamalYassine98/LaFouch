@@ -36,8 +36,8 @@ def _abre_tela(pw, tela, tema, porta, aparelho=aparelhos.DONO, navegador=None, *
         try: pg.evaluate(p)
         except Exception as e:   # a tela não chega onde a planta diz: é FALHA da tela (quem chama decide), nunca um erro que derruba a rodada
             b.close(); raise NaoAbre('não abre como na planta (passo %d de %d): %s' % (k, len(tela['passos']), str(e).split('\n')[0].replace('Page.evaluate: ', '').replace('Error: ', '')[:160]))
-        pg.wait_for_timeout(1000)
-    pg.wait_for_timeout(500); return b, pg
+        abrir.anda(pg, 1000)   # foto: 1 s de mentira (sempre o mesmo); senão 1 s de verdade
+    abrir.anda(pg, 500); return b, pg
 class NaoAbre(Exception):
     """A tela da planta não pôde ser aberta pelos passos dela (ex.: um botão do caminho mudou de nome)."""
 def abre_ok(pw, pl, porta=None):
@@ -62,9 +62,10 @@ def grava(pw, id_, tela, porta=None, aprovacao=None, com_ligacoes=True, temas=No
     pl = {'id': id_, 'tela': tela['nome'], 'passos': tela['passos'], 'cenario': tela['cenario'], 'data': loja.DATA,
           'aparelho': aparelhos.DONO, 'aprovacao': aprovacao, 'temas': {}} | {k: tela[k] for k in ('setor', 'rota') if k in tela}
     for tema in (temas or setor(tela)['temas']):   # temas = só alguns modos (as provas, para andar depressa); a planta de verdade leva todos
-        b, pg = _abre_tela(pw, tela, tema, porta)
+        b, pg = _abre_tela(pw, tela, tema, porta, foto=True)   # FOTO: tempo de mentira (dono 30/11 08:30) e animações paradas antes de olhar
+        abrir.pronta_para_foto(pg)
         pl['temas'][tema] = {'titulo': pg.evaluate(TITULO), 'pecas': pg.evaluate(COLETA)}; pl['versao_app'] = pg.evaluate(VERSAO)
-        f = '/tmp/argus_foto_%s_%s.jpg' % (id_, tema); pg.evaluate('()=>window.__argus.parar()'); pg.screenshot(path='/tmp/_pl.png', full_page=True); b.close()
+        f = '/tmp/argus_foto_%s_%s.jpg' % (id_, tema); pg.screenshot(path='/tmp/_pl.png', full_page=True); b.close()
         from PIL import Image; Image.open('/tmp/_pl.png').convert('RGB').save(f, quality=82)
         pl['temas'][tema]['_foto'] = f   # a foto fica de lado até salva(): só entra no lugar depois que a planta anterior saiu
     if com_ligacoes: pl['titulo'], pl['ligacoes'] = ligacoes(pw, tela, porta)

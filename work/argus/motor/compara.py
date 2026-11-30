@@ -79,6 +79,6 @@ def confere(pw, pl, porta=None, temas=None):
         tela = planta.tela_de(pl)
         L = []
         for vez in (1, 2):
-            b, pg = planta._abre_tela(pw, tela, tema, porta); L.append(pg.evaluate(planta.COLETA)); v = pg.evaluate(planta.VERSAO); b.close()
+            b, pg = planta._abre_tela(pw, tela, tema, porta, foto=True); import abrir; abrir.pronta_para_foto(pg); L.append(pg.evaluate(planta.COLETA)); v = pg.evaluate(planta.VERSAO); b.close()   # FOTO: tempo de mentira (dono 30/11 08:30)
         out[tema] = compara(mesma_versao(pl['temas'][tema]['pecas'], pl.get('versao_app'), v), L[0], ruido(L[0], L[1]))
     return out

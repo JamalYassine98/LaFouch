@@ -2,6 +2,8 @@
 // Todas as medidas usam estas funções: o que é visível, o texto próprio de uma peça, o que se pode tocar, a linha de uma peça,
 // o nome da tela, a janela de baixo. Mudou aqui, mudou em todas as ferramentas.
 (()=>{if(window.__argus)return;
+// o relógio DE VERDADE guardado antes do app (e antes do tempo de mentira da foto): as medidas do Argus (vigia, parou, sozinha) usam sempre ele
+const RT=window.__argusReal=window.__argusReal||{st:window.setTimeout.bind(window),now:performance.now.bind(performance)};
 const A={};
 // enfeite vivo da página (data-lfvivo: neve, pétalas da temática — regra do próprio site: só existe na página viva) não é peça da tela
 A.vis=e=>{if(!e||e.nodeType!==1||e.closest('[data-lfvivo]'))return false;const r=e.getBoundingClientRect();if(r.width<1||r.height<1)return false;for(let p=e;p&&p.nodeType===1;p=p.parentElement){const c=getComputedStyle(p);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return false}return true};
@@ -103,10 +105,10 @@ A.depois=()=>{const a=window.__argusAntes;if(!a)return 'não achado';const d=A.r
 // PARAR AS ANIMAÇÕES para medir e fotografar: a que acaba vai para o fim (o estado de quem olha a tela), a que repete sem fim
 // (zoom lento do destaque, brilho) fica no começo — assim a mesma tela sai igual toda vez
 A.parar=()=>{for(const a of document.getAnimations()){try{const t=a.effect&&a.effect.getComputedTiming();if(t&&t.iterations===Infinity){a.pause();a.currentTime=0}else a.finish()}catch(e){}}return 1};
-A.vigia=()=>{const st={t0:performance.now()};st.ult=st.t0;st.mo=new MutationObserver(()=>{st.ult=performance.now()});st.mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});window.__argusVigia=st;return 1};
+A.vigia=()=>{const st={t0:RT.now()};st.ult=st.t0;st.mo=new MutationObserver(()=>{st.ult=RT.now()});st.mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});window.__argusVigia=st;return 1};
 // a tela parada muda sozinha? quantas mudanças em ms milissegundos sem ninguém tocar (laço que nunca para = bateria e lentidão)
-A.sozinha=ms=>new Promise(res=>{let n=0;const mo=new MutationObserver(L=>{n+=L.length});mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});setTimeout(()=>{mo.disconnect();res(n)},ms)});
-A.parou=()=>new Promise(res=>{const st=window.__argusVigia;if(!st)return res(-1);const fim=()=>{const n=performance.now();if(n-st.ult>=150||n-st.t0>15000){st.mo.disconnect();res(Math.round(st.ult-st.t0))}else setTimeout(fim,30)};setTimeout(fim,30)});
+A.sozinha=ms=>new Promise(res=>{let n=0;const mo=new MutationObserver(L=>{n+=L.length});mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});RT.st(()=>{mo.disconnect();res(n)},ms)});
+A.parou=()=>new Promise(res=>{const st=window.__argusVigia;if(!st)return res(-1);const fim=()=>{const n=RT.now();if(n-st.ult>=150||n-st.t0>15000){st.mo.disconnect();res(Math.round(st.ult-st.t0))}else RT.st(fim,30)};RT.st(fim,30)});
 // Passo de planta por NOME (estável: não depende da posição na lista; 28/11, plantas do lote 2). k = qual das iguais (0 = primeira).
 A.chaveNome=n=>(n||'').replace(/\d[\d.,]*/g,'#');   // números mudam com os dados (vendas, G$): o passo guarda o nome sem eles
 A.tocaNome=(n,k=0)=>{const c=A.chaveNome(n),e=A.tocaveis().filter(x=>A.chaveNome(A.nome(x))===c)[k];if(!e)return false;e.scrollIntoView({block:'center',behavior:'instant'});e.click();return true};
