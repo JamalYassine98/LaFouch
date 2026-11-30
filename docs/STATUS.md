@@ -137,7 +137,7 @@
 - **58-painel-do-site** — aprovado (58a–58h) — vai no item 67 · painel web sai depois
 - **59-ideias-ferramentas-pegam-antes** — aprovado 22/11 04:55 — espera o 'implementar' (SITE, plano das ferramentas)
 - **60-voz-aviso-qr** — ✅ publicado no site 1795341195 (22/11): opção 1 do aviso (PT e ES) + volume padronizado nas 390 falas; dono: tom não precisa regravar
-- **61-camadas-um-movimento** — aprovado 22/11 12:20 (+ setinha › cinza 12:22) — espera o 'implementar' (SITE)
+- **61-camadas-um-movimento** — SUPERADO pelo 21 movimento v3 (29/11 15:34) → Fila 116 — regra 7, último aprovado
 - **61b-curva-made** — RETIRADO 23/11 11:28 — já está dentro do 61c
 - **61c-camada-do-lado** — aprovado 23/11 11:28 + conserto do topo 12:17 — espera o 'implementar' (SITE)
 - **64-tematica-campanha** — aprovado 22/11 14:07 — espera o 'implementar' (SITE)
