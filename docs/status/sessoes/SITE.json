@@ -1,9 +1,8 @@
 {
  "nome": "SITE",
- "agora": "01-icone-conta-menu: porta completa e publicar",
+ "agora": "114 consertos por dentro: + no estoque da cor, cupom do aparelho conferido pela nuvem",
  "arquivos": [
-  "catalogo/index.html",
-  "catalogo/version.json"
+  "catalogo/js/lf-site.js"
  ],
  "ultimas": [
   {

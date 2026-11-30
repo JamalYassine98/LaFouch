@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| SITE | 01-icone-conta-menu: porta completa e publicar | catalogo/index.html, catalogo/version.json |
+| SITE | 114 consertos por dentro: + no estoque da cor, cupom do aparelho conferido pela nuvem | catalogo/js/lf-site.js |
 
 ## Fila
 
