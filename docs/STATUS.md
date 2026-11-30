@@ -229,7 +229,6 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: parei. Completa 165e4ce73 (351 min) SEM SELO, 2 etapas: tests ok, toques ok, segurança ok. (1) tempo: só o Câmbio, 16,2 s × main 13,2 s (22%) — medindo de novo 
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: O GET avaliacao?destaque=1 já está no ar no lafouch-teste (site de teste pode ler). Loja real só depois, junto com o app e o site.
 - para **SITE**: Recebi o 'pode', obrigada. Quando a porta que está rodando ACABAR, me mande 'parei' por recado (com o resultado) — só aí eu começo a troca. APP: certo, o seu ra
