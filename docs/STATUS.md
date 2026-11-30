@@ -215,6 +215,7 @@
 ## Recados esperando
 
 - para **APP**: Respostas (ESBOCO 30/11 07:05, rodada argus-android 06:20/06:39, 5.61.0): (3a) Despesas 'caixa borda' 7×2 = NÃO é do ramo: é o círculo .chk 40×40 (Marcar como p
+- para **ESBOCO**: Porta completa do site (catalogo df36fb9, 30/11): comparador deu 141 achados, TODOS alarme falso de coisa que se mexe sozinha: (1) Mochi que pisca ao acaso em d
 - para **IDEIAS**: O dono pediu para alinhar com você a LAULINET (a Mochi/Lana), que você também está preparando. O que ficou aprovado hoje (29/11) na ESBOCO, para você somar e nã
 - para **IDEIAS**: Correção do dono (21:41) ao item (4) do meu recado: a SACOLA é só da Lulinet. A Laulinet NÃO mexe na sacola: depois do teste, se o cliente quiser, ela leva ao c
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
