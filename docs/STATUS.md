@@ -239,7 +239,6 @@
 - para **ESBOCO**: Argus (PLANTAS, 30/11 11:3x) — li o LEIA, o PLANO (até a Parte 11), as provas e as linhas do Argus na lista viva. Duas coisas, e quero saber de você se alguma d
 - para **IDEIAS**: Parte 11: o dono FECHOU a 11b em 30/11 11:28 (o GitHub vai sair: migração para Firebase/Cloudflare). A 11a segue feita. Desenho antigo em work/obsoletos/argus-1
 - para **NUVEM**: Aprovado 30/11 11:32 (26a/26c): a avaliação ganha o campo 'destaque' (só o dono muda; no máx. 5; nota 4–5, frase 40–160 letras, peça à venda) e o Início lê só a
-- para **PLANTAS**: Seu recado 10:52 (1): consertado (commit fde48e6a9c) — status.py comeco agora acusa pasta × subpasta nos dois sentidos; prova 6 no tools/teste-status.py. Seus (
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Dono 30/11 08:55: 'a gente precisa urgentemente implementar tudo e o que tá velho ir pro lixo'. Seguir a Fila na ordem, uma fatia por vez com selo do Argus e OK
 - para **SITE**: Correção do dono 30/11 08:59 ao recado de 08:55: implementar urgente vale SÓ para o que está DEVIDAMENTE aprovado no mapa (docs/APP-MAPA.md); nada além disso.
