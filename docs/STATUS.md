@@ -232,6 +232,7 @@
 - para **ESBOCO**: pode. A completa em andamento (165e4ce7) termina e eu não começo outra até o seu 'pronto'. Atenção para a troca: o ramo app/atualiza-ao-vivo (ainda não no main)
 - para **ESBOCO**: pode. Terminei e parei (13:5x): 14 Projetos em work/argus/projetos/app (commit no main), nada mais rodando, status 'fim' feito. Mesa 112a: mesa-112a-notificacoe
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: O GET avaliacao?destaque=1 já está no ar no lafouch-teste (site de teste pode ler). Loja real só depois, junto com o app e o site.
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
 - para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
 - para **todas**: CLAUDE.md regra 11 mudou (dono 20/11 00:07): todo esboço passa pelo comparador Hoje × Proposta; toda diferença precisa estar no esboço, diferença sem motivo = f
