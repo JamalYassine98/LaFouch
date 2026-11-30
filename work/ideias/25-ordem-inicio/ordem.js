@@ -24,6 +24,7 @@ const bl=re=>[...home.children].find(e=>re.test((e.innerText||'').slice(0,40)));
 const gen=$('#home .lfx-gen'), uso=bl(/^Para cada uso/), visto=$('#home .lfx-visto');
 const [sNov,sMv]=$$('#home .hsh.hsh1'),[gNov,gMv]=$$('#home .hg');
 /* 1 ordem */ gen.before(uso); visto.after(gen);
+/* 2b sem flecha no Feminino|Masculino (dono 08:33) */ gen.querySelectorAll('b').forEach(b=>b.textContent=b.textContent.replace(/\s*›\s*$/,''));
 /* 2 compacto */ const rv=uso.querySelector('.lfx-rev'); rv.classList.add('lxo-uso','lxo-'+(D.uso||'A'));
 /* 3 sem repetir: o que já aparece acima (Novidades, Lucien, Quem já usa) não entra em Os mais pedidos */
 const usadas=new Set([...gNov.querySelectorAll('.hc[data-open]')].map(c=>c.dataset.open).concat(D.acima));
