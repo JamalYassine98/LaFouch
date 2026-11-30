@@ -2,7 +2,8 @@
 
 Você é a sessão **PLANTAS** do LaFouch (repo JamalYassine98/LaFouch em /home/claude/lafouch; o site em /home/claude/catalogo, só leitura).
 Antes de tudo: leia o CLAUDE.md inteiro, rode `python3 tools/status.py ler PLANTAS` e, antes de mexer, `python3 tools/status.py comeco PLANTAS "plantas" work/argus/plantas`.
-Você só mexe em `work/argus/plantas/` (e no backup). Nunca em src/, www/, catalogo, functions/ nem firestore.rules. Respostas em português, curtas.
+Você só mexe em `work/argus/plantas/` (e no backup). O código do Argus (`work/argus/motor/`, `setor_*/`) é da ESBOCO: use as funções, não as edite — precisou de algo, peça por recado (`status.py recado PLANTAS ESBOCO "..."`).
+**Combinado com a ESBOCO:** ela vai trocar o nome da pasta `plantas/` → `retratos/` DEPOIS que você terminar (não troque você); ao terminar cada parte, deixe recado para ela. Nunca em src/, www/, catalogo, functions/ nem firestore.rules. Respostas em português, curtas.
 
 ## Nomes (dono 30/11 09:16): RETRATO = a planta de hoje (o app/site como está; trava se mudar) · PROJETO = o esboço aprovado ainda não implementado (avisa o que falta). No código continua "planta" por enquanto; em tudo que o dono lê (relatórios, mapa, mensagens) use Retrato e Projeto.
 
@@ -30,9 +31,9 @@ Confira antes: comparador hoje × planta dá exatamente as diferenças do Mochi/
 
 ## Parte C — PROJETOS (o que está aprovado e ainda não foi implementado)
 Explicação para o dono: o RETRATO é o app/site COMO ESTÁ. O PROJETO é a foto do **esboço aprovado** (a tela como VAI ficar). Ela não trava a publicação: o Argus mostra "falta implementar" tela por tela; quando a APP/SITE implementa, o Projeto vira Retrato (com o OK ESBOCO).
-1. Pasta nova: `work/argus/plantas/projeto/app/` e `.../site/` (mesmo formato; campo `aprovacao` = o trecho da lista viva; campo `esboco` = a pasta do esboço).
+1. Pasta nova: `work/argus/plantas/projetos/app/` e `.../site/` (mesmo formato; campo `aprovacao` = o trecho da lista viva; campo `esboco` = a pasta do esboço).
 2. Fonte: o mapa (`docs/APP-MAPA.md` §1, §2 e §S) — cada linha com estado "aprovado · implementar", "implementar", "espera implementar". Para cada uma:
-   - tem `mudanca.patch` (app): `esboco.prepara('<id>')` → `planta.grava(pw, id, tela, porta=<porta do esboço>, aprovacao=...)` direto na pasta projeto (planta nova, pode usar grava);
+   - tem `mudanca.patch` (app): `esboco.prepara('<id>')` → `planta.grava(pw, id, tela, porta=<porta do esboço>, aprovacao=...)` direto na pasta projetos (planta nova, pode usar grava);
    - só tem imagens/vídeo (site, ideias): NÃO inventar planta; listar para o dono como "Projeto sem esboço montável" (a sessão que fez o esboço precisa montar).
 3. Mostrar ao dono a lista: quantos Projetos gravados, quantos sem esboço montável, quais conflitam (ex.: S3 no mapa).
 4. A ESBOCO liga no Argus a etapa "falta implementar (Projeto × app)" como **aviso** — peça por recado quando a Parte C estiver pronta.
