@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "publicar no lafouch-teste: destaque + pacote do cupom (ramo nuvem/teste-30-11)",
+ "arquivos": [
+  "work/nuvem"
+ ],
  "ultimas": [
   {
    "t": 1796056539.1413112,
