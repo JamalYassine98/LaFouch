@@ -202,7 +202,9 @@
   "src/98z-s418-confirma.js",
   "src/98z-trilho-s370.js",
   "src/99-render-persistencia.js",
-  "src/99c-navegacao-s435.js"
+  "src/99c-navegacao-s435.js",
+  "src/nucleo/canal.js",
+  "src/nucleo/relatorio.js"
  ],
  "seletores": {
   "www/style.css": {
@@ -963,10 +965,6 @@
   "align-self:center": [
    "src/97-atualiza.js",
    "src/97u-navegacao-s184.js"
-  ],
-  "arquivo não veio": [
-   "src/97-atualiza-loja.js",
-   "src/97-atualiza.js"
   ],
   "câmbio da loja": [
    "src/62-pagamento-misto.js",

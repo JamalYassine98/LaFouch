@@ -55,6 +55,9 @@ def abre(cen, passos):
     for p in passos:
         DBG.append({'passo': p[:90], 'deu': ev(p), 'botoes': ev("()=>window.__argus.tocaveis().map(x=>window.__argus.nome(x)).filter(n=>/Ajust|catál/i.test(n))")}); time.sleep(1.2)
         DBG[-1]['janela_1s'] = ev("()=>window.__argus.janelaInfo()")
+    if DBG and DBG[-1]['janela_1s']:
+        ev("()=>{window.__vig=[];const t0=Date.now();new MutationObserver(m=>{const j=window.__argus.janelaInfo();window.__vig.push([Date.now()-t0,!!j,location.href.slice(-12),document.visibilityState])}).observe(document.body,{childList:true,subtree:false})}")
+        for k in range(12): time.sleep(.5); DBG.append({'t': (k+1)*.5, 'janela': bool(ev("()=>window.__argus.janelaInfo()")), 'url': ev("()=>location.href.slice(-14)"), 'vig': ev("()=>(window.__vig||[]).slice(-3)")})
     time.sleep(1); return ms
 DBG = []
 pasta = os.environ.get('ARGUS_PLANTAS') or os.path.join(ARG, 'plantas', 'app')
