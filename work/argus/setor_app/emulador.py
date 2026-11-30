@@ -21,7 +21,9 @@ def compara_tudo(destino, plantas_dir, gravar=False):
     import conhecidos, planta
     out = {'barras': [], 'comparador': [], 'medidor': [], 'regra_x_aprovado': [], 'tempo': [], 'faltou': []}
     for f in glob.glob(os.path.join(destino, '*', 'info-*.json')):
-        i = json.load(open(f)); out['barras'].append('%s letra %s: tela útil %s × %s (aparelho %s × %s, %s pontos/pixel)' % (i['tema'], i['letra'], *i['tela_css']))
+        i = json.load(open(f))
+        if i.get('conectado') is False: out['faltou'].append('%s letra %s: o aparelho estava SEM INTERNET (o app mostra a faixa) — tudo desta rodada não vale' % (i['tema'], i['letra']))
+        out['barras'].append('%s letra %s: tela útil %s × %s (aparelho %s × %s, %s pontos/pixel)' % (i['tema'], i['letra'], *i['tela_css']))
     for pf in sorted(glob.glob(os.path.join(plantas_dir, '*.json'))):
         pl = json.load(open(pf)); novos = set()
         for tema in ('claro', 'escuro'):
@@ -29,6 +31,7 @@ def compara_tudo(destino, plantas_dir, gravar=False):
                 f = os.path.join(destino, tema, '%s-%s-%s.json' % (pl['id'], tema, letra))
                 if not os.path.exists(f): out['faltou'].append('%s · %s · letra %s' % (pl['tela'], tema, letra)); continue
                 e = json.load(open(f))
+                if e.get('passos_erro'): out['faltou'].append('%s · %s · letra %s: não conferido — %s' % (pl['tela'], tema, letra, e['passos_erro'][0])); continue
                 if not isinstance(e.get('pecas'), list): out['faltou'].append('%s · %s · letra %s (erro: %s)' % (pl['tela'], tema, letra, str(e.get('pecas'))[:80])); continue
                 if letra == '1.0': base = set(); igual = False
                 if letra == '1.0' and tema in pl['temas']:

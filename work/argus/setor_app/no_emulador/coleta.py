@@ -47,18 +47,30 @@ cdp('Page.enable')
 cdp('Network.enable'); cdp('Network.setBlockedURLs', urls=['*://*.*/*'])   # 'localhost' (o app) não tem ponto no nome e continua passando
 for s in (js('base'), js('relogio').replace('__T0__', str(T0))): cdp('Page.addScriptToEvaluateOnNewDocument', source=s)
 base = ev("()=>location.href.split('#')[0].split('?')[0]")
+PASSOS_ERRO = []   # o resultado de cada passo (dono 30/11 08:30): o passo que falha fica gravado — nunca some
+def parada():
+    """Espera a tela PARAR de mudar (motor/js/base.js: vigia/parou — 150 ms sem mudança, no máximo 15 s), não um tempo fixo."""
+    ev("()=>window.__argus.vigia()"); return ev("()=>window.__argus.parou()")
 def abre(cen, passos):
-    d = loja.cenario(cen); cdp('Page.navigate', url=base + '?a=%d#test' % N[0]); time.sleep(3); espera("()=>!!window.__LF")
+    del PASSOS_ERRO[:]
+    d = loja.cenario(cen); cdp('Page.navigate', url=base + '?a=%d#test' % N[0]); espera("()=>!!window.__LF")
     ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
-    cdp('Page.navigate', url=base + '?b=%d#test' % N[0]); time.sleep(1); espera("()=>!!window.__LF&&!!window.__argus"); ms = int((time.time() - t) * 1000); time.sleep(1.5)
-    for p in passos: ev(p); time.sleep(1.2)
-    time.sleep(1); return ms
+    cdp('Page.navigate', url=base + '?b=%d#test' % N[0])
+    if not espera("()=>!!window.__LF&&!!window.__argus"): PASSOS_ERRO.append('o app não abriu em 40 s'); return int((time.time() - t) * 1000)
+    ms = int((time.time() - t) * 1000); parada()
+    for k, p in enumerate(passos, 1):
+        r = ev(p)
+        if isinstance(r, dict) and '_erro' in r: PASSOS_ERRO.append('passo %d de %d falhou: %s' % (k, len(passos), r['_erro'][:160])); break   # tela errada: não segue
+        parada()
+    return ms
 pasta = os.environ.get('ARGUS_PLANTAS') or os.path.join(ARG, 'plantas', 'app')
 plantas = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(pasta, '*.json')))] or [{'id': 'inicio', 'tela': 'Início', 'passos': [], 'cenario': 'normal'}]
-json.dump({'tema': TEMA, 'letra': LETRA, 'tela_css': ev("()=>[innerWidth,innerHeight,screen.width,screen.height,devicePixelRatio]"), 'ua': ev("()=>navigator.userAgent")},
+json.dump({'tema': TEMA, 'letra': LETRA, 'tela_css': ev("()=>[innerWidth,innerHeight,screen.width,screen.height,devicePixelRatio]"), 'ua': ev("()=>navigator.userAgent"), 'conectado': ev("()=>navigator.onLine")},
           open(os.path.join(OUT, 'info-%s-%s.json' % (TEMA, LETRA)), 'w'))
 for pl in plantas:
     abre(pl.get('cenario') or 'normal', pl['passos'])
+    if PASSOS_ERRO:   # a tela não chegou onde a planta diz: grava o motivo e NÃO fotografa a tela errada
+        json.dump({'id': pl['id'], 'tela': pl['tela'], 'passos_erro': list(PASSOS_ERRO)}, open(os.path.join(OUT, '%s-%s-%s.json' % (pl['id'], TEMA, LETRA)), 'w'), ensure_ascii=False); print('NÃO ABRE', pl['id'], PASSOS_ERRO[0], flush=True); continue
     r = {'id': pl['id'], 'tela': pl['tela'], 'titulo': ev("()=>window.__argus.titulo()"), 'pecas': ev(js('planta')), 'familia': ev(js('familia')), 'versao': ev(js('versao'))}
     if LETRA == '1.0' and TEMA == 'escuro':   # tempo no Android, com a loja cheia
         r['tempo'] = {'abrir_ms': abre('cheio', pl['passos']), 'toques': [], 'sozinha': tempo.muda_sozinha(MAO)}
