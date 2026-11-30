@@ -4,7 +4,8 @@
 2 arquivo mexido e não guardado na sessão → envia mesmo assim e o arquivo continua mexido
 3 conflito de verdade → PAROU (código 2), sem rebase pela metade e sem commit perdido
 4 cópia rasa (depth 1) atrás de muitos commits → acha o ponto comum e envia
-5 lista viva ou memória regravada (encolheu) → PAROU antes de enviar"""
+5 lista viva ou memória regravada (encolheu) → PAROU antes de enviar
+6 comeco: pasta × subpasta se acusam nos dois sentidos; nome parecido (plantas × plantas-velhas) não"""
 import os,subprocess,tempfile,shutil,sys
 ST=os.path.join(os.path.dirname(os.path.abspath(__file__)),'status.py')
 GA=open(os.path.join(os.path.dirname(ST),'..','.gitattributes')).read()
@@ -49,5 +50,12 @@ E=clone(O,T+'/e');n0=len(sh('git show origin/main:docs/FALTA-APROVAR-15-11.md',E
 open(E+'/docs/FALTA-APROVAR-15-11.md','w').write('- só a linha nova\n');sh('git commit -qam E',E)
 r=st(E,'recado','APP','ESBOCO','seis');sh('git fetch -q origin',A)
 ok(r.returncode==2 and 'ENCOLHEU' in (r.stdout+r.stderr) and len(sh('git show origin/main:docs/FALTA-APROVAR-15-11.md',A).stdout)>=n0,'5 lista viva regravada (encolheu) → PAROU e o main fica inteiro')
+# 6 (30/11, recado PLANTAS 10:52): 'plantas' e 'plantas/site' passavam porque o comeco só comparava o caminho exato
+F=clone(O,T+'/f');G=clone(O,T+'/g')
+r0=st(F,'comeco','SITE','site','work/argus/plantas/site/')
+r1=st(G,'comeco','ESBOCO','pasta','work/argus/plantas')
+r2=st(G,'comeco','ESBOCO','arquivo dentro','./work/argus/plantas/site/x.json')
+r3=st(G,'comeco','ESBOCO','parecido','work/argus/plantas-velhas','work/argus/plantas/app')
+ok(r0.returncode==0 and r1.returncode==2 and 'PARE' in r1.stdout and r2.returncode==2 and r3.returncode==0,'6 pasta × subpasta se acusam; nome parecido e pasta vizinha não')
 shutil.rmtree(T)
 print('FALHAS:',len(falhas));sys.exit(1 if falhas else 0)

@@ -1,0 +1,45 @@
+diff --git a/work/argus/motor/selo.py b/work/argus/motor/selo.py
+index 8bed0ef814..6ccf5c1cea 100644
+--- a/work/argus/motor/selo.py
++++ b/work/argus/motor/selo.py
+@@ -4,7 +4,10 @@
+ import os, json, subprocess, time, sys
+ A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A)); D = os.path.join(A, 'selos')
+ CAT = '/home/claude/catalogo'
+-REPO = {'app': (R, ['src', 'www', 'build.js']), 'site': (CAT, [])}   # o repositório de cada setor e o que não pode estar mexido fora do commit
++REPO = {'app': (R, ['src', 'www', 'build.js']), 'site': (CAT, [])}
++GITHUB = {'app': 'JamalYassine98/LaFouch', 'site': 'JamalYassine98/catalogo'}   # onde o GitHub enxerga o selo (status do commit)
++CONTEXTO = 'argus/selo'   # o nome da verificação que a proteção do main exige (o DONO liga, Parte 11b)
++PASSAGEM = 'argus-passagem'   # ramo de passagem: o commit precisa existir no GitHub para receber o status ANTES de ir ao main   # o repositório de cada setor e o que não pode estar mexido fora do commit
+ def commit(setor='app'): return subprocess.run(['git', '-C', REPO[setor][0], 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+ def sujo(setor='app'):
+     r, p = REPO[setor]
+@@ -15,7 +18,27 @@ def grava(setor, resultado):
+         if os.path.exists(f): os.remove(f)
+         return None
+     s = {'setor': setor, 'commit': commit(setor), 'data': time.strftime('%Y-%m-%d %H:%M'), 'resumo': resultado.get('resumo', '')}
+-    json.dump(s, open(f, 'w'), ensure_ascii=False, indent=1); return s
++    json.dump(s, open(f, 'w'), ensure_ascii=False, indent=1); publica_github(setor, s); return s
++def _gh(*a, entrada=None):
++    return subprocess.run(['gh', 'api'] + list(a), capture_output=True, text=True, input=entrada)
++def publica_github(setor, s, repo=None, slug=None, passagem=PASSAGEM):
++    """O MESMO selo, visível para o GitHub (dono 30/11 09:32, Parte 11b): o commit vai para o ramo de passagem (senão o GitHub não o
++    conhece) e recebe o status 'argus/selo' = success. A proteção do main (quando o dono ligar) só aceita commit com esse status.
++    Devolve (ok, motivo) — nunca derruba a gravação do selo local."""
++    repo = repo or REPO[setor][0]; slug = slug or GITHUB[setor]; sha = s['commit']
++    p = subprocess.run(['git', '-C', repo, 'push', '-q', '-f', 'origin', '%s:refs/heads/%s' % (sha, passagem)], capture_output=True, text=True)
++    if p.returncode: return False, 'o commit não subiu para o ramo de passagem: %s' % p.stderr.strip()[:160]
++    r = _gh('-X', 'POST', 'repos/%s/statuses/%s' % (slug, sha), '-f', 'state=success', '-f', 'context=' + CONTEXTO,
++            '-f', 'description=Argus: porta completa ok (%s) %s' % (s['data'], s.get('resumo', ''))[:140])
++    return (r.returncode == 0), ('status %s publicado em %s' % (CONTEXTO, sha[:9]) if r.returncode == 0 else 'o GitHub recusou o status: ' + (r.stdout + r.stderr)[:160])
++def confere_github(setor, sha=None, slug=None):
++    """(ok, motivo): o GitHub vê o selo deste commit? (o mesmo teste que a proteção do main faz)"""
++    slug = slug or GITHUB[setor]; sha = sha or commit(setor)
++    r = _gh('repos/%s/commits/%s/statuses' % (slug, sha))
++    if r.returncode: return False, 'o GitHub não respondeu: ' + (r.stdout + r.stderr)[:120]
++    st = [x for x in json.loads(r.stdout or '[]') if x.get('context') == CONTEXTO]
++    if not st: return False, 'o GitHub não vê o selo do Argus no commit %s' % sha[:9]
++    return (st[0]['state'] == 'success'), 'GitHub: %s %s (%s)' % (CONTEXTO, st[0]['state'], sha[:9])
+ def confere(setor):
+     """(ok, motivo) — o publicar chama isto."""
+     f = os.path.join(D, setor + '.json')

@@ -79,6 +79,14 @@ def grava(n,o):
   os.makedirs(os.path.join(D,'sessoes'),exist_ok=True);json.dump(o,open(os.path.join(D,'sessoes',n+'.json'),'w'),ensure_ascii=False,indent=1)
 def todas(): return [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(D,'sessoes','*.json')))]
 def recados(n): return sorted(glob.glob(os.path.join(D,'recados','para-'+n,'*.md')))+sorted(p for p in glob.glob(os.path.join(D,'recados','para-todas','*.md')) if n not in le(p+'.lido').split())
+def _caminho(x):
+  x=os.path.normpath(x.strip()) if x.strip() else '.'
+  return '' if x=='.' else x
+def cruza(x,y):
+  """Dois caminhos se acusam se são o mesmo, ou se um está dentro do outro (pasta × subpasta/arquivo; conserto 30/11, recado
+  PLANTAS 10:52: 'plantas' e 'plantas/site' passavam). A raiz ('.' ou vazio) cruza com tudo."""
+  x,y=_caminho(x),_caminho(y)
+  return x==y or not x or not y or y.startswith(x+'/') or x.startswith(y+'/')
 def marcados(menos):
   m={}
   for s in todas():
@@ -112,8 +120,9 @@ def main(a):
     for p in r: print(' *',le(p).strip()[:300])
     o=sess(n);o['leu']=time.time();grava(n,o);return 0
   if c=='comeco':
-    n,ass,arqs=a[1],a[2],a[3:];m=marcados(n);bate=[x for x in arqs if x in m]
-    if bate: print('PARE: já marcado por outra sessão:',', '.join('%s (%s)'%(x,m[x]) for x in bate));return 2
+    n,ass,arqs=a[1],a[2],a[3:];m=marcados(n)
+    bate=[(x,y) for x in arqs for y in m if cruza(x,y)]
+    if bate: print('PARE: já marcado por outra sessão:',', '.join('%s × %s (%s)'%(x,y,m[y]) for x,y in bate));return 2
     o=sess(n);o['agora']=ass;o['arquivos']=arqs;grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado');return 0
   if c=='fim':
     n,res=a[1],a[2];o=sess(n);r=recados(n)
