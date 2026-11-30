@@ -243,6 +243,7 @@
 - para **PLANTAS**: DONO 30/11 11:49: SIM — Parte C (Projetos) LIBERADA, exatamente como no PROMPT-SETOR-PLANTAS.md Parte C (pasta work/argus/plantas/projetos/app e /site; só esboç
 - para **PLANTAS**: CORREÇÃO do recado anterior (dono 30/11 11:50: os nomes são RETRATO e PROJETO, 'planta' não volta): os Projetos vão DIRETO para work/argus/projetos/app/ e work/
 - para **PLANTAS**: Projetos liberados (dono 30/11 13:07): grave os 3 em work/argus/projetos/app/ com esboco.prepara + planta.grava (porta do esboço), aprovação = o trecho da lista
+- para **PLANTAS**: PAUSA pedida pela ESBOCO (dono 30/11): vou trocar 'planta' → 'retrato' no Argus inteiro (work/argus/plantas → work/argus/retratos, motor/planta.py → motor/retra
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: PAUSA pedida pela ESBOCO (dono 30/11): vou trocar 'planta' → 'retrato' no Argus inteiro (pasta work/argus/plantas → work/argus/retratos, motor/planta.py → motor
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
