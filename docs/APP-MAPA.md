@@ -194,7 +194,7 @@ No ar: site **1795685498** (catalogo 17f3e97, 26/11). Plantas do Argus: 59, do s
 | Teste de leitura (Lana, antiga Mochi) | Conversa **23d** aprovada (29/11 22:48): Lana em cima, motor de verdade (tchau, ajusta os óculos, bandeja de lentes, ponteiro), 5 etapas (perto/longe, idade, preparar, medida em régua fixa, resultado com VER ÓCULOS e GUARDAR MEU GRAU), a Luna por trás · `work/ideias/23-ferramentas/ROTEIRO-LANA.md`, `esboco-23d-conversa-lana-real.mp4` | gaveta: depende da Lana virar IA (Groq + vozes do PC) e da reformulação dela |
 | Idioma e rodapé | 73b (23/11 11:28) | espera "implementar" |
 | Temáticas | 12e (6 datas na cor oficial profunda) + 95 sem enfeite (24/11 00:35–00:38: IMPLEMENTAR) + 64 campanha + 65 efeito do evento (06d) · `work/ideias/12-tematica-base/`, `06-tematica/` | Fila do SITE, na ordem |
-| Seleção da data | 66 · esboço pronto — esperando o dono | esperando |
+| Seleção da data | 66 / 29a DESCARTADOS (dono 30/11 10:58): TODAS as temáticas (e a Coleção da data) serão reformuladas do ZERO depois que as famílias estiverem estruturadas e o design instalado | depois da modularização |
 | Prévias de link | 15c (rosé suave, só a foto) · esboço pronto — esperando o dono | esperando |
 | PC estilo Madë | 72 — **OBSOLETO** (dono 30/11 10:08): superado pela página da peça B1 e o topo aprovados; o PC é estudado de novo a partir do celular aprovado | obsoleto |
 | Ícone da conta no menu | centralizado (26/11 06:55) · `work/s429/icone-conta-menu/` | implementado, esperando o selo |
