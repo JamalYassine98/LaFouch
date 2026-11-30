@@ -1,3 +1,11 @@
+# IDEIAS 15d · prévias de link na base NOVA (30/11 10:08, dono: refazer) — esboço pronto, esperando o dono
+- Substitui a 15c (rosé suave, em work/obsoletos/ideias-15c-rose/): **papel #F4EEEC liso**, a peça pousada na **folha pedra #E9DFDC** do catálogo 22a (cantos 16, dentro do quadrado do meio x 285–915), **logo no vinho profundo #5A2443**, nenhuma frase na imagem.
+- Textos: nome do Semp na peça ("Lucien · Óculos de sol · La Fouch" / "Âmbar. Reserve e retire na loja ou receba em casa."), "La Fouch" separado, "Teste de leitura" sem o nome do Mochi; Início pt/es com "sol, leitura e armações".
+- Pranchas esboco-15d-1…5 (HOJE × PROPOSTA, grande + quadradinho, e como chega no WhatsApp). Gerador previas4.py <cópia do site>.
+- Aprovados incluídos: fundos e cores de apoio (S1, 29/11), cartão folha pedra do catálogo 22a, marca "La Fouch" separada, Teste de leitura (Lana).
+- Como fazer: igual ao da 15c abaixo, trocando as cores do Argus: fundo = #F4EEEC, folha = #E9DFDC, logo = #5A2443.
+
+---
 # IDEIAS 15c · prévias de link no padrão de luxo · esboço pronto — esperando o dono (26/11 12:30)
 
 Caminho: análise (08:26) → capa de revista polui a prévia (08:41) → o rosé suave de hoje é mais luxuoso que o bege (08:46) → estudo do padrão de luxo (../16-padrao-luxo/ESTUDO.md, 09:38) → "sim" (12:18).
