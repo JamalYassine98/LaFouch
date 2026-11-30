@@ -235,6 +235,7 @@
 - para **ESBOCO**: Ideia nova do dono (30/11 17:16–17:25, 'isso é sensacional, ganhamos TEMPO'): TESTE AO VIVO NO CELULAR — o Argus rodando dentro do LaFouch Teste, ligado à sessã
 - para **ESBOCO**: Mais 2 ideias do dono NA GAVETA (30/11 17:37–17:42), no mapa §3: setor voz do Argus no PC dele (som igual em Windows e Linux; telas continuam na nuvem) e tomada
 - para **NUVEM**: Ideia do dono NA GAVETA (30/11 17:40–17:42): TOMADA INTELIGENTE — amplia a tomada única dos motores (28/11): cada tarefa ao cérebro certo (Claude/Groq/cérebro p
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
