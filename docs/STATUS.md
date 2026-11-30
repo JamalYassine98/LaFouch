@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | origem dos Retratos num lugar só (dono 11:38) | work/argus/motor/planta.py, work/argus/motor/esboco.py, work/argus/motor/js/origem.js, work/argus/setor_site/lfsite.py, work/argus/plantas/lotes/regrava.py, work/argus/plantas/lotes/site/grava_site.py, work/argus/plantas/app, work/argus/provas/parte11c_origem.py |
 | SITE | gravar a aprovação de 28/11 16:55 nas 59 plantas do site (OK do dono 30/11 03:08) | work/argus/plantas/site |
 
 ## Fila

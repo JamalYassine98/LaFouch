@@ -1,7 +1,16 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "origem dos Retratos num lugar só (dono 11:38)",
+ "arquivos": [
+  "work/argus/motor/planta.py",
+  "work/argus/motor/esboco.py",
+  "work/argus/motor/js/origem.js",
+  "work/argus/setor_site/lfsite.py",
+  "work/argus/plantas/lotes/regrava.py",
+  "work/argus/plantas/lotes/site/grava_site.py",
+  "work/argus/plantas/app",
+  "work/argus/provas/parte11c_origem.py"
+ ],
  "ultimas": [
   {
    "t": 1796049226.3941174,
@@ -44,5 +53,5 @@
    "r": "vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus"
   }
  ],
- "leu": 1796048966.501322
+ "leu": 1796049529.7868676
 }
