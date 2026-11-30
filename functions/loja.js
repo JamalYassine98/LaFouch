@@ -4,8 +4,11 @@
 //   db.reservaPaga(id) -> true/false            (reservas/<id>.pago, gravado pelo app quando confirma o pagamento)
 //   db.getAval(id) / db.setAval(id, o) / db.listaAval(ref) / db.recentesAval(n)
 //   db.setInscricao(id, o) / db.listaInscricoes()
+//   destaque (26a/26c, 30/11): db.destaqueT(fn) — transação com tx.aval(id), tx.peca(ref), tx.destacadas(), tx.muda(id, campos)
+//                              db.destacadas() e db.peca(ref) — leitura pública das destacadas para o Início
 
 const { Falha } = require('./falha');
+const { esg } = require('./presente'); // peça fora de venda: a regra única
 
 const REF_OK = /^[A-Za-z0-9._-]{1,30}$/;
 
@@ -74,6 +77,7 @@ async function avaliar(db, u, b, agora) {
     ts: antes && antes.ts ? antes.ts : agora,
     ed: antes ? agora : 0,
     ok: antes && antes.ok === false ? false : true, // oculta pelo dono continua oculta
+    // sem "destaque": se a cliente reescreve, a frase que o dono escolheu mudou — sai do Início e ele decide de novo
   };
   const sus = suspeita(txt);
   if (sus) { o.ok = false; o.rev = true; o.sus = sus; } else if (antes && antes.rev) { o.rev = false; o.ok = true; }
@@ -97,5 +101,48 @@ async function lista(db, ref) {
   };
 }
 
+// ---------- Destaque no Início (26a/26c, aprovado 30/11 11:32) ----------
+// Só o dono muda (a porta confere; avaliacoes/ é fechada no firestore.rules). No máximo 5. Só destaca a avaliação publicada,
+// nota 4 ou 5, frase de 40 a 160 letras e peça à venda. A 6ª só entra com "sai" (a que o dono escolheu tirar), na mesma transação.
+const DESTAQUE = { max: 5, notaMin: 4, letrasMin: 40, letrasMax: 160 };
+const letras = (t) => [...String(t || '').trim()].length;
+// por que esta avaliação não pode estar no Início ('' = pode): 'oculta' · 'nota' · 'frase' · 'peca'
+function naoDestaca(a, peca) {
+  if (!a || a.ok === false || a.rev) return 'oculta';
+  if (!(+a.nota >= DESTAQUE.notaMin)) return 'nota';
+  const n = letras(a.txt);
+  if (n < DESTAQUE.letrasMin || n > DESTAQUE.letrasMax) return 'frase';
+  if (esg(peca)) return 'peca';
+  return '';
+}
+const ID_OK = /^[A-Za-z0-9._-]{1,80}$/;
+async function destacar(db, b, agora) {
+  const id = String(b.id || ''), sai = b.sai == null ? '' : String(b.sai);
+  if (!ID_OK.test(id) || (sai && !ID_OK.test(sai))) throw new Falha('id');
+  const liga = b.liga === true;
+  return db.destaqueT(async (tx) => {
+    const a = await tx.aval(id);
+    if (!a) throw new Falha('nao', 404);
+    if (!liga) { if (a.destaque) tx.muda(id, { destaque: false }); return { ok: true, destaque: false }; }
+    if (a.destaque) return { ok: true, destaque: true };
+    const porque = naoDestaca(a, await tx.peca(a.ref));
+    if (porque) throw new Falha('regra', 409, { porque });
+    const outras = (await tx.destacadas()).filter((x) => x.id !== id);
+    const tira = sai && outras.some((x) => x.id === sai) ? sai : '';
+    if (outras.length - (tira ? 1 : 0) >= DESTAQUE.max) throw new Falha('cheio', 409, { destacadas: outras.map((x) => x.id) });
+    if (tira) tx.muda(tira, { destaque: false });
+    tx.muda(id, { destaque: true, destTs: agora });
+    return { ok: true, destaque: true, saiu: tira };
+  });
+}
+// o dono oculta ou mostra: oculta também sai do Início
+const visivel = (mostrar) => (mostrar ? { ok: true, rev: false } : { ok: false, rev: false, destaque: false });
+// o que o Início mostra: só as destacadas que AINDA passam na regra (peça esgotada some sozinha), as mais novas no destaque primeiro
+async function destaques(db) {
+  const l = await db.destacadas(), out = [];
+  for (const a of l) if (!naoDestaca(a, await db.peca(a.ref))) out.push(a);
+  out.sort((x, y) => (+y.destTs || 0) - (+x.destTs || 0));
+  return { ok: true, itens: out.slice(0, DESTAQUE.max).map((a) => ({ ref: a.ref, nome: a.nome, cidade: a.cidade || '', nota: a.nota, txt: a.txt || '', ts: a.ts })) };
+}
 
-module.exports = { suspeita, Falha, nomeCurto, compra, posso, avaliar, lista, avalId };
+module.exports = { suspeita, Falha, nomeCurto, compra, posso, avaliar, lista, avalId, DESTAQUE, naoDestaca, destacar, visivel, destaques };

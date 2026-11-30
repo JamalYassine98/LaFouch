@@ -67,6 +67,17 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 | `redeDe(req)` / rede.js | Limites por rede (22/11): a mesma rede = IPv4 inteiro, IPv6 pelo bloco /64; números num lugar só (`LIMITE`: reserva 30, pedido 30 por rede e 5 por telefone, comp 10, cancel 20, avise 10, por hora) — 30 dá folga para a Black Friday no Wi-Fi da loja. (A "rede da loja" sem limite foi retirada pelo dono 22/11 15:10.) Reserva além do limite: `{ok:false, motivo:'espera'}` e o site segue o pedido sem segurar a peça. |
 | suspeita.js | Reserva suspeita (aprovado 22/11 15:20; sem limite por pedido): depois de cada reserva feita, marca em `suspeitas/<pedido>` {ts, pedido, motivos ['iguais' 5+ unidades da mesma peça+cor sem pagar · 'rede' 3+ pedidos com reserva aberta da mesma rede na última hora], iguais, abertas[], exp, itens[]}. Rede da hora em `redeRes/<rede>`. Só o dono lê/apaga (regras). Nunca derruba a reserva. O TITAN do app mostra (v640) e o dono cancela/solta (reserva 'liberar'). **Parte 2 (24/11):** quando `suspeitas/<pedido>` nasce, `avisarSuspeita` manda UM aviso urgente ao celular (texto em `Suspeita.aviso`; renovar não avisa de novo; tocar abre Pedidos). Limpeza: redeRes > 1 dia, suspeitas > 7 dias. |
 
+## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
+- `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);
+  o dono lê (`recentes`), oculta/mostra (`Loja.visivel`: ocultar também tira do Início) e destaca.
+- **Destaque** (`{acao:'destacar', id, liga, sai?}`, só o dono): regra num lugar só (`Loja.DESTAQUE`, `naoDestaca`): publicada, nota 4–5, frase de 40 a 160
+  letras, peça à venda (`Presente.esg`, a mesma regra do presente). No máximo 5, decidido numa transação (7 pedidos juntos = 5); a 6ª só com `sai`
+  (a que sai, na mesma transação); cheio → `409 cheio` com `destacadas` para o app perguntar; fora da regra → `409 regra` com `porque`
+  (oculta · nota · frase · peca). A cliente reescrever a avaliação tira o destaque (o dono escolheu aquela frase).
+- Início (site): `GET avaliacao?destaque=1` → só as destacadas que AINDA passam (peça esgotada some sozinha), campos públicos (ref, nome, cidade,
+  nota, txt, ts). Termos: enviar = aceitar (26c), sem campo de permissão na nuvem.
+- Travas: `teste-loja.js` (regra, 7 ao mesmo tempo = 5, troca, reescrever) e o estrago "avaliações abertas" no `regras.mjs` do Argus (emulador).
+
 ## Pagamento automático pelo e-mail do banco (pix.js; atualizado em 20/11/2026)
 - **Ficha do pedido:** `conferePedido` confere o pedido do site com o catálogo e o valor a pagar com a cotação de `config/site` (`Presente.confere` → `pagar`). Pedido dentro da regra ganha a ficha `pixEspera/<pedido>` (`tipo: 'site'`, `conf: true`, `moeda`, `valor` = o preço do carrinho, sem final único — 39, 21/11; `nome`, `itens`), que o app não apaga. Pedido suspeito, de teste ou com erro não ganha ficha e nunca é confirmado sozinho.
 - **Robô (`Pix.recebe`):** uma regra só para Nubank, Itaú e Banco Familiar. Só o VALOR EXATO acha o pedido; vários iguais → vale o único com a reserva aberta (`Reserva.aberta`), depois nome e hora. O resto vai para `pixSemPar` com `motivo`: `sem-pedido`, `empate` (com `ids`) ou `sem-peca`.

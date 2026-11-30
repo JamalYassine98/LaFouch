@@ -1,6 +1,6 @@
 # ARGUS · setor NUVEM · a segurança de verdade (a nuvem recusar o que é proibido), sem tocar na nuvem publicada.
 #   aqui:      os testes das funções (functions/teste-*.js) com o Node daqui — o que precisa de pacote que não há aqui fica para o GitHub
-#   no GitHub: o emulador do Firebase (.github/workflows/argus-nuvem.yml) — as regras do banco × a planta da nuvem, os 4 estragos
+#   no GitHub: o emulador do Firebase (.github/workflows/argus-nuvem.yml) — as regras do banco × a planta da nuvem, os estragos
 #              de propósito e de novo todos os testes das funções, com os pacotes instalados.
 # Fecha por padrão: o que não rodou é "não conferido" e trava a publicação da nuvem como uma falha.
 # Uso: python3 seguranca.py            (aqui + GitHub)

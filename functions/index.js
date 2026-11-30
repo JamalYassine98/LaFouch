@@ -356,8 +356,9 @@ exports.codigo = post('codigo', { cors: CORS_SITE, maxInstances: 10, secrets: [R
 });
 
 // ---------- Avaliações das peças e novidades do site (v451) ----------
-// avaliacao: GET ?ref=X (público: lista e média) · POST {acao:'posso'|'avaliar'} com login do cliente
-//            · POST {acao:'recentes'|'ocultar'|'mostrar'} só o dono (painel do site).
+// avaliacao: GET ?ref=X (público: lista e média) · GET ?destaque=1 (público: as destacadas no Início)
+//            · POST {acao:'posso'|'avaliar'} com login do cliente
+//            · POST {acao:'recentes'|'ocultar'|'mostrar'|'destacar'} só o dono (painel do site / app).
 // novidades: POST {acao:'inscrever', email} público (manda o "Confirme", S5) · GET ?confirmar= (link do e-mail) · POST {acao:'lista'|'tema'} só o dono.
 const Loja = require('./loja');
 const Inscricao = require('./inscricao');
@@ -377,6 +378,15 @@ const lojaDb = {
   getAval: async (id) => { const d = await fsx().doc('avaliacoes/' + id).get(); return d.exists ? d.data() : null; },
   setAval: (id, o) => fsx().doc('avaliacoes/' + id).set(o),
   listaAval: async (ref) => (await fsx().collection('avaliacoes').where('ref', '==', ref).limit(200).get()).docs.map((d) => d.data()),
+  // destaque no Início (26a/26c): as leituras antes das gravações, numa transação só (duas trocas ao mesmo tempo nunca passam de 5)
+  destaqueT: (fn) => fsx().runTransaction((t) => fn({
+    aval: async (id) => { const d = await t.get(fsx().doc('avaliacoes/' + id)); return d.exists ? d.data() : null; },
+    peca: async (ref) => { const d = await t.get(fsx().doc('produtos/' + ref)); return d.exists ? d.data() : null; },
+    destacadas: async () => (await t.get(fsx().collection('avaliacoes').where('destaque', '==', true).limit(20))).docs.map((d) => Object.assign({ id: d.id }, d.data())),
+    muda: (id, c) => t.update(fsx().doc('avaliacoes/' + id), c),
+  })),
+  destacadas: async () => (await fsx().collection('avaliacoes').where('destaque', '==', true).limit(20).get()).docs.map((d) => Object.assign({ id: d.id }, d.data())),
+  peca: async (ref) => { const d = await fsx().doc('produtos/' + ref).get(); return d.exists ? d.data() : null; },
 };
 async function clienteDe(req) {
   const t = await tokenDe(req);
@@ -393,17 +403,21 @@ exports.avaliacao = onRequest({ region: REGIAO, cors: CORS_SITE, maxInstances: 1
   try {
     if (req.method === 'GET') {
       res.set('Cache-Control', 'public, max-age=120');
+      // ?destaque=1: as avaliações que o dono destacou no Início (26a); ?ref=X: a lista da peça
+      if (req.query.destaque) return res.json(await Loja.destaques(lojaDb));
       return res.json(await Loja.lista(lojaDb, String(req.query.ref || '')));
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false, motivo: 'metodo' });
     const b = corpo(req);
-    if (b.acao === 'recentes' || b.acao === 'ocultar' || b.acao === 'mostrar') {
+    if (b.acao === 'recentes' || b.acao === 'ocultar' || b.acao === 'mostrar' || b.acao === 'destacar') {
       if (!(await ehDono(req))) return res.status(403).json({ ok: false, motivo: 'sem-permissao' });
       if (b.acao === 'recentes') {
         const q = await fsx().collection('avaliacoes').orderBy('ts', 'desc').limit(100).get();
         return res.json({ ok: true, itens: q.docs.map((d) => Object.assign({ id: d.id }, d.data())) });
       }
-      await fsx().doc('avaliacoes/' + String(b.id || '').replace(/[^A-Za-z0-9._-]/g, '')).update({ ok: b.acao === 'mostrar', rev: false });
+      // 26a: {acao:'destacar', id, liga:true|false, sai?} — a regra (máx. 5, nota, frase, peça à venda) mora no loja.js
+      if (b.acao === 'destacar') return res.json(await Loja.destacar(lojaDb, b, Date.now()));
+      await fsx().doc('avaliacoes/' + String(b.id || '').replace(/[^A-Za-z0-9._-]/g, '')).update(Loja.visivel(b.acao === 'mostrar'));
       return res.json({ ok: true });
     }
     if (!(await seloOk(req, res, 'avaliacao'))) return;

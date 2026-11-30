@@ -83,6 +83,8 @@ const ESTRAGOS = [
   ['dono() sem conferir o e-mail', (t) => t.replace(/\n\s*&& request\.auth\.token\.email == '[^']+'/, '')],
   ['cliente lê o cadastro de qualquer uma', (t) => t.replace(/allow get: if \(request\.auth != null && request\.auth\.uid == uid\) \|\| dono\(\);/, 'allow get: if request.auth != null;')],
   ['site cria pedido direto no banco', (t) => t.replace(/match \/pedidos\/\{d\} \{/, (m) => m + '\n      allow create: if true;')],
+  // 30/11 (destaque 26a): o destaque das avaliações só muda pela nuvem (porta avaliacao, só o dono) — nenhum aparelho grava em avaliacoes/
+  ['avaliações abertas para quem tem login (destaque mudado fora da nuvem)', (t) => t.replace(/match \/databases\/\{database\}\/documents \{/, (m) => m + '\n    match /avaliacoes/{d} { allow update: if request.auth != null; }')],
 ];
 
 const regras = fs.readFileSync(ARQ_REGRAS, 'utf8');
