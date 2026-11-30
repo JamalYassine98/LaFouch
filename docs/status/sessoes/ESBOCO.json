@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço 123 Teste ao vivo no celular",
+ "arquivos": [
+  "work/argus/esbocos/teste-ao-vivo"
+ ],
  "ultimas": [
   {
    "t": 1796072010.5362113,
