@@ -232,6 +232,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
 - 29/11 21:50 — ESBOCO: voz e fala dos 4 robôs: instalador e testes no PC (Downloads\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis
 - 29/11 21:30 — ESBOCO: fichas Titan/Lulinet/Laulinet aprovadas; atendentes com sacola; recado à IDEIAS sobre a Laulinet; recado da APP respondido (Argus Android = item 113)
 - 29/11 20:12 — ESBOCO: 112 Mesa v2 aprovada → Fila IMPLEMENTAR 112a; recado à APP
@@ -241,7 +242,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 19:18 — ESBOCO: esboço VIDA-SEMP.md (cenas do Semp, 72 créditos) — esperando o dono
 - 29/11 19:08 — ESBOCO: vídeos parados (8 s, Flow Omni 1.2 Flash) do Titan e do Semp em videos/ (512 quadrado) e videos/16x9/ (originais); teste 360p do Argus
 - 29/11 19:00 — ESBOCO: retratos em quadro 16:9 com folga (retratos/169/) para os vídeos do Flow não cortarem
-- 29/11 18:40 — ESBOCO: APROVADO 18:39: retratos dos seis na ordem S.T.E.L.L.A (mapa, lista viva, memória)
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
