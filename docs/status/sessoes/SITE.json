@@ -1,10 +1,12 @@
 {
  "nome": "SITE",
- "agora": "gravar a aprovação de 28/11 16:55 nas 59 plantas do site (OK do dono 30/11 03:08)",
- "arquivos": [
-  "work/argus/plantas/site"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796050373.4059393,
+   "r": "aprovação de 28/11 16:55 gravada nas 59 plantas do site (valida=aprovada nas 59); work/argus/plantas/site liberada"
+  },
   {
    "t": 1795969676.7085648,
    "r": "guardado para a troca de conta"
@@ -40,11 +42,7 @@
   {
    "t": 1795275187.8232677,
    "r": "Pendências parte 1 FECHADA: janelas 'Separado para você' e portal do atacado iguais à versão de 19/11 (fora os cartões novos). Site no ar 1795274857 (esboço 39). PRÓXIMA: parte 2 — provas das áreas sem medição (recibo, pedido pago, câmera do rosto por dentro, atacado por dentro, código por e-mail, Google) e suspeitos de código morto com imagem; depois parte 3 (ferramentas) e parte 4 (esboços Mochi e animação). No fim: lista única do que o dono precisa fazer e testar."
-  },
-  {
-   "t": 1795274908.4082344,
-   "r": "Esboço 39 (preço exato) publicado no site 1795274857; porteiro 232 provas, 0 falhas. Dono 12:04: depois do 39, terminar as pendências e só então os testes de fluidez. PENDÊNCIAS DA SITE, na ordem: (1) janelas não conferidas contra 19/11 (resultado do rosto, pagamento, portal do atacado, separado, foto ampliada); (2) provas das áreas sem medição + suspeitos de código morto com imagem; (3) plano das ferramentas 1→4→2→3; (4) esboços para o dono: bugs da Mochi, animação no lugar do brilho. Dono 11:13: otimização = gargalos, travadas e bugs (não carregamento)."
   }
  ],
- "leu": 1796015713.7826245
+ "leu": 1796050369.6719062
 }
