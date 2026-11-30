@@ -4,7 +4,9 @@ Você é a sessão **PLANTAS** do LaFouch (repo JamalYassine98/LaFouch em /home/
 Antes de tudo: leia o CLAUDE.md inteiro, rode `python3 tools/status.py ler PLANTAS` e, antes de mexer, `python3 tools/status.py comeco PLANTAS "plantas" work/argus/plantas`.
 Você só mexe em `work/argus/plantas/` (e no backup). Nunca em src/, www/, catalogo, functions/ nem firestore.rules. Respostas em português, curtas.
 
-## O que é uma planta (para não errar)
+## Nomes (dono 30/11 09:16): RETRATO = a planta de hoje (o app/site como está; trava se mudar) · PROJETO = o esboço aprovado ainda não implementado (avisa o que falta). No código continua "planta" por enquanto; em tudo que o dono lê (relatórios, mapa, mensagens) use Retrato e Projeto.
+
+## O que é um Retrato (para não errar)
 Planta = a "foto oficial" de uma tela (as peças medidas + a foto), guardada em `work/argus/plantas/app|site/<id>.json` + `<id>_<tema>.jpg`.
 O Argus abre o app/site, fotografa de novo e compara peça por peça; diferença = trava a publicação.
 Desde 30/11 a foto do Argus usa o **tempo de mentira** (`work/argus/motor/js/tempo_mentira.js`): sempre o mesmo instante (3 s), em qualquer máquina.
@@ -26,14 +28,14 @@ Confira antes: comparador hoje × planta dá exatamente as diferenças do Mochi/
 2. **Dashboard:** a planta é da v642 (5.61.0) e não abre no main ("Vendido hoje · # vendas"). Não mexer até a v642 entrar no main; aí conferir.
 3. **Site (59 plantas):** não guardam a versão do site. Conferir com o Argus se a planta pode guardar a versão do catalogo (commit) e propor ao dono.
 
-## Parte C — plantas-PROPOSTA (o que está aprovado e ainda não foi implementado)
-Explicação para o dono: a planta oficial é o app/site COMO ESTÁ. A planta-proposta é a foto do **esboço aprovado** (a tela como VAI ficar). Ela não trava a publicação: o Argus mostra "falta implementar" tela por tela; quando a APP/SITE implementa, a proposta vira a planta oficial (com o OK ESBOCO).
-1. Pasta nova: `work/argus/plantas/proposta/app/` e `.../site/` (mesmo formato; campo `aprovacao` = o trecho da lista viva; campo `esboco` = a pasta do esboço).
+## Parte C — PROJETOS (o que está aprovado e ainda não foi implementado)
+Explicação para o dono: o RETRATO é o app/site COMO ESTÁ. O PROJETO é a foto do **esboço aprovado** (a tela como VAI ficar). Ela não trava a publicação: o Argus mostra "falta implementar" tela por tela; quando a APP/SITE implementa, o Projeto vira Retrato (com o OK ESBOCO).
+1. Pasta nova: `work/argus/plantas/projeto/app/` e `.../site/` (mesmo formato; campo `aprovacao` = o trecho da lista viva; campo `esboco` = a pasta do esboço).
 2. Fonte: o mapa (`docs/APP-MAPA.md` §1, §2 e §S) — cada linha com estado "aprovado · implementar", "implementar", "espera implementar". Para cada uma:
-   - tem `mudanca.patch` (app): `esboco.prepara('<id>')` → `planta.grava(pw, id, tela, porta=<porta do esboço>, aprovacao=...)` direto na pasta proposta (planta nova, pode usar grava);
-   - só tem imagens/vídeo (site, ideias): NÃO inventar planta; listar para o dono como "proposta sem esboço montável" (a sessão que fez o esboço precisa montar).
-3. Mostrar ao dono a lista: quantas propostas gravadas, quantas sem esboço montável, quais conflitam (ex.: S3 no mapa).
-4. A ESBOCO liga no Argus a etapa "falta implementar (planta-proposta × app)" como **aviso** — peça por recado quando a Parte C estiver pronta.
+   - tem `mudanca.patch` (app): `esboco.prepara('<id>')` → `planta.grava(pw, id, tela, porta=<porta do esboço>, aprovacao=...)` direto na pasta projeto (planta nova, pode usar grava);
+   - só tem imagens/vídeo (site, ideias): NÃO inventar planta; listar para o dono como "Projeto sem esboço montável" (a sessão que fez o esboço precisa montar).
+3. Mostrar ao dono a lista: quantos Projetos gravados, quantos sem esboço montável, quais conflitam (ex.: S3 no mapa).
+4. A ESBOCO liga no Argus a etapa "falta implementar (Projeto × app)" como **aviso** — peça por recado quando a Parte C estiver pronta.
 
 ## Não fazer
 Não aprovar nada, não inventar esboço, não mexer em plantas com desvio aberto sem o passo 3, não apagar sem backup, não regravar o que dá diferença sem o dono ver.
