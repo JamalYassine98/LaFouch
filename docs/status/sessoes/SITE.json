@@ -1,7 +1,10 @@
 {
  "nome": "SITE",
- "agora": "",
- "arquivos": [],
+ "agora": "114 + ícone do menu: porta completa até SELO DADO (nomes novos)",
+ "arquivos": [
+  "catalogo/index.html",
+  "catalogo/js/lf-site.js"
+ ],
  "ultimas": [
   {
    "t": 1796064328.8203712,
