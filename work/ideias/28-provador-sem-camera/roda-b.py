@@ -26,9 +26,9 @@ SEM=r"""(m)=>{const p=document.querySelector('#prv');const st=document.createEle
 const CAD='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A1F27" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
 const and=m==1;const o=document.createElement('div');o.className='lxs';
 o.innerHTML='<a class=vt>‹ Início</a><h2>Libere a câmera para provar</h2><p>A câmera ficou bloqueada neste aparelho. Veja onde tocar:</p>'+
- '<div class=lxs-g>'+(and?'<div class=lxs-bar><span class=ic>'+CAD+'</span>lafouch.com</div><div class=lxs-mn><div>Permissões</div><div class=on>Câmera <i class=lxs-k></i></div></div>'
+ '<div class=lxs-g>'+(and?'<div class=lxs-bar><span class=ic>'+CAD+'</span>lafouch.com</div><div class=lxs-mn><div>Configurações do site</div><div class=on>Câmera <span style="color:#5A2443">Permitir</span></div></div>'
    :'<div class=lxs-bar><span class=aa>aA</span><span style="flex:1;text-align:center">lafouch.com</span></div><div class=lxs-mn><div>Ajustes do site</div><div class=on>Câmera <span style="color:#5A2443">Permitir</span></div></div>')+
- '<div class=lxs-ps><b>1</b>'+(and?'Toque no ícone ao lado do endereço':'Toque em "aA" ao lado do endereço')+'</div><div class=lxs-ps><b>2</b>'+(and?'Toque em Permissões':'Toque em Ajustes do site')+'</div><div class=lxs-ps><b>3</b>'+(and?'Ligue a Câmera':'Em Câmera, escolha Permitir')+'</div></div>'+
+ '<div class=lxs-ps><b>1</b>'+'Toque no ícone ao lado do endereço'+'</div><div class=lxs-ps><b>2</b>'+(and?'Toque em Configurações do site':'Toque em Ajustes do site')+'</div><div class=lxs-ps><b>3</b>'+'Em Câmera, escolha Permitir'+'</div></div>'+
  '<div class=go>JÁ LIBEREI</div><a class=no>Agora não</a>';
 p.appendChild(o);return 1}"""
 def foto(pw,modo,out):
@@ -46,7 +46,7 @@ ims=[Image.open(p).convert('RGB') for p in ('/tmp/sc0.png','/tmp/sc1.png','/tmp/
 rot=['HOJE · câmera liberada (B2)','1 · bloqueada · Android','2 · bloqueada · iPhone']
 T=['Aprovados incluídos: Provador B2 (30/11 01:01) · papel claro nas ferramentas · botão principal 2 px vinho profundo · decisões do dono 10:58–11:04 (sem câmera = sem o botão do Provador; sem galeria).',
  'Sem câmera (PC sem webcam): o botão do Provador nem aparece. Primeira vez: abre direto e o navegador pergunta (como hoje). Se ela já tinha BLOQUEADO: em vez de nada acontecer, o Provador mostra "Libere a câmera para provar" com o desenho do PRÓPRIO navegador dela (Chrome no Android ou Safari no iPhone) e os 3 toques marcados no vinho — mostrado, não explicado. "JÁ LIBEREI" tenta de novo; "Agora não" volta à peça.',
- 'A atendente (Lana) explica o mesmo na conversa se a cliente perguntar. Os nomes dos menus seguem o navegador de cada um (a SITE confere no aparelho real antes de publicar).']
+ 'Conferido nas ajudas do Chrome e do Safari (30/11): Android = ícone ao lado do endereço › Configurações do site › Câmera › Permitir; iPhone = ícone ao lado do endereço ("aA" até o iOS 18; no iOS 26 o ícone mudou) › Ajustes do site › Câmera › Permitir. Por isso o passo 1 diz "o ícone ao lado do endereço" nos dois, e o desenho do iPhone acompanha a versão do aparelho. A SITE confere num Android e num iPhone de verdade antes de publicar. A atendente (Lana) explica o mesmo se a cliente perguntar.']
 G=32; w=ims[0].width; W=G+3*(w+G); dm=ImageDraw.Draw(Image.new('RGB',(1,1))); ls=[]
 for t in T:
   l=''
