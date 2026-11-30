@@ -123,6 +123,11 @@ def roda(modo='rapida'):
     try:
         P, rl, mel = limpeza.confere(); _etapa(E, 'limpeza: nada pode piorar', 'FALHA' if P else 'ok', P + ['hoje: ' + ', '.join('%s %d' % kv for kv in rl.items()) + (' (melhorou: a foto desceu)' if mel and not P else '')])
     except Exception as e: _etapa(E, 'limpeza: nada pode piorar', 'FALHA', ['não rodou: %s' % e])
+    # limpeza FASE 2 (dono 30/11 09:32, Parte 11a): o que o commit do catalogo APAGA × a lista de cortes do dono e o backup (o site ainda não tem cobertura)
+    try:
+        F2, C2 = limpeza.confere_fase2('site')
+        _etapa(E, 'limpeza FASE 2: o que o commit apaga', 'FALHA' if F2 else 'ok', F2 + ['apagado desde o publicado: %d funções, %d seletores, %d arquivos, %d linhas' % (len(C2['funcoes']), len(C2['seletores']), len(C2['arquivos']), C2['linhas'])])
+    except Exception as e: _etapa(E, 'limpeza FASE 2: o que o commit apaga', 'FALHA', ['não rodou: %s' % e])
     # 8 segurança: o setor NUVEM (na completa também o emulador do Firebase no GitHub)
     try:
         aqui = seguranca.funcoes_aqui(); gh = seguranca.no_github() if completa else None; F, AV = seguranca.resumo(aqui, gh)

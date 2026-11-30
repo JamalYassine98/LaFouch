@@ -97,6 +97,121 @@ def confere(aperta=True):
     rb, rm = resumo(B), resumo(M); melhor = any(rm[k] < rb[k] for k in rm)
     if aperta and not P and melhor: foto(M)
     return P, rm, melhor
+# ============ 6. BORDAS INTEIRAS (dono 30/11 07:30): borda, contorno (outline) ou anel (box-shadow 0 0 0 Npx) com número quebrado ============
+# Nenhuma tela desenha meio ponto (PC 1 px × celular 1,33 px). O que existia em 30/11 está em bordas_base.json (aviso até a Fila 125); o NOVO trava.
+BORDAS_BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bordas_base.json')
+REGRA = re.compile(r'(border(?:-[a-z]+)*|outline(?:-[a-z]+)*)\s*:\s*([^;}]*)|box-shadow\s*:\s*([^;}]*)')
+def bordas_quebradas(css):
+    """[(seletor, 'propriedade: valor')] com px quebrado em borda/contorno/anel."""
+    out = []
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)   # comentários fora
+    for bloco in re.finditer(r'([^{}]+)\{([^{}]*)\}', css):
+        sel = ' '.join(bloco.group(1).split())[-80:]
+        for m in REGRA.finditer(bloco.group(2)):
+            if m.group(3) is not None:   # anel: box-shadow 0 0 0 Npx (sombra sem desfoque = uma borda)
+                if re.search(r'(?:^|,)\s*(?:inset\s+)?0(?:px)?\s+0(?:px)?\s+0(?:px)?\s+-?\d*\.\d+px', m.group(3)): out.append((sel, 'box-shadow: ' + m.group(3).strip()))
+            elif 'radius' in m.group(1) or 'spacing' in m.group(1) or m.group(1).startswith('border-image'): continue   # canto e espaço não são linha
+            elif re.search(r'-?\d*\.\d+px', m.group(2)): out.append((sel, '%s: %s' % (m.group(1), m.group(2).strip())))
+    return out
+def confere_bordas(arquivos, base=None):
+    """(novas, conhecidas): as novas TRAVAM; as conhecidas (base de 30/11) só avisam."""
+    base = base or BORDAS_BASE; base = set(map(tuple, json.load(open(base)))) if os.path.exists(base) else set()
+    todas = [(os.path.basename(f), s, r) for f in arquivos if os.path.exists(f) for s, r in bordas_quebradas(open(f, encoding='utf-8').read())]
+    return [x for x in todas if x not in base], [x for x in todas if x in base]
+def grava_base_bordas(arquivos, base=None):
+    json.dump(sorted(set((os.path.basename(f), s, r) for f in arquivos for s, r in bordas_quebradas(open(f, encoding='utf-8').read()))), open(base or BORDAS_BASE, 'w'), ensure_ascii=False, indent=0)
+
+# ============ FASE 2 (dono 30/11 09:32, Parte 11a do PLANO-ARGUS): o que o commit APAGA ============
+# Antes de publicar, o que sai do código entre o publicado (origin/main) e o commit (HEAD) é cruzado com:
+#  a) a COBERTURA do explorador (o que RODOU no passeio do app, guardada por commit em dados/cobertura_app.json): apagar o que roda = FALHA;
+#     cobertura medida SEMPRE no relógio de verdade (o tempo de mentira da foto faria o código de temporizador parecer morto)
+#  b) a LISTA DE CORTES do dono: linhas da lista viva com "DONO: SAI" e os nomes entre crases — corte fora dela = FALHA (regra 12d)
+#  c) o BACKUP (regra 8): um ramo backup-AAAA-MM-DD-antes-<assunto> no GitHub que contém o publicado e NÃO o corte, e que monta (build.js)
+#  d) o corte não pode mexer nos Retratos (work/argus/plantas) no mesmo commit — senão a foto nova esconderia a diferença
+#  e) o número de testes (tests/run.py e provas do Argus) só sobe (catraca na foto de hoje)
+import subprocess
+LISTA = os.path.join(R, 'docs', 'FALTA-APROVAR-15-11.md'); COB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dados', 'cobertura_app.json')
+PROVAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'provas')
+FONTES = {'app': ['src', 'functions', 'www/style.css', 'www/index.html', 'www/loja'], 'site': ['.']}   # www/app.js é montado do src/ (não conta)
+DEF = (re.compile(r'^\s*function\s+([A-Za-z_$][\w$]*)\s*\('), re.compile(r'\b((?:ACT|window)\.[A-Za-z_$][\w$]*)\s*=\s*(?:function|\(|async|[A-Za-z_$][\w$]*\s*=>)'))
+def _git(repo, *a): return subprocess.run(['git', '-C', repo] + list(a), capture_output=True, text=True).stdout
+def _nomes(texto):
+    n = set()
+    for l in texto.split('\n'):
+        for rx in DEF: n.update(rx.findall(l))
+    return n
+def _arvore(repo, ref, fontes):
+    """{arquivo: texto} dos .js e .css/.html das fontes no ref."""
+    T = {}
+    for f in _git(repo, 'ls-tree', '-r', '--name-only', ref, '--', *fontes).split():
+        if f.endswith(('.js', '.css', '.html')) and not f.endswith(('www/app.js', '.min.js')): T[f] = _git(repo, 'show', '%s:%s' % (ref, f))
+    return T
+def _seletores(T):
+    S = set()
+    for f, t in T.items():
+        if f.endswith('.html'): t = '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', t, re.S))
+        elif not f.endswith('.css'): continue
+        t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
+        S.update(x.strip() for b in re.findall(r'([^{}@]+)\{', t) for x in b.split(',') if x.strip() and not x.strip()[0].isdigit() and x.strip() not in ('from', 'to'))
+    return S
+def apagados(repo, de, ate='HEAD', setor='app'):
+    """O que existia em `de` e não existe mais em `ate` (mudar de arquivo não é apagar)."""
+    A_, B_ = _arvore(repo, de, FONTES[setor]), _arvore(repo, ate, FONTES[setor])
+    na = {n for f, t in A_.items() if f.endswith('.js') for n in _nomes(t)}; nb = {n for f, t in B_.items() if f.endswith('.js') for n in _nomes(t)}
+    st = _git(repo, 'diff', '--shortstat', de, ate, '--', *FONTES[setor]); m = re.search(r'(\d+) deletion', st)
+    return {'funcoes': sorted(na - nb), 'seletores': sorted(_seletores(A_) - _seletores(B_)), 'arquivos': sorted(set(A_) - set(B_)), 'linhas': int(m.group(1)) if m else 0}
+def cortes_aprovados(lista=LISTA):
+    """Os nomes entre crases das linhas da lista viva com 'DONO: SAI' (o dono disse "sai" vendo a foto de onde veio)."""
+    return {n for l in open(lista, encoding='utf-8') if 'DONO: SAI' in l for n in re.findall(r'`([^`]+)`', l)}
+def guarda_cobertura(rodou, commit, cob=COB):
+    """A porta completa guarda o que RODOU no passeio (relógio de verdade), por commit — a FASE 2 usa a do commit publicado."""
+    D = json.load(open(cob)) if os.path.exists(cob) else {}
+    D[commit] = {'rodou': sorted(rodou), 'data': __import__('time').strftime('%d/%m/%Y %H:%M')}
+    for k in sorted(D, key=lambda k: D[k]['data'])[:-10]: D.pop(k, None)   # guarda as 10 últimas
+    json.dump(D, open(cob, 'w'), ensure_ascii=False, indent=0)
+def _backup(repo, de, ate):
+    """O ramo backup-AAAA-MM-DD-antes-<assunto> que tem o publicado (de) e não tem o corte (ate); monta? → (nome, problema)."""
+    _git(repo, 'fetch', '-q', 'origin', '+refs/heads/backup-*:refs/remotes/origin/backup-*')
+    for r in _git(repo, 'branch', '-r', '--list', 'origin/backup-*').split():
+        if not re.match(r'origin/backup-\d{4}-\d{2}-\d{2}-antes-.+', r): continue
+        tem_de = subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', de, r]).returncode == 0
+        tem_corte = subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', ate, r]).returncode == 0
+        if tem_de and not tem_corte:
+            if os.path.exists(os.path.join(repo, 'build.js')):   # confere que o backup MONTA (abre e roda: o mesmo build.js do app)
+                c = '/tmp/argus_backup_' + r.split('/')[-1]; subprocess.run(['rm', '-rf', c]); os.makedirs(c)
+                tem = [x for x in ('src', 'www', 'lib', 'build.js') if _git(repo, 'ls-tree', '--name-only', r, x).strip()]; ar = subprocess.run(['git', '-C', repo, 'archive', r] + tem, capture_output=True)
+                subprocess.run(['tar', '-x', '-C', c], input=ar.stdout)
+                if subprocess.run(['node', 'build.js'], cwd=c, capture_output=True).returncode: return r, 'o backup %s não monta (build.js falhou)' % r
+            return r, None
+    return None, 'falta o ramo backup-AAAA-MM-DD-antes-<assunto> com o publicado (%s) e sem o corte (regra 8)' % de[:9]
+def provas_n(pasta=PROVAS): return sum(open(f, encoding='utf-8').read().count('ok(') for f in glob.glob(os.path.join(pasta, '*.py')))
+def confere_fase2(setor='app', repo=None, de='origin/main', ate='HEAD', testes=None, lista=LISTA, cob=COB, base=None, aperta=True):
+    """(falhas, resumo). testes = o total de testes do tests/run.py desta rodada (None = não rodou nesta rodada)."""
+    repo = repo or (R if setor == 'app' else '/home/claude/catalogo'); base = base or BASE
+    de_sha = _git(repo, 'rev-parse', de).strip(); ate_sha = _git(repo, 'rev-parse', ate).strip(); F = []
+    C = apagados(repo, de_sha, ate_sha, setor); cortou = C['funcoes'] or C['seletores'] or C['arquivos']
+    if cortou:
+        ok = cortes_aprovados(lista); D = json.load(open(cob)) if os.path.exists(cob) else {}
+        rodou = set(D.get(de_sha, {}).get('rodou', [])) if setor == 'app' else None
+        for n in C['funcoes']:
+            if setor != 'app': F.append('apagou %s, e o site ainda não tem cobertura do explorador (não dá para saber se roda; fatia 11a-2)' % n)
+            elif de_sha not in D: F.append('apagou %s, e não há cobertura do commit publicado %s (rode a completa nele) — não dá para saber se roda' % (n, de_sha[:9]))
+            elif rodou is not None and n in rodou: F.append('apagou código que RODA: %s (rodou no passeio do commit publicado)' % n)
+            if n not in ok: F.append('corte fora da lista do dono: %s (falta a linha "DONO: SAI `%s`" na lista viva)' % (n, n))
+        for n in C['seletores'] + C['arquivos']:
+            if n not in ok: F.append('corte fora da lista do dono: %s (falta "DONO: SAI `%s`")' % (n, n))
+        b, prob = _backup(repo, de_sha, ate_sha)
+        if prob: F.append(prob)
+        mexe = [f for f in _git(repo, 'diff', '--name-only', de_sha, ate_sha).split() if f.startswith('work/argus/plantas/')]
+        if mexe: F.append('o corte mexe nos Retratos no mesmo commit (%d arquivos de work/argus/plantas/) — foto nova esconderia a diferença' % len(mexe))
+    B = json.load(open(base)) if os.path.exists(base) else {}; T = dict(B.get('testes', {}))
+    agora = {'provas': provas_n()} | ({'run': testes} if testes is not None else {})
+    for k, v in agora.items():
+        if v < T.get(k, 0): F.append('o número de testes caiu: %s %d → %d (só pode subir)' % ('tests/run.py' if k == 'run' else 'provas do Argus', T.get(k, 0), v))
+    if aperta and not F and any(v > T.get(k, 0) for k, v in agora.items()) and os.path.exists(base):
+        B['testes'] = T | {k: max(v, T.get(k, 0)) for k, v in agora.items()}; json.dump(B, open(base, 'w'), ensure_ascii=False, indent=1)
+    return F, C
+
 if __name__ == '__main__':
     import sys
     if sys.argv[1:] == ['foto']: M = foto(); print('foto de hoje gravada:', resumo(M))

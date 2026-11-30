@@ -28,17 +28,18 @@ def roda(modo='rapida', so_telas=None):
         ok, ap = autoprova.roda(pw, nav, antiga=completa)
         _etapa(E, 'autoprova (o Argus ainda enxerga)', 'ok' if ok else 'FALHA', ['%s: %s' % (n, 'visto' if v else 'NÃO VISTO') for n, v in ap])
         # 1 lógica
-        r = subprocess.run(['python3', 'tests/run.py'], cwd=R, capture_output=True, text=True, timeout=3600) if completa else None
+        r = subprocess.run(['python3', 'tests/run.py'], cwd=R, capture_output=True, text=True, timeout=3600) if completa else None; TESTES = None
         if r is None: _etapa(E, 'lógica do app (tests/run.py)', 'não rodou', ['só na rodada completa'])
         else:
             fim = (r.stdout.strip().splitlines() or ['?'])[-1]
+            import re as _re; _m = _re.search(r'/(\d+) testes', fim); TESTES = int(_m.group(1)) if _m else None   # o total, para a catraca dos testes (limpeza FASE 2)
             _etapa(E, 'lógica do app (tests/run.py)', 'ok' if r.returncode == 0 else 'FALHA', [fim])
         # 1b a versão montada: um número nos 4 lugares e o build em dia (D00, 29/11) — rápida e completa
         ver = versao.confere(R)
         _etapa(E, 'versão montada (app.js = sw.js = version.json = novidades.json, build em dia)', 'FALHA' if ver else 'ok', ver)
         # 1c bordas inteiras (dono 30/11 07:30): borda/contorno/anel com px quebrado — a nova trava, a de 30/11 avisa até a Fila 125
-        import bordas
-        bn, bk = bordas.confere([os.path.join(R, 'www', 'style.css')])
+        import limpeza
+        bn, bk = limpeza.confere_bordas([os.path.join(R, 'www', 'style.css')])
         _etapa(E, 'bordas inteiras (nenhuma borda com meio pixel)', 'FALHA' if bn else ('aviso' if bk else 'ok'),
                ['NOVA: %s · %s { %s }' % x for x in bn] + ['conhecida (Fila 125): %s { %s }' % x[1:] for x in bk])
         # 2 plantas
@@ -162,6 +163,7 @@ def roda(modo='rapida', so_telas=None):
             _etapa(E, 'mapa: lugar sem planta aprovada', 'FALHA' if novos else 'ok', novos + ['lugar de 28/11 fora do mapa aprovado (sem planta, aviso): ' + n for n in sem if n in hoje])
             _etapa(E, 'erros do app durante o passeio', 'FALHA' if X['erros'] else 'ok', ['%s: %s' % e for e in X['erros']])
             mor = explorador.morto(X['cobertura'])
+            import limpeza; limpeza.guarda_cobertura({k[0] for k, v in X['cobertura'].items() if v > 0 and k[0] != '(anônima)'}, selo.commit('app'))   # o que RODOU neste commit (relógio de verdade): a FASE 2 da limpeza usa a do publicado
             _etapa(E, 'código morto (para o dono ver; não trava)', 'aviso' if mor else 'ok', ['%d de %d funções nunca rodaram no passeio' % (len(mor), len(X['cobertura']))] + mor[:50])
         else: _etapa(E, 'mapa, erros do passeio e código morto', 'não rodou', ['só na rodada completa'])
         if completa:
@@ -181,6 +183,11 @@ def roda(modo='rapida', so_telas=None):
     try:
         P, rl, mel = limpeza.confere(); _etapa(E, 'limpeza: nada pode piorar', 'FALHA' if P else 'ok', P + ['hoje: ' + ', '.join('%s %d' % kv for kv in rl.items()) + (' (melhorou: a foto desceu)' if mel and not P else '')])
     except Exception as e: _etapa(E, 'limpeza: nada pode piorar', 'FALHA', ['não rodou: %s' % e])
+    # 7c limpeza FASE 2 (dono 30/11 09:32, Parte 11a): o que este commit APAGA × o que roda, a lista de cortes do dono, o backup, os Retratos e os testes
+    try:
+        F2, C2 = limpeza.confere_fase2('app', testes=TESTES)
+        _etapa(E, 'limpeza FASE 2: o que o commit apaga', 'FALHA' if F2 else 'ok', F2 + ['apagado desde o publicado: %d funções, %d seletores, %d arquivos, %d linhas' % (len(C2['funcoes']), len(C2['seletores']), len(C2['arquivos']), C2['linhas'])])
+    except Exception as e: _etapa(E, 'limpeza FASE 2: o que o commit apaga', 'FALHA', ['não rodou: %s' % e])
     # 8 segurança: o setor NUVEM (na completa também o emulador do Firebase no GitHub) — o mesmo da porta do site
     try:
         aqui = seguranca.funcoes_aqui(); gh = seguranca.no_github() if completa else None; F, AV = seguranca.resumo(aqui, gh)
