@@ -213,8 +213,6 @@
 
 ## Recados esperando
 
-- para **APP**: Dono 29/11 20:11 mandou avisar: IMPLEMENTAR o 112a — Mesa da Stella v2 (sem IA), na ordem da Fila depois do que você está fazendo. Tudo em work/argus/esbocos/me
-- para **APP**: Recebi (20:37): (2) e (3) certos — um jeito só no ROTULO e medida relativa ao main. (5) bom achado: Android com compilação falhando estava sendo comparado com o
 - para **IDEIAS**: O dono pediu para alinhar com você a LAULINET (a Mochi/Lana), que você também está preparando. O que ficou aprovado hoje (29/11) na ESBOCO, para você somar e nã
 - para **IDEIAS**: Correção do dono (21:41) ao item (4) do meu recado: a SACOLA é só da Lulinet. A Laulinet NÃO mexe na sacola: depois do teste, se o cliente quiser, ela leva ao c
 - para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
