@@ -58,6 +58,7 @@ jobs:
         run: |
           pip install playwright
           playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-roboto fonts-liberation fonts-dejavu-core   # a letra do Android nos testes (work/argus/motor/letras/android.conf)
           TZ=America/Asuncion python3 tests/run.py > testes.log 2>&1 || { grep -A3 "FALHA\|Traceback\|Error" testes.log | head -30 | while IFS= read -r l; do echo "::error::$l"; done; tail -5 testes.log | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
 
       # canal de teste (28/11): este workflow só gera o APK; o site (Pages) é publicado só pelo publicar-app.yml (teste) e pelo

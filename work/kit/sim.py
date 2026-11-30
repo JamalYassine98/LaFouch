@@ -10,7 +10,8 @@ EXE = '/opt/pw-browsers/chromium'
 # câmera e microfone de mentira e som sem toque: não atrapalham quem não usa e evitam um segundo jeito de abrir para a consulta/rosto
 ARGS = ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
 
-LETRAS = {'android': '/home/claude/lafouch/work/argus/motor/letras/android.conf'}   # as letras que um Android tem (Roboto…)
+import os as _os
+LETRAS = {'android': _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), 'work', 'argus', 'motor', 'letras', 'android.conf')}   # as letras que um Android tem (Roboto…), em qualquer máquina
 def navegador(pw, letras=None):
     """letras = None (as do PC) ou 'android' (o navegador só enxerga as letras de um Android: telas de celular)."""
     import os

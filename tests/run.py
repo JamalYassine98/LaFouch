@@ -13,6 +13,10 @@ import asyncio, glob, json, os, re, subprocess, sys, time
 from playwright.async_api import async_playwright
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# as telas do app são de celular: o navegador dos testes só enxerga as letras de um Android (Roboto), as MESMAS do Argus (work/kit/sim.py);
+# assim um texto que "não cabe" não depende da letra que a máquina tiver (30/11: no GitHub a DejaVu reprovava 65e e 37d, com a Roboto 395/395)
+sys.path.insert(0, os.path.join(RAIZ, 'work', 'kit')); from sim import LETRAS
+LETRAS_ENV = dict(os.environ, FONTCONFIG_FILE=LETRAS['android'])
 def fontes_src():
     """Os módulos do app na MESMA ordem do build.js (pastas núcleo → estilo → famílias → cérebro → atualiza, depois a raiz de src/):
     {caminho dentro de src/: texto}. Um lugar só para as provas que leem o código (as pastas novas entram sozinhas)."""
@@ -402,7 +406,7 @@ async def main():
     if sub: falhas.append('remendo novo'); [print('        ', x) for x in sub]
     try:
         async with async_playwright() as p:
-            b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox']) if exe else await p.chromium.launch(args=['--no-sandbox'])
+            b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox'], env=LETRAS_ENV) if exe else await p.chromium.launch(args=['--no-sandbox'], env=LETRAS_ENV)
 
             async def pagina(scheme='dark', url='#test', ctx=None, tudo=True, relogio=False, fam=False):
                 ctx = ctx or await b.new_context(viewport={'width': 420, 'height': 900}, color_scheme=scheme, service_workers='block')
@@ -2394,7 +2398,7 @@ async def main():
             # 28/11 · CANAL DE TESTE, fatia 4: relatório de erro SÓ no "LaFouch Teste" (abre em https://lafouch-teste) → login anônimo e
             # documento em relatorios/ do lafouch-teste (id <uid>_<hora>_<0-19>, campos da regra, hora do servidor); no máximo 20 por hora;
             # o mesmo erro em seguida conta 1; o oficial não manda nada e fala com a loja; o teste nunca fala com o projeto da loja
-            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             rel_res = {}
             for host in ('lafouch-teste', 'localhost'):
                 ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
