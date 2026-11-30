@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Projetos: 112a só, base do Traço, Início sobre a 112a",
- "arquivos": [
-  "CLAUDE.md",
-  "work/argus/esbocos/mesa-112a",
-  "work/argus/esbocos/traco-ultima-linha",
-  "work/argus/esbocos/inicio-stella-cruz"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796055072.5930998,
+   "r": "Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; PLANTAS avisada"
+  },
   {
    "t": 1796054742.614698,
    "r": "esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134"
@@ -43,10 +42,6 @@
   {
    "t": 1795991389.3244994,
    "r": "APROVADO 19:29: 4 cenas do Semp (mapa, lista viva, memória)"
-  },
-  {
-   "t": 1795990848.2223928,
-   "r": "APROVADO 19:20: vida do Semp (cenas + camadas) no mapa, lista viva e memória"
   }
  ],
  "leu": 1796054710.5405455
