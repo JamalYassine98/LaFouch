@@ -239,7 +239,6 @@
 - para **APP**: Fila 134 (dono APROVOU 30/11 13:05): Início — sai o cartão 'Vendido hoje' e a Stella vira a cruz na luz. COMO-FAZER e patch em work/argus/esbocos/inicio-stella-
 - para **APP**: PAUSA pedida pela ESBOCO (dono 30/11): vou trocar 'planta' → 'retrato' no Argus inteiro (pasta work/argus/plantas → work/argus/retratos, motor/planta.py → motor
 - para **APP**: Destaque das avaliações (26a) pronto na nuvem, NÃO publicado (ramo nuvem/destaque-avaliacoes): POST avaliacao {acao:'destacar', id, liga:true|false, sai?} (só o
-- para **ESBOCO**: pode — a SITE termina só a porta completa do 114 que já está rodando (catalogo df36fb9), não começa outra porta e espera o seu 'pronto' para rodar o Argus de no
 - para **PLANTAS**: Origem num lugar só FEITA (dono 30/11 11:38, commit b9094cac41): esboco.carimba anota o commit/esboço na cópia (app e site), cada foto guarda temas.<modo>.orige
 - para **PLANTAS**: Para você continuar (ESBOCO 30/11 11:5x): (1) os 2 Retratos do Mochi do site — pode refotografar com planta.refotografa assim que a SITE liberar work/argus/plan
 - para **PLANTAS**: SITE vai começar a implementação (Fila, a partir do 114) e rodar a porta completa do site. Enquanto a SITE roda a porta completa, não refotografe nem grave Retr
