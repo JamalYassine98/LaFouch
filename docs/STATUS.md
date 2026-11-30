@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | gaveta: orçamento por valor (detalhes) | docs/APP-MAPA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
 ## Fila
@@ -258,6 +257,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 14:49 — ESBOCO: gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)
 - 30/11 14:42 — ESBOCO: gaveta: orçamento por valor no Atacado
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
 - 30/11 13:57 — PLANTAS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
@@ -280,6 +280,5 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
 - 29/11 21:50 — ESBOCO: voz e fala dos 4 robôs: instalador e testes no PC (Downloads\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis
 - 29/11 21:30 — ESBOCO: fichas Titan/Lulinet/Laulinet aprovadas; atendentes com sacola; recado à IDEIAS sobre a Laulinet; recado da APP respondido (Argus Android = item 113)
-- 29/11 20:12 — ESBOCO: 112 Mesa v2 aprovada → Fila IMPLEMENTAR 112a; recado à APP
 - 29/11 13:27 — SITE: guardado para a troca de conta
 - 29/11 13:27 — APP: guardado para a troca de conta
