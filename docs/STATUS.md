@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| NUVEM | destaque das avaliações (26a/26c, por dentro 6b) | functions, work/argus/setor_nuvem, docs/NUVEM-COMO-FUNCIONA.md |
 | PLANTAS | Parte C: 3 Projetos (mesa-112a, traco-ultima-linha, inicio-stella-cruz) | work/argus/projetos |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO | catalogo |
 
@@ -274,6 +273,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
 - 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; PLANTAS avisada
 - 30/11 13:05 — ESBOCO: esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134
 - 30/11 11:57 — PLANTAS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
@@ -298,4 +298,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 13:27 — APP: guardado para a troca de conta
 - 29/11 13:27 — PLANTAS: guardado para a troca de conta
 - 29/11 13:20 — IDEIAS: PARADA para troca de conta: tudo no main; ver work/ideias/CONTINUAR-AQUI.md (13:20)
-- 29/11 13:06 — IDEIAS: Sugestões com cores (anéis do cartão) e 32 px aprovadas — na Fila 34

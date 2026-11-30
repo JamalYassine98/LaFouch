@@ -1,12 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "destaque das avaliações (26a/26c, por dentro 6b)",
- "arquivos": [
-  "functions",
-  "work/argus/setor_nuvem",
-  "docs/NUVEM-COMO-FUNCIONA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796056539.1413112,
+   "r": "destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar."
+  },
   {
    "t": 1795920591.7064989,
    "r": "App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório."
@@ -42,10 +42,6 @@
   {
    "t": 1795854813.9806042,
    "r": "Pausa do dono: pacote não publicado movido para o ramo nuvem/pacote-cupom-24-11; functions/ do main igual ao publicado (testes ok). Nenhum dado tocado. Parado até o dono liberar."
-  },
-  {
-   "t": 1795531895.1311297,
-   "r": "Telefone completo com o país (fone.js) no lugar dos 9/6 últimos dígitos; 26/26 arquivos de teste ok (teste-fone novo com trava). Pacote do cupom + telefone NÃO publicado: espera APP/SITE + OK ESBOCO."
   }
  ],
  "leu": 1796055971.2213776
