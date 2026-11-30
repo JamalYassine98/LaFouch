@@ -259,6 +259,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
 - 30/11 10:08 — PLANTAS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-plantas
 - 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
 - 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar planta na limpeza, selo como status de commit argus/selo); esperando o sim do dono
@@ -282,5 +283,4 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/11 13:00 — IDEIAS: Página da peça de luxo APROVADA (12:58) → Fila 34 implementar (SITE); próximo: B2 telas do provador
 - 29/11 12:20 — IDEIAS: B1 v14; logo versão escura aprovada (12:18)
 - 29/11 12:04 — IDEIAS: B1 v11 Lucien — esperando o dono (inclui regra 'vinho só no logo')
-- 29/11 10:54 — IDEIAS: B1 v8 Lucien — esperando o dono
 - 28/11 23:49 — NUVEM: App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório.
