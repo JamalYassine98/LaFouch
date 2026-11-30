@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "gaveta: Argus repartido (PC do dono)",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796064407.674134,
+   "r": "gaveta: Argus repartido; SITE parou"
+  },
   {
    "t": 1796060945.9970956,
    "r": "gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)"
@@ -40,10 +42,6 @@
   {
    "t": 1795999813.8655944,
    "r": "voz e fala dos 4 robôs: instalador e testes no PC (Downloads\\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis"
-  },
-  {
-   "t": 1795998623.959377,
-   "r": "fichas Titan/Lulinet/Laulinet aprovadas; atendentes com sacola; recado à IDEIAS sobre a Laulinet; recado da APP respondido (Argus Android = item 113)"
   }
  ],
  "leu": 1796064404.552357

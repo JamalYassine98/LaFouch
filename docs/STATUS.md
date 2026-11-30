@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | gaveta: Argus repartido (PC do dono) | docs/APP-MAPA.md |
 
 ## Fila
 
@@ -256,6 +255,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 30/11 15:46 — ESBOCO: gaveta: Argus repartido; SITE parou
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:49 — ESBOCO: gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)
 - 30/11 14:42 — ESBOCO: gaveta: orçamento por valor no Atacado
@@ -279,5 +279,4 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
 - 29/11 23:52 — ESBOCO: voz e fala: instalado no PC; vozes v2 com conferência Whisper; amanhã Semp primeiro
 - 29/11 21:50 — ESBOCO: voz e fala dos 4 robôs: instalador e testes no PC (Downloads\LaFouch-voz), Chatterbox+Kokoro+MuseTalk, grátis
-- 29/11 21:30 — ESBOCO: fichas Titan/Lulinet/Laulinet aprovadas; atendentes com sacola; recado à IDEIAS sobre a Laulinet; recado da APP respondido (Argus Android = item 113)
 - 29/11 13:27 — SITE: guardado para a troca de conta
