@@ -1,26 +1,26 @@
-# ARGUS · os toques (Parte 3). Confere se cada botão faz o que a planta aprovada diz (as LIGAÇÕES) e as regras de toque do motor
+# ARGUS · os toques (Parte 3). Confere se cada botão faz o que o retrato aprovado diz (as LIGAÇÕES) e as regras de toque do motor
 # (CLAUDE.md 15–16, valem para app e site): › sai para outra tela e o voltar traz de volta ao MESMO ponto · ⌄ abre ali e fecha no
 # 2º toque, e toques rápidos não deixam pela metade · a janela de baixo não tem × nem "Fechar", fecha com Esc, tocando fora e
 # arrastando para baixo, e pergunta "Sair sem salvar?" se algo mudou. Nunca toca em botão de perigo (motor/perigo.py).
 import os, sys
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import planta, sim, aparelhos, dedo
+import retrato, sim, aparelhos, dedo
 ALT = "(i)=>window.__argus.altura(i)"; JANELA = "()=>window.__argus.janelaInfo()"; SAIR_SEM = "()=>window.__argus.sairSemSalvar()"
 from js import js
 VOLTA = js('voltar')
 def _passa(pg, passos):
     for js in passos: pg.evaluate(js); pg.wait_for_timeout(1000)
 def _abre(pw, nav, tela, porta, extra=()):
-    b, pg = planta._abre_tela(pw, tela, planta.setor(tela)['tema_base'], porta, navegador=nav)
+    b, pg = retrato._abre_tela(pw, tela, retrato.setor(tela)['tema_base'], porta, navegador=nav)
     for i in extra:
         dedo.toque(pg, i); pg.wait_for_timeout(1000)
     return b, pg
 import re as _re
 NOME = lambda n: _re.sub(r'\d[\d.,]*', '#', n or '')   # números mudam com os dados e a versão; o botão é o mesmo (28/11, versão 5.60.0 × 5.61.0)
 def confere(pw, pl, porta=None):
-    """Grava as ligações do app e compara com as da planta; depois roda as regras de toque. Devolve a lista de problemas."""
-    tela = planta.tela_de(pl)
-    tit0, lig = planta.ligacoes(pw, tela, porta)
+    """Grava as ligações do app e compara com as do retrato; depois roda as regras de toque. Devolve a lista de problemas."""
+    tela = retrato.tela_de(pl)
+    tit0, lig = retrato.ligacoes(pw, tela, porta)
     P = []
     def chaves(L):   # o botão é reconhecido pelo que APARECE (o nome), e pela ordem quando o nome se repete — nunca pelo nome do código
         vistos = {}; out = {}
@@ -31,8 +31,8 @@ def confere(pw, pl, porta=None):
         n = NOME(L[i]['nome']); k = sum(1 for x in L[:i + 1] if NOME(x['nome']) == n); return ('', '', n if k == 1 else '%s (%dª)' % (n, k))
     app = chaves(lig); pla = chaves(pl.get('ligacoes') or [])
     for k, faz in pla.items():
-        if k not in app: P.append(('botão "%s"' % k[2][:40], 'falta no app (a planta tem: %s)' % faz))
-        elif app[k] != faz: P.append(('botão "%s"' % k[2][:40], 'faz "%s"; a planta diz "%s"' % (app[k], faz)))
+        if k not in app: P.append(('botão "%s"' % k[2][:40], 'falta no app (o retrato tem: %s)' % faz))
+        elif app[k] != faz: P.append(('botão "%s"' % k[2][:40], 'faz "%s"; o retrato diz "%s"' % (app[k], faz)))
     for k, faz in app.items():
         if k not in pla: P.append(('botão "%s"' % k[2][:40], 'sobra no app (faz: %s)' % faz))
     nav = sim.navegador(pw)
@@ -73,7 +73,7 @@ def regras(pw, nav, tela, porta, l, tit0, aprovado=False):
             pg.go_back(wait_until='load', timeout=10000); como = 'voltar do aparelho'   # o voltar do aparelho (no site pode trocar de página)
             if sinal == '›': P.append(((APROVADO if aprovado else '') + nome, 'a tela de destino não tem "‹ voltar" em cima (regra 16)'))
         pg.wait_for_timeout(1100)
-        t = pg.evaluate(planta.TITULO); y1 = pg.evaluate('()=>scrollY'); b.close()
+        t = pg.evaluate(retrato.TITULO); y1 = pg.evaluate('()=>scrollY'); b.close()
         if t != tit0: P.append((nome, 'o voltar (%s) foi para "%s", não para "%s"' % (como, t, tit0)))
         elif abs(y1 - y0) > 60: P.append((nome, 'o voltar não volta ao mesmo ponto (rolagem %d → %d)' % (y0, y1)))
     elif faz == 'abre ali' and sinal in ('⌄', '⌃'):   # só a dobra (⌄) tem de fechar no 2º toque (regra 16); outro botão que mostra algo ali não
@@ -122,7 +122,7 @@ VE_CAMPO = r"""()=>{const c=document.activeElement;if(!c||!c.matches('input,text
 def gestos(pw, nav, tela, porta, lig):
     """Rolar com o dedo (a página rola, a barra de baixo fica no lugar, nada rola de lado) e o teclado subindo (o campo e o "Salvar" continuam à vista)."""
     P = []
-    b, pg = planta._abre_tela(pw, tela, planta.setor(tela)['tema_base'], porta, navegador=nav)
+    b, pg = retrato._abre_tela(pw, tela, retrato.setor(tela)['tema_base'], porta, navegador=nav)
     a = pg.evaluate(ROLA); W, H = pg.viewport_size['width'], pg.viewport_size['height']
     dedo.arrasta(pg, W // 2, int(H * 0.7), int(H * 0.2))   # o dedo arrastando para cima
     pg.wait_for_timeout(700); d = pg.evaluate(DEPOIS_ROLA); b.close()
@@ -131,7 +131,7 @@ def gestos(pw, nav, tela, porta, lig):
     if d['x'] or d['largura'] > W + 1: P.append(('a tela', 'rola de lado (passa da largura: %d de %d px)' % (d['largura'], W)))
     for l in lig:
         if not l['faz'].startswith('abre a janela de baixo'): continue
-        b, pg = planta._abre_tela(pw, tela, planta.setor(tela)['tema_base'], porta, navegador=nav); dedo.toque(pg, l['i']); pg.wait_for_timeout(1000)
+        b, pg = retrato._abre_tela(pw, tela, retrato.setor(tela)['tema_base'], porta, navegador=nav); dedo.toque(pg, l['i']); pg.wait_for_timeout(1000)
         if pg.evaluate(CAMPO):
             pg.set_viewport_size({'width': W, 'height': int(H * 0.55)}); pg.wait_for_timeout(600)   # o teclado do Android ocupa ~45% da tela
             v = pg.evaluate(VE_CAMPO)

@@ -31,7 +31,7 @@
    ]
   },
   {
-   "etapa": "plantas válidas (aprovação na lista viva)",
+   "etapa": "retratos válidos (aprovação na lista viva)",
    "estado": "ok",
    "itens": [
     "teste-fornecedores: aprovada",
@@ -39,7 +39,7 @@
    ]
   },
   {
-   "etapa": "comparador (app × planta)",
+   "etapa": "comparador (app × retrato)",
    "estado": "ok",
    "itens": []
   },
@@ -395,7 +395,7 @@
    ]
   },
   {
-   "etapa": "mapa: lugar sem planta aprovada",
+   "etapa": "mapa: lugar sem retrato aprovado",
    "estado": "FALHA",
    "itens": [
     " [inicio]",
@@ -569,14 +569,14 @@
    "etapa": "Android emulado (success)",
    "estado": "FALHA",
    "itens": [
-    "Preços › Regras (claro, Android): “Colchão · 13,0%” falta (está na planta, não está no app)",
-    "Preços › Regras (claro, Android): “G$ 2.919.150” falta (está na planta, não está no app)",
-    "Preços › Regras (claro, Android): “Colchão · 22,4%” sobra (está no app, não está na planta)",
-    "Preços › Regras (claro, Android): “G$ 2.881.800” sobra (está no app, não está na planta)",
-    "Preços › Regras (escuro, Android): “Colchão · 13,0%” falta (está na planta, não está no app)",
-    "Preços › Regras (escuro, Android): “G$ 2.919.150” falta (está na planta, não está no app)",
-    "Preços › Regras (escuro, Android): “Colchão · 22,4%” sobra (está no app, não está na planta)",
-    "Preços › Regras (escuro, Android): “G$ 2.881.800” sobra (está no app, não está na planta)",
+    "Preços › Regras (claro, Android): “Colchão · 13,0%” falta (está no retrato, não está no app)",
+    "Preços › Regras (claro, Android): “G$ 2.919.150” falta (está no retrato, não está no app)",
+    "Preços › Regras (claro, Android): “Colchão · 22,4%” sobra (está no app, não está no retrato)",
+    "Preços › Regras (claro, Android): “G$ 2.881.800” sobra (está no app, não está no retrato)",
+    "Preços › Regras (escuro, Android): “Colchão · 13,0%” falta (está no retrato, não está no app)",
+    "Preços › Regras (escuro, Android): “G$ 2.919.150” falta (está no retrato, não está no app)",
+    "Preços › Regras (escuro, Android): “Colchão · 22,4%” sobra (está no app, não está no retrato)",
+    "Preços › Regras (escuro, Android): “G$ 2.881.800” sobra (está no app, não está no retrato)",
     "Fornecedores · claro · letra 1.0 (Android) · texto pouco legível sobre o fundo (contraste) Compras e lotes, de cada distribuidora 3.75:1 (mínimo 4.5:1)",
     "Fornecedores · claro · letra 1.0 (Android) · texto pouco legível sobre o fundo (contraste) Faltam detalhar 343 3.25:1 (mínimo 4.5:1)",
     "Fornecedores · claro · letra 1.0 (Android) · L3 espaço fora de 8/16/24/32/48 main 12 px",

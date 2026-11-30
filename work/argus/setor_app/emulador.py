@@ -1,14 +1,14 @@
 # ARGUS · setor App · o emulador Android do GitHub (de graça: o repositório é público). Dispara o workflow argus-android, espera,
-# busca o resultado no ramo argus-android-<tema> e compara com as plantas:
-#   letra 1×  → comparador (app no Android × planta), com a tolerância do Android (as letras do Android desenham ±2 px diferente)
+# busca o resultado no ramo argus-android-<tema> e compara com os retratos:
+#   letra 1×  → comparador (app no Android × retrato), com a tolerância do Android (as letras do Android desenham ±2 px diferente)
 #   1,15× e 1,3× → medidor de família (o texto cabe? quebra? corta?) com a letra de verdade do Android
 #   e as barras do APK: a altura útil da tela no Android.
 import os, sys, json, time, subprocess, glob
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import compara, familia, planta, tempo, github
+import compara, familia, retrato, tempo, github
 TOL_ANDROID = 2.0
 from github import R, REPO, gh, sobe_versao, espera
-def dispara(pasta='work/argus/plantas/app', ref='main'): return github.dispara('argus-android.yml', ref, pasta=pasta)
+def dispara(pasta='work/argus/retratos/app', ref='main'): return github.dispara('argus-android.yml', ref, pasta=pasta)
 def busca(destino='/tmp/argus_android'):
     os.makedirs(destino, exist_ok=True)
     for tema in ('claro', 'escuro'):
@@ -16,15 +16,15 @@ def busca(destino='/tmp/argus_android'):
         subprocess.run(['git', '-C', R, 'fetch', '-q', 'origin', 'argus-android-' + tema], capture_output=True)
         subprocess.run(['git', '-C', R, 'worktree', 'add', '-f', '--detach', d, 'FETCH_HEAD'], capture_output=True)
     return destino
-def compara_tudo(destino, plantas_dir, gravar=False):
-    """gravar=True: guarda nas plantas, como DEFEITOS CONHECIDOS (motor/conhecidos.py), o que esta rodada do Android acha hoje."""
-    import conhecidos, planta
+def compara_tudo(destino, retratos_dir, gravar=False):
+    """gravar=True: guarda nos retratos, como DEFEITOS CONHECIDOS (motor/conhecidos.py), o que esta rodada do Android acha hoje."""
+    import conhecidos, retrato
     out = {'barras': [], 'comparador': [], 'medidor': [], 'regra_x_aprovado': [], 'tempo': [], 'faltou': []}
     for f in glob.glob(os.path.join(destino, '*', 'info-*.json')):
         i = json.load(open(f))
         if i.get('conectado') is False: out['faltou'].append('%s letra %s: o aparelho estava SEM INTERNET (o app mostra a faixa) — tudo desta rodada não vale' % (i['tema'], i['letra']))
         out['barras'].append('%s letra %s: tela útil %s × %s (aparelho %s × %s, %s pontos/pixel)' % (i['tema'], i['letra'], *i['tela_css']))
-    for pf in sorted(glob.glob(os.path.join(plantas_dir, '*.json'))):
+    for pf in sorted(glob.glob(os.path.join(retratos_dir, '*.json'))):
         pl = json.load(open(pf)); novos = set()
         for tema in ('claro', 'escuro'):
             for letra in ('1.0', '1.15', '1.3'):
@@ -42,7 +42,7 @@ def compara_tudo(destino, plantas_dir, gravar=False):
                     ruins = [(a, b) for a, b, *_ in D if b.startswith(('falta', 'sobra', 'desenho', 'cor', 'fundo', 'borda'))]; igual = not ruins
                     out['comparador'] += ['%s (%s, Android): %s %s' % (pl['tela'], tema, a, b) for a, b in ruins]
                     out.setdefault('informacao', []).extend('%s (%s, Android): %s %s' % (pl['tela'], tema, a, b) for a, b, *_ in D if not b.startswith(('falta', 'sobra', 'desenho', 'cor', 'fundo', 'borda')))
-                # a mesma regra do simulador (setor_app/porta.py): app igual à planta → o achado é do APROVADO; na letra maior, só o NOVO é falha
+                # a mesma regra do simulador (setor_app/porta.py): app igual ao retrato → o achado é do APROVADO; na letra maior, só o NOVO é falha
                 for x in familia.mede_tela('%s · %s · letra %s (Android)' % (pl['tela'], tema, letra), e['familia']):
                     k = (x[0], x[2], x[3] if len(x) > 3 else ''); txt = '%s · %s %s %s' % (x[1], x[0], x[2], k[2])
                     if igual and letra == '1.0': base.add(k); out['regra_x_aprovado'].append(txt)
@@ -60,30 +60,30 @@ def compara_tudo(destino, plantas_dir, gravar=False):
                     for n, ms in T['toques']:
                         if ms >= 15000: out['tempo'].append('%s (Android, loja cheia): toque em "%s": a tela não parou de mudar em 15 s' % (pl['tela'], n[:30]))
                         elif ms > tempo.TOQUE_MS: out['tempo'].append('%s (Android, loja cheia): toque em "%s" levou %d ms (limite %d)' % (pl['tela'], n[:30], ms, tempo.TOQUE_MS))
-        if gravar: pl.setdefault('conhecidos', {})['android'] = sorted(novos); planta.salva(pl)
+        if gravar: pl.setdefault('conhecidos', {})['android'] = sorted(novos); retrato.salva(pl)
     return out
-def letra_igual(pw, destino, plantas_dir):
+def letra_igual(pw, destino, retratos_dir):
     """A letra grande do simulador (motor/js/letra.js) × a do Android de verdade: o mesmo texto tem de ter o mesmo tamanho de letra
     (até 0,5 px). É a trava de que a imitação continua igual ao celular."""
-    import planta, sim
+    import retrato, sim
     out = []; nav = sim.navegador(pw)
     try:
-        for pf in sorted(glob.glob(os.path.join(plantas_dir, '*.json'))):
-            pl = json.load(open(pf)); tela = planta.tela_de(pl)
+        for pf in sorted(glob.glob(os.path.join(retratos_dir, '*.json'))):
+            pl = json.load(open(pf)); tela = retrato.tela_de(pl)
             for letra in ('1.15', '1.3'):
                 f = os.path.join(destino, 'escuro', '%s-escuro-%s.json' % (pl['id'], letra))
                 if not os.path.exists(f): out.append('%s · letra %s: o Android não trouxe' % (pl['tela'], letra)); continue
                 e = json.load(open(f))
-                try: b, pg = planta._abre_tela(pw, tela, 'escuro', None, navegador=nav, letra=float(letra))
-                except planta.NaoAbre as x: out.append('%s · letra %s: não conferido — %s' % (pl['tela'], letra, x)); continue   # uma tela que não abre não derruba as outras
-                s_ = pg.evaluate(planta.COLETA); b.close()
+                try: b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav, letra=float(letra))
+                except retrato.NaoAbre as x: out.append('%s · letra %s: não conferido — %s' % (pl['tela'], letra, x)); continue   # uma tela que não abre não derruba as outras
+                s_ = pg.evaluate(retrato.COLETA); b.close()
                 tam = lambda L: {p['texto']: float(p['letra'][0][:-2]) for p in L if p['tipo'] == 'texto' and p['texto'] and p['letra'][0].endswith('px')}
                 a, s2 = tam(e['pecas']), tam(s_)
                 out += ['%s · letra %s: "%s" Android %.1f px, simulador %.1f px' % (pl['tela'], letra, t[:30], a[t], s2[t]) for t in a if t in s2 and abs(a[t] - s2[t]) > 0.5]
     finally: nav.close()
     return out
 if __name__ == '__main__':
-    pasta = sys.argv[1] if len(sys.argv) > 1 else 'work/argus/plantas/app'
+    pasta = sys.argv[1] if len(sys.argv) > 1 else 'work/argus/retratos/app'
     ref, c = sobe_versao(); rid = dispara(pasta, ref); print('workflow', rid, 'versão', c[:9], flush=True); print('terminou:', espera(rid), flush=True)
     res = compara_tudo(busca(), os.path.join(R, pasta)); json.dump(res, open('/tmp/argus_android.json', 'w'), ensure_ascii=False, indent=1)
     for k, v in res.items(): print('%s: %d' % (k, len(v))); [print('   ', x) for x in v[:12]]

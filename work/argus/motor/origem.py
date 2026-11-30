@@ -1,9 +1,9 @@
-# ARGUS · achar a versão onde o erro NASCEU (regra 12a: a causa, não só o lugar). Quando o app difere da planta numa tela, o Argus
+# ARGUS · achar a versão onde o erro NASCEU (regra 12a: a causa, não só o lugar). Quando o app difere do retrato numa tela, o Argus
 # volta nas versões do código (as que mexeram no app) e acha, por busca binária, a primeira que já tinha a diferença — com data,
 # sessão e o que ela mudou. Usa a mesma cópia do esboço (motor/esboco.py) e o mesmo comparador (motor/compara.py).
 import os, sys, subprocess
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A)); sys.path.insert(0, os.path.join(A, 'motor'))
-import esboco, planta, compara
+import esboco, retrato, compara
 def versoes(desde=None, ate='HEAD', limite=200):
     """As versões que mexeram no app (src/, www/, build.js), da mais antiga para a mais nova."""
     rng = ('%s..%s' % (desde, ate)) if desde else ate
@@ -13,8 +13,8 @@ def info(c):
     return subprocess.run(['git', '-C', R, 'show', '-s', '--format=%h · %ad · %s', '--date=format:%d/%m %H:%M', c], capture_output=True, text=True).stdout.strip()
 def tem_diferenca(pw, pl, c, tema=None, porta=8838):
     www = esboco.prepara('_origem', base=c); esboco.serve(www, porta)
-    tela = planta.tela_de(pl); tema = tema or planta.setor(tela)['tema_base']
-    b, pg = planta._abre_tela(pw, tela, tema, porta); app = pg.evaluate(planta.COLETA); b.close()
+    tela = retrato.tela_de(pl); tema = tema or retrato.setor(tela)['tema_base']
+    b, pg = retrato._abre_tela(pw, tela, tema, porta); app = pg.evaluate(retrato.COLETA); b.close()
     return bool(compara.compara(pl['temas'][tema]['pecas'], app))
 def nasceu(pw, pl, tema=None, desde=None):
     """Devolve (versão onde nasceu, a anterior sem a diferença) ou (None, motivo)."""

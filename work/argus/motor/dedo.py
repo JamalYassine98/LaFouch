@@ -23,7 +23,7 @@ def toca_xy(m, x, y, toque=True):
             m.envia('Input.dispatchMouseEvent', {'type': t, 'x': x, 'y': y, 'button': 'left', 'clickCount': 1}); m.espera(30)
 def toque(m, i):
     """Toca o botão i da lista do que se pode tocar. Devolve None (não achou), {'coberto': nome} (outra coisa por cima: o dedo
-    pega ela, como no celular) ou {'x','y'}. O retrato de antes fica guardado na página para DEPOIS dizer o que o toque fez."""
+    pega ela, como no celular) ou {'x','y'}. O instante de antes fica guardado na página para DEPOIS dizer o que o toque fez."""
     m = mao(m); r = m.ev(ALVO, i)
     if r: toca_xy(m, r['x'], r['y'], r.get('toque', True))
     return r

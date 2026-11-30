@@ -8,9 +8,9 @@ Hoje (a trocar no lugar, sem emenda):
 
 Proposta:
 
-> 20. **Site:** atualizar SITE-COMO-FUNCIONA → versão (`date +%s` no version.json e no index.html) → commit do catalogo (sem push) → Argus: `python3 work/argus/setor_site/porta.py completa` até **SELO DADO** (~30 min: conferências do site, plantas aprovadas em todas as temáticas/letras/línguas, toques, medidor, mapa, nuvem no emulador do Firebase) → `python3 work/argus/motor/selo.py site` ok → push do catalogo → `node build.js` aqui e subir www/loja/. A cada passo da implementação: `porta.py rapida`.
+> 20. **Site:** atualizar SITE-COMO-FUNCIONA → versão (`date +%s` no version.json e no index.html) → commit do catalogo (sem push) → Argus: `python3 work/argus/setor_site/porta.py completa` até **SELO DADO** (~30 min: conferências do site, retratos aprovados em todas as temáticas/letras/línguas, toques, medidor, mapa, nuvem no emulador do Firebase) → `python3 work/argus/motor/selo.py site` ok → push do catalogo → `node build.js` aqui e subir www/loja/. A cada passo da implementação: `porta.py rapida`.
 >
-> 21. **App:** subir lafouch-vNNN no www/sw.js JUNTO com docs/novidades.json → commit (sem push) → Argus: `python3 work/argus/setor_app/porta.py completa` até **SELO DADO** (inclui tests/run.py, as plantas aprovadas, o Android emulado e a nuvem) → `python3 work/argus/motor/selo.py app` ok → fotos comparadas e "OK ESBOCO" (1b) → push em main. A cada passo da implementação: `porta.py rapida`. APK e Windows só quando o dono pedir: …
+> 21. **App:** subir lafouch-vNNN no www/sw.js JUNTO com docs/novidades.json → commit (sem push) → Argus: `python3 work/argus/setor_app/porta.py completa` até **SELO DADO** (inclui tests/run.py, os retratos aprovados, o Android emulado e a nuvem) → `python3 work/argus/motor/selo.py app` ok → fotos comparadas e "OK ESBOCO" (1b) → push em main. A cada passo da implementação: `porta.py rapida`. APK e Windows só quando o dono pedir: …
 
 Por que a ordem muda: o selo vale só para UM commit. Antes, a versão era trocada depois da conferência, e o que subia não era o que tinha sido conferido. Agora a versão entra no commit, o Argus confere esse commit, e só ele sobe.
 
@@ -18,4 +18,4 @@ O que sai junto, se aprovado: work/fiscal/argus.py, fiscal.py, provas.py, selos.
 
 Quem ainda usa (lido em 26/11, a conferir rodando antes de tirar): o kit de esboço (work/kit/kit.py) usa centro.js e sobre.js; o comparador da SITE (work/s430/comparador/compara.py) usa mede.js; work/fiscal/fiscal.py usa mede.py. Esses passam a usar o motor do Argus no mesmo passo em que os antigos saem (nada fica pendurado).
 
-Enquanto o site não tiver plantas aprovadas, a porta do site não dá selo (falha "nenhuma planta do site aprovada"): as plantas do site vão ao dono em lote.
+Enquanto o site não tiver retratos aprovados, a porta do site não dá selo (falha "nenhum retrato do site aprovado"): os retratos do site vão ao dono em lote.

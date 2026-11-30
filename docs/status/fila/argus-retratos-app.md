@@ -1,0 +1,2 @@
+APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (retrato = hoje) e o Início (= esboço) o ESBOCO grava em seguida
+Retratos do app: (1) lote 1 — 6 telas iguais ao último aprovado (folhas work/argus/retratos/lotes/lote1_*.jpg); (2) MAPA das 24 telas do app (work/argus/retratos/lotes/mapa_app_1.jpg e _2.jpg, foto de hoje + estado do retrato). Para cada tela do mapa o dono diz: 'retrato = hoje' (não há aprovado diferente) ou qual aprovado falta nela (aí o retrato sai do esboço consolidado). Sem retrato aprovado, a porta não dá selo.

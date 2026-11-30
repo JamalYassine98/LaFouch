@@ -70,23 +70,23 @@ A.janela=()=>{const pc=A.fixos().filter(x=>{const r=x.getBoundingClientRect();re
 // volta = a camada tem "‹ voltar" em cima: é outra TELA (regra 16: lugar), não a janela de baixo (tarefa)
  const volta=[...j.querySelectorAll('button,a,[data-act]')].some(e=>A.vis(e)&&e.getBoundingClientRect().top<r.top+140&&A.voltar(e));
  return {el:j,tipo,volta,top:r.top,titulo:A.txt(j.querySelector('h1,h2,h3,b')||j).slice(0,60),fechar:bts.filter(t=>/^(×|✕|x|fechar)$/i.test(t)),salvar:bts.some(t=>/^salvar$/i.test(t)),campo:!!j.querySelector('input:not([type=checkbox]):not([type=hidden]),textarea')}};
-// O TOQUE (motor/dedo.py põe o dedo): A.alvo rola até o botão, tira o RETRATO de antes e diz onde pôr o dedo (o meio do botão).
+// O TOQUE (motor/dedo.py põe o dedo): A.alvo rola até o botão, tira o INSTANTE de antes e diz onde pôr o dedo (o meio do botão).
 // Se no meio do botão há outra coisa por cima, é ela que o dedo pega — como no celular: volta {coberto}.
 A.alvo=i=>{const e=A.tocaveis()[i];if(!e)return null;e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();
  const x=Math.min(innerWidth-2,Math.max(1,r.left+r.width/2)),y=Math.min(innerHeight-2,Math.max(1,r.top+r.height/2)),h=document.elementFromPoint(x,y);
- window.__argusAntes=A.retrato();window.__argusAntes.alvo=A.estado(e);const sy=scrollY;
+ window.__argusAntes=A.instante();window.__argusAntes.alvo=A.estado(e);const sy=scrollY;
  const toque=navigator.maxTouchPoints>0;if(h&&h!==e&&!e.contains(h))return {coberto:A.nome(h)||h.tagName.toLowerCase(),x,y,toque,sy};return {x,y,toque,sy}};   // sy = a rolagem de onde se toca
 // estado de um botão que se vê (escolhido, aberto, marcado)
 A.estado=e=>['aria-pressed','aria-selected','aria-expanded','aria-checked'].map(a=>e.getAttribute(a)||'').join(',')+(e.classList.contains('on')?',on':'')+(e.checked?',marcado':'');
 // caixas soltas por cima da tela que têm botões (menus), fora a janela de baixo e a barra de abas
 A.flutuantes=()=>{const L=[...document.querySelectorAll('body *')].filter(x=>{const c=getComputedStyle(x);if(c.position!=='fixed'&&c.position!=='absolute')return false;if(!A.vis(x)||A.nav(x)||A.painel(x)||x.closest('[data-argus]'))return false;
  const r=x.getBoundingClientRect();return r.width>=80&&r.height>=40&&r.width<innerWidth*0.95&&[...x.querySelectorAll(A.TOC)].some(A.vis)});return L.filter(x=>!L.some(o=>o!==x&&o.contains(x)))};
-// o RETRATO da tela: nome, estados dos botões, caixas soltas, janela e os textos que se veem
-A.retrato=()=>{const vist={},est={};for(const e of [...document.querySelectorAll(A.TOC+',[role=tab]')].filter(A.vis)){const n=A.nome(e);vist[n]=(vist[n]||0)+1;est[n+'#'+vist[n]]=A.estado(e)}
+// o INSTANTE da tela: nome, estados dos botões, caixas soltas, janela e os textos que se veem
+A.instante=()=>{const vist={},est={};for(const e of [...document.querySelectorAll(A.TOC+',[role=tab]')].filter(A.vis)){const n=A.nome(e);vist[n]=(vist[n]||0)+1;est[n+'#'+vist[n]]=A.estado(e)}
  const fx=A.fixos(),tx={};for(const e of document.querySelectorAll('body *')){if(!A.vis(e)||A.nav(e))continue;const t=A.own(e);if(t)tx[t]=fx.some(f=>f.contains(e))}   // tx[texto] = está numa camada presa (aviso)
  const j=A.janela();return {tit:A.titulo(),est,flut:A.flutuantes().map(A.txt),jan:j&&!j.volta?j.titulo:null,tela:j&&j.volta?j.titulo:null,janTop:j?j.top:0,cima:A.porCima(),tx}};
-// O QUE O TOQUE FEZ: o retrato de agora contra o de antes do toque
-A.depois=()=>{const a=window.__argusAntes;if(!a)return 'não achado';const d=A.retrato();
+// O QUE O TOQUE FEZ: o instante de agora contra o de antes do toque
+A.depois=()=>{const a=window.__argusAntes;if(!a)return 'não achado';const d=A.instante();
  // janela de baixo deixa a tela de trás à vista em cima; o que sobe cobrindo tudo e troca o endereço é outra tela
  if(d.jan!==null&&d.jan!==a.jan&&d.janTop>innerHeight*0.08)return 'abre a janela de baixo: '+d.jan;   // (antes do endereço: no site, abrir a peça também troca o endereço)
  const m=d.flut.filter(t=>!a.flut.includes(t));if(m.length)return 'abre o menu: '+m[0].slice(0,50);
@@ -109,7 +109,7 @@ A.vigia=()=>{const st={t0:RT.now()};st.ult=st.t0;st.mo=new MutationObserver(()=>
 // a tela parada muda sozinha? quantas mudanças em ms milissegundos sem ninguém tocar (laço que nunca para = bateria e lentidão)
 A.sozinha=ms=>new Promise(res=>{let n=0;const mo=new MutationObserver(L=>{n+=L.length});mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});RT.st(()=>{mo.disconnect();res(n)},ms)});
 A.parou=()=>new Promise(res=>{const st=window.__argusVigia;if(!st)return res(-1);const fim=()=>{const n=RT.now();if(n-st.ult>=150||n-st.t0>15000){st.mo.disconnect();res(Math.round(st.ult-st.t0))}else RT.st(fim,30)};RT.st(fim,30)});
-// Passo de planta por NOME (estável: não depende da posição na lista; 28/11, plantas do lote 2). k = qual das iguais (0 = primeira).
+// Passo de retrato por NOME (estável: não depende da posição na lista; 28/11, retratos do lote 2). k = qual das iguais (0 = primeira).
 A.chaveNome=n=>(n||'').replace(/\d[\d.,]*/g,'#');   // números mudam com os dados (vendas, G$): o passo guarda o nome sem eles
 A.tocaNome=(n,k=0)=>{const c=A.chaveNome(n),e=A.tocaveis().filter(x=>A.chaveNome(A.nome(x))===c)[k];if(!e)return false;e.scrollIntoView({block:'center',behavior:'instant'});e.click();return true};
 A.altura=i=>{const e=A.tocaveis()[i];if(!e)return -1;return Math.round(A.bloco(e).getBoundingClientRect().height)};

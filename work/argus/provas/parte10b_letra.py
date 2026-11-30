@@ -3,12 +3,12 @@
 #  3 o app escreve 15 px de novo na mesma peça = 19,5 px outra vez
 import os, sys, json
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import planta
+import retrato
 from playwright.sync_api import sync_playwright
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
 with sync_playwright() as pw:
-    b, pg = planta._abre_tela(pw, {'nome': 'Início', 'passos': [], 'cenario': 'normal'}, 'escuro', None, letra=1.3)
+    b, pg = retrato._abre_tela(pw, {'nome': 'Início', 'passos': [], 'cenario': 'normal'}, 'escuro', None, letra=1.3)
     r = pg.evaluate("""async()=>{const z=()=>new Promise(r=>setTimeout(r,300)),d=document.createElement('div');d.innerHTML='<b style="font-size:15px">t</b>';document.body.appendChild(d);
       await z();const a=d.firstChild.style.fontSize;d.innerHTML=d.innerHTML;await z();const c=d.firstChild.style.fontSize;
       d.firstChild.style.fontSize='15px';await z();return [a,c,d.firstChild.style.fontSize]}""")

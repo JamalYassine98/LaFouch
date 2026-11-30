@@ -1,5 +1,5 @@
 # ARGUS · loja de teste fixa (Parte 0). Os dados do teste são do ARGUS (dados/loja_normal.json) — não dependem dos dados de
-# exemplo que vêm no código do app: se a APP mudar o exemplo, as plantas não mudam.
+# exemplo que vêm no código do app: se a APP mudar o exemplo, os retratos não mudam.
 # Formato = o MESMO que o app usa para guardar (o caminho de verdade de um usuário): localStorage['lafouch_demo_v1'] com o
 # estado leve, e o IndexedDB 'lafouch-fotos' › 'estado' › 'big' com as listas grandes (vendas, históricos).
 import json, os, copy

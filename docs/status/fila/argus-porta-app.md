@@ -5,4 +5,4 @@ SEM SELO · completa · 2026-11-30 14:41 · 2 falha(s) · 351.3 min · commit 16
 - aviso regra × aprovado (o dono decide; não trava) — Ajustes · Xiaomi 13T (dono) · claro · letra 1.0 · L3 espaço fora de 8/16/24/32/48 · ajGrp 18 px
 - FALHA tempo com a loja cheia — Câmbio: abrir com a loja cheia levou 16151 ms — 22% mais lento que o main nesta máquina (13227 ms)
 - aviso código morto (para o dono ver; não trava) — 2269 de 4261 funções nunca rodaram no passeio
-- FALHA Android emulado (success) — Ajustes (claro, Android): “12” falta (está na planta, não está no app)
+- FALHA Android emulado (success) — Ajustes (claro, Android): “12” falta (está no retrato, não está no app)

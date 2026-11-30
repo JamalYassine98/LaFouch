@@ -1,6 +1,6 @@
 // ARGUS · setor NUVEM · as REGRAS do banco no emulador do Firebase (o Firestore de verdade, só que vazio e local).
-// Para cada coleção da planta da nuvem (planta_nuvem.json) e cada pessoa — sem login, cliente, outra cliente, dono, dono falso
-// (uid certo e e-mail errado; e-mail certo e uid errado) — tenta ler um, listar, criar, mudar e apagar, e confere com a planta.
+// Para cada coleção do retrato da nuvem (retrato_nuvem.json) e cada pessoa — sem login, cliente, outra cliente, dono, dono falso
+// (uid certo e e-mail errado; e-mail certo e uid errado) — tenta ler um, listar, criar, mudar e apagar, e confere com o retrato.
 // Fecha por padrão: qualquer erro do emulador ou resposta inesperada é FALHA, nunca "ok".
 // Também prova a si mesmo: cópias do firestore.rules com um estrago de propósito têm de dar falha.
 // Uso (dentro de "firebase emulators:exec --only firestore"):  node regras.mjs <firestore.rules> <saida.json>
@@ -9,8 +9,8 @@ import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebas
 import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 
 const [, , ARQ_REGRAS, SAIDA] = process.argv;
-const PLANTA = JSON.parse(fs.readFileSync(new URL('./planta_nuvem.json', import.meta.url)));
-const DONO = PLANTA.dono;
+const RETRATO = JSON.parse(fs.readFileSync(new URL('./retrato_nuvem.json', import.meta.url)));
+const DONO = RETRATO.dono;
 const CLI = 'argusCliente1', OUTRA = 'argusCliente2';
 const PESSOAS = {
   'sem login': null,
@@ -22,7 +22,7 @@ const PESSOAS = {
 };
 const ACOES = ['get', 'list', 'create', 'update', 'delete'];
 
-// quem a planta deixa: 'todos' | 'dono' | 'dona_do_doc' (o documento testado da cliente tem o nome = uid dela)
+// quem o retrato deixa: 'todos' | 'dono' | 'dona_do_doc' (o documento testado da cliente tem o nome = uid dela)
 function pode(regra, acao, pessoa, idDoc) {
   if (regra === 'fechada') return false;
   const q = regra[acao] || [];
@@ -45,7 +45,7 @@ async function confere(regrasTexto, nome) {
   const env = await initializeTestEnvironment({ projectId: 'demo-argus-' + nome.replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 20), firestore: { rules: regrasTexto } });
   const R = [];
   try {
-    for (const [col, regra] of Object.entries(PLANTA.colecoes)) {
+    for (const [col, regra] of Object.entries(RETRATO.colecoes)) {
       // a cliente testa no documento dela (clientes/<uid>); as outras coleções num documento qualquer (posto de novo antes de cada tentativa)
       const id = col === 'clientes' ? CLI : 'argusDoc';
       for (const [quem, p] of Object.entries(PESSOAS)) {
@@ -92,11 +92,11 @@ for (const [nome, f] of ESTRAGOS) {
   if (t === regras) { out.estragos.push([nome, false, 'o estrago não coube nas regras de hoje (o texto mudou): refazer o estrago']); continue; }
   const r = await confere(t, nome);
   const vistos = r.filter((x) => !x[4]);
-  out.estragos.push([nome, vistos.length > 0, vistos.length + ' resultado(s) fora da planta' + (vistos[0] ? ' · ex.: ' + vistos[0].slice(0, 3).join(' · ') : '')]);
+  out.estragos.push([nome, vistos.length > 0, vistos.length + ' resultado(s) fora do retrato' + (vistos[0] ? ' · ex.: ' + vistos[0].slice(0, 3).join(' · ') : '')]);
 }
 fs.writeFileSync(SAIDA, JSON.stringify(out, null, 1));
 const falhas = out.regras.filter((x) => !x[4]);
-for (const x of falhas) console.log('FALHA  ' + x[0] + ' · ' + x[1] + ' · ' + x[2] + ' · a planta diz ' + (x[3] ? 'PODE' : 'NÃO PODE') + (x[5] ? ' · ' + x[5] : ''));
+for (const x of falhas) console.log('FALHA  ' + x[0] + ' · ' + x[1] + ' · ' + x[2] + ' · o retrato diz ' + (x[3] ? 'PODE' : 'NÃO PODE') + (x[5] ? ' · ' + x[5] : ''));
 for (const [n, v, d] of out.estragos) console.log((v ? 'ok     ' : 'FALHA  ') + 'estrago visto: ' + n + ' · ' + d);
-console.log('regras: ' + (out.regras.length - falhas.length) + '/' + out.regras.length + ' iguais à planta · estragos vistos: ' + out.estragos.filter((x) => x[1]).length + '/' + out.estragos.length);
+console.log('regras: ' + (out.regras.length - falhas.length) + '/' + out.regras.length + ' iguais ao retrato · estragos vistos: ' + out.estragos.filter((x) => x[1]).length + '/' + out.estragos.length);
 process.exit(falhas.length || out.estragos.some((x) => !x[1]) ? 1 : 0);

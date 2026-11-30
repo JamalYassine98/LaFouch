@@ -1,6 +1,6 @@
 {
  "nome": "ESBOCO",
- "agora": "troca planta → retrato (Argus, regras, mapa, Fila, sessão)",
+ "agora": "troca retrato → retrato (Argus, regras, mapa, Fila, sessão)",
  "arquivos": [
   "work/argus",
   "CLAUDE.md",
@@ -31,7 +31,7 @@
   },
   {
    "t": 1796055072.5930998,
-   "r": "Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; PLANTAS avisada"
+   "r": "Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; RETRATOS avisada"
   },
   {
    "t": 1796054742.614698,
@@ -39,7 +39,7 @@
   },
   {
    "t": 1796049878.0673816,
-   "r": "origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar plantas/site"
+   "r": "origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar retratos/site"
   },
   {
    "t": 1796049226.3941174,

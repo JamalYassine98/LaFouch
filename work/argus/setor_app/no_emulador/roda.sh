@@ -18,7 +18,7 @@ for L in 1.0 1.15 1.3; do
   A shell settings put system font_scale $L
   A shell am force-stop com.lafouch.app; sleep 2
   for i in $(seq 1 12); do A shell am start -W -n com.lafouch.app/.MainActivity && break; sleep 8; done; sleep 12
-  ARGUS_PLANTAS=$ARGUS_PLANTAS timeout 1500 python3 work/argus/setor_app/no_emulador/coleta.py $OUT $T $L || echo "coleta $T $L falhou"
+  ARGUS_RETRATOS=$ARGUS_RETRATOS timeout 1500 python3 work/argus/setor_app/no_emulador/coleta.py $OUT $T $L || echo "coleta $T $L falhou"
 done
 A shell settings put global http_proxy :0; A shell wm size reset; A shell wm density reset
 A logcat -d -t 8000 > $OUT/$T-logcat.txt

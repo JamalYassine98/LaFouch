@@ -1,10 +1,10 @@
-# ARGUS · o comparador (Parte 2): o app × a PLANTA aprovada, peça por peça, pelo que APARECE na tela (não pelo nome do código).
+# ARGUS · o comparador (Parte 2): o app × o RETRATO aprovado, peça por peça, pelo que APARECE na tela (não pelo nome do código).
 # Medida exata, escrita só aqui (um lugar só): posição e tamanho ±1 px; cor, fundo, borda, raio e letra iguais; ícone com o mesmo desenho.
 # Ruído: o app é aberto DUAS vezes; o que muda sozinho entre as duas aberturas não é escondido — vira "não conferido (muda sozinho)".
 # Deslocamento em cascata: se tudo dali para baixo desce N px, aparece UMA vez ("a partir de X, tudo desce N px").
 import os, sys
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import planta, aparelhos
+import retrato, aparelhos
 TOL = 1.0   # px
 BORDA_PONTOS = 0.0   # px; 0 = borda exata. No Android (setor_app/emulador.py) = 1: cada tela arredonda a borda para os PONTOS dela
                      # (PC 1 ponto por px, celular 3): 1,5 px vira 1 px num e 1,33 px no outro — o mesmo desenho (dono 30/11 07:22)
@@ -22,7 +22,7 @@ def _nome(p):
     if p['tipo'] == 'icone': return 'ícone'
     return '“%s”' % (p['texto'][:40] or p['tipo'])
 def _par(pl, ap):
-    """Junta cada peça da planta com a peça do app que é a MESMA coisa: mesmo tipo e mesmo texto (ícone: mesmo desenho), a mais perto."""
+    """Junta cada peça do retrato com a peça do app que é a MESMA coisa: mesmo tipo e mesmo texto (ícone: mesmo desenho), a mais perto."""
     livres = list(range(len(ap))); pares = []; faltam = []
     for i, p in enumerate(pl):
         ch = (lambda q: q['tipo'] == p['tipo'] and (q.get('icone', {}).get('geo') == p.get('icone', {}).get('geo') if p['tipo'] == 'icone' else q['texto'] == p['texto']))
@@ -34,12 +34,12 @@ def _par(pl, ap):
         livres.remove(j); pares.append((p, ap[j]))
     return pares, faltam, [ap[j] for j in livres]
 def compara(pl_pecas, app_pecas, ruido=()):
-    """Devolve a lista de diferenças [(peça, o que, planta, app, onde)] — vazia = igual à planta. onde = a caixa [x, y, l, a] da peça
-    no app (na planta, se ela falta no app): o relatório marca ali."""
+    """Devolve a lista de diferenças [(peça, o que, retrato, app, onde)] — vazia = igual ao retrato. onde = a caixa [x, y, l, a] da peça
+    no app (no retrato, se ela falta no app): o relatório marca ali."""
     D = []; pares, faltam, sobram = _par(pl_pecas, app_pecas)
     rz = set(ruido)
-    for p in faltam: D.append((_nome(p), 'falta (está na planta, não está no app)', p['caixa'], None, p['caixa']))
-    for q in sobram: D.append((_nome(q), 'sobra (está no app, não está na planta)', None, q['caixa'], q['caixa']))
+    for p in faltam: D.append((_nome(p), 'falta (está no retrato, não está no app)', p['caixa'], None, p['caixa']))
+    for q in sobram: D.append((_nome(q), 'sobra (está no app, não está no retrato)', None, q['caixa'], q['caixa']))
     desl = []
     for p, q in pares:
         if (p['tipo'], p['texto'], tuple(p['caixa'])) in rz: D.append((_nome(p), 'não conferido (muda sozinho no app)', None, None, q['caixa'])); continue
@@ -68,17 +68,17 @@ def ruido(a, b):
     rz = [(p['tipo'], p['texto'], tuple(p['caixa'])) for p, q in pares if p != q] + [(p['tipo'], p['texto'], tuple(p['caixa'])) for p in faltam]
     return rz
 def mesma_versao(pecas, de, para):
-    """A versão do app é DADO, não desenho: o número da versão gravado na planta vira o da versão conferida (a planta não
+    """A versão do app é DADO, não desenho: o número da versão gravado no retrato vira o da versão conferida (o retrato não
     precisa ser regravada a cada publicação; uma versão errada na tela continua aparecendo como diferença)."""
     if not de or not para or de == para: return pecas
     return [dict(p, texto=p['texto'].replace(de, para)) if p.get('texto') and de in p['texto'] else p for p in pecas]
 def confere(pw, pl, porta=None, temas=None):
-    """Abre o app (2× por tema, para achar ruído) e compara com a planta. Devolve {tema: [diferenças]}."""
+    """Abre o app (2× por tema, para achar ruído) e compara com o retrato. Devolve {tema: [diferenças]}."""
     out = {}
     for tema in (temas or list(pl['temas'])):
-        tela = planta.tela_de(pl)
+        tela = retrato.tela_de(pl)
         L = []
         for vez in (1, 2):
-            b, pg = planta._abre_tela(pw, tela, tema, porta, foto=True); import abrir; abrir.pronta_para_foto(pg); L.append(pg.evaluate(planta.COLETA)); v = pg.evaluate(planta.VERSAO); b.close()   # FOTO: tempo de mentira (dono 30/11 08:30)
+            b, pg = retrato._abre_tela(pw, tela, tema, porta, foto=True); import abrir; abrir.pronta_para_foto(pg); L.append(pg.evaluate(retrato.COLETA)); v = pg.evaluate(retrato.VERSAO); b.close()   # FOTO: tempo de mentira (dono 30/11 08:30)
         out[tema] = compara(mesma_versao(pl['temas'][tema]['pecas'], pl.get('versao_app'), v), L[0], ruido(L[0], L[1]))
     return out

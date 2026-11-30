@@ -84,7 +84,7 @@ def _caminho(x):
   return '' if x=='.' else x
 def cruza(x,y):
   """Dois caminhos se acusam se são o mesmo, ou se um está dentro do outro (pasta × subpasta/arquivo; conserto 30/11, recado
-  PLANTAS 10:52: 'plantas' e 'plantas/site' passavam). A raiz ('.' ou vazio) cruza com tudo."""
+  RETRATOS 10:52: 'retratos' e 'retratos/site' passavam). A raiz ('.' ou vazio) cruza com tudo."""
   x,y=_caminho(x),_caminho(y)
   return x==y or not x or not y or y.startswith(x+'/') or x.startswith(y+'/')
 def marcados(menos):

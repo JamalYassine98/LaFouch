@@ -1,11 +1,11 @@
 # ARGUS · prova da Parte 5 (setor App):
 #  1 modos do app: letra 1,3× aumenta o texto; PIN abre o app; com biometria a tecla da digital abre o app
 #  2 selo: só com rodada completa sem falha e autoprova ok, e só para o mesmo commit
-#  3 a porta (rodada indicada) com 2 plantas de TESTE marcadas como aprovadas: roda todas as etapas e decide (selo ou trava)
+#  3 a porta (rodada indicada) com 2 retratos de TESTE marcados como aprovados: roda todas as etapas e decide (selo ou trava)
 import os, sys, json, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app'))
-import planta, selo, abrir, loja, modos, porta, dedo
-planta.P_APP = os.path.join(A, 'plantas', 'teste'); planta.OBS = '/tmp/argus_obsoletos_teste5'; selo.D = '/tmp/argus_selos_teste5'   # as 2 plantas de TESTE do repositório (o emulador do GitHub lê as mesmas)
+import retrato, selo, abrir, loja, modos, porta, dedo
+retrato.P_APP = os.path.join(A, 'retratos', 'teste'); retrato.OBS = '/tmp/argus_obsoletos_teste5'; selo.D = '/tmp/argus_selos_teste5'   # os 2 retratos de TESTE do repositório (o emulador do GitHub lê as mesmas)
 from playwright.sync_api import sync_playwright
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     b, pg = abrir.abre(pw, cenario='biometria', antes=lambda p: p.add_init_script(modos.BIO)); dedo.toca_sel(pg, '#pinKb .pkBio'); pg.wait_for_timeout(1500)
     ab = pg.evaluate("()=>document.getElementById('lockScr').hidden"); b.close()
     ok('com biometria: a tecla da digital destrava', ab)
-    ok('plantas de teste no repositório (2)', len([f for f in os.listdir(planta.P_APP) if f.endswith('.json')]) == 2)
+    ok('retratos de teste no repositório (2)', len([f for f in os.listdir(retrato.P_APP) if f.endswith('.json')]) == 2)
 # 2 selo
 falso = {'falhas': 0, 'autoprova_ok': True, 'completa': True, 'resumo': 'teste'}
 selo.grava('app', falso); c1 = selo.confere('app')

@@ -3,8 +3,8 @@
 import os, sys, json, re, glob
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R0 = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app'))
-import abrir, planta, toques, familia, migracao, origem, esboco, sim, modos, porta, autoprova
-planta.P_APP = '/tmp/argus_plantas_teste6'; planta.OBS = '/tmp/argus_obsoletos_teste6'
+import abrir, retrato, toques, familia, migracao, origem, esboco, sim, modos, porta, autoprova
+retrato.P_APP = '/tmp/argus_retratos_teste6'; retrato.OBS = '/tmp/argus_obsoletos_teste6'
 from playwright.sync_api import sync_playwright
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
@@ -15,12 +15,12 @@ ok('um lugar só: nenhum arquivo Python repete o código de página (visível, t
 dup = [n for n in ('PERIGO_NOME', 'PERIGO =') if any(n in open(f).read() for f in py if not f.endswith('perigo.py'))]
 ok('um lugar só: a lista de botões de perigo existe só em motor/perigo.py', not dup, ', '.join(dup))
 tod = py + glob.glob(os.path.join(A, 'provas', '*.py')) + glob.glob(os.path.join(A, 'motor', 'js', '*.js'))
-# o caminho até a tela (passos: A.aba e planta.precos) é preparação, não conferência — é o único lugar que pode usar .click()
-dedo2 = [os.path.basename(f) for f in tod if not f.endswith(('dedo.py', 'parte6_ferramentas_novas.py')) and any(re.search(r"dispatchTouchEvent|dispatchMouseEvent|touchscreen\.|pg\.click\(|\.tap\(|\.click\(\)", ln) and 'A.aba=' not in ln and "data-id=%s]').click()" not in ln and "data-id=regras]').click()" not in ln for ln in open(f))]
+# o caminho até a tela (passos: A.aba, A.tocaNome e retrato.precos) é preparação, não conferência — é o único lugar que pode usar .click()
+dedo2 = [os.path.basename(f) for f in tod if not f.endswith(('dedo.py', 'parte6_ferramentas_novas.py')) and any(re.search(r"dispatchTouchEvent|dispatchMouseEvent|touchscreen\.|pg\.click\(|\.tap\(|\.click\(\)", ln) and 'A.aba=' not in ln and 'A.tocaNome=' not in ln and "data-id=%s]').click()" not in ln and "data-id=regras]').click()" not in ln for ln in open(f))]
 ok('um lugar só: todo toque passa pelo dedo (motor/dedo.py); nenhum clique por comando', not dedo2, ', '.join(dedo2))
-cam = [os.path.basename(f) for f in tod if not f.endswith(('planta.py', 'parte6_ferramentas_novas.py')) and "data-id=regras]').click()" in open(f).read()]
-ok('um lugar só: o caminho até os setores de Preços só em planta.precos', not cam, ', '.join(cam))
-REG = __import__('planta').precos('regras')
+cam = [os.path.basename(f) for f in tod if not f.endswith(('retrato.py', 'parte6_ferramentas_novas.py')) and "data-id=regras]').click()" in open(f).read()]
+ok('um lugar só: o caminho até os setores de Preços só em retrato.precos', not cam, ', '.join(cam))
+REG = __import__('retrato').precos('regras')
 with sync_playwright() as pw:
     nav = sim.navegador(pw)
     # 2 gestos (real + estrago)
@@ -45,10 +45,10 @@ with sync_playwright() as pw:
     ok('dados guardados pela versão publicada (%s) abrem iguais na versão nova' % velha[:9], not D, '; '.join('%s: %s → %s' % x for x in D))
     D2, _ = migracao.confere(pw, velha=autoprova.VERSAO_ANTIGA)
     ok('…e também os guardados pela v641', not D2, '; '.join('%s: %s → %s' % x for x in D2))
-    # 6 onde a diferença nasceu: planta gravada na v641 × versões até hoje
-    # planta de Preços gravada na v634; a v635 (591d7b2e8) refez Preços (escritório do Titan, 54) — o Argus tem de apontar essa versão
-    V634 = 'b651fbd9c'; www = esboco.prepara('_planta_v634', base=V634); pv = esboco.serve(www, 8836)
-    pl = planta.grava(pw, 'v634-precos', {'nome': 'Preços', 'passos': ["()=>__LF.inicioGo('prec')"], 'cenario': 'normal'}, porta=pv, com_ligacoes=False)
+    # 6 onde a diferença nasceu: retrato gravado na v641 × versões até hoje
+    # retrato de Preços gravado na v634; a v635 (591d7b2e8) refez Preços (escritório do Titan, 54) — o Argus tem de apontar essa versão
+    V634 = 'b651fbd9c'; www = esboco.prepara('_retrato_v634', base=V634); pv = esboco.serve(www, 8836)
+    pl = retrato.grava(pw, 'v634-precos', {'nome': 'Preços', 'passos': ["()=>__LF.inicioGo('prec')"], 'cenario': 'normal'}, porta=pv, com_ligacoes=False)
     v, ant = origem.nasceu(pw, pl, desde=V634)
     ok('onde nasceu: aponta a versão que refez Preços (v635, 591d7b2e8)', bool(v) and v.startswith('591d7b2e'), 'nasceu em %s · antes: %s' % (v, ant))
     nav.close()

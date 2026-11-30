@@ -1,7 +1,7 @@
 # ARGUS · prova da Parte 7d (setor NUVEM): os testes das funções rodam aqui e um teste quebrado de propósito é visto; a leitura
-# do resultado do emulador do Firebase fecha por padrão (sem resultado, regra fora da planta, estrago não visto, função que não
-# rodou no GitHub = falha); a planta da nuvem cobre todas as coleções que as regras e as funções usam.
-# Com --github, roda de verdade o emulador do Firebase no GitHub (uns 3 min) e exige: regras = planta e os 4 estragos vistos.
+# do resultado do emulador do Firebase fecha por padrão (sem resultado, regra fora do retrato, estrago não visto, função que não
+# rodou no GitHub = falha); o retrato da nuvem cobre todas as coleções que as regras e as funções usam.
+# Com --github, roda de verdade o emulador do Firebase no GitHub (uns 3 min) e exige: regras = retrato e os 4 estragos vistos.
 import os, sys, re, glob, json, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
 import seguranca as porta, github
@@ -22,21 +22,21 @@ ok('estrago: teste das funções quebrado é visto', q.get('teste-argus-estrago.
 base = {'run': 1, 'concl': 'success', 'regras': [['cupons', 'sem login', 'get', False, True, '']], 'estragos': [['x', True, '']], 'funcoes': [(n, '0') for n, _, _ in aqui]}
 F, _ = porta.resumo(aqui, base); ok('resultado limpo do GitHub = sem falha', not F, '; '.join(F))
 F, _ = porta.resumo(aqui, dict(base, regras=None, concl='failure')); ok('sem resultado do emulador = falha (não conferido)', F and 'não conferido' in F[0])
-F, _ = porta.resumo(aqui, dict(base, regras=[['cupons', 'sem login', 'get', False, False, 'leu']])); ok('regra fora da planta = falha', F and 'cupons' in F[0])
+F, _ = porta.resumo(aqui, dict(base, regras=[['cupons', 'sem login', 'get', False, False, 'leu']])); ok('regra fora do retrato = falha', F and 'cupons' in F[0])
 F, _ = porta.resumo(aqui, dict(base, estragos=[['cupons abertos', False, '0']])); ok('estrago não visto (conferidor cego) = falha', F and 'cego' in F[0])
 F, _ = porta.resumo(aqui, dict(base, funcoes=base['funcoes'][1:])); ok('teste de função que não rodou no GitHub = falha', F and 'não rodou' in F[0])
-# (3) a planta da nuvem cobre toda coleção das regras e das funções
-pl = json.load(open(os.path.join(A, 'setor_nuvem', 'planta_nuvem.json')))['colecoes']
+# (3) o retrato da nuvem cobre toda coleção das regras e das funções
+pl = json.load(open(os.path.join(A, 'setor_nuvem', 'retrato_nuvem.json')))['colecoes']
 regras = open(os.path.join(github.R, 'firestore.rules')).read()
 usadas = set(re.findall(r'match /(\w+)/\{', regras)) - {'databases'}
 for f in glob.glob(os.path.join(porta.FUNCOES, '*.js')):
     if not os.path.basename(f).startswith('teste-'): usadas |= set(re.findall(r"(?:collection|doc)\(['`](\w+)", open(f).read()))
 falta = sorted(usadas - set(pl))
-ok('a planta da nuvem cobre as %d coleções usadas (regras + funções)' % len(usadas), not falta, 'faltam: ' + ', '.join(falta))
+ok('o retrato da nuvem cobre as %d coleções usadas (regras + funções)' % len(usadas), not falta, 'faltam: ' + ', '.join(falta))
 # (4) de verdade, no GitHub (só com --github)
 if '--github' in sys.argv:
     gh = porta.no_github(); F, _ = porta.resumo(aqui, gh)
-    ok('GitHub: regras = planta da nuvem', gh['regras'] is not None and all(x[4] for x in gh['regras']), '%s resultados' % (len(gh['regras']) if gh['regras'] else 0))
+    ok('GitHub: regras = retrato da nuvem', gh['regras'] is not None and all(x[4] for x in gh['regras']), '%s resultados' % (len(gh['regras']) if gh['regras'] else 0))
     ok('GitHub: os 4 estragos de propósito vistos', gh['estragos'] and all(x[1] for x in gh['estragos']))
     ok('GitHub: todos os testes das funções passaram', not F, '; '.join(F)[:200])
 f = [n for n, c, _ in R if not c]

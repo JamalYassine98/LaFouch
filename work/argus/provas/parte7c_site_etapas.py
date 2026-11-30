@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     ok('camadas: o defeito de 25/11 (menu e peça sem fundo) é visto no site de antes do conserto', tem(rc, 'camadas · Peça', etapas.ACH) and tem(rc, 'camadas · Menu', etapas.ACH))
     r = etapas.roda(pw, nav, so=['camadas'], porta=lfsite.serve(lfsite.monta('ef883de'), 8832))
     ok('camadas: o site de 19/11 (inteiro) passa', all(x[1] == etapas.OK for x in estados(r)), '; '.join(x[0] for x in estados(r) if x[1] != etapas.OK))
-    # os consertos (setor_site/consertos.py): hoje passam, e cada um é visto na versão de antes do conserto ou com o estrago plantado
+    # os consertos (setor_site/consertos.py): hoje passam, e cada um é visto na versão de antes do conserto ou com o estrago colocado
     for nome, _ in consertos.NOMES: ok('%s: o site de hoje passa' % nome, res.get(nome) and all(x[1] == etapas.OK for x in res[nome]), '; '.join('%s %s' % (x[1], x[0]) for x in res.get(nome, []) if x[1] != etapas.OK))
     for k, (nome, antes) in enumerate([('conserto: Esc = voltar', '4e9622f'), ('conserto: janela solta', '4b96bd1'), ('conserto: Destaque sem piscar', '17fc91b')]):
         rv = etapas.roda(pw, nav, so=[nome], porta=lfsite.serve(lfsite.monta(antes), 8840 + k))

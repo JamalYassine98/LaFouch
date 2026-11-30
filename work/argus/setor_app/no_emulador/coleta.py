@@ -1,6 +1,6 @@
 # ARGUS · setor App · roda DENTRO do Android emulado (GitHub), ligado ao WebView do APK pelo adb + CDP.
-# Usa os MESMOS códigos do simulador (motor/js/: base, relógio, planta, família, tempo) e a mesma loja de teste.
-# Para cada planta: abre a tela com a loja e o relógio parado, guarda as peças e o print real do Android; na letra 1× mede também
+# Usa os MESMOS códigos do simulador (motor/js/: base, relógio, retrato, família, tempo) e a mesma loja de teste.
+# Para cada retrato: abre a tela com a loja e o relógio parado, guarda as peças e o print real do Android; na letra 1× mede também
 # o tempo com a loja cheia (abrir e cada toque), porque no celular o app é mais lento que no simulador de PC.
 import os, sys, json, re, time, subprocess, urllib.request, glob, datetime
 B = os.path.dirname(os.path.abspath(__file__)); ARG = os.path.dirname(os.path.dirname(B)); sys.path.insert(0, os.path.join(ARG, 'motor'))
@@ -81,15 +81,15 @@ def abre(cen, passos, foto=False):
         anda(1000) if foto else parada()
     if foto: anda(500); ev(js('foto'))   # pronta para a foto (motor/js/foto.js)
     return ms
-pasta = os.environ.get('ARGUS_PLANTAS') or os.path.join(ARG, 'plantas', 'app')
-plantas = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(pasta, '*.json')))] or [{'id': 'inicio', 'tela': 'Início', 'passos': [], 'cenario': 'normal'}]
+pasta = os.environ.get('ARGUS_RETRATOS') or os.path.join(ARG, 'retratos', 'app')
+retratos = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(pasta, '*.json')))] or [{'id': 'inicio', 'tela': 'Início', 'passos': [], 'cenario': 'normal'}]
 json.dump({'tema': TEMA, 'letra': LETRA, 'tela_css': ev("()=>[innerWidth,innerHeight,screen.width,screen.height,devicePixelRatio]"), 'ua': ev("()=>navigator.userAgent"), 'conectado': ev("()=>navigator.onLine")},
           open(os.path.join(OUT, 'info-%s-%s.json' % (TEMA, LETRA)), 'w'))
-for pl in plantas:
+for pl in retratos:
     abre(pl.get('cenario') or 'normal', pl['passos'], foto=True)
-    if PASSOS_ERRO:   # a tela não chegou onde a planta diz: grava o motivo e NÃO fotografa a tela errada
+    if PASSOS_ERRO:   # a tela não chegou onde o retrato diz: grava o motivo e NÃO fotografa a tela errada
         json.dump({'id': pl['id'], 'tela': pl['tela'], 'passos_erro': list(PASSOS_ERRO)}, open(os.path.join(OUT, '%s-%s-%s.json' % (pl['id'], TEMA, LETRA)), 'w'), ensure_ascii=False); print('NÃO ABRE', pl['id'], PASSOS_ERRO[0], flush=True); continue
-    r = {'id': pl['id'], 'tela': pl['tela'], 'titulo': ev("()=>window.__argus.titulo()"), 'pecas': ev(js('planta')), 'familia': ev(js('familia')), 'versao': ev(js('versao'))}
+    r = {'id': pl['id'], 'tela': pl['tela'], 'titulo': ev("()=>window.__argus.titulo()"), 'pecas': ev(js('retrato')), 'familia': ev(js('familia')), 'versao': ev(js('versao'))}
     nome = '%s-%s-%s' % (pl['id'], TEMA, LETRA)
     open(os.path.join(OUT, nome + '.png'), 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)   # a foto É desta abertura (antes das de tempo)
     if LETRA == '1.0' and TEMA == 'escuro':   # tempo no Android, com a loja cheia

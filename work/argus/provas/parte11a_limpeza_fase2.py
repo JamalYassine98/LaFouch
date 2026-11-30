@@ -23,7 +23,7 @@ open(LISTA, 'w').write('- 30/11 · algo\n')
 def corte(texto_a, css=None, retrato=False, msg='corte'):
     escreve('src/a.js', texto_a)
     if css is not None: escreve('www/style.css', css)
-    if retrato: escreve('work/argus/plantas/app/x.json', '{}')
+    if retrato: escreve('work/argus/retratos/app/x.json', '{}')
     g('add', '-A'); g('commit', '-qm', msg)
 def roda(**k): return limpeza.confere_fase2('app', repo=REP, de='origin/main', lista=LISTA, cob=COB, base=BASE, aperta=False, **k)[0]
 def volta(): g('reset', '-q', '--hard', PUB)

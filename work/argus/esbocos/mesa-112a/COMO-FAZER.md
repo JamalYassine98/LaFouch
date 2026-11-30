@@ -5,4 +5,4 @@ saíram a conversa ("Falar com todos", balões, microfone), o EXEMPLO, Lições/
 retratos · "Todas as pendências ⌄" fechada com os urgentes · escritório de cada robô (título, retrato 72 px, papel, "aprende com
 o senhor"/"só informa", Pendências do setor). Fotos: `esboco_112a_claro.jpg` e `_escuro.jpg` (Mesa · Todas · Escritório · Notificações).
 Testado no simulador (claro e escuro): abre sem erro, nenhum "EXEMPLO" na tela. NÃO testado: aparelho real, tablet, PC.
-É desta pasta que nasce o Projeto da Mesa (PLANTAS).
+É desta pasta que nasce o Projeto da Mesa (RETRATOS).

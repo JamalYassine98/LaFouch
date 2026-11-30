@@ -3,7 +3,7 @@
  "tela": "Site",
  "passos": [
   "()=>window.__argus.aba(0)",
-  "()=>{if(!window.__argus.tocaNome(\"Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos\",0))throw new Error('planta: não achei '+\"Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos\")}"
+  "()=>{if(!window.__argus.tocaNome(\"Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos\",0))throw new Error('retrato: não achei '+\"Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos\")}"
  ],
  "cenario": "normal",
  "data": "2026-11-24T15:00:00-03:00",

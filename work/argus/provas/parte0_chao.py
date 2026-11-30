@@ -6,7 +6,7 @@ import abrir, loja, aparelhos
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageChops
 OUT = '/tmp/argus_p0'; os.makedirs(OUT, exist_ok=True)
-TELAS = [('Início', []), ('Preços › Regras', __import__('planta').precos('regras')),
+TELAS = [('Início', []), ('Preços › Regras', __import__('retrato').precos('regras')),
          ('Fornecedores', ["()=>__LF.inicioGo('lotes')"])]
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''))
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
                 if a.size != c.size: ok('igual 2× · %s · %s · %s' % (ap, tema, nome), False, 'tamanhos %s × %s' % (a.size, c.size)); continue
                 bb = ImageChops.difference(a, c).getbbox()
                 ok('igual 2× · %s · %s · %s' % (ap, tema, nome), bb is None, 'ruído em %s' % (bb,) if bb else '')
-    # autoprova: a mesma comparação TEM de acusar uma diferença de 1 ponto plantada de propósito
+    # autoprova: a mesma comparação TEM de acusar uma diferença de 1 ponto colocada de propósito
     fotos = []
     for vez in (1, 2):
         b, pg = abrir.abre(pw); pg.wait_for_timeout(600)

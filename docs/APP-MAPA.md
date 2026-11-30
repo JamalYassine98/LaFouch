@@ -11,7 +11,7 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 - **Quem implementa** abre a linha da tela e faz EXATAMENTE o esboço dela + as regras do §1.
 - **Quem confere** compara a foto com o esboço da linha.
 - **O índice do plano de 23/11** (`work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md`) aponta para cá. A cópia antiga dele está em obsoletos.
-- **O Argus lê este mapa** (`work/argus/motor/mapa.py`, desde 29/11). As plantas de 26/11 (`work/argus/plantas/app/`) são o app daquele dia ("planta = hoje"). A §6 diz quais erros cada uma guardou, e a porta avisa até a ESBOCO regravar a planta com o conserto.
+- **O Argus lê este mapa** (`work/argus/motor/mapa.py`, desde 29/11). Os retratos de 26/11 (`work/argus/retratos/app/`) são o app daquele dia ("retrato = hoje"). A §6 diz quais erros cada uma guardou, e a porta avisa até a ESBOCO regravar o retrato com o conserto.
 
 ## 1. Regras aprovadas que valem para TODAS as telas (aplicar sempre por cima do esboço da tela)
 | # | Regra | Esboço / onde está | Estado |
@@ -140,7 +140,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 
 ## 3b. Decisões pendentes do dono (anotadas, sem resposta ainda)
 - "Gerenciar grupo ›" abre janela de baixo (48a) × regra 16: o dono pediu o esboço da opção "sem ›" (29/11 16:20) → `work/argus/esbocos/gerenciar-grupo/`, Fila 109, esperando o dono.
-- Lote 1 das plantas (dono 25/11 08:13): ficam como hoje a bolinha amarela, Instagram sem ⌄, sem ★, sem rótulo FERRAMENTAS e "Contas" maiúscula — decidido; nada pendente.
+- Lote 1 dos retratos (dono 25/11 08:13): ficam como hoje a bolinha amarela, Instagram sem ⌄, sem ★, sem rótulo FERRAMENTAS e "Contas" maiúscula — decidido; nada pendente.
 
 ## 4. Não implementar (superados, reprovados, na gaveta) — tudo em work/obsoletos/
 - **Superados:** 55, 65d, 78, 97b, 99a, 99c, 99d (janela), 100 acetinado, 102, 96 v1–v4, 98 v1–v5, 49b/49c, 50, 74 (pelo 74r), 81c.
@@ -149,20 +149,20 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - **Os aprovados de 18–19/11 (132–150):** entraram no "implementar tudo" (v563–v624) ou foram trocados pelas varreduras 80–89 (23/11). O mapa antigo com eles está em `work/obsoletos/APP-MAPA-19-11.md`.
 
 ## 5. Argus (aprovado, por dentro do conferidor — não muda tela)
-- 30/11 09:16 (dono): nomes — **Retrato** = a planta de hoje (o app/site como está; trava se mudar) · **Projeto** = o esboço aprovado ainda não implementado (o Argus avisa "falta implementar"; implementado com OK ESBOCO, o Projeto vira Retrato). Refazer os Retratos velhos e fazer os Projetos de tudo que está aprovado: sessão PLANTAS (`work/argus/PROMPT-SETOR-PLANTAS.md`).
-- 30/11 08:30 (dono: "aprovado"): (1) letra grande — o Argus anota o valor como o navegador guardou (19.5px, não 19.50px), cresce UMA vez; (2) tempo de mentira (fake-timers, BSD) desde o primeiro instante na FOTO: relógio, temporizadores e animações do CSS só andam quando o Argus manda (abre e avança 3 s em passos de 0,1 s); relógio de verdade nos testes de tempo e toque; animação = avança 1 s, confere, avança; plantas que mexem sozinhas regravadas uma vez; (3) coleta do Android: resultado de cada passo gravado (passo que falha = não conferido com motivo), espera a tela parar (não 1,2 s fixo), sem internet por proxy morto (o aparelho segue "conectado", sem a faixa "sem internet").
+- 30/11 09:16 (dono): nomes — **Retrato** = a tela como está hoje (o app/site como está; trava se mudar) · **Projeto** = o esboço aprovado ainda não implementado (o Argus avisa "falta implementar"; implementado com OK ESBOCO, o Projeto vira Retrato). Refazer os Retratos velhos e fazer os Projetos de tudo que está aprovado: sessão RETRATOS (`work/argus/PROMPT-SETOR-RETRATOS.md`).
+- 30/11 08:30 (dono: "aprovado"): (1) letra grande — o Argus anota o valor como o navegador guardou (19.5px, não 19.50px), cresce UMA vez; (2) tempo de mentira (fake-timers, BSD) desde o primeiro instante na FOTO: relógio, temporizadores e animações do CSS só andam quando o Argus manda (abre e avança 3 s em passos de 0,1 s); relógio de verdade nos testes de tempo e toque; animação = avança 1 s, confere, avança; retratos que mexem sozinhas regravadas uma vez; (3) coleta do Android: resultado de cada passo gravado (passo que falha = não conferido com motivo), espera a tela parar (não 1,2 s fixo), sem internet por proxy morto (o aparelho segue "conectado", sem a faixa "sem internet").
 - 30/11 07:30: prova "borda com meio pixel" (border/outline/anel com número quebrado = FALHA) · borda comparada em pontos do aparelho no Android · relógio parado de verdade na FOTO e adiantado pelo Argus em passos nos testes de movimento · letra grande cresce UMA vez só (prova).
 - Toque de dedo (25/11 08:13: `work/argus/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `motor/mapa.py`) · versão montada (29/11, `setor_app/versao.py`).
 
 ## 5b. Ferramentas de hoje
-- Simulador e plantas: Argus (`work/argus/LEIA.md`; abrir o app: `work/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
+- Simulador e retratos: Argus (`work/argus/LEIA.md`; abrir o app: `work/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
 - Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
 - Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).
 
 ## S. SITE (lafouch.com) — o mesmo mapa, a parte do site
 O detalhe de cada bloco mora no "como fazer" da sessão (IDEIAS em `work/ideias/`, SITE em `work/s429/`). Aqui fica a linha do "certo" de cada página e para onde apontar.
 Como o código do site funciona: `docs/SITE-COMO-FUNCIONA.md` e `docs/ATLAS-SITE.md` (não repetem este mapa).
-No ar: site **1795685498** (catalogo 17f3e97, 26/11). Plantas do Argus: 59, do site de hoje (aprovadas 28/11 16:55; falta gravar o campo de aprovação — ver o "continuar daqui" da PLANTAS).
+No ar: site **1795685498** (catalogo 17f3e97, 26/11). Retratos do Argus: 59, do site de hoje (aprovadas 28/11 16:55; falta gravar o campo de aprovação — ver o "continuar daqui" da RETRATOS).
 
 ### S1. Ambiente e regras do site inteiro (o mais novo vale)
 | Regra | Último aprovado / onde | Estado |
@@ -204,7 +204,7 @@ No ar: site **1795685498** (catalogo 17f3e97, 26/11). Plantas do Argus: 59, do s
 | Prévias de link | 15c (rosé suave, só a foto) · esboço pronto — esperando o dono | esperando |
 | PC estilo Madë | 72 — **OBSOLETO** (dono 30/11 10:08): superado pela página da peça B1 e o topo aprovados; o PC é estudado de novo a partir do celular aprovado | obsoleto |
 | Ícone da conta no menu | centralizado (26/11 06:55) · `work/s429/icone-conta-menu/` | implementado, esperando o selo |
-| Ano Novo noite | o ícone da conta some do topo (achado da PLANTAS, 28/11) | conserto: esboço primeiro |
+| Ano Novo noite | o ícone da conta some do topo (achado da RETRATOS, 28/11) | conserto: esboço primeiro |
 | Desconto exato | sem cortar no milhar (NUVEM/dono 24/11) | esboço a fazer |
 | Presentes da data no site | pedido 23/11 11:02 (base: 99d do app; cartão de luxo do e-mail) | esboço a fazer |
 | Avaliações | v5 APROVADA (29/11 14:46) — está na linha da Página da peça; nunca avaliação inventada · **no Início: "Quem já usa" 20c APROVADO (30/11 06:57)** — depois de "Como fica no rosto" (antes de Para lojistas); carrossel de 3 a 5 blocos INTEIROS da largura da tela, um por vez, para em cada um, bolinhas da regra única, nunca passa sozinho (0 destacadas = sem bloco; 1 = sem bolinhas); cada bloco: nome · cidade → a frase (Inter 15, 40 a 160 letras, sem editar, na língua em que foi escrita) → o cartão da peça comprada (família do Início: folha pedra, nome e cor; tocar = a peça); sem estrelas, sem nota da loja, sem data, sem círculo de inicial; cada bloco uma peça DIFERENTE, de preferência fora das fileiras de cima; só avaliações verdadeiras marcadas "destacar" no app, com o sim da cliente para nome e cidade; PC: 3 blocos lado a lado · `work/ideias/20-avaliacoes/esboco-20c-avaliacoes-inicio.jpg` (inicio/aval-inicio.js) · **foto da cliente:** estudo à parte, depois dos fundamentos e regras (dono 30/11 10:08) | aprovado · implementar com a peça |
@@ -219,18 +219,18 @@ No ar: site **1795685498** (catalogo 17f3e97, 26/11). Plantas do Argus: 59, do s
 - **Preço do Lucien:** R$ 95 na página × R$ 125 na sacola e no Início (achado 29/11) — conserto por dentro: um preço só, o do cadastro.
 - **Fraunces:** no simulador o título do teste de leitura caiu numa letra de fora — conferir o carregamento da fonte (achado 29/11).
 
-## 6. Plantas do Argus × desvios abertos (o Argus lê ESTA tabela: `work/argus/motor/mapa.py`)
-As 26 plantas de `work/argus/plantas/app/` foram gravadas do app de 26/11 ("planta = hoje", dono 26/11 12:28). Onde a planta guardou um erro, ele está aqui.
+## 6. Retratos do Argus × desvios abertos (o Argus lê ESTA tabela: `work/argus/motor/mapa.py`)
+As 26 retratos de `work/argus/retratos/app/` foram gravadas do app de 26/11 ("retrato = hoje", dono 26/11 12:28). Onde o retrato guardou um erro, ele está aqui.
 **Como fecha um desvio:**
 1. A APP conserta (commit sem push) e manda as fotos.
 2. A ESBOCO confere as fotos com o esboço da linha da tela (§2) e dá o "OK ESBOCO Dxx".
-3. A ESBOCO regrava a planta desta tela com o app consertado (`planta.substitui`: a antiga vai para obsoletos) e tira o D desta tabela, no mesmo commit.
+3. A ESBOCO regrava o retrato desta tela com o app consertado (`retrato.substitui`: a antiga vai para obsoletos) e tira o D desta tabela, no mesmo commit.
 4. A APP roda a porta completa, recebe o selo e publica.
 
 Enquanto o D estiver aberto, a porta do app mostra o aviso "desvio aberto" e, se a tela mudar, avisa que a mudança precisa do OK da ESBOCO.
 A diferença continua FALHA (nada passa sozinho).
 
-| planta | tela | desvios abertos |
+| retrato | tela | desvios abertos |
 |---|---|---|
 | app-inicio | Início | D08 |
 | app-pendencias-notif | Pendências | D07 D01 D02 |
@@ -259,5 +259,5 @@ A diferença continua FALHA (nada passa sozinho).
 | app-catalogo-vendas-ajustes-do-catalogo | Catálogo › Ajustes do catálogo | — |
 | app-catalogo-vendas-ler-haste | Catálogo › Ler haste | — |
 
-**Telas com desvio e SEM planta** (o explorador do Argus já marca "lugar sem planta"; a planta nasce do app consertado, depois do OK ESBOCO):
+**Telas com desvio e SEM retrato** (o explorador do Argus já marca "lugar sem retrato"; o retrato nasce do app consertado, depois do OK ESBOCO):
 Regras (D05 D02) · Fornecedores (D02) · Histórico (D08) · Ajustes › Cópias e nuvem, Segurança, Atualização e a janela do backup (D06) · Adicionar e Chegou mercadoria (D04) · Ofertas.

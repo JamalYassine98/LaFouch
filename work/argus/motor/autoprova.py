@@ -1,20 +1,20 @@
 # ARGUS · autoprova de TODA rodada: antes de acreditar no resultado, o Argus prova que ainda enxerga.
-#  1 estragos numa cópia de uma planta (o comparador tem de ver cada um) · 2 defeitos plantados numa tela de verdade (o medidor tem
+#  1 estragos numa cópia de um retrato (o comparador tem de ver cada um) · 2 defeitos colocados numa tela de verdade (o medidor tem
 #  de ver cada um) · 3 uma versão ANTIGA do app, com erros que o dono já achou, tem de ser reprovada nesses erros ·
-#  4 o DEDO e o retrato (25/11): linha que só abre com o dedo, aba que troca, menu solto, botão que não faz nada, camada sem fundo
+#  4 o DEDO e o instante (25/11): linha que só abre com o dedo, aba que troca, menu solto, botão que não faz nada, camada sem fundo
 #  (o texto de baixo aparece através: o defeito do site em 25/11) · 5 a letra grande
 #  deixa o app descer a letra quando não cabe.
 # Se qualquer coisa não for vista, a rodada não vale (nada publica).
 import os, sys, copy
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import compara, familia, abrir, esboco, planta, toques, tempo
+import compara, familia, abrir, esboco, retrato, toques, tempo
 VERSAO_ANTIGA = '93f8886a1'   # APP v641 (24/11): erros conhecidos abaixo
 ERROS_ANTIGOS = [   # (tela, passos, regra que TEM de aparecer)
     ('Despesas', ["()=>__LF.inicioGo('desp')"], '"+" de adicionar não é o redondo'),
     ('Caixa', ["()=>__LF.inicioGo('caixa')"], '"+" de adicionar não é o redondo'),
 ]
-REG = __import__('planta').precos('regras')
-PLANTA_DEF = r"""()=>{const V=document.querySelector('.view:not([hidden])')||document.body;const col=V.querySelector('.cnt')||V;
+REG = __import__('retrato').precos('regras')
+RETRATO_DEF = r"""()=>{const V=document.querySelector('.view:not([hidden])')||document.body;const col=V.querySelector('.cnt')||V;
  const L=[...V.querySelectorAll('button')].filter(b=>b.getBoundingClientRect().width>=innerWidth*0.6);
  L[0].style.setProperty('min-height','40px','important');L[0].style.setProperty('height','40px','important');L[0].style.overflow='hidden';
  const add=h=>{const d=document.createElement('div');d.innerHTML=h;col.appendChild(d.firstElementChild)};
@@ -22,7 +22,7 @@ PLANTA_DEF = r"""()=>{const V=document.querySelector('.view:not([hidden])')||doc
  add('<p class="argusCt">Texto quase invisível</p>');const ct=col.lastElementChild;ct.style.setProperty('color',getComputedStyle(document.body).backgroundColor,'important');ct.style.setProperty('opacity','0.9','important');
  add('<div style="position:fixed;left:0;right:0;top:40vh;z-index:70;padding:0 24px"><p style="font-size:18px">Argus camada sem fundo por cima</p></div>');return 1}"""
 LARGA = "()=>{for(const e of [document.documentElement,document.body])e.style.setProperty('overflow-x','visible','important');const d=document.createElement('div');d.style.cssText='width:'+(innerWidth+300)+'px;height:10px';document.body.appendChild(d);return 1}"
-PLANTA_TOQUE = r"""()=>{const V=document.querySelector('.view:not([hidden])')||document.body;const col=V.querySelector('.cnt')||V;const d=document.createElement('div');d.id='agTeste';
+RETRATO_TOQUE = r"""()=>{const V=document.querySelector('.view:not([hidden])')||document.body;const col=V.querySelector('.cnt')||V;const d=document.createElement('div');d.id='agTeste';
  d.innerHTML='<button type="button" id="agDedo" aria-expanded="false" style="min-height:48px">Argus abre com o dedo</button><p id="agDedoC" hidden>Conteúdo que só o dedo abre</p>'+
  '<div><button type="button" class="agAba on" aria-pressed="true" style="min-height:48px">Argus aba 1</button><button type="button" class="agAba" aria-pressed="false" style="min-height:48px">Argus aba 2</button></div>'+
  '<div style="position:relative"><button type="button" id="agMenu" style="min-height:48px">Argus menu</button><div id="agMenuC" hidden style="position:absolute;left:0;top:50px;width:200px;padding:8px;background:#333;z-index:9"><button type="button" style="min-height:44px">Argus item 1</button><button type="button" style="min-height:44px">Argus item 2</button></div></div>'+
@@ -30,7 +30,7 @@ PLANTA_TOQUE = r"""()=>{const V=document.querySelector('.view:not([hidden])')||d
  const b=d.querySelector('#agDedo');b.addEventListener('pointerup',()=>{const c=d.querySelector('#agDedoC');c.hidden=!c.hidden;b.setAttribute('aria-expanded',String(!c.hidden))});   // só o dedo (sem clique)
  d.querySelectorAll('.agAba').forEach(a=>a.addEventListener('click',()=>d.querySelectorAll('.agAba').forEach(x=>{x.classList.toggle('on',x===a);x.setAttribute('aria-pressed',String(x===a))})));
  d.querySelector('#agMenu').addEventListener('click',()=>{d.querySelector('#agMenuC').hidden=false});return 1}"""
-PLANTA_SINAL = r"""()=>{const V=document.querySelector('.view:not([hidden])')||document.body;const col=V.querySelector('.cnt')||V;const d=document.createElement('div');d.id='agSinal';
+RETRATO_SINAL = r"""()=>{const V=document.querySelector('.view:not([hidden])')||document.body;const col=V.querySelector('.cnt')||V;const d=document.createElement('div');d.id='agSinal';
  const jan=()=>{const j=document.createElement('div');j.style.cssText='position:fixed;left:0;right:0;bottom:0;height:45vh;background:#222;z-index:50';j.innerHTML='<h2>Janela de teste</h2><button type="button" style="min-height:48px">Salvar</button>';document.body.appendChild(j)};
  d.innerHTML='<button type="button" id="agSeta" style="min-height:48px">Argus seta ›</button><button type="button" id="agDobra" style="min-height:48px">Argus dobra ⌄</button>'+
   '<button type="button" id="agTransp" style="min-height:48px">Argus abre sem fundo</button><button type="button" id="agCima" style="min-height:48px">Argus por cima</button><button type="button" id="agMais" style="min-height:48px;min-width:48px">+</button>'+
@@ -49,12 +49,12 @@ def roda(pw, nav=None, antiga=True):
     # 1 comparador
     b, pg = abrir.abre(pw, navegador=nav)
     for js in REG: pg.evaluate(js); pg.wait_for_timeout(1000)
-    app = pg.evaluate(planta.COLETA); d0 = pg.evaluate(familia.COLETA); a0 = {(x[0], x[2]) for x in familia.mede_tela('t', d0)}
-    pg.evaluate(PLANTA_DEF); pg.wait_for_timeout(400); d1 = pg.evaluate(familia.COLETA); b.close()
+    app = pg.evaluate(retrato.COLETA); d0 = pg.evaluate(familia.COLETA); a0 = {(x[0], x[2]) for x in familia.mede_tela('t', d0)}
+    pg.evaluate(RETRATO_DEF); pg.wait_for_timeout(400); d1 = pg.evaluate(familia.COLETA); b.close()
     txt = [i for i, p in enumerate(app) if p['tipo'] == 'texto' and p['texto'] and not p['fixo']]; ic = [i for i, p in enumerate(app) if p['tipo'] == 'icone']; k = txt[len(txt) // 2]
     for nome, f, esp in [('peça fora do lugar', lambda pl: pl[k]['caixa'].__setitem__(0, pl[k]['caixa'][0] + 2), 'posição'),
                          ('cor trocada', lambda pl: pl[k].__setitem__('cor', 'rgb(1, 2, 3)'), 'cor'),
-                         ('peça a menos no app', lambda pl: pl.append(dict(copy.deepcopy(pl[k]), texto='Peça da planta', caixa=[10, 10, 50, 20])), 'falta'),
+                         ('peça a menos no app', lambda pl: pl.append(dict(copy.deepcopy(pl[k]), texto='Peça do retrato', caixa=[10, 10, 50, 20])), 'falta'),
                          ('ícone com outro desenho', lambda pl: pl[ic[0]]['icone'].__setitem__('geo', pl[ic[0]]['icone']['geo'] + '|circle:cx=1'), 'desenho do ícone')]:
         pl = copy.deepcopy(app); f(pl); R.append(('comparador vê: ' + nome, any(esp in x[1] for x in compara.compara(pl, app))))
     # 2 medidor
@@ -64,13 +64,13 @@ def roda(pw, nav=None, antiga=True):
     # gestos: uma peça larga demais faz a tela rolar de lado — tem de ser visto
     tela = {'nome': 'Regras', 'passos': REG + [LARGA], 'cenario': 'normal'}
     R.append(('gestos vê: tela que rola de lado', any('rola de lado' in p[1] for p in toques.gestos(pw, nav, tela, None, []))))
-    # 4 o dedo e o retrato
-    tela = {'nome': 'Regras', 'passos': REG + [PLANTA_TOQUE], 'cenario': 'normal'}; _, lig = planta.ligacoes(pw, tela, None); faz = {l['nome']: l['faz'] for l in lig}
+    # 4 o dedo e o instante
+    tela = {'nome': 'Regras', 'passos': REG + [RETRATO_TOQUE], 'cenario': 'normal'}; _, lig = retrato.ligacoes(pw, tela, None); faz = {l['nome']: l['faz'] for l in lig}
     for nome, esp in ESPERA_TOQUE: R.append(('o dedo vê: "%s" → %s' % (nome, esp), faz.get(nome, '').startswith(esp)))
     nada = [l for l in lig if l['nome'] == 'Argus não faz nada']
     R.append(('toques vê: botão que não faz nada', bool(nada) and any('não faz nada' in p[1] for p in toques.regras(pw, nav, tela, None, nada[0], ''))))
     # 4b o sinal bate com o destino (regras 15 e 16) e as abas
-    tela = {'nome': 'Regras', 'passos': REG + [PLANTA_SINAL], 'cenario': 'normal'}; _, lig = planta.ligacoes(pw, tela, None)
+    tela = {'nome': 'Regras', 'passos': REG + [RETRATO_SINAL], 'cenario': 'normal'}; _, lig = retrato.ligacoes(pw, tela, None)
     for nome, esp in ESPERA_SINAL:
         l = [x for x in lig if x['nome'] == nome]
         R.append(('regras veem: "%s" → %s' % (nome, esp), bool(l) and any(esp in p[1] for p in toques.regras(pw, nav, tela, None, l[0], ''))))
@@ -101,13 +101,13 @@ def roda(pw, nav=None, antiga=True):
     if proprio: nav.close()
     import subprocess   # trava 26/11: o status rodado num ramo (a porta anota no fim) nunca publica o ramo no main
     R.append(('status no ramo não publica o ramo', subprocess.run(['python3', os.path.join(os.path.dirname(os.path.dirname(A)), 'tools', 'prova_status_ramo.py')], capture_output=True).returncode == 0))
-    import planta as _pl   # trava 28/11 (tarde): a tela que não abre pelos passos é FALHA, não exceção
-    _m = _pl.abre_ok(pw, {'tela': 'prova', 'passos': ["()=>{if(!window.__argus.tocaNome('Botão que não existe',0))throw new Error('planta: não achei Botão que não existe')}"], 'cenario': 'normal'})
+    import retrato as _pl   # trava 28/11 (tarde): a tela que não abre pelos passos é FALHA, não exceção
+    _m = _pl.abre_ok(pw, {'tela': 'prova', 'passos': ["()=>{if(!window.__argus.tocaNome('Botão que não existe',0))throw new Error('retrato: não achei Botão que não existe')}"], 'cenario': 'normal'})
     R.append(('tela que não abre vira FALHA (não quebra)', bool(_m) and 'não achei' in _m))
     import limpeza   # trava 28/11: cada tipo de piora da limpeza é pego
     M = limpeza.mede(); B = copy.deepcopy(M); f = next(iter(M['important']))
     M['duplas']['ACT.provaArgus'] = ['src/a.js:1', 'src/b.js:2']; M['important'][f] += 1; M['arquivos'].append('src/98z-s999.js')
     M['assuntos']['ultimas-unidades'].append('src/x.js'); M['assuntos_css']['.ulin'] += 1; M['frases']['Frase de prova do Argus'] = ['src/a.js', 'src/b.js']
     P = limpeza.compara(M, B)
-    R.append(('limpeza pega as 6 pioras plantadas', len(P) >= 7 and limpeza.compara(B, B) == []))
+    R.append(('limpeza pega as 6 pioras colocadas', len(P) >= 7 and limpeza.compara(B, B) == []))
     return all(v for _, v in R), R

@@ -121,15 +121,39 @@ def confere_bordas(arquivos, base=None):
 def grava_base_bordas(arquivos, base=None):
     json.dump(sorted(set((os.path.basename(f), s, r) for f in arquivos for s, r in bordas_quebradas(open(f, encoding='utf-8').read()))), open(base or BORDAS_BASE, 'w'), ensure_ascii=False, indent=0)
 
+import subprocess
+# ============ 7. PALAVRAS APOSENTADAS (dono 30/11 09:16): a palavra velha virou RETRATO (a tela como está) e PROJETO (o esboço aprovado) ============
+# Nenhuma volta no que é VIVO (o Argus, as regras, o mapa, a Fila, as ferramentas e os workflows). A história fica como foi escrita
+# (lista viva, memória, recados, work/sNNN, obsoletos). A sessão também mudou de nome: RETRATOS (dono 30/11 14:26).
+APOSENTADAS = [(re.compile(r'[Pp]lanta|PLANTA'), 'a palavra velha → retrato / projeto (dono 30/11 09:16)')]   # [aposentada]: a única linha que pode escrevê-la
+VIVO = ['work/argus', 'CLAUDE.md', 'docs/APP-MAPA.md', 'docs/status/cabecalho.md', 'docs/status/fila', 'docs/SITE-COMO-FUNCIONA.md', 'tools', '.github']
+HISTORIA = ('work/obsoletos/',)
+TEXTO = ('.py', '.js', '.mjs', '.md', '.json', '.yml', '.yaml', '.sh', '.txt', '.html', '.css', '.bat')
+def palavras_aposentadas(repo=R):
+    """[(arquivo, linha, palavra, motivo)] — o que é vivo e ainda usa uma palavra aposentada (nome de arquivo também conta)."""
+    fs = subprocess.run(['git', '-C', repo, 'ls-files'] + VIVO, capture_output=True, text=True).stdout.split(); out = []
+    for f in fs:
+        if f.startswith(HISTORIA): continue
+        for rx, mot in APOSENTADAS:
+            if rx.search(os.path.basename(f)): out.append((f, 0, rx.search(os.path.basename(f)).group(0), mot))
+        if not f.endswith(TEXTO): continue
+        try: T = open(os.path.join(repo, f), encoding='utf-8').read().split('\n')
+        except (OSError, UnicodeDecodeError): continue
+        for i, l in enumerate(T, 1):
+            if '[aposentada]' in l: continue
+            for rx, mot in APOSENTADAS:
+                m = rx.search(l)
+                if m: out.append((f, i, m.group(0), mot))
+    return out
+
 # ============ FASE 2 (dono 30/11 09:32, Parte 11a do PLANO-ARGUS): o que o commit APAGA ============
 # Antes de publicar, o que sai do código entre o publicado (origin/main) e o commit (HEAD) é cruzado com:
 #  a) a COBERTURA do explorador (o que RODOU no passeio do app, guardada por commit em dados/cobertura_app.json): apagar o que roda = FALHA;
 #     cobertura medida SEMPRE no relógio de verdade (o tempo de mentira da foto faria o código de temporizador parecer morto)
 #  b) a LISTA DE CORTES do dono: linhas da lista viva com "DONO: SAI" e os nomes entre crases — corte fora dela = FALHA (regra 12d)
 #  c) o BACKUP (regra 8): um ramo backup-AAAA-MM-DD-antes-<assunto> no GitHub que contém o publicado e NÃO o corte, e que monta (build.js)
-#  d) o corte não pode mexer nos Retratos (work/argus/plantas) no mesmo commit — senão a foto nova esconderia a diferença
+#  d) o corte não pode mexer nos Retratos (work/argus/retratos) no mesmo commit — senão a foto nova esconderia a diferença
 #  e) o número de testes (tests/run.py e provas do Argus) só sobe (catraca na foto de hoje)
-import subprocess
 LISTA = os.path.join(R, 'docs', 'FALTA-APROVAR-15-11.md'); COB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dados', 'cobertura_app.json')
 PROVAS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'provas')
 FONTES = {'app': ['src', 'functions', 'www/style.css', 'www/index.html', 'www/loja'], 'site': ['.']}   # www/app.js é montado do src/ (não conta)
@@ -202,8 +226,8 @@ def confere_fase2(setor='app', repo=None, de='origin/main', ate='HEAD', testes=N
             if n not in ok: F.append('corte fora da lista do dono: %s (falta "DONO: SAI `%s`")' % (n, n))
         b, prob = _backup(repo, de_sha, ate_sha)
         if prob: F.append(prob)
-        mexe = [f for f in _git(repo, 'diff', '--name-only', de_sha, ate_sha).split() if f.startswith('work/argus/plantas/')]
-        if mexe: F.append('o corte mexe nos Retratos no mesmo commit (%d arquivos de work/argus/plantas/) — foto nova esconderia a diferença' % len(mexe))
+        mexe = [f for f in _git(repo, 'diff', '--name-only', de_sha, ate_sha).split() if f.startswith('work/argus/retratos/')]
+        if mexe: F.append('o corte mexe nos Retratos no mesmo commit (%d arquivos de work/argus/retratos/) — foto nova esconderia a diferença' % len(mexe))
     B = json.load(open(base)) if os.path.exists(base) else {}; T = dict(B.get('testes', {}))
     agora = {'provas': provas_n()} | ({'run': testes} if testes is not None else {})
     for k, v in agora.items():

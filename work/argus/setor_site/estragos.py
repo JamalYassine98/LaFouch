@@ -6,7 +6,7 @@ import etapas
 PT_NO_ES = "document.addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.textContent='Você ganhou um presente';d.style.cssText='position:fixed;top:0;left:0;z-index:2147483647;background:#fff;color:#000;font-size:16px';document.body.appendChild(d)})"
 FOTO_QUEBRADA = "document.addEventListener('DOMContentLoaded',()=>{const i=document.createElement('img');i.src='/argus-nao-existe.png';i.style.cssText='position:fixed;top:0;right:0;width:60px;height:60px;z-index:2147483647';document.body.appendChild(i)})"
 SEM_SELO = "(()=>{const f=window.fetch;window.fetch=function(u,o){if(String(u).includes('cloudfunctions.net')&&o&&o.headers){o=Object.assign({},o,{headers:Object.assign({},o.headers)});delete o.headers['X-Firebase-AppCheck']}return f.call(this,u,o)}})()"
-# os consertos (setor_site/consertos.py): cada um tem de ser visto quando o defeito é plantado
+# os consertos (setor_site/consertos.py): cada um tem de ser visto quando o defeito é colocado
 SEM_FOTO_PECA = "document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#layer .modal img{visibility:hidden!important}';document.head.appendChild(s)})"
 CARTAO_VAZIO = "document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#home button .gt~* svg,#home button svg{visibility:hidden!important}';document.head.appendChild(s)})"
 ESC_SURDO = "window.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopImmediatePropagation()},true)"

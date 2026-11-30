@@ -1,5 +1,5 @@
-# ARGUS · setor SITE · as CONFERÊNCIAS PRÓPRIAS DO SITE (Parte 7c): o que a planta não enxerga — comportamento com dados, contas,
-# cupons, a conversa com a nuvem, o idioma, a rede e a página por dentro. O que a planta já confere (desenho, toques, janelas,
+# ARGUS · setor SITE · as CONFERÊNCIAS PRÓPRIAS DO SITE (Parte 7c): o que o retrato não enxerga — comportamento com dados, contas,
+# cupons, a conversa com a nuvem, o idioma, a rede e a página por dentro. O que o retrato já confere (desenho, toques, janelas,
 # família, contraste) NÃO se repete aqui. Cada conferência devolve [(nome, estado, detalhe)], estado = 'ok' | 'ACHADO' | 'não conferido'.
 # Tudo com o dedo de verdade (motor/dedo.py) e com a loja de teste do site; a nuvem é a de teste (setor_site/nuvem.py).
 import os, sys, re, json, time, urllib.robotparser

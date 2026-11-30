@@ -1,6 +1,6 @@
 # ARGUS · setor NUVEM · a segurança de verdade (a nuvem recusar o que é proibido), sem tocar na nuvem publicada.
 #   aqui:      os testes das funções (functions/teste-*.js) com o Node daqui — o que precisa de pacote que não há aqui fica para o GitHub
-#   no GitHub: o emulador do Firebase (.github/workflows/argus-nuvem.yml) — as regras do banco × a planta da nuvem, os 4 estragos
+#   no GitHub: o emulador do Firebase (.github/workflows/argus-nuvem.yml) — as regras do banco × o retrato da nuvem, os 4 estragos
 #              de propósito e de novo todos os testes das funções, com os pacotes instalados.
 # Fecha por padrão: o que não rodou é "não conferido" e trava a publicação da nuvem como uma falha.
 # Uso: python3 seguranca.py            (aqui + GitHub)
@@ -41,7 +41,7 @@ def resumo(aqui, gh=None):
         return F, AV
     if gh['regras'] is None: F.append('nuvem: o emulador do Firebase não devolveu resultado (workflow %s: %s) — não conferido' % (gh['run'], gh['concl']))
     else:
-        F += ['regras: %s · %s · %s — a planta diz %s%s' % (x[0], x[1], x[2], 'PODE' if x[3] else 'NÃO PODE', (' · ' + x[5]) if x[5] else '') for x in gh['regras'] if not x[4]]
+        F += ['regras: %s · %s · %s — o retrato diz %s%s' % (x[0], x[1], x[2], 'PODE' if x[3] else 'NÃO PODE', (' · ' + x[5]) if x[5] else '') for x in gh['regras'] if not x[4]]
         F += ['regras: o conferidor ficou cego para o estrago "%s" · %s' % (n, d) for n, v, d in gh['estragos'] if not v]
     gf = dict(gh['funcoes'])
     for n, e, d in aqui:   # o GitHub tem os pacotes: lá a palavra é final
@@ -55,7 +55,7 @@ if __name__ == '__main__':
     for n, e, d in aqui: print(e.ljust(14), n, ('· ' + d) if d else '')
     gh = None if '--aqui' in sys.argv else no_github()
     F, AV = resumo(aqui, gh)
-    if gh and gh['regras'] is not None: print('regras: %d/%d iguais à planta · estragos vistos %d/%d' % (sum(1 for x in gh['regras'] if x[4]), len(gh['regras']), sum(1 for x in gh['estragos'] if x[1]), len(gh['estragos'])))
+    if gh and gh['regras'] is not None: print('regras: %d/%d iguais ao retrato · estragos vistos %d/%d' % (sum(1 for x in gh['regras'] if x[4]), len(gh['regras']), sum(1 for x in gh['estragos'] if x[1]), len(gh['estragos'])))
     for l in F: print('FALHA ', l)
     for l in AV: print('aviso ', l)
     sys.exit(1 if F else 0)
