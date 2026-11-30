@@ -67,4 +67,11 @@ Por quê: a limpeza de 19/11 e a do site (29/11, 650 linhas) apagaram código es
 - **11b · selo obrigatório (a "ligação no publicar" da Parte 8, nunca feita):** o selo passa a ser publicado junto do commit (forma a desenhar: marca no git / arquivo que o GitHub lê) e uma verificação do GitHub recusa o push no main sem selo do MESMO commit. A proteção do main só é ligada pelo DONO, e só DEPOIS que a verificação existir e for provada (ligar antes trava todas as sessões).
 - **Telas iguais antes e depois:** já existe (plantas + comparador) — não se escreve de novo.
 - **Ordem aprovada:** (1) travas 11a e 11b, com prova cada uma · (2) implementar família por família na ordem da Fila — cada família entra no novo, os desvios D dela são consertados no mesmo passo e o código velho dela sai, tudo com selo · (3) varredura final: o que sobrar sem dono vai ao dono como "sai ou fica", com foto, e sai em fatias com selo.
-- **Perguntas abertas (ESBOCO, recado 30/11 09:27):** a cobertura do explorador inclui o lf-site.js do site? Alguma das partes de 30/11 (letra grande, coleta Android, tempo de mentira, bordas, planta.refotografa) já faz parte disto ou conflita?
+- **Respostas da ESBOCO (30/11 09:45) — entram no plano, esperando o sim do dono:**
+  · a cobertura hoje é SÓ do app.js; para a 11a valer no site, o MESMO explorador abre o site (mesma função, outro setor) e junta a cobertura de lf-site.js, lf-i18n.js e lf-mochi-datas.js;
+  · a cobertura é medida no relógio DE VERDADE (nunca com o tempo de mentira da foto), senão código de temporizador parece morto — vira prova;
+  · motor/bordas.py (catraca de bordas de 30/11) muda para DENTRO da limpeza.py como item 6 (um lugar só);
+  · commit que apaga código não pode regravar plantas (planta.refotografa) no mesmo commit — a planta não pode "lavar" uma limpeza;
+  · 11b sem arquivo paralelo: o selo.py, ao gravar o selo, publica o STATUS DE COMMIT do GitHub "argus/selo" (success) no mesmo commit — é o que a proteção do main lê ("require status checks"); a regra 21 muda só a ordem: commit → push num ramo de passagem → porta completa → status → push no main (texto novo da regra para o dono aprovar, reescrito no lugar);
+  · prova antes de o dono ligar: num ramo de TESTE protegido, commit sem status é recusado e com status entra;
+  · ordem: 11a → 11b → depois a troca de nome Retrato/Projeto (para não mexer duas vezes nos mesmos arquivos).
