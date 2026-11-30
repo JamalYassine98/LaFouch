@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| PLANTAS | plantas Parte B (Retratos do app) | work/argus/plantas |
 | SITE | gravar a aprovação de 28/11 16:55 nas 59 plantas do site (OK do dono 30/11 03:08) | work/argus/plantas/site |
 
 ## Fila

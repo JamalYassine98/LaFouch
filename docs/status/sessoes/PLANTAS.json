@@ -1,7 +1,9 @@
 {
  "nome": "PLANTAS",
- "agora": "",
- "arquivos": [],
+ "agora": "plantas Parte B (Retratos do app)",
+ "arquivos": [
+  "work/argus/plantas"
+ ],
  "ultimas": [
   {
    "t": 1796044128.5914414,
@@ -24,5 +26,5 @@
    "r": "plano das plantas do site (34 telas, 7 lotes) enviado ao dono"
   }
  ],
- "leu": 1796042591.0082273
+ "leu": 1796044680.9403727
 }
