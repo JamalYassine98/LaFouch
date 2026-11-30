@@ -63,7 +63,7 @@
 - **120-guias-duvidas** — implementar
 - **121-revelar-ao-rolar** — implementar
 - **122-avaliacoes-inicio** — implementar
-- **123-teste-ao-vivo-celular** — esboço a fazer pela ESBOCO JÁ (dono 30/11 18:09) — implementar depois do LaFouch Teste instalado · conceito work/s429/teste-ao-vivo/CONCEITO.md
+- **123-teste-ao-vivo-celular** — esboço pronto — esperando o dono (ESBOCO 30/11 18:4x; implementar só depois do LaFouch Teste instalado)
 - **123-tirar-formato-rosto** — implementar
 - **124-ordem-inicio** — implementar
 - **125-achados-inicio** — implementar

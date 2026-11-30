@@ -1,2 +1,2 @@
-esboço a fazer pela ESBOCO JÁ (dono 30/11 18:09) — implementar depois do LaFouch Teste instalado · conceito work/s429/teste-ao-vivo/CONCEITO.md
-
+esboço pronto — esperando o dono (ESBOCO 30/11 18:4x; implementar só depois do LaFouch Teste instalado)
+Teste ao vivo no celular: Ajustes › Este aparelho › 'Testar com o Claude' (só no LaFouch Teste) → código de 6 números (1 h) → a sessão entra na sala da nuvem de teste → roteiros no vocabulário fechado (sem código vindo da nuvem) → resumo + foto só do que deu diferente; a faixa do canal mostra o teste. Esboço e COMO-FAZER (APP · NUVEM · ESBOCO): work/argus/esbocos/teste-ao-vivo/.
