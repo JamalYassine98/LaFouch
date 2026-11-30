@@ -16,6 +16,7 @@ TITULO = "()=>window.__argus.titulo()"                  # nome da tela = título
 TOCAVEIS = js('tocaveis')
 ATRAVESSA = "()=>window.__argus.atravessa()"   # texto que aparece através de outro (motor/js/base.js)
 VERSAO = js('versao')   # a versão do app (dado, não desenho)
+ORIGEM = js('origem')   # de qual commit (e esboço) veio a página fotografada — o carimbo de quem montou a cópia (esboco.carimba)
 import perigo, dedo
 def precos(k):
     """O caminho até um setor de Preços (regras, ofertas, atacado, ferr, hist): um lugar só para todas as provas e plantas."""
@@ -65,6 +66,7 @@ def grava(pw, id_, tela, porta=None, aprovacao=None, com_ligacoes=True, temas=No
         b, pg = _abre_tela(pw, tela, tema, porta, foto=True)   # FOTO: tempo de mentira (dono 30/11 08:30) e animações paradas antes de olhar
         abrir.pronta_para_foto(pg)
         pl['temas'][tema] = {'titulo': pg.evaluate(TITULO), 'pecas': pg.evaluate(COLETA)}; pl['versao_app'] = pg.evaluate(VERSAO)
+        pl['temas'][tema]['origem'] = pg.evaluate(ORIGEM)   # a origem de CADA foto, lida da página fotografada (dono 30/11 11:38)
         f = '/tmp/argus_foto_%s_%s.jpg' % (id_, tema); pg.screenshot(path='/tmp/_pl.png', full_page=True); b.close()
         from PIL import Image; Image.open('/tmp/_pl.png').convert('RGB').save(f, quality=82)
         pl['temas'][tema]['_foto'] = f   # a foto fica de lado até salva(): só entra no lugar depois que a planta anterior saiu
@@ -79,7 +81,7 @@ def refotografa(pw, pl, temas=None, porta=None):
     novo = json.loads(json.dumps(pl)); tela = tela_de(pl)
     for tema in (temas or list(pl['temas'])):
         b, pg = _abre_tela(pw, tela, tema, porta, foto=True); abrir.pronta_para_foto(pg)
-        novo['temas'][tema] = dict(pl['temas'].get(tema, {}), titulo=pg.evaluate(TITULO), pecas=pg.evaluate(COLETA))
+        novo['temas'][tema] = dict(pl['temas'].get(tema, {}), titulo=pg.evaluate(TITULO), pecas=pg.evaluate(COLETA), origem=pg.evaluate(ORIGEM))
         v = pg.evaluate(VERSAO)
         if v: novo['versao_app'] = v
         f = '/tmp/argus_foto_%s_%s.jpg' % (pl['id'], tema); pg.screenshot(path='/tmp/_pl.png', full_page=True); b.close()

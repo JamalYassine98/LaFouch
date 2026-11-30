@@ -26,7 +26,6 @@ def grava(parte, partes):
         for i, t in enumerate(telas()):
             if i % partes != parte or os.path.exists(os.path.join(planta.P_SITE, t['id'] + '.json')): continue
             pl = planta.grava(pw, t['id'], {'nome': t['nome'], 'passos': [], 'cenario': 'normal', 'setor': 'site', 'rota': t['rota']}, porta=p)
-            pl['site_commit'] = com[:7]
             if t.get('vale_para'): pl['vale_para'] = t['vale_para']
             planta.salva(pl); print('planta', t['id'], len(pl['ligacoes']), 'ligações', flush=True)
 def folhas():
@@ -38,7 +37,7 @@ def folhas():
         for tm, t in pl['temas'].items():
             im = Image.open(os.path.join(planta.P_SITE, t['foto'])); im = im.crop((0, 0, im.width, min(im.height, im.width * 2.6))); im.thumbnail((300, 800)); I.append((tm, im))
         W = 24 + len(I) * 316; H = 110 + max(im.height for _, im in I) + 24; o = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(o)
-        d.text((24, 20), '%s · /%s · planta = site de hoje (%s) · %d ligações' % (pl['tela'], pl.get('rota', ''), pl.get('site_commit', ''), len(pl.get('ligacoes', []))), font=F, fill=(40, 40, 40))
+        d.text((24, 20), '%s · /%s · planta = site de hoje (%s) · %d ligações' % (pl['tela'], pl.get('rota', ''), ', '.join(sorted({(t.get('origem') or {}).get('commit', '?')[:7] for t in pl['temas'].values()})), len(pl.get('ligacoes', []))), font=F, fill=(40, 40, 40))
         for k, (tm, im) in enumerate(I): x = 24 + k * 316; d.text((x, 66), tm, font=F, fill=(148, 61, 111)); o.paste(im, (x, 110))
         o.save(os.path.join(out, f[:-5] + '.jpg'), quality=78)
 if __name__ == '__main__':

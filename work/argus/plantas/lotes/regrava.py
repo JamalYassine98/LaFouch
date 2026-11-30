@@ -12,5 +12,5 @@ with sync_playwright() as pw:
         f = os.path.join(planta.P_APP, id_ + '.json'); velho = json.load(open(f))
         ps = lote2.passos_de(pw, LUG[velho['lugar_mapa']]['caminho'])
         pl = planta.grava(pw, id_, {'nome': velho['tela'], 'passos': ps, 'cenario': velho.get('cenario', 'normal')}, aprovacao=velho['aprovacao'])
-        pl['lugar_mapa'] = velho['lugar_mapa']; pl['commit'] = os.environ.get('ARGUS_COMMIT', 'HEAD'); planta.salva(pl)
+        pl['lugar_mapa'] = velho['lugar_mapa']; planta.salva(pl)   # a origem de cada foto o motor já grava (dono 30/11 11:38)
         print('regravada', id_, '·', len(pl['ligacoes']), 'ligações ·', [p.split('tocaNome(')[1].split(',')[0] for p in ps if 'tocaNome' in p], flush=True)

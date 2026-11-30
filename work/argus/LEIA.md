@@ -10,6 +10,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 ## Parte 1 · a planta (24/11, feita)
 - motor/esboco.py — o esboço é uma mudança no src/ (patch) aplicada numa CÓPIA do app em /tmp e montada com o build.js: feito com as peças de família, como a APP vai fazer; o src/ real nunca muda. Guardado em esbocos/<id>/ (mudanca.patch + base.txt).
 - motor/planta.py — grava a planta: as peças que aparecem (texto, caixa, letra, cor, fundo, borda, desenho do ícone) nos dois temas, título e tela, cenário, relógio, caminho e as LIGAÇÕES (cada botão tocado de verdade: sai para…, abre ali, janela de baixo, nada; botão de perigo não é tocado). valida(): aprovada só com a linha na lista viva; substitui(): a anterior vai para work/obsoletos/argus-plantas.
+  · ORIGEM (dono 30/11 11:38): quem monta a cópia carimba de qual commit (e esboço) ela nasceu — `esboco.carimba`, chamado por `esboco._monta` (app) e `lfsite.monta` (site), no arquivo servido `argus_origem.json`; cada foto do Retrato guarda `temas.<modo>.origem`, lida da própria página fotografada (`js/origem.js`); sem carimbo = None. Nenhum lote grava origem (os antigos `site_commit` e `commit` saíram). Prova `provas/parte11c_origem.py` 7/7.
 - provas/parte1_planta.py — 15 de 15 (roda numa pasta de teste em /tmp, não suja as plantas de verdade): 3 telas gravadas e regravadas iguais (peças e ligações), esboço demo-iva na cópia ("IVA" e "10%" à direita) sem mexer no app real, proteção (pendente / inválida / aprovada) e a troca para obsoletos.
 
 ## Parte 2 · o comparador (24/11, feita)

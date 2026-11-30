@@ -2,7 +2,7 @@
 # O esboço é uma mudança (patch) no código-fonte do app — src/ e www/style.css — aplicada numa cópia em /tmp, montada com o
 # mesmo build.js. Assim o esboço é feito com as peças de família de verdade, do jeito que a APP vai fazer. O src/ real nunca muda.
 # Guardado em esbocos/<id>/: mudanca.patch (pode faltar = a tela de hoje) e base.txt (o commit de onde a cópia nasceu).
-import os, subprocess, shutil, socket, time
+import os, subprocess, shutil, socket, time, json
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 PARTES = ['src', 'www', 'lib', 'build.js', 'docs/novidades.json']
 def pasta(id_): return os.path.join(A, 'esbocos', id_)
@@ -24,14 +24,20 @@ def _monta(c, base, patch=None):
         if r.returncode: raise SystemExit('a mudança do esboço não entra na base %s: %s' % (base[:9], (r.stderr or r.stdout)[:300]))
     b = subprocess.run(['node', 'build.js'], cwd=c, capture_output=True, text=True)
     if b.returncode: raise SystemExit('o build da cópia falhou: ' + b.stderr[:300])
+    carimba(os.path.join(c, 'www'), 'app', base, os.path.basename(os.path.dirname(patch)) if patch and os.path.exists(patch) and os.path.getsize(patch) else None)
     return os.path.join(c, 'www')
+ORIGEM = 'argus_origem.json'
+def carimba(pasta_servida, setor, commit, esboco=None):
+    """A ORIGEM de uma cópia num lugar só (dono 30/11 11:38): quem monta a cópia anota de qual commit ela nasceu (e de qual esboço,
+    se tem mudança). O Retrato lê esse carimbo da própria página que fotografou (motor/js/origem.js) — nunca de quem chamou."""
+    json.dump({'setor': setor, 'commit': commit, 'esboco': esboco}, open(os.path.join(pasta_servida, ORIGEM), 'w'))
 def hoje():
     """O app de HOJE montado do código (src/) do commit atual, como o APK e a publicação montam — não o www/ guardado, que pode
     estar com o número de versão de antes. Montado uma vez por commit."""
     # ARGUS_COMMIT = conferir/gravar o app de outro commit (ex.: o ramo da APP antes de publicar), sem trocar de ramo aqui
     base = subprocess.run(['git', '-C', R, 'rev-parse', os.environ.get('ARGUS_COMMIT') or 'HEAD'], capture_output=True, text=True).stdout.strip()
     c = '/tmp/argus_hoje_' + base[:12]
-    return os.path.join(c, 'www') if os.path.exists(os.path.join(c, 'www', 'app.js')) else _monta(c, base)
+    return os.path.join(c, 'www') if os.path.exists(os.path.join(c, 'www', ORIGEM)) else _monta(c, base)   # sem carimbo = cópia de antes: monta de novo
 def serve(www, porta, servidor=None):
     """Serve a pasta na porta (derruba quem estava nela) e só volta quando ela atende. servidor = outro programa de servir
     (o do site atende como o GitHub Pages: setor_site/servidor.py)."""

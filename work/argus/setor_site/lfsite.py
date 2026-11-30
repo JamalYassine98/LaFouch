@@ -36,6 +36,7 @@ def monta(commit):
         ar = subprocess.run(['git', '-C', CAT, 'archive', commit], capture_output=True)
         if ar.returncode: raise SystemExit('git archive do catalogo falhou: ' + ar.stderr.decode()[:200])
         subprocess.run(['tar', '-x', '-C', c], input=ar.stdout, check=True)
+    if not os.path.exists(os.path.join(c, esboco.ORIGEM)): esboco.carimba(c, 'site', commit)
     return c
 def serve(pasta, porta): return esboco.serve(pasta, porta, servidor=os.path.join(A, 'setor_site', 'servidor.py'))   # como o GitHub Pages
 def commit_de(ref='HEAD'): return subprocess.run(['git', '-C', CAT, 'rev-parse', ref], capture_output=True, text=True).stdout.strip()
