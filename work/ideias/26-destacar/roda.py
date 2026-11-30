@@ -9,7 +9,7 @@ P=json.load(open(AQ+'/../25-ordem-inicio/P.json'))
 D0=[dict(on=1,nota=5,data='24/11',txt='Procurava um óculos de sol que não pesasse no rosto e achei. Uso todos os dias para dirigir.',nome='María G.',cidade='Asunción',peca='Odile'),
  dict(on=1,nota=5,data='19/11',txt='Chegou no mesmo dia, bem embalado, e a cor é ainda mais bonita pessoalmente.',nome='Lucía B.',cidade='Ciudad del Este',peca='Maxime'),
  dict(on=0,nota=5,data='18/11',txt='Linda.',nome='Ana P.',cidade='Encarnación',peca='Céleste',por='Frase curta para o Início (6 letras; precisa de 40)'),
- dict(on=0,nota=4,data='12/11',txt='Muito confortável, uso no trabalho o dia inteiro sem incomodar o nariz.',nome='Cliente La Fouch',cidade='Luque',peca='Bastien',por='A cliente não autorizou mostrar o nome'),
+ dict(on=0,nota=4,data='12/11',txt='Muito confortável, uso no trabalho o dia inteiro sem incomodar o nariz.',nome='Rosa V.',cidade='Luque',peca='Bastien',por='A peça não está à venda agora'),
  dict(on=0,nota=3,data='08/11',txt='Bonito, mas demorou um pouco mais do que eu esperava para chegar.',nome='Jorge M.',cidade='San Lorenzo',peca='Sabine',por='Nota 3: o Início só mostra 4 e 5')]
 D=[D0[0],D0[2],D0[1],D0[3],D0[4]]
 kit.serve('/home/claude/lf-sync/www',8822)
@@ -28,7 +28,7 @@ def site(pw,prop,out):
   pg.evaluate("a=>LXAV(a[0],a[1])",[prop,pk]); pg.wait_for_timeout(1500); print(pg.evaluate("(()=>{const e=document.querySelector('#pkok .opd, #pkok h2');return e?[e.getBoundingClientRect().top,getComputedStyle(e).opacity,getComputedStyle(document.querySelector('#pkok')).zIndex]:'nada'})()")); pg.screenshot(path=out); b.close()
 with sync_playwright() as pw:
   app(pw,'site',0,'/tmp/a0.png'); app(pw,'site',1,'/tmp/a1.png'); app(pw,'ped',1,'/tmp/a2.png')
-  site(pw,0,'/tmp/s0.png'); site(pw,1,'/tmp/s1.png')
+  site(pw,0,'/tmp/s0.png'); site(pw,1,'/tmp/s1.png'); site(pw,2,'/tmp/s2.png')
 Fo='/usr/share/fonts/opentype/inter/'; ft=ImageFont.truetype(Fo+'Inter-SemiBold.otf',30); fh=ImageFont.truetype(Fo+'Inter-SemiBold.otf',24); f=ImageFont.truetype(Fo+'Inter-Regular.otf',21)
 def monta(arqs,rot,tit,T,nome):
   ims=[Image.open(a).convert('RGB') for a in arqs]; ims=[i.resize((i.width//2,i.height//2)) for i in ims]
@@ -47,8 +47,9 @@ def monta(arqs,rot,tit,T,nome):
   o.save(os.path.join(AQ,nome),quality=88); print(nome,o.size)
 monta(['/tmp/a0.png','/tmp/a1.png','/tmp/a2.png'],['HOJE · Site › Resumo','PROPOSTA · Resumo','PROPOSTA · Avaliações'],'App · Site › Avaliações com "Destacar no Início" (celular, claro)',
  ['Resumo: o cartão de cima ganha a linha "Avaliações · 1 nova ›" (mesma linha de Estado e Prévia). Ela abre a tela nova Site › Avaliações, que SUBSTITUI o bloco de avaliações do painel do site (o painel sai quando tudo estiver no app).',
-  'Avaliações: abas "No Início · N" e "Todas · N" · cada avaliação: estrelas e data → a frase (nunca editável) → nome · cidade · peça → "Destacar no Início" com a chave do app. A chave só liga se: a cliente autorizou o nome, nota 4 ou 5, frase de 40 a 160 letras, peça à venda; senão fica apagada e diz o MOTIVO em amarelo. No máximo 5 no Início (a ordem no Início = a ordem em que foram destacadas, a mais nova primeiro); ao ligar a 6ª, o app pergunta qual sai. Peça repetida = aviso. "Ocultar do site" continua como hoje (na linha, ao tocar e segurar).',
-  'Nomes, notas e textos de EXEMPLO. Nuvem: o campo "destaque" só o dono muda; "mostrar nome" só a cliente.'],'esboco-26a-app-avaliacoes.jpg')
-monta(['/tmp/s0.png','/tmp/s1.png'],['HOJE · opinião no pedido','PROPOSTA'],'Site · Avaliar a compra (celular)',
- ['Aparece só depois que a loja marca ENTREGUE (como hoje). No padrão aprovado (Minha conta 22c): papel claro, "‹ Pedido 7", título Fraunces 24, a peça com nome do Semp e cor, estrelas em tinta, texto em linha fina, botão cheio vinho 2 px.',
-  'NOVO: "Mostrar meu nome e cidade" — DESLIGADO por padrão (a permissão tem de ser um gesto dela). Desligado, a opinião aparece como "Cliente La Fouch" na página da peça e nunca vai ao Início.'],'esboco-26b-site-avaliar.jpg')
+  'Avaliações: abas "No Início · N" e "Todas · N" · cada avaliação: estrelas e data → a frase (nunca editável) → nome · cidade · peça → "Destacar no Início" com a chave do app. A chave só liga se: nota 4 ou 5, frase de 40 a 160 letras, peça à venda; senão fica apagada e diz o MOTIVO em amarelo. No máximo 5 no Início (a ordem no Início = a ordem em que foram destacadas, a mais nova primeiro); ao ligar a 6ª, o app pergunta qual sai. Peça repetida = aviso. "Ocultar do site" continua como hoje (na linha, ao tocar e segurar).',
+  'Nomes, notas e textos de EXEMPLO. Nuvem: o campo "destaque" só o dono muda.'],'esboco-26a-app-avaliacoes.jpg')
+monta(['/tmp/s0.png','/tmp/s1.png','/tmp/s2.png'],['HOJE · opinião no pedido','PROPOSTA','PROPOSTA · depois de enviar'],'Site · Avaliar a compra (celular)',
+ ['Aparece só depois que a loja marca ENTREGUE (como hoje). No padrão aprovado (Minha conta 22c): papel claro, "‹ Pedido 7", título Fraunces 24, a peça com nome do Semp e cor, estrelas em tinta, botão cheio vinho 2 px · "Conte como ficou" é um campo de linha fina: o texto senta NA linha (dono 08:55).',
+  'SEM chave de permissão (dono 08:55): quem envia aceita os termos — a linha embaixo do botão diz como a opinião aparece (primeiro nome, inicial e cidade: só o necessário) e leva aos Termos e privacidade. Em Minha conta a cliente pode apagar a opinião quando quiser.',
+  'Depois de enviar: a tela vira o AGRADECIMENTO — o mesmo traço do ✓ das telas de sucesso, "Obrigado, María." (Fraunces 24), por que importa (ajuda outras clientes) e quando aparece; "Voltar ao pedido". Sem cupom em troca da opinião.'],'esboco-26b-site-avaliar.jpg')
