@@ -185,7 +185,7 @@
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-plantas-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (planta = hoje) e o Início (= esboço) o ESBOCO grava em seguida
 - **argus-plantas-site** — plantas gravadas — esperando o dono (fim da Fase 1)
-- **argus-porta-app** — SEM SELO · completa · 2026-11-29 18:48 · 5 falha(s) · 273.8 min · commit 4d8ec71ab · passou do limite de 30 min
+- **argus-porta-app** — SEM SELO · completa · 2026-11-30 02:09 · 3 falha(s) · 331.9 min · commit 09c68b5dd · passou do limite de 30 min
 - **argus-porta-site** — SEM SELO · completa · 2026-11-26 07:13 · 3 falha(s) · 18.0 min · commit bdc439863
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
