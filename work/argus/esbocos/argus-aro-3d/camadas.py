@@ -192,6 +192,50 @@ def descanso():
            (300, 90, 980, 390), SAIDA / 'comparacao_camadas.jpg')
 
 
+RETRATO = AQUI.parent / 'mesa-stella/retratos/169/argus-sem-aro.jpg'
+RET_DESC = AQUI.parent / 'mesa-stella/retratos/169/argus-descanso.jpg'
+
+
+def cabeca():
+    """o retrato sem aro e o quanto de cada ponto é fundo (1) ou Argus (0): o retrato comparado com o fundo
+    vazio que o Flow fez (01/12). O aro passa todo atrás da cabeça, como no design original."""
+    I = np.asarray(Image.open(RETRATO).convert('RGB')).astype(np.float32)
+    B = np.asarray(Image.open(SAIDA / 'fundo_flow.png').convert('RGB')).astype(np.float32)
+    dif = nd.gaussian_filter(np.abs(I - B).max(2), 1.0)
+    fundo = np.clip(1 - (dif - 6) / 16, 0, 1)
+    # dentro da silhueta (o Argus inteiro, buracos fechados) é sempre Argus: cabelo escuro perto da cor do fundo
+    # não deixa o aro aparecer através. Só a borda fica suave, para o cabelo continuar natural.
+    corpo = nd.binary_erosion(nd.binary_fill_holes(nd.binary_closing(dif > 12, iterations=4)), iterations=3)
+    fundo[corpo] = 0
+    return I, fundo
+
+
+def no_retrato(metal, olho, frente, I, fundo, giro):
+    aro = montar(metal, olho, frente, giro)
+    base = np.median(metal[:60, :200].reshape(-1, 3), 0)       # o fundo da foto do aro: o que não é luz do aro
+    luz = np.clip(aro - base, 0, 255)
+    return np.clip(I + luz * fundo[..., None], 0, 255)
+
+
+def retrato():
+    metal, olho, frente = ler(); I, fundo = cabeca()
+    Image.fromarray((fundo * 255).astype(np.uint8)).save(SAIDA / 'cabeca_mascara.png')
+    r = no_retrato(metal, olho, frente, I, fundo, 0)
+    Image.fromarray(r.astype(np.uint8)).save(SAIDA / 'retrato_descanso.png')
+    A = Image.open(RET_DESC).convert('RGB'); R = Image.fromarray(r.astype(np.uint8))
+    painel([(A, 'APROVADO · retrato de descanso'), (R, 'PROPOSTA · aro em camadas atrás da cabeça')], (240, 40, 1040, 480), SAIDA / 'comparacao_retrato.jpg')
+
+
+def giro_retrato(N, S):
+    metal, olho, frente = ler(); I, fundo = cabeca(); d = SAIDA / 'quadros_retrato'; d.mkdir(exist_ok=True)
+    for f in d.glob('*.png'): f.unlink()
+    for i in range(N * S):
+        Image.fromarray(no_retrato(metal, olho, frente, I, fundo, i * 45 / N).astype(np.uint8)).save(d / f'{i:04d}.png')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '24', '-i', str(d / '%04d.png'), '-c:v', 'libx264',
+                    '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'giro_retrato.mp4')], check=True)
+    print(SAIDA / 'giro_retrato.mp4')
+
+
 def giro(N, S):
     metal, olho, frente = ler(); d = SAIDA / 'quadros_camadas'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
@@ -212,4 +256,4 @@ def painel(itens, cx, destino):
 
 
 if __name__ == '__main__':
-    {'separar': separar, 'descanso': descanso, 'giro': lambda: giro(int(sys.argv[2]), int(sys.argv[3]))}[sys.argv[1]]()
+    {'separar': separar, 'descanso': descanso, 'retrato': retrato, 'giro_retrato': lambda: giro_retrato(int(sys.argv[2]), int(sys.argv[3])), 'giro': lambda: giro(int(sys.argv[2]), int(sys.argv[3]))}[sys.argv[1]]()
