@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | retrato do Argus sem aro aprovado | work/argus/esbocos/mesa-stella/retratos/169, docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

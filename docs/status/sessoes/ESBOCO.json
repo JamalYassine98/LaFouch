@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "retrato do Argus sem aro aprovado",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos/169",
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796133508.654871,
