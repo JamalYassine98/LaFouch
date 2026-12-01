@@ -2,9 +2,11 @@
 conferindo · selo · atencao · alerta · olhar · varias  ->  saida/comp_<nome>.mp4
 Regras (dono 01/12, 18:05): um aviso acende nos olhos que JÁ ESTÃO NA FRENTE, o mais no meio primeiro (saber qual
 olho é qual parte é difícil; a parte é dita em outro lugar); enquanto houver aviso o aro fica quieto, para o olho
-aceso não sumir atrás da cabeça; o mais grave fica no olho mais no meio; cada olho aceso olha para o seu problema
+aceso não sumir atrás da cabeça; cada aviso fica no olho onde nasceu (um olho, uma história; o novo acende no
+próximo olho da frente livre); cada olho aceso olha para o seu problema
 e os azuis olham para o mais grave; quando é o Argus inteiro (selo, alerta grave) os 8 trocam JUNTOS, no mesmo
-instante. O aro gira sempre da esquerda para a direita e o descanso é onde ele parou. Olho colorido ou olhando para
+instante. O aro gira sempre da esquerda para a direita, QUANTO gira é sorteado também nos comportamentos (nunca
+para exatamente onde começou) e o descanso é onde ele parou. Olho colorido ou olhando para
 algo não pisca (está atento)."""
 import sys, math, pathlib, subprocess, numpy as np
 from PIL import Image
@@ -158,9 +160,10 @@ def conferindo(P):
 
 
 def selo(P):
-    """uma volta rápida e decidida (360° em 1,6 s), e os 8 ficam VERDES juntos, no mesmo instante; seguram; e voltam
-    ao azul juntos. A luz verde passa pelo cabelo junto."""
-    G = Giro(17.0); G.passo(0.8, 360.0, 1.6); E = Olhos()
+    """uma volta rápida e decidida — de tamanho sorteado (300° a 420°), para não parar onde começou — e os 8 ficam
+    VERDES juntos, no mesmo instante; seguram; e voltam ao azul juntos. A luz verde passa pelo cabelo junto."""
+    rng = np.random.default_rng(5); volta = rng.uniform(300.0, 420.0)
+    G = Giro(17.0); G.passo(0.8, volta, 1.6 * volta / 360); E = Olhos()
     def f(t):
         if t >= 2.6:
             for k in range(8): E.mudar_cor(k, 'verde', 2.6)
@@ -211,27 +214,28 @@ def olhar(P):
 
 
 def varias(P):
-    """várias coisas ao mesmo tempo: primeiro um aviso (amarelo, ex.: Pagamentos) e depois um alerta (vermelho, ex.:
-    Site). Os avisos acendem nos olhos da frente; o mais grave fica no mais no meio (o amarelo cede o lugar e passa
-    para o olho da frente ao lado). Com aviso, o aro fica quieto. Cada aceso olha para o seu problema; os azuis olham
-    para o mais grave. Resolvido o vermelho, o amarelo volta para o meio; resolvido tudo, os 8 ficam verdes juntos
-    (selo) e voltam ao azul — e o aro volta ao calmo."""
-    g0 = 40.0; G = Giro(g0); E = Olhos(); fr = olhos_da_frente(g0); meio, lado = fr[0], fr[1]
+    """várias coisas ao mesmo tempo: primeiro um aviso (amarelo, ex.: Pagamentos) no olho da frente mais no meio;
+    depois um alerta (vermelho, ex.: Site) no próximo olho da frente livre — cada aviso fica onde nasceu. Com aviso,
+    o aro fica quieto. Cada aceso olha para o seu problema; os azuis olham para o mais grave. Resolvido o vermelho,
+    os azuis passam a olhar o amarelo; resolvido tudo, os 8 ficam verdes juntos (selo) e o aro volta ao calmo com um
+    giro sorteado."""
+    g0 = 40.0; G = Giro(g0); E = Olhos(); fr = olhos_da_frente(g0); am, ve = fr[0], fr[1]
     prob_site, prob_pag = (180.0, 120.0), (1150.0, 650.0)
-    G.passo(15.5, 48.0, 1.6)                                        # tudo resolvido: volta ao calmo (um giro solto)
+    rng = np.random.default_rng(8); graus = rng.uniform(20.0, 110.0); vel = rng.triangular(15.0, 32.0, 60.0)
+    G.passo(15.5, graus, float(np.clip(graus / vel, 0.8, 4.0)))      # tudo resolvido: volta ao calmo
     def f(t):
-        if 1.0 <= t < 3.0: E.mudar_cor(meio, 'amarelo', 1.0); E.alvo[meio] = prob_pag
-        if 3.0 <= t < 9.0:                                          # chega o vermelho: fica no meio
-            E.mudar_cor(meio, 'vermelho', 3.0); E.mudar_cor(lado, 'amarelo', 3.0)
-            E.alvo[meio], E.alvo[lado] = prob_site, prob_pag
+        if t >= 1.0 and t < 12.5: E.mudar_cor(am, 'amarelo', 1.0); E.alvo[am] = prob_pag
+        if 3.0 <= t < 9.0:                                          # chega o vermelho, no próximo olho da frente
+            E.mudar_cor(ve, 'vermelho', 3.0); E.alvo[ve] = prob_site
             for j in range(8):
-                if j not in (meio, lado): E.alvo[j] = prob_site     # os azuis olham para o mais grave
-        if 9.0 <= t < 12.5:                                         # resolvido o vermelho: o amarelo volta ao meio
-            E.mudar_cor(meio, 'amarelo', 9.0); E.mudar_cor(lado, 'azul', 9.0)
-            for j in range(8): E.alvo[j] = prob_pag
+                if j not in (am, ve): E.alvo[j] = prob_site         # os azuis olham para o mais grave
+        if 9.0 <= t < 12.5:                                         # resolvido o vermelho
+            E.mudar_cor(ve, 'azul', 9.0)
+            for j in range(8):
+                if j != am: E.alvo[j] = prob_pag
         if t >= 12.5:
             for j in range(8): E.alvo[j] = None
-            E.mudar_cor(meio, 'azul', 12.5)
+            E.mudar_cor(am, 'azul', 12.5)
             if t >= 13.2:
                 for k in range(8): E.mudar_cor(k, 'verde', 13.2)
             if t >= 14.8:
