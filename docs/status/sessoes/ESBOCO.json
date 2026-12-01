@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar: jeito de ser do Argus e gentileza da colmeia",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796133508.654871,
+   "r": "anotado o jeito de ser do Argus e a colmeia gentil"
+  },
   {
    "t": 1796133453.271832,
    "r": "anotada a reunião da manhã do Argus"
@@ -41,10 +42,6 @@
   {
    "t": 1796073710.9437888,
    "r": "esboço 123 Teste ao vivo pronto — esperando o dono"
-  },
-  {
-   "t": 1796072010.5362113,
-   "r": "troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)"
   }
  ],
  "leu": 1796130837.236664
