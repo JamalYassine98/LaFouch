@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo do aro girando (montagem pelo ritmo)",
+ "arquivos": [
+  "work/argus/esbocos/argus-aro-banco",
+  "work/argus/esbocos/mesa-stella/videos/argus/16x9",
+  "docs/MEMORIA-PROJETO.md"
+ ],
  "ultimas": [
   {
    "t": 1796139320.0357308,

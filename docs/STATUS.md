@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | estudo do aro girando (montagem pelo ritmo) | work/argus/esbocos/argus-aro-banco, work/argus/esbocos/mesa-stella/videos/argus/16x9, docs/MEMORIA-PROJETO.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
