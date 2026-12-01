@@ -48,19 +48,22 @@ def calmo_com_vida(segundos=15, qps=24):
     metal, olho_aro, _ = C.ler(); I, fundo = C.cabeca(); aro = C.Aro(metal, olho_aro); cab = 1 - fundo
     tex = Textura(); pisc = [tex(q) for q in O.piscada(O.Olho())]
     n = segundos * qps
-    # o calmo aprovado: parado e, de vez em quando, um passo de 1/8 em 2 s (aqui aos 5 s e aos 11 s)
-    giros, base = [], 0.0
-    passos = [5.0, 11.0]
+    # um toque de aleatoriedade em tudo (dono 01/12): o passo de 1/8 (2 s, aprovado) cai em tempos sorteados, e as
+    # piscadas têm hora, olho, velocidade e às vezes uma piscada dupla sorteados — nada se repete no mesmo ritmo.
+    # No app o sorteio é na hora; aqui a semente fixa deixa o teste repetível.
+    rng = np.random.default_rng(11)
+    passos, t = [], rng.uniform(3.0, 6.0)
+    while t < segundos - 2:
+        passos.append(t); t += 2 + rng.uniform(4.0, 8.0)
+    giros = []
     for i in range(n):
-        t = i / qps; g = base
-        for p in passos:
-            if t >= p + 2: g = 45 * (passos.index(p) + 1)
-            elif t >= p: g = 45 * passos.index(p) + 45 * (1 - math.cos(math.pi * (t - p) / 2)) / 2; break
+        t = i / qps; g = 0.0
+        for m, p in enumerate(passos):
+            if t >= p + 2: g = 45.0 * (m + 1)
+            elif t >= p: g = 45 * m + 45 * (1 - math.cos(math.pi * (t - p) / 2)) / 2; break
         giros.append(g)
-    # as piscadas, ALEATÓRIAS (dono 01/12): quem pisca e quando é sorteado; regras: só olhos que aparecem (os da
-    # frente e os das pontas, nunca um atrás da cabeça), nunca o mesmo lugar duas vezes seguidas, uma de cada vez,
-    # intervalo entre 2 e 5 s. No app o sorteio é na hora; aqui a semente fixa deixa o teste repetível.
-    rng = np.random.default_rng(7)
+    # piscadas: só olhos que aparecem (os da frente e os das pontas, nunca um atrás da cabeça), nunca o mesmo
+    # lugar duas vezes seguidas, uma de cada vez, intervalo de 2 a 5 s
     def visiveis(g):
         ks = []
         for k in range(8):
@@ -68,19 +71,24 @@ def calmo_com_vida(segundos=15, qps=24):
             if C.e_frente(th) or abs(x) > 200: ks.append((k, round(x / 60)))   # lugar na tela, de 60 em 60 px
         return ks
     piscadas, t, ultimo = [], rng.uniform(1.0, 2.5), None
-    while t < segundos - 1:
+    dura = len(pisc) / qps
+    while t < segundos - 1.5:
         g = giros[int(t * qps)]
         cand = [(k, lugar) for k, lugar in visiveis(g) if lugar != ultimo]
         k, ultimo = cand[rng.integers(len(cand))]
-        piscadas.append((t, k)); t += rng.uniform(2.0, 5.0)
+        vel = rng.uniform(0.8, 1.25)                                 # umas mais rápidas, outras mais lentas
+        piscadas.append((t, k, vel))
+        if rng.random() < 0.2:                                       # às vezes, uma piscada dupla
+            piscadas.append((t + dura / vel + 0.12, k, vel * 1.1))
+        t = piscadas[-1][0] + rng.uniform(2.0, 5.0)
     d = SAIDA / 'quadros_vida'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
-    print('piscadas (s, olho):', [(round(a, 1), k) for a, k in piscadas])
+    print('passos (s):', [round(p, 1) for p in passos]); print('piscadas (s, olho, vel):', [(round(a, 1), k, round(v, 2)) for a, k, v in piscadas])
     for i in range(n):
         texs = [olho_aro] * 8; t = i / qps
-        for tp, k in piscadas:
-            j = int(round((t - tp) * qps))
-            if 0 <= j < len(pisc): texs[k] = pisc[j]
+        for tp, k, vel in piscadas:
+            j = int(round((t - tp) * qps * vel))
+            if 0 <= j < len(pisc) and t >= tp: texs[k] = pisc[j]
         Ii = I + luz_na_cabeca(texs, giros[i], cab)
         q = C.Aro.juntar(Ii, fundo, *aro.partes(giros[i], texs))
         Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
