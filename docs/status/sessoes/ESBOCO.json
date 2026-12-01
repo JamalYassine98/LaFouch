@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "ordem nova: Argus novo antes da v642",
+ "arquivos": [
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796164274.7231226,
@@ -44,5 +47,5 @@
    "r": "anotado: Argus nunca mexe no sistema de verdade (substitui 10:54)"
   }
  ],
- "leu": 1796164529.0364928
+ "leu": 1796164970.1285102
 }
