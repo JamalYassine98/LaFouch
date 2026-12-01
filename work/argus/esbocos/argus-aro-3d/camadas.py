@@ -1,0 +1,215 @@
+"""Aro do Argus em camadas, tiradas da foto aprovada (aro-descanso-limpo.jpg).
+  metal  = a foto sem os olhos (fica parado: um aro liso girando parece não se mexer)
+  olho   = um olho de frente recortado da foto (olho + brilho, somado por luz)
+  o 3D   = a régua GEO do aro3d.html diz onde cada olho fica a cada quadro e se está atrás do metal da frente.
+python3 camadas.py separar      -> saida/metal.png, saida/olhos.png, saida/olho.png, saida/camadas.jpg
+python3 camadas.py descanso     -> saida/montado_descanso.png + saida/comparacao_camadas.jpg
+python3 camadas.py giro N S     -> saida/giro_camadas.mp4 (N quadros por passo de 45°, S passos)"""
+import sys, re, math, pathlib, subprocess
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage as nd
+
+AQUI = pathlib.Path(__file__).resolve().parent
+SAIDA = AQUI / 'saida'; SAIDA.mkdir(exist_ok=True)
+DESC = AQUI.parent / 'mesa-stella/retratos/169/aro-descanso-limpo.jpg'
+
+# uma régua só: a mesma GEO do aro3d.html
+_g = re.search(r'const GEO = \{([^}]*)\}', (AQUI / 'aro3d.html').read_text()).group(1)
+GEO = {k.strip(): float(v) for k, v in (p.split(':') for p in _g.split(','))}
+E = math.radians(GEO['elev'])
+RY = GEO['R'] * math.sin(E)                      # meio-eixo vertical da elipse na tela
+FAIXAS = (GEO['cy'] - GEO['h'] / 2 * math.cos(E), GEO['cy'] + GEO['h'] / 2 * math.cos(E))  # centro da faixa de cima e de baixo
+
+
+def tela(th, Y=0.0):
+    """ponto do aro (ângulo th, altura Y) -> (x, y) na tela; th=90° é a frente."""
+    return (GEO['cx'] + GEO['R'] * math.cos(th), GEO['cy'] - Y * math.cos(E) + GEO['R'] * math.sin(th) * math.sin(E))
+
+
+def carregar():
+    return np.asarray(Image.open(DESC).convert('RGB')).astype(np.float32)
+
+
+# ---------- 1. separar ----------
+def achar_olhos(img):
+    """centro de cada olho na foto: o ponto mais forte de azul-claro perto de onde a régua manda."""
+    L = img.mean(2); az = img[..., 2] - img[..., 0]
+    s = nd.gaussian_filter(L * (az > 8), 6)
+    cs = []
+    for k in range(8):
+        th = math.radians(GEO['fase0'] + 45 * k); x0, y0 = tela(th)
+        ys, xs = np.mgrid[int(y0) - 30:int(y0) + 31, int(x0) - 40:int(x0) + 41]
+        w = s[ys, xs]; m = w >= w.max() * 0.7
+        cs.append((float((xs * w)[m].sum() / w[m].sum()), float((ys * w)[m].sum() / w[m].sum()), th))
+    return cs
+
+
+def mascara_olhos(cs, ax=76, ay=56):
+    H, W = 720, 1280; yy, xx = np.mgrid[0:H, 0:W]; m = np.zeros((H, W), bool)
+    for x, y, th in cs:
+        a = ax * max(abs(math.sin(th)), 0.7)
+        m |= ((xx - x) / a) ** 2 + ((yy - y) / ay) ** 2 <= 1
+    return m
+
+
+def polar(xx, yy, yc):
+    """coordenadas da elipse de uma faixa: ângulo phi e 'raio' rho (rho=1 em cima da faixa)."""
+    u = (xx - GEO['cx']) / GEO['R']; v = (yy - yc) / RY
+    return np.arctan2(v, u), np.hypot(u, v)
+
+
+def amostra(img, x, y):
+    return np.stack([nd.map_coordinates(img[..., c], [y, x], order=1, mode='nearest') for c in range(3)], -1)
+
+
+def dist_faixa(xx, yy, yc):
+    phi, rho = polar(xx, yy, yc)
+    return np.abs(rho - 1) / np.hypot(np.cos(phi) / GEO['R'], np.sin(phi) / RY)   # distância em px até a faixa
+
+
+def ao_longo(img, m, xs, ys, yc):
+    """valor da faixa num ponto apagado: liga os dois lados da área apagada andando pela própria faixa
+    (mesmo rho, mesma distância dela) — a faixa é igual em toda a volta."""
+    phi, rho = polar(xs, ys, yc); lados = []
+    for sinal in (-1, 1):
+        ph = phi.copy(); ativo = np.ones(len(ph), bool)
+        for _ in range(600):
+            ph[ativo] += sinal * 0.002
+            x = GEO['cx'] + GEO['R'] * rho * np.cos(ph); y = yc + RY * rho * np.sin(ph)
+            xi = np.clip(np.round(x).astype(int), 0, 1279); yi = np.clip(np.round(y).astype(int), 0, 719)
+            ativo &= m[yi, xi]
+            if not ativo.any(): break
+        ph += sinal * 0.004
+        x = GEO['cx'] + GEO['R'] * rho * np.cos(ph); y = yc + RY * rho * np.sin(ph)
+        lados.append((ph, amostra(img, x, y)))
+    (p0, c0), (p1, c1) = lados
+    t = ((phi - p0) / np.maximum(p1 - p0, 1e-6))[:, None]
+    return c0 * (1 - t) + c1 * t
+
+
+def tirar_olhos(img, m, larg=7.0):
+    """o metal embaixo dos olhos: fundo liso + cada faixa continuada por ela mesma; onde as duas faixas
+    se cruzam (nas pontas), fica a mais clara — metal por cima do fundo."""
+    H, W = img.shape[:2]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
+    longe = np.ones((H, W), bool)
+    for yc in FAIXAS: longe &= dist_faixa(xx, yy, yc) > larg
+    halo = nd.binary_dilation(m, iterations=40)       # o brilho do olho vai além do olho: fica fora da conta do fundo
+    ok = (longe & ~halo).astype(np.float32)             # fundo de verdade: longe das faixas e do brilho dos olhos
+    fundo = np.stack([nd.gaussian_filter(img[..., c] * ok, 60) for c in range(3)], -1) / np.maximum(nd.gaussian_filter(ok, 60), 1e-3)[..., None]
+    out = img.copy(); ys, xs = np.nonzero(m); xf, yf = xs.astype(np.float64), ys.astype(np.float64)
+    val = fundo[ys, xs]
+    for yc in FAIXAS:
+        d = dist_faixa(xf, yf, yc); sel = d <= larg
+        if sel.any():
+            v = ao_longo(img, m, xf[sel], yf[sel], yc)
+            val[sel] = np.maximum(val[sel], v)
+    out[ys, xs] = val
+    return out
+
+
+def separar():
+    img = carregar(); cs = achar_olhos(img); m = mascara_olhos(cs)
+    # o metal vem do Flow (a foto aprovada sem os olhos, Nano Banana Pro, 01/12); sem ela, o conserto por código
+    mf = SAIDA / 'metal_flow.png'
+    metal = np.asarray(Image.open(mf).convert('RGB')).astype(np.float32) if mf.exists() else tirar_olhos(img, m)
+    olhos = np.clip(img - metal, 0, 255) * m[..., None]
+    Image.fromarray(metal.round().astype(np.uint8)).save(SAIDA / 'metal.png')
+    Image.fromarray(olhos.round().astype(np.uint8)).save(SAIDA / 'olhos.png')
+    # o olho-modelo: o olho do Flow (um olho só, grande e nítido, fundo preto, Nano Banana Pro, 01/12),
+    # diminuído até o contorno ter a largura do olho da frente na foto aprovada, sem o encurtamento do aro.
+    fo = AQUI / 'flow' / 'olho-flow-original.png'
+    e = np.asarray(Image.open(fo).convert('RGB')).astype(np.float32)
+    fundo = np.median(np.concatenate([e[:40, :40], e[:40, -40:], e[-40:, :40], e[-40:, -40:]]).reshape(-1, 3), 0)
+    e = np.clip(e - fundo, 0, 255)                                  # fundo preto de verdade: o olho soma luz
+    L = e.mean(2); ys, xs = np.nonzero(L > 90); larg_flow = xs.max() - xs.min()
+    x, y, th = cs[1]                                                # olho da frente (th 67,5°)
+    d = np.clip(img - metal, 0, 255).mean(2)[int(y) - 25:int(y) + 25, int(x) - 50:int(x) + 50]
+    yy_, xx_ = np.nonzero(d > 90); larg_foto = (xx_.max() - xx_.min()) / math.sin(th)
+    esc = larg_foto / larg_flow
+    ys, xs = np.nonzero(L > 4); cxf, cyf = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+    meia_l, meia_a = max(xs.max() - cxf, cxf - xs.min()) + 8, max(ys.max() - cyf, cyf - ys.min()) + 8
+    e = e[int(cyf - meia_a):int(cyf + meia_a), int(cxf - meia_l):int(cxf + meia_l)]
+    tam = (2 * round(e.shape[1] * esc / 2) + 1, 2 * round(e.shape[0] * esc / 2) + 1)
+    corte = np.asarray(Image.fromarray(e.round().astype(np.uint8)).resize(tam, Image.LANCZOS))
+    print(f'olho do Flow: contorno {larg_flow}px -> {larg_foto:.1f}px (escala {esc:.4f}), textura {tam}')
+    Image.fromarray(corte).save(SAIDA / 'olho.png')
+    for x, y, th in cs: print(f'olho th={math.degrees(th):6.1f}  foto=({x:6.1f},{y:6.1f})  régua={tuple(round(v, 1) for v in tela(th))}')
+    cx = (300, 90, 980, 390)
+    painel([(Image.fromarray(img.astype(np.uint8)), 'APROVADO · foto do Flow'),
+            (Image.fromarray(metal.round().astype(np.uint8)), 'CAMADA 1 · o metal sem os olhos (Flow)'),
+            (Image.fromarray(np.clip(olhos * 1.0, 0, 255).astype(np.uint8)), 'CAMADA 2 · os olhos, com o brilho')], cx, SAIDA / 'camadas.jpg')
+
+
+# ---------- 2. montar ----------
+def mascara_frente(larg=4.5):
+    """onde o metal da frente passa (para esconder o olho de trás que estiver atrás dele)."""
+    H, W = 720, 1280; yy, xx = np.mgrid[0:H, 0:W].astype(np.float64); m = np.zeros((H, W), np.float32)
+    for yc in FAIXAS:
+        phi, rho = polar(xx, yy, yc)
+        dist = np.abs(rho - 1) / np.hypot(np.cos(phi) / GEO['R'], np.sin(phi) / RY)   # distância em px até a faixa
+        perto = np.clip(1 - (dist - larg) / 1.5, 0, 1)
+        m = np.maximum(m, np.where(np.sin(phi) > 0, perto, 0))
+    return m
+
+
+def montar(metal, olho, frente, giro):
+    out = metal.copy(); oh, ow = olho.shape[:2]
+    ats, fts = np.zeros_like(metal), np.zeros_like(metal)
+    for k in range(8):
+        th = math.radians(GEO['fase0'] + 45 * k + giro)
+        x, y = tela(th); s = math.sin(th)
+        # o olho é plano, preso no aro; olha para fora (na frente) e para dentro (atrás), sempre para a câmera
+        tx = abs(s)                                     # largura na tela por unidade de largura do olho
+        ty = -math.cos(th) * math.sin(E) * (1 if s >= 0 else -1)  # a inclinação que o aro dá ao olho
+        if tx < 0.02: continue
+        # transformação afim: ponto da tela -> ponto do olho
+        a, b = 1 / tx, -ty / tx / 1.0
+        cxo, cyo = (ow - 1) / 2, (oh - 1) / 2
+        x0, y0 = int(x - ow / 2 - 2), int(y - oh / 2 - abs(ty) * ow / 2 - 2)
+        x1, y1 = int(x + ow / 2 + 3), int(y + oh / 2 + abs(ty) * ow / 2 + 3)
+        yy, xx = np.mgrid[max(y0, 0):min(y1, 720), max(x0, 0):min(x1, 1280)].astype(np.float64)
+        u = (xx - x) / tx; v = (yy - y) - ty * u
+        pedaco = amostra(olho.astype(np.float32), u + cxo, v + cyo)
+        dentro = ((u + cxo >= 0) & (u + cxo <= ow - 1) & (v + cyo >= 0) & (v + cyo <= oh - 1))[..., None]
+        alvo = fts if s >= 0 else ats
+        alvo[yy.astype(int), xx.astype(int)] += pedaco * dentro
+    out += ats * (1 - frente[..., None]) + fts
+    return np.clip(out, 0, 255)
+
+
+def ler():
+    return (np.asarray(Image.open(SAIDA / 'metal.png')).astype(np.float32),
+            np.asarray(Image.open(SAIDA / 'olho.png')).astype(np.float32), mascara_frente())
+
+
+def descanso():
+    metal, olho, frente = ler(); a = carregar()
+    m = montar(metal, olho, frente, 0)
+    Image.fromarray(m.astype(np.uint8)).save(SAIDA / 'montado_descanso.png')
+    A, M = Image.fromarray(a.astype(np.uint8)), Image.fromarray(m.astype(np.uint8))
+    painel([(A, 'APROVADO · foto do Flow'), (M, 'PROPOSTA · metal + olhos montados'), (Image.blend(A, M, .5), 'OS DOIS SOBREPOSTOS (50%)')],
+           (300, 90, 980, 390), SAIDA / 'comparacao_camadas.jpg')
+
+
+def giro(N, S):
+    metal, olho, frente = ler(); d = SAIDA / 'quadros_camadas'; d.mkdir(exist_ok=True)
+    for f in d.glob('*.png'): f.unlink()
+    for i in range(N * S):
+        Image.fromarray(montar(metal, olho, frente, i * 45 / N).astype(np.uint8)).save(d / f'{i:04d}.png')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '24', '-i', str(d / '%04d.png'), '-c:v', 'libx264',
+                    '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'giro_camadas.mp4')], check=True)
+    print(SAIDA / 'giro_camadas.mp4')
+
+
+def painel(itens, cx, destino):
+    f = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', 22)
+    ims = [(im.convert('RGB').crop(cx), t) for im, t in itens]; W, H = ims[0][0].size
+    o = Image.new('RGB', (W, len(ims) * (H + 40)), (245, 242, 240)); d = ImageDraw.Draw(o)
+    for i, (im, t) in enumerate(ims):
+        y = i * (H + 40); d.text((10, y + 8), t, font=f, fill=(144, 61, 111) if 'PROPOSTA' in t or 'CAMADA' in t else (60, 60, 60)); o.paste(im, (0, y + 40))
+    o.save(destino, quality=92); print(destino)
+
+
+if __name__ == '__main__':
+    {'separar': separar, 'descanso': descanso, 'giro': lambda: giro(int(sys.argv[2]), int(sys.argv[3]))}[sys.argv[1]]()
