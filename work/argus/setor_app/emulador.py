@@ -3,7 +3,7 @@
 #   letra 1×  → comparador (app no Android × retrato), com a tolerância do Android (as letras do Android desenham ±2 px diferente)
 #   1,15× e 1,3× → medidor de família (o texto cabe? quebra? corta?) com a letra de verdade do Android
 #   e as barras do APK: a altura útil da tela no Android.
-import os, sys, json, time, subprocess, glob
+import os, sys, json, time, subprocess, glob, re
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
 import compara, familia, retrato, tempo, github
 TOL_ANDROID = 2.0
@@ -19,10 +19,15 @@ def busca(destino='/tmp/argus_android'):
 def compara_tudo(destino, retratos_dir, gravar=False):
     """gravar=True: guarda nos retratos, como DEFEITOS CONHECIDOS (motor/conhecidos.py), o que esta rodada do Android acha hoje."""
     import conhecidos, retrato
-    out = {'barras': [], 'comparador': [], 'medidor': [], 'regra_x_aprovado': [], 'tempo': [], 'faltou': []}
+    out = {'barras': [], 'comparador': [], 'medidor': [], 'regra_x_aprovado': [], 'tempo': [], 'tempo_aviso': [], 'faltou': []}
     for f in glob.glob(os.path.join(destino, '*', 'info-*.json')):
         i = json.load(open(f))
         if i.get('conectado') is False: out['faltou'].append('%s letra %s: o aparelho estava SEM INTERNET (o app mostra a faixa) — tudo desta rodada não vale' % (i['tema'], i['letra']))
+    # a trava da internet de fora (01/12): se o app recebeu resposta de um endereço de fora (a La Moneda devolve cookie), os números da
+    # rodada são os de verdade, não os da loja de teste — a rodada daquele tema não vale (antes passava escondido: ver roda.sh)
+    for f in glob.glob(os.path.join(destino, '*', '*-logcat.txt')):
+        fora = sorted(set(re.findall(r"CapacitorCookies: Setting cookie .*? at: 'https?://([^/']+)", open(f, errors='ignore').read())) - {'localhost'})
+        if fora: out['faltou'].append('%s: o app recebeu resposta da internet de fora (%s) — os números não são os da loja de teste; a rodada deste tema não vale' % (os.path.basename(f).split('-')[0], ', '.join(fora)))
         out['barras'].append('%s letra %s: tela útil %s × %s (aparelho %s × %s, %s pontos/pixel)' % (i['tema'], i['letra'], *i['tela_css']))
     for pf in sorted(glob.glob(os.path.join(retratos_dir, '*.json'))):
         pl = json.load(open(pf)); novos = set()
@@ -52,14 +57,16 @@ def compara_tudo(destino, retratos_dir, gravar=False):
                     else: out['medidor'].append(txt)
                 T = e.get('tempo')   # os mesmos limites do simulador (motor/tempo.py), medidos no Android com a loja cheia
                 if T:
-                    if T['abrir_ms'] > tempo.ABRIR_MS: out['tempo'].append('%s (Android, loja cheia): abrir levou %d ms (limite %d)' % (pl['tela'], T['abrir_ms'], tempo.ABRIR_MS))
+                    # os milissegundos no Android são AVISO (01/12): o emulador do GitHub não é o celular do dono e não tem a versão publicada
+                    # medida ao lado — a regra do tempo é comparar na mesma máquina (motor/tempo.py); laço e tela que não para continuam travando
+                    if T['abrir_ms'] > tempo.ABRIR_MS: out['tempo_aviso'].append('%s (Android, loja cheia): abrir levou %d ms (o simulador trava acima de %d)' % (pl['tela'], T['abrir_ms'], tempo.ABRIR_MS))
                     if T.get('sozinha', 0) > tempo.SOZINHA_MAX and (gravar or conhecidos.tem(pl, 'android', tema, letra, 'muda sozinha')):
                         novos.add(conhecidos.chave(tema, letra, 'muda sozinha')) if gravar else out.setdefault('conhecidos', []).append('%s (Android): %sa tela muda sozinha sem parar' % (pl['tela'], conhecidos.CONHECIDO)); continue
                     if T.get('sozinha', 0) > tempo.SOZINHA_MAX:
                         out['tempo'].append('%s (Android, loja cheia): a tela muda sozinha sem parar (%d mudanças em 1 s, parada) — laço; tempos de toque não conferidos' % (pl['tela'], T['sozinha'])); continue
                     for n, ms in T['toques']:
                         if ms >= 15000: out['tempo'].append('%s (Android, loja cheia): toque em "%s": a tela não parou de mudar em 15 s' % (pl['tela'], n[:30]))
-                        elif ms > tempo.TOQUE_MS: out['tempo'].append('%s (Android, loja cheia): toque em "%s" levou %d ms (limite %d)' % (pl['tela'], n[:30], ms, tempo.TOQUE_MS))
+                        elif ms > tempo.TOQUE_MS: out['tempo_aviso'].append('%s (Android, loja cheia): toque em "%s" levou %d ms (o simulador trava acima de %d)' % (pl['tela'], n[:30], ms, tempo.TOQUE_MS))
         if gravar: pl.setdefault('conhecidos', {})['android'] = sorted(novos); retrato.salva(pl)
     return out
 def letra_igual(pw, destino, retratos_dir):

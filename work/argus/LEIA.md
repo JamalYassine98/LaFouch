@@ -153,3 +153,14 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - provas/parte9_mapa.py — 11 de 11 (mapa real lido; casos estragados numa pasta de teste em /tmp).
 - Falta a Parte 10 (trava): sem selo se uma aprovação entrar sem o mapa atualizado no mesmo commit — com o "sim" do dono.
 - setor_app/versao.py + etapa 1b da porta (rápida e completa): "versão montada" — o número igual em www/app.js, www/sw.js, www/version.json e docs/novidades.json, e `node build.js --check` em dia; diferença = FALHA (sem selo). É a trava do D00 (o main v641 saiu com o app.js 640, e o APK recusava a atualização). Prova provas/parte9b_versao.py 5 de 5 (cópia em /tmp; o main v641 de hoje é visto).
+
+## 01/12 · Android emulado: internet de fora, abertura limpa, tempo como aviso (dúvidas da APP na completa da v642)
+- CAUSA do câmbio "de verdade": o proxy morto (30/11) segurava o WebView mas NÃO os pedidos nativos (CapacitorHttp): a La Moneda respondeu
+  no claro e no escuro (registro do Android). Agora: DNS privado apontando para um nome que não existe (vale para tudo) e a TRAVA — se o
+  registro mostra resposta de um endereço de fora, a rodada daquele tema não vale (`emulador.compara_tudo`).
+- CAUSA dos números "que mudam com o dia" só no escuro: o WebView do APK guardava os dados entre aberturas (o simulador abre limpo); o
+  escuro faz as medidas de tempo com a loja cheia e isso vazava. Agora cada abertura apaga a origem do app antes de pôr a loja (`coleta.abre`).
+- "Vendas não conferido": a coleta do escuro 1× passava do prazo (25 min) nas medidas; agora a tela é gravada ANTES das medidas, o escuro 1×
+  tem 60 min e o job 150 min.
+- Tempo no Android = AVISO (o emulador não é o celular do dono e não há a versão publicada ao lado); laço/tela que não para continua travando.
+- Prova `provas/parte10e_android.py` 8/8; na rodada real de 01/12 a trava acusa a internet de fora nos dois temas.

@@ -205,6 +205,7 @@ def roda(modo='rapida', so_telas=None):
             with sync_playwright() as pw: let = emulador.letra_igual(pw, emulador.busca(), retrato.P_APP)   # a letra grande do simulador = a do Android
             ruim = r['comparador'] + r['medidor'] + r['tempo'] + ['letra (Android × simulador): ' + x for x in let] + ['não conferido: ' + x for x in r['faltou']]
             _etapa(E, 'Android emulado (%s)' % fim, 'FALHA' if ruim or fim != 'success' else 'ok', ruim + r['barras'][:1] + r.get('conhecidos', []))
+            if r['tempo_aviso']: _etapa(E, 'Android: tempo com a loja cheia (só aviso — o emulador não é o celular do dono)', 'aviso', r['tempo_aviso'])
         except SystemExit as e: _etapa(E, 'Android emulado', 'FALHA', ['não rodou: %s' % e])
     falhas = [e for e in E if e['estado'] == 'FALHA']
     res = {'setor': 'app', 'modo': modo, 'completa': completa, 'commit': selo.commit(), 'falhas': len(falhas), 'autoprova_ok': ok,

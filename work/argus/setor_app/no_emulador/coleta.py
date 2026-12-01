@@ -46,7 +46,7 @@ cdp('Page.enable')
 # sem internet de fora, como no simulador (o simulador recusa tudo que não é o próprio app): senão o app busca a cotação de verdade e os números mudam
 cdp('Network.enable'); cdp('Network.setBlockedURLs', urls=['*://*.*/*'])   # 'localhost' (o app) não tem ponto no nome e continua passando
 for s in (js('base'), js('relogio').replace('__T0__', str(T0))): cdp('Page.addScriptToEvaluateOnNewDocument', source=s)
-base = ev("()=>location.href.split('#')[0].split('?')[0]")
+base = ev("()=>location.href.split('#')[0].split('?')[0]"); ORIGEM = ev("()=>location.origin")
 # o TEMPO DE MENTIRA da foto (dono 30/11 08:30; motor/js/tempo_mentira.js): entra só nas aberturas de FOTO; nas de tempo e toque, sai
 _FOTO = [js('tempo_mentira_lib'), js('tempo_mentira').replace('__T0__', str(T0))]; _FOTO_IDS = []
 def modo_foto(sim):
@@ -66,6 +66,10 @@ def parada():
 def abre(cen, passos, foto=False):
     del PASSOS_ERRO[:]; modo_foto(foto)
     d = loja.cenario(cen); cdp('Page.navigate', url=base + '?a=%d#test' % N[0]); espera("()=>!!window.__LF")
+    # começa LIMPO, como o simulador (cada abertura é um contexto novo lá): o WebView do APK guarda tudo entre aberturas — a cotação que
+    # o app buscou, a loja cheia das medidas de tempo, o que mudou com o dia — e isso vazava para a tela seguinte (APP 01/12: Câmbio,
+    # Ajustes, Caixa, Reservas só no escuro, que é o tema das medidas). Apaga tudo da origem do app e põe a loja do retrato.
+    cdp('Storage.clearDataForOrigin', origin=ORIGEM, storageTypes='all')
     ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
     cdp('Page.navigate', url=base + '?b=%d#test' % N[0])
     if foto:   # o app só anda quando o tempo de mentira anda
@@ -92,6 +96,7 @@ for pl in retratos:
     r = {'id': pl['id'], 'tela': pl['tela'], 'titulo': ev("()=>window.__argus.titulo()"), 'pecas': ev(js('retrato')), 'familia': ev(js('familia')), 'versao': ev(js('versao'))}
     nome = '%s-%s-%s' % (pl['id'], TEMA, LETRA)
     open(os.path.join(OUT, nome + '.png'), 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)   # a foto É desta abertura (antes das de tempo)
+    json.dump(r, open(os.path.join(OUT, nome + '.json'), 'w'), ensure_ascii=False)   # já vale, mesmo que o tempo abaixo estoure o prazo
     if LETRA == '1.0' and TEMA == 'escuro':   # tempo no Android, com a loja cheia
         r['tempo'] = {'abrir_ms': abre('cheio', pl['passos']), 'toques': [], 'sozinha': tempo.muda_sozinha(MAO)}
         toc = (ev(js('tocaveis')) or []) if r['tempo']['sozinha'] <= tempo.SOZINHA_MAX else []   # tela que não para (laço): os toques não conferem nada (uma causa, um achado)
