@@ -5,7 +5,7 @@
 python3 camadas.py separar      -> saida/metal.png, saida/olhos.png, saida/olho.png, saida/camadas.jpg
 python3 camadas.py descanso     -> saida/montado_descanso.png + saida/comparacao_camadas.jpg
 python3 camadas.py giro N S     -> saida/giro_camadas.mp4 (N quadros por passo de 45°, S passos)"""
-import sys, re, math, pathlib, subprocess
+import sys, re, math, json, pathlib, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
@@ -208,8 +208,11 @@ class Aro:
         rf, rt = self.reflexo(texs if isinstance(texs, (list, tuple)) else [texs] * 8, giro)
         return self.luz_t + ot + rt, self.a_f, self.a_f * self.base + self.luz_f + rf, of
 
-    REFLEXO_ABRE = math.radians(5.0)   # até onde a luz de um olho vai pela faixa (ângulo do aro; medido no Flow)
-    REFLEXO_FORCA = 0.32               # quanto: a faixa colada no olho aberto clareia ~12 de 255 (medido no Flow)
+    # força e largura do reflexo: as do reflexo que o Flow tinha pintado no metal (medidas por limpar_metal.py em
+    # saida/reflexo_medida.json): a luz que estava parada no metal é a mesma que agora anda com o olho
+    _m = json.loads((SAIDA / 'reflexo_medida.json').read_text()) if (SAIDA / 'reflexo_medida.json').exists() else {'largura_graus': 5.0, 'forca_media': 12.0}
+    REFLEXO_ABRE = math.radians(_m['largura_graus'])
+    REFLEXO_FORCA = _m['forca_media'] / 38.9           # 38,9 = a luz média do olho aprovado aberto (saida/olho.png)
 
     def reflexo(self, texs, giro):
         """a luz de cada olho no METAL da faixa ao lado (como na foto aprovada, onde a faixa clareia perto dos olhos).
@@ -267,7 +270,9 @@ def montar(metal, olho, _sem_uso, giro):
 
 
 def ler():
-    return (np.asarray(Image.open(SAIDA / 'metal.png')).astype(np.float32),
+    # o metal LIMPO (sem a luz dos olhos que o Flow deixou pintada — limpar_metal.py); sem ele, o do Flow
+    mt = SAIDA / 'metal_limpo.png' if (SAIDA / 'metal_limpo.png').exists() else SAIDA / 'metal.png'
+    return (np.asarray(Image.open(mt).convert('RGB')).astype(np.float32),
             np.asarray(Image.open(SAIDA / 'olho.png')).astype(np.float32), None)
 
 
