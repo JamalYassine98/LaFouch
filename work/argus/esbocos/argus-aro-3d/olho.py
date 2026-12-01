@@ -1,5 +1,5 @@
-"""O olho do aro em camadas (dono 01/12, opção B): CONTORNO = a imagem do Flow (olho sem íris); ÍRIS = recortada
-do olho aprovado pela borda do próprio círculo (não encosta no contorno: nada é completado). A íris fica presa numa
+"""O olho do aro em camadas (dono 01/12, opção B): CONTORNO = a imagem do Flow (olho sem íris); ÍRIS = olho aprovado
+− contorno, pixel por pixel, redonda (flow/olho-iris-subtraida.png). A íris fica presa numa
 BOLA invisível atrás do contorno: olhar para um lado = a bola gira; a íris anda e fica mais estreita na direção em
 que vira (o ângulo), e o contorno a corta por dentro.
 python3 olho.py demo   -> saida/olho_olhando.mp4 + saida/olho_olhando_quadros.jpg"""
@@ -11,41 +11,37 @@ AQUI = pathlib.Path(__file__).resolve().parent; SAIDA = AQUI / 'saida'; F = AQUI
 BOLA = 300.0          # raio da bola do olho, em px da imagem do Flow (1376x768)
 
 
-def _fundo(e):
-    return np.median(np.concatenate([e[:40, :40], e[:40, -40:], e[-40:, :40], e[-40:, -40:]]).reshape(-1, 3), 0)
-
-
 class Olho:
     def __init__(self):
-        o = np.asarray(Image.open(F / 'olho-flow-original.png').convert('RGB')).astype(np.float32)
         c = np.asarray(Image.open(F / 'olho-contorno-flow.png').convert('RGB')).astype(np.float32)
-        self.fundo = _fundo(c)
         self.contorno = c
-        d = np.clip(o - c, 0, 255); L = d.mean(2); ys, xs = np.nonzero(L > 80)
-        self.c = ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2)     # centro do olho (da íris em repouso)
-        yy, xx = np.mgrid[0:768, 0:1376]; r = np.hypot(xx - self.c[0], yy - self.c[1])
-        w = np.clip((150 - r) / 22, 0, 1)                                   # a borda do círculo da íris + o brilho dela
-        self.iris = d * w[..., None]
-        # por dentro do contorno: a área da amêndoa, sem a linha (é ali que a íris aparece)
+        # a íris = olho aprovado − contorno, redonda (flow/olho-iris-subtraida.png); centro = o do olho em repouso
+        self.iris = np.asarray(Image.open(F / 'olho-iris-subtraida.png').convert('RGB')).astype(np.float32)
+        ys, xs = np.nonzero(self.iris.mean(2) > 80); self.c = ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2)
+        # por dentro do contorno: a área da amêndoa sem a linha — a íris (e o brilho dela) só aparece ali;
+        # o contorno não se mexe, então esse corte é fixo e nada da íris passa para fora
         linha = c.mean(2) > 120
         amendoa = nd.binary_fill_holes(nd.binary_closing(linha, iterations=3))
-        dentro = amendoa & ~nd.binary_dilation(linha, iterations=2)
-        self.dentro = nd.gaussian_filter(dentro.astype(np.float32), 1.5)
+        dentro = amendoa & ~nd.binary_dilation(linha, iterations=3)
+        self.dentro = nd.gaussian_filter(dentro.astype(np.float32), 2.0)
+        self._yy, self._xx = [v.astype(np.float32) for v in np.mgrid[0:768, 0:1376]]
 
     def imagem(self, yaw=0.0, pitch=0.0):
-        """yaw > 0 olha para a esquerda da tela; pitch > 0 olha para cima (graus)."""
+        """yaw > 0 olha para a esquerda da tela; pitch > 0 olha para cima (graus).
+        3D: a íris está pintada na frente de uma BOLA (a imagem dela é a bola vista de frente). Para olhar, a bola
+        gira; cada ponto da tela pega a cor do ponto da bola que ficou ali. A parte que vira para longe aperta mais
+        que a do meio, como num olho de verdade."""
         a, b = math.radians(yaw), math.radians(pitch)
-        g = np.array([-math.sin(a) * math.cos(b), -math.sin(b), math.cos(a) * math.cos(b)])  # tela: x direita, y baixo
-        off = BOLA * g[:2]
-        n = math.hypot(g[0], g[1])
-        if n < 1e-6: A = np.eye(2)
-        else:
-            u = g[:2] / n; R = np.array([[u[0], -u[1]], [u[1], u[0]]])
-            A = R @ np.diag([g[2], 1.0]) @ R.T                            # estreita na direção em que a bola vira
+        Ry = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
+        Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
+        Rt = (Rx @ Ry).T                                    # da tela de volta para a bola em repouso
         cx, cy = self.c
-        M = np.zeros((2, 3), np.float32); M[:, :2] = A
-        M[:, 2] = np.array([cx, cy]) + off - A @ np.array([cx, cy])
-        iris = cv2.warpAffine(self.iris, M, (1376, 768), flags=cv2.INTER_LINEAR, borderValue=0)
+        X = self._xx - cx; Y = self._yy - cy; z2 = BOLA ** 2 - X ** 2 - Y ** 2
+        Z = np.sqrt(np.maximum(z2, 0))
+        P0 = np.tensordot(Rt, np.stack([X, Y, Z]), axes=1)  # o ponto da bola, antes de girar
+        ok = (z2 > 0) & (P0[2] > 0)
+        mx = np.where(ok, cx + P0[0], -10).astype(np.float32); my = np.where(ok, cy + P0[1], -10).astype(np.float32)
+        iris = cv2.remap(self.iris, mx, my, cv2.INTER_LINEAR, borderValue=0)
         return np.clip(self.contorno + iris * self.dentro[..., None], 0, 255)
 
 
