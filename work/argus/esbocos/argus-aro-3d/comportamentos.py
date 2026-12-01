@@ -85,7 +85,7 @@ class Olhos:
     def mudar_cor(self, k, cor, t):
         if self.cor[k] != cor: self.cor_antes[k], self.cor[k], self.troca_t0[k] = self.cor[k], cor, t
 
-    SEGUE = 0.12          # quão rápido o olho alcança para onde deve olhar (s): rápido como olho, mas sem pulo
+    SEGUE = 0.2           # quão rápido o olho alcança para onde deve olhar (s): sem pulo, um pouco mais calmo (dono)
 
     def texturas(self, P, t, giro):
         out = []
@@ -110,7 +110,7 @@ def gravar(nome, quadros_fn, segundos, P):
     for f in d.glob('*.png'): f.unlink()
     for i in range(int(segundos * QPS)):
         giro, texs = quadros_fn(i / QPS)
-        q = C.Aro.juntar(P.I + luz_rapida(texs, giro, P.cab), P.fundo, *P.aro.partes(giro, texs))
+        q = C.Aro.juntar(C.luz_suave(P.I, luz_rapida(texs, giro, P.cab)), P.fundo, *P.aro.partes(giro, texs))
         Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
     destino = SAIDA / f'comp_{nome}.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(QPS), '-i', str(d / '%04d.png'), '-c:v', 'libx264',
@@ -197,7 +197,7 @@ def olhar(P):
     """os 8 olham juntos para o mesmo ponto, e cada um calcula o seu ângulo: o ponto passeia pela tela (canto de
     cima à esquerda → embaixo à direita → embaixo à esquerda → centro). O aro segue no calmo."""
     G = Giro(8.0); G.passo(6.0, 55.0, 2.2); E = Olhos()
-    rota = [(0.0, (640, 330)), (1.5, (120, 80)), (4.0, (1180, 660)), (7.0, (120, 660)), (9.5, (640, 330)), (11.0, (640, 330))]
+    rota = [(0.0, (640, 330)), (1.8, (120, 80)), (4.9, (1180, 660)), (8.6, (120, 660)), (11.6, (640, 330)), (13.0, (640, 330))]
     def ponto(t):
         for (t0, a), (t1, b) in zip(rota, rota[1:]):
             if t <= t1:
@@ -205,9 +205,9 @@ def olhar(P):
         return rota[-1][1]
     def f(t):
         p = ponto(t)
-        for j in range(8): E.alvo[j] = p if 1.0 <= t <= 10.0 else None
+        for j in range(8): E.alvo[j] = p if 1.0 <= t <= 12.0 else None
         return G(t), E.texturas(P, t, G(t))
-    return gravar('olhar', f, 11, P)
+    return gravar('olhar', f, 13, P)
 
 
 def varias(P):

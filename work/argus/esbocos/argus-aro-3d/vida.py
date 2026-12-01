@@ -96,7 +96,7 @@ def calmo_com_vida(segundos=20, qps=24):
         for tp, k, vel in piscadas:
             j = int(round((t - tp) * qps * vel))
             if 0 <= j < len(pisc) and t >= tp: texs[k] = pisc[j]
-        Ii = I + luz_na_cabeca(texs, giros[i], cab)
+        Ii = C.luz_suave(I, luz_na_cabeca(texs, giros[i], cab))
         q = C.Aro.juntar(Ii, fundo, *aro.partes(giros[i], texs))
         Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-c:v', 'libx264',
@@ -104,7 +104,7 @@ def calmo_com_vida(segundos=20, qps=24):
     for f in d.glob('*.png'): f.unlink()
     d.rmdir()
     # comparação parada: sem a luz no cabelo x com a luz
-    sem = C.Aro.juntar(I, fundo, *aro.partes(0)); com = C.Aro.juntar(I + luz_na_cabeca([olho_aro] * 8, 0, cab), fundo, *aro.partes(0))
+    sem = C.Aro.juntar(I, fundo, *aro.partes(0)); com = C.Aro.juntar(C.luz_suave(I, luz_na_cabeca([olho_aro] * 8, 0, cab)), fundo, *aro.partes(0))
     C.painel([(Image.fromarray(sem.astype(np.uint8)), 'ANTES · sem a luz dos olhos no cabelo'),
               (Image.fromarray(com.astype(np.uint8)), 'PROPOSTA · a luz dos olhos acende o cabelo')], (380, 80, 900, 400), SAIDA / 'vida_luz_comparacao.jpg')
     print(SAIDA / f'vida_calmo_{segundos}s.mp4')

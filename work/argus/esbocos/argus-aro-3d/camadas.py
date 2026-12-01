@@ -196,17 +196,25 @@ class Aro:
         """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente.
         olhos: a textura de cada um dos 8 olhos neste quadro (sem nada, o olho aprovado nos 8)."""
         of, ot = olhos_no_giro(self.olho if olhos is None else olhos, giro)
-        return self.luz_t + ot, self.a_f, self.a_f * self.base + self.luz_f + of
+        return self.luz_t + ot, self.a_f, self.a_f * self.base + self.luz_f, of
 
     @staticmethod
-    def juntar(I, fundo, tras, a, frente):
+    def juntar(I, fundo, tras, a, metal, olhos):
         atras = I + fundo[..., None] * tras            # trás: atrás da cabeça, luz sobre o fundo escuro
-        # frente: o metal cobre o que está atrás dele (cabelo incluído); o brilho dos olhos soma luz
-        return np.clip((1 - a) * atras + frente, 0, 255)
+        # frente: o metal cobre o que está atrás dele (cabelo incluído); a luz dos olhos da frente entra como LUZ
+        # (soma suave): sobre o fundo escuro é igual a somar, sobre o cabelo claro não estoura num borrão branco
+        return luz_suave(np.clip((1 - a) * atras + metal, 0, 255), olhos)
 
     def sobre(self, I, fundo, giro):
         """o aro sobre uma imagem I; fundo = 1 onde a imagem é fundo (a metade de trás só aparece ali)."""
         return self.juntar(I, fundo, *self.partes(giro))
+
+
+def luz_suave(base, luz):
+    """soma luz sem estourar: no escuro é quase igual a somar; no claro, a luz quase não clareia mais
+    ('tela', como duas lanternas no mesmo ponto). Uma regra só para toda luz dos olhos (no aro e no cabelo)."""
+    luz = np.clip(luz, 0, 255)
+    return 255 - (255 - np.clip(base, 0, 255)) * (255 - luz) / 255
 
 
 def montar(metal, olho, _sem_uso, giro):

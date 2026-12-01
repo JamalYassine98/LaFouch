@@ -40,9 +40,9 @@ def rodar(nome, segundos, qps=24):
         w = lambda im: cv2.warpAffine(im, M, (1280, 720), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         cab_i = np.clip(w(cab.astype(np.float32)), 0, 1)
         Ii = B * (1 - cab_i[..., None]) + w(I) * cab_i[..., None]   # a cabeça movida sobre o fundo parado
-        tras, a, frente = aro.partes(gir[i])                         # os olhos já orbitando dentro do aro...
-        tras, a, frente = w(tras), w(a[..., 0])[..., None], w(frente) # ...e o aro inteiro vai com a cabeça
-        out = C.Aro.juntar(Ii, 1 - cab_i, tras, a, frente)
+        tras, a, metal_f, olhos_f = aro.partes(gir[i])               # os olhos já orbitando dentro do aro...
+        tras, a, metal_f, olhos_f = w(tras), w(a[..., 0])[..., None], w(metal_f), w(olhos_f)   # ...e o aro vai com a cabeça
+        out = C.Aro.juntar(Ii, 1 - cab_i, tras, a, metal_f, olhos_f)
         Image.fromarray(out.astype(np.uint8)).save(d / f'{i:04d}.png')
     destino = SAIDA / f'movimento_{nome}_{segundos}s.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-c:v', 'libx264',
