@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar decisão: emergência de madrugada",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796133212.6131008,
+   "r": "anotada a decisão da emergência de madrugada"
+  },
   {
    "t": 1796133123.336735,
    "r": "anotadas as ideias do Argus com IA, casos e reunião de custos com o Titan"
@@ -41,10 +42,6 @@
   {
    "t": 1796060560.5066154,
    "r": "gaveta: orçamento por valor no Atacado"
-  },
-  {
-   "t": 1796057290.1080086,
-   "r": "gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)"
   }
  ],
  "leu": 1796130837.236664
