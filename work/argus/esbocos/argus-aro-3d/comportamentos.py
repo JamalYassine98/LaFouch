@@ -66,7 +66,7 @@ def luz_rapida(texs, giro, cab):
     """a luz dos olhos no cabelo (a mesma conta do vida.py), só perto de cada olho, para ir mais rápido."""
     luz = np.zeros((720, 1280, 3), np.float32); R = V.LUZ_RAIO; w = int(3 * R)
     for k in range(8):
-        th = theta(k, giro); x, y = C.tela(th); cor = texs[k].reshape(-1, 3).mean(0)
+        th = theta(k, giro); _, _, cor, (x, y) = C.fonte_de_luz(texs[k], th)   # a luz sai da íris
         peso = V.LUZ_FORCA * (1.0 if C.e_frente(th) else V.LUZ_TRAS)
         x0, x1, y0, y1 = max(int(x) - w, 0), min(int(x) + w, 1280), max(int(y) - w, 0), min(int(y) + w, 720)
         if x0 >= x1 or y0 >= y1: continue

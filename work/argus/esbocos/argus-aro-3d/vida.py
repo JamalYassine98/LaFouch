@@ -37,8 +37,8 @@ def luz_na_cabeca(texs, giro, cab):
     """a luz que cada olho joga no cabelo: mais perto, mais luz; na cor e na força do olho naquele quadro."""
     yy, xx = np.mgrid[0:720, 0:1280].astype(np.float32); luz = np.zeros((720, 1280, 3), np.float32)
     for k in range(8):
-        th = math.radians(C.GEO['fase0'] + 45 * k + giro); x, y = C.tela(th)
-        t = texs[k]; cor = t.reshape(-1, 3).mean(0)                 # a luz média do olho (apaga quando ele pisca)
+        th = math.radians(C.GEO['fase0'] + 45 * k + giro)
+        _, _, cor, (x, y) = C.fonte_de_luz(texs[k], th)              # a luz sai da íris (e apaga quando ele pisca)
         peso = LUZ_FORCA * (1.0 if C.e_frente(th) else LUZ_TRAS)
         luz += peso * cor * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * LUZ_RAIO ** 2))[..., None]
     return luz * cab[..., None]

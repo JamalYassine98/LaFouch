@@ -193,6 +193,12 @@ class Aro:
         self.a_f = np.clip(nd.gaussian_filter(self.luz_f.max(2), 0.6) / 110, 0, 1)[..., None]
         # onde há metal (0 a 1), para o reflexo dos olhos só brilhar na faixa
         self.metal = np.clip(luz.max(2) / 120, 0, 1); self.lf = lf
+        # cada pedaço de metal: em que faixa está e em que ângulo do aro (para o reflexo andar pela faixa)
+        ys, xs = np.nonzero(self.metal > 0.02); xf, yf = xs.astype(np.float64), ys.astype(np.float64)
+        ds = [dist_faixa(xf, yf, yc) for yc in FAIXAS]; banda = np.where(ds[0] <= ds[1], 0, 1)
+        phi = np.where(banda == 0, polar(xf, yf, FAIXAS[0])[0], polar(xf, yf, FAIXAS[1])[0])
+        self.ys_m, self.xs_m, self.banda_m, self.phi_m = ys, xs, banda, phi
+        self.metal_m = self.metal[ys, xs]
 
     def partes(self, giro, olhos=None):
         """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente.
@@ -202,26 +208,25 @@ class Aro:
         rf, rt = self.reflexo(texs if isinstance(texs, (list, tuple)) else [texs] * 8, giro)
         return self.luz_t + ot + rt, self.a_f, self.a_f * self.base + self.luz_f + rf, of
 
-    REFLEXO_RAIO = 32.0   # até onde a luz de um olho brilha na faixa de metal ao lado dele (px)
-    REFLEXO_FORCA = 3.5   # quanto (com o olho aberto: a faixa colada nele clareia ~60 de 255, na cor do olho)
+    REFLEXO_ABRE = math.radians(5.0)   # até onde a luz de um olho vai pela faixa (ângulo do aro; medido no Flow)
+    REFLEXO_FORCA = 0.32               # quanto: a faixa colada no olho aberto clareia ~12 de 255 (medido no Flow)
 
     def reflexo(self, texs, giro):
-        """a luz de cada olho no METAL da faixa logo ao lado (como na foto aprovada, onde a faixa clareia perto dos
-        olhos), na cor e na força do olho; anda com o olho e apaga quando ele pisca.
-        Princípio (dono 01/12): a luz é DO OLHO (cabeça → aro → olho → luz: cada um tem o seu movimento e herda o do
-        pai) e cai no objeto de verdade, que é contínuo — então ela é calculada no metal inteiro, sem saber de
-        camadas; só no fim é dividida em frente/trás, para a cabeça esconder o que estiver atrás. (Antes o olho da
-        frente só iluminava o metal da frente, e na ponta, onde as faixas são o mesmo metal, a luz parava num corte.)"""
+        """a luz de cada olho no METAL da faixa ao lado (como na foto aprovada, onde a faixa clareia perto dos olhos).
+        Princípio (dono 01/12): a luz é DO OLHO e herda tudo dele (cabeça → aro → olho → luz) e cai no objeto de
+        verdade, que é contínuo. Por isso ela é feita NO ARO, não na tela: cada pedaço de metal sabe em que ângulo do
+        aro está, e o olho acende só o metal no mesmo ponto do aro (um pouco antes e depois), nas duas faixas que
+        encostam nele — ela escorrega pela faixa com o olho, encurta nas pontas como a faixa e nunca acende a faixa
+        do outro lado. A luz sai da ÍRIS: olhando para um lado, ela vai para aquele lado; olhando para cima, a faixa
+        de cima clareia mais. Força e alcance medidos na foto aprovada (≈ +12 na faixa colada no olho, some em ~10°)."""
         tot = np.zeros((720, 1280, 3), np.float32)
-        R = self.REFLEXO_RAIO; w = int(3 * R)
         for k in range(8):
-            th = math.radians(GEO['fase0'] + 45 * k + giro); x, y = tela(th)
-            cor = texs[k].reshape(-1, 3).mean(0) * self.REFLEXO_FORCA
-            x0, x1, y0, y1 = max(int(x) - w, 0), min(int(x) + w, 1280), max(int(y) - w, 0), min(int(y) + w, 720)
-            if x0 >= x1 or y0 >= y1: continue
-            yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
-            g = np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * R * R))[..., None]
-            tot[y0:y1, x0:x1] += cor * g * self.metal[y0:y1, x0:x1, None]
+            th = math.radians(GEO['fase0'] + 45 * k + giro)
+            thl, cima, cor, _ = fonte_de_luz(texs[k], th)
+            peso_b = 1 + 0.8 * math.tanh(cima / 6.0)          # para cima: a faixa de cima (0) clareia mais
+            d = (self.phi_m - thl + math.pi) % (2 * math.pi) - math.pi
+            g = np.exp(-d ** 2 / (2 * self.REFLEXO_ABRE ** 2)) * np.where(self.banda_m == 0, peso_b, 2 - peso_b)
+            tot[self.ys_m, self.xs_m] += (cor * self.REFLEXO_FORCA)[None] * (g * self.metal_m)[:, None]
         return tot * self.lf, tot * (1 - self.lf)
 
     @staticmethod
@@ -234,6 +239,19 @@ class Aro:
     def sobre(self, I, fundo, giro):
         """o aro sobre uma imagem I; fundo = 1 onde a imagem é fundo (a metade de trás só aparece ali)."""
         return self.juntar(I, fundo, *self.partes(giro))
+
+
+def fonte_de_luz(tex, th):
+    """de onde sai a luz de um olho neste quadro: da ÍRIS (ela é o que brilha), não do centro do olho — quando o olho
+    olha para um lado, a luz vai junto. Devolve: o ângulo do aro onde a luz está, o quanto ela está para cima
+    (px, + = para cima), a cor/força média e o ponto na tela."""
+    L = tex.mean(2) ** 2; tot = L.sum() + 1e-6; h, w = L.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    du = float((L * xx).sum() / tot - (w - 1) / 2); dv = float((L * yy).sum() / tot - (h - 1) / 2)
+    s = math.sin(th)
+    dth = du / GEO['R'] * (1 if s < 0 else -1)        # andar na textura = andar pela faixa (frente e trás invertem)
+    x, y = tela(th)
+    return th + dth, -dv, tex.reshape(-1, 3).mean(0), (x + du * abs(s), y + dv)
 
 
 def luz_suave(base, luz):
