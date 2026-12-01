@@ -12,24 +12,33 @@ BOLA = 300.0          # raio da bola do olho, em px da imagem do Flow (1376x768)
 BOLA_V = 170.0        # raio da bola para cima e para baixo (a amêndoa é baixa)
 
 
+ARQ = {'azul': ('olho-flow-original.png', 'olho-contorno-flow.png'),
+       'verde': ('olho-verde-flow.png', 'olho-contorno-verde-flow.png'),
+       'amarelo': ('olho-amarelo-flow.png', 'olho-contorno-amarelo-flow.png'),
+       'vermelho': ('olho-vermelho-flow.png', 'olho-contorno-vermelho-flow.png')}
+CENTRO = (687.5, 383.5)  # o centro da íris em repouso, medido no olho aprovado (o mesmo em todas as cores)
+
+
 class Olho:
     SOPRO = (10.0, 55.0)  # quanto o brilho da íris se espalha (px): perto e cauda longa
 
-    def __init__(self):
-        c = np.asarray(Image.open(F / 'olho-contorno-flow.png').convert('RGB')).astype(np.float32)
+    def __init__(self, cor='azul'):
+        """cor: azul (o aprovado), verde, amarelo ou vermelho — cada cor é o olho e o contorno do Flow nela."""
+        olho_arq, cont_arq = ARQ[cor]
+        c = np.asarray(Image.open(F / cont_arq).convert('RGB')).astype(np.float32)
+        o = np.asarray(Image.open(F / olho_arq).convert('RGB')).astype(np.float32)
         self.contorno = c
-        # a íris = olho aprovado − contorno, redonda (flow/olho-iris-subtraida.png); centro = o do olho em repouso
-        self.iris = np.asarray(Image.open(F / 'olho-iris-subtraida.png').convert('RGB')).astype(np.float32)
-        ys, xs = np.nonzero(self.iris.mean(2) > 80); self.c = ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2)
+        self.c = CENTRO
+        # a íris = olho − contorno, pixel por pixel, redonda (o círculo dela e o brilho em volta, sem a amêndoa)
+        yy, xx = np.mgrid[0:768, 0:1376]; r = np.hypot(xx - self.c[0], yy - self.c[1])
+        self.iris = np.clip(o - c, 0, 255) * np.clip((158 - r) / 14, 0, 1)[..., None].astype(np.float32)
         # o brilho NÃO fica pintado na bola (perto da borda dela ele se espremia e virava sujeira): na bola vai só o
         # disco da íris; o brilho é a luz que esse disco solta, refeito na tela depois do giro, com a força medida
         # no olho aprovado
-        yy, xx = np.mgrid[0:768, 0:1376]; r = np.hypot(xx - self.c[0], yy - self.c[1])
         self.disco = np.clip((131 - r) / 2, 0, 1).astype(np.float32)         # onde é íris (1) e onde não é (0)
         self.iris = self.iris * self.disco[..., None]
         # o brilho do aprovado tem uma parte perto e uma cauda longa: duas manchas suaves, forças medidas
         anel = ((r > 133) & (r < 230) & (np.abs(yy - self.c[1]) < 110))[..., None]
-        o = np.asarray(Image.open(F / 'olho-flow-original.png').convert('RGB')).astype(np.float32)
         alvo = np.clip(o - c, 0, 255)
         B = [cv2.GaussianBlur(self.iris, (0, 0), s_) for s_ in self.SOPRO]
         Amat = np.stack([b_[anel[..., 0]].ravel() for b_ in B], 1); y_ = alvo[anel[..., 0]].ravel()
@@ -39,11 +48,12 @@ class Olho:
         # O corte pela linha usa a PRÓPRIA linha do Flow, que já vem suave (sem degrau): quanto mais claro o ponto
         # da linha, mais ele cobre a íris. Um corte feito com contas de pixel inteiro deixava uma linha preta
         # serrilhada entre a íris e o contorno.
-        Lc = c.mean(2)
-        linha = Lc > 120
+        M = c.max(2)                                                    # o canal mais forte: vale para toda cor
+        pico = np.percentile(M[M > 0.5 * M.max()], 90)
+        linha = M > 0.52 * pico
         amendoa = nd.binary_fill_holes(nd.binary_closing(linha, iterations=3))
-        # medido na imagem do Flow: o miolo da linha passa de ~180, o brilho colado nela fica abaixo de ~120
-        cobre = np.clip((Lc - 120) / 60, 0, 1)                                          # 1 em cima da linha
+        # medido na linha azul do Flow: o miolo passa de ~78% do pico, o brilho colado nela fica abaixo de ~52%
+        cobre = np.clip((M / pico - 0.52) / 0.26, 0, 1)                                 # 1 em cima da linha
         self.dentro = nd.gaussian_filter(nd.binary_erosion(amendoa, iterations=2).astype(np.float32), 1.0) * (1 - cobre)
         self._yy, self._xx = [v.astype(np.float32) for v in np.mgrid[0:768, 0:1376]]
 
@@ -148,5 +158,31 @@ def demo_piscar(qps=24):
     d.rmdir(); print(SAIDA / 'olho_piscando.mp4', len(qs) / qps, 's')
 
 
+def demo_cores(qps=24):
+    """a troca de cor: suave (meio segundo), do azul para a cor do aviso e de volta; o desenho é o mesmo em todas."""
+    ol = {c: Olho(c) for c in ARQ}
+    roteiro = [('azul', 0.8), ('verde', 1.0), ('azul', 0.8), ('amarelo', 1.0), ('vermelho', 1.2), ('azul', 0.8)]
+    TROCA = 0.5
+    d = SAIDA / 'quadros_cores'; d.mkdir(exist_ok=True)
+    for f in d.glob('*.png'): f.unlink()
+    i = 0; antes = None; cache = {}
+    def img(c):
+        if c not in cache: cache[c] = ol[c].imagem(0, 0)
+        return cache[c]
+    for cor, fica in roteiro:
+        if antes is not None:
+            n = round(TROCA * qps)
+            for k in range(1, n + 1):
+                t = suave(k / n); q = img(antes) * (1 - t) + img(cor) * t
+                Image.fromarray(q.astype(np.uint8)[150:620, 300:1076]).save(d / f'{i:04d}.png'); i += 1
+        for _ in range(round(fica * qps)):
+            Image.fromarray(img(cor).astype(np.uint8)[150:620, 300:1076]).save(d / f'{i:04d}.png'); i += 1
+        antes = cor
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-vf', 'pad=776:472',
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'olho_cores.mp4')], check=True)
+    for f in d.glob('*.png'): f.unlink()
+    d.rmdir(); print(SAIDA / 'olho_cores.mp4', i / qps, 's')
+
+
 if __name__ == '__main__':
-    {'demo': demo, 'piscar': demo_piscar}[sys.argv[1]]()
+    {'demo': demo, 'piscar': demo_piscar, 'cores': demo_cores}[sys.argv[1]]()
