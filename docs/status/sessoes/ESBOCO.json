@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar aprovação do aro girando",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796154529.039788,
+   "r": "Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono"
+  },
   {
    "t": 1796142440.3428266,
    "r": "estudo do aro girando anotado (montagem pelo ritmo, achados)"
@@ -41,10 +42,6 @@
   {
    "t": 1796133259.8339837,
    "r": "anotado: Argus usa Desligar o site de madrugada"
-  },
-  {
-   "t": 1796133212.6131008,
-   "r": "anotada a decisão da emergência de madrugada"
   }
  ],
  "leu": 1796143024.7632039
