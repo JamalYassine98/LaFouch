@@ -192,7 +192,7 @@ class Aro:
         self.luz_f, self.luz_t = luz * lf, luz * (1 - lf)
         self.a_f = np.clip(nd.gaussian_filter(self.luz_f.max(2), 0.6) / 110, 0, 1)[..., None]
         # onde há metal (0 a 1), para o reflexo dos olhos só brilhar na faixa
-        self.metal_f = np.clip(self.luz_f.max(2) / 120, 0, 1); self.metal_t = np.clip(self.luz_t.max(2) / 120, 0, 1)
+        self.metal = np.clip(luz.max(2) / 120, 0, 1); self.lf = lf
 
     def partes(self, giro, olhos=None):
         """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente.
@@ -207,20 +207,22 @@ class Aro:
 
     def reflexo(self, texs, giro):
         """a luz de cada olho no METAL da faixa logo ao lado (como na foto aprovada, onde a faixa clareia perto dos
-        olhos): só onde há metal, na cor e na força do olho; olho da frente brilha no metal da frente, o de trás no de
-        trás. Anda com o olho e apaga quando ele pisca."""
-        rf, rt = np.zeros((720, 1280, 3), np.float32), np.zeros((720, 1280, 3), np.float32)
+        olhos), na cor e na força do olho; anda com o olho e apaga quando ele pisca.
+        Princípio (dono 01/12): a luz é DO OLHO (cabeça → aro → olho → luz: cada um tem o seu movimento e herda o do
+        pai) e cai no objeto de verdade, que é contínuo — então ela é calculada no metal inteiro, sem saber de
+        camadas; só no fim é dividida em frente/trás, para a cabeça esconder o que estiver atrás. (Antes o olho da
+        frente só iluminava o metal da frente, e na ponta, onde as faixas são o mesmo metal, a luz parava num corte.)"""
+        tot = np.zeros((720, 1280, 3), np.float32)
         R = self.REFLEXO_RAIO; w = int(3 * R)
         for k in range(8):
             th = math.radians(GEO['fase0'] + 45 * k + giro); x, y = tela(th)
             cor = texs[k].reshape(-1, 3).mean(0) * self.REFLEXO_FORCA
-            frente = e_frente(th); metal = self.metal_f if frente else self.metal_t
             x0, x1, y0, y1 = max(int(x) - w, 0), min(int(x) + w, 1280), max(int(y) - w, 0), min(int(y) + w, 720)
             if x0 >= x1 or y0 >= y1: continue
             yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
             g = np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * R * R))[..., None]
-            (rf if frente else rt)[y0:y1, x0:x1] += cor * g * metal[y0:y1, x0:x1, None]
-        return rf, rt
+            tot[y0:y1, x0:x1] += cor * g * self.metal[y0:y1, x0:x1, None]
+        return tot * self.lf, tot * (1 - self.lf)
 
     @staticmethod
     def juntar(I, fundo, tras, a, metal, olhos):
