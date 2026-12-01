@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aro 3D em camadas (metal + olhos da foto aprovada)",
+ "arquivos": [
+  "work/argus/esbocos/argus-aro-3d"
+ ],
  "ultimas": [
   {
    "t": 1796142440.3428266,
@@ -44,5 +46,5 @@
    "r": "anotada a decisão da emergência de madrugada"
   }
  ],
- "leu": 1796130837.236664
+ "leu": 1796143024.7632039
 }
