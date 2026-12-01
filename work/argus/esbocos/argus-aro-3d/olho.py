@@ -12,18 +12,38 @@ BOLA = 300.0          # raio da bola do olho, em px da imagem do Flow (1376x768)
 
 
 class Olho:
+    SOPRO = (10.0, 55.0)  # quanto o brilho da íris se espalha (px): perto e cauda longa
+
     def __init__(self):
         c = np.asarray(Image.open(F / 'olho-contorno-flow.png').convert('RGB')).astype(np.float32)
         self.contorno = c
         # a íris = olho aprovado − contorno, redonda (flow/olho-iris-subtraida.png); centro = o do olho em repouso
         self.iris = np.asarray(Image.open(F / 'olho-iris-subtraida.png').convert('RGB')).astype(np.float32)
         ys, xs = np.nonzero(self.iris.mean(2) > 80); self.c = ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2)
+        # o brilho NÃO fica pintado na bola (perto da borda dela ele se espremia e virava sujeira): na bola vai só o
+        # disco da íris; o brilho é a luz que esse disco solta, refeito na tela depois do giro, com a força medida
+        # no olho aprovado
+        yy, xx = np.mgrid[0:768, 0:1376]; r = np.hypot(xx - self.c[0], yy - self.c[1])
+        self.disco = np.clip((131 - r) / 2, 0, 1).astype(np.float32)         # onde é íris (1) e onde não é (0)
+        self.iris = self.iris * self.disco[..., None]
+        # o brilho do aprovado tem uma parte perto e uma cauda longa: duas manchas suaves, forças medidas
+        anel = ((r > 133) & (r < 230) & (np.abs(yy - self.c[1]) < 110))[..., None]
+        o = np.asarray(Image.open(F / 'olho-flow-original.png').convert('RGB')).astype(np.float32)
+        alvo = np.clip(o - c, 0, 255)
+        B = [cv2.GaussianBlur(self.iris, (0, 0), s_) for s_ in self.SOPRO]
+        Amat = np.stack([b_[anel[..., 0]].ravel() for b_ in B], 1); y_ = alvo[anel[..., 0]].ravel()
+        self.forca = np.linalg.lstsq(Amat, y_, rcond=None)[0].clip(0)
         # por dentro do contorno: a área da amêndoa sem a linha — a íris (e o brilho dela) só aparece ali;
         # o contorno não se mexe, então esse corte é fixo e nada da íris passa para fora
-        linha = c.mean(2) > 120
+        # O corte pela linha usa a PRÓPRIA linha do Flow, que já vem suave (sem degrau): quanto mais claro o ponto
+        # da linha, mais ele cobre a íris. Um corte feito com contas de pixel inteiro deixava uma linha preta
+        # serrilhada entre a íris e o contorno.
+        Lc = c.mean(2)
+        linha = Lc > 120
         amendoa = nd.binary_fill_holes(nd.binary_closing(linha, iterations=3))
-        dentro = amendoa & ~nd.binary_dilation(linha, iterations=3)
-        self.dentro = nd.gaussian_filter(dentro.astype(np.float32), 2.0)
+        # medido na imagem do Flow: o miolo da linha passa de ~180, o brilho colado nela fica abaixo de ~120
+        cobre = np.clip((Lc - 120) / 60, 0, 1)                                          # 1 em cima da linha
+        self.dentro = nd.gaussian_filter(nd.binary_erosion(amendoa, iterations=2).astype(np.float32), 1.0) * (1 - cobre)
         self._yy, self._xx = [v.astype(np.float32) for v in np.mgrid[0:768, 0:1376]]
 
     def imagem(self, yaw=0.0, pitch=0.0):
@@ -42,7 +62,9 @@ class Olho:
         ok = (z2 > 0) & (P0[2] > 0)
         mx = np.where(ok, cx + P0[0], -10).astype(np.float32); my = np.where(ok, cy + P0[1], -10).astype(np.float32)
         iris = cv2.remap(self.iris, mx, my, cv2.INTER_LINEAR, borderValue=0)
-        return np.clip(self.contorno + iris * self.dentro[..., None], 0, 255)
+        disco = cv2.remap(self.disco, mx, my, cv2.INTER_LINEAR, borderValue=0)[..., None]
+        brilho = sum(f * cv2.GaussianBlur(iris, (0, 0), s_) for f, s_ in zip(self.forca, self.SOPRO)) * (1 - disco)
+        return np.clip(self.contorno + (iris + brilho) * self.dentro[..., None], 0, 255)
 
 
 def suave(t):
@@ -51,7 +73,7 @@ def suave(t):
 
 def demo(qps=24):
     ol = Olho()
-    roteiro = [(0, 0, 0.5), (35, 0, 0.8), (35, 0, 0.6), (0, 0, 0.8), (-35, 0, 0.8), (-35, 0, 0.6), (0, 0, 0.6),
+    roteiro = [(0, 0, 0.5), (28, 0, 0.8), (28, 0, 0.6), (0, 0, 0.8), (-28, 0, 0.8), (-28, 0, 0.6), (0, 0, 0.6),
                (0, 22, 0.6), (0, 22, 0.4), (25, -18, 0.8), (25, -18, 0.4), (0, 0, 0.8), (0, 0, 0.4)]
     quadros = []; atual = (0, 0)
     for y, p, s in roteiro:
@@ -65,7 +87,7 @@ def demo(qps=24):
         Image.fromarray(ol.imagem(y, p).astype(np.uint8)[150:620, 300:1076]).resize((776, 470)).save(d / f'{i:04d}.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-vf', 'pad=776:472',
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'olho_olhando.mp4')], check=True)
-    poses = [(0, 0), (35, 0), (-35, 0), (0, 22), (25, -18), (18, 0)]
+    poses = [(0, 0), (28, 0), (-28, 0), (0, 22), (25, -18), (18, 0)]
     t = Image.new('RGB', (388 * 3, 235 * 2))
     for k, (y, p) in enumerate(poses):
         t.paste(Image.fromarray(ol.imagem(y, p).astype(np.uint8)[150:620, 300:1076]).resize((388, 235)), ((k % 3) * 388, (k // 3) * 235))
