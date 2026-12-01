@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "retrato de descanso do Argus aprovado",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos/169",
-  "work/obsoletos/esbocos/argus-aro-01-12/tentativas",
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796139320.0357308,
+   "r": "retrato de descanso completo do Argus aprovado"
+  },
   {
    "t": 1796138520.6211135,
    "r": "aro de descanso do Argus aprovado e guardado; teste do aro girando (12 créditos)"
@@ -43,10 +42,6 @@
   {
    "t": 1796133123.336735,
    "r": "anotadas as ideias do Argus com IA, casos e reunião de custos com o Titan"
-  },
-  {
-   "t": 1796132780.3486938,
-   "r": "anotada na memória e na lista viva a decisão do dono 01/12 10:45: Argus inteiro (aro em duas camadas, saúde do sistema, o futuro)"
   }
  ],
  "leu": 1796130837.236664
