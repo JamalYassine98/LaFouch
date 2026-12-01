@@ -191,12 +191,36 @@ class Aro:
         lf = lado_frente()[..., None]
         self.luz_f, self.luz_t = luz * lf, luz * (1 - lf)
         self.a_f = np.clip(nd.gaussian_filter(self.luz_f.max(2), 0.6) / 110, 0, 1)[..., None]
+        # onde há metal (0 a 1), para o reflexo dos olhos só brilhar na faixa
+        self.metal_f = np.clip(self.luz_f.max(2) / 120, 0, 1); self.metal_t = np.clip(self.luz_t.max(2) / 120, 0, 1)
 
     def partes(self, giro, olhos=None):
         """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente.
         olhos: a textura de cada um dos 8 olhos neste quadro (sem nada, o olho aprovado nos 8)."""
-        of, ot = olhos_no_giro(self.olho if olhos is None else olhos, giro)
-        return self.luz_t + ot, self.a_f, self.a_f * self.base + self.luz_f, of
+        texs = self.olho if olhos is None else olhos
+        of, ot = olhos_no_giro(texs, giro)
+        rf, rt = self.reflexo(texs if isinstance(texs, (list, tuple)) else [texs] * 8, giro)
+        return self.luz_t + ot + rt, self.a_f, self.a_f * self.base + self.luz_f + rf, of
+
+    REFLEXO_RAIO = 32.0   # até onde a luz de um olho brilha na faixa de metal ao lado dele (px)
+    REFLEXO_FORCA = 3.5   # quanto (com o olho aberto: a faixa colada nele clareia ~60 de 255, na cor do olho)
+
+    def reflexo(self, texs, giro):
+        """a luz de cada olho no METAL da faixa logo ao lado (como na foto aprovada, onde a faixa clareia perto dos
+        olhos): só onde há metal, na cor e na força do olho; olho da frente brilha no metal da frente, o de trás no de
+        trás. Anda com o olho e apaga quando ele pisca."""
+        rf, rt = np.zeros((720, 1280, 3), np.float32), np.zeros((720, 1280, 3), np.float32)
+        R = self.REFLEXO_RAIO; w = int(3 * R)
+        for k in range(8):
+            th = math.radians(GEO['fase0'] + 45 * k + giro); x, y = tela(th)
+            cor = texs[k].reshape(-1, 3).mean(0) * self.REFLEXO_FORCA
+            frente = e_frente(th); metal = self.metal_f if frente else self.metal_t
+            x0, x1, y0, y1 = max(int(x) - w, 0), min(int(x) + w, 1280), max(int(y) - w, 0), min(int(y) + w, 720)
+            if x0 >= x1 or y0 >= y1: continue
+            yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+            g = np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * R * R))[..., None]
+            (rf if frente else rt)[y0:y1, x0:x1] += cor * g * metal[y0:y1, x0:x1, None]
+        return rf, rt
 
     @staticmethod
     def juntar(I, fundo, tras, a, metal, olhos):
