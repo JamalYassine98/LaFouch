@@ -189,13 +189,20 @@ class Aro:
         self.luz_f, self.luz_t = luz * lf, luz * (1 - lf)
         self.a_f = np.clip(nd.gaussian_filter(self.luz_f.max(2), 0.6) / 110, 0, 1)[..., None]
 
+    def partes(self, giro):
+        """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente."""
+        of, ot = olhos_no_giro(self.olho, giro)
+        return self.luz_t + ot, self.a_f, self.a_f * self.base + self.luz_f + of
+
+    @staticmethod
+    def juntar(I, fundo, tras, a, frente):
+        atras = I + fundo[..., None] * tras            # trás: atrás da cabeça, luz sobre o fundo escuro
+        # frente: o metal cobre o que está atrás dele (cabelo incluído); o brilho dos olhos soma luz
+        return np.clip((1 - a) * atras + frente, 0, 255)
+
     def sobre(self, I, fundo, giro):
         """o aro sobre uma imagem I; fundo = 1 onde a imagem é fundo (a metade de trás só aparece ali)."""
-        of, ot = olhos_no_giro(self.olho, giro)
-        atras = I + fundo[..., None] * (self.luz_t + ot)          # trás: atrás da cabeça, luz sobre o fundo escuro
-        # frente: o metal cobre o que está atrás dele (cabelo incluído); o brilho dos olhos soma luz
-        out = (1 - self.a_f) * atras + self.a_f * self.base + self.luz_f + of
-        return np.clip(out, 0, 255)
+        return self.juntar(I, fundo, *self.partes(giro))
 
 
 def montar(metal, olho, _sem_uso, giro):
