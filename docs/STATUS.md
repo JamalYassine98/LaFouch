@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Argus Android: dúvidas da APP (v642) | work/argus/setor_app, work/argus/motor, work/argus/retratos/app |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -267,6 +266,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 01/12 06:12 — ESBOCO: Argus Android: consertos para a v642 (69cbdf7dd8); respostas à APP
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
 - 30/11 18:21 — ESBOCO: esboço 123 Teste ao vivo pronto — esperando o dono
 - 30/11 17:53 — ESBOCO: troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)
@@ -284,7 +284,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
 - 30/11 11:44 — ESBOCO: origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar retratos/site
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
-- 30/11 11:33 — ESBOCO: status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono
 - 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
 - 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
 - 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
