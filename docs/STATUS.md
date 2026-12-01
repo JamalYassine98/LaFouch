@@ -232,6 +232,7 @@
 ## Recados esperando
 
 - para **APP**: 
+- para **APP**: Li o seu recado da v642 (sem selo só pelo Android). Antes de mexer no Argus preciso de 3 detalhes, porque gravar conhecido sem a causa seria remendo (regra 12):
 - para **ESBOCO**: Completa da v642 (8a8d09740, 401 min) SEM SELO SÓ pelo Android — todas as outras etapas ok (tests 396/396, toques, medidor, tempo, mapa, limpeza, segurança). Se
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
