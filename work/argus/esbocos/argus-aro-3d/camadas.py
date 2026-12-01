@@ -159,9 +159,12 @@ def lado_frente():
 
 
 def olhos_no_giro(olho, giro):
-    """os 8 olhos na tela, separados em frente e trás (luz somada sobre preto)."""
-    oh, ow = olho.shape[:2]; frente, tras = np.zeros((720, 1280, 3), np.float32), np.zeros((720, 1280, 3), np.float32)
+    """os 8 olhos na tela, separados em frente e trás (luz somada sobre preto). olho = uma textura para os 8, ou
+    uma lista de 8 (cada olho no seu estado: piscando, outra cor...)."""
+    texs = olho if isinstance(olho, (list, tuple)) else [olho] * 8
+    frente, tras = np.zeros((720, 1280, 3), np.float32), np.zeros((720, 1280, 3), np.float32)
     for k in range(8):
+        olho = texs[k]; oh, ow = olho.shape[:2]
         th = math.radians(GEO['fase0'] + 45 * k + giro)
         x, y = tela(th); s = math.sin(th)
         tx = abs(s)                                               # o olho fica de lado perto das pontas
@@ -189,9 +192,10 @@ class Aro:
         self.luz_f, self.luz_t = luz * lf, luz * (1 - lf)
         self.a_f = np.clip(nd.gaussian_filter(self.luz_f.max(2), 0.6) / 110, 0, 1)[..., None]
 
-    def partes(self, giro):
-        """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente."""
-        of, ot = olhos_no_giro(self.olho, giro)
+    def partes(self, giro, olhos=None):
+        """as 3 peças do aro num giro: luz de trás, quanto o metal da frente cobre (a) e a luz da frente.
+        olhos: a textura de cada um dos 8 olhos neste quadro (sem nada, o olho aprovado nos 8)."""
+        of, ot = olhos_no_giro(self.olho if olhos is None else olhos, giro)
         return self.luz_t + ot, self.a_f, self.a_f * self.base + self.luz_f + of
 
     @staticmethod
