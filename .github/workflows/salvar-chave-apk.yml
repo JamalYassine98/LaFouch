@@ -1,0 +1,34 @@
+name: salvar a chave do APK (uso único)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  salvar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Trancar a chave com a frase nova
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VELHA: ${{ secrets.APK_CHAVE }}
+          NOVA: ${{ secrets.APK_CHAVE_NOVA }}
+        run: |
+          set -euo pipefail
+          [ -n "$VELHA" ] || { echo "::error::falta o segredo APK_CHAVE"; exit 1; }
+          [ -n "$NOVA" ]  || { echo "::error::falta o segredo APK_CHAVE_NOVA"; exit 1; }
+          [ "$VELHA" != "$NOVA" ] || { echo "::error::a frase nova é igual à antiga"; exit 1; }
+          cd "$RUNNER_TEMP"; umask 077
+          gh release download apk -p chave.enc -O chave.enc -R "$GITHUB_REPOSITORY"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:VELHA -in chave.enc -out aberta.p12 \
+            || { echo "::error::a frase antiga não abriu a chave"; exit 1; }
+          keytool -list -v -keystore aberta.p12 -storepass android | grep -E 'Alias|SHA1|SHA256'
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:NOVA -in aberta.p12 -out chave-nova.enc
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:NOVA -in chave-nova.enc -out volta.p12
+          cmp aberta.p12 volta.p12 || { echo "::error::a chave nova não abriu igual"; exit 1; }
+          shred -u aberta.p12 volta.p12
+          mkdir saida; mv chave-nova.enc saida/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chave-nova
+          path: ${{ runner.temp }}/saida/chave-nova.enc
+          retention-days: 1
