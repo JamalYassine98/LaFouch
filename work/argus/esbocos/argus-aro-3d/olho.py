@@ -9,6 +9,8 @@ from scipy import ndimage as nd
 
 AQUI = pathlib.Path(__file__).resolve().parent; SAIDA = AQUI / 'saida'; F = AQUI / 'flow'
 BOLA = 300.0          # raio da bola do olho, em px da imagem do Flow (1376x768)
+ACHATA = 0.6          # a bola é mais baixa que larga (a amêndoa também é): para cima e para baixo o olho anda menos
+                      # e a íris vira de verdade — com a bola redonda ela só subia e sumia sob a linha
 
 
 class Olho:
@@ -56,11 +58,11 @@ class Olho:
         Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
         Rt = (Rx @ Ry).T                                    # da tela de volta para a bola em repouso
         cx, cy = self.c
-        X = self._xx - cx; Y = self._yy - cy; z2 = BOLA ** 2 - X ** 2 - Y ** 2
+        X = self._xx - cx; Y = (self._yy - cy) / ACHATA; z2 = BOLA ** 2 - X ** 2 - Y ** 2
         Z = np.sqrt(np.maximum(z2, 0))
         P0 = np.tensordot(Rt, np.stack([X, Y, Z]), axes=1)  # o ponto da bola, antes de girar
         ok = (z2 > 0) & (P0[2] > 0)
-        mx = np.where(ok, cx + P0[0], -10).astype(np.float32); my = np.where(ok, cy + P0[1], -10).astype(np.float32)
+        mx = np.where(ok, cx + P0[0], -10).astype(np.float32); my = np.where(ok, cy + P0[1] * ACHATA, -10).astype(np.float32)
         iris = cv2.remap(self.iris, mx, my, cv2.INTER_LINEAR, borderValue=0)
         disco = cv2.remap(self.disco, mx, my, cv2.INTER_LINEAR, borderValue=0)[..., None]
         brilho = sum(f * cv2.GaussianBlur(iris, (0, 0), s_) for f, s_ in zip(self.forca, self.SOPRO)) * (1 - disco)
@@ -74,7 +76,7 @@ def suave(t):
 def demo(qps=24):
     ol = Olho()
     roteiro = [(0, 0, 0.5), (28, 0, 0.8), (28, 0, 0.6), (0, 0, 0.8), (-28, 0, 0.8), (-28, 0, 0.6), (0, 0, 0.6),
-               (0, 22, 0.6), (0, 22, 0.4), (25, -18, 0.8), (25, -18, 0.4), (0, 0, 0.8), (0, 0, 0.4)]
+               (0, 35, 0.6), (0, 35, 0.4), (0, -35, 0.8), (0, -35, 0.4), (22, 25, 0.8), (22, 25, 0.4), (0, 0, 0.8), (0, 0, 0.4)]
     quadros = []; atual = (0, 0)
     for y, p, s in roteiro:
         n = max(1, round(s * qps))
@@ -87,7 +89,7 @@ def demo(qps=24):
         Image.fromarray(ol.imagem(y, p).astype(np.uint8)[150:620, 300:1076]).resize((776, 470)).save(d / f'{i:04d}.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-vf', 'pad=776:472',
                     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'olho_olhando.mp4')], check=True)
-    poses = [(0, 0), (28, 0), (-28, 0), (0, 22), (25, -18), (18, 0)]
+    poses = [(0, 0), (28, 0), (-28, 0), (0, 35), (0, -35), (22, 25)]
     t = Image.new('RGB', (388 * 3, 235 * 2))
     for k, (y, p) in enumerate(poses):
         t.paste(Image.fromarray(ol.imagem(y, p).astype(np.uint8)[150:620, 300:1076]).resize((388, 235)), ((k % 3) * 388, (k // 3) * 235))
