@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar ideias Argus IA + reunião de custos com o Titan",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796133123.336735,
+   "r": "anotadas as ideias do Argus com IA, casos e reunião de custos com o Titan"
+  },
   {
    "t": 1796132780.3486938,
    "r": "anotada na memória e na lista viva a decisão do dono 01/12 10:45: Argus inteiro (aro em duas camadas, saúde do sistema, o futuro)"
@@ -41,10 +42,6 @@
   {
    "t": 1796057290.1080086,
    "r": "gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)"
-  },
-  {
-   "t": 1796055072.5930998,
-   "r": "Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; RETRATOS avisada"
   }
  ],
  "leu": 1796130837.236664
