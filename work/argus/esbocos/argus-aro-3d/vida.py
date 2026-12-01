@@ -51,7 +51,7 @@ def calmo_com_vida(segundos=20, qps=24):
     # um toque de aleatoriedade em tudo (dono 01/12): o passo de 1/8 (2 s, aprovado) cai em tempos sorteados, e as
     # piscadas têm hora, olho, velocidade e às vezes uma piscada dupla sorteados — nada se repete no mesmo ritmo.
     # No app o sorteio é na hora; aqui a semente fixa deixa o teste repetível.
-    rng = np.random.default_rng(11)
+    rng = np.random.default_rng(157)              # semente escolhida para o teste mostrar um giro lento e um rápido
     # o giro (dono 01/12): sempre da esquerda para a direita, mas QUANTO gira é sorteado (20° a 110°) e ele para em
     # QUALQUER ponto — o descanso é onde ele parou por último (o aro guarda o ângulo; nada volta a uma posição fixa).
     # A VELOCIDADE também é sorteada, à parte do tamanho: às vezes devagar (~15°/s), às vezes decidido (~60°/s).
