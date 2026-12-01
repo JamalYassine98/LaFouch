@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "retrato de descanso do Argus aprovado",
+ "arquivos": [
+  "work/argus/esbocos/mesa-stella/retratos/169",
+  "work/obsoletos/esbocos/argus-aro-01-12/tentativas",
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796138520.6211135,
