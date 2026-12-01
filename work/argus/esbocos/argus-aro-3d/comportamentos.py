@@ -1,9 +1,11 @@
 """Os comportamentos do aro (dono 01/12, elaborados; testes de graça com as peças aprovadas):
 conferindo · selo · atencao · alerta · olhar · varias  ->  saida/comp_<nome>.mp4
-Regras (dono 01/12): cada um dos 8 olhos é UMA PARTE (App, Site, Nuvem, Pedidos, Mercadoria, Pagamentos, Segurança,
-Equipe) e mostra a cor dela; o mais grave manda no aro inteiro e vai para a frente (o aro gira sempre da esquerda para
-a direita); cada olho com problema olha para o problema dele, os azuis olham para o mais grave; o descanso é onde
-o aro parou. Olho colorido ou olhando para algo não pisca (está atento)."""
+Regras (dono 01/12, 18:05): um aviso acende nos olhos que JÁ ESTÃO NA FRENTE, o mais no meio primeiro (saber qual
+olho é qual parte é difícil; a parte é dita em outro lugar); enquanto houver aviso o aro fica quieto, para o olho
+aceso não sumir atrás da cabeça; o mais grave fica no olho mais no meio; cada olho aceso olha para o seu problema
+e os azuis olham para o mais grave; quando é o Argus inteiro (selo, alerta grave) os 8 trocam JUNTOS, no mesmo
+instante. O aro gira sempre da esquerda para a direita e o descanso é onde ele parou. Olho colorido ou olhando para
+algo não pisca (está atento)."""
 import sys, math, pathlib, subprocess, numpy as np
 from PIL import Image
 import camadas as C, olho as O, vida as V
@@ -38,6 +40,12 @@ class Pecas:
 
 def theta(k, giro):
     return math.radians(C.GEO['fase0'] + 45 * k + giro)
+
+
+def olhos_da_frente(giro):
+    """os olhos à mostra na frente (por cima do cabelo), do mais no meio para o mais de lado."""
+    fr = [k for k in range(8) if C.e_frente(theta(k, giro))]
+    return sorted(fr, key=lambda k: abs(C.tela(theta(k, giro))[0] - C.GEO['cx']))
 
 
 def giro_para_frente(k, giro_atual):
@@ -150,38 +158,37 @@ def conferindo(P):
 
 
 def selo(P):
-    """uma volta rápida e decidida (360° em 1,6 s), e o VERDE passa em onda pelos 8 olhos, um depois do outro, na
-    ordem do aro; segura; e volta ao azul em onda. A luz verde passa pelo cabelo junto."""
-    G = Giro(17.0); G.passo(0.8, 360.0, 1.6); E = Olhos(); ordem = sorted(range(8), key=lambda k: (C.GEO['fase0'] + 45 * k) % 360)
+    """uma volta rápida e decidida (360° em 1,6 s), e os 8 ficam VERDES juntos, no mesmo instante; seguram; e voltam
+    ao azul juntos. A luz verde passa pelo cabelo junto."""
+    G = Giro(17.0); G.passo(0.8, 360.0, 1.6); E = Olhos()
     def f(t):
-        for n, k in enumerate(ordem):
-            if t >= 2.6 + 0.12 * n: E.mudar_cor(k, 'verde', 2.6 + 0.12 * n)
-            if t >= 5.2 + 0.12 * n: E.mudar_cor(k, 'azul', 5.2 + 0.12 * n)
+        if t >= 2.6:
+            for k in range(8): E.mudar_cor(k, 'verde', 2.6)
+        if t >= 5.2:
+            for k in range(8): E.mudar_cor(k, 'azul', 5.2)
         return G(t), E.texturas(P, t, G(t))
     return gravar('selo', f, 8, P)
 
 
 def atencao(P):
-    """um problema nos Pagamentos: o olho dos Pagamentos fica AMARELO, o aro gira (para a frente) até ele ficar na
-    frente e no meio, e ele olha para onde está o problema (aqui: um botão embaixo, à direita da tela). Os outros
-    continuam azuis e olham para ele também, chamando atenção."""
-    k = PARTES.index('Pagamentos'); g0 = 150.0; G = Giro(g0); E = Olhos(); prob = (1150.0, 650.0)
-    gp = giro_para_frente(k, g0); G.passo(1.2, gp, float(np.clip(gp / 60.0, 1.2, 3.0)))
+    """um problema (ex.: nos Pagamentos): o olho da frente mais no meio fica AMARELO, o aro fica quieto e todos olham
+    para onde está o problema (aqui: um botão embaixo, à direita da tela)."""
+    g0 = 150.0; G = Giro(g0); E = Olhos(); prob = (1150.0, 650.0); k = olhos_da_frente(g0)[0]
     def f(t):
         if t >= 0.6: E.mudar_cor(k, 'amarelo', 0.6)
-        if t >= 1.2 + G.mov[0][3] + 0.3:
+        if t >= 1.4:
             for j in range(8): E.alvo[j] = prob
         return G(t), E.texturas(P, t, G(t))
-    return gravar('atencao', f, 10, P)
+    return gravar('atencao', f, 8, P)
 
 
 def alerta(P):
-    """alerta grave (do Argus inteiro, ex.: site fora do ar): os 8 ficam VERMELHOS, rápido, em onda; o aro fica
-    quieto (nada de passos) e fica assim até alguém olhar. Os 8 olham para a frente, para quem está vendo."""
-    G = Giro(52.0); E = Olhos(); ordem = sorted(range(8), key=lambda k: (C.GEO['fase0'] + 45 * k) % 360)
+    """alerta grave (do Argus inteiro, ex.: site fora do ar): os 8 ficam VERMELHOS juntos, no mesmo instante; o aro
+    fica quieto e fica assim até alguém olhar. Os 8 olham para a frente, para quem está vendo."""
+    G = Giro(52.0); E = Olhos()
     def f(t):
-        for n, k in enumerate(ordem):
-            if t >= 0.8 + 0.06 * n: E.mudar_cor(k, 'vermelho', 0.8 + 0.06 * n)
+        if t >= 0.8:
+            for k in range(8): E.mudar_cor(k, 'vermelho', 0.8)
         return G(t), E.texturas(P, t, G(t))
     return gravar('alerta', f, 7, P)
 
@@ -204,35 +211,31 @@ def olhar(P):
 
 
 def varias(P):
-    """várias coisas ao mesmo tempo: os Pagamentos em atenção (amarelo) e depois o Site em alerta (vermelho).
-    O mais grave manda: com o vermelho, o aro gira até o olho do Site ficar na frente e fica quieto; cada olho com
-    problema olha para o seu problema e os azuis olham para o mais grave. Resolvido o Site, ele volta ao azul e o
-    aro traz os Pagamentos para a frente; resolvidos os Pagamentos, o selo verde em onda."""
-    ks, kp = PARTES.index('Site'), PARTES.index('Pagamentos'); g0 = 40.0
+    """várias coisas ao mesmo tempo: primeiro um aviso (amarelo, ex.: Pagamentos) e depois um alerta (vermelho, ex.:
+    Site). Os avisos acendem nos olhos da frente; o mais grave fica no mais no meio (o amarelo cede o lugar e passa
+    para o olho da frente ao lado). Com aviso, o aro fica quieto. Cada aceso olha para o seu problema; os azuis olham
+    para o mais grave. Resolvido o vermelho, o amarelo volta para o meio; resolvido tudo, os 8 ficam verdes juntos
+    (selo) e voltam ao azul — e o aro volta ao calmo."""
+    g0 = 40.0; G = Giro(g0); E = Olhos(); fr = olhos_da_frente(g0); meio, lado = fr[0], fr[1]
     prob_site, prob_pag = (180.0, 120.0), (1150.0, 650.0)
-    G = Giro(g0); E = Olhos(); ordem = sorted(range(8), key=lambda k: (C.GEO['fase0'] + 45 * k) % 360)
-    g1 = giro_para_frente(ks, g0); d1 = float(np.clip(g1 / 70.0, 1.0, 3.0)); G.passo(3.0, g1, d1)
-    g2 = giro_para_frente(kp, g0 + g1); d2 = float(np.clip(g2 / 60.0, 1.0, 3.0)); G.passo(10.0, g2, d2)
+    G.passo(15.5, 48.0, 1.6)                                        # tudo resolvido: volta ao calmo (um giro solto)
     def f(t):
-        if t >= 1.0: E.mudar_cor(kp, 'amarelo', 1.0)
-        if t >= 2.4: E.mudar_cor(ks, 'vermelho', 2.4)
-        if 1.5 <= t < 10.0: E.alvo[kp] = prob_pag
-        if 3.0 + d1 + 0.2 <= t < 9.0:
-            E.alvo[ks] = prob_site
+        if 1.0 <= t < 3.0: E.mudar_cor(meio, 'amarelo', 1.0); E.alvo[meio] = prob_pag
+        if 3.0 <= t < 9.0:                                          # chega o vermelho: fica no meio
+            E.mudar_cor(meio, 'vermelho', 3.0); E.mudar_cor(lado, 'amarelo', 3.0)
+            E.alvo[meio], E.alvo[lado] = prob_site, prob_pag
             for j in range(8):
-                if j not in (ks, kp): E.alvo[j] = prob_site          # os azuis olham para o mais grave
-        if t >= 9.0:
-            E.mudar_cor(ks, 'azul', 9.0); E.alvo[ks] = None
-            for j in range(8):
-                if j != kp: E.alvo[j] = None
-        if 10.0 + d2 + 0.2 <= t < 13.5:
+                if j not in (meio, lado): E.alvo[j] = prob_site     # os azuis olham para o mais grave
+        if 9.0 <= t < 12.5:                                         # resolvido o vermelho: o amarelo volta ao meio
+            E.mudar_cor(meio, 'amarelo', 9.0); E.mudar_cor(lado, 'azul', 9.0)
             for j in range(8): E.alvo[j] = prob_pag
-        if t >= 13.5:
-            E.mudar_cor(kp, 'azul', 13.5)
+        if t >= 12.5:
             for j in range(8): E.alvo[j] = None
-            for n, k in enumerate(ordem):
-                if t >= 14.2 + 0.12 * n: E.mudar_cor(k, 'verde', 14.2 + 0.12 * n)
-                if t >= 16.2 + 0.12 * n: E.mudar_cor(k, 'azul', 16.2 + 0.12 * n)
+            E.mudar_cor(meio, 'azul', 12.5)
+            if t >= 13.2:
+                for k in range(8): E.mudar_cor(k, 'verde', 13.2)
+            if t >= 14.8:
+                for k in range(8): E.mudar_cor(k, 'azul', 14.8)
         return G(t), E.texturas(P, t, G(t))
     return gravar('varias', f, 18, P)
 
