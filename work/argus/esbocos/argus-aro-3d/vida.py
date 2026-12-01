@@ -52,15 +52,21 @@ def calmo_com_vida(segundos=15, qps=24):
     # piscadas têm hora, olho, velocidade e às vezes uma piscada dupla sorteados — nada se repete no mesmo ritmo.
     # No app o sorteio é na hora; aqui a semente fixa deixa o teste repetível.
     rng = np.random.default_rng(11)
+    # o giro (dono 01/12): sempre da esquerda para a direita, mas QUANTO gira é sorteado (20° a 110°) e ele para em
+    # QUALQUER ponto — o descanso é onde ele parou por último (o aro guarda o ângulo; nada volta a uma posição fixa).
+    # O giro maior leva mais tempo, como quem empurra mais forte, com um pouco de variação.
     passos, t = [], rng.uniform(3.0, 6.0)
-    while t < segundos - 2:
-        passos.append(t); t += 2 + rng.uniform(4.0, 8.0)
+    while t < segundos - 2.5:
+        graus = rng.uniform(20.0, 110.0)
+        dur = 2.0 * (graus / 45.0) ** 0.5 * rng.uniform(0.85, 1.2)
+        passos.append((t, graus, dur)); t += dur + rng.uniform(3.5, 7.5)
     giros = []
     for i in range(n):
         t = i / qps; g = 0.0
-        for m, p in enumerate(passos):
-            if t >= p + 2: g = 45.0 * (m + 1)
-            elif t >= p: g = 45 * m + 45 * (1 - math.cos(math.pi * (t - p) / 2)) / 2; break
+        for p, graus, dur in passos:
+            if t >= p + dur: g += graus
+            elif t >= p: g += graus * (1 - math.cos(math.pi * (t - p) / dur)) / 2; break
+            else: break
         giros.append(g)
     # piscadas: só olhos que aparecem (os da frente e os das pontas, nunca um atrás da cabeça), nunca o mesmo
     # lugar duas vezes seguidas, uma de cada vez, intervalo de 2 a 5 s
@@ -83,7 +89,7 @@ def calmo_com_vida(segundos=15, qps=24):
         t = piscadas[-1][0] + rng.uniform(2.0, 5.0)
     d = SAIDA / 'quadros_vida'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
-    print('passos (s):', [round(p, 1) for p in passos]); print('piscadas (s, olho, vel):', [(round(a, 1), k, round(v, 2)) for a, k, v in piscadas])
+    print('giros (início s, graus, duração s):', [(round(p, 1), round(gr), round(d, 1)) for p, gr, d in passos]); print('piscadas (s, olho, vel):', [(round(a, 1), k, round(v, 2)) for a, k, v in piscadas])
     for i in range(n):
         texs = [olho_aro] * 8; t = i / qps
         for tp, k, vel in piscadas:
