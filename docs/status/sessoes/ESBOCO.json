@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "anotar decisão: emergência de madrugada",
+ "arquivos": [
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796133123.336735,
