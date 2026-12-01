@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Argus Android: dúvidas da APP (v642) | work/argus/setor_app, work/argus/motor, work/argus/retratos/app |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

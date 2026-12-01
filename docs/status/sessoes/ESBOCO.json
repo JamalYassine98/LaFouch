@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus Android: dúvidas da APP (v642)",
+ "arquivos": [
+  "work/argus/setor_app",
+  "work/argus/motor",
+  "work/argus/retratos/app"
+ ],
  "ultimas": [
   {
    "t": 1796073710.9437888,
@@ -44,5 +48,5 @@
    "r": "status.py: comeco acusa pasta × subpasta (prova 6); 11b fechada pelo dono"
   }
  ],
- "leu": 1796073253.8590195
+ "leu": 1796116024.5348444
 }
