@@ -258,6 +258,30 @@ def giro_retrato(N, S):
     print(SAIDA / 'giro_retrato.mp4')
 
 
+def calmo(pausas=(6, 9, 5, 11, 1), passo_s=2.0, qps=24):
+    """o comportamento CALMO (dono 01/12): parado na posição de descanso e, de vez em quando, um passo de 1/8 de
+    volta (45°) que sai devagar e chega devagar; como os 8 olhos são iguais, cada parada é um descanso perfeito."""
+    metal, olho, _ = ler(); I, fundo = cabeca(); aro = Aro(metal, olho); d = SAIDA / 'quadros_calmo'; d.mkdir(exist_ok=True)
+    for f in d.glob('*.png'): f.unlink()
+    giros = []; base = 0.0
+    for k, p in enumerate(pausas):
+        giros += [base] * round(p * qps)
+        if k < len(pausas) - 1:
+            n = round(passo_s * qps)
+            giros += [base + 45 * (1 - math.cos(math.pi * i / n)) / 2 for i in range(1, n + 1)]   # sai e chega devagar
+            base += 45
+    feitos = {}
+    for i, g in enumerate(giros):
+        if g not in feitos:
+            feitos[g] = d / f'{i:05d}.png'
+            Image.fromarray(no_retrato(aro, I, fundo, g).astype(np.uint8)).save(feitos[g])
+        else:
+            (d / f'{i:05d}.png').write_bytes(feitos[g].read_bytes())
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%05d.png'), '-c:v', 'libx264',
+                    '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'calmo_40s.mp4')], check=True)
+    print(SAIDA / 'calmo_40s.mp4', len(giros) / qps, 's')
+
+
 def giro(N, S):
     metal, olho, frente = ler(); d = SAIDA / 'quadros_camadas'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
@@ -278,4 +302,4 @@ def painel(itens, cx, destino):
 
 
 if __name__ == '__main__':
-    {'separar': separar, 'descanso': descanso, 'retrato': retrato, 'giro_retrato': lambda: giro_retrato(int(sys.argv[2]), int(sys.argv[3])), 'giro': lambda: giro(int(sys.argv[2]), int(sys.argv[3]))}[sys.argv[1]]()
+    {'separar': separar, 'descanso': descanso, 'retrato': retrato, 'calmo': calmo, 'giro_retrato': lambda: giro_retrato(int(sys.argv[2]), int(sys.argv[3])), 'giro': lambda: giro(int(sys.argv[2]), int(sys.argv[3]))}[sys.argv[1]]()
