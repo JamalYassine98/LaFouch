@@ -1,0 +1,233 @@
+"""Os comportamentos do aro (dono 01/12, elaborados; testes de graça com as peças aprovadas):
+conferindo · selo · atencao · alerta · olhar · varias  ->  saida/comp_<nome>.mp4
+Regras (dono 01/12): cada um dos 8 olhos é UMA PARTE (App, Site, Nuvem, Pedidos, Mercadoria, Pagamentos, Segurança,
+Equipe) e mostra a cor dela; o mais grave manda no aro inteiro e vai para a frente (o aro gira sempre da esquerda para
+a direita); cada olho com problema olha para o problema dele, os azuis olham para o mais grave; o descanso é onde
+o aro parou. Olho colorido ou olhando para algo não pisca (está atento)."""
+import sys, math, pathlib, subprocess, numpy as np
+from PIL import Image
+import camadas as C, olho as O, vida as V
+
+AQUI = pathlib.Path(__file__).resolve().parent; SAIDA = AQUI / 'saida'
+PARTES = ['App', 'Site', 'Nuvem', 'Pedidos', 'Mercadoria', 'Pagamentos', 'Segurança', 'Equipe']
+QPS = 24
+FUNDO_OLHO = 300.0      # quão "longe" o olho imagina o ponto (px): define o ângulo do olhar até ele
+
+
+def suave(t):
+    t = min(max(t, 0.0), 1.0); return (1 - math.cos(math.pi * t)) / 2
+
+
+class Pecas:
+    """o que é igual em todos os quadros: retrato, metal, olhos de cada cor (com cache por olhar), piscada."""
+    def __init__(self):
+        metal, self.olho_aro, _ = C.ler(); self.I, self.fundo = C.cabeca(); self.aro = C.Aro(metal, self.olho_aro)
+        self.cab = 1 - self.fundo; self.tex = V.Textura(); self.olhos = {}; self.cache = {}
+        self.pisc = [self.tex(q) for q in O.piscada(O.Olho())]
+
+    def textura(self, cor, yaw=0.0, pitch=0.0):
+        yaw = float(np.clip(round(yaw / 2) * 2, -28, 28)); pitch = float(np.clip(round(pitch / 2) * 2, -25, 25))
+        if cor == 'azul' and yaw == 0 and pitch == 0: return self.olho_aro
+        k = (cor, yaw, pitch)
+        if k not in self.cache:
+            if cor not in self.olhos: self.olhos[cor] = O.Olho(cor)
+            self.cache[k] = self.tex(self.olhos[cor].imagem(yaw, pitch))
+        return self.cache[k]
+
+
+def theta(k, giro):
+    return math.radians(C.GEO['fase0'] + 45 * k + giro)
+
+
+def giro_para_frente(k, giro_atual):
+    """quanto girar (sempre para a frente) para o olho k ficar na frente e no meio (θ = 270°, por cima do cabelo)."""
+    alvo = 270 - C.GEO['fase0'] - 45 * k
+    d = (alvo - giro_atual) % 360
+    return 0.0 if d > 355 else d                     # já está na frente: não dá uma volta inteira à toa
+
+
+def olhar_para(k, giro, px, py):
+    x, y = C.tela(theta(k, giro))
+    return math.degrees(math.atan2(x - px, FUNDO_OLHO)), math.degrees(math.atan2(y - py, FUNDO_OLHO))
+
+
+def luz_rapida(texs, giro, cab):
+    """a luz dos olhos no cabelo (a mesma conta do vida.py), só perto de cada olho, para ir mais rápido."""
+    luz = np.zeros((720, 1280, 3), np.float32); R = V.LUZ_RAIO; w = int(3 * R)
+    for k in range(8):
+        th = theta(k, giro); x, y = C.tela(th); cor = texs[k].reshape(-1, 3).mean(0)
+        peso = V.LUZ_FORCA * (1.0 if C.e_frente(th) else V.LUZ_TRAS)
+        x0, x1, y0, y1 = max(int(x) - w, 0), min(int(x) + w, 1280), max(int(y) - w, 0), min(int(y) + w, 720)
+        if x0 >= x1 or y0 >= y1: continue
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        luz[y0:y1, x0:x1] += peso * cor * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * R * R))[..., None]
+    return luz * cab[..., None]
+
+
+class Olhos:
+    """o estado de cada olho num quadro: cor (com troca suave), para onde olha, e piscada."""
+    def __init__(self):
+        self.cor = ['azul'] * 8; self.cor_antes = ['azul'] * 8; self.troca_t0 = [-9.0] * 8
+        self.alvo = [None] * 8                # None = olha para a frente; ou (px, py)
+        self.pisca = {}                        # k -> (t0, vel)
+
+    def mudar_cor(self, k, cor, t):
+        if self.cor[k] != cor: self.cor_antes[k], self.cor[k], self.troca_t0[k] = self.cor[k], cor, t
+
+    def texturas(self, P, t, giro):
+        out = []
+        for k in range(8):
+            yaw, pitch = (0.0, 0.0) if self.alvo[k] is None else olhar_para(k, giro, *self.alvo[k])
+            m = suave((t - self.troca_t0[k]) / 0.5)
+            tx = P.textura(self.cor[k], yaw, pitch)
+            if m < 1: tx = P.textura(self.cor_antes[k], yaw, pitch) * (1 - m) + tx * m
+            if k in self.pisca and self.cor[k] == 'azul' and self.alvo[k] is None and m >= 1:
+                t0, vel = self.pisca[k]; j = int(round((t - t0) * QPS * vel))
+                if 0 <= j < len(P.pisc): tx = P.pisc[j]
+            out.append(tx)
+        return out
+
+
+def gravar(nome, quadros_fn, segundos, P):
+    d = SAIDA / f'quadros_{nome}'; d.mkdir(exist_ok=True)
+    for f in d.glob('*.png'): f.unlink()
+    for i in range(int(segundos * QPS)):
+        giro, texs = quadros_fn(i / QPS)
+        q = C.Aro.juntar(P.I + luz_rapida(texs, giro, P.cab), P.fundo, *P.aro.partes(giro, texs))
+        Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
+    destino = SAIDA / f'comp_{nome}.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(QPS), '-i', str(d / '%04d.png'), '-c:v', 'libx264',
+                    '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(destino)], check=True)
+    for f in d.glob('*.png'): f.unlink()
+    d.rmdir(); print(destino)
+
+
+class Giro:
+    """o ângulo do aro: uma lista de movimentos (início, graus, duração), sempre para a frente, saindo e chegando
+    devagar; ou um trecho contínuo (conferindo)."""
+    def __init__(self, inicio=0.0):
+        self.base = inicio; self.mov = []
+
+    def passo(self, t0, graus, dur): self.mov.append(('passo', t0, graus, dur))
+
+    def continuo(self, t0, acelera, vel, dura, freia): self.mov.append(('cont', t0, acelera, vel, dura, freia))
+
+    def __call__(self, t):
+        g = self.base
+        for m in self.mov:
+            if m[0] == 'passo':
+                _, t0, graus, dur = m
+                if t >= t0 + dur: g += graus
+                elif t >= t0: g += graus * suave((t - t0) / dur)
+            else:
+                _, t0, a, v, d, f = m; tt = t - t0
+                if tt <= 0: continue
+                # velocidade sobe de 0 a v em a s (suave), fica d s, desce a 0 em f s: o ângulo é a área
+                def area(x):
+                    if x <= a: return v * (x - a / math.pi * math.sin(math.pi * x / a)) / 2
+                    s = v * a / 2
+                    if x <= a + d: return s + v * (x - a)
+                    s += v * d; y = min(x - a - d, f)
+                    return s + v * (y + f / math.pi * math.sin(math.pi * y / f)) / 2
+                g += area(tt)
+        return g
+
+
+def conferindo(P):
+    """sai de onde parou, acelera em 1,5 s, gira contínuo 9 s (tarefa grande: 120°/s), freia em 2,5 s e para onde
+    parar — esse ponto vira o descanso. Piscadas soltas continuam (ele está trabalhando, não em alerta)."""
+    G = Giro(31.0); G.continuo(1.5, 1.5, 120.0, 9.0, 2.5); E = Olhos(); E.pisca = {2: (4.0, 1.1), 6: (9.3, 1.0)}
+    return gravar('conferindo', lambda t: (G(t), E.texturas(P, t, G(t))), 16, P)
+
+
+def selo(P):
+    """uma volta rápida e decidida (360° em 1,6 s), e o VERDE passa em onda pelos 8 olhos, um depois do outro, na
+    ordem do aro; segura; e volta ao azul em onda. A luz verde passa pelo cabelo junto."""
+    G = Giro(17.0); G.passo(0.8, 360.0, 1.6); E = Olhos(); ordem = sorted(range(8), key=lambda k: (C.GEO['fase0'] + 45 * k) % 360)
+    def f(t):
+        for n, k in enumerate(ordem):
+            if t >= 2.6 + 0.12 * n: E.mudar_cor(k, 'verde', 2.6 + 0.12 * n)
+            if t >= 5.2 + 0.12 * n: E.mudar_cor(k, 'azul', 5.2 + 0.12 * n)
+        return G(t), E.texturas(P, t, G(t))
+    return gravar('selo', f, 8, P)
+
+
+def atencao(P):
+    """um problema nos Pagamentos: o olho dos Pagamentos fica AMARELO, o aro gira (para a frente) até ele ficar na
+    frente e no meio, e ele olha para onde está o problema (aqui: um botão embaixo, à direita da tela). Os outros
+    continuam azuis e olham para ele também, chamando atenção."""
+    k = PARTES.index('Pagamentos'); g0 = 150.0; G = Giro(g0); E = Olhos(); prob = (1150.0, 650.0)
+    gp = giro_para_frente(k, g0); G.passo(1.2, gp, float(np.clip(gp / 60.0, 1.2, 3.0)))
+    def f(t):
+        if t >= 0.6: E.mudar_cor(k, 'amarelo', 0.6)
+        if t >= 1.2 + G.mov[0][3] + 0.3:
+            for j in range(8): E.alvo[j] = prob
+        return G(t), E.texturas(P, t, G(t))
+    return gravar('atencao', f, 10, P)
+
+
+def alerta(P):
+    """alerta grave (do Argus inteiro, ex.: site fora do ar): os 8 ficam VERMELHOS, rápido, em onda; o aro fica
+    quieto (nada de passos) e fica assim até alguém olhar. Os 8 olham para a frente, para quem está vendo."""
+    G = Giro(52.0); E = Olhos(); ordem = sorted(range(8), key=lambda k: (C.GEO['fase0'] + 45 * k) % 360)
+    def f(t):
+        for n, k in enumerate(ordem):
+            if t >= 0.8 + 0.06 * n: E.mudar_cor(k, 'vermelho', 0.8 + 0.06 * n)
+        return G(t), E.texturas(P, t, G(t))
+    return gravar('alerta', f, 7, P)
+
+
+def olhar(P):
+    """os 8 olham juntos para o mesmo ponto, e cada um calcula o seu ângulo: o ponto passeia pela tela (canto de
+    cima à esquerda → embaixo à direita → embaixo à esquerda → centro). O aro segue no calmo."""
+    G = Giro(8.0); G.passo(6.0, 55.0, 2.2); E = Olhos()
+    rota = [(0.0, (640, 330)), (1.5, (120, 80)), (4.0, (1180, 660)), (7.0, (120, 660)), (9.5, (640, 330)), (11.0, (640, 330))]
+    def ponto(t):
+        for (t0, a), (t1, b) in zip(rota, rota[1:]):
+            if t <= t1:
+                s = suave((t - t0) / (t1 - t0)); return (a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s)
+        return rota[-1][1]
+    def f(t):
+        p = ponto(t)
+        for j in range(8): E.alvo[j] = p if 1.0 <= t <= 10.0 else None
+        return G(t), E.texturas(P, t, G(t))
+    return gravar('olhar', f, 11, P)
+
+
+def varias(P):
+    """várias coisas ao mesmo tempo: os Pagamentos em atenção (amarelo) e depois o Site em alerta (vermelho).
+    O mais grave manda: com o vermelho, o aro gira até o olho do Site ficar na frente e fica quieto; cada olho com
+    problema olha para o seu problema e os azuis olham para o mais grave. Resolvido o Site, ele volta ao azul e o
+    aro traz os Pagamentos para a frente; resolvidos os Pagamentos, o selo verde em onda."""
+    ks, kp = PARTES.index('Site'), PARTES.index('Pagamentos'); g0 = 40.0
+    prob_site, prob_pag = (180.0, 120.0), (1150.0, 650.0)
+    G = Giro(g0); E = Olhos(); ordem = sorted(range(8), key=lambda k: (C.GEO['fase0'] + 45 * k) % 360)
+    g1 = giro_para_frente(ks, g0); d1 = float(np.clip(g1 / 70.0, 1.0, 3.0)); G.passo(3.0, g1, d1)
+    g2 = giro_para_frente(kp, g0 + g1); d2 = float(np.clip(g2 / 60.0, 1.0, 3.0)); G.passo(10.0, g2, d2)
+    def f(t):
+        if t >= 1.0: E.mudar_cor(kp, 'amarelo', 1.0)
+        if t >= 2.4: E.mudar_cor(ks, 'vermelho', 2.4)
+        if 1.5 <= t < 10.0: E.alvo[kp] = prob_pag
+        if 3.0 + d1 + 0.2 <= t < 9.0:
+            E.alvo[ks] = prob_site
+            for j in range(8):
+                if j not in (ks, kp): E.alvo[j] = prob_site          # os azuis olham para o mais grave
+        if t >= 9.0:
+            E.mudar_cor(ks, 'azul', 9.0); E.alvo[ks] = None
+            for j in range(8):
+                if j != kp: E.alvo[j] = None
+        if 10.0 + d2 + 0.2 <= t < 13.5:
+            for j in range(8): E.alvo[j] = prob_pag
+        if t >= 13.5:
+            E.mudar_cor(kp, 'azul', 13.5)
+            for j in range(8): E.alvo[j] = None
+            for n, k in enumerate(ordem):
+                if t >= 14.2 + 0.12 * n: E.mudar_cor(k, 'verde', 14.2 + 0.12 * n)
+                if t >= 16.2 + 0.12 * n: E.mudar_cor(k, 'azul', 16.2 + 0.12 * n)
+        return G(t), E.texturas(P, t, G(t))
+    return gravar('varias', f, 18, P)
+
+
+if __name__ == '__main__':
+    P = Pecas()
+    for nome in sys.argv[1:]: globals()[nome](P)
