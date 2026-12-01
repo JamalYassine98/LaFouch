@@ -3825,19 +3825,17 @@
    "sem internet | L# espaço fora de #/#/#/#/# | sl#"
   ],
   "android": [
-   "claro | # | L# espaço fora de #/#/#/#/# | card guardC guard# nocon | # px",
-   "claro | # | L# espaço fora de #/#/#/#/# | hero | # px",
-   "claro | # | L# espaço fora de #/#/#/#/# | tgrid | # px",
-   "claro | # | L# fora do eixo do bloco | Vendido hoje · # venda(s) G$ # › | +# px",
-   "claro | # | texto pouco legível sobre o fundo (contraste) | › | #:# (mínimo #:#)",
-   "escuro | # | L# espaço fora de #/#/#/#/# | card guardC guard# nocon | # px",
-   "escuro | # | L# espaço fora de #/#/#/#/# | hero | # px",
-   "escuro | # | L# espaço fora de #/#/#/#/# | tgrid | # px",
-   "escuro | # | L# fora do eixo do bloco | Vendido hoje · # venda(s) G$ # › | +# px",
+   "claro | # | L# espaço fora de #/#/#/#/# | dHdS | # px",
+   "claro | # | L# texto quebrou a linha | #/# de G$ # por mês | # linhas",
+   "claro | # | L# texto quebrou a linha | V-# · #/# às #:# · Solares | # linhas",
+   "escuro | # | L# espaço fora de #/#/#/#/# | dHdS | # px",
+   "escuro | # | L# texto quebrou a linha | #/# de G$ # por mês | # linhas",
+   "escuro | # | L# texto quebrou a linha | V-# · #/# às #:# · Solares | # linhas",
    "escuro | # | muda sozinha"
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "android_nota": "01/12: regravado da rodada do Android de 01/12 (v642, 97c0ee49): os 10 de 29/11 eram do Início — no main o passo \"Vendido hoje · # venda(s)\" não achava o botão e o Android ficava no Início. Dashboard não muda no ramo: o que o Android acha nele já existia."
  }
 }
