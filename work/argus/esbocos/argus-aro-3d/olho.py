@@ -78,6 +78,29 @@ class Olho:
         return np.clip(self.contorno + (iris + brilho) * self.dentro[..., None], 0, 255)
 
 
+PISCA = (5, 23)       # os quadros da piscada no vídeo do Flow (flow/olho-piscando-flow.mp4): fecha em 5-15, abre em 16-22
+
+
+def piscada(olho):
+    """a piscada: o contorno fechando do vídeo do Flow (sem pálpebra, aprovado 01/12) e a LUZ APAGANDO JUNTO (dono):
+    quanto mais fechado, mais fraca a luz do olho. A abertura é medida em cada quadro do próprio vídeo."""
+    cap = cv2.VideoCapture(str(F / 'olho-piscando-flow.mp4')); qs = []
+    while True:
+        ok, f = cap.read()
+        if not ok: break
+        qs.append(cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2RGB), (1376, 768), interpolation=cv2.INTER_LANCZOS4).astype(np.float32))
+    def abertura(q):
+        col = q.mean(2)[:, int(olho.c[0])]; ys = np.nonzero(col > 170)[0]
+        return ys.max() - ys.min() if len(ys) else 0
+    aberto, fundo = abertura(qs[0]), np.median(qs[0][:40, :40].reshape(-1, 3), 0)
+    fechado = min(abertura(q) for q in qs[PISCA[0]:PISCA[1]])
+    saida = []
+    for q in qs[PISCA[0]:PISCA[1]]:
+        f = (abertura(q) - fechado) / max(aberto - fechado, 1)                  # 1 aberto, 0 fechado
+        saida.append(np.clip(fundo + (q - fundo) * (0.25 + 0.75 * f), 0, 255))   # a luz apaga junto
+    return saida
+
+
 def suave(t):
     return (1 - math.cos(math.pi * max(0, min(1, t)))) / 2
 
@@ -107,5 +130,23 @@ def demo(qps=24):
     d.rmdir(); print(SAIDA / 'olho_olhando.mp4', len(quadros) / qps, 's')
 
 
+def demo_piscar(qps=24):
+    ol = Olho(); pisc = piscada(ol); qs = []
+    parado = lambda n, y=0, p=0: [ol.imagem(y, p)] * n
+    def ir(de, para, s):
+        n = round(s * qps); return [ol.imagem(de[0] + (para[0] - de[0]) * suave(i / n), de[1] + (para[1] - de[1]) * suave(i / n)) for i in range(1, n + 1)]
+    qs += parado(18) + pisc + parado(16) + ir((0, 0), (22, 0), 0.6) + parado(14, 22) + ir((22, 0), (0, 0), 0.6) + parado(10) + pisc + parado(18)
+    d = SAIDA / 'quadros_pisca'; d.mkdir(exist_ok=True)
+    for f in d.glob('*.png'): f.unlink()
+    for i, q in enumerate(qs): Image.fromarray(q.astype(np.uint8)[150:620, 300:1076]).save(d / f'{i:04d}.png')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-vf', 'pad=776:472',
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'olho_piscando.mp4')], check=True)
+    t = Image.new('RGB', (388 * 6, 235))
+    for k, i in enumerate(range(0, len(pisc), 3)): t.paste(Image.fromarray(pisc[i].astype(np.uint8)[150:620, 300:1076]).resize((388, 235)), (388 * k, 0))
+    t.save(SAIDA / 'olho_piscando_quadros.jpg', quality=90)
+    for f in d.glob('*.png'): f.unlink()
+    d.rmdir(); print(SAIDA / 'olho_piscando.mp4', len(qs) / qps, 's')
+
+
 if __name__ == '__main__':
-    {'demo': demo}[sys.argv[1]]()
+    {'demo': demo, 'piscar': demo_piscar}[sys.argv[1]]()
