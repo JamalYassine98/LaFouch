@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Argus inteiro: anotar a decisão do dono 01/12 10:45 | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -243,6 +242,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 01/12 10:46 — ESBOCO: anotada na memória e na lista viva a decisão do dono 01/12 10:45: Argus inteiro (aro em duas camadas, saúde do sistema, o futuro)
 - 01/12 06:37 — ESBOCO: pronto a–d do Android para a v642
 - 01/12 06:12 — ESBOCO: Argus Android: consertos para a v642 (69cbdf7dd8); respostas à APP
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
@@ -257,7 +257,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 13:48 — ESBOCO: gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)
 - 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
 - 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; RETRATOS avisada
-- 30/11 13:05 — ESBOCO: esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134
 - 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
 - 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
