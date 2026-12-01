@@ -1,7 +1,7 @@
 """Vida no aro (dono 01/12, pontos 1 e 3): (1) a luz de cada olho do aro acende o cabelo e a testa logo embaixo,
 na cor do olho; (3) de vez em quando UM olho do aro pisca (a piscada aprovada, a luz apagando junto).
 Tudo no retrato aprovado, com o calmo aprovado (parado + passo de 1/8).
-python3 vida.py   -> saida/vida_calmo_15s.mp4 + saida/vida_luz_comparacao.jpg"""
+python3 vida.py   -> saida/vida_calmo_20s.mp4 + saida/vida_luz_comparacao.jpg"""
 import math, pathlib, subprocess, numpy as np
 from PIL import Image
 import camadas as C, olho as O
@@ -44,7 +44,7 @@ def luz_na_cabeca(texs, giro, cab):
     return luz * cab[..., None]
 
 
-def calmo_com_vida(segundos=15, qps=24):
+def calmo_com_vida(segundos=20, qps=24):
     metal, olho_aro, _ = C.ler(); I, fundo = C.cabeca(); aro = C.Aro(metal, olho_aro); cab = 1 - fundo
     tex = Textura(); pisc = [tex(q) for q in O.piscada(O.Olho())]
     n = segundos * qps
@@ -54,11 +54,12 @@ def calmo_com_vida(segundos=15, qps=24):
     rng = np.random.default_rng(11)
     # o giro (dono 01/12): sempre da esquerda para a direita, mas QUANTO gira é sorteado (20° a 110°) e ele para em
     # QUALQUER ponto — o descanso é onde ele parou por último (o aro guarda o ângulo; nada volta a uma posição fixa).
-    # O giro maior leva mais tempo, como quem empurra mais forte, com um pouco de variação.
+    # A VELOCIDADE também é sorteada, à parte do tamanho: às vezes devagar (~15°/s), às vezes decidido (~60°/s).
     passos, t = [], rng.uniform(3.0, 6.0)
     while t < segundos - 2.5:
         graus = rng.uniform(20.0, 110.0)
-        dur = 2.0 * (graus / 45.0) ** 0.5 * rng.uniform(0.85, 1.2)
+        vel = rng.triangular(15.0, 32.0, 60.0)                       # graus por segundo, sorteada à parte
+        dur = float(np.clip(graus / vel, 0.8, 4.0))                  # nem tranco (< 0,8 s) nem travado (> 4 s)
         passos.append((t, graus, dur)); t += dur + rng.uniform(3.5, 7.5)
     giros = []
     for i in range(n):
@@ -99,14 +100,14 @@ def calmo_com_vida(segundos=15, qps=24):
         q = C.Aro.juntar(Ii, fundo, *aro.partes(giros[i], texs))
         Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png'), '-c:v', 'libx264',
-                    '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'vida_calmo_15s.mp4')], check=True)
+                    '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / f'vida_calmo_{segundos}s.mp4')], check=True)
     for f in d.glob('*.png'): f.unlink()
     d.rmdir()
     # comparação parada: sem a luz no cabelo x com a luz
     sem = C.Aro.juntar(I, fundo, *aro.partes(0)); com = C.Aro.juntar(I + luz_na_cabeca([olho_aro] * 8, 0, cab), fundo, *aro.partes(0))
     C.painel([(Image.fromarray(sem.astype(np.uint8)), 'ANTES · sem a luz dos olhos no cabelo'),
               (Image.fromarray(com.astype(np.uint8)), 'PROPOSTA · a luz dos olhos acende o cabelo')], (380, 80, 900, 400), SAIDA / 'vida_luz_comparacao.jpg')
-    print(SAIDA / 'vida_calmo_15s.mp4')
+    print(SAIDA / f'vida_calmo_{segundos}s.mp4')
 
 
 if __name__ == '__main__':
