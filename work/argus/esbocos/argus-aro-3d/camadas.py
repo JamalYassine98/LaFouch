@@ -1,7 +1,7 @@
 """Aro do Argus em camadas, tiradas da foto aprovada (aro-descanso-limpo.jpg).
   metal  = a foto sem os olhos (fica parado: um aro liso girando parece não se mexer)
   olho   = um olho de frente recortado da foto (olho + brilho, somado por luz)
-  o 3D   = a régua GEO do aro3d.html diz onde cada olho fica a cada quadro e se está atrás do metal da frente.
+  o 3D   = a régua GEO do aro3d.html diz onde cada olho fica a cada quadro e se está na frente (metade de cima) ou atrás da cabeça.
 python3 camadas.py separar      -> saida/metal.png, saida/olhos.png, saida/olho.png, saida/camadas.jpg
 python3 camadas.py descanso     -> saida/montado_descanso.png + saida/comparacao_camadas.jpg
 python3 camadas.py giro N S     -> saida/giro_camadas.mp4 (N quadros por passo de 45°, S passos)"""
@@ -23,7 +23,7 @@ FAIXAS = (GEO['cy'] - GEO['h'] / 2 * math.cos(E), GEO['cy'] + GEO['h'] / 2 * mat
 
 
 def tela(th, Y=0.0):
-    """ponto do aro (ângulo th, altura Y) -> (x, y) na tela; th=90° é a frente."""
+    """ponto do aro (ângulo th, altura Y) -> (x, y) na tela; th=90° fica embaixo na tela (a metade de trás, ver e_frente)."""
     return (GEO['cx'] + GEO['R'] * math.cos(th), GEO['cy'] - Y * math.cos(E) + GEO['R'] * math.sin(th) * math.sin(E))
 
 
@@ -142,29 +142,31 @@ def separar():
 
 
 # ---------- 2. montar ----------
-def mascara_frente(larg=4.5):
-    """onde o metal da frente passa (para esconder o olho de trás que estiver atrás dele)."""
-    H, W = 720, 1280; yy, xx = np.mgrid[0:H, 0:W].astype(np.float64); m = np.zeros((H, W), np.float32)
+# A FRENTE do aro é a metade de CIMA na tela: o retrato aprovado mostra a faixa da frente passando por cima do
+# cabelo e a metade de baixo sumindo atrás da cabeça (o aro é visto um pouco de baixo). Uma regra só, aqui.
+def e_frente(th):
+    return math.sin(th) < 0
+
+
+def lado_frente():
+    """para cada ponto da tela: 1 se a faixa mais perto dele está na metade da frente."""
+    H, W = 720, 1280; yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
+    d, f = [], []
     for yc in FAIXAS:
         phi, rho = polar(xx, yy, yc)
-        dist = np.abs(rho - 1) / np.hypot(np.cos(phi) / GEO['R'], np.sin(phi) / RY)   # distância em px até a faixa
-        perto = np.clip(1 - (dist - larg) / 1.5, 0, 1)
-        m = np.maximum(m, np.where(np.sin(phi) > 0, perto, 0))
-    return m
+        d.append(np.abs(rho - 1) / np.hypot(np.cos(phi) / GEO['R'], np.sin(phi) / RY)); f.append(np.sin(phi) < 0)
+    return np.where(d[0] <= d[1], f[0], f[1]).astype(np.float32)
 
 
-def montar(metal, olho, frente, giro):
-    out = metal.copy(); oh, ow = olho.shape[:2]
-    ats, fts = np.zeros_like(metal), np.zeros_like(metal)
+def olhos_no_giro(olho, giro):
+    """os 8 olhos na tela, separados em frente e trás (luz somada sobre preto)."""
+    oh, ow = olho.shape[:2]; frente, tras = np.zeros((720, 1280, 3), np.float32), np.zeros((720, 1280, 3), np.float32)
     for k in range(8):
         th = math.radians(GEO['fase0'] + 45 * k + giro)
         x, y = tela(th); s = math.sin(th)
-        # o olho é plano, preso no aro; olha para fora (na frente) e para dentro (atrás), sempre para a câmera
-        tx = abs(s)                                     # largura na tela por unidade de largura do olho
-        ty = -math.cos(th) * math.sin(E) * (1 if s >= 0 else -1)  # a inclinação que o aro dá ao olho
+        tx = abs(s)                                               # o olho fica de lado perto das pontas
+        ty = -math.cos(th) * math.sin(E) * (1 if s >= 0 else -1)  # a inclinação da faixa naquele ponto
         if tx < 0.02: continue
-        # transformação afim: ponto da tela -> ponto do olho
-        a, b = 1 / tx, -ty / tx / 1.0
         cxo, cyo = (ow - 1) / 2, (oh - 1) / 2
         x0, y0 = int(x - ow / 2 - 2), int(y - oh / 2 - abs(ty) * ow / 2 - 2)
         x1, y1 = int(x + ow / 2 + 3), int(y + oh / 2 + abs(ty) * ow / 2 + 3)
@@ -172,15 +174,38 @@ def montar(metal, olho, frente, giro):
         u = (xx - x) / tx; v = (yy - y) - ty * u
         pedaco = amostra(olho.astype(np.float32), u + cxo, v + cyo)
         dentro = ((u + cxo >= 0) & (u + cxo <= ow - 1) & (v + cyo >= 0) & (v + cyo <= oh - 1))[..., None]
-        alvo = fts if s >= 0 else ats
+        alvo = frente if e_frente(th) else tras
         alvo[yy.astype(int), xx.astype(int)] += pedaco * dentro
-    out += ats * (1 - frente[..., None]) + fts
-    return np.clip(out, 0, 255)
+    return frente, tras
+
+
+class Aro:
+    """o metal (parado) separado em frente e trás, com quanto ele cobre o que está atrás (a)."""
+    def __init__(self, metal, olho):
+        self.olho = olho
+        self.base = np.median(metal[:60, :200].reshape(-1, 3), 0)  # o fundo da foto do metal: o que não é metal
+        luz = np.clip(metal - self.base, 0, 255)
+        lf = lado_frente()[..., None]
+        self.luz_f, self.luz_t = luz * lf, luz * (1 - lf)
+        self.a_f = np.clip(nd.gaussian_filter(self.luz_f.max(2), 0.6) / 110, 0, 1)[..., None]
+
+    def sobre(self, I, fundo, giro):
+        """o aro sobre uma imagem I; fundo = 1 onde a imagem é fundo (a metade de trás só aparece ali)."""
+        of, ot = olhos_no_giro(self.olho, giro)
+        atras = I + fundo[..., None] * (self.luz_t + ot)          # trás: atrás da cabeça, luz sobre o fundo escuro
+        # frente: o metal cobre o que está atrás dele (cabelo incluído); o brilho dos olhos soma luz
+        out = (1 - self.a_f) * atras + self.a_f * self.base + self.luz_f + of
+        return np.clip(out, 0, 255)
+
+
+def montar(metal, olho, _sem_uso, giro):
+    aro = Aro(metal, olho); fundo = np.full(metal.shape[:2], np.float32(1))
+    return aro.sobre(np.broadcast_to(aro.base, metal.shape).astype(np.float32).copy(), fundo, giro)
 
 
 def ler():
     return (np.asarray(Image.open(SAIDA / 'metal.png')).astype(np.float32),
-            np.asarray(Image.open(SAIDA / 'olho.png')).astype(np.float32), mascara_frente())
+            np.asarray(Image.open(SAIDA / 'olho.png')).astype(np.float32), None)
 
 
 def descanso():
@@ -210,27 +235,24 @@ def cabeca():
     return I, fundo
 
 
-def no_retrato(metal, olho, frente, I, fundo, giro):
-    aro = montar(metal, olho, frente, giro)
-    base = np.median(metal[:60, :200].reshape(-1, 3), 0)       # o fundo da foto do aro: o que não é luz do aro
-    luz = np.clip(aro - base, 0, 255)
-    return np.clip(I + luz * fundo[..., None], 0, 255)
+def no_retrato(aro, I, fundo, giro):
+    return aro.sobre(I, fundo, giro)
 
 
 def retrato():
-    metal, olho, frente = ler(); I, fundo = cabeca()
+    metal, olho, _ = ler(); I, fundo = cabeca(); aro = Aro(metal, olho)
     Image.fromarray((fundo * 255).astype(np.uint8)).save(SAIDA / 'cabeca_mascara.png')
-    r = no_retrato(metal, olho, frente, I, fundo, 0)
+    r = no_retrato(aro, I, fundo, 0)
     Image.fromarray(r.astype(np.uint8)).save(SAIDA / 'retrato_descanso.png')
     A = Image.open(RET_DESC).convert('RGB'); R = Image.fromarray(r.astype(np.uint8))
     painel([(A, 'APROVADO · retrato de descanso'), (R, 'PROPOSTA · aro em camadas atrás da cabeça')], (240, 40, 1040, 480), SAIDA / 'comparacao_retrato.jpg')
 
 
 def giro_retrato(N, S):
-    metal, olho, frente = ler(); I, fundo = cabeca(); d = SAIDA / 'quadros_retrato'; d.mkdir(exist_ok=True)
+    metal, olho, _ = ler(); I, fundo = cabeca(); aro = Aro(metal, olho); d = SAIDA / 'quadros_retrato'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
     for i in range(N * S):
-        Image.fromarray(no_retrato(metal, olho, frente, I, fundo, i * 45 / N).astype(np.uint8)).save(d / f'{i:04d}.png')
+        Image.fromarray(no_retrato(aro, I, fundo, i * 45 / N).astype(np.uint8)).save(d / f'{i:04d}.png')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '24', '-i', str(d / '%04d.png'), '-c:v', 'libx264',
                     '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(SAIDA / 'giro_retrato.mp4')], check=True)
     print(SAIDA / 'giro_retrato.mp4')
