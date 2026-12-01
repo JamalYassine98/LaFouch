@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "estudo do aro girando (montagem pelo ritmo)",
- "arquivos": [
-  "work/argus/esbocos/argus-aro-banco",
-  "work/argus/esbocos/mesa-stella/videos/argus/16x9",
-  "docs/MEMORIA-PROJETO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796142440.3428266,
+   "r": "estudo do aro girando anotado (montagem pelo ritmo, achados)"
+  },
   {
    "t": 1796139320.0357308,
    "r": "retrato de descanso completo do Argus aprovado"
@@ -42,10 +42,6 @@
   {
    "t": 1796133212.6131008,
    "r": "anotada a decisão da emergência de madrugada"
-  },
-  {
-   "t": 1796133123.336735,
-   "r": "anotadas as ideias do Argus com IA, casos e reunião de custos com o Titan"
   }
  ],
  "leu": 1796130837.236664
