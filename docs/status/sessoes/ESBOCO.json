@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar: Argus nunca mexe no sistema de verdade",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796133362.0368116,
+   "r": "anotado: Argus nunca mexe no sistema de verdade (substitui 10:54)"
+  },
   {
    "t": 1796133259.8339837,
    "r": "anotado: Argus usa Desligar o site de madrugada"
@@ -41,10 +42,6 @@
   {
    "t": 1796064407.674134,
    "r": "gaveta: Argus repartido; SITE parou"
-  },
-  {
-   "t": 1796060945.9970956,
-   "r": "gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)"
   }
  ],
  "leu": 1796130837.236664
