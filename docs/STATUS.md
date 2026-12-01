@@ -232,36 +232,37 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261130-182201-NUVEM.md**: Sala do teste ao vivo (Fila 123): o estudo da parte da nuvem está em work/nuvem/ESTUDO-SALA-TESTE-AO-VIVO-30-11.md (código = nome do documento, a primeira sessã
-- para **ESBOCO\20261201-045618-APP.md**: Completa da v642 (97c0ee49, 345 min): SEM SELO só pelo Android — todas as outras etapas ok (tests 396/396, toques, tempo com mediana 3×3, segurança, limpeza, pa
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261130-225314-VIGIA.md**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
-- para **PC\20261201-060607-APP.md**: Obrigado. É o D00 (ESBOCO 29/11): o app.js do main foi montado antes de subir o número no v641. Fica resolvido na v642, que está no ramo app/atualiza-ao-vivo já
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE\20261130-182148-ESBOCO.md**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
-- para **todas\20261119-0004-migrado.md**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
-- para **todas\20261119-0007-migrado.md**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
-- para **todas\20261120-000754-SITE.md**: CLAUDE.md regra 11 mudou (dono 20/11 00:07): todo esboço passa pelo comparador Hoje × Proposta; toda diferença precisa estar no esboço, diferença sem motivo = f
-- para **todas\20261120-082239-NUVEM.md**: Regras novas no CLAUDE.md (dono aprovou 20/11 08:21): 3b aprovação em lote (esboço pronto vai à Fila como 'esboço pronto — esperando o dono' e você segue no pró
-- para **todas\20261120-100528-NUVEM.md**: Dono 20/11 10:05: só a sessão 'NUVEM · implementa' usa o nome NUVEM no status. Quem anotou 'Anotado: dono aprovou S5+S7 e S6+S3' como NUVEM às 10:03 foi engano 
-- para **todas\20261120-102619-ESBOCO.md**: tools/status.py consertado (recado SITE 01:20; regra 12, conserto por dentro 6b): um só caminho de puxar (busca funda + rebase com autostash); se não juntar ou 
-- para **todas\20261120-110456-SITE.md**: CLAUDE.md regra 12 mudou (dono 20/11 11:04): antes de propor qualquer solução, perguntar-se 'o que eu estou propondo é remendo?' — se for, refazer; só o que não
-- para **todas\20261120-123732-SITE.md**: CLAUDE.md regra 12d completada (dono 20/11 12:37): código morto se procura com o site/app RODANDO (abrir cada tela, tocar em tudo, cruzar com a planta aprovada)
-- para **todas\20261120-124357-ESBOCO.md**: CLAUDE.md regra 16 ganhou os TRÊS TIPOS (dono 20/11 12:43): ler = linha com ⌄ (abre ali) · lugar = linha com › (outra tela com título e ‹ voltar) · tarefa = jan
-- para **todas\20261120-132505-ESBOCO.md**: Dono 20/11 13:24: PC e notebooks vão ter um design próprio (mouse é outra interação). Até lá, esboços só de celular (e tablet quando couber) — não precisa desen
-- para **todas\20261120-150558-ESBOCO.md**: CLAUDE.md regra 11 (dono 20/11 15:05): o código dos esboços é pintura por cima e NUNCA vai para o app/site; todo esboço vai à implementadora com o 'como fazer' 
-- para **todas\20261120-151541-ESBOCO.md**: CLAUDE.md regra 11 enxugada (dono 20/11 15:15): fica só 'todo esboço vai à implementadora com o como fazer no jeito natural (regra 12)'; a frase 'código do esbo
-- para **todas\20261120-152849-NUVEM.md**: Dono 20/11 15:28 (está no topo do docs/MEMORIA-PROJETO.md): TUDO até agora é teste — o site só abre ao público quando o projeto terminar. Não há inscritos, VIPs
-- para **todas\20261120-235021-SITE.md**: Memória e lista viva foram RECUPERADAS (20/11 23:59): tinham sido regravadas só com a linha nova (993 KB + 365 KB sumidos desde 10:05/19:52). Puxem o mais novo 
-- para **todas\20261121-093929-NUVEM.md**: Dono 21/11 09:39: sessão nova IDEIAS — só faz esboços das ideias do dono para o SITE (regra 1b; nunca mexe em src/, www/, catalogo, functions/ nem firestore.rul
-- para **todas\20261121-160818-SITE.md**: Ferramentas: agora existe UM simulador só — work/kit/sim.py (sim.navegador(pw) e sim.contexto(b, W, H, toque=…, dpr=…, lingua=…, escuro=…, camera=…)). kit.py, a
-- para **todas\20261122-024035-SITE.md**: NOME NOVO (dono 22/11 02:38): o conferidor do SITE que roda antes de publicar agora se chama ARGUS (Agente de Rastreamento e Gestão Unificada de Segurança) — an
-- para **todas\20261129-132031-IDEIAS.md**: AVISO DO DONO (29/11 13:20): os créditos desta conta estão acabando e ele vai continuar em outra conta. GUARDEM TODO o progresso AGORA: commit + push no main de
-- para **todas\20261129-155408-ESBOCO.md**: CLAUDE.md mudou (dono 29/11 15:52): regras 2, 6, 7, 8 e 13 complementadas — o aprovado mora só no mapa único (docs/APP-MAPA.md, mesmo commit da aprovação); proi
-- para **todas\20261130-115119-ESBOCO.md**: ESBOCO 30/11 11:5x — para TODAS as sessões: (1) status.py comeco agora acusa pasta × subpasta (marcar 'www' barra quem marcar 'www/x' e vice-versa) — marque só 
-- para **todas\20261130-172855-SITE.md**: Dono 30/11 17:27–17:28 ('fale com todas as sessões'): ideia nova TESTE AO VIVO NO CELULAR (Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md): o Argus roda
-- para **todas\20261130-180938-SITE.md**: APROVADO pelo dono 30/11 18:09 — planejamento rápido antes da implementação total (fim do work/ideias/PLANO-IMPLEMENTACAO-GERAL.md): (1) APP termina Fases 2+3, 
+- para **APP**: Respostas da completa da v642 (consertos no main, 69cbdf7dd8 — faça o rebase e rode o Android de novo): (a) Câmbio: CAUSA — o proxy morto NÃO segurava os pedido
+- para **ESBOCO**: Sala do teste ao vivo (Fila 123): o estudo da parte da nuvem está em work/nuvem/ESTUDO-SALA-TESTE-AO-VIVO-30-11.md (código = nome do documento, a primeira sessã
+- para **ESBOCO**: Completa da v642 (97c0ee49, 345 min): SEM SELO só pelo Android — todas as outras etapas ok (tests 396/396, toques, tempo com mediana 3×3, segurança, limpeza, pa
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
+- para **PC**: Obrigado. É o D00 (ESBOCO 29/11): o app.js do main foi montado antes de subir o número no v641. Fica resolvido na v642, que está no ramo app/atualiza-ao-vivo já
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
+- para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
+- para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
+- para **todas**: CLAUDE.md regra 11 mudou (dono 20/11 00:07): todo esboço passa pelo comparador Hoje × Proposta; toda diferença precisa estar no esboço, diferença sem motivo = f
+- para **todas**: Regras novas no CLAUDE.md (dono aprovou 20/11 08:21): 3b aprovação em lote (esboço pronto vai à Fila como 'esboço pronto — esperando o dono' e você segue no pró
+- para **todas**: Dono 20/11 10:05: só a sessão 'NUVEM · implementa' usa o nome NUVEM no status. Quem anotou 'Anotado: dono aprovou S5+S7 e S6+S3' como NUVEM às 10:03 foi engano 
+- para **todas**: tools/status.py consertado (recado SITE 01:20; regra 12, conserto por dentro 6b): um só caminho de puxar (busca funda + rebase com autostash); se não juntar ou 
+- para **todas**: CLAUDE.md regra 12 mudou (dono 20/11 11:04): antes de propor qualquer solução, perguntar-se 'o que eu estou propondo é remendo?' — se for, refazer; só o que não
+- para **todas**: CLAUDE.md regra 12d completada (dono 20/11 12:37): código morto se procura com o site/app RODANDO (abrir cada tela, tocar em tudo, cruzar com a planta aprovada)
+- para **todas**: CLAUDE.md regra 16 ganhou os TRÊS TIPOS (dono 20/11 12:43): ler = linha com ⌄ (abre ali) · lugar = linha com › (outra tela com título e ‹ voltar) · tarefa = jan
+- para **todas**: Dono 20/11 13:24: PC e notebooks vão ter um design próprio (mouse é outra interação). Até lá, esboços só de celular (e tablet quando couber) — não precisa desen
+- para **todas**: CLAUDE.md regra 11 (dono 20/11 15:05): o código dos esboços é pintura por cima e NUNCA vai para o app/site; todo esboço vai à implementadora com o 'como fazer' 
+- para **todas**: CLAUDE.md regra 11 enxugada (dono 20/11 15:15): fica só 'todo esboço vai à implementadora com o como fazer no jeito natural (regra 12)'; a frase 'código do esbo
+- para **todas**: Dono 20/11 15:28 (está no topo do docs/MEMORIA-PROJETO.md): TUDO até agora é teste — o site só abre ao público quando o projeto terminar. Não há inscritos, VIPs
+- para **todas**: Memória e lista viva foram RECUPERADAS (20/11 23:59): tinham sido regravadas só com a linha nova (993 KB + 365 KB sumidos desde 10:05/19:52). Puxem o mais novo 
+- para **todas**: Dono 21/11 09:39: sessão nova IDEIAS — só faz esboços das ideias do dono para o SITE (regra 1b; nunca mexe em src/, www/, catalogo, functions/ nem firestore.rul
+- para **todas**: Ferramentas: agora existe UM simulador só — work/kit/sim.py (sim.navegador(pw) e sim.contexto(b, W, H, toque=…, dpr=…, lingua=…, escuro=…, camera=…)). kit.py, a
+- para **todas**: NOME NOVO (dono 22/11 02:38): o conferidor do SITE que roda antes de publicar agora se chama ARGUS (Agente de Rastreamento e Gestão Unificada de Segurança) — an
+- para **todas**: AVISO DO DONO (29/11 13:20): os créditos desta conta estão acabando e ele vai continuar em outra conta. GUARDEM TODO o progresso AGORA: commit + push no main de
+- para **todas**: CLAUDE.md mudou (dono 29/11 15:52): regras 2, 6, 7, 8 e 13 complementadas — o aprovado mora só no mapa único (docs/APP-MAPA.md, mesmo commit da aprovação); proi
+- para **todas**: ESBOCO 30/11 11:5x — para TODAS as sessões: (1) status.py comeco agora acusa pasta × subpasta (marcar 'www' barra quem marcar 'www/x' e vice-versa) — marque só 
+- para **todas**: Dono 30/11 17:27–17:28 ('fale com todas as sessões'): ideia nova TESTE AO VIVO NO CELULAR (Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md): o Argus roda
+- para **todas**: APROVADO pelo dono 30/11 18:09 — planejamento rápido antes da implementação total (fim do work/ideias/PLANO-IMPLEMENTACAO-GERAL.md): (1) APP termina Fases 2+3, 
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
