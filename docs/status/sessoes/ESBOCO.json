@@ -1,8 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "aro 3D em camadas (metal + olhos da foto aprovada)",
+ "agora": "anotar aro em camadas aprovado",
  "arquivos": [
-  "work/argus/esbocos/argus-aro-3d"
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
  ],
  "ultimas": [
   {
