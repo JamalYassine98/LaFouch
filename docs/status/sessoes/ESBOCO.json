@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conhecidos do Android do Dashboard (v642)",
- "arquivos": [
-  "work/argus/retratos/app/app-dashboard-dia.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796117879.1934702,
+   "r": "pronto a–d do Android para a v642"
+  },
   {
    "t": 1796116360.1606553,
    "r": "Argus Android: consertos para a v642 (69cbdf7dd8); respostas à APP"
@@ -40,10 +42,6 @@
   {
    "t": 1796054742.614698,
    "r": "esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134"
-  },
-  {
-   "t": 1796049878.0673816,
-   "r": "origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar retratos/site"
   }
  ],
  "leu": 1796117845.6213808
