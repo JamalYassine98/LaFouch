@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aro de descanso do Argus aprovado",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos/169",
-  "work/argus/esbocos/mesa-stella/videos/argus/16x9",
-  "work/obsoletos/esbocos/argus-aro-01-12",
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796138520.6211135,
+   "r": "aro de descanso do Argus aprovado e guardado; teste do aro girando (12 créditos)"
+  },
   {
    "t": 1796134643.7141545,
    "r": "anotada a receita híbrida do Argus (240 créditos, máxima qualidade)"
@@ -44,10 +42,6 @@
   {
    "t": 1796132780.3486938,
    "r": "anotada na memória e na lista viva a decisão do dono 01/12 10:45: Argus inteiro (aro em duas camadas, saúde do sistema, o futuro)"
-  },
-  {
-   "t": 1796117879.1934702,
-   "r": "pronto a–d do Android para a v642"
   }
  ],
  "leu": 1796130837.236664

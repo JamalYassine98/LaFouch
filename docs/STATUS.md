@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | aro de descanso do Argus aprovado | work/argus/esbocos/mesa-stella/retratos/169, work/argus/esbocos/mesa-stella/videos/argus/16x9, work/obsoletos/esbocos/argus-aro-01-12, docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -244,6 +243,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 01/12 12:22 — ESBOCO: aro de descanso do Argus aprovado e guardado; teste do aro girando (12 créditos)
 - 01/12 11:17 — ESBOCO: anotada a receita híbrida do Argus (240 créditos, máxima qualidade)
 - 01/12 11:10 — ESBOCO: retrato do Argus sem aro aprovado e guardado
 - 01/12 10:58 — ESBOCO: anotado o jeito de ser do Argus e a colmeia gentil
@@ -253,7 +253,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 01/12 10:53 — ESBOCO: anotada a decisão da emergência de madrugada
 - 01/12 10:52 — ESBOCO: anotadas as ideias do Argus com IA, casos e reunião de custos com o Titan
 - 01/12 10:46 — ESBOCO: anotada na memória e na lista viva a decisão do dono 01/12 10:45: Argus inteiro (aro em duas camadas, saúde do sistema, o futuro)
-- 01/12 06:37 — ESBOCO: pronto a–d do Android para a v642
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
