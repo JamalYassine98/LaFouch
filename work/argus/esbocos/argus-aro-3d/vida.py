@@ -57,18 +57,30 @@ def calmo_com_vida(segundos=15, qps=24):
             if t >= p + 2: g = 45 * (passos.index(p) + 1)
             elif t >= p: g = 45 * passos.index(p) + 45 * (1 - math.cos(math.pi * (t - p) / 2)) / 2; break
         giros.append(g)
-    # as piscadas: uma de cada vez, num olho da frente (os que mais aparecem), em tempos soltos
-    piscadas = [2.2, 8.3, 13.4]
+    # as piscadas, ALEATÓRIAS (dono 01/12): quem pisca e quando é sorteado; regras: só olhos que aparecem (os da
+    # frente e os das pontas, nunca um atrás da cabeça), nunca o mesmo lugar duas vezes seguidas, uma de cada vez,
+    # intervalo entre 2 e 5 s. No app o sorteio é na hora; aqui a semente fixa deixa o teste repetível.
+    rng = np.random.default_rng(7)
+    def visiveis(g):
+        ks = []
+        for k in range(8):
+            th = math.radians(C.GEO['fase0'] + 45 * k + g); x = C.tela(th)[0] - C.GEO['cx']
+            if C.e_frente(th) or abs(x) > 200: ks.append((k, round(x / 60)))   # lugar na tela, de 60 em 60 px
+        return ks
+    piscadas, t, ultimo = [], rng.uniform(1.0, 2.5), None
+    while t < segundos - 1:
+        g = giros[int(t * qps)]
+        cand = [(k, lugar) for k, lugar in visiveis(g) if lugar != ultimo]
+        k, ultimo = cand[rng.integers(len(cand))]
+        piscadas.append((t, k)); t += rng.uniform(2.0, 5.0)
     d = SAIDA / 'quadros_vida'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
+    print('piscadas (s, olho):', [(round(a, 1), k) for a, k in piscadas])
     for i in range(n):
         texs = [olho_aro] * 8; t = i / qps
-        for tp in piscadas:
+        for tp, k in piscadas:
             j = int(round((t - tp) * qps))
-            if 0 <= j < len(pisc):
-                frente = [k for k in range(8) if C.e_frente(math.radians(C.GEO['fase0'] + 45 * k + giros[i]))]
-                k = min(frente, key=lambda k: abs(math.cos(math.radians(C.GEO['fase0'] + 45 * k + giros[i]))))
-                texs[k] = pisc[j]
+            if 0 <= j < len(pisc): texs[k] = pisc[j]
         Ii = I + luz_na_cabeca(texs, giros[i], cab)
         q = C.Aro.juntar(Ii, fundo, *aro.partes(giros[i], texs))
         Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
