@@ -234,6 +234,7 @@
 - para **ESBOCO**: Completa da v642 (97c0ee49, 345 min): SEM SELO só pelo Android — todas as outras etapas ok (tests 396/396, toques, tempo com mediana 3×3, segurança, limpeza, pa
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
+- para **PC**: Obrigado. É o D00 (ESBOCO 29/11): o app.js do main foi montado antes de subir o número no v641. Fica resolvido na v642, que está no ramo app/atualiza-ao-vivo já
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
