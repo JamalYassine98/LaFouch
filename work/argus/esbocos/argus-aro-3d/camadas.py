@@ -254,7 +254,13 @@ def fonte_de_luz(tex, th):
     s = math.sin(th)
     dth = du / GEO['R'] * (1 if s < 0 else -1)        # andar na textura = andar pela faixa (frente e trás invertem)
     x, y = tela(th)
-    return th + dth, -dv, tex.reshape(-1, 3).mean(0), (x + du * abs(s), y + dv)
+    # a COR da luz é a do olho: o tom vem do brilho em volta dele (o halo, onde a cor é pura — a média do olho todo
+    # mistura o branco da íris e fica acinzentada, e a luz no metal saía branca); a força vem da luz total do olho
+    Lm = tex.mean(2); mx = Lm.max() + 1e-6; halo = (Lm > 0.08 * mx) & (Lm < 0.45 * mx)
+    tom = tex[halo].mean(0) if halo.any() else tex.reshape(-1, 3).mean(0)
+    tom = tom.mean() + (tom - tom.mean()) * 1.6                       # um pouco mais de cor: luz colorida, não cinza
+    tom = np.clip(tom, 0, None) / max(tom.mean(), 1e-6)
+    return th + dth, -dv, tom * tex.mean(), (x + du * abs(s), y + dv)
 
 
 def luz_suave(base, luz):
