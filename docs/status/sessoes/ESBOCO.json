@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus novo — esboço da Fase A",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796168412.8607671,
+   "r": "esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono"
+  },
   {
    "t": 1796165289.6458445,
    "r": "ordem nova guardada (Argus novo antes da v642); recado ao APP"
@@ -40,10 +42,6 @@
   {
    "t": 1796133508.654871,
    "r": "anotado o jeito de ser do Argus e a colmeia gentil"
-  },
-  {
-   "t": 1796133453.271832,
-   "r": "anotada a reunião da manhã do Argus"
   }
  ],
  "leu": 1796167932.8341174
