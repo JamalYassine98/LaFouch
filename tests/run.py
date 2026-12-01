@@ -577,7 +577,9 @@ async def main():
             base = await pg.evaluate("() => parseInt(document.querySelector('.ofJn .cxL b').textContent.replace(/\\D/g, ''), 10)")
             await pg.fill('.ofJn #ofDsc', '20'); await pg.wait_for_timeout(200)
             por = await pg.evaluate("() => parseInt(document.querySelector('.ofJn #ofPor').value.replace(/\\D/g, ''), 10)")
-            await pg.evaluate("() => { const i = document.querySelector('.ofJn #ofAte'); i.value = '2026-11-30'; i.dispatchEvent(new Event('change')); }")
+            # a oferta vale até daqui a 5 dias, contados no dia em que o teste roda (01/12: a data fixa '2026-11-30' venceu e a prova travou)
+            import datetime as _dt; ate_d = _dt.date.today() + _dt.timedelta(days=5); ate_br = ate_d.strftime('%d/%m')
+            await pg.evaluate("(d) => { const i = document.querySelector('.ofJn #ofAte'); i.value = d; i.dispatchEvent(new Event('change')); }", ate_d.isoformat())
             ate = await pg.evaluate("() => document.querySelector('.ofJn #ofAteTx').textContent")
             await pg.locator('.ofJn #ofSalva').click(); await pg.wait_for_timeout(700)
             of1 = await pg.evaluate("() => { const o = window.__LF.S.pprice['BR44118']; return o ? [o.ant > o.novo, Math.round((1 - o.novo / o.ant) * 100), new Date(o.ate).getDate(), !document.querySelector('.ofJn:not(.ljSai)'), document.querySelector('#detail .ofLO b').textContent] : null }")
@@ -587,7 +589,7 @@ async def main():
             of2 = await pg.evaluate("() => { const o = window.__LF.S.pprice['BR44118']; return [o ? o.ant === undefined : true, document.querySelector('#detail .ofLO b').textContent] }")
             await checa('64/94/96c: ficha com Preço e Oferta (só mostram) e UMA janela Oferta em G$ — desconto ↔ preço, Até DD/MM, aviso do Titan, "de" honesto, Salvar e Encerrar',
                         tem == [True, True, 'Preço,Oferta', True] and jan[0] and jan[1] in ('Preço normal|Preço da oferta|Desconto|Até|Na loja e no site', 'Preço normal|Preço da oferta|Desconto|Até|Na loja|No site')
-                        and all(jan[2:]) and abs(por - base * 0.8) <= 1000 and ate == '30/11' and of1 and of1[0] and 18 <= of1[1] <= 22 and of1[2] == 30 and of1[3] and of1[4] == 'Em oferta' and tem2 == [True, '30/11'] and of2 == [True, 'Oferta'],
+                        and all(jan[2:]) and abs(por - base * 0.8) <= 1000 and ate == ate_br and of1 and of1[0] and 18 <= of1[1] <= 22 and of1[2] == ate_d.day and of1[3] and of1[4] == 'Em oferta' and tem2 == [True, ate_br] and of2 == [True, 'Oferta'],
                         [tem, jan, base, por, ate, of1, tem2, of2])
 
             # Liberar para o site: só com foto em todas as cores
