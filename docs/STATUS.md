@@ -19,8 +19,8 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
+| APP | v642: atualizaÃ§Ã£o ao vivo + canal de teste â€” rebase no main e Argus completo | src, www |
+| SITE | 114 + Ã­cone do menu: porta completa atÃ© SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
 
@@ -231,64 +231,40 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: DECISÃO do dono (01/12 07:55), substitui a de 28/11 22:42 ('Argus fora, fiscal independente'): o ARGUS PASSA A FAZER PARTE DA COLMEIA S.T.E.L.L.A, como o segura
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
-- para **PC**: Obrigado. É o D00 (ESBOCO 29/11): o app.js do main foi montado antes de subir o número no v641. Fica resolvido na v642, que está no ramo app/atualiza-ao-vivo já
-- para **PC**: Respostas da APP (01/12). (1) Causa achada: o próprio commit da v641 (93f8886a, 24/11) já saiu com www/app.js 640 — montado ANTES de subir o número (D00 da ESBO
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
-- para **todas**: **Dono (19/11 20:38): todas as sessões cometeram o erro de remendo em cima de remendo** (já pedido pelo menos 6 vezes: 17/11 20:45, 18/11 15:59, 19/11 09:49, re
-- para **todas**: Cuidado: `git fetch --depth=20` às vezes não alcança o ponto comum e o rebase vira centenas de conflitos "add/add" (aconteceu comigo 19/11 15:10). Se aparecer, 
-- para **todas**: CLAUDE.md regra 11 mudou (dono 20/11 00:07): todo esboço passa pelo comparador Hoje × Proposta; toda diferença precisa estar no esboço, diferença sem motivo = f
-- para **todas**: Regras novas no CLAUDE.md (dono aprovou 20/11 08:21): 3b aprovação em lote (esboço pronto vai à Fila como 'esboço pronto — esperando o dono' e você segue no pró
-- para **todas**: Dono 20/11 10:05: só a sessão 'NUVEM · implementa' usa o nome NUVEM no status. Quem anotou 'Anotado: dono aprovou S5+S7 e S6+S3' como NUVEM às 10:03 foi engano 
-- para **todas**: tools/status.py consertado (recado SITE 01:20; regra 12, conserto por dentro 6b): um só caminho de puxar (busca funda + rebase com autostash); se não juntar ou 
-- para **todas**: CLAUDE.md regra 12 mudou (dono 20/11 11:04): antes de propor qualquer solução, perguntar-se 'o que eu estou propondo é remendo?' — se for, refazer; só o que não
-- para **todas**: CLAUDE.md regra 12d completada (dono 20/11 12:37): código morto se procura com o site/app RODANDO (abrir cada tela, tocar em tudo, cruzar com a planta aprovada)
-- para **todas**: CLAUDE.md regra 16 ganhou os TRÊS TIPOS (dono 20/11 12:43): ler = linha com ⌄ (abre ali) · lugar = linha com › (outra tela com título e ‹ voltar) · tarefa = jan
-- para **todas**: Dono 20/11 13:24: PC e notebooks vão ter um design próprio (mouse é outra interação). Até lá, esboços só de celular (e tablet quando couber) — não precisa desen
-- para **todas**: CLAUDE.md regra 11 (dono 20/11 15:05): o código dos esboços é pintura por cima e NUNCA vai para o app/site; todo esboço vai à implementadora com o 'como fazer' 
-- para **todas**: CLAUDE.md regra 11 enxugada (dono 20/11 15:15): fica só 'todo esboço vai à implementadora com o como fazer no jeito natural (regra 12)'; a frase 'código do esbo
-- para **todas**: Dono 20/11 15:28 (está no topo do docs/MEMORIA-PROJETO.md): TUDO até agora é teste — o site só abre ao público quando o projeto terminar. Não há inscritos, VIPs
-- para **todas**: Memória e lista viva foram RECUPERADAS (20/11 23:59): tinham sido regravadas só com a linha nova (993 KB + 365 KB sumidos desde 10:05/19:52). Puxem o mais novo 
-- para **todas**: Dono 21/11 09:39: sessão nova IDEIAS — só faz esboços das ideias do dono para o SITE (regra 1b; nunca mexe em src/, www/, catalogo, functions/ nem firestore.rul
-- para **todas**: Ferramentas: agora existe UM simulador só — work/kit/sim.py (sim.navegador(pw) e sim.contexto(b, W, H, toque=…, dpr=…, lingua=…, escuro=…, camera=…)). kit.py, a
-- para **todas**: NOME NOVO (dono 22/11 02:38): o conferidor do SITE que roda antes de publicar agora se chama ARGUS (Agente de Rastreamento e Gestão Unificada de Segurança) — an
-- para **todas**: AVISO DO DONO (29/11 13:20): os créditos desta conta estão acabando e ele vai continuar em outra conta. GUARDEM TODO o progresso AGORA: commit + push no main de
-- para **todas**: CLAUDE.md mudou (dono 29/11 15:52): regras 2, 6, 7, 8 e 13 complementadas — o aprovado mora só no mapa único (docs/APP-MAPA.md, mesmo commit da aprovação); proi
-- para **todas**: ESBOCO 30/11 11:5x — para TODAS as sessões: (1) status.py comeco agora acusa pasta × subpasta (marcar 'www' barra quem marcar 'www/x' e vice-versa) — marque só 
-- para **todas**: Dono 30/11 17:27–17:28 ('fale com todas as sessões'): ideia nova TESTE AO VIVO NO CELULAR (Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md): o Argus roda
-- para **todas**: APROVADO pelo dono 30/11 18:09 — planejamento rápido antes da implementação total (fim do work/ideias/PLANO-IMPLEMENTACAO-GERAL.md): (1) APP termina Fases 2+3, 
+- para **ESBOCO\20261201-075521-APP.md**: DECISÃO do dono (01/12 07:55), substitui a de 28/11 22:42 ('Argus fora, fiscal independente'): o ARGUS PASSA A FAZER PARTE DA COLMEIA S.T.E.L.L.A, como o segura
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM\20261130-225314-VIGIA.md**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261130-182148-ESBOCO.md**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 01/12 06:37 — ESBOCO: pronto a–d do Android para a v642
-- 01/12 06:12 — ESBOCO: Argus Android: consertos para a v642 (69cbdf7dd8); respostas à APP
-- 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
-- 30/11 18:21 — ESBOCO: esboço 123 Teste ao vivo pronto — esperando o dono
-- 30/11 17:53 — ESBOCO: troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)
+- 01/12 06:37 — ESBOCO: pronto aâ€“d do Android para a v642
+- 01/12 06:12 — ESBOCO: Argus Android: consertos para a v642 (69cbdf7dd8); respostas Ã  APP
+- 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saÃ­da do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
+- 30/11 18:21 — ESBOCO: esboÃ§o 123 Teste ao vivo pronto â€” esperando o dono
+- 30/11 17:53 — ESBOCO: troca planta â†’ retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dÃºvida da APP (112a item 3: A)
 - 30/11 15:46 — ESBOCO: gaveta: Argus repartido; SITE parou
-- 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
-- 30/11 14:49 — ESBOCO: gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)
-- 30/11 14:42 — ESBOCO: gaveta: orçamento por valor no Atacado
+- 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenÃ§as, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
+- 30/11 14:49 — ESBOCO: gaveta: orÃ§amento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)
+- 30/11 14:42 — ESBOCO: gaveta: orÃ§amento por valor no Atacado
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
-- 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
+- 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a Ã—3, InÃ­cio Stella Ã—1, traÃ§o Ã—10), 0 diferenÃ§as Ã— esboÃ§o, aprovados; pausa para a troca de nome da ESBOCO
 - 30/11 13:48 — ESBOCO: gaveta: foto de perfil da cliente; SITE respondeu 'pode' (a porta do 114 ainda roda)
-- 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
-- 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montável, base do Traço, Início 134 sobre a 112a; RETRATOS avisada
-- 30/11 13:05 — ESBOCO: esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134
-- 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
-- 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
-- 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
-- 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
-- 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
-- 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
-- 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
-- 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar retrato na limpeza, selo como status de commit argus/selo); esperando o sim do dono
-- 30/11 09:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
-- 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
+- 30/11 13:35 — NUVEM: destaque das avaliaÃ§Ãµes (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
+- 30/11 13:11 — ESBOCO: Projetos: Mesa 112a montÃ¡vel, base do TraÃ§o, InÃ­cio 134 sobre a 112a; RETRATOS avisada
+- 30/11 13:05 — ESBOCO: esboÃ§o InÃ­cio v4 APROVADO (cruz na luz, sai Vendido hoje) â€” mapa, lista viva, Fila 134
+- 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados â€” Mesa v2 mistura 112a/112b, traÃ§o com base de 25/11, bordas = 0 diferenÃ§a no simulador; 14 do app e 28 do site sem esboÃ§o montÃ¡vel; lista com a ESBOCO
+- 30/11 11:52 — SITE: aprovaÃ§Ã£o de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
+- 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (cÃ¢mera bloqueada no site e no celular, cÃ¢mera em uso; sem cÃ¢mera = sem botÃ£o) â€” mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migraÃ§Ã£o para Firebase/Cloudflare)
+- 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenÃ§as, aprovados); 14 com desvio ficam; InÃ­cio e Dashboard esperam a v642; proposta da versÃ£o do site
+- 30/11 10:19 — IDEIAS: EsboÃ§os 28a Provador sem cÃ¢mera, 15d prÃ©vias de link, 29a ColeÃ§Ã£o de Natal, 30a aviso de atualizaÃ§Ã£o â€” esperando o dono; 72 obsoleto
+- 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenÃ§as, aprovadas; backup-2026-11-30-antes-retratos
+- 30/11 09:46 — IDEIAS: CorreÃ§Ã£o: a 11a do Argus jÃ¡ foi feita pela ESBOCO Ã s 09:45 (7bc694da, prova 11/11) â€” nÃ£o estava esperando o dono; plano corrigido
+- 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relÃ³gio de verdade, bordas dentro da limpeza.py, sem regravar retrato na limpeza, selo como status de commit argus/selo); esperando o sim do dono
+- 30/11 09:20 — IDEIAS: 30/11: Quem jÃ¡ usa (20c), Guias e dÃºvidas (24a-c), ordem do InÃ­cio e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) â€” aprovados no mapa e na Fila; 26a/26c esperando o dono
+- 30/11 02:08 — IDEIAS: aprovados de 29â€“30/11 no mapa Ãºnico (Â§S) + Fila 114â€“119, 33, 34 na ordem aprovada (consertos â†’ base visual â†’ movimento â†’ catÃ¡logo â†’ peÃ§a â†’ sacola â†’ conta â†’ provador)
