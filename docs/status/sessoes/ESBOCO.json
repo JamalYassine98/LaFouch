@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conhecidos do Android do Dashboard (v642)",
+ "arquivos": [
+  "work/argus/retratos/app/app-dashboard-dia.json"
+ ],
  "ultimas": [
   {
    "t": 1796116360.1606553,
@@ -44,5 +46,5 @@
    "r": "origem dos Retratos num lugar só (b9094cac41, prova parte11c 7/7); falta tirar site_commit das 59 quando a SITE liberar retratos/site"
   }
  ],
- "leu": 1796116024.5348444
+ "leu": 1796117845.6213808
 }
