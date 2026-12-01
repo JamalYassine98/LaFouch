@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar: Argus usa Desligar o site",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796133259.8339837,
+   "r": "anotado: Argus usa Desligar o site de madrugada"
+  },
   {
    "t": 1796133212.6131008,
    "r": "anotada a decisão da emergência de madrugada"
@@ -41,10 +42,6 @@
   {
    "t": 1796060945.9970956,
    "r": "gaveta: orçamento por valor (detalhes); APP parou (porta sem selo, achados do Android para a ESBOCO)"
-  },
-  {
-   "t": 1796060560.5066154,
-   "r": "gaveta: orçamento por valor no Atacado"
   }
  ],
  "leu": 1796130837.236664
