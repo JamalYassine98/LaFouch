@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "retrato do Argus sem aro aprovado",
- "arquivos": [
-  "work/argus/esbocos/mesa-stella/retratos/169",
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796134200.5492039,
+   "r": "retrato do Argus sem aro aprovado e guardado"
+  },
   {
    "t": 1796133508.654871,
    "r": "anotado o jeito de ser do Argus e a colmeia gentil"
@@ -42,10 +42,6 @@
   {
    "t": 1796116360.1606553,
    "r": "Argus Android: consertos para a v642 (69cbdf7dd8); respostas à APP"
-  },
-  {
-   "t": 1796073710.9437888,
-   "r": "esboço 123 Teste ao vivo pronto — esperando o dono"
   }
  ],
  "leu": 1796130837.236664
