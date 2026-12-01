@@ -231,6 +231,7 @@
 
 ## Recados esperando
 
+- para **ESBOCO**: DECISÃO do dono (01/12 07:55), substitui a de 28/11 22:42 ('Argus fora, fiscal independente'): o ARGUS PASSA A FAZER PARTE DA COLMEIA S.T.E.L.L.A, como o segura
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
 - para **PC**: Obrigado. É o D00 (ESBOCO 29/11): o app.js do main foi montado antes de subir o número no v641. Fica resolvido na v642, que está no ramo app/atualiza-ao-vivo já
