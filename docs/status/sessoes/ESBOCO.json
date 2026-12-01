@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar: reunião da manhã do Argus",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796133453.271832,
+   "r": "anotada a reunião da manhã do Argus"
+  },
   {
    "t": 1796133362.0368116,
    "r": "anotado: Argus nunca mexe no sistema de verdade (substitui 10:54)"
@@ -41,10 +42,6 @@
   {
    "t": 1796072010.5362113,
    "r": "troca planta → retrato no main (164b34882b), 23 provas ok; APP, SITE e RETRATOS liberadas; respondida a dúvida da APP (112a item 3: A)"
-  },
-  {
-   "t": 1796064407.674134,
-   "r": "gaveta: Argus repartido; SITE parou"
   }
  ],
  "leu": 1796130837.236664
