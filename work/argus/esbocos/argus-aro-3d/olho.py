@@ -56,6 +56,18 @@ class Olho:
         cobre = np.clip((M / pico - 0.52) / 0.26, 0, 1)                                 # 1 em cima da linha
         self.dentro = nd.gaussian_filter(nd.binary_erosion(amendoa, iterations=2).astype(np.float32), 1.0) * (1 - cobre)
         self._yy, self._xx = [v.astype(np.float32) for v in np.mgrid[0:768, 0:1376]]
+        self.k = 1.0                                    # escala (1 = a imagem grande do Flow)
+
+    def pequeno(self, caixa, tam, fundo):
+        """o mesmo olho já no tamanho do aro (caixa da imagem grande -> tam), para olhar com qualquer ângulo de
+        forma fluida, quadro a quadro, sem degraus (antes o aro guardava olhares de 2 em 2 graus)."""
+        x0, y0, x1, y1 = caixa; W, H = tam; self.k = W / (x1 - x0)
+        red = lambda a: cv2.resize(a[y0:y1, x0:x1], (W, H), interpolation=cv2.INTER_AREA)
+        self.contorno = np.clip(red(self.contorno) - fundo, 0, 255)
+        self.iris, self.disco, self.dentro = red(self.iris), red(self.disco), red(self.dentro)
+        self.c = ((self.c[0] - x0) * self.k, (self.c[1] - y0) * self.k)
+        self._yy, self._xx = [v.astype(np.float32) for v in np.mgrid[0:H, 0:W]]
+        return self
 
     def _bola(self, imgs, R, Rt):
         """gira a bola de raio R (Rt = da tela de volta para a bola em repouso) e devolve as imagens viradas."""
@@ -79,12 +91,12 @@ class Olho:
         imgs = [self.iris, self.disco]
         if abs(b) > 1e-6:
             Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]])
-            imgs = self._bola(imgs, BOLA_V, Rx.T)
+            imgs = self._bola(imgs, BOLA_V * self.k, Rx.T)
         if abs(a) > 1e-6:
             Ry = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
-            imgs = self._bola(imgs, BOLA, Ry.T)
+            imgs = self._bola(imgs, BOLA * self.k, Ry.T)
         iris, disco = imgs[0], imgs[1][..., None]
-        brilho = sum(f * cv2.GaussianBlur(iris, (0, 0), s_) for f, s_ in zip(self.forca, self.SOPRO)) * (1 - disco)
+        brilho = sum(f * cv2.GaussianBlur(iris, (0, 0), s_ * self.k) for f, s_ in zip(self.forca, self.SOPRO)) * (1 - disco)
         return np.clip(self.contorno + (iris + brilho) * self.dentro[..., None], 0, 255)
 
 

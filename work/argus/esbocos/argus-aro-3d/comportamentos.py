@@ -26,13 +26,14 @@ class Pecas:
         self.pisc = [self.tex(q) for q in O.piscada(O.Olho())]
 
     def textura(self, cor, yaw=0.0, pitch=0.0):
-        yaw = float(np.clip(round(yaw / 2) * 2, -28, 28)); pitch = float(np.clip(round(pitch / 2) * 2, -25, 25))
-        if cor == 'azul' and yaw == 0 and pitch == 0: return self.olho_aro
-        k = (cor, yaw, pitch)
-        if k not in self.cache:
-            if cor not in self.olhos: self.olhos[cor] = O.Olho(cor)
-            self.cache[k] = self.tex(self.olhos[cor].imagem(yaw, pitch))
-        return self.cache[k]
+        """o olho no tamanho do aro, olhando exatamente para (yaw, pitch) — sem arredondar o ângulo: o olhar anda
+        liso quadro a quadro (antes eram degraus de 2°, e a íris andava aos trancos)."""
+        yaw = float(np.clip(yaw, -28, 28)); pitch = float(np.clip(pitch, -25, 25))
+        if cor == 'azul' and abs(yaw) < 1e-3 and abs(pitch) < 1e-3: return self.olho_aro
+        if cor not in self.olhos:
+            e = np.asarray(Image.open(O.F / O.ARQ[cor][0]).convert('RGB')).astype(np.float32)
+            self.olhos[cor] = O.Olho(cor).pequeno(self.tex.caixa, self.tex.tam, V.Textura._fundo(e))
+        return self.olhos[cor].imagem(yaw, pitch).astype(np.float32)
 
 
 def theta(k, giro):
@@ -69,19 +70,27 @@ class Olhos:
     def __init__(self):
         self.cor = ['azul'] * 8; self.cor_antes = ['azul'] * 8; self.troca_t0 = [-9.0] * 8
         self.alvo = [None] * 8                # None = olha para a frente; ou (px, py)
+        self.olhar = None                      # o olhar de cada olho agora (yaw, pitch): ele SEGUE o alvo, não pula
+        self.t_antes = None
         self.pisca = {}                        # k -> (t0, vel)
 
     def mudar_cor(self, k, cor, t):
         if self.cor[k] != cor: self.cor_antes[k], self.cor[k], self.troca_t0[k] = self.cor[k], cor, t
 
+    SEGUE = 0.12          # quão rápido o olho alcança para onde deve olhar (s): rápido como olho, mas sem pulo
+
     def texturas(self, P, t, giro):
         out = []
+        alvos = [(0.0, 0.0) if self.alvo[k] is None else olhar_para(k, giro, *self.alvo[k]) for k in range(8)]
+        if self.olhar is None: self.olhar = list(alvos)
+        f = 1 - math.exp(-(t - self.t_antes) / self.SEGUE) if self.t_antes is not None else 1.0
+        self.olhar = [(a + (b - a) * f, c + (d - c) * f) for (a, c), (b, d) in zip(self.olhar, alvos)]; self.t_antes = t
         for k in range(8):
-            yaw, pitch = (0.0, 0.0) if self.alvo[k] is None else olhar_para(k, giro, *self.alvo[k])
+            yaw, pitch = self.olhar[k]
             m = suave((t - self.troca_t0[k]) / 0.5)
             tx = P.textura(self.cor[k], yaw, pitch)
             if m < 1: tx = P.textura(self.cor_antes[k], yaw, pitch) * (1 - m) + tx * m
-            if k in self.pisca and self.cor[k] == 'azul' and self.alvo[k] is None and m >= 1:
+            if k in self.pisca and self.cor[k] == 'azul' and self.alvo[k] is None and m >= 1 and abs(yaw) + abs(pitch) < 1:
                 t0, vel = self.pisca[k]; j = int(round((t - t0) * QPS * vel))
                 if 0 <= j < len(P.pisc): tx = P.pisc[j]
             out.append(tx)
