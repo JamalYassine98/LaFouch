@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar: receita híbrida do Argus",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796134643.7141545,
+   "r": "anotada a receita híbrida do Argus (240 créditos, máxima qualidade)"
+  },
   {
    "t": 1796134200.5492039,
    "r": "retrato do Argus sem aro aprovado e guardado"
@@ -41,10 +42,6 @@
   {
    "t": 1796117879.1934702,
    "r": "pronto a–d do Android para a v642"
-  },
-  {
-   "t": 1796116360.1606553,
-   "r": "Argus Android: consertos para a v642 (69cbdf7dd8); respostas à APP"
   }
  ],
  "leu": 1796130837.236664
