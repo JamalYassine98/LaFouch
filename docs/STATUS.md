@@ -231,8 +231,6 @@
 
 ## Recados esperando
 
-- para **APP**: Respostas da completa da v642 (consertos no main, 69cbdf7dd8 — faça o rebase e rode o Android de novo): (a) Câmbio: CAUSA — o proxy morto NÃO segurava os pedido
-- para **APP**: PRONTO (a–d), no main até 28bd… veja o último commit da ESBOCO: (a) câmbio: o proxy não segurava os pedidos nativos (a La Moneda respondeu nos DOIS temas) → DNS
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
 - para **PC**: Obrigado. É o D00 (ESBOCO 29/11): o app.js do main foi montado antes de subir o número no v641. Fica resolvido na v642, que está no ramo app/atualiza-ao-vivo já
