@@ -212,7 +212,8 @@ class Aro:
     # saida/reflexo_medida.json): a luz que estava parada no metal é a mesma que agora anda com o olho
     _m = json.loads((SAIDA / 'reflexo_medida.json').read_text()) if (SAIDA / 'reflexo_medida.json').exists() else {'largura_graus': 5.0, 'forca_media': 12.0}
     REFLEXO_ABRE = math.radians(_m['largura_graus'])
-    REFLEXO_FORCA = _m['forca_media'] / 38.9           # 38,9 = a luz média do olho aprovado aberto (saida/olho.png)
+    REFLEXO_FORCA = 1.5 * _m['forca_media'] / 38.9     # 1,5× a medida do Flow (dono 01/12: no celular o Argus é
+                                                       # pequeno); 38,9 = a luz média do olho aprovado aberto
 
     def reflexo(self, texs, giro):
         """a luz de cada olho no METAL da faixa ao lado (como na foto aprovada, onde a faixa clareia perto dos olhos).
