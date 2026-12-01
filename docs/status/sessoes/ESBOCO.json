@@ -1,9 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus na colmeia (decisão do dono 07:55) + cenas do Argus",
+ "agora": "Argus inteiro: anotar a decisão do dono 01/12 10:45",
  "arquivos": [
-  "docs/APP-MAPA.md",
-  "work/argus/esbocos/mesa-stella"
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
  ],
  "ultimas": [
   {
@@ -47,5 +47,5 @@
    "r": "esboço Início v4 APROVADO (cruz na luz, sai Vendido hoje) — mapa, lista viva, Fila 134"
   }
  ],
- "leu": 1796125544.0292792
+ "leu": 1796130837.236664
 }
