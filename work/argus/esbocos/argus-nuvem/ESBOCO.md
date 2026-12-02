@@ -1,0 +1,57 @@
+# Argus de emergência na nuvem — Fase B (esboço, 02/12/2026 · ESPERANDO O DONO)
+
+Pedido do dono (06:43–06:49): o Argus novo na NUVEM, com tudo (conferência, IAs pela API, vozes), pronto para quando o
+PC desligar; a Fase B vem ANTES da C (a A termina quando o PC voltar). Casa fixa = Google Cloud (a nuvem do Claude não
+fica ligada para sempre — dono 06:45). Nada pago sem o dono (regra 23); chaves só em segredos do servidor (regra 22).
+
+## A ideia em uma frase
+O mesmo Argus do PC, empacotado numa "caixa" (um contêiner), que o Google liga só quando há um pedido e o PC não
+responde; ele confere, devolve o resultado no mesmo lugar e desliga. Sem máquina ligada parada = cabe no grátis.
+
+## As partes (o dono aprova uma por uma)
+**B1 · A caixa comum (sem ela nada continua de um lado no outro).** Pedidos, estado, resultados e as partes prontas de
+cada rodada saem do `D:\Argus\caixa` e passam a morar na nuvem de testes (lafouch-teste), que o PC, a nuvem e a Sala
+enxergam. O PC continua igual, só lendo/escrevendo lá. Depende da sessão NUVEM (regras do Firestore/Storage) — recado
+já enviado. *Proposta:* pedidos/estado no Firestore de testes, fotos e relatórios no Storage de testes.
+
+**B2 · Quem percebe que o PC sumiu.** O PC dá sinal ("vivo") a cada poucos segundos. Um vigia agendado no Google
+(Cloud Scheduler, a cada 5 min) olha: há pedido esperando E o PC está sem sinal há mais de 10 min → liga o Argus da
+nuvem. PC voltou no meio → a nuvem termina o item que está fazendo e devolve o resto ao PC (a fila já retoma de onde
+parou). *Dono decide:* 10 min é bom?
+
+**B3 · O Argus da nuvem (Cloud Run Job).** O mesmo código do Argus novo, com o navegador de teste dentro. Faz tudo o
+que o PC faz MENOS o Android emulado: app em celular/tablet/PC, claro e escuro, letra 1×; site em todas as temáticas,
+letras e línguas; toques, medidor, comparador, nuvem no emulador. Roda e desliga.
+Grátis por mês (Google, Cloud Run, tier 1): 240.000 vCPU-segundos e 450.000 GiB-segundos. Uma rápida de ~30 min com
+2 vCPU e 4 GiB usa 3.600 vCPU-s e 7.200 GiB-s → ~60 rápidas/mês de graça. Uma completa (~2 h, 4 vCPU, 8 GiB) usa
+~28.800 vCPU-s e 57.600 GiB-s → ~7 completas/mês de graça. *Medir de verdade na 1ª rodada antes de prometer.*
+
+**B4 · O Android com o PC fora (grátis).** Firebase Test Lab: aparelhos de verdade do Google — 30 min/dia em físicos e
+60 min/dia em virtuais sem custo; acima disso US$ 5/h (físico) e US$ 1/h (virtual). O Argus manda as telas do app que
+mais quebram primeiro (A4) e para em 25 min (regra 19); o que não couber espera o PC ou o dia seguinte, e avisa.
+(O emulador Android numa máquina do Google também existe — c4-highcpu-4 em "spot" ≈ US$ 0,10/h — mas é PAGO: fica fora,
+só se o dono quiser.)
+
+**B5 · As IAs.** A escada na nuvem = Groq → Haiku → Sonnet → Opus (o Ollama mora no PC e é pulado). As chaves vão para
+o Secret Manager do Google (segredo do servidor, nunca no projeto); o dono cola com um comando que eu passo; nunca no
+chat. Mesmo livro de gastos e os mesmos avisos (80% do crédito, chave vencendo).
+
+**B6 · As vozes de emergência (ligada à Fase C).** Frases prontas gravadas pelo PC com a voz bonita, guardadas no
+Storage → tocam na hora. Frase nova → Kokoro dentro do Argus da nuvem (sem placa de vídeo, segundos). Ouvir o dono →
+reconhecimento de fala do celular/navegador. Testar os tempos antes de aprovar.
+
+**B7 · Devolver ao PC.** Tudo o que a nuvem fez fica na caixa comum; o PC, ao voltar, lê o estado e segue a fila do
+ponto onde parou; o resultado diz "conferido na nuvem" e o que ficou faltando (o Android, se o Test Lab não coube).
+
+## O que muda para o dono
+Nada no dia a dia: o escudo e a Sala mostram de onde o Argus está trabalhando ("no PC" / "na nuvem — PC fora").
+
+## Ordem proposta
+B1 (espera a NUVEM) → B3 → B2 → B5 → B4 → B7 → B6 (com a Fase C). Cada parte: esboço aprovado → feita → provada →
+mostrada.
+
+## O dono precisa decidir
+1. Os 10 min sem sinal para ligar a nuvem.
+2. Usar a conta PRINCIPAL (dona do Firebase lafouch-teste) para o Cloud Run, o vigia e os segredos.
+3. Confirmar: só o grátis (Android no Test Lab); máquina com Android emulado na nuvem fica de fora.
+4. Um teto de gasto no Google com alarme (ex.: US$ 1/mês) para nada passar do grátis sem ele saber.
