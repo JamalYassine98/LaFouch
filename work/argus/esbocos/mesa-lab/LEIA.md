@@ -64,3 +64,10 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 - TODOS OS ROBÔS BRANCOS: o branco é o normal (aros, linhas, orbes, feixe); só o AVISO tem cor — amarelo atenção, vermelho urgente.
 - A absorção volta a ser o globo INTEIRO trocando de cor suave e voltando ao azul (a v10, só na borda, foi um erro meu de leitura).
 - Os orbes: neutros → ao terminar a absorção, a cor DO DADO (branco, amarelo ou vermelho); sem o halo fixo do Titan.
+
+## v13 (dono 11:01–11:03)
+- Os robôs no AZUL DO HOLOGRAMA (o do globo); só o aviso tem cor (amarelo atenção, vermelho urgente).
+- A absorção em CORRENTE, um depois do outro: lente → feixe e fluxo → faixa no globo (o globo inteiro ganha só um toque de 20% da cor e
+  volta ao azul) → no FIM, o orbe ganha a cor do dado. Saíram o brilho atrás do globo (6) e o anel do orbe acendendo (7); o orbe não
+  reage durante a compilação. O orbe neutro ficou apagado (o azul aceso é o dado guardado).
+- render.py confere que o código da página compila (node --check) antes de abrir o navegador.

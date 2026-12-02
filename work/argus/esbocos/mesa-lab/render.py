@@ -8,7 +8,15 @@ AQUI = pathlib.Path(__file__).resolve().parent; S = AQUI / 'saida'; S.mkdir(exis
 def servidor():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(AQUI)); h.log_message = lambda *a: None
     s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), h); threading.Thread(target=s.serve_forever, daemon=True).start(); return s
+def confere_js():
+    # trava: o código da página precisa compilar ANTES de abrir o navegador (um comentário // no meio da linha já engoliu código 4 vezes)
+    import re, tempfile
+    m = re.search(r'<script type="module">([\s\S]*?)</script>', (AQUI / 'mesa.html').read_text())
+    f = tempfile.NamedTemporaryFile('w', suffix='.mjs', delete=False); f.write(m.group(1)); f.close()
+    r = subprocess.run(['node', '--check', f.name], capture_output=True, text=True)
+    if r.returncode: raise SystemExit('mesa.html não compila:\n' + r.stderr[-600:])
 def abre(p, porta, tema):
+    confere_js()
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     pg = b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2); erros = []
     pg.on('console', lambda m: erros.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: erros.append(str(e)))

@@ -96,7 +96,7 @@ const holo = new THREE.Group(); holo.position.copy(CENTRO); cena.add(holo);
 const scan = (op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
   uniforms: { t: { value: 0 }, c: { value: AZUL }, k: { value: op }, bY: { value: -99 }, bC: { value: new THREE.Color() }, bK: { value: 0 }, tK: { value: 0 } },
   vertexShader: 'varying vec3 n; varying vec3 v; varying float y; void main(){n=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); v=normalize(-p.xyz); y=(modelMatrix*vec4(position,1.)).y; gl_Position=projectionMatrix*p;}',
-  fragmentShader: 'varying vec3 n; varying vec3 v; varying float y; uniform float t; uniform vec3 c; uniform float k; uniform float bY; uniform vec3 bC; uniform float bK; uniform float tK; void main(){ float f=1.-max(dot(n,v),0.); float s=.65+.35*step(.5,fract(y*42.-t*1.5)); float faixa=smoothstep(.12,0.,abs(y-bY))*bK; vec3 base=mix(c, bC, tK*.6); vec3 cor=mix(base, bC, clamp(faixa,0.,1.)); float a=(pow(f,2.4)*.9+.06)*s*k + faixa*.55*k; gl_FragColor=vec4(cor*(.9+f*.6+faixa*.8), a);}' });   // a Stella COMPILANDO: a faixa na cor do dado sobe pela esfera e o globo INTEIRO troca suave para essa cor e volta ao azul
+  fragmentShader: 'varying vec3 n; varying vec3 v; varying float y; uniform float t; uniform vec3 c; uniform float k; uniform float bY; uniform vec3 bC; uniform float bK; uniform float tK; void main(){ float f=1.-max(dot(n,v),0.); float s=.65+.35*step(.5,fract(y*42.-t*1.5)); float faixa=smoothstep(.12,0.,abs(y-bY))*bK; vec3 base=mix(c, bC, tK*.2); vec3 cor=mix(base, bC, clamp(faixa,0.,1.)); float a=(pow(f,2.4)*.9+.06)*s*k + faixa*.55*k; gl_FragColor=vec4(cor*(.9+f*.6+faixa*.8), a);}' });   // a Stella COMPILANDO: a faixa na cor do dado sobe pela esfera e o globo inteiro ganha um TOQUE leve (20%) dessa cor e volta ao azul
 const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.4, 96, 64), scan(1)); holo.add(nucleo);
 const casca = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 48), scan(0.35)); holo.add(casca);
 const fios = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.66, 2)), new THREE.LineBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.28, blending: ADD })); holo.add(fios);
@@ -126,14 +126,15 @@ const hAzul = halo(2.6, 0.22, AZUL); holo.add(hAzul);
 //   estado: ativo (de pé, mandando coisas) · urgente · quieto (de pé, sem nada agora) · fora (fora do ar: linha tracejada)
 //   pulsos: lista de [cor, sentido] — 'r' normal (a cor dele), 'a' atenção, 'u' urgente, 'o' ordem do dono (para fora)
 const R = [
-  { id: 'semp', nome: 'Semp', n: 1, cor: 0xffffff, estado: 'ativo', pulsos: ['r'] },
-  { id: 'titan', nome: 'Titan', n: 9, cor: 0xffffff, estado: 'urgente', pulsos: ['u', 'u', 'r'], urg: 2 },
-  { id: 'elia', nome: 'Elia', n: 0, cor: 0xffffff, estado: 'quieto', pulsos: [] },
-  { id: 'lulinet', nome: 'Lulinet', n: 1, cor: 0xffffff, estado: 'ativo', pulsos: ['o'] },
-  { id: 'laulinet', nome: 'Laulinet', n: 0, cor: 0xffffff, estado: 'fora', pulsos: [] },
-  { id: 'argus', nome: 'Argus', n: 2, cor: 0xffffff, estado: 'ativo', pulsos: ['r', 'a'] },
+  { id: 'semp', nome: 'Semp', n: 1, cor: 0x7fd4ff, estado: 'ativo', pulsos: ['r'] },
+  { id: 'titan', nome: 'Titan', n: 9, cor: 0x7fd4ff, estado: 'urgente', pulsos: ['u', 'u', 'r'], urg: 2 },
+  { id: 'elia', nome: 'Elia', n: 0, cor: 0x7fd4ff, estado: 'quieto', pulsos: [] },
+  { id: 'lulinet', nome: 'Lulinet', n: 1, cor: 0x7fd4ff, estado: 'ativo', pulsos: ['o'] },
+  { id: 'laulinet', nome: 'Laulinet', n: 0, cor: 0x7fd4ff, estado: 'fora', pulsos: [] },
+  { id: 'argus', nome: 'Argus', n: 2, cor: 0x7fd4ff, estado: 'ativo', pulsos: ['r', 'a'] },
 ];
-// TODOS OS ROBÔS BRANCOS (dono 10:56): o branco é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente. Menos cores, nada confuso.
+// TODOS OS ROBÔS NO AZUL DO HOLOGRAMA (dono 10:56–11:01: o branco não ficou bom; a referência é o azulado do globo):
+// o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
 const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
 const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.42;     // sentados na borda da mesa, o fundo bem afastado do holograma
 const loader = new THREE.TextureLoader(), rots = document.getElementById('rots'), centroMesa = new THREE.Vector3(0, TOPO + 0.012, 0);
@@ -197,7 +198,7 @@ const FILA = [                                        // [quem, tipo, a hora em 
   ['lulinet', 'o', 10.2], ['argus', 'a', 12.5], ['titan', 'r', 14.8]];
 // a viagem de cada dado: pela linha (TL) → a lente do projetor toma a COR dele (LT) → o feixe acende e o dado sobe como um FLUXO de
 // pedaços (FL) → a Stella compila (CP). Com 2,3 s entre os envios, cada fase acaba antes de a mesma fase do próximo começar.
-const LT = 0.4, FL = 0.9, SOBE = 0.8, CP = 0.8;   // a compilação (FL+CP, com o apagar) cabe nos 2,3 s até a próxima: vai sempre até o fim
+const LT = 0.35, FL = 0.6, SOBE = 0.6, CP = 0.7;   // em CORRENTE (dono 11:03): lente (LT) → feixe e fluxo (SOBE+FL) → compilação (CP) → orbe; tudo cabe nos 2,3 s até o próximo
 const CONVERSA = [['titan', 4.0], ['argus', 10.0]];   // Titan e Argus conversando (pela linha entre os dois, fora do laser)
 function pacote(cor) {
   const g = new THREE.Group(); const k = halo(0.32, 0.95, cor); g.add(k);
@@ -212,7 +213,7 @@ const ao = (x) => ((x % P) + P) % P;
 // os ORBES guardam os dados (dono 10:29–10:56, opção 1): todos começam NEUTROS; quando a Stella TERMINA de absorver o dado de um robô, o
 // orbe DELE ganha a cor do dado (branco normal, amarelo atenção, vermelho urgente), suave (0,8 s) — o dado dele está guardado — e, passado um tempo sem dado novo (5 s), volta ao neutro devagar.
 // Quem não mandou nada fica neutro (a Elia); fora do ar fica cinza e parado (a Laulinet).
-const TROCA = 0.8, GUARDA = 5, NEUTRO = new THREE.Color(0x8fb4d6);
+const TROCA = 0.8, GUARDA = 5, NEUTRO = new THREE.Color(0x4f6a85);   // neutro = apagado (o azul aceso é o dado guardado)
 // os orbes: dois em cada anel, em lados opostos, na ordem S.T.E.L.L.A
 R.forEach((b, i) => { const anel = aneis[i % 3], fase = (i < 3 ? 0 : Math.PI) + i * 0.4;
   const cor = b.estado === 'fora' ? new THREE.Color(0x4a5a70) : new THREE.Color(b.cor);
@@ -250,10 +251,11 @@ window.quadro = (t) => {
     else { const d = ao(t - pk.hora); if (d < 0.3) recebe = Math.max(recebe, 1 - d / 0.3); } });                       // a ordem saiu do globo
   conversas.forEach(pk => anda(pk, (x) => { const d = ao(x - pk.hora); if (d > TL) return null; const u = d / TL; return conversa.curva.getPoint(pk.quem === 'titan' ? u : 1 - u); }));
   // quem está na vez (no máximo um: a fila garante)
-  orbes.forEach(o => o.boost = 0); aneis.forEach(a => { a.o.material.color.set(0x9fe0ff); a.o.material.opacity = 0.45; });   // cada quadro calcula de novo (o vídeo emenda sem acumular nada)
+  orbes.forEach(o => o.boost = 0);    // cada quadro calcula de novo (o vídeo emenda sem acumular nada)
   let vez = null;
   pacotes.forEach(pk => { const d = ao(t - pk.hora); if (d < LT + FL + SOBE + 0.4 && (!vez || d < vez.d)) vez = { pk, d }; });   // a lente e o feixe: o envio na vez
-  let comp = null; pacotes.forEach(pk => { if (pk.tipo === 'o') return; const cq = (ao(t - pk.hora) - LT - SOBE) / (FL + CP); if (cq > 0 && cq < 1.25) comp = { pk, cq }; });   // a compilação: vai até o fim
+  // a compilação: a faixa só começa quando o fluxo inteiro chegou, e vai até o fim
+  let comp = null; pacotes.forEach(pk => { if (pk.tipo === 'o') return; const cq = (ao(t - pk.hora) - LT - SOBE - FL) / CP; if (cq > 0 && cq < 1.25) comp = { pk, cq }; });   // a compilação: vai até o fim
   const cl = lente.material.color, AZ = new THREE.Color(0xbfeaff); let fk = 0, ate = 0, de = 0, bK = 0, bY = -99;
   fluxo.forEach(h => h.visible = false);
   const yG0 = CENTRO.y - 0.66 * GLOBO, yG1 = CENTRO.y + 0.66 * GLOBO;
@@ -273,14 +275,13 @@ window.quadro = (t) => {
   if (comp) { const { pk, cq } = comp, cor = pk.g.children[0].material.color;
     bK = cq < 1 ? 1 : 1 - (cq - 1) / 0.25; bY = yG0 + (yG1 - yG0) * Math.min(1, cq);   // a faixa sobe até o topo e só então some
     [nucleo, casca].forEach(m => m.material.uniforms.bC.value.copy(cor)); recebe = Math.max(recebe, 0.6 * bK);
-    const o = orbes.find(x => x.id === pk.s.b.id); if (o) o.boost = Math.sin(Math.min(1, cq / 1.25) * Math.PI); }   // o orbe acende e apaga suave
+  }   // o orbe não reage durante a compilação: ele só ganha a cor no FIM (corrente, dono 11:03)
   feixe.material.uniforms.c.value.copy(vez ? vez.pk.g.children[0].material.color : AZ); feixe.material.uniforms.ate.value = ate; feixe.material.uniforms.de.value = de; feixe.material.uniforms.k.value = fk;
   const tK = comp ? Math.sin(Math.min(1, comp.cq / 1.25) * Math.PI) : 0;   // sobe e desce suave: só um toque da cor
   [nucleo, casca].forEach(m => { m.material.uniforms.bK.value = bK; m.material.uniforms.bY.value = bY; m.material.uniforms.tK.value = tK; });
   orbes.forEach((o, i) => { const b = o.boost || 0;
     const a = o.fase + (o.fora ? 0 : w(2) * (i % 2 ? -1 : 1));   // parado se fora do ar; nunca pula (2 voltas no ciclo de 16 s)
     o.n.position.set(Math.cos(a) * o.anel.rr, Math.sin(a) * o.anel.rr, 0); o.n.scale.setScalar(1 + b * 0.35); o.h.material.opacity = o.fora ? 0.05 : 0.45 + b * 0.55;
-    if (b > 0.01) { o.anel.o.material.color.copy(o.dado || o.base); o.anel.o.material.opacity = 0.45 + b * 0.4; }   // o anel dele se acende na cor dele enquanto a Stella o ouve
     if (!o.fora) {   // há quanto tempo a Stella terminou de absorver o último dado DESTE robô → quanto de cor o orbe tem
       let h = Infinity, ult = null; pacotes.forEach(pk => { if (pk.tipo !== 'o' && pk.s.b.id === o.id) { const x = ao(t - (pk.hora + LT + SOBE + FL + CP)); if (x < h) { h = x; ult = pk; } } });
       o.dado = ult ? (COR_P[ult.tipo] || o.base) : o.base;   // a cor do aviso (ou branco)
@@ -288,7 +289,7 @@ window.quadro = (t) => {
       const k = h === Infinity ? 0 : (h < GUARDA ? liso(h / TROCA) : 1 - liso((h - GUARDA) / 1.2));
       o.n.material.color.copy(NEUTRO).lerp(o.dado, k); o.h.material.color.copy(o.n.material.color); o.h.material.opacity = 0.3 + 0.35 * k + b * 0.3; }
   });
-  hAzul.material.opacity = 0.22 + recebe * 0.3; // a Stella recebeu
+  hAzul.material.opacity = 0.22;   // fixo (dono 11:03: o brilho atrás do globo repetia o globo)
   seats.forEach((s, i) => {
     const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025; s.ret.position.y = y; s.hal.position.y = y;
     s.ret.quaternion.copy(cam.quaternion);
