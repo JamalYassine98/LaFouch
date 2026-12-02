@@ -1,7 +1,10 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "decisão A: Stella espera o LaFouch Teste",
+ "arquivos": [
+  "docs/MEMORIA-PROJETO.md",
+  "work/nuvem/CONTINUAR-AQUI.md"
+ ],
  "ultimas": [
   {
    "t": 1796228596.826293,
