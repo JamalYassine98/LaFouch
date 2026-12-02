@@ -15,3 +15,11 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 - O LASER: cada vez que um pulso de dados chega ao projetor (o robô enviou algo para a Stella), um laser sobe pela luz do projetor até o
   holograma, na cor do pulso (vermelho urgente, amarelo atenção, a cor dele normal), e o holograma brilha de leve ao receber. A ordem do
   dono (pulso branco para fora) não sobe: ela sai da Stella para o robô.
+
+## v3 (dono 09:52–10:07)
+- Mais distância ainda (o holograma em 2,55).
+- Sai o "tiro de laser": entram os DADOS EM SINERGIA — cada envio é um pacote que faz o caminho inteiro sem parar (do robô pela linha até a
+  mesa central e, sem pausa, subindo até o globo); quando ele chega à mesa, acende um FEIXE de luz largo e suave, de baixo para cima,
+  na cor do dado; o dado sobe dentro dele no mesmo ritmo e, ao chegar, o feixe se apaga devagar. A ordem do dono faz o contrário (o feixe
+  acende de cima para baixo e o pacote vai até o robô). Os envios vêm numa FILA (1 s entre eles): nunca dois no feixe ao mesmo tempo.
+- Os pulsos pintados na linha saíram (o dado agora é o pacote que anda); a linha fica só com o que ela diz: acesa, tracejada, grossura, cor.
