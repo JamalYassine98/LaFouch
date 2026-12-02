@@ -240,6 +240,7 @@
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
 - para **NUVEM**: Argus novo (Fase A aprovada pelo dono 02/12 00:59): o Argus de plantão no PC do dono espera pedidos numa CAIXA DE ENTRADA na nuvem de TESTES (lafouch-teste) — a
+- para **NUVEM**: Vigia 02/12 04:14: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-01: sem contagem 
 - para **PC**: Dono 01/12 19:59: instalar o WSL AGORA no PC dele (ele está na frente do PC). Rode o seu plano das 12:16: wsl --install -d Ubuntu pedindo o administrador (o don
 - para **PC**: Dono 01/12 20:16: ele conversou com você e quer que eu confira o seu plano antes de seguir (para garantir que ele não está errando). Me mande num recado, curto:
 - para **PC**: CORREÇÃO (dono 20:19): copiar o projeto no commit da v642 para dentro do Ubuntu está OK — é só para o PC ter o código. Mas NÃO rodar a porta completa nem a rápi
@@ -254,28 +255,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 02/12 03:46 — ESBOCO: Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)
-- 01/12 23:41 — ESBOCO: Rostos do Argus: 7 vídeos do Flow com o aro pela corrente (aprovado 01/12 23:32), commit a7d6dd23ba
-- 01/12 21:50 — ESBOCO: Sala do Argus aprovada (final) + ideias aprovadas (laboratório no mesmo app, câmera Você, Argus parceiro/juiz interno); ordem: animações primeiro, depois Argus novo
-- 01/12 20:49 — ESBOCO: Sala de vigilância do Argus APROVADA (20:48) — guardada; entra no plano do Argus novo depois da Fase A
-- 01/12 20:40 — ESBOCO: esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono
-- 01/12 19:48 — ESBOCO: ordem nova guardada (Argus novo antes da v642); recado ao APP
-- 01/12 19:31 — ESBOCO: Argus: aro completo aprovado (metal limpo, olho 3D, piscada, cores, luz e reflexo que andam com o olho, calmo aleatório, 6 comportamentos). Recado da APP (v642 sem selo pelo Android) respondido com 3 perguntas; conserto no Argus depois da resposta
-- 01/12 16:48 — ESBOCO: Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono
-- 01/12 13:27 — ESBOCO: estudo do aro girando anotado (montagem pelo ritmo, achados)
-- 01/12 12:35 — ESBOCO: retrato de descanso completo do Argus aprovado
-- 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
-- 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
-- 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
-- 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
-- 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
-- 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
-- 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
-- 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
-- 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
-- 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
-- 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
-- 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
-- 30/11 09:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar retrato na limpeza, selo como status de commit argus/selo); esperando o sim do dono
-- 30/11 09:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
-- 30/11 02:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
+- 02/12 06:46 — ESBOCO: Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)
+- 02/12 02:41 — ESBOCO: Rostos do Argus: 7 vídeos do Flow com o aro pela corrente (aprovado 01/12 23:32), commit a7d6dd23ba
+- 02/12 00:50 — ESBOCO: Sala do Argus aprovada (final) + ideias aprovadas (laboratório no mesmo app, câmera Você, Argus parceiro/juiz interno); ordem: animações primeiro, depois Argus novo
+- 01/12 23:49 — ESBOCO: Sala de vigilância do Argus APROVADA (20:48) — guardada; entra no plano do Argus novo depois da Fase A
+- 01/12 23:40 — ESBOCO: esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono
+- 01/12 22:48 — ESBOCO: ordem nova guardada (Argus novo antes da v642); recado ao APP
+- 01/12 22:31 — ESBOCO: Argus: aro completo aprovado (metal limpo, olho 3D, piscada, cores, luz e reflexo que andam com o olho, calmo aleatório, 6 comportamentos). Recado da APP (v642 sem selo pelo Android) respondido com 3 perguntas; conserto no Argus depois da resposta
+- 01/12 19:48 — ESBOCO: Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono
+- 01/12 16:27 — ESBOCO: estudo do aro girando anotado (montagem pelo ritmo, achados)
+- 01/12 15:35 — ESBOCO: retrato de descanso completo do Argus aprovado
+- 30/11 21:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
+- 30/11 18:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
+- 30/11 17:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
+- 30/11 16:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
+- 30/11 16:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
+- 30/11 14:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
+- 30/11 14:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
+- 30/11 14:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
+- 30/11 13:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
+- 30/11 13:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
+- 30/11 13:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
+- 30/11 12:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
+- 30/11 12:44 — IDEIAS: Argus Parte 11: plano atualizado com as respostas da ESBOCO (cobertura do site, relógio de verdade, bordas dentro da limpeza.py, sem regravar retrato na limpeza, selo como status de commit argus/selo); esperando o sim do dono
+- 30/11 12:20 — IDEIAS: 30/11: Quem já usa (20c), Guias e dúvidas (24a-c), ordem do Início e 4 consertos (25a-c), esfera, ficha de foto, Destacar/avaliar (26a, 26c) — aprovados no mapa e na Fila; 26a/26c esperando o dono
+- 30/11 05:08 — IDEIAS: aprovados de 29–30/11 no mapa único (§S) + Fila 114–119, 33, 34 na ordem aprovada (consertos → base visual → movimento → catálogo → peça → sacola → conta → provador)
