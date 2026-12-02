@@ -8,3 +8,11 @@ do comum, que causa o sentimento de ver algo incrível". Parte da Mesa aprovada 
   trabalha (AO VIVO, pela presença da Fase B2); urgente = aro e raio vermelhos, o número em vermelho; quieto = raio apagado.
 - Embaixo: "Todas as pendências ⌄" com "2 urgentes · 13", como na 112a. Tocar num retrato = o escritório dele (112a).
 - É ESBOÇO DE CONCEITO (visual): o montável (`mudanca.patch` sobre o app, regra 11) vem depois do OK do visual.
+
+## v2 (dono 09:26–09:30)
+- A CRUZ NO ALTO (dono: "eu também pensei isso, no alto"): a luz preside a mesa, acima de todos; a cruz é desenhada por último, à
+  frente de tudo (nem órbita, nem raio, nem poeira passam na frente dela), nunca muda de cor e não é botão.
+- Opção A: cada retrato virado um pouco para a luz (até 25°) e a luz do globo batendo no lado do rosto que olha para ela. (B — o globo
+  na altura dos robôs — saiu: a cruz desceria ao nível deles.)
+- Claro refeito: PORCELANA e ouro (núcleo perolado com borda dourada, cruz em ouro, fios em ouro e vinho finos), sem soma de luz.
+- Sem bloom: a versão "maravilhosa" de 09:26 era a sem ele (o bloom estoura a luz e lava os rostos).

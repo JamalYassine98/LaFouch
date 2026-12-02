@@ -35,9 +35,7 @@ h1{position:absolute;left:24px;top:84px;margin:0;font:400 30px/1 Georgia,serif;l
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-const TEMA = new URLSearchParams(location.search).get('tema') || 'escuro'; document.body.className = TEMA;
+const Q = new URLSearchParams(location.search); const TEMA = Q.get('tema') || 'escuro'; document.body.className = TEMA;
 const ESC = TEMA === 'escuro';
 const W = 390, H = 844;
 const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -56,7 +54,7 @@ const R = [
   { id: 'laulinet', nome: 'Laulinet', n: 0, cor: 0xf0b8cf, estado: 'quieto' },
   { id: 'argus', nome: 'Argus', n: 2, cor: 0xc8d2de, estado: 'ativo', nota: 'conferindo' },
 ];
-const CENTRO = new THREE.Vector3(0, 1.0, 0);   // o globo flutua acima da mesa
+const CENTRO = new THREE.Vector3(0, 1.0, 0);   // a luz NO ALTO: acima de todos os robôs, presidindo a mesa (dono 09:30)   // o globo flutua acima da mesa
 // ── a mesa de luz: dois anéis finos e marcas, como um instrumento ──
 function anel(raio, esp, cor, op) {
   const g = new THREE.RingGeometry(raio - esp, raio + esp, 256); const m = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: op, blending: ADD, side: THREE.DoubleSide, depthWrite: false });
@@ -78,15 +76,15 @@ tampo.rotation.x = -Math.PI / 2; tampo.position.y = -0.56; tampo.scale.set(0.84,
 // ── O GLOBO DA LUZ ──
 const globo = new THREE.Group(); globo.position.copy(CENTRO); cena.add(globo);
 // núcleo: esfera de luz com borda acesa (fresnel)
-const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.36, 96, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
-  uniforms: { c: { value: LUZ }, t: { value: 0 }, k: { value: ESC ? 1.0 : 0.85 } },
+const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.36, 96, 64), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ESC ? ADD : THREE.NormalBlending,
+  uniforms: { c: { value: LUZ }, t: { value: 0 }, k: { value: ESC ? 1.0 : 0.85 }, cl: { value: ESC ? 0 : 1 } },
   vertexShader: 'varying vec3 n; varying vec3 v; void main(){n=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); v=normalize(-p.xyz); gl_Position=projectionMatrix*p;}',
-  fragmentShader: 'varying vec3 n; varying vec3 v; uniform vec3 c; uniform float t; uniform float k; void main(){float f=1.-max(dot(n,v),0.); float a=pow(f,3.0)*0.55+0.05+0.03*sin(t*1.7); gl_FragColor=vec4(c*(0.8+f*0.5), a*k);}' }));
+  fragmentShader: 'varying vec3 n; varying vec3 v; uniform vec3 c; uniform float t; uniform float k; uniform float cl; void main(){float f=1.-max(dot(n,v),0.); float a=pow(f,3.0)*0.55+0.05+0.03*sin(t*1.7); vec4 esc=vec4(c*(0.8+f*0.5), a*k); vec3 per=mix(vec3(1.,.985,.96), vec3(.86,.70,.46), pow(f,1.6)); vec4 cla=vec4(per, .55+.4*pow(f,1.2)); gl_FragColor=mix(esc, cla, cl);}' }));   // claro: PORCELANA e ouro (luz não brilha em fundo claro)
 globo.add(nucleo);
 // a esfera de fios (o mundo) e uma segunda, mais fina, girando ao contrário
-const fios = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.62, 2)), new THREE.LineBasicMaterial({ color: ESC ? 0xd9c7a3 : 0x9b6f3a, transparent: true, opacity: ESC ? 0.22 : 0.5, blending: ADD }));
+const fios = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.62, 2)), new THREE.LineBasicMaterial({ color: ESC ? 0xd9c7a3 : 0xb08a52, transparent: true, opacity: ESC ? 0.22 : 0.45, blending: ADD }));
 globo.add(fios);
-const fios2 = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.74, 1)), new THREE.LineBasicMaterial({ color: ACENTO, transparent: true, opacity: ESC ? 0.16 : 0.22, blending: ADD }));
+const fios2 = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.74, 1)), new THREE.LineBasicMaterial({ color: ACENTO, transparent: true, opacity: ESC ? 0.16 : 0.12, blending: ADD }));
 globo.add(fios2);
 // os pontos da esfera (cidades de luz nos vértices)
 const vp = new THREE.IcosahedronGeometry(0.62, 3).getAttribute('position');
@@ -102,8 +100,10 @@ for (const [rr, ix, iz, op] of [[0.92, 1.15, 0.3, 0.5], [1.02, 1.7, -0.5, 0.35],
 }
 // A CRUZ, fina, dentro da luz (sempre de frente e sempre na cor da luz)
 const cruz = new THREE.Group(); globo.add(cruz);
-const mc = new THREE.MeshBasicMaterial({ color: ESC ? 0xffffff : 0x8a5a22, transparent: true, opacity: 1, blending: ESC ? ADD : THREE.NormalBlending, depthWrite: false });
-cruz.add(new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.52), mc)); const tr = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.03), mc); tr.position.y = 0.09; cruz.add(tr);
+const mc = new THREE.MeshBasicMaterial({ color: ESC ? 0xffffff : 0x8a5a22, transparent: true, opacity: 1, blending: THREE.NormalBlending, depthWrite: false, depthTest: false });
+// a CRUZ: no alto, no centro, à frente de tudo — nem órbita, nem raio, nem poeira passam na frente dela; nunca muda de cor nem é botão (dono 09:30)
+const vt = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.52), mc); cruz.add(vt); const tr = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.03), mc); tr.position.y = 0.09; cruz.add(tr);
+vt.renderOrder = tr.renderOrder = 999;   // desenhada por último, por cima de tudo
 // o halo (luz em volta)
 function halo(tam, op, cor) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const rg = g.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -132,9 +132,9 @@ const seats = R.map((b, i) => {
   const corRet = new THREE.Color(b.cor);
   const tex = loader.load('img/' + b.id + '.jpg'); tex.colorSpace = THREE.SRGBColorSpace;
   const ret = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.56), new THREE.ShaderMaterial({ transparent: true,
-    uniforms: { m: { value: tex }, c: { value: b.estado === 'urgente' ? cor : corRet }, a: { value: b.estado === 'quieto' ? 0.35 : 1 } },
+    uniforms: { m: { value: tex }, c: { value: b.estado === 'urgente' ? cor : corRet }, a: { value: b.estado === 'quieto' ? 0.35 : 1 }, L: { value: new THREE.Vector2(0, 0) }, lz: { value: LUZ }, k: { value: 1 } },   // a luz do globo bate no lado do rosto que olha para ele
     vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying vec2 u; uniform sampler2D m; uniform vec3 c; uniform float a; void main(){float d=length(u-.5)*2.; if(d>1.) discard; vec4 t=texture2D(m,(u-.5)*1.12+.5); float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); vec3 col=mix(t.rgb, c*(1.2), aro); float bri=smoothstep(1.,.97,d); gl_FragColor=vec4(col, bri);} ' }));
+    fragmentShader: 'varying vec2 u; uniform sampler2D m; uniform vec3 c; uniform float a; uniform vec2 L; uniform vec3 lz; uniform float k; void main(){float d=length(u-.5)*2.; if(d>1.) discard; vec4 t=texture2D(m,(u-.5)*1.12+.5); float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); vec3 col=mix(t.rgb, c*(1.2), aro); float lado=clamp(dot(normalize(u-.5+1e-4), L)*.5+.5,0.,1.); col=col*(1.-k*.32*(1.-lado)) + k*lz*.22*pow(lado,3.)*(1.-aro); float bri=smoothstep(1.,.97,d); gl_FragColor=vec4(col, bri);} ' }));
   ret.position.copy(pos); cena.add(ret);
   const hal = halo(0.95, (b.estado === 'quieto' ? 0.05 : (b.estado === 'urgente' ? 0.3 : 0.18)) * (ESC ? 1 : 0.5), cor); hal.position.copy(pos); hal.renderOrder = -1; cena.add(hal);
   // o raio: do globo ao retrato, com pulsos de luz que correm até o centro quando ele trabalha
@@ -151,7 +151,7 @@ const seats = R.map((b, i) => {
   return { b, a, pos, ret, hal, tubo, el };
 });
 const composer = new EffectComposer(r); composer.addPass(new RenderPass(cena, cam));
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), ESC ? 0.85 : 0.0, 0.5, ESC ? 0.3 : 1.0)   // no claro sem brilho espalhado (o fundo claro ficava lavado); composer.addPass(bloom); composer.addPass(new OutputPass());
+// sem brilho espalhado (bloom): a versão que o dono achou "maravilhosa" (09:26) é a sem ele — com ele a luz estoura e lava os rostos
 const v3 = new THREE.Vector3();
 window.quadro = (t) => {
   const P = 8;                                              // o ciclo se repete a cada 8 s (vídeo sem emenda)
@@ -169,6 +169,12 @@ window.quadro = (t) => {
   seats.forEach((s, i) => {
     const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.03; s.ret.position.y = y; s.hal.position.y = y;
     s.ret.quaternion.copy(cam.quaternion); s.tubo.material.uniforms.t.value = t;
+    {   // cada um virado um pouco para a luz (dono 09:30, opção A) (giro de até 25° em volta do eixo de pé) e a direção da luz na tela
+      const p = s.ret.position.clone(), alvo = new THREE.Vector3(CENTRO.x, p.y, CENTRO.z), dx = new THREE.Vector3().subVectors(alvo, p).normalize();
+      const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); const g = Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44;
+      s.ret.rotateY(g);
+      const a2 = p.clone().project(cam), b2 = globo.position.clone().project(cam); s.ret.material.uniforms.L.value.set(b2.x - a2.x, b2.y - a2.y).normalize();
+    }
     v3.set(s.pos.x, y - 0.4, s.pos.z).project(cam);
     s.el.style.left = ((v3.x + 1) / 2 * W) + 'px'; s.el.style.top = ((1 - v3.y) / 2 * H) + 'px';
   });

@@ -33,5 +33,21 @@ def video(seg=8):
                             '-crf', '20', '-pix_fmt', 'yuv420p', str(S / f'mesa-globo_{tema}.mp4')], check=True)
             [f.unlink() for f in d.glob('*.png')]; d.rmdir(); print(S / f'mesa-globo_{tema}.mp4', 'erros:', e[:3])
     s.shutdown()
+def variantes():
+    """atual × A × B, lado a lado (escuro) -> saida/variantes_ab.jpg"""
+    s = servidor(); ims = []
+    with sync_playwright() as p:
+        for v in ('', 'a', 'b'):
+            b, pg, e = abre(p, s.server_address[1], 'escuro')
+            if v: pg.goto(f'http://127.0.0.1:{s.server_address[1]}/mesa.html?tema=escuro&v={v}'); pg.wait_for_function('window.pronto === true', timeout=120000)
+            pg.evaluate('window.quadro(1.3)'); f = S / f'var_{v or "atual"}.png'; pg.screenshot(path=str(f)); b.close(); ims.append(Image.open(f).crop((0, 300, 780, 1330)))
+            if e: print(v, e[:3])
+    s.shutdown()
+    F = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', 34); W, H = ims[0].size
+    o = Image.new('RGB', (W * 3 + 40, H + 80), (245, 242, 240)); d = ImageDraw.Draw(o)
+    for i, (im, t) in enumerate(zip(ims, ('HOJE (o 1º esboço)', 'A · cada um virado para a luz', 'B · o globo no meio dos seis'))):
+        o.paste(im, (i * (W + 20), 80)); d.text((i * (W + 20) + 10, 20), t, font=F, fill=(144, 61, 111) if i else (60, 60, 60))
+    o.save(S / 'variantes_ab.jpg', quality=88); print(S / 'variantes_ab.jpg')
+
 if __name__ == '__main__':
-    {'foto': foto, 'video': lambda: video(float(sys.argv[2]) if len(sys.argv) > 2 else 8)}[sys.argv[1]]()
+    {'variantes': lambda: variantes(), 'foto': foto, 'video': lambda: video(float(sys.argv[2]) if len(sys.argv) > 2 else 8)}[sys.argv[1]]()
