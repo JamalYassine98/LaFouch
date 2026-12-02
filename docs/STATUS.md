@@ -232,6 +232,7 @@
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
+- **stella-central** — APROVADO 02/12 12:49 — implementar em fatias depois das partes 2 e 3
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 
