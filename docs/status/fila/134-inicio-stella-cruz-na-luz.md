@@ -1,2 +1,2 @@
-IMPLEMENTAR (APP) — aprovado pelo dono 30/11 13:05; na ordem: depois da Mesa 112a e junto dos consertos do Início (em pausa até a modularização)
+IMPLEMENTAR (APP) — aprovado pelo dono 30/11 13:05; na ordem: depois da Mesa de comando (que juntou a 112a, dono 02/12 12:27) e junto dos consertos do Início (em pausa até a modularização)
 Início: sai o cartão 'Vendido hoje'; a Stella vira a cruz na luz (seis raios, um por robô; urgente = raio vermelho; a cruz nunca muda de cor), sem cartão, entre dois fios; toque = a Mesa. Como fazer: work/argus/esbocos/inicio-stella-cruz/COMO-FAZER.md — o patch vem por cima da Mesa só com a 112a (work/argus/esbocos/mesa-112a/), nada da 112b. Fatias pequenas, porta rápida a cada passo, selo e OK ESBOCO antes de publicar.
