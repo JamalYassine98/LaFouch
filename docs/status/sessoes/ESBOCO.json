@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus nuvem sem o dono: workflow stella-argus (conta do teste sem chave)",
- "arquivos": [
-  ".github/workflows/stella-argus.yml",
-  "work/argus/nuvem/acompanha.sh"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796226686.6547778,
+   "r": "Atalho stella-argus (GitHub, conta do teste sem chave) funcionando; recado da NUVEM lido (central aprovada 12:49)"
+  },
   {
    "t": 1796226135.4143486,
    "r": "Argus: progresso ao vivo (montagem.roda_porta)"
@@ -41,10 +42,6 @@
   {
    "t": 1796179263.7174988,
    "r": "Rostos do Argus: 7 vídeos do Flow com o aro pela corrente (aprovado 01/12 23:32), commit a7d6dd23ba"
-  },
-  {
-   "t": 1796172653.4964004,
-   "r": "Sala do Argus aprovada (final) + ideias aprovadas (laboratório no mesmo app, câmera Você, Argus parceiro/juiz interno); ordem: animações primeiro, depois Argus novo"
   }
  ],
  "leu": 1796226676.143138
