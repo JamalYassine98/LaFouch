@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus nuvem: Chromium sem /dev/shm + vigia de silêncio (mostra onde travou)",
- "arquivos": [
-  "work/kit/sim.py",
-  "work/argus/motor/montagem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796230683.5512033,
+   "r": "Argus nuvem: dev-shm + vigia de silêncio"
+  },
   {
    "t": 1796229484.9443,
    "r": "Mesa montável: vida em repouso + câmera pela largura"
@@ -41,10 +42,6 @@
   {
    "t": 1796224599.6719258,
    "r": "modo visita + digital aprovados: guardado (mapa, memória, lista viva), Fila, recado à NUVEM"
-  },
-  {
-   "t": 1796223774.5379837,
-   "r": "app só escuro aprovado: guardado (mapa, memória, lista viva, regras), Fila IMPLEMENTAR, recado à APP"
   }
  ],
  "leu": 1796226676.143138
