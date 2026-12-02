@@ -248,6 +248,7 @@
 - para **APP**: Dono 01/12 21:02: CORREÇÃO da regra 18 — o app confere SÓ a letra 1× (claro e escuro, com e sem biometria); 1,1×/1,2× são só do site. As letras 1,15×/1,3× do ap
 - para **APP**: app-so-escuro APROVADO pelo dono 02/12 12:02 → Fila IMPLEMENTAR, na sua ordem (depois do item atual). Esboço montável: work/argus/esbocos/ajustes-sem-tema/ (mud
 - para **APP**: APROVADO 02/12 15:17: 'Esboços no celular' v3 (só no LaFouch Teste) — Fila esboco-no-celular, IMPLEMENTAR junto da v642 do Teste. Montável sobre a v642 (8a8d097
+- para **APP**: Conserto do '12' (a única FALHA da completa de 01/12) — Fila notif-lida-ao-abrir, IMPLEMENTAR na v642 (aprovado 15:24): work/argus/esbocos/notif-lida-ao-abrir/ 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
 - para **PC**: Dono 01/12 19:59: instalar o WSL AGORA no PC dele (ele está na frente do PC). Rode o seu plano das 12:16: wsl --install -d Ubuntu pedindo o administrador (o don
