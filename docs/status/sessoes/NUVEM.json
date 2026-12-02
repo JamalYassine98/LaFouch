@@ -1,12 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "B4 aprovado: guardar",
- "arquivos": [
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/MEMORIA-PROJETO.md",
-  "work/nuvem"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796228596.826293,
+   "r": "B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)"
+  },
   {
    "t": 1796228425.858469,
    "r": "B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono"
@@ -42,10 +42,6 @@
   {
    "t": 1795920591.7064989,
    "r": "App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório."
-  },
-  {
-   "t": 1795901805.4466722,
-   "r": "Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada."
   }
  ],
  "leu": 1796224641.951776
