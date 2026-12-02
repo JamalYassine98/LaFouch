@@ -71,3 +71,4 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
   volta ao azul) → no FIM, o orbe ganha a cor do dado. Saíram o brilho atrás do globo (6) e o anel do orbe acendendo (7); o orbe não
   reage durante a compilação. O orbe neutro ficou apagado (o azul aceso é o dado guardado).
 - render.py confere que o código da página compila (node --check) antes de abrir o navegador.
+- v14 (dono 11:10): mais lenta — um RITMO só (1,5×) para tudo, ciclo de 24 s; sem o tremor do globo (o 'pulo').

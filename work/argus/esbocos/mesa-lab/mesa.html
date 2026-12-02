@@ -90,7 +90,7 @@ const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, t
   vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: 'varying vec2 u; uniform float t; uniform vec3 c; void main(){ float l=0.5+0.5*sin(u.y*90.-t*6.); float a=(1.-u.y)*.22*(.75+.25*l)*(.6+.4*sin(u.x*6.2832*8.)); gl_FragColor=vec4(c, a*(.4+.6*(1.-u.y)));}' }));
 cone.position.y = TOPO + ALT / 2; cena.add(cone);
-// ── O HOLOGRAMA: o globo de luz azul, com linhas de varredura e o tremor leve de holograma ──
+// ── O HOLOGRAMA: o globo de luz azul, com linhas de varredura (sem tremor: o globo nunca pula) ──
 const GLOBO = 1.4;   // o globo maior (dono 10:13)
 const holo = new THREE.Group(); holo.position.copy(CENTRO); cena.add(holo);
 const scan = (op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
@@ -233,11 +233,12 @@ function ondeEsta(pk, t) {          // onde o pacote está no tempo t (ou null s
   return pk.s.cn.curva.getPoint(d / TL);
 }
 const v3 = new THREE.Vector3();
-window.quadro = (t) => {
+// RITMO: o relógio de tudo num lugar só (dono 10:23 e 11:10: "ainda tá rápido"): o ciclo de 16 s de dentro passa em 16 × RITMO s de verdade
+const RITMO = 1.5;
+window.quadro = (t0) => { const t = t0 / RITMO;
   const w = (k) => (t / P) * Math.PI * 2 * k;
   holo.position.y = CENTRO.y + Math.sin(w(1)) * 0.02;
-  const tremor = 1 + (Math.sin(t * 31) * Math.sin(t * 7.3) > 0.93 ? 0.03 : 0);   // o tremor raro de holograma
-  holo.scale.setScalar(tremor * GLOBO);
+  holo.scale.setScalar(GLOBO);   // sem o tremor (dono 11:10: "tira esse pulo que o orbe dá")
   fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
   aneis.forEach((o, i) => { o.o.rotation.y = w(1) * 0.125 * (i + 1); });
   [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;
