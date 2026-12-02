@@ -51,7 +51,7 @@
 - **11-s1-s2-parte-3-nuvem-depois-dos-itens-9-e** — ✅ publicado 20/11 13:58 (run 44777476972: funções + regras; limpeza do token rodada na hora; sonda 0 falhas) — usuarios/ fechada, token só em reservasTok
 - **110-pendencias-familia** — SAI — absorvido pelo 112 aprovado (29/11 20:11)
 - **111-backup-janela** — esboço pronto — esperando o dono
-- **112-mesa-stella** — IMPLEMENTAR 112a (sem IA) — aprovado pelo dono 29/11 20:11 (Mesa v2); 112b só com a IA
+- **112-mesa-stella** — SAI — juntado na Mesa de comando (dono 02/12 12:21, regra 7): os dados da 112a (pendências, urgente, escritórios, Notificações) entram no esboço montável da mesa-comando; o visual 2D não é implementado
 - **113-argus-android-nao-rodou** — a fazer (ESBOCO, Argus): Android com compilação 'failure' = NÃO RODOU, nunca comparar com o resultado de outro commit (sugestão da APP 29/11 20:37)
 - **114-site-1-consertos-por-dentro** — implementado (SITE) · ordem 1 de 8 — esperando o selo: falta o campo de aprovação nos 59 retratos do site (OK do dono), porta completa e OK ESBOCO · catalogo ramo site/fila-01-114
 - **115-site-2-base-visual** — implementar (SITE) · ordem 2 de 8 — APROVADO 30/11 02:00
