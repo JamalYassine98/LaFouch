@@ -44,3 +44,9 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 - O ORBE guarda o que a Stella acabou de absorver: quando a compilação daquele robô TERMINA, o orbe troca de cor, suave (0,8 s), para o tipo
   do último dado — vermelho (urgente), amarelo (atenção), a cor dele (normal) — e fica assim até o próximo. Sai o halo vermelho fixo do
   Titan (a cor do orbe já diz). A linha e o orbe dizem QUEM; o feixe diz O QUÊ (dono 10:28).
+
+## v8 (dono 10:29–10:36)
+- O que trocou de cor não eram os orbes que giram (a v7 foi desfeita: eles voltam à cor do robô, e o Titan ao halo de urgência) — são os
+  PONTOS DA REDE do globo, em volta do núcleo: quando a Stella TERMINA de absorver o dado de um robô, todos trocam de cor, suave (0,8 s),
+  para a cor DAQUELE robô, e ficam assim até a próxima absorção (o tipo do dado já está no feixe e na faixa). Pontos um pouco maiores e
+  sem somar luz, para a cor aparecer. A absorção da v6 fica como está (dono: "ficou massa").
