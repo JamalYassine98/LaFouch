@@ -72,3 +72,4 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
   reage durante a compilação. O orbe neutro ficou apagado (o azul aceso é o dado guardado).
 - render.py confere que o código da página compila (node --check) antes de abrir o navegador.
 - v14 (dono 11:10): mais lenta — um RITMO só (1,5×) para tudo, ciclo de 24 s; sem o tremor do globo (o 'pulo').
+- v15 (dono 11:16): a absorção começa NO INSTANTE em que o feixe toca o globo (o feixe não fica 'carregando'); a corrente ~0,7 s mais rápida.
