@@ -8,10 +8,14 @@ const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true
 r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(W, H); r.setClearColor(0x040a15, 1); caixa.prepend(r.domElement);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const cena = new THREE.Scene(); cena.fog = new THREE.Fog(0x040a15, 17, 30);   // a névoa só apaga o chão lá no fundo (não a mesa nem a cruz)
-const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); cam.setViewOffset(W, H, 0, -70 * H / 844, W, H);
+// o enquadramento do v15 (390 × 844, 28°) guardado pela LARGURA: em caixa mais baixa a cena não encolhe nem achata (dono 02/12 13:29)
+const FOV_H = 2 * Math.atan(Math.tan(14 * Math.PI / 180) * 390 / 844);
+const fovV = () => 2 * Math.atan(Math.tan(FOV_H / 2) * H / W) * 180 / Math.PI;
+const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); cam.setViewOffset(W, H, 0, -70 * W / 390, W, H);
 // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
 const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h;
-  r.setSize(W, H, false); cam.aspect = W / H; cam.setViewOffset(W, H, 0, -70 * H / 844, W, H); cam.updateProjectionMatrix(); if (pronta && !raf) anda(); };
+  r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); cam.setViewOffset(W, H, 0, -70 * W / 390, W, H); cam.updateProjectionMatrix();
+  if (pronta) quadro((performance.now() - t0) / 1000); };   // desenha NA HORA no tamanho novo (sem esperar o próximo quadro: nunca esticado)
 let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);   // tudo um pouco mais baixo: a órbita longe do texto (dono 10:16)
 const AZUL = new THREE.Color(0x5cc8ff), AZUL2 = new THREE.Color(0x2f7fd6);
 const LUZ = new THREE.Color(0xfff1d6);               // a cor da luz — a cruz nunca muda dela

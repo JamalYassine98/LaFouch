@@ -1,6 +1,6 @@
 diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
---- a/src/40-formatos-venda.js	2026-12-02 13:25:49.655572676 -0300
-+++ b/src/40-formatos-venda.js	2026-12-02 13:25:49.656957269 -0300
+--- a/src/40-formatos-venda.js	2026-12-02 13:31:11.619315608 -0300
++++ b/src/40-formatos-venda.js	2026-12-02 13:31:11.622109814 -0300
 @@ -72,7 +72,9 @@
      ['ped', 'Pedidos online'],
      ['onl', 'Loja online'],
@@ -13,8 +13,8 @@ diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
    ];
  
 diff -ruN a/src/89-notificacoes.js b/src/89-notificacoes.js
---- a/src/89-notificacoes.js	2026-12-02 13:25:49.663450432 -0300
-+++ b/src/89-notificacoes.js	2026-12-02 13:25:49.665017564 -0300
+--- a/src/89-notificacoes.js	2026-12-02 13:31:11.628486231 -0300
++++ b/src/89-notificacoes.js	2026-12-02 13:31:11.629935059 -0300
 @@ -127,46 +127,114 @@
        return Date.now() - x.ts < 60 * DAY;
      }).slice(0, 60);
@@ -164,8 +164,8 @@ diff -ruN a/src/89-notificacoes.js b/src/89-notificacoes.js
 +
 +
 diff -ruN a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
---- a/src/90-navegacao-dashboard.js	2026-12-02 13:25:49.670786819 -0300
-+++ b/src/90-navegacao-dashboard.js	2026-12-02 13:25:49.672260866 -0300
+--- a/src/90-navegacao-dashboard.js	2026-12-02 13:31:11.636205990 -0300
++++ b/src/90-navegacao-dashboard.js	2026-12-02 13:31:11.637649343 -0300
 @@ -13,6 +13,7 @@
      S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
      window.__onlAba = '';
@@ -175,8 +175,8 @@ diff -ruN a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
      // o endereço só mostra a tela (o voltar mora na pilha, src/99c-navegacao-s435.js): troca no lugar e mantém a guarda do voltar
      try { history.replaceState(history.state, '', '#' + v); } catch (e) {}
 diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
---- a/src/96-ajustes.js	2026-12-02 13:25:49.677993033 -0300
-+++ b/src/96-ajustes.js	2026-12-02 13:25:49.679392366 -0300
+--- a/src/96-ajustes.js	2026-12-02 13:31:11.643031135 -0300
++++ b/src/96-ajustes.js	2026-12-02 13:31:11.644548355 -0300
 @@ -122,8 +122,7 @@
      };
      // v469: "Aparelhos" entra separado (antes ia dentro do cartão da nuvem e desarrumava o HTML: o Pagamento automático saía do grupo)
@@ -196,8 +196,8 @@ diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
        av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
        sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
 diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
---- a/src/97-ajustes-lista.js	2026-12-02 13:25:49.685020316 -0300
-+++ b/src/97-ajustes-lista.js	2026-12-02 13:25:49.686287095 -0300
+--- a/src/97-ajustes-lista.js	2026-12-02 13:31:11.650141671 -0300
++++ b/src/97-ajustes-lista.js	2026-12-02 13:31:11.651576309 -0300
 @@ -2,14 +2,13 @@
    // Cada seção é uma linha (ícone, título, resumo, seta) que abre no lugar, uma aberta por vez.
    // Ajustes organizado (aprovado 20/11 15:53) + 149i (linhas sem cartão): as linhas vêm em 3 blocos com título — a tabela AJ_BLOCOS
@@ -224,8 +224,8 @@ diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
      AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
    function ajOrdem() {
 diff -ruN a/src/97-tema.js b/src/97-tema.js
---- a/src/97-tema.js	2026-12-02 13:25:49.691827533 -0300
-+++ b/src/97-tema.js	2026-12-02 13:25:49.693177655 -0300
+--- a/src/97-tema.js	2026-12-02 13:31:11.657336345 -0300
++++ b/src/97-tema.js	2026-12-02 13:31:11.658685467 -0300
 @@ -1,102 +1,7 @@
 -  // ===== Tema (Auto / Claro / Escuro): só deste aparelho; troca com a revelação em círculo (a mesma do antigo Tema do site) =====
 -  function temaVal() {
@@ -335,8 +335,8 @@ diff -ruN a/src/97-tema.js b/src/97-tema.js
 +    if (LFB && LFB.set) LFB.set({ cor: '#0f1216', escuro: true }).catch(function () {});
    } catch (e) {}
 diff -ruN a/src/97w-guardiao.js b/src/97w-guardiao.js
---- a/src/97w-guardiao.js	2026-12-02 13:25:49.698449416 -0300
-+++ b/src/97w-guardiao.js	2026-12-02 13:25:49.699694963 -0300
+--- a/src/97w-guardiao.js	2026-12-02 13:31:11.664565474 -0300
++++ b/src/97w-guardiao.js	2026-12-02 13:31:11.666005193 -0300
 @@ -12,7 +12,7 @@
      var ag = Date.now(), L = [];
      var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
@@ -362,8 +362,8 @@ diff -ruN a/src/97w-guardiao.js b/src/97w-guardiao.js
    ACT.guardAbre = function () {
      lfJanela({
 diff -ruN a/src/98-fechamento.js b/src/98-fechamento.js
---- a/src/98-fechamento.js	2026-12-02 13:25:49.705584956 -0300
-+++ b/src/98-fechamento.js	2026-12-02 13:25:49.706877531 -0300
+--- a/src/98-fechamento.js	2026-12-02 13:31:11.674911602 -0300
++++ b/src/98-fechamento.js	2026-12-02 13:31:11.677865613 -0300
 @@ -86,7 +86,7 @@
          return dayKey(x.ts) === hoje && !x.estorno;
        });
@@ -374,8 +374,8 @@ diff -ruN a/src/98-fechamento.js b/src/98-fechamento.js
    };
    ACT.fechoadia = function () {
 diff -ruN a/src/99-render-persistencia.js b/src/99-render-persistencia.js
---- a/src/99-render-persistencia.js	2026-12-02 13:25:49.712558692 -0300
-+++ b/src/99-render-persistencia.js	2026-12-02 13:25:49.714061643 -0300
+--- a/src/99-render-persistencia.js	2026-12-02 13:31:11.684185944 -0300
++++ b/src/99-render-persistencia.js	2026-12-02 13:31:11.685749438 -0300
 @@ -52,6 +52,8 @@
      renderClientes();
      pagCliRender();
@@ -386,8 +386,8 @@ diff -ruN a/src/99-render-persistencia.js b/src/99-render-persistencia.js
      renderCaixa();
      renderDesp();
 diff -ruN a/www/index.html b/www/index.html
---- a/www/index.html	2026-12-02 13:25:49.720517032 -0300
-+++ b/www/index.html	2026-12-02 13:25:49.721902708 -0300
+--- a/www/index.html	2026-12-02 13:31:11.691537143 -0300
++++ b/www/index.html	2026-12-02 13:31:11.693003272 -0300
 @@ -1,9 +1,9 @@
  <!doctype html>
  <html lang="pt-BR">
@@ -428,8 +428,8 @@ diff -ruN a/www/index.html b/www/index.html
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
 diff -ruN a/www/style.css b/www/style.css
---- a/www/style.css	2026-12-02 13:25:49.728621744 -0300
-+++ b/www/style.css	2026-12-02 13:25:49.730580419 -0300
+--- a/www/style.css	2026-12-02 13:31:11.698725321 -0300
++++ b/www/style.css	2026-12-02 13:31:11.700511941 -0300
 @@ -2,15 +2,6 @@
  .busy{display:inline-flex;align-items:center;gap:.5em}
  /* Layout: cabeçalho com abas de tipo, filtros, lista à esquerda, painel de venda/entrada à direita (empilha no celular). Visual escuro roxo, baseado na logo. */
@@ -554,8 +554,8 @@ diff -ruN a/www/style.css b/www/style.css
 +html[data-view=mesa] body,html[data-view=robo] body{background:var(--bg)}
 +#v-mesa{position:relative}#v-mesa>*:not(.msLab){position:relative}
 +.msSub{margin:4px 0 0;font-size:13px;color:var(--mute)}
-+.msLab{position:absolute;left:-16px;right:-16px;top:-24px;height:calc(100dvh - 120px);overflow:hidden}   /* o laboratório atrás da tela inteira, como no v15 */
-+.msVao{height:calc(100dvh - 360px);pointer-events:none}
++.msLab{position:absolute;left:-16px;right:-16px;top:-24px;height:calc(100dvh - 200px);overflow:hidden}   /* o laboratório atrás da tela inteira, como no v15 */
++.msVao{height:calc(100dvh - 330px);pointer-events:none}   /* "Todas as pendências" logo abaixo da mesa, como no v15 */
 +.msLab canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 +.msRots{position:absolute;inset:0;pointer-events:none}
 +.msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
