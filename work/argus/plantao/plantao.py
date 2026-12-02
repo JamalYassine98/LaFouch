@@ -89,6 +89,12 @@ def uma():
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['uma']: uma(); sys.exit(0)
+    # um plantão só: a trava fica com este processo enquanto ele vive (o ícone só manda ligar; se já há um, este sai)
+    import fcntl
+    os.makedirs(os.path.dirname(CFG), exist_ok=True)
+    trava = open(os.path.join(os.path.dirname(CFG), 'plantao.trava'), 'w')
+    try: fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: sys.exit(0)
     print('Argus de plantão · caixa:', CX, flush=True)
     while True:
         try: batida(); uma()

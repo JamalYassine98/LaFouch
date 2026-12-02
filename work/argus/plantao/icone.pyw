@@ -22,11 +22,10 @@ def wsl(comando):
 
 
 def liga_argus():
-    # o laço do plantão no Ubuntu, preso a este wsl.exe (assim o Windows não desliga o Ubuntu com ele trabalhando);
-    # se já estiver rodando, não abre outro. O "[p]" é de propósito: o próprio comando contém o nome do plantão, e o pgrep
-    # sem ele achava a si mesmo e nunca ligava o Argus (02/12)
-    wsl('pgrep -f "[p]lantao/plantao.py" >/dev/null || (cd ~/lafouch && exec ~/.argus/venv/bin/python '
-        'work/argus/plantao/plantao.py >> ~/.argus/plantao.log 2>&1)')
+    # o laço do plantão no Ubuntu, preso a este wsl.exe (assim o Windows não desliga o Ubuntu com ele trabalhando).
+    # Se já houver um rodando, o próprio plantão vê a trava dele e sai (plantao.py); aqui não se procura processo nenhum
+    # (procurar pelo nome achava o próprio comando e o Argus nunca ligava — 02/12)
+    wsl('cd ~/lafouch && exec ~/.argus/venv/bin/python work/argus/plantao/plantao.py >> ~/.argus/plantao.log 2>&1')
 
 
 def estado_texto():
@@ -86,7 +85,7 @@ def icone():
         pid = 'dono-' + time.strftime('%Y%m%d-%H%M%S')
         escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'setor': 'app', 'modo': 'rapida', 'pedido_por': 'dono (ícone)'})
     def abrir(_i=None, _m=None): os.startfile(CAIXA)
-    def desligar(i, _m=None): wsl('pkill -f "[p]lantao/plantao.py"'); i.stop()
+    def desligar(i, _m=None): wsl('pkill -f "venv/bin/python work/argus/plantao/plantao.py$"'); i.stop()
 
     menu = pystray.Menu(
         pystray.MenuItem(lambda _i: estado_texto(), None, enabled=False),
