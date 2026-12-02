@@ -34,3 +34,26 @@ O segurança da casa: sério, fechado, leal. Fala pouco e só com fato. Não tem
 
 ## Voz
 Masculina, 45–55 anos, grave e baixa, ritmo lento e regular, sem sorriso na voz; português do Brasil e espanhol com o mesmo timbre (setor voz do Argus confere o sotaque).
+
+## Cenas: quando cada uma aparece (APROVADO pelo dono 02/12 17:28)
+| Momento | Rosto | Aro |
+|---|---|---|
+| Sala aberta, nada rodando | Parado | calmo |
+| O dono entra na Sala | Virando para ele | calmo |
+| O dono escreve/fala | Ouvindo | calmo |
+| Antes de responder | Parado | atenção |
+| Respondendo | Falando | calmo |
+| Rodada rápida | Parado | conferindo |
+| Completa | Parado | várias |
+| Achou uma diferença | Virando para o lado do olho do problema (esquerda ou DIREITA) | aquele olho AMARELO |
+| Falha confirmada | Preocupado | olho VERMELHO |
+| Selo dado | Assentindo | onda verde |
+| Selo depois de consertar falha | Assentindo sorrindo (reaproveitado = Comemorar) | onda verde |
+| Alarme falso dele | Desculpar-se (cabeça baixa leve, olhar sincero) | o olho amarelo apaga |
+| Pedem "pode dar o selo" | Negando | calmo |
+| "Parar a rodada" | Assentindo | desacelera até o calmo |
+| Visita pede algo da loja | Negando ("só com a digital do dono") | calmo |
+| Mesa da Stella (pequeno) | só Parado, Conferindo, Alerta, Selo | — |
+| Reduzir movimento / tela apagada | retrato parado | parado |
+
+Consequências: o alerta do aro ganha 2 degraus (amarelo suspeita → vermelho confirmada; regra 17) — ajuste em código, sem custo. Vídeos novos no Flow: Negando (refazer), Virando-direita (refazer), Desculpar-se (novo). Comemorar = reaproveitado (prévia: work/argus/esbocos/argus-aro-3d/saida/reaproveitar_comemorar_desculpar.mp4).
