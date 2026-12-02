@@ -31,10 +31,21 @@ jobs:
       - name: Conferir que o app montado esta em dia
         run: node build.js --check
       # o pacote (www-<v>.zip + soma) vai para a release app-zips e o site é montado com o oficial guardado + o /teste/ novo
+      # a raiz do site é SEMPRE o oficial do main (antes da 1ª promoção: o www do main); o /teste/ é o pacote deste ramo
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _oficial
       - name: Publicar no canal de teste
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node tools/canal.js teste
+        run: |
+          node tools/canal.js teste
+          LF_WWW="$PWD/_oficial/www" node tools/canal.js site
+      - name: Trava - a raiz tem de ser igual ao oficial do main (so o /teste/ muda)
+        run: |
+          diff -r --exclude=teste _oficial/www _site && echo "raiz = oficial do main"
+          test -f _site/teste/version.json && cat _site/teste/version.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
