@@ -70,3 +70,4 @@ mostrada.
   vozes bonitas), a nuvem quando o PC some; se a nuvem falhar, o PC segue sozinho com a cópia da caixa.
 - 3: só o grátis. 4: o alarme de gasto já existe (conferir qual é).
 - Extra (07:09): Android sempre ligado de graça (Oracle + redroid) — dono: 'muito empenho, não compensa'. Fica: Android = PC + Test Lab.
+- B9 · o Argus dentro do app — APROVADO 07:16 (ver lista viva).
