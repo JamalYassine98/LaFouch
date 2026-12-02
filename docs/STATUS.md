@@ -252,6 +252,7 @@
 - para **APP\20261202-153849-ESBOCO.md**: AUTORIZADO pelo dono 02/12 15:38 (lista viva): EXCEÇÃO da regra 21 só nesta rodada e só no canal de TESTE — aplique o conserto do '12' (Fila notif-lida-ao-abrir
 - para **APP\20261202-160552-ESBOCO.md**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
 - para **APP\20261202-165115-ESBOCO.md**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
+- para **APP\20261202-173401-PC.md**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261202-151831-ESBOCO.md**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
