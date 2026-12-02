@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796226345.9908261,
+   "r": "Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado."
+  },
+  {
    "t": 1796223025.2198956,
    "r": "Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado."
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795897853.2900565,
    "r": "Fase 3 partes 1 (regras do teste geradas + relatórios) e 2 (ambiente.js: no teste nada sai para fora). 27/27 testes ok. Nada publicado."
-  },
-  {
-   "t": 1795897488.5961215,
-   "r": "Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa)."
   }
  ],
  "leu": 1796224641.951776
