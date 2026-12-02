@@ -202,6 +202,7 @@
 - **98-carrinho-simples** — aprovado 23/11 13:37 (v6) — espera o 'implementar'
 - **99-lucro-kit-realista** — 99b v2 aprovado · do 99d v2 só a contagem e 'Kit de Natal na caixa' (aprovado 13:47); janela superada pelo 103 · 99a cancelado (cartão de luxo no 98 v6)
 - **app-so-escuro** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 12:02 — esboço montável work/argus/esbocos/ajustes-sem-tema/ (COMO-FAZER.md: passos 1–7 + backup antes); Argus tira o claro do app no mesmo dia (ESBOCO)
+- **argus-completa-rapida** — FEITO (ESBOCO, Argus) — A·B·C·D aprovados 02/12 15:56–16:02; prova parteA7 10/10; falta a 1ª completa medida (no commit v642 + conserto do 12 + só escuro, pela APP)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-nuvem** — Fase B APROVADA 02/12 07:16 — subindo o stella-argus para o Google (Cloud Shell do dono)
 - **argus-porta-app** — SEM SELO · completa · 2026-12-01 19:11 · 1 falha(s) · 401.3 min · commit 8a8d09740 · passou do limite de 30 min
