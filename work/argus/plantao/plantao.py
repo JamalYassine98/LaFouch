@@ -54,7 +54,8 @@ def prepara(commit):
 
 
 def faz(arq):
-    p = json.load(open(arq)); pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
+    p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: o PowerShell do Windows escreve com BOM
+    pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
     saida = os.path.join(CX, 'resultados', pid); os.makedirs(saida, exist_ok=True)
     batida({'pedido': pid, 'setor': setor, 'modo': modo, 'desde': time.time()})
     res = {'id': pid, 'pedido': p, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}

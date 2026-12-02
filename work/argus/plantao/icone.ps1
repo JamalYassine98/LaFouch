@@ -1,4 +1,5 @@
-# ARGUS · o ícone do plantão ao lado do relógio do Windows (Fase A5, aprovada 02/12 00:59). Liga o Argus no Ubuntu (WSL) escondido
+﻿# ARGUS · o ícone do plantão ao lado do relógio do Windows (Fase A5, aprovada 02/12 00:59). Liga o Argus no Ubuntu (WSL) escondido
+# (salvo em UTF-8 COM BOM: o PowerShell 5.1 do Windows lê sem BOM como outra codificação e os acentos do menu saem errados)
 # e dá ao dono: Pausar · Pausar por 1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar o Argus.
 # Pausar só escreve a pausa na caixa: o olho termina o item que está fazendo e para; Continuar retoma de onde parou.
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing

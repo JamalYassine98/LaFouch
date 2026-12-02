@@ -5,7 +5,7 @@ import os, json, time
 from fila import ESTADO
 PAUSA = os.environ.get('ARGUS_PAUSA') or os.path.join(ESTADO, '..', 'pausa.json')   # no PC: a pausa mora na caixa (o ícone escreve lá)
 def pausado():
-    try: p = json.load(open(PAUSA))
+    try: p = json.load(open(PAUSA, encoding='utf-8-sig'))
     except Exception: return False
     if p.get('ate') and time.time() > p['ate']: os.remove(PAUSA); return False   # "Pausar por 1 hora" acabou
     return True
