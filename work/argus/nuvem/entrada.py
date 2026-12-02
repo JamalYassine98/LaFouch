@@ -11,6 +11,10 @@ TRAB = os.environ.get('ARGUS_TRABALHO', '/trabalho'); SAIDA = os.environ.get('AR
 sys.path.insert(0, os.path.join(HOJE, 'work', 'argus', 'motor')); import montagem as M
 
 
+T0 = time.time()
+def diz(t): print('[argus nuvem · %4.1f min] %s' % ((time.time() - T0) / 60, t), flush=True)   # cada etapa no registro, ao vivo
+
+
 def git(*a, cwd=None): return subprocess.run(['git'] + list(a), cwd=cwd, capture_output=True, text=True)
 
 
@@ -20,12 +24,13 @@ def monta(commit):
     quando alguém lê) e sem a pasta work/ (o Argus de hoje vem da imagem). Testado 02/12: um clone raso (--depth 1) inchou
     para 1,3 GB no meio da rodada, porque essas conferências puxavam a história inteira COM o conteúdo. Volta (pasta, commit)."""
     d = os.path.join(TRAB, 'projeto'); os.makedirs(TRAB, exist_ok=True)
+    diz('baixando o projeto (%s)' % commit)
     r = git('clone', '-q', '--filter=blob:none', '--no-checkout', REPO, d)
     if r.returncode: raise SystemExit('não baixei o projeto: ' + r.stderr[-300:])
     git('sparse-checkout', 'set', '--no-cone', '/*', '!/work/', cwd=d)
     r = git('checkout', '-q', '--detach', commit, cwd=d)
     if r.returncode: raise SystemExit('não montei o commit %s: %s' % (commit, r.stderr[-300:]))
-    M.argus_de_hoje(d, origem=HOJE)
+    diz('commit montado; pondo o Argus de hoje por cima'); M.argus_de_hoje(d, origem=HOJE)
     return d, git('rev-parse', 'HEAD', cwd=d).stdout.strip()
 
 
@@ -33,6 +38,7 @@ if __name__ == '__main__':
     setor = sys.argv[1] if len(sys.argv) > 1 else 'app'; modo = sys.argv[2] if len(sys.argv) > 2 else 'rapida'
     commit = sys.argv[3] if len(sys.argv) > 3 else 'main'
     res = {'onde': 'nuvem', 'pedido': {'setor': setor, 'modo': modo, 'commit': commit}, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}
+    diz('começou: %s %s %s' % (setor, modo, commit))
     try:
         d, c = monta(commit); res['commit'] = c
         res.update(M.roda_porta(d, setor, modo, SAIDA))
