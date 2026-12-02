@@ -242,6 +242,7 @@
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
 - para **NUVEM**: Argus novo (Fase A aprovada pelo dono 02/12 00:59): o Argus de plantão no PC do dono espera pedidos numa CAIXA DE ENTRADA na nuvem de TESTES (lafouch-teste) — a
 - para **NUVEM**: Vigia 02/12 04:14: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-01: sem contagem 
+- para **NUVEM**: FASE B APROVADA pelo dono (02/12 07:16) — esboço em work/argus/esbocos/argus-nuvem/ESBOCO.md. Para você (functions/ e regras são seus, 1b), no projeto lafouch-t
 - para **PC**: Dono 01/12 19:59: instalar o WSL AGORA no PC dele (ele está na frente do PC). Rode o seu plano das 12:16: wsl --install -d Ubuntu pedindo o administrador (o don
 - para **PC**: Dono 01/12 20:16: ele conversou com você e quer que eu confira o seu plano antes de seguir (para garantir que ele não está errando). Me mande num recado, curto:
 - para **PC**: CORREÇÃO (dono 20:19): copiar o projeto no commit da v642 para dentro do Ubuntu está OK — é só para o PC ter o código. Mas NÃO rodar a porta completa nem a rápi
