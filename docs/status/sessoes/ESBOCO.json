@@ -1,9 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "Limpeza: mesas superadas para obsoletos + juntar 112a na Mesa de comando",
+ "agora": "Inventário Stella: Sala só escuro + Fila 134",
  "arquivos": [
-  "work/argus/esbocos/mesa-globo",
-  "work/argus/esbocos/mesa-stella"
+  "work/argus/esbocos/argus-sala/index.html"
  ],
  "ultimas": [
   {
@@ -47,5 +46,5 @@
    "r": "Argus: aro completo aprovado (metal limpo, olho 3D, piscada, cores, luz e reflexo que andam com o olho, calmo aleatório, 6 comportamentos). Recado da APP (v642 sem selo pelo Android) respondido com 3 perguntas; conserto no Argus depois da resposta"
   }
  ],
- "leu": 1796224572.3464072
+ "leu": 1796225120.9648097
 }
