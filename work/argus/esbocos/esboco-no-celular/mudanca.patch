@@ -1,6 +1,6 @@
 diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
---- a/src/40-formatos-venda.js	2026-12-02 15:03:00.064452795 -0300
-+++ b/src/40-formatos-venda.js	2026-12-02 15:03:00.066236261 -0300
+--- a/src/40-formatos-venda.js	2026-12-02 15:12:09.399131452 -0300
++++ b/src/40-formatos-venda.js	2026-12-02 15:12:09.401266880 -0300
 @@ -77,7 +77,8 @@
      ['onl', 'Loja online'],
      ['clientes', 'Clientes'],
@@ -11,21 +11,28 @@ diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
    ];
  
    S.view = 'inicio';
-diff -ruN a/src/88-movimento-novo.js b/src/88-movimento-novo.js
---- a/src/88-movimento-novo.js	2026-12-02 15:03:00.073976943 -0300
-+++ b/src/88-movimento-novo.js	2026-12-02 15:03:00.076015727 -0300
-@@ -219,6 +219,8 @@
-       // o que está de fato no pé da tela (uma janela que está saindo já não conta)
-       var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai'); })[0], nav = el && el.closest('#mainnav');
-       if (nav) px = H - nav.getBoundingClientRect().top;
-+      // as barras finas presas ao pé por cima da barra de baixo (.lfPe: a barra do esboço no LaFouch Teste) também são chão
-+      [].forEach.call(document.querySelectorAll('.lfPe'), function (b) { var r = b.getBoundingClientRect(); if (r.height) px = Math.max(px, H - r.top); });
-     }
-     var raiz = document.documentElement.style;
-     if (px > 0) raiz.setProperty('--chao', Math.round(px) + 'px');
+diff -ruN a/src/89-inicio.js b/src/89-inicio.js
+--- a/src/89-inicio.js	2026-12-02 15:12:09.409971358 -0300
++++ b/src/89-inicio.js	2026-12-02 15:12:09.411915906 -0300
+@@ -1,5 +1,6 @@
+   /* ===== Início: botões em "azulejo" (ícone em cima do nome) e barra de navegação de baixo ===== */
+   var ICO_D = {
++    esb: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>', // Esboços (só no LaFouch Teste)
+     vendas: '<path d="M4 4h16l1 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 12v8h14v-8M10 20v-4h4v4"/>',
+     estoque: '<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>',
+     caixa: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+@@ -207,6 +208,8 @@
+         '<div class="tedit"><button type="button" class="x" data-act="inicioRm" data-id="' + id + '" aria-label="Remover ' + t[0] + '">' + ICO.x + '</button></div></div>'
+       );
+     }).join('');
++    // ESBOÇOS (só no LaFouch Teste, dono 02/12 15:11): um lugar como Clientes e Atacado — o quadrado fecha a grade; no oficial não existe
++    if (!ed && typeof esbTeste === 'function' && esbTeste()) { var nE = (ESB.lista || []).length; grid += tileHtml('data-act="esbocos"', 'esb', 'Esboços', nE ? [nE + ' para aprovar', 'w'] : ['nenhum esperando', ''], '', false); }
+     var livres = INI_TODOS.filter(function (id) {
+       return L.indexOf(id) < 0 && B.indexOf(id) < 0;
+     });
 diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
---- a/src/96-ajustes.js	2026-12-02 15:03:00.083308366 -0300
-+++ b/src/96-ajustes.js	2026-12-02 15:03:00.085017846 -0300
+--- a/src/96-ajustes.js	2026-12-02 15:12:09.418579092 -0300
++++ b/src/96-ajustes.js	2026-12-02 15:12:09.419990936 -0300
 @@ -122,8 +122,7 @@
      };
      // v469: "Aparelhos" entra separado (antes ia dentro do cartão da nuvem e desarrumava o HTML: o Pagamento automático saía do grupo)
@@ -36,7 +43,7 @@ diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
        upN = typeof updPendente === 'function' ? updPendente() : 0,
        um = updMarca(),
        bkd = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : -1,
-@@ -131,10 +130,10 @@
+@@ -131,7 +130,6 @@
      var secs = {
        ig: { t: 'Instagram', r: 'não ligado', fixa: true }, // a linha fica pronta; liga quando a nuvem ligar a conta
        imp: { t: 'Impressora', r: imp ? 'Conectada' : 'Nenhuma', h: impCard() },
@@ -44,14 +51,10 @@ diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
        seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
        av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
        sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
-+      esb: esbTeste() ? { t: 'Esboços para aprovar', r: String((ESB.lista || []).length), vai: 'esbocos' } : null, // só no LaFouch Teste
-       upd: { t: 'Atualização', r: APK.n && APK.est === 'pronto' ? 'Pronta' : upN ? (um.nome || upN) + ' pronta' : APP_NOME, al: !!upN || (APK.n && APK.est === 'pronto'), h: updCard() },
-       bk: S.nuvem && S.nuvem.rt && typeof nuvemEnxutaHtml === 'function' ? nuvemEnxutaHtml() : { t: 'Cópias e nuvem', r: bkd < 0 ? 'Nenhuma cópia' : bkd === 0 ? 'Hoje' : 'Há ' + bkd + (bkd === 1 ? ' dia' : ' dias'), al: bkd < 0 || bkd > 7, h: backupHtml().replace(/<\/section>$/, nv + '</section>') }
-     };
 diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
---- a/src/97-ajustes-lista.js	2026-12-02 15:03:00.091943657 -0300
-+++ b/src/97-ajustes-lista.js	2026-12-02 15:03:00.093667062 -0300
-@@ -2,17 +2,17 @@
+--- a/src/97-ajustes-lista.js	2026-12-02 15:12:09.426842406 -0300
++++ b/src/97-ajustes-lista.js	2026-12-02 15:12:09.428340660 -0300
+@@ -2,14 +2,13 @@
    // Cada seção é uma linha (ícone, título, resumo, seta) que abre no lugar, uma aberta por vez.
    // Ajustes organizado (aprovado 20/11 15:53) + 149i (linhas sem cartão): as linhas vêm em 3 blocos com título — a tabela AJ_BLOCOS
    // (chave → bloco) é o único lugar que diz onde cada configuração mora. Segurar a linha (0,4 s) levanta e arrasta para mudar a ordem
@@ -67,23 +70,19 @@ diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
      seg: AJ_SVG('<path d="M12 11v3M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12c0 3 .5 5 1.5 7M12 7a5 5 0 0 0-5 5M16.5 17c-.3 1.2-.8 2.3-1.5 3.3M12 17.5c0 1-.3 2.2-.8 3"/><path d="M5.2 8A8 8 0 0 1 19.6 9.5"/>'),
      av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
      sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
-+    esb: AJ_SVG('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),
-     upd: AJ_SVG('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>'),
-     bk: AJ_SVG('<path d="M6.7 18A4.5 4.5 0 0 1 6 9a6 6 0 0 1 11.7 1.5A4 4 0 0 1 17 18H6.7z"/>')
-   };
-@@ -22,7 +22,7 @@
+@@ -22,7 +21,7 @@
      // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
      AJ_BLOCOS = [
        ['Contas ligadas', ['ig', 'bk', 'sync']],
 -      ['Este aparelho', ['imp', 'tema', 'seg', 'av', 'upd']]
-+      ['Este aparelho', ['imp', 'seg', 'av', 'upd', 'esb']]
++      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
      ],
      AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
    function ajOrdem() {
 diff -ruN a/src/97-esbocos-teste.js b/src/97-esbocos-teste.js
 --- a/src/97-esbocos-teste.js	1969-12-31 20:00:00.000000000 -0400
-+++ b/src/97-esbocos-teste.js	2026-12-02 15:03:00.117023610 -0300
-@@ -0,0 +1,57 @@
++++ b/src/97-esbocos-teste.js	2026-12-02 15:12:09.549497121 -0300
+@@ -0,0 +1,66 @@
 +  // ===== ESBOÇOS NO CELULAR (ideia do dono 02/12 14:54–14:56; esboço ESBOCO) — só no LaFouch Teste =====
 +  // Cada esboço montável é publicado pelo GitHub num endereço próprio do Teste (CANAL.atualiza + 'esbocos/<id>/'), com a nuvem de
 +  // testes; a lista dos que esperam o dono fica em CANAL.atualiza + 'esbocos/lista.json'. Abrir = o Teste recarrega no endereço do
@@ -103,13 +102,9 @@ diff -ruN a/src/97-esbocos-teste.js b/src/97-esbocos-teste.js
 +  }
 +  function esbModo() {
 +    var f = $('canalFaixa');
-+    if (f) { f.textContent = 'ESBOÇO · ' + ESB.aberto.nome; f.classList.add('esb'); }
-+    if ($('esbBarra')) return;
-+    var b = document.createElement('div');
-+    b.id = 'esbBarra'; b.className = 'lfPe';
-+    b.innerHTML = '<button type="button" class="esbS" data-act="esbSair">Sair</button><button type="button" class="esbA2" data-act="esbAjuste">Pedir ajuste</button><button type="button" class="esbOk" data-act="esbAprova">Aprovar</button>';
-+    document.body.appendChild(b);
-+    document.documentElement.classList.add('esbOn');
++    if (!f) return;
++    f.classList.add('esb');
++    f.innerHTML = '<span>ESBOÇO · ' + esc(ESB.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
 +  }
 +  function renderEsbocos() {
 +    var el = $('v-esbocos');
@@ -121,29 +116,42 @@ diff -ruN a/src/97-esbocos-teste.js b/src/97-esbocos-teste.js
 +    }).join('') + '</section>' : lfVazioHtml(ICO_D.notif, 'Nenhum esboço esperando', 'Quando uma sessão termina um esboço, ele aparece aqui para o senhor abrir no celular.');
 +    el.innerHTML = h;
 +  }
-+  ACT.esbocos = function () { return ACT.view('esbocos'); };
++  ACT.esbocos = function () { return ACT.view('esbocos'); };   // o quadrado do Início
 +  ACT.esbAbre = function (id) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; };
 +  ACT.esbSair = function () { location.href = CANAL.atualiza + 'index.html'; };
-+  // aprovar volta fácil (é só a palavra do dono) → faz na hora + "Desfazer" (regras de confirmação pela consequência, S418)
-+  ACT.esbAprova = function () {
-+    var e = ESB.aberto, d = { id: e.id, aprovado: Date.now() };
-+    esbGrava(d);
-+    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { esbGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita'); } });
-+  };
-+  ACT.esbAjuste = function () {
++  // A DECISÃO é uma tarefa → a janela de baixo, como todas (regra 16): Aprovar (principal) · Pedir ajuste (etapa na mesma janela,
++  // "‹ Decidir") · Sair do esboço (só texto). Aprovar volta fácil (é a palavra do dono) → faz na hora + "Desfazer" no aviso curto (S418).
++  ACT.esbDecide = function () {
 +    var e = ESB.aberto;
-+    lfJanela({ titulo: 'Pedir ajuste', mudou: function () { var t = document.getElementById('esbTx'); return !!(t && t.value.trim()); },
++    lfJanela({ titulo: e.nome, mudou: function () { var t = document.getElementById('esbTx'); return !!(t && t.value.trim()); },
 +      monta: function (c, api) {
-+        c.innerHTML = '<div class="col" style="gap:16px;padding:0 16px 16px"><div class="hint" style="margin:0">' + esc(e.nome) + ' · ' + esc(e.onde) + '</div><textarea class="in" id="esbTx" rows="4" placeholder="O que mudar? Ex.: o título mais perto da foto"></textarea><button type="button" class="go" id="esbEnvia">Enviar</button></div>';
-+        c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; esbGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado'); };
++        var decidir = function () {
++          c.innerHTML = '<div class="col esbJn"><div class="hint">' + esc(e.onde) + ' · desde ' + esc(e.desde) + '</div>' +
++            '<button type="button" class="go" id="esbOk">Aprovar</button><button type="button" class="mini" id="esbAj">Pedir ajuste</button>' +
++            '<button type="button" class="esbSai" id="esbSai">Sair do esboço</button></div>';
++          c.querySelector('#esbOk').onclick = function () { api.fecha(); esbAprova(e); };
++          c.querySelector('#esbAj').onclick = ajuste;
++          c.querySelector('#esbSai').onclick = function () { api.fecha(); ACT.esbSair(); };
++        };
++        var ajuste = function () {
++          c.innerHTML = '<div class="col esbJn"><button type="button" class="esbVolta" id="esbVo">‹ Decidir</button>' +
++            '<textarea class="in" id="esbTx" rows="4" placeholder="O que mudar? Ex.: o título mais perto da foto"></textarea><button type="button" class="go" id="esbEnvia">Enviar</button></div>';
++          c.querySelector('#esbVo').onclick = decidir;
++          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; esbGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado'); };
++        };
++        decidir();
 +      } });
 +  };
++  function esbAprova(e) {
++    esbGrava({ id: e.id, aprovado: Date.now() });
++    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { esbGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita'); } });
++  }
 +  // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a central da Stella (NUVEM)
 +  function esbGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }
 +  esbCarrega();
 diff -ruN a/src/97-tema.js b/src/97-tema.js
---- a/src/97-tema.js	2026-12-02 15:03:00.100758843 -0300
-+++ b/src/97-tema.js	2026-12-02 15:03:00.102501206 -0300
+--- a/src/97-tema.js	2026-12-02 15:12:09.434353832 -0300
++++ b/src/97-tema.js	2026-12-02 15:12:09.435888817 -0300
 @@ -1,102 +1,7 @@
 -  // ===== Tema (Auto / Claro / Escuro): só deste aparelho; troca com a revelação em círculo (a mesma do antigo Tema do site) =====
 -  function temaVal() {
@@ -253,8 +261,8 @@ diff -ruN a/src/97-tema.js b/src/97-tema.js
 +    if (LFB && LFB.set) LFB.set({ cor: '#0f1216', escuro: true }).catch(function () {});
    } catch (e) {}
 diff -ruN a/src/99-render-persistencia.js b/src/99-render-persistencia.js
---- a/src/99-render-persistencia.js	2026-12-02 15:03:00.109365142 -0300
-+++ b/src/99-render-persistencia.js	2026-12-02 15:03:00.111124246 -0300
+--- a/src/99-render-persistencia.js	2026-12-02 15:12:09.536033891 -0300
++++ b/src/99-render-persistencia.js	2026-12-02 15:12:09.541345421 -0300
 @@ -58,6 +58,7 @@
      renderFx();
      renderHist();
@@ -264,8 +272,8 @@ diff -ruN a/src/99-render-persistencia.js b/src/99-render-persistencia.js
      saveSoon();
      // 'instant' porque o CSS tem scroll-behavior:smooth: sem isso a tela descia ao topo (render recria a página) e voltava rolando.
 diff -ruN a/www/index.html b/www/index.html
---- a/www/index.html	2026-12-02 15:03:00.122975231 -0300
-+++ b/www/index.html	2026-12-02 15:03:00.124352627 -0300
+--- a/www/index.html	2026-12-02 15:12:09.557811707 -0300
++++ b/www/index.html	2026-12-02 15:12:09.559838779 -0300
 @@ -1,9 +1,9 @@
  <!doctype html>
  <html lang="pt-BR">
@@ -305,8 +313,8 @@ diff -ruN a/www/index.html b/www/index.html
    <div id="v-vendas" class="view" hidden>
      <div class="nav uniTabs" id="uniV" role="group" aria-label="Seções de produtos" style="margin:4px 0 8px"></div>
 diff -ruN a/www/style.css b/www/style.css
---- a/www/style.css	2026-12-02 15:03:00.129970460 -0300
-+++ b/www/style.css	2026-12-02 15:03:00.131846245 -0300
+--- a/www/style.css	2026-12-02 15:12:09.780033905 -0300
++++ b/www/style.css	2026-12-02 15:12:09.785581261 -0300
 @@ -2,15 +2,6 @@
  .busy{display:inline-flex;align-items:center;gap:.5em}
  /* Layout: cabeçalho com abas de tipo, filtros, lista à esquerda, painel de venda/entrada à direita (empilha no celular). Visual escuro roxo, baseado na logo. */
@@ -388,18 +396,15 @@ diff -ruN a/www/style.css b/www/style.css
  /* botões: secundário por padrão (contorno cinza) */
  .pdB1,.bsolid{background:transparent!important;background-image:none!important;border:1px solid var(--sec-bd)!important;color:var(--fg)!important;box-shadow:none!important;text-shadow:none!important}
  /* principal = B1 */
-@@ -3146,3 +3123,14 @@
+@@ -3146,3 +3123,11 @@
  .cf418L{min-height:52px}.cf418L b{font-weight:500;font-size:16px;text-align:right;line-height:1.35}.cf418L b.r{color:var(--bad)}
  /* canal de teste (28/11): a faixa fina "TESTE · vNNN" no topo, só no "LaFouch Teste" (src/01-canal.js); não pega toque */
  #canalFaixa{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:10000;pointer-events:none;text-align:center;font-size:.6875rem;line-height:1.5;letter-spacing:.12em;font-weight:600;background:var(--fg);color:var(--bg)}
 +
-+/* ESBOÇOS NO CELULAR (só no LaFouch Teste): a faixa do canal vira "ESBOÇO · nome" em amarelo (atenção: não é a versão normal) e a barra
-+   fina de decisão fica acima da barra de baixo. Botões da família: Aprovar = principal; Pedir ajuste = secundário; Sair = só texto. */
-+#canalFaixa.esb{background:var(--warn);color:#1a1405}
-+#esbBarra{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:800;   /* abaixo da janela de baixo (900/901): a decisão abre POR CIMA da barra */
-+  display:flex;gap:8px;align-items:center;padding:8px 16px;background:var(--panel);border-top:1px solid var(--line)}
-+#esbBarra button{min-height:44px;border-radius:999px;font:500 14px/1 inherit;padding:0 16px;background:none;color:var(--fg);border:1px solid var(--line)}
-+#esbBarra .esbS{border:0;color:var(--mute);padding:0 8px}
-+#esbBarra .esbA2{margin-left:auto}
-+#esbBarra .esbOk{border-color:var(--pri-bd,var(--accent-fg));color:var(--accent-fg)}
-+html.esbOn .view{padding-bottom:128px}
++/* ESBOÇOS NO CELULAR (só no LaFouch Teste): a faixa do canal vira "ESBOÇO · nome" em amarelo (atenção: não é a versão normal),
++   com "Decidir ⌃" à direita (toque de 44 px), que abre a janela de baixo da decisão. */
++#canalFaixa.esb{background:var(--warn);color:#1a1405;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
++#canalFaixa.esb button{position:relative;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
++#canalFaixa.esb button::after{content:"";position:absolute;inset:-14px -12px}   /* a área do toque: 44 px de altura */
++.esbJn{gap:16px;padding:0 16px 16px}.esbJn .hint{margin:0}
++.esbSai,.esbVolta{border:0;background:none;color:var(--mute);font:inherit;min-height:44px;cursor:pointer}.esbVolta{align-self:flex-start;color:var(--fg);padding:0}

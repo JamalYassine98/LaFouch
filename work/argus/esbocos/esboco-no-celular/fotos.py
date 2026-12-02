@@ -20,18 +20,20 @@ def abre(pw, porta, esb=None):
     d = loja.cenario('normal'); pg.goto(base + 'version.json'); pg.evaluate(loja.POE, [loja.CHAVE, d['ls'], d['big']])
     pg.goto(base + 'index.html#test'); pg.wait_for_function('window.__LF', timeout=20000); pg.wait_for_timeout(1500)
     return b, pg
-CEN = {'hoje_ajustes': (8871, None, [('v', 'ajustes')]),
-       'ajustes': (8872, None, [('v', 'ajustes')]),
+CEN = {'hoje_inicio': (8871, None, [('v', 'inicio')]),
+       'inicio': (8872, None, [('v', 'inicio')]),
        'lista': (8872, None, [('v', 'esbocos')]),
        'aberto': (8872, LISTA[1], [('v', 'ajustes')]),
-       'aprovar': (8872, LISTA[1], [('v', 'ajustes'), ('act', 'esbAprova')]),
-       'ajuste': (8872, LISTA[1], [('v', 'ajustes'), ('act', 'esbAjuste')])}
+       'decidir': (8872, LISTA[1], [('v', 'ajustes'), ('act', 'esbDecide')]),
+       'ajuste': (8872, LISTA[1], [('v', 'ajustes'), ('act', 'esbDecide'), ('id', 'esbAj')]),
+       'aprovado': (8872, LISTA[1], [('v', 'ajustes'), ('act', 'esbDecide'), ('id', 'esbOk')])}
 out = {}
 with sync_playwright() as pw:
     for nome, (porta, esb, passos) in CEN.items():
         b, pg = abre(pw, porta, esb); E = []; pg.on('pageerror', lambda e: E.append(str(e)))
         for k, a in passos:
             if k == 'v': pg.evaluate("t=>window.__LF.setView(t)", a)
+            elif k == 'id': pg.evaluate("a=>document.getElementById(a).click()", a)
             else: pg.evaluate("a=>document.querySelector('[data-act='+a+']').click()", a)
             pg.wait_for_timeout(900)
         out[nome] = {'view': pg.evaluate("()=>__LF.S.view"), 'faixa': pg.evaluate("()=>{const f=document.getElementById('canalFaixa');return f&&f.textContent}"), 'erros': E}

@@ -3,15 +3,13 @@ Esboço: `esboco.jpg`, com 6 quadros. Mudança: `mudanca.patch` (base `base.txt`
 As fotos abrem o app em `http://lafouch-teste:<porta>/`, para o canal dizer "teste", como a casca do APK de teste.
 
 ## O que entra (só quando CANAL.nome === 'teste'; o oficial não muda nada)
-- **Ajustes › Este aparelho:** a linha "Esboços para aprovar · N ›" (lugar, `vai: 'esbocos'`).
-- **Tela `esbocos`:** "Esboços para aprovar". A lista vem de `CANAL.atualiza + 'esbocos/lista.json'`, publicado pelo GitHub com os esboços "esperando o dono" da Fila. Lista vazia = a tela vazia da família.
-- **Tocar num esboço:** o Teste vai para `CANAL.atualiza + 'esbocos/<id>/'`, a cópia montável do esboço publicada pelo GitHub, com a nuvem de testes.
-  - Lá o app acha `esboco.json` e entra no MODO ESBOÇO: a faixa do canal vira "ESBOÇO · <nome>" em amarelo.
-  - A barra fina `.lfPe` acima da barra de baixo traz três botões:
-    - **Aprovar:** faz na hora, com "Desfazer" no aviso curto (regra S418: volta fácil);
-    - **Pedir ajuste:** janela de baixo com o texto e "Enviar";
-    - **Sair:** volta ao Teste normal.
-- **Chão do aviso curto:** `chaoMede` passa a contar as barras `.lfPe`. É um lugar só: o aviso nunca fica atrás da barra.
+- Início: o QUADRADO "Esboços" (a família dos lugares: Clientes, Atacado…), com "N para aprovar" ou "nenhum esperando"; no fim da grade
+  (no celular do dono, com 5 quadrados, ele fecha a grade 3 × 2; com 6, abre a 3ª fileira). Sai dos Ajustes (uma porta só).
+- Tela `esbocos` "Esboços para aprovar": a lista de `CANAL.atualiza + 'esbocos/lista.json'`; vazia = a tela vazia da família.
+- Tocar num esboço → o Teste vai para `CANAL.atualiza + 'esbocos/<id>/'` (a cópia montável publicada pelo GitHub, nuvem de testes); lá o
+  app acha `esboco.json` → MODO ESBOÇO: a faixa do canal vira "ESBOÇO · <nome>" em amarelo com "Decidir ⌃" (toque de 44 px), que abre a
+  JANELA DE BAIXO da decisão (regra 16: tarefa): Aprovar (principal) · Pedir ajuste (etapa na mesma janela com "‹ Decidir", texto e
+  Enviar) · Sair do esboço (só texto). Aprovar faz na hora + "Desfazer" no aviso curto (S418: volta fácil). Fecha arrastando/tocando fora.
 
 ## Falta ligar (NUVEM + ESBOCO), depois da aprovação
 - `esbGrava` hoje só guarda no aparelho. Na versão real, grava em `esbocos/<id>` na nuvem de TESTES (central da Stella), e a sessão do esboço lê de lá.
