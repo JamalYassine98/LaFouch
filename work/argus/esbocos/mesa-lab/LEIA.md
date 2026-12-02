@@ -1,5 +1,5 @@
 # A MESA DE COMANDO da S.T.E.L.L.A — o laboratório (ESBOCO 02/12 09:43 — esperando o dono)
-Substitui o esboço do espaço (`../mesa-globo`, v1–v3). Pedidos do dono 09:36–09:43: a aba INTEIRA da Stella azulada (o app segue no
+Substitui o esboço do espaço (mesa-globo, v1–v3, hoje em work/obsoletos/esbocos/mesas-superadas-02-12/). Pedidos do dono 09:36–09:43: a aba INTEIRA da Stella azulada (o app segue no
 escuro, sem o claro — 09:39/09:40); em vez do espaço sideral, uma MESA DE CIENTISTA no centro com um HOLOGRAMA; o Semp e o Titan
 bem afastados do globo; a cruz NO ALTO (09:30), à frente de tudo, na cor da luz (branca), nunca muda e não é botão; os robôs virados
 para a luz (opção A). AS LINHAS TÊM PROPÓSITO (09:42–09:43, aprovadas): cada robô tem um canal no tampo até o projetor (a subida é a
