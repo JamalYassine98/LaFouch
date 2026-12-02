@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "mapa das cenas do Argus + vídeos no Flow",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/MEMORIA-PROJETO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796243359.0409353,
+   "r": "mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)"
+  },
   {
    "t": 1796238342.990681,
    "r": "Argus completa mais rápida A·B·C·D (prova 10/10)"
@@ -42,10 +42,6 @@
   {
    "t": 1796226686.6547778,
    "r": "Atalho stella-argus (GitHub, conta do teste sem chave) funcionando; recado da NUVEM lido (central aprovada 12:49)"
-  },
-  {
-   "t": 1796226135.4143486,
-   "r": "Argus: progresso ao vivo (montagem.roda_porta)"
   }
  ],
  "leu": 1796242934.0251348
