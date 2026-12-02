@@ -16,3 +16,8 @@ do comum, que causa o sentimento de ver algo incrível". Parte da Mesa aprovada 
   na altura dos robôs — saiu: a cruz desceria ao nível deles.)
 - Claro refeito: PORCELANA e ouro (núcleo perolado com borda dourada, cruz em ouro, fios em ouro e vinho finos), sem soma de luz.
 - Sem bloom: a versão "maravilhosa" de 09:26 era a sem ele (o bloom estoura a luz e lava os rostos).
+
+## v3 (dono 09:36)
+- O Semp e o Titan estavam perto demais do globo: a mesa ficou mais funda (RZ 1,85) e a luz mais alta (1,3); câmera recuada.
+- O claro: menos fios (ouro 20%, vinho 7%), sem a coluna de luz (some no fundo claro), luz branca pura atrás do globo e SOMBRAS
+  macias no tampo (embaixo do globo e de cada retrato) — no claro é a sombra que dá o 3D.
