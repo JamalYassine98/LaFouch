@@ -4,7 +4,7 @@ import * as THREE from './lib/three.module.min.js';
 export function monta(caixa, op) {
 const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = caixa.clientWidth || 390, H = caixa.clientHeight || 600; const P = 16;   // mais calmo: o ciclo emenda a cada 16 s (dono 10:23: "rápido demais")
-const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' })   // sem preserveDrawingBuffer: no celular ele trava a placa a cada quadro;
 r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(W, H); r.setClearColor(0x040a15, 1); caixa.prepend(r.domElement);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const cena = new THREE.Scene(); cena.fog = new THREE.Fog(0x040a15, 17, 30);   // a névoa só apaga o chão lá no fundo (não a mesa nem a cruz)
@@ -123,7 +123,7 @@ function canal(pA, pB, larg, cor, fora, curva) {
     fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float fora; void main(){ float borda=1.-abs(u.y-.5)*2.; float tr=fora>.5 ? step(.5,fract(u.x*28.)) : 1.; float b=(fora>.5?.4:.85)*smoothstep(0.,.5,borda)*tr; gl_FragColor=vec4(c*b, b);}' }));
   m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
 }
-const canais = [];
+const canais = [], vidas = [];
 const seats = R.map((b, i) => {
   const a = -Math.PI / 2 - Math.PI / 6 + i / 6 * Math.PI * 2;
   const chao = new THREE.Vector3(Math.cos(a) * RX * 0.8, TOPO + 0.012, Math.sin(a) * RZ * 0.8);   // onde o canal nasce, no tampo
@@ -139,6 +139,18 @@ const seats = R.map((b, i) => {
         float lado=clamp(dot(normalize(u-.5+1e-4), L)*.5+.5,0.,1.); t=t*(.72+.28*lado) + vec3(.36,.78,1.)*.16*pow(lado,3.);   // a luz azul do holograma no lado do rosto que olha para ele
         float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
   ret.position.copy(pos); cena.add(ret);
+  // A VIDA EM REPOUSO (dono 02/12 13:34; cenas aprovadas 29/11–01/12): o retrato respira em vídeo — cenas que começam e terminam no
+  // mesmo quadro neutro, sorteadas sem repetir. Dois vídeos, um para cada cena: a troca é só de textura no quadro neutro (nunca trocar
+  // o src de um vídeo, isso pisca). Só com a Stella aberta e a tela acesa; "reduzir movimento" = o retrato parado.
+  const cenas = !REDUZ && op.vida ? op.vida(b.id) : [];
+  if (cenas.length) {
+    const vs = cenas.map(u => { const v = document.createElement('video'); v.src = u; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.loop = cenas.length === 1; v.setAttribute('playsinline', ''); return v; });
+    const ts = vs.map(v => { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; return t; });
+    const vida = { vs, ts, cur: 0, toca() { const v = vs[this.cur]; if (v.paused) v.play().then(() => { ret.material.uniforms.m.value = ts[this.cur]; }).catch(() => {}); }, para() { vs.forEach(v => v.pause()); } };
+    vs.forEach((v, i) => v.addEventListener('ended', () => { if (vs.length < 2) return; let n; do { n = Math.floor(Math.random() * vs.length); } while (n === i);
+      vida.cur = n; vs[n].currentTime = 0; vs[n].play().then(() => { ret.material.uniforms.m.value = ts[n]; }).catch(() => {}); }));
+    vidas.push(vida);
+  }
   const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
   // o canal: pelo tampo até o projetor (a parte que sobe é a luz do projetor, comum a todos); grossura = assuntos abertos
   const larg = 0.018 + Math.min(b.n, 10) * 0.004;   // grossura = quantos assuntos abertos
@@ -270,7 +282,7 @@ const quadro = (t0) => { const t = t0 / RITMO;
 };
 // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
 let t0 = performance.now(), raf = 0, vivo = true;
-const anda = () => { raf = 0; if (!vivo || document.hidden || (op.ativo && !op.ativo())) return; quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
+const anda = () => { raf = 0; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
 const vis = () => { if (!document.hidden && !raf) anda(); };
 document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => anda(); pronta = true; anda();
 let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
@@ -282,6 +294,6 @@ return {
     while (pacotes.length > 12) { const v = pacotes.shift(); cena.remove(v.g); v.rasto.forEach(h => cena.remove(h)); }
     if (!raf) anda();
   },
-  destroi() { vivo = false; ro.disconnect(); if (raf) cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', vis); r.dispose(); r.domElement.remove(); }
+  destroi() { vivo = false; ro.disconnect(); vidas.forEach(v => { v.para(); v.vs.forEach(x => x.removeAttribute('src')); v.ts.forEach(t => t.dispose()); }); if (raf) cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', vis); r.dispose(); r.domElement.remove(); }
 };
 }

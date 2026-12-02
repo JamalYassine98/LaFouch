@@ -56,6 +56,19 @@ O resto foi para `work/obsoletos/esbocos/mesas-superadas-02-12/`. Backup antes: 
   - o urgente e a atenção vêm das pendências (item 3);
   - "conversando" = uma conversa real entre dois robôs.
 
+## A vida em repouso (APROVADA pelo dono 02/12 13:34: entra já, antes da IA)
+- Cada retrato respira em vídeo: as cenas "parado" e "parado 2" de cada um (aprovadas 29/11). O Argus usa o aro calmo com os olhos (01/12).
+  Os arquivos são pequenos, de 256 px e ~285 KB os onze juntos, em `arquivos/www/img/stella/vida/`.
+- As cenas começam e terminam no mesmo quadro neutro e são sorteadas sem repetir. Há dois vídeos por robô, e a troca é só de textura (nunca trocar o `src`).
+- Tocam só com a Stella aberta e a tela acesa. Com "reduzir movimento", o retrato fica parado.
+- O MESMO mecanismo recebe depois as cenas que reagem (ouvindo, pensando, contente), com a IA.
+
+## Decisões técnicas (aprovadas 02/12 12:52)
+- O 3D vem à parte (`www/mesa-lab.mjs` + `www/lib/three.module.min.js`) e só carrega ao abrir a Stella.
+- A animação para fora da tela. Sem 3D, fica a mesa parada.
+- A câmera enquadra pela LARGURA (13:29: "achatados"): a mesma proporção do v15 em qualquer altura. Ao mudar de tamanho, a cena se redesenha na hora.
+- Retratos e vídeos são arquivos do app (`www/img/stella/`), não embutidos no código. Os ids são `lulinet` e `laulinet`.
+
 ## Depois, só com a IA (112b; NÃO entra agora, e botão que não funciona não entra)
 - **Na Mesa:** falar com todos (escrito e microfone), e responde quem é do assunto, na própria Mesa.
 - **No escritório:** a conversa só com ele + Hoje · Lições · Caderno · Aulas (lição = janela de baixo com Salvar e "Apagar lição" vermelho + Voltar).
