@@ -24,3 +24,12 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
   acende de cima para baixo e o pacote vai até o robô). Os envios vêm numa FILA (1 s entre eles): nunca dois no feixe ao mesmo tempo.
 - Os pulsos pintados na linha saíram (o dado agora é o pacote que anda); a linha fica só com o que ela diz: acesa, tracejada, grossura, cor.
 - v4 (dono 10:13): o globo maior (1,4×) e o feixe de luz mais fino.
+
+## v5 (dono 10:16–10:19)
+- O globo e os robôs mais baixos (a órbita longe do texto); a nota curta, fora da linha "Todas as pendências".
+- A cor passa de mão em mão: o dado chega à mesa → a LENTE do projetor toma a cor dele → só então acende o feixe nessa cor.
+- O feixe não dá "saltos": o dado sobe como um FLUXO de pedacinhos e a Stella o COMPILA — uma faixa na cor do dado percorre a esfera de
+  baixo para cima e o que já passou fica tingido, depois volta ao azul.
+- SEIS ORBES, um por robô, na cor dele, nos três anéis: quando a Stella compila o dado de um robô, o orbe dele acende, cresce e dá um
+  impulso; fora do ar = cinza e parado (a Laulinet); urgência = halo vermelho (o Titan).
+- A fila ficou com 1,15 s entre envios; cada fase cabe antes da próxima (nunca dois no feixe nem na compilação ao mesmo tempo).
