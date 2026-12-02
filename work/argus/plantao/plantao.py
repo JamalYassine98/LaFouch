@@ -61,7 +61,7 @@ def faz(arq):
     res = {'id': pid, 'pedido': p, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}
     try:
         d, c = prepara(p.get('commit') or 'origin/main'); res['commit'] = c
-        env = dict(os.environ, ARGUS_PAUSA=os.environ['ARGUS_PAUSA'], PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ.get('PATH', ''))   # o python do Argus (com o navegador) primeiro
+        env = dict(os.environ, ARGUS_PLANTAO='1', ARGUS_PAUSA=os.environ['ARGUS_PAUSA'], PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ.get('PATH', ''))   # o python do Argus (com o navegador) primeiro
         with open(os.path.join(saida, 'rodada.log'), 'w') as log:
             t = time.time(); rc = subprocess.run([sys.executable, os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py'), modo], cwd=d, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
         res['minutos'] = round((time.time() - t) / 60, 1); res['saiu'] = rc

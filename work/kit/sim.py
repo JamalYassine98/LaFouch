@@ -6,14 +6,15 @@ mesmos nomes. Quem precisa de algo diferente diz no pedido (ex.: dpr=2, camera=T
     b = sim.navegador(pw)
     c = sim.contexto(b, 390, 844, toque=True, lingua='es-PY', camera=True)
 """
-EXE = '/opt/pw-browsers/chromium'
+import os
+# o navegador de teste: o desta máquina de trabalho se existir; no PC do dono, o que o Playwright instalou (None = o dele)
+EXE = os.environ.get('ARGUS_CHROMIUM') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None)
 # câmera e microfone de mentira e som sem toque: não atrapalham quem não usa e evitam um segundo jeito de abrir para a consulta/rosto
 ARGS = ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
 
-LETRAS = {'android': '/home/claude/lafouch/work/argus/motor/letras/android.conf'}   # as letras que um Android tem (Roboto…)
+LETRAS = {'android': os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'argus', 'motor', 'letras', 'android.conf')}   # as letras que um Android tem (Roboto…)
 def navegador(pw, letras=None):
     """letras = None (as do PC) ou 'android' (o navegador só enxerga as letras de um Android: telas de celular)."""
-    import os
     b = pw.chromium.launch(executable_path=EXE, args=ARGS, env=dict(os.environ, FONTCONFIG_FILE=LETRAS[letras]) if letras else None)
     b._letras = letras; return b
 

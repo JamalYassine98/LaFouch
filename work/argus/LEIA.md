@@ -180,7 +180,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   progresso.json para a Sala. setor_app/itens.py = o trabalho de cada item (só VÊ); setor_app/porta.py junta e decide como antes.
   O tempo com a loja cheia: um item para abrir cada tela e UM ITEM POR TOQUE (uma tela com muitos botões, como Vendas, prendia um olho
   sozinho por mais de 20 min). Prova: provas/parteA2_fila.py 10/10; porta rápida de ponta a ponta pela fila (02/12, 2 olhos aqui).
-- Palavra aposentada (limpeza.APOSENTADAS): só a palavra inteira "planta(s)" — "plantão" e "plantados" são outras palavras (11d 5/5).
+- Palavra aposentada (limpeza.APOSENTADAS): só a palavra velha inteira (a que virou "retrato"); "plantão" e "plantados" são outras palavras (11d 5/5).
 - Provas antigas que esperavam a letra 1,3× do app passaram para 1× (parte6 14/14; dono 01/12 21:01).
 - A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.
   Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).

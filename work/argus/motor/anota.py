@@ -13,6 +13,8 @@ def linha(res):
     d = ['- %s %s%s' % (e['estado'], e['etapa'], (' — ' + str(e['itens'][0])[:160]) if e['itens'] else '') for e in res['etapas'] if e['estado'] in ('FALHA', 'aviso')]
     return est, '\n'.join(d) or '- tudo ok'
 def anota(res):
+    # o plantão do PC (e a Sala) NÃO anota: quem anota é a implementadora que rodou a porta; o PC só devolve o resultado na caixa
+    if os.environ.get('ARGUS_PLANTAO'): return False, 'plantão: o resultado fica na caixa, o status não é anotado daqui'
     est, desc = linha(res)
     q = os.environ.get('LF_SESSAO') or QUEM[res['setor']]
     r = subprocess.run(['python3', os.path.join(R, 'tools', 'status.py'), 'fila', q, 'argus-porta-' + res['setor'], est, desc], cwd=R, capture_output=True, text=True)

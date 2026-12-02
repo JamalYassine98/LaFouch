@@ -9,7 +9,8 @@
 #     arquivos; (c) assuntos com nome (ASSUNTOS) definidos em mais de um arquivo — ex.: "Últimas unidades" (limite 3 no
 #     96-loja-online.js e 2 no 97-marketing.js) e o .ulin escrito 3× no www/loja/loja.html.
 import os, re, json, glob, collections
-R = '/home/claude/lafouch'; BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'limpeza_base.json')
+import selo   # onde mora o site (selo.CAT): um lugar só para os caminhos
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # o projeto onde este Argus está (aqui ou no PC); BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'limpeza_base.json')
 PASTAS_FAMILIA = ('familias', 'nucleo', 'estilo', 'cerebro', 'atualiza')
 CSS = ['www/style.css', 'www/loja/loja.html']
 ASSUNTOS = {   # assunto → expressão que acha ONDE ele é decidido (no texto ou no limite). Um assunto = um arquivo só.
@@ -212,7 +213,7 @@ def _backup(repo, de, ate):
 def provas_n(pasta=PROVAS): return sum(open(f, encoding='utf-8').read().count('ok(') for f in glob.glob(os.path.join(pasta, '*.py')))
 def confere_fase2(setor='app', repo=None, de='origin/main', ate='HEAD', testes=None, lista=LISTA, cob=COB, base=None, aperta=True):
     """(falhas, resumo). testes = o total de testes do tests/run.py desta rodada (None = não rodou nesta rodada)."""
-    repo = repo or (R if setor == 'app' else '/home/claude/catalogo'); base = base or BASE
+    repo = repo or (R if setor == 'app' else selo.CAT); base = base or BASE
     de_sha = _git(repo, 'rev-parse', de).strip(); ate_sha = _git(repo, 'rev-parse', ate).strip(); F = []
     C = apagados(repo, de_sha, ate_sha, setor); cortou = C['funcoes'] or C['seletores'] or C['arquivos']
     if cortou:

@@ -7,8 +7,8 @@
 #   PT e ES (o idioma vem do aparelho, como para um cliente de verdade).
 import os, sys, json, copy, subprocess, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import abrir, aparelhos, esboco, loja
-CAT = '/home/claude/catalogo'
+import abrir, aparelhos, esboco, loja, selo
+CAT = selo.CAT
 BASE_1A_RETRATO = 'ef883de'   # o site original de 19/11 (antes de quebrar em 20/11): base da 1ª retrato do site (SITE 24/11 21:06)
 LOJA = os.path.join(A, 'dados', 'site_loja_normal.json')   # cópia da loja do site (formato do /dados/inicio.json), congelado
 # temática → como o site a escolhe (config/site.evento): sem = nenhuma; bf-quase = a semana antes da Black Friday (classe bfq);

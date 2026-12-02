@@ -3,7 +3,7 @@
 # O publicar do app e do site confere o selo do mesmo commit. Sem selo, não publica. (Ligação no publicar: Parte 8, com o dono.)
 import os, json, subprocess, time, sys
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A)); D = os.path.join(A, 'selos')
-CAT = '/home/claude/catalogo'
+CAT = os.environ.get('ARGUS_CATALOGO') or os.path.join(os.path.dirname(R), 'catalogo')   # o site mora ao lado do projeto (ou onde o PC disser)
 REPO = {'app': (R, ['src', 'www', 'build.js']), 'site': (CAT, [])}   # o repositório de cada setor e o que não pode estar mexido fora do commit
 def commit(setor='app'): return subprocess.run(['git', '-C', REPO[setor][0], 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
 def sujo(setor='app'):
