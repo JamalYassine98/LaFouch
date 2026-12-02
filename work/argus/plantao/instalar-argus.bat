@@ -8,8 +8,11 @@ set "CAIXA=%USERPROFILE%\Downloads\argus-caixa"
 echo.
 echo  Instalando o Argus de plantao... (uns 5 a 10 minutos na primeira vez)
 echo.
-wsl -d Ubuntu -- true >nul 2>&1 || (echo  O Ubuntu do WSL nao foi encontrado. Avise o Claude. & pause & exit /b 1)
-for /f "delims=" %%u in ('wsl -d Ubuntu -- whoami') do set "UU=%%u"
+rem acha o Ubuntu pelo proprio usuario dele (o mesmo "wsl -d Ubuntu -- whoami" que responde no PowerShell)
+set "UU="
+for /f "delims=" %%u in ('wsl -d Ubuntu -- whoami 2^>nul') do set "UU=%%u"
+if not defined UU (echo  O Ubuntu do WSL nao respondeu. Tire um print desta janela e mande para o Claude. & pause & exit /b 1)
+echo  Ubuntu encontrado (usuario %UU%).
 for /f "delims=" %%p in ('wsl -d Ubuntu -- wslpath -a "%AQUI:~0,-1%"') do set "PAC=%%p"
 for /f "delims=" %%c in ('wsl -d Ubuntu -- wslpath -a "%CAIXA%"') do set "CXW=%%c"
 if not exist "%CAIXA%" mkdir "%CAIXA%"
