@@ -10,7 +10,7 @@ import os
 # o navegador de teste: o desta máquina de trabalho se existir; no PC do dono, o que o Playwright instalou (None = o dele)
 EXE = os.environ.get('ARGUS_CHROMIUM') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None)
 # câmera e microfone de mentira e som sem toque: não atrapalham quem não usa e evitam um segundo jeito de abrir para a consulta/rosto
-ARGS = ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+ARGS = ['--no-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
 
 LETRAS = {'android': os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'argus', 'motor', 'letras', 'android.conf')}   # as letras que um Android tem (Roboto…)
 def navegador(pw, letras=None):

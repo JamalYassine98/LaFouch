@@ -29,10 +29,23 @@ def roda_porta(d, setor, modo, saida, env=None, python=None):
         t = time.time()
         # -u: a porta escreve linha a linha. Cada linha vai para o rodada.log E para a saída deste programa, com os minutos na frente:
         # no PC ela cai no plantao.log, na nuvem no registro do Google — dá para acompanhar a rodada AO VIVO (dono 02/12 12:41).
-        p = subprocess.Popen([python, '-u', os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py'), modo], cwd=d, env=env,
+        # a porta roda com o "onde estou" ligado: se ficar CALADA por 5 min, o vigia pede e ela escreve onde cada parte do programa
+        # está parada (02/12: a rodada da nuvem travava sem dizer onde). Não muda nada na conferência; só fala.
+        porta = os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py')
+        p = subprocess.Popen([python, '-u', '-c', 'import faulthandler, signal, runpy, sys; faulthandler.register(signal.SIGUSR1, all_threads=True); '
+                              'sys.argv = [%r, %r]; runpy.run_path(%r, run_name="__main__")' % (porta, modo, porta)], cwd=d, env=env,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        ult = [time.time()]
+        def vigia():
+            import signal
+            while p.poll() is None:
+                time.sleep(20)
+                if p.poll() is None and time.time() - ult[0] > 300:
+                    print('[argus %s %s · %4.1f min] calada há 5 min — onde ela está:' % (setor, modo, (time.time() - t) / 60), flush=True)
+                    ult[0] = time.time(); p.send_signal(signal.SIGUSR1)
+        import threading; threading.Thread(target=vigia, daemon=True).start()
         for linha in p.stdout:
-            log.write(linha); log.flush()
+            ult[0] = time.time(); log.write(linha); log.flush()
             print('[argus %s %s · %4.1f min] %s' % (setor, modo, (time.time() - t) / 60, linha.rstrip()), flush=True)
         rc = p.wait()
     res['minutos'] = round((time.time() - t) / 60, 1); res['saiu'] = rc
