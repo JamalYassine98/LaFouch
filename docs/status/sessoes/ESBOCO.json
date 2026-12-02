@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Esboços da noite: Fase A do Argus novo + laboratório (dono 02/12 00:48)",
+ "arquivos": [
+  "work/argus/esbocos/argus-novo-fase-a",
+  "work/argus/esbocos/laboratorio"
+ ],
  "ultimas": [
   {
    "t": 1796179263.7174988,
@@ -44,5 +47,5 @@
    "r": "aro de descanso do Argus aprovado e guardado; teste do aro girando (12 créditos)"
   }
  ],
- "leu": 1796178846.9556546
+ "leu": 1796183301.4791336
 }
