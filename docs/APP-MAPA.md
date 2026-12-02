@@ -120,7 +120,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 ### Ajustes
 | Tela | Último aprovado | Estado | Desvio |
 |---|---|---|---|
-| Ajustes | 46d (`work/s435/switch/esboco_46d_ajustes.jpg`) + 89a: Contas ligadas e Este aparelho. **Instagram sem ⌄ FICA** (linha só de estado; "por enquanto não faz nada porque não tenho Instagram", dono 25/11 08:13 e 09:55) | v633 | — |
+| Ajustes | 46d (`work/s435/switch/esboco_46d_ajustes.jpg`) + 89a: Contas ligadas e Este aparelho. **Instagram sem ⌄ FICA** (linha só de estado; "por enquanto não faz nada porque não tenho Instagram", dono 25/11 08:13 e 09:55) + **sem Tema, o app só no escuro (APROVADO 02/12 12:02)**: sai a linha "Tema" e todo o claro · `work/argus/esbocos/ajustes-sem-tema/` (esboco.jpg + mudanca.patch + COMO-FAZER.md) | v633 (sem Tema: a implementar) | — |
 | Cópias e nuvem (aberta) | 82 (campos) + 86 v2 (linhas) | v632/v633 | **D06** |
 | Janela "Arquivo de backup" | esboço `work/argus/esbocos/backup-janela/` (29/11: Exportar e Importar em linhas; sai o Voltar no tempo enxertado) | esboço pronto — esperando o dono (Fila 111) | **D06** |
 | Segurança, Atualização | 83, 86 v2 | v632 | D06 (4e, 4f) |
