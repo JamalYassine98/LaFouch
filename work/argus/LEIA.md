@@ -193,3 +193,11 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   "não sei"/pouca certeza/sem chave/sem crédito/fora do ar; soma o gasto do Claude (preços de 02/12) e avisa em 80% do crédito; avisa
   chave vencendo (≤ 15 dias); NUNCA mexe no selo. Config sem segredo em ~/.argus/escada.json; chaves só nas variáveis do PC.
   Prova: provas/parteA6_escada.py 13/13 (servidores de mentira, nada gasto).
+
+## 02/12 · completa mais rápida, sem conferir menos (A·B·C·D, dono 15:56–16:02) · prova `provas/parteA7_completa_rapida.py` 10/10
+- A: o Android (GitHub hoje; PC/Test Lab depois — D3) é disparado logo depois da autoprova e juntado na etapa dele ("a máquina de lavar").
+- B: a lógica (`tests/run.py`) e o passeio do explorador começam junto, em processos próprios (`_fundo`, `PASSEIO`), e são juntados nas etapas deles.
+- C: `setor_app/modos.TEMAS` = os temas que o APP do commit tem (`temas_do_app`: o claro no CSS ou não). O comparador e o Android só conferem esses.
+- D: cada etapa anota `min` (os minutos desde a anterior).
+- O 401 min de 01/12 foi do Argus ANTES da fila com olhos (Fase A2). A 1ª completa pela fila ainda não rodou.
+- Regras do Android aprovadas (ainda a ligar no `emulador.py` quando sairmos do GitHub): o celular do dono (quando ele abre o teste) → PC → Test Lab virtual → Test Lab físico só na completa para o oficial, versão nova, no grátis (regra 19).

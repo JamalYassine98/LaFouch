@@ -31,7 +31,7 @@ def compara_tudo(destino, retratos_dir, gravar=False):
         if fora: out['faltou'].append('%s: o app recebeu resposta da internet de fora (%s) — os números não são os da loja de teste; a rodada deste tema não vale' % (os.path.basename(f).split('-')[0], ', '.join(fora)))
     for pf in sorted(glob.glob(os.path.join(retratos_dir, '*.json'))):
         pl = json.load(open(pf)); novos = set()
-        for tema in ('claro', 'escuro'):
+        for tema in modos.TEMAS:
             for letra in [str(l) for l in modos.LETRAS]:
                 f = os.path.join(destino, tema, '%s-%s-%s.json' % (pl['id'], tema, letra))
                 if not os.path.exists(f): out['faltou'].append('%s · %s · letra %s' % (pl['tela'], tema, letra)); continue

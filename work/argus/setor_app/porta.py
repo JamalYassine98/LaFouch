@@ -8,8 +8,23 @@ A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dir
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
 import fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
+_RELOGIO = [time.time()]   # D (dono 02/12 15:56): quanto cada etapa levou — a próxima demora se vê na hora, sem achismo
 def _etapa(E, nome, estado, itens=()):
-    E.append({'etapa': nome, 'estado': estado, 'itens': list(itens)}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else ''), flush=True)
+    agora = time.time(); mi = round((agora - _RELOGIO[0]) / 60, 1); _RELOGIO[0] = agora
+    E.append({'etapa': nome, 'estado': estado, 'itens': list(itens), 'min': mi}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else '') + '  · %s min' % mi, flush=True)
+# A e B (dono 02/12 15:56–16:02): o que não precisa dos olhos daqui começa NO COMEÇO, em paralelo, e é juntado na sua etapa —
+# a lógica (tests/run.py) e o passeio do explorador em processos próprios; o Android no GitHub ("a máquina de lavar").
+# Conferem exatamente o mesmo de antes; só deixam de esperar a vez. Processo próprio = nada de navegador dividido entre linhas.
+def _fundo(nome, cmd):
+    os.makedirs('/tmp/argus', exist_ok=True); out = '/tmp/argus/fundo_app_%s.txt' % nome
+    return subprocess.Popen(cmd, cwd=R, stdout=open(out, 'w'), stderr=subprocess.STDOUT, text=True), out
+PASSEIO = ("import sys, json; sys.path[:0] = [%r, %r]; import explorador; from playwright.sync_api import sync_playwright\n"
+           "with sync_playwright() as pw: X = explorador.explora(pw, profundidade=2, max_toques=400, porta=int(sys.argv[1]))\n"
+           "X['cobertura'] = [[list(k), v] for k, v in X['cobertura'].items()]; json.dump(X, open(sys.argv[2], 'w'), ensure_ascii=False)")
+def _passeio_fim(p, out, js):
+    p.wait()
+    if not os.path.exists(js): raise SystemExit('o passeio não terminou: ' + open(out).read()[-300:])
+    X = json.load(open(js)); X['cobertura'] = {tuple(k): v for k, v in X['cobertura']}; X['erros'] = [tuple(e) for e in X['erros']]; return X
 def retratos_validos():
     P = []
     for f in sorted(os.listdir(retrato.P_APP)) if os.path.isdir(retrato.P_APP) else []:
@@ -32,13 +47,16 @@ def roda(modo='rapida', so_telas=None):
         # 0 autoprova: se o Argus não enxerga, nada do resto vale
         ok, ap = autoprova.roda(pw, nav, antiga=completa)
         _etapa(E, 'autoprova (o Argus ainda enxerga)', 'ok' if ok else 'FALHA', ['%s: %s' % (n, 'visto' if v else 'NÃO VISTO') for n, v in ap])
-        # 1 lógica
-        r = subprocess.run(['python3', 'tests/run.py'], cwd=R, capture_output=True, text=True, timeout=3600) if completa else None; TESTES = None
-        if r is None: _etapa(E, 'lógica do app (tests/run.py)', 'não rodou', ['só na rodada completa'])
-        else:
-            fim = (r.stdout.strip().splitlines() or ['?'])[-1]
-            import re as _re; _m = _re.search(r'/(\d+) testes', fim); TESTES = int(_m.group(1)) if _m else None   # o total, para a catraca dos testes (limpeza FASE 2)
-            _etapa(E, 'lógica do app (tests/run.py)', 'ok' if r.returncode == 0 else 'FALHA', [fim])
+        # 1 a lógica e o passeio começam aqui, em paralelo (A·B); o Android também
+        FUNDO = {}; pasta = os.path.relpath(retrato.P_APP, R) if os.path.abspath(retrato.P_APP).startswith(R + os.sep) else None
+        if completa:
+            FUNDO['logica'] = _fundo('logica', ['python3', 'tests/run.py'])
+            jp = '/tmp/argus/fundo_app_passeio.json'
+            if os.path.exists(jp): os.remove(jp)
+            FUNDO['passeio'] = _fundo('passeio', [sys.executable, '-c', PASSEIO % (os.path.join(A, 'motor'), os.path.join(A, 'setor_app')), str(abrir.porta_hoje()), jp]) + (jp,)
+            if pasta and any(v == 'aprovada' for _, v in retratos_validos()):
+                try: ref, c = emulador.sobe_versao(); FUNDO['android'] = emulador.dispara(pasta, ref)
+                except SystemExit as e: FUNDO['android_erro'] = str(e)
         # 1b a versão montada: um número nos 4 lugares e o build em dia (D00, 29/11) — rápida e completa
         ver = versao.confere(R)
         _etapa(E, 'versão montada (app.js = sw.js = version.json = novidades.json, build em dia)', 'FALHA' if ver else 'ok', ver)
@@ -65,9 +83,9 @@ def roda(modo='rapida', so_telas=None):
         it = ['%s: %s' % (pl['tela'], m) for pl, m in nao if m]; apr = [pl for pl, m in nao if not m]
         # o comparador primeiro (a rápida escolhe as telas dos toques e do medidor pelo que ele achar); o que mais quebrou antes vai na frente
         apr = escolha.ordena('app', apr)
-        r = F([(['compara', pl['id'], tm], 'itens:comparador', [pl['id'], tm]) for pl in apr for tm in pl['temas']])
+        r = F([(['compara', pl['id'], tm], 'itens:comparador', [pl['id'], tm]) for pl in apr for tm in pl['temas'] if tm in modos.TEMAS])   # C: só os temas que o app tem
         for pl in apr:
-            for tm in pl['temas']:
+            for tm in [t for t in pl['temas'] if t in modos.TEMAS]:
                 D = _r(r, ['compara', pl['id'], tm], [])
                 if isinstance(D, str): it.append('%s (%s): %s' % (pl['tela'], tm, D)); difs.add((pl['id'], tm)); continue
                 it += ['%s (%s): %s %s' % (pl['tela'], tm, a, b) for a, b, *_ in D]
@@ -168,7 +186,7 @@ def roda(modo='rapida', so_telas=None):
         escolha.anota('app', com, apr, difs)   # o que quebrou nesta rodada vai na frente da próxima
         # 7 mapa e código morto (completa)
         if completa:
-            X = explorador.explora(pw, profundidade=2, max_toques=400)
+            X = _passeio_fim(*FUNDO['passeio'])   # B: o passeio correu em paralelo desde o começo
             M = explorador.mapa(X['lugares'], retrato.P_APP); sem = [n for n, v in M.items() if v[1] != 'aprovada']
             # os lugares que já existiam em 28/11 (passeio da FASE 1) e ficaram fora do mapa aprovado são aviso; lugar NOVO sem retrato é falha
             hoje = set(json.load(open(os.path.join(A, 'retratos', 'lotes', 'lote2_lugares.json'))))
@@ -190,6 +208,18 @@ def roda(modo='rapida', so_telas=None):
             # os dados guardados pela versão publicada abrem iguais na versão nova
             D, velha = migracao.confere(pw)
             _etapa(E, 'dados de hoje abrem na versão nova (desde %s)' % velha[:9], 'FALHA' if D else 'ok', ['%s: %s na publicada → %s na nova' % x for x in D])
+        # 1 lógica (B: começou junto da autoprova; aqui só se espera o fim)
+        r = None; TESTES = None
+        if completa:   # B: começou junto com a porta (FUNDO['logica']); aqui só se espera o fim dela
+            p, out = FUNDO['logica']
+            try: p.wait(timeout=3600)
+            except subprocess.TimeoutExpired: p.kill(); p.wait()
+            r = subprocess.CompletedProcess(p.args, p.returncode, open(out).read(), '')
+        if r is None: _etapa(E, 'lógica do app (tests/run.py)', 'não rodou', ['só na rodada completa'])
+        else:
+            fim = (r.stdout.strip().splitlines() or ['?'])[-1]
+            import re as _re; _m = _re.search(r'/(\d+) testes', fim); TESTES = int(_m.group(1)) if _m else None   # o total, para a catraca dos testes (limpeza FASE 2)
+            _etapa(E, 'lógica do app (tests/run.py)', 'ok' if r.returncode == 0 else 'FALHA', [fim])
         nav.close()
     # 7b limpeza (FASE 1, 28/11): função/ação 2×, "!important", arquivo fora de família, cor/px soltos, UMA REGRA SÓ POR ASSUNTO — nada pode piorar
     import limpeza
@@ -206,11 +236,11 @@ def roda(modo='rapida', so_telas=None):
         aqui = seguranca.funcoes_aqui(); gh = seguranca.no_github() if completa else None; F, AV = seguranca.resumo(aqui, gh)
         _etapa(E, 'segurança (setor NUVEM%s)' % (': emulador do Firebase + funções' if completa else ': funções, aqui'), 'FALHA' if F else 'ok', F + AV)
     except SystemExit as e: _etapa(E, 'segurança (setor NUVEM)', 'FALHA', ['não rodou: %s' % e])
-    pasta = os.path.relpath(retrato.P_APP, R) if os.path.abspath(retrato.P_APP).startswith(R + os.sep) else None
     if completa and apr and not pasta: _etapa(E, 'Android emulado', 'FALHA', ['não conferido: os retratos não estão no repositório'])
     elif completa and apr:   # 9 o Android emulado (GitHub): a MESMA versão, no tamanho do celular do dono, letras de verdade, claro e escuro
         try:
-            ref, c = emulador.sobe_versao(); rid = emulador.dispara(pasta, ref); fim = emulador.espera(rid)
+            if 'android_erro' in FUNDO: raise SystemExit(FUNDO['android_erro'])
+            rid = FUNDO['android']; fim = emulador.espera(rid)   # A: ligado no começo da porta; aqui só se espera e junta
             r = emulador.compara_tudo(emulador.busca(), retrato.P_APP)
             from playwright.sync_api import sync_playwright
             with sync_playwright() as pw: let = emulador.letra_igual(pw, emulador.busca(), retrato.P_APP)   # a letra grande do simulador = a do Android
