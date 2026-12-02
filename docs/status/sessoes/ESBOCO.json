@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796229484.9443,
+   "r": "Mesa montável: vida em repouso + câmera pela largura"
+  },
+  {
    "t": 1796228916.8317127,
    "r": "Mesa montável parte 2 pronta (esperando o dono)"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796223774.5379837,
    "r": "app só escuro aprovado: guardado (mapa, memória, lista viva, regras), Fila IMPLEMENTAR, recado à APP"
-  },
-  {
-   "t": 1796223315.2134356,
-   "r": "Esboço Ajustes sem Tema pronto (esperando o dono); recado da NUVEM (Stella parte 1) lido"
   }
  ],
  "leu": 1796226676.143138
