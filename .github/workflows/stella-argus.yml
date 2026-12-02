@@ -6,10 +6,11 @@ name: Stella - Argus na nuvem (subir, rodar, ver)
 #   subir = monta a imagem e atualiza o trabalho (work/argus/nuvem/sobe.sh)
 #   rodar = começa uma rodada (setor, modo, commit) e mostra o progresso até o fim
 #   ver   = mostra como está uma rodada (execucao) e as últimas linhas dela
+#   parar = cancela uma rodada (execucao) que travou
 on:
   workflow_dispatch:
     inputs:
-      acao: { description: 'subir | rodar | ver', required: true, default: 'ver' }
+      acao: { description: 'subir | rodar | ver | parar', required: true, default: 'ver' }
       setor: { description: 'app | site', required: false, default: 'app' }
       modo: { description: 'rapida | completa', required: false, default: 'rapida' }
       commit: { description: 'commit ou ramo a conferir', required: false, default: 'main' }
@@ -54,6 +55,9 @@ jobs:
         run: |
           E=$(gcloud run jobs execute $JOB --region $REG --project $P --args="${{ inputs.setor }},${{ inputs.modo }},${{ inputs.commit }}" --format='value(metadata.name)')
           echo "RODADA: $E"; bash work/argus/nuvem/acompanha.sh "$E"
+      - name: Parar
+        if: inputs.acao == 'parar'
+        run: gcloud run jobs executions cancel "${{ inputs.execucao }}" --region $REG --project $P -q
       - name: Ver
         if: inputs.acao == 'ver'
         run: |
