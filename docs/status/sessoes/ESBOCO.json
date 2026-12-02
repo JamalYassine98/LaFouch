@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "Inventário Stella: Sala só escuro + Fila 134",
+ "agora": "Inventário Stella: comunicação com nomes atuais + Argus na visita",
  "arquivos": [
-  "work/argus/esbocos/argus-sala/index.html"
+  "docs/APP-MAPA.md"
  ],
  "ultimas": [
   {

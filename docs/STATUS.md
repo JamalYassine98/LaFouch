@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Inventário Stella: Sala só escuro + Fila 134 | work/argus/esbocos/argus-sala/index.html |
+| ESBOCO | Inventário Stella: comunicação com nomes atuais + Argus na visita | docs/APP-MAPA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
