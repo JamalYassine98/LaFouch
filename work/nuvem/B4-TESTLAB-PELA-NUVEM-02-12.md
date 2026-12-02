@@ -1,4 +1,4 @@
-# B4 · Test Lab chamado pela nuvem (parte 3) · 02/12/2026 · ESPERANDO O DONO
+# B4 · Test Lab chamado pela nuvem (parte 3) · 02/12/2026 · APROVADO pelo dono 02/12 13:22
 
 Objetivo: o Android de verdade com o PC desligado, sem o GitHub e só no grátis (regra 19). Hoje o Test Lab é chamado pelo robô do
 GitHub `teste-celular.yml`, no projeto **lafouch-teste**: teste de instrumentação, aparelho físico escolhido sozinho, 25 min no máximo.
@@ -40,3 +40,6 @@ O B4 leva esse mesmo teste para a nuvem. Nada é publicado sem o dono.
 ## O dono decide
 - **Físico ou virtual primeiro?** Recomendo começar pelo **virtual** (60 min por dia, mais folga) para conferir as telas. O
   **físico** (30 min) fica para a prova final antes de publicar, porque é o que mais parece com o seu celular.
+
+## Aprovado (dono 02/12 13:22): a escada do Android
+1. o celular do dono (teste ao vivo, quando ele abre a sala) → 2. o Android emulado no PC (quando ligado) → 3. Test Lab VIRTUAL (60 min/dia) → 4. Test Lab FÍSICO (30 min/dia, aparelho de verdade do Google; prova final antes de publicar). O Argus escolhe o primeiro disponível; o grátis do Google só quando o PC está fora.
