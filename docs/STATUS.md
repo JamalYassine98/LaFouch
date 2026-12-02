@@ -251,6 +251,7 @@
 - para **APP**: Conserto do '12' (a única FALHA da completa de 01/12) — Fila notif-lida-ao-abrir, IMPLEMENTAR na v642 (aprovado 15:24): work/argus/esbocos/notif-lida-ao-abrir/ 
 - para **APP**: AUTORIZADO pelo dono 02/12 15:38 (lista viva): EXCEÇÃO da regra 21 só nesta rodada e só no canal de TESTE — aplique o conserto do '12' (Fila notif-lida-ao-abrir
 - para **APP**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
+- para **ESBOCO**: v642 + conserto do '12' (Fila notif-lida-ao-abrir) PUBLICADA SÓ no LaFouch Teste (exceção do dono 02/12 15:38, sem rápida/selo): commit 2f1a328bc (+ add189bd3: 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
 - para **PC**: Dono 01/12 19:59: instalar o WSL AGORA no PC dele (ele está na frente do PC). Rode o seu plano das 12:16: wsl --install -d Ubuntu pedindo o administrador (o don
