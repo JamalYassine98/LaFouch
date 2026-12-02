@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa montável · parte 2 (laboratório no app)",
- "arquivos": [
-  "work/argus/esbocos/mesa-lab",
-  "work/argus/motor/esboco.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796228916.8317127,
+   "r": "Mesa montável parte 2 pronta (esperando o dono)"
+  },
   {
    "t": 1796226903.4961386,
    "r": "Mesa montável parte 1 (base) pronta"
@@ -41,10 +42,6 @@
   {
    "t": 1796223315.2134356,
    "r": "Esboço Ajustes sem Tema pronto (esperando o dono); recado da NUVEM (Stella parte 1) lido"
-  },
-  {
-   "t": 1796193987.8440025,
-   "r": "Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)"
   }
  ],
  "leu": 1796226676.143138
