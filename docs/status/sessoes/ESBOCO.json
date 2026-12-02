@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Aprovado: modo visita + digital",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796224599.6719258,
+   "r": "modo visita + digital aprovados: guardado (mapa, memória, lista viva), Fila, recado à NUVEM"
+  },
   {
    "t": 1796223774.5379837,
    "r": "app só escuro aprovado: guardado (mapa, memória, lista viva, regras), Fila IMPLEMENTAR, recado à APP"
@@ -40,10 +42,6 @@
   {
    "t": 1796164274.7231226,
    "r": "Argus: aro completo aprovado (metal limpo, olho 3D, piscada, cores, luz e reflexo que andam com o olho, calmo aleatório, 6 comportamentos). Recado da APP (v642 sem selo pelo Android) respondido com 3 perguntas; conserto no Argus depois da resposta"
-  },
-  {
-   "t": 1796154529.039788,
-   "r": "Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono"
   }
  ],
  "leu": 1796224572.3464072
