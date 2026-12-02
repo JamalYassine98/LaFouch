@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella parte 1: desenho + medir uso diário",
+ "arquivos": [
+  "tools/medir-uso.py",
+  ".github/workflows/medir-uso.yml",
+  "work/nuvem"
+ ],
  "ultimas": [
   {
    "t": 1796073727.2877276,
@@ -44,5 +48,5 @@
    "r": "Passos do projeto lafouch-teste mandados à IDEIAS (work/nuvem/PASSOS-CRIAR-LAFOUCH-TESTE.md). Nada implementado (pausa)."
   }
  ],
- "leu": 1796073326.9682903
+ "leu": 1796222722.3523445
 }
