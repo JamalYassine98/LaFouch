@@ -91,6 +91,7 @@ const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, t
   fragmentShader: 'varying vec2 u; uniform float t; uniform vec3 c; void main(){ float l=0.5+0.5*sin(u.y*90.-t*6.); float a=(1.-u.y)*.22*(.75+.25*l)*(.6+.4*sin(u.x*6.2832*8.)); gl_FragColor=vec4(c, a*(.4+.6*(1.-u.y)));}' }));
 cone.position.y = TOPO + ALT / 2; cena.add(cone);
 // ── O HOLOGRAMA: o globo de luz azul, com linhas de varredura e o tremor leve de holograma ──
+const GLOBO = 1.4;   // o globo maior (dono 10:13)
 const holo = new THREE.Group(); holo.position.copy(CENTRO); cena.add(holo);
 const scan = (op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
   uniforms: { t: { value: 0 }, c: { value: AZUL }, k: { value: op } },
@@ -175,11 +176,11 @@ const seats = R.map((b, i) => {
 });
 // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
 const conversa = canal(seats[1].chao.clone(), seats[5].chao.clone(), 0.009, new THREE.Color(0x9fe0ff), false, 0.55); canais.push(conversa);
-// O FEIXE DE LUZ (dono 09:52–10:07): não é tiro nem fio sempre ligado — quando um dado chega à mesa central, um FEIXE largo e suave
+// O FEIXE DE LUZ, fino (dono 09:52–10:13): não é tiro nem fio sempre ligado — quando um dado chega à mesa central, um FEIXE largo e suave
 // acende de baixo para cima até o globo, na cor do dado; o dado sobe dentro dele no mesmo ritmo da linha e, ao chegar, o feixe se
 // apaga devagar. A ordem do dono acende o feixe de cima para baixo. Como os envios vêm em fila, só há um feixe por vez.
-const BASE = TOPO + 0.07, TOPO_H = CENTRO.y - 0.42;   // da lente do projetor até a base do globo
-const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.09, TOPO_H - BASE, 48, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
+const BASE = TOPO + 0.07, TOPO_H = CENTRO.y - 0.42 * GLOBO;   // da lente do projetor até a base do globo
+const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.035, TOPO_H - BASE, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
   uniforms: { c: { value: new THREE.Color() }, ate: { value: 0 }, de: { value: 0 }, k: { value: 0 } },
   vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float ate, de, k; void main(){ float dentro=smoothstep(de-.08,de,u.y)*(1.-smoothstep(ate,ate+.08,u.y)); float frente=smoothstep(.0,.5,1.-abs(u.x-.5)*2.); gl_FragColor=vec4(c*1.4, k*dentro*(.18+.32*frente));}' }));
@@ -217,7 +218,7 @@ window.quadro = (t) => {
   const w = (k) => (t / P) * Math.PI * 2 * k;
   holo.position.y = CENTRO.y + Math.sin(w(1)) * 0.02;
   const tremor = 1 + (Math.sin(t * 31) * Math.sin(t * 7.3) > 0.93 ? 0.03 : 0);   // o tremor raro de holograma
-  holo.scale.setScalar(tremor);
+  holo.scale.setScalar(tremor * GLOBO);
   fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
   aneis.forEach((o, i) => { const a = w(i ? -1 : 1) + i * 2; o.b.position.set(Math.cos(a) * o.rr, Math.sin(a) * o.rr, 0); o.o.rotation.y = w(1) * 0.125 * (i + 1); });
   [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;

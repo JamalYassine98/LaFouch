@@ -23,3 +23,4 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
   na cor do dado; o dado sobe dentro dele no mesmo ritmo e, ao chegar, o feixe se apaga devagar. A ordem do dono faz o contrário (o feixe
   acende de cima para baixo e o pacote vai até o robô). Os envios vêm numa FILA (1 s entre eles): nunca dois no feixe ao mesmo tempo.
 - Os pulsos pintados na linha saíram (o dado agora é o pacote que anda); a linha fica só com o que ela diz: acesa, tracejada, grossura, cor.
+- v4 (dono 10:13): o globo maior (1,4×) e o feixe de luz mais fino.
