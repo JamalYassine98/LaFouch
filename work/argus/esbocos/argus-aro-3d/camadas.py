@@ -296,18 +296,28 @@ RETRATO = AQUI.parent / 'mesa-stella/retratos/169/argus-sem-aro.jpg'
 RET_DESC = AQUI.parent / 'mesa-stella/retratos/169/argus-descanso.jpg'
 
 
-def cabeca():
-    """o retrato sem aro e o quanto de cada ponto é fundo (1) ou Argus (0): o retrato comparado com o fundo
-    vazio que o Flow fez (01/12). O aro passa todo atrás da cabeça, como no design original."""
-    I = np.asarray(Image.open(RETRATO).convert('RGB')).astype(np.float32)
-    B = np.asarray(Image.open(SAIDA / 'fundo_flow.png').convert('RGB')).astype(np.float32)
+def fundo_vazio():
+    return np.asarray(Image.open(SAIDA / 'fundo_flow.png').convert('RGB')).astype(np.float32)
+
+
+def mascara(I, B=None):
+    """o quanto de cada ponto de uma imagem do Argus é fundo (1) ou Argus (0): a imagem comparada com o fundo
+    vazio (01/12). Um lugar só: o retrato parado e cada quadro dos vídeos do rosto usam esta. Nos vídeos, B é o
+    fundo do PRÓPRIO vídeo (a luz atrás da cabeça muda de vídeo para vídeo), medido em rosto.fundo_do_video."""
+    if B is None: B = fundo_vazio()
     dif = nd.gaussian_filter(np.abs(I - B).max(2), 1.0)
     fundo = np.clip(1 - (dif - 6) / 16, 0, 1)
     # dentro da silhueta (o Argus inteiro, buracos fechados) é sempre Argus: cabelo escuro perto da cor do fundo
     # não deixa o aro aparecer através. Só a borda fica suave, para o cabelo continuar natural.
     corpo = nd.binary_erosion(nd.binary_fill_holes(nd.binary_closing(dif > 12, iterations=4)), iterations=3)
     fundo[corpo] = 0
-    return I, fundo
+    return fundo
+
+
+def cabeca():
+    """o retrato sem aro e a máscara dele. O aro passa todo atrás da cabeça, como no design original."""
+    I = np.asarray(Image.open(RETRATO).convert('RGB')).astype(np.float32)
+    return I, mascara(I)
 
 
 def no_retrato(aro, I, fundo, giro):

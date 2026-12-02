@@ -44,14 +44,14 @@ def luz_na_cabeca(texs, giro, cab):
     return luz * cab[..., None]
 
 
-def calmo_com_vida(segundos=20, qps=24):
-    metal, olho_aro, _ = C.ler(); I, fundo = C.cabeca(); aro = C.Aro(metal, olho_aro); cab = 1 - fundo
-    tex = Textura(); pisc = [tex(q) for q in O.piscada(O.Olho())]
-    n = segundos * qps
+def roteiro_calmo(segundos, qps, dura_piscada, semente=157):
+    """o calmo aprovado (giros e piscadas sorteados): devolve o giro de cada quadro, as piscadas
+    (início s, olho, velocidade) e os passos do giro. Um lugar só: o retrato parado e os rostos do Flow usam o mesmo roteiro."""
+    n = int(segundos * qps)
     # um toque de aleatoriedade em tudo (dono 01/12): o passo de 1/8 (2 s, aprovado) cai em tempos sorteados, e as
     # piscadas têm hora, olho, velocidade e às vezes uma piscada dupla sorteados — nada se repete no mesmo ritmo.
     # No app o sorteio é na hora; aqui a semente fixa deixa o teste repetível.
-    rng = np.random.default_rng(157)              # semente escolhida para o teste mostrar um giro lento e um rápido
+    rng = np.random.default_rng(semente)              # semente escolhida para o teste mostrar um giro lento e um rápido
     # o giro (dono 01/12): sempre da esquerda para a direita, mas QUANTO gira é sorteado (20° a 110°) e ele para em
     # QUALQUER ponto — o descanso é onde ele parou por último (o aro guarda o ângulo; nada volta a uma posição fixa).
     # A VELOCIDADE também é sorteada, à parte do tamanho: às vezes devagar (~15°/s), às vezes decidido (~60°/s).
@@ -78,7 +78,7 @@ def calmo_com_vida(segundos=20, qps=24):
             if C.e_frente(th) or abs(x) > 200: ks.append((k, round(x / 60)))   # lugar na tela, de 60 em 60 px
         return ks
     piscadas, t, ultimo = [], rng.uniform(1.0, 2.5), None
-    dura = len(pisc) / qps
+    dura = dura_piscada
     while t < segundos - 1.5:
         g = giros[int(t * qps)]
         cand = [(k, lugar) for k, lugar in visiveis(g) if lugar != ultimo]
@@ -88,14 +88,28 @@ def calmo_com_vida(segundos=20, qps=24):
         if rng.random() < 0.2:                                       # às vezes, uma piscada dupla
             piscadas.append((t + dura / vel + 0.12, k, vel * 1.1))
         t = piscadas[-1][0] + rng.uniform(2.0, 5.0)
+    return giros, piscadas, passos
+
+
+def texturas_no_quadro(t, qps, piscadas, olho_aro, pisc):
+    """as 8 texturas de olho no instante t: o olho aprovado, ou o quadro da piscada de quem está piscando."""
+    texs = [olho_aro] * 8
+    for tp, k, vel in piscadas:
+        j = int(round((t - tp) * qps * vel))
+        if 0 <= j < len(pisc) and t >= tp: texs[k] = pisc[j]
+    return texs
+
+
+def calmo_com_vida(segundos=20, qps=24):
+    metal, olho_aro, _ = C.ler(); I, fundo = C.cabeca(); aro = C.Aro(metal, olho_aro); cab = 1 - fundo
+    tex = Textura(); pisc = [tex(q) for q in O.piscada(O.Olho())]
+    n = segundos * qps
+    giros, piscadas, passos = roteiro_calmo(segundos, qps, len(pisc) / qps)
     d = SAIDA / 'quadros_vida'; d.mkdir(exist_ok=True)
     for f in d.glob('*.png'): f.unlink()
     print('giros (início s, graus, duração s):', [(round(p, 1), round(gr), round(d, 1)) for p, gr, d in passos]); print('piscadas (s, olho, vel):', [(round(a, 1), k, round(v, 2)) for a, k, v in piscadas])
     for i in range(n):
-        texs = [olho_aro] * 8; t = i / qps
-        for tp, k, vel in piscadas:
-            j = int(round((t - tp) * qps * vel))
-            if 0 <= j < len(pisc) and t >= tp: texs[k] = pisc[j]
+        t = i / qps; texs = texturas_no_quadro(t, qps, piscadas, olho_aro, pisc)
         Ii = C.luz_suave(I, luz_na_cabeca(texs, giros[i], cab))
         q = C.Aro.juntar(Ii, fundo, *aro.partes(giros[i], texs))
         Image.fromarray(q.astype(np.uint8)).save(d / f'{i:04d}.png')
