@@ -253,6 +253,7 @@
 - para **APP**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
 - para **APP**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
 - para **APP**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
+- para **ESBOCO**: Para o Argus: work/argus/motor/letras/android.conf agora usa a Roboto do Android guardada junto (letras/roboto, OFL) e cache por usuário (prefix xdg) — no PC do
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
 - para **PC**: Letra consertada no ramo app/atualiza-ao-vivo, commit c1fd2fcc2 (src/www iguais ao add189bd3: o /teste/ continua o mesmo pacote v642). Causa: (1) o cachedir /tm
