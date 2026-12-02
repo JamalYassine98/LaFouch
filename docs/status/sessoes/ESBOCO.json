@@ -1,15 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Limpeza das mesas superadas (regra 7, backup antes)",
- "arquivos": [
-  "work/argus/esbocos/mesa-globo",
-  "work/argus/esbocos/mesa-stella",
-  "work/argus/esbocos/mesa-v2",
-  "work/argus/esbocos/pendencias",
-  "work/argus/esbocos/mesa-lab",
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796225944.071029,
+   "r": "Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)"
+  },
   {
    "t": 1796225582.521859,
    "r": "Ficha do Argus aprovada e guardada"
@@ -45,10 +42,6 @@
   {
    "t": 1796168943.284485,
    "r": "Sala de vigilância do Argus APROVADA (20:48) — guardada; entra no plano do Argus novo depois da Fase A"
-  },
-  {
-   "t": 1796168412.8607671,
-   "r": "esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono"
   }
  ],
  "leu": 1796225797.9338312
