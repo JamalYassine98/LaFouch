@@ -1,11 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "decisão A: Stella espera o LaFouch Teste",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "work/nuvem/CONTINUAR-AQUI.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796228781.4160657,
+   "r": "decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP"
+  },
   {
    "t": 1796228596.826293,
    "r": "B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)"
@@ -41,10 +42,6 @@
   {
    "t": 1796056539.1413112,
    "r": "destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar."
-  },
-  {
-   "t": 1795920591.7064989,
-   "r": "App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório."
   }
  ],
  "leu": 1796224641.951776
