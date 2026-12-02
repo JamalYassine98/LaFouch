@@ -55,3 +55,17 @@ mostrada.
 2. Usar a conta PRINCIPAL (dona do Firebase lafouch-teste) para o Cloud Run, o vigia e os segredos.
 3. Confirmar: só o grátis (Android no Test Lab); máquina com Android emulado na nuvem fica de fora.
 4. Um teto de gasto no Google com alarme (ex.: US$ 1/mês) para nada passar do grátis sem ele saber.
+
+## Respostas do dono (02/12 07:03) e o que muda
+- B1: sim — a caixa (pedidos, estado, resultados, partes prontas) mora na nuvem; o PC guarda cópia (backup físico).
+- B2: AO VIVO (não a cada 5 min), e o mesmo "estar presente" vale para TODOS os robôs. Proposta: presença do Realtime
+  Database do Firebase (o PC fica conectado; caiu a conexão → o "ao desconectar" marca na hora) + o pedido novo acorda o
+  Argus da nuvem na hora (gatilho na escrita do pedido). Gatilho = functions/ → é da sessão NUVEM (regra 1b).
+- B3/Extra: Android emulado na nuvem de graça NÃO há (o Cloud Run não tem a virtualização que o emulador precisa; sem
+  ela fica lento demais para conferir); só máquina paga → fora (dono: só o grátis).
+- B4: sim, tempo por dia (30 min físico + 60 min virtual).
+- B5: SIM (Secret Manager, conta PRINCIPAL).
+- B6: NUVEM em primeiro, PC de reserva física (e vice-versa). Proposta: a caixa, o vigia, a escada e a Sala na nuvem
+  (sempre); a conferência pesada vai para quem estiver de pé — o PC quando ligado (rápido, sem limite, com Android e as
+  vozes bonitas), a nuvem quando o PC some; se a nuvem falhar, o PC segue sozinho com a cópia da caixa.
+- 3: só o grátis. 4: o alarme de gasto já existe (conferir qual é).
