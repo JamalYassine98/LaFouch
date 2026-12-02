@@ -25,7 +25,7 @@ h1{position:absolute;left:24px;top:84px;margin:0;font:400 30px/1 Georgia,serif;l
 <div id="rots"></div>
 <div class="lin">Todas as pendências<span class="s">⌄</span><span class="d"><em>2 urgentes</em>13</span></div>
 <div class="nota">esboço · cada linha é o canal ao vivo do robô com a Stella: acesa = de pé · tracejada = fora do ar ·
-pulso para o centro = ele conta algo · para fora = uma ordem sua · cor = normal/atenção/urgente · grossura = volume</div>
+pulso para o centro = ele conta algo · para fora = uma ordem sua · chegou ao centro = o laser sobe até a Stella · cor = normal/atenção/urgente · grossura = volume</div>
 <script type="module">
 /* A MESA DE COMANDO da S.T.E.L.L.A (ESBOCO 02/12, dono 09:41–09:43): sai o espaço sideral, entra um LABORATÓRIO — a mesa redonda
    de cientista no centro, sólida (borda de metal, anel de luz azul, painéis no tampo) e, do projetor no meio dela, o HOLOGRAMA do
@@ -42,7 +42,7 @@ const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true
 r.setPixelRatio(2); r.setSize(W, H); r.setClearColor(0x040a15, 1); document.body.prepend(r.domElement);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
 const cena = new THREE.Scene(); cena.fog = new THREE.Fog(0x040a15, 17, 30);   // a névoa só apaga o chão lá no fundo (não a mesa nem a cruz)
-const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); cam.position.set(0, 6.4, 15.2); cam.lookAt(0, 0.15, 0); cam.setViewOffset(W, H, 0, -30, W, H);
+const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); cam.position.set(0, 6.6, 16.0); cam.lookAt(0, 0.35, 0); cam.setViewOffset(W, H, 0, -20, W, H);
 const AZUL = new THREE.Color(0x5cc8ff), AZUL2 = new THREE.Color(0x2f7fd6);
 const LUZ = new THREE.Color(0xfff1d6);               // a cor da luz — a cruz nunca muda dela
 const ADD = THREE.AdditiveBlending;
@@ -84,7 +84,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
 proj.position.y = TOPO + 0.03; cena.add(proj);
 const lente = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.95, blending: ADD }));
 lente.rotation.x = -Math.PI / 2; lente.position.y = TOPO + 0.065; cena.add(lente);
-const CENTRO = new THREE.Vector3(0, 1.7, 0);   // a luz NO ALTO, acima de todos (dono 09:30)
+const CENTRO = new THREE.Vector3(0, 2.05, 0);   // mais alto: mais espaço entre o globo e os robôs (dono 09:49)   // a luz NO ALTO, acima de todos (dono 09:30)
 const ALT = CENTRO.y - TOPO;
 const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
   uniforms: { t: { value: 0 }, c: { value: AZUL } },
@@ -185,6 +185,19 @@ const seats = R.map((b, i) => {
 // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
 const conversa = canal(seats[1].chao.clone(), seats[5].chao.clone(), 0.009, new THREE.Color(0x9fe0ff), ['r', 'o'], false, 0.55);
 conversa.material.uniforms.p1.value = new THREE.Color(0x9fe0ff); canais.push(conversa);
+// O LASER (dono 09:49: "o laser vai pra cima toda vez que ele envia os dados para a Stella"): quando um pulso que VAI para o centro
+// chega ao projetor, um laser sobe pela luz do projetor até o holograma, na cor do pulso, e o holograma pisca de leve ao receber.
+// A chegada é a mesma conta do pulso no canal: x=1 quando fract(1 - 2t/P - fase) ≈ 0,07 → t = P/2·((0,93 - fase) mod 1) (+ P/2·n).
+const FASES = [0, 0.33, 0.66], lasers = [];
+R.forEach((b) => b.pulsos.forEach((k, j) => { if (k === 'o') return;
+  const cor = COR_P[k] || new THREE.Color(b.estado === 'urgente' ? 0xff4a4a : b.cor);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, ALT - 0.4, 12, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
+    uniforms: { c: { value: cor }, p: { value: -1 } },
+    vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float p; void main(){ if(p<0.) discard; float d=p-u.y; float a=smoothstep(.35,0.,d)*step(0.,d)*(1.-smoothstep(.9,1.2,p)); gl_FragColor=vec4(c*2., a);}' }));
+  m.material.toneMapped = false; m.position.y = TOPO + (ALT - 0.4) / 2 + 0.05; m.renderOrder = 6; cena.add(m);
+  lasers.push({ m, chega: P / 2 * (((0.93 - FASES[j]) % 1 + 1) % 1) });
+}));
 const v3 = new THREE.Vector3();
 window.quadro = (t) => {
   const w = (k) => (t / P) * Math.PI * 2 * k;
@@ -197,6 +210,9 @@ window.quadro = (t) => {
   cruz.quaternion.copy(cam.quaternion); hCruz.material.opacity = 0.45 + Math.sin(w(2)) * 0.05;
   anelLuz.material.opacity = 0.75 + Math.sin(w(1)) * 0.15;
   canais.forEach(c => c.material.uniforms.t.value = t);
+  let recebe = 0;
+  lasers.forEach(L => { const dt = (((t - L.chega) % (P / 2)) + P / 2) % (P / 2); L.m.material.uniforms.p.value = dt < 0.6 ? dt / 0.45 : -1; if (dt < 0.6 && dt > 0.4) recebe = Math.max(recebe, 1 - (dt - 0.4) / 0.2); });
+  hAzul.material.opacity = 0.22 + recebe * 0.25; lente.material.opacity = 0.8 + recebe * 0.2;   // a Stella recebeu
   seats.forEach((s, i) => {
     const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025; s.ret.position.y = y; s.hal.position.y = y;
     s.ret.quaternion.copy(cam.quaternion);

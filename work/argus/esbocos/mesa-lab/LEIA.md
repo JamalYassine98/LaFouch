@@ -9,3 +9,9 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 = os dois conversando (no esboço, o Titan pedindo um número ao Argus; tocar mostra a conversa).
 - `mesa.html` (three.js) · `render.py foto|video` → `saida/mesa_escuro.png` e `saida/mesa-lab_escuro.mp4` (8 s, emenda).
 - ESBOÇO DE CONCEITO (visual): o montável (`mudanca.patch`, regra 11) vem depois do OK.
+
+## v2 (dono 09:49)
+- Mais espaço entre o globo e os robôs (o holograma subiu para 2,05; câmera ajustada).
+- O LASER: cada vez que um pulso de dados chega ao projetor (o robô enviou algo para a Stella), um laser sobe pela luz do projetor até o
+  holograma, na cor do pulso (vermelho urgente, amarelo atenção, a cor dele normal), e o holograma brilha de leve ao receber. A ordem do
+  dono (pulso branco para fora) não sobe: ela sai da Stella para o robô.
