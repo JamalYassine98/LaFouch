@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Aprovado: modo visita + digital",
+ "arquivos": [
+  "docs/APP-MAPA.md"
+ ],
  "ultimas": [
   {
    "t": 1796223774.5379837,
@@ -44,5 +46,5 @@
    "r": "Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono"
   }
  ],
- "leu": 1796224332.3921444
+ "leu": 1796224572.3464072
 }
