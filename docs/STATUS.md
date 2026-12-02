@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Limpeza das mesas superadas (regra 7, backup antes) | work/argus/esbocos/mesa-globo, work/argus/esbocos/mesa-stella, work/argus/esbocos/mesa-v2, work/argus/esbocos/pendencias, work/argus/esbocos/mesa-lab, docs/APP-MAPA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

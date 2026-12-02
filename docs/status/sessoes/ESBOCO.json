@@ -1,7 +1,14 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Limpeza das mesas superadas (regra 7, backup antes)",
+ "arquivos": [
+  "work/argus/esbocos/mesa-globo",
+  "work/argus/esbocos/mesa-stella",
+  "work/argus/esbocos/mesa-v2",
+  "work/argus/esbocos/pendencias",
+  "work/argus/esbocos/mesa-lab",
+  "docs/APP-MAPA.md"
+ ],
  "ultimas": [
   {
    "t": 1796225582.521859,
@@ -44,5 +51,5 @@
    "r": "esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono"
   }
  ],
- "leu": 1796225578.8429153
+ "leu": 1796225797.9338312
 }
