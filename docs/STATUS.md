@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Argus nuvem: progresso ao vivo no registro | work/argus/motor/montagem.py |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -258,6 +257,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 02/12 12:42 — ESBOCO: Argus: progresso ao vivo (montagem.roda_porta)
 - 02/12 12:39 — ESBOCO: Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)
 - 02/12 12:33 — ESBOCO: Ficha do Argus aprovada e guardada
 - 02/12 12:31 — ESBOCO: Inventário Stella p1: Sala só escuro, Fila 134, visita com Argus IA, comunicação no mapa
@@ -268,7 +268,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 03:46 — ESBOCO: Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)
 - 01/12 23:41 — ESBOCO: Rostos do Argus: 7 vídeos do Flow com o aro pela corrente (aprovado 01/12 23:32), commit a7d6dd23ba
 - 01/12 21:50 — ESBOCO: Sala do Argus aprovada (final) + ideias aprovadas (laboratório no mesmo app, câmera Você, Argus parceiro/juiz interno); ordem: animações primeiro, depois Argus novo
-- 01/12 20:49 — ESBOCO: Sala de vigilância do Argus APROVADA (20:48) — guardada; entra no plano do Argus novo depois da Fase A
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.

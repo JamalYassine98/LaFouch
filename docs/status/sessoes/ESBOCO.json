@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus nuvem: progresso ao vivo no registro",
- "arquivos": [
-  "work/argus/motor/montagem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796226135.4143486,
+   "r": "Argus: progresso ao vivo (montagem.roda_porta)"
+  },
   {
    "t": 1796225944.071029,
    "r": "Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)"
@@ -40,10 +42,6 @@
   {
    "t": 1796172653.4964004,
    "r": "Sala do Argus aprovada (final) + ideias aprovadas (laboratório no mesmo app, câmera Você, Argus parceiro/juiz interno); ordem: animações primeiro, depois Argus novo"
-  },
-  {
-   "t": 1796168943.284485,
-   "r": "Sala de vigilância do Argus APROVADA (20:48) — guardada; entra no plano do Argus novo depois da Fase A"
   }
  ],
  "leu": 1796225797.9338312
