@@ -52,7 +52,7 @@
     },
     {
      "tipo": "texto",
-     "texto": "12",
+     "texto": "11",
      "caixa": [
       365.4,
       36,
@@ -1354,7 +1354,7 @@
     },
     {
      "tipo": "texto",
-     "texto": "12",
+     "texto": "11",
      "caixa": [
       365.4,
       36,
@@ -2830,5 +2830,8 @@
   "tempo": [
    "muda sozinha"
   ]
- }
+ },
+ "historico": [
+  "02/12 15:2x · o número do sino 12 → 11: o 12 era o defeito (o \"lido\" dentro do desenho); conserto em work/argus/esbocos/notif-lida-ao-abrir (dono 15:24, opção 1)"
+ ]
 }
