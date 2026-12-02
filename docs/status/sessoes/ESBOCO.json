@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa montável · parte 1 (base: hoje + só escuro + 112a)",
- "arquivos": [
-  "work/argus/esbocos/mesa-lab"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796226903.4961386,
+   "r": "Mesa montável parte 1 (base) pronta"
+  },
   {
    "t": 1796226686.6547778,
    "r": "Atalho stella-argus (GitHub, conta do teste sem chave) funcionando; recado da NUVEM lido (central aprovada 12:49)"
@@ -40,10 +42,6 @@
   {
    "t": 1796193987.8440025,
    "r": "Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)"
-  },
-  {
-   "t": 1796179263.7174988,
-   "r": "Rostos do Argus: 7 vídeos do Flow com o aro pela corrente (aprovado 01/12 23:32), commit a7d6dd23ba"
   }
  ],
  "leu": 1796226676.143138
