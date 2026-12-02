@@ -1,0 +1,40 @@
+# ARGUS · o Argus de HOJE por cima de um commit (um lugar só, para o plantão do PC e para o Argus da nuvem — Fase B).
+# Quem confere é sempre o Argus de hoje, nunca o Argus velho que o commit carregava: o work/argus (retratos, selos e provas
+# também — o certo de hoje) e o work/kit (o simulador que ele usa para abrir o navegador).
+import os, shutil
+A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
+PECAS = (('work/argus', ('__pycache__', 'esbocos', 'saida')), ('work/kit', ('__pycache__',)))
+
+
+def argus_de_hoje(destino, origem=R):
+    """troca, em <destino> (a pasta do commit montado), as peças do Argus pelas de <origem> (o projeto de hoje)."""
+    for p, fora in PECAS:
+        alvo = os.path.join(destino, p)
+        shutil.rmtree(alvo, ignore_errors=True)
+        shutil.copytree(os.path.join(origem, p), alvo, ignore=shutil.ignore_patterns(*fora))
+
+
+def roda_porta(d, setor, modo, saida, env=None, python=None):
+    """roda a porta do setor na pasta montada <d> e junta o resultado em <saida> (rodada.log, relatorio/). Volta um dicionário
+    com minutos, saiu, porta, selo e estado. O mesmo para o PC (plantão) e para a nuvem: um jeito só de rodar e de contar."""
+    import sys, json, time, subprocess
+    python = python or sys.executable
+    os.makedirs(saida, exist_ok=True)
+    env = dict(os.environ, **(env or {}), ARGUS_PLANTAO='1',
+               PATH=os.path.dirname(python) + os.pathsep + os.environ.get('PATH', ''))   # o python do Argus (com o navegador) primeiro
+    res = {}; j = '/tmp/argus/porta_%s.json' % setor; rel = '/tmp/argus/relatorio/%s' % setor
+    if os.path.exists(j): os.remove(j)          # o resultado de uma rodada velha nunca conta como desta
+    shutil.rmtree(rel, ignore_errors=True)
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        t = time.time()
+        rc = subprocess.run([python, '-u', os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py'), modo], cwd=d, env=env,
+                            stdout=log, stderr=subprocess.STDOUT).returncode   # -u: o registro sai linha a linha (dá para acompanhar)
+    res['minutos'] = round((time.time() - t) / 60, 1); res['saiu'] = rc
+    if os.path.exists(j): res['porta'] = json.load(open(j))
+    if os.path.isdir(rel): shutil.copytree(rel, os.path.join(saida, 'relatorio'), dirs_exist_ok=True)
+    c = subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    s = os.path.join(d, 'work', 'argus', 'selos', setor + '.json')
+    sel = json.load(open(s)) if os.path.exists(s) else None
+    res['selo'] = sel if sel and sel.get('commit') == c else None
+    res['estado'] = 'SELO DADO' if res['selo'] else ('SEM SELO' if rc == 0 or res.get('porta') else 'não rodou')
+    return res

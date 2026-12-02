@@ -21,7 +21,7 @@ def cfg():
     return c
 C = cfg(); CX = C['caixa']
 os.environ['ARGUS_PAUSA'] = os.path.join(CX, 'pausa.json')   # o ícone escreve aqui (motor/plantao.py lê)
-sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P
+sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
 
@@ -47,9 +47,7 @@ def prepara(commit):
     if not os.path.isdir(d):
         os.makedirs(C['trabalho'], exist_ok=True); r = git('worktree', 'add', '-f', '--detach', d, c)
         if r.returncode: raise SystemExit('não montei o commit: ' + r.stderr[-300:])
-    # o Argus de HOJE no lugar do que o commit carregava (retratos, selos e provas também: o certo de hoje)
-    shutil.rmtree(os.path.join(d, 'work', 'argus'), ignore_errors=True)
-    shutil.copytree(A, os.path.join(d, 'work', 'argus'), ignore=shutil.ignore_patterns('__pycache__', 'esbocos', 'saida'))
+    M.argus_de_hoje(d)   # o Argus de HOJE no lugar do que o commit carregava (motor/montagem.py)
     return d, c
 
 
@@ -61,17 +59,8 @@ def faz(arq):
     res = {'id': pid, 'pedido': p, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}
     try:
         d, c = prepara(p.get('commit') or 'origin/main'); res['commit'] = c
-        env = dict(os.environ, ARGUS_PLANTAO='1', ARGUS_PAUSA=os.environ['ARGUS_PAUSA'], PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ.get('PATH', ''))   # o python do Argus (com o navegador) primeiro
-        with open(os.path.join(saida, 'rodada.log'), 'w') as log:
-            t = time.time(); rc = subprocess.run([sys.executable, os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py'), modo], cwd=d, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
-        res['minutos'] = round((time.time() - t) / 60, 1); res['saiu'] = rc
-        j = '/tmp/argus/porta_%s.json' % setor
-        if os.path.exists(j): res['porta'] = json.load(open(j))
-        rel = '/tmp/argus/relatorio/%s' % setor
-        if os.path.isdir(rel): shutil.copytree(rel, os.path.join(saida, 'relatorio'), dirs_exist_ok=True)
-        s = os.path.join(d, 'work', 'argus', 'selos', setor + '.json')
-        res['selo'] = json.load(open(s)) if os.path.exists(s) and json.load(open(s)).get('commit') == c else None
-        res['estado'] = 'pausado' if P.pausado() else ('SELO DADO' if res['selo'] else 'SEM SELO')
+        res.update(M.roda_porta(d, setor, modo, saida, env={'ARGUS_PAUSA': os.environ['ARGUS_PAUSA']}))
+        if P.pausado(): res['estado'] = 'pausado'
     except SystemExit as e: res['estado'] = 'não rodou'; res['motivo'] = str(e)
     except Exception as e: res['estado'] = 'não rodou'; res['motivo'] = '%s: %s' % (type(e).__name__, e)
     res['fim'] = time.strftime('%Y-%m-%d %H:%M:%S')
