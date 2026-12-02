@@ -9,6 +9,8 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq git python3 python3-pip python3-venv nodejs npm psmisc fonts-inter fonts-roboto fonts-liberation fonts-dejavu-core >/dev/null
 echo "== 2/5 o projeto LaFouch (do GitHub, só leitura)"
+# um download interrompido deixa o projeto pela metade (sem commit nenhum): começa de novo do zero
+if [ -d "$CASA/lafouch" ] && ! sudo -u "$U" git -C "$CASA/lafouch" rev-parse -q --verify HEAD >/dev/null 2>&1; then echo "   (o download anterior ficou pela metade: recomeçando)"; rm -rf "$CASA/lafouch"; fi
 if [ ! -d "$CASA/lafouch/.git" ]; then sudo -u "$U" git clone -q https://github.com/JamalYassine98/LaFouch.git "$CASA/lafouch"; else sudo -u "$U" git -C "$CASA/lafouch" fetch -q --all; fi
 echo "== 3/5 o Argus NOVO por cima (o pacote desta noite, ainda sem push)"
 sudo -u "$U" tar -xzf "$PAC/argus-novo.tar.gz" -C "$CASA/lafouch"
