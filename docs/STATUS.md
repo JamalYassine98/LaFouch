@@ -227,6 +227,7 @@
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
 - **modularizacao** — APROVADO como caminho 27/11 10:40 — começa amanhã pelo P0 (com o dono); nada de implementar hoje
 - **motores-semp-titan** — decidido 28/11 20:59: Groq grátis (volume) no lugar da Meta; Claude cérebro; Haiku reserva
+- **notif-lida-ao-abrir** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 15:24 (opção 1) — conserto do '12' do sino na v642: montável work/argus/esbocos/notif-lida-ao-abrir/ (prova: 11 × 11; Câmbio 1·0·1); retrato já em 11; depois a rápida e a v642 só no Teste (com a autorização do dono)
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
