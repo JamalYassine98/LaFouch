@@ -50,9 +50,10 @@ Masculina, 45–55 anos, grave e baixa, ritmo lento e regular, sem sorriso na vo
 | Selo dado | Assentindo | onda verde |
 | Selo depois de consertar falha | Assentindo sorrindo (reaproveitado = Comemorar) | onda verde |
 | Alarme falso dele | Desculpar-se (cabeça baixa leve, olhar sincero) | o olho amarelo apaga |
-| Pedem "pode dar o selo" | Negando | calmo |
+| Pedem "pode dar o selo" / "pula essa etapa" | Negando FIRME (olhos abertos, rosto neutro) | calmo |
 | "Parar a rodada" | Assentindo | desacelera até o calmo |
-| Visita pede algo da loja | Negando ("só com a digital do dono") | calmo |
+| Visita pede algo da loja | Negando FIRME e educado ("só com a digital do dono") | calmo |
+| Não consegue fazer algo (celular desligado, conferência não terminou, nuvem não responde) | Negando COM PESAR (piscada lenta no pico, lábios apertados) — dono 02/12 18:33 | calmo |
 | Mesa da Stella (pequeno) | só Parado, Conferindo, Alerta, Selo | — |
 | Reduzir movimento / tela apagada | retrato parado | parado |
 
