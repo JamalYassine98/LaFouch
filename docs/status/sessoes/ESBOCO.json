@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Conserto do 12 do sino (montável v642) + retrato 11",
- "arquivos": [
-  "work/argus/esbocos/notif-lida-ao-abrir",
-  "work/argus/retratos/app/app-pendencias-notif.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796235986.468142,
+   "r": "Conserto do 12 pronto para a APP"
+  },
   {
    "t": 1796235518.3231,
    "r": "Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM"
@@ -41,10 +42,6 @@
   {
    "t": 1796225582.521859,
    "r": "Ficha do Argus aprovada e guardada"
-  },
-  {
-   "t": 1796225512.116514,
-   "r": "Inventário Stella p1: Sala só escuro, Fila 134, visita com Argus IA, comunicação no mapa"
   }
  ],
  "leu": 1796235482.0834463
