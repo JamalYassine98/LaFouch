@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus nuvem: progresso ao vivo no registro",
+ "arquivos": [
+  "work/argus/motor/montagem.py"
+ ],
  "ultimas": [
   {
    "t": 1796225944.071029,
