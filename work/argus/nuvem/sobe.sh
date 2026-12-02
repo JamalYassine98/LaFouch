@@ -7,7 +7,8 @@
 set -e
 P=${ARGUS_PROJETO:-lafouch-teste}; REG=${ARGUS_REGIAO:-us-central1}; IMG="$REG-docker.pkg.dev/$P/stella/argus:$(git rev-parse --short HEAD)"
 R=$(cd "$(dirname "$0")/../../.." && pwd); CTX=$(mktemp -d)
-mkdir -p "$CTX/work"; rsync -a --exclude __pycache__ --exclude esbocos --exclude saida "$R/work/argus" "$CTX/work/"; rsync -a --exclude __pycache__ "$R/work/kit" "$CTX/work/"
+# só tar (vem em todo Linux; o Cloud Shell não tem rsync — 02/12): o Argus de hoje sem esboços, saídas e __pycache__
+tar -C "$R" --exclude=__pycache__ --exclude=work/argus/esbocos --exclude=saida -cf - work/argus work/kit | tar -C "$CTX" -xf -
 cp "$R/work/argus/nuvem/Dockerfile" "$CTX/"
 gcloud artifacts repositories describe stella --location "$REG" --project "$P" >/dev/null 2>&1 || \
   gcloud artifacts repositories create stella --repository-format docker --location "$REG" --project "$P"
