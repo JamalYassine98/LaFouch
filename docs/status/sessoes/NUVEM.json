@@ -1,12 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Stella parte 1: desenho + medir uso diário",
- "arquivos": [
-  "tools/medir-uso.py",
-  ".github/workflows/medir-uso.yml",
-  "work/nuvem"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796223025.2198956,
+   "r": "Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado."
+  },
   {
    "t": 1796073727.2877276,
    "r": "estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado."
@@ -42,10 +42,6 @@
   {
    "t": 1795897488.5961215,
    "r": "Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa)."
-  },
-  {
-   "t": 1795896383.535611,
-   "r": "Passos do projeto lafouch-teste mandados à IDEIAS (work/nuvem/PASSOS-CRIAR-LAFOUCH-TESTE.md). Nada implementado (pausa)."
   }
  ],
  "leu": 1796222722.3523445
