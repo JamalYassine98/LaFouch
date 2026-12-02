@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "mapa das cenas do Argus + vídeos no Flow",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/MEMORIA-PROJETO.md"
+ ],
  "ultimas": [
   {
    "t": 1796238342.990681,
@@ -44,5 +48,5 @@
    "r": "Argus: progresso ao vivo (montagem.roda_porta)"
   }
  ],
- "leu": 1796241037.4821353
+ "leu": 1796242934.0251348
 }
