@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Limpeza: mesas superadas para obsoletos + juntar 112a na Mesa de comando",
+ "arquivos": [
+  "work/argus/esbocos/mesa-globo",
+  "work/argus/esbocos/mesa-stella"
+ ],
  "ultimas": [
   {
    "t": 1796224599.6719258,
