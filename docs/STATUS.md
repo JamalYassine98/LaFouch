@@ -21,7 +21,6 @@
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
 | ESBOCO | Argus nuvem sem o dono: workflow stella-argus (conta do teste sem chave) | .github/workflows/stella-argus.yml, work/argus/nuvem/acompanha.sh |
-| NUVEM | Stella aprovada: mapa, lista viva, memória | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -262,6 +261,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
+- 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.
 - 02/12 12:42 — ESBOCO: Argus: progresso ao vivo (montagem.roda_porta)
 - 02/12 12:39 — ESBOCO: Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)
@@ -285,4 +285,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
 - 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
 - 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
-- 30/11 09:46 — IDEIAS: Correção: a 11a do Argus já foi feita pela ESBOCO às 09:45 (7bc694da, prova 11/11) — não estava esperando o dono; plano corrigido
