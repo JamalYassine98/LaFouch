@@ -85,4 +85,7 @@ A caixa comum (B1) e a central Stella (aprovada como representação 11:20; prop
 - A Mesa de comando desenha exatamente esse caminho: o ponto que sai do robô = a entrega na entrada; a mesa central = a entrada;
   o feixe e a absorção = a Stella processando; o orbe = o aviso guardado.
 O plantão do PC deixa a caixa `D:\Argus\caixa` como cópia local (reserva física); a de verdade é a da Stella.
-Ordem: primeiro só o Argus (o mais pronto) → depois o Titan → os outros quando virarem IA.
+A STELLA COMPLETA desde o começo (dono 08:38 e 11:29: "não apenas o Argus, e sim a Stella completa"): a entrada, os pedidos, a
+presença e a Stella nascem para os SEIS (Semp, Titan, Elia, Lulinet, Laulinet, Argus), com o mesmo formato para todos. No 1º dia já
+entregam: o Argus (resultados das conferências), o Titan (os avisos que o app já calcula: caixa, preços, margem) e os outros pelas
+pendências do app que já são deles (o campo robo da Mesa 112a). Quando cada um virar IA, só passa a falar mais — a estrutura não muda.
