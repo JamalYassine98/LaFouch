@@ -92,8 +92,9 @@ https://firebase.google.com/docs/firestore/quotas
   (um lugar só; se estiver desligado, vale 22:00 a 07:00). O urgente da noite aparece na reunião quando você abre o app: é grátis e não
   precisa de tarefa agendada nova. A alternativa, apitar às 07:00, usa mais uma tarefa agendada (3 grátis por conta de cobrança).
 - **D3 · TROCADO pelo dono 02/12 11:58–11:59:** sem etiquetas de assunto e sem regra fixa de urgência. **O robô decide** o que é
-  urgente e **vai aprendendo com o dono**: cada aviso tem UM toque que inverte o que o robô decidiu ("Não era urgente" no urgente; "Era urgente" no normal — dono 02/12 11:59); a resposta fica guardada em
-  `stella/aprendizado/{robo}` (só o dono escreve; o robô lê) e entra no que o robô consulta antes de julgar. Filtrar a Mesa = pelo robô
+  urgente e **vai aprendendo com o dono**: SEM botão: o dono ensina CONVERSANDO com o robô na Mesa/escritório ("isso não era urgente", "me avisa na hora" — dono 02/12 12:03;
+  a tela é da ESBOCO: escritório do Argus e central de comando já desenhados). O robô guarda a lição em
+  `stella/aprendizado/{robo}` (cada robô escreve só o próprio; o dono lê e pode apagar) e entra no que o robô consulta antes de julgar. Filtrar a Mesa = pelo robô
   (cada um no próprio escritório). Continua: repetido < 1 h = um, nunca de madrugada, 90 dias. (No §2/§3 acima, `area` e o item 3 saem.)
   Texto original:
 - **D3 · Nomes das áreas:** dinheiro · venda · estoque · site · app · outro. Só as duas primeiras podem ser urgentes.
