@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Mesa montável · parte 2 (laboratório no app) | work/argus/esbocos/mesa-lab, work/argus/motor/esboco.py |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

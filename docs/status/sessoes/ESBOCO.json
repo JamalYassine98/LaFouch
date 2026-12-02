@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa montável · parte 2 (laboratório no app)",
+ "arquivos": [
+  "work/argus/esbocos/mesa-lab",
+  "work/argus/motor/esboco.py"
+ ],
  "ultimas": [
   {
    "t": 1796226903.4961386,
