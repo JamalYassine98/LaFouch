@@ -39,3 +39,8 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 - A compilação vai até o FIM (a faixa chega ao topo antes de sumir): as fases são independentes e cada uma cabe nos 2,3 s até a próxima.
 - Sem o "salto" do orbe: ele nunca pula nem cresce de repente — brilha devagar e o ANEL por onde ele passa acende na cor dele enquanto
   a Stella o ouve, depois apaga suave.
+
+## v7 (dono 10:29)
+- O ORBE guarda o que a Stella acabou de absorver: quando a compilação daquele robô TERMINA, o orbe troca de cor, suave (0,8 s), para o tipo
+  do último dado — vermelho (urgente), amarelo (atenção), a cor dele (normal) — e fica assim até o próximo. Sai o halo vermelho fixo do
+  Titan (a cor do orbe já diz). A linha e o orbe dizem QUEM; o feixe diz O QUÊ (dono 10:28).
