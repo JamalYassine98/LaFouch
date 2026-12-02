@@ -81,6 +81,9 @@ https://firebase.google.com/docs/firestore/quotas
 ## Decisões do dono
 - **D1 · RESPONDIDO pelo dono 02/12 11:53:** "o mesmo que usa o painel, minha biometria". Os robôs do app entregam com o login do dono,
   o mesmo que a biometria (chave de acesso do painel) abre; o Argus do PC e o da nuvem, que rodam sem ninguém, usam o crachá da `stellaPasse`.
+  Modo visita (aprovado 29/11): a visita conversa com os robôs só no celular do dono, por enquanto (dono 02/12 11:56); quem fala é
+  reconhecido pelo robô (voz/conversa), não pelo login; a entrada, os pedidos e os avisos da Stella só o dono lê. Porta de visita no
+  celular dos conhecidos: fora, por ora.
   Texto original da pergunta:
 - **D1 · Robôs do app:** como o Titan e as pendências moram no app, que usa o seu login, recomendo aceitar que o login do dono entregue
   em nome desses robôs (`de_onde: app`). A alternativa (um login por robô dentro do mesmo celular) não protege mais nada e complica.
