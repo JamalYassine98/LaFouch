@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa e Esboços no celular remontados com o conserto do 12",
- "arquivos": [
-  "work/argus/esbocos/mesa-lab",
-  "work/argus/esbocos/esboco-no-celular"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796236152.521608,
+   "r": "Mesa + Esboços no celular com o conserto do 12"
+  },
   {
    "t": 1796235986.468142,
    "r": "Conserto do 12 pronto para a APP"
@@ -41,10 +42,6 @@
   {
    "t": 1796225944.071029,
    "r": "Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)"
-  },
-  {
-   "t": 1796225582.521859,
-   "r": "Ficha do Argus aprovada e guardada"
   }
  ],
  "leu": 1796235482.0834463

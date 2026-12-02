@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Mesa e Esboços no celular remontados com o conserto do 12 | work/argus/esbocos/mesa-lab, work/argus/esbocos/esboco-no-celular |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -265,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 02/12 15:29 — ESBOCO: Mesa + Esboços no celular com o conserto do 12
 - 02/12 15:26 — ESBOCO: Conserto do 12 pronto para a APP
 - 02/12 15:18 — ESBOCO: Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM
 - 02/12 13:58 — ESBOCO: Argus nuvem: dev-shm + vigia de silêncio
@@ -280,7 +280,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 12:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.
 - 02/12 12:42 — ESBOCO: Argus: progresso ao vivo (montagem.roda_porta)
 - 02/12 12:39 — ESBOCO: Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)
-- 02/12 12:33 — ESBOCO: Ficha do Argus aprovada e guardada
 - 02/12 11:50 — NUVEM: Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado.
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
