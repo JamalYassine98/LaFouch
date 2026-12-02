@@ -27,8 +27,14 @@ def roda_porta(d, setor, modo, saida, env=None, python=None):
     shutil.rmtree(rel, ignore_errors=True)
     with open(os.path.join(saida, 'rodada.log'), 'w') as log:
         t = time.time()
-        rc = subprocess.run([python, '-u', os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py'), modo], cwd=d, env=env,
-                            stdout=log, stderr=subprocess.STDOUT).returncode   # -u: o registro sai linha a linha (dá para acompanhar)
+        # -u: a porta escreve linha a linha. Cada linha vai para o rodada.log E para a saída deste programa, com os minutos na frente:
+        # no PC ela cai no plantao.log, na nuvem no registro do Google — dá para acompanhar a rodada AO VIVO (dono 02/12 12:41).
+        p = subprocess.Popen([python, '-u', os.path.join(d, 'work', 'argus', 'setor_%s' % setor, 'porta.py'), modo], cwd=d, env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for linha in p.stdout:
+            log.write(linha); log.flush()
+            print('[argus %s %s · %4.1f min] %s' % (setor, modo, (time.time() - t) / 60, linha.rstrip()), flush=True)
+        rc = p.wait()
     res['minutos'] = round((time.time() - t) / 60, 1); res['saiu'] = rc
     if os.path.exists(j): res['porta'] = json.load(open(j))
     if os.path.isdir(rel): shutil.copytree(rel, os.path.join(saida, 'relatorio'), dirs_exist_ok=True)
