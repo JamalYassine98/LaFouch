@@ -1,5 +1,5 @@
 #!/bin/bash
-# ARGUS · monta a imagem do Argus da nuvem NO GOOGLE (Cloud Build) e põe/atualiza o Cloud Run Job "argus".
+# ARGUS · monta a imagem do Argus da nuvem NO GOOGLE (Cloud Build) e põe/atualiza o Cloud Run Job "stella-argus".
 # A casa da colmeia S.T.E.L.L.A no Google (dono 02/12 08:38: "não é apenas o Argus, mas toda a STELLA"): um repositório de imagens "stella"
 # para todos os robôs; cada robô é um trabalho "stella-<nome>". O Argus é o primeiro.
 # Só o Argus de hoje entra na imagem (work/argus sem esboços + work/kit). Conta PRINCIPAL, projeto lafouch-teste, só o grátis
