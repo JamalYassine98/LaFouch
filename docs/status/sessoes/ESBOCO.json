@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "Fase B — Argus na nuvem (esboço aprovado 07:16; B1/B2 para a NUVEM, B3 aqui)",
+ "agora": "Esboço Ajustes sem Tema (app só escuro)",
  "arquivos": [
-  "work/argus/esbocos/argus-nuvem/ESBOCO.md"
+  "work/argus/esbocos/ajustes-sem-tema"
  ],
  "ultimas": [
   {
@@ -46,5 +46,5 @@
    "r": "retrato de descanso completo do Argus aprovado"
   }
  ],
- "leu": 1796222217.8866847
+ "leu": 1796222704.239558
 }

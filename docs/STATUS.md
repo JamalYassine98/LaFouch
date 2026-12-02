@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Fase B — Argus na nuvem (esboço aprovado 07:16; B1/B2 para a NUVEM, B3 aqui) | work/argus/esbocos/argus-nuvem/ESBOCO.md |
+| ESBOCO | Esboço Ajustes sem Tema (app só escuro) | work/argus/esbocos/ajustes-sem-tema |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
