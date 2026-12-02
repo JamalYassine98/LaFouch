@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796228425.858469,
+   "r": "B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono"
+  },
+  {
    "t": 1796226629.3620582,
    "r": "central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795901805.4466722,
    "r": "Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada."
-  },
-  {
-   "t": 1795900389.1004171,
-   "r": "Fase 3 parte 4 feita: lafouch-teste configurado sem chave (github-publica + github-le), regras do teste (Firestore+Storage) e funções publicadas no teste pelo GitHub (run 46189656938, Deploy complete). Leitor tools/relatorios.py testado no teste real. Loja real intocada."
   }
  ],
  "leu": 1796224641.951776

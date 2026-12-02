@@ -258,6 +258,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono
 - 02/12 12:55 — ESBOCO: Mesa montável parte 1 (base) pronta
 - 02/12 12:51 — ESBOCO: Atalho stella-argus (GitHub, conta do teste sem chave) funcionando; recado da NUVEM lido (central aprovada 12:49)
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
@@ -282,4 +283,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
 - 30/11 10:23 — RETRATOS: Parte B: 10 Retratos do app refotografados (0 diferenças, aprovados); 14 com desvio ficam; Início e Dashboard esperam a v642; proposta da versão do site
 - 30/11 10:19 — IDEIAS: Esboços 28a Provador sem câmera, 15d prévias de link, 29a Coleção de Natal, 30a aviso de atualização — esperando o dono; 72 obsoleto
-- 30/11 10:08 — RETRATOS: Parte A: 18 Retratos do Mochi refotografados (tempo de mentira), 0 diferenças, aprovadas; backup-2026-11-30-antes-retratos
