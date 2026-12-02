@@ -1,7 +1,7 @@
 # ARGUS NOVO · Fase A5 (aprovada pelo dono 02/12 00:59): o ARGUS DE PLANTÃO no PC do dono. Liga junto com o Windows (o instalador
 # põe o ícone na inicialização) e fica esperando PEDIDOS na caixa de entrada: "confere o app no commit X" (rápida ou completa).
 # Pega o pedido, confere com a força do PC (os olhos em paralelo da fila) e devolve o RESULTADO na mesma caixa. PC desligado ou
-# pausado = o pedido espera. Pausar/continuar: o ícone ao lado do relógio (plantao/icone.ps1) escreve/apaga a pausa na caixa.
+# pausado = o pedido espera. Pausar/continuar: o ícone ao lado do relógio (plantao/icone.pyw) escreve/apaga a pausa na caixa.
 #
 # A CAIXA, por enquanto, é uma pasta do PC (D:\Argus\caixa): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
 # pedido ali, e o dono também (ícone: "Conferir o app agora"). A caixa na NUVEM DE TESTES (aprovada 00:59, para a Sala e o celular)

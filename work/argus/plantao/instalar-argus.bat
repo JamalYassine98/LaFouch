@@ -2,7 +2,7 @@
 chcp 65001 >nul
 title Instalar o Argus de plantao
 rem ARGUS - instalador do plantao (Fase A5, aprovada pelo dono 02/12 00:59). Dois cliques: instala o Argus novo no Ubuntu (WSL),
-rem poe o icone ao lado do relogio e faz ele ligar junto com o Windows. Nao pede nenhuma senha nem chave.
+rem poe o icone ao lado do relogio e faz ele ligar junto com o Windows (pasta Inicializar). Nao pede nenhuma senha nem chave.
 set "AQUI=%~dp0"
 rem a caixa de entrada mora no D (o C do dono e apertado; os relatorios tem fotos e videos)
 set "CAIXA=D:\Argus\caixa"
@@ -19,13 +19,18 @@ for /f "delims=" %%c in ('wsl -d Ubuntu -- wslpath -a "%CAIXA%"') do set "CXW=%%
 if not exist "%CAIXA%" mkdir "%CAIXA%"
 wsl -d Ubuntu -u root -- bash "%PAC%/instalar_wsl.sh" "%UU%" "%PAC%" "%CXW%"
 if errorlevel 1 (echo. & echo  Algo falhou acima. Tire um print e mande para o Claude. & pause & exit /b 1)
-rem as chaves de IA (guardadas so neste PC) passam para o Ubuntu sem sair dele
-setx WSLENV "GROQ_API_KEY/u:ANTHROPIC_API_KEY/u" >nul
-rem o icone: copiado para a pasta do Argus e posto na inicializacao do Windows
-if not exist "%LOCALAPPDATA%\Argus" mkdir "%LOCALAPPDATA%\Argus"
-copy /y "%AQUI%icone.ps1" "%LOCALAPPDATA%\Argus\icone.ps1" >nul
-powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Startup')+'\Argus.lnk'); $s.TargetPath='powershell.exe'; $s.Arguments='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%LOCALAPPDATA%\Argus\icone.ps1\"'; $s.WindowStyle=7; $s.Save()"
-start "" powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%LOCALAPPDATA%\Argus\icone.ps1"
+rem o icone (um programa Python comum; sem PowerShell e sem mudar variaveis do Windows - o jeito antigo foi barrado pelo antivirus)
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY (where python >nul 2>nul && set "PY=python")
+if not defined PY (echo  Nao achei o Python do Windows. Tire um print e mande para o Claude. & pause & exit /b 1)
+echo  Instalando as pecas do icone (pystray e Pillow)...
+%PY% -m pip install --user -q pystray pillow
+if errorlevel 1 (echo  A instalacao das pecas do icone falhou. Tire um print e mande para o Claude. & pause & exit /b 1)
+%PY% "%AQUI%icone.pyw" instalar
+if errorlevel 1 (echo  O icone nao foi instalado. Tire um print e mande para o Claude. & pause & exit /b 1)
+for /f "delims=" %%w in ('%PY% -c "import sys,os;print(os.path.join(os.path.dirname(sys.executable),'pythonw.exe'))"') do set "PYW=%%w"
+start "" "%PYW%" "%LOCALAPPDATA%\Argus\icone.pyw"
 echo.
 echo  PRONTO! O icone do Argus (um escudo) apareceu ao lado do relogio.
 echo  Clique com o botao direito nele para Pausar, Continuar ou Conferir o app agora.

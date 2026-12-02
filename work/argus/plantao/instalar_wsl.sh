@@ -1,7 +1,7 @@
 #!/bin/bash
 # ARGUS · instalação do plantão DENTRO do Ubuntu (WSL) do PC do dono — o instalar-argus.bat chama isto como root.
 #   $1 = o usuário do Ubuntu (dono da pasta ~/lafouch) · $2 = a pasta do Windows onde está o pacote (argus-novo.tar.gz)
-#   $3 = a caixa de entrada vista do Ubuntu (/mnt/c/Users/<você>/Downloads/argus-caixa)
+#   $3 = a caixa de entrada vista do Ubuntu (/mnt/d/Argus/caixa)
 set -e
 U="$1"; PAC="$2"; CX="$3"; CASA=$(getent passwd "$U" | cut -d: -f6)
 echo "== 1/5 programas do Ubuntu (git, python, node, letras)"
