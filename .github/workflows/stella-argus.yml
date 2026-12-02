@@ -1,0 +1,63 @@
+name: Stella - Argus na nuvem (subir, rodar, ver)
+
+# 02/12/2026 (ESBOCO; dono 12:43: "tinha uma que vocês não precisavam de mim para o cloudshell"). O Argus da nuvem (Fase B3) sem o
+# dono colar comando: entra no lafouch-teste pela conta de publicação DO TESTE, SEM CHAVE guardada (o mesmo acesso de
+# configurar-teste.yml; tools/teste-projeto.json). Só o lafouch-teste, só o trabalho stella-argus; a loja real não é tocada.
+#   subir = monta a imagem e atualiza o trabalho (work/argus/nuvem/sobe.sh)
+#   rodar = começa uma rodada (setor, modo, commit) e mostra o progresso até o fim
+#   ver   = mostra como está uma rodada (execucao) e as últimas linhas dela
+on:
+  workflow_dispatch:
+    inputs:
+      acao: { description: 'subir | rodar | ver', required: true, default: 'ver' }
+      setor: { description: 'app | site', required: false, default: 'app' }
+      modo: { description: 'rapida | completa', required: false, default: 'rapida' }
+      commit: { description: 'commit ou ramo a conferir', required: false, default: 'main' }
+      execucao: { description: 'nome da rodada (para ver)', required: false, default: '' }
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: stella-argus-${{ inputs.acao }}
+  cancel-in-progress: false
+
+jobs:
+  argus:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env:
+      P: lafouch-teste
+      REG: us-central1
+      JOB: stella-argus
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conta do teste (sem chave)
+        id: conta
+        run: |
+          P=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['provedor'])")
+          C=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['conta_publica'])")
+          [ "$C" = github-publica@lafouch-teste.iam.gserviceaccount.com ] || { echo "conta do teste não configurada"; exit 1; }
+          echo "provedor=$P" >> "$GITHUB_OUTPUT"; echo "conta=$C" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ steps.conta.outputs.provedor }}
+          service_account: ${{ steps.conta.outputs.conta }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Subir
+        if: inputs.acao == 'subir'
+        run: bash work/argus/nuvem/sobe.sh
+      - name: Rodar (progresso ao vivo)
+        if: inputs.acao == 'rodar'
+        run: |
+          E=$(gcloud run jobs execute $JOB --region $REG --project $P --args="${{ inputs.setor }},${{ inputs.modo }},${{ inputs.commit }}" --format='value(metadata.name)')
+          echo "RODADA: $E"; bash work/argus/nuvem/acompanha.sh "$E"
+      - name: Ver
+        if: inputs.acao == 'ver'
+        run: |
+          E="${{ inputs.execucao }}"; [ -n "$E" ] || E=$(gcloud run jobs executions list --job $JOB --region $REG --project $P --limit 1 --format='value(metadata.name)')
+          gcloud run jobs executions list --job $JOB --region $REG --project $P --limit 5 \
+            --format='table(metadata.name,status.startTime,status.completionTime,status.succeededCount,status.failedCount)'
+          bash work/argus/nuvem/acompanha.sh "$E" uma
