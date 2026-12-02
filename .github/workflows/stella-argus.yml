@@ -68,4 +68,4 @@ jobs:
           gcloud run jobs executions describe "$E" --region $REG --project $P --format='yaml(status.conditions,status.runningCount,status.retriedCount)' || true
           echo "IMAGEM DO TRABALHO: $(gcloud run jobs describe $JOB --region $REG --project $P --format='value(spec.template.spec.template.spec.containers[0].image)')"
           gcloud builds list --project $P --limit 3 --format='table(id.slice(0:8),createTime,status,images[0])' || true
-          gcloud logging read "resource.type=cloud_run_job AND labels.\"run.googleapis.com/execution_name\"=\"$E\"" --project $P --limit 15 --format='value(timestamp,severity,textPayload)' || echo 'sem leitura do registro'
+          gcloud logging read "resource.type=cloud_run_job AND labels.\"run.googleapis.com/execution_name\"=\"$E\"" --project $P --limit 80 --format='value(timestamp,severity,textPayload)' || echo 'sem leitura do registro'
