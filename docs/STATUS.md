@@ -202,6 +202,7 @@
 - **98-carrinho-simples** — aprovado 23/11 13:37 (v6) — espera o 'implementar'
 - **99-lucro-kit-realista** — 99b v2 aprovado · do 99d v2 só a contagem e 'Kit de Natal na caixa' (aprovado 13:47); janela superada pelo 103 · 99a cancelado (cartão de luxo no 98 v6)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
+- **argus-nuvem** — Fase B APROVADA 02/12 07:16 — B3 montado (work/argus/nuvem), testado aqui até a última etapa; subindo para o Google
 - **argus-porta-app** — SEM SELO · completa · 2026-12-01 19:11 · 1 falha(s) · 401.3 min · commit 8a8d09740 · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
