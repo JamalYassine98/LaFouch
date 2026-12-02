@@ -9,7 +9,7 @@ As fotos abrem o app em `http://lafouch-teste:<porta>/`, para o canal dizer "tes
 - Tocar num esboço → o Teste vai para `CANAL.atualiza + 'esbocos/<id>/'` (a cópia montável publicada pelo GitHub, nuvem de testes); lá o
   app acha `esboco.json` → MODO ESBOÇO: a faixa do canal vira "ESBOÇO · <nome>" em amarelo com "Decidir ⌃" (toque de 44 px), que abre a
   JANELA DE BAIXO da decisão (regra 16: tarefa): Aprovar (principal) · Pedir ajuste (etapa na mesma janela com "‹ Decidir", texto e
-  Enviar) · Sair do esboço (só texto). Aprovar faz na hora + "Desfazer" no aviso curto (S418: volta fácil). Fecha arrastando/tocando fora.
+  Enviar). SAIR = o voltar do aparelho na 1ª tela do esboço volta à lista dos esboços (99c `nvVoltarAndroid`, um lugar só), como sair de qualquer lugar. Aprovar faz na hora + "Desfazer" no aviso curto (S418: volta fácil). Fecha arrastando/tocando fora.
 
 ## Falta ligar (NUVEM + ESBOCO), depois da aprovação
 - `esbGrava` hoje só guarda no aparelho. Na versão real, grava em `esbocos/<id>` na nuvem de TESTES (central da Stella), e a sessão do esboço lê de lá.
