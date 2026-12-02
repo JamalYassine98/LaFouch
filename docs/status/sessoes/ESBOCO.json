@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796225582.521859,
+   "r": "Ficha do Argus aprovada e guardada"
+  },
+  {
    "t": 1796225512.116514,
    "r": "Inventário Stella p1: Sala só escuro, Fila 134, visita com Argus IA, comunicação no mapa"
   },
@@ -38,11 +42,7 @@
   {
    "t": 1796168412.8607671,
    "r": "esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono"
-  },
-  {
-   "t": 1796165289.6458445,
-   "r": "ordem nova guardada (Argus novo antes da v642); recado ao APP"
   }
  ],
- "leu": 1796225120.9648097
+ "leu": 1796225578.8429153
 }

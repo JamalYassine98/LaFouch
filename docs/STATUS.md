@@ -257,6 +257,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 02/12 12:33 — ESBOCO: Ficha do Argus aprovada e guardada
 - 02/12 12:31 — ESBOCO: Inventário Stella p1: Sala só escuro, Fila 134, visita com Argus IA, comunicação no mapa
 - 02/12 12:16 — ESBOCO: modo visita + digital aprovados: guardado (mapa, memória, lista viva), Fila, recado à NUVEM
 - 02/12 12:02 — ESBOCO: app só escuro aprovado: guardado (mapa, memória, lista viva, regras), Fila IMPLEMENTAR, recado à APP
@@ -267,7 +268,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 01/12 21:50 — ESBOCO: Sala do Argus aprovada (final) + ideias aprovadas (laboratório no mesmo app, câmera Você, Argus parceiro/juiz interno); ordem: animações primeiro, depois Argus novo
 - 01/12 20:49 — ESBOCO: Sala de vigilância do Argus APROVADA (20:48) — guardada; entra no plano do Argus novo depois da Fase A
 - 01/12 20:40 — ESBOCO: esboço da Sala de vigilância do Argus (work/argus/esbocos/argus-sala: sala com 8 câmeras + celular de testes com o cursor) — esperando o dono
-- 01/12 19:48 — ESBOCO: ordem nova guardada (Argus novo antes da v642); recado ao APP
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
