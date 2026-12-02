@@ -59,3 +59,8 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 ## v10 (dono 10:51)
 - O globo não mistura cores ao absorver: a faixa passa na cor do dado e essa cor acende de leve na BORDA do globo (o miolo segue azul) e
   volta ao azul — saiu o "já compilado" tingido, que somado ao azul dava tons confusos (roxo, lilás).
+
+## v11 (dono 10:56)
+- TODOS OS ROBÔS BRANCOS: o branco é o normal (aros, linhas, orbes, feixe); só o AVISO tem cor — amarelo atenção, vermelho urgente.
+- A absorção volta a ser o globo INTEIRO trocando de cor suave e voltando ao azul (a v10, só na borda, foi um erro meu de leitura).
+- Os orbes: neutros → ao terminar a absorção, a cor DO DADO (branco, amarelo ou vermelho); sem o halo fixo do Titan.
