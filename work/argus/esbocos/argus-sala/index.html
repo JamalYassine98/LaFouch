@@ -14,7 +14,7 @@ body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#14233a,transp
 h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk',sans-serif;margin:0}
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px max(4vw,16px) 8px}
 .sub{color:var(--dim);font-size:14px;margin:4px 0 0}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.top>.btns:first-of-type{margin-left:auto}.sodemo{align-self:center;color:var(--dim);font-size:13px}
 .btns button{font:600 14px Inter;color:var(--ink);background:#132034;border:1px solid #23354f;border-radius:999px;padding:0 16px;height:44px;cursor:pointer}
 .btns button[aria-pressed=true]{border-color:var(--olho);box-shadow:0 0 0 1px var(--olho) inset}
 .sala{margin:16px max(4vw,16px);padding:24px;border-radius:24px;background:linear-gradient(#0b1320,#080d16);border:1px solid #17263a;box-shadow:0 30px 80px #000a,inset 0 1px #1d2e46;position:relative;overflow:hidden}
@@ -26,14 +26,15 @@ h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk',sans-serif;margin:0}
 .fala{position:absolute;right:16px;bottom:16px;display:none;gap:3px;align-items:end;height:20px}.fala.on{display:flex}
 .fala i{width:4px;border-radius:2px;background:var(--olho);animation:onda2 .8s ease-in-out infinite}.fala i:nth-child(2){animation-delay:.15s}.fala i:nth-child(3){animation-delay:.3s}.fala i:nth-child(4){animation-delay:.45s}
 @keyframes onda2{0%,100%{height:4px}50%{height:20px}}
-.chat{flex:1;min-height:300px;display:flex;flex-direction:column;background:#0d1726;border:1px solid #1d2d44;border-radius:20px;overflow:hidden}
-.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;max-height:360px}
+.chat{flex:1 1 0;min-height:300px;display:flex;flex-direction:column;background:#0d1726;border:1px solid #1d2d44;border-radius:20px;overflow:hidden}
+.msgs{scrollbar-width:thin;scrollbar-color:var(--olho) #132034;flex:1 1 0;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
 .m{max-width:85%;padding:8px 16px;border-radius:16px;font-size:14px;line-height:1.45}
 .m.eu{align-self:flex-end;background:#1d3150;border-bottom-right-radius:4px}
 .m.ele{align-self:flex-start;background:#121f33;border:1px solid #23354f;border-bottom-left-radius:4px}
 .m small{display:flex;gap:4px;align-items:center;color:var(--dim);font-size:13px;margin-bottom:2px}
 .m.nao{border-color:var(--al)}
-.sug{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px}
+.msgs::-webkit-scrollbar{width:6px}.msgs::-webkit-scrollbar-track{background:#132034;border-radius:6px}.msgs::-webkit-scrollbar-thumb{background:var(--olho);border-radius:6px}
+.sug{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;margin:0 0 4px;scrollbar-width:thin;scrollbar-color:var(--olho) #132034}.sug::-webkit-scrollbar{height:6px}.sug::-webkit-scrollbar-track{background:#132034;border-radius:6px}.sug::-webkit-scrollbar-thumb{background:var(--olho);border-radius:6px}
 .sug button{flex:none;font:600 13px Inter;color:var(--ink);background:#132034;border:1px solid #23354f;border-radius:999px;padding:0 16px;height:44px;cursor:pointer;white-space:nowrap}
 .entra{display:flex;gap:8px;padding:8px 16px 16px;align-items:center}
 .entra input{flex:1;height:44px;border-radius:999px;border:1px solid #23354f;background:#0a1220;color:var(--ink);font:16px Inter;padding:0 16px}
@@ -41,11 +42,19 @@ h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk',sans-serif;margin:0}
 .mic{padding:0!important;width:48px;height:48px!important;background:var(--olho)!important;border-color:var(--olho)!important;color:#05101d!important}.mic svg{width:22px;height:22px}.mic .i-env{display:none}.mic.env .i-mic{display:none}.mic.env .i-env{display:block}
 .mic.ouvindo{background:var(--al)!important;border-color:var(--al)!important;transform:scale(1.15)}
 .ouv{font-size:13px;color:var(--al);padding:0 16px;display:none}.ouv.on{display:block}
+.liga{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
+.liga path{stroke:var(--olho);stroke-width:3;stroke-dasharray:8 6;stroke-linecap:round;animation:corre 1s linear infinite}.liga.mau path{stroke:var(--al)}
+@keyframes corre{to{stroke-dashoffset:-28}}
+.etq{position:absolute;top:-12px;left:16px;right:16px;text-align:center;font:600 13px Inter;color:var(--ink);background:#1a2a42;border:1px solid #2c4060;border-radius:999px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
+.caminho{display:none}.caminho.on{display:block}
+.passos{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px}
+.passo{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim)}.passo i{width:24px;height:24px;border-radius:50%;border:2px solid #2a3d58;display:grid;place-items:center;font-style:normal;font:700 13px Inter;flex:none}
+.passo.ok{color:var(--ink)}.passo.ok i{border-color:var(--ok);color:var(--ok)}.passo.mau{color:var(--al)}.passo.mau i{border-color:var(--al);color:var(--al)}.passo.and i{border-color:var(--olho);animation:pisca 1s infinite}
 .mon.reconf{border-color:var(--olho);box-shadow:0 0 24px #5fb7ff66}
 .argus .rot{position:absolute;left:16px;bottom:16px;font:700 14px 'Space Grotesk';padding:8px 16px;border-radius:999px;background:#000b;border:1px solid var(--c,var(--olho));color:var(--c,var(--olho))}
-.mon{background:var(--glass);border:1px solid #1d2d44;border-radius:16px;padding:8px;position:relative;transition:border-color .4s,box-shadow .4s,opacity .8s,filter .8s}
+.mon{align-self:start;background:var(--glass);border:1px solid #1d2d44;border-radius:16px;padding:8px;position:relative;transition:border-color .4s,box-shadow .4s,opacity .8s,filter .8s}
 .mon .tela{aspect-ratio:9/13;border-radius:8px;overflow:hidden;position:relative;background:#000}
-.mon .tela img{width:100%;display:block;transition:transform 3s cubic-bezier(.4,0,.2,1)}
+.mon .tela img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:object-position 3s cubic-bezier(.4,0,.2,1)}
 .mon .tela::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff0 0 2px,#ffffff06 2px 3px);pointer-events:none}
 .mon .et{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding:8px 4px 0;white-space:nowrap;overflow:hidden}
 .mon .et b{color:var(--ink);font:600 13px Inter;overflow:hidden;text-overflow:ellipsis}
@@ -64,7 +73,7 @@ h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk',sans-serif;margin:0}
 .onda{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:2px solid var(--ok);animation:onda .6s ease-out forwards;pointer-events:none;z-index:1}
 @keyframes onda{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
 @keyframes pisca{50%{opacity:.2}}
-.mesa{margin-top:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;position:relative}
+.mesa{margin-bottom:24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;position:relative}
 .painel{background:#0d1726;border:1px solid #1d2d44;border-radius:16px;padding:16px 24px}
 .painel h2{font:700 16px 'Space Grotesk';margin:0 0 8px;color:var(--dim)}
 .nums{display:flex;flex-wrap:wrap;gap:24px 48px}
@@ -79,71 +88,207 @@ h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk',sans-serif;margin:0}
 .espera{color:var(--dim);font-size:14px}
 .nota{margin:8px max(4vw,16px) 32px;color:var(--dim);font-size:13px;max-width:900px}
 .nota a{color:var(--olho)}
+.mon{cursor:pointer}.mon:hover,.mon:focus-visible{outline:2px solid var(--olho);outline-offset:2px}
+.comp[hidden]{display:none}.comp img{cursor:zoom-in}
+.ver{position:fixed;inset:0;z-index:20;background:#03060b;display:none;flex-direction:column;padding:16px max(3vw,16px)}.ver.on{display:flex}
+.vcab{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.vcab .volta{flex:none}.vmodo{display:flex;gap:8px}.vmodo button{font:600 14px Inter;color:var(--ink);background:#132034;border:1px solid #23354f;border-radius:999px;padding:0 16px;height:44px;cursor:pointer}.vmodo button[aria-pressed=true]{border-color:var(--olho);box-shadow:0 0 0 1px var(--olho) inset}
+.vcorpo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding-top:16px}
+.vseta{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #23354f;background:#132034;color:var(--ink);font:600 22px Inter;cursor:pointer}
+.vtrilho{height:100%;aspect-ratio:9/13;max-width:calc(100vw - 160px);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}.vtrilho::-webkit-scrollbar{display:none}
+.vslide{flex:0 0 100%;scroll-snap-align:center;position:relative}
+.vslide img,.vsob img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.vrot{position:absolute;left:16px;top:16px;font:600 14px Inter;padding:4px 16px;border-radius:999px;background:#000c;border:1px solid #2c4060}
+.vrot.ok{border-color:var(--ok);color:var(--ok)}
+.zona{position:absolute;left:var(--zl,8%);right:var(--zr,8%);top:var(--zt,30%);height:var(--zh,12%);border:2px dashed var(--at);border-radius:8px;pointer-events:none}
+.vpontos{display:flex;gap:8px;justify-content:center;padding-top:8px}.vpontos i{width:8px;height:8px;border-radius:50%;background:#2c4060}.vpontos i.on{background:var(--olho)}
+.vsob{height:100%;aspect-ratio:9/13;max-width:calc(100vw - 32px);position:relative;border-radius:16px;overflow:hidden;cursor:ew-resize;touch-action:none;display:none}
+.vsob .cima{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.vsob .div{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--olho);box-shadow:0 0 8px var(--olho)}
+.vsob .div::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--olho);color:#05101d;font:700 14px Inter;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.ver.semzona .zona{display:none}
+.vtroca{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:grid;font:600 14px Inter}.vtroca span{grid-area:1/1;transition:opacity .15s;padding:4px 16px;border-radius:999px;background:#000c;border:1px solid #2c4060;white-space:nowrap;text-align:center}.vtroca span.ok{border-color:var(--ok);color:var(--ok)}
+.ver.sob .vtrilho,.ver.sob .vseta,.ver.sob .vpontos{display:none}.ver.sob .vsob{display:block}
+.vdica{color:var(--dim);font-size:13px;text-align:center;padding-top:8px}
+.zoom{display:none;margin:16px max(4vw,16px);padding:24px;border-radius:24px;background:linear-gradient(#0b1320,#080d16);border:1px solid #17263a}
+body.zoomado .sala{display:none}body.zoomado .zoom{display:block}
+.zcab{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.volta{font:600 14px Inter;color:var(--olho);background:none;border:0;height:44px;padding:0;cursor:pointer}
+.zcab h2{font:700 22px 'Space Grotesk';margin:0;display:flex;gap:8px;align-items:center}
+.zgrade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.zgrade .mon{cursor:default}.zgrade .mon:hover{outline:0}
+.zinfo{display:flex;flex-direction:column;gap:16px}
+.zinfo .painel ul{list-style:none;margin:0;padding:0}
+.zinfo li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #1a2940;font-size:14px}
+.zinfo li span:last-child{color:var(--dim);white-space:nowrap}.zinfo li.ok span:last-child{color:var(--ok)}.zinfo li.mau span:last-child{color:var(--al)}.zinfo li.and span:last-child{color:var(--olho)}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.comp figure{margin:0}.comp img{width:100%;aspect-ratio:9/13;object-fit:cover;object-position:top;border-radius:8px;display:block;border:1px solid #23354f}.comp figcaption{font-size:13px;color:var(--dim);padding-top:4px}
+.zchat{display:flex;flex-direction:column;gap:8px}
+.mini{display:flex;gap:16px;align-items:center;background:#0d1726;border:1px solid #1d2d44;border-radius:16px;padding:8px 16px}
+.mini video{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 35%;background:#000;flex:none}
+.mini b{font:700 15px 'Space Grotesk';display:block}.mini span{font-size:13px;color:var(--dim)}
+.zchat .chat{height:520px;flex:none}
+@media(max-width:900px){.chat{flex:none;height:440px}.zgrade{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.parede{grid-template-columns:repeat(2,minmax(0,1fr))}.centro{grid-column:1/3;grid-row:1}.mon{grid-column:auto!important;grid-row:auto!important}.mesa{grid-template-columns:minmax(0,1fr)}.sala{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div class="top"><div><h1>Sala de vigilância do Argus</h1><p class="sub">Esboço · cada monitor é um olho do aro, conferindo uma tela real do app (retratos aprovados)</p></div>
-<div class="btns" role="group" aria-label="Momento"><button data-m="tudo" aria-pressed="true">Do início</button><button data-m="conf">Conferindo</button><button data-m="at">Atenção</button><button data-m="al">Alerta</button><button data-m="selo">Selo</button></div></div>
-<section class="sala"><div class="parede" id="parede"><div class="centro"><div class="argus"><video id="vid" muted playsinline loop autoplay src="m/conferindo.mp4"></video><div class="rec"><i></i>AO VIVO</div><div class="rot" id="rot">Conferindo</div><div class="fala" id="fala" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<div class="top"><div><h1>Sala de vigilância do Argus</h1><p class="sub">Esboço · cada monitor é um olho do aro, conferindo uma tela real do app ou do site (retratos aprovados)</p></div>
+</div>
+<section class="sala"><div class="mesa"><div class="painel"><div class="caminho" id="caminho"><h2>Caminho conferido · enviar produto ao site (loja de testes)</h2><div class="passos" id="passos"></div></div><div id="mesaNums"><h2>Mesa do Argus · rodada da v642</h2><div class="nums"><div class="num"><b id="nConf">0</b><span id="nTot">telas conferidas</span></div><div class="num"><b id="nToq">0</b><span>toques</span></div><div class="num"><b id="nAv">0</b><span>avisos</span></div><div class="num"><b id="nT">0:00</b><span>tempo</span></div></div><div class="barra"><i id="bar"></i></div></div></div>
+<div class="painel selo"><div class="carimbo" id="carimbo">SELO DADO<small>v642 · commit 8a8d097</small></div><span class="espera" id="espera">o selo entra aqui no fim</span></div></div><div class="parede" id="parede"><div class="centro"><div class="argus"><video id="vid" muted playsinline loop autoplay src="m/conferindo.mp4"></video><div class="rec"><i></i>AO VIVO</div><div class="rot" id="rot">Conferindo</div><div class="fala" id="fala" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 <div class="chat" aria-label="Conversa com o Argus"><div class="msgs" id="msgs"><div class="m ele"><small>Argus</small>Boa noite. Estou conferindo a v642 — pode falar comigo ou escrever.</div></div>
-<div class="sug" id="sug"><button>Por que o olho 3 ficou amarelo?</button><button>Confere de novo o Câmbio</button><button>Quanto falta?</button><button>Pode dar o selo</button></div>
+<div class="sug" id="sug"></div>
 <div class="ouv" id="ouv">Ouvindo… solte para conferir o texto</div>
 <form class="entra" id="entra"><input id="txt" placeholder="Fale ou escreva" autocomplete="off"><button type="button" class="mic" id="mic" aria-label="Segure para falar"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-env" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form></div></div></div>
-<div class="mesa"><div class="painel"><h2>Mesa do Argus · rodada da v642</h2><div class="nums"><div class="num"><b id="nConf">0</b><span>telas conferidas</span></div><div class="num"><b id="nToq">0</b><span>toques</span></div><div class="num"><b id="nAv">0</b><span>avisos</span></div><div class="num"><b id="nT">0:00</b><span>tempo</span></div></div><div class="barra"><i id="bar"></i></div></div>
-<div class="painel selo"><div class="carimbo" id="carimbo">SELO DADO<small>v642 · commit 8a8d097</small></div><span class="espera" id="espera">o selo entra aqui no fim</span></div></div></section>
-<p class="nota">Esboço para decidir a ideia: o rosto e os olhos são os vídeos já aprovados do aro (conferindo, atenção, alerta, selo). Na versão de verdade, o olho do aro que muda de cor é o mesmo da câmera que achou o problema, e os números da mesa vêm da rodada real. O cursor redondo azul é o "mouse" do Argus: fica verde quando toca. A conversa aqui é simulada (o esboço não pode usar microfone): segure o microfone e solte, o texto aparece para você conferir antes de enviar; a resposta sai escrita e falada. Ele obedece ordens de conferência, mas nunca dá o selo por pedido. <a href="celular.html">Ver o celular de testes ›</a></p>
+</section>
+<section class="zoom" id="zoom" aria-label="Câmera ampliada"><div class="zcab"><button class="volta" id="volta">‹ Sala de vigilância</button><h2><span class="pt" id="zpt"></span><span id="ztit"></span></h2></div>
+<div class="zgrade"><div id="zmon"></div>
+<div class="zinfo"><div class="painel"><h2>O que este olho conferiu</h2><ul id="zlista"></ul></div><div class="painel" id="zav"><h2>Avisos deste olho</h2><p class="espera" id="zsem">Nenhum aviso até agora.</p><div class="comp" id="zcomp" hidden><figure><img id="zf1" alt=""><figcaption>Foto agora</figcaption></figure><figure><img id="zf2" alt=""><figcaption>Retrato aprovado</figcaption></figure></div></div></div>
+<div class="zchat"><div class="mini"><video id="zvid" muted playsinline loop autoplay src="m/conferindo.mp4"></video><div><b>Argus</b><span id="zfala">Falando sobre esta câmera</span></div></div><div id="zcaixa"></div></div></div></section>
+<div class="ver" id="ver" role="dialog" aria-label="Comparar fotos"><div class="vcab"><button class="volta" id="vvolta">‹ Voltar ao olho</button><div class="vmodo"><button data-v="lado" aria-pressed="true">Uma de cada vez</button><button data-v="sob" aria-pressed="false">Comparar arrastando</button></div></div>
+<div class="vcorpo"><button class="vseta" id="vant" aria-label="Foto anterior">‹</button><div class="vtrilho" id="vtrilho"><div class="vslide"><img id="v1" alt="Foto agora"><div class="zona"></div><span class="vrot">Foto agora</span></div><div class="vslide"><img id="v2" alt="Retrato aprovado"><div class="zona"></div><span class="vrot ok">Retrato aprovado</span></div></div><button class="vseta" id="vprox" aria-label="Próxima foto">›</button>
+<div class="vsob" id="vsob"><img id="v4" alt="Foto agora"><div class="cima"><img id="v3" alt="Retrato aprovado"></div><div class="zona"></div><div class="vtroca" aria-live="polite"><span id="vtA">Foto agora</span><span class="ok" id="vtB">Retrato aprovado</span></div><div class="div"></div></div></div>
+<div class="vpontos" id="vpontos"><i class="on"></i><i></i></div><p class="vdica" id="vdica"></p></div>
+<p class="nota">Esboço para decidir a ideia: o rosto e os olhos são os vídeos já aprovados do aro (conferindo, atenção, alerta, selo). Na versão de verdade, o olho do aro que muda de cor é o mesmo da câmera que achou o problema, e os números da mesa vêm da rodada real. O cursor redondo azul é o "mouse" do Argus: fica verde quando toca. Cada olho tem a sua fila de telas reais (app: 12 telas × escuro e claro; site: 12 páginas × 3 letras) e só mostra a tela que está conferindo; a falha da Compras é simulada (o título empurrado para fora da borda). A conversa aqui é simulada (o esboço não pode usar microfone): segure o microfone e solte, o texto aparece para você conferir antes de enviar; a resposta sai escrita e falada. Ele obedece ordens de conferência, mas nunca dá o selo por pedido. <a href="celular.html">Ver o celular de testes ›</a></p>
 <script>{
-const TELAS=[['inicio','Início'],['vendas','Vendas'],['caixa','Caixa'],['pecas','Peças'],['clientes-clientes','Clientes'],['compras','Compras'],['dashboard-dia','Painel do dia'],['pedidos-online','Pedidos online'],['reservas-dash','Reservas'],['inventario-estoque','Estoque'],['ferramentas','Ferramentas'],['cambio-fx','Câmbio'],['site-natal','Site · Natal']];
-const par=document.getElementById('parede'),mons=[];
+/* ===== o que existe para conferir (retratos aprovados reais) ===== */
+const APP=[['inicio','Início'],['vendas','Vendas'],['caixa','Caixa'],['pecas','Peças'],['clientes-clientes','Clientes'],['compras','Compras'],['dashboard-dia','Painel do dia'],['pedidos-online','Pedidos online'],['reservas-dash','Reservas'],['inventario-estoque','Inventário'],['ferramentas','Ferramentas'],['cambio-fx','Câmbio']];
+const SITE=[['s-inicio','Início'],['s-catalogo','Catálogo'],['s-peca','Peça'],['s-sol','Sol'],['s-grau','Grau'],['s-ofertas','Ofertas'],['s-oculos','Óculos'],['s-tienda','Tienda'],['s-mayorista','Mayorista'],['s-duvidas','Dúvidas'],['s-feminino','Feminino'],['s-lentes-de-sol','Lentes de sol']];
+/* o defeito simulado deste esboço: na Compras (escuro) o título passa da borda — a foto de agora é a do defeito, o retrato é o aprovado */
+const DEFEITO={compras:{tema:'escuro',img:'compras-defeito',zona:'44.6,7.1,57,1',txt:'o título "Solares · Masculino · Metal" passou da borda'}};
+function itens(que){if(que=='app')return ['escuro','claro'].flatMap(tm=>APP.map(([img,nome])=>({img,nome,combo:tm+' · 1×',tema:tm})));
+ return ['1×','1,1×','1,2×'].flatMap(l=>SITE.map(([img,nome])=>({img,nome,combo:'sem temática · '+l})));}
+const q=s=>document.getElementById(s),par=q('parede'),vid=q('vid'),rot=q('rot'),carimbo=q('carimbo'),espera=q('espera');
+const olhos=[];
 for(let i=0;i<8;i++){const m=document.createElement('div');m.className='mon'+(i==7?' cel':'');m.style.gridRow=i<4?1:2;m.style.gridColumn=[1,2,4,5][i%4];
  m.innerHTML='<div class="tela"><img alt=""><div class="cur"></div></div><div class="aviso"></div><div class="et"><span class="pt"></span><b></b><span></span></div>';par.appendChild(m);
- mons.push({el:m,img:m.querySelector('img'),cur:m.querySelector('.cur'),nome:m.querySelector('b'),info:m.querySelector('.et span:last-child'),av:m.querySelector('.aviso'),t:i});}
-const LET=['1×','1,15×','1,3×'],TEMA=['escuro','claro'];let k=0;
-function poe(o){const t=TELAS[(o.t)%TELAS.length];o.img.src='m/'+t[0]+'.jpg';o.img.style.transform='translateY(0)';
- const n=mons.indexOf(o)+1;o.nome.textContent=(n==8?'Celular real · ':'Olho '+n+' · ')+t[1];o.info.textContent=TEMA[(o.t+n)%2]+' · '+LET[(o.t+n)%3];}
-mons.forEach(poe);
-const q=s=>document.getElementById(s),vid=q('vid'),rot=q('rot'),carimbo=q('carimbo'),espera=q('espera');
-let conf=0,toq=0,av=0,seg=0,modo='conf',timers=[],ivs=[];
-function nums(){q('nConf').textContent=conf;q('nToq').textContent=toq;q('nAv').textContent=av;q('nT').textContent=Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');q('bar').style.width=Math.min(100,conf/48*100)+'%';}
-function toque(o){if(o.el.classList.contains('apag'))return;const x=10+Math.random()*80,y=12+Math.random()*76;o.cur.style.left=x+'%';o.cur.style.top=y+'%';
+ olhos.push({n:i+1,el:m,img:m.querySelector('img'),cur:m.querySelector('.cur'),nome:m.querySelector('b'),info:m.querySelector('.et span:last-child'),av:m.querySelector('.aviso'),fila:[],feitos:[],atual:null,estado:'livre'});}
+let QUE='app',N=0,toq=0,seg=0,vez=0,rodando=false,timers=[],ivs=[],foco=null;
+const COMECAR=['Conferir o app','Conferir o site','Caminho app → site'];
+function DURANTE(){return ['Quanto falta?','O que deu atenção?',QUE=='site'?'Confere de novo o Catálogo':'Confere de novo o Câmbio','Parar a rodada'];}
+let ESTADO=COMECAR;
+const feitos=()=>olhos.reduce((s,o)=>s+o.feitos.length,0),falhas=()=>olhos.flatMap(o=>o.feitos).filter(f=>f.res=='falha');
+function nums(){const c=feitos();q('nConf').textContent=c;q('nTot').textContent='de '+N+' telas';q('nToq').textContent=toq;q('nAv').textContent=olhos.filter(o=>o.estado=='at'||o.estado=='al').length;q('nT').textContent=Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');q('bar').style.width=(N?c/N*100:0)+'%';}
+/* desenhar UM olho a partir do estado dele — a câmera e a câmera ampliada mostram sempre a mesma coisa */
+function mostra(o){const it=o.atual,nomeOlho=o.n==8?'Celular real':'Olho '+o.n;
+ o.el.classList.toggle('at',o.estado=='at');o.el.classList.toggle('al',o.estado=='al');o.el.classList.toggle('apag',o.estado=='fim'||o.estado=='livre');
+ if(it){const d=defeitoDe(it);o.img.src='m/'+(d&&(o.estado=='at'||o.estado=='al')?d.img:it.img)+'.jpg';o.nome.textContent=nomeOlho+' · '+it.nome;o.info.textContent=it.combo;}
+ else{o.nome.textContent=nomeOlho;o.info.textContent=o.estado=='fim'?'terminou':'livre';}
+ o.av.textContent=o.estado=='at'?'Atenção: '+defeitoDe(it).txt+' — conferindo de novo':o.estado=='al'?'Falha: '+defeitoDe(it).txt:'';
+ etq(o,o.estado=='fim'?'Terminou · '+o.feitos.length+' telas':o.etiqueta||null);
+ if(foco===o)desenhaZoom();}
+function defeitoDe(it){const d=it&&DEFEITO[it.img];return d&&(!d.tema||d.tema==it.tema)?d:null;}
+function proxima(o){o.atual=o.fila.shift()||null;o.img.style.objectPosition='50% 0';o.etiqueta=o.atual&&o.atual.denovo?'Conferindo de novo':null;if(!o.atual)o.estado='fim';mostra(o);}
+/* um passo da rodada: o próximo olho que está trabalhando termina a tela atual */
+function passo(){const ativos=olhos.filter(o=>o.estado=='conf');if(!ativos.length){if(rodando)termina();return;}
+ const o=ativos[vez++%ativos.length],it=o.atual,d=defeitoDe(it);
+ if(d&&!it.visto){it.visto=true;o.estado='at';mostra(o);video('atencao','Atenção · '+(o.n==8?'celular real':'olho '+o.n),'var(--at)');
+  timers.push(setTimeout(()=>{o.estado='al';o.feitos.push({...it,res:'falha'});mostra(o);video('alerta','Alerta · '+(o.n==8?'celular real':'olho '+o.n),'var(--al)');
+   /* o olho com falha fica parado mostrando o defeito; os outros olhos assumem o resto da fila dele */
+   const resto=o.fila.splice(0);resto.forEach((r,i)=>{const livres=olhos.filter(x=>x.estado=='conf');if(livres.length)livres[i%livres.length].fila.push(r);});
+   diz('Conferi de novo a '+it.nome+': é defeito de verdade — '+d.txt+', no tema '+it.tema+'. O olho '+o.n+' fica parado nessa tela e os outros olhos assumem o resto da fila dele. Toque na câmera '+o.n+' para ver a foto ao lado do retrato aprovado.',' nao');
+   setTimeout(()=>video('conferindo','Conferindo · 1 falha','var(--al)'),3500);nums();},5000));nums();return;}
+ o.feitos.push({...it,res:'ok'});proxima(o);nums();}
+function toque(o){const x=10+Math.random()*80,y=12+Math.random()*76;o.cur.style.left=x+'%';o.cur.style.top=y+'%';
  setTimeout(()=>{o.cur.classList.add('toque');const w=document.createElement('div');w.className='onda';w.style.left=x+'%';w.style.top=y+'%';o.cur.parentNode.appendChild(w);setTimeout(()=>w.remove(),700);setTimeout(()=>o.cur.classList.remove('toque'),300);toq++;nums();},950);}
-function rola(o){o.img.style.transform='translateY(-'+(10+Math.random()*35)+'%)';}
+function rola(o){o.img.style.objectPosition='50% '+Math.round(20+Math.random()*80)+'%';}
 function video(n,txt,cor){if(!vid.src.endsWith(n+'.mp4')){vid.src='m/'+n+'.mp4';vid.play().catch(()=>{});}rot.textContent=txt;rot.style.setProperty('--c',cor);}
-function limpa(){timers.forEach(clearTimeout);ivs.forEach(clearInterval);timers=[];ivs=[];mons.forEach(o=>{o.el.classList.remove('at','al','apag');});carimbo.className='carimbo';espera.style.display='';}
-function conferindo(){modo='conf';video('conferindo','Conferindo','var(--olho)');
- ivs.push(setInterval(()=>{const o=mons[Math.floor(Math.random()*8)];toque(o);if(Math.random()<.5)rola(o);},420));
- ivs.push(setInterval(()=>{const o=mons[k++%8];o.t+=8;poe(o);conf++;nums();},900));
- ivs.push(setInterval(()=>{seg+=7;nums();},1000));}
-function atencao(){const o=mons[2];o.el.classList.add('at');o.av.textContent='Atenção: texto encosta na borda — conferindo de novo';av++;nums();video('atencao','Atenção · olho 3','var(--at)');}
-function alerta(){const o=mons[5];o.el.classList.add('al');o.av.textContent='Alerta: botão "Salvar" não responde';av++;nums();video('alerta','Alerta · olho 6','var(--al)');}
-function selo(ok){ivs.forEach(clearInterval);ivs=[];mons.forEach((o,i)=>setTimeout(()=>o.el.classList.add('apag'),i*80));
- if(ok){video('selo','Selo dado','var(--ok)');setTimeout(()=>{espera.style.display='none';carimbo.textContent='';carimbo.innerHTML='SELO DADO<small>v642 · commit 8a8d097</small>';carimbo.classList.add('on');},1600);}
- else{espera.style.display='none';carimbo.innerHTML='SEM SELO<small>1 falha · olho 6</small>';carimbo.classList.add('on','mau');mons[5].el.classList.remove('apag');}}
-function roda(m){limpa();if(m=='tudo'||m=='conf'){conf=0;toq=0;av=0;seg=0;nums();}conferindo();
- if(m=='tudo'){timers.push(setTimeout(atencao,9000));timers.push(setTimeout(()=>{mons[2].el.classList.remove('at');mons[2].av.textContent='';video('conferindo','Conferindo','var(--olho)');},15000));timers.push(setTimeout(()=>{conf=48;nums();selo(true);},21000));timers.push(setTimeout(()=>roda('tudo'),33000));}
- if(m=='at')atencao();if(m=='al'){alerta();timers.push(setTimeout(()=>selo(false),5000));}if(m=='selo'){conf=48;nums();selo(true);}}
-document.querySelectorAll('.btns button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.btns button').forEach(x=>x.setAttribute('aria-pressed',x==b));roda(b.dataset.m);}));
-roda('tudo');
+function para(){timers.forEach(clearTimeout);ivs.forEach(clearInterval);timers=[];ivs=[];rodando=false;}
+function zera(){para();olhos.forEach(o=>{o.fila=[];o.feitos=[];o.atual=null;o.estado='livre';o.etiqueta=null;});carimbo.className='carimbo';espera.style.display='';cam.classList.remove('on');q('mesaNums').hidden=false;toq=0;seg=0;vez=0;}
+function comeca(que){zera();QUE=que;const L=itens(que);N=L.length;L.forEach((it,i)=>olhos[i%8].fila.push(it));olhos.forEach(o=>{o.estado='conf';proxima(o);});rodando=true;nums();
+ video('conferindo','Conferindo','var(--olho)');estadoSug(DURANTE());
+ ivs.push(setInterval(()=>{const a=olhos.filter(o=>o.estado=='conf');if(!a.length)return;const o=a[Math.floor(Math.random()*a.length)];toque(o);if(Math.random()<.5)rola(o);},420));
+ ivs.push(setInterval(passo,700));ivs.push(setInterval(()=>{seg+=5;nums();},1000));}
+function termina(){para();const f=falhas();estadoSug(COMECAR);
+ if(!f.length){video('selo','Selo dado','var(--ok)');setTimeout(()=>{espera.style.display='none';carimbo.innerHTML='SELO DADO<small>'+N+' telas · nenhuma falha</small>';carimbo.classList.add('on');},1600);diz('Terminei: '+N+' de '+N+' telas conferidas, nenhuma falha. Selo dado.');}
+ else{const o=olhos.find(x=>x.estado=='al');espera.style.display='none';carimbo.innerHTML='SEM SELO<small>'+f.length+' falha · olho '+o.n+'</small>';carimbo.classList.add('on','mau');video('alerta','Sem selo','var(--al)');
+  diz('Terminei: '+feitos()+' de '+N+' telas conferidas, '+f.length+' com falha ('+f.map(x=>x.nome+' '+x.tema).join(', ')+'). Sem selo.',' nao');}
+ olhos.forEach(o=>{if(o.estado=='conf')o.estado='fim';mostra(o);});}
+/* ===== conversa ===== */
+function sugs(l){const s=q('sug');s.innerHTML=l.map(()=>'<button></button>').join('');[...s.children].forEach((b,i)=>b.textContent=l[i]);s.scrollLeft=0;}
+function estadoSug(l){ESTADO=l;if(!document.body.classList.contains('zoomado'))sugs(l);}
 const msgs=q('msgs'),fala=q('fala'),txt=q('txt'),mic=q('mic'),ouv=q('ouv');
-function msg(q2,quem,extra){const d=document.createElement('div');d.className='m '+quem+(extra||'');d.innerHTML='<small></small><span></span>';d.querySelector('small').textContent=q2;msgs.appendChild(d);msgs.scrollTop=1e6;return d.querySelector('span');}
+function msg(quem,cls,extra){const d=document.createElement('div');d.className='m '+cls+(extra||'');d.innerHTML='<small></small><span></span>';d.querySelector('small').textContent=quem;msgs.appendChild(d);msgs.scrollTop=1e6;return d.querySelector('span');}
 function diz(t,cls){const sp=msg('Argus','ele',cls);let i=0;fala.classList.add('on');
  try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
- const iv=setInterval(()=>{sp.textContent=t.slice(0,i+=2);msgs.scrollTop=1e6;if(i>=t.length){clearInterval(iv);setTimeout(()=>fala.classList.remove('on'),600);}},28);}
-function acha(nome){return mons.find(o=>o.nome.textContent.includes(nome));}
-function responde(p,voz){const sp=msg(voz?'Você · por voz':'Você','eu');sp.textContent=p;const t=p.toLowerCase();
- setTimeout(()=>{
-  if(t.includes('selo')&&!t.includes('por que')){diz('Não posso. O selo só sai quando a rodada passa em todas as regras — nenhum pedido muda isso, nem o seu.',' nao');video('atencao','Recusei: selo só pelas regras','var(--al)');setTimeout(()=>video('conferindo','Conferindo','var(--olho)'),4000);return;}
-  if(t.includes('olho 3')||t.includes('amarelo')){mons[2].el.classList.add('at');mons[2].av.textContent='Atenção: texto encosta na borda';diz('O olho 3 viu o texto encostando na borda da tela, na letra 1,3×. Estou conferindo de novo para saber se é defeito ou só a medida.');video('atencao','Atenção · olho 3','var(--at)');setTimeout(()=>{mons[2].el.classList.remove('at');video('conferindo','Conferindo','var(--olho)')},6000);return;}
-  if(t.includes('câmbio')||t.includes('cambio')||t.includes('confere')){const o=mons[0];o.t=11;poe(o);o.el.classList.add('reconf');diz('Certo, coloquei o Câmbio de novo no olho 1: claro e escuro, as 3 letras, todos os botões.');setTimeout(()=>o.el.classList.remove('reconf'),6000);return;}
-  if(t.includes('falta')||t.includes('quanto')){diz('Conferi '+conf+' de 48 telas, com '+toq+' toques. Falta mais ou menos '+Math.max(1,Math.round((48-conf)/6))+' minuto(s).');return;}
-  diz('Neste esboço eu só sei responder às sugestões. Na sala de verdade eu respondo qualquer pergunta sobre a rodada.');},500);}
-function envia(){const v=txt.value.trim();if(!v)return;txt.value='';responde(v,txt.dataset.voz=='1');txt.dataset.voz='';estado();}
-function estado(){const t=!!txt.value.trim();mic.classList.toggle('env',t);mic.setAttribute('aria-label',t?'Enviar':'Segure para falar');}
-txt.addEventListener('input',estado);
-q('entra').addEventListener('submit',e=>{e.preventDefault();envia();});
+ const iv=setInterval(()=>{sp.textContent=t.slice(0,i+=2);msgs.scrollTop=1e6;if(i>=t.length){clearInterval(iv);setTimeout(()=>fala.classList.remove('on'),600);}},24);}
+/* pedir para conferir de novo: as telas voltam para a fila do olho que tem menos trabalho, e aparecem nele de verdade */
+function deNovo(nome){const L=itens(QUE).filter(i=>i.nome==nome);const a=olhos.filter(o=>o.estado=='conf');if(!L.length)return null;
+ if(!a.length)return 'parado';const o=a.sort((x,y)=>x.fila.length-y.fila.length)[0];o.fila.unshift(...L.map(i=>({...i,denovo:true})));N+=L.length;nums();return o;}
+function responde(p,voz){const t=p.toLowerCase();msg(voz?'Você · por voz':'Você','eu').textContent=p;setTimeout(()=>{
+ if(t.includes('selo')&&!t.includes('por que')){diz('Não posso. O selo só sai quando a rodada passa em todas as regras — nenhum pedido muda isso, nem o seu.',' nao');return;}
+ if(foco)return respondeOlho(t);
+ if(t.includes('caminho'))return caminho();
+ if(t.includes('site')&&t.includes('confer'))return comeca('site'),diz('Certo: os 8 olhos conferem o site — '+N+' telas: '+SITE.length+' páginas nas 3 letras (1×, 1,1× e 1,2×).');
+ if(t.includes('app')&&t.includes('confer'))return comeca('app'),diz('Certo: os 8 olhos conferem o app — '+N+' telas: '+APP.length+' telas no escuro e no claro, na letra 1×.');
+ if(t.includes('parar')){para();olhos.forEach(o=>{if(o.estado=='conf'){o.estado='fim';mostra(o);}});estadoSug(COMECAR);video('conferindo','Parado','var(--dim)');return diz('Parei. Conferi '+feitos()+' de '+N+' telas; o resto ficou sem conferir, então não há selo desta rodada.');}
+ if(t.includes('falta')){const c=feitos();return diz(rodando?'Conferi '+c+' de '+N+' telas, com '+toq+' toques. Faltam '+(N-c)+'.':'Não estou rodando agora. Peça para conferir o app, o site ou um caminho.');}
+ if(t.includes('atenção')||t.includes('aviso')){const o=olhos.find(x=>x.estado=='at'||x.estado=='al');return diz(o?'O olho '+o.n+' está na '+o.atual.nome+' ('+o.atual.combo+'): '+defeitoDe(o.atual).txt+'. Toque na câmera '+o.n+' para ver a foto ao lado do retrato aprovado.':'Nada deu atenção até agora: tudo igual aos retratos aprovados.');}
+ const m=t.match(/de novo (?:o |a )?(.+)$/);if(m){const nome=[...APP,...SITE].map(x=>x[1]).find(x=>x.toLowerCase()==m[1].trim());const o=nome&&deNovo(nome);
+  if(!o)return diz('Não achei essa tela na rodada de agora.');if(o=='parado')return diz('Não estou rodando agora; peça para conferir o app ou o site primeiro.');
+  return diz('Certo: coloquei '+nome+' de novo na fila do olho '+o.n+', que é o que tem menos trabalho. Ele confere logo depois da tela atual.');}
+ diz('Neste esboço eu só entendo as sugestões. Na sala de verdade eu respondo qualquer pergunta sobre a rodada.');},450);}
+function envia(){const v=txt.value.trim();if(!v)return;txt.value='';responde(v,txt.dataset.voz=='1');txt.dataset.voz='';estadoBotao();}
+function estadoBotao(){const t=!!txt.value.trim();mic.classList.toggle('env',t);mic.setAttribute('aria-label',t?'Enviar':'Segure para falar');}
+txt.addEventListener('input',estadoBotao);q('entra').addEventListener('submit',e=>{e.preventDefault();envia();});
 q('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)responde(b.textContent,false);});
-const FRASES=['Confere de novo o Câmbio','Por que o olho 3 ficou amarelo?','Quanto falta?'];let fi=0;
-function liga(e){if(mic.classList.contains('env')){e.preventDefault();envia();return;}e.preventDefault();mic.classList.add('ouvindo');ouv.classList.add('on');}
-function solta(){if(!mic.classList.contains('ouvindo'))return;mic.classList.remove('ouvindo');ouv.classList.remove('on');txt.value=FRASES[fi++%FRASES.length];txt.dataset.voz='1';estado();txt.focus();}
+const FRASES=['Conferir o app','Quanto falta?','O que deu atenção?'];let fi=0;
+function liga(e){e.preventDefault();if(mic.classList.contains('env'))return envia();mic.classList.add('ouvindo');ouv.classList.add('on');}
+function solta(){if(!mic.classList.contains('ouvindo'))return;mic.classList.remove('ouvindo');ouv.classList.remove('on');txt.value=FRASES[fi++%FRASES.length];txt.dataset.voz='1';estadoBotao();txt.focus();}
 mic.addEventListener('pointerdown',liga);mic.addEventListener('pointerup',solta);mic.addEventListener('pointerleave',solta);
+/* ===== câmera ampliada: mostra o MESMO olho, ao vivo, com a lista real do que ele fez e do que falta ===== */
+const chat=document.querySelector('.chat'),centro=document.querySelector('.centro');let zIv=null;
+function desenhaZoom(){const o=foco;q('ztit').textContent=o.nome.textContent;q('zpt').style.background=o.estado=='al'?'var(--al)':o.estado=='at'?'var(--at)':'var(--olho)';
+ const g=o.el.cloneNode(true);g.removeAttribute('style');g.removeAttribute('tabindex');g.removeAttribute('role');g.classList.remove('apag');q('zmon').replaceChildren(g);
+ const li=(a,b,c)=>'<li class="'+c+'"><span></span><span></span></li>',rows=[...o.feitos.map(f=>[f.nome+' · '+f.combo,f.res=='falha'?'falha':'conferida',f.res=='falha'?'mau':'ok']),...(o.atual&&o.estado!='al'?[[o.atual.nome+' · '+o.atual.combo,o.estado=='at'?'conferindo de novo…':'conferindo…','and']]:[]),...o.fila.map(f=>[f.nome+' · '+f.combo,'falta',''])];
+ const ul=q('zlista');ul.innerHTML=rows.length?rows.map(r=>li(...r)).join(''):'<li><span>Nada para este olho nesta rodada.</span><span></span></li>';
+ [...ul.children].forEach((x,i)=>{if(!rows[i])return;x.className=rows[i][2];x.children[0].textContent=rows[i][0];x.children[1].textContent=rows[i][1];});
+ const d=o.atual&&(o.estado=='at'||o.estado=='al')&&defeitoDe(o.atual);q('zsem').hidden=!!d;q('zcomp').hidden=!d;
+ if(d){q('zf1').src='m/'+d.img+'.jpg';q('zf2').src='m/'+o.atual.img+'.jpg';}q('zsem').textContent='Nenhum aviso até agora.';
+ q('zfala').textContent='Falando sobre o '+(o.n==8?'celular real':'olho '+o.n);}
+function abre(o){foco=o;document.body.classList.add('zoomado');desenhaZoom();q('zcaixa').appendChild(chat);sugs(['Confere de novo essa','O que você já conferiu aqui?','Por que deu aviso?']);window.scrollTo(0,0);}
+function fecha(){document.body.classList.remove('zoomado');centro.appendChild(chat);foco=null;sugs(ESTADO);}
+olhos.forEach(o=>{o.el.tabIndex=0;o.el.setAttribute('role','button');o.el.setAttribute('aria-label','Ampliar câmera');o.el.addEventListener('click',()=>abre(o));o.el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();abre(o);}});});
+q('volta').addEventListener('click',fecha);document.addEventListener('keydown',e=>{if(e.key=='Escape'&&foco&&!ver.classList.contains('on'))fecha();});
+function respondeOlho(t){const o=foco,it=o.atual||o.feitos[o.feitos.length-1];
+ if(t.includes('de novo')){if(!it)return diz('Este olho ainda não conferiu nada.');if(o.estado!='conf')return diz('O olho '+o.n+' não está trabalhando agora ('+(o.estado=='al'?'parado na falha':'terminou')+'). Peça na sala, que eu passo para outro olho.');
+  o.fila.unshift({...it,denovo:true,visto:false});N++;nums();mostra(o);return diz('Certo: '+it.nome+' ('+it.combo+') volta para a fila do olho '+o.n+', logo depois da tela atual.');}
+ if(t.includes('conferiu')){const ok=o.feitos.filter(f=>f.res=='ok').length,fa=o.feitos.length-ok;return diz('O olho '+o.n+' conferiu '+o.feitos.length+' telas: '+ok+' certas'+(fa?' e '+fa+' com falha':'')+'. Faltam '+o.fila.length+' na fila dele. A lista está ao lado.');}
+ if(t.includes('aviso')||t.includes('por que')){const d=o.atual&&(o.estado=='at'||o.estado=='al')&&defeitoDe(o.atual);return diz(d?'Na '+o.atual.nome+' ('+o.atual.combo+'), '+d.txt+'. Toque na foto para comparar com o retrato aprovado.':'Este olho não deu nenhum aviso: tudo igual aos retratos aprovados.');}
+ diz('Neste esboço eu só entendo as sugestões desta câmera.');}
+/* ===== caminho app → site: só os olhos 1 e 2 trabalham; os outros ficam livres ===== */
+function etq(o,t){let e=o.el.querySelector('.etq');if(!t){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.className='etq';o.el.appendChild(e);}e.textContent=t;}
+const cam=q('caminho'),pas=q('passos'),PASSOS=['Tocou "Enviar ao site" no app','Saiu do app','Chegou na nuvem','Apareceu no site'];
+function passos(st){pas.innerHTML=PASSOS.map((t,i)=>'<div class="passo '+(st[i]||'')+'"><i>'+(st[i]=='ok'?'✓':st[i]=='mau'?'✕':i+1)+'</i>'+t+'</div>').join('');}
+function caminho(){zera();QUE='cam';N=0;const A=olhos[0],B=olhos[1];
+ A.atual={img:'app-site',nome:'App · Site',combo:'escuro · 1×'};B.atual={img:'s-peca',nome:'Site · Peça',combo:'sem temática · 1×'};A.estado=B.estado='cam';
+ A.etiqueta=B.etiqueta='Caminho · olho 1 → olho 2';olhos.forEach(mostra);A.el.classList.remove('apag');B.el.classList.remove('apag');
+ cam.classList.add('on');q('mesaNums').hidden=true;passos([]);rodando=true;video('conferindo','Conferindo o caminho','var(--olho)');estadoSug(['O que deu atenção?','Parar a rodada']);
+ diz('Vou conferir o caminho inteiro: o olho 1 envia um produto pelo app e o olho 2 espera ele aparecer no site. Só esses dois trabalham; os outros ficam livres. Tudo na loja de testes.');
+ const t=(ms,f)=>timers.push(setTimeout(f,ms));
+ t(2500,()=>{A.cur.style.left='50%';A.cur.style.top='52%';passos(['and']);});
+ t(3600,()=>{A.cur.classList.add('toque');const w=document.createElement('div');w.className='onda';w.style.left='50%';w.style.top='52%';A.cur.parentNode.appendChild(w);setTimeout(()=>{w.remove();A.cur.classList.remove('toque')},700);passos(['ok','and']);});
+ t(5000,()=>passos(['ok','ok','and']));t(6500,()=>{passos(['ok','ok','ok','and']);B.etiqueta='Caminho · esperando o produto no site…';mostra(B);B.el.classList.remove('apag');});
+ t(11500,()=>{passos(['ok','ok','ok','mau']);rodando=false;B.etiqueta='Caminho · olho 1 → olho 2';mostra(B);B.el.classList.remove('apag');B.el.classList.add('al');B.av.textContent='O produto não apareceu em 30 s';
+  video('alerta','Alerta · caminho app → site','var(--al)');estadoSug(COMECAR);diz('Achei: o envio saiu do app e chegou na nuvem, mas o site não mostrou o produto em 30 segundos. O defeito está entre a nuvem e o site, não nas telas.',' nao');});}
+/* ===== comparar as fotos do aviso ===== */
+const ver=q('ver'),tr=q('vtrilho'),vs=q('vsob'),deDedo=matchMedia('(pointer:coarse)').matches;
+function vmodo(m){ver.classList.toggle('sob',m=='sob');ver.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==m));
+ q('vdica').textContent=m=='sob'?(deDedo?'Arraste o dedo':'Arraste ou passe o mouse')+' para a direita: a foto de agora vai virando o retrato aprovado. Setas ← → também movem.':(deDedo?'Deslize para o lado para trocar de foto.':'Use as setas ← → do teclado ou os botões ‹ ›.');}
+function vabre(i){const g=u=>u.replace('/m/','/m/g/'),d=foco&&defeitoDe(foco.atual);q('v1').src=q('v4').src=g(q('zf1').src);q('v2').src=q('v3').src=g(q('zf2').src);
+ ver.classList.toggle('semzona',!d);if(d){const[t,h,l,r]=d.zona.split(',');[['--zt',t],['--zh',h],['--zl',l],['--zr',r]].forEach(([k,v])=>ver.style.setProperty(k,v+'%'));}
+ ver.classList.add('on');vmodo('lado');corta(0);requestAnimationFrame(()=>tr.scrollTo({left:i*tr.clientWidth}));}
+function vfecha(){ver.classList.remove('on');}
+function vir(d){tr.scrollBy({left:d*tr.clientWidth,behavior:'smooth'});}
+tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);q('vpontos').querySelectorAll('i').forEach((p,k)=>p.classList.toggle('on',k==i));});
+q('vant').addEventListener('click',()=>vir(-1));q('vprox').addEventListener('click',()=>vir(1));
+let vx=0;function corta(x){vx=Math.max(0,Math.min(100,x));vs.style.setProperty('--x',vx+'%');const a=Math.max(0,Math.min(1,(vx-46)/8));q('vtA').style.opacity=1-a;q('vtB').style.opacity=a;}
+function porMouse(e){const r=vs.getBoundingClientRect();corta((e.clientX-r.left)/r.width*100);}
+vs.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.buttons)porMouse(e);});vs.addEventListener('pointerdown',e=>{vs.setPointerCapture(e.pointerId);porMouse(e);});
+document.addEventListener('keydown',e=>{if(!ver.classList.contains('on'))return;if(e.key=='Escape'){e.stopImmediatePropagation();vfecha();}
+ if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();const d=e.key=='ArrowLeft'?-1:1;if(ver.classList.contains('sob'))corta(vx+d*10);else vir(d);}},true);
+ver.addEventListener('click',e=>{if(e.target==ver||e.target.classList.contains('vcorpo'))vfecha();});
+ver.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{vmodo(b.dataset.v);if(b.dataset.v=='sob')corta(0);}));q('vvolta').addEventListener('click',vfecha);
+q('zf1').addEventListener('click',()=>vabre(0));q('zf2').addEventListener('click',()=>vabre(1));
+/* ao abrir: a rodada do app começa sozinha */
+comeca('app');
 }</script></body></html>
