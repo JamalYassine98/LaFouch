@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Fase B — Argus na nuvem (esboço aprovado 07:16; B1/B2 para a NUVEM, B3 aqui)",
+ "arquivos": [
+  "work/argus/esbocos/argus-nuvem/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796193987.8440025,
