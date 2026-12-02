@@ -81,9 +81,22 @@ def icone():
     def continuar(_i=None, _m=None):
         if os.path.exists(PAUSA): os.remove(PAUSA)
         liga_argus()
-    def conferir(_i=None, _m=None):
+    def conferir(i, _m=None):
+        # resposta NA HORA (dono 02/12: sem ela, clicou duas vezes). Quem garante que um pedido igual não roda duas vezes é
+        # o plantão (plantao.uma); aqui só se escolhe a frase, olhando o que o Argus já faz e o que já espera na fila.
+        try:
+            with open(ESTADO, encoding='utf-8-sig') as f: faz = (json.load(f).get('fazendo') or {})
+        except Exception: faz = {}
+        espera = []
+        for n in os.listdir(os.path.join(CAIXA, 'pedidos')):
+            try:
+                with open(os.path.join(CAIXA, 'pedidos', n), encoding='utf-8-sig') as f: espera.append(json.load(f).get('setor', 'app'))
+            except Exception: pass
+        if faz.get('setor') == 'app' or 'app' in espera:
+            i.notify('Já está conferindo o app. O resultado aparece na caixa quando terminar.', 'Argus'); return
         pid = 'dono-' + time.strftime('%Y%m%d-%H%M%S')
         escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'setor': 'app', 'modo': 'rapida', 'pedido_por': 'dono (ícone)'})
+        i.notify('Pedido recebido. O Argus começa a conferir o app em alguns segundos.', 'Argus')
     def abrir(_i=None, _m=None): os.startfile(CAIXA)
     def desligar(i, _m=None): wsl('pkill -f "venv/bin/python work/argus/plantao/plantao.py$"'); i.stop()
 

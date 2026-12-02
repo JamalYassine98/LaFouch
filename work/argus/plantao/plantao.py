@@ -54,7 +54,7 @@ def prepara(commit):
 
 
 def faz(arq):
-    p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: o PowerShell do Windows escreve com BOM
+    p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: aceita arquivo com BOM (o ícone antigo, de PowerShell, escrevia assim)
     pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
     saida = os.path.join(CX, 'resultados', pid); os.makedirs(saida, exist_ok=True)
     batida({'pedido': pid, 'setor': setor, 'modo': modo, 'desde': time.time()})
@@ -81,9 +81,24 @@ def faz(arq):
     return res
 
 
+def chave(p):
+    """o que faz dois pedidos serem o MESMO pedido: mesmo setor, mesmo modo, mesmo commit."""
+    return (p.get('setor', 'app'), p.get('modo', 'rapida'), p.get('commit') or 'origin/main')
+
+
 def uma():
+    """faz os pedidos da caixa, do mais velho para o mais novo. Um pedido igual a outro que já espera na fila (dois cliques,
+    a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
+    vistos = set()
     for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
         if P.pausado(): return
+        try: k = chave(json.load(open(arq, encoding='utf-8-sig')))
+        except Exception: k = None
+        if k is not None and k in vistos:
+            os.makedirs(os.path.join(CX, 'repetidos'), exist_ok=True)
+            shutil.move(arq, os.path.join(CX, 'repetidos', os.path.basename(arq))); print('pedido', os.path.basename(arq), '→ repetido', flush=True)
+            continue
+        vistos.add(k)
         print('pedido', os.path.basename(arq), '→', faz(arq)['estado'], flush=True)
 
 
@@ -99,4 +114,4 @@ if __name__ == '__main__':
     while True:
         try: batida(); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
-        time.sleep(15)
+        time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)
