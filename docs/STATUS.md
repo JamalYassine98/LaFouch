@@ -49,7 +49,7 @@
 - **108-desvios-24-11** — na fila — APP depois da Fase 3 (dono 29/11 14:18) · D00 já na v642
 - **109-gerenciar-grupo-sem-seta** — esboço pronto — esperando o dono
 - **11-s1-s2-parte-3-nuvem-depois-dos-itens-9-e** — ✅ publicado 20/11 13:58 (run 44777476972: funções + regras; limpeza do token rodada na hora; sonda 0 falhas) — usuarios/ fechada, token só em reservasTok
-- **110-pendencias-familia** — SAI — absorvido pelo 112 aprovado (29/11 20:11)
+- **110-pendencias-familia** — SAI — absorvido pela Mesa (29/11 20:11); esboço em work/obsoletos/esbocos/mesas-superadas-02-12/pendencias (02/12)
 - **111-backup-janela** — esboço pronto — esperando o dono
 - **112-mesa-stella** — SAI — juntado na Mesa de comando (dono 02/12 12:21, regra 7): os dados da 112a (pendências, urgente, escritórios, Notificações) entram no esboço montável da mesa-comando; o visual 2D não é implementado
 - **113-argus-android-nao-rodou** — a fazer (ESBOCO, Argus): Android com compilação 'failure' = NÃO RODOU, nunca comparar com o resultado de outro commit (sugestão da APP 29/11 20:37)
