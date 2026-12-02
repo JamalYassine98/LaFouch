@@ -69,3 +69,4 @@ mostrada.
   (sempre); a conferência pesada vai para quem estiver de pé — o PC quando ligado (rápido, sem limite, com Android e as
   vozes bonitas), a nuvem quando o PC some; se a nuvem falhar, o PC segue sozinho com a cópia da caixa.
 - 3: só o grátis. 4: o alarme de gasto já existe (conferir qual é).
+- Extra (07:09): Android sempre ligado de graça (Oracle + redroid) — dono: 'muito empenho, não compensa'. Fica: Android = PC + Test Lab.
