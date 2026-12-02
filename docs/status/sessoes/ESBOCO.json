@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus: completa mais rápida A·B·C·D",
- "arquivos": [
-  "work/argus/setor_app/porta.py",
-  "work/argus/setor_app/itens.py",
-  "work/argus/setor_app/modos.py",
-  "work/argus/motor/aparelhos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796238342.990681,
+   "r": "Argus completa mais rápida A·B·C·D (prova 10/10)"
+  },
   {
    "t": 1796236152.521608,
    "r": "Mesa + Esboços no celular com o conserto do 12"
@@ -43,10 +42,6 @@
   {
    "t": 1796226135.4143486,
    "r": "Argus: progresso ao vivo (montagem.roda_porta)"
-  },
-  {
-   "t": 1796225944.071029,
-   "r": "Limpeza das mesas (backup, contagem, um COMO-FAZER só na mesa-lab, mapa com uma linha)"
   }
  ],
  "leu": 1796235482.0834463
