@@ -7205,6 +7205,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     ['ajustes', 'Ajustes']
   ];
 
+  // O QUE ACONTECE AO ABRIR E AO SAIR de cada tela (02/12, conserto do "12" do sino): um lugar só, chamado pelo setView ANTES de
+  // desenhar — assim o que a tela muda (ex.: marcar como lido) já vale no mesmo desenho, para o sino e para a lista. Cada tela registra
+  // o dela no próprio arquivo: AO_ABRIR.notif (89-notificacoes) · AO_SAIR.fx (97-cambio-aba). Desenhar nunca muda nada.
+  var AO_ABRIR = {}, AO_SAIR = {};
   S.view = 'inicio';
   S.hmode = 'lista';
   S.day = '';
@@ -21987,10 +21991,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
       : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
     el.innerHTML = h;
+  }
+  // abrir Pendências = os avisos do histórico ficam lidos (antes do desenho: o sino e a lista saem certos juntos — o "12" do Android)
+  AO_ABRIR.notif = function () {
     S.notifs.forEach(function (x) {
       x.lida = true;
     });
-  }
+  };
   // ===== Navegação entre abas e Dashboard. =====
   // Troca de aba.
   // window.__slide = +1 / -1 é posto por quem navega pela barra de baixo ou pelas abas Vendas·WhatsApp·Site: a tela desliza.
@@ -22001,7 +22008,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     document.body.style.minHeight = '';
     // v444: no modo cliente (iPad da loja) só existe o catálogo
     if (S.modoCli && v !== 'vendas') v = 'vendas';
-    if (v !== 'fx') S._fxVisto = 0; // ao voltar para a aba Câmbio, lê a casa na hora
+    if (S.view !== v) { if (AO_SAIR[S.view]) AO_SAIR[S.view](); if (AO_ABRIR[v]) AO_ABRIR[v](); }   // o que cada tela faz ao sair e ao abrir (40-formatos-venda)
     var mudou = S.view !== v;
     S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
     window.__onlAba = '';
@@ -29432,6 +29439,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     return '<span class="fxVar' + cls + '">' + (desce ? '▼ ' : '▲ ') + pcx(Math.abs(v)) + ' <small>7 dias</small></span>';
   }
   // ---- Tela ----
+  // sair da aba Câmbio = esquecer o "já vi": ao voltar, ela lê a cotação da casa na hora (estava no meio do setView)
+  AO_SAIR.fx = function () { S._fxVisto = 0; };
   function fxAbaHtml() {
     if (S.view === 'fx' && S._fxVisto !== 1) {
       S._fxVisto = 1;

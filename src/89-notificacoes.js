@@ -166,7 +166,10 @@
         '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
       : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
     el.innerHTML = h;
+  }
+  // abrir Pendências = os avisos do histórico ficam lidos (antes do desenho: o sino e a lista saem certos juntos — o "12" do Android)
+  AO_ABRIR.notif = function () {
     S.notifs.forEach(function (x) {
       x.lida = true;
     });
-  }
+  };

@@ -228,6 +228,8 @@
     return '<span class="fxVar' + cls + '">' + (desce ? '▼ ' : '▲ ') + pcx(Math.abs(v)) + ' <small>7 dias</small></span>';
   }
   // ---- Tela ----
+  // sair da aba Câmbio = esquecer o "já vi": ao voltar, ela lê a cotação da casa na hora (estava no meio do setView)
+  AO_SAIR.fx = function () { S._fxVisto = 0; };
   function fxAbaHtml() {
     if (S.view === 'fx' && S._fxVisto !== 1) {
       S._fxVisto = 1;

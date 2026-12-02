@@ -8,7 +8,7 @@
     document.body.style.minHeight = '';
     // v444: no modo cliente (iPad da loja) só existe o catálogo
     if (S.modoCli && v !== 'vendas') v = 'vendas';
-    if (v !== 'fx') S._fxVisto = 0; // ao voltar para a aba Câmbio, lê a casa na hora
+    if (S.view !== v) { if (AO_SAIR[S.view]) AO_SAIR[S.view](); if (AO_ABRIR[v]) AO_ABRIR[v](); }   // o que cada tela faz ao sair e ao abrir (40-formatos-venda)
     var mudou = S.view !== v;
     S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
     window.__onlAba = '';

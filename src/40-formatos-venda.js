@@ -80,6 +80,10 @@
     ['ajustes', 'Ajustes']
   ];
 
+  // O QUE ACONTECE AO ABRIR E AO SAIR de cada tela (02/12, conserto do "12" do sino): um lugar só, chamado pelo setView ANTES de
+  // desenhar — assim o que a tela muda (ex.: marcar como lido) já vale no mesmo desenho, para o sino e para a lista. Cada tela registra
+  // o dela no próprio arquivo: AO_ABRIR.notif (89-notificacoes) · AO_SAIR.fx (97-cambio-aba). Desenhar nunca muda nada.
+  var AO_ABRIR = {}, AO_SAIR = {};
   S.view = 'inicio';
   S.hmode = 'lista';
   S.day = '';
