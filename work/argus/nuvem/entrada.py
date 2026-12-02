@@ -15,15 +15,16 @@ def git(*a, cwd=None): return subprocess.run(['git'] + list(a), cwd=cwd, capture
 
 
 def monta(commit):
-    """só o commit pedido, sem o histórico e sem a pasta work/ (a cópia inteira tem ~2 GB; sem work/ fica pequena — e o Argus
-    de hoje vem da imagem). Volta (pasta, commit inteiro)."""
-    d = os.path.join(TRAB, 'projeto'); os.makedirs(d, exist_ok=True)
-    git('init', '-q', d); git('remote', 'add', 'origin', REPO, cwd=d)
+    """o projeto SEM o conteúdo dos arquivos antigos (clone "sem blobs": a história inteira de commits e pastas pesa poucos MB e
+    as conferências que olham para trás — limpeza, backup, versão antiga, origem — continuam funcionando; o conteúdo vem só
+    quando alguém lê) e sem a pasta work/ (o Argus de hoje vem da imagem). Testado 02/12: um clone raso (--depth 1) inchou
+    para 1,3 GB no meio da rodada, porque essas conferências puxavam a história inteira COM o conteúdo. Volta (pasta, commit)."""
+    d = os.path.join(TRAB, 'projeto'); os.makedirs(TRAB, exist_ok=True)
+    r = git('clone', '-q', '--filter=blob:none', '--no-checkout', REPO, d)
+    if r.returncode: raise SystemExit('não baixei o projeto: ' + r.stderr[-300:])
     git('sparse-checkout', 'set', '--no-cone', '/*', '!/work/', cwd=d)
-    r = git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', commit, cwd=d)
-    if r.returncode: raise SystemExit('não busquei o commit %s: %s' % (commit, r.stderr[-300:]))
-    r = git('checkout', '-q', 'FETCH_HEAD', cwd=d)
-    if r.returncode: raise SystemExit('não montei o commit: ' + r.stderr[-300:])
+    r = git('checkout', '-q', '--detach', commit, cwd=d)
+    if r.returncode: raise SystemExit('não montei o commit %s: %s' % (commit, r.stderr[-300:]))
     M.argus_de_hoje(d, origem=HOJE)
     return d, git('rev-parse', 'HEAD', cwd=d).stdout.strip()
 
