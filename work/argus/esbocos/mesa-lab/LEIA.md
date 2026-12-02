@@ -55,3 +55,7 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 - Os SEIS ORBES que giram (não os pontos da rede: a v8 foi desfeita) começam NEUTROS (azul-claro apagado). Quando a Stella TERMINA de
   absorver o dado de um robô, o orbe DELE ganha a cor dele, suave (0,8 s) — o dado dele está guardado — e, depois de 5 s sem dado novo,
   volta ao neutro devagar. Quem não mandou nada fica neutro (Elia); fora do ar, cinza e parado (Laulinet); o Titan mantém o halo vermelho.
+
+## v10 (dono 10:51)
+- O globo não mistura cores ao absorver: a faixa passa na cor do dado e essa cor acende de leve na BORDA do globo (o miolo segue azul) e
+  volta ao azul — saiu o "já compilado" tingido, que somado ao azul dava tons confusos (roxo, lilás).

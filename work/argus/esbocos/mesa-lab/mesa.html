@@ -94,9 +94,9 @@ cone.position.y = TOPO + ALT / 2; cena.add(cone);
 const GLOBO = 1.4;   // o globo maior (dono 10:13)
 const holo = new THREE.Group(); holo.position.copy(CENTRO); cena.add(holo);
 const scan = (op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
-  uniforms: { t: { value: 0 }, c: { value: AZUL }, k: { value: op }, bY: { value: -99 }, bC: { value: new THREE.Color() }, bK: { value: 0 } },
+  uniforms: { t: { value: 0 }, c: { value: AZUL }, k: { value: op }, bY: { value: -99 }, bC: { value: new THREE.Color() }, bK: { value: 0 }, tK: { value: 0 } },
   vertexShader: 'varying vec3 n; varying vec3 v; varying float y; void main(){n=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); v=normalize(-p.xyz); y=(modelMatrix*vec4(position,1.)).y; gl_Position=projectionMatrix*p;}',
-  fragmentShader: 'varying vec3 n; varying vec3 v; varying float y; uniform float t; uniform vec3 c; uniform float k; uniform float bY; uniform vec3 bC; uniform float bK; void main(){ float f=1.-max(dot(n,v),0.); float s=.65+.35*step(.5,fract(y*42.-t*1.5)); float faixa=smoothstep(.12,0.,abs(y-bY))*bK; float feito=step(y,bY)*bK*.45; vec3 cor=mix(c, bC, clamp(feito+faixa,0.,1.)); float a=(pow(f,2.4)*.9+.06)*s*k + faixa*.55*k; gl_FragColor=vec4(cor*(.9+f*.6+faixa*.8), a);}' });   // a Stella COMPILANDO: a faixa na cor do dado sobe pela esfera e o que já passou fica tingido
+  fragmentShader: 'varying vec3 n; varying vec3 v; varying float y; uniform float t; uniform vec3 c; uniform float k; uniform float bY; uniform vec3 bC; uniform float bK; uniform float tK; void main(){ float f=1.-max(dot(n,v),0.); float s=.65+.35*step(.5,fract(y*42.-t*1.5)); float faixa=smoothstep(.12,0.,abs(y-bY))*bK; vec3 base=mix(c, bC, tK*smoothstep(.45,.95,f)); vec3 cor=mix(base, bC, clamp(faixa,0.,1.)); float a=(pow(f,2.4)*.9+.06)*s*k + faixa*.55*k; gl_FragColor=vec4(cor*(.9+f*.6+faixa*.8), a);}' });   // a Stella COMPILANDO: a faixa na cor do dado sobe pela esfera; a cor dele acende de leve na BORDA do globo (o miolo segue azul, sem tons misturados) e volta ao azul
 const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.4, 96, 64), scan(1)); holo.add(nucleo);
 const casca = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 48), scan(0.35)); holo.add(casca);
 const fios = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.66, 2)), new THREE.LineBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.28, blending: ADD })); holo.add(fios);
@@ -275,7 +275,8 @@ window.quadro = (t) => {
     [nucleo, casca].forEach(m => m.material.uniforms.bC.value.copy(cor)); recebe = Math.max(recebe, 0.6 * bK);
     const o = orbes.find(x => x.id === pk.s.b.id); if (o) o.boost = Math.sin(Math.min(1, cq / 1.25) * Math.PI); }   // o orbe acende e apaga suave
   feixe.material.uniforms.c.value.copy(vez ? vez.pk.g.children[0].material.color : AZ); feixe.material.uniforms.ate.value = ate; feixe.material.uniforms.de.value = de; feixe.material.uniforms.k.value = fk;
-  [nucleo, casca].forEach(m => { m.material.uniforms.bK.value = bK; m.material.uniforms.bY.value = bY; });
+  const tK = comp ? Math.sin(Math.min(1, comp.cq / 1.25) * Math.PI) : 0;   // sobe e desce suave: só um toque da cor
+  [nucleo, casca].forEach(m => { m.material.uniforms.bK.value = bK; m.material.uniforms.bY.value = bY; m.material.uniforms.tK.value = tK; });
   orbes.forEach((o, i) => { const b = o.boost || 0;
     const a = o.fase + (o.fora ? 0 : w(2) * (i % 2 ? -1 : 1));   // parado se fora do ar; nunca pula (2 voltas no ciclo de 16 s)
     o.n.position.set(Math.cos(a) * o.anel.rr, Math.sin(a) * o.anel.rr, 0); o.n.scale.setScalar(1 + b * 0.35); o.h.material.opacity = o.fora ? 0.05 : 0.45 + b * 0.55;
