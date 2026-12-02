@@ -87,3 +87,6 @@ O resto foi para `work/obsoletos/esbocos/mesas-superadas-02-12/`. Backup antes: 
 - a fila do feixe nunca tem dois envios ao mesmo tempo;
 - com "reduzir movimento", nada anda;
 - a cruz nunca muda de cor.
+
+## Conserto do "12" do sino (02/12 15:2x)
+Remontado com o conserto aprovado (work/argus/esbocos/notif-lida-ao-abrir): o "lido" ao abrir a tela (AO_ABRIR/AO_SAIR no 40-formatos-venda; Câmbio junto). Sem erro nas fotos.

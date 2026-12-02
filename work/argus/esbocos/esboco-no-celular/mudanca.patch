@@ -1,7 +1,7 @@
 diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
---- a/src/40-formatos-venda.js	2026-12-02 15:16:34.989335181 -0300
-+++ b/src/40-formatos-venda.js	2026-12-02 15:16:34.990894933 -0300
-@@ -76,8 +76,11 @@
+--- a/src/40-formatos-venda.js	2026-12-02 15:27:28.030112192 -0300
++++ b/src/40-formatos-venda.js	2026-12-02 15:27:28.031790967 -0300
+@@ -76,10 +76,17 @@
      ['ped', 'Pedidos online'],
      ['onl', 'Loja online'],
      ['clientes', 'Clientes'],
@@ -14,10 +14,16 @@ diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
 +    ['esbocos', 'Esboços para aprovar']
    ];
  
++  // O QUE ACONTECE AO ABRIR E AO SAIR de cada tela (02/12, conserto do "12" do sino): um lugar só, chamado pelo setView ANTES de
++  // desenhar — assim o que a tela muda (ex.: marcar como lido) já vale no mesmo desenho, para o sino e para a lista. Cada tela registra
++  // o dela no próprio arquivo: AO_ABRIR.notif (89-notificacoes) · AO_SAIR.fx (97-cambio-aba). Desenhar nunca muda nada.
++  var AO_ABRIR = {}, AO_SAIR = {};
    S.view = 'inicio';
+   S.hmode = 'lista';
+   S.day = '';
 diff -ruN a/src/89-inicio.js b/src/89-inicio.js
---- a/src/89-inicio.js	2026-12-02 15:16:34.997548296 -0300
-+++ b/src/89-inicio.js	2026-12-02 15:16:34.999121938 -0300
+--- a/src/89-inicio.js	2026-12-02 15:27:28.038721485 -0300
++++ b/src/89-inicio.js	2026-12-02 15:27:28.040397450 -0300
 @@ -1,5 +1,6 @@
    /* ===== Início: botões em "azulejo" (ícone em cima do nome) e barra de navegação de baixo ===== */
    var ICO_D = {
@@ -70,9 +76,9 @@ diff -ruN a/src/89-inicio.js b/src/89-inicio.js
    }
    // S370 (esboço 44): azulejo de um grupo do Início — o ícone próprio do par, o nome do grupo e as telas embaixo
 diff -ruN a/src/89-notificacoes.js b/src/89-notificacoes.js
---- a/src/89-notificacoes.js	2026-12-02 15:16:35.006136216 -0300
-+++ b/src/89-notificacoes.js	2026-12-02 15:16:35.007635572 -0300
-@@ -127,46 +127,118 @@
+--- a/src/89-notificacoes.js	2026-12-02 15:27:28.047270061 -0300
++++ b/src/89-notificacoes.js	2026-12-02 15:27:28.048934442 -0300
+@@ -127,46 +127,121 @@
        return Date.now() - x.ts < 60 * DAY;
      }).slice(0, 60);
    }
@@ -143,8 +149,11 @@ diff -ruN a/src/89-notificacoes.js b/src/89-notificacoes.js
      el.innerHTML = h;
 -    S.notifs.forEach(function (x) {
 -      x.lida = true;
-+    S.notifs.forEach(function (x) { x.lida = true; });
 +  }
++  // abrir Notificações = os avisos do histórico ficam lidos (antes do desenho: o sino e a lista saem certos juntos — o "12" do Android)
++  AO_ABRIR.notif = function () {
++    S.notifs.forEach(function (x) { x.lida = true; });
++  };
 +
 +  // ESBOÇO v2 (ESBOCO 29/11 20:01, ideia do dono): a MESA é a sala de reunião — limpa: os seis retratos em volta, a conversa com
 +  // todos e uma linha só "Todas as pendências ⌄" (fechada; os urgentes aparecem nela em vermelho e o assento de quem cuida acende).
@@ -225,9 +234,15 @@ diff -ruN a/src/89-notificacoes.js b/src/89-notificacoes.js
 +
 +
 diff -ruN a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
---- a/src/90-navegacao-dashboard.js	2026-12-02 15:16:35.014580696 -0300
-+++ b/src/90-navegacao-dashboard.js	2026-12-02 15:16:35.016011319 -0300
-@@ -13,6 +13,7 @@
+--- a/src/90-navegacao-dashboard.js	2026-12-02 15:27:28.056299473 -0300
++++ b/src/90-navegacao-dashboard.js	2026-12-02 15:27:28.058586217 -0300
+@@ -8,11 +8,12 @@
+     document.body.style.minHeight = '';
+     // v444: no modo cliente (iPad da loja) só existe o catálogo
+     if (S.modoCli && v !== 'vendas') v = 'vendas';
+-    if (v !== 'fx') S._fxVisto = 0; // ao voltar para a aba Câmbio, lê a casa na hora
++    if (S.view !== v) { if (AO_SAIR[S.view]) AO_SAIR[S.view](); if (AO_ABRIR[v]) AO_ABRIR[v](); }   // o que cada tela faz ao sair e ao abrir (40-formatos-venda)
+     var mudou = S.view !== v;
      S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
      window.__onlAba = '';
      S.view = v;
@@ -236,8 +251,8 @@ diff -ruN a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
      // o endereço só mostra a tela (o voltar mora na pilha, src/99c-navegacao-s435.js): troca no lugar e mantém a guarda do voltar
      try { history.replaceState(history.state, '', '#' + v); } catch (e) {}
 diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
---- a/src/96-ajustes.js	2026-12-02 15:16:35.022173485 -0300
-+++ b/src/96-ajustes.js	2026-12-02 15:16:35.024022055 -0300
+--- a/src/96-ajustes.js	2026-12-02 15:27:28.065382810 -0300
++++ b/src/96-ajustes.js	2026-12-02 15:27:28.067231209 -0300
 @@ -122,8 +122,7 @@
      };
      // v469: "Aparelhos" entra separado (antes ia dentro do cartão da nuvem e desarrumava o HTML: o Pagamento automático saía do grupo)
@@ -257,8 +272,8 @@ diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
        av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
        sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
 diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
---- a/src/97-ajustes-lista.js	2026-12-02 15:16:35.031594353 -0300
-+++ b/src/97-ajustes-lista.js	2026-12-02 15:16:35.033391608 -0300
+--- a/src/97-ajustes-lista.js	2026-12-02 15:27:28.074289318 -0300
++++ b/src/97-ajustes-lista.js	2026-12-02 15:27:28.076006384 -0300
 @@ -2,14 +2,13 @@
    // Cada seção é uma linha (ícone, título, resumo, seta) que abre no lugar, uma aberta por vez.
    // Ajustes organizado (aprovado 20/11 15:53) + 149i (linhas sem cartão): as linhas vêm em 3 blocos com título — a tabela AJ_BLOCOS
@@ -284,9 +299,21 @@ diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
      ],
      AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
    function ajOrdem() {
+diff -ruN a/src/97-cambio-aba.js b/src/97-cambio-aba.js
+--- a/src/97-cambio-aba.js	2026-12-02 15:27:28.082926793 -0300
++++ b/src/97-cambio-aba.js	2026-12-02 15:27:28.084541092 -0300
+@@ -228,6 +228,8 @@
+     return '<span class="fxVar' + cls + '">' + (desce ? '▼ ' : '▲ ') + pcx(Math.abs(v)) + ' <small>7 dias</small></span>';
+   }
+   // ---- Tela ----
++  // sair da aba Câmbio = esquecer o "já vi": ao voltar, ela lê a cotação da casa na hora (estava no meio do setView)
++  AO_SAIR.fx = function () { S._fxVisto = 0; };
+   function fxAbaHtml() {
+     if (S.view === 'fx' && S._fxVisto !== 1) {
+       S._fxVisto = 1;
 diff -ruN a/src/97-esbocos-teste.js b/src/97-esbocos-teste.js
 --- a/src/97-esbocos-teste.js	1969-12-31 20:00:00.000000000 -0400
-+++ b/src/97-esbocos-teste.js	2026-12-02 15:16:35.107900822 -0300
++++ b/src/97-esbocos-teste.js	2026-12-02 15:27:28.091564471 -0300
 @@ -0,0 +1,64 @@
 +  // ===== ESBOÇOS NO CELULAR (ideia do dono 02/12 14:54–14:56; esboço ESBOCO) — só no LaFouch Teste =====
 +  // Cada esboço montável é publicado pelo GitHub num endereço próprio do Teste (CANAL.atualiza + 'esbocos/<id>/'), com a nuvem de
@@ -353,8 +380,8 @@ diff -ruN a/src/97-esbocos-teste.js b/src/97-esbocos-teste.js
 +  function esbGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }
 +  esbCarrega();
 diff -ruN a/src/97-tema.js b/src/97-tema.js
---- a/src/97-tema.js	2026-12-02 15:16:35.039543367 -0300
-+++ b/src/97-tema.js	2026-12-02 15:16:35.041036842 -0300
+--- a/src/97-tema.js	2026-12-02 15:27:28.098499269 -0300
++++ b/src/97-tema.js	2026-12-02 15:27:28.100216855 -0300
 @@ -1,102 +1,7 @@
 -  // ===== Tema (Auto / Claro / Escuro): só deste aparelho; troca com a revelação em círculo (a mesma do antigo Tema do site) =====
 -  function temaVal() {
@@ -464,8 +491,8 @@ diff -ruN a/src/97-tema.js b/src/97-tema.js
 +    if (LFB && LFB.set) LFB.set({ cor: '#0f1216', escuro: true }).catch(function () {});
    } catch (e) {}
 diff -ruN a/src/97w-guardiao.js b/src/97w-guardiao.js
---- a/src/97w-guardiao.js	2026-12-02 15:16:35.047519055 -0300
-+++ b/src/97w-guardiao.js	2026-12-02 15:16:35.049208392 -0300
+--- a/src/97w-guardiao.js	2026-12-02 15:27:28.107230230 -0300
++++ b/src/97w-guardiao.js	2026-12-02 15:27:28.108954960 -0300
 @@ -12,7 +12,7 @@
      var ag = Date.now(), L = [];
      var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
@@ -514,8 +541,8 @@ diff -ruN a/src/97w-guardiao.js b/src/97w-guardiao.js
    ACT.guardAbre = function () {
      lfJanela({
 diff -ruN a/src/98-botoes-barra.js b/src/98-botoes-barra.js
---- a/src/98-botoes-barra.js	2026-12-02 15:16:35.056161031 -0300
-+++ b/src/98-botoes-barra.js	2026-12-02 15:16:35.057896039 -0300
+--- a/src/98-botoes-barra.js	2026-12-02 15:27:28.115769830 -0300
++++ b/src/98-botoes-barra.js	2026-12-02 15:27:28.117600104 -0300
 @@ -648,7 +648,7 @@
        anel = null;
      function noFundo(t) {
@@ -526,8 +553,8 @@ diff -ruN a/src/98-botoes-barra.js b/src/98-botoes-barra.js
      }
      function limpaAnel() {
 diff -ruN a/src/98-fechamento.js b/src/98-fechamento.js
---- a/src/98-fechamento.js	2026-12-02 15:16:35.064049674 -0300
-+++ b/src/98-fechamento.js	2026-12-02 15:16:35.065981591 -0300
+--- a/src/98-fechamento.js	2026-12-02 15:27:28.124219461 -0300
++++ b/src/98-fechamento.js	2026-12-02 15:27:28.125775103 -0300
 @@ -86,7 +86,7 @@
          return dayKey(x.ts) === hoje && !x.estorno;
        });
@@ -538,8 +565,8 @@ diff -ruN a/src/98-fechamento.js b/src/98-fechamento.js
    };
    ACT.fechoadia = function () {
 diff -ruN a/src/98z-s374.js b/src/98z-s374.js
---- a/src/98z-s374.js	2026-12-02 15:16:35.072049675 -0300
-+++ b/src/98z-s374.js	2026-12-02 15:16:35.074253360 -0300
+--- a/src/98z-s374.js	2026-12-02 15:27:28.132315995 -0300
++++ b/src/98z-s374.js	2026-12-02 15:27:28.133945782 -0300
 @@ -13,13 +13,13 @@
    // o aparelho com S.famV menor recebe a tabela UMA vez (a mesma função na 1ª vez e em cada mudança). Família em que o dono
    // mexeu à mão (S.famMex[id], marcado por grpAdd/grpTira/grpDesfaz/renomear) não é tocada. As frases dos grupos moram só aqui.
@@ -559,8 +586,8 @@ diff -ruN a/src/98z-s374.js b/src/98z-s374.js
      FAM_BARRA = ['vendas', 'g:pecas', 'g:din', 'ajustes'],
      FAM_INICIO = ['g:res', 'prec', 'g:site', 'g:mkt', 'cli', 'ata'],
 diff -ruN a/src/98z-s374d-padrao.js b/src/98z-s374d-padrao.js
---- a/src/98z-s374d-padrao.js	2026-12-02 15:16:35.080899104 -0300
-+++ b/src/98z-s374d-padrao.js	2026-12-02 15:16:35.082936801 -0300
+--- a/src/98z-s374d-padrao.js	2026-12-02 15:27:28.140524964 -0300
++++ b/src/98z-s374d-padrao.js	2026-12-02 15:27:28.142076524 -0300
 @@ -40,7 +40,7 @@
    }
    // as linhas "lugar" (.nvLista: índice do grupo, Dashboard, fim do Inventário) e as vagas de Compras (.cpLs)
@@ -571,8 +598,8 @@ diff -ruN a/src/98z-s374d-padrao.js b/src/98z-s374d-padrao.js
      LISTAS_CABE.forEach(function (lc) { [].forEach.call(v.querySelectorAll(lc[0]), function (l) {
        var tx = l.querySelectorAll(lc[1]);
 diff -ruN a/src/99-render-persistencia.js b/src/99-render-persistencia.js
---- a/src/99-render-persistencia.js	2026-12-02 15:16:35.089819516 -0300
-+++ b/src/99-render-persistencia.js	2026-12-02 15:16:35.091729855 -0300
+--- a/src/99-render-persistencia.js	2026-12-02 15:27:28.148508166 -0300
++++ b/src/99-render-persistencia.js	2026-12-02 15:27:28.150138299 -0300
 @@ -52,12 +52,15 @@
      renderClientes();
      pagCliRender();
@@ -590,8 +617,8 @@ diff -ruN a/src/99-render-persistencia.js b/src/99-render-persistencia.js
      saveSoon();
      // 'instant' porque o CSS tem scroll-behavior:smooth: sem isso a tela descia ao topo (render recria a página) e voltava rolando.
 diff -ruN a/src/99c-navegacao-s435.js b/src/99c-navegacao-s435.js
---- a/src/99c-navegacao-s435.js	2026-12-02 15:16:35.099147161 -0300
-+++ b/src/99c-navegacao-s435.js	2026-12-02 15:16:35.101188924 -0300
+--- a/src/99c-navegacao-s435.js	2026-12-02 15:27:28.156548650 -0300
++++ b/src/99c-navegacao-s435.js	2026-12-02 15:27:28.158462254 -0300
 @@ -425,7 +425,8 @@
        });
      }
@@ -603,8 +630,8 @@ diff -ruN a/src/99c-navegacao-s435.js b/src/99c-navegacao-s435.js
      }
      window.__nvVoltarAndroid = nvVoltarAndroid;
 diff -ruN a/www/index.html b/www/index.html
---- a/www/index.html	2026-12-02 15:16:35.114598047 -0300
-+++ b/www/index.html	2026-12-02 15:16:35.116771408 -0300
+--- a/www/index.html	2026-12-02 15:27:28.161979273 -0300
++++ b/www/index.html	2026-12-02 15:27:28.168371575 -0300
 @@ -1,9 +1,9 @@
  <!doctype html>
  <html lang="pt-BR">
@@ -651,8 +678,8 @@ diff -ruN a/www/index.html b/www/index.html
    <div id="v-vendas" class="view" hidden>
      <div class="nav uniTabs" id="uniV" role="group" aria-label="Seções de produtos" style="margin:4px 0 8px"></div>
 diff -ruN a/www/style.css b/www/style.css
---- a/www/style.css	2026-12-02 15:16:35.124049678 -0300
-+++ b/www/style.css	2026-12-02 15:16:35.127294874 -0300
+--- a/www/style.css	2026-12-02 15:27:28.176101094 -0300
++++ b/www/style.css	2026-12-02 15:27:28.289979281 -0300
 @@ -2,15 +2,6 @@
  .busy{display:inline-flex;align-items:center;gap:.5em}
  /* Layout: cabeçalho com abas de tipo, filtros, lista à esquerda, painel de venda/entrada à direita (empilha no celular). Visual escuro roxo, baseado na logo. */

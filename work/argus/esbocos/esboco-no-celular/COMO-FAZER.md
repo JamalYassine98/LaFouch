@@ -15,3 +15,6 @@ As fotos abrem o app em `http://lafouch-teste:<porta>/`, para o canal dizer "tes
 - `esbGrava` hoje só guarda no aparelho. Na versão real, grava em `esbocos/<id>` na nuvem de TESTES (central da Stella), e a sessão do esboço lê de lá.
 - Um workflow publica cada esboço montável (`esboco.prepara`) em `teste/esbocos/<id>/`, com `esboco.json`, e mantém a `lista.json`. Sai pelo atalho sem chave.
 - O arquivo novo `src/97-esbocos-teste.js` vai para a pasta da família (`src/familias/esbocos/`) quando a família ganhar a pasta (a modularização).
+
+## Conserto do "12" do sino (02/12 15:2x)
+Remontado com o conserto aprovado (work/argus/esbocos/notif-lida-ao-abrir): o "lido" ao abrir a tela (AO_ABRIR/AO_SAIR no 40-formatos-venda; Câmbio junto). Sem erro nas fotos.
