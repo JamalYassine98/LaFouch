@@ -38,6 +38,29 @@ ao vivo, sem uma segunda porta. O passe da sessão morre sozinho: as regras conf
 **Presença ao vivo** (Realtime Database) `/presenca/{robo}`: {on, desde, onde}.
 - **Escrever:** só o próprio robô (`robo` do login), e ao desconectar marca `on:false` na hora. **Ler:** o dono, os robôs e as sessões.
 
+## 2b. Pedido que MEXE NA LOJA só com a sua digital (aprovado pelo dono 02/12 12:16)
+O que pede a digital: preço, cupom, publicar, dinheiro e apagar. Conversar e ver nunca pedem. O que é pequeno e tem Desfazer
+(lembrar, marcar visto) também não pede.
+- **Quem diz se mexe é a ação, nunca o pedido.** Cada pedido leva uma `acao` de uma lista fechada, e uma tabela só
+  (`Stella.ACOES`, espelhada nas regras) diz quais pedem digital. Ação fora da lista é recusada, e ninguém consegue escrever
+  "não mexe" para pular a digital.
+- **A digital é a mesma chave de acesso do painel** (`seg.js`, passkey). O app pede a confirmação, você põe o dedo, e a porta
+  confere a assinatura e grava `stella/digital/{id}` = {pacote, ate: agora + 5 min}. Só o servidor grava esse documento.
+  - Um dedo vale para o pacote aprovado junto, e para o que você aprovar nos 5 minutos seguintes.
+  - Tela travou: o app avisa a porta e o `ate` vira "agora", ou seja, acaba na hora.
+- **As regras recusam**, não só o app: um pedido com ação que mexe só é criado se trouxer `digital` válida (existe, `ate` maior que agora).
+- **Quem executa confere de novo:** a função que muda preço, cupom etc. olha a digital outra vez antes de mudar. Fica com duas travas.
+- **Sessões e robôs não têm digital:** eles só propõem. O pedido que mexe só nasce depois do seu dedo.
+- **Visita (aprovado 12:16):** os robôs não falam de avisos nem pendências quando é visita. É regra do app e dos robôs; a nuvem já não
+  mostra nada disso para ninguém além de você.
+- **Provas** (emulador e `teste-stella.js`):
+  - pedido que mexe sem digital → recusado;
+  - digital com mais de 5 min → recusada;
+  - tela travou → a mesma digital não vale mais;
+  - ação inventada → recusada;
+  - "lembrar" sem digital → passa;
+  - sessão tentando criar pedido que mexe → recusada.
+
 ## 3. A Stella (uma função; a regra fica num lugar só, `functions/stella.js`)
 Dispara a cada entrada nova e decide, numa transação, sobre `stella/avisos/{assunto}`:
 1. **Repetido:** o mesmo robô com o mesmo assunto em menos de 1 h vira um aviso só ("visto N×", e `ultimo` atualiza).
