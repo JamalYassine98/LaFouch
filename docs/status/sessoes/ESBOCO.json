@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus: completa mais rápida A·B·C·D",
+ "arquivos": [
+  "work/argus/setor_app/porta.py",
+  "work/argus/setor_app/itens.py",
+  "work/argus/setor_app/modos.py",
+  "work/argus/motor/aparelhos.py"
+ ],
  "ultimas": [
   {
    "t": 1796236152.521608,
