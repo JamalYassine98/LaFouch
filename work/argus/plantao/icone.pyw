@@ -23,8 +23,9 @@ def wsl(comando):
 
 def liga_argus():
     # o laço do plantão no Ubuntu, preso a este wsl.exe (assim o Windows não desliga o Ubuntu com ele trabalhando);
-    # se já estiver rodando, não abre outro
-    wsl('pgrep -f "plantao/plantao.py" >/dev/null || (cd ~/lafouch && exec ~/.argus/venv/bin/python '
+    # se já estiver rodando, não abre outro. O "[p]" é de propósito: o próprio comando contém o nome do plantão, e o pgrep
+    # sem ele achava a si mesmo e nunca ligava o Argus (02/12)
+    wsl('pgrep -f "[p]lantao/plantao.py" >/dev/null || (cd ~/lafouch && exec ~/.argus/venv/bin/python '
         'work/argus/plantao/plantao.py >> ~/.argus/plantao.log 2>&1)')
 
 
@@ -58,7 +59,16 @@ def instalar():
     print('  Ícone instalado e posto para ligar junto com o Windows.')
 
 
+def um_so():
+    """um ícone só: se já há um aberto (trava com nome no Windows), este sai sem fazer nada."""
+    import ctypes
+    k = ctypes.windll.kernel32
+    um_so.trava = k.CreateMutexW(None, False, 'Local\\ArgusPlantaoIcone')
+    return k.GetLastError() != 183        # 183 = já existe
+
+
 def icone():
+    if not um_so(): return
     import pystray
     from PIL import Image, ImageDraw
     os.makedirs(os.path.join(CAIXA, 'pedidos'), exist_ok=True)
@@ -76,7 +86,7 @@ def icone():
         pid = 'dono-' + time.strftime('%Y%m%d-%H%M%S')
         escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'setor': 'app', 'modo': 'rapida', 'pedido_por': 'dono (ícone)'})
     def abrir(_i=None, _m=None): os.startfile(CAIXA)
-    def desligar(i, _m=None): wsl('pkill -f plantao/plantao.py'); i.stop()
+    def desligar(i, _m=None): wsl('pkill -f "[p]lantao/plantao.py"'); i.stop()
 
     menu = pystray.Menu(
         pystray.MenuItem(lambda _i: estado_texto(), None, enabled=False),
