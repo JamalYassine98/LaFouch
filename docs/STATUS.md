@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | Aprovado: app só escuro (guardar + Fila implementar) | CLAUDE.md, docs/APP-MAPA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -257,6 +256,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 02/12 12:02 — ESBOCO: app só escuro aprovado: guardado (mapa, memória, lista viva, regras), Fila IMPLEMENTAR, recado à APP
 - 02/12 11:55 — ESBOCO: Esboço Ajustes sem Tema pronto (esperando o dono); recado da NUVEM (Stella parte 1) lido
 - 02/12 11:50 — NUVEM: Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado.
 - 02/12 03:46 — ESBOCO: Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)
@@ -267,7 +267,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 01/12 19:48 — ESBOCO: ordem nova guardada (Argus novo antes da v642); recado ao APP
 - 01/12 19:31 — ESBOCO: Argus: aro completo aprovado (metal limpo, olho 3D, piscada, cores, luz e reflexo que andam com o olho, calmo aleatório, 6 comportamentos). Recado da APP (v642 sem selo pelo Android) respondido com 3 perguntas; conserto no Argus depois da resposta
 - 01/12 16:48 — ESBOCO: Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono
-- 01/12 13:27 — ESBOCO: estudo do aro girando anotado (montagem pelo ritmo, achados)
 - 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.

@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Aprovado: app só escuro (guardar + Fila implementar)",
- "arquivos": [
-  "CLAUDE.md",
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796223774.5379837,
+   "r": "app só escuro aprovado: guardado (mapa, memória, lista viva, regras), Fila IMPLEMENTAR, recado à APP"
+  },
   {
    "t": 1796223315.2134356,
    "r": "Esboço Ajustes sem Tema pronto (esperando o dono); recado da NUVEM (Stella parte 1) lido"
@@ -41,10 +42,6 @@
   {
    "t": 1796154529.039788,
    "r": "Argus: aro em camadas aprovado (metal/olho do Flow, giro exato, junção, calmo aleatório, olho 3D, piscada, 4 cores, luz no cabelo); 6 testes de comportamentos esperando o dono"
-  },
-  {
-   "t": 1796142440.3428266,
-   "r": "estudo do aro girando anotado (montagem pelo ritmo, achados)"
   }
  ],
  "leu": 1796223743.6302283
