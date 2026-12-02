@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Aprovado: esboços no celular (guardar + Fila)",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796235518.3231,
+   "r": "Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM"
+  },
   {
    "t": 1796230683.5512033,
    "r": "Argus nuvem: dev-shm + vigia de silêncio"
@@ -40,10 +42,6 @@
   {
    "t": 1796225512.116514,
    "r": "Inventário Stella p1: Sala só escuro, Fila 134, visita com Argus IA, comunicação no mapa"
-  },
-  {
-   "t": 1796224599.6719258,
-   "r": "modo visita + digital aprovados: guardado (mapa, memória, lista viva), Fila, recado à NUVEM"
   }
  ],
  "leu": 1796235482.0834463
