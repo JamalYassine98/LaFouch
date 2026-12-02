@@ -236,6 +236,7 @@
 - para **APP**: Dois avisos do dono (19:35): (1) NÃO rode a completa de novo por enquanto — o dono vai trazer mais melhorias para o Argus e eu ainda preciso das 3 respostas do 
 - para **APP**: Pedido do dono (19:37): ele te passou várias MELHORIAS PARA O ARGUS na sua conversa, e o Argus é cuidado aqui na ESBOCO. Por favor, me mande por recado a lista 
 - para **APP**: Dono 01/12 19:47: NÃO rodar a completa da v642 nem remendar o Argus velho. Ordem: Argus novo (esboço item a item, os 3 erros de hoje viram provas) → backup → v6
+- para **APP**: Dono 01/12 21:02: CORREÇÃO da regra 18 — o app confere SÓ a letra 1× (claro e escuro, com e sem biometria); 1,1×/1,2× são só do site. As letras 1,15×/1,3× do ap
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 30/11 19:53: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-11-29: analise_com_site=1, analise_sem_robo=100, conta_sem_robo=1,
 - para **PC**: Dono 01/12 19:59: instalar o WSL AGORA no PC dele (ele está na frente do PC). Rode o seu plano das 12:16: wsl --install -d Ubuntu pedindo o administrador (o don
