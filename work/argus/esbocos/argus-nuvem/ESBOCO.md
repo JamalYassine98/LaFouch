@@ -71,3 +71,6 @@ mostrada.
 - 3: só o grátis. 4: o alarme de gasto já existe (conferir qual é).
 - Extra (07:09): Android sempre ligado de graça (Oracle + redroid) — dono: 'muito empenho, não compensa'. Fica: Android = PC + Test Lab.
 - B9 · o Argus dentro do app — APROVADO 07:16 (ver lista viva).
+- 08:38 (dono): a casa na nuvem é de TODA a colmeia S.T.E.L.L.A, não só do Argus — um repositório de imagens "stella" e um trabalho
+  "stella-<robô>" para cada um (o Argus é o primeiro); a presença ao vivo (B2) já vale para todos; o cérebro dos outros robôs
+  (Titan, Semp…) fica com a NUVEM (functions/), como já estava.
