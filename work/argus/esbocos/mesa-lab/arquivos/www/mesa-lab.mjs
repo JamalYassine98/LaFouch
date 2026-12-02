@@ -1,0 +1,283 @@
+import * as THREE from './lib/three.module.min.js';
+// A MESA DE COMANDO da S.T.E.L.L.A dentro do app (esboço montável, ESBOCO 02/12; visual v15 aprovado 11:20). Carrega só ao abrir a Stella
+// (dono 12:52): monta(caixa, {robos, rotulos, foto}) → {atualiza, envia, destroi}. Para sozinha fora da tela; reduzir movimento = parada.
+export function monta(caixa, op) {
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = caixa.clientWidth || 390, H = caixa.clientHeight || 600; const P = 16;   // mais calmo: o ciclo emenda a cada 16 s (dono 10:23: "rápido demais")
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(W, H); r.setClearColor(0x040a15, 1); caixa.prepend(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const cena = new THREE.Scene(); cena.fog = new THREE.Fog(0x040a15, 17, 30);   // a névoa só apaga o chão lá no fundo (não a mesa nem a cruz)
+const cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); cam.setViewOffset(W, H, 0, -70 * H / 844, W, H);
+// o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
+const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h;
+  r.setSize(W, H, false); cam.aspect = W / H; cam.setViewOffset(W, H, 0, -70 * H / 844, W, H); cam.updateProjectionMatrix(); if (pronta && !raf) anda(); };
+let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);   // tudo um pouco mais baixo: a órbita longe do texto (dono 10:16)
+const AZUL = new THREE.Color(0x5cc8ff), AZUL2 = new THREE.Color(0x2f7fd6);
+const LUZ = new THREE.Color(0xfff1d6);               // a cor da luz — a cruz nunca muda dela
+const ADD = THREE.AdditiveBlending;
+const sx = 0.78, sz = 1.22;                           // a mesa é oval (o celular é estreito)
+const TOPO = -0.45;                                  // a altura do tampo
+// ── o laboratório: chão de grade que some na névoa e uma luz azul de teto ──
+cena.add(new THREE.AmbientLight(0x6688aa, 0.55));
+const luzP = new THREE.PointLight(0x7fd4ff, 18, 9, 1.6); luzP.position.set(0, 1.2, 0); cena.add(luzP);
+const luzT = new THREE.DirectionalLight(0xbfd8ff, 0.9); luzT.position.set(2, 6, 5); cena.add(luzT);
+const grade = new THREE.GridHelper(30, 60, 0x1a4a78, 0x0d2440); grade.position.y = -1.6; grade.material.transparent = true; grade.material.opacity = 0.55; cena.add(grade);
+// ── A MESA ──
+const mesa = new THREE.Group(); mesa.scale.set(sx, 1, sz); cena.add(mesa);
+const RM = 1.75;
+const corpo = new THREE.Mesh(new THREE.CylinderGeometry(RM, RM * 0.92, 0.22, 128), new THREE.MeshStandardMaterial({ color: 0x1b2533, metalness: 0.85, roughness: 0.35 }));
+corpo.position.y = TOPO - 0.11; mesa.add(corpo);
+const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.75, 1.0, 64), new THREE.MeshStandardMaterial({ color: 0x121a26, metalness: 0.8, roughness: 0.5 }));
+pe.position.y = TOPO - 0.72; mesa.add(pe);
+// o tampo de vidro escuro com painéis: anéis concêntricos, raios finos e "telas" pequenas acesas
+const tampo = new THREE.Mesh(new THREE.CircleGeometry(RM - 0.02, 128), new THREE.ShaderMaterial({ transparent: true,
+  uniforms: { t: { value: 0 }, c: { value: AZUL } },
+  vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `varying vec2 u; uniform float t; uniform vec3 c;
+    void main(){ vec2 p=(u-.5)*2.; float d=length(p), a=atan(p.y,p.x);
+      vec3 base=vec3(.035,.06,.10)+vec3(.02,.05,.09)*(1.-d);
+      float anel=0.; for(int i=1;i<=5;i++){ float rr=float(i)*.18; anel+=smoothstep(.006,0.,abs(d-rr))*(i==5?1.:.45);}
+      float raio=smoothstep(.004,0.,abs(sin(a*12.))*d)*step(.2,d)*step(d,.92)*.35;
+      float tela=step(.62,d)*step(d,.86)*step(.8,fract(a*6./6.2832+.04))*(.5+.5*sin(t*1.3+floor(a*6./6.2832*6.)*2.));
+      float brilho=pow(max(0.,1.-d*1.4),2.)*.55;
+      vec3 col=base + c*(anel*.55+raio+tela*.18+brilho);
+      gl_FragColor=vec4(col, 1.); }` }));
+tampo.rotation.x = -Math.PI / 2; tampo.position.y = TOPO + 0.001; mesa.add(tampo);
+// a borda: anel de metal e o anel de luz azul
+const borda = new THREE.Mesh(new THREE.TorusGeometry(RM, 0.045, 16, 192), new THREE.MeshStandardMaterial({ color: 0x9fb4cc, metalness: 1, roughness: 0.25 }));
+borda.rotation.x = Math.PI / 2; borda.position.y = TOPO; mesa.add(borda);
+const anelLuz = new THREE.Mesh(new THREE.TorusGeometry(RM + 0.035, 0.012, 8, 192), new THREE.MeshBasicMaterial({ color: AZUL, transparent: true, opacity: 0.9, blending: ADD }));
+anelLuz.rotation.x = Math.PI / 2; anelLuz.position.y = TOPO - 0.06; mesa.add(anelLuz);
+// ── O PROJETOR no centro e o cone de luz que sobe ──
+const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new THREE.MeshStandardMaterial({ color: 0x8fa6c2, metalness: 1, roughness: 0.2, emissive: 0x1d6fae, emissiveIntensity: 0.6 }));
+proj.position.y = TOPO + 0.03; cena.add(proj);
+const lente = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.95, blending: ADD }));
+lente.rotation.x = -Math.PI / 2; lente.position.y = TOPO + 0.065; cena.add(lente);
+const CENTRO = new THREE.Vector3(0, 2.55, 0);   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
+const ALT = CENTRO.y - TOPO;
+const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
+  uniforms: { t: { value: 0 }, c: { value: AZUL } },
+  vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec2 u; uniform float t; uniform vec3 c; void main(){ float l=0.5+0.5*sin(u.y*90.-t*6.); float a=(1.-u.y)*.22*(.75+.25*l)*(.6+.4*sin(u.x*6.2832*8.)); gl_FragColor=vec4(c, a*(.4+.6*(1.-u.y)));}' }));
+cone.position.y = TOPO + ALT / 2; cena.add(cone);
+// ── O HOLOGRAMA: o globo de luz azul, com linhas de varredura (sem tremor: o globo nunca pula) ──
+const GLOBO = 1.4;   // o globo maior (dono 10:13)
+const holo = new THREE.Group(); holo.position.copy(CENTRO); cena.add(holo);
+const scan = (op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
+  uniforms: { t: { value: 0 }, c: { value: AZUL }, k: { value: op }, bY: { value: -99 }, bC: { value: new THREE.Color() }, bK: { value: 0 }, tK: { value: 0 } },
+  vertexShader: 'varying vec3 n; varying vec3 v; varying float y; void main(){n=normalize(normalMatrix*normal); vec4 p=modelViewMatrix*vec4(position,1.); v=normalize(-p.xyz); y=(modelMatrix*vec4(position,1.)).y; gl_Position=projectionMatrix*p;}',
+  fragmentShader: 'varying vec3 n; varying vec3 v; varying float y; uniform float t; uniform vec3 c; uniform float k; uniform float bY; uniform vec3 bC; uniform float bK; uniform float tK; void main(){ float f=1.-max(dot(n,v),0.); float s=.65+.35*step(.5,fract(y*42.-t*1.5)); float faixa=smoothstep(.12,0.,abs(y-bY))*bK; vec3 base=mix(c, bC, tK*.2); vec3 cor=mix(base, bC, clamp(faixa,0.,1.)); float a=(pow(f,2.4)*.9+.06)*s*k + faixa*.55*k; gl_FragColor=vec4(cor*(.9+f*.6+faixa*.8), a);}' });   // a Stella COMPILANDO: a faixa na cor do dado sobe pela esfera e o globo inteiro ganha um TOQUE leve (20%) dessa cor e volta ao azul
+const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.4, 96, 64), scan(1)); holo.add(nucleo);
+const casca = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 48), scan(0.35)); holo.add(casca);
+const fios = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.66, 2)), new THREE.LineBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.28, blending: ADD })); holo.add(fios);
+const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.IcosahedronGeometry(0.66, 3).getAttribute('position')),
+  new THREE.PointsMaterial({ color: 0xbfeaff, size: 0.02, transparent: true, opacity: 0.85, blending: ADD, depthWrite: false })); holo.add(pts);
+// três anéis do holograma e SEIS ORBES, um por robô, na cor dele (dono 10:19): quando a Stella compila o dado de um robô, o orbe dele
+// acende e acelera; fora do ar = cinza e parado; urgência = halo vermelho até o dono resolver.
+const aneis = [[0.92, 1.25, 0.25], [1.0, 1.75, -0.45], [0.84, 0.4, 1.15]].map(([rr, ix, iz]) => {
+  const o = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.004, 8, 256), new THREE.MeshBasicMaterial({ color: 0x9fe0ff, transparent: true, opacity: 0.45, blending: ADD, depthWrite: false }));
+  o.rotation.set(ix, 0, iz); holo.add(o); return { o, rr };
+});
+const orbes = [];   // preenchido depois dos robôs (precisa das cores)
+// A CRUZ: no alto, no centro do holograma, na cor da LUZ (não fica azul), à frente de tudo, nunca muda e não é botão
+const cruz = new THREE.Group(); holo.add(cruz);
+const mc = new THREE.MeshBasicMaterial({ color: 0xffffff,   // a luz pura (sem o tom do holograma por cima)
+  transparent: true, depthWrite: false, depthTest: false, toneMapped: false });
+const vt = new THREE.Mesh(new THREE.PlaneGeometry(0.032, 0.56), mc), tr = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.032), mc);
+tr.position.y = 0.1; cruz.add(vt, tr); vt.renderOrder = tr.renderOrder = 999;
+function halo(tam, op, cor) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const rg = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.25, 'rgba(255,255,255,.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), color: cor, transparent: true, opacity: op, blending: ADD, depthWrite: false })); s.scale.set(tam, tam, 1); return s;
+}
+const hCruz = halo(0.9, 0.5, LUZ); holo.add(hCruz);           // o calor da luz em volta da cruz
+const hAzul = halo(2.6, 0.22, AZUL); holo.add(hAzul);
+// ── OS SEIS em volta da mesa (ordem S.T.E.L.L.A no sentido do relógio a partir do fundo; ninguém atrás do holograma) ──
+//   estado: ativo (de pé, mandando coisas) · urgente · quieto (de pé, sem nada agora) · fora (fora do ar: linha tracejada)
+//   pulsos: lista de [cor, sentido] — 'r' normal (a cor dele), 'a' atenção, 'u' urgente, 'o' ordem do dono (para fora)
+const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|quieto|fora}] — dados de verdade do app
+
+// TODOS OS ROBÔS NO AZUL DO HOLOGRAMA (dono 10:56–11:01: o branco não ficou bom; a referência é o azulado do globo):
+// o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
+const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
+const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.42;     // sentados na borda da mesa, o fundo bem afastado do holograma
+const loader = new THREE.TextureLoader(), rots = op.rotulos, centroMesa = new THREE.Vector3(0, TOPO + 0.012, 0);
+function canal(pA, pB, larg, cor, fora, curva) {
+  // um canal no tampo, de pA a pB (curva = quanto ele se curva para o centro). A luz de base diz: acesa = de pé · tracejada = fora do ar.
+  const meio = pA.clone().lerp(pB, 0.5).multiplyScalar(curva ? (1 - curva) : 1); meio.y = pA.y;
+  const c = new THREE.QuadraticBezierCurve3(pA, meio, pB); const N = 120, pos = [], uv = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, p = c.getPoint(t), tg = c.getTangent(t), lado = new THREE.Vector3(-tg.z, 0, tg.x).normalize().multiplyScalar(larg);
+    pos.push(p.x + lado.x, p.y, p.z + lado.z, p.x - lado.x, p.y, p.z - lado.z); uv.push(t, 0, t, 1);
+    if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
+    uniforms: { c: { value: fora ? new THREE.Color(0x4a5a70) : cor }, fora: { value: fora ? 1 : 0 } },
+    vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float fora; void main(){ float borda=1.-abs(u.y-.5)*2.; float tr=fora>.5 ? step(.5,fract(u.x*28.)) : 1.; float b=(fora>.5?.4:.85)*smoothstep(0.,.5,borda)*tr; gl_FragColor=vec4(c*b, b);}' }));
+  m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
+}
+const canais = [];
+const seats = R.map((b, i) => {
+  const a = -Math.PI / 2 - Math.PI / 6 + i / 6 * Math.PI * 2;
+  const chao = new THREE.Vector3(Math.cos(a) * RX * 0.8, TOPO + 0.012, Math.sin(a) * RZ * 0.8);   // onde o canal nasce, no tampo
+  const pos = new THREE.Vector3(Math.cos(a) * RX, Y0, Math.sin(a) * RZ);
+  const cor = new THREE.Color(b.estado === 'urgente' ? 0xff4a4a : b.estado === 'atencao' ? 0xffd24a : b.cor), fora = !!b.fora;   // fora = sem notícia dele: só a LINHA fica tracejada; o retrato continua
+  const tex = loader.load(op.foto(b.id)); tex.colorSpace = THREE.SRGBColorSpace;
+  const ret = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.ShaderMaterial({ transparent: true,
+    uniforms: { m: { value: tex }, c: { value: cor }, g: { value: 0 }, L: { value: new THREE.Vector2() } },
+    vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `varying vec2 u; uniform sampler2D m; uniform vec3 c; uniform float g; uniform vec2 L;
+      void main(){ float d=length(u-.5)*2.; if(d>1.) discard; vec3 t=texture2D(m,(u-.5)*1.12+.5).rgb;
+        float cinza=dot(t,vec3(.3,.59,.11)); t=mix(t, vec3(cinza)*.55, g);
+        float lado=clamp(dot(normalize(u-.5+1e-4), L)*.5+.5,0.,1.); t=t*(.72+.28*lado) + vec3(.36,.78,1.)*.16*pow(lado,3.);   // a luz azul do holograma no lado do rosto que olha para ele
+        float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
+  ret.position.copy(pos); cena.add(ret);
+  const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
+  // o canal: pelo tampo até o projetor (a parte que sobe é a luz do projetor, comum a todos); grossura = assuntos abertos
+  const larg = 0.018 + Math.min(b.n, 10) * 0.004;   // grossura = quantos assuntos abertos
+  const cn = canal(chao, centroMesa.clone(), larg, cor, fora, 0); canais.push(cn);
+  const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id; el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
+  el.innerHTML = '<b>' + b.nome + '</b> <s>· ' + (b.n || '—') + '</s>' + (fora ? '<i>fora do ar</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (fora ? ', fora do ar' : '')); rots.appendChild(el);
+  return { b, a, pos, ret, hal, el, chao, cn };
+});
+// os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
+const conversa = null;   // a linha entre dois só nasce de uma conversa real entre robôs (central da Stella)
+// O FEIXE DE LUZ, fino (dono 09:52–10:13): não é tiro nem fio sempre ligado — quando um dado chega à mesa central, um FEIXE largo e suave
+// acende de baixo para cima até o globo, na cor do dado; o dado sobe dentro dele no mesmo ritmo da linha e, ao chegar, o feixe se
+// apaga devagar. A ordem do dono acende o feixe de cima para baixo. Como os envios vêm em fila, só há um feixe por vez.
+const BASE = TOPO + 0.07, TOPO_H = CENTRO.y - 0.42 * GLOBO;   // da lente do projetor até a base do globo
+const feixe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.035, TOPO_H - BASE, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
+  uniforms: { c: { value: new THREE.Color() }, ate: { value: 0 }, de: { value: 0 }, k: { value: 0 } },
+  vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float ate, de, k; void main(){ float dentro=smoothstep(de-.08,de,u.y)*(1.-smoothstep(ate,ate+.08,u.y)); float frente=smoothstep(.0,.5,1.-abs(u.x-.5)*2.); gl_FragColor=vec4(c*1.4, k*dentro*(.18+.32*frente));}' }));
+feixe.material.toneMapped = false; feixe.position.y = (BASE + TOPO_H) / 2; feixe.renderOrder = 6; cena.add(feixe);
+// OS DADOS EM SINERGIA: cada envio é um PACOTE que faz o caminho inteiro sem parar — do robô pela linha até a mesa central e, sem
+// pausa, subindo pelo laser até o globo (a ordem do dono faz o contrário: desce do globo e vai até o robô). Os envios ficam numa FILA:
+// cada um chega à mesa na SUA vez (1 s entre eles), então nunca dois andam no laser ao mesmo tempo — nenhum atropela o outro.
+const TL = 2.0, TU = 1.4;                             // tempo na linha e tempo no laser (a mesma velocidade do começo ao fim)
+const FILA = [];   // os envios de verdade entram por envia(id, tipo); a fila guarda 2,3 s entre eles (nenhum atropela o outro)
+
+// a viagem de cada dado: pela linha (TL) → a lente do projetor toma a COR dele (LT) → o feixe acende e o dado sobe como um FLUXO de
+// pedaços (FL) → a Stella compila (CP). Com 2,3 s entre os envios, cada fase acaba antes de a mesma fase do próximo começar.
+const LT = 0.35, FL = 0.15, SOBE = 0.6, CP = 0.7;   // FL curto: o feixe não fica "carregando" (dono 11:16); a corrente toda ~0,7 s mais rápida   // em CORRENTE (dono 11:03): lente (LT) → feixe e fluxo (SOBE+FL) → compilação (CP) → orbe; tudo cabe nos 2,3 s até o próximo
+const CONVERSA = [];   // Titan e Argus conversando (pela linha entre os dois, fora do laser)
+function pacote(cor) {
+  const g = new THREE.Group(); const k = halo(0.32, 0.95, cor); g.add(k);
+  const n = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); g.add(n);
+  const rasto = [1, 2, 3, 4, 5].map(i => { const h = halo(0.2 - i * 0.025, 0.5 - i * 0.08, cor); cena.add(h); return h; });
+  g.visible = false; cena.add(g); g.renderOrder = 8; return { g, rasto };
+}
+const pacotes = [];
+const conversas = CONVERSA.map(([quem, hora]) => Object.assign(pacote(new THREE.Color(0x9fe0ff)), { quem, hora }));
+const ao = (x) => (x < 0 ? 1e9 : x);   // no app o tempo anda de verdade (sem o laço do esboço): antes de começar = longe
+// os ORBES guardam os dados (dono 10:29–10:56, opção 1): todos começam NEUTROS; quando a Stella TERMINA de absorver o dado de um robô, o
+// orbe DELE ganha a cor do dado (branco normal, amarelo atenção, vermelho urgente), suave (0,8 s) — o dado dele está guardado — e, passado um tempo sem dado novo (5 s), volta ao neutro devagar.
+// Quem não mandou nada fica neutro (a Elia); fora do ar fica cinza e parado (a Laulinet).
+const TROCA = 0.8, GUARDA = 5, NEUTRO = new THREE.Color(0x4f6a85);   // neutro = apagado (o azul aceso é o dado guardado)
+// os orbes: dois em cada anel, em lados opostos, na ordem S.T.E.L.L.A
+R.forEach((b, i) => { const anel = aneis[i % 3], fase = (i < 3 ? 0 : Math.PI) + i * 0.4;
+  const cor = b.estado === 'fora' ? new THREE.Color(0x4a5a70) : new THREE.Color(b.cor);
+  const n = new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 12), new THREE.MeshBasicMaterial({ color: cor, toneMapped: false })); anel.o.add(n);
+  const h = halo(0.22, b.estado === 'fora' ? 0.05 : 0.5, cor); n.add(h);
+  n.material.color.copy(b.estado === 'fora' ? cor : NEUTRO); h.material.color.copy(n.material.color);
+  orbes.push({ id: b.id, n, h, anel, fase, fora: b.estado === 'fora', base: cor.clone() }); });
+// o fluxo de dados no feixe: pedacinhos que sobem um atrás do outro
+const NF = 14, fluxo = [...Array(NF)].map(() => { const h = halo(0.09, 0.9, new THREE.Color()); h.material.toneMapped = false; h.visible = false; h.renderOrder = 8; cena.add(h); return h; });
+function ondeEsta(pk, t) {          // onde o pacote está no tempo t (ou null se não está andando)
+  if (pk.tipo === 'o') {            // a ordem: desce do globo (TU) e vai pela linha até o robô (TL)
+    const d = ao(t - pk.hora); if (d > TU + TL) return null;
+    if (d <= TU) return new THREE.Vector3(0, TOPO_H - (TOPO_H - BASE) * d / TU, 0);
+    return pk.s.cn.curva.getPoint(1 - (d - TU) / TL);
+  }
+  const d = ao(t - (pk.hora - TL)); if (d > TL) return null;          // sai do robô TL antes de chegar à mesa; lá ele vira cor e fluxo
+  return pk.s.cn.curva.getPoint(d / TL);
+}
+const v3 = new THREE.Vector3();
+// RITMO: o relógio de tudo num lugar só (dono 10:23 e 11:10: "ainda tá rápido"): o ciclo de 16 s de dentro passa em 16 × RITMO s de verdade
+const RITMO = 1.5;
+const quadro = (t0) => { const t = t0 / RITMO;
+  const w = (k) => (t / P) * Math.PI * 2 * k;
+  holo.position.y = CENTRO.y + Math.sin(w(1)) * 0.02;
+  holo.scale.setScalar(GLOBO);   // sem o tremor (dono 11:10: "tira esse pulo que o orbe dá")
+  fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
+  aneis.forEach((o, i) => { o.o.rotation.y = w(1) * 0.125 * (i + 1); });
+  [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;
+  cruz.quaternion.copy(cam.quaternion); hCruz.material.opacity = 0.45 + Math.sin(w(2)) * 0.05;
+  anelLuz.material.opacity = 0.75 + Math.sin(w(1)) * 0.15;
+  let recebe = 0;
+  const segue = (pk, onde) => { pk.g.visible = !!onde(t); if (!pk.g.visible) { pk.rasto.forEach(h => h.visible = false); return; }
+    pk.g.position.copy(onde(t)); pk.rasto.forEach((h, i) => { const q = onde(t - (i + 1) * 0.035); h.visible = !!q; if (q) h.position.copy(q); }); };
+  pacotes.forEach(pk => { segue(pk, (x) => ondeEsta(pk, x));
+    if (pk.tipo !== 'o') { const d = ao(t - pk.hora - TU); if (d < 0.35) recebe = Math.max(recebe, 1 - d / 0.35); }   // chegou ao globo
+    else { const d = ao(t - pk.hora); if (d < 0.3) recebe = Math.max(recebe, 1 - d / 0.3); } });                       // a ordem saiu do globo
+  conversas.forEach(pk => segue(pk, (x) => { const d = ao(x - pk.hora); if (d > TL) return null; const u = d / TL; return conversa.curva.getPoint(pk.quem === 'titan' ? u : 1 - u); }));
+  // quem está na vez (no máximo um: a fila garante)
+  orbes.forEach(o => o.boost = 0);    // cada quadro calcula de novo (o vídeo emenda sem acumular nada)
+  let vez = null;
+  pacotes.forEach(pk => { const d = ao(t - pk.hora); if (d < LT + FL + SOBE + 0.4 && (!vez || d < vez.d)) vez = { pk, d }; });   // a lente e o feixe: o envio na vez
+  // a compilação: começa NO INSTANTE em que o feixe toca o globo (dono 11:16) e vai até o fim
+  let comp = null; pacotes.forEach(pk => { if (pk.tipo === 'o') return; const cq = (ao(t - pk.hora) - LT - SOBE) / CP; if (cq > 0 && cq < 1.25) comp = { pk, cq }; });   // a compilação: vai até o fim
+  const cl = lente.material.color, AZ = new THREE.Color(0xbfeaff); let fk = 0, ate = 0, de = 0, bK = 0, bY = -99;
+  fluxo.forEach(h => h.visible = false);
+  const yG0 = CENTRO.y - 0.66 * GLOBO, yG1 = CENTRO.y + 0.66 * GLOBO;
+  if (vez) { const { pk, d } = vez, cor = pk.g.children[0].material.color;
+    if (pk.tipo !== 'o') {
+      // a lente toma a cor do dado (LT), depois o feixe acende e o fluxo sobe (FL + SOBE), e a Stella compila (CP)
+      cl.copy(AZ).lerp(cor, Math.min(1, d / LT)); if (d > LT + FL + SOBE) cl.copy(cor).lerp(AZ, Math.min(1, (d - LT - FL - SOBE) / 0.1));
+      const e = d - LT; ate = Math.min(1, Math.max(0, e / SOBE)); fk = e < 0 ? 0 : (e < FL + SOBE ? Math.min(1, e / 0.15) : Math.max(0, 1 - (e - FL - SOBE) / 0.2));
+      fluxo.forEach((h, j) => { const te = j * FL / NF, q = (e - te) / SOBE; if (q > 0 && q < 1) { h.visible = true; h.material.color.copy(cor); h.position.set(0, BASE + (TOPO_H - BASE) * q, 0); } });
+    } else {
+      // a ordem do dono: a Stella a envia — o feixe acende de cima para baixo e o fluxo desce; a lente fica branca e o ponto vai ao robô
+      const e = d; de = Math.max(0, 1 - e / SOBE); ate = 1; fk = e < FL + SOBE ? 1 : Math.max(0, 1 - (e - FL - SOBE) / 0.2);
+      fluxo.forEach((h, j) => { const te = j * FL / NF, q = (e - te) / SOBE; if (q > 0 && q < 1) { h.visible = true; h.material.color.copy(cor); h.position.set(0, TOPO_H - (TOPO_H - BASE) * q, 0); } });
+      cl.copy(AZ).lerp(cor, Math.max(0, Math.min(1, (e - SOBE) / 0.3))); if (e > FL + SOBE + 0.3) cl.copy(cor).lerp(AZ, Math.min(1, (e - FL - SOBE - 0.3) / 0.4));
+    }
+  } else cl.copy(AZ);
+  if (comp) { const { pk, cq } = comp, cor = pk.g.children[0].material.color;
+    bK = cq < 1 ? 1 : 1 - (cq - 1) / 0.25; bY = yG0 + (yG1 - yG0) * Math.min(1, cq);   // a faixa sobe até o topo e só então some
+    [nucleo, casca].forEach(m => m.material.uniforms.bC.value.copy(cor)); recebe = Math.max(recebe, 0.6 * bK);
+  }   // o orbe não reage durante a compilação: ele só ganha a cor no FIM (corrente, dono 11:03)
+  feixe.material.uniforms.c.value.copy(vez ? vez.pk.g.children[0].material.color : AZ); feixe.material.uniforms.ate.value = ate; feixe.material.uniforms.de.value = de; feixe.material.uniforms.k.value = fk;
+  const tK = comp ? Math.sin(Math.min(1, comp.cq / 1.25) * Math.PI) : 0;   // sobe e desce suave: só um toque da cor
+  [nucleo, casca].forEach(m => { m.material.uniforms.bK.value = bK; m.material.uniforms.bY.value = bY; m.material.uniforms.tK.value = tK; });
+  orbes.forEach((o, i) => { const b = o.boost || 0;
+    const a = o.fase + (o.fora ? 0 : w(2) * (i % 2 ? -1 : 1));   // parado se fora do ar; nunca pula (2 voltas no ciclo de 16 s)
+    o.n.position.set(Math.cos(a) * o.anel.rr, Math.sin(a) * o.anel.rr, 0); o.n.scale.setScalar(1 + b * 0.35); o.h.material.opacity = o.fora ? 0.05 : 0.45 + b * 0.55;
+    if (!o.fora) {   // há quanto tempo a Stella terminou de absorver o último dado DESTE robô → quanto de cor o orbe tem
+      let h = Infinity, ult = null; pacotes.forEach(pk => { if (pk.tipo !== 'o' && pk.s.b.id === o.id) { const x = ao(t - (pk.hora + LT + SOBE + CP)); if (x < h) { h = x; ult = pk; } } });
+      o.dado = ult ? (COR_P[ult.tipo] || o.base) : o.base;   // a cor do aviso (ou branco)
+      const liso = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+      const k = h === Infinity ? 0 : (h < GUARDA ? liso(h / TROCA) : 1 - liso((h - GUARDA) / 1.2));
+      o.n.material.color.copy(NEUTRO).lerp(o.dado, k); o.h.material.color.copy(o.n.material.color); o.h.material.opacity = 0.3 + 0.35 * k + b * 0.3; }
+  });
+  hAzul.material.opacity = 0.22;   // fixo (dono 11:03: o brilho atrás do globo repetia o globo)
+  seats.forEach((s, i) => {
+    const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025; s.ret.position.y = y; s.hal.position.y = y;
+    s.ret.quaternion.copy(cam.quaternion);
+    const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
+    const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
+    const a2 = p.clone().project(cam), b2 = holo.position.clone().project(cam); s.ret.material.uniforms.L.value.set(b2.x - a2.x, b2.y - a2.y).normalize();
+    v3.set(p.x, y - 0.42, p.z).project(cam); s.el.style.left = ((v3.x + 1) / 2 * 100) + '%'; s.el.style.top = ((1 - v3.y) / 2 * 100) + '%';   // em %: o nome fica embaixo do retrato em qualquer tamanho
+  });
+  r.render(cena, cam);
+};
+// o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
+let t0 = performance.now(), raf = 0, vivo = true;
+const anda = () => { raf = 0; if (!vivo || document.hidden || (op.ativo && !op.ativo())) return; quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
+const vis = () => { if (!document.hidden && !raf) anda(); };
+document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => anda(); pronta = true; anda();
+let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
+return {
+  envia(id, tipo) {   // tipo: 'r' normal · 'a' atenção · 'u' urgente · 'o' ordem do dono
+    const s = seats.find(x => x.b.id === id); if (!s || REDUZ) return;
+    const agora = (performance.now() - t0) / 1000 / RITMO, hora = Math.max(agora + TL, prox); prox = hora + 2.3;
+    pacotes.push(Object.assign(pacote(COR_P[tipo] || new THREE.Color(s.b.cor)), { s, tipo, hora }));
+    while (pacotes.length > 12) { const v = pacotes.shift(); cena.remove(v.g); v.rasto.forEach(h => cena.remove(h)); }
+    if (!raf) anda();
+  },
+  destroi() { vivo = false; ro.disconnect(); if (raf) cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', vis); r.dispose(); r.domElement.remove(); }
+};
+}

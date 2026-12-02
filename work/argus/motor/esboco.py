@@ -22,6 +22,10 @@ def _monta(c, base, patch=None):
     if patch and os.path.exists(patch) and os.path.getsize(patch):
         r = subprocess.run(['patch', '-p1', '-s', '--no-backup-if-mismatch', '-i', patch], cwd=c, capture_output=True, text=True)
         if r.returncode: raise SystemExit('a mudança do esboço não entra na base %s: %s' % (base[:9], (r.stderr or r.stdout)[:300]))
+    # os ARQUIVOS novos do esboço que não cabem num patch (imagens, bibliotecas): esbocos/<id>/arquivos/ espelha a raiz do projeto
+    # (ex.: arquivos/www/img/stella/titan.jpg) e entra por cima da cópia — o mesmo que a implementadora vai acrescentar (02/12, Mesa)
+    arq = os.path.join(os.path.dirname(patch), 'arquivos') if patch else None
+    if arq and os.path.isdir(arq): shutil.copytree(arq, c, dirs_exist_ok=True)
     b = subprocess.run(['node', 'build.js'], cwd=c, capture_output=True, text=True)
     if b.returncode: raise SystemExit('o build da cópia falhou: ' + b.stderr[:300])
     carimba(os.path.join(c, 'www'), 'app', base, os.path.basename(os.path.dirname(patch)) if patch and os.path.exists(patch) and os.path.getsize(patch) else None)
