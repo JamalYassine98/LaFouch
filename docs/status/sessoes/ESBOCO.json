@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Esboços da noite: Fase A do Argus novo + laboratório (dono 02/12 00:48)",
- "arquivos": [
-  "work/argus/esbocos/argus-novo-fase-a",
-  "work/argus/esbocos/laboratorio"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796193987.8440025,
+   "r": "Argus novo Fase A construída (aprovada 00:59): mundo fixo, fila com 8 olhos e retomar, escolha, plantão no PC (instalador em Downloads\\argus-instalar), escada de IA; provas novas A1 11/11, A2 10/10, A6 13/13 e regressões todas ok (parte3 12/12)"
+  },
   {
    "t": 1796179263.7174988,
    "r": "Rostos do Argus: 7 vídeos do Flow com o aro pela corrente (aprovado 01/12 23:32), commit a7d6dd23ba"
@@ -41,10 +42,6 @@
   {
    "t": 1796139320.0357308,
    "r": "retrato de descanso completo do Argus aprovado"
-  },
-  {
-   "t": 1796138520.6211135,
-   "r": "aro de descanso do Argus aprovado e guardado; teste do aro girando (12 créditos)"
   }
  ],
  "leu": 1796183301.4791336
