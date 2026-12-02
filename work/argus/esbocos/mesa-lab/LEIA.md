@@ -50,3 +50,8 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
   PONTOS DA REDE do globo, em volta do núcleo: quando a Stella TERMINA de absorver o dado de um robô, todos trocam de cor, suave (0,8 s),
   para a cor DAQUELE robô, e ficam assim até a próxima absorção (o tipo do dado já está no feixe e na faixa). Pontos um pouco maiores e
   sem somar luz, para a cor aparecer. A absorção da v6 fica como está (dono: "ficou massa").
+
+## v9 (dono 10:44, opção 1)
+- Os SEIS ORBES que giram (não os pontos da rede: a v8 foi desfeita) começam NEUTROS (azul-claro apagado). Quando a Stella TERMINA de
+  absorver o dado de um robô, o orbe DELE ganha a cor dele, suave (0,8 s) — o dado dele está guardado — e, depois de 5 s sem dado novo,
+  volta ao neutro devagar. Quem não mandou nada fica neutro (Elia); fora do ar, cinza e parado (Laulinet); o Titan mantém o halo vermelho.

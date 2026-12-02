@@ -101,7 +101,7 @@ const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.4, 96, 64), scan(1)); h
 const casca = new THREE.Mesh(new THREE.SphereGeometry(0.66, 64, 48), scan(0.35)); holo.add(casca);
 const fios = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.66, 2)), new THREE.LineBasicMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.28, blending: ADD })); holo.add(fios);
 const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.IcosahedronGeometry(0.66, 3).getAttribute('position')),
-  new THREE.PointsMaterial({ color: 0xbfeaff, size: 0.05, transparent: true, opacity: 1, depthWrite: false, toneMapped: false })); holo.add(pts);   // sem somar luz: a cor do robô aparece de verdade
+  new THREE.PointsMaterial({ color: 0xbfeaff, size: 0.02, transparent: true, opacity: 0.85, blending: ADD, depthWrite: false })); holo.add(pts);
 // três anéis do holograma e SEIS ORBES, um por robô, na cor dele (dono 10:19): quando a Stella compila o dado de um robô, o orbe dele
 // acende e acelera; fora do ar = cinza e parado; urgência = halo vermelho até o dono resolver.
 const aneis = [[0.92, 1.25, 0.25], [1.0, 1.75, -0.45], [0.84, 0.4, 1.15]].map(([rr, ix, iz]) => {
@@ -208,16 +208,18 @@ const pacotes = FILA.map(([quem, tipo, hora]) => { const s = seats.find(x => x.b
   const cor = COR_P[tipo] || new THREE.Color(s.b.cor); return Object.assign(pacote(cor), { s, tipo, hora }); });
 const conversas = CONVERSA.map(([quem, hora]) => Object.assign(pacote(new THREE.Color(0x9fe0ff)), { quem, hora }));
 const ao = (x) => ((x % P) + P) % P;
+// os ORBES guardam os dados (dono 10:29–10:44, opção 1): todos começam NEUTROS; quando a Stella TERMINA de absorver o dado de um robô, o
+// orbe DELE ganha a cor dele, suave (0,8 s) — o dado dele está guardado — e, passado um tempo sem dado novo (5 s), volta ao neutro devagar.
+// Quem não mandou nada fica neutro (a Elia); fora do ar fica cinza e parado (a Laulinet).
+const TROCA = 0.8, GUARDA = 5, NEUTRO = new THREE.Color(0x8fb4d6);
 // os orbes: dois em cada anel, em lados opostos, na ordem S.T.E.L.L.A
 R.forEach((b, i) => { const anel = aneis[i % 3], fase = (i < 3 ? 0 : Math.PI) + i * 0.4;
   const cor = b.estado === 'fora' ? new THREE.Color(0x4a5a70) : new THREE.Color(b.cor);
   const n = new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 12), new THREE.MeshBasicMaterial({ color: cor, toneMapped: false })); anel.o.add(n);
   const h = halo(0.22, b.estado === 'fora' ? 0.05 : 0.5, cor); n.add(h);
   const hu = b.estado === 'urgente' ? halo(0.42, 0.5, new THREE.Color(0xff4a4a)) : null; if (hu) n.add(hu);
-  orbes.push({ id: b.id, n, h, hu, anel, fase, fora: b.estado === 'fora' }); });
-// os PONTOS em volta do núcleo (na rede do globo) guardam o que a Stella acabou de absorver (dono 10:29–10:36): quando uma compilação
-// TERMINA, todos trocam de cor, suave (0,8 s), para a cor DAQUELE robô — até a próxima. (O tipo do dado já aparece no feixe e na faixa.)
-const TROCA = 0.8, PONTO = new THREE.Color(0xbfeaff);
+  n.material.color.copy(b.estado === 'fora' ? cor : NEUTRO); h.material.color.copy(n.material.color);
+  orbes.push({ id: b.id, n, h, hu, anel, fase, fora: b.estado === 'fora', base: cor.clone() }); });
 // o fluxo de dados no feixe: pedacinhos que sobem um atrás do outro
 const NF = 14, fluxo = [...Array(NF)].map(() => { const h = halo(0.09, 0.9, new THREE.Color()); h.material.toneMapped = false; h.visible = false; h.renderOrder = 8; cena.add(h); return h; });
 function ondeEsta(pk, t) {          // onde o pacote está no tempo t (ou null se não está andando)
@@ -277,13 +279,13 @@ window.quadro = (t) => {
   orbes.forEach((o, i) => { const b = o.boost || 0;
     const a = o.fase + (o.fora ? 0 : w(2) * (i % 2 ? -1 : 1));   // parado se fora do ar; nunca pula (2 voltas no ciclo de 16 s)
     o.n.position.set(Math.cos(a) * o.anel.rr, Math.sin(a) * o.anel.rr, 0); o.n.scale.setScalar(1 + b * 0.35); o.h.material.opacity = o.fora ? 0.05 : 0.45 + b * 0.55;
-    if (b > 0.01) { o.anel.o.material.color.copy(o.n.material.color); o.anel.o.material.opacity = 0.45 + b * 0.4; }   // o anel dele se acende na cor dele enquanto a Stella o ouve
+    if (b > 0.01) { o.anel.o.material.color.copy(o.base); o.anel.o.material.opacity = 0.45 + b * 0.4; }   // o anel dele se acende na cor dele enquanto a Stella o ouve
+    if (!o.fora) {   // há quanto tempo a Stella terminou de absorver o último dado DESTE robô → quanto de cor o orbe tem
+      let h = Infinity; pacotes.forEach(pk => { if (pk.tipo !== 'o' && pk.s.b.id === o.id) h = Math.min(h, ao(t - (pk.hora + LT + SOBE + FL + CP))); });
+      const liso = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+      const k = h === Infinity ? 0 : (h < GUARDA ? liso(h / TROCA) : 1 - liso((h - GUARDA) / 1.2));
+      o.n.material.color.copy(NEUTRO).lerp(o.base, k); o.h.material.color.copy(o.n.material.color); o.h.material.opacity = 0.3 + 0.35 * k + b * 0.3; }
     if (o.hu) o.hu.material.opacity = 0.35 + 0.15 * Math.sin(w(4)); });
-  { let ult = null, ant = null;   // o último dado compilado (no ciclo) e o de antes, para a troca suave
-    pacotes.filter(pk => pk.tipo !== 'o').forEach(pk => { const h = ao(t - (pk.hora + LT + SOBE + FL + CP)); if (!ult || h < ult.h) { ant = ult; ult = { pk, h }; } else if (!ant || h < ant.h) ant = { pk, h }; });
-    const cDe = (x) => x ? new THREE.Color(x.pk.s.b.cor) : PONTO,   // a cor DAQUELE robô (de quem foi a última coisa que ela ouviu)
-      q = Math.min(1, ult.h / TROCA), e = q * q * (3 - 2 * q);
-    pts.material.color.copy(cDe(ant)).lerp(cDe(ult), e); }
   hAzul.material.opacity = 0.22 + recebe * 0.3; // a Stella recebeu
   seats.forEach((s, i) => {
     const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025; s.ret.position.y = y; s.hal.position.y = y;
