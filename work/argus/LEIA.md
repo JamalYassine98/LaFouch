@@ -164,3 +164,29 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   tem 60 min e o job 150 min.
 - Tempo no Android = AVISO (o emulador não é o celular do dono e não há a versão publicada ao lado); laço/tela que não para continua travando.
 - Prova `provas/parte10e_android.py` 8/8; na rodada real de 01/12 a trava acusa a internet de fora nos dois temas.
+
+## 02/12 · ARGUS NOVO · Fase A (aprovada pelo dono 02/12 00:59: esbocos/argus-novo-fase-a/ESBOCO.md) — backup antes: ramo backup-2026-12-02-antes-argus-novo
+- A1 MUNDO FIXO — motor/mundo.py, um lugar só para simulador (app e site) e Android: a rede (só a cópia servida responde; resposta de
+  fora no registro do Android = a rodada não vale: mundo.fora_no_registro), a ABERTURA LIMPA (js/loja_poe.js devolve o inventário do que
+  a origem já tinha; qualquer coisa além do que o próprio Argus põe = vazamento, a tela não vale — no simulador e na coleta do Android),
+  e a LETRA antes do lfCabe: a página e o CSS chegam já crescidos de quem serve (mundo.letra_html/letra_css) e js/letra.js faz crescer
+  na hora o que o código do app escreve na peça (o estilo da peça vira um intermediário; o valor fica calc(Xpx * var(--argus-letra)):
+  desenha crescido e quem lê recebe o escrito, como no Android). abrir.mundo_parado = mundo.confere (para a rodada se quebrou).
+  App: só letra 1× (dono 01/12 21:01) em modos.LETRAS, aparelhos.MODOS, roda.sh e emulador.py. Prova: provas/parteA1_mundo.py 11/11
+  (os 3 erros da v642 plantados e vistos; o jeito antigo da letra reprova) · parte10b_letra 4/4 (com "quem lê recebe o escrito").
+- A2/A3 FILA — motor/fila.py: o trabalho vira ITENS (tela × modo), até 8 olhos (processos, cada um com o seu navegador; ARGUS_OLHOS),
+  cada item gravado na hora em ~/.argus/rodadas/<setor>/<commit>-<versão do Argus>/ (fora do projeto); rodar de novo no mesmo commit e
+  com o mesmo Argus pula o feito; item que quebra = "não conferido" (nunca "igual"); navegador do olho que cai é aberto de novo;
+  progresso.json para a Sala. setor_app/itens.py = o trabalho de cada item (só VÊ); setor_app/porta.py junta e decide como antes.
+  Prova: provas/parteA2_fila.py 10/10.
+- A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.
+  Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
+- A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), plantao/icone.ps1 (ícone ao lado do relógio: Pausar · Pausar por
+  1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar), plantao/instalar-argus.bat + instalar_wsl.sh (dois cliques).
+  A caixa de entrada, por enquanto, é a pasta Downloads\argus-caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
+  pausa.json; estado.json). A da nuvem de testes espera a sessão NUVEM (as regras são dela, regra 1b). O commit pedido é montado numa
+  pasta própria (git worktree) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/plantao.py = a pausa.
+- A6 ESCADA DE IA — motor/escada.py: PC (Ollama qwen3-vl:8b) → Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
+  "não sei"/pouca certeza/sem chave/sem crédito/fora do ar; soma o gasto do Claude (preços de 02/12) e avisa em 80% do crédito; avisa
+  chave vencendo (≤ 15 dias); NUNCA mexe no selo. Config sem segredo em ~/.argus/escada.json; chaves só nas variáveis do PC.
+  Prova: provas/parteA6_escada.py 13/13 (servidores de mentira, nada gasto).

@@ -15,7 +15,7 @@ DONO = 'Xiaomi 13T (dono)'
 FUSO = _dono['fuso']   # o relógio do teste anda no fuso da loja (Paraguai), como no celular do dono
 # Modos de cada setor (dono 24/11 15:34–15:40): nenhuma regra de um lado roda no outro.
 MODOS = {
-    'app': {'tema': ['claro', 'escuro'], 'letra': [1.0, 1.15, 1.3]},          # as 3 letras do app (aplicadas na Parte 5)
+    'app': {'tema': ['claro', 'escuro'], 'letra': [1.0]},                     # só a letra 1× no app (dono 01/12 21:01; as maiores são do site)
     'site': {'tema': ['claro'], 'tematica': ['sem', 'natal', 'anonovo-d', 'anonovo-n', 'maes', 'pais', 'halloween', 'bf', 'bf-quase'],
              'letra': [1.0, 1.1, 1.2], 'lingua': ['pt', 'es']},   # só claro; todas as temáticas e sem (o normal); letra do Android; PT e ES
 }

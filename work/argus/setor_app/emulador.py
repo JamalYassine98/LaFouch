@@ -1,11 +1,11 @@
 # ARGUS · setor App · o emulador Android do GitHub (de graça: o repositório é público). Dispara o workflow argus-android, espera,
 # busca o resultado no ramo argus-android-<tema> e compara com os retratos:
 #   letra 1×  → comparador (app no Android × retrato), com a tolerância do Android (as letras do Android desenham ±2 px diferente)
-#   1,15× e 1,3× → medidor de família (o texto cabe? quebra? corta?) com a letra de verdade do Android
 #   e as barras do APK: a altura útil da tela no Android.
 import os, sys, json, time, subprocess, glob, re
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
-import compara, familia, retrato, tempo, github
+import compara, familia, retrato, tempo, github, mundo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import modos
 TOL_ANDROID = 2.0
 from github import R, REPO, gh, sobe_versao, espera
 def dispara(pasta='work/argus/retratos/app', ref='main'): return github.dispara('argus-android.yml', ref, pasta=pasta)
@@ -23,16 +23,16 @@ def compara_tudo(destino, retratos_dir, gravar=False):
     for f in glob.glob(os.path.join(destino, '*', 'info-*.json')):
         i = json.load(open(f))
         if i.get('conectado') is False: out['faltou'].append('%s letra %s: o aparelho estava SEM INTERNET (o app mostra a faixa) — tudo desta rodada não vale' % (i['tema'], i['letra']))
-    # a trava da internet de fora (01/12): se o app recebeu resposta de um endereço de fora (a La Moneda devolve cookie), os números da
-    # rodada são os de verdade, não os da loja de teste — a rodada daquele tema não vale (antes passava escondido: ver roda.sh)
-    for f in glob.glob(os.path.join(destino, '*', '*-logcat.txt')):
-        fora = sorted(set(re.findall(r"CapacitorCookies: Setting cookie .*? at: 'https?://([^/']+)", open(f, errors='ignore').read())) - {'localhost'})
-        if fora: out['faltou'].append('%s: o app recebeu resposta da internet de fora (%s) — os números não são os da loja de teste; a rodada deste tema não vale' % (os.path.basename(f).split('-')[0], ', '.join(fora)))
         out['barras'].append('%s letra %s: tela útil %s × %s (aparelho %s × %s, %s pontos/pixel)' % (i['tema'], i['letra'], *i['tela_css']))
+    # MUNDO FIXO (motor/mundo.py): se o app recebeu resposta de um endereço de fora (os pedidos nativos deixam o cookie no registro),
+    # os números da rodada são os de verdade, não os da loja de teste — a rodada daquele tema não vale
+    for f in glob.glob(os.path.join(destino, '*', '*-logcat.txt')):
+        fora = mundo.fora_no_registro(open(f, errors='ignore').read())
+        if fora: out['faltou'].append('%s: o app recebeu resposta da internet de fora (%s) — os números não são os da loja de teste; a rodada deste tema não vale' % (os.path.basename(f).split('-')[0], ', '.join(fora)))
     for pf in sorted(glob.glob(os.path.join(retratos_dir, '*.json'))):
         pl = json.load(open(pf)); novos = set()
         for tema in ('claro', 'escuro'):
-            for letra in ('1.0', '1.15', '1.3'):
+            for letra in [str(l) for l in modos.LETRAS]:
                 f = os.path.join(destino, tema, '%s-%s-%s.json' % (pl['id'], tema, letra))
                 if not os.path.exists(f): out['faltou'].append('%s · %s · letra %s' % (pl['tela'], tema, letra)); continue
                 e = json.load(open(f))
@@ -77,7 +77,7 @@ def letra_igual(pw, destino, retratos_dir):
     try:
         for pf in sorted(glob.glob(os.path.join(retratos_dir, '*.json'))):
             pl = json.load(open(pf)); tela = retrato.tela_de(pl)
-            for letra in ('1.15', '1.3'):
+            for letra in [str(l) for l in modos.LETRAS if l != 1.0]:   # só o site tem letra maior (dono 01/12 21:01): no app, nada a conferir
                 f = os.path.join(destino, 'escuro', '%s-escuro-%s.json' % (pl['id'], letra))
                 if not os.path.exists(f): out.append('%s · letra %s: o Android não trouxe' % (pl['tela'], letra)); continue
                 e = json.load(open(f))

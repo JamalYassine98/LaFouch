@@ -94,5 +94,5 @@ def abre(pw, aparelho=aparelhos.DONO, tematica='sem', lingua='pt', cenario_='nor
     if nuvem is not None: nuvem.liga(c)
     c.route('**fonts.googleapis.com/css2*', lambda r: r.fulfill(status=200, content_type='text/css', body=LETRAS_CSS))   # as letras que o site baixa,
     c.route('https://argus.letras/**', lambda r: r.fulfill(status=200, path=LETRAS[r.request.url.rsplit('/', 1)[1]]))     # servidas daqui (sem internet)
-    pg.goto('http://localhost:%d/%s' % (porta, rota)); pg.wait_for_load_state('load'); abrir.anda(pg, 3000 if foto else 1500); abrir.mundo_parado(pg)   # foto: 3 s de mentira, sempre os mesmos
+    pg.goto('http://localhost:%d/%s' % (porta, rota)); pg.wait_for_load_state('load'); abrir.anda(pg, 3000 if foto else 1500); abrir.mundo_parado(pg, letra=letra)   # foto: 3 s de mentira, sempre os mesmos
     return f, pg

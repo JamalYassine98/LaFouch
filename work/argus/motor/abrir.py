@@ -5,7 +5,7 @@ import os, sys, json, datetime
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(R, 'work', 'kit')); sys.path.insert(0, os.path.join(A, 'motor'))
 _argv = sys.argv[:]; import kit; sys.argv[:] = _argv      # kit lê sys.argv ao importar
-import sim, aparelhos, loja
+import sim, aparelhos, loja, mundo
 from js import js
 def _t0(data): return str(int(datetime.datetime.fromisoformat(data).timestamp() * 1000))
 def relogio(data=loja.DATA): return js('relogio').replace('__T0__', _t0(data))
@@ -29,6 +29,7 @@ _NAVS = {}; _HOJE = {}
 def porta_hoje():
     """porta=None = o app de hoje: montado do código do commit atual (motor/esboco.py: hoje), servido uma vez por rodada."""
     import esboco
+    if not _HOJE and os.environ.get('ARGUS_PORTA'): _HOJE['porta'] = int(os.environ['ARGUS_PORTA'])   # um olho da fila (motor/fila.py): usa a cópia que a rodada já serve
     if not _HOJE: _HOJE['porta'] = esboco.serve(esboco.hoje(), kit.PA)   # o commit de quando a rodada começou: um commit novo no meio não muda o que se confere
     return _HOJE['porta']
 def navegador_de(pw, letras):
@@ -47,15 +48,15 @@ def pagina(pw, aparelho, navegador=None, escuro=None, lingua='pt-BR', reduzir_mo
     c = sim.contexto(b, W, H, toque=toque, dpr=dpr, lingua=lingua, escuro=escuro, sem_trabalhador=True, fuso=aparelhos.FUSO,
                      movimento=None if reduzir_movimento is None else (not reduzir_movimento))
     c._argus_fora = []   # o que tentou sair para a internet (cortado aqui): (endereço, tipo) — tipo 'document' = a página tentou ir para fora
-    c.route('**/*', lambda r: r.continue_() if r.request.url.startswith(('http://localhost', 'http://127.')) else (c._argus_fora.append((r.request.url, r.request.resource_type)), r.abort()))
+    c.route('**/*', lambda r: r.continue_() if mundo.dentro(r.request.url) else (c._argus_fora.append((r.request.url, r.request.resource_type)), r.abort()))   # a rede do mundo fixo (motor/mundo.py)
     for s in (js('base'), relogio(data)) + (tempo_mentira(data) if foto else ()) + tuple(scripts): c.add_init_script(s)
-    if letra != 1.0:
+    if letra != 1.0:   # MUNDO FIXO · a letra do celular ANTES de o app medir (motor/mundo.py): o que escreve direto na peça cresce no mesmo
+        c.add_init_script('(' + js('letra') + ')(' + repr(float(letra)) + ')')   # instante (js/letra.js); a página e o CSS chegam já crescidos
         def com_letra(r):
-            if r.request.resource_type != 'document': return r.fallback()
+            t = r.request.resource_type
+            if t not in ('document', 'stylesheet'): return r.fallback()
             resp = r.fetch(); h = resp.text()
-            k = h.find('</head>') if '</head>' in h else h.find('<body') if '<body' in h else h.find('>', h.rfind('rel="stylesheet"')) + 1 if 'rel="stylesheet"' in h else -1
-            if k <= 0: return r.fulfill(response=resp)   # não é página (ex.: version.json)   ↑ o fim do <head>: a tag, o começo do corpo, ou (o app não escreve as duas) depois da última folha de estilo
-            r.fulfill(response=resp, body=h[:k] + '<script>(' + js('letra') + ')(' + repr(float(letra)) + ')</script>' + h[k:])
+            r.fulfill(response=resp, body=mundo.letra_html(h, letra) if t == 'document' else mundo.letra_css(h, letra))
         c.route('http://localhost*/**', com_letra)
     pg = c.new_page()
     pg._argus_rede = 0   # pedidos a caminho (o tempo de mentira espera por eles: anda())
@@ -67,11 +68,11 @@ def pagina(pw, aparelho, navegador=None, escuro=None, lingua='pt-BR', reduzir_mo
 def pronta_para_foto(pg):
     """FOTO: o mesmo instante sempre (motor/js/foto.js — o mesmo código no Android emulado)."""
     pg.evaluate(js('foto'))
-def mundo_parado(pg):
-    """Confere que o que o Argus põe antes da página entrou (a base, o relógio e o sorteio): se um deles quebrar, a rodada para aqui
-    — nunca segue conferindo num mundo que anda."""
-    f = pg.evaluate("()=>[!!window.__argus,!!window.__argusRelogio,!!window.__argusSorte]")
-    if not all(f): raise SystemExit('o mundo parado do Argus não entrou na página (base, relógio, sorteio = %s)' % f)
+def mundo_parado(pg, letra=1.0, guardado=None):
+    """Confere o MUNDO FIXO desta abertura (motor/mundo.py: base, relógio, sorteio, letra, abertura limpa): se algo quebrou, a rodada
+    para aqui — nunca segue conferindo num mundo que anda."""
+    q = mundo.confere(pg, letra=letra, guardado=guardado)
+    if q: raise SystemExit('mundo fixo quebrado: ' + ' · '.join(q))
 def abre(pw, aparelho=aparelhos.DONO, tema='escuro', cenario='normal', sem_internet=False, data=loja.DATA, porta=None, navegador=None, antes=None, reduzir_movimento=None, scripts=(), letra=1.0, foto=False):
     """O APP. porta=None → o app de hoje (montado do código do commit atual); porta=N → uma cópia servida em N (ex.: a cópia de um esboço).
     navegador = um navegador já aberto (para abrir muitas vezes depressa); aí o que volta para fechar é só a aba (contexto).
@@ -80,9 +81,10 @@ def abre(pw, aparelho=aparelhos.DONO, tema='escuro', cenario='normal', sem_inter
     if porta is None: porta = porta_hoje()
     f, c, pg = pagina(pw, aparelho, navegador, escuro=(tema == 'escuro'), reduzir_movimento=reduzir_movimento, scripts=scripts, data=data, letra=letra, foto=foto)
     if antes: antes(pg)   # ex.: ligar a cobertura do código ANTES de o app carregar
+    guardado = None
     if cenario is not None:
         d = cenario if isinstance(cenario, dict) else loja.cenario(cenario)   # um cenário pelo nome, ou uma loja já pronta ({'ls','big'})
-        pg.goto('http://localhost:%d/version.json' % porta); pg.evaluate(loja.POE, [loja.CHAVE, d['ls'], d['big']])
+        pg.goto('http://localhost:%d/version.json' % porta); guardado = pg.evaluate(loja.POE, [loja.CHAVE, d['ls'], d['big']])
     pg.goto('http://localhost:%d/index.html#test' % porta)
     if foto:   # o app só anda quando o tempo de mentira anda: passo a passo até ele estar pronto (no máximo 20 s de mentira)
         for _ in range(200):
@@ -90,7 +92,7 @@ def abre(pw, aparelho=aparelhos.DONO, tema='escuro', cenario='normal', sem_inter
             anda(pg, PASSO_MS)
         else: raise SystemExit('o app não abriu com o tempo de mentira (20 s)')
     else: pg.wait_for_function('window.__LF', timeout=20000)
-    anda(pg, 1200); mundo_parado(pg)
+    anda(pg, 1200); mundo_parado(pg, letra=letra, guardado=guardado)
     if sem_internet:
         c.set_offline(True); pg.evaluate("()=>window.dispatchEvent(new Event('offline'))"); pg.wait_for_timeout(400)
     return f, pg

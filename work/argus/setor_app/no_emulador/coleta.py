@@ -4,7 +4,7 @@
 # o tempo com a loja cheia (abrir e cada toque), porque no celular o app é mais lento que no simulador de PC.
 import os, sys, json, re, time, subprocess, urllib.request, glob, datetime
 B = os.path.dirname(os.path.abspath(__file__)); ARG = os.path.dirname(os.path.dirname(B)); sys.path.insert(0, os.path.join(ARG, 'motor'))
-import websocket, loja, perigo, dedo, tempo
+import websocket, loja, perigo, dedo, tempo, mundo
 from js import js
 OUT, TEMA, LETRA = sys.argv[1], sys.argv[2], sys.argv[3]; os.makedirs(OUT, exist_ok=True)
 def adb(*a): return subprocess.run(['adb'] + list(a), capture_output=True, text=True).stdout
@@ -44,7 +44,7 @@ MAO = dedo.Mao(ev, lambda m, p: cdp(m, **p))   # o dedo de verdade no WebView do
 T0 = int(datetime.datetime.fromisoformat(loja.DATA).timestamp() * 1000)
 cdp('Page.enable')
 # sem internet de fora, como no simulador (o simulador recusa tudo que não é o próprio app): senão o app busca a cotação de verdade e os números mudam
-cdp('Network.enable'); cdp('Network.setBlockedURLs', urls=['*://*.*/*'])   # 'localhost' (o app) não tem ponto no nome e continua passando
+cdp('Network.enable'); cdp('Network.setBlockedURLs', urls=mundo.bloqueio_android())   # a rede do mundo fixo (motor/mundo.py)
 for s in (js('base'), js('relogio').replace('__T0__', str(T0))): cdp('Page.addScriptToEvaluateOnNewDocument', source=s)
 base = ev("()=>location.href.split('#')[0].split('?')[0]"); ORIGEM = ev("()=>location.origin")
 # o TEMPO DE MENTIRA da foto (dono 30/11 08:30; motor/js/tempo_mentira.js): entra só nas aberturas de FOTO; nas de tempo e toque, sai
@@ -70,7 +70,9 @@ def abre(cen, passos, foto=False):
     # o app buscou, a loja cheia das medidas de tempo, o que mudou com o dia — e isso vazava para a tela seguinte (APP 01/12: Câmbio,
     # Ajustes, Caixa, Reservas só no escuro, que é o tema das medidas). Apaga tudo da origem do app e põe a loja do retrato.
     cdp('Storage.clearDataForOrigin', origin=ORIGEM, storageTypes='all')
-    ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
+    guardado = ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
+    sujo = mundo.confere([True, True, True, 1], guardado=guardado)   # MUNDO FIXO: a abertura não começou limpa = a tela não vale
+    if sujo: PASSOS_ERRO.append(sujo[0]); return 0
     cdp('Page.navigate', url=base + '?b=%d#test' % N[0])
     if foto:   # o app só anda quando o tempo de mentira anda
         espera("()=>!!window.__argus&&!!window.__argusTempo")

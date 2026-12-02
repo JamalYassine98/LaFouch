@@ -1,0 +1,16 @@
+# ARGUS NOVO · Fase A5: o que o PLANTÃO (work/argus/plantao/) e a fila combinam. O ícone ao lado do relógio do Windows (Pausar ·
+# Pausar por 1 hora · Continuar) só escreve/apaga o arquivo de pausa; a fila (motor/fila.py) olha esse arquivo entre um item e outro:
+# o olho termina o item que está fazendo e para — continuar retoma de onde parou (nada se perde).
+import os, json, time
+from fila import ESTADO
+PAUSA = os.environ.get('ARGUS_PAUSA') or os.path.join(ESTADO, '..', 'pausa.json')   # no PC: a pausa mora na caixa (o ícone escreve lá)
+def pausado():
+    try: p = json.load(open(PAUSA))
+    except Exception: return False
+    if p.get('ate') and time.time() > p['ate']: os.remove(PAUSA); return False   # "Pausar por 1 hora" acabou
+    return True
+def pausa(horas=None):
+    os.makedirs(os.path.dirname(os.path.abspath(PAUSA)), exist_ok=True)
+    json.dump({'desde': time.time(), 'ate': time.time() + horas * 3600 if horas else None}, open(PAUSA, 'w'))
+def continua():
+    if os.path.exists(PAUSA): os.remove(PAUSA)

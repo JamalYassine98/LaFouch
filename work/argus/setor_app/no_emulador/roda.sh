@@ -1,6 +1,6 @@
 #!/bin/bash
 # ARGUS · setor App · roda NO GITHUB, dentro do Android emulado: tela do tamanho do celular do dono (Xiaomi 13T: 1221×2712, 3 pontos
-# por pixel = 407×904), tema $1 (claro|escuro) e as 3 letras do app (font_scale 1,0 · 1,15 · 1,3 — a letra de verdade do Android).
+# por pixel = 407×904), tema $1 (claro|escuro) e a letra 1× do app (font_scale 1,0; dono 01/12 21:01: as letras maiores são só do site).
 T=$1; APK=android/app/build/outputs/apk/debug/app-debug.apk; OUT=argus_android; mkdir -p $OUT
 A(){ timeout 90 adb "$@"; }
 sleep 45; A wait-for-device; for i in $(seq 1 40); do [ "$(A shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done; sleep 15
@@ -16,7 +16,7 @@ A shell pm grant com.lafouch.app android.permission.POST_NOTIFICATIONS
 A shell settings put global private_dns_mode hostname; A shell settings put global private_dns_specifier argus-sem-internet.invalid
 A logcat -G 16M; A logcat -c   # o registro inteiro da rodada (a trava abaixo lê os pedidos que saíram)
 if [ "$T" = escuro ]; then A shell cmd uimode night yes; else A shell cmd uimode night no; fi
-for L in 1.0 1.15 1.3; do
+for L in 1.0; do
   A shell settings put system font_scale $L
   A shell am force-stop com.lafouch.app; sleep 2
   for i in $(seq 1 12); do A shell am start -W -n com.lafouch.app/.MainActivity && break; sleep 8; done; sleep 12

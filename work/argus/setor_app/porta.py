@@ -6,7 +6,7 @@
 import os, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import anota, mapa, versao, conhecidos, relatorio, retrato, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
+import fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 def _etapa(E, nome, estado, itens=()):
     E.append({'etapa': nome, 'estado': estado, 'itens': list(itens)}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else ''), flush=True)
@@ -19,6 +19,11 @@ def modos_quer(completa):
     """Os modos do app que a rodada TEM de passar (o que não rodou vira "não conferido")."""
     return {(a, t, f) for a in (APARELHOS if completa else [aparelhos.DONO]) for t in modos.TEMAS for f in (modos.LETRAS if completa else [1.0])} | {'reduzir movimento', 'sem internet', 'bloqueio', 'biometria', 'erro ao salvar'}
 def modos_faltando(quer, rodou): return sorted(str(m) for m in quer - rodou)
+def _r(res, chave, vazio=None):
+    """O resultado de um item da fila: o que ele viu, ou a frase 'não conferido: …' (o item quebrou — vira FALHA de quem usa)."""
+    x = res.get(json.dumps(chave, ensure_ascii=False))
+    if x is None: return 'não conferido: o item não rodou (rodada pausada ou caiu — rode de novo, ela continua daqui)'
+    return x['resultado'] if x.get('ok') else x.get('erro', 'não conferido')
 def roda(modo='rapida', so_telas=None):
     completa = modo == 'completa'; E = []; t0 = time.time()
     from playwright.sync_api import sync_playwright
@@ -50,14 +55,23 @@ def roda(modo='rapida', so_telas=None):
         _etapa(E, 'retratos válidos (aprovação na lista viva)', 'FALHA' if inval else 'ok', ['%s: %s' % (x['id'], v) for x, v in P])
         if not apr: _etapa(E, 'retratos aprovados para conferir', 'FALHA', ['nenhuma retrato aprovado ainda (Parte 6)'])
         iguais, difs = set(), set()
-        # 3 comparador — antes, cada tela precisa ABRIR pelos passos do retrato; a que não abre é FALHA dela e sai das outras etapas
-        it = []; nao = [(pl, retrato.abre_ok(pw, pl)) for pl in apr]
-        it += ['%s: %s' % (pl['tela'], m) for pl, m in nao if m]; apr = [pl for pl, m in nao if not m]
+        # 3–6 A FILA (Argus novo, Fase A2/A3): cada tela em cada modo é um ITEM; até 8 olhos trabalham ao mesmo tempo (motor/fila.py)
+        #    e cada item pronto fica gravado com o commit — se a rodada cair, rodar de novo continua de onde parou. Os itens só
+        #    VEEM; o que é falha, aviso ou "do aprovado" é decidido aqui embaixo, como sempre.
+        com = selo.commit()[:12] + '-' + fila.versao_argus(); env = {'ARGUS_PORTA': str(abrir.porta_hoje())}   # o commit E o Argus que confere
+        F = lambda itens: fila.roda('app', com, itens, env=env, pausa=plantao.pausado)
+        r = F([(['abre', pl['id']], 'itens:abre_ok', [pl['id']]) for pl in apr])
+        nao = [(pl, _r(r, ['abre', pl['id']])) for pl in apr]
+        it = ['%s: %s' % (pl['tela'], m) for pl, m in nao if m]; apr = [pl for pl, m in nao if not m]
+        # o comparador primeiro (a rápida escolhe as telas dos toques e do medidor pelo que ele achar); o que mais quebrou antes vai na frente
+        apr = escolha.ordena('app', apr)
+        r = F([(['compara', pl['id'], tm], 'itens:comparador', [pl['id'], tm]) for pl in apr for tm in pl['temas']])
         for pl in apr:
-            for tema, D in compara.confere(pw, pl).items():
-                it += ['%s (%s): %s %s' % (pl['tela'], tema, a, b) for a, b, *_ in D]
-                if not D: iguais.add((pl['id'], tema))
-                else: difs.add((pl['id'], tema))
+            for tm in pl['temas']:
+                D = _r(r, ['compara', pl['id'], tm], [])
+                if isinstance(D, str): it.append('%s (%s): %s' % (pl['tela'], tm, D)); difs.add((pl['id'], tm)); continue
+                it += ['%s (%s): %s %s' % (pl['tela'], tm, a, b) for a, b, *_ in D]
+                (difs if D else iguais).add((pl['id'], tm))
         _etapa(E, 'comparador (app × retrato)', 'FALHA' if it else 'ok', it)
         # 3b o MAPA dos aprovados (docs/APP-MAPA.md §6): retrato com desvio D aberto guardou o erro de 26/11 — só AVISO aqui;
         #    a diferença dela continua FALHA acima até a ESBOCO conferir com o esboço e regravar o retrato (dono 29/11 15:07)
@@ -65,16 +79,19 @@ def roda(modo='rapida', so_telas=None):
         _etapa(E, 'desvios abertos no mapa dos aprovados', 'aviso' if av_m else 'ok', av_m)
         REL = os.path.join('/tmp/argus/relatorio', 'app'); fotos = []   # relatório: foto marcada de cada tela diferente (hoje × retrato)
         for pl in apr:
-            for tm in [t for (i, t) in sorted(difs) if i == pl['id']][:2]:
+            for tm in [t for (i_, t) in sorted(difs) if i_ == pl['id']][:2]:
                 f, _ = relatorio.tela(pw, pl, tm, REL, navegador=nav)
                 if f: fotos.append(f)
         if fotos: _etapa(E, 'relatório: fotos marcadas (hoje × retrato)', 'aviso', fotos)
-        # 4 toques — na RÁPIDA (a cada passo): as telas que o comparador achou diferentes + 3 outras que giram por dia (todas
-        # passam em ~9 dias); na COMPLETA, todas (28/11: com os 26 retratos a rápida não cabia nos 10 min)
-        dia = int(time.time() // 86400); giro = [pl for k, pl in enumerate(apr) if (k - dia * 3) % len(apr) < 3] if apr else []
-        apr_t = apr if completa else [pl for pl in apr if any(i == pl['id'] for i, _ in difs)] + [pl for pl in giro if not any(i == pl['id'] for i, _ in difs)]
+        # 4 toques — na RÁPIDA (escolha inteligente, A4): as telas que o commit mexeu + as que o comparador achou diferentes + 3 que
+        #   giram por dia; na COMPLETA, todas
+        apr_t = apr if completa else escolha.rapida('app', apr, difs)
+        r = F([(['toques', pl['id']], 'itens:toques_da_tela', [pl['id']]) for pl in apr_t])
         it = []
-        for pl in apr_t: it += ['%s: %s%s %s' % (pl['tela'], conhecidos.CONHECIDO if conhecidos.tem(pl, 'toques', a, b) else '', a, b) for a, b in toques.confere(pw, pl)]
+        for pl in apr_t:
+            T = _r(r, ['toques', pl['id']], [])
+            if isinstance(T, str): it.append('%s: %s' % (pl['tela'], T)); continue
+            it += ['%s: %s%s %s' % (pl['tela'], conhecidos.CONHECIDO if conhecidos.tem(pl, 'toques', a, b) else '', a, b) for a, b in T]
         av = [x for x in it if toques.APROVADO in x or conhecidos.CONHECIDO in x]; it = [x for x in it if toques.APROVADO not in x and conhecidos.CONHECIDO not in x]
         _etapa(E, 'toques (ligações e regras)', 'FALHA' if it else 'ok', it)
         vids = []   # relatório: vídeo (MP4) de cada botão que falhou, com o dedo de verdade
@@ -85,53 +102,44 @@ def roda(modo='rapida', so_telas=None):
                 if v and v not in vids: vids.append(v)
         if vids: _etapa(E, 'relatório: vídeos dos toques que falharam', 'aviso', vids)
         if av: _etapa(E, 'toques: regra × aprovado (o dono decide; não trava)', 'aviso', av)
-        # 5 medidor nos modos do app: aparelhos × claro/escuro × 3 letras; onde o app é igual ao retrato, o achado é do APROVADO
-        fal, conf = [], []; rodou = set()
-        # o que aparece igual no modo do retrato (celular do dono, letra 1×) e o app é igual ao retrato = está no APROVADO; nos outros
-        # modos, o MESMO achado (mesma regra, mesma peça) também é do aprovado — só o que é novo naquele modo é falha
-        base = set()
-        for pl in apr_t:
-            tela = retrato.tela_de(pl)
-            for apar in (APARELHOS if completa else [aparelhos.DONO]):
-                for tema in modos.TEMAS:
-                    for f in (modos.LETRAS if completa else [1.0]):
-                        b, pg = retrato._abre_tela(pw, tela, tema, None, aparelho=apar, navegador=nav, letra=f)
-                        rodou.add((apar, tema, f))
-                        for x in familia.mede_tela('%s · %s · %s · letra %s' % (pl['tela'], apar, tema, f), pg.evaluate(familia.COLETA)):
-                            txt = '%s · %s · %s %s' % (x[1], x[0], x[2], x[3] if len(x) > 3 else ''); k = (pl['id'], tema, x[0], x[2], x[3] if len(x) > 3 else '')
-                            if (pl['id'], tema) in iguais and apar == aparelhos.DONO and f == 1.0: base.add(k); conf.append(txt)
-                            elif k in base: conf.append(txt)
-                            elif conhecidos.tem(pl, 'medidor', x[0], x[2], x[3] if len(x) > 3 else ''): conf.append(conhecidos.CONHECIDO + txt)
-                            else: fal.append(txt)
-                        b.close()
-        # outros modos do app: reduzir movimento, sem internet, com PIN e com biometria
-        for pl in apr_t:
-            tela = retrato.tela_de(pl)
-            b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav, reduzir_movimento=True)
-            for x in familia.mede_tela('%s · reduzir movimento' % pl['tela'], pg.evaluate(familia.COLETA), True):
-                if x[0].startswith('mexe'): (conf.append(conhecidos.CONHECIDO + '%s · %s · %s' % (x[1], x[0], x[2])) if conhecidos.tem(pl, 'modos', 'reduzir', x[0], x[2]) else fal.append('%s · %s · %s' % (x[1], x[0], x[2])))
-            b.close(); rodou.add('reduzir movimento')
-            b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav, sem_internet=True)
-            for x in familia.mede_tela('%s · sem internet' % pl['tela'], pg.evaluate(familia.COLETA)):
-                if (pl['id'], x[0], x[2]) in {(pl['id'], k[2], k[3]) for k in base}: continue
-                (conf.append(conhecidos.CONHECIDO + '%s · %s · %s' % (x[1], x[0], x[2])) if conhecidos.tem(pl, 'modos', 'sem internet', x[0], x[2]) else fal.append('%s · %s · %s' % (x[1], x[0], x[2])))
-            b.close(); rodou.add('sem internet')
-        for cen, scripts in (('bloqueio', ()), ('biometria', (modos.BIO,))):
-            b, pg = abrir.abre(pw, navegador=nav, cenario=cen, scripts=scripts)
-            trav = pg.evaluate("()=>!document.getElementById('lockScr').hidden")
-            if cen == 'bloqueio':
-                for k in loja.PIN: dedo.toca_sel(pg, '#pinKb [data-k="%s"]' % k); pg.wait_for_timeout(120)
-            else: dedo.toca_sel(pg, '#pinKb .pkBio')
-            pg.wait_for_timeout(2500); ab = pg.evaluate("()=>document.getElementById('lockScr').hidden"); b.close(); rodou.add(cen)
-            if not (trav and ab): fal.append('%s: o app %s' % ('com PIN' if cen == 'bloqueio' else 'com biometria', 'não abriu travado' if not trav else 'não destravou'))
-        # estados (regra 17): o aparelho recusa guardar → o app TEM de avisar, e o aviso é igual em todas as telas
+        # 5 medidor nos modos do app (aparelhos × claro/escuro × letra 1×) e os outros modos (reduzir movimento, sem internet, erro ao
+        #   salvar, PIN, biometria) — tudo na fila. Onde o app é igual ao retrato, o achado é do APROVADO (mesma regra, mesma peça)
+        fal, conf = [], []; rodou = set(); base = set()
+        MD = [(pl, apar, tema, f) for pl in apr_t for apar in (APARELHOS if completa else [aparelhos.DONO]) for tema in modos.TEMAS for f in (modos.LETRAS if completa else [1.0])]
+        OM = [(pl, m) for pl in apr_t for m in ('reduzir movimento', 'sem internet')] + [(pl, 'erro ao salvar') for pl in apr]
+        r = F([(['medidor', pl['id'], apar, tema, f], 'itens:medidor', [pl['id'], apar, tema, f]) for pl, apar, tema, f in MD] +
+              [(['modo', pl['id'], m], 'itens:outro_modo', [pl['id'], m]) for pl, m in OM] +
+              [(['trava', cen], 'itens:trava', [cen]) for cen in ('bloqueio', 'biometria')])
+        # o modo do retrato (celular do dono, letra 1×) primeiro: o que ele acha numa tela igual ao retrato é a BASE do aprovado
+        for pl, apar, tema, f in sorted(MD, key=lambda m: not (m[1] == aparelhos.DONO and m[3] == 1.0)):
+            X = _r(r, ['medidor', pl['id'], apar, tema, f], [])
+            if isinstance(X, str): fal.append('%s · %s · %s · letra %s: %s' % (pl['tela'], apar, tema, f, X)); continue
+            rodou.add((apar, tema, f))
+            for x in X:
+                txt = '%s · %s · %s %s' % (x[1], x[0], x[2], x[3] if len(x) > 3 else ''); k = (pl['id'], tema, x[0], x[2], x[3] if len(x) > 3 else '')
+                if (pl['id'], tema) in iguais and apar == aparelhos.DONO and f == 1.0: base.add(k); conf.append(txt)
+                elif k in base: conf.append(txt)
+                elif conhecidos.tem(pl, 'medidor', x[0], x[2], x[3] if len(x) > 3 else ''): conf.append(conhecidos.CONHECIDO + txt)
+                else: fal.append(txt)
         est = {}
-        for pl in apr:
-            tela = retrato.tela_de(pl)
-            b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav, scripts=(modos.ERRO_SALVAR,))
-            pg.evaluate("()=>{try{__LF.salvarAgora()}catch(e){}}"); pg.wait_for_timeout(1500); d = pg.evaluate(familia.COLETA); b.close(); rodou.add('erro ao salvar')
-            if not d['estados']: fal.append('%s · erro ao salvar: o app não avisa nada' % pl['tela'])
-            est[pl['tela'] + ' (erro ao salvar)'] = d
+        for pl, m in OM:
+            X = _r(r, ['modo', pl['id'], m], [])
+            if isinstance(X, str): fal.append('%s · %s: %s' % (pl['tela'], m, X)); continue
+            rodou.add(m)
+            if m == 'erro ao salvar':
+                if not X['estados']: fal.append('%s · erro ao salvar: o app não avisa nada' % pl['tela'])
+                est[pl['tela'] + ' (erro ao salvar)'] = X; continue
+            for x in X:
+                if m == 'reduzir movimento':
+                    if x[0].startswith('mexe'): (conf.append(conhecidos.CONHECIDO + '%s · %s · %s' % (x[1], x[0], x[2])) if conhecidos.tem(pl, 'modos', 'reduzir', x[0], x[2]) else fal.append('%s · %s · %s' % (x[1], x[0], x[2])))
+                else:
+                    if (pl['id'], x[0], x[2]) in {(pl['id'], k[2], k[3]) for k in base}: continue
+                    (conf.append(conhecidos.CONHECIDO + '%s · %s · %s' % (x[1], x[0], x[2])) if conhecidos.tem(pl, 'modos', 'sem internet', x[0], x[2]) else fal.append('%s · %s · %s' % (x[1], x[0], x[2])))
+        for cen in ('bloqueio', 'biometria'):
+            T = _r(r, ['trava', cen], {})
+            if isinstance(T, str): fal.append('%s: %s' % (cen, T)); continue
+            rodou.add(cen)
+            if not (T['travou'] and T['abriu']): fal.append('%s: o app %s' % ('com PIN' if cen == 'bloqueio' else 'com biometria', 'não abriu travado' if not T['travou'] else 'não destravou'))
         fal += ['%s · %s · %s %s' % (x[1], x[0], x[2], x[3]) for x in familia.familia_inteira(est) if x[0].startswith('família: estado')]
         _etapa(E, 'medidor de família nos modos do app', 'FALHA' if fal else 'ok', fal)
         # modo da lista que não rodou = não conferido (trava)
@@ -139,22 +147,21 @@ def roda(modo='rapida', so_telas=None):
         falta = modos_faltando(quer, rodou)
         _etapa(E, 'todos os modos da lista rodaram', 'FALHA' if (falta and apr) else 'ok', ['não conferido: ' + m for m in falta] if apr else ['sem retratos aprovados'])
         if conf: _etapa(E, 'regra × aprovado (o dono decide; não trava)', 'aviso', conf)
-        # 6 tempo com a loja cheia
+        # 6 tempo com a loja cheia (na fila também)
+        r = F([(['tempo', pl['id']], 'itens:tempo_da_tela', [pl['id']]) for pl in apr])
         it = []; av_t = []
         for pl in apr:
-            tela = dict(retrato.tela_de(pl), cenario='cheio')
-            t = time.time(); b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav); ab = (time.time() - t) * 1000
-            n = len(pg.evaluate(retrato.TOCAVEIS)); soz = tempo.muda_sozinha(pg); b.close()
-            if ab > tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500: it.append('%s: abrir com a loja cheia levou %d ms' % (pl['tela'], ab))
+            T = _r(r, ['tempo', pl['id']], None)
+            if isinstance(T, str) or T is None: it.append('%s: tempo %s' % (pl['tela'], T or 'não conferido')); continue
+            if T['abrir_ms'] > tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500: it.append('%s: abrir com a loja cheia levou %d ms' % (pl['tela'], T['abrir_ms']))
+            soz = T['sozinha']
             if soz > tempo.SOZINHA_MAX and conhecidos.tem(pl, 'tempo', 'muda sozinha'): av_t.append('%s: %sa tela muda sozinha sem parar (%d/s)' % (pl['tela'], conhecidos.CONHECIDO, soz)); continue
             if soz > tempo.SOZINHA_MAX: it.append('%s: a tela muda sozinha sem parar (%d mudanças em 1 s, parada) — laço; tempos de toque não conferidos' % (pl['tela'], soz)); continue
-            for i in range(n):
-                l = (pl.get('ligacoes') or [{}] * n)[i] if i < len(pl.get('ligacoes') or []) else {}
-                if l.get('faz', '').startswith('não tocado'): continue
-                b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav); ms = tempo.toque_ms(pg, i); b.close()
-                if ms >= 15000: it.append('%s: toque em "%s": a tela não parou de mudar em 15 s (limite %d ms)' % (pl['tela'], (l.get('nome') or str(i))[:30], tempo.TOQUE_MS))
-                elif ms > tempo.TOQUE_MS: it.append('%s: toque em "%s" levou %d ms (limite %d)' % (pl['tela'], (l.get('nome') or str(i))[:30], ms, tempo.TOQUE_MS))
+            for nome, ms in T['toques']:
+                if ms >= 15000: it.append('%s: toque em "%s": a tela não parou de mudar em 15 s (limite %d ms)' % (pl['tela'], nome[:30], tempo.TOQUE_MS))
+                elif ms > tempo.TOQUE_MS: it.append('%s: toque em "%s" levou %d ms (limite %d)' % (pl['tela'], nome[:30], ms, tempo.TOQUE_MS))
         _etapa(E, 'tempo com a loja cheia', 'FALHA' if it else 'ok', it + av_t)
+        escolha.anota('app', com, apr, difs)   # o que quebrou nesta rodada vai na frente da próxima
         # 7 mapa e código morto (completa)
         if completa:
             X = explorador.explora(pw, profundidade=2, max_toques=400)
