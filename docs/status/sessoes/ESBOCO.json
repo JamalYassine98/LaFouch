@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa e Esboços no celular remontados com o conserto do 12",
+ "arquivos": [
+  "work/argus/esbocos/mesa-lab",
+  "work/argus/esbocos/esboco-no-celular"
+ ],
  "ultimas": [
   {
    "t": 1796235986.468142,
