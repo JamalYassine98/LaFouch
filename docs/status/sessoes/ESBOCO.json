@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus nuvem sem o dono: workflow stella-argus (conta do teste sem chave)",
+ "arquivos": [
+  ".github/workflows/stella-argus.yml",
+  "work/argus/nuvem/acompanha.sh"
+ ],
  "ultimas": [
   {
    "t": 1796226135.4143486,
