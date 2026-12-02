@@ -74,3 +74,15 @@ mostrada.
 - 08:38 (dono): a casa na nuvem é de TODA a colmeia S.T.E.L.L.A, não só do Argus — um repositório de imagens "stella" e um trabalho
   "stella-<robô>" para cada um (o Argus é o primeiro); a presença ao vivo (B2) já vale para todos; o cérebro dos outros robôs
   (Titan, Semp…) fica com a NUVEM (functions/), como já estava.
+
+## 02/12 11:29 — a caixa do Argus É a entrada da Stella (dono: "antes disso não devíamos atualizar a central Stella para a recepção do Argus?")
+A caixa comum (B1) e a central Stella (aprovada como representação 11:20; proposta de central real 11:22–11:27) são UMA coisa só:
+- `stella/entrada` (nuvem): onde TODO robô entrega o que tem a dizer — o Argus entrega cada resultado de conferência (feita, sem selo,
+  falha, atenção) como um aviso {robo:'argus', tipo: normal|atencao|urgente, texto, quando, de onde: pc|nuvem, link do relatório}.
+- `stella/pedidos`: as ordens do dono e das sessões para cada robô (ex.: "Argus, confere o app") — o PC e a nuvem leem daqui.
+- `stella/presenca`: quem está de pé, ao vivo (B2) — vale para os seis.
+- A Stella (programa na nuvem, NUVEM): junta repetidos, ordena por urgência e entrega ao dono (Mesa, Sala, celular), guardando o histórico.
+- A Mesa de comando desenha exatamente esse caminho: o ponto que sai do robô = a entrega na entrada; a mesa central = a entrada;
+  o feixe e a absorção = a Stella processando; o orbe = o aviso guardado.
+O plantão do PC deixa a caixa `D:\Argus\caixa` como cópia local (reserva física); a de verdade é a da Stella.
+Ordem: primeiro só o Argus (o mais pronto) → depois o Titan → os outros quando virarem IA.
