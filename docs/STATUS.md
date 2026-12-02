@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| ESBOCO | Conserto do 12 do sino (montável v642) + retrato 11 | work/argus/esbocos/notif-lida-ao-abrir, work/argus/retratos/app/app-pendencias-notif.json |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

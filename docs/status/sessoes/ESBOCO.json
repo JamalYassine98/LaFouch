@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Conserto do 12 do sino (montável v642) + retrato 11",
+ "arquivos": [
+  "work/argus/esbocos/notif-lida-ao-abrir",
+  "work/argus/retratos/app/app-pendencias-notif.json"
+ ],
  "ultimas": [
   {
    "t": 1796235518.3231,
