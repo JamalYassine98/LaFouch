@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus nuvem: Chromium sem /dev/shm + vigia de silêncio (mostra onde travou)",
+ "arquivos": [
+  "work/kit/sim.py",
+  "work/argus/motor/montagem.py"
+ ],
  "ultimas": [
   {
    "t": 1796229484.9443,
