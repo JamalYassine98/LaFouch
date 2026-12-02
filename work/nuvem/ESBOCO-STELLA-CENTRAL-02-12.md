@@ -87,6 +87,7 @@ https://firebase.google.com/docs/firestore/quotas
   Texto original da pergunta:
 - **D1 · Robôs do app:** como o Titan e as pendências moram no app, que usa o seu login, recomendo aceitar que o login do dono entregue
   em nome desses robôs (`de_onde: app`). A alternativa (um login por robô dentro do mesmo celular) não protege mais nada e complica.
+- **D2 · RESPONDIDO pelo dono 02/12 11:57: sim** (silêncio do app; o urgente da noite aparece na reunião). Texto original:
 - **D2 · Madrugada e manhã:** recomendo que "madrugada" seja o mesmo silêncio por horário que o app já tem em Ajustes > Avisos de pedidos
   (um lugar só; se estiver desligado, vale 22:00 a 07:00). O urgente da noite aparece na reunião quando você abre o app: é grátis e não
   precisa de tarefa agendada nova. A alternativa, apitar às 07:00, usa mais uma tarefa agendada (3 grátis por conta de cobrança).
