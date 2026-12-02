@@ -3040,9 +3040,11 @@ async def main():
               const a = S.notifs.map(x => x.t);
               L.setView('notif'); const txt = document.getElementById('v-notif').innerText; const bolinha = document.getElementById('sino').textContent;
               poe([5620, 5625, 5618, 5630, 5640, 5655, 5650]); L.render();
-              return [a, txt.includes('Margem da loja'), S.notifs.length, S.notifs.every(x => x.lida), bolinha]; }""")
+              // o aviso que chega com Pendências aberta fica por ler até sair e voltar (o "lido" é ao ABRIR a tela: AO_ABRIR.notif)
+              const novo = S.notifs.filter(x => !x.lida).length; L.setView('inicio'); L.setView('notif');
+              return [a, txt.includes('Margem da loja'), S.notifs.length, S.notifs.every(x => x.lida), bolinha, novo]; }""")
             total += 1
-            ok = len(r[0]) == 1 and 'subiu' in r[0][0] and r[1] and r[2] == 2 and r[3] and not pg.erros
+            ok = len(r[0]) == 1 and 'subiu' in r[0][0] and r[1] and r[2] == 2 and r[3] and r[5] == 1 and not pg.erros
             print(('  ok  ' if ok else ' FALHA ') + 'notificações: margem sobe e volta, avisos na aba')
             if not ok: falhas.append('notificacoes'); print('        veio', r, pg.erros)
             await pg.close()
