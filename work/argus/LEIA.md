@@ -186,7 +186,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
 - A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), plantao/icone.ps1 (ícone ao lado do relógio: Pausar · Pausar por
   1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar), plantao/instalar-argus.bat + instalar_wsl.sh (dois cliques).
-  A caixa de entrada, por enquanto, é a pasta Downloads\argus-caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
+  A caixa de entrada, por enquanto, é a pasta D:\Argus\caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
   pausa.json; estado.json). A da nuvem de testes espera a sessão NUVEM (as regras são dela, regra 1b). O commit pedido é montado numa
   pasta própria (git worktree) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/plantao.py = a pausa.
 - A6 ESCADA DE IA — motor/escada.py: PC (Ollama qwen3-vl:8b) → Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com

@@ -3,7 +3,7 @@
 # e dá ao dono: Pausar · Pausar por 1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar o Argus.
 # Pausar só escreve a pausa na caixa: o olho termina o item que está fazendo e para; Continuar retoma de onde parou.
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-$Caixa = Join-Path $env:USERPROFILE 'Downloads\argus-caixa'
+$Caixa = 'D:\Argus\caixa'   # no D: o C do dono é apertado e os relatórios têm fotos e vídeos
 $Pausa = Join-Path $Caixa 'pausa.json'
 $Estado = Join-Path $Caixa 'estado.json'
 New-Item -ItemType Directory -Force -Path (Join-Path $Caixa 'pedidos') | Out-Null

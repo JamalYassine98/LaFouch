@@ -3,7 +3,7 @@
 # Pega o pedido, confere com a força do PC (os olhos em paralelo da fila) e devolve o RESULTADO na mesma caixa. PC desligado ou
 # pausado = o pedido espera. Pausar/continuar: o ícone ao lado do relógio (plantao/icone.ps1) escreve/apaga a pausa na caixa.
 #
-# A CAIXA, por enquanto, é uma pasta do PC (Downloads\argus-caixa): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
+# A CAIXA, por enquanto, é uma pasta do PC (D:\Argus\caixa): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
 # pedido ali, e o dono também (ícone: "Conferir o app agora"). A caixa na NUVEM DE TESTES (aprovada 00:59, para a Sala e o celular)
 # precisa das regras do Firestore, que são da sessão NUVEM (regra 1b) — quando ela existir, esta pasta vira só a cópia local.
 #

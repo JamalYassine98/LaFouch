@@ -4,7 +4,8 @@ title Instalar o Argus de plantao
 rem ARGUS - instalador do plantao (Fase A5, aprovada pelo dono 02/12 00:59). Dois cliques: instala o Argus novo no Ubuntu (WSL),
 rem poe o icone ao lado do relogio e faz ele ligar junto com o Windows. Nao pede nenhuma senha nem chave.
 set "AQUI=%~dp0"
-set "CAIXA=%USERPROFILE%\Downloads\argus-caixa"
+rem a caixa de entrada mora no D (o C do dono e apertado; os relatorios tem fotos e videos)
+set "CAIXA=D:\Argus\caixa"
 echo.
 echo  Instalando o Argus de plantao... (uns 5 a 10 minutos na primeira vez)
 echo.
