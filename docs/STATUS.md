@@ -201,6 +201,7 @@
 - **97-frases-dos-cartoes** — pendente — estudar depois (dono 24/11 00:37)
 - **98-carrinho-simples** — aprovado 23/11 13:37 (v6) — espera o 'implementar'
 - **99-lucro-kit-realista** — 99b v2 aprovado · do 99d v2 só a contagem e 'Kit de Natal na caixa' (aprovado 13:47); janela superada pelo 103 · 99a cancelado (cartão de luxo no 98 v6)
+- **app-so-escuro** — decidido pelo dono 02/12 09:39 — o app fica só com o tema escuro; falta o esboço montável (Ajustes sem Tema) e o 'implementar'
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-nuvem** — Fase B APROVADA 02/12 07:16 — subindo o stella-argus para o Google (Cloud Shell do dono)
 - **argus-porta-app** — SEM SELO · completa · 2026-12-01 19:11 · 1 falha(s) · 401.3 min · commit 8a8d09740 · passou do limite de 30 min
