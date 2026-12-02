@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Aprovado: esboços no celular (guardar + Fila)",
+ "arquivos": [
+  "docs/APP-MAPA.md"
+ ],
  "ultimas": [
   {
    "t": 1796230683.5512033,
@@ -44,5 +46,5 @@
    "r": "modo visita + digital aprovados: guardado (mapa, memória, lista viva), Fila, recado à NUVEM"
   }
  ],
- "leu": 1796232350.5917647
+ "leu": 1796235482.0834463
 }
