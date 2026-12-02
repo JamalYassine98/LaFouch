@@ -33,3 +33,9 @@ normal (a dele) / atenção (amarelo, o Argus) / urgente (vermelho, o Titan) · 
 - SEIS ORBES, um por robô, na cor dele, nos três anéis: quando a Stella compila o dado de um robô, o orbe dele acende, cresce e dá um
   impulso; fora do ar = cinza e parado (a Laulinet); urgência = halo vermelho (o Titan).
 - A fila ficou com 1,15 s entre envios; cada fase cabe antes da próxima (nunca dois no feixe nem na compilação ao mesmo tempo).
+
+## v6 (dono 10:23)
+- Mais calmo: o ciclo tem 16 s (antes 8); cada dado leva 2 s na linha, a lente toma a cor em 0,4 s, o fluxo sobe em 0,8 s.
+- A compilação vai até o FIM (a faixa chega ao topo antes de sumir): as fases são independentes e cada uma cabe nos 2,3 s até a próxima.
+- Sem o "salto" do orbe: ele nunca pula nem cresce de repente — brilha devagar e o ANEL por onde ele passa acende na cor dele enquanto
+  a Stella o ouve, depois apaga suave.

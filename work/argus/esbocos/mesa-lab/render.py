@@ -50,4 +50,4 @@ def variantes():
     o.save(S / 'variantes_ab.jpg', quality=88); print(S / 'variantes_ab.jpg')
 
 if __name__ == '__main__':
-    {'variantes': lambda: variantes(), 'foto': foto, 'video': lambda: video(float(sys.argv[2]) if len(sys.argv) > 2 else 8)}[sys.argv[1]]()
+    {'variantes': lambda: variantes(), 'foto': foto, 'video': lambda: video(float(sys.argv[2]) if len(sys.argv) > 2 else 16)}[sys.argv[1]]()
