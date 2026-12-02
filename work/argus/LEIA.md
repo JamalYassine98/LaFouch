@@ -178,7 +178,10 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   cada item gravado na hora em ~/.argus/rodadas/<setor>/<commit>-<versão do Argus>/ (fora do projeto); rodar de novo no mesmo commit e
   com o mesmo Argus pula o feito; item que quebra = "não conferido" (nunca "igual"); navegador do olho que cai é aberto de novo;
   progresso.json para a Sala. setor_app/itens.py = o trabalho de cada item (só VÊ); setor_app/porta.py junta e decide como antes.
-  Prova: provas/parteA2_fila.py 10/10.
+  O tempo com a loja cheia: um item para abrir cada tela e UM ITEM POR TOQUE (uma tela com muitos botões, como Vendas, prendia um olho
+  sozinho por mais de 20 min). Prova: provas/parteA2_fila.py 10/10; porta rápida de ponta a ponta pela fila (02/12, 2 olhos aqui).
+- Palavra aposentada (limpeza.APOSENTADAS): só a palavra inteira "planta(s)" — "plantão" e "plantados" são outras palavras (11d 5/5).
+- Provas antigas que esperavam a letra 1,3× do app passaram para 1× (parte6 14/14; dono 01/12 21:01).
 - A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.
   Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
 - A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), plantao/icone.ps1 (ícone ao lado do relógio: Pausar · Pausar por

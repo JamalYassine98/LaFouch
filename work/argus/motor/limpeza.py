@@ -125,7 +125,8 @@ import subprocess
 # ============ 7. PALAVRAS APOSENTADAS (dono 30/11 09:16): a palavra velha virou RETRATO (a tela como está) e PROJETO (o esboço aprovado) ============
 # Nenhuma volta no que é VIVO (o Argus, as regras, o mapa, a Fila, as ferramentas e os workflows). A história fica como foi escrita
 # (lista viva, memória, recados, work/sNNN, obsoletos). A sessão também mudou de nome: RETRATOS (dono 30/11 14:26).
-APOSENTADAS = [(re.compile(r'[Pp]lanta|PLANTA'), 'a palavra velha → retrato / projeto (dono 30/11 09:16)')]   # [aposentada]: a única linha que pode escrevê-la
+APOSENTADAS = [(re.compile(r'(?<![A-Za-zÀ-ú])(?:[Pp]lantas?|PLANTAS?)(?![A-Za-zÀ-ú])'), 'a palavra velha → retrato / projeto (dono 30/11 09:16)')]   # [aposentada]: a única linha que pode escrevê-la
+# só a PALAVRA inteira (e o plural): "plantão" (o Argus de plantão, 02/12) e "plantados" (defeitos plantados) são outras palavras
 VIVO = ['work/argus', 'CLAUDE.md', 'docs/APP-MAPA.md', 'docs/status/cabecalho.md', 'docs/status/fila', 'docs/SITE-COMO-FUNCIONA.md', 'tools', '.github']
 HISTORIA = ('work/obsoletos/',)
 TEXTO = ('.py', '.js', '.mjs', '.md', '.json', '.yml', '.yaml', '.sh', '.txt', '.html', '.css', '.bat')

@@ -59,17 +59,19 @@ def trava(pw, nav, cenario):
     finally: b.close()
 
 
-def tempo_da_tela(pw, nav, pid):
-    """Com a loja cheia: quanto leva para abrir, se a tela muda sozinha sem parar, e o tempo de cada toque."""
+def tempo_abre(pw, nav, pid):
+    """Com a loja cheia: quanto leva para abrir, se a tela muda sozinha sem parar, e QUAIS toques medir (cada toque vira o seu
+    item, tempo_toque — uma tela com muitos botões não prende um olho sozinha)."""
     pl = retrato_de(pid); tela = dict(retrato.tela_de(pl), cenario='cheio')
     t = time.time(); b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav); ab = (time.time() - t) * 1000
     n = len(pg.evaluate(retrato.TOCAVEIS)); soz = tempo.muda_sozinha(pg); b.close()
-    out = {'abrir_ms': ab, 'sozinha': soz, 'toques': []}
-    if soz > tempo.SOZINHA_MAX: return out   # laço: os tempos de toque não conferem nada (uma causa, um achado)
     lig = pl.get('ligacoes') or []
-    for i in range(n):
-        l = lig[i] if i < len(lig) else {}
-        if l.get('faz', '').startswith('não tocado'): continue
-        b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav); ms = tempo.toque_ms(pg, i); b.close()
-        out['toques'].append([l.get('nome') or str(i), ms])
-    return out
+    toques = [[i, (lig[i] if i < len(lig) else {}).get('nome') or str(i)] for i in range(n) if not (lig[i] if i < len(lig) else {}).get('faz', '').startswith('não tocado')]
+    return {'abrir_ms': ab, 'sozinha': soz, 'toques': [] if soz > tempo.SOZINHA_MAX else toques}   # laço: os toques não conferem nada
+
+
+def tempo_toque(pw, nav, pid, i):
+    pl = retrato_de(pid); tela = dict(retrato.tela_de(pl), cenario='cheio')
+    b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav)
+    try: return tempo.toque_ms(pg, i)
+    finally: b.close()

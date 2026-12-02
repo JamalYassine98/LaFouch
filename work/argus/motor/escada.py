@@ -116,6 +116,6 @@ def olha(diferenca, foto_hoje, foto_retrato, ate=None):
                     return {'veredito': v, 'certeza': ct, 'motivo': r.get('motivo', ''), 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
                 caminho.append('%s: %s (certeza %.2f) — sobe' % (d['nome'], v or 'resposta sem veredito', ct))
             except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e))
-            except (ValueError, KeyError) as e: caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
+            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
         if ate and d['nome'] == ate: break
     return {'veredito': 'nao_sei', 'certeza': 0, 'motivo': 'nenhum degrau resolveu — fica para o dono olhar', 'degrau': None, 'caminho': caminho}

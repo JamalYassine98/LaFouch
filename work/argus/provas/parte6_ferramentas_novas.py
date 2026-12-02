@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     ok('onde nasceu: aponta a versão que refez Preços (v635, 591d7b2e8)', bool(v) and v.startswith('591d7b2e'), 'nasceu em %s · antes: %s' % (v, ant))
     nav.close()
 # 7 modo que não rodou = não conferido
-q = porta.modos_quer(True); r = set(q); r.discard('biometria'); r.discard(('PC 1440', 'claro', 1.3))
-ok('modo da lista que não rodou aparece como "não conferido"', porta.modos_faltando(q, r) == sorted(["('PC 1440', 'claro', 1.3)", 'biometria']), str(porta.modos_faltando(q, r)))
+q = porta.modos_quer(True); r = set(q); r.discard('biometria'); r.discard(('PC 1440', 'claro', 1.0))   # o app só tem a letra 1× (dono 01/12 21:01)
+ok('modo da lista que não rodou aparece como "não conferido"', porta.modos_faltando(q, r) == sorted(["('PC 1440', 'claro', 1.0)", 'biometria']), str(porta.modos_faltando(q, r)))
 json.dump(R, open('/tmp/argus_p6.json', 'w'), ensure_ascii=False, indent=1)
 print('\n%d de %d ok' % (sum(1 for x in R if x[1]), len(R)))

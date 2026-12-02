@@ -6,7 +6,7 @@
 import os, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, compara, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, loja, emulador, dedo, seguranca
+import fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 def _etapa(E, nome, estado, itens=()):
     E.append({'etapa': nome, 'estado': estado, 'itens': list(itens)}); print(('%-14s' % estado) + nome + ('  (%d)' % len(itens) if itens else ''), flush=True)
@@ -148,16 +148,20 @@ def roda(modo='rapida', so_telas=None):
         _etapa(E, 'todos os modos da lista rodaram', 'FALHA' if (falta and apr) else 'ok', ['não conferido: ' + m for m in falta] if apr else ['sem retratos aprovados'])
         if conf: _etapa(E, 'regra × aprovado (o dono decide; não trava)', 'aviso', conf)
         # 6 tempo com a loja cheia (na fila também)
-        r = F([(['tempo', pl['id']], 'itens:tempo_da_tela', [pl['id']]) for pl in apr])
+        r = F([(['tempo', pl['id']], 'itens:tempo_abre', [pl['id']]) for pl in apr])
+        T0 = {pl['id']: _r(r, ['tempo', pl['id']], None) for pl in apr}
+        r2 = F([(['toque', pid, i], 'itens:tempo_toque', [pid, i]) for pid, T in T0.items() if isinstance(T, dict) for i, _ in T['toques']])   # cada toque é um item
         it = []; av_t = []
         for pl in apr:
-            T = _r(r, ['tempo', pl['id']], None)
+            T = T0[pl['id']]
             if isinstance(T, str) or T is None: it.append('%s: tempo %s' % (pl['tela'], T or 'não conferido')); continue
             if T['abrir_ms'] > tempo.ABRIR_MS + 1000 * len(pl['passos']) + 2500: it.append('%s: abrir com a loja cheia levou %d ms' % (pl['tela'], T['abrir_ms']))
             soz = T['sozinha']
             if soz > tempo.SOZINHA_MAX and conhecidos.tem(pl, 'tempo', 'muda sozinha'): av_t.append('%s: %sa tela muda sozinha sem parar (%d/s)' % (pl['tela'], conhecidos.CONHECIDO, soz)); continue
             if soz > tempo.SOZINHA_MAX: it.append('%s: a tela muda sozinha sem parar (%d mudanças em 1 s, parada) — laço; tempos de toque não conferidos' % (pl['tela'], soz)); continue
-            for nome, ms in T['toques']:
+            for i, nome in T['toques']:
+                ms = _r(r2, ['toque', pl['id'], i], None)
+                if isinstance(ms, str) or ms is None: it.append('%s: toque em "%s": %s' % (pl['tela'], nome[:30], ms or 'não conferido')); continue
                 if ms >= 15000: it.append('%s: toque em "%s": a tela não parou de mudar em 15 s (limite %d ms)' % (pl['tela'], nome[:30], tempo.TOQUE_MS))
                 elif ms > tempo.TOQUE_MS: it.append('%s: toque em "%s" levou %d ms (limite %d)' % (pl['tela'], nome[:30], ms, tempo.TOQUE_MS))
         _etapa(E, 'tempo com a loja cheia', 'FALHA' if it else 'ok', it + av_t)
