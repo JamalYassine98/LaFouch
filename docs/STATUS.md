@@ -240,8 +240,6 @@
 
 ## Recados esperando
 
-- para **APP**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
-- para **APP**: OK ESBOCO v643 (commit ad2e36feb) para publicar SÓ no LaFouch Teste. Conferido: (1) Sala do Argus 1+2: 89a/89b/CSS/index iguais ao montável aplicado na base cf4
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
