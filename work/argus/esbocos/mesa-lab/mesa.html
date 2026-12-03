@@ -16,6 +16,8 @@ h1{position:absolute;left:24px;top:84px;margin:0;font:400 30px/1 Georgia,serif;l
 .lin{position:absolute;left:24px;right:24px;bottom:96px;height:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:15px}
 .lin .d{margin-left:auto;font-size:13px;color:var(--mute)}.lin .d em{font-style:normal;color:var(--bad);margin-right:8px}
 .lin .s{margin-left:10px;color:var(--mute);font-size:14px}
+.lin.cen{bottom:44px;border-top:0}.lin.cen .s{margin-left:auto;font-size:18px}
+body.central .nota{display:none}
 .nota{position:absolute;left:24px;right:24px;bottom:22px;font-size:11px;color:var(--mute);text-align:center;line-height:1.45}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
@@ -23,7 +25,9 @@ h1{position:absolute;left:24px;top:84px;margin:0;font:400 30px/1 Georgia,serif;l
 <div class="topo"><span class="marca">LA FOUCH</span><span class="sino"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i>1</i></span></div>
 <h1>Stella</h1><div class="sub">Señor, Tu Eres La Luz, Amén</div>
 <div id="rots"></div>
-<div class="lin">Todas as pendências<span class="s">⌄</span><span class="d"><em>2 urgentes</em>13</span></div>
+<div class="lin pend">Todas as pendências<span class="s">⌄</span><span class="d"><em>2 urgentes</em>13</span></div>
+<div class="lin cen" style="display:none">Central Stella<span class="s">›</span></div>
+<script>if(location.search.includes("central=1")){document.body.classList.add("central");document.querySelector(".lin.cen").style.display="flex"}</script>
 <div class="nota">esboço · cada dado vai do robô à mesa, a mesa toma a cor dele e o passa à Stella, que o compila · um de cada vez</div>
 <script type="module">
 /* A MESA DE COMANDO da S.T.E.L.L.A (ESBOCO 02/12, dono 09:41–09:43): sai o espaço sideral, entra um LABORATÓRIO — a mesa redonda
