@@ -13,14 +13,19 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 if os.name == 'nt' and not os.environ.get('HF_HOME') and os.path.isdir('D:\\huggingface'):
     os.environ['HF_HOME'] = 'D:\\huggingface'   # os modelos já baixados no PC do dono
 ESP = json.load(open(os.path.join(AQUI, 'espelho.json'), encoding='utf-8'))
-
-# A FAIXA: o que um locutor nativo faz (10%–90% do espelho), com folga onde a régua ainda é jovem.
-FAIXA = {
-    'silabas_por_s': (ESP['silabas_por_s'][0], ESP['silabas_por_s'][2] + 0.1),
-    'pausa_longa_ms': (ESP['pausa_longa_ms'][0] - 30, ESP['pausa_longa_ms'][2] + 40),
-    'pausa_curta_ms': (ESP['pausa_curta_ms'][0], ESP['pausa_curta_ms'][2]),
-    's_ms_max': ESP['s_ms'][2] + 30,          # nenhum 's' esticado (o defeito de 03/12: 's' final com 200 ms)
-}
+# um espelho por LÍNGUA (dono 03/12 19:15: "ajustar a régua para os tempos, fonemas e sotaque"): o português = locutor nativo (Rádio Câmara);
+# o espanhol latino = as 187 falas da Mochi ES aprovadas pelo dono (espelho_fala.py, com a MELODIA de pergunta e de afirmação)
+ESPELHOS = {'pt': ESP}
+if os.path.exists(os.path.join(AQUI, 'espelho_es.json')): ESPELHOS['es'] = json.load(open(os.path.join(AQUI, 'espelho_es.json'), encoding='utf-8'))
+def faixa(lingua='pt'):
+    """A FAIXA: o que a fala de referência faz (10%–90% do espelho), com folga onde a régua ainda é jovem."""
+    E = ESPELHOS.get(lingua, ESP)
+    return {'silabas_por_s': (E['silabas_por_s'][0], E['silabas_por_s'][2] + 0.1),
+            'pausa_longa_ms': (E['pausa_longa_ms'][0] - 30, E['pausa_longa_ms'][2] + 40),
+            'pausa_curta_ms': (E['pausa_curta_ms'][0], E['pausa_curta_ms'][2]),
+            's_ms_max': E['s_ms'][2] + 30,          # nenhum 's' esticado (o defeito de 03/12: 's' final com 200 ms)
+            'pergunta': E.get('pergunta')}
+FAIXA = faixa('pt')
 NOTA_SOM = 0.75      # por palavra (a mesma da régua de 30/11)
 NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
@@ -59,22 +64,30 @@ def confere(item, base):
     r['palavras'] = palavras; r['sons'] = rel
     r['nota_texto'] = round(texto_ok(item.get('texto', ''), palavras), 2) if item.get('texto') else None
     if r['nota_texto'] is not None and r['nota_texto'] < NOTA_TEXTO: r['problemas'].append('palavras: ouviu "%s"' % palavras)
-    r['problemas'] += marcas(rel)
+    if item.get('lingua', 'pt') == 'pt': r['problemas'] += marcas(rel)   # as marcas do sotaque brasileiro só valem no português
+    F = faixa(item.get('lingua', 'pt'))
     for w in rel:
         if w['nota'] < NOTA_SOM: r['problemas'].append('som de "%s": esperado [%s], ouvido [%s]' % (w['palavra'], w['esperado'], w['ouvido']))
     # 2. ritmo (mesma medida do espelho)
     y, _ = librosa.load(arq, sr=ritmo.SR); d = ritmo.medir(y)
     longas = [p for p in d['pausas'] if p >= 250]; curtas = [p for p in d['pausas'] if p < 250]
     r['ritmo'] = {'silabas_por_s': round(d['sil_s'], 2), 'pausas_ms': d['pausas'], 's_ms': d['s_ms'], 's_centro_hz': round(d['s_centro'])}
-    lo, hi = FAIXA['silabas_por_s']
+    lo, hi = F['silabas_por_s']
     if not lo <= d['sil_s'] <= hi: r['problemas'].append('velocidade %.2f sílabas/s (nativo %.2f–%.2f)' % (d['sil_s'], lo, hi))
-    lo, hi = FAIXA['pausa_longa_ms']
+    lo, hi = F['pausa_longa_ms']
     for p in longas:
         if p > hi: r['problemas'].append('pausa de %d ms (nativo até %d)' % (p, hi))
     n_pontos = len(re.findall(r'[.!?…]\s+\S', item.get('texto', '')))
     if n_pontos and len(longas) < n_pontos: r['problemas'].append('sem pausa no fim de frase (%d de %d)' % (len(longas), n_pontos))
     for s in d['s_ms']:
-        if s > FAIXA['s_ms_max']: r['problemas'].append('"s" esticado: %d ms (nativo até %d)' % (s, FAIXA['s_ms_max']))
+        if s > F['s_ms_max']: r['problemas'].append('"s" esticado: %d ms (nativo até %d)' % (s, F['s_ms_max']))
+    # 3. MELODIA (dono 03/12 19:15): a pergunta sobe na última sílaba forte, como na fala de referência
+    import espelho_fala
+    m = espelho_fala.melodia(y); r['melodia'] = m
+    if F.get('pergunta') and item.get('texto', '').strip().endswith('?'):
+        P = F['pergunta']
+        if not m: r['problemas'].append('melodia: não deu para medir o tom')
+        elif m['sobe_st'] < P['sobe_st'][0]: r['problemas'].append('melodia de afirmação: a pergunta sobe %.1f semitons (referência %.1f–%.1f)' % (m['sobe_st'], P['sobe_st'][0], P['sobe_st'][2]))
     r['ok'] = not r['problemas']
     return r
 

@@ -11,8 +11,10 @@ import os, json, re, time
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DIC = os.path.join(AQUI, 'dicionario_fonemas.json')          # português do Brasil
 LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a do eSpeak (a régua)  — espanhol: dono 03/12 19:11
-    'pt': {'dic': DIC, 'kokoro': 'p', 'espeak': 'pt-br', 'voz': 'pm_santa'},
-    'es': {'dic': os.path.join(AQUI, 'dicionario_fonemas_es.json'), 'kokoro': 'e', 'espeak': 'es-419', 'voz': 'em_santa'},
+    'pt': {'dic': DIC, 'kokoro': 'p', 'espeak': 'pt-br', 'voz': 'pm_santa', 'base': 'voz'},
+    # base = de onde vêm os fonemas da frase inteira: 'voz' = a leitura da própria voz (o Kokoro já lê pt-br); 'espeak' = o eSpeak da
+    # língua certa (o Kokoro lê o espanhol da Espanha — "esfuerθo"; o latino é es-419, dono 03/12 19:15). O dicionário vence nos dois.
+    'es': {'dic': os.path.join(AQUI, 'dicionario_fonemas_es.json'), 'kokoro': 'e', 'espeak': 'es-419', 'voz': 'em_santa', 'base': 'espeak'},
 }
 
 def dicionario(lingua='pt'):
@@ -58,18 +60,30 @@ def roda(pedido, saida):
     for _, ps, a in pipe(frase, voice=voz, speed=vel): ps_a.append(ps); au.append(np.asarray(a))
     sf.write(os.path.join(saida, 'A-texto.wav'), np.concatenate(au), 24000)
     # B · A + fonemas travados: parte da MESMA leitura da voz e só troca as palavras que o dicionário corrige
-    leu = ' '.join(ps_a).strip(); fim = leu[-1] if leu and leu[-1] in '.?!' else '.'
-    toks = leu.replace('¿', '').replace('¡', '').rstrip('.?!').replace(',', ' ').split()   # a vírgula da frase não é palavra
-    if len(toks) != len(pal): raise SystemExit('a voz juntou/separou palavras: %d sons para %d palavras' % (len(toks), len(pal)))
+    leu = ' '.join(ps_a).strip()
+    if L['base'] == 'espeak':   # a frase inteira no eSpeak da língua (com a pontuação: a vírgula e o "?" dão a pausa e a melodia)
+        from phonemizer.backend import EspeakBackend
+        fala = EspeakBackend(L['espeak'], with_stress=True, preserve_punctuation=True).phonemize([frase], strip=True)[0]
+    else: fala = leu
+    PONT = '¿¡.,?!;:'
+    toks = fala.split()
+    nuas = [t.strip(PONT) for t in toks]
+    if len([t for t in nuas if t]) != len(pal): raise SystemExit('a fala juntou/separou palavras: %d sons para %d palavras' % (len([t for t in nuas if t]), len(pal)))
     trocou = {p: para_kokoro(corr[p.lower()]) for p in pal if p.lower() in corr}
-    b_toks = [trocou.get(p, t) for p, t in zip(pal, toks)]
+    b_toks, i = [], 0
+    for t in toks:   # troca só o miolo da palavra; a pontuação grudada fica
+        nu = t.strip(PONT)
+        if not nu: b_toks.append(t); continue
+        p = pal[i]; i += 1
+        b_toks.append(t.replace(nu, trocou[p]) if p in trocou else t)
+    fim = ''
     vocab = getattr(pipe.model, 'vocab', {}) or {}
     fora = sorted({c for t in b_toks for c in t if vocab and c not in vocab})
     pack = pipe.load_voice(voz)
-    sai = KPipeline.infer(pipe.model, ' '.join(b_toks) + fim, pack, vel)
+    sai = KPipeline.infer(pipe.model, ' '.join(b_toks).replace('¿', '').replace('¡', '') + fim, pack, vel)
     sf.write(os.path.join(saida, 'B-fonemas.wav'), np.asarray(sai.audio), 24000)
     esperado = ' '.join(fonemas_ipa(p, corr, lingua) for p in pal)
-    res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': leu, 'b_mandou': ' '.join(b_toks) + fim, 'simbolos_fora_da_voz': fora,
+    res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': leu, 'b_mandou': ' '.join(b_toks) + fim, 'base': L['base'], 'simbolos_fora_da_voz': fora,
            'trocadas': trocou}, 'falas': []}
     for arq in ('A-texto.wav', 'B-fonemas.wav'):
         try: res['falas'].append(porta.confere({'arquivo': arq, 'texto': frase, 'esperado': esperado, 'lingua': lingua}, saida))

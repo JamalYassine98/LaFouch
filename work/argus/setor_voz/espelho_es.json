@@ -1,0 +1,60 @@
+{
+ "fonte": "Mochi ES — as falas do site aprovadas pelo dono 11/11 ('voz ES aprovada'), espanhol latino com vos",
+ "falas": 187,
+ "silabas_por_s": [
+  2.82,
+  3.98,
+  4.93
+ ],
+ "pausa_curta_ms": [
+  80.0,
+  110.0,
+  168.0
+ ],
+ "pausa_longa_ms": [
+  320.0,
+  780.0,
+  817.0
+ ],
+ "s_ms": [
+  30.0,
+  50.0,
+  96.0
+ ],
+ "pergunta": {
+  "sobe_st": [
+   2.47,
+   9.15,
+   16.16
+  ],
+  "cai_st": [
+   0.5,
+   3.3,
+   6.59
+  ],
+  "faixa_st": [
+   10.37,
+   14.75,
+   32.53
+  ],
+  "falas": 78
+ },
+ "afirmacao": {
+  "sobe_st": [
+   -3.04,
+   2.1,
+   7.82
+  ],
+  "cai_st": [
+   1.84,
+   8.7,
+   15.58
+  ],
+  "faixa_st": [
+   8.6,
+   12.2,
+   15.7
+  ],
+  "falas": 109
+ }
+}
