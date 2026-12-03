@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796328129.9056146,
+   "r": "v643 publicada SÓ no LaFouch Teste (ad2e36feb, run 47190826873): só escuro + Mesa + Sala do Argus 1 e 2; oficial segue v641"
+  },
+  {
    "t": 1796326680.440409,
    "r": "v643 pronta (ad2e36feb): só escuro + Mesa + Sala 1 e 2; espera OK ESBOCO para publicar só no Teste"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795381421.892901,
    "r": "66 partes 1–3 publicadas (v629–v631). Esperando o ESBOCO: Semp, 65d, Giro, Preços."
-  },
-  {
-   "t": 1795372964.399543,
-   "r": "Item 65 quase todo publicado (v626–v628); 65d e a saída do Giro dependem de resposta/66; 68 parado pelo ESBOCO; reserva suspeita espera esboço."
   }
  ],
  "leu": 1796327875.7291946
