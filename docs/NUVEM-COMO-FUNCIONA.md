@@ -67,6 +67,26 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 | `redeDe(req)` / rede.js | Limites por rede (22/11): a mesma rede = IPv4 inteiro, IPv6 pelo bloco /64; números num lugar só (`LIMITE`: reserva 30, pedido 30 por rede e 5 por telefone, comp 10, cancel 20, avise 10, por hora) — 30 dá folga para a Black Friday no Wi-Fi da loja. (A "rede da loja" sem limite foi retirada pelo dono 22/11 15:10.) Reserva além do limite: `{ok:false, motivo:'espera'}` e o site segue o pedido sem segurar a peça. |
 | suspeita.js | Reserva suspeita (aprovado 22/11 15:20; sem limite por pedido): depois de cada reserva feita, marca em `suspeitas/<pedido>` {ts, pedido, motivos ['iguais' 5+ unidades da mesma peça+cor sem pagar · 'rede' 3+ pedidos com reserva aberta da mesma rede na última hora], iguais, abertas[], exp, itens[]}. Rede da hora em `redeRes/<rede>`. Só o dono lê/apaga (regras). Nunca derruba a reserva. O TITAN do app mostra (v640) e o dono cancela/solta (reserva 'liberar'). **Parte 2 (24/11):** quando `suspeitas/<pedido>` nasce, `avisarSuspeita` manda UM aviso urgente ao celular (texto em `Suspeita.aviso`; renovar não avisa de novo; tocar abre Pedidos). Limpeza: redeRes > 1 dia, suspeitas > 7 dias. |
 
+## Central da STELLA (aprovada 02/12/2026 12:49) — fatia 1: as regras (03/12, ramo nuvem/stella-f1, não publicada)
+- Coleções (firestore.rules, bloco "CENTRAL DA STELLA"):
+  - `stellaEntrada`: o robô entrega; o dono lê.
+  - `stellaPedidos`: o dono e as sessões pedem; o robô "para" lê e responde.
+  - `stellaAvisos`: só o servidor escreve.
+  - `stellaAprendizado`: cada robô escreve a própria lição.
+  - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde.
+  - `stellaEstudos`: o resultado de cada estudo; só cria.
+  - `stellaDigital`: fechada; as regras consultam por get().
+- Quem fala vem do login:
+  - crachá do robô = `robo` + `onde` (pc|nuvem) + `ate` (ms), nascido só na porta `stellaPasse` (fatia seguinte; um login por robô e
+    máquina, `robo-<nome>-<onde>`);
+  - passe da sessão = `sessao` + `ate`;
+  - os robôs do app entregam com o login do dono (`de_onde: app`);
+  - `ate` vencido = recusado, mesmo com o login renovado.
+- A lista fechada de ações e as que mexem na loja (preço, cupom, publicar, dinheiro, apagar) só com `digital` válida (`stellaDigital/{id}.ate`).
+  - As listas moram nas regras e em `functions/stella.js`; o `teste-stella.js` confere que são iguais.
+- Prazos de apagar (TTL no campo `expira`, posto por quem escreve; a regra aceita ±1 dia): entrada 90 dias, estudos 30 dias.
+- Provas: os casos da Stella e os 4 estragos novos no `regras.mjs` do Argus, mais robôs e sessões na matriz de todas as coleções.
+
 ## Pagamento automático pelo e-mail do banco (pix.js; atualizado em 20/11/2026)
 - **Ficha do pedido:** `conferePedido` confere o pedido do site com o catálogo e o valor a pagar com a cotação de `config/site` (`Presente.confere` → `pagar`). Pedido dentro da regra ganha a ficha `pixEspera/<pedido>` (`tipo: 'site'`, `conf: true`, `moeda`, `valor` = o preço do carrinho, sem final único — 39, 21/11; `nome`, `itens`), que o app não apaga. Pedido suspeito, de teste ou com erro não ganha ficha e nunca é confirmado sozinho.
 - **Robô (`Pix.recebe`):** uma regra só para Nubank, Itaú e Banco Familiar. Só o VALOR EXATO acha o pedido; vários iguais → vale o único com a reserva aberta (`Reserva.aberta`), depois nome e hora. O resto vai para `pixSemPar` com `motivo`: `sem-pedido`, `empate` (com `ids`) ou `sem-peca`.
