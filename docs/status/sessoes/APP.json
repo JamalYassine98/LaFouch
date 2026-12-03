@@ -1,9 +1,14 @@
 {
  "nome": "APP",
- "agora": "v642: atualização ao vivo + canal de teste — rebase no main e Argus completo",
+ "agora": "app-so-escuro (Fila) sobre a v642",
  "arquivos": [
-  "src",
-  "www"
+  "src/97-tema.js",
+  "src/96-ajustes.js",
+  "src/97-ajustes-lista.js",
+  "www/style.css",
+  "www/index.html",
+  "www/logo-app-claro.png",
+  "tests/run.py"
  ],
  "ultimas": [
   {

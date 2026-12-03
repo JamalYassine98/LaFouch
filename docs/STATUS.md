@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
+| APP | app-so-escuro (Fila) sobre a v642 | src/97-tema.js, src/96-ajustes.js, src/97-ajustes-lista.js, www/style.css, www/index.html, www/logo-app-claro.png, tests/run.py |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
