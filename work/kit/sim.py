@@ -12,10 +12,19 @@ EXE = os.environ.get('ARGUS_CHROMIUM') or ('/opt/pw-browsers/chromium' if os.pat
 # câmera e microfone de mentira e som sem toque: não atrapalham quem não usa e evitam um segundo jeito de abrir para a consulta/rosto
 ARGS = ['--no-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
 
-LETRAS = {'android': os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'argus', 'motor', 'letras', 'android.conf')}   # as letras que um Android tem (Roboto…)
+# AS LETRAS VIAJAM COM O ARGUS (mundo fixo, 03/12): o navegador nunca usa as letras da máquina — só as de argus/motor/letras/arquivos/
+# com as regras de desenho da nuvem onde os retratos foram tirados. Assim a mesma tela sai igual na nuvem e no PC do dono.
+# pc = as do computador de sempre (Inter…); android = as que um Android tem (Roboto…, telas de celular).
+LETRAS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'argus', 'motor', 'letras')
+def letras_conf(nome):
+    """O arquivo de letras desta máquina: o modelo (letras/<nome>.conf) com o caminho da pasta de letras daqui."""
+    alvo = os.path.join('/tmp', 'argus-letras-%s.conf' % nome)
+    txt = open(os.path.join(LETRAS_DIR, nome + '.conf'), encoding='utf-8').read().replace('@LETRAS@', LETRAS_DIR)
+    if not os.path.exists(alvo) or open(alvo, encoding='utf-8').read() != txt: open(alvo, 'w', encoding='utf-8').write(txt)
+    return alvo
 def navegador(pw, letras=None):
-    """letras = None (as do PC) ou 'android' (o navegador só enxerga as letras de um Android: telas de celular)."""
-    b = pw.chromium.launch(executable_path=EXE, args=ARGS, env=dict(os.environ, FONTCONFIG_FILE=LETRAS[letras]) if letras else None)
+    """letras = None (as do computador de sempre) ou 'android' (só as letras de um Android: telas de celular)."""
+    b = pw.chromium.launch(executable_path=EXE, args=ARGS, env=dict(os.environ, FONTCONFIG_FILE=letras_conf(letras or 'pc')))
     b._letras = letras; return b
 
 def contexto(b, W=390, H=844, *, toque=False, celular=None, dpr=1, lingua=None, escuro=None, movimento=None, camera=False, lugar=None,

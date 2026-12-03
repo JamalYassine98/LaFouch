@@ -56,10 +56,19 @@ def atualiza_argus():
     work/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = segue com o que tem."""
     eu = os.path.abspath(__file__); antes = open(eu, 'rb').read()
     if git('fetch', '-q', 'origin', 'main').returncode == 0:
-        git('checkout', '-q', 'origin/main', '--', 'work/argus')
+        git('checkout', '-q', 'origin/main', '--', *[p for p, _ in M.PECAS])   # todas as peças do Argus (o kit/sim.py com as letras também)
+    ferramentas()
     if open(eu, 'rb').read() != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
         os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])
+
+
+def ferramentas():
+    """O que o mundo fixo precisa nesta máquina e não vem no git: o ffmpeg (pacote imageio-ffmpeg, sem mexer no sistema). Uma vez só."""
+    try:
+        import imageio_ffmpeg  # noqa: F401
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '--user', '--break-system-packages', '--disable-pip-version-check', '-q', 'imageio-ffmpeg'])
 
 
 def voz_python():

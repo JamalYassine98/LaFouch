@@ -62,7 +62,8 @@ def video(pw, pl, nome, pasta, tema=None, porta=None, navegador=None, depois_ms=
     for k, q in enumerate(Q): open(os.path.join(fr, '%05d.jpg' % k), 'wb').write(base64.b64decode(q))
     out = os.path.join(pasta, '%s_toque_%s.mp4' % (pl['id'], ''.join(c if c.isalnum() else '-' for c in nome)[:40]))
     fps = max(4, round(len(Q) / ((600 + depois_ms) / 1000)))
-    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.jpg'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
+    import mundo
+    r = subprocess.run([mundo.ffmpeg(), '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(fr, '%05d.jpg'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
                         '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out], capture_output=True)
     shutil.rmtree(fr, ignore_errors=True)
     return out if r.returncode == 0 and os.path.exists(out) else None

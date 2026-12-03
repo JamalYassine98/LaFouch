@@ -11,9 +11,10 @@ SIGMA = 2.2        # onde termina o "movimento e luz" e começa o "detalhe" (px)
 TOLERA = 40.0      # diferença de forma (0–255) a partir da qual o retrato deixa de valer; 40 = só onde o retrato não tem como acompanhar (pálpebra)
 
 def ffmpeg():
-    try:
-        import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
-    except Exception: return 'ffmpeg'
+    """o mesmo ffmpeg do mundo fixo (motor/mundo.py) — um lugar só"""
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'motor'))
+    import mundo; return mundo.ffmpeg()
 
 def roda(retrato, video, saida):
     cap = cv2.VideoCapture(video); fps = cap.get(cv2.CAP_PROP_FPS) or 25

@@ -11,6 +11,17 @@ import re
 from urllib.parse import urlsplit
 
 DENTRO = ('localhost', '127.0.0.1')   # os únicos endereços do mundo: a cópia servida pelo Argus
+# · LETRAS e FERRAMENTAS viajam com o Argus (03/12): as letras em letras/ (o navegador abre com elas pelo kit/sim.py) e o ffmpeg daqui
+#   (o do sistema; se a máquina não tem — o PC do dono —, o do pacote imageio-ffmpeg, que o plantão instala). Nada da máquina muda o desenho.
+
+
+def ffmpeg():
+    """O ffmpeg do mundo fixo: o da máquina se houver, senão o que vem no pacote imageio-ffmpeg (sem precisar instalar no sistema)."""
+    import shutil
+    if shutil.which('ffmpeg'): return 'ffmpeg'
+    try:
+        import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception: return 'ffmpeg'
 
 
 def dentro(url):
