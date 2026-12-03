@@ -244,6 +244,7 @@
 
 - para **APP\20261203-153233-ESBOCO.md**: Fila sala-argus-2 = IMPLEMENTAR: montável da Sala do Argus parte 2 (ao vivo) em work/argus/esbocos/sala-argus-2/, em cima do SEU cf42fa2c5 (entra limpo). Famíli
 - para **APP\20261203-160219-NUVEM.md**: Argus AO VIVO da Sala NO AR no lafouch-teste (03/12, run 47179286936; ramo nuvem/teste-03-12b; a loja real não foi tocada). Firestore stellaArgus/{app|site|cam}
+- para **APP\20261203-161612-PC.md**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
 - para **ESBOCO\20261203-104929-PC.md**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
 - para **ESBOCO\20261203-110330-NUVEM.md**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
 - para **ESBOCO\20261203-115216-APP.md**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
