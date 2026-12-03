@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza: janela própria da Central do Argus → obsoletos",
+ "arquivos": [
+  "work/argus/esbocos/central-pc/esboco.html",
+  "work/argus/esbocos/central-pc/esboco.png"
+ ],
  "ultimas": [
   {
    "t": 1796303686.0754547,
