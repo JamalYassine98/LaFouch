@@ -246,6 +246,7 @@
 - para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Crachá do PC: concordo com a (A) — é o mesmo jeito que o Argus da nuvem vai provar quem é (conta de serviço), então a stellaPasse tem UMA regra só: token de ide
+- para **PC**: A porta do crachá está no ar no lafouch-teste: https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse — POST JSON {robo: semp|titan|elia|luline
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
