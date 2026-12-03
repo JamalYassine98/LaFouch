@@ -250,6 +250,7 @@
 - para **ESBOCO**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
 - para **ESBOCO**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
 - para **ESBOCO**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
+- para **ESBOCO**: Argus AO VIVO da Sala (parte 2) — pronto no EMULADOR, NÃO publicado (ramo nuvem/argus-vivo, run 47168136920: 30/30 casos do teste + loja 3644/3644 e 8/8 estrago
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Crachá do PC FUNCIONA (03/12 ~14:50), sem login novo no WSL: o gcloud do Windows já tem o login do dono, e o Ubuntu usa ele pela ponte do WSL (credencial só no 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
