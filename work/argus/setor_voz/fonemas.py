@@ -90,8 +90,19 @@ def roda(pedido, saida):
     vocab = getattr(pipe.model, 'vocab', {}) or {}
     fora = sorted({c for tk in b_toks for c in tk if vocab and c not in vocab})
     pack = pipe.load_voice(voz)
-    sai = KPipeline.infer(pipe.model, ' '.join(b_toks).replace('¿', '').replace('¡', '') + fim, pack, vel)
-    sf.write(os.path.join(saida, 'B-fonemas.wav'), np.asarray(sai.audio), 24000)
+    # uma FRASE por vez (a voz junta tudo numa fala só e some a pausa do ponto): cada frase sai sozinha e entre elas entra a pausa
+    # de fim de frase do espelho da língua (o começo da faixa nativa, porta.faixa)
+    frases, cur = [], []
+    for tk in b_toks:
+        cur.append(tk)
+        if tk.endswith(('.', '?', '!')): frases.append(cur); cur = []
+    if cur: frases.append(cur)
+    pausa = np.zeros(int(24000 * (porta.faixa(lingua)['pausa_longa_ms'][0] + 60) / 1000), dtype=np.float32)
+    au = []
+    for i, fr in enumerate(frases):
+        if i: au.append(pausa)
+        au.append(np.asarray(KPipeline.infer(pipe.model, ' '.join(fr).replace('¿', '').replace('¡', ''), pack, vel).audio, dtype=np.float32))
+    sf.write(os.path.join(saida, 'B-fonemas.wav'), np.concatenate(au), 24000)
     # C · B + MELODIA (dono 03/12 19:21): a pergunta sobe e não despenca no fim, como no espelho da língua (melodia.py)
     import melodia
     mel = melodia.ajusta(os.path.join(saida, 'B-fonemas.wav'), os.path.join(saida, 'C-melodia.wav'), lingua, frase)
