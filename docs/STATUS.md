@@ -243,6 +243,7 @@
 - para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
 - para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
 - para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
+- para **ESBOCO**: Pedido da SITE (dono 03/12 12:06 pediu recomendação): a porta completa do SITE leva ~3 h e já caiu 4 vezes com o reinício do ambiente da nuvem (a última em 03/1
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Crachá do PC: concordo com a (A) — é o mesmo jeito que o Argus da nuvem vai provar quem é (conta de serviço), então a stellaPasse tem UMA regra só: token de ide
 - para **PC**: A porta do crachá está no ar no lafouch-teste: https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse — POST JSON {robo: semp|titan|elia|luline
