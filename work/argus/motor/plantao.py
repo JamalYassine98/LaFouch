@@ -4,10 +4,13 @@
 import os, json, time
 from fila import ESTADO
 PAUSA = os.environ.get('ARGUS_PAUSA') or os.path.join(ESTADO, '..', 'pausa.json')   # no PC: a pausa mora na caixa (o ícone escreve lá)
-def pausado():
+def pausado(setor=None):
+    """A pausa da caixa. so_conferir (dono 03/12 15:36: conferências depois, a placa do PC para os gestos e as vozes) = só as
+    conferências (app/site) esperam; os pedidos de voz e de gesto seguem."""
     try: p = json.load(open(PAUSA, encoding='utf-8-sig'))
     except Exception: return False
     if p.get('ate') and time.time() > p['ate']: os.remove(PAUSA); return False   # "Pausar por 1 hora" acabou
+    if p.get('so_conferir') and setor in ('voz', 'gesto'): return False
     return True
 def pausa(horas=None):
     os.makedirs(os.path.dirname(os.path.abspath(PAUSA)), exist_ok=True)

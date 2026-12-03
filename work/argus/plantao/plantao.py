@@ -174,9 +174,9 @@ def uma():
     a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
     vistos = set()
     for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
-        if P.pausado(): return
-        try: k = chave(json.load(open(arq, encoding='utf-8-sig')))
-        except Exception: k = None
+        try: pj = json.load(open(arq, encoding='utf-8-sig')); k = chave(pj)
+        except Exception: pj, k = {}, None
+        if P.pausado(pj.get('setor', 'app')): continue   # pausado para este setor: o pedido espera na caixa
         if k is not None and k in vistos:
             os.makedirs(os.path.join(CX, 'repetidos'), exist_ok=True)
             shutil.move(arq, os.path.join(CX, 'repetidos', os.path.basename(arq))); print('pedido', os.path.basename(arq), '→ repetido', flush=True)
