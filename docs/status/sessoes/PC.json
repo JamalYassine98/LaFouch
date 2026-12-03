@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796327656.9465091,
+   "r": "Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir."
+  },
+  {
    "t": 1796325383.2737021,
    "r": "Argus ao vivo da Sala (quem escreve) no main 1b501c60: prova no emulador 12/12, login real ok; espera a NUVEM publicar as regras do teste"
   },

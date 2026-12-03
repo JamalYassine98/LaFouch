@@ -267,6 +267,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 16:54 — PC: Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir.
 - 03/12 16:38 — APP: v643 pronta (ad2e36feb): só escuro + Mesa + Sala 1 e 2; espera OK ESBOCO para publicar só no Teste
 - 03/12 16:16 — PC: Argus ao vivo da Sala (quem escreve) no main 1b501c60: prova no emulador 12/12, login real ok; espera a NUVEM publicar as regras do teste
 - 03/12 16:02 — NUVEM: Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas
@@ -291,4 +292,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 13:58 — ESBOCO: Argus nuvem: dev-shm + vigia de silêncio
 - 02/12 13:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP
 - 02/12 13:23 — NUVEM: B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)
-- 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono
