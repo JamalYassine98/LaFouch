@@ -21,6 +21,8 @@ def cfg():
     return c
 C = cfg(); CX = C['caixa']
 os.environ['ARGUS_PAUSA'] = os.path.join(CX, 'pausa.json')   # o ícone escreve aqui (motor/plantao.py lê)
+os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (itens feitos, olho a olho, progresso) mora na caixa: as sessões e a Sala
+                                                                    # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
