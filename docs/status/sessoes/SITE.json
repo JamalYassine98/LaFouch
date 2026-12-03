@@ -1,11 +1,12 @@
 {
  "nome": "SITE",
- "agora": "114 + ícone do menu: porta completa até SELO DADO (nomes novos)",
- "arquivos": [
-  "catalogo/index.html",
-  "catalogo/js/lf-site.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796319746.1472409,
+   "r": "parada por ordem do dono (03/12 14:41): Argus novo antes de qualquer mudança; porta do 114 interrompida (comparador 6, sem selo); 114 e 115 guardados nos ramos -v2 do catalogo"
+  },
   {
    "t": 1796064328.8203712,
    "r": "porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115"
@@ -41,11 +42,7 @@
   {
    "t": 1795288118.1208649,
    "r": "Pendências: partes 1 e 2 fechadas; parte 3 (ferramentas) — parte 1 do plano FEITA (um simulador só; porteiro 232/0, comparador 0 diferenças). Faltam do plano: 4 → 2 → 3; e a parte 4 das pendências (esboços: bugs da Mochi, animação). Site no ar 1795282455."
-  },
-  {
-   "t": 1795282468.9022424,
-   "r": "Pendências partes 1 e 2 FECHADAS (janelas conferidas; varredura 5ª rodada, site 1795282455, porteiro 232/0). PRÓXIMAS: parte 3 (plano das ferramentas 1→4→2→3) e parte 4 (esboços: bugs da Mochi, animação no lugar do brilho). No fim: lista única do que o dono faz e testa."
   }
  ],
- "leu": 1796305537.8820171
+ "leu": 1796320240.5456982
 }

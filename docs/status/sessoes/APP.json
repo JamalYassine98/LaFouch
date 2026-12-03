@@ -1,16 +1,23 @@
 {
  "nome": "APP",
- "agora": "app-so-escuro (Fila) sobre a v642",
+ "agora": "sala-argus-1 (Fila) sobre a Mesa fatia 1, sem publicar",
  "arquivos": [
-  "src/97-tema.js",
-  "src/96-ajustes.js",
-  "src/97-ajustes-lista.js",
-  "www/style.css",
+  "src/40-formatos-venda.js",
+  "src/89a-sala-argus.js",
+  "src/97w-guardiao.js",
+  "src/99-render-persistencia.js",
   "www/index.html",
-  "www/logo-app-claro.png",
-  "tests/run.py"
+  "www/style.css"
  ],
  "ultimas": [
+  {
+   "t": 1796312855.578005,
+   "r": "Mesa fatia 1 implementada (8a47e87bb); espera fotos/OK ESBOCO para publicar só no Teste"
+  },
+  {
+   "t": 1796309546.8950186,
+   "r": "app-so-escuro implementado (628dd4c68, ramo app/atualiza-ao-vivo; backup antes); espera Argus+fotos da ESBOCO; próximo: Mesa"
+  },
   {
    "t": 1795969661.910691,
    "r": "guardado para a troca de conta"
@@ -42,14 +49,6 @@
   {
    "t": 1795322804.8659735,
    "r": "Lista final guardada para depois da fase 'famílias' (dono 22/11 01:46). APP parada, esperando o esboço aprovado + 'implementar'."
-  },
-  {
-   "t": 1795321394.1806786,
-   "r": "Lista final entregue (work/s436/LISTA-FINAL-DONO.md). Folha VER morta NÃO apagada: está ligada ao arrastar tela → barra, que ficou sem caminho — decisão do dono (item 14 da lista)."
-  },
-  {
-   "t": 1795321077.9392383,
-   "r": "v624 publicada: 42b — Nova cor. Porteiro 375/375. Próximo: conferir o que ainda dá para fazer sem o dono; senão, a lista final."
   }
  ],
  "leu": 1796243831.4747233

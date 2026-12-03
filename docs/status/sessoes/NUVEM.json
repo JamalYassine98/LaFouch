@@ -1,14 +1,16 @@
 {
  "nome": "NUVEM",
- "agora": "Stella fatia 1 da nuvem: regras stella* + tabela de ações + provas no emulador (ramo nuvem/stella-f1)",
- "arquivos": [
-  "firestore.rules",
-  "firestore.teste.rules",
-  "functions",
-  "work/argus/setor_nuvem",
-  "docs/NUVEM-COMO-FUNCIONA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796310384.790223,
+   "r": "Stella fatias 1+2 no lafouch-teste (regras + stellaPasse no ar; emulador 3644/3644, 9/9; cupom 27/27); comandos da conta stella-pc entregues ao dono"
+  },
+  {
+   "t": 1796306641.4083114,
+   "r": "Stella fatia 1 (regras + tabela + provas) no ramo nuvem/stella-f1: emulador 3644/3644, estragos 8/8 (run 47119676789); não publicado. Respondido à ESBOCO (nomes das coleções) e ao PC (crachá opção A, conta stella-pc)."
+  },
   {
    "t": 1796228781.4160657,
    "r": "decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP"
@@ -40,15 +42,7 @@
   {
    "t": 1796073727.2877276,
    "r": "estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado."
-  },
-  {
-   "t": 1796058417.5300357,
-   "r": "destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada."
-  },
-  {
-   "t": 1796056539.1413112,
-   "r": "destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar."
   }
  ],
- "leu": 1796305438.5219338
+ "leu": 1796320333.7549307
 }

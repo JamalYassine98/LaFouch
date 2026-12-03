@@ -53,3 +53,6 @@ Caminho mais curto até o LaFouch Teste no celular do dono; depois, implementaç
 4. NUVEM: a sala da nuvem de testes só depois do esboço aprovado (regra 5).
 5. SITE: porta completa do 114 já; 115 pronto no ramo; 116 em diante só com o Projeto montável da ESBOCO (regra 11).
 Fora até o LaFouch Teste estar instalado: frentes novas (Semp, vozes, Início do app etc.).
+
+## PRIORIDADE MÁXIMA — dono 03/12 14:41
+O ARGUS NOVO (Fase A) pronto antes de qualquer mudança: rodar no PC do dono, retomar de onde parou se cair, o mesmo selo (e reserva na nuvem do Google com o PC desligado). Até lá nenhuma publicação nem mudança nova em nenhuma sessão.

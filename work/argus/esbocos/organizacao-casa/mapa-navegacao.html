@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{--bg:#0b0b0e;--card:#15151b;--line:#26262e;--tx:#f2f2f4;--mu:#9a9aa6;--az:#5cc8ff;--rosa:#bf8ba9;--am:#e0ac00;--ti:#e8b84a;--se:#c58cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;width:880px;padding:32px}
+h1{font-size:22px;font-weight:600;margin-bottom:8px}
+.sub{color:var(--mu);margin-bottom:24px;font-size:13px}
+h2{font-size:12px;letter-spacing:.12em;color:var(--mu);margin:24px 0 8px}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.t{background:#1d1d25;border-radius:12px;padding:8px 12px;font-size:14px;position:relative}
+.t small{display:block;color:var(--mu);font-size:12px}
+.f{border:1px solid var(--line);border-radius:12px;padding:12px;flex:1;min-width:180px}
+.f b{font-size:14px}.f ul{list-style:none;margin-top:8px}.f li{font-size:13px;color:var(--mu);padding:4px 0}
+.w{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:#3a2a00;color:var(--am);font-size:11px;font-weight:700;margin-left:4px;padding:0 4px}
+.dono{font-size:11px;padding:1px 8px;border-radius:99px;margin-left:4px}
+.ti{color:var(--ti);border:1px solid var(--ti)}.se{color:var(--se);border:1px solid var(--se)}
+.az{color:var(--az)}
+.st{border-color:#1f4a66}
+.rb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rb div{background:#0e1a26;border-radius:12px;padding:8px 12px;font-size:13px}
+.rb div small{display:block;color:var(--mu);font-size:12px}
+.seta{color:var(--mu);font-size:13px;margin:8px 0}
+.lst{list-style:none}.lst li{padding:12px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:12px}
+.lst li:first-child{border-top:0}.lst li span.q{color:var(--mu);font-size:13px;display:block}
+.pe{color:var(--mu);font-size:12px;margin-top:24px}
+</style></head><body>
+<h1>Mapa de navegação do app · como está aprovado hoje</h1>
+<div class="sub">Fonte: a tabela das famílias do app (98z-s374.js, FAM_V 4) + docs/APP-MAPA.md (Mesa 03/12). Os números <span class="w">1</span> marcam onde se mistura.</div>
+
+<h2>BARRA DE ACESSO RÁPIDO (sempre embaixo, menos na Stella)</h2>
+<div class="bx row">
+ <div class="t">Início</div>
+ <div class="t">Vender<small>Catálogo › Carrinho › Pagamento</small></div>
+ <div class="t">Peças<small>Inventário · Estúdio<span class="w">3</span> · Compras<span class="w">4</span></small></div>
+ <div class="t">Dinheiro<small>Caixa · Reservas · Despesas · Câmbio</small></div>
+ <div class="t">Ajustes</div>
+</div>
+
+<h2>INÍCIO</h2>
+<div class="bx">
+ <div class="t st" style="border:1px solid #1f4a66;margin-bottom:8px"><span class="az">Stella</span> (a cruz na luz) <small>toca → a Mesa</small></div>
+ <div class="row">
+  <div class="f"><b>Resultados</b><ul><li>Dashboard · Histórico</li></ul></div>
+  <div class="f"><b>Preços</b><span class="dono ti">Titan</span><span class="w">1</span><ul><li>Regras · Ofertas<span class="w">5</span> · Atacado · Ferramentas · Histórico</li></ul></div>
+  <div class="f"><b>Site</b><span class="w">6</span><ul><li>Pedidos · Mensagens · Vitrine · Modelos</li></ul></div>
+  <div class="f"><b>Marketing</b><span class="dono se">Semp</span><span class="w">2</span><ul><li>Posts e vídeos · Temática · Cartões<span class="w">5</span> · Analisador</li></ul></div>
+  <div class="f"><b>Clientes</b></div>
+  <div class="f"><b>Atacado</b></div>
+ </div>
+</div>
+
+<h2>STELLA (sem topo e sem barra — espaço especial)</h2>
+<div class="bx st">
+ <div><b class="az">Mesa</b> — a reunião com os seis + o chat</div>
+ <div class="seta">tocar no robô → o escritório dele, com "‹ STELLA"</div>
+ <div class="rb">
+  <div>Titan<small>= Preços<span class="w">1</span></small></div>
+  <div>Semp<small>= Marketing<span class="w">2</span></small></div>
+  <div>Argus<small>= Sala do Argus</small></div>
+  <div>Luna<small>sem tela ainda<span class="w">7</span></small></div>
+  <div>Mochi (Lana)<small>sem tela ainda<span class="w">7</span></small></div>
+  <div>Elia<small>sem tela ainda<span class="w">7</span></small></div>
+ </div>
+ <div class="seta" style="margin-top:16px">tocar no globo → <b class="az">Central Stella</b>: Pendências | Máquinas, com "‹ STELLA"</div>
+</div>
+
+<h2>ONDE SE MISTURA (perguntas para estudarmos)</h2>
+<div class="bx"><ul class="lst">
+ <li><span class="w">1</span><div>Duas portas para o Titan<span class="q">"Preços" no Início e o Titan na Mesa. É a mesma tela com dois nomes? Ao entrar pelo Início, o voltar é "‹ INÍCIO"; pela Mesa, "‹ STELLA".</span></div></li>
+ <li><span class="w">2</span><div>Duas portas para o Semp<span class="q">O mesmo caso: "Marketing" no Início e o Semp na Mesa.</span></div></li>
+ <li><span class="w">3</span><div>Estúdio (fotos) mora em Peças<span class="q">Mas quem faz as fotos (padrão 3/4) é o Semp. O Estúdio é do Semp ou da loja?</span></div></li>
+ <li><span class="w">4</span><div>Compras e Fornecedores em Peças<span class="q">O Semp cuida do momento de comprar e das mensagens ao fornecedor. De quem é?</span></div></li>
+ <li><span class="w">5</span><div>Cupons em dois lugares<span class="q">Os cupons ficam em Ofertas (Titan) e os Cartões ficam em Marketing (Semp).</span></div></li>
+ <li><span class="w">6</span><div>Site × Luna<span class="q">Pedidos e Mensagens ficam no Site, mas a Luna é a de encomendas e transações.</span></div></li>
+ <li><span class="w">7</span><div>Três robôs sem escritório<span class="q">Luna, Mochi e Elia sentam à Mesa, mas tocar neles ainda não leva a lugar nenhum.</span></div></li>
+</ul></div>
+<div class="pe">Só leitura do que está aprovado: nada aqui é proposta ainda.</div>
+</body></html>

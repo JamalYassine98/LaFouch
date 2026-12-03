@@ -26,6 +26,8 @@ docs/PUBLICAR-NUVEM-GITHUB.md, este arquivo. Começo de cada pedido: `python3 to
 
 9. (02/12) Stella: central APROVADA 12:49 (work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md), B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY em lafouch-2f6bd), B4 APROVADO 13:22 (work/nuvem/B4-TESTLAB-PELA-NUVEM-02-12.md). Dono 13:26 (opção A): tudo isso ESPERA o LaFouch Teste instalado; depois fatias só no teste. Até lá: apoio à APP.
 
+10. (03/12) Central da Stella LIBERADA (dono 03/12: LaFouch Teste pronto). Ramo `nuvem/stella-f1` = fatia 1 (regras stella*) + fatia 2 (porta stellaPasse). No TESTE roda o ramo `nuvem/teste-03-12` = stella-f1 + destaque + pacote do cupom: regras publicadas 03/12 (run 47126740675) e tudo (run 47133036913, 27 funções; stellaPasse criada); emulador 3644/3644 + 9/9 estragos (run 47129899804); cupom real 27/27 (run 47133794761). Falta o dono rodar work/nuvem/F2-CRACHA-COMANDOS-03-12.md (conta stella-pc sem chave). Loja real: nada.
+
 ## Aprovado e esperando outros
 - Pacote do cupom da loja + VIP só com e-mail (aprovado 24/11): parte da nuvem PRONTA e provada no teste. Espera APP (emitir px com email/venda/total;
   repetir em motivo 'tente'; lojaDesfaz) + SITE (motivo 'conta' → Entrar/Criar conta) + OK ESBOCO + ordem do dono → então merge do ramo no main e publicar na loja.

@@ -88,6 +88,45 @@ def faz_voz(p, pid, saida):
     return r
 
 
+LP_WIN = '/mnt/d/Argus/ferramentas/liveportrait'
+PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
+GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
+def gesto_python(log):
+    """O python do LivePortrait no Windows (placa de vídeo). Prepara o venv dele sempre do mesmo jeito (passos fixos);
+    o pronto.txt guarda a lista instalada: mudou a lista, instala de novo (o que já está instalado passa rápido)."""
+    py = os.path.join(LP_WIN, 'venv', 'Scripts', 'python.exe'); marca = os.path.join(LP_WIN, 'venv', 'pronto.txt')
+    req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')] + GESTO_EXTRA
+    lista = ' '.join(req)
+    if os.path.exists(py) and os.path.exists(marca) and open(marca).read().split('\n', 1)[-1] == lista: return py
+    w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
+    if not os.path.exists(py):
+        subprocess.run([PY310, '-m', 'venv', w(os.path.join(LP_WIN, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
+    pip = [py, '-m', 'pip', 'install', '--disable-pip-version-check']
+    subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    # o torch com CUDA vem do índice do PyTorch; o resto (dependências) do PyPI de sempre
+    subprocess.run(pip + ['torch==2.6.0', 'torchvision==0.21.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    subprocess.run(pip + req, stdout=log, stderr=subprocess.STDOUT, check=True)
+    open(marca, 'w').write(time.strftime('%Y-%m-%d %H:%M:%S') + '\n' + lista)
+    return py
+
+
+def faz_gesto(p, pid, saida):
+    """Pedido de GESTO: o retrato e a referência ficam em caixa/gesto/<id>/; o setor gesto devolve o robô fazendo o gesto."""
+    base = os.path.join(CX, 'gesto', pid); os.makedirs(base, exist_ok=True)
+    ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
+    w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
+    t = time.time()
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        try: py = gesto_python(log)
+        except subprocess.CalledProcessError as e: return {'estado': 'não rodou', 'motivo': 'preparar o LivePortrait falhou (ver rodada.log): %s' % e}
+        rc = subprocess.run([py, w(os.path.join(A, 'setor_gesto', 'porta.py')), w(ped), w(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
+    r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}
+    j = os.path.join(saida, 'resultado.json')
+    if os.path.exists(j): v = json.load(open(j, encoding='utf-8')); r['estado'] = v['estado']; r['gesto'] = v
+    else: r['estado'] = 'não rodou'; r['motivo'] = 'o setor gesto não devolveu resultado (ver rodada.log)'
+    return r
+
+
 def faz(arq):
     p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: aceita arquivo com BOM (o ícone antigo, de PowerShell, escrevia assim)
     pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
@@ -98,6 +137,8 @@ def faz(arq):
         atualiza_argus()
         if setor == 'voz':
             res.update(faz_voz(p, pid, saida)); raise StopIteration
+        if setor == 'gesto':
+            res.update(faz_gesto(p, pid, saida)); raise StopIteration
         d, c = prepara(p.get('commit') or 'origin/main'); res['commit'] = c
         res.update(M.roda_porta(d, setor, modo, saida, env={'ARGUS_PAUSA': os.environ['ARGUS_PAUSA']}))
         if P.pausado(): res['estado'] = 'pausado'
@@ -113,7 +154,7 @@ def faz(arq):
 
 def chave(p):
     """o que faz dois pedidos serem o MESMO pedido: mesmo setor, mesmo modo, mesmo commit."""
-    if p.get('setor') == 'voz': return ('voz', p.get('id'))   # cada pedido de voz traz os seus áudios
+    if p.get('setor') in ('voz', 'gesto'): return (p.get('setor'), p.get('id'))   # cada pedido de voz ou de gesto traz os seus arquivos
     return (p.get('setor', 'app'), p.get('modo', 'rapida'), p.get('commit') or 'origin/main')
 
 
