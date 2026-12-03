@@ -240,7 +240,6 @@
 
 ## Recados esperando
 
-- para **APP**: Teste instável achado no PC (03/12 ~11:45, commit 422ecb3ba, WSL): tests/run.py parou com TimeoutError em pg.click('.tl.fant >> nth=0') (30 s esperando o .tl.fa
 - para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
 - para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
 - para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
