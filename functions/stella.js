@@ -25,7 +25,8 @@ const uidRobo = (robo, onde) => 'robo-' + robo + '-' + onde; // um login por rob
 
 // ---------- Porta stellaPasse (fatia 2 da nuvem, 03/12): o crachá de cada robô, sem chave guardada (regra 22) ----------
 // Quem pede prova quem é com um token de IDENTIDADE do Google, de uma conta de serviço SEM chave, feito para ESTA porta (audience):
-//   PC:    gcloud auth print-identity-token --impersonate-service-account=stella-pc@<projeto>.iam.gserviceaccount.com --audiences=<URL>
+//   PC:    gcloud auth print-identity-token --impersonate-service-account=stella-pc@<projeto>.iam.gserviceaccount.com --audiences=<URL> --include-email
+//          (sem --include-email o token não leva o e-mail e a porta recusa — achado da sessão do PC, 03/12)
 //   nuvem: o token da própria conta de serviço do trabalho do Argus (stella-nuvem@…)
 // A conta diz a MÁQUINA (onde); o robô é o que o plantão pedir, da lista dos 6 (o PC é o "potenciador" de todos, dono 03/12).
 const CONTAS = { 'stella-pc': 'pc', 'stella-nuvem': 'nuvem' };
