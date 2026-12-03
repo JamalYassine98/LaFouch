@@ -1,0 +1,28 @@
+{
+ "fonte": "Rádio Câmara (CC BY — crédito: Rádio Câmara / Câmara dos Deputados), 3 edições nov/2026, 72 janelas de 6 s de voz masculina sem música",
+ "silabas_por_s": [
+  3.83,
+  4.49,
+  5.11
+ ],
+ "pausa_curta_ms": [
+  80,
+  120,
+  228
+ ],
+ "pausa_longa_ms": [
+  254,
+  280,
+  380
+ ],
+ "s_ms": [
+  30,
+  70,
+  120
+ ],
+ "s_centro_hz": [
+  4049,
+  5117,
+  5516
+ ]
+}

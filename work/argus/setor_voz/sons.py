@@ -98,7 +98,7 @@ def forca_vogal(y, ini, fim):
 
 def medir(wav, esperado, lingua="pt", texto=None):
     y, palavras, seq = ouvir(wav, lingua)
-    import regua_forte
+    import regua_forte  # mesma pasta
     fortes2 = regua_forte.medir(y, 16000, _cache["ts"], texto or palavras, esperado)
     ouv = [s for s, _, _ in seq]
     blocos = [w for w in re.split(r"\s+", esperado) if w.strip(".,?!¿¡")]

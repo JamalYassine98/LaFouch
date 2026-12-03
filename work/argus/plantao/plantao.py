@@ -51,6 +51,43 @@ def prepara(commit):
     return d, c
 
 
+def atualiza_argus():
+    """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
+    work/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = segue com o que tem."""
+    eu = os.path.abspath(__file__); antes = open(eu, 'rb').read()
+    if git('fetch', '-q', 'origin', 'main').returncode == 0:
+        git('checkout', '-q', 'origin/main', '--', 'work/argus')
+    if open(eu, 'rb').read() != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
+        print('plantão novo no main: recomeçando com ele', flush=True)
+        os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])
+
+
+def voz_python():
+    """Quem ouve a voz: o python das vozes do PC do dono (Whisper e fonemas na placa de vídeo), chamado do Ubuntu pelo
+    próprio Windows. Na nuvem: o python desta máquina. Config: ~/.argus/plantao.json {"voz_python": "..."}."""
+    for x in (C.get('voz_python'), '/mnt/d/Backup LaFouch Voices/LaFouch-voz/venv-voz/Scripts/python.exe'):
+        if x and os.path.exists(x): return x
+    return sys.executable
+
+
+def faz_voz(p, pid, saida):
+    """Pedido de VOZ: os áudios ficam em caixa/voz/<id>/ (junto com o pedido); o setor voz devolve o resultado."""
+    base = os.path.join(CX, 'voz', pid); os.makedirs(base, exist_ok=True)
+    ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
+    py = voz_python(); porta = os.path.join(A, 'setor_voz', 'porta.py')
+    win = py.endswith('.exe')   # o python do Windows só entende caminho do Windows
+    cam = (lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()) if win else (lambda x: x)
+    t = time.time()
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        rc = subprocess.run([py, cam(porta), cam(ped), cam(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
+    r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}
+    j = os.path.join(saida, 'resultado.json')
+    if os.path.exists(j):
+        v = json.load(open(j, encoding='utf-8')); r['estado'] = v['estado']; r['voz'] = v
+    else: r['estado'] = 'não rodou'; r['motivo'] = 'o setor voz não devolveu resultado (ver rodada.log)'
+    return r
+
+
 def faz(arq):
     p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: aceita arquivo com BOM (o ícone antigo, de PowerShell, escrevia assim)
     pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
@@ -58,9 +95,13 @@ def faz(arq):
     batida({'pedido': pid, 'setor': setor, 'modo': modo, 'desde': time.time()})
     res = {'id': pid, 'pedido': p, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}
     try:
+        atualiza_argus()
+        if setor == 'voz':
+            res.update(faz_voz(p, pid, saida)); raise StopIteration
         d, c = prepara(p.get('commit') or 'origin/main'); res['commit'] = c
         res.update(M.roda_porta(d, setor, modo, saida, env={'ARGUS_PAUSA': os.environ['ARGUS_PAUSA']}))
         if P.pausado(): res['estado'] = 'pausado'
+    except StopIteration: pass
     except SystemExit as e: res['estado'] = 'não rodou'; res['motivo'] = str(e)
     except Exception as e: res['estado'] = 'não rodou'; res['motivo'] = '%s: %s' % (type(e).__name__, e)
     res['fim'] = time.strftime('%Y-%m-%d %H:%M:%S')
@@ -72,6 +113,7 @@ def faz(arq):
 
 def chave(p):
     """o que faz dois pedidos serem o MESMO pedido: mesmo setor, mesmo modo, mesmo commit."""
+    if p.get('setor') == 'voz': return ('voz', p.get('id'))   # cada pedido de voz traz os seus áudios
     return (p.get('setor', 'app'), p.get('modo', 'rapida'), p.get('commit') or 'origin/main')
 
 
@@ -100,7 +142,12 @@ if __name__ == '__main__':
     try: fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: sys.exit(0)
     print('Argus de plantão · caixa:', CX, flush=True)
+    ultima = 0
     while True:
+        if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo
+            ultima = time.time()
+            try: atualiza_argus()
+            except Exception as e: print('não atualizei (segue):', e, flush=True)
         try: batida(); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)
