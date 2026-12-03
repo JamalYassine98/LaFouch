@@ -86,7 +86,7 @@
         return dayKey(x.ts) === hoje && !x.estorno;
       });
     if (!fechoDia(hoje) && vs.length && h >= 14 && Date.now() - Math.max.apply(null, vs.map(function (x) { return x.ts; })) > 3600000)
-      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'fechar', id: '' };
+      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'view', id: 'dia' }; // ESBOÇO: leva ao fechamento, nunca fecha num toque
     return null;
   };
   ACT.fechoadia = function () {

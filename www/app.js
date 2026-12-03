@@ -7201,7 +7201,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     ['ped', 'Pedidos online'],
     ['onl', 'Loja online'],
     ['clientes', 'Clientes'],
-    ['notif', 'Pendências'],
+    ['notif', 'Notificações'],
+    ['mesa', 'Stella'],
+    ['robo', 'Escritório'],
+    ['central', 'Central Stella'],
     ['ajustes', 'Ajustes']
   ];
 
@@ -21952,52 +21955,145 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return Date.now() - x.ts < 60 * DAY;
     }).slice(0, 60);
   }
+  // ESBOÇO Mesa da S.T.E.L.L.A (ESBOCO 29/11, ideia do dono 16:32): o sino = NOTIFICAÇÕES (só o que aconteceu); as PENDÊNCIAS = a MESA,
+  // onde cada robô senta com os assuntos dele e o dono decide. Uma lista só (notifAgora), separada por quem é dono do assunto.
+  var JANELA = { temaVer: 1 }; // o que abre janela (tarefa/ler) não leva "›" — regra 16
+  function ehAviso(i) { return i.id === 'novo' || i.id === 'upd'; } // aconteceu (pedido novo, atualização pronta) → Notificações
+  function roboDe(i) { return i.act === 'temaVer' ? 'semp' : (i.id === 'ajustes' || i.pix) ? 'lulinet' : 'titan'; }
+  // a mesa: os seis da colmeia em volta (Argus na cabeceira, Elia ao pé, do lado do dono); papel curto de cada um
+  var MESA = [['argus', 'Argus', 'confere cada versão', 'A', -90], ['titan', 'Titan', 'preços e contas', 'T', 210], ['semp', 'Semp', 'marketing', 'S', 150],
+    ['lulinet', 'Lulinet', 'loja e clientes', 'L', 330], ['laulinet', 'Laulinet', 'teste de leitura', 'L', 30], ['elia', 'Elia', 'só sua', 'E', 90]];
   function notifContagem() {
     var n = 0;
-    try {
-      n = notifAgora().length;
-    } catch (e) {}
-    return n + S.notifs.filter(function (x) {
-      return !x.lida;
-    }).length;
+    try { n = notifAgora().filter(ehAviso).length; } catch (e) {}
+    return n + S.notifs.filter(function (x) { return !x.lida; }).length;
+  }
+  function mesaContagem() { try { return notifAgora().filter(function (i) { return !ehAviso(i); }).length; } catch (e) { return 0; } }
+  function frase(s) { s = String(s || '').split(/\.\s/)[0].replace(/\.$/, '').replace(/ · veja por quê$/, ''); return /^[A-ZÀ-Ú](?![A-ZÀ-Ú0-9])/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+  function linhaAv(i) {
+    return '<button type="button" class="nvL ntL" data-act="' + i.act + '" data-id="' + esc(i.id || '') + '"><span class="nvIc"><i class="ntPt" style="background:' + i.c + '"></i></span><span class="nvTx"><b>' + esc(i.t) + '</b>' +
+      (i.s ? '<small>' + esc(frase(i.s)) + '</small>' : '') + '</span>' + (JANELA[i.act] ? '' : '<i aria-hidden="true">›</i>') + '</button>';
   }
   function renderNotif() {
     var el = $('v-notif');
     if (!el || S.view !== 'notif') return;
-    var ag = notifAgora(),
-      h = '<div class="top"><div><h1>Pendências</h1><div class="crumb">O que precisa de você agora.</div></div></div>';
-    function cartao(i) {
-      return (
-        '<section class="card" style="border-left:4px solid ' + i.c + ';display:flex;align-items:center;gap:10px;justify-content:space-between"><div><b style="font-size:15px' + (i.prim ? ';color:var(--bad)' : '') + '">' + esc(i.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(i.s) + '</div></div>' +
-        '<button type="button" class="mini p" data-act="' + i.act + '" data-id="' + i.id + '">' + esc(i.b) + '</button></section>'
-      );
+    var ev = notifAgora().filter(ehAviso),
+      h = '<div class="top"><div><h1>Notificações</h1></div></div>';
+    if (!ev.length && !S.notifs.length) h += lfVazioHtml(ICO_D.notif, 'Nenhuma notificação', 'Pedidos, mensagens e pagamentos aparecem aqui assim que chegam.');
+    if (ev.length) h += '<section class="nvLista">' + ev.map(linhaAv).join('') + '</section>';
+    if (S.notifs.length) {
+      h += (ev.length ? '<div class="lbl">Antes</div>' : '') + '<section class="nvLista">' + S.notifs.map(function (x) {
+        return '<div class="ntH"><b>' + esc(x.t) + '</b><small>' + fd(x.ts) + ' · ' + fh(x.ts) + '</small>' +
+          (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + '</section><div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar</button></div>';
     }
-    var urg = ag.filter(urgente),
-      acomp = ag.filter(function (i) {
-        return !urgente(i);
-      });
-    h += '<div class="lbl" style="color:' + (urg.length ? 'var(--bad)' : 'var(--mute)') + '">' + LF_TITAN + ' · precisa de você agora · ' + urg.length + '</div>';
-    h += urg.length ? urg.map(cartao).join('') : '<section class="card"><b>Tudo em ordem.</b><div class="hint" style="margin:2px 0 0">Nada urgente agora.</div></section>';
-    if (acomp.length) h += '<div class="lbl">Para acompanhar · ' + acomp.length + '</div>' + acomp.map(cartao).join('');
-    if (typeof ACT.guardAbre === 'function') h += '<button type="button" class="gBtn ntGd' + lkCls(true) + '" data-act="guardAbre">Ver todas as conferências do ' + LF_TITAN + ' ›</button>';
-    h += '<div class="lbl">Histórico</div>';
-    h += S.notifs.length
-      ? S.notifs
-          .map(function (x) {
-            return '<section class="card"><b style="font-size:15px">' + esc(x.t) + '</b><div class="hint" style="margin:2px 0 0">' + esc(x.s) + '</div><div class="hint" style="margin:4px 0 0">' + fd(x.ts) + ' ' + fh(x.ts) + '</div>' +
-              (x.acts && x.acts.length ? '<div class="ntAc">' + x.acts.map(function (a) { return '<button type="button" class="ntLk" data-act="' + a.act + '" data-id="' + esc(a.id) + '">' + esc(a.b) + '</button>'; }).join('') + '</div>' : '') + '</section>';
-          })
-          .join('') +
-        '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
-      : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
     el.innerHTML = h;
   }
-  // abrir Pendências = os avisos do histórico ficam lidos (antes do desenho: o sino e a lista saem certos juntos — o "12" do Android)
+  // abrir Notificações = os avisos do histórico ficam lidos (antes do desenho: o sino e a lista saem certos juntos — o "12" do Android)
   AO_ABRIR.notif = function () {
-    S.notifs.forEach(function (x) {
-      x.lida = true;
-    });
+    S.notifs.forEach(function (x) { x.lida = true; });
   };
+
+  // ESBOÇO v2 (ESBOCO 29/11 20:01, ideia do dono): a MESA é a sala de reunião — limpa: os seis retratos em volta, a conversa com
+  // todos e uma linha só "Todas as pendências ⌄" (fechada; os urgentes aparecem nela em vermelho e o assento de quem cuida acende).
+  // Tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA"): as pendências do setor (112a). A conversa, as Lições, o Caderno
+  // e as Aulas são a 112b: só quando a S.T.E.L.L.A virar IA.
+  var FOTO = {};   // os retratos aprovados são arquivos do app (www/img/stella/), um por robô
+  MESA.forEach(function (r) { FOTO[r[0]] = 'img/stella/' + r[0] + '.jpg'; });
+  var SETA = '<span class="dbSt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
+  function itensMesa() {
+    var it = notifAgora().filter(function (i) { return !ehAviso(i); }), por = {};
+    MESA.forEach(function (r) { por[r[0]] = it.filter(function (i) { return roboDe(i) === r[0]; }).sort(function (a, b) { return (b.urg ? 1 : 0) - (a.urg ? 1 : 0); }).concat(mesaExtra(r[0])); });
+    return por;
+  }
+  function renderRobo() {
+    var el = $('v-robo');
+    if (!el || S.view !== 'robo') return;
+    var k = S.rbK || 'semp', r = MESA.filter(function (x) { return x[0] === k; })[0], pend = itensMesa()[k];
+    var h = '<div class="top"><div><h1>' + r[1] + '</h1></div></div>' +
+      '<div class="rbCab"><img class="rbFoto" src="' + FOTO[k] + '" alt="' + r[1] + '"><div><b>' + r[2].charAt(0).toUpperCase() + r[2].slice(1) + '</b><small>' + (k === 'argus' ? 'só informa' : 'aprende com o senhor') + '</small></div></div>';
+    h += '<div class="lbl rbLb">Pendências' + (pend.length ? ' · ' + pend.length : '') + '</div>' +
+      (pend.length ? '<section class="nvLista">' + pend.map(linhaAv).join('') + '</section>' : '<div class="note n-ok">nada para o senhor agora</div>');
+    el.innerHTML = h;
+  }
+  // o que o Argus e a Elia têm para a mesa hoje (dados de verdade do app; nada inventado)
+  function mesaExtra(k) {
+    if (k === 'argus') return [{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }];
+    return [];
+  }
+  function renderMesa() {
+    var el = $('v-mesa');
+    if (!el || S.view !== 'mesa') return;
+    var por = itensMesa();
+    var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';
+    el.innerHTML = h;
+    mesaLab(por);
+  }
+
+  // A CENTRAL STELLA (dono 03/12 07:51–09:09): o GLOBO da Mesa abre esta tela (lugar ›, "‹ STELLA"); a MESMA tela abre pelos dois
+  // cliques no escudinho do PC. Duas partes, escolha de dois lados: Pendências (o que os robôs têm para o senhor, por robô, urgentes
+  // primeiro — saiu da linha "Todas as pendências" da Mesa) e Máquinas (estudos e saúde dos seis: chega com o plantão na nuvem, fatia 2).
+  function renderCentral() {
+    var el = $('v-central');
+    if (!el || S.view !== 'central') return;
+    if (S.ctAba !== 'maq') S.ctAba = 'pend';
+    var por = itensMesa(), tot = 0, urg = 0;
+    MESA.forEach(function (r) { tot += por[r[0]].length; urg += por[r[0]].filter(function (i) { return i.urg; }).length; });
+    var h = '<div class="top"><div><h1>Central Stella</h1><p class="msSub">' + (tot ? tot + (tot === 1 ? ' pendência' : ' pendências') + (urg ? ' · <span class="msUr">' + urg + (urg === 1 ? ' urgente' : ' urgentes') + '</span>' : '') : 'nada para o senhor agora') + '</p></div></div>' +
+      '<div class="ctLados" role="tablist">' + [['pend', 'Pendências', urg], ['maq', 'Máquinas', 0]].map(function (x) {
+        return '<button type="button" class="seg' + (S.ctAba === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (S.ctAba === x[0]) + '" data-act="ctAba" data-id="' + x[0] + '">' + x[1] + (x[2] ? ' <span class="msUr">' + x[2] + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    if (S.ctAba === 'pend') {
+      var algum = false;
+      ['titan', 'semp', 'lulinet', 'laulinet', 'argus', 'elia'].forEach(function (k) {
+        var r = MESA.filter(function (x) { return x[0] === k; })[0], L = por[k];
+        if (!L.length) return; algum = true;
+        var u = L.filter(function (i) { return i.urg; }).length;
+        h += '<div class="lbl' + (u ? ' ctUrg' : '') + '">' + r[1] + ' · ' + (u ? u + (u === 1 ? ' urgente' : ' urgentes') : L.length) + '</div><section class="nvLista">' + L.map(linhaAv).join('') + '</section>';
+      });
+      if (!algum) h += '<div class="note n-ok">nada para o senhor agora</div>';
+    } else {
+      h += '<div class="ctVazio"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>' +
+        '<b>As máquinas ainda não falam com o app</b><p>Quando o plantão do PC contar o que faz, aqui aparecem os estudos e a saúde de cada um.</p></div>';
+    }
+    el.innerHTML = h;
+  }
+  // A MESA DE COMANDO (v15, dono 02/12 11:20): o laboratório 3D num arquivo à parte, que só carrega ao abrir a Stella (dono 12:52).
+  // Cada robô: n = pendências dele; urgente/atenção = a cor do aviso; fora = sem notícia dele (a linha tracejada). Os do app estão de pé
+  // enquanto o app roda; o Argus e a Laulinet (no site) só ficam de pé quando a central da Stella disser (stella/presenca).
+  // Um ENVIO de verdade = uma pendência nova de um robô: o dado anda pela linha dele, a lente toma a cor, o feixe sobe e o globo absorve.
+  var ML = { mod: null, cena: null, ant: null };
+  // a vida em repouso de cada um (www/img/stella/vida/): as duas cenas "parado"; o Argus, o aro calmo com os olhos (01/12)
+  var VIDA = { argus: ['img/stella/vida/argus-calmo.mp4'] };
+  ['semp', 'titan', 'elia', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = ['img/stella/vida/' + k + '-parado.mp4', 'img/stella/vida/' + k + '-parado2.mp4']; });
+  function mesaRobos(por) {
+    var pres = (S.stellaPres || {});
+    // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
+    return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'].map(function (k) { var r = MESA.filter(function (x) { return x[0] === k; })[0];
+      var L = por[r[0]], urg = L.some(function (i) { return i.urg; });
+      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !pres[r[0]] : false;
+      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
+    });
+  }
+  function mesaLab(por) {
+    var caixa = $('msLab');
+    if (!caixa) return;
+    if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
+    var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
+    if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
+    var vai = function (m) {
+      if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
+      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || []; } });
+      // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
+      if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
+      ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
+    };
+    if (ML.mod) vai(ML.mod);
+    else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });
+  }
+
+
   // ===== Navegação entre abas e Dashboard. =====
   // Troca de aba.
   // window.__slide = +1 / -1 é posto por quem navega pela barra de baixo ou pelas abas Vendas·WhatsApp·Site: a tela desliza.
@@ -22013,6 +22109,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
     window.__onlAba = '';
     S.view = v;
+    document.documentElement.dataset.view = v;   // a tela aberta no <html>: o CSS de uma área inteira mora num lugar só (ex.: a aba azul da Stella)
     S.msg = '';
     // o endereço só mostra a tela (o voltar mora na pilha, src/99c-navegacao-s435.js): troca no lugar e mantém a guarda do voltar
     try { history.replaceState(history.state, '', '#' + v); } catch (e) {}
@@ -43936,7 +44033,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var ag = Date.now(), L = [];
     var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
     // Dinheiro
-    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta();
+    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta(); if (fal && fal.id !== 'caixa') fal = null; // ESBOÇO: 'Fechar o dia?' é sugestão, não caixa que não bate
     add('Dinheiro', 'caixa', 'Caixa conferido', fal ? 1 : cc >= 7 ? 1 : 0, { tp: fal ? 'Caixa de hoje não bate' : 'Conferir o caixa', s: fal ? fal.s || 'o caixa de hoje não bate' : cc === Infinity ? 'ainda não conferiu' : cc >= 7 ? 'faz ' + cc + ' dias' : '', b: 'Conferir', act: 'view', id: 'caixa', urg: !!fal });
     var venc = typeof avisosVenc === 'function' ? avisosVenc(3) : [];
     add('Dinheiro', 'contas', 'Contas vencendo em 3 dias', venc.length, { s: venc.slice(0, 2).map(function (a) { return a.e.nome; }).join(', '), b: 'Ver', act: 'view', id: 'desp' });
@@ -43987,8 +44084,15 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // S265 (14/11/2026): no Início o Guardião é UMA linha que abre as Pendências; a lista mora lá (uma lista só)
     var nG = pr.length; // o número é o mesmo que as Pendências mostram em "precisa de você agora"
     try { if (typeof notifAgora === 'function' && typeof urgente === 'function') nG = Math.max(nG, notifAgora().filter(urgente).length); } catch (e) {}
-    return '<section class="card guardC guard1 noconta" data-act="view" data-id="notif" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>' + LF_TITAN + ' · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
+    return '<section class="card guardC guard1 noconta" data-act="view" data-id="mesa" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>Stella · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
   }
+  // Mesa da S.T.E.L.L.A (112a, dono 29/11 20:11): tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA")
+  ACT.msVer = function (k) {
+    if (!MESA.some(function (x) { return x[0] === k; })) return;
+    S.rbK = k; return ACT.view('robo');
+  };
+  // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
+  ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
   // todas as conferências por assunto
   ACT.guardAbre = function () {
     lfJanela({
@@ -48486,7 +48590,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         return dayKey(x.ts) === hoje && !x.estorno;
       });
     if (!fechoDia(hoje) && vs.length && h >= 14 && Date.now() - Math.max.apply(null, vs.map(function (x) { return x.ts; })) > 3600000)
-      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'fechar', id: '' };
+      return { t: 'Fechar o dia?', s: 'Sem vendas há mais de 1 hora', c: 'var(--warn)', urg: false, b: 'Fechar', act: 'view', id: 'dia' }; // ESBOÇO: leva ao fechamento, nunca fecha num toque
     return null;
   };
   ACT.fechoadia = function () {
@@ -52408,6 +52512,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     renderClientes();
     pagCliRender();
     renderNotif();
+    renderMesa();
+    renderRobo();
+    renderCentral();
     renderDash();
     renderCaixa();
     renderDesp();

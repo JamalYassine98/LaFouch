@@ -76,7 +76,10 @@
     ['ped', 'Pedidos online'],
     ['onl', 'Loja online'],
     ['clientes', 'Clientes'],
-    ['notif', 'Pendências'],
+    ['notif', 'Notificações'],
+    ['mesa', 'Stella'],
+    ['robo', 'Escritório'],
+    ['central', 'Central Stella'],
     ['ajustes', 'Ajustes']
   ];
 

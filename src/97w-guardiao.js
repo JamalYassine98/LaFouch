@@ -12,7 +12,7 @@
     var ag = Date.now(), L = [];
     var add = function (g, k, t, n, o) { L.push(Object.assign({ g: g, k: k, t: t, n: n, ok: !n }, o || {})); };
     // Dinheiro
-    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta();
+    var cc = typeof ccDias === 'function' ? ccDias() : 0, fal = window.__fechoAlerta && window.__fechoAlerta(); if (fal && fal.id !== 'caixa') fal = null; // ESBOÇO: 'Fechar o dia?' é sugestão, não caixa que não bate
     add('Dinheiro', 'caixa', 'Caixa conferido', fal ? 1 : cc >= 7 ? 1 : 0, { tp: fal ? 'Caixa de hoje não bate' : 'Conferir o caixa', s: fal ? fal.s || 'o caixa de hoje não bate' : cc === Infinity ? 'ainda não conferiu' : cc >= 7 ? 'faz ' + cc + ' dias' : '', b: 'Conferir', act: 'view', id: 'caixa', urg: !!fal });
     var venc = typeof avisosVenc === 'function' ? avisosVenc(3) : [];
     add('Dinheiro', 'contas', 'Contas vencendo em 3 dias', venc.length, { s: venc.slice(0, 2).map(function (a) { return a.e.nome; }).join(', '), b: 'Ver', act: 'view', id: 'desp' });
@@ -63,8 +63,15 @@
     // S265 (14/11/2026): no Início o Guardião é UMA linha que abre as Pendências; a lista mora lá (uma lista só)
     var nG = pr.length; // o número é o mesmo que as Pendências mostram em "precisa de você agora"
     try { if (typeof notifAgora === 'function' && typeof urgente === 'function') nG = Math.max(nG, notifAgora().filter(urgente).length); } catch (e) {}
-    return '<section class="card guardC guard1 noconta" data-act="view" data-id="notif" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>' + LF_TITAN + ' · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
+    return '<section class="card guardC guard1 noconta" data-act="view" data-id="mesa" role="button" tabindex="0"><div class="guardT">' + guardIco() + '<b>Stella · ' + nG + (nG === 1 ? ' coisa' : ' coisas') + ' para olhar</b><i class="guardCh" aria-hidden="true">›</i></div></section>';
   }
+  // Mesa da S.T.E.L.L.A (112a, dono 29/11 20:11): tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA")
+  ACT.msVer = function (k) {
+    if (!MESA.some(function (x) { return x[0] === k; })) return;
+    S.rbK = k; return ACT.view('robo');
+  };
+  // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
+  ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
   // todas as conferências por assunto
   ACT.guardAbre = function () {
     lfJanela({

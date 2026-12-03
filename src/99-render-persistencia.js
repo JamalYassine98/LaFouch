@@ -52,6 +52,9 @@
     renderClientes();
     pagCliRender();
     renderNotif();
+    renderMesa();
+    renderRobo();
+    renderCentral();
     renderDash();
     renderCaixa();
     renderDesp();

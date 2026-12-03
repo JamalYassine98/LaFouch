@@ -184,6 +184,14 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Mesa de comando da Stella — fatia 1 (v15 + 112a + ajustes de 03/12; montável work/argus/esbocos/mesa-lab/)
+- Telas novas na tabela (`40-formatos-venda.js`): `mesa` (Stella), `robo` (Escritório, `S.rbK`) e `central` (Central Stella); `notif` passa a se chamar Notificações (o sino: só o que aconteceu).
+- Tudo em `89-notificacoes.js`: `MESA` (os seis: id, nome, papel), `itensMesa()` (pendências por robô, urgentes primeiro, + `mesaExtra`), `renderMesa` (o laboratório `#msLab` + título), `renderRobo` (retrato 72 px, papel, Pendências · N), `renderCentral` (Pendências | Máquinas; Máquinas vazia até a fatia 2) e `mesaLab()`, que só ao abrir a Stella importa `www/mesa-lab.mjs` (3D, com `www/lib/three.module.min.js`); sem 3D fica a mesa parada (`.msParado`). Retratos e vídeos de repouso em `www/img/stella/` (vão no pacote da atualização ao vivo).
+- `ACT.msVer(k)` abre o escritório; `ACT.ctAba` troca Pendências/Máquinas (`97w-guardiao.js`). O globo (`.msGlobo`, criado pelo `mesa-lab.mjs`) abre a Central. Voltar pela pilha.
+- `setView` grava `html[data-view]`: o CSS da área azul da Stella e o "sem topo e sem barra" (mesa e central) moram num lugar só no `style.css`.
+- O Guardião do Início leva à Mesa; "Fechar o dia?" leva ao fechamento (Dashboard › Hoje) e nunca fecha num toque; sai `[data-act="fechar"]` da regra da cor principal.
+- Prova: "Mesa de comando: Notificações no sino; todas as pendências na Central, por robô; sem topo nem barra; o globo abre a Central…". As provas antigas das Pendências foram para a Central e para o escritório do Titan.
+
 ## App só escuro (dono 02/12 12:02; implementado 03/12)
 - Não há escolha de tema: saíram o `97-tema.js` antigo (temaVal/temaSet/temaCard, a revelação em círculo, o ouvinte de `prefers-color-scheme`), a linha "Tema" de Ajustes (bloco Este aparelho: imp · seg · av · upd), todos os blocos claros do `style.css` (`prefers-color-scheme:light`, `data-tema`, `.lg-c`, `.tt`), o script `lf_tema` do `index.html` (um só `theme-color` #0f1216) e o `logo-app-claro.png`.
 - Fica uma chamada ao abrir: `LfBars.set({cor:'#0f1216', escuro:true})` (barras do Android). Ficam também o fundo claro da FOTO (`.pdIm`, `97-fotos-padrao.js`) e as temáticas de data (`97r-temas-s183.js`).
