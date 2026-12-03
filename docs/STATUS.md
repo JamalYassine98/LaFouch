@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Sala do Argus no celular — parte 1 (montável: a sala e a câmera no app, dados honestos) | work/argus/esbocos/sala-argus |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -264,6 +263,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 14:41 — ESBOCO: Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM
 - 03/12 12:47 — APP: Mesa fatia 1 implementada (8a47e87bb); espera fotos/OK ESBOCO para publicar só no Teste
 - 03/12 12:06 — NUVEM: Stella fatias 1+2 no lafouch-teste (regras + stellaPasse no ar; emulador 3644/3644, 9/9; cupom 27/27); comandos da conta stella-pc entregues ao dono
 - 03/12 11:52 — APP: app-so-escuro implementado (628dd4c68, ramo app/atualiza-ao-vivo; backup antes); espera Argus+fotos da ESBOCO; próximo: Mesa
@@ -277,7 +277,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 15:26 — ESBOCO: Conserto do 12 pronto para a APP
 - 02/12 15:18 — ESBOCO: Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM
 - 02/12 13:58 — ESBOCO: Argus nuvem: dev-shm + vigia de silêncio
-- 02/12 13:38 — ESBOCO: Mesa montável: vida em repouso + câmera pela largura
 - 02/12 13:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP
 - 02/12 13:23 — NUVEM: B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)
 - 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono

@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Sala do Argus no celular — parte 1 (montável: a sala e a câmera no app, dados honestos)",
- "arquivos": [
-  "work/argus/esbocos/sala-argus"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796319693.5228035,
+   "r": "Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM"
+  },
   {
    "t": 1796303805.022526,
    "r": "janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)"
@@ -40,10 +42,6 @@
   {
    "t": 1796230683.5512033,
    "r": "Argus nuvem: dev-shm + vigia de silêncio"
-  },
-  {
-   "t": 1796229484.9443,
-   "r": "Mesa montável: vida em repouso + câmera pela largura"
   }
  ],
  "leu": 1796313718.0621493
