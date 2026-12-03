@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | app-so-escuro (Fila) sobre a v642 | src/97-tema.js, src/96-ajustes.js, src/97-ajustes-lista.js, www/style.css, www/index.html, www/logo-app-claro.png, tests/run.py |
 | ESBOCO | setor gesto do Argus (LivePortrait no PC) | work/argus/setor_gesto, work/argus/plantao/plantao.py |
 | NUVEM | publicar regras da Stella (fatia 1) no lafouch-teste; fatia 2: porta stellaPasse | work/nuvem |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
@@ -255,6 +254,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 11:52 — APP: app-so-escuro implementado (628dd4c68, ramo app/atualiza-ao-vivo; backup antes); espera Argus+fotos da ESBOCO; próximo: Mesa
 - 03/12 11:04 — NUVEM: Stella fatia 1 (regras + tabela + provas) no ramo nuvem/stella-f1: emulador 3644/3644, estragos 8/8 (run 47119676789); não publicado. Respondido à ESBOCO (nomes das coleções) e ao PC (crachá opção A, conta stella-pc).
 - 03/12 10:16 — ESBOCO: janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)
 - 03/12 10:14 — ESBOCO: Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma
@@ -279,4 +279,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
 - 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
 - 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
-- 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
