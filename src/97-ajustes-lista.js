@@ -13,7 +13,8 @@
     av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
     sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
     upd: AJ_SVG('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>'),
-    bk: AJ_SVG('<path d="M6.7 18A4.5 4.5 0 0 1 6 9a6 6 0 0 1 11.7 1.5A4 4 0 0 1 17 18H6.7z"/>')
+    bk: AJ_SVG('<path d="M6.7 18A4.5 4.5 0 0 1 6 9a6 6 0 0 1 11.7 1.5A4 4 0 0 1 17 18H6.7z"/>'),
+    tv: AJ_SVG('<circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>') // teste ao vivo (só no LaFouch Teste)
   };
   var AJ_SETA = AJ_SVG('<path d="M9 6l6 6-6 6"/>'),
     AJ_ALCA = AJ_SVG('<path d="M5 9h14M5 15h14"/>'),
@@ -21,7 +22,7 @@
     // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
     AJ_BLOCOS = [
       ['Contas ligadas', ['ig', 'bk', 'sync']],
-      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
+      ['Este aparelho', ['imp', 'seg', 'av', 'upd', 'tv']]
     ],
     AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
   function ajOrdem() {

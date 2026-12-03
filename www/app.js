@@ -9,14 +9,15 @@
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
   //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
   //   dado de cliente) · relatorio = gravar erro + tela na área de testes (src/nucleo/relatorio.js), só no teste
+  //   aoVivo = o teste ao vivo com o Claude (src/nucleo/teste-ao-vivo.js, Fila 123), só no teste
   // A nuvem de teste também vale quando o endereço tem #projteste (lido uma vez na abertura): é o que os testes da sincronização
   // (tests/sync-*.py) usam no navegador — sem trocar o canal da atualização nem a faixa.
   var NUVEM_LOJA = { p: 'lafouch-2f6bd', k: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' };
   var NUVEM_TESTE = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
   var CANAL_NUVEM_TESTE = APP_CANAL === 'teste' || /projteste/.test(location.hash);
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, relatorio: true }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, relatorio: false };
+    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, relatorio: true, aoVivo: true }
+    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, relatorio: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
@@ -100,6 +101,59 @@
     if (/#test/.test(location.hash)) window.__rel = { envia: envia };
   }
   relLiga();
+  // ===== TESTE AO VIVO NO CELULAR (esboço ESBOCO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
+  // SÓ no "LaFouch Teste" (CANAL.aoVivo, decidido no src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
+  // O dono toca em Ajustes › "Testar com o Claude": nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
+  // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
+  // diferente. Um estado só (TV), uma janela só e a MESMA faixa do canal ("TESTE · vNNN") mostrando o que está acontecendo.
+  // Esboço: a sala (NUVEM) e o condutor dos roteiros (Argus) ainda não existem — os estados são mostrados para o dono ver.
+  var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0 }; // desligado · esperando · testando · terminado
+  var TV_HORA = 3600000;
+  function tvLigado() { return typeof CANAL !== 'undefined' && CANAL.aoVivo === true; }
+  function tvMin() { return Math.max(0, Math.ceil((TV.vence - Date.now()) / 60000)); }
+  function tvCodigo() { // 6 números de verdade aleatórios (o código é a chave da sala: nunca Math.random)
+    var a = new Uint32Array(1); crypto.getRandomValues(a); return ('00000' + (a[0] % 1000000)).slice(-6);
+  }
+  function tvResumo() { // o resumo da linha em Ajustes
+    if (TV.estado === 'esperando') return 'Código · ' + tvMin() + ' min';
+    if (TV.estado === 'testando') return 'Testando · ' + TV.passo + ' de ' + TV.total;
+    if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
+    return 'Desligado';
+  }
+  function tvCorpo() {
+    var cod = TV.codigo.slice(0, 3) + ' ' + TV.codigo.slice(3);
+    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCod">' + cod + '</div>' +
+      '<p class="tvSub">Vale por ' + tvMin() + ' min · só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
+      '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
+    if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
+      '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
+      '<button type="button" class="go pri" data-act="tvParar">Parar o teste</button>';
+    return '<div class="tvEst fim"><i class="tvPt"></i>Teste terminado</div><p class="tvTx">' +
+      (TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto.' : 'Tudo igual ao aprovado.') + '</p>' +
+      '<button type="button" class="go pri" data-act="tvNovo">Novo teste</button>';
+  }
+  var tvJn = null;
+  function tvJanela() {
+    if (tvJn) { tvJn.corpo.innerHTML = tvCorpo(); return; }
+    tvJn = lfJanela({ titulo: 'Testar com o Claude', cls: 'tvJn', monta: function (c) { c.innerHTML = tvCorpo(); }, aoFechar: function () { tvJn = null; } });
+  }
+  // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela, durante o teste, abre a janela (para parar)
+  function tvFaixa() {
+    var f = document.getElementById('canalFaixa'); if (!f) return;
+    var b = 'TESTE · v' + APP_BUILD;
+    f.textContent = TV.estado === 'testando' ? b + ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
+    f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
+    f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
+    if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
+  }
+  function tvMuda(e) { Object.assign(TV, e); tvFaixa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!tvLigado()) return;
+    ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvMuda({ estado: 'esperando', codigo: tvCodigo(), vence: Date.now() + TV_HORA }); tvJanela(); };
+    ACT.tvNovo = function () { tvMuda({ estado: 'esperando', codigo: tvCodigo(), vence: Date.now() + TV_HORA, passo: 0, total: 0, difs: 0 }); };
+    ACT.tvParar = function () { tvMuda({ estado: 'terminado' }); }; // (NUVEM) a sala recebe "parar" e a sessão para no passo em que está
+    window.__tvEsboco = tvMuda; // só no esboço: o fotógrafo mostra cada estado
+  });
   // ===== Estado global (S), tipos de peça, utilitários de DOM/texto e regras de dados (limpeza, lotes no caixa). =====
   // Tipos de peça base: preço de venda, reposição e custo (US$).
   var TIPOS = [
@@ -26460,6 +26514,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
       av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
       sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
+      tv: tvLigado() ? { t: 'Testar com o Claude', r: tvResumo(), vai: 'tvTeste', tarefa: true } : null, // só no LaFouch Teste (Fila 123)
       upd: { t: 'Atualização', r: APK.n && APK.est === 'pronto' ? 'Pronta' : upN ? (um.nome || upN) + ' pronta' : APP_NOME, al: !!upN || (APK.n && APK.est === 'pronto'), h: updCard() },
       bk: S.nuvem && S.nuvem.rt && typeof nuvemEnxutaHtml === 'function' ? nuvemEnxutaHtml() : { t: 'Cópias e nuvem', r: bkd < 0 ? 'Nenhuma cópia' : bkd === 0 ? 'Hoje' : 'Há ' + bkd + (bkd === 1 ? ' dia' : ' dias'), al: bkd < 0 || bkd > 7, h: backupHtml().replace(/<\/section>$/, nv + '</section>') }
     };
@@ -28201,7 +28256,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
     sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
     upd: AJ_SVG('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>'),
-    bk: AJ_SVG('<path d="M6.7 18A4.5 4.5 0 0 1 6 9a6 6 0 0 1 11.7 1.5A4 4 0 0 1 17 18H6.7z"/>')
+    bk: AJ_SVG('<path d="M6.7 18A4.5 4.5 0 0 1 6 9a6 6 0 0 1 11.7 1.5A4 4 0 0 1 17 18H6.7z"/>'),
+    tv: AJ_SVG('<circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>') // teste ao vivo (só no LaFouch Teste)
   };
   var AJ_SETA = AJ_SVG('<path d="M9 6l6 6-6 6"/>'),
     AJ_ALCA = AJ_SVG('<path d="M5 9h14M5 15h14"/>'),
@@ -28209,7 +28265,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
     AJ_BLOCOS = [
       ['Contas ligadas', ['ig', 'bk', 'sync']],
-      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
+      ['Este aparelho', ['imp', 'seg', 'av', 'upd', 'tv']]
     ],
     AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
   function ajOrdem() {

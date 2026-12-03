@@ -184,6 +184,11 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Teste ao vivo no celular — parte 1, as telas (Fila 123, aprovado 03/12 17:39; montável work/argus/esbocos/teste-ao-vivo/)
+- `src/nucleo/teste-ao-vivo.js`: um estado só (`TV`: desligado · esperando · testando · terminado), a janela de baixo "Testar com o Claude" (código de 6 números por `crypto.getRandomValues`, vale 1 h; Novo código; Parar o teste) e a MESMA faixa do canal (`#canalFaixa` ganha `tvOn` verde / `tvFim` vinho).
+- Liga só com `CANAL.aoVivo` — decidido no `src/nucleo/canal.js` (o único lugar que sabe "se é teste"). Ajustes › Este aparelho ganha a linha `tv` (tarefa, sem seta); no oficial `secs.tv` é `null` e a linha some.
+- Ainda NÃO: a sala da nuvem, o condutor das ordens e a foto da tela (partes 2 e 3).
+
 ## Sala do Argus — parte 2, ao vivo (03/12; montável work/argus/esbocos/sala-argus-2/)
 - `src/89b-sala-argus-vivo.js`: com a sala, a câmera ou as fotos abertas (AO_ABRIR/AO_SAIR), lê a cada 2 s `stellaArgus/{app|site|cam}` pela nuvem do app (`nvApi`/`nvToken`, login do dono) e as fotos `stellaArgus/{que}/{n}-agora.jpg` / `-aprovado.jpg` do Storage do projeto do canal (`CANAL.nuvem.p` + `.firebasestorage.app`). Só no LaFouch Teste (`CANAL_NUVEM_TESTE`); sem rodada, a sala diz a verdade (`saSemRodada`).
 - Tela `argfotos` (Fotos do aviso): Uma de cada vez | Comparar arrastando. O quadro do Argus 168 → 156 px (cabe com a Roboto do Android: 813 de 832).

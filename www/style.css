@@ -3194,3 +3194,19 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
 .saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
 .saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
 .saEt2{position:absolute;left:8px;top:8px;background:#070b12dd;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--warn)}.saEt2.ok{color:var(--ok)}
+
+/* TESTE AO VIVO (esboço 30/11, Fila 123) — só no LaFouch Teste: a janela do código e a faixa do canal mostrando o teste */
+.tvJn .ljCorpo{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-bottom:24px}
+.tvTx{margin:0;font-size:15px;color:var(--fg)}
+.tvCod{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:48px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.tvCod small{font-family:inherit;font-size:20px;color:var(--mute);letter-spacing:0}
+.tvSub{margin:-8px 0 0;font-size:13px;color:var(--mute)}
+.tvEst{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.tvPt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
+.tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
+.tvJn .go{width:100%;min-height:44px}
+@keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
+#canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
+#canalFaixa.tvFim{background:var(--accent);color:#fff}
