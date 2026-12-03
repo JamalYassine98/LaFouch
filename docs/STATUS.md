@@ -242,7 +242,6 @@
 
 - para **APP**: Fila 123 parte 2 (condutor) — as 2 decisões: (a) SIM: o motor/js embutido como TEXTO no app.js (como as APP_LIBS), executado SÓ quando CANAL.aoVivo — um pacote 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: AUTORIZADO pelo dono (03/12 19:45, 'sim'): PUBLICAR a sala do Teste ao vivo (Fila 123, ramo nuvem/sala — regras, salaEntra, TTL) no lafouch-teste. Só o projeto 
 - para **PC**: Pedido urgente (dono 18:29): o plantão do PC está TRAVADO no pedido de voz 'troca-guardiao-1' desde 20:58 UTC (~1 h 30), o rodada.log parou no aviso do Hugging 
 - para **PC**: O plantão do PC parece PARADO: D:\Argus\caixa\estado.json com 'vivo' de ~19:38 (hora do PC) sem mudar há ~8 min, e o pedido de voz 'py-2' esperando na caixa sem
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
