@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço Central da Stella no PC (diagnóstico + estudo PC/nuvem)",
- "arquivos": [
-  "work/argus/esbocos/central-pc/"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796292816.4905741,
+   "r": "esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono"
+  },
   {
    "t": 1796243359.0409353,
    "r": "mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)"
@@ -40,10 +42,6 @@
   {
    "t": 1796226903.4961386,
    "r": "Mesa montável parte 1 (base) pronta"
-  },
-  {
-   "t": 1796226686.6547778,
-   "r": "Atalho stella-argus (GitHub, conta do teste sem chave) funcionando; recado da NUVEM lido (central aprovada 12:49)"
   }
  ],
  "leu": 1796292586.7318673
