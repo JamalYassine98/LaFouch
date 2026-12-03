@@ -5,7 +5,8 @@
 # A sessão nunca guarda chave (regra 22): entra pela função salaEntra(código), que devolve um login curto só daquela sala.
 # O app só obedece ao VOCABULÁRIO fechado; aqui ele é conferido ANTES de mandar (ordem fora dele nunca sai da sessão).
 # Quem compara continua sendo o Argus da sessão (motor/compara.py): o celular só junta as peças e, quando pedido, a foto.
-import os, sys, json, time, urllib.request, urllib.error
+import os, sys, json, re, time, urllib.request, urllib.error
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 PROJETO = 'lafouch-teste'      # SÓ o projeto de teste: a loja real nunca tem salas
 REGIAO = 'southamerica-east1'
@@ -15,6 +16,18 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     'fim': ({'total': int, 'difs': int}, {}),
 }
 ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita
+
+
+def chave_web_teste():
+    """a chave PÚBLICA de web do projeto de teste (a mesma que o app usa), lida do único lugar que sabe qual é: src/nucleo/canal.js"""
+    f = os.path.join(R, 'src', 'nucleo', 'canal.js')
+    if os.path.exists(f): txt = open(f, encoding='utf-8').read()
+    else:   # o canal ainda só no ramo da APP (antes de entrar no main)
+        import subprocess
+        txt = subprocess.run(['git', '-C', R, 'show', 'origin/app/atualiza-ao-vivo:src/nucleo/canal.js'], capture_output=True, text=True).stdout
+    m = re.search(r"NUVEM_TESTE\s*=\s*\{\s*p:\s*'lafouch-teste',\s*k:\s*'([^']+)'", txt)
+    if not m: raise SystemExit('não achei a NUVEM_TESTE no canal.js')
+    return m.group(1)
 
 
 def confere(o):
@@ -67,9 +80,17 @@ class SalaNuvem:
             raise SystemExit('sala: %s %s → %d %s' % (metodo, url.split('/documents/')[-1], e.code, e.read()[:200]))
     def _doc(self, caminho): return '%s/v1/projects/%s/databases/(default)/documents/salas/%s%s' % (self.base, PROJETO, self.codigo, caminho)
     def entra(self):
-        j = self._pede('POST', self.funcoes + '/salaEntra', {'codigo': self.codigo}, auth=False) or {}
-        if not j.get('token'): raise SystemExit('a sala não abriu: %s' % (j.get('erro') or 'código errado, vencido ou já em uso'))
-        self.token, self.vence = j['token'], j.get('vence', 0)
+        """salaEntra (NUVEM 03/12 18:21): 200 {ok, sala, vence (ms), uid, token} · 403 {motivo:'codigo'} · 429 {motivo:'bloqueado'}.
+        O token é de login PERSONALIZADO: troca-se pelo de uso no login do Firebase com a chave pública de web do teste."""
+        r = urllib.request.Request(self.funcoes + '/salaEntra', data=json.dumps({'codigo': self.codigo}).encode(), headers={'Content-Type': 'application/json'}, method='POST')
+        try: j = json.load(urllib.request.urlopen(r, timeout=20))
+        except urllib.error.HTTPError as e:
+            try: m = json.loads(e.read()).get('motivo', '')
+            except Exception: m = ''
+            raise SystemExit('a sala não abriu: %s' % {'codigo': 'código errado, vencido ou já em uso', 'bloqueado': 'muitos códigos errados — espere 10 min', 'so-teste': 'isso só existe no projeto de teste'}.get(m, 'erro %d' % e.code))
+        auth = os.environ.get('SALA_AUTH', 'https://identitytoolkit.googleapis.com')   # o emulador: http://127.0.0.1:9099/identitytoolkit.googleapis.com
+        t = self._pede('POST', '%s/v1/accounts:signInWithCustomToken?key=%s' % (auth.rstrip('/'), chave_web_teste()), {'token': j['token'], 'returnSecureToken': True}, auth=False)
+        self.token, self.vence = t['idToken'], j.get('vence', 0) / 1000.0
     def sala(self):
         j = self._pede('GET', self._doc(''))
         return {k: _py(v) for k, v in (j or {}).get('fields', {}).items()}
