@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | sala-argus-2 (ao vivo) + publicar no LaFouch Teste | src/40-formatos-venda.js, src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css, www/sw.js, docs/novidades.json |
-| NUVEM | publicar no lafouch-teste: Argus ao vivo (stellaArgus + Storage) junto com Stella + destaque + cupom (ramo nuvem/teste-03-12b) | work/nuvem |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 16:02 — NUVEM: Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas
 - 03/12 15:42 — PC: Argus no PC: 2 causas consertadas (d2cabc40: autoprova sem autor do git; ffmpeg no venv); toques não travavam (2 itens lentos); 117 do comparador = quase todas o sino 12→1 (aprovado); selo adiado pelo dono 15:36
 - 03/12 15:14 — APP: sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2
 - 03/12 15:11 — NUVEM: crachá do PC confirmado pela sessão do PC; --include-email anotado
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
-- 02/12 12:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.

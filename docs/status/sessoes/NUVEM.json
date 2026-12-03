@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "publicar no lafouch-teste: Argus ao vivo (stellaArgus + Storage) junto com Stella + destaque + cupom (ramo nuvem/teste-03-12b)",
- "arquivos": [
-  "work/nuvem"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796324544.8230908,
+   "r": "Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas"
+  },
   {
    "t": 1796321462.1588476,
    "r": "crachá do PC confirmado pela sessão do PC; --include-email anotado"
@@ -40,10 +42,6 @@
   {
    "t": 1796226607.3702097,
    "r": "central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)"
-  },
-  {
-   "t": 1796226345.9908261,
-   "r": "Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado."
   }
  ],
  "leu": 1796323093.8474803
