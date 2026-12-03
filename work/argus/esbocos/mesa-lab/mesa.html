@@ -39,6 +39,11 @@ body.conv .th{display:flex}
 .th .eu{justify-content:flex-end}.th .eu div{background:#0e2440;border-color:#1d3d63}
 .th .ent div{border-style:dashed;background:transparent}
 .th .puxa{align-self:center;width:36px;height:4px;border-radius:2px;background:#2a4566;margin-bottom:4px}
+.fala{position:absolute;width:max-content;max-width:210px;transform:translate(-50%,-100%);background:rgba(7,18,36,.94);border:1px solid #1d3d63;border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.38;color:var(--fg);pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.fala b{display:block;font-size:10.5px;color:var(--mute);font-weight:600;margin-bottom:1px}
+.fala:after{content:"";position:absolute;left:var(--cx,50%);bottom:-6px;width:10px;height:10px;background:inherit;border-right:1px solid #1d3d63;border-bottom:1px solid #1d3d63;transform:translateX(-50%) rotate(45deg)}
+.fala.ent{border-style:dashed}.fala.ent:after{border-style:dashed}
+.eu2{position:absolute;right:24px;bottom:100px;max-width:260px;background:#0e2440;border:1px solid #1d3d63;border-radius:14px;padding:8px 12px;font-size:13px}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
@@ -333,10 +338,19 @@ window.quadro = (t0) => { const t = t0 / RITMO;
     const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
     const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
     const a2 = p.clone().project(cam), b2 = holo.position.clone().project(cam); s.ret.material.uniforms.L.value.set(b2.x - a2.x, b2.y - a2.y).normalize();
-    v3.set(p.x, y - 0.42, p.z).project(cam); s.el.style.left = ((v3.x + 1) / 2 * W) + 'px'; s.el.style.top = ((1 - v3.y) / 2 * H) + 'px';
+    v3.set(p.x, y - 0.42, p.z).project(cam); s.el.style.left = ((v3.x + 1) / 2 * W) + 'px'; s.el.style.top = ((1 - v3.y) / 2 * H) + 'px'; v3.set(p.x, y + 0.34, p.z).project(cam); s.el.dataset.tx = (v3.x + 1) / 2 * W; s.el.dataset.ty = (1 - v3.y) / 2 * H; s.el.dataset.id = s.b.id;
   });
   r.render(cena, cam);
 };
+window.rosto = async (id, url, t) => {   // esboço: troca o retrato por um quadro do vídeo (cena "pensando", "conferindo"…)
+  const s = seats.find(x => x.b.id === id); if (!s.cv) { s.cv = document.createElement('canvas'); s.cv.width = s.cv.height = 512; s.ctex = new THREE.CanvasTexture(s.cv); s.ctex.colorSpace = THREE.SRGBColorSpace; s.orig = s.ret.material.uniforms.m.value; s.vd = document.createElement('video'); s.vd.muted = true; s.vd.preload = 'auto'; }
+  if (!url) { s.ret.material.uniforms.m.value = s.orig; return; }
+  if (s.vd.dataset.u !== url) { s.vd.dataset.u = url; s.vd.src = url; await new Promise(r => s.vd.addEventListener('loadeddata', r, { once: true })); }
+  await new Promise(r => { s.vd.addEventListener('seeked', r, { once: true }); s.vd.currentTime = Math.min(t, s.vd.duration - 0.05); });
+  s.cv.getContext('2d').drawImage(s.vd, 0, 0, 512, 512); s.ctex.needsUpdate = true; s.ret.material.uniforms.m.value = s.ctex;
+};
+window.destaque = (id, k) => { const s = seats.find(x => x.b.id === id); s.ret.scale.setScalar(1 + 0.45 * k); s.hal.scale.setScalar(1 + 0.3 * k); };
+window.linhaConversa = (k) => { conversa.material.uniforms.c.value.setRGB(0.62 + 0.38 * k, 0.88 + 0.12 * k, 1); conversa.scale.setScalar(1); conversa.material.opacity = 1; conversa.visible = true; conversa.__k = k; };
 THREE.DefaultLoadingManager.onLoad = () => { window.quadro(0); window.pronto = true; };
 </script><script>
 /* esboço em vídeo da conversa (ESBOCO 03/12): window.cena(t) */
@@ -362,5 +376,35 @@ window.cena=function(t){
   let dig=document.getElementById('dig');if(!dig){dig=document.createElement('div');dig.id='dig';dig.style.cssText='position:absolute;left:28px;bottom:91px;font-size:11.5px;color:var(--mute)';document.body.appendChild(dig)}
   const pensa=[[2.9,4.4,'Titan está pensando…'],[5.4,6.4,'Titan chamou o Argus…'],[7.0,8.0,'Argus conferindo…'],[8.6,9.8,'Titan está pensando…']].find(x=>t>=x[0]&&t<x[1]);
   dig.textContent=pensa?pensa[2]:'';dig.style.display=pensa?'block':'none';
+};
+</script><script>
+window.reuniao = async function(t){
+  const B=document.body;B.classList.add('semtopo','chat');B.classList.remove('conv','chat2');
+  document.querySelector('.th').style.display='none';document.querySelector('.bal').style.display='none';
+  const ease=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2, vis=(a,b)=>ease((t-a)/.4)*(1-ease((t-b)/.4));
+  // a frase sendo escrita e o envio
+  const frase='Titan, o que houve no caixa?', ph=document.querySelector('.cx .ph');
+  if(t>=1&&t<2.4){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}else{ph.textContent='Fale com a Stella…';ph.style.color=''}
+  let eu=document.getElementById('eu2');if(!eu){eu=document.createElement('div');eu.id='eu2';eu.className='eu2';eu.textContent=frase;document.body.appendChild(eu)}
+  eu.style.opacity=vis(2.4,4.4);eu.style.transform=`translateY(${(1-ease((t-2.4)/.4))*8}px)`;
+  const F=[ // quem, de, até, texto, para
+    ['titan',4.6,7.4,'O caixa de ontem não fecha por G$ 25.000. Vou pedir ao Argus.',''],
+    ['titan',7.6,9.6,'Argus, confere a venda das 17:40?','argus'],
+    ['argus',11.0,13.0,'Conferido. Lançada duas vezes.','titan'],
+    ['titan',13.4,17,'Era isso, senhor: entrou duas vezes. Posso desfazer a repetida?','']];
+  const pos=id=>{const e=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id===id);return {x:+e.dataset.tx,y:+e.dataset.ty-56}};
+  F.forEach((f,i)=>{let e=document.getElementById('f'+i);if(!e){e=document.createElement('div');e.id='f'+i;e.className='fala'+(f[4]?' ent':'');
+      const nome=f[0][0].toUpperCase()+f[0].slice(1),para=f[4]?' → '+f[4][0].toUpperCase()+f[4].slice(1):'';e.innerHTML=`<b>${nome}${para}</b>${f[3]}`;document.body.appendChild(e)}
+    const p=pos(f[0]);let x=Math.max(24+105,Math.min(390-24-105,p.x));e.style.left=x+'px';e.style.top=(p.y-22)+'px';e.style.setProperty('--cx',(105+(p.x-x))+'px');
+    const o=vis(f[1],f[2]);e.style.opacity=o;e.style.display=o>0.001?'block':'none';e.style.marginTop=((1-ease((t-f[1])/.4))*6)+'px'});
+  // a linha entre os dois acende enquanto eles conversam
+  window.linhaConversa(vis(7.4,13.0));
+  // quem fala cresce um pouco (dá para ver o rosto reagir)
+  window.destaque('titan',Math.max(vis(2.6,9.6),vis(12.6,17)));window.destaque('argus',vis(9.6,13.0));
+  // os rostos reagem
+  const tp=(t>=2.6&&t<4.6)?['vid/titan-pensando.mp4',t-2.6+2]:(t>=12.6&&t<13.4)?['vid/titan-pensando.mp4',t-12.6+3]:(t>=13.4)?['vid/titan-satisfeito.mp4',t-13.4+1]:null;
+  await window.rosto('titan',tp&&tp[0],tp&&tp[1]);
+  const ap=(t>=9.6&&t<11.0)?['vid/argus-conferindo.mp4',t-9.6+2]:null;
+  await window.rosto('argus',ap&&ap[0],ap&&ap[1]);
 };
 </script></body></html>
