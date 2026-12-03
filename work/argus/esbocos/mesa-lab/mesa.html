@@ -31,7 +31,7 @@ body.semtopo .topo{display:none}body.semtopo h1{top:40px}body.semtopo .sub{top:7
 body.semtopo canvas,body.semtopo #rots{transform:translateY(-56px)}
 body.conv canvas,body.conv #rots{transform:translateY(-118px) scale(.62);transform-origin:50% 0}
 body.conv .sub{display:none}body.conv .bal{display:none!important}
-.th{position:absolute;left:24px;right:24px;bottom:104px;display:none;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.th{position:absolute;left:24px;right:24px;bottom:110px;display:none;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
 body.conv .th{display:flex}
 .th .m{display:flex;gap:10px;align-items:flex-start}.th .m img{width:28px;height:28px;border-radius:50%;flex:none}
 .th .m div{background:rgba(7,18,36,.92);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
@@ -338,4 +338,29 @@ window.quadro = (t0) => { const t = t0 / RITMO;
   r.render(cena, cam);
 };
 THREE.DefaultLoadingManager.onLoad = () => { window.quadro(0); window.pronto = true; };
+</script><script>
+/* esboço em vídeo da conversa (ESBOCO 03/12): window.cena(t) */
+window.cena=function(t){
+  const B=document.body;B.classList.add('semtopo','chat');B.classList.remove('conv','chat2');
+  const ease=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2, seg=(a,b)=>ease((t-a)/(b-a));
+  const k=seg(3.6,4.6)*(1-seg(13.2,14.2));                 // a cena encolhe e volta
+  const tr=`translateY(${-24*k}px) scale(${1-0.42*k})`;
+  document.querySelectorAll('canvas,#rots').forEach(e=>{e.style.transformOrigin='50% 0';e.style.transform=tr});
+  document.querySelector('.sub').style.opacity=1-k;
+  const th=document.querySelector('.th');th.style.display='flex';th.style.opacity=1-seg(13.2,13.8);
+  const msgs=[...th.querySelectorAll('.m')], quando=[2.6,4.4,6.4,8.0,9.8];
+  msgs.forEach((m,i)=>{const a=seg(quando[i],quando[i]+.45);m.style.opacity=a;m.style.transform=`translateY(${(1-a)*10}px)`;
+     m.style.display=(i==0?t>=2.6:t>=quando[i])||k>0?'flex':'none'});
+  // antes da cena encolher, só cabem as duas primeiras
+  if(k<0.5) msgs.forEach((m,i)=>{if(i>1)m.style.display='none'});
+  const frase='Titan, o que houve no caixa?', ph=document.querySelector('.cx .ph');
+  if(t<1)ph.textContent='Fale com a Stella…',ph.style.color='';
+  else if(t<2.4){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}
+  else ph.textContent='Fale com a Stella…',ph.style.color='';
+  document.querySelector('.th .puxa').style.opacity=k;
+  // digitando… do robô
+  let dig=document.getElementById('dig');if(!dig){dig=document.createElement('div');dig.id='dig';dig.style.cssText='position:absolute;left:28px;bottom:91px;font-size:11.5px;color:var(--mute)';document.body.appendChild(dig)}
+  const pensa=[[2.9,4.4,'Titan está pensando…'],[5.4,6.4,'Titan chamou o Argus…'],[7.0,8.0,'Argus conferindo…'],[8.6,9.8,'Titan está pensando…']].find(x=>t>=x[0]&&t<x[1]);
+  dig.textContent=pensa?pensa[2]:'';dig.style.display=pensa?'block':'none';
+};
 </script></body></html>
