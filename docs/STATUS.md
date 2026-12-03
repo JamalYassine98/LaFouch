@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Fila 123 Teste ao vivo — parte 1 (telas do montável) | src/96-ajustes.js, src/97-ajustes-lista.js, src/nucleo/teste-ao-vivo.js, www/style.css |
 | NUVEM | Fila 123 · Sala do teste ao vivo (fatia 1 da NUVEM): salas + salaEntra + regras + provas, só no teste, no emulador (ramo nuvem/sala) | functions, tools/regras-teste.py, firestore.teste.rules, storage.teste.rules, work/argus/setor_nuvem |
 
 ## Fila
