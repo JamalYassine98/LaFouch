@@ -17,19 +17,48 @@ def melodia(y, sr=ritmo.SR):
 
 def q3(a): return [round(float(np.percentile(a, p)), 2) for p in (10, 50, 90)] if len(a) else []
 
+def mede(itens, fonte):
+    """itens = [(arquivo, texto)] → o espelho (p10/p50/p90 + melodia de pergunta e de afirmação). Um lugar só para todas as réguas."""
+    S, PC, PL, SM, PERG, AFIRM = [], [], [], [], [], []
+    for fn, t in itens:
+        try: y, _ = librosa.load(fn, sr=ritmo.SR)
+        except Exception: continue
+        d = ritmo.medir(y)
+        if not d: continue
+        S.append(d['sil_s']); PC += [p for p in d['pausas'] if p < 250]; PL += [p for p in d['pausas'] if p >= 250]; SM += d['s_ms']
+        m = melodia(y)
+        if m: (PERG if t.strip().endswith('?') else AFIRM).append(m)
+    return {'fonte': fonte, 'falas': len(S), 'silabas_por_s': q3(S), 'pausa_curta_ms': q3(PC), 'pausa_longa_ms': q3(PL), 's_ms': q3(SM),
+            'pergunta': {k: q3([m[k] for m in PERG]) for k in ('sobe_st', 'cai_st', 'faixa_st')} | {'falas': len(PERG)},
+            'afirmacao': {k: q3([m[k] for m in AFIRM]) for k in ('sobe_st', 'cai_st', 'faixa_st')} | {'falas': len(AFIRM)}}
+
+
+def roda(pedido, saida, base='.'):
+    """Pedido de ESPELHO a partir da separação do sotaque: {"espelho": {"sotaque": "<id do resultado do sotaque.py>", "pasta": "...",
+    "ate_sh": 0.2, "nome": "espelho_es_py", "fonte": "..."}} — mede as falas das pessoas que ficaram e grava o espelho."""
+    import csv
+    d = pedido['espelho']; os.makedirs(saida, exist_ok=True)
+    pasta = d['pasta'] if os.path.isabs(d['pasta']) else os.path.normpath(os.path.join(base, d['pasta']))
+    sot = json.load(open(os.path.normpath(os.path.join(base, d['sotaque'])), encoding='utf-8'))
+    sot = sot.get('voz', sot)
+    ficam = {p['id'] for p in sot['pessoas'] if p['parte_sh'] <= float(d.get('ate_sh', 0.2))}
+    R = []
+    for f in ('train.tsv', 'dev.tsv', 'test.tsv'):
+        p = os.path.join(pasta, f)
+        if os.path.exists(p): R += list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
+    itens = [(os.path.join(pasta, 'clips', r['path']), r['sentence']) for r in R if r['client_id'] in ficam]
+    e = mede(itens, d.get('fonte', '') + ' — %d pessoas' % len(ficam))
+    json.dump(e, open(os.path.join(saida, d.get('nome', 'espelho') + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    res = {'setor': 'voz', 'espelho': e, 'falas': [{'arquivo': d.get('nome', 'espelho') + '.json', 'ok': True, 'problemas': []}], 'selo': False, 'estado': 'TESTE'}
+    json.dump(res, open(os.path.join(saida, 'resultado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return res
+
+
 if __name__ == '__main__':
     pasta, lista, saida, fonte = sys.argv[1:5]
     texto = {}
     if lista != '-':
         for t, a in json.load(open(lista, encoding='utf-8')).items(): texto[a] = t
-    S, PC, PL, SM, PERG, AFIRM = [], [], [], [], [], []
-    for fn in sorted(glob.glob(pasta + '/*.mp3') + glob.glob(pasta + '/*.wav')):
-        y, _ = librosa.load(fn, sr=ritmo.SR); d = ritmo.medir(y)
-        if not d: continue
-        S.append(d['sil_s']); PC += [p for p in d['pausas'] if p < 250]; PL += [p for p in d['pausas'] if p >= 250]; SM += d['s_ms']
-        m = melodia(y); t = texto.get(os.path.basename(fn), '')
-        if m: (PERG if t.strip().endswith('?') else AFIRM).append(m)
-    r = {'fonte': fonte, 'falas': len(S), 'silabas_por_s': q3(S), 'pausa_curta_ms': q3(PC), 'pausa_longa_ms': q3(PL), 's_ms': q3(SM),
-         'pergunta': {k: q3([m[k] for m in PERG]) for k in ('sobe_st', 'cai_st', 'faixa_st')} | {'falas': len(PERG)},
-         'afirmacao': {k: q3([m[k] for m in AFIRM]) for k in ('sobe_st', 'cai_st', 'faixa_st')} | {'falas': len(AFIRM)}}
+    arqs = sorted(glob.glob(pasta + '/*.mp3') + glob.glob(pasta + '/*.wav'))
+    r = mede([(fn, texto.get(os.path.basename(fn), '')) for fn in arqs], fonte)
     json.dump(r, open(saida, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(json.dumps(r, ensure_ascii=False))
