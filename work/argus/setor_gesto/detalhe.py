@@ -8,7 +8,7 @@ import sys, subprocess
 import numpy as np, cv2
 
 SIGMA = 2.2        # onde termina o "movimento e luz" e começa o "detalhe" (px)
-TOLERA = 24.0      # diferença (0–255) a partir da qual o retrato deixa de valer (a 14 a boca, que se mexe, perdia o detalhe)
+TOLERA = 40.0      # diferença de forma (0–255) a partir da qual o retrato deixa de valer; 40 = só onde o retrato não tem como acompanhar (pálpebra)
 
 def ffmpeg():
     try:
@@ -33,10 +33,12 @@ def roda(retrato, video, saida):
         F = f.astype(np.float32); g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         fl = dis.calc(g, g0, None)                       # para cada ponto deste quadro: onde ele estava no 1º (= no retrato)
         mx, my = gx + fl[..., 0], gy + fl[..., 1]
-        alta = cv2.remap(S_alta, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        alta = cv2.remap(S_alta, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)   # cúbico: não amacia o detalhe ao mover
         Sw_baixa = cv2.GaussianBlur(cv2.remap(Sf, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), (0, 0), SIGMA)
         F_baixa = cv2.GaussianBlur(F, (0, 0), SIGMA)
-        dif = np.abs(Sw_baixa - F_baixa).mean(axis=2, keepdims=True)
+        # a ferramenta muda um pouco a luz do rosto todo: compara as FORMAS (cada um sem a própria luz média local), não o brilho
+        nS = Sw_baixa - cv2.GaussianBlur(Sw_baixa, (0, 0), 12); nF = F_baixa - cv2.GaussianBlur(F_baixa, (0, 0), 12)
+        dif = np.abs(nS - nF).mean(axis=2, keepdims=True)
         peso = np.exp(-(dif / TOLERA) ** 2)              # o retrato só vale onde ele e a ferramenta concordam
         F_alta = F - F_baixa
         out = F_baixa + peso * alta + (1 - peso) * F_alta
