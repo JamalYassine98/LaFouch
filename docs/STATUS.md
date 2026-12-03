@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | limpeza: janela própria da Central do Argus → obsoletos | work/argus/esbocos/central-pc/esboco.html, work/argus/esbocos/central-pc/esboco.png |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -269,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 10:16 — ESBOCO: janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)
 - 03/12 10:14 — ESBOCO: Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma
 - 03/12 07:13 — ESBOCO: esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono
 - 02/12 17:29 — ESBOCO: mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)
@@ -278,7 +278,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 15:18 — ESBOCO: Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM
 - 02/12 13:58 — ESBOCO: Argus nuvem: dev-shm + vigia de silêncio
 - 02/12 13:38 — ESBOCO: Mesa montável: vida em repouso + câmera pela largura
-- 02/12 13:28 — ESBOCO: Mesa montável parte 2 pronta (esperando o dono)
 - 02/12 13:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP
 - 02/12 13:23 — NUVEM: B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)
 - 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono

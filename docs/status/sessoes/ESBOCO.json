@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "limpeza: janela própria da Central do Argus → obsoletos",
- "arquivos": [
-  "work/argus/esbocos/central-pc/esboco.html",
-  "work/argus/esbocos/central-pc/esboco.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796303805.022526,
+   "r": "janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)"
+  },
   {
    "t": 1796303686.0754547,
    "r": "Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma"
@@ -41,10 +42,6 @@
   {
    "t": 1796229484.9443,
    "r": "Mesa montável: vida em repouso + câmera pela largura"
-  },
-  {
-   "t": 1796228916.8317127,
-   "r": "Mesa montável parte 2 pronta (esperando o dono)"
   }
  ],
  "leu": 1796295474.8589058
