@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | sala-argus-2 (ao vivo) + publicar no LaFouch Teste | src/40-formatos-venda.js, src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css, www/sw.js, docs/novidades.json |
-| PC | Argus ao vivo da Sala: quem escreve (porta → stellaArgus) | work/argus/motor/aovivo.py, work/argus/motor/fila.py, work/argus/motor/retrato.py, work/argus/setor_app/porta.py, work/argus/LEIA.md |
 
 ## Fila
 
@@ -269,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 16:16 — PC: Argus ao vivo da Sala (quem escreve) no main 1b501c60: prova no emulador 12/12, login real ok; espera a NUVEM publicar as regras do teste
 - 03/12 16:02 — NUVEM: Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas
 - 03/12 15:42 — PC: Argus no PC: 2 causas consertadas (d2cabc40: autoprova sem autor do git; ffmpeg no venv); toques não travavam (2 itens lentos); 117 do comparador = quase todas o sino 12→1 (aprovado); selo adiado pelo dono 15:36
 - 03/12 15:14 — APP: sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2
@@ -292,5 +292,4 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 13:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP
 - 02/12 13:23 — NUVEM: B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)
 - 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono
-- 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)

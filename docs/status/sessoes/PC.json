@@ -1,14 +1,12 @@
 {
  "nome": "PC",
- "agora": "Argus ao vivo da Sala: quem escreve (porta → stellaArgus)",
- "arquivos": [
-  "work/argus/motor/aovivo.py",
-  "work/argus/motor/fila.py",
-  "work/argus/motor/retrato.py",
-  "work/argus/setor_app/porta.py",
-  "work/argus/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796325383.2737021,
+   "r": "Argus ao vivo da Sala (quem escreve) no main 1b501c60: prova no emulador 12/12, login real ok; espera a NUVEM publicar as regras do teste"
+  },
   {
    "t": 1796323370.6344035,
    "r": "Argus no PC: 2 causas consertadas (d2cabc40: autoprova sem autor do git; ffmpeg no venv); toques não travavam (2 itens lentos); 117 do comparador = quase todas o sino 12→1 (aprovado); selo adiado pelo dono 15:36"
