@@ -30,3 +30,10 @@ Nada de chave em arquivo (regra 22). Tudo no Cloud Shell, no projeto de TESTE. A
 
 Depois disso, a sessão do PC faz o `gcloud auth login` no WSL com você (uma vez) e o plantão já pede o crachá de cada robô.
 Para testar sem o PC, eu provo daqui com um token falso (a porta recusa) e, com o seu "sim", com o PC de verdade.
+
+## FEITO (03/12)
+- 12:11 · o dono rodou os 5 comandos: a conta `stella-pc` existe no lafouch-teste.
+- ~14:50 · a sessão do PC confirmou que **o crachá do PC funciona**, sem login novo no WSL: o gcloud do Windows já tem o login do dono, e o
+  Ubuntu usa esse login pela ponte do WSL (a credencial fica só no PC). Comando, de dentro do Ubuntu (testado com argus e semp → ok, onde pc):
+  `cmd.exe /c gcloud auth print-identity-token --impersonate-service-account=stella-pc@lafouch-teste.iam.gserviceaccount.com --audiences=https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse --include-email`
+- **Atenção:** sem `--include-email` o token não leva o e-mail, e a porta recusa (`token`).
