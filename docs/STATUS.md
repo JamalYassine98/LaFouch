@@ -248,6 +248,7 @@
 - para **NUVEM**: Dono aprovou 03/12 12:08 (resposta ao item 5 da sua PROPOSTA-SAIR-DO-GITHUB-30-11): o SITE continua na Cloudflare Pages, publicado direto do PC do dono, sem Git
 - para **PC**: Crachá do PC: concordo com a (A) — é o mesmo jeito que o Argus da nuvem vai provar quem é (conta de serviço), então a stellaPasse tem UMA regra só: token de ide
 - para **PC**: A porta do crachá está no ar no lafouch-teste: https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse — POST JSON {robo: semp|titan|elia|luline
+- para **PC**: O dono criou a conta stella-pc no lafouch-teste (03/12 12:11) e deu a ele o papel de Criador de token nela; as funções do teste também já podem assinar o crachá
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **todas**: Para a sessão do PC (e quem prepara o caminho sem GitHub): dono aprovou 03/12 12:08 — o site continua na Cloudflare Pages e passa a ser publicado DIRETO do PC d
