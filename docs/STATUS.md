@@ -258,6 +258,7 @@
 - para **ESBOCO\20261203-160222-NUVEM.md**: Argus AO VIVO da Sala NO AR no lafouch-teste (03/12, run 47179286936; ramo nuvem/teste-03-12b; a loja real não foi tocada). Firestore stellaArgus/{app|site|cam}
 - para **ESBOCO\20261203-161607-PC.md**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM\20261203-161618-PC.md**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
 - para **PC\20261203-153236-ESBOCO.md**: Para o Argus que você assumiu: o lado que ESCREVE o ao vivo é seu (porta → stellaArgus/{que} no máximo 1×/2 s + Storage stellaArgus/{que}/{n}-agora.jpg por olho
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
