@@ -1,4 +1,4 @@
-# Sala de máquinas — inventário (antes do esboço)
+# Central Stella — inventário (antes do esboço)
 
 Decisão do dono (03/12 07:43): a Central é UMA tela só, a mesma função com duas portas:
 os dois cliques no escudinho (PC) e uma linha no app (PC e celular).
@@ -23,7 +23,9 @@ os dois cliques no escudinho (PC) e uma linha no app (PC e celular).
 ## Fica fora (é da Mesa da Stella)
 Conversa, pendências, urgentes, decisões e aprovações.
 
+## Decidido pelo dono (03/12 07:46)
+1. A porta no app fica na própria Stella (Mesa): linha "Central Stella ›".
+2. Nome da tela: **Central Stella**.
+
 ## Para o dono decidir
-1. Onde fica a porta no app.
-2. O nome da tela ("Sala de máquinas"?).
 3. Os retratos aparecem na Mesa (anel = urgente) e aqui (bolinha = estudo). Pode, ou só nomes aqui?
