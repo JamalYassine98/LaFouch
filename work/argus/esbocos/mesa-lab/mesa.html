@@ -434,4 +434,20 @@ window.reuniao = async function(t){
   const ap=(t>=9.6&&t<11.0)?['vid/argus-conferindo.mp4',t-9.6+2]:null;
   await window.rosto('argus',ap&&ap[0],ap&&ap[1]);
 };
+</script><script>
+/* esboço em vídeo do teclado (opção A, dono 03/12 09:11): a Mesa sobe junto com o teclado e volta ao enviar */
+window.comTeclado = async function(t){
+  const ease=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2;
+  await window.reuniao(Math.max(0,t-1.5));
+  const B=document.body;B.classList.add('histA');B.classList.remove('kb','kbA','kbB');
+  const k=ease((t-1.0)/.35)*(1-ease((t-3.5)/.35));
+  const tec=document.querySelector('.tec');tec.style.display='flex';tec.style.transform=`translateY(${(1-k)*330}px)`;
+  document.querySelectorAll('canvas,#rots').forEach(e=>e.style.setProperty('transform',`translateY(${4-304*k}px)`,'important'));
+  document.querySelector('.cx').style.bottom=(40+268*k)+'px';
+  document.querySelectorAll('h1,.sub').forEach(e=>e.style.opacity=1-k);
+  document.querySelectorAll('.fala').forEach(e=>e.style.marginTop=(-304*k)+'px');
+  const frase='Titan, o que houve no caixa?',ph=document.querySelector('.cx .ph');
+  if(t>=1.5&&t<3.5){ph.textContent=frase.slice(0,Math.round(frase.length*Math.min(1,(t-1.5)/1.7)));ph.style.color='var(--fg)'}
+  else if(t<3.5){ph.textContent='Fale com a Stella…';ph.style.color=''}
+};
 </script></body></html>
