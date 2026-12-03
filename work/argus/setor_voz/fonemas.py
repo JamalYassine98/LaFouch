@@ -97,6 +97,12 @@ def roda(pedido, saida):
         p = pal[i]; i += 1
         b_toks.append(tk.replace(nu, trocou[p]) if p in trocou else tk.replace(nu, dialeto(p, nu, lingua)))
     fim = ''
+    # A ÚLTIMA VOGAL DA PERGUNTA (estudo da Mochi, 03/12 20:10): na pergunta, a subida mora na última vogal ("esfuerz-O" sobe até +9),
+    # e ela é longa e com voz. Sozinha, a voz encolhe e tira a voz dessa vogal (sem voz não há tom para subir). Uma regra: na frase que
+    # termina em "?", a última vogal ganha o "longo" (ː).
+    if b_toks and b_toks[-1].endswith('?'):
+        tk = b_toks[-1]; k = max(tk.rfind(v) for v in 'aeiouɛɔ')
+        if k >= 0 and 'ː' not in tk[k:k + 2]: b_toks[-1] = tk[:k + 1] + 'ː' + tk[k + 1:]
     vocab = getattr(pipe.model, 'vocab', {}) or {}
     fora = sorted({c for tk in b_toks for c in tk if vocab and c not in vocab})
     pack = pipe.load_voice(voz)
