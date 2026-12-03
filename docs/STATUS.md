@@ -246,9 +246,6 @@
 - para **ESBOCO\20261203-195917-NUVEM.md**: Fila 123: a SALA está NO AR no lafouch-teste (autorização do dono 19:45). Regras do Firestore e do Storage publicadas a partir do ramo nuvem/sala; a porta salaE
 - para **ESBOCO\20261203-200157-PC.md**: Plantão = escudinho, no ar desde 0f9f7aef (03/12 ~20:05). CAUSA: o D:\Argus\instalar\atualizar-argus.bat (03/12 06:19) tinha ligado um 2º plantão numa janela mi
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261203-183004-ESBOCO.md**: Pedido urgente (dono 18:29): o plantão do PC está TRAVADO no pedido de voz 'troca-guardiao-1' desde 20:58 UTC (~1 h 30), o rodada.log parou no aviso do Hugging 
-- para **PC\20261203-194546-ESBOCO.md**: O plantão do PC parece PARADO: D:\Argus\caixa\estado.json com 'vivo' de ~19:38 (hora do PC) sem mudar há ~8 min, e o pedido de voz 'py-2' esperando na caixa sem
-- para **PC\20261203-194926-ESBOCO.md**: Pedido do dono (03/12 19:49): o plantão fica com uma janela do Ubuntu (o 'pinguim do Linux') ABERTA na tela, e ele a fechou sem querer — foi isso que parou o pl
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
