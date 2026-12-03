@@ -87,7 +87,9 @@ def confere(item, base):
     if F.get('pergunta') and item.get('texto', '').strip().endswith('?'):
         P = F['pergunta']
         if not m: r['problemas'].append('melodia: não deu para medir o tom')
-        elif m['sobe_st'] < P['sobe_st'][0]: r['problemas'].append('melodia de afirmação: a pergunta sobe %.1f semitons (referência %.1f–%.1f)' % (m['sobe_st'], P['sobe_st'][0], P['sobe_st'][2]))
+        else:
+            if m['sobe_st'] < P['sobe_st'][0]: r['problemas'].append('melodia de afirmação: a pergunta sobe %.1f semitons (referência %.1f–%.1f)' % (m['sobe_st'], P['sobe_st'][0], P['sobe_st'][2]))
+            if m['cai_st'] > P['cai_st'][2]: r['problemas'].append('fim de afirmação: a pergunta cai %.1f semitons no fim (referência até %.1f)' % (m['cai_st'], P['cai_st'][2]))
     r['ok'] = not r['problemas']
     return r
 
