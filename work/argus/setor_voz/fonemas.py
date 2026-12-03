@@ -42,7 +42,7 @@ def roda(pedido, saida):
     # B · novo: a voz recebe os fonemas do dicionário (com a pontuação da frase, para a entonação)
     fim = frase.strip()[-1] if frase.strip()[-1] in '.?!' else '.'
     pack = pipe.load_voice(voz); au = []
-    for r in KPipeline.infer(pipe.model, esperado + fim, pack, vel): au.append(np.asarray(r.audio))
+    sai = KPipeline.infer(pipe.model, esperado + fim, pack, vel); au.append(np.asarray(sai.audio))
     sf.write(os.path.join(saida, 'B-fonemas.wav'), np.concatenate(au), 24000)
     res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': ' '.join(ps_a),
            'correcoes_do_dono': {p: corr[p.lower()] for p in pal if p.lower() in corr}}, 'falas': []}
