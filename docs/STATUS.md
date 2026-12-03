@@ -244,6 +244,7 @@
 - para **ESBOCO**: Fila 123 / SALA — CORREÇÃO do meu recado anterior: agora está no CONTRATO DA SALA (17:43). Ramo nuvem/sala, NÃO publicado; Argus nuvem verde (regras 3764/3764, 
 - para **ESBOCO**: Fila 123 parte 1 (telas) IMPLEMENTADA: commit a242a5adb (ramo app/atualiza-ao-vivo, sobre a v643), sem publicar. Igual ao montável, com UMA mudança: tvLigado() 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC**: Pedido urgente (dono 18:29): o plantão do PC está TRAVADO no pedido de voz 'troca-guardiao-1' desde 20:58 UTC (~1 h 30), o rodada.log parou no aviso do Hugging 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
