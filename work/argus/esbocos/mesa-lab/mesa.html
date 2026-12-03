@@ -62,7 +62,7 @@ body.longo .cx .bt{flex:none}
 .tec .sg{display:flex;justify-content:space-around;color:#cfd3dc;font-size:15px;height:36px;align-items:center;border-bottom:1px solid #2a2d33}
 .tec .ln{display:flex;gap:6px;justify-content:center}.tec .ln i{font-style:normal;flex:0 0 32px;height:44px;border-radius:6px;background:#3a3d44;color:#e8eaed;display:grid;place-items:center;font-size:18px}
 .tec .ln i.w{flex:0 0 56px;font-size:14px;background:#2c2f35}.tec .ln i.sp{flex:1 1 auto;font-size:13px;color:#aeb3bb}
-body.kb .tec{display:flex}body.kb .cx{bottom:308px}body.kb .eu2{display:none}
+body.kb .tec{display:flex}body.kb .cx{bottom:328px}body.kb .eu2{display:none}
 body.kbA canvas,body.kbA #rots{transform:translateY(-300px)!important}body.kbA h1,body.kbA .sub{opacity:0}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
@@ -451,7 +451,7 @@ window.comTeclado = async function(t){
   window.HOLO=1-k;
   const tec=document.querySelector('.tec');tec.style.display='flex';tec.style.transform=`translateY(${(1-k)*330}px)`;
   document.querySelectorAll('canvas,#rots').forEach(e=>e.style.setProperty('transform',`translateY(${4-304*k}px)`,'important'));
-  document.querySelector('.cx').style.bottom=(40+268*k)+'px';
+  document.querySelector('.cx').style.bottom=(40+288*k)+'px';   // 16 px acima do teclado (dono 10:10)
   document.querySelectorAll('h1,.sub').forEach(e=>e.style.opacity=1-k);
   document.querySelectorAll('.fala').forEach(e=>e.style.marginTop=(-304*k)+'px');
   const frase='Titan, o que houve no caixa?',ph=document.querySelector('.cx .ph');
