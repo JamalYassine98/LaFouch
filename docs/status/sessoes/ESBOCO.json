@@ -1,9 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "setor voz do Argus (régua integrada + plantão)",
+ "agora": "esboço Central da Stella no PC (diagnóstico + estudo PC/nuvem)",
  "arquivos": [
-  "work/argus/setor_voz",
-  "work/argus/plantao/plantao.py"
+  "work/argus/esbocos/central-pc/"
  ],
  "ultimas": [
   {

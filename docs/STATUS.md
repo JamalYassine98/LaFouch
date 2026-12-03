@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | setor voz do Argus (régua integrada + plantão) | work/argus/setor_voz, work/argus/plantao/plantao.py |
+| ESBOCO | esboço Central da Stella no PC (diagnóstico + estudo PC/nuvem) | work/argus/esbocos/central-pc/ |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
