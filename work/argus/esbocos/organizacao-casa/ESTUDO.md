@@ -46,3 +46,4 @@ Ainda NÃO é aprovado: são as respostas do dono, ponto por ponto, para montar 
 - 14:16 · DONO: "Corrigir preços" é AJUDA do Titan (mora na mesa de trabalho, onde o dono decide), não trabalho da sala. A fila da sala fica só com o que ele faz sozinho.
 - 14:17 · DONO: a Mesa de trabalho do Argus fica para elaborar depois ("não sendo apenas ajustes"); quer IMPLEMENTAR o Argus logo. (Fila da sala do Titan = o que ele faz sozinho: fechar o dia, estudar o mercado, acompanhar o dólar, contas da semana — proposta, sem resposta.)
 - 14:18 · DONO: a tela atual do carrossel estava CORTADA por estar aumentada → agora cada olho mostra a tela inteira do celular (formato de celular), a da vez um pouco maior, sem cortar.
+- 14:19 · DONO: ficou fino → os olhos um pouco mais largos (o da vez 140×262, os lados 118×221), a tela mostra do topo até os quadrados.
