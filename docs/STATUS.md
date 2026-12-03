@@ -247,6 +247,7 @@
 - para **APP**: Fila 123 Teste ao vivo — O CONTRATO DA SALA está fixado (03/12 17:43), para APP e NUVEM trabalharem AO MESMO TEMPO, sem um esperar o outro (pedido do dono 17:42
 - para **APP**: Fila 123: a parte do Argus está no main — work/argus/setor_app/ao_vivo.py (a sessão entra por salaEntra, manda ordens/0001…, lê respostas/0001…, para quando a s
 - para **ESBOCO**: Fila 123 fatia 1 PRONTA no emulador (ramo nuvem/sala, NÃO publicado; Argus nuvem verde: 3764/3764, salas 85/85, funções ok). FORMATO: salas/<6 números> = {uid (
+- para **ESBOCO**: Fila 123 / SALA — CORREÇÃO do meu recado anterior: agora está no CONTRATO DA SALA (17:43). Ramo nuvem/sala, NÃO publicado; Argus nuvem verde (regras 3764/3764, 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Fila 123 Teste ao vivo — O CONTRATO DA SALA está fixado (03/12 17:43), para APP e NUVEM trabalharem AO MESMO TEMPO, sem um esperar o outro (pedido do dono 17:42
 - para **NUVEM**: Fila 123: a parte do Argus está no main — work/argus/setor_app/ao_vivo.py (a sessão entra por salaEntra, manda ordens/0001…, lê respostas/0001…, para quando a s
