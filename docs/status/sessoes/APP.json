@@ -1,15 +1,12 @@
 {
  "nome": "APP",
- "agora": "sala-argus-1 (Fila) sobre a Mesa fatia 1, sem publicar",
- "arquivos": [
-  "src/40-formatos-venda.js",
-  "src/89a-sala-argus.js",
-  "src/97w-guardiao.js",
-  "src/99-render-persistencia.js",
-  "www/index.html",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796321649.2801266,
+   "r": "sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2"
+  },
   {
    "t": 1796312855.578005,
    "r": "Mesa fatia 1 implementada (8a47e87bb); espera fotos/OK ESBOCO para publicar só no Teste"
@@ -45,10 +42,6 @@
   {
    "t": 1795372940.9976776,
    "r": "Item 65: v626 páginas + Parados e sobrando + Contar o estoque; v627 filtros Site + escolhas que cabem + balão B; v628 Dashboard Detalhes. 65d parado (dúvida). Giro sai com o 66."
-  },
-  {
-   "t": 1795322804.8659735,
-   "r": "Lista final guardada para depois da fase 'famílias' (dono 22/11 01:46). APP parada, esperando o esboço aprovado + 'implementar'."
   }
  ],
  "leu": 1796243831.4747233
