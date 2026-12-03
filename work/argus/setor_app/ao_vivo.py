@@ -1,0 +1,120 @@
+# ARGUS · TESTE AO VIVO NO CELULAR (Fila 123, aprovado pelo dono 03/12 17:39): a sessão fala com o LaFouch Teste do dono pela SALA da
+# nuvem de testes. Contrato num lugar só: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA".
+#   o dono abre Ajustes › "Testar com o Claude" → código de 6 números (1 h) → manda na conversa
+#   a sessão:  python3 work/argus/setor_app/ao_vivo.py <código> [roteiro.json | -]       (- = ordens pela entrada, uma por linha)
+# A sessão nunca guarda chave (regra 22): entra pela função salaEntra(código), que devolve um login curto só daquela sala.
+# O app só obedece ao VOCABULÁRIO fechado; aqui ele é conferido ANTES de mandar (ordem fora dele nunca sai da sessão).
+# Quem compara continua sendo o Argus da sessão (motor/compara.py): o celular só junta as peças e, quando pedido, a foto.
+import os, sys, json, time, urllib.request, urllib.error
+
+PROJETO = 'lafouch-teste'      # SÓ o projeto de teste: a loja real nunca tem salas
+REGIAO = 'southamerica-east1'
+VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao-vivo.js); campos obrigatórios e opcionais
+    'aba': ({'n': int}, {}), 'view': ({'id': str}, {}), 'toca': ({'nome': str}, {'k': int}), 'rola': ({'y': (int, float)}, {}),
+    'digita': ({'campo': str, 'texto': str}, {}), 'espera': ({'ms': int}, {}), 'coleta': ({'modo': str}, {}), 'foto': ({}, {}),
+    'fim': ({'total': int, 'difs': int}, {}),
+}
+ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita
+
+
+def confere(o):
+    """A ordem cabe no vocabulário? Devolve o motivo da recusa (ou '' se cabe). Nada fora dele chega ao celular."""
+    if not isinstance(o, dict) or o.get('faz') not in VOCABULARIO: return 'fora do vocabulário'
+    obr, opc = VOCABULARIO[o['faz']]
+    for k, t in obr.items():
+        if not isinstance(o.get(k), t) or isinstance(o.get(k), bool): return 'falta %s' % k
+    for k in o:
+        if k not in obr and k not in opc and k != 'faz': return 'campo estranho: %s' % k
+    if o['faz'] == 'espera' and not 0 <= o['ms'] <= ESPERA_MAX: return 'espera acima de %d ms' % ESPERA_MAX
+    if o['faz'] == 'coleta' and o['modo'] != 'retrato': return 'coleta só "retrato"'
+    return ''
+
+
+def _n(n): return '%04d' % n   # ordens/0001, 0002… em ordem
+
+
+# ── o TRANSPORTE: a sala de verdade (Firestore REST do lafouch-teste) ou a de memória (provas, com um aparelho de mentira) ──
+def _val(v):
+    if isinstance(v, bool): return {'booleanValue': v}
+    if isinstance(v, int): return {'integerValue': str(v)}
+    if isinstance(v, float): return {'doubleValue': v}
+    if isinstance(v, str): return {'stringValue': v}
+    if v is None: return {'nullValue': None}
+    if isinstance(v, list): return {'arrayValue': {'values': [_val(x) for x in v]}}
+    return {'mapValue': {'fields': {k: _val(x) for k, x in v.items()}}}
+def _py(v):
+    k, x = next(iter(v.items()))
+    if k == 'integerValue': return int(x)
+    if k == 'arrayValue': return [_py(y) for y in x.get('values', [])]
+    if k == 'mapValue': return {a: _py(b) for a, b in x.get('fields', {}).items()}
+    if k == 'nullValue': return None
+    return x
+
+
+class SalaNuvem:
+    """A sala no Firestore do teste. base = o endereço do Firestore (o emulador: http://127.0.0.1:8080)."""
+    def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None):
+        self.codigo, self.base = codigo, base.rstrip('/')
+        self.funcoes = funcoes or 'https://%s-%s.cloudfunctions.net' % (REGIAO, PROJETO)
+        self.token, self.vence = None, 0
+    def _pede(self, metodo, url, corpo=None, auth=True):
+        h = {'Content-Type': 'application/json'}
+        if auth and self.token: h['Authorization'] = 'Bearer ' + self.token
+        r = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo is not None else None, headers=h, method=metodo)
+        try: return json.load(urllib.request.urlopen(r, timeout=20))
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            raise SystemExit('sala: %s %s → %d %s' % (metodo, url.split('/documents/')[-1], e.code, e.read()[:200]))
+    def _doc(self, caminho): return '%s/v1/projects/%s/databases/(default)/documents/salas/%s%s' % (self.base, PROJETO, self.codigo, caminho)
+    def entra(self):
+        j = self._pede('POST', self.funcoes + '/salaEntra', {'codigo': self.codigo}, auth=False) or {}
+        if not j.get('token'): raise SystemExit('a sala não abriu: %s' % (j.get('erro') or 'código errado, vencido ou já em uso'))
+        self.token, self.vence = j['token'], j.get('vence', 0)
+    def sala(self):
+        j = self._pede('GET', self._doc(''))
+        return {k: _py(v) for k, v in (j or {}).get('fields', {}).items()}
+    def manda(self, n, ordem):
+        f = dict(ordem, n=n); self._pede('PATCH', self._doc('/ordens/' + _n(n)), {'fields': {k: _val(v) for k, v in f.items()}})
+    def resposta(self, n):
+        j = self._pede('GET', self._doc('/respostas/' + _n(n)))
+        return {k: _py(v) for k, v in j['fields'].items()} if j else None
+
+
+class SalaMemoria:
+    """A mesma sala, em memória, para as provas: um aparelho de mentira responde às ordens como o app responderia."""
+    def __init__(self, codigo, aparelho):
+        self.codigo, self.aparelho, self.R, self.estado = codigo, aparelho, {}, 'esperando'
+    def entra(self):
+        if self.estado != 'esperando': raise SystemExit('a sala não abriu: já em uso')
+        self.estado = 'ligada'
+    def sala(self): return {'estado': self.estado, 'versao': 'mentira'}
+    def manda(self, n, ordem): self.R[n] = self.aparelho(dict(ordem, n=n))
+    def resposta(self, n): return self.R.get(n)
+
+
+# ── a conversa: manda cada ordem, espera a resposta dela, para se o dono parar ──
+def roda(sala, roteiro, espera=60, log=print):
+    sala.entra(); s = sala.sala()
+    log('sala %s ligada · app %s' % (sala.codigo, s.get('versao', '?')))
+    feitas, falhas = [], []
+    for i, o in enumerate(roteiro, 1):
+        motivo = confere(o)
+        if motivo: falhas.append({'n': i, 'ordem': o, 'erro': motivo}); log('  %02d RECUSADA (%s): %s' % (i, motivo, o)); continue
+        sala.manda(i, o); t = time.time(); r = None
+        while time.time() - t < espera:
+            r = sala.resposta(i)
+            if r: break
+            if sala.sala().get('estado') == 'parada': log('o dono parou o teste no passo %d' % i); return {'feitas': feitas, 'falhas': falhas, 'parada': i}
+            time.sleep(1)
+        if not r: falhas.append({'n': i, 'ordem': o, 'erro': 'sem resposta em %d s' % espera}); log('  %02d SEM RESPOSTA: %s' % (i, o)); break
+        (feitas if r.get('ok') else falhas).append(dict(r, ordem=o))
+        log('  %02d %s %s · tela %s%s' % (i, 'ok ' if r.get('ok') else 'ERRO', o['faz'], r.get('tela', '?'), (' · ' + r['erro']) if r.get('erro') else ''))
+    return {'feitas': feitas, 'falhas': falhas}
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2 or not sys.argv[1].isdigit() or len(sys.argv[1]) != 6: raise SystemExit('uso: ao_vivo.py <código de 6 números> [roteiro.json | -]')
+    arq = sys.argv[2] if len(sys.argv) > 2 else None
+    roteiro = [json.loads(l) for l in sys.stdin if l.strip()] if arq == '-' else json.load(open(arq)) if arq else [{'faz': 'foto'}]
+    r = roda(SalaNuvem(sys.argv[1], base=os.environ.get('SALA_FIRESTORE', 'https://firestore.googleapis.com'), funcoes=os.environ.get('SALA_FUNCOES')), roteiro)
+    print(json.dumps({'feitas': len(r['feitas']), 'falhas': r['falhas']}, ensure_ascii=False, indent=1))
