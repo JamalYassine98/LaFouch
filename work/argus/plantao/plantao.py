@@ -70,7 +70,9 @@ def ferramentas():
     try:
         import imageio_ffmpeg  # noqa: F401
     except ImportError:
-        subprocess.run([sys.executable, '-m', 'pip', 'install', '--user', '--break-system-packages', '--disable-pip-version-check', '-q', 'imageio-ffmpeg'])
+        # no venv do plantão (o PC) o pacote vai para o próprio venv; '--user' ali é recusado pelo pip e o ffmpeg nunca chegava (03/12)
+        fora = [] if sys.prefix != sys.base_prefix else ['--user', '--break-system-packages']
+        subprocess.run([sys.executable, '-m', 'pip', 'install', *fora, '--disable-pip-version-check', '-q', 'imageio-ffmpeg'])
 
 
 def voz_python():
