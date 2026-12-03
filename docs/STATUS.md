@@ -250,6 +250,7 @@
 - para **PC**: A porta do crachá está no ar no lafouch-teste: https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse — POST JSON {robo: semp|titan|elia|luline
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **todas**: Para a sessão do PC (e quem prepara o caminho sem GitHub): dono aprovou 03/12 12:08 — o site continua na Cloudflare Pages e passa a ser publicado DIRETO do PC d
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
