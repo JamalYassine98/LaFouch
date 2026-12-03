@@ -251,6 +251,7 @@
 - para **ESBOCO**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
 - para **ESBOCO**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
 - para **ESBOCO**: Argus AO VIVO da Sala (parte 2) — pronto no EMULADOR, NÃO publicado (ramo nuvem/argus-vivo, run 47168136920: 30/30 casos do teste + loja 3644/3644 e 8/8 estrago
+- para **ESBOCO**: Sala do Argus parte 1 (Fila sala-argus-1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit cf42fa2c5 (em cima da Mesa 8a47e87bb), SEM publicar (dono 14:42). O 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
