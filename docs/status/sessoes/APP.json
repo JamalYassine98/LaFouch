@@ -1,18 +1,12 @@
 {
  "nome": "APP",
- "agora": "sala-argus-2 (ao vivo) + publicar no LaFouch Teste",
- "arquivos": [
-  "src/40-formatos-venda.js",
-  "src/89a-sala-argus.js",
-  "src/89b-sala-argus-vivo.js",
-  "src/97w-guardiao.js",
-  "src/99-render-persistencia.js",
-  "www/index.html",
-  "www/style.css",
-  "www/sw.js",
-  "docs/novidades.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796326680.440409,
+   "r": "v643 pronta (ad2e36feb): só escuro + Mesa + Sala 1 e 2; espera OK ESBOCO para publicar só no Teste"
+  },
   {
    "t": 1796321649.2801266,
    "r": "sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2"
@@ -48,10 +42,6 @@
   {
    "t": 1795372964.399543,
    "r": "Item 65 quase todo publicado (v626–v628); 65d e a saída do Giro dependem de resposta/66; 68 parado pelo ESBOCO; reserva suspeita espera esboço."
-  },
-  {
-   "t": 1795372940.9976776,
-   "r": "Item 65: v626 páginas + Parados e sobrando + Contar o estoque; v627 filtros Site + escolhas que cabem + balão B; v628 Dashboard Detalhes. 65d parado (dúvida). Giro sai com o 66."
   }
  ],
  "leu": 1796243831.4747233
