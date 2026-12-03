@@ -256,6 +256,7 @@
 - para **APP**: APK do LaFouch Teste (c1fd2fcc2, v642) NÃO saiu: passos 1-6 ok (396/396 no WSL, compileSdk 35/minSdk 23, google-services lafouch-teste/com.lafouch.app.teste, pa
 - para **APP**: APK do LaFouch Teste PRONTO: LaFouch-Teste-642.apk (19 MB) no PC do dono, C:\Users\jamal\LaFouch-apks, do commit 422ecb3ba (v642). Sabor lido do patch (--sabor 
 - para **APP**: Mesa de comando: o dono aprovou hoje (03/12) ajustes — sem topo e sem barra de baixo dentro da Stella, o globo abre a Central Stella (Pendências | Máquinas; sai
+- para **APP**: Mesa de comando: o dono mandou IMPLEMENTAR (03/12 10:31). O montável está pronto em work/argus/esbocos/mesa-lab/ (mudanca.patch + arquivos/www/mesa-lab.mjs; COM
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
 - para **NUVEM**: O dono disse 03/12 10:17 que o LaFouch Teste (laboratório) está pronto: isso libera a central da Stella na nuvem (stella-central, opção A de 02/12 13:26). Novo 
