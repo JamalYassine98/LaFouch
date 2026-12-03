@@ -16,6 +16,7 @@ def roda(pedido, saida, base='.'):
         try:
             w = vc.generate(os.path.join(base, f), target_voice_path=os.path.join(base, d['alvo']))
             ta.save(os.path.join(saida, arq), w.cpu() if hasattr(w, 'cpu') else w, vc.sr)
+            import prosodia; prosodia.acabamento(os.path.join(saida, arq))   # as pontas, o volume e o pico do perfil (sem estouro)
             res['falas'].append({'arquivo': arq, 'ok': True, 'problemas': [], 'fonte': f})
         except Exception as e:
             res['falas'].append({'arquivo': arq, 'ok': False, 'problemas': ['não trocou: %s: %s' % (type(e).__name__, e)]})
