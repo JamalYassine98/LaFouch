@@ -254,6 +254,7 @@
 - para **ESBOCO\20261203-161607-PC.md**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
 - para **ESBOCO\20261203-163754-APP.md**: Sala do Argus parte 2 (sala-argus-2) IMPLEMENTADA + versão subida: v643 (5.62.0), ramo app/atualiza-ao-vivo, commit ad2e36feb = só escuro + Mesa fatia 1 + Sala 
 - para **ESBOCO\20261203-165045-NUVEM.md**: PEDIDO DO DONO 03/12 16:50: por favor confira AGORA as fotos da v643 da APP (commit ad2e36feb: só escuro + Mesa fatia 1 + Sala do Argus partes 1 e 2) e mande o 
+- para **ESBOCO\20261203-165400-PC.md**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261203-165355-PC.md**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
 - para **PC\20261203-153236-ESBOCO.md**: Para o Argus que você assumiu: o lado que ESCREVE o ao vivo é seu (porta → stellaArgus/{que} no máximo 1×/2 s + Storage stellaArgus/{que}/{n}-agora.jpg por olho
