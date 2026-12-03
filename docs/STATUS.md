@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | app-so-escuro (Fila) sobre a v642 | src/97-tema.js, src/96-ajustes.js, src/97-ajustes-lista.js, www/style.css, www/index.html, www/logo-app-claro.png, tests/run.py |
-| NUVEM | Stella fatia 1 da nuvem: regras stella* + tabela de ações + provas no emulador (ramo nuvem/stella-f1) | firestore.rules, firestore.teste.rules, functions, work/argus/setor_nuvem, docs/NUVEM-COMO-FUNCIONA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
@@ -270,6 +269,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 11:04 — NUVEM: Stella fatia 1 (regras + tabela + provas) no ramo nuvem/stella-f1: emulador 3644/3644, estragos 8/8 (run 47119676789); não publicado. Respondido à ESBOCO (nomes das coleções) e ao PC (crachá opção A, conta stella-pc).
 - 03/12 10:16 — ESBOCO: janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)
 - 03/12 10:14 — ESBOCO: Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma
 - 03/12 07:13 — ESBOCO: esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono
@@ -291,7 +291,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
 - 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
-- 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
 - 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
 - 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
 - 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
