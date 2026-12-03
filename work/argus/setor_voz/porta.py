@@ -81,6 +81,8 @@ def confere(item, base):
 
 def roda(pedido, saida):
     p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))
+    if p.get('fonemas'):   # teste dos FONEMAS (dono 03/12 15:43): gera a frase dos dois jeitos e mede (fonemas.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fonemas; return fonemas.roda(p, saida)
     os.makedirs(saida, exist_ok=True); t = time.time()
     res = {'setor': 'voz', 'faixa': FAIXA, 'espelho': ESP['fonte'], 'falas': []}
     for it in p['audios']:
