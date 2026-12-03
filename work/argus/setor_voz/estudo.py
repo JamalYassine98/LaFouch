@@ -72,13 +72,46 @@ def estuda(arq, texto, lingua):
                        'volume_db': [None if np.isnan(v) else round(float(v), 1) for v in I]}}
 
 
+def alinha(y16, texto, lingua):
+    """ALINHAMENTO FORÇADO (dono 03/12 20:05): o começo e o fim exatos de CADA som esperado da frase — o mesmo ouvido fonético da régua
+    (wav2vec2, sons.py), mas obrigado a seguir os sons que a frase TEM (CTC forçado do torchaudio), em vez de adivinhar onde cada
+    palavra começa. Os sons esperados vêm do dicionário da língua (fonemas.py: o eSpeak da língua + as correções do dono)."""
+    import torch, torchaudio, sons, fonemas, re as _re
+    o = sons.ouvidos(); voc = {v: k for k, v in o['v'].items()}
+    pal = [p for p in fonemas.palavras(texto) if p not in '.,?!;:¿¡']
+    corr = fonemas.dicionario(lingua); alvo, dono = [], []
+    for i, p in enumerate(pal):
+        ss, _ = sons.sons(fonemas.fonemas_ipa(p, corr, lingua))
+        for x in ss:
+            for c in ([x] if x in voc else [c for c in x if c in voc]):   # som que o ouvido não tem inteiro: as letras dele
+                alvo.append(voc[c]); dono.append((i, c))
+    with torch.no_grad():
+        lg = o['m'](o['fe'](y16, sampling_rate=16000, return_tensors='pt').input_values).logits
+    em = torch.log_softmax(lg, -1)
+    al, _ = torchaudio.functional.forced_align(em, torch.tensor([alvo], dtype=torch.int32), blank=voc.get('<pad>', 0))
+    al = al[0].tolist(); seg, k, ant = [], 0, None
+    for t, a in enumerate(al):   # cada quadro de 20 ms: de que som é (o primeiro quadro de cada som marca o começo)
+        if a != 0 and (a != ant or (seg and seg[-1]['fim'] < t)):
+            if k < len(alvo) and a == alvo[k]: seg.append({'palavra': pal[dono[k][0]], 'som': dono[k][1], 'ini': t, 'fim': t + 1}); k += 1
+        elif a != 0 and seg: seg[-1]['fim'] = t + 1
+        ant = a
+    for i, s_ in enumerate(seg):   # um som vai até o começo do próximo (o CTC marca só o pico)
+        s_['fim'] = seg[i + 1]['ini'] if i + 1 < len(seg) else s_['fim']
+        s_['ini_s'], s_['ms'] = round(s_['ini'] * 0.02, 2), round(20 * (s_['fim'] - s_['ini']))
+    return pal, seg
+
+
 def roda(pedido, saida, base='.'):
     os.makedirs(saida, exist_ok=True); t = time.time()
     res = {'setor': 'voz', 'estudo': [], 'falas': []}
     for it in pedido['estudo']['audios']:
         arq = os.path.join(base, it['arquivo'])
         try:
-            e = estuda(arq, it.get('texto', ''), it.get('lingua', 'pt')); res['estudo'].append(e)
+            e = estuda(arq, it.get('texto', ''), it.get('lingua', 'pt'))
+            import librosa
+            pal, seg = alinha(librosa.load(arq, sr=16000)[0], it.get('texto', ''), it.get('lingua', 'pt'))
+            e['alinhado'] = [{k: v for k, v in x.items() if k in ('palavra', 'som', 'ini_s', 'ms')} for x in seg]
+            res['estudo'].append(e)
             res['falas'].append({'arquivo': it['arquivo'], 'ok': True, 'problemas': []})
         except Exception as ex:
             res['falas'].append({'arquivo': it['arquivo'], 'ok': False, 'problemas': ['não estudou: %s: %s' % (type(ex).__name__, ex)]})
