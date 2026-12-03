@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| PC | plantão = escudinho (um jeito só, sem janela, religa sozinho) | work/argus/plantao/icone.pyw, work/argus/plantao/plantao.py, work/argus/LEIA.md |
 
 ## Fila
 
@@ -255,6 +254,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 20:02 — PC: Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou
 - 03/12 19:59 — NUVEM: Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada
 - 03/12 19:44 — ESBOCO: Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC.
 - 03/12 18:23 — APP: Fila 123 parte 1 (telas) a242a5adb, sem publicar; parte 2 espera 2 decisões da ESBOCO
@@ -279,4 +279,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 10:16 — ESBOCO: janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)
 - 03/12 10:14 — ESBOCO: Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma
 - 03/12 07:13 — ESBOCO: esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono
-- 02/12 17:29 — ESBOCO: mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)

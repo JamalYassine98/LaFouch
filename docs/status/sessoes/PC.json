@@ -1,12 +1,12 @@
 {
  "nome": "PC",
- "agora": "plantão = escudinho (um jeito só, sem janela, religa sozinho)",
- "arquivos": [
-  "work/argus/plantao/icone.pyw",
-  "work/argus/plantao/plantao.py",
-  "work/argus/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796338927.0701213,
+   "r": "Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou"
+  },
   {
    "t": 1796327656.9465091,
    "r": "Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir."
