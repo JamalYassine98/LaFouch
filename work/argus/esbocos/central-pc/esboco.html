@@ -25,6 +25,7 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 .b{flex:1;height:44px;border-radius:8px;border:1px solid #2c3039;background:transparent;color:#e8e9ee;font:600 13.5px Inter;display:flex;align-items:center;justify-content:center}
 .b.p{border-color:#8a3a54;color:#f1d6df}
 .tray{width:260px;background:#1c1f26;border-radius:8px;padding:10px 12px;color:#b9bdc8;font-size:12.5px;display:flex;align-items:center;gap:10px}
+.menu{width:220px;background:#1c1f26;border:1px solid #2c3039;border-radius:8px;padding:4px 0;font-size:13px;color:#e8e9ee;box-shadow:0 10px 30px rgba(0,0,0,.4)}.menu div{padding:8px 14px}.menu .sep{height:1px;padding:0;background:#2c3039;margin:4px 0}.menu .dim{color:#9aa0ad}
 .note{color:#cfd3dc;font-size:13px;max-width:520px;line-height:1.5}
 </style></head><body>
 <div class="col"><div class="cap">1 · Dois cliques no escudinho → Central do Argus (conferindo)</div>
@@ -43,7 +44,7 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 </div>
 <div class="sec" style="padding-top:4px"><div class="h">Diagnóstico</div>
 <div class="dg"><div class="b">Conferir as vozes</div><div class="b">Saúde do Argus</div></div></div>
-<div class="btns"><div class="b">Pausar</div><div class="b p">Conferir o app agora</div></div></div></div>
+<div class="btns"><div class="b">Pausar</div></div></div></div>
 <div class="col"><div class="cap">2 · Esperando (nada na fila)</div>
 <div class="win"><div class="bar"><svg class="shield" viewBox="0 0 16 16"><path d="M8 1l6 2.5v4.2c0 3.6-2.6 6.3-6 7.3-3.4-1-6-3.7-6-7.3V3.5z" fill="#8a3a54"/></svg><span class="t">Central do Argus</span><span class="x">–</span><span class="x">✕</span></div>
 <div class="top"><div class="dot"></div><div><div class="st">De plantão · esperando pedidos</div><div class="sub">Argus atualizado às 06:20 · confere a caixa a cada 3 s</div></div></div>
@@ -58,10 +59,11 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 </div>
 <div class="sec" style="padding-top:4px"><div class="h">Diagnóstico</div>
 <div class="dg"><div class="b">Conferir as vozes</div><div class="b">Saúde do Argus</div></div></div>
-<div class="btns"><div class="b">Pausar</div><div class="b p">Conferir o app agora</div></div></div>
-<div class="cap" style="margin-top:18px">3 · Minimizar ou ✕ → volta ao escudinho (o Argus segue trabalhando)</div>
+<div class="btns"><div class="b">Pausar</div></div></div>
+<div class="cap" style="margin-top:18px">3 · Escudinho · botão direito</div>
 <div class="tray"><svg class="shield" viewBox="0 0 16 16"><path d="M8 1l6 2.5v4.2c0 3.6-2.6 6.3-6 7.3-3.4-1-6-3.7-6-7.3V3.5z" fill="#8a3a54"/></svg>Argus: de plantão</div>
-<div class="note" style="margin-top:14px">• A janela preta some: o plantão roda sempre escondido.<br>• Desligar o Argus continua só no menu do escudinho (botão direito).<br>• Tocar num resultado abre o detalhe no lugar (⌄).<br>• “Conferir o app agora” fica POR ENQUANTO: sai quando a Sala do Argus existir no app.<br>• No app a Sala confere o app; aqui, o diagnóstico do resto (vozes, falhas do plantão, o PC).</div>
+<div class="menu"><div>Abrir a Central</div><div>Conferir o app agora</div><div>Pausar</div><div class="sep"></div><div class="dim">Desligar o Argus</div></div>
+<div class="note" style="margin-top:14px">• Dois cliques no escudinho abrem a Central; minimizar ou ✕ volta ao escudinho (o Argus segue trabalhando).<br>• A janela preta some: o plantão roda sempre escondido.<br>• A Central tem só os 3 botões finais: Conferir as vozes, Saúde do Argus e Pausar.<br>• “Conferir o app agora” fica só no menu do escudinho, junto com Desligar.<br>• Tocar num resultado abre o detalhe no lugar (⌄).</div></div>
 <div class="col"><div class="cap">4 · Saúde do Argus (resultado, abre no lugar)</div>
 <div class="win"><div class="bar"><svg class="shield" viewBox="0 0 16 16"><path d="M8 1l6 2.5v4.2c0 3.6-2.6 6.3-6 7.3-3.4-1-6-3.7-6-7.3V3.5z" fill="#8a3a54"/></svg><span class="t">Central do Argus</span><span class="x">–</span><span class="x">✕</span></div>
 <div class="top"><div class="dot am"></div><div><div class="st">Saúde do Argus · 1 atenção</div><div class="sub">Conferido agora · 06:40</div></div></div>
@@ -74,5 +76,5 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 <div class="chk" style="border:0"><span class="ok">✔</span><span class="v">Caixa de pedidos</span><span class="d">vazia · resposta em 3 s</span></div>
 </div>
 </div>
-<div class="btns"><div class="b">Pausar</div><div class="b p">Conferir o app agora</div></div></div></div>
-</div></body></html>
+<div class="btns"><div class="b">Pausar</div></div></div></div>
+</body></html>
