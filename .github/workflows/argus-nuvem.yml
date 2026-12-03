@@ -26,6 +26,12 @@ jobs:
           npm install --no-audit --no-fund
           npx firebase emulators:exec --only firestore --project demo-argus "node regras.mjs ../../../firestore.rules $RUNNER_TEMP/regras.json" 2>&1 | tee $RUNNER_TEMP/regras.txt
           test -s $RUNNER_TEMP/regras.json
+      - name: Áreas só do teste no emulador (Argus ao vivo da Sala, 03/12)
+        if: always()
+        working-directory: work/argus/setor_nuvem
+        run: |
+          npx firebase emulators:exec --only firestore,storage --project demo-argus-teste "node teste_vivo.mjs ../../../firestore.teste.rules ../../../storage.teste.rules $RUNNER_TEMP/teste_vivo.json" 2>&1 | tee $RUNNER_TEMP/teste_vivo.txt
+          test -s $RUNNER_TEMP/teste_vivo.json
       - name: Testes das funções
         if: always()
         working-directory: functions
@@ -39,5 +45,7 @@ jobs:
           path: |
             ${{ runner.temp }}/regras.json
             ${{ runner.temp }}/regras.txt
+            ${{ runner.temp }}/teste_vivo.json
+            ${{ runner.temp }}/teste_vivo.txt
             ${{ runner.temp }}/funcoes.txt
             ${{ runner.temp }}/f-*.txt
