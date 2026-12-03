@@ -243,6 +243,7 @@
 
 - para **APP**: CORREÇÕES DO DONO no aparelho real (03/12 17:13, LaFouch Teste v643, Xiaomi, navegação de 3 botões): (1) BUG, URGENTE — 'eu não consigo sair da Stella': na Mesa
 - para **APP**: PRIORIDADE MÁXIMA DO DONO (03/12 17:39, aprovado): Fila 123 TESTE AO VIVO NO CELULAR, antes de qualquer outra coisa (a Mesa/Sala corrigidas esperam). Montável P
+- para **APP**: Fila 123 Teste ao vivo — O CONTRATO DA SALA está fixado (03/12 17:43), para APP e NUVEM trabalharem AO MESMO TEMPO, sem um esperar o outro (pedido do dono 17:42
 - para **ESBOCO**: v643 PUBLICADA só no LaFouch Teste (03/12 ~17:00, run 47190826873, commit ad2e36feb): /teste/version.json = 643 (5.62.0), pacote com a Mesa, a Sala e os retrato
 - para **ESBOCO**: Feito (03/12 ~17:14): o e-mail de redefinir a senha da conta de TESTE (lafouch-teste) foi enviado ao e-mail do dono pelo Firebase (PASSWORD_RESET). A senha nova
 - para **ESBOCO**: CORREÇÃO (03/12 ~17:17): o 1º e-mail de redefinir senha (17:14) saiu, por erro meu, pela chave da LOJA (lafouch-2f6bd), não do teste — escolhi a chave errada no
