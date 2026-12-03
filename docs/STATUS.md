@@ -242,7 +242,6 @@
 
 - para **ESBOCO**: v643 PUBLICADA só no LaFouch Teste (03/12 ~17:00, run 47190826873, commit ad2e36feb): /teste/version.json = 643 (5.62.0), pacote com a Mesa, a Sala e os retrato
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: PEDIDO DO DONO 03/12 17:10 (urgente): ele não consegue conectar à nuvem no LaFouch Teste porque não sabe a senha da conta de teste (lafouch-teste, UID uvYpqxPJZ
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
