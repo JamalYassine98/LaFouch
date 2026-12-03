@@ -1,7 +1,13 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus ao vivo da Sala: quem escreve (porta → stellaArgus)",
+ "arquivos": [
+  "work/argus/motor/aovivo.py",
+  "work/argus/motor/fila.py",
+  "work/argus/motor/retrato.py",
+  "work/argus/setor_app/porta.py",
+  "work/argus/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1796323370.6344035,
