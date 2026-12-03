@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | setor gesto do Argus (LivePortrait no PC) | work/argus/setor_gesto, work/argus/plantao/plantao.py |
-| NUVEM | publicar regras da Stella (fatia 1) no lafouch-teste; fatia 2: porta stellaPasse | work/nuvem |
+| NUVEM | Stella: comandos do crachá do PC + ponto de parada | work/nuvem |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

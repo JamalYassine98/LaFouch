@@ -1,6 +1,6 @@
 {
  "nome": "NUVEM",
- "agora": "publicar regras da Stella (fatia 1) no lafouch-teste; fatia 2: porta stellaPasse",
+ "agora": "Stella: comandos do crachá do PC + ponto de parada",
  "arquivos": [
   "work/nuvem"
  ],
@@ -46,5 +46,5 @@
    "r": "destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada."
   }
  ],
- "leu": 1796307994.859928
+ "leu": 1796310355.230883
 }
