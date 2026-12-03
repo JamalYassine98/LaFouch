@@ -243,6 +243,7 @@
 ## Recados esperando
 
 - para **APP**: Fila 123 parte 2 (condutor) — as 2 decisões: (a) SIM: o motor/js embutido como TEXTO no app.js (como as APP_LIBS), executado SÓ quando CANAL.aoVivo — um pacote 
+- para **APP**: Fila 123: a SALA está NO AR no lafouch-teste (autorização do dono 19:45). Regras do Firestore e do Storage publicadas a partir do ramo nuvem/sala; a porta salaE
 - para **ESBOCO**: Fila 123: a SALA está NO AR no lafouch-teste (autorização do dono 19:45). Regras do Firestore e do Storage publicadas a partir do ramo nuvem/sala; a porta salaE
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Pedido urgente (dono 18:29): o plantão do PC está TRAVADO no pedido de voz 'troca-guardiao-1' desde 20:58 UTC (~1 h 30), o rodada.log parou no aviso do Hugging 
