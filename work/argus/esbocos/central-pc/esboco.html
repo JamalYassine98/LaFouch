@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display:flex;gap:40px;padding:40px;align-items:flex-start}
+body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display:flex;gap:40px;padding:40px;align-items:flex-start;flex-wrap:nowrap}
 .col{display:flex;flex-direction:column;gap:12px}.cap{color:#cfd3dc;font-size:14px;font-weight:600;letter-spacing:.02em}
 .win{width:520px;background:#14161b;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;color:#e8e9ee}
 .bar{height:34px;background:#1c1f26;display:flex;align-items:center;padding:0 12px;gap:8px;font-size:13px;color:#b9bdc8}
@@ -16,8 +16,12 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 .row{display:flex;align-items:center;padding:11px 0;border-bottom:1px solid #20232b;font-size:13.5px;gap:10px}
 .row:last-child{border-bottom:0}.row .n{flex:1}.row .m{color:#7d8391;font-variant-numeric:tabular-nums;width:110px;text-align:right}
 .tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:10px}.tag.s{color:#3ccf8e;background:rgba(60,207,142,.12)}.tag.f{color:#e0675f;background:rgba(224,103,95,.12)}
+.tmp{font-size:10.5px;font-weight:600;color:#c9a0ae;border:1px solid #5a2a3a;border-radius:8px;padding:1px 6px;margin-left:8px}
+.chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #20232b;font-size:13.5px}.chk .v{flex:1}.chk .d{color:#7d8391;font-size:12.5px}
 .chev{color:#6f7584}
-.btns{display:flex;gap:8px;padding:12px 24px 20px}
+.dg{display:flex;gap:8px}
+.b.on{border-color:#5a6070;background:#1c1f26}
+.btns{display:flex;gap:8px;padding:12px 24px 20px;border-top:1px solid #23262e}
 .b{flex:1;height:44px;border-radius:8px;border:1px solid #2c3039;background:transparent;color:#e8e9ee;font:600 13.5px Inter;display:flex;align-items:center;justify-content:center}
 .b.p{border-color:#8a3a54;color:#f1d6df}
 .tray{width:260px;background:#1c1f26;border-radius:8px;padding:10px 12px;color:#b9bdc8;font-size:12.5px;display:flex;align-items:center;gap:10px}
@@ -37,6 +41,8 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 <div class="row"><span class="n">App · rápida</span><span class="tag s">SELO DADO</span><span class="m">9 min · ontem</span><span class="chev">⌄</span></div>
 <div class="row"><span class="n">App · completa</span><span class="tag f">SEM SELO</span><span class="m">41 min · 02/12</span><span class="chev">⌄</span></div>
 </div>
+<div class="sec" style="padding-top:4px"><div class="h">Diagnóstico</div>
+<div class="dg"><div class="b">Conferir as vozes</div><div class="b">Saúde do Argus</div></div></div>
 <div class="btns"><div class="b">Pausar</div><div class="b p">Conferir o app agora</div></div></div></div>
 <div class="col"><div class="cap">2 · Esperando (nada na fila)</div>
 <div class="win"><div class="bar"><svg class="shield" viewBox="0 0 16 16"><path d="M8 1l6 2.5v4.2c0 3.6-2.6 6.3-6 7.3-3.4-1-6-3.7-6-7.3V3.5z" fill="#8a3a54"/></svg><span class="t">Central do Argus</span><span class="x">–</span><span class="x">✕</span></div>
@@ -50,8 +56,23 @@ body{margin:0;background:#3a3f4a;font-family:Inter,'Segoe UI',sans-serif;display
 <div class="row"><span class="n">App · rápida</span><span class="tag s">SELO DADO</span><span class="m">9 min · ontem</span><span class="chev">⌄</span></div>
 <div class="row"><span class="n">App · completa</span><span class="tag f">SEM SELO</span><span class="m">41 min · 02/12</span><span class="chev">⌄</span></div>
 </div>
+<div class="sec" style="padding-top:4px"><div class="h">Diagnóstico</div>
+<div class="dg"><div class="b">Conferir as vozes</div><div class="b">Saúde do Argus</div></div></div>
 <div class="btns"><div class="b">Pausar</div><div class="b p">Conferir o app agora</div></div></div>
 <div class="cap" style="margin-top:18px">3 · Minimizar ou ✕ → volta ao escudinho (o Argus segue trabalhando)</div>
 <div class="tray"><svg class="shield" viewBox="0 0 16 16"><path d="M8 1l6 2.5v4.2c0 3.6-2.6 6.3-6 7.3-3.4-1-6-3.7-6-7.3V3.5z" fill="#8a3a54"/></svg>Argus: de plantão</div>
-<div class="note" style="margin-top:14px">• A janela preta some: o plantão roda sempre escondido.<br>• Desligar o Argus continua só no menu do escudinho (botão direito).<br>• Tocar num resultado abre o detalhe no lugar (⌄).</div>
+<div class="note" style="margin-top:14px">• A janela preta some: o plantão roda sempre escondido.<br>• Desligar o Argus continua só no menu do escudinho (botão direito).<br>• Tocar num resultado abre o detalhe no lugar (⌄).<br>• “Conferir o app agora” fica POR ENQUANTO: sai quando a Sala do Argus existir no app.<br>• No app a Sala confere o app; aqui, o diagnóstico do resto (vozes, falhas do plantão, o PC).</div>
+<div class="col"><div class="cap">4 · Saúde do Argus (resultado, abre no lugar)</div>
+<div class="win"><div class="bar"><svg class="shield" viewBox="0 0 16 16"><path d="M8 1l6 2.5v4.2c0 3.6-2.6 6.3-6 7.3-3.4-1-6-3.7-6-7.3V3.5z" fill="#8a3a54"/></svg><span class="t">Central do Argus</span><span class="x">–</span><span class="x">✕</span></div>
+<div class="top"><div class="dot am"></div><div><div class="st">Saúde do Argus · 1 atenção</div><div class="sub">Conferido agora · 06:40</div></div></div>
+<div class="sec"><div class="h">Diagnóstico</div><div class="dg"><div class="b">Conferir as vozes</div><div class="b on">Saúde do Argus ⌃</div></div><div style="margin-top:8px">
+<div class="chk"><span class="ok">✔</span><span class="v">Placa de vídeo</span><span class="d">RTX 4060 Ti · 2,1 de 8 GB em uso</span></div>
+<div class="chk"><span class="ok">✔</span><span class="v">Ouvidos da voz</span><span class="d">Whisper e fonemas no lugar</span></div>
+<div class="chk"><span class="ok">✔</span><span class="v">Vozes</span><span class="d">Kokoro e Chatterbox respondem</span></div>
+<div class="chk"><span style="color:#e5b443">!</span><span class="v">Disco C</span><span class="d">9 GB livres · abaixo de 10 GB</span></div>
+<div class="chk"><span class="ok">✔</span><span class="v">Atualizado</span><span class="d">igual ao projeto · 06:20</span></div>
+<div class="chk" style="border:0"><span class="ok">✔</span><span class="v">Caixa de pedidos</span><span class="d">vazia · resposta em 3 s</span></div>
+</div>
+</div>
+<div class="btns"><div class="b">Pausar</div><div class="b p">Conferir o app agora</div></div></div></div>
 </div></body></html>
