@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Fila 123 Teste ao vivo — parte 1 (telas do montável) | src/96-ajustes.js, src/97-ajustes-lista.js, src/nucleo/teste-ao-vivo.js, www/style.css |
-| NUVEM | Fila 123 · Sala do teste ao vivo (fatia 1 da NUVEM): salas + salaEntra + regras + provas, só no teste, no emulador (ramo nuvem/sala) | functions, tools/regras-teste.py, firestore.teste.rules, storage.teste.rules, work/argus/setor_nuvem |
 
 ## Fila
 
@@ -259,6 +258,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 18:21 — NUVEM: Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP
 - 03/12 17:50 — ESBOCO: Teste ao vivo (Fila 123) APROVADO 17:39, prioridade máxima: montável refeito no escuro sobre a v643 + contrato da sala fixado (APP e NUVEM em paralelo). Correções da Mesa/Sala: UM super patch depois que o Teste ao vivo existir (dono 17:49). Próximo da ESBOCO: o Argus falando com a sala no emulador.
 - 03/12 17:02 — APP: v643 publicada SÓ no LaFouch Teste (ad2e36feb, run 47190826873): só escuro + Mesa + Sala do Argus 1 e 2; oficial segue v641
 - 03/12 16:56 — ESBOCO: OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus.
@@ -283,4 +283,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 16:05 — ESBOCO: Argus completa mais rápida A·B·C·D (prova 10/10)
 - 02/12 15:29 — ESBOCO: Mesa + Esboços no celular com o conserto do 12
 - 02/12 15:26 — ESBOCO: Conserto do 12 pronto para a APP
-- 02/12 13:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP

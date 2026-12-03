@@ -1,14 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Fila 123 · Sala do teste ao vivo (fatia 1 da NUVEM): salas + salaEntra + regras + provas, só no teste, no emulador (ramo nuvem/sala)",
- "arquivos": [
-  "functions",
-  "tools/regras-teste.py",
-  "firestore.teste.rules",
-  "storage.teste.rules",
-  "work/argus/setor_nuvem"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796332872.0371819,
+   "r": "Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP"
+  },
   {
    "t": 1796324544.8230908,
    "r": "Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas"
@@ -43,10 +41,6 @@
   },
   {
    "t": 1796226629.3620582,
-   "r": "central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)"
-  },
-  {
-   "t": 1796226607.3702097,
    "r": "central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)"
   }
  ],
