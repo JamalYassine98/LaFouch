@@ -50,6 +50,10 @@ body.conv .th{display:flex}
 .cx.entra .mic{width:48px;height:48px;border-radius:999px;border:0;background:var(--azul);color:#05101d;display:grid;place-items:center;flex:none}
 .cx.entra .mic svg{width:22px;height:22px}.cx.entra .mic .i-env{display:none}.cx.entra .mic.env .i-mic{display:none}.cx.entra .mic.env .i-env{display:block}
 body.perto canvas,body.perto #rots{transform:translateY(4px)!important}
+body.longo .cx{height:auto;min-height:48px;align-items:flex-end;padding:10px 6px 6px 18px;border-radius:24px}
+body.longo .cx .ph{white-space:normal;line-height:1.4;max-height:84px;overflow:hidden;padding-bottom:4px;color:var(--fg)}
+body.longo .cx .bt{flex:none}
+.eu2.longo{max-width:260px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:8px;padding-bottom:0;max-height:calc(2.8em + 8px);border-bottom-width:8px;border-bottom-color:#0e2440}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
@@ -393,7 +397,7 @@ window.reuniao = async function(t){
   const esc=t>=1&&t<2.4;if(esc){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}else{ph.textContent='Fale com a Stella…';ph.style.color=''}
   
   let eu=document.getElementById('eu2');if(!eu){eu=document.createElement('div');eu.id='eu2';eu.className='eu2';eu.textContent=frase;document.body.appendChild(eu)}
-  eu.style.opacity=ease((t-2.4)/.3);eu.style.transform=`translateY(${(1-ease((t-2.4)/.3))*8}px)`;
+  eu.style.opacity=ease((t-2.4)/.3)*(1-ease((t-4.6)/.6));eu.style.transform=`translateY(${(1-ease((t-2.4)/.3))*8}px)`;
   const F=[ // quem, de, até, texto, para
     ['titan',4.6,7.4,'O caixa de ontem não fecha por G$ 25.000. Vou pedir ao Argus.',''],
     ['titan',7.6,9.6,'Argus, confere a venda das 17:40?','argus'],
