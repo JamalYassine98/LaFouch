@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{--bg:#070b12;--glass:#101b2a;--ink:#e7eef7;--dim:#8a9bb0;--olho:#5fb7ff;--ok:#35d49a;--line:#1c2a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1ee;font:15px/1.4 Inter,system-ui,sans-serif;width:1400px;padding:32px}
+h1{font:700 24px system-ui;color:#111;margin-bottom:8px}.s{color:#555;font-size:14px;margin-bottom:24px;max-width:1300px}
+.row{display:flex;gap:40px}.col h2{font:600 16px system-ui;color:#943d6f;margin-bottom:12px}
+.f{width:406px;height:1120px;border-radius:32px;overflow:hidden;position:relative;color:var(--ink);background:radial-gradient(500px 360px at 50% 18%,#13294599 0,transparent 70%),var(--bg);padding:24px 24px 0}
+.vt{font:600 12px Inter;letter-spacing:.14em;color:var(--dim)}
+.nm{font:700 28px 'Space Grotesk',system-ui;margin:4px 0 16px}
+.q{position:relative;height:240px;border-radius:20px;overflow:hidden;border:1px solid #29405e;background:#0b1522}
+.q img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pill{position:absolute;left:16px;top:16px;background:#070b12cc;border-radius:99px;padding:4px 12px;font:600 12px Inter;letter-spacing:.08em;display:flex;gap:8px;align-items:center}
+.pill i{width:8px;height:8px;border-radius:50%;background:#ff4d5e}
+.est{position:absolute;left:16px;bottom:16px;border:1.5px solid var(--olho);color:var(--olho);border-radius:99px;padding:6px 16px;font:600 14px 'Space Grotesk',system-ui;background:#070b12aa}
+.mold{position:absolute;inset:0;pointer-events:none}
+.lb{font:600 12px Inter;letter-spacing:.12em;color:var(--dim);margin:24px 0 8px;display:flex;justify-content:space-between}
+.lb b{color:var(--olho);font-weight:600}
+.t{position:relative;height:300px;border-radius:16px;overflow:hidden;border:1.5px solid var(--olho);box-shadow:0 0 24px #5fb7ff33}
+.t img{width:100%;display:block}
+.cur{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--olho);box-shadow:0 0 14px var(--olho);background:#5fb7ff33}
+.selo{position:absolute;font:700 13px 'Space Grotesk',system-ui;letter-spacing:.12em;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:6px 12px;transform:rotate(-7deg);background:#07130fdd}
+.chips{display:flex;gap:8px;margin-top:8px}
+.chips span{flex:1;text-align:center;font-size:12px;padding:8px 0;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.chips span.on{border-color:var(--olho);color:var(--olho)}
+.chips span.ok{color:var(--ok);border-color:#35d49a66}
+.lin{border-top:1px solid var(--line);padding:16px 0;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.lin small{color:var(--dim);font-size:13px;display:block}
+.lin:first-of-type{margin-top:24px}
+.cx{position:absolute;left:16px;right:16px;bottom:24px;height:52px;border-radius:26px;border:1px solid #29405e;background:#0d1828;display:flex;align-items:center;padding:0 8px 0 20px;color:var(--dim);font-size:15px}
+.cx span{flex:1}.cx i{width:36px;height:36px;border-radius:50%;background:#5fb7ff22;border:1px solid #5fb7ff66;display:grid;place-items:center;color:var(--olho)}
+svg .lz{fill:none;stroke:var(--olho);stroke-linecap:round}
+</style></head><body>
+<h1>Sala do Titan · v2 na ordem do Argus (o quadro grande ao vivo + uma tela grande por vez)</h1>
+<div class="s">Iguais nas três: o Titan grande no quadro "AO VIVO" com o estado · a tela em que ele está trabalhando, inteira e legível, com o cursor dele · a fileira com as telas da vez (a acesa = agora; verde = conferida) · o carimbo · Pendências ⌄ (retraídas) · Mesa de trabalho › · a conversa. A forma especial vira só a MOLDURA do quadro e o desenho do carimbo. Tela inteira rolando (o celular mostra até a metade; a conversa fica sempre embaixo).</div>
+<div class="row">
+<!--A-->
+<div class="col"><h2>A · Moldura do cofre</h2><div class="f">
+<div class="vt">‹ STELLA</div><div class="nm">Titan</div>
+<div class="q"><img src="titan-vivo.jpg"><div class="pill"><i></i>AO VIVO</div><div class="est">Conferindo o caixa</div>
+<svg class="mold" viewBox="0 0 358 240"><circle class="lz" cx="300" cy="58" r="34" stroke-width="1.5" opacity=".8"/><circle class="lz" cx="300" cy="58" r="26" stroke-width="1" stroke-dasharray="3 6"/><path class="lz" d="M300 30v8M300 78v8M272 58h8M320 58h8" stroke-width="1.5"/><circle class="lz" cx="300" cy="58" r="4" stroke-width="1.5"/></svg></div>
+<div class="lb">TRABALHANDO EM <b>Caixa</b></div>
+<div class="t"><img src="caixa-topo.jpg" style="width:100%"><div class="cur" style="left:250px;top:150px"></div>
+<div class="selo" style="right:16px;bottom:20px;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;line-height:1.2;padding:0">CAIXA<br>CONFERIDO</div></div>
+<div class="chips"><span class="ok">Caixa ✓</span><span class="on">Câmbio</span><span>Preços</span><span>Despesas</span></div>
+<div class="lin"><div>Pendências · 10<small>3 urgentes</small></div><span>⌄</span></div>
+<div class="lin"><div>Mesa de trabalho<small>Preços · Dinheiro · Resultados</small></div><span>›</span></div>
+<div class="cx"><span>Fale com o Titan…</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
+</div></div>
+<!--B-->
+<div class="col"><h2>B · Moldura da balança</h2><div class="f">
+<div class="vt">‹ STELLA</div><div class="nm">Titan</div>
+<div class="q"><img src="titan-vivo.jpg"><div class="pill"><i></i>AO VIVO</div><div class="est">Conferindo o caixa</div>
+<svg class="mold" viewBox="0 0 358 240"><path class="lz" d="M300 30v20M268 54l64-6" stroke-width="1.8"/><circle class="lz" cx="300" cy="51" r="3" stroke-width="1.5"/><path class="lz" d="M268 54v14M332 48v14M258 68h20M322 62h20" stroke-width="1.3"/></svg></div>
+<div class="lb">TRABALHANDO EM <b>Caixa</b></div>
+<div class="t"><img src="caixa-topo.jpg"><div class="cur" style="left:250px;top:150px"></div>
+<div class="selo" style="right:16px;bottom:24px">⚖ EQUILIBRADO</div></div>
+<div class="chips"><span class="ok">Caixa ✓</span><span class="on">Câmbio</span><span>Preços</span><span>Despesas</span></div>
+<div class="lin"><div>Pendências · 10<small>3 urgentes</small></div><span>⌄</span></div>
+<div class="lin"><div>Mesa de trabalho<small>Preços · Dinheiro · Resultados</small></div><span>›</span></div>
+<div class="cx"><span>Fale com o Titan…</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
+</div></div>
+<!--C-->
+<div class="col"><h2>C · Moldura do livro-caixa</h2><div class="f">
+<div class="vt">‹ STELLA</div><div class="nm">Titan</div>
+<div class="q"><img src="titan-vivo.jpg"><div class="pill"><i></i>AO VIVO</div><div class="est">Conferindo o caixa</div>
+<svg class="mold" viewBox="0 0 358 240"><path class="lz" d="M266 40q17-6 34 0q17-6 34 0v40q-17-6-34 0q-17-6-34 0z" stroke-width="1.5"/><path class="lz" d="M300 40v40" stroke-width="1.2"/></svg></div>
+<div class="lb">TRABALHANDO EM <b>Caixa</b></div>
+<div class="t"><img src="caixa-topo.jpg"><div class="cur" style="left:250px;top:150px"></div>
+<div class="selo" style="right:16px;bottom:24px">✓ CONFERIDO · 03/12</div></div>
+<div class="chips"><span class="ok">Caixa ✓</span><span class="on">Câmbio</span><span>Preços</span><span>Despesas</span></div>
+<div class="lin"><div>Pendências · 10<small>3 urgentes</small></div><span>⌄</span></div>
+<div class="lin"><div>Mesa de trabalho<small>Preços · Dinheiro · Resultados</small></div><span>›</span></div>
+<div class="cx"><span>Fale com o Titan…</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
+</div></div>
+</div></body></html>
