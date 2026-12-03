@@ -1,13 +1,12 @@
 {
  "nome": "APP",
- "agora": "Fila 123 Teste ao vivo — parte 1 (telas do montável)",
- "arquivos": [
-  "src/96-ajustes.js",
-  "src/97-ajustes-lista.js",
-  "src/nucleo/teste-ao-vivo.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796333035.72665,
+   "r": "Fila 123 parte 1 (telas) a242a5adb, sem publicar; parte 2 espera 2 decisões da ESBOCO"
+  },
   {
    "t": 1796328129.9056146,
    "r": "v643 publicada SÓ no LaFouch Teste (ad2e36feb, run 47190826873): só escuro + Mesa + Sala do Argus 1 e 2; oficial segue v641"
@@ -43,10 +42,6 @@
   {
    "t": 1795460798.3433197,
    "r": "v632 (5.51.0) publicada: Parte 1 · base visual + conferência v626–v631; próximo: Parte 2 (Ajustes)"
-  },
-  {
-   "t": 1795381421.892901,
-   "r": "66 partes 1–3 publicadas (v629–v631). Esperando o ESBOCO: Semp, 65d, Giro, Preços."
   }
  ],
  "leu": 1796330626.3139508
