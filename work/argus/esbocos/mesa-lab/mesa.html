@@ -44,6 +44,12 @@ body.conv .th{display:flex}
 .fala:after{content:"";position:absolute;left:var(--cx,50%);bottom:-6px;width:10px;height:10px;background:inherit;border-right:1px solid #1d3d63;border-bottom:1px solid #1d3d63;transform:translateX(-50%) rotate(45deg)}
 .fala.ent{border-style:dashed}.fala.ent:after{border-style:dashed}
 .eu2{position:absolute;right:24px;bottom:100px;max-width:260px;background:#0e2440;border:1px solid #1d3d63;border-radius:14px;padding:8px 12px;font-size:13px}
+/* a caixa de conversa: a MESMA da Sala do Argus (estilo WhatsApp) — um componente só para os seis e a Stella */
+.cx.entra{border:0;background:none;padding:0;gap:8px;bottom:24px;height:48px}
+.cx.entra .ph{flex:1;height:44px;border-radius:999px;border:1px solid #23354f;background:#0a1220;display:flex;align-items:center;padding:0 16px;font-size:16px;color:var(--mute)}
+.cx.entra .mic{width:48px;height:48px;border-radius:999px;border:0;background:var(--azul);color:#05101d;display:grid;place-items:center;flex:none}
+.cx.entra .mic svg{width:22px;height:22px}.cx.entra .mic .i-env{display:none}.cx.entra .mic.env .i-mic{display:none}.cx.entra .mic.env .i-env{display:block}
+body.perto canvas,body.perto #rots{transform:translateY(40px)!important}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
@@ -62,7 +68,7 @@ if(location.search.includes("central=1")){document.body.classList.add("central")
 <div class="m ent"><img src="img/argus.jpg"><div><b>Argus → Titan</b>Conferido. Lançada duas vezes.</div></div>
 <div class="m"><img src="img/titan.jpg"><div><b>Titan</b>Era isso, senhor: a venda entrou duas vezes. Posso desfazer a repetida?</div></div>
 </div>
-<div class="cx"><span class="ph">Fale com a Stella…</span><span class="bt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="bt env"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+<form class="cx entra"><span class="ph">Fale ou escreva</span><button type="button" class="mic" aria-label="Segure para falar"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-env" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form>
 <script>if(location.search.includes("conv")){document.body.classList.add("conv","chat","chat2","semtopo")}
 if(location.search.includes("semtopo")){document.body.classList.add("semtopo")}if(location.search.includes("chat")){document.body.classList.add("chat")}if(location.search.includes("chat=2")){document.body.classList.add("chat2");document.querySelector(".cx .ph").textContent="Titan, o que houve no caixa?"}</script>
 <div class="nota">esboço · cada dado vai do robô à mesa, a mesa toma a cor dele e o passa à Stella, que o compila · um de cada vez</div>
@@ -379,20 +385,21 @@ window.cena=function(t){
 };
 </script><script>
 window.reuniao = async function(t){
-  const B=document.body;B.classList.add('semtopo','chat');B.classList.remove('conv','chat2');
+  const B=document.body;B.classList.add('semtopo','chat','perto');B.classList.remove('conv','chat2');
   document.querySelector('.th').style.display='none';document.querySelector('.bal').style.display='none';
   const ease=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2, vis=(a,b)=>ease((t-a)/.4)*(1-ease((t-b)/.4));
   // a frase sendo escrita e o envio
   const frase='Titan, o que houve no caixa?', ph=document.querySelector('.cx .ph');
-  if(t>=1&&t<2.4){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}else{ph.textContent='Fale com a Stella…';ph.style.color=''}
+  const esc=t>=1&&t<2.4;if(esc){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}else{ph.textContent='Fale ou escreva';ph.style.color=''}
+  document.querySelector('.cx .mic').classList.toggle('env',esc);
   let eu=document.getElementById('eu2');if(!eu){eu=document.createElement('div');eu.id='eu2';eu.className='eu2';eu.textContent=frase;document.body.appendChild(eu)}
-  eu.style.opacity=vis(2.4,4.4);eu.style.transform=`translateY(${(1-ease((t-2.4)/.4))*8}px)`;
+  {const e0=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id==='titan'),tx=+e0.dataset.tx,ty=+e0.dataset.ty+40,u=ease((t-2.5)/1.1);eu.style.right='auto';eu.style.bottom='auto';eu.style.left=(390-24-eu.offsetWidth+(tx-(390-24-eu.offsetWidth/2))*u)+'px';eu.style.top=((844-24-48-12-eu.offsetHeight)+(ty-(844-24-48-12-eu.offsetHeight))*u)+'px';eu.style.opacity=t<2.4?0:(1-ease((t-3.2)/.5));eu.style.transform=`scale(${1-0.5*u})`}
   const F=[ // quem, de, até, texto, para
     ['titan',4.6,7.4,'O caixa de ontem não fecha por G$ 25.000. Vou pedir ao Argus.',''],
     ['titan',7.6,9.6,'Argus, confere a venda das 17:40?','argus'],
     ['argus',11.0,13.0,'Conferido. Lançada duas vezes.','titan'],
     ['titan',13.4,17,'Era isso, senhor: entrou duas vezes. Posso desfazer a repetida?','']];
-  const pos=id=>{const e=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id===id);return {x:+e.dataset.tx,y:+e.dataset.ty-56}};
+  const pos=id=>{const e=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id===id);return {x:+e.dataset.tx,y:+e.dataset.ty+40}};
   F.forEach((f,i)=>{let e=document.getElementById('f'+i);if(!e){e=document.createElement('div');e.id='f'+i;e.className='fala'+(f[4]?' ent':'');
       const nome=f[0][0].toUpperCase()+f[0].slice(1),para=f[4]?' → '+f[4][0].toUpperCase()+f[4].slice(1):'';e.innerHTML=`<b>${nome}${para}</b>${f[3]}`;document.body.appendChild(e)}
     const p=pos(f[0]);let x=Math.max(24+105,Math.min(390-24-105,p.x));e.style.left=x+'px';e.style.top=(p.y-22)+'px';e.style.setProperty('--cx',(105+(p.x-x))+'px');
