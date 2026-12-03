@@ -446,8 +446,9 @@ window.comTeclado = async function(t){
   const ease=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2;
   await window.reuniao(Math.max(0,t-1.5));
   const B=document.body;B.classList.add('histA');B.classList.remove('kb','kbA','kbB');
-  const k=ease((t-1.0)/.35)*(1-ease((t-3.5)/.35));
-  window.HOLO=t<3.6?1-ease((t-0.95)/.4):ease((t-3.6)/1.1);
+  // um movimento só: teclado, Mesa e holograma no MESMO tempo e na MESMA curva (dono 03/12 10:00)
+  const k=ease((t-1.0)/.45)*(1-ease((t-3.5)/.45));
+  window.HOLO=1-k;
   const tec=document.querySelector('.tec');tec.style.display='flex';tec.style.transform=`translateY(${(1-k)*330}px)`;
   document.querySelectorAll('canvas,#rots').forEach(e=>e.style.setProperty('transform',`translateY(${4-304*k}px)`,'important'));
   document.querySelector('.cx').style.bottom=(40+268*k)+'px';
