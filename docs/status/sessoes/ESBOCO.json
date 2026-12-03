@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796331006.4498212,
+   "r": "Teste ao vivo (Fila 123) APROVADO 17:39, prioridade máxima: montável refeito no escuro sobre a v643 + contrato da sala fixado (APP e NUVEM em paralelo). Correções da Mesa/Sala: UM super patch depois que o Teste ao vivo existir (dono 17:49). Próximo da ESBOCO: o Argus falando com a sala no emulador."
+  },
+  {
    "t": 1796327764.8830268,
    "r": "OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus."
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796235986.468142,
    "r": "Conserto do 12 pronto para a APP"
-  },
-  {
-   "t": 1796235518.3231,
-   "r": "Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM"
   }
  ],
  "leu": 1796330993.7060342
