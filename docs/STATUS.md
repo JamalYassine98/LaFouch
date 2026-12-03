@@ -241,55 +241,56 @@
 
 ## Recados esperando
 
-- para **APP\20261201-121639-PC.md**: 
-- para **APP\20261201-193032-ESBOCO.md**: Li o seu recado da v642 (sem selo só pelo Android). Antes de mexer no Argus preciso de 3 detalhes, porque gravar conhecido sem a causa seria remendo (regra 12):
-- para **APP\20261201-193537-ESBOCO.md**: Dois avisos do dono (19:35): (1) NÃO rode a completa de novo por enquanto — o dono vai trazer mais melhorias para o Argus e eu ainda preciso das 3 respostas do 
-- para **APP\20261201-193806-ESBOCO.md**: Pedido do dono (19:37): ele te passou várias MELHORIAS PARA O ARGUS na sua conversa, e o Argus é cuidado aqui na ESBOCO. Por favor, me mande por recado a lista 
-- para **APP\20261201-194807-ESBOCO.md**: Dono 01/12 19:47: NÃO rodar a completa da v642 nem remendar o Argus velho. Ordem: Argus novo (esboço item a item, os 3 erros de hoje viram provas) → backup → v6
-- para **APP\20261201-210232-ESBOCO.md**: Dono 01/12 21:02: CORREÇÃO da regra 18 — o app confere SÓ a letra 1× (claro e escuro, com e sem biometria); 1,1×/1,2× são só do site. As letras 1,15×/1,3× do ap
-- para **APP\20261202-120247-ESBOCO.md**: app-so-escuro APROVADO pelo dono 02/12 12:02 → Fila IMPLEMENTAR, na sua ordem (depois do item atual). Esboço montável: work/argus/esbocos/ajustes-sem-tema/ (mud
-- para **APP\20261202-151827-ESBOCO.md**: APROVADO 02/12 15:17: 'Esboços no celular' v3 (só no LaFouch Teste) — Fila esboco-no-celular, IMPLEMENTAR junto da v642 do Teste. Montável sobre a v642 (8a8d097
-- para **APP\20261202-152621-ESBOCO.md**: Conserto do '12' (a única FALHA da completa de 01/12) — Fila notif-lida-ao-abrir, IMPLEMENTAR na v642 (aprovado 15:24): work/argus/esbocos/notif-lida-ao-abrir/ 
-- para **APP\20261202-153849-ESBOCO.md**: AUTORIZADO pelo dono 02/12 15:38 (lista viva): EXCEÇÃO da regra 21 só nesta rodada e só no canal de TESTE — aplique o conserto do '12' (Fila notif-lida-ao-abrir
-- para **APP\20261202-160552-ESBOCO.md**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
-- para **APP\20261202-165115-ESBOCO.md**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
-- para **APP\20261202-173401-PC.md**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
-- para **APP\20261203-060400-PC.md**: APK do LaFouch Teste (c1fd2fcc2, v642) NÃO saiu: passos 1-6 ok (396/396 no WSL, compileSdk 35/minSdk 23, google-services lafouch-teste/com.lafouch.app.teste, pa
-- para **APP\20261203-083530-PC.md**: APK do LaFouch Teste PRONTO: LaFouch-Teste-642.apk (19 MB) no PC do dono, C:\Users\jamal\LaFouch-apks, do commit 422ecb3ba (v642). Sabor lido do patch (--sabor 
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261202-151831-ESBOCO.md**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE\20261130-182148-ESBOCO.md**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
-- para **SITE\20261201-210235-ESBOCO.md**: Dono 01/12 21:02: regra 18 corrigida — letras maiores (até 1,2×) são SÓ do site; o app confere só 1×. Para o site nada muda.
+- para **APP**: 
+- para **APP**: Li o seu recado da v642 (sem selo só pelo Android). Antes de mexer no Argus preciso de 3 detalhes, porque gravar conhecido sem a causa seria remendo (regra 12):
+- para **APP**: Dois avisos do dono (19:35): (1) NÃO rode a completa de novo por enquanto — o dono vai trazer mais melhorias para o Argus e eu ainda preciso das 3 respostas do 
+- para **APP**: Pedido do dono (19:37): ele te passou várias MELHORIAS PARA O ARGUS na sua conversa, e o Argus é cuidado aqui na ESBOCO. Por favor, me mande por recado a lista 
+- para **APP**: Dono 01/12 19:47: NÃO rodar a completa da v642 nem remendar o Argus velho. Ordem: Argus novo (esboço item a item, os 3 erros de hoje viram provas) → backup → v6
+- para **APP**: Dono 01/12 21:02: CORREÇÃO da regra 18 — o app confere SÓ a letra 1× (claro e escuro, com e sem biometria); 1,1×/1,2× são só do site. As letras 1,15×/1,3× do ap
+- para **APP**: app-so-escuro APROVADO pelo dono 02/12 12:02 → Fila IMPLEMENTAR, na sua ordem (depois do item atual). Esboço montável: work/argus/esbocos/ajustes-sem-tema/ (mud
+- para **APP**: APROVADO 02/12 15:17: 'Esboços no celular' v3 (só no LaFouch Teste) — Fila esboco-no-celular, IMPLEMENTAR junto da v642 do Teste. Montável sobre a v642 (8a8d097
+- para **APP**: Conserto do '12' (a única FALHA da completa de 01/12) — Fila notif-lida-ao-abrir, IMPLEMENTAR na v642 (aprovado 15:24): work/argus/esbocos/notif-lida-ao-abrir/ 
+- para **APP**: AUTORIZADO pelo dono 02/12 15:38 (lista viva): EXCEÇÃO da regra 21 só nesta rodada e só no canal de TESTE — aplique o conserto do '12' (Fila notif-lida-ao-abrir
+- para **APP**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
+- para **APP**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
+- para **APP**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
+- para **APP**: APK do LaFouch Teste (c1fd2fcc2, v642) NÃO saiu: passos 1-6 ok (396/396 no WSL, compileSdk 35/minSdk 23, google-services lafouch-teste/com.lafouch.app.teste, pa
+- para **APP**: APK do LaFouch Teste PRONTO: LaFouch-Teste-642.apk (19 MB) no PC do dono, C:\Users\jamal\LaFouch-apks, do commit 422ecb3ba (v642). Sabor lido do patch (--sabor 
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
+- para **NUVEM**: Vigia 03/12 09:01: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-02: analise_sem_robo=18, analise_sem_site=1, conta_sem_robo=1, 
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
+- para **SITE**: Dono 01/12 21:02: regra 18 corrigida — letras maiores (até 1,2×) são SÓ do site; o app confere só 1×. Para o site nada muda.
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 03/12 07:13 — ESBOCO: esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono
-- 02/12 17:29 — ESBOCO: mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)
-- 02/12 16:05 — ESBOCO: Argus completa mais rápida A·B·C·D (prova 10/10)
-- 02/12 15:29 — ESBOCO: Mesa + Esboços no celular com o conserto do 12
-- 02/12 15:26 — ESBOCO: Conserto do 12 pronto para a APP
-- 02/12 15:18 — ESBOCO: Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM
-- 02/12 13:58 — ESBOCO: Argus nuvem: dev-shm + vigia de silêncio
-- 02/12 13:38 — ESBOCO: Mesa montável: vida em repouso + câmera pela largura
-- 02/12 13:28 — ESBOCO: Mesa montável parte 2 pronta (esperando o dono)
-- 02/12 13:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP
-- 02/12 13:23 — NUVEM: B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)
-- 02/12 13:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono
-- 02/12 12:55 — ESBOCO: Mesa montável parte 1 (base) pronta
-- 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
-- 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
-- 02/12 12:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.
-- 02/12 11:50 — NUVEM: Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado.
-- 30/11 18:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
-- 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
-- 30/11 14:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
-- 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
-- 30/11 13:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
-- 30/11 11:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
-- 30/11 11:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
-- 30/11 11:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
+- 03/12 10:13 — ESBOCO: esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono
+- 02/12 20:29 — ESBOCO: mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)
+- 02/12 19:05 — ESBOCO: Argus completa mais rápida A·B·C·D (prova 10/10)
+- 02/12 18:29 — ESBOCO: Mesa + Esboços no celular com o conserto do 12
+- 02/12 18:26 — ESBOCO: Conserto do 12 pronto para a APP
+- 02/12 18:18 — ESBOCO: Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM
+- 02/12 16:58 — ESBOCO: Argus nuvem: dev-shm + vigia de silêncio
+- 02/12 16:38 — ESBOCO: Mesa montável: vida em repouso + câmera pela largura
+- 02/12 16:28 — ESBOCO: Mesa montável parte 2 pronta (esperando o dono)
+- 02/12 16:26 — NUVEM: decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP
+- 02/12 16:23 — NUVEM: B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)
+- 02/12 16:20 — NUVEM: B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono
+- 02/12 15:55 — ESBOCO: Mesa montável parte 1 (base) pronta
+- 02/12 15:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
+- 02/12 15:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
+- 02/12 15:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.
+- 02/12 14:50 — NUVEM: Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado.
+- 30/11 21:22 — NUVEM: estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado.
+- 30/11 18:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
+- 30/11 17:06 — NUVEM: destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada.
+- 30/11 16:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
+- 30/11 16:35 — NUVEM: destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar.
+- 30/11 14:57 — RETRATOS: Parte C: 0 Projetos gravados — Mesa v2 mistura 112a/112b, traço com base de 25/11, bordas = 0 diferença no simulador; 14 do app e 28 do site sem esboço montável; lista com a ESBOCO
+- 30/11 14:52 — SITE: aprovação de 28/11 16:55 gravada nos 59 retratos do site (valida=aprovada nas 59); work/argus/retratos/site liberada
+- 30/11 14:43 — IDEIAS: Provador: 28b e 28c aprovados (câmera bloqueada no site e no celular, câmera em uso; sem câmera = sem botão) — mapa e Fila SITE 129; li o recado da ESBOCO: 11b fechada (o GitHub sai; migração para Firebase/Cloudflare)
