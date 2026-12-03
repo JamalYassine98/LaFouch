@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "anotar --include-email no crachá do PC",
+ "arquivos": [
+  "work/nuvem"
+ ],
  "ultimas": [
   {
    "t": 1796321429.7409317,

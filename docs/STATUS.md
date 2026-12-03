@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | sala-argus-1 (Fila) sobre a Mesa fatia 1, sem publicar | src/40-formatos-venda.js, src/89a-sala-argus.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css |
+| NUVEM | anotar --include-email no crachá do PC | work/nuvem |
 
 ## Fila
 
