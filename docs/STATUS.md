@@ -60,7 +60,7 @@
 - **120-guias-duvidas** — implementar
 - **121-revelar-ao-rolar** — implementar
 - **122-avaliacoes-inicio** — implementar
-- **123-teste-ao-vivo-celular** — esboço pronto — esperando o dono (ESBOCO 30/11 18:4x; implementar só depois do LaFouch Teste instalado)
+- **123-teste-ao-vivo-celular** — IMPLEMENTAR — APROVADO pelo dono 03/12 17:39, PRIORIDADE MÁXIMA (antes de tudo). Fatias: 1 NUVEM (sala/função/regras/provas no lafouch-teste) · 2 ESBOCO (montável refeito no escuro sobre ad2e36feb + Argus falando com a sala) · 3 APP (linha, janela, faixa, condutor, foto da tela; só no LaFouch Teste)
 - **123-tirar-formato-rosto** — implementar
 - **124-ordem-inicio** — implementar
 - **125-achados-inicio** — implementar
