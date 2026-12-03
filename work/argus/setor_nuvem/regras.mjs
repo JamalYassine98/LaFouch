@@ -1,12 +1,12 @@
 // ARGUS · setor NUVEM · as REGRAS do banco no emulador do Firebase (o Firestore de verdade, só que vazio e local).
-// Para cada coleção do retrato da nuvem (retrato_nuvem.json) e cada pessoa — sem login, cliente, outra cliente, dono, dono falso
+// Para cada coleção do retrato da nuvem (retrato_nuvem.json) e cada pessoa — sem login, cliente, outra cliente, dono, robôs e sessões da Stella, dono falso
 // (uid certo e e-mail errado; e-mail certo e uid errado) — tenta ler um, listar, criar, mudar e apagar, e confere com o retrato.
 // Fecha por padrão: qualquer erro do emulador ou resposta inesperada é FALHA, nunca "ok".
 // Também prova a si mesmo: cópias do firestore.rules com um estrago de propósito têm de dar falha.
 // Uso (dentro de "firebase emulators:exec --only firestore"):  node regras.mjs <firestore.rules> <saida.json>
 import fs from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, addDoc, query, where, serverTimestamp, Timestamp } from 'firebase/firestore';
 
 const [, , ARQ_REGRAS, SAIDA] = process.argv;
 const RETRATO = JSON.parse(fs.readFileSync(new URL('./retrato_nuvem.json', import.meta.url)));
@@ -19,7 +19,15 @@ const PESSOAS = {
   'dono': { uid: DONO.uid, email: DONO.email },
   'dono falso (e-mail errado)': { uid: DONO.uid, email: 'golpe@exemplo.com' },
   'dono falso (uid errado)': { uid: 'argusGolpe', email: DONO.email },
+  // Central da STELLA (03/12): os crachás dos robôs e o passe das sessões (nenhum deles é o dono: só leem/escrevem o que é deles)
+  'robô argus no PC': { uid: 'robo-argus-pc', claims: { robo: 'argus', onde: 'pc', ate: Date.now() + 6 * 3600e3 } },
+  'robô semp na nuvem': { uid: 'robo-semp-nuvem', claims: { robo: 'semp', onde: 'nuvem', ate: Date.now() + 6 * 3600e3 } },
+  'robô com crachá vencido': { uid: 'robo-titan-pc', claims: { robo: 'titan', onde: 'pc', ate: Date.now() - 60e3 } },
+  'robô inventado': { uid: 'robo-x-pc', claims: { robo: 'intruso', onde: 'pc', ate: Date.now() + 6 * 3600e3 } },
+  'sessão (passe de 1 h)': { uid: 'sessao-1', claims: { sessao: true, ate: Date.now() + 3600e3 } },
+  'sessão vencida': { uid: 'sessao-2', claims: { sessao: true, ate: Date.now() - 60e3 } },
 };
+const ctx = (env, p) => (p ? env.authenticatedContext(p.uid, p.claims || { email: p.email, email_verified: true }).firestore() : env.unauthenticatedContext().firestore());
 const ACOES = ['get', 'list', 'create', 'update', 'delete'];
 
 // quem o retrato deixa: 'todos' | 'dono' | 'dona_do_doc' (o documento testado da cliente tem o nome = uid dela)
@@ -52,7 +60,7 @@ async function confere(regrasTexto, nome) {
         for (const acao of ACOES) {
           if (acao === 'create' && col === 'clientes') continue;   // criar = o próprio documento: conferido abaixo
           await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), col, id), { argus: 0 }); });
-          const db = p ? env.authenticatedContext(p.uid, { email: p.email, email_verified: true }).firestore() : env.unauthenticatedContext().firestore();
+          const db = ctx(env, p);
           const deve = pode(regra, acao, p, id);
           try { await (deve ? assertSucceeds : assertFails)(tenta(db, col, id, acao)); R.push([col, quem, acao, deve, true, '']); }
           catch (e) { R.push([col, quem, acao, deve, false, String(e && e.message || e).slice(0, 160)]); }
@@ -69,7 +77,79 @@ async function confere(regrasTexto, nome) {
     ];
     for (const [col, quem, o_que, deve, f] of extra) {
       await env.clearFirestore();
-      const p = PESSOAS[quem], db = env.authenticatedContext(p.uid, { email: p.email, email_verified: true }).firestore();
+      const p = PESSOAS[quem], db = ctx(env, p);
+      try { await (deve ? assertSucceeds : assertFails)(f(db)); R.push([col, quem, o_que, deve, true, '']); }
+      catch (e) { R.push([col, quem, o_que, deve, false, String(e && e.message || e).slice(0, 160)]); }
+    }
+    // ---------- Central da STELLA (03/12): os casos no formato certo, com os crachás ----------
+    const dias = (n) => Timestamp.fromMillis(Date.now() + n * 86400e3);
+    const ent = (o) => Object.assign({ robo: 'argus', tipo: 'atencao', assunto: 'conferencia:app:inicio', texto: 'A tela Início mudou 2 px.', quando: serverTimestamp(), de_onde: 'pc', expira: dias(90) }, o);
+    const ped = (o) => Object.assign({ para: 'argus', de: 'dono', acao: 'conferir', ordem: 'Confira o Início.', quando: serverTimestamp(), estado: 'novo' }, o);
+    const maq = (o) => Object.assign({ vivo: serverTimestamp(), por: 'argus', fazendo: { robo: 'semp', o_que: 'estudando as vozes', desde: Timestamp.now() }, pausado: false, saude: { disco_c_livre_gb: 40 } }, o);
+    const est = (o) => Object.assign({ robo: 'argus', o_que: 'conferência do app', onde: 'pc', estado: 'pronto', resumo: 'tudo igual ao retrato', comeco: Timestamp.fromMillis(Date.now() - 60e3), fim: serverTimestamp(), expira: dias(30) }, o);
+    const semente = (col, id, dados) => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), col, id), dados));
+    const ST = [
+      // entrada
+      ['stellaEntrada', 'robô argus no PC', 'entrega com o próprio nome', true, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent())],
+      ['stellaEntrada', 'robô argus no PC', 'entrega com o nome de OUTRO robô', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ robo: 'titan' }))],
+      ['stellaEntrada', 'robô argus no PC', 'diz que rodou na nuvem estando no PC', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ de_onde: 'nuvem' }))],
+      ['stellaEntrada', 'robô com crachá vencido', 'entrega com crachá vencido', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ robo: 'titan' }))],
+      ['stellaEntrada', 'robô inventado', 'robô que não é da colmeia entrega', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ robo: 'intruso' }))],
+      ['stellaEntrada', 'dono', 'o app (login do dono) entrega pelo Titan', true, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ robo: 'titan', de_onde: 'app' }))],
+      ['stellaEntrada', 'dono', 'o app diz que veio do PC', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ robo: 'titan', de_onde: 'pc' }))],
+      ['stellaEntrada', 'cliente', 'cliente entrega aviso', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ de_onde: 'app' }))],
+      ['stellaEntrada', 'robô argus no PC', 'texto com mais de 500 letras', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ texto: 'x'.repeat(501) }))],
+      ['stellaEntrada', 'robô argus no PC', 'tipo inventado', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ tipo: 'gritando' }))],
+      ['stellaEntrada', 'robô argus no PC', 'apaga em 10 anos (prazo fora)', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ expira: dias(3650) }))],
+      ['stellaEntrada', 'robô argus no PC', 'campo a mais', false, null, (db) => addDoc(collection(db, 'stellaEntrada'), ent({ cliente: 'Ana' }))],
+      ['stellaEntrada', 'robô argus no PC', 'lê a entrada', false, ['stellaEntrada', 'e1', { robo: 'argus' }], (db) => getDoc(doc(db, 'stellaEntrada', 'e1'))],
+      ['stellaEntrada', 'robô argus no PC', 'muda a própria entrega', false, ['stellaEntrada', 'e1', { robo: 'argus', texto: 'a' }], (db) => updateDoc(doc(db, 'stellaEntrada', 'e1'), { texto: 'b' })],
+      ['stellaEntrada', 'dono', 'o dono apaga uma entrega', false, ['stellaEntrada', 'e1', { robo: 'argus' }], (db) => deleteDoc(doc(db, 'stellaEntrada', 'e1'))],
+      // pedidos
+      ['stellaPedidos', 'dono', 'o dono pede uma conferência', true, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped())],
+      ['stellaPedidos', 'dono', 'o dono pede mudar preço SEM digital', false, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ para: 'titan', acao: 'preco' }))],
+      ['stellaPedidos', 'dono', 'o dono pede mudar preço com digital válida', true, ['stellaDigital', 'dg1', { ate: dias(0.003), pacote: 'p1' }], (db) => addDoc(collection(db, 'stellaPedidos'), ped({ para: 'titan', acao: 'preco', digital: 'dg1', pacote: 'p1' }))],
+      ['stellaPedidos', 'dono', 'o dono pede mudar preço com digital vencida', false, ['stellaDigital', 'dg2', { ate: Timestamp.fromMillis(Date.now() - 60e3) }], (db) => addDoc(collection(db, 'stellaPedidos'), ped({ para: 'titan', acao: 'preco', digital: 'dg2' }))],
+      ['stellaPedidos', 'dono', 'ação inventada', false, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ acao: 'formatar_tudo' }))],
+      ['stellaPedidos', 'sessão (passe de 1 h)', 'sessão pede uma conferência', true, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ de: 'sessao' }))],
+      ['stellaPedidos', 'sessão (passe de 1 h)', 'sessão pede publicar (mexe na loja)', false, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ de: 'sessao', acao: 'publicar' }))],
+      ['stellaPedidos', 'sessão (passe de 1 h)', 'sessão finge ser o dono', false, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ de: 'dono' }))],
+      ['stellaPedidos', 'sessão vencida', 'sessão com passe vencido pede', false, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ de: 'sessao' }))],
+      ['stellaPedidos', 'robô argus no PC', 'robô dá ordem a outro robô', false, null, (db) => addDoc(collection(db, 'stellaPedidos'), ped({ para: 'titan', de: 'dono' }))],
+      ['stellaPedidos', 'robô argus no PC', 'o robô lê o pedido para ele', true, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => getDoc(doc(db, 'stellaPedidos', 'p1'))],
+      ['stellaPedidos', 'robô semp na nuvem', 'outro robô lê o pedido do argus', false, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => getDoc(doc(db, 'stellaPedidos', 'p1'))],
+      ['stellaPedidos', 'robô argus no PC', 'o robô lista só os pedidos dele', true, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => getDocs(query(collection(db, 'stellaPedidos'), where('para', '==', 'argus')))],
+      ['stellaPedidos', 'robô argus no PC', 'o robô lista todos os pedidos', false, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => getDocs(collection(db, 'stellaPedidos'))],
+      ['stellaPedidos', 'robô argus no PC', 'o robô responde "feito"', true, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => updateDoc(doc(db, 'stellaPedidos', 'p1'), { estado: 'feito', resposta: 'Conferido.', respondido: serverTimestamp() })],
+      ['stellaPedidos', 'robô argus no PC', 'o robô muda a ordem', false, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => updateDoc(doc(db, 'stellaPedidos', 'p1'), { ordem: 'Apague tudo.', estado: 'feito', respondido: serverTimestamp() })],
+      ['stellaPedidos', 'robô argus no PC', 'o robô volta "feito" para "novo"', false, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now(), estado: 'feito' })], (db) => updateDoc(doc(db, 'stellaPedidos', 'p1'), { estado: 'novo', respondido: serverTimestamp() })],
+      ['stellaPedidos', 'dono', 'o dono cancela um pedido novo', true, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => updateDoc(doc(db, 'stellaPedidos', 'p1'), { estado: 'cancelado' })],
+      ['stellaPedidos', 'dono', 'o dono apaga um pedido', false, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => deleteDoc(doc(db, 'stellaPedidos', 'p1'))],
+      // avisos, aprendizado e digital
+      ['stellaAvisos', 'robô argus no PC', 'robô escreve um aviso direto', false, null, (db) => setDoc(doc(db, 'stellaAvisos', 'a1'), { texto: 'oi' })],
+      ['stellaAprendizado', 'robô argus no PC', 'o robô guarda a própria lição', true, null, (db) => addDoc(collection(db, 'stellaAprendizado'), { robo: 'argus', licao: 'Tela 2 px fora não é urgente.', quando: serverTimestamp() })],
+      ['stellaAprendizado', 'robô argus no PC', 'o robô guarda lição de outro', false, null, (db) => addDoc(collection(db, 'stellaAprendizado'), { robo: 'titan', licao: 'x', quando: serverTimestamp() })],
+      ['stellaAprendizado', 'robô semp na nuvem', 'outro robô lê a lição do argus', false, ['stellaAprendizado', 'l1', { robo: 'argus', licao: 'x' }], (db) => getDoc(doc(db, 'stellaAprendizado', 'l1'))],
+      ['stellaAprendizado', 'dono', 'o app guarda a lição do Titan', true, null, (db) => addDoc(collection(db, 'stellaAprendizado'), { robo: 'titan', licao: 'Dólar 3% não é urgente.', quando: serverTimestamp() })],
+      ['stellaDigital', 'dono', 'o dono grava a digital pelo aparelho', false, null, (db) => setDoc(doc(db, 'stellaDigital', 'dg9'), { ate: dias(1) })],
+      // máquinas e estudos (fatia 2)
+      ['stellaMaquinas', 'robô argus no PC', 'o PC escreve o sinal de vida do PC', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq())],
+      ['stellaMaquinas', 'robô argus no PC', 'o PC escreve como se fosse a nuvem', false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'nuvem'), maq())],
+      ['stellaMaquinas', 'robô argus no PC', 'assina com o nome de outro robô', false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ por: 'titan' }))],
+      ['stellaMaquinas', 'robô argus no PC', 'campo a mais', false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ registro: 'linha por linha' }))],
+      ['stellaMaquinas', 'robô semp na nuvem', 'a nuvem escreve o sinal de vida dela', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'nuvem'), maq({ por: 'semp' }))],
+      ['stellaMaquinas', 'dono', 'o dono escreve a máquina', false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq())],
+      ['stellaEstudos', 'robô argus no PC', 'o argus do PC entrega o estudo dele', true, null, (db) => addDoc(collection(db, 'stellaEstudos'), est())],
+      ['stellaEstudos', 'robô argus no PC', 'entrega o estudo como se fosse o semp', false, null, (db) => addDoc(collection(db, 'stellaEstudos'), est({ robo: 'semp' }))],
+      ['stellaEstudos', 'robô argus no PC', 'diz que estudou na nuvem', false, null, (db) => addDoc(collection(db, 'stellaEstudos'), est({ onde: 'nuvem' }))],
+      ['stellaEstudos', 'robô argus no PC', 'guarda por 1 ano (prazo fora)', false, null, (db) => addDoc(collection(db, 'stellaEstudos'), est({ expira: dias(365) }))],
+      ['stellaEstudos', 'robô argus no PC', 'muda um estudo pronto', false, ['stellaEstudos', 's1', { robo: 'argus' }], (db) => updateDoc(doc(db, 'stellaEstudos', 's1'), { resumo: 'outro' })],
+      ['stellaEstudos', 'robô argus no PC', 'lê os estudos', false, ['stellaEstudos', 's1', { robo: 'argus' }], (db) => getDoc(doc(db, 'stellaEstudos', 's1'))],
+    ];
+    for (const [col, quem, o_que, deve, sem, f] of ST) {
+      await env.clearFirestore();
+      if (sem) await semente(...sem);
+      const db = ctx(env, PESSOAS[quem]);
       try { await (deve ? assertSucceeds : assertFails)(f(db)); R.push([col, quem, o_que, deve, true, '']); }
       catch (e) { R.push([col, quem, o_que, deve, false, String(e && e.message || e).slice(0, 160)]); }
     }
@@ -83,6 +163,11 @@ const ESTRAGOS = [
   ['dono() sem conferir o e-mail', (t) => t.replace(/\n\s*&& request\.auth\.token\.email == '[^']+'/, '')],
   ['cliente lê o cadastro de qualquer uma', (t) => t.replace(/allow get: if \(request\.auth != null && request\.auth\.uid == uid\) \|\| dono\(\);/, 'allow get: if request.auth != null;')],
   ['site cria pedido direto no banco', (t) => t.replace(/match \/pedidos\/\{d\} \{/, (m) => m + '\n      allow create: if true;')],
+  // Central da STELLA (03/12): cada trava da central tem o seu estrago
+  ['Stella: robô entrega com o nome de outro', (t) => t.replace('(cracha() && request.resource.data.robo == request.auth.token.robo && request.resource.data.de_onde == request.auth.token.onde)', '(cracha() && request.resource.data.de_onde == request.auth.token.onde)')],
+  ['Stella: pedido que mexe na loja sem a digital', (t) => t.replace('(!(request.resource.data.acao in mexe()) || digitalOk(request.resource.data.digital))', 'true')],
+  ['Stella: crachá vencido ainda vale', (t) => t.replace("function vale(t) { return 'ate' in t && t.ate is int && t.ate > request.time.toMillis(); }", "function vale(t) { return true; }")],
+  ['Stella: o PC escreve a máquina da nuvem', (t) => t.replace('allow create, update: if cracha() && request.auth.token.onde == onde', 'allow create, update: if cracha()')],
 ];
 
 const regras = fs.readFileSync(ARQ_REGRAS, 'utf8');

@@ -89,5 +89,108 @@ service cloud.firestore {
     }
     // S2 (20/11, parte 3): usuarios/ (nome de usuário → e-mail) não tem mais "match": fica FECHADA.
     // Só a função "conta" lê (entrar com nome de usuário antigo); o site não lê nem cria mais.
+
+    // ---------- CENTRAL DA STELLA (aprovada pelo dono 02/12 12:49; fatia 1 da nuvem 03/12) ----------
+    // Desenho: work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md · Máquinas: work/argus/esbocos/central-pc/FATIA2-MAQUINAS.md
+    // Quem fala vem do LOGIN, nunca do que está escrito: robo/onde/ate do crachá nascem só na porta stellaPasse (servidor).
+    // stellaAvisos e stellaDigital só o servidor grava (stellaDigital não tem leitura: as regras consultam por get()).
+    // A lista das ações e as que MEXEM NA LOJA moram aqui e no functions/stella.js — o teste-stella.js confere que são iguais.
+    function robos() { return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']; }
+    function vale(t) { return 'ate' in t && t.ate is int && t.ate > request.time.toMillis(); }
+    function cracha() {
+      return request.auth != null && 'robo' in request.auth.token && request.auth.token.robo in robos()
+        && 'onde' in request.auth.token && request.auth.token.onde in ['pc', 'nuvem'] && vale(request.auth.token);
+    }
+    function sessao() {
+      return request.auth != null && 'sessao' in request.auth.token && request.auth.token.sessao == true && vale(request.auth.token);
+    }
+    function acoes() {
+      return ['conversar', 'lembrar', 'marcar_visto', 'conferir', 'android', 'pausar', 'retomar', 'conferir_vozes', 'saude',
+              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar'];
+    }
+    function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
+    function texto(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
+    // o prazo de apagar (TTL do Firestore no campo "expira"): quem escreve põe a data; a regra aceita só ±1 dia do prazo aprovado
+    function expiraEm(dias) {
+      return request.resource.data.expira is timestamp
+        && request.resource.data.expira > request.time + duration.value(dias - 1, 'd')
+        && request.resource.data.expira < request.time + duration.value(dias + 1, 'd');
+    }
+    // a digital do dono (passkey) gravada pelo servidor: vale para o pacote e os 5 minutos seguintes; tela travou = acabou
+    function digitalOk(id) {
+      return id is string && exists(/databases/$(database)/documents/stellaDigital/$(id))
+        && get(/databases/$(database)/documents/stellaDigital/$(id)).data.ate > request.time;
+    }
+    // entrada: cada robô entrega só com o próprio nome; os robôs do app entregam com o login do dono (D1); ninguém muda nem apaga
+    match /stellaEntrada/{d} {
+      allow read: if dono();
+      allow create: if request.resource.data.keys().hasOnly(['robo', 'tipo', 'assunto', 'texto', 'quando', 'de_onde', 'link', 'expira'])
+        && request.resource.data.keys().hasAll(['robo', 'tipo', 'assunto', 'texto', 'quando', 'de_onde', 'expira'])
+        && request.resource.data.tipo in ['normal', 'atencao', 'urgente']
+        && texto(request.resource.data.assunto, 120) && texto(request.resource.data.texto, 500)
+        && (!('link' in request.resource.data) || texto(request.resource.data.link, 300))
+        && request.resource.data.quando == request.time && expiraEm(90)
+        && ((cracha() && request.resource.data.robo == request.auth.token.robo && request.resource.data.de_onde == request.auth.token.onde)
+            || (dono() && request.resource.data.de_onde == 'app' && request.resource.data.robo in robos()));
+    }
+    // pedidos: só o dono e as sessões dão ordens; só o robô "para" lê e responde (sempre para frente); o que mexe na loja só com a digital
+    match /stellaPedidos/{d} {
+      allow read: if dono() || (cracha() && resource.data.para == request.auth.token.robo);
+      allow create: if request.resource.data.keys().hasOnly(['para', 'de', 'acao', 'ordem', 'quando', 'estado', 'pacote', 'digital'])
+        && request.resource.data.keys().hasAll(['para', 'de', 'acao', 'ordem', 'quando', 'estado'])
+        && request.resource.data.para in robos() && request.resource.data.acao in acoes()
+        && texto(request.resource.data.ordem, 2000) && request.resource.data.quando == request.time
+        && request.resource.data.estado == 'novo'
+        && ((dono() && request.resource.data.de == 'dono'
+              && (!(request.resource.data.acao in mexe()) || digitalOk(request.resource.data.digital)))
+            || (sessao() && request.resource.data.de == 'sessao' && !(request.resource.data.acao in mexe())));
+      allow update: if (cracha() && resource.data.para == request.auth.token.robo
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'resposta', 'respondido'])
+          && ((resource.data.estado == 'novo' && request.resource.data.estado in ['recebido', 'feito', 'falhou'])
+              || (resource.data.estado == 'recebido' && request.resource.data.estado in ['feito', 'falhou']))
+          && (!('resposta' in request.resource.data) || texto(request.resource.data.resposta, 2000))
+          && request.resource.data.respondido == request.time)
+        || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+          && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
+    }
+    // avisos e histórico (90 dias): só a Stella (servidor) escreve; só o dono lê
+    match /stellaAvisos/{d} {
+      allow read: if dono();
+    }
+    // o que o robô aprendeu na conversa com o dono (D3): cada robô escreve e lê só o próprio; o dono lê tudo e pode apagar
+    match /stellaAprendizado/{d} {
+      allow read: if dono() || (cracha() && resource.data.robo == request.auth.token.robo);
+      allow create: if request.resource.data.keys().hasOnly(['robo', 'licao', 'quando'])
+        && request.resource.data.keys().hasAll(['robo', 'licao', 'quando'])
+        && texto(request.resource.data.licao, 500) && request.resource.data.quando == request.time
+        && ((cracha() && request.resource.data.robo == request.auth.token.robo) || (dono() && request.resource.data.robo in robos()));
+      allow delete: if dono();
+    }
+    // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina
+    // "vivo" é o sinal de vida (a presença dos robôs na Central)
+    match /stellaMaquinas/{onde} {
+      allow read: if dono() || (cracha() && request.auth.token.onde == onde);
+      allow create, update: if cracha() && request.auth.token.onde == onde
+        && request.resource.data.keys().hasOnly(['vivo', 'por', 'fazendo', 'pausado', 'saude', 'limite_gratis'])
+        && request.resource.data.vivo == request.time && request.resource.data.por == request.auth.token.robo
+        && (!('pausado' in request.resource.data) || request.resource.data.pausado is bool)
+        && (!('fazendo' in request.resource.data) || request.resource.data.fazendo == null
+            || (request.resource.data.fazendo is map && request.resource.data.fazendo.keys().hasOnly(['robo', 'o_que', 'desde'])
+                && request.resource.data.fazendo.robo in robos() && texto(request.resource.data.fazendo.o_que, 80)))
+        && (!('saude' in request.resource.data) || (request.resource.data.saude is map && request.resource.data.saude.size() <= 8))
+        && (!('limite_gratis' in request.resource.data) || request.resource.data.limite_gratis is map);
+    }
+    // estudos (fatia 2): o resultado de cada estudo, escrito PELO robô que estudou, onde estudou; só cria; apaga sozinho em 30 dias
+    match /stellaEstudos/{d} {
+      allow read: if dono();
+      allow create: if cracha()
+        && request.resource.data.keys().hasOnly(['robo', 'o_que', 'onde', 'estado', 'resumo', 'comeco', 'fim', 'expira'])
+        && request.resource.data.keys().hasAll(['robo', 'o_que', 'onde', 'estado', 'resumo', 'comeco', 'fim', 'expira'])
+        && request.resource.data.robo == request.auth.token.robo && request.resource.data.onde == request.auth.token.onde
+        && request.resource.data.estado in ['pronto', 'parou', 'sem_selo']
+        && texto(request.resource.data.o_que, 80) && texto(request.resource.data.resumo, 120)
+        && request.resource.data.comeco is timestamp && request.resource.data.comeco <= request.time
+        && request.resource.data.fim == request.time && expiraEm(30);
+    }
   }
 }
