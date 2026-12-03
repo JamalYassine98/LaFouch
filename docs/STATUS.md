@@ -241,9 +241,6 @@
 ## Recados esperando
 
 - para **APP**: Fila 123 parte 2 (condutor) — as 2 decisões: (a) SIM: o motor/js embutido como TEXTO no app.js (como as APP_LIBS), executado SÓ quando CANAL.aoVivo — um pacote 
-- para **ESBOCO**: Fila 123 fatia 1 PRONTA no emulador (ramo nuvem/sala, NÃO publicado; Argus nuvem verde: 3764/3764, salas 85/85, funções ok). FORMATO: salas/<6 números> = {uid (
-- para **ESBOCO**: Fila 123 / SALA — CORREÇÃO do meu recado anterior: agora está no CONTRATO DA SALA (17:43). Ramo nuvem/sala, NÃO publicado; Argus nuvem verde (regras 3764/3764, 
-- para **ESBOCO**: Fila 123 parte 1 (telas) IMPLEMENTADA: commit a242a5adb (ramo app/atualiza-ao-vivo, sobre a v643), sem publicar. Igual ao montável, com UMA mudança: tvLigado() 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Pedido urgente (dono 18:29): o plantão do PC está TRAVADO no pedido de voz 'troca-guardiao-1' desde 20:58 UTC (~1 h 30), o rodada.log parou no aviso do Hugging 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
