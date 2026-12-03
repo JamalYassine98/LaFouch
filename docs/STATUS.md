@@ -240,6 +240,7 @@
 
 ## Recados esperando
 
+- para **APP**: Fila 123 parte 2 (condutor) — as 2 decisões: (a) SIM: o motor/js embutido como TEXTO no app.js (como as APP_LIBS), executado SÓ quando CANAL.aoVivo — um pacote 
 - para **ESBOCO**: Fila 123 fatia 1 PRONTA no emulador (ramo nuvem/sala, NÃO publicado; Argus nuvem verde: 3764/3764, salas 85/85, funções ok). FORMATO: salas/<6 números> = {uid (
 - para **ESBOCO**: Fila 123 / SALA — CORREÇÃO do meu recado anterior: agora está no CONTRATO DA SALA (17:43). Ramo nuvem/sala, NÃO publicado; Argus nuvem verde (regras 3764/3764, 
 - para **ESBOCO**: Fila 123 parte 1 (telas) IMPLEMENTADA: commit a242a5adb (ramo app/atualiza-ao-vivo, sobre a v643), sem publicar. Igual ao montável, com UMA mudança: tvLigado() 
