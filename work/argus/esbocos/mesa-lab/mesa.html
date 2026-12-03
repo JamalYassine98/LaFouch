@@ -54,6 +54,8 @@ body.longo .cx{height:auto;min-height:48px;align-items:flex-end;padding:10px 6px
 body.longo .cx .ph{white-space:normal;line-height:1.4;max-height:84px;overflow:hidden;padding-bottom:4px;color:var(--fg)}
 body.longo .cx .bt{flex:none}
 .eu2.longo{max-width:260px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:8px;padding-bottom:0;max-height:calc(2.8em + 8px);border-bottom-width:8px;border-bottom-color:#0e2440}
+.fala.alto:after{display:none}
+.fala .op{display:flex;gap:8px;margin-top:8px}.fala .op span{flex:1;height:36px;border-radius:18px;display:grid;place-items:center;font-size:13px;font-weight:600;border:1px solid #1d3d63}.fala .op .si{background:#0e2440;color:var(--fg)}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
@@ -406,7 +408,13 @@ window.reuniao = async function(t){
   const pos=id=>{const e=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id===id);return {x:+e.dataset.tx,y:+e.dataset.ty+4}};
   F.forEach((f,i)=>{let e=document.getElementById('f'+i);if(!e){e=document.createElement('div');e.id='f'+i;e.className='fala'+(f[4]?' ent':'');
       const nome=f[0][0].toUpperCase()+f[0].slice(1),para=f[4]?' → '+f[4][0].toUpperCase()+f[4].slice(1):'';e.innerHTML=`<b>${nome}${para}</b>${f[3]}`;document.body.appendChild(e)}
-    const p=pos(f[0]);let x=Math.max(24+105,Math.min(390-24-105,p.x));e.style.left=x+'px';e.style.top=(p.y-22)+'px';e.style.setProperty('--cx',(105+(p.x-x))+'px');
+    const p=pos(f[0]);let x=Math.max(24+105,Math.min(390-24-105,p.x));e.style.left=x+'px';
+    // o balão nunca cobre outro retrato: sobe até ficar livre (dono 03/12 08:57)
+    const outros=[...document.querySelectorAll('.rot')].filter(r=>r.dataset.id!==f[0]).map(r=>({x:+r.dataset.tx,y:+r.dataset.ty+4}));
+    const w=Math.min(210,e.offsetWidth||210),h=e.offsetHeight||50;let y=p.y-22;
+    const bate=yy=>outros.some(o=>Math.abs(o.x-x)<w/2+30&&o.y<yy&&o.y+64>yy-h);
+    while(bate(y)&&y>140)y-=8;
+    e.style.top=y+'px';e.style.setProperty('--cx',(Math.max(16,Math.min(w-16,w/2+(p.x-x))))+'px');e.classList.toggle('alto',y<p.y-30);
     const o=vis(f[1],f[2]);e.style.opacity=o;e.style.display=o>0.001?'block':'none';e.style.marginTop=((1-ease((t-f[1])/.4))*6)+'px'});
   // a linha entre os dois acende enquanto eles conversam
   window.linhaConversa(vis(7.4,13.0));
