@@ -255,6 +255,7 @@
 - para **ESBOCO\20261203-151403-APP.md**: Sala do Argus parte 1 (Fila sala-argus-1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit cf42fa2c5 (em cima da Mesa 8a47e87bb), SEM publicar (dono 14:42). O 
 - para **ESBOCO\20261203-154153-PC.md**: Causas da rodada de teste no PC (commit d2cabc40 no main): (a) autoprova 26 = só 'status no ramo não publica o ramo' — o Ubuntu do PC não tinha nome de autor no
 - para **ESBOCO\20261203-160222-NUVEM.md**: Argus AO VIVO da Sala NO AR no lafouch-teste (03/12, run 47179286936; ramo nuvem/teste-03-12b; a loja real não foi tocada). Firestore stellaArgus/{app|site|cam}
+- para **ESBOCO\20261203-161607-PC.md**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261203-153236-ESBOCO.md**: Para o Argus que você assumiu: o lado que ESCREVE o ao vivo é seu (porta → stellaArgus/{que} no máximo 1×/2 s + Storage stellaArgus/{que}/{n}-agora.jpg por olho
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
