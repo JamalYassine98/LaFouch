@@ -1,8 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: organização da casa (Stella · escritórios · ferramentas)",
+ "agora": "guardar o fundamento da organização da casa (memória, lista viva, mapa)",
  "arquivos": [
-  "work/argus/esbocos/organizacao-casa"
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/APP-MAPA.md"
  ],
  "ultimas": [
   {

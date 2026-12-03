@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço: organização da casa (Stella · escritórios · ferramentas) | work/argus/esbocos/organizacao-casa |
+| ESBOCO | guardar o fundamento da organização da casa (memória, lista viva, mapa) | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md, docs/APP-MAPA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
