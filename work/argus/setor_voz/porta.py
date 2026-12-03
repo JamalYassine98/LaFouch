@@ -96,6 +96,8 @@ def confere(item, base):
 
 def roda(pedido, saida):
     p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))
+    if p.get('sotaque'):   # separar o Paraguai do rio da Prata pelo "sh" do ll/y (dono 03/12 20:34; sotaque.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sotaque; return sotaque.roda(p, saida, base)
     if p.get('prosodia'):  # tempos e desenho do tom pela fala aprovada da mesma frase (dono 03/12 20:09; prosodia.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import prosodia; return prosodia.roda(p, saida, base)
     if p.get('estudo'):    # estudo de uma frase inteira (dono 03/12 19:59): o perfil palavra por palavra e som por som (estudo.py)
