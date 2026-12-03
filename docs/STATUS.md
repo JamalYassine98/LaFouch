@@ -255,7 +255,6 @@
 - para **APP**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
 - para **APP**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
 - para **APP**: APK do LaFouch Teste (c1fd2fcc2, v642) NÃO saiu: passos 1-6 ok (396/396 no WSL, compileSdk 35/minSdk 23, google-services lafouch-teste/com.lafouch.app.teste, pa
-- para **ESBOCO**: Para o Argus: work/argus/motor/letras/android.conf agora usa a Roboto do Android guardada junto (letras/roboto, OFL) e cache por usuário (prefix xdg) — no PC do
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
 - para **PC**: APK do Teste: sabor renomeado para 'ensaio' (o Gradle recusa sabor começando com 'test'). Commit 60-char: 422ecb3ba no ramo app/atualiza-ao-vivo (src/www iguais
