@@ -8,7 +8,7 @@
 # work/obsoletos/argus-retratos/ (só a última aprovada vale).
 import os, sys, json, re, time, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A)); sys.path.insert(0, os.path.join(A, 'motor'))
-import abrir, loja, aparelhos
+import abrir, loja, aparelhos, aovivo
 P_APP = os.path.join(A, 'retratos', 'app'); P_SITE = os.path.join(A, 'retratos', 'site'); OBS = os.path.join(R, 'work', 'obsoletos', 'argus-retratos'); LISTA = os.path.join(R, 'docs', 'FALTA-APROVAR-15-11.md')
 from js import js
 COLETA = js('retrato')                                   # as peças que aparecem (motor/js/retrato.js)
@@ -38,7 +38,7 @@ def _abre_tela(pw, tela, tema, porta, aparelho=aparelhos.DONO, navegador=None, *
         except Exception as e:   # a tela não chega onde o retrato diz: é FALHA da tela (quem chama decide), nunca um erro que derruba a rodada
             b.close(); raise NaoAbre('não abre como no retrato (passo %d de %d): %s' % (k, len(tela['passos']), str(e).split('\n')[0].replace('Page.evaluate: ', '').replace('Error: ', '')[:160]))
         abrir.anda(pg, 1000)   # foto: 1 s de mentira (sempre o mesmo); senão 1 s de verdade
-    abrir.anda(pg, 500); return b, pg
+    abrir.anda(pg, 500); aovivo.olho_viu(pg, tela); return b, pg
 class NaoAbre(Exception):
     """A tela do retrato não pôde ser aberta pelos passos dela (ex.: um botão do caminho mudou de nome)."""
 def abre_ok(pw, pl, porta=None):

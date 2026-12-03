@@ -180,6 +180,14 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   progresso.json para a Sala. setor_app/itens.py = o trabalho de cada item (só VÊ); setor_app/porta.py junta e decide como antes.
   O tempo com a loja cheia: um item para abrir cada tela e UM ITEM POR TOQUE (uma tela com muitos botões, como Vendas, prendia um olho
   sozinho por mais de 20 min). Prova: provas/parteA2_fila.py 10/10; porta rápida de ponta a ponta pela fila (02/12, 2 olhos aqui).
+- AO VIVO da Sala (Sala do Argus parte 2, 03/12) — motor/aovivo.py, o lado que ESCREVE (o app de teste lê): enquanto a fila trabalha,
+  um sinal a cada 2 s (no máximo) substitui stellaArgus/{app|site|cam} no lafouch-teste (rodada, feitas/total, toques, avisos, os olhos
+  com a tela de cada um, o último aviso com as fotos e a zona, o selo no fim) e sobe {n}-agora.jpg de cada olho e 0-agora/0-aprovado.jpg
+  do aviso (o lugar 0 não some quando o olho segue). A foto do olho nasce num lugar só: retrato._abre_tela (aovivo.olho_viu, a tela
+  inteira como o retrato, no máximo 1 a cada 2 s por olho). Entra com o crachá do Argus (stellaPasse + gcloud do PC pela ponte do
+  Windows; sem chave no projeto) trocado por login do Firebase. Liga só nas rodadas de verdade (ARGUS_PLANTAO=1); ARGUS_AOVIVO=0
+  desliga; uma queda da nuvem só fala uma vez no registro e nunca derruba a conferência. Prova (emulador, regras do teste da NUVEM):
+  provas/parteC_aovivo.py 12/12.
 - Palavra aposentada (limpeza.APOSENTADAS): só a palavra velha inteira (a que virou "retrato"); "plantão" e "plantados" são outras palavras (11d 5/5).
 - Provas antigas que esperavam a letra 1,3× do app passaram para 1× (parte6 14/14; dono 01/12 21:01).
 - A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.

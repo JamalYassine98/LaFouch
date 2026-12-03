@@ -58,7 +58,7 @@ def _abre_olho(env):
 def _faz(arg):
     setor, commit, chave, alvo, args, olho_dir = arg
     m, fn = alvo.split(':'); t0 = time.time()
-    _marca(olho_dir, chave)
+    _marca(olho_dir, chave); os.environ['ARGUS_OLHO_DIR'] = olho_dir   # o ao vivo: a tela que este olho abre vira a foto dele
     try:
         if 'erro' in _OLHO: raise SystemExit(_OLHO['erro'])
         nav = _OLHO['nav']
@@ -95,11 +95,16 @@ def roda(setor, commit, itens, olhos=None, env=None, pausa=None, aviso=print):
         aviso('fila %s · %s: %d itens (%d já feitos neste commit, %d a fazer) · %d olhos' % (setor, commit[:9], len(todos), len(res), len(falta), olhos or OLHOS))
         n = max(1, min(olhos or OLHOS, len(falta)))
         ctx = mp.get_context('spawn')   # processo novo de verdade (o navegador do pai não passa para o filho)
-        with ctx.Pool(n, initializer=_abre_olho, initargs=(dict(env or {}),)) as pool:
-            for chave, r in pool.imap_unordered(_faz, falta):
-                res[json.dumps(chave, ensure_ascii=False)] = r
-                _progresso(d, len(todos), len(res), 'rodando')
-                if pausa and pausa(): aviso('pausado: %d de %d feitos — continuar retoma daqui' % (len(res), len(todos))); pool.terminate(); break
+        import aovivo   # a Sala do Teste vê esta fila (só nas rodadas de verdade; uma queda da nuvem não mexe na conferência)
+        vivo = aovivo.Sinal(setor, commit, d, set(todos)).comeca() if aovivo.ligado() else None
+        try:
+            with ctx.Pool(n, initializer=_abre_olho, initargs=(dict(env or {}),)) as pool:
+                for chave, r in pool.imap_unordered(_faz, falta):
+                    res[json.dumps(chave, ensure_ascii=False)] = r
+                    _progresso(d, len(todos), len(res), 'rodando')
+                    if pausa and pausa(): aviso('pausado: %d de %d feitos — continuar retoma daqui' % (len(res), len(todos))); pool.terminate(); break
+        finally:
+            if vivo: vivo.fim()
     _progresso(d, len(todos), len(res), 'pronta' if len(res) == len(todos) else 'pausada')
     return {kj: res[kj] for kj in todos if kj in res}
 

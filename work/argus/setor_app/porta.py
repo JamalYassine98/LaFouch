@@ -6,7 +6,7 @@
 import os, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
-import fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca
+import fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca, aovivo
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 _RELOGIO = [time.time()]   # D (dono 02/12 15:56): quanto cada etapa levou — a próxima demora se vê na hora, sem achismo
 def _etapa(E, nome, estado, itens=()):
@@ -253,6 +253,7 @@ def roda(modo='rapida', so_telas=None):
            'etapas': E, 'minutos': round((time.time() - t0) / 60, 1), 'resumo': '%d etapas, %d com falha' % (len(E), len(falhas))}
     s = selo.grava('app', res)
     res['selo'] = bool(s); res['data'] = time.strftime('%Y-%m-%d %H:%M')
+    aovivo.selo('app', com, res)   # a Sala do Teste vê o fim da rodada (selo dado ou não)
     print('\n' + ('SELO DADO: ' + s['commit'][:9] if s else 'SEM SELO: %s' % ('rodada rápida não dá selo' if not completa else '%d etapa(s) com falha' % len(falhas))))
     return res
 if __name__ == '__main__':
