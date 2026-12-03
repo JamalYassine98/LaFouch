@@ -37,9 +37,11 @@ h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk',sans-serif;margin:0}
 .sug{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;margin:0 0 4px;scrollbar-width:thin;scrollbar-color:var(--olho) #132034}.sug::-webkit-scrollbar{height:6px}.sug::-webkit-scrollbar-track{background:#132034;border-radius:6px}.sug::-webkit-scrollbar-thumb{background:var(--olho);border-radius:6px}
 .sug button{flex:none;font:600 13px Inter;color:var(--ink);background:#132034;border:1px solid #23354f;border-radius:999px;padding:0 16px;height:44px;cursor:pointer;white-space:nowrap}
 .entra{display:flex;gap:8px;padding:8px 16px 16px;align-items:center}
-.entra input{flex:1;height:44px;border-radius:999px;border:1px solid #23354f;background:#0a1220;color:var(--ink);font:16px Inter;padding:0 16px}
+.entra .pill{flex:1;display:flex;align-items:center;gap:4px;height:48px;border-radius:999px;border:1px solid #23354f;background:#0a1220;padding:0 6px 0 16px}
+.entra input{flex:1;min-width:0;height:44px;border:0;background:none;color:var(--ink);font:16px Inter;padding:0;outline:none}
 .entra button{height:44px;min-width:44px;border-radius:999px;border:1px solid #23354f;background:#132034;color:var(--ink);font:600 14px Inter;cursor:pointer;display:grid;place-items:center;padding:0 16px}
-.mic{padding:0!important;width:48px;height:48px!important;background:var(--olho)!important;border-color:var(--olho)!important;color:#05101d!important}.mic svg{width:22px;height:22px}.mic .i-env{display:none}.mic.env .i-mic{display:none}.mic.env .i-env{display:block}
+.mic{padding:0!important;width:36px;min-width:36px!important;height:36px!important;background:none!important;border:0!important;color:var(--ink)!important}.mic svg{width:18px;height:18px}.mic .i-env{display:none}
+.entra .envia{width:44px;padding:0;background:#0e2440;border-color:#1d3d63}
 .mic.ouvindo{background:var(--al)!important;border-color:var(--al)!important;transform:scale(1.15)}
 .ouv{font-size:13px;color:var(--al);padding:0 16px;display:none}.ouv.on{display:block}
 .liga{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
@@ -138,7 +140,7 @@ body.zoomado .sala{display:none}body.zoomado .zoom{display:block}
 <div class="chat" aria-label="Conversa com o Argus"><div class="msgs" id="msgs"><div class="m ele"><small>Argus</small>Boa noite. Estou conferindo a v642 — pode falar comigo ou escrever.</div></div>
 <div class="sug" id="sug"></div>
 <div class="ouv" id="ouv">Ouvindo… solte para conferir o texto</div>
-<form class="entra" id="entra"><input id="txt" placeholder="Fale ou escreva" autocomplete="off"><button type="button" class="mic" id="mic" aria-label="Segure para falar"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-env" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form></div></div></div>
+<form class="entra" id="entra"><span class="pill"><input id="txt" placeholder="Fale com o Argus…" autocomplete="off"><button type="button" class="mic" id="mic" aria-label="Segure para falar"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-env" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></span><button type="submit" class="envia" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div></div></div>
 </section>
 <section class="zoom" id="zoom" aria-label="Câmera ampliada"><div class="zcab"><button class="volta" id="volta">‹ Sala de vigilância</button><h2><span class="pt" id="zpt"></span><span id="ztit"></span></h2></div>
 <div class="zgrade"><div id="zmon"></div>
@@ -228,11 +230,11 @@ function responde(p,voz){const t=p.toLowerCase();msg(voz?'Você · por voz':'Voc
   return diz('Certo: coloquei '+nome+' de novo na fila do olho '+o.n+', que é o que tem menos trabalho. Ele confere logo depois da tela atual.');}
  diz('Neste esboço eu só entendo as sugestões. Na sala de verdade eu respondo qualquer pergunta sobre a rodada.');},450);}
 function envia(){const v=txt.value.trim();if(!v)return;txt.value='';responde(v,txt.dataset.voz=='1');txt.dataset.voz='';estadoBotao();}
-function estadoBotao(){const t=!!txt.value.trim();mic.classList.toggle('env',t);mic.setAttribute('aria-label',t?'Enviar':'Segure para falar');}
+function estadoBotao(){}
 txt.addEventListener('input',estadoBotao);q('entra').addEventListener('submit',e=>{e.preventDefault();envia();});
 q('sug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)responde(b.textContent,false);});
 const FRASES=['Conferir o app','Quanto falta?','O que deu atenção?'];let fi=0;
-function liga(e){e.preventDefault();if(mic.classList.contains('env'))return envia();mic.classList.add('ouvindo');ouv.classList.add('on');}
+function liga(e){e.preventDefault();mic.classList.add('ouvindo');ouv.classList.add('on');}
 function solta(){if(!mic.classList.contains('ouvindo'))return;mic.classList.remove('ouvindo');ouv.classList.remove('on');txt.value=FRASES[fi++%FRASES.length];txt.dataset.voz='1';estadoBotao();txt.focus();}
 mic.addEventListener('pointerdown',liga);mic.addEventListener('pointerup',solta);mic.addEventListener('pointerleave',solta);
 /* ===== câmera ampliada: mostra o MESMO olho, ao vivo, com a lista real do que ele fez e do que falta ===== */
