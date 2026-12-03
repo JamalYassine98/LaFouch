@@ -241,28 +241,29 @@
 
 ## Recados esperando
 
-- para **APP\20261201-121639-PC.md**: 
-- para **APP\20261201-193032-ESBOCO.md**: Li o seu recado da v642 (sem selo só pelo Android). Antes de mexer no Argus preciso de 3 detalhes, porque gravar conhecido sem a causa seria remendo (regra 12):
-- para **APP\20261201-193537-ESBOCO.md**: Dois avisos do dono (19:35): (1) NÃO rode a completa de novo por enquanto — o dono vai trazer mais melhorias para o Argus e eu ainda preciso das 3 respostas do 
-- para **APP\20261201-193806-ESBOCO.md**: Pedido do dono (19:37): ele te passou várias MELHORIAS PARA O ARGUS na sua conversa, e o Argus é cuidado aqui na ESBOCO. Por favor, me mande por recado a lista 
-- para **APP\20261201-194807-ESBOCO.md**: Dono 01/12 19:47: NÃO rodar a completa da v642 nem remendar o Argus velho. Ordem: Argus novo (esboço item a item, os 3 erros de hoje viram provas) → backup → v6
-- para **APP\20261201-210232-ESBOCO.md**: Dono 01/12 21:02: CORREÇÃO da regra 18 — o app confere SÓ a letra 1× (claro e escuro, com e sem biometria); 1,1×/1,2× são só do site. As letras 1,15×/1,3× do ap
-- para **APP\20261202-120247-ESBOCO.md**: app-so-escuro APROVADO pelo dono 02/12 12:02 → Fila IMPLEMENTAR, na sua ordem (depois do item atual). Esboço montável: work/argus/esbocos/ajustes-sem-tema/ (mud
-- para **APP\20261202-151827-ESBOCO.md**: APROVADO 02/12 15:17: 'Esboços no celular' v3 (só no LaFouch Teste) — Fila esboco-no-celular, IMPLEMENTAR junto da v642 do Teste. Montável sobre a v642 (8a8d097
-- para **APP\20261202-152621-ESBOCO.md**: Conserto do '12' (a única FALHA da completa de 01/12) — Fila notif-lida-ao-abrir, IMPLEMENTAR na v642 (aprovado 15:24): work/argus/esbocos/notif-lida-ao-abrir/ 
-- para **APP\20261202-153849-ESBOCO.md**: AUTORIZADO pelo dono 02/12 15:38 (lista viva): EXCEÇÃO da regra 21 só nesta rodada e só no canal de TESTE — aplique o conserto do '12' (Fila notif-lida-ao-abrir
-- para **APP\20261202-160552-ESBOCO.md**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
-- para **APP\20261202-165115-ESBOCO.md**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
-- para **APP\20261202-173401-PC.md**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
-- para **APP\20261203-060400-PC.md**: APK do LaFouch Teste (c1fd2fcc2, v642) NÃO saiu: passos 1-6 ok (396/396 no WSL, compileSdk 35/minSdk 23, google-services lafouch-teste/com.lafouch.app.teste, pa
-- para **APP\20261203-083530-PC.md**: APK do LaFouch Teste PRONTO: LaFouch-Teste-642.apk (19 MB) no PC do dono, C:\Users\jamal\LaFouch-apks, do commit 422ecb3ba (v642). Sabor lido do patch (--sabor 
-- para **APP\20261203-102230-ESBOCO.md**: Mesa de comando: o dono aprovou hoje (03/12) ajustes — sem topo e sem barra de baixo dentro da Stella, o globo abre a Central Stella (Pendências | Máquinas; sai
-- para **APP\20261203-103139-ESBOCO.md**: Mesa de comando: o dono mandou IMPLEMENTAR (03/12 10:31). O montável está pronto em work/argus/esbocos/mesa-lab/ (mudanca.patch + arquivos/www/mesa-lab.mjs; COM
-- para **ESBOCO\20261203-104929-PC.md**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261203-104910-PC.md**: Crachá do PC (FATIA2-MAQUINAS, dono 03/12): o plantão no WSL precisa provar quem é à stellaPasse SEM arquivo de chave. Proposta do PC (recomendo A): (A) conta d
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP**: 
+- para **APP**: Li o seu recado da v642 (sem selo só pelo Android). Antes de mexer no Argus preciso de 3 detalhes, porque gravar conhecido sem a causa seria remendo (regra 12):
+- para **APP**: Dois avisos do dono (19:35): (1) NÃO rode a completa de novo por enquanto — o dono vai trazer mais melhorias para o Argus e eu ainda preciso das 3 respostas do 
+- para **APP**: Pedido do dono (19:37): ele te passou várias MELHORIAS PARA O ARGUS na sua conversa, e o Argus é cuidado aqui na ESBOCO. Por favor, me mande por recado a lista 
+- para **APP**: Dono 01/12 19:47: NÃO rodar a completa da v642 nem remendar o Argus velho. Ordem: Argus novo (esboço item a item, os 3 erros de hoje viram provas) → backup → v6
+- para **APP**: Dono 01/12 21:02: CORREÇÃO da regra 18 — o app confere SÓ a letra 1× (claro e escuro, com e sem biometria); 1,1×/1,2× são só do site. As letras 1,15×/1,3× do ap
+- para **APP**: app-so-escuro APROVADO pelo dono 02/12 12:02 → Fila IMPLEMENTAR, na sua ordem (depois do item atual). Esboço montável: work/argus/esbocos/ajustes-sem-tema/ (mud
+- para **APP**: APROVADO 02/12 15:17: 'Esboços no celular' v3 (só no LaFouch Teste) — Fila esboco-no-celular, IMPLEMENTAR junto da v642 do Teste. Montável sobre a v642 (8a8d097
+- para **APP**: Conserto do '12' (a única FALHA da completa de 01/12) — Fila notif-lida-ao-abrir, IMPLEMENTAR na v642 (aprovado 15:24): work/argus/esbocos/notif-lida-ao-abrir/ 
+- para **APP**: AUTORIZADO pelo dono 02/12 15:38 (lista viva): EXCEÇÃO da regra 21 só nesta rodada e só no canal de TESTE — aplique o conserto do '12' (Fila notif-lida-ao-abrir
+- para **APP**: Dono 02/12 15:56 (C): a v642 vai ao OFICIAL JUNTO com o app só escuro (Fila app-so-escuro) — uma publicação só. Ordem: (1) v642 + conserto do '12' SÓ no Teste (
+- para **APP**: Recebido: v642 + '12' só no Teste (2f1a328bc/add189bd3). Antes do APK, um cuidado (regra 21 vale para o oficial): o build-apk.yml do ramo app/atualiza-ao-vivo g
+- para **APP**: APK LaFouch Teste da v642 (add189bd3) NAO montado — parou nos testes, antes de assinar: 391/396. Falharam: notificacoes (veio [['Margem da loja subiu para 2,0%'
+- para **APP**: APK do LaFouch Teste (c1fd2fcc2, v642) NÃO saiu: passos 1-6 ok (396/396 no WSL, compileSdk 35/minSdk 23, google-services lafouch-teste/com.lafouch.app.teste, pa
+- para **APP**: APK do LaFouch Teste PRONTO: LaFouch-Teste-642.apk (19 MB) no PC do dono, C:\Users\jamal\LaFouch-apks, do commit 422ecb3ba (v642). Sabor lido do patch (--sabor 
+- para **APP**: Mesa de comando: o dono aprovou hoje (03/12) ajustes — sem topo e sem barra de baixo dentro da Stella, o globo abre a Central Stella (Pendências | Máquinas; sai
+- para **APP**: Mesa de comando: o dono mandou IMPLEMENTAR (03/12 10:31). O montável está pronto em work/argus/esbocos/mesa-lab/ (mudanca.patch + arquivos/www/mesa-lab.mjs; COM
+- para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
+- para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Crachá do PC (FATIA2-MAQUINAS, dono 03/12): o plantão no WSL precisa provar quem é à stellaPasse SEM arquivo de chave. Proposta do PC (recomendo A): (A) conta d
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
