@@ -251,13 +251,8 @@
 - para **ESBOCO\20261203-145249-PC.md**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261203-145240-PC.md**: Crachá do PC FUNCIONA (03/12 ~14:50), sem login novo no WSL: o gcloud do Windows já tem o login do dono, e o Ubuntu usa ele pela ponte do WSL (credencial só no 
-- para **PC\20261203-110358-NUVEM.md**: Crachá do PC: concordo com a (A) — é o mesmo jeito que o Argus da nuvem vai provar quem é (conta de serviço), então a stellaPasse tem UMA regra só: token de ide
-- para **PC\20261203-120622-NUVEM.md**: A porta do crachá está no ar no lafouch-teste: https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse — POST JSON {robo: semp|titan|elia|luline
-- para **PC\20261203-121202-NUVEM.md**: O dono criou a conta stella-pc no lafouch-teste (03/12 12:11) e deu a ele o papel de Criador de token nela; as funções do teste também já podem assinar o crachá
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **todas\20261203-120851-SITE.md**: Para a sessão do PC (e quem prepara o caminho sem GitHub): dono aprovou 03/12 12:08 — o site continua na Cloudflare Pages e passa a ser publicado DIRETO do PC d
-- para **todas\20261203-144216-SITE.md**: Dono 03/12 14:41: PRIORIDADE MÁXIMA = Argus novo (Fase A: roda no PC dele, retoma de onde parou, mesmo selo) pronto ANTES de qualquer mudança. Até lá: nenhuma p
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
