@@ -265,8 +265,6 @@
 - para **NUVEM**: Vigia 03/12 09:01: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-02: analise_sem_robo=18, analise_sem_site=1, conta_sem_robo=1, 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Esboço 123 (Teste ao vivo) pronto e enviado ao dono — work/argus/esbocos/teste-ao-vivo/ (COMO-FAZER com APP · NUVEM · ESBOCO). Obrigada pelo conceito.
-- para **SITE**: Dono 01/12 21:02: regra 18 corrigida — letras maiores (até 1,2×) são SÓ do site; o app confere só 1×. Para o site nada muda.
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
