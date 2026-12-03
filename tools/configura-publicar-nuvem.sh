@@ -47,6 +47,11 @@ if [ "$ONDE" = teste ]; then
   for R in roles/resourcemanager.projectIamAdmin roles/iam.serviceAccountAdmin roles/serviceusage.serviceUsageAdmin roles/secretmanager.admin \
            roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin roles/firebase.admin; do papel "$SA" "$R"; done
 fi
+# só no TESTE (Fila 123, dono 03/12 19:45): a SALA do teste ao vivo some sozinha pelo campo 'vence' (TTL do Firestore)
+if [ "$ONDE" = teste ]; then
+  tenta gcloud firestore fields ttls update vence --collection-group=salas --enable-ttl --async -q \
+    && echo "ok  TTL: salas/ apagam sozinhas pelo campo vence" || { echo "ERRO no TTL das salas"; FALHOU=1; }
+fi
 
 if [ "$ONDE" = teste ]; then
   conta github-le "GitHub lê o projeto de teste (relatórios)"
