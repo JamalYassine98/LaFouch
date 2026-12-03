@@ -1,0 +1,24 @@
+"""SETOR GESTO do Argus (ESBOCO 03/12/2026, dono 10:56–11:31): dá aos robôs o gesto de uma pessoa de verdade.
+Recebe o RETRATO do robô e um vídeo de REFERÊNCIA (o dono gravando o gesto) e devolve o robô fazendo o mesmo movimento,
+com o rosto dele — pelo LivePortrait (aberto, grátis), na placa de vídeo do PC do dono (o "potenciador").
+Roda com o python do próprio LivePortrait (D:\\Argus\\ferramentas\\liveportrait\\venv). Uso: porta.py pedido.json saida/"""
+import sys, os, json, subprocess, time, shutil, glob
+AQUI = os.path.dirname(os.path.abspath(__file__))
+LP = os.environ.get('ARGUS_LIVEPORTRAIT') or r'D:\Argus\ferramentas\liveportrait'
+
+def roda(pedido, saida):
+    p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))
+    ret, ref = os.path.join(base, p['retrato']), os.path.join(base, p['referencia'])
+    os.makedirs(saida, exist_ok=True); t = time.time()
+    cmd = [sys.executable, os.path.join(LP, 'inference.py'), '-s', ret, '-d', ref, '-o', saida]
+    if p.get('sem_recorte_referencia'): cmd.append('--no_flag_crop_driving_video')
+    else: cmd.append('--flag_crop_driving_video')   # a referência é um vídeo de celular: recorta o rosto do dono antes
+    rc = subprocess.run(cmd, cwd=LP).returncode
+    vids = [v for v in glob.glob(os.path.join(saida, '*.mp4')) if '_concat' not in v]
+    r = {'saiu': rc, 'minutos': round((time.time() - t) / 60, 1), 'videos': [os.path.basename(v) for v in vids]}
+    r['estado'] = 'pronto' if rc == 0 and vids else 'falhou'
+    json.dump(r, open(os.path.join(saida, 'resultado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return r
+
+if __name__ == '__main__':
+    print(json.dumps(roda(sys.argv[1], sys.argv[2]), ensure_ascii=False))
