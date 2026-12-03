@@ -96,6 +96,8 @@ def confere(item, base):
 
 def roda(pedido, saida):
     p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))
+    if p.get('estudo'):    # estudo de uma frase inteira (dono 03/12 19:59): o perfil palavra por palavra e som por som (estudo.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import estudo; return estudo.roda(p, saida, base)
     if p.get('troca'):     # troca de timbre (dono 03/12 17:57): a fala do Brasil com o timbre do Guardião (troca.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import troca; return troca.roda(p, saida, base)
     if p.get('desenho'):   # voz nova por descrição (dono 03/12 16:42): Qwen3-TTS VoiceDesign, no venv dele (desenho.py)
