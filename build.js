@@ -2,7 +2,8 @@
 /**
  * Monta www/app.js a partir dos módulos em src/ (ordem alfabética = ordem de execução).
  * Todos os módulos ficam dentro de UMA função, compartilhando o mesmo escopo (estado `S`, helpers).
- * As bibliotecas de terceiros (lib/*.js) entram no app.js como TEXTO (var APP_LIBS em src/01-build.js; quem lê é o appLib):
+ * As bibliotecas de terceiros (lib/*.js) e as peças do Argus do teste ao vivo (work/argus/motor/js) entram no app.js como TEXTO
+ * (APP_LIBS e ARGUS_JS em src/01-build.js; quem lê é o appLib / o condutor do src/nucleo/teste-ao-vivo.js):
  * a atualização automática dos aparelhos só leva app.js e style.css, então tudo o que o app precisa tem de ir dentro deles.
  * Uso:  node build.js          -> gera www/app.js
  *       node build.js --check  -> falha se www/app.js estiver desatualizado
@@ -25,6 +26,12 @@ const LIB = path.join(__dirname, 'lib');
 const libs = {};
 for (const f of fs.existsSync(LIB) ? fs.readdirSync(LIB).filter((x) => x.endsWith('.js')).sort() : []) libs[f.replace(/\.js$/, '')] = fs.readFileSync(path.join(LIB, f), 'utf8');
 const LIBS = JSON.stringify(libs).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); // texto de programa: os dois separadores de linha vão escritos por extenso
+// Fila 123 (teste ao vivo): as peças do Argus que o condutor usa no celular vêm do MESMO arquivo do simulador e do Android
+// (work/argus/motor/js — nada copiado à mão), como TEXTO; o app só as executa no LaFouch Teste (CANAL.aoVivo)
+const ARG = path.join(__dirname, 'work', 'argus', 'motor', 'js');
+const argus = {};
+for (const f of ['base', 'retrato']) argus[f] = fs.readFileSync(path.join(ARG, f + '.js'), 'utf8');
+const ARGUS = JSON.stringify(argus).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const NOTAS_F = path.join(__dirname, 'docs', 'novidades.json');
 let NOV = {};
 try { NOV = JSON.parse(fs.readFileSync(NOTAS_F, 'utf8')); } catch (e) {}
@@ -33,7 +40,7 @@ const NOME = String(NOV.nome || BUILD);
 // 13/11/2026 (bug do dono: 'a versão trava na 5.9.0'): o nome e as novidades vêm de docs/novidades.json e são manuais. Se o número do sw.js subiu e o arquivo não, avisa bem alto.
 if (NOV.build !== BUILD) console.warn('\n*** ATENÇÃO: docs/novidades.json é da versão ' + (NOV.build || '?') + ' e o sw.js está na ' + BUILD + '. Atualize "nome", "build" e "notas" — senão o app continua mostrando ' + NOME + ' ***\n');
 const NOTAS = NOV.notas || [];
-const saida = '(function () {\n' + corpo.replace('__APP_BUILD__', BUILD).replace('__APP_NOME__', NOME).replace('__APP_LIBS__', () => LIBS) + '})();\n';
+const saida = '(function () {\n' + corpo.replace('__APP_BUILD__', BUILD).replace('__APP_NOME__', NOME).replace('__APP_LIBS__', () => LIBS).replace('__ARGUS_JS__', () => ARGUS) + '})();\n';
 const NAT = +((corpo.match(/var APP_NAT = (\d+)/) || [0, 1])[1]);
 const VER = JSON.stringify(Object.assign({ v: BUILD, nat: NAT, nome: NOME }, NOTAS.length ? { notas: NOTAS } : {})) + '\n';
 

@@ -3,7 +3,9 @@
   // O dono toca em Ajustes › "Testar com o Claude": nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
   // diferente. Um estado só (TV), uma janela só e a MESMA faixa do canal ("TESTE · vNNN") mostrando o que está acontecendo.
-  // Esboço: a sala (NUVEM) e o condutor dos roteiros (Argus) ainda não existem — os estados são mostrados para o dono ver.
+  // A SALA (contrato: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA"): salas/{código} no Firestore de teste,
+  // ordens/0001… (a sessão escreve, uma ação do VOCABULÁRIO fechado cada), respostas/0001… (o aparelho escreve). Login = o mesmo do
+  // relatório (relConta). Lê as ordens a cada 2 s só enquanto a sala vive; nada vindo da nuvem é código: só o vocabulário abaixo.
   var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0 }; // desligado · esperando · testando · terminado
   var TV_HORA = 3600000;
   function tvLigado() { return typeof CANAL !== 'undefined' && CANAL.aoVivo === true; }
@@ -44,10 +46,133 @@
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
   }
   function tvMuda(e) { Object.assign(TV, e); tvFaixa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
+  var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
+  var TV_URL = 'https://firestore.googleapis.com/v1/';
+  function tvFs(v) { // valor → Firestore
+    if (v === null || v === undefined) return { nullValue: null };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (typeof v === 'string') return { stringValue: v };
+    if (Array.isArray(v)) return { arrayValue: { values: v.map(tvFs) } };
+    var f = {}; Object.keys(v).forEach(function (k) { f[k] = tvFs(v[k]); }); return { mapValue: { fields: f } };
+  }
+  function tvJs(v) { // Firestore → valor
+    var k = Object.keys(v)[0], x = v[k];
+    if (k === 'integerValue') return +x;
+    if (k === 'arrayValue') return (x.values || []).map(tvJs);
+    if (k === 'mapValue') { var o = {}; Object.keys(x.fields || {}).forEach(function (a) { o[a] = tvJs(x.fields[a]); }); return o; }
+    if (k === 'nullValue') return null;
+    return x;
+  }
+  function tvPede(metodo, cam, corpo) {
+    return relConta().then(function (c) {
+      return fetch(TV_URL + cam, { method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok }, body: corpo ? JSON.stringify(corpo) : undefined })
+        .then(function (r) { return r.status === 404 ? null : r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || ('nuvem ' + r.status)); return j; }); });
+    });
+  }
+  function tvCampos(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = tvFs(o[k]); }); return f; }
+  var tvN4 = function (n) { return ('000' + n).slice(-4); };
+  // nasce a sala (criada = hora do servidor; vence = agora + 55 min, a folga do relógio que a regra pede)
+  function tvCriaSala(cod) {
+    return relConta().then(function (c) {
+      var nome = TV_DOC() + '/salas/' + cod;
+      return tvPede('POST', TV_DOC() + ':commit', { writes: [{
+        update: { name: nome, fields: Object.assign(tvCampos({ uid: c.uid, estado: 'esperando', versao: String(APP_BUILD), passo: 0, total: 0, agora: '', difs: 0 }),
+          { vence: { timestampValue: new Date(Date.now() + 55 * 60000).toISOString() } }) },
+        currentDocument: { exists: false },
+        updateTransforms: [{ fieldPath: 'criada', setToServerValue: 'REQUEST_TIME' }]
+      }] });
+    });
+  }
+  function tvPainel(o) { // a faixa da sala (o que a sessão vê): estado, passo, total, agora, difs
+    if (!TV.codigo) return Promise.resolve();
+    var mask = Object.keys(o).map(function (k) { return 'updateMask.fieldPaths=' + k; }).join('&');
+    return tvPede('PATCH', TV_DOC() + '/salas/' + TV.codigo + '?' + mask + '&currentDocument.exists=true', { fields: tvCampos(o) }).catch(function () {});
+  }
+  function tvApaga(cod) { if (cod) tvPede('DELETE', TV_DOC() + '/salas/' + cod).catch(function () {}); }
+  // ---------- o CONDUTOR: só o vocabulário fechado (nunca código da nuvem) ----------
+  var TV_A = null;
+  function tvArgus() { // as peças do Argus (as mesmas do simulador e do Android: work/argus/motor/js, embutidas pelo build.js)
+    if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
+    return TV_A;
+  }
+  var TV_FAZ = {
+    aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
+    view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
+    toca: function (o) {
+      // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/argus/motor/js/base.js: tocaveis, nome)
+      tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
+      if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"'); achados[k].click();
+    },
+    rola: function (o) { window.scrollTo({ top: +o.y || 0, left: 0, behavior: 'instant' }); },
+    digita: function (o) {
+      var c = String(o.campo || ''), e = [].slice.call(document.querySelectorAll('input,textarea')).find(function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
+      if (!e) throw new Error('não achei o campo'); e.focus(); e.value = String(o.texto || ''); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+    espera: function (o) { return new Promise(function (r) { setTimeout(r, Math.min(10000, Math.max(0, +o.ms || 0))); }); },
+    coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; },
+    foto: function () { throw new Error('foto ainda não: precisa do APK novo do Teste'); },
+    fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; } // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
+  };
+  function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
+    var t0 = Date.now(), f = TV_FAZ[o.faz];
+    var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
+    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.fim ? { fim: r.fim } : {}); },
+      function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
+      .then(function (res) { return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });
+  }
+  // "Agora: …" = o nome da tela, do mesmo jeito que o Argus a chama (o título visível; sem título, o nome interno)
+  function tvTela() { tvArgus(); return window.__argus.titulo().replace(/ \[[^\]]*\]$/, '').trim() || S.view || ''; }
+  var tvLido = 0, tvVez = null, tvOcupado = false;
+  function tvResponde(res) {
+    return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + tvN4(res.n), fields: tvCampos(res) }, currentDocument: { exists: false } }] });
+  }
+  function tvRonda() { // a cada 2 s, só enquanto a sala vive
+    if (tvOcupado || !TV.codigo) return;
+    if (tvMin() === 0) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); return; }
+    tvOcupado = true;
+    var cod = TV.codigo;
+    tvPede('GET', TV_DOC() + '/salas/' + cod).then(function (d) {
+      if (cod !== TV.codigo) return;
+      var est = d && d.fields && d.fields.estado ? tvJs(d.fields.estado) : '';
+      if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
+      if (est === 'esperando') return;
+      if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
+      if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
+      return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=50&orderBy=__name__').then(function (j) {
+        var ords = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; })
+          .filter(function (o) { return o.n > tvLido; }).sort(function (a, b) { return a.n - b.n; });
+        var vai = Promise.resolve();
+        ords.forEach(function (o) {
+          vai = vai.then(function () {
+            if (cod !== TV.codigo || TV.estado !== 'testando') return;
+            tvMuda({ passo: o.n, total: Math.max(TV.total, o.faz === 'fim' && o.total ? o.total : o.n), agora: tvTela() });
+            return tvCumpre(o).then(function (res) {
+              var fim = res.fim; delete res.fim; tvLido = o.n;
+              return tvResponde(res).then(function () {
+                if (fim) { tvPara(); tvMuda({ estado: 'terminado', difs: fim.difs, total: fim.total }); return tvPainel({ estado: 'terminada', passo: TV.passo, difs: TV.difs, total: TV.total }); }
+                if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
+              });
+            });
+          });
+        });
+        return vai;
+      });
+    }).catch(function () {}).then(function () { tvOcupado = false; });
+  }
+  function tvAnda() { if (!tvVez) tvVez = setInterval(tvRonda, 2000); }
+  function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
+  function tvNovaSala() {
+    var velho = TV.codigo, cod = tvCodigo();
+    tvPara(); tvLido = 0; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
+    tvMuda({ estado: 'esperando', codigo: cod, vence: Date.now() + 55 * 60000, passo: 0, total: 0, agora: '', difs: 0 });
+    return tvCriaSala(cod).then(tvAnda, function () { if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '' }); lfToast('Sem internet: o código não nasceu. Tente de novo.', 'erro'); });
+  }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
-    ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvMuda({ estado: 'esperando', codigo: tvCodigo(), vence: Date.now() + TV_HORA }); tvJanela(); };
-    ACT.tvNovo = function () { tvMuda({ estado: 'esperando', codigo: tvCodigo(), vence: Date.now() + TV_HORA, passo: 0, total: 0, difs: 0 }); };
-    ACT.tvParar = function () { tvMuda({ estado: 'terminado' }); }; // (NUVEM) a sala recebe "parar" e a sessão para no passo em que está
-    window.__tvEsboco = tvMuda; // só no esboço: o fotógrafo mostra cada estado
+    ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvNovaSala(); tvJanela(); };
+    ACT.tvNovo = function () { tvNovaSala(); };
+    ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
+    if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
   });
