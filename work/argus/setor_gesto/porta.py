@@ -15,6 +15,8 @@ def roda(pedido, saida):
     else: cmd.append('--flag_crop_driving_video')   # a referência é um vídeo de celular: recorta o rosto do dono antes
     # o que se mexe (dono 03/12 11:59: em gesto grande o rosto deforma): 'pose' = só a cabeça · 'eyes' · 'lip' · 'exp' · 'all'
     if p.get('regiao'): cmd += ['--animation_region', p['regiao']]
+    # força da expressão (dono 03/12 12:22: o sorriso sai mais raso que no Flow): 1,0 = igual à referência
+    if p.get('expressao'): cmd += ['--driving_multiplier', str(p['expressao'])]
     rc = subprocess.run(cmd, cwd=LP).returncode
     vids = [v for v in glob.glob(os.path.join(saida, '*.mp4')) if '_concat' not in v and os.path.basename(v) != 'gesto.mp4']
     r = {'saiu': rc, 'minutos': round((time.time() - t) / 60, 1)}

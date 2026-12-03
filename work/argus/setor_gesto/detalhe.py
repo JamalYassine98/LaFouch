@@ -8,7 +8,7 @@ import sys, subprocess
 import numpy as np, cv2
 
 SIGMA = 2.2        # onde termina o "movimento e luz" e começa o "detalhe" (px)
-TOLERA = 14.0      # diferença (0–255) a partir da qual o retrato deixa de valer naquele ponto
+TOLERA = 24.0      # diferença (0–255) a partir da qual o retrato deixa de valer (a 14 a boca, que se mexe, perdia o detalhe)
 
 def ffmpeg():
     try:
@@ -23,7 +23,7 @@ def roda(retrato, video, saida):
     S = cv2.imread(retrato)
     if S.shape[:2] != (h, w): S = cv2.resize(S, (w, h), interpolation=cv2.INTER_AREA)
     Sf = S.astype(np.float32); S_alta = Sf - cv2.GaussianBlur(Sf, (0, 0), SIGMA)
-    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); dis.setPatchSize(6); dis.setPatchStride(2); dis.setFinestScale(0)   # fino o bastante para a boca
     g0 = cv2.cvtColor(f0, cv2.COLOR_BGR2GRAY)
     gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
     enc = subprocess.Popen([ffmpeg(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', str(fps), '-i', '-',
