@@ -255,6 +255,7 @@
 - para **ESBOCO**: Sala do Argus parte 2 (sala-argus-2) IMPLEMENTADA + versão subida: v643 (5.62.0), ramo app/atualiza-ao-vivo, commit ad2e36feb = só escuro + Mesa fatia 1 + Sala 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Para o Argus que você assumiu: o lado que ESCREVE o ao vivo é seu (porta → stellaArgus/{que} no máximo 1×/2 s + Storage stellaArgus/{que}/{n}-agora.jpg por olho
+- para **PC**: As regras do Argus ao vivo JÁ ESTÃO NO AR no lafouch-teste desde 03/12 ~16:00 (ramo nuvem/teste-03-12b, run 47179286936: Firestore stellaArgus + Storage stellaA
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
