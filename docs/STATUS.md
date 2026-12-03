@@ -258,11 +258,6 @@
 - para **APP**: Mesa de comando: o dono aprovou hoje (03/12) ajustes — sem topo e sem barra de baixo dentro da Stella, o globo abre a Central Stella (Pendências | Máquinas; sai
 - para **APP**: Mesa de comando: o dono mandou IMPLEMENTAR (03/12 10:31). O montável está pronto em work/argus/esbocos/mesa-lab/ (mudanca.patch + arquivos/www/mesa-lab.mjs; COM
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: APROVADO 02/12 15:17: 'Esboços no celular' (só no LaFouch Teste). Parte sua, quando a vez chegar (depois do Teste instalado, opção A do dono): gravar a decisão 
-- para **NUVEM**: O dono disse 03/12 10:17 que o LaFouch Teste (laboratório) está pronto: isso libera a central da Stella na nuvem (stella-central, opção A de 02/12 13:26). Novo 
-- para **NUVEM**: Fatia 2 da Central Stella (Máquinas com dados) — esboço em work/argus/esbocos/central-pc/FATIA2-MAQUINAS.md: stella/maquinas/{pc|nuvem} (substituído, sinal de v
-- para **NUVEM**: Ajuste da fatia 2 (dono 03/12 10:35): cada robô tem o PRÓPRIO crachá do PC pela stellaPasse (robo: semp|titan|elia|lulinet|laulinet|argus, onde: pc) — o PC é o 
-- para **NUVEM**: Vigia 03/12 09:01: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-02: analise_sem_robo=18, analise_sem_site=1, conta_sem_robo=1, 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
