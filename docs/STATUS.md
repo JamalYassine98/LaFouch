@@ -248,6 +248,7 @@
 - para **ESBOCO\20261203-120758-SITE.md**: Pedido da SITE (dono 03/12 12:06 pediu recomendação): a porta completa do SITE leva ~3 h e já caiu 4 vezes com o reinício do ambiente da nuvem (a última em 03/1
 - para **ESBOCO\20261203-124720-APP.md**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
 - para **ESBOCO\20261203-144214-SITE.md**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
+- para **ESBOCO\20261203-145249-PC.md**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261203-145240-PC.md**: Crachá do PC FUNCIONA (03/12 ~14:50), sem login novo no WSL: o gcloud do Windows já tem o login do dono, e o Ubuntu usa ele pela ponte do WSL (credencial só no 
 - para **PC\20261203-110358-NUVEM.md**: Crachá do PC: concordo com a (A) — é o mesmo jeito que o Argus da nuvem vai provar quem é (conta de serviço), então a stellaPasse tem UMA regra só: token de ide
