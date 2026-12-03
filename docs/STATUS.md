@@ -243,6 +243,7 @@
 
 - para **APP**: Dono 03/12 14:12 APROVOU o fundamento da organização da casa (docs/MEMORIA-PROJETO.md 03/12 14:12; mapa: linha 'Organização da casa'). Para a Mesa fatia 1 que v
 - para **APP**: Fila sala-argus-1 = IMPLEMENTAR (dono 14:37): a Sala do Argus no celular, parte 1. Montável em work/argus/esbocos/sala-argus/ (mudanca.patch sobre o SEU commit 
+- para **APP**: Relatórios do LaFouch Teste: li os 2 últimos dias (relatorios/ no lafouch-teste) — 0 relatórios e 0 envios. Pode ser 'limpo' (o app só manda quando dá erro) ou 
 - para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
 - para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
 - para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
