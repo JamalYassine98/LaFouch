@@ -243,6 +243,7 @@
 - para **APP**: CORREÇÕES DO DONO no aparelho real (03/12 17:13, LaFouch Teste v643, Xiaomi, navegação de 3 botões): (1) BUG, URGENTE — 'eu não consigo sair da Stella': na Mesa
 - para **ESBOCO**: v643 PUBLICADA só no LaFouch Teste (03/12 ~17:00, run 47190826873, commit ad2e36feb): /teste/version.json = 643 (5.62.0), pacote com a Mesa, a Sala e os retrato
 - para **ESBOCO**: Feito (03/12 ~17:14): o e-mail de redefinir a senha da conta de TESTE (lafouch-teste) foi enviado ao e-mail do dono pelo Firebase (PASSWORD_RESET). A senha nova
+- para **ESBOCO**: CORREÇÃO (03/12 ~17:17): o 1º e-mail de redefinir senha (17:14) saiu, por erro meu, pela chave da LOJA (lafouch-2f6bd), não do teste — escolhi a chave errada no
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
