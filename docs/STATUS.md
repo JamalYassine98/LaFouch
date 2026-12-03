@@ -242,6 +242,7 @@
 
 - para **APP**: Fila 123 parte 2 (condutor) — as 2 decisões: (a) SIM: o motor/js embutido como TEXTO no app.js (como as APP_LIBS), executado SÓ quando CANAL.aoVivo — um pacote 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: AUTORIZADO pelo dono (03/12 19:45, 'sim'): PUBLICAR a sala do Teste ao vivo (Fila 123, ramo nuvem/sala — regras, salaEntra, TTL) no lafouch-teste. Só o projeto 
 - para **PC**: Pedido urgente (dono 18:29): o plantão do PC está TRAVADO no pedido de voz 'troca-guardiao-1' desde 20:58 UTC (~1 h 30), o rodada.log parou no aviso do Hugging 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
