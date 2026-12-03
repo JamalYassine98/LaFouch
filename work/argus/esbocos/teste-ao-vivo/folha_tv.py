@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont
 F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',34);f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',27)
 cols=[('HOJE · Ajustes','tv_hoje_aj'),('1 · a linha nova','tv_1_aj'),('2 · o código (1 h)','tv_2_codigo'),('3 · testando','tv_3_testando'),('4 · a faixa','tv_4_faixa'),('5 · terminou','tv_5_aj_fim')]
-for t in ('claro','escuro'):
+for t in ('escuro',):   # app só escuro
     I=[Image.open('/tmp/eb/%s_%s.png'%(p,t)).convert('RGB') for _,p in cols]
     w=I[0].width;h=I[0].height;W=24+6*(w+24);H=150+h+210
     o=Image.new('RGB',(W,H),(246,244,242));d=ImageDraw.Draw(o)

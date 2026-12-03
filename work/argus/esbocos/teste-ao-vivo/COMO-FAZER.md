@@ -1,9 +1,8 @@
 # Teste ao vivo no celular — esboço (ESBOCO 30/11 18:3x · Fila 123 · pedido do dono 18:09; conceito da SITE em work/s429/teste-ao-vivo/CONCEITO.md)
-ESBOÇO — nada implementado. Implementa só depois do "implementar" do dono e do LaFouch Teste instalado (Fases 2+3).
+**APROVADO pelo dono 03/12 17:39 ("Aprovado, vamos lá") — PRIORIDADE MÁXIMA, antes de tudo.** Montável REFEITO 03/12 17:41 só no escuro sobre a v643 (`base.txt` = ad2e36feb, o que está no LaFouch Teste); o de 30/11 (claro+escuro, base 797b2ecf5) foi para work/obsoletos/esbocos/teste-ao-vivo-30-11/. Comparador Hoje × Proposta (Ajustes, escuro): só as 4 peças da linha nova; no oficial (localhost) a linha, a janela e a faixa não existem.
 
-**Esboço:** `esboco_teste_ao_vivo_claro.jpg` e `_escuro.jpg` (celular do dono: Hoje · linha nova · código · testando · faixa · terminou).
-**Montável:** `mudanca.patch` em cima do ramo do canal de teste (`base.txt` = app/atualiza-ao-vivo 797b2ecf5e, a base aprovada que já
-tem o canal e a faixa "TESTE · vNNN"). Fotógrafo: `fotos_tv.py` (abre o app no endereço `lafouch-teste`, como o APK de teste) e `folha_tv.py`.
+**Esboço:** `esboco_teste_ao_vivo_escuro.jpg` (só escuro) (celular do dono: Hoje · linha nova · código · testando · faixa · terminou).
+**Montável:** `mudanca.patch` em cima da v643 (`base.txt` = ad2e36feb). Fotógrafo: `fotos_tv.py` (abre o app no endereço `lafouch-teste`, como o APK de teste) e `folha_tv.py`.
 **Aprovados incluídos:** canal de teste (28/11, opção A: o mesmo pacote, quem diz "sou o teste" é a casca), faixa do canal, Ajustes 46d/89a
 (Contas ligadas · Este aparelho, linha de tarefa sem seta), janela de baixo (regra 15), cores (verde = certo/ao vivo, vinho = ação).
 **Comparador Hoje × Proposta (Ajustes, claro e escuro):** só a linha nova "Testar com o Claude · Desligado" (4 peças: caixa, ícone, nome,

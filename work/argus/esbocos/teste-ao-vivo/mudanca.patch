@@ -1,7 +1,8 @@
-diff -ruN tv0/src/96-ajustes.js tv/src/96-ajustes.js
---- a/src/96-ajustes.js	2026-11-29 09:34:12.000000000 -0300
-+++ b/src/96-ajustes.js	2026-11-30 18:19:38.722564081 -0300
-@@ -135,6 +135,7 @@
+diff --git a/src/96-ajustes.js b/src/96-ajustes.js
+index 718f3cf..8dd0a33 100644
+--- a/src/96-ajustes.js
++++ b/src/96-ajustes.js
+@@ -133,6 +133,7 @@
        seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
        av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
        sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
@@ -9,10 +10,11 @@ diff -ruN tv0/src/96-ajustes.js tv/src/96-ajustes.js
        upd: { t: 'Atualização', r: APK.n && APK.est === 'pronto' ? 'Pronta' : upN ? (um.nome || upN) + ' pronta' : APP_NOME, al: !!upN || (APK.n && APK.est === 'pronto'), h: updCard() },
        bk: S.nuvem && S.nuvem.rt && typeof nuvemEnxutaHtml === 'function' ? nuvemEnxutaHtml() : { t: 'Cópias e nuvem', r: bkd < 0 ? 'Nenhuma cópia' : bkd === 0 ? 'Hoje' : 'Há ' + bkd + (bkd === 1 ? ' dia' : ' dias'), al: bkd < 0 || bkd > 7, h: backupHtml().replace(/<\/section>$/, nv + '</section>') }
      };
-diff -ruN tv0/src/97-ajustes-lista.js tv/src/97-ajustes-lista.js
---- a/src/97-ajustes-lista.js	2026-11-29 09:34:12.000000000 -0300
-+++ b/src/97-ajustes-lista.js	2026-11-30 18:17:09.480303884 -0300
-@@ -14,7 +14,8 @@
+diff --git a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
+index d349779..1a1e80c 100644
+--- a/src/97-ajustes-lista.js
++++ b/src/97-ajustes-lista.js
+@@ -13,7 +13,8 @@
      av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
      sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
      upd: AJ_SVG('<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>'),
@@ -22,18 +24,20 @@ diff -ruN tv0/src/97-ajustes-lista.js tv/src/97-ajustes-lista.js
    };
    var AJ_SETA = AJ_SVG('<path d="M9 6l6 6-6 6"/>'),
      AJ_ALCA = AJ_SVG('<path d="M5 9h14M5 15h14"/>'),
-@@ -22,7 +23,7 @@
+@@ -21,7 +22,7 @@
      // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
      AJ_BLOCOS = [
        ['Contas ligadas', ['ig', 'bk', 'sync']],
--      ['Este aparelho', ['imp', 'tema', 'seg', 'av', 'upd']]
-+      ['Este aparelho', ['imp', 'tema', 'seg', 'av', 'upd', 'tv']]
+-      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
++      ['Este aparelho', ['imp', 'seg', 'av', 'upd', 'tv']]
      ],
      AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
    function ajOrdem() {
-diff -ruN tv0/src/nucleo/teste-ao-vivo.js tv/src/nucleo/teste-ao-vivo.js
---- a/src/nucleo/teste-ao-vivo.js	1969-12-31 20:00:00.000000000 -0400
-+++ b/src/nucleo/teste-ao-vivo.js	2026-11-30 18:17:09.462135479 -0300
+diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+new file mode 100644
+index 0000000..ebad2c3
+--- /dev/null
++++ b/src/nucleo/teste-ao-vivo.js
 @@ -0,0 +1,53 @@
 +  // ===== TESTE AO VIVO NO CELULAR (esboço ESBOCO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
 +  // SÓ no "LaFouch Teste" (CANAL.nome === 'teste', src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
@@ -88,13 +92,14 @@ diff -ruN tv0/src/nucleo/teste-ao-vivo.js tv/src/nucleo/teste-ao-vivo.js
 +    ACT.tvParar = function () { tvMuda({ estado: 'terminado' }); }; // (NUVEM) a sala recebe "parar" e a sessão para no passo em que está
 +    window.__tvEsboco = tvMuda; // só no esboço: o fotógrafo mostra cada estado
 +  });
-diff -ruN tv0/www/style.css tv/www/style.css
---- a/www/style.css	2026-11-29 09:34:12.000000000 -0300
-+++ b/www/style.css	2026-11-30 18:19:38.719166253 -0300
-@@ -3146,3 +3146,19 @@
- .cf418L{min-height:52px}.cf418L b{font-weight:500;font-size:16px;text-align:right;line-height:1.35}.cf418L b.r{color:var(--bad)}
- /* canal de teste (28/11): a faixa fina "TESTE · vNNN" no topo, só no "LaFouch Teste" (src/01-canal.js); não pega toque */
- #canalFaixa{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:10000;pointer-events:none;text-align:center;font-size:.6875rem;line-height:1.5;letter-spacing:.12em;font-weight:600;background:var(--fg);color:var(--bg)}
+diff --git a/www/style.css b/www/style.css
+index db74fcd..a021def 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3194,3 +3194,19 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
+ .saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
+ .saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
+ .saEt2{position:absolute;left:8px;top:8px;background:#070b12dd;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--warn)}.saEt2.ok{color:var(--ok)}
 +
 +/* TESTE AO VIVO (esboço 30/11, Fila 123) — só no LaFouch Teste: a janela do código e a faixa do canal mostrando o teste */
 +.tvJn .ljCorpo{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-bottom:24px}

@@ -2,8 +2,8 @@ import sys, os
 sys.path[:0] = ['/home/claude/lafouch/work/kit', '/home/claude/lafouch/work/argus/motor']
 import kit, esboco, retrato, compara
 from playwright.sync_api import sync_playwright
-B = '797b2ecf5ebb0a6a83abdb5c1b0fa083cf77755e'
-hoje = esboco._monta('/tmp/argus_tv_hoje', B) if not os.path.exists('/tmp/argus_tv_hoje/www/argus_origem.json') else '/tmp/argus_tv_hoje/www'
+B = open('/home/claude/lafouch/work/argus/esbocos/teste-ao-vivo/base.txt').read().strip()   # v643 (ad2e36feb), refeito 03/12
+hoje = esboco._monta('/tmp/argus_tv_hoje', B)
 prop = esboco.prepara('teste-ao-vivo', base=B)
 esboco.serve(hoje, 8841); esboco.serve(prop, 8842)
 NUV = "()=>{const S=__LF.S;S.nuvem=Object.assign({},S.nuvem||{},{rt:'teste',u:'dono@lafouch.com',ok:1});}"
@@ -21,7 +21,7 @@ def aj(pg):
     pg.evaluate("()=>{const r=document.querySelector('[data-k=tv]')||document.querySelector('[data-k=upd]');r&&r.scrollIntoView({block:'center'})}"); pg.wait_for_timeout(400)
 T = {}
 with sync_playwright() as pw:
-    for esc in (False, True):
+    for esc in (True,):   # app só escuro (dono 02/12 12:02)
         t = 'escuro' if esc else 'claro'
         b, pg, E = abre(pw, 8841, esc); aj(pg); pg.evaluate('()=>scrollTo(0,0)'); H = pg.evaluate(retrato.COLETA); aj(pg); pg.screenshot(path='/tmp/eb/tv_hoje_aj_%s.png' % t); T['hoje', t] = E; b.close()
         b, pg, E = abre(pw, 8842, esc); aj(pg); pg.evaluate('()=>scrollTo(0,0)'); P = pg.evaluate(retrato.COLETA); T['dif', t] = [str(d)[:150] for d in compara.compara(H, P)]; aj(pg); pg.screenshot(path='/tmp/eb/tv_1_aj_%s.png' % t)
