@@ -90,3 +90,12 @@ O resto foi para `work/obsoletos/esbocos/mesas-superadas-02-12/`. Backup antes: 
 
 ## Conserto do "12" do sino (02/12 15:2x)
 Remontado com o conserto aprovado (work/argus/esbocos/notif-lida-ao-abrir): o "lido" ao abrir a tela (AO_ABRIR/AO_SAIR no 40-formatos-venda; Câmbio junto). Sem erro nas fotos.
+
+## Ajuste aprovado 03/12 (dono 07:57–10:21) · FATIA 1 já no montável
+- **A Stella é um espaço especial:** dentro da Mesa e da Central Stella não há o topo (LA FOUCH e sino) nem a barra de acesso rápido (`html[data-view=mesa|central]` no CSS). Sair = o voltar do celular (a pilha leva ao Início).
+- **O globo abre a Central Stella** (`v-central`, lugar ›, "‹ STELLA" pela pilha): um botão invisível do tamanho do globo (`.msGlobo`, em `mesa-lab.mjs`, acompanha o holograma). A cruz não tem função própria.
+- **Sai a linha "Todas as pendências"** da Mesa: as pendências por robô (urgentes primeiro) moram na Central, parte **Pendências**.
+- **Central Stella = escolha de dois lados** (`.seg`, `ACT.ctAba` em 97w-guardiao): Pendências | Máquinas. Máquinas, até a fatia 2 (o plantão do PC escreve na nuvem), mostra a tela vazia: ícone + "As máquinas ainda não falam com o app" + explicação. Na Central a cor de ação é o azul da Stella (variáveis da área).
+- **O globo mais alto** (`CENTRO` 3,6) e o laboratório na tela inteira (`.msLab` fixo, 100dvh).
+- Fotos: `saida/fatia1_*.jpg` (celular do dono, escuro). Testado no simulador: Mesa abre sem erro, toque no globo → Central, Pendências | Máquinas, "‹ STELLA" volta à Mesa. NÃO testado em aparelho real.
+- **Fatia 2** (Máquinas com dados) e **fatia 3** (caixa de conversa única, conversa na mesa de reunião, teclado + holograma, Conversas, o sim com a trava azul) ficam para depois — esboços em `../central-pc/app/`.

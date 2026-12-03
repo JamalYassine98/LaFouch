@@ -58,7 +58,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
 proj.position.y = TOPO + 0.03; cena.add(proj);
 const lente = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.95, blending: ADD }));
 lente.rotation.x = -Math.PI / 2; lente.position.y = TOPO + 0.065; cena.add(lente);
-const CENTRO = new THREE.Vector3(0, 2.55, 0);   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
+const CENTRO = new THREE.Vector3(0, 3.6, 0);   // mais alto ainda (dono 03/12 08:34: as falas não cobrem a esfera)   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
 const ALT = CENTRO.y - TOPO;
 const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
   uniforms: { t: { value: 0 }, c: { value: AZUL } },
@@ -106,6 +106,7 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
 // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
 const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
 const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.42;     // sentados na borda da mesa, o fundo bem afastado do holograma
+const gBt = document.createElement('button'); gBt.type = 'button'; gBt.className = 'msGlobo'; gBt.dataset.act = 'view'; gBt.dataset.id = 'central'; gBt.setAttribute('aria-label', 'Central Stella'); op.rotulos.appendChild(gBt);
 const loader = new THREE.TextureLoader(), rots = op.rotulos, centroMesa = new THREE.Vector3(0, TOPO + 0.012, 0);
 function canal(pA, pB, larg, cor, fora, curva) {
   // um canal no tampo, de pA a pB (curva = quanto ele se curva para o centro). A luz de base diz: acesa = de pé · tracejada = fora do ar.
@@ -278,6 +279,9 @@ const quadro = (t0) => { const t = t0 / RITMO;
     const a2 = p.clone().project(cam), b2 = holo.position.clone().project(cam); s.ret.material.uniforms.L.value.set(b2.x - a2.x, b2.y - a2.y).normalize();
     v3.set(p.x, y - 0.42, p.z).project(cam); s.el.style.left = ((v3.x + 1) / 2 * 100) + '%'; s.el.style.top = ((1 - v3.y) / 2 * 100) + '%';   // em %: o nome fica embaixo do retrato em qualquer tamanho
   });
+  // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
+  { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
+    gBt.style.left = ((c.x + 1) / 2 * 100) + '%'; gBt.style.top = ((1 - c.y) / 2 * 100) + '%'; gBt.style.width = (2 * rr) + '%'; }
   r.render(cena, cam);
 };
 // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
