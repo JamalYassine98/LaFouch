@@ -1,6 +1,7 @@
 rules_version = '2';
 // GERADO por tools/regras-teste.py — NÃO EDITAR À MÃO. Projeto lafouch-teste: tudo fechado, menos a foto da tela do
-// relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório).
+// relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório) e as fotos do aviso
+// do Argus ao vivo (03/12: o crachá do Argus grava, sempre o mesmo nome por olho — não acumula; só o dono do teste lê).
 service firebase.storage {
   match /b/{bucket}/o {
     match /relatorios/{uid}/{arq} {
@@ -8,6 +9,17 @@ service firebase.storage {
         && request.auth.uid == uid
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && arq.matches('^' + uid + '_[0-9]{6,7}_(1?[0-9])[.]jpg$')
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+    }
+    match /stellaArgus/{que}/{arq} {
+      allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
+      allow write: if request.auth != null && request.auth.token.get('robo', '') == 'argus'
+        && request.auth.token.get('onde', '') in ['pc', 'nuvem']
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && que in ['app', 'site', 'cam']
+        && arq.matches('^[0-9]{1,2}-(agora|aprovado)[.]jpg$')
+        && request.resource != null
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
     }

@@ -1,5 +1,5 @@
 // GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.
-// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só a área de relatórios.
+// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só as áreas do teste (relatórios e Argus ao vivo).
 rules_version = '2';
 // Regras do Firestore da La Fouch (cópia oficial no projeto desde 12/11/2026).
 // Publicar: copiar TUDO e colar em Firebase › Firestore › Regras › Publicar
@@ -210,6 +210,23 @@ service cloud.firestore {
         && request.resource.data.get('aparelho', '') is string && request.resource.data.get('aparelho', '').size() <= 120
         && request.resource.data.ts == request.time
         && request.resource.data.get('foto', false) is bool;
+    }
+    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
+    match /stellaArgus/{que} {
+      allow read: if dono();
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && que in ['app', 'site', 'cam']
+        && request.resource.data.keys().hasOnly(['que', 'rodada', 'feitas', 'total', 'toques', 'avisos', 'seg', 'olhos', 'aviso', 'selo', 'quando', 'onde'])
+        && request.resource.data.keys().hasAll(['que', 'rodada', 'feitas', 'total', 'olhos', 'quando', 'onde'])
+        && request.resource.data.que == que && request.resource.data.onde == request.auth.token.onde
+        && request.resource.data.rodada is string && request.resource.data.rodada.size() <= 40
+        && request.resource.data.feitas is int && request.resource.data.total is int
+        && request.resource.data.get('toques', 0) is int && request.resource.data.get('avisos', 0) is int && request.resource.data.get('seg', 0) is int
+        && request.resource.data.olhos is list && request.resource.data.olhos.size() <= 30
+        && (request.resource.data.get('aviso', null) == null
+            || (request.resource.data.aviso is map && request.resource.data.aviso.keys().hasOnly(['olho', 'tela', 'texto', 'fotos', 'zona'])
+                && request.resource.data.aviso.get('texto', '') is string && request.resource.data.aviso.get('texto', '').size() <= 500))
+        && (request.resource.data.get('selo', null) == null || request.resource.data.selo is map)
+        && request.resource.data.quando == request.time;
     }
   }
 }

@@ -1,4 +1,4 @@
-// Prova (28/11/2026, Fase 3): as regras do projeto de TESTE são as MESMAS da loja + só a área de relatórios.
+// Prova (28/11/2026, Fase 3): as regras do projeto de TESTE são as MESMAS da loja + só as áreas do teste (relatórios; 03/12: Argus ao vivo).
 // Falha se alguém editar firestore.teste.rules / storage.teste.rules à mão ou mudar o firestore.rules sem remontar.
 'use strict';
 const { execFileSync } = require('child_process');
@@ -7,14 +7,21 @@ const RAIZ = path.join(__dirname, '..');
 let falhas = 0; const ok = (c, t) => { console.log((c ? '  ok  ' : ' FALHA ') + t); if (!c) falhas++; };
 let saiu = '';
 try { saiu = execFileSync('python3', [path.join(RAIZ, 'tools/regras-teste.py'), '--conferir'], { encoding: 'utf8' }); } catch (e) { saiu = String(e.stdout || '') + String(e.stderr || ''); }
-ok(/iguais às reais \+ relatórios/.test(saiu), 'regras do teste = firestore.rules da loja (dono do teste) + só os relatórios (remontar: python3 tools/regras-teste.py)');
+ok(/iguais às reais \+ relatórios \+ Argus ao vivo/.test(saiu), 'regras do teste = firestore.rules da loja (dono do teste) + só relatórios e Argus ao vivo (remontar: python3 tools/regras-teste.py)');
 const real = fs.readFileSync(path.join(RAIZ, 'firestore.rules'), 'utf8'), teste = fs.readFileSync(path.join(RAIZ, 'firestore.teste.rules'), 'utf8');
-ok(!/relatorios/.test(real), 'a área de relatórios NUNCA entra nas regras da loja real');
+ok(!/relatorios/.test(real) && !/stellaArgus/.test(real), 'as áreas do teste (relatórios e Argus ao vivo) NUNCA entram nas regras da loja real');
 ok(!/jJzNDoMHtuRNOAF1GhJfNYDMlE63/.test(teste) && /uvYpqxPJZjTsSE9SACouW0nZH4d2/.test(teste), 'o teste só conhece o dono do projeto de teste');
 const bloco = teste.slice(teste.indexOf('match /relatorios/'));
 ok(/allow create:/.test(bloco) && !/allow (read|get|list|update|delete|write)/.test(bloco.slice(0, bloco.indexOf('\n    }'))), 'relatórios: só criar — ninguém lê, muda ou apaga pelo celular');
 const st = fs.readFileSync(path.join(RAIZ, 'storage.teste.rules'), 'utf8');
-ok(/allow create:/.test(st) && !/allow (read|get|list|update|delete|write)/.test(st) && /400 \* 1024/.test(st) && /image\/jpeg/.test(st), 'foto do relatório: só criar, até 400 KB, só JPEG');
+const stRel = st.slice(st.indexOf('match /relatorios/'), st.indexOf('match /stellaArgus/'));
+ok(/allow create:/.test(stRel) && !/allow (read|get|list|update|delete|write)/.test(stRel) && /400 \* 1024/.test(stRel) && /image\/jpeg/.test(stRel), 'foto do relatório: só criar, até 400 KB, só JPEG');
+const stArg = st.slice(st.indexOf('match /stellaArgus/'));
+ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stArg) && /token\.get\('robo', ''\) == 'argus'/.test(stArg)
+  && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stArg) && /400 \* 1024/.test(stArg) && /image\/jpeg/.test(stArg)
+  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 3, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto');
+const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
+ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
 ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage, 'publicar no teste usa firebase.teste.json; a loja real continua com firebase.json');
 console.log(falhas ? falhas + ' FALHA(S)' : 'regras-teste: tudo ok');

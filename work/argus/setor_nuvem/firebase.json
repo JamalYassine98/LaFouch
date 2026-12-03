@@ -1,4 +1,17 @@
 {
-  "_nota": "as regras entram pelo próprio teste (regras.mjs lê o firestore.rules do projeto): o emulador só sobe vazio",
-  "emulators": { "firestore": { "port": 8080 }, "ui": { "enabled": false } }
+ "_nota": "as regras entram pelo próprio teste (regras.mjs lê o firestore.rules do projeto): o emulador só sobe vazio",
+ "emulators": {
+  "firestore": {
+   "port": 8080
+  },
+  "ui": {
+   "enabled": false
+  },
+  "storage": {
+   "port": 9199
+  }
+ },
+ "storage": {
+  "rules": "storage.rules.vazio"
+ }
 }
