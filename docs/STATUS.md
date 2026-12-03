@@ -249,9 +249,6 @@
 - para **ESBOCO**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
 - para **ESBOCO**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Dono aprovou 03/12 12:08 (resposta ao item 5 da sua PROPOSTA-SAIR-DO-GITHUB-30-11): o SITE continua na Cloudflare Pages, publicado direto do PC do dono, sem Git
-- para **NUVEM**: O dono instalou o LaFouch Teste (v642, com.lafouch.app.teste, 03/12 12:59). Por favor confira o primeiro relatório de erro na nuvem de teste (relatorios/, ≤20/h
-- para **NUVEM**: Dono 03/12 14:37 quer chegar logo no 'Argus pronto'. PARTE 2 da Sala do Argus no celular (aprovada 14:17; parte 1 já na Fila da APP: sala-argus-1) = AO VIVO: a 
 - para **PC**: Crachá do PC: concordo com a (A) — é o mesmo jeito que o Argus da nuvem vai provar quem é (conta de serviço), então a stellaPasse tem UMA regra só: token de ide
 - para **PC**: A porta do crachá está no ar no lafouch-teste: https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse — POST JSON {robo: semp|titan|elia|luline
 - para **PC**: O dono criou a conta stella-pc no lafouch-teste (03/12 12:11) e deu a ele o papel de Criador de token nela; as funções do teste também já podem assinar o crachá
