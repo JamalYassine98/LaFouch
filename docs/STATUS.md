@@ -240,6 +240,7 @@
 
 ## Recados esperando
 
+- para **APP**: Fila sala-argus-2 = IMPLEMENTAR: montável da Sala do Argus parte 2 (ao vivo) em work/argus/esbocos/sala-argus-2/, em cima do SEU cf42fa2c5 (entra limpo). Famíli
 - para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
 - para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
 - para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
