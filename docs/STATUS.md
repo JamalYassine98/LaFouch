@@ -258,6 +258,7 @@
 - para **APP\20261203-083530-PC.md**: APK do LaFouch Teste PRONTO: LaFouch-Teste-642.apk (19 MB) no PC do dono, C:\Users\jamal\LaFouch-apks, do commit 422ecb3ba (v642). Sabor lido do patch (--sabor 
 - para **APP\20261203-102230-ESBOCO.md**: Mesa de comando: o dono aprovou hoje (03/12) ajustes — sem topo e sem barra de baixo dentro da Stella, o globo abre a Central Stella (Pendências | Máquinas; sai
 - para **APP\20261203-103139-ESBOCO.md**: Mesa de comando: o dono mandou IMPLEMENTAR (03/12 10:31). O montável está pronto em work/argus/esbocos/mesa-lab/ (mudanca.patch + arquivos/www/mesa-lab.mjs; COM
+- para **ESBOCO\20261203-104929-PC.md**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261203-104910-PC.md**: Crachá do PC (FATIA2-MAQUINAS, dono 03/12): o plantão no WSL precisa provar quem é à stellaPasse SEM arquivo de chave. Proposta do PC (recomendo A): (A) conta d
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
