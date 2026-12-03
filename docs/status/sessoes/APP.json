@@ -1,7 +1,17 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "sala-argus-2 (ao vivo) + publicar no LaFouch Teste",
+ "arquivos": [
+  "src/40-formatos-venda.js",
+  "src/89a-sala-argus.js",
+  "src/89b-sala-argus-vivo.js",
+  "src/97w-guardiao.js",
+  "src/99-render-persistencia.js",
+  "www/index.html",
+  "www/style.css",
+  "www/sw.js",
+  "docs/novidades.json"
+ ],
  "ultimas": [
   {
    "t": 1796321649.2801266,
