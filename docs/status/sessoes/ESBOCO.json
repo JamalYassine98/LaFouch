@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796327764.8830268,
+   "r": "OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus."
+  },
+  {
    "t": 1796319693.5228035,
    "r": "Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796235518.3231,
    "r": "Esboços no celular aprovado: guardado, Fila IMPLEMENTAR, recados APP e NUVEM"
-  },
-  {
-   "t": 1796230683.5512033,
-   "r": "Argus nuvem: dev-shm + vigia de silêncio"
   }
  ],
  "leu": 1796327500.2144945
