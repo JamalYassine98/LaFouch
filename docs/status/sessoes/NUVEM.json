@@ -1,15 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Argus ao vivo da Sala (stellaArgus, só no teste): regras + fotos + provas no emulador, SEM publicar (ramo nuvem/argus-vivo)",
- "arquivos": [
-  "tools/regras-teste.py",
-  "firestore.teste.rules",
-  "storage.teste.rules",
-  "functions/teste-regras-teste.js",
-  "work/argus/setor_nuvem",
-  ".github/workflows/argus-nuvem.yml"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796321429.7409317,
+   "r": "Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)"
+  },
   {
    "t": 1796310384.790223,
    "r": "Stella fatias 1+2 no lafouch-teste (regras + stellaPasse no ar; emulador 3644/3644, 9/9; cupom 27/27); comandos da conta stella-pc entregues ao dono"
@@ -45,10 +42,6 @@
   {
    "t": 1796223025.2198956,
    "r": "Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado."
-  },
-  {
-   "t": 1796073727.2877276,
-   "r": "estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado."
   }
  ],
  "leu": 1796321419.8172104
