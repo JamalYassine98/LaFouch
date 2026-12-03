@@ -17,8 +17,11 @@ def _som_tempo(arq, texto, lingua):
     import librosa, estudo
     y = librosa.load(arq, sr=16000)[0]
     pal, seg = estudo.alinha(y, texto, lingua)
-    fala = np.where(np.abs(y) > 0.02 * np.max(np.abs(y)))[0]
-    fim_fala = fala[-1] / 16000 if len(fala) else len(y) / 16000
+    # o fim do último som = onde a VOZ acaba (a última vibração das cordas, pelo tom do Praat), não onde o barulho acaba: o sopro sem voz
+    # depois do "o" final entrava no último som e a subida da pergunta caía em cima dele, onde não há tom (es-6, 03/12 20:12)
+    import melodia; pm = melodia._parselmouth()
+    p = pm.Sound(arq).to_pitch(time_step=0.01, pitch_floor=65, pitch_ceiling=450); F = p.selected_array['frequency']; T = p.xs()
+    fim_fala = float(T[F > 0][-1]) + 0.02 if (F > 0).any() else len(y) / 16000
     # as fronteiras: o começo de cada som e, no fim, onde a voz acaba (o CTC só marca o pico do último som)
     b = [s['ini_s'] for s in seg] + [max(fim_fala, seg[-1]['ini_s'] + 0.04)]
     return seg, np.array(b)
