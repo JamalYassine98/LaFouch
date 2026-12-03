@@ -88,16 +88,12 @@ def alinha(y16, texto, lingua):
     with torch.no_grad():
         lg = o['m'](o['fe'](y16, sampling_rate=16000, return_tensors='pt').input_values).logits
     em = torch.log_softmax(lg, -1)
-    al, _ = torchaudio.functional.forced_align(em, torch.tensor([alvo], dtype=torch.int32), blank=voc.get('<pad>', 0))
-    al = al[0].tolist(); seg, k, ant = [], 0, None
-    for t, a in enumerate(al):   # cada quadro de 20 ms: de que som é (o primeiro quadro de cada som marca o começo)
-        if a != 0 and (a != ant or (seg and seg[-1]['fim'] < t)):
-            if k < len(alvo) and a == alvo[k]: seg.append({'palavra': pal[dono[k][0]], 'som': dono[k][1], 'ini': t, 'fim': t + 1}); k += 1
-        elif a != 0 and seg: seg[-1]['fim'] = t + 1
-        ant = a
-    for i, s_ in enumerate(seg):   # um som vai até o começo do próximo (o CTC marca só o pico)
-        s_['fim'] = seg[i + 1]['ini'] if i + 1 < len(seg) else s_['fim']
-        s_['ini_s'], s_['ms'] = round(s_['ini'] * 0.02, 2), round(20 * (s_['fim'] - s_['ini']))
+    al, sc = torchaudio.functional.forced_align(em, torch.tensor([alvo], dtype=torch.int32), blank=voc.get('<pad>', 0))
+    spans = torchaudio.functional.merge_tokens(al[0], sc[0].exp())   # um pedaço por som esperado, na ordem
+    seg = []
+    for k, sp in enumerate(spans):
+        fim = spans[k + 1].start if k + 1 < len(spans) else sp.end   # um som vai até o começo do próximo (o CTC marca só o pico)
+        seg.append({'palavra': pal[dono[k][0]], 'som': dono[k][1], 'ini_s': round(sp.start * 0.02, 2), 'ms': round(20 * (fim - sp.start)), 'certeza': round(float(sp.score), 2)})
     return pal, seg
 
 
@@ -110,7 +106,7 @@ def roda(pedido, saida, base='.'):
             e = estuda(arq, it.get('texto', ''), it.get('lingua', 'pt'))
             import librosa
             pal, seg = alinha(librosa.load(arq, sr=16000)[0], it.get('texto', ''), it.get('lingua', 'pt'))
-            e['alinhado'] = [{k: v for k, v in x.items() if k in ('palavra', 'som', 'ini_s', 'ms')} for x in seg]
+            e['alinhado'] = seg
             res['estudo'].append(e)
             res['falas'].append({'arquivo': it['arquivo'], 'ok': True, 'problemas': []})
         except Exception as ex:
