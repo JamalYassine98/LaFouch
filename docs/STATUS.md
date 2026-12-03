@@ -252,6 +252,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 19:44 — ESBOCO: Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC.
 - 03/12 18:23 — APP: Fila 123 parte 1 (telas) a242a5adb, sem publicar; parte 2 espera 2 decisões da ESBOCO
 - 03/12 18:21 — NUVEM: Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP
 - 03/12 17:50 — ESBOCO: Teste ao vivo (Fila 123) APROVADO 17:39, prioridade máxima: montável refeito no escuro sobre a v643 + contrato da sala fixado (APP e NUVEM em paralelo). Correções da Mesa/Sala: UM super patch depois que o Teste ao vivo existir (dono 17:49). Próximo da ESBOCO: o Argus falando com a sala no emulador.
@@ -276,4 +277,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 07:13 — ESBOCO: esboço Central da Stella (PC): 6 retratos, painel por robô, estudo PC/nuvem com limite grátis — esperando o dono
 - 02/12 17:29 — ESBOCO: mapa das cenas do Argus aprovado e guardado; vídeos do Flow esperam os créditos (28–29/12)
 - 02/12 16:05 — ESBOCO: Argus completa mais rápida A·B·C·D (prova 10/10)
-- 02/12 15:29 — ESBOCO: Mesa + Esboços no celular com o conserto do 12
