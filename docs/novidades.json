@@ -1,8 +1,9 @@
 {
- "nome": "5.61.0",
+ "nome": "5.62.0",
  "notas": [
-  "Atualização ao vivo: o app inteiro troca de uma vez e nunca mais volta para uma versão velha (celular e PC). Precisa instalar o aplicativo novo uma vez.",
-  "Plural de verdade: \"Vendido hoje · 5 vendas\"."
+  "App só escuro: o app abre sempre no escuro, sem escolha de tema.",
+  "Stella: a Mesa de comando com os seis robôs; o globo abre a Central Stella (Pendências | Máquinas); o sino agora é Notificações.",
+  "Sala do Argus: veja o Argus conferir ao vivo — os olhos, a câmera ampliada e as fotos do aviso (no LaFouch Teste)."
  ],
- "build": 642
+ "build": 643
 }

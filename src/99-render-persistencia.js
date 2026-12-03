@@ -57,6 +57,7 @@
     renderCentral();
     renderSalaArgus();
     renderArgCam();
+    renderArgFotos();
     renderDash();
     renderCaixa();
     renderDesp();

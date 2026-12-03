@@ -3139,12 +3139,12 @@ p.cpE{margin:0 0 8px;font-size:14px}
 
 /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
-html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=argus],html[data-view=argcam]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
-html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=argus] body,html[data-view=argcam] body{background:var(--bg)}
+html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
 /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
-html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=central] #mainnav,html[data-view=argus] .top.logo-top,html[data-view=argus] #mainnav,html[data-view=argcam] .top.logo-top,html[data-view=argcam] #mainnav{display:none}
+html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=central] #mainnav,html[data-view=argus] .top.logo-top,html[data-view=argus] #mainnav,html[data-view=argcam] .top.logo-top,html[data-view=argcam] #mainnav,html[data-view=argfotos] .top.logo-top,html[data-view=argfotos] #mainnav{display:none}
 html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
-html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
+html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
 .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
 .ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
 #v-central .lbl.ctUrg{color:var(--bad)}
@@ -3165,7 +3165,7 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5
 .saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
 .saFila{display:flex;gap:8px;margin:0;overflow:hidden}.saTr{flex:none;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.saTr.on{color:var(--accent);border-color:var(--accent)}
 .saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
-.saQ{position:relative;height:168px;border-radius:16px;overflow:hidden;background:#12161a}
+.saQ{position:relative;height:156px;border-radius:16px;overflow:hidden;background:#12161a}
 .saV{position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);mask-composite:intersect}
 .saRec{position:absolute;left:8px;top:8px;background:#000b;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}.saRec i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
 .saEst{position:absolute;left:8px;bottom:8px;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;background:#000b;border:1px solid var(--accent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
@@ -3184,3 +3184,13 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5
 .saF[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPendL{margin-top:16px}
 .saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
 .saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}
+.saTela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.saZona{position:absolute;border:2px dashed var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.saAv{margin-top:16px;border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:16px;padding:8px 16px 16px;background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
+.saAv b{color:var(--warn);font-size:14px}.saAv p{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.saTh{display:flex;gap:8px}.saTh button{position:relative;flex:1;height:64px;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0d1117;cursor:pointer}
+.saTh img{position:absolute;left:0;top:-90px;width:100%}.saTh span{position:absolute;left:0;right:0;bottom:0;background:#070b12dd;font-size:12px;font-weight:600;padding:4px 8px;text-align:left;color:var(--fg)}
+.saVf{position:relative;margin-top:16px;height:min(600px,70dvh);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1117;touch-action:none}
+.saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
+.saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
+.saEt2{position:absolute;left:8px;top:8px;background:#070b12dd;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--warn)}.saEt2.ok{color:var(--ok)}

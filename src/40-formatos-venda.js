@@ -82,6 +82,7 @@
     ['central', 'Central Stella'],
     ['argus', 'Sala do Argus'],
     ['argcam', 'Olho'],
+    ['argfotos', 'Fotos do aviso'],
     ['ajustes', 'Ajustes']
   ];
 

@@ -74,6 +74,10 @@
   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
   ACT.saPend = function () { S.saPend = !S.saPend; render(); };
+  // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
+  ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
+  ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
+  ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
   // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
   ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
   // todas as conferências por assunto

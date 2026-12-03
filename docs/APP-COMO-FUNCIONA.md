@@ -184,6 +184,11 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Sala do Argus — parte 2, ao vivo (03/12; montável work/argus/esbocos/sala-argus-2/)
+- `src/89b-sala-argus-vivo.js`: com a sala, a câmera ou as fotos abertas (AO_ABRIR/AO_SAIR), lê a cada 2 s `stellaArgus/{app|site|cam}` pela nuvem do app (`nvApi`/`nvToken`, login do dono) e as fotos `stellaArgus/{que}/{n}-agora.jpg` / `-aprovado.jpg` do Storage do projeto do canal (`CANAL.nuvem.p` + `.firebasestorage.app`). Só no LaFouch Teste (`CANAL_NUVEM_TESTE`); sem rodada, a sala diz a verdade (`saSemRodada`).
+- Tela `argfotos` (Fotos do aviso): Uma de cada vez | Comparar arrastando. O quadro do Argus 168 → 156 px (cabe com a Roboto do Android: 813 de 832).
+- Quem escreve a rodada é a porta do Argus no PC (crachá `stellaPasse`), no máximo 1 vez a cada 2 s.
+
 ## Sala do Argus no celular — parte 1 (aprovada 03/12 14:17; montável work/argus/esbocos/sala-argus/)
 - Telas `argus` (Sala do Argus) e `argcam` (Olho, a câmera ampliada) na tabela única (`40-formatos-venda.js`), uma `.view` cada no `index.html`, desenhadas no render único. Família num arquivo só: `src/89a-sala-argus.js` (renderSalaArgus, renderArgCam) e o bloco "SALA DO ARGUS" (`sa*`) no CSS.
 - `ACT.msVer('argus')` abre a sala (os outros robôs seguem no escritório até a sala de cada um); `ACT.saOlho(n)` abre a câmera; `ACT.saPend` abre as Pendências no lugar (⌄). Voltar pela pilha. A sala e a câmera entram nas mesmas regras "sem topo e sem barra" e no azul da Stella.
