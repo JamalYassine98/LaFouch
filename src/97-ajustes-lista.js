@@ -2,14 +2,13 @@
   // Cada seção é uma linha (ícone, título, resumo, seta) que abre no lugar, uma aberta por vez.
   // Ajustes organizado (aprovado 20/11 15:53) + 149i (linhas sem cartão): as linhas vêm em 3 blocos com título — a tabela AJ_BLOCOS
   // (chave → bloco) é o único lugar que diz onde cada configuração mora. Segurar a linha (0,4 s) levanta e arrasta para mudar a ordem
-  // DENTRO do bloco; soltar assenta com mola e mostra "Ordem salva · Desfazer" por 4 s. A ordem é de cada aparelho (localStorage), como o Tema.
+  // DENTRO do bloco; soltar assenta com mola e mostra "Ordem salva · Desfazer" por 4 s. A ordem é de cada aparelho (localStorage).
   var AJ_SVG = function (d) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   };
   var AJ_ICO = {
     imp: AJ_SVG('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'),
     ig: AJ_SVG('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/>'),
-    tema: AJ_SVG('<path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3c.4.5.5 1 .5 1.4 0 .5-.9.8-2 .8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
     seg: AJ_SVG('<path d="M12 11v3M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12c0 3 .5 5 1.5 7M12 7a5 5 0 0 0-5 5M16.5 17c-.3 1.2-.8 2.3-1.5 3.3M12 17.5c0 1-.3 2.2-.8 3"/><path d="M5.2 8A8 8 0 0 1 19.6 9.5"/>'),
     av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
     sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
@@ -22,7 +21,7 @@
     // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
     AJ_BLOCOS = [
       ['Contas ligadas', ['ig', 'bk', 'sync']],
-      ['Este aparelho', ['imp', 'tema', 'seg', 'av', 'upd']]
+      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
     ],
     AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
   function ajOrdem() {

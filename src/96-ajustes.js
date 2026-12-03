@@ -122,8 +122,7 @@
     };
     // v469: "Aparelhos" entra separado (antes ia dentro do cartão da nuvem e desarrumava o HTML: o Pagamento automático saía do grupo)
     var nv = emDiv(nvCard()) + (typeof apCardHtml === 'function' && apCardHtml() ? emDiv(apCardHtml()) : '');
-    var tv = temaVal(),
-      sy = typeof syncVisivel === 'function' && syncVisivel() ? syncEstadoTxt() : null,
+    var sy = typeof syncVisivel === 'function' && syncVisivel() ? syncEstadoTxt() : null,
       upN = typeof updPendente === 'function' ? updPendente() : 0,
       um = updMarca(),
       bkd = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : -1,
@@ -131,7 +130,6 @@
     var secs = {
       ig: { t: 'Instagram', r: 'não ligado', fixa: true }, // a linha fica pronta; liga quando a nuvem ligar a conta
       imp: { t: 'Impressora', r: imp ? 'Conectada' : 'Nenhuma', h: impCard() },
-      tema: { t: 'Tema', r: { auto: 'Auto', claro: 'Claro', escuro: 'Escuro' }[tv] || 'Auto', h: temaCard() },
       seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
       av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
       sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,

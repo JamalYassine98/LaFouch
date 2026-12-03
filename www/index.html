@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><script>try{var _t=localStorage.getItem("lf_tema");if(_t==="claro"||_t==="escuro")document.documentElement.setAttribute("data-tema",_t)}catch(e){}</script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#f4f1f4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1216">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -12,8 +12,6 @@
 
 <style id="lfiCss">
 #lfIntro{position:fixed;inset:0;z-index:99999;background:#0f1216;display:flex;align-items:center;justify-content:center;animation:lfiOut .8s 3.1s ease forwards;--lg:url(logo-app.png)}
-@media (prefers-color-scheme:light){html:not([data-tema="escuro"]) #lfIntro{background:#f4f1f4;--lg:url(logo-app-claro.png)}}
-html[data-tema="claro"] #lfIntro{background:#f4f1f4;--lg:url(logo-app-claro.png)}
 #lfIntro .il{position:relative;width:min(78vw,360px);aspect-ratio:720/452}
 #lfIntro i{position:absolute;inset:0;background:var(--lg) center/contain no-repeat}
 #lfIntro .la{clip-path:inset(0 0 100% 0);animation:lfi1 1.2s .2s cubic-bezier(.3,.7,.2,1) forwards}
@@ -37,7 +35,7 @@ html[data-tema="claro"] #lfIntro{background:#f4f1f4;--lg:url(logo-app-claro.png)
 <div class="wrap">
   <div class="top logo-top">
     <button type="button" class="sino" id="sino" data-act="view" data-id="notif" aria-label="Pendências"></button>
-    <div class="brand"><img class="lg-e" src="logo-app.png" alt="La Fouch - Tudo em Óculos"><img class="lg-c" src="logo-app-claro.png" alt="La Fouch - Tudo em Óculos"></div>
+    <div class="brand"><img class="lg-e" src="logo-app.png" alt="La Fouch - Tudo em Óculos"></div>
   </div>
   <nav class="mainnav" id="mainnav" aria-label="Seções"></nav>
   <div class="gtabs" id="grpTabs" hidden role="group" aria-label="Telas do grupo"></div>

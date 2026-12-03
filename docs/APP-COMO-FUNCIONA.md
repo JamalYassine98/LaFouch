@@ -26,7 +26,7 @@ Início: blocos `INI_PADRAO` em `89-inicio.js` (estoque, caixa, fx, desp, hist, 
 - Venda/caixa: 60, 62, 58, 95-caixa, 98-carrinho, 98-fechamento, 95-reserva, 97-pagamento-auto, 97-cupons.
 - Pedidos do site: 95-pedidos, 97-site-pediu, 96-loja-online (`vitProduto`, `VIT_CAMPOS`), 97-vitrine, 97-site-v2, 97-site-auto, 97-ofertas-site, 96-preco-site, 97-giro-site, 97-vistas-site.
 - Preço: 96-tabelas-preco, 97-preco-auto, 65-sugestoes, 41-moeda-campos (futuro "contador virtual", S188).
-- Compartilhar/Marketing (REDUNDANTE): 97-compartilhar, 97-enviar-bonito, 97-enviar-catalogo, 97-marketing (`S.mkt`), 97-tema.
+- Compartilhar/Marketing (REDUNDANTE): 97-compartilhar, 97-enviar-bonito, 97-enviar-catalogo, 97-marketing (`S.mkt`). (97-tema: desde 03/12 só pinta as barras do Android de escuro — o app é só escuro.)
 - Clientes/atacado: 96-clientes, 96-atacado, 97-brindes, 97-modo-cliente.
 - Finanças: 56, 57-financas, 98-financeiro, 92-despesas, 91-cambio + 97-cambio-aba (DUPLICADO), 97-lamoneda, 97-objetivos.
 - Histórico: 93-historico, 97-hist-busca, 97-arquivo-vendas.
@@ -183,6 +183,11 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - DECISÃO DO DONO (13/11 21:03): a barra de baixo continua PERSONALIZÁVEL (arrastar atalhos). Não existe barra fixa nova; a simplificação é feita por abas dentro das telas.
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
+
+## App só escuro (dono 02/12 12:02; implementado 03/12)
+- Não há escolha de tema: saíram o `97-tema.js` antigo (temaVal/temaSet/temaCard, a revelação em círculo, o ouvinte de `prefers-color-scheme`), a linha "Tema" de Ajustes (bloco Este aparelho: imp · seg · av · upd), todos os blocos claros do `style.css` (`prefers-color-scheme:light`, `data-tema`, `.lg-c`, `.tt`), o script `lf_tema` do `index.html` (um só `theme-color` #0f1216) e o `logo-app-claro.png`.
+- Fica uma chamada ao abrir: `LfBars.set({cor:'#0f1216', escuro:true})` (barras do Android). Ficam também o fundo claro da FOTO (`.pdIm`, `97-fotos-padrao.js`) e as temáticas de data (`97r-temas-s183.js`).
+- Provas: "app só escuro: celular escuro / celular claro" (o mesmo fundo rgb(15,18,22)) e "Ajustes sem Tema… nenhuma regra de claro no CSS".
 
 ## Ao abrir e ao sair de cada tela (v642, 02/12)
 - `AO_ABRIR` / `AO_SAIR` (`src/40-formatos-venda.js`, junto da tabela das telas): o `setView` chama os dois **antes** de desenhar, só quando a tela muda. Desenhar nunca muda nada.

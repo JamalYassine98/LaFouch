@@ -468,7 +468,7 @@
       });
     }
 
-    // j. troca de tema em círculo: já existia (97-tema.js, temaSet com startViewTransition)
+    // j. troca de tema em círculo: saiu com o app só escuro (dono 02/12)
     // ---------- k. aviso de pedido novo desce do topo ----------
     window.lfAvisoTopo = function (titulo, sub, acao) {
       var t = document.createElement('div');

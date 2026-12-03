@@ -26196,8 +26196,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     };
     // v469: "Aparelhos" entra separado (antes ia dentro do cartão da nuvem e desarrumava o HTML: o Pagamento automático saía do grupo)
     var nv = emDiv(nvCard()) + (typeof apCardHtml === 'function' && apCardHtml() ? emDiv(apCardHtml()) : '');
-    var tv = temaVal(),
-      sy = typeof syncVisivel === 'function' && syncVisivel() ? syncEstadoTxt() : null,
+    var sy = typeof syncVisivel === 'function' && syncVisivel() ? syncEstadoTxt() : null,
       upN = typeof updPendente === 'function' ? updPendente() : 0,
       um = updMarca(),
       bkd = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : -1,
@@ -26205,7 +26204,6 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var secs = {
       ig: { t: 'Instagram', r: 'não ligado', fixa: true }, // a linha fica pronta; liga quando a nuvem ligar a conta
       imp: { t: 'Impressora', r: imp ? 'Conectada' : 'Nenhuma', h: impCard() },
-      tema: { t: 'Tema', r: { auto: 'Auto', claro: 'Claro', escuro: 'Escuro' }[tv] || 'Auto', h: temaCard() },
       seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
       av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
       sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
@@ -27939,14 +27937,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // Cada seção é uma linha (ícone, título, resumo, seta) que abre no lugar, uma aberta por vez.
   // Ajustes organizado (aprovado 20/11 15:53) + 149i (linhas sem cartão): as linhas vêm em 3 blocos com título — a tabela AJ_BLOCOS
   // (chave → bloco) é o único lugar que diz onde cada configuração mora. Segurar a linha (0,4 s) levanta e arrasta para mudar a ordem
-  // DENTRO do bloco; soltar assenta com mola e mostra "Ordem salva · Desfazer" por 4 s. A ordem é de cada aparelho (localStorage), como o Tema.
+  // DENTRO do bloco; soltar assenta com mola e mostra "Ordem salva · Desfazer" por 4 s. A ordem é de cada aparelho (localStorage).
   var AJ_SVG = function (d) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   };
   var AJ_ICO = {
     imp: AJ_SVG('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'),
     ig: AJ_SVG('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/>'),
-    tema: AJ_SVG('<path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3c.4.5.5 1 .5 1.4 0 .5-.9.8-2 .8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
     seg: AJ_SVG('<path d="M12 11v3M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12c0 3 .5 5 1.5 7M12 7a5 5 0 0 0-5 5M16.5 17c-.3 1.2-.8 2.3-1.5 3.3M12 17.5c0 1-.3 2.2-.8 3"/><path d="M5.2 8A8 8 0 0 1 19.6 9.5"/>'),
     av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
     sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
@@ -27959,7 +27956,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
     AJ_BLOCOS = [
       ['Contas ligadas', ['ig', 'bk', 'sync']],
-      ['Este aparelho', ['imp', 'tema', 'seg', 'av', 'upd']]
+      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
     ],
     AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
   function ajOrdem() {
@@ -42536,107 +42533,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   };
   if (/#test/.test(location.hash))
     window.__sync2 = { atvDe: atvDe, atvAdd: atvAdd, atvPrecos: atvPrecos, atvCiclo: atvCiclo, atvLista: atvListaHtml, pend: apPendentes, pendHtml: apPendHtml, pede: apPedeEntrada, foto: fotoCiclo, lix: fotoLixeira, idx: function () { return fotoIdxMem; }, apPoll: function () { apPollT = 0; return apPoll(); } };
-  // ===== Tema (Auto / Claro / Escuro): só deste aparelho; troca com a revelação em círculo (a mesma do antigo Tema do site) =====
-  function temaVal() {
-    var v = 'auto';
-    try {
-      v = localStorage.getItem('lf_tema') || 'auto';
-    } catch (e) {}
-    return v === 'claro' || v === 'escuro' ? v : 'auto';
-  }
-  function temaEscuro(v) {
-    return v === 'escuro' || (v === 'auto' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
-  }
-  function temaMeta(v) {
-    // barra do navegador/sistema acompanha o tema escolhido
-    var ms = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < ms.length; i++) ms[i].parentNode.removeChild(ms[i]);
-    var m = document.createElement('meta');
-    m.name = 'theme-color';
-    m.content = temaEscuro(v) ? '#0f1216' : '#f4f1f4';
-    document.head.appendChild(m);
-    // v464: no app instalado, as barras do Android (em cima e embaixo) também seguem o tema (plugin LfBars, APK novo)
-    try {
-      var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LfBars;
-      if (P && P.set) P.set({ cor: m.content, escuro: temaEscuro(v) }).catch(function () {});
-    } catch (e) {}
-  }
-  function temaMarca() {
-    var v = temaVal();
-    var bs = document.querySelectorAll('.tmTrk [data-tm]');
-    for (var i = 0; i < bs.length; i++) {
-      var on = bs[i].getAttribute('data-tm') === v;
-      bs[i].classList.toggle('on', on);
-      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-    trilhoAcerta($('temaCard'));
-  }
-  function temaSet(v, btn) {
-    var rr = document.documentElement;
-    var antes = temaEscuro(temaVal()),
-      depois = temaEscuro(v);
-    var ap = function () {
-      if (v === 'auto') rr.removeAttribute('data-tema');
-      else rr.setAttribute('data-tema', v);
-      try {
-        if (v === 'auto') localStorage.removeItem('lf_tema');
-        else localStorage.setItem('lf_tema', v);
-      } catch (e) {}
-      temaMeta(v);
-      temaMarca();
-    };
-    if (antes === depois || REDUCED) {
-      ap();
-      return;
-    }
-    if (document.startViewTransition) {
-      var bt = btn.getBoundingClientRect(),
-        cx = bt.left + bt.width / 2,
-        cy = bt.top + bt.height / 2,
-        R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)),
-        vt = document.startViewTransition(ap);
-      vt.ready
-        .then(function () {
-          rr.animate(
-            { clipPath: ['circle(0px at ' + cx + 'px ' + cy + 'px)', 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)'] },
-            { duration: 700, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
-          );
-        })
-        .catch(function () {});
-    } else {
-      rr.classList.add('tt');
-      ap();
-      setTimeout(function () {
-        rr.classList.remove('tt');
-      }, 700);
-    }
-  }
-  function temaCard() {
-    var v = temaVal();
-    function b(k, conteudo, rot) {
-      return { on: v === k, attrs: 'data-tm="' + k + '"' + (rot ? ' aria-label="' + rot + '" title="' + rot + '"' : ''), html: conteudo };
-    }
-    var sol =
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
-    var lua =
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-    return (
-      '<section class="card col" id="temaCard"><div><h2 style="margin:0;font-size:16px">Tema</h2></div>' +
-      trilho('tmTrk', 'Tema', [b('auto', 'Auto', ''), b('claro', sol, 'Claro'), b('escuro', lua, 'Escuro')]) + '</section>'
-    );
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.tmTrk [data-tm]');
-    if (!b) return;
-    e.preventDefault();
-    temaSet(b.getAttribute('data-tm'), b);
-  });
+  // ===== O app é só escuro (dono 02/12 09:39): sem escolha de tema. =====
+  // As barras do Android (em cima e embaixo) na cor do fundo do app, uma vez ao abrir (plugin LfBars, v464).
+  // Quando o dono pedir um APK novo, esta cor vai para o tema do próprio Android e esta chamada sai.
   try {
-    temaMeta(temaVal());
-    if (window.matchMedia)
-      matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
-        if (temaVal() === 'auto') temaMeta('auto');
-      });
+    var LFB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LfBars;
+    if (LFB && LFB.set) LFB.set({ cor: '#0f1216', escuro: true }).catch(function () {});
   } catch (e) {}
   // ===== v465: trocar Armação ↔ Pré-graduado (aprovado 08/11/2026, esboço trocar_tipo.png) =====
   // Pré-graduado é contado por GRAU; armação, por COR. A folha pergunta o grau de cada cor (ou a cor de cada grau)
@@ -46351,7 +46253,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       });
     }
 
-    // j. troca de tema em círculo: já existia (97-tema.js, temaSet com startViewTransition)
+    // j. troca de tema em círculo: saiu com o app só escuro (dono 02/12)
     // ---------- k. aviso de pedido novo desce do topo ----------
     window.lfAvisoTopo = function (titulo, sub, acao) {
       var t = document.createElement('div');

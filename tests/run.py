@@ -363,22 +363,13 @@ TESTES = [
    S.sales=[{id:'e',ts:n-10*864e5,qty:5,estorno:false,tipo:'sem'},{id:'e2',ts:n-9*864e5,qty:9,estorno:true,tipo:'sem'}]; const c=L.volumeEfetivo(); S.appStart=n-864e5; S.sales=[{id:'f',ts:n-864e5,qty:1,estorno:false,tipo:'sem'}]; S.grp=[{id:'g',tipo:'sem',qty:80,ts:1}]; return [a, b, c, L.volumeEfetivo()]""", [350, 30, 350, 76]),  # 1 dia de venda: 1/14 do ritmo real (30) + 13/14 da 1ª compra (80)
  ("backup: exporta e restaura tudo", """S.metaUsd=77; S.items=[{tipo:'pre',ref:'K1',grau:'+1.00',cor:'Preto',qty:3}]; S.pfaixa={K1:'f1'}; const txt=L.backupDados();
    S.metaUsd=1; S.items=[]; S.pfaixa={}; const e=L.restaurarDados(txt); return [e, S.metaUsd, S.items.length, S.pfaixa.K1, L.restaurarDados('lixo').length>0, L.restaurarDados('{"app":"outro"}').length>0]""", ["", 77, 1, "f1", True, True]),
- ("tema: Ajustes tem Auto/Claro/Escuro, troca, lembra e volta ao automático", """
-   L.setView('ajustes'); L.render(); const o = {};
-   const card = document.getElementById('temaCard'); o.card = !!card; o.btns = card ? card.querySelectorAll('[data-tm]').length : 0;
-   const root = document.documentElement, bg = () => getComputedStyle(root).getPropertyValue('--bg').trim();
-   const clica = k => document.querySelector('.tmTrk [data-tm="' + k + '"]').click();
-   const espera = () => new Promise(r => setTimeout(r, 1000));
-   o.auto = [root.getAttribute('data-tema'), localStorage.getItem('lf_tema')];
-   
-   clica('escuro'); await espera();
-   o.esc = [root.getAttribute('data-tema'), localStorage.getItem('lf_tema'), bg(), document.querySelector('.tmTrk .on').getAttribute('data-tm'), document.querySelector('meta[name="theme-color"]').content];
-   clica('claro'); await espera();
-   o.cla = [root.getAttribute('data-tema'), localStorage.getItem('lf_tema'), bg(), document.querySelector('meta[name="theme-color"]').content];
-   clica('auto'); await espera();
-   o.volta = [root.getAttribute('data-tema'), localStorage.getItem('lf_tema')];
-   return JSON.stringify(o);
- """, '{"card":true,"btns":3,"auto":[null,null],"esc":["escuro","escuro","#0f1216","escuro","#0f1216"],"cla":["claro","claro","#f4f1f4","#f4f1f4"],"volta":[null,null]}'),
+ ("app só escuro (dono 02/12): Ajustes sem Tema, fundo escuro e nenhuma regra de claro no CSS (o celular no claro não muda nada)", """
+   L.setView('ajustes'); L.render(); const root = document.documentElement;
+   const claro = []; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch (e) { continue; }
+     for (const r of rs) { const t = r.cssText; if (/prefers-color-scheme\\s*:\\s*light|data-tema/.test(t)) claro.push(t.slice(0, 60)); } }
+   return JSON.stringify({ tema: !!document.getElementById('temaCard') || !!document.querySelector('.tmTrk,[data-aj="tema"]'), bg: getComputedStyle(root).getPropertyValue('--bg').trim(),
+     attr: root.getAttribute('data-tema'), claro: claro.length, cor: [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.content) });
+ """, '{"tema":false,"bg":"#0f1216","attr":null,"claro":0,"cor":["#0f1216"]}'),
 ]
 
 def igual(a, b):
@@ -1397,9 +1388,9 @@ async def main():
             # Ajustes minimalista: grupo único, uma seção aberta por vez, segurar e arrastar muda a ordem (só neste aparelho) com Desfazer
             pg = await pagina(tudo=False)
             await pg.evaluate("() => { const L = window.__LF; L.setView('ajustes'); L.render(); }"); await pg.wait_for_timeout(400)
-            a0 = await pg.evaluate("() => [document.querySelectorAll('#ajGrp .ajS').length, document.querySelectorAll('#ajGrp .ajS.on').length, document.querySelector('.ajS[data-k=tema] .ajRes').textContent, !document.querySelector('.ajVer')]")  # 86: o rodapé Versão saiu
+            a0 = await pg.evaluate("() => [document.querySelectorAll('#ajGrp .ajS').length, document.querySelectorAll('#ajGrp .ajS.on').length, !!document.querySelector('.ajS[data-k=av] .ajRes'), !document.querySelector('.ajVer'), !document.querySelector('.ajS[data-k=tema]')]")  # 86: o rodapé Versão saiu
             await pg.click('.ajS[data-k=seg] .ajR'); await pg.wait_for_timeout(300)
-            await pg.click('.ajS[data-k=tema] .ajR'); await pg.wait_for_timeout(400)
+            await pg.click('.ajS[data-k=av] .ajR'); await pg.wait_for_timeout(400)
             a1 = await pg.evaluate("() => [...document.querySelectorAll('#ajGrp .ajS.on')].map(x => x.dataset.k)")
             await pg.evaluate("() => document.querySelector('.ajS[data-k=upd]').scrollIntoView({block: 'center'})"); await pg.wait_for_timeout(200)  # a lista ficou mais alta (títulos dos blocos)
             bx = await pg.locator('.ajS[data-k=upd] .ajR').bounding_box()  # 37d: arrasta dentro do bloco (Este aparelho)
@@ -1411,7 +1402,7 @@ async def main():
             a2 = await pg.evaluate("() => { const o = JSON.parse(localStorage.getItem('lf_ajOrd')); return [document.querySelector('#ajGrp .ajBl:last-child .ajS').dataset.k, o.indexOf('upd') < o.indexOf('imp') && o.indexOf('ig') < o.indexOf('bk'), document.getElementById('lfDesf') && document.getElementById('lfDesf').classList.contains('on'), document.querySelector('#ajGrp .ajBl .ajS').dataset.k]; }")
             await pg.click('#lfDesf button'); await pg.wait_for_timeout(400)
             a3 = await pg.evaluate("() => document.querySelector('#ajGrp .ajBl:last-child .ajS').dataset.k")
-            ok = a0[0] >= 7 and a0[1] == 0 and a0[2] == 'Auto' and a0[3] and a1 == ['tema'] and a2 == ['upd', True, True, 'ig'] and a3 == 'imp' and not pg.erros
+            ok = a0[0] >= 6 and a0[1] == 0 and a0[2] and a0[3] and a0[4] and a1 == ['av'] and a2 == ['upd', True, True, 'ig'] and a3 == 'imp' and not pg.erros
             print(('  ok  ' if ok else ' FALHA ') + 'Ajustes: uma aberta por vez, segurar e arrastar dentro do bloco com Desfazer')
             if not ok: falhas.append('ajustes ordem'); print('        veio', a0, a1, a2, a3, pg.erros)
             total += 1
@@ -2009,7 +2000,7 @@ async def main():
             await pg.evaluate("() => window.__LF.ACT.updnao()"); await pg.wait_for_timeout(500)
             ju2 = await pg.evaluate("() => [!document.getElementById('lfUpdSh'), !!document.querySelector('#lfToast.on')]")
             idx = open('www/index.html').read()
-            ju3 = all(k in idx for k in ('id="lfIntro"', 'lfi1', 'logo-app-claro.png', "lf_ni"))
+            ju3 = all(k in idx for k in ('id="lfIntro"', 'lfi1', "lf_ni"))
             total += 1
             ok = ju1 == [True, True] and ju2 == [True, True] and ju3 and not pg.erros
             print(('  ok  ' if ok else ' FALHA ') + 'janela de atualização e abertura com logo')
@@ -5477,7 +5468,7 @@ async def main():
                 erros37d = list(pg.erros); await pg.close(); await ctx37.close()
                 if erros37d: break
             total += 1
-            B37 = ['Contas ligadas:ig,bk', 'Este aparelho:imp,tema,seg,av,upd']  # 86 + 46: só o aparelho e as contas
+            B37 = ['Contas ligadas:ig,bk', 'Este aparelho:imp,seg,av,upd']  # 86 + 46: só o aparelho e as contas
             ok = (len(got) == 3 and all(r['blocos'] == B37 and r['plano'] == 'rgba(0, 0, 0, 0)|0px|0px|rgba(0, 0, 0, 0)|0px' and r['ico'] and r['fora0'] == [] and r['fora1'] == [] and r['nuvem'] == 4 for r in got)
                   and got[0]['cabe'] == '0' and not any(re.search(r"AJ_PADRAO\.push|AJ_PADRAO = \[", t) for t in fontes.values()) and not erros37d)
             print(('  ok  ' if ok else ' FALHA ') + 'Esboço 37d (1) + 86: Ajustes em 2 blocos de uma tabela só (Contas ligadas com Instagram · Este aparelho), linhas sem cartão, nenhuma linha quebra (letra 1× e 1,3×)')
@@ -6131,8 +6122,8 @@ async def main():
                     if not ok: falhas.append(f'tela {aba} {scheme}'); print('        ', n, pg.erros)
                 fundos[scheme] = await pg.evaluate("() => getComputedStyle(document.body).backgroundColor")
             total += 1
-            ok = fundos['dark'] != fundos['light']
-            print(('  ok  ' if ok else ' FALHA ') + f'tema automático: escuro {fundos["dark"]} / claro {fundos["light"]}')
+            ok = fundos['dark'] == fundos['light'] == 'rgb(15, 18, 22)'   # app só escuro (dono 02/12): o celular no claro abre escuro igual
+            print(('  ok  ' if ok else ' FALHA ') + f'app só escuro: celular escuro {fundos["dark"]} / celular claro {fundos["light"]}')
             if not ok: falhas.append('tema')
             await b.close()
     finally:
