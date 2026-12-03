@@ -98,7 +98,9 @@ def gesto_python(log):
     if not os.path.exists(py):
         subprocess.run([PY310, '-m', 'venv', w(os.path.join(LP_WIN, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
     pip = [py, '-m', 'pip', 'install', '--disable-pip-version-check']
-    subprocess.run(pip + ['torch==2.6.0', 'torchvision==0.21.0', '--index-url', 'https://download.pytorch.org/whl/cu124'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    # o torch com CUDA vem do índice do PyTorch; o resto (dependências) do PyPI de sempre
+    subprocess.run(pip + ['torch==2.6.0', 'torchvision==0.21.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124'], stdout=log, stderr=subprocess.STDOUT, check=True)
     req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')]
     subprocess.run(pip + req + ['onnxruntime-gpu==1.18.0'], stdout=log, stderr=subprocess.STDOUT, check=True)
     open(os.path.join(LP_WIN, 'venv', 'pronto.txt'), 'w').write(time.strftime('%Y-%m-%d %H:%M:%S'))
