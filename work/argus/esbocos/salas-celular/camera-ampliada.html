@@ -39,7 +39,7 @@ body{background:radial-gradient(420px 320px at 50% 30%,#13294599 0,transparent 7
 .pts{display:flex;gap:6px;justify-content:center;margin-top:10px}.pts i{width:7px;height:7px;border-radius:50%;background:#2c4060}.pts i.on{background:var(--olho)}
 </style></head><body>
 <div class="vt">‹ SALA DO ARGUS</div>
-<div class="cab"><div class="nm">Olho 5</div><div class="est">conferindo · <b id="tit">Início</b> · escuro</div></div>
+<div class="cab"><div class="nm">Olho 5</div><div class="est">conferindo · <b id="tit">Início</b></div></div>
 <div class="fr" id="fr"><div class="rec"><i></i>AO VIVO</div><iframe id="app" src="index.html#test"></iframe></div>
 <div id="cur"></div>
 <div class="lst" id="lst"></div><div id="zona"></div><div class="av" id="av"><b>Atenção · conferi duas vezes</b><p>O título "Solares · Masculino · Metal" passou da borda.</p><div class="th"><div id="thA"><img src="cam-agora.jpg"><span>Agora</span></div><div><img src="cam-aprovado.jpg"><span>Aprovado</span></div></div></div><div id="dedo"></div>
@@ -51,7 +51,7 @@ body{background:radial-gradient(420px 320px at 50% 30%,#13294599 0,transparent 7
 <script>
 const S=.6437,fr=document.getElementById('fr'),cur=document.getElementById('cur'),app=document.getElementById('app');
 const FILA=[['Início','ag'],['Preços',''],['Resultados',''],['Compras','']];
-function lista(){document.getElementById('lst').innerHTML=FILA.map(([n,c])=>'<div class="'+c+'"><span>'+n+' · escuro · 1×</span><span>'+(c=='ok'?'conferida ✓':c=='ag'?'conferindo':'na fila')+'</span></div>').join('');}
+function lista(){document.getElementById('lst').innerHTML=FILA.map(([n,c])=>'<div class="'+c+'"><span>'+n+'</span><span>'+(c=='ok'?'conferida ✓':c=='ag'?'conferindo':'na fila')+'</span></div>').join('');}
 lista();
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 function alvo(sel){const d=app.contentDocument,e=d.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect();return {e,x:fr.offsetLeft+1.5+(r.left+r.width/2)*S,y:fr.offsetTop+1.5+(r.top+r.height/2)*S};}
@@ -76,7 +76,7 @@ window.roda=async function(){
  await passeia('#v-comp .cpL b');await espera(500);
  const r=bb.getBoundingClientRect(),FL=fr.offsetLeft+1.5,FT=fr.offsetTop+1.5,zn=document.getElementById('zona');
  zn.style.left=(FL+r.left*S-4)+'px';zn.style.top=(FT+r.top*S-4)+'px';zn.style.width=(fr.offsetLeft+fr.offsetWidth-(FL+r.left*S)+2)+'px';zn.style.height=(r.height*S+8)+'px';
- fr.classList.add('at');zn.style.display='block';document.querySelector('.est').innerHTML='parado · <b style="color:var(--at)">Compras</b> · escuro';
+ fr.classList.add('at');zn.style.display='block';document.querySelector('.est').innerHTML='parado · <b style="color:var(--at)">Compras</b>';
  await espera(700);document.getElementById('lst').style.display='none';document.getElementById('av').style.display='block';cur.style.opacity=0;await espera(1600);
  const dd=document.getElementById('dedo'),ta=(()=>{let e=document.getElementById('thA'),x=0,y=0;const w=e.offsetWidth,h=e.offsetHeight;while(e&&e!==document.body){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return {left:x,top:y,width:w,height:h};})();dd.style.left='200px';dd.style.top='760px';dd.style.display='block';await espera(100);
  dd.style.left=(ta.left+ta.width/2)+'px';dd.style.top=(ta.top+ta.height/2)+'px';await espera(700);dd.classList.add('toca');await espera(200);dd.classList.remove('toca');
