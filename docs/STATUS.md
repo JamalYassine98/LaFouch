@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Fila 123 · Sala do teste ao vivo (fatia 1 da NUVEM): salas + salaEntra + regras + provas, só no teste, no emulador (ramo nuvem/sala) | functions, tools/regras-teste.py, firestore.teste.rules, storage.teste.rules, work/argus/setor_nuvem |
 
 ## Fila
 
