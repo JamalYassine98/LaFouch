@@ -16,9 +16,15 @@ def roda(pedido, saida):
     # o que se mexe (dono 03/12 11:59: em gesto grande o rosto deforma): 'pose' = só a cabeça · 'eyes' · 'lip' · 'exp' · 'all'
     if p.get('regiao'): cmd += ['--animation_region', p['regiao']]
     rc = subprocess.run(cmd, cwd=LP).returncode
-    vids = [v for v in glob.glob(os.path.join(saida, '*.mp4')) if '_concat' not in v]
-    r = {'saiu': rc, 'minutos': round((time.time() - t) / 60, 1), 'videos': [os.path.basename(v) for v in vids]}
-    r['estado'] = 'pronto' if rc == 0 and vids else 'falhou'
+    vids = [v for v in glob.glob(os.path.join(saida, '*.mp4')) if '_concat' not in v and os.path.basename(v) != 'gesto.mp4']
+    r = {'saiu': rc, 'minutos': round((time.time() - t) / 60, 1)}
+    if rc == 0 and vids:
+        # o DETALHE do retrato aprovado volta sozinho em todo pedido (dono 03/12 12:17): o vídeo final é o gesto.mp4
+        sys.path.insert(0, AQUI); import detalhe
+        r['quadros'] = detalhe.roda(ret, vids[0], os.path.join(saida, 'gesto.mp4'))
+        r['videos'] = ['gesto.mp4']; r['estado'] = 'pronto'
+    else: r['videos'] = []; r['estado'] = 'falhou'
+    r['minutos'] = round((time.time() - t) / 60, 1)
     json.dump(r, open(os.path.join(saida, 'resultado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return r
 

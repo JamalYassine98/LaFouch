@@ -4,4 +4,5 @@ licença aberta), em D:\Argus\ferramentas\liveportrait (código + pretrained_wei
 - Pedido (caixa/pedidos/<id>.json): {"id", "setor": "gesto", "retrato": "retrato.jpg", "referencia": "referencia.mp4"};
   os dois arquivos ficam em caixa/gesto/<id>/. O resultado volta em caixa/resultados/<id>/ (o vídeo e resultado.json).
 - Na 1ª vez o plantão PREPARA o venv sozinho (python 3.10 do Windows + torch cu124 + requirements_base, sem o gradio).
+- Todo pedido passa pelo DETALHE (detalhe.py, sozinho): o movimento vem da ferramenta e o detalhe fino do retrato aprovado; o vídeo final é gesto.mp4.
 - Grátis, no PC. Só cabeça e rosto; viradas grandes deformam. O aro do Argus entra depois pelo rosto.py.
