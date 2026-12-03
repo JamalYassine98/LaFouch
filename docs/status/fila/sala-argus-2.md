@@ -1,0 +1,2 @@
+IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
+Sala do Argus parte 2 AO VIVO: work/argus/esbocos/sala-argus-2/ (mudanca.patch + COMO-FAZER.md; base = cf42fa2c5 da APP). Lê stellaArgus/{app|site|cam} pelo nvApi a cada 2 s com a sala aberta; fotos do Storage do teste; Fotos do aviso; conserto dos 9 px. Depende da NUVEM publicar nuvem/argus-vivo no teste (só quando o dono mandar) e do Argus (PC) escrever a rodada.

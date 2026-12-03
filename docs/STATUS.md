@@ -230,6 +230,7 @@
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
+- **sala-argus-2** — IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
