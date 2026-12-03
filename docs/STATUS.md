@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | setor gesto do Argus (LivePortrait no PC) | work/argus/setor_gesto, work/argus/plantao/plantao.py |
+| ESBOCO | esboço: organização da casa (Stella · escritórios · ferramentas) | work/argus/esbocos/organizacao-casa |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila

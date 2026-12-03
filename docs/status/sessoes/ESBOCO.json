@@ -1,9 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "setor gesto do Argus (LivePortrait no PC)",
+ "agora": "esboço: organização da casa (Stella · escritórios · ferramentas)",
  "arquivos": [
-  "work/argus/setor_gesto",
-  "work/argus/plantao/plantao.py"
+  "work/argus/esbocos/organizacao-casa"
  ],
  "ultimas": [
   {
@@ -47,5 +46,5 @@
    "r": "Mesa montável: vida em repouso + câmera pela largura"
   }
  ],
- "leu": 1796304675.469582
+ "leu": 1796313718.0621493
 }
