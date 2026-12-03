@@ -21,7 +21,6 @@
 |---|---|---|
 | APP | sala-argus-2 (ao vivo) + publicar no LaFouch Teste | src/40-formatos-venda.js, src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css, www/sw.js, docs/novidades.json |
 | NUVEM | publicar no lafouch-teste: Argus ao vivo (stellaArgus + Storage) junto com Stella + destaque + cupom (ramo nuvem/teste-03-12b) | work/nuvem |
-| PC | Argus no PC: causas (autoprova, toques, comparador) | tools/prova_status_ramo.py, work/argus/plantao/plantao.py |
 
 ## Fila
 
@@ -265,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 15:42 — PC: Argus no PC: 2 causas consertadas (d2cabc40: autoprova sem autor do git; ffmpeg no venv); toques não travavam (2 itens lentos); 117 do comparador = quase todas o sino 12→1 (aprovado); selo adiado pelo dono 15:36
 - 03/12 15:14 — APP: sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2
 - 03/12 15:11 — NUVEM: crachá do PC confirmado pela sessão do PC; --include-email anotado
 - 03/12 15:10 — NUVEM: Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)
@@ -289,4 +289,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.
-- 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115

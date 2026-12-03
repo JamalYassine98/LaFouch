@@ -1,10 +1,12 @@
 {
  "nome": "PC",
- "agora": "Argus no PC: causas (autoprova, toques, comparador)",
- "arquivos": [
-  "tools/prova_status_ramo.py",
-  "work/argus/plantao/plantao.py"
+ "agora": "",
+ "arquivos": [],
+ "ultimas": [
+  {
+   "t": 1796323370.6344035,
+   "r": "Argus no PC: 2 causas consertadas (d2cabc40: autoprova sem autor do git; ffmpeg no venv); toques não travavam (2 itens lentos); 117 do comparador = quase todas o sino 12→1 (aprovado); selo adiado pelo dono 15:36"
+  }
  ],
- "ultimas": [],
- "leu": 1796322537.2599883
+ "leu": 1796323368.215211
 }
