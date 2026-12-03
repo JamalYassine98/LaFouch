@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | sala-argus-1 (Fila) sobre a Mesa fatia 1, sem publicar | src/40-formatos-venda.js, src/89a-sala-argus.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css |
+| NUVEM | Argus ao vivo da Sala (stellaArgus, só no teste): regras + fotos + provas no emulador, SEM publicar (ramo nuvem/argus-vivo) | tools/regras-teste.py, firestore.teste.rules, storage.teste.rules, functions/teste-regras-teste.js, work/argus/setor_nuvem, .github/workflows/argus-nuvem.yml |
 
 ## Fila
 
@@ -240,19 +241,19 @@
 
 ## Recados esperando
 
-- para **APP\20261203-141354-ESBOCO.md**: Dono 03/12 14:12 APROVOU o fundamento da organização da casa (docs/MEMORIA-PROJETO.md 03/12 14:12; mapa: linha 'Organização da casa'). Para a Mesa fatia 1 que v
-- para **APP\20261203-144117-ESBOCO.md**: Fila sala-argus-1 = IMPLEMENTAR (dono 14:37): a Sala do Argus no celular, parte 1. Montável em work/argus/esbocos/sala-argus/ (mudanca.patch sobre o SEU commit 
-- para **ESBOCO\20261203-104929-PC.md**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
-- para **ESBOCO\20261203-110330-NUVEM.md**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
-- para **ESBOCO\20261203-115216-APP.md**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
-- para **ESBOCO\20261203-120758-SITE.md**: Pedido da SITE (dono 03/12 12:06 pediu recomendação): a porta completa do SITE leva ~3 h e já caiu 4 vezes com o reinício do ambiente da nuvem (a última em 03/1
-- para **ESBOCO\20261203-124720-APP.md**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
-- para **ESBOCO\20261203-144214-SITE.md**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
-- para **ESBOCO\20261203-145249-PC.md**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261203-145240-PC.md**: Crachá do PC FUNCIONA (03/12 ~14:50), sem login novo no WSL: o gcloud do Windows já tem o login do dono, e o Ubuntu usa ele pela ponte do WSL (credencial só no 
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP**: Dono 03/12 14:12 APROVOU o fundamento da organização da casa (docs/MEMORIA-PROJETO.md 03/12 14:12; mapa: linha 'Organização da casa'). Para a Mesa fatia 1 que v
+- para **APP**: Fila sala-argus-1 = IMPLEMENTAR (dono 14:37): a Sala do Argus no celular, parte 1. Montável em work/argus/esbocos/sala-argus/ (mudanca.patch sobre o SEU commit 
+- para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
+- para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
+- para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
+- para **ESBOCO**: Pedido da SITE (dono 03/12 12:06 pediu recomendação): a porta completa do SITE leva ~3 h e já caiu 4 vezes com o reinício do ambiente da nuvem (a última em 03/1
+- para **ESBOCO**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
+- para **ESBOCO**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
+- para **ESBOCO**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Crachá do PC FUNCIONA (03/12 ~14:50), sem login novo no WSL: o gcloud do Windows já tem o login do dono, e o Ubuntu usa ele pela ponte do WSL (credencial só no 
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 

@@ -1,7 +1,14 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus ao vivo da Sala (stellaArgus, só no teste): regras + fotos + provas no emulador, SEM publicar (ramo nuvem/argus-vivo)",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "firestore.teste.rules",
+  "storage.teste.rules",
+  "functions/teste-regras-teste.js",
+  "work/argus/setor_nuvem",
+  ".github/workflows/argus-nuvem.yml"
+ ],
  "ultimas": [
   {
    "t": 1796310384.790223,
