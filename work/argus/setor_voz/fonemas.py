@@ -14,7 +14,7 @@ LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a 
     'pt': {'dic': DIC, 'kokoro': 'p', 'espeak': 'pt-br', 'voz': 'pm_santa', 'base': 'voz'},
     # base = de onde vêm os fonemas da frase inteira: 'voz' = a leitura da própria voz (o Kokoro já lê pt-br); 'espeak' = o eSpeak da
     # língua certa (o Kokoro lê o espanhol da Espanha — "esfuerθo"; o latino é es-419, dono 03/12 19:15). O dicionário vence nos dois.
-    'es': {'dic': os.path.join(AQUI, 'dicionario_fonemas_es.json'), 'kokoro': 'e', 'espeak': 'es-419', 'voz': 'em_santa', 'base': 'espeak'},
+    'es': {'dic': os.path.join(AQUI, 'dicionario_fonemas_es.json'), 'kokoro': 'e', 'espeak': 'es-419', 'voz': 'em_santa', 'base': 'espeak', 'dialeto': 'py'},
 }
 
 def dicionario(lingua='pt'):
@@ -29,12 +29,22 @@ DITONGOS = (('aj', 'I'), ('aw', 'W'), ('ej', 'A'), ('ow', 'O'), ('oj', 'Y'))
 VOGAIS = set('aeiouɐɛɔəæɪʊIWAOYãẽĩõũ')
 
 _ESP = {}
+# O ESPANHOL DO PARAGUAI (dono 03/12 19:35): sem yeísmo — o "ll" é [ʎ] e o "y" (antes de vogal) é [ɟʝ]; o eSpeak latino junta os dois em [ʝ].
+# Uma regra só, pela ESCRITA da palavra: cada [ʝ] do eSpeak, na ordem, vira o som da letra que o fez. O voseo já vem do texto.
+_LLY = re.compile(r'll|y(?=[aeiouáéíóú])', re.I)
+_SOM_Y = re.compile(r'ʝ|jj')
+def dialeto(palavra, ipa, lingua):
+    if LINGUAS.get(lingua, {}).get('dialeto') != 'py': return ipa
+    fontes = [m.group(0).lower() for m in _LLY.finditer(palavra)]
+    partes = _SOM_Y.split(ipa)   # o eSpeak escreve esse som como [ʝ] no começo e [jj] no meio ("kajjˈo")
+    if len(partes) - 1 != len(fontes): return ipa   # não deu para casar letra e som: fica como o eSpeak disse
+    return partes[0] + ''.join(('ʎ' if f == 'll' else 'ɟʝ') + p for f, p in zip(fontes, partes[1:]))
 def fonemas_ipa(p, corr, lingua='pt'):
     """o esperado da régua (IPA): a correção do dicionário, senão o eSpeak NG da língua"""
     if p.lower() in corr: return corr[p.lower()]
     from phonemizer.backend import EspeakBackend
     if lingua not in _ESP: _ESP[lingua] = EspeakBackend(LINGUAS[lingua]['espeak'], with_stress=True, preserve_punctuation=False)
-    return _ESP[lingua].phonemize([p], strip=True)[0]
+    return dialeto(p, _ESP[lingua].phonemize([p], strip=True)[0], lingua)
 
 def para_kokoro(ipa):
     k = ipa.replace('dʒ', 'ʤ').replace('tʃ', 'ʧ')
@@ -75,7 +85,7 @@ def roda(pedido, saida):
         nu = tk.strip(PONT)
         if not nu: b_toks.append(tk); continue
         p = pal[i]; i += 1
-        b_toks.append(tk.replace(nu, trocou[p]) if p in trocou else tk)
+        b_toks.append(tk.replace(nu, trocou[p]) if p in trocou else tk.replace(nu, dialeto(p, nu, lingua)))
     fim = ''
     vocab = getattr(pipe.model, 'vocab', {}) or {}
     fora = sorted({c for tk in b_toks for c in tk if vocab and c not in vocab})
