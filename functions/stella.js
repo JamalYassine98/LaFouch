@@ -3,6 +3,8 @@
 // As REGRAS do banco (firestore.rules, bloco "CENTRAL DA STELLA") repetem estas listas; o teste-stella.js confere que são iguais,
 // para nunca existir uma ação que a nuvem conhece e as regras não (ou o contrário).
 
+const { Falha } = require('./falha');
+
 // os 6 robôs da colmeia S.T.E.L.L.A
 const ROBOS = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'];
 // onde o robô rodou: no PC do dono (o "potenciador", dono 03/12) ou na nuvem
@@ -21,4 +23,31 @@ const DIGITAL_MIN = 5;
 const pedeDigital = (acao) => MEXE.includes(acao);
 const uidRobo = (robo, onde) => 'robo-' + robo + '-' + onde; // um login por robô em cada máquina
 
-module.exports = { ROBOS, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo };
+// ---------- Porta stellaPasse (fatia 2 da nuvem, 03/12): o crachá de cada robô, sem chave guardada (regra 22) ----------
+// Quem pede prova quem é com um token de IDENTIDADE do Google, de uma conta de serviço SEM chave, feito para ESTA porta (audience):
+//   PC:    gcloud auth print-identity-token --impersonate-service-account=stella-pc@<projeto>.iam.gserviceaccount.com --audiences=<URL>
+//   nuvem: o token da própria conta de serviço do trabalho do Argus (stella-nuvem@…)
+// A conta diz a MÁQUINA (onde); o robô é o que o plantão pedir, da lista dos 6 (o PC é o "potenciador" de todos, dono 03/12).
+const CONTAS = { 'stella-pc': 'pc', 'stella-nuvem': 'nuvem' };
+function ondeDaConta(email, projeto) {
+  const m = /^([a-z0-9-]+)@([a-z0-9-]+)\.iam\.gserviceaccount\.com$/.exec(String(email || ''));
+  if (!m || m[2] !== projeto) return '';
+  return CONTAS[m[1]] || '';
+}
+// io.verifica(token) → o conteúdo conferido do token do Google (assinatura, emissor, prazo e audience = esta porta) ou erro
+// io.criaToken(uid, claims) → o token do Firebase do crachá
+async function passe(io, b, projeto, agora) {
+  const robo = String((b && b.robo) || '');
+  if (!ROBOS.includes(robo)) throw new Falha('robo');
+  const tok = String((b && b.token) || '');
+  if (!tok || tok.length > 4096) throw new Falha('token', 401);
+  let p;
+  try { p = await io.verifica(tok); } catch (e) { throw new Falha('token', 401); }
+  if (!p || p.email_verified !== true) throw new Falha('token', 401);
+  const onde = ondeDaConta(p.email, projeto);
+  if (!onde) throw new Falha('sem-permissao', 403);
+  const ate = agora + CRACHA_HORAS * 3600e3;
+  return { ok: true, token: await io.criaToken(uidRobo(robo, onde), { robo, onde, ate }), robo, onde, ate };
+}
+
+module.exports = { ROBOS, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };

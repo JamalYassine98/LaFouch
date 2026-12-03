@@ -69,7 +69,7 @@ function t(n, c) { if (c) { ok++; console.log('  ok  ' + n); } else { falhas.pus
   }
   if (process.env.SNAP) fs.writeFileSync(process.env.SNAP, JSON.stringify(snap, null, 1));
   const nomes = Object.keys(snap);
-  t('achou as 16 portas', nomes.length === 16);
+  t('achou as 17 portas (16 + stellaPasse, 03/12)', nomes.length === 17);
   t('nenhuma porta fica sem responder ou quebra', nomes.every((n) => Object.values(snap[n].respostas).every((r) => typeof r.code === 'number')));
   const soGET = ['avaliacao', 'comprovante']; // leem com GET (lista pública de avaliações; página do comprovante)
   t('método errado: 405 em todas', nomes.filter((n) => soGET.indexOf(n) < 0).every((n) => snap[n].respostas.GET.code === 405) && snap.comprovante.respostas.vazio.code === 405);
@@ -78,7 +78,8 @@ function t(n, c) { if (c) { ok++; console.log('  ok  ' + n); } else { falhas.pus
   const src = fs.readFileSync(__dirname + '/index.js', 'utf8');
   const conta = (s, x) => s.split(x).length - 1;
   t('o corpo do pedido é lido num lugar só (corpo)', conta(src, 'req.body') === 1);
-  t('o login de quem chama é lido num lugar só (tokenDe)', conta(src, 'Bearer (') === 1 && conta(src, 'verifyIdToken') === 1);
+  t('o login de quem chama é lido num lugar só (tokenDe)', conta(src, 'Bearer (') === 1 && conta(src, 'admin.auth().verifyIdToken') === 1);
+  t('o token do Google (crachá da Stella) é conferido num lugar só (stellaPasse)', conta(src, 'googleId.verifyIdToken') === 1 && conta(src, 'verifyIdToken') === 2);
   t('o resumo (sha256) e o endereço das funções num lugar só', conta(src, 'createHash') === 1 && conta(src, 'cloudfunctions.net') === 1);
   t('o envio de avisos ao celular num lugar só (avisaAparelhos)', conta(src, 'messaging().send') === 1);
   t('o erro esperado (Falha) existe só em falha.js', fs.readdirSync(__dirname).filter((f) => /\.js$/.test(f) && !/^teste-/.test(f)).every((f) => conta(fs.readFileSync(__dirname + '/' + f, 'utf8'), 'class Falha') === (f === 'falha.js' ? 1 : 0)));

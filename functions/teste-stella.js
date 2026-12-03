@@ -28,5 +28,32 @@ t('prazos: entrada 90 dias e estudos 30 dias nas regras', /match \/stellaEntrada
 t('um login por robô em cada máquina', S.uidRobo('semp', 'pc') === 'robo-semp-pc' && S.uidRobo('argus', 'nuvem') === 'robo-argus-nuvem');
 t('stellaDigital e stellaAvisos: nenhum aparelho grava', !/match \/stellaDigital\//.test(regras) && /match \/stellaAvisos\/\{d\} \{\s*allow read: if dono\(\);\s*\}/.test(regras));
 
+// ---------- porta stellaPasse (fatia 2) ----------
+(async () => {
+  const PROJ = 'lafouch-teste', AGORA = 1_800_000_000_000;
+  const feitos = [];
+  const io = (payload) => ({
+    verifica: async (tok) => { if (tok === 'falso') throw new Error('assinatura'); return payload; },
+    criaToken: async (uid, claims) => { feitos.push([uid, claims]); return 'tk-' + uid; },
+  });
+  const pc = { email: 'stella-pc@' + PROJ + '.iam.gserviceaccount.com', email_verified: true };
+  const erro = async (p, b, proj) => { try { await S.passe(io(p), b, proj || PROJ, AGORA); return null; } catch (e) { return e.motivo || String(e); } };
+  const r = await S.passe(io(pc), { robo: 'semp', token: 'tok' }, PROJ, AGORA);
+  t('PC pede o crachá do Semp → robo semp, onde pc, 12 h', r.ok && r.robo === 'semp' && r.onde === 'pc' && r.ate === AGORA + 12 * 3600e3 && r.token === 'tk-robo-semp-pc');
+  t('o crachá leva só robo, onde e ate', JSON.stringify(feitos[0]) === JSON.stringify(['robo-semp-pc', { robo: 'semp', onde: 'pc', ate: AGORA + 12 * 3600e3 }]));
+  const nv = await S.passe(io({ email: 'stella-nuvem@' + PROJ + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, PROJ, AGORA);
+  t('a conta da nuvem → onde nuvem', nv.onde === 'nuvem' && nv.token === 'tk-robo-argus-nuvem');
+  t('robô inventado → recusado', (await erro(pc, { robo: 'intruso', token: 'x' })) === 'robo');
+  t('sem token → recusado', (await erro(pc, { robo: 'semp' })) === 'token');
+  t('token falso (assinatura) → recusado', (await erro(pc, { robo: 'semp', token: 'falso' })) === 'token');
+  t('e-mail não conferido → recusado', (await erro({ email: pc.email, email_verified: false }, { robo: 'semp', token: 'x' })) === 'token');
+  t('a conta do PC de OUTRO projeto → recusada', (await erro({ email: 'stella-pc@outro-proj.iam.gserviceaccount.com', email_verified: true }, { robo: 'semp', token: 'x' })) === 'sem-permissao');
+  t('o login pessoal do dono não vira robô (só a conta de serviço)', (await erro({ email: 'qualquer@gmail.com', email_verified: true }, { robo: 'semp', token: 'x' })) === 'sem-permissao');
+  t('outra conta de serviço do projeto → recusada', (await erro({ email: 'github-publica@' + PROJ + '.iam.gserviceaccount.com', email_verified: true }, { robo: 'semp', token: 'x' })) === 'sem-permissao');
+  t('o prazo do crachá na regra é 12 h', S.CRACHA_HORAS === 12);
+  fim();
+})();
+function fim() {
 console.log('stella: ' + ok + ' testes ok' + (falhas ? ', ' + falhas + ' FALHARAM' : ''));
 process.exit(falhas ? 1 : 0);
+}

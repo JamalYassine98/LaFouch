@@ -956,6 +956,15 @@ exports.entregaMail = onDocumentCreated({ document: 'entregas/{id}', region: REG
     console.log('entregaMail', ev.params.id, JSON.stringify(await Cupom.entregue(cupDb, pmEnvia(), b, agora)));
   } catch (e) { console.error('entregaMail', ev.params.id, e && e.message); }
 });
+// Central da STELLA · porta stellaPasse (fatia 2 da nuvem, 03/12): {robo, token do Google} → o crachá do robô (token do Firebase,
+// claims robo/onde/ate). A regra mora no stella.js; aqui só a conferência do Google (audience = esta porta) e o token do Firebase.
+const Stella = require('./stella');
+const { OAuth2Client } = require('google-auth-library');
+const googleId = new OAuth2Client();
+exports.stellaPasse = post('stellaPasse', { cors: false, maxInstances: 2 }, async (req, res, b) => res.json(await Stella.passe({
+  verifica: async (t) => (await googleId.verifyIdToken({ idToken: t, audience: urlFn('stellaPasse') })).getPayload(),
+  criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
+}, b, process.env.GCLOUD_PROJECT, Date.now())));
 // comprovante: página do "Baixar comprovante" do e-mail — abre em qualquer aparelho, só com o id do pedido + o token certos
 const URL_COMP = urlFn('comprovante');
 exports.comprovante = onRequest({ region: REGIAO, cors: false, maxInstances: 3 }, async (req, res) => {
