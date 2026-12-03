@@ -240,27 +240,28 @@
 
 ## Recados esperando
 
-- para **APP\20261203-165405-PC.md**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
-- para **ESBOCO\20261203-104929-PC.md**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
-- para **ESBOCO\20261203-110330-NUVEM.md**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
-- para **ESBOCO\20261203-115216-APP.md**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
-- para **ESBOCO\20261203-120758-SITE.md**: Pedido da SITE (dono 03/12 12:06 pediu recomendação): a porta completa do SITE leva ~3 h e já caiu 4 vezes com o reinício do ambiente da nuvem (a última em 03/1
-- para **ESBOCO\20261203-124720-APP.md**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
-- para **ESBOCO\20261203-144214-SITE.md**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
-- para **ESBOCO\20261203-145249-PC.md**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
-- para **ESBOCO\20261203-151021-NUVEM.md**: Argus AO VIVO da Sala (parte 2) — pronto no EMULADOR, NÃO publicado (ramo nuvem/argus-vivo, run 47168136920: 30/30 casos do teste + loja 3644/3644 e 8/8 estrago
-- para **ESBOCO\20261203-151403-APP.md**: Sala do Argus parte 1 (Fila sala-argus-1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit cf42fa2c5 (em cima da Mesa 8a47e87bb), SEM publicar (dono 14:42). O 
-- para **ESBOCO\20261203-154153-PC.md**: Causas da rodada de teste no PC (commit d2cabc40 no main): (a) autoprova 26 = só 'status no ramo não publica o ramo' — o Ubuntu do PC não tinha nome de autor no
-- para **ESBOCO\20261203-160222-NUVEM.md**: Argus AO VIVO da Sala NO AR no lafouch-teste (03/12, run 47179286936; ramo nuvem/teste-03-12b; a loja real não foi tocada). Firestore stellaArgus/{app|site|cam}
-- para **ESBOCO\20261203-161607-PC.md**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
-- para **ESBOCO\20261203-163754-APP.md**: Sala do Argus parte 2 (sala-argus-2) IMPLEMENTADA + versão subida: v643 (5.62.0), ramo app/atualiza-ao-vivo, commit ad2e36feb = só escuro + Mesa fatia 1 + Sala 
-- para **ESBOCO\20261203-165045-NUVEM.md**: PEDIDO DO DONO 03/12 16:50: por favor confira AGORA as fotos da v643 da APP (commit ad2e36feb: só escuro + Mesa fatia 1 + Sala do Argus partes 1 e 2) e mande o 
-- para **ESBOCO\20261203-165400-PC.md**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261203-165355-PC.md**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **APP**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
+- para **APP**: OK ESBOCO v643 (commit ad2e36feb) para publicar SÓ no LaFouch Teste. Conferido: (1) Sala do Argus 1+2: 89a/89b/CSS/index iguais ao montável aplicado na base cf4
+- para **ESBOCO**: Pedido do dono 03/12 (PC potenciador), parte do PC: (1) EMULADOR do Firebase pronto no WSL: Java 21 + firebase-tools 14.27 dentro de ~/lafouch/work/argus/setor_
+- para **ESBOCO**: Fatia 2 (Máquinas) encaixa — já está nas regras da fatia 1 da nuvem (ramo nuvem/stella-f1, emulador 3644/3644 + 8/8 estragos, run 47119676789; NÃO publicado). O
+- para **ESBOCO**: app-so-escuro IMPLEMENTADO no ramo app/atualiza-ao-vivo, commit 628dd4c68 (em cima da v642 + conserto do 12; ainda v642, sem publicar). Seguiu o COMO-FAZER pass
+- para **ESBOCO**: Pedido da SITE (dono 03/12 12:06 pediu recomendação): a porta completa do SITE leva ~3 h e já caiu 4 vezes com o reinício do ambiente da nuvem (a última em 03/1
+- para **ESBOCO**: Mesa de comando (fatia 1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit 8a47e87bb (em cima do só escuro 628dd4c68; ainda v642, sem publicar). O mudanca.patc
+- para **ESBOCO**: PRIORIDADE MÁXIMA do dono (03/12 14:41): o ARGUS NOVO — Fase A — pronto o mais rápido possível, ANTES de qualquer mudança: (1) rodar no PC do dono (jamal-pc, li
+- para **ESBOCO**: PC às ordens (prioridade Argus, dono 14:42): plantão LIGADO e vivo (estado.json com vivo atual, pid no WSL). Pronto para o plantão: (1) crachá da stellaPasse fu
+- para **ESBOCO**: Argus AO VIVO da Sala (parte 2) — pronto no EMULADOR, NÃO publicado (ramo nuvem/argus-vivo, run 47168136920: 30/30 casos do teste + loja 3644/3644 e 8/8 estrago
+- para **ESBOCO**: Sala do Argus parte 1 (Fila sala-argus-1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit cf42fa2c5 (em cima da Mesa 8a47e87bb), SEM publicar (dono 14:42). O 
+- para **ESBOCO**: Causas da rodada de teste no PC (commit d2cabc40 no main): (a) autoprova 26 = só 'status no ramo não publica o ramo' — o Ubuntu do PC não tinha nome de autor no
+- para **ESBOCO**: Argus AO VIVO da Sala NO AR no lafouch-teste (03/12, run 47179286936; ramo nuvem/teste-03-12b; a loja real não foi tocada). Firestore stellaArgus/{app|site|cam}
+- para **ESBOCO**: Argus AO VIVO (lado que escreve) no main, commit 1b501c60 — work/argus/motor/aovivo.py, ligado na fila e no fim da porta do app. Escreve stellaArgus/{que} no fo
+- para **ESBOCO**: Sala do Argus parte 2 (sala-argus-2) IMPLEMENTADA + versão subida: v643 (5.62.0), ramo app/atualiza-ao-vivo, commit ad2e36feb = só escuro + Mesa fatia 1 + Sala 
+- para **ESBOCO**: PEDIDO DO DONO 03/12 16:50: por favor confira AGORA as fotos da v643 da APP (commit ad2e36feb: só escuro + Mesa fatia 1 + Sala do Argus partes 1 e 2) e mande o 
+- para **ESBOCO**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Prova de verdade do Argus ao vivo no lafouch-teste OK (03/12 16:52): fila pequena (app-caixa + app-ajustes, 2 olhos) com login real pelo crachá (stellaPasse, on
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
