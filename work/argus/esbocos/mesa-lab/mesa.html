@@ -300,6 +300,12 @@ window.quadro = (t0) => { const t = t0 / RITMO;
   const w = (k) => (t / P) * Math.PI * 2 * k;
   holo.position.y = CENTRO.y + Math.sin(w(1)) * 0.02;
   holo.scale.setScalar(GLOBO);   // sem o tremor (dono 11:10: "tira esse pulo que o orbe dá")
+  { // o holograma se recolhe para o projetor e volta a se formar (dono 03/12 09:16): window.HOLO 1 = projetado, 0 = recolhido
+    const K = window.HOLO == null ? 1 : window.HOLO, k = Math.max(0.001, K), sobe = x => Math.min(1, Math.max(0, x));
+    holo.scale.setScalar(GLOBO * k); holo.position.y = (TOPO + 0.06) + (holo.position.y - TOPO - 0.06) * sobe(K * 1.15);
+    holo.visible = K > 0.002; cruz.scale.setScalar(Math.max(0.001, sobe((K - 0.7) / 0.3)));
+    cone.scale.y = k; cone.position.y = TOPO + ALT * k / 2; cone.visible = K > 0.002; feixe.visible = K > 0.6;
+  }
   fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
   aneis.forEach((o, i) => { o.o.rotation.y = w(1) * 0.125 * (i + 1); });
   [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;
@@ -441,6 +447,7 @@ window.comTeclado = async function(t){
   await window.reuniao(Math.max(0,t-1.5));
   const B=document.body;B.classList.add('histA');B.classList.remove('kb','kbA','kbB');
   const k=ease((t-1.0)/.35)*(1-ease((t-3.5)/.35));
+  window.HOLO=t<3.6?1-ease((t-0.95)/.4):ease((t-3.6)/1.1);
   const tec=document.querySelector('.tec');tec.style.display='flex';tec.style.transform=`translateY(${(1-k)*330}px)`;
   document.querySelectorAll('canvas,#rots').forEach(e=>e.style.setProperty('transform',`translateY(${4-304*k}px)`,'important'));
   document.querySelector('.cx').style.bottom=(40+268*k)+'px';
@@ -448,6 +455,6 @@ window.comTeclado = async function(t){
   document.querySelectorAll('.fala').forEach(e=>e.style.marginTop=(-304*k)+'px');
   const frase='Titan, o que houve no caixa?',ph=document.querySelector('.cx .ph');
   if(t>=1.5&&t<3.5){ph.textContent=frase.slice(0,Math.round(frase.length*Math.min(1,(t-1.5)/1.7)));ph.style.color='var(--fg)'}
-  else if(t<3.5){ph.textContent='Fale com a Stella…';ph.style.color=''}
+  else{ph.textContent='Fale com a Stella…';ph.style.color=''}
 };
 </script></body></html>
