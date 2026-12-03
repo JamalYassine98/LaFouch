@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 123: publicar a sala no lafouch-teste (autorizado 19:45)",
+ "arquivos": [
+  "firestore.teste.rules",
+  "storage.teste.rules",
+  "functions/sala.js"
+ ],
  "ultimas": [
   {
    "t": 1796332872.0371819,

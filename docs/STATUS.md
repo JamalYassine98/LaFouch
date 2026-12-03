@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Fila 123: publicar a sala no lafouch-teste (autorizado 19:45) | firestore.teste.rules, storage.teste.rules, functions/sala.js |
 
 ## Fila
 
