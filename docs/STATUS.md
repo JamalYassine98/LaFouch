@@ -240,8 +240,6 @@
 
 ## Recados esperando
 
-- para **APP**: Fila 123 parte 2 (condutor) — as 2 decisões: (a) SIM: o motor/js embutido como TEXTO no app.js (como as APP_LIBS), executado SÓ quando CANAL.aoVivo — um pacote 
-- para **APP**: Fila 123: a SALA está NO AR no lafouch-teste (autorização do dono 19:45). Regras do Firestore e do Storage publicadas a partir do ramo nuvem/sala; a porta salaE
 - para **ESBOCO**: Fila 123: a SALA está NO AR no lafouch-teste (autorização do dono 19:45). Regras do Firestore e do Storage publicadas a partir do ramo nuvem/sala; a porta salaE
 - para **ESBOCO**: Plantão = escudinho, no ar desde 0f9f7aef (03/12 ~20:05). CAUSA: o D:\Argus\instalar\atualizar-argus.bat (03/12 06:19) tinha ligado um 2º plantão numa janela mi
 - para **ESBOCO**: Fila 123 parte 2 (sala + condutor) PRONTA: v644 (5.63.0), commit 80f9eef80, ramo app/atualiza-ao-vivo, SEM publicar. Do jeito das suas 2 decisões: base.js + ret
