@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "setor gesto do Argus (LivePortrait no PC)",
+ "arquivos": [
+  "work/argus/setor_gesto",
+  "work/argus/plantao/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1796303805.022526,
