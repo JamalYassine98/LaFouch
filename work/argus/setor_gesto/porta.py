@@ -13,6 +13,8 @@ def roda(pedido, saida):
     cmd = [sys.executable, os.path.join(LP, 'inference.py'), '-s', ret, '-d', ref, '-o', saida]
     if p.get('sem_recorte_referencia'): cmd.append('--no_flag_crop_driving_video')
     else: cmd.append('--flag_crop_driving_video')   # a referência é um vídeo de celular: recorta o rosto do dono antes
+    # o que se mexe (dono 03/12 11:59: em gesto grande o rosto deforma): 'pose' = só a cabeça · 'eyes' · 'lip' · 'exp' · 'all'
+    if p.get('regiao'): cmd += ['--animation_region', p['regiao']]
     rc = subprocess.run(cmd, cwd=LP).returncode
     vids = [v for v in glob.glob(os.path.join(saida, '*.mp4')) if '_concat' not in v]
     r = {'saiu': rc, 'minutos': round((time.time() - t) / 60, 1), 'videos': [os.path.basename(v) for v in vids]}
