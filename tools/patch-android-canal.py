@@ -4,14 +4,19 @@
   teste   = com.lafouch.app.teste — instala AO LADO do oficial (outro armazenamento), nome "LaFouch Teste", ícone com a marca T e
             abre o app no endereço interno https://lafouch-teste: é por ele que o src/nucleo/canal.js sabe que é o teste
             (o pacote do app é o mesmo nos dois).
-Roda DEPOIS do `npx cap sync android` (o sync reescreve a configuração do main; a do teste mora em src/teste/ e fica).
+O sabor do teste chama-se SABOR ("ensaio"): o Android Gradle proíbe sabor que comece com "test" (03/12, o APK do PC parou nisso).
+Quem compila pergunta o nome aqui (um lugar só): `python3 tools/patch-android-canal.py --sabor` → assemble<Sabor>Debug e
+app/build/outputs/apk/<sabor>/debug/app-<sabor>-debug.apk.
+Roda DEPOIS do `npx cap sync android` (o sync reescreve a configuração do main; a do teste mora em src/<sabor>/ e fica).
 Uso: python3 tools/patch-android-canal.py android"""
 import json, os, re, sys
-from PIL import Image, ImageDraw, ImageFont
 
+SABOR = 'ensaio'  # o sabor do LaFouch Teste (nunca começa com "test": o Gradle recusa)
+if sys.argv[1:] == ['--sabor']: print(SABOR); sys.exit(0)
+from PIL import Image, ImageDraw, ImageFont
 A = sys.argv[1]
 APP = os.path.join(A, 'app')
-MAIN, TESTE = os.path.join(APP, 'src', 'main'), os.path.join(APP, 'src', 'teste')
+MAIN, TESTE = os.path.join(APP, 'src', 'main'), os.path.join(APP, 'src', SABOR)
 NOME, ID, HOST = 'LaFouch Teste', 'com.lafouch.app.teste', 'lafouch-teste'
 COR = (0x94, 0x3d, 0x6f, 255)  # cor oficial da marca (#943d6f)
 
@@ -19,7 +24,7 @@ COR = (0x94, 0x3d, 0x6f, 255)  # cor oficial da marca (#943d6f)
 g = os.path.join(APP, 'build.gradle')
 s = open(g).read()
 if 'productFlavors' not in s:
-    s = s.replace('android {', 'android {\n    flavorDimensions "canal"\n    productFlavors {\n        oficial { dimension "canal" }\n        teste { dimension "canal"; applicationIdSuffix ".teste" }\n    }', 1)
+    s = s.replace('android {', 'android {\n    flavorDimensions "canal"\n    productFlavors {\n        oficial { dimension "canal" }\n        ' + SABOR + ' { dimension "canal"; applicationIdSuffix ".teste" }\n    }', 1)
     open(g, 'w').write(s)
 
 # 2) nome do app de teste (as mesmas chaves do strings.xml do main)
@@ -56,4 +61,4 @@ for d in sorted(os.listdir(os.path.join(MAIN, 'res'))):
     for f in ('ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png'):
         p = os.path.join(MAIN, 'res', d, f)
         if os.path.exists(p): marca(p, os.path.join(TESTE, 'res', d, f), f == 'ic_launcher_foreground.png'); n += 1
-print('canal teste: sabores no build.gradle · nome "%s" · id %s · endereço https://%s · %d ícones com a marca T' % (NOME, ID, HOST, n))
+print('canal teste: sabor %s · sabores' % SABOR + ' no build.gradle · nome "%s" · id %s · endereço https://%s · %d ícones com a marca T' % (NOME, ID, HOST, n))

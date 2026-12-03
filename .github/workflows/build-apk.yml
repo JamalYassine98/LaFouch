@@ -142,8 +142,10 @@ jobs:
           ./gradlew assembleOficialDebug
           rm -f app/google-services.json
           if [ -n "$GSJT" ]; then if printf '%s' "$GSJT" | grep -q '"project_info"'; then printf '%s' "$GSJT" > app/google-services.json; else echo "$GSJT" | base64 -d > app/google-services.json; fi; else echo "::warning::Sem GOOGLE_SERVICES_JSON_TESTE: o LaFouch Teste sai sem avisos de pedido"; fi
-          ./gradlew assembleTesteDebug
-          ls app/build/outputs/apk/oficial/debug/app-oficial-debug.apk app/build/outputs/apk/teste/debug/app-teste-debug.apk
+          S=$(python3 ../tools/patch-android-canal.py --sabor)   # o nome do sabor do teste mora só lá (nunca começa com "test")
+          ./gradlew assemble${S^}Debug
+          ls app/build/outputs/apk/oficial/debug/app-oficial-debug.apk app/build/outputs/apk/$S/debug/app-$S-debug.apk
+          cp app/build/outputs/apk/$S/debug/app-$S-debug.apk app/build/outputs/apk/LaFouch-Teste-debug.apk
 
       - name: Guardar os APKs
         uses: actions/upload-artifact@v4
@@ -151,7 +153,7 @@ jobs:
           name: LaFouch-apks
           path: |
             android/app/build/outputs/apk/oficial/debug/app-oficial-debug.apk
-            android/app/build/outputs/apk/teste/debug/app-teste-debug.apk
+            android/app/build/outputs/apk/LaFouch-Teste-debug.apk
 
       # S334: com a chave fixa, os APKs vão para a release "apk": LaFouch-<build>.apk (oficial) e LaFouch-Teste-<build>.apk;
       # cada app instalado acha o seu (nome em src/01-canal.js), baixa e oferece instalar.
@@ -163,6 +165,6 @@ jobs:
           N=$(grep -o 'lafouch-v[0-9]*' www/sw.js | head -1 | grep -o '[0-9]*$')
           test -n "$N"
           cp android/app/build/outputs/apk/oficial/debug/app-oficial-debug.apk "LaFouch-$N.apk"
-          cp android/app/build/outputs/apk/teste/debug/app-teste-debug.apk "LaFouch-Teste-$N.apk"
+          cp android/app/build/outputs/apk/LaFouch-Teste-debug.apk "LaFouch-Teste-$N.apk"
           for a in $(gh release view apk --json assets --jq '.assets[].name' | grep -E '^LaFouch-(Teste-)?[0-9]+\.apk$' || true); do gh release delete-asset apk "$a" -y; done
           gh release upload apk "LaFouch-$N.apk" "LaFouch-Teste-$N.apk" --clobber

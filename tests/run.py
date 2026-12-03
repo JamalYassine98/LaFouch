@@ -2380,7 +2380,9 @@ async def main():
             fora = [os.path.relpath(f, os.path.join(RAIZ, 'src')) for f in todos_src if not f.endswith(os.path.join('nucleo', 'canal.js')) and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome|lafouch-teste|projteste", open(f).read())]
             rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>{const ap=[];const doc={readyState:'loading',body:{appendChild:e=>ap.push(e.textContent)},getElementById:()=>null,createElement:()=>({setAttribute(){}}),addEventListener(ev,fn){fn()}};return new Function('location','document','APP_BUILD','ap',s+';return [APP_CANAL,CANAL.atualiza,CANAL.apk,ap]')({hostname:h},doc,642,ap)};console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', 'nucleo', 'canal.js')], capture_output=True, text=True)
             byml = open(os.path.join(RAIZ, '.github', 'workflows', 'build-apk.yml')).read()
-            apk2 = 'patch-android-canal.py' in byml and 'assembleOficialDebug' in byml and 'assembleTesteDebug' in byml and 'LaFouch-Teste-$N.apk' in byml and 'assembleDebug\n' not in byml
+            # o sabor do teste não pode começar com "test" (o Gradle recusa; 03/12): o nome mora só no patch-android-canal.py
+            sabor = subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'patch-android-canal.py'), '--sabor'], capture_output=True, text=True).stdout.strip()
+            apk2 = bool(sabor) and not sabor.lower().startswith('test') and 'patch-android-canal.py' in byml and 'assembleOficialDebug' in byml and 'assemble${S^}Debug' in byml and 'patch-android-canal.py --sabor' in byml and 'LaFouch-Teste-$N.apk' in byml and 'assembleDebug\n' not in byml
             pg = await pagina()
             cv = await pg.evaluate("""async () => { const of = window.fetch, pedidos = []; window.fetch = (u, o) => { if (String(u).indexOf('github.io') >= 0) { pedidos.push(String(u).split('?')[0]); return Promise.resolve(new Response(JSON.stringify({ v: 1, nat: 2 }))); } return of(u, o); };
                 await window.__upd.busca(true); window.fetch = of; return pedidos; }""")
