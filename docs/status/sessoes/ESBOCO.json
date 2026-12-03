@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "setor voz do Argus (régua integrada + plantão)",
+ "arquivos": [
+  "work/argus/setor_voz",
+  "work/argus/plantao/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1796243359.0409353,
