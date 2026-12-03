@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | sala-argus-2 (ao vivo) + publicar no LaFouch Teste | src/40-formatos-venda.js, src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css, www/sw.js, docs/novidades.json |
+| NUVEM | publicar no lafouch-teste: Argus ao vivo (stellaArgus + Storage) junto com Stella + destaque + cupom (ramo nuvem/teste-03-12b) | work/nuvem |
 | PC | Argus no PC: causas (autoprova, toques, comparador) | tools/prova_status_ramo.py, work/argus/plantao/plantao.py |
 
 ## Fila

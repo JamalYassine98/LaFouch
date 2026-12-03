@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "publicar no lafouch-teste: Argus ao vivo (stellaArgus + Storage) junto com Stella + destaque + cupom (ramo nuvem/teste-03-12b)",
+ "arquivos": [
+  "work/nuvem"
+ ],
  "ultimas": [
   {
    "t": 1796321462.1588476,
@@ -44,5 +46,5 @@
    "r": "Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado."
   }
  ],
- "leu": 1796321419.8172104
+ "leu": 1796323093.8474803
 }
