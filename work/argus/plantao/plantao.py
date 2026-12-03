@@ -87,11 +87,14 @@ def faz_voz(p, pid, saida):
     """Pedido de VOZ: os áudios ficam em caixa/voz/<id>/ (junto com o pedido); o setor voz devolve o resultado."""
     base = os.path.join(CX, 'voz', pid); os.makedirs(base, exist_ok=True)
     ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
-    py = voz_python(); porta = os.path.join(A, 'setor_voz', 'porta.py')
-    win = py.endswith('.exe')   # o python do Windows só entende caminho do Windows
-    cam = (lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()) if win else (lambda x: x)
-    t = time.time()
+    porta = os.path.join(A, 'setor_voz', 'porta.py'); t = time.time()
     with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        if p.get('desenho'):   # voz nova por descrição: o Qwen3-TTS no venv dele
+            try: py = venv_python(QWEN_WIN, QWEN_REQ, log)
+            except subprocess.CalledProcessError as e: return {'estado': 'não rodou', 'motivo': 'preparar o Qwen3-TTS falhou (ver rodada.log): %s' % e}
+        else: py = voz_python()
+        win = py.endswith('.exe')   # o python do Windows só entende caminho do Windows
+        cam = (lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()) if win else (lambda x: x)
         rc = subprocess.run([py, cam(porta), cam(ped), cam(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
     r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}
     j = os.path.join(saida, 'resultado.json')
@@ -102,25 +105,36 @@ def faz_voz(p, pid, saida):
 
 
 LP_WIN = '/mnt/d/Argus/ferramentas/liveportrait'
+QWEN_WIN = '/mnt/d/Argus/ferramentas/qwen-tts'
 PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
+TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124']
 GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
-def gesto_python(log):
-    """O python do LivePortrait no Windows (placa de vídeo). Prepara o venv dele sempre do mesmo jeito (passos fixos);
-    o pronto.txt guarda a lista instalada: mudou a lista, instala de novo (o que já está instalado passa rápido)."""
-    py = os.path.join(LP_WIN, 'venv', 'Scripts', 'python.exe'); marca = os.path.join(LP_WIN, 'venv', 'pronto.txt')
-    req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')] + GESTO_EXTRA
-    lista = ' '.join(req)
+QWEN_REQ = ['qwen-tts', 'soundfile']                    # Qwen3-TTS (Apache 2.0): voz nova desenhada por descrição
+
+
+def venv_python(pasta, req, log):
+    """O python de uma ferramenta da casa no Windows (placa de vídeo), num venv próprio na pasta dela, preparado sempre do
+    mesmo jeito (passos fixos): python 3.10 → pip → torch com CUDA (índice do PyTorch) → a lista da ferramenta. O pronto.txt
+    guarda a lista instalada: mudou a lista, instala de novo (o que já está instalado passa rápido)."""
+    py = os.path.join(pasta, 'venv', 'Scripts', 'python.exe'); marca = os.path.join(pasta, 'venv', 'pronto.txt')
+    lista = ' '.join(TORCH + req)
     if os.path.exists(py) and os.path.exists(marca) and open(marca).read().split('\n', 1)[-1] == lista: return py
     w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
+    os.makedirs(pasta, exist_ok=True)
     if not os.path.exists(py):
-        subprocess.run([PY310, '-m', 'venv', w(os.path.join(LP_WIN, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
+        subprocess.run([PY310, '-m', 'venv', w(os.path.join(pasta, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
     pip = [py, '-m', 'pip', 'install', '--disable-pip-version-check']
     subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
-    # o torch com CUDA vem do índice do PyTorch; o resto (dependências) do PyPI de sempre
-    subprocess.run(pip + ['torch==2.6.0', 'torchvision==0.21.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    subprocess.run(pip + TORCH, stdout=log, stderr=subprocess.STDOUT, check=True)
     subprocess.run(pip + req, stdout=log, stderr=subprocess.STDOUT, check=True)
     open(marca, 'w').write(time.strftime('%Y-%m-%d %H:%M:%S') + '\n' + lista)
     return py
+
+
+def gesto_python(log):
+    """O python do LivePortrait (a lista é o requirements_base dele, sem o gradio, + o que falta)."""
+    req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')] + GESTO_EXTRA
+    return venv_python(LP_WIN, req, log)
 
 
 def faz_gesto(p, pid, saida):
