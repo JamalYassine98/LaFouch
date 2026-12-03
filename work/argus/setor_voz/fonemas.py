@@ -17,14 +17,29 @@ def dicionario():
 
 def palavras(frase): return re.findall(r"[\wÀ-ÿ]+|[.,?!;:]", frase)
 
-def fonemas_da_palavra(p, corr):
-    """os fonemas de uma palavra: a correção do dono, senão o eSpeak NG pt-br (com a marca ˈ da sílaba forte)"""
+# O alfabeto da voz (Kokoro/misaki) não é o IPA puro: ditongos viram uma letra só (aj → I), dʒ/tʃ viram ʤ/ʧ e a marca
+# da sílaba forte fica ANTES DA VOGAL forte (kˈIʃæ), não no começo da sílaba. Uma função só traduz o dicionário.
+DITONGOS = (('aj', 'I'), ('aw', 'W'), ('ej', 'A'), ('ow', 'O'), ('oj', 'Y'))
+VOGAIS = set('aeiouɐɛɔəæɪʊIWAOYãẽĩõũ')
+
+def fonemas_ipa(p, corr):
+    """o esperado da régua (IPA): a correção do dicionário, senão o eSpeak NG pt-br"""
     if p.lower() in corr: return corr[p.lower()]
     from phonemizer.backend import EspeakBackend
     global _ESP
     try: _ESP
     except NameError: _ESP = EspeakBackend('pt-br', with_stress=True, preserve_punctuation=False)
     return _ESP.phonemize([p], strip=True)[0]
+
+def para_kokoro(ipa):
+    k = ipa.replace('dʒ', 'ʤ').replace('tʃ', 'ʧ')
+    for de, para in DITONGOS: k = k.replace(de, para)
+    sai, forte = '', ''
+    for c in k:
+        if c in 'ˈˌ': forte = c; continue
+        if forte and c in VOGAIS: sai += forte; forte = ''
+        sai += c
+    return sai
 
 def roda(pedido, saida):
     import numpy as np, soundfile as sf
@@ -33,19 +48,25 @@ def roda(pedido, saida):
     f = pedido['fonemas']; frase = f['frase']; voz = f.get('voz', 'pm_santa'); vel = float(f.get('velocidade', 1.0))
     os.makedirs(saida, exist_ok=True); t = time.time(); corr = dicionario()
     pal = [p for p in palavras(frase) if p not in '.,?!;:']
-    esperado = ' '.join(fonemas_da_palavra(p, corr) for p in pal)
-    pipe = KPipeline(lang_code='p')   # português do Brasil (o mesmo G2P eSpeak pt-br por dentro)
-    # A · hoje: a voz lê o texto e adivinha os sons
+    pipe = KPipeline(lang_code='p')   # português do Brasil
+    # A · hoje: a voz lê o texto sozinha
     ps_a, au = [], []
     for _, ps, a in pipe(frase, voice=voz, speed=vel): ps_a.append(ps); au.append(np.asarray(a))
     sf.write(os.path.join(saida, 'A-texto.wav'), np.concatenate(au), 24000)
-    # B · novo: a voz recebe os fonemas do dicionário (com a pontuação da frase, para a entonação)
-    fim = frase.strip()[-1] if frase.strip()[-1] in '.?!' else '.'
-    pack = pipe.load_voice(voz); au = []
-    sai = KPipeline.infer(pipe.model, esperado + fim, pack, vel); au.append(np.asarray(sai.audio))
-    sf.write(os.path.join(saida, 'B-fonemas.wav'), np.concatenate(au), 24000)
-    res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': ' '.join(ps_a),
-           'correcoes_do_dono': {p: corr[p.lower()] for p in pal if p.lower() in corr}}, 'falas': []}
+    # B · A + fonemas travados: parte da MESMA leitura da voz e só troca as palavras que o dicionário corrige
+    leu = ' '.join(ps_a).strip(); fim = leu[-1] if leu and leu[-1] in '.?!' else '.'
+    toks = leu.rstrip('.?!').split()
+    if len(toks) != len(pal): raise SystemExit('a voz juntou/separou palavras: %d sons para %d palavras' % (len(toks), len(pal)))
+    trocou = {p: para_kokoro(corr[p.lower()]) for p in pal if p.lower() in corr}
+    b_toks = [trocou.get(p, t) for p, t in zip(pal, toks)]
+    vocab = getattr(pipe.model, 'vocab', {}) or {}
+    fora = sorted({c for t in b_toks for c in t if vocab and c not in vocab})
+    pack = pipe.load_voice(voz)
+    sai = KPipeline.infer(pipe.model, ' '.join(b_toks) + fim, pack, vel)
+    sf.write(os.path.join(saida, 'B-fonemas.wav'), np.asarray(sai.audio), 24000)
+    esperado = ' '.join(fonemas_ipa(p, corr) for p in pal)
+    res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': leu, 'b_mandou': ' '.join(b_toks) + fim, 'simbolos_fora_da_voz': fora,
+           'trocadas': trocou}, 'falas': []}
     for arq in ('A-texto.wav', 'B-fonemas.wav'):
         try: res['falas'].append(porta.confere({'arquivo': arq, 'texto': frase, 'esperado': esperado, 'lingua': 'pt'}, saida))
         except Exception as e: res['falas'].append({'arquivo': arq, 'ok': False, 'problemas': ['não ouviu: %s: %s' % (type(e).__name__, e)]})
