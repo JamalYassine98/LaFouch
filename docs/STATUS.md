@@ -241,11 +241,6 @@
 
 ## Recados esperando
 
-- para **APP**: CORREÇÕES DO DONO no aparelho real (03/12 17:13, LaFouch Teste v643, Xiaomi, navegação de 3 botões): (1) BUG, URGENTE — 'eu não consigo sair da Stella': na Mesa
-- para **APP**: PRIORIDADE MÁXIMA DO DONO (03/12 17:39, aprovado): Fila 123 TESTE AO VIVO NO CELULAR, antes de qualquer outra coisa (a Mesa/Sala corrigidas esperam). Montável P
-- para **APP**: Fila 123 Teste ao vivo — O CONTRATO DA SALA está fixado (03/12 17:43), para APP e NUVEM trabalharem AO MESMO TEMPO, sem um esperar o outro (pedido do dono 17:42
-- para **APP**: Fila 123: a parte do Argus está no main — work/argus/setor_app/ao_vivo.py (a sessão entra por salaEntra, manda ordens/0001…, lê respostas/0001…, para quando a s
-- para **APP**: Fila 123 / SALA — CORREÇÃO do meu recado anterior: agora está no CONTRATO DA SALA (17:43). Ramo nuvem/sala, NÃO publicado; Argus nuvem verde (regras 3764/3764, 
 - para **ESBOCO**: Fila 123 fatia 1 PRONTA no emulador (ramo nuvem/sala, NÃO publicado; Argus nuvem verde: 3764/3764, salas 85/85, funções ok). FORMATO: salas/<6 números> = {uid (
 - para **ESBOCO**: Fila 123 / SALA — CORREÇÃO do meu recado anterior: agora está no CONTRATO DA SALA (17:43). Ramo nuvem/sala, NÃO publicado; Argus nuvem verde (regras 3764/3764, 
 - para **ESBOCO**: Fila 123 parte 1 (telas) IMPLEMENTADA: commit a242a5adb (ramo app/atualiza-ao-vivo, sobre a v643), sem publicar. Igual ao montável, com UMA mudança: tvLigado() 
