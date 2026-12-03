@@ -80,6 +80,8 @@
     ['mesa', 'Stella'],
     ['robo', 'Escritório'],
     ['central', 'Central Stella'],
+    ['argus', 'Sala do Argus'],
+    ['argcam', 'Olho'],
     ['ajustes', 'Ajustes']
   ];
 

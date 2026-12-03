@@ -68,8 +68,12 @@
   // Mesa da S.T.E.L.L.A (112a, dono 29/11 20:11): tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA")
   ACT.msVer = function (k) {
     if (!MESA.some(function (x) { return x[0] === k; })) return;
+    if (k === 'argus') return ACT.view('argus');   // o Argus tem a SALA dele (dono 03/12 14:17); os outros, o escritório até a sala de cada um chegar
     S.rbK = k; return ACT.view('robo');
   };
+  // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
+  ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
+  ACT.saPend = function () { S.saPend = !S.saPend; render(); };
   // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
   ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
   // todas as conferências por assunto

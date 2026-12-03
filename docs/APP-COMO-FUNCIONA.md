@@ -184,6 +184,11 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Sala do Argus no celular — parte 1 (aprovada 03/12 14:17; montável work/argus/esbocos/sala-argus/)
+- Telas `argus` (Sala do Argus) e `argcam` (Olho, a câmera ampliada) na tabela única (`40-formatos-venda.js`), uma `.view` cada no `index.html`, desenhadas no render único. Família num arquivo só: `src/89a-sala-argus.js` (renderSalaArgus, renderArgCam) e o bloco "SALA DO ARGUS" (`sa*`) no CSS.
+- `ACT.msVer('argus')` abre a sala (os outros robôs seguem no escritório até a sala de cada um); `ACT.saOlho(n)` abre a câmera; `ACT.saPend` abre as Pendências no lugar (⌄). Voltar pela pilha. A sala e a câmera entram nas mesmas regras "sem topo e sem barra" e no azul da Stella.
+- Dados honestos: sem `S.argusRodada` (parte 2, nuvem) mostra "nenhuma conferência agora", "Em repouso" e os olhos livres; Pendências = as do Argus (`itensMesa`). A Mesa de trabalho leva aos Ajustes.
+
 ## Mesa de comando da Stella — fatia 1 (v15 + 112a + ajustes de 03/12; montável work/argus/esbocos/mesa-lab/)
 - Telas novas na tabela (`40-formatos-venda.js`): `mesa` (Stella), `robo` (Escritório, `S.rbK`) e `central` (Central Stella); `notif` passa a se chamar Notificações (o sino: só o que aconteceu).
 - Tudo em `89-notificacoes.js`: `MESA` (os seis: id, nome, papel), `itensMesa()` (pendências por robô, urgentes primeiro, + `mesaExtra`), `renderMesa` (o laboratório `#msLab` + título), `renderRobo` (retrato 72 px, papel, Pendências · N), `renderCentral` (Pendências | Máquinas; Máquinas vazia até a fatia 2) e `mesaLab()`, que só ao abrir a Stella importa `www/mesa-lab.mjs` (3D, com `www/lib/three.module.min.js`); sem 3D fica a mesa parada (`.msParado`). Retratos e vídeos de repouso em `www/img/stella/` (vão no pacote da atualização ao vivo).
