@@ -1,8 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "inventário da Sala de máquinas (Central = tela do app, duas portas)",
+ "agora": "Mesa: aprovado sem topo + globo=Central Stella + caixa de mensagens; esboço da conversa",
  "arquivos": [
-  "work/argus/esbocos/central-pc/",
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md",
   "docs/MEMORIA-PROJETO.md"
  ],
  "ultimas": [
@@ -47,5 +48,5 @@
    "r": "Mesa montável parte 1 (base) pronta"
   }
  ],
- "leu": 1796292586.7318673
+ "leu": 1796295474.8589058
 }

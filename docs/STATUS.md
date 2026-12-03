@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v642: atualização ao vivo + canal de teste — rebase no main e Argus completo | src, www |
-| ESBOCO | inventário da Sala de máquinas (Central = tela do app, duas portas) | work/argus/esbocos/central-pc/, docs/MEMORIA-PROJETO.md |
+| ESBOCO | Mesa: aprovado sem topo + globo=Central Stella + caixa de mensagens; esboço da conversa | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
