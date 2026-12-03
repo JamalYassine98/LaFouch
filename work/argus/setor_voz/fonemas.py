@@ -29,6 +29,14 @@ DITONGOS = (('aj', 'I'), ('aw', 'W'), ('ej', 'A'), ('ow', 'O'), ('oj', 'Y'))
 VOGAIS = set('aeiouɐɛɔəæɪʊIWAOYãẽĩõũ')
 
 _ESP = {}
+def _espeak():
+    """o eSpeak NG que vem no pacote espeakng_loader (o mesmo que a voz usa por dentro): ligado aqui, num lugar só, para o estudo e a
+    régua também acharem o eSpeak sem a voz carregada"""
+    try:
+        import espeakng_loader
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+        EspeakWrapper.set_library(espeakng_loader.get_library_path()); EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+    except ImportError: pass
 # O ESPANHOL DO PARAGUAI (dono 03/12 19:35): sem yeísmo — o "ll" é [ʎ] e o "y" (antes de vogal) é [ɟʝ]; o eSpeak latino junta os dois em [ʝ].
 # Uma regra só, pela ESCRITA da palavra: cada [ʝ] do eSpeak, na ordem, vira o som da letra que o fez. O voseo já vem do texto.
 _LLY = re.compile(r'll|y(?=[aeiouáéíóú])', re.I)
@@ -43,6 +51,7 @@ def fonemas_ipa(p, corr, lingua='pt'):
     """o esperado da régua (IPA): a correção do dicionário, senão o eSpeak NG da língua"""
     if p.lower() in corr: return corr[p.lower()]
     from phonemizer.backend import EspeakBackend
+    _espeak()
     if lingua not in _ESP: _ESP[lingua] = EspeakBackend(LINGUAS[lingua]['espeak'], with_stress=True, preserve_punctuation=False)
     return dialeto(p, _ESP[lingua].phonemize([p], strip=True)[0], lingua)
 
@@ -73,6 +82,7 @@ def roda(pedido, saida):
     leu = ' '.join(ps_a).strip()
     if L['base'] == 'espeak':   # a frase inteira no eSpeak da língua (com a pontuação: a vírgula e o "?" dão a pausa e a melodia)
         from phonemizer.backend import EspeakBackend
+        _espeak()
         fala = EspeakBackend(L['espeak'], with_stress=True, preserve_punctuation=True).phonemize([frase], strip=True)[0]
     else: fala = leu
     PONT = '¿¡.,?!;:'
