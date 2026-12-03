@@ -30,7 +30,7 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   // certo
   let db = nuvem({ '123456': { estado: 'esperando', criada: T } });
   const r = await Sala.entra(db.io, { codigo: '123 456' }, T);
-  ok(r.ok && r.sala === '123456' && r.ate === T + H && r.token === 'tok-sala-123456', 'código certo: entra e devolve o login curto');
+  ok(r.ok && r.sala === '123456' && r.vence === T + H && r.token === 'tok-sala-123456', 'código certo: entra e devolve { token, vence } (contrato da sala)');
   ok(db.tokens[0].claims.sala === '123456' && db.tokens[0].claims.ate === T + H && Object.keys(db.tokens[0].claims).length === 2, 'o login leva só a marca sala e ate = vence da sala (nada mais)');
   ok(db.salas['123456'].estado === 'ligada', 'a sala fica "ligada"');
   ok(await falha(Sala.entra(db.io, { codigo: '123456' }, T + 1)) === 'codigo', 'sala já ligada: ninguém mais entra');

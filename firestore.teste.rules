@@ -228,35 +228,44 @@ service cloud.firestore {
         && (request.resource.data.get('selo', null) == null || request.resource.data.selo is map)
         && request.resource.data.quando == request.time;
     }
-    // TESTE (03/12/2026): SALA do teste ao vivo — o aparelho cria; a sessão entra pela porta salaEntra; tudo vence em 1 h
+    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     function daSala(c) { return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis(); }
     function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
     function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
     function viva(c) { return fim(sala(c)) > request.time; }
+    function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
+    function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs
+      return (!('versao' in d) || (d.versao is string && d.versao.size() <= 40)) && (!('passo' in d) || d.passo is int) && (!('total' in d) || d.total is int)
+        && (!('agora' in d) || (d.agora is string && d.agora.size() <= 80)) && (!('difs' in d) || d.difs is int);
+    }
     match /salas/{c} {
       allow create: if c.matches('^[0-9]{6}$') && aparelho()
-        && request.resource.data.keys().hasOnly(['uid', 'criada', 'vence', 'estado'])
+        && request.resource.data.keys().hasAll(['uid', 'criada', 'vence', 'estado'])
+        && request.resource.data.keys().hasOnly(['uid', 'criada', 'vence', 'estado', 'versao', 'passo', 'total', 'agora', 'difs'])
         && request.resource.data.uid == request.auth.uid && request.resource.data.criada == request.time
         && request.resource.data.vence is timestamp && request.resource.data.vence > request.time
-        && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando';
+        && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando' && painel(request.resource.data);
       allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c));
+      // o aparelho atualiza a faixa e pode parar/terminar; quem LIGA é só a porta salaEntra (servidor)
       allow update: if aparelho() && resource.data.uid == request.auth.uid && fim(resource.data) > request.time
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']) && request.resource.data.estado == 'parada';
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'versao', 'passo', 'total', 'agora', 'difs'])
+        && (request.resource.data.estado == resource.data.estado || request.resource.data.estado in ['parada', 'terminada']) && painel(request.resource.data);
       allow delete: if aparelho() && resource.data.uid == request.auth.uid;
+      // ordens/0001, 0002…: a sessão da marca escreve (uma ação do vocabulário por ordem; o app recusa o que estiver fora dele)
       match /ordens/{n} {
-        allow create: if n.matches('^[0-9]{1,3}$') && daSala(c) && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['passos', 'quando', 'vence'])
-          && request.resource.data.passos is list && request.resource.data.passos.size() > 0 && request.resource.data.passos.size() <= 50
-          && request.resource.data.quando == request.time && request.resource.data.vence == sala(c).vence;
-        allow get, list: if aparelho() && sala(c).uid == request.auth.uid && viva(c);
+        allow create: if n.matches('^[0-9]{4}$') && daSala(c) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.n == int(n) && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
+          && request.resource.data.keys().size() <= 6 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
+        allow get, list: if doAparelho(c) && viva(c);
       }
+      // respostas/0001…: o aparelho responde com o mesmo n da ordem
       match /respostas/{n} {
-        allow create: if n.matches('^[0-9]{1,3}$') && aparelho() && sala(c).uid == request.auth.uid && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['ordem', 'resumo', 'fotos', 'quando', 'vence'])
-          && request.resource.data.ordem is int && request.resource.data.resumo is map && request.resource.data.resumo.size() <= 30
-          && (!('fotos' in request.resource.data) || (request.resource.data.fotos is list && request.resource.data.fotos.size() <= 20))
-          && request.resource.data.quando == request.time && request.resource.data.vence == sala(c).vence;
+        allow create: if n.matches('^[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
+          && request.resource.data.n == int(n) && request.resource.data.ok is bool
+          && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
+          && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');
         allow get, list: if daSala(c) && viva(c);
       }
     }

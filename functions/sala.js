@@ -25,11 +25,11 @@ async function entra(io, b, agora) {
       return { erro: 'codigo' }; // não diz se não existe, venceu ou já está ligada: só "não deu"
     }
     tx.liga(c, agora);
-    return { ok: true, sala: c, ate: vence, uid: 'sala-' + c };
+    return { ok: true, sala: c, vence, uid: 'sala-' + c };  // contrato da sala (ESBOCO 03/12 17:43): { token, vence }
   });
   if (r.erro === 'bloqueado') throw new Falha('bloqueado', 429);
   if (r.erro) throw new Falha('codigo', 403);
-  return Object.assign(r, { token: await io.criaToken(r.uid, { sala: r.sala, ate: r.ate }) });
+  return Object.assign(r, { token: await io.criaToken(r.uid, { sala: r.sala, ate: r.vence }) });
 }
 
 module.exports = { CODIGO, BLOQUEIO, DURA, entra };

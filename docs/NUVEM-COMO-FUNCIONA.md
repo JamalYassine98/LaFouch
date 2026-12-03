@@ -23,15 +23,17 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   (emite, tenta burlar, simula o dia 7, roda o diário e confere saidas/; apaga tudo no fim). Loja real: só com OK ESBOCO e ordem do dono.
 - Configurar o teste sem o dono: depois da última rodada no Cloud Shell (18:25), a conta de publicação do TESTE ajusta as permissões do próprio
   teste; a NUVEM roda `configurar-teste.yml`. Na loja real, nada mudou (lá só o dono).
-- SALA do teste ao vivo (Fila 123, 03/12; ramo `nuvem/sala`, NÃO publicado): só nas regras de teste (bloco SALAS do `tools/regras-teste.py`).
-  O app de teste (login anônimo) cria `salas/<6 números>` {uid, criada = hora do servidor, vence (≤ 1 h, só para o TTL), estado esperando}.
-  A sala vale 1 h contada de `criada` — uma conta só, igual nas regras e no `functions/sala.js` (DURA). A porta `salaEntra` (só no teste;
-  na loja responde 403) confere o código numa transação. Se o código bate, liga a sala e devolve um login curto `sala-<código>`
-  com a marca {sala, ate = criada + 1 h}. Cada código errado é gravado em `salaBloqueio/geral` (só o servidor); 5 erros em 10 min bloqueiam (429).
-  Ordens `salas/<c>/ordens/<n>`: a sessão da marca grava, com a sala ligada; o aparelho lê. Respostas `respostas/<n>`: o aparelho grava; a sessão lê.
-  Fotos em `salas/<c>/fotos/<ordem>-<n>.jpg` (JPEG < 400 KB): o aparelho dono grava; a sessão lê. Ninguém lista salas; nada abre depois de 1 h;
-  ordem e resposta ninguém muda nem apaga. Provas: `teste-sala.js`, `teste-regras-teste.js`, os casos de sala do `teste_vivo.mjs` (85/85)
-  e `salas` fechada no retrato da loja.
+- SALA do teste ao vivo (Fila 123, 03/12; ramo `nuvem/sala`, NÃO publicado): só nas regras de teste (bloco SALAS do `tools/regras-teste.py`),
+  no formato do CONTRATO DA SALA (work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md). O app de teste (login anônimo) cria `salas/<6 números>`
+  {uid, criada = hora do servidor, vence (≤ 1 h, só para o TTL), estado esperando, e versao/passo/total/agora/difs (a faixa)}. Ele atualiza a faixa
+  e pode pôr `parada`/`terminada`; quem liga a sala é só a porta. A sala vale 1 h contada de `criada` — uma conta só, igual nas regras e no
+  `functions/sala.js` (DURA). A porta `salaEntra` (só no teste; na loja, 403) confere o código numa transação e liga a sala. Ela devolve
+  {token, vence}: o login `sala-<código>` com a marca {sala, ate = vence}. Cada erro é gravado em `salaBloqueio/geral` (só o servidor);
+  5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
+  `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
+  o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h; ordem e resposta ninguém muda nem apaga.
+  O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
+  os casos de sala do `teste_vivo.mjs` e `salas` fechada no retrato da loja.
 
 ## PAUSA do dono (27/11 10:37) — guardado 28/11
 - O pacote NÃO publicado (cupom da loja sem furos, VIP só com e-mail, telefone completo com o país) saiu do main e está no ramo
