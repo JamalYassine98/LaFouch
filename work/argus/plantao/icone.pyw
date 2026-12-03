@@ -1,41 +1,112 @@
-# ARGUS · o ícone do plantão ao lado do relógio do Windows (Fase A5, aprovada 02/12 00:59; refeito 02/12 em Python porque o
-# Kaspersky barrou o jeito antigo — PowerShell escondido, sem a trava de scripts, ligado pela inicialização — como comportamento
-# de vírus). Aqui: um programa Python comum (pythonw), sem PowerShell, sem mudar variável do Windows, sem desligar trava nenhuma.
-# Dá ao dono: Pausar · Pausar por 1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar o Argus.
-# Pausar só escreve a pausa na caixa: o olho termina o item que está fazendo e para; Continuar retoma de onde parou.
-#   pythonw icone.pyw            -> o ícone (e liga o Argus no Ubuntu)
-#   python  icone.pyw instalar   -> copia o ícone para %LOCALAPPDATA%\Argus e põe o "liga junto com o Windows"
-import os, sys, json, time, shutil, subprocess
+# ARGUS · o escudinho do plantão ao lado do relógio do Windows (Fase A5, aprovada 02/12 00:59; em Python porque o Kaspersky
+# barrou o jeito antigo — PowerShell escondido — como comportamento de vírus). Um programa Python comum (pythonw), sem PowerShell.
+# O ESCUDINHO E O PLANTÃO SÃO A MESMA COISA (dono 03/12 19:50):
+#   · abriu o escudinho = o plantão roda no Ubuntu, sem janela nenhuma; fechou (ou o escudinho morreu) = o plantão para junto
+#     (o wsl.exe do plantão mora num "trabalho" do Windows que morre com o escudinho; fechar o wsl.exe encerra o plantão no Ubuntu);
+#   · é o ÚNICO jeito de ligar o plantão: ao abrir, ele tira qualquer outro plantão (de terminal, de .bat) e liga o seu;
+#   · nunca mente: lê a batida do estado.json (o plantão bate a cada 10 s, mesmo no meio de um pedido). Parou → religa na hora;
+#     não conseguiu → "Argus: parado — <motivo>", nunca "pausado".
+# A causa (03/12 19:38): um atualizar-argus.bat de 03/12 tinha ligado um 2º plantão numa janela minimizada do WSL (o pinguim);
+# o dono fechou a janela, o plantão caiu, e o escudinho seguia dizendo "pausado" porque olhava a pausa antes da batida.
+# Menu: Pausar · Pausar por 1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar o Argus.
+#   pythonw icone.pyw            -> o escudinho (e o plantão com ele)
+#   python  icone.pyw instalar   -> copia o escudinho para %LOCALAPPDATA%\Argus e põe o "liga junto com o Windows"
+import os, sys, json, time, shutil, subprocess, threading
 
 CAIXA = r'D:\Argus\caixa'          # no D: o C do dono é apertado e os relatórios têm fotos e vídeos
 PAUSA = os.path.join(CAIXA, 'pausa.json')
 ESTADO = os.path.join(CAIXA, 'estado.json')
-SEM_JANELA = 0x08000000            # CREATE_NO_WINDOW: o wsl.exe roda sem abrir janela preta
+SEM_JANELA = 0x08000000            # CREATE_NO_WINDOW: o wsl.exe roda sem janela
 CASA = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Argus')
+BATIDA_MAX = 60                    # o plantão bate a cada 10 s; 60 s sem batida = parado
+PLANTAO = '[v]env/bin/python .*plantao/plantao[.]py$'   # o plantão no Ubuntu, com ou sem caminho inteiro ([v]: não acha o próprio pkill)
 
 
-def wsl(comando):
-    """roda um comando no Ubuntu. As chaves de IA (guardadas só neste PC) passam para o Ubuntu só neste processo
+def wsl(comando, **kw):
+    """roda um comando no Ubuntu, sem janela. As chaves de IA (guardadas só neste PC) passam para o Ubuntu só neste processo
     (WSLENV aqui dentro), sem mudar nada no Windows."""
     env = dict(os.environ, WSLENV='GROQ_API_KEY/u:ANTHROPIC_API_KEY/u')
-    return subprocess.Popen(['wsl.exe', '-d', 'Ubuntu', '--', 'bash', '-lc', comando], env=env, creationflags=SEM_JANELA)
+    return subprocess.Popen(['wsl.exe', '-d', 'Ubuntu', '--', 'bash', '-lc', comando], env=env, creationflags=SEM_JANELA, **kw)
 
 
-def liga_argus():
-    # o laço do plantão no Ubuntu, preso a este wsl.exe (assim o Windows não desliga o Ubuntu com ele trabalhando).
-    # Se já houver um rodando, o próprio plantão vê a trava dele e sai (plantao.py); aqui não se procura processo nenhum
-    # (procurar pelo nome achava o próprio comando e o Argus nunca ligava — 02/12)
-    wsl('cd ~/lafouch && exec ~/.argus/venv/bin/python work/argus/plantao/plantao.py >> ~/.argus/plantao.log 2>&1')
+class Junto:
+    """um 'trabalho' do Windows que fecha com o escudinho: tudo o que estiver nele morre junto (KILL_ON_JOB_CLOSE)."""
+    def __init__(self):
+        import ctypes, ctypes.wintypes as W
+        self.k = k = ctypes.windll.kernel32
+        k.CreateJobObjectW.restype = W.HANDLE; k.OpenProcess.restype = W.HANDLE
+        k.SetInformationJobObject.argtypes = [W.HANDLE, ctypes.c_int, ctypes.c_void_p, W.DWORD]
+        k.AssignProcessToJobObject.argtypes = [W.HANDLE, W.HANDLE]
+        self.h = k.CreateJobObjectW(None, None)
+
+        class LIM(ctypes.Structure):   # JOBOBJECT_EXTENDED_LIMIT_INFORMATION
+            _fields_ = [('a', ctypes.c_int64 * 2), ('flags', W.DWORD), ('b', ctypes.c_size_t * 2), ('c', W.DWORD),
+                        ('d', ctypes.c_size_t), ('e', W.DWORD), ('f', W.DWORD), ('io', ctypes.c_uint64 * 6), ('g', ctypes.c_size_t * 4)]
+        lim = LIM(); lim.flags = 0x2000   # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        k.SetInformationJobObject(self.h, 9, ctypes.byref(lim), ctypes.sizeof(lim))
+
+    def poe(self, proc):
+        h = self.k.OpenProcess(0x1F0FFF, False, proc.pid)
+        self.k.AssignProcessToJobObject(self.h, h); self.k.CloseHandle(h)
 
 
-def estado_texto():
-    if os.path.exists(PAUSA): return 'Argus: pausado'
-    try:
-        with open(ESTADO, encoding='utf-8-sig') as f: e = json.load(f)
-    except Exception: return 'Argus: ligando…'
-    if e.get('fazendo'): return 'Argus: conferindo %s (%s)' % (e['fazendo'].get('setor'), e['fazendo'].get('modo'))
-    if time.time() - float(e.get('vivo', 0)) > 120: return 'Argus: parado (sem sinal)'
-    return 'Argus: de plantão, esperando pedidos'
+class Plantao:
+    """o plantão do escudinho: liga, vigia pela batida, religa. O escudinho só tem este jeito de ligar."""
+    def __init__(self):
+        self.junto, self.proc, self.motivo, self.quedas, self.desde, self.fim = Junto(), None, '', [], 0, False
+        os.makedirs(CASA, exist_ok=True); self.erro = os.path.join(CASA, 'plantao-erro.txt')
+
+    def liga(self, tirar_outros=False):
+        # tirar_outros: ao abrir o escudinho sai qualquer plantão ligado de outro jeito (a trava do plantão deixaria só um, o errado)
+        antes = 'pkill -f "%s"; sleep 1; ' % PLANTAO if tirar_outros else ''
+        with open(self.erro, 'w') as err:
+            self.proc = wsl(antes + 'cd ~/lafouch && exec ~/.argus/venv/bin/python work/argus/plantao/plantao.py >> ~/.argus/plantao.log 2>&1',
+                            stdin=subprocess.DEVNULL, stdout=err, stderr=err)
+        self.junto.poe(self.proc); self.desde = time.time()
+
+    def para(self):
+        self.fim = True   # desligado pelo dono: a vigia não religa
+        if self.proc and self.proc.poll() is None: self.proc.terminate()
+
+    def batida(self):
+        try:
+            with open(ESTADO, encoding='utf-8-sig') as f: return json.load(f)
+        except Exception: return {}
+
+    def vivo(self):
+        return time.time() - float(self.batida().get('vivo', 0)) <= BATIDA_MAX
+
+    def vigia(self):
+        """a cada 5 s: o plantão saiu ou parou de bater → religa na hora. Três quedas em 2 min → espera 1 min entre as tentativas
+        (o Ubuntu com defeito não fica religando sem parar) e o escudinho mostra o motivo."""
+        if self.fim: return
+        saiu = self.proc is None or self.proc.poll() is not None
+        mudo = not saiu and time.time() - self.desde > BATIDA_MAX and not self.vivo()
+        if not (saiu or mudo): self.motivo = ''; return
+        if mudo: self.motivo = 'sem batida há mais de %d s' % BATIDA_MAX; self.proc.terminate(); self.proc.wait(10)
+        else:
+            try: txt = open(self.erro, encoding='utf-8', errors='replace').read().replace('\0', '').strip().splitlines()
+            except Exception: txt = []
+            self.motivo = (txt[-1] if txt else 'o Ubuntu fechou o plantão') + (' (código %s)' % self.proc.returncode if self.proc else '')
+        agora = time.time(); self.quedas = [t for t in self.quedas if agora - t < 120] + [agora]
+        if len(self.quedas) > 3 and agora - self.quedas[-2] < 60: self.quedas.pop(); return   # espera a vez
+        self.liga()
+
+    def texto(self):
+        """o que o escudinho diz: primeiro se o plantão está vivo (a batida), depois a pausa, depois o que ele faz."""
+        if not self.vivo():
+            return 'Argus: parado — ' + self.motivo if self.motivo else 'Argus: ligando…'
+        e = self.batida(); p = {}
+        try:
+            with open(PAUSA, encoding='utf-8-sig') as f: p = json.load(f)
+        except FileNotFoundError: pass
+        except Exception: p = {'?': 1}
+        if e.get('fazendo'):
+            f = e['fazendo']; m = int((time.time() - float(f.get('desde', time.time()))) / 60)
+            return 'Argus: fazendo %s %s (%d min)' % (f.get('setor'), f.get('pedido', ''), m)
+        if p.get('so_conferir'): return 'Argus: de plantão (conferências pausadas; voz e gestos seguem)'
+        if p and not (p.get('ate') and p['ate'] < time.time()): return 'Argus: pausado'
+        return 'Argus: de plantão, esperando pedidos'
 
 
 def escreve(caminho, dado):
@@ -45,7 +116,7 @@ def escreve(caminho, dado):
 
 
 def instalar():
-    """copia o ícone para a pasta do Argus e põe um arquivo .pyw na pasta Inicializar do Windows (o Windows abre .pyw com o
+    """copia o escudinho para a pasta do Argus e põe um arquivo .pyw na pasta Inicializar do Windows (o Windows abre .pyw com o
     pythonw): sem atalho feito por script, sem tarefa agendada, sem PowerShell."""
     os.makedirs(CASA, exist_ok=True)
     shutil.copy2(os.path.abspath(__file__), os.path.join(CASA, 'icone.pyw'))
@@ -59,7 +130,7 @@ def instalar():
 
 
 def um_so():
-    """um ícone só: se já há um aberto (trava com nome no Windows), este sai sem fazer nada."""
+    """um escudinho só: se já há um aberto (trava com nome no Windows), este sai sem fazer nada."""
     import ctypes
     k = ctypes.windll.kernel32
     um_so.trava = k.CreateMutexW(None, False, 'Local\\ArgusPlantaoIcone')
@@ -71,6 +142,7 @@ def icone():
     import pystray
     from PIL import Image, ImageDraw
     os.makedirs(os.path.join(CAIXA, 'pedidos'), exist_ok=True)
+    pl = Plantao(); pl.liga(tirar_outros=True)
     # um escudo simples desenhado aqui (sem baixar nada)
     img = Image.new('RGBA', (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     d.polygon([(32, 4), (58, 14), (54, 40), (32, 60), (10, 40), (6, 14)], fill=(64, 120, 200, 255), outline=(255, 255, 255, 255))
@@ -80,13 +152,10 @@ def icone():
     def pausar_1h(_i=None, _m=None): t = int(time.time()); escreve(PAUSA, {'desde': t, 'ate': t + 3600})
     def continuar(_i=None, _m=None):
         if os.path.exists(PAUSA): os.remove(PAUSA)
-        liga_argus()
     def conferir(i, _m=None):
         # resposta NA HORA (dono 02/12: sem ela, clicou duas vezes). Quem garante que um pedido igual não roda duas vezes é
         # o plantão (plantao.uma); aqui só se escolhe a frase, olhando o que o Argus já faz e o que já espera na fila.
-        try:
-            with open(ESTADO, encoding='utf-8-sig') as f: faz = (json.load(f).get('fazendo') or {})
-        except Exception: faz = {}
+        faz = pl.batida().get('fazendo') or {}
         espera = []
         for n in os.listdir(os.path.join(CAIXA, 'pedidos')):
             try:
@@ -98,10 +167,10 @@ def icone():
         escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'setor': 'app', 'modo': 'rapida', 'pedido_por': 'dono (ícone)'})
         i.notify('Pedido recebido. O Argus começa a conferir o app em alguns segundos.', 'Argus')
     def abrir(_i=None, _m=None): os.startfile(CAIXA)
-    def desligar(i, _m=None): wsl('pkill -f "venv/bin/python work/argus/plantao/plantao.py$"'); i.stop()
+    def desligar(i, _m=None): pl.para(); i.stop()   # o escudinho fecha e o plantão para junto (o trabalho do Windows fecha com ele)
 
     menu = pystray.Menu(
-        pystray.MenuItem(lambda _i: estado_texto(), None, enabled=False),
+        pystray.MenuItem(lambda _i: pl.texto(), None, enabled=False),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem('Pausar', pausar), pystray.MenuItem('Pausar por 1 hora', pausar_1h), pystray.MenuItem('Continuar', continuar),
         pystray.Menu.SEPARATOR,
@@ -113,9 +182,9 @@ def icone():
     def vigia(i):
         i.visible = True
         while True:
-            t = estado_texto(); i.title = t[:63]; i.update_menu(); time.sleep(5)
-    liga_argus()
-    import threading
+            try: pl.vigia(); t = pl.texto(); i.title = t[:127]; i.update_menu()
+            except Exception: pass
+            time.sleep(5)
     ic.run(setup=lambda i: threading.Thread(target=vigia, args=(i,), daemon=True).start())
 
 

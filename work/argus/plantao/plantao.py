@@ -11,7 +11,7 @@
 # conferido é o do pedido e o Argus é sempre o novo, nunca o Argus velho que o commit X carregava.
 #   python3 work/argus/plantao/plantao.py            (o laço: o ícone liga isto no Ubuntu do WSL)
 #   python3 work/argus/plantao/plantao.py uma        (faz os pedidos que estão na caixa e sai)
-import os, sys, json, time, glob, shutil, subprocess, socket
+import os, sys, json, time, glob, shutil, subprocess, socket, threading
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
 CFG = os.path.join(os.path.expanduser('~'), '.argus', 'plantao.json')
 def cfg():
@@ -30,10 +30,28 @@ for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), e
 def git(*a, cwd=R): return subprocess.run(['git', '-C', cwd] + list(a), capture_output=True, text=True)
 
 
+AGORA, _BATE = {'fazendo': None}, threading.Lock()
+
+
 def batida(fazendo=None, extra=None):
-    """O estado do plantão na caixa (o ícone e as sessões leem): vivo, o que faz, pausado."""
-    e = {'vivo': time.time(), 'pc': socket.gethostname(), 'fazendo': fazendo, 'pausado': P.pausado()} | (extra or {})
-    tmp = os.path.join(CX, '.estado.tmp'); json.dump(e, open(tmp, 'w'), ensure_ascii=False); os.replace(tmp, os.path.join(CX, 'estado.json'))
+    """O estado do plantão na caixa (o escudinho e as sessões leem): vivo, o que faz, pausado. Muda o que ele faz e bate na hora."""
+    with _BATE: AGORA.clear(); AGORA.update({'fazendo': fazendo} | (extra or {}))
+    bate()
+
+
+def bate():
+    with _BATE:
+        e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado()} | AGORA
+        tmp = os.path.join(CX, '.estado.tmp'); json.dump(e, open(tmp, 'w'), ensure_ascii=False); os.replace(tmp, os.path.join(CX, 'estado.json'))
+
+
+def coracao():
+    """a batida a cada 10 s enquanto o processo vive, também no meio de um pedido longo: o escudinho sabe que 60 s sem batida
+    é plantão parado (e religa), e nunca confunde "trabalhando" com "morto" (dono 03/12 19:50)."""
+    while True:
+        time.sleep(10)
+        try: bate()
+        except Exception: pass
 
 
 def prepara(commit):
@@ -210,6 +228,7 @@ if __name__ == '__main__':
     try: fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: sys.exit(0)
     print('Argus de plantão · caixa:', CX, flush=True)
+    threading.Thread(target=coracao, daemon=True).start()
     ultima = 0
     while True:
         if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo

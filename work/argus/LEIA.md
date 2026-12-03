@@ -194,6 +194,12 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
 - A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), plantao/icone.pyw (ícone ao lado do relógio, Python comum — o de PowerShell foi barrado pelo Kaspersky em 02/12: Pausar · Pausar por
   1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar), plantao/instalar-argus.bat + instalar_wsl.sh (dois cliques).
+  ESCUDINHO = PLANTÃO (dono 03/12 19:50): o escudinho é o ÚNICO jeito de ligar o plantão (sobe com o Windows; ao abrir tira
+  qualquer outro plantão). Sem janela nenhuma. O wsl.exe do plantão mora num "trabalho" do Windows que fecha com o escudinho:
+  fechou o escudinho (ou ele morreu) = o plantão para. O plantão bate no estado.json a cada 10 s, também no meio de um pedido;
+  60 s sem batida ou o plantão saiu = o escudinho religa na hora (três quedas em 2 min: uma tentativa por minuto) e diz
+  "Argus: parado — <motivo>", nunca "pausado". Causa (03/12 19:38): um atualizar-argus.bat ligou um 2º plantão numa janela
+  minimizada do WSL; o dono a fechou e o escudinho seguia dizendo "pausado" (olhava a pausa antes da batida).
   A caixa de entrada, por enquanto, é a pasta D:\Argus\caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
   pausa.json; estado.json). A da nuvem de testes espera a sessão NUVEM (as regras são dela, regra 1b). O commit pedido é montado numa
   pasta própria (git worktree) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/plantao.py = a pausa.
