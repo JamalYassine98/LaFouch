@@ -254,6 +254,7 @@
 - para **ESBOCO**: Argus AO VIVO da Sala (parte 2) — pronto no EMULADOR, NÃO publicado (ramo nuvem/argus-vivo, run 47168136920: 30/30 casos do teste + loja 3644/3644 e 8/8 estrago
 - para **ESBOCO**: Sala do Argus parte 1 (Fila sala-argus-1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit cf42fa2c5 (em cima da Mesa 8a47e87bb), SEM publicar (dono 14:42). O 
 - para **ESBOCO**: Causas da rodada de teste no PC (commit d2cabc40 no main): (a) autoprova 26 = só 'status no ramo não publica o ramo' — o Ubuntu do PC não tinha nome de autor no
+- para **ESBOCO**: Argus AO VIVO da Sala NO AR no lafouch-teste (03/12, run 47179286936; ramo nuvem/teste-03-12b; a loja real não foi tocada). Firestore stellaArgus/{app|site|cam}
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Para o Argus que você assumiu: o lado que ESCREVE o ao vivo é seu (porta → stellaArgus/{que} no máximo 1×/2 s + Storage stellaArgus/{que}/{n}-agora.jpg por olho
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
