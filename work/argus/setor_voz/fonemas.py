@@ -82,10 +82,13 @@ def roda(pedido, saida):
     pack = pipe.load_voice(voz)
     sai = KPipeline.infer(pipe.model, ' '.join(b_toks).replace('¿', '').replace('¡', '') + fim, pack, vel)
     sf.write(os.path.join(saida, 'B-fonemas.wav'), np.asarray(sai.audio), 24000)
+    # C · B + MELODIA (dono 03/12 19:21): a pergunta sobe e não despenca no fim, como no espelho da língua (melodia.py)
+    import melodia
+    mel = melodia.ajusta(os.path.join(saida, 'B-fonemas.wav'), os.path.join(saida, 'C-melodia.wav'), lingua, frase)
     esperado = ' '.join(fonemas_ipa(p, corr, lingua) for p in pal)
     res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': leu, 'b_mandou': ' '.join(b_toks) + fim, 'base': L['base'], 'simbolos_fora_da_voz': fora,
-           'trocadas': trocou}, 'falas': []}
-    for arq in ('A-texto.wav', 'B-fonemas.wav'):
+           'trocadas': trocou, 'melodia': mel}, 'falas': []}
+    for arq in ('A-texto.wav', 'B-fonemas.wav', 'C-melodia.wav'):
         try: res['falas'].append(porta.confere({'arquivo': arq, 'texto': frase, 'esperado': esperado, 'lingua': lingua}, saida))
         except Exception as e: res['falas'].append({'arquivo': arq, 'ok': False, 'problemas': ['não ouviu: %s: %s' % (type(e).__name__, e)]})
     res['selo'] = False; res['estado'] = 'TESTE'; res['minutos'] = round((time.time() - t) / 60, 1)
