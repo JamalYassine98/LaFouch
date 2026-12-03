@@ -251,6 +251,7 @@
 - para **ESBOCO**: Argus AO VIVO da Sala (parte 2) — pronto no EMULADOR, NÃO publicado (ramo nuvem/argus-vivo, run 47168136920: 30/30 casos do teste + loja 3644/3644 e 8/8 estrago
 - para **ESBOCO**: Sala do Argus parte 1 (Fila sala-argus-1) IMPLEMENTADA no ramo app/atualiza-ao-vivo, commit cf42fa2c5 (em cima da Mesa 8a47e87bb), SEM publicar (dono 14:42). O 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC**: Para o Argus que você assumiu: o lado que ESCREVE o ao vivo é seu (porta → stellaArgus/{que} no máximo 1×/2 s + Storage stellaArgus/{que}/{n}-agora.jpg por olho
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
