@@ -68,7 +68,7 @@ if(location.search.includes("central=1")){document.body.classList.add("central")
 <div class="m ent"><img src="img/argus.jpg"><div><b>Argus → Titan</b>Conferido. Lançada duas vezes.</div></div>
 <div class="m"><img src="img/titan.jpg"><div><b>Titan</b>Era isso, senhor: a venda entrou duas vezes. Posso desfazer a repetida?</div></div>
 </div>
-<form class="cx entra"><span class="ph">Fale ou escreva</span><button type="button" class="mic" aria-label="Segure para falar"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i-env" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></form>
+<div class="cx"><span class="ph">Fale com a Stella…</span><span class="bt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="bt env"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
 <script>if(location.search.includes("conv")){document.body.classList.add("conv","chat","chat2","semtopo")}
 if(location.search.includes("semtopo")){document.body.classList.add("semtopo")}if(location.search.includes("chat")){document.body.classList.add("chat")}if(location.search.includes("chat=2")){document.body.classList.add("chat2");document.querySelector(".cx .ph").textContent="Titan, o que houve no caixa?"}</script>
 <div class="nota">esboço · cada dado vai do robô à mesa, a mesa toma a cor dele e o passa à Stella, que o compila · um de cada vez</div>
@@ -130,7 +130,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
 proj.position.y = TOPO + 0.03; cena.add(proj);
 const lente = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.95, blending: ADD }));
 lente.rotation.x = -Math.PI / 2; lente.position.y = TOPO + 0.065; cena.add(lente);
-const CENTRO = new THREE.Vector3(0, 2.55, 0);   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
+const CENTRO = new THREE.Vector3(0, +(new URLSearchParams(location.search).get('alto') || 3.6), 0);   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
 const ALT = CENTRO.y - TOPO;
 const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
   uniforms: { t: { value: 0 }, c: { value: AZUL } },
@@ -390,10 +390,10 @@ window.reuniao = async function(t){
   const ease=x=>x<=0?0:x>=1?1:(1-Math.cos(Math.PI*x))/2, vis=(a,b)=>ease((t-a)/.4)*(1-ease((t-b)/.4));
   // a frase sendo escrita e o envio
   const frase='Titan, o que houve no caixa?', ph=document.querySelector('.cx .ph');
-  const esc=t>=1&&t<2.4;if(esc){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}else{ph.textContent='Fale ou escreva';ph.style.color=''}
-  document.querySelector('.cx .mic').classList.toggle('env',esc);
+  const esc=t>=1&&t<2.4;if(esc){ph.textContent=frase.slice(0,Math.round(frase.length*(t-1)/1.2));ph.style.color='var(--fg)'}else{ph.textContent='Fale com a Stella…';ph.style.color=''}
+  
   let eu=document.getElementById('eu2');if(!eu){eu=document.createElement('div');eu.id='eu2';eu.className='eu2';eu.textContent=frase;document.body.appendChild(eu)}
-  {const e0=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id==='titan'),tx=+e0.dataset.tx,ty=+e0.dataset.ty+40,u=ease((t-2.5)/1.1);eu.style.right='auto';eu.style.bottom='auto';eu.style.left=(390-24-eu.offsetWidth+(tx-(390-24-eu.offsetWidth/2))*u)+'px';eu.style.top=((844-24-48-12-eu.offsetHeight)+(ty-(844-24-48-12-eu.offsetHeight))*u)+'px';eu.style.opacity=t<2.4?0:(1-ease((t-3.2)/.5));eu.style.transform=`scale(${1-0.5*u})`}
+  {const e0=[...document.querySelectorAll('.rot')].find(x=>x.dataset.id==='titan'),tx=+e0.dataset.tx,ty=+e0.dataset.ty+40,u=ease((t-2.5)/1.1);eu.style.right='auto';eu.style.bottom='auto';eu.style.left=(390-24-eu.offsetWidth+(tx-(390-24-eu.offsetWidth/2))*u)+'px';eu.style.top=((844-40-48-12-eu.offsetHeight)+(ty-(844-40-48-12-eu.offsetHeight))*u)+'px';eu.style.opacity=t<2.4?0:(1-ease((t-3.2)/.5));eu.style.transform=`scale(${1-0.5*u})`}
   const F=[ // quem, de, até, texto, para
     ['titan',4.6,7.4,'O caixa de ontem não fecha por G$ 25.000. Vou pedir ao Argus.',''],
     ['titan',7.6,9.6,'Argus, confere a venda das 17:40?','argus'],
