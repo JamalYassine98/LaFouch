@@ -69,3 +69,15 @@ a sessão só trabalha enquanto conversa com o dono. O robô do dono na mesma sa
 mentira). 3. APP: a linha, a janela, a faixa, o condutor e o plugin da foto. 4. Primeira rodada com o dono, medindo leituras e tempo.
 
 Testado no simulador (claro e escuro; endereço do teste e do oficial). NÃO testado: aparelho real, tablet, PC, as 3 letras.
+
+## O CONTRATO DA SALA (fixado pela ESBOCO 03/12 17:43 — APP e NUVEM fazem ao mesmo tempo em cima dele)
+Firestore do lafouch-teste (REST, como o resto do app):
+- `salas/{codigo}` (o aparelho cria): `{ uid, criada: hora do servidor, vence: criada + 3600 s, estado: "esperando"|"ligada"|"parada"|"terminada", versao: APP_BUILD, passo: n, total: N, agora: "nome da tela", difs: n }` — o app atualiza `passo`, `total`, `agora`, `difs` e `estado` (é o que a faixa e a janela mostram).
+- `salas/{codigo}/ordens/{n}` (a sessão escreve; n = 1, 2, 3… em ordem, com zeros à esquerda: `0001`): `{ n, faz, ...argumentos, criada }`.
+  Vocabulário FECHADO (o resto é recusado com `erro: "fora do vocabulário"`; nunca `eval`):
+  `{faz:"aba", n}` · `{faz:"view", id}` · `{faz:"toca", nome, k?:0}` · `{faz:"rola", y}` · `{faz:"digita", campo, texto}` · `{faz:"espera", ms}` (máx. 10000) · `{faz:"coleta", modo:"retrato"}` · `{faz:"foto"}` · `{faz:"fim", total, difs}`.
+- `salas/{codigo}/respostas/{n}` (o aparelho escreve, o mesmo n da ordem): `{ n, ok: true|false, erro?, tela: S.view, coleta?: {…o que o Argus coleta hoje (retrato.COLETA)…}, foto?: "salas/{codigo}/fotos/{n}.jpg", ms }`.
+- Fotos: Storage do teste `salas/{codigo}/fotos/{n}.jpg` (JPEG ≤ 400 KB).
+- O app lê as ordens novas a cada 2 s (a partir da última respondida) só enquanto `estado` = "ligada"; "Parar o teste" = `estado: "parada"` (a sessão vê e para).
+- Login: o aparelho usa o login anônimo do `relatorio.js`; a sessão entra pela função `salaEntra({codigo})` → `{ token, vence }` (marca `sala = codigo`). Sala "esperando" vira "ligada" na entrada da sessão.
+Até a NUVEM publicar as regras, a APP testa contra o EMULADOR do Firebase (work/argus/setor_nuvem), com uma sessão de mentira escrevendo as ordens.
