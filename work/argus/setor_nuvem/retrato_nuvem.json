@@ -61,7 +61,7 @@
   "stellaAprendizado": {"get": ["dono"], "list": ["dono"], "delete": ["dono"], "_nota": "cada robô escreve/lê só o próprio — testes da Stella"},
   "stellaMaquinas": {"get": ["dono"], "list": ["dono"], "_nota": "documento pc | nuvem: só o crachá daquela máquina escreve — testes da Stella"},
   "stellaEstudos": {"get": ["dono"], "list": ["dono"], "_nota": "só cria, pelo robô que estudou — testes da Stella"},
-  "stellaDigital": "fechada",
+  "stellaDigital": "fechada", "salas": "fechada", "salaBloqueio": "fechada",
   "argusColecaoNova": "fechada"
  }
 }

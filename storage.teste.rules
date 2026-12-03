@@ -12,6 +12,16 @@ service firebase.storage {
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
     }
+    match /salas/{c}/fotos/{arq} {
+      allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && arq.matches('^[0-9]{1,3}-[0-9]{1,2}[.]jpg$')
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && request.auth.token.get('sala', '') == c
+        && request.auth.token.get('ate', 0) > request.time.toMillis();
+    }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
       allow write: if request.auth != null && request.auth.token.get('robo', '') == 'argus'

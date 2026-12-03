@@ -3,7 +3,7 @@
 
 Um lugar só: quem edita, edita o firestore.rules (o da loja). Daqui saem:
   firestore.teste.rules = firestore.rules, com o UID do dono do projeto de teste, + SÓ os blocos do teste
-                          (relatórios do LaFouch Teste e o Argus AO VIVO da Sala, 03/12);
+                          (relatórios do LaFouch Teste, o Argus AO VIVO da Sala e a SALA do teste ao vivo, 03/12);
   storage.teste.rules   = tudo fechado, menos a foto da tela do relatório (só criar) e as fotos do aviso do Argus ao vivo.
 Nunca editar os .teste.rules à mão: o teste functions/teste-regras-teste.js falha se eles não forem o que este script monta.
 
@@ -63,6 +63,43 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
     }
 """
 
+# SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/argus/esbocos/teste-ao-vivo/): o app de teste
+# (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
+# com a marca sala=<código> e ate=vence. O aparelho só a sala dele; a sessão só a da marca; ninguém lista; nada depois de vence.
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo — o aparelho cria; a sessão entra pela porta salaEntra; tudo vence em 1 h
+    function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    function daSala(c) { return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis(); }
+    function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
+    function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
+    function viva(c) { return fim(sala(c)) > request.time; }
+    match /salas/{c} {
+      allow create: if c.matches('^[0-9]{6}$') && aparelho()
+        && request.resource.data.keys().hasOnly(['uid', 'criada', 'vence', 'estado'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.criada == request.time
+        && request.resource.data.vence is timestamp && request.resource.data.vence > request.time
+        && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando';
+      allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c));
+      allow update: if aparelho() && resource.data.uid == request.auth.uid && fim(resource.data) > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado']) && request.resource.data.estado == 'parada';
+      allow delete: if aparelho() && resource.data.uid == request.auth.uid;
+      match /ordens/{n} {
+        allow create: if n.matches('^[0-9]{1,3}$') && daSala(c) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['passos', 'quando', 'vence'])
+          && request.resource.data.passos is list && request.resource.data.passos.size() > 0 && request.resource.data.passos.size() <= 50
+          && request.resource.data.quando == request.time && request.resource.data.vence == sala(c).vence;
+        allow get, list: if aparelho() && sala(c).uid == request.auth.uid && viva(c);
+      }
+      match /respostas/{n} {
+        allow create: if n.matches('^[0-9]{1,3}$') && aparelho() && sala(c).uid == request.auth.uid && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['ordem', 'resumo', 'fotos', 'quando', 'vence'])
+          && request.resource.data.ordem is int && request.resource.data.resumo is map && request.resource.data.resumo.size() <= 30
+          && (!('fotos' in request.resource.data) || (request.resource.data.fotos is list && request.resource.data.fotos.size() <= 20))
+          && request.resource.data.quando == request.time && request.resource.data.vence == sala(c).vence;
+        allow get, list: if daSala(c) && viva(c);
+      }
+    }
+"""
+
 STORAGE = """rules_version = '2';
 // GERADO por tools/regras-teste.py — NÃO EDITAR À MÃO. Projeto lafouch-teste: tudo fechado, menos a foto da tela do
 // relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório) e as fotos do aviso
@@ -76,6 +113,16 @@ service firebase.storage {
         && arq.matches('^' + uid + '_[0-9]{6,7}_(1?[0-9])[.]jpg$')
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
+    }
+    match /salas/{c}/fotos/{arq} {
+      allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && arq.matches('^[0-9]{1,3}-[0-9]{1,2}[.]jpg$')
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && request.auth.token.get('sala', '') == c
+        && request.auth.token.get('ate', 0) > request.time.toMillis();
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';
@@ -103,7 +150,7 @@ def monta():
     if linhas[-1].strip() != '}' or linhas[-2].strip() != '}':
         raise SystemExit('firestore.rules: fim inesperado (esperava "  }" e "}")')
     corte = '\n'.join(linhas[:-2]) + '\n'
-    return CABECA + corte + RELATORIOS + ARGUS_VIVO + '  }\n}\n', STORAGE
+    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + '  }\n}\n', STORAGE
 
 
 def main():
@@ -113,7 +160,7 @@ def main():
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:
             raise SystemExit('regras de teste desatualizadas: ' + ', '.join(ruins) + ' — rode python3 tools/regras-teste.py')
-        print('regras de teste: iguais às reais + relatórios + Argus ao vivo')
+        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas')
         return
     for n, t in alvos.items():
         open(os.path.join(RAIZ, n), 'w', encoding='utf-8').write(t)

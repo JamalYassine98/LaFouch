@@ -990,6 +990,29 @@ exports.stellaPasse = post('stellaPasse', { cors: false, maxInstances: 2 }, asyn
   verifica: async (t) => (await googleId.verifyIdToken({ idToken: t, audience: urlFn('stellaPasse') })).getPayload(),
   criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
 }, b, process.env.GCLOUD_PROJECT, Date.now())));
+// SALA do teste ao vivo (Fila 123, 03/12): {codigo} → login curto da sessão com a marca sala=<código>. SÓ no projeto de teste.
+// A regra (bloqueio, vence, "ligada") mora no sala.js; aqui só o banco e o token do Firebase.
+const Sala = require('./sala');
+exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (req, res, b) => {
+  if (!Ambiente.TESTE) throw new Falha('so-teste', 403); // a sala só existe no lafouch-teste // a loja real não tem salas
+  const BLQ = fsx().doc('salaBloqueio/geral');
+  return res.json(await Sala.entra({
+    transacao: (fn) => fsx().runTransaction(async (t) => {
+      let liga = null, erros = null;
+      const bl = await t.get(BLQ);
+      const r = await fn({
+        bloqueio: async () => (bl.exists && Array.isArray(bl.data().erros) ? bl.data().erros : []),
+        sala: async (c) => { const d = await t.get(fsx().doc('salas/' + c)); if (!d.exists) return null; const x = d.data(); return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 }; },
+        marcaErro: (l) => { erros = l; },
+        liga: (c, agora) => { liga = [c, agora]; },
+      });
+      if (erros) t.set(BLQ, { erros: erros.slice(-20) });
+      if (liga) t.update(fsx().doc('salas/' + liga[0]), { estado: 'ligada', ligada: admin.firestore.Timestamp.fromMillis(liga[1]) });
+      return r;
+    }),
+    criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
+  }, b, Date.now()));
+});
 // comprovante: página do "Baixar comprovante" do e-mail — abre em qualquer aparelho, só com o id do pedido + o token certos
 const URL_COMP = urlFn('comprovante');
 exports.comprovante = onRequest({ region: REGIAO, cors: false, maxInstances: 3 }, async (req, res) => {

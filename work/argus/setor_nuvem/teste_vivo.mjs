@@ -1,11 +1,12 @@
 // ARGUS · setor NUVEM · as ÁREAS SÓ DO TESTE no emulador (03/12/2026): o Argus AO VIVO da Sala (stellaArgus, Firestore + fotos
-// no Storage) — só o crachá do Argus escreve, só o dono do TESTE lê. Roda sobre o firestore.teste.rules e o storage.teste.rules
+// no Storage) — só o crachá do Argus escreve, só o dono do TESTE lê — e a SALA do teste ao vivo (salas/, Fila 123): o aparelho só a
+// dele, a sessão só a da marca, ninguém lista, nada depois de 1 h. Roda sobre o firestore.teste.rules e o storage.teste.rules
 // GERADOS por tools/regras-teste.py. Fecha por padrão: erro do emulador ou resposta inesperada = FALHA.
 // Uso (dentro de "firebase emulators:exec --only firestore,storage"):
 //   node teste_vivo.mjs <firestore.teste.rules> <storage.teste.rules> <saida.json>
 import fs from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getBytes, deleteObject } from 'firebase/storage';
 
 const [, , ARQ_FS, ARQ_ST, SAIDA] = process.argv;
@@ -20,6 +21,12 @@ const P = {
   'argus na nuvem': { uid: 'robo-argus-nuvem', claims: { robo: 'argus', onde: 'nuvem', ate: FUT } },
   'argus vencido': { uid: 'robo-argus-pc', claims: { robo: 'argus', onde: 'pc', ate: Date.now() - 60e3 } },
   'semp no PC': { uid: 'robo-semp-pc', claims: { robo: 'semp', onde: 'pc', ate: FUT } },
+  // sala: o aparelho entra anônimo (o mesmo login do relatório); a sessão, com o login da porta salaEntra (marca sala + ate)
+  'aparelho': { uid: 'aparelho1', claims: { firebase: { sign_in_provider: 'anonymous' } } },
+  'outro aparelho': { uid: 'aparelho2', claims: { firebase: { sign_in_provider: 'anonymous' } } },
+  'sessão da sala': { uid: 'sala-123456', claims: { sala: '123456', ate: FUT } },
+  'sessão de outra sala': { uid: 'sala-654321', claims: { sala: '654321', ate: FUT } },
+  'sessão vencida': { uid: 'sala-123456', claims: { sala: '123456', ate: Date.now() - 60e3 } },
 };
 const env = await initializeTestEnvironment({
   projectId: 'demo-argus-teste',
@@ -34,6 +41,19 @@ const rod = (o) => Object.assign({ que: 'app', rodada: 'r-20261203-1450', feitas
 const jpg = (kb) => new Uint8Array(kb * 1024);
 const semFs = (id, dados) => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaArgus', id), dados));
 const semSt = (cam) => env.withSecurityRulesDisabled((c) => uploadBytes(ref(c.storage(), cam), jpg(5), { contentType: 'image/jpeg' }));
+// sala pronta (sem regras): estado e há quanto tempo foi criada; + ordem/resposta/foto se pedir
+const MIN = 60e3, AGORA = Date.now(), VENCE = (ha) => Timestamp.fromMillis(AGORA - ha + 60 * MIN); // uma hora-base só: ordem e sala com o MESMO vence
+const salaPronta = (estado, ha = 5 * MIN, mais = {}) => () => env.withSecurityRulesDisabled(async (c) => {
+  const f = c.firestore();
+  await setDoc(doc(f, 'salas', '123456'), { uid: 'aparelho1', criada: Timestamp.fromMillis(AGORA - ha), vence: VENCE(ha), estado });
+  if (mais.ordem) await setDoc(doc(f, 'salas', '123456', 'ordens', '1'), { passos: [{ toque: 'Caixa' }], quando: Timestamp.now(), vence: VENCE(ha) });
+  if (mais.resposta) await setDoc(doc(f, 'salas', '123456', 'respostas', '1'), { ordem: 1, resumo: { ok: true }, quando: Timestamp.now(), vence: VENCE(ha) });
+  if (mais.foto) await uploadBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'), jpg(5), { contentType: 'image/jpeg' });
+});
+const novaSala = (o) => Object.assign({ uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' }, o);
+const ordem = (o) => Object.assign({ passos: [{ toque: 'Caixa' }, { foto: 1 }], quando: serverTimestamp(), vence: VENCE(5 * MIN) }, o);
+const resposta = (o) => Object.assign({ ordem: 1, resumo: { ok: true, tela: 'Caixa' }, fotos: ['salas/123456/fotos/1-1.jpg'], quando: serverTimestamp(), vence: VENCE(5 * MIN) }, o);
+const S = (f) => doc(f, 'salas', '123456'), O = (f, n = '1') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = '1') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
   // Firestore: o estado da rodada
@@ -68,17 +88,78 @@ const CASOS = [
   ['st', 'cliente', 'cliente vê a foto', false, 'stellaArgus/app/2-agora.jpg', (c) => getBytes(ref(c.storage(), 'stellaArgus/app/2-agora.jpg'))],
   ['st', 'argus no PC', 'o Argus apaga a foto', false, 'stellaArgus/app/2-agora.jpg', (c) => deleteObject(ref(c.storage(), 'stellaArgus/app/2-agora.jpg'))],
   ['st', 'sem login', 'sem login grava foto no relatório de outro', false, null, (c) => uploadBytes(ref(c.storage(), 'relatorios/x/x_123456_1.jpg'), jpg(5), { contentType: 'image/jpeg' })],
+  // SALA (Fila 123): criar
+  ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
+  ['fs', 'aparelho', 'cria a sala no nome de outro aparelho', false, null, (c) => setDoc(S(c.firestore()), novaSala({ uid: 'aparelho2' }))],
+  ['fs', 'aparelho', 'cria a sala valendo 2 h', false, null, (c) => setDoc(S(c.firestore()), novaSala({ vence: Timestamp.fromMillis(Date.now() + 120 * MIN) }))],
+  ['fs', 'aparelho', 'cria a sala já ligada', false, null, (c) => setDoc(S(c.firestore()), novaSala({ estado: 'ligada' }))],
+  ['fs', 'aparelho', 'cria a sala com a hora dele (não a do servidor)', false, null, (c) => setDoc(S(c.firestore()), novaSala({ criada: Timestamp.fromMillis(Date.now() - 50 * MIN) }))],
+  ['fs', 'aparelho', 'código fora do padrão (6 números)', false, null, (c) => setDoc(doc(c.firestore(), 'salas', '12ab'), novaSala())],
+  ['fs', 'cliente', 'cliente com conta cria sala', false, null, (c) => setDoc(S(c.firestore()), novaSala({ uid: 'argusCliente1' }))],
+  ['fs', 'sessão da sala', 'a sessão cria a sala', false, null, (c) => setDoc(S(c.firestore()), novaSala({ uid: 'sala-123456' }))],
+  // SALA: ler (ninguém lista; nada depois de 1 h)
+  ['fs', 'aparelho', 'o aparelho lê a sala dele', true, salaPronta('ligada'), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'outro aparelho', 'outro aparelho lê a sala', false, salaPronta('ligada'), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'sessão da sala', 'a sessão lê a sala da marca', true, salaPronta('ligada'), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'sessão de outra sala', 'uma sala lê a outra', false, salaPronta('ligada'), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'sessão vencida', 'login da sessão vencido', false, salaPronta('ligada'), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'aparelho', 'sala de 61 min atrás não abre nem para o aparelho', false, salaPronta('ligada', 61 * MIN), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'sessão da sala', 'sala de 61 min atrás não abre para a sessão', false, salaPronta('ligada', 61 * MIN), (c) => getDoc(S(c.firestore()))],
+  ['fs', 'aparelho', 'o aparelho lista as salas', false, salaPronta('ligada'), (c) => getDocs(collection(c.firestore(), 'salas'))],
+  ['fs', 'dono do teste', 'o dono lista as salas', false, salaPronta('ligada'), (c) => getDocs(collection(c.firestore(), 'salas'))],
+  ['fs', 'sessão da sala', 'a sessão lê o bloqueio de códigos', false, null, (c) => getDoc(doc(c.firestore(), 'salaBloqueio', 'geral'))],
+  // SALA: mudar
+  ['fs', 'aparelho', 'o aparelho para a sala', true, salaPronta('ligada'), (c) => updateDoc(S(c.firestore()), { estado: 'parada' })],
+  ['fs', 'aparelho', 'o aparelho liga a sala sozinho (sem a porta)', false, salaPronta('esperando'), (c) => updateDoc(S(c.firestore()), { estado: 'ligada' })],
+  ['fs', 'sessão da sala', 'a sessão liga a sala sozinha (sem a porta)', false, salaPronta('esperando'), (c) => updateDoc(S(c.firestore()), { estado: 'ligada' })],
+  ['fs', 'aparelho', 'o aparelho estica a sala', false, salaPronta('ligada'), (c) => updateDoc(S(c.firestore()), { vence: Timestamp.fromMillis(Date.now() + 300 * MIN) })],
+  ['fs', 'aparelho', 'o aparelho apaga a sala dele', true, salaPronta('ligada'), (c) => deleteDoc(S(c.firestore()))],
+  ['fs', 'outro aparelho', 'outro aparelho apaga a sala', false, salaPronta('ligada'), (c) => deleteDoc(S(c.firestore()))],
+  // SALA: ordens (a sessão escreve, o aparelho lê)
+  ['fs', 'sessão da sala', 'a sessão manda uma ordem', true, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem())],
+  ['fs', 'sessão da sala', 'ordem antes de a sala ligar', false, salaPronta('esperando'), (c) => setDoc(O(c.firestore()), ordem())],
+  ['fs', 'sessão da sala', 'ordem em sala parada', false, salaPronta('parada'), (c) => setDoc(O(c.firestore()), ordem())],
+  ['fs', 'sessão da sala', 'ordem em sala de 61 min atrás', false, salaPronta('ligada', 61 * MIN), (c) => setDoc(O(c.firestore()), ordem({ vence: VENCE(61 * MIN) }))],
+  ['fs', 'sessão de outra sala', 'ordem numa sala que não é a da marca', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem())],
+  ['fs', 'sessão vencida', 'ordem com login vencido', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem())],
+  ['fs', 'aparelho', 'o aparelho escreve uma ordem', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem())],
+  ['fs', 'sessão da sala', 'ordem com mais de 50 passos', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem({ passos: Array.from({ length: 51 }, () => ({ toque: 'x' })) }))],
+  ['fs', 'sessão da sala', 'ordem com campo a mais', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem({ senha: 'x' }))],
+  ['fs', 'sessão da sala', 'ordem que vale mais que a sala', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem({ vence: Timestamp.fromMillis(Date.now() + 300 * MIN) }))],
+  ['fs', 'sessão da sala', 'a sessão muda uma ordem já mandada', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => setDoc(O(c.firestore()), ordem({ passos: [{ toque: 'Outro' }] }))],
+  ['fs', 'aparelho', 'o aparelho lê as ordens', true, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
+  ['fs', 'outro aparelho', 'outro aparelho lê as ordens', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDoc(O(c.firestore()))],
+  ['fs', 'aparelho', 'o aparelho apaga a ordem', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => deleteDoc(O(c.firestore()))],
+  // SALA: respostas (o aparelho escreve, a sessão lê)
+  ['fs', 'aparelho', 'o aparelho responde', true, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta())],
+  ['fs', 'outro aparelho', 'outro aparelho responde', false, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta())],
+  ['fs', 'sessão da sala', 'a sessão escreve uma resposta', false, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta())],
+  ['fs', 'aparelho', 'resposta em sala de 61 min atrás', false, salaPronta('ligada', 61 * MIN), (c) => setDoc(RS(c.firestore()), resposta({ vence: VENCE(61 * MIN) }))],
+  ['fs', 'aparelho', 'resposta com mais de 20 fotos', false, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta({ fotos: Array.from({ length: 21 }, (_, i) => 'f' + i) }))],
+  ['fs', 'sessão da sala', 'a sessão lê as respostas', true, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'respostas'))],
+  ['fs', 'sessão de outra sala', 'outra sala lê as respostas', false, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDoc(RS(c.firestore()))],
+  ['fs', 'aparelho', 'o aparelho lê as respostas', false, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDoc(RS(c.firestore()))],
+  // SALA: fotos no Storage
+  ['st', 'aparelho', 'o aparelho grava a foto da resposta', true, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'), jpg(30), { contentType: 'image/jpeg' })],
+  ['st', 'outro aparelho', 'outro aparelho grava foto na sala', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'), jpg(30), { contentType: 'image/jpeg' })],
+  ['st', 'aparelho', 'foto PNG na sala', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'), jpg(30), { contentType: 'image/png' })],
+  ['st', 'aparelho', 'foto de 500 KB na sala', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'), jpg(500), { contentType: 'image/jpeg' })],
+  ['st', 'aparelho', 'foto em sala de 61 min atrás', false, salaPronta('ligada', 61 * MIN), (c) => uploadBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'), jpg(30), { contentType: 'image/jpeg' })],
+  ['st', 'sessão da sala', 'a sessão vê a foto', true, salaPronta('ligada', 5 * MIN, { foto: 1 }), (c) => getBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'))],
+  ['st', 'sessão de outra sala', 'outra sala vê a foto', false, salaPronta('ligada', 5 * MIN, { foto: 1 }), (c) => getBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'))],
+  ['st', 'sessão vencida', 'login vencido vê a foto', false, salaPronta('ligada', 5 * MIN, { foto: 1 }), (c) => getBytes(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'))],
+  ['st', 'aparelho', 'o aparelho apaga a foto', false, salaPronta('ligada', 5 * MIN, { foto: 1 }), (c) => deleteObject(ref(c.storage(), 'salas/123456/fotos/1-1.jpg'))],
 ];
 const R = [];
 for (const [onde, quem, o_que, deve, sem, f] of CASOS) {
   await env.clearFirestore(); await env.clearStorage();
-  if (sem) { if (onde === 'fs') await semFs(...sem); else await semSt(sem); }
+  if (typeof sem === 'function') await sem(); else if (sem) { if (onde === 'fs') await semFs(...sem); else await semSt(sem); }
   try { await (deve ? assertSucceeds : assertFails)(f(ctx(P[quem]))); R.push([onde, quem, o_que, deve, true, '']); }
   catch (e) { R.push([onde, quem, o_que, deve, false, String(e && e.message || e).slice(0, 160)]); }
 }
 await env.cleanup();
 const ruins = R.filter((r) => !r[4]);
 for (const r of ruins) console.log('FALHA  ' + r[0] + ' · ' + r[1] + ' · ' + r[2] + (r[5] ? ' · ' + r[5] : ''));
-console.log('teste (Argus ao vivo): ' + (R.length - ruins.length) + '/' + R.length + ' como esperado');
+console.log('teste (Argus ao vivo + salas): ' + (R.length - ruins.length) + '/' + R.length + ' como esperado');
 fs.writeFileSync(SAIDA, JSON.stringify({ casos: R }, null, 1));
 process.exit(ruins.length ? 1 : 0);
