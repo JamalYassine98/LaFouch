@@ -90,10 +90,14 @@ def faz_voz(p, pid, saida):
 
 LP_WIN = '/mnt/d/Argus/ferramentas/liveportrait'
 PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
+GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
 def gesto_python(log):
-    """O python do LivePortrait no Windows (placa de vídeo). Na 1ª vez prepara o venv dele, sempre do mesmo jeito (passos fixos)."""
-    py = os.path.join(LP_WIN, 'venv', 'Scripts', 'python.exe')
-    if os.path.exists(py) and os.path.exists(os.path.join(LP_WIN, 'venv', 'pronto.txt')): return py
+    """O python do LivePortrait no Windows (placa de vídeo). Prepara o venv dele sempre do mesmo jeito (passos fixos);
+    o pronto.txt guarda a lista instalada: mudou a lista, instala de novo (o que já está instalado passa rápido)."""
+    py = os.path.join(LP_WIN, 'venv', 'Scripts', 'python.exe'); marca = os.path.join(LP_WIN, 'venv', 'pronto.txt')
+    req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')] + GESTO_EXTRA
+    lista = ' '.join(req)
+    if os.path.exists(py) and os.path.exists(marca) and open(marca).read().split('\n', 1)[-1] == lista: return py
     w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
     if not os.path.exists(py):
         subprocess.run([PY310, '-m', 'venv', w(os.path.join(LP_WIN, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -101,9 +105,8 @@ def gesto_python(log):
     subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
     # o torch com CUDA vem do índice do PyTorch; o resto (dependências) do PyPI de sempre
     subprocess.run(pip + ['torch==2.6.0', 'torchvision==0.21.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124'], stdout=log, stderr=subprocess.STDOUT, check=True)
-    req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')]
-    subprocess.run(pip + req + ['onnxruntime-gpu==1.18.0'], stdout=log, stderr=subprocess.STDOUT, check=True)
-    open(os.path.join(LP_WIN, 'venv', 'pronto.txt'), 'w').write(time.strftime('%Y-%m-%d %H:%M:%S'))
+    subprocess.run(pip + req, stdout=log, stderr=subprocess.STDOUT, check=True)
+    open(marca, 'w').write(time.strftime('%Y-%m-%d %H:%M:%S') + '\n' + lista)
     return py
 
 
