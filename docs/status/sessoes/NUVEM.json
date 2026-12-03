@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "anotar --include-email no crachá do PC",
- "arquivos": [
-  "work/nuvem"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796321462.1588476,
+   "r": "crachá do PC confirmado pela sessão do PC; --include-email anotado"
+  },
   {
    "t": 1796321429.7409317,
    "r": "Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)"
@@ -40,10 +42,6 @@
   {
    "t": 1796226345.9908261,
    "r": "Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado."
-  },
-  {
-   "t": 1796223025.2198956,
-   "r": "Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado."
   }
  ],
  "leu": 1796321419.8172104

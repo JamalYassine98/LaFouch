@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | sala-argus-1 (Fila) sobre a Mesa fatia 1, sem publicar | src/40-formatos-venda.js, src/89a-sala-argus.js, src/97w-guardiao.js, src/99-render-persistencia.js, www/index.html, www/style.css |
-| NUVEM | anotar --include-email no crachá do PC | work/nuvem |
 
 ## Fila
 
@@ -262,6 +261,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 15:11 — NUVEM: crachá do PC confirmado pela sessão do PC; --include-email anotado
 - 03/12 15:10 — NUVEM: Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)
 - 03/12 14:42 — SITE: parada por ordem do dono (03/12 14:41): Argus novo antes de qualquer mudança; porta do 114 interrompida (comparador 6, sem selo); 114 e 115 guardados nos ramos -v2 do catalogo
 - 03/12 14:41 — ESBOCO: Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM
@@ -284,6 +284,5 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:50 — NUVEM: central da Stella aprovada e guardada (mapa, lista viva, memória, Fila stella-central)
 - 02/12 12:45 — NUVEM: Stella parte 1 (desenho): D1/D2/D3 do dono, visita só no celular do dono, ensinar no chat atual, pedido que mexe na loja só com a digital (12:16). Nada implementado.
-- 02/12 11:50 — NUVEM: Stella parte 1: esboço das regras e da função + uso diário medido (tools/medir-uso.py). Nada implementado.
 - 30/11 15:45 — SITE: porta completa do 114 parada depois do comparador (6 diferenças, sem selo) para a pausa da ESBOCO; 115 pronto no ramo site/115-base-visual, fotos em work/s429/115
 - 30/11 13:57 — RETRATOS: Parte C: 14 Projetos do app gravados (Mesa 112a ×3, Início Stella ×1, traço ×10), 0 diferenças × esboço, aprovados; pausa para a troca de nome da ESBOCO
