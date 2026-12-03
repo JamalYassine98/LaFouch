@@ -1,0 +1,237 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index c6c539a..f51671e 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -82,6 +82,7 @@
+     ['central', 'Central Stella'],
+     ['argus', 'Sala do Argus'],
+     ['argcam', 'Olho'],
++    ['argfotos', 'Fotos do aviso'],
+     ['ajustes', 'Ajustes']
+   ];
+ 
+diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
+index cd235d9..c2c66ec 100644
+--- a/src/89a-sala-argus.js
++++ b/src/89a-sala-argus.js
+@@ -16,7 +16,7 @@
+   function saMon(o, cls) {
+     var at = o.estado === 'at' || o.estado === 'al';
+     return '<button type="button" class="saMon' + (cls ? ' ' + cls : '') + (at ? ' at' : '') + '" data-act="saOlho" data-id="' + o.n + '" aria-label="Ampliar o ' + saNomeOlho(o.n) + '">' +
+-      '<span class="saTela">' + (o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '</span>') + '</span>' +
++      '<span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '</span>') + '</span>' +
+       '<span class="saEt"><i></i>' + saNomeOlho(o.n) + (o.tela ? ' · ' + esc(o.tela) : '') + '</span></button>';
+   }
+   var ICO_OLHO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+@@ -24,7 +24,7 @@
+     var el = $('v-argus');
+     if (!el || S.view !== 'argus') return;
+     var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
+-    var nums = r ? '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : 'nenhuma conferência agora';
++    var nums = r ? '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
+     var est = r ? (r.selo ? 'Selo dado' : 'Conferindo') : 'Em repouso';
+     var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
+     var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
+@@ -45,12 +45,39 @@
+     var el = $('v-argcam');
+     if (!el || S.view !== 'argcam') return;
+     var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
+-    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? 'conferindo · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
+-      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
+-    if (feitos.length || fila.length) {
++    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
++      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
++    var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
++    if (av) h += '<section class="saAv"><b>Atenção · conferi duas vezes</b><p>' + esc(av.texto || '') + '</p><div class="saTh">' +
++      [['agora', 'Agora'], ['aprovado', 'Aprovado']].map(function (x, i) { var u = saUrl(av.fotos && av.fotos[x[0]]); return '<button type="button" data-act="saFotos" data-id="' + i + '">' + (u ? '<img alt="" src="' + u + '">' : '') + '<span>' + x[1] + '</span></button>'; }).join('') + '</div></section>';
++    if (av) {} else if (feitos.length || fila.length) {
+       h += '<section class="saLst">' + feitos.map(function (f) { return '<div class="' + (f.res === 'falha' ? 'mau' : 'ok') + '"><span>' + esc(f.tela) + '</span><span>' + (f.res === 'falha' ? 'aviso' : 'conferida ✓') + '</span></div>'; }).join('') +
+         (o.tela ? '<div class="ag"><span>' + esc(o.tela) + '</span><span>conferindo</span></div>' : '') +
+         fila.map(function (t) { return '<div><span>' + esc(t) + '</span><span>na fila</span></div>'; }).join('') + '</section>';
+-    } else h += '<div class="note n-ok">' + (r ? 'nada para este olho nesta rodada' : 'quando o Argus conferir, aqui aparece o que este olho fez') + '</div>';
++    } else h += '<div class="note n-ok">' + (r ? 'nada para este olho nesta rodada' : saSemRodada()) + '</div>';
+     el.innerHTML = h;
+   }
++  // a zona tracejada do aviso, no lugar exato, por cima da foto (as medidas vêm em % da foto: t, h, l, r)
++  function saZona(n) {
++    var r = saRodada(), av = r && r.aviso && r.aviso.olho === n ? r.aviso : null, z = av && av.zona;
++    return z ? '<span class="saZona" style="top:' + z.t + '%;height:' + z.h + '%;left:' + z.l + '%;right:' + z.r + '%"></span>' : '';
++  }
++  // FOTOS DO AVISO (lugar ›, "‹ Olho N"): Uma de cada vez (desliza) | Comparar arrastando (a linha mostra agora × aprovado)
++  function renderArgFotos() {
++    var el = $('v-argfotos');
++    if (!el || S.view !== 'argfotos') return;
++    var r = saRodada(), av = r && r.aviso, k = S.saFt === 'cmp' ? 'cmp' : 'um', i = S.saFi ? 1 : 0;
++    if (!av) { el.innerHTML = '<div class="top"><div><h1>Fotos do aviso</h1></div></div><div class="note n-ok">o aviso já foi resolvido</div>'; return; }
++    var A = saUrl(av.fotos.agora), B = saUrl(av.fotos.aprovado), z = av.zona ? '<span class="saZona" style="top:' + av.zona.t + '%;height:' + av.zona.h + '%;left:' + av.zona.l + '%;right:' + av.zona.r + '%"></span>' : '';
++    var h = '<div class="top"><div><h1>Fotos do aviso</h1></div></div><div class="ctLados" role="tablist">' + [['um', 'Uma de cada vez'], ['cmp', 'Comparar arrastando']].map(function (x) {
++      return '<button type="button" class="seg' + (k === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (k === x[0]) + '" data-act="saFt" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
++    if (k === 'um') h += '<div class="saVf" data-act="saFi" data-id="' + (1 - i) + '"><span class="saIn"><img alt="" src="' + (i ? B : A) + '">' + z + '</span><span class="saEt2' + (i ? ' ok' : '') + '">' + (i ? 'Aprovado' : 'Agora') + '</span></div>' +
++      '<div class="saPts"><i class="' + (i ? '' : 'on') + '"></i><i class="' + (i ? 'on' : '') + '"></i></div>';
++    else h += '<div class="saVf saCmp" style="--x:' + (S.saFx || 60) + '%"><span class="saIn"><img alt="" src="' + A + '"><span class="saCima"><img alt="" src="' + B + '"></span>' + z + '</span><span class="saDv"><b>‹ ›</b></span><span class="saEt2">Agora | Aprovado</span></div>';
++    el.innerHTML = h;
++    var c = el.querySelector('.saCmp');
++    if (c) c.onpointerdown = function (e) {   // arrastar a linha: à esquerda a foto de agora, à direita o retrato aprovado
++      var move = function (ev) { var b = c.getBoundingClientRect(); S.saFx = Math.max(0, Math.min(100, Math.round(100 * (ev.clientX - b.left) / b.width))); c.style.setProperty('--x', S.saFx + '%'); };
++      c.setPointerCapture(e.pointerId); move(e); c.onpointermove = move; c.onpointerup = function () { c.onpointermove = null; };
++    };
++  }
+diff --git a/src/89b-sala-argus-vivo.js b/src/89b-sala-argus-vivo.js
+new file mode 100644
+index 0000000..59f8184
+--- /dev/null
++++ b/src/89b-sala-argus-vivo.js
+@@ -0,0 +1,70 @@
++  // A SALA DO ARGUS · PARTE 2, AO VIVO (dono 03/12 14:37–15:17; caminho da NUVEM, ramo nuvem/argus-vivo): enquanto a sala ou a
++  // câmera estão abertas, o app lê a rodada do Argus a cada 2 s — Firestore stellaArgus/{app|site|cam} (um documento por frente,
++  // sempre substituído) — e as fotos de cada olho no Storage stellaArgus/{que}/{n}-agora.jpg e {n}-aprovado.jpg. Só existe no
++  // LaFouch Teste (CANAL.nuvem = lafouch-teste) e só o dono lê (o login dele em Ajustes › Cópias e nuvem). Nada é inventado: sem
++  // rodada, a sala diz que não há conferência; sem login, diz como entrar. O mesmo caminho da nuvem do app (97-nuvem: nvApi, nvToken).
++  var SA_FRENTES = ['app', 'site', 'cam'], SA_VIVO = { t: 0, docs: {}, fotos: {}, erro: '' }, SA_BUCKET = 'lafouch-teste.firebasestorage.app';
++  // o valor do Firestore (REST) → o valor do JavaScript
++  function fsV(v) {
++    if (!v) return null;
++    if ('stringValue' in v) return v.stringValue;
++    if ('integerValue' in v) return +v.integerValue;
++    if ('doubleValue' in v) return +v.doubleValue;
++    if ('booleanValue' in v) return !!v.booleanValue;
++    if ('timestampValue' in v) return Date.parse(v.timestampValue);
++    if ('mapValue' in v) return fsMapa(v.mapValue.fields);
++    if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsV);
++    return null;
++  }
++  function fsMapa(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = fsV(f[k]); }); return o; }
++  function saAberta() { return S.view === 'argus' || S.view === 'argcam' || S.view === 'argfotos'; }
++  // a frente que a sala mostra: a que está rodando agora; se nenhuma roda, a última que terminou
++  function saEscolhe() {
++    var L = SA_FRENTES.map(function (k) { return SA_VIVO.docs[k]; }).filter(Boolean);
++    var vivas = L.filter(function (r) { return !r.selo && r.feitas < r.total; });
++    return (vivas.length ? vivas : L).sort(function (a, b) { return (b.quando || 0) - (a.quando || 0); })[0] || null;
++  }
++  function saLe() {
++    if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return Promise.resolve();
++    return Promise.all(SA_FRENTES.map(function (k) {
++      return nvApi('GET', 'stellaArgus/' + k).then(function (j) { SA_VIVO.docs[k] = fsMapa(j.fields); }, function (e) { if (e && e.status === 404) delete SA_VIVO.docs[k]; else throw e; });
++    })).then(function () {
++      SA_VIVO.erro = '';
++      var r = saEscolhe(), antes = JSON.stringify(S.argusRodada || null);
++      S.argusRodada = r;
++      if (JSON.stringify(r) !== antes) { saFotos(r); if (saAberta()) render(); }
++    }, function () { SA_VIVO.erro = 'sem-nuvem'; });
++  }
++  // as fotos vêm com o login do dono (Storage do teste); cada caminho é baixado uma vez por versão da rodada (feitas + avisos)
++  function saFoto(caminho, versao) {
++    var k = caminho + '#' + versao, f = SA_VIVO.fotos[caminho];
++    if (f && f.k === k) return;
++    SA_VIVO.fotos[caminho] = { k: k, url: f ? f.url : '' };
++    nvToken().then(function (t) {
++      return fetch('https://firebasestorage.googleapis.com/v0/b/' + SA_BUCKET + '/o/' + encodeURIComponent(caminho) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } });
++    }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.blob(); }).then(function (b) {
++      var velho = SA_VIVO.fotos[caminho] && SA_VIVO.fotos[caminho].url;
++      SA_VIVO.fotos[caminho] = { k: k, url: URL.createObjectURL(b) };
++      if (velho) URL.revokeObjectURL(velho);
++      if (saAberta()) render();
++    }).catch(function () {});
++  }
++  function saFotos(r) {
++    if (!r) return;
++    var v = r.rodada + ':' + r.feitas + ':' + r.avisos;
++    (r.olhos || []).forEach(function (o) { if (o.tela) saFoto('stellaArgus/' + r.que + '/' + o.n + '-agora.jpg', v); });
++    if (r.aviso && r.aviso.fotos) { saFoto(r.aviso.fotos.agora, v); saFoto(r.aviso.fotos.aprovado, v); }
++  }
++  function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
++  function saFotoOlho(n) { var r = saRodada(); return r ? saUrl('stellaArgus/' + r.que + '/' + n + '-agora.jpg') : ''; }
++  // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
++  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
++  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
++  ['argus', 'argcam', 'argfotos'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
++  // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
++  function saSemRodada() {
++    if (!CANAL_NUVEM_TESTE) return 'o ao vivo do Argus é só do LaFouch Teste';
++    if (!S.nuvem.rt) return 'entre na nuvem em Ajustes para ver o Argus';
++    if (SA_VIVO.erro) return 'sem notícia da nuvem agora';
++    return 'nenhuma conferência agora';
++  }
+diff --git a/src/97w-guardiao.js b/src/97w-guardiao.js
+index 43573aa..6fe50dc 100644
+--- a/src/97w-guardiao.js
++++ b/src/97w-guardiao.js
+@@ -74,6 +74,10 @@
+   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
+   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
+   ACT.saPend = function () { S.saPend = !S.saPend; render(); };
++  // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
++  ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
++  ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
++  ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
+   // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
+   ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
+   // todas as conferências por assunto
+diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
+index 4c8459d..c117be4 100644
+--- a/src/99-render-persistencia.js
++++ b/src/99-render-persistencia.js
+@@ -57,6 +57,7 @@
+     renderCentral();
+     renderSalaArgus();
+     renderArgCam();
++    renderArgFotos();
+     renderDash();
+     renderCaixa();
+     renderDesp();
+diff --git a/www/index.html b/www/index.html
+index f9540df..62b7e8c 100644
+--- a/www/index.html
++++ b/www/index.html
+@@ -158,6 +158,7 @@
+   <div id="v-central" class="view" hidden></div>
+   <div id="v-argus" class="view" hidden></div>
+   <div id="v-argcam" class="view" hidden></div>
++  <div id="v-argfotos" class="view" hidden></div>
+   <div id="v-caixa" class="view"></div>
+   <div id="v-desp" class="view"></div>
+   <div id="v-fx" class="view"></div>
+diff --git a/www/style.css b/www/style.css
+index 94c8695..db74fcd 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3139,12 +3139,12 @@ p.cpE{margin:0 0 8px;font-size:14px}
+ 
+ /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
+    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
+-html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=argus],html[data-view=argcam]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+-html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=argus] body,html[data-view=argcam] body{background:var(--bg)}
++html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
++html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
+ /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
+-html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=central] #mainnav,html[data-view=argus] .top.logo-top,html[data-view=argus] #mainnav,html[data-view=argcam] .top.logo-top,html[data-view=argcam] #mainnav{display:none}
++html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=central] #mainnav,html[data-view=argus] .top.logo-top,html[data-view=argus] #mainnav,html[data-view=argcam] .top.logo-top,html[data-view=argcam] #mainnav,html[data-view=argfotos] .top.logo-top,html[data-view=argfotos] #mainnav{display:none}
+ html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
+-html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
++html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
+ .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
+ .ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
+ #v-central .lbl.ctUrg{color:var(--bad)}
+@@ -3165,7 +3165,7 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5
+ .saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
+ .saFila{display:flex;gap:8px;margin:0;overflow:hidden}.saTr{flex:none;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.saTr.on{color:var(--accent);border-color:var(--accent)}
+ .saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
+-.saQ{position:relative;height:168px;border-radius:16px;overflow:hidden;background:#12161a}
++.saQ{position:relative;height:156px;border-radius:16px;overflow:hidden;background:#12161a}
+ .saV{position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);mask-composite:intersect}
+ .saRec{position:absolute;left:8px;top:8px;background:#000b;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}.saRec i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+ .saEst{position:absolute;left:8px;bottom:8px;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;background:#000b;border:1px solid var(--accent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
+@@ -3184,3 +3184,13 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5
+ .saF[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPendL{margin-top:16px}
+ .saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
+ .saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}
++.saTela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
++.saZona{position:absolute;border:2px dashed var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
++.saAv{margin-top:16px;border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:16px;padding:8px 16px 16px;background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
++.saAv b{color:var(--warn);font-size:14px}.saAv p{font-size:13px;color:var(--mute);margin:4px 0 8px}
++.saTh{display:flex;gap:8px}.saTh button{position:relative;flex:1;height:64px;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0d1117;cursor:pointer}
++.saTh img{position:absolute;left:0;top:-90px;width:100%}.saTh span{position:absolute;left:0;right:0;bottom:0;background:#070b12dd;font-size:12px;font-weight:600;padding:4px 8px;text-align:left;color:var(--fg)}
++.saVf{position:relative;margin-top:16px;height:min(600px,70dvh);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1117;touch-action:none}
++.saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
++.saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
++.saEt2{position:absolute;left:8px;top:8px;background:#070b12dd;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--warn)}.saEt2.ok{color:var(--ok)}
