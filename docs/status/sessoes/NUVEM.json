@@ -1,7 +1,13 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella fatia 1 da nuvem: regras stella* + tabela de ações + provas no emulador (ramo nuvem/stella-f1)",
+ "arquivos": [
+  "firestore.rules",
+  "firestore.teste.rules",
+  "functions",
+  "work/argus/setor_nuvem",
+  "docs/NUVEM-COMO-FUNCIONA.md"
+ ],
  "ultimas": [
   {
    "t": 1796228781.4160657,

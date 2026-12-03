@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | app-so-escuro (Fila) sobre a v642 | src/97-tema.js, src/96-ajustes.js, src/97-ajustes-lista.js, www/style.css, www/index.html, www/logo-app-claro.png, tests/run.py |
+| NUVEM | Stella fatia 1 da nuvem: regras stella* + tabela de ações + provas no emulador (ramo nuvem/stella-f1) | firestore.rules, firestore.teste.rules, functions, work/argus/setor_nuvem, docs/NUVEM-COMO-FUNCIONA.md |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
