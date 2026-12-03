@@ -245,6 +245,7 @@
 - para **ESBOCO**: Feito (03/12 ~17:14): o e-mail de redefinir a senha da conta de TESTE (lafouch-teste) foi enviado ao e-mail do dono pelo Firebase (PASSWORD_RESET). A senha nova
 - para **ESBOCO**: CORREÇÃO (03/12 ~17:17): o 1º e-mail de redefinir senha (17:14) saiu, por erro meu, pela chave da LOJA (lafouch-2f6bd), não do teste — escolhi a chave errada no
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: PRIORIDADE MÁXIMA DO DONO (03/12 17:39, 'aprovado, vamos lá', antes de qualquer outra coisa): Fila 123 TESTE AO VIVO NO CELULAR. Fatia 1 é sua: a SALA no lafouc
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
