@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "publicar regras da Stella (fatia 1) no lafouch-teste; fatia 2: porta stellaPasse",
+ "arquivos": [
+  "work/nuvem"
+ ],
  "ultimas": [
   {
    "t": 1796306641.4083114,
@@ -44,5 +46,5 @@
    "r": "destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada."
   }
  ],
- "leu": 1796306619.5854418
+ "leu": 1796307994.859928
 }

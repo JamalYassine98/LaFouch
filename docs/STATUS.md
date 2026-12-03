@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | app-so-escuro (Fila) sobre a v642 | src/97-tema.js, src/96-ajustes.js, src/97-ajustes-lista.js, www/style.css, www/index.html, www/logo-app-claro.png, tests/run.py |
+| NUVEM | publicar regras da Stella (fatia 1) no lafouch-teste; fatia 2: porta stellaPasse | work/nuvem |
 | SITE | 114 + ícone do menu: porta completa até SELO DADO (nomes novos) | catalogo/index.html, catalogo/js/lf-site.js |
 
 ## Fila
