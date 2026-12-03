@@ -67,18 +67,18 @@ def roda(pedido, saida):
     else: fala = leu
     PONT = '¿¡.,?!;:'
     toks = fala.split()
-    nuas = [t.strip(PONT) for t in toks]
+    nuas = [tk.strip(PONT) for tk in toks]
     if len([t for t in nuas if t]) != len(pal): raise SystemExit('a fala juntou/separou palavras: %d sons para %d palavras' % (len([t for t in nuas if t]), len(pal)))
     trocou = {p: para_kokoro(corr[p.lower()]) for p in pal if p.lower() in corr}
     b_toks, i = [], 0
-    for t in toks:   # troca só o miolo da palavra; a pontuação grudada fica
-        nu = t.strip(PONT)
-        if not nu: b_toks.append(t); continue
+    for tk in toks:   # troca só o miolo da palavra; a pontuação grudada fica
+        nu = tk.strip(PONT)
+        if not nu: b_toks.append(tk); continue
         p = pal[i]; i += 1
-        b_toks.append(t.replace(nu, trocou[p]) if p in trocou else t)
+        b_toks.append(tk.replace(nu, trocou[p]) if p in trocou else tk)
     fim = ''
     vocab = getattr(pipe.model, 'vocab', {}) or {}
-    fora = sorted({c for t in b_toks for c in t if vocab and c not in vocab})
+    fora = sorted({c for tk in b_toks for c in tk if vocab and c not in vocab})
     pack = pipe.load_voice(voz)
     sai = KPipeline.infer(pipe.model, ' '.join(b_toks).replace('¿', '').replace('¡', '') + fim, pack, vel)
     sf.write(os.path.join(saida, 'B-fonemas.wav'), np.asarray(sai.audio), 24000)
