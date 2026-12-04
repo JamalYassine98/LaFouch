@@ -83,7 +83,10 @@ def confere(item, base):
     import numpy as np
     arq = item['arquivo'] if os.path.isabs(item['arquivo']) else os.path.join(base, item['arquivo'])
     r = {'arquivo': os.path.basename(arq), 'problemas': []}
-    # 1. sons
+    # 1. sons — o "esperado" sai do texto pelo mesmo caminho da geração (fonemas.py: dicionário + eSpeak), quando o pedido não traz
+    if not item.get('esperado'):
+        import fonemas; L_ = item.get('lingua', 'pt'); corr = fonemas.dicionario(L_)
+        item['esperado'] = ' '.join(fonemas.fonemas_ipa(w, corr, L_) for w in fonemas.palavras(item['texto']) if w not in '.,?!;:¿¡')
     palavras, rel = sons.medir(arq, item['esperado'], item.get('lingua', 'pt'), item.get('texto'))
     r['palavras'] = palavras; r['sons'] = rel
     r['nota_texto'] = round(texto_ok(item.get('texto', ''), palavras), 2) if item.get('texto') else None
