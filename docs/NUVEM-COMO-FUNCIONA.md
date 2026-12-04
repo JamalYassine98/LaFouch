@@ -23,6 +23,9 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   (emite, tenta burlar, simula o dia 7, roda o diário e confere saidas/; apaga tudo no fim). Loja real: só com OK ESBOCO e ordem do dono.
 - Configurar o teste sem o dono: depois da última rodada no Cloud Shell (18:25), a conta de publicação do TESTE ajusta as permissões do próprio
   teste; a NUVEM roda `configurar-teste.yml`. Na loja real, nada mudou (lá só o dono).
+- Login anônimo (03/12, Fila 123): ligado SÓ no lafouch-teste pelo `configurar-teste.yml` (o LaFouch Teste entra anônimo: relatório e sala).
+  Prova de fora `work/argus/setor_nuvem/login_anonimo.py`: o teste responde 200 e a loja real continua 400 ADMIN_ONLY_OPERATION.
+  Ela roda no fim do configurar-teste e no Argus nuvem. TTL de `salas.vence` também é ligado ali.
 
 ## PAUSA do dono (27/11 10:37) — guardado 28/11
 - O pacote NÃO publicado (cupom da loja sem furos, VIP só com e-mail, telefone completo com o país) saiu do main e está no ramo
