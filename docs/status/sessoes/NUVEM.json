@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 123 URGENTE: ligar login anônimo só no lafouch-teste + provas",
+ "arquivos": [
+  "tools/configura-publicar-nuvem.sh"
+ ],
  "ultimas": [
   {
    "t": 1796338762.2560313,
