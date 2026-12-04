@@ -12,7 +12,9 @@ for _f in ('espelho_es_py.json', 'espelho_es.json'):
     if os.path.exists(os.path.join(AQUI, _f)): ESPELHOS['es'] = json.load(open(os.path.join(AQUI, _f), encoding='utf-8')); break
 # O ACABAMENTO e a VOZ (dono 03/12 21:33): o perfil de qualidade (o mesmo jeito da Mochi, docs/MOCHI-VOZ.md §3)
 ACAB = {'silencio_comeco_ms': (0, 60), 'silencio_fim_ms': (30, 250), 'pico': (0.30, 0.60), 'lufs': (-20.5, -17.5)}
-VOZES = {'guardiao': os.path.join(AQUI, 'vozes', 'guardiao.wav')}   # a voz aprovada de cada robô (o Argus = o Guardião, dono 03/12 16:57)
+# as vozes: cada .wav de verdade/vozes/ (o Argus = o Guardião, dono 03/12 16:57; paraguaio-b0be = um paraguaio REAL do Common Voice (CC0),
+# o teste do dono 03/12 23:15: o robótico é da geração ou do timbre desenhado?)
+VOZES = {f[:-4]: os.path.join(AQUI, 'vozes', f) for f in sorted(os.listdir(os.path.join(AQUI, 'vozes'))) if f.endswith('.wav')}
 SEMELHANCA_MIN = 0.85                                                # por frase, como a Mochi (resemblyzer)
 _ENC = {}
 def semelhanca(arq, voz):
