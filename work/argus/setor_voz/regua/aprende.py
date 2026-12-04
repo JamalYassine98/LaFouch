@@ -47,7 +47,7 @@ def medidas_do_banco(lingua):
     out = []
     for pasta, c in bancos():
         if c.get('lingua', 'es') != lingua: continue
-        f = os.path.join(pasta, c['arquivo']); k = '%s|%d' % (f, os.path.getsize(f))
+        f = os.path.join(pasta, c['arquivo']); k = 'v2|%s|%d' % (f, os.path.getsize(f))   # v2 = com o s_centro_hz (muda a versão quando medidas.py mudar)
         if k not in cache: cache[k] = medidas.mede(f, c['texto'], lingua)['palavras']
         out.append((c, cache[k]))
     json.dump(cache, open(cache_f, 'w', encoding='utf-8'), ensure_ascii=False)
