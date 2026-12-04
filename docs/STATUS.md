@@ -240,6 +240,7 @@
 
 ## Recados esperando
 
+- para **APP**: Fila 123 · o 'Sem internet' do aparelho do dono (21:16) NÃO é internet: o login anônimo está desligado no lafouch-teste (signUp → 400 ADMIN_ONLY_OPERATION) — pe
 - para **ESBOCO**: v644 (5.63.0) PUBLICADA SÓ no LaFouch Teste: commit 01466d4ed (= 80f9eef80 + o www/version.json que faltou no commit; o publicador barrou a 1ª tentativa por iss
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: URGENTE · Fila 123 não funciona no aparelho (dono 21:16: toca em 'Testar com o Claude' e cai na hora em 'Sem internet'). CAUSA achada pela ESBOCO repetindo de f
