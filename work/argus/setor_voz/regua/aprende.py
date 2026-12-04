@@ -78,6 +78,9 @@ def aprende(lingua='es'):
             LIM[k] = [round(melhor[3], 3), round(melhor[4], 3)]
             LIM['escolha'][k] = {'corte': 'p%d–p%d' % (melhor[1], melhor[2]), 'acertos': melhor[5], 'falsos_alarmes': melhor[6]}
     json.dump(LIM, open(os.path.join(lugares.BANCO_PC, 'limites_humanos_%s.json' % lingua), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    try:   # o OUVIDO que aprende o que ouvir (ouvido.py): treina com o mesmo banco; dorme até ter exemplos
+        import ouvido; LIM['ouvido'] = ouvido.treina(lingua)
+    except Exception as e: LIM['ouvido'] = {'ativo': False, 'motivo': 'não treinou: %s: %s' % (type(e).__name__, str(e)[:120])}
     return LIM
 
 

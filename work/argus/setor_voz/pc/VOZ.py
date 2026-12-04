@@ -83,6 +83,8 @@ def ensinar():
     if not a: print('  não aprendeu:', (r.get('voz') or {}).get('falas')); return
     print('\n  A ferramenta aprendeu. O que ela usa agora para achar o robótico:')
     for n, e in a.get('escolha', {}).items(): print('   - %s: corte %s · acerta %d · alarmes falsos %d' % (n, e['corte'], e['acertos'], e['falsos_alarmes']))
+    o = a.get('ouvido') or {}
+    print('  O ouvido que aprende com o senhor: %s (palavras ruins %s · boas %s)' % ('LIGADO' if o.get('ativo') else (o.get('motivo') or 'dormindo'), o.get('palavras_ruins', '?'), o.get('palavras_boas', '?')))
 
 
 while True:

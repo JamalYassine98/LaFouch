@@ -163,5 +163,11 @@ def confere(item, base):
                     if isinstance(v, list) and isinstance(x, (int, float)) and not v[0] <= x <= v[1]:
                         r['problemas'].append('robótico em "%s": %s %.2f %s do humano (%.2f a %.2f)' % (w['palavra'], k, x, 'acima' if x > v[1] else 'abaixo', v[0], v[1]))
         except Exception as e: r['problemas'].append('medidas por palavra não feitas: %s: %s' % (type(e).__name__, str(e)[:100]))
+    # 7. O OUVIDO APRENDIDO (ouvido.py, dono 04/12 00:29): o padrão que o dono ensinou pelo banco de erros (só depois de acordar)
+    if item.get('texto'):
+        try:
+            import ouvido
+            for w, p in ouvido.julga(arq, item['texto'], item.get('lingua', 'pt')): r['problemas'].append('robótico em "%s": o ouvido aprendido com o dono (%.2f)' % (w, p))
+        except Exception as e: r['problemas'].append('ouvido aprendido não ouviu: %s' % type(e).__name__)
     r['ok'] = not r['problemas']
     return r
