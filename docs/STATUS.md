@@ -66,6 +66,7 @@
 - **124-vozes-da-stella** — IMPLEMENTAR — dono 04/12 00:24 ('só me ajuda a terminar isto'): partes 1+2 do super patch
 - **125-achados-inicio** — implementar
 - **125-bordas-inteiras** — IMPLEMENTAR — aprovado pelo dono 30/11 07:30 (bordas inteiras)
+- **125-sala-todas** — IMPLEMENTAR — PRIORIDADE do dono 04/12 01:14
 - **126-esfera-movimento** — implementar
 - **127-destacar-avaliacoes** — aprovado 30/11 11:32 — vai no 132 (APP) e no 122 (SITE); parte da nuvem: recado à NUVEM
 - **128-argus-parte-11** — implementar
