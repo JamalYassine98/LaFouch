@@ -29,8 +29,11 @@
     APK.msg = '';
     updRender();
     var caminho = 'apk/' + apkNome();
+    // a pasta 'apk' do cache é apagada (nada velho fica) e CRIADA de novo antes de baixar: no Android o downloadFile do Capacitor
+    // (Filesystem 6) abre o arquivo direto e não cria a pasta — o "recursive" dele não faz nada lá (03/12 23:56: ENOENT no LaFouch Teste)
     return P.Filesystem.rmdir({ path: 'apk', directory: 'CACHE', recursive: true }).catch(function () {})
-      .then(function () { return P.Filesystem.downloadFile({ url: APK.url, path: caminho, directory: 'CACHE', recursive: true }); })
+      .then(function () { return P.Filesystem.mkdir({ path: 'apk', directory: 'CACHE', recursive: true }); })
+      .then(function () { return P.Filesystem.downloadFile({ url: APK.url, path: caminho, directory: 'CACHE' }); })
       .then(function () { return P.Filesystem.stat({ path: caminho, directory: 'CACHE' }); })
       .then(function (s) {
         // nunca oferece arquivo cortado

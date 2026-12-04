@@ -5871,9 +5871,12 @@ async def main():
                   {'name': 'LaFouch-%d.apk' % rel['n'], 'size': rel['tam'], 'state': 'uploaded', 'browser_download_url': 'https://github.com/JamalYassine98/LaFouch/releases/download/apk/LaFouch-%d.apk' % rel['n']}]}, headers={'access-control-allow-origin': '*'})
             await pg.context.route(re.compile(r'api\.github\.com/repos/JamalYassine98/LaFouch/releases/tags/apk'), ghapi)
             await pg.evaluate("(n) => { window.__embn = n; }", EMBN)
-            got = await pg.evaluate("""async (tam) => { const L = window.__LF, w = ms => new Promise(r => setTimeout(r, ms)); const A = window.__apk, log = { baixou: [], instalou: [], tamReal: tam, arq: {} };
+            # 03/12 23:56 (LaFouch Teste): o download falhava com ENOENT — o downloadFile do Android não cria a pasta. O Filesystem falso
+            # agora faz como o do Android: sem a pasta 'apk', o arquivo não abre (a trava: o download só começa com a pasta criada).
+            got = await pg.evaluate("""async (tam) => { const L = window.__LF, w = ms => new Promise(r => setTimeout(r, ms)); const A = window.__apk, log = { baixou: [], instalou: [], tamReal: tam, arq: {}, pastas: {} };
               window.Capacitor = { isNativePlatform: () => true, Plugins: { CapacitorUpdater: { current: async () => ({ native: String(window.__embn) }) }, LfInstall: { instalar: async o => { log.instalou.push(o.nome); return { ok: true }; } }, Filesystem: {
-                downloadFile: async o => { log.baixou.push(o.url); log.arq[o.path] = log.tamReal; return { path: o.path }; }, stat: async o => { if (!(o.path in log.arq)) throw new Error('não existe'); return { size: log.arq[o.path] }; }, rmdir: async o => { log.arq = {}; } } } };
+                downloadFile: async o => { if (!log.pastas[o.path.split('/')[0]]) throw new Error('open failed: ENOENT (No such file or directory)'); log.baixou.push(o.url); log.arq[o.path] = log.tamReal; return { path: o.path }; },
+                mkdir: async o => { log.pastas[o.path] = 1; }, stat: async o => { if (!(o.path in log.arq)) throw new Error('não existe'); return { size: log.arq[o.path] }; }, rmdir: async o => { log.arq = {}; delete log.pastas[o.path]; } } } };
               const cel = t => Object.defineProperty(navigator, 'connection', { value: { type: t }, configurable: true });
               L.setView('ajustes'); await w(300);
               cel('wifi'); const r1 = await A.busca(false); const h1 = window.__upd.card();

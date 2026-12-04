@@ -1416,9 +1416,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 647;
+  var APP_BUILD = 648;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.66.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.67.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -28890,8 +28890,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     APK.msg = '';
     updRender();
     var caminho = 'apk/' + apkNome();
+    // a pasta 'apk' do cache é apagada (nada velho fica) e CRIADA de novo antes de baixar: no Android o downloadFile do Capacitor
+    // (Filesystem 6) abre o arquivo direto e não cria a pasta — o "recursive" dele não faz nada lá (03/12 23:56: ENOENT no LaFouch Teste)
     return P.Filesystem.rmdir({ path: 'apk', directory: 'CACHE', recursive: true }).catch(function () {})
-      .then(function () { return P.Filesystem.downloadFile({ url: APK.url, path: caminho, directory: 'CACHE', recursive: true }); })
+      .then(function () { return P.Filesystem.mkdir({ path: 'apk', directory: 'CACHE', recursive: true }); })
+      .then(function () { return P.Filesystem.downloadFile({ url: APK.url, path: caminho, directory: 'CACHE' }); })
       .then(function () { return P.Filesystem.stat({ path: caminho, directory: 'CACHE' }); })
       .then(function (s) {
         // nunca oferece arquivo cortado

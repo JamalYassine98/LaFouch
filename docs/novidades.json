@@ -1,8 +1,8 @@
 {
- "nome": "5.66.0",
+ "nome": "5.67.0",
  "notas": [
-  "Testar com o Claude (LaFouch Teste): o Claude agora pode pedir a FOTO da tela durante o teste (precisa do APK novo do Teste).",
-  "A janela do código fica aberta no toque e tem o ícone de copiar a mensagem pronta para o Claude."
+  "Atualização do app (LaFouch Teste): o APK novo volta a baixar — a pasta do download é criada antes.",
+  "Testar com o Claude: o Claude pode pedir a FOTO da tela (com o APK novo do Teste)."
  ],
- "build": 647
+ "build": 648
 }
