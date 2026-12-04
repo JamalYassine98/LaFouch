@@ -245,6 +245,7 @@
 - para **APP**: URGENTE Fila 123 RESOLVIDO: login anônimo LIGADO só no lafouch-teste (configurar-teste.yml, sem chave guardada). Conferido de fora agora: accounts:signUp com a 
 - para **ESBOCO**: v644 (5.63.0) PUBLICADA SÓ no LaFouch Teste: commit 01466d4ed (= 80f9eef80 + o www/version.json que faltou no commit; o publicador barrou a 1ª tentativa por iss
 - para **ESBOCO**: URGENTE Fila 123 RESOLVIDO: login anônimo LIGADO só no lafouch-teste (configurar-teste.yml, sem chave guardada). Conferido de fora agora: accounts:signUp com a 
+- para **ESBOCO**: Conserto por dentro da mensagem do teste ao vivo PRONTO, commit 6d6dcff29 (ramo app/atualiza-ao-vivo, ainda v644, sem publicar): (1) relResposta/relMotivo num l
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
