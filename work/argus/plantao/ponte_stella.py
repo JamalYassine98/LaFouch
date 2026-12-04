@@ -24,8 +24,14 @@ def cracha(robo):
     t = _TOK.get(robo)
     if t and t['ate'] > time.time() + 120: return t['id']
     sa = 'stella-pc@%s.iam.gserviceaccount.com' % PROJ; aud = 'https://%s-%s.cloudfunctions.net/stellaPasse' % (REG, PROJ)
-    prova = subprocess.run(['cmd.exe', '/c', 'gcloud', 'auth', 'print-identity-token', '--impersonate-service-account=' + sa, '--audiences=' + aud, '--include-email'],
-                           capture_output=True, text=True, timeout=120).stdout.strip().splitlines()[-1]
+    # o cmd.exe do Windows escreve na página de código dele (não UTF-8) e reclama da pasta do Ubuntu (UNC): roda a partir do C:
+    # e lê os bytes sem quebrar; a prova é a linha que começa com eyJ (o próprio token)
+    import re
+    r = subprocess.run(['cmd.exe', '/c', 'gcloud', 'auth', 'print-identity-token', '--impersonate-service-account=' + sa, '--audiences=' + aud, '--include-email'],
+                       capture_output=True, timeout=120, cwd='/mnt/c')
+    m = re.search(rb'eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+', r.stdout)
+    if not m: raise RuntimeError('o gcloud do Windows não deu a prova: ' + (r.stderr or r.stdout).decode('cp850', 'replace').strip()[-200:])
+    prova = m.group(0).decode()
     p = _http('POST', aud, {'robo': robo, 'token': prova})
     s = _http('POST', 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
     _TOK[robo] = {'id': s['idToken'], 'ate': time.time() + 3300}
@@ -130,6 +136,15 @@ def laco(CX, ff, log=print):
         except Exception: pass
     log('ponte da Stella ligada')
     while True:
+        try:   # a ponte se atualiza sozinha (o plantão traz o Argus novo a cada 5 min): cada volta usa o código de agora
+            import importlib, ponte_stella as P; guarda = P._TOK; importlib.reload(P); P._TOK.update(guarda)   # o crachá continua (não pede um novo a cada volta)
+            if P.ciclo is not ciclo: P.ciclo(CX, ff, log); time.sleep(15); continue
+        except Exception as e: log('ponte (recarregar): %s' % str(e)[:200])
+        ciclo(CX, ff, log); time.sleep(15)
+
+
+def ciclo(CX, ff, log):
+    if True:
         for robo in ROBOS_COM_VOZ:
             try:
                 tok = cracha(robo)
@@ -141,4 +156,3 @@ def laco(CX, ff, log=print):
                     except Exception as e:
                         responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo)); log('ponte falhou: %s' % e)
             except Exception as e: log('ponte (segue): %s' % str(e)[:200])
-        time.sleep(15)
