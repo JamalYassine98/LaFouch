@@ -1,0 +1,48 @@
+# Ferramenta de voz — desenho novo (ESBOCO 03/12 22:35; pedido do dono 22:25–22:29)
+UMA ferramenta, com divisões, como o Argus. Base: INVENTARIO-FERRAMENTA-VOZ.md.
+
+## Regra de ouro
+**A verdade é a voz humana.** Nenhuma medida usa a Mochi nem número inventado: cada mínimo sai de pessoas de verdade
+e só entra se concordar com o que o ouvido do dono já julgou (as PROVAS).
+
+## As divisões (work/argus/setor_voz/)
+```
+porta.py            entrada única: pedido → divisão certa → resultado com SELO ou SEM SELO (não mede nada)
+verdade/            COMO HUMANOS FALAM — preparado uma vez por língua, só lido depois
+  espelho_<lingua>.json   ritmo, pausas, "s", melodia de pergunta/afirmação (es = 61 paraguaios; pt = brasileiros a medir)
+  banco_<lingua>/         CADA PALAVRA dita por humanos: os sons ouvidos, a duração e a "impressão do som"
+  dicionario_<lingua>.json
+  prepara.py              monta espelho e banco a partir de gravações (o sotaque.py e o espelho_fala.py entram aqui)
+geracao/            TEXTO → VOZ DO GUARDIÃO, sem conserto depois
+  fonemas.py → kokoro (voz base) → troca.py (timbre do Guardião) → acabamento.py (−19 LUFS, pico 0,5)
+  desenho.py fica guardado (cria timbre novo só quando o dono pedir outra voz)
+regua/              SÓ MEDE, em 3 perguntas, cada uma num arquivo
+  o_que_diz.py      cada palavra: os sons batem com o que HUMANOS dizem (o banco), não só com o dicionário
+                    → aceita o que gente faz ("a ayudar a" com as vogais juntas); pega o "atá"
+  como_diz.py       a frase: velocidade, pausas, melodia × espelho humano; cada palavra: duração × banco
+  com_que_voz.py    timbre (semelhança com o Guardião aprovado) · limpeza (volume/pico) · naturalidade geral (UTMOS)
+                    · CADA PALAVRA comparada com a mesma palavra no banco humano: fora do que humanos fazem = robótico
+                    → é o que pega o "esfuerzo"
+escolha.py          gera N versões (velocidades), a régua mede todas, fica a que passa em tudo com a maior naturalidade;
+                    se nenhuma passa, diz ONDE falhou — nunca "conserta"
+provas/             os casos que o dono já julgou de ouvido; toda mudança na régua precisa acertar TODOS
+```
+
+## As provas (a régua tem que concordar com o ouvido do dono)
+| Caso | O dono disse | A régua precisa |
+|---|---|---|
+| escolhe-3 A | boa, mas "esfuerzo" robótico | marcar SÓ o "esfuerzo" |
+| es-8 × es-5 | es-8 robótica, es-5 melhor | es-5 acima da es-8 |
+| Mochi es7_007 | "atá" em vez de "acá", timbre estourado | reprovar "acá" e o timbre |
+| Mochi es7_002 | timbre estourado | reprovar o timbre; ACEITAR "a ayudar a" |
+| paraguaios reais | humanos | passar (a régua não reprova gente) |
+
+## Em partes (cada uma com o dono)
+1. **Arrumar sem mudar nada** — backup antes; mover cada peça para a sua divisão; mesmas notas antes e depois.
+2. **Provas** — os 5 casos acima viram teste automático (hoje a régua erra 2: "esfuerzo" e "a ayudar a").
+3. **Banco de palavras humanas (es)** — das falas dos 61 paraguaios: cada palavra com sons, duração e impressão do som.
+4. **Régua por palavra** — o_que_diz e com_que_voz contra o banco, até as 5 provas ficarem verdes.
+5. **Limpar** — sai o que o inventário marcou (prosodia, melodia, espelhos da Mochi/Argentina, pedaços, ultima_longa), com backup.
+6. **Português** — o mesmo caminho com vozes brasileiras humanas (a verdade do pt ainda é a Mochi).
+
+Selo da voz = régua inteira sem problema + as provas verdes. Não gera nada novo até a parte 4.
