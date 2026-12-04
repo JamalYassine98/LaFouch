@@ -96,6 +96,8 @@ def confere(item, base):
 
 def roda(pedido, saida):
     p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))
+    if p.get('natural'):   # soa humano? a nota de naturalidade (UTMOS) — dono 03/12 21:30 (natural.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import natural; return natural.roda(p, saida, base)
     if p.get('espelho'):   # o espelho (régua) das pessoas que ficaram na separação do sotaque (espelho_fala.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import espelho_fala; return espelho_fala.roda(p, saida, base)
     if p.get('sotaque'):   # separar o Paraguai do rio da Prata pelo "sh" do ll/y (dono 03/12 20:34; sotaque.py)
