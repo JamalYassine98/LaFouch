@@ -1,7 +1,11 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 123: mensagem honesta quando a nuvem recusa + Novo código (por dentro)",
+ "arquivos": [
+  "src/nucleo/relatorio.js",
+  "src/nucleo/teste-ao-vivo.js",
+  "tests/run.py"
+ ],
  "ultimas": [
   {
    "t": 1796343098.5973234,

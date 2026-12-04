@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Fila 123: mensagem honesta quando a nuvem recusa + Novo código (por dentro) | src/nucleo/relatorio.js, src/nucleo/teste-ao-vivo.js, tests/run.py |
 
 ## Fila
 
