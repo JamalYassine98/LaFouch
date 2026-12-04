@@ -139,9 +139,12 @@
     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
     return 'Desligado';
   }
+  // o ícone de COPIAR (dono 03/12 21:46): ao lado do número; copia a mensagem pronta para o Claude (traço 1,6, a família dos ícones)
+  var TV_COPIA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   function tvCorpo() {
     var cod = TV.codigo.slice(0, 3) + ' ' + TV.codigo.slice(3);
-    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCod">' + cod + '</div>' +
+    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCodL"><div class="tvCod">' + cod + '</div>' +
+      '<button type="button" class="tvCp" data-act="tvCopia" aria-label="Copiar para o Claude">' + TV_COPIA + '</button></div>' +
       '<p class="tvSub">Vale por ' + tvMin() + ' min · só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
       '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
@@ -295,10 +298,22 @@
       lfToast(m, 'erro');
     });
   }
+  function tvCopiaVelho(txt) { // o jeito antigo (WebView sem a área de transferência nova)
+    try { var c = document.createElement('textarea'); c.value = txt; c.setAttribute('readonly', ''); c.style.position = 'fixed'; c.style.opacity = '0'; document.body.appendChild(c); c.select(); var r = document.execCommand('copy'); c.remove(); return r; } catch (e) { return false; }
+  }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
     ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
+    // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
+    // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
+    ACT.tvCopia = function () {
+      var ate = new Date(TV.vence), hh = ('0' + ate.getHours()).slice(-2) + ':' + ('0' + ate.getMinutes()).slice(-2);
+      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + ' — vale até ' + hh + '.',
+        ok = function () { lfToast('Copiado: cole para o Claude', 'ok'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { tvCopiaVelho(txt) ? ok() : lfToast('Não deu para copiar: anote o número', 'erro'); });
+      else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
+    };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
     if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
   });
@@ -1383,9 +1398,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 645;
+  var APP_BUILD = 646;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.64.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.65.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -36483,7 +36498,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         pos(0, !REDUCED);
       });
     });
-    bk.onclick = api.fecha;
+    // TOCAR FORA = um toque que COMEÇA e termina fora (no fundo). A janela que abre ao SOLTAR o dedo (as linhas de Ajustes abrem no
+    // pointerup, por causa do arrastar para reordenar) recebia o "clique" automático do mesmo toque já em cima do fundo e fechava na
+    // hora (dono 03/12 21:43, "Testar com o Claude"). Vale para toda janela, num lugar só.
+    var bkToque = false;
+    bk.addEventListener('pointerdown', function (e) { bkToque = e.target === bk; });
+    bk.onclick = function (e) { var foi = bkToque; bkToque = false; if (foi && e.target === bk) api.fecha(); };
     // arrastar para baixo: só pela alça e pelo título (o resto da janela rola normal)
     var y0 = null,
       dy = 0,
@@ -36511,6 +36531,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     };
     jn.addEventListener('pointerup', solta);
     jn.addEventListener('pointercancel', solta);
+    jn.lfFecha = api.fecha; // quem fecha a janela de fora (Esc e o voltar: a folha única, 98z) chama o MESMO fecha — nunca um clique de mentira no fundo
     return api;
   }
   // Número que rola como contador quando muda (animação nova).
@@ -51689,7 +51710,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   var FU_FAIXA = 64, // altura da faixa de cima que arrasta
     FU_FECHA = 90, // quanto precisa descer para fechar
     FU_TIPOS = [
-      { s: '.ljJn', proprio: '.ljPuxa,.ljHd', f: function (e) { var b = e.previousElementSibling; if (b && b.classList.contains('ljBk')) b.click(); } },
+      { s: '.ljJn', proprio: '.ljPuxa,.ljHd', f: function (e) { if (e.lfFecha) e.lfFecha(); } },
       { s: '.lfa-ov:not(.lfa-full):not(.sai) > .lfa-sh', toque: 1, f: function (e) { lfaFecha(e.parentNode.id); } },
       { s: '.cxAcao.on', proprioDedo: '.cxPuxa', f: function () { ACT.cxfecha(); } },
       { s: '#v-fx .fjJn', toque: 1, f: function () { ACT.fjFecha(); } },

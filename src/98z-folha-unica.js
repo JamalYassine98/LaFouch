@@ -9,7 +9,7 @@
   var FU_FAIXA = 64, // altura da faixa de cima que arrasta
     FU_FECHA = 90, // quanto precisa descer para fechar
     FU_TIPOS = [
-      { s: '.ljJn', proprio: '.ljPuxa,.ljHd', f: function (e) { var b = e.previousElementSibling; if (b && b.classList.contains('ljBk')) b.click(); } },
+      { s: '.ljJn', proprio: '.ljPuxa,.ljHd', f: function (e) { if (e.lfFecha) e.lfFecha(); } },
       { s: '.lfa-ov:not(.lfa-full):not(.sai) > .lfa-sh', toque: 1, f: function (e) { lfaFecha(e.parentNode.id); } },
       { s: '.cxAcao.on', proprioDedo: '.cxPuxa', f: function () { ACT.cxfecha(); } },
       { s: '#v-fx .fjJn', toque: 1, f: function () { ACT.fjFecha(); } },

@@ -63,7 +63,12 @@
         pos(0, !REDUCED);
       });
     });
-    bk.onclick = api.fecha;
+    // TOCAR FORA = um toque que COMEÇA e termina fora (no fundo). A janela que abre ao SOLTAR o dedo (as linhas de Ajustes abrem no
+    // pointerup, por causa do arrastar para reordenar) recebia o "clique" automático do mesmo toque já em cima do fundo e fechava na
+    // hora (dono 03/12 21:43, "Testar com o Claude"). Vale para toda janela, num lugar só.
+    var bkToque = false;
+    bk.addEventListener('pointerdown', function (e) { bkToque = e.target === bk; });
+    bk.onclick = function (e) { var foi = bkToque; bkToque = false; if (foi && e.target === bk) api.fecha(); };
     // arrastar para baixo: só pela alça e pelo título (o resto da janela rola normal)
     var y0 = null,
       dy = 0,
@@ -91,6 +96,7 @@
     };
     jn.addEventListener('pointerup', solta);
     jn.addEventListener('pointercancel', solta);
+    jn.lfFecha = api.fecha; // quem fecha a janela de fora (Esc e o voltar: a folha única, 98z) chama o MESMO fecha — nunca um clique de mentira no fundo
     return api;
   }
   // Número que rola como contador quando muda (animação nova).

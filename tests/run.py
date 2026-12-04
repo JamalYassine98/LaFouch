@@ -1667,7 +1667,7 @@ async def main():
             tokok = await pg.evaluate("() => /^LF-[A-Z2-9]{4}$/.test(window.__LF.S.pedidos[0].tok)")
             await pg.locator('[data-act=pedprod]').first.click(); await pg.wait_for_timeout(300)
             jan = await pg.evaluate("() => [...document.querySelectorAll('.ljJn')].pop().innerText")  # S418 (115c): janela de baixo
-            await pg.evaluate("() => [...document.querySelectorAll('.ljBk')].pop().click()"); await pg.wait_for_timeout(450); await pg.locator('[data-act=pedav]').first.click(); await pg.wait_for_timeout(300)
+            await pg.evaluate("() => (b => { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); })([...document.querySelectorAll('.ljBk')].pop())"); await pg.wait_for_timeout(450); await pg.locator('[data-act=pedav]').first.click(); await pg.wait_for_timeout(300)
             r2 = await pg.evaluate("() => [window.__LF.S.pedidos[0].st, window.__LF.S.pedF]")
             await pg.evaluate("() => { const S = window.__LF.S; S.pedidos[0].st = 'pronto'; S.pedF = 'pronto'; S.pedSel = S.pedidos[0].id; window.__LF.render(); }")
             await pg.locator('[data-act=pedav]').first.click(); await pg.wait_for_timeout(300)
@@ -2466,6 +2466,44 @@ async def main():
             total += 1
             print(('  ok  ' if tv_ok else ' FALHA ') + 'teste ao vivo: a nuvem recusou ≠ sem internet (frase honesta, com o motivo e o código) e o mesmo "Novo código" nos dois')
             if not tv_ok: falhas.append('teste ao vivo: recusa × sem internet'); print('        veio', tv_res)
+            # 03/12 21:43 (aparelho do dono): a janela "Testar com o Claude" ABRIA E FECHAVA no mesmo toque — a linha de Ajustes abre no
+            # pointerup e o clique automático do mesmo toque caía no fundo da janela recém-aberta. Tocar fora = toque que COMEÇA no fundo
+            # (src/97-janela.js, toda janela). Prova com TOQUE DE VERDADE (touchscreen.tap, não ACT): aberta em 1 s e 3 s; tocar no fundo fecha.
+            # Junto (aprovado 21:59): o ícone de copiar ao lado do número (no eixo) copia a mensagem pronta e avisa "Copiado: cole para o Claude".
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 407, 'height': 832}, has_touch=True, is_mobile=True, service_workers='block')
+            # http:// não é endereço seguro: a área de transferência do navegador some; o teste a imita (o app usa a mesma writeText)
+            await ctx_r.add_init_script("try{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.__cp=t;return Promise.resolve()}}})}catch(e){}")
+            async def pega3(route, *_):
+                if 'accounts:signUp' in route.request.url: await route.fulfill(status=200, content_type='application/json', body=json.dumps({'localId': 'uidT', 'idToken': 'tok', 'refreshToken': 'rt', 'expiresIn': '3600'}))
+                elif ':commit' in route.request.url: await route.fulfill(status=200, content_type='application/json', body='{}')
+                else: await route.fulfill(status=200, content_type='application/json', body=json.dumps({'fields': {'estado': {'stringValue': 'esperando'}}}))
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), pega3)
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page(); er3 = []; pr.on('pageerror', lambda e: er3.append(str(e)))
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
+            await pr.evaluate("() => { __LF.ACT.view('ajustes'); }"); await pr.wait_for_timeout(500)
+            cx = await pr.evaluate("() => { const r = document.querySelector('[data-k=tv]'); r.scrollIntoView({ block: 'center' }); const b = r.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")
+            await pr.wait_for_timeout(300); await pr.touchscreen.tap(cx[0], cx[1])
+            abre = []
+            for t in (1000, 2000):
+                await pr.wait_for_timeout(t); abre.append(await pr.evaluate("() => !!document.querySelector('.tvJn .tvCod')"))
+            eixo = await pr.evaluate("""() => { const j = document.querySelector('.tvJn'); if (!j || !j.querySelector('.tvCp')) return null; const n = j.querySelector('.tvCod'), c = j.querySelector('.tvCp'), p = n.closest('.tvCodL');
+                const a = n.getBoundingClientRect(), b = c.getBoundingClientRect(), q = p.getBoundingClientRect();
+                return [Math.abs((a.left + a.width / 2) - (q.left + q.width / 2)) <= 1, Math.abs((a.top + a.height / 2) - (b.top + b.height / 2)) <= 1, Math.round(b.width), c.getAttribute('aria-label')]; }""")
+            cb = await pr.evaluate("() => { const e = document.querySelector('.tvJn .tvCp'); if (!e) return null; const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")
+            if cb: await pr.touchscreen.tap(cb[0], cb[1]); await pr.wait_for_timeout(600)
+            cop = await pr.evaluate("async () => [window.__cp || '', [...document.querySelectorAll('#lfToast')].map(e => e.textContent.trim()).filter(Boolean).join(' | ')]")
+            cod = await pr.evaluate("() => ((document.querySelector('.tvJn .tvCod') || {}).textContent || '').replace(/\\s/g, '')")
+            await pr.wait_for_timeout(400); await pr.touchscreen.tap(200, 60); await pr.wait_for_timeout(900)
+            fecha = await pr.evaluate("() => !document.querySelector('.tvJn')")
+            await ctx_r.close(); await bt.close()
+            cp_ok = (abre == [True, True] and bool(eixo) and eixo[:3] == [True, True, 44] and eixo[3] == 'Copiar para o Claude' and fecha
+                     and re.match(r'^Claude, entra no Teste ao vivo do LaFouch Teste \(v\d+\) com o código ' + re.escape(cod or 'x') + r' — vale até \d\d:\d\d\.$', cop[0] or '')
+                     and 'Copiado: cole para o Claude' in cop[1] and not er3)
+            total += 1
+            print(('  ok  ' if cp_ok else ' FALHA ') + 'janela de baixo: toque de verdade na linha abre e FICA aberta (1 s e 3 s); tocar no fundo fecha; o copiar ao lado do número (no eixo) copia a mensagem pronta')
+            if not cp_ok: falhas.append('janela abre e fecha / copiar'); print('        veio', abre, eixo, cop, cod, fecha, er3[:2])
 
             # Reserva do site no app: pagar/recusar/liberar chamam a função; entrega baixa o estoque e registra a venda sozinha
             pg = await pagina()
@@ -4781,7 +4819,7 @@ async def main():
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
               R.semLote = L.invParados().every(m => !(m.it && m.it.bulk));
               L.lfToast('teste', 'ok'); await w(50); L.lfJanela({ titulo: 'X', monta: c => { c.innerHTML = '<p>x</p>'; } }); await w(80);
-              R.toast = !document.getElementById('lfToast').classList.contains('on'); document.querySelector('.ljBk').click(); await w(500);
+              R.toast = !document.getElementById('lfToast').classList.contains('on'); (b => { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); })(document.querySelector('.ljBk')); await w(500);
               const V = L.cpVagas(), gr = V.filter(v => v.grau).map(v => parseFloat(v.grau));
               R.ordem = gr.every((g, i) => !i || g >= gr[i - 1]) && gr.length > 2;
               const msg = L.cpMensagem(V.filter(v => v.grau)).split('\\n').slice(1, -1).map(l => parseFloat(l.split('+')[1].replace(',', '.')));
@@ -5446,12 +5484,12 @@ async def main():
               document.getElementById('edTab2').click(); await w(500); document.getElementById('edTab1').click(); await w(500); R.push(q('.ljJn.edJn') === 1 && q('.ljBk') === 1 && q('#editModal') === 1);
               const antes = JSON.stringify(S.items);
               esc(); await w(700); R.push(S.qEdit === false && q('.ljJn') === 0);                                             // sem mudança: fecha direto
-              await abre(); document.querySelector('.ljBk').click(); await w(700); R.push(S.qEdit === false && q('.ljJn') === 0);
+              await abre(); (b => { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); })(document.querySelector('.ljBk')); await w(700); R.push(S.qEdit === false && q('.ljJn') === 0);
               await abre(); digita(); await w(200); esc(); await w(700);
               R.push(S.qEdit === true && q('.ljJn.edJn') === 1 && q('.ljJn.lfCf') === 1 && /Sair sem salvar\\?/.test(document.querySelector('.lfCf').innerText));  // com mudança: pergunta
               const bs = [...document.querySelectorAll('.lfCf button')]; R.push(bs.length === 2 && bs[0].textContent === 'Sair sem salvar' && bs[1].textContent === 'Voltar' && bs[1].getBoundingClientRect().top > bs[0].getBoundingClientRect().top);
               bs[1].click(); await w(700); R.push(q('.lfCf') === 0 && q('.ljJn.edJn') === 1 && document.getElementById('edCodigo').value === 'ZZTESTE1');
-              document.querySelector('.ljBk').click(); await w(700); document.querySelector('.lfCf .cf418B').click(); await w(900);
+              (b => { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.click(); })(document.querySelector('.ljBk')); await w(700); document.querySelector('.lfCf .cf418B').click(); await w(900);
               R.push(S.qEdit === false && q('.ljJn') === 0 && JSON.stringify(S.items) === antes);
               await abre(); digita(); await w(200); L.setView('inicio'); await w(800); R.push(S.qEdit === false && q('.ljJn') === 0 && S.view === 'inicio');
               return R; }""")

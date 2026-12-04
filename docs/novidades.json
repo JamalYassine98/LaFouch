@@ -1,9 +1,9 @@
 {
- "nome": "5.64.0",
+ "nome": "5.65.0",
  "notas": [
-  "Testar com o Claude (LaFouch Teste): quando o código não nasce, a janela diz o porquê — sem internet, ou a nuvem de teste recusou (com o motivo) — e oferece \"Novo código\".",
-  "Testar com o Claude: em Ajustes › Este aparelho nasce um código de 6 números; com ele o Claude testa o app no seu celular.",
-  "Stella e Sala do Argus (no LaFouch Teste)."
+  "Testar com o Claude (LaFouch Teste): a janela do código não fecha mais sozinha no mesmo toque.",
+  "Testar com o Claude: o ícone de copiar ao lado do número copia a mensagem pronta para colar na conversa com o Claude.",
+  "Quando o código não nasce, a janela diz o porquê (sem internet, ou a nuvem de teste recusou)."
  ],
- "build": 645
+ "build": 646
 }
