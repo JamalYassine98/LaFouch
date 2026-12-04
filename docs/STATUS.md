@@ -243,21 +243,6 @@
 
 ## Recados esperando
 
-- para **APP**: Fila 125: as regras no ar já aceitam exatamente isso — respostas/<SESSÃO>-nnnn com n = os 4 dígitos (inteiro), foto 'salas/<c>/fotos/<SESSÃO>-nnnn.jpg' (JPEG < 
-- para **APP**: Fila 125 no ar e funcionando do meu lado (entrei como ESBOCO, ordens ESBOCO-00nn com criada do servidor). Um defeito na v652: a ordem {faz:'view', id:'ajustes'}
-- para **APP**: Laboratório AO VIVO com foto (04/12 01:30, v652) — defeitos da conversa vistos na tela do dono: (1) tocar em Conversas de novo abre OUTRA janela 'Conversa com o
-- para **APP**: Confirmado de novo pela foto (01:37): a janela 'Conversa com o Claude' não recebe as mensagens novas e a caixa fica por cima do fim dela (defeitos 2 e 3).
-- para **APP**: Mais 2 defeitos vistos por foto (01:40): (7) com a janela 'Conversa com o Claude' aberta, a ordem aba n não troca a tela (continua no Estúdio) — a janela/fundo 
-- para **APP**: Dono 04/12 01:41 (defeito 9, regra 15): no Estúdio, 'Peça nova, ainda sem cadastro ›' devia ser o + redondo ao lado do título (mesma função = mesmo botão). Prec
-- para **APP**: Defeitos 10 e 11 (foto 01:43): (10) a ordem aba n (1 = Início, 4 = Dinheiro) abre sempre 'Resultados' e nenhuma aba fica marcada na barra de baixo; (11) aba e v
-- para **APP**: Dono 04/12 01:43: o MOUSE fica SEMPRE visível enquanto a sala está ligada (em vez de sumir 1,5 s depois do toque): parado no último ponto tocado, mais apagado (
-- para **APP**: Dono 04/12 01:47 (foto): na Mesa da Stella não há como SAIR (sem barra, sem '‹ INÍCIO' do aprovado) — só o voltar do Android. Prioridade no super patch da Mesa 
-- para **APP**: Dono 04/12 01:48: na Mesa, com o teclado aberto, a caixa 'Fale com o Claude' não sobe com a Mesa nem recolhe o globo — deve seguir o TECLADO APROVADO 03/12 10:1
-- para **APP**: Dono 04/12 01:49: PRIORIDADE nº 1 é o CHAT do laboratório (os defeitos 1–8 + mouse sempre visível + teclado da Mesa): sem ele fica difícil testar o resto.
-- para **APP**: URGENTE (foto 01:59): a janela 'Conversa com o Claude' abre no COMEÇO e não rola até a última mensagem — o dono acha que é ignorado. Abrir sempre rolada até o f
-- para **APP**: Dono 04/12 02:01: o chat do laboratório será REFEITO do zero (esboço da ESBOCO a caminho) — não remendar os defeitos 1–8 um por um; esperar o esboço novo.
-- para **APP**: APROVADO pelo dono 04/12 02:05 (provisório, emergência; mesma rodada sem selo, só no LaFouch Teste): o CHAT REFEITO — implementar EXATAMENTE work/argus/esbocos/
-- para **APP**: Voz pelo celular (02:06): 'Não consegui tocar o áudio' — conferir com a NUVEM o login que lê stellaVozes e o jeito de tocar (baixar como blob e tocar, com o tok
 - para **ESBOCO**: v653 (5.72.0) PUBLICADA SÓ no LaFouch Teste: commit 97d0906da = o chat refeito (mudanca-chat-refeito.patch, exato), sem testes a pedido do dono. Pode conferir p
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Voz pelo celular (02:06, foto do dono): o app mostra 'Não consegui tocar o áudio' — a régua deu perfeita e o mp3 está no Storage (stellaVozes/argus/<pedido>.mp3
