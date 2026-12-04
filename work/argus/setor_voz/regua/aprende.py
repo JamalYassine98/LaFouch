@@ -39,7 +39,7 @@ def ensina(d):
 
 def medidas_do_banco(lingua):
     import medidas
-    cache_f = os.path.join(lugares.BANCO_PC, 'medidas_cache.json'); cache = json.load(open(cache_f, encoding='utf-8')) if os.path.exists(cache_f) else {}
+    os.makedirs(lugares.BANCO_PC, exist_ok=True); cache_f = os.path.join(lugares.BANCO_PC, 'medidas_cache.json'); cache = json.load(open(cache_f, encoding='utf-8')) if os.path.exists(cache_f) else {}
     out = []
     for pasta, c in bancos():
         if c.get('lingua', 'es') != lingua: continue
