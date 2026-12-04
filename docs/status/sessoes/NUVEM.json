@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Voz: o celular tocar o áudio de stellaVozes (CORS do bucket de teste)",
- "arquivos": [
-  "tools/configura-publicar-nuvem.sh"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796361393.343201,
+   "r": "Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)"
+  },
   {
    "t": 1796358178.3189437,
    "r": "Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação"
@@ -40,10 +42,6 @@
   {
    "t": 1796321429.7409317,
    "r": "Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)"
-  },
-  {
-   "t": 1796310384.790223,
-   "r": "Stella fatias 1+2 no lafouch-teste (regras + stellaPasse no ar; emulador 3644/3644, 9/9; cupom 27/27); comandos da conta stella-pc entregues ao dono"
   }
  ],
  "leu": 1796360948.9257126
