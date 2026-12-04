@@ -100,7 +100,7 @@ def roda(pedido, saida):
     # A ÚLTIMA VOGAL DA PERGUNTA (estudo da Mochi, 03/12 20:10): na pergunta, a subida mora na última vogal ("esfuerz-O" sobe até +9),
     # e ela é longa e com voz. Sozinha, a voz encolhe e tira a voz dessa vogal (sem voz não há tom para subir). Uma regra: na frase que
     # termina em "?", a última vogal ganha o "longo" (ː).
-    if b_toks and b_toks[-1].endswith('?'):
+    if f.get('ultima_longa', True) and b_toks and b_toks[-1].endswith('?'):
         tk = b_toks[-1]; k = max(tk.rfind(v) for v in 'aeiouɛɔ')
         if k >= 0 and 'ː' not in tk[k:k + 2]: b_toks[-1] = tk[:k + 1] + 'ː' + tk[k + 1:]
     vocab = getattr(pipe.model, 'vocab', {}) or {}
@@ -119,6 +119,7 @@ def roda(pedido, saida):
         if i: au.append(pausa)
         au.append(np.asarray(KPipeline.infer(pipe.model, ' '.join(fr).replace('¿', '').replace('¡', ''), pack, vel).audio, dtype=np.float32))
     sf.write(os.path.join(saida, 'B-fonemas.wav'), np.concatenate(au), 24000)
+    if f.get('so_gerar'): return {'b': os.path.join(saida, 'B-fonemas.wav'), 'mandou': ' '.join(b_toks)}   # a ESCOLHA mede depois (escolhe.py)
     # C · B + MELODIA (dono 03/12 19:21): a pergunta sobe e não despenca no fim, como no espelho da língua (melodia.py)
     import melodia
     mel = melodia.ajusta(os.path.join(saida, 'B-fonemas.wav'), os.path.join(saida, 'C-melodia.wav'), lingua, frase)
