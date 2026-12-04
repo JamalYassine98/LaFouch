@@ -16,7 +16,25 @@ ESP = json.load(open(os.path.join(AQUI, 'espelho.json'), encoding='utf-8'))
 # um espelho por LÍNGUA (dono 03/12 19:15: "ajustar a régua para os tempos, fonemas e sotaque"): o português = locutor nativo (Rádio Câmara);
 # o espanhol latino = as 187 falas da Mochi ES aprovadas pelo dono (espelho_fala.py, com a MELODIA de pergunta e de afirmação)
 ESPELHOS = {'pt': ESP}
-if os.path.exists(os.path.join(AQUI, 'espelho_es.json')): ESPELHOS['es'] = json.load(open(os.path.join(AQUI, 'espelho_es.json'), encoding='utf-8'))
+# o espanhol = os HOMENS PARAGUAIOS (dono 03/12 21:06–21:33: "a régua baseada nos paraguaios"); a Mochi ES sai da régua
+for _f in ('espelho_es_py.json', 'espelho_es.json'):
+    if os.path.exists(os.path.join(AQUI, _f)): ESPELHOS['es'] = json.load(open(os.path.join(AQUI, _f), encoding='utf-8')); break
+# O ACABAMENTO e a VOZ (dono 03/12 21:33): o perfil de qualidade (o mesmo jeito da Mochi, docs/MOCHI-VOZ.md §3)
+ACAB = {'silencio_comeco_ms': (0, 60), 'silencio_fim_ms': (30, 250), 'pico': (0.30, 0.60), 'lufs': (-20.5, -17.5)}
+VOZES = {'guardiao': os.path.join(AQUI, 'vozes', 'guardiao.wav')}   # a voz aprovada de cada robô (o Argus = o Guardião, dono 03/12 16:57)
+SEMELHANCA_MIN = 0.85                                                # por frase, como a Mochi (resemblyzer)
+_ENC = {}
+def semelhanca(arq, voz):
+    """o quanto a fala é da MESMA voz aprovada (resemblyzer: 0 = outra pessoa, 1 = a mesma)"""
+    try: from resemblyzer import VoiceEncoder, preprocess_wav
+    except ImportError:
+        import subprocess
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'resemblyzer'], check=True)
+        from resemblyzer import VoiceEncoder, preprocess_wav
+    import numpy as np
+    if 'e' not in _ENC: _ENC['e'] = VoiceEncoder('cpu')
+    a = _ENC['e'].embed_utterance(preprocess_wav(arq)); b = _ENC['e'].embed_utterance(preprocess_wav(VOZES[voz]))
+    return round(float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))), 3)
 def faixa(lingua='pt'):
     """A FAIXA: o que a fala de referência faz (10%–90% do espelho), com folga onde a régua ainda é jovem."""
     E = ESPELHOS.get(lingua, ESP)
@@ -59,6 +77,7 @@ def marcas(rel):
 
 def confere(item, base):
     import librosa, sons, ritmo
+    import numpy as np
     arq = item['arquivo'] if os.path.isabs(item['arquivo']) else os.path.join(base, item['arquivo'])
     r = {'arquivo': os.path.basename(arq), 'problemas': []}
     # 1. sons
@@ -92,6 +111,36 @@ def confere(item, base):
         else:
             if m['sobe_st'] < P['sobe_st'][0]: r['problemas'].append('melodia de afirmação: a pergunta sobe %.1f semitons (referência %.1f–%.1f)' % (m['sobe_st'], P['sobe_st'][0], P['sobe_st'][2]))
             if m['cai_st'] > P['cai_st'][2]: r['problemas'].append('fim de afirmação: a pergunta cai %.1f semitons no fim (referência até %.1f)' % (m['cai_st'], P['cai_st'][2]))
+    # 5. ACABAMENTO: as pontas sem silêncio sobrando, o volume e o pico (sem estouro)
+    try:
+        import estudo
+        s_ = estudo.curvas(arq)[0]
+        fala = np.where(np.abs(y) > 0.02 * np.max(np.abs(y)))[0]
+        ac = {'silencio_comeco_ms': round(1000 * fala[0] / ritmo.SR), 'silencio_fim_ms': round(1000 * (len(y) - fala[-1]) / ritmo.SR)}
+        L_, pico = estudo.lufs(s_); ac['lufs'], ac['pico'] = L_, pico; r['acabamento'] = ac
+        for k, (lo, hi) in ACAB.items():
+            if not lo <= ac[k] <= hi: r['problemas'].append('acabamento: %s %s (perfil %s–%s)' % (k.replace('_', ' '), ac[k], lo, hi))
+    except Exception as e: r['problemas'].append('acabamento não medido: %s' % type(e).__name__)
+    # 6. É A VOZ CERTA? (semelhança com a voz aprovada do robô)
+    if item.get('voz') in VOZES:
+        try:
+            r['semelhanca'] = semelhanca(arq, item['voz'])
+            if r['semelhanca'] < SEMELHANCA_MIN: r['problemas'].append('voz diferente: semelhança %.2f com a voz aprovada (mínimo %.2f)' % (r['semelhanca'], SEMELHANCA_MIN))
+        except Exception as e: r['problemas'].append('semelhança não medida: %s' % type(e).__name__)
+    # 7. O TEMPO DE CADA SOM (quando há uma fala aprovada da MESMA frase): o alinhamento exato dos dois (estudo.alinha)
+    if item.get('referencia'):
+        try:
+            import estudo
+            ref = item['referencia'] if os.path.isabs(item['referencia']) else os.path.join(base, item['referencia'])
+            _, sa = estudo.alinha(librosa.load(arq, sr=16000)[0], item.get('texto', ''), item.get('lingua', 'pt'))
+            _, sr_ = estudo.alinha(librosa.load(ref, sr=16000)[0], item.get('texto', ''), item.get('lingua', 'pt'))
+            ta = sum(x['ms'] for x in sa[:-1]) or 1; tr = sum(x['ms'] for x in sr_[:-1]) or 1; fora = []
+            for x, z in zip(sa[:-1], sr_[:-1]):
+                alvo = z['ms'] * ta / tr
+                if abs(x['ms'] - alvo) > 40 and not 0.5 <= x['ms'] / max(alvo, 1) <= 2: fora.append('%s de "%s" %d ms (referência %d)' % (x['som'], x['palavra'], x['ms'], alvo))
+            r['tempos_fora'] = fora
+            for f_ in fora: r['problemas'].append('tempo: ' + f_)
+        except Exception as e: r['problemas'].append('tempo de cada som não medido: %s' % type(e).__name__)
     # 4. NATURALIDADE (UTMOS): gravação limpa e voz natural — abaixo do mínimo = soa robótico ou sujo
     try:
         import natural
