@@ -114,6 +114,8 @@
   }
   function tvRatoVai(x, y) { var r = tvRato(); r.classList.add('on'); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
   function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); clearTimeout(tvRatoToque.t); tvRatoToque.t = setTimeout(tvRatoSai, 1500); return tvPausa(REDUCED ? 0 : 200); }   // some 1,5 s depois do toque (não fica parado em cima da tela)
+  var TV_QUEM = '';
+  function tvRatoNome(s) { var b = tvRato().querySelector('b'); if (b) b.textContent = 'Claude' + (s ? ' · ' + s : ''); }
   function tvRatoSai() { if (TV_RATO) TV_RATO.classList.remove('on', 'toque'); }
   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   var TV_FAZ = {
@@ -143,7 +145,7 @@
     foto: function (o) {
       var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
       if (!F || !F.tela) throw new Error('foto ainda não: precisa do APK novo do Teste');
-      var cam = 'salas/' + TV.codigo + '/fotos/' + tvN4(o.n) + '.jpg';
+      var cam = 'salas/' + TV.codigo + '/fotos/' + (o.id || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
       return F.tela().then(function (r) {
         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
         // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
@@ -160,6 +162,7 @@
   };
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
+    if (f) tvRatoNome(o.sessao);
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
     return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
@@ -167,9 +170,14 @@
   }
   // "Agora: …" = o nome da tela, do mesmo jeito que o Argus a chama (o título visível; sem título, o nome interno)
   function tvTela() { tvArgus(); return window.__argus.titulo().replace(/ \[[^\]]*\]$/, '').trim() || S.view || ''; }
-  var tvLido = 0, tvVez = null, tvOcupado = false;
+  // LABORATÓRIO PARA TODAS AS SESSÕES (Fila 125, dono 04/12 01:12–01:14): o mesmo código vale para todas; cada sessão escreve as suas
+  // ordens como ordens/{SESSÃO}-{nnnn} (o prefixo é a sessão do login dela). O celular junta todas, por 'criada' (hora do servidor),
+  // e cumpre UMA por vez; a resposta leva o MESMO nome da ordem. Ordem antiga sem prefixo (0001…) continua valendo (sessão '').
+  var tvLido = {}, tvVez = null, tvOcupado = false;
+  function tvSessao(id) { var m = /^([A-Z]+)-\d{4}$/.exec(id); return m ? m[1] : ''; }
   function tvResponde(res) {
-    return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + tvN4(res.n), fields: tvCampos(res) }, currentDocument: { exists: false } }] });
+    var id = res.id; delete res.id;
+    return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + id, fields: tvCampos(res) }, currentDocument: { exists: false } }] });
   }
   function tvRonda() { // a cada 2 s, só enquanto a sala vive
     if (tvOcupado || !TV.codigo) return;
@@ -184,16 +192,19 @@
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
       tvLeMensagens(cod);
-      return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=50&orderBy=__name__').then(function (j) {
-        var ords = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; })
-          .filter(function (o) { return o.n > tvLido; }).sort(function (a, b) { return a.n - b.n; });
+      return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=300').then(function (j) {
+        var todas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); o.id = x.name.split('/').pop(); o.sessao = tvSessao(o.id); return o; });
+        var ords = todas.filter(function (o) { return !tvLido[o.id]; })
+          .sort(function (a, b) { return String(a.criada || '') < String(b.criada || '') ? -1 : String(a.criada || '') > String(b.criada || '') ? 1 : a.id < b.id ? -1 : 1; });
         var vai = Promise.resolve();
         ords.forEach(function (o) {
           vai = vai.then(function () {
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
-            tvMuda({ passo: o.n, total: Math.max(TV.total, o.faz === 'fim' && o.total ? o.total : o.n), agora: tvTela() });
+            var feitas = Object.keys(tvLido).length;
+            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvTela() });
+            TV_QUEM = o.sessao;   // o mouse e o balão dizem QUEM está mexendo
             return tvCumpre(o).then(function (res) {
-              var fim = res.fim; delete res.fim; tvLido = o.n;
+              var fim = res.fim; delete res.fim; tvLido[o.id] = 1; res.id = o.id;
               return tvResponde(res).then(function () {
                 if (fim) { tvPara(); tvMuda({ estado: 'terminado', difs: fim.difs, total: fim.total }); return tvPainel({ estado: 'terminada', passo: TV.passo, difs: TV.difs, total: TV.total }); }
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
@@ -239,11 +250,12 @@
     // some quando respondem; a resposta aparece em até 2 linhas com "…"; tocar abre a conversa toda numa janela de baixo
     var b = document.querySelector('#tvConversa .tvBaloes'); if (!b) return;
     var u = TV_MSG[TV_MSG.length - 1];
-    b.innerHTML = u ? '<p class="tvB ' + (u.de === 'claude' ? 'cl' : 'eu') + (u.erro ? ' err' : '') + '"><span>' + esc(u.texto) + (u.erro ? ' · não foi' : '') + '</span></p>' : '';
+    b.innerHTML = u ? '<p class="tvB ' + (u.de === 'claude' ? 'cl' : 'eu') + (u.erro ? ' err' : '') + '">' + tvQuem(u) + '<span>' + esc(u.texto) + (u.erro ? ' · não foi' : '') + '</span></p>' : '';
   }
+  function tvQuem(m) { return m.de === 'claude' && m.sessao ? '<small class="tvQuem">' + esc(m.sessao) + '</small>' : ''; } // a sessão em cima, pequeno
   function tvConversas() {
     lfJanela({ titulo: 'Conversa com o Claude', cls: 'tvJc', monta: function (corpo) {
-      corpo.innerHTML = TV_MSG.length ? TV_MSG.map(function (m) { return '<p class="tvB ' + (m.de === 'claude' ? 'cl' : 'eu') + '">' + esc(m.texto) + '</p>'; }).join('') :
+      corpo.innerHTML = TV_MSG.length ? TV_MSG.map(function (m) { return '<p class="tvB ' + (m.de === 'claude' ? 'cl' : 'eu') + '">' + tvQuem(m) + esc(m.texto) + '</p>'; }).join('') :
         '<p class="tvTx">Nenhuma mensagem ainda.</p>';
     } });
   }
@@ -257,7 +269,7 @@
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
   function tvNovaSala() {
     var velho = TV.codigo, cod = tvCodigo();
-    tvPara(); tvLido = 0; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
+    tvPara(); tvLido = {}; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
     tvMuda({ estado: 'esperando', codigo: cod, vence: Date.now() + 55 * 60000, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
     return tvCriaSala(cod).then(tvAnda, function (e) {
       var m = relMotivo(e, 'o código não nasceu');
@@ -276,7 +288,7 @@
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
     ACT.tvCopia = function () {
       var ate = new Date(TV.vence), hh = ('0' + ate.getHours()).slice(-2) + ':' + ('0' + ate.getMinutes()).slice(-2);
-      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + ' — vale até ' + hh + '.',
+      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + ' — vale até ' + hh + '. Vale para todas as sessões.',
         ok = function () { lfToast('Copiado: cole para o Claude', 'ok'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { tvCopiaVelho(txt) ? ok() : lfToast('Não deu para copiar: anote o número', 'erro'); });
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');

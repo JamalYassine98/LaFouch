@@ -184,6 +184,10 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Laboratório para todas as sessões (Fila 125, dono 04/12 01:14; work/argus/esbocos/sala-todas/COMO-FAZER.md)
+- O condutor lê `ordens/` de todas as sessões (`{SESSÃO}-{nnnn}`; as antigas `0001…` valem como sessão ''), ordena por `criada` (hora do servidor) e cumpre UMA por vez; a resposta e a foto levam o MESMO nome da ordem (`respostas/{id}`, `fotos/{id}.jpg`). `tvLido` = as ordens já cumpridas (por nome).
+- O mouse diz "Claude · <SESSÃO>" (`tvRatoNome`); o balão do Claude leva a sessão em cima, pequeno (`tvQuem`, `.tvQuem`). O copiar acrescenta "Vale para todas as sessões." Parar o teste para todas (a sala).
+
 ## Super patch (Fila 124, aprovado 04/12 00:24; montável work/argus/esbocos/super-patch/)
 - **Mouse do Claude** (`src/nucleo/teste-ao-vivo.js`): `toca` desliza um círculo "Claude" (28 px) até o botão, faz a onda e só então clica; `rola` arrasta e rola suave; "reduzir movimento" = sem deslizar nem onda; some quando a sala termina.
 - **Fale com o Claude**: com a sala ligada, a caixa (campo + enviar redondo 44 px) fica sobre a barra de baixo com os 3 últimos balões; envio = `salas/{código}/mensagens {de:'dono', texto, em}`; a ronda lê as `de:'claude'` novas. Regra da NUVEM ainda por fazer.

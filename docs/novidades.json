@@ -1,7 +1,7 @@
 {
- "nome": "5.70.0",
+ "nome": "5.71.0",
  "notas": [
-  "Testar com o Claude: a conversa como a dos robôs — Conversas, a sua mensagem fica até a resposta, recolhe num botão redondo com a bolinha de nova; o mouse some logo depois do toque."
+  "Testar com o Claude: o mesmo código vale para todas as sessões do Claude; o celular cumpre uma ordem por vez, e o mouse e os balões dizem quem está mexendo."
  ],
- "build": 651
+ "build": 652
 }
