@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | conserto por dentro: APK do Teste não baixava (pasta apk do cache) | src/97-atualiza-apk.js, tests/run.py, docs/APP-COMO-FUNCIONA.md |
 
 ## Fila
 
@@ -252,6 +251,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 04/12 00:04 — APP: v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641
 - 03/12 23:56 — PC: LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524
 - 03/12 23:53 — ESBOCO: 03/12 noite: Teste ao vivo · copiar aprovado (v646 publicada pela APP); sala OK; APK Teste 647 montado no PC (instalar para a foto). Voz: ferramenta em divisões, banco de erros + medidas + aprende.py (VOZ.bat); timbre do Argus decidido (argus.wav); Qwen clonando passou naturalidade 4,0; falta a medida do S relativa à própria voz.
 - 03/12 23:48 — PC: APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\Users\jamal\LaFouch-apks
@@ -276,4 +276,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 16:16 — PC: Argus ao vivo da Sala (quem escreve) no main 1b501c60: prova no emulador 12/12, login real ok; espera a NUVEM publicar as regras do teste
 - 03/12 16:02 — NUVEM: Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas
 - 03/12 15:42 — PC: Argus no PC: 2 causas consertadas (d2cabc40: autoprova sem autor do git; ffmpeg no venv); toques não travavam (2 itens lentos); 117 do comparador = quase todas o sino 12→1 (aprovado); selo adiado pelo dono 15:36
-- 03/12 15:14 — APP: sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2

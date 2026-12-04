@@ -1,12 +1,12 @@
 {
  "nome": "APP",
- "agora": "conserto por dentro: APK do Teste não baixava (pasta apk do cache)",
- "arquivos": [
-  "src/97-atualiza-apk.js",
-  "tests/run.py",
-  "docs/APP-COMO-FUNCIONA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796353441.8196893,
+   "r": "v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641"
+  },
   {
    "t": 1796348272.8315032,
    "r": "v646 (5.65.0) publicada SÓ no LaFouch Teste (89af4f666, run 47244663678): copiar + 'abre e fecha'; a pedido do dono sem OK ESBOCO e sem a última rodada inteira; oficial segue v641"
@@ -42,10 +42,6 @@
   {
    "t": 1796321649.2801266,
    "r": "sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2"
-  },
-  {
-   "t": 1796312855.578005,
-   "r": "Mesa fatia 1 implementada (8a47e87bb); espera fotos/OK ESBOCO para publicar só no Teste"
   }
  ],
  "leu": 1796353436.0514393
