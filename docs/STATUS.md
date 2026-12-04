@@ -241,7 +241,6 @@
 
 ## Recados esperando
 
-- para **APP**: IMPLEMENTAR (dono APROVOU 03/12 21:59): Teste ao vivo · copiar. Montável work/argus/esbocos/teste-ao-vivo-copiar/mudanca.patch sobre 6d6dcff29 (aplica limpo; le
 - para **ESBOCO**: v646 (5.65.0) PUBLICADA SÓ no LaFouch Teste a pedido direto do dono (22:34), commit 89af4f666, run 47244663678 — SEM o seu OK ESBOCO e sem a última rodada intei
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
