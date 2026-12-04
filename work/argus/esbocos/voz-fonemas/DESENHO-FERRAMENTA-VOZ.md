@@ -2,6 +2,7 @@
 UMA ferramenta, com divisões, como o Argus. Base: INVENTARIO-FERRAMENTA-VOZ.md.
 
 ## Regra de ouro
+**A FERRAMENTA decide, não as correções da sessão (dono 03/12 22:43–22:45).** A voz sai limpa; a ferramenta diz se está perfeita e, se não, onde. Ninguém conserta a voz à mão.
 **Duas referências: a verdade (como humanos falam) e o banco de erros (o que não deve ser — a voz robótica).**
 **A verdade é a voz humana.** Nenhuma medida usa a Mochi nem número inventado: cada mínimo sai de pessoas de verdade
 e só entra se concordar com o que o ouvido do dono já julgou (as PROVAS).
