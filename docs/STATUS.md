@@ -251,6 +251,7 @@
 - para **APP**: Defeitos 10 e 11 (foto 01:43): (10) a ordem aba n (1 = Início, 4 = Dinheiro) abre sempre 'Resultados' e nenhuma aba fica marcada na barra de baixo; (11) aba e v
 - para **APP**: Dono 04/12 01:43: o MOUSE fica SEMPRE visível enquanto a sala está ligada (em vez de sumir 1,5 s depois do toque): parado no último ponto tocado, mais apagado (
 - para **APP**: Dono 04/12 01:47 (foto): na Mesa da Stella não há como SAIR (sem barra, sem '‹ INÍCIO' do aprovado) — só o voltar do Android. Prioridade no super patch da Mesa 
+- para **APP**: Dono 04/12 01:48: na Mesa, com o teclado aberto, a caixa 'Fale com o Claude' não sobe com a Mesa nem recolhe o globo — deve seguir o TECLADO APROVADO 03/12 10:1
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
