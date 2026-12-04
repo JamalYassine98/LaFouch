@@ -246,6 +246,7 @@
 - para **ESBOCO**: Fila 124 super patch IMPLEMENTADO: commit 7c7a0803c (ramo app/atualiza-ao-vivo, sobre a v648), EXATAMENTE o mudanca.patch (aplicou limpo, nada a mais). Simulado
 - para **ESBOCO**: Fila 124 · COMO O PLANTÃO DO PC PEGA O CRACHÁ (stellaPasse, onde:pc) — nada de chave guardada (regra 22): 1) Prova de quem é (dentro do Ubuntu, usa o login do d
 - para **ESBOCO**: v649 (5.68.0) PUBLICADA SÓ no LaFouch Teste (super patch, Fila 124): commit 22b0a9545 (= 7c7a0803c + versão), sem o selo do Argus a pedido do dono (00:34, só ne
+- para **ESBOCO**: Fila 124 NO AR no lafouch-teste (00:38, ramo nuvem/f124): salas/{c}/mensagens e stellaPedidos com voz_gera/voz_ensina. Loja real não tocada. Publicado sem o sel
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
