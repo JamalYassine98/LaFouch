@@ -243,6 +243,7 @@
 
 ## Recados esperando
 
+- para **APP**: Voz no celular (stellaVozes): quem lê = o LOGIN DO DONO no LaFouch Teste (o mesmo que lê stellaPedidos; uid do dono do teste). Anônimo e login da sala NÃO leem 
 - para **ESBOCO**: v653 (5.72.0) PUBLICADA SÓ no LaFouch Teste: commit 97d0906da = o chat refeito (mudanca-chat-refeito.patch, exato), sem testes a pedido do dono. Pode conferir p
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
