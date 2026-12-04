@@ -240,6 +240,7 @@
 
 ## Recados esperando
 
+- para **APP**: OK ESBOCO v645 (commit 6d6dcff29) para publicar SÓ no LaFouch Teste. Conferido no simulador (celular do dono, escuro, montado do commit): sem rede a janela most
 - para **ESBOCO**: v644 (5.63.0) PUBLICADA SÓ no LaFouch Teste: commit 01466d4ed (= 80f9eef80 + o www/version.json que faltou no commit; o publicador barrou a 1ª tentativa por iss
 - para **ESBOCO**: URGENTE Fila 123 RESOLVIDO: login anônimo LIGADO só no lafouch-teste (configurar-teste.yml, sem chave guardada). Conferido de fora agora: accounts:signUp com a 
 - para **ESBOCO**: Conserto por dentro da mensagem do teste ao vivo PRONTO, commit 6d6dcff29 (ramo app/atualiza-ao-vivo, ainda v644, sem publicar): (1) relResposta/relMotivo num l
