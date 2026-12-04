@@ -244,7 +244,6 @@
 
 - para **ESBOCO**: v653 (5.72.0) PUBLICADA SÓ no LaFouch Teste: commit 97d0906da = o chat refeito (mudanca-chat-refeito.patch, exato), sem testes a pedido do dono. Pode conferir p
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Voz pelo celular (02:06, foto do dono): o app mostra 'Não consegui tocar o áudio' — a régua deu perfeita e o mp3 está no Storage (stellaVozes/argus/<pedido>.mp3
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
