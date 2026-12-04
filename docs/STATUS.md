@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | conserto da conversa (super patch) + Fila 125 laboratório para todas as sessões | src/nucleo/teste-ao-vivo.js, www/style.css |
 | NUVEM | Fila 125: sala para todas as sessões + conserto da foto recusada (só teste, sem selo) | functions/sala.js, tools/regras-teste.py |
 
 ## Fila
