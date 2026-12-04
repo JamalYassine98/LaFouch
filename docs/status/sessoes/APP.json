@@ -1,7 +1,9 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 124: o fio da tela Vozes até stellaPedidos (por dentro)",
+ "arquivos": [
+  "src/familias/voz.js"
+ ],
  "ultimas": [
   {
    "t": 1796355498.543502,

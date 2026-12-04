@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Fila 124: o fio da tela Vozes até stellaPedidos (por dentro) | src/familias/voz.js |
 | NUVEM | Fila 124: regra do Storage stellaVozes (áudio da voz, só teste) | tools/regras-teste.py |
 
 ## Fila
