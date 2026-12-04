@@ -26,6 +26,8 @@ def faixa(lingua='pt'):
             's_ms_max': E['s_ms'][2] + 30,          # nenhum 's' esticado (o defeito de 03/12: 's' final com 200 ms)
             'pergunta': E.get('pergunta')}
 FAIXA = faixa('pt')
+NATURAL_MIN = 4.0   # SOA HUMANO? (UTMOS, natural.py) — o dono 03/12 21:32: "o UTMOS tá certo, chiado não conta, tem que ser gravação
+                    # limpa mesmo". Calibrado pelo ouvido dele: es-6 (a evolução) 4,04 · es-5 3,94 · es-8 (robótico) 3,85.
 NOTA_SOM = 0.75      # por palavra (a mesma da régua de 30/11)
 NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
@@ -90,6 +92,12 @@ def confere(item, base):
         else:
             if m['sobe_st'] < P['sobe_st'][0]: r['problemas'].append('melodia de afirmação: a pergunta sobe %.1f semitons (referência %.1f–%.1f)' % (m['sobe_st'], P['sobe_st'][0], P['sobe_st'][2]))
             if m['cai_st'] > P['cai_st'][2]: r['problemas'].append('fim de afirmação: a pergunta cai %.1f semitons no fim (referência até %.1f)' % (m['cai_st'], P['cai_st'][2]))
+    # 4. NATURALIDADE (UTMOS): gravação limpa e voz natural — abaixo do mínimo = soa robótico ou sujo
+    try:
+        import natural
+        r['natural'] = natural.nota(arq)
+        if r['natural'] < NATURAL_MIN: r['problemas'].append('soa robótico/sujo: naturalidade %.2f (mínimo %.2f)' % (r['natural'], NATURAL_MIN))
+    except Exception as e: r['problemas'].append('naturalidade não medida: %s' % type(e).__name__)
     r['ok'] = not r['problemas']
     return r
 
