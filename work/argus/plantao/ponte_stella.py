@@ -119,7 +119,16 @@ def ensina(CX, doc):
 
 
 def laco(CX, ff, log=print):
-    """roda para sempre (thread do plantão): a cada 15 s olha os pedidos de voz de cada robô com voz"""
+    """roda para sempre (thread do plantão): a cada 15 s olha os pedidos de voz de cada robô com voz. Cada linha também vai para
+    caixa/ponte.log (as sessões que chegam ao PC leem o que aconteceu; o arquivo fica curto: só as últimas 200 linhas)"""
+    base = log
+    def log(t):
+        base(t)
+        try:
+            f = os.path.join(CX, 'ponte.log'); L = (open(f, encoding='utf-8').read().splitlines()[-199:] if os.path.exists(f) else []) + [time.strftime('%d/%m %H:%M:%S ') + t]
+            open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+        except Exception: pass
+    log('ponte da Stella ligada')
     while True:
         for robo in ROBOS_COM_VOZ:
             try:
