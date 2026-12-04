@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796342613.1675878,
+   "r": "OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC."
+  },
+  {
    "t": 1796337888.0408835,
    "r": "Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC."
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796238342.990681,
    "r": "Argus completa mais rápida A·B·C·D (prova 10/10)"
-  },
-  {
-   "t": 1796236152.521608,
-   "r": "Mesa + Esboços no celular com o conserto do 12"
   }
  ],
  "leu": 1796342542.3143916
