@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796345209.7069378,
+   "r": "v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641"
+  },
+  {
    "t": 1796344716.164744,
    "r": "teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796309546.8950186,
    "r": "app-so-escuro implementado (628dd4c68, ramo app/atualiza-ao-vivo; backup antes); espera Argus+fotos da ESBOCO; próximo: Mesa"
-  },
-  {
-   "t": 1795969661.910691,
-   "r": "guardado para a troca de conta"
   }
  ],
  "leu": 1796339008.1754692
