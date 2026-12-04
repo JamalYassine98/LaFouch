@@ -9,7 +9,8 @@ import os, json, time, shutil
 
 
 def roda(pedido, saida, base='.'):
-    import fonemas, porta, troca, prosodia
+    import fonemas, troca, prosodia
+    porta = fonemas.regua()
     d = pedido['escolhe']; os.makedirs(saida, exist_ok=True); t = time.time()
     frase, lingua, voz = d['frase'], d.get('lingua', 'es'), d.get('voz', 'guardiao')
     corr = fonemas.dicionario(lingua); pal = [p for p in fonemas.palavras(frase) if p not in '.,?!;:¿¡']

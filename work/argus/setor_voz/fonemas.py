@@ -17,6 +17,19 @@ LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a 
     'es': {'dic': os.path.join(AQUI, 'dicionario_fonemas_es.json'), 'kokoro': 'e', 'espeak': 'es-419', 'voz': 'em_santa', 'base': 'espeak', 'dialeto': 'py'},
 }
 
+def regua():
+    """a porta da VOZ (porta.py desta pasta), carregada pelo caminho: há outras porta.py no Argus (setor_app, setor_site, setor_gesto)
+    e, conforme quem chamou, "import porta" achava a errada (escolhe 03/12 21:4x: 'porta' sem faixa)"""
+    import importlib.util, sys
+    if 'porta_voz' not in sys.modules:
+        m = sys.modules.get('__main__')
+        if m is not None and getattr(m, '__file__', '') and os.path.abspath(m.__file__) == os.path.join(AQUI, 'porta.py'): sys.modules['porta_voz'] = m
+        else:
+            sp = importlib.util.spec_from_file_location('porta_voz', os.path.join(AQUI, 'porta.py')); mod = importlib.util.module_from_spec(sp)
+            sys.modules['porta_voz'] = mod; sp.loader.exec_module(mod)
+    return sys.modules['porta_voz']
+
+
 def dicionario(lingua='pt'):
     try: return {k: v for k, v in json.load(open(LINGUAS[lingua]['dic'], encoding='utf-8')).items() if not k.startswith('_')}
     except Exception: return {}
@@ -68,7 +81,7 @@ def para_kokoro(ipa):
 def roda(pedido, saida):
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
-    import porta
+    porta = regua()
     f = pedido['fonemas']; frase = f['frase']; lingua = f.get('lingua', 'pt'); L = LINGUAS[lingua]
     voz = f.get('voz', L['voz']); vel = float(f.get('velocidade', 1.0))
     os.makedirs(saida, exist_ok=True); t = time.time(); corr = dicionario(lingua)
