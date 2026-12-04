@@ -22,11 +22,8 @@ def regua():
     e, conforme quem chamou, "import porta" achava a errada (escolhe 03/12 21:4x: 'porta' sem faixa)"""
     import importlib.util, sys
     if 'porta_voz' not in sys.modules:
-        m = sys.modules.get('__main__')
-        if m is not None and getattr(m, '__file__', '') and os.path.abspath(m.__file__) == os.path.join(AQUI, 'porta.py'): sys.modules['porta_voz'] = m
-        else:
-            sp = importlib.util.spec_from_file_location('porta_voz', os.path.join(AQUI, 'porta.py')); mod = importlib.util.module_from_spec(sp)
-            sys.modules['porta_voz'] = mod; sp.loader.exec_module(mod)
+        sp = importlib.util.spec_from_file_location('porta_voz', os.path.join(AQUI, 'porta.py')); mod = importlib.util.module_from_spec(sp)
+        sys.modules['porta_voz'] = mod; sp.loader.exec_module(mod)
     return sys.modules['porta_voz']
 
 
