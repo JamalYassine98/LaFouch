@@ -6,7 +6,7 @@
   // A SALA (contrato: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA"): salas/{código} no Firestore de teste,
   // ordens/0001… (a sessão escreve, uma ação do VOCABULÁRIO fechado cada), respostas/0001… (o aparelho escreve). Login = o mesmo do
   // relatório (relConta). Lê as ordens a cada 2 s só enquanto a sala vive; nada vindo da nuvem é código: só o vocabulário abaixo.
-  var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0 }; // desligado · esperando · testando · terminado
+  var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0, erro: '' }; // desligado · esperando · testando · terminado
   var TV_HORA = 3600000;
   function tvLigado() { return typeof CANAL !== 'undefined' && CANAL.aoVivo === true; }
   function tvMin() { return Math.max(0, Math.ceil((TV.vence - Date.now()) / 60000)); }
@@ -27,6 +27,8 @@
     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
       '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
       '<button type="button" class="go pri" data-act="tvParar">Parar o teste</button>';
+    if (TV.estado === 'desligado') return '<p class="tvTx">' + esc(TV.erro || 'O código ainda não nasceu.') + '</p>' + // o código não nasceu: diz o porquê e o mesmo verbo
+      '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
     return '<div class="tvEst fim"><i class="tvPt"></i>Teste terminado</div><p class="tvTx">' +
       (TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto.' : 'Tudo igual ao aprovado.') + '</p>' +
       '<button type="button" class="go pri" data-act="tvNovo">Novo teste</button>';
@@ -68,7 +70,7 @@
   function tvPede(metodo, cam, corpo) {
     return relConta().then(function (c) {
       return fetch(TV_URL + cam, { method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok }, body: corpo ? JSON.stringify(corpo) : undefined })
-        .then(function (r) { return r.status === 404 ? null : r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || ('nuvem ' + r.status)); return j; }); });
+        .then(function (r) { return r.status === 404 ? null : relResposta(r); });
     });
   }
   function tvCampos(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = tvFs(o[k]); }); return f; }
@@ -166,8 +168,12 @@
   function tvNovaSala() {
     var velho = TV.codigo, cod = tvCodigo();
     tvPara(); tvLido = 0; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
-    tvMuda({ estado: 'esperando', codigo: cod, vence: Date.now() + 55 * 60000, passo: 0, total: 0, agora: '', difs: 0 });
-    return tvCriaSala(cod).then(tvAnda, function () { if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '' }); lfToast('Sem internet: o código não nasceu. Tente de novo.', 'erro'); });
+    tvMuda({ estado: 'esperando', codigo: cod, vence: Date.now() + 55 * 60000, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
+    return tvCriaSala(cod).then(tvAnda, function (e) {
+      var m = relMotivo(e, 'o código não nasceu');
+      if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '', erro: m });
+      lfToast(m, 'erro');
+    });
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;

@@ -6,6 +6,20 @@
   // Foto da tela: ainda não (o campo foto vai false) — o app não tem como fotografar a própria tela sem um plugin.
   // o login anônimo do aparelho no projeto de teste (CANAL.nuvem), guardado no aparelho e renovado sozinho — UM lugar só:
   // o relatório de erro e o teste ao vivo (src/nucleo/teste-ao-vivo.js) entram com a mesma conta
+  // UM lugar só para "o que deu errado com a nuvem de teste" (regra 17: estados honestos): sem rede de verdade × a nuvem recusou.
+  // relResposta: a resposta da nuvem → o JSON, ou um erro com .recusa = { codigo: 400, motivo: 'ADMIN_ONLY_OPERATION' }
+  function relResposta(r) {
+    return r.json().catch(function () { return {}; }).then(function (j) {
+      if (r.ok) return j;
+      var m = j && j.error && (j.error.message || j.error.status) || j && j.motivo || ('HTTP ' + r.status);
+      var e = new Error(String(m)); e.recusa = { codigo: r.status, motivo: String(m).split(':')[0].trim().slice(0, 60) }; throw e;
+    });
+  }
+  // a frase que o dono vê (e manda à ESBOCO): sem rede → "Sem internet…"; recusa → "A nuvem de teste recusou: <motivo> (<código>)"
+  function relMotivo(e, oQue) {
+    if (e && e.recusa) return 'A nuvem de teste recusou: ' + e.recusa.motivo + ' (' + e.recusa.codigo + ').';
+    return 'Sem internet: ' + oQue + '. Tente de novo.';
+  }
   function relConta() {
     var K = CANAL.nuvem.k;
     var le = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -14,7 +28,7 @@
     var url = c && c.rt ? 'https://securetoken.googleapis.com/v1/token?key=' + K : 'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + K;
     var corpo = c && c.rt ? 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(c.rt) : JSON.stringify({ returnSecureToken: true });
     return fetch(url, { method: 'POST', headers: { 'Content-Type': c && c.rt ? 'application/x-www-form-urlencoded' : 'application/json' }, body: corpo })
-      .then(function (r) { return r.json(); })
+      .then(relResposta)
       .then(function (j) {
         var n = { uid: j.localId || j.user_id, tok: j.idToken || j.id_token, rt: j.refreshToken || j.refresh_token, exp: Date.now() + (+(j.expiresIn || j.expires_in) || 3600) * 1000 };
         if (!n.uid || !n.tok) throw new Error('sem login');

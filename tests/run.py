@@ -2440,6 +2440,32 @@ async def main():
             total += 1
             print(('  ok  ' if rel_ok else ' FALHA ') + 'relatório de erro: só no LaFouch Teste, na nuvem de teste (login anônimo, campos da regra, hora do servidor), no máximo 20 por hora, repetido conta 1; o oficial não manda nada')
             if not rel_ok: falhas.append('relatório de erro'); print('        veio', len(com), ids[:3], campos, [u for u, d in rel_res['localhost']][:5])
+            # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
+            # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
+            # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            tv_res = {}
+            for caso in ('recusa', 'semrede'):
+                ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+                async def pega2(route, *_, caso=caso):
+                    if caso == 'semrede': await route.abort('internetdisconnected')
+                    elif 'accounts:signUp' in route.request.url: await route.fulfill(status=400, content_type='application/json', body=json.dumps({'error': {'code': 400, 'message': 'ADMIN_ONLY_OPERATION', 'status': 'INVALID_ARGUMENT'}}))
+                    else: await route.fulfill(status=200, content_type='application/json', body='{}')
+                await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), pega2)
+                await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+                pr = await ctx_r.new_page(); er2 = []; pr.on('pageerror', lambda e, er2=er2: er2.append(str(e)))
+                await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
+                tv_res[caso] = await pr.evaluate("""async () => { const w = t => new Promise(r => setTimeout(r, t)); __LF.ACT.view('ajustes'); await w(300);
+                    __LF.ACT.tvTeste(); await w(1500); const j = document.querySelector('.tvJn') || document.body;
+                    return [(j.querySelector('.tvTx') || {}).textContent || '', [...j.querySelectorAll('[data-act=tvNovo]')].map(b => b.textContent), !!j.querySelector('.tvCod')]; }""") + [er2[:2]]
+                await ctx_r.close()
+            await bt.close()
+            tv_ok = (tv_res['recusa'][0] == 'A nuvem de teste recusou: ADMIN_ONLY_OPERATION (400).' and tv_res['recusa'][1] == ['Novo código'] and not tv_res['recusa'][2]
+                     and tv_res['semrede'][0] == 'Sem internet: o código não nasceu. Tente de novo.' and tv_res['semrede'][1] == ['Novo código'] and not tv_res['semrede'][2]
+                     and not tv_res['recusa'][3] and not tv_res['semrede'][3])
+            total += 1
+            print(('  ok  ' if tv_ok else ' FALHA ') + 'teste ao vivo: a nuvem recusou ≠ sem internet (frase honesta, com o motivo e o código) e o mesmo "Novo código" nos dois')
+            if not tv_ok: falhas.append('teste ao vivo: recusa × sem internet'); print('        veio', tv_res)
 
             # Reserva do site no app: pagar/recusar/liberar chamam a função; entrega baixa o estoque e registra a venda sozinha
             pg = await pagina()
