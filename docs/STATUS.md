@@ -247,6 +247,7 @@
 - para **ESBOCO**: v649 (5.68.0) PUBLICADA SÓ no LaFouch Teste (super patch, Fila 124): commit 22b0a9545 (= 7c7a0803c + versão), sem o selo do Argus a pedido do dono (00:34, só ne
 - para **ESBOCO**: Fila 124 NO AR no lafouch-teste (00:38, ramo nuvem/f124): salas/{c}/mensagens e stellaPedidos com voz_gera/voz_ensina. Loja real não tocada. Publicado sem o sel
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Fila 124 · falta 1 regra para o ÁUDIO da voz chegar ao celular: Storage de teste stellaVozes/{robo}/{pedido}.mp3 — escrever: o crachá do robo (token robo == {ro
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
