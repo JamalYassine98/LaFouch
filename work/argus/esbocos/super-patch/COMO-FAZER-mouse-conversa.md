@@ -35,3 +35,12 @@ Esboço: esboco_conversa_conserto.jpg (aberta × recolhida).
 - ⌄ recolhe tudo num botão redondo no canto (a bolinha verde avisa resposta nova); a tela abre espaço embaixo enquanto a conversa está aberta.
 - O mouse some 1,5 s depois de cada toque.
 - Falta do aprovado: o microfone dentro do campo (o WebView do Android não tem ditado próprio; fica para a caixa única dos robôs).
+
+# O CHAT REFEITO do zero (dono 04/12 02:01–02:02: "refazer esse chat, tá muito bugado" · "vamos fazer agora") — SUBSTITUI o conserto anterior
+Montável: mudanca-chat-refeito.patch sobre a v652 (d9c1e49d3): src/nucleo/teste-ao-vivo.js + www/style.css. Esboço: esboco_chat_refeito.jpg.
+Um componente, dois estados. FECHADA: só o botão redondo (56 px, canto, bolinha verde = resposta nova); a tela livre (sem padding, sem
+balões, navegação normal). ABERTA: painel de baixo com a conversa TODA (a lista vem da nuvem a cada ronda = uma fonte só), sempre rolada
+na última, a caixa dentro do painel, o painel sobe com o teclado (visualViewport), fecha pelo ⌄, tocar fora ou Esc; é sempre o mesmo
+painel (não abre outro). A janela "Testar com o Claude" fecha sozinha quando a sala liga. O mouse fica na tela com a sala ligada (50% parado).
+Sai: tvBaloes, tvConversas (janela lfJanela), convFechada, tvConversando, os balões flutuantes e o "some 1,5 s".
+Corrige os defeitos 1–8 de 04/12 pela causa: havia DUAS conversas (balões + janela) e uma cópia local das mensagens.
