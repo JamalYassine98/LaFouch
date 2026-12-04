@@ -116,6 +116,11 @@ def mede(arq, texto, lingua):
         if so:
             r['sopro_tom'] = round(float(np.max([x.get('sopro_tom', 0) for x in so])), 3)
             r['sopro_centro_hz'] = round(float(np.mean([x['sopro_centro_hz'] for x in so])))
+        # o "S" sozinho (dono 03/12 23:39: "esfuerXo, fraXe" — o s soando como x/ch): o centro de cada s/z da palavra, SEM misturar com o f
+        # (o s humano é agudo; o "x"/ch é mais grave) — vale o mais grave da palavra
+        ss = [sopro(snd, y, sr0, x['ini'], x['fim']) for x in d['sons'] if x['som'] in ('s', 'z')]
+        ss = [x['sopro_centro_hz'] for x in ss if x.get('sopro_centro_hz')]
+        if ss: r['s_centro_hz'] = round(float(min(ss)))
         bs = [int(s['ini'] * 100) for s in d['sons'][1:]]   # quadros de 10 ms nas trocas de som
         if bs: r['troca_max'] = round(float(max(fluxo[max(0, i - 2):i + 3].max() for i in bs if i < len(fluxo))), 2)
         # micro-melodia: tom nas consoantes com voz × nas vogais vizinhas (st)

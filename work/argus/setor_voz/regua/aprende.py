@@ -10,9 +10,13 @@ import os, json, time, shutil
 import numpy as np
 import lugares
 
-NUMEROS = ['hnr', 'micro_melodia', 'jitter', 'shimmer', 'h1h2', 'inclinacao', 'agudos_lisura', 'sopro_tom', 'troca_max']
+NUMEROS = ['s_centro_hz', 'hnr', 'micro_melodia', 'jitter', 'shimmer', 'h1h2', 'inclinacao', 'agudos_lisura', 'sopro_tom', 'troca_max']
 CORTES = [(1, 99), (2, 98), (3, 97), (5, 95)]
-HUMANOS = os.path.join(lugares.CAIXA, 'resultados', 'medidas-humanos-1', 'resultado.json') if lugares.CAIXA else None
+def _humanos():
+    """a medição dos humanos mais nova (medidas-humanos-N)"""
+    import glob
+    g = sorted(glob.glob(os.path.join(lugares.CAIXA, 'resultados', 'medidas-humanos-*', 'resultado.json')), key=lambda f: int(f.split('medidas-humanos-')[1].split(os.sep)[0]))
+    return g[-1]
 
 
 def bancos():
@@ -51,7 +55,7 @@ def medidas_do_banco(lingua):
 
 
 def aprende(lingua='es'):
-    H = json.load(open(HUMANOS, encoding='utf-8'))['voz']['medidas']
+    H = json.load(open(_humanos(), encoding='utf-8'))['voz']['medidas']
     hw = [w for m in H for w in m['palavras']]
     casos = medidas_do_banco(lingua)
     LIM = {'fonte': 'humanos: %d palavras de paraguaios; cortes escolhidos pelo banco de erros (%d falas julgadas pelo dono)' % (len(hw), len(casos)), 'escolha': {}}
