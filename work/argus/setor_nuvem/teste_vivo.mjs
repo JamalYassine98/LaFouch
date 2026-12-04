@@ -90,6 +90,17 @@ const CASOS = [
   ['st', 'cliente', 'cliente vê a foto', false, 'stellaArgus/app/2-agora.jpg', (c) => getBytes(ref(c.storage(), 'stellaArgus/app/2-agora.jpg'))],
   ['st', 'argus no PC', 'o Argus apaga a foto', false, 'stellaArgus/app/2-agora.jpg', (c) => deleteObject(ref(c.storage(), 'stellaArgus/app/2-agora.jpg'))],
   ['st', 'sem login', 'sem login grava foto no relatório de outro', false, null, (c) => uploadBytes(ref(c.storage(), 'relatorios/x/x_123456_1.jpg'), jpg(5), { contentType: 'image/jpeg' })],
+  // VOZES (Fila 124): o áudio do voz_gera — só o crachá daquele robô no PC grava; só o dono ouve
+  ['st', 'semp no PC', 'o Semp do PC grava a voz dele', true, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
+  ['st', 'semp no PC', 'o Semp grava na pasta do Argus', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
+  ['st', 'argus na nuvem', 'o Argus da nuvem grava voz (só o PC)', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
+  ['st', 'argus vencido', 'crachá vencido grava voz', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
+  ['st', 'argus no PC', 'voz de 3 MB', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(3072), { contentType: 'audio/mpeg' })],
+  ['st', 'argus no PC', 'voz que não é MP3', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(300), { contentType: 'audio/wav' })],
+  ['st', 'argus no PC', 'nome fora do padrão', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/../x.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
+  ['st', 'dono do teste', 'o dono ouve a voz', true, 'stellaVozes/semp/p123.mp3', (c) => getBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
+  ['st', 'cliente', 'cliente ouve a voz', false, 'stellaVozes/semp/p123.mp3', (c) => getBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
+  ['st', 'semp no PC', 'o robô lê a voz', false, 'stellaVozes/semp/p123.mp3', (c) => getBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],

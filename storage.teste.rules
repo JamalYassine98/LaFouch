@@ -33,5 +33,17 @@ service firebase.storage {
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
     }
+    // VOZES (Fila 124, 04/12): o áudio que o robô gerou no PC para o pedido voz_gera; só o crachá DAQUELE robô no PC grava, só o dono ouve
+    match /stellaVozes/{robo}/{arq} {
+      allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
+      allow write: if request.auth != null && request.auth.token.get('robo', '') == robo
+        && robo in ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
+        && request.auth.token.get('onde', '') == 'pc'
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$')
+        && request.resource != null
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType == 'audio/mpeg';
+    }
   }
 }
