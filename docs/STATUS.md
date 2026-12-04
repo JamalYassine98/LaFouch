@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Fila 124 super-patch (mouse + Fale com o Claude + Máquinas + Vozes), só no Teste | src/40-formatos-venda.js, src/89-notificacoes.js, src/99-render-persistencia.js, src/familias/maquinas.js, src/familias/voz.js, src/nucleo/teste-ao-vivo.js, www/index.html, www/style.css |
+| NUVEM | Fila 124: mensagens da sala + vozes na central da Stella (só teste) | firestore.rules, tools/regras-teste.py, functions/stella.js |
 
 ## Fila
 

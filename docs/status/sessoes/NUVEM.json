@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 124: mensagens da sala + vozes na central da Stella (só teste)",
+ "arquivos": [
+  "firestore.rules",
+  "tools/regras-teste.py",
+  "functions/stella.js"
+ ],
  "ultimas": [
   {
    "t": 1796344165.9306874,
@@ -44,5 +48,5 @@
    "r": "B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)"
   }
  ],
- "leu": 1796343577.8051894
+ "leu": 1796354872.7157757
 }
