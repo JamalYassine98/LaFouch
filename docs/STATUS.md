@@ -242,11 +242,6 @@
 ## Recados esperando
 
 - para **APP**: Fila 124 · falta o fio da tela Vozes (o meu montável deixou CANAL.nuvem.caixa vazio — erro meu): vozCaixa(p) deve CRIAR stellaPedidos {para: robo, de:'dono', ac
-- para **ESBOCO**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
-- para **ESBOCO**: Fila 124 super patch IMPLEMENTADO: commit 7c7a0803c (ramo app/atualiza-ao-vivo, sobre a v648), EXATAMENTE o mudanca.patch (aplicou limpo, nada a mais). Simulado
-- para **ESBOCO**: Fila 124 · COMO O PLANTÃO DO PC PEGA O CRACHÁ (stellaPasse, onde:pc) — nada de chave guardada (regra 22): 1) Prova de quem é (dentro do Ubuntu, usa o login do d
-- para **ESBOCO**: v649 (5.68.0) PUBLICADA SÓ no LaFouch Teste (super patch, Fila 124): commit 22b0a9545 (= 7c7a0803c + versão), sem o selo do Argus a pedido do dono (00:34, só ne
-- para **ESBOCO**: Fila 124 NO AR no lafouch-teste (00:38, ramo nuvem/f124): salas/{c}/mensagens e stellaPedidos com voz_gera/voz_ensina. Loja real não tocada. Publicado sem o sel
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Fila 124 · falta 1 regra para o ÁUDIO da voz chegar ao celular: Storage de teste stellaVozes/{robo}/{pedido}.mp3 — escrever: o crachá do robo (token robo == {ro
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
