@@ -6,6 +6,9 @@
 import os, sys, importlib.util
 RAIZ = os.path.dirname(os.path.abspath(__file__)); ARGUS = os.path.dirname(RAIZ)
 VERDADE, GERACAO, REGUA, PROVAS = (os.path.join(RAIZ, d) for d in ('verdade', 'geracao', 'regua', 'provas'))
+# a CAIXA do plantão no PC do dono e o BANCO DE ERROS dele (fora do repositório: a atualização do plantão nunca apaga o que o dono ensinou)
+CAIXA = next((c for c in (os.environ.get('ARGUS_CAIXA'), 'D:\\Argus\\caixa', '/mnt/d/Argus/caixa') if c and os.path.isdir(c)), None)
+BANCO_PC = os.path.join(CAIXA, 'erros') if CAIXA else os.path.join(RAIZ, 'regua', 'erros_local')
 def prepara():
     """as divisões na frente do caminho de import (a raiz por último: uma cópia velha solta na raiz nunca vence a da divisão)"""
     for d in (RAIZ, VERDADE, REGUA, GERACAO):
