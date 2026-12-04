@@ -32,6 +32,8 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
   `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
   o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h; ordem e resposta ninguém muda nem apaga.
+  `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono', a sessão de:'claude'; os dois leem;
+  só com a sala ligada; ninguém muda nem apaga.
   O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
   os casos de sala do `teste_vivo.mjs` e `salas` fechada no retrato da loja.
 
@@ -97,6 +99,10 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   - As listas moram nas regras e em `functions/stella.js`; o `teste-stella.js` confere que são iguais.
 - Prazos de apagar (TTL no campo `expira`, posto por quem escreve; a regra aceita ±1 dia): entrada 90 dias, estudos 30 dias.
 - Provas: os casos da Stella e os 4 estragos novos no `regras.mjs` do Argus, mais robôs e sessões na matriz de todas as coleções.
+
+- VOZES (ferramenta da Stella, aprovada 04/12 00:24, Fila 124): `stellaPedidos` ganha as ações `voz_gera` e `voz_ensina`, com o campo `dados`.
+  `voz_gera`: dados = {robo, frase ≤ 300}. `voz_ensina`: dados = {estudo, fala boa|robotica, palavras ≤ 20, motivo ≤ 300}.
+  A forma mora só no `dadosOk()` das regras; as outras ações não levam `dados`. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

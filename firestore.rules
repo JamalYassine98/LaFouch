@@ -106,7 +106,20 @@ service cloud.firestore {
     }
     function acoes() {
       return ['conversar', 'lembrar', 'marcar_visto', 'conferir', 'android', 'pausar', 'retomar', 'conferir_vozes', 'saude',
-              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar'];
+              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina'];
+    }
+    // os dados das ações que levam argumentos (VOZES, ferramenta da Stella, aprovada 04/12 00:24): a forma mora só aqui;
+    // as outras ações não levam dados
+    function dadosOk(p) {
+      return p.acao == 'voz_gera'
+          ? ('dados' in p && p.dados is map && p.dados.keys().hasOnly(['robo', 'frase']) && p.dados.keys().hasAll(['robo', 'frase'])
+             && p.dados.robo in robos() && texto(p.dados.frase, 300))
+        : p.acao == 'voz_ensina'
+          ? ('dados' in p && p.dados is map && p.dados.keys().hasOnly(['estudo', 'fala', 'palavras', 'motivo'])
+             && p.dados.keys().hasAll(['estudo', 'fala', 'palavras', 'motivo']) && texto(p.dados.estudo, 120)
+             && p.dados.fala in ['boa', 'robotica'] && p.dados.palavras is list && p.dados.palavras.size() <= 20
+             && p.dados.motivo is string && p.dados.motivo.size() <= 300)
+        : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
     function texto(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
@@ -136,9 +149,9 @@ service cloud.firestore {
     // pedidos: só o dono e as sessões dão ordens; só o robô "para" lê e responde (sempre para frente); o que mexe na loja só com a digital
     match /stellaPedidos/{d} {
       allow read: if dono() || (cracha() && resource.data.para == request.auth.token.robo);
-      allow create: if request.resource.data.keys().hasOnly(['para', 'de', 'acao', 'ordem', 'quando', 'estado', 'pacote', 'digital'])
+      allow create: if request.resource.data.keys().hasOnly(['para', 'de', 'acao', 'ordem', 'quando', 'estado', 'pacote', 'digital', 'dados'])
         && request.resource.data.keys().hasAll(['para', 'de', 'acao', 'ordem', 'quando', 'estado'])
-        && request.resource.data.para in robos() && request.resource.data.acao in acoes()
+        && request.resource.data.para in robos() && request.resource.data.acao in acoes() && dadosOk(request.resource.data)
         && texto(request.resource.data.ordem, 2000) && request.resource.data.quando == request.time
         && request.resource.data.estado == 'novo'
         && ((dono() && request.resource.data.de == 'dono'

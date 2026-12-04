@@ -54,6 +54,7 @@ const salaPronta = (estado, ha = 5 * MIN, mais = {}) => () => env.withSecurityRu
 const novaSala = (o) => Object.assign({ uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando', versao: 'v643', passo: 0, total: 80, agora: 'Início', difs: 0 }, o);
 const ordem = (o) => Object.assign({ n: 1, faz: 'toca', nome: 'Caixa', k: 0 }, o);
 const resposta = (o) => Object.assign({ n: 1, ok: true, tela: 'caixa', coleta: { telas: 1 }, foto: FOTO, ms: 120 }, o);
+const comMsg = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x' })); };
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = '0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = '0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -150,6 +151,22 @@ const CASOS = [
   ['fs', 'sessão da sala', 'a sessão lê a resposta', true, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDoc(RS(c.firestore()))],
   ['fs', 'sessão de outra sala', 'outra sala lê a resposta', false, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDoc(RS(c.firestore()))],
   ['fs', 'aparelho', 'o aparelho apaga a resposta', false, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => deleteDoc(RS(c.firestore()))],
+  // SALA: mensagens (Fale com o Claude, Fila 124)
+  ['fs', 'aparelho', 'o dono fala do aparelho', true, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Toca no Caixa.', em: new Date().toISOString() })],
+  ['fs', 'sessão da sala', 'o Claude responde pela sessão', true, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm2'), { de: 'claude', texto: 'Tocando.', em: new Date().toISOString() })],
+  ['fs', 'aparelho', 'o aparelho finge ser o Claude', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'claude', texto: 'Oi', em: 'x' })],
+  ['fs', 'sessão da sala', 'a sessão finge ser o dono', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x' })],
+  ['fs', 'outro aparelho', 'outro aparelho fala na sala', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x' })],
+  ['fs', 'sessão de outra sala', 'outra sala fala nesta', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'claude', texto: 'Oi', em: 'x' })],
+  ['fs', 'aparelho', 'mensagem com mais de 500 letras', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'x'.repeat(501), em: 'x' })],
+  ['fs', 'aparelho', 'mensagem com campo a mais', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x', foto: 'y' })],
+  ['fs', 'aparelho', 'mensagem antes de a sala ligar', false, salaPronta('esperando'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x' })],
+  ['fs', 'aparelho', 'mensagem em sala de 61 min atrás', false, salaPronta('ligada', 61 * MIN), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x' })],
+  ['fs', 'aparelho', 'o aparelho lê a conversa', true, salaPronta('ligada'), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'mensagens'))],
+  ['fs', 'sessão da sala', 'a sessão lê a conversa', true, salaPronta('ligada'), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'mensagens'))],
+  ['fs', 'sessão de outra sala', 'outra sala lê a conversa', false, salaPronta('ligada'), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'mensagens'))],
+  ['fs', 'aparelho', 'o aparelho muda uma mensagem', false, comMsg, (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Mudei', em: 'x' })],
+  ['fs', 'sessão da sala', 'a sessão apaga uma mensagem', false, comMsg, (c) => deleteDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'))],
   // SALA: fotos no Storage (salas/<c>/fotos/0001.jpg)
   ['st', 'aparelho', 'o aparelho grava a foto da resposta', true, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), FOTO), jpg(30), { contentType: 'image/jpeg' })],
   ['st', 'outro aparelho', 'outro aparelho grava foto na sala', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), FOTO), jpg(30), { contentType: 'image/jpeg' })],

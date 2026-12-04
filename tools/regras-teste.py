@@ -97,6 +97,14 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
           && request.resource.data.keys().size() <= 6 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
         allow get, list: if doAparelho(c) && viva(c);
       }
+      // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
+      match /mensagens/{m} {
+        allow create: if viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          && ((doAparelho(c) && request.resource.data.de == 'dono') || (daSala(c) && request.resource.data.de == 'claude'));
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+      }
       // respostas/0001…: o aparelho responde com o mesmo n da ordem
       match /respostas/{n} {
         allow create: if n.matches('^[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
