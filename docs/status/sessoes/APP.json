@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "chat refeito do laboratório (aprovado 02:05)",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796360960.5066748,
+   "r": "v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641"
+  },
   {
    "t": 1796358092.1596165,
    "r": "v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641"
@@ -41,10 +42,6 @@
   {
    "t": 1796341682.965109,
    "r": "Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste"
-  },
-  {
-   "t": 1796333035.72665,
-   "r": "Fila 123 parte 1 (telas) a242a5adb, sem publicar; parte 2 espera 2 decisões da ESBOCO"
   }
  ],
  "leu": 1796355306.329449

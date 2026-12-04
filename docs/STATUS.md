@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | chat refeito do laboratório (aprovado 02:05) | src/nucleo/teste-ao-vivo.js, www/style.css |
 
 ## Fila
 
@@ -255,6 +254,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 04/12 02:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641
 - 04/12 01:33 — ESBOCO: 04/12 madrugada: Filas 124 e 125 no ar no Teste; 1ª voz pelo celular gerada no PC; laboratório com foto e conversa no app funcionando; 6 defeitos da conversa com a APP; ouvido que aprende dormindo (20/100).
 - 04/12 01:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação
 - 04/12 01:21 — APP: v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641
@@ -277,6 +277,5 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 20:02 — PC: Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou
 - 03/12 19:59 — NUVEM: Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada
 - 03/12 19:44 — ESBOCO: Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC.
-- 03/12 18:23 — APP: Fila 123 parte 1 (telas) a242a5adb, sem publicar; parte 2 espera 2 decisões da ESBOCO
 - 03/12 18:21 — NUVEM: Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP
 - 03/12 17:50 — ESBOCO: Teste ao vivo (Fila 123) APROVADO 17:39, prioridade máxima: montável refeito no escuro sobre a v643 + contrato da sala fixado (APP e NUVEM em paralelo). Correções da Mesa/Sala: UM super patch depois que o Teste ao vivo existir (dono 17:49). Próximo da ESBOCO: o Argus falando com a sala no emulador.
