@@ -100,10 +100,19 @@ def acabamento(arq):
         import mundo; ff = mundo.ffmpeg()
     except Exception: ff = 'ffmpeg'
     tmp = arq[:-4] + '_ac.wav'
-    filtro = 'acompressor=threshold=-24dB:ratio=3:attack=5:release=80,loudnorm=I=%.1f:TP=%.1f:LRA=7,alimiter=limit=%.2f' % (LUFS, 20 * np.log10(PICO), PICO)
-    r = subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-af', filtro, '-ar', str(sr), tmp], capture_output=True)
-    # erro não se esconde (escolhe-3: o acabamento falhou CALADO e as 8 versões saíram com pico 1,0 e −13 LUFS = o estouro no headset)
-    if r.returncode != 0: raise RuntimeError('acabamento (ffmpeg %s) falhou: %s' % (ff, r.stderr.decode('utf-8', 'replace')[-400:]))
+    # CAUSA do estouro (escolhe-3/4, dono 03/12 22:20 "no PC estoura no meu headset"): o alimiter do ffmpeg, sem level=0, AUMENTA a saída
+    # de volta até 0 dBFS (auto level) — o pico 0,5 virava 1,0 e o volume −13 LUFS. Jeito natural (a receita da Mochi): compressor + volume
+    # + limitador SEM auto level; o volume é o que leva a fala a −19 LUFS depois do limitador (mede e acerta; converge em 2–3 voltas).
+    ganho = 0.0
+    for _ in range(4):
+        filtro = 'acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume=%.2fdB,alimiter=limit=%.2f:level=0' % (ganho, PICO)
+        r = subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-af', filtro, '-ar', str(sr), tmp], capture_output=True)
+        # erro não se esconde (escolhe-3: o acabamento parecia feito e não estava)
+        if r.returncode != 0: raise RuntimeError('acabamento (ffmpeg %s) falhou: %s' % (ff, r.stderr.decode('utf-8', 'replace')[-400:]))
+        m = subprocess.run([ff, '-i', tmp, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True)
+        L = float(m.stderr.decode('utf-8', 'replace').rsplit('I:', 1)[1].split('LUFS')[0])
+        if abs(L - LUFS) < 0.3: break
+        ganho += LUFS - L
     os.replace(tmp, arq)
 
 def roda(pedido, saida, base='.'):
