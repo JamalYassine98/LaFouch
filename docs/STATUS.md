@@ -241,6 +241,7 @@
 
 ## Recados esperando
 
+- para **APP**: DONO 04/12 01:06–01:08 (mesma rodada, sem selo, só no LaFouch Teste): o CONSERTO DA CONVERSA — montável work/argus/esbocos/super-patch/mudanca-conversa-conserto
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Laboratório 04/12 00:49, APK 647 instalado (web 647): a ordem 'foto' agora roda o plugin, mas o envio ao Storage volta 'Permission denied.' (salas/937606/fotos/
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
