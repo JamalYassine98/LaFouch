@@ -32,6 +32,9 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           r=0; for f in teste-*.js; do echo "== $f"; node "$f" > "$RUNNER_TEMP/f-$f.txt" 2>&1; c=$?; cat "$RUNNER_TEMP/f-$f.txt"; echo "$f $c" >> $RUNNER_TEMP/funcoes.txt; [ $c -ne 0 ] && r=1; done; exit $r
+      - name: Login anônimo (teste ligado, loja real desligada)
+        if: always()
+        run: python3 work/argus/setor_nuvem/login_anonimo.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

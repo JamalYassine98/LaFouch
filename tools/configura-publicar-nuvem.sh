@@ -52,6 +52,13 @@ if [ "$ONDE" = teste ]; then
   tenta gcloud firestore fields ttls update vence --collection-group=salas --enable-ttl --async -q \
     && echo "ok  TTL: salas/ apagam sozinhas pelo campo vence" || { echo "ERRO no TTL das salas"; FALHOU=1; }
 fi
+# só no TESTE (Fila 123, 03/12 21:18): o LaFouch Teste entra ANÔNIMO (relatório de erro e sala do teste ao vivo). Na loja real, nunca.
+if [ "$ONDE" = teste ]; then
+  anonimo() { curl -sf -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/$P/config?updateMask=signIn.anonymous.enabled" \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: $P" -H "Content-Type: application/json" \
+    -d '{"signIn":{"anonymous":{"enabled":true}}}'; }
+  tenta anonimo && echo "ok  login anônimo ligado (só no teste)" || { echo "ERRO ao ligar o login anônimo"; FALHOU=1; }
+fi
 
 if [ "$ONDE" = teste ]; then
   conta github-le "GitHub lê o projeto de teste (relatórios)"
