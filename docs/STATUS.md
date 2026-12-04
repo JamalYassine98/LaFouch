@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Fila 124: regra do Storage stellaVozes (áudio da voz, só teste) | tools/regras-teste.py |
 
 ## Fila
 

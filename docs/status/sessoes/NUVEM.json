@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 124: regra do Storage stellaVozes (áudio da voz, só teste)",
+ "arquivos": [
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796355522.279268,
