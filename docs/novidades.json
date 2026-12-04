@@ -1,8 +1,7 @@
 {
- "nome": "5.69.0",
+ "nome": "5.70.0",
  "notas": [
-  "Vozes (Central Stella › Máquinas): Gerar e Ensinar chegam ao PC pela caixa de pedidos da Stella; o resultado volta com o áudio para ouvir.",
-  "Testar com o Claude: o mouse do Claude e a caixa \"Fale com o Claude\"."
+  "Testar com o Claude: a conversa como a dos robôs — Conversas, a sua mensagem fica até a resposta, recolhe num botão redondo com a bolinha de nova; o mouse some logo depois do toque."
  ],
- "build": 650
+ "build": 651
 }

@@ -113,7 +113,7 @@
     return TV_RATO;
   }
   function tvRatoVai(x, y) { var r = tvRato(); r.classList.add('on'); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
-  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
+  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); clearTimeout(tvRatoToque.t); tvRatoToque.t = setTimeout(tvRatoSai, 1500); return tvPausa(REDUCED ? 0 : 200); }   // some 1,5 s depois do toque (não fica parado em cima da tela)
   function tvRatoSai() { if (TV_RATO) TV_RATO.classList.remove('on', 'toque'); }
   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   var TV_FAZ = {
@@ -212,29 +212,46 @@
   var TV_MSG = [], tvMsgLida = '';
   function tvConversa() {
     var c = document.getElementById('tvConversa'), vive = TV.estado === 'testando';
-    if (!vive) { if (c) c.remove(); return; }
+    if (!vive) { if (c) c.remove(); document.documentElement.classList.remove('tvConversando'); return; }
     if (!c) {
       c = document.createElement('div'); c.id = 'tvConversa';
-      c.innerHTML = '<div class="tvBaloes" aria-live="polite"></div><form class="tvCx"><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude">' +
+      // RECOLHER (dono 04/12 01:07: "o chat que não consigo retrair"): o ⌄ recolhe a conversa num botão redondo no canto; tocar nele abre de novo
+      c.innerHTML = '<button type="button" class="tvAbre" aria-label="Abrir a conversa com o Claude"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button>' +
+        '<div class="tvBaloes" aria-live="polite"></div><form class="tvCx"><button type="button" class="tvConvs" aria-label="Conversas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v8H8l-4 3zM10 16h6l4 3V9h-2"/></svg></button><button type="button" class="tvRecolhe" aria-label="Recolher a conversa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude">' +
         '<button type="submit" class="tvEnv" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
       c.querySelector('form').onsubmit = function (ev) {
         ev.preventDefault(); var i = c.querySelector('input'), t = i.value.trim(); if (!t) return; i.value = '';
         var m = { de: 'dono', texto: t, em: new Date().toISOString() }; TV_MSG.push(m); tvBaloes();
         tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(m) }).catch(function () { m.erro = 1; tvBaloes(); });
       };
+      c.querySelector('.tvConvs').onclick = tvConversas;
+      c.querySelector('.tvBaloes').onclick = function (ev) { if (ev.target.closest('.tvB')) tvConversas(); };   // o balão de 2 linhas abre tudo
+      c.querySelector('.tvRecolhe').onclick = function () { TV.convFechada = true; tvConversa(); };
+      c.querySelector('.tvAbre').onclick = function () { TV.convFechada = false; this.classList.remove('nova'); tvConversa(); };
       document.body.appendChild(c);
     }
+    c.classList.toggle('fechada', !!TV.convFechada);
+    document.documentElement.classList.toggle('tvConversando', vive && !TV.convFechada);
     tvBaloes();
   }
   function tvBaloes() {
+    // a CAIXA DE CONVERSA aprovada para os robôs (03/12 08:40–08:55): a mensagem do dono fica acima da caixa até chegar a resposta e
+    // some quando respondem; a resposta aparece em até 2 linhas com "…"; tocar abre a conversa toda numa janela de baixo
     var b = document.querySelector('#tvConversa .tvBaloes'); if (!b) return;
-    b.innerHTML = TV_MSG.slice(-3).map(function (m) { return '<p class="tvB ' + (m.de === 'claude' ? 'cl' : 'eu') + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.erro ? ' · não foi' : '') + '</p>'; }).join('');
+    var u = TV_MSG[TV_MSG.length - 1];
+    b.innerHTML = u ? '<p class="tvB ' + (u.de === 'claude' ? 'cl' : 'eu') + (u.erro ? ' err' : '') + '"><span>' + esc(u.texto) + (u.erro ? ' · não foi' : '') + '</span></p>' : '';
+  }
+  function tvConversas() {
+    lfJanela({ titulo: 'Conversa com o Claude', cls: 'tvJc', monta: function (corpo) {
+      corpo.innerHTML = TV_MSG.length ? TV_MSG.map(function (m) { return '<p class="tvB ' + (m.de === 'claude' ? 'cl' : 'eu') + '">' + esc(m.texto) + '</p>'; }).join('') :
+        '<p class="tvTx">Nenhuma mensagem ainda.</p>';
+    } });
   }
   function tvLeMensagens(cod) { // as do Claude (as do dono já estão na tela)
     return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=100&orderBy=em').then(function (j) {
       var novas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; })
         .filter(function (m) { return m.de === 'claude' && m.em > tvMsgLida; });
-      if (novas.length) { tvMsgLida = novas[novas.length - 1].em; TV_MSG = TV_MSG.concat(novas); tvBaloes(); }
+      if (novas.length) { tvMsgLida = novas[novas.length - 1].em; TV_MSG = TV_MSG.concat(novas); tvBaloes(); var ab = document.querySelector('#tvConversa .tvAbre'); if (ab && TV.convFechada) ab.classList.add('nova'); }
     }).catch(function () {});
   }
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }

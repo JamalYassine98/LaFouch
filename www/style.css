@@ -3219,7 +3219,9 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 #tvConversa{position:fixed;left:0;right:0;bottom:var(--chao,0px);z-index:9980;padding:24px 16px 8px;background:linear-gradient(to bottom,transparent,var(--bg) 24px)}
 #tvConversa>*{max-width:560px;margin-left:auto;margin-right:auto}
 #tvConversa .tvBaloes{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-#tvConversa .tvB{margin:0;max-width:82%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.35;background:var(--panel2);color:var(--fg)}
+#tvConversa .tvBaloes:empty{margin:0}
+html.tvConversando body{padding-bottom:88px}   /* a tela abre espaço para a caixa: nada fica escondido atrás dela */
+#tvConversa .tvB{cursor:pointer;margin:0;max-width:82%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.35;background:var(--panel2);color:var(--fg)}
 #tvConversa .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
 #tvConversa .tvB.err{color:var(--bad)}
 #tvConversa .tvCx{display:flex;align-items:center;gap:8px}
@@ -3270,3 +3272,15 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .mqEe{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.mqEe.at{color:var(--warn)}
 .mqVz{margin:0;font-size:14px;color:var(--mute)}
 #v-voz .mqRet{margin-bottom:16px}
+
+/* conversa recolhida (dono 04/12 01:07): só o botão redondo no canto, acima da barra; a bolinha avisa mensagem nova do Claude */
+#tvConversa .tvAbre{display:none}
+#tvConversa .tvRecolhe{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute)}
+#tvConversa.fechada{left:auto;right:16px;padding:0;background:none;bottom:calc(var(--chao,0px) + 16px)}
+#tvConversa.fechada>*:not(.tvAbre){display:none}
+#tvConversa.fechada .tvAbre{display:grid;place-items:center;position:relative;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#tvConversa .tvAbre.nova::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+#tvConversa .tvConvs{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg)}
+.tvJc .ljCorpo{display:flex;flex-direction:column;gap:8px}.tvJc .tvB{margin:0;max-width:86%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg)}.tvJc .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
+#tvConversa .tvB span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tvConversa input{min-width:0}
