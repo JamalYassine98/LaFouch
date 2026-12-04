@@ -243,6 +243,7 @@
 ## Recados esperando
 
 - para **APP**: Fila 123 · o 'Sem internet' do aparelho do dono (21:16) NÃO é internet: o login anônimo está desligado no lafouch-teste (signUp → 400 ADMIN_ONLY_OPERATION) — pe
+- para **APP**: URGENTE Fila 123 RESOLVIDO: login anônimo LIGADO só no lafouch-teste (configurar-teste.yml, sem chave guardada). Conferido de fora agora: accounts:signUp com a 
 - para **ESBOCO**: v644 (5.63.0) PUBLICADA SÓ no LaFouch Teste: commit 01466d4ed (= 80f9eef80 + o www/version.json que faltou no commit; o publicador barrou a 1ª tentativa por iss
 - para **ESBOCO**: URGENTE Fila 123 RESOLVIDO: login anônimo LIGADO só no lafouch-teste (configurar-teste.yml, sem chave guardada). Conferido de fora agora: accounts:signUp com a 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
