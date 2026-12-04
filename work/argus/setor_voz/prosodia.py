@@ -84,20 +84,23 @@ def virgulas(arq, texto, seg, alvo, ini, ms):
 
 
 def acabamento(arq):
-    """as pontas, o volume e o pico do perfil (o es-5 tinha 235/255 ms de silêncio e pico 1,11 = estouro)"""
-    import soundfile as sf
+    """as pontas, o volume e o pico do perfil (o es-5 tinha 235/255 ms de silêncio e pico 1,11 = estouro). A receita aprovada da Mochi
+    (docs/MOCHI-VOZ.md §2): aparar as pontas, compressor + volume + limitador — o volume sobe até −19 LUFS SEM o pico passar de 0,5
+    (antes: o volume certo e depois o pico baixado por escala = −23 LUFS, quieto demais)."""
+    import soundfile as sf, subprocess, sys
     y, sr = sf.read(arq)
     if y.ndim > 1: y = y.mean(1)
     fala = np.where(np.abs(y) > 0.02 * np.max(np.abs(y)))[0]
     if len(fala): y = y[max(0, fala[0] - int(sr * PONTAS_MS[0] / 1000)):fala[-1] + int(sr * PONTAS_MS[1] / 1000)]
-    try:
-        import pyloudnorm as pyln
-        y = pyln.normalize.loudness(y, pyln.Meter(sr).integrated_loudness(y), LUFS)
-    except Exception: pass
-    p = np.max(np.abs(y))
-    if p > PICO: y = y * (PICO / p)
     sf.write(arq, y.astype(np.float32), sr)
-
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'motor'))
+    try:
+        import mundo; ff = mundo.ffmpeg()
+    except Exception: ff = 'ffmpeg'
+    tmp = arq[:-4] + '_ac.wav'
+    filtro = 'acompressor=threshold=-24dB:ratio=3:attack=5:release=80,loudnorm=I=%.1f:TP=%.1f:LRA=7,alimiter=limit=%.2f' % (LUFS, 20 * np.log10(PICO), PICO)
+    r = subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-af', filtro, '-ar', str(sr), tmp], capture_output=True)
+    if r.returncode == 0: os.replace(tmp, arq)
 
 def roda(pedido, saida, base='.'):
     d = pedido['prosodia']; os.makedirs(saida, exist_ok=True); t = time.time()
