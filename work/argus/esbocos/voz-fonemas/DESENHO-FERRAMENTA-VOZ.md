@@ -28,6 +28,24 @@ escolha.py          gera N versões (velocidades), a régua mede todas, fica a q
 provas/             os casos que o dono já julgou de ouvido; toda mudança na régua precisa acertar TODOS
 ```
 
+## As bibliotecas e acervos que já estudamos e baixamos — cada um na sua divisão (nada se perde)
+| O quê | Para que serve | Divisão | Onde está |
+|---|---|---|---|
+| eSpeak NG (es-419) + dicionários | texto → fonemas | Geração | venv-voz (espeakng_loader) |
+| Kokoro-82M | fonemas → voz base | Geração | venv-voz |
+| Chatterbox VC | troca o timbre para o Guardião | Geração | venv-voz |
+| Qwen3-TTS VoiceDesign | criou o Guardião por descrição (guardado para voz nova) | Geração (uma vez) | D:\Argus\ferramentas\qwen-tts |
+| ffmpeg (imageio-ffmpeg) | acabamento: volume e pico | Geração | venv-voz |
+| Whisper | ouve as palavras e onde cada uma começa/termina | Régua · o que diz + Verdade (banco) | venv-voz |
+| wav2vec2 de fonemas (CTC) + torchaudio forced_align | ouve SOM POR SOM e alinha cada som no tempo; a "impressão do som" de cada palavra | Régua · o que diz / com que voz + Verdade (banco) | venv-voz |
+| Praat (parselmouth) + librosa | tom, melodia, pausas, velocidade, "s" | Régua · como diz + Verdade (espelho) | venv-voz |
+| Chatterbox VoiceEncoder | é a mesma voz do Guardião? (semelhança) | Régua · com que voz | venv-voz (ve.safetensors) |
+| UTMOS (SpeechMOS, MIT) | soa humano? nota geral | Régua · com que voz | venv-voz (torch.hub) |
+| Common Voice 26 Rioplatense (CC0) | 61 homens paraguaios, 1.117 falas | Verdade (espelho + banco es) | D:\Argus\vozes-paraguai |
+| OpenSLR 61 (Argentina) | recusado pelo dono | sai | — |
+| falas da Mochi (site) | só como CASOS das provas (erros que o ouvido achou), nunca como modelo | Provas | catalogo/media/voz |
+| (falta) vozes brasileiras humanas | a verdade do português | Verdade (pt) — parte 6 | a baixar com o ok do dono |
+
 ## As provas (a régua tem que concordar com o ouvido do dono)
 | Caso | O dono disse | A régua precisa |
 |---|---|---|
