@@ -1,12 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Fila 124: mensagens da sala + vozes na central da Stella (só teste)",
- "arquivos": [
-  "firestore.rules",
-  "tools/regras-teste.py",
-  "functions/stella.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796355522.279268,
+   "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
+  },
   {
    "t": 1796344165.9306874,
    "r": "Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)"
@@ -42,10 +42,6 @@
   {
    "t": 1796228781.4160657,
    "r": "decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP"
-  },
-  {
-   "t": 1796228596.826293,
-   "r": "B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)"
   }
  ],
  "leu": 1796355325.8151443
