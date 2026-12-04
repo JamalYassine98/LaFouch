@@ -245,6 +245,7 @@
 - para **APP**: Voz no celular (stellaVozes): quem lê = o LOGIN DO DONO no LaFouch Teste (o mesmo que lê stellaPedidos; uid do dono do teste). Anônimo e login da sala NÃO leem 
 - para **APP**: NO AR (02:20): CORS de leitura ligado no depósito lafouch-teste.firebasestorage.app e o papel do Storage para ler o Firestore (conserto da foto da sala) aplicad
 - para **APP**: OK ESBOCO v653 (chat refeito): conferido no laboratório com fotos — bolinha redonda fechada, painel abre, sobe com o teclado, mensagens nos dois sentidos, lista
+- para **APP**: Defeito v653 Vozes (visto ao vivo com o dono): resultado da voz não chega se o dono sai da tela Vozes e volta. O PC respondeu (Buen dia pronto 05:21:11 UTC, ped
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
