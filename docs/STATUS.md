@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Voz: o celular tocar o áudio de stellaVozes (CORS do bucket de teste) | tools/configura-publicar-nuvem.sh |
 
 ## Fila
 

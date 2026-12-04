@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Voz: o celular tocar o áudio de stellaVozes (CORS do bucket de teste)",
+ "arquivos": [
+  "tools/configura-publicar-nuvem.sh"
+ ],
  "ultimas": [
   {
    "t": 1796358178.3189437,
