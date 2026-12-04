@@ -66,8 +66,9 @@ def _py(v):
 
 class SalaNuvem:
     """A sala no Firestore do teste. base = o endereço do Firestore (o emulador: http://127.0.0.1:8080)."""
-    def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None):
-        self.codigo, self.base = codigo, base.rstrip('/')
+    def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None, sessao='ESBOCO'):
+        # Fila 125 (dono 04/12 01:14): cada sessão entra na MESMA sala com o próprio login e a própria fila (ordens/<SESSÃO>-0001)
+        self.codigo, self.base, self.sessao = codigo, base.rstrip('/'), sessao
         self.funcoes = funcoes or 'https://%s-%s.cloudfunctions.net' % (REGIAO, PROJETO)
         self.token, self.vence = None, 0
     def _pede(self, metodo, url, corpo=None, auth=True):
@@ -82,22 +83,28 @@ class SalaNuvem:
     def entra(self):
         """salaEntra (NUVEM 03/12 18:21): 200 {ok, sala, vence (ms), uid, token} · 403 {motivo:'codigo'} · 429 {motivo:'bloqueado'}.
         O token é de login PERSONALIZADO: troca-se pelo de uso no login do Firebase com a chave pública de web do teste."""
-        r = urllib.request.Request(self.funcoes + '/salaEntra', data=json.dumps({'codigo': self.codigo}).encode(), headers={'Content-Type': 'application/json'}, method='POST')
+        r = urllib.request.Request(self.funcoes + '/salaEntra', data=json.dumps({'codigo': self.codigo, 'sessao': self.sessao}).encode(), headers={'Content-Type': 'application/json'}, method='POST')
         try: j = json.load(urllib.request.urlopen(r, timeout=20))
         except urllib.error.HTTPError as e:
             try: m = json.loads(e.read()).get('motivo', '')
             except Exception: m = ''
-            raise SystemExit('a sala não abriu: %s' % {'codigo': 'código errado, vencido ou já em uso', 'bloqueado': 'muitos códigos errados — espere 10 min', 'so-teste': 'isso só existe no projeto de teste'}.get(m, 'erro %d' % e.code))
+            raise SystemExit('a sala não abriu: %s' % {'codigo': 'código errado, vencido ou já em uso', 'bloqueado': 'muitos códigos errados — espere 10 min', 'so-teste': 'isso só existe no projeto de teste', 'sessao': 'sessão fora da lista'}.get(m, 'erro %d' % e.code))
         auth = os.environ.get('SALA_AUTH', 'https://identitytoolkit.googleapis.com')   # o emulador: http://127.0.0.1:9099/identitytoolkit.googleapis.com
         t = self._pede('POST', '%s/v1/accounts:signInWithCustomToken?key=%s' % (auth.rstrip('/'), chave_web_teste()), {'token': j['token'], 'returnSecureToken': True}, auth=False)
         self.token, self.vence = t['idToken'], j.get('vence', 0) / 1000.0
     def sala(self):
         j = self._pede('GET', self._doc(''))
         return {k: _py(v) for k, v in (j or {}).get('fields', {}).items()}
-    def manda(self, n, ordem):
-        f = dict(ordem, n=n); self._pede('PATCH', self._doc('/ordens/' + _n(n)), {'fields': {k: _val(v) for k, v in f.items()}})
+    def _id(self, n): return '%s-%s' % (self.sessao, _n(n))
+    def manda(self, n, ordem):   # a ordem nasce com 'criada' = hora do servidor (a regra exige; o celular cumpre na ordem de chegada)
+        f = dict(ordem, n=n); nome = self._doc('/ordens/' + self._id(n)).split('/v1/', 1)[1]
+        self._pede('POST', self._doc('').split('/documents/')[0] + '/documents:commit', {'writes': [{'update': {'name': nome, 'fields': {k: _val(v) for k, v in f.items()}},
+            'currentDocument': {'exists': False}, 'updateTransforms': [{'fieldPath': 'criada', 'setToServerValue': 'REQUEST_TIME'}]}]})
+    def fala(self, texto):   # balão no celular (Fale com o Claude), com o nome da sessão
+        self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': texto[:500]},
+            'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
     def resposta(self, n):
-        j = self._pede('GET', self._doc('/respostas/' + _n(n)))
+        j = self._pede('GET', self._doc('/respostas/' + self._id(n)))
         return {k: _py(v) for k, v in j['fields'].items()} if j else None
 
 
