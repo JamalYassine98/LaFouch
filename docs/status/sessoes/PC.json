@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796352521.6130767,
+   "r": "APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\\Users\\jamal\\LaFouch-apks"
+  },
+  {
    "t": 1796338927.0701213,
    "r": "Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou"
   },
