@@ -16,7 +16,9 @@ def prepara(id_, base=None):
 def _monta(c, base, patch=None):
     """A cópia do app num commit (com a mudança, se houver), montada com o mesmo build.js do app de verdade e do APK."""
     shutil.rmtree(c, ignore_errors=True); os.makedirs(c)
-    ar = subprocess.run(['git', '-C', R, 'archive', base] + PARTES, capture_output=True)
+    # o build.js da v644 em diante embute o Argus (work/argus/motor/js) no pacote do teste: a cópia leva essa pasta quando o commit a tem
+    extra = ['work/argus/motor/js'] if subprocess.run(['git', '-C', R, 'cat-file', '-e', base + ':work/argus/motor/js'], capture_output=True).returncode == 0 else []
+    ar = subprocess.run(['git', '-C', R, 'archive', base] + PARTES + extra, capture_output=True)
     if ar.returncode: raise SystemExit('git archive falhou: ' + ar.stderr.decode()[:200])
     subprocess.run(['tar', '-x', '-C', c], input=ar.stdout, check=True)
     if patch and os.path.exists(patch) and os.path.getsize(patch):
