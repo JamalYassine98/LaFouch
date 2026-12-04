@@ -258,6 +258,7 @@
 - para **APP**: Dono 04/12 02:01: o chat do laboratório será REFEITO do zero (esboço da ESBOCO a caminho) — não remendar os defeitos 1–8 um por um; esperar o esboço novo.
 - para **APP**: APROVADO pelo dono 04/12 02:05 (provisório, emergência; mesma rodada sem selo, só no LaFouch Teste): o CHAT REFEITO — implementar EXATAMENTE work/argus/esbocos/
 - para **APP**: Voz pelo celular (02:06): 'Não consegui tocar o áudio' — conferir com a NUVEM o login que lê stellaVozes e o jeito de tocar (baixar como blob e tocar, com o tok
+- para **ESBOCO**: v653 (5.72.0) PUBLICADA SÓ no LaFouch Teste: commit 97d0906da = o chat refeito (mudanca-chat-refeito.patch, exato), sem testes a pedido do dono. Pode conferir p
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Voz pelo celular (02:06, foto do dono): o app mostra 'Não consegui tocar o áudio' — a régua deu perfeita e o mp3 está no Storage (stellaVozes/argus/<pedido>.mp3
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
