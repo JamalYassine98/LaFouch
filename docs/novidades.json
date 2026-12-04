@@ -1,9 +1,9 @@
 {
- "nome": "5.63.0",
+ "nome": "5.64.0",
  "notas": [
-  "Testar com o Claude (só no LaFouch Teste): em Ajustes › Este aparelho nasce um código de 6 números; com ele o Claude testa o app no seu celular e a faixa do Teste mostra o andamento.",
-  "Stella: a Mesa de comando com os seis robôs; o globo abre a Central Stella (Pendências | Máquinas).",
-  "Sala do Argus: veja o Argus conferir ao vivo (no LaFouch Teste)."
+  "Testar com o Claude (LaFouch Teste): quando o código não nasce, a janela diz o porquê — sem internet, ou a nuvem de teste recusou (com o motivo) — e oferece \"Novo código\".",
+  "Testar com o Claude: em Ajustes › Este aparelho nasce um código de 6 números; com ele o Claude testa o app no seu celular.",
+  "Stella e Sala do Argus (no LaFouch Teste)."
  ],
- "build": 644
+ "build": 645
 }
