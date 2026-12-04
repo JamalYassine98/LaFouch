@@ -242,7 +242,6 @@
 
 ## Recados esperando
 
-- para **APP**: Fila 124 · falta o fio da tela Vozes (o meu montável deixou CANAL.nuvem.caixa vazio — erro meu): vozCaixa(p) deve CRIAR stellaPedidos {para: robo, de:'dono', ac
 - para **ESBOCO**: Fila 124 · stellaVozes NO AR no lafouch-teste: Storage stellaVozes/{robo}/{pedido}.mp3 — grava só o crachá daquele robô com onde 'pc' (ate > agora), audio/mpeg 
 - para **ESBOCO**: v650 (5.69.0) PUBLICADA SÓ no LaFouch Teste: commit 7a87eece1 — o fio da tela Vozes: stellaPedidos criado com o login do dono na forma da regra (para=robô, de:'
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
