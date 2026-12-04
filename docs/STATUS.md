@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| NUVEM | Fila 125: sala para todas as sessões + conserto da foto recusada (só teste, sem selo) | functions/sala.js, tools/regras-teste.py |
 
 ## Fila
 
@@ -257,6 +256,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 04/12 01:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação
 - 04/12 01:21 — APP: v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641
 - 04/12 00:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
 - 04/12 00:43 — NUVEM: Fila 124: Storage stellaVozes publicado no lafouch-teste
@@ -281,4 +281,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 18:21 — NUVEM: Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP
 - 03/12 17:50 — ESBOCO: Teste ao vivo (Fila 123) APROVADO 17:39, prioridade máxima: montável refeito no escuro sobre a v643 + contrato da sala fixado (APP e NUVEM em paralelo). Correções da Mesa/Sala: UM super patch depois que o Teste ao vivo existir (dono 17:49). Próximo da ESBOCO: o Argus falando com a sala no emulador.
 - 03/12 16:56 — ESBOCO: OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus.
-- 03/12 16:54 — PC: Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir.

@@ -1,11 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Fila 125: sala para todas as sessões + conserto da foto recusada (só teste, sem selo)",
- "arquivos": [
-  "functions/sala.js",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796358178.3189437,
+   "r": "Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação"
+  },
   {
    "t": 1796355822.208457,
    "r": "Fila 124: Storage stellaVozes publicado no lafouch-teste"
@@ -41,10 +42,6 @@
   {
    "t": 1796310384.790223,
    "r": "Stella fatias 1+2 no lafouch-teste (regras + stellaPasse no ar; emulador 3644/3644, 9/9; cupom 27/27); comandos da conta stella-pc entregues ao dono"
-  },
-  {
-   "t": 1796306641.4083114,
-   "r": "Stella fatia 1 (regras + tabela + provas) no ramo nuvem/stella-f1: emulador 3644/3644, estragos 8/8 (run 47119676789); não publicado. Respondido à ESBOCO (nomes das coleções) e ao PC (crachá opção A, conta stella-pc)."
   }
  ],
  "leu": 1796358166.5484202
