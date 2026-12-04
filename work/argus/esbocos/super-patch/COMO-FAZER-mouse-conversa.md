@@ -26,3 +26,12 @@ esboco_voz_central.jpg (com estudos de verdade desta noite).
   e voz_ensina {estudo, fala, palavras[], motivo}; o plantão faz e escreve o resultado + um stella/estudos (etiqueta PC).
   NUVEM: as ações novas nas regras + a stellaPasse do PC (já no plano). ESBOCO: o plantão lê os pedidos e escreve estudos. APP: as telas.
 Testado no simulador: as duas telas no escuro, sem erro. Não testado: celular real, a central da Stella (os dados ainda não chegam).
+
+# Conserto da conversa (dono 04/12 00:56–01:08: "o chat buga todas as telas", "não consigo retrair", "deixa igual o que planejamos pros robôs")
+Montável: mudanca-conversa-conserto.patch sobre a v650 (7a87eece1): src/nucleo/teste-ao-vivo.js + www/style.css (43 linhas).
+Esboço: esboco_conversa_conserto.jpg (aberta × recolhida).
+- A caixa aprovada dos robôs (03/12 08:40–09:09): ícone de Conversas no começo (janela de baixo com a conversa toda) · a mensagem do
+  dono fica acima da caixa até a resposta · a resposta em até 2 linhas com "…" (tocar abre a conversa toda) · enviar redondo ao lado.
+- ⌄ recolhe tudo num botão redondo no canto (a bolinha verde avisa resposta nova); a tela abre espaço embaixo enquanto a conversa está aberta.
+- O mouse some 1,5 s depois de cada toque.
+- Falta do aprovado: o microfone dentro do campo (o WebView do Android não tem ditado próprio; fica para a caixa única dos robôs).
