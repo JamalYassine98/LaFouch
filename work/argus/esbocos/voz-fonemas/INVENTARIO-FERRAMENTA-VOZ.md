@@ -7,7 +7,7 @@ Tudo nasceu entre 30/11 e 03/12, quase tudo HOJE, um arquivo por problema — o 
 | Peça | O que faz | Divisão | Lógica ou remendo | Prova de hoje |
 |---|---|---|---|---|
 | porta.py (198) | recebe o pedido e despacha para 9 caminhos **e também é a régua** (confere) | Porta + Régua misturadas | lógica, mas faz 2 papéis | — |
-| espelho.json · espelho_es_py.json | como se fala: velocidade, pausas, "s", pergunta (pt = Mochi; es = 61 paraguaios) | Verdade | **pt ainda é a Mochi** | es_py: lógica (humanos) |
+| espelho.json · espelho_es_py.json | como se fala: velocidade, pausas, "s", pergunta (pt = locutores da Rádio Câmara, humanos; es = 61 paraguaios) | Verdade | lógica (humanos) — CORRIGIDO 22:4x: o pt NÃO é a Mochi | ok |
 | espelho_es.json · espelho_es_homem_ar.json | Mochi es · Argentina | Verdade | **sobras** (Mochi não serve; Argentina recusada) | — |
 | dicionario_fonemas*.json | palavras com som travado (pode, acá…) | Verdade | lógica | — |
 | sotaque.py | separa paraguaios de argentinos pelo "sh" | Verdade (preparo) | lógica, usado 1 vez | 61 de 166 pessoas |
@@ -43,5 +43,5 @@ Tudo nasceu entre 30/11 e 03/12, quase tudo HOJE, um arquivo por problema — o 
 - A régua separada da porta, em 3 perguntas (o que diz · como diz · com que voz), cada uma num lugar.
 - "O que diz" que aceita o que humano faz (vogais juntas entre palavras).
 - "Com que voz" que ouve CADA PALAVRA comparada à mesma palavra dita por humanos — é o que falta para pegar o "esfuerzo".
-- A verdade do português (espelho.json) ainda é a Mochi: precisa de humanos brasileiros, como fizemos com os paraguaios.
+- A verdade do português (espelho.json) já é humana (Rádio Câmara), mas só o espelho: falta o banco de palavras humanas do pt.
 - Toda medida só entra se concordar com os casos que o ouvido do dono já julgou (A boa · "esfuerzo" ruim · "atá" · es-8 robótica · es-5 melhor).

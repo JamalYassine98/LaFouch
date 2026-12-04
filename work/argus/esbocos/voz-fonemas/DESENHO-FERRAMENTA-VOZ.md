@@ -9,7 +9,7 @@ e só entra se concordar com o que o ouvido do dono já julgou (as PROVAS).
 ```
 porta.py            entrada única: pedido → divisão certa → resultado com SELO ou SEM SELO (não mede nada)
 verdade/            COMO HUMANOS FALAM — preparado uma vez por língua, só lido depois
-  espelho_<lingua>.json   ritmo, pausas, "s", melodia de pergunta/afirmação (es = 61 paraguaios; pt = brasileiros a medir)
+  espelho_<lingua>.json   ritmo, pausas, "s", melodia de pergunta/afirmação (es = 61 paraguaios; pt = locutores da Rádio Câmara)
   banco_<lingua>/         CADA PALAVRA dita por humanos: os sons ouvidos, a duração e a "impressão do som"
   dicionario_<lingua>.json
   prepara.py              monta espelho e banco a partir de gravações (o sotaque.py e o espelho_fala.py entram aqui)
@@ -44,7 +44,8 @@ provas/             os casos que o dono já julgou de ouvido; toda mudança na r
 | Common Voice 26 Rioplatense (CC0) | 61 homens paraguaios, 1.117 falas | Verdade (espelho + banco es) | D:\Argus\vozes-paraguai |
 | OpenSLR 61 (Argentina) | recusado pelo dono | sai | — |
 | falas da Mochi (site) | só como CASOS das provas (erros que o ouvido achou), nunca como modelo | Provas | catalogo/media/voz |
-| (falta) vozes brasileiras humanas | a verdade do português | Verdade (pt) — parte 6 | a baixar com o ok do dono |
+| locutores da Rádio Câmara (CC BY) | o espelho do português (já humano) | Verdade (pt) | verdade/espelho.json |
+| (falta) banco de palavras do pt | cada palavra dita por brasileiros | Verdade (pt) — parte 6 | a ver com o dono |
 
 ## As provas (a régua tem que concordar com o ouvido do dono)
 | Caso | O dono disse | A régua precisa |
@@ -61,6 +62,6 @@ provas/             os casos que o dono já julgou de ouvido; toda mudança na r
 3. **Banco de palavras humanas (es)** — das falas dos 61 paraguaios: cada palavra com sons, duração e impressão do som.
 4. **Régua por palavra** — o_que_diz e com_que_voz contra o banco, até as 5 provas ficarem verdes.
 5. **Limpar** — sai o que o inventário marcou (prosodia, melodia, espelhos da Mochi/Argentina, pedaços, ultima_longa), com backup.
-6. **Português** — o mesmo caminho com vozes brasileiras humanas (a verdade do pt ainda é a Mochi).
+6. **Português** — o banco de palavras humanas do pt (o espelho do pt já é humano: Rádio Câmara).
 
 Selo da voz = régua inteira sem problema + as provas verdes. Não gera nada novo até a parte 4.

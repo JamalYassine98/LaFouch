@@ -1,8 +1,12 @@
 # Setor VOZ do Argus (dono 30/11 01:22 · integrado 03/12 06:10)
 A porta de qualidade de toda fala dos robôs. A MESMA régua no PC do dono (plantão, placa de vídeo) e na nuvem (Fase B).
+DIVISÕES (desenho aprovado 03/12 22:30 · parte 1 em 03/12 22:4x; lugares.py diz onde fica cada uma):
+- `porta.py` só despacha · `verdade/` como humanos falam (espelhos, dicionários, vozes/guardiao.wav, sotaque.py, espelho_fala.py)
+  · `geracao/` texto → voz (fonemas, troca, desenho, prosodia+acabamento, melodia) · `regua/` só mede (confere.py = a régua inteira;
+  sons, regua_forte, ritmo, natural, estudo) · `escolha.py` · `provas/`.
 A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); quem garante que é a mesma é esta régua.
 
-- `porta.py pedido.json saida/` — confere cada fala e dá o selo (SELO DADO / SEM SELO) em saida/resultado.json.
+- `porta.py pedido.json saida/` — despacha; a régua (regua/confere.py) confere cada fala e dá o selo (SELO DADO / SEM SELO) em saida/resultado.json.
 - `sons.py` (era esbocos/voz-fala/regua.py) + `regua_forte.py` — Whisper (palavras) + wav2vec2 fonético (sons).
 - `ritmo.py` (era esbocos/voz-argus/medidas.py) — pausas, velocidade e o 's', na mesma medida do espelho.
 - `espelho.json` — o locutor nativo (Rádio Câmara, CC BY; 72 janelas de voz masculina sem música): 10% · 50% · 90%.

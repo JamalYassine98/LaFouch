@@ -1,7 +1,7 @@
 """A RÉGUA ESCOLHE, NÃO CORRIGE (dono 03/12 21:26–21:33: o es-8 ficou robótico porque cada som foi esticado e o tom redesenhado em cima
 de uma voz pronta). A voz fala do jeito natural dela; só se mexe no que ela aceita NA HORA DE FALAR (velocidade, pontuação, a vogal
 longa no fim da pergunta). Várias versões → cada uma ganha a voz do Guardião (troca de timbre) e o acabamento (volume e pontas, que não
-mexem nos sons) → a RÉGUA INTEIRA mede todas (porta.confere: palavras, sons, acento, ritmo e pergunta dos paraguaios, acabamento,
+mexem nos sons) → a RÉGUA INTEIRA mede todas (regua/confere.py: palavras, sons, acento, ritmo e pergunta dos paraguaios, acabamento,
 semelhança com a voz aprovada, naturalidade) → fica a que tem menos problemas (empate: a mais natural).
 Pedido: {"setor": "voz", "id": "...", "escolhe": {"frase": "...", "lingua": "es", "voz": "guardiao", "velocidades": [0.85, 0.9, 0.95, 1.0],
           "ultima_longa": [false, true]}}"""
@@ -10,7 +10,7 @@ import os, json, time, shutil
 
 def roda(pedido, saida, base='.'):
     import fonemas, troca, prosodia
-    porta = fonemas.regua()
+    R = fonemas.regua()
     d = pedido['escolhe']; os.makedirs(saida, exist_ok=True); t = time.time()
     frase, lingua, voz = d['frase'], d.get('lingua', 'es'), d.get('voz', 'guardiao')
     corr = fonemas.dicionario(lingua); pal = [p for p in fonemas.palavras(frase) if p not in '.,?!;:¿¡']
@@ -24,9 +24,9 @@ def roda(pedido, saida, base='.'):
             nome = 'v%03d-%s' % (round(v * 100), 'longa' if longa else 'curta'); pasta = os.path.join(saida, nome)
             g = fonemas.roda({'fonemas': {'frase': frase, 'lingua': lingua, 'velocidade': v, 'ultima_longa': longa, 'so_gerar': True}}, pasta)
             final = os.path.join(saida, nome + '.wav')
-            w = vc.generate(g['b'], target_voice_path=porta.VOZES[voz]); ta.save(final, w.cpu(), vc.sr)
+            w = vc.generate(g['b'], target_voice_path=R.VOZES[voz]); ta.save(final, w.cpu(), vc.sr)
             prosodia.acabamento(final)
-            r = porta.confere({'arquivo': final, 'texto': frase, 'esperado': esperado, 'lingua': lingua, 'voz': voz}, saida)
+            r = R.confere({'arquivo': final, 'texto': frase, 'esperado': esperado, 'lingua': lingua, 'voz': voz}, saida)
             r.update({'versao': nome, 'velocidade': v, 'ultima_longa': longa, 'mandou': g['mandou']}); res['versoes'].append(r)
     res['versoes'].sort(key=lambda r: (len(r['problemas']), -(r.get('natural') or 0)))
     melhor = res['versoes'][0]; shutil.copy(os.path.join(saida, melhor['versao'] + '.wav'), os.path.join(saida, 'ESCOLHIDA.wav'))

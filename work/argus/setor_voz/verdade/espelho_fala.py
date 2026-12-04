@@ -4,7 +4,7 @@ o Guardião = as falas dele que o dono aprovar. Guarda p10/p50/p90 (como o espel
   pergunta = quanto a voz sobe na última sílaba forte e quanto cai no fim (em semitons, igual para voz de homem e de mulher).
 Uso: python3 espelho_fala.py <pasta com .mp3/.wav> <lista.json do site ou -> <saida.json> "<fonte>" """
 import sys, os, glob, json, numpy as np, librosa
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ritmo
+import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares, ritmo
 
 def melodia(y, sr=ritmo.SR):
     """o contorno em semitons (relativo à mediana da própria fala): sobe = do meio ao pico do fim; cai = do pico ao último som"""

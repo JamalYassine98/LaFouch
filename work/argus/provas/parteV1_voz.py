@@ -3,7 +3,7 @@ Não carrega os ouvidos de IA (Whisper/fonemas): usa os sons que a régua ouviu 
 import os, sys, types
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'setor_voz'))
 sys.modules.setdefault('sons', types.ModuleType('sons'))
-import porta
+import lugares; porta = lugares.regua()   # a régua mora em regua/confere.py (divisões 03/12)
 ok = 0; tot = 0
 def prova(nome, cond):
     global ok, tot; tot += 1; ok += bool(cond); print(('✓ ' if cond else '✗ ') + nome)

@@ -8,6 +8,7 @@ Fonemas e timbre não mudam aqui (os fonemas vêm do fonemas.py; o timbre, depoi
 Pedido: {"setor": "voz", "id": "...", "prosodia": {"fonte": "argus.wav", "referencia": "mochi.wav", "texto": "...", "lingua": "es"}}"""
 import os, json, time
 import numpy as np
+import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares
 
 PONTAS_MS = (35, 75)        # silêncio no começo e no fim (o perfil da Mochi: 30–40 e 60–210 ms)
 LUFS, PICO = -19.0, 0.5     # volume e pico do perfil (Mochi: −18,5 ±0,5 LUFS, pico 0,40–0,55)
@@ -33,7 +34,7 @@ def ajusta(fonte, referencia, saida, texto, lingua, espelho=None):
     if [s['som'] for s in sa] != [s['som'] for s in sr_]: raise SystemExit('as duas falas não têm os mesmos sons')
     da, dr = np.diff(ba), np.diff(br)
     escala = da.sum() / dr.sum()                     # sem espelho: o ritmo total do Argus fica; cada som toma a proporção da referência
-    E = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), espelho), encoding='utf-8')) if espelho else None
+    E = json.load(open(os.path.join(lugares.VERDADE, espelho), encoding='utf-8')) if espelho else None
     if E:   # com o ESPELHO de gente de verdade (dono 03/12 21:06: os paraguaios): a velocidade é a do meio deles (p50)
         import ritmo, librosa
         vel = ritmo.medir(librosa.load(fonte, sr=ritmo.SR)[0])['sil_s']
@@ -93,7 +94,7 @@ def acabamento(arq):
     fala = np.where(np.abs(y) > 0.02 * np.max(np.abs(y)))[0]
     if len(fala): y = y[max(0, fala[0] - int(sr * PONTAS_MS[0] / 1000)):fala[-1] + int(sr * PONTAS_MS[1] / 1000)]
     sf.write(arq, y.astype(np.float32), sr)
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'motor'))
+    sys.path.insert(0, os.path.join(lugares.ARGUS, 'motor'))
     try: import imageio_ffmpeg  # noqa: F401  (o ffmpeg que o python das vozes não tem: instala uma vez, como o do plantão)
     except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'imageio-ffmpeg'], check=False)
     try:

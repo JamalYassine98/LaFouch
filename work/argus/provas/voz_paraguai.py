@@ -1,5 +1,5 @@
 # PROVA · o espanhol do Paraguai no dicionário (dono 03/12 19:35): sem yeísmo — "ll" = ʎ, "y" = ɟʝ, nos dois jeitos que o eSpeak escreve.
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'setor_voz'))
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'setor_voz')); import lugares  # as divisões (03/12)
 import fonemas as F
 C = [('llave', 'ʝˈaβe', 'ʎˈaβe'), ('calló', 'kajjˈo', 'kaʎˈo'), ('cayó', 'kaʝˈo', 'kaɟʝˈo'), ('ayer', 'aʝˈeɾ', 'aɟʝˈeɾ'), ('hoy', 'ˈoɪ', 'ˈoɪ'),
      ('pantalla', 'pantˈajja', 'pantˈaʎa'), ('frente', 'fɾˈɛnte', 'fɾˈɛnte')]

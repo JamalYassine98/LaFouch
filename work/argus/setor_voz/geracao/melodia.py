@@ -6,7 +6,8 @@ Como: o tom (Praat, pelo parselmouth) até 60% da fala fica o da voz; dali a voz
 sílaba forte) e cai só o que o espelho cai; o desenho fino da voz (o vaivém de cada sílaba) é mantido em cima da curva nova.
 Uso: python3 melodia.py entrada.wav saida.wav <lingua> "texto"   (só pergunta muda; afirmação passa igual)"""
 import os, sys, json, subprocess
-AQUI = os.path.dirname(os.path.abspath(__file__))
+import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares
+AQUI = lugares.VERDADE   # os espelhos moram na verdade/
 INICIO, PICO = 0.60, 0.86     # onde começa a subida e onde fica o pico (fração da fala com voz); o fim da pergunta é a última sílaba forte
 
 

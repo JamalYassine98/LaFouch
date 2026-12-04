@@ -17,7 +17,7 @@ def nota(arq):
 # NATURALIDADE POR PEDAÇO (dono 03/12 22:03, "sim"): a nota da frase inteira é uma MÉDIA — um pedaço robótico (o "esfuerzo" rangido
 # da escolhe-3 A) se esconde nela. O mesmo ouvinte (UTMOS) ouve a fala em pedaços curtos sobrepostos, do começo ao fim da voz (o último
 # pedaço termina onde a voz termina); a régua olha o PIOR pedaço. Uma lógica só para qualquer frase e qualquer defeito (rangido, chiado,
-# corte) — não é regra de um lugar. O mínimo do pior pedaço sai de vozes humanas limpas (porta.NATURAL_PEDACO_MIN), não do ouvido.
+# corte) — não é regra de um lugar. O mínimo do pior pedaço sai de vozes humanas limpas (regua/confere.py NATURAL_PEDACO_MIN), não do ouvido.
 JANELA, PASSO = 1.0, 0.25   # s
 def pedacos(arq):
     import torch, librosa

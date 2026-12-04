@@ -4,11 +4,12 @@ cada palavra tem os seus fonemas e a sílaba forte já estudados. Este passo, pa
      correções do dono em dicionario_fonemas.json (a correção dele sempre vence);
   2. gera a frase do jeito de hoje (a voz lê o texto sozinha) e do jeito novo (a voz recebe os fonemas do dicionário) — Kokoro,
      a mesma voz;
-  3. a RÉGUA (porta.confere: Whisper + wav2vec2 fonético) ouve cada uma e diz, palavra por palavra, esperado × ouvido.
+  3. a RÉGUA (regua/confere.py: Whisper + wav2vec2 fonético) ouve cada uma e diz, palavra por palavra, esperado × ouvido.
 Roda no python das vozes do PC (plantão, pedido de voz com "fonemas"). Pedido: {"setor": "voz", "id": "...",
 "fonemas": {"frase": "Você pode conferir o caixa agora?", "voz": "pm_santa", "velocidade": 1.0}}."""
 import os, json, re, time
-AQUI = os.path.dirname(os.path.abspath(__file__))
+import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares
+AQUI = lugares.VERDADE   # os dicionários moram na verdade/
 DIC = os.path.join(AQUI, 'dicionario_fonemas.json')          # português do Brasil
 LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a do eSpeak (a régua)  — espanhol: dono 03/12 19:11
     'pt': {'dic': DIC, 'kokoro': 'p', 'espeak': 'pt-br', 'voz': 'pm_santa', 'base': 'voz'},
@@ -18,13 +19,8 @@ LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a 
 }
 
 def regua():
-    """a porta da VOZ (porta.py desta pasta), carregada pelo caminho: há outras porta.py no Argus (setor_app, setor_site, setor_gesto)
-    e, conforme quem chamou, "import porta" achava a errada (escolhe 03/12 21:4x: 'porta' sem faixa)"""
-    import importlib.util, sys
-    if 'porta_voz' not in sys.modules:
-        sp = importlib.util.spec_from_file_location('porta_voz', os.path.join(AQUI, 'porta.py')); mod = importlib.util.module_from_spec(sp)
-        sys.modules['porta_voz'] = mod; sp.loader.exec_module(mod)
-    return sys.modules['porta_voz']
+    """a régua da voz (regua/confere.py) — lugares.regua()"""
+    return lugares.regua()
 
 
 def dicionario(lingua='pt'):
@@ -78,7 +74,7 @@ def para_kokoro(ipa):
 def roda(pedido, saida):
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
-    porta = regua()
+    R = regua()
     f = pedido['fonemas']; frase = f['frase']; lingua = f.get('lingua', 'pt'); L = LINGUAS[lingua]
     voz = f.get('voz', L['voz']); vel = float(f.get('velocidade', 1.0))
     os.makedirs(saida, exist_ok=True); t = time.time(); corr = dicionario(lingua)
@@ -117,13 +113,13 @@ def roda(pedido, saida):
     fora = sorted({c for tk in b_toks for c in tk if vocab and c not in vocab})
     pack = pipe.load_voice(voz)
     # uma FRASE por vez (a voz junta tudo numa fala só e some a pausa do ponto): cada frase sai sozinha e entre elas entra a pausa
-    # de fim de frase do espelho da língua (o começo da faixa nativa, porta.faixa)
+    # de fim de frase do espelho da língua (o começo da faixa nativa, R.faixa)
     frases, cur = [], []
     for tk in b_toks:
         cur.append(tk)
         if tk.endswith(('.', '?', '!')): frases.append(cur); cur = []
     if cur: frases.append(cur)
-    pausa = np.zeros(int(24000 * (porta.faixa(lingua)['pausa_longa_ms'][0] + 60) / 1000), dtype=np.float32)
+    pausa = np.zeros(int(24000 * (R.faixa(lingua)['pausa_longa_ms'][0] + 60) / 1000), dtype=np.float32)
     au = []
     for i, fr in enumerate(frases):
         if i: au.append(pausa)
@@ -137,7 +133,7 @@ def roda(pedido, saida):
     res = {'setor': 'voz', 'fonemas': {'frase': frase, 'voz': voz, 'esperado': esperado, 'kokoro_leu': leu, 'b_mandou': ' '.join(b_toks) + fim, 'base': L['base'], 'simbolos_fora_da_voz': fora,
            'trocadas': trocou, 'melodia': mel}, 'falas': []}
     for arq in ('A-texto.wav', 'B-fonemas.wav', 'C-melodia.wav'):
-        try: res['falas'].append(porta.confere({'arquivo': arq, 'texto': frase, 'esperado': esperado, 'lingua': lingua}, saida))
+        try: res['falas'].append(R.confere({'arquivo': arq, 'texto': frase, 'esperado': esperado, 'lingua': lingua}, saida))
         except Exception as e: res['falas'].append({'arquivo': arq, 'ok': False, 'problemas': ['não ouviu: %s: %s' % (type(e).__name__, e)]})
     res['selo'] = False; res['estado'] = 'TESTE'; res['minutos'] = round((time.time() - t) / 60, 1)
     json.dump(res, open(os.path.join(saida, 'resultado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
