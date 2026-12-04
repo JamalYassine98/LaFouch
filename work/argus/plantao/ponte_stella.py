@@ -1,0 +1,135 @@
+# PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39): o celular pede VOZES pela Central (stellaPedidos, acao voz_gera / voz_ensina);
+# esta ponte, dentro do plantão do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da NUVEM 04/12 00:35,
+# sem chave guardada: a prova de quem é vem do login do dono no gcloud do Windows), põe cada um na CAIXA LOCAL (o mesmo caminho do
+# VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
+# e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
+import os, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
+PROJ, REG = 'lafouch-teste', 'southamerica-east1'
+FS = 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % PROJ
+CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do projeto de teste (a mesma do app, src/97-nuvem.js NV_T)
+BALDE = 'lafouch-teste.firebasestorage.app'
+ROBOS_COM_VOZ = {'argus': ('qwen-argus-1/argus.wav', '¿Podés leer la frase acá frente a mí, sin esfuerzo?')}   # a voz aprovada e o que ela diz
+_TOK = {}
+
+
+def _http(metodo, url, corpo=None, tok=None, cab=None, cru=None):
+    h = {'Content-Type': 'application/json'}; h.update(cab or {})
+    if tok: h['Authorization'] = 'Bearer ' + tok
+    dados = cru if cru is not None else (json.dumps(corpo).encode() if corpo is not None else None)
+    r = urllib.request.Request(url, data=dados, headers=h, method=metodo)
+    with urllib.request.urlopen(r, timeout=60) as x: return json.loads(x.read() or b'{}')
+
+
+def cracha(robo):
+    t = _TOK.get(robo)
+    if t and t['ate'] > time.time() + 120: return t['id']
+    sa = 'stella-pc@%s.iam.gserviceaccount.com' % PROJ; aud = 'https://%s-%s.cloudfunctions.net/stellaPasse' % (REG, PROJ)
+    prova = subprocess.run(['cmd.exe', '/c', 'gcloud', 'auth', 'print-identity-token', '--impersonate-service-account=' + sa, '--audiences=' + aud, '--include-email'],
+                           capture_output=True, text=True, timeout=120).stdout.strip().splitlines()[-1]
+    p = _http('POST', aud, {'robo': robo, 'token': prova})
+    s = _http('POST', 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
+    _TOK[robo] = {'id': s['idToken'], 'ate': time.time() + 3300}
+    return s['idToken']
+
+
+def _v(x):   # valor do Firestore REST → python
+    if 'stringValue' in x: return x['stringValue']
+    if 'integerValue' in x: return int(x['integerValue'])
+    if 'doubleValue' in x: return x['doubleValue']
+    if 'booleanValue' in x: return x['booleanValue']
+    if 'arrayValue' in x: return [_v(y) for y in x['arrayValue'].get('values', [])]
+    if 'mapValue' in x: return {k: _v(y) for k, y in x['mapValue'].get('fields', {}).items()}
+    return None
+
+
+def novos(robo, tok):
+    q = {'structuredQuery': {'from': [{'collectionId': 'stellaPedidos'}], 'where': {'compositeFilter': {'op': 'AND', 'filters': [
+        {'fieldFilter': {'field': {'fieldPath': 'para'}, 'op': 'EQUAL', 'value': {'stringValue': robo}}},
+        {'fieldFilter': {'field': {'fieldPath': 'estado'}, 'op': 'EQUAL', 'value': {'stringValue': 'novo'}}}]}}}}
+    out = []
+    for d in _http('POST', FS + ':runQuery', q, tok):
+        if 'document' in d:
+            doc = d['document']; f = {k: _v(x) for k, x in doc.get('fields', {}).items()}
+            if f.get('acao') in ('voz_gera', 'voz_ensina'): f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; out.append(f)
+    return out
+
+
+def responde(doc, estado, resposta, tok):
+    w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': estado}, **({'resposta': {'stringValue': resposta[:2000]}} if resposta is not None else {})}},
+         'updateMask': {'fieldPaths': ['estado'] + (['resposta'] if resposta is not None else [])},
+         'updateTransforms': [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]}
+    _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
+
+
+def caixa_local(CX, p, espera=1500):
+    json.dump(p, open(os.path.join(CX, 'pedidos', p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    r = os.path.join(CX, 'resultados', p['id'], 'resultado.json'); t = time.time()
+    while not os.path.exists(r):
+        if time.time() - t > espera: raise RuntimeError('o plantão não terminou %s em %d min' % (p['id'], espera // 60))
+        time.sleep(5)
+    time.sleep(2); return json.load(open(r, encoding='utf-8')).get('voz') or {}
+
+
+def acabamento(ff, ent, sai):
+    """o acabamento da ferramenta (geracao/prosodia.py) só com o ffmpeg: −19 LUFS e pico 0,5, sem o 'auto level' do limitador"""
+    g = 0.0
+    for _ in range(4):
+        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', ent, '-af', 'acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume=%.2fdB,alimiter=limit=0.50:level=0' % g, sai], check=True)
+        m = subprocess.run([ff, '-i', sai, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True).stderr.decode('utf-8', 'replace')
+        L = float(m.rsplit('I:', 1)[1].split('LUFS')[0])
+        if abs(L + 19) < 0.3: break
+        g += -19 - L
+
+
+def gera(CX, doc, tok, robo, ff):
+    d = doc.get('dados') or {}; frase = (d.get('frase') or '').strip()[:300]
+    if robo not in ROBOS_COM_VOZ: raise RuntimeError('a voz de %s ainda não foi escolhida' % robo)
+    ref, txt = ROBOS_COM_VOZ[robo]; pid = 'stella-' + doc['_id']
+    os.makedirs(os.path.join(CX, 'voz', pid), exist_ok=True); shutil.copy(os.path.join(CX, 'voz', ref), os.path.join(CX, 'voz', pid, 'voz.wav'))
+    g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'desenho': {'frase': frase, 'lingua': 'Spanish', 'voz_fixa': {'audio': 'voz.wav', 'texto': txt}, 'tomadas': 8, 'semente': int(time.time()) % 1000}})
+    tom = [f['arquivo'] for f in g.get('falas', []) if f.get('ok')]
+    if not tom: raise RuntimeError('o Qwen não gravou')
+    rid = pid + '-regua'; os.makedirs(os.path.join(CX, 'voz', rid), exist_ok=True)
+    for a in tom: shutil.copy(os.path.join(CX, 'resultados', pid, a), os.path.join(CX, 'voz', rid, a))
+    r = caixa_local(CX, {'id': rid, 'setor': 'voz', 'audios': [{'arquivo': a, 'texto': frase, 'lingua': 'es', 'voz': robo} for a in tom]})
+    fs = r.get('falas', [])
+    for f in fs: f['p'] = [x for x in f.get('problemas', []) if not x.startswith('acabamento')]
+    fs.sort(key=lambda f: (len(f['p']), -(f.get('natural') or 0))); m = fs[0]
+    wav = os.path.join(CX, 'resultados', pid, m['arquivo']); mp3 = os.path.join(CX, 'resultados', pid, 'ESCOLHIDA.mp3')
+    # o acabamento da ferramenta (−19 LUFS, pico 0,5) e o mp3 para o celular
+    fin = os.path.join(CX, 'resultados', pid, 'ESCOLHIDA.wav'); acabamento(ff, wav, fin)
+    subprocess.run([ff, '-loglevel', 'error', '-y', '-i', fin, '-b:a', '128k', mp3], check=True)
+    cam = 'stellaVozes/%s/%s.mp3' % (robo, doc['_id'])
+    _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')),
+          tok=tok, cab={'Content-Type': 'audio/mpeg'}, cru=open(mp3, 'rb').read())
+    json.dump({'robo': robo, 'frase': frase, 'wav': fin}, open(os.path.join(CX, 'resultados', pid, 'ponte.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    import re
+    pals = [w for w in re.findall(r"[\wáéíóúñü]+", frase, re.I)]
+    return json.dumps({'audio': cam, 'natural': m.get('natural'), 'semelhanca': m.get('semelhanca'), 'problemas': m['p'][:6], 'palavras': pals[:40], 'estudo': doc['_id'], 'frase': frase}, ensure_ascii=False)
+
+
+def ensina(CX, doc):
+    d = doc.get('dados') or {}; j = os.path.join(CX, 'resultados', 'stella-' + str(d.get('estudo', '')), 'ponte.json')
+    if not os.path.exists(j): raise RuntimeError('não achei a voz %s' % d.get('estudo'))
+    pj = json.load(open(j, encoding='utf-8'))
+    r = caixa_local(CX, {'id': 'ensina-stella-' + doc['_id'], 'setor': 'voz', 'ensina': {'arquivo': pj['wav'], 'texto': pj['frase'], 'lingua': 'es',
+        'fala': 'bom' if d.get('fala') in ('boa', 'bom') else 'ruim', 'palavras': {p: 'ruim' for p in (d.get('palavras') or [])}, 'motivo': d.get('motivo', '')}})
+    a = r.get('aprendeu') or {}; o = a.get('ouvido') or {}
+    return json.dumps({'aprendeu': list((a.get('escolha') or {}).keys()), 'ouvido': 'ligado' if o.get('ativo') else 'dormindo', 'ruins': o.get('palavras_ruins'), 'boas': o.get('palavras_boas')}, ensure_ascii=False)
+
+
+def laco(CX, ff, log=print):
+    """roda para sempre (thread do plantão): a cada 15 s olha os pedidos de voz de cada robô com voz"""
+    while True:
+        for robo in ROBOS_COM_VOZ:
+            try:
+                tok = cracha(robo)
+                for doc in novos(robo, tok):
+                    responde(doc, 'recebido', None, tok); log('ponte: %s %s' % (doc['acao'], doc['_id']))
+                    try:
+                        res = gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc)
+                        responde(doc, 'feito', res, cracha(robo))
+                    except Exception as e:
+                        responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo)); log('ponte falhou: %s' % e)
+            except Exception as e: log('ponte (segue): %s' % str(e)[:200])
+        time.sleep(15)
