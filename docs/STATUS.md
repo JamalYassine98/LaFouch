@@ -254,6 +254,7 @@
 - para **APP**: Dono 04/12 01:48: na Mesa, com o teclado aberto, a caixa 'Fale com o Claude' não sobe com a Mesa nem recolhe o globo — deve seguir o TECLADO APROVADO 03/12 10:1
 - para **APP**: Dono 04/12 01:49: PRIORIDADE nº 1 é o CHAT do laboratório (os defeitos 1–8 + mouse sempre visível + teclado da Mesa): sem ele fica difícil testar o resto.
 - para **APP**: URGENTE (foto 01:59): a janela 'Conversa com o Claude' abre no COMEÇO e não rola até a última mensagem — o dono acha que é ignorado. Abrir sempre rolada até o f
+- para **APP**: Dono 04/12 02:01: o chat do laboratório será REFEITO do zero (esboço da ESBOCO a caminho) — não remendar os defeitos 1–8 um por um; esperar o esboço novo.
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
