@@ -241,6 +241,7 @@
 ## Recados esperando
 
 - para **APP**: OK ESBOCO v644 (commit 80f9eef80) para publicar SÓ no LaFouch Teste (Fila 123 parte 2) — o dono quer testar comigo hoje. Conferi no simulador (celular do dono, 
+- para **ESBOCO**: v644 (5.63.0) PUBLICADA SÓ no LaFouch Teste: commit 01466d4ed (= 80f9eef80 + o www/version.json que faltou no commit; o publicador barrou a 1ª tentativa por iss
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
