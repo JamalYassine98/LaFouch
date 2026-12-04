@@ -147,5 +147,19 @@ def confere(item, base):
         if NATURAL_PEDACO_MIN is not None and pior['nota'] < NATURAL_PEDACO_MIN:
             r['problemas'].append('soa robótico num pedaço: %.2f de %.1f a %.1f s (mínimo %.2f)' % (pior['nota'], pior['de'], pior['ate'], NATURAL_PEDACO_MIN))
     except Exception as e: r['problemas'].append('naturalidade não medida: %s' % type(e).__name__)
+    # 6. CADA PALAVRA DENTRO DO HUMANO (dono 03/12 22:46–23:00): os números do robótico (medidas.py) palavra por palavra, contra os
+    # limites dos paraguaios (verdade/limites_humanos_<lingua>.json), escolhidos pelo banco de erros (o que o ouvido do dono reprovou)
+    lim = os.path.join(lugares.VERDADE, 'limites_humanos_%s.json' % item.get('lingua', 'pt'))
+    if os.path.exists(lim) and item.get('texto'):
+        try:
+            import medidas; LH = json.load(open(lim, encoding='utf-8'))
+            m = medidas.mede(arq, item['texto'], item.get('lingua', 'pt')); r['palavras_medidas'] = m['palavras']
+            nome = {'hnr': 'voz limpa/metálica demais' , 'micro_melodia': 'o tom cai demais nas consoantes'}
+            for w in m['palavras']:
+                for k in ('hnr', 'micro_melodia'):
+                    x = w.get(k)
+                    if isinstance(x, (int, float)) and k in LH and not LH[k][0] <= x <= LH[k][1]:
+                        r['problemas'].append('robótico em "%s": %s (%s %.2f; humanos %.2f a %.2f)' % (w['palavra'], nome[k] if (k == 'hnr' and x > LH[k][1]) or k == 'micro_melodia' else 'voz rouca/suja demais', k, x, LH[k][0], LH[k][1]))
+        except Exception as e: r['problemas'].append('medidas por palavra não feitas: %s: %s' % (type(e).__name__, str(e)[:100]))
     r['ok'] = not r['problemas']
     return r

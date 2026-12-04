@@ -1,0 +1,12 @@
+{
+ "fonte": "medidas-humanos-1 (03/12 22:57): 233 falas, 2225 palavras, 61 homens paraguaios (Common Voice 26, CC0)",
+ "regra": "cada palavra entre o 2% e o 98% dos humanos. Escolhido pelo BANCO DE ERROS (regua/erros): com p2–p98 a régua marca o \"esfuerzo\" da A, a es-8, as duas Mochis e a py-1, e deixa a es-5 e a es-6 limpas (só a es-7 escapa). hnr = voz limpa/metálica demais (o estouro da Mochi); micro_melodia = o tom caindo demais nas consoantes (o \"esfuerzo\").",
+ "hnr": [
+  1.89,
+  16.77
+ ],
+ "micro_melodia": [
+  -4.61,
+  4.46
+ ]
+}
