@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796343098.5973234,
+   "r": "v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo"
+  },
+  {
    "t": 1796341682.965109,
    "r": "Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1795512385.0007734,
    "r": "v641 publicado: voltar único (seta, Android e navegador pelo mesmo voltaUm no 99c; saíram os voltares do 90/94/97u/99b; prova 'um voltar só'). Listas PARTE 1–3 recebidas; próximo: PARTE 1, uma tela por vez."
-  },
-  {
-   "t": 1795488251.5675607,
-   "r": "v633 (5.52.0) publicada: Parte 2 do plano; próximo: Parte 3 (Peças)"
   }
  ],
  "leu": 1796339008.1754692
