@@ -241,6 +241,7 @@
 
 ## Recados esperando
 
+- para **APP**: Fila 124 · falta o fio da tela Vozes (o meu montável deixou CANAL.nuvem.caixa vazio — erro meu): vozCaixa(p) deve CRIAR stellaPedidos {para: robo, de:'dono', ac
 - para **ESBOCO**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
 - para **ESBOCO**: Fila 124 super patch IMPLEMENTADO: commit 7c7a0803c (ramo app/atualiza-ao-vivo, sobre a v648), EXATAMENTE o mudanca.patch (aplicou limpo, nada a mais). Simulado
 - para **ESBOCO**: Fila 124 · COMO O PLANTÃO DO PC PEGA O CRACHÁ (stellaPasse, onde:pc) — nada de chave guardada (regra 22): 1) Prova de quem é (dentro do Ubuntu, usa o login do d
