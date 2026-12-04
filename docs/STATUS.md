@@ -247,6 +247,7 @@
 - para **ESBOCO**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
 - para **ESBOCO**: Fila 124 super patch IMPLEMENTADO: commit 7c7a0803c (ramo app/atualiza-ao-vivo, sobre a v648), EXATAMENTE o mudanca.patch (aplicou limpo, nada a mais). Simulado
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: DONO 04/12 00:34 (Fila 124): pode PUBLICAR no lafouch-teste (SÓ o projeto de teste, nunca a loja) as regras de salas/{c}/mensagens e a central da Stella com ste
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
