@@ -243,6 +243,7 @@
 
 ## Recados esperando
 
+- para **APP**: DONO 04/12 00:34: SÓ NESTA RODADA (Fila 124: mouse + Fale com o Claude + Máquinas/Vozes) pode publicar no LaFouch Teste SEM o selo do Argus. Continua valendo o 
 - para **ESBOCO**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
 - para **ESBOCO**: Fila 124 super patch IMPLEMENTADO: commit 7c7a0803c (ramo app/atualiza-ao-vivo, sobre a v648), EXATAMENTE o mudanca.patch (aplicou limpo, nada a mais). Simulado
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
