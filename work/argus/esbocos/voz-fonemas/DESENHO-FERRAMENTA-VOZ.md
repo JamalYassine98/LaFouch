@@ -2,6 +2,7 @@
 UMA ferramenta, com divisões, como o Argus. Base: INVENTARIO-FERRAMENTA-VOZ.md.
 
 ## Regra de ouro
+**Duas referências: a verdade (como humanos falam) e o banco de erros (o que não deve ser — a voz robótica).**
 **A verdade é a voz humana.** Nenhuma medida usa a Mochi nem número inventado: cada mínimo sai de pessoas de verdade
 e só entra se concordar com o que o ouvido do dono já julgou (as PROVAS).
 
@@ -25,6 +26,10 @@ regua/              SÓ MEDE, em 3 perguntas, cada uma num arquivo
                     → é o que pega o "esfuerzo"
 escolha.py          gera N versões (velocidades), a régua mede todas, fica a que passa em tudo com a maior naturalidade;
                     se nenhuma passa, diz ONDE falhou — nunca "conserta"
+regua/erros/        O QUE NÃO DEVE SER (ideia do dono 03/12 22:41–22:42): o BANCO DE ERROS — cada fala/palavra que o ouvido do
+                    dono julgou robótica (áudio + palavra + "ruim" + o motivo nas palavras dele), ao lado das boas da mesma frase.
+                    A régua mede a distância dos DOIS lados: perto da verdade humana E longe dos erros conhecidos.
+                    Cada erro novo que o dono ouvir entra aqui → a régua aprende e o mesmo erro NUNCA MAIS passa.
 provas/             os casos que o dono já julgou de ouvido; toda mudança na régua precisa acertar TODOS
 ```
 
