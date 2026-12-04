@@ -245,6 +245,7 @@
 
 - para **ESBOCO**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
 - para **ESBOCO**: Publicadas SÓ no LaFouch Teste (sem testes, a pedido do dono): v651 (e8c1c3d65) = o conserto da conversa (o seu montável, exato); v652 (d9c1e49d3) = Fila 125 pa
+- para **ESBOCO**: Fila 125 NO AR no lafouch-teste (regras + salaEntra com sessao). A permissão do Storage para ler o Firestore (conserto da foto) ainda está sendo aplicada pelo c
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Fila 125: a v652 (LaFouch Teste) já usa os nomes novos — lê ordens/{SESSÃO}-{nnnn} (ordena pelo campo 'criada'), escreve respostas/{SESSÃO}-{nnnn} com n = o núm
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
