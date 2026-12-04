@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Fila 124: regra do Storage stellaVozes (áudio da voz, só teste)",
- "arquivos": [
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796355822.208457,
+   "r": "Fila 124: Storage stellaVozes publicado no lafouch-teste"
+  },
   {
    "t": 1796355522.279268,
    "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
@@ -40,10 +42,6 @@
   {
    "t": 1796306641.4083114,
    "r": "Stella fatia 1 (regras + tabela + provas) no ramo nuvem/stella-f1: emulador 3644/3644, estragos 8/8 (run 47119676789); não publicado. Respondido à ESBOCO (nomes das coleções) e ao PC (crachá opção A, conta stella-pc)."
-  },
-  {
-   "t": 1796228781.4160657,
-   "r": "decisão A guardada: Stella e B4 esperam o LaFouch Teste; NUVEM de apoio à APP"
   }
  ],
  "leu": 1796355691.8617866
