@@ -1,7 +1,10 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 125: sala para todas as sessões + conserto da foto recusada (só teste, sem selo)",
+ "arquivos": [
+  "functions/sala.js",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796355822.208457,

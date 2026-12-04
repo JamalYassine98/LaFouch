@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Fila 125: sala para todas as sessões + conserto da foto recusada (só teste, sem selo) | functions/sala.js, tools/regras-teste.py |
 
 ## Fila
 
