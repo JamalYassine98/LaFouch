@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "conserto da conversa (super patch) + Fila 125 laboratório para todas as sessões",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796358092.1596165,
+   "r": "v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641"
+  },
   {
    "t": 1796355988.152991,
    "r": "v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641"
@@ -41,10 +42,6 @@
   {
    "t": 1796333035.72665,
    "r": "Fila 123 parte 1 (telas) a242a5adb, sem publicar; parte 2 espera 2 decisões da ESBOCO"
-  },
-  {
-   "t": 1796328129.9056146,
-   "r": "v643 publicada SÓ no LaFouch Teste (ad2e36feb, run 47190826873): só escuro + Mesa + Sala do Argus 1 e 2; oficial segue v641"
   }
  ],
  "leu": 1796355306.329449
