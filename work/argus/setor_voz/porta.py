@@ -18,6 +18,8 @@ def roda(pedido, saida):
     p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))
     if p.get('escolhe'):   # a régua ESCOLHE entre versões naturais, não corrige (dono 03/12 21:26–21:33; escolhe.py)
         import escolha; return escolha.roda(p, saida, base)
+    if p.get('medidas'):   # os números do robótico, palavra por palavra (dono 03/12 22:46; regua/medidas.py)
+        import medidas; return medidas.roda(p, saida, base)
     if p.get('natural'):   # soa humano? a nota de naturalidade (UTMOS) — dono 03/12 21:30 (natural.py)
         import natural; return natural.roda(p, saida, base)
     if p.get('espelho'):   # o espelho (régua) das pessoas que ficaram na separação do sotaque (espelho_fala.py)

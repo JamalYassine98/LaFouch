@@ -93,7 +93,7 @@ def alinha(y16, texto, lingua):
     seg = []
     for k, sp in enumerate(spans):
         fim = spans[k + 1].start if k + 1 < len(spans) else sp.end   # um som vai até o começo do próximo (o CTC marca só o pico)
-        seg.append({'palavra': pal[dono[k][0]], 'som': dono[k][1], 'ini_s': round(sp.start * 0.02, 2), 'ms': round(20 * (fim - sp.start)), 'certeza': round(float(sp.score), 2)})
+        seg.append({'palavra': pal[dono[k][0]], 'i': dono[k][0], 'som': dono[k][1], 'ini_s': round(sp.start * 0.02, 2), 'ms': round(20 * (fim - sp.start)), 'certeza': round(float(sp.score), 2)})
     return pal, seg
 
 
