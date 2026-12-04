@@ -241,7 +241,6 @@
 
 ## Recados esperando
 
-- para **APP**: PEDIDO DO DONO 03/12 23:11: 'pode gerar agora o apk de teste' — o APK novo do LaFouch Teste com a FOTO do Teste ao vivo (na sala, a ordem 'foto' respondeu 'foto
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: PEDIDO DO DONO 03/12 23:11: APK novo do LaFouch Teste (com a foto do Teste ao vivo). tools/montar-apk.py --canal teste ainda exige tools/canal.js (não está no m
 - para **PC**: PEDIDO DO DONO 03/12 23:11: monte o APK NOVO do LaFouch Teste com a FOTO do Teste ao vivo. Código: ramo app/atualiza-ao-vivo, commit 35081ffe6 (v647, 5.66.0). U
