@@ -226,8 +226,7 @@
       });
       if (!algum) h += '<div class="note n-ok">nada para o senhor agora</div>';
     } else {
-      h += '<div class="ctVazio"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>' +
-        '<b>As máquinas ainda não falam com o app</b><p>Quando o plantão do PC contar o que faz, aqui aparecem os estudos e a saúde de cada um.</p></div>';
+      h += renderMaquinas();   // familias/maquinas.js (aprovado 03/12; os dados chegam com a central da Stella)
     }
     el.innerHTML = h;
   }

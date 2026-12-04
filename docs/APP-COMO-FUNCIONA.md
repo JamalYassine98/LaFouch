@@ -184,6 +184,12 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Super patch (Fila 124, aprovado 04/12 00:24; montável work/argus/esbocos/super-patch/)
+- **Mouse do Claude** (`src/nucleo/teste-ao-vivo.js`): `toca` desliza um círculo "Claude" (28 px) até o botão, faz a onda e só então clica; `rola` arrasta e rola suave; "reduzir movimento" = sem deslizar nem onda; some quando a sala termina.
+- **Fale com o Claude**: com a sala ligada, a caixa (campo + enviar redondo 44 px) fica sobre a barra de baixo com os 3 últimos balões; envio = `salas/{código}/mensagens {de:'dono', texto, em}`; a ronda lê as `de:'claude'` novas. Regra da NUVEM ainda por fazer.
+- **Central › Máquinas** (`src/familias/maquinas.js`): Ferramentas da Stella (Vozes ›), os seis robôs com a bolinha, o painel do escolhido, Agora e Últimos estudos (dados da FATIA2; vazios honestos até a central mandar).
+- **Vozes** (`src/familias/voz.js`, tela `voz`, "‹ CENTRAL STELLA"): escolher o robô, gerar, resultado e ensinar; os pedidos vão por `stella/pedidos` (voz_gera, voz_ensina) — o plantão do PC faz.
+
 ## Teste ao vivo no celular — parte 1, as telas (Fila 123, aprovado 03/12 17:39; montável work/argus/esbocos/teste-ao-vivo/)
 - `src/nucleo/teste-ao-vivo.js`: um estado só (`TV`: desligado · esperando · testando · terminado), a janela de baixo "Testar com o Claude" (código de 6 números por `crypto.getRandomValues`, vale 1 h; Novo código; Parar o teste) e a MESMA faixa do canal (`#canalFaixa` ganha `tvOn` verde / `tvFim` vinho).
 - Liga só com `CANAL.aoVivo` — decidido no `src/nucleo/canal.js` (o único lugar que sabe "se é teste"). Ajustes › Este aparelho ganha a linha `tv` (tarefa, sem seta); no oficial `secs.tv` é `null` e a linha some.

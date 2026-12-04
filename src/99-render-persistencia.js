@@ -55,6 +55,7 @@
     renderMesa();
     renderRobo();
     renderCentral();
+    renderVoz();
     renderSalaArgus();
     renderArgCam();
     renderArgFotos();

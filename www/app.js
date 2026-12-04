@@ -171,7 +171,7 @@
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
   }
-  function tvMuda(e) { Object.assign(TV, e); tvFaixa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  function tvMuda(e) { Object.assign(TV, e); tvFaixa(); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';
@@ -223,15 +223,36 @@
     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
     return TV_A;
   }
+  // O MOUSE DO CLAUDE (dono 04/12 00:07: "quero um mouse seu para ver você navegando"): antes de cada toque o círculo desliza até o
+  // botão, faz a onda e SÓ ENTÃO toca; ao rolar, mostra o arrasto. Só no Teste ao vivo; some quando a sala termina. Mesma curva do app.
+  var TV_RATO = null;
+  function tvRato() {
+    if (!TV_RATO) {
+      TV_RATO = document.createElement('div'); TV_RATO.id = 'tvRato'; TV_RATO.setAttribute('aria-hidden', 'true'); TV_RATO.innerHTML = '<i></i><b>Claude</b>';
+      TV_RATO.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(TV_RATO);
+    }
+    return TV_RATO;
+  }
+  function tvRatoVai(x, y) { var r = tvRato(); r.classList.add('on'); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
+  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
+  function tvRatoSai() { if (TV_RATO) TV_RATO.classList.remove('on', 'toque'); }
+  function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   var TV_FAZ = {
     aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
     toca: function (o) {
       // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/argus/motor/js/base.js: tocaveis, nome)
       tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
-      if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"'); achados[k].click();
+      if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"');
+      var e = achados[k]; e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect();
+      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
     },
-    rola: function (o) { window.scrollTo({ top: +o.y || 0, left: 0, behavior: 'instant' }); },
+    rola: function (o) { // o arrasto: o dedo desce ou sobe no meio da tela, e a tela rola junto
+      var y = +o.y || 0, sobe = y > scrollY, x = innerWidth / 2;
+      return tvRatoVai(x, innerHeight * (sobe ? 0.7 : 0.3)).then(function () {
+        window.scrollTo({ top: y, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvRatoVai(x, innerHeight * (sobe ? 0.3 : 0.7));
+      });
+    },
     digita: function (o) {
       var c = String(o.campo || ''), e = [].slice.call(document.querySelectorAll('input,textarea')).find(function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
       if (!e) throw new Error('não achei o campo'); e.focus(); e.value = String(o.texto || ''); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
@@ -283,6 +304,7 @@
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
+      tvLeMensagens(cod);
       return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=50&orderBy=__name__').then(function (j) {
         var ords = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; })
           .filter(function (o) { return o.n > tvLido; }).sort(function (a, b) { return a.n - b.n; });
@@ -305,6 +327,37 @@
     }).catch(function () {}).then(function () { tvOcupado = false; });
   }
   function tvAnda() { if (!tvVez) tvVez = setInterval(tvRonda, 2000); }
+  // FALE COM O CLAUDE (dono 04/12 00:07–00:08: "como posso falar contigo no app"): durante o Teste ao vivo, a caixa de conversa aprovada
+  // (a mesma da Stella: campo "Fale com …" + enviar ao lado) fica embaixo; o que o dono escreve vai para salas/{código}/mensagens e
+  // as respostas do Claude aparecem em balões acima dela. O Claude lê a cada passo enquanto trabalha (a mensagem espera se ele parou).
+  var TV_MSG = [], tvMsgLida = '';
+  function tvConversa() {
+    var c = document.getElementById('tvConversa'), vive = TV.estado === 'testando';
+    if (!vive) { if (c) c.remove(); return; }
+    if (!c) {
+      c = document.createElement('div'); c.id = 'tvConversa';
+      c.innerHTML = '<div class="tvBaloes" aria-live="polite"></div><form class="tvCx"><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude">' +
+        '<button type="submit" class="tvEnv" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
+      c.querySelector('form').onsubmit = function (ev) {
+        ev.preventDefault(); var i = c.querySelector('input'), t = i.value.trim(); if (!t) return; i.value = '';
+        var m = { de: 'dono', texto: t, em: new Date().toISOString() }; TV_MSG.push(m); tvBaloes();
+        tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(m) }).catch(function () { m.erro = 1; tvBaloes(); });
+      };
+      document.body.appendChild(c);
+    }
+    tvBaloes();
+  }
+  function tvBaloes() {
+    var b = document.querySelector('#tvConversa .tvBaloes'); if (!b) return;
+    b.innerHTML = TV_MSG.slice(-3).map(function (m) { return '<p class="tvB ' + (m.de === 'claude' ? 'cl' : 'eu') + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.erro ? ' · não foi' : '') + '</p>'; }).join('');
+  }
+  function tvLeMensagens(cod) { // as do Claude (as do dono já estão na tela)
+    return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=100&orderBy=em').then(function (j) {
+      var novas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; })
+        .filter(function (m) { return m.de === 'claude' && m.em > tvMsgLida; });
+      if (novas.length) { tvMsgLida = novas[novas.length - 1].em; TV_MSG = TV_MSG.concat(novas); tvBaloes(); }
+    }).catch(function () {});
+  }
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
   function tvNovaSala() {
     var velho = TV.codigo, cod = tvCodigo();
@@ -333,8 +386,111 @@
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
     };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvBaloes(); }; } // provas e fotos: mostram cada estado sem a nuvem
   });
+  // ===== CENTRAL STELLA › MÁQUINAS (aprovado 03/12: central-pc/app/esboco_central_stella.jpg; dados = FATIA2-MAQUINAS.md) =====
+  // De cima para baixo: as FERRAMENTAS DA STELLA (Vozes, dono 04/12 00:18: "não do Argus, e sim DOS ROBÔS, da STELLA") · os RETRATOS dos
+  // seis com a bolinha (verde trabalhando bem · amarelo atenção · cinza sem notícia) · o PAINEL do escolhido (o que faz e onde; saúde e
+  // pausar) · AGORA (o "fazendo" do PC) · ÚLTIMOS ESTUDOS (stella/estudos, etiqueta PC|Nuvem). Os dados chegam pela central da Stella
+  // (S.maq = {pc:{vivo, fazendo, pausado}, estudos:[{robo, o_que, onde, estado, resumo}]}); sem notícia, cada parte diz isso.
+  var MAQ_ORDEM = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'];
+  function maqIco(d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var MAQ_ONDA = maqIco('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'), MAQ_PULSO = maqIco('<path d="M3 12h4l2-5 4 10 2-5h6"/>'), MAQ_PAUSA = maqIco('<path d="M9 6v12M15 6v12"/>');
+  function maqNome(k) { var r = MESA.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : k; }
+  function maqRetratos(ativo, act) {   // os seis em fila (a mesma fila na Máquinas e na Vozes)
+    var M = S.maq || {}, est = M.estado || {};
+    return '<div class="mqRet" role="tablist">' + MAQ_ORDEM.map(function (k) {
+      var e = est[k] || 'fora', on = ativo === k;
+      return '<button type="button" class="mqR' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-act="' + act + '" data-id="' + k + '"><span class="mqF"><img src="' + FOTO[k] + '" alt=""><i class="mqB ' + e + '"></i></span><span>' + maqNome(k) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function renderMaquinas() {
+    var M = S.maq || {}, k = S.maqRobo || 'argus', est = (M.estudos || []).filter(function (x) { return x.robo === k; }), pc = M.pc || null;
+    var fz = pc && pc.fazendo && pc.fazendo.robo === k ? pc.fazendo : null;
+    var h = '<div class="lbl">Ferramentas da Stella</div><section class="nvLista"><button type="button" class="vzLinha" data-act="vozAbre"><span class="vzIc">' + MAQ_ONDA + '</span>' +
+      '<span class="vzTx"><b>Vozes</b><small>gerar e ensinar a voz de cada robô</small></span><span class="vzSeta" aria-hidden="true">›</span></button></section>';
+    h += '<div class="lbl">Robôs</div>' + maqRetratos(k, 'maqRobo');
+    h += '<div class="mqPainel"><div><b>' + maqNome(k) + ' · ' + (fz ? 'estudando no PC' : pc ? 'parado' : 'sem notícia') + '</b><small>' + (fz ? esc(fz.o_que) + ' · desde ' + esc(fz.desde) : pc ? 'nada agora' : 'o plantão do PC ainda não contou') + '</small></div>' +
+      '<button type="button" class="mqBt" data-act="maqSaude" aria-label="Saúde"' + (pc ? '' : ' disabled') + '>' + MAQ_PULSO + '</button><button type="button" class="mqBt" data-act="maqPausa" aria-label="Pausar"' + (pc ? '' : ' disabled') + '>' + MAQ_PAUSA + '</button></div>';
+    if (fz) h += '<div class="lbl">Agora</div><div class="mqAgora">' + esc(fz.o_que) + '</div>';
+    h += '<div class="lbl">Últimos estudos</div>' + (est.length ? '<section class="nvLista">' + est.map(function (x) {
+      return '<div class="mqEst"><span class="mqEo">' + esc(x.o_que) + '</span><span class="mqOnde">' + (x.onde === 'nuvem' ? 'Nuvem' : 'PC') + '</span><span class="mqEe ' + (x.estado === 'pronto' ? '' : 'at') + '">' + esc(x.resumo || x.estado) + '</span></div>';
+    }).join('') + '</section>' : '<p class="mqVz">Nenhum estudo de ' + maqNome(k) + ' ainda.</p>');
+    return h;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    ACT.maqRobo = function (k) { S.maqRobo = k; render(); };
+    ACT.maqSaude = function () { lfToast('A saúde chega com a central da Stella', 'atencao'); };
+    ACT.maqPausa = function () { lfToast('Pausar chega com a central da Stella', 'atencao'); };
+  });
+  if (/#test/.test(location.hash)) window.__maqEsboco = function (o) { S.maq = o; render(); };
+  // ===== VOZ DOS ROBÔS (dono 03/12 23:05 + 04/12 00:08–00:12): a ferramenta de voz na CENTRAL STELLA › Máquinas =====
+  // O motor é o PC do dono (o plantão: o Qwen clona a voz do robô em várias tomadas e a RÉGUA escolhe; ninguém corrige à mão).
+  // Esta tela só PEDE e MOSTRA, pela CAIXA NA NUVEM de testes (caixa/{id}: o pedido, o estado e o resultado; o áudio no Storage):
+  //   Gerar  → pedido {setor:'voz', gera:{frase, robo}} · o plantão grava, mede e devolve {audio, natural, problemas[], palavras[]}
+  //   Ensinar → pedido {setor:'voz', ensina:{caixa, fala:'bom'|'ruim', palavras[], motivo}} · a ferramenta reaprende (regua/aprende.py)
+  // PC desligado ou escudinho pausado = o pedido espera na caixa (a tela diz isso; nada se perde).
+  // (as famílias carregam antes do estado S e do ACT: tudo nasce no DOMContentLoaded ou na primeira vez que a tela desenha)
+  function vozS() { return S.voz || (S.voz = { robo: 'argus', frase: '', estado: 'livre', res: null, fala: '', ruins: [], motivo: '', pc: null }); }
+  var VOZ_APROVADA = { argus: 1 };   // quem já tem a voz escolhida pelo dono (Argus: verdade/vozes/argus.wav, 03/12 23:31); os outros, quando o dono escolher
+  function vozIco(d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  var VOZ_PLAY = vozIco('<path d="M8 5v14l11-7z"/>'), VOZ_ONDA = vozIco('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>');
+  function vozPc() {
+    var p = vozS().pc;
+    return '<div class="vzPc' + (p === true ? ' on' : '') + '"><i></i>' + (p === true ? 'PC ligado · o plantão ouve os pedidos' : p === false ? 'PC desligado · o pedido espera na caixa até ele ligar' : 'procurando o PC…') + '</div>';
+  }
+  function renderVoz() {
+    var el = $('v-voz');
+    if (!el || S.view !== 'voz') return;
+    var v = vozS(), nome = maqNome(v.robo), h = '<div class="top"><div><h1>Vozes</h1><p class="msSub">A voz de cada robô · o motor é o PC</p></div></div>' + maqRetratos(v.robo, 'vozRobo') + vozPc();
+    if (!VOZ_APROVADA[v.robo]) { el.innerHTML = h + '<div class="ctVazio">' + VOZ_ONDA.replace('width="20" height="20"', 'width="40" height="40"') + '<b>A voz de ' + nome + ' ainda não foi escolhida</b><p>Quando o senhor escolher a voz dele, aqui ele gera e aprende como o Argus.</p></div>'; return; }
+    h += '<div class="lbl">Gerar</div><div class="vzCaixa"><textarea class="vzFrase" rows="2" maxlength="300" aria-label="Frase em espanhol" placeholder="Frase em espanhol" data-voz="frase">' + esc(v.frase) + '</textarea>' +
+      '<button type="button" class="go" data-act="vozGera"' + (v.estado === 'gerando' ? ' disabled' : '') + '>' + (v.estado === 'gerando' ? 'Gerando…' : 'Gerar') + '</button></div>';
+    if (v.estado === 'gerando') h += '<div class="vzAnda"><span class="vzBarra"><i></i></span>O PC está gravando 8 tomadas; a régua escolhe a melhor</div>';
+    if (v.res) {
+      var r = v.res, ok = !r.problemas.length;
+      h += '<div class="lbl">Resultado</div><section class="vzRes"><div class="vzOuve"><button type="button" class="vzPlay" data-act="vozToca" aria-label="Ouvir">' + VOZ_PLAY + '</button>' +
+        '<div><b>' + esc(r.frase) + '</b><small>naturalidade ' + String(r.natural).replace('.', ',') + ' · semelhança ' + String(r.semelhanca).replace('.', ',') + '</small></div></div>' +
+        '<div class="vzVeredito ' + (ok ? 'ok' : 'at') + '">' + (ok ? 'A régua diz: perfeita' : 'A régua diz: ' + r.problemas.length + (r.problemas.length === 1 ? ' ponto' : ' pontos')) + '</div>' +
+        (ok ? '' : '<ul class="vzProb">' + r.problemas.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>') + '</section>';
+      h += '<div class="lbl">Ensinar</div><section class="vzEnsina"><p class="vzQ">Como ficou para o senhor?</p><div class="ctLados" role="tablist">' +
+        [['bom', 'Boa'], ['ruim', 'Robótica']].map(function (x) { return '<button type="button" class="seg' + (v.fala === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (v.fala === x[0]) + '" data-act="vozFala" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      if (v.fala === 'ruim') {
+        h += '<p class="vzQ">Qual palavra soa robótica?</p><div class="vzPals">' + r.palavras.map(function (p) {
+          var on = v.ruins.indexOf(p) >= 0; return '<button type="button" class="vzPal' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="vozPal" data-id="' + esc(p) + '">' + esc(p) + '</button>';
+        }).join('') + '</div><input class="vzMotivo" type="text" maxlength="200" aria-label="O que o senhor ouviu" placeholder="O que o senhor ouviu (ex.: o S soa como X)" data-voz="motivo" value="' + esc(v.motivo) + '">';
+      }
+      if (v.fala) h += '<button type="button" class="go" data-act="vozEnsina">Ensinar</button>';
+      h += '</section>';
+    }
+    el.innerHTML = h;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    ACT.vozAbre = function () { setView('voz'); };
+    ACT.vozRobo = function (k) { var v = vozS(); if (v.robo !== k) { v.robo = k; v.res = null; v.fala = ''; v.ruins = []; } render(); };
+    ACT.vozFala = function (k) { vozS().fala = k === 'ruim' ? 'ruim' : 'bom'; if (vozS().fala === 'bom') vozS().ruins = []; render(); };
+    ACT.vozPal = function (p) { var L = vozS().ruins, i = L.indexOf(p); if (i >= 0) L.splice(i, 1); else L.push(p); render(); };
+    ACT.vozGera = function () {
+      var f = (vozS().frase || '').trim(); if (!f) return lfToast('Escreva a frase primeiro', 'atencao');
+      vozS().estado = 'gerando'; vozS().res = null; vozS().fala = ''; vozS().ruins = []; vozS().motivo = ''; render();
+      vozCaixa({ setor: 'voz', gera: { frase: f, robo: vozS().robo } });
+    };
+    ACT.vozEnsina = function () {
+      var v = vozS(); if (!v.res || !v.fala) return;
+      vozCaixa({ setor: 'voz', ensina: { caixa: v.res.caixa, fala: v.fala, palavras: v.ruins.slice(), motivo: v.motivo } });
+      lfToast('Ensinado: a ferramenta reaprende no PC', 'ok'); v.fala = ''; v.ruins = []; v.motivo = ''; render();
+    };
+    ACT.vozToca = function () { if (vozS().res && vozS().res.audio) { try { new Audio(vozS().res.audio).play(); } catch (e) {} } };
+    document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-voz'); if (k) vozS()[k] = e.target.value; });
+  });
+  // A CAIXA NA NUVEM (aprovada 02/12 00:59; as regras são da NUVEM): o pedido entra em caixa/{id}; o plantão do PC pega, faz e escreve o
+  // resultado no mesmo documento. Enquanto a caixa não existe, o pedido falha com o aviso de sempre e nada se perde da tela.
+  function vozCaixa(p) {
+    if (typeof CANAL === 'undefined' || !CANAL.nuvem || !CANAL.nuvem.caixa) { vozS().estado = 'livre'; render(); return lfToast('A caixa na nuvem ainda não existe: use o VOZ.bat no PC', 'atencao'); }
+    return CANAL.nuvem.caixa(p).then(function (res) { if (p.gera) { vozS().estado = 'livre'; vozS().res = res; render(); } })
+      .catch(function () { vozS().estado = 'livre'; render(); lfToast('O pedido não chegou ao PC', 'erro'); });
+  }
+  if (/#test/.test(location.hash)) window.__vozEsboco = function (o) { Object.assign(vozS(), o); render(); };
   // ===== Estado global (S), tipos de peça, utilitários de DOM/texto e regras de dados (limpeza, lotes no caixa). =====
   // Tipos de peça base: preço de venda, reposição e custo (US$).
   var TIPOS = [
@@ -7441,6 +7597,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     ['mesa', 'Stella'],
     ['robo', 'Escritório'],
     ['central', 'Central Stella'],
+    ['voz', 'Vozes'],
     ['argus', 'Sala do Argus'],
     ['argcam', 'Olho'],
     ['argfotos', 'Fotos do aviso'],
@@ -22293,8 +22450,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       });
       if (!algum) h += '<div class="note n-ok">nada para o senhor agora</div>';
     } else {
-      h += '<div class="ctVazio"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>' +
-        '<b>As máquinas ainda não falam com o app</b><p>Quando o plantão do PC contar o que faz, aqui aparecem os estudos e a saúde de cada um.</p></div>';
+      h += renderMaquinas();   // familias/maquinas.js (aprovado 03/12; os dados chegam com a central da Stella)
     }
     el.innerHTML = h;
   }
@@ -52926,6 +53082,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     renderMesa();
     renderRobo();
     renderCentral();
+    renderVoz();
     renderSalaArgus();
     renderArgCam();
     renderArgFotos();
