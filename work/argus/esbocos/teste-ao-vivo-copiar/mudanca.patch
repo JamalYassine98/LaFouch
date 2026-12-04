@@ -17,18 +17,24 @@ index 49d0109..5b6bcba 100644
      var y0 = null,
        dy = 0,
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
-index d8f86d1..e92738a 100644
+index d8f86d1..b487a18 100644
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
-@@ -23,6 +23,7 @@
+@@ -19,9 +19,12 @@
+     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
+     return 'Desligado';
+   }
++  // o ícone de COPIAR (dono 03/12 21:46): ao lado do número; copia a mensagem pronta para o Claude (traço 1,6, a família dos ícones)
++  var TV_COPIA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+   function tvCorpo() {
      var cod = TV.codigo.slice(0, 3) + ' ' + TV.codigo.slice(3);
-     if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCod">' + cod + '</div>' +
+-    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCod">' + cod + '</div>' +
++    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCodL"><div class="tvCod">' + cod + '</div>' +
++      '<button type="button" class="tvCp" data-act="tvCopia" aria-label="Copiar para o Claude">' + TV_COPIA + '</button></div>' +
        '<p class="tvSub">Vale por ' + tvMin() + ' min · só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
-+      '<button type="button" class="go pri" data-act="tvCopia">Copiar para o Claude</button>' +
        '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
      if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
-       '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
-@@ -175,10 +176,22 @@
+@@ -175,10 +178,22 @@
        lfToast(m, 'erro');
      });
    }
@@ -52,15 +58,15 @@ index d8f86d1..e92738a 100644
      if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
    });
 diff --git a/www/style.css b/www/style.css
-index a021def..accf492 100644
+index a021def..36b83fc 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3205,7 +3205,7 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
- .tvPt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+@@ -3206,6 +3206,8 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
  .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
  .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
--.tvJn .go{width:100%;min-height:44px}
-+.tvJn .go{width:100%;min-height:44px}.tvJn .go+.go{margin-top:-8px}   /* Copiar e Novo código: um par, 8 px entre os dois (o gap de 16 menos 8) */
+ .tvJn .go{width:100%;min-height:44px}
++.tvCodL{display:flex;align-items:center;justify-content:center;gap:8px}   /* o número e o ícone de copiar, pelo centro (L2) */
++.tvCp{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
  @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
  #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
