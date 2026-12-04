@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | Fila 123: mensagem honesta quando a nuvem recusa + Novo código (por dentro) | src/nucleo/relatorio.js, src/nucleo/teste-ao-vivo.js, tests/run.py |
 
 ## Fila
 
@@ -254,6 +253,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 21:38 — APP: teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar
 - 03/12 21:29 — NUVEM: Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)
 - 03/12 21:11 — APP: v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo
 - 03/12 21:03 — ESBOCO: OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC.
@@ -278,4 +278,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 14:41 — ESBOCO: Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM
 - 03/12 12:47 — APP: Mesa fatia 1 implementada (8a47e87bb); espera fotos/OK ESBOCO para publicar só no Teste
 - 03/12 12:06 — NUVEM: Stella fatias 1+2 no lafouch-teste (regras + stellaPasse no ar; emulador 3644/3644, 9/9; cupom 27/27); comandos da conta stella-pc entregues ao dono
-- 03/12 11:52 — APP: app-so-escuro implementado (628dd4c68, ramo app/atualiza-ao-vivo; backup antes); espera Argus+fotos da ESBOCO; próximo: Mesa
