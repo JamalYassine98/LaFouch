@@ -36,6 +36,19 @@ def semelhanca(arq, voz):
     e = _ENC['e']; sr = e.hp.sample_rate
     a = e.embeds_from_wavs([librosa.load(arq, sr=sr)[0]], sr, as_spk=True); b = e.embeds_from_wavs([librosa.load(VOZES[voz], sr=sr)[0]], sr, as_spk=True)
     return round(float(e.voice_similarity(a, b)), 3)
+def faixa(lingua='pt'):
+    """A FAIXA: o que a fala de referência faz (10%–90% do espelho), com folga onde a régua ainda é jovem."""
+    E = ESPELHOS.get(lingua, ESP)
+    return {'silabas_por_s': (E['silabas_por_s'][0], E['silabas_por_s'][2] + 0.1),
+            'pausa_longa_ms': (E['pausa_longa_ms'][0] - 30, E['pausa_longa_ms'][2] + 40),
+            'pausa_curta_ms': (E['pausa_curta_ms'][0], E['pausa_curta_ms'][2]),
+            's_ms_max': E['s_ms'][2] + 30,          # nenhum 's' esticado (o defeito de 03/12: 's' final com 200 ms)
+            'pergunta': E.get('pergunta')}
+FAIXA = faixa('pt')
+NATURAL_MIN = 4.0   # SOA HUMANO? (UTMOS, natural.py) — o dono 03/12 21:32: "o UTMOS tá certo, chiado não conta, tem que ser gravação
+                    # limpa mesmo". Calibrado pelo ouvido dele: es-6 (a evolução) 4,04 · es-5 3,94 · es-8 (robótico) 3,85.
+NOTA_SOM = 0.75      # por palavra (a mesma da régua de 30/11)
+NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
 
 def _norm(t):
