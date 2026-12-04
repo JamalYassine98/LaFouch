@@ -14,17 +14,15 @@ Esboço: esboco_mouse_e_conversa.jpg (escuro, 407 px). Só no LaFouch Teste, só
 Testado no simulador: toque de verdade pelo condutor (TV_FAZ.toca) com o mouse; balões e caixa; nenhum erro de página.
 Não testado: celular real, a regra da NUVEM (ainda não existe), a leitura das mensagens pela nuvem.
 
-# Parte 2 · VOZ DOS ROBÔS na Central Stella › Máquinas (dono 04/12 00:12: "quero a parte 2 junto com a parte 1")
-Montável: o MESMO mudanca.patch (as duas partes juntas; família nova src/familias/voz.js + bloco "VOZ DOS ROBÔS" no style.css; a tela
-v-voz no index.html e na lista de telas; a Voz é espaço da Stella como a Central — o mesmo fundo, sem topo e sem barra).
-Esboço: esboco_voz_central.jpg (Central › Máquinas com a linha "Voz dos robôs ›" · a tela Voz com resultado e "Robótica").
-- Voz (lugar, "‹ CENTRAL STELLA"): PC ligado/desligado (bolinha) · GERAR: a frase + "Gerar" (barra andando: "o PC está gravando 8
-  tomadas; a régua escolhe a melhor") · RESULTADO: ▶ ouvir, naturalidade e semelhança, "A régua diz: perfeita | N pontos" + a lista ·
-  ENSINAR: "Como ficou para o senhor?" Boa | Robótica (dois lados) · se Robótica: as palavras da frase para tocar + "O que o senhor
-  ouviu" · "Ensinar".
-- O motor é o PC: os pedidos vão pela CAIXA NA NUVEM de testes (aprovada 02/12 00:59, ainda não feita): caixa/{id} {setor:'voz',
-  gera:{frase, robo} | ensina:{caixa, fala, palavras[], motivo}} → o plantão pega, faz (Qwen clonando verdade/vozes/argus.wav, 8
-  tomadas, a régua escolhe; ensina = regua/aprende.py) e escreve o resultado {audio (Storage), natural, semelhanca, problemas[],
-  palavras[]} no mesmo documento. Sem a caixa, o app avisa "use o VOZ.bat no PC" (o pedido não se perde).
-  NUVEM: caixa/ nas regras do lafouch-teste (só o dono cria; só o plantão escreve o resultado). PLANTÃO (work/argus/plantao): ler a caixa.
-Testado no simulador: as duas telas no escuro, sem erro de página. Não testado: celular real, a caixa na nuvem (não existe ainda).
+# Parte 2 · VOZES — ferramenta da STELLA para todos os robôs, dentro da Central › Máquinas APROVADA (dono 04/12 00:12–00:18)
+Montável: o MESMO mudanca.patch. Famílias novas: src/familias/maquinas.js (a Máquinas aprovada em 03/12: retratos com a bolinha, painel
+com saúde e pausar, AGORA, ÚLTIMOS ESTUDOS — os dados da FATIA2-MAQUINAS.md) e src/familias/voz.js (a tela Vozes). Esboço:
+esboco_voz_central.jpg (com estudos de verdade desta noite).
+- Máquinas: "FERRAMENTAS DA STELLA" · Vozes › (ondas) · ROBÔS (os seis, bolinha verde/amarela/cinza) · painel do escolhido · Agora · Últimos estudos.
+- Vozes (lugar, "‹ CENTRAL STELLA"): a mesma fila dos seis para escolher o robô · quem ainda não tem voz escolhida mostra o vazio
+  ("A voz de X ainda não foi escolhida") · o Argus: PC ligado/desligado · Gerar · Resultado (▶, naturalidade, semelhança, a régua) ·
+  Ensinar (Boa | Robótica; palavras; o que ouviu).
+- Pedidos de longe pelo caminho aprovado (FATIA2 §5): stella/pedidos com duas ações a mais na lista fechada — voz_gera {robo, frase}
+  e voz_ensina {estudo, fala, palavras[], motivo}; o plantão faz e escreve o resultado + um stella/estudos (etiqueta PC).
+  NUVEM: as ações novas nas regras + a stellaPasse do PC (já no plano). ESBOCO: o plantão lê os pedidos e escreve estudos. APP: as telas.
+Testado no simulador: as duas telas no escuro, sem erro. Não testado: celular real, a central da Stella (os dados ainda não chegam).
