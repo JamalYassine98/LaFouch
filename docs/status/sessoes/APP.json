@@ -1,17 +1,12 @@
 {
  "nome": "APP",
- "agora": "Fila 124 super-patch (mouse + Fale com o Claude + Máquinas + Vozes), só no Teste",
- "arquivos": [
-  "src/40-formatos-venda.js",
-  "src/89-notificacoes.js",
-  "src/99-render-persistencia.js",
-  "src/familias/maquinas.js",
-  "src/familias/voz.js",
-  "src/nucleo/teste-ao-vivo.js",
-  "www/index.html",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796355498.543502,
+   "r": "v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641"
+  },
   {
    "t": 1796353441.8196893,
    "r": "v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641"
@@ -47,10 +42,6 @@
   {
    "t": 1796326680.440409,
    "r": "v643 pronta (ad2e36feb): só escuro + Mesa + Sala 1 e 2; espera OK ESBOCO para publicar só no Teste"
-  },
-  {
-   "t": 1796321649.2801266,
-   "r": "sala-argus-1 implementada (cf42fa2c5, sem publicar); fotos à ESBOCO; espera a parte 2"
   }
  ],
  "leu": 1796355306.329449
