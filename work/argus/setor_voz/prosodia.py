@@ -102,7 +102,9 @@ def acabamento(arq):
     tmp = arq[:-4] + '_ac.wav'
     filtro = 'acompressor=threshold=-24dB:ratio=3:attack=5:release=80,loudnorm=I=%.1f:TP=%.1f:LRA=7,alimiter=limit=%.2f' % (LUFS, 20 * np.log10(PICO), PICO)
     r = subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-af', filtro, '-ar', str(sr), tmp], capture_output=True)
-    if r.returncode == 0: os.replace(tmp, arq)
+    # erro não se esconde (escolhe-3: o acabamento falhou CALADO e as 8 versões saíram com pico 1,0 e −13 LUFS = o estouro no headset)
+    if r.returncode != 0: raise RuntimeError('acabamento (ffmpeg %s) falhou: %s' % (ff, r.stderr.decode('utf-8', 'replace')[-400:]))
+    os.replace(tmp, arq)
 
 def roda(pedido, saida, base='.'):
     d = pedido['prosodia']; os.makedirs(saida, exist_ok=True); t = time.time()
