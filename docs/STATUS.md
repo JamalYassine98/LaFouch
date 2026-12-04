@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | Fila 123: foto da tela no LaFouch Teste (plugin LfFoto) + APK novo do Teste | android-extra/LfFotoPlugin.java, tools/patch-android-impressora.py, src/nucleo/teste-ao-vivo.js |
+| APP | conserto por dentro: APK do Teste não baixava (pasta apk do cache) | src/97-atualiza-apk.js, tests/run.py, docs/APP-COMO-FUNCIONA.md |
 
 ## Fila
 
@@ -241,14 +241,14 @@
 
 ## Recados esperando
 
-- para **APP\20261203-234825-PC.md**: APK do LaFouch Teste montado no PC: C:\Users\jamal\LaFouch-apks\LaFouch-Teste-647.apk (19 MB) · commit 35081ffe6 (app/atualiza-ao-vivo) · versão 647 · pacote co
-- para **APP\20261203-235615-PC.md**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
-- para **APP\20261203-235745-PC.md**: ERRO no Atualizar APK do LaFouch Teste (foto do dono 03/12 23:56, celular com v646): achou o LaFouch-Teste-647 na release ('Atualização disponível · 20 MB'), ma
-- para **ESBOCO\20261203-235620-PC.md**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **APP**: APK do LaFouch Teste montado no PC: C:\Users\jamal\LaFouch-apks\LaFouch-Teste-647.apk (19 MB) · commit 35081ffe6 (app/atualiza-ao-vivo) · versão 647 · pacote co
+- para **APP**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
+- para **APP**: ERRO no Atualizar APK do LaFouch Teste (foto do dono 03/12 23:56, celular com v646): achou o LaFouch-Teste-647 na release ('Atualização disponível · 20 MB'), ma
+- para **ESBOCO**: Com o sim do dono (03/12), subi SÓ o LaFouch-Teste-647.apk na release 'apk' (35081ffe6, SHA1 D4:73:...:62:E9): o botão Atualizar APK do LaFouch Teste já acha a 
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 

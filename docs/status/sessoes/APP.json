@@ -1,10 +1,10 @@
 {
  "nome": "APP",
- "agora": "Fila 123: foto da tela no LaFouch Teste (plugin LfFoto) + APK novo do Teste",
+ "agora": "conserto por dentro: APK do Teste não baixava (pasta apk do cache)",
  "arquivos": [
-  "android-extra/LfFotoPlugin.java",
-  "tools/patch-android-impressora.py",
-  "src/nucleo/teste-ao-vivo.js"
+  "src/97-atualiza-apk.js",
+  "tests/run.py",
+  "docs/APP-COMO-FUNCIONA.md"
  ],
  "ultimas": [
   {
