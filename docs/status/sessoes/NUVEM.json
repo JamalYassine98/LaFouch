@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Fila 123 URGENTE: ligar login anônimo só no lafouch-teste + provas",
- "arquivos": [
-  "tools/configura-publicar-nuvem.sh"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796344165.9306874,
+   "r": "Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)"
+  },
   {
    "t": 1796338762.2560313,
    "r": "Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada"
@@ -40,10 +42,6 @@
   {
    "t": 1796228596.826293,
    "r": "B4 aprovado e guardado (lista viva, memória, Fila b4-testlab-nuvem)"
-  },
-  {
-   "t": 1796228425.858469,
-   "r": "B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY no Secret Manager da loja); B4 (Test Lab pela nuvem) desenhado, esperando o dono"
   }
  ],
  "leu": 1796343577.8051894
