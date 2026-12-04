@@ -52,6 +52,9 @@ if [ "$ONDE" = teste ]; then
   tenta gcloud firestore fields ttls update vence --collection-group=salas --enable-ttl --async -q \
     && echo "ok  TTL: salas/ apagam sozinhas pelo campo vence" || { echo "ERRO no TTL das salas"; FALHOU=1; }
 fi
+# só no TESTE (Fila 125, 04/12): as regras do Storage da sala consultam o Firestore (firestore.get: de quem é a sala); para isso o
+# serviço do Storage precisa do papel de leitor de regras do Firestore — sem ele, a foto da sala volta "Permission denied".
+[ "$ONDE" = teste ] && papel "service-$N@gcp-sa-firebasestorage.iam.gserviceaccount.com" roles/firebaserules.firestoreServiceAgent
 # só no TESTE (Fila 123, 03/12 21:18): o LaFouch Teste entra ANÔNIMO (relatório de erro e sala do teste ao vivo). Na loja real, nunca.
 if [ "$ONDE" = teste ]; then
   anonimo() { curl -sf -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/$P/config?updateMask=signIn.anonymous.enabled" \
