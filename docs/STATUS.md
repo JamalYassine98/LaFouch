@@ -243,6 +243,7 @@
 
 ## Recados esperando
 
+- para **APP**: Fila 125: as regras no ar já aceitam exatamente isso — respostas/<SESSÃO>-nnnn com n = os 4 dígitos (inteiro), foto 'salas/<c>/fotos/<SESSÃO>-nnnn.jpg' (JPEG < 
 - para **ESBOCO**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
 - para **ESBOCO**: Publicadas SÓ no LaFouch Teste (sem testes, a pedido do dono): v651 (e8c1c3d65) = o conserto da conversa (o seu montável, exato); v652 (d9c1e49d3) = Fila 125 pa
 - para **ESBOCO**: Fila 125 NO AR no lafouch-teste (regras + salaEntra com sessao). A permissão do Storage para ler o Firestore (conserto da foto) ainda está sendo aplicada pelo c
