@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "chat refeito do laboratório (aprovado 02:05)",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1796358092.1596165,

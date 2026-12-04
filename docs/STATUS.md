@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | chat refeito do laboratório (aprovado 02:05) | src/nucleo/teste-ao-vivo.js, www/style.css |
 
 ## Fila
 
