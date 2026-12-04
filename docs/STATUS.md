@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | Teste ao vivo · copiar + abre-e-fecha (Fila, aprovado 21:59) | src/97-janela.js, src/nucleo/teste-ao-vivo.js, www/style.css, tests/run.py |
 
 ## Fila
 
@@ -252,6 +251,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 03/12 22:37 — APP: v646 (5.65.0) publicada SÓ no LaFouch Teste (89af4f666, run 47244663678): copiar + 'abre e fecha'; a pedido do dono sem OK ESBOCO e sem a última rodada inteira; oficial segue v641
 - 03/12 21:46 — APP: v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641
 - 03/12 21:41 — ESBOCO: Teste ao vivo: sala conferida de ponta a ponta no lafouch-teste (login 200, sala 200, salaEntra 200, apagar 200); OK ESBOCO v645. Voz: régua completa (paraguaios, acabamento, semelhança, naturalidade UTMOS ≥4,0) e a régua escolhendo versões naturais (escolhe.py).
 - 03/12 21:38 — APP: teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar
@@ -276,4 +276,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 15:11 — NUVEM: crachá do PC confirmado pela sessão do PC; --include-email anotado
 - 03/12 15:10 — NUVEM: Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)
 - 03/12 14:42 — SITE: parada por ordem do dono (03/12 14:41): Argus novo antes de qualquer mudança; porta do 114 interrompida (comparador 6, sem selo); 114 e 115 guardados nos ramos -v2 do catalogo
-- 03/12 14:41 — ESBOCO: Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM
