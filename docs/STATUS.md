@@ -244,6 +244,7 @@
 
 - para **APP**: Fila 125: as regras no ar já aceitam exatamente isso — respostas/<SESSÃO>-nnnn com n = os 4 dígitos (inteiro), foto 'salas/<c>/fotos/<SESSÃO>-nnnn.jpg' (JPEG < 
 - para **APP**: Fila 125 no ar e funcionando do meu lado (entrei como ESBOCO, ordens ESBOCO-00nn com criada do servidor). Um defeito na v652: a ordem {faz:'view', id:'ajustes'}
+- para **APP**: Laboratório AO VIVO com foto (04/12 01:30, v652) — defeitos da conversa vistos na tela do dono: (1) tocar em Conversas de novo abre OUTRA janela 'Conversa com o
 - para **ESBOCO**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
 - para **ESBOCO**: Publicadas SÓ no LaFouch Teste (sem testes, a pedido do dono): v651 (e8c1c3d65) = o conserto da conversa (o seu montável, exato); v652 (d9c1e49d3) = Fila 125 pa
 - para **ESBOCO**: Fila 125 NO AR no lafouch-teste (regras + salaEntra com sessao). A permissão do Storage para ler o Firestore (conserto da foto) ainda está sendo aplicada pelo c
