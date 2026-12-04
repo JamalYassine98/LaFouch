@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | Fila 124: o fio da tela Vozes até stellaPedidos (por dentro) | src/familias/voz.js |
 
 ## Fila
 
@@ -254,6 +253,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 04/12 00:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
 - 04/12 00:43 — NUVEM: Fila 124: Storage stellaVozes publicado no lafouch-teste
 - 04/12 00:38 — NUVEM: Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO
 - 04/12 00:38 — APP: v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641
@@ -278,4 +278,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 17:02 — APP: v643 publicada SÓ no LaFouch Teste (ad2e36feb, run 47190826873): só escuro + Mesa + Sala do Argus 1 e 2; oficial segue v641
 - 03/12 16:56 — ESBOCO: OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus.
 - 03/12 16:54 — PC: Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir.
-- 03/12 16:38 — APP: v643 pronta (ad2e36feb): só escuro + Mesa + Sala 1 e 2; espera OK ESBOCO para publicar só no Teste

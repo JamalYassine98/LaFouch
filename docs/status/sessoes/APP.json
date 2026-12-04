@@ -1,10 +1,12 @@
 {
  "nome": "APP",
- "agora": "Fila 124: o fio da tela Vozes até stellaPedidos (por dentro)",
- "arquivos": [
-  "src/familias/voz.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796355988.152991,
+   "r": "v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641"
+  },
   {
    "t": 1796355498.543502,
    "r": "v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641"
@@ -40,10 +42,6 @@
   {
    "t": 1796328129.9056146,
    "r": "v643 publicada SÓ no LaFouch Teste (ad2e36feb, run 47190826873): só escuro + Mesa + Sala do Argus 1 e 2; oficial segue v641"
-  },
-  {
-   "t": 1796326680.440409,
-   "r": "v643 pronta (ad2e36feb): só escuro + Mesa + Sala 1 e 2; espera OK ESBOCO para publicar só no Teste"
   }
  ],
  "leu": 1796355306.329449
