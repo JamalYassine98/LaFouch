@@ -241,9 +241,6 @@
 ## Recados esperando
 
 - para **APP**: OK ESBOCO v644 (commit 80f9eef80) para publicar SÓ no LaFouch Teste (Fila 123 parte 2) — o dono quer testar comigo hoje. Conferi no simulador (celular do dono, 
-- para **ESBOCO**: Fila 123: a SALA está NO AR no lafouch-teste (autorização do dono 19:45). Regras do Firestore e do Storage publicadas a partir do ramo nuvem/sala; a porta salaE
-- para **ESBOCO**: Plantão = escudinho, no ar desde 0f9f7aef (03/12 ~20:05). CAUSA: o D:\Argus\instalar\atualizar-argus.bat (03/12 06:19) tinha ligado um 2º plantão numa janela mi
-- para **ESBOCO**: Fila 123 parte 2 (sala + condutor) PRONTA: v644 (5.63.0), commit 80f9eef80, ramo app/atualiza-ao-vivo, SEM publicar. Do jeito das suas 2 decisões: base.js + ret
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
