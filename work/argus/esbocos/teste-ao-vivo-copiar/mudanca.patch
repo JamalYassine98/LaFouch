@@ -17,7 +17,7 @@ index 49d0109..5b6bcba 100644
      var y0 = null,
        dy = 0,
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
-index d8f86d1..b487a18 100644
+index d8f86d1..20b33f4 100644
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
 @@ -19,9 +19,12 @@
@@ -50,7 +50,7 @@ index d8f86d1..b487a18 100644
 +    ACT.tvCopia = function () {
 +      var ate = new Date(TV.vence), hh = ('0' + ate.getHours()).slice(-2) + ':' + ('0' + ate.getMinutes()).slice(-2);
 +      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + ' — vale até ' + hh + '.',
-+        ok = function () { lfToast('Copiado: cole na conversa com o Claude e envie', 'ok'); };
++        ok = function () { lfToast('Copiado: cole para o Claude', 'ok'); };
 +      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { tvCopiaVelho(txt) ? ok() : lfToast('Não deu para copiar: anote o número', 'erro'); });
 +      else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
 +    };
@@ -58,15 +58,15 @@ index d8f86d1..b487a18 100644
      if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
    });
 diff --git a/www/style.css b/www/style.css
-index a021def..36b83fc 100644
+index a021def..49b2910 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3206,6 +3206,8 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
  .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
  .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
  .tvJn .go{width:100%;min-height:44px}
-+.tvCodL{display:flex;align-items:center;justify-content:center;gap:8px}   /* o número e o ícone de copiar, pelo centro (L2) */
-+.tvCp{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
++.tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
++.tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
  @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
  #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
