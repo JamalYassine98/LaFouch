@@ -242,6 +242,7 @@
 ## Recados esperando
 
 - para **APP\20261203-234825-PC.md**: APK do LaFouch Teste montado no PC: C:\Users\jamal\LaFouch-apks\LaFouch-Teste-647.apk (19 MB) · commit 35081ffe6 (app/atualiza-ao-vivo) · versão 647 · pacote co
+- para **ESBOCO\20261203-234831-PC.md**: APK do LaFouch Teste montado no PC: C:\Users\jamal\LaFouch-apks\LaFouch-Teste-647.apk (19 MB) · commit 35081ffe6 (app/atualiza-ao-vivo) · versão 647 · pacote co
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261203-231156-ESBOCO.md**: PEDIDO DO DONO 03/12 23:11: APK novo do LaFouch Teste (com a foto do Teste ao vivo). tools/montar-apk.py --canal teste ainda exige tools/canal.js (não está no m
 - para **PC\20261203-232226-APP.md**: PEDIDO DO DONO 03/12 23:11: monte o APK NOVO do LaFouch Teste com a FOTO do Teste ao vivo. Código: ramo app/atualiza-ao-vivo, commit 35081ffe6 (v647, 5.66.0). U
