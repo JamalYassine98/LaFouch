@@ -241,8 +241,6 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: Fila 124 · stellaVozes NO AR no lafouch-teste: Storage stellaVozes/{robo}/{pedido}.mp3 — grava só o crachá daquele robô com onde 'pc' (ate > agora), audio/mpeg 
-- para **ESBOCO**: v650 (5.69.0) PUBLICADA SÓ no LaFouch Teste: commit 7a87eece1 — o fio da tela Vozes: stellaPedidos criado com o login do dono na forma da regra (para=robô, de:'
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
