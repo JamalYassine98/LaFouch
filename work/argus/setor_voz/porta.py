@@ -47,6 +47,8 @@ def faixa(lingua='pt'):
 FAIXA = faixa('pt')
 NATURAL_MIN = 4.0   # SOA HUMANO? (UTMOS, natural.py) — o dono 03/12 21:32: "o UTMOS tá certo, chiado não conta, tem que ser gravação
                     # limpa mesmo". Calibrado pelo ouvido dele: es-6 (a evolução) 4,04 · es-5 3,94 · es-8 (robótico) 3,85.
+NATURAL_PEDACO_MIN = None   # o PIOR PEDAÇO (natural.pedacos, dono 03/12 22:03): sai das vozes humanas limpas (pedido natural-pedacos-1);
+                            # enquanto None, a régua só MOSTRA o pior pedaço e não reprova por ele
 NOTA_SOM = 0.75      # por palavra (a mesma da régua de 30/11)
 NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
@@ -147,6 +149,9 @@ def confere(item, base):
         import natural
         r['natural'] = natural.nota(arq)
         if r['natural'] < NATURAL_MIN: r['problemas'].append('soa robótico/sujo: naturalidade %.2f (mínimo %.2f)' % (r['natural'], NATURAL_MIN))
+        pc = natural.pedacos(arq); pior = min(pc, key=lambda x: x['nota']); r['pior_pedaco'] = pior
+        if NATURAL_PEDACO_MIN is not None and pior['nota'] < NATURAL_PEDACO_MIN:
+            r['problemas'].append('soa robótico num pedaço: %.2f de %.1f a %.1f s (mínimo %.2f)' % (pior['nota'], pior['de'], pior['ate'], NATURAL_PEDACO_MIN))
     except Exception as e: r['problemas'].append('naturalidade não medida: %s' % type(e).__name__)
     r['ok'] = not r['problemas']
     return r
