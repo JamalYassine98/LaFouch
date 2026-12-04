@@ -27,12 +27,17 @@ def _som_tempo(arq, texto, lingua):
     return seg, np.array(b)
 
 
-def ajusta(fonte, referencia, saida, texto, lingua):
+def ajusta(fonte, referencia, saida, texto, lingua, espelho=None):
     import melodia; pm = melodia._parselmouth(); from parselmouth.praat import call
     sa, ba = _som_tempo(fonte, texto, lingua); sr_, br = _som_tempo(referencia, texto, lingua)
     if [s['som'] for s in sa] != [s['som'] for s in sr_]: raise SystemExit('as duas falas não têm os mesmos sons')
     da, dr = np.diff(ba), np.diff(br)
-    escala = da.sum() / dr.sum()                     # o ritmo total do Argus fica; cada som toma a proporção da Mochi
+    escala = da.sum() / dr.sum()                     # sem espelho: o ritmo total do Argus fica; cada som toma a proporção da referência
+    E = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), espelho), encoding='utf-8')) if espelho else None
+    if E:   # com o ESPELHO de gente de verdade (dono 03/12 21:06: os paraguaios): a velocidade é a do meio deles (p50)
+        import ritmo, librosa
+        vel = ritmo.medir(librosa.load(fonte, sr=ritmo.SR)[0])['sil_s']
+        escala *= vel / E['silabas_por_s'][1]
     alvo = dr * escala
     s = pm.Sound(fonte); man = call(s, 'To Manipulation', 0.01, 65, 450)
     # 1. TEMPOS: um ponto de duração por som (a razão alvo/atual vale dentro do som)
@@ -52,8 +57,30 @@ def ajusta(fonte, referencia, saida, texto, lingua):
     for t, v in zip(Ta, st): call(tier, 'Add point', float(t), float(med * 2 ** (v / 12)))
     call([tier, man], 'Replace pitch tier')
     novo = call(man, 'Get resynthesis (overlap-add)')
-    novo.save(saida, 'WAV'); acabamento(saida)
+    novo.save(saida, 'WAV')
+    if E: virgulas(saida, texto, sa, alvo, ba[0], E['pausa_curta_ms'][1])   # o respiro da vírgula do espelho
+    acabamento(saida)
     return {'sons': len(sa), 'escala': round(float(escala), 2), 'mediana_argus_hz': round(med)}
+
+
+def virgulas(arq, texto, seg, alvo, ini, ms):
+    """o RESPIRO DA VÍRGULA (homens paraguaios: p50 = 120 ms): silêncio entre a palavra com vírgula e a seguinte, no relógio NOVO
+    (o começo de cada som depois dos tempos novos = o começo da fala + a soma das durações-alvo)"""
+    import soundfile as sf, fonemas
+    pal = [p for p in fonemas.palavras(texto) if p not in '.,?!;:¿¡']; toks = fonemas.palavras(texto)
+    depois = set(); i = -1
+    for tk in toks:
+        if tk in '.,?!;:¿¡':
+            if tk == ',' and i >= 0: depois.add(i)
+        else: i += 1
+    if not depois: return
+    y, sr = sf.read(arq); comeco = np.concatenate([[ini], ini + np.cumsum(alvo)])
+    cortes = []
+    for k, s_ in enumerate(seg[:-1]):   # o último som de cada palavra com vírgula: o corte vai no começo do som seguinte
+        w = pal.index(s_['palavra']) if s_['palavra'] in pal else -1
+        if w in depois and seg[k + 1]['palavra'] != s_['palavra']: cortes.append(int(comeco[k + 1] * sr))
+    for c in sorted(cortes, reverse=True): y = np.concatenate([y[:c], np.zeros(int(sr * ms / 1000)), y[c:]])
+    sf.write(arq, y.astype(np.float32), sr)
 
 
 def acabamento(arq):
@@ -77,7 +104,7 @@ def roda(pedido, saida, base='.'):
     res = {'setor': 'voz', 'prosodia': d, 'falas': []}
     arq = 'prosodia-' + os.path.basename(d['fonte'])
     try:
-        info = ajusta(os.path.join(base, d['fonte']), os.path.join(base, d['referencia']), os.path.join(saida, arq), d['texto'], d.get('lingua', 'pt'))
+        info = ajusta(os.path.join(base, d['fonte']), os.path.join(base, d['referencia']), os.path.join(saida, arq), d['texto'], d.get('lingua', 'pt'), d.get('espelho'))
         res['falas'].append({'arquivo': arq, 'ok': True, 'problemas': [], **info})
     except Exception as e:
         res['falas'].append({'arquivo': arq, 'ok': False, 'problemas': ['não ajustou: %s: %s' % (type(e).__name__, e)]})
