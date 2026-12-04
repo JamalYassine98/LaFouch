@@ -16,12 +16,15 @@ def rota(r):
     u = r.request.url
     if u.startswith('https://firestore.googleapis.com/'): return r.fulfill(response=r.fetch(url=u.replace('https://firestore.googleapis.com', 'http://127.0.0.1:8080')))
     if u.startswith(('https://identitytoolkit.googleapis.com/', 'https://securetoken.googleapis.com/')): return r.fulfill(response=r.fetch(url=u.replace('https://', 'http://127.0.0.1:9099/')))
+    if u.startswith('https://firebasestorage.googleapis.com/'): return r.fulfill(response=r.fetch(url=u.replace('https://firebasestorage.googleapis.com', 'http://127.0.0.1:9199')))
     if u.startswith(('http://localhost', 'http://127.', 'http://lafouch-teste', 'data:')): return r.continue_()
     return r.abort()
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=kit.sim.EXE, args=kit.sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
     c = kit.sim.contexto(b, 407, 832, toque=True, dpr=2, lingua='pt-BR', escuro=True, sem_trabalhador=True)
     c.route('**/*', rota); c.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+    # o plugin nativo LfFoto só existe no APK: aqui, um de mentira que devolve um JPEG de verdade (desenhado num canvas)
+    c.add_init_script("window.Capacitor=window.Capacitor||{};window.Capacitor.Plugins=Object.assign(window.Capacitor.Plugins||{},{LfFoto:{tela:()=>{const v=document.createElement('canvas');v.width=540;v.height=1100;const x=v.getContext('2d');x.fillStyle='#0f1216';x.fillRect(0,0,540,1100);x.fillStyle='#fff';x.font='40px sans-serif';x.fillText('LaFouch Teste',40,80);return Promise.resolve({jpg:v.toDataURL('image/jpeg',0.8).split(',')[1],largura:540,altura:1100})}}})")
     pg = c.new_page(); E = []; pg.on('pageerror', lambda e: E.append(str(e)))
     pg.goto('http://lafouch-teste:8898/index.html#test'); pg.wait_for_function('window.__LF', timeout=20000); pg.wait_for_timeout(1200)
     pg.evaluate("()=>__LF.ACT.view('ajustes')"); pg.wait_for_timeout(600)

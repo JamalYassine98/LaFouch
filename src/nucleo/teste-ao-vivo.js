@@ -117,13 +117,30 @@
     },
     espera: function (o) { return new Promise(function (r) { setTimeout(r, Math.min(10000, Math.max(0, +o.ms || 0))); }); },
     coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; },
-    foto: function () { throw new Error('foto ainda não: precisa do APK novo do Teste'); },
+    // a foto da tela: o plugin nativo LfFoto (android-extra/LfFotoPlugin.java, PixelCopy, JPEG < 400 KB) → Storage de teste
+    // salas/{código}/fotos/{n}.jpg (a regra só aceita o aparelho dono da sala, viva, image/jpeg); a resposta leva o caminho
+    foto: function (o) {
+      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
+      if (!F || !F.tela) throw new Error('foto ainda não: precisa do APK novo do Teste');
+      var cam = 'salas/' + TV.codigo + '/fotos/' + tvN4(o.n) + '.jpg';
+      return F.tela().then(function (r) {
+        var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
+        // (o mesmo jeito do Argus no PC, work/argus/motor/aovivo.py, já provado na nuvem de teste)
+        var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
+          '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
+        return relConta().then(function (c) {
+          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam), {
+            method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + c.tok }, body: corpo });
+        }).then(relResposta).then(function () { return { foto: cam }; });
+      });
+    },
     fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; } // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
   };
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
-    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.fim ? { fim: r.fim } : {}); },
+    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
       .then(function (res) { return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });
   }

@@ -1,9 +1,8 @@
 {
- "nome": "5.65.0",
+ "nome": "5.66.0",
  "notas": [
-  "Testar com o Claude (LaFouch Teste): a janela do código não fecha mais sozinha no mesmo toque.",
-  "Testar com o Claude: o ícone de copiar ao lado do número copia a mensagem pronta para colar na conversa com o Claude.",
-  "Quando o código não nasce, a janela diz o porquê (sem internet, ou a nuvem de teste recusou)."
+  "Testar com o Claude (LaFouch Teste): o Claude agora pode pedir a FOTO da tela durante o teste (precisa do APK novo do Teste).",
+  "A janela do código fica aberta no toque e tem o ícone de copiar a mensagem pronta para o Claude."
  ],
- "build": 646
+ "build": 647
 }

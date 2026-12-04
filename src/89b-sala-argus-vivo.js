@@ -3,7 +3,7 @@
   // sempre substituído) — e as fotos de cada olho no Storage stellaArgus/{que}/{n}-agora.jpg e {n}-aprovado.jpg. Só existe no
   // LaFouch Teste (CANAL.nuvem = a nuvem de testes) e só o dono lê (o login dele em Ajustes › Cópias e nuvem). Nada é inventado: sem
   // rodada, a sala diz que não há conferência; sem login, diz como entrar. O mesmo caminho da nuvem do app (97-nuvem: nvApi, nvToken).
-  var SA_FRENTES = ['app', 'site', 'cam'], SA_VIVO = { t: 0, docs: {}, fotos: {}, erro: '' }, SA_BUCKET = CANAL.nuvem.p + '.firebasestorage.app';   // o Storage do projeto que o canal escolheu (só um lugar sabe qual)
+  var SA_FRENTES = ['app', 'site', 'cam'], SA_VIVO = { t: 0, docs: {}, fotos: {}, erro: '' }, SA_BUCKET = CANAL.nuvem.balde;   // o Storage do projeto que o canal escolheu (src/nucleo/canal.js)
   // o valor do Firestore (REST) → o valor do JavaScript
   function fsV(v) {
     if (!v) return null;

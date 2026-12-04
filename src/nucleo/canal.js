@@ -18,6 +18,7 @@
     ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, relatorio: true, aoVivo: true }
     : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, relatorio: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
+  CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
     var canalFaixa = function () {

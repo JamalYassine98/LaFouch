@@ -12,7 +12,7 @@ os.makedirs(pkg, exist_ok=True)
 shutil.copy('android-extra/LfPrinterPlugin.java', os.path.join(pkg, 'LfPrinterPlugin.java'))
 shutil.copy('android-extra/LfSharePlugin.java', os.path.join(pkg, 'LfSharePlugin.java'))  # v427: compartilhar direto no app
 shutil.copy('android-extra/LfInstallPlugin.java', os.path.join(pkg, 'LfInstallPlugin.java'))  # S334: instalar o APK novo de dentro do app
-for f in ('LfBarsPlugin.java',):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633)
+for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo
     shutil.copy('android-extra/' + f, os.path.join(pkg, f))
 
 # MainActivity: registerPlugin antes do super.onCreate
@@ -38,6 +38,10 @@ if 'LfInstallPlugin' not in s:
     s = s.replace('registerPlugin(LfBarsPlugin.class);', 'registerPlugin(LfBarsPlugin.class);\n        registerPlugin(LfInstallPlugin.class);', 1)
     open(ma, 'w').write(s)
 assert 'registerPlugin(LfInstallPlugin.class)' in s, 'MainActivity sem o LfInstall'
+if 'LfFotoPlugin' not in s:  # v647 (Fila 123): a foto da tela, só o LaFouch Teste chama
+    s = s.replace('registerPlugin(LfInstallPlugin.class);', 'registerPlugin(LfInstallPlugin.class);\n        registerPlugin(LfFotoPlugin.class);', 1)
+    open(ma, 'w').write(s)
+assert 'registerPlugin(LfFotoPlugin.class)' in s, 'MainActivity sem o LfFoto'
 
 # Permissões
 mf = os.path.join(andr, 'app/src/main/AndroidManifest.xml')
