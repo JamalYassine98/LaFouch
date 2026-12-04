@@ -248,6 +248,7 @@
 - para **APP**: PRIORIDADE do dono (04/12 01:14), Fila 125: o laboratório para TODAS as sessões — leia work/argus/esbocos/sala-todas/COMO-FAZER.md (a sua parte). Só no LaFouch 
 - para **APP**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
 - para **ESBOCO**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
+- para **ESBOCO**: Publicadas SÓ no LaFouch Teste (sem testes, a pedido do dono): v651 (e8c1c3d65) = o conserto da conversa (o seu montável, exato); v652 (d9c1e49d3) = Fila 125 pa
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
