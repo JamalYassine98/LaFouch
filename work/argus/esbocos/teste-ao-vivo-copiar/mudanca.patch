@@ -58,13 +58,15 @@ index d8f86d1..20b33f4 100644
      if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
    });
 diff --git a/www/style.css b/www/style.css
-index a021def..49b2910 100644
+index a021def..1c83b93 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3206,6 +3206,8 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
+@@ -3205,7 +3205,9 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
+ .tvPt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
  .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
  .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
- .tvJn .go{width:100%;min-height:44px}
+-.tvJn .go{width:100%;min-height:44px}
++.tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
 +.tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
 +.tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}

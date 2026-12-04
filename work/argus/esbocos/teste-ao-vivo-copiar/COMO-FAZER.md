@@ -13,5 +13,5 @@ Base: 6d6dcff29 (a v645 da APP). Montável: mudanca.patch (3 arquivos). Esboço:
 - Na janela do código (estado "esperando"), AO LADO do número — o NÚMERO fica no eixo da janela (L1: grade 1fr·auto·1fr, o ícone na 3ª coluna, não empurra o número; conferido 407/360/320: centros iguais) e centro com centro com o ícone (L2; 8 px): botão redondo de 44 px com o ícone de
   copiar (dois quadrados, traço 1,6, a família dos ícones), cor de ação; aria-label "Copiar para o Claude". O "Novo código" fica embaixo.
 - Copia a MENSAGEM pronta: "Claude, entra no Teste ao vivo do LaFouch Teste (v644) com o código 872152 — vale até 22:42."
-- Aviso: "Copiado: cole para o Claude" (verde; o aviso curto padrão, no lugar aprovado no esboço 38; cabe numa linha em 407/360/320 — L4). Sem a área de transferência nova (WebView antigo) usa o jeito
+- Aviso: "Copiado: cole para o Claude" (verde; o "Novo código" ganha 16 px a mais em cima — 32 px até ele, L3 — para o aviso não encostar no "Vale por": folga 13 px, dono 03/12 21:58; o aviso curto padrão, no lugar aprovado no esboço 38; cabe numa linha em 407/360/320 — L4). Sem a área de transferência nova (WebView antigo) usa o jeito
   antigo (textarea + copy); se nem isso der: "Não deu para copiar: anote o número" (vermelho).
