@@ -1,7 +1,11 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "Fila 123: foto da tela no LaFouch Teste (plugin LfFoto) + APK novo do Teste",
+ "arquivos": [
+  "android-extra/LfFotoPlugin.java",
+  "tools/patch-android-impressora.py",
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1796348272.8315032,

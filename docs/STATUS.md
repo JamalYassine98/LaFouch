@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Fila 123: foto da tela no LaFouch Teste (plugin LfFoto) + APK novo do Teste | android-extra/LfFotoPlugin.java, tools/patch-android-impressora.py, src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 
