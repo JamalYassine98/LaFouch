@@ -141,8 +141,11 @@ def roda(sala, roteiro, espera=60, log=print):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or not sys.argv[1].isdigit() or len(sys.argv[1]) != 6: raise SystemExit('uso: ao_vivo.py <código de 6 números> [roteiro.json | -]')
+    a = sys.argv[1:]; ses = 'ESBOCO'
+    if '--sessao' in a: i = a.index('--sessao'); ses = a[i + 1].upper(); del a[i:i + 2]   # Fila 125: cada sessão com o próprio nome
+    if not a or not a[0].isdigit() or len(a[0]) != 6: raise SystemExit('uso: ao_vivo.py <código de 6 números> --sessao <SUA SESSÃO> [roteiro.json | -]')
+    sys.argv = [sys.argv[0]] + a
     arq = sys.argv[2] if len(sys.argv) > 2 else None
     roteiro = [json.loads(l) for l in sys.stdin if l.strip()] if arq == '-' else json.load(open(arq)) if arq else [{'faz': 'foto'}]
-    r = roda(SalaNuvem(sys.argv[1], base=os.environ.get('SALA_FIRESTORE', 'https://firestore.googleapis.com'), funcoes=os.environ.get('SALA_FUNCOES')), roteiro)
+    r = roda(SalaNuvem(sys.argv[1], base=os.environ.get('SALA_FIRESTORE', 'https://firestore.googleapis.com'), funcoes=os.environ.get('SALA_FUNCOES'), sessao=ses), roteiro)
     print(json.dumps({'feitas': len(r['feitas']), 'falhas': r['falhas']}, ensure_ascii=False, indent=1))
