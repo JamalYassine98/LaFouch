@@ -229,18 +229,20 @@ if __name__ == '__main__':
     except OSError: sys.exit(0)
     print('Argus de plantão · caixa:', CX, flush=True)
     threading.Thread(target=coracao, daemon=True).start()
-    # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio
-    try:
-        import ponte_stella
-        sys.path.insert(0, os.path.join(A, 'motor')); import mundo
-        threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
-    except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
-    ultima = 0
+    ultima = 0; PONTE = []
     while True:
         if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo
             ultima = time.time()
             try: atualiza_argus()
             except Exception as e: print('não atualizei (segue):', e, flush=True)
+            if not PONTE:   # a ponte liga DEPOIS da primeira atualização: assim ela nasce sempre com o código novo
+                PONTE.append(1)
+                # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio
+                try:
+                    import ponte_stella
+                    sys.path.insert(0, os.path.join(A, 'motor')); import mundo
+                    threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
+                except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)
