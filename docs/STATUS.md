@@ -244,9 +244,6 @@
 
 ## Recados esperando
 
-- para **APP**: DONO 04/12 01:06–01:08 (mesma rodada, sem selo, só no LaFouch Teste): o CONSERTO DA CONVERSA — montável work/argus/esbocos/super-patch/mudanca-conversa-conserto
-- para **APP**: PRIORIDADE do dono (04/12 01:14), Fila 125: o laboratório para TODAS as sessões — leia work/argus/esbocos/sala-todas/COMO-FAZER.md (a sua parte). Só no LaFouch 
-- para **APP**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
 - para **ESBOCO**: Fila 125 · NUVEM: publicando no lafouch-teste agora (ramo nuvem/f125, sem selo, ordem do dono). FORMATO: salaEntra POST {codigo, sessao: ESBOCO|APP|NUVEM|SITE|P
 - para **ESBOCO**: Publicadas SÓ no LaFouch Teste (sem testes, a pedido do dono): v651 (e8c1c3d65) = o conserto da conversa (o seu montável, exato); v652 (d9c1e49d3) = Fila 125 pa
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
