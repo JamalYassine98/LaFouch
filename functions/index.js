@@ -1002,12 +1002,12 @@ exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (r
       const bl = await t.get(BLQ);
       const r = await fn({
         bloqueio: async () => (bl.exists && Array.isArray(bl.data().erros) ? bl.data().erros : []),
-        sala: async (c) => { const d = await t.get(fsx().doc('salas/' + c)); if (!d.exists) return null; const x = d.data(); return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 }; },
+        sala: async (c) => { const d = await t.get(fsx().doc('salas/' + c)); if (!d.exists) return null; const x = d.data(); return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0, sessoes: x.sessoes || {} }; },
         marcaErro: (l) => { erros = l; },
-        liga: (c, agora) => { liga = [c, agora]; },
+        liga: (c, agora, sessao, ger) => { liga = [c, agora, sessao, ger]; },
       });
       if (erros) t.set(BLQ, { erros: erros.slice(-20) });
-      if (liga) t.update(fsx().doc('salas/' + liga[0]), { estado: 'ligada', ligada: admin.firestore.Timestamp.fromMillis(liga[1]) });
+      if (liga) t.update(fsx().doc('salas/' + liga[0]), { estado: 'ligada', ['sessoes.' + liga[2]]: liga[3] }); // a 1ª entrada liga; cada entrada grava a geração do login da sessão
       return r;
     }),
     criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),

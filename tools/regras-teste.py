@@ -66,9 +66,17 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
 # SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/argus/esbocos/teste-ao-vivo/): o app de teste
 # (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
 # com a marca sala=<código> e ate=vence. O aparelho só a sala dele; a sessão só a da marca; ninguém lista; nada depois de vence.
+# Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
+SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS']
+NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
 SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
-    function daSala(c) { return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis(); }
+    // a sessão que entrou pela porta: a marca da sala, dentro do prazo, e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho)
+    function daSala(c) {
+      return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+    }
+    function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
     function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
     function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
     function viva(c) { return fim(sala(c)) > request.time; }
@@ -90,29 +98,31 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'versao', 'passo', 'total', 'agora', 'difs'])
         && (request.resource.data.estado == resource.data.estado || request.resource.data.estado in ['parada', 'terminada']) && painel(request.resource.data);
       allow delete: if aparelho() && resource.data.uid == request.auth.uid;
-      // ordens/0001, 0002…: a sessão da marca escreve (uma ação do vocabulário por ordem; o app recusa o que estiver fora dele)
+      // ordens/<SESSÃO>-0001…: cada sessão escreve só com o próprio nome na frente; 'criada' = hora do servidor (o celular cumpre por ela)
       match /ordens/{n} {
-        allow create: if n.matches('^[0-9]{4}$') && daSala(c) && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.n == int(n) && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
-          && request.resource.data.keys().size() <= 6 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
+        allow create: if n.matches('^""" + NOME + """$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.criada == request.time
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
+          && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
         allow get, list: if doAparelho(c) && viva(c);
       }
       // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
       match /mensagens/{m} {
         allow create: if viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['de', 'texto', 'em']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
           && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
-          && ((doAparelho(c) && request.resource.data.de == 'dono') || (daSala(c) && request.resource.data.de == 'claude'));
+          && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
+              || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
       }
-      // respostas/0001…: o aparelho responde com o mesmo n da ordem
+      // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       match /respostas/{n} {
-        allow create: if n.matches('^[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
+        allow create: if n.matches('^""" + NOME + """$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
           && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
-          && request.resource.data.n == int(n) && request.resource.data.ok is bool
+          && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
           && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');
-        allow get, list: if daSala(c) && viva(c);
+        allow get: if daSala(c) && daSessao(n) && viva(c);
       }
     }
 """
@@ -135,11 +145,12 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
-        && arq.matches('^[0-9]{4}[.]jpg$')
+        && arq.matches('^""" + NOME + """[.]jpg$')
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && request.auth.token.get('ate', 0) > request.time.toMillis();
+        && request.auth.token.get('ate', 0) > request.time.toMillis() && arq.split('-')[0] == request.auth.token.get('sessao', '')
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';

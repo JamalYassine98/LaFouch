@@ -29,7 +29,7 @@ ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsS
 const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
 ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
 const sal = teste.slice(teste.indexOf('match /salas/'));
-ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow create: if n\.matches\('\^\[0-9\]\{4\}\$'\) && daSala\(c\)/.test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
+ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow create: if n\.matches\('\^\(ESBOCO\|APP\|NUVEM\|SITE\|PC\|IDEIAS\|RETRATOS\)-\[0-9\]\{4\}\$'\) && daSala\(c\) && daSessao\(n\)/.test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
   && /duration\.value\(1, 'h'\)/.test(sal) && !/allow (write|update|delete)/.test(sal.slice(sal.indexOf('match /ordens/'))), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem e resposta ninguém muda nem apaga');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
 ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage, 'publicar no teste usa firebase.teste.json; a loja real continua com firebase.json');
