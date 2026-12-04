@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Teste ao vivo · copiar + abre-e-fecha (Fila, aprovado 21:59) | src/97-janela.js, src/nucleo/teste-ao-vivo.js, www/style.css, tests/run.py |
 
 ## Fila
 
