@@ -101,8 +101,33 @@ def voz_python():
     return sys.executable
 
 
+MOTORES = {}   # nome -> processo do motor quente (setor_voz/motor.py)
+
+def motor(nome, py, cam, log):
+    """o MOTOR QUENTE da voz (esboço voz-motor-quente, dono 04/12 02:26): um processo por venv, ligado uma vez e mantido vivo;
+    os modelos ficam na RAM dele. Devolve a pasta do motor, ou None se ele não ligou (o pedido segue pelo caminho de uma vez só)."""
+    pasta = os.path.join(CX, 'motores', nome); vivo = os.path.join(pasta, 'vivo')
+    def ligado():
+        try: return time.time() - json.load(open(vivo))['em'] < 15
+        except (OSError, ValueError, KeyError): return False
+    if ligado(): return pasta
+    os.makedirs(pasta, exist_ok=True)
+    pr = MOTORES.get(nome)
+    if pr is None or pr.poll() is not None:
+        MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(A, 'setor_voz', 'motor.py')), cam(pasta)],
+                                         stdout=open(os.path.join(pasta, 'motor.log'), 'a'), stderr=subprocess.STDOUT)
+        log.write('motor %s ligado\n' % nome); log.flush()
+    t = time.time()
+    while time.time() - t < 90:
+        if ligado(): return pasta
+        if MOTORES[nome].poll() is not None: break
+        time.sleep(1)
+    log.write('motor %s não ligou: caminho de uma vez só\n' % nome); return None
+
+
 def faz_voz(p, pid, saida):
-    """Pedido de VOZ: os áudios ficam em caixa/voz/<id>/ (junto com o pedido); o setor voz devolve o resultado."""
+    """Pedido de VOZ: os áudios ficam em caixa/voz/<id>/ (junto com o pedido); o setor voz devolve o resultado.
+    Roda no motor quente do venv certo; se ele não ligar, roda a porta.py uma vez só (o pedido nunca se perde)."""
     base = os.path.join(CX, 'voz', pid); os.makedirs(base, exist_ok=True)
     ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
     porta = os.path.join(A, 'setor_voz', 'porta.py'); t = time.time()
@@ -113,7 +138,18 @@ def faz_voz(p, pid, saida):
         else: py = voz_python()
         win = py.endswith('.exe')   # o python do Windows só entende caminho do Windows
         cam = (lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()) if win else (lambda x: x)
-        rc = subprocess.run([py, cam(porta), cam(ped), cam(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
+        m = motor('qwen' if p.get('desenho') else 'voz', py, cam, log); rc = None
+        if m:
+            sai = os.path.join(m, 'sai', pid + '.json')
+            json.dump({'pedido': cam(ped), 'saida': cam(saida)}, open(os.path.join(m, 'entra', pid + '.json'), 'w', encoding='utf-8'))
+            while not os.path.exists(sai):
+                if time.time() - t > 1500: break
+                time.sleep(1)
+            if os.path.exists(sai):
+                time.sleep(0.2); o = json.load(open(sai, encoding='utf-8')); os.remove(sai)
+                rc = 0 if o.get('ok') else 1; log.write('motor: %s\n' % o)
+        if rc is None:
+            rc = subprocess.run([py, cam(porta), cam(ped), cam(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
     r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}
     j = os.path.join(saida, 'resultado.json')
     if os.path.exists(j):

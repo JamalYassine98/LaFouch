@@ -7,16 +7,26 @@ TOMADAS (dono 03/12 16:57, "o Guardião está bom"): a voz escolhida fica FIXA �
 (desenhar → clonar, o caminho do próprio Qwen3-TTS) — e a frase é gravada em várias tomadas, mesma voz, para a régua escolher a
 melhor. Pedido: {"desenho": {"frase": "...", "voz_fixa": {"audio": "voz-1-guardiao.wav", "texto": "frase do áudio"},
          "tomadas": 8, "semente": 1}}  (o áudio fica na pasta do pedido)"""
-import os, json, time
+import os, sys, json, time
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache   # modelos na RAM (motor quente)
+
+def _qwen(qual):
+    """o Qwen3-TTS carregado na RAM; o cache leva à placa só durante o pedido"""
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    return Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-' + qual, device_map='cpu',
+                                         dtype=torch.bfloat16, attn_implementation='sdpa')   # sem flash-attn (Windows)
 
 def roda(pedido, saida, base='.'):
-    import torch, soundfile as sf
-    from qwen_tts import Qwen3TTSModel
     d = pedido['desenho']; os.makedirs(saida, exist_ok=True); t = time.time()
-    if d.get('voz_fixa'): return tomadas(d, saida, base, t)
+    if d.get('voz_fixa'):
+        with cache.modelo('qwen-base', lambda: _qwen('Base')) as m: return tomadas(m, d, saida, base, t)
+    with cache.modelo('qwen-design', lambda: _qwen('VoiceDesign')) as m: return desenha(m, d, saida, t)
+
+
+def desenha(m, d, saida, t):
+    import torch, soundfile as sf
     torch.manual_seed(int(d.get('semente', 7)))
-    m = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign', device_map='cuda:0',
-                                      dtype=torch.bfloat16, attn_implementation='sdpa')   # sem flash-attn (Windows)
     res = {'setor': 'voz', 'desenho': d, 'falas': []}
     for nome, desc in d['vozes'].items():
         arq = 'voz-%s.wav' % nome
@@ -31,11 +41,8 @@ def roda(pedido, saida, base='.'):
     return res
 
 
-def tomadas(d, saida, base, t):
+def tomadas(m, d, saida, base, t):
     import torch, soundfile as sf
-    from qwen_tts import Qwen3TTSModel
-    m = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cuda:0',
-                                      dtype=torch.bfloat16, attn_implementation='sdpa')
     vf = d['voz_fixa']
     voz = m.create_voice_clone_prompt(ref_audio=os.path.join(base, vf['audio']), ref_text=vf['texto'], x_vector_only_mode=False)
     res = {'setor': 'voz', 'desenho': d, 'falas': []}
