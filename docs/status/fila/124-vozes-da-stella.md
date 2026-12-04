@@ -1,0 +1,2 @@
+IMPLEMENTAR — dono 04/12 00:24 ('só me ajuda a terminar isto'): partes 1+2 do super patch
+Montável: work/argus/esbocos/super-patch/ (mudanca.patch sobre app/atualiza-ao-vivo 02612ec89; COMO-FAZER-mouse-conversa.md; esboco_mouse_e_conversa.jpg + esboco_voz_central.jpg). APP: telas (mouse, Fale com o Claude, Máquinas aprovada, Vozes). NUVEM: salas/{c}/mensagens + central da Stella (stella/pedidos com voz_gera/voz_ensina, stellaPasse do PC, stella/estudos, stella/maquinas). ESBOCO: plantão lê stella/pedidos e escreve estudos. Só no LaFouch Teste.

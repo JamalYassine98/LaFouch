@@ -63,6 +63,7 @@
 - **123-teste-ao-vivo-celular** — IMPLEMENTAR — APROVADO pelo dono 03/12 17:39, PRIORIDADE MÁXIMA (antes de tudo). Fatias: 1 NUVEM (sala/função/regras/provas no lafouch-teste) · 2 ESBOCO (montável refeito no escuro sobre ad2e36feb + Argus falando com a sala) · 3 APP (linha, janela, faixa, condutor, foto da tela; só no LaFouch Teste)
 - **123-tirar-formato-rosto** — implementar
 - **124-ordem-inicio** — implementar
+- **124-vozes-da-stella** — IMPLEMENTAR — dono 04/12 00:24 ('só me ajuda a terminar isto'): partes 1+2 do super patch
 - **125-achados-inicio** — implementar
 - **125-bordas-inteiras** — IMPLEMENTAR — aprovado pelo dono 30/11 07:30 (bordas inteiras)
 - **126-esfera-movimento** — implementar
