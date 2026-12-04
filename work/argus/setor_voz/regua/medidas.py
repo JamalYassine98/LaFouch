@@ -148,7 +148,7 @@ def roda(pedido, saida, base='.'):
     for it in pedido['medidas']['audios']:
         arq = it['arquivo'] if os.path.isabs(it['arquivo']) else os.path.join(base, it['arquivo'])
         try:
-            m = mede(arq, it['texto'], it.get('lingua', 'es')); m.update({k: v for k, v in it.items() if k not in ('arquivo', 'texto', 'lingua')})
+            m = mede(arq, it['texto'], it.get('lingua', 'es')); m['rotulo'] = {k: v for k, v in it.items() if k not in ('arquivo', 'texto', 'lingua')}   # o veredito do dono etc. (não pisa nas medidas)
             res['medidas'].append(m); res['falas'].append({'arquivo': it['arquivo'], 'ok': True, 'problemas': []})
         except Exception as e:
             res['falas'].append({'arquivo': it['arquivo'], 'ok': False, 'problemas': ['não mediu: %s: %s' % (type(e).__name__, str(e)[:160])]})
