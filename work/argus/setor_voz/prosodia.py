@@ -94,6 +94,8 @@ def acabamento(arq):
     if len(fala): y = y[max(0, fala[0] - int(sr * PONTAS_MS[0] / 1000)):fala[-1] + int(sr * PONTAS_MS[1] / 1000)]
     sf.write(arq, y.astype(np.float32), sr)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'motor'))
+    try: import imageio_ffmpeg  # noqa: F401  (o ffmpeg que o python das vozes não tem: instala uma vez, como o do plantão)
+    except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'imageio-ffmpeg'], check=False)
     try:
         import mundo; ff = mundo.ffmpeg()
     except Exception: ff = 'ffmpeg'
