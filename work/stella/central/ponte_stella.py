@@ -5,7 +5,7 @@
 # VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
 # e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
+import os, re, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
 PROJ, REG = 'lafouch-teste', 'southamerica-east1'
 FS = 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % PROJ
 CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do projeto de teste (a mesma do app, src/97-nuvem.js NV_T)
@@ -137,17 +137,20 @@ ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
 # MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): o dono abre a mesa e marca quem vem → o sala_entra traz
 # 'chama' → o Argus toca o PORTEIRO da Mesa (uma tarefa na nuvem do Claude) pela API oficial; o porteiro acorda a campainha de cada
-# sessão marcada. A chave do porteiro só toca o porteiro e mora só no PC (variável ARGUS_PORTEIRO_CHAVE do Windows, que o WSLENV traz
-# ao Ubuntu — regra 22: nunca no projeto). Abrir a mesa É a autorização do dono para acordar quem ele marcou (regra 23).
-PORTEIRO = 'https://api.anthropic.com/v1/claude_code/routines/trig_012cQDRncshvqx3waLXJRpDh/fire'
+# sessão marcada. O endereço de disparo e a chave do porteiro moram só no PC (variáveis ARGUS_PORTEIRO_URL e ARGUS_PORTEIRO_CHAVE do
+# Windows, que o WSLENV traz ao Ubuntu — regra 22: nunca no projeto; o dono recria o porteiro e só troca as duas, o código não muda).
+# Abrir a mesa É a autorização do dono para acordar quem ele marcou (regra 23).
+API_DISPARO = re.compile(r'^https://api\.anthropic\.com/v1/claude_code/routines/trig_[A-Za-z0-9]+/fire$')
 SESSOES_DA_MESA = ('ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS')   # as das regras (firestore.rules chama.hasOnly), menos o ARGUS: ele já está aqui
 
 
-def toca_porteiro(nomes, chave=None):
+def toca_porteiro(nomes, chave=None, url=None):
     """um toque no porteiro com 'chama: ESBOCO, APP' → devolve o endereço da sessão que o porteiro abriu"""
     chave = chave or os.environ.get('ARGUS_PORTEIRO_CHAVE', '').strip()
+    url = url or os.environ.get('ARGUS_PORTEIRO_URL', '').strip()
     if not chave: raise RuntimeError('sem a chave do porteiro no PC (ARGUS_PORTEIRO_CHAVE)')
-    r = _http('POST', PORTEIRO, {'text': 'chama: ' + ', '.join(nomes)}, chave,
+    if not API_DISPARO.match(url): raise RuntimeError('sem o endereço de disparo do porteiro no PC (ARGUS_PORTEIRO_URL)')
+    r = _http('POST', url, {'text': 'chama: ' + ', '.join(nomes)}, chave,
               {'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'User-Agent': 'LaFouch-Argus/1.0'})
     return r.get('claude_code_session_url') or r.get('claude_code_session_id') or 'tocou'
 
