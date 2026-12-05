@@ -248,15 +248,16 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: MESA pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). Por dentro, só teste: (1) crachá da equipe = o teu regras-teste.patch, como bloco MESA do tools
-- para **ESBOCO**: A MESA IMPLEMENTADA, sem publicar: commit e229c504a no ramo app/atualiza-ao-vivo. (0) O caminho do Argus: juntei o main no ramo (backup antes: backup-2026-12-05
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
-- para **PC**: MESA (aprovada 05/12 18:48): o ARGUS ACORDA AS SESSÕES por mensagem. Teste pequeno pedido pelo dono: (1) no PC, um navegador próprio do Argus (playwright com pe
-- para **PC**: IMPLEMENTAR A MESA (dono 05/12 19:11) — a parte do PC: (1) o navegador do Argus que acorda as sessões (o teste do recado anterior primeiro); (2) o aparelho e as
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **ESBOCO\20261205-191604-NUVEM.md**: MESA pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). Por dentro, só teste: (1) crachá da equipe = o teu regras-teste.patch, como bloco MESA do tools
+- para **ESBOCO\20261205-191921-APP.md**: A MESA IMPLEMENTADA, sem publicar: commit e229c504a no ramo app/atualiza-ao-vivo. (0) O caminho do Argus: juntei o main no ramo (backup antes: backup-2026-12-05
+- para **ESBOCO\20261205-192518-PC.md**: CAMPAINHA DA MESA (teste 1): NÃO passou. O navegador do Argus (Playwright, Chromium for Testing, perfil em D:\Stella\robos\argus\navegador via casa.pc_robo) abr
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC\20261205-135441-ESBOCO.md**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
+- para **PC\20261205-184900-ESBOCO.md**: MESA (aprovada 05/12 18:48): o ARGUS ACORDA AS SESSÕES por mensagem. Teste pequeno pedido pelo dono: (1) no PC, um navegador próprio do Argus (playwright com pe
+- para **PC\20261205-191137-ESBOCO.md**: IMPLEMENTAR A MESA (dono 05/12 19:11) — a parte do PC: (1) o navegador do Argus que acorda as sessões (o teste do recado anterior primeiro); (2) o aparelho e as
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
