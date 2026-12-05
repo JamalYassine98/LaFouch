@@ -7,13 +7,14 @@ CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = CASA
 sys.path[:0] = [casa.cerebro(), casa.robo('argus', 'motor')]
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
-FOTO = {'pc': [], 'groq': []}; PERGUNTAS = []
+FOTO = {'pc': [], 'groq': []}; PERGUNTAS = []; AGENTES = []
 MODO = {'pc': ('nao_sei', 0.2), 'groq': ('defeito', 0.9), 'claude': ('igual', 0.8), 'sem_credito': False}; CHAMADAS = []
 class S(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
         n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n))
         PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
+        AGENTES.append(self.headers.get('user-agent', ''))
         if 'NÚMERO' in json.dumps(corpo, ensure_ascii=False):   # a pergunta da foto marcada: responde número por número
             q = 'pc' if self.path == '/api/chat' else 'groq'; itens = FOTO[q]
             txt = json.dumps({'itens': itens}); out = {'message': {'content': txt}} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
@@ -115,6 +116,9 @@ S.do_POST = _srv_ant
 ok('conversa: o Argus responde pela Stella, no degrau grátis', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'PC' and CHAMADAS == ['pc:conversa'], str(r))
 ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a mensagem', all(x in PERGUNTAS[-1] for x in ('Ficha de personalidade do Argus', 'ajustes', 'Contas ligadas', 'Argus, o que você vê?', 'dono: Oi')), PERGUNTAS[-1][:160])
 ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
+# os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
+ok('o pedido leva o nome LaFouch-Stella (o Cloudflare do Groq barrava o nome do Python: 403 1010)', AGENTES and all(a == 'LaFouch-Stella/1.0' for a in AGENTES), str(set(AGENTES)))
+ok('o Ollama recebe contexto de 16 mil (o padrão de 4096 não cabia a foto marcada)', any('"num_ctx": 16384' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
 ok('um cérebro só: a escada mora na casa da Stella, e não no Argus', os.path.isfile(casa.cerebro('escada.py')) and not os.path.exists(casa.robo('argus', 'motor', 'escada.py')))
 srv.shutdown()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

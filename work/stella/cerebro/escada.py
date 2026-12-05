@@ -59,8 +59,13 @@ def avisos(hoje=None):
     return out
 
 
+AGENTE = 'LaFouch-Stella/1.0'
+CONTEXTO_PC = 16384   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — caso real no PC, 05/12 15:09)
+
+
 def _post(url, corpo, cab, tempo=90):
-    req = urllib.request.Request(url, data=json.dumps(corpo).encode(), headers={'content-type': 'application/json', **cab})
+    # o nome de quem pede: o Cloudflare do Groq barra o nome padrão do Python (403 "error code: 1010" — caso real no PC, 05/12 15:10)
+    req = urllib.request.Request(url, data=json.dumps(corpo).encode(), headers={'content-type': 'application/json', 'user-agent': AGENTE, **cab})
     with urllib.request.urlopen(req, timeout=tempo) as r: return json.loads(r.read())
 
 
@@ -75,7 +80,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None):
     if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
     try:
         if d['tipo'] == 'ollama':
-            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json',
+            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC},
                       'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
             return r['message']['content'], None
         if d['tipo'] == 'openai':
