@@ -1,2 +1,2 @@
-APROVADO 05/12 17:26 (v2) — v3 com os ponteiros enviada; IMPLEMENTAR (APP) depois do olhar do dono na v3
+APROVADO 05/12 17:26 + 18:48 (Abrir mesa, Sair da Stella) — esboços da Mesa: falta a parte 3 (mãos do Argus) e a 4 (escritório); depois IMPLEMENTAR tudo junto
 work/esbocos/reuniao/ — mapa: docs/APP-MAPA.md (linha Reunião)
