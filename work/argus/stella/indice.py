@@ -1,0 +1,86 @@
+"""ÍNDICE DA MEMÓRIA DA STELLA (Colmeia Stella, parte 1 — aprovado pelo dono 05/12 06:47).
+O conhecimento base dos robôs é o MESMO que o Claude lê no começo de cada sessão: CLAUDE.md, docs/ (memória, lista viva,
+mapa do app, como-funciona, atlas, status) e as provas do Argus. São ~2,9 MB: grande demais para ler inteiro a cada
+pergunta, então o índice parte tudo em trechos e acha os certos (BM25, sem dependência, roda em qualquer máquina).
+Uso:  python indice.py monta            → refaz o índice (só se algum arquivo mudou)
+      python indice.py busca "aparelho principal sincronização" [n]
+Como módulo: busca(texto, n=6) → [{'arq','linha','texto','nota'}]"""
+import os, re, sys, json, math, glob, hashlib
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(AQUI)))
+ONDE = os.path.join(os.path.expanduser('~'), '.stella'); os.makedirs(ONDE, exist_ok=True)
+ARQ = os.path.join(ONDE, 'indice.json')
+FONTES = ['CLAUDE.md', 'docs/*.md', 'work/argus/*/provas/**/*.json', 'work/argus/*/provas/**/*.md', 'work/argus/esbocos/*/ESBOCO.md',
+          'work/argus/esbocos/*/COMO-FAZER*.md']
+TAM = 1500             # tamanho do trecho em letras (as linhas da memória são longas: um trecho = uma ideia, não uma página)
+VAZIAS = set('a o e de da do das dos em no na nos nas um uma para por com que se ao à os as é foi ser não sim mais como ou'.split())
+
+def palavras(t):
+    t = t.lower()
+    # raiz curta (6 letras): sincronização/sincronizar/sincroniza caem juntas — português flexiona muito
+    return [w[:6] for w in re.findall(r'[a-zà-ú0-9]+', t) if len(w) > 1 and w not in VAZIAS]
+
+def arquivos():
+    vistos = []
+    for f in FONTES:
+        for p in sorted(glob.glob(os.path.join(RAIZ, f), recursive=True)):
+            if os.path.isfile(p) and p not in vistos: vistos.append(p)
+    return vistos
+
+def assinatura(lista):
+    h = hashlib.sha1()
+    for p in lista: st = os.stat(p); h.update(('%s|%d|%d' % (p, st.st_size, int(st.st_mtime))).encode())
+    return h.hexdigest()
+
+def trechos(p):
+    L = open(p, encoding='utf-8', errors='replace').read().split('\n'); out = []; i = 0
+    while i < len(L):
+        j = i + 1
+        tam = len(L[i])
+        while j < len(L) and tam + len(L[j]) < TAM and not L[j].startswith('#'): tam += len(L[j]); j += 1   # título abre trecho novo
+        txt = '\n'.join(L[i:j]).strip()
+        if txt: out.append((i + 1, txt))
+        i = j
+    return out
+
+def monta(forca=False):
+    lista = arquivos(); ass = assinatura(lista)
+    if not forca and os.path.exists(ARQ):
+        try:
+            if json.load(open(ARQ, encoding='utf-8'))['assinatura'] == ass: return ARQ
+        except (ValueError, KeyError): pass
+    docs, df = [], {}
+    for p in lista:
+        for ln, txt in trechos(p):
+            tf = {}
+            for w in palavras(txt): tf[w] = tf.get(w, 0) + 1
+            for w in tf: df[w] = df.get(w, 0) + 1
+            docs.append({'arq': os.path.relpath(p, RAIZ), 'linha': ln, 'texto': txt, 'tf': tf, 'n': sum(tf.values())})
+    json.dump({'assinatura': ass, 'df': df, 'docs': docs, 'media': sum(d['n'] for d in docs) / max(1, len(docs))},
+              open(ARQ, 'w', encoding='utf-8'), ensure_ascii=False)
+    return ARQ
+
+_I = None
+def busca(texto, n=6):
+    global _I
+    monta()
+    if _I is None or _I['assinatura'] != json.load(open(ARQ, encoding='utf-8'))['assinatura']:
+        _I = json.load(open(ARQ, encoding='utf-8'))
+    N, df, med, k1, b = len(_I['docs']), _I['df'], _I['media'], 1.4, 0.75
+    q = set(palavras(texto)); res = []
+    for d in _I['docs']:
+        s = 0.0
+        for w in q:
+            f = d['tf'].get(w)
+            if not f: continue
+            idf = math.log(1 + (N - df[w] + 0.5) / (df[w] + 0.5))
+            s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * d['n'] / med))
+        if s: res.append((s, d))
+    res.sort(key=lambda x: -x[0])
+    return [{'arq': d['arq'], 'linha': d['linha'], 'texto': d['texto'], 'nota': round(s, 2)} for s, d in res[:n]]
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['monta']: print(monta(forca=True), len(json.load(open(ARQ, encoding='utf-8'))['docs']), 'trechos')
+    elif sys.argv[1:2] == ['busca']:
+        for r in busca(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 5):
+            print('== %s:%d  (%.2f)\n%s\n' % (r['arq'], r['linha'], r['nota'], r['texto'][:400]))
+    else: print(__doc__)
