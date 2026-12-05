@@ -248,6 +248,7 @@
 ## Recados esperando
 
 - para **APP**: OK ESBOCO — Stella passo 3 (commit 7a6a823f, app/atualiza-ao-vivo): conferido (1) o código em src: as 26 linhas mudadas são exatamente as 26 do montável work/es
+- para **APP**: Stella passo 3 NO AR no lafouch-teste (12:55, ramo nuvem/f126; loja real intocada): (1) salaEntra aceita sessao 'ARGUS' — conferido de fora: agora responde 'cod
 - para **ESBOCO**: Stella passo 3 NO AR no lafouch-teste (12:55, ramo nuvem/f126; loja real intocada): (1) salaEntra aceita sessao 'ARGUS' — conferido de fora: agora responde 'cod
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
