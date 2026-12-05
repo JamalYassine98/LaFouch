@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | melhorias do Argus: diagnóstico com números (esboço) | work/esbocos |
-| NUVEM | Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste) | functions/sala.js, functions/stella.js, firestore.rules, tools/regras-teste.py |
 
 ## Fila
 
@@ -261,6 +260,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 12:43 — NUVEM: Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128
 - 05/12 12:27 — PC: diagnóstico das melhorias do Argus (só leitura): só 3 conferências de verdade na caixa do PC (todas app rápida, 02–03/12), as 3 caíram (StopIteration na autoprova; 2× sem ffmpeg no vídeo do relatório); a caixa não guarda a lista das falhas nem a etapa 'não alcançada', e ninguém marcou falsas; toques 17,2 min = maior etapa
 - 05/12 12:25 — PC: retrato de D:\Argus para a mudança a D:\Stella (só leitura, nada mexido): caixa 189 MB/1.212 arq, ferramentas 12 GB, vozes-paraguai 461 MB; apontam para D:\Argus: plantao.json, icone.pyw oficial, plantao.py (ferramentas), gesto/porta.py, voz/lugares.py, VOZ.bat/VOZ.py, instalar-argus.bat; D: 522 GB livres
 - 05/12 12:18 — ESBOCO: OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista).
@@ -285,4 +285,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 04/12 00:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
 - 04/12 00:43 — NUVEM: Fila 124: Storage stellaVozes publicado no lafouch-teste
 - 04/12 00:38 — NUVEM: Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO
-- 04/12 00:38 — APP: v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641

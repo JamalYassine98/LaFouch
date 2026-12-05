@@ -1,13 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste)",
- "arquivos": [
-  "functions/sala.js",
-  "functions/stella.js",
-  "firestore.rules",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796485438.5915482,
+   "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
+  },
   {
    "t": 1796361393.343201,
    "r": "Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)"
@@ -43,10 +42,6 @@
   {
    "t": 1796321462.1588476,
    "r": "crachá do PC confirmado pela sessão do PC; --include-email anotado"
-  },
-  {
-   "t": 1796321429.7409317,
-   "r": "Argus ao vivo da Sala (stellaArgus, só no teste) pronto no emulador, sem publicar (ramo nuvem/argus-vivo; 30/30); recados respondidos (ESBOCO, APP, SITE)"
   }
  ],
  "leu": 1796483490.8794403
