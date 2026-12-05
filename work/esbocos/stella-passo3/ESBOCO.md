@@ -9,6 +9,9 @@ hora e responde "recebido"; as sessões do Claude chegam quando acordam. Na fren
 - PROPOSTA: liga o laboratório → em segundos aparece no chat um balão com **ARGUS** em cima (pequeno, como "ESBOCO" hoje):
   "Entrei. Estou olhando a tela." · fala no chat → em ~1 s o Argus responde "Recebido — <o que ele vê na tela agora>. O Claude
   responde quando chegar." · a sala vence ou é desligada → o Argus sai sozinho.
+- **A única mudança visível** (dono 05/12 12:00): a linha de Ajustes que liga a sala passa de "Testar com o Claude" para
+  **"Ligar laboratório"** — agora quem entra é o Argus e as sessões, e "laboratório" é o nome que já usamos (o mesmo toque de hoje;
+  src/96-ajustes.js, linha tv).
 - **Nenhuma tela nova e nenhum botão novo**: o chat já mostra o nome de quem fala (src/nucleo/teste-ao-vivo.js, tvQuem). As caixas
   "Fale com a Stella…" (Mesa) e "Fale com o Argus…" (sala), aprovadas em 03/12, entram depois, com a interface da Central.
 
@@ -22,7 +25,7 @@ hora e responde "recebido"; as sessões do Claude chegam quando acordam. Na fren
    - em stellaPedidos, a ação `sala_entra` (para: argus; dados: {codigo: 6 números, vence: hora}; não mexe na loja) e a ação
      `religar` (já pedida, 05/12 11:00) na lista fechada, nas regras e no teste-stella.js;
    - o código só mora no pedido (lido pelo crachá do Argus e pelo dono) e na sala — nunca no projeto.
-2. **APP** (por dentro, nenhuma tela muda): ao ligar o laboratório, cria o pedido `sala_entra` para o Argus com o código e a hora
+2. **APP**: o texto "Ligar laboratório" em Ajustes e, por dentro, ao ligar o laboratório cria o pedido `sala_entra` para o Argus com o código e a hora
    em que vence (o mesmo jeito que a tela Vozes cria `voz_gera`). Esboço montável antes (ESBOCO), OK ESBOCO e só no LaFouch Teste.
 3. **ESBOCO** (o PC, work/stella/central):
    - a ponte atende `sala_entra` e liga o VIGIA: entra como ARGUS, lê as mensagens do dono de 1 em 1 s, responde na hora com um
