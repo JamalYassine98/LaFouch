@@ -27,8 +27,8 @@ Cada passo começa com a sua prova escrita e só começa quando o anterior estiv
 
 **Passo 1 · A Stella saber o que vale** (só lê; nada é mexido)
 - 1.1 O índice da memória — FEITO (work/argus/stella/indice.py; 2.772 trechos; 0,2 s; testado aqui, não no PC).
-- 1.2 Numa busca sobre uma tela, o índice mostra primeiro a linha do mapa (APP-MAPA), que é o que vale; esboço que o mapa não cita aparece com o aviso "não está no mapa". — esperando o ok do dono.
-- 1.3 Toda sessão busca no índice antes de propor (uma linha na regra 2 do CLAUDE.md). — esperando o ok do dono.
+- 1.2 Numa busca sobre uma tela, o índice mostra primeiro a linha do mapa (APP-MAPA), que é o que vale; esboço que o mapa não cita aparece com o aviso "não está no mapa". — FEITO 05/12 (prova escrita antes: work/argus/stella/prova_indice.py, 7/7). Achado: sala-argus está na Fila (implementar) mas não no mapa — buraco do mapa, para a super limpeza.
+- 1.3 Toda sessão busca no índice antes de propor — FEITO 05/12 (regra 2 do CLAUDE.md). Falta: testar no PC (o índice no Windows/WSL).
 - A limpeza das pastas SAIU daqui: vira a "super limpeza", projeto próprio, depois (dono 07:35).
 
 **Passo 2 · O PC avisar que está vivo** — sem isso a Stella não sabe se usa o PC ou a nuvem. A ponte escreve o sinal (stellaMaquinas/pc); conserta também o "PC desligado / procurando o PC" falso. Quem: ESBOCO (ponte) + NUVEM (regra de escrita).

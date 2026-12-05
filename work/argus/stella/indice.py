@@ -4,7 +4,10 @@ mapa do app, como-funciona, atlas, status) e as provas do Argus. São ~2,9 MB: g
 pergunta, então o índice parte tudo em trechos e acha os certos (BM25, sem dependência, roda em qualquer máquina).
 Uso:  python indice.py monta            → refaz o índice (só se algum arquivo mudou)
       python indice.py busca "aparelho principal sincronização" [n]
-Como módulo: busca(texto, n=6) → [{'arq','linha','texto','nota'}]"""
+Como módulo: busca(texto, n=6) → [{'arq','linha','texto','nota'[,'aviso']}]
+O QUE VALE (passo 1.2, dono 05/12 07:37): o mapa (docs/APP-MAPA.md) é a única fonte do que está aprovado (dono 29/11).
+Então, entre os achados que importam (nota ≥ metade da melhor), a linha do mapa vem primeiro; e um esboço que o mapa
+não cita vem com o aviso "não está no mapa" (pode estar superado — abrir e conferir, nunca apagar por isso)."""
 import os, re, sys, json, math, glob, hashlib
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(AQUI)))
 ONDE = os.path.join(os.path.expanduser('~'), '.stella'); os.makedirs(ONDE, exist_ok=True)
@@ -59,6 +62,17 @@ def monta(forca=False):
               open(ARQ, 'w', encoding='utf-8'), ensure_ascii=False)
     return ARQ
 
+MAPA = 'docs/APP-MAPA.md'
+_C = {}
+def citados_no_mapa():
+    """as pastas de work/argus/esbocos que o mapa cita (por caminho inteiro ou curto, como `central-pc/app/...`)"""
+    f = os.path.join(RAIZ, MAPA); m = os.path.getmtime(f)
+    if _C.get('m') != m:
+        txt = open(f, encoding='utf-8').read(); pasta = os.path.join(RAIZ, 'work', 'argus', 'esbocos')
+        nomes = os.listdir(pasta) if os.path.isdir(pasta) else []
+        _C['m'] = m; _C['s'] = {d for d in nomes if re.search(r'(?<![a-z0-9\-])' + re.escape(d) + r'(?![a-z0-9\-])', txt)}
+    return _C['s']
+
 _I = None
 def busca(texto, n=6):
     global _I
@@ -76,11 +90,20 @@ def busca(texto, n=6):
             s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * d['n'] / med))
         if s: res.append((s, d))
     res.sort(key=lambda x: -x[0])
-    return [{'arq': d['arq'], 'linha': d['linha'], 'texto': d['texto'], 'nota': round(s, 2)} for s, d in res[:n]]
+    if res:   # o que vale primeiro: a linha do mapa, se ela está entre os achados que importam
+        corte = res[0][0] / 2
+        res = [x for x in res if x[1]['arq'] == MAPA and x[0] >= corte] + [x for x in res if not (x[1]['arq'] == MAPA and x[0] >= corte)]
+    cit = citados_no_mapa(); out = []
+    for s, d in res[:n]:
+        r = {'arq': d['arq'], 'linha': d['linha'], 'texto': d['texto'], 'nota': round(s, 2)}
+        p = d['arq'].split('/')
+        if p[:3] == ['work', 'argus', 'esbocos'] and len(p) > 4 and p[3] not in cit: r['aviso'] = 'não está no mapa'
+        out.append(r)
+    return out
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['monta']: print(monta(forca=True), len(json.load(open(ARQ, encoding='utf-8'))['docs']), 'trechos')
     elif sys.argv[1:2] == ['busca']:
         for r in busca(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 5):
-            print('== %s:%d  (%.2f)\n%s\n' % (r['arq'], r['linha'], r['nota'], r['texto'][:400]))
+            print('== %s:%d  (%.2f)%s\n%s\n' % (r['arq'], r['linha'], r['nota'], ('  ⚠ ' + r['aviso']) if r.get('aviso') else '', r['texto'][:400]))
     else: print(__doc__)
