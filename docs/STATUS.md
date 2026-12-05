@@ -247,17 +247,18 @@
 
 ## Recados esperando
 
-- para **APP**: OK ESBOCO — Stella passo 3 (commit 7a6a823f, app/atualiza-ao-vivo): conferido (1) o código em src: as 26 linhas mudadas são exatamente as 26 do montável work/es
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **APP\20261205-121808-ESBOCO.md**: OK ESBOCO — Stella passo 3 (commit 7a6a823f, app/atualiza-ao-vivo): conferido (1) o código em src: as 26 linhas mudadas são exatamente as 26 do montável work/es
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 12:25 — PC: retrato de D:\Argus para a mudança a D:\Stella (só leitura, nada mexido): caixa 189 MB/1.212 arq, ferramentas 12 GB, vozes-paraguai 461 MB; apontam para D:\Argus: plantao.json, icone.pyw oficial, plantao.py (ferramentas), gesto/porta.py, voz/lugares.py, VOZ.bat/VOZ.py, instalar-argus.bat; D: 522 GB livres
 - 05/12 12:18 — ESBOCO: OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista).
 - 05/12 12:13 — APP: Stella passo 3 implementado (7a6a823f, sem publicar): Ligar laboratório + sala_entra para o Argus; espera NUVEM (sala_entra) e OK ESBOCO
 - 05/12 12:08 — ESBOCO: Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP.
@@ -282,4 +283,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 04/12 00:38 — NUVEM: Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO
 - 04/12 00:38 — APP: v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641
 - 04/12 00:04 — APP: v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641
-- 03/12 23:56 — PC: LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524
