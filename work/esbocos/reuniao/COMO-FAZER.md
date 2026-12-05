@@ -52,3 +52,10 @@ Hoje × Proposta montados do v654; 7 telas sem erro de página (a mesa aberta = 
   falhou/PC fora = ele diz isso (nunca mudo). A conversa da Mesa some no escritório (lá a conversa é com ele) — escolha da ESBOCO.
 - Falta ligar: NUVEM aceitar a ação 'conversa' (recado de 05/12). O PC já responde (ponte, prova_plantao caso 21).
 - Fotos: `fotos4.py` → esboco_escritorio_conversa.jpg (Hoje × Proposta × a conversa). A Reunião refeita com o componente: sem erro.
+
+## Ajuste 05/12 20:2x (conferência das fotos da APP, e229c504a) — a MESA VIVA vem da sala
+Nas fotos da APP a Reunião dizia "mesa fechada" com a sala do laboratório LIGADA (a faixa "CLAUDE TESTANDO"): o esboço só enchia a
+mesa pelo __reuEsboco. Agora a mesa sai da sala (um lugar só): aberta = o código vale (esperando/testando); na mesa = quem entrou
+pela porta (`sessoes` do documento da sala, lido na ronda de 2 s que já existe → TV.sessoes); chamados = S.reuChama (gravado ao
+abrir). `reuSala()` no 97-reuniao-teste.js; __reuEsboco só nas fotos (REU.esboco). Provado: sala testando com ARGUS e ESBOCO →
+"2 na mesa · até 21:10" e 2 câmeras; as 15 telas dos esboços sem erro.
