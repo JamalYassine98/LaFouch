@@ -3,7 +3,8 @@
 # também — o certo de hoje) e o work/kit (o simulador que ele usa para abrir o navegador).
 import os, shutil
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.dirname(os.path.dirname(A))
-PECAS = (('work/argus', ('__pycache__', 'esbocos', 'saida')), ('work/kit', ('__pycache__',)))
+PECAS = (('work/argus', ('__pycache__', 'esbocos', 'saida')), ('work/kit', ('__pycache__',)),
+         ('work/stella', ('__pycache__',)))   # a Stella (o sistema, dono 05/12) chega ao PC junto com o Argus, o setor dela
 
 
 def argus_de_hoje(destino, origem=R):
