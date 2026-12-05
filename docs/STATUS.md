@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | passo 5 parte 5: esboço — o estado do PC no app (Central Stella) | work/esbocos |
+| ESBOCO | ordem dos raios da Stella (dono 10:36) no escudinho e no Início | work/esbocos/inicio-stella-cruz, work/esbocos/central-pc, docs/APP-MAPA.md, docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
 | PC | escudinho novo fa4b0fd8: reinstalar e testar religar/recusa | — |
 
 ## Fila

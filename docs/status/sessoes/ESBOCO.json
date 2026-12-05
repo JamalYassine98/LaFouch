@@ -1,8 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "passo 5 parte 5: esboço — o estado do PC no app (Central Stella)",
+ "agora": "ordem dos raios da Stella (dono 10:36) no escudinho e no Início",
  "arquivos": [
-  "work/esbocos"
+  "work/esbocos/inicio-stella-cruz",
+  "work/esbocos/central-pc",
+  "docs/APP-MAPA.md",
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
  ],
  "ultimas": [
   {
