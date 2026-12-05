@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796513017.2175663,
+   "r": "Reunião: mesa viva vem da sala (7a23aa5a0, sem publicar); fotos de novo à ESBOCO"
+  },
+  {
    "t": 1796509169.5718455,
    "r": "A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796348272.8315032,
    "r": "v646 (5.65.0) publicada SÓ no LaFouch Teste (89af4f666, run 47244663678): copiar + 'abre e fecha'; a pedido do dono sem OK ESBOCO e sem a última rodada inteira; oficial segue v641"
-  },
-  {
-   "t": 1796345209.7069378,
-   "r": "v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641"
   }
  ],
  "leu": 1796355306.329449
