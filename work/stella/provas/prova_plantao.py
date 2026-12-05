@@ -19,6 +19,9 @@ Uso: python3 prova_plantao.py → "PROVA OK n/n" ou a lista do que falhou."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, sys, json, time, shutil, tempfile, subprocess, importlib, importlib.machinery
 sys.dont_write_bytecode = True   # a prova não deixa rastro (__pycache__) no projeto
+# a prova NUNCA toca a Central de verdade do PC (caso real de 05/12 15:05: rodada no PC, ela apagou a pausa.json de verdade porque
+# o escudinho pega o endereço da casa — D:\Stella\central — e a prova só trocava a caixa e o estado). Todo endereço do PC vira de mentira:
+PC_DE_MENTIRA = tempfile.mkdtemp(prefix='prova_pc_'); os.environ['STELLA_PC'] = PC_DE_MENTIRA
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = casa.raiz()
 PL = casa.central()
 casos, falhas = 0, []
@@ -149,6 +152,9 @@ if S:
     finally: os.replace = _rep
     caso('14b o plantão e o escudinho gravam só pelo saude.grava', 'S.grava(' in open(os.path.join(PL, 'plantao.py'), encoding='utf-8').read()
          and 'os.replace' not in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read().split('def novidades')[0])
+
+    caso('14c a prova nunca toca a Central de verdade (pausa, estado e pedidos são de mentira)', all(str(x).startswith((PC_DE_MENTIRA, T)) for x in (I.PAUSA, I.ESTADO, I.CAIXA))
+         and casa.pc_central().startswith(PC_DE_MENTIRA))
 
     # 15 · a cópia OFICIAL é uma só (a instalada): qualquer outra não liga o plantão, abre a oficial e anota onde estava
     OF = os.path.join(T, 'oficial'); os.makedirs(OF); I.CASA = OF
