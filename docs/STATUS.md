@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | cérebro da Stella: a escada vai para work/stella/cerebro; o Argus pede a ela | work/stella |
+| ESBOCO | conversar com o Argus: o vigia responde pela Stella | work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
@@ -246,16 +246,16 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261205-135326-PC.md**: MOVIDO (05/12): D:\Argus agora é D:\Stella — central (ex-caixa, 1.208 arq), ferramentas\voz\{aprendizado,qwen-tts,dados\vozes-paraguai}, ferramentas\gesto\LiveP
-- para **ESBOCO\20261205-140224-PC.md**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
-- para **ESBOCO\20261205-140523-PC.md**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
-- para **ESBOCO\20261205-150417-PC.md**: REDE ESPELHADA no PC (sim do dono 14:50), 05/12 15:01–15:10: (1) rodada esboco-20261205-1728-app-m1 terminou sozinha 15:01:14 (31,8 min, saiu 0, 8 falhas, autop
-- para **ESBOCO\20261205-151049-PC.md**: A Stella nas fotos da rodada 1728 (05/12 15:09–15:10, ~/lafouch 22bcddf9; ~/.argus/escada.json NÃO existe): as 8 rodadas (4 fotos × PC e Groq) voltaram 'degrau:
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261205-135441-ESBOCO.md**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **ESBOCO**: MOVIDO (05/12): D:\Argus agora é D:\Stella — central (ex-caixa, 1.208 arq), ferramentas\voz\{aprendizado,qwen-tts,dados\vozes-paraguai}, ferramentas\gesto\LiveP
+- para **ESBOCO**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
+- para **ESBOCO**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
+- para **ESBOCO**: REDE ESPELHADA no PC (sim do dono 14:50), 05/12 15:01–15:10: (1) rodada esboco-20261205-1728-app-m1 terminou sozinha 15:01:14 (31,8 min, saiu 0, 8 falhas, autop
+- para **ESBOCO**: A Stella nas fotos da rodada 1728 (05/12 15:09–15:10, ~/lafouch 22bcddf9; ~/.argus/escada.json NÃO existe): as 8 rodadas (4 fotos × PC e Groq) voltaram 'degrau:
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
