@@ -6,7 +6,7 @@ Ler antes de mexer no site. Atualizar este arquivo SEMPRE que o site mudar (estr
 ## Onde está
 - Repositório `catalogo` (`/home/claude/catalogo`), publicado pelo GitHub Pages ao dar push em `main` (domínio no `CNAME`). Sempre `git pull --rebase` antes.
 - Não tem build: o que está no repositório é o que vai ao ar.
-- Antes de publicar (Argus novo, dono 26/11): `python3 work/argus/setor_site/porta.py completa` até SELO DADO e `python3 work/argus/motor/selo.py site` ok (manual: `work/argus/LEIA.md`). O Argus antigo (`work/fiscal`) saiu em 26/11 para `work/obsoletos/argus-antigo-26-11`.
+- Antes de publicar (Argus novo, dono 26/11): `python3 work/stella/robos/argus/setor_site/porta.py completa` até SELO DADO e `python3 work/stella/robos/argus/motor/selo.py site` ok (manual: `work/stella/robos/argus/LEIA.md`). O Argus antigo (`work/fiscal`) saiu em 26/11 para `work/obsoletos/argus-antigo-26-11`.
 - Versão do cache: o número de `version.json` (`{"v":…}`) aparece 3 vezes no `index.html` (`?v=` dos scripts). Trocar todos pelo `date +%s` a cada publicação.
 - Cópia de teste: `bash /home/claude/lafouch/work/mkcopy.sh <pasta> <porta>` num comando SEPARADO (o `pkill` mata o próprio shell se a linha tiver "http.server <porta>"). Serve em `/tmp/<pasta>`; o servidor some depois de cada resposta, então subir de novo no mesmo comando que usa: `(cd /tmp/x && python3 -m http.server P &)`.
 - Simulador: Playwright Chromium (`PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`), bloquear tudo que não for localhost.

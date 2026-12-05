@@ -4,10 +4,11 @@
   python3 tools/relatorios.py [dias]     → roda o workflow ler-teste.yml, espera e baixa em work/relatorios/<data-hora>/
 Nada fica no repositório (work/relatorios/ está no .gitignore). Só lê o projeto lafouch-teste.
 """
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import io, json, os, subprocess, sys, time, zipfile
 
 REPO = 'JamalYassine98/LaFouch'
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = casa.raiz()
 
 
 def gh(*a):

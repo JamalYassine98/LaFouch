@@ -4,7 +4,7 @@ Fo='/usr/share/fonts/opentype/inter/'; M='/usr/share/fonts/truetype/dejavu/DejaV
 ft=ImageFont.truetype(Fo+'Inter-SemiBold.otf',34); fb=ImageFont.truetype(Fo+'Inter-SemiBold.otf',24); f=ImageFont.truetype(Fo+'Inter-Regular.otf',22); fm=ImageFont.truetype(M,21); fs=ImageFont.truetype(Fo+'Inter-Regular.otf',18)
 W,H=1560,1100; o=Image.new('RGB',(W,H),'#F9F6F5'); d=ImageDraw.Draw(o)
 d.text((48,40),'O selo do Argus — como ele é hoje',fill='#2A1F27',font=ft)
-d.text((48,92),'Ilustração do arquivo real (work/argus/selos/app.json). Hoje NENHUM selo existe: nem app nem site passaram a rodada completa.',fill='#72656D',font=f)
+d.text((48,92),'Ilustração do arquivo real (work/stella/robos/argus/selos/app.json). Hoje NENHUM selo existe: nem app nem site passaram a rodada completa.',fill='#72656D',font=f)
 # 1 o arquivo
 d.text((48,160),'1 · O ARQUIVO QUE A RODADA COMPLETA GRAVA (só com 0 falhas e autoprova ok)',fill='#5A2443',font=fb)
 d.rounded_rectangle((48,204,820,470),12,fill='#1E1A1D'); y=228
@@ -15,7 +15,7 @@ cx,cy=1160,338; d.ellipse((cx-150,cy-150,cx+150,cy+150),outline='#5A2443',width=
 for t,yy,fn in [('ARGUS',-62,fb),('SELO DADO',-22,ft),('app · 1cbbfe8e',34,f),('30/11 09:20',66,fs)]:
   w=d.textlength(t,font=fn); d.text((cx-w/2,cy+yy),t,fill='#5A2443',font=fn)
 # 2 as respostas
-d.text((48,520),'2 · ANTES DO PUSH: python3 work/argus/motor/selo.py app   → uma destas respostas',fill='#5A2443',font=fb)
+d.text((48,520),'2 · ANTES DO PUSH: python3 work/stella/robos/argus/motor/selo.py app   → uma destas respostas',fill='#5A2443',font=fb)
 R=[('#2E7D4F','PODE PUBLICAR','selo do Argus ok (1cbbfe8e, 2026-11-30 09:20)'),
    ('#B3261E','NÃO PUBLICA','sem selo do Argus (a rodada completa não passou)   ← o que dá HOJE no app e no site'),
    ('#B3261E','NÃO PUBLICA','o selo é do commit 1cbbfe8e, e o que vai subir é 9a635c9c   (mudou algo depois do selo)'),

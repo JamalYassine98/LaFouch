@@ -1,0 +1,2 @@
+IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
+Esboço: work/esbocos/stella-passo3/ESBOCO.md. NUVEM: ARGUS na lista da porta da sala (salaEntra) + ações sala_entra {codigo, vence} e religar em stellaPedidos. APP: Ajustes 'Testar com o Claude' → 'Ligar laboratório' + ao ligar, pedido sala_entra para o Argus (só LaFouch Teste; o montável vem da ESBOCO; OK ESBOCO). ESBOCO: o vigia no PC (ponte), prova antes.

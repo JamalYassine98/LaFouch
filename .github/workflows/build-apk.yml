@@ -58,7 +58,7 @@ jobs:
         run: |
           pip install playwright
           playwright install --with-deps chromium
-          sudo apt-get install -y -q fonts-liberation fonts-dejavu-core   # a serifa e a de máquina dos testes; a Roboto vem com o Argus (work/argus/motor/letras/roboto)
+          sudo apt-get install -y -q fonts-liberation fonts-dejavu-core   # a serifa e a de máquina dos testes; as letras do Android viajam com o Argus (work/kit/sim.py letras_conf)
           TZ=America/Asuncion python3 tests/run.py > testes.log 2>&1 || { grep -A3 "FALHA\|Traceback\|Error" testes.log | head -30 | while IFS= read -r l; do echo "::error::$l"; done; tail -5 testes.log | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
 
       # canal de teste (28/11): este workflow só gera o APK; o site (Pages) é publicado só pelo publicar-app.yml (teste) e pelo

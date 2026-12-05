@@ -47,6 +47,29 @@ if [ "$ONDE" = teste ]; then
   for R in roles/resourcemanager.projectIamAdmin roles/iam.serviceAccountAdmin roles/serviceusage.serviceUsageAdmin roles/secretmanager.admin \
            roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin roles/firebase.admin; do papel "$SA" "$R"; done
 fi
+# só no TESTE (Fila 123, dono 03/12 19:45): a SALA do teste ao vivo some sozinha pelo campo 'vence' (TTL do Firestore)
+if [ "$ONDE" = teste ]; then
+  tenta gcloud firestore fields ttls update vence --collection-group=salas --enable-ttl --async -q \
+    && echo "ok  TTL: salas/ apagam sozinhas pelo campo vence" || { echo "ERRO no TTL das salas"; FALHOU=1; }
+fi
+# só no TESTE (Fila 125, 04/12): as regras do Storage da sala consultam o Firestore (firestore.get: de quem é a sala); para isso o
+# serviço do Storage precisa do papel de leitor de regras do Firestore — sem ele, a foto da sala volta "Permission denied".
+[ "$ONDE" = teste ] && papel "service-$N@gcp-sa-firebasestorage.iam.gserviceaccount.com" roles/firebaserules.firestoreServiceAgent
+# só no TESTE (Fila 124, 04/12 02:09): o app baixa do Storage com o login (fetch + 'Authorization: Firebase <idToken>' → blob), e o
+# navegador só deixa se o depósito responder CORS. Só leitura (GET/HEAD); quem pode ler continua decidido pelas regras do Storage.
+if [ "$ONDE" = teste ]; then
+  B=$(gcloud storage buckets list --project "$P" --format='value(name)' 2>/dev/null | grep -E "^$P[.](firebasestorage[.]app|appspot[.]com)$" | head -1)
+  echo '[{"origin":["*"],"method":["GET","HEAD"],"responseHeader":["Content-Type","Authorization","Content-Length"],"maxAgeSeconds":3600}]' > /tmp/cors.json
+  [ -n "$B" ] && tenta gcloud storage buckets update "gs://$B" --cors-file=/tmp/cors.json \
+    && echo "ok  CORS de leitura no depósito $B (só teste)" || { echo "ERRO no CORS do depósito (${B:-não achei})"; FALHOU=1; }
+fi
+# só no TESTE (Fila 123, 03/12 21:18): o LaFouch Teste entra ANÔNIMO (relatório de erro e sala do teste ao vivo). Na loja real, nunca.
+if [ "$ONDE" = teste ]; then
+  anonimo() { curl -sf -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/$P/config?updateMask=signIn.anonymous.enabled" \
+    -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "x-goog-user-project: $P" -H "Content-Type: application/json" \
+    -d '{"signIn":{"anonymous":{"enabled":true}}}'; }
+  tenta anonimo && echo "ok  login anônimo ligado (só no teste)" || { echo "ERRO ao ligar o login anônimo"; FALHOU=1; }
+fi
 
 if [ "$ONDE" = teste ]; then
   conta github-le "GitHub lê o projeto de teste (relatórios)"

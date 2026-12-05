@@ -1,0 +1,75 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# O CADERNO DA STELLA · o livro dos vereditos (C2 do cérebro, aprovado pelo dono 05/12 14:59). Um cérebro só, uma página por robô.
+# Cada lição: o que o robô achou (a linha), o que a Stella disse e o que o DONO disse — verdadeira (é defeito de verdade), falsa (não
+# é defeito: ninguém nota ou foi aprovado assim) ou não sei — com a frase dele. Antes de olhar de novo, a Stella recebe as lições
+# parecidas como EXEMPLOS: aprende sem treinar modelo nenhum. O PLACAR mede quantas vezes ela concordou com o dono.
+# Princípio do dono (14:33): a lição confirmada vira REGRA do robô com o tempo — o robô erra menos e depende menos da IA.
+# O caderno mora no projeto (vale no PC e na nuvem, com o histórico); as fotos das lições ficam junto, pequenas.
+# Prova: work/stella/provas/prova_cerebro.py
+import os, json, time, re, shutil
+
+DONO = ('verdadeira', 'falsa', 'nao_sei')
+CASA_DA_STELLA = {'defeito': 'verdadeira', 'igual': 'falsa'}   # o que a Stella disse ↔ o veredito do dono que concorda
+
+
+RAIZ = casa.cerebro('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
+def pasta(*m): return os.path.join(RAIZ, *m)
+def pagina(robo): return pasta('%s.jsonl' % robo)
+
+
+def licoes(robo):
+    try: return [json.loads(l) for l in open(pagina(robo), encoding='utf-8') if l.strip()]
+    except FileNotFoundError: return []
+
+
+def anota(robo, linha, dono, frase, stella=None, foto=None, assunto=''):
+    """grava UMA lição: a linha que o robô achou, o veredito do dono (verdadeira | falsa | nao_sei) e a frase dele; o que a Stella
+    disse ({veredito, certeza, motivo, degrau}) e a foto, se houver. Volta a lição gravada."""
+    if robo not in casa.robos(): raise ValueError('robô desconhecido: %s' % robo)
+    if dono not in DONO: raise ValueError('veredito do dono: verdadeira, falsa ou nao_sei (não %r)' % dono)
+    os.makedirs(pasta('fotos'), exist_ok=True)
+    n = len(licoes(robo)) + 1; lid = '%s-%04d' % (robo, n)
+    f = None
+    if foto and os.path.exists(foto):
+        f = os.path.join('fotos', lid + os.path.splitext(foto)[1].lower()); shutil.copy(foto, pasta(f))
+    L = {'id': lid, 'em': time.strftime('%Y-%m-%d %H:%M'), 'robo': robo, 'assunto': assunto, 'linha': linha, 'foto': f,
+         'stella': stella or None, 'dono': dono, 'frase': frase}
+    with open(pagina(robo), 'a', encoding='utf-8') as a: a.write(json.dumps(L, ensure_ascii=False) + '\n')
+    return L
+
+
+def _palavras(t): return {w for w in re.findall(r'[\wáéíóúâêôãõç]+', (t or '').lower()) if len(w) > 2}
+
+
+def exemplos(robo, linha, k=3):
+    """as k lições mais parecidas com esta linha (palavras em comum), só as que o dono julgou (verdadeira ou falsa)."""
+    p = _palavras(linha)
+    cand = [(len(p & _palavras(L['linha'] + ' ' + L.get('assunto', ''))), L) for L in licoes(robo) if L['dono'] in ('verdadeira', 'falsa')]
+    return [L for s, L in sorted(cand, key=lambda x: -x[0]) if s > 0][:k]
+
+
+def texto_exemplos(robo, linhas):
+    """o bloco que vai antes da pergunta: 'da última vez, numa diferença parecida, o dono disse…'. Vazio quando não há lição."""
+    vistos, out = set(), []
+    for l in linhas:
+        for L in exemplos(robo, l):
+            if L['id'] in vistos: continue
+            vistos.add(L['id'])
+            out.append('"%s" → o dono disse %s: %s' % (L['linha'], 'DEFEITO DE VERDADE' if L['dono'] == 'verdadeira' else 'NÃO É DEFEITO', L['frase']))
+    if not out: return ''
+    return ('Lições do caderno (casos parecidos que o dono já julgou — siga o critério dele): ' + ' | '.join(out[:6]) + '. ')
+
+
+def placar(robo):
+    """quantas vezes a Stella concordou com o dono (só onde os dois deram veredito): {'julgadas', 'concordou', 'pct', 'erros'}."""
+    j = [L for L in licoes(robo) if L['dono'] in ('verdadeira', 'falsa') and (L.get('stella') or {}).get('veredito') in CASA_DA_STELLA]
+    c = [L for L in j if CASA_DA_STELLA[L['stella']['veredito']] == L['dono']]
+    return {'julgadas': len(j), 'concordou': len(c), 'pct': round(100 * len(c) / len(j)) if j else None,
+            'erros': [L['id'] for L in j if L not in c]}
+
+
+if __name__ == '__main__':   # python3 caderno.py placar argus  ·  python3 caderno.py anota argus "linha" falsa "frase" [foto]
+    if sys.argv[1:2] == ['placar']: print(json.dumps(placar(sys.argv[2]), ensure_ascii=False))
+    elif sys.argv[1:2] == ['anota']:
+        a = sys.argv[2:]; print(json.dumps(anota(a[0], a[1], a[2], a[3], foto=a[4] if len(a) > 4 else None), ensure_ascii=False))
+    else: sys.exit(__doc__ or 'uso: caderno.py placar <robo> | anota <robo> "linha" verdadeira|falsa|nao_sei "frase" [foto]')

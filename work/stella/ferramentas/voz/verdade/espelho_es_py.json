@@ -1,0 +1,60 @@
+{
+ "fonte": "Homens do Common Voice 26 rioplatense SEM o sh no ll/y (Paraguai, leste da Bolívia, nordeste guaranítico), CC0 — 61 pessoas",
+ "falas": 1122,
+ "silabas_por_s": [
+  3.05,
+  4.24,
+  5.41
+ ],
+ "pausa_curta_ms": [
+  80.0,
+  120.0,
+  210.0
+ ],
+ "pausa_longa_ms": [
+  280.0,
+  430.0,
+  813.0
+ ],
+ "s_ms": [
+  30.0,
+  70.0,
+  120.0
+ ],
+ "pergunta": {
+  "sobe_st": [
+   -1.79,
+   1.6,
+   5.77
+  ],
+  "cai_st": [
+   1.12,
+   6.0,
+   16.3
+  ],
+  "faixa_st": [
+   7.53,
+   12.1,
+   18.28
+  ],
+  "falas": 12
+ },
+ "afirmacao": {
+  "sobe_st": [
+   -0.8,
+   2.0,
+   8.66
+  ],
+  "cai_st": [
+   0.7,
+   5.5,
+   14.2
+  ],
+  "faixa_st": [
+   4.7,
+   9.9,
+   18.9
+  ],
+  "falas": 1105
+ }
+}

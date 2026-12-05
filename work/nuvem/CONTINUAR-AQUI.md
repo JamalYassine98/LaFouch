@@ -24,6 +24,12 @@ docs/PUBLICAR-NUVEM-GITHUB.md, este arquivo. Começo de cada pedido: `python3 to
    publicado no lafouch-teste 30/11 (run 46468187419, 26 funções) e cupom real 27/27 (run 46468869941). Loja real: junto com APP e SITE,
    com OK ESBOCO + PUBLICAR do dono (decidido 30/11 13:57). Daqui em diante o teste usa nuvem/teste-30-11 (não mais nuvem/pacote-teste).
 
+9. (02/12) Stella: central APROVADA 12:49 (work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md), B5 feito pelo dono (GROQ_KEY e ANTHROPIC_KEY em lafouch-2f6bd), B4 APROVADO 13:22 (work/nuvem/B4-TESTLAB-PELA-NUVEM-02-12.md). Dono 13:26 (opção A): tudo isso ESPERA o LaFouch Teste instalado; depois fatias só no teste. Até lá: apoio à APP.
+
+10. (03/12) Central da Stella LIBERADA (dono 03/12: LaFouch Teste pronto). Ramo `nuvem/stella-f1` = fatia 1 (regras stella*) + fatia 2 (porta stellaPasse). No TESTE roda o ramo `nuvem/teste-03-12` = stella-f1 + destaque + pacote do cupom: regras publicadas 03/12 (run 47126740675) e tudo (run 47133036913, 27 funções; stellaPasse criada); emulador 3644/3644 + 9/9 estragos (run 47129899804); cupom real 27/27 (run 47133794761). Falta o dono rodar work/nuvem/F2-CRACHA-COMANDOS-03-12.md (conta stella-pc sem chave). Loja real: nada.
+
+11. (03/12 15:36, dono: o Argus entra PRIMEIRO no LaFouch Teste) No TESTE agora roda o ramo `nuvem/teste-03-12b` = teste-03-12 (Stella f1+f2, destaque, cupom) + Argus AO VIVO da Sala (stellaArgus + fotos no Storage, só no teste): publicado 03/12 (run 47179286936, 27 funções + regras do Firestore e do Storage); emulador 3644/3644, 9/9 estragos e 30/30 do ao vivo (run 47176116247); cupom real 27/27 (run 47180021580). Crachá do PC funcionando (sessão do PC, ~14:50, com --include-email). Loja real: nada.
+
 ## Aprovado e esperando outros
 - Pacote do cupom da loja + VIP só com e-mail (aprovado 24/11): parte da nuvem PRONTA e provada no teste. Espera APP (emitir px com email/venda/total;
   repetir em motivo 'tente'; lojaDesfaz) + SITE (motivo 'conta' → Entrar/Criar conta) + OK ESBOCO + ordem do dono → então merge do ramo no main e publicar na loja.

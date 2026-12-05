@@ -1,0 +1,37 @@
+{
+ "navegador": {
+  "vezes": 1,
+  "mediana_ms": 5112,
+  "maior_ms": 5112
+ },
+ "abrir o app (loja cheia)": {
+  "vezes": 1,
+  "mediana_ms": 4612,
+  "maior_ms": 4612
+ },
+ "ir a uma tela": {
+  "vezes": 30,
+  "mediana_ms": 681,
+  "maior_ms": 2579
+ },
+ "ler a tela (texto)": {
+  "vezes": 30,
+  "mediana_ms": 7,
+  "maior_ms": 144
+ },
+ "foto da tela": {
+  "vezes": 30,
+  "mediana_ms": 47,
+  "maior_ms": 754
+ },
+ "voltar": {
+  "vezes": 30,
+  "mediana_ms": 726,
+  "maior_ms": 2190
+ },
+ "tocar por parte do nome": {
+  "vezes": 5,
+  "mediana_ms": 47,
+  "maior_ms": 317
+ }
+}

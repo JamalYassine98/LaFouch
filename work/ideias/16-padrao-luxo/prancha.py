@@ -4,7 +4,7 @@ import sys, os, base64
 from playwright.sync_api import sync_playwright
 CAT = sys.argv[1]; R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
 b64 = lambda p, t: 'data:%s;base64,%s' % (t, base64.b64encode(open(p, 'rb').read()).decode())
-FR = b64(os.path.join(R, 'work/argus/motor/letras/site/fraunces-latin-600-normal.woff2'), 'font/woff2')
+FR = b64(os.path.join(R, 'work/stella/robos/argus/motor/letras/site/fraunces-latin-600-normal.woff2'), 'font/woff2')
 OG = b64(os.path.join(CAT, 'og/inicio-pt.jpg'), 'image/jpeg')
 JS = open(os.path.join(R, 'work/s435/varredura/cartao_luxo.js')).read()
 SW = [('#fbf7fa', 'Rosé claro · fundo'), ('#f4e8ef', 'Rosé · luz'), ('#943d6f', 'Cor oficial · assinatura'), ('#562340', 'Vinho · luz'),

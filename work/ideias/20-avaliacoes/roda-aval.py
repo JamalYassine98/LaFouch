@@ -5,7 +5,7 @@ A='/home/claude/lafouch/work/ideias/18-inicio-inteiro'; sys.path.insert(0,A); im
 from playwright.sync_api import sync_playwright
 P='/home/claude/lafouch/work/ideias/19-provador/'; AQ='/home/claude/lafouch/work/ideias/20-avaliacoes/'
 def u(p,m='image/png'): return f'data:{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
-FR=base64.b64encode(open('/home/claude/lafouch/work/argus/motor/letras/site/fraunces-latin-600-normal.woff2','rb').read()).decode()
+FR=base64.b64encode(open('/home/claude/lafouch/work/stella/robos/argus/motor/letras/site/fraunces-latin-600-normal.woff2','rb').read()).decode()
 L=P+'luxo/'
 base={'nome':'Lucien','frase':'Sol no rosto, calma no olhar.','estudio':u(A+'/semp/SL2290-recorte.png'),'rosto':u(A+'/semp/visto-modelo-SL2290-rosto.jpg','image/jpeg'),'esfera':u(A+'/atendente-esfera/botao-final-parado-224.webp','image/webp'),
  'cor':'Âmbar','cores0':[{'n':'Âmbar','f':'url("%s")'%u(L+'mini-ambar.png'),'g':u(A+'/semp/SL2290-recorte.png')},{'n':'Ônix','f':'url("%s")'%u(L+'mini-onix.png'),'g':u(L+'lucien-onix-simulada.png')}],

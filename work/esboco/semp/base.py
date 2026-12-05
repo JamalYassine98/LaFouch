@@ -1,10 +1,10 @@
 # ESBOÇO · SEMP no app — a base comum das telas (ESBOCO, 26/11/2026).
-# O app REAL de hoje (o mesmo do Argus: work/argus/motor/abrir.py, montado do código do commit atual, loja de teste) e a proposta desenhada
+# O app REAL de hoje (o mesmo do Argus: work/stella/robos/argus/motor/abrir.py, montado do código do commit atual, loja de teste) e a proposta desenhada
 # DENTRO da tela do Marketing do app (#v-mkt), com as cores, a letra e a barra do próprio app. Peças REAIS: as 17 do site (foto do Estúdio
 # em catalogo/dados/f), nunca produto de exemplo. O comparador Hoje × Proposta é o do motor do Argus (planta.COLETA + compara.compara).
 # Os desenhos de linha (TOP, T, LN…) são os mesmos dos esboços aprovados 70/72/73s (work/s435/selo/esboco_49.py + work/s435/semp/esboco_73s.py).
 import os, sys, json, base64, io
-A = '/home/claude/lafouch/work/argus'; sys.path.insert(0, os.path.join(A, 'motor'))
+A = '/home/claude/lafouch/work/stella/robos/argus'; sys.path.insert(0, os.path.join(A, 'motor'))
 import abrir, sim, planta, compara, familia
 from PIL import Image, ImageDraw, ImageFont
 O = os.path.dirname(os.path.abspath(__file__)) + '/'

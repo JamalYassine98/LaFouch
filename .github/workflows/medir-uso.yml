@@ -1,0 +1,24 @@
+name: Medir o uso da nuvem (só lê)
+
+# 02/12/2026 (NUVEM; dono: medir o uso diário atual do app e do site antes da central da Stella). Só lê as métricas.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/462328668572/locations/global/workloadIdentityPools/github/providers/lafouch
+          service_account: github-publica@lafouch-2f6bd.iam.gserviceaccount.com
+      - name: Medir
+        run: python3 tools/medir-uso.py lafouch-2f6bd

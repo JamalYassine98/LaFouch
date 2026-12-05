@@ -1,48 +1,52 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa: crachá da equipe na sincronização + chama no sala_entra + ação conversa (só teste, por dentro, sem publicar)",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "firestore.rules",
+  "functions/stella.js"
+ ],
  "ultimas": [
   {
-   "t": 1796073727.2877276,
-   "r": "estudo da sala (Fila 123) e proposta da saída do GitHub (parte da nuvem) em work/nuvem/; 'saidas' fechada no retrato da nuvem (Argus no emulador ok, run 46515249295). Nada publicado."
+   "t": 1796485438.5915482,
+   "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
   },
   {
-   "t": 1796058417.5300357,
-   "r": "destaque + pacote do cupom publicados no lafouch-teste (ramo nuvem/teste-30-11, run 46468187419); prova real do cupom 27/27 (run 46468869941); porta respondendo (destaque=1 ok, destacar sem login = sem-permissao). Loja real intocada."
+   "t": 1796361393.343201,
+   "r": "Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)"
   },
   {
-   "t": 1796056539.1413112,
-   "r": "destaque das avaliações (26a/26c, por dentro 6b) pronto no ramo nuvem/destaque-avaliacoes (7085b900): loja.js + porta avaliacao; testes 30/30 e Argus no emulador 1558/1558, estragos 5/5 (run 46462596623). Espera o dono publicar."
+   "t": 1796358178.3189437,
+   "r": "Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação"
   },
   {
-   "t": 1795920591.7064989,
-   "r": "App Android com.lafouch.app.teste criado no lafouch-teste (app-android-teste.yml, sem Cloud Shell); google-services.json entregue ao dono, que guardou em GOOGLE_SERVICES_JSON_TESTE; recado à APP com o segredo e a regra do relatório."
+   "t": 1796355822.208457,
+   "r": "Fila 124: Storage stellaVozes publicado no lafouch-teste"
   },
   {
-   "t": 1795901805.4466722,
-   "r": "Pacote do cupom publicado SÓ no lafouch-teste (ramo nuvem/pacote-teste) e provado de verdade: teste-cupom.yml tudo ok (emitir, burlas, concorrência, dia 7 sem e-mail real, desfazer, VIP). Teste configurável pelo GitHub (configurar-teste.yml). Loja real intocada."
+   "t": 1796355522.279268,
+   "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
   },
   {
-   "t": 1795900389.1004171,
-   "r": "Fase 3 parte 4 feita: lafouch-teste configurado sem chave (github-publica + github-le), regras do teste (Firestore+Storage) e funções publicadas no teste pelo GitHub (run 46189656938, Deploy complete). Leitor tools/relatorios.py testado no teste real. Loja real intocada."
+   "t": 1796344165.9306874,
+   "r": "Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)"
   },
   {
-   "t": 1795898600.7128,
-   "r": "Fase 3 parte 3 feita (não publicada): tools/le-teste.py + ler-teste.yml (só quando chamado, conta só-leitura do teste) + tools/relatorios.py para as sessões; leituras em work/relatorios/ (fora do repo); prova teste-le-teste.js; 28/28 provas ok. Falta parte 4 (conta sem chave no teste + 1ª publicação)."
+   "t": 1796338762.2560313,
+   "r": "Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada"
   },
   {
-   "t": 1795897853.2900565,
-   "r": "Fase 3 partes 1 (regras do teste geradas + relatórios) e 2 (ambiente.js: no teste nada sai para fora). 27/27 testes ok. Nada publicado."
+   "t": 1796332872.0371819,
+   "r": "Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP"
   },
   {
-   "t": 1795897488.5961215,
-   "r": "Dono preparou o lafouch-teste (já existia; não excluído): Blaze, alerta US$ 1, Storage US-EAST1, Anônimo. Regras reais publicadas = firestore.rules (conferido). Nada implementado (pausa)."
+   "t": 1796324544.8230908,
+   "r": "Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas"
   },
   {
-   "t": 1795896383.535611,
-   "r": "Passos do projeto lafouch-teste mandados à IDEIAS (work/nuvem/PASSOS-CRIAR-LAFOUCH-TESTE.md). Nada implementado (pausa)."
+   "t": 1796321462.1588476,
+   "r": "crachá do PC confirmado pela sessão do PC; --include-email anotado"
   }
  ],
- "leu": 1796073326.9682903
+ "leu": 1796507587.0093975
 }

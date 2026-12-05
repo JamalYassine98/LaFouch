@@ -1,0 +1,277 @@
+diff -ruN a/src/96-ajustes.js b/src/96-ajustes.js
+--- a/src/96-ajustes.js	2026-12-02 11:47:32.461503776 -0300
++++ b/src/96-ajustes.js	2026-12-02 11:47:32.464266710 -0300
+@@ -122,8 +122,7 @@
+     };
+     // v469: "Aparelhos" entra separado (antes ia dentro do cartão da nuvem e desarrumava o HTML: o Pagamento automático saía do grupo)
+     var nv = emDiv(nvCard()) + (typeof apCardHtml === 'function' && apCardHtml() ? emDiv(apCardHtml()) : '');
+-    var tv = temaVal(),
+-      sy = typeof syncVisivel === 'function' && syncVisivel() ? syncEstadoTxt() : null,
++    var sy = typeof syncVisivel === 'function' && syncVisivel() ? syncEstadoTxt() : null,
+       upN = typeof updPendente === 'function' ? updPendente() : 0,
+       um = updMarca(),
+       bkd = S.backupTs ? Math.floor((Date.now() - S.backupTs) / DAY) : -1,
+@@ -131,7 +130,6 @@
+     var secs = {
+       ig: { t: 'Instagram', r: 'não ligado', fixa: true }, // a linha fica pronta; liga quando a nuvem ligar a conta
+       imp: { t: 'Impressora', r: imp ? 'Conectada' : 'Nenhuma', h: impCard() },
+-      tema: { t: 'Tema', r: { auto: 'Auto', claro: 'Claro', escuro: 'Escuro' }[tv] || 'Auto', h: temaCard() },
+       seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
+       av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
+       sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
+diff -ruN a/src/97-ajustes-lista.js b/src/97-ajustes-lista.js
+--- a/src/97-ajustes-lista.js	2026-12-02 11:47:32.466648139 -0300
++++ b/src/97-ajustes-lista.js	2026-12-02 11:47:32.469294886 -0300
+@@ -2,14 +2,13 @@
+   // Cada seção é uma linha (ícone, título, resumo, seta) que abre no lugar, uma aberta por vez.
+   // Ajustes organizado (aprovado 20/11 15:53) + 149i (linhas sem cartão): as linhas vêm em 3 blocos com título — a tabela AJ_BLOCOS
+   // (chave → bloco) é o único lugar que diz onde cada configuração mora. Segurar a linha (0,4 s) levanta e arrasta para mudar a ordem
+-  // DENTRO do bloco; soltar assenta com mola e mostra "Ordem salva · Desfazer" por 4 s. A ordem é de cada aparelho (localStorage), como o Tema.
++  // DENTRO do bloco; soltar assenta com mola e mostra "Ordem salva · Desfazer" por 4 s. A ordem é de cada aparelho (localStorage).
+   var AJ_SVG = function (d) {
+     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+   };
+   var AJ_ICO = {
+     imp: AJ_SVG('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'),
+     ig: AJ_SVG('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6"/>'),
+-    tema: AJ_SVG('<path d="M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3c.4.5.5 1 .5 1.4 0 .5-.9.8-2 .8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
+     seg: AJ_SVG('<path d="M12 11v3M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12c0 3 .5 5 1.5 7M12 7a5 5 0 0 0-5 5M16.5 17c-.3 1.2-.8 2.3-1.5 3.3M12 17.5c0 1-.3 2.2-.8 3"/><path d="M5.2 8A8 8 0 0 1 19.6 9.5"/>'),
+     av: AJ_SVG('<path d="M10 5a2 2 0 1 1 4 0 7 7 0 0 1 4 6v3l2 3H4l2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>'),
+     sync: AJ_SVG('<path d="M7 10h14l-4-4M17 14H3l4 4"/>'),
+@@ -22,7 +21,7 @@
+     // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
+     AJ_BLOCOS = [
+       ['Contas ligadas', ['ig', 'bk', 'sync']],
+-      ['Este aparelho', ['imp', 'tema', 'seg', 'av', 'upd']]
++      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
+     ],
+     AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
+   function ajOrdem() {
+diff -ruN a/src/97-tema.js b/src/97-tema.js
+--- a/src/97-tema.js	2026-12-02 11:47:32.471843060 -0300
++++ b/src/97-tema.js	2026-12-02 11:47:32.473973363 -0300
+@@ -1,102 +1,7 @@
+-  // ===== Tema (Auto / Claro / Escuro): só deste aparelho; troca com a revelação em círculo (a mesma do antigo Tema do site) =====
+-  function temaVal() {
+-    var v = 'auto';
+-    try {
+-      v = localStorage.getItem('lf_tema') || 'auto';
+-    } catch (e) {}
+-    return v === 'claro' || v === 'escuro' ? v : 'auto';
+-  }
+-  function temaEscuro(v) {
+-    return v === 'escuro' || (v === 'auto' && !(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+-  }
+-  function temaMeta(v) {
+-    // barra do navegador/sistema acompanha o tema escolhido
+-    var ms = document.querySelectorAll('meta[name="theme-color"]');
+-    for (var i = 0; i < ms.length; i++) ms[i].parentNode.removeChild(ms[i]);
+-    var m = document.createElement('meta');
+-    m.name = 'theme-color';
+-    m.content = temaEscuro(v) ? '#0f1216' : '#f4f1f4';
+-    document.head.appendChild(m);
+-    // v464: no app instalado, as barras do Android (em cima e embaixo) também seguem o tema (plugin LfBars, APK novo)
+-    try {
+-      var P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LfBars;
+-      if (P && P.set) P.set({ cor: m.content, escuro: temaEscuro(v) }).catch(function () {});
+-    } catch (e) {}
+-  }
+-  function temaMarca() {
+-    var v = temaVal();
+-    var bs = document.querySelectorAll('.tmTrk [data-tm]');
+-    for (var i = 0; i < bs.length; i++) {
+-      var on = bs[i].getAttribute('data-tm') === v;
+-      bs[i].classList.toggle('on', on);
+-      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+-    }
+-    trilhoAcerta($('temaCard'));
+-  }
+-  function temaSet(v, btn) {
+-    var rr = document.documentElement;
+-    var antes = temaEscuro(temaVal()),
+-      depois = temaEscuro(v);
+-    var ap = function () {
+-      if (v === 'auto') rr.removeAttribute('data-tema');
+-      else rr.setAttribute('data-tema', v);
+-      try {
+-        if (v === 'auto') localStorage.removeItem('lf_tema');
+-        else localStorage.setItem('lf_tema', v);
+-      } catch (e) {}
+-      temaMeta(v);
+-      temaMarca();
+-    };
+-    if (antes === depois || REDUCED) {
+-      ap();
+-      return;
+-    }
+-    if (document.startViewTransition) {
+-      var bt = btn.getBoundingClientRect(),
+-        cx = bt.left + bt.width / 2,
+-        cy = bt.top + bt.height / 2,
+-        R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)),
+-        vt = document.startViewTransition(ap);
+-      vt.ready
+-        .then(function () {
+-          rr.animate(
+-            { clipPath: ['circle(0px at ' + cx + 'px ' + cy + 'px)', 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)'] },
+-            { duration: 700, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+-          );
+-        })
+-        .catch(function () {});
+-    } else {
+-      rr.classList.add('tt');
+-      ap();
+-      setTimeout(function () {
+-        rr.classList.remove('tt');
+-      }, 700);
+-    }
+-  }
+-  function temaCard() {
+-    var v = temaVal();
+-    function b(k, conteudo, rot) {
+-      return { on: v === k, attrs: 'data-tm="' + k + '"' + (rot ? ' aria-label="' + rot + '" title="' + rot + '"' : ''), html: conteudo };
+-    }
+-    var sol =
+-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
+-    var lua =
+-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+-    return (
+-      '<section class="card col" id="temaCard"><div><h2 style="margin:0;font-size:16px">Tema</h2></div>' +
+-      trilho('tmTrk', 'Tema', [b('auto', 'Auto', ''), b('claro', sol, 'Claro'), b('escuro', lua, 'Escuro')]) + '</section>'
+-    );
+-  }
+-  document.addEventListener('click', function (e) {
+-    var b = e.target.closest && e.target.closest('.tmTrk [data-tm]');
+-    if (!b) return;
+-    e.preventDefault();
+-    temaSet(b.getAttribute('data-tm'), b);
+-  });
++  // ===== O app é só escuro (dono 02/12 09:39): sem escolha de tema. =====
++  // As barras do Android (em cima e embaixo) na cor do fundo do app, uma vez ao abrir (plugin LfBars, v464).
++  // Quando o dono pedir um APK novo, esta cor vai para o tema do próprio Android e esta chamada sai.
+   try {
+-    temaMeta(temaVal());
+-    if (window.matchMedia)
+-      matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
+-        if (temaVal() === 'auto') temaMeta('auto');
+-      });
++    var LFB = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LfBars;
++    if (LFB && LFB.set) LFB.set({ cor: '#0f1216', escuro: true }).catch(function () {});
+   } catch (e) {}
+diff -ruN a/www/index.html b/www/index.html
+--- a/www/index.html	2026-12-02 11:47:32.476120367 -0300
++++ b/www/index.html	2026-12-02 11:47:32.478917780 -0300
+@@ -1,9 +1,9 @@
+ <!doctype html>
+ <html lang="pt-BR">
+ <head>
+-<meta charset="utf-8"><script>try{var _t=localStorage.getItem("lf_tema");if(_t==="claro"||_t==="escuro")document.documentElement.setAttribute("data-tema",_t)}catch(e){}</script>
++<meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+-<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#f4f1f4" media="(prefers-color-scheme:light)">
++<meta name="theme-color" content="#0f1216">
+ <meta name="mobile-web-app-capable" content="yes">
+ <link rel="manifest" href="manifest.json">
+ <link rel="icon" href="icon-192.png">
+@@ -12,8 +12,6 @@
+ 
+ <style id="lfiCss">
+ #lfIntro{position:fixed;inset:0;z-index:99999;background:#0f1216;display:flex;align-items:center;justify-content:center;animation:lfiOut .8s 3.1s ease forwards;--lg:url(logo-app.png)}
+-@media (prefers-color-scheme:light){html:not([data-tema="escuro"]) #lfIntro{background:#f4f1f4;--lg:url(logo-app-claro.png)}}
+-html[data-tema="claro"] #lfIntro{background:#f4f1f4;--lg:url(logo-app-claro.png)}
+ #lfIntro .il{position:relative;width:min(78vw,360px);aspect-ratio:720/452}
+ #lfIntro i{position:absolute;inset:0;background:var(--lg) center/contain no-repeat}
+ #lfIntro .la{clip-path:inset(0 0 100% 0);animation:lfi1 1.2s .2s cubic-bezier(.3,.7,.2,1) forwards}
+@@ -37,7 +35,7 @@
+ <div class="wrap">
+   <div class="top logo-top">
+     <button type="button" class="sino" id="sino" data-act="view" data-id="notif" aria-label="Pendências"></button>
+-    <div class="brand"><img class="lg-e" src="logo-app.png" alt="La Fouch - Tudo em Óculos"><img class="lg-c" src="logo-app-claro.png" alt="La Fouch - Tudo em Óculos"></div>
++    <div class="brand"><img class="lg-e" src="logo-app.png" alt="La Fouch - Tudo em Óculos"></div>
+   </div>
+   <nav class="mainnav" id="mainnav" aria-label="Seções"></nav>
+   <div class="gtabs" id="grpTabs" hidden role="group" aria-label="Telas do grupo"></div>
+diff -ruN a/www/style.css b/www/style.css
+--- a/www/style.css	2026-12-02 11:47:32.476207957 -0300
++++ b/www/style.css	2026-12-02 11:47:32.478704597 -0300
+@@ -2,15 +2,6 @@
+ .busy{display:inline-flex;align-items:center;gap:.5em}
+ /* Layout: cabeçalho com abas de tipo, filtros, lista à esquerda, painel de venda/entrada à direita (empilha no celular). Visual escuro roxo, baseado na logo. */
+ :root{color-scheme:dark;--line2:#222a35;--sub:#cbd5e1;--bg:#0f1216;--panel:#161a20;--panel2:#1e242e;--line:#2a3441;--fg:#e7edf5;--mute:#8b9bb0;--ok:#5fd39a;--okbg:#122a1e;--warn:#e9c27a;--warnbg:#33270d;--bad:#ff9a9a;--badbg:#3a1515;--info:#7fd8ff;--infobg:#12242e;--display:Georgia,'Times New Roman',serif}
+-:root:not([data-tema="escuro"]){}
+-@media (prefers-color-scheme:light){html:not([data-tema="escuro"]){color-scheme:light;--line2:#e6dfe5;--sub:#475569;--bg:#f4f1f4;--panel:#ffffff;--panel2:#f0ebf0;--line:#d9d0d8;--fg:#1f1a22;--mute:#6b6472;--ok:#0a7a45;--okbg:#dff3e8;--warn:#b7791f;--warnbg:#fdf0d2;--bad:#a12a2a;--badbg:#fbe3e3;--info:#0b6b8f;--infobg:#ddf0f7}
+-html:not([data-tema="escuro"]) .brand img.lg-e{display:none!important}
+-html:not([data-tema="escuro"]) .brand img.lg-c{display:block!important}
+-html:not([data-tema="escuro"]) .chip.on,html:not([data-tema="escuro"]) .mn.on{color:var(--accent-fg)!important}}
+-html[data-tema="claro"]{color-scheme:light;--line2:#e6dfe5;--sub:#475569;--bg:#f4f1f4;--panel:#ffffff;--panel2:#f0ebf0;--line:#d9d0d8;--fg:#1f1a22;--mute:#6b6472;--ok:#0a7a45;--okbg:#dff3e8;--warn:#b7791f;--warnbg:#fdf0d2;--bad:#a12a2a;--badbg:#fbe3e3;--info:#0b6b8f;--infobg:#ddf0f7}
+-html[data-tema="claro"] .brand img.lg-e{display:none!important}
+-html[data-tema="claro"] .brand img.lg-c{display:block!important}
+-html[data-tema="claro"] .chip.on,html[data-tema="claro"] .mn.on{color:var(--accent-fg)!important}
+ *{box-sizing:border-box}
+ [hidden]{display:none!important}
+ body{background:var(--bg);color:var(--fg);font:15px/1.45 'Segoe UI',system-ui,-apple-system,sans-serif;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@@ -21,7 +12,6 @@
+ .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+ .top.logo-top{justify-content:center}
+ .brand{font-family:var(--display);font-size:26px;letter-spacing:2px;color:var(--accent-fg);line-height:1}
+-.brand img.lg-c{display:none}
+ .brand img{display:block;height:120px;width:auto;max-width:100%}
+ .brand small{display:block;font:700 10px/1 'Segoe UI',sans-serif;letter-spacing:3px;color:var(--mute);margin-top:6px}
+ .demo{font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:6px 12px}
+@@ -849,11 +839,8 @@
+ 
+ /* Tema: Auto / Claro / Escuro (Ajustes) */
+ ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+-.tt,.tt *{transition:background-color .6s ease,color .6s ease,border-color .6s ease,box-shadow .6s ease!important}
+ /* ===== v407 — Sistema de botões (aprovado 03/11): principal = fundo rosa escuro + borda rosa + letra branca; toque = rosa cheio; concluído = verde; perigo = vermelho; movimento 140/280/450ms ===== */
+ :root{--pr-fg:#fff;--pr-bg:color-mix(in srgb,var(--accent) 22%,transparent);--red:#e0524f;--redfg:#ffb3b0;--okb:#2fbf80;--okfg:#6fe0a8;--mola:cubic-bezier(.2,1.25,.35,1);--padrao:cubic-bezier(.4,0,.2,1)}
+-@media (prefers-color-scheme:light){html:not([data-tema="escuro"]){--pr-fg:#6e2352;--redfg:#a12a2a;--okfg:#0a7a45}}
+-html[data-tema="claro"]{--pr-fg:#6e2352;--redfg:#a12a2a;--okfg:#0a7a45}
+ .ic{width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--sub);display:inline-flex;align-items:center;justify-content:center}
+ .ic svg{width:20px;height:20px}
+ .ic:not(:disabled):active{background:var(--accent);border-color:var(--accent);color:#fff}
+@@ -1034,7 +1021,6 @@
+ .trkExtra:empty{display:none}
+ .lfPill{background:var(--selbg,#2c323b)!important;border-color:transparent!important}
+ #eTabs>.chip.on{background:var(--selbg,#2c323b)!important;box-shadow:none!important;border-color:transparent!important;color:var(--fg)!important}
+-:root[data-tema=claro] .lfPill,:root[data-tema=claro] #eTabs>.chip.on{background:#e3dfe4!important}
+ @media (prefers-reduced-motion:reduce){.trkTh{transition:none}}
+ /* nível 4 — ícones soltos (sem círculo) */
+ .ic0{width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--sub);border-radius:12px;padding:0}
+@@ -1111,7 +1097,6 @@
+ @media (prefers-reduced-motion:reduce){.cfRow.entra{animation:none}}
+ #nvTipoTrk .trkB,#brMoeda .trkB,#eFaixas .trkB{padding:0 4px}
+ .cfCls .chip.on{background:var(--selbg,#2c323b);color:var(--fg);border-color:var(--mute)}
+-@media (prefers-color-scheme:light){:root:not([data-tema=escuro]) .cfCls .chip.on{--selbg:#e3dfe4}}
+ .cfMais .mini{background:transparent!important;border:1px solid var(--line)!important;color:var(--fg)!important;box-shadow:none!important}
+ .cfMais .mini:active{border-color:var(--accent)!important;color:var(--accent)!important}
+ .cfMais .mini.cfDel{color:var(--bad)!important;border-color:rgba(239,68,68,.6)!important}
+@@ -1186,8 +1171,6 @@
+ /* levantada: flutua e segue o dedo; as outras abrem espaço deslizando */
+ .ajGrp.arr .ajS{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+ .ajS.ajLev{z-index:5;transition:none!important;background:var(--selbg,#262d36);border:1px solid var(--mute)!important;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+-@media (prefers-color-scheme:light){:root:not([data-tema=escuro]) .ajGrp,:root:not([data-tema=escuro]) .ajS{--selbg:#e3dfe4}}
+-:root[data-tema=claro] .ajGrp,:root[data-tema=claro] .ajS{--selbg:#e3dfe4}
+ @media (prefers-reduced-motion:reduce){.ajB,.ajCh,.ajBi,.ajGrp.arr .ajS{transition:none}.ajR.ajSeg .ajIc:after{animation:none}}
+ .ajS:not(.on) .ajBi{visibility:hidden;transition:opacity .2s,visibility 0s .32s}
+ /* 149p: Ajustes › Preços — interruptor, prévia ao ligar e a dobra "Contas, taxas e meta" com 16 px entre si; a prévia aqui é parte da linha (letra do texto), não um cartão */
+@@ -1216,8 +1199,6 @@
+ .vlFs{width:44px;height:34px;border-radius:8px;background:#fff;overflow:hidden;flex:none;display:flex}
+ .vlFs img{width:100%;height:100%;object-fit:contain}
+ .vlRow .vlNm{font-size:13.5px!important}
+-@media (prefers-color-scheme:light){:root:not([data-tema=escuro]) #vRows{--selbg:#ece8ed}}
+-:root[data-tema=claro] #vRows{--selbg:#ece8ed}
+ @media (prefers-reduced-motion:reduce){.vlSub{animation:none}.vlCh{transition:none}}
+ #vRows.vlist .vlTx>b,#vRows.vlist .vlTx>small,#vRows.vlist .vlTx>span{flex:none!important}
+ #vRows.vlist .vlPr>*{position:static!important;margin:0!important;transform:none!important}
+@@ -1648,10 +1629,6 @@
+    ===================================================================================== */
+ :root{--atencao-pt:#e0ac00;--accent:#943d6f;--accent-fg:#bf8ba9;--accent-soft:#2a1a22;--bar:#943d6f;--ok:#5fd39a;--okfg:#7fdcaa;--warn:#e9c27a;--pr-bg:#2a1a22;--pr-fg:#bf8ba9;--tbg:#2a1a22;--tbd:rgba(191,139,169,.18);
+   --pri:#bf8ba9;--pri-bd:rgba(191,139,169,.38);--pri-bdA:rgba(191,139,169,.62);--pri-tint:rgba(191,139,169,.08);--sec-bd:#3a414c;--sec-bdA:#4a525e;--sec-tint:rgba(255,255,255,.05);--sel-bg:#2a1a22;--sel-bd:rgba(191,139,169,.22)}
+-@media (prefers-color-scheme:light){html:not([data-tema="escuro"]){--accent:#943d6f;--accent-fg:#943d6f;--accent-soft:#f6eff3;--bar:#943d6f;--ok:#14803f;--pr-bg:#f6eff3;--pr-fg:#943d6f;--tbg:#f6eff3;
+-  --pri:#943d6f;--pri-bd:rgba(148,61,111,.35);--pri-bdA:rgba(148,61,111,.6);--pri-tint:rgba(148,61,111,.06);--sec-bd:#d8c3d0;--sec-bdA:#bfa9b6;--sec-tint:rgba(0,0,0,.04);--sel-bg:#f6eff3;--sel-bd:rgba(148,61,111,.25)}}
+-html[data-tema="claro"]{--accent:#943d6f;--accent-fg:#943d6f;--accent-soft:#f6eff3;--bar:#943d6f;--ok:#14803f;--pr-bg:#f6eff3;--pr-fg:#943d6f;--tbg:#f6eff3;
+-  --pri:#943d6f;--pri-bd:rgba(148,61,111,.35);--pri-bdA:rgba(148,61,111,.6);--pri-tint:rgba(148,61,111,.06);--sec-bd:#d8c3d0;--sec-bdA:#bfa9b6;--sec-tint:rgba(0,0,0,.04);--sel-bg:#f6eff3;--sel-bd:rgba(148,61,111,.25)}
+ /* botões: secundário por padrão (contorno cinza) */
+ .pdB1,.bsolid{background:transparent!important;background-image:none!important;border:1px solid var(--sec-bd)!important;color:var(--fg)!important;box-shadow:none!important;text-shadow:none!important}
+ /* principal = B1 */

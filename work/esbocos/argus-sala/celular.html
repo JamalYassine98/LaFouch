@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argus no celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, o celular de testes trabalhando sozinho na mesa.
+   IDEA: o LaFouch Teste com o "mouse" do Argus: um olho pequeno que anda e toca.
+   PICTURE: celular real (retratos aprovados) com o cursor e um selinho no topo; ao lado, o app oficial limpo.
+   COLOUR+TYPE: noite #070b12, olho #5fb7ff, verde selo #35d49a; Space Grotesk + Inter.
+   LAYOUT: dois celulares lado a lado (Teste × Oficial); no celular um em cima do outro. */
+:root{color-scheme:dark;--olho:#5fb7ff;--ok:#35d49a;--ink:#e7eef7;--dim:#8a9bb0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 500px at 50% 0,#14233a,transparent),#070b12;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{padding:24px max(4vw,16px) 0}h1{font:700 clamp(24px,3vw,34px)/1.05 'Space Grotesk';margin:0}
+.sub{color:var(--dim);font-size:14px;margin:4px 0 0}.sub a{color:var(--olho)}
+.par{display:flex;flex-wrap:wrap;gap:48px;justify-content:center;padding:32px 16px}
+.lado{display:flex;flex-direction:column;align-items:center;gap:16px}
+.lado h2{font:700 16px 'Space Grotesk';margin:0}.lado p{margin:0;color:var(--dim);font-size:14px;max-width:300px;text-align:center}
+.fone{width:300px;border-radius:40px;padding:12px;background:#1b2433;border:1px solid #2c3a50;box-shadow:0 30px 60px #000a,inset 0 0 0 2px #0a0f17}
+.tela{border-radius:30px;overflow:hidden;position:relative;aspect-ratio:300/613;background:#000}
+.tela img{width:100%;display:block;transition:opacity .35s}
+.selinho{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:#07101cdd;border:1px solid var(--olho);font:600 13px Inter;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:3;transition:border-color .4s}
+.selinho .pt{width:8px;height:8px;border-radius:50%;background:var(--olho);box-shadow:0 0 6px var(--olho)}
+.selinho.ok{border-color:var(--ok)}.selinho.ok .pt{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.cur{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:2px solid var(--olho);background:radial-gradient(circle,var(--olho) 0 4px,#5fb7ff33 5px 8px,transparent 9px);box-shadow:0 0 12px var(--olho);transition:left .8s cubic-bezier(.4,0,.2,1),top .8s cubic-bezier(.4,0,.2,1);z-index:2;left:50%;top:50%}
+.cur.toque{border-color:var(--ok);box-shadow:0 0 16px var(--ok)}
+.onda{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid var(--ok);animation:onda .6s ease-out forwards;z-index:1}
+@keyframes onda{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.fim{position:absolute;left:16px;right:16px;bottom:24px;padding:16px;border-radius:16px;background:#07101cee;border:1px solid var(--ok);text-align:center;font:700 16px 'Space Grotesk';color:var(--ok);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,1.2,.4,1);z-index:3}
+.fim small{display:block;font:400 13px Inter;color:var(--dim)}.fim.on{transform:none}
+.nota{margin:0 max(4vw,16px) 32px;color:var(--dim);font-size:13px;max-width:900px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="top"><h1>O Argus no celular de testes</h1><p class="sub">Esboço · o "mouse" do Argus só existe no LaFouch Teste · <a href="index.html">‹ Sala de vigilância</a></p></div>
+<div class="par">
+<div class="lado"><h2>LaFouch Teste · Argus trabalhando</h2><div class="fone"><div class="tela" id="t"><img id="img" src="m/inicio.jpg" alt="Tela real do app"><div class="selinho" id="sel"><span class="pt"></span><span id="selt">Argus conferindo · 0/48</span></div><div class="cur" id="cur"></div><div class="fim" id="fim">Selo dado<small>48 telas · nenhuma falha</small></div></div></div><p>O app anda sozinho: cada toque do Argus vira um olho que fica verde. O selinho no topo mostra quanto falta.</p></div>
+<div class="lado"><h2>LaFouch oficial · cliente</h2><div class="fone"><div class="tela"><img src="m/inicio.jpg" alt="Tela real do app"></div></div><p>No app oficial nada disso existe: nem cursor, nem selinho.</p></div>
+</div>
+<p class="nota">Esboço para decidir a ideia: as telas são retratos aprovados do app; as posições dos toques aqui são de exemplo — na versão de verdade o cursor vai exatamente aos botões que o Argus toca. A mesma tela aparece ao vivo como uma câmera na sala de vigilância.</p>
+<script>{
+const T=['inicio','vendas','caixa','pecas','clientes-clientes','compras','reservas-dash','ferramentas'];
+const q=s=>document.getElementById(s),cur=q('cur'),img=q('img'),sel=q('sel'),selt=q('selt'),fim=q('fim'),t=q('t');
+let n=0,i=0;
+function passo(){if(n>=48){sel.classList.add('ok');selt.textContent='Argus · selo dado';fim.classList.add('on');setTimeout(()=>{n=0;i=0;fim.classList.remove('on');sel.classList.remove('ok');img.src='m/inicio.jpg';setTimeout(passo,800)},4500);return;}
+ const x=14+Math.random()*72,y=18+Math.random()*70;cur.style.left=x+'%';cur.style.top=y+'%';
+ setTimeout(()=>{cur.classList.add('toque');const w=document.createElement('div');w.className='onda';w.style.left=x+'%';w.style.top=y+'%';t.appendChild(w);setTimeout(()=>w.remove(),700);setTimeout(()=>cur.classList.remove('toque'),300);
+  n+=2;selt.textContent='Argus conferindo · '+Math.min(n,48)+'/48';if(n%6==0){img.style.opacity=0;setTimeout(()=>{img.src='m/'+T[++i%T.length]+'.jpg';img.style.opacity=1},300);}
+  setTimeout(passo,500);},850);}
+setTimeout(passo,600);
+}</script></body></html>

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 P='/home/claude/lafouch/work/ideias/19-provador/'
 def u(p,m='image/jpeg'): return f'data:{m};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 F={'nome':'Lucien','frase':'Sol no rosto, calma no olhar.','cor':'Âmbar','estudio':u(A+'/semp/SL2290-recorte.png','image/png'),'rosto':u(A+'/semp/visto-modelo-SL2290-rosto.jpg'),'esfera':u(A+'/atendente-esfera/botao-final-parado-224.webp','image/webp')}
-FR=base64.b64encode(open('/home/claude/lafouch/work/argus/motor/letras/site/fraunces-latin-600-normal.woff2','rb').read()).decode()
+FR=base64.b64encode(open('/home/claude/lafouch/work/stella/robos/argus/motor/letras/site/fraunces-latin-600-normal.woff2','rb').read()).decode()
 with sync_playwright() as pw:
   for nome,v6 in [('hoje',0),('prop',1)]:
     b,pg=roda.abre(pw); pg.goto('http://localhost:8811/?kit=1&ref=SL2290'); pg.wait_for_timeout(3000); pg.evaluate(open(A+'/atendente.js').read()); pg.wait_for_timeout(500); pg.evaluate(roda.FORCA)

@@ -1,0 +1,60 @@
+{
+ "fonte": "Homens reais da Argentina lendo frases (Google, OpenSLR 61 / HF ylacombe/google-argentinian-spanish, CC BY-SA 4.0): 909 falas de 13 homens",
+ "falas": 909,
+ "silabas_por_s": [
+  3.49,
+  4.61,
+  5.78
+ ],
+ "pausa_curta_ms": [
+  80.0,
+  115.0,
+  210.0
+ ],
+ "pausa_longa_ms": [
+  270.0,
+  450.0,
+  1168.0
+ ],
+ "s_ms": [
+  40.0,
+  60.0,
+  100.0
+ ],
+ "pergunta": {
+  "sobe_st": [
+   -1.1,
+   1.5,
+   6.68
+  ],
+  "cai_st": [
+   1.06,
+   4.4,
+   15.24
+  ],
+  "faixa_st": [
+   5.88,
+   10.5,
+   19.08
+  ],
+  "falas": 197
+ },
+ "afirmacao": {
+  "sobe_st": [
+   -2.69,
+   0.9,
+   5.5
+  ],
+  "cai_st": [
+   1.71,
+   6.7,
+   15.8
+  ],
+  "faixa_st": [
+   6.4,
+   10.8,
+   19.99
+  ],
+  "falas": 712
+ }
+}

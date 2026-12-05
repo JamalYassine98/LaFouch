@@ -1,0 +1,92 @@
+{
+ "sobre": "BANCO DE ERROS (dono 03/12 22:41–22:46): o que NÃO deve ser — só o que o OUVIDO DO DONO julgou, com as palavras dele. Cada fala: veredito da fala inteira e, quando ele apontou, das palavras. \"bom\" = o dono aprovou ou preferiu; \"ruim\" = o dono reprovou.",
+ "casos": [
+  {
+   "arquivo": "es-5.wav",
+   "texto": "¿Podés leer la frase acá frente a mí, sin esfuerzo?",
+   "lingua": "es",
+   "fala": "bom",
+   "quando": "03/12 ~20:3x",
+   "dono": "es 5 ta indo para a direção certa · o ES-5 foi o mais longe que chegamos"
+  },
+  {
+   "arquivo": "es-6.wav",
+   "texto": "¿Podés leer la frase acá frente a mí, sin esfuerzo?",
+   "lingua": "es",
+   "fala": "bom",
+   "quando": "03/12 ~21:0x",
+   "dono": "o es 6 é uma evolução … o tempo do ES 6 que ta muito rapido, ele não ta considerando as virgulas",
+   "defeitos": [
+    "rápido demais",
+    "não respeita as vírgulas"
+   ]
+  },
+  {
+   "arquivo": "es-7.wav",
+   "texto": "¿Podés leer la frase acá frente a mí, sin esfuerzo?",
+   "lingua": "es",
+   "fala": "ruim",
+   "quando": "03/12 ~21:0x",
+   "dono": "o es 7 piorou"
+  },
+  {
+   "arquivo": "es-8.wav",
+   "texto": "¿Podés leer la frase acá frente a mí, sin esfuerzo?",
+   "lingua": "es",
+   "fala": "ruim",
+   "quando": "03/12 ~21:2x",
+   "dono": "soa muito robotico comparando o es 5",
+   "defeitos": [
+    "robótico"
+   ]
+  },
+  {
+   "arquivo": "py-1-C.wav",
+   "texto": "Ayer llegó un cliente que quería anteojos de sol. ¿Me llamás cuando termines?",
+   "lingua": "es",
+   "fala": "ruim",
+   "quando": "03/12 ~20:5x",
+   "dono": "caramba piorou muito"
+  },
+  {
+   "arquivo": "guardiao-A.wav",
+   "texto": "¿Podés leer la frase acá frente a mí, sin esfuerzo?",
+   "lingua": "es",
+   "fala": "bom",
+   "quando": "03/12 22:02",
+   "dono": "eu gostei da A mas quando ele fala esfuerzo soa robotico",
+   "palavras": {
+    "esfuerzo": "ruim"
+   },
+   "defeitos": [
+    "\"esfuerzo\" robótico"
+   ]
+  },
+  {
+   "arquivo": "mochi-es7_007.wav",
+   "texto": "¿Podés leer la frase acá frente a mí, sin esfuerzo?",
+   "lingua": "es",
+   "fala": "ruim",
+   "quando": "03/12 22:17",
+   "dono": "ela falava errado e com timbre estourado, e ela fala \"atá\" em vez de \"acá\"",
+   "palavras": {
+    "acá": "ruim"
+   },
+   "defeitos": [
+    "timbre estourado",
+    "\"acá\" vira \"atá\""
+   ]
+  },
+  {
+   "arquivo": "mochi-es7_002.wav",
+   "texto": "Te voy a ayudar a encontrar la graduación de tus lentes de lectura.",
+   "lingua": "es",
+   "fala": "ruim",
+   "quando": "03/12 22:20",
+   "dono": "NO PC é incrivel como ele estoura no meu headset",
+   "defeitos": [
+    "timbre estourado"
+   ]
+  }
+ ]
+}

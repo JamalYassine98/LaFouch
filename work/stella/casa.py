@@ -1,0 +1,72 @@
+"""A CASA DA STELLA — a agenda de endereços (dono 05/12 09:15: "que coisa LINDA").
+O único lugar que sabe onde mora cada coisa, no projeto e no PC. Ninguém mais guarda endereço: todos perguntam aqui.
+Mudar algo de lugar = mudar uma linha AQUI (regra 12c: um lugar só, vale para tudo).
+A raiz do projeto é achada SUBINDO a partir deste arquivo até achar a pasta que tem work/stella/casa.py — nunca contando pastas.
+Como os outros arquivos chegam até aqui — UMA linha, sempre igual, que sobe até achar a casa (nunca conta pastas):
+    import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
+O único endereço fixo do projeto é o da própria casa: work/stella/casa.py."""
+import os
+
+def _sobe(de):
+    d = os.path.abspath(de)
+    while True:
+        if os.path.isfile(os.path.join(d, 'work', 'stella', 'casa.py')): return d
+        cima = os.path.dirname(d)
+        if cima == d: raise RuntimeError('não achei a raiz do projeto (work/stella/casa.py) subindo de %s' % de)
+        d = cima
+
+try: _RAIZ = _sobe(os.path.dirname(os.path.abspath(__file__)))
+except RuntimeError: _RAIZ = None   # fora do projeto (o escudinho instalado no Windows leva esta casa junto): só os endereços do PC valem
+
+# ── o PROJETO ── (as únicas linhas que dizem onde mora cada coisa)
+LUGAR = {
+    'stella':    ('work', 'stella'),
+    'central':   ('work', 'stella', 'central'),
+    'memoria':   ('work', 'stella', 'memoria'),
+    'provas':    ('work', 'stella', 'provas'),
+    'ferramentas': ('work', 'stella', 'ferramentas'),
+    'robos':     ('work', 'stella', 'robos'),
+    'cerebro':   ('work', 'stella', 'cerebro'),    # o cérebro da Stella: a escada de IA (um cérebro só para os seis — dono 05/12 14:33)
+    'esbocos':   ('work', 'esbocos'),
+    'kit':       ('work', 'kit'),
+    'obsoletos': ('work', 'obsoletos'),
+}
+ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')
+
+def raiz():
+    if _RAIZ is None: raise RuntimeError('esta cópia da casa está fora do projeto: só os endereços do PC (pc_*) valem aqui')
+    return _RAIZ
+def _l(nome, *mais): return os.path.join(raiz(), *LUGAR[nome], *mais)
+def stella(*m): return _l('stella', *m)
+def central(*m): return _l('central', *m)
+def memoria(*m): return _l('memoria', *m)
+def provas(*m): return _l('provas', *m)
+def esbocos(*m): return _l('esbocos', *m)
+def kit(*m): return _l('kit', *m)
+def obsoletos(*m): return _l('obsoletos', *m)
+def ferramenta(nome, *m): return _l('ferramentas', nome, *m)
+def cerebro(*m): return _l('cerebro', *m)
+def robos(): return list(ROBOS)
+def robo(nome, *m):
+    if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
+    return _l('robos', nome, *m)
+def robo_voz(nome, *m): return robo(nome, 'voz', *m)      # o timbre aprovado DELE (a ferramenta sabe fazer, o robô sabe quem é)
+def robo_gesto(nome, *m): return robo(nome, 'gesto', *m)
+
+# ── o PC do dono ── (a caixa e os resultados; D:\Stella, visto do Windows ou do Ubuntu do WSL)
+PC_WIN, PC_WSL = 'D:\\Stella', '/mnt/d/Stella'
+def pc_raiz():
+    if os.environ.get('STELLA_PC'): return os.environ['STELLA_PC']
+    return PC_WIN if os.name == 'nt' else PC_WSL
+def _pc(*m): return os.path.join(pc_raiz(), *m)
+def pc_central(*m): return _pc('central', *m)                       # a caixa: pedidos, feitos, estado, sinal de vida
+def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
+def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
+def pc_robo(nome, *m):
+    if nome not in ROBOS: raise KeyError('robô desconhecido: %s' % nome)
+    return _pc('robos', nome, *m)                                    # vozes\ e gestos\ com data e frase no nome
+
+
+if __name__ == '__main__':   # quem não é Python (o instalador .bat) pergunta aqui:  python casa.py pc_central
+    import sys
+    print(globals()[sys.argv[1]](*sys.argv[2:]))

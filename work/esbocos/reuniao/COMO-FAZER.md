@@ -1,0 +1,54 @@
+# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · APROVADO v2 17:26 + v3 (ponteiros, 17:26) + v4 (dono 17:31: Argus azul, sair da câmera) · esperando o dono
+Substitui o esboço "Esboços no celular" (v3 aprovado 02/12 15:17): o mesmo quadrado virou a NOSSA MESA DE REUNIÃO (dono 05/12 15:44–15:48).
+Esboço: `esboco.jpg` (7 quadros). Mudança: `mudanca.patch` sobre `base.txt` (= v654, origin/app/atualiza-ao-vivo). Fotos: `fotos.py`.
+As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a tela que a sessão teria aberta.
+
+## O que entra (só quando CANAL.nome === 'teste'; o oficial não muda nada)
+- Início: o quadrado **Reunião** (família dos lugares), com "N na mesa" (verde) · "N para aprovar" (amarelo) · "mesa fechada".
+- Tela `reuniao` "Reunião": no topo "4 na mesa · até 17:40" (a hora em que a sala vence); a GRADE das câmeras (2 por linha) — cada câmera
+  é o MESMO monitor dos olhos do Argus (.saMon), com a etiqueta "● APP · Clientes"; embaixo "Esboços na mesa" (a lista aprovada, ›);
+  e a CONVERSA presa embaixo (só a caixa, sempre à vista) — é a MESMA conversa do laboratório (tvConversa: a sala, as mesmas mensagens).
+- Em QUALQUER outra tela do Teste com a mesa aberta: o botão redondo da conversa (o que já existe) — abre a mesma conversa.
+- CHAMAR (dono 17:20): "ESBOCO, vem ver" → a sessão entra e APARECE numa câmera pequena flutuando na tela do dono (em cima do botão
+  da conversa, nunca tampa o + do título), com a tela DELA ao vivo. Tocar = cresce (a câmera aberta) · arrastar = muda de canto ·
+  arrastar para fora = dispensa (volta para a mesa). Vários chamados = empilhados.
+- Tocar numa câmera → tela `reucam` (lugar ›, "‹ Reunião"): a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus),
+  o que ela faz ("implementando · Clientes") e a conversa presa embaixo.
+- Mesa fechada (sem sala aberta): a tela vazia da família — "Abra o código em Ajustes › Ligar laboratório…".
+- Abrir um esboço e decidir: IGUAL ao aprovado v3 (faixa amarela "ESBOÇO · nome" + "Decidir ⌃" → Aprovar / Pedir ajuste).
+
+- O PONTEIRO DE CADA UM (dono 17:26: Argus e todas as sessões; não desaparece): um ponteiro por sessão com o nome ("Claude · APP",
+  "Argus"), na tela do dono, nasce na 1ª ação ou ao atender um chamado e FICA enquanto a sala vive (parado = mais apagado, 04/12 01:43);
+  o MESMO desenho por cima de cada câmera, no ponto em que ele está na tela dele (sempre aceso ali; etiqueta à esquerda perto da borda).
+
+- O ponteiro do ARGUS no azul de sempre (#5cc8ff, o da Stella); o das sessões no rosa (--rato num lugar só).
+- SAIR da tela de alguém (dono 17:31, "para não ficar preso"): a câmera aberta é um lugar comum — "‹ <de onde veio>" em cima, o voltar
+  do aparelho e arrastar da borda (a pilha de sempre, 99c). Aberta pela câmera pequena em Peças = "‹ Inventário" e volta para Peças,
+  com a câmera pequena no canto; aberta pela Reunião = "‹ Reunião". Provado nas fotos (pip_aberta → pip_volta).
+
+## Lógica (um lugar só, nada de remendo)
+- Ponteiro: o tvRato do teste-ao-vivo virou UM POR SESSÃO (TV_RATOS; classe .tvRato no lugar do #tvRato) — o mesmo desenho na tela e nas câmeras.
+- Quem está na mesa = a SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou pela porta salaEntra é uma cadeira; o
+  Argus tem cadeira fixa. A câmera = a última foto que o aparelho dela mandou para a sala (salas/<c>/fotos, regra já no ar).
+- UM chat só: a Reunião não tem caixa própria; o CSS (html[data-view=reuniao|reucam]) prende o painel da tvConversa embaixo, e tocar
+  na caixa presa abre a conversa inteira (uma linha no teste-ao-vivo.js). Quem está "aqui" (chamado) = quem.<SESSÃO>.aqui na sala.
+- Arquivo novo `src/97-reuniao-teste.js` (substitui o `97-esbocos-teste.js` do v3, que não chegou a ser implementado); vai para
+  `src/familias/laboratorio/` quando o passo 0 for aprovado.
+
+## Partes seguintes (depois do OK)
+2. As câmeras de verdade: o aparelho de cada sessão manda a foto para a sala (só enquanto o dono olha; peça NUVEM + APP).
+3. Chamar de verdade: a sessão lê o chamado e escreve 'aqui' na sala; dispensar escreve aqui = false (regra da NUVEM).
+E a peça da mesa compartilhada (work/esbocos/mesa-compartilhada): o crachá da sala para as sessões entrarem na sincronização.
+
+## Testado (simulador, celular do dono, escuro, letra 1×)
+Hoje × Proposta montados do v654; 7 telas sem erro de página (a mesa aberta = a sala ligada pelo __tvEsboco). NÃO testado: aparelho real, câmeras de verdade, conversa de verdade.
+
+## Mesa parte 4 — a conversa no ESCRITÓRIO do Argus (ESBOCO 05/12 19:1x; desenho já aprovado: a Sala 03/12 14:17 + a caixa única 03/12 08:40)
+- A CONVERSA virou UM COMPONENTE SÓ (`src/nucleo/conversa.js`, cvCria): a da Mesa (tvConversa) e a do escritório usam o mesmo — o
+  mesmo desenho, presa (doca) ou o botão redondo, o painel, a caixa "Fale com …" com o MICROFONE dentro (a fala vira texto, quando o
+  aparelho sabe) e o enviar redondo. O CSS de `#tvConversa` virou `.cvz` (um lugar só); a doca é a classe `.doca`.
+- Na Sala do Argus (`src/89c-sala-argus-conversa.js`): a conversa presa embaixo, no azul dele; enviar = stellaPedidos
+  {para:'argus', acao:'conversa', dados:{texto, lugar:'sala'}}; o app olha o pedido a cada 3 s até 1 min; feito = a fala dele;
+  falhou/PC fora = ele diz isso (nunca mudo). A conversa da Mesa some no escritório (lá a conversa é com ele) — escolha da ESBOCO.
+- Falta ligar: NUVEM aceitar a ação 'conversa' (recado de 05/12). O PC já responde (ponte, prova_plantao caso 21).
+- Fotos: `fotos4.py` → esboco_escritorio_conversa.jpg (Hoje × Proposta × a conversa). A Reunião refeita com o componente: sem erro.

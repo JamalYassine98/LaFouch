@@ -1,0 +1,74 @@
+diff --git a/src/97-janela.js b/src/97-janela.js
+index 49d0109..5b6bcba 100644
+--- a/src/97-janela.js
++++ b/src/97-janela.js
+@@ -63,7 +63,12 @@
+         pos(0, !REDUCED);
+       });
+     });
+-    bk.onclick = api.fecha;
++    // TOCAR FORA = um toque que COMEÇA e termina fora (no fundo). A janela que abre ao SOLTAR o dedo (as linhas de Ajustes abrem no
++    // pointerup, por causa do arrastar para reordenar) recebia o "clique" automático do mesmo toque já em cima do fundo e fechava na
++    // hora (dono 03/12 21:43, "Testar com o Claude"). Vale para toda janela, num lugar só.
++    var bkToque = false;
++    bk.addEventListener('pointerdown', function (e) { bkToque = e.target === bk; });
++    bk.onclick = function (e) { var foi = bkToque; bkToque = false; if (foi && e.target === bk) api.fecha(); };
+     // arrastar para baixo: só pela alça e pelo título (o resto da janela rola normal)
+     var y0 = null,
+       dy = 0,
+diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+index d8f86d1..20b33f4 100644
+--- a/src/nucleo/teste-ao-vivo.js
++++ b/src/nucleo/teste-ao-vivo.js
+@@ -19,9 +19,12 @@
+     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
+     return 'Desligado';
+   }
++  // o ícone de COPIAR (dono 03/12 21:46): ao lado do número; copia a mensagem pronta para o Claude (traço 1,6, a família dos ícones)
++  var TV_COPIA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+   function tvCorpo() {
+     var cod = TV.codigo.slice(0, 3) + ' ' + TV.codigo.slice(3);
+-    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCod">' + cod + '</div>' +
++    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCodL"><div class="tvCod">' + cod + '</div>' +
++      '<button type="button" class="tvCp" data-act="tvCopia" aria-label="Copiar para o Claude">' + TV_COPIA + '</button></div>' +
+       '<p class="tvSub">Vale por ' + tvMin() + ' min · só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
+       '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
+     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
+@@ -175,10 +178,22 @@
+       lfToast(m, 'erro');
+     });
+   }
++  function tvCopiaVelho(txt) { // o jeito antigo (WebView sem a área de transferência nova)
++    try { var c = document.createElement('textarea'); c.value = txt; c.setAttribute('readonly', ''); c.style.position = 'fixed'; c.style.opacity = '0'; document.body.appendChild(c); c.select(); var r = document.execCommand('copy'); c.remove(); return r; } catch (e) { return false; }
++  }
+   document.addEventListener('DOMContentLoaded', function () {
+     if (!tvLigado()) return;
+     ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvNovaSala(); tvJanela(); };
+     ACT.tvNovo = function () { tvNovaSala(); };
++    // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
++    // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
++    ACT.tvCopia = function () {
++      var ate = new Date(TV.vence), hh = ('0' + ate.getHours()).slice(-2) + ':' + ('0' + ate.getMinutes()).slice(-2);
++      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + ' — vale até ' + hh + '.',
++        ok = function () { lfToast('Copiado: cole para o Claude', 'ok'); };
++      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { tvCopiaVelho(txt) ? ok() : lfToast('Não deu para copiar: anote o número', 'erro'); });
++      else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
++    };
+     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
+     if (/#test/.test(location.hash)) window.__tvEsboco = tvMuda; // provas e fotos: mostram cada estado sem a nuvem
+   });
+diff --git a/www/style.css b/www/style.css
+index a021def..1c83b93 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3205,7 +3205,9 @@ html[data-view=central],html[data-view=argus],html[data-view=argcam],html[data-v
+ .tvPt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+ .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
+ .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
+-.tvJn .go{width:100%;min-height:44px}
++.tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
++.tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
++.tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
+ @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
+ #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}

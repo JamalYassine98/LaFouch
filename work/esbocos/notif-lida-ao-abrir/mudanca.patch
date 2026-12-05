@@ -1,0 +1,53 @@
+diff -ruN a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+--- a/src/40-formatos-venda.js	2026-12-02 15:25:22.067871646 -0300
++++ b/src/40-formatos-venda.js	2026-12-02 15:25:22.069760255 -0300
+@@ -80,6 +80,10 @@
+     ['ajustes', 'Ajustes']
+   ];
+ 
++  // O QUE ACONTECE AO ABRIR E AO SAIR de cada tela (02/12, conserto do "12" do sino): um lugar só, chamado pelo setView ANTES de
++  // desenhar — assim o que a tela muda (ex.: marcar como lido) já vale no mesmo desenho, para o sino e para a lista. Cada tela registra
++  // o dela no próprio arquivo: AO_ABRIR.notif (89-notificacoes) · AO_SAIR.fx (97-cambio-aba). Desenhar nunca muda nada.
++  var AO_ABRIR = {}, AO_SAIR = {};
+   S.view = 'inicio';
+   S.hmode = 'lista';
+   S.day = '';
+diff -ruN a/src/89-notificacoes.js b/src/89-notificacoes.js
+--- a/src/89-notificacoes.js	2026-12-02 15:25:22.077445713 -0300
++++ b/src/89-notificacoes.js	2026-12-02 15:25:22.079398289 -0300
+@@ -166,7 +166,10 @@
+         '<div class="sel" style="justify-content:center"><button type="button" class="dz105" data-act="notifLimpa">Limpar histórico</button></div>'
+       : '<div class="hint">Nenhum aviso ainda. Quando a margem ou o dólar mudarem, o registro aparece aqui.</div>';
+     el.innerHTML = h;
++  }
++  // abrir Pendências = os avisos do histórico ficam lidos (antes do desenho: o sino e a lista saem certos juntos — o "12" do Android)
++  AO_ABRIR.notif = function () {
+     S.notifs.forEach(function (x) {
+       x.lida = true;
+     });
+-  }
++  };
+diff -ruN a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
+--- a/src/90-navegacao-dashboard.js	2026-12-02 15:25:22.086695137 -0300
++++ b/src/90-navegacao-dashboard.js	2026-12-02 15:25:22.088522630 -0300
+@@ -8,7 +8,7 @@
+     document.body.style.minHeight = '';
+     // v444: no modo cliente (iPad da loja) só existe o catálogo
+     if (S.modoCli && v !== 'vendas') v = 'vendas';
+-    if (v !== 'fx') S._fxVisto = 0; // ao voltar para a aba Câmbio, lê a casa na hora
++    if (S.view !== v) { if (AO_SAIR[S.view]) AO_SAIR[S.view](); if (AO_ABRIR[v]) AO_ABRIR[v](); }   // o que cada tela faz ao sair e ao abrir (40-formatos-venda)
+     var mudou = S.view !== v;
+     S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
+     window.__onlAba = '';
+diff -ruN a/src/97-cambio-aba.js b/src/97-cambio-aba.js
+--- a/src/97-cambio-aba.js	2026-12-02 15:25:22.095721471 -0300
++++ b/src/97-cambio-aba.js	2026-12-02 15:25:22.097481839 -0300
+@@ -228,6 +228,8 @@
+     return '<span class="fxVar' + cls + '">' + (desce ? '▼ ' : '▲ ') + pcx(Math.abs(v)) + ' <small>7 dias</small></span>';
+   }
+   // ---- Tela ----
++  // sair da aba Câmbio = esquecer o "já vi": ao voltar, ela lê a cotação da casa na hora (estava no meio do setView)
++  AO_SAIR.fx = function () { S._fxVisto = 0; };
+   function fxAbaHtml() {
+     if (S.view === 'fx' && S._fxVisto !== 1) {
+       S._fxVisto = 1;

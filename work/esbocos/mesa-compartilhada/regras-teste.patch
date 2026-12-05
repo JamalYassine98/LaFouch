@@ -1,0 +1,33 @@
+--- a/firestore.teste.rules (origin/nuvem/f126)
++++ b/firestore.teste.rules (proposta da Mesa)
+@@ -53,7 +53,7 @@
+       allow read, delete: if dono();
+     }
+     match /mov/{d} {
+-      allow read, create: if dono();
++      allow read, create: if dono() || equipe();
+     }
+     match /reservas/{d} {
+       allow get: if true;
+@@ -75,7 +75,20 @@
+     // S2: contaTent (tentativas de login por nome) não tem "match": fica fechada, só o servidor usa.
+     match /backups/{d} {
+       allow read, write: if dono();
+-    }
++      // MESA (esboço 05/12): a equipe LÊ as cópias e só PEDE para entrar (zap-<aparelho>, 'pend'); aprovar, revogar e a base são só do dono
++      allow read: if equipe();
++      allow create: if equipe() && zapDe(d) && request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false && zapCampos();
++      allow update: if equipe() && zapDe(d) && zapCampos() && (
++        (request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false)        // pedir (de novo): o dono decide
++        || (request.resource.data.st == 'no' && request.resource.data.get('rev', false) == true)        // cancelar o próprio pedido
++        || (request.resource.data.get('st', '') == resource.data.get('st', '')
++            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev'])));             // só dizer "estou aqui"
++
++    }
++    // MESA: crachá da equipe = o login da sala do teste ao vivo (código do dono, 1 h, uma geração por sessão) — só no projeto de teste
++    function equipe() { return request.auth != null && request.auth.token.get('sala', '') != '' && daSala(request.auth.token.sala) && viva(request.auth.token.sala); }
++    function zapDe(d) { return d.matches('^zap-AP[A-Z0-9]{4}$') && request.resource.data.get('ap', '') == d.split('-')[1]; }
++    function zapCampos() { return request.resource.data.keys().hasOnly(['nome', 'ts', 'ap', 'st', 'cod', 'rev']); }
+     match /dispositivos/{t} {
+       allow read, write: if dono();
+     }

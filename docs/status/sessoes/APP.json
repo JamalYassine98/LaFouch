@@ -1,51 +1,48 @@
 {
  "nome": "APP",
- "agora": "v642: atualização ao vivo + canal de teste — rebase no main e Argus completo",
- "arquivos": [
-  "src",
-  "www"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
   {
-   "t": 1795969661.910691,
-   "r": "guardado para a troca de conta"
+   "t": 1796486006.5056374,
+   "r": "v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641"
   },
   {
-   "t": 1795512385.0007734,
-   "r": "v641 publicado: voltar único (seta, Android e navegador pelo mesmo voltaUm no 99c; saíram os voltares do 90/94/97u/99b; prova 'um voltar só'). Listas PARTE 1–3 recebidas; próximo: PARTE 1, uma tela por vez."
+   "t": 1796483580.7211277,
+   "r": "Stella passo 3 implementado (7a6a823f, sem publicar): Ligar laboratório + sala_entra para o Argus; espera NUVEM (sala_entra) e OK ESBOCO"
   },
   {
-   "t": 1795488251.5675607,
-   "r": "v633 (5.52.0) publicada: Parte 2 do plano; próximo: Parte 3 (Peças)"
+   "t": 1796360960.5066748,
+   "r": "v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641"
   },
   {
-   "t": 1795460798.3433197,
-   "r": "v632 (5.51.0) publicada: Parte 1 · base visual + conferência v626–v631; próximo: Parte 2 (Ajustes)"
+   "t": 1796358092.1596165,
+   "r": "v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641"
   },
   {
-   "t": 1795381421.892901,
-   "r": "66 partes 1–3 publicadas (v629–v631). Esperando o ESBOCO: Semp, 65d, Giro, Preços."
+   "t": 1796355988.152991,
+   "r": "v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641"
   },
   {
-   "t": 1795372964.399543,
-   "r": "Item 65 quase todo publicado (v626–v628); 65d e a saída do Giro dependem de resposta/66; 68 parado pelo ESBOCO; reserva suspeita espera esboço."
+   "t": 1796355498.543502,
+   "r": "v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641"
   },
   {
-   "t": 1795372940.9976776,
-   "r": "Item 65: v626 páginas + Parados e sobrando + Contar o estoque; v627 filtros Site + escolhas que cabem + balão B; v628 Dashboard Detalhes. 65d parado (dúvida). Giro sai com o 66."
+   "t": 1796353441.8196893,
+   "r": "v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641"
   },
   {
-   "t": 1795322804.8659735,
-   "r": "Lista final guardada para depois da fase 'famílias' (dono 22/11 01:46). APP parada, esperando o esboço aprovado + 'implementar'."
+   "t": 1796348272.8315032,
+   "r": "v646 (5.65.0) publicada SÓ no LaFouch Teste (89af4f666, run 47244663678): copiar + 'abre e fecha'; a pedido do dono sem OK ESBOCO e sem a última rodada inteira; oficial segue v641"
   },
   {
-   "t": 1795321394.1806786,
-   "r": "Lista final entregue (work/s436/LISTA-FINAL-DONO.md). Folha VER morta NÃO apagada: está ligada ao arrastar tela → barra, que ficou sem caminho — decisão do dono (item 14 da lista)."
+   "t": 1796345209.7069378,
+   "r": "v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641"
   },
   {
-   "t": 1795321077.9392383,
-   "r": "v624 publicada: 42b — Nova cor. Porteiro 375/375. Próximo: conferir o que ainda dá para fazer sem o dono; senão, a lista final."
+   "t": 1796344716.164744,
+   "r": "teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar"
   }
  ],
- "leu": 1796118146.440356
+ "leu": 1796355306.329449
 }

@@ -1,0 +1,149 @@
+# O CÉREBRO DA STELLA · a ESCADA DE IA (Fase A6 aprovada 02/12 00:59; mudou para a casa da Stella 05/12 14:33 — dono: "um cérebro
+# só": a Stella é a IA e os seis robôs pedem a ela, cada um do seu jeito; uma escada, uma fila, um caderno, um gasto).
+# Quem pede manda a pergunta (com a identidade e o ofício dele) e diz o que conta como resposta certa; a escada sobe só quando o
+# degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
+#   PC (Ollama no PC do dono, qwen3-vl:8b, grátis) → Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
+# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis).
+# A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
+# As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY e ANTHROPIC_API_KEY; regra 22) — nunca no projeto. Os nomes dos modelos e
+# as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
+# Prova: work/stella/provas/prova_cerebro.py
+import os, json, time, base64, datetime, urllib.request, urllib.error
+CFG_ARQ = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
+PADRAO = {
+    'degraus': [
+        {'nome': 'PC', 'tipo': 'ollama', 'modelo': 'qwen3-vl:8b', 'url': 'http://localhost:11434'},
+        {'nome': 'Groq', 'tipo': 'openai', 'modelo': 'qwen/qwen3.8-27b',   # o único do Groq que enxerga (lista do Groq no PC, 05/12 14:35; plano Free = sem cobrança)
+         'modelo_texto': 'openai/gpt-oss-120b',   # pergunta sem imagem (a conversa): o de visão recusou no plano grátis (429 'request too large', 05/12 15:23)
+         'url': 'https://api.groq.com/openai/v1', 'chave': 'GROQ_API_KEY'},
+        {'nome': 'Haiku', 'tipo': 'anthropic', 'modelo': 'claude-haiku-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [0.10, 0.50]},
+        {'nome': 'Sonnet', 'tipo': 'anthropic', 'modelo': 'claude-sonnet-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [2.0, 10.0]},
+        {'nome': 'Opus', 'tipo': 'anthropic', 'modelo': 'claude-opus-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [4.0, 20.0]},
+    ],
+    # preços por milhão de palavras-pedaço (entrada, saída), da tabela da Anthropic em 02/12/2026 (Haiku 5.5 até 100 mil pedaços)
+    'certeza_minima': 0.7,
+    'vence': {'ANTHROPIC_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
+    'credito_usd': 10.0, 'aviso_credito': 0.8,      # o crédito pré-pago do Claude (a escada soma o que gasta e avisa em 80%)
+}
+
+
+def cfg():
+    c = json.loads(json.dumps(PADRAO))
+    try: c.update(json.load(open(CFG_ARQ)))
+    except Exception: pass
+    return c
+
+
+def _livro():
+    f = os.path.join(os.path.dirname(CFG_ARQ), 'gasto.json')
+    try: return f, json.load(open(f))
+    except Exception: return f, {'usd': 0.0, 'por_degrau': {}}
+
+
+def _anota_gasto(d, uso):
+    if not d.get('usd_mtok') or not uso: return
+    f, L = _livro(); usd = uso[0] / 1e6 * d['usd_mtok'][0] + uso[1] / 1e6 * d['usd_mtok'][1]
+    L['usd'] = round(L['usd'] + usd, 6); L['por_degrau'][d['nome']] = round(L['por_degrau'].get(d['nome'], 0) + usd, 6)
+    os.makedirs(os.path.dirname(f), exist_ok=True); json.dump(L, open(f, 'w'))
+
+
+def avisos(hoje=None):
+    """Os avisos que a Sala e o relatório mostram: chave perto de vencer (≤ 15 dias), crédito do Claude acabando (≥ 80%) ou acabado."""
+    c = cfg(); out = []; hoje = hoje or datetime.date.today()
+    for k, d in c.get('vence', {}).items():
+        dias = (datetime.date.fromisoformat(d) - hoje).days
+        if dias < 0: out.append('a chave %s VENCEU em %s — crie outra (a Stella guia)' % (k, d))
+        elif dias <= 15: out.append('a chave %s vence em %d dia(s) (%s) — renove antes (a Stella guia)' % (k, dias, d))
+    _, L = _livro(); cr = c.get('credito_usd') or 0
+    if L.get('sem_credito'): out.append('acabou o crédito do Claude — a escada segue só com o PC e o Groq; recarregue quando quiser')
+    elif cr and L['usd'] >= cr * c.get('aviso_credito', 0.8): out.append('o crédito do Claude está acabando: gastos US$ %.2f de US$ %.2f' % (L['usd'], cr))
+    return out
+
+
+AGENTE = 'LaFouch-Stella/1.0'
+MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; a conversa não espera de novo)
+CONTEXTO_PC = 8192   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — PC, 05/12 15:09); 8 mil cabe com folga e
+#   deixa mais camadas na placa de 8 GB (com 16 mil só 25 de 37 couberam e ele escrevia a 11,5 palavras-pedaço/s — PC, 15:34)
+TETO_PC = 500   # o máximo que o modelo do PC escreve por resposta (sem teto ele escrevia 1.000+ pedaços e passava dos 3 min)
+
+
+def _post(url, corpo, cab, tempo=90):
+    # o nome de quem pede: o Cloudflare do Groq barra o nome padrão do Python (403 "error code: 1010" — caso real no PC, 05/12 15:10)
+    req = urllib.request.Request(url, data=json.dumps(corpo).encode(), headers={'content-type': 'application/json', 'user-agent': AGENTE, **cab})
+    with urllib.request.urlopen(req, timeout=tempo) as r: return json.loads(r.read())
+
+
+def _bytes(img): return open(img, 'rb').read() if isinstance(img, str) else img
+def _b64(img): return base64.b64encode(_bytes(img)).decode()
+def _tipo(img): return 'image/jpeg' if _bytes(img)[:3] == b'\xff\xd8\xff' else 'image/png'   # a foto marcada do relatório é JPG
+
+
+def _pergunta_degrau(d, texto, imagens, prazo=None):
+    """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
+    chave = os.environ.get(d['chave']) if d.get('chave') else None
+    if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
+    try:
+        if d['tipo'] == 'ollama':
+            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
+                      'think': False, 'keep_alive': MANTEM_PC,   # responde direto (sem 'pensar alto') e o modelo fica na placa entre as perguntas
+                      'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
+            return r['message']['content'], None
+        if d['tipo'] == 'openai':
+            cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
+            r = _post(d['url'] + '/chat/completions', {'model': d['modelo'] if imagens else d.get('modelo_texto', d['modelo']), 'messages': [{'role': 'user', 'content': cont if imagens else texto}],
+                      'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave}, tempo=prazo or 90)
+            return r['choices'][0]['message']['content'], None
+        if d['tipo'] == 'anthropic':
+            cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
+            r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': 400, 'messages': [{'role': 'user', 'content': cont}]},
+                      {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=prazo or 90)
+            return ''.join(b.get('text', '') for b in r['content']), (r['usage']['input_tokens'], r['usage']['output_tokens'])
+    except urllib.error.HTTPError as e:
+        corpo = e.read().decode(errors='ignore')[:300]
+        if 'credit balance' in corpo.lower():
+            f, L = _livro(); L['sem_credito'] = time.time(); os.makedirs(os.path.dirname(f), exist_ok=True); json.dump(L, open(f, 'w'))
+            raise Pula('sem crédito')
+        raise Pula('o %s respondeu %d: %s' % (d['nome'], e.code, corpo[:120]))
+    except (urllib.error.URLError, OSError, TimeoutError) as e: raise Pula('o %s não respondeu (%s)' % (d['nome'], getattr(e, 'reason', e)))
+    raise Pula('tipo de degrau desconhecido: %s' % d['tipo'])
+
+
+class Pula(Exception): pass
+
+
+def aquece_pc():
+    """carrega o modelo do PC na placa ANTES da primeira pergunta (o vigia chama ao entrar na sala: a 1ª resposta não espera a carga).
+    Não pensa nada; se o PC não responde, não faz mal. Volta True se o PC aceitou."""
+    d = next((x for x in cfg()['degraus'] if x['tipo'] == 'ollama'), None)
+    if not d: return False
+    try: _post(d['url'] + '/api/generate', {'model': d['modelo'], 'keep_alive': MANTEM_PC}, {}, tempo=120); return True
+    except Exception: return False
+
+
+GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
+
+
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
+    """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
+    por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
+    (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
+    cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Sem crédito, os degraus
+    pagos são pulados até recarregar."""
+    c = cfg(); caminho = []; ultima = None
+    _, L = _livro()
+    nomes = [d['nome'] for d in c['degraus']]
+    for d in c['degraus'][nomes.index(de) if de in nomes else 0:]:
+        if d.get('usd_mtok') and L.get('sem_credito') and time.time() - L['sem_credito'] < 6 * 3600:
+            caminho.append('%s: pulado (sem crédito)' % d['nome'])
+        else:
+            try:
+                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso)
+                if L.get('sem_credito') and d.get('usd_mtok'): L.pop('sem_credito', None); json.dump(L, open(_livro()[0], 'w'))   # recarregou: volta ao normal
+                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome'])
+                if aceita is None or aceita(r):
+                    return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
+                caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
+            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e))
+            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
+        if ate and d['nome'] == ate: break
+    return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza

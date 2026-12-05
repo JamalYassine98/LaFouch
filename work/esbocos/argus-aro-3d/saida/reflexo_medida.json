@@ -1,0 +1,36 @@
+{
+ "faixas": [
+  {
+   "faixa": 0,
+   "largura_graus": 10.0,
+   "forca_por_olho": [
+    41.2,
+    -5.5,
+    45.7,
+    51.2,
+    0.1,
+    1.9,
+    6.1,
+    -10.6
+   ],
+   "forca_media": 18.3
+  },
+  {
+   "faixa": 1,
+   "largura_graus": 10.0,
+   "forca_por_olho": [
+    9.0,
+    -5.3,
+    10.1,
+    8.8,
+    26.6,
+    -34.6,
+    47.2,
+    11.3
+   ],
+   "forca_media": 14.1
+  }
+ ],
+ "largura_graus": 10.0,
+ "forca_media": 16.2
+}

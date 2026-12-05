@@ -1,0 +1,2 @@
+IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
+Sala do Argus no celular, PARTE 1: work/esbocos/sala-argus/ (mudanca.patch + COMO-FAZER.md; base = commit da Mesa fatia 1 8a47e87bb2). Aprovado 03/12 14:17 (esboco_sala_argus_final.png) + 14:35 (sem 'escuro' e '1×'). Em cima da Mesa fatia 1, no mesmo ramo; publicar primeiro no LaFouch Teste; OK ESBOCO pelas fotos. Parte 2 (ao vivo) depende da NUVEM; parte 3 = conversa (112b).

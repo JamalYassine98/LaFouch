@@ -15,8 +15,8 @@ from playwright.async_api import async_playwright
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # as telas do app são de celular: o navegador dos testes só enxerga as letras de um Android (Roboto), as MESMAS do Argus (work/kit/sim.py);
 # assim um texto que "não cabe" não depende da letra que a máquina tiver (30/11: no GitHub a DejaVu reprovava 65e e 37d, com a Roboto 395/395)
-sys.path.insert(0, os.path.join(RAIZ, 'work', 'kit')); from sim import LETRAS
-LETRAS_ENV = dict(os.environ, FONTCONFIG_FILE=LETRAS['android'])
+sys.path.insert(0, os.path.join(RAIZ, 'work', 'kit')); from sim import letras_conf   # as letras viajam com o Argus (mundo fixo, a casa da Stella)
+LETRAS_ENV = dict(os.environ, FONTCONFIG_FILE=letras_conf('android'))
 def fontes_src():
     """Os módulos do app na MESMA ordem do build.js (pastas núcleo → estilo → famílias → cérebro → atualiza, depois a raiz de src/):
     {caminho dentro de src/: texto}. Um lugar só para as provas que leem o código (as pastas novas entram sozinhas)."""
