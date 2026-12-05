@@ -6,7 +6,7 @@
   // A SALA (contrato: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA"): salas/{código} no Firestore de teste,
   // ordens/0001… (a sessão escreve, uma ação do VOCABULÁRIO fechado cada), respostas/0001… (o aparelho escreve). Login = o mesmo do
   // relatório (relConta). Lê as ordens a cada 2 s só enquanto a sala vive; nada vindo da nuvem é código: só o vocabulário abaixo.
-  var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0, erro: '' }; // desligado · esperando · testando · terminado
+  var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0, erro: '', quem: '' }; // desligado · esperando · testando · terminado · sessao (este aparelho é uma sessão na Mesa)
   var TV_HORA = 3600000;
   function tvLigado() { return typeof CANAL !== 'undefined' && CANAL.aoVivo === true; }
   function tvMin() { return Math.max(0, Math.ceil((TV.vence - Date.now()) / 60000)); }
@@ -16,6 +16,7 @@
   function tvResumo() { // o resumo da linha em Ajustes
     if (TV.estado === 'esperando') return 'Código · ' + tvMin() + ' min';
     if (TV.estado === 'testando') return 'Testando · ' + TV.passo + ' de ' + TV.total;
+    if (TV.estado === 'sessao') return TV.quem + ' na mesa · ' + tvMin() + ' min';
     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
     return 'Desligado';
   }
@@ -36,16 +37,37 @@
       (TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto.' : 'Tudo igual ao aprovado.') + '</p>' +
       '<button type="button" class="go pri" data-act="tvNovo">Novo teste</button>';
   }
+  // A PORTA DA SESSÃO (Mesa; dono 05/12 18:41: "ferramenta interna"): SEM TELA. O aparelho de uma sessão (ou do Argus no PC) entra
+  // chamando window.__lfMesa.entra(código, quem) — só no LaFouch Teste. A porta é a salaEntra (o crachá da sala, 1 h, uma geração por
+  // sessão — regra já no ar); o app troca o crachá pelo login (signInWithCustomToken) e guarda só a chave curta, nunca senha. Depois,
+  // o mesmo pedido de entrada na sincronização de sempre: chega no celular do dono e ELE aprova.
+  var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
+  function tvHora(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function tvSessaoEntra(cod, quem) {
+    if (!/^[0-9]{6}$/.test(String(cod)) || TV_SESSOES.indexOf(quem) < 0) return Promise.reject(new Error('código ou sessão inválidos'));
+    var fn = 'https://southamerica-east1-' + CANAL.nuvem.p + '.cloudfunctions.net/salaEntra';
+    return fetch(fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: String(cod), sessao: quem }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.motivo) || 'porta'); return j; }); })
+      .then(function (j) {
+        return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CANAL.nuvem.k, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: j.token, returnSecureToken: true }) })
+          .then(function (r) { return r.json(); }).then(function (t) {
+            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; saveSoon();   // a conta da sessão: sem e-mail, só o crachá
+            tvPara(); tvMuda({ estado: 'sessao', codigo: String(cod), quem: quem, vence: +j.vence || Date.now() + TV_HORA });
+            return { ok: true, quem: quem, ate: tvHora(TV.vence) };
+          });
+      });
+  }
   var tvJn = null;
   function tvJanela() {
     if (tvJn) { tvJn.corpo.innerHTML = tvCorpo(); return; }
-    tvJn = lfJanela({ titulo: 'Ligar laboratório', cls: 'tvJn', monta: function (c) { c.innerHTML = tvCorpo(); }, aoFechar: function () { tvJn = null; } });
+    tvJn = lfJanela({ titulo: 'Mesa', cls: 'tvJn', monta: function (c) { c.innerHTML = tvCorpo(); }, aoFechar: function () { tvJn = null; } });
   }
   // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela, durante o teste, abre a janela (para parar)
   function tvFaixa() {
     var f = document.getElementById('canalFaixa'); if (!f) return;
     var b = 'TESTE · v' + APP_BUILD;
-    f.textContent = TV.estado === 'testando' ? b + ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
+    f.textContent = TV.estado === 'testando' ? b + ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : TV.estado === 'sessao' ? b + ' · ' + TV.quem + ' NA MESA' : b;
+    f.classList.toggle('tvSesOn', TV.estado === 'sessao');
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
@@ -102,21 +124,26 @@
     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
     return TV_A;
   }
-  // O MOUSE DO CLAUDE (dono 04/12 00:07: "quero um mouse seu para ver você navegando"): antes de cada toque o círculo desliza até o
-  // botão, faz a onda e SÓ ENTÃO toca; ao rolar, mostra o arrasto. Só no Teste ao vivo; some quando a sala termina. Mesma curva do app.
-  var TV_RATO = null;
-  function tvRato() {
-    if (!TV_RATO) {
-      TV_RATO = document.createElement('div'); TV_RATO.id = 'tvRato'; TV_RATO.setAttribute('aria-hidden', 'true'); TV_RATO.innerHTML = '<i></i><b>Claude</b>';
-      TV_RATO.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(TV_RATO);
+  // O PONTEIRO DE CADA UM (dono 04/12 00:07 "um mouse seu"; 05/12 17:26: "eu poder ver o ponteiro de cada um, e ele não deve
+  // desaparecer, já que estou vendo sua tela — inclui o Argus e todas as sessões"): UM ponteiro por sessão, com o nome dela. Nasce na
+  // 1ª ação (ou quando ela atende um chamado) e FICA na tela enquanto a sala vive — parado, mais apagado (dono 04/12 01:43); só sai
+  // quando a sala termina. Antes de cada toque ele desliza até o botão, faz a onda e SÓ ENTÃO toca. Mesma curva do app.
+  // O mesmo desenho (.tvRato) vai por cima das câmeras da Reunião, no ponto em que cada um está na tela DELE (97-reuniao-teste.js).
+  var TV_RATOS = {}, TV_QUEM = '';
+  function tvRatoNomeDe(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
+  function tvRatoHtml(s) { return '<i></i><b>' + esc(tvRatoNomeDe(s)) + '</b>'; }
+  function tvRato(s) {
+    s = s || TV_QUEM;
+    var r = TV_RATOS[s];
+    if (!r) {
+      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
+      r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
     }
-    return TV_RATO;
+    return r;
   }
-  function tvRatoVai(x, y) { var r = tvRato(); r.classList.add('on', 'anda'); clearTimeout(tvRatoVai.t); tvRatoVai.t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
-  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }   // o mouse FICA na tela com a sala ligada (dono 04/12 01:43), parado e mais apagado (CSS)
-  var TV_QUEM = '';
-  function tvRatoNome(s) { var b = tvRato().querySelector('b'); if (b) b.textContent = 'Claude' + (s ? ' · ' + s : ''); }
-  function tvRatoSai() { if (TV_RATO) TV_RATO.classList.remove('on', 'toque'); }
+  function tvRatoVai(x, y, s) { var r = tvRato(s); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
+  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
+  function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   var TV_FAZ = {
     aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
@@ -162,7 +189,7 @@
   };
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
-    if (f) tvRatoNome(o.sessao);
+    if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
     return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
@@ -223,53 +250,22 @@
   //   sozinho, sobe com o teclado (visualViewport); abre uma vez só (é o mesmo painel). Fechar: o ⌄ do painel, Esc ou tocar fora.
   // As mensagens: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das sessões)
   // a cada ronda e desenha a partir da lista da nuvem — uma fonte só, nada de cópia local que se perde.
-  var TV_MSG = [], TV_VISTAS = 0;
-  var TV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var TV_MSG = [];
+  // a conversa da MESA é o componente único (src/nucleo/conversa.js): aqui só o que é dela — com quem fala e para onde vai
+  var TV_CV = null;
   function tvConversa() {
-    var c = document.getElementById('tvConversa'), vive = TV.estado === 'testando';
-    if (!vive) { if (c) c.remove(); return; }
-    if (!c) {
-      c = document.createElement('div'); c.id = 'tvConversa';
-      c.innerHTML = '<button type="button" class="tvBola" aria-label="Abrir a conversa com o Claude">' + TV_ICO('M4 5h16v11H9l-5 4z') + '</button>' +
-        '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversa com o Claude"><div class="tvTopo"><b>Conversa com o Claude</b>' +
-        '<button type="button" class="tvFecha" aria-label="Fechar a conversa">' + TV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div>' +
-        '<form class="tvCx"><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude"><button type="submit" class="tvEnv" aria-label="Enviar">' + TV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form></section>';
-      c.querySelector('.tvBola').onclick = function () { tvAbreConversa(true); };
-      c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { tvAbreConversa(false); };
-      c.querySelector('form').onsubmit = function (ev) {
-        ev.preventDefault(); var i = c.querySelector('input'), t = i.value.trim(); if (!t) return; i.value = '';
+    if (TV.estado !== 'testando') { if (TV_CV) { TV_CV.remove(); TV_CV = null; } return; }
+    if (!TV_CV) TV_CV = cvCria({ id: 'tvConversa', titulo: 'Conversa com o Claude', ph: 'Fale com o Claude', vazio: 'Escreva para o Claude: ele lê enquanto está na sala.',
+      quem: function (m) { return m.de === 'claude' && m.sessao ? m.sessao : ''; },
+      envia: function (t) {
         var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
         tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
           .then(function () { delete m.indo; tvLista(); }, function () { delete m.indo; m.erro = 1; tvLista(); });
-      };
-      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.querySelector('#tvConversa.aberta')) tvAbreConversa(false); });
-      if (window.visualViewport) visualViewport.addEventListener('resize', tvTeclado);
-      document.body.appendChild(c);
-    }
+      } });
     tvLista();
   }
-  function tvAbreConversa(sim) {
-    var c = document.getElementById('tvConversa'); if (!c) return;
-    c.classList.toggle('aberta', !!sim); document.documentElement.classList.toggle('tvTrava', !!sim);
-    if (sim) { TV_VISTAS = TV_MSG.length; tvLista(); tvTeclado(); } else { var i = c.querySelector('input'); if (i) i.blur(); }
-    tvBolinha();
-  }
-  function tvTeclado() { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
-    var c = document.getElementById('tvConversa'); if (!c || !window.visualViewport) return;
-    c.style.setProperty('--tvTec', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px');
-    var L = c.querySelector('.tvLista'); if (L) L.scrollTop = L.scrollHeight;
-  }
-  function tvQuem(m) { return m.de === 'claude' && m.sessao ? '<small class="tvQuem">' + esc(m.sessao) + '</small>' : ''; } // a sessão em cima, pequeno
-  function tvLista() {
-    var L = document.querySelector('#tvConversa .tvLista'); if (!L) return;
-    L.innerHTML = TV_MSG.length ? TV_MSG.map(function (m) {
-      return '<p class="tvB ' + (m.de === 'claude' ? 'cl' : 'eu') + (m.erro ? ' err' : '') + '">' + tvQuem(m) + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
-    }).join('') : '<p class="tvVazio">Escreva para o Claude: ele lê enquanto está na sala.</p>';
-    L.scrollTop = L.scrollHeight;   // sempre na última mensagem
-    if (document.querySelector('#tvConversa.aberta')) TV_VISTAS = TV_MSG.length;
-    tvBolinha();
-  }
-  function tvBolinha() { var b = document.querySelector('#tvConversa .tvBola'); if (b) b.classList.toggle('nova', TV_MSG.length > TV_VISTAS && TV_MSG.slice(TV_VISTAS).some(function (m) { return m.de === 'claude'; })); }
+  function tvAbreConversa(sim) { if (TV_CV) TV_CV.abre(sim); }
+  function tvLista() { if (TV_CV) TV_CV.desenha(TV_MSG); }
   function tvLeMensagens(cod) { // a lista inteira da nuvem é a verdade (as do dono e as de todas as sessões, por hora)
     return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=300&orderBy=em').then(function (j) {
       var L = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; });
@@ -279,11 +275,11 @@
     }).catch(function () {});
   }
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
-  function tvNovaSala() {
+  function tvNovaSala(chama) {
     var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
     tvPara(); tvLido = {}; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
     tvMuda({ estado: 'esperando', codigo: cod, vence: vence, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
-    return tvCriaSala(cod).then(function (x) { tvAvisaArgus(cod, vence); return tvAnda(x); }, function (e) {
+    return tvCriaSala(cod).then(function (x) { tvAvisaArgus(cod, vence, chama); return tvAnda(x); }, function (e) {
       var m = relMotivo(e, 'o código não nasceu');
       if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '', erro: m });
       lfToast(m, 'erro');
@@ -293,11 +289,11 @@
   // no PC e nunca dorme — pela caixa de pedidos da Stella (stellaPedidos, o mesmo caminho da tela Vozes), com o código e a hora em que
   // a sala vence; ele entra sozinho como ARGUS e responde na hora. O código só vai ao pedido (lido pelo crachá do Argus e pelo dono).
   // Sem o login da nuvem do app, nada muda: o laboratório segue como antes; só o Argus não entra sozinho.
-  function tvAvisaArgus(cod, vence) {
+  function tvAvisaArgus(cod, vence, chama) {
     if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(false);
     var id = 'sala' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
     var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'sala_entra' }, ordem: { stringValue: 'o laboratório ligou: entre na sala' },
-      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { codigo: { stringValue: cod }, vence: { timestampValue: new Date(vence).toISOString() } } } } };
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { codigo: { stringValue: cod }, vence: { timestampValue: new Date(vence).toISOString() }, chama: { arrayValue: { values: (chama || []).map(function (s) { return { stringValue: s }; }) } } } } } };   // chama: as sessões que o Argus acorda com uma mensagem (Mesa, dono 05/12 18:31)
     return nvToken().then(function (t) {
       return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
         body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
@@ -308,8 +304,11 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
-    ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvNovaSala(); tvJanela(); };
+    ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0)) tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
+    // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
+    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); },
+      sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
     ACT.tvCopia = function () {
@@ -320,5 +319,5 @@
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
     };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; } // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; } // provas e fotos: mostram cada estado sem a nuvem
   });

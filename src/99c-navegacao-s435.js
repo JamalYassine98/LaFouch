@@ -131,7 +131,10 @@
         if (i.textContent.trim() === '⌄') i.textContent = '›';
       });
       // "‹ GRUPO" em versalete acima do título
-      var P = S.nvP, quer = !nvRail() && S.view !== 'grp' && P.length >= 2 ? nvNome(P[P.length - 2]) : '';
+      // exercício 10 (dono 05/12 17:31, "para eu não ficar preso igual a Stella"): todo lugar tem o caminho de volta. Com a barra de baixo
+      // à vista, o Início está nela; nas telas SEM a barra (a família da Stella, aprovada 03/12 sem barra) o "‹ Início" vem em cima
+      var semBarra = !nvRail() && document.documentElement.classList.contains('semBarra');
+      var P = S.nvP, quer = !nvRail() && S.view !== 'grp' && P.length >= 2 ? nvNome(P[P.length - 2]) : semBarra && S.view !== 'inicio' ? 'Início' : '';
       var vs = v.querySelector(':scope > .nvVs');
       if (!quer) { if (vs) vs.remove(); return; }
       if (!vs) {
@@ -425,7 +428,8 @@
       });
     }
     function nvVoltarAndroid() {
-      if (!podeVoltar()) return nvSair();
+      // dentro de um esboço (LaFouch Teste), o voltar da primeira tela volta para a Reunião, de onde se veio — não sai do app
+      if (!podeVoltar()) return typeof REU === 'object' && REU.aberto ? ACT.esbSair() : nvSair();
       voltar();
     }
     window.__nvVoltarAndroid = nvVoltarAndroid;

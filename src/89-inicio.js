@@ -1,5 +1,6 @@
   /* ===== Início: botões em "azulejo" (ícone em cima do nome) e barra de navegação de baixo ===== */
   var ICO_D = {
+    reu: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>', // Reunião (só no LaFouch Teste)
     vendas: '<path d="M4 4h16l1 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 12v8h14v-8M10 20v-4h4v4"/>',
     estoque: '<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>',
     caixa: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
@@ -207,6 +208,11 @@
         '<div class="tedit"><button type="button" class="x" data-act="inicioRm" data-id="' + id + '" aria-label="Remover ' + t[0] + '">' + ICO.x + '</button></div></div>'
       );
     }).join('');
+    // REUNIÃO (só no LaFouch Teste; o quadrado "Esboços" aprovado 02/12 virou a mesa, dono 05/12 15:44): um lugar como Clientes e Atacado
+    if (!ed && typeof reuTeste === 'function' && reuTeste()) {
+      var nM = reuNaMesa().length, nE = (REU.lista || []).length;
+      grid += tileHtml('data-act="reuniao"', 'reu', 'Reunião', nM ? [nM + ' na mesa', 'g'] : nE ? [nE + ' para aprovar', 'w'] : ['mesa fechada', ''], '', false);
+    }
     var livres = INI_TODOS.filter(function (id) {
       return L.indexOf(id) < 0 && B.indexOf(id) < 0;
     });

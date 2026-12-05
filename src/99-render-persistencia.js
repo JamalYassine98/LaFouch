@@ -57,8 +57,12 @@
     renderCentral();
     renderVoz();
     renderSalaArgus();
+    saConversa();
     renderArgCam();
     renderArgFotos();
+    renderReuniao();
+    renderReuCam();
+    reuPip();
     renderDash();
     renderCaixa();
     renderDesp();

@@ -1,0 +1,159 @@
+  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
+  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
+  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
+  // abre a mesma tela no SEU aparelho. Quem está na mesa vem da SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou
+  // pela porta salaEntra é uma cadeira; a câmera é a última foto que o aparelho dela mandou para a sala. O Argus tem cadeira fixa.
+  // Os esboços para aprovar continuam aqui (a lista do GitHub) — abrir um = o Teste vai para a cópia montável (MODO ESBOÇO, faixa
+  // amarela + "Decidir"). O oficial nunca mostra nada disto (CANAL.aoVivo, decidido só no src/nucleo/canal.js).
+  var REU_CADEIRAS = [['ARGUS', 'Argus'], ['APP', 'APP'], ['ESBOCO', 'ESBOÇO'], ['NUVEM', 'NUVEM'], ['SITE', 'SITE'], ['PC', 'PC']];
+  var REU = { sala: null, lista: null, aberto: null };
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { ate: 'HH:MM', quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
+  function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
+  function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
+    var q = (REU.sala && REU.sala.quem) || {}, ch = (REU.sala && REU.sala.chama) || [];
+    return REU_CADEIRAS.filter(function (c) { return q[c[0]] || ch.indexOf(c[0]) >= 0; }).map(function (c) {
+      return q[c[0]] ? Object.assign({ id: c[0], nome: c[1] }, q[c[0]]) : { id: c[0], nome: c[1], vem: true };
+    });
+  }
+  function reuCarrega() {
+    if (!reuTeste() || REU.lista) return;
+    REU.lista = [];
+    fetch(CANAL.atualiza + 'esbocos/lista.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (l) { REU.lista = Array.isArray(l) ? l : []; render(); }).catch(function () {});
+    // o próprio endereço é um esboço? (o GitHub põe esboco.json ao lado do app do esboço)
+    fetch('esboco.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (e) { if (e && e.id) { REU.aberto = e; reuModoEsboco(); } }).catch(function () {});
+  }
+  function reuModoEsboco() {
+    var f = $('canalFaixa');
+    if (!f) return;
+    f.classList.add('esb');
+    f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
+  }
+  // a câmera de quem está na mesa: o MESMO monitor dos olhos do Argus (família .saMon), em grade
+  function reuPonto(p) {   // o ponteiro dele por cima da câmera (x, y em % da tela dele; vem da sala junto com a foto) — nunca some
+    var q = p.ponteiro || { x: 50, y: 50 };
+    return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
+  }
+  function reuCamHtml(p) {
+    if (p.vem) return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
+    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
+      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
+      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
+  }
+  function renderReuniao() {
+    var el = $('v-reuniao');
+    if (!el || S.view !== 'reuniao') return;
+    var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
+    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><span class="saNums">' +
+      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span></div>';
+    h += REU.sala
+      ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
+      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: o Argus chama cada um, e quem chega senta aqui com a sua tela.') +
+        '<div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
+    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
+      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
+    }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
+    if (REU.sala) h += '<button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>';
+    el.innerHTML = h;
+  }
+  // a câmera aberta: a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus) e a conversa só com ela
+  function renderReuCam() {
+    var el = $('v-reucam');
+    if (!el || S.view !== 'reucam') return;
+    var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
+    if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
+    el.innerHTML = '<div class="top saCab"><div><h1>' + esc(p.nome) + '</h1></div><span class="saNums">' + esc(p.faz || 'na mesa') + (p.tela ? ' · <b>' + esc(p.tela) + '</b>' : '') + '</span></div>' +
+      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>';
+  }
+  ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
+  // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
+  // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + o pedido ao Argus com a lista: ele manda uma mensagem
+  // "Argus: mesa aberta…" para a conversa de cada sessão marcada, que acorda e entra sozinha. Abrir a mesa É a autorização do dono para
+  // chamar aquelas sessões, só naquela mesa (regra 23). O dono não vê nem copia código nenhum.
+  ACT.reuAbre = function () {
+    var marca = (S.reuQuem || REU_CHAMAVEIS).slice();
+    lfJanela({ titulo: 'Abrir mesa', cls: 'tvJn reuJn', monta: function (c, api) {
+      var desenha = function () {
+        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + REU_CADEIRAS.map(function (x) {
+          var on = marca.indexOf(x[0]) >= 0;
+          return '<button type="button" class="nvL" role="checkbox" aria-checked="' + on + '" data-q="' + x[0] + '"><span class="nvTx"><b>' + esc(x[1]) + '</b></span><i class="reuCk' + (on ? ' on' : '') + '" aria-hidden="true"></i></button>';
+        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>Abrir' + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
+        [].forEach.call(c.querySelectorAll('[data-q]'), function (b) { b.onclick = function () { var q = b.dataset.q, i = marca.indexOf(q); if (i >= 0) marca.splice(i, 1); else marca.push(q); desenha(); }; });
+        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; S.reuQuem = marca.slice(); saveSoon(); api.fecha(); reuAbre(marca); };
+      };
+      desenha();
+    } });
+  };
+  function reuAbre(marca) {
+    tvNovaSala(marca);
+    REU.sala = { ate: tvHora(TV.vence), quem: {}, chama: marca.slice() };   // na versão real a sala da nuvem diz quem já chegou
+    render();
+  }
+  ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
+  ACT.esbAbre = function (id) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; };
+  ACT.esbSair = function () { location.href = CANAL.atualiza + 'index.html#reuniao'; };   // o voltar da 1ª tela do esboço (99c)
+  // A DECISÃO (aprovada 02/12 v3, sem mudança): janela de baixo — Aprovar · Pedir ajuste (etapa "‹ Decidir"); Aprovar + "Desfazer"
+  ACT.esbDecide = function () {
+    var e = REU.aberto;
+    lfJanela({ titulo: e.nome, mudou: function () { var t = document.getElementById('esbTx'); return !!(t && t.value.trim()); },
+      monta: function (c, api) {
+        var decidir = function () {
+          c.innerHTML = '<div class="col esbJn"><div class="hint">' + esc(e.onde) + ' · desde ' + esc(e.desde) + '</div>' +
+            '<button type="button" class="go" id="esbOk">Aprovar</button><button type="button" class="mini" id="esbAj">Pedir ajuste</button></div>';
+          c.querySelector('#esbOk').onclick = function () { api.fecha(); reuAprova(e); };
+          c.querySelector('#esbAj').onclick = ajuste;
+        };
+        var ajuste = function () {
+          c.innerHTML = '<div class="col esbJn"><button type="button" class="esbVolta" id="esbVo">‹ Decidir</button>' +
+            '<textarea class="in" id="esbTx" rows="4" placeholder="O que mudar? Ex.: o título mais perto da foto"></textarea><button type="button" class="go" id="esbEnvia">Enviar</button></div>';
+          c.querySelector('#esbVo').onclick = decidir;
+          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; reuGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado'); };
+        };
+        decidir();
+      } });
+  };
+  function reuAprova(e) {
+    reuGrava({ id: e.id, aprovado: Date.now() });
+    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { reuGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita'); } });
+  }
+  // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a NUVEM
+  function reuGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }
+  // A CONVERSA é a do laboratório (src/nucleo/teste-ao-vivo.js, tvConversa — a mesma sala, as mesmas mensagens): nas telas da
+  // Reunião ela fica PRESA embaixo (só a caixa, sempre à vista); em qualquer outra tela é o botão redondo no canto. Um componente só.
+  // CHAMAR (dono 05/12 17:20): "ESBOCO, vem ver" na conversa → a sessão entra e APARECE como uma câmera pequena flutuando na tela do
+  // dono, com a tela DELA ao vivo, sem tirá-lo de onde está. Tocar = ela cresce (a câmera aberta da Reunião); arrastar = muda de
+  // canto; arrastar para fora da tela = dispensa (a sessão volta para a mesa). Vários chamados = câmeras empilhadas.
+  // Quem está "aqui" vem da sala (quem.<SESSÃO>.aqui = true, escrito pela sessão quando atende); dispensar escreve aqui = false (parte 2).
+  function reuChamados() { return reuNaMesa().filter(function (p) { return p.aqui; }); }
+  function reuPip() {
+    // a conversa da MESA: presa embaixo nas telas da Reunião; no escritório de um robô some (lá a conversa é com ele); nas outras, o botão
+    if (typeof TV_CV === 'object' && TV_CV) { TV_CV.doca(S.view === 'reuniao' || S.view === 'reucam'); TV_CV.el.hidden = S.view === 'argus'; }
+    var c = document.getElementById('reuPip'), L = reuTeste() && S.view !== 'reuniao' && S.view !== 'reucam' ? reuChamados() : [];
+    if (!L.length) { if (c) c.remove(); return; }
+    if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }
+    c.innerHTML = L.map(function (p) {
+      return '<button type="button" class="saMon reuMini" data-id="' + p.id + '" aria-label="' + esc(p.nome) + ' está vendo com o senhor — tocar para ampliar">' +
+        '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '') + '</span><span class="saEt"><i></i>' + esc(p.nome) + '</span></button>';
+    }).join('');
+  }
+  function reuArrasta(c) {   // um dedo só: tocar = ampliar · arrastar = mudar de canto · para fora = dispensar
+    var ini = null;
+    c.addEventListener('pointerdown', function (ev) {
+      var b = ev.target.closest('.reuMini'); if (!b) return;
+      var r = b.getBoundingClientRect(); ini = { b: b, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0, w: r.width };
+      b.setPointerCapture(ev.pointerId);
+    });
+    c.addEventListener('pointermove', function (ev) {
+      if (!ini) return; ini.dx = ev.clientX - ini.x; ini.dy = ev.clientY - ini.y;
+      ini.b.style.transform = 'translate(' + ini.dx + 'px,' + ini.dy + 'px)';
+    });
+    c.addEventListener('pointerup', function () {
+      if (!ini) return; var b = ini.b, id = b.dataset.id, m = Math.abs(ini.dx) + Math.abs(ini.dy), r = b.getBoundingClientRect(); ini = null;
+      if (m < 8) { b.style.transform = ''; return ACT.reuCam(id); }
+      if (r.right < 24 || r.left > innerWidth - 24) { var q = REU.sala.quem[id]; if (q) q.aqui = false; return reuPip(); }   // para fora = dispensa
+      b.style.transform = ''; c.classList.toggle('esq', r.left + r.width / 2 < innerWidth / 2);   // solta = gruda no canto mais perto
+    });
+  }
+  if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.sala = o; render(); };   // fotos dos esboços e provas
+  reuCarrega();

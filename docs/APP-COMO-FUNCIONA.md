@@ -184,6 +184,12 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## A Mesa / Reunião (só no LaFouch Teste; aprovada 05/12, montável work/esbocos/reuniao/)
+- Arquivos novos: `src/97-reuniao-teste.js` (Início › Reunião, telas `reuniao` e `reucam`, os ponteiros por sessão), `src/nucleo/conversa.js` (a conversa como UM componente, `cvCria`: doca ou botão redondo, painel, caixa com microfone), `src/89c-sala-argus-conversa.js` (a conversa no escritório do Argus: stellaPedidos `conversa`). `html.semBarra` esconde a barra onde o esboço pede; "Ligar laboratório" sai de Ajustes (a mesa abre pela Reunião).
+- Liga só com `CANAL.aoVivo` (a decisão "é teste" fica no canal.js).
+- **Trava (dono 05/12):** o aparelho de SESSÃO (`S.nuvem.equipe`) nunca apaga a base: `apApagaTudo` (97-nuvem-segura.js) só tira o crachá da sessão desse aparelho e volta.
+- O `build.js` pergunta à casa da Stella onde moram as peças do Argus (`work/stella/casa.py robo argus motor js`).
+
 ## Stella passo 3 — o Argus na sala (aprovado 05/12 12:00; montável work/esbocos/stella-passo3/)
 - A linha de Ajustes e o título da janela passam de "Testar com o Claude" para **"Ligar laboratório"** (a família inteira; o mesmo toque).
 - Ao nascer a sala, `tvAvisaArgus(cod, vence)` (`src/nucleo/teste-ao-vivo.js`) cria `stellaPedidos/{id}` com o login do dono, pelo mesmo caminho da tela Vozes: `para:'argus'`, `de:'dono'`, `acao:'sala_entra'`, `ordem`, `estado:'novo'`, `quando` = hora do servidor, `dados:{codigo, vence}` (vence = a mesma hora da sala). O vigia do PC (ESBOCO) entra como ARGUS e responde no chat (o nome em cima, `tvQuem`). Sem o login da nuvem do app, nada é pedido e o laboratório segue como antes.

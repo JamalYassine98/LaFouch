@@ -231,6 +231,9 @@
   };
   // apaga SÓ este aparelho: memória local, fotos e listas grandes. Nuvem e site ficam intactos.
   function apApagaTudo(motivo) {
+    // TRAVA (dono 05/12, Mesa): o aparelho de SESSÃO (S.nuvem.equipe: entrou na sala com o crachá de uma sessão, sem e-mail) NUNCA
+    // apaga a base — a conta dele não é a do dono. Perder o crachá só tira a sessão do aparelho (como o "sair" do laboratório).
+    if (S.nuvem && S.nuvem.equipe) { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); return; }
     if (window.__lfApagando) return;
     window.__lfApagando = true;
     try {

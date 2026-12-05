@@ -3142,7 +3142,8 @@ p.cpE{margin:0 0 8px;font-size:14px}
 html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
 html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
 /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
-html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=voz] .top.logo-top,html[data-view=central] #mainnav,html[data-view=voz] #mainnav,html[data-view=argus] .top.logo-top,html[data-view=argus] #mainnav,html[data-view=argcam] .top.logo-top,html[data-view=argcam] #mainnav,html[data-view=argfotos] .top.logo-top,html[data-view=argfotos] #mainnav{display:none}
+html.semBarra .top.logo-top,html.semBarra #mainnav{display:none}
+html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima da cena (o globo e a mesa da Stella são uma camada só embaixo) */   /* a lista é semBarra() (40-formatos-venda) */
 html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
 html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
 .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
@@ -3206,17 +3207,20 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
 .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
 .tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
+.tvSes{border:0;background:none;color:var(--fg);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}   /* ação em texto, sem caixa (ex.: "Fechar mesa") */
+#canalFaixa.tvSesOn{background:var(--ok);color:var(--bg)}
 .tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
 .tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* o MOUSE do Claude e a CONVERSA no Teste ao vivo (dono 04/12 00:07) — só no LaFouch Teste, só com a sala ligada */
-#tvRato{position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
-#tvRato.on{opacity:1}
-#tvRato.esq b{left:auto;right:16px}
-#tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent-fg) 30%,transparent);border:2px solid var(--accent-fg)}
-#tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--accent-fg);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
-#tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent-fg);animation:tvOnda .5s var(--lux-out) forwards}
+.tvRato{position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
+.tvRato.on{opacity:1}
+.tvRato.esq b{left:auto;right:16px}
+.tvRato{--rato:var(--accent-fg)}.tvRato.argus{--rato:#5cc8ff}   /* o ponteiro do Argus no azul de sempre (o da Stella, dono 05/12 17:31); o das sessões no rosa */
+.tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--rato) 30%,transparent);border:2px solid var(--rato)}
+.tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--rato);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
+.tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--rato);animation:tvOnda .5s var(--lux-out) forwards}
 @keyframes tvOnda{from{transform:scale(1);opacity:1}to{transform:scale(2.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){#tvRato{transition:none}#tvRato.toque i::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.tvRato{transition:none}.tvRato.toque i::after{animation:none}}
 @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
 #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
@@ -3266,24 +3270,60 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .tvB .tvQuem{display:block;font-size:11px;letter-spacing:.06em;color:var(--mut);margin-bottom:2px}   /* Fila 125: a sessão que fala, em cima, pequeno */
 
 /* A CONVERSA DO LABORATÓRIO, refeita (dono 04/12 02:01): fechada = o botão redondo; aberta = o painel de baixo com a caixa dentro */
-#tvConversa .tvBola{position:fixed;right:16px;bottom:calc(var(--chao,0px) + 16px);z-index:9980;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-#tvConversa .tvBola.nova::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
-#tvConversa .tvFundo,#tvConversa .tvPainel{display:none}
-#tvConversa.aberta .tvBola{display:none}
-#tvConversa.aberta .tvFundo{display:block;position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.5)}
-#tvConversa.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--tvTec,0px);z-index:9986;max-height:min(72vh,calc(100vh - var(--tvTec,0px) - 80px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
-#tvConversa .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
-#tvConversa .tvTopo b{font-size:17px}
-#tvConversa .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
-#tvConversa .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}
-#tvConversa .tvB{margin:0;max-width:86%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
-#tvConversa .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
-#tvConversa .tvB.err{color:var(--bad)}
-#tvConversa .tvB small{color:var(--mute);font-size:12px}
-#tvConversa .tvQuem{display:block;font-size:11px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
-#tvConversa .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
-#tvConversa .tvCx{display:flex;align-items:center;gap:8px}
-#tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
-#tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
+.cvz .tvBola{position:fixed;right:16px;bottom:calc(var(--chao,0px) + 16px);z-index:9980;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.cvz .tvBola.nova::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.cvz .tvFundo,.cvz .tvPainel{display:none}
+.cvz.aberta .tvBola{display:none}
+.cvz.aberta .tvFundo{display:block;position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.5)}
+.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--tvTec,0px);z-index:9986;max-height:min(72vh,calc(100vh - var(--tvTec,0px) - 80px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.cvz .tvTopo b{font-size:17px}
+.cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
+.cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}
+.cvz .tvB{margin:0;max-width:86%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
+.cvz .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
+.cvz .tvB.err{color:var(--bad)}
+.cvz .tvB small{color:var(--mute);font-size:12px}
+.cvz .tvQuem{display:block;font-size:11px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
+.cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
+.cvz .tvCx{display:flex;align-items:center;gap:8px}
+.cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
+.cvz input{flex:1;min-width:0;min-height:44px;padding:0 48px 0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.cvMic{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+.cvMic.on{color:var(--bad)}
+.cvz[hidden]{display:none}
+.cvz .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
+/* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
+.reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
+.saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
+.saMon.reuCam .saEt i,.saMon.reuMini .saEt i{background:var(--ok)}
+.saMon.reuCam.vem{opacity:.55;border-color:var(--line)}.saMon.reuCam.vem .saEt i{background:var(--mute)}   /* chamado, ainda não chegou */
+.reuPorta{gap:8px;align-items:stretch;margin:24px 0}.reuFecha{display:block;margin:24px auto 0}
+.reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
+.reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
+.reuJn .ljCorpo{align-items:stretch;text-align:left}
+#v-reuniao,#v-reucam{padding-bottom:80px}   /* o espaço da conversa presa */
+#v-reucam .saCam{height:480px;width:236px;margin-top:16px}
+/* a MESMA conversa do laboratório, presa embaixo nas telas da Reunião (só a caixa); em qualquer outra tela, o botão redondo */
+.cvz.doca:not(.aberta) .tvBola{display:none}
+.cvz.doca:not(.aberta) .tvPainel{display:flex;position:fixed;left:16px;right:16px;bottom:calc(var(--chao) + 8px);z-index:50;padding:8px 0;background:var(--bg)}
+.cvz.doca:not(.aberta) :is(.tvTopo,.tvLista){display:none}
+#v-argus{padding-bottom:80px}   /* o espaço da conversa presa do escritório */
+#saConversa{--accent-fg:#5cc8ff}   /* no escritório do Argus, o azul dele (o enviar e a fala do dono) */
+/* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
+#reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
+#reuPip.esq{right:auto;left:16px}
+.saMon.reuMini{position:relative;top:auto;left:auto;right:auto;width:96px;height:172px;opacity:1;border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.saMon.reuMini .saEt{font-size:11px;padding:2px 6px}
+/* o ponteiro de cada um TAMBÉM nas câmeras: o mesmo desenho (.tvRato), no ponto em que ele está na tela dele, em escala da câmera */
+.saTela .tvRato{position:absolute;transform:scale(.6);transform-origin:0 0;transition:left .46s var(--lux-in),top .46s var(--lux-in);z-index:2}
+.saMon.reuMini .saTela .tvRato b{display:none}
+.saTela .tvRato.on{opacity:1}   /* na câmera ele está sempre à vista: é o que o dono veio ver */
+/* MODO ESBOÇO (aprovado 02/12 v3): a faixa do canal vira "ESBOÇO · nome" em amarelo, com "Decidir ⌃" (toque de 44 px) */
+#canalFaixa.esb{background:var(--warn);color:#1a1405;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
+#canalFaixa.esb button{position:relative;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
+#canalFaixa.esb button::after{content:"";position:absolute;inset:-14px -12px}
+.esbJn{gap:16px;padding:0 16px 16px}.esbJn .hint{margin:0}
+.esbVolta{border:0;background:none;font:inherit;min-height:44px;cursor:pointer;align-self:flex-start;color:var(--fg);padding:0}
 html.tvTrava body{overflow:hidden}
-#tvRato.on:not(.anda){opacity:.5}
+.tvRato.on:not(.anda){opacity:.5}

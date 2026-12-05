@@ -22,7 +22,7 @@
     // (⏻ ao lado do título: Pedidos, Preços); Marca foi para o Marketing; Site, Pedidos do site e Preços saíram daqui.
     AJ_BLOCOS = [
       ['Contas ligadas', ['ig', 'bk', 'sync']],
-      ['Este aparelho', ['imp', 'seg', 'av', 'upd', 'tv']]
+      ['Este aparelho', ['imp', 'seg', 'av', 'upd']]
     ],
     AJ_PADRAO = AJ_BLOCOS.reduce(function (a, b) { return a.concat(b[1]); }, []);
   function ajOrdem() {
