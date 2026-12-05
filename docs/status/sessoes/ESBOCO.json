@@ -1,6 +1,6 @@
 {
  "nome": "ESBOCO",
- "agora": "Projeto S.T.E.L.L.A — passo 1: marcar sem mover os esboços aprovados",
+ "agora": "S.T.E.L.L.A passo 1: marcar os aprovados (sem mover)",
  "arquivos": [
   "work/argus/esbocos"
  ],
@@ -46,5 +46,5 @@
    "r": "Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma"
   }
  ],
- "leu": 1796459457.0565896
+ "leu": 1796466826.4371548
 }

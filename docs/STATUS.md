@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Projeto S.T.E.L.L.A — passo 1: marcar sem mover os esboços aprovados | work/argus/esbocos |
+| ESBOCO | S.T.E.L.L.A passo 1: marcar os aprovados (sem mover) | work/argus/esbocos |
 
 ## Fila
 
