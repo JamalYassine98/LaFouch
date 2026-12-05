@@ -47,3 +47,25 @@ A sala avisa o PC pelo MESMO caminho que a voz já usa (stellaPedidos → ponte 
 - **NUVEM**: o crachá do robô `argus` pode chamar `salaEntra` com o código recebido e escrever mensagens `de:'argus'`; o código nunca é gravado fora da sala nem vai para o projeto.
 - **ESBOCO (work/argus)**: a ponte aceita `sala_entra` e liga o **vigia** (thread do plantão): lê a sala de 1 em 1 s; a cada mensagem do dono responde "recebido" e monta o PACOTE (mensagem + tela em texto + erros do app + log do PC + trechos do índice da memória sobre o assunto); quem lê o pacote é a sessão do Claude, numa chamada só (`espera` que volta no segundo em que chega algo). O vigia sai sozinho quando a sala vence ou para.
 - Enquanto o app não publica: nenhum caminho paralelo (nada de colar o código à mão no PC). O vigia é provado com um pedido `sala_entra` de teste no lafouch-teste.
+
+## Ordem e cuidados (dono 05/12 06:51–06:53)
+- "A STELLA é especial, precisa ser feita com todos os cuidados, não pode ter erros, porque se vier com erros vai nos atrapalhar." Jeito de trabalhar só para ela: a prova escrita antes do código (o que é certo e o que nunca pode acontecer) · um conferidor de fora (sessão nova, juiz interno) · teste no PC de verdade, no laboratório (teste na nuvem não conta como prova) · uma parte por vez, com o ok do dono · backup antes de tocar dados (regra 8) · parar sempre num ponto seguro se os créditos acabarem, nunca pela metade e ligado.
+- O dono DISCORDOU de uma "parte 0 só de segurança": "com a Stella podemos fechar esse vazamento, e é justamente o treinamento perfeito para ela". Ordem:
+  1. Olhos e ouvidos do Argus na sala (índice ✔ 1a, vigia, pacote, tela em texto): só lê e escuta.
+  2. O VAZAMENTO laboratório → produção (defeito de 05/12 06:46) é o PRIMEIRO CASO da Stella e a primeira aula do caderno: o Argus o REPRODUZ no mundo fixo dele (emulador + duas nuvens de mentira, "laboratório" e "produção"), sem tocar no celular do dono nem na base real; a Stella acha na memória como a sincronização foi feita; o Claude e o Opus da Stella acham a causa; o conserto passa pelo APP/NUVEM + juiz + travas; caso inteiro no caderno.
+  3. As mãos do Argus na SALA (o celular do dono) só depois do conserto provado. Até lá: na sala ele olha, lê e escuta; os toques continuam com o Claude.
+- O Argus JÁ TEM MÃOS no mundo fixo (aprovado 02/12, A1: rede só da cópia, resposta de fora invalida); elas continuam como estão. A trava é só para as mãos na sala ao vivo.
+
+## O que não pode ser esquecido (dono 06:51 "não estamos esquecendo nenhum detalhe?")
+1. Segurança antes das mãos na sala (acima).
+2. O Claude só lê o pacote quando está acordado. Numa sessão ele fica numa espera longa que volta quando o dono escreve; a conversa sozinha, sem o Claude, só vem com o cérebro da Stella (parte 3).
+3. PC desligado: o pedido da sala espera; o app mostra "Argus ausente"; o caminho de hoje (o Claude direto) continua.
+4. Quem responde: o Argus só confirma ("recebido") e monta o pacote; uma sessão só responde.
+5. A tela em texto pode ter preços e nomes de clientes: só passa pela nuvem de testes, pelo PC e pelo Claude; nunca vai para o projeto.
+6. A sala vence (55 min): o vigia sai sozinho e entra de novo com o código novo.
+7. A trava do Argus (regra 12e): o vigia ganha provas (escuta, recebido, pacote, saída).
+
+## Pendências que seguem em paralelo (não esquecer)
+- Voz: motor quente parte 1 no PC (Qwen fica na placa); falta medir duas frases seguidas (meta < 1 min no app).
+- APP: tela Vozes não mostra a voz pronta se o dono sai e volta (ler da nuvem ao abrir); "PC desligado" com o PC ligado (a ponte deve escrever stellaMaquinas/pc); o "Deu erro" de 05/12 05:31 (o pedido nem chegou ao PC); view {id}; aba n → Resultados; saída da Mesa; o + redondo do Estúdio.
+- Ideias registradas: vídeo curto no laboratório; robôs vistos ao vivo; acordar as sessões sozinho; troca RAM↔placa provada antes de voltar.
