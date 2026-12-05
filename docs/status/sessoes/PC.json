@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796469826.9659126,
+   "r": "Plantão: provada a causa (não era git preso: o setor stella esperava a pausa; o c92de2c6 veio incompleto) e reiniciado pelo escudinho certo (o aberto era a cópia velha do backup); stella-prova rodou: FALHOU 1/2 por falta do saude.py (prova antes do código)"
+  },
+  {
    "t": 1796352984.7043295,
    "r": "LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524"
   },

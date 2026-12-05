@@ -265,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 08:23 — PC: Plantão: provada a causa (não era git preso: o setor stella esperava a pausa; o c92de2c6 veio incompleto) e reiniciado pelo escudinho certo (o aberto era a cópia velha do backup); stella-prova rodou: FALHOU 1/2 por falta do saude.py (prova antes do código)
 - 05/12 07:38 — ESBOCO: S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC.
 - 04/12 02:16 — NUVEM: Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)
 - 04/12 02:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641
@@ -289,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 20:48 — APP: Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste
 - 03/12 20:02 — PC: Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou
 - 03/12 19:59 — NUVEM: Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada
-- 03/12 19:44 — ESBOCO: Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC.
