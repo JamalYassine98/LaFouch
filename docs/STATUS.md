@@ -233,7 +233,7 @@
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
-- **reuniao** — esboço pronto — esperando o dono (parte 1 de 3)
+- **reuniao** — esboço v2 pronto — esperando o dono
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
 - **sala-argus-2** — IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar

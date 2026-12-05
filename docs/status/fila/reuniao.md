@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono (parte 1 de 3)
-work/esbocos/reuniao/ — o quadrado Esboços (v3 02/12) virou a Reunião: câmeras de quem está na mesa, esboços na mesa, conversa sempre à vista; câmera aberta; montável sobre v654
+esboço v2 pronto — esperando o dono
+work/esbocos/reuniao/ — Reunião + chat único (preso na Reunião, botão nas outras telas) + chamar = câmera pequena flutuando; montável sobre v654
