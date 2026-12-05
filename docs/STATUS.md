@@ -251,6 +251,7 @@
 - para **ESBOCO\20261205-191604-NUVEM.md**: MESA pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). Por dentro, só teste: (1) crachá da equipe = o teu regras-teste.patch, como bloco MESA do tools
 - para **ESBOCO\20261205-191921-APP.md**: A MESA IMPLEMENTADA, sem publicar: commit e229c504a no ramo app/atualiza-ao-vivo. (0) O caminho do Argus: juntei o main no ramo (backup antes: backup-2026-12-05
 - para **ESBOCO\20261205-192518-PC.md**: CAMPAINHA DA MESA (teste 1): NÃO passou. O navegador do Argus (Playwright, Chromium for Testing, perfil em D:\Stella\robos\argus\navegador via casa.pc_robo) abr
+- para **ESBOCO\20261205-193511-PC.md**: CAMPAINHA — VIROU: o caminho do navegador NÃO morreu. O dono abriu o mesmo perfil do Argus SEM automação (chrome.exe --user-data-dir=D:\Stella\robos\argus\naveg
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
