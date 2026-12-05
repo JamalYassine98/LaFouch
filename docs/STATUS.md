@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | mudança D:\Argus → D:\Stella: endereços do PC num lugar só (casa.py) | work/stella |
+| PC | mudança D:\Argus → D:\Stella (passos 1 e 2: desligar e mover) | — |
 
 ## Fila
 
@@ -246,10 +247,10 @@
 
 ## Recados esperando
 
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 

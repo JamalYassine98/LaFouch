@@ -1,6 +1,6 @@
 {
  "nome": "PC",
- "agora": "",
+ "agora": "mudança D:\\Argus → D:\\Stella (passos 1 e 2: desligar e mover)",
  "arquivos": [],
  "ultimas": [
   {
@@ -44,5 +44,5 @@
    "r": "Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou"
   }
  ],
- "leu": 1796479252.552166
+ "leu": 1796488703.0924723
 }
