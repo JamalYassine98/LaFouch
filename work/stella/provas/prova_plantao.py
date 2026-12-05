@@ -17,7 +17,7 @@ O que NUNCA pode acontecer:
  10. Apagar qualquer coisa da caixa além de mover o próprio pedido "religar" para feitos/.
 Uso: python3 prova_plantao.py → "PROVA OK n/n" ou a lista do que falhou."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, sys, json, time, shutil, tempfile, subprocess, importlib
+import os, sys, json, time, shutil, tempfile, subprocess, importlib, importlib.machinery
 sys.dont_write_bytecode = True   # a prova não deixa rastro (__pycache__) no projeto
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = casa.raiz()
 PL = casa.central()
@@ -74,6 +74,93 @@ if S:
     outro = os.path.join(CX, 'pedidos', 'stella-x.json'); json.dump({'setor': 'stella'}, open(outro, 'w'))
     S.escudinho_decide(e, agora, CX)
     caso('10 outros pedidos ficam onde estão', os.path.exists(outro))
+
+    # 11 e 12 · o PLANTÃO de verdade usa a saúde: com a rede caída, a busca volta no prazo e o estado conta; depois, esperando
+    roda = ('import sys, json, importlib.util as U; s = U.spec_from_file_location("plantao_central", %r)\n'   # nome próprio: o motor também tem um plantao.py
+            'PL = U.module_from_spec(s); s.loader.exec_module(PL)\n'
+            'PL.atualiza_argus(); PL.entra("esperando pedidos")\n'
+            'print(json.dumps(json.load(open(PL.os.path.join(PL.CX, "estado.json")))))') % os.path.join(PL, 'plantao.py')
+    amb = dict(os.environ, HOME=T)   # o ~/.argus do PC de verdade nunca é lido nem escrito pela prova
+    def roda_plantao():   # com prazo e matando o grupo todo: um plantão que fica preso reprova, não prende a prova
+        p = subprocess.Popen([sys.executable, '-c', roda], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=amb, cwd=T, start_new_session=True)
+        try: out, _ = p.communicate(timeout=30); return p.returncode, out
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, 9); p.communicate(); return None, ''
+    open(os.path.join(T, 'rede_caida'), 'w').close(); t = time.time()
+    rc, out = roda_plantao()
+    try: est = json.loads(out.strip().splitlines()[-1])
+    except Exception: est = {}
+    caso('11 plantão com rede caída: a busca volta no prazo (%.0f s)' % (time.time() - t), rc == 0)
+    caso('11 plantão com rede caída: o estado diz sem internet, com motivo', est.get('online') is False and bool(est.get('motivo_rede')))
+    caso('12 depois da busca, o estado diz a etapa, desde e prazo', est.get('etapa') == 'esperando pedidos' and est.get('desde') and est.get('prazo'))
+    caso('12 a saúde lida do estado: vivo e esperando', S.saude(est)['vivo'] and S.saude(est)['situacao'] == 'esperando')
+    os.remove(os.path.join(T, 'rede_caida'))
+    rc, out = roda_plantao()
+    try: est = json.loads(out.strip().splitlines()[-1])
+    except Exception: est = {}
+    caso('11 plantão com rede de volta: online e atualizado', est.get('online') is True and est.get('atualizado') is True)
+
+    # 13 · o pedido "religar" é do escudinho: o plantão não o pega como conferência (deixa onde está)
+    CX2 = os.path.join(T, 'caixa13'); os.makedirs(os.path.join(CX2, 'pedidos'))
+    rel = os.path.join(CX2, 'pedidos', 'religar-2.json'); json.dump({'id': 'religar-2', 'religar': True}, open(rel, 'w'))
+    r13 = subprocess.run([sys.executable, '-c', 'import importlib.util as U; s = U.spec_from_file_location("plantao_central", %r)\n'
+                          'PL = U.module_from_spec(s); s.loader.exec_module(PL); PL.uma()' % os.path.join(PL, 'plantao.py')],
+                         capture_output=True, text=True, timeout=60, env=dict(amb, ARGUS_CAIXA=CX2), cwd=T)
+    caso('13 o plantão deixa o pedido religar para o escudinho', r13.returncode == 0 and os.path.exists(rel))
+
+    # 14 · o ESCUDINHO de verdade (icone.pyw, com o Windows de mentira): religa quando a saúde diz travado e atende o pedido religar
+    import types, importlib.util as U
+    ic = U.spec_from_file_location('icone_prova', os.path.join(PL, 'icone.pyw'), loader=importlib.machinery.SourceFileLoader('icone_prova', os.path.join(PL, 'icone.pyw')))
+    I = U.module_from_spec(ic); ic.loader.exec_module(I)
+    CX3 = os.path.join(T, 'caixa14'); os.makedirs(os.path.join(CX3, 'pedidos'))
+    I.CAIXA, I.ESTADO, I.CASA = CX3, os.path.join(CX3, 'estado.json'), T
+    ligou = []
+    class ProcFalso:
+        pid = 1; returncode = None
+        def poll(self): return None
+        def terminate(self): pass
+        def wait(self, *a): return 0
+    I.wsl = lambda comando, **kw: (ligou.append(comando), ProcFalso())[1]
+    I.Junto = lambda: types.SimpleNamespace(poe=lambda p: None)
+    pl = I.Plantao(); pl.liga(); ligou.clear(); pl.desde = time.time() - 600
+    agora = time.time()
+    json.dump(dict(e, vivo=agora, etapa='conferindo o app', desde=agora - 1800, prazo=5400), open(I.ESTADO, 'w'))
+    pl.vigia(); caso('14 escudinho: trabalhando no prazo = não religa', not ligou)
+    json.dump(dict(e, vivo=agora, etapa='buscando o código', desde=agora - 3600, prazo=120), open(I.ESTADO, 'w'))
+    pl.vigia(); caso('14 escudinho: travado (coração batendo) = religa e diz por quê', len(ligou) == 1 and 'prazo' in pl.motivo)
+    caso('14 escudinho: o texto diz travado', 'travado' in pl.texto())
+    ligou.clear(); pl.quedas = []; pl.desde = time.time() - 600   # o pedido chega depois da 1ª batida (recém-ligado, o escudinho espera até 60 s)
+    json.dump(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120), open(I.ESTADO, 'w'))
+    json.dump({'id': 'religar-3', 'religar': True}, open(os.path.join(CX3, 'pedidos', 'religar-3.json'), 'w'))
+    pl.vigia(); caso('14 escudinho: pedido religar = religa', len(ligou) == 1 and os.path.exists(os.path.join(CX3, 'feitos', 'religar-3.json')))
+
+    # 15 · a cópia OFICIAL é uma só (a instalada): qualquer outra não liga o plantão, abre a oficial e anota onde estava
+    OF = os.path.join(T, 'oficial'); os.makedirs(OF); I.CASA = OF
+    for n in ('icone.pyw', 'saude.py'): shutil.copy(os.path.join(PL, n), os.path.join(OF, n))   # a oficial instalada
+    caso('15 a cópia do repositório não é a oficial', not I.oficial())
+    abriu = []
+    caso('15 cópia que não é a oficial = recusa', I.recusa_se_copia(abre=abriu.append) is True)
+    caso('15 a recusa abre a oficial e anota onde a cópia estava', abriu == [os.path.join(OF, 'icone.pyw')]
+         and os.path.abspath(I.__file__) in open(os.path.join(OF, 'recusas.txt'), encoding='utf-8').read())
+    I.__file__ = os.path.join(OF, 'icone.pyw'); abriu.clear()
+    caso('15 a oficial não se recusa', I.oficial() and I.recusa_se_copia(abre=abriu.append) is False and not abriu)
+
+    # 16 · a oficial se atualiza sozinha pelo que o plantão trouxe: nunca código quebrado, nunca no meio de um pedido
+    repo = {n: open(os.path.join(PL, n), 'rb').read() for n in ('icone.pyw', 'saude.py')}
+    ler = lambda n: repo.get(n)
+    caso('16 em dia = nada a trocar', I.novidades(ler) == {})
+    repo['saude.py'] = repo['saude.py'] + b'\n# versao nova\n'
+    caso('16 mudou no repositório = traz a peça nova', list(I.novidades(ler)) == ['saude.py'])
+    quebrado = dict(repo, **{'icone.pyw': b'def x(:\n'})
+    caso('16 código quebrado nunca é instalado', I.novidades(lambda n: quebrado.get(n)) == {})
+    caso('16 faltou uma peça = não troca nada', I.novidades(lambda n: None if n == 'icone.pyw' else repo[n]) == {})
+    trocou = []
+    json.dump(dict(e, vivo=time.time(), fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}), open(I.ESTADO, 'w'))
+    caso('16 no meio de um pedido = espera', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is False and not trocou)
+    json.dump(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, fazendo=None), open(I.ESTADO, 'w'))
+    caso('16 esperando = troca e se reabre', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is True and trocou == [1]
+         and open(os.path.join(OF, 'saude.py'), 'rb').read() == repo['saude.py'])
+    caso('16 depois de trocar, está em dia', I.novidades(ler) == {})
 
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)

@@ -19,12 +19,14 @@ def cfg():
     c = {'caixa': os.path.join(os.path.expanduser('~'), 'argus-caixa'), 'trabalho': os.path.join(os.path.expanduser('~'), '.argus', 'conferir')}
     try: c.update(json.load(open(CFG)))
     except Exception: pass
+    if os.environ.get('ARGUS_CAIXA'): c['caixa'] = os.environ['ARGUS_CAIXA']   # quem roda o plantão pode dar outra caixa (a prova usa)
     return c
 C = cfg(); CX = C['caixa']
 os.environ['ARGUS_PAUSA'] = os.path.join(CX, 'pausa.json')   # o ícone escreve aqui (motor/plantao.py lê)
 os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (itens feitos, olho a olho, progresso) mora na caixa: as sessões e a Sala
                                                                     # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
+sys.path.append(casa.central()); import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
 
@@ -32,6 +34,13 @@ def git(*a, cwd=R): return subprocess.run(['git', '-C', cwd] + list(a), capture_
 
 
 AGORA, _BATE = {'fazendo': None}, threading.Lock()
+ETAPA, REDE = S.etapa('esperando pedidos'), {}   # em que etapa está (e o prazo dela) e como foi a última busca do código
+
+
+def entra(nome):
+    """o plantão entra numa etapa: grava o nome, desde quando e o prazo, e bate na hora. Passou do prazo = a saúde diz travado."""
+    with _BATE: ETAPA.clear(); ETAPA.update(S.etapa(nome))
+    bate()
 
 
 def batida(fazendo=None, extra=None):
@@ -42,7 +51,7 @@ def batida(fazendo=None, extra=None):
 
 def bate():
     with _BATE:
-        e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado()} | AGORA
+        e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado()} | ETAPA | REDE | AGORA
         tmp = os.path.join(CX, '.estado.tmp'); json.dump(e, open(tmp, 'w'), ensure_ascii=False); os.replace(tmp, os.path.join(CX, 'estado.json'))
 
 
@@ -74,9 +83,12 @@ def prepara(commit):
 
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
-    work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = segue com o que tem."""
+    work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
     eu = os.path.abspath(__file__); antes = open(eu, 'rb').read()
-    if git('fetch', '-q', 'origin', 'main').returncode == 0:
+    entra('buscando o código')
+    r = S.busca_codigo(R)   # com prazo: rede caída = desiste e conta por quê (05/12: um fetch sem prazo prendeu o plantão por horas)
+    REDE.clear(); REDE.update({'online': r['online'], 'atualizado': r['atualizado'], 'commit': r['commit'], 'motivo_rede': r['motivo']})
+    if r['atualizado']:
         git('checkout', '-q', 'origin/main', '--', *[p for p, _ in M.PECAS])   # todas as peças do Argus (o kit/sim.py com as letras também)
     ferramentas()
     if open(eu, 'rb').read() != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
@@ -230,6 +242,7 @@ def faz(arq):
     res = {'id': pid, 'pedido': p, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}
     try:
         atualiza_argus()
+        entra({'app': 'conferindo o app', 'site': 'conferindo o site'}.get(setor, setor))
         if setor == 'voz':
             res.update(faz_voz(p, pid, saida)); raise StopIteration
         if setor == 'gesto':
@@ -260,6 +273,7 @@ def uma():
     a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
     vistos = set()
     for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
+        if os.path.basename(arq).startswith('religar'): continue   # o pedido "religar" é do escudinho (saude.escudinho_decide)
         try: pj = json.load(open(arq, encoding='utf-8-sig')); k = chave(pj)
         except Exception: pj, k = {}, None
         if P.pausado(pj.get('setor', 'app')): continue   # pausado para este setor: o pedido espera na caixa
@@ -295,6 +309,6 @@ if __name__ == '__main__':
                     sys.path.insert(0, os.path.join(A, 'motor')); import mundo
                     threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
-        try: batida(); uma()
+        try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)

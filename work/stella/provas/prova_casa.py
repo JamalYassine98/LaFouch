@@ -64,8 +64,8 @@ caso('4 ninguém monta caminho da casa em pedaços: usa a casa (%d: %s)' % (len(
 if not ANTES:
     caso('5/6/8 existe work/stella/casa_antes.json (o retrato de antes)', False)
 else:
-    de = ANTES['commit']; ren = {}
-    for l in git('diff', '--name-status', '-M30%', de).split('\n'):
+    de = ANTES['commit']; ate = ANTES.get('mudanca'); ren = {}   # a mudança tem começo e fim: o trabalho depois dela é livre
+    for l in git('diff', '--name-status', '-M30%', de, *([ate] if ate else [])).split('\n'):
         p = l.split('\t')
         if p and p[0].startswith('R') and len(p) == 3: ren[p[1]] = p[2]
     marca = re.compile(r'casa|raiz|stella|esbocos|robos|central|plantao|ferramenta|work/|os\.path|Path\(|sys\.path|import|D:\\\\|/mnt/d/', re.I)
@@ -73,7 +73,7 @@ else:
     for a, b in ren.items():
         if b == 'work/stella/provas/prova_casa.py': continue   # o conferidor não confere a si mesmo (como na regra 4)
         if not CODIGO.search(b) and not b.endswith(('.md', '.json')): continue
-        velho_txt = git('show', '%s:%s' % (de, a)).split('\n'); novo_txt = (open(os.path.join(RAIZ, b), encoding='utf-8', errors='replace').read() if os.path.exists(os.path.join(RAIZ, b)) else git('show', 'HEAD:' + b)).split('\n')
+        velho_txt = git('show', '%s:%s' % (de, a)).split('\n'); novo_txt = (git('show', '%s:%s' % (ate, b)) if ate else open(os.path.join(RAIZ, b), encoding='utf-8', errors='replace').read()).split('\n')
         import difflib
         for d in difflib.unified_diff(velho_txt, novo_txt, lineterm='', n=0):
             if d[:1] in '+-' and not d.startswith(('+++', '---')) and d[1:].strip() and not marca.search(d): ruins.append('%s: %s' % (b, d[:80]))
