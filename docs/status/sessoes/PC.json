@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796510116.270072,
+   "r": "Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)"
+  },
+  {
    "t": 1796509528.9602177,
    "r": "Campainha da Mesa: navegador do Argus montado (perfil D:\\Stella\\robos\\argus\\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796489611.5002313,
    "r": "mudança passos 1-2: escudinho e plantão desligados; D:\\Argus → D:\\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3"
-  },
-  {
-   "t": 1796486176.657311,
-   "r": "ensaio D:\\Argus→D:\\Stella (só leitura): tabela dos 103 resultados (46 sem mídia, 49 sem robô, 7 Argus, 1 Semp), lista do que aponta para D:\\Argus, venvs ok (só activate/.exe/numba), liveportrait minúsculo funciona; ACHADO: motor quente da voz roda desde 04/12 06:39 do caminho velho work/argus/setor_voz/motor.py (já não existe) e prende qwen-tts\\venv e caixa\\motores\\qwen"
   }
  ],
  "leu": 1796507596.0462546
