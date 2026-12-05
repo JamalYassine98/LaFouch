@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Reunião (o quadrado Esboços virou a mesa): esboço parte 1 | work/esbocos/reuniao |
 
 ## Fila
 

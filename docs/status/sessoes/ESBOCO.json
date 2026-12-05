@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Reunião (o quadrado Esboços virou a mesa): esboço parte 1",
+ "arquivos": [
+  "work/esbocos/reuniao"
+ ],
  "ultimas": [
   {
    "t": 1796501402.4971018,
