@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "passo 5 parte 4: o escudinho se atualiza sozinho e recusa cópias velhas",
- "arquivos": [
-  "work/stella/central/icone.pyw"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796477237.9158564,
+   "r": "passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows."
+  },
   {
    "t": 1796475893.935893,
    "r": "casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo."
@@ -40,10 +42,6 @@
   {
    "t": 1796327764.8830268,
    "r": "OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus."
-  },
-  {
-   "t": 1796319693.5228035,
-   "r": "Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM"
   }
  ],
  "leu": 1796477225.4543636
