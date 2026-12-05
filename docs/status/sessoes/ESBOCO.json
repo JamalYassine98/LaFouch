@@ -1,8 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "melhorias do Argus: diagnóstico com números (esboço)",
+ "agora": "conserto do vigia: número das ordens na regra da sala",
  "arquivos": [
-  "work/esbocos"
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_plantao.py"
  ],
  "ultimas": [
   {
