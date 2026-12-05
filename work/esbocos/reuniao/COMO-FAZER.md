@@ -42,3 +42,13 @@ E a peça da mesa compartilhada (work/esbocos/mesa-compartilhada): o crachá da 
 
 ## Testado (simulador, celular do dono, escuro, letra 1×)
 Hoje × Proposta montados do v654; 7 telas sem erro de página (a mesa aberta = a sala ligada pelo __tvEsboco). NÃO testado: aparelho real, câmeras de verdade, conversa de verdade.
+
+## Mesa parte 4 — a conversa no ESCRITÓRIO do Argus (ESBOCO 05/12 19:1x; desenho já aprovado: a Sala 03/12 14:17 + a caixa única 03/12 08:40)
+- A CONVERSA virou UM COMPONENTE SÓ (`src/nucleo/conversa.js`, cvCria): a da Mesa (tvConversa) e a do escritório usam o mesmo — o
+  mesmo desenho, presa (doca) ou o botão redondo, o painel, a caixa "Fale com …" com o MICROFONE dentro (a fala vira texto, quando o
+  aparelho sabe) e o enviar redondo. O CSS de `#tvConversa` virou `.cvz` (um lugar só); a doca é a classe `.doca`.
+- Na Sala do Argus (`src/89c-sala-argus-conversa.js`): a conversa presa embaixo, no azul dele; enviar = stellaPedidos
+  {para:'argus', acao:'conversa', dados:{texto, lugar:'sala'}}; o app olha o pedido a cada 3 s até 1 min; feito = a fala dele;
+  falhou/PC fora = ele diz isso (nunca mudo). A conversa da Mesa some no escritório (lá a conversa é com ele) — escolha da ESBOCO.
+- Falta ligar: NUVEM aceitar a ação 'conversa' (recado de 05/12). O PC já responde (ponte, prova_plantao caso 21).
+- Fotos: `fotos4.py` → esboco_escritorio_conversa.jpg (Hoje × Proposta × a conversa). A Reunião refeita com o componente: sem erro.
