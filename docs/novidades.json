@@ -1,7 +1,7 @@
 {
- "nome": "5.72.0",
+ "nome": "5.73.0",
  "notas": [
-  "Testar com o Claude: a conversa refeita — um botão redondo no canto abre o painel com a conversa toda, sempre na última mensagem, que sobe com o teclado; o mouse do Claude fica na tela enquanto ele testa."
+  "Ajustes › Ligar laboratório (antes \"Testar com o Claude\"): ao ligar, o Argus entra sozinho na sala e responde no chat."
  ],
- "build": 653
+ "build": 654
 }
