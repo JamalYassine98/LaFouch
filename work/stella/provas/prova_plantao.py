@@ -237,6 +237,24 @@ if S:
     caso('18 o vivo é a hora do servidor (a regra exige)', w['updateTransforms'] == [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]
          and w['update']['name'] == 'projects/p/databases/(default)/documents/stellaMaquinas/pc' and 'updateMask' not in w)
 
+    # 19 · os pedidos de longe da Central (stellaPedidos para o Argus): pausar, retomar e religar viram, na caixa do PC, o MESMO
+    #      que o menu do escudinho faz (a pausa e o pedido religar) — um jeito só; a resposta volta ao celular
+    CX5 = os.path.join(T, 'caixa19'); os.makedirs(os.path.join(CX5, 'pedidos'))
+    caso('19 a ponte pega os pedidos da máquina', {'pausar', 'retomar', 'religar'} <= set(PS.ACOES_DA_PONTE))
+    r = json.loads(PS.atende(CX5, {'acao': 'pausar', '_id': 'p1'}))
+    pz = json.load(open(os.path.join(CX5, 'pausa.json')))
+    caso('19 pausar = a pausa da caixa (a mesma do escudinho)', r.get('pausado') is True and pz.get('ate') is None and 'desde' in pz)
+    I.PAUSA = os.path.join(CX5, 'pausa.json'); caso('19 o escudinho vê a pausa do celular (Continuar)', I.rotulo_pausa() == 'Continuar')
+    r = json.loads(PS.atende(CX5, {'acao': 'retomar', '_id': 'p2'}))
+    caso('19 retomar = tira a pausa', r.get('pausado') is False and not os.path.exists(os.path.join(CX5, 'pausa.json')))
+    r = json.loads(PS.atende(CX5, {'acao': 'religar', '_id': 'p3'}))
+    rel = [f for f in os.listdir(os.path.join(CX5, 'pedidos')) if f.startswith('religar')]
+    caso('19 religar = o pedido religar da caixa (o escudinho religa)', r.get('religar') is True and len(rel) == 1)
+    caso('19 o escudinho aceita esse pedido', S.escudinho_decide(dict(e, vivo=time.time()), time.time(), CX5) == 'religar')
+    try: PS.atende(CX5, {'acao': 'apagar', '_id': 'p4'}); ruim = False
+    except Exception: ruim = True
+    caso('19 ação que não é da máquina = recusa (nunca faz outra coisa)', ruim)
+
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)
 print('PROVA OK %d/%d' % (casos, casos) if not falhas else 'FALHOU %d de %d:\n - ' % (len(falhas), casos) + '\n - '.join(falhas))

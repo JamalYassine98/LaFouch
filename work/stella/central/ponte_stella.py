@@ -1,4 +1,5 @@
-# PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39): o celular pede VOZES pela Central (stellaPedidos, acao voz_gera / voz_ensina);
+# PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39; Central fatia 2, 05/12): conta à Central o estado do PC (stellaMaquinas/pc) e
+# atende os pedidos da MÁQUINA (pausar, retomar, religar — o mesmo que o menu do escudinho). E o celular pede VOZES pela Central (stellaPedidos, acao voz_gera / voz_ensina);
 # esta ponte, dentro do plantão do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da NUVEM 04/12 00:35,
 # sem chave guardada: a prova de quem é vem do login do dono no gcloud do Windows), põe cada um na CAIXA LOCAL (o mesmo caminho do
 # VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
@@ -56,7 +57,7 @@ def novos(robo, tok):
     for d in _http('POST', FS + ':runQuery', q, tok):
         if 'document' in d:
             doc = d['document']; f = {k: _v(x) for k, x in doc.get('fields', {}).items()}
-            if f.get('acao') in ('voz_gera', 'voz_ensina'): f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; out.append(f)
+            if f.get('acao') in ACOES_DA_PONTE: f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; out.append(f)
     return out
 
 
@@ -122,6 +123,27 @@ def conta_maquina(CX, log, manda=None, fs=FS):
     json.dump({'chave': chave, 'quando': time.time(), 'contou': c}, open(reg, 'w', encoding='utf-8'), ensure_ascii=False)
     if ult.get('chave') != chave: log('Central: %s%s' % (s['situacao'], ' · ' + s['motivo'] if s['motivo'] else ''))
     return True
+
+
+# os pedidos de longe que a ponte atende: as VOZES e os da MÁQUINA (Central, dono 05/12): pausar, retomar e religar viram na caixa
+# do PC o MESMO que o menu do escudinho faz (a pausa da caixa; o pedido religar, que o escudinho atende) — um jeito só
+ACOES_MAQUINA = ('pausar', 'retomar', 'religar')
+ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA
+
+
+def atende(CX, doc):
+    """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
+    a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
+    if a == 'pausar':
+        json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
+    if a == 'retomar':
+        if os.path.exists(pausa): os.remove(pausa)
+        return json.dumps({'pausado': False})
+    if a == 'religar':
+        pid = 'religar-central-' + str(doc.get('_id', int(time.time())))
+        json.dump({'id': pid, 'religar': True, 'pedido_por': 'dono (Central)'}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'))
+        return json.dumps({'religar': True})
+    raise ValueError('a ponte não faz "%s" pela máquina' % a)
 
 
 def caixa_local(CX, p, espera=1500):
@@ -210,7 +232,8 @@ def ciclo(CX, ff, log):
                 for doc in novos(robo, tok):
                     responde(doc, 'recebido', None, tok); log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:
-                        res = gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc)
+                        res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else
+                               gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
                         responde(doc, 'feito', res, cracha(robo))
                     except Exception as e:
                         responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo)); log('ponte falhou: %s' % e)
