@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Argus parte 1a: nunca cair, anotar na hora, enfeite não derruba | work/stella/robos/argus |
+| ESBOCO | cérebro da Stella: a escada vai para work/stella/cerebro; o Argus pede a ela | work/stella |
 
 ## Fila
 
