@@ -1,4 +1,5 @@
-"""ÍNDICE DA MEMÓRIA DA STELLA (Colmeia Stella, parte 1 — aprovado pelo dono 05/12 06:47).
+"""ÍNDICE DA MEMÓRIA DA STELLA (S.T.E.L.L.A passo 1 — dono 05/12). Mora em work/stella/: a Stella é o sistema e APONTA para o
+Argus (work/argus, o setor dela, que fica onde está); a Stella fica com a central, o escudinho (dono 05/12 07:45).
 O conhecimento base dos robôs é o MESMO que o Claude lê no começo de cada sessão: CLAUDE.md, docs/ (memória, lista viva,
 mapa do app, como-funciona, atlas, status) e as provas do Argus. São ~2,9 MB: grande demais para ler inteiro a cada
 pergunta, então o índice parte tudo em trechos e acha os certos (BM25, sem dependência, roda em qualquer máquina).
@@ -9,7 +10,7 @@ O QUE VALE (passo 1.2, dono 05/12 07:37): o mapa (docs/APP-MAPA.md) é a única 
 Então, entre os achados que importam (nota ≥ metade da melhor), a linha do mapa vem primeiro; e um esboço que o mapa
 não cita vem com o aviso "não está no mapa" (pode estar superado — abrir e conferir, nunca apagar por isso)."""
 import os, re, sys, json, math, glob, hashlib
-AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(AQUI)))
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))   # work/stella → raiz do projeto
 ONDE = os.path.join(os.path.expanduser('~'), '.stella'); os.makedirs(ONDE, exist_ok=True)
 ARQ = os.path.join(ONDE, 'indice.json')
 FONTES = ['CLAUDE.md', 'docs/*.md', 'work/argus/*/provas/**/*.json', 'work/argus/*/provas/**/*.md', 'work/argus/esbocos/*/ESBOCO.md',

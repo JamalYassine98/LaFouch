@@ -208,6 +208,19 @@ def faz_gesto(p, pid, saida):
     return r
 
 
+def faz_stella(saida):
+    """Pedido da STELLA (dono 05/12 07:39–07:49): roda as provas dela (work/stella/prova_*.py) aqui no PC, pelo código que o
+    plantão acabou de trazer. A Stella é o sistema e aponta para o Argus; o pedido é do plantão, não de um setor do Argus."""
+    t = time.time(); provas = []
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        for pr in sorted(glob.glob(os.path.join(R, 'work', 'stella', 'prova_*.py'))):
+            r = subprocess.run([sys.executable, pr], capture_output=True, text=True, timeout=600, cwd=R)
+            log.write(r.stdout + r.stderr); provas.append({'nome': os.path.basename(pr), 'saiu': r.returncode, 'saida': (r.stdout + r.stderr)[-1500:]})
+    ok = bool(provas) and all(x['saiu'] == 0 for x in provas)
+    return {'estado': 'PROVAS OK' if ok else ('FALHOU' if provas else 'não rodou'), 'provas': provas, 'pc': socket.gethostname(),
+            'minutos': round((time.time() - t) / 60, 1)}
+
+
 def faz(arq):
     p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: aceita arquivo com BOM (o ícone antigo, de PowerShell, escrevia assim)
     pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
@@ -220,6 +233,8 @@ def faz(arq):
             res.update(faz_voz(p, pid, saida)); raise StopIteration
         if setor == 'gesto':
             res.update(faz_gesto(p, pid, saida)); raise StopIteration
+        if setor == 'stella':
+            res.update(faz_stella(saida)); raise StopIteration
         d, c = prepara(p.get('commit') or 'origin/main'); res['commit'] = c
         res.update(M.roda_porta(d, setor, modo, saida, env={'ARGUS_PAUSA': os.environ['ARGUS_PAUSA']}))
         if P.pausado(): res['estado'] = 'pausado'

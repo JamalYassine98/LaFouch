@@ -17,6 +17,7 @@ O que NUNCA pode acontecer:
  10. Apagar qualquer coisa da caixa além de mover o próprio pedido "religar" para feitos/.
 Uso: python3 prova_plantao.py → "PROVA OK n/n" ou a lista do que falhou."""
 import os, sys, json, time, shutil, tempfile, subprocess, importlib
+sys.dont_write_bytecode = True   # a prova não deixa rastro (__pycache__) no projeto
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
 PL = os.path.join(RAIZ, 'work', 'argus', 'plantao')
 casos, falhas = 0, []
@@ -24,7 +25,7 @@ def caso(nome, ok):
     global casos; casos += 1
     if not ok: falhas.append(nome)
 
-def git_sujo(): return subprocess.run(['git', '-C', RAIZ, 'status', '--porcelain', '--', 'work/argus', 'work/stella'], capture_output=True, text=True).stdout
+def git_sujo(): return ''.join(l for l in subprocess.run(['git', '-C', RAIZ, 'status', '--porcelain', '--', 'work/argus', 'work/stella'], capture_output=True, text=True).stdout.splitlines(True) if '__pycache__' not in l)
 antes = git_sujo()
 
 # um mundo de mentira: caixa própria, um "git" falso no PATH que dorme (rede caída) ou responde (rede ok); nada de rede de verdade
