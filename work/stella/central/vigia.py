@@ -1,0 +1,66 @@
+"""O VIGIA DA SALA (Stella passo 3, aprovado pelo dono 05/12 12:00; esboço work/esbocos/stella-passo3/ESBOCO.md).
+O dono liga o laboratório → o app manda o pedido sala_entra (com o código) → a ponte do PC liga este vigia, que entra na sala como
+ARGUS (o crachá é o nome: ninguém fala com o nome de outro), diz que entrou e responde NA HORA cada mensagem nova do dono, com a tela
+que vê; guarda o pacote (a mensagem + a tela) na caixa do PC para as sessões do Claude, que chegam quando acordam. Só olha e fala:
+as mãos na sala esperam o vazamento fechado (passo 5). Sai quando a sala para ou vence."""
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+import os, json, time, threading
+sys.path.append(casa.robo('argus', 'setor_app'))
+QUEM = 'ARGUS'
+ATIVO = {}   # código → a linha do vigia que roda nesta ponte
+
+
+def abre_sala(codigo):
+    import ao_vivo as A
+    return A.SalaNuvem(codigo, sessao=QUEM)
+
+
+def _tela(S, n, prazo=8):
+    """a tela que o celular mostra agora, em texto (a "coleta retrato" do laboratório): (nome, [textos de cima para baixo])."""
+    try:
+        S.manda(n, {'faz': 'coleta', 'modo': 'retrato'}); t = time.time(); r = None
+        while time.time() - t < prazo:
+            r = S.resposta(n)
+            if r: break
+            time.sleep(0.5)
+    except BaseException: return None, []
+    if not r: return None, []
+    ps = (r.get('coleta') or {}).get('pecas') or []
+    tx = [p['texto'].strip() for p in sorted(ps, key=lambda p: (p.get('caixa') or [0, 0])[1]) if (p.get('texto') or '').strip() and not p.get('fixo')]
+    return r.get('tela'), tx[:6]
+
+
+def _frase(tela, tx):
+    if not tela and not tx: return 'a tela (não consegui ler agora)'
+    return 'a tela %s' % (tela or '?') + (' (%s)' % ' · '.join(tx[:3]) if tx else '')
+
+
+def vigia(S, CX, log, vence, dorme=time.sleep):
+    """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si)."""
+    if time.time() >= vence: return
+    pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
+    bat, pac = os.path.join(pasta, 'vigia.json'), os.path.join(pasta, 'pacote.jsonl')
+    S.entra()
+    visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
+    S.fala('Entrei. Estou olhando a tela.'); log('vigia: entrou na sala')
+    n = int(time.time()) % 10 ** 6   # as ordens do Argus nunca repetem número, nem se o vigia religar na mesma sala
+    while time.time() < vence:
+        try:
+            if (S.sala() or {}).get('estado') != 'ligada': break
+            for m in sorted((m for m in S.mensagens() if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
+                visto = m['em']; n += 1; tela, tx = _tela(S, n)
+                S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
+                with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': tela, 'textos': tx}, ensure_ascii=False) + '\n')
+            json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
+        except SystemExit as e:   # a sala fechou para o Argus (desligada, vencida ou sem permissão): sai
+            log('vigia: %s' % str(e)[:200]); break
+        dorme(1)
+    log('vigia: saiu da sala')
+
+
+def liga(codigo, vence, CX, log=None):
+    """liga o vigia numa linha própria (dentro do plantão do PC)."""
+    def registra(t):
+        try: open(os.path.join(CX, 'sala', 'vigia.log'), 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + t + '\n')
+        except Exception: pass
+    th = threading.Thread(target=vigia, args=(abre_sala(codigo), CX, log or registra, vence), daemon=True); th.start(); ATIVO[codigo] = th

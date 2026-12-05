@@ -256,6 +256,46 @@ if S:
     except Exception: ruim = True
     caso('19 ação que não é da máquina = recusa (nunca faz outra coisa)', ruim)
 
+    # 20 · o VIGIA da sala (Stella passo 3, aprovado 05/12 12:00): o Argus entra pelo pedido sala_entra, diz que entrou, responde NA HORA
+    #      só as mensagens novas do dono (com a tela que vê), guarda o pacote para as sessões, sai quando a sala acaba, e há um vigia só
+    import vigia as V
+    class SalaFalsa:
+        def __init__(s): s.sessao = 'ARGUS'; s.ditas = []; s.msgs = [{'de': 'dono', 'texto': 'velha', 'em': '2026-12-05T10:00:00.000Z'}]; s.estado = 'ligada'; s.n = 0; s.entrou = False
+        def entra(s): s.entrou = True
+        def sala(s): return {'estado': s.estado}
+        def fala(s, texto): s.ditas.append(texto)
+        def mensagens(s): return list(s.msgs)
+        def manda(s, n, ordem): s.n = n
+        def resposta(s, n): return {'tela': 'voz', 'coleta': {'pecas': [{'texto': 'Vozes', 'caixa': [24, 66, 80, 30]}, {'texto': 'procurando o PC…', 'caixa': [24, 265, 200, 20]}]}}
+    caso('20 o vigia entra com o nome do Argus (nunca outro)', V.abre_sala('123456').sessao == 'ARGUS')
+    CX6 = os.path.join(T, 'caixa20'); os.makedirs(CX6)
+    sf = SalaFalsa(); voltas = []
+    def dorme(_s):
+        voltas.append(1)
+        if len(voltas) == 2: sf.msgs.append({'de': 'dono', 'texto': 'Argus, está me ouvindo?', 'em': '2026-12-05T15:00:01.000Z'})
+        if len(voltas) == 3: sf.msgs.append({'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'oi', 'em': '2026-12-05T15:00:02.000Z'})
+        if len(voltas) == 5: sf.estado = 'parada'
+    V.vigia(sf, CX6, lambda t: None, vence=time.time() + 600, dorme=dorme)
+    caso('20 entra e diz que entrou', sf.entrou and sf.ditas and 'Entrei' in sf.ditas[0])
+    caso('20 não responde mensagem velha (de antes de entrar)', not any('velha' in d for d in sf.ditas))
+    caso('20 responde na hora a mensagem nova do dono, com a tela que vê', any('está me ouvindo' in d and 'Vozes' in d for d in sf.ditas))
+    caso('20 não responde as sessões (só o dono)', sum(1 for d in sf.ditas if 'Recebido' in d) == 1)
+    caso('20 sai quando a sala para', len(voltas) == 5)
+    pac = os.path.join(CX6, 'sala', 'pacote.jsonl')
+    caso('20 guarda o pacote (a mensagem e a tela) para as sessões', os.path.exists(pac) and 'está me ouvindo' in open(pac, encoding='utf-8').read())
+    caso('20 cada fala cabe no chat (≤ 500)', all(len(d) <= 500 for d in sf.ditas))
+    sf2 = SalaFalsa(); v2 = []
+    V.vigia(sf2, CX6, lambda t: None, vence=time.time() - 1, dorme=lambda s: v2.append(1))
+    caso('20 sala vencida = sai sem ficar rodando', len(v2) == 0)
+    # um vigia só: o pedido sala_entra liga o vigia uma vez; com a batida dele viva, outro pedido não liga um segundo
+    ligou = []
+    V.ATIVO.clear()
+    r1 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's1', 'dados': {'codigo': '123456', 'vence': time.time() + 600}}, liga=lambda *a: ligou.append(a)))
+    json.dump({'codigo': '123456', 'batida': time.time()}, open(os.path.join(CX6, 'sala', 'vigia.json'), 'w'))
+    r2 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's2', 'dados': {'codigo': '123456', 'vence': time.time() + 600}}, liga=lambda *a: ligou.append(a)))
+    caso('20 sala_entra liga o vigia uma vez só', len(ligou) == 1 and r1.get('vigia') == 'ligado' and r2.get('vigia') == 'já estava')
+    caso('20 sala_entra é ação da ponte', 'sala_entra' in PS.ACOES_DA_PONTE)
+
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)
 print('PROVA OK %d/%d' % (casos, casos) if not falhas else 'FALHOU %d de %d:\n - ' % (len(falhas), casos) + '\n - '.join(falhas))

@@ -46,6 +46,8 @@ def _v(x):   # valor do Firestore REST → python
     if 'booleanValue' in x: return x['booleanValue']
     if 'arrayValue' in x: return [_v(y) for y in x['arrayValue'].get('values', [])]
     if 'mapValue' in x: return {k: _v(y) for k, y in x['mapValue'].get('fields', {}).items()}
+    if 'timestampValue' in x:   # → segundos (a hora em que a sala vence, por exemplo)
+        import calendar; s = x['timestampValue']; return calendar.timegm(time.strptime(s[:19], '%Y-%m-%dT%H:%M:%S')) + float('0' + s[19:].rstrip('Z')[:4] if s[19:20] == '.' else 0)
     return None
 
 
@@ -127,13 +129,25 @@ def conta_maquina(CX, log, manda=None, fs=FS):
 
 # os pedidos de longe que a ponte atende: as VOZES e os da MÁQUINA (Central, dono 05/12): pausar, retomar e religar viram na caixa
 # do PC o MESMO que o menu do escudinho faz (a pausa da caixa; o pedido religar, que o escudinho atende) — um jeito só
-ACOES_MAQUINA = ('pausar', 'retomar', 'religar')
+ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o laboratório ligou → o vigia do Argus entra (passo 3)
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA
 
 
-def atende(CX, doc):
+def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
+    if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
+        d = doc.get('dados') or {}; cod, vence = str(d.get('codigo', '')), float(d.get('vence') or 0)
+        if not (cod.isdigit() and len(cod) == 6) or vence <= time.time(): raise ValueError('sala_entra sem código válido ou já vencida')
+        pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = os.path.join(pasta, 'vigia.json')
+        try: b = json.load(open(bat, encoding='utf-8'))
+        except Exception: b = {}
+        if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
+        json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
+        if liga: liga(cod, vence, CX)
+        else:
+            import vigia; vigia.liga(cod, vence, CX)
+        return json.dumps({'vigia': 'ligado'})
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
     if a == 'retomar':

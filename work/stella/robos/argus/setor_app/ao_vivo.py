@@ -107,6 +107,9 @@ class SalaNuvem:
     def resposta(self, n):
         j = self._pede('GET', self._doc('/respostas/' + self._id(n)))
         return {k: _py(v) for k, v in j['fields'].items()} if j else None
+    def mensagens(self):   # o chat da sala (Fale com o Claude), em ordem: [{de, sessao, texto, em}] — o vigia e as sessões leem aqui
+        j = self._pede('GET', self._doc('/mensagens?pageSize=300&orderBy=em')) or {}
+        return [{k: _py(v) for k, v in d.get('fields', {}).items()} for d in j.get('documents', [])]
 
 
 class SalaMemoria:
@@ -119,6 +122,7 @@ class SalaMemoria:
     def sala(self): return {'estado': self.estado, 'versao': 'mentira'}
     def manda(self, n, ordem): self.R[n] = self.aparelho(dict(ordem, n=n))
     def resposta(self, n): return self.R.get(n)
+    def mensagens(self): return []
 
 
 # ── a conversa: manda cada ordem, espera a resposta dela, para se o dono parar ──
