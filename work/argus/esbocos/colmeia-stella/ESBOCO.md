@@ -122,3 +122,4 @@ RESPOSTAS DO DONO (07:19):
 - F3 → explicação pedida (voz em paralelo).
 - F4 → "fica pra depois" (as sessões entrarem sozinhas).
 - F5 → "o Argus e você consertam": a proteção da base real é trabalho conjunto Argus + Claude.
+- F3 → a VOZ fica para depois (dono 07:20: "é enfeite, não é o que precisamos agora").
