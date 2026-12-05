@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa: crachá da equipe na sincronização + chama no sala_entra + ação conversa (só teste, por dentro, sem publicar)",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "firestore.rules",
+  "functions/stella.js"
+ ],
  "ultimas": [
   {
    "t": 1796485438.5915482,

@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Mesa parte 3: medir as mãos do Argus (hoje × aparelho dele) | work/esbocos/reuniao |
+| NUVEM | Mesa: crachá da equipe na sincronização + chama no sala_entra + ação conversa (só teste, por dentro, sem publicar) | tools/regras-teste.py, firestore.rules, functions/stella.js |
 
 ## Fila
 
