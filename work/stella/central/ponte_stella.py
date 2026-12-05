@@ -135,21 +135,56 @@ ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Me
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
 
-def atende(CX, doc, liga=None):
+# MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): o dono abre a mesa e marca quem vem → o sala_entra traz
+# 'chama' → o Argus toca o PORTEIRO da Mesa (uma tarefa na nuvem do Claude) pela API oficial; o porteiro acorda a campainha de cada
+# sessão marcada. A chave do porteiro só toca o porteiro e mora só no PC (variável ARGUS_PORTEIRO_CHAVE do Windows, que o WSLENV traz
+# ao Ubuntu — regra 22: nunca no projeto). Abrir a mesa É a autorização do dono para acordar quem ele marcou (regra 23).
+PORTEIRO = 'https://api.anthropic.com/v1/claude_code/routines/trig_012cQDRncshvqx3waLXJRpDh/fire'
+SESSOES_DA_MESA = ('ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS')   # as das regras (firestore.rules chama.hasOnly), menos o ARGUS: ele já está aqui
+
+
+def toca_porteiro(nomes, chave=None):
+    """um toque no porteiro com 'chama: ESBOCO, APP' → devolve o endereço da sessão que o porteiro abriu"""
+    chave = chave or os.environ.get('ARGUS_PORTEIRO_CHAVE', '').strip()
+    if not chave: raise RuntimeError('sem a chave do porteiro no PC (ARGUS_PORTEIRO_CHAVE)')
+    r = _http('POST', PORTEIRO, {'text': 'chama: ' + ', '.join(nomes)}, chave,
+              {'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'User-Agent': 'LaFouch-Argus/1.0'})
+    return r.get('claude_code_session_url') or r.get('claude_code_session_id') or 'tocou'
+
+
+def chama_sessoes(pasta, cod, chama, toca=None):
+    """um toque por sala: quem já foi chamado nesta sala não é chamado de novo (o pedido pode chegar duas vezes); nomes fora da lista saem"""
+    nomes = [n for n in SESSOES_DA_MESA if n in {str(x).strip().upper() for x in (chama or [])}]
+    if not nomes: return None
+    reg = os.path.join(pasta, 'porteiro.json')
+    try: r = json.load(open(reg, encoding='utf-8'))
+    except Exception: r = {}
+    ja = set(r.get('chamou', [])) if r.get('codigo') == cod else set()
+    novos = [n for n in nomes if n not in ja]
+    if not novos: return 'já chamados: ' + ', '.join(nomes)
+    try: onde = (toca or toca_porteiro)(novos)
+    except Exception as e: return 'não tocou: %s' % str(e)[:200]
+    json.dump({'codigo': cod, 'chamou': sorted(ja | set(novos)), 'quando': time.time(), 'sessao': onde}, open(reg, 'w', encoding='utf-8'), ensure_ascii=False)
+    return 'tocou: ' + ', '.join(novos)
+
+
+def atende(CX, doc, liga=None, toca=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
         d = doc.get('dados') or {}; cod, vence = str(d.get('codigo', '')), float(d.get('vence') or 0)
         if not (cod.isdigit() and len(cod) == 6) or vence <= time.time(): raise ValueError('sala_entra sem código válido ou já vencida')
         pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = os.path.join(pasta, 'vigia.json')
+        porteiro = chama_sessoes(pasta, cod, d.get('chama'), toca)   # o porteiro toca mesmo com o vigia já na sala (o dono pode marcar mais gente)
+        extra = {'porteiro': porteiro} if porteiro else {}
         try: b = json.load(open(bat, encoding='utf-8'))
         except Exception: b = {}
-        if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
+        if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava', **extra}, ensure_ascii=False)
         json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
         if liga: liga(cod, vence, CX)
         else:
             import vigia; vigia.liga(cod, vence, CX)
-        return json.dumps({'vigia': 'ligado'})
+        return json.dumps({'vigia': 'ligado', **extra}, ensure_ascii=False)
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
     if a == 'retomar':
