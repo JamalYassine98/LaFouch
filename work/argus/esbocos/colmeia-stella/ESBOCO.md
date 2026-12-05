@@ -69,3 +69,11 @@ A sala avisa o PC pelo MESMO caminho que a voz já usa (stellaPedidos → ponte 
 - Voz: motor quente parte 1 no PC (Qwen fica na placa); falta medir duas frases seguidas (meta < 1 min no app).
 - APP: tela Vozes não mostra a voz pronta se o dono sai e volta (ler da nuvem ao abrir); "PC desligado" com o PC ligado (a ponte deve escrever stellaMaquinas/pc); o "Deu erro" de 05/12 05:31 (o pedido nem chegou ao PC); view {id}; aba n → Resultados; saída da Mesa; o + redondo do Estúdio.
 - Ideias registradas: vídeo curto no laboratório; robôs vistos ao vivo; acordar as sessões sozinho; troca RAM↔placa provada antes de voltar.
+
+## Retrato do começo: a Stella hoje × o aprovado (estudo ao vivo na v653, 05/12 06:56–07:01; dono: "com isso estamos prontos")
+Base de comparação: super patch 04/12 (esboco_voz_central.jpg, que vence o central-pc de 02/12) e a linha da Mesa no APP-MAPA.
+- IGUAL: estrutura da Central (título, contagem, abas Pendências|Máquinas em dois blocos, Ferramentas da Stella › Vozes, fila dos robôs, Últimos estudos); tela Vozes (voltar, título, robôs, frase, Gerar).
+- DIFERENTE: (1) Pendências: "Titan · 3 urgentes" com 1 bolinha vermelha e 3 amarelas; total "4 urgentes" com 1 vermelha — contagem × cor. (2) "Margem da loja em 2,0%": 2ª linha cortada ("…14 di"), fere a L4. (3) "Conferir o caixa" e "Caixa de hoje não bate" com a mesma frase (fechamento de 04/12), e a "de hoje" fala de ontem. (4) "Natal" (Semp) sem ›. (5) Linha da pendência: aprovado = 1 linha + hora à direita; hoje = 2 linhas + ›, sem hora. (6) Máquinas/Vozes: "sem notícia / procurando o PC…" (a ponte não escreve stellaMaquinas/pc). (7) Vozes: o último resultado e o Ensinar somem ao voltar à tela.
+- MÃOS DO CLAUDE NA SALA (casos para a Stella): "aba n" abre a tela errada; "view inicio" = "tela não existe"; a barra de baixo e o "‹ voltar" ficam fora dos tocáveis; "toca" só acha pelo texto INTEIRO e exato (incluindo o "›"); com a conversa aberta, a tela cai pela metade e a leitura mistura conversa e tela.
+- NÃO ESTUDADO ainda: a Mesa da Stella, o escritório de cada robô (Sala do Argus), o Início com a cruz na luz.
+- Achado bom: a "coleta retrato" do laboratório JÁ devolve a tela em texto (peças com texto, posição, cor, letra). É a base pronta da "tela em texto" da parte 1b.
