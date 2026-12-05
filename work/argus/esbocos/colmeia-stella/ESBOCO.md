@@ -107,3 +107,12 @@ PROPOSTAS DA ESBOCO, ESPERANDO O DONO (nada feito):
 IDEIAS (sem esboço):
 - I1. Ligar a sala sem colar código: o app avisa o PC (parte 1b) E as sessões; o dono liga a sala e todos entram. Hoje as outras sessões não entram porque dormem entre os pedidos.
 - I2. Lição para a Stella e o Claude: antes de propor, procurar na memória o que o dono já decidiu.
+
+## O caminho em 7 passos (dono 05/12 07:15–07:16: "não falta nada? se faltar, vamos anotando no caderninho")
+1. Arrumar a casa (P4 esboços velhos fora, P3 índice com o mapa primeiro, P2 índice antes de propor) · 2. Sinal de vida do PC · 3. Olhos e ouvidos do Argus na sala (app avisa o PC, tela em texto, vigia, pacote) · 4. Primeiro caso: o vazamento (reproduzir no mundo fixo, causa, conserto, primeira aula) · 5. Mãos na sala (P1) · 6. Ver o Argus ao vivo e conversar · 7. Cérebro que aprende (escada, caderno, estudo com prova). Depois: escritório do Argus, outros robôs, placa nova. Cuidados em todos.
+FALTAVA (anotado 07:16):
+- F1. TETO DE GASTO MENSAL da escada (Groq/Haiku/Sonnet/Opus e retransmissor de vídeo): o dono ainda não definiu o valor (regra 23). Precisa estar definido antes do passo 7 (e do vídeo fora de casa no passo 6).
+- F2. Os consertos do retrato de hoje: contagem × cor das urgentes, texto cortado, frases repetidas, Natal sem ›, formato da linha da pendência, Vozes que perde o resultado, e FALTAM as caixas "Fale com a Stella…" (Mesa) e "Fale com o Argus…" (sala), aprovadas. Entram junto do passo 3 (o que é sala/conversa) ou como itens da Fila para a APP.
+- F3. A voz também é ferramenta da Stella: o teste do motor quente (2 frases seguidas, meta < 1 min) e o "PC desligado" falso seguem em paralelo (o sinal do passo 2 conserta o segundo).
+- F4. As sessões entrarem sozinhas na sala (ideia I1) junto do passo 3: o mesmo aviso que vai ao PC vai às sessões.
+- F5. Proteção da base REAL antes do passo 4: conferir que a cópia automática da produção existe e está boa (no laboratório aparece "Nenhuma cópia"), para o caso de outro apagão.
