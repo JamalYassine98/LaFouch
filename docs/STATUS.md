@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | passo 5 parte 3: o escudinho usa o sinal de vida (religa no travado; pedido religar) | work/stella/central/icone.pyw |
-| PC | casa da Stella: plantão no caminho novo (work/stella/central) | — |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 10:21 — PC: casa da Stella no PC: Ubuntu igual ao main, node_modules movido, work/argus vazio removido, plantão e escudinho pelo caminho novo (batida ok); 4 provas OK (14/14, 7/7, 12/12, 12/12)
 - 05/12 10:04 — ESBOCO: casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo.
 - 05/12 08:23 — PC: Plantão: provada a causa (não era git preso: o setor stella esperava a pausa; o c92de2c6 veio incompleto) e reiniciado pelo escudinho certo (o aberto era a cópia velha do backup); stella-prova rodou: FALHOU 1/2 por falta do saude.py (prova antes do código)
 - 05/12 07:38 — ESBOCO: S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC.
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 21:11 — APP: v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo
 - 03/12 21:03 — ESBOCO: OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC.
 - 03/12 20:48 — APP: Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste
-- 03/12 20:02 — PC: Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou
