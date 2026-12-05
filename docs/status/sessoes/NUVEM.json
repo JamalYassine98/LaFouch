@@ -1,12 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Mesa: crachá da equipe na sincronização + chama no sala_entra + ação conversa (só teste, por dentro, sem publicar)",
- "arquivos": [
-  "tools/regras-teste.py",
-  "firestore.rules",
-  "functions/stella.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796508966.8285959,
+   "r": "Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono"
+  },
   {
    "t": 1796485438.5915482,
    "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
@@ -42,10 +42,6 @@
   {
    "t": 1796324544.8230908,
    "r": "Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas"
-  },
-  {
-   "t": 1796321462.1588476,
-   "r": "crachá do PC confirmado pela sessão do PC; --include-email anotado"
   }
  ],
  "leu": 1796507587.0093975
