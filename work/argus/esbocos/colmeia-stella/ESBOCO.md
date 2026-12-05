@@ -87,3 +87,11 @@ Base de comparação: super patch 04/12 (esboco_voz_central.jpg, que vence o cen
 - Conversa igual à sala: o dono escreve, o Argus responde ali (cérebro da Stella com a escada; o difícil sobe até o Opus ou chama o Claude).
 - Cuidados: quadros pequenos e só enquanto o dono está olhando (a nuvem de testes tem limite grátis, regra 23); nada de dados reais nos olhos (o mundo fixo já garante).
 - Ordem: usa o mesmo canal da parte 1 (sala + vigia). Vem depois da parte 1 e antes da reforma do escritório.
+
+## Princípio: o PC é o potencializador, a nuvem é a reserva (dono 05/12 07:08–07:09)
+"Pense como um bidirecional: se meu PC está disponível, usa o PC (o potencializador); se não, usa a nuvem."
+- Uma regra só, num lugar só, para TUDO o que a Stella faz: antes de cada trabalho ela olha se o PC está vivo (o sinal do plantão). Se está, o trabalho vai ao PC; se não, à nuvem. Quando o PC volta, o trabalho volta para ele sozinho.
+- Ver o Argus ao vivo: PC ligado → vídeo direto PC → celular (Wi-Fi de casa ou ligação direta tipo videochamada; a nuvem só apresenta os dois). PC desligado → quadros pequenos pela nuvem, só enquanto o dono olha, dentro da cota grátis.
+- Vale também para o cérebro (PC local → Groq/Haiku/... na nuvem), o Argus (A5 no PC → B reserva na nuvem do Google, já aprovado 02/12), o estudo (só no PC; sem PC, espera) e a voz (PC; sem PC, o pedido espera, como hoje).
+- Na nuvem há limites e custo (cota grátis; retransmissor de vídeo em redes fechadas): acima da cota, só com o sim do dono (regra 23).
+- Depende do sinal de vida do PC (hoje a ponte ainda não escreve stellaMaquinas/pc), então esse sinal é peça da parte 1.
