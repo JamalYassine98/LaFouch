@@ -19,6 +19,15 @@ hora e responde "recebido"; as sessões do Claude chegam quando acordam. Na fren
 - Escrever no chat com o nome de outro é RECUSADO pela nuvem (403): o nome vem do crachá — ninguém finge ser o Argus. ✔ (trava boa)
 - Entrar na sala com o nome "ARGUS" é RECUSADO pela porta da sala: "sessão fora da lista" → a NUVEM precisa pôr o Argus na lista.
 
+## O montável (para a APP) — mudanca.patch sobre a v653 (base.txt = 97d0906daf, ramo app/atualiza-ao-vivo)
+- src/96-ajustes.js: a linha "Testar com o Claude" → "Ligar laboratório" · src/nucleo/teste-ao-vivo.js: o título da janela igual
+  ("Ligar laboratório", família inteira) e tvAvisaArgus(cod, vence) chamado quando a sala nasce: o pedido sala_entra para o Argus
+  pelo mesmo caminho da tela Vozes; sem o login da nuvem do app, nada muda (o laboratório segue; só o Argus não entra sozinho).
+- Foto Hoje × Proposta: esboco_ajustes_ligar_laboratorio.png (só o nome muda; o resto idêntico). A janela não foi fotografada:
+  abri-la desligada cria uma sala de verdade (o mundo fixo barra) — o título é o mesmo texto da linha.
+- ATENÇÃO (dono, 05/12): o pedido ao Argus precisa do login da nuvem do app (Ajustes › Cópias e nuvem) no LaFouch Teste; no celular
+  do dono ele parece desligado (tela Vozes em "procurando o PC…") — entrar nele uma vez, quando sair da Stella.
+
 ## Quem faz o quê (um jeito só: o mesmo caminho da voz — opção B do dono 05/12 06:50)
 1. **NUVEM**
    - a porta da sala (salaEntra) aceita "ARGUS" na lista das sessões;

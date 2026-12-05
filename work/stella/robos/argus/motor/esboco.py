@@ -14,11 +14,22 @@ def prepara(id_, base=None):
     if base is None: base = open(bf).read().strip() if os.path.exists(bf) else subprocess.run(['git', '-C', R, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     open(bf, 'w').write(base + '\n')
     return _monta('/tmp/argus_esboco_' + id_, base, os.path.join(d, 'mudanca.patch'))
+JS_DO_ARGUS = ('work/stella/robos/argus/motor/js', 'work/argus/motor/js')   # a casa da Stella (05/12) e o de antes dela [endereço de antes da casa]
+
+
+def js_do_argus(base):
+    """a pasta motor/js do Argus como o commit 'base' a tem: um commit de antes da casa da Stella (05/12) a tem no endereço velho,
+    e o build.js dele a procura lá — a cópia leva a pasta no MESMO endereço do commit, nunca no de hoje. [] = o commit não tem."""
+    for p in JS_DO_ARGUS:
+        if subprocess.run(['git', '-C', R, 'cat-file', '-e', base + ':' + p], capture_output=True).returncode == 0: return [p]
+    return []
+
+
 def _monta(c, base, patch=None):
     """A cópia do app num commit (com a mudança, se houver), montada com o mesmo build.js do app de verdade e do APK."""
     shutil.rmtree(c, ignore_errors=True); os.makedirs(c)
-    # o build.js da v644 em diante embute o Argus (work/stella/robos/argus/motor/js) no pacote do teste: a cópia leva essa pasta quando o commit a tem
-    extra = ['work/stella/robos/argus/motor/js'] if subprocess.run(['git', '-C', R, 'cat-file', '-e', base + ':work/stella/robos/argus/motor/js'], capture_output=True).returncode == 0 else []
+    # o build.js da v644 em diante embute o Argus (motor/js) no pacote do teste: a cópia leva essa pasta ONDE aquele commit a tem
+    extra = js_do_argus(base)
     ar = subprocess.run(['git', '-C', R, 'archive', base] + PARTES + extra, capture_output=True)
     if ar.returncode: raise SystemExit('git archive falhou: ' + ar.stderr.decode()[:200])
     subprocess.run(['tar', '-x', '-C', c], input=ar.stdout, check=True)

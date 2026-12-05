@@ -50,7 +50,8 @@ if C:
 # 4 · nenhum fio velho no código
 vivos = [f for f in git('ls-files').split('\n') if f and not FORA.match(f)]
 velho = [f for f in vivos if CODIGO.search(f) and f != 'work/stella/provas/prova_casa.py' and os.path.exists(os.path.join(RAIZ, f))
-         and re.search(r"work/argus(?![\w-])|['\"]work['\"]\s*,\s*['\"]argus['\"]", open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read())]
+         and any(re.search(r"work/argus(?![\w-])|['\"]work['\"]\s*,\s*['\"]argus['\"]", l) and '[endereço de antes da casa]' not in l   # o histórico declarado na linha vale
+                 for l in open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read().split('\n'))]
 caso('4 nenhum caminho velho work/argus no código (%d)' % len(velho), not velho)
 conta = [f for f in vivos if f.startswith(('work/', 'tools/')) and f.endswith(('.py', '.pyw')) and not f.endswith('stella/casa.py') and os.path.exists(os.path.join(RAIZ, f))
          and re.search(r'\b(R|R0|_R|RAIZ|ROOT|raiz)\s*=\s*os\.path\.dirname\(os\.path\.dirname\(', open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read())]
@@ -93,6 +94,13 @@ if ANTES and C:
         r = subprocess.run([sys.executable, p], capture_output=True, text=True, timeout=900, cwd=RAIZ) if os.path.exists(p) else None
         if not r or r.returncode != 0: quebradas.append(nome)
     caso('8 provas do Argus de antes passam depois (%d quebradas: %s)' % (len(quebradas), ', '.join(quebradas)), not quebradas)
+
+# 9 · o que é de ANTES da casa continua montando: a cópia de um commit velho leva o Argus no endereço que AQUELE commit tem
+#     (05/12 12:2x: o esboço montado sobre a v653 não montava — o build.js dela procura work/argus/motor/js)
+if ANTES:
+    sys.path.insert(0, C.robo('argus', 'motor')); import esboco as ESB
+    caso('9 commit de antes da casa: a cópia leva o Argus no endereço velho', ESB.js_do_argus('97d0906daf1f92f8c479fc00e7ab6d0f16ad646e') == ['work/argus/motor/js'])
+    caso('9 commit de depois da casa: no endereço novo', ESB.js_do_argus(ANTES.get('mudanca') or 'HEAD') == ['work/stella/robos/argus/motor/js'])
 
 # 10 · o histórico não foi tocado: na memória e na lista viva só se ACRESCENTA (nenhuma linha removida); obsoletos intactos
 if ANTES:
