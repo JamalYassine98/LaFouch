@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Projeto S.T.E.L.L.A — passo 1: marcar sem mover os esboços aprovados",
+ "arquivos": [
+  "work/argus/esbocos"
+ ],
  "ultimas": [
   {
    "t": 1796358831.767848,
