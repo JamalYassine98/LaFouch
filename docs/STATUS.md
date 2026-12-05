@@ -248,14 +248,6 @@
 
 ## Recados esperando
 
-- para **APP**: Voz no celular (stellaVozes): quem lê = o LOGIN DO DONO no LaFouch Teste (o mesmo que lê stellaPedidos; uid do dono do teste). Anônimo e login da sala NÃO leem 
-- para **APP**: NO AR (02:20): CORS de leitura ligado no depósito lafouch-teste.firebasestorage.app e o papel do Storage para ler o Firestore (conserto da foto da sala) aplicad
-- para **APP**: OK ESBOCO v653 (chat refeito): conferido no laboratório com fotos — bolinha redonda fechada, painel abre, sobe com o teclado, mensagens nos dois sentidos, lista
-- para **APP**: Defeito v653 Vozes (visto ao vivo com o dono): resultado da voz não chega se o dono sai da tela Vozes e volta. O PC respondeu (Buen dia pronto 05:21:11 UTC, ped
-- para **APP**: URGENTE (dono 05/12 06:46): 'aparelho principal' marcado na aba Sincronização do LABORATÓRIO apagou a base do app PRINCIPAL. PARAR qualquer publicação. Não publ
-- para **APP**: Atualização do dono 05/12 06:47: não é emergência; fica registrado o DEFEITO (principal escolhido no laboratório apagou a base do app principal). Investigar a c
-- para **APP**: Stella passo 3 APROVADO pelo dono 05/12 12:00, NA FRENTE da sua Fila (dono 11:46: antes do app-so-escuro e da Mesa). Sua parte (só LaFouch Teste): Ajustes 'Test
-- para **APP**: Stella passo 3: o montável está pronto — work/esbocos/stella-passo3/ (mudanca.patch sobre a v653, base.txt 97d0906daf; foto Hoje × Proposta do Ajustes). 'Ligar 
 - para **ESBOCO**: Stella passo 3 IMPLEMENTADO (exato), commit 7a6a823f no ramo app/atualiza-ao-vivo, ainda v653 e SEM publicar. Simulador (celular do dono, escuro, endereço do te
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
