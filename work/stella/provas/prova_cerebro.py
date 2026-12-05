@@ -7,11 +7,16 @@ CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = CASA
 sys.path[:0] = [casa.cerebro(), casa.robo('argus', 'motor')]
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
+FOTO = {'pc': [], 'groq': []}
 MODO = {'pc': ('nao_sei', 0.2), 'groq': ('defeito', 0.9), 'claude': ('igual', 0.8), 'sem_credito': False}; CHAMADAS = []
 class S(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
         n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n))
+        if 'NÚMERO' in json.dumps(corpo, ensure_ascii=False):   # a pergunta da foto marcada: responde número por número
+            q = 'pc' if self.path == '/api/chat' else 'groq'; itens = FOTO[q]
+            txt = json.dumps({'itens': itens}); out = {'message': {'content': txt}} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
+            CHAMADAS.append(q + ':foto'); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b); return
         if self.path == '/api/chat': q = 'pc'; v, c = MODO['pc']; out = {'message': {'content': json.dumps({'veredito': v, 'certeza': c, 'motivo': 'pc'})}}
         elif self.path == '/chat/completions': q = 'groq'; v, c = MODO['groq']; out = {'choices': [{'message': {'content': json.dumps({'veredito': v, 'certeza': c, 'motivo': 'groq'})}}]}
         else:
@@ -59,6 +64,21 @@ fonte = open(casa.cerebro('escada.py')).read() + open(casa.robo('argus', 'motor'
 ok('a IA nunca dá nem tira o selo (a escada não fala com o selo)', 'import selo' not in fonte and 'selo.grava' not in fonte)
 MODO['pc'] = ('nao_sei', 0.2); MODO['groq'] = ('nao_sei', 0.2); MODO['sem_credito'] = False; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG)
 ok('o padrão do Argus é só o grátis (regra 23): sem autorização, nunca chama os pagos', all(not x.startswith('claude') for x in CHAMADAS) and CHAMADAS == ['pc', 'groq'], str(CHAMADAS))
+JPG = b'\xff\xd8\xff\xe0' + b'0' * 64
+FOTO['pc'] = [{'n': 1, 'veredito': 'nao_sei', 'certeza': 0.3, 'motivo': 'pc'}, {'n': 2, 'veredito': 'igual', 'certeza': 0.9, 'motivo': 'pc'}]
+FOTO['groq'] = [{'n': 1, 'veredito': 'defeito', 'certeza': 0.9, 'motivo': 'o botão saiu do lugar'}, {'n': 2, 'veredito': 'igual', 'certeza': 0.8, 'motivo': 'um pixel na borda'}]
+CHAMADAS.clear(); r = pede_stella.olha_foto(JPG, ['1 · Salvar · posição', '2 · borda · 1 px'])
+ok('foto marcada: o PC sem certeza num número → o Groq olha a foto inteira', r['degrau'] == 'Groq' and CHAMADAS == ['pc:foto', 'groq:foto'] and [x['n'] for x in r['itens']] == [1, 2], str(r))
+ok('a frase diz o que ela acha, a certeza e quem olhou', pede_stella.frase(r['itens'][0], r['degrau']) == '1: a Stella acha que parece DEFEITO (certeza 0,9 · Groq): o botão saiu do lugar', pede_stella.frase(r['itens'][0], r['degrau']))
+FOTO['groq'] = [{'n': 1, 'veredito': 'nao_sei', 'certeza': 0.4, 'motivo': 'não dá para ver'}]
+CHAMADAS.clear(); r = pede_stella.olha_foto(JPG, ['1 · Salvar · posição'])
+ok('ninguém teve certeza: fica a melhor tentativa, dita "sem certeza", e nunca sobe aos pagos', r['degrau'] == 'Groq, sem certeza' and all(not x.startswith('claude') for x in CHAMADAS), str(r))
+ok('a foto JPG vai com o tipo certo (o Groq recusa JPG chamado de PNG)', escada._tipo(JPG) == 'image/jpeg' and escada._tipo(PNG) == 'image/png')
+for setor in ('app', 'site'):
+    P = open(casa.robo('argus', 'setor_%s' % setor, 'porta.py'), encoding='utf-8').read()
+    ok('%s: a rodada pede à Stella cada foto marcada, como enfeite (fora do ar não derruba)' % setor, "RD.enfeite('a Stella olhando %s' % os.path.basename(f), pede_stella.olha_foto" in P
+       and P.find('fotos.append((f, Dm))') < P.find('pede_stella.olha_foto'))
+    ok('%s: a Stella só explica — a etapa dela é aviso e a do comparador não muda' % setor, "RD.etapa('a Stella olhou as diferenças (explica; não decide)', 'aviso', olhou)" in P and 'pede_stella' not in P[P.find("RD.etapa('comparador"):P.find("RD.etapa('comparador") + 200])
 ok('um cérebro só: a escada mora na casa da Stella, e não no Argus', os.path.isfile(casa.cerebro('escada.py')) and not os.path.exists(casa.robo('argus', 'motor', 'escada.py')))
 srv.shutdown()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

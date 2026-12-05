@@ -13,7 +13,8 @@ CFG_ARQ = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
 PADRAO = {
     'degraus': [
         {'nome': 'PC', 'tipo': 'ollama', 'modelo': 'qwen3-vl:8b', 'url': 'http://localhost:11434'},
-        {'nome': 'Groq', 'tipo': 'openai', 'modelo': 'meta-models/muse-spark-open', 'url': 'https://api.groq.com/openai/v1', 'chave': 'GROQ_API_KEY'},
+        {'nome': 'Groq', 'tipo': 'openai', 'modelo': 'qwen/qwen3.8-27b',   # o único do Groq que enxerga (lista do Groq no PC, 05/12 14:35; plano Free = sem cobrança)
+         'url': 'https://api.groq.com/openai/v1', 'chave': 'GROQ_API_KEY'},
         {'nome': 'Haiku', 'tipo': 'anthropic', 'modelo': 'claude-haiku-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [0.10, 0.50]},
         {'nome': 'Sonnet', 'tipo': 'anthropic', 'modelo': 'claude-sonnet-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [2.0, 10.0]},
         {'nome': 'Opus', 'tipo': 'anthropic', 'modelo': 'claude-opus-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [4.0, 20.0]},
@@ -63,7 +64,9 @@ def _post(url, corpo, cab, tempo=90):
     with urllib.request.urlopen(req, timeout=tempo) as r: return json.loads(r.read())
 
 
-def _b64(png): return base64.b64encode(open(png, 'rb').read()).decode() if isinstance(png, str) else base64.b64encode(png).decode()
+def _bytes(img): return open(img, 'rb').read() if isinstance(img, str) else img
+def _b64(img): return base64.b64encode(_bytes(img)).decode()
+def _tipo(img): return 'image/jpeg' if _bytes(img)[:3] == b'\xff\xd8\xff' else 'image/png'   # a foto marcada do relatório é JPG
 
 
 def _pergunta_degrau(d, texto, imagens):
@@ -76,12 +79,12 @@ def _pergunta_degrau(d, texto, imagens):
                       'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=180)
             return r['message']['content'], None
         if d['tipo'] == 'openai':
-            cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:image/png;base64,' + _b64(i)}} for i in imagens]
+            cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
             r = _post(d['url'] + '/chat/completions', {'model': d['modelo'], 'messages': [{'role': 'user', 'content': cont}],
                       'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave})
             return r['choices'][0]['message']['content'], None
         if d['tipo'] == 'anthropic':
-            cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/png', 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
+            cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
             r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': 400, 'messages': [{'role': 'user', 'content': cont}]},
                       {'x-api-key': chave, 'anthropic-version': '2023-06-01'})
             return ''.join(b.get('text', '') for b in r['content']), (r['usage']['input_tokens'], r['usage']['output_tokens'])
@@ -101,24 +104,26 @@ class Pula(Exception): pass
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS):
-    """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho'} — 'caminho' conta
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None):
+    """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
-    (None = até o Opus: só com o dono autorizando o gasto). Sem crédito, os degraus pagos são pulados até recarregar."""
-    c = cfg(); caminho = []
+    (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só). Sem crédito, os degraus
+    pagos são pulados até recarregar."""
+    c = cfg(); caminho = []; ultima = None
     _, L = _livro()
-    for d in c['degraus']:
+    nomes = [d['nome'] for d in c['degraus']]
+    for d in c['degraus'][nomes.index(de) if de in nomes else 0:]:
         if d.get('usd_mtok') and L.get('sem_credito') and time.time() - L['sem_credito'] < 6 * 3600:
             caminho.append('%s: pulado (sem crédito)' % d['nome'])
         else:
             try:
                 txt, uso = _pergunta_degrau(d, texto, list(imagens)); _anota_gasto(d, uso)
                 if L.get('sem_credito') and d.get('usd_mtok'): L.pop('sem_credito', None); json.dump(L, open(_livro()[0], 'w'))   # recarregou: volta ao normal
-                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
             except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e))
             except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
         if ate and d['nome'] == ate: break
-    return {'resposta': None, 'degrau': None, 'caminho': caminho}
+    return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza

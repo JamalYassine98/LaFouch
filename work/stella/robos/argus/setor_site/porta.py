@@ -9,7 +9,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, sys, json, glob, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 for p in ('motor', 'setor_site', 'setor_nuvem'): sys.path.insert(0, os.path.join(A, p))
-import rodada, anota, relatorio, retrato, compara, toques, familia, autoprova, tempo, selo, aparelhos, sim, lfsite, etapas, estragos, seguranca
+import rodada, pede_stella, anota, relatorio, retrato, compara, toques, familia, autoprova, tempo, selo, aparelhos, sim, lfsite, etapas, estragos, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 M = aparelhos.MODOS['site']
 def retratos_validos():
@@ -69,9 +69,16 @@ def roda(modo='rapida'):
             REL = os.path.join('/tmp/argus/relatorio', 'site'); fotos = []   # relatório: foto marcada de cada tela diferente (hoje × retrato)
             for pl in apr:
                 for tm in [t for (i, t) in sorted(difs) if i == pl['id']][:2]:
-                    f, _ = RD.enfeite('foto %s (%s)' % (pl['tela'], tm), relatorio.tela, pw, pl, tm, REL, navegador=nav, padrao=(None, None))
-                    if f: fotos.append(f)
-            if fotos: RD.etapa('relatório: fotos marcadas (hoje × retrato)', 'aviso', fotos)
+                    f, Dm = RD.enfeite('foto %s (%s)' % (pl['tela'], tm), relatorio.tela, pw, pl, tm, REL, navegador=nav, padrao=(None, None))
+                    if f: fotos.append((f, Dm))
+            if fotos: RD.etapa('relatório: fotos marcadas (hoje × retrato)', 'aviso', [f for f, _ in fotos])
+            # a STELLA olha cada foto marcada (o cérebro, dono 05/12 14:33): diz número por número se parece defeito ou igual, com o motivo.
+            #   Só explica — a FALHA do comparador continua FALHA (regra 18); só os degraus grátis (regra 23); fora do ar = não olhou (enfeite).
+            olhou = []
+            for f, Dm in fotos[:6]:
+                r = RD.enfeite('a Stella olhando %s' % os.path.basename(f), pede_stella.olha_foto, f, ['%d · %s · %s' % (n + 1, x[0], x[1]) for n, x in enumerate(Dm or [])])
+                if r: olhou += ['%s · %s' % (os.path.basename(f), pede_stella.frase(x, r['degrau'])) for x in r['itens']] or ['%s · a Stella não respondeu (%s)' % (os.path.basename(f), ' | '.join(r['caminho']))]
+            if olhou: RD.etapa('a Stella olhou as diferenças (explica; não decide)', 'aviso', olhou)
             # 4 toques
             it = []
             for pl in apr: it += ['%s: %s %s' % (pl['tela'], a, b) for a, b in toques.confere(pw, pl)]
