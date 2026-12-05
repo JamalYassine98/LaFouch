@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "casa: as fichas de cada robô para a pasta dele (lista antes)",
+ "arquivos": [
+  "work/esbocos/mesa-stella"
+ ],
  "ultimas": [
   {
    "t": 1796483331.1240497,

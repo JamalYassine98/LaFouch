@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | casa: as fichas de cada robô para a pasta dele (lista antes) | work/esbocos/mesa-stella |
 
 ## Fila
 
