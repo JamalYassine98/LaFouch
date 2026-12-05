@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "caderno da Stella reescrito limpo (work/stella/CADERNO.md)",
+ "arquivos": [
+  "work/stella",
+  "work/esbocos/colmeia-stella"
+ ],
  "ultimas": [
   {
    "t": 1796479743.0791013,

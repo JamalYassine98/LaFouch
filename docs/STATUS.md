@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | caderno da Stella reescrito limpo (work/stella/CADERNO.md) | work/stella, work/esbocos/colmeia-stella |
 
 ## Fila
 
