@@ -84,3 +84,14 @@ Do retrato de hoje, v653 × aprovado:
 - A1. P4 (esboços velhos fora) pode atrapalhar quem implementa: só mover o que NENHUM lugar aponta (mapa, Fila, STATUS, COMO-FAZER) e combinar antes com a APP pelo status (o dono já pediu em 28/11: limpar só quando ninguém estiver implementando).
 - A2. As caixas "Fale com a Stella…/Argus…" são da 112b no mapa ("só com a IA"); no caderno estão no passo 3 (quem responde é o vigia + o Claude). Pergunta ao dono: podem vir no passo 3, antes da IA completa?
 - A3. Os passos 3, 4 e 5 precisam da APP, que faz um item por vez na ordem da Fila (regra 3c). Pergunta ao dono: a Stella passa à frente do resto na Fila da APP?
+
+## 9. O plano do dono para a limpeza (05/12 07:26–07:31)
+- "Toma MUITO cuidado para não excluir semanas de progresso; eu só quero implementar a Stella de forma limpa." · "Por que toda vez que tentamos limpar não tiramos o lixo e sim as coisas importantes?" · "Eu pedi pra ter uma pasta limpa somente com o que está aprovado, e esse aprovado é substituído; assim a pasta aprovada sempre é o que desejo" (regra 7; 22/11; 28/11) — NÃO FOI CUMPRIDO pelas sessões: erro nosso, não do dono.
+- Causa (por que a limpeza tira o importante): decide-se pelo sinal errado ("alguém aponta?", "é velho?"); o importante (estudos, ferramentas, o porquê) costuma não ser citado e o lixo costuma ser; quem limpa não viveu a história e não abre o conteúdo (erro de hoje: argus-aro-banco é o estudo de como o aro funciona, base da corrente aprovada 01/12); nada nasce marcado.
+- "Não adianta a Stella nascer perfeita se você cometer erros; seus ensinamentos sairiam errados." Primeiro o Claude trabalha certo, depois ela aprende com ele.
+- PLANO: "vamos implementar a Stella de forma limpa, e juntos vamos limpar, nós como o time que somos; ela vai aprender com a gente."
+  1. Marcar sem mover: cada pasta que o mapa aponta ganha a etiqueta "aprovado em …; o arquivo que vale é …". Risco zero.
+  2. Item por item, juntos: abrir, ler, mostrar ao dono com o motivo; só então mover para work/obsoletos. Nada se apaga; backup antes (regra 8).
+  3. Trava no Argus (aprovada 28/11): commit que substitui um aprovado sem mover o velho no mesmo passo é recusado.
+  4. Daqui para frente, o que nasce, nasce marcado (aprovado / estudo / rascunho); rascunho em lugar próprio, descartável.
+  5. A limpeza inteira vira caso do caderno: a Stella aprende, fazendo junto, a regra "o aprovado substitui; o velho vai para obsoletos" e o jeito de julgar abrindo o conteúdo.
