@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "passo 5 parte 2: o plantão usa o sinal de vida (etapa+prazo, busca com prazo)",
+ "agora": "passo 5 parte 3: o escudinho usa o sinal de vida (religa no travado; pedido religar)",
  "arquivos": [
-  "work/stella/central/plantao.py"
+  "work/stella/central/icone.pyw"
  ],
  "ultimas": [
   {

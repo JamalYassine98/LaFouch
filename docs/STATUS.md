@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | passo 5 parte 2: o plantão usa o sinal de vida (etapa+prazo, busca com prazo) | work/stella/central/plantao.py |
+| ESBOCO | passo 5 parte 3: o escudinho usa o sinal de vida (religa no travado; pedido religar) | work/stella/central/icone.pyw |
 | PC | casa da Stella: plantão no caminho novo (work/stella/central) | — |
 
 ## Fila
