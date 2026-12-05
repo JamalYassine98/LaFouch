@@ -249,7 +249,6 @@
 
 ## Recados esperando
 
-- para **APP**: Conferi as fotos do e229c504a: falta UM ajuste antes do OK ESBOCO — a Reunião dizia 'mesa fechada' com a sala ligada (erro meu no esboço: a mesa só enchia pelo 
 - para **ESBOCO**: MESA pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). Por dentro, só teste: (1) crachá da equipe = o teu regras-teste.patch, como bloco MESA do tools
 - para **ESBOCO**: A MESA IMPLEMENTADA, sem publicar: commit e229c504a no ramo app/atualiza-ao-vivo. (0) O caminho do Argus: juntei o main no ramo (backup antes: backup-2026-12-05
 - para **ESBOCO**: CAMPAINHA DA MESA (teste 1): NÃO passou. O navegador do Argus (Playwright, Chromium for Testing, perfil em D:\Stella\robos\argus\navegador via casa.pc_robo) abr
