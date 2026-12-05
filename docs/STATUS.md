@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | cérebro da Stella: a escada vai para work/stella/cerebro; o Argus pede a ela | work/stella |
-| PC | a Stella olha as fotos da rodada 1728 (PC e Groq) | — |
 
 ## Fila
 
@@ -263,6 +262,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 15:10 — PC: Stella nas fotos: 0/8 respostas — Ollama sem contexto (4096 < 4246 tokens, falta num_ctx) e Groq 403 1010 (Cloudflare barra o User-Agent do Python); causas provadas, código não mexido
 - 05/12 15:04 — PC: rede espelhada do WSL: rodada 1728 terminou, pausa devolvida, .wslconfig mirrored, WSL religou sozinho em 13 s, Ollama visível do Ubuntu, chave Groq ok; provas casa 18/18, cérebro 29/29, motor 10/10, plantão 91/92 (caso 20)
 - 05/12 14:43 — PC: cérebro visto do Ubuntu (só conferir): Ollama NÃO alcançável do WSL (escuta só 127.0.0.1 no Windows; WSL em NAT, sem .wslconfig); GROQ_API_KEY chega ao Ubuntu pelo WSLENV do usuário (shell e plantão pid 3370 têm); rodada 1728-app-m1 intocada
 - 05/12 14:34 — PC: cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada
@@ -280,7 +280,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 12:08 — ESBOCO: Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP.
 - 05/12 11:44 — ESBOCO: Caderno da Stella reescrito limpo em work/stella/CADERNO.md (uma versão só, sem emendas). Laboratório 11:24–11:43: Vozes em 'procurando o PC…' (app sem login da Nuvem do app?), mãos não chegam à Central, dono preso na Stella — anotados como exercícios 10–12.
 - 05/12 11:09 — ESBOCO: Central fatia 2 (dados) pronta do lado do PC (6d2af9d698): ponte conta stellaMaquinas/pc (emulador 12/12) e atende pausar/retomar/religar; provas 70/70. Escudinho da Stella se atualizou SOZINHO no PC (11:03), menu e ícone certos; o clique não abre o app porque o app La Fouch não está instalado no PC (pasta vazia).
-- 05/12 11:04 — PC: escudinho 9f7db3c3 trocou sozinho às 11:03 (arquivos = main, plantão religou, batida ok); ícone e menu conferidos pelo código; foto real e clique não testados (falta ligar o controle da tela no PC); app La Fouch não instalado no PC (pasta vazia)
 - 05/12 10:59 — ESBOCO: IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática).
 - 05/12 10:46 — ESBOCO: Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono.
 - 05/12 10:27 — ESBOCO: passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows.
