@@ -61,6 +61,14 @@ pcv = [f for f in vivos if f.startswith(('work/', 'tools/')) and f.endswith(('.p
        and any(PC_VELHO.search(l) and '[endereço de antes da casa]' not in l for l in open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read().split('\n'))]
 caso('4 nenhum D:\\Argus escrito à mão no código (%d%s)' % (len(pcv), (': ' + ', '.join(pcv[:3])) if pcv else ''), not pcv)
 import tempfile, shutil as _sh, subprocess as _sp
+# 4c · nenhum nome usado e nunca definido (caso real de 05/12: a mudança da casa engoliu "BASE = …" num comentário em limpeza.py e
+#      a limpeza parou de rodar no PC — "name 'BASE' is not defined"). O pyflakes lê sem rodar; vale para todo o código da Stella.
+_cod = [f for f in vivos if f.startswith(('work/stella/', 'work/kit/', 'tools/')) and f.endswith(('.py', '.pyw')) and os.path.exists(os.path.join(RAIZ, f))]
+_pf = _sp.run([sys.executable, '-m', 'pyflakes'] + [os.path.join(RAIZ, f) for f in _cod], capture_output=True, text=True)
+if 'No module named pyflakes' in _pf.stderr: caso('4 nome nunca definido: falta o pyflakes (pip install pyflakes)', False)
+else:
+    _und = [l.replace(RAIZ + os.sep, '') for l in _pf.stdout.splitlines() if 'undefined name' in l]
+    caso('4 nenhum nome usado sem estar definido (%d%s)' % (len(_und), (': ' + '; '.join(_und[:3])) if _und else ''), not _und)
 _t = tempfile.mkdtemp(); _sh.copy(os.path.join(RAIZ, 'work', 'stella', 'casa.py'), _t)
 _r = _sp.run([sys.executable, os.path.join(_t, 'casa.py'), 'pc_central'], capture_output=True, text=True, env=dict(os.environ, STELLA_PC='D:\\Stella'))
 caso('4 a casa sozinha (fora do projeto) responde o PC', _r.returncode == 0 and _r.stdout.strip().startswith('D:\\Stella') and 'central' in _r.stdout); _sh.rmtree(_t)

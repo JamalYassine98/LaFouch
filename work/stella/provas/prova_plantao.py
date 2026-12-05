@@ -324,7 +324,9 @@ if S:
     caso('20 cada fala cabe no chat (≤ 500)', all(len(d) <= 500 for d in sf.ditas))
     # trava 05/12 12:57 (laboratório de verdade): o vigia numerava as ordens com 6 dígitos, a sala recusava e ele dizia "não consegui ler"
     caso('20 a ordem da tela cabe na regra da sala (1…9999) e a tela é lida', 1 <= sf.n <= 9999 and not any('não consegui ler' in d for d in sf.ditas))
-    caso('20 duas mensagens no mesmo segundo = dois números', V._numero({'criada': '2026-12-05T15:00:00.000Z'}, 130) == max(131, int(time.time()) - __import__('calendar').timegm((2026, 12, 5, 15, 0, 0, 0, 0, 0))) and V._numero({}, 7) == 8)
+    _cr = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 100))   # a sala abriu há 100 s (a prova não depende da hora em que roda)
+    caso('20 duas mensagens no mesmo segundo = dois números', V._numero({'criada': _cr}, 130) == 131 and V._numero({'criada': _cr}, 5) in (100, 101) and V._numero({}, 7) == 8)
+    caso('20 o número nunca passa de 9999 (a regra da sala)', V._numero({'criada': '2020-01-01T00:00:00.000Z'}, 0) == 9999)
     caso('20 religar na mesma sala continua acima (conta desde que a sala abriu)', V._numero({'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 300))}, 0) >= 299)
     sf2 = SalaFalsa(); v2 = []
     V.vigia(sf2, CX6, lambda t: None, vence=time.time() - 1, dorme=lambda s: v2.append(1))

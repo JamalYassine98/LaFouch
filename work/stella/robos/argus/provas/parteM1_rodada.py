@@ -1,6 +1,6 @@
 # ARGUS · prova das MELHORIAS PARTE 1a (dono 05/12 14:20): a rodada NUNCA CAI NO MEIO, ANOTA NA HORA e O ENFEITE NÃO DERRUBA.
 # Os casos de verdade do PC (02 e 03/12): a autoprova quebrou e derrubou a rodada; o vídeo do relatório (sem ffmpeg) derrubou o fim
-# e levou junto a lista de 26 minutos. Cada caso planta o defeito e confere que a rodada segue e guarda tudo.
+# e levou junto a lista de 26 minutos. Cada caso coloca o defeito de propósito e confere que a rodada segue e guarda tudo.
 import os, sys, json, time, tempfile, subprocess
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(A, 'motor'))
 import rodada

@@ -11,7 +11,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #     96-loja-online.js e 2 no 97-marketing.js) e o .ulin escrito 3× no www/loja/loja.html.
 import os, re, json, glob, collections
 import selo   # onde mora o site (selo.CAT): um lugar só para os caminhos
-R = casa.raiz()   # o projeto onde este Argus está (aqui ou no PC); BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'limpeza_base.json')
+R = casa.raiz()   # o projeto onde este Argus está (aqui ou no PC)
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'limpeza_base.json')   # (a mudança da casa de 05/12 tinha engolido esta linha num comentário)
 PASTAS_FAMILIA = ('familias', 'nucleo', 'estilo', 'cerebro', 'atualiza')
 CSS = ['www/style.css', 'www/loja/loja.html']
 ASSUNTOS = {   # assunto → expressão que acha ONDE ele é decidido (no texto ou no limite). Um assunto = um arquivo só.
