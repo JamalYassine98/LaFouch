@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "mudança D:\\Argus → D:\\Stella (passos 1 e 2: desligar e mover)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796489611.5002313,
+   "r": "mudança passos 1-2: escudinho e plantão desligados; D:\\Argus → D:\\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3"
+  },
   {
    "t": 1796486176.657311,
    "r": "ensaio D:\\Argus→D:\\Stella (só leitura): tabela dos 103 resultados (46 sem mídia, 49 sem robô, 7 Argus, 1 Semp), lista do que aponta para D:\\Argus, venvs ok (só activate/.exe/numba), liveportrait minúsculo funciona; ACHADO: motor quente da voz roda desde 04/12 06:39 do caminho velho work/argus/setor_voz/motor.py (já não existe) e prende qwen-tts\\venv e caixa\\motores\\qwen"
@@ -38,10 +42,6 @@
   {
    "t": 1796352521.6130767,
    "r": "APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\\Users\\jamal\\LaFouch-apks"
-  },
-  {
-   "t": 1796338927.0701213,
-   "r": "Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou"
   }
  ],
  "leu": 1796488703.0924723

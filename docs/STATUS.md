@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | mudança D:\Argus → D:\Stella: endereços do PC num lugar só (casa.py) | work/stella |
-| PC | mudança D:\Argus → D:\Stella (passos 1 e 2: desligar e mover) | — |
 
 ## Fila
 
@@ -258,6 +257,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 13:53 — PC: mudança passos 1-2: escudinho e plantão desligados; D:\Argus → D:\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3
 - 05/12 13:08 — ESBOCO: Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/).
 - 05/12 12:56 — PC: ensaio D:\Argus→D:\Stella (só leitura): tabela dos 103 resultados (46 sem mídia, 49 sem robô, 7 Argus, 1 Semp), lista do que aponta para D:\Argus, venvs ok (só activate/.exe/numba), liveportrait minúsculo funciona; ACHADO: motor quente da voz roda desde 04/12 06:39 do caminho velho work/argus/setor_voz/motor.py (já não existe) e prende qwen-tts\venv e caixa\motores\qwen
 - 05/12 12:53 — APP: v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641
@@ -282,4 +282,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 04/12 02:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641
 - 04/12 01:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação
 - 04/12 01:21 — APP: v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641
-- 04/12 00:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
