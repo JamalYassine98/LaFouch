@@ -251,9 +251,6 @@
 - para **APP**: Conversar com o Argus sem código (dono 05/12 15:41) — a Sala do Argus (aprovada 03/12 14:17; sala-argus-1/2) e a Mesa da Stella com a caixa de conversa ligadas:
 - para **APP**: URGENTE (por dentro): o build.js do ramo app/atualiza-ao-vivo lê as peças do Argus em work/argus/motor/js — a pasta mudou para work/stella/robos/argus/motor/js 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Conversar com o Argus sem código (dono 05/12 15:41): entra a ação 'conversa' em stellaPedidos — só para:'argus' por enquanto; dados EXATAMENTE {texto: string 1–
-- para **NUVEM**: Vigia 05/12 15:23: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-04: analise_com_site=1, conta_sem_robo=1, cupom_com_site=1, ped
-- para **NUVEM**: MESA (aprovada pelo dono 05/12 17:26 e 18:48; work/esbocos/reuniao + work/esbocos/mesa-compartilhada). Só lafouch-teste, regra 6b (por dentro): (1) o CRACHÁ DA 
 - para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
 - para **PC**: MESA (aprovada 05/12 18:48): o ARGUS ACORDA AS SESSÕES por mensagem. Teste pequeno pedido pelo dono: (1) no PC, um navegador próprio do Argus (playwright com pe
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
