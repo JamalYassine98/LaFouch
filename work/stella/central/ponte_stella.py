@@ -67,6 +67,63 @@ def responde(doc, estado, resposta, tok):
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
 
 
+# A CENTRAL (fatia 2, work/esbocos/central-pc/FATIA2-MAQUINAS.md): o PC conta à Central o que faz, em stellaMaquinas/pc — no formato
+# da regra da NUVEM (vivo = hora do servidor, por = o robô do crachá, fazendo, pausado, saude ≤ 8 chaves) e com o MESMO juízo do
+# escudinho (saude.py, um lugar só). Escreve quando muda e a cada 5 min: um documento só, sempre substituído (nada cresce, cabe no grátis).
+ROBO_DA_MAQUINA = 'argus'   # hoje quem conta pelo PC é o Argus (o crachá dele); cada robô ganha o fio quando for feito
+CADA = 300
+
+
+def _f(v):   # python → valor do Firestore REST
+    if v is None: return {'nullValue': None}
+    if isinstance(v, bool): return {'booleanValue': v}
+    if isinstance(v, int): return {'integerValue': str(v)}
+    if isinstance(v, float): return {'doubleValue': v}
+    if isinstance(v, dict): return {'mapValue': {'fields': {k: _f(x) for k, x in v.items()}}}
+    if isinstance(v, (list, tuple)): return {'arrayValue': {'values': [_f(x) for x in v]}}
+    return {'stringValue': str(v)}
+
+
+def maquina_campos(CX):
+    """o documento da máquina (sem o vivo, que é a hora do servidor): o que o estado.json do plantão diz, julgado pelo saude.py."""
+    import saude as S
+    try: e = json.load(open(os.path.join(CX, 'estado.json'), encoding='utf-8-sig'))
+    except Exception: e = {}
+    s = S.saude(e); f = e.get('fazendo')
+    return {'por': ROBO_DA_MAQUINA,
+            'fazendo': {'robo': ROBO_DA_MAQUINA, 'o_que': ((e.get('etapa') or f.get('setor') or 'pedido') + ' · ' + str(f.get('pedido', '')))[:80],
+                        'desde': {'_hora': float(f.get('desde') or time.time())}} if f else None,
+            'pausado': bool(e.get('pausado')),
+            'saude': {'situacao': s['situacao'], 'etapa': s['etapa'], 'online': s['online'], 'atualizado': s['atualizado'],
+                      'commit': s['commit'], 'motivo': s['motivo']}}
+
+
+def escrita_maquina(campos, fs=FS):
+    """a escrita do Firestore REST: o documento inteiro (substitui) e o vivo = a hora do servidor (a regra exige request.time)."""
+    def conv(v):
+        if isinstance(v, dict) and '_hora' in v: return {'timestampValue': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(v['_hora']))}
+        if isinstance(v, dict): return {'mapValue': {'fields': {k: conv(x) for k, x in v.items()}}}
+        return _f(v)
+    return {'update': {'name': fs.split('/v1/', 1)[1] + '/stellaMaquinas/pc', 'fields': {k: conv(v) for k, v in campos.items()}},
+            'updateTransforms': [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]}
+
+
+def conta_maquina(CX, log, manda=None, fs=FS):
+    """conta o estado à Central se mudou o que importa ou se passaram 5 min. True = escreveu. O registro do que já foi contado
+    fica na caixa (maquina.json): sobrevive à ponte se recarregar e as sessões que chegam ao PC veem o que a Central sabe."""
+    c = maquina_campos(CX); s = c['saude']
+    chave = json.dumps([c['fazendo'] and c['fazendo']['o_que'], c['pausado'], s['situacao'], s['online'], s['etapa']], ensure_ascii=False)
+    reg = os.path.join(CX, 'maquina.json')
+    try: ult = json.load(open(reg, encoding='utf-8'))
+    except Exception: ult = {}
+    if ult.get('chave') == chave and time.time() - ult.get('quando', 0) < CADA: return False
+    w = escrita_maquina(c, fs)
+    (manda or (lambda w: _http('POST', fs + ':commit', {'writes': [w]}, cracha(ROBO_DA_MAQUINA))))(w)
+    json.dump({'chave': chave, 'quando': time.time(), 'contou': c}, open(reg, 'w', encoding='utf-8'), ensure_ascii=False)
+    if ult.get('chave') != chave: log('Central: %s%s' % (s['situacao'], ' · ' + s['motivo'] if s['motivo'] else ''))
+    return True
+
+
 def caixa_local(CX, p, espera=1500):
     json.dump(p, open(os.path.join(CX, 'pedidos', p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     r = os.path.join(CX, 'resultados', p['id'], 'resultado.json'); t = time.time()
@@ -144,6 +201,8 @@ def laco(CX, ff, log=print):
 
 
 def ciclo(CX, ff, log):
+    try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
+    except Exception as e: log('Central (segue): %s' % str(e)[:200])
     if True:
         for robo in ROBOS_COM_VOZ:
             try:

@@ -203,6 +203,40 @@ if S:
     estado_json(); ligou.clear(); pl.quedas = []; pl.desde = time.time() - 600; pl.vigia()
     caso('17 e o escudinho religa por ele', len(ligou) == 1 and not [f for f in os.listdir(os.path.join(CX3, 'pedidos')) if f.startswith('religar')])
 
+    # 18 · a CENTRAL (fatia 2, FATIA2-MAQUINAS.md): a ponte conta o estado do PC em stellaMaquinas/pc — no formato EXATO da regra da
+    #      NUVEM (chaves vivo, por, fazendo, pausado, saude; saude ≤ 8; o_que ≤ 80), com o MESMO juízo do saude.py; escreve quando
+    #      muda e a cada 5 min (nada cresce, cabe no grátis)
+    import ponte_stella as PS
+    CX4 = os.path.join(T, 'caixa18'); os.makedirs(CX4)
+    def est4(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, online=True, atualizado=True, commit='abc1234', pausado=False), **k), open(os.path.join(CX4, 'estado.json'), 'w'))
+    est4(); m = PS.maquina_campos(CX4)
+    caso('18 só as chaves da regra', set(m) <= {'por', 'fazendo', 'pausado', 'saude'} and m['por'] == 'argus')
+    caso('18 a saúde com o juízo do saude.py (≤ 8 chaves)', m['saude']['situacao'] == 'esperando' and m['saude']['online'] is True and len(m['saude']) <= 8)
+    caso('18 esperando = sem fazendo e sem pausa', m['fazendo'] is None and m['pausado'] is False)
+    est4(etapa='conferindo o app', desde=time.time() - 60, prazo=5400, fazendo={'pedido': 'dono-x', 'setor': 'app', 'modo': 'completa', 'desde': time.time() - 60})
+    m = PS.maquina_campos(CX4)
+    caso('18 fazendo = {robo, o_que ≤ 80, desde}', set(m['fazendo']) == {'robo', 'o_que', 'desde'} and m['fazendo']['robo'] == 'argus'
+         and 0 < len(m['fazendo']['o_que']) <= 80 and m['saude']['situacao'] == 'trabalhando')
+    est4(etapa='buscando o código', desde=time.time() - 3600, prazo=120, online=False, motivo_rede='a rede não respondeu')
+    m = PS.maquina_campos(CX4)
+    caso('18 travado e sem internet chegam à Central, com o motivo', m['saude']['situacao'] == 'travado' and m['saude']['online'] is False and m['saude']['motivo'])
+    os.remove(os.path.join(CX4, 'estado.json')); m = PS.maquina_campos(CX4)
+    caso('18 sem estado = parado (nunca finge que está tudo bem)', m['saude']['situacao'] == 'parado')
+    mandou = []
+    est4(); PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
+    caso('18 escreve na primeira vez', len(mandou) == 1)
+    PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
+    caso('18 nada mudou = não escreve de novo (antes de 5 min)', len(mandou) == 1)
+    est4(etapa='conferindo o app', desde=time.time(), prazo=5400, fazendo={'pedido': 'y', 'setor': 'app', 'modo': 'rapida', 'desde': time.time()})
+    PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
+    caso('18 mudou o que faz = escreve na hora', len(mandou) == 2)
+    reg = os.path.join(CX4, 'maquina.json'); r = json.load(open(reg)); r['quando'] -= 301; json.dump(r, open(reg, 'w'))
+    PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
+    caso('18 a cada 5 min escreve mesmo sem mudar (o sinal de vida na Central)', len(mandou) == 3)
+    w = PS.escrita_maquina(PS.maquina_campos(CX4), 'https://x/v1/projects/p/databases/(default)/documents')
+    caso('18 o vivo é a hora do servidor (a regra exige)', w['updateTransforms'] == [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]
+         and w['update']['name'] == 'projects/p/databases/(default)/documents/stellaMaquinas/pc' and 'updateMask' not in w)
+
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)
 print('PROVA OK %d/%d' % (casos, casos) if not falhas else 'FALHOU %d de %d:\n - ' % (len(falhas), casos) + '\n - '.join(falhas))
