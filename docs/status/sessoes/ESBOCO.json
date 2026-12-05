@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "passo 5: sinal de vida do plantão (saude.py)",
+ "arquivos": [
+  "work/stella/central"
+ ],
  "ultimas": [
   {
    "t": 1796475893.935893,
@@ -44,5 +46,5 @@
    "r": "Organização da casa APROVADA (memória 14:12) + Sala do Argus aprovada (14:17); montável parte 1 na Fila (sala-argus-1, APP); parte 2 perguntada à NUVEM"
   }
  ],
- "leu": 1796474818.9677374
+ "leu": 1796476147.625979
 }
