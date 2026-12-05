@@ -252,6 +252,7 @@
 - para **APP**: Conversar com o Argus sem código (dono 05/12 15:41) — a Sala do Argus (aprovada 03/12 14:17; sala-argus-1/2) e a Mesa da Stella com a caixa de conversa ligadas:
 - para **APP**: URGENTE (por dentro): o build.js do ramo app/atualiza-ao-vivo lê as peças do Argus em work/argus/motor/js — a pasta mudou para work/stella/robos/argus/motor/js 
 - para **APP**: IMPLEMENTAR A MESA (dono 05/12 19:11), um patch só, só no LaFouch Teste: work/esbocos/reuniao/mudanca.patch sobre a v654 (9b06b8fbc2) + COMO-FAZER.md (arquivos 
+- para **ESBOCO**: MESA pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). Por dentro, só teste: (1) crachá da equipe = o teu regras-teste.patch, como bloco MESA do tools
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
 - para **PC**: MESA (aprovada 05/12 18:48): o ARGUS ACORDA AS SESSÕES por mensagem. Teste pequeno pedido pelo dono: (1) no PC, um navegador próprio do Argus (playwright com pe
