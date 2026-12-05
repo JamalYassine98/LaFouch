@@ -57,6 +57,11 @@ const novaSala = (o) => Object.assign({ uid: 'aparelho1', criada: serverTimestam
 const ordem = (o) => Object.assign({ n: 1, faz: 'toca', nome: 'Caixa', k: 0, criada: serverTimestamp() }, o);
 const resposta = (o) => Object.assign({ n: 1, ok: true, tela: 'caixa', coleta: { telas: 1 }, foto: FOTO, ms: 120 }, o);
 const comMsg = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Oi', em: 'x' })); };
+// MESA (05/12): a sala ligada + a base, uma cópia do dia, um movimento e (se pedir) o pedido de entrada de um aparelho
+const mesaPronta = (zap) => async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled(async (c) => { const f = c.firestore();
+  await setDoc(doc(f, 'backups', 'zbase-sync'), { ts: 1, d: 'base' }); await setDoc(doc(f, 'backups', '2099-01-01'), { d: 'copia' });
+  await setDoc(doc(f, 'mov', 'm0'), { a: 'cliente', ts: 1 }); if (zap) await setDoc(doc(f, 'backups', 'zap-APAB12'), Object.assign({ nome: 'Celular B', ts: 1, ap: 'APAB12', st: 'pend' }, zap)); }); };
+const zap = (o) => Object.assign({ nome: 'Celular B', ts: 2, ap: 'APAB12', st: 'pend' }, o);
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -103,6 +108,32 @@ const CASOS = [
   ['st', 'dono do teste', 'o dono ouve a voz', true, 'stellaVozes/semp/p123.mp3', (c) => getBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
   ['st', 'cliente', 'cliente ouve a voz', false, 'stellaVozes/semp/p123.mp3', (c) => getBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
   ['st', 'semp no PC', 'o robô lê a voz', false, 'stellaVozes/semp/p123.mp3', (c) => getBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
+  // MESA (aprovada 05/12 17:26 e 18:48): o crachá da equipe (login da sala) na sincronização — o fluxo
+  ['fs', 'sessão da sala', 'a equipe lê a base', true, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
+  ['fs', 'sessão da sala', 'a equipe lê as cópias', true, mesaPronta(), (c) => getDocs(collection(c.firestore(), 'backups'))],
+  ['fs', 'sessão da sala', 'a equipe cria um movimento', true, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'mov', 'm1'), { a: 'cliente', ts: 2 })],
+  ['fs', 'sessão da sala', 'a equipe lê os movimentos', true, mesaPronta(), (c) => getDocs(collection(c.firestore(), 'mov'))],
+  ['fs', 'sessão da sala', 'a equipe pede para entrar (zap pend)', true, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), zap())],
+  ['fs', 'sessão da sala', 'a equipe diz "estou aqui"', true, mesaPronta({}), (c) => updateDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), { ts: 3 })],
+  ['fs', 'sessão da sala', 'a equipe cancela o próprio pedido', true, mesaPronta({}), (c) => updateDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), { st: 'no', rev: true })],
+  ['fs', 'sessão da sala', 'a equipe pede de novo depois de recusada', true, mesaPronta({ st: 'no', rev: true }), (c) => setDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), zap({ rev: false }))],
+  // MESA: as travas (403)
+  ['fs', 'sessão da sala', 'TRAVA: a equipe se aprova sozinha', false, mesaPronta({}), (c) => updateDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), { st: 'ok' })],
+  ['fs', 'sessão da sala', 'TRAVA: a equipe troca a base', false, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'backups', 'zbase-sync'), { ts: 9 })],
+  ['fs', 'sessão da sala', 'TRAVA: a equipe escreve a cópia do dia', false, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'backups', '2099-01-01'), { d: 'x' })],
+  ['fs', 'sessão vencida', 'TRAVA: crachá vencido lê a base', false, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
+  ['fs', 'login velho da sessão', 'TRAVA: crachá de geração velha lê a base', false, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
+  ['fs', 'sessão de outra sala', 'TRAVA: crachá de outra sala lê a base', false, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
+  ['fs', 'sessão da sala', 'TRAVA: a equipe lê o que não é da mesa (atacadoContas)', false, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'atacadoContas', 'x'))],
+  ['fs', 'sessão da sala', 'a equipe apaga um movimento', false, mesaPronta(), (c) => deleteDoc(doc(c.firestore(), 'mov', 'm0'))],
+  ['fs', 'sessão da sala', 'a equipe muda um movimento', false, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'mov', 'm0'), { a: 'outro' })],
+  ['fs', 'sessão da sala', 'a equipe apaga a cópia', false, mesaPronta(), (c) => deleteDoc(doc(c.firestore(), 'backups', '2099-01-01'))],
+  ['fs', 'sessão da sala', 'pedido de entrada no nome de outro aparelho', false, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), zap({ ap: 'APZZ99' }))],
+  ['fs', 'sessão da sala', 'pedido de entrada já aprovado', false, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), zap({ st: 'ok' }))],
+  ['fs', 'sessão da sala', 'pedido de entrada com campo a mais', false, mesaPronta(), (c) => setDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), zap({ base: 'x' }))],
+  ['fs', 'sessão da sala', 'a equipe desfaz a revogação dizendo "estou aqui"', false, mesaPronta({ st: 'no', rev: true }), (c) => updateDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), { rev: false, ts: 3 })],
+  ['fs', 'aparelho', 'o celular anônimo da sala lê as cópias', false, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
+  ['fs', 'sessão da sala', 'sala de 61 min atrás: a equipe não lê mais', false, async () => { await mesaPronta()(); await salaPronta('ligada', 61 * MIN)(); }, (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],

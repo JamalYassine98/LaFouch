@@ -69,6 +69,26 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
 # Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
 SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']
 NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
+# MESA (aprovada pelo dono 05/12 17:26 e 18:48; work/esbocos/mesa-compartilhada): o CRACHÁ DA EQUIPE na sincronização é o login da sala
+# (daSala: código do dono, 1 h, uma geração por sessão). A equipe lê e cria movimentos, lê as cópias e só PEDE para entrar (zap-<aparelho>);
+# aprovar, revogar, a base (zbase-sync) e a cópia do dia continuam só do dono. Só no projeto de teste; a loja real nunca vê isto.
+MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala) na sincronização; nunca aprova, nunca a base, nunca a cópia do dia
+    function equipe() { return request.auth != null && request.auth.token.get('sala', '') != '' && daSala(request.auth.token.sala) && viva(request.auth.token.sala); }
+    function zapDe(d) { return d.matches('^zap-AP[A-Z0-9]{4}$') && request.resource.data.get('ap', '') == d.split('-')[1]; }
+    function zapCampos() { return request.resource.data.keys().hasOnly(['nome', 'ts', 'ap', 'st', 'cod', 'rev']); }
+    match /mov/{d} {
+      allow read, create: if equipe();
+    }
+    match /backups/{d} {
+      allow read: if equipe();
+      allow create: if equipe() && zapDe(d) && request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false && zapCampos();
+      allow update: if equipe() && zapDe(d) && zapCampos() && (
+        (request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false)        // pedir (de novo): o dono decide
+        || (request.resource.data.st == 'no' && request.resource.data.get('rev', false) == true)        // cancelar o próprio pedido
+        || (request.resource.data.get('st', '') == resource.data.get('st', '')
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
+    }
+"""
 SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     // a sessão que entrou pela porta: a marca da sala, dentro do prazo, e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho)
@@ -190,7 +210,7 @@ def monta():
     if linhas[-1].strip() != '}' or linhas[-2].strip() != '}':
         raise SystemExit('firestore.rules: fim inesperado (esperava "  }" e "}")')
     corte = '\n'.join(linhas[:-2]) + '\n'
-    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + '  }\n}\n', STORAGE
+    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + '  }\n}\n', STORAGE
 
 
 def main():
@@ -200,7 +220,7 @@ def main():
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:
             raise SystemExit('regras de teste desatualizadas: ' + ', '.join(ruins) + ' — rode python3 tools/regras-teste.py')
-        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas')
+        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa')
         return
     for n, t in alvos.items():
         open(os.path.join(RAIZ, n), 'w', encoding='utf-8').write(t)

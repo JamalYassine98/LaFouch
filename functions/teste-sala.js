@@ -53,7 +53,8 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   const r2 = await Sala.entra(db.io, { codigo: '123456', sessao: 'APP' }, T + 4000 + 10 * 60e3 + 1);
   ok(r2.ok && db.salas['123456'].estado === 'ligada', 'passados 10 min do 5º erro: desbloqueia');
   ok(Sala.BLOQUEIO.erros === 5 && Sala.BLOQUEIO.janelaMin === 10 && Sala.DURA === H && Sala.SESSOES.join() === 'ESBOCO,APP,NUVEM,SITE,PC,IDEIAS,RETRATOS,ARGUS'
-    && /SESSOES = \['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'\]/.test(require('fs').readFileSync(__dirname + '/../tools/regras-teste.py', 'utf8')) && String(Sala.CODIGO) === String(/^[0-9]{6}$/), 'a regra (5 erros / 10 min / 6 números / 1 h / sessões = as das regras) mora num lugar só (sala.js)');
+    && /SESSOES = \['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'\]/.test(require('fs').readFileSync(__dirname + '/../tools/regras-teste.py', 'utf8'))
+    && /chama\.hasOnly\(\['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'\]\)/.test(require('fs').readFileSync(__dirname + '/../firestore.rules', 'utf8')) && String(Sala.CODIGO) === String(/^[0-9]{6}$/), 'a regra (5 erros / 10 min / 6 números / 1 h / sessões = as das regras e o chama do sala_entra) mora num lugar só (sala.js)');
   console.log(falhas ? falhas + ' FALHA(S)' : 'sala: ' + n + ' testes ok');
   process.exit(falhas ? 1 : 0);
 })();

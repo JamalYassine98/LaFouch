@@ -11,7 +11,7 @@ const ROBOS = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'];
 const ONDES = ['pc', 'nuvem'];
 // tudo o que se pode pedir a um robô (lista fechada: ação fora daqui é recusada)
 const ACOES = ['conversar', 'lembrar', 'marcar_visto', 'conferir', 'android', 'pausar', 'retomar', 'conferir_vozes', 'saude',
-  'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina', 'sala_entra', 'religar'];
+  'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina', 'sala_entra', 'religar', 'conversa'];
 // as que MEXEM NA LOJA: só com a digital do dono (aprovado 02/12 12:16)
 const MEXE = ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar'];
 // prazos de apagar (TTL do Firestore no campo "expira")

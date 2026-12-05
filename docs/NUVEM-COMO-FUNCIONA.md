@@ -104,7 +104,11 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   `voz_gera`: dados = {robo, frase ≤ 300}. `voz_ensina`: dados = {estudo, fala boa|robotica, palavras ≤ 20, motivo ≤ 300}.
   A forma mora só no `dadosOk()` das regras; as outras ações não levam `dados`.
 - STELLA PASSO 3 (05/12): ação `sala_entra` só `para: 'argus'`, dados = {codigo: texto de 6 números, vence: timestamp}: o código do laboratório
-  mora só no pedido e na sala, nunca no projeto. Ação `religar` sem dados. A sessão `ARGUS` entrou na lista da sala (sala.js e regras). A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  mora só no pedido e na sala, nunca no projeto. Ação `religar` sem dados. A sessão `ARGUS` entrou na lista da sala (sala.js e regras).
+- MESA (aprovada 05/12 17:26 e 18:48; só teste, bloco MESA do `tools/regras-teste.py`): o crachá da equipe na sincronização é o login da sala
+  (`equipe()` = daSala + viva). A equipe lê e cria `mov`, lê `backups` e só pede/cancela/diz "estou aqui" em `backups/zap-AP????`.
+  Aprovar, revogar, a base `zbase-sync` e a cópia do dia continuam só do dono. `sala_entra` ganhou `chama` (lista de sessões da porta, até 8;
+  a mesma lista do sala.js, conferida no teste-sala). Ação `conversa` (dono 15:41): só `para: 'argus'`, dados = {texto 1–500, lugar sala|mesa}. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

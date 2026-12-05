@@ -7,9 +7,9 @@ const RAIZ = path.join(__dirname, '..');
 let falhas = 0; const ok = (c, t) => { console.log((c ? '  ok  ' : ' FALHA ') + t); if (!c) falhas++; };
 let saiu = '';
 try { saiu = execFileSync('python3', [path.join(RAIZ, 'tools/regras-teste.py'), '--conferir'], { encoding: 'utf8' }); } catch (e) { saiu = String(e.stdout || '') + String(e.stderr || ''); }
-ok(/iguais às reais \+ relatórios \+ Argus ao vivo \+ salas/.test(saiu), 'regras do teste = firestore.rules da loja (dono do teste) + só relatórios, Argus ao vivo e salas (remontar: python3 tools/regras-teste.py)');
+ok(/iguais às reais \+ relatórios \+ Argus ao vivo \+ salas \+ mesa/.test(saiu), 'regras do teste = firestore.rules da loja (dono do teste) + só relatórios, Argus ao vivo e salas (remontar: python3 tools/regras-teste.py)');
 const real = fs.readFileSync(path.join(RAIZ, 'firestore.rules'), 'utf8'), teste = fs.readFileSync(path.join(RAIZ, 'firestore.teste.rules'), 'utf8');
-ok(!/relatorios/.test(real) && !/stellaArgus/.test(real) && !/salas/.test(real), 'as áreas do teste (relatórios, Argus ao vivo e salas) NUNCA entram nas regras da loja real');
+ok(!/relatorios/.test(real) && !/stellaArgus/.test(real) && !/salas/.test(real) && !/equipe\(\)/.test(real), 'as áreas do teste (relatórios, Argus ao vivo, salas e o crachá da mesa) NUNCA entram nas regras da loja real');
 ok(!/jJzNDoMHtuRNOAF1GhJfNYDMlE63/.test(teste) && /uvYpqxPJZjTsSE9SACouW0nZH4d2/.test(teste), 'o teste só conhece o dono do projeto de teste');
 const bloco = teste.slice(teste.indexOf('match /relatorios/'));
 ok(/allow create:/.test(bloco) && !/allow (read|get|list|update|delete|write)/.test(bloco.slice(0, bloco.indexOf('\n    }'))), 'relatórios: só criar — ninguém lê, muda ou apaga pelo celular');
@@ -28,9 +28,12 @@ ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsS
   && /token\.get\('onde', ''\) == 'pc'/.test(stVoz) && /2 \* 1024 \* 1024/.test(stVoz) && /audio\/mpeg/.test(stVoz), 'áudio das vozes: só o crachá daquele robô no PC grava (até 2 MB, MP3), só o dono do teste ouve');
 const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
 ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
-const sal = teste.slice(teste.indexOf('match /salas/'));
+const sal = teste.slice(teste.indexOf('match /salas/'), teste.indexOf('// TESTE (05/12/2026): MESA'));
 ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow create: if n\.matches\('\^\(ESBOCO\|APP\|NUVEM\|SITE\|PC\|IDEIAS\|RETRATOS\|ARGUS\)-\[0-9\]\{4\}\$'\) && daSala\(c\) && daSessao\(n\)/.test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
   && /duration\.value\(1, 'h'\)/.test(sal) && !/allow (write|update|delete)/.test(sal.slice(sal.indexOf('match /ordens/'))), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem e resposta ninguém muda nem apaga');
+const mesa = teste.slice(teste.indexOf('// TESTE (05/12/2026): MESA'));
+ok(/match \/mov\/\{d\} \{\s*allow read, create: if equipe\(\);\s*\}/.test(mesa) && !/allow (delete|write)/.test(mesa) && !/zbase/.test(mesa)
+  && /zapDe\(d\) && request\.resource\.data\.st == 'pend'/.test(mesa) && !/st == 'ok'/.test(mesa), 'mesa: a equipe lê e cria movimentos, lê as cópias e só pede/cancela/diz "estou aqui" no zap-<aparelho>; nunca apaga, nunca aprova');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
 ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage, 'publicar no teste usa firebase.teste.json; a loja real continua com firebase.json');
 console.log(falhas ? falhas + ' FALHA(S)' : 'regras-teste: tudo ok');
