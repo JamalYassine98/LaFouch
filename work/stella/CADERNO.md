@@ -26,7 +26,8 @@ MEMORIA-PROJETO (04/12 e 05/12). Desenho para o dono: artefato "Colmeia Stella: 
    (4) o Claude OLHA o resultado de verdade (a foto, o arquivo, o registro), não só o "ok"; (5) a resposta diz o que foi e o que
    NÃO foi testado.
 3. **Nós testamos, não o Argus lento** (dono 05/12 09:46): o conferidor de hoje faz direito, mas é lento demais para conferir a
-   Stella; ela é testada pelas provas dela, pelo emulador e pelo PC. **O upgrade do Argus vem depois da Stella completa.**
+   Stella; ela é testada pelas provas dela, pelo emulador e pelo PC. **O upgrade do Argus vem logo depois do essencial da Stella**
+   (dono 12:22: "se a gente não pegar o Argus o quanto antes, todos os outros consertos vão demorar demais") — ver §5, a ordem.
 4. **Teste primeiro, nada de achismo** (dono 05/12): antes de afirmar uma causa, provar — o "plantão preso por falta de internet"
    de 05/12 era, na verdade, um envio que falhou calado (por isso nasceu o envia.py).
 5. **PC potenciador, nuvem reserva** (dono 03/12 10:35): PC vivo, o trabalho vai ao PC; senão, à nuvem; o PC voltou, volta para ele.
@@ -61,7 +62,11 @@ work/esbocos/  work/kit/  work/obsoletos/
   D:\Stella (central, ferramentas/voz/aprendizado, robos/<n>/vozes e gestos com data e frase; mover e renomear, nunca apagar).
 
 ## 5. O caminho
-Cada passo começa com a sua prova escrita e só começa quando o anterior estiver provado e com o ok do dono.
+**A ORDEM (dono 05/12 12:20–12:23):** (1) a Stella pronta no essencial — passos 1 a 3 → (2) o Argus entra na sala (fim do passo 3)
+→ (3) as MELHORIAS DO ARGUS (o upgrade, no mundo fixo) → (4) as sessões se conectam junto com ele (Conectar sem código) →
+(5) um TIME DE CONSTRUÇÃO (o Argus e as sessões na sala) faz o resto em paralelo: o vazamento (passo 4, a primeira aula), as mãos
+(5), o ao vivo (6), a interface da Central e o cérebro (7). As mãos na sala continuam esperando o vazamento fechado.
+Cada passo começa com a sua prova escrita e com o ok do dono.
 
 **Passo 1 · A Stella saber o que vale** — FEITO. O índice da memória (work/stella/memoria/indice.py) mostra primeiro a linha do mapa
 e avisa "não está no mapa"; toda sessão busca nele antes de propor (regra 2). Prova 7/7 aqui e no PC.
@@ -112,8 +117,9 @@ direto PC → celular; PC desligado → quadros pequenos pela nuvem, só enquant
 - Estudo diário: de dia trabalha e anota; placa livre → pratica; madrugada → treina; manhã → prova (só troca se melhorar). Pedido do
   dono pausa o estudo na hora. Placa dividida (4060 Ti 8 GB + 64 GB): voz e cérebro revezam; a troca RAM↔placa precisa ser provada.
 
-**Depois da Stella completa**: o upgrade do Argus (liberdade para testar, travas só nas bordas: hoje o vocabulário fechado, o toque
-pelo nome exato, as mãos que não navegam e o ritmo de 5 min dão falha falsa e rodadas de ~3 h) · o escritório do Argus · os outros
+**As melhorias do Argus (logo depois do passo 3, pela ordem acima)**: liberdade para trabalhar e testar, travas só nas bordas —
+hoje o vocabulário fechado, o toque pelo nome exato, as mãos que não navegam e o ritmo de 5 min dão falha falsa e rodadas de ~3 h.
+**Depois**: o escritório do Argus · os outros
 robôs nascendo da Stella · as sessões entrarem sozinhas na sala · a placa nova (RTX 5060 Ti 16 GB) · a VOZ (parada: "é enfeite").
 
 ## 6. A Central Stella
