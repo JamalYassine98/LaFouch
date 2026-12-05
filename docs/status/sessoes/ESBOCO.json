@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "dados da Central: o PC conta o estado (maquinas/pc) — desenho com a NUVEM",
+ "arquivos": [
+  "work/esbocos/central-pc/FATIA2-MAQUINAS.md",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796479141.6902206,
