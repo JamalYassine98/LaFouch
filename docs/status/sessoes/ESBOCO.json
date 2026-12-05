@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "caderno da Stella reescrito limpo (work/stella/CADERNO.md)",
- "arquivos": [
-  "work/stella",
-  "work/esbocos/colmeia-stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796481845.0494897,
+   "r": "Caderno da Stella reescrito limpo em work/stella/CADERNO.md (uma versão só, sem emendas). Laboratório 11:24–11:43: Vozes em 'procurando o PC…' (app sem login da Nuvem do app?), mãos não chegam à Central, dono preso na Stella — anotados como exercícios 10–12."
+  },
   {
    "t": 1796479743.0791013,
    "r": "Central fatia 2 (dados) pronta do lado do PC (6d2af9d698): ponte conta stellaMaquinas/pc (emulador 12/12) e atende pausar/retomar/religar; provas 70/70. Escudinho da Stella se atualizou SOZINHO no PC (11:03), menu e ícone certos; o clique não abre o app porque o app La Fouch não está instalado no PC (pasta vazia)."
@@ -41,10 +42,6 @@
   {
    "t": 1796344882.5977848,
    "r": "Teste ao vivo: sala conferida de ponta a ponta no lafouch-teste (login 200, sala 200, salaEntra 200, apagar 200); OK ESBOCO v645. Voz: régua completa (paraguaios, acabamento, semelhança, naturalidade UTMOS ≥4,0) e a régua escolhendo versões naturais (escolhe.py)."
-  },
-  {
-   "t": 1796342613.1675878,
-   "r": "OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC."
   }
  ],
  "leu": 1796477225.4543636
