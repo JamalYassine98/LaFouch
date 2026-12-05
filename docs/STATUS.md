@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Mesa parte 3: medir as mãos do Argus (hoje × aparelho dele) | work/esbocos/reuniao |
 
 ## Fila
 
