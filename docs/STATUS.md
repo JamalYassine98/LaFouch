@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | melhorias do Argus: diagnóstico com números (esboço) | work/esbocos |
 | NUVEM | Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste) | functions/sala.js, functions/stella.js, firestore.rules, tools/regras-teste.py |
 
 ## Fila

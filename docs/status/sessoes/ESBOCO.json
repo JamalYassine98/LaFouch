@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "melhorias do Argus: diagnóstico com números (esboço)",
+ "arquivos": [
+  "work/esbocos"
+ ],
  "ultimas": [
   {
    "t": 1796483891.5241067,
