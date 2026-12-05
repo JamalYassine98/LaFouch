@@ -1,7 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste)",
+ "arquivos": [
+  "functions/sala.js",
+  "functions/stella.js",
+  "firestore.rules",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796361393.343201,

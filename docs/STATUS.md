@@ -21,6 +21,7 @@
 |---|---|---|
 | APP | Stella passo 3: Ligar laboratório + aviso ao Argus (sala_entra) | src/96-ajustes.js, src/nucleo/teste-ao-vivo.js, docs/APP-COMO-FUNCIONA.md |
 | ESBOCO | casa: as fichas de cada robô para a pasta dele (lista antes) | work/esbocos/mesa-stella |
+| NUVEM | Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste) | functions/sala.js, functions/stella.js, firestore.rules, tools/regras-teste.py |
 
 ## Fila
 
