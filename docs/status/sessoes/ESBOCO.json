@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa compartilhada: esboço (cano provado em 2 aparelhos + crachá da sala)",
- "arquivos": [
-  "work/esbocos/mesa-compartilhada"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796501402.4971018,
+   "r": "Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono"
+  },
   {
    "t": 1796497181.025507,
    "r": "Hoje à tarde: parte 1a do Argus PROVADA NO PC (rodada inteira 31,8 min, lista guardada); a Stella OLHOU as fotos reais pelo Groq (4/4, 9 achados) — o PC (Ollama) ajustado para responder a tempo; cérebro na casa da Stella com caderno (C2); conversa no laboratório e sem código (Sala/Mesa: o PC já responde); consertos achados no PC de verdade; D:\\\\Stella com o escudinho stella.pyw; esboço do passo 0 da Mesa esperando o dono."
@@ -40,10 +42,6 @@
   {
    "t": 1796477237.9158564,
    "r": "passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows."
-  },
-  {
-   "t": 1796475893.935893,
-   "r": "casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo."
   }
  ],
  "leu": 1796500985.6600225
