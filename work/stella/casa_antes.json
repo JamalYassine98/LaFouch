@@ -1,0 +1,10 @@
+{
+ "commit": "9ba631d396",
+ "arquivos": 4934,
+ "provas_ok": [
+  "parte10_bordas.py",
+  "parte10b_letra.py",
+  "parte11a_limpeza_fase2.py",
+  "parte123_ao_vivo.py"
+ ]
+}

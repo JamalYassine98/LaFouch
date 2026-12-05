@@ -2,11 +2,12 @@
 # com a letra crescendo como a letra do celular (1,0× até 2,0×), e anota em cada tela até onde ela cresce SEM quebrar o design
 # e o que quebra primeiro (olho do designer + sai da tela + botão que quebrou a linha). Só leitura; nada vai para o ar.
 # uso: python3 analise.py <pasta do site servido em http://127.0.0.1:8000> <saida> <i0> <i1>
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import sys, os, json
 from playwright.sync_api import sync_playwright
 OUT, i0, i1 = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 os.makedirs(OUT + '/img', exist_ok=True)
-AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = casa.raiz()
 OLHO = open(RAIZ + '/work/kit/olho.js', encoding='utf-8').read()
 AP = [('Xiaomi 13T do dono', 386, 858, 3), ('celular pequeno', 320, 568, 2), ('celular', 360, 640, 3), ('celular alto', 360, 800, 3), ('iPhone', 390, 844, 3),
       ('celular grande', 412, 915, 2.6), ('iPhone Max', 430, 932, 3), ('celular deitado', 844, 390, 3), ('tablet pequeno', 600, 960, 2),

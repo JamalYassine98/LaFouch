@@ -3,7 +3,7 @@ name: Stella - Argus na nuvem (subir, rodar, ver)
 # 02/12/2026 (ESBOCO; dono 12:43: "tinha uma que vocês não precisavam de mim para o cloudshell"). O Argus da nuvem (Fase B3) sem o
 # dono colar comando: entra no lafouch-teste pela conta de publicação DO TESTE, SEM CHAVE guardada (o mesmo acesso de
 # configurar-teste.yml; tools/teste-projeto.json). Só o lafouch-teste, só o trabalho stella-argus; a loja real não é tocada.
-#   subir = monta a imagem e atualiza o trabalho (work/argus/nuvem/sobe.sh)
+#   subir = monta a imagem e atualiza o trabalho (work/stella/robos/argus/nuvem/sobe.sh)
 #   rodar = começa uma rodada (setor, modo, commit) e mostra o progresso até o fim
 #   ver   = mostra como está uma rodada (execucao) e as últimas linhas dela
 #   parar = cancela uma rodada (execucao) que travou
@@ -49,12 +49,12 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v2
       - name: Subir
         if: inputs.acao == 'subir'
-        run: bash work/argus/nuvem/sobe.sh
+        run: bash work/stella/robos/argus/nuvem/sobe.sh
       - name: Rodar (progresso ao vivo)
         if: inputs.acao == 'rodar'
         run: |
           E=$(gcloud run jobs execute $JOB --region $REG --project $P --args="${{ inputs.setor }},${{ inputs.modo }},${{ inputs.commit }}" --format='value(metadata.name)')
-          echo "RODADA: $E"; bash work/argus/nuvem/acompanha.sh "$E"
+          echo "RODADA: $E"; bash work/stella/robos/argus/nuvem/acompanha.sh "$E"
       - name: Parar
         if: inputs.acao == 'parar'
         run: gcloud run jobs executions cancel "${{ inputs.execucao }}" --region $REG --project $P -q
@@ -64,7 +64,7 @@ jobs:
           E="${{ inputs.execucao }}"; [ -n "$E" ] || E=$(gcloud run jobs executions list --job $JOB --region $REG --project $P --limit 1 --format='value(metadata.name)')
           gcloud run jobs executions list --job $JOB --region $REG --project $P --limit 5 \
             --format='table(metadata.name,status.startTime,status.completionTime,status.succeededCount,status.failedCount)'
-          bash work/argus/nuvem/acompanha.sh "$E" uma
+          bash work/stella/robos/argus/nuvem/acompanha.sh "$E" uma
           gcloud run jobs executions describe "$E" --region $REG --project $P --format='yaml(status.conditions,status.runningCount,status.retriedCount)' || true
           echo "IMAGEM DO TRABALHO: $(gcloud run jobs describe $JOB --region $REG --project $P --format='value(spec.template.spec.template.spec.containers[0].image)')"
           gcloud builds list --project $P --limit 3 --format='table(id.slice(0:8),createTime,status,images[0])' || true

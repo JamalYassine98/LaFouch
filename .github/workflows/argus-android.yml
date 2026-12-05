@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       pasta:
-        description: pasta dos retratos (padrão work/argus/retratos/app)
-        default: work/argus/retratos/app
+        description: pasta dos retratos (padrão work/stella/robos/argus/retratos/app)
+        default: work/stella/robos/argus/retratos/app
 
 permissions:
   contents: write
@@ -53,7 +53,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -change-locale pt-BR
           disable-animations: false   # animações ligadas, como no celular do dono (desligadas = "reduzir movimento" no WebView)
-          script: ARGUS_RETRATOS=${{ inputs.pasta }} bash work/argus/setor_app/no_emulador/roda.sh ${{ matrix.tema }}
+          script: ARGUS_RETRATOS=${{ inputs.pasta }} bash work/stella/robos/argus/setor_app/no_emulador/roda.sh ${{ matrix.tema }}
       - name: Resultado num ramo git (o download de artefato é bloqueado para a IA)
         if: always()
         run: |

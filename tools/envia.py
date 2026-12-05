@@ -6,7 +6,7 @@ Aqui nada é escondido e nada é dado como feito sem conferir:
   2. o envio leva SÓ o que foi pedido (o que estiver mexido e não foi pedido fica como está);
   3. a mensagem leva a autoria (Co-Authored-By e, se a sessão informar CLAUDE_SESSION, o Claude-Session);
   4. traz o que outras sessões enviaram antes (rebase), envia e CONFERE no GitHub arquivo por arquivo;
-  5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/prova_envia.py."""
+  5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/provas/prova_envia.py."""
 import os, sys, subprocess
 
 def git(*a, ok=True):

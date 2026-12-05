@@ -1,6 +1,6 @@
 # Central da Stella — desenho da NUVEM (parte 1) · 02/12/2026 · ESPERANDO O DONO
 
-Base: central aprovada pelo dono 02/12 11:34 (recado da ESBOCO; desenho em work/argus/esbocos/argus-nuvem/ESBOCO.md, seção 11:29).
+Base: central aprovada pelo dono 02/12 11:34 (recado da ESBOCO; desenho em work/esbocos/argus-nuvem/ESBOCO.md, seção 11:29).
 Nada implementado. Projeto: **lafouch-2f6bd** (onde o app vive — confirmado no src/97-nuvem.js); conta principal; só o grátis.
 
 ## 1. Quem é quem (o coração do desenho: sem chave guardada — regra 22)

@@ -6,6 +6,7 @@ mesmos nomes. Quem precisa de algo diferente diz no pedido (ex.: dpr=2, camera=T
     b = sim.navegador(pw)
     c = sim.contexto(b, 390, 844, toque=True, lingua='es-PY', camera=True)
 """
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os
 # o navegador de teste: o desta máquina de trabalho se existir; no PC do dono, o que o Playwright instalou (None = o dele)
 EXE = os.environ.get('ARGUS_CHROMIUM') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None)
@@ -15,7 +16,7 @@ ARGS = ['--no-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-ge
 # AS LETRAS VIAJAM COM O ARGUS (mundo fixo, 03/12): o navegador nunca usa as letras da máquina — só as de argus/motor/letras/arquivos/
 # com as regras de desenho da nuvem onde os retratos foram tirados. Assim a mesma tela sai igual na nuvem e no PC do dono.
 # pc = as do computador de sempre (Inter…); android = as que um Android tem (Roboto…, telas de celular).
-LETRAS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'argus', 'motor', 'letras')
+LETRAS_DIR = casa.robo('argus', 'motor', 'letras')
 def letras_conf(nome):
     """O arquivo de letras desta máquina: o modelo (letras/<nome>.conf) com o caminho da pasta de letras daqui."""
     alvo = os.path.join('/tmp', 'argus-letras-%s.conf' % nome)

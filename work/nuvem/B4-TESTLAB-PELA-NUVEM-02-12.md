@@ -13,7 +13,7 @@ O B4 leva esse mesmo teste para a nuvem. Nada é publicado sem o dono.
 1. **Quem pede:** o dono, uma sessão ou o Argus manda o pedido `android` na Stella (`stella/pedidos`).
    Não mexe na loja, então não pede a digital.
 2. **Quem executa:** o Argus da nuvem (Cloud Run Job, B3) ou uma função própria. Ele chama a API do Test Lab com o MESMO
-   APK de teste e o MESMO teste do `teste-celular.yml`. A configuração mora num lugar só (`work/argus/setor_app/testlab.json`),
+   APK de teste e o MESMO teste do `teste-celular.yml`. A configuração mora num lugar só (`work/stella/robos/argus/setor_app/testlab.json`),
    lida pelo PC e pela nuvem.
 3. **Antes de chamar, a trava do grátis** (`testlab/dia/<data>`, só o servidor escreve):
    - Soma os minutos já usados no dia, físicos e virtuais separados.

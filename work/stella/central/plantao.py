@@ -1,0 +1,300 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# ARGUS NOVO · Fase A5 (aprovada pelo dono 02/12 00:59): o ARGUS DE PLANTÃO no PC do dono. Liga junto com o Windows (o instalador
+# põe o ícone na inicialização) e fica esperando PEDIDOS na caixa de entrada: "confere o app no commit X" (rápida ou completa).
+# Pega o pedido, confere com a força do PC (os olhos em paralelo da fila) e devolve o RESULTADO na mesma caixa. PC desligado ou
+# pausado = o pedido espera. Pausar/continuar: o ícone ao lado do relógio (plantao/icone.pyw) escreve/apaga a pausa na caixa.
+#
+# A CAIXA, por enquanto, é uma pasta do PC (D:\Argus\caixa): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
+# pedido ali, e o dono também (ícone: "Conferir o app agora"). A caixa na NUVEM DE TESTES (aprovada 00:59, para a Sala e o celular)
+# precisa das regras do Firestore, que são da sessão NUVEM (regra 1b) — quando ela existir, esta pasta vira só a cópia local.
+#
+# Conferir o commit X: o plantão monta X numa pasta própria (git worktree) e põe nela o Argus de HOJE (o do main) — assim o app
+# conferido é o do pedido e o Argus é sempre o novo, nunca o Argus velho que o commit X carregava.
+#   python3 work/stella/central/plantao.py            (o laço: o ícone liga isto no Ubuntu do WSL)
+#   python3 work/stella/central/plantao.py uma        (faz os pedidos que estão na caixa e sai)
+import os, sys, json, time, glob, shutil, subprocess, socket, threading
+A = casa.robo('argus'); R = casa.raiz()
+CFG = os.path.join(os.path.expanduser('~'), '.argus', 'plantao.json')
+def cfg():
+    c = {'caixa': os.path.join(os.path.expanduser('~'), 'argus-caixa'), 'trabalho': os.path.join(os.path.expanduser('~'), '.argus', 'conferir')}
+    try: c.update(json.load(open(CFG)))
+    except Exception: pass
+    return c
+C = cfg(); CX = C['caixa']
+os.environ['ARGUS_PAUSA'] = os.path.join(CX, 'pausa.json')   # o ícone escreve aqui (motor/plantao.py lê)
+os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (itens feitos, olho a olho, progresso) mora na caixa: as sessões e a Sala
+                                                                    # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
+sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
+for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
+
+
+def git(*a, cwd=R): return subprocess.run(['git', '-C', cwd] + list(a), capture_output=True, text=True)
+
+
+AGORA, _BATE = {'fazendo': None}, threading.Lock()
+
+
+def batida(fazendo=None, extra=None):
+    """O estado do plantão na caixa (o escudinho e as sessões leem): vivo, o que faz, pausado. Muda o que ele faz e bate na hora."""
+    with _BATE: AGORA.clear(); AGORA.update({'fazendo': fazendo} | (extra or {}))
+    bate()
+
+
+def bate():
+    with _BATE:
+        e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado()} | AGORA
+        tmp = os.path.join(CX, '.estado.tmp'); json.dump(e, open(tmp, 'w'), ensure_ascii=False); os.replace(tmp, os.path.join(CX, 'estado.json'))
+
+
+def coracao():
+    """a batida a cada 10 s enquanto o processo vive, também no meio de um pedido longo: o escudinho sabe que 60 s sem batida
+    é plantão parado (e religa), e nunca confunde "trabalhando" com "morto" (dono 03/12 19:50)."""
+    while True:
+        time.sleep(10)
+        try: bate()
+        except Exception: pass
+
+
+def prepara(commit):
+    """A pasta do commit pedido, com o Argus de hoje dentro. Volta o caminho (ou levanta SystemExit com o motivo)."""
+    git('fetch', '-q', '--all')
+    c = git('rev-parse', '--verify', commit + '^{commit}').stdout.strip()
+    if not c: raise SystemExit('o commit %s não existe (nem depois de buscar)' % commit)
+    d = os.path.join(C['trabalho'], c[:12])
+    # cada commit montado ocupa ~2 GB: ficam só os 2 mais novos além deste (o disco C do dono é apertado)
+    velhos = sorted((x for x in glob.glob(os.path.join(C['trabalho'], '*')) if x != d), key=os.path.getmtime)[:-2]
+    for v in velhos: git('worktree', 'remove', '--force', v); shutil.rmtree(v, ignore_errors=True)
+    git('worktree', 'prune')
+    if not os.path.isdir(d):
+        os.makedirs(C['trabalho'], exist_ok=True); r = git('worktree', 'add', '-f', '--detach', d, c)
+        if r.returncode: raise SystemExit('não montei o commit: ' + r.stderr[-300:])
+    M.argus_de_hoje(d)   # o Argus de HOJE no lugar do que o commit carregava (motor/montagem.py)
+    return d, c
+
+
+def atualiza_argus():
+    """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
+    work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = segue com o que tem."""
+    eu = os.path.abspath(__file__); antes = open(eu, 'rb').read()
+    if git('fetch', '-q', 'origin', 'main').returncode == 0:
+        git('checkout', '-q', 'origin/main', '--', *[p for p, _ in M.PECAS])   # todas as peças do Argus (o kit/sim.py com as letras também)
+    ferramentas()
+    if open(eu, 'rb').read() != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
+        print('plantão novo no main: recomeçando com ele', flush=True)
+        os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])
+
+
+def ferramentas():
+    """O que o mundo fixo precisa nesta máquina e não vem no git: o ffmpeg (pacote imageio-ffmpeg, sem mexer no sistema). Uma vez só."""
+    try:
+        import imageio_ffmpeg  # noqa: F401
+    except ImportError:
+        # no venv do plantão (o PC) o pacote vai para o próprio venv; '--user' ali é recusado pelo pip e o ffmpeg nunca chegava (03/12)
+        fora = [] if sys.prefix != sys.base_prefix else ['--user', '--break-system-packages']
+        subprocess.run([sys.executable, '-m', 'pip', 'install', *fora, '--disable-pip-version-check', '-q', 'imageio-ffmpeg'])
+
+
+def voz_python():
+    """Quem ouve a voz: o python das vozes do PC do dono (Whisper e fonemas na placa de vídeo), chamado do Ubuntu pelo
+    próprio Windows. Na nuvem: o python desta máquina. Config: ~/.argus/plantao.json {"voz_python": "..."}."""
+    for x in (C.get('voz_python'), '/mnt/d/Backup LaFouch Voices/LaFouch-voz/venv-voz/Scripts/python.exe'):
+        if x and os.path.exists(x): return x
+    return sys.executable
+
+
+MOTORES = {}   # nome -> processo do motor quente (setor_voz/motor.py)
+
+def motor(nome, py, cam, log):
+    """o MOTOR QUENTE da voz (esboço voz-motor-quente, dono 04/12 02:26): um processo por venv, ligado uma vez e mantido vivo;
+    os modelos ficam na RAM dele. Devolve a pasta do motor, ou None se ele não ligou (o pedido segue pelo caminho de uma vez só)."""
+    pasta = os.path.join(CX, 'motores', nome); vivo = os.path.join(pasta, 'vivo')
+    def ligado():
+        try: return time.time() - json.load(open(vivo))['em'] < 15
+        except (OSError, ValueError, KeyError): return False
+    if ligado(): return pasta
+    os.makedirs(pasta, exist_ok=True)
+    pr = MOTORES.get(nome)
+    if pr is None or pr.poll() is not None:
+        MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(casa.ferramenta('voz'), 'motor.py')), cam(pasta)],
+                                         stdout=open(os.path.join(pasta, 'motor.log'), 'a'), stderr=subprocess.STDOUT)
+        log.write('motor %s ligado\n' % nome); log.flush()
+    t = time.time()
+    while time.time() - t < 90:
+        if ligado(): return pasta
+        if MOTORES[nome].poll() is not None: break
+        time.sleep(1)
+    log.write('motor %s não ligou: caminho de uma vez só\n' % nome); return None
+
+
+def faz_voz(p, pid, saida):
+    """Pedido de VOZ: os áudios ficam em caixa/voz/<id>/ (junto com o pedido); o setor voz devolve o resultado.
+    Roda no motor quente do venv certo; se ele não ligar, roda a porta.py uma vez só (o pedido nunca se perde)."""
+    base = os.path.join(CX, 'voz', pid); os.makedirs(base, exist_ok=True)
+    ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
+    porta = os.path.join(casa.ferramenta('voz'), 'porta.py'); t = time.time()
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        if p.get('desenho'):   # voz nova por descrição: o Qwen3-TTS no venv dele
+            try: py = venv_python(QWEN_WIN, QWEN_REQ, log)
+            except subprocess.CalledProcessError as e: return {'estado': 'não rodou', 'motivo': 'preparar o Qwen3-TTS falhou (ver rodada.log): %s' % e}
+        else: py = voz_python()
+        win = py.endswith('.exe')   # o python do Windows só entende caminho do Windows
+        cam = (lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()) if win else (lambda x: x)
+        m = motor('qwen' if p.get('desenho') else 'voz', py, cam, log); rc = None
+        if m:
+            sai = os.path.join(m, 'sai', pid + '.json')
+            json.dump({'pedido': cam(ped), 'saida': cam(saida)}, open(os.path.join(m, 'entra', pid + '.json'), 'w', encoding='utf-8'))
+            while not os.path.exists(sai):
+                if time.time() - t > 1500: break
+                time.sleep(1)
+            if os.path.exists(sai):
+                time.sleep(0.2); o = json.load(open(sai, encoding='utf-8')); os.remove(sai)
+                rc = 0 if o.get('ok') else 1; log.write('motor: %s\n' % o)
+        if rc is None:
+            rc = subprocess.run([py, cam(porta), cam(ped), cam(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
+    r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}
+    j = os.path.join(saida, 'resultado.json')
+    if os.path.exists(j):
+        v = json.load(open(j, encoding='utf-8')); r['estado'] = v['estado']; r['voz'] = v
+    else: r['estado'] = 'não rodou'; r['motivo'] = 'o setor voz não devolveu resultado (ver rodada.log)'
+    return r
+
+
+LP_WIN = '/mnt/d/Argus/ferramentas/liveportrait'
+QWEN_WIN = '/mnt/d/Argus/ferramentas/qwen-tts'
+PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
+TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124']
+GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
+QWEN_REQ = ['qwen-tts', 'soundfile']                    # Qwen3-TTS (Apache 2.0): voz nova desenhada por descrição
+
+
+def venv_python(pasta, req, log):
+    """O python de uma ferramenta da casa no Windows (placa de vídeo), num venv próprio na pasta dela, preparado sempre do
+    mesmo jeito (passos fixos): python 3.10 → pip → torch com CUDA (índice do PyTorch) → a lista da ferramenta. O pronto.txt
+    guarda a lista instalada: mudou a lista, instala de novo (o que já está instalado passa rápido)."""
+    py = os.path.join(pasta, 'venv', 'Scripts', 'python.exe'); marca = os.path.join(pasta, 'venv', 'pronto.txt')
+    lista = ' '.join(TORCH + req)
+    if os.path.exists(py) and os.path.exists(marca) and open(marca).read().split('\n', 1)[-1] == lista: return py
+    w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
+    os.makedirs(pasta, exist_ok=True)
+    if not os.path.exists(py):
+        subprocess.run([PY310, '-m', 'venv', w(os.path.join(pasta, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
+    pip = [py, '-m', 'pip', 'install', '--disable-pip-version-check']
+    subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
+    subprocess.run(pip + TORCH, stdout=log, stderr=subprocess.STDOUT, check=True)
+    subprocess.run(pip + req, stdout=log, stderr=subprocess.STDOUT, check=True)
+    open(marca, 'w').write(time.strftime('%Y-%m-%d %H:%M:%S') + '\n' + lista)
+    return py
+
+
+def gesto_python(log):
+    """O python do LivePortrait (a lista é o requirements_base dele, sem o gradio, + o que falta)."""
+    req = [l.strip() for l in open(os.path.join(LP_WIN, 'requirements_base.txt')) if l.strip() and not l.startswith('gradio')] + GESTO_EXTRA
+    return venv_python(LP_WIN, req, log)
+
+
+def faz_gesto(p, pid, saida):
+    """Pedido de GESTO: o retrato e a referência ficam em caixa/gesto/<id>/; o setor gesto devolve o robô fazendo o gesto."""
+    base = os.path.join(CX, 'gesto', pid); os.makedirs(base, exist_ok=True)
+    ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
+    w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
+    t = time.time()
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        try: py = gesto_python(log)
+        except subprocess.CalledProcessError as e: return {'estado': 'não rodou', 'motivo': 'preparar o LivePortrait falhou (ver rodada.log): %s' % e}
+        rc = subprocess.run([py, w(os.path.join(casa.ferramenta('gesto'), 'porta.py')), w(ped), w(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
+    r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}
+    j = os.path.join(saida, 'resultado.json')
+    if os.path.exists(j): v = json.load(open(j, encoding='utf-8')); r['estado'] = v['estado']; r['gesto'] = v
+    else: r['estado'] = 'não rodou'; r['motivo'] = 'o setor gesto não devolveu resultado (ver rodada.log)'
+    return r
+
+
+def faz_stella(saida):
+    """Pedido da STELLA (dono 05/12 07:39–07:49): roda as provas dela (work/stella/provas/prova_*.py) aqui no PC, pelo código que o
+    plantão acabou de trazer. A Stella é o sistema e aponta para o Argus; o pedido é do plantão, não de um setor do Argus."""
+    t = time.time(); provas = []
+    with open(os.path.join(saida, 'rodada.log'), 'w') as log:
+        for pr in sorted(glob.glob(os.path.join(casa.provas(), 'prova_*.py'))):
+            r = subprocess.run([sys.executable, pr], capture_output=True, text=True, timeout=600, cwd=R)
+            log.write(r.stdout + r.stderr); provas.append({'nome': os.path.basename(pr), 'saiu': r.returncode, 'saida': (r.stdout + r.stderr)[-1500:]})
+    ok = bool(provas) and all(x['saiu'] == 0 for x in provas)
+    return {'estado': 'PROVAS OK' if ok else ('FALHOU' if provas else 'não rodou'), 'provas': provas, 'pc': socket.gethostname(),
+            'minutos': round((time.time() - t) / 60, 1)}
+
+
+def faz(arq):
+    p = json.load(open(arq, encoding='utf-8-sig'))   # utf-8-sig: aceita arquivo com BOM (o ícone antigo, de PowerShell, escrevia assim)
+    pid = p.get('id') or os.path.basename(arq)[:-5]; setor = p.get('setor', 'app'); modo = p.get('modo', 'rapida')
+    saida = os.path.join(CX, 'resultados', pid); os.makedirs(saida, exist_ok=True)
+    batida({'pedido': pid, 'setor': setor, 'modo': modo, 'desde': time.time()})
+    res = {'id': pid, 'pedido': p, 'inicio': time.strftime('%Y-%m-%d %H:%M:%S')}
+    try:
+        atualiza_argus()
+        if setor == 'voz':
+            res.update(faz_voz(p, pid, saida)); raise StopIteration
+        if setor == 'gesto':
+            res.update(faz_gesto(p, pid, saida)); raise StopIteration
+        if setor == 'stella':
+            res.update(faz_stella(saida)); raise StopIteration
+        d, c = prepara(p.get('commit') or 'origin/main'); res['commit'] = c
+        res.update(M.roda_porta(d, setor, modo, saida, env={'ARGUS_PAUSA': os.environ['ARGUS_PAUSA']}))
+        if P.pausado(): res['estado'] = 'pausado'
+    except StopIteration: pass
+    except SystemExit as e: res['estado'] = 'não rodou'; res['motivo'] = str(e)
+    except Exception as e: res['estado'] = 'não rodou'; res['motivo'] = '%s: %s' % (type(e).__name__, e)
+    res['fim'] = time.strftime('%Y-%m-%d %H:%M:%S')
+    json.dump(res, open(os.path.join(saida, 'resultado.json'), 'w'), ensure_ascii=False, indent=1)
+    if res['estado'] != 'pausado': shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq)))   # pausado: o pedido fica (continuar retoma)
+    batida(None, {'ultimo': {'id': pid, 'estado': res['estado'], 'fim': res['fim']}})
+    return res
+
+
+def chave(p):
+    """o que faz dois pedidos serem o MESMO pedido: mesmo setor, mesmo modo, mesmo commit."""
+    if p.get('setor') in ('voz', 'gesto'): return (p.get('setor'), p.get('id'))   # cada pedido de voz ou de gesto traz os seus arquivos
+    return (p.get('setor', 'app'), p.get('modo', 'rapida'), p.get('commit') or 'origin/main')
+
+
+def uma():
+    """faz os pedidos da caixa, do mais velho para o mais novo. Um pedido igual a outro que já espera na fila (dois cliques,
+    a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
+    vistos = set()
+    for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
+        try: pj = json.load(open(arq, encoding='utf-8-sig')); k = chave(pj)
+        except Exception: pj, k = {}, None
+        if P.pausado(pj.get('setor', 'app')): continue   # pausado para este setor: o pedido espera na caixa
+        if k is not None and k in vistos:
+            os.makedirs(os.path.join(CX, 'repetidos'), exist_ok=True)
+            shutil.move(arq, os.path.join(CX, 'repetidos', os.path.basename(arq))); print('pedido', os.path.basename(arq), '→ repetido', flush=True)
+            continue
+        vistos.add(k)
+        print('pedido', os.path.basename(arq), '→', faz(arq)['estado'], flush=True)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['uma']: uma(); sys.exit(0)
+    # um plantão só: a trava fica com este processo enquanto ele vive (o ícone só manda ligar; se já há um, este sai)
+    import fcntl
+    os.makedirs(os.path.dirname(CFG), exist_ok=True)
+    trava = open(os.path.join(os.path.dirname(CFG), 'plantao.trava'), 'w')
+    try: fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: sys.exit(0)
+    print('Argus de plantão · caixa:', CX, flush=True)
+    threading.Thread(target=coracao, daemon=True).start()
+    ultima = 0; PONTE = []
+    while True:
+        if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo
+            ultima = time.time()
+            try: atualiza_argus()
+            except Exception as e: print('não atualizei (segue):', e, flush=True)
+            if not PONTE:   # a ponte liga DEPOIS da primeira atualização: assim ela nasce sempre com o código novo
+                PONTE.append(1)
+                # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio
+                try:
+                    import ponte_stella
+                    sys.path.insert(0, os.path.join(A, 'motor')); import mundo
+                    threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
+                except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
+        try: batida(); uma()
+        except Exception as e: print('erro no laço (segue):', e, flush=True)
+        time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)

@@ -9,9 +9,10 @@ Uso (o dono roda num terminal, porque o openssl pede a frase da chave):
 Só montar quando o dono pedir (regra 21 do CLAUDE.md).
 A chave fica sempre trancada em C:\\Users\\jamal\\LaFouch-chaves\\chave-nova.enc; ela é aberta numa pasta temporária só durante
 a montagem e apagada no fim, mesmo se der erro. Nenhuma senha ou chave fica no projeto (regra 22)."""
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = casa.raiz()
 CASA = os.path.expanduser('~')
 CHAVE_ENC = os.path.join(CASA, 'LaFouch-chaves', 'chave-nova.enc')
 SAIDA = os.path.join(CASA, 'LaFouch-apks')

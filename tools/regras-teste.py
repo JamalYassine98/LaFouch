@@ -9,9 +9,10 @@ Nunca editar os .teste.rules à mão: o teste functions/teste-regras-teste.js fa
 Uso:  python3 tools/regras-teste.py           (grava os dois arquivos)
       python3 tools/regras-teste.py --conferir (só confere; sai com erro se estiverem diferentes)
 """
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, sys
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = casa.raiz()
 UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (projeto lafouch-2f6bd)
 UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (projeto lafouch-teste)
 

@@ -7,8 +7,9 @@
 # Reprova se qualquer um SUBIR ou aparecer um novo. Pode só descer.
 #   python3 tools/remendos.py           confere (sai 1 se subiu)
 #   python3 tools/remendos.py --grava   baixa o teto para os números de hoje (recusa se algo subiu)
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re, os, sys, json, collections
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = casa.raiz()
 TETO = os.path.join(RAIZ, 'tests', 'teto-remendos.json')
 
 def conta(raiz=RAIZ):

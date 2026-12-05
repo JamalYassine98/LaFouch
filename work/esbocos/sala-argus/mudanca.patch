@@ -1,0 +1,169 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index db04d82..c6c539a 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -80,6 +80,8 @@
+     ['mesa', 'Stella'],
+     ['robo', 'Escritório'],
+     ['central', 'Central Stella'],
++    ['argus', 'Sala do Argus'],
++    ['argcam', 'Olho'],
+     ['ajustes', 'Ajustes']
+   ];
+ 
+diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
+new file mode 100644
+index 0000000..cd235d9
+--- /dev/null
++++ b/src/89a-sala-argus.js
+@@ -0,0 +1,56 @@
++  // A SALA DO ARGUS no celular (dono 03/12 14:17, esboço work/esbocos/salas-celular/esboco_sala_argus_final.png; fundamento
++  // da casa 03/12 14:12): na Stella o dono VÊ o robô trabalhando — o trabalho é a cena. Uma tela de celular, sem rolar: o nome e os
++  // números da rodada, a fila dos trabalhos dele, ele ao vivo, a parede de olhos em carrossel (a tela da vez no meio; amarelo =
++  // atenção), o selo por cima do quadro no fim e, ao pé da cena, Pendências ⌄ | Mesa de trabalho › numa faixa azulada.
++  // Tocar num olho = a CÂMERA AMPLIADA daquele olho (lugar ›, "‹ Sala do Argus"). PARTE 1: o desenho com dados de verdade — a rodada
++  // ao vivo (S.argusRodada) chega da nuvem na parte 2; até lá a sala diz que não há conferência agora, sem nada inventado.
++  // A conversa com ele é a parte 3 (quando a S.T.E.L.L.A virar IA). Sem "escuro" nem "1×": o app é só escuro e só letra 1× (dono 14:35).
++  var SA_TRAB = [['app', 'Conferir o app'], ['site', 'Conferir o site'], ['cam', 'Caminho app → site']];
++  var SA_OLHOS = 8;
++  function saRodada() { return S.argusRodada || null; }   // parte 2: { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
++  function saOlho(n) {
++    var r = saRodada(), o = r && r.olhos ? r.olhos.filter(function (x) { return x.n === n; })[0] : null;
++    return o || { n: n, tela: '', estado: 'livre' };
++  }
++  function saNomeOlho(n) { return 'Olho ' + n; }
++  function saMon(o, cls) {
++    var at = o.estado === 'at' || o.estado === 'al';
++    return '<button type="button" class="saMon' + (cls ? ' ' + cls : '') + (at ? ' at' : '') + '" data-act="saOlho" data-id="' + o.n + '" aria-label="Ampliar o ' + saNomeOlho(o.n) + '">' +
++      '<span class="saTela">' + (o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '</span>') + '</span>' +
++      '<span class="saEt"><i></i>' + saNomeOlho(o.n) + (o.tela ? ' · ' + esc(o.tela) : '') + '</span></button>';
++  }
++  var ICO_OLHO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
++  function renderSalaArgus() {
++    var el = $('v-argus');
++    if (!el || S.view !== 'argus') return;
++    var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
++    var nums = r ? '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : 'nenhuma conferência agora';
++    var est = r ? (r.selo ? 'Selo dado' : 'Conferindo') : 'Em repouso';
++    var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
++    var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
++      '<div class="saBar"><i style="width:' + (r ? Math.round(100 * r.feitas / Math.max(1, r.total)) : 0) + '%"></i></div>' +
++      '<div class="saFila">' + SA_TRAB.map(function (t) { return '<span class="saTr' + (r && r.que === t[0] ? ' on' : '') + '">' + t[1] + '</span>'; }).join('') + '</div>' +
++      '<div class="saBloco"><section class="saCena"><div class="saQ"><video class="saV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>' +
++      (r ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (r && r.selo ? ' ok' : '') + '">' + est + '</span></div>' +
++      '<div class="saLb">' + saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>') + '</div>' +
++      '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + saMon(saOlho(vez), 'on') + saMon(saOlho(pro), 'lado d') + '</div>' +
++      '<div class="saPts">' + Array.apply(null, Array(SA_OLHOS)).map(function (_, i) { var o = saOlho(i + 1); return '<i class="' + (i + 1 === vez ? 'on' : (o.estado === 'at' || o.estado === 'al') ? 'at' : '') + '"></i>'; }).join('') + '</div></section>' +
++      '<div class="saFaixa"><button type="button" class="saF" data-act="saPend" aria-expanded="' + !!S.saPend + '"><span>Pendências<small>' + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : 'nada agora') + '</small></span>' + SETA + '</button>' +
++      '<button type="button" class="saF" data-act="view" data-id="ajustes"><span>Mesa de trabalho<small>Ajustes</small></span><i aria-hidden="true">›</i></button></div>' +
++      (S.saPend ? '<section class="nvLista saPendL">' + (pend.length ? pend.map(linhaAv).join('') : '<div class="note n-ok">nada para o senhor agora</div>') + '</section>' : '');
++    el.innerHTML = h;
++  }
++  // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)
++  function renderArgCam() {
++    var el = $('v-argcam');
++    if (!el || S.view !== 'argcam') return;
++    var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
++    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? 'conferindo · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
++      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
++    if (feitos.length || fila.length) {
++      h += '<section class="saLst">' + feitos.map(function (f) { return '<div class="' + (f.res === 'falha' ? 'mau' : 'ok') + '"><span>' + esc(f.tela) + '</span><span>' + (f.res === 'falha' ? 'aviso' : 'conferida ✓') + '</span></div>'; }).join('') +
++        (o.tela ? '<div class="ag"><span>' + esc(o.tela) + '</span><span>conferindo</span></div>' : '') +
++        fila.map(function (t) { return '<div><span>' + esc(t) + '</span><span>na fila</span></div>'; }).join('') + '</section>';
++    } else h += '<div class="note n-ok">' + (r ? 'nada para este olho nesta rodada' : 'quando o Argus conferir, aqui aparece o que este olho fez') + '</div>';
++    el.innerHTML = h;
++  }
+diff --git a/src/97w-guardiao.js b/src/97w-guardiao.js
+index 4bb3800..43573aa 100644
+--- a/src/97w-guardiao.js
++++ b/src/97w-guardiao.js
+@@ -68,8 +68,12 @@
+   // Mesa da S.T.E.L.L.A (112a, dono 29/11 20:11): tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA")
+   ACT.msVer = function (k) {
+     if (!MESA.some(function (x) { return x[0] === k; })) return;
++    if (k === 'argus') return ACT.view('argus');   // o Argus tem a SALA dele (dono 03/12 14:17); os outros, o escritório até a sala de cada um chegar
+     S.rbK = k; return ACT.view('robo');
+   };
++  // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
++  ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
++  ACT.saPend = function () { S.saPend = !S.saPend; render(); };
+   // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
+   ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
+   // todas as conferências por assunto
+diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
+index 906ec80..4c8459d 100644
+--- a/src/99-render-persistencia.js
++++ b/src/99-render-persistencia.js
+@@ -55,6 +55,8 @@
+     renderMesa();
+     renderRobo();
+     renderCentral();
++    renderSalaArgus();
++    renderArgCam();
+     renderDash();
+     renderCaixa();
+     renderDesp();
+diff --git a/www/index.html b/www/index.html
+index 585ddb6..f9540df 100644
+--- a/www/index.html
++++ b/www/index.html
+@@ -156,6 +156,8 @@
+   <div id="v-mesa" class="view" hidden></div>
+   <div id="v-robo" class="view" hidden></div>
+   <div id="v-central" class="view" hidden></div>
++  <div id="v-argus" class="view" hidden></div>
++  <div id="v-argcam" class="view" hidden></div>
+   <div id="v-caixa" class="view"></div>
+   <div id="v-desp" class="view"></div>
+   <div id="v-fx" class="view"></div>
+diff --git a/www/style.css b/www/style.css
+index 2912577..94c8695 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3139,12 +3139,12 @@ p.cpE{margin:0 0 8px;font-size:14px}
+ 
+ /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
+    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
+-html[data-view=mesa],html[data-view=robo],html[data-view=central]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+-html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body{background:var(--bg)}
++html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=argus],html[data-view=argcam]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
++html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=argus] body,html[data-view=argcam] body{background:var(--bg)}
+ /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
+-html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=central] #mainnav{display:none}
++html[data-view=mesa] .top.logo-top,html[data-view=mesa] #mainnav,html[data-view=central] .top.logo-top,html[data-view=central] #mainnav,html[data-view=argus] .top.logo-top,html[data-view=argus] #mainnav,html[data-view=argcam] .top.logo-top,html[data-view=argcam] #mainnav{display:none}
+ html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
+-html[data-view=central]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
++html[data-view=central],html[data-view=argus],html[data-view=argcam]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
+ .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
+ .ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
+ #v-central .lbl.ctUrg{color:var(--bad)}
+@@ -3158,3 +3158,29 @@ html[data-view=central]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha d
+ .msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
+ .msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
+ .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
++
++/* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
++.saCab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.saCab h1{margin:0}
++.saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saNums b{color:var(--fg);font-weight:600}
++.saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
++.saFila{display:flex;gap:8px;margin:0;overflow:hidden}.saTr{flex:none;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.saTr.on{color:var(--accent);border-color:var(--accent)}
++.saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
++.saQ{position:relative;height:168px;border-radius:16px;overflow:hidden;background:#12161a}
++.saV{position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);mask-composite:intersect}
++.saRec{position:absolute;left:8px;top:8px;background:#000b;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}.saRec i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
++.saEst{position:absolute;left:8px;bottom:8px;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;background:#000b;border:1px solid var(--accent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
++.saLb{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:8px 8px}.saLb b{color:var(--accent);font-weight:600;letter-spacing:0;text-transform:none}
++.saCar{position:relative;height:240px;margin:0 -8px;overflow:hidden}
++.saMon{position:absolute;top:18px;width:108px;height:204px;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1117;opacity:.45;cursor:pointer}
++.saMon.on{top:0;width:128px;height:240px;left:calc(50% - 64px);opacity:1;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
++.saMon.e{left:0}.saMon.d{right:0}.saMon.at{border-color:var(--warn)}
++.saTela{position:absolute;inset:0;display:grid;place-items:center}.saLivre{display:grid;justify-items:center;gap:8px;color:var(--mute)}.saLivre small{font-size:12px}
++.saEt{position:absolute;left:0;right:0;bottom:0;background:#070b12dd;font-size:12px;font-weight:600;padding:4px 8px;display:flex;gap:8px;align-items:center;color:var(--fg);white-space:nowrap;overflow:hidden}
++.saEt i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.saMon.at .saEt i{background:var(--warn)}
++.saPts{display:flex;gap:8px;justify-content:center;margin:8px 0}.saPts i{width:6px;height:6px;border-radius:50%;background:var(--line)}.saPts i.on{background:var(--accent)}.saPts i.at{background:var(--warn)}
++.saFaixa{display:flex;border:1px solid var(--line);border-top-color:color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:0 0 20px 20px;background:linear-gradient(var(--accent-soft),var(--panel));overflow:hidden}
++.saF{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 16px;background:none;border:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer}
++.saF+.saF{border-left:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}.saF>span{color:var(--fg);font-size:15px}.saF small{display:block;color:var(--mute);font-size:13px}
++.saF[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPendL{margin-top:16px}
++.saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
++.saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}

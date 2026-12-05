@@ -35,4 +35,4 @@ jobs:
       - name: Configurar (só teste)
         run: bash tools/configura-publicar-nuvem.sh teste
       - name: Conferir de fora (login anônimo no teste; a loja real sem)
-        run: python3 work/argus/setor_nuvem/login_anonimo.py
+        run: python3 work/stella/robos/argus/setor_nuvem/login_anonimo.py
