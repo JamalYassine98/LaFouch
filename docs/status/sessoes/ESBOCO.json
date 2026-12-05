@@ -1,9 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "dados da Central: o PC conta o estado (maquinas/pc) — desenho com a NUVEM",
+ "agora": "Central fatia 2 parte 3: a ponte atende pausar/retomar/religar do celular",
  "arquivos": [
-  "work/esbocos/central-pc/FATIA2-MAQUINAS.md",
-  "work/stella/central/ponte_stella.py"
+  "work/stella/central/ponte_stella.py",
+  "work/stella/provas/prova_plantao.py"
  ],
  "ultimas": [
   {
