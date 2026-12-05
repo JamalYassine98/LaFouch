@@ -215,6 +215,9 @@
       if (cod !== TV.codigo) return;
       var est = d && d.fields && d.fields.estado ? tvJs(d.fields.estado) : '';
       if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
+      // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
+      var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
+      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });

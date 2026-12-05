@@ -187,6 +187,7 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 ## A Mesa / Reunião (só no LaFouch Teste; aprovada 05/12, montável work/esbocos/reuniao/)
 - Arquivos novos: `src/97-reuniao-teste.js` (Início › Reunião, telas `reuniao` e `reucam`, os ponteiros por sessão), `src/nucleo/conversa.js` (a conversa como UM componente, `cvCria`: doca ou botão redondo, painel, caixa com microfone), `src/89c-sala-argus-conversa.js` (a conversa no escritório do Argus: stellaPedidos `conversa`). `html.semBarra` esconde a barra onde o esboço pede; "Ligar laboratório" sai de Ajustes (a mesa abre pela Reunião).
 - Liga só com `CANAL.aoVivo` (a decisão "é teste" fica no canal.js).
+- **A mesa viva vem da sala** (ajuste 05/12 20:2x): `reuSala()` (97-reuniao-teste.js) — aberta = o código vale (esperando/testando); na mesa = `TV.sessoes` (o mapa `sessoes` do documento da sala, lido na ronda de 2 s do teste-ao-vivo.js); chamados = `S.reuChama` (gravado ao abrir). `__reuEsboco` só nas fotos (REU.esboco).
 - **Trava (dono 05/12):** o aparelho de SESSÃO (`S.nuvem.equipe`) nunca apaga a base: `apApagaTudo` (97-nuvem-segura.js) só tira o crachá da sessão desse aparelho e volta.
 - O `build.js` pergunta à casa da Stella onde moram as peças do Argus (`work/stella/casa.py robo argus motor js`).
 

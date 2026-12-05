@@ -9,7 +9,18 @@
   var REU = { sala: null, lista: null, aberto: null };
   var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { ate: 'HH:MM', quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
+  // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
+  // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama). As fotos e o ponteiro de cada um
+  // chegam por cima disso (parte 2). Fora do aparelho real, as fotos dos esboços põem a mesa inteira por __reuEsboco.
+  function reuSala() {
+    if (REU.esboco) return REU.esboco;
+    if (typeof TV !== 'object' || !TV.codigo || (TV.estado !== 'esperando' && TV.estado !== 'testando')) return null;
+    var quem = {};
+    (TV.sessoes || []).forEach(function (s) { quem[s] = (REU.vistos && REU.vistos[s]) || { faz: 'na mesa' }; });
+    return { ate: tvHora(TV.vence), quem: quem, chama: S.reuChama || [] };
+  }
   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
+    REU.sala = reuSala();
     var q = (REU.sala && REU.sala.quem) || {}, ch = (REU.sala && REU.sala.chama) || [];
     return REU_CADEIRAS.filter(function (c) { return q[c[0]] || ch.indexOf(c[0]) >= 0; }).map(function (c) {
       return q[c[0]] ? Object.assign({ id: c[0], nome: c[1] }, q[c[0]]) : { id: c[0], nome: c[1], vem: true };
@@ -86,8 +97,8 @@
     } });
   };
   function reuAbre(marca) {
+    S.reuChama = marca.slice(); saveSoon();
     tvNovaSala(marca);
-    REU.sala = { ate: tvHora(TV.vence), quem: {}, chama: marca.slice() };   // na versão real a sala da nuvem diz quem já chegou
     render();
   }
   ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
@@ -151,9 +162,9 @@
     c.addEventListener('pointerup', function () {
       if (!ini) return; var b = ini.b, id = b.dataset.id, m = Math.abs(ini.dx) + Math.abs(ini.dy), r = b.getBoundingClientRect(); ini = null;
       if (m < 8) { b.style.transform = ''; return ACT.reuCam(id); }
-      if (r.right < 24 || r.left > innerWidth - 24) { var q = REU.sala.quem[id]; if (q) q.aqui = false; return reuPip(); }   // para fora = dispensa
+      if (r.right < 24 || r.left > innerWidth - 24) { var q = REU.sala && REU.sala.quem[id]; if (q) { q.aqui = false; REU.vistos = REU.vistos || {}; REU.vistos[id] = q; } return reuPip(); }   // para fora = dispensa
       b.style.transform = ''; c.classList.toggle('esq', r.left + r.width / 2 < innerWidth / 2);   // solta = gruda no canto mais perto
     });
   }
-  if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.sala = o; render(); };   // fotos dos esboços e provas
+  if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.esboco = o; render(); };   // fotos dos esboços e provas
   reuCarrega();
