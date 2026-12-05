@@ -124,6 +124,9 @@ robôs nascendo da Stella · as sessões entrarem sozinhas na sala · a placa no
   ficou em "procurando o PC…" — exercício 11); a aba Máquinas ainda não
   lê a nuvem ("sem notícia") — entra quando se elaborar a interface da Central (dono 11:09), junto com o Religar e o estado honesto.
 - O app La Fouch do Windows (para o clique do escudinho abrir a Central) vem depois da interface (dono 11:09).
+- Para a interface: o PC conta "pausado" também na pausa "só conferências" (a voz e as provas seguem) — a tela deve dizer
+  "conferências pausadas", não só "pausado". O PC já conta o estado sem erro (sessão PC 11:42: maquina.json regravado a cada 2 min,
+  nenhum "Central (segue)").
 
 ## 7. Os primeiros exercícios do Argus (dono 07:19: "são os exercícios perfeitos")
 Do retrato da v653 × aprovado: (1) "Titan · 3 urgentes" com 1 bolinha vermelha e 3 amarelas · (2) "Margem da loja em 2,0%" com a 2ª
