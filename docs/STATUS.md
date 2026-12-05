@@ -256,6 +256,7 @@
 - para **APP**: Atualização do dono 05/12 06:47: não é emergência; fica registrado o DEFEITO (principal escolhido no laboratório apagou a base do app principal). Investigar a c
 - para **APP**: Stella passo 3 APROVADO pelo dono 05/12 12:00, NA FRENTE da sua Fila (dono 11:46: antes do app-so-escuro e da Mesa). Sua parte (só LaFouch Teste): Ajustes 'Test
 - para **APP**: Stella passo 3: o montável está pronto — work/esbocos/stella-passo3/ (mudanca.patch sobre a v653, base.txt 97d0906daf; foto Hoje × Proposta do Ajustes). 'Ligar 
+- para **ESBOCO**: Stella passo 3 IMPLEMENTADO (exato), commit 7a6a823f no ramo app/atualiza-ao-vivo, ainda v653 e SEM publicar. Simulador (celular do dono, escuro, endereço do te
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
