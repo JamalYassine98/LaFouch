@@ -246,17 +246,18 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: v654 (5.73.0) NO AR só no LaFouch Teste: commit 9b06b8fbc (= 7a6a823f + versão), run do publicar-app ok; /teste/version.json = 654; oficial segue v641. O dono v
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **ESBOCO\20261205-125321-APP.md**: v654 (5.73.0) NO AR só no LaFouch Teste: commit 9b06b8fbc (= 7a6a823f + versão), run do publicar-app ok; /teste/version.json = 654; oficial segue v641. O dono v
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 12:56 — PC: ensaio D:\Argus→D:\Stella (só leitura): tabela dos 103 resultados (46 sem mídia, 49 sem robô, 7 Argus, 1 Semp), lista do que aponta para D:\Argus, venvs ok (só activate/.exe/numba), liveportrait minúsculo funciona; ACHADO: motor quente da voz roda desde 04/12 06:39 do caminho velho work/argus/setor_voz/motor.py (já não existe) e prende qwen-tts\venv e caixa\motores\qwen
 - 05/12 12:53 — APP: v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641
 - 05/12 12:43 — NUVEM: Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128
 - 05/12 12:27 — PC: diagnóstico das melhorias do Argus (só leitura): só 3 conferências de verdade na caixa do PC (todas app rápida, 02–03/12), as 3 caíram (StopIteration na autoprova; 2× sem ffmpeg no vídeo do relatório); a caixa não guarda a lista das falhas nem a etapa 'não alcançada', e ninguém marcou falsas; toques 17,2 min = maior etapa
@@ -281,4 +282,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 04/12 01:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação
 - 04/12 01:21 — APP: v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641
 - 04/12 00:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
-- 04/12 00:43 — NUVEM: Fila 124: Storage stellaVozes publicado no lafouch-teste

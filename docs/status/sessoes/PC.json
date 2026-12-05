@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796486176.657311,
+   "r": "ensaio D:\\Argus→D:\\Stella (só leitura): tabela dos 103 resultados (46 sem mídia, 49 sem robô, 7 Argus, 1 Semp), lista do que aponta para D:\\Argus, venvs ok (só activate/.exe/numba), liveportrait minúsculo funciona; ACHADO: motor quente da voz roda desde 04/12 06:39 do caminho velho work/argus/setor_voz/motor.py (já não existe) e prende qwen-tts\\venv e caixa\\motores\\qwen"
+  },
+  {
    "t": 1796484438.021356,
    "r": "diagnóstico das melhorias do Argus (só leitura): só 3 conferências de verdade na caixa do PC (todas app rápida, 02–03/12), as 3 caíram (StopIteration na autoprova; 2× sem ffmpeg no vídeo do relatório); a caixa não guarda a lista das falhas nem a etapa 'não alcançada', e ninguém marcou falsas; toques 17,2 min = maior etapa"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796338927.0701213,
    "r": "Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou"
-  },
-  {
-   "t": 1796327656.9465091,
-   "r": "Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir."
   }
  ],
  "leu": 1796479252.552166
