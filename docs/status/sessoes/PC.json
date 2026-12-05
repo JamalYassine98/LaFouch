@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "escudinho novo fa4b0fd8: reinstalar e testar religar/recusa",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796478018.3909132,
+   "r": "escudinho novo fa4b0fd8: instalado (com saude.py), estado.json completo, prova_plantao 33/33, stella-teste PROVAS OK, religar ok (pid novo, feitos/), cópia do repo recusada; 10 cópias de icone.pyw listadas, nada apagado"
+  },
   {
    "t": 1796476887.917705,
    "r": "casa da Stella no PC: Ubuntu igual ao main, node_modules movido, work/argus vazio removido, plantão e escudinho pelo caminho novo (batida ok); 4 provas OK (14/14, 7/7, 12/12, 12/12)"

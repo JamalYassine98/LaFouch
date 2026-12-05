@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Mesa: Argus na base e Elia no alto (a ordem do relógio de seis) | work/esbocos/mesa-lab |
-| PC | escudinho novo fa4b0fd8: reinstalar e testar religar/recusa | — |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 10:40 — PC: escudinho novo fa4b0fd8: instalado (com saude.py), estado.json completo, prova_plantao 33/33, stella-teste PROVAS OK, religar ok (pid novo, feitos/), cópia do repo recusada; 10 cópias de icone.pyw listadas, nada apagado
 - 05/12 10:27 — ESBOCO: passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows.
 - 05/12 10:21 — PC: casa da Stella no PC: Ubuntu igual ao main, node_modules movido, work/argus vazio removido, plantão e escudinho pelo caminho novo (batida ok); 4 provas OK (14/14, 7/7, 12/12, 12/12)
 - 05/12 10:04 — ESBOCO: casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo.
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 21:38 — APP: teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar
 - 03/12 21:29 — NUVEM: Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)
 - 03/12 21:11 — APP: v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo
-- 03/12 21:03 — ESBOCO: OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC.
