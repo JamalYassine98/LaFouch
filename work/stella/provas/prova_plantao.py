@@ -128,7 +128,7 @@ if S:
     pl.vigia(); caso('14 escudinho: trabalhando no prazo = não religa', not ligou)
     json.dump(dict(e, vivo=agora, etapa='buscando o código', desde=agora - 3600, prazo=120), open(I.ESTADO, 'w'))
     pl.vigia(); caso('14 escudinho: travado (coração batendo) = religa e diz por quê', len(ligou) == 1 and 'prazo' in pl.motivo)
-    caso('14 escudinho: o texto diz travado', 'travado' in pl.texto())
+    caso('14 escudinho: o Argus diz travado, em vermelho', pl.estado()[0] == 'vermelha' and 'travado' in pl.estado()[1])
     ligou.clear(); pl.quedas = []; pl.desde = time.time() - 600   # o pedido chega depois da 1ª batida (recém-ligado, o escudinho espera até 60 s)
     json.dump(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120), open(I.ESTADO, 'w'))
     json.dump({'id': 'religar-3', 'religar': True}, open(os.path.join(CX3, 'pedidos', 'religar-3.json'), 'w'))
@@ -161,6 +161,47 @@ if S:
     caso('16 esperando = troca e se reabre', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is True and trocou == [1]
          and open(os.path.join(OF, 'saude.py'), 'rb').read() == repo['saude.py'])
     caso('16 depois de trocar, está em dia', I.novidades(ler) == {})
+
+    # 17 · o ESCUDINHO DA STELLA aprovado 05/12 10:53: os seis na ordem do relógio de seis, cada um com a cor do seu estado,
+    #      círculo vermelho só quando alguém trava (opção C), menu aprovado, um clique abre a Central, Religar = o mesmo pedido de longe
+    def estado_json(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, fazendo=None, online=True), **k), open(I.ESTADO, 'w'))
+    if os.path.exists(I.PAUSA): os.remove(I.PAUSA)
+    estado_json(); pl.motivo = ''
+    rs = I.robos(pl)
+    caso('17 os seis na ordem do relógio de seis', [r[0] for r in rs] == ['Semp', 'Titan', 'Elia', 'Lulinet', 'Laulinet', 'Argus'])
+    caso('17 sem fio = apagado, "ainda não ligado"', all(r[1] == 'apagado' and r[2] == 'ainda não ligado' for r in rs[:5]))
+    caso('17 Argus esperando = verde', rs[5][1] == 'verde')
+    caso('17 tudo em ordem no resumo', I.resumo(rs) == 'Stella no PC · tudo em ordem')
+    estado_json(fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}, etapa='conferindo o app', prazo=5400)
+    caso('17 Argus trabalhando = amarelo', I.robos(pl)[5][1] == 'amarela')
+    estado_json(online=False)
+    caso('17 sem internet = amarelo', I.robos(pl)[5][1] == 'amarela' and 'sem internet' in I.robos(pl)[5][2])
+    estado_json(); I.escreve(I.PAUSA, {'desde': int(time.time()), 'ate': None})
+    caso('17 pausado = amarelo e o menu diz Continuar', I.robos(pl)[5][1] == 'amarela' and I.rotulo_pausa() == 'Continuar')
+    os.remove(I.PAUSA)
+    caso('17 sem pausa o menu diz Pausar', I.rotulo_pausa() == 'Pausar')
+    estado_json(etapa='buscando o código', desde=time.time() - 3600, prazo=120)
+    rs = I.robos(pl)
+    caso('17 travado = vermelho e o resumo nomeia quem', rs[5][1] == 'vermelha' and 'Argus' in I.resumo(rs))
+    from PIL import Image
+    def px(img, x, y): return img.convert('RGBA').getpixel((x, y))[:3]
+    verm = I.desenha([r[1] for r in rs]); bem = I.desenha(['apagado'] * 5 + ['verde'])
+    borda = (64 // 2 + int(64 * 5.8 / 24), 64 // 2)   # um ponto do círculo, à direita
+    caso('17 opção C: com alguém travado o círculo fica vermelho', px(verm, *borda)[0] > 200 and px(verm, *borda)[1] < 120)
+    caso('17 opção C: sem travado o círculo fica na cor da luz', px(bem, *borda) == I.LUZ[:3])
+    base = (32, 32 + int(64 * 9.8 / 24))   # o raio da base = o Argus
+    caso('17 o raio da base é o do Argus (verde)', px(bem, *base)[1] > 150 and px(bem, *base)[0] < 120)
+    caso('17 a cruz nunca muda de cor', px(verm, 32, 32 - int(64 * 2 / 24)) == (255, 255, 255) and px(bem, 32, 32 - int(64 * 2 / 24)) == (255, 255, 255))
+    caso('17 o menu aprovado', I.MENU == ('Abrir a Central', 'Pausar', 'Religar', 'Desligar a Stella'))
+    ok_dir = os.path.join(T, 'apps', 'La Fouch'); os.makedirs(ok_dir); open(os.path.join(ok_dir, 'La Fouch.exe'), 'w').close()
+    caso('17 acha o app do PC', I.acha_app([os.path.join(T, 'nao-existe.exe'), os.path.join(ok_dir, 'La Fouch.exe')]) == os.path.join(ok_dir, 'La Fouch.exe'))
+    abriu = []
+    caso('17 um clique abre o app na Central', I.abrir_central(apps=[os.path.join(ok_dir, 'La Fouch.exe')], abre=abriu.append) and abriu and '--abrir=central-stella' in abriu[0])
+    caso('17 sem app do PC: diz que não achou', I.abrir_central(apps=[os.path.join(T, 'nao-existe.exe')], abre=abriu.append) is False)
+    I.religar(); pedidos = [f for f in os.listdir(os.path.join(CX3, 'pedidos')) if f.startswith('religar')]
+    caso('17 Religar do menu = o mesmo pedido religar de longe', len(pedidos) == 1)
+    estado_json(); ligou.clear(); pl.quedas = []; pl.desde = time.time() - 600; pl.vigia()
+    caso('17 e o escudinho religa por ele', len(ligou) == 1 and not [f for f in os.listdir(os.path.join(CX3, 'pedidos')) if f.startswith('religar')])
 
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)

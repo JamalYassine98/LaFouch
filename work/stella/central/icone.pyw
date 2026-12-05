@@ -1,14 +1,19 @@
-# ARGUS · o escudinho do plantão ao lado do relógio do Windows (Fase A5, aprovada 02/12 00:59; em Python porque o Kaspersky
+# STELLA · o escudinho ao lado do relógio do Windows = a Stella no PC (aprovado pelo dono 05/12 10:53; antes, o escudo do Argus) (Fase A5, aprovada 02/12 00:59; em Python porque o Kaspersky
 # barrou o jeito antigo — PowerShell escondido — como comportamento de vírus). Um programa Python comum (pythonw), sem PowerShell.
 # O ESCUDINHO E O PLANTÃO SÃO A MESMA COISA (dono 03/12 19:50):
 #   · abriu o escudinho = o plantão roda no Ubuntu, sem janela nenhuma; fechou (ou o escudinho morreu) = o plantão para junto
 #     (o wsl.exe do plantão mora num "trabalho" do Windows que morre com o escudinho; fechar o wsl.exe encerra o plantão no Ubuntu);
 #   · é o ÚNICO jeito de ligar o plantão: ao abrir, ele tira qualquer outro plantão (de terminal, de .bat) e liga o seu;
 #   · nunca mente: lê a batida do estado.json (o plantão bate a cada 10 s, mesmo no meio de um pedido). Parou → religa na hora;
-#     não conseguiu → "Argus: parado — <motivo>", nunca "pausado".
+#     não conseguiu → "Argus — parado — <motivo>", nunca "pausado".
 # A causa (03/12 19:38): um atualizar-argus.bat de 03/12 tinha ligado um 2º plantão numa janela minimizada do WSL (o pinguim);
 # o dono fechou a janela, o plantão caiu, e o escudinho seguia dizendo "pausado" porque olhava a pausa antes da batida.
-# Menu: Pausar · Pausar por 1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar o Argus.
+# O SÍMBOLO é a cruz na luz com os seis raios, um por robô, na ordem do relógio de seis (dono 05/12 10:36: 1 Semp embaixo à
+# esquerda … 3 Elia no alto … 6 Argus na base); cada raio com a cor do estado do seu robô (verde esperando · amarelo trabalhando,
+# sem internet ou pausado · vermelho travado ou parado · apagado = ainda sem fio) e, quando alguém trava, o círculo também fica
+# vermelho (opção C, 10:50); a cruz nunca muda de cor. Cada robô ganha o FIO dele (FIOS) quando for feito — o desenho já tem os seis.
+# Um clique = Abrir a Central (dono 10:53). Menu: o estado da Stella · uma linha por robô · Abrir a Central · Pausar/Continuar ·
+# Religar · Desligar a Stella. (Pausar por 1 hora, Conferir o app agora e Abrir a caixa moram na Central.)
 #   pythonw icone.pyw            -> o escudinho (e o plantão com ele) — só a cópia oficial, a instalada; outra abre a oficial e sai
 #   python  icone.pyw instalar   -> copia o escudinho para %LOCALAPPDATA%\Argus e põe o "liga junto com o Windows"
 import os, sys, json, time, shutil, subprocess, threading
@@ -95,23 +100,100 @@ class Plantao:
         if len(self.quedas) > 3 and agora - self.quedas[-2] < 60: self.quedas.pop(); return   # espera a vez
         self.liga(tirar_outros=not saiu)   # travado: tira também o plantão preso no Ubuntu (senão a trava dele barra o novo)
 
-    def texto(self):
-        """o que o escudinho diz: primeiro se o plantão está vivo (a batida), depois a pausa, depois o que ele faz."""
-        e = self.batida(); s = S.saude(e); p = {}
+    def estado(self):
+        """(cor, frase) do Argus: primeiro se o plantão está vivo (a batida), depois se travou, depois o que faz e a pausa.
+        verde esperando · amarela trabalhando, sem internet, pausado ou ligando · vermelha travado ou parado (juízo do saude.py)."""
+        e = self.batida(); s = S.saude(e)
         if not s['vivo']:
-            return 'Argus: parado — ' + self.motivo if self.motivo else 'Argus: ligando…'
-        if s['situacao'] == 'travado': return 'Argus: travado — ' + s['motivo']
+            return ('vermelha', 'parado — ' + self.motivo) if self.motivo else ('amarela', 'ligando…')
+        if s['situacao'] == 'travado': return 'vermelha', 'travado — ' + s['motivo']
         rede = ' · sem internet' if s['online'] is False else ''
-        try:
-            with open(PAUSA, encoding='utf-8-sig') as f: p = json.load(f)
-        except FileNotFoundError: pass
-        except Exception: p = {'?': 1}
+        p = pausa()
         if e.get('fazendo'):
             f = e['fazendo']; m = int((time.time() - float(f.get('desde', time.time()))) / 60)
-            return 'Argus: fazendo %s %s (%d min)' % (f.get('setor'), f.get('pedido', ''), m) + rede
-        if p.get('so_conferir'): return 'Argus: de plantão (conferências pausadas; voz e gestos seguem)' + rede
-        if p and not (p.get('ate') and p['ate'] < time.time()): return 'Argus: pausado' + rede
-        return 'Argus: de plantão, esperando pedidos' + rede
+            return 'amarela', 'fazendo %s %s (%d min)' % (f.get('setor'), f.get('pedido', ''), m) + rede
+        if p.get('so_conferir'): return 'amarela', 'de plantão (conferências pausadas; voz e gestos seguem)' + rede
+        if pausa_ativa(p): return 'amarela', 'pausado' + rede
+        return ('amarela' if rede else 'verde'), 'de plantão, esperando pedidos' + rede
+
+
+def pausa():
+    """a pausa da caixa: {} sem pausa; {'?': 1} se o arquivo não se lê (conta como pausado — nunca finge que está tudo bem)."""
+    try:
+        with open(PAUSA, encoding='utf-8-sig') as f: return json.load(f)
+    except FileNotFoundError: return {}
+    except Exception: return {'?': 1}
+
+
+def pausa_ativa(p): return bool(p) and not (p.get('ate') and p['ate'] < time.time())
+
+
+# OS SEIS da Stella, na ordem do relógio de seis (o raio n do símbolo) · cada robô liga o FIO dele aqui quando for feito
+ROBOS = (('semp', 'Semp'), ('titan', 'Titan'), ('elia', 'Elia'), ('lulinet', 'Lulinet'), ('laulinet', 'Laulinet'), ('argus', 'Argus'))
+FIOS = {'argus': lambda pl: pl.estado()}
+COR = {'verde': (63, 185, 80, 255), 'amarela': (210, 153, 34, 255), 'vermelha': (248, 81, 73, 255), 'apagado': (74, 80, 88, 255)}
+LUZ = (233, 217, 166, 255)
+MENU = ('Abrir a Central', 'Pausar', 'Religar', 'Desligar a Stella')
+
+
+def robos(pl):
+    """[(nome, cor, frase)] dos seis, na ordem do símbolo. Sem fio = apagado, "ainda não ligado"."""
+    return [(nome,) + tuple(FIOS[k](pl)) if k in FIOS else (nome, 'apagado', 'ainda não ligado') for k, nome in ROBOS]
+
+
+def resumo(rs):
+    """a primeira linha do menu e o texto ao passar o mouse: quem travou primeiro; senão quem pede atenção; senão tudo em ordem."""
+    verm = ['%s %s' % (n, f.split(' — ')[0]) for n, c, f in rs if c == 'vermelha']
+    if verm: return 'Stella no PC · ' + ', '.join(verm)
+    amar = [(n, f) for n, c, f in rs if c == 'amarela']
+    return 'Stella no PC · %s %s' % amar[0] if amar else 'Stella no PC · tudo em ordem'
+
+
+def rotulo_pausa(): return 'Continuar' if pausa_ativa(pausa()) else MENU[1]
+
+
+def desenha(cores, px=64):
+    """o símbolo da Stella (a cruz na luz, como no Início): os seis raios com as cores dos robôs; o círculo vermelho se alguém
+    travou (opção C), senão na cor da luz; a cruz sempre branca. Desenhado aqui, sem baixar nada."""
+    import math
+    from PIL import Image, ImageDraw
+    G = 4                                       # desenhado 4× maior e reduzido: bordas lisas, como o SVG do Início
+    k = px * G / 24; img = Image.new('RGBA', (px * G, px * G), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    def traco(x1, y1, x2, y2, cor, w):
+        w = max(1, round(w * k)); d.line([(x1 * k, y1 * k), (x2 * k, y2 * k)], fill=cor, width=w)
+        for x, y in ((x1, y1), (x2, y2)): d.ellipse([x * k - w / 2, y * k - w / 2, x * k + w / 2, y * k + w / 2], fill=cor)
+    def ponta(n, r1, r2, desvio=0):
+        a = math.radians(((n - 2 + desvio) * 60) - 90); return 12 + r1 * math.cos(a), 12 + r1 * math.sin(a), 12 + r2 * math.cos(a), 12 + r2 * math.sin(a)
+    for n in range(6): traco(*ponta(n, 8.6, 10.4, .5), LUZ[:3] + (140,), 1.2)    # os raios curtos da luz, entre os seis
+    for n, c in enumerate(cores): traco(*ponta(n, 7.8, 11.8), COR[c], 3.2)       # o raio de cada robô
+    circ = COR['vermelha'] if 'vermelha' in cores else LUZ
+    r = 5.8 + 1.1   # o traço do círculo centrado no raio 5,8 (como o stroke do SVG aprovado)
+    d.ellipse([(12 - r) * k, (12 - r) * k, (12 + r) * k, (12 + r) * k], outline=circ, width=max(1, round(2.2 * k)))
+    traco(12, 8.7, 12, 15.3, (255, 255, 255, 255), 1.5); traco(9.7, 11, 14.3, 11, (255, 255, 255, 255), 1.5)   # a cruz
+    return img.resize((px, px), Image.BOX)
+
+
+def acha_app(apps=None):
+    """o app La Fouch deste PC (o instalador do Windows põe por usuário em %LOCALAPPDATA%\\Programs)."""
+    la, pf = os.environ.get('LOCALAPPDATA', ''), os.environ.get('ProgramFiles', '')
+    for c in apps or [os.path.join(la, 'Programs', 'La Fouch', 'La Fouch.exe'), os.path.join(la, 'Programs', 'la-fouch', 'La Fouch.exe'),
+                      os.path.join(pf, 'La Fouch', 'La Fouch.exe')]:
+        if os.path.exists(c): return c
+    return None
+
+
+def abrir_central(apps=None, abre=None):
+    """um clique: abre o app do PC na Central Stella (aberto = vem para a frente; o app ir direto à Central é da APP). False = não achou."""
+    exe = acha_app(apps)
+    if not exe: return False
+    (abre or (lambda c: subprocess.Popen(c, creationflags=SEM_JANELA)))([exe, '--abrir=central-stella'])
+    return True
+
+
+def religar():
+    """Religar do menu = o MESMO pedido religar que o app manda de longe (saude.escudinho_decide religa e o move para feitos/)."""
+    pid = 'religar-dono-' + time.strftime('%Y%m%d-%H%M%S')
+    escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'religar': True, 'pedido_por': 'dono (escudinho)'})
 
 
 # A CÓPIA OFICIAL é uma só (Stella passo 5, dono 05/12 09:28): a instalada em %LOCALAPPDATA%\Argus. Qualquer outra (backup,
@@ -218,49 +300,38 @@ def icone():
     if '--depois' in sys.argv: espera_sair(sys.argv[sys.argv.index('--depois') + 1])
     if not um_so(): return
     import pystray
-    from PIL import Image, ImageDraw
     os.makedirs(os.path.join(CAIXA, 'pedidos'), exist_ok=True)
     pl = Plantao(); pl.liga(tirar_outros=True)
-    # um escudo simples desenhado aqui (sem baixar nada)
-    img = Image.new('RGBA', (64, 64), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    d.polygon([(32, 4), (58, 14), (54, 40), (32, 60), (10, 40), (6, 14)], fill=(64, 120, 200, 255), outline=(255, 255, 255, 255))
-    d.ellipse((24, 24, 40, 40), fill=(255, 255, 255, 255)); d.ellipse((29, 29, 35, 35), fill=(20, 40, 80, 255))
 
-    def pausar(_i=None, _m=None): escreve(PAUSA, {'desde': int(time.time()), 'ate': None})
-    def pausar_1h(_i=None, _m=None): t = int(time.time()); escreve(PAUSA, {'desde': t, 'ate': t + 3600})
-    def continuar(_i=None, _m=None):
-        if os.path.exists(PAUSA): os.remove(PAUSA)
-    def conferir(i, _m=None):
-        # resposta NA HORA (dono 02/12: sem ela, clicou duas vezes). Quem garante que um pedido igual não roda duas vezes é
-        # o plantão (plantao.uma); aqui só se escolhe a frase, olhando o que o Argus já faz e o que já espera na fila.
-        faz = pl.batida().get('fazendo') or {}
-        espera = []
-        for n in os.listdir(os.path.join(CAIXA, 'pedidos')):
-            try:
-                with open(os.path.join(CAIXA, 'pedidos', n), encoding='utf-8-sig') as f: espera.append(json.load(f).get('setor', 'app'))
-            except Exception: pass
-        if faz.get('setor') == 'app' or 'app' in espera:
-            i.notify('Já está conferindo o app. O resultado aparece na caixa quando terminar.', 'Argus'); return
-        pid = 'dono-' + time.strftime('%Y%m%d-%H%M%S')
-        escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'setor': 'app', 'modo': 'rapida', 'pedido_por': 'dono (ícone)'})
-        i.notify('Pedido recebido. O Argus começa a conferir o app em alguns segundos.', 'Argus')
-    def abrir(_i=None, _m=None): os.startfile(CAIXA)
+    def central(i, _m=None):
+        if not abrir_central(): i.notify('Não achei o app La Fouch neste PC.', 'Stella')
+    def pausa_troca(_i=None, _m=None):
+        if pausa_ativa(pausa()):
+            if os.path.exists(PAUSA): os.remove(PAUSA)
+        else: escreve(PAUSA, {'desde': int(time.time()), 'ate': None})
+    def religa(i, _m=None): religar(); i.notify('Religando a Stella…', 'Stella')
     def desligar(i, _m=None): pl.para(); i.stop()   # o escudinho fecha e o plantão para junto (o trabalho do Windows fecha com ele)
+    def linha(n): return lambda _i: '%s — %s' % robos(pl)[n][::2]
 
     menu = pystray.Menu(
-        pystray.MenuItem(lambda _i: pl.texto(), None, enabled=False),
+        pystray.MenuItem(lambda _i: resumo(robos(pl)), None, enabled=False),
         pystray.Menu.SEPARATOR,
-        pystray.MenuItem('Pausar', pausar), pystray.MenuItem('Pausar por 1 hora', pausar_1h), pystray.MenuItem('Continuar', continuar),
+        *[pystray.MenuItem(linha(n), None, enabled=False) for n in range(len(ROBOS))],
         pystray.Menu.SEPARATOR,
-        pystray.MenuItem('Conferir o app agora (rápida)', conferir), pystray.MenuItem('Abrir a caixa (pedidos e resultados)', abrir),
+        pystray.MenuItem(MENU[0], central, default=True),   # default = o clique no escudinho (Windows: um clique)
+        pystray.MenuItem(lambda _i: rotulo_pausa(), pausa_troca),
+        pystray.MenuItem(MENU[2], religa),
         pystray.Menu.SEPARATOR,
-        pystray.MenuItem('Desligar o Argus', desligar))
-    ic = pystray.Icon('Argus', img, 'Argus', menu)
+        pystray.MenuItem(MENU[3], desligar))
+    ic = pystray.Icon('Stella', desenha(['apagado'] * (len(ROBOS) - 1) + ['amarela']), 'Stella', menu)
 
     def vigia(i):
-        i.visible = True; olhou = 0
+        i.visible = True; olhou = 0; antes = None
         while True:
-            try: pl.vigia(); t = pl.texto(); i.title = t[:127]; i.update_menu()
+            try:
+                pl.vigia(); rs = robos(pl); cores = [r[1] for r in rs]
+                if cores != antes: i.icon = desenha(cores); antes = cores
+                i.title = resumo(rs)[:127]; i.update_menu()
             except Exception: pass
             if time.time() - olhou > 300:   # a cada 5 min: há escudinho novo? (troca e se reabre; o plantão religa com ele)
                 olhou = time.time()
