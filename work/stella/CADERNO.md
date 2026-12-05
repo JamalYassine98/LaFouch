@@ -58,8 +58,13 @@ work/esbocos/  work/kit/  work/obsoletos/
 ```
 - Mudança feita só de caminhos (98197f05e6 + 7bd7e2ecc8): a prova da casa confere que só o caminho mudou (até o commit da mudança),
   que nada sumiu, que ninguém monta caminho em pedaços e que o histórico só cresce. O PC foi alinhado às 10:20.
-- Falta: a ficha de cada robô (hoje em work/esbocos/mesa-stella/) para a pasta dele · os resultados do PC de D:\Argus para
-  D:\Stella (central, ferramentas/voz/aprendizado, robos/<n>/vozes e gestos com data e frase; mover e renomear, nunca apagar).
+- Os robôs: a ficha comum em robos/COMO-SAO-OS-ROBOS.md e a identidade de cada um em robos/<robô>/identidade/ (cad9eca832).
+- **O PC (D:\Stella, dono 13:29: "a Stella tem que estar pronta antes do Argus"):** o endereço do PC só existe no casa.py (pc_central,
+  pc_ferramenta, pc_aprendizado_voz, pc_robo); ninguém escreve D:\Argus à mão (a prova da casa barra). D:\Stella\central = a caixa ·
+  ferramentas\voz (qwen-tts, dados\vozes-paraguai, aprendizado = o banco de erros) · ferramentas\gesto\LivePortrait ·
+  robos\<robô>\vozes e gestos · _para_apagar\ (o dono apaga). O escudinho leva a casa junto. Mudança: a sessão PC desliga, move e
+  só então o código novo chega (para o plantão nunca procurar uma pasta que ainda não existe).
+- Fica para a super limpeza: separar os 103 resultados por robô (o ensaio de 05/12: 7 do Argus, 1 do Semp, 49 sem robô certo).
 
 ## 5. O caminho
 **A ORDEM (dono 05/12 12:20–12:23):** (1) a Stella pronta no essencial — passos 1 a 3 → (2) o Argus entra na sala (fim do passo 3)
@@ -82,10 +87,17 @@ e avisa "não está no mapa"; toda sessão busca nele antes de propor (regra 2).
   nunca com código quebrado e nunca no meio de um pedido (provado no PC às 11:03).
 - A ponte conta o estado à Central em stellaMaquinas/pc (quando muda e a cada 2 min; testado contra as regras da NUVEM no emulador,
   12/12) e atende pausar, retomar e religar vindos do celular.
-- Falta: a NUVEM pôr "religar" na lista de ações · ver "PC ligado" na tela Vozes do celular · jogar fora as cópias velhas do
-  escudinho (sim do dono 10:46; a sessão PC confere ~/pc-conferir antes).
+- O motor quente da voz só vale com o código de hoje (05/12 13:08): sai sozinho quando o código muda ou some; o plantão aposenta
+  o velho a cada 5 min (prova_motor 10/10). Caso: um motor de 04/12 seguiu rodando por um caminho apagado, segurando a RAM e o Qwen.
+- Os arquivos de estado se gravam de um jeito só (saude.grava): no Windows a troca espera o leitor soltar (caso: 6 "Permission
+  denied" no estado.json com o escudinho lendo).
+- Falta: ver "PC ligado" na tela Vozes do celular (precisa do login da Nuvem no app) · jogar fora as cópias velhas do escudinho
+  (sim do dono 10:46; a sessão PC confere ~/pc-conferir antes).
 
-**Passo 3 · Olhos e ouvidos do Argus na sala** — o fim do gargalo. Só lê e escuta.
+**Passo 3 · Olhos e ouvidos do Argus na sala** — FEITO e TESTADO AO VIVO (05/12 13:07, LaFouch Teste v654, sala 265146): o dono toca
+"Ligar laboratório", o Argus entra em ~1 s e responde só o dono com a tela que vê ("Estou vendo a tela ajustes…"). Conserto no
+caminho: as ordens do vigia seguem a regra da sala, ARGUS-0001…9999 (antes 6 dígitos → recusadas → "não consegui ler"; 96147e7472).
+Com isso a **Stella essencial está pronta**. Só lê e escuta.
 - APP: ao ligar a sala, cria `stellaPedidos {para:'argus', acao:'sala_entra', dados:{codigo, vence}}` (opção B do dono 06:50) ·
   NUVEM: o crachá do argus entra com o código e escreve mensagens `de:'argus'` · ESBOCO: a ponte aceita `sala_entra` e liga o
   vigia (lê a sala de 1 em 1 s, responde "recebido", monta o pacote: mensagem + tela em texto + erros + log do PC + trechos do índice).

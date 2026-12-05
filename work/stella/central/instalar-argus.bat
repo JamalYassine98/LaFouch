@@ -4,8 +4,13 @@ title Instalar o Argus de plantao
 rem ARGUS - instalador do plantao (Fase A5, aprovada pelo dono 02/12 00:59). Dois cliques: instala o Argus novo no Ubuntu (WSL),
 rem poe o icone ao lado do relogio e faz ele ligar junto com o Windows (pasta Inicializar). Nao pede nenhuma senha nem chave.
 set "AQUI=%~dp0"
-rem a caixa de entrada mora no D (o C do dono e apertado; os relatorios tem fotos e videos)
-set "CAIXA=D:\Argus\caixa"
+rem a caixa de entrada e a Central do PC: o endereco vem da casa da Stella (casa.py, um lugar so: D:\Stella\central)
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY (where python >nul 2>nul && set "PY=python")
+if not defined PY (echo  Nao achei o Python do Windows. Tire um print e mande para o Claude. & pause & exit /b 1)
+for /f "delims=" %%c in ('%PY% "%AQUI%..\casa.py" pc_central') do set "CAIXA=%%c"
+if not defined CAIXA (echo  A casa da Stella nao respondeu. Tire um print e mande para o Claude. & pause & exit /b 1)
 echo.
 echo  Instalando o Argus de plantao... (uns 5 a 10 minutos na primeira vez)
 echo.
@@ -20,10 +25,6 @@ if not exist "%CAIXA%" mkdir "%CAIXA%"
 wsl -d Ubuntu -u root -- bash "%PAC%/instalar_wsl.sh" "%UU%" "%PAC%" "%CXW%"
 if errorlevel 1 (echo. & echo  Algo falhou acima. Tire um print e mande para o Claude. & pause & exit /b 1)
 rem o icone (um programa Python comum; sem PowerShell e sem mudar variaveis do Windows - o jeito antigo foi barrado pelo antivirus)
-set "PY="
-where py >nul 2>nul && set "PY=py -3"
-if not defined PY (where python >nul 2>nul && set "PY=python")
-if not defined PY (echo  Nao achei o Python do Windows. Tire um print e mande para o Claude. & pause & exit /b 1)
 echo  Instalando as pecas do icone (pystray e Pillow)...
 %PY% -m pip install --user -q pystray pillow
 if errorlevel 1 (echo  A instalacao das pecas do icone falhou. Tire um print e mande para o Claude. & pause & exit /b 1)

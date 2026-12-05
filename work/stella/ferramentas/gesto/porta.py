@@ -1,10 +1,11 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 """SETOR GESTO do Argus (ESBOCO 03/12/2026, dono 10:56–11:31): dá aos robôs o gesto de uma pessoa de verdade.
 Recebe o RETRATO do robô e um vídeo de REFERÊNCIA (o dono gravando o gesto) e devolve o robô fazendo o mesmo movimento,
 com o rosto dele — pelo LivePortrait (aberto, grátis), na placa de vídeo do PC do dono (o "potenciador").
-Roda com o python do próprio LivePortrait (D:\\Argus\\ferramentas\\liveportrait\\venv). Uso: porta.py pedido.json saida/"""
+Roda com o python do próprio LivePortrait (casa.pc_ferramenta('gesto', 'LivePortrait'), venv dele). Uso: porta.py pedido.json saida/"""
 import sys, os, json, subprocess, time, shutil, glob
 AQUI = os.path.dirname(os.path.abspath(__file__))
-LP = os.environ.get('ARGUS_LIVEPORTRAIT') or r'D:\Argus\ferramentas\liveportrait'
+LP = os.environ.get('ARGUS_LIVEPORTRAIT') or casa.pc_ferramenta('gesto', 'LivePortrait')
 
 def roda(pedido, saida):
     p = json.load(open(pedido, encoding='utf-8-sig')); base = os.path.dirname(os.path.abspath(pedido))

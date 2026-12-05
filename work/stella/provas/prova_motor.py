@@ -8,7 +8,7 @@ import os, json, time, shutil, tempfile, subprocess, importlib.util as U, types
 
 T = tempfile.mkdtemp(prefix='prova_motor_'); os.environ['ARGUS_CAIXA'] = os.path.join(T, 'caixa'); os.makedirs(os.environ['ARGUS_CAIXA'])
 VOZ = casa.ferramenta('voz')
-CASA_T = os.path.join(T, 'work', 'stella'); os.makedirs(os.path.join(CASA_T, 'ferramentas')); os.symlink(os.path.join(casa.raiz(), 'work', 'stella', 'casa.py'), os.path.join(CASA_T, 'casa.py'))   # a cópia mora numa casa (o código da voz acha a casa pelos pais)
+CASA_T = os.path.join(T, os.path.relpath(casa.stella(), casa.raiz())); os.makedirs(os.path.join(CASA_T, 'ferramentas')); os.symlink(casa.stella('casa.py'), os.path.join(CASA_T, 'casa.py'))   # a cópia mora numa casa (o código da voz acha a casa pelos pais)
 COPIA = os.path.join(CASA_T, 'ferramentas', 'voz'); shutil.copytree(VOZ, COPIA, ignore=shutil.ignore_patterns('__pycache__', '*.wav', '*.mp3', '*.npz'))
 s = U.spec_from_file_location('plantao_central', os.path.join(casa.central(), 'plantao.py')); P = U.module_from_spec(s); s.loader.exec_module(P)
 P.casa = types.SimpleNamespace(**{k: getattr(casa, k) for k in dir(casa) if not k.startswith('_')}); P.casa.ferramenta = lambda n: COPIA

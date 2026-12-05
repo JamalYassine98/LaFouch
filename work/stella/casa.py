@@ -15,7 +15,8 @@ def _sobe(de):
         if cima == d: raise RuntimeError('não achei a raiz do projeto (work/stella/casa.py) subindo de %s' % de)
         d = cima
 
-_RAIZ = _sobe(os.path.dirname(os.path.abspath(__file__)))
+try: _RAIZ = _sobe(os.path.dirname(os.path.abspath(__file__)))
+except RuntimeError: _RAIZ = None   # fora do projeto (o escudinho instalado no Windows leva esta casa junto): só os endereços do PC valem
 
 # ── o PROJETO ── (as únicas linhas que dizem onde mora cada coisa)
 LUGAR = {
@@ -31,8 +32,10 @@ LUGAR = {
 }
 ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')
 
-def raiz(): return _RAIZ
-def _l(nome, *mais): return os.path.join(_RAIZ, *LUGAR[nome], *mais)
+def raiz():
+    if _RAIZ is None: raise RuntimeError('esta cópia da casa está fora do projeto: só os endereços do PC (pc_*) valem aqui')
+    return _RAIZ
+def _l(nome, *mais): return os.path.join(raiz(), *LUGAR[nome], *mais)
 def stella(*m): return _l('stella', *m)
 def central(*m): return _l('central', *m)
 def memoria(*m): return _l('memoria', *m)
@@ -56,6 +59,12 @@ def pc_raiz():
 def _pc(*m): return os.path.join(pc_raiz(), *m)
 def pc_central(*m): return _pc('central', *m)                       # a caixa: pedidos, feitos, estado, sinal de vida
 def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
+def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
 def pc_robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s' % nome)
     return _pc('robos', nome, *m)                                    # vozes\ e gestos\ com data e frase no nome
+
+
+if __name__ == '__main__':   # quem não é Python (o instalador .bat) pergunta aqui:  python casa.py pc_central
+    import sys
+    print(globals()[sys.argv[1]](*sys.argv[2:]))

@@ -134,9 +134,26 @@ if S:
     json.dump({'id': 'religar-3', 'religar': True}, open(os.path.join(CX3, 'pedidos', 'religar-3.json'), 'w'))
     pl.vigia(); caso('14 escudinho: pedido religar = religa', len(ligou) == 1 and os.path.exists(os.path.join(CX3, 'feitos', 'religar-3.json')))
 
+    # 14b · gravar o estado com alguém lendo (caso de 05/12: 6 "Permission denied" no estado.json, o escudinho lendo no mesmo instante)
+    import saude as _S
+    _alvo = os.path.join(T, 'grava', 'estado.json'); _rep = os.replace; _falhas = [3]
+    def _troca(a, b):
+        if _falhas[0] > 0: _falhas[0] -= 1; raise PermissionError(13, 'Permission denied (o escudinho está lendo)')
+        return _rep(a, b)
+    os.replace = _troca
+    try:
+        caso('14b o leitor segura 3 vezes: grava espera ele soltar e grava inteiro', _S.grava(_alvo, {'vivo': 1}) is True and json.load(open(_alvo)) == {'vivo': 1})
+        _falhas[0] = 999
+        caso('14b o leitor nunca solta: não quebra, não deixa sobra e o arquivo anterior fica inteiro', _S.grava(_alvo, {'vivo': 2}, pausa=0.001) is False
+             and json.load(open(_alvo)) == {'vivo': 1} and not [f for f in os.listdir(os.path.dirname(_alvo)) if f.endswith('.tmp')])
+    finally: os.replace = _rep
+    caso('14b o plantão e o escudinho gravam só pelo saude.grava', 'S.grava(' in open(os.path.join(PL, 'plantao.py'), encoding='utf-8').read()
+         and 'os.replace' not in open(os.path.join(PL, 'icone.pyw'), encoding='utf-8').read().split('def novidades')[0])
+
     # 15 · a cópia OFICIAL é uma só (a instalada): qualquer outra não liga o plantão, abre a oficial e anota onde estava
     OF = os.path.join(T, 'oficial'); os.makedirs(OF); I.CASA = OF
-    for n in ('icone.pyw', 'saude.py'): shutil.copy(os.path.join(PL, n), os.path.join(OF, n))   # a oficial instalada
+    PECA = lambda n: casa.stella(n) if n == 'casa.py' else os.path.join(PL, n)   # a casa mora em work/stella; as outras peças na central
+    for n in I.PECAS: shutil.copy(PECA(n), os.path.join(OF, n))   # a oficial instalada (com a casa: os endereços do PC)
     caso('15 a cópia do repositório não é a oficial', not I.oficial())
     abriu = []
     caso('15 cópia que não é a oficial = recusa', I.recusa_se_copia(abre=abriu.append) is True)
@@ -146,7 +163,8 @@ if S:
     caso('15 a oficial não se recusa', I.oficial() and I.recusa_se_copia(abre=abriu.append) is False and not abriu)
 
     # 16 · a oficial se atualiza sozinha pelo que o plantão trouxe: nunca código quebrado, nunca no meio de um pedido
-    repo = {n: open(os.path.join(PL, n), 'rb').read() for n in ('icone.pyw', 'saude.py')}
+    repo = {n: open(PECA(n), 'rb').read() for n in I.PECAS}
+    caso('16 a casa anda junto com o escudinho (os endereços do PC num lugar só)', 'casa.py' in I.PECAS and 'CAIXA = casa.pc_central()' in open(os.path.join(PL, 'icone.pyw'), encoding='utf-8').read())
     ler = lambda n: repo.get(n)
     caso('16 em dia = nada a trocar', I.novidades(ler) == {})
     repo['saude.py'] = repo['saude.py'] + b'\n# versao nova\n'
@@ -176,7 +194,7 @@ if S:
     caso('17 Argus trabalhando = amarelo', I.robos(pl)[5][1] == 'amarela')
     estado_json(online=False)
     caso('17 sem internet = amarelo', I.robos(pl)[5][1] == 'amarela' and 'sem internet' in I.robos(pl)[5][2])
-    estado_json(); I.escreve(I.PAUSA, {'desde': int(time.time()), 'ate': None})
+    estado_json(); I.S.grava(I.PAUSA, {'desde': int(time.time()), 'ate': None})
     caso('17 pausado = amarelo e o menu diz Continuar', I.robos(pl)[5][1] == 'amarela' and I.rotulo_pausa() == 'Continuar')
     os.remove(I.PAUSA)
     caso('17 sem pausa o menu diz Pausar', I.rotulo_pausa() == 'Pausar')

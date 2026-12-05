@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Pega o pedido, confere com a força do PC (os olhos em paralelo da fila) e devolve o RESULTADO na mesma caixa. PC desligado ou
 # pausado = o pedido espera. Pausar/continuar: o ícone ao lado do relógio (plantao/icone.pyw) escreve/apaga a pausa na caixa.
 #
-# A CAIXA, por enquanto, é uma pasta do PC (D:\Argus\caixa): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
+# A CAIXA é a Central do PC (casa.pc_central(): D:\Stella\central): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
 # pedido ali, e o dono também (ícone: "Conferir o app agora"). A caixa na NUVEM DE TESTES (aprovada 00:59, para a Sala e o celular)
 # precisa das regras do Firestore, que são da sessão NUVEM (regra 1b) — quando ela existir, esta pasta vira só a cópia local.
 #
@@ -16,10 +16,10 @@ import os, sys, json, time, glob, shutil, subprocess, socket, threading
 A = casa.robo('argus'); R = casa.raiz()
 CFG = os.path.join(os.path.expanduser('~'), '.argus', 'plantao.json')
 def cfg():
-    c = {'caixa': os.path.join(os.path.expanduser('~'), 'argus-caixa'), 'trabalho': os.path.join(os.path.expanduser('~'), '.argus', 'conferir')}
+    c = {'trabalho': os.path.join(os.path.expanduser('~'), '.argus', 'conferir')}
     try: c.update(json.load(open(CFG)))
     except Exception: pass
-    if os.environ.get('ARGUS_CAIXA'): c['caixa'] = os.environ['ARGUS_CAIXA']   # quem roda o plantão pode dar outra caixa (a prova usa)
+    c['caixa'] = os.environ.get('ARGUS_CAIXA') or casa.pc_central()   # a caixa mora na casa (um lugar só); a prova dá outra
     return c
 C = cfg(); CX = C['caixa']
 os.environ['ARGUS_PAUSA'] = os.path.join(CX, 'pausa.json')   # o ícone escreve aqui (motor/plantao.py lê)
@@ -52,7 +52,7 @@ def batida(fazendo=None, extra=None):
 def bate():
     with _BATE:
         e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado()} | ETAPA | REDE | AGORA
-        tmp = os.path.join(CX, '.estado.tmp'); json.dump(e, open(tmp, 'w'), ensure_ascii=False); os.replace(tmp, os.path.join(CX, 'estado.json'))
+        S.grava(os.path.join(CX, 'estado.json'), e)   # o escudinho pode estar lendo no mesmo instante (saude.grava espera ele soltar)
 
 
 def coracao():
@@ -224,8 +224,8 @@ def faz_voz(p, pid, saida):
     return r
 
 
-LP_WIN = '/mnt/d/Argus/ferramentas/liveportrait'
-QWEN_WIN = '/mnt/d/Argus/ferramentas/qwen-tts'
+LP_WIN = casa.pc_ferramenta('gesto', 'LivePortrait')
+QWEN_WIN = casa.pc_ferramenta('voz', 'qwen-tts')
 PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
 TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124']
 GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base

@@ -53,6 +53,17 @@ velho = [f for f in vivos if CODIGO.search(f) and f != 'work/stella/provas/prova
          and any(re.search(r"work/argus(?![\w-])|['\"]work['\"]\s*,\s*['\"]argus['\"]", l) and '[endereço de antes da casa]' not in l   # o histórico declarado na linha vale
                  for l in open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read().split('\n'))]
 caso('4 nenhum caminho velho work/argus no código (%d)' % len(velho), not velho)
+# 4b · o PC (dono 05/12 13:29): nenhum D:\Argus escrito à mão — o endereço do PC vem só da casa (pc_*); e a casa funciona sozinha,
+#      fora do projeto (o escudinho instalado no Windows a leva junto)
+PC_VELHO = re.compile(r"D:(\\\\|\\|/)+Argus(?![\w-])|/mnt/d/Argus(?![\w-])", re.I)
+pcv = [f for f in vivos if f.startswith(('work/', 'tools/')) and f.endswith(('.py', '.pyw', '.bat', '.sh')) and f != 'work/stella/provas/prova_casa.py'
+       and os.path.exists(os.path.join(RAIZ, f))
+       and any(PC_VELHO.search(l) and '[endereço de antes da casa]' not in l for l in open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read().split('\n'))]
+caso('4 nenhum D:\\Argus escrito à mão no código (%d%s)' % (len(pcv), (': ' + ', '.join(pcv[:3])) if pcv else ''), not pcv)
+import tempfile, shutil as _sh, subprocess as _sp
+_t = tempfile.mkdtemp(); _sh.copy(os.path.join(RAIZ, 'work', 'stella', 'casa.py'), _t)
+_r = _sp.run([sys.executable, os.path.join(_t, 'casa.py'), 'pc_central'], capture_output=True, text=True, env=dict(os.environ, STELLA_PC='D:\\Stella'))
+caso('4 a casa sozinha (fora do projeto) responde o PC', _r.returncode == 0 and _r.stdout.strip().startswith('D:\\Stella') and 'central' in _r.stdout); _sh.rmtree(_t)
 conta = [f for f in vivos if f.startswith(('work/', 'tools/')) and f.endswith(('.py', '.pyw')) and not f.endswith('stella/casa.py') and os.path.exists(os.path.join(RAIZ, f))
          and re.search(r'\b(R|R0|_R|RAIZ|ROOT|raiz)\s*=\s*os\.path\.dirname\(os\.path\.dirname\(', open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read())]
 caso('4 ninguém conta pastas até a raiz (%d)' % len(conta), not conta)

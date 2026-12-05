@@ -1,9 +1,9 @@
 """A FERRAMENTA APRENDE COM O OUVIDO DO DONO (dono 03/12 23:02: "como posso gerar e ir ensinando a ferramenta?").
   ensina: o dono ouviu uma fala e diz "bom" ou "ruim" (e, se quiser, QUAL palavra e o motivo) → a fala entra no BANCO DE ERROS do PC
-          (D:\\Argus\\caixa\\erros\\: casos.json + audios\\) — fora do repositório, para a atualização do plantão nunca apagar.
+          (casa.pc_aprendizado_voz(): D:\\Stella\\ferramentas\\voz\\aprendizado\\ — casos.json + audios\\) — fora do repositório, para a atualização do plantão nunca apagar.
   aprende: mede todas as falas do banco (o do repositório + o do PC) e escolhe, para cada número do robótico, o corte nos humanos
            (paraguaios) que MAIS CONCORDA com o ouvido do dono: as "ruim" marcadas, as "bom" limpas. Grava o resultado em
-           D:\\Argus\\caixa\\erros\\limites_humanos_<lingua>.json — a régua (confere.py) usa esse arquivo quando ele existe.
+           D:\\Stella\\ferramentas\\voz\\aprendizado\\limites_humanos_<lingua>.json — a régua (confere.py) usa esse arquivo quando ele existe.
 Pedidos: {"setor": "voz", "id": "...", "ensina": {"arquivo": "D:\\...\\ESCOLHIDA.wav", "texto": "...", "lingua": "es",
           "fala": "ruim", "palavras": {"esfuerzo": "ruim"}, "motivo": "soa robótico"}}   ·   {"setor": "voz", "id": "...", "aprende": {"lingua": "es"}}"""
 import os, json, time, shutil

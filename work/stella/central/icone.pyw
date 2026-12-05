@@ -17,9 +17,10 @@
 #   pythonw icone.pyw            -> o escudinho (e o plantão com ele) — só a cópia oficial, a instalada; outra abre a oficial e sai
 #   python  icone.pyw instalar   -> copia o escudinho para %LOCALAPPDATA%\Argus e põe o "liga junto com o Windows"
 import os, sys, json, time, shutil, subprocess, threading
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import saude as S   # o mesmo juízo do plantão (o instalar copia junto)
+_aqui = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_aqui, os.path.dirname(_aqui)]   # a oficial leva as peças junto; no projeto a casa mora um andar acima
+import saude as S, casa   # o mesmo juízo do plantão e a mesma casa (o instalar copia as duas)
 
-CAIXA = r'D:\Argus\caixa'          # no D: o C do dono é apertado e os relatórios têm fotos e vídeos
+CAIXA = casa.pc_central()          # a Central do PC (D:\Stella\central): o endereço vem da casa, um lugar só
 PAUSA = os.path.join(CAIXA, 'pausa.json')
 ESTADO = os.path.join(CAIXA, 'estado.json')
 SEM_JANELA = 0x08000000            # CREATE_NO_WINDOW: o wsl.exe roda sem janela
@@ -193,14 +194,15 @@ def abrir_central(apps=None, abre=None):
 def religar():
     """Religar do menu = o MESMO pedido religar que o app manda de longe (saude.escudinho_decide religa e o move para feitos/)."""
     pid = 'religar-dono-' + time.strftime('%Y%m%d-%H%M%S')
-    escreve(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'religar': True, 'pedido_por': 'dono (escudinho)'})
+    S.grava(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'religar': True, 'pedido_por': 'dono (escudinho)'})
 
 
 # A CÓPIA OFICIAL é uma só (Stella passo 5, dono 05/12 09:28): a instalada em %LOCALAPPDATA%\Argus. Qualquer outra (backup,
 # pasta velha, .bat antigo) não liga o plantão: abre a oficial, sai e anota onde estava (assim achamos as cópias escondidas — o
-# caso de 05/12: um icone.pyw de D:\Argus\backup-… ligado sem ninguém saber). A oficial se atualiza sozinha pelo que o
+# caso de 05/12: um icone.pyw de D:\Argus\backup-… ligado sem ninguém saber). A oficial se atualiza sozinha pelo que o  [endereço de antes da casa]
 # plantão trouxe do GitHub (work/stella/central no Ubuntu): nunca código quebrado, nunca no meio de um pedido.
-PECAS = ('icone.pyw', 'saude.py')   # andam juntas: o escudinho usa o juízo do saude.py
+PECAS = ('icone.pyw', 'saude.py', 'casa.py')   # andam juntas: o escudinho usa o juízo do saude.py e os endereços da casa
+DE_ONDE = {'casa.py': 'work/stella/casa.py'}    # onde cada peça mora no repositório (as outras: work/stella/central/)
 
 
 def oficial():
@@ -221,7 +223,7 @@ def recusa_se_copia(abre=None):
 def le_repo(nome):
     """a peça como o plantão a trouxe do GitHub (o repositório do Ubuntu). Sem resposta = None."""
     try:
-        r = subprocess.run(['wsl.exe', '-d', 'Ubuntu', '--', 'bash', '-lc', 'cat ~/lafouch/work/stella/central/' + nome],
+        r = subprocess.run(['wsl.exe', '-d', 'Ubuntu', '--', 'bash', '-lc', 'cat ~/lafouch/' + DE_ONDE.get(nome, 'work/stella/central/' + nome)],
                            capture_output=True, timeout=30, creationflags=SEM_JANELA)
         return r.stdout if r.returncode == 0 and r.stdout else None
     except Exception: return None
@@ -266,10 +268,6 @@ def espera_sair(pid, limite=60):
     if h: k.WaitForSingleObject(h, limite * 1000); k.CloseHandle(h)
 
 
-def escreve(caminho, dado):
-    os.makedirs(os.path.dirname(caminho), exist_ok=True)
-    with open(caminho + '.tmp', 'w', encoding='utf-8') as f: json.dump(dado, f, ensure_ascii=False)
-    os.replace(caminho + '.tmp', caminho)
 
 
 def instalar():
@@ -277,7 +275,9 @@ def instalar():
     pythonw): sem atalho feito por script, sem tarefa agendada, sem PowerShell."""
     os.makedirs(CASA, exist_ok=True)
     shutil.copy2(os.path.abspath(__file__), os.path.join(CASA, 'icone.pyw'))
-    shutil.copy2(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'saude.py'), os.path.join(CASA, 'saude.py'))   # o juízo da saúde vai junto
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    shutil.copy2(os.path.join(aqui, 'saude.py'), os.path.join(CASA, 'saude.py'))   # o juízo da saúde vai junto
+    shutil.copy2(os.path.join(os.path.dirname(aqui), 'casa.py'), os.path.join(CASA, 'casa.py'))   # e a casa (os endereços do PC)
     ini = os.path.join(os.environ['APPDATA'], r'Microsoft\Windows\Start Menu\Programs\Startup')
     velho = os.path.join(ini, 'Argus.lnk')                     # o atalho do instalador antigo, se tiver ficado
     if os.path.exists(velho): os.remove(velho)
@@ -308,7 +308,7 @@ def icone():
     def pausa_troca(_i=None, _m=None):
         if pausa_ativa(pausa()):
             if os.path.exists(PAUSA): os.remove(PAUSA)
-        else: escreve(PAUSA, {'desde': int(time.time()), 'ate': None})
+        else: S.grava(PAUSA, {'desde': int(time.time()), 'ate': None})
     def religa(i, _m=None): religar(); i.notify('Religando a Stella…', 'Stella')
     def desligar(i, _m=None): pl.para(); i.stop()   # o escudinho fecha e o plantão para junto (o trabalho do Windows fecha com ele)
     def linha(n): return lambda _i: '%s — %s' % robos(pl)[n][::2]
