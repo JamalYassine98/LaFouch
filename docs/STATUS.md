@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | IMPLEMENTAR o escudinho da Stella aprovado (10:53) | work/stella/central/icone.pyw, work/stella/provas/prova_plantao.py |
 
 ## Fila
 
@@ -264,6 +263,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 10:59 — ESBOCO: IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática).
 - 05/12 10:46 — ESBOCO: Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono.
 - 05/12 10:40 — PC: escudinho novo fa4b0fd8: instalado (com saude.py), estado.json completo, prova_plantao 33/33, stella-teste PROVAS OK, religar ok (pid novo, feitos/), cópia do repo recusada; 10 cópias de icone.pyw listadas, nada apagado
 - 05/12 10:27 — ESBOCO: passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows.
@@ -288,4 +288,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 03/12 21:46 — APP: v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641
 - 03/12 21:41 — ESBOCO: Teste ao vivo: sala conferida de ponta a ponta no lafouch-teste (login 200, sala 200, salaEntra 200, apagar 200); OK ESBOCO v645. Voz: régua completa (paraguaios, acabamento, semelhança, naturalidade UTMOS ≥4,0) e a régua escolhendo versões naturais (escolhe.py).
 - 03/12 21:38 — APP: teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar
-- 03/12 21:29 — NUVEM: Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)
