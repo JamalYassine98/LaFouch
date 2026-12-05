@@ -25,7 +25,8 @@ def caso(nome, ok):
     global casos; casos += 1
     if not ok: falhas.append(nome)
 
-def git_sujo(): return ''.join(l for l in subprocess.run(['git', '-C', RAIZ, 'status', '--porcelain', '--', 'work/argus', 'work/stella'], capture_output=True, text=True).stdout.splitlines(True) if '__pycache__' not in l)
+GIT = shutil.which('git')   # o git DE VERDADE, guardado antes de a prova pôr o git falso no PATH
+def git_sujo(): return ''.join(l for l in subprocess.run([GIT, '-C', RAIZ, 'status', '--porcelain', '--', 'work/argus', 'work/stella'], capture_output=True, text=True).stdout.splitlines(True) if '__pycache__' not in l)
 antes = git_sujo()
 
 # um mundo de mentira: caixa própria, um "git" falso no PATH que dorme (rede caída) ou responde (rede ok); nada de rede de verdade
