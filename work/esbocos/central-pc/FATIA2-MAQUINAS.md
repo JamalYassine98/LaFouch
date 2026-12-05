@@ -29,7 +29,7 @@ Os crachás nascem do login do Google que fica no PC (fora do projeto, regra 22)
 O "Agora" (registro ao vivo, linha por linha) NÃO vai para a nuvem: fica no PC (é muito texto). Na Central aparece só o `fazendo`.
 
 ## 3. Quanto escreve (cabe folgado no grátis: 20 mil escritas/dia)
-- `maquinas/pc`: quando o `fazendo` muda + um sinal de vida a cada 5 min (288/dia).
+- `stellaMaquinas/pc`: quando o estado muda + um sinal de vida a cada 2 min (720/dia), porque o app do teste diz "PC ligado" com o `vivo` de até 3 min (src/familias/voz.js, v650).
 - `estudos`: uma escrita por estudo terminado (dezenas por dia).
 
 ## 4. Quem lê

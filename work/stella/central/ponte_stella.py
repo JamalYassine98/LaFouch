@@ -70,9 +70,9 @@ def responde(doc, estado, resposta, tok):
 
 # A CENTRAL (fatia 2, work/esbocos/central-pc/FATIA2-MAQUINAS.md): o PC conta à Central o que faz, em stellaMaquinas/pc — no formato
 # da regra da NUVEM (vivo = hora do servidor, por = o robô do crachá, fazendo, pausado, saude ≤ 8 chaves) e com o MESMO juízo do
-# escudinho (saude.py, um lugar só). Escreve quando muda e a cada 5 min: um documento só, sempre substituído (nada cresce, cabe no grátis).
+# escudinho (saude.py, um lugar só). Escreve quando muda e a cada 2 min: um documento só, sempre substituído (nada cresce, cabe no grátis).
 ROBO_DA_MAQUINA = 'argus'   # hoje quem conta pelo PC é o Argus (o crachá dele); cada robô ganha o fio quando for feito
-CADA = 300
+CADA = 120   # o app diz "PC ligado" com o vivo de até 3 min (familias/voz.js): 2 min deixa folga (720 escritas/dia, grátis = 20 mil)
 
 
 def _f(v):   # python → valor do Firestore REST
@@ -110,7 +110,7 @@ def escrita_maquina(campos, fs=FS):
 
 
 def conta_maquina(CX, log, manda=None, fs=FS):
-    """conta o estado à Central se mudou o que importa ou se passaram 5 min. True = escreveu. O registro do que já foi contado
+    """conta o estado à Central se mudou o que importa ou se passaram 2 min (CADA). True = escreveu. O registro do que já foi contado
     fica na caixa (maquina.json): sobrevive à ponte se recarregar e as sessões que chegam ao PC veem o que a Central sabe."""
     c = maquina_campos(CX); s = c['saude']
     chave = json.dumps([c['fazendo'] and c['fazendo']['o_que'], c['pausado'], s['situacao'], s['online'], s['etapa']], ensure_ascii=False)

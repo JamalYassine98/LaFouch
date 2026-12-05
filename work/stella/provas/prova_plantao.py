@@ -226,14 +226,15 @@ if S:
     est4(); PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
     caso('18 escreve na primeira vez', len(mandou) == 1)
     PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 nada mudou = não escreve de novo (antes de 5 min)', len(mandou) == 1)
+    caso('18 nada mudou = não escreve de novo (antes do prazo)', len(mandou) == 1)
     est4(etapa='conferindo o app', desde=time.time(), prazo=5400, fazendo={'pedido': 'y', 'setor': 'app', 'modo': 'rapida', 'desde': time.time()})
     PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
     caso('18 mudou o que faz = escreve na hora', len(mandou) == 2)
-    reg = os.path.join(CX4, 'maquina.json'); r = json.load(open(reg)); r['quando'] -= 301; json.dump(r, open(reg, 'w'))
+    reg = os.path.join(CX4, 'maquina.json'); r = json.load(open(reg)); r['quando'] -= PS.CADA + 1; json.dump(r, open(reg, 'w'))
     PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 a cada 5 min escreve mesmo sem mudar (o sinal de vida na Central)', len(mandou) == 3)
+    caso('18 a cada 2 min escreve mesmo sem mudar (o sinal de vida na Central)', len(mandou) == 3)
     w = PS.escrita_maquina(PS.maquina_campos(CX4), 'https://x/v1/projects/p/databases/(default)/documents')
+    caso('18 escreve antes de o app achar que o PC sumiu (o app: vivo até 3 min)', PS.CADA < 180)
     caso('18 o vivo é a hora do servidor (a regra exige)', w['updateTransforms'] == [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]
          and w['update']['name'] == 'projects/p/databases/(default)/documents/stellaMaquinas/pc' and 'updateMask' not in w)
 
