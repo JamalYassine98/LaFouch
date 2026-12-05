@@ -37,16 +37,26 @@ with sync_playwright() as pw:
     for k, v in CAMS.items():
         b, pg = abre(pw, 8881); pg.evaluate("t=>window.__LF.setView(t)", v); pg.wait_for_timeout(1200)
         pg.screenshot(path=OUT + '/c.png'); Image.open(OUT + '/c.png').convert('RGB').resize((W, Hh)).save(D + '/img/%s.jpg' % k, quality=80); b.close()
+    import copy
+    CHAMADO = copy.deepcopy(SALA); CHAMADO['quem']['ESBOCO']['aqui'] = True
+    MSG = [{'de': 'dono', 'texto': 'ESBOCO, vem ver o filtro de Peças', 'em': '17:22'},
+           {'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'Estou aqui, já vejo a sua tela.', 'em': '17:22'}]
     CEN = {'hoje_inicio': (8881, None, [('v', 'inicio')]),
            'inicio': (8882, SALA, [('v', 'inicio'), ('rola',)]),
            'reuniao': (8882, SALA, [('v', 'reuniao')]),
            'camera': (8882, SALA, [('v', 'reuniao'), ('act', 'reuCam', 'APP')]),
-           'fechada': (8882, None, [('v', 'reuniao')])}
+           'pecas_bola': (8882, SALA, [('v', 'estoque')]),
+           'pecas_conversa': (8882, CHAMADO, [('v', 'estoque'), ('abre',)]),
+           'pecas_chamado': (8882, CHAMADO, [('v', 'estoque')])}
     for nome, (porta, sala, passos) in CEN.items():
         b, pg = abre(pw, porta); E = []; pg.on('pageerror', lambda e: E.append(str(e)))
-        if sala: pg.evaluate("o=>window.__reuEsboco&&window.__reuEsboco(o)", sala); pg.wait_for_timeout(500)
+        if sala:   # a mesa aberta = a sala do laboratório ligada (a conversa e as câmeras vivem com ela)
+            pg.evaluate("()=>window.__tvEsboco({estado:'testando',codigo:'123456',vence:Date.now()+3000000})")
+            pg.evaluate("m=>m.forEach(x=>window.__tvMsg(x))", MSG)
+            pg.evaluate("o=>window.__reuEsboco(o)", sala); pg.wait_for_timeout(500)
         for p in passos:
-            if p[0] == 'rola': pg.evaluate("()=>{const t=document.querySelector('[data-act=reuniao]'); t&&t.scrollIntoView({block:'center',behavior:'instant'})}")
+            if p[0] == 'abre': pg.evaluate("()=>window.__tvAbre(true)")
+            elif p[0] == 'rola': pg.evaluate("()=>{const t=document.querySelector('[data-act=reuniao]'); t&&t.scrollIntoView({block:'center',behavior:'instant'})}")
             elif p[0] == 'v': pg.evaluate("t=>window.__LF.setView(t)", p[1])
             else: pg.evaluate("a=>document.querySelector('[data-act='+a[0]+'][data-id='+a[1]+']').click()", [p[1], p[2]])
             pg.wait_for_timeout(1000)
@@ -54,8 +64,8 @@ with sync_playwright() as pw:
         pg.screenshot(path=OUT + '/%s.png' % nome); b.close()
 print(json.dumps(out, ensure_ascii=False))
 # a folha do esboço: Hoje × Proposta lado a lado (celular do dono)
-fs = ['hoje_inicio', 'inicio', 'reuniao', 'camera', 'fechada']
-tit = ['HOJE · Início', 'PROPOSTA · Início (rolado)', 'Reunião', 'Câmera aberta (APP)', 'Mesa fechada']
+fs = ['hoje_inicio', 'inicio', 'reuniao', 'camera', 'pecas_bola', 'pecas_conversa', 'pecas_chamado']
+tit = ['HOJE · Início', 'PROPOSTA · Início', 'Reunião', 'Câmera aberta', 'Outra tela: o chat', 'Chamo o ESBOCO', 'Ele aparece']
 from PIL import ImageDraw, ImageFont
 ims = [Image.open(OUT + '/%s.png' % f).convert('RGB') for f in fs]
 w, h = ims[0].size; g = 40; top = 90

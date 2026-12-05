@@ -36,10 +36,10 @@ index 63e3b19a3..02820af61 100644
      });
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..d9866e596
+index 000000000..9adadfa16
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,124 @@
 +  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
 +  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
 +  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
@@ -75,10 +75,6 @@ index 000000000..d9866e596
 +      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
 +      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
 +  }
-+  function reuCaixa(quem) {   // a caixa de conversa única (dono 03/12 08:40): o campo "Fale com …" + o enviar redondo
-+    return '<form class="tvCx reuCx" data-quem="' + esc(quem) + '"><input type="text" maxlength="500" aria-label="Fale com ' + esc(quem) + '" placeholder="Fale com ' + esc(quem) + '">' +
-+      '<button type="submit" class="tvEnv" aria-label="Enviar">' + TV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
-+  }
 +  function renderReuniao() {
 +    var el = $('v-reuniao');
 +    if (!el || S.view !== 'reuniao') return;
@@ -91,7 +87,6 @@ index 000000000..d9866e596
 +    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
 +      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
 +    }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
-+    if (REU.sala) h += reuCaixa('a mesa');
 +    el.innerHTML = h;
 +  }
 +  // a câmera aberta: a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus) e a conversa só com ela
@@ -101,8 +96,7 @@ index 000000000..d9866e596
 +    var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
 +    if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
 +    el.innerHTML = '<div class="top saCab"><div><h1>' + esc(p.nome) + '</h1></div><span class="saNums">' + esc(p.faz || 'na mesa') + (p.tela ? ' · <b>' + esc(p.tela) + '</b>' : '') + '</span></div>' +
-+      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>' +
-+      reuCaixa(p.nome);
++      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>';
 +  }
 +  ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
 +  ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
@@ -134,26 +128,53 @@ index 000000000..d9866e596
 +  }
 +  // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a NUVEM
 +  function reuGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }
-+  // a conversa da mesa vai para a sala (salas/<c>/mensagens, regra já no ar) — liga na parte 3; no esboço só limpa o campo
-+  document.addEventListener('submit', function (ev) {
-+    var f = ev.target;
-+    if (!f || !f.classList || !f.classList.contains('reuCx')) return;
-+    ev.preventDefault();
-+    var i = f.querySelector('input');
-+    if (i) i.value = '';
-+  });
++  // A CONVERSA é a do laboratório (src/nucleo/teste-ao-vivo.js, tvConversa — a mesma sala, as mesmas mensagens): nas telas da
++  // Reunião ela fica PRESA embaixo (só a caixa, sempre à vista); em qualquer outra tela é o botão redondo no canto. Um componente só.
++  // CHAMAR (dono 05/12 17:20): "ESBOCO, vem ver" na conversa → a sessão entra e APARECE como uma câmera pequena flutuando na tela do
++  // dono, com a tela DELA ao vivo, sem tirá-lo de onde está. Tocar = ela cresce (a câmera aberta da Reunião); arrastar = muda de
++  // canto; arrastar para fora da tela = dispensa (a sessão volta para a mesa). Vários chamados = câmeras empilhadas.
++  // Quem está "aqui" vem da sala (quem.<SESSÃO>.aqui = true, escrito pela sessão quando atende); dispensar escreve aqui = false (parte 2).
++  function reuChamados() { return reuNaMesa().filter(function (p) { return p.aqui; }); }
++  function reuPip() {
++    var c = document.getElementById('reuPip'), L = reuTeste() && S.view !== 'reuniao' && S.view !== 'reucam' ? reuChamados() : [];
++    if (!L.length) { if (c) c.remove(); return; }
++    if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }
++    c.innerHTML = L.map(function (p) {
++      return '<button type="button" class="saMon reuMini" data-id="' + p.id + '" aria-label="' + esc(p.nome) + ' está vendo com o senhor — tocar para ampliar">' +
++        '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '') + '</span><span class="saEt"><i></i>' + esc(p.nome) + '</span></button>';
++    }).join('');
++  }
++  function reuArrasta(c) {   // um dedo só: tocar = ampliar · arrastar = mudar de canto · para fora = dispensar
++    var ini = null;
++    c.addEventListener('pointerdown', function (ev) {
++      var b = ev.target.closest('.reuMini'); if (!b) return;
++      var r = b.getBoundingClientRect(); ini = { b: b, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0, w: r.width };
++      b.setPointerCapture(ev.pointerId);
++    });
++    c.addEventListener('pointermove', function (ev) {
++      if (!ini) return; ini.dx = ev.clientX - ini.x; ini.dy = ev.clientY - ini.y;
++      ini.b.style.transform = 'translate(' + ini.dx + 'px,' + ini.dy + 'px)';
++    });
++    c.addEventListener('pointerup', function () {
++      if (!ini) return; var b = ini.b, id = b.dataset.id, m = Math.abs(ini.dx) + Math.abs(ini.dy), r = b.getBoundingClientRect(); ini = null;
++      if (m < 8) { b.style.transform = ''; return ACT.reuCam(id); }
++      if (r.right < 24 || r.left > innerWidth - 24) { var q = REU.sala.quem[id]; if (q) q.aqui = false; return reuPip(); }   // para fora = dispensa
++      b.style.transform = ''; c.classList.toggle('esq', r.left + r.width / 2 < innerWidth / 2);   // solta = gruda no canto mais perto
++    });
++  }
 +  if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.sala = o; render(); };   // fotos dos esboços e provas
 +  reuCarrega();
 diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
-index df57185fe..c2adbce62 100644
+index df57185fe..7db2d6f97 100644
 --- a/src/99-render-persistencia.js
 +++ b/src/99-render-persistencia.js
-@@ -59,6 +59,8 @@
+@@ -59,6 +59,9 @@
      renderSalaArgus();
      renderArgCam();
      renderArgFotos();
 +    renderReuniao();
 +    renderReuCam();
++    reuPip();
      renderDash();
      renderCaixa();
      renderDesp();
@@ -171,6 +192,18 @@ index dcd5ad3a9..9091b9d83 100644
        voltar();
      }
      window.__nvVoltarAndroid = nvVoltarAndroid;
+diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+index e26ca289d..d2aacfcf4 100644
+--- a/src/nucleo/teste-ao-vivo.js
++++ b/src/nucleo/teste-ao-vivo.js
+@@ -235,6 +235,7 @@
+         '<button type="button" class="tvFecha" aria-label="Fechar a conversa">' + TV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div>' +
+         '<form class="tvCx"><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude"><button type="submit" class="tvEnv" aria-label="Enviar">' + TV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form></section>';
+       c.querySelector('.tvBola').onclick = function () { tvAbreConversa(true); };
++      c.querySelector('input').onfocus = function () { if (!c.classList.contains('aberta')) tvAbreConversa(true); };   // presa na Reunião: tocar na caixa abre a conversa inteira
+       c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { tvAbreConversa(false); };
+       c.querySelector('form').onsubmit = function (ev) {
+         ev.preventDefault(); var i = c.querySelector('input'), t = i.value.trim(); if (!t) return; i.value = '';
 diff --git a/www/index.html b/www/index.html
 index 297488c6a..aeea3d17a 100644
 --- a/www/index.html
@@ -185,26 +218,28 @@ index 297488c6a..aeea3d17a 100644
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..756a2e576 100644
+index 63f6bbe87..981e644eb 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3282,8 +3282,21 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
- #tvConversa .tvB small{color:var(--mute);font-size:12px}
- #tvConversa .tvQuem{display:block;font-size:11px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
- #tvConversa .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
--#tvConversa .tvCx{display:flex;align-items:center;gap:8px}
--#tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
--#tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
-+/* a CAIXA DE CONVERSA ÚNICA (dono 03/12 08:40): um lugar só — a sala do teste ao vivo e a Reunião usam a mesma */
-+.tvCx{display:flex;align-items:center;gap:8px}
-+.tvCx input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
-+.tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
-+/* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–15:48): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
+@@ -3285,5 +3285,26 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ #tvConversa .tvCx{display:flex;align-items:center;gap:8px}
+ #tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+ #tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
++/* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
 +.reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
 +.saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
-+.saMon.reuCam .saEt i{background:var(--ok)}
-+.reuCx{position:sticky;bottom:calc(var(--chao) + 8px);z-index:5;margin:24px 0 0;padding:8px 0;background:var(--bg)}   /* a conversa sempre à vista (03/12 08:40), em cima do chão (esboço 38) */
++.saMon.reuCam .saEt i,.saMon.reuMini .saEt i{background:var(--ok)}
++#v-reuniao,#v-reucam{padding-bottom:80px}   /* o espaço da conversa presa */
 +#v-reucam .saCam{height:480px;width:236px;margin-top:16px}
++/* a MESMA conversa do laboratório, presa embaixo nas telas da Reunião (só a caixa); em qualquer outra tela, o botão redondo */
++html[data-view=reuniao] #tvConversa:not(.aberta) .tvBola,html[data-view=reucam] #tvConversa:not(.aberta) .tvBola{display:none}
++html[data-view=reuniao] #tvConversa:not(.aberta) .tvPainel,html[data-view=reucam] #tvConversa:not(.aberta) .tvPainel{display:flex;position:fixed;left:16px;right:16px;bottom:calc(var(--chao) + 8px);z-index:50;padding:8px 0;background:var(--bg)}
++html[data-view=reuniao] #tvConversa:not(.aberta) :is(.tvTopo,.tvLista),html[data-view=reucam] #tvConversa:not(.aberta) :is(.tvTopo,.tvLista){display:none}
++/* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
++#reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
++#reuPip.esq{right:auto;left:16px}
++.saMon.reuMini{position:relative;top:auto;left:auto;right:auto;width:96px;height:172px;opacity:1;border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.5)}
++.saMon.reuMini .saEt{font-size:11px;padding:2px 6px}
 +/* MODO ESBOÇO (aprovado 02/12 v3): a faixa do canal vira "ESBOÇO · nome" em amarelo, com "Decidir ⌃" (toque de 44 px) */
 +#canalFaixa.esb{background:var(--warn);color:#1a1405;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
 +#canalFaixa.esb button{position:relative;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}

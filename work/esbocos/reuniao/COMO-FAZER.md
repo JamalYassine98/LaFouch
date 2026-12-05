@@ -1,29 +1,34 @@
-# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · parte 1 de 3 · esperando o dono
+# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · v2 (dono 17:19–17:21: o chat é UM só + CHAMAR) · esperando o dono
 Substitui o esboço "Esboços no celular" (v3 aprovado 02/12 15:17): o mesmo quadrado virou a NOSSA MESA DE REUNIÃO (dono 05/12 15:44–15:48).
-Esboço: `esboco.jpg` (5 quadros). Mudança: `mudanca.patch` sobre `base.txt` (= v654, origin/app/atualiza-ao-vivo). Fotos: `fotos.py`.
+Esboço: `esboco.jpg` (7 quadros). Mudança: `mudanca.patch` sobre `base.txt` (= v654, origin/app/atualiza-ao-vivo). Fotos: `fotos.py`.
 As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a tela que a sessão teria aberta.
 
 ## O que entra (só quando CANAL.nome === 'teste'; o oficial não muda nada)
 - Início: o quadrado **Reunião** (família dos lugares), com "N na mesa" (verde) · "N para aprovar" (amarelo) · "mesa fechada".
 - Tela `reuniao` "Reunião": no topo "4 na mesa · até 17:40" (a hora em que a sala vence); a GRADE das câmeras (2 por linha) — cada câmera
   é o MESMO monitor dos olhos do Argus (.saMon), com a etiqueta "● APP · Clientes"; embaixo "Esboços na mesa" (a lista aprovada, ›);
-  e a CAIXA DE CONVERSA ÚNICA "Fale com a mesa", sempre à vista em cima do chão (--chao, esboço 38).
+  e a CONVERSA presa embaixo (só a caixa, sempre à vista) — é a MESMA conversa do laboratório (tvConversa: a sala, as mesmas mensagens).
+- Em QUALQUER outra tela do Teste com a mesa aberta: o botão redondo da conversa (o que já existe) — abre a mesma conversa.
+- CHAMAR (dono 17:20): "ESBOCO, vem ver" → a sessão entra e APARECE numa câmera pequena flutuando na tela do dono (em cima do botão
+  da conversa, nunca tampa o + do título), com a tela DELA ao vivo. Tocar = cresce (a câmera aberta) · arrastar = muda de canto ·
+  arrastar para fora = dispensa (volta para a mesa). Vários chamados = empilhados.
 - Tocar numa câmera → tela `reucam` (lugar ›, "‹ Reunião"): a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus),
-  o que ela faz ("implementando · Clientes") e "Fale com APP".
+  o que ela faz ("implementando · Clientes") e a conversa presa embaixo.
 - Mesa fechada (sem sala aberta): a tela vazia da família — "Abra o código em Ajustes › Ligar laboratório…".
 - Abrir um esboço e decidir: IGUAL ao aprovado v3 (faixa amarela "ESBOÇO · nome" + "Decidir ⌃" → Aprovar / Pedir ajuste).
 
 ## Lógica (um lugar só, nada de remendo)
 - Quem está na mesa = a SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou pela porta salaEntra é uma cadeira; o
   Argus tem cadeira fixa. A câmera = a última foto que o aparelho dela mandou para a sala (salas/<c>/fotos, regra já no ar).
-- A caixa de conversa passa a ser UMA classe só (.tvCx/.tvEnv, sem o #tvConversa na frente): a sala do teste ao vivo e a Reunião usam a mesma.
+- UM chat só: a Reunião não tem caixa própria; o CSS (html[data-view=reuniao|reucam]) prende o painel da tvConversa embaixo, e tocar
+  na caixa presa abre a conversa inteira (uma linha no teste-ao-vivo.js). Quem está "aqui" (chamado) = quem.<SESSÃO>.aqui na sala.
 - Arquivo novo `src/97-reuniao-teste.js` (substitui o `97-esbocos-teste.js` do v3, que não chegou a ser implementado); vai para
   `src/familias/laboratorio/` quando o passo 0 for aprovado.
 
 ## Partes seguintes (depois do OK)
 2. As câmeras de verdade: o aparelho de cada sessão manda a foto para a sala (só enquanto o dono olha; peça NUVEM + APP).
-3. A conversa da mesa: salas/<c>/mensagens (regra já no ar) — "Fale com a mesa" e "Fale com APP".
+3. Chamar de verdade: a sessão lê o chamado e escreve 'aqui' na sala; dispensar escreve aqui = false (regra da NUVEM).
 E a peça da mesa compartilhada (work/esbocos/mesa-compartilhada): o crachá da sala para as sessões entrarem na sincronização.
 
 ## Testado (simulador, celular do dono, escuro, letra 1×)
-Hoje × Proposta montados do v654; 5 telas sem erro de página. NÃO testado: aparelho real, câmeras de verdade, conversa de verdade.
+Hoje × Proposta montados do v654; 7 telas sem erro de página (a mesa aberta = a sala ligada pelo __tvEsboco). NÃO testado: aparelho real, câmeras de verdade, conversa de verdade.
