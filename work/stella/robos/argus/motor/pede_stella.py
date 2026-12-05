@@ -82,14 +82,19 @@ def _ficha():
 PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)
 
 
-def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS):
+ONDE = {'laboratorio': 'na SALA DO LABORATÓRIO, conversando com o dono pelo app LaFouch Teste (no celular dele)',
+        'sala': 'no SEU ESCRITÓRIO (a Sala do Argus, dentro da Stella, no app do dono), conversando com o dono',
+        'mesa': 'na MESA DE REUNIÃO da Stella, com o dono (os outros robôs ainda não chegaram: você é o primeiro)'}
+
+
+def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
-    p = ('%s\n\nVocê está na SALA DO LABORATÓRIO, conversando com o dono pelo app LaFouch Teste (no celular dele). A tela que ele está vendo '
+    p = ('%s\n\nVocê está %s. A tela que ele está vendo '
          'agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas, só com o que você sabe (a tela, a conversa e a sua ficha); quando não sabe, diga o que '
          'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. Responda SÓ com JSON: {"resposta": "…"}.'
-         ) % (_ficha(), tela or '(não consegui ler a tela)', (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
+         ) % (_ficha(), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
     r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA)
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None

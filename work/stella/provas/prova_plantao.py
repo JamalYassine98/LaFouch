@@ -369,6 +369,22 @@ if S:
     r2 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's2', 'dados': {'codigo': '123456', 'vence': time.time() + 600}}, liga=lambda *a: ligou.append(a)))
     caso('20 sala_entra liga o vigia uma vez só', len(ligou) == 1 and r1.get('vigia') == 'ligado' and r2.get('vigia') == 'já estava')
     caso('20 sala_entra é ação da ponte', 'sala_entra' in PS.ACOES_DA_PONTE)
+    # 21 · CONVERSAR SEM CÓDIGO na Sala do robô e na Mesa de reunião (dono 15:41): a ponte responde pela Stella no jeito dele
+    CX8 = os.path.join(T, 'caixa21'); os.makedirs(CX8); VISTO = []
+    def ST(msg, hist): VISTO.append((msg, [h['texto'] for h in hist])); return {'texto': 'Boa tarde, senhor.' if len(VISTO) == 1 else 'Conferido, senhor.', 'degrau': 'Groq', 'caminho': ['Groq: resolveu']}
+    r1 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Oi Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))
+    r2 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Tudo certo?', 'lugar': 'sala'}}, 'argus', pensa=ST))
+    caso('21 conversa é ação da ponte', 'conversa' in PS.ACOES_DA_PONTE)
+    caso('21 a resposta vem da Stella e diz quem pensou', r1 == {'texto': 'Boa tarde, senhor.', 'degrau': 'Groq'})
+    caso('21 a Stella recebe a conversa daquele lugar (lembra o que foi dito)', VISTO[1][1] == ['Oi Argus', 'Boa tarde, senhor.', 'Tudo certo?'])
+    PS.conversa(CX8, {'dados': {'texto': 'Reunião', 'lugar': 'mesa'}}, 'argus', pensa=ST)
+    caso('21 cada lugar tem a sua conversa (Sala × Mesa)', VISTO[2][1] == ['Reunião'] and os.path.exists(os.path.join(CX8, 'conversa', 'argus', 'mesa.jsonl')))
+    r4 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora'))))
+    caso('21 a Stella fora do ar: ele responde mesmo assim (nunca fica mudo)', r4['texto'].startswith('Senhor, não consegui pensar agora') and r4['degrau'] is None)
+    try: PS.conversa(CX8, {'dados': {'texto': '  '}}, 'argus', pensa=ST); vazio = False
+    except ValueError: vazio = True
+    caso('21 conversa sem texto é recusada', vazio)
+    caso('21 conversando, a ponte olha a cada 3 s; parada, a cada 15 s', PS.espera() == 3 and (PS.CONVERSANDO.__setitem__(0, 0) or PS.espera() == 15))
 
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)

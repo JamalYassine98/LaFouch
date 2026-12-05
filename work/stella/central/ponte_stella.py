@@ -4,6 +4,7 @@
 # sem chave guardada: a prova de quem é vem do login do dono no gcloud do Windows), põe cada um na CAIXA LOCAL (o mesmo caminho do
 # VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
 # e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
 PROJ, REG = 'lafouch-teste', 'southamerica-east1'
 FS = 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % PROJ
@@ -130,7 +131,8 @@ def conta_maquina(CX, log, manda=None, fs=FS):
 # os pedidos de longe que a ponte atende: as VOZES e os da MÁQUINA (Central, dono 05/12): pausar, retomar e religar viram na caixa
 # do PC o MESMO que o menu do escudinho faz (a pausa da caixa; o pedido religar, que o escudinho atende) — um jeito só
 ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o laboratório ligou → o vigia do Argus entra (passo 3)
-ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA
+ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
+ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
 
 def atende(CX, doc, liga=None):
@@ -217,6 +219,34 @@ def ensina(CX, doc):
     return json.dumps({'aprendeu': list((a.get('escolha') or {}).keys()), 'ouvido': 'ligado' if o.get('ativo') else 'dormindo', 'ruins': o.get('palavras_ruins'), 'boas': o.get('palavras_boas')}, ensure_ascii=False)
 
 
+# A CONVERSA sem código (dono 05/12 15:41: "prepare tudo para eu interagir com ele na mesa de reunião e no escritório dele"): o app
+# cria stellaPedidos {para: <robô>, acao: 'conversa', dados: {texto ≤ 500, lugar: 'sala' | 'mesa'}}; a ponte responde pela STELLA no
+# jeito do robô (a ficha dele, onde está, a conversa recente de cada lugar guardada na caixa) e devolve {texto, degrau}. Com conversa
+# acontecendo a ponte olha a cada 3 s (por 2 min); parada, a cada 15 s (as leituras da nuvem de teste ficam no grátis).
+CONVERSANDO = [0.0]
+def espera(): return 3 if time.time() < CONVERSANDO[0] else 15
+
+
+def conversa(CX, doc, robo, pensa=None):
+    d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
+    if not texto.strip(): raise ValueError('conversa sem texto')
+    CONVERSANDO[0] = time.time() + 120
+    pasta = os.path.join(CX, 'conversa', robo); os.makedirs(pasta, exist_ok=True); arq = os.path.join(pasta, lugar + '.jsonl')
+    try: hist = [json.loads(l) for l in open(arq, encoding='utf-8').read().splitlines()[-12:] if l.strip()]
+    except FileNotFoundError: hist = []
+    if pensa is None:
+        sys.path.insert(0, casa.robo(robo, 'motor')); import pede_stella
+        pensa = lambda m, h: pede_stella.conversa(m, None, (), h, lugar=lugar)
+    try: r = pensa(texto, hist + [{'de': 'dono', 'texto': texto}])
+    except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
+    fala = r.get('texto') or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.'
+    with open(arq, 'a', encoding='utf-8') as f:
+        agora = time.strftime('%Y-%m-%dT%H:%M:%S')
+        f.write(json.dumps({'em': agora, 'de': 'dono', 'texto': texto}, ensure_ascii=False) + '\n')
+        f.write(json.dumps({'em': agora, 'de': robo, 'texto': fala, 'degrau': r.get('degrau'), 'caminho': r.get('caminho')}, ensure_ascii=False) + '\n')
+    return json.dumps({'texto': fala, 'degrau': r.get('degrau')}, ensure_ascii=False)
+
+
 def laco(CX, ff, log=print):
     """roda para sempre (thread do plantão): a cada 15 s olha os pedidos de voz de cada robô com voz. Cada linha também vai para
     caixa/ponte.log (as sessões que chegam ao PC leem o que aconteceu; o arquivo fica curto: só as últimas 200 linhas)"""
@@ -231,9 +261,9 @@ def laco(CX, ff, log=print):
     while True:
         try:   # a ponte se atualiza sozinha (o plantão traz o Argus novo a cada 5 min): cada volta usa o código de agora
             import importlib, ponte_stella as P; guarda = P._TOK; importlib.reload(P); P._TOK.update(guarda)   # o crachá continua (não pede um novo a cada volta)
-            if P.ciclo is not ciclo: P.ciclo(CX, ff, log); time.sleep(15); continue
+            if P.ciclo is not ciclo: P.ciclo(CX, ff, log); time.sleep(P.espera()); continue
         except Exception as e: log('ponte (recarregar): %s' % str(e)[:200])
-        ciclo(CX, ff, log); time.sleep(15)
+        ciclo(CX, ff, log); time.sleep(espera())
 
 
 def ciclo(CX, ff, log):
@@ -246,7 +276,7 @@ def ciclo(CX, ff, log):
                 for doc in novos(robo, tok):
                     responde(doc, 'recebido', None, tok); log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:
-                        res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else
+                        res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo) if doc['acao'] in ACOES_CONVERSA else
                                gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
                         responde(doc, 'feito', res, cracha(robo))
                     except Exception as e:
