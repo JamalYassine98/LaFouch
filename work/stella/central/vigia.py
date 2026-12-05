@@ -30,6 +30,17 @@ def _tela(S, n, prazo=8):
     return r.get('tela'), tx[:6]
 
 
+def _numero(sala, antes):
+    """o número da próxima ordem do Argus. A regra da sala só aceita ARGUS-0001…9999 e nunca o mesmo número duas vezes: conta-se em
+    segundos desde que a sala abriu (uma sala dura menos de 1 h, menos de 3.600), sempre acima do anterior — sobe sozinho, também
+    quando o vigia religa na mesma sala."""
+    import calendar
+    c = (sala or {}).get('criada') or ''
+    try: s = int(time.time() - calendar.timegm(time.strptime(c[:19], '%Y-%m-%dT%H:%M:%S')))
+    except ValueError: s = 0
+    return min(9999, max(antes + 1, s, 1))
+
+
 def _frase(tela, tx):
     if not tela and not tx: return 'a tela (não consegui ler agora)'
     return 'a tela %s' % (tela or '?') + (' (%s)' % ' · '.join(tx[:3]) if tx else '')
@@ -43,12 +54,13 @@ def vigia(S, CX, log, vence, dorme=time.sleep):
     S.entra()
     visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
     S.fala('Entrei. Estou olhando a tela.'); log('vigia: entrou na sala')
-    n = int(time.time()) % 10 ** 6   # as ordens do Argus nunca repetem número, nem se o vigia religar na mesma sala
+    n = 0
     while time.time() < vence:
         try:
-            if (S.sala() or {}).get('estado') != 'ligada': break
+            sala = S.sala() or {}
+            if sala.get('estado') != 'ligada': break
             for m in sorted((m for m in S.mensagens() if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
-                visto = m['em']; n += 1; tela, tx = _tela(S, n)
+                visto = m['em']; n = _numero(sala, n); tela, tx = _tela(S, n)
                 S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
                 with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': tela, 'textos': tx}, ensure_ascii=False) + '\n')
             json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))

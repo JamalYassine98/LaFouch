@@ -260,12 +260,14 @@ if S:
     #      só as mensagens novas do dono (com a tela que vê), guarda o pacote para as sessões, sai quando a sala acaba, e há um vigia só
     import vigia as V
     class SalaFalsa:
-        def __init__(s): s.sessao = 'ARGUS'; s.ditas = []; s.msgs = [{'de': 'dono', 'texto': 'velha', 'em': '2026-12-05T10:00:00.000Z'}]; s.estado = 'ligada'; s.n = 0; s.entrou = False
+        def __init__(s): s.sessao = 'ARGUS'; s.ditas = []; s.msgs = [{'de': 'dono', 'texto': 'velha', 'em': '2026-12-05T10:00:00.000Z'}]; s.estado = 'ligada'; s.n = 0; s.entrou = False; s.usados = set()
         def entra(s): s.entrou = True
-        def sala(s): return {'estado': s.estado}
+        def sala(s): return {'estado': s.estado, 'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 120))}
         def fala(s, texto): s.ditas.append(texto)
         def mensagens(s): return list(s.msgs)
-        def manda(s, n, ordem): s.n = n
+        def manda(s, n, ordem):   # a regra da sala de verdade (NUVEM 05/12): ARGUS-0001…9999, inteiro, nunca repetido → senão 403
+            if not (isinstance(n, int) and 1 <= n <= 9999) or n in s.usados: raise SystemExit('sala: 403 ordem ARGUS-%s' % n)
+            s.usados.add(n); s.n = n
         def resposta(s, n): return {'tela': 'voz', 'coleta': {'pecas': [{'texto': 'Vozes', 'caixa': [24, 66, 80, 30]}, {'texto': 'procurando o PC…', 'caixa': [24, 265, 200, 20]}]}}
     caso('20 o vigia entra com o nome do Argus (nunca outro)', V.abre_sala('123456').sessao == 'ARGUS')
     CX6 = os.path.join(T, 'caixa20'); os.makedirs(CX6)
@@ -284,6 +286,10 @@ if S:
     pac = os.path.join(CX6, 'sala', 'pacote.jsonl')
     caso('20 guarda o pacote (a mensagem e a tela) para as sessões', os.path.exists(pac) and 'está me ouvindo' in open(pac, encoding='utf-8').read())
     caso('20 cada fala cabe no chat (≤ 500)', all(len(d) <= 500 for d in sf.ditas))
+    # trava 05/12 12:57 (laboratório de verdade): o vigia numerava as ordens com 6 dígitos, a sala recusava e ele dizia "não consegui ler"
+    caso('20 a ordem da tela cabe na regra da sala (1…9999) e a tela é lida', 1 <= sf.n <= 9999 and not any('não consegui ler' in d for d in sf.ditas))
+    caso('20 duas mensagens no mesmo segundo = dois números', V._numero({'criada': '2026-12-05T15:00:00.000Z'}, 130) == max(131, int(time.time()) - __import__('calendar').timegm((2026, 12, 5, 15, 0, 0, 0, 0, 0))) and V._numero({}, 7) == 8)
+    caso('20 religar na mesma sala continua acima (conta desde que a sala abriu)', V._numero({'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 300))}, 0) >= 299)
     sf2 = SalaFalsa(); v2 = []
     V.vigia(sf2, CX6, lambda t: None, vence=time.time() - 1, dorme=lambda s: v2.append(1))
     caso('20 sala vencida = sai sem ficar rodando', len(v2) == 0)
