@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | S.T.E.L.L.A: work/stella + pedido stella no plantão + pausa deixa a Stella passar | work/stella, work/argus/stella, work/argus/setor_stella, work/argus/plantao/plantao.py, work/argus/motor/plantao.py, CLAUDE.md |
 
 ## Fila
 
