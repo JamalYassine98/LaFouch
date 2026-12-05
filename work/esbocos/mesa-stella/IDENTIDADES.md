@@ -1,4 +1,6 @@
 # Identidades da colmeia S.T.E.L.L.A — para a Mesa (ESBOCO 29/11)
+
+> O QUE VALE HOJE está na ficha comum (work/stella/robos/COMO-SAO-OS-ROBOS.md) e na pasta de cada robô (work/stella/robos/<robô>/identidade/). Este arquivo é o histórico das escolhas (os pedidos ao Flow e os símbolos superados).
 Fichas **aprovadas pelo dono em 29/11 17:14** ("todos estão corretos… vamos por ela"). Os símbolos saem do Google Flow (o mesmo caminho do ícone do Provador, 27/11) e depois são redesenhados em vetor de traço fino, como os ícones do app (84: traço 1,6).
 
 ## As fichas

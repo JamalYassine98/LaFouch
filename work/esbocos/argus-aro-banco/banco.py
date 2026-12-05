@@ -5,7 +5,7 @@ import sys, json, glob, pathlib, subprocess, numpy as np
 from PIL import Image
 from scipy import ndimage
 AQUI = pathlib.Path(__file__).resolve().parent
-VID = AQUI.parent / 'mesa-stella/videos/argus/16x9/aro-girando.mp4'
+VID = AQUI.parent.parent / 'stella/robos/argus/identidade/videos/16x9/aro-girando.mp4'
 TMP = pathlib.Path('/tmp/eb/banco'); CX, RX, PASSO = 640, 297, 45.0
 
 def quadros():

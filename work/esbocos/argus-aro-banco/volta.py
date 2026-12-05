@@ -11,7 +11,7 @@ from PIL import Image
 from scipy import ndimage
 
 AQUI = pathlib.Path(__file__).resolve().parent
-VID = AQUI.parent / 'mesa-stella/videos/argus/16x9/aro-girando.mp4'
+VID = AQUI.parent.parent / 'stella/robos/argus/identidade/videos/16x9/aro-girando.mp4'
 TMP = pathlib.Path('/tmp/eb/volta')
 CX, CY = 640, 240
 R0, R1 = 46, 96            # régua: 1 passo de olho (R1 é o quadro igual a R0)

@@ -1,4 +1,6 @@
 # Ficha de personalidade do Argus — APROVADA pelo dono 02/12 12:32
+
+> As regras que valem para os seis (bilíngue, modo visita, a digital, as cenas, lições) estão na ficha comum: work/stella/robos/COMO-SAO-OS-ROBOS.md.
 Base (já aprovado):
 - Argus = o fiscal, com o anel de olhos, prata e voz grave (29/11 17:14).
 - Na colmeia desde 01/12 07:55: o segurança sério, fechado com todos, que cuida e protege. Vê tudo e só informa. É independente nas regras: ninguém da colmeia muda as regras dele nem o cala; só o dono manda nele.
