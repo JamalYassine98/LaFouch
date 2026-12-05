@@ -225,7 +225,7 @@ diff -ruN is0/src/97w-guardiao.js i134/src/97w-guardiao.js
 +    // S.T.E.L.L.A = "Señor, Tu Eres La Luz, Amén" (dono 30/11 12:31): os seis num símbolo só — a cruz na luz e um raio por robô,
 +    // na ordem do nome, a partir de cima; o raio de quem tem urgente fica vermelho.
 +    var raios = STELLA.map(function (k, n) {
-+      var a = (n * 60 - 90) * Math.PI / 180, c = Math.cos(a), s2 = Math.sin(a), f = function (v) { return Math.round(v * 100) / 100; };
++      var a = ((n - 2) * 60 - 90) * Math.PI / 180, c = Math.cos(a), s2 = Math.sin(a), f = function (v) { return Math.round(v * 100) / 100; }; // dono 05/12 10:36: o raio de cima é o 3 (Elia), o de baixo o 6 (Argus), no sentido do relógio
 +      return '<line class="stRa' + (urg.indexOf(k) >= 0 ? ' stU' : '') + '" x1="' + f(12 + 7.8 * c) + '" y1="' + f(12 + 7.8 * s2) + '" x2="' + f(12 + 11.8 * c) + '" y2="' + f(12 + 11.8 * s2) + '"/>';
 +    }).join('');
 +    var luz = '<svg class="stLuz" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.8"/><path class="stX" d="M12 8.7v6.6M9.7 11h4.6"/>' + raios + '</svg>'; // a cruz nunca muda de cor: o vermelho é só do raio

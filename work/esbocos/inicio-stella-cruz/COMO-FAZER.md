@@ -17,7 +17,9 @@ urgente), com dois ajustes: saem os seis raios curtos, e a cruz nunca muda de co
   `98-botoes-barra.js`). A Stella fica sem cartão (104), entre dois fios finos (`--line2`), toque = a Mesa.
 - O símbolo (`guardInicioHtml`, `src/97w-guardiao.js`): SVG 24×24 em 56 px, traço 1,6 da família dos ícones, cor `--accent-fg`;
   o círculo da luz (r 5,8), a cruz fina dentro dele (sempre na cor da luz) e SEIS raios — um por robô, na ordem S.T.E.L.L.A
-  (`STELLA` ao lado de `MESA`, `src/89-notificacoes.js`) a partir de cima, no sentido do relógio; o raio de quem tem urgente
+  (`STELLA` ao lado de `MESA`, `src/89-notificacoes.js`) no sentido do relógio, como um relógio de seis (dono 05/12 10:36): 1 Semp embaixo à esquerda,
+  2 Titan em cima à esquerda, 3 Elia no alto, 4 Lulinet em cima à direita, 5 Laulinet embaixo à direita, 6 Argus na base
+  (ângulo do raio n = ((n − 2) × 60 − 90)°, n = 0 para o Semp); a mesma ordem no escudinho do PC; o raio de quem tem urgente
   (`roboDe` da Mesa) fica `--bad`, traço 2.
 - Ao lado: "Stella" em Fraunces 22 px e "N coisas para olhar · N urgentes" (ou "Tudo em ordem"); "›" à direita.
 
