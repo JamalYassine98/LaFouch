@@ -1,9 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "conversar com o Argus na Sala e na Mesa: a ponte atende 'conversa' + contrato para NUVEM e APP",
+ "agora": "passo 0 da Mesa: retrato do código do laboratório e a família 'laboratório' (esboço)",
  "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/esbocos/stella-conversa"
+  "work/esbocos/laboratorio-estrutura"
  ],
  "ultimas": [
   {

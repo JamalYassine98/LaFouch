@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | conversar com o Argus na Sala e na Mesa: a ponte atende 'conversa' + contrato para NUVEM e APP | work/stella/central/ponte_stella.py, work/esbocos/stella-conversa |
+| ESBOCO | passo 0 da Mesa: retrato do código do laboratório e a família 'laboratório' (esboço) | work/esbocos/laboratorio-estrutura |
 
 ## Fila
 
