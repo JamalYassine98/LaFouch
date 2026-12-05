@@ -69,24 +69,24 @@ def _b64(img): return base64.b64encode(_bytes(img)).decode()
 def _tipo(img): return 'image/jpeg' if _bytes(img)[:3] == b'\xff\xd8\xff' else 'image/png'   # a foto marcada do relatório é JPG
 
 
-def _pergunta_degrau(d, texto, imagens):
+def _pergunta_degrau(d, texto, imagens, prazo=None):
     """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
     chave = os.environ.get(d['chave']) if d.get('chave') else None
     if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
     try:
         if d['tipo'] == 'ollama':
             r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json',
-                      'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=180)
+                      'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
             return r['message']['content'], None
         if d['tipo'] == 'openai':
             cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
             r = _post(d['url'] + '/chat/completions', {'model': d['modelo'], 'messages': [{'role': 'user', 'content': cont}],
-                      'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave})
+                      'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave}, tempo=prazo or 90)
             return r['choices'][0]['message']['content'], None
         if d['tipo'] == 'anthropic':
             cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
             r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': 400, 'messages': [{'role': 'user', 'content': cont}]},
-                      {'x-api-key': chave, 'anthropic-version': '2023-06-01'})
+                      {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=prazo or 90)
             return ''.join(b.get('text', '') for b in r['content']), (r['usage']['input_tokens'], r['usage']['output_tokens'])
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors='ignore')[:300]
@@ -104,10 +104,11 @@ class Pula(Exception): pass
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None):
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
-    (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só). Sem crédito, os degraus
+    (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
+    cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Sem crédito, os degraus
     pagos são pulados até recarregar."""
     c = cfg(); caminho = []; ultima = None
     _, L = _livro()
@@ -117,7 +118,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None):
             caminho.append('%s: pulado (sem crédito)' % d['nome'])
         else:
             try:
-                txt, uso = _pergunta_degrau(d, texto, list(imagens)); _anota_gasto(d, uso)
+                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso)
                 if L.get('sem_credito') and d.get('usd_mtok'): L.pop('sem_credito', None); json.dump(L, open(_livro()[0], 'w'))   # recarregou: volta ao normal
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome'])
                 if aceita is None or aceita(r):

@@ -102,6 +102,19 @@ ok('C2 na próxima olhada a Stella recebe a lição do dono ANTES da pergunta', 
 pl = caderno.placar('argus')
 ok('C2 o placar mede quantas vezes ela concordou com o dono', pl == {'julgadas': 2, 'concordou': 1, 'pct': 50, 'erros': ['argus-0001']}, str(pl))
 ok('C2 a prova nunca escreve no caderno de verdade', caderno.pagina('argus').startswith(CASA) and not caderno.pagina('argus').startswith(casa.cerebro()))
+# CONVERSAR com o Argus (dono 15:10): a Stella responde no jeito dele, com a ficha, a tela e a conversa; prazo curto por degrau
+_srv_ant = S.do_POST
+def _conv(self):
+    n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n)); PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
+    txt = json.dumps({'resposta': 'Boa tarde, senhor. Vejo a tela Ajustes.'}); q = 'pc' if self.path == '/api/chat' else 'groq'
+    out = {'message': {'content': txt}} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
+    CHAMADAS.append(q + ':conversa'); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
+S.do_POST = _conv; PERGUNTAS.clear(); CHAMADAS.clear()
+r = pede_stella.conversa('Argus, o que você vê?', 'ajustes', ['Ajustes', 'Contas ligadas'], [{'de': 'dono', 'texto': 'Oi'}])
+S.do_POST = _srv_ant
+ok('conversa: o Argus responde pela Stella, no degrau grátis', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'PC' and CHAMADAS == ['pc:conversa'], str(r))
+ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a mensagem', all(x in PERGUNTAS[-1] for x in ('Ficha de personalidade do Argus', 'ajustes', 'Contas ligadas', 'Argus, o que você vê?', 'dono: Oi')), PERGUNTAS[-1][:160])
+ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
 ok('um cérebro só: a escada mora na casa da Stella, e não no Argus', os.path.isfile(casa.cerebro('escada.py')) and not os.path.exists(casa.robo('argus', 'motor', 'escada.py')))
 srv.shutdown()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

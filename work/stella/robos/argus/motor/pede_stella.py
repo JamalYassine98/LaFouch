@@ -68,3 +68,29 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
     print('degrau: %s · %.1f s · caminho: %s' % (r['degrau'], r['segundos'], ' | '.join(r['caminho'])))
     for x in r['itens']: print('  ' + frase(x, r['degrau']))
     if not r['itens']: print('  (a Stella não respondeu nada que desse para ler)')
+
+
+# CONVERSAR COM O ARGUS (dono 05/12 15:10: "assim finalmente posso falar com meu primeiro robô"). O vigia da sala (central/vigia.py)
+# manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
+# e responde no jeito dele. Só os degraus grátis. Não muda nada no app nem dá selo: ele só olha e conta (a ficha manda).
+def _ficha():
+    try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read()
+    except OSError: return 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
+    return t.split('## Voz')[0][:3500]
+
+
+PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)
+
+
+def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS):
+    """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
+    h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
+    p = ('%s\n\nVocê está na SALA DO LABORATÓRIO, conversando com o dono pelo app LaFouch Teste (no celular dele). A tela que ele está vendo '
+         'agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
+         'espanhol), no máximo 3 frases curtas, só com o que você sabe (a tela, a conversa e a sua ficha); quando não sabe, diga o que '
+         'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. Responda SÓ com JSON: {"resposta": "…"}.'
+         ) % (_ficha(), tela or '(não consegui ler a tela)', (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
+              h or '(começo da conversa)', (mensagem or '')[:500])
+    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA)
+    t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
+    return {'texto': t.strip()[:480] if t else None, 'degrau': r['degrau'], 'caminho': r['caminho']}

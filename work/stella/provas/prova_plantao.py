@@ -313,7 +313,8 @@ if S:
         if len(voltas) == 2: sf.msgs.append({'de': 'dono', 'texto': 'Argus, está me ouvindo?', 'em': '2026-12-05T15:00:01.000Z'})
         if len(voltas) == 3: sf.msgs.append({'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'oi', 'em': '2026-12-05T15:00:02.000Z'})
         if len(voltas) == 5: sf.estado = 'parada'
-    V.vigia(sf, CX6, lambda t: None, vence=time.time() + 600, dorme=dorme)
+    FORA = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['a Stella fora do ar (prova)']}   # estes casos: a resposta de sempre
+    V.vigia(sf, CX6, lambda t: None, vence=time.time() + 600, dorme=dorme, pensa=FORA)
     caso('20 entra e diz que entrou', sf.entrou and sf.ditas and 'Entrei' in sf.ditas[0])
     caso('20 não responde mensagem velha (de antes de entrar)', not any('velha' in d for d in sf.ditas))
     caso('20 responde na hora a mensagem nova do dono, com a tela que vê', any('está me ouvindo' in d and 'Vozes' in d for d in sf.ditas))
@@ -328,6 +329,29 @@ if S:
     caso('20 duas mensagens no mesmo segundo = dois números', V._numero({'criada': _cr}, 130) == 131 and V._numero({'criada': _cr}, 5) in (100, 101) and V._numero({}, 7) == 8)
     caso('20 o número nunca passa de 9999 (a regra da sala)', V._numero({'criada': '2020-01-01T00:00:00.000Z'}, 0) == 9999)
     caso('20 religar na mesma sala continua acima (conta desde que a sala abriu)', V._numero({'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 300))}, 0) >= 299)
+    # 20b · CONVERSAR (dono 15:10): a resposta é pensada pela Stella no jeito do Argus, com a tela e a conversa; fora do ar = a de sempre
+    PEDIDOS = []
+    def STELLA(msg, tela, tx, hist): PEDIDOS.append((msg, tela, list(tx), [h.get('texto') for h in hist])); return {'texto': 'Boa tarde, senhor. Estou vendo a tela Vozes: procurando o PC.', 'degrau': 'Groq', 'caminho': ['Groq: resolveu']}
+    sc = SalaFalsa(); vc = []
+    def dorme_c(_s):
+        vc.append(1)
+        if len(vc) == 1: sc.msgs.append({'de': 'dono', 'texto': 'Argus, o que você está vendo?', 'em': '2026-12-05T18:00:01.000Z'})
+        if len(vc) == 3: sc.estado = 'parada'
+    CX7 = os.path.join(T, 'caixa20b'); os.makedirs(CX7)
+    V.vigia(sc, CX7, lambda t: None, vence=time.time() + 600, dorme=dorme_c, pensa=STELLA)
+    caso('20b a resposta vem da Stella, no jeito do Argus', 'Boa tarde, senhor. Estou vendo a tela Vozes: procurando o PC.' in sc.ditas)
+    caso('20b a Stella recebe a mensagem, a tela que o dono vê e a conversa', PEDIDOS and PEDIDOS[0][0] == 'Argus, o que você está vendo?' and PEDIDOS[0][1] == 'voz'
+         and 'Vozes' in PEDIDOS[0][2] and 'Argus, o que você está vendo?' in PEDIDOS[0][3])
+    pc = open(os.path.join(CX7, 'sala', 'pacote.jsonl'), encoding='utf-8').read()
+    caso('20b o pacote guarda o que o Argus respondeu e quem pensou', '"argus": "Boa tarde, senhor.' in pc and '"degrau": "Groq"' in pc)
+    sq = SalaFalsa(); vq = []
+    def dorme_q(_s):
+        vq.append(1)
+        if len(vq) == 1: sq.msgs.append({'de': 'dono', 'texto': 'oi', 'em': '2026-12-05T18:00:01.000Z'})
+        if len(vq) == 3: sq.estado = 'parada'
+    def QUEBRA(*a): raise ValueError('Groq fora do ar')
+    V.vigia(sq, CX7, lambda t: None, vence=time.time() + 600, dorme=dorme_q, pensa=QUEBRA)
+    caso('20b a Stella quebrou: a sala nunca fica sem resposta (a de sempre, com a tela)', any(d.startswith('Recebido: "oi"') and 'Vozes' in d for d in sq.ditas))
     sf2 = SalaFalsa(); v2 = []
     V.vigia(sf2, CX6, lambda t: None, vence=time.time() - 1, dorme=lambda s: v2.append(1))
     caso('20 sala vencida = sai sem ficar rodando', len(v2) == 0)
