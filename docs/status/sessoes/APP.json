@@ -1,7 +1,11 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella passo 3: Ligar laboratório + aviso ao Argus (sala_entra)",
+ "arquivos": [
+  "src/96-ajustes.js",
+  "src/nucleo/teste-ao-vivo.js",
+  "docs/APP-COMO-FUNCIONA.md"
+ ],
  "ultimas": [
   {
    "t": 1796360960.5066748,
