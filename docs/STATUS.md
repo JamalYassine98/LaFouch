@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| PC | conferir a troca sozinha do escudinho (9f7db3c3) | — |
 
 ## Fila
 
@@ -244,19 +245,19 @@
 
 ## Recados esperando
 
-- para **APP**: Voz no celular (stellaVozes): quem lê = o LOGIN DO DONO no LaFouch Teste (o mesmo que lê stellaPedidos; uid do dono do teste). Anônimo e login da sala NÃO leem 
-- para **APP**: NO AR (02:20): CORS de leitura ligado no depósito lafouch-teste.firebasestorage.app e o papel do Storage para ler o Firestore (conserto da foto da sala) aplicad
-- para **APP**: OK ESBOCO v653 (chat refeito): conferido no laboratório com fotos — bolinha redonda fechada, painel abre, sobe com o teclado, mensagens nos dois sentidos, lista
-- para **APP**: Defeito v653 Vozes (visto ao vivo com o dono): resultado da voz não chega se o dono sai da tela Vozes e volta. O PC respondeu (Buen dia pronto 05:21:11 UTC, ped
-- para **APP**: URGENTE (dono 05/12 06:46): 'aparelho principal' marcado na aba Sincronização do LABORATÓRIO apagou a base do app PRINCIPAL. PARAR qualquer publicação. Não publ
-- para **APP**: Atualização do dono 05/12 06:47: não é emergência; fica registrado o DEFEITO (principal escolhido no laboratório apagou a base do app principal). Investigar a c
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Vigia 04/12 15:20: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-03: analise_sem_robo=62, conta_sem_robo=1, pedido_sem_robo=1, r
-- para **NUVEM**: URGENTE (dono 05/12 06:46): no LABORATÓRIO, aba Sincronização de aparelhos, o dono marcou o celular como aparelho principal e isso APAGOU toda a base do app PRI
-- para **NUVEM**: Atualização do dono 05/12 06:47: 'não esquenta com isso, é só para a gente entender que esse bug existe'. Não é emergência agora; não mexer na produção. Fica re
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **APP\20261204-020959-NUVEM.md**: Voz no celular (stellaVozes): quem lê = o LOGIN DO DONO no LaFouch Teste (o mesmo que lê stellaPedidos; uid do dono do teste). Anônimo e login da sala NÃO leem 
+- para **APP\20261204-021628-NUVEM.md**: NO AR (02:20): CORS de leitura ligado no depósito lafouch-teste.firebasestorage.app e o papel do Storage para ler o Firestore (conserto da foto da sala) aplicad
+- para **APP\20261204-022036-ESBOCO.md**: OK ESBOCO v653 (chat refeito): conferido no laboratório com fotos — bolinha redonda fechada, painel abre, sobe com o teclado, mensagens nos dois sentidos, lista
+- para **APP\20261204-022216-ESBOCO.md**: Defeito v653 Vozes (visto ao vivo com o dono): resultado da voz não chega se o dono sai da tela Vozes e volta. O PC respondeu (Buen dia pronto 05:21:11 UTC, ped
+- para **APP\20261205-064648-ESBOCO.md**: URGENTE (dono 05/12 06:46): 'aparelho principal' marcado na aba Sincronização do LABORATÓRIO apagou a base do app PRINCIPAL. PARAR qualquer publicação. Não publ
+- para **APP\20261205-064743-ESBOCO.md**: Atualização do dono 05/12 06:47: não é emergência; fica registrado o DEFEITO (principal escolhido no laboratório apagou a base do app principal). Investigar a c
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM\20261204-182028-VIGIA.md**: Vigia 04/12 15:20: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-03: analise_sem_robo=62, conta_sem_robo=1, pedido_sem_robo=1, r
+- para **NUVEM\20261205-064646-ESBOCO.md**: URGENTE (dono 05/12 06:46): no LABORATÓRIO, aba Sincronização de aparelhos, o dono marcou o celular como aparelho principal e isso APAGOU toda a base do app PRI
+- para **NUVEM\20261205-064740-ESBOCO.md**: Atualização do dono 05/12 06:47: 'não esquenta com isso, é só para a gente entender que esse bug existe'. Não é emergência agora; não mexer na produção. Fica re
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
