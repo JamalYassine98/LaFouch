@@ -1,10 +1,13 @@
-# ARGUS NOVO · Fase A6 (aprovada 02/12 00:59): a ESCADA DE IA. O programa mede tudo (regra 18); a IA só OLHA o que o programa já
-# achou suspeito (uma diferença do comparador, um toque que falhou) e diz, em palavras, o que parece ser — para o dono e para quem
-# conserta. Ela NUNCA dá nem tira o selo: o selo continua sendo só do programa (setor_app/porta.py, motor/selo.py).
-# A escada sobe só quando o degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
+# O CÉREBRO DA STELLA · a ESCADA DE IA (Fase A6 aprovada 02/12 00:59; mudou para a casa da Stella 05/12 14:33 — dono: "um cérebro
+# só": a Stella é a IA e os seis robôs pedem a ela, cada um do seu jeito; uma escada, uma fila, um caderno, um gasto).
+# Quem pede manda a pergunta (com a identidade e o ofício dele) e diz o que conta como resposta certa; a escada sobe só quando o
+# degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
 #   PC (Ollama no PC do dono, qwen3-vl:8b, grátis) → Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
+# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis).
+# A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
 # As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY e ANTHROPIC_API_KEY; regra 22) — nunca no projeto. Os nomes dos modelos e
 # as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
+# Prova: work/stella/provas/prova_cerebro.py
 import os, json, time, base64, datetime, urllib.request, urllib.error
 CFG_ARQ = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
 PADRAO = {
@@ -20,9 +23,6 @@ PADRAO = {
     'vence': {'ANTHROPIC_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
     'credito_usd': 10.0, 'aviso_credito': 0.8,      # o crédito pré-pago do Claude (a escada soma o que gasta e avisa em 80%)
 }
-PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
-            'diferença: "%s". Responda SÓ com JSON: {"veredito": "defeito" | "igual" | "nao_sei", "certeza": 0 a 1, "motivo": '
-            'uma frase em português simples, sem termos técnicos}. "igual" = a diferença não se vê ou não muda nada para quem usa.')
 
 
 def cfg():
@@ -50,8 +50,8 @@ def avisos(hoje=None):
     c = cfg(); out = []; hoje = hoje or datetime.date.today()
     for k, d in c.get('vence', {}).items():
         dias = (datetime.date.fromisoformat(d) - hoje).days
-        if dias < 0: out.append('a chave %s VENCEU em %s — crie outra (o Argus guia)' % (k, d))
-        elif dias <= 15: out.append('a chave %s vence em %d dia(s) (%s) — renove antes (o Argus guia)' % (k, dias, d))
+        if dias < 0: out.append('a chave %s VENCEU em %s — crie outra (a Stella guia)' % (k, d))
+        elif dias <= 15: out.append('a chave %s vence em %d dia(s) (%s) — renove antes (a Stella guia)' % (k, dias, d))
     _, L = _livro(); cr = c.get('credito_usd') or 0
     if L.get('sem_credito'): out.append('acabou o crédito do Claude — a escada segue só com o PC e o Groq; recarregue quando quiser')
     elif cr and L['usd'] >= cr * c.get('aviso_credito', 0.8): out.append('o crédito do Claude está acabando: gastos US$ %.2f de US$ %.2f' % (L['usd'], cr))
@@ -98,24 +98,27 @@ def _pergunta_degrau(d, texto, imagens):
 class Pula(Exception): pass
 
 
-def olha(diferenca, foto_hoje, foto_retrato, ate=None):
-    """A IA olha UM suspeito. Volta {'veredito', 'certeza', 'motivo', 'degrau', 'caminho'} — 'caminho' conta por onde a escada passou.
-    ate = o degrau mais alto permitido (ex.: 'Groq' para não gastar). Sem crédito, os degraus pagos são pulados até recarregar."""
-    c = cfg(); texto = PERGUNTA % diferenca; caminho = []
+GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
+
+
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS):
+    """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho'} — 'caminho' conta
+    por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
+    (None = até o Opus: só com o dono autorizando o gasto). Sem crédito, os degraus pagos são pulados até recarregar."""
+    c = cfg(); caminho = []
     _, L = _livro()
     for d in c['degraus']:
         if d.get('usd_mtok') and L.get('sem_credito') and time.time() - L['sem_credito'] < 6 * 3600:
             caminho.append('%s: pulado (sem crédito)' % d['nome'])
         else:
             try:
-                txt, uso = _pergunta_degrau(d, texto, [foto_hoje, foto_retrato]); _anota_gasto(d, uso)
+                txt, uso = _pergunta_degrau(d, texto, list(imagens)); _anota_gasto(d, uso)
                 if L.get('sem_credito') and d.get('usd_mtok'): L.pop('sem_credito', None); json.dump(L, open(_livro()[0], 'w'))   # recarregou: volta ao normal
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
-                v, ct = r.get('veredito'), float(r.get('certeza') or 0)
-                if v in ('defeito', 'igual') and ct >= c['certeza_minima']:
-                    return {'veredito': v, 'certeza': ct, 'motivo': r.get('motivo', ''), 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
-                caminho.append('%s: %s (certeza %.2f) — sobe' % (d['nome'], v or 'resposta sem veredito', ct))
+                if aceita is None or aceita(r):
+                    return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
+                caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
             except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e))
             except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
         if ate and d['nome'] == ate: break
-    return {'veredito': 'nao_sei', 'certeza': 0, 'motivo': 'nenhum degrau resolveu — fica para o dono olhar', 'degrau': None, 'caminho': caminho}
+    return {'resposta': None, 'degrau': None, 'caminho': caminho}

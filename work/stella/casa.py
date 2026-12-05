@@ -26,6 +26,7 @@ LUGAR = {
     'provas':    ('work', 'stella', 'provas'),
     'ferramentas': ('work', 'stella', 'ferramentas'),
     'robos':     ('work', 'stella', 'robos'),
+    'cerebro':   ('work', 'stella', 'cerebro'),    # o cérebro da Stella: a escada de IA (um cérebro só para os seis — dono 05/12 14:33)
     'esbocos':   ('work', 'esbocos'),
     'kit':       ('work', 'kit'),
     'obsoletos': ('work', 'obsoletos'),
@@ -44,6 +45,7 @@ def esbocos(*m): return _l('esbocos', *m)
 def kit(*m): return _l('kit', *m)
 def obsoletos(*m): return _l('obsoletos', *m)
 def ferramenta(nome, *m): return _l('ferramentas', nome, *m)
+def cerebro(*m): return _l('cerebro', *m)
 def robos(): return list(ROBOS)
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))

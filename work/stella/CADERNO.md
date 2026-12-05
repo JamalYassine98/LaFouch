@@ -44,6 +44,11 @@ MEMORIA-PROJETO (04/12 e 05/12). Desenho para o dono: artefato "Colmeia Stella: 
 12. **Antes de propor, procurar o que o dono já decidiu** (índice da memória, regra 2) — e conferir o que já existe no app de teste
     (lição de 05/12: a Central já estava no LaFouch Teste desde a v649).
 
+- **Um cérebro só (dono 05/12 14:31–14:33):** a Stella é a IA; os seis robôs pedem a ela, cada um com o seu ofício e a sua
+  identidade (work/stella/cerebro/escada.py: PC → Groq grátis; pagos só com o dono). Uma fila (cliente primeiro), um gasto, um
+  caderno. **A IA ensina e a lição vira REGRA**: cada acerto dela confirmado pelo dono pode virar regra fixa do robô — assim ele erra
+  menos e depende cada vez menos da IA. A IA nunca dá o selo.
+
 ## 4. A casa da Stella (aprovada 05/12 08:30 · FEITA 05/12)
 ```
 work/stella/
