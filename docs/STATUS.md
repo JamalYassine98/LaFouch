@@ -260,6 +260,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 14:05 — PC: escudinho stella.pyw instalado: %LOCALAPPDATA%\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada
 - 05/12 14:02 — PC: casa D:\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado
 - 05/12 13:53 — PC: mudança passos 1-2: escudinho e plantão desligados; D:\Argus → D:\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3
 - 05/12 13:08 — ESBOCO: Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/).
@@ -284,4 +285,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 07:38 — ESBOCO: S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC.
 - 04/12 02:16 — NUVEM: Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)
 - 04/12 02:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641
-- 04/12 01:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação

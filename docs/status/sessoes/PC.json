@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796490328.175488,
+   "r": "escudinho stella.pyw instalado: %LOCALAPPDATA%\\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada"
+  },
+  {
    "t": 1796490149.848001,
    "r": "casa D:\\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796469826.9659126,
    "r": "Plantão: provada a causa (não era git preso: o setor stella esperava a pausa; o c92de2c6 veio incompleto) e reiniciado pelo escudinho certo (o aberto era a cópia velha do backup); stella-prova rodou: FALHOU 1/2 por falta do saude.py (prova antes do código)"
-  },
-  {
-   "t": 1796352984.7043295,
-   "r": "LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524"
   }
  ],
  "leu": 1796489710.2825296
