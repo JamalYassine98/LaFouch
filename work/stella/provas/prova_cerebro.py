@@ -119,6 +119,27 @@ ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < ped
 # os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
 ok('o pedido leva o nome LaFouch-Stella (o Cloudflare do Groq barrava o nome do Python: 403 1010)', AGENTES and all(a == 'LaFouch-Stella/1.0' for a in AGENTES), str(set(AGENTES)))
 ok('o Ollama recebe contexto de 16 mil (o padrão de 4096 não cabia a foto marcada)', any('"num_ctx": 16384' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
+# a conversa de verdade no PC (15:23): o PC demorou a carregar e o Groq de visão recusou a pergunta sem imagem no plano grátis
+PERGUNTAS.clear(); _srv_ant2 = S.do_POST; S.do_POST = _conv; MODO_PC_LENTO = None
+os.environ['GROQ_API_KEY'] = 'gsk_mentira'
+r1 = pede_stella.conversa('oi', 'ajustes', [], [])
+S.do_POST = _srv_ant2
+ok('conversa: o PC responde direto (sem pensar alto) e mantém o modelo na placa', any('"think": false' in p and '"keep_alive": "30m"' in p for p in PERGUNTAS), PERGUNTAS[-1][:120])
+c = escada.cfg(); c['degraus'][0]['url'] = 'http://127.0.0.1:9'   # o PC fora: a conversa vai ao Groq
+json.dump(c, open(escada.CFG_ARQ, 'w')); PERGUNTAS.clear(); S.do_POST = _conv
+r2 = pede_stella.conversa('oi', 'ajustes', [], [])
+S.do_POST = _srv_ant2; c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
+ok('conversa: no Groq vai o modelo de texto (gpt-oss), nunca o de visão', r2['degrau'] == 'Groq' and any('"model": "openai/gpt-oss-120b"' in p for p in PERGUNTAS) and not any('qwen3.8' in p for p in PERGUNTAS), str(r2))
+GER = []
+class SG(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_POST(self):
+        n = int(self.headers['content-length']); GER.append((self.path, json.loads(self.rfile.read(n)))); b = b'{}'
+        self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
+sg = socketserver.ThreadingTCPServer(('127.0.0.1', 0), SG); threading.Thread(target=sg.serve_forever, daemon=True).start()
+c['degraus'][0]['url'] = 'http://127.0.0.1:%d' % sg.server_address[1]; json.dump(c, open(escada.CFG_ARQ, 'w'))
+ok('o vigia aquece o modelo do PC ao entrar (a 1ª resposta não espera a carga)', escada.aquece_pc() and GER[0][0] == '/api/generate' and GER[0][1].get('keep_alive') == '30m', str(GER))
+sg.shutdown(); c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
 ok('um cérebro só: a escada mora na casa da Stella, e não no Argus', os.path.isfile(casa.cerebro('escada.py')) and not os.path.exists(casa.robo('argus', 'motor', 'escada.py')))
 srv.shutdown()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

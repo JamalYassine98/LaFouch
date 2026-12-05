@@ -54,6 +54,12 @@ def pensa_argus(mensagem, tela, textos, historico):   # a Stella pensa no jeito 
     return pede_stella.conversa(mensagem, tela, textos, historico)
 
 
+def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não espera a carga)
+    try:
+        sys.path.insert(0, casa.cerebro()); import escada; escada.aquece_pc()
+    except Exception: pass
+
+
 def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None):
     """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si)."""
     if time.time() >= vence: return
@@ -62,6 +68,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None):
     S.entra()
     visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
     S.fala('Entrei. Estou olhando a tela.'); log('vigia: entrou na sala')
+    threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
     n = 0
     while time.time() < vence:
         try:

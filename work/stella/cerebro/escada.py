@@ -14,6 +14,7 @@ PADRAO = {
     'degraus': [
         {'nome': 'PC', 'tipo': 'ollama', 'modelo': 'qwen3-vl:8b', 'url': 'http://localhost:11434'},
         {'nome': 'Groq', 'tipo': 'openai', 'modelo': 'qwen/qwen3.8-27b',   # o único do Groq que enxerga (lista do Groq no PC, 05/12 14:35; plano Free = sem cobrança)
+         'modelo_texto': 'openai/gpt-oss-120b',   # pergunta sem imagem (a conversa): o de visão recusou no plano grátis (429 'request too large', 05/12 15:23)
          'url': 'https://api.groq.com/openai/v1', 'chave': 'GROQ_API_KEY'},
         {'nome': 'Haiku', 'tipo': 'anthropic', 'modelo': 'claude-haiku-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [0.10, 0.50]},
         {'nome': 'Sonnet', 'tipo': 'anthropic', 'modelo': 'claude-sonnet-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [2.0, 10.0]},
@@ -60,6 +61,7 @@ def avisos(hoje=None):
 
 
 AGENTE = 'LaFouch-Stella/1.0'
+MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; a conversa não espera de novo)
 CONTEXTO_PC = 16384   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — caso real no PC, 05/12 15:09)
 
 
@@ -81,11 +83,12 @@ def _pergunta_degrau(d, texto, imagens, prazo=None):
     try:
         if d['tipo'] == 'ollama':
             r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC},
+                      'think': False, 'keep_alive': MANTEM_PC,   # responde direto (sem 'pensar alto') e o modelo fica na placa entre as perguntas
                       'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
             return r['message']['content'], None
         if d['tipo'] == 'openai':
             cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
-            r = _post(d['url'] + '/chat/completions', {'model': d['modelo'], 'messages': [{'role': 'user', 'content': cont}],
+            r = _post(d['url'] + '/chat/completions', {'model': d['modelo'] if imagens else d.get('modelo_texto', d['modelo']), 'messages': [{'role': 'user', 'content': cont if imagens else texto}],
                       'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave}, tempo=prazo or 90)
             return r['choices'][0]['message']['content'], None
         if d['tipo'] == 'anthropic':
@@ -104,6 +107,15 @@ def _pergunta_degrau(d, texto, imagens, prazo=None):
 
 
 class Pula(Exception): pass
+
+
+def aquece_pc():
+    """carrega o modelo do PC na placa ANTES da primeira pergunta (o vigia chama ao entrar na sala: a 1ª resposta não espera a carga).
+    Não pensa nada; se o PC não responde, não faz mal. Volta True se o PC aceitou."""
+    d = next((x for x in cfg()['degraus'] if x['tipo'] == 'ollama'), None)
+    if not d: return False
+    try: _post(d['url'] + '/api/generate', {'model': d['modelo'], 'keep_alive': MANTEM_PC}, {}, tempo=120); return True
+    except Exception: return False
 
 
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
