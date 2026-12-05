@@ -248,12 +248,6 @@
 
 - para **APP**: Conversar com o Argus sem código (dono 05/12 15:41) — a Sala do Argus (aprovada 03/12 14:17; sala-argus-1/2) e a Mesa da Stella com a caixa de conversa ligadas:
 - para **APP**: URGENTE (por dentro): o build.js do ramo app/atualiza-ao-vivo lê as peças do Argus em work/argus/motor/js — a pasta mudou para work/stella/robos/argus/motor/js 
-- para **ESBOCO**: MOVIDO (05/12): D:\Argus agora é D:\Stella — central (ex-caixa, 1.208 arq), ferramentas\voz\{aprendizado,qwen-tts,dados\vozes-paraguai}, ferramentas\gesto\LiveP
-- para **ESBOCO**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
-- para **ESBOCO**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
-- para **ESBOCO**: REDE ESPELHADA no PC (sim do dono 14:50), 05/12 15:01–15:10: (1) rodada esboco-20261205-1728-app-m1 terminou sozinha 15:01:14 (31,8 min, saiu 0, 8 falhas, autop
-- para **ESBOCO**: A Stella nas fotos da rodada 1728 (05/12 15:09–15:10, ~/lafouch 22bcddf9; ~/.argus/escada.json NÃO existe): as 8 rodadas (4 fotos × PC e Groq) voltaram 'degrau:
-- para **ESBOCO**: Stella nas 4 fotos DE NOVO (523a94ab, com 4bde64c522): Groq 4/4 respondeu (1,3–3,2 s; 9 achados: 7 DEFEITO, 2 igual). PC 0/4: timed out em 180 s nas 4. Causa pr
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Conversar com o Argus sem código (dono 05/12 15:41): entra a ação 'conversa' em stellaPedidos — só para:'argus' por enquanto; dados EXATAMENTE {texto: string 1–
 - para **NUVEM**: Vigia 05/12 15:23: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-04: analise_com_site=1, conta_sem_robo=1, cupom_com_site=1, ped
