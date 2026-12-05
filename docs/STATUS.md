@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | passo 5: sinal de vida do plantão (saude.py) | work/stella/central |
+| ESBOCO | passo 5 parte 2: o plantão usa o sinal de vida (etapa+prazo, busca com prazo) | work/stella/central/plantao.py |
 | PC | casa da Stella: plantão no caminho novo (work/stella/central) | — |
 
 ## Fila

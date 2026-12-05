@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "passo 5: sinal de vida do plantão (saude.py)",
+ "agora": "passo 5 parte 2: o plantão usa o sinal de vida (etapa+prazo, busca com prazo)",
  "arquivos": [
-  "work/stella/central"
+  "work/stella/central/plantao.py"
  ],
  "ultimas": [
   {
