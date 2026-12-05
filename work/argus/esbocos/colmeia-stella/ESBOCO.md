@@ -95,3 +95,15 @@ Base de comparação: super patch 04/12 (esboco_voz_central.jpg, que vence o cen
 - Vale também para o cérebro (PC local → Groq/Haiku/... na nuvem), o Argus (A5 no PC → B reserva na nuvem do Google, já aprovado 02/12), o estudo (só no PC; sem PC, espera) e a voz (PC; sem PC, o pedido espera, como hoje).
 - Na nuvem há limites e custo (cota grátis; retransmissor de vídeo em redes fechadas): acima da cota, só com o sim do dono (regra 23).
 - Depende do sinal de vida do PC (hoje a ponte ainda não escreve stellaMaquinas/pc), então esse sinal é peça da parte 1.
+
+## Anotado para não perder (05/12 07:02–07:13) — aprovado × só proposta
+APROVADO / decidido pelo dono:
+- "Vamos fazer a Stella" (06:47); opção B da parte 1b (06:50); o vazamento como primeiro caso (06:52); ver o Argus ao vivo + conversar com ele, escritório depois (07:06); PC potenciador × nuvem reserva (03/12, reafirmado 07:09).
+PROPOSTAS DA ESBOCO, ESPERANDO O DONO (nada feito):
+- P1. Vocabulário de navegação da sala (mãos do Argus/Claude): "volta", "aba" pelo NOME, "toca" por PARTE do nome; a sala deixa de reaproveitar as mãos do conferidor (que excluem a navegação de propósito). Mexe no app → esboço montável. Só depois do vazamento fechado.
+- P2. Regra 2 do CLAUDE.md, para TODAS as sessões: antes de propor, buscar o assunto no índice da memória (`python3 work/argus/stella/indice.py busca "…"`). Origem: o Claude propôs como novo o "PC potenciador" que o dono já tinha decidido em 03/12.
+- P3. O índice: a linha do APP-MAPA vem primeiro em qualquer busca sobre uma tela; esboço que o mapa não cita aparece marcado "não está no mapa: provavelmente superado"; o mais novo antes.
+- P4. Cumprir a regra 7 de vez: levantar os esboços superados ainda em work/argus/esbocos (nenhuma linha do mapa aponta), mostrar a lista ao dono, backup (regra 8), MOVER para work/obsoletos (nada se apaga) e trava no Argus (esboço novo que substitui outro move o velho no mesmo passo). Dono 07:12: "guardar esses esboços velhos é justamente o que nos atrasa".
+IDEIAS (sem esboço):
+- I1. Ligar a sala sem colar código: o app avisa o PC (parte 1b) E as sessões; o dono liga a sala e todos entram. Hoje as outras sessões não entram porque dormem entre os pedidos.
+- I2. Lição para a Stella e o Claude: antes de propor, procurar na memória o que o dono já decidiu.
