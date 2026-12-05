@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | cérebro da Stella: a escada vai para work/stella/cerebro; o Argus pede a ela | work/stella |
+| PC | a Stella olha as fotos da rodada 1728 (PC e Groq) | — |
 
 ## Fila
 
