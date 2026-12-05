@@ -11,17 +11,18 @@ import os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache   # modelos na RAM (motor quente)
 
 def _qwen(qual):
-    """o Qwen3-TTS carregado na RAM; o cache leva à placa só durante o pedido"""
+    """o Qwen3-TTS carregado UMA vez, direto na placa, e mantido lá pelo motor (a troca RAM↔placa do embrulho do Qwen deixou a
+    geração na CPU: 32 min por pedido, 04/12 12:48 — fica na placa até a troca ser provada)"""
     import torch
     from qwen_tts import Qwen3TTSModel
-    return Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-' + qual, device_map='cpu',
+    return Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-' + qual, device_map='cuda:0',
                                          dtype=torch.bfloat16, attn_implementation='sdpa')   # sem flash-attn (Windows)
 
 def roda(pedido, saida, base='.'):
     d = pedido['desenho']; os.makedirs(saida, exist_ok=True); t = time.time()
     if d.get('voz_fixa'):
-        with cache.modelo('qwen-base', lambda: _qwen('Base')) as m: return tomadas(m, d, saida, base, t)
-    with cache.modelo('qwen-design', lambda: _qwen('VoiceDesign')) as m: return desenha(m, d, saida, t)
+        with cache.modelo('qwen-base', lambda: _qwen('Base'), troca=False) as m: return tomadas(m, d, saida, base, t)
+    with cache.modelo('qwen-design', lambda: _qwen('VoiceDesign'), troca=False) as m: return desenha(m, d, saida, t)
 
 
 def desenha(m, d, saida, t):

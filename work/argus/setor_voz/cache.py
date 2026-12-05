@@ -23,11 +23,12 @@ def _move(m, para):
     return True
 
 @contextlib.contextmanager
-def modelo(nome, fabrica):
+def modelo(nome, fabrica, troca=True):
+    """troca=False: o modelo já nasce na placa e fica lá (o Qwen: a troca RAM↔placa dele não pegou — medido 04/12, 32 min na CPU)"""
     import torch
     gpu = 'cuda:0' if torch.cuda.is_available() else None
     if nome not in _M: t = time.time(); _M[nome] = fabrica(); print('cache: %s carregado na RAM em %.0f s' % (nome, time.time() - t), flush=True)
-    m = _M[nome]; foi = bool(gpu) and _move(m, gpu)
+    m = _M[nome]; foi = troca and bool(gpu) and _move(m, gpu)
     try: yield m
     finally:
         if foi: _move(m, 'cpu'); torch.cuda.empty_cache()
