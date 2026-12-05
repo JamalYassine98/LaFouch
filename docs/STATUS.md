@@ -240,6 +240,7 @@
 - **stella-central** — APROVADO 02/12 12:49 — ESPERA o LaFouch Teste instalado no celular do dono (dono 13:26, opção A: a mais segura); depois implementar em fatias, só no teste
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
+- **voz-motor-quente** — parte 1 no PC — Qwen fica na placa (troca RAM falhou 04/12); falta medir 2 frases seguidas
 
 ## Recados esperando
 
