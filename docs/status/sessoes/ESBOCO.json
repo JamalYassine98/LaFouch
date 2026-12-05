@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa: Argus na base e Elia no alto (a ordem do relógio de seis)",
- "arquivos": [
-  "work/esbocos/mesa-lab"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796478372.2724776,
+   "r": "Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono."
+  },
   {
    "t": 1796477237.9158564,
    "r": "passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows."
@@ -40,10 +42,6 @@
   {
    "t": 1796331006.4498212,
    "r": "Teste ao vivo (Fila 123) APROVADO 17:39, prioridade máxima: montável refeito no escuro sobre a v643 + contrato da sala fixado (APP e NUVEM em paralelo). Correções da Mesa/Sala: UM super patch depois que o Teste ao vivo existir (dono 17:49). Próximo da ESBOCO: o Argus falando com a sala no emulador."
-  },
-  {
-   "t": 1796327764.8830268,
-   "r": "OK ESBOCO da v643 mandado à APP (Sala 1+2 e Mesa conferidas: código = montável; fotos = esboço). Voz: texto + fonemas travados funcionando (teste 2); Qwen3-TTS (desenho de voz, Apache 2.0) instalado no PC, gerando 5 vozes do Argus."
   }
  ],
  "leu": 1796477225.4543636
