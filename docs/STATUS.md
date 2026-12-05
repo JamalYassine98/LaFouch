@@ -214,6 +214,7 @@
 - **b4-testlab-nuvem** — APROVADO 02/12 13:22 — implementar depois da central da Stella
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
+- **colmeia-stella** — esboço pronto — esperando o dono
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/argus/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
@@ -257,28 +258,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 04/12 05:16 — NUVEM: Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)
-- 04/12 05:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641
-- 04/12 04:33 — ESBOCO: 04/12 madrugada: Filas 124 e 125 no ar no Teste; 1ª voz pelo celular gerada no PC; laboratório com foto e conversa no app funcionando; 6 defeitos da conversa com a APP; ouvido que aprende dormindo (20/100).
-- 04/12 04:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação
-- 04/12 04:21 — APP: v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641
-- 04/12 03:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
-- 04/12 03:43 — NUVEM: Fila 124: Storage stellaVozes publicado no lafouch-teste
-- 04/12 03:38 — NUVEM: Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO
-- 04/12 03:38 — APP: v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641
-- 04/12 03:04 — APP: v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641
-- 04/12 02:56 — PC: LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524
-- 04/12 02:53 — ESBOCO: 03/12 noite: Teste ao vivo · copiar aprovado (v646 publicada pela APP); sala OK; APK Teste 647 montado no PC (instalar para a foto). Voz: ferramenta em divisões, banco de erros + medidas + aprende.py (VOZ.bat); timbre do Argus decidido (argus.wav); Qwen clonando passou naturalidade 4,0; falta a medida do S relativa à própria voz.
-- 04/12 02:48 — PC: APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\Users\jamal\LaFouch-apks
-- 04/12 01:37 — APP: v646 (5.65.0) publicada SÓ no LaFouch Teste (89af4f666, run 47244663678): copiar + 'abre e fecha'; a pedido do dono sem OK ESBOCO e sem a última rodada inteira; oficial segue v641
-- 04/12 00:46 — APP: v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641
-- 04/12 00:41 — ESBOCO: Teste ao vivo: sala conferida de ponta a ponta no lafouch-teste (login 200, sala 200, salaEntra 200, apagar 200); OK ESBOCO v645. Voz: régua completa (paraguaios, acabamento, semelhança, naturalidade UTMOS ≥4,0) e a régua escolhendo versões naturais (escolhe.py).
-- 04/12 00:38 — APP: teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar
-- 04/12 00:29 — NUVEM: Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)
-- 04/12 00:11 — APP: v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo
-- 04/12 00:03 — ESBOCO: OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC.
-- 03/12 23:48 — APP: Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste
-- 03/12 23:02 — PC: Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou
-- 03/12 22:59 — NUVEM: Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada
-- 03/12 22:44 — ESBOCO: Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC.
-- 03/12 21:21 — NUVEM: Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP
+- 04/12 02:16 — NUVEM: Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)
+- 04/12 02:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641
+- 04/12 01:33 — ESBOCO: 04/12 madrugada: Filas 124 e 125 no ar no Teste; 1ª voz pelo celular gerada no PC; laboratório com foto e conversa no app funcionando; 6 defeitos da conversa com a APP; ouvido que aprende dormindo (20/100).
+- 04/12 01:22 — NUVEM: Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação
+- 04/12 01:21 — APP: v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641
+- 04/12 00:46 — APP: v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641
+- 04/12 00:43 — NUVEM: Fila 124: Storage stellaVozes publicado no lafouch-teste
+- 04/12 00:38 — NUVEM: Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO
+- 04/12 00:38 — APP: v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641
+- 04/12 00:04 — APP: v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641
+- 03/12 23:56 — PC: LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524
+- 03/12 23:53 — ESBOCO: 03/12 noite: Teste ao vivo · copiar aprovado (v646 publicada pela APP); sala OK; APK Teste 647 montado no PC (instalar para a foto). Voz: ferramenta em divisões, banco de erros + medidas + aprende.py (VOZ.bat); timbre do Argus decidido (argus.wav); Qwen clonando passou naturalidade 4,0; falta a medida do S relativa à própria voz.
+- 03/12 23:48 — PC: APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\Users\jamal\LaFouch-apks
+- 03/12 22:37 — APP: v646 (5.65.0) publicada SÓ no LaFouch Teste (89af4f666, run 47244663678): copiar + 'abre e fecha'; a pedido do dono sem OK ESBOCO e sem a última rodada inteira; oficial segue v641
+- 03/12 21:46 — APP: v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641
+- 03/12 21:41 — ESBOCO: Teste ao vivo: sala conferida de ponta a ponta no lafouch-teste (login 200, sala 200, salaEntra 200, apagar 200); OK ESBOCO v645. Voz: régua completa (paraguaios, acabamento, semelhança, naturalidade UTMOS ≥4,0) e a régua escolhendo versões naturais (escolhe.py).
+- 03/12 21:38 — APP: teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar
+- 03/12 21:29 — NUVEM: Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)
+- 03/12 21:11 — APP: v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo
+- 03/12 21:03 — ESBOCO: OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC.
+- 03/12 20:48 — APP: Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste
+- 03/12 20:02 — PC: Plantão = escudinho (0f9f7aef): causa era o atualizar-argus.bat com janela do WSL; agora um jeito só, sem janela, Job do Windows, batida a cada 10 s e religa sozinho; testado no PC; py-2 rodou
+- 03/12 19:59 — NUVEM: Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada
+- 03/12 19:44 — ESBOCO: Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC.
+- 03/12 18:21 — NUVEM: Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP
