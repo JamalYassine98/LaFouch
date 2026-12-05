@@ -88,7 +88,7 @@ Base de comparação: super patch 04/12 (esboco_voz_central.jpg, que vence o cen
 - Cuidados: quadros pequenos e só enquanto o dono está olhando (a nuvem de testes tem limite grátis, regra 23); nada de dados reais nos olhos (o mundo fixo já garante).
 - Ordem: usa o mesmo canal da parte 1 (sala + vigia). Vem depois da parte 1 e antes da reforma do escritório.
 
-## Princípio: o PC é o potencializador, a nuvem é a reserva (dono 05/12 07:08–07:09)
+## Princípio: o PC é o potencializador, a nuvem é a reserva (dono 03/12 10:35 "pense no meu PC como um potenciador — eles ficam mais fortes"; reafirmado 05/12 07:09)
 "Pense como um bidirecional: se meu PC está disponível, usa o PC (o potencializador); se não, usa a nuvem."
 - Uma regra só, num lugar só, para TUDO o que a Stella faz: antes de cada trabalho ela olha se o PC está vivo (o sinal do plantão). Se está, o trabalho vai ao PC; se não, à nuvem. Quando o PC volta, o trabalho volta para ele sozinho.
 - Ver o Argus ao vivo: PC ligado → vídeo direto PC → celular (Wi-Fi de casa ou ligação direta tipo videochamada; a nuvem só apresenta os dois). PC desligado → quadros pequenos pela nuvem, só enquanto o dono olha, dentro da cota grátis.
