@@ -422,7 +422,7 @@ index 000000000..899032bd1
 +    return api;
 +  }
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
-index e26ca289d..663436091 100644
+index e26ca289d..fc87ca71c 100644
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
 @@ -6,7 +6,7 @@
@@ -541,7 +541,7 @@ index e26ca289d..663436091 100644
        if (est === 'esperando') return;
        if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
        if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
-@@ -223,53 +253,22 @@
+@@ -223,53 +253,23 @@
    //   sozinho, sobe com o teclado (visualViewport); abre uma vez só (é o mesmo painel). Fechar: o ⌄ do painel, Esc ou tocar fora.
    // As mensagens: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das sessões)
    // a cada ronda e desenha a partir da lista da nuvem — uma fonte só, nada de cópia local que se perde.
@@ -576,6 +576,7 @@ index e26ca289d..663436091 100644
 -      document.body.appendChild(c);
 -    }
 +      } });
++    if (typeof reuPip === 'function') reuPip();   // presa ou botão: quem decide é a Reunião (um lugar só), também quando a conversa nasce
      tvLista();
    }
 -  function tvAbreConversa(sim) {
@@ -605,7 +606,7 @@ index e26ca289d..663436091 100644
    function tvLeMensagens(cod) { // a lista inteira da nuvem é a verdade (as do dono e as de todas as sessões, por hora)
      return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=300&orderBy=em').then(function (j) {
        var L = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; });
-@@ -279,11 +278,11 @@
+@@ -279,11 +279,11 @@
      }).catch(function () {});
    }
    function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
@@ -619,7 +620,7 @@ index e26ca289d..663436091 100644
        var m = relMotivo(e, 'o código não nasceu');
        if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '', erro: m });
        lfToast(m, 'erro');
-@@ -293,11 +292,11 @@
+@@ -293,11 +293,11 @@
    // no PC e nunca dorme — pela caixa de pedidos da Stella (stellaPedidos, o mesmo caminho da tela Vozes), com o código e a hora em que
    // a sala vence; ele entra sozinho como ARGUS e responde na hora. O código só vai ao pedido (lido pelo crachá do Argus e pelo dono).
    // Sem o login da nuvem do app, nada muda: o laboratório segue como antes; só o Argus não entra sozinho.
@@ -633,7 +634,7 @@ index e26ca289d..663436091 100644
      return nvToken().then(function (t) {
        return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
          body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
-@@ -308,8 +307,11 @@
+@@ -308,8 +308,11 @@
    }
    document.addEventListener('DOMContentLoaded', function () {
      if (!tvLigado()) return;
@@ -646,7 +647,7 @@ index e26ca289d..663436091 100644
      // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
      // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
      ACT.tvCopia = function () {
-@@ -320,5 +322,5 @@
+@@ -320,5 +323,5 @@
        else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
      };
      ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
