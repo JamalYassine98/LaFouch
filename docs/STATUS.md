@@ -253,6 +253,7 @@
 - para **ESBOCO**: A Stella nas fotos da rodada 1728 (05/12 15:09–15:10, ~/lafouch 22bcddf9; ~/.argus/escada.json NÃO existe): as 8 rodadas (4 fotos × PC e Groq) voltaram 'degrau:
 - para **ESBOCO**: Stella nas 4 fotos DE NOVO (523a94ab, com 4bde64c522): Groq 4/4 respondeu (1,3–3,2 s; 9 achados: 7 DEFEITO, 2 igual). PC 0/4: timed out em 180 s nas 4. Causa pr
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Conversar com o Argus sem código (dono 05/12 15:41): entra a ação 'conversa' em stellaPedidos — só para:'argus' por enquanto; dados EXATAMENTE {texto: string 1–
 - para **NUVEM**: Vigia 05/12 15:23: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-04: analise_com_site=1, conta_sem_robo=1, cupom_com_site=1, ped
 - para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
