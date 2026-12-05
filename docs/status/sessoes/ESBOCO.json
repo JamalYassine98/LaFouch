@@ -1,12 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "ordem dos raios da Stella (dono 10:36) no escudinho e no Início",
+ "agora": "Mesa: Argus na base e Elia no alto (a ordem do relógio de seis)",
  "arquivos": [
-  "work/esbocos/inicio-stella-cruz",
-  "work/esbocos/central-pc",
-  "docs/APP-MAPA.md",
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
+  "work/esbocos/mesa-lab"
  ],
  "ultimas": [
   {

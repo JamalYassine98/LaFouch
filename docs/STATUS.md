@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | ordem dos raios da Stella (dono 10:36) no escudinho e no Início | work/esbocos/inicio-stella-cruz, work/esbocos/central-pc, docs/APP-MAPA.md, docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
+| ESBOCO | Mesa: Argus na base e Elia no alto (a ordem do relógio de seis) | work/esbocos/mesa-lab |
 | PC | escudinho novo fa4b0fd8: reinstalar e testar religar/recusa | — |
 
 ## Fila
