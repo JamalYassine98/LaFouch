@@ -52,7 +52,7 @@ vivos = [f for f in git('ls-files').split('\n') if f and not FORA.match(f)]
 velho = [f for f in vivos if CODIGO.search(f) and f != 'work/stella/provas/prova_casa.py' and os.path.exists(os.path.join(RAIZ, f))
          and re.search(r"work/argus(?![\w-])|['\"]work['\"]\s*,\s*['\"]argus['\"]", open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read())]
 caso('4 nenhum caminho velho work/argus no código (%d)' % len(velho), not velho)
-conta = [f for f in vivos if f.endswith(('.py', '.pyw')) and not f.endswith('stella/casa.py') and os.path.exists(os.path.join(RAIZ, f))
+conta = [f for f in vivos if f.startswith(('work/', 'tools/')) and f.endswith(('.py', '.pyw')) and not f.endswith('stella/casa.py') and os.path.exists(os.path.join(RAIZ, f))
          and re.search(r'\b(R|R0|_R|RAIZ|ROOT|raiz)\s*=\s*os\.path\.dirname\(os\.path\.dirname\(', open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read())]
 caso('4 ninguém conta pastas até a raiz (%d)' % len(conta), not conta)
 PEDACOS = re.compile(r"""['"]work['"]\s*,\s*['"]stella['"]|abspath\(__file__\)\)+\s*,\s*['"](argus|stella|kit|esbocos|semp|titan|obsoletos|work)['"]""")

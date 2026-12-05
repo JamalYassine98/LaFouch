@@ -9,7 +9,7 @@ D = os.path.dirname(os.path.abspath(__file__)); T = '/tmp/semp_video'; os.makedi
 CAT = '/home/claude/catalogo/dados/f/'
 def b64(p, mime='image/jpeg'): return 'data:%s;base64,%s' % (mime, base64.b64encode(open(p, 'rb').read()).decode())
 OC = b64(CAT + [x for x in os.listdir(CAT) if x.startswith('SL2305_')][0])
-FR = b64('/home/claude/lafouch/work/argus/motor/letras/site/fraunces-latin-600-normal.woff2', 'font/woff2')
+FR = b64('/home/claude/lafouch/work/stella/robos/argus/motor/letras/site/fraunces-latin-600-normal.woff2', 'font/woff2')
 TELA = {k: b64(os.path.join(D, 'tela_S1%s.jpg' % k)) for k in ('b_peca', 'c_cenario', 'd_pronto', 'e_pronto-foto')}
 CSS = """@font-face{font-family:Fraunces;src:url(%s) format('woff2');font-weight:600}
 *{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}

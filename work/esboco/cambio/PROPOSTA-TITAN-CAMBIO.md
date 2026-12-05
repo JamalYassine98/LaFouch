@@ -44,7 +44,7 @@ Dono 10:13: "Titan de câmbio e preços é literalmente o Titan" · "o mural já
 - **Dois cérebros:** o **Titan** (câmbio + preços — uma memória, um aprendizado) e o **Semp** (marketing), cada um com as suas lições.
 - **A conversa entre eles NÃO é tela nova:** é a conversa Semp ↔ Guardião (hoje Titan) já APROVADA como ideia em 20/11 19:35
   (Pendências: "Semp e Titan · para decidir" + "Ver a conversa ⌄"; Histórico: Tudo | Semp | Titan) — esboços em
-  work/semp/esboco_semp2_pendencias_* e esboco_semp2_historico_*. O "mural" da v2c antiga sai (era duplicado).
+  work/stella/robos/semp/esboco_semp2_pendencias_* e esboco_semp2_historico_*. O "mural" da v2c antiga sai (era duplicado).
 - **Custo — só a API, com eficiência sem perder qualidade (dono 27/11 10:16: "não pretendo manter o plano e sim usar sua API"):**
   1. **O código faz a conta, o cérebro pensa:** a nuvem busca de graça as fontes fixas (La Moneda, referência oficial) e resume
      vendas/estoque/posts em números; o cérebro recebe só o resumo, nunca a base inteira.

@@ -2,7 +2,7 @@
 # uso: python3 grava.py            (vídeo inteiro)   ·   python3 grava.py 3 37 50   (só fotos nesses segundos, para conferir)
 import os,sys,shutil,subprocess; AQ=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQ); import expoe; kit=expoe.prepara()
 LX=os.path.join(kit.SITE,'lx'); os.makedirs(LX,exist_ok=True)
-for a,b in [('../topo.png','topo.png'),('../../21-movimento/fraunces-latin-400-normal.woff2','fr400.woff2'),('/home/claude/lafouch/work/argus/motor/letras/site/fraunces-latin-600-normal.woff2','fr600.woff2')]:
+for a,b in [('../topo.png','topo.png'),('../../21-movimento/fraunces-latin-400-normal.woff2','fr400.woff2'),('/home/claude/lafouch/work/stella/robos/argus/motor/letras/site/fraunces-latin-600-normal.woff2','fr600.woff2')]:
   shutil.copy(os.path.join(AQ,a) if not a.startswith('/') else a, os.path.join(LX,b))
 from playwright.sync_api import sync_playwright
 so=[float(x) for x in sys.argv[1:]]; fps=30; D='/tmp/lxreal'; shutil.rmtree(D,ignore_errors=True); os.makedirs(D)

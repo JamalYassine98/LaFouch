@@ -4,7 +4,7 @@ import sys,os,base64,shutil,subprocess; sys.path.insert(0,'/home/claude/lafouch/
 from playwright.sync_api import sync_playwright
 AQ=os.path.dirname(os.path.abspath(__file__)); RM='rm' in sys.argv
 I='/home/claude/lafouch/work/ideias/18-inicio-inteiro'
-FR=base64.b64encode(open('/home/claude/lafouch/work/argus/motor/letras/site/fraunces-latin-600-normal.woff2','rb').read()).decode()
+FR=base64.b64encode(open('/home/claude/lafouch/work/stella/robos/argus/motor/letras/site/fraunces-latin-600-normal.woff2','rb').read()).decode()
 F3=base64.b64encode(open(AQ+'/fraunces-latin-400-normal.woff2','rb').read()).decode()  # Fraunces 400 completa (@fontsource, OFL)
 # sem a nuvem (não responde daqui) o Início não tem "Os mais pedidos": o esboço repete as Novidades (mesmas peças reais) só para o Início aprovado montar
 PRE="""(()=>{const s=document.querySelectorAll('#home .hsh.hsh1'),g=document.querySelectorAll('#home .hg');if(s.length==1&&g.length){const a=s[0].cloneNode(true),b=g[0].cloneNode(true);g[0].after(a);a.after(b)}})()"""
