@@ -25,11 +25,11 @@ Desenho para o dono: artefato "Colmeia Stella: o sistema que aprende" (https://c
 ## 4. O caminho em 7 passos (dono 07:15–07:16)
 Cada passo começa com a sua prova escrita e só começa quando o anterior estiver provado e com o ok do dono.
 
-**Passo 1 · Arrumar a casa** — a Stella nasce sabendo só a verdade atual. Estado: PROPOSTAS ESPERANDO O DONO.
-- P4. Cumprir a regra 7: levantar os esboços superados em work/argus/esbocos (nenhuma linha do mapa aponta para eles), mostrar a lista ao dono, backup (regra 8), MOVER para work/obsoletos (nada se apaga), trava no Argus (esboço novo que substitui outro move o velho no mesmo passo). Dono 07:12: "guardar esses esboços velhos é justamente o que nos atrasa".
-- P3. O índice mostra primeiro a linha do APP-MAPA; esboço que o mapa não cita aparece marcado "não está no mapa: provavelmente superado"; o mais novo antes.
-- P2. Regra 2 do CLAUDE.md, para todas as sessões: antes de propor, buscar o assunto no índice (`python3 work/argus/stella/indice.py busca "…"`).
-- Já feito: **1a, o índice da memória** (work/argus/stella/indice.py; 2.772 trechos; 0,2 s; só lê; testado aqui, não no PC).
+**Passo 1 · A Stella saber o que vale** (só lê; nada é mexido)
+- 1.1 O índice da memória — FEITO (work/argus/stella/indice.py; 2.772 trechos; 0,2 s; testado aqui, não no PC).
+- 1.2 Numa busca sobre uma tela, o índice mostra primeiro a linha do mapa (APP-MAPA), que é o que vale; esboço que o mapa não cita aparece com o aviso "não está no mapa". — esperando o ok do dono.
+- 1.3 Toda sessão busca no índice antes de propor (uma linha na regra 2 do CLAUDE.md). — esperando o ok do dono.
+- A limpeza das pastas SAIU daqui: vira a "super limpeza", projeto próprio, depois (dono 07:35).
 
 **Passo 2 · O PC avisar que está vivo** — sem isso a Stella não sabe se usa o PC ou a nuvem. A ponte escreve o sinal (stellaMaquinas/pc); conserta também o "PC desligado / procurando o PC" falso. Quem: ESBOCO (ponte) + NUVEM (regra de escrita).
 
@@ -44,7 +44,7 @@ Cada passo começa com a sua prova escrita e só começa quando o anterior estiv
 - Antes: conferir que a cópia automática da base REAL existe e está boa (no laboratório aparece "Nenhuma cópia"); quem faz: o Argus e o Claude (dono 07:19).
 - O Argus REPRODUZ o apagão no mundo fixo (emulador + duas nuvens de mentira, "laboratório" e "produção"), sem tocar no celular nem na base real · a Stella acha na memória como a sincronização foi feita · o Claude e o Opus acham a causa · o conserto passa pela APP/NUVEM, o juiz e as travas · o caso inteiro vira a **primeira aula** do caderno.
 
-**Passo 5 · Mãos do Argus na sala** (P1, proposta esperando o dono) — só depois do vazamento fechado. Vocabulário próprio de navegação: "volta", "aba" pelo NOME, "toca" por PARTE do nome. Causa do problema de hoje: a sala reaproveitou as mãos do conferidor, que excluem a navegação de propósito ("aba n" conta um menu escondido; a barra de baixo e o "‹ voltar" ficam fora; "toca" exige o texto inteiro e exato). Mexe no app → esboço montável.
+**Passo 5 · Mãos do Argus na sala** (esperando o ok do dono) — só depois do vazamento fechado. Vocabulário próprio de navegação: "volta", "aba" pelo NOME, "toca" por PARTE do nome. Causa do problema de hoje: a sala reaproveitou as mãos do conferidor, que excluem a navegação de propósito ("aba n" conta um menu escondido; a barra de baixo e o "‹ voltar" ficam fora; "toca" exige o texto inteiro e exato). Mexe no app → esboço montável.
 
 **Passo 6 · Ver o Argus trabalhando ao vivo e conversar com ele** (dono 07:06; o escritório fica para depois: "é um escritório, não o próprio Argus"). É o fundamento de 03/12 14:12 ("o trabalho é a cena") com a tela de verdade: cada olho manda a tela em que está, com o mouse do Argus tocando, e o dono conversa com ele ali. Pelo princípio 2: PC ligado → vídeo direto PC → celular (Wi-Fi de casa, ou ligação direta tipo videochamada); PC desligado → quadros pequenos pela nuvem, só enquanto o dono olha, dentro da cota grátis. Os olhos só mostram o mundo fixo (nada de dados reais).
 
@@ -81,7 +81,7 @@ Do retrato de hoje, v653 × aprovado:
 - O Opus da Stella não tem a conversa do Claude na memória: trabalha com o pacote, o caderno e os documentos. Por isso o caderno bem feito é a peça central.
 
 ## 8. Pontos em aberto (conferência de conflitos, 05/12 07:23 — dono: "COM CALMA")
-- A1. P4 (esboços velhos fora) pode atrapalhar quem implementa: só mover o que NENHUM lugar aponta (mapa, Fila, STATUS, COMO-FAZER) e combinar antes com a APP pelo status (o dono já pediu em 28/11: limpar só quando ninguém estiver implementando).
+- A1. (resolvido 07:35: a limpeza saiu da Stella) Tirar os esboços velhos pode atrapalhar quem implementa: só mover o que NENHUM lugar aponta (mapa, Fila, STATUS, COMO-FAZER) e combinar antes com a APP pelo status (o dono já pediu em 28/11: limpar só quando ninguém estiver implementando).
 - A2. As caixas "Fale com a Stella…/Argus…" são da 112b no mapa ("só com a IA"); no caderno estão no passo 3 (quem responde é o vigia + o Claude). Pergunta ao dono: podem vir no passo 3, antes da IA completa?
 - A3. Os passos 3, 4 e 5 precisam da APP, que faz um item por vez na ordem da Fila (regra 3c). Pergunta ao dono: a Stella passa à frente do resto na Fila da APP?
 
