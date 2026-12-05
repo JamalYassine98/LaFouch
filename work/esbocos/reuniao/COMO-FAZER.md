@@ -1,4 +1,4 @@
-# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · v2 (dono 17:19–17:21: o chat é UM só + CHAMAR) · esperando o dono
+# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · APROVADO v2 17:26 + v3 (ponteiros, 17:26) · esperando o dono
 Substitui o esboço "Esboços no celular" (v3 aprovado 02/12 15:17): o mesmo quadrado virou a NOSSA MESA DE REUNIÃO (dono 05/12 15:44–15:48).
 Esboço: `esboco.jpg` (7 quadros). Mudança: `mudanca.patch` sobre `base.txt` (= v654, origin/app/atualiza-ao-vivo). Fotos: `fotos.py`.
 As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a tela que a sessão teria aberta.
@@ -17,7 +17,12 @@ As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a te
 - Mesa fechada (sem sala aberta): a tela vazia da família — "Abra o código em Ajustes › Ligar laboratório…".
 - Abrir um esboço e decidir: IGUAL ao aprovado v3 (faixa amarela "ESBOÇO · nome" + "Decidir ⌃" → Aprovar / Pedir ajuste).
 
+- O PONTEIRO DE CADA UM (dono 17:26: Argus e todas as sessões; não desaparece): um ponteiro por sessão com o nome ("Claude · APP",
+  "Argus"), na tela do dono, nasce na 1ª ação ou ao atender um chamado e FICA enquanto a sala vive (parado = mais apagado, 04/12 01:43);
+  o MESMO desenho por cima de cada câmera, no ponto em que ele está na tela dele (sempre aceso ali; etiqueta à esquerda perto da borda).
+
 ## Lógica (um lugar só, nada de remendo)
+- Ponteiro: o tvRato do teste-ao-vivo virou UM POR SESSÃO (TV_RATOS; classe .tvRato no lugar do #tvRato) — o mesmo desenho na tela e nas câmeras.
 - Quem está na mesa = a SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou pela porta salaEntra é uma cadeira; o
   Argus tem cadeira fixa. A câmera = a última foto que o aparelho dela mandou para a sala (salas/<c>/fotos, regra já no ar).
 - UM chat só: a Reunião não tem caixa própria; o CSS (html[data-view=reuniao|reucam]) prende o painel da tvConversa embaixo, e tocar

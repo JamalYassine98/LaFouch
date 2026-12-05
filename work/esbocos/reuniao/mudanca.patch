@@ -36,10 +36,10 @@ index 63e3b19a3..02820af61 100644
      });
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..9adadfa16
+index 000000000..297fcbacb
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
-@@ -0,0 +1,124 @@
+@@ -0,0 +1,128 @@
 +  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
 +  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
 +  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
@@ -70,9 +70,13 @@ index 000000000..9adadfa16
 +    f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
 +  }
 +  // a câmera de quem está na mesa: o MESMO monitor dos olhos do Argus (família .saMon), em grade
++  function reuPonto(p) {   // o ponteiro dele por cima da câmera (x, y em % da tela dele; vem da sala junto com a foto) — nunca some
++    var q = p.ponteiro || { x: 50, y: 50 };
++    return '<span class="tvRato on' + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
++  }
 +  function reuCamHtml(p) {
 +    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
-+      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
++      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
 +      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
 +  }
 +  function renderReuniao() {
@@ -96,7 +100,7 @@ index 000000000..9adadfa16
 +    var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
 +    if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
 +    el.innerHTML = '<div class="top saCab"><div><h1>' + esc(p.nome) + '</h1></div><span class="saNums">' + esc(p.faz || 'na mesa') + (p.tela ? ' · <b>' + esc(p.tela) + '</b>' : '') + '</span></div>' +
-+      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>';
++      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>';
 +  }
 +  ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
 +  ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
@@ -141,7 +145,7 @@ index 000000000..9adadfa16
 +    if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }
 +    c.innerHTML = L.map(function (p) {
 +      return '<button type="button" class="saMon reuMini" data-id="' + p.id + '" aria-label="' + esc(p.nome) + ' está vendo com o senhor — tocar para ampliar">' +
-+        '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '') + '</span><span class="saEt"><i></i>' + esc(p.nome) + '</span></button>';
++        '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '') + '</span><span class="saEt"><i></i>' + esc(p.nome) + '</span></button>';
 +    }).join('');
 +  }
 +  function reuArrasta(c) {   // um dedo só: tocar = ampliar · arrastar = mudar de canto · para fora = dispensar
@@ -193,10 +197,59 @@ index dcd5ad3a9..9091b9d83 100644
      }
      window.__nvVoltarAndroid = nvVoltarAndroid;
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
-index e26ca289d..d2aacfcf4 100644
+index e26ca289d..c91eede1b 100644
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
-@@ -235,6 +235,7 @@
+@@ -102,21 +102,26 @@
+     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
+     return TV_A;
+   }
+-  // O MOUSE DO CLAUDE (dono 04/12 00:07: "quero um mouse seu para ver você navegando"): antes de cada toque o círculo desliza até o
+-  // botão, faz a onda e SÓ ENTÃO toca; ao rolar, mostra o arrasto. Só no Teste ao vivo; some quando a sala termina. Mesma curva do app.
+-  var TV_RATO = null;
+-  function tvRato() {
+-    if (!TV_RATO) {
+-      TV_RATO = document.createElement('div'); TV_RATO.id = 'tvRato'; TV_RATO.setAttribute('aria-hidden', 'true'); TV_RATO.innerHTML = '<i></i><b>Claude</b>';
+-      TV_RATO.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(TV_RATO);
++  // O PONTEIRO DE CADA UM (dono 04/12 00:07 "um mouse seu"; 05/12 17:26: "eu poder ver o ponteiro de cada um, e ele não deve
++  // desaparecer, já que estou vendo sua tela — inclui o Argus e todas as sessões"): UM ponteiro por sessão, com o nome dela. Nasce na
++  // 1ª ação (ou quando ela atende um chamado) e FICA na tela enquanto a sala vive — parado, mais apagado (dono 04/12 01:43); só sai
++  // quando a sala termina. Antes de cada toque ele desliza até o botão, faz a onda e SÓ ENTÃO toca. Mesma curva do app.
++  // O mesmo desenho (.tvRato) vai por cima das câmeras da Reunião, no ponto em que cada um está na tela DELE (97-reuniao-teste.js).
++  var TV_RATOS = {}, TV_QUEM = '';
++  function tvRatoNomeDe(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
++  function tvRatoHtml(s) { return '<i></i><b>' + esc(tvRatoNomeDe(s)) + '</b>'; }
++  function tvRato(s) {
++    s = s || TV_QUEM;
++    var r = TV_RATOS[s];
++    if (!r) {
++      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on'; r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
++      r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
+     }
+-    return TV_RATO;
++    return r;
+   }
+-  function tvRatoVai(x, y) { var r = tvRato(); r.classList.add('on', 'anda'); clearTimeout(tvRatoVai.t); tvRatoVai.t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
+-  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }   // o mouse FICA na tela com a sala ligada (dono 04/12 01:43), parado e mais apagado (CSS)
+-  var TV_QUEM = '';
+-  function tvRatoNome(s) { var b = tvRato().querySelector('b'); if (b) b.textContent = 'Claude' + (s ? ' · ' + s : ''); }
+-  function tvRatoSai() { if (TV_RATO) TV_RATO.classList.remove('on', 'toque'); }
++  function tvRatoVai(x, y, s) { var r = tvRato(s); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
++  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
++  function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
+   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+   var TV_FAZ = {
+     aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
+@@ -162,7 +167,7 @@
+   };
+   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
+     var t0 = Date.now(), f = TV_FAZ[o.faz];
+-    if (f) tvRatoNome(o.sessao);
++    if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
+     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
+     return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
+       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
+@@ -235,6 +240,7 @@
          '<button type="button" class="tvFecha" aria-label="Fechar a conversa">' + TV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div>' +
          '<form class="tvCx"><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude"><button type="submit" class="tvEnv" aria-label="Enviar">' + TV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form></section>';
        c.querySelector('.tvBola').onclick = function () { tvAbreConversa(true); };
@@ -204,6 +257,13 @@ index e26ca289d..d2aacfcf4 100644
        c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { tvAbreConversa(false); };
        c.querySelector('form').onsubmit = function (ev) {
          ev.preventDefault(); var i = c.querySelector('input'), t = i.value.trim(); if (!t) return; i.value = '';
+@@ -320,5 +326,5 @@
+       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
+     };
+     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
+-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; } // provas e fotos: mostram cada estado sem a nuvem
++    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; } // provas e fotos: mostram cada estado sem a nuvem
+   });
 diff --git a/www/index.html b/www/index.html
 index 297488c6a..aeea3d17a 100644
 --- a/www/index.html
@@ -218,10 +278,32 @@ index 297488c6a..aeea3d17a 100644
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..981e644eb 100644
+index 63f6bbe87..87ecb6e8c 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3285,5 +3285,26 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3209,14 +3209,14 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ .tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
+ .tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ /* o MOUSE do Claude e a CONVERSA no Teste ao vivo (dono 04/12 00:07) — só no LaFouch Teste, só com a sala ligada */
+-#tvRato{position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
+-#tvRato.on{opacity:1}
+-#tvRato.esq b{left:auto;right:16px}
+-#tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent-fg) 30%,transparent);border:2px solid var(--accent-fg)}
+-#tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--accent-fg);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
+-#tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent-fg);animation:tvOnda .5s var(--lux-out) forwards}
++.tvRato{position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
++.tvRato.on{opacity:1}
++.tvRato.esq b{left:auto;right:16px}
++.tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent-fg) 30%,transparent);border:2px solid var(--accent-fg)}
++.tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--accent-fg);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
++.tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent-fg);animation:tvOnda .5s var(--lux-out) forwards}
+ @keyframes tvOnda{from{transform:scale(1);opacity:1}to{transform:scale(2.4);opacity:0}}
+-@media (prefers-reduced-motion:reduce){#tvRato{transition:none}#tvRato.toque i::after{animation:none}}
++@media (prefers-reduced-motion:reduce){.tvRato{transition:none}.tvRato.toque i::after{animation:none}}
+ @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
+ @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
+ #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
+@@ -3285,5 +3285,30 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  #tvConversa .tvCx{display:flex;align-items:center;gap:8px}
  #tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
  #tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
@@ -240,6 +322,10 @@ index 63f6bbe87..981e644eb 100644
 +#reuPip.esq{right:auto;left:16px}
 +.saMon.reuMini{position:relative;top:auto;left:auto;right:auto;width:96px;height:172px;opacity:1;border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 +.saMon.reuMini .saEt{font-size:11px;padding:2px 6px}
++/* o ponteiro de cada um TAMBÉM nas câmeras: o mesmo desenho (.tvRato), no ponto em que ele está na tela dele, em escala da câmera */
++.saTela .tvRato{position:absolute;transform:scale(.6);transform-origin:0 0;transition:left .46s var(--lux-in),top .46s var(--lux-in);z-index:2}
++.saMon.reuMini .saTela .tvRato b{display:none}
++.saTela .tvRato.on{opacity:1}   /* na câmera ele está sempre à vista: é o que o dono veio ver */
 +/* MODO ESBOÇO (aprovado 02/12 v3): a faixa do canal vira "ESBOÇO · nome" em amarelo, com "Decidir ⌃" (toque de 44 px) */
 +#canalFaixa.esb{background:var(--warn);color:#1a1405;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
 +#canalFaixa.esb button{position:relative;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
@@ -247,4 +333,5 @@ index 63f6bbe87..981e644eb 100644
 +.esbJn{gap:16px;padding:0 16px 16px}.esbJn .hint{margin:0}
 +.esbVolta{border:0;background:none;font:inherit;min-height:44px;cursor:pointer;align-self:flex-start;color:var(--fg);padding:0}
  html.tvTrava body{overflow:hidden}
- #tvRato.on:not(.anda){opacity:.5}
+-#tvRato.on:not(.anda){opacity:.5}
++.tvRato.on:not(.anda){opacity:.5}
