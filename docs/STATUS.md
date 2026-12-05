@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Mesa parte 3: medir as mãos do Argus (hoje × aparelho dele) | work/esbocos/reuniao |
-| PC | apagar o navegador da campainha; Argus toca o Porteiro da Mesa pela API | — |
 
 ## Fila
 
@@ -268,6 +267,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 20:27 — PC: Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono
 - 05/12 20:23 — APP: Reunião: mesa viva vem da sala (7a23aa5a0, sem publicar); fotos de novo à ESBOCO
 - 05/12 19:35 — PC: Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)
 - 05/12 19:25 — PC: Campainha da Mesa: navegador do Argus montado (perfil D:\Stella\robos\argus\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos
@@ -283,7 +283,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 14:34 — PC: cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada
 - 05/12 14:05 — PC: escudinho stella.pyw instalado: %LOCALAPPDATA%\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada
 - 05/12 14:02 — PC: casa D:\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado
-- 05/12 13:53 — PC: mudança passos 1-2: escudinho e plantão desligados; D:\Argus → D:\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3
 - 05/12 13:08 — ESBOCO: Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/).
 - 05/12 12:53 — APP: v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641
 - 05/12 12:43 — NUVEM: Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128

@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "apagar o navegador da campainha; Argus toca o Porteiro da Mesa pela API",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796513276.8901315,
+   "r": "Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono"
+  },
   {
    "t": 1796510116.270072,
    "r": "Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)"
@@ -38,10 +42,6 @@
   {
    "t": 1796490149.848001,
    "r": "casa D:\\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado"
-  },
-  {
-   "t": 1796489611.5002313,
-   "r": "mudança passos 1-2: escudinho e plantão desligados; D:\\Argus → D:\\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3"
   }
  ],
  "leu": 1796512878.4774787
