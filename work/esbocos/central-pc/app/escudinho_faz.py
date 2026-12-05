@@ -39,13 +39,13 @@ h3{font-size:13px;color:#9aa4b0;margin:24px 0 8px;font-weight:600}
 .grande{display:flex;align-items:center;gap:24px;font-size:12px;color:#9aa4b0;line-height:1.6}
 .nota{font-size:12px;color:#9aa4b0;margin:16px 0 0;line-height:1.5}.nota b{color:#e8e8e8}
 </style></head><body><div class="tela">
-<div class="col"><h2>Hoje</h2><p class="sub">O escudo do Argus. Dois cliques: nada. Só o Argus, e a primeira linha não sabia dizer "travado" (o caso de 05/12).</p>
+<div class="col"><h2>Hoje</h2><p class="sub">O escudo do Argus. Clique: nada (só o menu, no botão direito). Só o Argus, e a primeira linha não sabia dizer "travado" (o caso de 05/12).</p>
 <div class="bandeja">ao lado do relógio %s</div><h3>Menu (botão direito)</h3>%s</div>
-<div class="col"><h2>Proposta</h2><p class="sub">O escudinho é <b>a Stella no PC</b>: a cruz na luz aprovada (30/11). <b>Cada raio é um robô</b> (como um relógio de seis: Elia no alto, Argus na base); a cor do raio = o estado dele; quem ainda não nasceu fica apagado até ganhar o fio; <b>se alguém trava, o círculo também fica vermelho</b> (opção C, dono 10:50). A cruz nunca muda de cor. <b>Dois cliques abrem a Central Stella</b> (dono 09:31).</p>
+<div class="col"><h2>Proposta</h2><p class="sub">O escudinho é <b>a Stella no PC</b>: a cruz na luz aprovada (30/11). <b>Cada raio é um robô</b> (como um relógio de seis: Elia no alto, Argus na base); a cor do raio = o estado dele; quem ainda não nasceu fica apagado até ganhar o fio; <b>se alguém trava, o círculo também fica vermelho</b> (opção C, dono 10:50). A cruz nunca muda de cor. <b>Um clique abre a Central Stella</b> (dono 09:31; um clique, dono 10:53).</p>
 <div class="bandeja">tamanho real: %s 16 px · %s 24 px</div>
 <h3>De perto (hoje só o Argus tem fio)</h3><div class="grande">%s<div>como um relógio de seis: 1 Semp, 2 Titan, 3 Elia no alto,<br>4 Lulinet, 5 Laulinet, 6 Argus na base (verde: esperando)</div></div>
 <h3>Menu (botão direito)</h3>%s
-<p class="nota"><b>Abrir a Central</b> em negrito = os dois cliques. · <b>Pausar</b> vira <b>Continuar</b> (uma linha). · <b>Religar</b> e <b>Pausar</b> valem para a casa toda; o ajuste de cada robô fica na Central. · Saem do menu e moram na Central: Pausar por 1 hora, Conferir o app agora, Abrir a caixa. · Cada robô ganha a linha "ligado" quando ganhar o fio dele.</p>
+<p class="nota"><b>Abrir a Central</b> em negrito = o clique no escudinho (botão direito = este menu). · <b>Pausar</b> vira <b>Continuar</b> (uma linha). · <b>Religar</b> e <b>Pausar</b> valem para a casa toda; o ajuste de cada robô fica na Central. · Saem do menu e moram na Central: Pausar por 1 hora, Conferir o app agora, Abrir a caixa. · Cada robô ganha a linha "ligado" quando ganhar o fio dele.</p>
 <h3>O que o símbolo e a primeira linha dizem</h3>
 %s%s%s%s
 </div></div></body></html>'''%(hoje_esc,H,simbolo(bem,16),simbolo(bem,24),simbolo(bem,96),P,
