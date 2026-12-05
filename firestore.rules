@@ -106,7 +106,7 @@ service cloud.firestore {
     }
     function acoes() {
       return ['conversar', 'lembrar', 'marcar_visto', 'conferir', 'android', 'pausar', 'retomar', 'conferir_vozes', 'saude',
-              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina'];
+              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina', 'sala_entra', 'religar'];
     }
     // os dados das ações que levam argumentos (VOZES, ferramenta da Stella, aprovada 04/12 00:24): a forma mora só aqui;
     // as outras ações não levam dados
@@ -119,6 +119,10 @@ service cloud.firestore {
              && p.dados.keys().hasAll(['estudo', 'fala', 'palavras', 'motivo']) && texto(p.dados.estudo, 120)
              && p.dados.fala in ['boa', 'robotica'] && p.dados.palavras is list && p.dados.palavras.size() <= 20
              && p.dados.motivo is string && p.dados.motivo.size() <= 300)
+        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido ao Argus e na sala
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence'])
+             && p.dados.keys().hasAll(['codigo', 'vence']) && p.dados.codigo is string && p.dados.codigo.matches('^[0-9]{6}$')
+             && p.dados.vence is timestamp)
         : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }

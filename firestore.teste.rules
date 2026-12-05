@@ -108,7 +108,7 @@ service cloud.firestore {
     }
     function acoes() {
       return ['conversar', 'lembrar', 'marcar_visto', 'conferir', 'android', 'pausar', 'retomar', 'conferir_vozes', 'saude',
-              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina'];
+              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina', 'sala_entra', 'religar'];
     }
     // os dados das ações que levam argumentos (VOZES, ferramenta da Stella, aprovada 04/12 00:24): a forma mora só aqui;
     // as outras ações não levam dados
@@ -121,6 +121,10 @@ service cloud.firestore {
              && p.dados.keys().hasAll(['estudo', 'fala', 'palavras', 'motivo']) && texto(p.dados.estudo, 120)
              && p.dados.fala in ['boa', 'robotica'] && p.dados.palavras is list && p.dados.palavras.size() <= 20
              && p.dados.motivo is string && p.dados.motivo.size() <= 300)
+        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido ao Argus e na sala
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence'])
+             && p.dados.keys().hasAll(['codigo', 'vence']) && p.dados.codigo is string && p.dados.codigo.matches('^[0-9]{6}$')
+             && p.dados.vence is timestamp)
         : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
@@ -272,7 +276,7 @@ service cloud.firestore {
       allow delete: if aparelho() && resource.data.uid == request.auth.uid;
       // ordens/<SESSÃO>-0001…: cada sessão escreve só com o próprio nome na frente; 'criada' = hora do servidor (o celular cumpre por ela)
       match /ordens/{n} {
-        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS)-[0-9]{4}$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
+        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.criada == request.time
           && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
           && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
@@ -289,7 +293,7 @@ service cloud.firestore {
       }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       match /respostas/{n} {
-        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
+        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
           && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)

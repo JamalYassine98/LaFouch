@@ -67,7 +67,7 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
 # (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
 # com a marca sala=<código> e ate=vence. O aparelho só a sala dele; a sessão só a da marca; ninguém lista; nada depois de vence.
 # Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
-SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS']
+SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']
 NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
 SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }

@@ -102,7 +102,9 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 
 - VOZES (ferramenta da Stella, aprovada 04/12 00:24, Fila 124): `stellaPedidos` ganha as ações `voz_gera` e `voz_ensina`, com o campo `dados`.
   `voz_gera`: dados = {robo, frase ≤ 300}. `voz_ensina`: dados = {estudo, fala boa|robotica, palavras ≤ 20, motivo ≤ 300}.
-  A forma mora só no `dadosOk()` das regras; as outras ações não levam `dados`. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  A forma mora só no `dadosOk()` das regras; as outras ações não levam `dados`.
+- STELLA PASSO 3 (05/12): ação `sala_entra` só `para: 'argus'`, dados = {codigo: texto de 6 números, vence: timestamp}: o código do laboratório
+  mora só no pedido e na sala, nunca no projeto. Ação `religar` sem dados. A sessão `ARGUS` entrou na lista da sala (sala.js e regras). A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

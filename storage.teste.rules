@@ -16,7 +16,7 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
-        && arq.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS)-[0-9]{4}[.]jpg$')
+        && arq.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}[.]jpg$')
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c

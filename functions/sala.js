@@ -7,7 +7,7 @@
 const { Falha } = require('./falha');
 
 const CODIGO = /^[0-9]{6}$/;
-const SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS']; // a mesma lista das regras (teste-sala.js confere)
+const SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']; // ARGUS: o vigia do PC (Stella passo 3, 05/12) // a mesma lista das regras (teste-sala.js confere)
 const BLOQUEIO = { erros: 5, janelaMin: 10 };
 const DURA = 60 * 60e3; // a sala vale 1 h contada de 'criada' (hora do servidor) — a mesma conta das regras; 'vence' é só para o TTL apagar
 
