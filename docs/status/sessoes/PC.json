@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796484438.021356,
+   "r": "diagnóstico das melhorias do Argus (só leitura): só 3 conferências de verdade na caixa do PC (todas app rápida, 02–03/12), as 3 caíram (StopIteration na autoprova; 2× sem ffmpeg no vídeo do relatório); a caixa não guarda a lista das falhas nem a etapa 'não alcançada', e ninguém marcou falsas; toques 17,2 min = maior etapa"
+  },
+  {
    "t": 1796484303.6795578,
    "r": "retrato de D:\\Argus para a mudança a D:\\Stella (só leitura, nada mexido): caixa 189 MB/1.212 arq, ferramentas 12 GB, vozes-paraguai 461 MB; apontam para D:\\Argus: plantao.json, icone.pyw oficial, plantao.py (ferramentas), gesto/porta.py, voz/lugares.py, VOZ.bat/VOZ.py, instalar-argus.bat; D: 522 GB livres"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796327656.9465091,
    "r": "Argus ao vivo: prova de verdade no lafouch-teste OK (login real, Firestore e Storage sem 403); recados à NUVEM, ESBOCO e APP. Selo do Argus segue esperando o dono pedir."
-  },
-  {
-   "t": 1796325383.2737021,
-   "r": "Argus ao vivo da Sala (quem escreve) no main 1b501c60: prova no emulador 12/12, login real ok; espera a NUVEM publicar as regras do teste"
   }
  ],
  "leu": 1796479252.552166
