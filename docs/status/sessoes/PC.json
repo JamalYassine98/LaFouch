@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "rede espelhada do WSL (sim do dono 14:50)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796493862.7194018,
+   "r": "rede espelhada do WSL: rodada 1728 terminou, pausa devolvida, .wslconfig mirrored, WSL religou sozinho em 13 s, Ollama visível do Ubuntu, chave Groq ok; provas casa 18/18, cérebro 29/29, motor 10/10, plantão 91/92 (caso 20)"
+  },
   {
    "t": 1796492636.1757476,
    "r": "cérebro visto do Ubuntu (só conferir): Ollama NÃO alcançável do WSL (escuta só 127.0.0.1 no Windows; WSL em NAT, sem .wslconfig); GROQ_API_KEY chega ao Ubuntu pelo WSLENV do usuário (shell e plantão pid 3370 têm); rodada 1728-app-m1 intocada"
@@ -38,10 +42,6 @@
   {
    "t": 1796479482.7063868,
    "r": "escudinho 9f7db3c3 trocou sozinho às 11:03 (arquivos = main, plantão religou, batida ok); ícone e menu conferidos pelo código; foto real e clique não testados (falta ligar o controle da tela no PC); app La Fouch não instalado no PC (pasta vazia)"
-  },
-  {
-   "t": 1796478018.3909132,
-   "r": "escudinho novo fa4b0fd8: instalado (com saude.py), estado.json completo, prova_plantao 33/33, stella-teste PROVAS OK, religar ok (pid novo, feitos/), cópia do repo recusada; 10 cópias de icone.pyw listadas, nada apagado"
   }
  ],
  "leu": 1796489710.2825296

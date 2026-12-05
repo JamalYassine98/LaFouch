@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | cérebro da Stella: a escada vai para work/stella/cerebro; o Argus pede a ela | work/stella |
-| PC | rede espelhada do WSL (sim do dono 14:50) | — |
 
 ## Fila
 
@@ -262,6 +261,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 15:04 — PC: rede espelhada do WSL: rodada 1728 terminou, pausa devolvida, .wslconfig mirrored, WSL religou sozinho em 13 s, Ollama visível do Ubuntu, chave Groq ok; provas casa 18/18, cérebro 29/29, motor 10/10, plantão 91/92 (caso 20)
 - 05/12 14:43 — PC: cérebro visto do Ubuntu (só conferir): Ollama NÃO alcançável do WSL (escuta só 127.0.0.1 no Windows; WSL em NAT, sem .wslconfig); GROQ_API_KEY chega ao Ubuntu pelo WSLENV do usuário (shell e plantão pid 3370 têm); rodada 1728-app-m1 intocada
 - 05/12 14:34 — PC: cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada
 - 05/12 14:05 — PC: escudinho stella.pyw instalado: %LOCALAPPDATA%\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada
@@ -281,7 +281,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 11:04 — PC: escudinho 9f7db3c3 trocou sozinho às 11:03 (arquivos = main, plantão religou, batida ok); ícone e menu conferidos pelo código; foto real e clique não testados (falta ligar o controle da tela no PC); app La Fouch não instalado no PC (pasta vazia)
 - 05/12 10:59 — ESBOCO: IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática).
 - 05/12 10:46 — ESBOCO: Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono.
-- 05/12 10:40 — PC: escudinho novo fa4b0fd8: instalado (com saude.py), estado.json completo, prova_plantao 33/33, stella-teste PROVAS OK, religar ok (pid novo, feitos/), cópia do repo recusada; 10 cópias de icone.pyw listadas, nada apagado
 - 05/12 10:27 — ESBOCO: passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows.
 - 05/12 10:04 — ESBOCO: casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo.
 - 05/12 07:38 — ESBOCO: S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC.
