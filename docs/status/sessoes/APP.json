@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796509169.5718455,
+   "r": "A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO"
+  },
+  {
    "t": 1796486006.5056374,
    "r": "v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796345209.7069378,
    "r": "v645 (5.64.0) publicada SÓ no LaFouch Teste (5e177d8cd, run 47238053788): mensagem honesta do teste ao vivo; oficial segue v641"
-  },
-  {
-   "t": 1796344716.164744,
-   "r": "teste ao vivo: mensagem honesta (recusa × sem internet) + Novo código, 6d6dcff29, sem publicar"
   }
  ],
  "leu": 1796355306.329449

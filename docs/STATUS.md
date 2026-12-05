@@ -263,6 +263,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 19:19 — APP: A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO
 - 05/12 19:16 — NUVEM: Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono
 - 05/12 17:18 — ESBOCO: Reunião parte 1: esboço montável (v654) pronto, esperando o dono
 - 05/12 17:10 — ESBOCO: Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono
@@ -287,4 +288,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 11:09 — ESBOCO: Central fatia 2 (dados) pronta do lado do PC (6d2af9d698): ponte conta stellaMaquinas/pc (emulador 12/12) e atende pausar/retomar/religar; provas 70/70. Escudinho da Stella se atualizou SOZINHO no PC (11:03), menu e ícone certos; o clique não abre o app porque o app La Fouch não está instalado no PC (pasta vazia).
 - 05/12 10:59 — ESBOCO: IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática).
 - 05/12 10:46 — ESBOCO: Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono.
-- 04/12 02:16 — NUVEM: Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)
