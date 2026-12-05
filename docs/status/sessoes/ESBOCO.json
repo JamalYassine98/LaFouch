@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "S.T.E.L.L.A passo 1: marcar os aprovados (sem mover)",
- "arquivos": [
-  "work/argus/esbocos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796467133.3748937,
+   "r": "S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC."
+  },
   {
    "t": 1796358831.767848,
    "r": "04/12 madrugada: Filas 124 e 125 no ar no Teste; 1ª voz pelo celular gerada no PC; laboratório com foto e conversa no app funcionando; 6 defeitos da conversa com a APP; ouvido que aprende dormindo (20/100)."
@@ -40,10 +42,6 @@
   {
    "t": 1796303805.022526,
    "r": "janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)"
-  },
-  {
-   "t": 1796303686.0754547,
-   "r": "Mesa/Central Stella: aprovados sem topo, globo=Central, conversa na mesa de reunião, caixa única (Stella+6+Sala do Argus), 4 pontos, teclado+holograma"
   }
  ],
  "leu": 1796466826.4371548
