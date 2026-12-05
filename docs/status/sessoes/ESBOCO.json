@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "robôs: regras comuns num lugar só + identidade de cada robô na pasta dele (dono 12:14)",
- "arquivos": [
-  "work/esbocos/mesa-stella",
-  "work/stella/robos",
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796483891.5241067,
+   "r": "OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista)."
+  },
   {
    "t": 1796483331.1240497,
    "r": "Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP."
@@ -42,10 +42,6 @@
   {
    "t": 1796358831.767848,
    "r": "04/12 madrugada: Filas 124 e 125 no ar no Teste; 1ª voz pelo celular gerada no PC; laboratório com foto e conversa no app funcionando; 6 defeitos da conversa com a APP; ouvido que aprende dormindo (20/100)."
-  },
-  {
-   "t": 1796352791.8666127,
-   "r": "03/12 noite: Teste ao vivo · copiar aprovado (v646 publicada pela APP); sala OK; APK Teste 647 montado no PC (instalar para a foto). Voz: ferramenta em divisões, banco de erros + medidas + aprende.py (VOZ.bat); timbre do Argus decidido (argus.wav); Qwen clonando passou naturalidade 4,0; falta a medida do S relativa à própria voz."
   }
  ],
  "leu": 1796482354.9358282
