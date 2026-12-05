@@ -79,3 +79,8 @@ Do retrato de hoje, v653 × aprovado:
 - O cérebro local (7–8B em 8 GB) fica bom no repetitivo e conhecido; o inédito sobe na escada.
 - Conhecimento (a memória) não é habilidade: consertar sozinho vem dos casos, da prática e do treino.
 - O Opus da Stella não tem a conversa do Claude na memória: trabalha com o pacote, o caderno e os documentos. Por isso o caderno bem feito é a peça central.
+
+## 8. Pontos em aberto (conferência de conflitos, 05/12 07:23 — dono: "COM CALMA")
+- A1. P4 (esboços velhos fora) pode atrapalhar quem implementa: só mover o que NENHUM lugar aponta (mapa, Fila, STATUS, COMO-FAZER) e combinar antes com a APP pelo status (o dono já pediu em 28/11: limpar só quando ninguém estiver implementando).
+- A2. As caixas "Fale com a Stella…/Argus…" são da 112b no mapa ("só com a IA"); no caderno estão no passo 3 (quem responde é o vigia + o Claude). Pergunta ao dono: podem vir no passo 3, antes da IA completa?
+- A3. Os passos 3, 4 e 5 precisam da APP, que faz um item por vez na ordem da Fila (regra 3c). Pergunta ao dono: a Stella passa à frente do resto na Fila da APP?
