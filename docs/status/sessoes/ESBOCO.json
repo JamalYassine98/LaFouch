@@ -1,11 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto do motor quente (motor velho solto)",
+ "agora": "mudança D:\\Argus → D:\\Stella: endereços do PC num lugar só (casa.py)",
  "arquivos": [
-  "work/stella/ferramentas/voz/motor.py",
-  "work/stella/ferramentas/voz/motor_codigo.py",
-  "work/stella/central/plantao.py",
-  "work/stella/provas/prova_motor.py"
+  "work/stella"
  ],
  "ultimas": [
   {
