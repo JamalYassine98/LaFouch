@@ -238,6 +238,7 @@
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
 - **stella-central** — APROVADO 02/12 12:49 — ESPERA o LaFouch Teste instalado no celular do dono (dono 13:26, opção A: a mais segura); depois implementar em fatias, só no teste
+- **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **voz-motor-quente** — PARADO pelo dono 05/12 07:20 (voz fica para depois); parte 1 no PC: Qwen na placa; falta medir 2 frases
