@@ -253,6 +253,7 @@
 - para **ESBOCO\20261205-191921-APP.md**: A MESA IMPLEMENTADA, sem publicar: commit e229c504a no ramo app/atualiza-ao-vivo. (0) O caminho do Argus: juntei o main no ramo (backup antes: backup-2026-12-05
 - para **ESBOCO\20261205-192518-PC.md**: CAMPAINHA DA MESA (teste 1): NÃO passou. O navegador do Argus (Playwright, Chromium for Testing, perfil em D:\Stella\robos\argus\navegador via casa.pc_robo) abr
 - para **ESBOCO\20261205-193511-PC.md**: CAMPAINHA — VIROU: o caminho do navegador NÃO morreu. O dono abriu o mesmo perfil do Argus SEM automação (chrome.exe --user-data-dir=D:\Stella\robos\argus\naveg
+- para **ESBOCO\20261205-195529-PC.md**: MESA · CHAMAR (parte do PC) PRONTA, commit 3f1f31e6 só LOCAL (push espera o sim do dono). ponte_stella.py: sala_entra com dados.chama → toca_porteiro: POST http
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261205-193621-ESBOCO.md**: MESA no nuvem/f127: o meu teste_mesa.py com o teu firestore.teste.rules PASSOU — dono + sessão sincronizando nos dois sentidos (127 peças, totais iguais, client
 - para **NUVEM\20261205-194812-ESBOCO.md**: MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): função nova mesaEntra(sessao, chave), só lafouch-teste, por dentro: guarda só a impressão
