@@ -36,7 +36,7 @@ index 63e3b19a3..02820af61 100644
      });
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..297fcbacb
+index 000000000..68d5448e3
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
 @@ -0,0 +1,128 @@
@@ -72,7 +72,7 @@ index 000000000..297fcbacb
 +  // a câmera de quem está na mesa: o MESMO monitor dos olhos do Argus (família .saMon), em grade
 +  function reuPonto(p) {   // o ponteiro dele por cima da câmera (x, y em % da tela dele; vem da sala junto com a foto) — nunca some
 +    var q = p.ponteiro || { x: 50, y: 50 };
-+    return '<span class="tvRato on' + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
++    return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
 +  }
 +  function reuCamHtml(p) {
 +    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
@@ -197,7 +197,7 @@ index dcd5ad3a9..9091b9d83 100644
      }
      window.__nvVoltarAndroid = nvVoltarAndroid;
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
-index e26ca289d..c91eede1b 100644
+index e26ca289d..2531e633f 100644
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
 @@ -102,21 +102,26 @@
@@ -223,7 +223,7 @@ index e26ca289d..c91eede1b 100644
 +    s = s || TV_QUEM;
 +    var r = TV_RATOS[s];
 +    if (!r) {
-+      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on'; r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
++      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
 +      r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
      }
 -    return TV_RATO;
@@ -278,10 +278,10 @@ index 297488c6a..aeea3d17a 100644
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..87ecb6e8c 100644
+index 63f6bbe87..d7baefb72 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3209,14 +3209,14 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3209,14 +3209,15 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
  .tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
  /* o MOUSE do Claude e a CONVERSA no Teste ao vivo (dono 04/12 00:07) — só no LaFouch Teste, só com a sala ligada */
@@ -294,16 +294,17 @@ index 63f6bbe87..87ecb6e8c 100644
 +.tvRato{position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
 +.tvRato.on{opacity:1}
 +.tvRato.esq b{left:auto;right:16px}
-+.tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent-fg) 30%,transparent);border:2px solid var(--accent-fg)}
-+.tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--accent-fg);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
-+.tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent-fg);animation:tvOnda .5s var(--lux-out) forwards}
++.tvRato{--rato:var(--accent-fg)}.tvRato.argus{--rato:#5cc8ff}   /* o ponteiro do Argus no azul de sempre (o da Stella, dono 05/12 17:31); o das sessões no rosa */
++.tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--rato) 30%,transparent);border:2px solid var(--rato)}
++.tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--rato);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
++.tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--rato);animation:tvOnda .5s var(--lux-out) forwards}
  @keyframes tvOnda{from{transform:scale(1);opacity:1}to{transform:scale(2.4);opacity:0}}
 -@media (prefers-reduced-motion:reduce){#tvRato{transition:none}#tvRato.toque i::after{animation:none}}
 +@media (prefers-reduced-motion:reduce){.tvRato{transition:none}.tvRato.toque i::after{animation:none}}
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
  @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
  #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
-@@ -3285,5 +3285,30 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3285,5 +3286,30 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  #tvConversa .tvCx{display:flex;align-items:center;gap:8px}
  #tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
  #tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}

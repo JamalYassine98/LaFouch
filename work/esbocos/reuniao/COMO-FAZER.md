@@ -1,4 +1,4 @@
-# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · APROVADO v2 17:26 + v3 (ponteiros, 17:26) · esperando o dono
+# A Reunião (só no LaFouch Teste) — ESBOCO 05/12/2026 17:2x · APROVADO v2 17:26 + v3 (ponteiros, 17:26) + v4 (dono 17:31: Argus azul, sair da câmera) · esperando o dono
 Substitui o esboço "Esboços no celular" (v3 aprovado 02/12 15:17): o mesmo quadrado virou a NOSSA MESA DE REUNIÃO (dono 05/12 15:44–15:48).
 Esboço: `esboco.jpg` (7 quadros). Mudança: `mudanca.patch` sobre `base.txt` (= v654, origin/app/atualiza-ao-vivo). Fotos: `fotos.py`.
 As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a tela que a sessão teria aberta.
@@ -20,6 +20,11 @@ As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a te
 - O PONTEIRO DE CADA UM (dono 17:26: Argus e todas as sessões; não desaparece): um ponteiro por sessão com o nome ("Claude · APP",
   "Argus"), na tela do dono, nasce na 1ª ação ou ao atender um chamado e FICA enquanto a sala vive (parado = mais apagado, 04/12 01:43);
   o MESMO desenho por cima de cada câmera, no ponto em que ele está na tela dele (sempre aceso ali; etiqueta à esquerda perto da borda).
+
+- O ponteiro do ARGUS no azul de sempre (#5cc8ff, o da Stella); o das sessões no rosa (--rato num lugar só).
+- SAIR da tela de alguém (dono 17:31, "para não ficar preso"): a câmera aberta é um lugar comum — "‹ <de onde veio>" em cima, o voltar
+  do aparelho e arrastar da borda (a pilha de sempre, 99c). Aberta pela câmera pequena em Peças = "‹ Inventário" e volta para Peças,
+  com a câmera pequena no canto; aberta pela Reunião = "‹ Reunião". Provado nas fotos (pip_aberta → pip_volta).
 
 ## Lógica (um lugar só, nada de remendo)
 - Ponteiro: o tvRato do teste-ao-vivo virou UM POR SESSÃO (TV_RATOS; classe .tvRato no lugar do #tvRato) — o mesmo desenho na tela e nas câmeras.
