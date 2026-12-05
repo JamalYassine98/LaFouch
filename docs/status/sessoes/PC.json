@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "mudança passo 3: código novo 8f5cb68f, escudinho, provas",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796490149.848001,
+   "r": "casa D:\\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado"
+  },
   {
    "t": 1796489611.5002313,
    "r": "mudança passos 1-2: escudinho e plantão desligados; D:\\Argus → D:\\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3"
@@ -38,10 +42,6 @@
   {
    "t": 1796352984.7043295,
    "r": "LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524"
-  },
-  {
-   "t": 1796352521.6130767,
-   "r": "APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\\Users\\jamal\\LaFouch-apks"
   }
  ],
  "leu": 1796489710.2825296
