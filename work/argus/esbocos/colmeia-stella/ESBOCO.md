@@ -116,3 +116,9 @@ FALTAVA (anotado 07:16):
 - F3. A voz também é ferramenta da Stella: o teste do motor quente (2 frases seguidas, meta < 1 min) e o "PC desligado" falso seguem em paralelo (o sinal do passo 2 conserta o segundo).
 - F4. As sessões entrarem sozinhas na sala (ideia I1) junto do passo 3: o mesmo aviso que vai ao PC vai às sessões.
 - F5. Proteção da base REAL antes do passo 4: conferir que a cópia automática da produção existe e está boa (no laboratório aparece "Nenhuma cópia"), para o caso de outro apagão.
+RESPOSTAS DO DONO (07:19):
+- F1 → "Eu vou falando quanto temos de orçamento para o conserto, e faço uma recarga": sem teto mensal fixo; orçamento por conserto, dito pelo dono, com recarga pré-paga. A Stella pergunta o orçamento antes de subir a escada paga e para no limite dito.
+- F2 → "São os exercícios perfeitos para o Argus": os consertos do retrato viram os primeiros EXERCÍCIOS (casos de treino) do Argus/Stella.
+- F3 → explicação pedida (voz em paralelo).
+- F4 → "fica pra depois" (as sessões entrarem sozinhas).
+- F5 → "o Argus e você consertam": a proteção da base real é trabalho conjunto Argus + Claude.
