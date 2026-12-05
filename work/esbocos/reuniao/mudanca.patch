@@ -1,0 +1,215 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index f4cd637b5..350353f45 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -84,6 +84,8 @@
+     ['argus', 'Sala do Argus'],
+     ['argcam', 'Olho'],
+     ['argfotos', 'Fotos do aviso'],
++    ['reuniao', 'Reunião'],
++    ['reucam', 'Câmera'],
+     ['ajustes', 'Ajustes']
+   ];
+ 
+diff --git a/src/89-inicio.js b/src/89-inicio.js
+index 63e3b19a3..02820af61 100644
+--- a/src/89-inicio.js
++++ b/src/89-inicio.js
+@@ -1,5 +1,6 @@
+   /* ===== Início: botões em "azulejo" (ícone em cima do nome) e barra de navegação de baixo ===== */
+   var ICO_D = {
++    reu: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>', // Reunião (só no LaFouch Teste)
+     vendas: '<path d="M4 4h16l1 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 12v8h14v-8M10 20v-4h4v4"/>',
+     estoque: '<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>',
+     caixa: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+@@ -207,6 +208,11 @@
+         '<div class="tedit"><button type="button" class="x" data-act="inicioRm" data-id="' + id + '" aria-label="Remover ' + t[0] + '">' + ICO.x + '</button></div></div>'
+       );
+     }).join('');
++    // REUNIÃO (só no LaFouch Teste; o quadrado "Esboços" aprovado 02/12 virou a mesa, dono 05/12 15:44): um lugar como Clientes e Atacado
++    if (!ed && typeof reuTeste === 'function' && reuTeste()) {
++      var nM = reuNaMesa().length, nE = (REU.lista || []).length;
++      grid += tileHtml('data-act="reuniao"', 'reu', 'Reunião', nM ? [nM + ' na mesa', 'g'] : nE ? [nE + ' para aprovar', 'w'] : ['mesa fechada', ''], '', false);
++    }
+     var livres = INI_TODOS.filter(function (id) {
+       return L.indexOf(id) < 0 && B.indexOf(id) < 0;
+     });
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+new file mode 100644
+index 000000000..d9866e596
+--- /dev/null
++++ b/src/97-reuniao-teste.js
+@@ -0,0 +1,104 @@
++  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
++  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
++  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
++  // abre a mesma tela no SEU aparelho. Quem está na mesa vem da SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou
++  // pela porta salaEntra é uma cadeira; a câmera é a última foto que o aparelho dela mandou para a sala. O Argus tem cadeira fixa.
++  // Os esboços para aprovar continuam aqui (a lista do GitHub) — abrir um = o Teste vai para a cópia montável (MODO ESBOÇO, faixa
++  // amarela + "Decidir"). O oficial nunca mostra nada disto (CANAL.nome === 'oficial').
++  var REU_CADEIRAS = [['ARGUS', 'Argus'], ['APP', 'APP'], ['ESBOCO', 'ESBOÇO'], ['NUVEM', 'NUVEM'], ['SITE', 'SITE'], ['PC', 'PC']];
++  var REU = { sala: null, lista: null, aberto: null };   // sala = { ate: 'HH:MM', quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
++  function reuTeste() { return typeof CANAL === 'object' && CANAL.nome === 'teste'; }
++  function reuNaMesa() {   // as cadeiras ocupadas, na ordem fixa (o Argus primeiro); vazias não aparecem
++    var q = (REU.sala && REU.sala.quem) || {};
++    return REU_CADEIRAS.filter(function (c) { return q[c[0]]; }).map(function (c) { return Object.assign({ id: c[0], nome: c[1] }, q[c[0]]); });
++  }
++  function reuCarrega() {
++    if (!reuTeste() || REU.lista) return;
++    REU.lista = [];
++    fetch(CANAL.atualiza + 'esbocos/lista.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; })
++      .then(function (l) { REU.lista = Array.isArray(l) ? l : []; render(); }).catch(function () {});
++    // o próprio endereço é um esboço? (o GitHub põe esboco.json ao lado do app do esboço)
++    fetch('esboco.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
++      .then(function (e) { if (e && e.id) { REU.aberto = e; reuModoEsboco(); } }).catch(function () {});
++  }
++  function reuModoEsboco() {
++    var f = $('canalFaixa');
++    if (!f) return;
++    f.classList.add('esb');
++    f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
++  }
++  // a câmera de quem está na mesa: o MESMO monitor dos olhos do Argus (família .saMon), em grade
++  function reuCamHtml(p) {
++    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
++      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
++      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
++  }
++  function reuCaixa(quem) {   // a caixa de conversa única (dono 03/12 08:40): o campo "Fale com …" + o enviar redondo
++    return '<form class="tvCx reuCx" data-quem="' + esc(quem) + '"><input type="text" maxlength="500" aria-label="Fale com ' + esc(quem) + '" placeholder="Fale com ' + esc(quem) + '">' +
++      '<button type="submit" class="tvEnv" aria-label="Enviar">' + TV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
++  }
++  function renderReuniao() {
++    var el = $('v-reuniao');
++    if (!el || S.view !== 'reuniao') return;
++    var M = reuNaMesa(), L = REU.lista || [];
++    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><span class="saNums">' +
++      (REU.sala ? '<b>' + M.length + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span></div>';
++    h += REU.sala
++      ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
++      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra o código em Ajustes › Ligar laboratório: quem entrar senta aqui, cada um com a sua tela.');
++    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
++      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
++    }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
++    if (REU.sala) h += reuCaixa('a mesa');
++    el.innerHTML = h;
++  }
++  // a câmera aberta: a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus) e a conversa só com ela
++  function renderReuCam() {
++    var el = $('v-reucam');
++    if (!el || S.view !== 'reucam') return;
++    var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
++    if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
++    el.innerHTML = '<div class="top saCab"><div><h1>' + esc(p.nome) + '</h1></div><span class="saNums">' + esc(p.faz || 'na mesa') + (p.tela ? ' · <b>' + esc(p.tela) + '</b>' : '') + '</span></div>' +
++      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>' +
++      reuCaixa(p.nome);
++  }
++  ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
++  ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
++  ACT.esbAbre = function (id) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; };
++  ACT.esbSair = function () { location.href = CANAL.atualiza + 'index.html#reuniao'; };   // o voltar da 1ª tela do esboço (99c)
++  // A DECISÃO (aprovada 02/12 v3, sem mudança): janela de baixo — Aprovar · Pedir ajuste (etapa "‹ Decidir"); Aprovar + "Desfazer"
++  ACT.esbDecide = function () {
++    var e = REU.aberto;
++    lfJanela({ titulo: e.nome, mudou: function () { var t = document.getElementById('esbTx'); return !!(t && t.value.trim()); },
++      monta: function (c, api) {
++        var decidir = function () {
++          c.innerHTML = '<div class="col esbJn"><div class="hint">' + esc(e.onde) + ' · desde ' + esc(e.desde) + '</div>' +
++            '<button type="button" class="go" id="esbOk">Aprovar</button><button type="button" class="mini" id="esbAj">Pedir ajuste</button></div>';
++          c.querySelector('#esbOk').onclick = function () { api.fecha(); reuAprova(e); };
++          c.querySelector('#esbAj').onclick = ajuste;
++        };
++        var ajuste = function () {
++          c.innerHTML = '<div class="col esbJn"><button type="button" class="esbVolta" id="esbVo">‹ Decidir</button>' +
++            '<textarea class="in" id="esbTx" rows="4" placeholder="O que mudar? Ex.: o título mais perto da foto"></textarea><button type="button" class="go" id="esbEnvia">Enviar</button></div>';
++          c.querySelector('#esbVo').onclick = decidir;
++          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; reuGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado'); };
++        };
++        decidir();
++      } });
++  };
++  function reuAprova(e) {
++    reuGrava({ id: e.id, aprovado: Date.now() });
++    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { reuGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita'); } });
++  }
++  // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a NUVEM
++  function reuGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }
++  // a conversa da mesa vai para a sala (salas/<c>/mensagens, regra já no ar) — liga na parte 3; no esboço só limpa o campo
++  document.addEventListener('submit', function (ev) {
++    var f = ev.target;
++    if (!f || !f.classList || !f.classList.contains('reuCx')) return;
++    ev.preventDefault();
++    var i = f.querySelector('input');
++    if (i) i.value = '';
++  });
++  if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.sala = o; render(); };   // fotos dos esboços e provas
++  reuCarrega();
+diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
+index df57185fe..c2adbce62 100644
+--- a/src/99-render-persistencia.js
++++ b/src/99-render-persistencia.js
+@@ -59,6 +59,8 @@
+     renderSalaArgus();
+     renderArgCam();
+     renderArgFotos();
++    renderReuniao();
++    renderReuCam();
+     renderDash();
+     renderCaixa();
+     renderDesp();
+diff --git a/src/99c-navegacao-s435.js b/src/99c-navegacao-s435.js
+index dcd5ad3a9..9091b9d83 100644
+--- a/src/99c-navegacao-s435.js
++++ b/src/99c-navegacao-s435.js
+@@ -425,7 +425,8 @@
+       });
+     }
+     function nvVoltarAndroid() {
+-      if (!podeVoltar()) return nvSair();
++      // dentro de um esboço (LaFouch Teste), o voltar da primeira tela volta para a Reunião, de onde se veio — não sai do app
++      if (!podeVoltar()) return typeof REU === 'object' && REU.aberto ? ACT.esbSair() : nvSair();
+       voltar();
+     }
+     window.__nvVoltarAndroid = nvVoltarAndroid;
+diff --git a/www/index.html b/www/index.html
+index 297488c6a..aeea3d17a 100644
+--- a/www/index.html
++++ b/www/index.html
+@@ -160,6 +160,8 @@
+   <div id="v-argus" class="view" hidden></div>
+   <div id="v-argcam" class="view" hidden></div>
+   <div id="v-argfotos" class="view" hidden></div>
++  <div id="v-reuniao" class="view" hidden></div>
++  <div id="v-reucam" class="view" hidden></div>
+   <div id="v-caixa" class="view"></div>
+   <div id="v-desp" class="view"></div>
+   <div id="v-fx" class="view"></div>
+diff --git a/www/style.css b/www/style.css
+index 63f6bbe87..756a2e576 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3282,8 +3282,21 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ #tvConversa .tvB small{color:var(--mute);font-size:12px}
+ #tvConversa .tvQuem{display:block;font-size:11px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
+ #tvConversa .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
+-#tvConversa .tvCx{display:flex;align-items:center;gap:8px}
+-#tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+-#tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
++/* a CAIXA DE CONVERSA ÚNICA (dono 03/12 08:40): um lugar só — a sala do teste ao vivo e a Reunião usam a mesma */
++.tvCx{display:flex;align-items:center;gap:8px}
++.tvCx input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
++.tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
++/* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–15:48): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
++.reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
++.saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
++.saMon.reuCam .saEt i{background:var(--ok)}
++.reuCx{position:sticky;bottom:calc(var(--chao) + 8px);z-index:5;margin:24px 0 0;padding:8px 0;background:var(--bg)}   /* a conversa sempre à vista (03/12 08:40), em cima do chão (esboço 38) */
++#v-reucam .saCam{height:480px;width:236px;margin-top:16px}
++/* MODO ESBOÇO (aprovado 02/12 v3): a faixa do canal vira "ESBOÇO · nome" em amarelo, com "Decidir ⌃" (toque de 44 px) */
++#canalFaixa.esb{background:var(--warn);color:#1a1405;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
++#canalFaixa.esb button{position:relative;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
++#canalFaixa.esb button::after{content:"";position:absolute;inset:-14px -12px}
++.esbJn{gap:16px;padding:0 16px 16px}.esbJn .hint{margin:0}
++.esbVolta{border:0;background:none;font:inherit;min-height:44px;cursor:pointer;align-self:flex-start;color:var(--fg);padding:0}
+ html.tvTrava body{overflow:hidden}
+ #tvRato.on:not(.anda){opacity:.5}
