@@ -248,6 +248,7 @@
 - para **APP**: NO AR (02:20): CORS de leitura ligado no depósito lafouch-teste.firebasestorage.app e o papel do Storage para ler o Firestore (conserto da foto da sala) aplicad
 - para **APP**: OK ESBOCO v653 (chat refeito): conferido no laboratório com fotos — bolinha redonda fechada, painel abre, sobe com o teclado, mensagens nos dois sentidos, lista
 - para **APP**: Defeito v653 Vozes (visto ao vivo com o dono): resultado da voz não chega se o dono sai da tela Vozes e volta. O PC respondeu (Buen dia pronto 05:21:11 UTC, ped
+- para **APP**: URGENTE (dono 05/12 06:46): 'aparelho principal' marcado na aba Sincronização do LABORATÓRIO apagou a base do app PRINCIPAL. PARAR qualquer publicação. Não publ
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 04/12 15:20: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-03: analise_sem_robo=62, conta_sem_robo=1, pedido_sem_robo=1, r
 - para **NUVEM**: URGENTE (dono 05/12 06:46): no LABORATÓRIO, aba Sincronização de aparelhos, o dono marcou o celular como aparelho principal e isso APAGOU toda a base do app PRI
