@@ -1,4 +1,4 @@
-# Central Stella · FATIA 2 — Máquinas com dados (ESBOCO 03/12/2026 · esperando a NUVEM e o dono)
+# Central Stella · FATIA 2 — Máquinas com dados (ESBOCO 03/12/2026; atualizado 05/12 com o sinal de vida honesto e o Religar)
 
 Pedido do dono (03/12 10:32): começar a fatia 2. A tela já está aprovada (esboco_central_stella.jpg, parte Máquinas com os retratos e a
 bolinha) e o montável da fatia 1 já tem o lugar (tela vazia). Falta o DADO: o plantão do PC contar o que faz.
@@ -13,9 +13,13 @@ cada um escrever só o que é dele. O mesmo robô na nuvem tem `onde: nuvem`: é
 Os crachás nascem do login do Google que fica no PC (fora do projeto, regra 22) e vencem sozinhos.
 
 ## 2. Onde e o quê (um documento por máquina, sempre substituído — nada cresce)
-`stella/maquinas/{onde}` (onde = `pc` | `nuvem`):
-- `vivo` (hora do servidor) · `fazendo` {robo, o_que ≤ 80, desde} ou nulo · `pausado` (sim/não)
-- `saude` {placa {nome, usado_gb, total_gb}, disco_c_livre_gb, ouvidos (ok/falta), vozes (ok/falta), atualizado (commit curto)}
+`stellaMaquinas/{onde}` (onde = `pc` | `nuvem`; regra no ar no TESTE desde 03/12, ramo da NUVEM):
+- `vivo` (hora do servidor) · `por` (o robô do crachá) · `fazendo` {robo, o_que ≤ 80, desde} ou nulo · `pausado` (sim/não)
+- `saude` — o SINAL DE VIDA HONESTO (dono 05/12, passo 5; o juízo é o de work/stella/central/saude.py, um lugar só):
+  {situacao: esperando | trabalhando | travado | parado, etapa, online (sim/não), atualizado (sim/não), commit (curto), motivo}
+  (≤ 8 chaves, como a regra pede; a placa, o disco, os ouvidos e as vozes entram quando cada um ganhar o fio)
+- A bolinha da Máquina e o raio do escudinho saem do MESMO juízo: verde esperando · amarelo trabalhando, sem internet ou pausado ·
+  vermelho travado ou parado (o app também diz "parado" quando o `vivo` passa de 15 min sem mudar: o PC sumiu)
 - `limite_gratis` {usado_pct} (só na nuvem)
 
 `stella/estudos/{auto}` — o resultado de cada estudo:
@@ -32,9 +36,10 @@ O "Agora" (registro ao vivo, linha por linha) NÃO vai para a nuvem: fica no PC 
 Só o dono (o app com o login dele). As regras: criar/mudar `maquinas/{onde}` só o robô com `onde` igual ao do login; `estudos` só cria,
 ninguém muda nem apaga pelo aparelho.
 
-## 5. Pedidos de longe (Pausar, Conferir as vozes, Saúde)
-Já existe a peça certa no desenho aprovado: `stella/pedidos` (para: argus, acao da lista fechada: `pausar`, `retomar`, `conferir_vozes`,
-`saude`). O plantão lê os pedidos dele, faz e responde em `estado`/`resposta`. Nenhum desses mexe na loja: não pede a digital.
+## 5. Pedidos de longe (Pausar, Retomar, Religar, Conferir as vozes, Saúde)
+Já existe a peça certa no desenho aprovado: `stellaPedidos` (para: argus, acao da lista fechada: `pausar`, `retomar`, `religar`
+(dono 05/12 09:28: religa de longe pelo app — falta a NUVEM pôr na lista), `conferir_vozes`, `saude`). A ponte do plantão põe o
+`religar` na caixa como `pedidos/religar-*.json` — o mesmo pedido do menu do escudinho, atendido pelo escudinho (saude.escudinho_decide). O plantão lê os pedidos dele, faz e responde em `estado`/`resposta`. Nenhum desses mexe na loja: não pede a digital.
 
 ## 6. Quem faz o quê
 - **NUVEM:** as regras e a `stellaPasse` (um crachá por robô com `onde: pc`) (já no plano da central da Stella, agora liberada), o prazo de 30 dias dos estudos.
