@@ -246,20 +246,21 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: MOVIDO (05/12): D:\Argus agora é D:\Stella — central (ex-caixa, 1.208 arq), ferramentas\voz\{aprendizado,qwen-tts,dados\vozes-paraguai}, ferramentas\gesto\LiveP
-- para **ESBOCO**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
-- para **ESBOCO**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
+- para **ESBOCO\20261205-135326-PC.md**: MOVIDO (05/12): D:\Argus agora é D:\Stella — central (ex-caixa, 1.208 arq), ferramentas\voz\{aprendizado,qwen-tts,dados\vozes-paraguai}, ferramentas\gesto\LiveP
+- para **ESBOCO\20261205-140224-PC.md**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
+- para **ESBOCO\20261205-140523-PC.md**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC\20261205-135441-ESBOCO.md**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 14:34 — PC: cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada
 - 05/12 14:05 — PC: escudinho stella.pyw instalado: %LOCALAPPDATA%\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada
 - 05/12 14:02 — PC: casa D:\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado
 - 05/12 13:53 — PC: mudança passos 1-2: escudinho e plantão desligados; D:\Argus → D:\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3
@@ -281,7 +282,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 10:27 — ESBOCO: passo 5 partes 2–4 enviadas (fa4b0fd8c4): plantão com sinal de vida, escudinho religa no travado/a pedido, só a cópia oficial, se atualiza sozinho; provas 33/33, 14/14, 12/12, 7/7. Falta: sessão PC reinstalar o escudinho e testar no Windows.
 - 05/12 10:21 — PC: casa da Stella no PC: Ubuntu igual ao main, node_modules movido, work/argus vazio removido, plantão e escudinho pelo caminho novo (batida ok); 4 provas OK (14/14, 7/7, 12/12, 12/12)
 - 05/12 10:04 — ESBOCO: casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo.
-- 05/12 08:23 — PC: Plantão: provada a causa (não era git preso: o setor stella esperava a pausa; o c92de2c6 veio incompleto) e reiniciado pelo escudinho certo (o aberto era a cópia velha do backup); stella-prova rodou: FALHOU 1/2 por falta do saude.py (prova antes do código)
 - 05/12 07:38 — ESBOCO: S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC.
 - 04/12 02:16 — NUVEM: Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)
 - 04/12 02:09 — APP: v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641

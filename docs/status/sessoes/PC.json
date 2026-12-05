@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796492068.1150167,
+   "r": "cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada"
+  },
+  {
    "t": 1796490328.175488,
    "r": "escudinho stella.pyw instalado: %LOCALAPPDATA%\\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796476887.917705,
    "r": "casa da Stella no PC: Ubuntu igual ao main, node_modules movido, work/argus vazio removido, plantão e escudinho pelo caminho novo (batida ok); 4 provas OK (14/14, 7/7, 12/12, 12/12)"
-  },
-  {
-   "t": 1796469826.9659126,
-   "r": "Plantão: provada a causa (não era git preso: o setor stella esperava a pausa; o c92de2c6 veio incompleto) e reiniciado pelo escudinho certo (o aberto era a cópia velha do backup); stella-prova rodou: FALHOU 1/2 por falta do saude.py (prova antes do código)"
   }
  ],
  "leu": 1796489710.2825296
