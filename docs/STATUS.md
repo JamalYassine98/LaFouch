@@ -251,6 +251,7 @@
 - para **ESBOCO\20261205-140224-PC.md**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
 - para **ESBOCO\20261205-140523-PC.md**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
 - para **ESBOCO\20261205-150417-PC.md**: REDE ESPELHADA no PC (sim do dono 14:50), 05/12 15:01–15:10: (1) rodada esboco-20261205-1728-app-m1 terminou sozinha 15:01:14 (31,8 min, saiu 0, 8 falhas, autop
+- para **ESBOCO\20261205-151049-PC.md**: A Stella nas fotos da rodada 1728 (05/12 15:09–15:10, ~/lafouch 22bcddf9; ~/.argus/escada.json NÃO existe): as 8 rodadas (4 fotos × PC e Groq) voltaram 'degrau:
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261205-135441-ESBOCO.md**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
