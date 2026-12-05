@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "passo 0 da Mesa: retrato do código do laboratório e a família 'laboratório' (esboço)",
- "arquivos": [
-  "work/esbocos/laboratorio-estrutura"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796497181.025507,
+   "r": "Hoje à tarde: parte 1a do Argus PROVADA NO PC (rodada inteira 31,8 min, lista guardada); a Stella OLHOU as fotos reais pelo Groq (4/4, 9 achados) — o PC (Ollama) ajustado para responder a tempo; cérebro na casa da Stella com caderno (C2); conversa no laboratório e sem código (Sala/Mesa: o PC já responde); consertos achados no PC de verdade; D:\\\\Stella com o escudinho stella.pyw; esboço do passo 0 da Mesa esperando o dono."
+  },
   {
    "t": 1796486882.6192794,
    "r": "Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/)."
@@ -40,10 +42,6 @@
   {
    "t": 1796475893.935893,
    "r": "casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo."
-  },
-  {
-   "t": 1796467133.3748937,
-   "r": "S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC."
   }
  ],
  "leu": 1796497151.1689246
