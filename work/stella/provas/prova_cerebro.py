@@ -118,7 +118,7 @@ ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a m
 ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
 # os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
 ok('o pedido leva o nome LaFouch-Stella (o Cloudflare do Groq barrava o nome do Python: 403 1010)', AGENTES and all(a == 'LaFouch-Stella/1.0' for a in AGENTES), str(set(AGENTES)))
-ok('o Ollama recebe contexto de 16 mil (o padrão de 4096 não cabia a foto marcada)', any('"num_ctx": 16384' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
+ok('o Ollama recebe contexto de 8 mil (o padrão de 4096 não cabia a foto) e um teto do que escreve (sem teto passava dos 3 min)', any('"num_ctx": 8192' in p and '"num_predict": 500' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
 # a conversa de verdade no PC (15:23): o PC demorou a carregar e o Groq de visão recusou a pergunta sem imagem no plano grátis
 PERGUNTAS.clear(); _srv_ant2 = S.do_POST; S.do_POST = _conv; MODO_PC_LENTO = None
 os.environ['GROQ_API_KEY'] = 'gsk_mentira'

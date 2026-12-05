@@ -62,7 +62,9 @@ def avisos(hoje=None):
 
 AGENTE = 'LaFouch-Stella/1.0'
 MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; a conversa não espera de novo)
-CONTEXTO_PC = 16384   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — caso real no PC, 05/12 15:09)
+CONTEXTO_PC = 8192   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — PC, 05/12 15:09); 8 mil cabe com folga e
+#   deixa mais camadas na placa de 8 GB (com 16 mil só 25 de 37 couberam e ele escrevia a 11,5 palavras-pedaço/s — PC, 15:34)
+TETO_PC = 500   # o máximo que o modelo do PC escreve por resposta (sem teto ele escrevia 1.000+ pedaços e passava dos 3 min)
 
 
 def _post(url, corpo, cab, tempo=90):
@@ -82,7 +84,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None):
     if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
     try:
         if d['tipo'] == 'ollama':
-            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC},
+            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
                       'think': False, 'keep_alive': MANTEM_PC,   # responde direto (sem 'pensar alto') e o modelo fica na placa entre as perguntas
                       'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
             return r['message']['content'], None
