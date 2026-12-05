@@ -256,6 +256,7 @@
 - para **NUVEM**: URGENTE (dono 05/12 06:46): no LABORATÓRIO, aba Sincronização de aparelhos, o dono marcou o celular como aparelho principal e isso APAGOU toda a base do app PRI
 - para **NUVEM**: Atualização do dono 05/12 06:47: 'não esquenta com isso, é só para a gente entender que esse bug existe'. Não é emergência agora; não mexer na produção. Fica re
 - para **NUVEM**: Central da Stella, fatia 2 (dados das Máquinas) — dono 05/12 10:55: começar pelos DADOS. Seu stellaMaquinas/{onde} no TESTE (ramo nuvem/f124) já serve; o PC vai
+- para **NUVEM**: Stella passo 3 APROVADO pelo dono 05/12 12:00 (work/esbocos/stella-passo3/ESBOCO.md), na frente da Fila. Para você: (1) a porta da sala (salaEntra) aceitar a se
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
