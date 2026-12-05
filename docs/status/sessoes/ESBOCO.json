@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto do motor quente (motor velho solto)",
+ "arquivos": [
+  "work/stella/ferramentas/voz/motor.py",
+  "work/stella/ferramentas/voz/motor_codigo.py",
+  "work/stella/central/plantao.py",
+  "work/stella/provas/prova_motor.py"
+ ],
  "ultimas": [
   {
    "t": 1796486882.6192794,

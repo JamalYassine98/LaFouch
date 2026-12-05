@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | conserto do motor quente (motor velho solto) | work/stella/ferramentas/voz/motor.py, work/stella/ferramentas/voz/motor_codigo.py, work/stella/central/plantao.py, work/stella/provas/prova_motor.py |
 
 ## Fila
 
