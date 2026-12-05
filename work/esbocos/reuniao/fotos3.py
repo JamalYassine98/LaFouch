@@ -36,8 +36,7 @@ CEN = {'aj_hoje': (8881, [('v', 'ajustes'), ('fim',)]),
        'fechada': (8882, [('v', 'reuniao')]),
        'abrir': (8882, [('v', 'reuniao'), ('a', 'reuAbre')]),
        'abrir_menos': (8882, [('v', 'reuniao'), ('a', 'reuAbre'), ('q', 'SITE'), ('q', 'PC')]),
-       'chegando': (8882, [('v', 'reuniao'), ('a', 'reuAbre'), ('q', 'SITE'), ('q', 'PC'), ('abre',), ('chega',)]),
-       'sessao': (8882, [('v', 'reuniao'), ('a', 'tvSessao')])}
+       'chegando': (8882, [('v', 'reuniao'), ('a', 'reuAbre'), ('q', 'SITE'), ('q', 'PC'), ('abre',), ('chega',)])}
 CHEGA = {'ate': '19:33', 'chama': ['ARGUS', 'APP', 'ESBOCO', 'NUVEM'], 'quem': {
     'ARGUS': {'faz': 'chegou', 'tela': 'Início', 'foto': 'reu-cam/argus.jpg', 'ponteiro': {'x': 50, 'y': 40}}}}
 out = {}
@@ -63,5 +62,5 @@ def folha(fs, tit, arq):
     for i, (im, t) in enumerate(zip(ims, tit)):
         x = g + i * (w + g); fol.paste(im, (x, top)); dr.text((x, 24), t, fill=(240, 240, 240), font=fn)
     fol.save(D + '/' + arq, quality=85)
-folha(['aj_hoje', 'aj_prop', 'fechada', 'abrir_menos', 'chegando', 'sessao'],
-      ['HOJE · Ajustes', 'PROPOSTA · sem a linha', 'Reunião fechada', 'Abrir mesa: quem vem', 'Abriu: chegando', 'Entrar como sessão'], 'esboco_abrir_mesa.jpg')
+folha(['aj_hoje', 'aj_prop', 'fechada', 'abrir_menos', 'chegando'],
+      ['HOJE · Ajustes', 'PROPOSTA · sem a linha', 'Reunião fechada', 'Abrir mesa: quem vem', 'Abriu: chegando'], 'esboco_abrir_mesa.jpg')

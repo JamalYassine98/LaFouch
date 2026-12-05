@@ -85,7 +85,7 @@ index 1a1e80c7e..df8874db5 100644
    function ajOrdem() {
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..12c6daa2c
+index 000000000..cde5a1fdf
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
 @@ -0,0 +1,157 @@
@@ -141,7 +141,7 @@ index 000000000..12c6daa2c
 +    h += REU.sala
 +      ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
 +      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: o Argus chama cada um, e quem chega senta aqui com a sua tela.') +
-+        '<div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button><button type="button" class="tvSes" data-act="tvSessao">Entrar como sessão</button></div>';
++        '<div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
 +    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
 +      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
 +    }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
@@ -287,7 +287,7 @@ index dcd5ad3a9..13d71c364 100644
      }
      window.__nvVoltarAndroid = nvVoltarAndroid;
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
-index e26ca289d..024daa027 100644
+index e26ca289d..6283ac30e 100644
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
 @@ -6,7 +6,7 @@
@@ -307,44 +307,29 @@ index e26ca289d..024daa027 100644
      if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
      return 'Desligado';
    }
-@@ -32,20 +33,52 @@
-       '<button type="button" class="go pri" data-act="tvParar">Parar o teste</button>';
-     if (TV.estado === 'desligado') return '<p class="tvTx">' + esc(TV.erro || 'O código ainda não nasceu.') + '</p>' + // o código não nasceu: diz o porquê e o mesmo verbo
-       '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
-+    if (TV.estado === 'sessao') return '<div class="tvEst on"><i class="tvPt"></i>Na mesa como ' + esc(TV.quem) + '</div><p class="tvSub">Até ' + tvHora(TV.vence) + ' · o mesmo app e os mesmos dados do time</p>' +
-+      '<button type="button" class="go" data-act="syncentra">Entrar na sincronização</button><button type="button" class="tvSes" data-act="tvSaiMesa">Sair da mesa</button>';
-     return '<div class="tvEst fim"><i class="tvPt"></i>Teste terminado</div><p class="tvTx">' +
+@@ -36,16 +37,37 @@
        (TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto.' : 'Tudo igual ao aprovado.') + '</p>' +
        '<button type="button" class="go pri" data-act="tvNovo">Novo teste</button>';
    }
-+  // A PORTA DA SESSÃO (Mesa, esboço ESBOCO 05/12 17:4x): no aparelho de uma sessão (ou do Argus no PC), a mesma janela tem, embaixo,
-+  // "Entrar como sessão" (só texto) → etapa com o código que o DONO abriu, quem é, Entrar. A porta é a salaEntra (o crachá da sala,
-+  // 1 h, uma geração por sessão — regra já no ar); o app troca o crachá pelo login (signInWithCustomToken) e guarda só a chave curta,
-+  // nunca senha. Depois, o mesmo "Entrar na sincronização" de sempre: o pedido chega no celular do dono e ELE aprova.
++  // A PORTA DA SESSÃO (Mesa; dono 05/12 18:41: "ferramenta interna"): SEM TELA. O aparelho de uma sessão (ou do Argus no PC) entra
++  // chamando window.__lfMesa.entra(código, quem) — só no LaFouch Teste. A porta é a salaEntra (o crachá da sala, 1 h, uma geração por
++  // sessão — regra já no ar); o app troca o crachá pelo login (signInWithCustomToken) e guarda só a chave curta, nunca senha. Depois,
++  // o mesmo pedido de entrada na sincronização de sempre: chega no celular do dono e ELE aprova.
 +  var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
 +  function tvHora(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-+  function tvSessaoHtml(erro) {
-+    return '' +
-+      '<label class="tvCampo"><span>Código da mesa</span><input class="in" id="tvSesCod" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 números"></label>' +
-+      '<label class="tvCampo"><span>Quem é</span><select class="in" id="tvSesQuem">' + TV_SESSOES.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' +
-+      (erro ? '<p class="tvTx tvErro">' + esc(erro) + '</p>' : '') +
-+      '<button type="button" class="go" data-act="tvSesEntra">Entrar</button>';
-+  }
-+  function tvSessaoEntra() {
-+    var cod = ($('tvSesCod') || {}).value || '', quem = ($('tvSesQuem') || {}).value || '';
-+    if (!/^[0-9]{6}$/.test(cod)) { tvJn.corpo.innerHTML = tvSessaoHtml('O código tem 6 números.'); return; }
++  function tvSessaoEntra(cod, quem) {
++    if (!/^[0-9]{6}$/.test(String(cod)) || TV_SESSOES.indexOf(quem) < 0) return Promise.reject(new Error('código ou sessão inválidos'));
 +    var fn = 'https://southamerica-east1-' + CANAL.nuvem.p + '.cloudfunctions.net/salaEntra';
-+    fetch(fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: cod, sessao: quem }) })
-+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error({ codigo: 'Código errado, vencido ou já usado.', bloqueado: 'Muitas tentativas: espere 10 min.' }[j && j.motivo] || 'A porta não abriu agora.'); return j; }); })
++    return fetch(fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: String(cod), sessao: quem }) })
++      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.motivo) || 'porta'); return j; }); })
 +      .then(function (j) {
 +        return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CANAL.nuvem.k, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: j.token, returnSecureToken: true }) })
 +          .then(function (r) { return r.json(); }).then(function (t) {
 +            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; saveSoon();   // a conta da sessão: sem e-mail, só o crachá
-+            tvPara();   // o código que este aparelho abriu ao tocar na linha fica sem uso e vence sozinho
-+            tvMuda({ estado: 'sessao', codigo: cod, quem: quem, vence: +j.vence || Date.now() + TV_HORA });
++            tvPara(); tvMuda({ estado: 'sessao', codigo: String(cod), quem: quem, vence: +j.vence || Date.now() + TV_HORA });
++            return { ok: true, quem: quem, ate: tvHora(TV.vence) };
 +          });
-+      })
-+      .catch(function (e) { if (tvJn) tvJn.corpo.innerHTML = tvSessaoHtml(e.message); });
++      });
 +  }
    var tvJn = null;
    function tvJanela() {
@@ -362,7 +347,7 @@ index e26ca289d..024daa027 100644
      f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
      f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
      if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
-@@ -102,21 +135,26 @@
+@@ -102,21 +124,26 @@
      if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
      return TV_A;
    }
@@ -402,7 +387,7 @@ index e26ca289d..024daa027 100644
    function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
    var TV_FAZ = {
      aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
-@@ -162,7 +200,7 @@
+@@ -162,7 +189,7 @@
    };
    function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
      var t0 = Date.now(), f = TV_FAZ[o.faz];
@@ -411,7 +396,7 @@ index e26ca289d..024daa027 100644
      var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
      return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
        function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
-@@ -235,6 +273,7 @@
+@@ -235,6 +262,7 @@
          '<button type="button" class="tvFecha" aria-label="Fechar a conversa">' + TV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div>' +
          '<form class="tvCx"><input type="text" maxlength="500" aria-label="Fale com o Claude" placeholder="Fale com o Claude"><button type="submit" class="tvEnv" aria-label="Enviar">' + TV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form></section>';
        c.querySelector('.tvBola').onclick = function () { tvAbreConversa(true); };
@@ -419,7 +404,7 @@ index e26ca289d..024daa027 100644
        c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { tvAbreConversa(false); };
        c.querySelector('form').onsubmit = function (ev) {
          ev.preventDefault(); var i = c.querySelector('input'), t = i.value.trim(); if (!t) return; i.value = '';
-@@ -279,11 +318,11 @@
+@@ -279,11 +307,11 @@
      }).catch(function () {});
    }
    function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
@@ -433,7 +418,7 @@ index e26ca289d..024daa027 100644
        var m = relMotivo(e, 'o código não nasceu');
        if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '', erro: m });
        lfToast(m, 'erro');
-@@ -293,11 +332,11 @@
+@@ -293,11 +321,11 @@
    // no PC e nunca dorme — pela caixa de pedidos da Stella (stellaPedidos, o mesmo caminho da tela Vozes), com o código e a hora em que
    // a sala vence; ele entra sozinho como ARGUS e responde na hora. O código só vai ao pedido (lido pelo crachá do Argus e pelo dono).
    // Sem o login da nuvem do app, nada muda: o laboratório segue como antes; só o Argus não entra sozinho.
@@ -447,21 +432,20 @@ index e26ca289d..024daa027 100644
      return nvToken().then(function (t) {
        return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
          body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
-@@ -308,8 +347,12 @@
+@@ -308,8 +336,11 @@
    }
    document.addEventListener('DOMContentLoaded', function () {
      if (!tvLigado()) return;
 -    ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0) tvNovaSala(); tvJanela(); };
 +    ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0)) tvNovaSala(); tvJanela(); };
      ACT.tvNovo = function () { tvNovaSala(); };
-+    // ENTRAR COMO SESSÃO: a tarefa na janela de baixo, aberta pela Reunião fechada (a porta única)
-+    ACT.tvSessao = function () { if (tvJn) tvJn.fecha(true); tvJn = lfJanela({ titulo: 'Entrar como sessão', cls: 'tvJn', monta: function (c) { c.innerHTML = tvSessaoHtml(); }, aoFechar: function () { tvJn = null; } }); };
-+    ACT.tvSesEntra = tvSessaoEntra;
-+    ACT.tvSaiMesa = function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); };
++    // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
++    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); },
++      sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
      // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
      // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
      ACT.tvCopia = function () {
-@@ -320,5 +363,5 @@
+@@ -320,5 +351,5 @@
        else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
      };
      ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
@@ -482,7 +466,7 @@ index 297488c6a..aeea3d17a 100644
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..cb4ace2fd 100644
+index 63f6bbe87..ec82ccef7 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3142,7 +3142,8 @@ p.cpE{margin:0 0 8px;font-size:14px}
@@ -495,13 +479,11 @@ index 63f6bbe87..cb4ace2fd 100644
  html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
  html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
  .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
-@@ -3206,17 +3207,22 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3206,17 +3207,20 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
  .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
  .tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
-+.tvSes{border:0;background:none;color:var(--fg);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}   /* a porta da sessão: só texto, embaixo */
-+.tvCampo{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;text-align:left;font-size:13px;color:var(--mute)}
-+.tvVolta{align-self:flex-start}.tvErro{color:var(--bad)}
++.tvSes{border:0;background:none;color:var(--fg);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}   /* ação em texto, sem caixa (ex.: "Fechar mesa") */
 +#canalFaixa.tvSesOn{background:var(--ok);color:var(--bg)}
  .tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
  .tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -525,7 +507,7 @@ index 63f6bbe87..cb4ace2fd 100644
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
  @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
  #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
-@@ -3285,5 +3291,35 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3285,5 +3289,35 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  #tvConversa .tvCx{display:flex;align-items:center;gap:8px}
  #tvConversa input{flex:1;min-width:0;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
  #tvConversa .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
