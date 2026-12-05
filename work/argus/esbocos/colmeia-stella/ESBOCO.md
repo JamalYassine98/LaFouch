@@ -40,3 +40,10 @@ Na sala ao vivo, o Claude só vê o app quando roda uma checagem (20 s a 1 min c
 3. Cérebro local + escada ligada à sala.
 4. Caderno + manuais + estudo diário + prova.
 5. Os outros robôs da colmeia entram no mesmo caderno.
+
+## Parte 1b: o Argus entra na sala sozinho (dono 05/12 06:50: "B, porque é o longo prazo")
+A sala avisa o PC pelo MESMO caminho que a voz já usa (stellaPedidos → ponte da Stella), sem caminho novo:
+- **APP**: ao ligar a sala, o app cria `stellaPedidos {para:'argus', acao:'sala_entra', dados:{codigo, vence}}`. Ordem nova `texto`: devolve a tela em texto (título, botões e textos visíveis, campos, erros) em vez da foto. Os erros do app (console/exceções) vão para a sala junto com a resposta da ordem. Precisa de esboço montável antes (ESBOCO faz).
+- **NUVEM**: o crachá do robô `argus` pode chamar `salaEntra` com o código recebido e escrever mensagens `de:'argus'`; o código nunca é gravado fora da sala nem vai para o projeto.
+- **ESBOCO (work/argus)**: a ponte aceita `sala_entra` e liga o **vigia** (thread do plantão): lê a sala de 1 em 1 s; a cada mensagem do dono responde "recebido" e monta o PACOTE (mensagem + tela em texto + erros do app + log do PC + trechos do índice da memória sobre o assunto); quem lê o pacote é a sessão do Claude, numa chamada só (`espera` que volta no segundo em que chega algo). O vigia sai sozinho quando a sala vence ou para.
+- Enquanto o app não publica: nenhum caminho paralelo (nada de colar o código à mão no PC). O vigia é provado com um pedido `sala_entra` de teste no lafouch-teste.
