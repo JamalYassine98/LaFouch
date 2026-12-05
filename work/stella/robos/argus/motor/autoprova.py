@@ -112,3 +112,15 @@ def roda(pw, nav=None, antiga=True):
     P = limpeza.compara(M, B)
     R.append(('limpeza pega as 6 pioras colocadas', len(P) >= 7 and limpeza.compara(B, B) == []))
     return all(v for _, v in R), R
+
+
+if __name__ == '__main__':   # rodar SÓ a autoprova e ver QUAIS provas não foram vistas (05/12: no PC ela falhava sem dizer quais)
+    import time, traceback
+    from playwright.sync_api import sync_playwright
+    t = time.time()
+    with sync_playwright() as pw:
+        try: ok, R = roda(pw, antiga='--completa' in sys.argv)
+        except Exception: traceback.print_exc(); ok, R = False, []
+    for n, v in R: print(('visto      ' if v else 'NÃO VISTO  ') + n)
+    print('AUTOPROVA %s · %d de %d vistas · %.1f min' % ('OK' if ok else 'FALHOU', sum(v for _, v in R), len(R), (time.time() - t) / 60))
+    sys.exit(0 if ok else 1)

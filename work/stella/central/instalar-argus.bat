@@ -28,10 +28,10 @@ rem o icone (um programa Python comum; sem PowerShell e sem mudar variaveis do W
 echo  Instalando as pecas do icone (pystray e Pillow)...
 %PY% -m pip install --user -q pystray pillow
 if errorlevel 1 (echo  A instalacao das pecas do icone falhou. Tire um print e mande para o Claude. & pause & exit /b 1)
-%PY% "%AQUI%icone.pyw" instalar
+%PY% "%AQUI%stella.pyw" instalar
 if errorlevel 1 (echo  O icone nao foi instalado. Tire um print e mande para o Claude. & pause & exit /b 1)
 for /f "delims=" %%w in ('%PY% -c "import sys,os;print(os.path.join(os.path.dirname(sys.executable),'pythonw.exe'))"') do set "PYW=%%w"
-start "" "%PYW%" "%LOCALAPPDATA%\Argus\icone.pyw"
+start "" "%PYW%" "%LOCALAPPDATA%\Stella\stella.pyw"
 echo.
 echo  PRONTO! O icone do Argus (um escudo) apareceu ao lado do relogio.
 echo  Clique com o botao direito nele para Pausar, Continuar ou Conferir o app agora.

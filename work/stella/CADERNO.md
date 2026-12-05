@@ -79,7 +79,7 @@ e avisa "não está no mapa"; toda sessão busca nele antes de propor (regra 2).
 **Passo 2 · O PC avisar que está vivo, de verdade** — FEITO do lado do PC (05/12):
 - O sinal de vida honesto (central/saude.py, um lugar só): vivo, online, atualizado; cada etapa com prazo; passou do prazo = travado,
   mesmo com o coração batendo (o caso de 05/12 de manhã). A busca do código desiste sem internet e conta por quê.
-- O escudinho é **a Stella no PC** (aprovado 10:53, implementado): a cruz na luz com os seis raios na ordem do relógio de seis, cada
+- O escudinho é **a Stella no PC** (aprovado 10:53, implementado; o programa se chama `central/stella.pyw` e mora em %LOCALAPPDATA%\Stella — dono 13:56): a cruz na luz com os seis raios na ordem do relógio de seis, cada
   raio com a cor do seu robô (verde esperando · amarelo trabalhando, sem internet ou pausado · vermelho travado ou parado · apagado =
   ainda sem fio) e o círculo vermelho quando alguém trava (opção C); um clique abre a Central; menu: o estado · uma linha por robô ·
   Abrir a Central · Pausar/Continuar · Religar · Desligar a Stella. Religa sozinho quando o plantão trava ou quando o dono pede

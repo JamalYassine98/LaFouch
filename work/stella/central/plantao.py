@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS NOVO · Fase A5 (aprovada pelo dono 02/12 00:59): o ARGUS DE PLANTÃO no PC do dono. Liga junto com o Windows (o instalador
 # põe o ícone na inicialização) e fica esperando PEDIDOS na caixa de entrada: "confere o app no commit X" (rápida ou completa).
 # Pega o pedido, confere com a força do PC (os olhos em paralelo da fila) e devolve o RESULTADO na mesma caixa. PC desligado ou
-# pausado = o pedido espera. Pausar/continuar: o ícone ao lado do relógio (plantao/icone.pyw) escreve/apaga a pausa na caixa.
+# pausado = o pedido espera. Pausar/continuar: o escudinho ao lado do relógio (central/stella.pyw) escreve/apaga a pausa na caixa.
 #
 # A CAIXA é a Central do PC (casa.pc_central(): D:\Stella\central): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
 # pedido ali, e o dono também (ícone: "Conferir o app agora"). A caixa na NUVEM DE TESTES (aprovada 00:59, para a Sala e o celular)
@@ -130,6 +130,12 @@ def mata(pid, win):   # o plantão desliga o motor que não sai sozinho (um moto
         except OSError: pass
 
 
+def _no_windows(v):   # o motor diz onde roda ('so'); o de antes do conserto não diz: se o processo existe aqui (Linux), é daqui
+    if v.get('so'): return v['so'] == 'nt'
+    try: os.kill(v['pid'], 0); return False
+    except OSError: return bool(shutil.which('taskkill.exe'))
+
+
 def _batida(pasta):   # a batida de um motor vivo (até 15 s), ou None
     try:
         v = json.load(open(os.path.join(pasta, 'vivo')))
@@ -148,7 +154,7 @@ def aposenta(pasta, hoje, log):
     while _batida(pasta) and time.time() - t < 15 + (900 if os.path.exists(os.path.join(pasta, 'fazendo')) else 0): time.sleep(1)
     v = _batida(pasta)
     if v:
-        if v.get('pid'): mata(v['pid'], v.get('so', 'nt' if shutil.which('taskkill.exe') else 'posix') == 'nt')
+        if v.get('pid'): mata(v['pid'], _no_windows(v))
         log.write('motor %s velho (código %s) não saiu: desligado pelo plantão\n' % (nome, v.get('codigo', 'sem código')))
         try: os.remove(os.path.join(pasta, 'vivo'))
         except OSError: pass

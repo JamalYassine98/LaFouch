@@ -192,7 +192,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - Provas antigas que esperavam a letra 1,3× do app passaram para 1× (parte6 14/14; dono 01/12 21:01).
 - A4 ESCOLHA — motor/escolha.py: as telas que mais quebraram vão na frente; a rápida = diferentes + que mais quebraram + 3 que giram.
   Falta: as telas cujo código o commit mexeu (pela cobertura de cada tela).
-- A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), plantao/icone.pyw (ícone ao lado do relógio, Python comum — o de PowerShell foi barrado pelo Kaspersky em 02/12: Pausar · Pausar por
+- A5 PLANTÃO — plantao/plantao.py (no Ubuntu do WSL do PC do dono), central/stella.pyw (o escudinho ao lado do relógio; era icone.pyw, Python comum — o de PowerShell foi barrado pelo Kaspersky em 02/12: Pausar · Pausar por
   1 hora · Continuar · Conferir o app agora · Abrir a caixa · Desligar), plantao/instalar-argus.bat + instalar_wsl.sh (dois cliques).
   ESCUDINHO = PLANTÃO (dono 03/12 19:50): o escudinho é o ÚNICO jeito de ligar o plantão (sobe com o Windows; ao abrir tira
   qualquer outro plantão). Sem janela nenhuma. O wsl.exe do plantão mora num "trabalho" do Windows que fecha com o escudinho:

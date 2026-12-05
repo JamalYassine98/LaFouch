@@ -108,9 +108,9 @@ if S:
                          capture_output=True, text=True, timeout=60, env=dict(amb, ARGUS_CAIXA=CX2), cwd=T)
     caso('13 o plantão deixa o pedido religar para o escudinho', r13.returncode == 0 and os.path.exists(rel))
 
-    # 14 · o ESCUDINHO de verdade (icone.pyw, com o Windows de mentira): religa quando a saúde diz travado e atende o pedido religar
+    # 14 · o ESCUDINHO de verdade (stella.pyw, com o Windows de mentira): religa quando a saúde diz travado e atende o pedido religar
     import types, importlib.util as U
-    ic = U.spec_from_file_location('icone_prova', os.path.join(PL, 'icone.pyw'), loader=importlib.machinery.SourceFileLoader('icone_prova', os.path.join(PL, 'icone.pyw')))
+    ic = U.spec_from_file_location('icone_prova', os.path.join(PL, 'stella.pyw'), loader=importlib.machinery.SourceFileLoader('icone_prova', os.path.join(PL, 'stella.pyw')))
     I = U.module_from_spec(ic); ic.loader.exec_module(I)
     CX3 = os.path.join(T, 'caixa14'); os.makedirs(os.path.join(CX3, 'pedidos'))
     I.CAIXA, I.ESTADO, I.CASA = CX3, os.path.join(CX3, 'estado.json'), T
@@ -148,7 +148,7 @@ if S:
              and json.load(open(_alvo)) == {'vivo': 1} and not [f for f in os.listdir(os.path.dirname(_alvo)) if f.endswith('.tmp')])
     finally: os.replace = _rep
     caso('14b o plantão e o escudinho gravam só pelo saude.grava', 'S.grava(' in open(os.path.join(PL, 'plantao.py'), encoding='utf-8').read()
-         and 'os.replace' not in open(os.path.join(PL, 'icone.pyw'), encoding='utf-8').read().split('def novidades')[0])
+         and 'os.replace' not in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read().split('def novidades')[0])
 
     # 15 · a cópia OFICIAL é uma só (a instalada): qualquer outra não liga o plantão, abre a oficial e anota onde estava
     OF = os.path.join(T, 'oficial'); os.makedirs(OF); I.CASA = OF
@@ -157,21 +157,21 @@ if S:
     caso('15 a cópia do repositório não é a oficial', not I.oficial())
     abriu = []
     caso('15 cópia que não é a oficial = recusa', I.recusa_se_copia(abre=abriu.append) is True)
-    caso('15 a recusa abre a oficial e anota onde a cópia estava', abriu == [os.path.join(OF, 'icone.pyw')]
+    caso('15 a recusa abre a oficial e anota onde a cópia estava', abriu == [os.path.join(OF, 'stella.pyw')]
          and os.path.abspath(I.__file__) in open(os.path.join(OF, 'recusas.txt'), encoding='utf-8').read())
-    I.__file__ = os.path.join(OF, 'icone.pyw'); abriu.clear()
+    I.__file__ = os.path.join(OF, 'stella.pyw'); abriu.clear()
     caso('15 a oficial não se recusa', I.oficial() and I.recusa_se_copia(abre=abriu.append) is False and not abriu)
 
     # 16 · a oficial se atualiza sozinha pelo que o plantão trouxe: nunca código quebrado, nunca no meio de um pedido
     repo = {n: open(PECA(n), 'rb').read() for n in I.PECAS}
-    caso('16 a casa anda junto com o escudinho (os endereços do PC num lugar só)', 'casa.py' in I.PECAS and 'CAIXA = casa.pc_central()' in open(os.path.join(PL, 'icone.pyw'), encoding='utf-8').read())
+    caso('16 a casa anda junto com o escudinho (os endereços do PC num lugar só)', 'casa.py' in I.PECAS and 'CAIXA = casa.pc_central()' in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read())
     ler = lambda n: repo.get(n)
     caso('16 em dia = nada a trocar', I.novidades(ler) == {})
     repo['saude.py'] = repo['saude.py'] + b'\n# versao nova\n'
     caso('16 mudou no repositório = traz a peça nova', list(I.novidades(ler)) == ['saude.py'])
-    quebrado = dict(repo, **{'icone.pyw': b'def x(:\n'})
+    quebrado = dict(repo, **{'stella.pyw': b'def x(:\n'})
     caso('16 código quebrado nunca é instalado', I.novidades(lambda n: quebrado.get(n)) == {})
-    caso('16 faltou uma peça = não troca nada', I.novidades(lambda n: None if n == 'icone.pyw' else repo[n]) == {})
+    caso('16 faltou uma peça = não troca nada', I.novidades(lambda n: None if n == 'stella.pyw' else repo[n]) == {})
     trocou = []
     json.dump(dict(e, vivo=time.time(), fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}), open(I.ESTADO, 'w'))
     caso('16 no meio de um pedido = espera', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is False and not trocou)
@@ -179,6 +179,24 @@ if S:
     caso('16 esperando = troca e se reabre', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is True and trocou == [1]
          and open(os.path.join(OF, 'saude.py'), 'rb').read() == repo['saude.py'])
     caso('16 depois de trocar, está em dia', I.novidades(ler) == {})
+
+    # 16b · o nome é STELLA (dono 05/12 13:56: o escudinho é a Stella no PC): instalar põe stella.pyw em %LOCALAPPDATA%\Stella,
+    #       aposenta a casa antiga (%LOCALAPPDATA%\Argus vai inteira para dentro da nova, nada apagado) e troca o "liga junto"
+    LA = os.path.join(T, 'localappdata'); AD = os.path.join(T, 'appdata'); INI = os.path.join(AD, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup')
+    os.makedirs(os.path.join(LA, 'Argus')); os.makedirs(INI); open(os.path.join(LA, 'Argus', 'icone.pyw'), 'w').write('# o velho')
+    open(os.path.join(INI, 'Argus.pyw'), 'w').write('# liga o velho')
+    _ad = os.environ.get('APPDATA'); os.environ['APPDATA'] = AD
+    _f, _c, _ca = I.__file__, I.CASA, I.CASA_ANTIGA; I.__file__ = os.path.join(PL, 'stella.pyw'); I.CASA = os.path.join(LA, 'Stella'); I.CASA_ANTIGA = os.path.join(LA, 'Argus')
+    try: I.instalar()
+    finally:
+        I.__file__, I.CASA, I.CASA_ANTIGA = _f, _c, _ca
+        if _ad is None: os.environ.pop('APPDATA', None)
+        else: os.environ['APPDATA'] = _ad
+    caso('16b instalar: stella.pyw, saude.py e casa.py em %LOCALAPPDATA%\\Stella', all(os.path.exists(os.path.join(LA, 'Stella', n)) for n in ('stella.pyw', 'saude.py', 'casa.py')))
+    caso('16b a casa antiga vai inteira para dentro da nova (nada apagado) e não abre mais nada', not os.path.exists(os.path.join(LA, 'Argus'))
+         and os.path.exists(os.path.join(LA, 'Stella', 'aposentado-Argus', 'icone.pyw')))
+    caso('16b liga junto com o Windows: só Stella.pyw, apontando para a Stella', sorted(os.listdir(INI)) == ['Stella.pyw']
+         and '"Stella", "stella.pyw"' in open(os.path.join(INI, 'Stella.pyw'), encoding='utf-8').read())
 
     # 17 · o ESCUDINHO DA STELLA aprovado 05/12 10:53: os seis na ordem do relógio de seis, cada um com a cor do seu estado,
     #      círculo vermelho só quando alguém trava (opção C), menu aprovado, um clique abre a Central, Religar = o mesmo pedido de longe
