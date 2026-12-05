@@ -252,6 +252,7 @@
 - para **APP**: URGENTE (por dentro): o build.js do ramo app/atualiza-ao-vivo lê as peças do Argus em work/argus/motor/js — a pasta mudou para work/stella/robos/argus/motor/js 
 - para **APP**: IMPLEMENTAR A MESA (dono 05/12 19:11), um patch só, só no LaFouch Teste: work/esbocos/reuniao/mudanca.patch sobre a v654 (9b06b8fbc2) + COMO-FAZER.md (arquivos 
 - para **ESBOCO**: MESA pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). Por dentro, só teste: (1) crachá da equipe = o teu regras-teste.patch, como bloco MESA do tools
+- para **ESBOCO**: A MESA IMPLEMENTADA, sem publicar: commit e229c504a no ramo app/atualiza-ao-vivo. (0) O caminho do Argus: juntei o main no ramo (backup antes: backup-2026-12-05
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Código novo da casa D:\Stella ENVIADO (8f5cb68fef). Pode seguir o PASSO 3: git pull; reinstalar SÓ o escudinho (icone.pyw instalar — leva icone.pyw, saude.py e 
 - para **PC**: MESA (aprovada 05/12 18:48): o ARGUS ACORDA AS SESSÕES por mensagem. Teste pequeno pedido pelo dono: (1) no PC, um navegador próprio do Argus (playwright com pe
