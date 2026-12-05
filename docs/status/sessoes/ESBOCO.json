@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "S.T.E.L.L.A passo 2: sinal de vida honesto do PC (prova antes)",
+ "agora": "casa da Stella: nossos testes da mudança (sem o Argus lento)",
  "arquivos": [
-  "work/stella/prova_plantao.py"
+  "work/stella"
  ],
  "ultimas": [
   {
@@ -46,5 +46,5 @@
    "r": "janela da Central do Argus arquivada (backup backup-2026-12-03-antes-central-argus-janela)"
   }
  ],
- "leu": 1796472702.8799393
+ "leu": 1796474818.9677374
 }

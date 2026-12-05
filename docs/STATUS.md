@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | S.T.E.L.L.A passo 2: sinal de vida honesto do PC (prova antes) | work/stella/prova_plantao.py |
+| ESBOCO | casa da Stella: nossos testes da mudança (sem o Argus lento) | work/stella |
 
 ## Fila
 
