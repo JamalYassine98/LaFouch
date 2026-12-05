@@ -33,3 +33,10 @@ Nenhuma tela, a régua, o banco de erros e o resultado entregue ao app. É um co
 1. `cache.py` + `motor.py`, com o `faz_voz` entregando ao motor e caindo no caminho de hoje se o motor não responder. Prova: tempo do segundo pedido abaixo de 60 s.
 2. A voz de cada robô guardada e as tomadas em lote (medir antes).
 3. Sinal de vida → `stellaMaquinas/pc`. Sai o caminho velho quando o motor estiver provado.
+
+## Quem manda no motor (conserto 05/12 13:08, dono: "vamos consertar esse problema do motor quente")
+- **O defeito:** um motor ligado em 04/12 seguiu vivo depois da mudança da casa (05/12), rodando por um caminho que já não existia e segurando a RAM e as pastas do Qwen. O motor só conferia o próprio código quando chegava um pedido; o plantão aceitava qualquer motor "vivo"; um plantão religado deixava o motor do anterior solto.
+- **A regra, num lugar só:** `ferramentas/voz/motor_codigo.py` dá a identidade do código da voz (impressão dos .py; vazio se a pasta sumiu). O motor e o plantão usam a mesma.
+- **O motor** (`motor.py`): bate `{em, pid, codigo, so}` a cada 5 s e sai SOZINHO, mesmo parado, quando o código dele muda ou some, ou quando o plantão pede (`para`). Nunca no meio de um pedido; o pedido na fila fica para o motor novo.
+- **O plantão** (`central/plantao.py`): só aceita o motor do código de hoje (`motor`); um de outro código é aposentado (`aposenta`: pede que saia, espera 15 s, senão o desliga). A cada volta de 5 min, `confere_motores` faz o mesmo sem esperar pedido de voz.
+- **Trava:** `work/stella/provas/prova_motor.py` (10 casos, processos de verdade; o caso 7 é o defeito de 05/12 e falha no código antigo).

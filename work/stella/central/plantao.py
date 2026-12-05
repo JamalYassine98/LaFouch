@@ -114,25 +114,78 @@ def voz_python():
     return sys.executable
 
 
-MOTORES = {}   # nome -> processo do motor quente (setor_voz/motor.py)
+MOTORES = {}   # nome -> processo do motor quente (ferramentas/voz/motor.py) que ESTE plantão ligou
+
+
+def _motor_codigo():   # a identidade do código do motor: um lugar só (ferramentas/voz/motor_codigo.py), o mesmo que o motor usa
+    import importlib.util as U
+    s = U.spec_from_file_location('motor_codigo', os.path.join(casa.ferramenta('voz'), 'motor_codigo.py')); m = U.module_from_spec(s); s.loader.exec_module(m)
+    return m.codigo(casa.ferramenta('voz'))
+
+
+def mata(pid, win):   # o plantão desliga o motor que não sai sozinho (um motor velho, de antes do conserto de 05/12)
+    if win: subprocess.run(['taskkill.exe', '/PID', str(pid), '/T', '/F'], capture_output=True)
+    else:
+        try: os.kill(pid, 9)
+        except OSError: pass
+
+
+def _batida(pasta):   # a batida de um motor vivo (até 15 s), ou None
+    try:
+        v = json.load(open(os.path.join(pasta, 'vivo')))
+        return v if time.time() - v['em'] < 15 else None
+    except (OSError, ValueError, KeyError): return None
+
+
+def aposenta(pasta, hoje, log):
+    """um motor vivo de OUTRO código (velho, ou deixado por um plantão anterior) recebe o pedido de sair — ele termina o pedido em
+    curso antes; se não sai em 15 s, o plantão o desliga. True = havia um motor velho."""
+    v = _batida(pasta)
+    if not v or v.get('codigo') == hoje: return False
+    nome = os.path.basename(pasta); para = os.path.join(pasta, 'para')
+    open(para, 'w').write(json.dumps({'por': 'plantão', 'codigo_de_hoje': hoje, 'em': time.time()}))
+    t = time.time()
+    while _batida(pasta) and time.time() - t < 15 + (900 if os.path.exists(os.path.join(pasta, 'fazendo')) else 0): time.sleep(1)
+    v = _batida(pasta)
+    if v:
+        if v.get('pid'): mata(v['pid'], v.get('so', 'nt' if shutil.which('taskkill.exe') else 'posix') == 'nt')
+        log.write('motor %s velho (código %s) não saiu: desligado pelo plantão\n' % (nome, v.get('codigo', 'sem código')))
+        try: os.remove(os.path.join(pasta, 'vivo'))
+        except OSError: pass
+    else: log.write('motor %s velho saiu a pedido\n' % nome)
+    try: os.remove(para)
+    except OSError: pass
+    log.flush(); return True
+
+
+def confere_motores(log):   # a cada volta do plantão: nenhum motor de outro código fica vivo segurando a RAM e as pastas
+    raiz = os.path.join(CX, 'motores')
+    if not os.path.isdir(raiz): return
+    hoje = _motor_codigo()
+    for n in sorted(os.listdir(raiz)):
+        if os.path.isdir(os.path.join(raiz, n)): aposenta(os.path.join(raiz, n), hoje, log)
+
 
 def motor(nome, py, cam, log):
     """o MOTOR QUENTE da voz (esboço voz-motor-quente, dono 04/12 02:26): um processo por venv, ligado uma vez e mantido vivo;
-    os modelos ficam na RAM dele. Devolve a pasta do motor, ou None se ele não ligou (o pedido segue pelo caminho de uma vez só)."""
-    pasta = os.path.join(CX, 'motores', nome); vivo = os.path.join(pasta, 'vivo')
-    def ligado():
-        try: return time.time() - json.load(open(vivo))['em'] < 15
-        except (OSError, ValueError, KeyError): return False
-    if ligado(): return pasta
-    os.makedirs(pasta, exist_ok=True)
+    os modelos ficam na RAM dele. Só vale o motor do código de HOJE (conserto 05/12 13:08): um de outro código é aposentado antes.
+    Devolve a pasta do motor, ou None se ele não ligou (o pedido segue pelo caminho de uma vez só)."""
+    pasta = os.path.join(CX, 'motores', nome); hoje = _motor_codigo()
+    v = _batida(pasta)
+    if v and v.get('codigo') == hoje: return pasta
+    os.makedirs(pasta, exist_ok=True); aposenta(pasta, hoje, log)
     pr = MOTORES.get(nome)
+    if pr is not None and pr.poll() is None:   # o processo velho deste plantão está saindo: espera terminar
+        try: pr.wait(15)
+        except subprocess.TimeoutExpired: pr.kill(); pr.wait(5)
     if pr is None or pr.poll() is not None:
-        MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(casa.ferramenta('voz'), 'motor.py')), cam(pasta)],
+        MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(casa.ferramenta('voz'), 'motor.py')), cam(pasta), hoje],
                                          stdout=open(os.path.join(pasta, 'motor.log'), 'a'), stderr=subprocess.STDOUT)
-        log.write('motor %s ligado\n' % nome); log.flush()
+        log.write('motor %s ligado (código %s)\n' % (nome, hoje)); log.flush()
     t = time.time()
     while time.time() - t < 90:
-        if ligado(): return pasta
+        v = _batida(pasta)
+        if v and v.get('codigo') == hoje: return pasta
         if MOTORES[nome].poll() is not None: break
         time.sleep(1)
     log.write('motor %s não ligou: caminho de uma vez só\n' % nome); return None
@@ -301,6 +354,8 @@ if __name__ == '__main__':
             ultima = time.time()
             try: atualiza_argus()
             except Exception as e: print('não atualizei (segue):', e, flush=True)
+            try: confere_motores(sys.stdout)   # motor de outro código (velho ou deixado por outro plantão) não fica vivo
+            except Exception as e: print('não conferi os motores (segue):', e, flush=True)
             if not PONTE:   # a ponte liga DEPOIS da primeira atualização: assim ela nasce sempre com o código novo
                 PONTE.append(1)
                 # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio

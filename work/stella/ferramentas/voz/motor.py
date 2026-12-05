@@ -1,34 +1,37 @@
 """MOTOR QUENTE da voz (esboço voz-motor-quente, dono 04/12 02:23–02:26): um processo só, sempre ligado no PC, que roda a
 MESMA porta.py dentro dele — os modelos (Qwen, Whisper, UTMOS) carregam uma vez e ficam na RAM (cache.py); cada pedido
 leva segundos em vez de minutos. Um motor por venv (o Qwen e o da régua têm venvs próprios), com este mesmo arquivo.
-Uso:  python motor.py <pasta_do_motor>
+Uso:  python motor.py <pasta_do_motor> [codigo]
   pasta/entra/<id>.json = {"pedido": "...pedido.json", "saida": "...pasta"}  →  pasta/sai/<id>.json = {"ok": true} ou {"erro": "..."}
-  pasta/vivo = hora da última volta (o plantão sabe que o motor está ligado); pasta/fazendo = o pedido em curso.
-O código mudou (atualização do plantão)? o motor sai sozinho ANTES do próximo pedido e o plantão o liga de novo com o novo."""
+  pasta/vivo = {em, pid, codigo}: a última batida, o processo e o código que ele roda (o plantão só aceita o código de hoje);
+  pasta/fazendo = o pedido em curso; pasta/para = o plantão pede que ele saia.
+Sai SOZINHO, mesmo parado, quando o código dele muda ou some (motor_codigo.py) ou quando o plantão pede (pasta/para) —
+nunca no meio de um pedido. O plantão liga de novo com o código novo."""
 import os, sys, json, time, glob, traceback, threading
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-import porta   # prepara o caminho das divisões e o HF_HOME do PC
-
-def versao():
-    return max(os.path.getmtime(f) for f in glob.glob(os.path.join(AQUI, '**', '*.py'), recursive=True))
+import porta, motor_codigo   # porta: prepara o caminho das divisões e o HF_HOME do PC
 
 def escreve(arq, dados):
     tmp = arq + '.tmp'; json.dump(dados, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, arq)
 
-def main(pasta):
+def main(pasta, meu=None):
     entra, sai = os.path.join(pasta, 'entra'), os.path.join(pasta, 'sai')
-    os.makedirs(entra, exist_ok=True); os.makedirs(sai, exist_ok=True); v0 = versao()
-    print('motor ligado em %s' % pasta, flush=True)
-    para = threading.Event()
+    os.makedirs(entra, exist_ok=True); os.makedirs(sai, exist_ok=True)
+    meu = meu or motor_codigo.codigo(AQUI)   # o código com que foi ligado
+    print('motor ligado em %s (código %s)' % (pasta, meu), flush=True)
+    para, fazendo = threading.Event(), threading.Event()
+    def deve_sair():
+        return os.path.exists(os.path.join(pasta, 'para')) or motor_codigo.codigo(AQUI) != meu
     def bate():   # o coração bate também durante um pedido longo: o plantão nunca liga um segundo motor por engano
-        while not para.is_set(): escreve(os.path.join(pasta, 'vivo'), {'em': time.time(), 'pid': os.getpid()}); time.sleep(5)
+        while not para.is_set():
+            if not fazendo.is_set() and deve_sair(): para.set(); break
+            escreve(os.path.join(pasta, 'vivo'), {'em': time.time(), 'pid': os.getpid(), 'codigo': meu, 'so': os.name}); time.sleep(5)
     threading.Thread(target=bate, daemon=True).start()
-    while True:
+    while not para.is_set():
         fila = sorted(glob.glob(os.path.join(entra, '*.json')), key=os.path.getmtime)
         if not fila: time.sleep(1); continue
-        if versao() != v0:
-            para.set(); time.sleep(0.5); os.remove(os.path.join(pasta, 'vivo'))
-            print('código novo: o motor sai para religar', flush=True); return 3
+        fazendo.set()
+        if deve_sair(): para.set(); break   # o pedido fica na fila: o motor novo o atende
         j = fila[0]; nome = os.path.basename(j); t = time.time()
         try:
             o = json.load(open(j, encoding='utf-8')); os.remove(j)
@@ -40,6 +43,13 @@ def main(pasta):
         print('%s pronto em %.0f s' % (nome, r['segundos']), flush=True)
         try: os.remove(os.path.join(pasta, 'fazendo'))
         except FileNotFoundError: pass
+        fazendo.clear()
+    try:
+        v = json.load(open(os.path.join(pasta, 'vivo'), encoding='utf-8'))
+        if v.get('pid') == os.getpid(): os.remove(os.path.join(pasta, 'vivo'))   # só apaga a batida que é dele
+    except (OSError, ValueError): pass
+    print('o motor saiu (código mudou, sumiu ou o plantão pediu)', flush=True)
+    return 3
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))
