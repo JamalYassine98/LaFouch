@@ -7,6 +7,8 @@ Desenho para o dono: artefato "Colmeia Stella: o sistema que aprende" (https://c
 - **A Stella é o sistema** (dono 06:41: "é da Stella que nasce o Argus"). Tudo o que é comum mora nela: o cérebro com a escada, o caderno, o índice da memória, o estudo diário e a fila da placa.
 - **Os robôs nascem dela**: cada um é a Stella com uma área e um ajuste próprio. O **Argus** é o de telas, testes e consertos, e trabalha na sala ao vivo. Robô novo já nasce sabendo o que a colmeia sabe.
 
+- **Onde mora (dono 05/12 07:40–07:49)**: "não é Argus setor Stella, é Stella setor Argus". A Stella nasce em **work/stella/** e APONTA para o Argus (work/argus fica onde está: "o Argus, tecnicamente, já está pronto"; renomear 160 arquivos quebraria o PC, o GitHub e a nuvem). A Stella fica com a CENTRAL, o escudinho. O plantão recebe o pedido "stella" como dele (roda work/stella/prova_*.py no PC) e a pausa "só conferências" deixa a Stella passar, como a voz e o gesto (provas leves, sem placa).
+
 ## 2. Por quê (palavras do dono)
 - "Tirar esse gargalo, com novas melhorias ao sistema ao vivo, é o primeiro passo antes de tudo" (o carro híbrido: gasta menos e roda mais rápido).
 - "O Argus mexe e faz tudo e passa tudo em texto, de uma vez, para o Claude analisar."
@@ -26,8 +28,8 @@ Desenho para o dono: artefato "Colmeia Stella: o sistema que aprende" (https://c
 Cada passo começa com a sua prova escrita e só começa quando o anterior estiver provado e com o ok do dono.
 
 **Passo 1 · A Stella saber o que vale** (só lê; nada é mexido)
-- 1.1 O índice da memória — FEITO (work/argus/stella/indice.py; 2.772 trechos; 0,2 s; testado aqui, não no PC).
-- 1.2 Numa busca sobre uma tela, o índice mostra primeiro a linha do mapa (APP-MAPA), que é o que vale; esboço que o mapa não cita aparece com o aviso "não está no mapa". — FEITO 05/12 (prova escrita antes: work/argus/stella/prova_indice.py, 7/7). Achado: sala-argus está na Fila (implementar) mas não no mapa — buraco do mapa, para a super limpeza.
+- 1.1 O índice da memória — FEITO (work/stella/indice.py; 2.772 trechos; 0,2 s; testado aqui, não no PC).
+- 1.2 Numa busca sobre uma tela, o índice mostra primeiro a linha do mapa (APP-MAPA), que é o que vale; esboço que o mapa não cita aparece com o aviso "não está no mapa". — FEITO 05/12 (prova escrita antes: work/stella/prova_indice.py, 7/7). Achado: sala-argus está na Fila (implementar) mas não no mapa — buraco do mapa, para a super limpeza.
 - 1.3 Toda sessão busca no índice antes de propor — FEITO 05/12 (regra 2 do CLAUDE.md). Falta: testar no PC (o índice no Windows/WSL).
 - A limpeza das pastas SAIU daqui: vira a "super limpeza", projeto próprio, depois (dono 07:35).
 
@@ -55,7 +57,7 @@ Cada passo começa com a sua prova escrita e só começa quando o anterior estiv
 - Estudo diário: de dia trabalha e anota; placa livre → pratica (refaz casos sem ver a resposta e confere); madrugada → treina (ajuste leve por robô); manhã → prova (só troca se melhorar; caso ensinado pelo dono nunca piora). Pedido do dono pausa o estudo na hora.
 - Placa dividida (4060 Ti 8 GB + 64 GB de RAM): voz e cérebro revezam pela fila da placa; a troca RAM↔placa precisa ser provada antes (falhou na voz em 04/12).
 
-**Depois**: o escritório do Argus (reforma do dono) · os outros robôs nascendo da Stella · as sessões entrarem sozinhas na sala (dono 07:19: "fica pra depois") · a placa nova (recomendação: RTX 5060 Ti 16 GB; Compras Paraguai 04/12 a partir de US$ 838) · a VOZ (parada pelo dono 07:20: "é enfeite, não é o que precisamos agora": motor quente, "PC desligado" falso, voz que some da tela).
+**Depois**: PENDENTE PARA O ARGUS (dono 05/12 08:00–08:01, "o conferidor sufoca tanto que é ineficiente para os testes"; foco agora é a Stella): liberdade para trabalhar e testar, travas só nas bordas — hoje o vocabulário fechado, o toque pelo nome exato, as mãos que não navegam e o ritmo de 5 min dão falha falsa, telas não alcançadas, rodada lenta (~30 min) e teste cego ao lado · o escritório do Argus (reforma do dono) · os outros robôs nascendo da Stella · as sessões entrarem sozinhas na sala (dono 07:19: "fica pra depois") · a placa nova (recomendação: RTX 5060 Ti 16 GB; Compras Paraguai 04/12 a partir de US$ 838) · a VOZ (parada pelo dono 07:20: "é enfeite, não é o que precisamos agora": motor quente, "PC desligado" falso, voz que some da tela).
 
 ## 5. Os primeiros exercícios do Argus (dono 07:19: "são os exercícios perfeitos")
 Do retrato de hoje, v653 × aprovado:
