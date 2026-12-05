@@ -1,8 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "casa: as fichas de cada robô para a pasta dele (lista antes)",
+ "agora": "robôs: regras comuns num lugar só + identidade de cada robô na pasta dele (dono 12:14)",
  "arquivos": [
-  "work/esbocos/mesa-stella"
+  "work/esbocos/mesa-stella",
+  "work/stella/robos",
+  "docs/APP-MAPA.md"
  ],
  "ultimas": [
   {

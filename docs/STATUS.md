@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | casa: as fichas de cada robô para a pasta dele (lista antes) | work/esbocos/mesa-stella |
+| ESBOCO | robôs: regras comuns num lugar só + identidade de cada robô na pasta dele (dono 12:14) | work/esbocos/mesa-stella, work/stella/robos, docs/APP-MAPA.md |
 | NUVEM | Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste) | functions/sala.js, functions/stella.js, firestore.rules, tools/regras-teste.py |
 
 ## Fila
