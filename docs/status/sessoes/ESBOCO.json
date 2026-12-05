@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo do cano (o vazamento 06:46) para a Mesa compartilhada — só leitura e teste no mundo de teste",
+ "arquivos": [
+  "work/esbocos/mesa-compartilhada"
+ ],
  "ultimas": [
   {
    "t": 1796497181.025507,
@@ -44,5 +46,5 @@
    "r": "casa da Stella ENVIADA (98197f05e6 + 7bd7e2ecc8): tudo em work/stella (robôs, ferramentas, central, memória, provas), esboços em work/esbocos; prova da casa 14/14 na pasta completa; 4 fios esquecidos consertados; casca work/argus vazia apagada aqui. Falta: sessão PC instalar o plantão no lugar novo."
   }
  ],
- "leu": 1796497151.1689246
+ "leu": 1796499572.3651676
 }

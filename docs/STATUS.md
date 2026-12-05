@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | estudo do cano (o vazamento 06:46) para a Mesa compartilhada — só leitura e teste no mundo de teste | work/esbocos/mesa-compartilhada |
 
 ## Fila
 
