@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Central fatia 2 parte 3: a ponte atende pausar/retomar/religar do celular",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/provas/prova_plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796479743.0791013,
+   "r": "Central fatia 2 (dados) pronta do lado do PC (6d2af9d698): ponte conta stellaMaquinas/pc (emulador 12/12) e atende pausar/retomar/religar; provas 70/70. Escudinho da Stella se atualizou SOZINHO no PC (11:03), menu e ícone certos; o clique não abre o app porque o app La Fouch não está instalado no PC (pasta vazia)."
+  },
   {
    "t": 1796479141.6902206,
    "r": "IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática)."
@@ -41,10 +42,6 @@
   {
    "t": 1796342613.1675878,
    "r": "OK ESBOCO v644 (Teste ao vivo parte 2) para o LaFouch Teste. Voz: 61 homens sem 'sh' separados do rioplatense (Common Voice, CC0); espelho paraguaio medindo no PC."
-  },
-  {
-   "t": 1796337888.0408835,
-   "r": "Fila 123: ao_vivo.py no formato da NUVEM (token personalizado → login do teste); respondi as 2 decisões da APP (motor/js como texto, só com CANAL.aoVivo; coleta = base.js + retrato.js). Voz do Argus: espanhol do Paraguai (ll=ʎ, y=ɟʝ), régua ES pela Mochi ES aprovada + melodia de pergunta; Qwen + Chatterbox no PC."
   }
  ],
  "leu": 1796477225.4543636
