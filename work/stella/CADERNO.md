@@ -85,6 +85,12 @@ e avisa "não está no mapa"; toda sessão busca nele antes de propor (regra 2).
   NUVEM: o crachá do argus entra com o código e escreve mensagens `de:'argus'` · ESBOCO: a ponte aceita `sala_entra` e liga o
   vigia (lê a sala de 1 em 1 s, responde "recebido", monta o pacote: mensagem + tela em texto + erros + log do PC + trechos do índice).
 - Junto: as caixas aprovadas "Fale com a Stella…" (Mesa, 03/12 08:40) e "Fale com o Argus…" (sala, 03/12 14:17).
+- **Na frente da Fila da APP** (dono 05/12 11:46): a peça do app deste passo vem antes do app-so-escuro e da Mesa.
+- **Quem nunca dorme é o Argus no PC** (dono 11:50–11:51): ele ouve na hora e responde "recebido"; as sessões do Claude leem o pacote
+  quando acordam (em toda resposta, regra 1c) ou ficam de plantão quando o dono avisa "vou testar". Assim o dono nunca fala sozinho.
+- **Depois, o Conectar sem código para as sessões** (proposta do dono 11:49): ele clica em "Conectar" e as sessões recebem o código
+  sozinhas — a nuvem põe o mesmo código numa caixinha privada do GitHub (variável do repositório: fora dos arquivos e do histórico,
+  só o dono e as sessões leem) e apaga quando a sala fecha. Reaproveita a entrega automática do código ao Argus.
 - Cuidados: PC desligado → o pedido espera e o app diz "Argus ausente" · uma sessão só responde · a tela em texto pode ter preços e
   nomes: só nuvem de testes, PC e Claude · a sala vence em 55 min · o vigia ganha provas · nada de colar código no PC.
 
@@ -137,7 +143,6 @@ não chegam à Central ("view" diz que a tela não existe; "toca" não acha Máq
 ## 9. Em aberto
 - As caixas "Fale com a Stella…/Argus…" são da 112b no mapa ("só com a IA"); no caderno estão no passo 3 (responde o vigia + o
   Claude). Pergunta ao dono: podem vir no passo 3?
-- Os passos 3, 4 e 5 precisam da APP, que faz um item por vez na ordem da Fila. Pergunta ao dono: a Stella passa à frente?
 - A Mesa: o ponto de partida dos seis lugares (hoje o fundo à esquerda; o ícone começa embaixo à esquerda) — elaborar depois.
 
 ## 10. A super limpeza (projeto próprio, depois da Stella)
