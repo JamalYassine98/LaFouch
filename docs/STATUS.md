@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | IMPLEMENTAR o escudinho da Stella aprovado (10:53) | work/stella/central/icone.pyw, work/stella/provas/prova_plantao.py |
 
 ## Fila
 

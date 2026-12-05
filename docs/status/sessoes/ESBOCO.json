@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "IMPLEMENTAR o escudinho da Stella aprovado (10:53)",
+ "arquivos": [
+  "work/stella/central/icone.pyw",
+  "work/stella/provas/prova_plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1796478372.2724776,
