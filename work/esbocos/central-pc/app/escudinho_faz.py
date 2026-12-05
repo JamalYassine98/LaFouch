@@ -13,7 +13,8 @@ def curtos():
 def simbolo(est,px):
     w='3.2' if px<40 else '1.6'
     s='<svg width="%d" height="%d" viewBox="0 0 24 24" fill="none">'%(px,px)
-    s+='<circle cx="12" cy="12" r="5.8" stroke="#e9d9a6" stroke-width="1.5"/><path d="M12 8.7v6.6M9.7 11h4.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>'
+    s+='<circle cx="12" cy="12" r="5.8" stroke="%s" stroke-width="%s"/>'%('#f85149' if 'vermelha' in est else '#e9d9a6', '2.2' if px<40 else '1.5')
+    s+='<path d="M12 8.7v6.6M9.7 11h4.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>'
     s+=''.join(raio(n,7.8,11.8,COR[est[n]],w) for n in range(6))+curtos()+'</svg>'
     return s
 hoje_esc='<svg width="32" height="32" viewBox="0 0 64 64"><polygon points="32,4 58,14 54,40 32,60 10,40 6,14" fill="#4078c8" stroke="#fff" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#fff"/><circle cx="32" cy="32" r="3" fill="#142850"/></svg>'
@@ -40,7 +41,7 @@ h3{font-size:13px;color:#9aa4b0;margin:24px 0 8px;font-weight:600}
 </style></head><body><div class="tela">
 <div class="col"><h2>Hoje</h2><p class="sub">O escudo do Argus. Dois cliques: nada. Só o Argus, e a primeira linha não sabia dizer "travado" (o caso de 05/12).</p>
 <div class="bandeja">ao lado do relógio %s</div><h3>Menu (botão direito)</h3>%s</div>
-<div class="col"><h2>Proposta</h2><p class="sub">O escudinho é <b>a Stella no PC</b>: a cruz na luz aprovada (30/11). <b>Cada raio é um robô</b> (como um relógio de seis: Elia no alto, Argus na base); a cor do raio = o estado dele; quem ainda não nasceu fica apagado até ganhar o fio. A cruz nunca muda de cor. <b>Dois cliques abrem a Central Stella</b> (dono 09:31).</p>
+<div class="col"><h2>Proposta</h2><p class="sub">O escudinho é <b>a Stella no PC</b>: a cruz na luz aprovada (30/11). <b>Cada raio é um robô</b> (como um relógio de seis: Elia no alto, Argus na base); a cor do raio = o estado dele; quem ainda não nasceu fica apagado até ganhar o fio; <b>se alguém trava, o círculo também fica vermelho</b> (opção C, dono 10:50). A cruz nunca muda de cor. <b>Dois cliques abrem a Central Stella</b> (dono 09:31).</p>
 <div class="bandeja">tamanho real: %s 16 px · %s 24 px</div>
 <h3>De perto (hoje só o Argus tem fio)</h3><div class="grande">%s<div>como um relógio de seis: 1 Semp, 2 Titan, 3 Elia no alto,<br>4 Lulinet, 5 Laulinet, 6 Argus na base (verde: esperando)</div></div>
 <h3>Menu (botão direito)</h3>%s
