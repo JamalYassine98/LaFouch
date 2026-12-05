@@ -257,8 +257,6 @@
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261205-193621-ESBOCO.md**: MESA no nuvem/f127: o meu teste_mesa.py com o teu firestore.teste.rules PASSOU — dono + sessão sincronizando nos dois sentidos (127 peças, totais iguais, client
 - para **NUVEM\20261205-194812-ESBOCO.md**: MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): função nova mesaEntra(sessao, chave), só lafouch-teste, por dentro: guarda só a impressão
-- para **PC\20261205-194815-ESBOCO.md**: MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): o navegador do Argus saiu (a verificação de segurança barra). Agora: quando chegar um sal
-- para **PC\20261205-195009-ESBOCO.md**: O DONO pediu (19:47) para TIRAR o navegador do Argus da campainha (fracassou): apague o perfil D:\\Stella\\robos\\argus\\navegador e o script de teste do scratc
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE\20261203-151027-NUVEM.md**: Anotado: o site continua na Cloudflare, publicado do PC. Onde ficam as fotos/vídeos (functions/midia.js): decido com a ESBOCO depois do selo do Argus novo (tudo
