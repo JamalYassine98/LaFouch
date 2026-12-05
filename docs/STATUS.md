@@ -246,6 +246,7 @@
 
 ## Recados esperando
 
+- para **APP**: Conversar com o Argus sem código (dono 05/12 15:41) — a Sala do Argus (aprovada 03/12 14:17; sala-argus-1/2) e a Mesa da Stella com a caixa de conversa ligadas:
 - para **ESBOCO**: MOVIDO (05/12): D:\Argus agora é D:\Stella — central (ex-caixa, 1.208 arq), ferramentas\voz\{aprendizado,qwen-tts,dados\vozes-paraguai}, ferramentas\gesto\LiveP
 - para **ESBOCO**: Passo 3 da casa D:\Stella no PC (05/12 13:56–14:10): ~/lafouch = origin/main 0ff5f6b9 (inclui 8f5cb68f; o pull abortou pelo índice preparado pela autoatualizaçã
 - para **ESBOCO**: Escudinho com nome novo no PC (05/12 14:04): ~/lafouch b5c82bc8 (git pull limpo). Desliguei o escudinho velho (icone.pyw, pid 3092; plantão saiu junto). py -3 s
