@@ -1,6 +1,6 @@
   // ===== TESTE AO VIVO NO CELULAR (esboço ESBOCO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
   // SÓ no "LaFouch Teste" (CANAL.aoVivo, decidido no src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
-  // O dono toca em Ajustes › "Testar com o Claude": nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
+  // O dono toca em Ajustes › "Ligar laboratório" (antes "Testar com o Claude"; dono 05/12 12:00): nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
   // diferente. Um estado só (TV), uma janela só e a MESMA faixa do canal ("TESTE · vNNN") mostrando o que está acontecendo.
   // A SALA (contrato: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA"): salas/{código} no Firestore de teste,
@@ -39,7 +39,7 @@
   var tvJn = null;
   function tvJanela() {
     if (tvJn) { tvJn.corpo.innerHTML = tvCorpo(); return; }
-    tvJn = lfJanela({ titulo: 'Testar com o Claude', cls: 'tvJn', monta: function (c) { c.innerHTML = tvCorpo(); }, aoFechar: function () { tvJn = null; } });
+    tvJn = lfJanela({ titulo: 'Ligar laboratório', cls: 'tvJn', monta: function (c) { c.innerHTML = tvCorpo(); }, aoFechar: function () { tvJn = null; } });
   }
   // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela, durante o teste, abre a janela (para parar)
   function tvFaixa() {
@@ -280,14 +280,28 @@
   }
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
   function tvNovaSala() {
-    var velho = TV.codigo, cod = tvCodigo();
+    var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
     tvPara(); tvLido = {}; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
-    tvMuda({ estado: 'esperando', codigo: cod, vence: Date.now() + 55 * 60000, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
-    return tvCriaSala(cod).then(tvAnda, function (e) {
+    tvMuda({ estado: 'esperando', codigo: cod, vence: vence, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
+    return tvCriaSala(cod).then(function (x) { tvAvisaArgus(cod, vence); return tvAnda(x); }, function (e) {
       var m = relMotivo(e, 'o código não nasceu');
       if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '', erro: m });
       lfToast(m, 'erro');
     });
+  }
+  // STELLA PASSO 3 (dono 05/12 12:00, work/esbocos/stella-passo3/): ao ligar o laboratório, o app avisa o ARGUS — o vigia que mora
+  // no PC e nunca dorme — pela caixa de pedidos da Stella (stellaPedidos, o mesmo caminho da tela Vozes), com o código e a hora em que
+  // a sala vence; ele entra sozinho como ARGUS e responde na hora. O código só vai ao pedido (lido pelo crachá do Argus e pelo dono).
+  // Sem o login da nuvem do app, nada muda: o laboratório segue como antes; só o Argus não entra sozinho.
+  function tvAvisaArgus(cod, vence) {
+    if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(false);
+    var id = 'sala' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
+    var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'sala_entra' }, ordem: { stringValue: 'o laboratório ligou: entre na sala' },
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { codigo: { stringValue: cod }, vence: { timestampValue: new Date(vence).toISOString() } } } } };
+    return nvToken().then(function (t) {
+      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+        body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
+    }).then(function (r) { return !!(r && r.ok); }, function () { return false; });
   }
   function tvCopiaVelho(txt) { // o jeito antigo (WebView sem a área de transferência nova)
     try { var c = document.createElement('textarea'); c.value = txt; c.setAttribute('readonly', ''); c.style.position = 'fixed'; c.style.opacity = '0'; document.body.appendChild(c); c.select(); var r = document.execCommand('copy'); c.remove(); return r; } catch (e) { return false; }

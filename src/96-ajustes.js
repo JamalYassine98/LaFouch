@@ -133,7 +133,7 @@
       seg: { t: 'Segurança', r: S.bioOn ? 'Biometria' : pinAtivo() ? 'PIN' : 'Desligada', h: segH },
       av: { t: 'Sons e avisos', r: av.q ? 'Silêncio ligado' : 'Ligados', h: achar('avisosCard') + resto },
       sync: sy ? { t: 'Sincronização', r: sy[1], al: sy[0] === 'bad' || sy[0] === 'warn', h: syncCard() } : null,
-      tv: tvLigado() ? { t: 'Testar com o Claude', r: tvResumo(), vai: 'tvTeste', tarefa: true } : null, // só no LaFouch Teste (Fila 123)
+      tv: tvLigado() ? { t: 'Ligar laboratório', r: tvResumo(), vai: 'tvTeste', tarefa: true } : null, // só no LaFouch Teste (Fila 123)
       upd: { t: 'Atualização', r: APK.n && APK.est === 'pronto' ? 'Pronta' : upN ? (um.nome || upN) + ' pronta' : APP_NOME, al: !!upN || (APK.n && APK.est === 'pronto'), h: updCard() },
       bk: S.nuvem && S.nuvem.rt && typeof nuvemEnxutaHtml === 'function' ? nuvemEnxutaHtml() : { t: 'Cópias e nuvem', r: bkd < 0 ? 'Nenhuma cópia' : bkd === 0 ? 'Hoje' : 'Há ' + bkd + (bkd === 1 ? ' dia' : ' dias'), al: bkd < 0 || bkd > 7, h: backupHtml().replace(/<\/section>$/, nv + '</section>') }
     };

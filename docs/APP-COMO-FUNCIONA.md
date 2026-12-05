@@ -184,6 +184,10 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - `src/97x-abas-grupos-s236.js` (`gaAbas`, depois de cada `render`): fileira `.pcSeg.gaSeg` no topo de telas irmãs, trocando entre elas com `setView`: Dinheiro = `caixa` · `desp` · `fx`; Vendas = `dia` · `hist` · `dash`; Site = `ped` · `onl`. Fica depois do `.top` da tela (ou no começo, se a tela não tem `.top`). Some no modo cliente. Para juntar outra tela a um grupo: acrescentar em `GA_GRUPOS`.
 - Nenhuma tela foi removida; os atalhos do Início continuam todos. Sem teste próprio em `tests/run.py` ainda.
 
+## Stella passo 3 — o Argus na sala (aprovado 05/12 12:00; montável work/esbocos/stella-passo3/)
+- A linha de Ajustes e o título da janela passam de "Testar com o Claude" para **"Ligar laboratório"** (a família inteira; o mesmo toque).
+- Ao nascer a sala, `tvAvisaArgus(cod, vence)` (`src/nucleo/teste-ao-vivo.js`) cria `stellaPedidos/{id}` com o login do dono, pelo mesmo caminho da tela Vozes: `para:'argus'`, `de:'dono'`, `acao:'sala_entra'`, `ordem`, `estado:'novo'`, `quando` = hora do servidor, `dados:{codigo, vence}` (vence = a mesma hora da sala). O vigia do PC (ESBOCO) entra como ARGUS e responde no chat (o nome em cima, `tvQuem`). Sem o login da nuvem do app, nada é pedido e o laboratório segue como antes.
+
 ## Laboratório para todas as sessões (Fila 125, dono 04/12 01:14; work/argus/esbocos/sala-todas/COMO-FAZER.md)
 - O condutor lê `ordens/` de todas as sessões (`{SESSÃO}-{nnnn}`; as antigas `0001…` valem como sessão ''), ordena por `criada` (hora do servidor) e cumpre UMA por vez; a resposta e a foto levam o MESMO nome da ordem (`respostas/{id}`, `fotos/{id}.jpg`). `tvLido` = as ordens já cumpridas (por nome).
 - O mouse diz "Claude · <SESSÃO>" (`tvRatoNome`); o balão do Claude leva a sessão em cima, pequeno (`tvQuem`, `.tvQuem`). O copiar acrescenta "Vale para todas as sessões." Parar o teste para todas (a sala).
