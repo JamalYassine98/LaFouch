@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto do vigia: número das ordens na regra da sala",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796486882.6192794,
+   "r": "Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/)."
+  },
   {
    "t": 1796483891.5241067,
    "r": "OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista)."
@@ -41,10 +42,6 @@
   {
    "t": 1796467133.3748937,
    "r": "S.T.E.L.L.A passo 1 feito: índice da memória com o mapa primeiro e aviso 'não está no mapa' (prova 7/7, work/argus/stella/); regra 2 do CLAUDE.md: buscar no índice antes de propor. Não testado no PC."
-  },
-  {
-   "t": 1796358831.767848,
-   "r": "04/12 madrugada: Filas 124 e 125 no ar no Teste; 1ª voz pelo celular gerada no PC; laboratório com foto e conversa no app funcionando; 6 defeitos da conversa com a APP; ouvido que aprende dormindo (20/100)."
   }
  ],
  "leu": 1796486876.2530928
