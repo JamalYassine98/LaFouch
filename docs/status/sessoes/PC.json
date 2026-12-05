@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "conferir a troca sozinha do escudinho (9f7db3c3)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796479482.7063868,
+   "r": "escudinho 9f7db3c3 trocou sozinho às 11:03 (arquivos = main, plantão religou, batida ok); ícone e menu conferidos pelo código; foto real e clique não testados (falta ligar o controle da tela no PC); app La Fouch não instalado no PC (pasta vazia)"
+  },
   {
    "t": 1796478018.3909132,
    "r": "escudinho novo fa4b0fd8: instalado (com saude.py), estado.json completo, prova_plantao 33/33, stella-teste PROVAS OK, religar ok (pid novo, feitos/), cópia do repo recusada; 10 cópias de icone.pyw listadas, nada apagado"
