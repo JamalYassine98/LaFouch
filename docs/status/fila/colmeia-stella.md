@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-Colmeia Stella: Argus na sala (mãos e olhos, pacote em texto), conhecimento base (memória+índice), escada PC→Opus, caderno comum, estudo diário. work/argus/esbocos/colmeia-stella/ESBOCO.md
+APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
+work/argus/esbocos/colmeia-stella/ESBOCO.md
