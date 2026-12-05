@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | Stella passo 3: Ligar laboratório + aviso ao Argus (sala_entra) | src/96-ajustes.js, src/nucleo/teste-ao-vivo.js, docs/APP-COMO-FUNCIONA.md |
 | ESBOCO | casa: as fichas de cada robô para a pasta dele (lista antes) | work/esbocos/mesa-stella |
 | NUVEM | Stella passo 3: ARGUS na sala + ações sala_entra/religar (só teste) | functions/sala.js, functions/stella.js, firestore.rules, tools/regras-teste.py |
 
@@ -259,6 +258,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 12:13 — APP: Stella passo 3 implementado (7a6a823f, sem publicar): Ligar laboratório + sala_entra para o Argus; espera NUVEM (sala_entra) e OK ESBOCO
 - 05/12 12:08 — ESBOCO: Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP.
 - 05/12 11:44 — ESBOCO: Caderno da Stella reescrito limpo em work/stella/CADERNO.md (uma versão só, sem emendas). Laboratório 11:24–11:43: Vozes em 'procurando o PC…' (app sem login da Nuvem do app?), mãos não chegam à Central, dono preso na Stella — anotados como exercícios 10–12.
 - 05/12 11:09 — ESBOCO: Central fatia 2 (dados) pronta do lado do PC (6d2af9d698): ponte conta stellaMaquinas/pc (emulador 12/12) e atende pausar/retomar/religar; provas 70/70. Escudinho da Stella se atualizou SOZINHO no PC (11:03), menu e ícone certos; o clique não abre o app porque o app La Fouch não está instalado no PC (pasta vazia).
@@ -283,4 +283,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 04/12 00:04 — APP: v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641
 - 03/12 23:56 — PC: LaFouch-Teste-647.apk na release apk (sim do dono); oficial segue no 524
 - 03/12 23:53 — ESBOCO: 03/12 noite: Teste ao vivo · copiar aprovado (v646 publicada pela APP); sala OK; APK Teste 647 montado no PC (instalar para a foto). Voz: ferramenta em divisões, banco de erros + medidas + aprende.py (VOZ.bat); timbre do Argus decidido (argus.wav); Qwen clonando passou naturalidade 4,0; falta a medida do S relativa à própria voz.
-- 03/12 23:48 — PC: APK LaFouch-Teste-647 montado (35081ffe6), SHA1 D4:73:...:62:E9 à APP; em C:\Users\jamal\LaFouch-apks

@@ -1,12 +1,12 @@
 {
  "nome": "APP",
- "agora": "Stella passo 3: Ligar laboratório + aviso ao Argus (sala_entra)",
- "arquivos": [
-  "src/96-ajustes.js",
-  "src/nucleo/teste-ao-vivo.js",
-  "docs/APP-COMO-FUNCIONA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796483580.7211277,
+   "r": "Stella passo 3 implementado (7a6a823f, sem publicar): Ligar laboratório + sala_entra para o Argus; espera NUVEM (sala_entra) e OK ESBOCO"
+  },
   {
    "t": 1796360960.5066748,
    "r": "v653 (5.72.0) publicada SÓ no LaFouch Teste (97d0906da): chat do laboratório refeito; oficial segue v641"
@@ -42,10 +42,6 @@
   {
    "t": 1796343098.5973234,
    "r": "v644 (5.63.0) publicada SÓ no LaFouch Teste (01466d4ed, run 47233600765): Teste ao vivo parte 2 (sala + condutor); oficial segue v641; foto (PixelCopy) espera o APK novo"
-  },
-  {
-   "t": 1796341682.965109,
-   "r": "Fila 123 parte 2 pronta (v644, 80f9eef80): sala + condutor provados no emulador; espera OK ESBOCO para publicar no Teste"
   }
  ],
  "leu": 1796355306.329449
