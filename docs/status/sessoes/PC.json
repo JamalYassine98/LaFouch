@@ -1,8 +1,12 @@
 {
  "nome": "PC",
- "agora": "Stella olha as 4 fotos de novo (conserto 4bde64c522)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796495685.72077,
+   "r": "Stella nas 4 fotos de novo: Groq 4/4 respondeu (9 achados); PC 0/4 por tempo (qwen3 pensa 1000+ tokens a 11,5 t/s, só 25/37 camadas na placa) — causa provada, recado à ESBOCO; código não mexido"
+  },
   {
    "t": 1796494254.5027494,
    "r": "Stella nas fotos: 0/8 respostas — Ollama sem contexto (4096 < 4246 tokens, falta num_ctx) e Groq 403 1010 (Cloudflare barra o User-Agent do Python); causas provadas, código não mexido"
@@ -38,10 +42,6 @@
   {
    "t": 1796484438.021356,
    "r": "diagnóstico das melhorias do Argus (só leitura): só 3 conferências de verdade na caixa do PC (todas app rápida, 02–03/12), as 3 caíram (StopIteration na autoprova; 2× sem ffmpeg no vídeo do relatório); a caixa não guarda a lista das falhas nem a etapa 'não alcançada', e ninguém marcou falsas; toques 17,2 min = maior etapa"
-  },
-  {
-   "t": 1796484303.6795578,
-   "r": "retrato de D:\\Argus para a mudança a D:\\Stella (só leitura, nada mexido): caixa 189 MB/1.212 arq, ferramentas 12 GB, vozes-paraguai 461 MB; apontam para D:\\Argus: plantao.json, icone.pyw oficial, plantao.py (ferramentas), gesto/porta.py, voz/lugares.py, VOZ.bat/VOZ.py, instalar-argus.bat; D: 522 GB livres"
   }
  ],
  "leu": 1796494888.802558
