@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+# Diagnóstico da MESA no lafouch-teste (NUVEM, 06/12): SÓ LÊ. Mostra os pedidos sala_entra que ainda valem, a sala de cada um,
+# os marcos da stellaMesa e a presença ao vivo. O código da sala aparece mascarado (só os 2 últimos números).
+import json, os, sys, time, urllib.request
+T = os.environ['GOOGLE_TOKEN']; P = 'lafouch-teste'
+BASE = 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % P
+def pede(url, corpo=None):
+    r = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo else None,
+                               headers={'Authorization': 'Bearer ' + T, 'Content-Type': 'application/json'})
+    try: return json.load(urllib.request.urlopen(r, timeout=20))
+    except urllib.error.HTTPError as e: return {'erro': e.code, 'msg': e.read().decode()[:200]}
+def val(v):
+    if not isinstance(v, dict): return v
+    for k, x in v.items():
+        if k == 'mapValue': return {a: val(b) for a, b in x.get('fields', {}).items()}
+        if k == 'arrayValue': return [val(b) for b in x.get('values', [])]
+        return x
+mask = lambda c: '****' + str(c)[-2:]
+print('agora (UTC):', time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()))
+q = {'structuredQuery': {'from': [{'collectionId': 'stellaPedidos'}], 'where': {'fieldFilter': {'field': {'fieldPath': 'acao'}, 'op': 'EQUAL', 'value': {'stringValue': 'sala_entra'}}}}}
+docs = [d['document'] for d in pede(BASE + ':runQuery', q) if 'document' in d]
+docs.sort(key=lambda d: d.get('createTime', ''))
+print('== pedidos sala_entra (%d no total; os 6 mais novos):' % len(docs))
+codigos = []
+for d in docs[-6:]:
+    f = {k: val(v) for k, v in d.get('fields', {}).items()}; dd = f.get('dados') or {}
+    print('  ', d['name'].split('/')[-1], 'criado', d.get('createTime'), '| para', f.get('para'), '| de', f.get('de'), '| estado', f.get('estado'),
+          '| código', mask(dd.get('codigo', '')), '| vence', dd.get('vence'), '| chama', dd.get('chama'), '| resposta', str(f.get('resposta', ''))[:120])
+    if dd.get('codigo'): codigos.append(dd['codigo'])
+for c in dict.fromkeys(reversed(codigos)):
+    s = pede(BASE + '/salas/' + c)
+    if 'fields' in s:
+        f = {k: val(v) for k, v in s['fields'].items()}
+        print('== sala', mask(c), '| estado', f.get('estado'), '| criada', f.get('criada'), '| vence', f.get('vence'), '| sessoes', f.get('sessoes'), '| uid', str(f.get('uid'))[:6] + '…')
+    else: print('== sala', mask(c), '| NÃO existe', s.get('erro', ''))
+    for col in ('mensagens',):
+        m = pede(BASE + '/salas/' + c + '/' + col + '?pageSize=20')
+        print('   mensagens:', [(x['name'].split('/')[-1], val(x['fields'].get('de')), val(x['fields'].get('sessao')), val(x['fields'].get('pensando'))) for x in m.get('documents', [])])
+mn = pede(BASE + '/stellaMesaNuvem?pageSize=20')
+print('== stellaMesaNuvem (marcos):', [(mask(x['name'].split('/')[-1].split('-')[0]) + '-' + x['name'].split('-')[-1], x.get('createTime')) for x in mn.get('documents', [])] or mn)
+pr = pede('https://%s-default-rtdb.firebaseio.com/presenca.json?access_token=%s' % (P, T))
+print('== presença ao vivo:', pr)

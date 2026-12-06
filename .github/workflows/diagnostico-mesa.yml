@@ -1,0 +1,33 @@
+name: Diagnóstico da mesa (teste, só lê)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  ler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conta
+        id: conta
+        run: |
+          echo "provedor=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['provedor'])")" >> "$GITHUB_OUTPUT"
+          echo "conta=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['conta_publica'])")" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@v2
+        id: auth
+        with:
+          workload_identity_provider: ${{ steps.conta.outputs.provedor }}
+          service_account: ${{ steps.conta.outputs.conta }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/firebase.database,https://www.googleapis.com/auth/userinfo.email
+      - name: Ler (só leitura)
+        env:
+          GOOGLE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/diagnostico-mesa.py
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Erros das funções da mesa (últimas 2 h)
+        run: gcloud logging read 'resource.type="cloud_run_revision" AND (resource.labels.service_name="stellamesa" OR resource.labels.service_name="mesaentra" OR resource.labels.service_name="salaentra") AND timestamp>="'$(date -u -d '-2 hours' +%Y-%m-%dT%H:%M:%SZ)'"' --project lafouch-teste --limit 40 --format='value(timestamp,resource.labels.service_name,severity,textPayload)' || true
+      - name: Trabalho stella-mesa (execuções)
+        run: gcloud run jobs executions list --job stella-mesa --region us-central1 --project lafouch-teste --limit 5 || true
