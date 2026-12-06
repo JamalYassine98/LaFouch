@@ -21,7 +21,6 @@
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
 | NUVEM | B2 publicar no teste → B8 → cotas → gravador (dono 00:43) | database.teste.rules.json |
-| PC | B2 lado do PC (presença ao vivo) + troca da mesa (vigia.respondido_ate) — ramo pc/b2-presenca | work/stella/central/ponte_stella.py, work/stella/central/presenca.mjs |
 
 ## Fila
 
@@ -274,6 +273,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:55 — PC: B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo
 - 06/12 00:48 — ESBOCO: B8 imagem da mesa no ar (stella-argus-mesa, 2m51s de build, sem o dono); minha parte pronta — espero NUVEM (regras + função) para ligar casos e caderno
 - 06/12 00:48 — ESBOCO: gravador parte 3: a leitura do Argus (casos.py, 14/14)
 - 06/12 00:46 — ESBOCO: cotas: caderno único pronto (19/19 + cérebro 38/38); recados NUVEM (stellaCotas + stellaPendencias único) e PC
@@ -298,4 +298,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 20:27 — PC: Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono
 - 05/12 20:23 — APP: Reunião: mesa viva vem da sala (7a23aa5a0, sem publicar); fotos de novo à ESBOCO
 - 05/12 19:35 — PC: Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)
-- 05/12 19:25 — PC: Campainha da Mesa: navegador do Argus montado (perfil D:\Stella\robos\argus\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos
