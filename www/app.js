@@ -449,6 +449,7 @@
         tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
           .then(function () { delete m.indo; tvLista(); }, function () { delete m.indo; m.erro = 1; tvLista(); });
       } });
+    if (typeof reuPip === 'function') reuPip();   // a Reunião é o único lugar que decide a doca (a conversa pode nascer depois do último desenho)
     tvLista();
   }
   function tvAbreConversa(sim) { if (TV_CV) TV_CV.abre(sim); }
