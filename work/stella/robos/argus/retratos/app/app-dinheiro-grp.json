@@ -857,7 +857,7 @@
  "conhecidos": {
   "toques": [
    "botão \"Gerenciar grupo ›\" | a janela não fecha tocando fora",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Dinheiro [grp]\"",
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Dinheiro [grp]\"",
    "janela \"Gerenciar grupo ›\" | com o teclado aberto, o campo fica escondido"
   ],
   "medidor": [
@@ -874,7 +874,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

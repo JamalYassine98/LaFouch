@@ -3594,7 +3594,7 @@
    "botão \"Lote Kazwini Pré-graduados G$ # #\" | depois do toque, “− G$ #” aparece através de “G$ #” (camada sem fundo ou textos encavalados)",
    "botão \"Lote Kazwini Pré-graduados G$ # #\" | depois do toque, “− IVA da venda (#%)” aparece através de “De onde vem o preço G$ #” (camada sem fundo ou textos encavalados)",
    "botão \"Lote Kazwini Pré-graduados G$ # #\" | toques rápidos deixam pela metade (# px)",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Inventário [estoque]\"",
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Inventário [estoque]\"",
    "botão \"Óculos de leitura ## Pré-graduados G$ #\" | abre ali mas não fecha no #º toque (# → # → # px)",
    "botão \"Óculos de leitura ## Pré-graduados G$ #\" | depois de toques rápidos o botão para de responder",
    "botão \"Óculos de leitura Kazwini de acetato mas\" | abre ali mas não fecha no #º toque (# → # → # px)",
@@ -3639,7 +3639,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

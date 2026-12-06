@@ -1007,7 +1007,7 @@
  "lugar_mapa": "Câmbio [fx]",
  "conhecidos": {
   "toques": [
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Câmbio [fx]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Câmbio [fx]\""
   ],
   "medidor": [
    "L# espaço fora de #/#/#/#/# | card fxTop | # px",
@@ -1031,7 +1031,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:24 (tempo de mentira da foto)",
  "atualizado_655": {

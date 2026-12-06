@@ -744,7 +744,7 @@
  "conhecidos": {
   "toques": [
    "botão \"Gerenciar grupo ›\" | a janela não fecha tocando fora",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Peças [grp]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Peças [grp]\""
   ],
   "medidor": [
    "L# texto cortado | Cadastro, estoque e preço de cada peça |",
@@ -764,7 +764,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

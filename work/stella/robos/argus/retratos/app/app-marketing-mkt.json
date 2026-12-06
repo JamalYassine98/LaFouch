@@ -1691,7 +1691,7 @@
  "lugar_mapa": "Marketing [mkt]",
  "conhecidos": {
   "toques": [
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Marketing [mkt]\"",
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Marketing [mkt]\"",
    "janela \"Carrossel\" | com o teclado aberto, o campo fica escondido",
    "janela \"Marca La Fouch · PT e ES\" | com o teclado aberto, o \"Salvar\" fica escondido",
    "janela \"Post\" | com o teclado aberto, o campo fica escondido",
@@ -1761,7 +1761,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

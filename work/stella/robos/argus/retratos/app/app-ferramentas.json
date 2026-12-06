@@ -679,7 +679,7 @@
    "botão \"Calculadora de preço antes de comprar: q\" | o \"›\" promete outra tela, mas abre a janela de baixo: Calculadora de preço",
    "botão \"E se…? dólar, fornecedor, cupom e mais ›\" | faz \"abre a janela de baixo: E se…?\"; o retrato diz \"abre tela por cima: (sem título)\"",
    "botão \"E se…? dólar, fornecedor, cupom e mais ›\" | o \"›\" promete outra tela, mas abre a janela de baixo: E se…?",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Ferramentas [dash]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Ferramentas [dash]\""
   ],
   "medidor": [
    "L# espaço fora de #/#/#/#/# | DIV | # px",
@@ -698,7 +698,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

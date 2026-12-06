@@ -1965,7 +1965,7 @@
    "botão \"#× YS# C# · Verde V-# · #/# às #\" | abre ali mas não fecha no #º toque (# → # → # px)",
    "botão \"#× YS# C# · Verde V-# · #/# às #\" | depois de toques rápidos o botão para de responder",
    "botão \"Dias anteriores no Histórico ›\" | o voltar não volta ao mesmo ponto (rolagem # → #)",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Dashboard [dia]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Dashboard [dia]\""
   ],
   "medidor": [
    "L# espaço fora de #/#/#/#/# | dHdS | # px",
@@ -1997,7 +1997,8 @@
   "tempo": [
    "muda sozinha"
   ],
-  "android_nota": "01/12: regravado da rodada do Android de 01/12 (v642, 97c0ee49): os 10 de 29/11 eram do Início — no main o passo \"Vendido hoje · # venda(s)\" não achava o botão e o Android ficava no Início. Dashboard não muda no ramo: o que o Android acha nele já existia."
+  "android_nota": "01/12: regravado da rodada do Android de 01/12 (v642, 97c0ee49): os 10 de 29/11 eram do Início — no main o passo \"Vendido hoje · # venda(s)\" não achava o botão e o Android ficava no Início. Dashboard não muda no ramo: o que o Android acha nele já existia.",
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

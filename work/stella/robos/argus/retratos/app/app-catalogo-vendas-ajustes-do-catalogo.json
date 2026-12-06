@@ -3735,7 +3735,7 @@
    "botão \"Compartilhar\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
    "botão \"Lote Kazwini G$ #\" | outra coisa está por cima: o dedo pega \"VER COMO Mais vendidos\"",
    "botão \"Modo cliente (iPad da loja)\" | outra coisa está por cima: o dedo pega \"div\"",
-   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"div\"",
+   "botão \"Notificações\" | outra coisa está por cima: o dedo pega \"div\"",
    "botão \"Óculos de leitura ## G$ #\" | outra coisa está por cima: o dedo pega \"Ajustes do catálogo\"",
    "botão \"Óculos de leitura Kazwini de acetato mas\" | outra coisa está por cima: o dedo pega \"Oferta\"",
    "botão \"Óculos de leitura de acetato unissex G$ \" | outra coisa está por cima: o dedo pega \"Encalhada\"",
@@ -3782,7 +3782,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:24 (tempo de mentira da foto)",
  "atualizado_655": {

@@ -721,7 +721,7 @@
   "toques": [
    "botão \"Impressão automática · ligado\" | faz \"abre a janela de baixo: Impressão automática\"; o retrato diz \"abre tela por cima: (sem título)\"",
    "botão \"Impressão automática · ligado\" | o \"⌄\" abre ali, mas abre a janela de baixo: Impressão automática",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pedidos online [ped]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pedidos online [ped]\""
   ],
   "medidor": [
    "L# espaço fora de #/#/#/#/# | lfVazio | # px",
@@ -737,7 +737,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {
