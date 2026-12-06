@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8: imagem leve da mesa + conserto do sobe.sh",
- "arquivos": [
-  "work/stella/robos/argus/nuvem/"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796526122.6243181,
+   "r": "B8: imagem leve da mesa pronta (sobe_mesa.sh, sem subir; contexto 121 MB, prova 11/11 de dentro dele); sobe.sh consertado (caminho quebrado desde a mudança para work/stella)"
+  },
   {
    "t": 1796526027.8156662,
    "r": "B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado"
@@ -40,10 +42,6 @@
   {
    "t": 1796522080.8150845,
    "r": "OK ESBOCO Conversas p1 (APP d05d42f96); Conversas p2 e p3 aprovadas e na Fila"
-  },
-  {
-   "t": 1796519659.1298754,
-   "r": "Mesa parte 3: mãos 18/18, aparelho 11/11, câmera 12/12 (CAMERA.md; recados NUVEM e APP); numeração das ordens depois da faxina (ao_vivo + vigia)"
   }
  ],
  "leu": 1796526021.9870954
