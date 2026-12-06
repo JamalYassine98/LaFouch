@@ -124,3 +124,10 @@ O COMBINADO (um lugar só para NUVEM e PC): Firestore salas/<cód>/mensagens/ARG
 pensando:true, em} escrito pela função que liga o trabalho (o Argus o troca com PATCH: texto, pensando=false, em) · Realtime Database
 (env ARGUS_RTDB no trabalho): presenca/pc (o PC, com onDisconnect) e mesa/<cód> = {saiu:'nuvem', desde:<em da última respondida>}
 (a nuvem grava ao sair; o PC entra com vigia(..., abertura=None, desde=...)). O Argus lê/grava com o login da sala (?auth=<idToken>).
+B8 · chegada mais curta (06/12 00:1x, sem subir): imagem LEVE da mesa (nuvem/Dockerfile.mesa + sobe_mesa.sh → trabalho stella-argus-mesa,
+1 vCPU/2 GiB, 70 min): Python enxuto + só o Chromium sem janela (a imagem do Playwright traz três navegadores) e sem retratos/projetos/
+provas (os arquivos do Argus: 121 MB em vez de 380 MB). Conferido aqui: o contexto montado como no Google roda a prova 11/11 e importa
+tudo o que a mesa usa. O "ligar já ao abrir o laboratório" já vem de graça: o app manda o sala_entra quando o laboratório abre
+(tvNovaSala → tvAvisaArgus), não quando o dono chama — a função da NUVEM só precisa ligar o trabalho nesse pedido. Tempo real: medir.
+Achado: o sobe.sh (imagem grande) estava quebrado desde a mudança para work/stella (caminho fixo ../../.. = work/stella) → agora acha a
+raiz pelo git, como o sobe_mesa.sh.
