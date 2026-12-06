@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "voz: medidas Claude x Argus (62 frases)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md"
+ ],
  "ultimas": [
   {
    "t": 1796568585.2060041,
@@ -44,5 +46,5 @@
    "r": "B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo"
   }
  ],
- "leu": 1796566367.0969656
+ "leu": 1796570625.516909
 }
