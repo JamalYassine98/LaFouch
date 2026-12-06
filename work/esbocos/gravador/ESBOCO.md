@@ -48,3 +48,5 @@ Parte 1 · Parte 2 · Parte 3 · Parte 4 — cada uma com "aprovado". Depois: o 
   dbS/dbV/dobraSeta) e "Quem conserta": Chamar a <SESSÃO> › (o MESMO Chamar da Reunião, aprovado 21:47).
 - Caso resolvido (o erro parou) → o Argus tira da lista; a tela vazia diz "Caso resolvido".
 Fotos sem erro de página (Hoje × Proposta). NÃO testado: aparelho real. O registro e a leitura das sessões não são tela do dono.
+- Dono 00:31: "é exatamente o que precisamos" + PEDIR PELO CHAT: na conversa compartilhada o dono pode pedir o diagnóstico ("Argus,
+  o que houve com a venda?") e o Argus responde ali com a leitura do caso (curta, no jeito dele); o registro completo segue só com as sessões.
