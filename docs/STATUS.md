@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 16:24 — APP: porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android
 - 06/12 15:43 — ESBOCO: inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo).
 - 06/12 15:13 — ESBOCO: voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus).
 - 06/12 13:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
 - 05/12 22:42 — APP: câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)
-- 05/12 22:30 — NUVEM: Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado
