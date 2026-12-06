@@ -1434,5 +1434,17 @@
    "faz": "sai para: Compras [comp]"
   }
  ],
- "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar"
+ "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar",
+ "conhecidos": {
+  "toques": [],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | nvLista | # px",
+   "L# espaço fora de #/#/#/#/# | rbCab | # px",
+   "L# texto cortado | Peça sem custo (lucro errado) · # |",
+   "L# texto cortado | o dólar está #% acima da menor cotação de # dias |"
+  ],
+  "gravado": "06/12/2026 17:04",
+  "modos": [],
+  "prazo": "CONSERTAR DEPOIS DO TESTE ÚNICO — decisão do dono 06/12 16:28 (textos cortados e espaços fora de 8/16/24/32/48 nas telas novas da Stella; o laço da animação da Mesa). Não é aprovação: é dívida com data."
+ }
 }
