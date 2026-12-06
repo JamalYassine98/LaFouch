@@ -1,0 +1,989 @@
+{
+ "id": "app-argus-sala",
+ "tela": "Sala do Argus",
+ "passos": [
+  "()=>window.__LF.setView('mesa')",
+  "()=>window.__LF.ACT.msVer('argus')"
+ ],
+ "cenario": "normal",
+ "data": "2026-11-24T15:00:00-03:00",
+ "aparelho": "Xiaomi 13T (dono)",
+ "aprovacao": "03/12 14:17 · APROVADA a Sala do Argus no celular",
+ "temas": {
+  "escuro": {
+   "titulo": "Argus [argus]",
+   "pecas": [
+    {
+     "tipo": "texto",
+     "texto": "Stella",
+     "caixa": [
+      24,
+      26,
+      63.5,
+      44
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "‹",
+     "caixa": [
+      24,
+      35.4,
+      4.8,
+      23.2
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Argus",
+     "caixa": [
+      24,
+      66,
+      121.7,
+      32.2
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "28px",
+      "500",
+      "Fraunces",
+      "-0.28px",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "o ao vivo do Argus é só do LaFouch Teste",
+     "caixa": [
+      161.7,
+      73.4,
+      221.3,
+      17.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      124.2,
+      359,
+      4
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "4px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Conferir o app",
+     "caixa": [
+      24,
+      158.2,
+      101.5,
+      31.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "99px",
+     "letra": [
+      "12px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Conferir o site",
+     "caixa": [
+      133.5,
+      158.2,
+      100.9,
+      31.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "99px",
+     "letra": [
+      "12px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Caminho app → site",
+     "caixa": [
+      242.5,
+      158.2,
+      134.2,
+      31.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "99px",
+     "letra": [
+      "12px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      207.6,
+      359,
+      468.4
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(8, 20, 38)",
+     "borda": "1px rgb(22, 48, 77) / 0px rgb(230, 240, 251)",
+     "raio": "20px 20px 0px 0px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      33,
+      216.6,
+      341,
+      156
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(18, 22, 26)",
+     "borda": "",
+     "raio": "16px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Em repouso",
+     "caixa": [
+      41,
+      331.7,
+      103.4,
+      32.8
+     ],
+     "cor": "rgb(92, 200, 255)",
+     "fundo": "rgba(0, 0, 0, 0.733)",
+     "borda": "1px rgb(92, 200, 255) / 1px rgb(92, 200, 255)",
+     "raio": "99px",
+     "letra": [
+      "13px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Olho 1",
+     "caixa": [
+      41,
+      380.6,
+      325,
+      17.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "400",
+      "Segoe UI",
+      "1.2px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "livre",
+     "caixa": [
+      343.1,
+      380.6,
+      22.9,
+      17.4
+     ],
+     "cor": "rgb(92, 200, 255)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      25,
+      424,
+      108,
+      204
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(13, 17, 23)",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "14px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      65,
+      512,
+      28,
+      28
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z|circle:cx=12,cy=12,r=3",
+      "traco": "1.6px",
+      "cor": "rgb(127, 151, 181)"
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "Olho 8",
+     "caixa": [
+      26,
+      601.6,
+      106,
+      25.4
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgba(7, 11, 18, 0.867)",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      34,
+      610.3,
+      8,
+      8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      139.5,
+      406,
+      128,
+      240
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(13, 17, 23)",
+     "borda": "1px rgb(92, 200, 255) / 1px rgb(92, 200, 255)",
+     "raio": "14px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      189.5,
+      512,
+      28,
+      28
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z|circle:cx=12,cy=12,r=3",
+      "traco": "1.6px",
+      "cor": "rgb(127, 151, 181)"
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "Olho 1",
+     "caixa": [
+      140.5,
+      619.6,
+      126,
+      25.4
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgba(7, 11, 18, 0.867)",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      148.5,
+      628.3,
+      8,
+      8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      274,
+      424,
+      108,
+      204
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(13, 17, 23)",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "14px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      314,
+      512,
+      28,
+      28
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z|circle:cx=12,cy=12,r=3",
+      "traco": "1.6px",
+      "cor": "rgb(127, 151, 181)"
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "Olho 2",
+     "caixa": [
+      275,
+      601.6,
+      106,
+      25.4
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgba(7, 11, 18, 0.867)",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      283,
+      610.3,
+      8,
+      8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      151.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      165.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      179.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      193.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      207.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      221.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      235.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      249.5,
+      654,
+      6,
+      6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(22, 48, 77)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      676,
+      359,
+      58.6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "1px color(srgb 0.168627 0.367059 0.511373) / 1px rgb(22, 48, 77)",
+     "raio": "0px 0px 20px 20px",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Pendências",
+     "caixa": [
+      41,
+      685,
+      77.7,
+      40.6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "1 coisa",
+     "caixa": [
+      41,
+      706.7,
+      77.7,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      173.5,
+      696.3,
+      18,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M6 9l6 6 6-6",
+      "traco": "1.6px",
+      "cor": "rgb(230, 240, 251)"
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "Mesa de trabalho",
+     "caixa": [
+      220,
+      685,
+      115.7,
+      40.6
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ajustes",
+     "caixa": [
+      220,
+      706.7,
+      115.7,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      361.6,
+      694.4,
+      4.4,
+      21.8
+     ],
+     "cor": "rgb(92, 200, 255)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      32,
+      782,
+      20,
+      20
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4",
+      "traco": "1.6px",
+      "cor": "rgb(230, 240, 251)"
+     }
+    },
+    {
+     "tipo": "campo",
+     "texto": "Fale com o Argus…",
+     "caixa": [
+      16,
+      768,
+      319,
+      48
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(4, 10, 21)",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "24px",
+     "letra": [
+      "16px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      301,
+      782,
+      20,
+      20
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
+      "traco": "1.6px",
+      "cor": "rgb(127, 151, 181)"
+     }
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      343,
+      768,
+      48,
+      48
+     ],
+     "cor": "rgb(4, 10, 21)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      357,
+      782,
+      20,
+      20
+     ],
+     "cor": "rgb(4, 10, 21)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M5 12h14M13 6l6 6-6 6",
+      "traco": "1.6px",
+      "cor": "rgb(4, 10, 21)"
+     }
+    }
+   ],
+   "origem": {
+    "setor": "app",
+    "commit": "b958adc85",
+    "esboco": null
+   },
+   "foto": "app-argus-sala_escuro.jpg"
+  }
+ },
+ "versao_app": "5.74.0",
+ "titulo": "Argus [argus]",
+ "ligacoes": [
+  {
+   "i": 0,
+   "nome": "Voltar para Stella",
+   "act": "nvVolta",
+   "id": "",
+   "tag": "button",
+   "sinal": "‹",
+   "aba": -1,
+   "faz": "sai para: Stella [mesa]"
+  },
+  {
+   "i": 1,
+   "nome": "Ampliar o Olho 8",
+   "act": "saOlho",
+   "id": "8",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Olho 8 [argcam]"
+  },
+  {
+   "i": 2,
+   "nome": "Ampliar o Olho 1",
+   "act": "saOlho",
+   "id": "1",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Olho 1 [argcam]"
+  },
+  {
+   "i": 3,
+   "nome": "Ampliar o Olho 2",
+   "act": "saOlho",
+   "id": "2",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Olho 2 [argcam]"
+  },
+  {
+   "i": 4,
+   "nome": "Pendências 1 coisa",
+   "act": "saPend",
+   "id": "",
+   "tag": "button",
+   "sinal": "⌄",
+   "aba": -1,
+   "faz": "abre ali"
+  },
+  {
+   "i": 5,
+   "nome": "Mesa de trabalho Ajustes ›",
+   "act": "view",
+   "id": "ajustes",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Ajustes [ajustes]"
+  },
+  {
+   "i": 6,
+   "nome": "Ver as conversas",
+   "act": "",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "abre tela por cima: "
+  },
+  {
+   "i": 7,
+   "nome": "Falar em vez de escrever",
+   "act": "",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "nada"
+  },
+  {
+   "i": 8,
+   "nome": "Enviar",
+   "act": "",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "não tocado (perigo)"
+  }
+ ],
+ "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar"
+}
