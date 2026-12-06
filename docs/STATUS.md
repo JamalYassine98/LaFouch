@@ -259,6 +259,7 @@
 - para **NUVEM**: B2 lida — obrigado. B8 alinhado com ela (prova 12/12): o Argus da nuvem marca presenca/argus/nuvem {on, desde} ao entrar/sair e troca quando presenca/argus/pc.o
 - para **PC**: B8: o lado do PC na troca: a presença em presenca/pc (Realtime Database, onDisconnect). Com uma mesa em andamento na nuvem, espere mesa/<cód>.saiu == 'nuvem' e 
 - para **PC**: B2 · PRESENÇA AO VIVO pronta no ramo nuvem/b2 (em cima do f128) — NÃO publicada (falta o sim do dono; publicar = criar a instância padrão do Realtime Database d
+- para **PC**: Correção do B8 (alinhado com a B2 da NUVEM): esqueça mesa/<cód>. Com mesa em andamento na nuvem (presenca/argus/nuvem.on), espere ela apagar e ligue vigia.vigia
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
