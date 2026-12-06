@@ -21,7 +21,8 @@ ALVOS = """(p)=>{const v=e=>{const r=e.getBoundingClientRect();return e.offsetPa
   return q.map((e,i)=>({i,nome:(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,80),act:e.dataset.act||e.dataset.vai||''}))
     .filter(t=>n(t.nome).includes(n(p)))}"""
 CLICA = """([p,i])=>{const v=e=>{const r=e.getBoundingClientRect();return e.offsetParent!==null&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight};
-  const e=[...document.querySelectorAll('button,a,[role=button],[data-act],[data-vai]')].filter(v)[i];e.scrollIntoView({block:'center'});e.click()}"""
+  const e=[...document.querySelectorAll('button,a,[role=button],[data-act],[data-vai]')].filter(v)[i];e.scrollIntoView({block:'center'});
+  const r=e.getBoundingClientRect(),q={x:Math.round((r.left+r.width/2)/innerWidth*100),y:Math.round((r.top+r.height/2)/innerHeight*100)};e.click();return q}"""
 
 
 def cerca(contexto, barrados=None):
@@ -51,6 +52,7 @@ class Maos:
     def __init__(self, pagina):
         self.pg = pagina
         self.passos = []   # [(passo, ms)] — o tempo de cada um, para a câmera e para medir
+        self.ponto = {'x': 50, 'y': 50}   # onde o dedo dele tocou por último (% da tela): o ponteiro azul na câmera da Reunião
 
     def _casa(self):
         h = urlparse(self.pg.url).hostname or ''
@@ -76,7 +78,7 @@ class Maos:
         if len(achados) <= qual: raise Recusa('não achei "%s" na tela' % parte)
         a = achados[qual]; m = trava(a)
         if m: raise Recusa('"%s": %s' % (a['nome'], m))
-        self.pg.evaluate(CLICA, [parte, a['i']]); self._anota('toca ' + a['nome'], t)
+        self.ponto = self.pg.evaluate(CLICA, [parte, a['i']]) or self.ponto; self._anota('toca ' + a['nome'], t)
         return a['nome']
 
     def aba(self, nome):   # a barra de baixo, pelo nome (Início, Vender, Peças, Dinheiro, Ajustes)
