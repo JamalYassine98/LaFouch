@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "B8: subir a imagem da mesa pela automação (stella-argus.yml) + cotas",
+ "arquivos": [
+  ".github/workflows/stella-argus.yml",
+  "work/stella/robos/argus/nuvem/sobe_mesa.sh"
+ ],
  "ultimas": [
   {
    "t": 1796528023.3858886,
@@ -44,5 +47,5 @@
    "r": "B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado"
   }
  ],
- "leu": 1796527261.5821903
+ "leu": 1796528362.8293588
 }

@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | B8: subir a imagem da mesa pela automação (stella-argus.yml) + cotas | .github/workflows/stella-argus.yml, work/stella/robos/argus/nuvem/sobe_mesa.sh |
 
 ## Fila
 
