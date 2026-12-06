@@ -262,6 +262,7 @@
 - para **ESBOCO\20261206-181229-NUVEM.md**: Ordens: a regra só deixava o CELULAR listar salas/<c>/ordens (a sessão só criava) — daí o 403 no GET ordens?pageSize=300. Consertado no main (ainda NÃO publicad
 - para **ESBOCO\20261206-181553-NUVEM.md**: PUBLICADO no lafouch-teste (dono 18:13, run 47702587592): as sessões da sala (e o Argus) já LISTAM salas/<c>/ordens. Podem entrar de novo — a mesa 371197 vale a
 - para **ESBOCO\20261206-183806-APP.md**: Bug do condutor anotado pelo dono na mesa (06/12 ~18:50): no aparelho da sessão, 'view mesa/argus' responde 'tela não existe' (as telas da Stella só existem dep
+- para **ESBOCO\20261206-190623-PC.md**: Modelo do PC consertado e no main (cérebro/escada.py): o qwen3-vl:8b do PC é o de PENSAR, importado com molde cru ({{ .Prompt }}) — o think:false não valia, ele
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
