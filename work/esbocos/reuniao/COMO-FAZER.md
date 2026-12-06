@@ -52,3 +52,63 @@ Hoje × Proposta montados do v654; 7 telas sem erro de página (a mesa aberta = 
   falhou/PC fora = ele diz isso (nunca mudo). A conversa da Mesa some no escritório (lá a conversa é com ele) — escolha da ESBOCO.
 - Falta ligar: NUVEM aceitar a ação 'conversa' (recado de 05/12). O PC já responde (ponte, prova_plantao caso 21).
 - Fotos: `fotos4.py` → esboco_escritorio_conversa.jpg (Hoje × Proposta × a conversa). A Reunião refeita com o componente: sem erro.
+
+## Ajuste 05/12 20:2x (conferência das fotos da APP, e229c504a) — a MESA VIVA vem da sala
+Nas fotos da APP a Reunião dizia "mesa fechada" com a sala do laboratório LIGADA (a faixa "CLAUDE TESTANDO"): o esboço só enchia a
+mesa pelo __reuEsboco. Agora a mesa sai da sala (um lugar só): aberta = o código vale (esperando/testando); na mesa = quem entrou
+pela porta (`sessoes` do documento da sala, lido na ronda de 2 s que já existe → TV.sessoes); chamados = S.reuChama (gravado ao
+abrir). `reuSala()` no 97-reuniao-teste.js; __reuEsboco só nas fotos (REU.esboco). Provado: sala testando com ARGUS e ESBOCO →
+"2 na mesa · até 21:10" e 2 câmeras; as 15 telas dos esboços sem erro.
+
+## Esboço 05/12 21:4x — CHAMAR › (um botão só) (espera o dono; substitui o "Copiar chamado" de 21:1x; acordar sozinho encerrado 20:56)
+Na câmera de quem foi marcado e ainda não chegou (reuCamHtml, p.vem): botão "Chamar ›" (data-act reuChama) abaixo de "chamando…":
+copia "Mesa aberta até HH:MM — <NOME>, entre na mesa." (reuChamado; sem código: a sessão entra com a própria chave, tools/mesa.py),
+avisa "Chamado copiado · cole e envie" (lfToast 'ok') e abre a CONVERSA da sessão (window.open no endereço mais novo dela). Sem endereço
+conhecido (ou um que não seja https://claude.ai/code/session_…): o MESMO "Chamar ›" copia e abre a lista de conversas
+(https://claude.ai/code) com o aviso "Chamado copiado · escolha a conversa do <ID>" (dono 21:46: um botão só). Os endereços: CANAL.atualiza +
+'sessoes.json' ({APP: url, …}) — o status monta das assinaturas Claude-Session dos commits (a sessão que renasce assina com o endereço
+novo no 1º commit); publicar junto do teste no Pages (parte 2, por dentro). O apagado do chamado passa do cartão para .saLivre/.saEt —
+o botão fica aceso (44 px). Mesa fechada: "chame cada um pela câmera dele". Prova: fotos5.py → esboco_chamar.jpg (endereço javascript: recusado).
+
+## Esboço 05/12 22:4x — CONVERSAS · PARTE 1: A CAIXA PADRÃO (espera o dono; dono 22:21–22:28: o desenho aprovado das Conversas da
+## Stella, 03/12 09:09 opção A, vira o de TODAS as conversas — Reunião, Sala do Argus e o botão flutuante; a Mesa da Stella é a parte 2)
+- src/nucleo/conversa.js (cvCria): a caixa sai de dentro do painel e mora sozinha: ÍCONE DE CONVERSAS (.cvHist, dois balões) no começo
+  do campo + "Fale com …" + microfone + enviar (48 px). O ícone (ou puxar a caixa para cima) abre a janela "Conversas" (título serifado,
+  alça, fecha no ⌄, puxando para baixo, fora ou Esc): HOJE inteira (a sua fala à direita; a dos outros com o ROSTO e "Nome · 08:40")
+  + ANTES (um ⌄ por dia, com a primeira fala e a data). Tocar no campo NÃO abre mais a conversa: só escreve.
+- PRESA (doca): a sua última fala fica acima da caixa até responderem; a resposta de HOJE vai para o lugar de quem falou (o.fala) —
+  na Reunião, um BALÃO em cima da câmera dele (reuFala → REU.fala, .reuBal, a mesma entrada dos balões da Stella); a sua fala nova tira
+  os balões de antes. Sem lugar (ex.: Sala do Argus, ou quem não está na mesa): a resposta fica acima da caixa, com o rosto.
+- Novas opções do cvCria: quem(m) = o nome, rosto(m) = a foto (img/stella/<robô>.jpg; sem foto = a inicial), fala(m). Sai 'titulo'.
+- CSS: o bloco .cvz inteiro trocado; sai a regra velha .tvB .tvQuem e o bloco "doca" antigo (a caixa dentro do painel).
+Fotos: fotos6.py → esboco_conversas_reuniao.jpg e esboco_conversas_janela.jpg.
+
+## Esboço 05/12 22:5x — CONVERSAS · PARTE 2: A MESA DA STELLA (espera o dono; o desenho aprovado 03/12 08:40–09:09 com a caixa da parte 1)
+- src/89c-sala-argus-conversa.js: rbFala(lista, para, lugar, cv, texto) = UMA fala para um robô (o caminho do escritório do Argus,
+  agora para todos: saEnvia → rbFala(…, 'argus', 'sala')); saPede ganha o lugar ('sala' | 'mesa', a regra da NUVEM já aceita 'mesa').
+  msConversa(): a caixa padrão PRESA na Mesa ("Fale com a Stella…", azul do laboratório); fala-se com quem se chama pelo nome no
+  começo ("Titan, …"); sem nome, com o Argus. Os outros robôs respondem "ainda não conversa" até a 112b (Stella IA) e a regra da NUVEM.
+  msBalao(m)/msPoe: a resposta em BALÃO HOLOGRÁFICO (dono 22:47–22:48: vidro azul-escuro com o fundo desfocado, borda fina que acende,
+  o NOME dele em cima, as letras chegando como a fala ≈ 40/s, um FIO DE LUZ até o retrato no lugar da pontinha; do tamanho do texto,
+  até 208 px, letra 13) em cima do retrato de quem falou, PRESO PELA BASE (cresce para cima com as letras), nunca cobre outro retrato
+  (sobe até ficar livre), se ajeita no quadro seguinte da cena; a sua fala nova tira o balão. Sem 3D: a resposta fica acima da caixa.
+- www/mesa-lab.mjs: fala(id) — QUEM FALA CRESCE (retrato +28%, halo, aro clareando, sobe um pouco, suave) e volta ao terminar;
+  onde(id) — o nome dele na tela (onde o balão nasce).
+- src/89-notificacoes.js: quando a cena nasce, a resposta que esperava vai para o balão (msConversa).
+- cvCria: o.fala é chamado a CADA desenho (idempotente; a tela pode ter sido redesenhada); reuFala só redesenha quando muda.
+Fotos: fotos7.py → esboco_conversas_stella.jpg.
+
+## Esboço 05/12 23:0x — CONVERSAS · PARTE 3: O MODO CONVERSA (espera o dono; pedido 22:19, respostas faladas 22:23, globo 22:31 "gostei")
+- cvCria: o MICROFONE vira o MODO CONVERSA — um toque liga, outro desliga (aria-pressed; "Conversar falando" / "Parar de ouvir").
+  Ligado: SpeechRecognition contínuo (pt-BR, parciais na caixa); quando a frase termina (isFinal) ela vai SOZINHA, mas só se começar
+  com um NOME de quem está na conversa (o.nomes(); sem acento, sem maiúscula, palavra inteira: "Titanic" não chama o Titan); o resto é
+  ignorado (a loja falando em volta). Reabre sozinho quando o aparelho fecha; desliga quando a conversa sai da tela, o app vai para o
+  fundo ou 2 min sem fala. Sem permissão do microfone: aviso de erro e desliga. Aparelho sem reconhecimento: o microfone não aparece.
+- O NÍVEL da voz (getUserMedia + AnalyserNode, só o volume; nada é gravado nem sai do aparelho) vai para o.ouve(0–1, ligado).
+- As respostas que chegam COM O MODO LIGADO são faladas (speechSynthesis pt-BR, a voz do aparelho, grátis); as vozes do Argus e do
+  Claude vêm depois (regra 23).
+- Desenho: borda da caixa acesa em azul + "OUVINDO" em cima (.cvz.ouve); na Stella, o GLOBO pulsa: www/mesa-lab.mjs ouve(n, ligado) —
+  a aura e o anel de luz (.msAura) acompanham o globo como o botão dele; reduzir movimento = brilho fixo.
+- nomes: Reunião = Claude, Argus, Esboço + as sessões; Sala do Argus = Argus; Stella = os seis robôs + Stella.
+Fotos: fotos8.py → esboco_modo_conversa.jpg (a voz simulada: api.ouvindo(ligado, nível, texto), o mesmo desenho que a voz de verdade chama).
+NÃO testado: microfone, reconhecimento e voz de verdade (o simulador não tem) — conferir no celular do dono.

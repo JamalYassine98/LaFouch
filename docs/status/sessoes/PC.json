@@ -4,6 +4,18 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796513276.8901315,
+   "r": "Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono"
+  },
+  {
+   "t": 1796510116.270072,
+   "r": "Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)"
+  },
+  {
+   "t": 1796509528.9602177,
+   "r": "Campainha da Mesa: navegador do Argus montado (perfil D:\\Stella\\robos\\argus\\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos"
+  },
+  {
    "t": 1796495685.72077,
    "r": "Stella nas 4 fotos de novo: Groq 4/4 respondeu (9 achados); PC 0/4 por tempo (qwen3 pensa 1000+ tokens a 11,5 t/s, só 25/37 camadas na placa) — causa provada, recado à ESBOCO; código não mexido"
   },
@@ -30,19 +42,7 @@
   {
    "t": 1796490149.848001,
    "r": "casa D:\\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado"
-  },
-  {
-   "t": 1796489611.5002313,
-   "r": "mudança passos 1-2: escudinho e plantão desligados; D:\\Argus → D:\\Stella movido (94.422 arq iguais antes/depois); esperando o código novo da ESBOCO para o passo 3"
-  },
-  {
-   "t": 1796486176.657311,
-   "r": "ensaio D:\\Argus→D:\\Stella (só leitura): tabela dos 103 resultados (46 sem mídia, 49 sem robô, 7 Argus, 1 Semp), lista do que aponta para D:\\Argus, venvs ok (só activate/.exe/numba), liveportrait minúsculo funciona; ACHADO: motor quente da voz roda desde 04/12 06:39 do caminho velho work/argus/setor_voz/motor.py (já não existe) e prende qwen-tts\\venv e caixa\\motores\\qwen"
-  },
-  {
-   "t": 1796484438.021356,
-   "r": "diagnóstico das melhorias do Argus (só leitura): só 3 conferências de verdade na caixa do PC (todas app rápida, 02–03/12), as 3 caíram (StopIteration na autoprova; 2× sem ffmpeg no vídeo do relatório); a caixa não guarda a lista das falhas nem a etapa 'não alcançada', e ninguém marcou falsas; toques 17,2 min = maior etapa"
   }
  ],
- "leu": 1796494888.802558
+ "leu": 1796512878.4774787
 }

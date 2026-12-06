@@ -105,7 +105,7 @@ nunca dorme é o Argus no PC: ouve na hora e responde; as sessões leem quando a
 
 **O cérebro ligado** (passo 7, a 1ª parte): a escada (cerebro/escada.py: PC Ollama → Groq grátis; pagos só com o dono), o Argus pede
 pela pede_stella.py (olhar foto, frase, conversa com a ficha dele) e o caderno de lições (cerebro/caderno.py). O GRANDE MOMENTO
-(05/12 15:34, PC): a Stella olhou 4/4 fotos reais pelo Groq, 9 achados. Falta: os vereditos do dono → as primeiras lições.
+(05/12 15:34, PC): a Stella olhou 4/4 fotos reais pelo Groq, 9 achados. Falta: os vereditos do dono → as primeiras lições (dono 19:16: no FINAL, depois de terminar tudo).
 
 ### Agora: A MESA (um patch só; dono 15:44–17:39) — work/esbocos/reuniao · mesa-compartilhada
 O dono, as sessões e o Argus em volta do mesmo LaFouch Teste, com os mesmos dados (a sincronização do app é o cano — provado com dois
@@ -115,6 +115,8 @@ aparelhos no emulador, 05/12 17:0x). Cinco partes; cada uma vira esboço, o dono
    some enquanto a sala vive, sair pela pilha ("‹ de onde veio").
 2. **A porta das sessões** — o crachá da equipe = o login da sala (código do dono, 1 h); NUVEM: regra provada no emulador (fluxo
    completo + 6 travas: nunca se aprova, nunca troca a base, nunca lê fora da mesa); APP: "Entrar como sessão" no laboratório.
+   CHAMAR (dono 20:56): MANUAL — o dono abre a mesa, marca quem vem e diz "vem" a cada sessão; ela entra com a PRÓPRIA chave
+   (fora do chat e do projeto). Acordar sozinho tentado e encerrado (plataforma não junta API + campainha): work/obsoletos/CHAMAR-…
 3. **O aparelho e as MÃOS do Argus** (era o passo 5 "mãos na sala"; ideia do dono 15:27 + a junção da ESBOCO 17:37): as mãos mexem no
    aparelho DELE (o Teste no navegador do PC, entrando pela mesma porta), não no celular do dono — por isso não esperam o vazamento.
    Mãos livres: "volta", "aba" pelo nome, "toca" por parte do nome; travas só nas bordas. RAPIDEZ: medir antes (hoje cada olhada
@@ -164,7 +166,6 @@ Vistos ao vivo em 05/12 11:24–11:43 (v653): (10) dentro da Stella não há com
 
 ## 9. Em aberto (perguntas ao dono)
 - A caixa "Fale com a Stella…" (Mesa da Stella, 03/12 08:40): vem junto da Mesa (como a do Argus) ou depois?
-- O nome "Reunião" (provisório).
 - Passo 0 do laboratório: manter o mesmo pacote byte a byte (opção A)? uma porta só do laboratório no Início?
 - A Mesa da Stella: o ponto de partida dos seis lugares — elaborar depois.
 

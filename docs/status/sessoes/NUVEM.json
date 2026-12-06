@@ -1,12 +1,32 @@
 {
  "nome": "NUVEM",
- "agora": "Mesa: crachá da equipe na sincronização + chama no sala_entra + ação conversa (só teste, por dentro, sem publicar)",
- "arquivos": [
-  "tools/regras-teste.py",
-  "firestore.rules",
-  "functions/stella.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796522387.3002458,
+   "r": "Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada"
+  },
+  {
+   "t": 1796520600.6038485,
+   "r": "Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado"
+  },
+  {
+   "t": 1796519122.3317704,
+   "r": "Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado"
+  },
+  {
+   "t": 1796518350.421807,
+   "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
+  },
+  {
+   "t": 1796515743.1800659,
+   "r": "Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado"
+  },
+  {
+   "t": 1796508966.8285959,
+   "r": "Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono"
+  },
   {
    "t": 1796485438.5915482,
    "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
@@ -22,31 +42,7 @@
   {
    "t": 1796355822.208457,
    "r": "Fila 124: Storage stellaVozes publicado no lafouch-teste"
-  },
-  {
-   "t": 1796355522.279268,
-   "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
-  },
-  {
-   "t": 1796344165.9306874,
-   "r": "Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)"
-  },
-  {
-   "t": 1796338762.2560313,
-   "r": "Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada"
-  },
-  {
-   "t": 1796332872.0371819,
-   "r": "Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP"
-  },
-  {
-   "t": 1796324544.8230908,
-   "r": "Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas"
-  },
-  {
-   "t": 1796321462.1588476,
-   "r": "crachá do PC confirmado pela sessão do PC; --include-email anotado"
   }
  ],
- "leu": 1796507587.0093975
+ "leu": 1796522139.7507381
 }

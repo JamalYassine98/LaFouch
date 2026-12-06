@@ -1,10 +1,24 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa parte 3: medir as mãos do Argus (hoje × aparelho dele)",
- "arquivos": [
-  "work/esbocos/reuniao"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796524073.5112648,
+   "r": "retratos v655 (117→0) + app-reuniao; mãos do Argus no vigia (6/6, PC 6/6); recado PC: a chave da mesa é da sessão, não do plantão"
+  },
+  {
+   "t": 1796522080.8150845,
+   "r": "OK ESBOCO Conversas p1 (APP d05d42f96); Conversas p2 e p3 aprovadas e na Fila"
+  },
+  {
+   "t": 1796519659.1298754,
+   "r": "Mesa parte 3: mãos 18/18, aparelho 11/11, câmera 12/12 (CAMERA.md; recados NUVEM e APP); numeração das ordens depois da faxina (ao_vivo + vigia)"
+  },
+  {
+   "t": 1796518094.5327168,
+   "r": "Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida"
+  },
   {
    "t": 1796501906.29123,
    "r": "Reunião parte 1: esboço montável (v654) pronto, esperando o dono"
@@ -28,23 +42,7 @@
   {
    "t": 1796483331.1240497,
    "r": "Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP."
-  },
-  {
-   "t": 1796481845.0494897,
-   "r": "Caderno da Stella reescrito limpo em work/stella/CADERNO.md (uma versão só, sem emendas). Laboratório 11:24–11:43: Vozes em 'procurando o PC…' (app sem login da Nuvem do app?), mãos não chegam à Central, dono preso na Stella — anotados como exercícios 10–12."
-  },
-  {
-   "t": 1796479743.0791013,
-   "r": "Central fatia 2 (dados) pronta do lado do PC (6d2af9d698): ponte conta stellaMaquinas/pc (emulador 12/12) e atende pausar/retomar/religar; provas 70/70. Escudinho da Stella se atualizou SOZINHO no PC (11:03), menu e ícone certos; o clique não abre o app porque o app La Fouch não está instalado no PC (pasta vazia)."
-  },
-  {
-   "t": 1796479141.6902206,
-   "r": "IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática)."
-  },
-  {
-   "t": 1796478372.2724776,
-   "r": "Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono."
   }
  ],
- "leu": 1796500985.6600225
+ "leu": 1796523150.0324538
 }

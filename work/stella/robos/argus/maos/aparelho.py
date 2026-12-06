@@ -1,0 +1,78 @@
+# ARGUS · O APARELHO DELE (Mesa parte 3, parte 2; ESBOCO-MAOS.md). O LaFouch Teste PUBLICADO (o mesmo pacote que o celular do dono
+# recebe: /teste/version.json → www-<v>.zip + soma sha256) baixado, conferido, servido no próprio PC com o nome lafouch-teste e aberto
+# num navegador do Argus, dentro da cerca (maos.cerca: só o teste). Entra na mesa pela MESMA porta das sessões
+# (window.__lfMesa.entra(código, 'ARGUS'), o código vem no pedido sala_entra que o Argus já recebe) e pede a sincronização: quem
+# aprova é o DONO, no celular. As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
+import hashlib, io, json, os, re, sys, urllib.request, zipfile
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, '..', 'motor'))
+sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', '..', 'kit'))
+import maos
+
+TESTE = os.environ.get('ARGUS_TESTE_URL', 'https://jamalyassine98.github.io/LaFouch/teste/')   # o canal do TESTE (src/nucleo/canal.js)
+PASTA = os.environ.get('ARGUS_APARELHO', os.path.join(os.path.expanduser('~'), '.argus-aparelho'))   # pacotes baixados (fora do projeto)
+PORTA = 8875
+
+
+def _pega(url):
+    with urllib.request.urlopen(url, timeout=60) as r: return r.read()
+
+
+def baixa():
+    """o pacote publicado do Teste, conferido pela soma; guarda um por versão e devolve a pasta www pronta para servir"""
+    v = json.loads(_pega(TESTE + 'version.json'))
+    z, soma = str(v.get('zip', '')), str(v.get('soma', ''))
+    if not z.startswith(TESTE) or not re.fullmatch(r'[0-9a-f]{64}', soma):   # a mesma conferência do app (src/97-atualiza.js)
+        raise SystemExit('pacote do Teste sem endereço ou soma')
+    www = os.path.join(PASTA, soma[:16])
+    if os.path.exists(os.path.join(www, 'index.html')): return www, v
+    b = _pega(z)
+    if hashlib.sha256(b).hexdigest() != soma: raise SystemExit('o pacote do Teste não bate com a soma: não abro')
+    os.makedirs(www, exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(b)) as zf:
+        for n in zf.namelist():   # nada sai da pasta (nome com .. ou absoluto = recusa)
+            if n.startswith('/') or '..' in n.split('/'): raise SystemExit('pacote com caminho estranho: ' + n)
+        zf.extractall(www)
+    if not os.path.exists(os.path.join(www, 'index.html')):   # o zip pode trazer a pasta www dentro
+        dentro = os.path.join(www, 'www')
+        if os.path.exists(os.path.join(dentro, 'index.html')): return dentro, v
+        raise SystemExit('pacote do Teste sem index.html')
+    return www, v
+
+
+class Aparelho:
+    """abre(www) → o app rodando; entra(código) → na mesa como ARGUS e pede a sincronização. self.maos = as mãos nele."""
+    def __init__(self, pw, perfil=None):
+        import sim, aparelhos
+        self.pw, self.barrados = pw, []
+        W, H, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]   # o mesmo tamanho do celular do dono: a câmera mostra o que ele veria
+        k = dict(executable_path=sim.EXE, args=sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
+        if perfil:   # o aparelho do Argus guarda o que aprendeu entre uma mesa e outra (a aprovação do dono, a loja sincronizada)
+            self.ctx = pw.chromium.launch_persistent_context(perfil, viewport={'width': W, 'height': H}, device_scale_factor=1,
+                has_touch=bool(toque), is_mobile=bool(toque), locale='pt-BR', color_scheme='dark', timezone_id=aparelhos.FUSO, **k)
+            self.b = None
+        else:
+            self.b = pw.chromium.launch(**k)
+            self.ctx = sim.contexto(self.b, W, H, toque=toque, dpr=1, lingua='pt-BR', escuro=True, fuso=aparelhos.FUSO)
+        maos.cerca(self.ctx, self.barrados)
+        self.pg = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
+        self.maos = maos.Maos(self.pg)
+
+    def abre(self, www, porta=PORTA):
+        import esboco
+        esboco.serve(www, porta)
+        # #test: o mesmo modo do conferidor — as mãos alcançam o app (__LF) e ele não se atualiza sozinho (a versão é a que baixa() trouxe)
+        self.pg.goto('http://lafouch-teste:%d/index.html#test' % porta)
+        self.pg.wait_for_function('window.__LF', timeout=60000)
+        # o canal mora dentro do app (src/nucleo/canal.js): quem diz "sou o teste" é o endereço lafouch-teste, e a faixa TESTE no topo
+        faixa = self.pg.evaluate("()=>{const f=document.getElementById('canalFaixa');return location.hostname+'|'+(f?f.textContent:'')}")
+        if not faixa.startswith('lafouch-teste|TESTE'): raise SystemExit('o aparelho do Argus abriu um app que não é o Teste (%s)' % faixa)
+
+    def entra(self, codigo):
+        if not re.fullmatch(r'[0-9]{6}', str(codigo)): raise SystemExit('código da sala estranho')
+        r = self.pg.evaluate("c=>window.__lfMesa.entra(c,'ARGUS').then(()=>'ok',e=>'erro: '+e.message)", str(codigo))
+        if r != 'ok': return r
+        return self.pg.evaluate("()=>Promise.resolve(window.__lfMesa.sincroniza()).then(()=>'pediu',e=>'erro: '+(e&&e.message))")
+
+    def fecha(self):
+        (self.b or self.ctx).close()

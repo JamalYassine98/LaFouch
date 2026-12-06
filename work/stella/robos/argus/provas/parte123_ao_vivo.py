@@ -26,5 +26,19 @@ r = A.roda(Parada('123456', aparelho), [{'faz': 'foto'}, {'faz': 'foto'}], esper
 def_('"Parar o teste" do dono para a sessão no passo', r.get('parada') == 1)
 def_('o projeto é só o de teste', A.PROJETO == 'lafouch-teste')
 def_('a conversão do Firestore vai e volta', A._py(A._val({'a': [1, 'x', True, None], 'b': 2.5})) == {'a': [1, 'x', True, None], 'b': 2.5})
+# a faxina da mesa (NUVEM f128) passa ordens sem resposta para a sala nova com o mesmo nome: a sessão continua DEPOIS delas
+_s = A.SalaNuvem('123456', sessao='APP'); _vistos = []
+def _pede(m, u, c=None, auth=True):
+    if '/ordens?' in u: return {'documents': [{'name': 'x/ordens/APP-0003'}, {'name': 'x/ordens/ESBOCO-0007'}, {'name': 'x/ordens/APP-0001'}]}
+    if 'signInWithCustomToken' in u: return {'idToken': 't'}
+    if 'commit' in u: _vistos.append(c['writes'][0]['update']['name'].rsplit('/', 1)[-1])
+    return None
+_s._pede = _pede
+import urllib.request as _ur, io as _io
+_orig = _ur.urlopen; _ur.urlopen = lambda *a, **k: _io.BytesIO(b'{"ok":true,"token":"c","vence":1}')
+try:
+    A.chave_web_teste = lambda: 'k'; _s.entra(); _s.manda(_s.inicio + 1, {'faz': 'foto'})
+finally: _ur.urlopen = _orig
+def_('depois da faxina, a numeração continua depois das ordens passadas (APP-0004, não APP-0001)', _s.inicio == 3 and _vistos == ['APP-0004'])
 for n, c in ok: print(('OK   ' if c else 'FALHA ') + n)
 print('%d/%d' % (sum(c for _, c in ok), len(ok))); sys.exit(0 if all(c for _, c in ok) else 1)
