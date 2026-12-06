@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "B8: alinhar com a B2 da NUVEM (presenca/argus/pc|nuvem; troca sem caminho extra)",
+ "arquivos": [
+  "work/stella/robos/argus/nuvem/entrada.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_mesa_nuvem.py"
+ ],
  "ultimas": [
   {
    "t": 1796527264.5796819,

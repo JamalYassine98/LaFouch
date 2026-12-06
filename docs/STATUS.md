@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | B8: alinhar com a B2 da NUVEM (presenca/argus/pc|nuvem; troca sem caminho extra) | work/stella/robos/argus/nuvem/entrada.py, work/stella/central/vigia.py, work/stella/provas/prova_mesa_nuvem.py |
 
 ## Fila
 
