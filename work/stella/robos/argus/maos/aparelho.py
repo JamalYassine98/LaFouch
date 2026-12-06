@@ -81,17 +81,17 @@ class Aparelho:
 # AS MÃOS DO ARGUS NO APARELHO DELE (dono 05/12 15:48: aparelho e mãos próprios — ele mexe no LaFouch Teste DELE, nunca no do dono;
 # 06/12 18:28: "combinamos dar braços a ele"). Um gesto por pedido, só o que se vê: tocar o botão/linha com aquele texto. Volta o que
 # aconteceu em palavras (a tela antes → depois), para o cérebro contar ao dono sem inventar.
-def faz(pg, o):
-    import re
+def faz(A, o):
+    """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
+    ponteiro que a câmera mostra), nunca por um clique solto na página."""
     alvo = str((o or {}).get('texto') or '').strip()
     if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
-    antes = pg.evaluate("()=>__LF.S.view")
-    loc = pg.locator('button:visible, a:visible, [data-act]:visible, [role=button]:visible').filter(has_text=re.compile(re.escape(alvo), re.I))
-    if not loc.count(): return 'não achei "%s" na minha tela (%s)' % (alvo, antes)
-    try: loc.first.click(timeout=3000)
+    antes = A.pg.evaluate("()=>__LF.S.view")
+    try: nome = A.maos.toca(alvo)
+    except maos.Recusa as e: return '%s (%s)' % (e, antes)
     except Exception as e: return 'achei "%s", mas o toque falhou (%s)' % (alvo, type(e).__name__)
-    pg.wait_for_timeout(700); depois = pg.evaluate("()=>__LF.S.view")
-    return 'toquei em "%s": %s' % (alvo, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
+    A.pg.wait_for_timeout(700); depois = A.pg.evaluate("()=>__LF.S.view")
+    return 'toquei em "%s": %s' % (nome, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
 
 
 def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
@@ -112,10 +112,14 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
             C = camera.Camera(A.maos); ultimo, t_ult = None, 0
             while time.time() < vence and not para.is_set():
                 while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
-                    o, volta = pedidos.get(); volta.put(faz(A.pg, o)); C.mostra(forca=True)
+                    o, volta = pedidos.get(); volta.put(faz(A, o)); C.mostra(forca=True)
                 agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
                 if agora != ultimo or time.time() - t_ult > 15:
                     if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
+                if C.erros:   # a câmera nunca falha calada (06/12 19:10: a foto não chegava e ninguém sabia por quê)
+                    e = C.erros.pop()
+                    if e != C.ultimo_erro: log('câmera: %s' % e[:200]); C.ultimo_erro = e
+                    C.erros.clear()
                 para.wait(1)
             A.fecha()
     except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
