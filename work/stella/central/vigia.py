@@ -88,7 +88,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     if time.time() >= vence: return
     pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
     bat, pac = os.path.join(pasta, 'vigia.json'), os.path.join(pasta, 'pacote.jsonl')
-    S.entra()
+    if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou para ler a conversa: um crachá só
     if ao_entrar: ao_entrar()
     visto = desde if desde is not None else max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
     if abertura: _primeira(S, abertura)
@@ -130,11 +130,17 @@ def liga(codigo, vence, CX, log=None, nuvem=None, abre=None, roda=None, dorme=ti
     espera = bool(nuvem and nuvem())
     S0 = None if espera else abre(codigo)   # sem esperar, a sala abre aqui mesmo: o erro volta no pedido (como sempre)
     def corre(S=S0):
-        if espera:
-            log('vigia: o Argus está na mesa pela nuvem; espero ela sair')
-            while nuvem() and time.time() < vence: dorme(1)
-            if time.time() >= vence: return
-            S = abre(codigo)
-        ja = any(m.get('sessao') == QUEM for m in S.mensagens())
-        (roda or vigia)(S, CX, log, vence, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
+        # ENTRAR ANTES DE LER (teste da v655, 06/12 18:16): ler a conversa sem o crachá dava 403 e a linha morria CALADA — o Argus
+        # nunca chegava e o vigia.log não dizia nada. Agora entra primeiro, e todo erro da linha fica escrito no vigia.log.
+        try:
+            if espera:
+                log('vigia: o Argus está na mesa pela nuvem; espero ela sair')
+                while nuvem() and time.time() < vence: dorme(1)
+                if time.time() >= vence: return
+                S = abre(codigo)
+            S.entra()
+            ja = any(m.get('sessao') == QUEM for m in S.mensagens())
+            (roda or vigia)(S, CX, log, vence, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
+        except BaseException as e:
+            log('vigia: parou com erro: %s: %s' % (type(e).__name__, str(e)[:300])); raise
     th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th
