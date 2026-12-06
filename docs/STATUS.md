@@ -234,6 +234,7 @@
 - **mesa-compartilhada** — implementado junto com a Mesa (dono 05/12 19:11: crachá = código da sala; porta interna __lfMesa) — as 2 perguntas respondidas
 - **mesa-encaminhar-lugar** — SUBSTITUÍDO 06/12 20:33 por mesa-sessao-ve-celular (regra 7)
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
+- **mesa-sessao-ve-celular** — APROVADO 06/12 20:33 — esboço refinado a fazer (ESBOCO), depois IMPLEMENTAR
 - **mesa-visita** — IMPLEMENTAR (APP) — APROVADO 06/12 19:41, montável pronto (fad97b47d): work/esbocos/reuniao-encaminhar/visita.patch + COMO-FAZER-VISITA.md; publicar só no Teste com selo + OK ESBOCO
 - **modo-visita** — aprovado pelo dono 02/12 12:16 — sem tela nem botão; entra com a 112b (robôs com IA); digital do dono só no 'sim' do que mexe na loja (mapa, linha da Mesa da Stella)
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
