@@ -5,7 +5,7 @@
 # VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
 # e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, re, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
+import os, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
 PROJ, REG = 'lafouch-teste', 'southamerica-east1'
 FS = 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % PROJ
 CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do projeto de teste (a mesma do app, src/97-nuvem.js NV_T)
@@ -135,59 +135,21 @@ ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Me
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
 
-# MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): o dono abre a mesa e marca quem vem → o sala_entra traz
-# 'chama' → o Argus toca o PORTEIRO da Mesa (uma tarefa na nuvem do Claude) pela API oficial; o porteiro acorda a campainha de cada
-# sessão marcada. O endereço de disparo e a chave do porteiro moram só no PC (variáveis ARGUS_PORTEIRO_URL e ARGUS_PORTEIRO_CHAVE do
-# Windows, que o WSLENV traz ao Ubuntu — regra 22: nunca no projeto; o dono recria o porteiro e só troca as duas, o código não muda).
-# Abrir a mesa É a autorização do dono para acordar quem ele marcou (regra 23).
-API_DISPARO = re.compile(r'^https://api\.anthropic\.com/v1/claude_code/routines/trig_[A-Za-z0-9]+/fire$')
-SESSOES_DA_MESA = ('ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS')   # as das regras (firestore.rules chama.hasOnly), menos o ARGUS: ele já está aqui
-
-
-def toca_porteiro(nomes, chave=None, url=None):
-    """um toque no porteiro com 'chama: ESBOCO, APP' → devolve o endereço da sessão que o porteiro abriu"""
-    chave = chave or os.environ.get('ARGUS_PORTEIRO_CHAVE', '').strip()
-    url = url or os.environ.get('ARGUS_PORTEIRO_URL', '').strip()
-    if not chave: raise RuntimeError('sem a chave do porteiro no PC (ARGUS_PORTEIRO_CHAVE)')
-    if not API_DISPARO.match(url): raise RuntimeError('sem o endereço de disparo do porteiro no PC (ARGUS_PORTEIRO_URL)')
-    r = _http('POST', url, {'text': 'chama: ' + ', '.join(nomes)}, chave,
-              {'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'anthropic-version': '2023-06-01', 'User-Agent': 'LaFouch-Argus/1.0'})
-    return r.get('claude_code_session_url') or r.get('claude_code_session_id') or 'tocou'
-
-
-def chama_sessoes(pasta, cod, chama, toca=None):
-    """um toque por sala: quem já foi chamado nesta sala não é chamado de novo (o pedido pode chegar duas vezes); nomes fora da lista saem"""
-    nomes = [n for n in SESSOES_DA_MESA if n in {str(x).strip().upper() for x in (chama or [])}]
-    if not nomes: return None
-    reg = os.path.join(pasta, 'porteiro.json')
-    try: r = json.load(open(reg, encoding='utf-8'))
-    except Exception: r = {}
-    ja = set(r.get('chamou', [])) if r.get('codigo') == cod else set()
-    novos = [n for n in nomes if n not in ja]
-    if not novos: return 'já chamados: ' + ', '.join(nomes)
-    try: onde = (toca or toca_porteiro)(novos)
-    except Exception as e: return 'não tocou: %s' % str(e)[:200]
-    json.dump({'codigo': cod, 'chamou': sorted(ja | set(novos)), 'quando': time.time(), 'sessao': onde}, open(reg, 'w', encoding='utf-8'), ensure_ascii=False)
-    return 'tocou: ' + ', '.join(novos)
-
-
-def atende(CX, doc, liga=None, toca=None):
+def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
         d = doc.get('dados') or {}; cod, vence = str(d.get('codigo', '')), float(d.get('vence') or 0)
         if not (cod.isdigit() and len(cod) == 6) or vence <= time.time(): raise ValueError('sala_entra sem código válido ou já vencida')
         pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = os.path.join(pasta, 'vigia.json')
-        porteiro = chama_sessoes(pasta, cod, d.get('chama'), toca)   # o porteiro toca mesmo com o vigia já na sala (o dono pode marcar mais gente)
-        extra = {'porteiro': porteiro} if porteiro else {}
         try: b = json.load(open(bat, encoding='utf-8'))
         except Exception: b = {}
-        if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava', **extra}, ensure_ascii=False)
+        if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
         json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
         if liga: liga(cod, vence, CX)
         else:
             import vigia; vigia.liga(cod, vence, CX)
-        return json.dumps({'vigia': 'ligado', **extra}, ensure_ascii=False)
+        return json.dumps({'vigia': 'ligado'})
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
     if a == 'retomar':

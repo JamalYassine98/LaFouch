@@ -17,7 +17,7 @@ O que NUNCA pode acontecer:
  10. Apagar qualquer coisa da caixa além de mover o próprio pedido "religar" para feitos/.
 Uso: python3 prova_plantao.py → "PROVA OK n/n" ou a lista do que falhou."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, re, sys, json, time, shutil, tempfile, subprocess, importlib, importlib.machinery
+import os, sys, json, time, shutil, tempfile, subprocess, importlib, importlib.machinery
 sys.dont_write_bytecode = True   # a prova não deixa rastro (__pycache__) no projeto
 # a prova NUNCA toca a Central de verdade do PC (caso real de 05/12 15:05: rodada no PC, ela apagou a pausa.json de verdade porque
 # o escudinho pega o endereço da casa — D:\Stella\central — e a prova só trocava a caixa e o estado). Todo endereço do PC vira de mentira:
@@ -369,41 +369,6 @@ if S:
     r2 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's2', 'dados': {'codigo': '123456', 'vence': time.time() + 600}}, liga=lambda *a: ligou.append(a)))
     caso('20 sala_entra liga o vigia uma vez só', len(ligou) == 1 and r1.get('vigia') == 'ligado' and r2.get('vigia') == 'já estava')
     caso('20 sala_entra é ação da ponte', 'sala_entra' in PS.ACOES_DA_PONTE)
-    # 22 · MESA · CHAMAR (dono 19:47): o sala_entra com 'chama' faz o Argus tocar o PORTEIRO uma vez por sala, só com nomes da lista
-    caso('22 sem chama = o porteiro não toca (a resposta nem fala dele)', 'porteiro' not in r1)
-    CX9 = os.path.join(T, 'caixa22'); os.makedirs(CX9); TOQUES = []
-    def TOCA(nomes): TOQUES.append(list(nomes)); return 'https://claude.ai/code/session_teste'
-    pe = lambda cod, chama, toca=TOCA: json.loads(PS.atende(CX9, {'acao': 'sala_entra', '_id': 'p', 'dados': {'codigo': cod, 'vence': time.time() + 600, 'chama': chama}}, liga=lambda *a: None, toca=toca))
-    q1 = pe('654321', ['ESBOCO', 'app', 'ARGUS', 'INVENTADA'])
-    caso('22 toca o porteiro com as sessões marcadas (ARGUS e nome inventado saem)', TOQUES == [['ESBOCO', 'APP']] and q1.get('porteiro') == 'tocou: ESBOCO, APP')
-    q2 = pe('654321', ['ESBOCO', 'APP'])
-    caso('22 o mesmo pedido de novo não toca outra vez', len(TOQUES) == 1 and q2.get('porteiro', '').startswith('já chamados'))
-    pe('654321', ['ESBOCO', 'APP', 'NUVEM'])
-    caso('22 o dono marcou mais um na mesma sala = toca só o novo', TOQUES[-1] == ['NUVEM'] and len(TOQUES) == 2)
-    pe('111222', ['ESBOCO'])
-    caso('22 sala nova = chama de novo', TOQUES[-1] == ['ESBOCO'] and len(TOQUES) == 3)
-    guarda = os.environ.pop('ARGUS_PORTEIRO_CHAVE', None)
-    q3 = pe('333444', ['APP'], toca=None)
-    caso('22 sem a chave no PC: não toca, diz por quê, e o vigia segue', q3.get('porteiro', '').startswith('não tocou: sem a chave') and q3.get('vigia') in ('ligado', 'já estava'))
-    VISTO_HTTP = []; velho = PS._http
-    PS._http = lambda m, url, corpo=None, tok=None, cab=None, cru=None: VISTO_HTTP.append((m, url, corpo, tok, cab)) or {'claude_code_session_url': 'https://claude.ai/code/session_x'}
-    URL_T = 'https://api.anthropic.com/v1/claude_code/routines/trig_01TESTE/fire'
-    try: onde = PS.toca_porteiro(['ESBOCO', 'APP'], chave='CHAVE-FALSA', url=URL_T)
-    finally: PS._http = velho
-    if guarda is not None: os.environ['ARGUS_PORTEIRO_CHAVE'] = guarda
-    m, url, corpo, tok, cab = VISTO_HTTP[0]
-    caso('22 o toque é o da API oficial (POST no endereço guardado no PC, beta e versão, texto "chama: …", chave no Bearer)',
-         m == 'POST' and url == URL_T and corpo == {'text': 'chama: ESBOCO, APP'} and tok == 'CHAVE-FALSA'
-         and cab.get('anthropic-beta') == 'experimental-cc-routine-2026-04-01' and cab.get('anthropic-version') == '2023-06-01' and onde == 'https://claude.ai/code/session_x')
-    def recusa(url):
-        try: PS.toca_porteiro(['ESBOCO'], chave='CHAVE-FALSA', url=url); return False
-        except RuntimeError as e: return 'endereço de disparo' in str(e)
-    guarda_u = os.environ.pop('ARGUS_PORTEIRO_URL', None)
-    caso('22 sem endereço guardado, ou endereço que não é o de disparo da API = não toca (a chave nunca vai a outro lugar)',
-         recusa('') and recusa('https://exemplo.com/routines/trig_01X/fire') and recusa('https://api.anthropic.com/v1/claude_code/routines/trig_01X/fire?x=1'))
-    if guarda_u is not None: os.environ['ARGUS_PORTEIRO_URL'] = guarda_u
-    fonte = open(PS.__file__, encoding='utf-8').read()
-    caso('22 nem chave nem endereço do porteiro escritos no código (regra 22)', 'sk-ant-' not in fonte and not re.search(r'trig_[A-Za-z0-9]{10,}', fonte))
     # 21 · CONVERSAR SEM CÓDIGO na Sala do robô e na Mesa de reunião (dono 15:41): a ponte responde pela Stella no jeito dele
     CX8 = os.path.join(T, 'caixa21'); os.makedirs(CX8); VISTO = []
     def ST(msg, hist): VISTO.append((msg, [h['texto'] for h in hist])); return {'texto': 'Boa tarde, senhor.' if len(VISTO) == 1 else 'Conferido, senhor.', 'degrau': 'Groq', 'caminho': ['Groq: resolveu']}
