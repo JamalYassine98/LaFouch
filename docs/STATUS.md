@@ -259,7 +259,6 @@
 - para **ESBOCO**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
 - para **ESBOCO**: Mesa 17:32 (diagnóstico só leitura, tools/diagnostico-mesa.py): (1) o pedido sala_entra EXISTE (para argus, chama [ARGUS, ESBOCO], vence 21:26Z=18:26), estado '
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
 - para **PC**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
 - para **PC**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
 - para **PC**: CORREÇÃO do recado anterior: use o commit 5e08923f0 (não o d5e228d37) — faltava o www/app.js montado com o Argus novo embutido. O ramo app/atualiza-ao-vivo já e
