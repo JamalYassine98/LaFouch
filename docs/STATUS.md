@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | stella-nuvem criada pelo dono + aviso à ESBOCO | — |
 | PC | cotas no plantão (crachá do argus) + régua de qualidade da voz (voz-qualidade/PROMPT-PC.md) | work/stella/central/plantao.py |
 
 ## Fila
