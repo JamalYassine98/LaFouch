@@ -2462,7 +2462,7 @@ async def main():
                 caso = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/caso-abc', 'fields': {k: {'stringValue': v} for k, v in
                         {'robo': 'argus', 'titulo': 'Venda não salvou', 'sub': '3 vezes desde 10:02', 'vezes': '3', 'desde': '10:02', 'ultimo': '10:40', 'onde': 'Vender', 'caminho': 'x', 'causa': 'c', 'porque': 'p', 'aparelhos': 'a', 'quem': 'APP'}.items()}}
                 caso['fields']['grave'] = {'booleanValue': True}
-                cota = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/cota-x', 'fields': {'robo': {'stringValue': 'stella'}, 'titulo': {'stringValue': 'Cota'}}}
+                cota = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/cota-x', 'fields': {'robo': {'stringValue': 'argus'}, 'titulo': {'stringValue': 'Cota do Test Lab'}, 'sub': {'stringValue': '80% usado'}}}
                 async def pega(route, *_, lidos=lidos):
                     u = route.request.url
                     if 'securetoken' in u: return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'id_token': 'tok', 'refresh_token': 'rt'}))
@@ -2473,12 +2473,12 @@ async def main():
                 pr = await ctx_r.new_page(); er4 = []; pr.on('pageerror', lambda e: er4.append(str(e)))
                 await pr.goto('http://%s:%d/index.html#test' % (host, PORTA)); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
                 await pr.evaluate("() => { const L = window.__LF; L.S.nuvem.rt = 'rt0'; L.ACT.view('central'); }"); await pr.wait_for_timeout(1200)
-                pd_res[host] = (len(lidos), await pr.evaluate("() => [(window.__LF.S.argCasos || []).map(c => c.id + ':' + c.vezes).join(','), !!document.querySelector('#v-central [data-act=argCaso][data-id=caso-abc]')]"), er4[:2])
+                pd_res[host] = (len(lidos), await pr.evaluate("() => [(window.__LF.S.argCasos || []).map(c => c.id + ':' + c.vezes).join(','), !!document.querySelector('#v-central [data-act=argCaso][data-id=caso-abc]'), !document.querySelector('#v-central [data-act=argCaso][data-id=cota-x]') && document.querySelector('#v-central').textContent.indexOf('Cota do Test Lab') >= 0]"), er4[:2])
                 await ctx_r.close()
             await bt.close()
-            pd_ok = pd_res['lafouch-teste'][0] >= 1 and pd_res['lafouch-teste'][1] == ['caso-abc:3', True] and pd_res['localhost'][0] == 0 and not pd_res['lafouch-teste'][2]
+            pd_ok = pd_res['lafouch-teste'][0] >= 1 and pd_res['lafouch-teste'][1] == ['caso-abc:3,cota-x:0', True, True] and pd_res['localhost'][0] == 0 and not pd_res['lafouch-teste'][2]
             total += 1
-            print(('  ok  ' if pd_ok else ' FALHA ') + 'casos na nuvem: no Teste a Central lê stellaPendencias (só os do Argus viram casos, com a contagem); o oficial não lê')
+            print(('  ok  ' if pd_ok else ' FALHA ') + 'casos na nuvem: no Teste a Central lê stellaPendencias do Argus (caso com contagem abre a tela do caso; aviso sem contagem, como a cota, é linha simples); o oficial não lê')
             if not pd_ok: falhas.append('casos na nuvem'); print('        veio', pd_res)
 
             # 06/12 (ESBOCO 09:12) · O SINO POR CIMA: as Notificações ficam por cima do lugar onde se estava — o voltar do aparelho e o

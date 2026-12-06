@@ -22829,9 +22829,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // o que o Argus e a Elia têm para a mesa hoje (dados de verdade do app; nada inventado)
   // OS CASOS DO GRAVADOR (esboço 06/12, work/esbocos/gravador): cada erro que o app mandou sozinho, lido pelo Argus — repetidos juntos
   // num caso, com a contagem e a causa provável. Chegam da nuvem de teste em S.argCasos (a parte da NUVEM); grave = urgente.
+  // o aviso sem contagem (as cotas das máquinas, cotas.py — ESBOCO 06/12 10:10) é linha simples, sem tela de caso
   function casoLinha(c) {
-    return { t: c.titulo, s: c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde, urg: !!c.grave,
-      c: c.grave ? 'var(--bad)' : 'var(--warn)', act: 'argCaso', id: c.id };
+    var L = { t: c.titulo, s: c.sub || '', urg: !!c.grave, c: c.grave ? 'var(--bad)' : 'var(--warn)' };
+    if (c.vezes) { L.s = c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde; L.act = 'argCaso'; L.id = c.id; }
+    return L;
   }
   // OS CASOS NA NUVEM (ESBOCO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
   // único dos avisos dos robôs (robo, titulo, sub, grave, vezes/desde/ultimo, onde, caminho, causa, porque, aparelhos, quem). O app lê
