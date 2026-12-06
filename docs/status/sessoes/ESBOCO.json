@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796562902.9742215,
+   "r": "Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale"
+  },
+  {
    "t": 1796562771.184449,
    "r": "Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796528023.3858886,
    "r": "gravador entra antes do teste único; recados APP e NUVEM"
-  },
-  {
-   "t": 1796527977.2655182,
-   "r": "gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único"
   }
  ],
  "leu": 1796528921.271986
