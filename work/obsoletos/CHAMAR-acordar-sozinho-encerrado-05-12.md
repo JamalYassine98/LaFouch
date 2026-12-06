@@ -1,3 +1,5 @@
+> **ENCERRADO 05/12/2026 20:56 (dono):** o acordar sozinho não é possível hoje. Provado: tarefa criada pela página tem a opção API mas não recebe a ferramenta de tocar campainhas (o conector 'Claude Code Remote' não se adiciona); tarefa criada pela sessão tem a ferramenta mas só aceita Agendamento, sem API; um 'vigia' que acorda sozinho funcionaria, mas o dono recusou pelo gasto de longo prazo. Pedidos abertos na Anthropic (sinal externo para acordar uma sessão; continuar pela API uma sessão já aberta). FICA: o dono chama cada sessão com 'vem' e ela entra com a PRÓPRIA chave (impressão digital na NUVEM, mesaEntra) — código interno, nunca no chat nem no projeto. Porteiros, campainha e segredos do PC apagados.
+
 # Mesa · CHAMAR as sessões sozinhas (ESBOCO 05/12/2026 19:4x · dono 19:47: "acho que isso vai funcionar")
 
 O dono abre a mesa e marca quem vem; cada sessão marcada ACORDA na própria conversa (com toda a memória) e entra sozinha.

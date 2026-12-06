@@ -115,6 +115,8 @@ aparelhos no emulador, 05/12 17:0x). Cinco partes; cada uma vira esboço, o dono
    some enquanto a sala vive, sair pela pilha ("‹ de onde veio").
 2. **A porta das sessões** — o crachá da equipe = o login da sala (código do dono, 1 h); NUVEM: regra provada no emulador (fluxo
    completo + 6 travas: nunca se aprova, nunca troca a base, nunca lê fora da mesa); APP: "Entrar como sessão" no laboratório.
+   CHAMAR (dono 20:56): MANUAL — o dono abre a mesa, marca quem vem e diz "vem" a cada sessão; ela entra com a PRÓPRIA chave
+   (fora do chat e do projeto). Acordar sozinho tentado e encerrado (plataforma não junta API + campainha): work/obsoletos/CHAMAR-…
 3. **O aparelho e as MÃOS do Argus** (era o passo 5 "mãos na sala"; ideia do dono 15:27 + a junção da ESBOCO 17:37): as mãos mexem no
    aparelho DELE (o Teste no navegador do PC, entrando pela mesma porta), não no celular do dono — por isso não esperam o vazamento.
    Mãos livres: "volta", "aba" pelo nome, "toca" por parte do nome; travas só nas bordas. RAPIDEZ: medir antes (hoje cada olhada
