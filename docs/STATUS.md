@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
+| ESBOCO | voz: teste do Chatterbox multilíngue (gerador novo, venv próprio no PC) | work/stella/central/plantao.py, work/stella/ferramentas/voz/porta.py, work/stella/ferramentas/voz/geracao/chatterbox_fala.py |
 
 ## Fila
 

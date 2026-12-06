@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "voz: teste do Chatterbox multilíngue (gerador novo, venv próprio no PC)",
+ "arquivos": [
+  "work/stella/central/plantao.py",
+  "work/stella/ferramentas/voz/porta.py",
+  "work/stella/ferramentas/voz/geracao/chatterbox_fala.py"
+ ],
  "ultimas": [
   {
    "t": 1796574308.2601132,
