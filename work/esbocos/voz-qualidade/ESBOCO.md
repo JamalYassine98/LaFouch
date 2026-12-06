@@ -17,3 +17,9 @@ ES: Revisé las veintisiete pantallas, y todas están iguales al boceto aprobado
 ES: ¿Querés que llame al equipo de la aplicación ahora, o preferís mirar primero?
 ES: Eso no es un error de la app; es mi ojo el que estaba desactualizado.
 ES: Buen día, señor. Hoy tenemos tres cosas para mirar, y una es urgente.
+
+## 3 frases dos sons de sopro (dono 09:56: "especialmente com F, Z, S, X" — o problema do 'esfuerXo' de 03/12)
+ES: Señor, hice un esfuerzo extra: revisé seis frases y fijé el texto sin sacrificar la sintaxis.
+ES: Sí, ese zapato azul tiene un precio fijo, pero la fecha de la factura fue el sábado.
+ES: Las francesas y las suizas usan anteojos finos; a veces el sol las fuerza a sacar los oscuros.
+Gravação: o gravador local (gravador-voz.html, fora do projeto; aba do Chrome com "Compartilhar áudio da guia") — o Android bloqueia o som do app.
