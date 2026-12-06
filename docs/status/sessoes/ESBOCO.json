@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "B8: troca automática nuvem→PC",
+ "arquivos": [
+  "work/esbocos/argus-nuvem/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796525238.6106946,

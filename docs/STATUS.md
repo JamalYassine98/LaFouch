@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | B8: troca automática nuvem→PC | work/esbocos/argus-nuvem/ESBOCO.md |
 
 ## Fila
 
