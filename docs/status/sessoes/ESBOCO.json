@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8: um Argus só (falas) + chegada",
- "arquivos": [
-  "work/esbocos/argus-nuvem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796525451.4949133,
+   "r": "B8: um Argus só nas falas + chegada mais curta (dono 23:50)"
+  },
   {
    "t": 1796525339.7527108,
    "r": "B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)"
@@ -40,10 +42,6 @@
   {
    "t": 1796501402.4971018,
    "r": "Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono"
-  },
-  {
-   "t": 1796497181.025507,
-   "r": "Hoje à tarde: parte 1a do Argus PROVADA NO PC (rodada inteira 31,8 min, lista guardada); a Stella OLHOU as fotos reais pelo Groq (4/4, 9 achados) — o PC (Ollama) ajustado para responder a tempo; cérebro na casa da Stella com caderno (C2); conversa no laboratório e sem código (Sala/Mesa: o PC já responde); consertos achados no PC de verdade; D:\\\\Stella com o escudinho stella.pyw; esboço do passo 0 da Mesa esperando o dono."
   }
  ],
  "leu": 1796525035.6633174

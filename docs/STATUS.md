@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | B8: um Argus só (falas) + chegada | work/esbocos/argus-nuvem/ESBOCO.md |
 
 ## Fila
 
@@ -261,6 +260,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 23:50 — ESBOCO: B8: um Argus só nas falas + chegada mais curta (dono 23:50)
 - 05/12 23:48 — ESBOCO: B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)
 - 05/12 23:47 — ESBOCO: B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)
 - 05/12 23:44 — ESBOCO: escada oficial aprovada e guardada (memória + lista viva); esboço da mesa na nuvem vem depois do teste da v655
@@ -285,4 +285,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 19:19 — APP: A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO
 - 05/12 19:16 — NUVEM: Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono
 - 05/12 17:18 — ESBOCO: Reunião parte 1: esboço montável (v654) pronto, esperando o dono
-- 05/12 17:10 — ESBOCO: Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono
