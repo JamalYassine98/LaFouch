@@ -23,3 +23,22 @@ ES: Señor, hice un esfuerzo extra: revisé seis frases y fijé el texto sin sac
 ES: Sí, ese zapato azul tiene un precio fijo, pero la fecha de la factura fue el sábado.
 ES: Las francesas y las suizas usan anteojos finos; a veces el sol las fuerza a sacar los oscuros.
 Gravação: o gravador local (gravador-voz.html, fora do projeto; aba do Chrome com "Compartilhar áudio da guia") — o Android bloqueia o som do app.
+
+## A RÉGUA QUE APRENDE — da STELLA, para os seis (dono 06/12 11:03–11:05; esboço, esperando o dono)
+É a ferramenta de VOZES da Stella (aprovada 04/12 00:24: "ferramenta da Stella para todos os robôs"), em work/stella/ferramentas/voz —
+um lugar só; nenhum robô tem régua própria. Duas camadas e um caderno:
+1. QUALIDADE (igual para os seis): soa humano, som limpo, pronúncia, sotaque (PT neutro / ES paraguaio), pausas no lugar, entonação viva,
+   ênfase, final que pousa / pergunta que sobe. Medida SEMPRE RELATIVA à própria voz (semitons em torno do tom dela, pausas pela
+   velocidade dela) — nunca Hz absolutos: a voz do Claude MUDA toda hora (língua, modo, voz escolhida; dono 11:05) e os robôs são
+   graves e agudos. Cada gravação do Claude entra como uma VOZ SEPARADA; a régua guarda o que se repete em todas (isso é a
+   qualidade) e aprende a não cobrar o que muda (o timbre). Quanto mais vozes diferentes do Claude, melhor.
+2. IDENTIDADE (uma FICHA por robô, no lugar da identidade dele): o timbre de origem, o tom médio, a faixa de velocidade e a energia
+   (Argus grave e calmo; Lulinet e Laulinet mais leves e rápidas — atendem cliente; …). A régua confere que a voz soa como ELA e nunca
+   escorrega para a de outro robô (distância de timbre entre as seis).
+3. O CADERNO DA STELLA (o mesmo do cérebro): cada "bom/ruim" do dono vira LIÇÃO com o áudio, a medida e o veredito — a régua aprende
+   de lá. Aprendizado AUTOMÁTICO: "bom" sem perguntar = as vozes do Claude e os paraguaios aprovados; "ruim" = o banco de erros; de
+   madrugada (placa livre) o PC gera muitas tomadas, mede e ajusta as faixas sozinho. O DONO só ouve as DÚVIDAS: os casos em que a
+   régua não tem certeza, poucos por dia (5 pares às cegas), como Pendência da Stella na Central — 1 minuto.
+4. CATRACA (nunca piora): mudança de faixa só fica se acertar MAIS o ouvido do dono num conjunto guardado de falas já julgadas;
+   senão volta. O PLACAR ("concordou com o dono em X%") aparece para o dono; acima de 95% por semanas, as dúvidas caem para 1 por
+   semana, e depois só quando algo mudar (voz nova, modelo novo). O ouvido do dono é a âncora: o gerador nunca "aprende a enganar a régua".
