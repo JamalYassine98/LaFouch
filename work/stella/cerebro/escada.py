@@ -69,16 +69,25 @@ def _b64(img): return base64.b64encode(_bytes(img)).decode()
 def _tipo(img): return 'image/jpeg' if _bytes(img)[:3] == b'\xff\xd8\xff' else 'image/png'   # a foto marcada do relatório é JPG
 
 
+def conversa_qwen(texto):
+    """A conversa no formato do Qwen, com o PENSAMENTO JÁ FECHADO. O qwen3-vl:8b do PC é o de pensar, importado com o molde cru
+    ({{ .Prompt }}): o Ollama não monta a conversa e o 'think': False não vale — ele pensava alto até o teto (500 pedaços), a
+    resposta vinha VAZIA ('resposta que não deu para ler') e levava ~26 s (teste da v655, 06/12; achado do PC 19:05). Com o
+    <think> vazio já escrito, ele responde direto: JSON legível em ~5 s (com foto, ~20 s)."""
+    return '<|im_start|>user\n' + texto + '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+
+
 def _pergunta_degrau(d, texto, imagens, prazo=None):
     """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
     chave = os.environ.get(d['chave']) if d.get('chave') else None
     if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
     try:
-        if d['tipo'] == 'ollama':
-            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
-                      'think': False, 'keep_alive': MANTEM_PC,   # responde direto (sem 'pensar alto') e o modelo fica na placa entre as perguntas
-                      'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
-            return r['message']['content'], None
+        if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)
+            r = _post(d['url'] + '/api/generate', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
+                      'keep_alive': MANTEM_PC, 'prompt': conversa_qwen(texto), 'images': [_b64(i) for i in imagens],
+                      'raw': not imagens},   # sem foto, a conversa vai CRUA (o Ollama não põe nada por cima): JSON em ~3 s, parando no fim;
+                     {}, tempo=prazo or 180)   # com foto o modo cru não aceita a imagem ('Failed to tokenize prompt'): vai pelo normal (~20 s)
+            return r['response'], None
         if d['tipo'] == 'openai':
             cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
             h = {}
