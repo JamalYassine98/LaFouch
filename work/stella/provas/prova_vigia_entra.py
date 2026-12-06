@@ -20,4 +20,8 @@ class Quebra(Sala):
     def entra(s): raise RuntimeError('a sala não abriu')
 L2 = []; th = vigia.liga('123457', time.time() + 60, CX, log=L2.append, abre=lambda c: Quebra()); th.join(5)
 ok('erro na linha fica escrito no vigia.log (nunca calado)', any('parou com erro' in x and 'a sala não abriu' in x for x in L2), str(L2))
+# PARA QUEM (dono 06/12 18:29): o Argus fica quieto quando a mensagem é para outro da mesa
+for t, quer in [('Esboço olha o Argus por favor', False), ('Argus... Fica quieto por favor', True), ('Tenta apertar qualquer botão', True),
+                ('app chame a esboço', False), ('Pelo menos você consegue receber minhas mensagens claude?', False), ('Oi', True)]:
+    ok('para o Argus? "%s" → %s' % (t, quer), vigia.para_mim(t) == quer)
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

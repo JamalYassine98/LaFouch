@@ -49,6 +49,17 @@ def _frase(tela, tx):
     return 'a tela %s' % (tela or '?') + (' (%s)' % ' · '.join(tx[:3]) if tx else '')
 
 
+# PARA QUEM É A MENSAGEM (dono 06/12 18:29: "ensina a ele que estou falando contigo e não com ele"): na mesa há várias cadeiras.
+# Chama outro pelo nome e não diz "Argus" = não é para o Argus. Sem nome nenhum = é para ele (ele é o fixo da mesa).
+OUTROS = ('esboço', 'esboco', 'app', 'nuvem', 'site', 'pc', 'claude', 'semp', 'titan', 'elia', 'lulinet', 'laulinet', 'ideias', 'retratos')
+def para_mim(texto):
+    import re, unicodedata
+    t = unicodedata.normalize('NFC', (texto or '').lower()); lista = re.findall(r'[\wç]+', t); pal = set(lista)
+    if lista and lista[0] in OUTROS: return False   # começa chamando outro ("Esboço, olha o Argus") = é para esse outro
+    if 'argus' in pal: return True
+    return not any(o in pal for o in OUTROS)
+
+
 def pensa_argus(mensagem, tela, textos, historico):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
     return pede_stella.conversa(mensagem, tela, textos, historico)
@@ -102,7 +113,9 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
             sala = S.sala() or {}
             if sala.get('estado') != 'ligada': break
             for m in sorted((m for m in S.mensagens() if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
-                visto = m['em']; n = _numero(sala, max(n, getattr(S, 'inicio', 0))); tela, tx = _tela(S, n)   # o número vem depois das ordens passadas pela faxina
+                visto = m['em']
+                if not para_mim(m.get('texto') or ''): continue   # falou com outro da mesa (teste v655, 06/12 18:29): o Argus fica quieto
+                n = _numero(sala, max(n, getattr(S, 'inicio', 0))); tela, tx = _tela(S, n)   # o número vem depois das ordens passadas pela faxina
                 try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, [x for x in S.mensagens() if x.get('em', '') <= m['em']])
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
                 if rp.get('texto'): S.fala(rp['texto'][:500])
