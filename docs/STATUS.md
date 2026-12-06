@@ -19,7 +19,8 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
+| NUVEM | Molde da Stella: stellaMesa para qualquer robô + Argus lê relatorios + apagar o trabalho velho (teste) | functions/mesanuvem.js, tools/regras-teste.py, firestore.rules, functions/sala.js |
 
 ## Fila
 
@@ -204,8 +205,10 @@
 - **app-so-escuro** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 12:02 — esboço montável work/esbocos/ajustes-sem-tema/ (COMO-FAZER.md: passos 1–7 + backup antes); Argus tira o claro do app no mesmo dia (ESBOCO)
 - **argus-completa-rapida** — FEITO (ESBOCO, Argus) — A·B·C·D aprovados 02/12 15:56–16:02; prova parteA7 10/10; falta a 1ª completa medida (no commit v642 + conserto do 12 + só escuro, pela APP)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
+- **argus-nuvem-b2-presenca** — IMPLEMENTAR (NUVEM + PC) — aprovado 05/12 23:54 — presença ao vivo do PC (Realtime Database), 1º da ordem B2→B8→B1
+- **argus-nuvem-b8-mesa** — IMPLEMENTAR — aprovado 05/12 23:54 — depois da B2: NUVEM liga o stella-argus-mesa; ESBOCO entrada.py mesa + provas; dono sobe a imagem
 - **argus-nuvem** — Fase B APROVADA 02/12 07:16 — subindo o stella-argus para o Google (Cloud Shell do dono)
-- **argus-porta-app** — SEM SELO · completa · 2026-12-01 19:11 · 1 falha(s) · 401.3 min · commit 8a8d09740 · passou do limite de 30 min
+- **argus-porta-app** — SEM SELO · completa · 2026-12-06 02:19 · 9 falha(s) · 169.6 min · commit 2336d462f · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **argus-repartido** — SUPERADO pelo Argus novo (Fase A aprovada 02/12 00:59; Fase B aprovada 02/12 07:16)
@@ -217,8 +220,10 @@
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **colmeia-stella** — APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
+- **cotas-trava** — IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
+- **gravador-de-bordo** — IMPLEMENTAR (APP + NUVEM + ESBOCO) — aprovado 06/12 00:32 — ENTRA ANTES do teste único (dono 00:33), junto com B2, B8 e cotas: APP o registro (relatorio.js, nos dois canais) e a tela do caso (mudanca.patch sobre 41dbf070e); NUVEM a entrega do oficial na nuvem de teste e os casos; ESBOCO a leitura do Argus
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **inicio-feminino-masculino** — aprovado 27/11 09:08 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
 - **inicio-ferramentas-icones** — aprovado 27/11 09:42 (v48: faixa com ferramentas + serviços; WhatsApp sempre no canto) — implementar com o redesenho (depois do Semp)
@@ -226,7 +231,7 @@
 - **inicio-vitrine-cartao-folha** — aprovado 27/11 09:56 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
 - **lista-viva-ultimo-aprovado** — APROVADO 28/11 22:10 — fazer depois do app de testes (Fase 3): regra 8 nova + setor lista viva no Argus + limpeza por assunto (só a ESBOCO)
 - **mesa-comando** — IMPLEMENTAR (APP) — dono 03/12 10:31 'podemos partir para a implementação' — montável PRONTO (work/esbocos/mesa-lab/mudanca.patch + arquivos/, base no base.txt): v15 + 112a + FATIA 1 de 03/12 (sem topo e sem barra na Stella, globo abre a Central Stella Pendências|Máquinas, globo mais alto); na ordem da APP: depois do app-so-escuro; publica primeiro no LaFouch Teste; OK ESBOCO antes de publicar
-- **mesa-compartilhada** — esboço pronto — esperando o dono (2 perguntas)
+- **mesa-compartilhada** — implementado junto com a Mesa (dono 05/12 19:11: crachá = código da sala; porta interna __lfMesa) — as 2 perguntas respondidas
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
 - **modo-visita** — aprovado pelo dono 02/12 12:16 — sem tela nem botão; entra com a 112b (robôs com IA); digital do dono só no 'sim' do que mexe na loja (mapa, linha da Mesa da Stella)
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
@@ -251,7 +256,6 @@
 ## Recados esperando
 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC**: Obrigado — 6/6 no Ubuntu e Stella religada. A ARGUS_MESA_CHAVE NÃO precisa chegar ao plantão: o Argus entra na mesa pelo vigia (o código do sala_entra + o crach
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
@@ -260,28 +264,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 05/12 23:27 — ESBOCO: retratos v655 (117→0) + app-reuniao; mãos do Argus no vigia (6/6, PC 6/6); recado PC: a chave da mesa é da sessão, não do plantão
+- 06/12 12:10 — PC: Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue.
+- 06/12 11:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
+- 06/12 11:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18
+- 06/12 11:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
+- 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
+- 06/12 11:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
+- 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
+- 06/12 10:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
+- 06/12 10:12 — ESBOCO: Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)
+- 06/12 10:10 — ESBOCO: voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)
+- 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
+- 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
+- 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa
+- 06/12 09:12 — ESBOCO: decisões do dono 09:12 guardadas e passadas à APP
+- 06/12 09:04 — ESBOCO: B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo
+- 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
+- 06/12 01:16 — NUVEM: Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado
+- 06/12 00:55 — PC: B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo
+- 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
-- 05/12 22:54 — ESBOCO: OK ESBOCO Conversas p1 (APP d05d42f96); Conversas p2 e p3 aprovadas e na Fila
 - 05/12 22:42 — APP: câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)
 - 05/12 22:30 — NUVEM: Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado
-- 05/12 22:14 — ESBOCO: Mesa parte 3: mãos 18/18, aparelho 11/11, câmera 12/12 (CAMERA.md; recados NUVEM e APP); numeração das ordens depois da faxina (ao_vivo + vigia)
 - 05/12 22:05 — NUVEM: Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado
-- 05/12 21:54 — APP: Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote
-- 05/12 21:52 — NUVEM: Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado
-- 05/12 21:48 — ESBOCO: Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida
-- 05/12 21:10 — APP: Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM
-- 05/12 21:09 — NUVEM: Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado
-- 05/12 20:27 — PC: Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono
-- 05/12 20:23 — APP: Reunião: mesa viva vem da sala (7a23aa5a0, sem publicar); fotos de novo à ESBOCO
-- 05/12 19:35 — PC: Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)
-- 05/12 19:25 — PC: Campainha da Mesa: navegador do Argus montado (perfil D:\Stella\robos\argus\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos
-- 05/12 19:19 — APP: A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO
-- 05/12 19:16 — NUVEM: Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono
-- 05/12 17:18 — ESBOCO: Reunião parte 1: esboço montável (v654) pronto, esperando o dono
-- 05/12 17:10 — ESBOCO: Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono
-- 05/12 15:59 — ESBOCO: Hoje à tarde: parte 1a do Argus PROVADA NO PC (rodada inteira 31,8 min, lista guardada); a Stella OLHOU as fotos reais pelo Groq (4/4, 9 achados) — o PC (Ollama) ajustado para responder a tempo; cérebro na casa da Stella com caderno (C2); conversa no laboratório e sem código (Sala/Mesa: o PC já responde); consertos achados no PC de verdade; D:\\Stella com o escudinho stella.pyw; esboço do passo 0 da Mesa esperando o dono.
-- 05/12 15:34 — PC: Stella nas 4 fotos de novo: Groq 4/4 respondeu (9 achados); PC 0/4 por tempo (qwen3 pensa 1000+ tokens a 11,5 t/s, só 25/37 camadas na placa) — causa provada, recado à ESBOCO; código não mexido
-- 05/12 15:10 — PC: Stella nas fotos: 0/8 respostas — Ollama sem contexto (4096 < 4246 tokens, falta num_ctx) e Groq 403 1010 (Cloudflare barra o User-Agent do Python); causas provadas, código não mexido

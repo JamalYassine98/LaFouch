@@ -4,13 +4,15 @@
   python3 tools/mesa.py chave <SESSÃO>         gera a chave da sessão (uma vez) e mostra a impressão digital
   python3 tools/mesa.py entra <SESSÃO> <chave> [roteiro.json | -]
         entra na mesa aberta: a NUVEM (mesaEntra) confere a chave, a mesa aberta e se o dono te marcou, e devolve o código
-        da sala SÓ para ti; daí segue a porta de sempre do laboratório (ao_vivo.py --sessao), sem o código passar pelo chat
+        da sala SÓ para ti; liga o TEU APARELHO na mesa (a tua câmera na Reunião, parte 2 aprovada 05/12 17:26) e segue a
+        porta de sempre do laboratório (ao_vivo.py --sessao) com o MESMO crachá dele, sem o código passar pelo chat
+  (interno) python3 tools/mesa.py aparelho <SESSÃO>   o aparelho da sessão, em segundo plano (o código vem por MESA_CODIGO)
 
 A CHAVE nunca vai para o projeto, o chat, um arquivo ou um recado (o repositório é público): ela mora só no
 "Cofre da Mesa — <SESSÃO>" da própria sessão (uma tarefa agendada que nunca toca antes de um ano).
 Só a IMPRESSÃO DIGITAL (sha256) vai à NUVEM, por recado.
 """
-import hashlib, json, os, secrets, subprocess, sys, urllib.error, urllib.request
+import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.request
 
 SESSOES = ('APP', 'ESBOCO', 'NUVEM', 'SITE', 'PC')
 
@@ -63,8 +65,45 @@ def entra(nome, k, resto=()):
         sys.exit('falta a chave: ela está no teu "Cofre da Mesa — ' + s + '"')
     c = pede_codigo(s, k)
     print('mesa aberta: entrando como ' + s + ' (código só nesta máquina, não vai para o chat)')
+    liga_aparelho(s, c)
     # a porta de sempre do laboratório (regra 1c): o mesmo ao_vivo.py, agora com o código que a NUVEM deu só a esta sessão
     sys.exit(subprocess.call([sys.executable, AO_VIVO, c, '--sessao', s] + list(resto)))
+
+
+def _vivo(pid):
+    try: os.kill(pid, 0); return True
+    except (OSError, TypeError): return False
+
+
+def liga_aparelho(s, c, espera=90):
+    """o aparelho da sessão (uma vez por sala): em segundo plano, guarda a porta e mostra a tela dela na Reunião. As ordens esperam a
+    porta dele (um crachá só por sessão). Sem a porta — o aparelho caiu ou demorou — as ordens seguem sozinhas, como antes."""
+    sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
+    pidf = os.path.join(A.PORTAS, s + '.pid')
+    try: pid = int(open(pidf).read())
+    except (OSError, ValueError): pid = None
+    if A.porta_guardada(c, s) and _vivo(pid): return print('o teu aparelho já está na mesa')
+    os.makedirs(A.PORTAS, mode=0o700, exist_ok=True)
+    p = subprocess.Popen([sys.executable, os.path.abspath(__file__), 'aparelho', s], env=dict(os.environ, MESA_CODIGO=c),
+                         stdout=open(os.path.join(A.PORTAS, s + '.log'), 'a'), stderr=subprocess.STDOUT, start_new_session=True)
+    open(pidf, 'w').write(str(p.pid))
+    for _ in range(espera * 2):   # espera a porta dele OU ele cair (o que vier primeiro)
+        if A.porta_guardada(c, s): return print('o teu aparelho entrou na mesa (a tua câmera aparece na Reunião)')
+        if p.poll() is not None: break
+        time.sleep(0.5)
+    print('o teu aparelho não entrou (veja %s); sigo sem câmera' % os.path.join(A.PORTAS, s + '.log'))
+
+
+def aparelho(nome):
+    s = sessao(nome); c = os.environ.get('MESA_CODIGO', '')
+    if not (len(c) == 6 and c.isdigit()): sys.exit('aparelho: falta o código (MESA_CODIGO)')
+    sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
+    sys.path[:0] = [os.path.join(os.path.dirname(AO_VIVO), '..', 'maos'), os.path.join(os.path.dirname(AO_VIVO), '..', 'motor'),
+                    os.path.join(os.path.dirname(AO_VIVO), '..', '..', '..', '..', 'kit')]
+    import aparelho as AP, threading
+    S = A.SalaNuvem(c, sessao=s); S.entra(guarda=True)
+    log = lambda t: print(time.strftime('%d/%m %H:%M:%S ') + t, flush=True)
+    AP.na_mesa(S, S.vence, log, threading.Event(), s)
 
 
 if __name__ == '__main__':
@@ -73,6 +112,8 @@ if __name__ == '__main__':
         chave(a[1])
     elif len(a) in (3, 4) and a[0] == 'entra':
         entra(a[1], a[2], a[3:])
+    elif len(a) == 2 and a[0] == 'aparelho':
+        aparelho(a[1])
     else:
         print(__doc__)
         sys.exit(1)

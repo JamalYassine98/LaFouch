@@ -1,5 +1,17 @@
 {
-  "functions": [{ "source": "functions", "codebase": "default" }],
-  "firestore": { "rules": "firestore.teste.rules" },
-  "storage": { "rules": "storage.teste.rules" }
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default"
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.teste.rules"
+  },
+  "storage": {
+    "rules": "storage.teste.rules"
+  },
+  "database": {
+    "rules": "database.teste.rules.json"
+  }
 }

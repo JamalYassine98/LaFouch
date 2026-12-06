@@ -4,45 +4,45 @@
  "arquivos": [],
  "ultimas": [
   {
-   "t": 1796524073.5112648,
-   "r": "retratos v655 (117→0) + app-reuniao; mãos do Argus no vigia (6/6, PC 6/6); recado PC: a chave da mesa é da sessão, não do plantão"
+   "t": 1796568585.2060041,
+   "r": "animações: esboço + roteiro do teste para a sessão PC"
   },
   {
-   "t": 1796522080.8150845,
-   "r": "OK ESBOCO Conversas p1 (APP d05d42f96); Conversas p2 e p3 aprovadas e na Fila"
+   "t": 1796567800.389977,
+   "r": "molde da Stella (lugar.py + stella-mesa) — 18/18"
   },
   {
-   "t": 1796519659.1298754,
-   "r": "Mesa parte 3: mãos 18/18, aparelho 11/11, câmera 12/12 (CAMERA.md; recados NUVEM e APP); numeração das ordens depois da faxina (ao_vivo + vigia)"
+   "t": 1796566963.5792038,
+   "r": "B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)"
   },
   {
-   "t": 1796518094.5327168,
-   "r": "Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida"
+   "t": 1796565680.1060789,
+   "r": "retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final"
   },
   {
-   "t": 1796501906.29123,
-   "r": "Reunião parte 1: esboço montável (v654) pronto, esperando o dono"
+   "t": 1796564450.7687838,
+   "r": "Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2"
   },
   {
-   "t": 1796501402.4971018,
-   "r": "Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono"
+   "t": 1796562902.9742215,
+   "r": "Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale"
   },
   {
-   "t": 1796497181.025507,
-   "r": "Hoje à tarde: parte 1a do Argus PROVADA NO PC (rodada inteira 31,8 min, lista guardada); a Stella OLHOU as fotos reais pelo Groq (4/4, 9 achados) — o PC (Ollama) ajustado para responder a tempo; cérebro na casa da Stella com caderno (C2); conversa no laboratório e sem código (Sala/Mesa: o PC já responde); consertos achados no PC de verdade; D:\\\\Stella com o escudinho stella.pyw; esboço do passo 0 da Mesa esperando o dono."
+   "t": 1796562771.184449,
+   "r": "Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)"
   },
   {
-   "t": 1796486882.6192794,
-   "r": "Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/)."
+   "t": 1796562628.453402,
+   "r": "voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)"
   },
   {
-   "t": 1796483891.5241067,
-   "r": "OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista)."
+   "t": 1796559140.2164443,
+   "r": "decisões do dono 09:12 guardadas e passadas à APP"
   },
   {
-   "t": 1796483331.1240497,
-   "r": "Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP."
+   "t": 1796558676.9317648,
+   "r": "B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo"
   }
  ],
- "leu": 1796523150.0324538
+ "leu": 1796566367.0969656
 }

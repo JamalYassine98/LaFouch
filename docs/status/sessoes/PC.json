@@ -4,6 +4,18 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796569823.63056,
+   "r": "Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue."
+  },
+  {
+   "t": 1796559946.3972018,
+   "r": "B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)"
+  },
+  {
+   "t": 1796529333.0104225,
+   "r": "B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo"
+  },
+  {
    "t": 1796513276.8901315,
    "r": "Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono"
   },
@@ -30,19 +42,7 @@
   {
    "t": 1796492636.1757476,
    "r": "cérebro visto do Ubuntu (só conferir): Ollama NÃO alcançável do WSL (escuta só 127.0.0.1 no Windows; WSL em NAT, sem .wslconfig); GROQ_API_KEY chega ao Ubuntu pelo WSLENV do usuário (shell e plantão pid 3370 têm); rodada 1728-app-m1 intocada"
-  },
-  {
-   "t": 1796492068.1150167,
-   "r": "cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada"
-  },
-  {
-   "t": 1796490328.175488,
-   "r": "escudinho stella.pyw instalado: %LOCALAPPDATA%\\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada"
-  },
-  {
-   "t": 1796490149.848001,
-   "r": "casa D:\\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado"
   }
  ],
- "leu": 1796512878.4774787
+ "leu": 1796569512.0173197
 }

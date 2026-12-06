@@ -794,13 +794,13 @@
  "ligacoes": [
   {
    "i": 0,
-   "nome": "Pendências",
+   "nome": "Notificações",
    "act": "view",
    "id": "notif",
    "tag": "button",
    "sinal": "",
    "aba": -1,
-   "faz": "sai para: Pendências [notif]"
+   "faz": "sai para: Notificações [notif]"
   },
   {
    "i": 1,
@@ -882,6 +882,13 @@
   "commit": "41dbf070e",
   "aprovacoes": [
    "02/12 15:38 · DONO: AUTORIZADO — EXCEÇÃO DA REGRA 21"
-  ]
+  ],
+  "toques": {
+   "quando": "06/12/2026 10:51 (ESBOCO)",
+   "commit": "b958adc85",
+   "porque": [
+    "02/12 11:20 · DONO: APROVADA a MESA DE COMANDO (o sino abre Notificações)"
+   ]
+  }
  }
 }

@@ -7,6 +7,7 @@
 //     (Cliente VIP: até 20% a mais), e o valor pago tem de cobrir o piso das duas (nunca prejuízo); sem piso cadastrado = não pode ser presente;
 //   · no máximo 1 peça de presente, quantidade 1; um cartão por pedido; trocar de cartão tira a peça de presente (o site faz; aqui só se confere).
 const ofe = (p) => !!(p && +p.de > +p.n);
+// peça fora de venda (não existe, esgotada, oculta ou não liberada) — a regra única; o destaque das avaliações (loja.js) usa esta mesma
 const esg = (p) => !p || p.aviso === 'Esgotado' || p.oculto === true || p.lib === false;
 const VIP_A_MAIS = 0.2;
 
@@ -74,4 +75,4 @@ function valorAPagar(f, total, minimo, it, cot, mot) {
   if (!(valor > 0) || valor < min) { mot.push('PIX abaixo do mínimo: R$ ' + valor / 100 + ' (mínimo R$ ' + min / 100 + ')'); return null; }
   return { moeda: 'brl', valor };
 }
-module.exports = { podeSer, confere, ofe, VIP_A_MAIS };
+module.exports = { podeSer, confere, ofe, esg, VIP_A_MAIS };

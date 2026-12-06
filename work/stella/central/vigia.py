@@ -61,39 +61,38 @@ def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não
 
 
 def maos_na_mesa(S, vence, log, para, teste=None):
-    """O APARELHO DO ARGUS NA MESA (Mesa parte 3, ESBOCO-MAOS.md + CAMERA.md): o LaFouch Teste publicado, aberto no navegador dele,
-    entra na mesa com o MESMO crachá do vigia (a resposta da porta que o vigia já recebeu — uma geração só: a regra da NUVEM recusa
-    login velho) e a câmera dele manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada 15 s parada).
-    Roda até a sala acabar ou para.is_set(). teste = {'pasta': www já baixado, 'rotas': função(contexto)} (as provas)."""
+    """O APARELHO DO ARGUS NA MESA (Mesa parte 3): o mesmo aparelho.na_mesa das sessões, como ARGUS e com o crachá do vigia."""
     sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
-    import aparelho, camera
-    from playwright.sync_api import sync_playwright
-    try:
-        www = (teste or {}).get('pasta') or aparelho.baixa()[0]
-        with sync_playwright() as pw:
-            A = aparelho.Aparelho(pw, perfil=None if teste else os.path.join(aparelho.PASTA, 'perfil'))
-            A.ctx.route('**/salaEntra', lambda r: r.fulfill(json=S.porta))   # a mesma porta do vigia (nada de 2ª geração)
-            if teste and teste.get('rotas'): teste['rotas'](A.ctx)
-            A.abre(www); r = A.entra(S.codigo); log('mãos: o aparelho do Argus entrou na mesa (%s)' % r)
-            C = camera.Camera(A.maos); ultimo, t_ult = None, 0
-            while time.time() < vence and not para.is_set():
-                agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
-                if agora != ultimo or time.time() - t_ult > 15:
-                    if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
-                para.wait(1)
-            A.fecha()
-    except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
-    log('mãos: o aparelho do Argus saiu da mesa')
+    import aparelho
+    aparelho.na_mesa(S, vence, log, para, 'ARGUS', teste)
 
 
-def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True):
-    """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si)."""
+ENTREI = 'Entrei. Estou olhando a tela.'
+SEM_PC = 'Senhor, o PC está desligado. Sigo assim, um pouco mais lento.'   # B8 (dono 05/12 23:50): um Argus só — onde ele trabalha não vira outro Argus
+
+
+def respondido_ate(S):   # a troca PC ↔ nuvem é do MOLDE da Stella (central/lugar.py); aqui só o nome do Argus na sala
+    import lugar
+    return lugar.respondido_ate(S, QUEM)
+
+
+def _primeira(S, texto):   # a 1ª fala troca o "pensando…" que a nuvem deixou enquanto a máquina ligava (B8), se a sala souber trocar
+    (getattr(S, 'chegou', None) or S.fala)(texto)
+
+
+def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, desde=None, troca=None, ao_sair=None, ao_entrar=None):
+    """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si).
+    B8 (aprovado 05/12 23:54) — a mesa passa de um lugar ao outro sem parecer outro Argus: abertura=None entra calado (o PC que recebe
+    a mesa da nuvem); desde = a última mensagem já respondida por quem saiu (nada do dono fica sem resposta na troca); troca() = True
+    quando o PC voltou e quer a mesa: termina as respostas em curso e sai; ao_sair(visto) avisa até onde respondeu."""
     if time.time() >= vence: return
     pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
     bat, pac = os.path.join(pasta, 'vigia.json'), os.path.join(pasta, 'pacote.jsonl')
     S.entra()
-    visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
-    S.fala('Entrei. Estou olhando a tela.'); log('vigia: entrou na sala')
+    if ao_entrar: ao_entrar()
+    visto = desde if desde is not None else max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
+    if abertura: _primeira(S, abertura)
+    log('vigia: entrou na sala')
     para = threading.Event()
     if maos and getattr(S, 'porta', None): threading.Thread(target=maos_na_mesa, args=(S, vence, log, para), daemon=True).start()   # a câmera dele na Reunião
     threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
@@ -110,15 +109,32 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True):
                 else: S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
                 with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': tela, 'textos': tx, 'argus': rp.get('texto'), 'degrau': rp.get('degrau'), 'caminho': rp.get('caminho')}, ensure_ascii=False) + '\n')
             json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
+            if troca and troca(): log('vigia: o PC voltou; a mesa passa a ele'); break   # depois de responder tudo o que já estava escrito
         except SystemExit as e:   # a sala fechou para o Argus (desligada, vencida ou sem permissão): sai
             log('vigia: %s' % str(e)[:200]); break
         dorme(1)
     para.set(); log('vigia: saiu da sala')
+    if ao_sair: ao_sair(visto)
 
 
-def liga(codigo, vence, CX, log=None):
-    """liga o vigia numa linha própria (dentro do plantão do PC)."""
+def liga(codigo, vence, CX, log=None, nuvem=None, abre=None, roda=None, dorme=time.sleep):
+    """liga o vigia numa linha própria (dentro do plantão do PC).
+    B8 · a mesa passa da nuvem ao PC (lado do PC): nuvem() = o mesmo Argus está trabalhando na nuvem (presenca/argus/nuvem.on, que a
+    ponte lê ao vivo). Ela sai sozinha ao ver o PC presente, depois de terminar a resposta em curso — o PC espera ela apagar (lógica,
+    sem relógio: nunca os dois falando juntos). Se o Argus já falou nesta sala (lá ou aqui), o PC entra CALADO e segue de onde ele
+    parou (respondido_ate: nada do dono fica sem resposta, nada é respondido duas vezes); sala nova = entra como sempre."""
     def registra(t):
         try: open(os.path.join(CX, 'sala', 'vigia.log'), 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + t + '\n')
         except Exception: pass
-    th = threading.Thread(target=vigia, args=(abre_sala(codigo), CX, log or registra, vence), daemon=True); th.start(); ATIVO[codigo] = th
+    log, abre = log or registra, abre or abre_sala
+    espera = bool(nuvem and nuvem())
+    S0 = None if espera else abre(codigo)   # sem esperar, a sala abre aqui mesmo: o erro volta no pedido (como sempre)
+    def corre(S=S0):
+        if espera:
+            log('vigia: o Argus está na mesa pela nuvem; espero ela sair')
+            while nuvem() and time.time() < vence: dorme(1)
+            if time.time() >= vence: return
+            S = abre(codigo)
+        ja = any(m.get('sessao') == QUEM for m in S.mensagens())
+        (roda or vigia)(S, CX, log, vence, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
+    th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th

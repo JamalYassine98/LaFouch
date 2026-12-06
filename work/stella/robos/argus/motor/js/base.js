@@ -89,8 +89,8 @@ A.instante=()=>{const vist={},est={};for(const e of [...document.querySelectorAl
 A.depois=()=>{const a=window.__argusAntes;if(!a)return 'não achado';const d=A.instante();
  // janela de baixo deixa a tela de trás à vista em cima; o que sobe cobrindo tudo e troca o endereço é outra tela
  if(d.jan!==null&&d.jan!==a.jan&&d.janTop>innerHeight*0.08)return 'abre a janela de baixo: '+d.jan;   // (antes do endereço: no site, abrir a peça também troca o endereço)
+ if(d.tit!==a.tit)return 'sai para: '+d.tit;   // trocou de tela: as caixas soltas da tela NOVA (o globo da Stella) não são um menu que abriu
  const m=d.flut.filter(t=>!a.flut.includes(t));if(m.length)return 'abre o menu: '+m[0].slice(0,50);
- if(d.tit!==a.tit)return 'sai para: '+d.tit;
  const pc=d.cima.filter(t=>!a.cima.includes(t));if(pc.length)return 'abre tela por cima: '+pc[0];   // camada opaca que cobre tudo sem trocar de tela
  if(d.jan!==null&&d.jan!==a.jan)return 'abre tela por cima: '+d.jan;
  const mud=Object.keys(d.est).filter(k=>k in a.est&&a.est[k]!==d.est[k]);

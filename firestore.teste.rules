@@ -1,5 +1,5 @@
 // GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.
-// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só a área de relatórios.
+// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só as áreas do teste (relatórios e Argus ao vivo).
 rules_version = '2';
 // Regras do Firestore da La Fouch (cópia oficial no projeto desde 12/11/2026).
 // Publicar: copiar TUDO e colar em Firebase › Firestore › Regras › Publicar
@@ -91,22 +91,307 @@ service cloud.firestore {
     }
     // S2 (20/11, parte 3): usuarios/ (nome de usuário → e-mail) não tem mais "match": fica FECHADA.
     // Só a função "conta" lê (entrar com nome de usuário antigo); o site não lê nem cria mais.
-    // TESTE (28/11/2026): relatório de erro do app "LaFouch Teste" — só criar; leitura só pelas sessões (conta só-leitura)
+
+    // ---------- CENTRAL DA STELLA (aprovada pelo dono 02/12 12:49; fatia 1 da nuvem 03/12) ----------
+    // Desenho: work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md · Máquinas: work/argus/esbocos/central-pc/FATIA2-MAQUINAS.md
+    // Quem fala vem do LOGIN, nunca do que está escrito: robo/onde/ate do crachá nascem só na porta stellaPasse (servidor).
+    // stellaAvisos e stellaDigital só o servidor grava (stellaDigital não tem leitura: as regras consultam por get()).
+    // A lista das ações e as que MEXEM NA LOJA moram aqui e no functions/stella.js — o teste-stella.js confere que são iguais.
+    function robos() { return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']; }
+    function vale(t) { return 'ate' in t && t.ate is int && t.ate > request.time.toMillis(); }
+    function cracha() {
+      return request.auth != null && 'robo' in request.auth.token && request.auth.token.robo in robos()
+        && 'onde' in request.auth.token && request.auth.token.onde in ['pc', 'nuvem'] && vale(request.auth.token);
+    }
+    function sessao() {
+      return request.auth != null && 'sessao' in request.auth.token && request.auth.token.sessao == true && vale(request.auth.token);
+    }
+    function acoes() {
+      return ['conversar', 'lembrar', 'marcar_visto', 'conferir', 'android', 'pausar', 'retomar', 'conferir_vozes', 'saude',
+              'preco', 'cupom', 'publicar', 'dinheiro', 'apagar', 'voz_gera', 'voz_ensina', 'sala_entra', 'religar', 'conversa'];
+    }
+    // os dados das ações que levam argumentos (VOZES, ferramenta da Stella, aprovada 04/12 00:24): a forma mora só aqui;
+    // as outras ações não levam dados
+    function dadosOk(p) {
+      return p.acao == 'voz_gera'
+          ? ('dados' in p && p.dados is map && p.dados.keys().hasOnly(['robo', 'frase']) && p.dados.keys().hasAll(['robo', 'frase'])
+             && p.dados.robo in robos() && texto(p.dados.frase, 300))
+        : p.acao == 'voz_ensina'
+          ? ('dados' in p && p.dados is map && p.dados.keys().hasOnly(['estudo', 'fala', 'palavras', 'motivo'])
+             && p.dados.keys().hasAll(['estudo', 'fala', 'palavras', 'motivo']) && texto(p.dados.estudo, 120)
+             && p.dados.fala in ['boa', 'robotica'] && p.dados.palavras is list && p.dados.palavras.size() <= 20
+             && p.dados.motivo is string && p.dados.motivo.size() <= 300)
+        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido ao Argus e na sala
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence', 'chama'])
+             && p.dados.keys().hasAll(['codigo', 'vence']) && p.dados.codigo is string && p.dados.codigo.matches('^[0-9]{6}$')
+             && p.dados.vence is timestamp
+             // MESA (05/12 18:48): quem o Argus chama para a sala — as sessões da porta salaEntra (a mesma lista do functions/sala.js)
+             && (!('chama' in p.dados) || (p.dados.chama is list && p.dados.chama.size() <= 8
+                 && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']))))
+        : p.acao == 'conversa'  // conversar com o Argus sem código (dono 05/12 15:41): na Sala ou na Mesa
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar'])
+             && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa'])
+        : !('dados' in p);
+    }
+    function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
+    function texto(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
+    // o prazo de apagar (TTL do Firestore no campo "expira"): quem escreve põe a data; a regra aceita só ±1 dia do prazo aprovado
+    function expiraEm(dias) {
+      return request.resource.data.expira is timestamp
+        && request.resource.data.expira > request.time + duration.value(dias - 1, 'd')
+        && request.resource.data.expira < request.time + duration.value(dias + 1, 'd');
+    }
+    // a digital do dono (passkey) gravada pelo servidor: vale para o pacote e os 5 minutos seguintes; tela travou = acabou
+    function digitalOk(id) {
+      return id is string && exists(/databases/$(database)/documents/stellaDigital/$(id))
+        && get(/databases/$(database)/documents/stellaDigital/$(id)).data.ate > request.time;
+    }
+    // entrada: cada robô entrega só com o próprio nome; os robôs do app entregam com o login do dono (D1); ninguém muda nem apaga
+    match /stellaEntrada/{d} {
+      allow read: if dono();
+      allow create: if request.resource.data.keys().hasOnly(['robo', 'tipo', 'assunto', 'texto', 'quando', 'de_onde', 'link', 'expira'])
+        && request.resource.data.keys().hasAll(['robo', 'tipo', 'assunto', 'texto', 'quando', 'de_onde', 'expira'])
+        && request.resource.data.tipo in ['normal', 'atencao', 'urgente']
+        && texto(request.resource.data.assunto, 120) && texto(request.resource.data.texto, 500)
+        && (!('link' in request.resource.data) || texto(request.resource.data.link, 300))
+        && request.resource.data.quando == request.time && expiraEm(90)
+        && ((cracha() && request.resource.data.robo == request.auth.token.robo && request.resource.data.de_onde == request.auth.token.onde)
+            || (dono() && request.resource.data.de_onde == 'app' && request.resource.data.robo in robos()));
+    }
+    // pedidos: só o dono e as sessões dão ordens; só o robô "para" lê e responde (sempre para frente); o que mexe na loja só com a digital
+    match /stellaPedidos/{d} {
+      allow read: if dono() || (cracha() && resource.data.para == request.auth.token.robo);
+      allow create: if request.resource.data.keys().hasOnly(['para', 'de', 'acao', 'ordem', 'quando', 'estado', 'pacote', 'digital', 'dados'])
+        && request.resource.data.keys().hasAll(['para', 'de', 'acao', 'ordem', 'quando', 'estado'])
+        && request.resource.data.para in robos() && request.resource.data.acao in acoes() && dadosOk(request.resource.data)
+        && texto(request.resource.data.ordem, 2000) && request.resource.data.quando == request.time
+        && request.resource.data.estado == 'novo'
+        && ((dono() && request.resource.data.de == 'dono'
+              && (!(request.resource.data.acao in mexe()) || digitalOk(request.resource.data.digital)))
+            || (sessao() && request.resource.data.de == 'sessao' && !(request.resource.data.acao in mexe())));
+      allow update: if (cracha() && resource.data.para == request.auth.token.robo
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'resposta', 'respondido'])
+          && ((resource.data.estado == 'novo' && request.resource.data.estado in ['recebido', 'feito', 'falhou'])
+              || (resource.data.estado == 'recebido' && request.resource.data.estado in ['feito', 'falhou']))
+          && (!('resposta' in request.resource.data) || texto(request.resource.data.resposta, 2000))
+          && request.resource.data.respondido == request.time)
+        || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+          && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
+    }
+    // avisos e histórico (90 dias): só a Stella (servidor) escreve; só o dono lê
+    match /stellaAvisos/{d} {
+      allow read: if dono();
+    }
+    // o que o robô aprendeu na conversa com o dono (D3): cada robô escreve e lê só o próprio; o dono lê tudo e pode apagar
+    match /stellaAprendizado/{d} {
+      allow read: if dono() || (cracha() && resource.data.robo == request.auth.token.robo);
+      allow create: if request.resource.data.keys().hasOnly(['robo', 'licao', 'quando'])
+        && request.resource.data.keys().hasAll(['robo', 'licao', 'quando'])
+        && texto(request.resource.data.licao, 500) && request.resource.data.quando == request.time
+        && ((cracha() && request.resource.data.robo == request.auth.token.robo) || (dono() && request.resource.data.robo in robos()));
+      allow delete: if dono();
+    }
+    // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina
+    // "vivo" é o sinal de vida (a presença dos robôs na Central)
+    match /stellaMaquinas/{onde} {
+      allow read: if dono() || (cracha() && request.auth.token.onde == onde);
+      allow create, update: if cracha() && request.auth.token.onde == onde
+        && request.resource.data.keys().hasOnly(['vivo', 'por', 'fazendo', 'pausado', 'saude', 'limite_gratis'])
+        && request.resource.data.vivo == request.time && request.resource.data.por == request.auth.token.robo
+        && (!('pausado' in request.resource.data) || request.resource.data.pausado is bool)
+        && (!('fazendo' in request.resource.data) || request.resource.data.fazendo == null
+            || (request.resource.data.fazendo is map && request.resource.data.fazendo.keys().hasOnly(['robo', 'o_que', 'desde'])
+                && request.resource.data.fazendo.robo in robos() && texto(request.resource.data.fazendo.o_que, 80)))
+        && (!('saude' in request.resource.data) || (request.resource.data.saude is map && request.resource.data.saude.size() <= 8))
+        && (!('limite_gratis' in request.resource.data) || request.resource.data.limite_gratis is map);
+    }
+    // estudos (fatia 2): o resultado de cada estudo, escrito PELO robô que estudou, onde estudou; só cria; apaga sozinho em 30 dias
+    match /stellaEstudos/{d} {
+      allow read: if dono();
+      allow create: if cracha()
+        && request.resource.data.keys().hasOnly(['robo', 'o_que', 'onde', 'estado', 'resumo', 'comeco', 'fim', 'expira'])
+        && request.resource.data.keys().hasAll(['robo', 'o_que', 'onde', 'estado', 'resumo', 'comeco', 'fim', 'expira'])
+        && request.resource.data.robo == request.auth.token.robo && request.resource.data.onde == request.auth.token.onde
+        && request.resource.data.estado in ['pronto', 'parou', 'sem_selo']
+        && texto(request.resource.data.o_que, 80) && texto(request.resource.data.resumo, 120)
+        && request.resource.data.comeco is timestamp && request.resource.data.comeco <= request.time
+        && request.resource.data.fim == request.time && expiraEm(30);
+    }
+    // TESTE (28/11/2026): relatório de erro — só criar (e somar as vezes); leitura só pelas sessões (conta só-leitura).
+    // GRAVADOR DE BORDO (dono 06/12 00:32): o app OFICIAL também entrega aqui (canal 'oficial', a mesma conta anônima técnica);
+    // o mesmo caso na mesma hora soma 'vezes' (+1 por vez) no documento que o mesmo aparelho criou.
     match /relatorios/{id} {
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
-        && id.matches('^' + request.auth.uid + '_' + string(math.floor(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
-        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto'])
+        && id.matches('^' + request.auth.uid + '_' + string(int(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
+        && request.resource.data.keys().hasOnly(['canal', 'v', 'tipo', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'registro', 'vezes', 'ts', 'foto'])
         && request.resource.data.keys().hasAll(['canal', 'v', 'tela', 'erro', 'ts'])
-        && request.resource.data.canal == 'teste'
+        && request.resource.data.canal in ['teste', 'oficial']
         && request.resource.data.v is string && request.resource.data.v.size() <= 20
+        && request.resource.data.get('tipo', 'erro') in ['erro', 'travada', 'sync']
         && request.resource.data.tela is string && request.resource.data.tela.size() <= 60
         && request.resource.data.get('acao', '') is string && request.resource.data.get('acao', '').size() <= 80
         && request.resource.data.erro is string && request.resource.data.erro.size() <= 500
         && request.resource.data.get('pilha', '') is string && request.resource.data.get('pilha', '').size() <= 4000
         && request.resource.data.get('aparelho', '') is string && request.resource.data.get('aparelho', '').size() <= 120
+        && request.resource.data.get('registro', '') is string && request.resource.data.get('registro', '').size() <= 30000
+        && request.resource.data.get('vezes', 1) == 1
         && request.resource.data.ts == request.time
         && request.resource.data.get('foto', false) is bool;
+      allow update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && id.matches('^' + request.auth.uid + '_[0-9]+_(1?[0-9])$')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vezes'])
+        && request.resource.data.vezes == resource.data.get('vezes', 1) + 1;
+    }
+    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
+    match /stellaArgus/{que} {
+      allow read: if dono();
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && que in ['app', 'site', 'cam']
+        && request.resource.data.keys().hasOnly(['que', 'rodada', 'feitas', 'total', 'toques', 'avisos', 'seg', 'olhos', 'aviso', 'selo', 'quando', 'onde'])
+        && request.resource.data.keys().hasAll(['que', 'rodada', 'feitas', 'total', 'olhos', 'quando', 'onde'])
+        && request.resource.data.que == que && request.resource.data.onde == request.auth.token.onde
+        && request.resource.data.rodada is string && request.resource.data.rodada.size() <= 40
+        && request.resource.data.feitas is int && request.resource.data.total is int
+        && request.resource.data.get('toques', 0) is int && request.resource.data.get('avisos', 0) is int && request.resource.data.get('seg', 0) is int
+        && request.resource.data.olhos is list && request.resource.data.olhos.size() <= 30
+        && (request.resource.data.get('aviso', null) == null
+            || (request.resource.data.aviso is map && request.resource.data.aviso.keys().hasOnly(['olho', 'tela', 'texto', 'fotos', 'zona'])
+                && request.resource.data.aviso.get('texto', '') is string && request.resource.data.aviso.get('texto', '').size() <= 500))
+        && (request.resource.data.get('selo', null) == null || request.resource.data.selo is map)
+        && request.resource.data.quando == request.time;
+    }
+    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
+    function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    // a sessão que entrou pela porta: a marca da sala, dentro do prazo, e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho)
+    function daSala(c) {
+      return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+    }
+    function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
+    function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
+    function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
+    function viva(c) { return fim(sala(c)) > request.time; }
+    function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
+    function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs
+      return (!('versao' in d) || (d.versao is string && d.versao.size() <= 40)) && (!('passo' in d) || d.passo is int) && (!('total' in d) || d.total is int)
+        && (!('agora' in d) || (d.agora is string && d.agora.size() <= 80)) && (!('difs' in d) || d.difs is int);
+    }
+    match /salas/{c} {
+      allow create: if c.matches('^[0-9]{6}$') && aparelho()
+        && request.resource.data.keys().hasAll(['uid', 'criada', 'vence', 'estado'])
+        && request.resource.data.keys().hasOnly(['uid', 'criada', 'vence', 'estado', 'versao', 'passo', 'total', 'agora', 'difs'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.criada == request.time
+        && request.resource.data.vence is timestamp && request.resource.data.vence > request.time
+        && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando' && painel(request.resource.data);
+      allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c));
+      // o aparelho atualiza a faixa e pode parar/terminar; quem LIGA é só a porta salaEntra (servidor)
+      allow update: if aparelho() && resource.data.uid == request.auth.uid && fim(resource.data) > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'versao', 'passo', 'total', 'agora', 'difs'])
+        && (request.resource.data.estado == resource.data.estado || request.resource.data.estado in ['parada', 'terminada']) && painel(request.resource.data);
+      allow delete: if aparelho() && resource.data.uid == request.auth.uid;
+      // ordens/<SESSÃO>-0001…: cada sessão escreve só com o próprio nome na frente; 'criada' = hora do servidor (o celular cumpre por ela)
+      match /ordens/{n} {
+        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.criada == request.time
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
+          && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
+        allow get, list: if doAparelho(c) && viva(c);
+      }
+      // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
+      match /mensagens/{m} {
+        allow create: if viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
+              || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+        // B8: o "pensando…" que a nuvem escreve ao ligar o Argus da nuvem; só o próprio Argus (login da sala, sessão ARGUS) o troca pela 1ª fala
+        allow update: if m == 'ARGUS-chegando' && daSala(c) && request.auth.token.sessao == 'ARGUS' && viva(c)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
+          && request.resource.data.em is string && request.resource.data.em.size() <= 40;
+      }
+      // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
+      match /aqui/{s} {
+        allow create, update: if daSala(c) && viva(c) && s == request.auth.token.sessao && request.resource.data.sessao == s
+          && request.resource.data.keys().hasOnly(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.keys().hasAll(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.tela is string && request.resource.data.tela.size() <= 80
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 80
+          && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 100
+          && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 100
+          && request.resource.data.foto in ['', 'salas/' + c + '/aqui/' + s + '.jpg'] && request.resource.data.em is number;
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+      }
+      // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
+      match /respostas/{n} {
+        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
+          && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
+          && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
+          && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');
+        allow get: if daSala(c) && daSessao(n) && viva(c);
+      }
+    }
+    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala) na sincronização; nunca aprova, nunca a base, nunca a cópia do dia
+    function equipe() { return request.auth != null && request.auth.token.get('sala', '') != '' && daSala(request.auth.token.sala) && viva(request.auth.token.sala); }
+    function zapDe(d) { return d.matches('^zap-AP[A-Z0-9]{4}$') && request.resource.data.get('ap', '') == d.split('-')[1]; }
+    function zapCampos() { return request.resource.data.keys().hasOnly(['nome', 'ts', 'ap', 'st', 'cod', 'rev']); }
+    match /mov/{d} {
+      allow read, create: if equipe();
+    }
+    match /backups/{d} {
+      allow read: if equipe();
+      allow create: if equipe() && zapDe(d) && request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false && zapCampos();
+      allow update: if equipe() && zapDe(d) && zapCampos() && (
+        (request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false)        // pedir (de novo): o dono decide
+        || (request.resource.data.st == 'no' && request.resource.data.get('rev', false) == true)        // cancelar o próprio pedido
+        || (request.resource.data.get('st', '') == resource.data.get('st', '')
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
+    }
+    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
+    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga
+    function cotaOk(p, d, a) {
+      return d.keys().hasOnly(['claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb', 'claude_usd_fechado', 'groq_fechado', 'cloudrun_vcpu_s_fechado', 'cloudrun_gib_s_fechado', 'cloudbuild_min_fechado', 'testlab_fisico_min_fechado', 'testlab_virtual_min_fechado', 'imagens_gb_fechado'])
+          && (!('claude_usd' in d) || (d.claude_usd is number && (p == 'estado' || d.claude_usd >= a.get('claude_usd', 0))))
+          && (!('groq' in d) || (d.groq is number && (p == 'estado' || d.groq >= a.get('groq', 0))))
+          && (!('cloudrun_vcpu_s' in d) || (d.cloudrun_vcpu_s is number && (p == 'estado' || d.cloudrun_vcpu_s >= a.get('cloudrun_vcpu_s', 0))))
+          && (!('cloudrun_gib_s' in d) || (d.cloudrun_gib_s is number && (p == 'estado' || d.cloudrun_gib_s >= a.get('cloudrun_gib_s', 0))))
+          && (!('cloudbuild_min' in d) || (d.cloudbuild_min is number && (p == 'estado' || d.cloudbuild_min >= a.get('cloudbuild_min', 0))))
+          && (!('testlab_fisico_min' in d) || (d.testlab_fisico_min is number && (p == 'estado' || d.testlab_fisico_min >= a.get('testlab_fisico_min', 0))))
+          && (!('testlab_virtual_min' in d) || (d.testlab_virtual_min is number && (p == 'estado' || d.testlab_virtual_min >= a.get('testlab_virtual_min', 0))))
+          && (!('imagens_gb' in d) || (d.imagens_gb is number && (p == 'estado' || d.imagens_gb >= a.get('imagens_gb', 0))))
+          && (!('claude_usd_fechado' in d) || d.claude_usd_fechado is bool)
+          && (!('groq_fechado' in d) || d.groq_fechado is bool)
+          && (!('cloudrun_vcpu_s_fechado' in d) || d.cloudrun_vcpu_s_fechado is bool)
+          && (!('cloudrun_gib_s_fechado' in d) || d.cloudrun_gib_s_fechado is bool)
+          && (!('cloudbuild_min_fechado' in d) || d.cloudbuild_min_fechado is bool)
+          && (!('testlab_fisico_min_fechado' in d) || d.testlab_fisico_min_fechado is bool)
+          && (!('testlab_virtual_min_fechado' in d) || d.testlab_virtual_min_fechado is bool)
+          && (!('imagens_gb_fechado' in d) || d.imagens_gb_fechado is bool);
+    }
+    match /stellaCotas/{p} {
+      allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
+      allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|credito|estado)$') && cotaOk(p, request.resource.data, {});
+      allow update: if cracha() && cotaOk(p, request.resource.data, resource.data);
+    }
+    // TESTE (06/12/2026): as PENDÊNCIAS dos robôs para a Central Stella — UM lugar só (avisos das cotas e os casos do gravador).
+    // O robô do crachá cria e substitui as suas (o caso do gravador conta as vezes); 'em' é a hora do servidor; o dono lê e apaga.
+    match /stellaPendencias/{id} {
+      allow read, delete: if dono();
+      allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
+        && (resource == null || resource.data.robo == request.auth.token.robo)
+        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem'])
+        && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
+        && request.resource.data.robo == request.auth.token.robo && texto(request.resource.data.titulo, 80)
+        && request.resource.data.grave is bool && request.resource.data.em == request.time
+        && request.resource.data.get('sub', '') is string && request.resource.data.get('sub', '').size() <= 200
+        && request.resource.data.get('vezes', '') is string && request.resource.data.get('vezes', '').size() <= 10
+        && request.resource.data.get('desde', '') is string && request.resource.data.get('desde', '').size() <= 40
+        && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
+        && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
+        && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
+        && request.resource.data.get('quem', '') in ['', 'ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];
     }
   }
 }

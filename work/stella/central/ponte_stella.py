@@ -36,8 +36,13 @@ def cracha(robo):
     prova = m.group(0).decode()
     p = _http('POST', aud, {'robo': robo, 'token': prova})
     s = _http('POST', 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
-    _TOK[robo] = {'id': s['idToken'], 'ate': time.time() + 3300}
+    _TOK[robo] = {'id': s['idToken'], 'ate': time.time() + 3300, 'passe': p['token']}   # o passe (custom token) vai também à presença ao vivo
     return s['idToken']
+
+
+def passe(robo):
+    """o crachá na forma que o SDK de tempo real aceita (custom token do stellaPasse); renova junto com o crachá"""
+    cracha(robo); return _TOK[robo]['passe']
 
 
 def _v(x):   # valor do Firestore REST → python
@@ -135,6 +140,48 @@ ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Me
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
 
+# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da NUVEM): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
+# (o molde da Stella, lugar.py: por robô, não só o Argus — dono 06/12 11:28); um Node por robô que tem corpo no PC (CORPO)
+# enquanto a ponte vive — quem marca é o presenca.mjs (o SDK de tempo real; o "ao desconectar" fica com o servidor). A ponte liga um só,
+# manda o crachá novo a cada renovação e lê dele se o Argus está trabalhando na nuvem (a troca da mesa, B8). O estado mora dentro do
+# _TOK, que o laço guarda ao recarregar o código: nunca dois Node, nem quando o plantão traz a ponte nova.
+CORPO = ('argus',)   # os robôs que têm corpo no PC — hoje só o Argus (o molde vale para qualquer um: é só pôr o nome aqui)
+
+
+def _pres(robo='argus'):
+    T = _TOK.setdefault('_presenca', {})
+    if 'proc' in T: T = _TOK['_presenca'] = {'argus': T}   # o estado de antes do molde (um só, do Argus) passa a ser o dele: nunca dois Node
+    return T.setdefault(robo, {'proc': None, 'passe': None, 'nuvem': False, 'presente': False, 'erro': None})
+
+
+def _ouve(p, P, log):
+    for linha in p.stdout:
+        try: o = json.loads(linha)
+        except Exception: continue   # o aviso do SDK em texto (o banco ainda não publicado, por exemplo): o erro de verdade vem em JSON
+        if 'nuvem' in o: P['nuvem'] = o['nuvem'] is True
+        if 'presente' in o:
+            if o['presente'] != P['presente']: log('presença: ' + ('o PC está presente' if o['presente'] else 'o PC saiu'))
+            P['presente'] = o['presente'] is True
+        if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
+    P['presente'] = P['nuvem'] = False
+
+
+def presenca(log, passe_atual, robo='argus', inicia=None):
+    P = _pres(robo); p = P['proc']
+    if p is None or p.poll() is not None:
+        js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'presenca.mjs')
+        mods = os.environ.get('ARGUS_NODE_MODULES') or casa.robo('argus', 'setor_nuvem', 'node_modules')
+        p = P['proc'] = (inicia or subprocess.Popen)(['node', js, mods, robo, 'pc'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                                     stderr=subprocess.DEVNULL, text=True, bufsize=1)
+        P['passe'] = None
+        import threading; threading.Thread(target=_ouve, args=(p, P, log), daemon=True).start()
+    if passe_atual != P['passe']:
+        p.stdin.write(json.dumps({'token': passe_atual}) + '\n'); p.stdin.flush(); P['passe'] = passe_atual
+
+
+def nuvem_na_mesa(robo='argus'): return _pres(robo).get('nuvem') is True   # o robô está trabalhando na nuvem (lido ao vivo pelo presenca.mjs)
+
+
 def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
@@ -148,7 +195,7 @@ def atende(CX, doc, liga=None):
         json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
         if liga: liga(cod, vence, CX)
         else:
-            import vigia; vigia.liga(cod, vence, CX)
+            import vigia; vigia.liga(cod, vence, CX, nuvem=nuvem_na_mesa)   # B8: se o Argus está na mesa pela nuvem, o PC espera ela sair e entra calado
         return json.dumps({'vigia': 'ligado'})
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
@@ -269,6 +316,10 @@ def laco(CX, ff, log=print):
 def ciclo(CX, ff, log):
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
+    for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
+        try: presenca(log, passe(robo), robo)
+        except Exception as e:
+            if str(e) != _pres(robo)['erro']: _pres(robo)['erro'] = str(e); log('presença %s (segue): %s' % (robo, str(e)[:200]))
     if True:
         for robo in ROBOS_COM_VOZ:
             try:

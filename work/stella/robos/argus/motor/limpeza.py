@@ -188,6 +188,14 @@ def apagados(repo, de, ate='HEAD', setor='app'):
     na = {n for f, t in A_.items() if f.endswith('.js') for n in _nomes(t)}; nb = {n for f, t in B_.items() if f.endswith('.js') for n in _nomes(t)}
     st = _git(repo, 'diff', '--shortstat', de, ate, '--', *FONTES[setor]); m = re.search(r'(\d+) deletion', st)
     return {'funcoes': sorted(na - nb), 'seletores': sorted(_seletores(A_) - _seletores(B_)), 'arquivos': sorted(set(A_) - set(B_)), 'linhas': int(m.group(1)) if m else 0}
+def excecao_do_dono(versao, lista=LISTA):
+    """A EXCEÇÃO DO DONO para a limpeza "nada pode piorar" NUMA versão só (dono 06/12 09:12: a limpeza grande fica depois do teste
+    único — "exceção só para a limpeza neste selo da v655"): a linha da lista viva com DONO + EXCEÇÃO + limpeza + vNNN. Devolve a linha
+    (o selo mostra de onde veio) ou None. Vale para a versão escrita nela e mais nenhuma: a próxima volta a travar."""
+    alvo = re.compile(r'\bv%d\b' % int(versao))
+    for l in open(lista, encoding='utf-8'):
+        if 'DONO' in l and 'EXCEÇÃO' in l.upper() and 'limpeza' in l.lower() and alvo.search(l): return l.strip()[:300]
+    return None
 def cortes_aprovados(lista=LISTA):
     """Os nomes entre crases das linhas da lista viva com 'DONO: SAI' (o dono disse "sai" vendo a foto de onde veio)."""
     return {n for l in open(lista, encoding='utf-8') if 'DONO: SAI' in l for n in re.findall(r'`([^`]+)`', l)}
@@ -222,10 +230,11 @@ def confere_fase2(setor='app', repo=None, de='origin/main', ate='HEAD', testes=N
         ok = cortes_aprovados(lista); D = json.load(open(cob)) if os.path.exists(cob) else {}
         rodou = set(D.get(de_sha, {}).get('rodou', [])) if setor == 'app' else None
         for n in C['funcoes']:
+            if n in ok: continue   # o dono disse "sai" vendo de onde veio: vale mesmo que rodasse (o tema claro rodava até sair, 06/12 09:12)
             if setor != 'app': F.append('apagou %s, e o site ainda não tem cobertura do explorador (não dá para saber se roda; fatia 11a-2)' % n)
             elif de_sha not in D: F.append('apagou %s, e não há cobertura do commit publicado %s (rode a completa nele) — não dá para saber se roda' % (n, de_sha[:9]))
             elif rodou is not None and n in rodou: F.append('apagou código que RODA: %s (rodou no passeio do commit publicado)' % n)
-            if n not in ok: F.append('corte fora da lista do dono: %s (falta a linha "DONO: SAI `%s`" na lista viva)' % (n, n))
+            F.append('corte fora da lista do dono: %s (falta a linha "DONO: SAI `%s`" na lista viva)' % (n, n))
         for n in C['seletores'] + C['arquivos']:
             if n not in ok: F.append('corte fora da lista do dono: %s (falta "DONO: SAI `%s`")' % (n, n))
         b, prob = _backup(repo, de_sha, ate_sha)

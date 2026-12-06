@@ -1,6 +1,7 @@
 rules_version = '2';
 // GERADO por tools/regras-teste.py — NÃO EDITAR À MÃO. Projeto lafouch-teste: tudo fechado, menos a foto da tela do
-// relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório).
+// relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório) e as fotos do aviso
+// do Argus ao vivo (03/12: o crachá do Argus grava, sempre o mesmo nome por olho — não acumula; só o dono do teste lê).
 service firebase.storage {
   match /b/{bucket}/o {
     match /relatorios/{uid}/{arq} {
@@ -10,6 +11,52 @@ service firebase.storage {
         && arq.matches('^' + uid + '_[0-9]{6,7}_(1?[0-9])[.]jpg$')
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
+    }
+    match /salas/{c}/fotos/{arq} {
+      allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && arq.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}[.]jpg$')
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && request.auth.token.get('sala', '') == c
+        && request.auth.token.get('ate', 0) > request.time.toMillis() && arq.split('-')[0] == request.auth.token.get('sessao', '')
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+    }
+    // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
+    match /salas/{c}/aqui/{arq} {
+      allow write: if request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq == request.auth.token.get('sessao', '') + '.jpg'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && (
+        (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
+        || (request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+            && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)));
+    }
+    match /stellaArgus/{que}/{arq} {
+      allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
+      allow write: if request.auth != null && request.auth.token.get('robo', '') == 'argus'
+        && request.auth.token.get('onde', '') in ['pc', 'nuvem']
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && que in ['app', 'site', 'cam']
+        && arq.matches('^[0-9]{1,2}-(agora|aprovado)[.]jpg$')
+        && request.resource != null
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+    }
+    // VOZES (Fila 124, 04/12): o áudio que o robô gerou no PC para o pedido voz_gera; só o crachá DAQUELE robô no PC grava, só o dono ouve
+    match /stellaVozes/{robo}/{arq} {
+      allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
+      allow write: if request.auth != null && request.auth.token.get('robo', '') == robo
+        && robo in ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
+        && request.auth.token.get('onde', '') == 'pc'
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$')
+        && request.resource != null
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType == 'audio/mpeg';
     }
   }
 }

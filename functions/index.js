@@ -26,7 +26,7 @@ const FUSO = 'America/Asuncion';
 const CORS_SITE = ['https://lafouch.com', 'https://www.lafouch.com', 'http://localhost:8765', 'http://localhost:8766', 'http://localhost:8772'];
 const urlFn = (nome) => 'https://' + REGIAO + '-' + process.env.GCLOUD_PROJECT + '.cloudfunctions.net/' + nome;
 const hash = (t, n) => crypto.createHash('sha256').update(String(t)).digest('hex').slice(0, n);
-const telDe = Cupom.telN; // os 9 últimos números do telefone (a regra mora no cupom.js)
+const telDe = Cupom.telN; // o telefone inteiro, com o país (a regra mora em fone.js)
 // corpo do pedido: JSON já lido, ou texto (o sendBeacon do site manda texto) → objeto; qualquer outra coisa → {}
 function corpo(req) {
   let b = req.body;
@@ -356,8 +356,9 @@ exports.codigo = post('codigo', { cors: CORS_SITE, maxInstances: 10, secrets: [R
 });
 
 // ---------- Avaliações das peças e novidades do site (v451) ----------
-// avaliacao: GET ?ref=X (público: lista e média) · POST {acao:'posso'|'avaliar'} com login do cliente
-//            · POST {acao:'recentes'|'ocultar'|'mostrar'} só o dono (painel do site).
+// avaliacao: GET ?ref=X (público: lista e média) · GET ?destaque=1 (público: as destacadas no Início)
+//            · POST {acao:'posso'|'avaliar'} com login do cliente
+//            · POST {acao:'recentes'|'ocultar'|'mostrar'|'destacar'} só o dono (painel do site / app).
 // novidades: POST {acao:'inscrever', email} público (manda o "Confirme", S5) · GET ?confirmar= (link do e-mail) · POST {acao:'lista'|'tema'} só o dono.
 const Loja = require('./loja');
 const Inscricao = require('./inscricao');
@@ -377,6 +378,15 @@ const lojaDb = {
   getAval: async (id) => { const d = await fsx().doc('avaliacoes/' + id).get(); return d.exists ? d.data() : null; },
   setAval: (id, o) => fsx().doc('avaliacoes/' + id).set(o),
   listaAval: async (ref) => (await fsx().collection('avaliacoes').where('ref', '==', ref).limit(200).get()).docs.map((d) => d.data()),
+  // destaque no Início (26a/26c): as leituras antes das gravações, numa transação só (duas trocas ao mesmo tempo nunca passam de 5)
+  destaqueT: (fn) => fsx().runTransaction((t) => fn({
+    aval: async (id) => { const d = await t.get(fsx().doc('avaliacoes/' + id)); return d.exists ? d.data() : null; },
+    peca: async (ref) => { const d = await t.get(fsx().doc('produtos/' + ref)); return d.exists ? d.data() : null; },
+    destacadas: async () => (await t.get(fsx().collection('avaliacoes').where('destaque', '==', true).limit(20))).docs.map((d) => Object.assign({ id: d.id }, d.data())),
+    muda: (id, c) => t.update(fsx().doc('avaliacoes/' + id), c),
+  })),
+  destacadas: async () => (await fsx().collection('avaliacoes').where('destaque', '==', true).limit(20).get()).docs.map((d) => Object.assign({ id: d.id }, d.data())),
+  peca: async (ref) => { const d = await fsx().doc('produtos/' + ref).get(); return d.exists ? d.data() : null; },
 };
 async function clienteDe(req) {
   const t = await tokenDe(req);
@@ -393,17 +403,21 @@ exports.avaliacao = onRequest({ region: REGIAO, cors: CORS_SITE, maxInstances: 1
   try {
     if (req.method === 'GET') {
       res.set('Cache-Control', 'public, max-age=120');
+      // ?destaque=1: as avaliações que o dono destacou no Início (26a); ?ref=X: a lista da peça
+      if (req.query.destaque) return res.json(await Loja.destaques(lojaDb));
       return res.json(await Loja.lista(lojaDb, String(req.query.ref || '')));
     }
     if (req.method !== 'POST') return res.status(405).json({ ok: false, motivo: 'metodo' });
     const b = corpo(req);
-    if (b.acao === 'recentes' || b.acao === 'ocultar' || b.acao === 'mostrar') {
+    if (b.acao === 'recentes' || b.acao === 'ocultar' || b.acao === 'mostrar' || b.acao === 'destacar') {
       if (!(await ehDono(req))) return res.status(403).json({ ok: false, motivo: 'sem-permissao' });
       if (b.acao === 'recentes') {
         const q = await fsx().collection('avaliacoes').orderBy('ts', 'desc').limit(100).get();
         return res.json({ ok: true, itens: q.docs.map((d) => Object.assign({ id: d.id }, d.data())) });
       }
-      await fsx().doc('avaliacoes/' + String(b.id || '').replace(/[^A-Za-z0-9._-]/g, '')).update({ ok: b.acao === 'mostrar', rev: false });
+      // 26a: {acao:'destacar', id, liga:true|false, sai?} — a regra (máx. 5, nota, frase, peça à venda) mora no loja.js
+      if (b.acao === 'destacar') return res.json(await Loja.destacar(lojaDb, b, Date.now()));
+      await fsx().doc('avaliacoes/' + String(b.id || '').replace(/[^A-Za-z0-9._-]/g, '')).update(Loja.visivel(b.acao === 'mostrar'));
       return res.json({ ok: true });
     }
     if (!(await seloOk(req, res, 'avaliacao'))) return;
@@ -656,6 +670,13 @@ const cupDb = {
     const r = fsx().doc('cupons/' + k), d = await tx.get(r);
     return fn(d.exists ? d.data() : null, (o) => tx.update(r, o));
   }),
+  // 24/11: "um por vez" do cartão da loja — decidido numa transação por cliente (cupomVez/<hash>); fn(atual) devolve { grava?, r }
+  vez: (k, fn) => fsx().runTransaction(async (tx) => {
+    const r = fsx().doc('cupomVez/' + hash(k, 40)), d = await tx.get(r), o = await fn(d.exists ? d.data() : null);
+    if (o && o.grava) tx.set(r, o.grava);
+    return (o && o.r) || {};
+  }),
+  lojaAviso: async () => (await fsx().collection('cupons').where('aviso', '==', 'pend').limit(500).get()).docs.map((d) => d.data()),
   getMes: async (k) => { const d = await fsx().doc('cupomMes/' + k).get(); return d.exists ? d.data() : null; },
   somaMes: (k, v) => fsx().doc('cupomMes/' + k).set({ desc: admin.firestore.FieldValue.increment(v) }, { merge: true }),
   getTent: async (k) => { const d = await fsx().doc('cupomTent/' + k).get(); return d.exists ? d.data() : null; },
@@ -742,8 +763,11 @@ exports.cupom = post('cupom', { cors: true, maxInstances: 10, secrets: [RESEND_K
   const agora = Date.now();
   // público (site)
   if (['ver', 'usar', 'bv', 'proxima', 'presentes', 'meus'].indexOf(b.acao) >= 0 && !(await seloOk(req, res, 'cupom'))) return;
-  if (b.acao === 'ver') return res.json(await Cupom.ver(cupDb, b, ipk, agora));
-  if (b.acao === 'usar') return res.json(await Cupom.usar(cupDb, b, ipk, agora, false));
+  // 24/11: no site o e-mail que vale é SÓ o do login confirmado (nunca o digitado) — é ele que diz de quem é o cartão pessoal
+  if (b.acao === 'ver' || b.acao === 'usar') {
+    const t = await tokenDe(req), siteB = Object.assign({}, b, { email: t && t.email && t.email_verified === true ? t.email : '' });
+    return res.json(b.acao === 'ver' ? await Cupom.ver(cupDb, siteB, ipk, agora) : await Cupom.usar(cupDb, siteB, ipk, agora, false));
+  }
   if (b.acao === 'bv') return res.json(await Cupom.boasVindas(cupDb, envia, b, agora));
   if (b.acao === 'proxima') return res.json(await Cupom.proxima(cupDb, b, agora));
   // S409: quais peças podem ser o presente especial para as peças pagas do carrinho (o piso fica só no servidor; o site recebe só as refs)
@@ -763,6 +787,7 @@ exports.cupom = post('cupom', { cors: true, maxInstances: 10, secrets: [RESEND_K
   if (b.acao === 'confirma') return res.json(await Cupom.confirma(cupDb, envia, b, agora));
   if (b.acao === 'libera') return res.json(await Cupom.libera(cupDb, b, agora));
   if (b.acao === 'emitir') return res.json(await Cupom.emitir(cupDb, b, agora, envia));
+  if (b.acao === 'lojaDesfaz') return res.json(await Cupom.lojaDesfaz(cupDb, b, agora));
   if (b.acao === 'entregue') { await Cupom.confirma(cupDb, envia, b, agora); return res.json(await Cupom.entregue(cupDb, envia, b, agora)); }
   if (b.acao === 'cancelar') return res.json(await Cupom.cancelar(cupDb, b));
   if (b.acao === 'destrava') return res.json(await Cupom.destrava(cupDb, b));
@@ -955,6 +980,114 @@ exports.entregaMail = onDocumentCreated({ document: 'entregas/{id}', region: REG
     await Cupom.confirma(cupDb, pmEnvia(), b, agora);
     console.log('entregaMail', ev.params.id, JSON.stringify(await Cupom.entregue(cupDb, pmEnvia(), b, agora)));
   } catch (e) { console.error('entregaMail', ev.params.id, e && e.message); }
+});
+// Central da STELLA · porta stellaPasse (fatia 2 da nuvem, 03/12): {robo, token do Google} → o crachá do robô (token do Firebase,
+// claims robo/onde/ate). A regra mora no stella.js; aqui só a conferência do Google (audience = esta porta) e o token do Firebase.
+const Stella = require('./stella');
+const { OAuth2Client } = require('google-auth-library');
+const googleId = new OAuth2Client();
+exports.stellaPasse = post('stellaPasse', { cors: false, maxInstances: 2 }, async (req, res, b) => res.json(await Stella.passe({
+  verifica: async (t) => (await googleId.verifyIdToken({ idToken: t, audience: urlFn('stellaPasse') })).getPayload(),
+  criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
+}, b, process.env.GCLOUD_PROJECT, Date.now())));
+// SALA do teste ao vivo (Fila 123, 03/12): {codigo} → login curto da sessão com a marca sala=<código>. SÓ no projeto de teste.
+// A regra (bloqueio, vence, "ligada") mora no sala.js; aqui só o banco e o token do Firebase.
+const Sala = require('./sala');
+exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (req, res, b) => {
+  if (!Ambiente.TESTE) throw new Falha('so-teste', 403); // a sala só existe no lafouch-teste // a loja real não tem salas
+  const BLQ = fsx().doc('salaBloqueio/geral');
+  return res.json(await Sala.entra({
+    transacao: (fn) => fsx().runTransaction(async (t) => {
+      let liga = null, erros = null;
+      const bl = await t.get(BLQ);
+      const r = await fn({
+        bloqueio: async () => (bl.exists && Array.isArray(bl.data().erros) ? bl.data().erros : []),
+        sala: async (c) => { const d = await t.get(fsx().doc('salas/' + c)); if (!d.exists) return null; const x = d.data(); return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0, sessoes: x.sessoes || {} }; },
+        marcaErro: (l) => { erros = l; },
+        liga: (c, agora, sessao, ger) => { liga = [c, agora, sessao, ger]; },
+      });
+      if (erros) t.set(BLQ, { erros: erros.slice(-20) });
+      if (liga) t.update(fsx().doc('salas/' + liga[0]), { estado: 'ligada', ['sessoes.' + liga[2]]: liga[3] }); // a 1ª entrada liga; cada entrada grava a geração do login da sessão
+      return r;
+    }),
+    criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
+    abriu: (nova, agora) => Faxina.faz(faxinaIo, nova, agora),
+  }, b, Date.now()));
+});
+// B8 · a MESA NO ARGUS DA NUVEM (mesanuvem.js): só existe no lafouch-teste (na loja real esta função nem é publicada)
+const MesaNuvem = require('./mesanuvem');
+if (Ambiente.TESTE) {
+  const { GoogleAuth } = require('google-auth-library');
+  const google = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
+  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.PROJETO + '/locations/us-central1/jobs/stella-argus-mesa:run';
+  exports.argusMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
+    const p = ev.data && ev.data.data();
+    const r = await MesaNuvem.atende({
+      pcOn: async () => (await admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com').ref('presenca/argus/pc/on').get()).val() === true,
+      // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
+      usado: async (m) => { const d = await fsx().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
+        return d.get(MesaNuvem.COTA.campo + '_fechado') === true ? Infinity : +d.get(MesaNuvem.COTA.campo) || 0; },
+      // um trabalho só por sala: o marco é criado uma vez (create falha se já existe)
+      marca: (c) => fsx().doc('stellaMesaNuvem/' + c).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
+        .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),
+      fala: (c, m) => fsx().doc('salas/' + c + '/mensagens/' + MesaNuvem.ID_CHEGANDO).set(m),
+      liga: async (c, vence) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
+        data: { overrides: { containerOverrides: [{ args: ['mesa', c, String(vence)] }] } } }),
+    }, p, Date.now());
+    if (r.faz !== 'nada') console.log('argusMesa', ev.params.id, r.faz, r.codigo || '');
+  });
+}
+
+// a FAXINA DA MESA (faxina.js): lê todas as salas — inclusive as que o TTL apagou e só sobraram em subcoleções —, passa as pendências
+// para a sala nova e apaga o resto (documento, subcoleções e fotos)
+const Faxina = require('./faxina');
+const faxinaIo = {
+  salas: async () => Promise.all((await fsx().collection('salas').listDocuments()).map(async (ref) => {
+    const [d, ms, os, rs] = await Promise.all([ref.get(), ref.collection('mensagens').get(), ref.collection('ordens').get(), ref.collection('respostas').get()]);
+    const x = d.exists ? d.data() : null;
+    return {
+      codigo: ref.id,
+      doc: x && { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 },
+      mensagens: ms.docs.map((m) => ({ id: m.id, de: m.get('de'), t: m.createTime.toMillis(), dados: m.data() })),
+      ordens: os.docs.map((o) => ({ id: o.id, dados: o.data() })),
+      respostas: rs.docs.map((r) => r.id),
+    };
+  })),
+  move: async (nova, p) => {
+    const lote = fsx().batch(), base = fsx().doc('salas/' + nova);
+    for (const m of p.mensagens) lote.set(base.collection('mensagens').doc(m.id), m.dados);
+    for (const o of p.ordens) lote.set(base.collection('ordens').doc(o.id), o.dados);
+    await lote.commit();
+  },
+  limpa: async (c) => {
+    await fsx().recursiveDelete(fsx().doc('salas/' + c));
+    await admin.storage().bucket().deleteFiles({ prefix: 'salas/' + c + '/' });
+  },
+};
+
+// a porta da MESA (dono 05/12 19:47 e 21:04; só no teste): a sessão com a chave do Cofre recebe o código da sala da mesa aberta
+const Mesa = require('./mesa');
+exports.mesaEntra = post('mesaEntra', { cors: false, maxInstances: 2 }, async (req, res, b) => {
+  if (!Ambiente.TESTE) throw new Falha('so-teste', 403); // a mesa só existe no lafouch-teste
+  const BLQ = fsx().doc('salaBloqueio/mesa');
+  return res.json(await Mesa.entra({
+    transacao: (fn) => fsx().runTransaction(async (t) => {
+      let erros = null;
+      const bl = await t.get(BLQ);
+      const r = await fn({
+        bloqueio: async () => (bl.exists && Array.isArray(bl.data().erros) ? bl.data().erros : []),
+        marcaErro: (l) => { erros = l; },
+      });
+      if (erros) t.set(BLQ, { erros: erros.slice(-20) });
+      return r;
+    }),
+    // os pedidos sala_entra que ainda valem (só o índice simples de dados.vence; o resto se filtra aqui)
+    mesas: async (agora) => (await fsx().collection('stellaPedidos').where('dados.vence', '>', admin.firestore.Timestamp.fromMillis(agora)).limit(20).get())
+      .docs.map((d) => d.data()).filter((p) => p.acao === 'sala_entra' && p.para === 'argus' && p.dados)
+      .map((p) => ({ codigo: p.dados.codigo, vence: p.dados.vence.toMillis(), chama: p.dados.chama || [], quando: p.quando && p.quando.toMillis ? p.quando.toMillis() : 0 })),
+    sala: async (c) => { const d = await fsx().doc('salas/' + c).get(); if (!d.exists) return null; const x = d.data();
+      return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 }; },
+  }, b, Date.now()));
 });
 // comprovante: página do "Baixar comprovante" do e-mail — abre em qualquer aparelho, só com o id do pedido + o token certos
 const URL_COMP = urlFn('comprovante');

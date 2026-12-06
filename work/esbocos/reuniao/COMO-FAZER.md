@@ -37,6 +37,12 @@ As câmeras do esboço são fotos de verdade do v654 (`img/`), cada uma com a te
 
 ## Partes seguintes (depois do OK)
 2. As câmeras de verdade: o aparelho de cada sessão manda a foto para a sala (só enquanto o dono olha; peça NUVEM + APP).
+   FEITO 06/12 00:3x (ESBOCO, por dentro, sem tela nova): `tools/mesa.py entra` liga o APARELHO DA SESSÃO em segundo plano
+   (`mesa.py aparelho`, o mesmo aparelho.na_mesa do Argus — um lugar só; vigia.maos_na_mesa só o chama) e as ordens usam a MESMA porta
+   dele (ao_vivo.porta_guardada: ~/.mesa/<SESSÃO>.json, 600, fora do projeto, vence com a sala) — um crachá só por sessão. Acabou o turno
+   da sessão = a câmera fica na última foto ("parado = mais apagado", 04/12 01:43). Provas: prova_mesa_argus ARGUS 6/6 e ESBOCO 6/6
+   (o dono vê a tela da ESBOCO na Reunião), prova_porta_sessao 7/7. NÃO testado: a nuvem de verdade (o token da porta trocado duas
+   vezes — pelo app do aparelho e pelas ordens) e o celular do dono: vai no teste da v655.
 3. Chamar de verdade: a sessão lê o chamado e escreve 'aqui' na sala; dispensar escreve aqui = false (regra da NUVEM).
 E a peça da mesa compartilhada (work/esbocos/mesa-compartilhada): o crachá da sala para as sessões entrarem na sincronização.
 

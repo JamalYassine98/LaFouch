@@ -26,6 +26,19 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - Login anônimo (03/12, Fila 123): ligado SÓ no lafouch-teste pelo `configurar-teste.yml` (o LaFouch Teste entra anônimo: relatório e sala).
   Prova de fora `work/stella/robos/argus/setor_nuvem/login_anonimo.py`: o teste responde 200 e a loja real continua 400 ADMIN_ONLY_OPERATION.
   Ela roda no fim do configurar-teste e no Argus nuvem. TTL de `salas.vence` também é ligado ali.
+- SALA do teste ao vivo (Fila 123, 03/12): só nas regras de teste (bloco SALAS do `tools/regras-teste.py`),
+  no formato do CONTRATO DA SALA (work/esbocos/teste-ao-vivo/COMO-FAZER.md). O app de teste (login anônimo) cria `salas/<6 números>`
+  {uid, criada = hora do servidor, vence (≤ 1 h, só para o TTL), estado esperando, e versao/passo/total/agora/difs (a faixa)}. Ele atualiza a faixa
+  e pode pôr `parada`/`terminada`; quem liga a sala é só a porta. A sala vale 1 h contada de `criada` — uma conta só, igual nas regras e no
+  `functions/sala.js` (DURA). A porta `salaEntra` (só no teste; na loja, 403) confere o código numa transação e liga a sala. Ela devolve
+  {token, vence}: o login `sala-<código>` com a marca {sala, ate = vence}. Cada erro é gravado em `salaBloqueio/geral` (só o servidor);
+  5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
+  `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
+  o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h; ordem e resposta ninguém muda nem apaga.
+  `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono', a sessão de:'claude'; os dois leem;
+  só com a sala ligada; ninguém muda nem apaga.
+  O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
+  os casos de sala do `teste_vivo.mjs` e `salas` fechada no retrato da loja.
 
 ## PAUSA do dono (27/11 10:37) — guardado 28/11
 - O pacote NÃO publicado (cupom da loja sem furos, VIP só com e-mail, telefone completo com o país) saiu do main e está no ramo
@@ -69,6 +82,85 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 | `seloOk(req, res, porta)` | App Check (modo em functions/selo.js). Conta em seloDia/<dia> por porta, estado (com/sem/ruim) e origem (site = lafouch.com, local = localhost, robo = sem Origin: nossas sondas/testes ou robôs de fora), ex. `reserva_sem_site` (22/11). Para ligar o "exigir", olhar só os `_site`. |
 | `redeDe(req)` / rede.js | Limites por rede (22/11): a mesma rede = IPv4 inteiro, IPv6 pelo bloco /64; números num lugar só (`LIMITE`: reserva 30, pedido 30 por rede e 5 por telefone, comp 10, cancel 20, avise 10, por hora) — 30 dá folga para a Black Friday no Wi-Fi da loja. (A "rede da loja" sem limite foi retirada pelo dono 22/11 15:10.) Reserva além do limite: `{ok:false, motivo:'espera'}` e o site segue o pedido sem segurar a peça. |
 | suspeita.js | Reserva suspeita (aprovado 22/11 15:20; sem limite por pedido): depois de cada reserva feita, marca em `suspeitas/<pedido>` {ts, pedido, motivos ['iguais' 5+ unidades da mesma peça+cor sem pagar · 'rede' 3+ pedidos com reserva aberta da mesma rede na última hora], iguais, abertas[], exp, itens[]}. Rede da hora em `redeRes/<rede>`. Só o dono lê/apaga (regras). Nunca derruba a reserva. O TITAN do app mostra (v640) e o dono cancela/solta (reserva 'liberar'). **Parte 2 (24/11):** quando `suspeitas/<pedido>` nasce, `avisarSuspeita` manda UM aviso urgente ao celular (texto em `Suspeita.aviso`; renovar não avisa de novo; tocar abre Pedidos). Limpeza: redeRes > 1 dia, suspeitas > 7 dias. |
+
+## Central da STELLA (aprovada 02/12/2026 12:49) — fatia 1: as regras (03/12, ramo nuvem/stella-f1, não publicada)
+- Coleções (firestore.rules, bloco "CENTRAL DA STELLA"):
+  - `stellaEntrada`: o robô entrega; o dono lê.
+  - `stellaPedidos`: o dono e as sessões pedem; o robô "para" lê e responde.
+  - `stellaAvisos`: só o servidor escreve.
+  - `stellaAprendizado`: cada robô escreve a própria lição.
+  - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde.
+  - `stellaEstudos`: o resultado de cada estudo; só cria.
+  - `stellaDigital`: fechada; as regras consultam por get().
+- Quem fala vem do login:
+  - crachá do robô = `robo` + `onde` (pc|nuvem) + `ate` (ms), nascido só na porta `stellaPasse` (fatia seguinte; um login por robô e
+    máquina, `robo-<nome>-<onde>`);
+  - passe da sessão = `sessao` + `ate`;
+  - os robôs do app entregam com o login do dono (`de_onde: app`);
+  - `ate` vencido = recusado, mesmo com o login renovado.
+- A lista fechada de ações e as que mexem na loja (preço, cupom, publicar, dinheiro, apagar) só com `digital` válida (`stellaDigital/{id}.ate`).
+  - As listas moram nas regras e em `functions/stella.js`; o `teste-stella.js` confere que são iguais.
+- Prazos de apagar (TTL no campo `expira`, posto por quem escreve; a regra aceita ±1 dia): entrada 90 dias, estudos 30 dias.
+- Provas: os casos da Stella e os 4 estragos novos no `regras.mjs` do Argus, mais robôs e sessões na matriz de todas as coleções.
+
+- VOZES (ferramenta da Stella, aprovada 04/12 00:24, Fila 124): `stellaPedidos` ganha as ações `voz_gera` e `voz_ensina`, com o campo `dados`.
+  `voz_gera`: dados = {robo, frase ≤ 300}. `voz_ensina`: dados = {estudo, fala boa|robotica, palavras ≤ 20, motivo ≤ 300}.
+  A forma mora só no `dadosOk()` das regras; as outras ações não levam `dados`.
+- STELLA PASSO 3 (05/12): ação `sala_entra` só `para: 'argus'`, dados = {codigo: texto de 6 números, vence: timestamp}: o código do laboratório
+  mora só no pedido e na sala, nunca no projeto. Ação `religar` sem dados. A sessão `ARGUS` entrou na lista da sala (sala.js e regras).
+- MESA (aprovada 05/12 17:26 e 18:48; só teste, bloco MESA do `tools/regras-teste.py`): o crachá da equipe na sincronização é o login da sala
+  (`equipe()` = daSala + viva). A equipe lê e cria `mov`, lê `backups` e só pede/cancela/diz "estou aqui" em `backups/zap-AP????`.
+  Aprovar, revogar, a base `zbase-sync` e a cópia do dia continuam só do dono. `sala_entra` ganhou `chama` (lista de sessões da porta, até 8;
+  a mesma lista do sala.js, conferida no teste-sala). Ação `conversa` (dono 15:41): só `para: 'argus'`, dados = {texto 1–500, lugar sala|mesa}.
+- Porta `mesaEntra` (dono 05/12 19:47 e 21:04; só teste; chamar é MANUAL: o dono diz "vem"): POST {sessao, chave} → {ok, sessao, codigo, vence}.
+  Confere a IMPRESSÃO DIGITAL (sha256) da chave em `functions/mesa.js` (DIGITAIS; a chave mora só no Cofre de cada sessão). Devolve o código
+  da mesa aberta mais nova: pedido `sala_entra` ao Argus que ainda vale, com a sessão no `chama`, e sala ligada dentro de 1 h.
+  Senão 404 'sem-mesa'. Chave errada = 403 'chave', contada em `salaBloqueio/mesa`; 5 em 10 min = 429 (a regra do sala.js). Prova: teste-mesa.js.
+- FAXINA DA MESA (dono 05/12 22:01; só teste; por lógica, sem relógio): a 1ª entrada na salaEntra liga a sala = ABRE a mesa e chama
+  `functions/faxina.js`. Ela lê todas as salas, inclusive as que o TTL apagou e só sobraram em subcoleções. As fechadas (parada, terminada,
+  passada de 1 h ou sem documento) são apagadas inteiras: documento, mensagens, ordens, respostas e fotos. Antes disso, as pendências
+  passam para a sala nova: mensagens do dono depois da última fala do Claude e ordens sem resposta. Sala viva nunca é tocada.
+  Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js.
+- CÂMERA DA REUNIÃO (Mesa parte 3, 05/12; work/esbocos/mesa-compartilhada/CAMERA.md; só teste): `salas/<c>/aqui/<SESSÃO>` =
+  {sessao, tela ≤ 80, faz ≤ 80, x, y (0–100), foto '' ou 'salas/<c>/aqui/<SESSÃO>.jpg', em (número)}, só esses campos.
+  Grava (cria e sobrescreve, nunca apaga) só a própria sessão, com o login da sala (geração atual) e a sala viva.
+  Leem o dono da sala (o celular que a criou) e a equipe dela. A foto `salas/<c>/aqui/<SESSÃO>.jpg` (JPEG ≤ 200 KB) segue o mesmo:
+  só a própria sessão grava, leem o dono e a equipe. A faxina leva tudo junto (recursiveDelete + as fotos do prefixo da sala).
+- B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; só teste): Realtime Database do teste (instância padrão `lafouch-teste-default-rtdb`,
+  us-central1, criada pelo configurar-teste). `presenca/<robô>/<onde>` = {on, desde (hora do servidor)}. O robô entra com o crachá
+  (stellaPasse → signInWithCustomToken), grava on:true e deixa o onDisconnect gravando on:false: caiu a conexão, marca na hora.
+  Só o crachá daquele robô naquele lugar escreve. Leem o dono do teste e os robôs; as funções leem como admin.
+  As regras são geradas pelo `tools/regras-teste.py` em `database.teste.rules.json` (robôs e lugares = os do stella.js; o teste-regras-teste
+  confere) e sobem no publicar-nuvem (teste). A loja real não tem Realtime Database.
+- B8 · O ARGUS DA NUVEM NA MESA (aprovada 05/12 23:54; só teste — `exports.argusMesa` só existe quando o projeto é o lafouch-teste):
+  gatilho na criação de `stellaPedidos`. Num `sala_entra` ao Argus: PC presente (`presenca/argus/pc/on`) → nada (o PC pega). PC ausente →
+  pergunta ao livro das cotas se a mesa inteira (vCPU-s até o prazo) cabe no mês; marca `stellaMesaNuvem/<código>` (create: um trabalho só
+  por sala); escreve `salas/<c>/mensagens/ARGUS-chegando` {de:'claude', sessao:'ARGUS', texto:'', pensando:true, em} e liga o trabalho
+  `stella-argus-mesa` (us-central1) com `mesa <código> <vence em s>`. Não cabe → a sala recebe "Argus fora: PC desligado e a cota do mês
+  acabou.". Só o Argus (login da sala, sessão ARGUS) troca o ARGUS-chegando pela 1ª fala (texto, pensando:false, em).
+  Lógica em `functions/mesanuvem.js`; prova `teste-mesanuvem.js`.
+- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'credito' ou 'estado' (as páginas do
+  work/stella/cerebro/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
+  (menos na página 'estado', o tamanho de agora), e <cota>_fechado (sim/não). Só os crachás da Stella escrevem; o dono e os robôs leem;
+  ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês.
+- PENDÊNCIAS DOS ROBÔS (06/12): `stellaPendencias/{id}` é o lugar único do que os robôs têm para o dono na Central: os avisos das cotas
+  e os casos do gravador. Campos {robo, titulo ≤ 80, sub ≤ 200, grave, em = hora do servidor, e no caso: vezes, desde, ultimo, onde ≤ 120,
+  causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; o dono lê e apaga.
+- GRAVADOR DE BORDO (aprovado 06/12 00:32; só teste): `relatorios/` aceita também o app OFICIAL (canal 'oficial', a mesma conta anônima
+  técnica; a nuvem da loja não é tocada). Campos: tipo erro|travada|sync, registro (texto ≤ 30000: o anel técnico dos últimos minutos),
+  vezes = 1 ao criar. O mesmo caso na mesma hora soma `vezes` +1, só no documento do próprio aparelho (`allow update` só de vezes).
+  06/12: a regra usava math.floor de um inteiro (erro nas regras) e recusava TODO relatório; agora int(). A lista das ações continua igual nas regras e no stella.js (teste-stella).
+
+## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
+- `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);
+  o dono lê (`recentes`), oculta/mostra (`Loja.visivel`: ocultar também tira do Início) e destaca.
+- **Destaque** (`{acao:'destacar', id, liga, sai?}`, só o dono): regra num lugar só (`Loja.DESTAQUE`, `naoDestaca`): publicada, nota 4–5, frase de 40 a 160
+  letras, peça à venda (`Presente.esg`, a mesma regra do presente). No máximo 5, decidido numa transação (7 pedidos juntos = 5); a 6ª só com `sai`
+  (a que sai, na mesma transação); cheio → `409 cheio` com `destacadas` para o app perguntar; fora da regra → `409 regra` com `porque`
+  (oculta · nota · frase · peca). A cliente reescrever a avaliação tira o destaque (o dono escolheu aquela frase).
+- Início (site): `GET avaliacao?destaque=1` → só as destacadas que AINDA passam (peça esgotada some sozinha), campos públicos (ref, nome, cidade,
+  nota, txt, ts). Termos: enviar = aceitar (26c), sem campo de permissão na nuvem.
+- Travas: `teste-loja.js` (regra, 7 ao mesmo tempo = 5, troca, reescrever) e o estrago "avaliações abertas" no `regras.mjs` do Argus (emulador).
 
 ## Pagamento automático pelo e-mail do banco (pix.js; atualizado em 20/11/2026)
 - **Ficha do pedido:** `conferePedido` confere o pedido do site com o catálogo e o valor a pagar com a cotação de `config/site` (`Presente.confere` → `pagar`). Pedido dentro da regra ganha a ficha `pixEspera/<pedido>` (`tipo: 'site'`, `conf: true`, `moeda`, `valor` = o preço do carrinho, sem final único — 39, 21/11; `nome`, `itens`), que o app não apaga. Pedido suspeito, de teste ou com erro não ganha ficha e nunca é confirmado sozinho.

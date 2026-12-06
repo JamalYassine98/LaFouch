@@ -6,7 +6,7 @@
 # (dono 02/12 07:16). Precisa de: gcloud logado na conta principal (o dono faz o login; nenhuma senha passa por aqui).
 set -e
 P=${ARGUS_PROJETO:-lafouch-teste}; REG=${ARGUS_REGIAO:-us-central1}; IMG="$REG-docker.pkg.dev/$P/stella/argus:$(git rev-parse --short HEAD)"
-R=$(cd "$(dirname "$0")/../../.." && pwd); CTX=$(mktemp -d)
+R=$(git -C "$(dirname "$0")" rev-parse --show-toplevel); CTX=$(mktemp -d)   # a raiz do projeto (o caminho fixo quebrou quando o Argus mudou para work/stella)
 # só tar (vem em todo Linux; o Cloud Shell não tem rsync — 02/12): o Argus de hoje sem esboços, saídas e __pycache__
 tar -C "$R" --exclude=__pycache__ --exclude=work/esbocos --exclude=saida -cf - work/stella work/kit | tar -C "$CTX" -xf -
 cp "$R/work/stella/robos/argus/nuvem/Dockerfile" "$CTX/"

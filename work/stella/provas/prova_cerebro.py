@@ -30,7 +30,8 @@ class S(http.server.BaseHTTPRequestHandler):
         CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), S); U = 'http://127.0.0.1:%d' % srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-import escada, pede_stella
+import escada, pede_stella, cotas
+CAD = cotas.CadernoMemoria(); cotas.usar(CAD)   # o caderno único das cotas (na nuvem de verdade; aqui em memória)
 c = escada.cfg()
 for d in c['degraus']: d['url'] = U
 c['vence'] = {'ANTHROPIC_API_KEY': (datetime.date.today() + datetime.timedelta(days=10)).isoformat()}
@@ -45,8 +46,8 @@ MODO['groq'] = ('defeito', 0.5); CHAMADAS.clear(); r = pede_stella.olha('x', PNG
 ok('sem a chave do Claude no computador: os degraus pagos são pulados', r['veredito'] == 'nao_sei' and CHAMADAS == ['pc', 'groq'] and 'sem a chave' in r['caminho'][2], ' | '.join(r['caminho']))
 os.environ['ANTHROPIC_API_KEY'] = 'sk-ant-mentira'; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('com a chave: sobe para o Haiku (o mais barato primeiro)', r['degrau'] == 'Haiku' and CHAMADAS[-1] == 'claude:claude-haiku-5-5', ' | '.join(r['caminho']))
-L = json.load(open(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json')))
-ok('o gasto do Claude é somado pelo uso (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(L['usd'] - 0.15) < 1e-6, str(L))
+ok('o gasto do Claude é somado NO CADERNO ÚNICO pelo uso (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le('credito').get('claude_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
+ok('nada de livro local no PC (um caderno só)', not os.path.exists(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json')))
 MODO['claude'] = ('nao_sei', 0.1); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('ninguém sabe: chega ao Opus e fica para o dono (nunca inventa)', r['veredito'] == 'nao_sei' and CHAMADAS[-1] == 'claude:claude-opus-5-5', ' | '.join(r['caminho']))
 CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate='Groq')
@@ -57,13 +58,13 @@ CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('depois de acabar: nem tenta os pagos (até recarregar)', all(not x.startswith('claude') for x in CHAMADAS), str(CHAMADAS))
 av = escada.avisos()
 ok('aviso: a chave do Claude vence em 10 dias', any('vence em 10 dia' in a for a in av), str(av))
-ok('aviso: acabou o crédito do Claude', any('acabou o crédito' in a for a in av), str(av))
-c = escada.cfg(); c['credito_usd'] = 0.18; json.dump(c, open(escada.CFG_ARQ, 'w'))
-L = json.load(open(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json'))); L.pop('sem_credito', None)
-json.dump(L, open(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json'), 'w'))
-ok('aviso: o crédito está acabando (80% gasto)', any('acabando' in a for a in escada.avisos()), str(escada.avisos()))
+ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só)', any(k.startswith('cota-claude_usd-credito-100') and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
+cotas.abre('claude_usd')   # o dono recarregou e autorizou: o degrau abre de novo
 fonte = open(casa.cerebro('escada.py')).read() + open(casa.robo('argus', 'motor', 'pede_stella.py')).read()
 ok('a IA nunca dá nem tira o selo (a escada não fala com o selo)', 'import selo' not in fonte and 'selo.grava' not in fonte)
+CAD.fora = True; MODO['sem_credito'] = False; MODO['claude'] = ('defeito', 0.9); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
+ok('sem acesso ao caderno: os pagos FECHAM (na dúvida não gasta) e o Groq segue', all(not x.startswith('claude') for x in CHAMADAS) and 'groq' in CHAMADAS, str(CHAMADAS))
+CAD.fora = False
 MODO['pc'] = ('nao_sei', 0.2); MODO['groq'] = ('nao_sei', 0.2); MODO['sem_credito'] = False; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG)
 ok('o padrão do Argus é só o grátis (regra 23): sem autorização, nunca chama os pagos', all(not x.startswith('claude') for x in CHAMADAS) and CHAMADAS == ['pc', 'groq'], str(CHAMADAS))
 JPG = b'\xff\xd8\xff\xe0' + b'0' * 64

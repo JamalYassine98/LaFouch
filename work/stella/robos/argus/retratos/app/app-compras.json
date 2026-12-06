@@ -3068,13 +3068,13 @@
  "ligacoes": [
   {
    "i": 0,
-   "nome": "Pendências",
+   "nome": "Notificações",
    "act": "view",
    "id": "notif",
    "tag": "button",
    "sinal": "",
    "aba": -1,
-   "faz": "sai para: Pendências [notif]"
+   "faz": "sai para: Notificações [notif]"
   },
   {
    "i": 1,
@@ -3082,7 +3082,7 @@
    "act": "nvVolta",
    "id": "",
    "tag": "button",
-   "sinal": "",
+   "sinal": "‹",
    "aba": -1,
    "faz": "sai para: Peças [grp]"
   },
@@ -3094,7 +3094,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Solares · Masculino · Metal"
   },
   {
    "i": 3,
@@ -3104,7 +3104,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Solares"
   },
   {
    "i": 4,
@@ -3114,7 +3114,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Solares · Feminino · TR90"
   },
   {
    "i": 5,
@@ -3124,7 +3124,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +0,25"
   },
   {
    "i": 6,
@@ -3134,7 +3134,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +0,50"
   },
   {
    "i": 7,
@@ -3144,7 +3144,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +0,75"
   },
   {
    "i": 8,
@@ -3154,7 +3154,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +1,00"
   },
   {
    "i": 9,
@@ -3164,7 +3164,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +1,25"
   },
   {
    "i": 10,
@@ -3174,7 +3174,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +1,50"
   },
   {
    "i": 11,
@@ -3184,7 +3184,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +1,75"
   },
   {
    "i": 12,
@@ -3194,7 +3194,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +2,00"
   },
   {
    "i": 13,
@@ -3204,7 +3204,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +2,25"
   },
   {
    "i": 14,
@@ -3214,7 +3214,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +2,50"
   },
   {
    "i": 15,
@@ -3224,7 +3224,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +2,75"
   },
   {
    "i": 16,
@@ -3234,7 +3234,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +3,00"
   },
   {
    "i": 17,
@@ -3244,7 +3244,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +3,25"
   },
   {
    "i": 18,
@@ -3254,7 +3254,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +3,50"
   },
   {
    "i": 19,
@@ -3264,7 +3264,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +3,75"
   },
   {
    "i": 20,
@@ -3274,7 +3274,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pré-graduados · +4,00"
   },
   {
    "i": 21,
@@ -3284,7 +3284,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Armações · Feminino · Metal"
   },
   {
    "i": 22,
@@ -3294,7 +3294,7 @@
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: No lugar de YM7790"
   },
   {
    "i": 23,
@@ -3304,7 +3304,7 @@
    "tag": "button",
    "sinal": "",
    "aba": -1,
-   "faz": "abre tela por cima: (sem título)"
+   "faz": "abre a janela de baixo: Pedir"
   },
   {
    "i": 24,
@@ -3372,6 +3372,14 @@
   "commit": "41dbf070e",
   "aprovacoes": [
    "02/12 15:38 · DONO: AUTORIZADO — EXCEÇÃO DA REGRA 21"
-  ]
+  ],
+  "toques": {
+   "quando": "06/12/2026 10:51 (ESBOCO)",
+   "commit": "b958adc85",
+   "porque": [
+    "02/12 11:20 · DONO: APROVADA a MESA DE COMANDO (o sino abre Notificações)",
+    "conserto da regra 16: a \"tela por cima\" (que não existe) virou a janela de baixo, como manda a regra"
+   ]
+  }
  }
 }

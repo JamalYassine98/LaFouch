@@ -65,6 +65,27 @@ def _py(v):
     return x
 
 
+PORTAS = os.environ.get('MESA_PORTAS', os.path.join(os.path.expanduser('~'), '.mesa'))   # nesta máquina, FORA do projeto (vence em 1 h)
+
+
+def _arq_porta(sessao): return os.path.join(PORTAS, '%s.json' % sessao)
+
+
+def guarda_porta(codigo, sessao, j):
+    os.makedirs(PORTAS, mode=0o700, exist_ok=True); f = _arq_porta(sessao)
+    fd = os.open(f + '.novo', os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as o: json.dump({'codigo': str(codigo), 'porta': j}, o)
+    os.replace(f + '.novo', f)
+
+
+def porta_guardada(codigo, sessao):
+    """a porta que o aparelho desta sessão já abriu nesta sala, se ainda vale (mesma sala, não vencida); senão None."""
+    try: d = json.load(open(_arq_porta(sessao)))
+    except Exception: return None
+    j = d.get('porta') or {}
+    return j if d.get('codigo') == str(codigo) and j.get('vence', 0) / 1000.0 > time.time() + 30 else None
+
+
 class SalaNuvem:
     """A sala no Firestore do teste. base = o endereço do Firestore (o emulador: http://127.0.0.1:8080)."""
     def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None, sessao='ESBOCO'):
@@ -81,15 +102,20 @@ class SalaNuvem:
             if e.code == 404: return None
             raise SystemExit('sala: %s %s → %d %s' % (metodo, url.split('/documents/')[-1], e.code, e.read()[:200]))
     def _doc(self, caminho): return '%s/v1/projects/%s/databases/(default)/documents/salas/%s%s' % (self.base, PROJETO, self.codigo, caminho)
-    def entra(self):
+    def entra(self, guarda=False):
         """salaEntra (NUVEM 03/12 18:21): 200 {ok, sala, vence (ms), uid, token} · 403 {motivo:'codigo'} · 429 {motivo:'bloqueado'}.
-        O token é de login PERSONALIZADO: troca-se pelo de uso no login do Firebase com a chave pública de web do teste."""
-        r = urllib.request.Request(self.funcoes + '/salaEntra', data=json.dumps({'codigo': self.codigo, 'sessao': self.sessao}).encode(), headers={'Content-Type': 'application/json'}, method='POST')
-        try: j = json.load(urllib.request.urlopen(r, timeout=20))
-        except urllib.error.HTTPError as e:
-            try: m = json.loads(e.read()).get('motivo', '')
-            except Exception: m = ''
-            raise SystemExit('a sala não abriu: %s' % {'codigo': 'código errado, vencido ou já em uso', 'bloqueado': 'muitos códigos errados — espere 10 min', 'so-teste': 'isso só existe no projeto de teste', 'sessao': 'sessão fora da lista'}.get(m, 'erro %d' % e.code))
+        O token é de login PERSONALIZADO: troca-se pelo de uso no login do Firebase com a chave pública de web do teste.
+        UM CRACHÁ POR SESSÃO (Reunião parte 2): cada salaEntra abre uma geração nova e derruba a anterior — então, se o aparelho da
+        sessão já entrou nesta sala (porta guardada nesta máquina), as ordens usam a MESMA porta; guarda=True = quem entra primeiro guarda."""
+        j = porta_guardada(self.codigo, self.sessao)
+        if not j:
+            r = urllib.request.Request(self.funcoes + '/salaEntra', data=json.dumps({'codigo': self.codigo, 'sessao': self.sessao}).encode(), headers={'Content-Type': 'application/json'}, method='POST')
+            try: j = json.load(urllib.request.urlopen(r, timeout=20))
+            except urllib.error.HTTPError as e:
+                try: m = json.loads(e.read()).get('motivo', '')
+                except Exception: m = ''
+                raise SystemExit('a sala não abriu: %s' % {'codigo': 'código errado, vencido ou já em uso', 'bloqueado': 'muitos códigos errados — espere 10 min', 'so-teste': 'isso só existe no projeto de teste', 'sessao': 'sessão fora da lista'}.get(m, 'erro %d' % e.code))
+            if guarda: guarda_porta(self.codigo, self.sessao, j)
         auth = os.environ.get('SALA_AUTH', 'https://identitytoolkit.googleapis.com')   # o emulador: http://127.0.0.1:9099/identitytoolkit.googleapis.com
         t = self._pede('POST', '%s/v1/accounts:signInWithCustomToken?key=%s' % (auth.rstrip('/'), chave_web_teste()), {'token': j['token'], 'returnSecureToken': True}, auth=False)
         self.token, self.vence = t['idToken'], j.get('vence', 0) / 1000.0
@@ -111,6 +137,11 @@ class SalaNuvem:
     def fala(self, texto):   # balão no celular (Fale com o Claude), com o nome da sessão
         self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': texto[:500]},
             'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
+    def chegou(self, texto):   # B8: a 1ª fala troca o "pensando…" que a NUVEM deixou (mensagens/<SESSÃO>-chegando) enquanto a máquina ligava
+        u = self._doc('/mensagens/%s-chegando' % self.sessao)
+        if not self._pede('GET', u): return self.fala(texto)   # sem "pensando…" (o PC entrou direto): uma fala comum
+        self._pede('PATCH', u + '?updateMask.fieldPaths=texto&updateMask.fieldPaths=pensando&updateMask.fieldPaths=em', {'fields': {
+            'texto': {'stringValue': texto[:500]}, 'pensando': {'booleanValue': False}, 'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
     def resposta(self, n):
         j = self._pede('GET', self._doc('/respostas/' + self._id(n)))
         return {k: _py(v) for k, v in j['fields'].items()} if j else None

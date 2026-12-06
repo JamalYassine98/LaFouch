@@ -89,3 +89,61 @@ A STELLA COMPLETA desde o começo (dono 08:38 e 11:29: "não apenas o Argus, e s
 presença e a Stella nascem para os SEIS (Semp, Titan, Elia, Lulinet, Laulinet, Argus), com o mesmo formato para todos. No 1º dia já
 entregam: o Argus (resultados das conferências), o Titan (os avisos que o app já calcula: caixa, preços, margem) e os outros pelas
 pendências do app que já são deles (o campo robo da Mesa 112a). Quando cada um virar IA, só passa a falar mais — a estrutura não muda.
+
+## 05/12 23:5x — B8 · A MESA NO ARGUS DA NUVEM (APROVADO PELO DONO 05/12 23:54 · escada oficial aprovada 23:43)
+Hoje: o dono chama o Argus na mesa → o pedido `sala_entra` vai para a nuvem → SÓ a ponte do PC o pega (vigia.py). PC desligado = o
+Argus nunca chega. O que muda (mesmo código, nada novo de tela):
+- **Quem pega o pedido — lógica, não tempo:** a presença ao vivo da B2 (aprovada 02/12 07:03; Realtime Database: o PC conectado,
+  caiu → o "ao desconectar" marca na hora). Pedido `sala_entra` novo + PC presente → PC (como hoje). PC ausente → a função da NUVEM
+  liga o trabalho `stella-argus-mesa` com o código e o prazo da sala. Um vigia só por sala (a batida que já existe).
+- **O Argus da nuvem na mesa:** a mesma imagem do stella-argus, entrada nova `entrada.py mesa <código> <prazo>` que roda o MESMO
+  vigia.py (conversa + mãos + câmera ≤1/s pelo navegador da imagem). O cérebro sobe a escada da nuvem: Groq (grátis); Claude só com
+  o sim do dono. Sem PC: sem o Ollama e sem o Android emulado.
+- **Trabalho próprio, pequeno:** 1 vCPU / 2 GiB (conversa não precisa dos 4 vCPU da rodada). Uma mesa de 60 min = 3.600 vCPU-s +
+  7.200 GiB-s (1,5% do grátis do mês). Chega em ~1 min (o Google liga a máquina). Para encurtar (dono 23:50): ligar a máquina JÁ quando o laboratório abre com o
+  PC ausente (não quando o dono chama) + imagem própria da mesa, só com o que ela usa. Medir; não prometer o número antes.
+  Enquanto chega (dono 23:52: "como uma pessoa escrevendo no WhatsApp"): o Argus aparece "pensando…" na conversa — o MESMO estado
+  que a caixa padrão já tem (conversa.js, m.pensando); a função que liga a máquina escreve esse "pensando…" e o vigia o troca pela
+  1ª fala. Nenhum elemento novo.
+- **PC volta no meio — vai ao PC sozinho (dono 23:48: "ir pro pc automaticamente"; sem PC só quando esqueço de ligar ou cai a
+  luz):** troca por lógica, sem relógio e sem os dois falarem juntos: UM ARGUS SÓ (dono 23:50: "soa como diferentes Argus"): PC e nuvem são só onde ele trabalha, nunca dois Argus; ele fala de si
+  no jeito da ficha. (a) ao entrar sem o PC: "Senhor, o PC está desligado. Sigo assim, um pouco mais lento." (o aviso que
+  interessa: esqueceu de ligar ou caiu a luz); (b) a presença do PC volta → a ponte marca na sala "PC quer a mesa"; (c) a nuvem
+  termina a resposta em curso, marca "nuvem saiu" e sai SEM falar; (d) o PC entra com a mesma conversa e a numeração seguindo
+  (S.inicio), também sem "entrei" — no máximo uma linha: "O PC voltou."; a máquina da nuvem desliga e para de gastar.
+- **Trava das cotas (escada 23:43):** cada rodada e cada mesa somam no livro de gastos do Google; 80% → aviso ao dono; 100% → o
+  trabalho não liga e a sala recebe "Argus fora: PC desligado e a cota do mês acabou".
+- **Onde aparece:** o escudo já aprovado ("no PC" / "na nuvem — PC fora") — nenhum botão novo.
+Quem faz: NUVEM (presença B2 + função que liga o trabalho + regras), ESBOCO (entrada.py mesa + provas), dono (subir a imagem no
+Cloud Shell com o sobe.sh, como em 02/12). Depende: teste da v655 com o dono primeiro (dono 23:43).
+Dono decidiu (1) 23:48: volta ao PC sozinho; (2) 23:52: tempo ok, chegada como "pensando…"; (3) 23:52: ordem B2 → B8 → B1 (B2 em discussão: hoje o PC dá sinal a cada 2 min). Antigas: (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
+B8 mesa → B1 caixa comum?
+B8 · parte ESBOCO FEITA (05/12 ~00:2x, sem publicar; prova_mesa_nuvem 11/11, prova_plantao 105/105, parte123 10/10, prova_mesa_argus 6/6):
+vigia.vigia(abertura, desde, troca, ao_sair) + vigia.SEM_PC; ao_vivo.SalaNuvem.chegou(); nuvem/entrada.py `mesa <código> <vence>`.
+O COMBINADO (um lugar só para NUVEM e PC): Firestore salas/<cód>/mensagens/ARGUS-chegando {de:'claude', sessao:'ARGUS', texto:'',
+pensando:true, em} escrito pela função que liga o trabalho (o Argus o troca com PATCH: texto, pensando=false, em) · Realtime Database
+(env ARGUS_RTDB no trabalho): presenca/pc (o PC, com onDisconnect) e mesa/<cód> = {saiu:'nuvem', desde:<em da última respondida>}
+(a nuvem grava ao sair; o PC entra com vigia(..., abertura=None, desde=...)). O Argus lê/grava com o login da sala (?auth=<idToken>).
+B8 · chegada mais curta (06/12 00:1x, sem subir): imagem LEVE da mesa (nuvem/Dockerfile.mesa + sobe_mesa.sh → trabalho stella-argus-mesa,
+1 vCPU/2 GiB, 70 min): Python enxuto + só o Chromium sem janela (a imagem do Playwright traz três navegadores) e sem retratos/projetos/
+provas (os arquivos do Argus: 121 MB em vez de 380 MB). Conferido aqui: o contexto montado como no Google roda a prova 11/11 e importa
+tudo o que a mesa usa. O "ligar já ao abrir o laboratório" já vem de graça: o app manda o sala_entra quando o laboratório abre
+(tvNovaSala → tvAvisaArgus), não quando o dono chama — a função da NUVEM só precisa ligar o trabalho nesse pedido. Tempo real: medir.
+Achado: o sobe.sh (imagem grande) estava quebrado desde a mudança para work/stella (caminho fixo ../../.. = work/stella) → agora acha a
+raiz pelo git, como o sobe_mesa.sh.
+B8 · ALINHADO COM A B2 DA NUVEM (06/12 00:3x; prova_mesa_nuvem 12/12): a presença é presenca/<robô>/<onde> = {on, desde}. O Argus da
+nuvem marca presenca/argus/nuvem on ao entrar e off ao sair (também se cair: finally) e troca quando presenca/argus/pc.on. SAI o caminho
+mesa/<cód> do combinado anterior: o PC sabe até onde o Argus respondeu lendo a própria conversa da sala (vigia.respondido_ate) e entra
+quando presenca/argus/nuvem apagar. Falta da NUVEM: com que crachá o Argus da nuvem lê/grava a presença (o da sala ou um stellaPasse).
+B8 · A IMAGEM DA MESA NO AR (06/12 00:48, pela automação "Stella - Argus na nuvem", ação subir-mesa, sem o dono): Cloud Build 2 min 51 s,
+trabalho stella-argus-mesa (1 vCPU/2 GiB, 70 min, ARGUS_RTDB) implantado com a imagem argus-mesa:16d2678. O tempo de chegada se mede
+no teste (falta a função da NUVEM que o liga).
+B8 · 06/12 11:2x: o dono deu à github-publica o "usar a conta" SÓ na stella-nuvem (Cloud Shell); a imagem da mesa subiu de novo COM a
+conta stella-nuvem (o crachá do Argus na nuvem: presença e cotas). Falta só o teste de verdade (o teste único).
+O MOLDE DA STELLA (06/12 11:28–11:4x; dono: "isso é a Stella, não o Argus" — o B8 tinha sido desenhado com o nome do Argus, erro da ESBOCO):
+work/stella/central/lugar.py = PC primeiro, nuvem de reserva para QUALQUER robô (presenca/<robô>/pc|nuvem, crachá stellaPasse {robo} pela
+conta stella-nuvem, a troca por respondido_ate(S, quem), as cotas); o CORPO é de cada robô (CORPOS: argus → vigia; quem ainda não tem
+corpo responde "Ainda não converso por aqui, senhor."). A máquina vira stella-mesa (work/stella/central/nuvem/: Dockerfile, sobe.sh,
+mesa.py <robô> <código> <vence>); o que era do Argus na entrada.py saiu. Prova prova_mesa_nuvem 18/18 (Argus + 2º robô no mesmo molde +
+robô sem corpo); plantão 118/118. Falta NUVEM: a função passa a valer para qualquer robô chamado (stellaMesa), roda stella-mesa com
+[robô, código, vence], escreve salas/<c>/mensagens/<ROBÔ>-chegando; depois sai o trabalho velho stella-argus-mesa.

@@ -6,7 +6,12 @@
 # Uso: python3 work/stella/robos/argus/setor_nuvem/login_anonimo.py      → sai 0 se as duas provas passam
 import json, os, re, sys, urllib.error, urllib.request
 
-RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
+def _raiz():   # a raiz do projeto (a pasta que tem src/97-nuvem.js), onde quer que este arquivo esteja
+    d = os.path.dirname(os.path.abspath(__file__))
+    while d != os.path.dirname(d) and not os.path.exists(os.path.join(d, 'src', '97-nuvem.js')):
+        d = os.path.dirname(d)
+    return d
+RAIZ = _raiz()
 API = 'https://identitytoolkit.googleapis.com/v1/accounts:'
 
 

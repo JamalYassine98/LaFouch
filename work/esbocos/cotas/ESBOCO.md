@@ -1,0 +1,40 @@
+# A TRAVA DAS COTAS — esboço ESBOCO 06/12/2026 · APROVADO PELO DONO 06/12 00:12
+Vem da escada oficial (aprovada 05/12 23:43): "toda cota avisa em 80% e fecha o degrau em 100%". Por dentro: nenhuma tela nova.
+
+## O problema de hoje
+- Só o crédito do Claude é contado (cerebro/escada.py, gasto.json) e o livro mora em CADA máquina: com o Argus também na nuvem (B8),
+  PC e nuvem contariam separados e os 80% nunca chegariam certos.
+- Groq, Cloud Run, Cloud Build, Test Lab e o depósito de imagens não são contados: o primeiro sinal seria a recusa (ou a conta do Google).
+
+## A proposta: UM livro, UMA régua, no lugar onde se gasta
+1. **Um livro só, na nuvem de testes** (Firestore lafouch-teste `stella/cotas/<AAAA-MM>` e `<AAAA-MM-DD>`): quem gasta soma ali com
+   "incremento" (duas máquinas somando ao mesmo tempo não se atropelam). SEM CÓPIA no PC (dono 06/12 00:11: "um único caderno, assim NUNCA erra; dois cadernos têm margem de erro grande"): sem internet
+   não há o que gastar (Claude, Groq, Google e Test Lab estão todos na internet), então a cópia não serve para nada — o gasto.json sai.
+2. **Uma tabela só** (cerebro/cotas.py — o único lugar com os limites; os robôs só perguntam `pode(cota, quanto)` e anotam `gastou`):
+   | cota | limite | como se conta (sem adivinhar) | 100% = |
+   |---|---|---|---|
+   | crédito do Claude | US$ 10 pré-pago | preço × palavras-pedaço (já existe) | degraus pagos pulados até recarregar |
+   | Groq | o do próprio Groq, por dia | a RÉGUA DELE: cada resposta traz quanto sobra (cabeçalhos x-ratelimit-remaining) | pulado até virar o dia |
+   | Cloud Run (Argus da nuvem) | 240 mil vCPU-s · 450 mil GiB-s / mês | cada trabalho soma vCPU × segundos ao terminar; antes de ligar, confere se a rodada cabe | o trabalho não liga |
+   | Cloud Build (subir imagem) | 120 min / dia | o sobe.sh soma o tempo do build | "sobe amanhã" |
+   | Test Lab | 30 min físico + 60 min virtual / dia | antes de mandar: cabem os 25 min da rodada? | "fica para amanhã" (regra 19) |
+   | depósito de imagens | 0,5 GB | o sobe.sh já apaga a velha; confere o tamanho | não sobe a nova |
+3. **80% → um aviso, uma vez por período**, pela mesma entrada da Central Stella (Pendências), no jeito do robô dono da cota. Ex.:
+   "Cota do Argus na nuvem em 80% do mês (192 mil de 240 mil). Renova dia 1." · **100% → urgente** + o degrau fecha (tabela acima).
+   Mesa com o PC desligado e a cota acabada: "Argus fora: PC desligado e a cota do mês acabou." (B8).
+4. **Rede de segurança:** o alarme de gasto do Google (dono 02/12: "já existe") continua — se o livro errar, o Google avisa.
+
+## Quem faz
+ESBOCO: cerebro/cotas.py + a escada e o Argus da nuvem anotando + provas. NUVEM: a regra do `stella/cotas` (só os crachás da Stella e
+do Argus somam; o dono lê) e a função que liga o trabalho pergunta `pode` antes. Só grátis; nada pago muda.
+
+## O dono decide
+1. Um livro só na nuvem? — UM SÓ, sem cópia (dono 06/12 00:11).  2. Os avisos de 80%/100% chegam como Pendência na Central Stella? — SIM (dono 06/12 00:10).
+
+## FEITO (ESBOCO, 06/12 ~01:0x; prova_cotas 19/19, prova_cerebro 38/38)
+work/stella/cerebro/cotas.py (a tabela + pode/gastou/regua/fecha/abre; CadernoNuvem = stellaCotas/<período> com incremento e
+stellaPendencias/<id fixo> "só se não existe") · a escada anota no caderno (o gasto.json e o crédito no escada.json SAÍRAM), lê a régua
+do Groq (x-ratelimit-*) e fecha o degrau no 429 / "sem crédito"; sem o caderno ligado, os pagos fecham e o Groq segue.
+UM LUGAR SÓ para o que os robôs têm para o dono na nuvem: stellaPendencias/{id} {robo, titulo, sub, grave, em} — os avisos das cotas
+E os casos do gravador (o app lê dali para a Central Stella).
+Falta: NUVEM (regras de stellaCotas e stellaPendencias) e ligar o caderno no PC (cracha) e na nuvem (stellaPasse onde:nuvem).

@@ -1,8 +1,29 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Molde da Stella: stellaMesa para qualquer robô + Argus lê relatorios + apagar o trabalho velho (teste)",
+ "arquivos": [
+  "functions/mesanuvem.js",
+  "tools/regras-teste.py",
+  "firestore.rules",
+  "functions/sala.js"
+ ],
  "ultimas": [
+  {
+   "t": 1796566683.0901732,
+   "r": "stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem"
+  },
+  {
+   "t": 1796561222.477985,
+   "r": "Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono"
+  },
+  {
+   "t": 1796530586.3846354,
+   "r": "Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado"
+  },
+  {
+   "t": 1796527010.7391908,
+   "r": "B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas"
+  },
   {
    "t": 1796522387.3002458,
    "r": "Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada"
@@ -26,23 +47,7 @@
   {
    "t": 1796508966.8285959,
    "r": "Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono"
-  },
-  {
-   "t": 1796485438.5915482,
-   "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
-  },
-  {
-   "t": 1796361393.343201,
-   "r": "Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)"
-  },
-  {
-   "t": 1796358178.3189437,
-   "r": "Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação"
-  },
-  {
-   "t": 1796355822.208457,
-   "r": "Fila 124: Storage stellaVozes publicado no lafouch-teste"
   }
  ],
- "leu": 1796522139.7507381
+ "leu": 1796570083.49323
 }
