@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "retratos da v655: toques atualizados (27) + 9 telas novas",
- "arquivos": [
-  "work/stella/robos/argus/retratos/app/"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796565680.1060789,
+   "r": "retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final"
+  },
   {
    "t": 1796564450.7687838,
    "r": "Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2"
@@ -40,10 +42,6 @@
   {
    "t": 1796528817.7809465,
    "r": "cotas: caderno único pronto (19/19 + cérebro 38/38); recados NUVEM (stellaCotas + stellaPendencias único) e PC"
-  },
-  {
-   "t": 1796528621.200434,
-   "r": "B8: ação subir-mesa na automação Stella - Argus na nuvem"
   }
  ],
  "leu": 1796528921.271986
