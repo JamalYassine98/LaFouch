@@ -259,6 +259,7 @@
 - para **APP**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
 - para **APP**: Teste v655 (dono 18:13): na Reunião o ARGUS aparece na lista 'Quem vem' e com 'Chamar ›' na câmera — o aprovado (APP-MAPA linha Reunião, 05/12) diz 'Argus FIXO'
 - para **APP**: Bug da Reunião (dono 19:10, foto dele): a câmera do Argus mostra a foto da mesa ANTERIOR como se fosse ao vivo. Na mesa 909128 não existe salas/<c>/aqui/ARGUS, 
+- para **APP**: PRIORIDADE MÁXIMA do dono (mesa e Argus): IMPLEMENTAR a VISITA (aprovada 19:41) — work/esbocos/reuniao-encaminhar/visita.patch sobre o teu ramo (f8a3c422d) + CO
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Religar a Stella com o main d021b022f: o gesto do Argus agora passa pelas mãos (travas+ponteiro) e todo erro da câmera vai para central/sala/vigia.log ('câmera:
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
