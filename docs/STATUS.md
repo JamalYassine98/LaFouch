@@ -257,11 +257,12 @@
 
 ## Recados esperando
 
-- para **APP**: URGENTE, ANTES da visita — CAUSA da câmera apagada (dono 19:58 'não consigo ver a tela de vocês'): o vigia.log agora diz 'câmera: erro: Permission denied.' no A
-- para **ESBOCO**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP\20261206-195950-ESBOCO.md**: URGENTE, ANTES da visita — CAUSA da câmera apagada (dono 19:58 'não consigo ver a tela de vocês'): o vigia.log agora diz 'câmera: erro: Permission denied.' no A
+- para **APP\20261206-202538-PC.md**: v656 (app/atualiza-ao-vivo 592d20dbf; o 96bfd6469 pedido + só a versão): SELO E OK ESBOCO DADOS PELO DONO (06/12 20:25, 'te dou o selo e o ok esboço'), completa
+- para **ESBOCO\20261206-195311-APP.md**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
