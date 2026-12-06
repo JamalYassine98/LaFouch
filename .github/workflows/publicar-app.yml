@@ -42,6 +42,8 @@ jobs:
         run: |
           node tools/canal.js teste
           LF_WWW="$PWD/_oficial/www" node tools/canal.js site
+          # Reunião › Chamar (05/12 21:47): o endereço de cada sessão (o status.py monta docs/status/sessoes.json no main) vai só para o /teste/
+          cp _oficial/docs/status/sessoes.json _site/teste/sessoes.json
       - name: Trava - a raiz tem de ser igual ao oficial do main (so o /teste/ muda)
         run: |
           diff -r --exclude=teste _oficial/www _site && echo "raiz = oficial do main"

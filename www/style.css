@@ -3297,7 +3297,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
 .saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
 .saMon.reuCam .saEt i,.saMon.reuMini .saEt i{background:var(--ok)}
-.saMon.reuCam.vem{opacity:.55;border-color:var(--line)}.saMon.reuCam.vem .saEt i{background:var(--mute)}   /* chamado, ainda não chegou */
+.saMon.reuCam.vem{border-color:var(--line)}.saMon.reuCam.vem .saLivre,.saMon.reuCam.vem .saEt{opacity:.55}.saMon.reuCam.vem .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
+.saMon.reuCam.vem .saTela{align-content:center;gap:16px}.reuChama{min-height:44px}
 .reuPorta{gap:8px;align-items:stretch;margin:24px 0}.reuFecha{display:block;margin:24px auto 0}
 .reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
 .reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}

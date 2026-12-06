@@ -29,6 +29,8 @@
   function reuCarrega() {
     if (!reuTeste() || REU.lista) return;
     REU.lista = [];
+    fetch(CANAL.atualiza + 'sessoes.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (e) { if (e && typeof e === 'object') { REU.ender = e; render(); } }).catch(function () {});
     fetch(CANAL.atualiza + 'esbocos/lista.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; })
       .then(function (l) { REU.lista = Array.isArray(l) ? l : []; render(); }).catch(function () {});
     // o próprio endereço é um esboço? (o GitHub põe esboco.json ao lado do app do esboço)
@@ -47,7 +49,13 @@
     return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
   }
   function reuCamHtml(p) {
-    if (p.vem) return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
+    // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado; 21:18 "gera MUITA eficiência"):
+    // "Chamar ›" copia o chamado e abre a CONVERSA da sessão no Claude (o endereço mais novo dela, REU.ender); ele cola e envia; ela
+    // entra sozinha com a PRÓPRIA chave (tools/mesa.py). Sem endereço conhecido: abre a lista de conversas do Claude e o dono escolhe
+    // (dono 21:46: um botão só — mesma função, mesmo botão). O texto não leva código.
+    if (p.vem)
+      return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
+        '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">Chamar ›</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
     return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
       '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
       '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
@@ -60,7 +68,7 @@
       (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span></div>';
     h += REU.sala
       ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
-      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: o Argus chama cada um, e quem chega senta aqui com a sua tela.') +
+      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: chame cada um pela câmera dele; quem chega senta aqui com a sua tela.') +
         '<div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
     h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
       return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
@@ -79,9 +87,8 @@
   }
   ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
   // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
-  // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + o pedido ao Argus com a lista: ele manda uma mensagem
-  // "Argus: mesa aberta…" para a conversa de cada sessão marcada, que acorda e entra sozinha. Abrir a mesa É a autorização do dono para
-  // chamar aquelas sessões, só naquela mesa (regra 23). O dono não vê nem copia código nenhum.
+  // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
+  // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
   ACT.reuAbre = function () {
     var marca = (S.reuQuem || REU_CHAMAVEIS).slice();
     lfJanela({ titulo: 'Abrir mesa', cls: 'tvJn reuJn', monta: function (c, api) {
@@ -101,6 +108,19 @@
     tvNovaSala(marca);
     render();
   }
+  function reuChamado(id) {   // o texto que o dono cola na conversa da sessão (sem código: a sessão tem a chave dela)
+    var c = REU_CADEIRAS.filter(function (x) { return x[0] === id; })[0];
+    return 'Mesa aberta até ' + ((REU.sala && REU.sala.ate) || '') + ' — ' + (c ? c[1] : id) + ', entre na mesa.';
+  }
+  // o endereço mais novo da conversa de cada sessão: a lista que o status monta das assinaturas dos commits (a sessão que renasce
+  // assina com o endereço novo no 1º commit — o dono não faz nada). Só endereços da conversa do Claude passam.
+  function reuEndereco(id) { var u = REU.ender && REU.ender[id]; return typeof u === 'string' && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9]+$/.test(u) ? u : ''; }
+  ACT.reuChama = function (id) {
+    if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return;
+    var u = reuEndereco(id);   // sem o endereço dela: a lista de conversas do Claude
+    var ok = function () { lfToast(u ? 'Chamado copiado · cole e envie' : 'Chamado copiado · escolha a conversa do ' + id, 'ok'); window.open(u || 'https://claude.ai/code', '_blank'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reuChamado(id)).then(ok, ok); else ok();
+  };
   ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
   ACT.esbAbre = function (id) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; };
   ACT.esbSair = function () { location.href = CANAL.atualiza + 'index.html#reuniao'; };   // o voltar da 1ª tela do esboço (99c)
