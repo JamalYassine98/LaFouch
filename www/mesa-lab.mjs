@@ -106,6 +106,9 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
 // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
 const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
 const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.42;     // sentados na borda da mesa, o fundo bem afastado do holograma
+// O MODO CONVERSA (dono 05/12 22:31, prévia aprovada "gostei"): enquanto o dono fala, o GLOBO pulsa com a voz — uma aura e um anel de
+// luz em volta dele, do tamanho do volume (ouve(nível, ligado)); sem fala, ficam apagados. Acompanham o globo como o botão dele.
+const aura = document.createElement('span'); aura.className = 'msAura'; aura.innerHTML = '<i></i>'; aura.setAttribute('aria-hidden', 'true'); op.rotulos.appendChild(aura);
 const gBt = document.createElement('button'); gBt.type = 'button'; gBt.className = 'msGlobo'; gBt.dataset.act = 'view'; gBt.dataset.id = 'central'; gBt.setAttribute('aria-label', 'Central Stella'); op.rotulos.appendChild(gBt);
 const loader = new THREE.TextureLoader(), rots = op.rotulos, centroMesa = new THREE.Vector3(0, TOPO + 0.012, 0);
 function canal(pA, pB, larg, cor, fora, curva) {
@@ -125,6 +128,7 @@ function canal(pA, pB, larg, cor, fora, curva) {
   m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
 }
 const canais = [], vidas = [];
+let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
 const seats = R.map((b, i) => {
   const a = -Math.PI / 2 - Math.PI / 6 + i / 6 * Math.PI * 2;
   const chao = new THREE.Vector3(Math.cos(a) * RX * 0.8, TOPO + 0.012, Math.sin(a) * RZ * 0.8);   // onde o canal nasce, no tampo
@@ -272,7 +276,9 @@ const quadro = (t0) => { const t = t0 / RITMO;
   });
   hAzul.material.opacity = 0.22;   // fixo (dono 11:03: o brilho atrás do globo repetia o globo)
   seats.forEach((s, i) => {
-    const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025; s.ret.position.y = y; s.hal.position.y = y;
+    s.k = (s.k || 0) + (((FALA === s.b.id) ? 1 : 0) - (s.k || 0)) * 0.12;   // QUEM FALA CRESCE (dono 03/12 08:55): suave, e volta ao terminar
+    s.ret.scale.setScalar(1 + s.k * 0.28); s.hal.scale.setScalar(1 + s.k * 0.5); s.ret.material.uniforms.c.value.copy(s.cor0 || (s.cor0 = s.ret.material.uniforms.c.value.clone())).lerp(BRANCO_FALA, s.k * 0.6);
+    const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025 + s.k * 0.06; s.ret.position.y = y; s.hal.position.y = y;
     s.ret.quaternion.copy(cam.quaternion);
     const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
     const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
@@ -281,7 +287,8 @@ const quadro = (t0) => { const t = t0 / RITMO;
   });
   // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
   { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
-    gBt.style.left = ((c.x + 1) / 2 * 100) + '%'; gBt.style.top = ((1 - c.y) / 2 * 100) + '%'; gBt.style.width = (2 * rr) + '%'; }
+    gBt.style.left = ((c.x + 1) / 2 * 100) + '%'; gBt.style.top = ((1 - c.y) / 2 * 100) + '%'; gBt.style.width = (2 * rr) + '%';
+    aura.style.left = gBt.style.left; aura.style.top = gBt.style.top; aura.style.width = gBt.style.width; }
   r.render(cena, cam);
 };
 // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
@@ -291,6 +298,9 @@ const vis = () => { if (!document.hidden && !raf) anda(); };
 document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => anda(); pronta = true; anda();
 let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
 return {
+  fala(id) { FALA = id || null; if (!raf) anda(); },
+  ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
+  onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
   envia(id, tipo) {   // tipo: 'r' normal · 'a' atenção · 'u' urgente · 'o' ordem do dono
     const s = seats.find(x => x.b.id === id); if (!s || REDUZ) return;
     const agora = (performance.now() - t0) / 1000 / RITMO, hora = Math.max(agora + TL, prox); prox = hora + 2.3;

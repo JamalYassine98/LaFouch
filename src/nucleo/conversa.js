@@ -11,7 +11,8 @@
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var CV_MIC = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
   // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
-  //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), envia(texto) }
+  //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), nomes() (quem pode ser chamado no modo conversa),
+  //      ouve(nível 0–1, ligado) (o modo conversa: a tela reage à voz), envia(texto) }
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -63,22 +64,21 @@
       api.ultima(); api.bolinha();
     };
     // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
-    var ditas = {};
     api.ultima = function () {
       var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
       while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
       var m = M[i], h = '';
       if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
       else if (m && !m.pensando && cvDia(m.em) === cvDia()) {   // só a resposta de HOJE vira balão (a conversa de ontem fica nas Conversas)
-        var k = (m.em || '') + '|' + m.texto;
-        if (!ditas[k]) ditas[k] = o.fala && o.fala(m) ? 'la' : 'aqui';
-        if (ditas[k] === 'aqui') h = fala(m);
+        // a cada desenho (a tela pode ter sido redesenhada, a cena 3D pode ter nascido agora): o.fala é idempotente — põe ou mantém
+        if (!(o.fala && o.fala(m))) h = fala(m);
+        if (api.respostaNova) api.respostaNova(m);
       }
       u.innerHTML = h;
     };
     api.bolinha = function () { c.querySelector('.tvBola').classList.toggle('nova', api.msgs.slice(api.vistas).some(function (m) { return m.de !== 'dono'; })); };
     api.doca = function (sim) { c.classList.toggle('doca', !!sim); };   // presa embaixo (só a caixa) ou o botão redondo
-    api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); c.remove(); };
+    api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
     c.querySelector('.tvBola').onclick = c.querySelector('.cvHist').onclick = function () { api.abre(true); };
     // puxar a caixa para cima abre as Conversas; puxar a janela para baixo fecha (o jeito das janelas de baixo)
     var y0 = null, cx = c.querySelector('.tvCx'), pn = c.querySelector('.tvPainel');
@@ -88,14 +88,60 @@
     pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
     c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
     c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; o.envia(t, api); };
-    // o MICROFONE: a fala vira texto no campo (o reconhecimento do próprio aparelho); aparelho que não sabe = o microfone não aparece
-    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, mic = c.querySelector('.cvMic');
-    if (!Rec) mic.hidden = true;
-    else mic.onclick = function () {
-      var r = new Rec(); r.lang = 'pt-BR'; r.interimResults = false; mic.classList.add('on');
-      r.onresult = function (e) { inp.value = (inp.value ? inp.value + ' ' : '') + e.results[0][0].transcript; };
-      r.onend = function () { mic.classList.remove('on'); }; r.start();
+    // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
+    // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
+    // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
+    // aparelho, grátis). O nível da sua voz vai para o.ouve(0–1) (a Stella: o globo pulsa). Desliga sozinho quando a conversa sai da
+    // tela, o app vai para o fundo ou depois de 2 min sem nenhuma fala. Aparelho que não sabe ouvir = o microfone não aparece.
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, mic = c.querySelector('.cvMic'), ouv = null, quieto = 0, fala0 = 0;
+    var semAcento = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    api.chamado = function (txt) {   // a frase começa com um nome? (só ela vira mensagem)
+      var n = semAcento(txt).replace(/^[^a-z]+/, ''), L = (o.nomes ? o.nomes() : []).map(semAcento);
+      return L.some(function (x) { return n.indexOf(x) === 0 && !/[a-z]/.test(n.charAt(x.length)); });
     };
+    api.ouvindo = function (sim, nivel, parcial) {   // o desenho do modo conversa (também usado pelas fotos do esboço)
+      c.classList.toggle('ouve', !!sim); mic.classList.toggle('on', !!sim); mic.setAttribute('aria-pressed', !!sim);
+      mic.setAttribute('aria-label', sim ? 'Parar de ouvir' : 'Conversar falando');
+      if (parcial !== undefined) inp.value = parcial;
+      if (o.ouve) o.ouve(sim ? Math.max(0, Math.min(1, +nivel || 0)) : 0, !!sim);
+    };
+    var para = function () {
+      if (!ouv) return; var r = ouv; ouv = null; clearInterval(quieto); try { r.abort(); } catch (e) {}
+      if (api.medidor) { api.medidor.parar(); api.medidor = null; }
+      api.ouvindo(false); inp.value = '';
+    };
+    var liga = function () {
+      var r = new Rec(); r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true; ouv = r; fala0 = Date.now();
+      api.ouvindo(true, 0, '');
+      r.onresult = function (e) {
+        var fim = '', meio = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fim += e.results[i][0].transcript) : (meio += e.results[i][0].transcript));
+        fala0 = Date.now(); api.ouvindo(true, api.nivel || 0.5, (fim || meio).trim());
+        if (fim.trim()) { var t2 = fim.trim(); inp.value = ''; if (api.chamado(t2)) o.envia(t2, api); }   // parou de falar: vai, se chamou alguém
+      };
+      r.onend = function () { if (ouv === r) try { r.start(); } catch (e) { para(); } };   // o aparelho fecha sozinho de tempos em tempos: reabre
+      r.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { para(); lfToast('Sem permissão para o microfone', 'erro'); } };
+      try { r.start(); } catch (e) { para(); return; }
+      // o NÍVEL da voz (para o globo): o mesmo microfone, só o volume — nada é gravado nem sai do aparelho
+      if (o.ouve && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+        if (!ouv) { st.getTracks().forEach(function (k) { k.stop(); }); return; }
+        var ac = new AudioContext(), an = ac.createAnalyser(), d = new Uint8Array(256), vivo = true; an.fftSize = 512; ac.createMediaStreamSource(st).connect(an);
+        (function mede() { if (!vivo) return; an.getByteTimeDomainData(d); var s = 0; for (var i = 0; i < d.length; i++) { var v = (d[i] - 128) / 128; s += v * v; }
+          api.nivel = Math.min(1, Math.sqrt(s / d.length) * 4); if (ouv) o.ouve(api.nivel, true); requestAnimationFrame(mede); })();
+        api.medidor = { parar: function () { vivo = false; st.getTracks().forEach(function (k) { k.stop(); }); ac.close(); } };
+      }).catch(function () {});
+      quieto = setInterval(function () { if (Date.now() - fala0 > 120000 || document.hidden || !c.isConnected) para(); }, 2000);
+    };
+    api.para = para;
+    if (!Rec) mic.hidden = true;
+    else mic.onclick = function () { if (ouv) para(); else liga(); };
+    // as respostas faladas, só com o modo conversa ligado (a voz do aparelho; as vozes do Argus e do Claude vêm depois, regra 23)
+    api.diz = function (txt) {
+      if (!ouv || !window.speechSynthesis || !txt) return;
+      var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    };
+    var falou = {};
+    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; api.diz(m.texto); };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
     c._cv = api; document.body.appendChild(c); api.desenha();

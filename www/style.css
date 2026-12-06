@@ -3348,3 +3348,28 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .esbVolta{border:0;background:none;font:inherit;min-height:44px;cursor:pointer;align-self:flex-start;color:var(--fg);padding:0}
 html.tvTrava body{overflow:hidden}
 .tvRato.on:not(.anda){opacity:.5}
+
+/* a conversa na MESA DA STELLA (aprovada 03/12 08:55): a resposta em balão em cima do retrato de quem falou — HOLOGRÁFICO, da mesma luz
+   do laboratório (vidro azul-escuro com o fundo desfocado, borda fina que acende, o nome dele em cima, as letras chegando como a fala) */
+.msBalao{position:absolute;z-index:4;width:max-content;max-width:208px;margin:0;padding:8px 12px 10px;border-radius:14px;color:#e6f2ff;font-size:13px;line-height:1.4;
+  background:linear-gradient(180deg,rgba(20,52,92,.78),rgba(8,22,44,.86));border:1px solid rgba(127,212,255,.55);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:0 0 0 1px rgba(127,212,255,.08) inset,0 0 24px rgba(92,200,255,.28),0 12px 32px rgba(0,0,0,.45);
+  pointer-events:none;transform-origin:var(--seta,50%) 100%;animation:msBal .5s var(--lux-in) both}
+.msBalao b{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7fd4ff;margin-bottom:2px}
+.msBalao span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.msBalao::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#bfeaff,transparent);opacity:.9}   /* o brilho na borda de cima */
+.msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
+@keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.msBalao{animation:none}}
+html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do laboratório (o enviar e a sua fala) */
+/* O MODO CONVERSA (dono 05/12 22:19–22:31): ouvindo = a borda da caixa acende azul e "OUVINDO" em cima; na Stella, o globo pulsa */
+.cvz.ouve .cvCampo input{border-color:#7fc8ff;box-shadow:0 0 18px rgba(100,180,255,.45)}
+.cvz.ouve .cvMic{color:#cfe6ff;background:rgba(110,190,255,.22)}
+.cvz.ouve .tvCx::before{content:"OUVINDO";position:absolute;left:0;right:0;top:-24px;text-align:center;color:#9fd4ff;font-size:12px;letter-spacing:.12em;pointer-events:none}
+.cvz.ouve.doca .cvUlt{bottom:calc(var(--chao,0px) + 88px)}
+.msAura{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--n,0) * .28));pointer-events:none;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(120,210,255,.55) 0%,rgba(80,170,255,.25) 35%,rgba(60,140,255,0) 70%);mix-blend-mode:screen;transition:opacity .3s}
+.msAura.on{opacity:calc(.25 + var(--n,0) * .75)}
+.msAura i{position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(150,220,255,calc(var(--n,0) * .8));transform:scale(calc(1.02 + var(--n,0) * .22))}
+@media (prefers-reduced-motion:reduce){.msAura{transition:none}}

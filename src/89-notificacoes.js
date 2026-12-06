@@ -259,6 +259,7 @@
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
+      if (typeof msConversa === 'function') msConversa();   // a cena nasceu: a resposta que esperava vai para o balão do robô
     };
     if (ML.mod) vai(ML.mod);
     else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });

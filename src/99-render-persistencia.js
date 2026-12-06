@@ -57,7 +57,7 @@
     renderCentral();
     renderVoz();
     renderSalaArgus();
-    saConversa();
+    saConversa(); msConversa();
     renderArgCam();
     renderArgFotos();
     renderReuniao();

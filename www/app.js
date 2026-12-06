@@ -46,7 +46,8 @@
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var CV_MIC = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
   // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
-  //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), envia(texto) }
+  //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), nomes() (quem pode ser chamado no modo conversa),
+  //      ouve(nível 0–1, ligado) (o modo conversa: a tela reage à voz), envia(texto) }
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -98,22 +99,21 @@
       api.ultima(); api.bolinha();
     };
     // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
-    var ditas = {};
     api.ultima = function () {
       var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
       while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
       var m = M[i], h = '';
       if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
       else if (m && !m.pensando && cvDia(m.em) === cvDia()) {   // só a resposta de HOJE vira balão (a conversa de ontem fica nas Conversas)
-        var k = (m.em || '') + '|' + m.texto;
-        if (!ditas[k]) ditas[k] = o.fala && o.fala(m) ? 'la' : 'aqui';
-        if (ditas[k] === 'aqui') h = fala(m);
+        // a cada desenho (a tela pode ter sido redesenhada, a cena 3D pode ter nascido agora): o.fala é idempotente — põe ou mantém
+        if (!(o.fala && o.fala(m))) h = fala(m);
+        if (api.respostaNova) api.respostaNova(m);
       }
       u.innerHTML = h;
     };
     api.bolinha = function () { c.querySelector('.tvBola').classList.toggle('nova', api.msgs.slice(api.vistas).some(function (m) { return m.de !== 'dono'; })); };
     api.doca = function (sim) { c.classList.toggle('doca', !!sim); };   // presa embaixo (só a caixa) ou o botão redondo
-    api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); c.remove(); };
+    api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
     c.querySelector('.tvBola').onclick = c.querySelector('.cvHist').onclick = function () { api.abre(true); };
     // puxar a caixa para cima abre as Conversas; puxar a janela para baixo fecha (o jeito das janelas de baixo)
     var y0 = null, cx = c.querySelector('.tvCx'), pn = c.querySelector('.tvPainel');
@@ -123,14 +123,60 @@
     pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
     c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
     c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; o.envia(t, api); };
-    // o MICROFONE: a fala vira texto no campo (o reconhecimento do próprio aparelho); aparelho que não sabe = o microfone não aparece
-    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, mic = c.querySelector('.cvMic');
-    if (!Rec) mic.hidden = true;
-    else mic.onclick = function () {
-      var r = new Rec(); r.lang = 'pt-BR'; r.interimResults = false; mic.classList.add('on');
-      r.onresult = function (e) { inp.value = (inp.value ? inp.value + ' ' : '') + e.results[0][0].transcript; };
-      r.onend = function () { mic.classList.remove('on'); }; r.start();
+    // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
+    // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
+    // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
+    // aparelho, grátis). O nível da sua voz vai para o.ouve(0–1) (a Stella: o globo pulsa). Desliga sozinho quando a conversa sai da
+    // tela, o app vai para o fundo ou depois de 2 min sem nenhuma fala. Aparelho que não sabe ouvir = o microfone não aparece.
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, mic = c.querySelector('.cvMic'), ouv = null, quieto = 0, fala0 = 0;
+    var semAcento = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    api.chamado = function (txt) {   // a frase começa com um nome? (só ela vira mensagem)
+      var n = semAcento(txt).replace(/^[^a-z]+/, ''), L = (o.nomes ? o.nomes() : []).map(semAcento);
+      return L.some(function (x) { return n.indexOf(x) === 0 && !/[a-z]/.test(n.charAt(x.length)); });
     };
+    api.ouvindo = function (sim, nivel, parcial) {   // o desenho do modo conversa (também usado pelas fotos do esboço)
+      c.classList.toggle('ouve', !!sim); mic.classList.toggle('on', !!sim); mic.setAttribute('aria-pressed', !!sim);
+      mic.setAttribute('aria-label', sim ? 'Parar de ouvir' : 'Conversar falando');
+      if (parcial !== undefined) inp.value = parcial;
+      if (o.ouve) o.ouve(sim ? Math.max(0, Math.min(1, +nivel || 0)) : 0, !!sim);
+    };
+    var para = function () {
+      if (!ouv) return; var r = ouv; ouv = null; clearInterval(quieto); try { r.abort(); } catch (e) {}
+      if (api.medidor) { api.medidor.parar(); api.medidor = null; }
+      api.ouvindo(false); inp.value = '';
+    };
+    var liga = function () {
+      var r = new Rec(); r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true; ouv = r; fala0 = Date.now();
+      api.ouvindo(true, 0, '');
+      r.onresult = function (e) {
+        var fim = '', meio = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fim += e.results[i][0].transcript) : (meio += e.results[i][0].transcript));
+        fala0 = Date.now(); api.ouvindo(true, api.nivel || 0.5, (fim || meio).trim());
+        if (fim.trim()) { var t2 = fim.trim(); inp.value = ''; if (api.chamado(t2)) o.envia(t2, api); }   // parou de falar: vai, se chamou alguém
+      };
+      r.onend = function () { if (ouv === r) try { r.start(); } catch (e) { para(); } };   // o aparelho fecha sozinho de tempos em tempos: reabre
+      r.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { para(); lfToast('Sem permissão para o microfone', 'erro'); } };
+      try { r.start(); } catch (e) { para(); return; }
+      // o NÍVEL da voz (para o globo): o mesmo microfone, só o volume — nada é gravado nem sai do aparelho
+      if (o.ouve && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+        if (!ouv) { st.getTracks().forEach(function (k) { k.stop(); }); return; }
+        var ac = new AudioContext(), an = ac.createAnalyser(), d = new Uint8Array(256), vivo = true; an.fftSize = 512; ac.createMediaStreamSource(st).connect(an);
+        (function mede() { if (!vivo) return; an.getByteTimeDomainData(d); var s = 0; for (var i = 0; i < d.length; i++) { var v = (d[i] - 128) / 128; s += v * v; }
+          api.nivel = Math.min(1, Math.sqrt(s / d.length) * 4); if (ouv) o.ouve(api.nivel, true); requestAnimationFrame(mede); })();
+        api.medidor = { parar: function () { vivo = false; st.getTracks().forEach(function (k) { k.stop(); }); ac.close(); } };
+      }).catch(function () {});
+      quieto = setInterval(function () { if (Date.now() - fala0 > 120000 || document.hidden || !c.isConnected) para(); }, 2000);
+    };
+    api.para = para;
+    if (!Rec) mic.hidden = true;
+    else mic.onclick = function () { if (ouv) para(); else liga(); };
+    // as respostas faladas, só com o modo conversa ligado (a voz do aparelho; as vozes do Argus e do Claude vêm depois, regra 23)
+    api.diz = function (txt) {
+      if (!ouv || !window.speechSynthesis || !txt) return;
+      var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    };
+    var falou = {};
+    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; api.diz(m.texto); };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
     c._cv = api; document.body.appendChild(c); api.desenha();
@@ -506,6 +552,7 @@
       quem: function (m) { return m.de === 'dono' ? '' : tvRatoNomeDe(m.sessao); },
       rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
       fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
+      nomes: function () { return ['Claude', 'Argus', 'Esboço'].concat(TV_SESSOES); },
       envia: function (t) {
         var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
         tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
@@ -22743,6 +22790,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
+      if (typeof msConversa === 'function') msConversa();   // a cena nasceu: a resposta que esperava vai para o balão do robô
     };
     if (ML.mod) vai(ML.mod);
     else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });
@@ -22912,39 +22960,100 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (S.view !== 'argus') { if (SA_CV) { SA_CV.remove(); SA_CV = null; } return; }
     if (!SA_CV) {
       SA_CV = cvCria({ id: 'saConversa', ph: 'Fale com o Argus…', vazio: 'Fale com o Argus: ele responde do PC, aqui no escritório dele.',
-        quem: function (m) { return m.de === 'argus' ? 'Argus' : ''; }, rosto: function (m) { return m.de === 'argus' ? 'img/stella/argus.jpg' : ''; }, envia: saEnvia });
+        quem: function (m) { return m.de === 'argus' ? 'Argus' : ''; }, rosto: function (m) { return m.de === 'argus' ? 'img/stella/argus.jpg' : ''; },
+        nomes: function () { return ['Argus']; }, envia: saEnvia });
       SA_CV.doca(true);
     }
     SA_CV.desenha(S.saConv || []);
   }
-  function saEnvia(t) {
-    var L = S.saConv = (S.saConv || []).slice(-48), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: 'argus', texto: '', pensando: 1 };
-    L.push(eu, ele); SA_CV.desenha(L);
-    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; if (erro) ele.erro = 1; saveSoon(); if (SA_CV) SA_CV.desenha(S.saConv); };
-    saPede(t).then(function (id) {
+  function saEnvia(t) { rbFala(S.saConv = (S.saConv || []).slice(-48), 'argus', 'sala', SA_CV, t); }
+  // UMA fala para um robô, num lugar (sala = o escritório dele · mesa = a Mesa da Stella): a sua mensagem, o "pensando…" dele e a
+  // resposta que a ponte do PC grava no pedido (o app olha a cada 3 s, até 1 min). O mesmo caminho para todos os robôs.
+  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
+  function rbFala(L, para, lugar, cv, t) {
+    var eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+    L.push(eu, ele); cv.desenha(L);
+    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; saveSoon(); cv.desenha(L); };
+    if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
+    saPede(t, lugar).then(function (id) {
       if (!id) return fim('Não consegui mandar agora: entre na nuvem em Ajustes.', true);
-      delete eu.indo; if (SA_CV) SA_CV.desenha(S.saConv);
+      delete eu.indo; cv.desenha(L);
       var t0 = Date.now();
       (function olha() {
         nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
           var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
           if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…'); }
-          if (est === 'falhou') return fim('O Argus não respondeu agora.', true);
-          if (Date.now() - t0 > SA_PRAZO) return fim('O Argus está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
+          if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
+          if (Date.now() - t0 > SA_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
           setTimeout(olha, 3000);
-        }, function () { if (Date.now() - t0 > SA_PRAZO) fim('O Argus está fora agora.', true); else setTimeout(olha, 3000); });
+        }, function () { if (Date.now() - t0 > SA_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
       })();
     });
   }
-  function saPede(t) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
+  function saPede(t, lugar) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
     if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
     var id = 'conv' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
     var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'conversa' }, ordem: { stringValue: 'conversa no escritório' },
-      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: 'sala' } } } } };
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: lugar || 'sala' } } } } };
     return nvToken().then(function (tk) {
       return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
         body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
     }).then(function (r) { return r && r.ok ? id : null; }, function () { return null; });
+  }
+
+  // A CONVERSA NA MESA DA STELLA (aprovada 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a MESMA caixa (presa) e as
+  // falas em BALÃO no lugar de cada robô — quem fala cresce e o aro acende (a cena), o balão nunca cobre outro retrato (sobe até ficar
+  // livre). Fala-se com quem se chama pelo nome no começo ("Titan, …"); sem nome, com o Argus (o único que conversa até a 112b).
+  var MS_CV = null, MS_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
+  function msConversa() {
+    if (S.view !== 'mesa') { if (MS_CV) { MS_CV.remove(); MS_CV = null; } msBalao(null); return; }
+    if (!MS_CV) {
+      MS_CV = cvCria({ id: 'msConversa', ph: 'Fale com a Stella…', vazio: 'Chame pelo nome: "Titan, …" ou "Argus, …".',
+        quem: function (m) { return m.de === 'dono' ? '' : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); },
+        rosto: function (m) { return MS_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : ''; },
+        fala: function (m) { return msBalao(m); },
+        nomes: function () { return MS_ROBOS.concat(['Stella']); },
+        ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (cena && cena.ouve) cena.ouve(n, ligado); },   // o globo pulsa com a voz
+        envia: function (t) {
+          var n = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), para = MS_ROBOS.filter(function (k) { return n.indexOf(k) === 0; })[0] || 'argus';
+          rbFala(S.msConv = (S.msConv || []).slice(-48), para, 'mesa', MS_CV, t);
+        } });
+      MS_CV.doca(true);
+    }
+    MS_CV.desenha(S.msConv || []);
+  }
+  function msBalao(m) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce)
+    var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
+    if (cena && cena.fala) cena.fala(m ? m.de : null);
+    if (!m) { if (velho) velho.remove(); return true; }
+    var rot = cena && cena.onde && cena.onde(m.de), caixa = document.getElementById('msLab');
+    if (!rot || !caixa) { if (velho) velho.remove(); return false; }   // sem a cena (sem 3D): a resposta fica acima da caixa
+    var b = velho && velho.dataset.k === m.de + '|' + m.texto ? velho : null;   // o mesmo balão: não anima de novo, só se ajeita
+    if (!b) {
+      if (velho) velho.remove();
+      b = document.createElement('p'); b.id = 'msBalao'; b.className = 'msBalao'; b.dataset.k = m.de + '|' + m.texto;
+      b.innerHTML = '<b>' + esc((RB_NOME[m.de] || '').replace(/^[OA] /, '')) + '</b><span></span>';
+      caixa.querySelector('.msRots').appendChild(b);
+      // as letras chegam como a fala (≈ 40 por segundo; reduzir movimento = de uma vez): o balão cresce junto, preso pela BASE (sobe)
+      var sp = b.querySelector('span'), tx = m.texto, n = 0;
+      if (!REDUCED) (function letra() { if (!b.isConnected) return; n = Math.min(tx.length, n + 2); sp.textContent = tx.slice(0, n); msPoe(b, rot, caixa); if (n < tx.length) setTimeout(letra, 50); })();
+      else sp.textContent = tx;
+    }
+    // a cena põe os nomes no lugar a cada quadro: o balão se ajeita no próximo quadro (e no seguinte, quando a cena acabou de nascer)
+    var poe = function () { if (b.isConnected) msPoe(b, rot, caixa); };
+    poe(); requestAnimationFrame(function () { poe(); requestAnimationFrame(poe); });
+    return true;
+  }
+  function msPoe(b, rot, caixa) {
+    var cx = caixa.getBoundingClientRect(), r = rot.getBoundingClientRect(), x = r.left + r.width / 2 - cx.left, y = r.top - cx.top - 72;   // em cima do retrato
+    var bx0 = Math.max(8, Math.min(cx.width - b.offsetWidth - 8, x - b.offsetWidth / 2)), bx1 = bx0 + b.offsetWidth, top = y - b.offsetHeight, voltas = 0;
+    // nunca cobre outro retrato: sobe até ficar livre (os retratos = o quadrado de 64 px em cima de cada nome)
+    var outros = [].slice.call(caixa.querySelectorAll('.rot')).filter(function (e) { return e !== rot; }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left + q.width / 2 - 32 - cx.left, r: q.left + q.width / 2 + 32 - cx.left, t: q.top - 64 - cx.top, b: q.top - cx.top }; });
+    while (voltas++ < 20 && outros.some(function (o) { return bx0 < o.r && bx1 > o.l && top < o.b && top + b.offsetHeight > o.t; })) top -= 16;
+    var base = Math.max(8, top) + b.offsetHeight;   // a BASE do balão: ele cresce para cima com as letras, sem pular
+    b.style.left = bx0 + 'px'; b.style.top = 'auto'; b.style.bottom = (cx.height - base) + 'px';
+    b.style.setProperty('--fio', Math.max(8, y + 8 - base) + 'px');   // o fio de luz vai até o retrato
+    b.style.setProperty('--seta', Math.max(16, Math.min(b.offsetWidth - 16, x - bx0)) + 'px');
   }
   // ===== Navegação entre abas e Dashboard. =====
   // Troca de aba.
@@ -41708,7 +41817,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   function reuFala(ses, texto) {
     if (ses === null) { if (REU.fala && Object.keys(REU.fala).length) { REU.fala = {}; render(); } return true; }   // o dono falou: os balões saem
     if (S.view !== 'reuniao' || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
-    REU.fala = REU.fala || {}; REU.fala[ses] = texto; render(); return true;
+    REU.fala = REU.fala || {}; if (REU.fala[ses] !== texto) { REU.fala[ses] = texto; render(); } return true;   // só redesenha quando muda
   }
   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
     REU.sala = reuSala();
@@ -53594,7 +53703,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     renderCentral();
     renderVoz();
     renderSalaArgus();
-    saConversa();
+    saConversa(); msConversa();
     renderArgCam();
     renderArgFotos();
     renderReuniao();

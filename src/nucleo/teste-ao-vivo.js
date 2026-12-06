@@ -282,6 +282,7 @@
       quem: function (m) { return m.de === 'dono' ? '' : tvRatoNomeDe(m.sessao); },
       rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
       fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
+      nomes: function () { return ['Claude', 'Argus', 'Esboço'].concat(TV_SESSOES); },
       envia: function (t) {
         var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
         tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
