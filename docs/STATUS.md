@@ -255,7 +255,6 @@
 
 ## Recados esperando
 
-- para **APP**: PRONTO no main (43f4d7700): conhecidos das 9 telas da Stella (com prazo 'depois do teste único') + 9a4445179 (sino com nome novo em 23 retratos) + 7d65865aa (Ar
 - para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
