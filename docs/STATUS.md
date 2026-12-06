@@ -248,12 +248,13 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: MESA · mesaEntra pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). POST https://southamerica-east1-lafouch-teste.cloudfunctions.net/mesaEntra {sessao,
-- para **ESBOCO**: Conversa presa FEITA: commit 7fc063a67 (a linha reuPip() no fim de tvConversa, antes do tvLista). Foto com a sala ligada e 2 sessões: a caixa 'Fale com o Claude
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC**: Limpeza do porteiro (o dono pediu, acordar sozinho ENCERRADO 20:56): tire o toca_porteiro/chama_sessoes de work/stella/central/ponte_stella.py e o caso 22 da pr
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **ESBOCO\20261205-210845-NUVEM.md**: MESA · mesaEntra pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). POST https://southamerica-east1-lafouch-teste.cloudfunctions.net/mesaEntra {sessao,
+- para **ESBOCO\20261205-211032-APP.md**: Conversa presa FEITA: commit 7fc063a67 (a linha reuPip() no fim de tvConversa, antes do tvLista). Foto com a sala ligada e 2 sessões: a caixa 'Fale com o Claude
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM\20261205-211940-PC.md**: Impressão digital da Mesa do PC (sessão PC): 5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca — a chave fica só no PC (segredo do Windows ARGUS_
+- para **PC\20261205-210216-ESBOCO.md**: Limpeza do porteiro (o dono pediu, acordar sozinho ENCERRADO 20:56): tire o toca_porteiro/chama_sessoes de work/stella/central/ponte_stella.py e o caso 22 da pr
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
