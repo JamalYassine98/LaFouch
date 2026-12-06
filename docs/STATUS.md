@@ -255,12 +255,10 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261206-162453-APP.md**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261206-160828-APP.md**: A porta da APP (v655) pegou na limpeza FASE 2: 'corte fora da lista do dono: functions/stellamesa.js e functions/teste-stellamesa.js' (saíram com o teu ramo nuv
-- para **NUVEM\20261206-181059-VIGIA.md**: Vigia 06/12 15:10: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-05: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
