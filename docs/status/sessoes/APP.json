@@ -1,7 +1,9 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar o main + porta completa e selo da v655 (sem publicar)",
+ "arquivos": [
+  "src/89-notificacoes.js"
+ ],
  "ultimas": [
   {
    "t": 1796559887.2047586,

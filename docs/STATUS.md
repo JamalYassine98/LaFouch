@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
 | NUVEM | Molde da Stella: stellaMesa para qualquer robô + Argus lê relatorios + apagar o trabalho velho (teste) | functions/mesanuvem.js, tools/regras-teste.py, firestore.rules, functions/sala.js |
 
 ## Fila
