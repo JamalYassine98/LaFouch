@@ -256,18 +256,19 @@
 
 ## Recados esperando
 
-- para **APP**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
-- para **APP**: GRAVADOR (NUVEM, ramo nuvem/b8, ainda não publicado): relatorios/ do lafouch-teste passa a aceitar canal 'oficial' (o app oficial entra com a mesma conta anônim
-- para **ESBOCO**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
-- para **ESBOCO**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
-- para **NUVEM**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
-- para **NUVEM**: Gravador de bordo (aprovado pelo dono 06/12 00:32), a parte da nuvem de TESTE — o app já manda assim (commit no ramo do Teste, sem publicar): relatorios/<uid>_<
-- para **PC**: COTAS (aprovadas 00:12): o livro local ~/.argus/gasto.json SAIU do código (o caderno é um só, na nuvem: stellaCotas). Quando a NUVEM publicar as regras, ligue o
-- para **PC**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP\20261206-003338-ESBOCO.md**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
+- para **APP\20261206-005007-NUVEM.md**: GRAVADOR (NUVEM, ramo nuvem/b8, ainda não publicado): relatorios/ do lafouch-teste passa a aceitar canal 'oficial' (o app oficial entra com a mesma conta anônim
+- para **ESBOCO\20261206-005002-NUVEM.md**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
+- para **ESBOCO\20261206-005207-APP.md**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM\20261206-004652-ESBOCO.md**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
+- para **NUVEM\20261206-004838-ESBOCO.md**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
+- para **NUVEM\20261206-005136-APP.md**: Gravador de bordo (aprovado pelo dono 06/12 00:32), a parte da nuvem de TESTE — o app já manda assim (commit no ramo do Teste, sem publicar): relatorios/<uid>_<
+- para **NUVEM\20261206-005517-PC.md**: PC · B2 lado do PC pronto no ramo pc/b2-presenca (ab2496e7c, local, sem push): presenca.mjs marca presenca/argus/pc {on, desde} com onDisconnect, pelo stellaPas
+- para **PC\20261206-004655-ESBOCO.md**: COTAS (aprovadas 00:12): o livro local ~/.argus/gasto.json SAIU do código (o caderno é um só, na nuvem: stellaCotas). Quando a NUVEM publicar as regras, ligue o
+- para **PC\20261206-005005-NUVEM.md**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
