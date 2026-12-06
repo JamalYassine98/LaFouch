@@ -51,7 +51,7 @@
       .then(function (j) {
         return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CANAL.nuvem.k, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: j.token, returnSecureToken: true }) })
           .then(function (r) { return r.json(); }).then(function (t) {
-            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; saveSoon();   // a conta da sessão: sem e-mail, só o crachá
+            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; nvGuardaTok(t.idToken); saveSoon();   // a conta da sessão: sem e-mail, só o crachá
             tvPara(); tvMuda({ estado: 'sessao', codigo: String(cod), quem: quem, vence: +j.vence || Date.now() + TV_HORA });
             return { ok: true, quem: quem, ate: tvHora(TV.vence) };
           });

@@ -427,7 +427,7 @@
       .then(function (j) {
         return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CANAL.nuvem.k, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: j.token, returnSecureToken: true }) })
           .then(function (r) { return r.json(); }).then(function (t) {
-            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; saveSoon();   // a conta da sessão: sem e-mail, só o crachá
+            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; nvGuardaTok(t.idToken); saveSoon();   // a conta da sessão: sem e-mail, só o crachá
             tvPara(); tvMuda({ estado: 'sessao', codigo: String(cod), quem: quem, vence: +j.vence || Date.now() + TV_HORA });
             return { ok: true, quem: quem, ate: tvHora(TV.vence) };
           });
@@ -1993,9 +1993,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 656;
+  var APP_BUILD = 657;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.75.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.75.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -39903,7 +39903,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       .then(function (j) {
         // este aparelho continua conectado com a sessão nova
         if (j.refreshToken) S.nuvem.rt = j.refreshToken;
-        if (j.idToken) nvTok = { t: j.idToken, exp: Date.now() + 50 * 60000 };
+        if (j.idToken) nvGuardaTok(j.idToken);
         saveSoon();
         // os outros aparelhos ficam marcados: se voltarem a falar com a nuvem, apagam os dados deles
         var outros = (S._syncAps || []).filter(function (x) {
@@ -39940,6 +39940,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   S.nvMsg = '';
   S.nvLista = null;
   var nvTok = { t: '', exp: 0 };
+  // guarda o token de acesso DO LOGIN de agora (um lugar só para todas as entradas: senha, renovação, sessão da mesa)
+  function nvGuardaTok(t) { nvTok = { t: t, exp: Date.now() + 50 * 60000, rt: S.nuvem.rt }; return t; }
   function nvMsg(t) {
     S.nvMsg = t;
     S.ajMsg = '';
@@ -39958,7 +39960,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   // Token de acesso (renova com a chave guardada quando passa de 50 min).
   function nvToken() {
-    if (nvTok.t && Date.now() < nvTok.exp) return Promise.resolve(nvTok.t);
+    // o token guardado vale só para o LOGIN que o fez (06/12 19:58: o aparelho da sessão entrava na mesa nova com o token da mesa
+    // anterior, guardado da abertura, e a câmera dava 'Permission denied'): trocou o login (S.nuvem.rt), pede outro
+    if (nvTok.t && Date.now() < nvTok.exp && nvTok.rt === S.nuvem.rt) return Promise.resolve(nvTok.t);
     if (!S.nuvem.rt) return Promise.reject(new Error('sem-login'));
     return fetch('https://securetoken.googleapis.com/v1/token?key=' + nvCfg().k, {
       method: 'POST',
@@ -39967,9 +39971,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     })
       .then(nvJson)
       .then(function (j) {
-        nvTok = { t: j.id_token, exp: Date.now() + 50 * 60000 };
         if (j.refresh_token) S.nuvem.rt = j.refresh_token;
-        return nvTok.t;
+        return nvGuardaTok(j.id_token);
       })
       .catch(function (e) {
         // sessão recusada pelo Firebase (senha trocada, conta desativada): avisa uma vez por hora; só a senha resolve
@@ -40041,7 +40044,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       .then(function (j) {
         S.nuvem.email = em;
         S.nuvem.rt = j.refreshToken;
-        nvTok = { t: j.idToken, exp: Date.now() + 50 * 60000 };
+        nvGuardaTok(j.idToken);
         saveSoon();
         // bloco 5 item 5 (12/11/2026): entrada com senha manda e-mail de aviso para lafouch.eyewear@gmail.com
         try {
@@ -54437,7 +54440,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       barMoedas: barMoedas, grpIcoPar: grpIcoPar, grpNomeSugerido: grpNomeSugerido, pnlFaixa: pnlFaixa, onlPainel: onlPainel, inicioGo: inicioGo, navOn: navOn,
       ofertaFim: ofertaFim, siteMaisVendidas: function () { MV_CACHE.ts = 0; return siteMaisVendidas(); }, compLeTexto: compLeTexto, fichaLinhas: fichaLinhas, impBytes: impBytes,
       loadMsg: loadMsg, animGraficos: animGraficos, progAnim: progAnim, obturadorVoa: obturadorVoa, leitorVisor: leitorVisor, siteFx: siteFx, saidaSiteAtiva: saidaSiteAtiva, siteCupMax: siteCupMax, cupSimula: cupSimula, cupCaixaAplica: cupCaixaAplica, cupValeuHtml: cupValeuHtml, dstFraca: dstFraca, nvDestaque: nvDestaque, lfToast: lfToast, brTotais: brTotais, linhaDe: linhaDe, atdDesceu: atdDesceu, cartLeve2: cartLeve2, paPlano: paPlano, paRevisa: paRevisa, paDesfaz: paDesfaz, paFraca: paFraca, paParado: paParado, atdViu: atdViu, atdFim: atdFim, parecidas: parecidas, lmLer: lmLer, lmAvisaParada: lmAvisaParada, metaCardHtml: metaCardHtml, metaMes: metaMes, metaCalc: metaCalc, objPlano: objPlano, objExtra: objExtra, melhPecaAuto: melhPecaAuto, fxVeredito: fxVeredito, fxSerie: fxSerie, fxAbaHtml: fxAbaHtml, fxRepo: fxRepo, siteOfRevisa: siteOfRevisa, siteOfPct: siteOfPct, sitePrecoOferta: sitePrecoOferta, encalhadas: encalhadas, lmUsdLoja: lmUsdLoja, siteFxConfere: siteFxConfere, fxDaCasa: fxDaCasa, siteQueda: siteQueda, lmGrava: lmGrava, gsDeUsd: gsDeUsd, fpProcessa: fpProcessa, camOpen: camOpen, fpResultado: fpResultado, fpChaves: fpChaves, lcLista: lcLista, estProcessa: estProcessa, estFila: estFila, estResultado: estResultado, estAbre: estAbre, estDepoisFoto: estDepoisFoto, estDestino: estDestino, estTutorial: estTutorial, mkLegenda: mkLegenda, mkFatos: mkFatos, mkPlano: mkPlano, mkDatas: mkDatas, mkPascoa: mkPascoa,
-      nvPack: nvPack, nvUnpack: nvUnpack, fotoPend: fotoPend, fotoPendModelos: fotoPendModelos, fotosFila: fotosFila, fmSigDe: fmSigDe, fmScore: fmScore, fmRank: fmRank, cpMenu: cpMenu, cpNota: cpNota, cpCria: cpCria, cpEntrada: cpEntrada, fmAnalisa: fmAnalisa, fmPecas: fmPecas, fmParecido: fmParecido, fmNaoAchei: fmNaoAchei, fmLeEtiqueta: fmLeEtiqueta,
+      nvPack: nvPack, nvUnpack: nvUnpack, nvToken: nvToken, fotoPend: fotoPend, fotoPendModelos: fotoPendModelos, fotosFila: fotosFila, fmSigDe: fmSigDe, fmScore: fmScore, fmRank: fmRank, cpMenu: cpMenu, cpNota: cpNota, cpCria: cpCria, cpEntrada: cpEntrada, fmAnalisa: fmAnalisa, fmPecas: fmPecas, fmParecido: fmParecido, fmNaoAchei: fmNaoAchei, fmLeEtiqueta: fmLeEtiqueta,
       S: S, vitDocBody: vitDocBody, giroSiteFila: giroSiteFila, lucroUnico: lucroUnico, lucroDesceAte: lucroDesceAte, ataMargem: ataMargem, ataConta: ataConta, deHonesto: deHonesto, deInfo: deInfo, ofertaJanela: ofertaJanela, titanEstado: titanEstado, lucroCustoGs: lucroCustoGs, lrVenda: lrVenda, lucroPecaHtml: lucroPecaHtml, cntPrecoHtml: cntPrecoHtml, estGiro: estGiro, estGiroAuto: estGiroAuto, giroGv: giroGv, giroGn: giroGn, giroPrepara: giroPrepara, giroComprime: giroComprime, resSolta: resSolta, resOrfas: resOrfas, resFlush: resFlush, resBusca: resBusca, resOrfasNuvem: resOrfasNuvem, resFlushH: resFlushH, resOtZera: function () { RES_OT = 0; }, resEstSet: function (o) { RES_EST = o; }, vistasNaoVendidas: vistasNaoVendidas, mcInicio: mcInicio, mcSair: mcSair, mcAplica: mcAplica, cfSelos: cfSelos, renderDeNovo: renderDeNovo, setFoto: setFoto, lcPedResumoHtml: lcPedResumoHtml, lcForn: lcForn, arqRoda: arqRoda, arqVolta: arqVolta, arqCorte: arqCorte, arqCopia: arqCopia, salvarAgora: salvarAgora, siteFxConfere: siteFxConfere, sitePreco: sitePreco, precoTab: precoTab, tabSugestao: tabSugestao, tabAplicaCarrinho: tabAplicaCarrinho, tabMensagem: tabMensagem, pedCliente: pedCliente, cliAchar: cliAchar, fxMargemInfo: fxMargemInfo, fxLoja: fxLoja, identSync: identSync, nomeAuto: nomeAuto, numOf: numOf, attrOf: attrOf, setAttr: setAttr, pubNome: pubNome, identTxt: identTxt, calcSale: calcSale, colchao: colchao, reservas: reservas, conv: conv, ratePyg: ratePyg,
       walletGs: walletGs, parseDec: parseDec, gUnit: gUnit, gOwn: gOwn, gTot: gTot, grpDet: grpDet,
       grpTot: grpTot, grpFalta: grpFalta, effCusto: effCusto, parseLote: parseLote, parsePedido: parsePedido, parseHaste: parseHaste,

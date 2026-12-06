@@ -2626,6 +2626,30 @@ async def main():
             print(('  ok  ' if fv_ok else ' FALHA ') + 'a câmera nunca mostra a foto da mesa anterior: sala nova esvazia as fotos; sem o "aqui" a câmera fica apagada')
             if not fv_ok: falhas.append('foto da mesa anterior'); print('        veio', fv_a, fv_b0, fv_b, er6[:2])
 
+            # 06/12 19:58 (dono: "não consigo ver a tela de vocês") · O TOKEN É DO LOGIN QUE O FEZ: o aparelho da sessão entrava na mesa
+            # nova com o token da mesa anterior guardado (nvToken, 50 min) e a câmera dava "Permission denied". Trocar S.nuvem.rt (outro
+            # login) faz o nvToken pedir outro token; com o mesmo login, ele reaproveita o guardado.
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block'); tk_ped = []
+            async def tk_rota(route, *_):
+                u = route.request.url
+                if 'securetoken' in u:
+                    rt = (route.request.post_data or '').split('refresh_token=')[-1]; tk_ped.append(rt)
+                    return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'id_token': 'T-' + rt, 'refresh_token': rt}))
+                await route.fulfill(status=200, content_type='application/json', body='{}')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), tk_rota)
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page()
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
+            tk_res = await pr.evaluate("""async () => { const L = window.__LF, r = [];
+                L.S.nuvem.rt = 'A'; r.push(await L.nvToken()); r.push(await L.nvToken());
+                L.S.nuvem.rt = 'B'; r.push(await L.nvToken()); return r; }""")
+            await ctx_r.close(); await bt.close()
+            tk_ok = tk_res == ['T-A', 'T-A', 'T-B'] and tk_ped == ['A', 'B']
+            total += 1
+            print(('  ok  ' if tk_ok else ' FALHA ') + 'o token é do login que o fez: trocar o login (S.nuvem.rt) faz o nvToken pedir outro; o mesmo login reaproveita')
+            if not tk_ok: falhas.append('token do login'); print('        veio', tk_res, tk_ped)
+
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
             # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).

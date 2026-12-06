@@ -1,9 +1,7 @@
 {
- "nome": "5.75.0",
+ "nome": "5.75.1",
  "notas": [
-  "Reunião e escritório do Argus: tocar numa câmera abre a tela da pessoa no celular inteiro (a visita).",
-  "A câmera de cada um só mostra a imagem desta mesa — nunca a foto de uma mesa anterior.",
-  "O voltar devolve a tela no mesmo ponto onde você estava, e as telas paradas não ficam mais se redesenhando (o app fica mais leve)."
+  "A câmera de cada sessão na Reunião volta a aparecer: ao entrar numa mesa nova, o aparelho usa o login dessa mesa (antes ficava com o da mesa anterior e a imagem não subia)."
  ],
- "build": 656
+ "build": 657
 }

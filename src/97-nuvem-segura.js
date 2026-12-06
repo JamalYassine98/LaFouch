@@ -377,7 +377,7 @@
       .then(function (j) {
         // este aparelho continua conectado com a sessão nova
         if (j.refreshToken) S.nuvem.rt = j.refreshToken;
-        if (j.idToken) nvTok = { t: j.idToken, exp: Date.now() + 50 * 60000 };
+        if (j.idToken) nvGuardaTok(j.idToken);
         saveSoon();
         // os outros aparelhos ficam marcados: se voltarem a falar com a nuvem, apagam os dados deles
         var outros = (S._syncAps || []).filter(function (x) {

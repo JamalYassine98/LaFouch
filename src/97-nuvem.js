@@ -12,6 +12,8 @@
   S.nvMsg = '';
   S.nvLista = null;
   var nvTok = { t: '', exp: 0 };
+  // guarda o token de acesso DO LOGIN de agora (um lugar só para todas as entradas: senha, renovação, sessão da mesa)
+  function nvGuardaTok(t) { nvTok = { t: t, exp: Date.now() + 50 * 60000, rt: S.nuvem.rt }; return t; }
   function nvMsg(t) {
     S.nvMsg = t;
     S.ajMsg = '';
@@ -30,7 +32,9 @@
   }
   // Token de acesso (renova com a chave guardada quando passa de 50 min).
   function nvToken() {
-    if (nvTok.t && Date.now() < nvTok.exp) return Promise.resolve(nvTok.t);
+    // o token guardado vale só para o LOGIN que o fez (06/12 19:58: o aparelho da sessão entrava na mesa nova com o token da mesa
+    // anterior, guardado da abertura, e a câmera dava 'Permission denied'): trocou o login (S.nuvem.rt), pede outro
+    if (nvTok.t && Date.now() < nvTok.exp && nvTok.rt === S.nuvem.rt) return Promise.resolve(nvTok.t);
     if (!S.nuvem.rt) return Promise.reject(new Error('sem-login'));
     return fetch('https://securetoken.googleapis.com/v1/token?key=' + nvCfg().k, {
       method: 'POST',
@@ -39,9 +43,8 @@
     })
       .then(nvJson)
       .then(function (j) {
-        nvTok = { t: j.id_token, exp: Date.now() + 50 * 60000 };
         if (j.refresh_token) S.nuvem.rt = j.refresh_token;
-        return nvTok.t;
+        return nvGuardaTok(j.id_token);
       })
       .catch(function (e) {
         // sessão recusada pelo Firebase (senha trocada, conta desativada): avisa uma vez por hora; só a senha resolve
@@ -113,7 +116,7 @@
       .then(function (j) {
         S.nuvem.email = em;
         S.nuvem.rt = j.refreshToken;
-        nvTok = { t: j.idToken, exp: Date.now() + 50 * 60000 };
+        nvGuardaTok(j.idToken);
         saveSoon();
         // bloco 5 item 5 (12/11/2026): entrada com senha manda e-mail de aviso para lafouch.eyewear@gmail.com
         try {
