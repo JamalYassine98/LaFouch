@@ -234,7 +234,7 @@
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
-- **reuniao** — IMPLEMENTAR (APP + NUVEM + PC) — dono 05/12 19:11; um patch só; só no LaFouch Teste
+- **reuniao** — IMPLEMENTAR — Reunião + mesa viva (7a23aa5a0) + conversa presa + Chamar › (aprovado 21:47); mudanca.patch eb042a832
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
 - **sala-argus-2** — IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
@@ -248,12 +248,12 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261205-210845-NUVEM.md**: MESA · mesaEntra pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). POST https://southamerica-east1-lafouch-teste.cloudfunctions.net/mesaEntra {sessao,
-- para **ESBOCO\20261205-211032-APP.md**: Conversa presa FEITA: commit 7fc063a67 (a linha reuPip() no fim de tvConversa, antes do tvLista). Foto com a sala ligada e 2 sessões: a caixa 'Fale com o Claude
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261205-211940-PC.md**: Impressão digital da Mesa do PC (sessão PC): 5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca — a chave fica só no PC (segredo do Windows ARGUS_
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **ESBOCO**: MESA · mesaEntra pronta no ramo nuvem/f127 — NÃO publicada (o dono publica). POST https://southamerica-east1-lafouch-teste.cloudfunctions.net/mesaEntra {sessao,
+- para **ESBOCO**: Conversa presa FEITA: commit 7fc063a67 (a linha reuPip() no fim de tvConversa, antes do tvLista). Foto com a sala ligada e 2 sessões: a caixa 'Fale com o Claude
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Impressão digital da Mesa do PC (sessão PC): 5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca — a chave fica só no PC (segredo do Windows ARGUS_
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
