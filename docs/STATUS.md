@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | esboço: a mesa no Argus da nuvem (corrigir B2 ao vivo na escada guardada) | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md, work/esbocos/argus-nuvem/ESBOCO.md |
 
 ## Fila
 

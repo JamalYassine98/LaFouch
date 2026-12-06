@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a mesa no Argus da nuvem (corrigir B2 ao vivo na escada guardada)",
+ "arquivos": [
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "work/esbocos/argus-nuvem/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796525051.389306,
