@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | publicar a v655 SÓ no LaFouch Teste (PUBLICAR do dono 17:27; selo por ordem do dono, sessão PC) | — |
 | PC | lf_boas no main; depois a porta completa do app/atualiza-ao-vivo no PC | work/stella/robos/argus/setor_app/no_emulador/coleta.py, work/stella/robos/argus/provas/parte10e_android.py |
 
 ## Fila
