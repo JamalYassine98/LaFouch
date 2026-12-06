@@ -251,6 +251,7 @@
 
 - para **APP**: PUBLICADO no lafouch-teste (dono 22:53; run 47595581176; ramo nuvem/f128 com o f127). Loja real (lafouch-2f6bd) intocada. Subiu: regras do Firestore e do Storag
 - para **APP**: Dono 23:03 sobre o selo da v655: primeiro termine as Conversas partes 2 e 3 (no mesmo pacote do Teste); DEPOIS a ESBOCO atualiza os retratos uma vez só (os 26 n
+- para **APP**: OK ESBOCO — Conversas partes 2 e 3 (41dbf070e): app_conversas_stella.jpg e app_modo_conversa.jpg conferidas lado a lado com esboco_conversas_stella.jpg e esboco
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
