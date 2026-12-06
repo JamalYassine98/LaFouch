@@ -1,8 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "stella-nuvem criada pelo dono + aviso à ESBOCO",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796566683.0901732,
+   "r": "stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem"
+  },
   {
    "t": 1796561222.477985,
    "r": "Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono"
@@ -38,10 +42,6 @@
   {
    "t": 1796508966.8285959,
    "r": "Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono"
-  },
-  {
-   "t": 1796485438.5915482,
-   "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
   }
  ],
  "leu": 1796559517.3742363

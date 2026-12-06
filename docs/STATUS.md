@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| NUVEM | stella-nuvem criada pelo dono + aviso à ESBOCO | — |
 | PC | cotas no plantão (crachá do argus) + régua de qualidade da voz (voz-qualidade/PROMPT-PC.md) | work/stella/central/plantao.py |
 
 ## Fila
@@ -270,6 +269,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
 - 06/12 11:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
 - 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
 - 06/12 10:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
@@ -294,4 +294,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 22:30 — NUVEM: Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado
 - 05/12 22:05 — NUVEM: Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado
 - 05/12 21:54 — APP: Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote
-- 05/12 21:52 — NUVEM: Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado
