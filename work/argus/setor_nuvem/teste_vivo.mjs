@@ -62,6 +62,11 @@ const mesaPronta = (zap) => async () => { await salaPronta('ligada')(); await en
   await setDoc(doc(f, 'backups', 'zbase-sync'), { ts: 1, d: 'base' }); await setDoc(doc(f, 'backups', '2099-01-01'), { d: 'copia' });
   await setDoc(doc(f, 'mov', 'm0'), { a: 'cliente', ts: 1 }); if (zap) await setDoc(doc(f, 'backups', 'zap-APAB12'), Object.assign({ nome: 'Celular B', ts: 1, ap: 'APAB12', st: 'pend' }, zap)); }); };
 const zap = (o) => Object.assign({ nome: 'Celular B', ts: 2, ap: 'APAB12', st: 'pend' }, o);
+// MESA parte 3: a câmera (CAMERA.md)
+const CAM = 'salas/123456/aqui/ARGUS.jpg';
+const AQUI = (o) => Object.assign({ sessao: 'ARGUS', tela: 'Caixa', faz: 'toca no Cobrar', x: 50, y: 72.5, foto: CAM, em: Date.now() }, o);
+const aquiPronto = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI())); };
+const camPronta = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => uploadBytes(ref(c.storage(), CAM), jpg(50), { contentType: 'image/jpeg' })); };
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -134,6 +139,38 @@ const CASOS = [
   ['fs', 'sessão da sala', 'a equipe desfaz a revogação dizendo "estou aqui"', false, mesaPronta({ st: 'no', rev: true }), (c) => updateDoc(doc(c.firestore(), 'backups', 'zap-APAB12'), { rev: false, ts: 3 })],
   ['fs', 'aparelho', 'o celular anônimo da sala lê as cópias', false, mesaPronta(), (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
   ['fs', 'sessão da sala', 'sala de 61 min atrás: a equipe não lê mais', false, async () => { await mesaPronta()(); await salaPronta('ligada', 61 * MIN)(); }, (c) => getDoc(doc(c.firestore(), 'backups', 'zbase-sync'))],
+  // MESA parte 3 (CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO> + a foto
+  ['fs', 'argus na sala', 'o Argus grava o que vê (aqui/ARGUS)', true, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI())],
+  ['fs', 'argus na sala', 'o Argus regrava (sobrescreve)', true, salaPronta('ligada'), async (c) => { await setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI()); await setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ x: 10.5, em: Date.now() + 1 })); }],
+  ['fs', 'argus na sala', 'sem foto (foto vazia)', true, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ foto: '' }))],
+  ['fs', 'argus na sala', 'o Argus grava no lugar da APP', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'APP'), AQUI({ sessao: 'APP', foto: '' }))],
+  ['fs', 'argus na sala', 'o Argus diz que é a APP no campo', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ sessao: 'APP' }))],
+  ['fs', 'sessão de outra sala', 'outra sala grava a câmera', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'APP'), AQUI({ sessao: 'APP', foto: '' }))],
+  ['fs', 'login velho da sessão', 'login velho grava a câmera', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'APP'), AQUI({ sessao: 'APP', foto: '' }))],
+  ['fs', 'argus na sala', 'sala de 61 min atrás: não grava', false, salaPronta('ligada', 61 * MIN), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI())],
+  ['fs', 'argus na sala', 'campo a mais', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ voz: 'x' }))],
+  ['fs', 'argus na sala', 'faltando um campo', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), { sessao: 'ARGUS', tela: 'x', faz: 'y', x: 1, y: 1, foto: '' })],
+  ['fs', 'argus na sala', 'ponteiro fora da tela (x 101)', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ x: 101 }))],
+  ['fs', 'argus na sala', 'ponteiro em texto', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ y: '50' }))],
+  ['fs', 'argus na sala', 'tela com mais de 80 letras', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ tela: 'x'.repeat(81) }))],
+  ['fs', 'argus na sala', 'foto apontando para outro lugar', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI({ foto: 'salas/123456/aqui/APP.jpg' }))],
+  ['fs', 'aparelho', 'o celular anônimo (dono da sala) grava a câmera', false, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI())],
+  ['fs', 'argus na sala', 'o Argus apaga a câmera', false, aquiPronto, (c) => deleteDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'))],
+  ['fs', 'aparelho', 'o dono da sala vê as câmeras', true, aquiPronto, (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'aqui'))],
+  ['fs', 'sessão da sala', 'a equipe vê as câmeras', true, aquiPronto, (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'aqui'))],
+  ['fs', 'outro aparelho', 'outro celular vê as câmeras', false, aquiPronto, (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'aqui'))],
+  ['fs', 'sessão de outra sala', 'outra sala vê as câmeras', false, aquiPronto, (c) => getDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'))],
+  ['st', 'argus na sala', 'o Argus sobe a foto da câmera', true, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), CAM), jpg(150), { contentType: 'image/jpeg' })],
+  ['st', 'argus na sala', 'foto da câmera de 250 KB', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), CAM), jpg(250), { contentType: 'image/jpeg' })],
+  ['st', 'argus na sala', 'foto da câmera em PNG', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), CAM), jpg(50), { contentType: 'image/png' })],
+  ['st', 'argus na sala', 'o Argus sobe a foto no lugar da APP', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), 'salas/123456/aqui/APP.jpg'), jpg(50), { contentType: 'image/jpeg' })],
+  ['st', 'sessão de outra sala', 'outra sala sobe a foto da câmera', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), 'salas/123456/aqui/APP.jpg'), jpg(50), { contentType: 'image/jpeg' })],
+  ['st', 'argus na sala', 'foto da câmera em sala de 61 min atrás', false, salaPronta('ligada', 61 * MIN), (c) => uploadBytes(ref(c.storage(), CAM), jpg(50), { contentType: 'image/jpeg' })],
+  ['st', 'aparelho', 'o celular anônimo sobe foto de câmera', false, salaPronta('ligada'), (c) => uploadBytes(ref(c.storage(), CAM), jpg(50), { contentType: 'image/jpeg' })],
+  ['st', 'aparelho', 'o dono da sala vê a foto da câmera', true, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
+  ['st', 'sessão da sala', 'a equipe vê a foto da câmera', true, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
+  ['st', 'outro aparelho', 'outro celular vê a foto da câmera', false, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
+  ['st', 'sessão de outra sala', 'outra sala vê a foto da câmera', false, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],

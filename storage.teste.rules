@@ -23,6 +23,18 @@ service firebase.storage {
         && request.auth.token.get('ate', 0) > request.time.toMillis() && arq.split('-')[0] == request.auth.token.get('sessao', '')
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
     }
+    // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
+    match /salas/{c}/aqui/{arq} {
+      allow write: if request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq == request.auth.token.get('sessao', '') + '.jpg'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && (
+        (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
+        || (request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+            && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)));
+    }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
       allow write: if request.auth != null && request.auth.token.get('robo', '') == 'argus'

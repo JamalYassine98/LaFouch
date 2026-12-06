@@ -17,12 +17,14 @@ const st = fs.readFileSync(path.join(RAIZ, 'storage.teste.rules'), 'utf8');
 const stRel = st.slice(st.indexOf('match /relatorios/'), st.indexOf('match /salas/'));
 ok(/allow create:/.test(stRel) && !/allow (read|get|list|update|delete|write)/.test(stRel) && /400 \* 1024/.test(stRel) && /image\/jpeg/.test(stRel), 'foto do relatório: só criar, até 400 KB, só JPEG');
 const stArg = st.slice(st.indexOf('match /stellaArgus/'));
-const stSala = st.slice(st.indexOf('match /salas/'), st.indexOf('match /stellaArgus/'));
+const stSala = st.slice(st.indexOf('match /salas/'), st.indexOf('// MESA parte 3'));
+const stCam = st.slice(st.indexOf('match /salas/{c}/aqui/'), st.indexOf('match /stellaArgus/'));
+ok((stCam.match(/allow /g) || []).length === 2 && /arq == request\.auth\.token\.get\('sessao', ''\) \+ '\.jpg'/.test(stCam) && /200 \* 1024/.test(stCam) && /image\/jpeg/.test(stCam), 'câmera da Reunião: só a própria sessão grava a sua foto (até 200 KB, JPEG); leem o dono da sala e a equipe');
 ok((stSala.match(/allow /g) || []).length === 2 && /allow create:/.test(stSala) && /allow read:/.test(stSala) && /sign_in_provider == 'anonymous'/.test(stSala)
   && /firestore\.get\(/.test(stSala) && /token\.get\('sala', ''\) == c/.test(stSala) && /400 \* 1024/.test(stSala) && /image\/jpeg/.test(stSala), 'fotos da sala: só o aparelho dono da sala grava (até 400 KB, JPEG), só a sessão da marca lê; ninguém apaga nem lista outra sala');
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stArg) && /token\.get\('robo', ''\) == 'argus'/.test(stArg)
   && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stArg) && /400 \* 1024/.test(stArg) && /image\/jpeg/.test(stArg)
-  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 7, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + Argus 2 + vozes 2)');
+  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 9, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + câmera 2 + Argus 2 + vozes 2)');
 const stVoz = st.slice(st.indexOf('match /stellaVozes/'));
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stVoz) && /token\.get\('robo', ''\) == robo/.test(stVoz)
   && /token\.get\('onde', ''\) == 'pc'/.test(stVoz) && /2 \* 1024 \* 1024/.test(stVoz) && /audio\/mpeg/.test(stVoz), 'áudio das vozes: só o crachá daquele robô no PC grava (até 2 MB, MP3), só o dono do teste ouve');

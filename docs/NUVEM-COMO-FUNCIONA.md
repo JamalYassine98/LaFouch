@@ -117,7 +117,12 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   `functions/faxina.js`. Ela lê todas as salas, inclusive as que o TTL apagou e só sobraram em subcoleções. As fechadas (parada, terminada,
   passada de 1 h ou sem documento) são apagadas inteiras: documento, mensagens, ordens, respostas e fotos. Antes disso, as pendências
   passam para a sala nova: mensagens do dono depois da última fala do Claude e ordens sem resposta. Sala viva nunca é tocada.
-  Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js.
+- CÂMERA DA REUNIÃO (Mesa parte 3, 05/12; work/esbocos/mesa-compartilhada/CAMERA.md; só teste): `salas/<c>/aqui/<SESSÃO>` =
+  {sessao, tela ≤ 80, faz ≤ 80, x, y (0–100), foto '' ou 'salas/<c>/aqui/<SESSÃO>.jpg', em (número)}, só esses campos.
+  Grava (cria e sobrescreve, nunca apaga) só a própria sessão, com o login da sala (geração atual) e a sala viva.
+  Leem o dono da sala (o celular que a criou) e a equipe dela. A foto `salas/<c>/aqui/<SESSÃO>.jpg` (JPEG ≤ 200 KB) segue o mesmo:
+  só a própria sessão grava, leem o dono e a equipe. A faxina leva tudo junto (recursiveDelete + as fotos do prefixo da sala). A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

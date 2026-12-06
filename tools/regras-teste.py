@@ -135,6 +135,18 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
       }
+      // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
+      match /aqui/{s} {
+        allow create, update: if daSala(c) && viva(c) && s == request.auth.token.sessao && request.resource.data.sessao == s
+          && request.resource.data.keys().hasOnly(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.keys().hasAll(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.tela is string && request.resource.data.tela.size() <= 80
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 80
+          && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 100
+          && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 100
+          && request.resource.data.foto in ['', 'salas/' + c + '/aqui/' + s + '.jpg'] && request.resource.data.em is number;
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+      }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       match /respostas/{n} {
         allow create: if n.matches('^""" + NOME + """$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
@@ -171,6 +183,18 @@ service firebase.storage {
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
         && request.auth.token.get('ate', 0) > request.time.toMillis() && arq.split('-')[0] == request.auth.token.get('sessao', '')
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+    }
+    // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
+    match /salas/{c}/aqui/{arq} {
+      allow write: if request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq == request.auth.token.get('sessao', '') + '.jpg'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && (
+        (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
+        || (request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+            && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)));
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';

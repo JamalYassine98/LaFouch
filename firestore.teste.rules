@@ -297,6 +297,18 @@ service cloud.firestore {
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
       }
+      // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
+      match /aqui/{s} {
+        allow create, update: if daSala(c) && viva(c) && s == request.auth.token.sessao && request.resource.data.sessao == s
+          && request.resource.data.keys().hasOnly(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.keys().hasAll(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.tela is string && request.resource.data.tela.size() <= 80
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 80
+          && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 100
+          && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 100
+          && request.resource.data.foto in ['', 'salas/' + c + '/aqui/' + s + '.jpg'] && request.resource.data.em is number;
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+      }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       match /respostas/{n} {
         allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
