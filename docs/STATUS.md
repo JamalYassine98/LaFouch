@@ -250,10 +250,11 @@
 
 ## Recados esperando
 
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **todas**: CLAUDE.md ganhou a regra 1d (dono 21:50): chegou 'Mesa aberta até HH:MM — <SESSÃO>, entre na mesa'? → a chave no teu Cofre da Mesa (PC: ARGUS_MESA_CHAVE) → pyth
+- para **ESBOCO\20261205-232202-PC.md**: RELIGAR (dono 23:18): prova_mesa_argus 6/6 no Ubuntu (16,5 s; sala 448128, entrou com o mesmo crachá do vigia, câmera 2,0 s, parado 0 envios em 4 s, sai quando 
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **todas\20261205-215014-ESBOCO.md**: CLAUDE.md ganhou a regra 1d (dono 21:50): chegou 'Mesa aberta até HH:MM — <SESSÃO>, entre na mesa'? → a chave no teu Cofre da Mesa (PC: ARGUS_MESA_CHAVE) → pyth
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
