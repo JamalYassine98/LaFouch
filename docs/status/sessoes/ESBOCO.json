@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "voz: medidas Claude x Argus (62 frases)",
- "arquivos": [
-  "work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796570810.4025943,
+   "r": "voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md"
+  },
   {
    "t": 1796568585.2060041,
    "r": "animações: esboço + roteiro do teste para a sessão PC"
@@ -40,10 +42,6 @@
   {
    "t": 1796559140.2164443,
    "r": "decisões do dono 09:12 guardadas e passadas à APP"
-  },
-  {
-   "t": 1796558676.9317648,
-   "r": "B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo"
   }
  ],
  "leu": 1796570625.516909
