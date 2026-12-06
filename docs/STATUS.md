@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | B8: um Argus só (falas) + chegada | work/esbocos/argus-nuvem/ESBOCO.md |
 
 ## Fila
 
