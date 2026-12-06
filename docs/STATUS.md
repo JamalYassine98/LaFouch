@@ -21,6 +21,7 @@
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
 | ESBOCO | B8: subir a imagem da mesa pela automação (stella-argus.yml) + cotas | .github/workflows/stella-argus.yml, work/stella/robos/argus/nuvem/sobe_mesa.sh |
+| NUVEM | B2 publicar no teste → B8 → cotas → gravador (dono 00:43) | database.teste.rules.json |
 
 ## Fila
 

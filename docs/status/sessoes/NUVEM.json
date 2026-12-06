@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "B2 publicar no teste → B8 → cotas → gravador (dono 00:43)",
+ "arquivos": [
+  "database.teste.rules.json"
+ ],
  "ultimas": [
   {
    "t": 1796527010.7391908,
