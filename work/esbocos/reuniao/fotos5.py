@@ -39,6 +39,7 @@ with sync_playwright() as pw:
         pg.evaluate("o=>window.__reuEsboco(o)", CHEGA); pg.wait_for_timeout(900)
         r = {'botoes': pg.evaluate("()=>[...document.querySelectorAll('.reuChama')].map(b=>{const q=b.getBoundingClientRect();return [b.dataset.id,b.textContent,Math.round(q.width),Math.round(q.height),getComputedStyle(b).opacity]})")}
         if copia:
+            pg.click('.reuChama[data-id=ESBOCO]'); pg.wait_for_timeout(300); r['sem_endereco'] = pg.evaluate("()=>window.__abriu.slice()")
             pg.click('.reuChama[data-id=APP]'); pg.wait_for_timeout(700)
             r['copiado'] = pg.evaluate("()=>navigator.clipboard.readText()")
             r['abriu'] = pg.evaluate("()=>window.__abriu")

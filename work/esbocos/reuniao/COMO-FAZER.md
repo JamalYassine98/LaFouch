@@ -60,11 +60,12 @@ pela porta (`sessoes` do documento da sala, lido na ronda de 2 s que já existe 
 abrir). `reuSala()` no 97-reuniao-teste.js; __reuEsboco só nas fotos (REU.esboco). Provado: sala testando com ARGUS e ESBOCO →
 "2 na mesa · até 21:10" e 2 câmeras; as 15 telas dos esboços sem erro.
 
-## Esboço 05/12 21:2x — CHAMAR › (espera o dono; substitui o "Copiar chamado" de 21:1x; acordar sozinho encerrado 20:56)
+## Esboço 05/12 21:4x — CHAMAR › (um botão só) (espera o dono; substitui o "Copiar chamado" de 21:1x; acordar sozinho encerrado 20:56)
 Na câmera de quem foi marcado e ainda não chegou (reuCamHtml, p.vem): botão "Chamar ›" (data-act reuChama) abaixo de "chamando…":
 copia "Mesa aberta até HH:MM — <NOME>, entre na mesa." (reuChamado; sem código: a sessão entra com a própria chave, tools/mesa.py),
 avisa "Chamado copiado · cole e envie" (lfToast 'ok') e abre a CONVERSA da sessão (window.open no endereço mais novo dela). Sem endereço
-conhecido (ou um que não seja https://claude.ai/code/session_…): o botão diz "Copiar chamado" e só copia. Os endereços: CANAL.atualiza +
+conhecido (ou um que não seja https://claude.ai/code/session_…): o MESMO "Chamar ›" copia e abre a lista de conversas
+(https://claude.ai/code) com o aviso "Chamado copiado · escolha a conversa do <ID>" (dono 21:46: um botão só). Os endereços: CANAL.atualiza +
 'sessoes.json' ({APP: url, …}) — o status monta das assinaturas Claude-Session dos commits (a sessão que renasce assina com o endereço
 novo no 1º commit); publicar junto do teste no Pages (parte 2, por dentro). O apagado do chamado passa do cartão para .saLivre/.saEt —
 o botão fica aceso (44 px). Mesa fechada: "chame cada um pela câmera dele". Prova: fotos5.py → esboco_chamar.jpg (endereço javascript: recusado).

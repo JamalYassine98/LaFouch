@@ -135,10 +135,10 @@ index 1a1e80c7e..df8874db5 100644
    function ajOrdem() {
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..6c1fdea3f
+index 000000000..831b8d9e4
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,190 @@
 +  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
 +  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
 +  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
@@ -192,10 +192,11 @@ index 000000000..6c1fdea3f
 +  function reuCamHtml(p) {
 +    // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado; 21:18 "gera MUITA eficiência"):
 +    // "Chamar ›" copia o chamado e abre a CONVERSA da sessão no Claude (o endereço mais novo dela, REU.ender); ele cola e envia; ela
-+    // entra sozinha com a PRÓPRIA chave (tools/mesa.py). Sem endereço conhecido: "Copiar chamado" (só copia). O texto não leva código.
-+    if (p.vem) { var u = reuEndereco(p.id);
++    // entra sozinha com a PRÓPRIA chave (tools/mesa.py). Sem endereço conhecido: abre a lista de conversas do Claude e o dono escolhe
++    // (dono 21:46: um botão só — mesma função, mesmo botão). O texto não leva código.
++    if (p.vem)
 +      return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
-+        '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">' + (u ? 'Chamar ›' : 'Copiar chamado') + '</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>'; }
++        '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">Chamar ›</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
 +    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
 +      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
 +      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
@@ -257,8 +258,8 @@ index 000000000..6c1fdea3f
 +  function reuEndereco(id) { var u = REU.ender && REU.ender[id]; return typeof u === 'string' && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9]+$/.test(u) ? u : ''; }
 +  ACT.reuChama = function (id) {
 +    if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return;
-+    var u = reuEndereco(id);
-+    var ok = function () { lfToast(u ? 'Chamado copiado · cole e envie' : 'Copiado · cole na conversa do ' + id, 'ok'); if (u) window.open(u, '_blank'); };
++    var u = reuEndereco(id);   // sem o endereço dela: a lista de conversas do Claude
++    var ok = function () { lfToast(u ? 'Chamado copiado · cole e envie' : 'Chamado copiado · escolha a conversa do ' + id, 'ok'); window.open(u || 'https://claude.ai/code', '_blank'); };
 +    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reuChamado(id)).then(ok, ok); else ok();
 +  };
 +  ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
