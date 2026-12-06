@@ -255,6 +255,7 @@
 
 ## Recados esperando
 
+- para **APP**: PRONTO no main (43f4d7700): conhecidos das 9 telas da Stella (com prazo 'depois do teste único') + 9a4445179 (sino com nome novo em 23 retratos) + 7d65865aa (Ar
 - para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
@@ -267,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 17:07 — ESBOCO: v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta
 - 06/12 16:39 — NUVEM: Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main
 - 06/12 16:24 — APP: porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android
 - 06/12 15:43 — ESBOCO: inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo).
@@ -281,7 +283,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
 - 06/12 11:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
 - 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
-- 06/12 10:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
 - 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
 - 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
 - 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa

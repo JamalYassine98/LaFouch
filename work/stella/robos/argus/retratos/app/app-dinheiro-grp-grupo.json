@@ -1303,7 +1303,7 @@
    "botão \"Câmbio Cotações e trocas ›\" | outra coisa está por cima: o dedo pega \"Caixa Tirar\"",
    "botão \"Despesas Contas do mês e imprevistos ›\" | outra coisa está por cima: o dedo pega \"Nome do grupo\"",
    "botão \"Gerenciar grupo ›\" | outra coisa está por cima: o dedo pega \"Reservas Tirar\"",
-   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Caixa Tirar Reservas Tirar Despesas Tir\"",
+   "botão \"Notificações\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Caixa Tirar Reservas Tirar Despesas Tir\"",
    "botão \"Reservas Livre e separado ›\" | outra coisa está por cima: o dedo pega \"Grupo\""
   ],
   "medidor": [
@@ -1320,7 +1320,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

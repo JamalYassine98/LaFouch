@@ -2323,7 +2323,7 @@
  "conhecidos": {
   "toques": [
    "botão \"Modo cliente (iPad da loja)\" | o voltar (voltar do aparelho) foi para \" [vendas]\", não para \"Catálogo [vendas]\"",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Catálogo [vendas]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Catálogo [vendas]\""
   ],
   "medidor": [
    "L# espaço fora de #/#/#/#/# | list | # px",
@@ -2354,7 +2354,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:24 (tempo de mentira da foto)",
  "atualizado_655": {

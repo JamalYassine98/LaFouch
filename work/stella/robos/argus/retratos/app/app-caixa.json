@@ -1671,7 +1671,7 @@
  "esboco_aprovado": "86 v2 + 104",
  "conhecidos": {
   "toques": [
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Caixa [caixa]\"",
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Caixa [caixa]\"",
    "botão \"Reservas ›\" | o voltar não volta ao mesmo ponto (rolagem # → #)",
    "botão \"Ver o que falta ›\" | o voltar não volta ao mesmo ponto (rolagem # → #)"
   ],
@@ -1696,7 +1696,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:24 (tempo de mentira da foto)",
  "atualizado_655": {

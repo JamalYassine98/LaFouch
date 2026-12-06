@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796587678.405807,
+   "r": "v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta"
+  },
+  {
    "t": 1796582628.6897657,
    "r": "inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo)."
   },
@@ -38,11 +42,7 @@
   {
    "t": 1796564450.7687838,
    "r": "Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2"
-  },
-  {
-   "t": 1796562902.9742215,
-   "r": "Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale"
   }
  ],
- "leu": 1796574283.6077545
+ "leu": 1796585886.9061036
 }

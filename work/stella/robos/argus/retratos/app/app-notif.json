@@ -434,5 +434,20 @@
    "faz": "não tocado (perigo)"
   }
  ],
- "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar"
+ "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar",
+ "conhecidos": {
+  "toques": [
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \"/version.json\", não para \"Notificações [notif]\""
+  ],
+  "medidor": [
+   "L# espaço fora de #/#/#/#/# | nvLista | # px",
+   "L# espaço fora de #/#/#/#/# | sel | # px"
+  ],
+  "gravado": "06/12/2026 16:59",
+  "modos": [
+   "sem internet | L# espaço fora de #/#/#/#/# | nvLista",
+   "sem internet | L# espaço fora de #/#/#/#/# | sel"
+  ],
+  "prazo": "CONSERTAR DEPOIS DO TESTE ÚNICO — decisão do dono 06/12 16:28 (textos cortados e espaços fora de 8/16/24/32/48 nas telas novas da Stella; o laço da animação da Mesa). Não é aprovação: é dívida com data."
+ }
 }

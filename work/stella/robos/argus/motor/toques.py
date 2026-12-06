@@ -44,6 +44,22 @@ def confere(pw, pl, porta=None):
     finally: nav.close()
     return P
 APROVADO = 'regra × aprovado (o dono decide): '
+# ESPERAR PELA TELA, nunca por relógio (06/12, porta da v655: com a máquina carregada, 900 ms não bastaram para a Impressora ⌄, as
+# Pendências e o título da Stella ao voltar). Um jeito só: vigiar antes do toque e esperar a tela PARAR de mudar (base.js: vigia/parou,
+# 150 ms quieta, no máximo 4 s aqui); o título, que pode chegar depois, ganha até 3 s para aparecer.
+def quieta_antes(pg): pg.evaluate("()=>window.__argus.vigia()")
+def quieta(pg): pg.evaluate("()=>window.__argus.parou(4000)")   # 4 s no máximo: tela que nunca para (animação) não prende o exame
+def titulo(pg, espera=None):
+    """o título da tela; com <espera>, dá até 3 s para o título esperado chegar (ele pode vir depois da tela)"""
+    if espera:
+        try: pg.wait_for_function("(e)=>(%s)()===e" % retrato.TITULO, arg=espera, timeout=3000)
+        except Exception: pass
+    return pg.evaluate(retrato.TITULO)
+def e_voltar(nome, tit0):
+    """o voltar desta tela: o "‹"/"voltar" (base.js: A.voltar) ou o botão com o NOME DA PRÓPRIA TELA, que a fecha e volta (o sino nas
+    Notificações — porta da v655, 06/12); por isso não se confere voltando de novo"""
+    n = (nome or '').strip()
+    return bool(__import__('re').match(r'^(‹|voltar)', n, __import__('re').I)) or (bool(tit0) and n.lower() == str(tit0).strip().lower())
 def abas(lig, pla):
     """Abas (regra das abas, 21/11): só 2–3 vistas da mesma coisa. Grupo com mais de 3 abas é falha, a não ser que o aprovado tenha o mesmo (ex.: Atacado)."""
     P = []; G = {}
@@ -66,24 +82,24 @@ def regras(pw, nav, tela, porta, l, tit0, aprovado=False):
     if l['nome'].strip() == '+' and not faz.startswith('abre a janela de baixo'): R.append('o "+" redondo abre a janela de baixo (regra 15), mas %s' % faz)
     for x in l.get('atravessa') or []: P.append((nome, 'depois do toque, “%s” aparece através de “%s” (camada sem fundo ou textos encavalados)' % (x['baixo'], x['cima'])))
     P += [((APROVADO if aprovado else '') + nome, r) for r in R]
-    if faz.startswith('sai para') and not __import__('re').match(r'^(‹|voltar)', l['nome'].strip(), __import__('re').I):   # o próprio botão de voltar não se confere voltando de novo
-        b, pg = _abre(pw, nav, tela, porta); y0 = (dedo.toque(pg, l['i']) or {}).get('sy', 0)   # a rolagem de onde se tocou (antes de sair)
-        pg.wait_for_timeout(1000); v = pg.evaluate(VOLTA)
+    if faz.startswith('sai para') and not e_voltar(l['nome'], tit0):   # o próprio voltar (o "‹" ou o botão com o nome desta tela) não se confere voltando de novo
+        b, pg = _abre(pw, nav, tela, porta); quieta_antes(pg); y0 = (dedo.toque(pg, l['i']) or {}).get('sy', 0)   # a rolagem de onde se tocou (antes de sair)
+        quieta(pg); v = pg.evaluate(VOLTA); quieta_antes(pg)
         if v: dedo.toca_xy(pg, v['x'], v['y'], v['toque']); como = 'botão ‹'
         else:
             pg.go_back(wait_until='load', timeout=10000); como = 'voltar do aparelho'   # o voltar do aparelho (no site pode trocar de página)
             if sinal == '›': P.append(((APROVADO if aprovado else '') + nome, 'a tela de destino não tem "‹ voltar" em cima (regra 16)'))
-        pg.wait_for_timeout(1100)
-        t = pg.evaluate(retrato.TITULO); y1 = pg.evaluate('()=>scrollY'); b.close()
+        quieta(pg); t = titulo(pg, tit0); y1 = pg.evaluate('()=>scrollY'); b.close()
         if t != tit0: P.append((nome, 'o voltar (%s) foi para "%s", não para "%s"' % (como, t, tit0)))
         elif abs(y1 - y0) > 60: P.append((nome, 'o voltar não volta ao mesmo ponto (rolagem %d → %d)' % (y0, y1)))
     elif faz == 'abre ali' and sinal in ('⌄', '⌃'):   # só a dobra (⌄) tem de fechar no 2º toque (regra 16); outro botão que mostra algo ali não
         b, pg = _abre(pw, nav, tela, porta); h0 = pg.evaluate(ALT, l['i'])
-        dedo.toque(pg, l['i']); pg.wait_for_timeout(900); h1 = pg.evaluate(ALT, l['i'])
-        dedo.toque(pg, l['i']); pg.wait_for_timeout(900); h2 = pg.evaluate(ALT, l['i'])
+        quieta_antes(pg); dedo.toque(pg, l['i']); quieta(pg); h1 = pg.evaluate(ALT, l['i'])
+        quieta_antes(pg); dedo.toque(pg, l['i']); quieta(pg); h2 = pg.evaluate(ALT, l['i'])
         if abs(h2 - h0) > 4: P.append((nome, 'abre ali mas não fecha no 2º toque (%d → %d → %d px)' % (h0, h1, h2)))
-        for _ in range(3): dedo.toque(pg, l['i']); pg.wait_for_timeout(120)
-        pg.wait_for_timeout(900); h3 = pg.evaluate(ALT, l['i']); dedo.toque(pg, l['i']); pg.wait_for_timeout(900); h4 = pg.evaluate(ALT, l['i']); b.close()
+        quieta_antes(pg)
+        for _ in range(3): dedo.toque(pg, l['i']); pg.wait_for_timeout(120)   # os toques rápidos de propósito
+        quieta(pg); h3 = pg.evaluate(ALT, l['i']); quieta_antes(pg); dedo.toque(pg, l['i']); quieta(pg); h4 = pg.evaluate(ALT, l['i']); b.close()
         if min(abs(h3 - h0), abs(h3 - h1)) > 4: P.append((nome, 'toques rápidos deixam pela metade (%d px)' % h3))
         elif abs(h4 - h3) < 4: P.append((nome, 'depois de toques rápidos o botão para de responder'))
     elif faz.startswith('abre a janela de baixo'):

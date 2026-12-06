@@ -2421,7 +2421,7 @@
  "conhecidos": {
   "toques": [
    "botão \"+ Nova\" | depois de toques rápidos o botão para de responder",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Despesas [desp]\""
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Despesas [desp]\""
   ],
   "medidor": [
    "\"+\" de adicionar não é o redondo | + Nova | #×# cantos #",
@@ -2466,7 +2466,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

@@ -1120,7 +1120,7 @@
    "botão \"Estúdio Fotos das peças ›\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \"",
    "botão \"Gerenciar grupo ›\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \"",
    "botão \"Inventário Cadastro, estoque e preço de \" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \"",
-   "botão \"Pendências\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \""
+   "botão \"Notificações\" | outra coisa está por cima: o dedo pega \"Grupo TELAS DO GRUPO Inventário Tirar Estúdio Tirar Compras \""
   ],
   "medidor": [
    "L# texto cortado | Cadastro, estoque e preço de cada peça |",
@@ -1138,7 +1138,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {

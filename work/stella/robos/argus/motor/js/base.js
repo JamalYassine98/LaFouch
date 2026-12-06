@@ -108,7 +108,7 @@ A.parar=()=>{for(const a of document.getAnimations()){try{const t=a.effect&&a.ef
 A.vigia=()=>{const st={t0:RT.now()};st.ult=st.t0;st.mo=new MutationObserver(()=>{st.ult=RT.now()});st.mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});window.__argusVigia=st;return 1};
 // a tela parada muda sozinha? quantas mudanças em ms milissegundos sem ninguém tocar (laço que nunca para = bateria e lentidão)
 A.sozinha=ms=>new Promise(res=>{let n=0;const mo=new MutationObserver(L=>{n+=L.length});mo.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true});RT.st(()=>{mo.disconnect();res(n)},ms)});
-A.parou=()=>new Promise(res=>{const st=window.__argusVigia;if(!st)return res(-1);const fim=()=>{const n=RT.now();if(n-st.ult>=150||n-st.t0>15000){st.mo.disconnect();res(Math.round(st.ult-st.t0))}else RT.st(fim,30)};RT.st(fim,30)});
+A.parou=(max=15000)=>new Promise(res=>{const st=window.__argusVigia;if(!st)return res(-1);const fim=()=>{const n=RT.now();if(n-st.ult>=150||n-st.t0>max){st.mo.disconnect();res(Math.round(st.ult-st.t0))}else RT.st(fim,30)};RT.st(fim,30)});
 // Passo de retrato por NOME (estável: não depende da posição na lista; 28/11, retratos do lote 2). k = qual das iguais (0 = primeira).
 A.chaveNome=n=>(n||'').replace(/\d[\d.,]*/g,'#');   // números mudam com os dados (vendas, G$): o passo guarda o nome sem eles
 A.tocaNome=(n,k=0)=>{const c=A.chaveNome(n),e=A.tocaveis().filter(x=>A.chaveNome(A.nome(x))===c)[k];if(!e)return false;e.scrollIntoView({block:'center',behavior:'instant'});e.click();return true};

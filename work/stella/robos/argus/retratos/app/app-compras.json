@@ -3325,8 +3325,8 @@
    "botão \"Armações · Feminino · Metal faltam # · \" | o \"›\" promete outra tela, mas abre a janela de baixo: Armações · Feminino · Metal",
    "botão \"Armações · Feminino · Metal faltam # · \" | o \"›\" promete outra tela, mas abre a janela de baixo: No lugar de YM#",
    "botão \"Fornecedores # compra · # para conferir \" | o voltar não volta ao mesmo ponto (rolagem # → #)",
+   "botão \"Notificações\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Compras [comp]\"",
    "botão \"Pedir · # vagas sem fechar\" | faz \"abre a janela de baixo: Pedir\"; o retrato diz \"abre tela por cima: (sem título)\"",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Compras [comp]\"",
    "botão \"Pré-graduados · +# faltam # · # paco\" | faz \"abre a janela de baixo: Pré-graduados · +#\"; o retrato diz \"abre tela por cima: (sem título)\"",
    "botão \"Pré-graduados · +# faltam # · # paco\" | o \"›\" promete outra tela, mas abre a janela de baixo: Pré-graduados · +#",
    "botão \"Pré-graduados · +# faltam # · # pacot\" | faz \"abre a janela de baixo: Pré-graduados · +#\"; o retrato diz \"abre tela por cima: (sem título)\"",
@@ -3364,7 +3364,8 @@
   ],
   "tempo": [
    "muda sozinha"
-  ]
+  ],
+  "porque_06_12": "o sino mudou de nome (Pendências → Notificações, v655): o conhecido segue o nome novo (dono 06/12 16:28)"
  },
  "refotografada": "05/12/2026 23:24 (tempo de mentira da foto)",
  "atualizado_655": {
