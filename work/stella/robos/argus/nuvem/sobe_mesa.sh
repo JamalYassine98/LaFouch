@@ -14,7 +14,8 @@ cp "$R/work/stella/robos/argus/nuvem/Dockerfile.mesa" "$CTX/Dockerfile"
 gcloud builds submit "$CTX" --tag "$IMG" --project "$P"
 # 1 vCPU / 2 GiB (conversa é leve; 60 min = 1,5% do grátis do mês), até 70 min (a mesa dura menos de 1 h), sem repetir sozinho
 gcloud run jobs deploy stella-argus-mesa --image "$IMG" --region "$REG" --project "$P" --cpu 1 --memory 2Gi --task-timeout 70m \
-    --max-retries 0 --set-env-vars "ARGUS_RTDB=$ARGUS_RTDB"
+    --max-retries 0 --set-env-vars "ARGUS_RTDB=$ARGUS_RTDB" \
+    --service-account "stella-nuvem@$P.iam.gserviceaccount.com"   # o crachá da nuvem (stellaPasse onde:nuvem), sem chave
 # só a imagem nova fica guardada (o grátis do Artifact Registry é 0,5 GB)
 T=${IMG##*:}
 gcloud artifacts docker images list "$REG-docker.pkg.dev/$P/stella/argus-mesa" --project "$P" --include-tags --format='value(version,tags)' | \

@@ -3,7 +3,7 @@
 # deixando até onde respondeu; o vigia do PC entra calado e responde o que chegou no meio da troca — nada duas vezes, nada esquecido.
 import os, sys, time, json, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/central'); sys.path.insert(0, L + '/work/stella/robos/argus/nuvem'); sys.path.insert(0, L + '/work/stella/robos/argus/setor_app')
+sys.path.insert(0, L + '/work/stella/central'); sys.path.insert(0, L + '/work/stella/robos/argus/nuvem'); sys.path.insert(0, L + '/work/stella/robos/argus/setor_app'); sys.path.insert(0, L + '/work/stella/cerebro')
 os.environ['ARGUS_TRABALHO'] = tempfile.mkdtemp()
 import vigia, entrada, ao_vivo
 ok = 0; casos = []
@@ -31,6 +31,7 @@ def rt(S_, c, v=None):   # o Realtime Database de mentira
     if c == 'presenca/argus/nuvem' and v['on']: ACESO.append(True)
     RT[c] = v
 entrada.rtdb = rt
+import cotas; CADC = cotas.CadernoMemoria(); cotas.usar(CADC)   # a cota do Argus da nuvem (vCPU-s / GiB-s) cai aqui
 def roteiro(_):   # cada volta do vigia é um passo do dono / do PC
     passo[0] += 1; p = passo[0]
     if p == 1: S.dono('Argus, confere a tela', '2026-12-05T23:10:01')
@@ -41,6 +42,7 @@ caso('um Argus só: nada de "Entrei" nem de "Argus da nuvem"', not any('Entrei' 
 caso('respondeu as perguntas de antes da troca', 'Conferido: Argus, confere a tela' in S.falas and 'Conferido: e o preço?' in S.falas)
 caso('trabalhando na nuvem: marcou presenca/argus/nuvem e apagou ao sair', ACESO == [True] and RT.get('presenca/argus/nuvem', {}).get('on') is False)
 caso('o PC sabe até onde o Argus respondeu pela própria conversa (sem caminho a mais)', vigia.respondido_ate(S) == '2026-12-05T23:10:05')
+caso('a mesa soma na cota do mês o que gastou (vCPU-s e GiB-s)', CADC.le(cotas.periodo('cloudrun_vcpu_s')).get('cloudrun_vcpu_s', -1) >= 0 and 'cloudrun_gib_s' in CADC.le(cotas.periodo('cloudrun_gib_s')))
 caso('saiu sem falar da troca', S.falas[-1] == 'Conferido: e o preço?')
 nuvem = list(S.falas); S.falas.clear(); S.chegou_usado = 0
 S.dono('chegou no meio da troca', '2026-12-05T23:10:19')   # escrita depois que a nuvem saiu e antes de o PC entrar
