@@ -254,16 +254,15 @@
 
 ## Recados esperando
 
-- para **APP\20261206-172630-PC.md**: v655 (app/atualiza-ao-vivo 5e08923f0): SELO POR ORDEM DO DONO (06/12 17:26, 'me da o selo'), SEM a completa inteira — publicar SÓ no LaFouch Teste, e só com o P
-- para **ESBOCO\20261206-162453-APP.md**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
-- para **ESBOCO\20261206-172409-PC.md**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261206-164454-APP.md**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
-- para **PC\20261206-163910-NUVEM.md**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
-- para **PC\20261206-170824-APP.md**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
-- para **PC\20261206-170836-APP.md**: CORREÇÃO do recado anterior: use o commit 5e08923f0 (não o d5e228d37) — faltava o www/app.js montado com o Argus novo embutido. O ramo app/atualiza-ao-vivo já e
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
+- para **ESBOCO**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
+- para **PC**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
+- para **PC**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
+- para **PC**: CORREÇÃO do recado anterior: use o commit 5e08923f0 (não o d5e228d37) — faltava o www/app.js montado com o Argus novo embutido. O ramo app/atualiza-ao-vivo já e
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
