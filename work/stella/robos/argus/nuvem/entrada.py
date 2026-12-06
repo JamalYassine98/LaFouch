@@ -35,66 +35,9 @@ def monta(commit):
     return d, git('rev-parse', 'HEAD', cwd=d).stdout.strip()
 
 
-# ── B8 · A MESA (aprovada pelo dono 05/12 23:54, work/esbocos/argus-nuvem/ESBOCO.md): PC ausente → a NUVEM liga este trabalho com
-#    `mesa <código> <vence em segundos desde 1970>`; ele roda o MESMO vigia do PC (conversa, mãos, câmera). Um Argus só: a 1ª fala troca o
-#    "pensando…" e diz que o PC está desligado; o PC voltou (presença ao vivo, B2 da NUVEM: presenca/argus/pc) → termina as respostas
-#    em curso e sai calado. Nenhum caminho a mais para a troca: o PC sabe até onde o Argus respondeu lendo a própria conversa da sala
-#    (vigia.respondido_ate) e espera presenca/argus/nuvem apagar.
-CPU, GIB = 1, 2   # o tamanho do trabalho stella-argus-mesa (sobe_mesa.sh): a cota soma o que ele usa
-RTDB = os.environ.get('ARGUS_RTDB', '')   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
+# A MESA na nuvem não é do Argus: é o molde da Stella (central/lugar.py + central/nuvem/mesa.py, dono 06/12 11:28).
 
 
-PASSE = 'https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse'
-CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do teste (a mesma do app)
-_PASSE = {}
-
-
-def passe():
-    """O CRACHÁ DO ARGUS NA NUVEM (NUVEM 06/12 00:50): sem chave — o trabalho roda com a conta stella-nuvem e o Google dá a prova de
-    identidade (metadata, format=full traz o e-mail) → stellaPasse {robo:'argus'} → login → idToken. Serve para a presença e as cotas;
-    a sala usa o login dela (salaEntra). Vale ~1 h: renova sozinho."""
-    import urllib.request
-    if _PASSE.get('ate', 0) > time.time() + 120: return _PASSE['id']
-    r = urllib.request.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-account/identity?audience=%s&format=full' % PASSE,
-                               headers={'Metadata-Flavor': 'Google'})
-    prova = urllib.request.urlopen(r, timeout=10).read().decode()
-    pede = lambda u, c: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(c).encode(), headers={'Content-Type': 'application/json'}), timeout=20))
-    p = pede(PASSE, {'robo': 'argus', 'token': prova})
-    s = pede('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
-    _PASSE.update(id=s['idToken'], ate=time.time() + 3300); return s['idToken']
-
-
-def rtdb(S, caminho, valor=None):
-    """lê (valor None) ou grava no Realtime Database com o CRACHÁ do Argus (passe). Falhou = None (nunca derruba a mesa)."""
-    import urllib.request
-    if not RTDB: return None
-    try:
-        u = '%s/%s.json?auth=%s' % (RTDB.rstrip('/'), caminho, passe())
-        r = urllib.request.Request(u, data=None if valor is None else json.dumps(valor).encode(), method='GET' if valor is None else 'PUT', headers={'Content-Type': 'application/json'})
-        return json.load(urllib.request.urlopen(r, timeout=10))
-    except Exception: return None
-
-
-def mesa(codigo, vence, S=None, vigia=None, log=diz, dorme=time.sleep, cada=3):
-    sys.path.insert(0, casa.central()); vigia = vigia or __import__('vigia')
-    sys.path.insert(0, casa.cerebro()); import cotas
-    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(passe))   # o caderno único (a escada daqui anota nele)
-    S = S or vigia.abre_sala(codigo); olhado = [0]; t0 = time.time()
-    def troca():   # o PC está presente? (lido no máximo a cada 3 s)
-        if time.time() - olhado[0] < cada: return False
-        olhado[0] = time.time(); return bool((rtdb(S, 'presenca/argus/pc') or {}).get('on'))
-    marca = lambda on: rtdb(S, 'presenca/argus/nuvem', {'on': on, 'desde': {'.sv': 'timestamp'}})   # o Argus está trabalhando na nuvem
-    os.makedirs(TRAB, exist_ok=True)
-    try: vigia.vigia(S, TRAB, log, vence, dorme=dorme, abertura=vigia.SEM_PC, troca=troca, ao_sair=lambda visto: marca(False), ao_entrar=lambda: marca(True))
-    finally:
-        marca(False)   # caiu no meio: a nuvem apaga mesmo assim
-        seg = time.time() - t0   # o que esta mesa gastou da cota do mês (1 vCPU, 2 GiB — o trabalho stella-argus-mesa)
-        cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
-    return 0
-
-
-if __name__ == '__main__' and len(sys.argv) > 3 and sys.argv[1] == 'mesa':
-    sys.exit(mesa(sys.argv[2], float(sys.argv[3])))
 if __name__ == '__main__':
     setor = sys.argv[1] if len(sys.argv) > 1 else 'app'; modo = sys.argv[2] if len(sys.argv) > 2 else 'rapida'
     commit = sys.argv[3] if len(sys.argv) > 3 else 'main'

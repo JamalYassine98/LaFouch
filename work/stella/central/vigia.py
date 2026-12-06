@@ -71,14 +71,9 @@ ENTREI = 'Entrei. Estou olhando a tela.'
 SEM_PC = 'Senhor, o PC está desligado. Sigo assim, um pouco mais lento.'   # B8 (dono 05/12 23:50): um Argus só — onde ele trabalha não vira outro Argus
 
 
-def respondido_ate(S):
-    """até onde o Argus já respondeu nesta sala (B8: o PC recebe a mesa da nuvem e segue dali, sem caminho a mais): a hora da última
-    mensagem do dono que já tem uma fala do Argus depois dela. '' = nada respondido ainda."""
-    ate, dono = '', None
-    for m in sorted(S.mensagens(), key=lambda m: m.get('em', '')):
-        if m.get('de') == 'dono': dono = m.get('em', '')
-        elif m.get('sessao') == QUEM and dono: ate = dono
-    return ate
+def respondido_ate(S):   # a troca PC ↔ nuvem é do MOLDE da Stella (central/lugar.py); aqui só o nome do Argus na sala
+    import lugar
+    return lugar.respondido_ate(S, QUEM)
 
 
 def _primeira(S, texto):   # a 1ª fala troca o "pensando…" que a nuvem deixou enquanto a máquina ligava (B8), se a sala souber trocar

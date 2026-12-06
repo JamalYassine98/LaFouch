@@ -140,3 +140,10 @@ trabalho stella-argus-mesa (1 vCPU/2 GiB, 70 min, ARGUS_RTDB) implantado com a i
 no teste (falta a função da NUVEM que o liga).
 B8 · 06/12 11:2x: o dono deu à github-publica o "usar a conta" SÓ na stella-nuvem (Cloud Shell); a imagem da mesa subiu de novo COM a
 conta stella-nuvem (o crachá do Argus na nuvem: presença e cotas). Falta só o teste de verdade (o teste único).
+O MOLDE DA STELLA (06/12 11:28–11:4x; dono: "isso é a Stella, não o Argus" — o B8 tinha sido desenhado com o nome do Argus, erro da ESBOCO):
+work/stella/central/lugar.py = PC primeiro, nuvem de reserva para QUALQUER robô (presenca/<robô>/pc|nuvem, crachá stellaPasse {robo} pela
+conta stella-nuvem, a troca por respondido_ate(S, quem), as cotas); o CORPO é de cada robô (CORPOS: argus → vigia; quem ainda não tem
+corpo responde "Ainda não converso por aqui, senhor."). A máquina vira stella-mesa (work/stella/central/nuvem/: Dockerfile, sobe.sh,
+mesa.py <robô> <código> <vence>); o que era do Argus na entrada.py saiu. Prova prova_mesa_nuvem 18/18 (Argus + 2º robô no mesmo molde +
+robô sem corpo); plantão 118/118. Falta NUVEM: a função passa a valer para qualquer robô chamado (stellaMesa), roda stella-mesa com
+[robô, código, vence], escreve salas/<c>/mensagens/<ROBÔ>-chegando; depois sai o trabalho velho stella-argus-mesa.

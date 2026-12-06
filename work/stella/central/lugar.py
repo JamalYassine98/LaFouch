@@ -1,0 +1,83 @@
+# ONDE O ROBÔ TRABALHA — o MOLDE DA STELLA (dono 06/12 11:28: "isso é a Stella, não o Argus"; caderno, princípio 6: "PC potenciador,
+# nuvem reserva"). Vale para os SEIS: um robô chamado na mesa trabalha no PC quando o PC dele está presente; com o PC fora, a NUVEM liga
+# a máquina stella-mesa com o nome do robô e ele trabalha de lá; o PC voltou → a mesa volta ao PC sozinha, sem parecer outro robô.
+#   · presença ao vivo: presenca/<robô>/pc e presenca/<robô>/nuvem = {on, desde} (B2 da NUVEM; o PC grava com "ao desconectar")
+#   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
+#   · a troca: a nuvem responde tudo o que já estava escrito, apaga a presença dela e sai calada; o PC entra calado e segue de
+#     respondido_ate (lido da própria conversa da sala — nenhum caminho a mais)
+#   · as cotas: o caderno único (cerebro/cotas.py) com o crachá do robô; a mesa soma o que a máquina gastou ao terminar
+# O CORPO de cada robô (o que ele faz na mesa) é dele: o do Argus é o vigia (central/vigia.py). Robô sem corpo ainda não conversa.
+# Prova: work/stella/provas/prova_mesa_nuvem.py (Argus e um segundo robô com o mesmo molde).
+import os, sys, json, time
+ROBOS = ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus')   # os seis da S.T.E.L.L.A (a mesma lista do stellaPasse)
+CORPOS = {'argus': 'vigia'}   # robô → módulo do corpo (em central/) com abre_sala, vigia e SEM_PC; os outros nascem e entram aqui
+NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
+CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
+RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
+PASSE = 'https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse'
+CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do teste (a mesma do app)
+TRAB = os.environ.get('STELLA_TRABALHO', '/tmp/stella-mesa')
+_PASSE = {}
+
+
+def respondido_ate(S, quem):
+    """até onde QUEM (o nome do robô na sala, ex. 'ARGUS') já respondeu: a hora da última mensagem do dono que já tem uma fala dele
+    depois. '' = nada respondido ainda. É assim que o PC segue de onde a nuvem parou."""
+    ate, dono = '', None
+    for m in sorted(S.mensagens(), key=lambda m: m.get('em', '')):
+        if m.get('de') == 'dono': dono = m.get('em', '')
+        elif m.get('sessao') == quem and dono: ate = dono
+    return ate
+
+
+def passe(robo):
+    """o crachá do robô NA NUVEM, sem chave: a conta stella-nuvem pede a prova ao Google (metadata, format=full traz o e-mail) →
+    stellaPasse {robo} → login → idToken. Vale ~1 h por robô; renova sozinho."""
+    import urllib.request
+    t = _PASSE.get(robo)
+    if t and t['ate'] > time.time() + 120: return t['id']
+    r = urllib.request.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-account/identity?audience=%s&format=full' % PASSE,
+                               headers={'Metadata-Flavor': 'Google'})
+    prova = urllib.request.urlopen(r, timeout=10).read().decode()
+    pede = lambda u, c: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(c).encode(), headers={'Content-Type': 'application/json'}), timeout=20))
+    p = pede(PASSE, {'robo': robo, 'token': prova})
+    s = pede('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
+    _PASSE[robo] = {'id': s['idToken'], 'ate': time.time() + 3300}; return s['idToken']
+
+
+def rtdb(robo, caminho, valor=None):
+    """lê (valor None) ou grava no Realtime Database com o crachá do robô. Falhou = None (nunca derruba a mesa)."""
+    import urllib.request
+    if not RTDB: return None
+    try:
+        u = '%s/%s.json?auth=%s' % (RTDB.rstrip('/'), caminho, passe(robo))
+        r = urllib.request.Request(u, data=None if valor is None else json.dumps(valor).encode(), method='GET' if valor is None else 'PUT', headers={'Content-Type': 'application/json'})
+        return json.load(urllib.request.urlopen(r, timeout=10))
+    except Exception: return None
+
+
+def na_nuvem(robo, codigo, vence, log=print, dorme=time.sleep, cada=3, S=None):
+    """O robô trabalha na mesa PELA NUVEM até a mesa acabar ou o PC dele voltar. Devolve 0 (ou 2 se o robô não existe)."""
+    if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
+    import cotas
+    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda: passe(robo)))   # o caderno único (a escada daqui anota nele)
+    nome = CORPOS.get(robo)
+    if not nome:   # ainda sem corpo: entra, troca o "pensando…" pela frase e sai (a mesa não fica esperando)
+        if S is None:
+            sys.path.insert(0, os.path.join(here, '..', 'robos', 'argus', 'setor_app')); import ao_vivo as A   # a porta do laboratório (a mesma das sessões)
+            S = A.SalaNuvem(codigo, sessao=robo.upper())
+        S.entra(); (getattr(S, 'chegou', None) or S.fala)(NAO_CONVERSA); return 0
+    corpo = __import__(nome)
+    S = S or corpo.abre_sala(codigo); olhado = [0]; t0 = time.time()
+    def troca():   # o PC deste robô está presente? (lido no máximo a cada 3 s)
+        if time.time() - olhado[0] < cada: return False
+        olhado[0] = time.time(); return bool((rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'))
+    marca = lambda on: rtdb(robo, 'presenca/%s/nuvem' % robo, {'on': on, 'desde': {'.sv': 'timestamp'}})   # o robô está trabalhando na nuvem
+    os.makedirs(TRAB, exist_ok=True)
+    try: corpo.vigia(S, TRAB, log, vence, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_sair=lambda visto: marca(False), ao_entrar=lambda: marca(True))
+    finally:
+        marca(False)   # caiu no meio: a nuvem apaga mesmo assim
+        seg = time.time() - t0   # o que esta mesa gastou da cota do mês
+        cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
+    return 0
