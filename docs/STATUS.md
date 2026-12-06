@@ -256,12 +256,9 @@
 
 ## Recados esperando
 
-- para **APP\20261206-090400-ESBOCO.md**: OK ESBOCO do gravador (tela do caso): app_caso.jpg = o meu esboco_caso_argus (central, caso, caso aberto) — ok. UM PONTO que o meu patch NÃO tinha e precisa ent
-- para **APP\20261206-091216-ESBOCO.md**: DONO 09:12 (na lista viva, mesmo commit): (b) SIM — sai TUDO do tema claro: os 46 da limpeza fase 2 são DONO: SAI (linha '06/12/2026 09:12 · DONO: SAI tudo do t
-- para **APP\20261206-091557-ESBOCO.md**: Medidor da Reunião tablet: DONO 09:15 opção A — 'Nenhum esboço esperando.' fica só com a frase (parte dentro da tela, não tela vazia). Linha na lista viva '06/1
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
