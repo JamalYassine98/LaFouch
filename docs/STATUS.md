@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | limpeza do acordar automático (porteiro) — encerrado | work/esbocos/mesa-compartilhada/CHAMAR.md, docs/APP-MAPA.md |
+| NUVEM | Mesa: chave da NUVEM no Cofre + função mesaEntra (só teste, sem publicar) | functions/mesa.js |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa: chave da NUVEM no Cofre + função mesaEntra (só teste, sem publicar)",
+ "arquivos": [
+  "functions/mesa.js"
+ ],
  "ultimas": [
   {
    "t": 1796508966.8285959,
