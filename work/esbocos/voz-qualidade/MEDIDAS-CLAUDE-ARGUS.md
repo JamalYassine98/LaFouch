@@ -156,3 +156,7 @@ Faltam BR com região marcada E limpos (os audiolivros não dizem a região).
 - Pedido esboco-sotaque-4: só homens BRASILEIROS do Common Voice (fora Portugal/África), NISQA ≥4,2 (15 de 166) e mais
   parecidos com o argus.wav (ECAPA): br1 9af767f6 (30–39, 95 Hz, sim 0,40) · br2 c13a4530 (Mineiro, 89 Hz) ·
   br3 4b0c2241 (40–49, 104 Hz) · br4 11725b5d (NISQA 4,86) · br5 f1252f15 (Carioca).
+- 06/12 14:33 · DONO: português = br1 (9af767f6, Common Voice CC0, 30–39, grave), "mas precisa soar mais ELEGANTE".
+- Teste clone: br1 (2 frases normais dele, timbre trocado para argus.wav, pedido esboco-br1-timbre) como modelo do Qwen3-TTS clone
+  (esboco-br1-argus-1..3, 3 tomadas). Ouvidos escolheram 1 por frase: P(pt)=1,00 nas 9; erro Whisper 0–0,08 nas escolhidas;
+  semelhança com o modelo 0,80 · 0,83 · 0,80. Frases: caixa em ordem · venda não salvou · três clientes/armações.
