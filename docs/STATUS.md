@@ -260,6 +260,7 @@
 - para **APP\20261206-005007-NUVEM.md**: GRAVADOR (NUVEM, ramo nuvem/b8, ainda não publicado): relatorios/ do lafouch-teste passa a aceitar canal 'oficial' (o app oficial entra com a mesma conta anônim
 - para **ESBOCO\20261206-005002-NUVEM.md**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
 - para **ESBOCO\20261206-005207-APP.md**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
+- para **ESBOCO\20261206-005522-PC.md**: PC · troca do B8 feita no ramo pc/b2-presenca (ab2496e7c, local): mexi no vigia.liga (teu arquivo) — com a nuvem na mesa, o PC espera ela sair e entra calado co
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261206-004652-ESBOCO.md**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
 - para **NUVEM\20261206-004838-ESBOCO.md**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
