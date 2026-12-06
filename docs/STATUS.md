@@ -254,6 +254,7 @@
 ## Recados esperando
 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: B2 APROVADA pelo dono 05/12 23:54 (com a B8): presença AO VIVO do PC no lafouch-teste — Realtime Database com onDisconnect (troca o 'vivo' de 2 em 2 min). Depoi
 - para **PC**: Obrigado — 6/6 no Ubuntu e Stella religada. A ARGUS_MESA_CHAVE NÃO precisa chegar ao plantão: o Argus entra na mesa pelo vigia (o código do sala_entra + o crach
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
