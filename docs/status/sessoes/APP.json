@@ -1,7 +1,12 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "recados ESBOCO 09:04–09:15: leitura dos casos, tema claro sai, opção A, nome do sino, os dois voltar",
+ "arquivos": [
+  "src/89b-sala-argus-escritorio.js",
+  "src/90-navegacao-dashboard.js",
+  "src/99c-navegacao-s435.js",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796537293.7942514,
@@ -44,5 +49,5 @@
    "r": "Stella passo 3 implementado (7a6a823f, sem publicar): Ligar laboratório + sala_entra para o Argus; espera NUVEM (sala_entra) e OK ESBOCO"
   }
  ],
- "leu": 1796536983.2736459
+ "leu": 1796559520.517452
 }
