@@ -255,6 +255,7 @@
 ## Recados esperando
 
 - para **ESBOCO**: Porta da v655 (b5274e0a3), mais um bloco: MEDIDOR FALHA (86). (1) 62 são 'mexe com reduzir movimento' em quase todas as telas: era uma 2ª regra de transição dos
+- para **ESBOCO**: (E) e (F) não se repetem aqui fora, com toque de verdade no simulador: Ajustes › Impressora ⌄ abre (548 → 637 px) e fecha no navegador; Sala do Argus › Pendênci
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 06/12 15:10: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-05: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
