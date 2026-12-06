@@ -97,3 +97,18 @@ Fotos: fotos6.py → esboco_conversas_reuniao.jpg e esboco_conversas_janela.jpg.
 - src/89-notificacoes.js: quando a cena nasce, a resposta que esperava vai para o balão (msConversa).
 - cvCria: o.fala é chamado a CADA desenho (idempotente; a tela pode ter sido redesenhada); reuFala só redesenha quando muda.
 Fotos: fotos7.py → esboco_conversas_stella.jpg.
+
+## Esboço 05/12 23:0x — CONVERSAS · PARTE 3: O MODO CONVERSA (espera o dono; pedido 22:19, respostas faladas 22:23, globo 22:31 "gostei")
+- cvCria: o MICROFONE vira o MODO CONVERSA — um toque liga, outro desliga (aria-pressed; "Conversar falando" / "Parar de ouvir").
+  Ligado: SpeechRecognition contínuo (pt-BR, parciais na caixa); quando a frase termina (isFinal) ela vai SOZINHA, mas só se começar
+  com um NOME de quem está na conversa (o.nomes(); sem acento, sem maiúscula, palavra inteira: "Titanic" não chama o Titan); o resto é
+  ignorado (a loja falando em volta). Reabre sozinho quando o aparelho fecha; desliga quando a conversa sai da tela, o app vai para o
+  fundo ou 2 min sem fala. Sem permissão do microfone: aviso de erro e desliga. Aparelho sem reconhecimento: o microfone não aparece.
+- O NÍVEL da voz (getUserMedia + AnalyserNode, só o volume; nada é gravado nem sai do aparelho) vai para o.ouve(0–1, ligado).
+- As respostas que chegam COM O MODO LIGADO são faladas (speechSynthesis pt-BR, a voz do aparelho, grátis); as vozes do Argus e do
+  Claude vêm depois (regra 23).
+- Desenho: borda da caixa acesa em azul + "OUVINDO" em cima (.cvz.ouve); na Stella, o GLOBO pulsa: www/mesa-lab.mjs ouve(n, ligado) —
+  a aura e o anel de luz (.msAura) acompanham o globo como o botão dele; reduzir movimento = brilho fixo.
+- nomes: Reunião = Claude, Argus, Esboço + as sessões; Sala do Argus = Argus; Stella = os seis robôs + Stella.
+Fotos: fotos8.py → esboco_modo_conversa.jpg (a voz simulada: api.ouvindo(ligado, nível, texto), o mesmo desenho que a voz de verdade chama).
+NÃO testado: microfone, reconhecimento e voz de verdade (o simulador não tem) — conferir no celular do dono.
