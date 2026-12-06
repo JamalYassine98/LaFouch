@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | publicar a v656 SÓ no LaFouch Teste (OK ESBOCO e selo concedidos pelo dono 19:54) | www/sw.js, docs/novidades.json |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila

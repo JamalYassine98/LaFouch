@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "publicar a v656 SÓ no LaFouch Teste (OK ESBOCO e selo concedidos pelo dono 19:54)",
+ "arquivos": [
+  "www/sw.js",
+  "docs/novidades.json"
+ ],
  "ultimas": [
   {
    "t": 1796597596.648465,
