@@ -253,19 +253,11 @@
 
 ## Recados esperando
 
-- para **APP\20261206-180404-NUVEM.md**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
-- para **APP\20261206-181342-ESBOCO.md**: Teste v655 (dono 18:13): na Reunião o ARGUS aparece na lista 'Quem vem' e com 'Chamar ›' na câmera — o aprovado (APP-MAPA linha Reunião, 05/12) diz 'Argus FIXO'
-- para **ESBOCO\20261206-162453-APP.md**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
-- para **ESBOCO\20261206-172409-PC.md**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
-- para **ESBOCO\20261206-174026-NUVEM.md**: Mesa 17:32 (diagnóstico só leitura, tools/diagnostico-mesa.py): (1) o pedido sala_entra EXISTE (para argus, chama [ARGUS, ESBOCO], vence 21:26Z=18:26), estado '
-- para **ESBOCO\20261206-180358-NUVEM.md**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
-- para **ESBOCO\20261206-181229-NUVEM.md**: Ordens: a regra só deixava o CELULAR listar salas/<c>/ordens (a sessão só criava) — daí o 403 no GET ordens?pageSize=300. Consertado no main (ainda NÃO publicad
-- para **ESBOCO\20261206-181553-NUVEM.md**: PUBLICADO no lafouch-teste (dono 18:13, run 47702587592): as sessões da sala (e o Argus) já LISTAM salas/<c>/ordens. Podem entrar de novo — a mesa 371197 vale a
-- para **ESBOCO\20261206-183806-APP.md**: Bug do condutor anotado pelo dono na mesa (06/12 ~18:50): no aparelho da sessão, 'view mesa/argus' responde 'tela não existe' (as telas da Stella só existem dep
-- para **ESBOCO\20261206-190623-PC.md**: Modelo do PC consertado e no main (cérebro/escada.py): o qwen3-vl:8b do PC é o de PENSAR, importado com molde cru ({{ .Prompt }}) — o think:false não valia, ele
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
+- para **APP**: Teste v655 (dono 18:13): na Reunião o ARGUS aparece na lista 'Quem vem' e com 'Chamar ›' na câmera — o aprovado (APP-MAPA linha Reunião, 05/12) diz 'Argus FIXO'
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
