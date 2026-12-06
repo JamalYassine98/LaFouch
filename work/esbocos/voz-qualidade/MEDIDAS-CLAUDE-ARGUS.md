@@ -160,3 +160,13 @@ Faltam BR com região marcada E limpos (os audiolivros não dizem a região).
 - Teste clone: br1 (2 frases normais dele, timbre trocado para argus.wav, pedido esboco-br1-timbre) como modelo do Qwen3-TTS clone
   (esboco-br1-argus-1..3, 3 tomadas). Ouvidos escolheram 1 por frase: P(pt)=1,00 nas 9; erro Whisper 0–0,08 nas escolhidas;
   semelhança com o modelo 0,80 · 0,83 · 0,80. Frases: caixa em ordem · venda não salvou · três clientes/armações.
+
+## Prova 1 do método PRONÚNCIA (06/12 15:30) — medir/brpt_juiz.py (régua BR×PT por palavra, protótipo)
+Régua: para cada palavra, hipótese Brasil (eSpeak pt-br) × Portugal (regras: s no fim da sílaba→ʃ, e inicial átono→ɨ, i final→ɨ,
+tʃ/dʒ→t/d); o ouvido de sons (CTC) diz qual explica melhor. Δ>0 = Portugal.
+- Nas tomadas do Qwen (esboco-br1-argus): "está" Portugal nas 3 tomadas (dono: "exta" ✓); frase 3: Três, sobre, armações Portugal (dono ✓);
+  frase 2: NÃO pegou "já sei a causa" (as regras não têm ei→ɐj nem o "a" final — falta no livro).
+  O eSpeak "pt" (Portugal) sai igual ao pt-br em "está" e "sei" — as regras de Portugal têm de ser NOSSAS.
+- Grafias de leitura (esboco-grafia-1..3: "istá", "di", "sêi", "cáuza", "Treis", "sôbri", "armaçõis") com o mesmo Qwen e modelo:
+  a régua diz que NÃO resolveu — "está" 1,98–5,11 (antes 2,13–4,22), Três/sobre/armações seguem Portugal.
+  Antes × depois enviados ao dono para conferir a régua E o método.
