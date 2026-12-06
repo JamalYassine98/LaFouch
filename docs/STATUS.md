@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | B8: alinhar com a B2 da NUVEM (presenca/argus/pc|nuvem; troca sem caminho extra) | work/stella/robos/argus/nuvem/entrada.py, work/stella/central/vigia.py, work/stella/provas/prova_mesa_nuvem.py |
 
 ## Fila
 
@@ -268,6 +267,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:22 — ESBOCO: esboço do gravador de bordo (4 partes, esperando o dono); B8 alinhado com a B2 (12/12); recados NUVEM (crachá) e PC (correção)
 - 06/12 00:21 — ESBOCO: esboço do gravador de bordo (4 partes) — esperando o dono
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 06/12 00:13 — ESBOCO: trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM
@@ -278,7 +278,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 23:55 — ESBOCO: B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC
 - 05/12 23:53 — ESBOCO: B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)
 - 05/12 23:50 — ESBOCO: B8: um Argus só nas falas + chegada mais curta (dono 23:50)
-- 05/12 23:48 — ESBOCO: B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo

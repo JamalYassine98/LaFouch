@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8: alinhar com a B2 da NUVEM (presenca/argus/pc|nuvem; troca sem caminho extra)",
- "arquivos": [
-  "work/stella/robos/argus/nuvem/entrada.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_mesa_nuvem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796527336.9804726,
+   "r": "esboço do gravador de bordo (4 partes, esperando o dono); B8 alinhado com a B2 (12/12); recados NUVEM (crachá) e PC (correção)"
+  },
   {
    "t": 1796527264.5796819,
    "r": "esboço do gravador de bordo (4 partes) — esperando o dono"
@@ -42,10 +42,6 @@
   {
    "t": 1796525451.4949133,
    "r": "B8: um Argus só nas falas + chegada mais curta (dono 23:50)"
-  },
-  {
-   "t": 1796525339.7527108,
-   "r": "B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)"
   }
  ],
  "leu": 1796527261.5821903
