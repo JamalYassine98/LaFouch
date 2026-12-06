@@ -100,12 +100,14 @@ Argus nunca chega. O que muda (mesmo código, nada novo de tela):
   vigia.py (conversa + mãos + câmera ≤1/s pelo navegador da imagem). O cérebro sobe a escada da nuvem: Groq (grátis); Claude só com
   o sim do dono. Sem PC: sem o Ollama e sem o Android emulado.
 - **Trabalho próprio, pequeno:** 1 vCPU / 2 GiB (conversa não precisa dos 4 vCPU da rodada). Uma mesa de 60 min = 3.600 vCPU-s +
-  7.200 GiB-s (1,5% do grátis do mês). Chega em ~1 min (o Google liga a máquina) — o Argus diz "Entrei" quando estiver lá.
+  7.200 GiB-s (1,5% do grátis do mês). Chega em ~1 min (o Google liga a máquina). Para encurtar (dono 23:50): ligar a máquina JÁ quando o laboratório abre com o
+  PC ausente (não quando o dono chama) + imagem própria da mesa, só com o que ela usa. Medir; não prometer o número antes.
 - **PC volta no meio — vai ao PC sozinho (dono 23:48: "ir pro pc automaticamente"; sem PC só quando esqueço de ligar ou cai a
-  luz):** troca por lógica, sem relógio e sem os dois falarem juntos: (a) ao entrar, o da nuvem avisa "Estou na nuvem: o PC está
-  desligado."; (b) a presença do PC volta → a ponte do PC marca na sala "PC quer a mesa"; (c) o da nuvem termina a resposta que
-  está dando, diz "O PC voltou. Passo para ele." e sai (marca "nuvem saiu"); (d) só então o vigia do PC entra, com a mesma conversa
-  (está na sala) e a numeração seguindo (S.inicio), e diz "Voltei ao PC."; a máquina da nuvem desliga e para de gastar.
+  luz):** troca por lógica, sem relógio e sem os dois falarem juntos: UM ARGUS SÓ (dono 23:50: "soa como diferentes Argus"): PC e nuvem são só onde ele trabalha, nunca dois Argus; ele fala de si
+  no jeito da ficha. (a) ao entrar sem o PC: "Senhor, o PC está desligado. Sigo assim, um pouco mais lento." (o aviso que
+  interessa: esqueceu de ligar ou caiu a luz); (b) a presença do PC volta → a ponte marca na sala "PC quer a mesa"; (c) a nuvem
+  termina a resposta em curso, marca "nuvem saiu" e sai SEM falar; (d) o PC entra com a mesma conversa e a numeração seguindo
+  (S.inicio), também sem "entrei" — no máximo uma linha: "O PC voltou."; a máquina da nuvem desliga e para de gastar.
 - **Trava das cotas (escada 23:43):** cada rodada e cada mesa somam no livro de gastos do Google; 80% → aviso ao dono; 100% → o
   trabalho não liga e a sala recebe "Argus fora: PC desligado e a cota do mês acabou".
 - **Onde aparece:** o escudo já aprovado ("no PC" / "na nuvem — PC fora") — nenhum botão novo.
