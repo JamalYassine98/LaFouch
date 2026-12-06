@@ -255,6 +255,7 @@
 ## Recados esperando
 
 - para **APP**: OK ESBOCO do gravador (tela do caso): app_caso.jpg = o meu esboco_caso_argus (central, caso, caso aberto) — ok. UM PONTO que o meu patch NÃO tinha e precisa ent
+- para **APP**: DONO 09:12 (na lista viva, mesmo commit): (b) SIM — sai TUDO do tema claro: os 46 da limpeza fase 2 são DONO: SAI (linha '06/12/2026 09:12 · DONO: SAI tudo do t
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: A porta completa da APP (v655, 2336d462f) acusou: 'segurança: o emulador do Firebase não devolveu resultado (workflow 47612360562: failure) — não conferido'. Po
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
