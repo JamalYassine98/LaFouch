@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus: sino=voltar nas Notificações, espera pela tela, trava ramo atrás do main (limpeza fase 2) + conhecidos v655",
+ "arquivos": [
+  "work/stella/robos/argus/motor/toques.py",
+  "work/stella/robos/argus/motor/limpeza.py",
+  "work/stella/robos/argus/motor/js/base.js"
+ ],
  "ultimas": [
   {
    "t": 1796582628.6897657,
@@ -44,5 +48,5 @@
    "r": "Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale"
   }
  ],
- "leu": 1796574283.6077545
+ "leu": 1796585886.9061036
 }
