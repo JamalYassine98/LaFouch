@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 work/stella/robos/argus/setor_app/porta.py completa   (antes de publicar: tudo, e só ela dá o selo)
 # Etapas: autoprova · lógica (tests/run.py) · retratos válidos · comparador · toques · medidor nos modos do app · tempo com a loja
 # cheia · mapa (lugar sem retrato) e código morto (completa) · segurança (provas da NUVEM) · selo.
-import os, sys, json, subprocess, time
+import os, re, sys, json, subprocess, time
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 sys.path.insert(0, os.path.join(A, 'motor')); sys.path.insert(0, os.path.join(A, 'setor_app')); sys.path.insert(0, os.path.join(A, 'setor_nuvem'))
 import rodada, pede_stella, fila, escolha, plantao, anota, mapa, versao, conhecidos, relatorio, retrato, toques, familia, explorador, autoprova, tempo, selo, abrir, aparelhos, modos, sim, migracao, origem, emulador, seguranca, aovivo
@@ -232,7 +232,12 @@ def roda(modo='rapida', so_telas=None):
     # 7b limpeza (FASE 1, 28/11): função/ação 2×, "!important", arquivo fora de família, cor/px soltos, UMA REGRA SÓ POR ASSUNTO — nada pode piorar
     import limpeza
     try:
-        P, rl, mel = limpeza.confere(); RD.etapa('limpeza: nada pode piorar', 'FALHA' if P else 'ok', P + ['hoje: ' + ', '.join('%s %d' % kv for kv in rl.items()) + (' (melhorou: a foto desceu)' if mel and not P else '')])
+        P, rl, mel = limpeza.confere()
+        try: _v = int(re.search(r"lafouch-v(\d+)", open(os.path.join(R, 'www', 'sw.js'), encoding='utf-8').read()).group(1))
+        except Exception: _v = 0
+        exc = limpeza.excecao_do_dono(_v) if P else None   # a exceção do dono vale para ESTA versão só (a próxima volta a travar)
+        RD.etapa('limpeza: nada pode piorar', ('aviso' if exc else 'FALHA') if P else 'ok', (['EXCEÇÃO DO DONO (v%d): %s' % (_v, exc)] if exc else []) + P +
+                 ['hoje: ' + ', '.join('%s %d' % kv for kv in rl.items()) + (' (melhorou: a foto desceu)' if mel and not P else '')])
     except Exception as e: RD.etapa('limpeza: nada pode piorar', 'FALHA', ['não rodou: %s' % e])
     # 7c limpeza FASE 2 (dono 30/11 09:32, Parte 11a): o que este commit APAGA × o que roda, a lista de cortes do dono, o backup, os Retratos e os testes
     try:

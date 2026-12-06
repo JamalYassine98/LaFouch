@@ -45,6 +45,13 @@ g('push', '-q', 'origin', 'backup-2026-11-30-antes-quebrado'); g('checkout', '-q
 g('push', '-q', 'origin', '--delete', 'backup-2026-11-30-antes-quebrado'); g('branch', '-D', 'backup-2026-11-30-antes-quebrado'); subprocess.run(['git', '-C', REP, 'branch', '-rd', 'origin/backup-2026-11-30-antes-quebrado'], capture_output=True)
 # 7 aprovado + backup bom
 g('push', '-q', 'origin', '%s:refs/heads/backup-2026-11-30-antes-velha' % PUB); F = roda(); ok('aprovado + backup que monta = passa', not F, '; '.join(F))
+# 7b o dono disse SAI de uma coisa que RODAVA (o tema claro, 06/12 09:12): o "sai" dele vale — passa; sem o "sai", rodar = FALHA
+limpeza.guarda_cobertura(['usa', 'velha'], PUB, cob=COB); F = roda(); ok('o dono disse SAI e a função rodava = passa (o sai dele vale)', not F, '; '.join(F))
+limpeza.guarda_cobertura(['usa'], PUB, cob=COB)
+# 7c a EXCEÇÃO do dono para a limpeza "nada pode piorar": só na versão escrita na linha
+open(LISTA, 'a').write('- 06/12/2026 · DONO: a limpeza grande fica depois — EXCEÇÃO só para a limpeza no selo da v655\n')
+ok('exceção do dono: vale para a v655 escrita na linha', bool(limpeza.excecao_do_dono(655, lista=LISTA)))
+ok('exceção do dono: NÃO vale para a v656 nem para a v65', limpeza.excecao_do_dono(656, lista=LISTA) is None and limpeza.excecao_do_dono(65, lista=LISTA) is None)
 # 8 retratos no mesmo commit
 volta(); corte('function usa(){return 1}\n', retrato=True); F = roda(); ok('corte que mexe nos Retratos no mesmo commit = FALHA', any('Retratos' in x for x in F))
 # 9 testes que caem
