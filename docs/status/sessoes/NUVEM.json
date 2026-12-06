@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "B2 publicar no teste → B8 → cotas → gravador (dono 00:43)",
- "arquivos": [
-  "database.teste.rules.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796530586.3846354,
+   "r": "Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado"
+  },
   {
    "t": 1796527010.7391908,
    "r": "B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas"
@@ -40,10 +42,6 @@
   {
    "t": 1796361393.343201,
    "r": "Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)"
-  },
-  {
-   "t": 1796358178.3189437,
-   "r": "Fila 125: sala para todas as sessões publicada no lafouch-teste (sem selo, ordem do dono); conserto da foto (papel do Storage) em aplicação"
   }
  ],
  "leu": 1796530583.4817507
