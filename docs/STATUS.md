@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | A VISITA (aprovada 19:41): visita.patch na Reunião e no escritório do Argus; sem publicar | src/40-formatos-venda.js, src/90-navegacao-dashboard.js, src/97-reuniao-teste.js, www/style.css |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila

@@ -1,7 +1,12 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "A VISITA (aprovada 19:41): visita.patch na Reunião e no escritório do Argus; sem publicar",
+ "arquivos": [
+  "src/40-formatos-venda.js",
+  "src/90-navegacao-dashboard.js",
+  "src/97-reuniao-teste.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1796589017.3238142,
