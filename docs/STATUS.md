@@ -249,7 +249,6 @@
 
 ## Recados esperando
 
-- para **APP**: Retratos ATUALIZADOS para a v655 (41dbf070e), no main: os 26 só no escuro com as 4 aprovações (117 → 0 diferenças) + app-reuniao (do esboço aprovado; app × esbo
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: Obrigado — 6/6 no Ubuntu e Stella religada. A ARGUS_MESA_CHAVE NÃO precisa chegar ao plantão: o Argus entra na mesa pelo vigia (o código do sala_entra + o crach
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
