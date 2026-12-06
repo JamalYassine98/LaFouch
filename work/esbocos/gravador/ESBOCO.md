@@ -1,4 +1,4 @@
-# O GRAVADOR DE BORDO (debugger) + o ARGUS — esboço ESBOCO 06/12/2026 · ESPERANDO O DONO (em partes, regra 3)
+# O GRAVADOR DE BORDO (debugger) + o ARGUS — esboço ESBOCO 06/12/2026 · APROVADO PELO DONO 06/12 00:32
 Pedido do dono (00:16–00:20): "uma ferramenta COMPLETA de diagnóstico para vocês… identificar qualquer erro, travada, bug, tipo um debugger".
 Decidido 00:20: (1) TAMBÉM no app oficial ("como o diagnóstico de uma doença: quanto antes achar a causa, antes o tratamento");
 (2) o erro grave vai SOZINHO — e quem recebe e cuida é o ARGUS.
