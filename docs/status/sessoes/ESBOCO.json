@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "arrumação: inventário voz + gesto + cérebro (só leitura)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/INVENTARIO.md"
+ ],
  "ultimas": [
   {
    "t": 1796580817.2792249,

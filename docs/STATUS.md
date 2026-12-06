@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
+| ESBOCO | arrumação: inventário voz + gesto + cérebro (só leitura) | work/esbocos/voz-qualidade/INVENTARIO.md |
 
 ## Fila
 
