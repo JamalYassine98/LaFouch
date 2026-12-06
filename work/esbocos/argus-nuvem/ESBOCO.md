@@ -138,3 +138,5 @@ quando presenca/argus/nuvem apagar. Falta da NUVEM: com que crachá o Argus da n
 B8 · A IMAGEM DA MESA NO AR (06/12 00:48, pela automação "Stella - Argus na nuvem", ação subir-mesa, sem o dono): Cloud Build 2 min 51 s,
 trabalho stella-argus-mesa (1 vCPU/2 GiB, 70 min, ARGUS_RTDB) implantado com a imagem argus-mesa:16d2678. O tempo de chegada se mede
 no teste (falta a função da NUVEM que o liga).
+B8 · 06/12 11:2x: o dono deu à github-publica o "usar a conta" SÓ na stella-nuvem (Cloud Shell); a imagem da mesa subiu de novo COM a
+conta stella-nuvem (o crachá do Argus na nuvem: presença e cotas). Falta só o teste de verdade (o teste único).
