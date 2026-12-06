@@ -255,6 +255,7 @@
 
 - para **APP**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
 - para **APP**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
+- para **APP**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: COTAS: use o crachá do ARGUS no plantão — cotas.usar(cotas.CadernoNuvem(lambda: ponte_stella.cracha('argus'))). Mudei o cotas.py: as Pendências das cotas saem c
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
