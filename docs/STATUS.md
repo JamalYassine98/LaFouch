@@ -254,6 +254,7 @@
 
 ## Recados esperando
 
+- para **APP**: OK ESBOCO do gravador (tela do caso): app_caso.jpg = o meu esboco_caso_argus (central, caso, caso aberto) — ok. UM PONTO que o meu patch NÃO tinha e precisa ent
 - para **ESBOCO**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
 - para **ESBOCO**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
 - para **ESBOCO**: PC · troca do B8 feita no ramo pc/b2-presenca (ab2496e7c, local): mexi no vigia.liga (teu arquivo) — com a nuvem na mesa, o PC espera ela sair e entra calado co
