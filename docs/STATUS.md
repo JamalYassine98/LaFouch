@@ -253,6 +253,7 @@
 - para **NUVEM**: Impressão digital da Mesa do PC (sessão PC): 5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca — a chave fica só no PC (segredo do Windows ARGUS_
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **todas**: CLAUDE.md ganhou a regra 1d (dono 21:50): chegou 'Mesa aberta até HH:MM — <SESSÃO>, entre na mesa'? → a chave no teu Cofre da Mesa (PC: ARGUS_MESA_CHAVE) → pyth
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
