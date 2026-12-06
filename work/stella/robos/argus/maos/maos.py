@@ -27,7 +27,8 @@ CLICA = """([p,i])=>{const v=e=>{const r=e.getBoundingClientRect();return e.offs
 def cerca(contexto, barrados=None):
     """a cerca do aparelho (uma vez, no contexto do navegador): só sai pedido para lafouch-teste/127.0.0.1 e para as nuvens do
     PROJETO DE TESTE; todo o resto é barrado e anotado (nunca o oficial, nunca o site real)"""
-    PODE = re.compile(r'^https?://(lafouch-teste|127\.0\.0\.1|localhost)[:/]|lafouch-teste|^data:')
+    # o login do teste (identitytoolkit/securetoken com a chave PÚBLICA do teste) também passa: é por ele que o crachá vira login
+    PODE = re.compile(r'^https?://(lafouch-teste|127\.0\.0\.1|localhost)[:/]|lafouch-teste|^data:|^https://(identitytoolkit|securetoken)\.googleapis\.com/')
     def f(r):
         if PODE.search(r.request.url): return r.continue_()
         if barrados is not None: barrados.append(r.request.url)
