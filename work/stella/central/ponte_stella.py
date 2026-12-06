@@ -140,11 +140,18 @@ ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Me
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
 
-# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da NUVEM): o PC fica marcado em presenca/argus/pc no Realtime Database do teste
+# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da NUVEM): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
+# (o molde da Stella, lugar.py: por robô, não só o Argus — dono 06/12 11:28); um Node por robô que tem corpo no PC (CORPO)
 # enquanto a ponte vive — quem marca é o presenca.mjs (o SDK de tempo real; o "ao desconectar" fica com o servidor). A ponte liga um só,
 # manda o crachá novo a cada renovação e lê dele se o Argus está trabalhando na nuvem (a troca da mesa, B8). O estado mora dentro do
 # _TOK, que o laço guarda ao recarregar o código: nunca dois Node, nem quando o plantão traz a ponte nova.
-def _pres(): return _TOK.setdefault('_presenca', {'proc': None, 'passe': None, 'nuvem': False, 'presente': False, 'erro': None})
+CORPO = ('argus',)   # os robôs que têm corpo no PC — hoje só o Argus (o molde vale para qualquer um: é só pôr o nome aqui)
+
+
+def _pres(robo='argus'):
+    T = _TOK.setdefault('_presenca', {})
+    if 'proc' in T: T = _TOK['_presenca'] = {'argus': T}   # o estado de antes do molde (um só, do Argus) passa a ser o dele: nunca dois Node
+    return T.setdefault(robo, {'proc': None, 'passe': None, 'nuvem': False, 'presente': False, 'erro': None})
 
 
 def _ouve(p, P, log):
@@ -159,12 +166,12 @@ def _ouve(p, P, log):
     P['presente'] = P['nuvem'] = False
 
 
-def presenca(log, passe_atual, inicia=None):
-    P = _pres(); p = P['proc']
+def presenca(log, passe_atual, robo='argus', inicia=None):
+    P = _pres(robo); p = P['proc']
     if p is None or p.poll() is not None:
         js = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'presenca.mjs')
         mods = os.environ.get('ARGUS_NODE_MODULES') or casa.robo('argus', 'setor_nuvem', 'node_modules')
-        p = P['proc'] = (inicia or subprocess.Popen)(['node', js, mods, 'argus', 'pc'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        p = P['proc'] = (inicia or subprocess.Popen)(['node', js, mods, robo, 'pc'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                                      stderr=subprocess.DEVNULL, text=True, bufsize=1)
         P['passe'] = None
         import threading; threading.Thread(target=_ouve, args=(p, P, log), daemon=True).start()
@@ -172,7 +179,7 @@ def presenca(log, passe_atual, inicia=None):
         p.stdin.write(json.dumps({'token': passe_atual}) + '\n'); p.stdin.flush(); P['passe'] = passe_atual
 
 
-def nuvem_na_mesa(): return _pres().get('nuvem') is True   # o Argus está trabalhando na nuvem (lido ao vivo pelo presenca.mjs)
+def nuvem_na_mesa(robo='argus'): return _pres(robo).get('nuvem') is True   # o robô está trabalhando na nuvem (lido ao vivo pelo presenca.mjs)
 
 
 def atende(CX, doc, liga=None):
@@ -309,9 +316,10 @@ def laco(CX, ff, log=print):
 def ciclo(CX, ff, log):
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
-    try: presenca(log, passe('argus'))   # B2: o PC presente ao vivo (o crachá do Argus no PC: robo argus, onde pc)
-    except Exception as e:
-        if str(e) != _pres()['erro']: _pres()['erro'] = str(e); log('presença (segue): %s' % str(e)[:200])
+    for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
+        try: presenca(log, passe(robo), robo)
+        except Exception as e:
+            if str(e) != _pres(robo)['erro']: _pres(robo)['erro'] = str(e); log('presença %s (segue): %s' % (robo, str(e)[:200]))
     if True:
         for robo in ROBOS_COM_VOZ:
             try:

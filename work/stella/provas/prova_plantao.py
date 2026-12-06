@@ -434,6 +434,11 @@ if S:
     caso('23 presença: o Node morreu → nasce outro e recebe o crachá', len(nascidos) == 2 and PS._pres()['proc'].stdin.linhas == [{'token': 'passe-2'}])
     P = PS._pres(); P['nuvem'] = True
     caso('23 nuvem_na_mesa lê o que o Node viu', PS.nuvem_na_mesa() is True and (P.__setitem__('nuvem', False) or PS.nuvem_na_mesa() is False))
+    PS._TOK['_presenca'] = {'proc': n1, 'passe': 'passe-1', 'nuvem': False, 'presente': True, 'erro': None}   # o estado de antes do molde
+    caso('23 molde: o estado antigo vira o do Argus (o mesmo Node, nenhum novo)', PS._pres('argus')['proc'] is n1 and list(PS._TOK['_presenca']) == ['argus'])
+    PS.presenca(logs.append, 'passe-s', 'stella', inicia=inicia); time.sleep(0.2)
+    caso('23 molde: outro robô ganha o próprio Node em presenca/<robô>/pc', nascidos[-1][-2:] == ['stella', 'pc'] and PS._pres('stella')['proc'] is not n1)
+    caso('23 molde: o plantão marca todo robô com corpo (hoje só o Argus)', PS.CORPO == ('argus',))
     PS._TOK.pop('_presenca', None)
 
 caso('9 nada mexido no projeto', git_sujo() == antes)
