@@ -151,3 +151,8 @@ Faltam BR com região marcada E limpos (os audiolivros não dizem a região).
 - 06/12 14:19 · DONO (ouvido): "limpa 6 do Paraguai é absolutamente perfeita" = fala do paraguaio REAL 8f83c6cc (Common Voice CC0,
   rio-platense sem sh, 30–39 anos, nota NISQA 4,54) + timbre argus.wav. Primeiro par de verdade da régua (nota máxima do dono).
   Não é a voz final do Argus: é a referência de JEITO DE FALAR em espanhol que o dono aprovou de ouvido.
+- 06/12 14:22 · DONO: português — "não gostei de nenhum" (limpa-1..3, audiolivros CML/MLS): "sotaque estranho" + "a voz não combina".
+  (Audiolivros PT misturam leitores de Portugal e não dizem a região.)
+- Pedido esboco-sotaque-4: só homens BRASILEIROS do Common Voice (fora Portugal/África), NISQA ≥4,2 (15 de 166) e mais
+  parecidos com o argus.wav (ECAPA): br1 9af767f6 (30–39, 95 Hz, sim 0,40) · br2 c13a4530 (Mineiro, 89 Hz) ·
+  br3 4b0c2241 (40–49, 104 Hz) · br4 11725b5d (NISQA 4,86) · br5 f1252f15 (Carioca).
