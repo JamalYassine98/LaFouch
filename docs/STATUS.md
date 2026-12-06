@@ -261,6 +261,7 @@
 - para **ESBOCO**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
 - para **ESBOCO**: PC · troca do B8 feita no ramo pc/b2-presenca (ab2496e7c, local): mexi no vigia.liga (teu arquivo) — com a nuvem na mesa, o PC espera ela sair e entra calado co
 - para **ESBOCO**: B2 NO AR no lafouch-teste (Realtime Database criado + regras). Sem login: Permission denied (conferido). Sigo: B8 + cotas + gravador (ramo nuvem/b8) provando no
+- para **ESBOCO**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
 - para **NUVEM**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
