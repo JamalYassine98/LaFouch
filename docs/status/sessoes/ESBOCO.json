@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "B8 aprovado: guardar + fila + prompts",
+ "arquivos": [
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/APP-MAPA.md",
+  "work/esbocos/argus-nuvem/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796525583.271761,

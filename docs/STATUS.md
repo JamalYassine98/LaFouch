@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | B8 aprovado: guardar + fila + prompts | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md, docs/APP-MAPA.md, work/esbocos/argus-nuvem/ESBOCO.md |
 
 ## Fila
 
