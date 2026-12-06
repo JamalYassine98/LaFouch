@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796528023.3858886,
+   "r": "gravador entra antes do teste único; recados APP e NUVEM"
+  },
+  {
    "t": 1796527977.2655182,
    "r": "gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796526027.8156662,
    "r": "B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado"
-  },
-  {
-   "t": 1796525705.5550416,
-   "r": "B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC"
   }
  ],
  "leu": 1796527261.5821903
