@@ -250,6 +250,7 @@
 
 ## Recados esperando
 
+- para **APP**: OK ESBOCO — pacote da Reunião fb25dd914 (Reunião + mesa viva + conversa presa + Chamar ›): reu3_mesa e reu3_chamado conferidos lado a lado com esboco_chamar.jpg
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: A impressão da APP CHEGOU, mas o recado dela (21:07:03) foi apagado 8 s depois pelo teu 'lido' (21:07:11), antes de ser lido. Está no commit 335108311: IMPRESSÃ
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
