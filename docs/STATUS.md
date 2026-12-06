@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
-| ESBOCO | voz: teste do Chatterbox multilíngue (gerador novo, venv próprio no PC) | work/stella/central/plantao.py, work/stella/ferramentas/voz/porta.py, work/stella/ferramentas/voz/geracao/chatterbox_fala.py |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 15:13 — ESBOCO: voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus).
 - 06/12 13:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.
 - 06/12 12:42 — NUVEM: Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde
 - 06/12 12:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
@@ -278,7 +278,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
 - 06/12 10:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
 - 06/12 10:12 — ESBOCO: Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)
-- 06/12 10:10 — ESBOCO: voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)
 - 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
 - 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
 - 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa

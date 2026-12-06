@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "voz: teste do Chatterbox multilíngue (gerador novo, venv próprio no PC)",
- "arquivos": [
-  "work/stella/central/plantao.py",
-  "work/stella/ferramentas/voz/porta.py",
-  "work/stella/ferramentas/voz/geracao/chatterbox_fala.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796580817.2792249,
+   "r": "voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus)."
+  },
   {
    "t": 1796574308.2601132,
    "r": "voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido."
@@ -42,10 +42,6 @@
   {
    "t": 1796562771.184449,
    "r": "Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)"
-  },
-  {
-   "t": 1796562628.453402,
-   "r": "voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)"
   }
  ],
  "leu": 1796574283.6077545
