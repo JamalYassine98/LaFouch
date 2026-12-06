@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a mesa no Argus da nuvem (corrigir B2 ao vivo na escada guardada)",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "work/esbocos/argus-nuvem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796525238.6106946,
+   "r": "B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)"
+  },
   {
    "t": 1796525051.389306,
    "r": "escada oficial aprovada e guardada (memória + lista viva); esboço da mesa na nuvem vem depois do teste da v655"
@@ -42,10 +42,6 @@
   {
    "t": 1796486882.6192794,
    "r": "Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/)."
-  },
-  {
-   "t": 1796483891.5241067,
-   "r": "OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista)."
   }
  ],
  "leu": 1796525035.6633174
