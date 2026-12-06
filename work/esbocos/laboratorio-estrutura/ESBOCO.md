@@ -69,3 +69,4 @@ Depois: as partes 1–5 da Mesa (vazamento → aparelho do Argus → Mesa → se
 2. **Uma porta só para o laboratório:** hoje "Ligar laboratório" mora em Ajustes (aprovado 05/12 12:00) e os Esboços vão para um
    quadrado no Início (aprovado 02/12). Junto os dois no quadrado do Início ("Laboratório": Ligar · Esboços · depois a Mesa)?
    Isso muda tela → esboço próprio antes.
+- 06/12/2026 09:23 · DONO: PASSO 0, pergunta 2 — a PORTA ÚNICA do laboratório fica no Início ("Sim, não vejo motivo para outras portas"). Pergunta 1 (o mesmo pacote byte a byte) em explicação.
