@@ -1,11 +1,12 @@
 {
  "nome": "PC",
- "agora": "cotas no plantão + juntar pc/b2-presenca ao main + aviso lf_boas do Android emulado",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796559946.3972018,
+   "r": "B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)"
+  },
   {
    "t": 1796529333.0104225,
    "r": "B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo"
@@ -41,10 +42,6 @@
   {
    "t": 1796492068.1150167,
    "r": "cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada"
-  },
-  {
-   "t": 1796490328.175488,
-   "r": "escudinho stella.pyw instalado: %LOCALAPPDATA%\\Stella (stella.pyw/saude.py/casa.py + aposentado-Argus), Inicializar só Stella.pyw, plantão ligado e batendo, ponte ligada"
   }
  ],
  "leu": 1796559535.0424752

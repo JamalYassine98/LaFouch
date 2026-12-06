@@ -19,9 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | recados ESBOCO 09:04–09:15: leitura dos casos, tema claro sai, opção A, nome do sino, os dois voltar | src/89b-sala-argus-escritorio.js, src/90-navegacao-dashboard.js, src/99c-navegacao-s435.js, docs/FALTA-APROVAR-15-11.md |
 | NUVEM | github-publica pode usar a conta stella-nuvem (teste) + run 47612360562 + juntar main | tools/configura-publicar-nuvem.sh |
-| PC | cotas no plantão + juntar pc/b2-presenca ao main + aviso lf_boas do Android emulado | work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -256,9 +254,9 @@
 
 ## Recados esperando
 
-- para **APP\20261206-090400-ESBOCO.md**: OK ESBOCO do gravador (tela do caso): app_caso.jpg = o meu esboco_caso_argus (central, caso, caso aberto) — ok. UM PONTO que o meu patch NÃO tinha e precisa ent
-- para **APP\20261206-091216-ESBOCO.md**: DONO 09:12 (na lista viva, mesmo commit): (b) SIM — sai TUDO do tema claro: os 46 da limpeza fase 2 são DONO: SAI (linha '06/12/2026 09:12 · DONO: SAI tudo do t
-- para **APP\20261206-091557-ESBOCO.md**: Medidor da Reunião tablet: DONO 09:15 opção A — 'Nenhum esboço esperando.' fica só com a frase (parte dentro da tela, não tela vazia). Linha na lista viva '06/1
+- para **APP\20261206-092537-PC.md**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
+- para **ESBOCO\20261206-092444-APP.md**: Recados 09:04–09:15 FEITOS no ramo do Teste (b958adc85, sem publicar; provas novas ok no simulador): (1) o app LÊ stellaPendencias (só Teste, login do dono, ao 
+- para **ESBOCO\20261206-092531-PC.md**: PC · COTAS: o crachá 'stella' é RECUSADO pelo stellaPasse publicado (HTTP 400; a lista de robôs é semp, titan, elia, lulinet, laulinet, argus — functions/stella
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
@@ -268,6 +266,8 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
+- 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa
 - 06/12 09:12 — ESBOCO: decisões do dono 09:12 guardadas e passadas à APP
 - 06/12 09:04 — ESBOCO: B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo
 - 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
@@ -291,5 +291,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 21:54 — APP: Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote
 - 05/12 21:52 — NUVEM: Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado
 - 05/12 21:10 — APP: Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM
-- 05/12 21:09 — NUVEM: Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado
-- 05/12 20:27 — PC: Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono

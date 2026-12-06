@@ -122,9 +122,24 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     if ao_sair: ao_sair(visto)
 
 
-def liga(codigo, vence, CX, log=None):
-    """liga o vigia numa linha própria (dentro do plantão do PC)."""
+def liga(codigo, vence, CX, log=None, nuvem=None, abre=None, roda=None, dorme=time.sleep):
+    """liga o vigia numa linha própria (dentro do plantão do PC).
+    B8 · a mesa passa da nuvem ao PC (lado do PC): nuvem() = o mesmo Argus está trabalhando na nuvem (presenca/argus/nuvem.on, que a
+    ponte lê ao vivo). Ela sai sozinha ao ver o PC presente, depois de terminar a resposta em curso — o PC espera ela apagar (lógica,
+    sem relógio: nunca os dois falando juntos). Se o Argus já falou nesta sala (lá ou aqui), o PC entra CALADO e segue de onde ele
+    parou (respondido_ate: nada do dono fica sem resposta, nada é respondido duas vezes); sala nova = entra como sempre."""
     def registra(t):
         try: open(os.path.join(CX, 'sala', 'vigia.log'), 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + t + '\n')
         except Exception: pass
-    th = threading.Thread(target=vigia, args=(abre_sala(codigo), CX, log or registra, vence), daemon=True); th.start(); ATIVO[codigo] = th
+    log, abre = log or registra, abre or abre_sala
+    espera = bool(nuvem and nuvem())
+    S0 = None if espera else abre(codigo)   # sem esperar, a sala abre aqui mesmo: o erro volta no pedido (como sempre)
+    def corre(S=S0):
+        if espera:
+            log('vigia: o Argus está na mesa pela nuvem; espero ela sair')
+            while nuvem() and time.time() < vence: dorme(1)
+            if time.time() >= vence: return
+            S = abre(codigo)
+        ja = any(m.get('sessao') == QUEM for m in S.mensagens())
+        (roda or vigia)(S, CX, log, vence, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
+    th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th
