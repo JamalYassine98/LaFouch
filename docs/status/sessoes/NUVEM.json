@@ -1,11 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Publicar nuvem/f128 (Mesa, camera e faxina) so no lafouch-teste (dono 22:53)",
- "arquivos": [
-  "functions/mesa.js",
-  "functions/faxina.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796522387.3002458,
+   "r": "Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada"
+  },
   {
    "t": 1796520600.6038485,
    "r": "Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado"
@@ -41,10 +42,6 @@
   {
    "t": 1796355822.208457,
    "r": "Fila 124: Storage stellaVozes publicado no lafouch-teste"
-  },
-  {
-   "t": 1796355522.279268,
-   "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
   }
  ],
  "leu": 1796522139.7507381
