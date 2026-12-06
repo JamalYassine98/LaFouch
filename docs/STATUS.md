@@ -270,6 +270,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 11:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
 - 06/12 11:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18
 - 06/12 11:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
 - 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
@@ -286,7 +287,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
 - 06/12 01:16 — NUVEM: Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado
 - 06/12 00:55 — PC: B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo
-- 06/12 00:48 — ESBOCO: B8 imagem da mesa no ar (stella-argus-mesa, 2m51s de build, sem o dono); minha parte pronta — espero NUVEM (regras + função) para ligar casos e caderno
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada

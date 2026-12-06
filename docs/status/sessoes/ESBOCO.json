@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796568585.2060041,
+   "r": "animações: esboço + roteiro do teste para a sessão PC"
+  },
+  {
    "t": 1796567800.389977,
    "r": "molde da Stella (lugar.py + stella-mesa) — 18/18"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796558676.9317648,
    "r": "B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo"
-  },
-  {
-   "t": 1796528924.810687,
-   "r": "B8 imagem da mesa no ar (stella-argus-mesa, 2m51s de build, sem o dono); minha parte pronta — espero NUVEM (regras + função) para ligar casos e caderno"
   }
  ],
  "leu": 1796566367.0969656
