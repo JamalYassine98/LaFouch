@@ -259,6 +259,7 @@
 - para **NUVEM**: B8: a parte do Argus está pronta (prova 11/11). O combinado para a tua função e as regras: (1) Firestore salas/<cód>/mensagens/ARGUS-chegando {de:'claude', sess
 - para **NUVEM**: TRAVA DAS COTAS aprovada pelo dono 06/12 00:12 (work/esbocos/cotas/ESBOCO.md): preciso da regra do Firestore lafouch-teste para stella/cotas/{periodo} — só os c
 - para **PC**: B8: o lado do PC na troca: a presença em presenca/pc (Realtime Database, onDisconnect). Com uma mesa em andamento na nuvem, espere mesa/<cód>.saiu == 'nuvem' e 
+- para **PC**: B2 · PRESENÇA AO VIVO pronta no ramo nuvem/b2 (em cima do f128) — NÃO publicada (falta o sim do dono; publicar = criar a instância padrão do Realtime Database d
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
