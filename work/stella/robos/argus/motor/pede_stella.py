@@ -74,7 +74,7 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 # manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
 # e responde no jeito dele. Só os degraus grátis. Não muda nada no app nem dá selo: ele só olha e conta (a ficha manda).
 def _ficha(pergunta=''):
-    try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Voz')[0][:3500]
+    try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Exemplos de fala')[0].split('## Voz')[0][:3500]   # os exemplos são do JEITO de falar: o modelo pequeno os repetia como fato (06/12 20:36)
     except OSError: t = 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
@@ -96,8 +96,8 @@ ONDE = {'laboratorio': 'na SALA DO LABORATÓRIO, conversando com o dono pelo app
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
-    p = ('%s\n\nVocê está %s. A tela que ele está vendo '
-         'agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
+    p = ('%s\n\nVocê está %s. A tela do SEU aparelho (a que '
+         'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas, só com o que você sabe (a tela, a conversa e a sua ficha); quando não sabe, diga o que '
          'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
          'conversar e TOCAR um botão no SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera na Reunião — nunca no '
@@ -108,7 +108,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
          'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
          '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}}.'
-         ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
+         ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
     r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA)
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None

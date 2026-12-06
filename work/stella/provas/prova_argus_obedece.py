@@ -52,4 +52,14 @@ class Sala:
 import tempfile; LG = []; SL = Sala()
 vigia.vigia(SL, tempfile.mkdtemp(), LG.append, _t.time() + 30, dorme=lambda x: None, maos=False, abertura=None)
 ok('a internet pisca: ele anota e continua na mesa até ela parar', SL.n >= 4 and any('a internet falhou' in x for x in LG) and not any('parou com erro' in x for x in LG))
+# OS OLHOS SÃO OS DELE (20:37): o vigia pergunta ao aparelho dele, pela fila das mãos
+import queue, threading
+Q = queue.Queue()
+def aparelho_falso():
+    o, volta = Q.get(); volta.put({'tela': 'inicio', 'textos': ['Início', 'Ajustes']} if o.get('faz') == 'olha' else 'x')
+threading.Thread(target=aparelho_falso, daemon=True).start()
+ok('o vigia lê a tela do aparelho DELE', vigia._olhos(Q) == ('inicio', ['Início', 'Ajustes']))
+ok('com a tela dele, "Aperta a aba de ajustes" vira toque em Ajustes',
+   vigia.toque_pedido('Aperta a aba de ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, ['Início', 'Ajustes'], H) == {'faz': 'toca', 'texto': 'Ajustes'})
+ok('a ficha vai sem os "Exemplos de fala" (ele repetia "selo dado. 12 telas")', 'selo dado' not in pede_stella._ficha() and 'Argus' in pede_stella._ficha())
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

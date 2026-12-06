@@ -12,8 +12,8 @@ class Camera:
         self.m, self.intervalo, self.ultima, self.enviadas, self.erros, self.ultimo_erro = maos, intervalo, 0.0, 0, [], ''
 
     def _jpg(self):
-        for q in (60, 45, 30):   # a foto cabe no limite da regra (diminui a qualidade, nunca corta a tela)
-            b = self.m.pg.screenshot(type='jpeg', quality=q, scale='css')
+        for q in (72, 60, 48, 36, 26):   # a foto em 2× cabe no limite da regra (diminui a qualidade, nunca corta nem encolhe a tela)
+            b = self.m.pg.screenshot(type='jpeg', quality=q, scale='device')
             if len(b) <= LIMITE: return b
         return None
 

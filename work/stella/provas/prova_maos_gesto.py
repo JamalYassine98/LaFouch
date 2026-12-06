@@ -11,7 +11,10 @@ def confere(nome, cond):
 
 class Pg:
     def __init__(s): s.view = 'inicio'
-    def evaluate(s, js, *a): return s.view
+    def evaluate(s, js, *a):
+        if js == maos.ALVOS: return [{'i': 0, 'nome': 'Início', 'act': ''}, {'i': 1, 'nome': 'Ajustes', 'act': ''}, {'i': 2, 'nome': 'Ajustes', 'act': ''}]
+        if 'h1' in js: return [s.view, 'Reunião']
+        return s.view
     def wait_for_timeout(s, ms): pass
 
 class Maos:
@@ -33,4 +36,8 @@ C = camera.Camera(Maos(Pg()))
 confere('a câmera guarda o último erro (para o vigia.log)', hasattr(C, 'ultimo_erro') and C.erros == [])
 src = open(aparelho.__file__, encoding='utf-8').read()
 confere('o laço da mesa escreve o erro da câmera no log', "log('câmera: %s'" in src)
+r = aparelho.faz(A(), {'faz': 'olha'})
+confere('os OLHOS dele: a própria tela, com o título e tudo que dá para tocar (a barra de baixo também): %r' % r, r == {'tela': 'inicio', 'textos': ['Reunião', 'Início', 'Ajustes']})
+src_c = open(camera.__file__, encoding='utf-8').read(); src_a = open(aparelho.__file__, encoding='utf-8').read()
+confere('a foto nítida: aparelho em 2× e foto do tamanho do aparelho', aparelho.DPR == 2 and "scale='device'" in src_c and 'device_scale_factor=DPR' in src_a)
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(0 if ok == tot else 1)

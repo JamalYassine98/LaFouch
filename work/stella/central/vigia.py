@@ -36,6 +36,15 @@ def _tela(S, n, prazo=3, falas=()):   # 3 s no máximo (06/12 18:41: a mesa lent
     return r.get('tela'), tx[:6]
 
 
+def _olhos(pedidos, prazo=5):
+    """o que está na tela do aparelho DELE agora (aparelho.olha, pela mesma fila das mãos): (tela, [textos]) ou (None, [])."""
+    import queue
+    volta = queue.Queue(); pedidos.put(({'faz': 'olha'}, volta))
+    try: r = volta.get(timeout=prazo)
+    except queue.Empty: return None, []
+    return (r.get('tela'), r.get('textos') or []) if isinstance(r, dict) else (None, [])
+
+
 def _numero(sala, antes):
     """o número da próxima ordem do Argus. A regra da sala só aceita ARGUS-0001…9999 e nunca o mesmo número duas vezes: conta-se em
     segundos desde que a sala abriu (uma sala dura menos de 1 h, menos de 3.600), sempre acima do anterior — sobe sozinho, também
@@ -143,7 +152,9 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
                 visto = m['em']
                 hist = [x for x in S.mensagens() if x.get('em', '') < m['em']]
                 if not para_mim(m.get('texto') or '', hist): continue   # falou com outro da mesa: o Argus fica quieto
-                n = _numero(sala, max(n, getattr(S, 'inicio', 0))); tela, tx = _tela(S, n, falas=hist)   # o número vem depois das ordens passadas pela faxina
+                n = _numero(sala, max(n, getattr(S, 'inicio', 0)))   # o número vem depois das ordens passadas pela faxina
+                tela, tx = _olhos(pedidos) if pedidos is not None else (None, [])   # a tela DELE (onde as mãos tocam)
+                if tela is None: tela, tx = _tela(S, n, falas=hist)   # sem o aparelho dele: a do celular do dono, como antes
                 try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, hist + [m])
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
                 if rp.get('texto'): S.fala(rp['texto'][:500])
