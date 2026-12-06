@@ -17,6 +17,15 @@ def pasta(*m): return os.path.join(RAIZ, *m)
 def pagina(robo): return pasta('%s.jsonl' % robo)
 
 
+def base(robo):
+    """O que a Stella passa ao robô (dono 06/12 18:39: um caderno só, o dela): a parte GERAL da BASE.md + a seção com o nome dele.
+    Relida a cada chamada (lição nova escrita na base vale na resposta seguinte)."""
+    try: t = open(pasta('BASE.md'), encoding='utf-8').read()
+    except OSError: return ''
+    partes = re.split(r'(?m)^## +', t); sec = {p.split('\n', 1)[0].strip().lower(): p.split('\n', 1)[1] if '\n' in p else '' for p in partes[1:]}
+    return (sec.get('geral', '') + '\n' + sec.get(robo, '')).strip()
+
+
 def licoes(robo):
     try: return [json.loads(l) for l in open(pagina(robo), encoding='utf-8') if l.strip()]
     except FileNotFoundError: return []

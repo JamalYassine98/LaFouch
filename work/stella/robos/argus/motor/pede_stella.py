@@ -76,10 +76,12 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 def _ficha():
     try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Voz')[0][:3500]
     except OSError: t = 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
-    # O CADERNO (aula 3, dono 06/12 18:36: "transmitir conhecimento de base"): relido a CADA mensagem, do disco — lição nova escrita
-    # no caderno vale na próxima resposta, sem religar nada (só o código precisa religar; o conhecimento é ao vivo)
-    try: t += '\n\nO QUE VOCÊ JÁ APRENDEU (o teu caderno):\n' + open(casa.robo('argus', 'identidade', 'CADERNO-ARGUS.md'), encoding='utf-8').read()[:3000]
-    except OSError: pass
+    # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
+    try:
+        sys.path.insert(0, casa.cerebro()); import caderno
+        b = caderno.base('argus')
+        if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela):\n' + b[:3000]
+    except Exception: pass
     return t
 
 
