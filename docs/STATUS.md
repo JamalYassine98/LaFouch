@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| NUVEM | regra das ordens: as sessões da sala listam as ordens (403 do ao_vivo) — só teste | tools/regras-teste.py |
 | PC | lf_boas no main; depois a porta completa do app/atualiza-ao-vivo no PC | work/stella/robos/argus/setor_app/no_emulador/coleta.py, work/stella/robos/argus/provas/parte10e_android.py |
 
 ## Fila
@@ -278,6 +277,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
 - 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14
 - 06/12 17:30 — APP: v655 (5.74.0) PUBLICADA só no LaFouch Teste (5e08923f0, run 47697789483 ok; selo por ordem do dono, sessão PC — sem a completa inteira); oficial v641 intocado
 - 06/12 17:08 — APP: v655 em 5e08923f0 (main junto, conhecidos da ESBOCO); a porta completa roda no PC do dono — esperando o resultado do PC
@@ -302,4 +302,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
 - 06/12 01:16 — NUVEM: Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado
 - 06/12 00:55 — PC: B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo
-- 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas

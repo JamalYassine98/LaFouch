@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "regra das ordens: as sessões da sala listam as ordens (403 do ao_vivo) — só teste",
- "arquivos": [
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796591758.8695598,
+   "r": "Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266"
+  },
   {
    "t": 1796591047.2616796,
    "r": "mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14"
@@ -40,10 +42,6 @@
   {
    "t": 1796520600.6038485,
    "r": "Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado"
-  },
-  {
-   "t": 1796519122.3317704,
-   "r": "Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado"
   }
  ],
  "leu": 1796591470.955641
