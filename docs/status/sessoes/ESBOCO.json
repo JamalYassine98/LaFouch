@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796528924.810687,
+   "r": "B8 imagem da mesa no ar (stella-argus-mesa, 2m51s de build, sem o dono); minha parte pronta — espero NUVEM (regras + função) para ligar casos e caderno"
+  },
+  {
    "t": 1796528893.2257953,
    "r": "gravador parte 3: a leitura do Argus (casos.py, 14/14)"
   },
@@ -38,11 +42,7 @@
   {
    "t": 1796526799.775647,
    "r": "trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM"
-  },
-  {
-   "t": 1796526568.9935818,
-   "r": "esboço da trava das cotas pronto (esperando o dono); mesa-compartilhada conferida (respondida pela Mesa 19:11) — mostrar ao dono"
   }
  ],
- "leu": 1796528362.8293588
+ "leu": 1796528921.271986
 }

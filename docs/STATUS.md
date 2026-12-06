@@ -269,6 +269,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:48 — ESBOCO: B8 imagem da mesa no ar (stella-argus-mesa, 2m51s de build, sem o dono); minha parte pronta — espero NUVEM (regras + função) para ligar casos e caderno
 - 06/12 00:48 — ESBOCO: gravador parte 3: a leitura do Argus (casos.py, 14/14)
 - 06/12 00:46 — ESBOCO: cotas: caderno único pronto (19/19 + cérebro 38/38); recados NUVEM (stellaCotas + stellaPendencias único) e PC
 - 06/12 00:43 — ESBOCO: B8: ação subir-mesa na automação Stella - Argus na nuvem
@@ -279,7 +280,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 00:21 — ESBOCO: esboço do gravador de bordo (4 partes) — esperando o dono
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 06/12 00:13 — ESBOCO: trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM
-- 06/12 00:09 — ESBOCO: esboço da trava das cotas pronto (esperando o dono); mesa-compartilhada conferida (respondida pela Mesa 19:11) — mostrar ao dono
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
