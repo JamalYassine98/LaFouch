@@ -264,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 10:10 — ESBOCO: voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)
 - 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
 - 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
 - 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa
@@ -279,7 +280,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 00:33 — ESBOCO: gravador entra antes do teste único; recados APP e NUVEM
 - 06/12 00:32 — ESBOCO: gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único
 - 06/12 00:30 — ESBOCO: gravador: montável do caso do Argus na Central Stella (esperando o dono)
-- 06/12 00:22 — ESBOCO: esboço do gravador de bordo (4 partes, esperando o dono); B8 alinhado com a B2 (12/12); recados NUVEM (crachá) e PC (correção)
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
