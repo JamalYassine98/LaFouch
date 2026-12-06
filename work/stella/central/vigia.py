@@ -71,11 +71,11 @@ def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não
     except Exception: pass
 
 
-def maos_na_mesa(S, vence, log, para, teste=None):
+def maos_na_mesa(S, vence, log, para, teste=None, pedidos=None):
     """O APARELHO DO ARGUS NA MESA (Mesa parte 3): o mesmo aparelho.na_mesa das sessões, como ARGUS e com o crachá do vigia."""
     sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
     import aparelho
-    aparelho.na_mesa(S, vence, log, para, 'ARGUS', teste)
+    aparelho.na_mesa(S, vence, log, para, 'ARGUS', teste, pedidos)
 
 
 ENTREI = 'Entrei. Estou olhando a tela.'
@@ -105,7 +105,9 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     if abertura: _primeira(S, abertura)
     log('vigia: entrou na sala')
     para = threading.Event()
-    if maos and getattr(S, 'porta', None): threading.Thread(target=maos_na_mesa, args=(S, vence, log, para), daemon=True).start()   # a câmera dele na Reunião
+    import queue; pedidos = None
+    if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
+        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, vence, log, para, None, pedidos), daemon=True).start()
     threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
     n = 0
     while time.time() < vence:
@@ -120,6 +122,10 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
                 if rp.get('texto'): S.fala(rp['texto'][:500])
                 else: S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
+                if rp.get('acao') and pedidos is not None:   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
+                    volta = queue.Queue(); pedidos.put((rp['acao'], volta))
+                    try: S.fala(('Feito: %s.' % volta.get(timeout=20))[:500])
+                    except queue.Empty: S.fala('Tentei, senhor, mas as minhas mãos não responderam a tempo.')
                 with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': tela, 'textos': tx, 'argus': rp.get('texto'), 'degrau': rp.get('degrau'), 'caminho': rp.get('caminho')}, ensure_ascii=False) + '\n')
             json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
             if troca and troca(): log('vigia: o PC voltou; a mesa passa a ele'); break   # depois de responder tudo o que já estava escrito

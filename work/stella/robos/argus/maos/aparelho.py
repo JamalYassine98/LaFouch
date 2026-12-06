@@ -78,7 +78,23 @@ class Aparelho:
         (self.b or self.ctx).close()
 
 
-def na_mesa(S, vence, log, para, quem='ARGUS', teste=None):
+# AS MÃOS DO ARGUS NO APARELHO DELE (dono 05/12 15:48: aparelho e mãos próprios — ele mexe no LaFouch Teste DELE, nunca no do dono;
+# 06/12 18:28: "combinamos dar braços a ele"). Um gesto por pedido, só o que se vê: tocar o botão/linha com aquele texto. Volta o que
+# aconteceu em palavras (a tela antes → depois), para o cérebro contar ao dono sem inventar.
+def faz(pg, o):
+    import re
+    alvo = str((o or {}).get('texto') or '').strip()
+    if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
+    antes = pg.evaluate("()=>__LF.S.view")
+    loc = pg.locator('button:visible, a:visible, [data-act]:visible, [role=button]:visible').filter(has_text=re.compile(re.escape(alvo), re.I))
+    if not loc.count(): return 'não achei "%s" na minha tela (%s)' % (alvo, antes)
+    try: loc.first.click(timeout=3000)
+    except Exception as e: return 'achei "%s", mas o toque falhou (%s)' % (alvo, type(e).__name__)
+    pg.wait_for_timeout(700); depois = pg.evaluate("()=>__LF.S.view")
+    return 'toquei em "%s": %s' % (alvo, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
+
+
+def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
     """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
     17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
     regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
@@ -95,6 +111,8 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None):
             A.abre(www); r = A.entra(S.codigo, quem); log('mãos: o aparelho de %s entrou na mesa (%s)' % (quem, r))
             C = camera.Camera(A.maos); ultimo, t_ult = None, 0
             while time.time() < vence and not para.is_set():
+                while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
+                    o, volta = pedidos.get(); volta.put(faz(A.pg, o)); C.mostra(forca=True)
                 agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
                 if agora != ultimo or time.time() - t_ult > 15:
                     if C.mostra(forca=True): ultimo, t_ult = agora, time.time()

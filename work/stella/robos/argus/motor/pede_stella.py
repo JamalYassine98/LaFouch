@@ -93,12 +93,17 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     p = ('%s\n\nVocê está %s. A tela que ele está vendo '
          'agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas, só com o que você sabe (a tela, a conversa e a sua ficha); quando não sabe, diga o que '
-         'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê e '
-         'conversar. O QUE AINDA NÃO FAZ: apertar botões, navegar no app, chamar ou acordar as sessões, ensinar. Se pedirem uma dessas, '
-         'diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA invente o motivo (permissão, comando, acesso). '
-         'Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: {"resposta": "…"}.'
+         'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
+         'conversar e TOCAR um botão no SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera na Reunião — nunca no '
+         'celular dele): para tocar, ponha na resposta "acao": {"faz": "toca", "texto": "<o texto visível do botão ou da linha>"} e diga '
+         'em "resposta" o que vai tocar. Um toque por mensagem. O QUE AINDA NÃO FAZ: chamar ou acordar as sessões, mudar o app de '
+         'verdade, ensinar. Se pedirem uma dessas, diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA '
+         'invente o motivo (permissão, comando, acesso). Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
+         '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}}.'
          ) % (_ficha(), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
     r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA)
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
-    return {'texto': t.strip()[:480] if t else None, 'degrau': r['degrau'], 'caminho': r['caminho']}
+    a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
+    a = a if isinstance(a, dict) and a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip() else None
+    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho']}
