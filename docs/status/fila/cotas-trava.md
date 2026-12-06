@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono (2 perguntas)
-work/esbocos/cotas/ESBOCO.md — trava das cotas da escada oficial (05/12 23:43).
+IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
+work/esbocos/cotas/ESBOCO.md
