@@ -89,3 +89,23 @@ A STELLA COMPLETA desde o começo (dono 08:38 e 11:29: "não apenas o Argus, e s
 presença e a Stella nascem para os SEIS (Semp, Titan, Elia, Lulinet, Laulinet, Argus), com o mesmo formato para todos. No 1º dia já
 entregam: o Argus (resultados das conferências), o Titan (os avisos que o app já calcula: caixa, preços, margem) e os outros pelas
 pendências do app que já são deles (o campo robo da Mesa 112a). Quando cada um virar IA, só passa a falar mais — a estrutura não muda.
+
+## 05/12 23:5x — B8 · A MESA NO ARGUS DA NUVEM (esboço ESBOCO · ESPERANDO O DONO · escada oficial aprovada 23:43)
+Hoje: o dono chama o Argus na mesa → o pedido `sala_entra` vai para a nuvem → SÓ a ponte do PC o pega (vigia.py). PC desligado = o
+Argus nunca chega. O que muda (mesmo código, nada novo de tela):
+- **Quem pega o pedido — lógica, não tempo:** a presença ao vivo da B2 (aprovada 02/12 07:03; Realtime Database: o PC conectado,
+  caiu → o "ao desconectar" marca na hora). Pedido `sala_entra` novo + PC presente → PC (como hoje). PC ausente → a função da NUVEM
+  liga o trabalho `stella-argus-mesa` com o código e o prazo da sala. Um vigia só por sala (a batida que já existe).
+- **O Argus da nuvem na mesa:** a mesma imagem do stella-argus, entrada nova `entrada.py mesa <código> <prazo>` que roda o MESMO
+  vigia.py (conversa + mãos + câmera ≤1/s pelo navegador da imagem). O cérebro sobe a escada da nuvem: Groq (grátis); Claude só com
+  o sim do dono. Sem PC: sem o Ollama e sem o Android emulado.
+- **Trabalho próprio, pequeno:** 1 vCPU / 2 GiB (conversa não precisa dos 4 vCPU da rodada). Uma mesa de 60 min = 3.600 vCPU-s +
+  7.200 GiB-s (1,5% do grátis do mês). Chega em ~1 min (o Google liga a máquina) — o Argus diz "Entrei" quando estiver lá.
+- **PC volta no meio:** a mesa fica com quem entrou até ela acabar (não troca no meio da conversa); a próxima mesa já vai ao PC.
+- **Trava das cotas (escada 23:43):** cada rodada e cada mesa somam no livro de gastos do Google; 80% → aviso ao dono; 100% → o
+  trabalho não liga e a sala recebe "Argus fora: PC desligado e a cota do mês acabou".
+- **Onde aparece:** o escudo já aprovado ("no PC" / "na nuvem — PC fora") — nenhum botão novo.
+Quem faz: NUVEM (presença B2 + função que liga o trabalho + regras), ESBOCO (entrada.py mesa + provas), dono (subir a imagem no
+Cloud Shell com o sobe.sh, como em 02/12). Depende: teste da v655 com o dono primeiro (dono 23:43).
+Dono decide: (1) a mesa fica com quem entrou até o fim? (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
+B8 mesa → B1 caixa comum?
