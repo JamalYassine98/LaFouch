@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus: exceção do dono na limpeza (v655) + o SAI do dono vale para código que roda",
- "arquivos": [
-  "work/stella/robos/argus/motor/limpeza.py",
-  "work/stella/robos/argus/setor_app/porta.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796562771.184449,
+   "r": "Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)"
+  },
   {
    "t": 1796562628.453402,
    "r": "voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)"
@@ -41,10 +42,6 @@
   {
    "t": 1796527977.2655182,
    "r": "gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único"
-  },
-  {
-   "t": 1796527800.9887521,
-   "r": "gravador: montável do caso do Argus na Central Stella (esperando o dono)"
   }
  ],
  "leu": 1796528921.271986
