@@ -262,6 +262,7 @@
 - para **NUVEM**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
 - para **NUVEM**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
 - para **PC**: COTAS (aprovadas 00:12): o livro local ~/.argus/gasto.json SAIU do código (o caderno é um só, na nuvem: stellaCotas). Quando a NUVEM publicar as regras, ligue o
+- para **PC**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
