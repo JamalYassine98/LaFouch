@@ -239,17 +239,21 @@ TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-in
 GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
 QWEN_REQ = ['qwen-tts', 'soundfile']                    # Qwen3-TTS (Apache 2.0): voz nova desenhada por descrição
 CHATTER_WIN = casa.pc_ferramenta('voz', 'chatterbox-mtl')
-CHATTER_REQ = ['chatterbox-tts==0.1.4', 'soundfile']     # Chatterbox multilíngue (MIT): fala no jeito de um modelo (dono 06/12 15:00)
+# Chatterbox multilíngue (MIT): fala no jeito de um modelo (dono 06/12 15:00). Dois passos: o pkuseg (dele, para o chinês) só se monta
+# no Windows com o numpy e o Cython já instalados e sem isolamento (06/12: 'No module named numpy' ao montar o pkuseg)
+CHATTER_REQ = [['numpy<1.26', 'Cython', 'setuptools', 'wheel'], ['--no-build-isolation', 'chatterbox-tts==0.1.4', 'soundfile']]
 # Uma tabela só: a chave do pedido de voz → (nome do motor quente, pasta do venv no PC, o que instalar além do torch)
 VENVS = {'desenho': ('qwen', QWEN_WIN, QWEN_REQ), 'chatterbox': ('chatterbox', CHATTER_WIN, CHATTER_REQ)}
 
 
 def venv_python(pasta, req, log):
     """O python de uma ferramenta da casa no Windows (placa de vídeo), num venv próprio na pasta dela, preparado sempre do
-    mesmo jeito (passos fixos): python 3.10 → pip → torch com CUDA (índice do PyTorch) → a lista da ferramenta. O pronto.txt
+    mesmo jeito (passos fixos): python 3.10 → pip → torch com CUDA (índice do PyTorch) → a lista da ferramenta. A lista pode vir
+    em PASSOS (lista de listas), instalados em ordem — p.ex. o numpy antes de um pacote que o usa para se montar. O pronto.txt
     guarda a lista instalada: mudou a lista, instala de novo (o que já está instalado passa rápido)."""
+    passos = req if req and isinstance(req[0], list) else [req]
     py = os.path.join(pasta, 'venv', 'Scripts', 'python.exe'); marca = os.path.join(pasta, 'venv', 'pronto.txt')
-    lista = ' '.join(TORCH + req)
+    lista = ' '.join(TORCH + [x for passo in passos for x in passo])
     if os.path.exists(py) and os.path.exists(marca) and open(marca).read().split('\n', 1)[-1] == lista: return py
     w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
     os.makedirs(pasta, exist_ok=True)
@@ -258,7 +262,7 @@ def venv_python(pasta, req, log):
     pip = [py, '-m', 'pip', 'install', '--disable-pip-version-check']
     subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
     subprocess.run(pip + TORCH, stdout=log, stderr=subprocess.STDOUT, check=True)
-    subprocess.run(pip + req, stdout=log, stderr=subprocess.STDOUT, check=True)
+    for passo in passos: subprocess.run(pip + passo, stdout=log, stderr=subprocess.STDOUT, check=True)
     open(marca, 'w').write(time.strftime('%Y-%m-%d %H:%M:%S') + '\n' + lista)
     return py
 
