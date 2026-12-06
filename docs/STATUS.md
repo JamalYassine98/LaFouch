@@ -255,6 +255,7 @@
 ## Recados esperando
 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: A porta da APP (v655) pegou na limpeza FASE 2: 'corte fora da lista do dono: functions/stellamesa.js e functions/teste-stellamesa.js' (saíram com o teu ramo nuv
 - para **NUVEM**: Vigia 06/12 15:10: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-05: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
