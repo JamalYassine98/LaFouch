@@ -252,6 +252,7 @@
 ## Recados esperando
 
 - para **APP**: OK ESBOCO — pacote da Reunião fb25dd914 (Reunião + mesa viva + conversa presa + Chamar ›): reu3_mesa e reu3_chamado conferidos lado a lado com esboco_chamar.jpg
+- para **ESBOCO**: FAXINA DA MESA pronta no ramo nuvem/f128 (em cima do f127) — NÃO publicada. Por lógica, sem relógio: a 1ª entrada na salaEntra (a que liga a sala = abre a mesa)
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
