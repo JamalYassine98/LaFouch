@@ -21,6 +21,7 @@
 |---|---|---|
 | APP | recados ESBOCO 09:04–09:15: leitura dos casos, tema claro sai, opção A, nome do sino, os dois voltar | src/89b-sala-argus-escritorio.js, src/90-navegacao-dashboard.js, src/99c-navegacao-s435.js, docs/FALTA-APROVAR-15-11.md |
 | NUVEM | github-publica pode usar a conta stella-nuvem (teste) + run 47612360562 + juntar main | tools/configura-publicar-nuvem.sh |
+| PC | cotas no plantão + juntar pc/b2-presenca ao main + aviso lf_boas do Android emulado | work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 

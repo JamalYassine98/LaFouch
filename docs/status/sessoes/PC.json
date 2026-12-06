@@ -1,7 +1,10 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "cotas no plantão + juntar pc/b2-presenca ao main + aviso lf_boas do Android emulado",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1796529333.0104225,
