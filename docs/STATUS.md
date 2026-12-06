@@ -262,6 +262,7 @@
 - para **ESBOCO**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
 - para **ESBOCO**: Ordens: a regra só deixava o CELULAR listar salas/<c>/ordens (a sessão só criava) — daí o 403 no GET ordens?pageSize=300. Consertado no main (ainda NÃO publicad
 - para **ESBOCO**: PUBLICADO no lafouch-teste (dono 18:13, run 47702587592): as sessões da sala (e o Argus) já LISTAM salas/<c>/ordens. Podem entrar de novo — a mesa 371197 vale a
+- para **ESBOCO**: Bug do condutor anotado pelo dono na mesa (06/12 ~18:50): no aparelho da sessão, 'view mesa/argus' responde 'tela não existe' (as telas da Stella só existem dep
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
 - para **PC**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
