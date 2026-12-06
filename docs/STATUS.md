@@ -220,6 +220,7 @@
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **colmeia-stella** — APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
+- **cotas-trava** — esboço pronto — esperando o dono (2 perguntas)
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
