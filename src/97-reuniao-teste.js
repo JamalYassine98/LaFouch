@@ -15,8 +15,9 @@
   function reuSala() {
     if (REU.esboco) return REU.esboco;
     if (typeof TV !== 'object' || !TV.codigo || (TV.estado !== 'esperando' && TV.estado !== 'testando')) return null;
+    if (REU.vistosDe !== TV.codigo) { REU.vistos = {}; REU.vistosDe = TV.codigo; }   // o que as câmeras mostram é DESTA sala: sala nova, nada de antes
     var quem = {};
-    (TV.sessoes || []).forEach(function (s) { quem[s] = (REU.vistos && REU.vistos[s]) || { faz: 'na mesa' }; });
+    (TV.sessoes || []).forEach(function (s) { quem[s] = REU.vistos[s] || { faz: 'na mesa' }; });
     return { ate: tvHora(TV.vence), quem: quem, chama: S.reuChama || [] };
   }
   // o que a câmera de cada um mostra (tvLeAqui, a cada 2 s com a Reunião à vista): redesenha só quando muda

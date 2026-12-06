@@ -248,21 +248,40 @@
     }).catch(function () {}).then(function () { tvOcupado = false; });
   }
   // as câmeras: o documento "aqui" de cada um; a foto só é baixada quando mudou (em) — com o login do dono (a imagem precisa dele)
-  var TV_FOTOS = {};
+  // As fotos são DA SALA (ESBOCO 06/12 19:15: a câmera mostrava a foto da mesa anterior como se fosse ao vivo): guardadas pelo código;
+  // sala nova = todas as velhas saem (e a memória delas é solta). Quem está na mesa sem o documento "aqui" fica com a câmera apagada.
+  var TV_FOTOS = { cod: '', por: {} };
+  function tvFotosDa(cod) {
+    if (TV_FOTOS.cod !== cod) {
+      Object.keys(TV_FOTOS.por).forEach(function (s) { if (TV_FOTOS.por[s].url) URL.revokeObjectURL(TV_FOTOS.por[s].url); });
+      TV_FOTOS = { cod: cod, por: {} };
+    }
+    return TV_FOTOS.por;
+  }
   function tvLeAqui(cod) {
     tvPede('GET', TV_DOC() + '/salas/' + cod + '/aqui?pageSize=20').then(function (j) {
+      if (cod !== TV.codigo) return;
+      var FOTOS = tvFotosDa(cod), com = {};
       ((j && j.documents) || []).forEach(function (x) {
         var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); });
-        var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0 || cod !== TV.codigo) return;
-        var v = { faz: o.faz || 'na mesa', tela: o.tela || '', ponteiro: { x: +o.x || 50, y: +o.y || 50 } }, ja = TV_FOTOS[ses];
+        var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0) return;
+        com[ses] = true;
+        var v = { faz: o.faz || 'na mesa', tela: o.tela || '', ponteiro: { x: +o.x || 50, y: +o.y || 50 } }, ja = FOTOS[ses];
         if (ja && ja.em === o.em) { v.foto = ja.url; return reuVe(ses, v); }
         if (!o.foto || o.foto !== 'salas/' + cod + '/aqui/' + ses + '.jpg') return reuVe(ses, v);
         relConta().then(function (c) {
           return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(o.foto) + '?alt=media', { headers: { Authorization: 'Firebase ' + c.tok } });
         }).then(function (r) { if (!r.ok) throw new Error('foto'); return r.blob(); }).then(function (b) {
+          if (cod !== TV.codigo) return;   // a sala trocou enquanto a foto vinha: ela é da sala velha
           if (ja && ja.url) URL.revokeObjectURL(ja.url);
-          TV_FOTOS[ses] = { em: o.em, url: URL.createObjectURL(b) }; v.foto = TV_FOTOS[ses].url; reuVe(ses, v);
+          FOTOS[ses] = { em: o.em, url: URL.createObjectURL(b) }; v.foto = FOTOS[ses].url; reuVe(ses, v);
         }).catch(function () { reuVe(ses, v); });
+      });
+      // na mesa, mas sem o "aqui" nesta sala: câmera apagada (nunca a foto de antes)
+      (TV.sessoes || []).forEach(function (ses) {
+        if (com[ses]) return;
+        if (FOTOS[ses]) { URL.revokeObjectURL(FOTOS[ses].url); delete FOTOS[ses]; }
+        reuVe(ses, { faz: 'na mesa' });
       });
     }).catch(function () {});
   }
@@ -369,5 +388,5 @@
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
     };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; } // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; window.__tvAnda = tvAnda; } // provas e fotos: mostram cada estado sem a nuvem
   });

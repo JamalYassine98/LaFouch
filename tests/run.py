@@ -2595,6 +2595,37 @@ async def main():
             print(('  ok  ' if vs_ok else ' FALHA ') + 'a visita: câmera aberta (Reunião e escritório do Argus) = a tela da pessoa no celular inteiro, sem topo/barra/faixa, com a pílula "‹"')
             if not vs_ok: falhas.append('a visita'); print('        veio', vs_reu, vs_esc, er5[:2])
 
+            # 06/12 (ESBOCO 19:15, foto do dono) · A CÂMERA NUNCA MOSTRA A FOTO DA MESA ANTERIOR: as fotos são guardadas pelo código da
+            # sala e saem na troca; na mesa nova, sem o documento "aqui" da sessão, a câmera fica apagada
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+            JPG = base64.b64decode('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=')
+            async def nuvem_fv(route, *_):
+                u = route.request.url
+                if 'accounts:signUp' in u or 'securetoken' in u: return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'localId': 'u', 'idToken': 't', 'refreshToken': 'r', 'expiresIn': '3600', 'id_token': 't'}))
+                if 'firebasestorage' in u: return await route.fulfill(status=200, content_type='image/jpeg', body=JPG)
+                m = re.search(r'/salas/(\d{6})(/aqui)?(\?|$)', u)
+                if m and m.group(2):
+                    docs = [{'name': 'x/salas/%s/aqui/ARGUS' % m.group(1), 'fields': {'faz': {'stringValue': 'na mesa'}, 'tela': {'stringValue': 'Ajustes'}, 'em': {'stringValue': '1'}, 'foto': {'stringValue': 'salas/%s/aqui/ARGUS.jpg' % m.group(1)}}}] if m.group(1) == '111111' else []
+                    return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'documents': docs}))
+                if m: return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'fields': {'estado': {'stringValue': 'esperando'}, 'sessoes': {'mapValue': {'fields': {'ARGUS': {'integerValue': '1'}}}}}}))
+                await route.fulfill(status=200, content_type='application/json', body='{}')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), nuvem_fv)
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page(); er6 = []; pr.on('pageerror', lambda e: er6.append(str(e)))
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
+            FOTO = "() => { const r = window.__LF.S.view; return [r, document.querySelectorAll('#v-reuniao img[src^=\"blob:\"]').length]; }"
+            await pr.evaluate("() => { window.__tvEsboco({ estado: 'esperando', codigo: '111111', vence: Date.now() + 3e6 }); window.__LF.setView('reuniao'); window.__tvAnda(); }")
+            await pr.wait_for_timeout(5500); fv_a = await pr.evaluate(FOTO)
+            await pr.evaluate("() => { window.__tvEsboco({ estado: 'esperando', codigo: '222222', vence: Date.now() + 3e6 }); window.__LF.render(); }")
+            fv_b0 = await pr.evaluate(FOTO)
+            await pr.wait_for_timeout(5000); fv_b = await pr.evaluate(FOTO)
+            await ctx_r.close(); await bt.close()
+            fv_ok = fv_a == ['reuniao', 1] and fv_b0 == ['reuniao', 0] and fv_b == ['reuniao', 0] and not er6
+            total += 1
+            print(('  ok  ' if fv_ok else ' FALHA ') + 'a câmera nunca mostra a foto da mesa anterior: sala nova esvazia as fotos; sem o "aqui" a câmera fica apagada')
+            if not fv_ok: falhas.append('foto da mesa anterior'); print('        veio', fv_a, fv_b0, fv_b, er6[:2])
+
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
             # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).
