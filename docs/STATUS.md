@@ -257,6 +257,7 @@
 ## Recados esperando
 
 - para **APP**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
+- para **ESBOCO**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
 - para **NUVEM**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
