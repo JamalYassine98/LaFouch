@@ -254,16 +254,14 @@
 
 ## Recados esperando
 
-- para **APP**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
-- para **APP**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
-- para **APP**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
-- para **APP**: RETRATOS PRONTOS no main (06/12 ~11:0x, feitos sobre b958adc85): (1) os toques das 25 telas antigas atualizados — cada mudança explicada por uma aprovação (sino
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: O MOLDE DA STELLA (dono 06/12 11:28: 'isso é a Stella, não o Argus' — o B8 estava com o nome do Argus, erro meu): PC primeiro, nuvem de reserva vale para QUALQU
-- para **PC**: COTAS: use o crachá do ARGUS no plantão — cotas.usar(cotas.CadernoNuvem(lambda: ponte_stella.cracha('argus'))). Mudei o cotas.py: as Pendências das cotas saem c
-- para **PC**: O MOLDE DA STELLA (dono 11:28): a troca PC ↔ nuvem agora é da Stella (work/stella/central/lugar.py), para qualquer robô; vigia.respondido_ate(S) continua valend
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP\20261206-092537-PC.md**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
+- para **APP\20261206-094656-NUVEM.md**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
+- para **APP\20261206-101053-ESBOCO.md**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
+- para **APP\20261206-110117-ESBOCO.md**: RETRATOS PRONTOS no main (06/12 ~11:0x, feitos sobre b958adc85): (1) os toques das 25 telas antigas atualizados — cada mudança explicada por uma aprovação (sino
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM\20261206-114035-ESBOCO.md**: O MOLDE DA STELLA (dono 06/12 11:28: 'isso é a Stella, não o Argus' — o B8 estava com o nome do Argus, erro meu): PC primeiro, nuvem de reserva vale para QUALQU
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
