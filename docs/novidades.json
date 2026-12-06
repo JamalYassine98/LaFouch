@@ -1,7 +1,7 @@
 {
- "nome": "5.73.0",
+ "nome": "5.74.0",
  "notas": [
-  "Ajustes › Ligar laboratório (antes \"Testar com o Claude\"): ao ligar, o Argus entra sozinho na sala e responde no chat."
+  "Início › Reunião: a mesa ao vivo com a câmera de cada sessão; quem ainda não entrou tem \"Chamar ›\", que copia o chamado e abre a conversa daquela sessão."
  ],
- "build": 654
+ "build": 655
 }
