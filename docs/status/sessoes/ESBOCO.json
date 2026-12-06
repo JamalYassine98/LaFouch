@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "B8: imagem leve da mesa + conserto do sobe.sh",
+ "arquivos": [
+  "work/stella/robos/argus/nuvem/"
+ ],
  "ultimas": [
   {
    "t": 1796526027.8156662,
