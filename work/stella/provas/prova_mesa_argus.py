@@ -1,6 +1,7 @@
 # PROVA · o Argus na mesa pelo VIGIA do PC (central/vigia.maos_na_mesa): o dono abre a mesa no celular; o vigia (com o crachá que a
 # porta lhe deu) abre o aparelho do Argus, que entra com A MESMA porta (sem 2ª geração) e a câmera dele chega à Reunião do dono.
 import base64, json, os, re, sys, time
+QUEM = (sys.argv[1] if len(sys.argv) > 1 else 'ARGUS').upper()   # ARGUS (o vigia) ou uma sessão (Reunião parte 2: o aparelho de cada sessão)
 from urllib.parse import unquote, urlparse, parse_qs
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/robos/argus/motor'); sys.path.insert(0, L + '/work/stella/robos/argus/maos'); sys.path.insert(0, L + '/work/kit')
@@ -14,7 +15,7 @@ N = {'sala': None, 'aqui': {}, 'fotos': {}, 'escritas': []}
 DOCS = re.compile(r'/documents/salas/(\d{6})(/aqui(?:/([A-Z]+))?)?(?:[?:].*)?$')
 def nuvem(r):
     u, m = r.request.url, r.request.method
-    if u.endswith('/salaEntra'): return r.fulfill(json={'ok': True, 'sala': N['sala'], 'sessao': 'ARGUS', 'vence': int(time.time() * 1000) + 3600000, 'uid': 'sala-ARGUS', 'token': 'cracha'})
+    if u.endswith('/salaEntra'): return r.fulfill(json={'ok': True, 'sala': N['sala'], 'sessao': QUEM, 'vence': int(time.time() * 1000) + 3600000, 'uid': 'sala-' + QUEM, 'token': 'cracha'})
     if 'identitytoolkit' in u or 'securetoken' in u: return r.fulfill(json={'idToken': 't', 'id_token': 't', 'refreshToken': 'rt', 'refresh_token': 'rt', 'expiresIn': '3600', 'expires_in': '3600', 'localId': 'dono', 'user_id': 'dono'})
     if 'firebasestorage' in u:
         if m == 'POST':
@@ -28,7 +29,7 @@ def nuvem(r):
         d = DOCS.search(u)
         if not d or d.group(1) != N['sala']: return r.fulfill(status=404, body='')
         if not d.group(2):   # a sala: ligada, com o Argus na mesa
-            return r.fulfill(json={'name': 'x/salas/' + N['sala'], 'fields': {'estado': {'stringValue': 'ligada'}, 'sessoes': {'mapValue': {'fields': {'ARGUS': {'integerValue': '1'}}}}}})
+            return r.fulfill(json={'name': 'x/salas/' + N['sala'], 'fields': {'estado': {'stringValue': 'ligada'}, 'sessoes': {'mapValue': {'fields': {QUEM: {'integerValue': '1'}}}}}})
         if m == 'PATCH':
             N['escritas'].append(d.group(3)); N['aqui'][d.group(3)] = json.loads(r.request.post_data)['fields']; return r.fulfill(json={})
         return r.fulfill(json={'documents': [{'name': 'x/salas/%s/aqui/%s' % (N['sala'], k), 'fields': v} for k, v in N['aqui'].items()]})
@@ -57,19 +58,22 @@ with sync_playwright() as pw:
     dono.click('[data-act=reuAbre]'); dono.wait_for_timeout(500); dono.click('#reuAbrir'); dono.wait_for_timeout(1500)
     caso('o dono abriu a mesa (sala %s)' % N['sala'], bool(N['sala']))
     class Sala: pass
-    S = Sala(); S.codigo = N['sala']; S.porta = {'ok': True, 'sala': N['sala'], 'sessao': 'ARGUS', 'vence': int(time.time() * 1000) + 3600000, 'uid': 'sala-ARGUS', 'token': 'cracha-do-vigia'}
+    S = Sala(); S.codigo = N['sala']; S.porta = {'ok': True, 'sala': N['sala'], 'sessao': QUEM, 'vence': int(time.time() * 1000) + 3600000, 'uid': 'sala-' + QUEM, 'token': 'cracha-do-vigia'}
     para = threading.Event()
-    th = threading.Thread(target=vigia.maos_na_mesa, args=(S, time.time() + 300, LOG.append, para, {'pasta': W, 'rotas': rotas}), daemon=True); th.start()
+    import aparelho
+    alvo, args = (vigia.maos_na_mesa, (S, time.time() + 300, LOG.append, para, {'pasta': W, 'rotas': rotas})) if QUEM == 'ARGUS' else \
+        (aparelho.na_mesa, (S, time.time() + 300, LOG.append, para, QUEM, {'pasta': W, 'rotas': rotas}))
+    th = threading.Thread(target=alvo, args=args, daemon=True); th.start()
     t0 = time.time()
-    while time.time() - t0 < 60 and 'ARGUS' not in N['aqui']: dono.wait_for_timeout(500)
-    caso('o aparelho do Argus entrou e a câmera mandou a tela (%.1f s)' % (time.time() - t0), 'ARGUS' in N['aqui'])
+    while time.time() - t0 < 60 and QUEM not in N['aqui']: dono.wait_for_timeout(500)
+    caso('o aparelho de %s entrou e a câmera mandou a tela (%.1f s)' % (QUEM, time.time() - t0), QUEM in N['aqui'])
     caso('entrou com o MESMO crachá do vigia (nenhuma 2ª geração): %s' % PORTAS, PORTAS == ['cracha-do-vigia'])
-    try: dono.wait_for_function("()=>{const i=[...document.querySelectorAll('.reuCam img')];return i.length&&i[0].complete&&i[0].naturalWidth>0}", timeout=15000); viu = True
+    try: dono.wait_for_function("()=>{return [...document.querySelectorAll('.reuCam img')].some(i=>i.complete&&i.naturalWidth>0)}", timeout=15000); viu = True
     except Exception: viu = False
-    caso('o DONO vê a tela do Argus na Reunião', viu)
+    caso('o DONO vê a tela de %s na Reunião' % QUEM, viu)
     n = len(N['escritas']); dono.wait_for_timeout(4000)
     caso('parado, a câmera não fica mandando (%d envios em 4 s)' % (len(N['escritas']) - n), len(N['escritas']) - n <= 1)
     para.set(); th.join(30)
-    caso('o vigia manda parar: o aparelho sai da mesa', not th.is_alive() and any('saiu da mesa' in x for x in LOG))
-    dono.screenshot(path='/tmp/prova_mesa_argus.png'); bd.close()
+    caso('mandou parar: o aparelho sai da mesa', not th.is_alive() and any('saiu da mesa' in x for x in LOG))
+    dono.screenshot(path='/tmp/prova_mesa_%s.png' % QUEM.lower()); bd.close()
 print('\n'.join(casos)); print('%d/%d' % (ok, len(casos))); print(LOG[-3:]); sys.exit(0 if ok == len(casos) else 1)

@@ -41,7 +41,7 @@ def baixa():
 
 
 class Aparelho:
-    """abre(www) → o app rodando; entra(código) → na mesa como ARGUS e pede a sincronização. self.maos = as mãos nele."""
+    """abre(www) → o app rodando; entra(código, quem) → na mesa como quem (ARGUS ou a sessão) e pede a sincronização. self.maos = as mãos."""
     def __init__(self, pw, perfil=None):
         import sim, aparelhos
         self.pw, self.barrados = pw, []
@@ -68,11 +68,37 @@ class Aparelho:
         faixa = self.pg.evaluate("()=>{const f=document.getElementById('canalFaixa');return location.hostname+'|'+(f?f.textContent:'')}")
         if not faixa.startswith('lafouch-teste|TESTE'): raise SystemExit('o aparelho do Argus abriu um app que não é o Teste (%s)' % faixa)
 
-    def entra(self, codigo):
+    def entra(self, codigo, quem='ARGUS'):
         if not re.fullmatch(r'[0-9]{6}', str(codigo)): raise SystemExit('código da sala estranho')
-        r = self.pg.evaluate("c=>window.__lfMesa.entra(c,'ARGUS').then(()=>'ok',e=>'erro: '+e.message)", str(codigo))
+        r = self.pg.evaluate("a=>window.__lfMesa.entra(a[0],a[1]).then(()=>'ok',e=>'erro: '+e.message)", [str(codigo), quem])
         if r != 'ok': return r
         return self.pg.evaluate("()=>Promise.resolve(window.__lfMesa.sincroniza()).then(()=>'pediu',e=>'erro: '+(e&&e.message))")
 
     def fecha(self):
         (self.b or self.ctx).close()
+
+
+def na_mesa(S, vence, log, para, quem='ARGUS', teste=None):
+    """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
+    17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
+    regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
+    15 s parada). Roda até a sala acabar ou para.is_set(); acabou o turno da sessão = a câmera fica na última foto ("parado = mais
+    apagado", 04/12 01:43). teste = {'pasta': www já baixado, 'rotas': função(contexto)} (as provas)."""
+    import time, camera
+    from playwright.sync_api import sync_playwright
+    try:
+        www = (teste or {}).get('pasta') or baixa()[0]
+        with sync_playwright() as pw:
+            A = Aparelho(pw, perfil=None if teste else os.path.join(PASTA, 'perfil' if quem == 'ARGUS' else 'perfil-' + quem.lower()))
+            A.ctx.route('**/salaEntra', lambda r: r.fulfill(json=S.porta))   # a mesma porta da sala (nada de 2ª geração)
+            if teste and teste.get('rotas'): teste['rotas'](A.ctx)
+            A.abre(www); r = A.entra(S.codigo, quem); log('mãos: o aparelho de %s entrou na mesa (%s)' % (quem, r))
+            C = camera.Camera(A.maos); ultimo, t_ult = None, 0
+            while time.time() < vence and not para.is_set():
+                agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
+                if agora != ultimo or time.time() - t_ult > 15:
+                    if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
+                para.wait(1)
+            A.fecha()
+    except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
+    log('mãos: o aparelho de %s saiu da mesa' % quem)
