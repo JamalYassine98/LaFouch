@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
 
 ## Fila
 
