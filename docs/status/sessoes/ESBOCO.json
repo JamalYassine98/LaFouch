@@ -1,8 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "Mesa parte 3: medir as mãos do Argus (hoje × aparelho dele)",
+ "agora": "limpeza do acordar automático (porteiro) — encerrado",
  "arquivos": [
-  "work/esbocos/reuniao"
+  "work/esbocos/mesa-compartilhada/CHAMAR.md",
+  "docs/APP-MAPA.md"
  ],
  "ultimas": [
   {
@@ -46,5 +47,5 @@
    "r": "Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono."
   }
  ],
- "leu": 1796513334.7328396
+ "leu": 1796515310.007195
 }
