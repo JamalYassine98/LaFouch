@@ -152,14 +152,14 @@
           c.innerHTML = '<div class="col esbJn"><button type="button" class="esbVolta" id="esbVo">‹ Decidir</button>' +
             '<textarea class="in" id="esbTx" rows="4" placeholder="O que mudar? Ex.: o título mais perto da foto"></textarea><button type="button" class="go" id="esbEnvia">Enviar</button></div>';
           c.querySelector('#esbVo').onclick = decidir;
-          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; reuGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado'); };
+          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; reuGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado', 'ok'); };
         };
         decidir();
       } });
   };
   function reuAprova(e) {
     reuGrava({ id: e.id, aprovado: Date.now() });
-    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { reuGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita'); } });
+    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { reuGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita', 'ok'); } });
   }
   // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a NUVEM
   function reuGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }

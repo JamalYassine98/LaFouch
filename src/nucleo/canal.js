@@ -20,7 +20,7 @@
     : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
   CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
-  CANAL.diagnostico = NUVEM_TESTE;
+  CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
     var canalFaixa = function () {

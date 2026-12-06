@@ -139,7 +139,7 @@
     try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var v = function () { R.bat = !b.charging && b.level < 0.15; }; v(); b.addEventListener('levelchange', v); b.addEventListener('chargingchange', v); }).catch(function () {}); } catch (e) {}
     function aparelho() {
       var c = navigator.connection || {};
-      return { v: APP_BUILD, canal: CANAL.nome, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
+      return { v: APP_BUILD, canal: CANAL.diagnostico.canal, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
     }
     // o pacote dos últimos minutos: o aparelho + o anel (cortando do mais velho até caber)
     function pacote() {
@@ -178,7 +178,7 @@
           if (!id) return;
           var s = function (v) { return { stringValue: v }; };
           return commit(c, {
-            update: { name: doc + id, fields: { canal: s(CANAL.nome), v: s(corta(APP_BUILD, 20)), tipo: s(tipo), tela: s(tela), acao: s(acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), registro: s(pac), vezes: { integerValue: '1' }, foto: { booleanValue: false } } },
+            update: { name: doc + id, fields: { canal: s(CANAL.diagnostico.canal), v: s(corta(APP_BUILD, 20)), tipo: s(tipo), tela: s(tela), acao: s(acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), registro: s(pac), vezes: { integerValue: '1' }, foto: { booleanValue: false } } },
             currentDocument: { exists: false },
             updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
           });

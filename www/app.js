@@ -21,7 +21,7 @@
     : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
   CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
-  CANAL.diagnostico = NUVEM_TESTE;
+  CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
     var canalFaixa = function () {
@@ -325,7 +325,7 @@
     try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var v = function () { R.bat = !b.charging && b.level < 0.15; }; v(); b.addEventListener('levelchange', v); b.addEventListener('chargingchange', v); }).catch(function () {}); } catch (e) {}
     function aparelho() {
       var c = navigator.connection || {};
-      return { v: APP_BUILD, canal: CANAL.nome, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
+      return { v: APP_BUILD, canal: CANAL.diagnostico.canal, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
     }
     // o pacote dos últimos minutos: o aparelho + o anel (cortando do mais velho até caber)
     function pacote() {
@@ -364,7 +364,7 @@
           if (!id) return;
           var s = function (v) { return { stringValue: v }; };
           return commit(c, {
-            update: { name: doc + id, fields: { canal: s(CANAL.nome), v: s(corta(APP_BUILD, 20)), tipo: s(tipo), tela: s(tela), acao: s(acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), registro: s(pac), vezes: { integerValue: '1' }, foto: { booleanValue: false } } },
+            update: { name: doc + id, fields: { canal: s(CANAL.diagnostico.canal), v: s(corta(APP_BUILD, 20)), tipo: s(tipo), tela: s(tela), acao: s(acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), registro: s(pac), vezes: { integerValue: '1' }, foto: { booleanValue: false } } },
             currentDocument: { exists: false },
             updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
           });
@@ -37215,7 +37215,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     });
     // TOCAR FORA = um toque que COMEÇA e termina fora (no fundo). A janela que abre ao SOLTAR o dedo (as linhas de Ajustes abrem no
     // pointerup, por causa do arrastar para reordenar) recebia o "clique" automático do mesmo toque já em cima do fundo e fechava na
-    // hora (dono 03/12 21:43, "Testar com o Claude"). Vale para toda janela, num lugar só.
+    // hora (dono 03/12 21:43, a janela do laboratório). Vale para toda janela, num lugar só.
     var bkToque = false;
     bk.addEventListener('pointerdown', function (e) { bkToque = e.target === bk; });
     bk.onclick = function (e) { var foi = bkToque; bkToque = false; if (foi && e.target === bk) api.fecha(); };
@@ -42065,14 +42065,14 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
           c.innerHTML = '<div class="col esbJn"><button type="button" class="esbVolta" id="esbVo">‹ Decidir</button>' +
             '<textarea class="in" id="esbTx" rows="4" placeholder="O que mudar? Ex.: o título mais perto da foto"></textarea><button type="button" class="go" id="esbEnvia">Enviar</button></div>';
           c.querySelector('#esbVo').onclick = decidir;
-          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; reuGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado'); };
+          c.querySelector('#esbEnvia').onclick = function () { var t = c.querySelector('#esbTx').value.trim(); if (!t) return; reuGrava({ id: e.id, ajuste: t, ts: Date.now() }); api.fecha(); lfToast('Pedido enviado', 'ok'); };
         };
         decidir();
       } });
   };
   function reuAprova(e) {
     reuGrava({ id: e.id, aprovado: Date.now() });
-    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { reuGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita'); } });
+    lfToast('Esboço aprovado', 'ok', { t: 'Desfazer', fn: function () { reuGrava({ id: e.id, desfeito: Date.now() }); lfToast('Aprovação desfeita', 'ok'); } });
   }
   // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a NUVEM
   function reuGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }

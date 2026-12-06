@@ -399,12 +399,14 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox'], env=LETRAS_ENV) if exe else await p.chromium.launch(args=['--no-sandbox'], env=LETRAS_ENV)
 
-            async def pagina(scheme='dark', url='#test', ctx=None, tudo=True, relogio=False, fam=False):
+            async def pagina(scheme='dark', url='#test', ctx=None, tudo=True, relogio=False, fam=False, data=None):
                 ctx = ctx or await b.new_context(viewport={'width': 420, 'height': 900}, color_scheme=scheme, service_workers='block')
                 await ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
                 await ctx.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")  # sem a abertura com logo (ela cobre a tela por 4 s)
                 # madrugada (antes das 9h): os dados de exemplo "de algumas horas atrás" caem no dia anterior e quebram testes de "hoje"; o relógio da página pula para 14h
                 if relogio: await ctx.add_init_script("(function(){var R=Date,d=new R(),off=0;if(d.getHours()<9){var t=new R(d);t.setHours(14,0,0,0);off=t-d;}if(!off)return;function D(){if(!arguments.length)return new R(R.now()+off);var a=[null].concat([].slice.call(arguments));return new (Function.prototype.bind.apply(R,a))();}D.prototype=R.prototype;D.now=function(){return R.now()+off};D.UTC=R.UTC;D.parse=R.parse;window.Date=D;})()")
+                # data = o relógio da página parado no dia dos dados de exemplo do teste (o que depende de "há quantos dias" não envelhece)
+                if data: await ctx.add_init_script("(function(){var R=Date,off=new R('%s').getTime()-R.now();function D(){if(!arguments.length)return new R(R.now()+off);return new (Function.prototype.bind.apply(R,[null].concat([].slice.call(arguments))))()}D.prototype=R.prototype;D.now=function(){return R.now()+off};D.UTC=R.UTC;D.parse=R.parse;window.Date=D})()" % data)
                 pg = await ctx.new_page()
                 pg.erros = []
                 pg.on('pageerror', lambda e: pg.erros.append(str(e)))
@@ -2435,7 +2437,7 @@ async def main():
                 f0 = cria[0] if cria else {}; campos = sorted((f0.get('update') or {}).get('fields', {}).keys())
                 try: reg = json.loads(f0['update']['fields']['registro']['stringValue'])
                 except Exception: reg = {}
-                igual = [w for w in cria if 'quebrou igual' in w['update']['fields']['erro']['stringValue']]
+                mesmo = [w for w in cria if 'quebrou igual' in w['update']['fields']['erro']['stringValue']]
                 ok = (len(cria) == 20 and len(set(ids)) == 20 and all(re.match(r'^uidT_(%d|%d)_(1?[0-9])$' % (hora, hora + 1), i) for i in ids)
                       and all(w['update']['name'].startswith('projects/lafouch-teste/') for w in ws)
                       and all('key=AIzaSyDifvgzl' in u for u, d in rel_res[host] if 'accounts:' in u)
@@ -2443,7 +2445,7 @@ async def main():
                       and campos == ['acao', 'aparelho', 'canal', 'erro', 'foto', 'pilha', 'registro', 'tela', 'tipo', 'v', 'vezes']
                       and f0['update']['fields']['canal'] == {'stringValue': canal} and f0['update']['fields']['tipo'] == {'stringValue': 'erro'}
                       and f0.get('updateTransforms') == [{'fieldPath': 'ts', 'setToServerValue': 'REQUEST_TIME'}]
-                      and len(igual) == 1 and len(soma) == 1 and soma[0]['update']['name'] == igual[0]['update']['name']
+                      and len(mesmo) == 1 and len(soma) == 1 and soma[0]['update']['name'] == mesmo[0]['update']['name']
                       and soma[0].get('updateTransforms') == [{'fieldPath': 'vezes', 'increment': {'integerValue': '1'}}]
                       and reg.get('aparelho', {}).get('canal') == canal and any(x.get('k') == 'toque' and x.get('a') == 'gvProva' for x in reg.get('anel', []))
                       and 'Maria' not in json.dumps([d for u, d in rel_res[host]]))
@@ -2477,44 +2479,31 @@ async def main():
             total += 1
             print(('  ok  ' if tv_ok else ' FALHA ') + 'teste ao vivo: a nuvem recusou ≠ sem internet (frase honesta, com o motivo e o código) e o mesmo "Novo código" nos dois')
             if not tv_ok: falhas.append('teste ao vivo: recusa × sem internet'); print('        veio', tv_res)
-            # 03/12 21:43 (aparelho do dono): a janela "Testar com o Claude" ABRIA E FECHAVA no mesmo toque — a linha de Ajustes abre no
-            # pointerup e o clique automático do mesmo toque caía no fundo da janela recém-aberta. Tocar fora = toque que COMEÇA no fundo
-            # (src/97-janela.js, toda janela). Prova com TOQUE DE VERDADE (touchscreen.tap, não ACT): aberta em 1 s e 3 s; tocar no fundo fecha.
-            # Junto (aprovado 21:59): o ícone de copiar ao lado do número (no eixo) copia a mensagem pronta e avisa "Copiado: cole para o Claude".
+            # 03/12 21:43 (aparelho do dono): a janela do laboratório ABRIA E FECHAVA no mesmo toque — a linha abria no pointerup e o
+            # clique automático do mesmo toque caía no fundo da janela recém-aberta. Tocar fora = toque que COMEÇA no fundo (src/97-janela.js,
+            # toda janela). Hoje a porta do laboratório é a Reunião › "Abrir mesa" (dono 05/12 17:57; o código e o copiar saíram: o dono não
+            # vê nem copia código). Prova com TOQUE DE VERDADE (touchscreen.tap, não ACT): aberta em 1 s e 3 s; tocar no fundo fecha.
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             ctx_r = await bt.new_context(viewport={'width': 407, 'height': 832}, has_touch=True, is_mobile=True, service_workers='block')
-            # http:// não é endereço seguro: a área de transferência do navegador some; o teste a imita (o app usa a mesma writeText)
-            await ctx_r.add_init_script("try{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.__cp=t;return Promise.resolve()}}})}catch(e){}")
-            async def pega3(route, *_):
-                if 'accounts:signUp' in route.request.url: await route.fulfill(status=200, content_type='application/json', body=json.dumps({'localId': 'uidT', 'idToken': 'tok', 'refreshToken': 'rt', 'expiresIn': '3600'}))
-                elif ':commit' in route.request.url: await route.fulfill(status=200, content_type='application/json', body='{}')
-                else: await route.fulfill(status=200, content_type='application/json', body=json.dumps({'fields': {'estado': {'stringValue': 'esperando'}}}))
-            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), pega3)
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
             await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
             pr = await ctx_r.new_page(); er3 = []; pr.on('pageerror', lambda e: er3.append(str(e)))
             await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
-            await pr.evaluate("() => { __LF.ACT.view('ajustes'); }"); await pr.wait_for_timeout(500)
-            cx = await pr.evaluate("() => { const r = document.querySelector('[data-k=tv]'); r.scrollIntoView({ block: 'center' }); const b = r.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")
-            await pr.wait_for_timeout(300); await pr.touchscreen.tap(cx[0], cx[1])
-            abre = []
-            for t in (1000, 2000):
-                await pr.wait_for_timeout(t); abre.append(await pr.evaluate("() => !!document.querySelector('.tvJn .tvCod')"))
-            eixo = await pr.evaluate("""() => { const j = document.querySelector('.tvJn'); if (!j || !j.querySelector('.tvCp')) return null; const n = j.querySelector('.tvCod'), c = j.querySelector('.tvCp'), p = n.closest('.tvCodL');
-                const a = n.getBoundingClientRect(), b = c.getBoundingClientRect(), q = p.getBoundingClientRect();
-                return [Math.abs((a.left + a.width / 2) - (q.left + q.width / 2)) <= 1, Math.abs((a.top + a.height / 2) - (b.top + b.height / 2)) <= 1, Math.round(b.width), c.getAttribute('aria-label')]; }""")
-            cb = await pr.evaluate("() => { const e = document.querySelector('.tvJn .tvCp'); if (!e) return null; const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")
-            if cb: await pr.touchscreen.tap(cb[0], cb[1]); await pr.wait_for_timeout(600)
-            cop = await pr.evaluate("async () => [window.__cp || '', [...document.querySelectorAll('#lfToast')].map(e => e.textContent.trim()).filter(Boolean).join(' | ')]")
-            cod = await pr.evaluate("() => ((document.querySelector('.tvJn .tvCod') || {}).textContent || '').replace(/\\s/g, '')")
-            await pr.wait_for_timeout(400); await pr.touchscreen.tap(200, 60); await pr.wait_for_timeout(900)
-            fecha = await pr.evaluate("() => !document.querySelector('.tvJn')")
+            await pr.evaluate("() => { __LF.ACT.view('reuniao'); }"); await pr.wait_for_timeout(500)
+            await pr.evaluate("() => { const r = document.querySelector('#v-reuniao [data-act=reuAbre]'); if (r) r.scrollIntoView({ block: 'center' }); }"); await pr.wait_for_timeout(400)
+            cx = await pr.evaluate("() => { const r = document.querySelector('#v-reuniao [data-act=reuAbre]'); if (!r) return null; const b = r.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")   # medido depois de rolar (o título encolhe ao rolar)
+            abre, fecha = [], False
+            if cx:
+                await pr.touchscreen.tap(cx[0], cx[1])
+                for t in (1000, 2000):
+                    await pr.wait_for_timeout(t); abre.append(await pr.evaluate("() => !!document.querySelector('.reuJn #reuAbrir')"))
+                await pr.touchscreen.tap(200, 60); await pr.wait_for_timeout(900)
+                fecha = await pr.evaluate("() => !document.querySelector('.reuJn')")
             await ctx_r.close(); await bt.close()
-            cp_ok = (abre == [True, True] and bool(eixo) and eixo[:3] == [True, True, 44] and eixo[3] == 'Copiar para o Claude' and fecha
-                     and re.match(r'^Claude, entra no Teste ao vivo do LaFouch Teste \(v\d+\) com o código ' + re.escape(cod or 'x') + r' — vale até \d\d:\d\d\.$', cop[0] or '')
-                     and 'Copiado: cole para o Claude' in cop[1] and not er3)
+            cp_ok = abre == [True, True] and fecha and not er3
             total += 1
-            print(('  ok  ' if cp_ok else ' FALHA ') + 'janela de baixo: toque de verdade na linha abre e FICA aberta (1 s e 3 s); tocar no fundo fecha; o copiar ao lado do número (no eixo) copia a mensagem pronta')
-            if not cp_ok: falhas.append('janela abre e fecha / copiar'); print('        veio', abre, eixo, cop, cod, fecha, er3[:2])
+            print(('  ok  ' if cp_ok else ' FALHA ') + 'janela de baixo: toque de verdade em "Abrir mesa" abre e FICA aberta (1 s e 3 s); tocar no fundo fecha')
+            if not cp_ok: falhas.append('janela abre e fecha'); print('        veio', cx, abre, fecha, er3[:2])
 
             # Reserva do site no app: pagar/recusar/liberar chamam a função; entrega baixa o estoque e registra a venda sozinha
             pg = await pagina()
@@ -3203,7 +3192,8 @@ async def main():
             await pg.close()
 
             # Mesa de comando (v15 + 112a + fatia 1 de 03/12): o sino = Notificações (só o que aconteceu); cada pendência com o seu robô; a Mesa
-            # sem topo e sem barra; o globo abre a Central Stella (Pendências | Máquinas, urgentes primeiro); o robô abre o escritório; voltar pela pilha.
+            # sem topo e sem barra; o globo abre a Central Stella (Pendências | Máquinas, urgentes primeiro); Máquinas = as ferramentas (Vozes) e os
+            # robôs (aprovado 03/12; o teste esperava a tela vazia de antes); o robô abre o escritório; voltar pela pilha.
             pg = await pagina(fam=True)
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
               const ag = L.notifAgora(), pend = ag.filter(i => !i.aviso);
@@ -3214,7 +3204,7 @@ async def main():
               const urg = pend.filter(i => i.urg).length, tit = [...vc.querySelectorAll('.lbl')].map(x => x.textContent);
               R.central = [S.view, vc.querySelector('h1').textContent, [...vc.querySelectorAll('.seg')].map(b => b.dataset.id).join(','), vc.querySelectorAll('.nvL').length >= pend.length, urg === 0 || tit[0].indexOf('urgente') > 0, vis('#mainnav')];
               const secT = [...vc.querySelectorAll('.lbl')].find(x => /^Titan/.test(x.textContent)); R.nTitan = secT ? secT.nextElementSibling.querySelectorAll('.nvL').length : 0;
-              vc.querySelector('.seg[data-id=maq]').click(); await w(300); R.maq = !!document.querySelector('#v-central .ctVazio');
+              vc.querySelector('.seg[data-id=maq]').click(); await w(300); R.maq = S.ctAba === 'maq' && !!document.querySelector('#v-central [data-act=vozAbre]') && !!document.querySelector('#v-central .mqPainel');   // Máquinas (familias/maquinas.js, 03/12): Vozes + os robôs
               history.back(); await w(600); R.volta = S.view;
               L.ACT.msVer('titan'); await w(400); const vr = document.getElementById('v-robo');
               R.robo = [S.view, vr.querySelector('h1').textContent, R.nTitan > 0 && vr.querySelectorAll('.nvL').length === R.nTitan];
@@ -4769,7 +4759,8 @@ async def main():
             # Família Compras 66 parte 2 (Parte A §2 e §7): o FLUXO decide — rende por dia (lucro real ÷ dias na loja) contra a média do tipo.
             # Estrela: "estrela · repor o mesmo X" e o pedido diz "X o parecido"; fracasso: "No lugar de X", alternativas do mesmo tipo
             # (nunca o mesmo modelo nem a mesma combinação), o pedido não cita o modelo e o "Modelo" do Fechei com… não oferece o mesmo.
-            pg = await pagina(fam=True, tudo=False)
+            # O rende-por-dia depende de "há quantos dias": o relógio fica no dia em que a prova nasceu (23/11; em 06/12 o fracasso já tinha sumido).
+            pg = await pagina(fam=True, tudo=False, data='2026-11-23T14:00:00')
             got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms)), R = {};
               const V = L.cpVagas(), est = V.find(v => v.cls === 'estrela'), fra = V.find(v => v.cls === 'fracasso' && v.alts.length);
               R.tem = [!!est, !!fra];

@@ -65,7 +65,7 @@
     });
     // TOCAR FORA = um toque que COMEÇA e termina fora (no fundo). A janela que abre ao SOLTAR o dedo (as linhas de Ajustes abrem no
     // pointerup, por causa do arrastar para reordenar) recebia o "clique" automático do mesmo toque já em cima do fundo e fechava na
-    // hora (dono 03/12 21:43, "Testar com o Claude"). Vale para toda janela, num lugar só.
+    // hora (dono 03/12 21:43, a janela do laboratório). Vale para toda janela, num lugar só.
     var bkToque = false;
     bk.addEventListener('pointerdown', function (e) { bkToque = e.target === bk; });
     bk.onclick = function (e) { var foi = bkToque; bkToque = false; if (foi && e.target === bk) api.fecha(); };
