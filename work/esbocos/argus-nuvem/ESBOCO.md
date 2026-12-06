@@ -101,11 +101,15 @@ Argus nunca chega. O que muda (mesmo código, nada novo de tela):
   o sim do dono. Sem PC: sem o Ollama e sem o Android emulado.
 - **Trabalho próprio, pequeno:** 1 vCPU / 2 GiB (conversa não precisa dos 4 vCPU da rodada). Uma mesa de 60 min = 3.600 vCPU-s +
   7.200 GiB-s (1,5% do grátis do mês). Chega em ~1 min (o Google liga a máquina) — o Argus diz "Entrei" quando estiver lá.
-- **PC volta no meio:** a mesa fica com quem entrou até ela acabar (não troca no meio da conversa); a próxima mesa já vai ao PC.
+- **PC volta no meio — vai ao PC sozinho (dono 23:48: "ir pro pc automaticamente"; sem PC só quando esqueço de ligar ou cai a
+  luz):** troca por lógica, sem relógio e sem os dois falarem juntos: (a) ao entrar, o da nuvem avisa "Estou na nuvem: o PC está
+  desligado."; (b) a presença do PC volta → a ponte do PC marca na sala "PC quer a mesa"; (c) o da nuvem termina a resposta que
+  está dando, diz "O PC voltou. Passo para ele." e sai (marca "nuvem saiu"); (d) só então o vigia do PC entra, com a mesma conversa
+  (está na sala) e a numeração seguindo (S.inicio), e diz "Voltei ao PC."; a máquina da nuvem desliga e para de gastar.
 - **Trava das cotas (escada 23:43):** cada rodada e cada mesa somam no livro de gastos do Google; 80% → aviso ao dono; 100% → o
   trabalho não liga e a sala recebe "Argus fora: PC desligado e a cota do mês acabou".
 - **Onde aparece:** o escudo já aprovado ("no PC" / "na nuvem — PC fora") — nenhum botão novo.
 Quem faz: NUVEM (presença B2 + função que liga o trabalho + regras), ESBOCO (entrada.py mesa + provas), dono (subir a imagem no
 Cloud Shell com o sobe.sh, como em 02/12). Depende: teste da v655 com o dono primeiro (dono 23:43).
-Dono decide: (1) a mesa fica com quem entrou até o fim? (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
+Dono decidiu (1) 23:48: volta ao PC sozinho. Falta: (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
 B8 mesa → B1 caixa comum?
