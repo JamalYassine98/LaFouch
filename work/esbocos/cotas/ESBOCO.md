@@ -28,4 +28,4 @@ ESBOCO: cerebro/cotas.py + a escada e o Argus da nuvem anotando + provas. NUVEM:
 do Argus somam; o dono lê) e a função que liga o trabalho pergunta `pode` antes. Só grátis; nada pago muda.
 
 ## O dono decide
-1. Um livro só na nuvem (o do PC vira cópia)?  2. Os avisos de 80%/100% chegam como Pendência na Central Stella?
+1. Um livro só na nuvem (o do PC vira cópia)?  2. Os avisos de 80%/100% chegam como Pendência na Central Stella? — SIM (dono 06/12 00:10).
