@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "mesaEntra: a mesa abre quando o dono abre (não depende da entrada do Argus) — só teste",
+ "arquivos": [
+  "functions/mesa.js"
+ ],
  "ultimas": [
   {
    "t": 1796585953.2957835,
@@ -44,5 +46,5 @@
    "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
   }
  ],
- "leu": 1796585847.4362504
+ "leu": 1796590803.1423275
 }
