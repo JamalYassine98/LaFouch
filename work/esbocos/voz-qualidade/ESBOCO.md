@@ -46,3 +46,25 @@ um lugar só; nenhum robô tem régua própria. Duas camadas e um caderno:
 4. CATRACA (nunca piora): mudança de faixa só fica se acertar MAIS o ouvido do dono num conjunto guardado de falas já julgadas;
    senão volta. O PLACAR ("concordou com o dono em X%") aparece para o dono; acima de 95% por semanas, as dúvidas caem para 1 por
    semana, e depois só quando algo mudar (voz nova, modelo novo). O ouvido do dono é a âncora: o gerador nunca "aprende a enganar a régua".
+
+## PRONÚNCIA: a VERDADE ensina, a RÉGUA toma a lição, o GERADOR aprende (dono 06/12 15:08–15:12; esboço, esperando o dono)
+Ideia do dono (como ensinar uma criança a ler e falar), nos lugares que JÁ existem — nada de nome novo nem pasta nova:
+1. VERDADE (verdade/) = como cada palavra DEVE soar, em lições do simples ao completo: SONS ("ão", tʃ/dʒ, s no fim da sílaba, lh, nh, r)
+   → PALAVRAS (primeiro o vocabulário da loja: senhor, venda, caixa, armação, cliente, está…) → FRASES (melodia: espelho.json).
+   Cada lição tem: o CERTO escrito (dicionario_fonemas pt-BR / es-PY, já existe), o CERTO ouvido (nativos limpos: Common Voice com
+   região + NISQA ≥4,5, as âncoras do dono br1 e limpa-6) e o ERRADO (Portugal, Espanha, rio da Prata — o eSpeak tem as variantes).
+2. RÉGUA (regua/) = toma a lição PALAVRA POR PALAVRA sem o dono: não transcreve livre (errou hoje: ɨ, tʃ, θ) — pergunta
+   "este trecho soa mais a versão do Brasil ou a de Portugal?" (duas hipóteses conhecidas, pontuadas pelo ouvido de sons).
+   Só entra em uso depois da PROVA: ≥99% de acerto em nativos que ela nunca viu (BR × PT; PY × Espanha × rio da Prata) e marcar sozinha
+   o que o dono ouviu em 06/12 ("está"→"exta"; "já sei a causa"; a frase 3 inteira).
+3. GERADOR (geracao/: Qwen, Chatterbox, Kokoro) = lê com o LIVRO ABERTO (dono 15:09: "a forma mais simples"): o gerador natural
+   não lê fonemas, lê texto — então, na palavra em que ele escorrega, a verdade lhe dá a GRAFIA DE LEITURA ("istá", "sêi", "cáuza").
+   A régua testa as grafias até o gerador acertar; a que funcionou fica GRAVADA na verdade, por gerador e por palavra
+   (verdade/grafias_<gerador>.json) — da próxima vez ele acerta de primeira. Ninguém conserta à mão (princípio de 03/12).
+4. PLACAR no caderno da Stella: quantas palavras cada gerador já domina. Disputa entre geradores = quem domina mais com menos
+   grafias. O dono só ouve o resultado final e as dúvidas (camada 3 e catraca acima).
+O QUE JÁ EXISTE E VIRA PEÇA: dicionários e regras PY/BR (verdade) · espelho de ritmo/melodia · Common Voice + referências limpas ·
+regua/confere.py e sons.py (coração da régua) · sotaque.py (PY × rio da Prata) · ouvidos de 06/12 (VoxLingua, ECAPA, NISQA porteiro,
+medidas de robô) · banco de erros/aprende.py (placar) · troca.py (timbre do Argus). SAI para work/obsoletos: os consertos à mão de 03/12
+(esticar/redesenhar tom) e as contagens livres de sons de 06/12.
+ORDEM: (a) prova da régua BR × PT com nativos → (b) grafias de leitura + placar → (c) disputa dos geradores (Chatterbox, Qwen…) no kit fixo de frases.
