@@ -12,6 +12,29 @@ CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de we
 BALDE = 'lafouch-teste.firebasestorage.app'
 ROBOS_COM_VOZ = {'argus': ('qwen-argus-1/argus.wav', '¿Podés leer la frase acá frente a mí, sin esfuerzo?')}   # a voz aprovada e o que ela diz
 _TOK = {}
+_MT = globals().get('_MT') or {}   # a hora de cada arquivo da Stella já carregado (o reload da ponte mantém o dicionário)
+_INICIO = globals().get('_INICIO') or time.time()   # quando a ponte ligou: arquivo mais novo que isso e ainda não visto = carregar o novo
+
+
+def recarrega(log=print, raiz=None):
+    """O CÓDIGO NOVO SEM RELIGAR (dono 06/12 20:06: "não tem um jeito de não precisar religar a Stella toda hora?"): antes de cada
+    volta, todo módulo da Stella já carregado (vigia, as mãos, a câmera, o cérebro do Argus, a escada…) cujo arquivo mudou no disco — o
+    plantão traz o main a cada 5 min — é recarregado. A mesa NOVA já nasce com o código de agora; a que está aberta termina com o dela.
+    Devolve os nomes recarregados."""
+    import importlib
+    raiz = os.path.abspath(raiz or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    feitos = []
+    for nome, m in list(sys.modules.items()):
+        f = getattr(m, '__file__', None)
+        if not f or nome in ('__main__', __name__) or not os.path.abspath(f).startswith(raiz + os.sep): continue
+        try: t = os.path.getmtime(f)
+        except OSError: continue
+        if _MT.setdefault(nome, _INICIO) < t:
+            try: importlib.reload(m); feitos.append(nome)
+            except Exception as e: log('código novo (%s): %s' % (nome, str(e)[:160]))
+            _MT[nome] = t
+    if feitos: log('código novo carregado sem religar: %s' % ', '.join(sorted(feitos)))
+    return feitos
 
 
 def _http(metodo, url, corpo=None, tok=None, cab=None, cru=None):
@@ -314,6 +337,8 @@ def laco(CX, ff, log=print):
 
 
 def ciclo(CX, ff, log):
+    try: recarrega(log)   # o código novo da Stella vale já na próxima mesa (nada de religar)
+    except Exception as e: log('código novo (segue): %s' % str(e)[:200])
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
     for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
