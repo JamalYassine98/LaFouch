@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Mesa: impressões digitais do PC e da APP na mesaEntra (ramo nuvem/f127, sem publicar) | functions/mesa.js |
 
 ## Fila
 
