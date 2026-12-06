@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "decisões do dono 09:12 (tema claro sai; limpeza grande depois)",
- "arquivos": [
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/MEMORIA-PROJETO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796559140.2164443,
+   "r": "decisões do dono 09:12 guardadas e passadas à APP"
+  },
   {
    "t": 1796558676.9317648,
    "r": "B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo"
@@ -41,10 +42,6 @@
   {
    "t": 1796527336.9804726,
    "r": "esboço do gravador de bordo (4 partes, esperando o dono); B8 alinhado com a B2 (12/12); recados NUVEM (crachá) e PC (correção)"
-  },
-  {
-   "t": 1796527264.5796819,
-   "r": "esboço do gravador de bordo (4 partes) — esperando o dono"
   }
  ],
  "leu": 1796528921.271986

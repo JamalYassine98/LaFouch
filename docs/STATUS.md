@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | decisões do dono 09:12 (tema claro sai; limpeza grande depois) | docs/FALTA-APROVAR-15-11.md, docs/MEMORIA-PROJETO.md |
 
 ## Fila
 
@@ -269,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 09:12 — ESBOCO: decisões do dono 09:12 guardadas e passadas à APP
 - 06/12 09:04 — ESBOCO: B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo
 - 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
 - 06/12 01:16 — NUVEM: Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado
@@ -281,7 +281,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 00:32 — ESBOCO: gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único
 - 06/12 00:30 — ESBOCO: gravador: montável do caso do Argus na Central Stella (esperando o dono)
 - 06/12 00:22 — ESBOCO: esboço do gravador de bordo (4 partes, esperando o dono); B8 alinhado com a B2 (12/12); recados NUVEM (crachá) e PC (correção)
-- 06/12 00:21 — ESBOCO: esboço do gravador de bordo (4 partes) — esperando o dono
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
