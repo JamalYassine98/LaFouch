@@ -102,6 +102,9 @@ Argus nunca chega. O que muda (mesmo código, nada novo de tela):
 - **Trabalho próprio, pequeno:** 1 vCPU / 2 GiB (conversa não precisa dos 4 vCPU da rodada). Uma mesa de 60 min = 3.600 vCPU-s +
   7.200 GiB-s (1,5% do grátis do mês). Chega em ~1 min (o Google liga a máquina). Para encurtar (dono 23:50): ligar a máquina JÁ quando o laboratório abre com o
   PC ausente (não quando o dono chama) + imagem própria da mesa, só com o que ela usa. Medir; não prometer o número antes.
+  Enquanto chega (dono 23:52: "como uma pessoa escrevendo no WhatsApp"): o Argus aparece "pensando…" na conversa — o MESMO estado
+  que a caixa padrão já tem (conversa.js, m.pensando); a função que liga a máquina escreve esse "pensando…" e o vigia o troca pela
+  1ª fala. Nenhum elemento novo.
 - **PC volta no meio — vai ao PC sozinho (dono 23:48: "ir pro pc automaticamente"; sem PC só quando esqueço de ligar ou cai a
   luz):** troca por lógica, sem relógio e sem os dois falarem juntos: UM ARGUS SÓ (dono 23:50: "soa como diferentes Argus"): PC e nuvem são só onde ele trabalha, nunca dois Argus; ele fala de si
   no jeito da ficha. (a) ao entrar sem o PC: "Senhor, o PC está desligado. Sigo assim, um pouco mais lento." (o aviso que
@@ -113,5 +116,5 @@ Argus nunca chega. O que muda (mesmo código, nada novo de tela):
 - **Onde aparece:** o escudo já aprovado ("no PC" / "na nuvem — PC fora") — nenhum botão novo.
 Quem faz: NUVEM (presença B2 + função que liga o trabalho + regras), ESBOCO (entrada.py mesa + provas), dono (subir a imagem no
 Cloud Shell com o sobe.sh, como em 02/12). Depende: teste da v655 com o dono primeiro (dono 23:43).
-Dono decidiu (1) 23:48: volta ao PC sozinho. Falta: (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
+Dono decidiu (1) 23:48: volta ao PC sozinho; (2) 23:52: tempo ok, chegada como "pensando…"; (3) 23:52: ordem B2 → B8 → B1 (B2 em discussão: hoje o PC dá sinal a cada 2 min). Antigas: (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
 B8 mesa → B1 caixa comum?
