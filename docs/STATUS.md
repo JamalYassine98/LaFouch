@@ -223,7 +223,7 @@
 - **cotas-trava** — IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
-- **gravador-de-bordo** — esboço pronto — esperando o dono (4 partes)
+- **gravador-de-bordo** — IMPLEMENTAR (APP + NUVEM + ESBOCO) — aprovado 06/12 00:32 — em fatias, DEPOIS do teste único da v655: APP o registro (relatorio.js) e a tela do caso (mudanca.patch); NUVEM a entrega do oficial na nuvem de teste e os casos; ESBOCO a leitura do Argus
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **inicio-feminino-masculino** — aprovado 27/11 09:08 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
 - **inicio-ferramentas-icones** — aprovado 27/11 09:42 (v48: faixa com ferramentas + serviços; WhatsApp sempre no canto) — implementar com o redesenho (depois do Semp)
