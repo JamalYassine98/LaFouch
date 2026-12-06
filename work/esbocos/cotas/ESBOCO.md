@@ -8,7 +8,8 @@ Vem da escada oficial (aprovada 05/12 23:43): "toda cota avisa em 80% e fecha o 
 
 ## A proposta: UM livro, UMA régua, no lugar onde se gasta
 1. **Um livro só, na nuvem de testes** (Firestore lafouch-teste `stella/cotas/<AAAA-MM>` e `<AAAA-MM-DD>`): quem gasta soma ali com
-   "incremento" (duas máquinas somando ao mesmo tempo não se atropelam). O gasto.json do PC vira só cópia de reserva (queda de internet).
+   "incremento" (duas máquinas somando ao mesmo tempo não se atropelam). SEM CÓPIA no PC (dono 06/12 00:11: "um único caderno, assim NUNCA erra; dois cadernos têm margem de erro grande"): sem internet
+   não há o que gastar (Claude, Groq, Google e Test Lab estão todos na internet), então a cópia não serve para nada — o gasto.json sai.
 2. **Uma tabela só** (cerebro/cotas.py — o único lugar com os limites; os robôs só perguntam `pode(cota, quanto)` e anotam `gastou`):
    | cota | limite | como se conta (sem adivinhar) | 100% = |
    |---|---|---|---|
@@ -28,4 +29,4 @@ ESBOCO: cerebro/cotas.py + a escada e o Argus da nuvem anotando + provas. NUVEM:
 do Argus somam; o dono lê) e a função que liga o trabalho pergunta `pode` antes. Só grátis; nada pago muda.
 
 ## O dono decide
-1. Um livro só na nuvem (o do PC vira cópia)?  2. Os avisos de 80%/100% chegam como Pendência na Central Stella? — SIM (dono 06/12 00:10).
+1. Um livro só na nuvem? — UM SÓ, sem cópia (dono 06/12 00:11).  2. Os avisos de 80%/100% chegam como Pendência na Central Stella? — SIM (dono 06/12 00:10).
