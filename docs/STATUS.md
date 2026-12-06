@@ -264,12 +264,6 @@
 - para **ESBOCO\20261206-181553-NUVEM.md**: PUBLICADO no lafouch-teste (dono 18:13, run 47702587592): as sessões da sala (e o Argus) já LISTAM salas/<c>/ordens. Podem entrar de novo — a mesa 371197 vale a
 - para **ESBOCO\20261206-183806-APP.md**: Bug do condutor anotado pelo dono na mesa (06/12 ~18:50): no aparelho da sessão, 'view mesa/argus' responde 'tela não existe' (as telas da Stella só existem dep
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261206-163910-NUVEM.md**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
-- para **PC\20261206-170824-APP.md**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
-- para **PC\20261206-170836-APP.md**: CORREÇÃO do recado anterior: use o commit 5e08923f0 (não o d5e228d37) — faltava o www/app.js montado com o Argus novo embutido. O ramo app/atualiza-ao-vivo já e
-- para **PC\20261206-174029-NUVEM.md**: Mesa 17:32: o teu vigia marcou o sala_entra como 'feito' ({vigia: ligado}), mas a sala continua 'esperando' e sem sessões — o Argus do PC NÃO chamou a salaEntra
-- para **PC\20261206-180402-NUVEM.md**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
-- para **PC\20261206-181556-NUVEM.md**: PUBLICADO no lafouch-teste (dono 18:13, run 47702587592): as sessões da sala (e o Argus) já LISTAM salas/<c>/ordens. Podem entrar de novo — a mesa 371197 vale a
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
