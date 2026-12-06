@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796567800.389977,
+   "r": "molde da Stella (lugar.py + stella-mesa) — 18/18"
+  },
+  {
    "t": 1796566963.5792038,
    "r": "B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796528924.810687,
    "r": "B8 imagem da mesa no ar (stella-argus-mesa, 2m51s de build, sem o dono); minha parte pronta — espero NUVEM (regras + função) para ligar casos e caderno"
-  },
-  {
-   "t": 1796528893.2257953,
-   "r": "gravador parte 3: a leitura do Argus (casos.py, 14/14)"
   }
  ],
  "leu": 1796566367.0969656
