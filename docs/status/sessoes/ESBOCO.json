@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa parte 3: as mãos do Argus (maos.py + prova)",
+ "arquivos": [
+  "work/stella/robos/argus/maos/maos.py",
+  "work/stella/provas/prova_maos.py"
+ ],
  "ultimas": [
   {
    "t": 1796518094.5327168,
