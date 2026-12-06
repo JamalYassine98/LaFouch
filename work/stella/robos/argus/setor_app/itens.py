@@ -75,3 +75,10 @@ def tempo_toque(pw, nav, pid, i):
     b, pg = retrato._abre_tela(pw, tela, 'escuro', None, navegador=nav)
     try: return tempo.toque_ms(pg, i)
     finally: b.close()
+
+
+def mapa_da_tela(pw, nav, pid):
+    """CONFERÊNCIA INTELIGENTE · parte 1 (dono 06/12 20:22): as linhas de src/ que rodam ao abrir esta tela e as do CSS que ela usa."""
+    import esboco, mapa_telas
+    return mapa_telas.da_tela(pw, retrato_de(pid), esboco.hoje(), porta=abrir.porta_hoje(), navegador=nav)
+
