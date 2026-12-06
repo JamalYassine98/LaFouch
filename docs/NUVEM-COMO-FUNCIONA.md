@@ -137,7 +137,12 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   acabou.". Só o Argus (login da sala, sessão ARGUS) troca o ARGUS-chegando pela 1ª fala (texto, pensando:false, em).
   Lógica em `functions/mesanuvem.js`; prova `teste-mesanuvem.js`.
 - LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<AAAA-MM>` e `<AAAA-MM-DD>`. Os crachás da Stella somam com incremento;
-  os campos (lista CAMPOS_COTAS do regras-teste.py) são números que só crescem. O dono e os robôs leem; ninguém apaga. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  os campos (lista CAMPOS_COTAS do regras-teste.py) são números que só crescem. O dono e os robôs leem; ninguém apaga.
+- GRAVADOR DE BORDO (aprovado 06/12 00:32; só teste): `relatorios/` aceita também o app OFICIAL (canal 'oficial', a mesma conta anônima
+  técnica do Teste, 20/h por aparelho; a nuvem da loja não é tocada), com `grave` (bool) e `pacote` (mapa técnico de até 10 partes: erros,
+  travadas, rede, sincronização, caminho, aparelho — nunca dado de cliente). `stellaCasos/{id}`: os casos que o Argus monta
+  {titulo ≤ 80, vezes, desde, ultimo, grave, onde ≤ 120, causa ≤ 500, quem = uma sessão ou ''}. Só o crachá do Argus escreve e tira
+  (caso resolvido); o dono lê. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

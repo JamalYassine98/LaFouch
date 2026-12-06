@@ -74,6 +74,11 @@ const camPronta = async () => { await salaPronta('ligada')(); await env.withSecu
 const CHEG = (f) => doc(f, 'salas', '123456', 'mensagens', 'ARGUS-chegando');
 const chegando = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: new Date().toISOString() })); };
 const livro = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 3600, claude_usd: 1 }));
+// GRAVADOR: relatório (nome <uid>_<hora>_<n>) e caso do Argus
+const REL = (n) => 'aparelho1_' + Math.floor(Date.now() / 3600000) + '_' + n;
+const rel = (o) => Object.assign({ canal: 'teste', v: 'v655', tela: 'Vendas', acao: 'Salvar', erro: 'TypeError: x', ts: serverTimestamp() }, o);
+const caso = (o) => Object.assign({ titulo: 'Venda não salvou', vezes: 14, desde: Timestamp.now(), ultimo: Timestamp.now(), grave: true, onde: 'Vendas › Salvar', causa: 'A sincronização recusou o movimento.', quem: 'APP' }, o);
+const casoPronto = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'), caso()));
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -219,6 +224,26 @@ const CASOS = [
   ['fs', 'cliente', 'cliente lê o livro', false, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   ['fs', 'dono do teste', 'o dono lê o livro', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   ['fs', 'argus no PC', 'o robô lê o livro (para perguntar se cabe)', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
+  // GRAVADOR DE BORDO (dono 06/12 00:32): relatórios do app de teste E do oficial (anônimo técnico, 20/h) + os casos do Argus
+  ['fs', 'aparelho', 'o app oficial entrega um erro grave com o pacote', true, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(0)), rel({ canal: 'oficial', grave: true, pacote: { erros: [{ m: 'x' }], travadas: [], rede: [], caminho: ['Vendas'], aparelho: { v: 'v655' } } }))],
+  ['fs', 'aparelho', 'o app de teste entrega como sempre', true, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(1)), rel())],
+  ['fs', 'aparelho', 'canal inventado', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(2)), rel({ canal: 'site' }))],
+  ['fs', 'aparelho', 'pacote em texto', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(3)), rel({ pacote: 'tudo' }))],
+  ['fs', 'aparelho', 'pacote com mais de 10 partes', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(4)), rel({ pacote: Object.fromEntries(Array.from({ length: 11 }, (_, i) => ['p' + i, 1])) }))],
+  ['fs', 'aparelho', 'o 21º relatório da hora', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(20)), rel())],
+  ['fs', 'aparelho', 'relatório no nome de outro aparelho', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', 'aparelho2_' + Math.floor(Date.now() / 3600000) + '_0'), rel())],
+  ['fs', 'aparelho', 'o celular lê os relatórios', false, null, (c) => getDocs(collection(c.firestore(), 'relatorios'))],
+  ['fs', 'argus no PC', 'o Argus monta um caso', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'), caso())],
+  ['fs', 'argus no PC', 'o Argus soma vezes no caso', true, casoPronto, (c) => updateDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'), { vezes: 15, ultimo: Timestamp.now() })],
+  ['fs', 'argus no PC', 'o Argus tira o caso resolvido', true, casoPronto, (c) => deleteDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'))],
+  ['fs', 'semp no PC', 'outro robô monta caso', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso())],
+  ['fs', 'argus vencido', 'crachá vencido monta caso', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso())],
+  ['fs', 'argus no PC', 'caso com campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso({ cliente: 'Maria' }))],
+  ['fs', 'argus no PC', 'caso chamando quem não é sessão', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso({ quem: 'CHATGPT' }))],
+  ['fs', 'argus no PC', 'caso com título de mais de 80 letras', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso({ titulo: 'x'.repeat(81) }))],
+  ['fs', 'dono do teste', 'o dono lê os casos', true, casoPronto, (c) => getDocs(collection(c.firestore(), 'stellaCasos'))],
+  ['fs', 'cliente', 'cliente lê os casos', false, casoPronto, (c) => getDocs(collection(c.firestore(), 'stellaCasos'))],
+  ['fs', 'dono do teste', 'o dono apaga um caso pelo celular', false, casoPronto, (c) => deleteDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],

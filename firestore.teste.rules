@@ -222,9 +222,9 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && id.matches('^' + request.auth.uid + '_' + string(math.floor(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
-        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto'])
+        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto', 'grave', 'pacote'])
         && request.resource.data.keys().hasAll(['canal', 'v', 'tela', 'erro', 'ts'])
-        && request.resource.data.canal == 'teste'
+        && request.resource.data.canal in ['teste', 'oficial']   // GRAVADOR (dono 06/12 00:32): o app oficial também entrega aqui
         && request.resource.data.v is string && request.resource.data.v.size() <= 20
         && request.resource.data.tela is string && request.resource.data.tela.size() <= 60
         && request.resource.data.get('acao', '') is string && request.resource.data.get('acao', '').size() <= 80
@@ -232,7 +232,23 @@ service cloud.firestore {
         && request.resource.data.get('pilha', '') is string && request.resource.data.get('pilha', '').size() <= 4000
         && request.resource.data.get('aparelho', '') is string && request.resource.data.get('aparelho', '').size() <= 120
         && request.resource.data.ts == request.time
-        && request.resource.data.get('foto', false) is bool;
+        && request.resource.data.get('foto', false) is bool
+        // GRAVADOR DE BORDO: o pacote técnico dos últimos minutos (erros, travadas, rede, sincronização, caminho, aparelho) — nunca dados de cliente
+        && request.resource.data.get('grave', false) is bool
+        && (!('pacote' in request.resource.data) || (request.resource.data.pacote is map && request.resource.data.pacote.size() <= 10));
+    }
+    // TESTE (06/12/2026): os CASOS que o Argus monta dos relatórios (GRAVADOR, parte 3) — só o crachá do Argus escreve e tira; o dono lê
+    match /stellaCasos/{id} {
+      allow read: if dono();
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && id.matches('^[A-Za-z0-9_-]{1,60}$')
+        && request.resource.data.keys().hasOnly(['titulo', 'vezes', 'desde', 'ultimo', 'grave', 'onde', 'causa', 'quem'])
+        && request.resource.data.keys().hasAll(['titulo', 'vezes', 'desde', 'ultimo', 'grave'])
+        && texto(request.resource.data.titulo, 80) && request.resource.data.vezes is int && request.resource.data.vezes > 0
+        && request.resource.data.desde is timestamp && request.resource.data.ultimo is timestamp && request.resource.data.grave is bool
+        && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
+        && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
+        && request.resource.data.get('quem', '') in ['', 'ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];
+      allow delete: if cracha() && request.auth.token.robo == 'argus';   // caso resolvido: o Argus tira da lista
     }
     // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
     match /stellaArgus/{que} {

@@ -16,6 +16,10 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (projeto lafouch-2f6bd)
 UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (projeto lafouch-teste)
 
+# Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
+SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']
+NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
+
 CABECA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.\n"
           "// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só as áreas do teste (relatórios e Argus ao vivo).\n")
 
@@ -27,9 +31,9 @@ RELATORIOS = """    // TESTE (28/11/2026): relatório de erro do app "LaFouch Te
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && id.matches('^' + request.auth.uid + '_' + string(math.floor(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
-        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto'])
+        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto', 'grave', 'pacote'])
         && request.resource.data.keys().hasAll(['canal', 'v', 'tela', 'erro', 'ts'])
-        && request.resource.data.canal == 'teste'
+        && request.resource.data.canal in ['teste', 'oficial']   // GRAVADOR (dono 06/12 00:32): o app oficial também entrega aqui
         && request.resource.data.v is string && request.resource.data.v.size() <= 20
         && request.resource.data.tela is string && request.resource.data.tela.size() <= 60
         && request.resource.data.get('acao', '') is string && request.resource.data.get('acao', '').size() <= 80
@@ -37,7 +41,23 @@ RELATORIOS = """    // TESTE (28/11/2026): relatório de erro do app "LaFouch Te
         && request.resource.data.get('pilha', '') is string && request.resource.data.get('pilha', '').size() <= 4000
         && request.resource.data.get('aparelho', '') is string && request.resource.data.get('aparelho', '').size() <= 120
         && request.resource.data.ts == request.time
-        && request.resource.data.get('foto', false) is bool;
+        && request.resource.data.get('foto', false) is bool
+        // GRAVADOR DE BORDO: o pacote técnico dos últimos minutos (erros, travadas, rede, sincronização, caminho, aparelho) — nunca dados de cliente
+        && request.resource.data.get('grave', false) is bool
+        && (!('pacote' in request.resource.data) || (request.resource.data.pacote is map && request.resource.data.pacote.size() <= 10));
+    }
+    // TESTE (06/12/2026): os CASOS que o Argus monta dos relatórios (GRAVADOR, parte 3) — só o crachá do Argus escreve e tira; o dono lê
+    match /stellaCasos/{id} {
+      allow read: if dono();
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && id.matches('^[A-Za-z0-9_-]{1,60}$')
+        && request.resource.data.keys().hasOnly(['titulo', 'vezes', 'desde', 'ultimo', 'grave', 'onde', 'causa', 'quem'])
+        && request.resource.data.keys().hasAll(['titulo', 'vezes', 'desde', 'ultimo', 'grave'])
+        && texto(request.resource.data.titulo, 80) && request.resource.data.vezes is int && request.resource.data.vezes > 0
+        && request.resource.data.desde is timestamp && request.resource.data.ultimo is timestamp && request.resource.data.grave is bool
+        && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
+        && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
+        && request.resource.data.get('quem', '') in ['', """ + ', '.join("'%s'" % x for x in SESSOES) + """];
+      allow delete: if cracha() && request.auth.token.robo == 'argus';   // caso resolvido: o Argus tira da lista
     }
 """
 
@@ -66,9 +86,6 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
 # SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/argus/esbocos/teste-ao-vivo/): o app de teste
 # (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
 # com a marca sala=<código> e ate=vence. O aparelho só a sala dele; a sessão só a da marca; ninguém lista; nada depois de vence.
-# Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
-SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']
-NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
 # MESA (aprovada pelo dono 05/12 17:26 e 18:48; work/esbocos/mesa-compartilhada): o CRACHÁ DA EQUIPE na sincronização é o login da sala
 # (daSala: código do dono, 1 h, uma geração por sessão). A equipe lê e cria movimentos, lê as cópias e só PEDE para entrar (zap-<aparelho>);
 # aprovar, revogar, a base (zbase-sync) e a cópia do dia continuam só do dono. Só no projeto de teste; a loja real nunca vê isto.
