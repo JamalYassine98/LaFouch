@@ -1,0 +1,1512 @@
+{
+ "id": "app-central",
+ "tela": "Central Stella",
+ "passos": [
+  "()=>window.__LF.setView('mesa')",
+  "()=>window.__LF.setView('central')"
+ ],
+ "cenario": "normal",
+ "data": "2026-11-24T15:00:00-03:00",
+ "aparelho": "Xiaomi 13T (dono)",
+ "aprovacao": "03/12/2026 07:57 · DONO: APROVADO na Mesa da Stella (caso especial)",
+ "temas": {
+  "escuro": {
+   "titulo": "Central Stella [central]",
+   "pecas": [
+    {
+     "tipo": "texto",
+     "texto": "Stella",
+     "caixa": [
+      24,
+      26,
+      63.5,
+      44
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "‹",
+     "caixa": [
+      24,
+      35.4,
+      4.8,
+      23.2
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Central Stella",
+     "caixa": [
+      24,
+      66,
+      343,
+      32.2
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "28px",
+      "500",
+      "Fraunces",
+      "-0.28px",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "12 pendências ·",
+     "caixa": [
+      24,
+      102.2,
+      359,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "3 urgentes",
+     "caixa": [
+      118.2,
+      103.2,
+      61.2,
+      15
+     ],
+     "cor": "rgb(255, 154, 154)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Pendências",
+     "caixa": [
+      24,
+      155,
+      175.5,
+      44
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(14, 36, 64)",
+     "borda": "1px rgb(92, 200, 255) / 1px rgb(92, 200, 255)",
+     "raio": "10px",
+     "letra": [
+      "13px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "3",
+     "caixa": [
+      145,
+      167.6,
+      7.4,
+      18.8
+     ],
+     "cor": "rgb(255, 154, 154)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "600",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Máquinas",
+     "caixa": [
+      207.5,
+      155,
+      175.5,
+      44
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(11, 26, 48)",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "10px",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Titan · 3 urgentes",
+     "caixa": [
+      24,
+      225,
+      359,
+      17.4
+     ],
+     "cor": "rgb(255, 154, 154)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      272.4,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      301.4,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Conferir o caixa",
+     "caixa": [
+      62,
+      284.4,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "ainda não conferiu",
+     "caixa": [
+      62,
+      308.2,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      290.9,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      339.3,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      368.2,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Peça sem custo (lucro errado) · 11",
+     "caixa": [
+      62,
+      351.3,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "SP57765, SP58110, SP60627",
+     "caixa": [
+      62,
+      375,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      357.7,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      406.2,
+      359,
+      64
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      433.7,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Lote sem detalhe · 343",
+     "caixa": [
+      62,
+      426.8,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      423.2,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      470.2,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      499.1,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Margem da loja em 2,0%",
+     "caixa": [
+      62,
+      482.2,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "o dólar está 2,4% acima da menor cotação de 14 dias",
+     "caixa": [
+      62,
+      505.9,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      488.6,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      537,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      566,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(255, 154, 154)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Contas de casa",
+     "caixa": [
+      62,
+      549,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "venceu há 12 dias",
+     "caixa": [
+      62,
+      572.8,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      555.5,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      603.9,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      632.9,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(255, 154, 154)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Luz",
+     "caixa": [
+      62,
+      615.9,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "venceu há 9 dias",
+     "caixa": [
+      62,
+      639.7,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      622.4,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      670.8,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      699.7,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Fechar o dia?",
+     "caixa": [
+      62,
+      682.8,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "sem vendas há mais de 1 hora",
+     "caixa": [
+      62,
+      706.5,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      689.2,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      24,
+      737.7,
+      359,
+      66.9
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "0px rgb(230, 240, 251) / 1px rgb(22, 48, 77)",
+     "raio": "",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      766.6,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(255, 154, 154)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "10 preços para corrigir",
+     "caixa": [
+      62,
+      749.7,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "5 não cobrem o custo e as contas",
+     "caixa": [
+      62,
+      773.4,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      756.1,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      833.5,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Repor mercadoria",
+     "caixa": [
+      62,
+      816.5,
+      299,
+      21.8
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "9 produto(s) vão acabar logo",
+     "caixa": [
+      62,
+      840.3,
+      299,
+      18.1
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      823,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Semp · 1",
+     "caixa": [
+      24,
+      888.4,
+      359,
+      17.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      965.8,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Natal em 7 dias",
+     "caixa": [
+      62,
+      947.8,
+      321,
+      23.2
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "nenhuma peça entra no desconto pela regra",
+     "caixa": [
+      62,
+      973,
+      321,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Lulinet · 1",
+     "caixa": [
+      24,
+      1021.8,
+      359,
+      17.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      1099.3,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(233, 194, 122)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Backup",
+     "caixa": [
+      62,
+      1081.2,
+      299,
+      23.2
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "ainda não guardou fora do celular",
+     "caixa": [
+      62,
+      1106.4,
+      299,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      1088.8,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Argus · 1",
+     "caixa": [
+      24,
+      1155.3,
+      359,
+      17.4
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      31,
+      1232.7,
+      8,
+      8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "rgb(191, 139, 169)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "No seu celular · 5.74.0 (655)",
+     "caixa": [
+      62,
+      1214.7,
+      299,
+      23.2
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "a próxima versão só chega com o selo do Argus",
+     "caixa": [
+      62,
+      1239.8,
+      299,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      1222.2,
+      6,
+      29
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    }
+   ],
+   "origem": {
+    "setor": "app",
+    "commit": "b958adc85",
+    "esboco": null
+   },
+   "foto": "app-central_escuro.jpg"
+  }
+ },
+ "versao_app": "5.74.0",
+ "titulo": "Central Stella [central]",
+ "ligacoes": [
+  {
+   "i": 0,
+   "nome": "Voltar para Stella",
+   "act": "nvVolta",
+   "id": "",
+   "tag": "button",
+   "sinal": "‹",
+   "aba": -1,
+   "faz": "sai para: Stella [mesa]"
+  },
+  {
+   "i": 1,
+   "nome": "Pendências 3",
+   "act": "ctAba",
+   "id": "pend",
+   "tag": "button",
+   "sinal": "",
+   "aba": 0,
+   "faz": "já é a escolha"
+  },
+  {
+   "i": 2,
+   "nome": "Máquinas",
+   "act": "ctAba",
+   "id": "maq",
+   "tag": "button",
+   "sinal": "",
+   "aba": 0,
+   "faz": "troca a escolha"
+  },
+  {
+   "i": 3,
+   "nome": "Conferir o caixa ainda não conferiu ›",
+   "act": "view",
+   "id": "caixa",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Caixa [caixa]"
+  },
+  {
+   "i": 4,
+   "nome": "Peça sem custo (lucro errado) · 11 SP57765, SP58110, SP60627",
+   "act": "view",
+   "id": "estoque",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Inventário [estoque]"
+  },
+  {
+   "i": 5,
+   "nome": "Lote sem detalhe · 343 ›",
+   "act": "inicio",
+   "id": "lotes",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Fornecedores [estoque]"
+  },
+  {
+   "i": 6,
+   "nome": "Margem da loja em 2,0% o dólar está 2,4% acima da menor cota",
+   "act": "view",
+   "id": "fx",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Câmbio [fx]"
+  },
+  {
+   "i": 7,
+   "nome": "Contas de casa venceu há 12 dias ›",
+   "act": "view",
+   "id": "desp",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Despesas [desp]"
+  },
+  {
+   "i": 8,
+   "nome": "Luz venceu há 9 dias ›",
+   "act": "view",
+   "id": "desp",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Despesas [desp]"
+  },
+  {
+   "i": 9,
+   "nome": "Fechar o dia? sem vendas há mais de 1 hora ›",
+   "act": "view",
+   "id": "dia",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Dashboard [dia]"
+  },
+  {
+   "i": 10,
+   "nome": "10 preços para corrigir 5 não cobrem o custo e as contas ›",
+   "act": "pcAbre",
+   "id": "prec",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Preços para corrigir [dash]"
+  },
+  {
+   "i": 11,
+   "nome": "Repor mercadoria 9 produto(s) vão acabar logo ›",
+   "act": "cpAbre",
+   "id": "",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Compras [comp]"
+  },
+  {
+   "i": 12,
+   "nome": "Natal em 7 dias nenhuma peça entra no desconto pela regra",
+   "act": "temaVer",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "abre a janela de baixo: Natal"
+  },
+  {
+   "i": 13,
+   "nome": "Backup ainda não guardou fora do celular ›",
+   "act": "view",
+   "id": "ajustes",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Ajustes [ajustes]"
+  },
+  {
+   "i": 14,
+   "nome": "No seu celular · 5.74.0 (655) a próxima versão só chega com ",
+   "act": "view",
+   "id": "ajustes",
+   "tag": "button",
+   "sinal": "›",
+   "aba": -1,
+   "faz": "sai para: Ajustes [ajustes]"
+  }
+ ],
+ "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar"
+}

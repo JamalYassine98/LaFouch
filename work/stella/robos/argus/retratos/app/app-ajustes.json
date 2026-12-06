@@ -1005,13 +1005,13 @@
  "ligacoes": [
   {
    "i": 0,
-   "nome": "Pendências",
+   "nome": "Notificações",
    "act": "view",
    "id": "notif",
    "tag": "button",
    "sinal": "",
    "aba": -1,
-   "faz": "sai para: Pendências [notif]"
+   "faz": "sai para: Notificações [notif]"
   },
   {
    "i": 1,
@@ -1045,16 +1045,6 @@
   },
   {
    "i": 4,
-   "nome": "Tema Auto",
-   "act": "",
-   "id": "",
-   "tag": "button",
-   "sinal": "⌄",
-   "aba": -1,
-   "faz": "abre ali"
-  },
-  {
-   "i": 5,
    "nome": "Segurança Desligada",
    "act": "",
    "id": "",
@@ -1064,7 +1054,7 @@
    "faz": "abre ali"
   },
   {
-   "i": 6,
+   "i": 5,
    "nome": "Sons e avisos Ligados",
    "act": "",
    "id": "",
@@ -1074,8 +1064,8 @@
    "faz": "abre ali"
   },
   {
-   "i": 7,
-   "nome": "Atualização 5.60.0",
+   "i": 6,
+   "nome": "Atualização 5.74.0",
    "act": "",
    "id": "",
    "tag": "button",
@@ -1134,6 +1124,15 @@
   "aprovacoes": [
    "02/12 15:38 · DONO: AUTORIZADO — EXCEÇÃO DA REGRA 21",
    "02/12 12:02 · DONO: APROVADO \"Ajustes sem Tema\""
-  ]
+  ],
+  "toques": {
+   "quando": "06/12/2026 10:51 (ESBOCO)",
+   "commit": "b958adc85",
+   "porque": [
+    "02/12 11:20 · DONO: APROVADA a MESA DE COMANDO (o sino abre Notificações)",
+    "02/12 12:02 · DONO: APROVADO \"Ajustes sem Tema\"",
+    "versão nova (o número da versão muda a cada publicação)"
+   ]
+  }
  }
 }

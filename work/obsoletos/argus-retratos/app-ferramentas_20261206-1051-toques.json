@@ -1,9 +1,9 @@
 {
- "id": "app-pendencias-notif",
- "tela": "Pendências",
+ "id": "app-ferramentas",
+ "tela": "Preços › Ferramentas",
  "passos": [
-  "()=>window.__argus.aba(0)",
-  "()=>{if(!window.__argus.tocaNome(\"Pendências\",0))throw new Error('retrato: não achei '+\"Pendências\")}"
+  "()=>__LF.inicioGo('prec')",
+  "()=>document.querySelector('[data-act=tiAbre][data-id=ferr]').click()"
  ],
  "cenario": "normal",
  "data": "2026-11-24T15:00:00-03:00",
@@ -11,7 +11,7 @@
  "aprovacao": "26/11/2026 12:28 APROVADO (dono, \"aprovado tudo\")",
  "temas": {
   "escuro": {
-   "titulo": "Notificações [notif]",
+   "titulo": "Ferramentas [dash]",
    "pecas": [
     {
      "tipo": "caixa",
@@ -49,6 +49,28 @@
       "traco": "1.6px",
       "cor": "rgb(191, 139, 169)"
      }
+    },
+    {
+     "tipo": "texto",
+     "texto": "1",
+     "caixa": [
+      368,
+      36,
+      20,
+      20
+     ],
+     "cor": "rgb(255, 255, 255)",
+     "fundo": "rgb(221, 51, 51)",
+     "borda": "",
+     "raio": "10px",
+     "letra": [
+      "11px",
+      "700",
+      "system-ui",
+      "normal",
+      "none"
+     ],
+     "fixo": false
     },
     {
      "tipo": "imagem",
@@ -299,11 +321,55 @@
     },
     {
      "tipo": "texto",
-     "texto": "Notificações",
+     "texto": "Preços",
      "caixa": [
       24,
-      118,
-      343,
+      106,
+      66.4,
+      44
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "‹",
+     "caixa": [
+      24,
+      115.4,
+      4.8,
+      23.2
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ferramentas",
+     "caixa": [
+      24,
+      146,
+      135.3,
       32.2
      ],
      "cor": "rgb(231, 237, 245)",
@@ -320,11 +386,33 @@
      "fixo": false
     },
     {
+     "tipo": "texto",
+     "texto": "Contas rápidas do Titan",
+     "caixa": [
+      24,
+      182.2,
+      359,
+      19.6
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13.5px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
      "tipo": "caixa",
      "texto": "",
      "caixa": [
       24,
-      172.2,
+      223.8,
       359,
       69
      ],
@@ -336,12 +424,33 @@
      "fixo": false
     },
     {
-     "tipo": "texto",
-     "texto": "Margem da loja subiu para 2,0%",
+     "tipo": "icone",
+     "texto": "",
      "caixa": [
       24,
-      184.2,
-      359,
+      246.8,
+      22,
+      22
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "rect:rx=2,x=5,y=3,width=14,height=18|path:d=M8 7h8M8 11h0M12 11h0M16 11h0M8 15h0M12 15h0M16 15h0M8 18h0M12 18h4",
+      "traco": "1.6px",
+      "cor": "rgb(139, 155, 176)"
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "Calculadora de preço",
+     "caixa": [
+      62,
+      235.8,
+      299,
       23.2
      ],
      "cor": "rgb(231, 237, 245)",
@@ -359,11 +468,11 @@
     },
     {
      "tipo": "texto",
-     "texto": "24/11 · 15:00",
+     "texto": "antes de comprar: quanto cobrar",
      "caixa": [
-      24,
-      209.4,
-      359,
+      62,
+      260.9,
+      299,
       18.8
      ],
      "cor": "rgb(139, 155, 176)",
@@ -381,20 +490,129 @@
     },
     {
      "tipo": "texto",
-     "texto": "Limpar",
+     "texto": "›",
      "caixa": [
-      176,
-      259.2,
-      54.9,
-      44
+      377,
+      243.3,
+      6,
+      29
      ],
-     "cor": "rgb(255, 154, 154)",
+     "cor": "rgb(139, 155, 176)",
      "fundo": "",
      "borda": "",
      "raio": "",
      "letra": [
-      "15px",
-      "600",
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      24,
+      315.8,
+      22,
+      22
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "circle:cx=12,cy=12,r=9|path:d=M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-0.60.3-1 0.9-1 1.6V14M12 17h0",
+      "traco": "1.6px",
+      "cor": "rgb(139, 155, 176)"
+     }
+    },
+    {
+     "tipo": "texto",
+     "texto": "E se…?",
+     "caixa": [
+      62,
+      304.8,
+      299,
+      23.2
+     ],
+     "cor": "rgb(231, 237, 245)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "500",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "dólar, fornecedor, cupom e mais",
+     "caixa": [
+      62,
+      330,
+      299,
+      18.8
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "›",
+     "caixa": [
+      377,
+      312.3,
+      6,
+      29
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "20px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Só conta: nada muda até você aceitar.",
+     "caixa": [
+      24,
+      380.8,
+      359,
+      17.4
+     ],
+     "cor": "rgb(139, 155, 176)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "400",
       "Segoe UI",
       "normal",
       "none"
@@ -402,7 +620,7 @@
      "fixo": false
     }
    ],
-   "foto": "app-pendencias-notif_escuro.jpg",
+   "foto": "app-ferramentas_escuro.jpg",
    "origem": {
     "setor": "app",
     "commit": "41dbf070e4ee3bbe01b188060fb4435f8550d700",
@@ -411,7 +629,7 @@
   }
  },
  "versao_app": "5.74.0",
- "titulo": "Pendências [notif]",
+ "titulo": "Ferramentas [dash]",
  "ligacoes": [
   {
    "i": 0,
@@ -421,221 +639,73 @@
    "tag": "button",
    "sinal": "",
    "aba": -1,
-   "faz": "sai para:  [inicio]"
+   "faz": "sai para: Pendências [notif]"
   },
   {
    "i": 1,
-   "nome": "Ver margem",
-   "act": "view",
-   "id": "fx",
+   "nome": "Voltar para Preços",
+   "act": "nvVolta",
+   "id": "",
    "tag": "button",
    "sinal": "",
    "aba": -1,
-   "faz": "sai para: Câmbio [fx]"
+   "faz": "sai para: Preços [dash]"
   },
   {
    "i": 2,
-   "nome": "Ver conta",
-   "act": "view",
-   "id": "desp",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Despesas [desp]"
-  },
-  {
-   "i": 3,
-   "nome": "Ver conta",
-   "act": "view",
-   "id": "desp",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Despesas [desp]"
-  },
-  {
-   "i": 4,
-   "nome": "Ver preços",
-   "act": "pcAbre",
-   "id": "prec",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Preços para corrigir [dash]"
-  },
-  {
-   "i": 5,
-   "nome": "Conferir",
-   "act": "view",
-   "id": "caixa",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Caixa [caixa]"
-  },
-  {
-   "i": 6,
-   "nome": "SP57765",
-   "act": "abreRef",
-   "id": "SP57765",
-   "tag": "a",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Inventário [estoque]"
-  },
-  {
-   "i": 7,
-   "nome": "SP58110",
-   "act": "abreRef",
-   "id": "SP58110",
-   "tag": "a",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Inventário [estoque]"
-  },
-  {
-   "i": 8,
-   "nome": "SP60627",
-   "act": "abreRef",
-   "id": "SP60627",
-   "tag": "a",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Inventário [estoque]"
-  },
-  {
-   "i": 9,
-   "nome": "Ver",
-   "act": "view",
-   "id": "estoque",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Inventário [estoque]"
-  },
-  {
-   "i": 10,
-   "nome": "Completar",
-   "act": "inicio",
-   "id": "lotes",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Fornecedores [estoque]"
-  },
-  {
-   "i": 11,
-   "nome": "Fechar",
-   "act": "fechar",
-   "id": "",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "nada"
-  },
-  {
-   "i": 12,
-   "nome": "Ver compras",
-   "act": "cpAbre",
-   "id": "undefined",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Compras [comp]"
-  },
-  {
-   "i": 13,
-   "nome": "Fazer",
-   "act": "view",
-   "id": "ajustes",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "sai para: Ajustes [ajustes]"
-  },
-  {
-   "i": 14,
-   "nome": "Ver",
-   "act": "temaVer",
-   "id": "",
-   "tag": "button",
-   "sinal": "",
-   "aba": -1,
-   "faz": "abre a janela de baixo: Natal"
-  },
-  {
-   "i": 15,
-   "nome": "Ver todas as conferências do Titan ›",
-   "act": "guardAbre",
+   "nome": "Calculadora de preço antes de comprar: quanto cobrar ›",
+   "act": "cntCalc",
    "id": "",
    "tag": "button",
    "sinal": "›",
    "aba": -1,
-   "faz": "abre a janela de baixo: Titan"
+   "faz": "abre tela por cima: (sem título)"
   },
   {
-   "i": 16,
-   "nome": "Limpar histórico",
-   "act": "notifLimpa",
+   "i": 3,
+   "nome": "E se…? dólar, fornecedor, cupom e mais ›",
+   "act": "cntEse",
    "id": "",
    "tag": "button",
-   "sinal": "",
+   "sinal": "›",
    "aba": -1,
-   "faz": "não tocado (perigo)"
+   "faz": "abre tela por cima: (sem título)"
   }
  ],
- "lugar_mapa": "Pendências [notif]",
+ "esboco_aprovado": "66",
  "conhecidos": {
   "toques": [
-   "botão \"Completar\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pendências [notif]\"",
-   "botão \"Conferir\" | o voltar (botão ‹) foi para \"Dinheiro [grp]\", não para \"Pendências [notif]\"",
-   "botão \"Fazer\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pendências [notif]\"",
-   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \"/version.json\", não para \"Pendências [notif]\"",
-   "botão \"SP#\" | o voltar (botão ‹) foi para \"Inventário [estoque]\", não para \"Pendências [notif]\"",
-   "botão \"Ver compras\" | o voltar (botão ‹) foi para \"Peças [grp]\", não para \"Pendências [notif]\"",
-   "botão \"Ver conta\" | o voltar (botão ‹) foi para \"Dinheiro [grp]\", não para \"Pendências [notif]\"",
-   "botão \"Ver margem\" | o voltar (botão ‹) foi para \"Dinheiro [grp]\", não para \"Pendências [notif]\"",
-   "botão \"Ver preços\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Pendências [notif]\"",
-   "botão \"Ver\" | o voltar (botão ‹) foi para \"Peças [grp]\", não para \"Pendências [notif]\""
+   "botão \"Calculadora de preço antes de comprar: q\" | faz \"abre a janela de baixo: Calculadora de preço\"; o retrato diz \"abre tela por cima: (sem título)\"",
+   "botão \"Calculadora de preço antes de comprar: q\" | o \"›\" promete outra tela, mas abre a janela de baixo: Calculadora de preço",
+   "botão \"E se…? dólar, fornecedor, cupom e mais ›\" | faz \"abre a janela de baixo: E se…?\"; o retrato diz \"abre tela por cima: (sem título)\"",
+   "botão \"E se…? dólar, fornecedor, cupom e mais ›\" | o \"›\" promete outra tela, mas abre a janela de baixo: E se…?",
+   "botão \"Pendências\" | o voltar (voltar do aparelho) foi para \" [inicio]\", não para \"Ferramentas [dash]\""
   ],
   "medidor": [
-   "L# espaço fora de #/#/#/#/# | card | # px",
-   "L# espaço fora de #/#/#/#/# | gBtn ntGd lk# c# | # px",
-   "L# espaço fora de #/#/#/#/# | hint | # px",
-   "L# espaço fora de #/#/#/#/# | lbl | # px",
-   "L# espaço fora de #/#/#/#/# | sel | # px",
-   "L# sai da tela | Ver todas as conferências do Titan › |",
-   "L# texto quebrou a linha | Ver compras | # linhas",
-   "L# texto quebrou a linha | Ver conta | # linhas",
-   "L# texto quebrou a linha | Ver margem | # linhas",
-   "L# texto quebrou a linha | Ver preços | # linhas",
-   "texto pouco legível sobre o fundo (contraste) | O que precisa de você agora. | #:# (mínimo #:#)"
+   "L# espaço fora de #/#/#/#/# | DIV | # px",
+   "L# espaço fora de #/#/#/#/# | dHdS | # px",
+   "L# espaço fora de #/#/#/#/# | hint tiVz | # px",
+   "L# texto cortado | antes de comprar: quanto cobrar |",
+   "L# texto cortado | dólar, fornecedor, cupom e mais |",
+   "texto pouco legível sobre o fundo (contraste) | Contas rápidas do Titan | #:# (mínimo #:#)"
   ],
-  "gravado": "28/11/2026 18:48",
+  "gravado": "28/11/2026 18:17",
   "modos": [
-   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s ease-out, ease-out",
-   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)",
-   "sem internet | L# texto quebrou a linha | Ver margem"
+   "reduzir | mexe com \"reduzir movimento\" ligado | #s, #s, #s, #s cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #), cubic-bezier(# # # #)"
   ],
   "android": [
-   "claro | # | L# texto quebrou a linha | Ver preços | # linhas",
-   "escuro | # | L# texto quebrou a linha | Ver preços | # linhas",
    "escuro | # | muda sozinha"
   ],
   "tempo": [
    "muda sozinha"
   ]
  },
- "historico": [
-  "02/12 15:2x · o número do sino 12 → 11: o 12 era o defeito (o \"lido\" dentro do desenho); conserto em work/esbocos/notif-lida-ao-abrir (dono 15:24, opção 1)"
- ],
- "refotografada": "05/12/2026 23:26 (tempo de mentira da foto)",
+ "refotografada": "05/12/2026 23:25 (tempo de mentira da foto)",
  "atualizado_655": {
   "quando": "05/12/2026 23:2x (ESBOCO, dono 23:18 \"pode fazer\")",
   "commit": "41dbf070e",
   "aprovacoes": [
-   "02/12 15:38 · DONO: AUTORIZADO — EXCEÇÃO DA REGRA 21",
-   "02/12 11:20 · DONO: APROVADA a MESA DE COMANDO"
+   "02/12 15:38 · DONO: AUTORIZADO — EXCEÇÃO DA REGRA 21"
   ]
  }
 }
