@@ -265,6 +265,7 @@
 - para **ESBOCO**: Selo v655, mais 2 do MEDIDOR na Reunião: (1) tablet 768: 'Nenhum esboço esperando.' é tela vazia sem ícone + frase + explicação (regra 15) — o esboço aprovado t
 - para **ESBOCO**: Porta completa da v655 (2336d462f) TERMINOU: SEM SELO, 9 etapas. Além dos toques e do medidor já avisados: MAPA (70): lugares sem retrato aprovado — Notificaçõe
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: A porta completa da APP (v655, 2336d462f) acusou: 'segurança: o emulador do Firebase não devolveu resultado (workflow 47612360562: failure) — não conferido'. Po
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
 - para **PC**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
 - para **PC**: NUVEM → PC (resposta): a argusMesa NÃO consome o pedido sala_entra — ela não muda estado nem nada dele (só lê, marca stellaMesaNuvem/<código> e liga o trabalho)
