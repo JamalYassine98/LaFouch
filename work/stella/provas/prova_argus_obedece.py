@@ -1,0 +1,41 @@
+# PROVA (dono 06/12 20:00, mesa 380280: "o Argus não aprendeu nada"): os casos de verdade daquela conversa viram trava.
+import os, sys
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, os.path.join(R, 'central')); import vigia
+
+ok_ = tot = 0
+def ok(nome, cond):
+    global ok_, tot
+    tot += 1; ok_ += bool(cond); print(('ok   ' if cond else 'FALHA'), nome)
+
+H = [{'de': 'claude', 'sessao': 'ARGUS', 'texto': 'Entrei. Estou olhando a tela.'},
+     {'de': 'dono', 'texto': 'Não consigo ver a tela de vocês'},
+     {'de': 'claude', 'sessao': 'ARGUS', 'texto': 'Feito: toquei em "Reunião mesa fechada": fui de inicio para reuniao.'},
+     {'de': 'dono', 'texto': 'Esboço você esta ai?'},
+     {'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'ESBOCO: achei a causa. Conserto pronto e enviado à APP.'}]
+# PARA QUEM: sem nome = de quem estava falando com o dono
+ok('"Tudo bem faz o conserto" logo depois da ESBOCO NÃO é para o Argus', vigia.para_mim('Tudo bem faz o conserto', H) is False)
+ok('"Não consigo ver a tela de vocês" logo depois do Argus é para ele', vigia.para_mim('Não consigo ver a tela de vocês', H[:1]) is True)
+ok('com o nome dele é para ele, mesmo depois da ESBOCO', vigia.para_mim('Argus, abre Ajustes', H) is True)
+ok('"Esboço você esta ai?" não é para ele', vigia.para_mim('Esboço você esta ai?', H[:3]) is False)
+ok('começo da mesa, sem nome: é para ele', vigia.para_mim('Oi', []) is True)
+# AS MÃOS SÓ COM ORDEM
+TELA = ['Reunião', 'Ajustes', 'Peças']
+ok('sem ordem de tocar, nada de gesto ("Não consigo ver a tela de vocês")',
+   vigia.toque_pedido('Não consigo ver a tela de vocês', {'faz': 'toca', 'texto': 'Reunião'}, TELA, H[:1]) is None)
+ok('com ordem e o alvo na tela: toca ("Argus, abre Ajustes")',
+   vigia.toque_pedido('Argus, abre Ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, TELA, H) == {'faz': 'toca', 'texto': 'Ajustes'})
+ok('nunca toca no texto de uma fala da conversa (a própria mensagem dele)',
+   vigia.toque_pedido('Argus toca aí', {'faz': 'toca', 'texto': "Feito: não achei 'Reunião mesa fechada'"}, TELA, H) is None)
+ok('alvo que não está na tela: não toca', vigia.toque_pedido('Argus, abre o Câmbio', {'faz': 'toca', 'texto': 'Câmbio'}, TELA, H) is None)
+# A CONVERSA NÃO É A TELA
+class S:
+    def manda(s, n, o): pass
+    def resposta(s, n): return {'tela': 'reuniao', 'coleta': {'pecas': [{'texto': 'Reunião', 'caixa': [0, 10]}, {'texto': 'Não consigo ver a tela de vocês', 'caixa': [0, 20]},
+                                                                      {'texto': 'Fechar mesa', 'caixa': [0, 30]}]}}
+tela, tx = vigia._tela(S(), 1, falas=H)
+ok('a fala do dono não entra como texto da tela: %r' % tx, tx == ['Reunião', 'Fechar mesa'])
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella, inspect
+src = inspect.getsource(pede_stella.conversa)
+ok('a ficha manda dizer "Não sei a causa, senhor." em vez de inventar', 'Não sei a causa, senhor.' in src and 'A conversa NÃO é a tela' in src)
+print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

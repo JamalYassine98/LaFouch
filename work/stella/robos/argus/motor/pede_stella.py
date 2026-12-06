@@ -104,7 +104,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'celular dele): para tocar, ponha na resposta "acao": {"faz": "toca", "texto": "<o texto visível do botão ou da linha>"} e diga '
          'em "resposta" o que vai tocar. Um toque por mensagem. O QUE AINDA NÃO FAZ: chamar ou acordar as sessões, mudar o app de '
          'verdade, ensinar. Se pedirem uma dessas, diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA '
-         'invente o motivo (permissão, comando, acesso). Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
+         'invente o motivo (permissão, comando, acesso). Quando não sabe a CAUSA de um problema, responda "Não sei a causa, senhor." e '
+         'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
+         'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
          '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}}.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])

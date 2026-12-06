@@ -18,7 +18,7 @@ def abre_sala(codigo):
     return A.SalaNuvem(codigo, sessao=QUEM)
 
 
-def _tela(S, n, prazo=3):   # 3 s no máximo (06/12 18:41: a mesa lenta — sem a tela a tempo, ele responde com o que tem)
+def _tela(S, n, prazo=3, falas=()):   # 3 s no máximo (06/12 18:41: a mesa lenta — sem a tela a tempo, ele responde com o que tem)
     """a tela que o celular mostra agora, em texto (a "coleta retrato" do laboratório): (nome, [textos de cima para baixo])."""
     try:
         S.manda(n, {'faz': 'coleta', 'modo': 'retrato'}); t = time.time(); r = None
@@ -30,6 +30,9 @@ def _tela(S, n, prazo=3):   # 3 s no máximo (06/12 18:41: a mesa lenta — sem 
     if not r: return None, []
     ps = (r.get('coleta') or {}).get('pecas') or []
     tx = [p['texto'].strip() for p in sorted(ps, key=lambda p: (p.get('caixa') or [0, 0])[1]) if (p.get('texto') or '').strip() and not p.get('fixo')]
+    conversa = [(m.get('texto') or '').strip().lower() for m in falas if (m.get('texto') or '').strip()]
+    # a CONVERSA não é a tela (dono 06/12 20:00): sai o que é uma fala da mesa (os rótulos curtos, como 'Reunião', ficam)
+    tx = [t for t in tx if not (len(t) >= 12 and any(t.lower() in c or c in t.lower() for c in conversa))]
     return r.get('tela'), tx[:6]
 
 
@@ -52,12 +55,34 @@ def _frase(tela, tx):
 # PARA QUEM É A MENSAGEM (dono 06/12 18:29: "ensina a ele que estou falando contigo e não com ele"): na mesa há várias cadeiras.
 # Chama outro pelo nome e não diz "Argus" = não é para o Argus. Sem nome nenhum = é para ele (ele é o fixo da mesa).
 OUTROS = ('esboço', 'esboco', 'app', 'nuvem', 'site', 'pc', 'claude', 'semp', 'titan', 'elia', 'lulinet', 'laulinet', 'ideias', 'retratos')
-def para_mim(texto):
+def _palavras(t):
     import re, unicodedata
-    t = unicodedata.normalize('NFC', (texto or '').lower()); lista = re.findall(r'[\wç]+', t); pal = set(lista)
+    return re.findall(r'[\wç]+', unicodedata.normalize('NFC', (t or '').lower()))
+
+
+def para_mim(texto, historico=()):
+    """PARA QUEM É (dono 06/12 18:29 e 20:00): com nome, é de quem foi chamado; SEM nome, é de quem estava falando com o dono — a última
+    voz da mesa antes dela (o dono respondeu "Tudo bem, faz o conserto" à ESBOCO e o Argus respondeu: não era para ele)."""
+    lista = _palavras(texto); pal = set(lista)
     if lista and lista[0] in OUTROS: return False   # começa chamando outro ("Esboço, olha o Argus") = é para esse outro
     if 'argus' in pal: return True
-    return not any(o in pal for o in OUTROS)
+    if any(o in pal for o in OUTROS): return False
+    antes = [m for m in historico if m.get('de') != 'dono' and m.get('texto')]
+    return not antes or (antes[-1].get('sessao') or '').upper() == 'ARGUS'
+
+
+TOQUE = ('toca', 'toque', 'tocar', 'aperta', 'aperte', 'apertar', 'clica', 'clique', 'clicar', 'abre', 'abra', 'abrir', 'entra', 'entre',
+         'entrar', 'vai', 'vá', 'ir', 'volta', 'volte', 'voltar', 'mostra', 'mostre', 'toque', 'pulsa', 'pulse', 'abrí', 'tocá')
+def toque_pedido(mensagem, acao, textos, historico=()):
+    """AS MÃOS SÓ COM ORDEM (dono 06/12 20:00: "Eu não solicitei isso Argus"): o gesto vale só se a mensagem do dono MANDA mexer
+    (um verbo de toque) e o alvo está na tela dele — nunca o texto de uma fala da conversa (ele tentou tocar na própria mensagem)."""
+    if not acao: return None
+    if not set(_palavras(mensagem)) & set(TOQUE): return None
+    alvo = (acao.get('texto') or '').strip().lower()
+    aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
+    if not alvo or any(aspas(alvo) in aspas((m.get('texto') or '').lower()) for m in historico): return None
+    if textos and not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
+    return acao
 
 
 def pensa_argus(mensagem, tela, textos, historico):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
@@ -116,12 +141,14 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
             if sala.get('estado') != 'ligada': break
             for m in sorted((m for m in S.mensagens() if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
                 visto = m['em']
-                if not para_mim(m.get('texto') or ''): continue   # falou com outro da mesa (teste v655, 06/12 18:29): o Argus fica quieto
-                n = _numero(sala, max(n, getattr(S, 'inicio', 0))); tela, tx = _tela(S, n)   # o número vem depois das ordens passadas pela faxina
-                try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, [x for x in S.mensagens() if x.get('em', '') <= m['em']])
+                hist = [x for x in S.mensagens() if x.get('em', '') < m['em']]
+                if not para_mim(m.get('texto') or '', hist): continue   # falou com outro da mesa: o Argus fica quieto
+                n = _numero(sala, max(n, getattr(S, 'inicio', 0))); tela, tx = _tela(S, n, falas=hist)   # o número vem depois das ordens passadas pela faxina
+                try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, hist + [m])
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
                 if rp.get('texto'): S.fala(rp['texto'][:500])
                 else: S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
+                rp['acao'] = toque_pedido(m.get('texto') or '', rp.get('acao'), tx, hist)   # as mãos só com ordem do dono
                 if rp.get('acao') and pedidos is not None:   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
                     volta = queue.Queue(); pedidos.put((rp['acao'], volta))
                     try: S.fala(('Feito: %s.' % volta.get(timeout=20))[:500])
