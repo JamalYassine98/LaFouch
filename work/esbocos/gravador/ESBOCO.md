@@ -40,3 +40,11 @@ o grátis primeiro; pago só com o sim do dono) → entrega como PENDÊNCIA na C
 
 ## O dono decide (em partes)
 Parte 1 · Parte 2 · Parte 3 · Parte 4 — cada uma com "aprovado". Depois: o esboço montável (código na cópia) e as provas.
+
+## O que o dono VÊ (montável, 06/12 00:3x — base 41dbf070e = a v655 do Teste; mudanca.patch + fotos.py; esboco_caso_argus.jpg)
+- Central Stella › Pendências › ARGUS: cada CASO é uma linha (urgente = ponto vermelho e conta nos urgentes; atenção = amarelo):
+  "Venda não salvou · 14 vezes desde 09:10" (texto curto: o longo encolhia a letra do grupo inteiro — L4).
+- Tocar → a tela do caso (lugar ›, "‹ Central Stella"): três linhas de ler ⌄ (Quando · Onde · Causa provável, família da dobra
+  dbS/dbV/dobraSeta) e "Quem conserta": Chamar a <SESSÃO> › (o MESMO Chamar da Reunião, aprovado 21:47).
+- Caso resolvido (o erro parou) → o Argus tira da lista; a tela vazia diz "Caso resolvido".
+Fotos sem erro de página (Hoje × Proposta). NÃO testado: aparelho real. O registro e a leitura das sessões não são tela do dono.
