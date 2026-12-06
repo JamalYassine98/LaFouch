@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| NUVEM | B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect) | tools/regras-teste.py |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 06/12 00:13 — ESBOCO: trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM
 - 06/12 00:09 — ESBOCO: esboço da trava das cotas pronto (esperando o dono); mesa-compartilhada conferida (respondida pela Mesa 19:11) — mostrar ao dono
 - 06/12 00:08 — ESBOCO: câmeras de verdade das sessões (Reunião parte 2): aparelho de cada sessão + um crachá só; provas 6/6 ARGUS, 6/6 ESBOCO, 7/7 porta, 11/11, 10/10, 105/105
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 20:23 — APP: Reunião: mesa viva vem da sala (7a23aa5a0, sem publicar); fotos de novo à ESBOCO
 - 05/12 19:35 — PC: Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)
 - 05/12 19:25 — PC: Campainha da Mesa: navegador do Argus montado (perfil D:\Stella\robos\argus\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos
-- 05/12 19:19 — APP: A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO
