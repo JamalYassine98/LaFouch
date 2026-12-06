@@ -97,6 +97,9 @@
   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
   function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos'].indexOf(v) >= 0; }
+  // a VISITA (dono 06/12 19:33–19:41): abrir a câmera de alguém = a tela DELE na tela inteira, como se ele te desse uma visita.
+  // Uma lista só: a câmera aberta da Reunião e a câmera ampliada do escritório do Argus. O setView põe html.visita; o CSS faz o resto.
+  function emVisita(v) { return ['reucam', 'argcam'].indexOf(v) >= 0; }
   S.view = 'inicio';
   S.hmode = 'lista';
   S.day = '';

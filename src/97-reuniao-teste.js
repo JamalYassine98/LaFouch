@@ -28,7 +28,7 @@
   // a fala de cada um vira BALÃO em cima da câmera dele (como os robôs na Mesa da Stella); fica até a próxima fala dele
   function reuFala(ses, texto) {
     if (ses === null) { if (REU.fala && Object.keys(REU.fala).length) { REU.fala = {}; render(); } return true; }   // o dono falou: os balões saem
-    if (S.view !== 'reuniao' || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
+    if (!(S.view === 'reuniao' || (S.view === 'reucam' && S.reuVez === ses)) || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
     REU.fala = REU.fala || {}; if (REU.fala[ses] !== texto) { REU.fala[ses] = texto; render(); } return true;   // só redesenha quando muda
   }
   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
@@ -89,14 +89,17 @@
     if (REU.sala) h += '<button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>';
     el.innerHTML = h;
   }
-  // a câmera aberta: a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus) e a conversa só com ela
+  // A VISITA (aprovada 06/12 19:41; substitui a câmera aberta de 05/12): a tela da pessoa na tela inteira (html.visita, emVisita);
+  // por cima só o que é do dono — o "‹ Reunião" da navegação (vira a pílula), a conversa redonda e a resposta dela em balão
   function renderReuCam() {
     var el = $('v-reucam');
     if (!el || S.view !== 'reucam') return;
     var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
     if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
-    el.innerHTML = '<div class="top saCab"><div><h1>' + esc(p.nome) + '</h1></div><span class="saNums">' + esc(p.faz || 'na mesa') + (p.tela ? ' · <b>' + esc(p.tela) + '</b>' : '') + '</span></div>' +
-      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>';
+    var fala = REU.fala && REU.fala[p.id];
+    el.innerHTML = '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
+      (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>' +
+      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(fala) + '</p>' : '');
   }
   ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
   // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
@@ -172,7 +175,7 @@
   function reuChamados() { return reuNaMesa().filter(function (p) { return p.aqui; }); }
   function reuPip() {
     // a conversa da MESA: presa embaixo nas telas da Reunião; no escritório de um robô some (lá a conversa é com ele); nas outras, o botão
-    if (typeof TV_CV === 'object' && TV_CV) { TV_CV.doca(S.view === 'reuniao' || S.view === 'reucam'); TV_CV.el.hidden = S.view === 'argus'; }
+    if (typeof TV_CV === 'object' && TV_CV) { TV_CV.doca(S.view === 'reuniao'); TV_CV.el.hidden = S.view === 'argus'; }
     var c = document.getElementById('reuPip'), L = reuTeste() && S.view !== 'reuniao' && S.view !== 'reucam' ? reuChamados() : [];
     if (!L.length) { if (c) c.remove(); return; }
     if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }

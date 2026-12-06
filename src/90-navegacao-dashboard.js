@@ -16,7 +16,8 @@
     window.__onlAba = '';
     S.view = v;
     document.documentElement.dataset.view = v;
-    document.documentElement.classList.toggle('semBarra', semBarra(v));   // a tela aberta no <html>: o CSS de uma área inteira mora num lugar só (ex.: a aba azul da Stella)
+    document.documentElement.classList.toggle('semBarra', semBarra(v));
+    document.documentElement.classList.toggle('visita', emVisita(v));   // a tela aberta no <html>: o CSS de uma área inteira mora num lugar só (ex.: a aba azul da Stella)
     S.msg = '';
     // o endereço só mostra a tela (o voltar mora na pilha, src/99c-navegacao-s435.js): troca no lugar e mantém a guarda do voltar
     try { history.replaceState(history.state, '', '#' + v); } catch (e) {}

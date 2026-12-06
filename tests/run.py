@@ -2570,6 +2570,31 @@ async def main():
             print(('  ok  ' if lc_ok else ' FALHA ') + 'tela parada não muda: nenhuma mudança no DOM em 1 s (Início, Vendas, Caixa, Central, Sala do Argus) — o realce da barra não se regrava')
             if not lc_ok: falhas.append('tela parada muda'); print('        veio', lc_res)
 
+            # 06/12 (dono 19:41) · A VISITA: tocar numa câmera = a tela da pessoa no celular inteiro, na Reunião (reucam) e no escritório
+            # do Argus (argcam): html.visita, a câmera (.saCam) do tamanho da tela, sem topo/barra/faixa do app à vista, a pílula "‹" (.nvVs)
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=404, body=''))
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page(); er5 = []; pr.on('pageerror', lambda e: er5.append(str(e)))
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
+            VIS = """() => { const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0; };
+                const cam = [...document.querySelectorAll('#v-' + window.__LF.S.view + ' .saCam')].find(vis), r = cam && cam.getBoundingClientRect();
+                return [window.__LF.S.view, document.documentElement.classList.contains('visita'), !!r && r.width >= innerWidth - 1 && r.height >= innerHeight * 0.8,
+                        ['#mainnav', '.logo-top', '#canalFaixa'].filter(q => vis(document.querySelector(q))), vis([...document.querySelectorAll('.nvVs')].find(vis))]; }"""
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes', aqui: true } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('reuniao'); }")
+            await pr.wait_for_timeout(700)
+            await pr.evaluate("() => { const b = document.querySelector('[data-act=reuCam][data-id=ARGUS]'); b && b.click(); }"); await pr.wait_for_timeout(900)
+            vs_reu = await pr.evaluate(VIS)
+            await pr.evaluate("() => { window.__LF.S.argusRodada = { que: 'app', feitas: 3, total: 9, olhos: [{ n: 1, tela: 'Peças', estado: 'at', feitos: [], fila: [] }] }; window.__LF.setView('argus'); }"); await pr.wait_for_timeout(600)
+            await pr.evaluate("() => { const b = document.querySelector('[data-act=saOlho]'); b && b.click(); }"); await pr.wait_for_timeout(900)
+            vs_esc = await pr.evaluate(VIS)
+            await ctx_r.close(); await bt.close()
+            vs_ok = vs_reu == ['reucam', True, True, [], True] and vs_esc == ['argcam', True, True, [], True] and not er5
+            total += 1
+            print(('  ok  ' if vs_ok else ' FALHA ') + 'a visita: câmera aberta (Reunião e escritório do Argus) = a tela da pessoa no celular inteiro, sem topo/barra/faixa, com a pílula "‹"')
+            if not vs_ok: falhas.append('a visita'); print('        veio', vs_reu, vs_esc, er5[:2])
+
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
             # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).
