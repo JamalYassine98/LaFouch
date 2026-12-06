@@ -1,8 +1,12 @@
 {
  "nome": "APP",
- "agora": "publicar a v657 SÓ no LaFouch Teste (dono 20:30: pode publicar)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796599927.7453277,
+   "r": "v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30"
+  },
   {
    "t": 1796599767.6178253,
    "r": "v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC"
@@ -38,10 +42,6 @@
   {
    "t": 1796523226.2690363,
    "r": "ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois"
-  },
-  {
-   "t": 1796522288.197668,
-   "r": "Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo"
   }
  ],
  "leu": 1796599669.8527873
