@@ -1,11 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Mesa: impressão da APP + faxina por lógica ao abrir mesa nova (ramo, sem publicar)",
- "arquivos": [
-  "functions/mesa.js",
-  "functions/sala.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796519122.3317704,
+   "r": "Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado"
+  },
   {
    "t": 1796518350.421807,
    "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
@@ -41,10 +42,6 @@
   {
    "t": 1796344165.9306874,
    "r": "Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)"
-  },
-  {
-   "t": 1796338762.2560313,
-   "r": "Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada"
   }
  ],
  "leu": 1796519007.6724427
