@@ -7,8 +7,8 @@
   function saConversa() {
     if (S.view !== 'argus') { if (SA_CV) { SA_CV.remove(); SA_CV = null; } return; }
     if (!SA_CV) {
-      SA_CV = cvCria({ id: 'saConversa', titulo: 'Conversa com o Argus', ph: 'Fale com o Argus…', vazio: 'Fale com o Argus: ele responde do PC, aqui no escritório dele.',
-        quem: function (m) { return m.de === 'argus' ? 'ARGUS' : ''; }, envia: saEnvia });
+      SA_CV = cvCria({ id: 'saConversa', ph: 'Fale com o Argus…', vazio: 'Fale com o Argus: ele responde do PC, aqui no escritório dele.',
+        quem: function (m) { return m.de === 'argus' ? 'Argus' : ''; }, rosto: function (m) { return m.de === 'argus' ? 'img/stella/argus.jpg' : ''; }, envia: saEnvia });
       SA_CV.doca(true);
     }
     SA_CV.desenha(S.saConv || []);

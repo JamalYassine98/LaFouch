@@ -278,8 +278,10 @@
   var TV_CV = null;
   function tvConversa() {
     if (TV.estado !== 'testando') { if (TV_CV) { TV_CV.remove(); TV_CV = null; } return; }
-    if (!TV_CV) TV_CV = cvCria({ id: 'tvConversa', titulo: 'Conversa com o Claude', ph: 'Fale com o Claude', vazio: 'Escreva para o Claude: ele lê enquanto está na sala.',
-      quem: function (m) { return m.de === 'claude' && m.sessao ? m.sessao : ''; },
+    if (!TV_CV) TV_CV = cvCria({ id: 'tvConversa', ph: 'Fale com o Claude', vazio: 'Escreva para o Claude: ele lê enquanto está na sala.',
+      quem: function (m) { return m.de === 'dono' ? '' : tvRatoNomeDe(m.sessao); },
+      rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+      fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
       envia: function (t) {
         var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
         tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })

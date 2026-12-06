@@ -3267,32 +3267,50 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 #v-voz .mqRet{margin-bottom:16px}
 
 /* conversa recolhida (dono 04/12 01:07): só o botão redondo no canto, acima da barra; a bolinha avisa mensagem nova do Claude */
-.tvB .tvQuem{display:block;font-size:11px;letter-spacing:.06em;color:var(--mut);margin-bottom:2px}   /* Fila 125: a sessão que fala, em cima, pequeno */
 
-/* A CONVERSA DO LABORATÓRIO, refeita (dono 04/12 02:01): fechada = o botão redondo; aberta = o painel de baixo com a caixa dentro */
+/* A CONVERSA — o desenho aprovado das Conversas da Stella (03/12 08:40–09:09) como padrão de todas (dono 05/12 22:21–22:28).
+   Fechada = o botão redondo; presa (doca) = só a caixa, com a sua última fala em cima; aberta = a janela "Conversas" em cima da caixa */
 .cvz .tvBola{position:fixed;right:16px;bottom:calc(var(--chao,0px) + 16px);z-index:9980;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .cvz .tvBola.nova::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
-.cvz .tvFundo,.cvz .tvPainel{display:none}
-.cvz.aberta .tvBola{display:none}
+.cvz .tvFundo,.cvz .tvPainel,.cvz .tvCx,.cvz .cvUlt{display:none}
+.cvz.aberta .tvBola,.cvz.doca .tvBola{display:none}
 .cvz.aberta .tvFundo{display:block;position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.5)}
-.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--tvTec,0px);z-index:9986;max-height:min(72vh,calc(100vh - var(--tvTec,0px) - 80px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:calc(var(--tvTec,0px) + 68px);z-index:9986;max-height:min(70vh,calc(100vh - var(--tvTec,0px) - 148px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px 0;box-sizing:border-box}
+.cvz .cvAlca{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 0 8px}
+.cvz.aberta .tvCx,.cvz.doca .tvCx{display:flex;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--chao,0px) + 8px)}
+.cvz.aberta .tvCx{bottom:calc(var(--tvTec,0px) + 12px)}
+.cvz.doca:not(.aberta) .tvCx{z-index:50}
+.cvz.doca:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
 .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
-.cvz .tvTopo b{font-size:17px}
+.cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
 .cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
 .cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}
+.cvz .tvLista .lbl{margin:8px 0 0}
 .cvz .tvB{margin:0;max-width:86%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
 .cvz .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
+.cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:92%}
+.cvz .cvL .tvB{max-width:none;flex:1;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvRosto{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600}
 .cvz .tvB.err{color:var(--bad)}
 .cvz .tvB small{color:var(--mute);font-size:12px}
-.cvz .tvQuem{display:block;font-size:11px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
+.cvz .tvQuem{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 .cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
-.cvz .tvCx{display:flex;align-items:center;gap:8px}
+.cvz .cvAnt{border-bottom:1px solid var(--line)}
+.cvz .cvAnt summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}
+.cvz .cvAnt summary::-webkit-details-marker{display:none}
+.cvz .cvAnt summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvz .cvAnt summary small{color:var(--mute);font-size:13px}
+.cvz .cvAnt summary::after{content:"⌄";color:var(--mute)}
+.cvz .cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+.cvz .cvUlt .tvB.eu{align-self:flex-end;pointer-events:auto}
+.cvz .tvCx{align-items:center;gap:8px}
 .cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
-.cvz input{flex:1;min-width:0;min-height:44px;padding:0 48px 0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
-.cvMic{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+.cvz input{flex:1;min-width:0;min-height:48px;padding:0 48px 0 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.cvHist{position:absolute;left:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
+.cvMic{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
 .cvMic.on{color:var(--bad)}
 .cvz[hidden]{display:none}
-.cvz .tvEnv{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
+.cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
 /* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
 .reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
 .saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
@@ -3303,19 +3321,21 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
 .reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
 .reuJn .ljCorpo{align-items:stretch;text-align:left}
-#v-reuniao,#v-reucam{padding-bottom:80px}   /* o espaço da conversa presa */
+#v-reuniao,#v-reucam{padding-bottom:136px}   /* o espaço da conversa presa (a caixa + a sua última fala) */
 #v-reucam .saCam{height:480px;width:236px;margin-top:16px}
 /* a MESMA conversa do laboratório, presa embaixo nas telas da Reunião (só a caixa); em qualquer outra tela, o botão redondo */
-.cvz.doca:not(.aberta) .tvBola{display:none}
-.cvz.doca:not(.aberta) .tvPainel{display:flex;position:fixed;left:16px;right:16px;bottom:calc(var(--chao) + 8px);z-index:50;padding:8px 0;background:var(--bg)}
-.cvz.doca:not(.aberta) :is(.tvTopo,.tvLista){display:none}
-#v-argus{padding-bottom:80px}   /* o espaço da conversa presa do escritório */
+#v-argus{padding-bottom:136px}   /* o espaço da conversa presa do escritório (a caixa + a última fala) */
 #saConversa{--accent-fg:#5cc8ff}   /* no escritório do Argus, o azul dele (o enviar e a fala do dono) */
 /* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
 #reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
 #reuPip.esq{right:auto;left:16px}
 .saMon.reuMini{position:relative;top:auto;left:auto;right:auto;width:96px;height:172px;opacity:1;border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .saMon.reuMini .saEt{font-size:11px;padding:2px 6px}
+/* a resposta de cada um em BALÃO em cima da câmera dele (o mesmo balão dos robôs na Mesa da Stella, 03/12 08:55) */
+.reuBal{position:absolute;left:8px;right:8px;top:8px;z-index:3;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:13px;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;animation:reuBal .4s var(--lux-in) both}
+@keyframes reuBal{from{opacity:0;transform:scale(.7) translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reuBal{animation:none}}
 /* o ponteiro de cada um TAMBÉM nas câmeras: o mesmo desenho (.tvRato), no ponto em que ele está na tela dele, em escala da câmera */
 .saTela .tvRato{position:absolute;transform:scale(.6);transform-origin:0 0;transition:left .46s var(--lux-in),top .46s var(--lux-in);z-index:2}
 .saMon.reuMini .saTela .tvRato b{display:none}
