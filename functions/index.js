@@ -1014,6 +1014,28 @@ exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (r
     abriu: (nova, agora) => Faxina.faz(faxinaIo, nova, agora),
   }, b, Date.now()));
 });
+// B8 · a MESA NO ARGUS DA NUVEM (mesanuvem.js): só existe no lafouch-teste (na loja real esta função nem é publicada)
+const MesaNuvem = require('./mesanuvem');
+if (Ambiente.TESTE) {
+  const { GoogleAuth } = require('google-auth-library');
+  const google = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
+  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.PROJETO + '/locations/us-central1/jobs/stella-argus-mesa:run';
+  exports.argusMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
+    const p = ev.data && ev.data.data();
+    const r = await MesaNuvem.atende({
+      pcOn: async () => (await admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com').ref('presenca/argus/pc/on').get()).val() === true,
+      usado: async (m) => { const d = await fsx().doc('stellaCotas/' + m).get(); return d.exists ? +d.get(MesaNuvem.COTA.campo) || 0 : 0; },
+      // um trabalho só por sala: o marco é criado uma vez (create falha se já existe)
+      marca: (c) => fsx().doc('stellaMesaNuvem/' + c).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
+        .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),
+      fala: (c, m) => fsx().doc('salas/' + c + '/mensagens/' + MesaNuvem.ID_CHEGANDO).set(m),
+      liga: async (c, vence) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
+        data: { overrides: { containerOverrides: [{ args: ['mesa', c, String(vence)] }] } } }),
+    }, p, Date.now());
+    if (r.faz !== 'nada') console.log('argusMesa', ev.params.id, r.faz, r.codigo || '');
+  });
+}
+
 // a FAXINA DA MESA (faxina.js): lê todas as salas — inclusive as que o TTL apagou e só sobraram em subcoleções —, passa as pendências
 // para a sala nova e apaga o resto (documento, subcoleções e fotos)
 const Faxina = require('./faxina');

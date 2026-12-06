@@ -6,7 +6,7 @@
 //   node teste_vivo.mjs <firestore.teste.rules> <storage.teste.rules> <saida.json>
 import fs from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp, increment } from 'firebase/firestore';
 import { ref, uploadBytes, getBytes, deleteObject } from 'firebase/storage';
 import { ref as dbRef, set as dbSet, get as dbGet, onDisconnect, serverTimestamp as dbAgora } from 'firebase/database';
 
@@ -71,6 +71,9 @@ const CAM = 'salas/123456/aqui/ARGUS.jpg';
 const AQUI = (o) => Object.assign({ sessao: 'ARGUS', tela: 'Caixa', faz: 'toca no Cobrar', x: 50, y: 72.5, foto: CAM, em: Date.now() }, o);
 const aquiPronto = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI())); };
 const camPronta = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => uploadBytes(ref(c.storage(), CAM), jpg(50), { contentType: 'image/jpeg' })); };
+const CHEG = (f) => doc(f, 'salas', '123456', 'mensagens', 'ARGUS-chegando');
+const chegando = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: new Date().toISOString() })); };
+const livro = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 3600, claude_usd: 1 }));
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -195,6 +198,27 @@ const CASOS = [
   ['db', 'cliente', 'cliente vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
   ['db', 'aparelho', 'o celular anônimo vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
   ['db', 'sem login', 'sem login vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
+  // B8: o "pensando…" do Argus da nuvem (a função escreve; só o Argus, pela sala, troca pela 1ª fala)
+  ['fs', 'argus na sala', 'o Argus troca o "pensando…" pela 1ª fala', true, chegando, (c) => updateDoc(CHEG(c.firestore()), { texto: 'Senhor, o PC está desligado. Sigo assim, um pouco mais lento.', pensando: false, em: new Date().toISOString() })],
+  ['fs', 'sessão da sala', 'a APP troca o "pensando…" do Argus', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { texto: 'Oi', pensando: false, em: 'x' })],
+  ['fs', 'argus na sala', 'o Argus muda quem falou', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { de: 'dono', texto: 'Oi', pensando: false, em: 'x' })],
+  ['fs', 'argus na sala', 'o Argus volta a "pensando"', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { texto: 'Oi', pensando: true, em: 'x' })],
+  ['fs', 'argus na sala', 'o Argus muda outra mensagem', false, comMsg, (c) => updateDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { texto: 'Mudei' })],
+  ['fs', 'aparelho', 'o celular cria o "pensando…" do Argus', false, salaPronta('ligada'), (c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: 'x' })],
+  // TRAVA DAS COTAS: o livro único stellaCotas/<AAAA-MM> — os crachás somam (só cresce), o dono lê
+  ['fs', 'argus na nuvem', 'o Argus da nuvem soma no livro do mês', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: increment(3600), cloudrun_gib_s: increment(7200) }, { merge: true })],
+  ['fs', 'argus no PC', 'o Argus do PC soma no mesmo livro', true, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(0.12) })],
+  ['fs', 'semp no PC', 'outro robô soma no livro do dia', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12-06'), { groq_pedidos: increment(1) }, { merge: true })],
+  ['fs', 'argus no PC', 'diminuir o que já foi gasto', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 10 })],
+  ['fs', 'argus no PC', 'campo que não é da tabela', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { gpu_s: increment(1) })],
+  ['fs', 'argus no PC', 'valor em texto', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: '0,12' })],
+  ['fs', 'argus no PC', 'período fora do formato', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'dezembro'), { claude_usd: 1 })],
+  ['fs', 'argus vencido', 'crachá vencido soma', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(1) })],
+  ['fs', 'cliente', 'cliente soma no livro', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(1) })],
+  ['fs', 'argus no PC', 'apagar o livro', false, livro, (c) => deleteDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
+  ['fs', 'cliente', 'cliente lê o livro', false, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
+  ['fs', 'dono do teste', 'o dono lê o livro', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
+  ['fs', 'argus no PC', 'o robô lê o livro (para perguntar se cabe)', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],

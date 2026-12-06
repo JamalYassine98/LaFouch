@@ -128,7 +128,16 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   (stellaPasse → signInWithCustomToken), grava on:true e deixa o onDisconnect gravando on:false: caiu a conexão, marca na hora.
   Só o crachá daquele robô naquele lugar escreve. Leem o dono do teste e os robôs; as funções leem como admin.
   As regras são geradas pelo `tools/regras-teste.py` em `database.teste.rules.json` (robôs e lugares = os do stella.js; o teste-regras-teste
-  confere) e sobem no publicar-nuvem (teste). A loja real não tem Realtime Database. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  confere) e sobem no publicar-nuvem (teste). A loja real não tem Realtime Database.
+- B8 · O ARGUS DA NUVEM NA MESA (aprovada 05/12 23:54; só teste — `exports.argusMesa` só existe quando o projeto é o lafouch-teste):
+  gatilho na criação de `stellaPedidos`. Num `sala_entra` ao Argus: PC presente (`presenca/argus/pc/on`) → nada (o PC pega). PC ausente →
+  pergunta ao livro das cotas se a mesa inteira (vCPU-s até o prazo) cabe no mês; marca `stellaMesaNuvem/<código>` (create: um trabalho só
+  por sala); escreve `salas/<c>/mensagens/ARGUS-chegando` {de:'claude', sessao:'ARGUS', texto:'', pensando:true, em} e liga o trabalho
+  `stella-argus-mesa` (us-central1) com `mesa <código> <vence em s>`. Não cabe → a sala recebe "Argus fora: PC desligado e a cota do mês
+  acabou.". Só o Argus (login da sala, sessão ARGUS) troca o ARGUS-chegando pela 1ª fala (texto, pensando:false, em).
+  Lógica em `functions/mesanuvem.js`; prova `teste-mesanuvem.js`.
+- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<AAAA-MM>` e `<AAAA-MM-DD>`. Os crachás da Stella somam com incremento;
+  os campos (lista CAMPOS_COTAS do regras-teste.py) são números que só crescem. O dono e os robôs leem; ninguém apaga. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

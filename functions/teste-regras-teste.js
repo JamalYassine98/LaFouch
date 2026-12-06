@@ -9,7 +9,7 @@ let saiu = '';
 try { saiu = execFileSync('python3', [path.join(RAIZ, 'tools/regras-teste.py'), '--conferir'], { encoding: 'utf8' }); } catch (e) { saiu = String(e.stdout || '') + String(e.stderr || ''); }
 ok(/iguais às reais \+ relatórios \+ Argus ao vivo \+ salas \+ mesa/.test(saiu), 'regras do teste = firestore.rules da loja (dono do teste) + só relatórios, Argus ao vivo e salas (remontar: python3 tools/regras-teste.py)');
 const real = fs.readFileSync(path.join(RAIZ, 'firestore.rules'), 'utf8'), teste = fs.readFileSync(path.join(RAIZ, 'firestore.teste.rules'), 'utf8');
-ok(!/relatorios/.test(real) && !/stellaArgus/.test(real) && !/salas/.test(real) && !/equipe\(\)/.test(real), 'as áreas do teste (relatórios, Argus ao vivo, salas e o crachá da mesa) NUNCA entram nas regras da loja real');
+ok(!/relatorios/.test(real) && !/stellaArgus/.test(real) && !/salas/.test(real) && !/equipe\(\)/.test(real) && !/stellaCotas/.test(real), 'as áreas do teste (relatórios, Argus ao vivo, salas, o crachá da mesa e o livro das cotas) NUNCA entram nas regras da loja real');
 ok(!/jJzNDoMHtuRNOAF1GhJfNYDMlE63/.test(teste) && /uvYpqxPJZjTsSE9SACouW0nZH4d2/.test(teste), 'o teste só conhece o dono do projeto de teste');
 const bloco = teste.slice(teste.indexOf('match /relatorios/'));
 ok(/allow create:/.test(bloco) && !/allow (read|get|list|update|delete|write)/.test(bloco.slice(0, bloco.indexOf('\n    }'))), 'relatórios: só criar — ninguém lê, muda ou apaga pelo celular');
@@ -32,7 +32,8 @@ const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
 ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
 const sal = teste.slice(teste.indexOf('match /salas/'), teste.indexOf('// TESTE (05/12/2026): MESA'));
 ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow create: if n\.matches\('\^\(ESBOCO\|APP\|NUVEM\|SITE\|PC\|IDEIAS\|RETRATOS\|ARGUS\)-\[0-9\]\{4\}\$'\) && daSala\(c\) && daSessao\(n\)/.test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
-  && /duration\.value\(1, 'h'\)/.test(sal) && !/allow (write|update|delete)/.test(sal.slice(sal.indexOf('match /ordens/'))), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem e resposta ninguém muda nem apaga');
+  && /duration\.value\(1, 'h'\)/.test(sal) && (sal.slice(sal.indexOf('match /ordens/')).match(/allow (write|update|delete)/g) || []).length === 1
+  && /allow update: if m == 'ARGUS-chegando' && daSala\(c\) && request\.auth\.token\.sessao == 'ARGUS'/.test(sal), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem, resposta e mensagem ninguém muda nem apaga — só o Argus troca o próprio "pensando…" (B8)');
 const mesa = teste.slice(teste.indexOf('// TESTE (05/12/2026): MESA'));
 ok(/match \/mov\/\{d\} \{\s*allow read, create: if equipe\(\);\s*\}/.test(mesa) && !/allow (delete|write)/.test(mesa) && !/zbase/.test(mesa)
   && /zapDe\(d\) && request\.resource\.data\.st == 'pend'/.test(mesa) && !/st == 'ok'/.test(mesa), 'mesa: a equipe lê e cria movimentos, lê as cópias e só pede/cancela/diz "estou aqui" no zap-<aparelho>; nunca apaga, nunca aprova');
@@ -43,6 +44,10 @@ const pres = rtdb.presenca.$robo.$onde;
 ok(rtdb['.read'] === false && rtdb['.write'] === false && pres['.validate'].includes('/^(' + Stella.ROBOS.join('|') + ')$/') && pres['.validate'].includes('/^(' + Stella.ONDES.join('|') + ')$/')
   && pres['.write'] === 'auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now' && pres.$outro['.validate'] === false,
   'presença ao vivo: só presenca/<robô>/<onde> {on, desde}, escrita só pelo crachá daquele robô naquele lugar; robôs e lugares = os da Stella; o resto fechado');
+const cot = teste.slice(teste.indexOf('// TESTE (06/12/2026): o LIVRO DAS COTAS'));
+ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cot) && /allow create: if cracha\(\)/.test(cot) && /allow update: if cracha\(\) && cotaCresce\(request\.resource\.data, resource\.data\)/.test(cot)
+  && !/allow (delete|write)/.test(cot.slice(0, cot.indexOf('match /', cot.indexOf('match /stellaCotas/') + 5) > 0 ? cot.indexOf('match /', cot.indexOf('match /stellaCotas/') + 5) : cot.length))
+  && cot.includes("'" + require('./mesanuvem').COTA.campo + "'"), 'livro das cotas: só os crachás da Stella somam (só cresce), o dono e os robôs leem, ninguém apaga; o campo da B8 é um dos do livro');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
 ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && cfg.database.rules === 'database.teste.rules.json' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage && !cfgReal.database, 'publicar no teste usa firebase.teste.json (com a presença); a loja real continua com firebase.json, sem Realtime Database');
 console.log(falhas ? falhas + ' FALHA(S)' : 'regras-teste: tudo ok');

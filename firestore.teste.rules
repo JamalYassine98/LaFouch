@@ -296,6 +296,11 @@ service cloud.firestore {
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+        // B8: o "pensando…" que a nuvem escreve ao ligar o Argus da nuvem; só o próprio Argus (login da sala, sessão ARGUS) o troca pela 1ª fala
+        allow update: if m == 'ARGUS-chegando' && daSala(c) && request.auth.token.sessao == 'ARGUS' && viva(c)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
+          && request.resource.data.em is string && request.resource.data.em.size() <= 40;
       }
       // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
       match /aqui/{s} {
@@ -334,6 +339,23 @@ service cloud.firestore {
         || (request.resource.data.st == 'no' && request.resource.data.get('rev', false) == true)        // cancelar o próprio pedido
         || (request.resource.data.get('st', '') == resource.data.get('st', '')
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
+    }
+    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem); o dono lê; ninguém apaga
+    function cotaCresce(d, a) {
+      return d.keys().hasOnly(['claude_usd', 'groq_pedidos', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'build_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_mb'])
+          && (!('claude_usd' in d) || (d.claude_usd is number && d.claude_usd >= a.get('claude_usd', 0)))
+          && (!('groq_pedidos' in d) || (d.groq_pedidos is number && d.groq_pedidos >= a.get('groq_pedidos', 0)))
+          && (!('cloudrun_vcpu_s' in d) || (d.cloudrun_vcpu_s is number && d.cloudrun_vcpu_s >= a.get('cloudrun_vcpu_s', 0)))
+          && (!('cloudrun_gib_s' in d) || (d.cloudrun_gib_s is number && d.cloudrun_gib_s >= a.get('cloudrun_gib_s', 0)))
+          && (!('build_min' in d) || (d.build_min is number && d.build_min >= a.get('build_min', 0)))
+          && (!('testlab_fisico_min' in d) || (d.testlab_fisico_min is number && d.testlab_fisico_min >= a.get('testlab_fisico_min', 0)))
+          && (!('testlab_virtual_min' in d) || (d.testlab_virtual_min is number && d.testlab_virtual_min >= a.get('testlab_virtual_min', 0)))
+          && (!('imagens_mb' in d) || (d.imagens_mb is number && d.imagens_mb >= a.get('imagens_mb', 0)));
+    }
+    match /stellaCotas/{p} {
+      allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
+      allow create: if cracha() && p.matches('^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$') && cotaCresce(request.resource.data, {});
+      allow update: if cracha() && cotaCresce(request.resource.data, resource.data);
     }
   }
 }

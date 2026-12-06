@@ -134,6 +134,11 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+        // B8: o "pensando…" que a nuvem escreve ao ligar o Argus da nuvem; só o próprio Argus (login da sala, sessão ARGUS) o troca pela 1ª fala
+        allow update: if m == 'ARGUS-chegando' && daSala(c) && request.auth.token.sessao == 'ARGUS' && viva(c)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
+          && request.resource.data.em is string && request.resource.data.em.size() <= 40;
       }
       // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
       match /aqui/{s} {
@@ -230,6 +235,25 @@ service firebase.storage {
 # A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
 ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
 ONDES_PRESENCA = ['pc', 'nuvem']
+# TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md): UM livro só, na nuvem de teste —
+# stellaCotas/<AAAA-MM> e <AAAA-MM-DD>. Só os crachás da Stella (qualquer robô, PC ou nuvem) SOMAM: os campos são números e só crescem
+# (incremento); ninguém apaga; o dono e os robôs leem (o robô pergunta se cabe antes de gastar). Os campos são os da tabela das cotas (um lugar só: esta lista; o cerebro/cotas.py usa os mesmos nomes).
+CAMPOS_COTAS = ['claude_usd', 'groq_pedidos', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'build_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_mb']
+def cotas():
+    cresce = '\n          && '.join("(!('%s' in d) || (d.%s is number && d.%s >= a.get('%s', 0)))" % (c, c, c, c) for c in CAMPOS_COTAS)
+    return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem); o dono lê; ninguém apaga
+    function cotaCresce(d, a) {
+      return d.keys().hasOnly(%s)
+          && %s;
+    }
+    match /stellaCotas/{p} {
+      allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
+      allow create: if cracha() && p.matches('^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$') && cotaCresce(request.resource.data, {});
+      allow update: if cracha() && cotaCresce(request.resource.data, resource.data);
+    }
+""" % (json.dumps(CAMPOS_COTAS).replace('"', "'"), cresce)
+
+
 def presenca():
     return json.dumps({'rules': {
         '.read': False, '.write': False,
@@ -257,7 +281,7 @@ def monta():
     if linhas[-1].strip() != '}' or linhas[-2].strip() != '}':
         raise SystemExit('firestore.rules: fim inesperado (esperava "  }" e "}")')
     corte = '\n'.join(linhas[:-2]) + '\n'
-    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + '  }\n}\n', STORAGE
+    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE
 
 
 def main():
@@ -267,7 +291,7 @@ def main():
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:
             raise SystemExit('regras de teste desatualizadas: ' + ', '.join(ruins) + ' — rode python3 tools/regras-teste.py')
-        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa + presença')
+        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa + presença + cotas')
         return
     for n, t in alvos.items():
         open(os.path.join(RAIZ, n), 'w', encoding='utf-8').write(t)
