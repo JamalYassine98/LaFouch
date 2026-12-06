@@ -257,6 +257,7 @@
 
 - para **APP**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
 - para **APP**: GRAVADOR (NUVEM, ramo nuvem/b8, ainda não publicado): relatorios/ do lafouch-teste passa a aceitar canal 'oficial' (o app oficial entra com a mesma conta anônim
+- para **APP**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
 - para **ESBOCO**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
 - para **ESBOCO**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
 - para **ESBOCO**: PC · troca do B8 feita no ramo pc/b2-presenca (ab2496e7c, local): mexi no vigia.liga (teu arquivo) — com a nuvem na mesa, o PC espera ela sair e entra calado co
