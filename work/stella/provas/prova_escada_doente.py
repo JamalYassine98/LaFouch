@@ -23,4 +23,20 @@ ok('um acerto zera a conta (2 falhas + acerto + 2 falhas ≠ doente)', not escad
 b = caderno.base('argus', 'como funciona a Reunião e a mesa?')
 ok('o Argus recebe do mapa aprovado o que fala da Reunião', 'Reunião' in b and 'O QUE O DONO APROVOU' in b)
 ok('pergunta sem assunto não puxa o mapa', 'O QUE O DONO APROVOU' not in caderno.base('argus', 'oi'))
+# B1 (dono 06/12 20:52): o Groq PENSA a conversa, o PC é a reserva; para OLHAR fotos o PC continua primeiro
+escada._SAUDE.clear(); chamadas.clear()
+def bom(d, texto, imagens, prazo=None): chamadas.append(d['nome']); return '{"resposta": "%s"}' % d['nome'], None
+escada._pergunta_degrau = bom
+r = escada.pensa('x', ordem=escada.PENSAR)
+ok('B1: a conversa vai primeiro ao Groq', chamadas == ['Groq'] and r['degrau'] == 'Groq', str(chamadas))
+def sem_cota(d, texto, imagens, prazo=None):
+    chamadas.append(d['nome'])
+    if d['nome'] == 'Groq': raise escada.Pula('a cota do Groq acabou hoje')
+    return '{"resposta": "do PC"}', None
+escada._pergunta_degrau = sem_cota; chamadas.clear(); r = escada.pensa('x', ordem=escada.PENSAR)
+ok('B1: sem cota do Groq, o PC responde (o Argus nunca some)', chamadas == ['Groq', 'PC'] and r['degrau'] == 'PC', str(r['caminho']))
+escada._SAUDE.clear(); escada._pergunta_degrau = bom; chamadas.clear(); escada.pensa('x', ate='Groq')
+ok('B1: sem ordem (olhar fotos), a escada de sempre: o PC primeiro', chamadas[0] == 'PC', str(chamadas))
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import inspect, pede_stella
+ok('B1: a conversa do Argus usa escada.PENSAR', 'ordem=escada.PENSAR' in inspect.getsource(pede_stella.conversa))
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

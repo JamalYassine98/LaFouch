@@ -110,7 +110,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}}.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
-    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA)
+    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
+                     ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
     a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
     a = a if isinstance(a, dict) and a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip() else None

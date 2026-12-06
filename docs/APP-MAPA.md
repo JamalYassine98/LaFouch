@@ -128,7 +128,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Segurança, Atualização | 83, 86 v2 | v632 | D06 (4e, 4f) |
 
 ## 3. Aprovado como caminho, sem tela ainda (não é para implementar sem o dono)
-- Argus inteligente + Reunião perfeita (DIREÇÃO APROVADA 06/12 20:56, em partes B1–B7): `work/esbocos/argus-aprende/PLANO.md`.
+- STELLA inteligente (o Argus primeiro; dono 20:57) + Reunião perfeita (DIREÇÃO APROVADA 06/12 20:56, em partes B1–B7): `work/esbocos/argus-aprende/PLANO.md`.
 - Conferência inteligente do Argus (APROVADA 06/12 20:22, 3 partes, cada uma com o ok do dono): `work/argus/esbocos/conferencia-inteligente/ESBOCO.md`.
 - Modularização (27/11 10:40): `work/esboco/modular/PLANO-MODULAR.md`.
 - Atualização ao vivo + canal de teste (Fase 2): `work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md`, `work/ideias/COMO-FAZER-CANAL-DE-TESTE.md` (APP fazendo a v642).

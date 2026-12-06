@@ -139,7 +139,10 @@ def _falhou(nome):
 def _acertou(nome): _SAUDE.pop(nome, None)
 
 
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
+# B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
+# o PC (com visão, em casa) é a reserva quando a cota acaba ou a internet cai — e continua o primeiro para OLHAR fotos.
+PENSAR = ('Groq', 'PC')
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
@@ -147,7 +150,8 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
     pagos são pulados até recarregar."""
     c = cfg(); caminho = []; ultima = None
     nomes = [d['nome'] for d in c['degraus']]
-    for d in c['degraus'][nomes.index(de) if de in nomes else 0:]:
+    fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
+    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
         if d.get('usd_mtok') and not cotas.pode('claude_usd'):
             caminho.append('%s: pulado (sem crédito ou sem o caderno das cotas)' % d['nome'])
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
@@ -163,5 +167,5 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
             except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _falhou(d['nome']) if 'sem a chave' not in str(e) else None
             except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
-        if ate and d['nome'] == ate: break
+        if ate and d['nome'] == ate and not ordem: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza

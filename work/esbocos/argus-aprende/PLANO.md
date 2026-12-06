@@ -1,4 +1,7 @@
-# ARGUS INTELIGENTE + REUNIÃO PERFEITA — o plano em partes (dono 06/12 20:46–20:56: "agora sim"; "quanto antes, antes avançamos")
+# STELLA INTELIGENTE (o Argus primeiro) + REUNIÃO PERFEITA — o plano em partes (dono 06/12 20:46–20:56: "agora sim"; "quanto antes, antes avançamos")
+QUEM FICA INTELIGENTE É A STELLA (dono 20:57: "é a STELLA"): o cérebro, as ferramentas, o caderno, os casos, as correções e o
+estudo são DELA — ela aprende uma vez e passa a cada robô o que ele precisa pela ficha dele (o Argus = fiscal, o Titan = preços…).
+Cada robô guarda a personalidade e as mãos dele; o Argus é o primeiro teste — os outros já nascem inteligentes.
 Princípio: um AGENTE COM FERRAMENTAS (como o Claude, em escala menor) — pensa com um cérebro grande, enxerga com o PC, age e CONFERE,
 consulta em vez de decorar, e APRENDE (com você, com a experiência e estudando sozinho). Cada parte: prova + teste no celular do dono
 (regra 18b) + o ok do dono antes da próxima. O que muda tela passa por esboço; o resto é por dentro (6b).
@@ -10,8 +13,8 @@ A5 a sessão vê o celular do dono (item 8, aprovado 20:33) — esboço refinado
 A6 o Argus fixo (nunca em "Quem vem"/"Chamar"; mapa: "Argus fixo") · A7 "chamando…" mudo quando o chamado falha
 A8 o aparelho das sessões não abre as telas da Stella (TV_FAZ.view olha #v-<id>) · depois (dono): o "+" e o "Chamar" que acorda sozinho
 
-## B · ARGUS INTELIGENTE
-B1 O CÉREBRO: o Groq (120 bi, grátis) PENSA a conversa; o PC (o seu, com visão) olha as fotos, resume a tela, decide o simples
+## B · STELLA INTELIGENTE (o Argus primeiro)
+B1 O CÉREBRO DA STELLA (FEITO, por dentro — escada.PENSAR): o Groq (120 bi, grátis) PENSA a conversa; o PC (o seu, com visão) olha as fotos, resume a tela, decide o simples
    ("é para mim? é ordem?") e é a RESERVA quando a cota do Groq acaba ou a internet cai. (Claude pago: só se o dono ligar, regra 23.)
 B2 O CICLO: olha → planeja → toca → CONFERE (a tela mudou como esperado?) → repete até chegar; o código confere cada passo — ele
    nunca diz "feito" sem ter feito. Vários passos por pedido ("Despesas" = Dinheiro → Despesas).
