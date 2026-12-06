@@ -267,6 +267,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
 - 06/12 10:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
 - 06/12 10:12 — ESBOCO: Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)
 - 06/12 10:10 — ESBOCO: voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)
@@ -282,7 +283,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 00:48 — ESBOCO: gravador parte 3: a leitura do Argus (casos.py, 14/14)
 - 06/12 00:46 — ESBOCO: cotas: caderno único pronto (19/19 + cérebro 38/38); recados NUVEM (stellaCotas + stellaPendencias único) e PC
 - 06/12 00:43 — ESBOCO: B8: ação subir-mesa na automação Stella - Argus na nuvem
-- 06/12 00:33 — ESBOCO: gravador entra antes do teste único; recados APP e NUVEM
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada

@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796564450.7687838,
+   "r": "Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2"
+  },
+  {
    "t": 1796562902.9742215,
    "r": "Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796528621.200434,
    "r": "B8: ação subir-mesa na automação Stella - Argus na nuvem"
-  },
-  {
-   "t": 1796528023.3858886,
-   "r": "gravador entra antes do teste único; recados APP e NUVEM"
   }
  ],
  "leu": 1796528921.271986
