@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "cotas aprovadas: guardar + fila",
+ "arquivos": [
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "docs/APP-MAPA.md",
+  "work/esbocos/cotas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796526568.9935818,
