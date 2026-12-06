@@ -101,3 +101,22 @@ ES (esperado es-419 | Claude | Argus):
   com vozes nativas conhecidas antes de valer (prova antes de construir).
 - ʝ (yo, llama) 7 | 0 | 0 · z, nasal 0 | 0 | 0.
 Contagem de tʃ/dʒ e ɨ ainda não vale: o reconhecedor escreve "t ɨ ʃ" separado (ajustar).
+
+## Calibração 1 das marcas PT com nativos (MLS, 06/12 13:40) — medir/calibra_pt.py
+Marcas por 100 palavras, 12 falas por pessoa (MLS não diz a região; 12114 marcado "Portugal" no sotaque.json antigo).
+
+| pessoa | tʃ/dʒ | ɨ | nasal | z | ʃ/ʒ |
+|---|---|---|---|---|---|
+| "Portugal" 12114 | 7,9 | 0,6 | 0,4 | 9,6 | 5,0 |
+| Brasil 5739 | 0,5 | 3,6 | 2,7 | 11,6 | 6,2 |
+| Brasil 10107 | 1,5 | 14,3 | 12,0 | 4,9 | 17,2 |
+| Brasil 12249 | 0,9 | 10,9 | 17,0 | 10,0 | 16,7 |
+| Claude (31 frases) | 1,3 | 16,8 | 8,3 | 7,3 | 13,7 |
+| Argus antigo | 0,6 | 2,2 | 0,0 | 1,9 | 6,0 |
+| Argus NOVA (3) | 0,0 | 3,7 | 22,2 | 11,1 | 11,1 |
+
+Conclusão (prova antes de construir):
+- VALE: nasal — todo brasileiro e o Claude têm (2,7–17); o Argus antigo tem 0,0. É a marca mais forte do "paraguaio falando português".
+- NÃO VALE (ainda): ɨ — os brasileiros têm muito (o reconhecedor escreve o "i/e" reduzido como ɨ). O "sɨŋor = Portugal" de antes estava ERRADO.
+- NÃO VALE: tʃ/dʒ — o reconhecedor quase nunca escreve; e o "Portugal" deu mais que os brasileiros (rótulo duvidoso).
+- Uma pessoa por grupo não basta: a variação entre pessoas é maior que entre sotaques. Calibrar exige muitas vozes com o sotaque rotulado (Common Voice: campo "accents").
