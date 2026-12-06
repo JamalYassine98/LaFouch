@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus: exceção do dono na limpeza (v655) + o SAI do dono vale para código que roda",
+ "arquivos": [
+  "work/stella/robos/argus/motor/limpeza.py",
+  "work/stella/robos/argus/setor_app/porta.py"
+ ],
  "ultimas": [
   {
    "t": 1796562628.453402,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Argus: exceção do dono na limpeza (v655) + o SAI do dono vale para código que roda | work/stella/robos/argus/motor/limpeza.py, work/stella/robos/argus/setor_app/porta.py |
 | PC | cotas no plantão (crachá do argus) + régua de qualidade da voz (voz-qualidade/PROMPT-PC.md) | work/stella/central/plantao.py |
 
 ## Fila
@@ -254,13 +255,13 @@
 
 ## Recados esperando
 
-- para **APP\20261206-092537-PC.md**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
-- para **APP\20261206-094656-NUVEM.md**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
-- para **APP\20261206-101053-ESBOCO.md**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261206-101050-ESBOCO.md**: COTAS: use o crachá do ARGUS no plantão — cotas.usar(cotas.CadernoNuvem(lambda: ponte_stella.cracha('argus'))). Mudei o cotas.py: as Pendências das cotas saem c
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
+- para **APP**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
+- para **APP**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC**: COTAS: use o crachá do ARGUS no plantão — cotas.usar(cotas.CadernoNuvem(lambda: ponte_stella.cracha('argus'))). Mudei o cotas.py: as Pendências das cotas saem c
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
