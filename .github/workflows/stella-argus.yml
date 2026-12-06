@@ -7,10 +7,11 @@ name: Stella - Argus na nuvem (subir, rodar, ver)
 #   rodar = começa uma rodada (setor, modo, commit) e mostra o progresso até o fim
 #   ver   = mostra como está uma rodada (execucao) e as últimas linhas dela
 #   parar = cancela uma rodada (execucao) que travou
+#   subir-mesa = monta a imagem LEVE da mesa e atualiza o trabalho stella-argus-mesa (B8, aprovado 05/12 23:54; sobe_mesa.sh)
 on:
   workflow_dispatch:
     inputs:
-      acao: { description: 'subir | rodar | ver | parar', required: true, default: 'ver' }
+      acao: { description: 'subir | subir-mesa | rodar | ver | parar', required: true, default: 'ver' }
       setor: { description: 'app | site', required: false, default: 'app' }
       modo: { description: 'rapida | completa', required: false, default: 'rapida' }
       commit: { description: 'commit ou ramo a conferir', required: false, default: 'main' }
@@ -50,6 +51,11 @@ jobs:
       - name: Subir
         if: inputs.acao == 'subir'
         run: bash work/stella/robos/argus/nuvem/sobe.sh
+      - name: Subir a mesa (B8)
+        if: inputs.acao == 'subir-mesa'
+        env:
+          ARGUS_RTDB: https://lafouch-teste-default-rtdb.firebaseio.com
+        run: bash work/stella/robos/argus/nuvem/sobe_mesa.sh
       - name: Rodar (progresso ao vivo)
         if: inputs.acao == 'rodar'
         run: |
