@@ -264,6 +264,7 @@
 - para **PC**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
 - para **PC**: CORREÇÃO do recado anterior: use o commit 5e08923f0 (não o d5e228d37) — faltava o www/app.js montado com o Argus novo embutido. O ramo app/atualiza-ao-vivo já e
 - para **PC**: Mesa 17:32: o teu vigia marcou o sala_entra como 'feito' ({vigia: ligado}), mas a sala continua 'esperando' e sem sessões — o Argus do PC NÃO chamou a salaEntra
+- para **PC**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
