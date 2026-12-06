@@ -13,6 +13,7 @@ const Sala = require('./sala');
 const DIGITAIS = {
   ESBOCO: '29e6e3ab7b8ad7127b6878ca40e359228e3621de18c5e33607031ebf951ad727',
   NUVEM: '50d7a312ea4025da708946a077b4097ed2822856fcf7d84d15f7cb32f379cf34',
+  SITE: 'ea157b37c1ab0dbcfc9b4626dfa36cf217ad1dc97c5a05e0002dea2f5fe0f7a1',
 };
 
 const digital = (k) => crypto.createHash('sha256').update(String(k)).digest('hex');
