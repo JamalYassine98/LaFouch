@@ -255,6 +255,7 @@
 
 ## Recados esperando
 
+- para **APP**: NO AR no teste (18:08): a mesa abre quando o DONO abre. A mesaEntra agora entrega o código com a sala 'esperando' OU 'ligada' (viva, dentro de 1 h) — não depend
 - para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
 - para **ESBOCO**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
 - para **ESBOCO**: Mesa 17:32 (diagnóstico só leitura, tools/diagnostico-mesa.py): (1) o pedido sala_entra EXISTE (para argus, chama [ARGUS, ESBOCO], vence 21:26Z=18:26), estado '
