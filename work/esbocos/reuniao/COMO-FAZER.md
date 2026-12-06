@@ -82,3 +82,16 @@ o botão fica aceso (44 px). Mesa fechada: "chame cada um pela câmera dele". Pr
 - Novas opções do cvCria: quem(m) = o nome, rosto(m) = a foto (img/stella/<robô>.jpg; sem foto = a inicial), fala(m). Sai 'titulo'.
 - CSS: o bloco .cvz inteiro trocado; sai a regra velha .tvB .tvQuem e o bloco "doca" antigo (a caixa dentro do painel).
 Fotos: fotos6.py → esboco_conversas_reuniao.jpg e esboco_conversas_janela.jpg.
+
+## Esboço 05/12 22:5x — CONVERSAS · PARTE 2: A MESA DA STELLA (espera o dono; o desenho aprovado 03/12 08:40–09:09 com a caixa da parte 1)
+- src/89c-sala-argus-conversa.js: rbFala(lista, para, lugar, cv, texto) = UMA fala para um robô (o caminho do escritório do Argus,
+  agora para todos: saEnvia → rbFala(…, 'argus', 'sala')); saPede ganha o lugar ('sala' | 'mesa', a regra da NUVEM já aceita 'mesa').
+  msConversa(): a caixa padrão PRESA na Mesa ("Fale com a Stella…", azul do laboratório); fala-se com quem se chama pelo nome no
+  começo ("Titan, …"); sem nome, com o Argus. Os outros robôs respondem "ainda não conversa" até a 112b (Stella IA) e a regra da NUVEM.
+  msBalao(m)/msPoe: a resposta em BALÃO em cima do retrato de quem falou (a seta aponta para ele), nunca cobre outro retrato (sobe até
+  ficar livre), se ajeita no quadro seguinte da cena; a sua fala nova tira o balão. Sem 3D: a resposta fica acima da caixa.
+- www/mesa-lab.mjs: fala(id) — QUEM FALA CRESCE (retrato +28%, halo, aro clareando, sobe um pouco, suave) e volta ao terminar;
+  onde(id) — o nome dele na tela (onde o balão nasce).
+- src/89-notificacoes.js: quando a cena nasce, a resposta que esperava vai para o balão (msConversa).
+- cvCria: o.fala é chamado a CADA desenho (idempotente; a tela pode ter sido redesenhada); reuFala só redesenha quando muda.
+Fotos: fotos7.py → esboco_conversas_stella.jpg.

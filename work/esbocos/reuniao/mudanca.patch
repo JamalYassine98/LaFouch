@@ -44,12 +44,24 @@ index 63e3b19a3..02820af61 100644
      var livres = INI_TODOS.filter(function (id) {
        return L.indexOf(id) < 0 && B.indexOf(id) < 0;
      });
+diff --git a/src/89-notificacoes.js b/src/89-notificacoes.js
+index 9fea3737f..7a5389df8 100644
+--- a/src/89-notificacoes.js
++++ b/src/89-notificacoes.js
+@@ -259,6 +259,7 @@
+       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
+       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
+       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
++      if (typeof msConversa === 'function') msConversa();   // a cena nasceu: a resposta que esperava vai para o balão do robô
+     };
+     if (ML.mod) vai(ML.mod);
+     else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });
 diff --git a/src/89c-sala-argus-conversa.js b/src/89c-sala-argus-conversa.js
 new file mode 100644
-index 000000000..687777daa
+index 000000000..13dda725f
 --- /dev/null
 +++ b/src/89c-sala-argus-conversa.js
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,95 @@
 +  // O ESCRITÓRIO DO ARGUS — a CONVERSA (Mesa parte 4; a Sala aprovada 03/12 14:17 com "a conversa embaixo"; a caixa única 03/12 08:40;
 +  // dono 15:50: "terminar a caixa de mensagens no escritório dele"). É o componente único (src/nucleo/conversa.js), PRESO embaixo da
 +  // Sala: o dono fala com o ARGUS sem código e sem mesa aberta. O caminho é o de sempre da Stella: um pedido stellaPedidos
@@ -65,34 +77,85 @@ index 000000000..687777daa
 +    }
 +    SA_CV.desenha(S.saConv || []);
 +  }
-+  function saEnvia(t) {
-+    var L = S.saConv = (S.saConv || []).slice(-48), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: 'argus', texto: '', pensando: 1 };
-+    L.push(eu, ele); SA_CV.desenha(L);
-+    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; if (erro) ele.erro = 1; saveSoon(); if (SA_CV) SA_CV.desenha(S.saConv); };
-+    saPede(t).then(function (id) {
++  function saEnvia(t) { rbFala(S.saConv = (S.saConv || []).slice(-48), 'argus', 'sala', SA_CV, t); }
++  // UMA fala para um robô, num lugar (sala = o escritório dele · mesa = a Mesa da Stella): a sua mensagem, o "pensando…" dele e a
++  // resposta que a ponte do PC grava no pedido (o app olha a cada 3 s, até 1 min). O mesmo caminho para todos os robôs.
++  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
++  function rbFala(L, para, lugar, cv, t) {
++    var eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
++    L.push(eu, ele); cv.desenha(L);
++    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; saveSoon(); cv.desenha(L); };
++    if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
++    saPede(t, lugar).then(function (id) {
 +      if (!id) return fim('Não consegui mandar agora: entre na nuvem em Ajustes.', true);
-+      delete eu.indo; if (SA_CV) SA_CV.desenha(S.saConv);
++      delete eu.indo; cv.desenha(L);
 +      var t0 = Date.now();
 +      (function olha() {
 +        nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
 +          var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
 +          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…'); }
-+          if (est === 'falhou') return fim('O Argus não respondeu agora.', true);
-+          if (Date.now() - t0 > SA_PRAZO) return fim('O Argus está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
++          if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
++          if (Date.now() - t0 > SA_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
 +          setTimeout(olha, 3000);
-+        }, function () { if (Date.now() - t0 > SA_PRAZO) fim('O Argus está fora agora.', true); else setTimeout(olha, 3000); });
++        }, function () { if (Date.now() - t0 > SA_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
 +      })();
 +    });
 +  }
-+  function saPede(t) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
++  function saPede(t, lugar) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
 +    if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
 +    var id = 'conv' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
 +    var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'conversa' }, ordem: { stringValue: 'conversa no escritório' },
-+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: 'sala' } } } } };
++      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: lugar || 'sala' } } } } };
 +    return nvToken().then(function (tk) {
 +      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
 +        body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
 +    }).then(function (r) { return r && r.ok ? id : null; }, function () { return null; });
++  }
++
++  // A CONVERSA NA MESA DA STELLA (aprovada 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a MESMA caixa (presa) e as
++  // falas em BALÃO no lugar de cada robô — quem fala cresce e o aro acende (a cena), o balão nunca cobre outro retrato (sobe até ficar
++  // livre). Fala-se com quem se chama pelo nome no começo ("Titan, …"); sem nome, com o Argus (o único que conversa até a 112b).
++  var MS_CV = null, MS_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
++  function msConversa() {
++    if (S.view !== 'mesa') { if (MS_CV) { MS_CV.remove(); MS_CV = null; } msBalao(null); return; }
++    if (!MS_CV) {
++      MS_CV = cvCria({ id: 'msConversa', ph: 'Fale com a Stella…', vazio: 'Chame pelo nome: "Titan, …" ou "Argus, …".',
++        quem: function (m) { return m.de === 'dono' ? '' : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); },
++        rosto: function (m) { return MS_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : ''; },
++        fala: function (m) { return msBalao(m); },
++        envia: function (t) {
++          var n = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), para = MS_ROBOS.filter(function (k) { return n.indexOf(k) === 0; })[0] || 'argus';
++          rbFala(S.msConv = (S.msConv || []).slice(-48), para, 'mesa', MS_CV, t);
++        } });
++      MS_CV.doca(true);
++    }
++    MS_CV.desenha(S.msConv || []);
++  }
++  function msBalao(m) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce)
++    var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
++    if (cena && cena.fala) cena.fala(m ? m.de : null);
++    if (!m) { if (velho) velho.remove(); return true; }
++    var rot = cena && cena.onde && cena.onde(m.de), caixa = document.getElementById('msLab');
++    if (!rot || !caixa) { if (velho) velho.remove(); return false; }   // sem a cena (sem 3D): a resposta fica acima da caixa
++    var b = velho && velho.dataset.k === m.de + '|' + m.texto ? velho : null;   // o mesmo balão: não anima de novo, só se ajeita
++    if (!b) {
++      if (velho) velho.remove();
++      b = document.createElement('p'); b.id = 'msBalao'; b.className = 'msBalao'; b.textContent = m.texto; b.dataset.k = m.de + '|' + m.texto;
++      caixa.querySelector('.msRots').appendChild(b);
++    }
++    // a cena põe os nomes no lugar a cada quadro: o balão se ajeita no próximo quadro (e no seguinte, quando a cena acabou de nascer)
++    var poe = function () { if (b.isConnected) msPoe(b, rot, caixa); };
++    poe(); requestAnimationFrame(function () { poe(); requestAnimationFrame(poe); });
++    return true;
++  }
++  function msPoe(b, rot, caixa) {
++    var cx = caixa.getBoundingClientRect(), r = rot.getBoundingClientRect(), x = r.left + r.width / 2 - cx.left, y = r.top - cx.top - 72;   // em cima do retrato
++    var bx0 = Math.max(8, Math.min(cx.width - b.offsetWidth - 8, x - b.offsetWidth / 2)), bx1 = bx0 + b.offsetWidth, top = y - b.offsetHeight, voltas = 0;
++    // nunca cobre outro retrato: sobe até ficar livre (os retratos = o quadrado de 64 px em cima de cada nome)
++    var outros = [].slice.call(caixa.querySelectorAll('.rot')).filter(function (e) { return e !== rot; }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left + q.width / 2 - 32 - cx.left, r: q.left + q.width / 2 + 32 - cx.left, t: q.top - 64 - cx.top, b: q.top - cx.top }; });
++    while (voltas++ < 20 && outros.some(function (o) { return bx0 < o.r && bx1 > o.l && top < o.b && top + b.offsetHeight > o.t; })) top -= 16;
++    b.style.left = bx0 + 'px'; b.style.top = Math.max(8, top) + 'px';
++    b.style.setProperty('--seta', Math.max(16, Math.min(b.offsetWidth - 16, x - bx0)) + 'px');
 +  }
 diff --git a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
 index 12e52b256..1d816193a 100644
@@ -135,7 +198,7 @@ index 1a1e80c7e..df8874db5 100644
    function ajOrdem() {
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..f66fbb18b
+index 000000000..04504b850
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
 @@ -0,0 +1,203 @@
@@ -170,7 +233,7 @@ index 000000000..f66fbb18b
 +  function reuFala(ses, texto) {
 +    if (ses === null) { if (REU.fala && Object.keys(REU.fala).length) { REU.fala = {}; render(); } return true; }   // o dono falou: os balões saem
 +    if (S.view !== 'reuniao' || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
-+    REU.fala = REU.fala || {}; REU.fala[ses] = texto; render(); return true;
++    REU.fala = REU.fala || {}; if (REU.fala[ses] !== texto) { REU.fala[ses] = texto; render(); } return true;   // só redesenha quando muda
 +  }
 +  function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
 +    REU.sala = reuSala();
@@ -343,14 +406,14 @@ index 000000000..f66fbb18b
 +  if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.esboco = o; render(); };   // fotos dos esboços e provas
 +  reuCarrega();
 diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
-index df57185fe..fcddbf970 100644
+index df57185fe..bfb17722f 100644
 --- a/src/99-render-persistencia.js
 +++ b/src/99-render-persistencia.js
 @@ -57,8 +57,12 @@
      renderCentral();
      renderVoz();
      renderSalaArgus();
-+    saConversa();
++    saConversa(); msConversa();
      renderArgCam();
      renderArgFotos();
 +    renderReuniao();
@@ -387,10 +450,10 @@ index dcd5ad3a9..13d71c364 100644
      window.__nvVoltarAndroid = nvVoltarAndroid;
 diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
 new file mode 100644
-index 000000000..2567be4fd
+index 000000000..b65931ccc
 --- /dev/null
 +++ b/src/nucleo/conversa.js
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,101 @@
 +  // ===== A CONVERSA — UM COMPONENTE SÓ (dono 03/12 08:40: "uma caixa de conversa única"; 05/12 17:19: "é o mesmo chat") =====
 +  // O mesmo desenho e o mesmo jeito para toda conversa do app: a da MESA (o laboratório: o dono e as sessões) e a do ESCRITÓRIO de
 +  // cada robô (hoje o Argus). Muda só com quem se fala (o título, o "Fale com …" e para onde vai a mensagem). Dois estados:
@@ -456,16 +519,14 @@ index 000000000..2567be4fd
 +      api.ultima(); api.bolinha();
 +    };
 +    // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
-+    var ditas = {};
 +    api.ultima = function () {
 +      var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
 +      while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
 +      var m = M[i], h = '';
 +      if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
 +      else if (m && !m.pensando && cvDia(m.em) === cvDia()) {   // só a resposta de HOJE vira balão (a conversa de ontem fica nas Conversas)
-+        var k = (m.em || '') + '|' + m.texto;
-+        if (!ditas[k]) ditas[k] = o.fala && o.fala(m) ? 'la' : 'aqui';
-+        if (ditas[k] === 'aqui') h = fala(m);
++        // a cada desenho (a tela pode ter sido redesenhada, a cena 3D pode ter nascido agora): o.fala é idempotente — põe ou mantém
++        if (!(o.fala && o.fala(m))) h = fala(m);
 +      }
 +      u.innerHTML = h;
 +    };
@@ -792,8 +853,40 @@ index 297488c6a..aeea3d17a 100644
    <div id="v-caixa" class="view"></div>
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
+diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
+index 6a8ff4647..b6a132385 100644
+--- a/www/mesa-lab.mjs
++++ b/www/mesa-lab.mjs
+@@ -125,6 +125,7 @@ function canal(pA, pB, larg, cor, fora, curva) {
+   m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
+ }
+ const canais = [], vidas = [];
++let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
+ const seats = R.map((b, i) => {
+   const a = -Math.PI / 2 - Math.PI / 6 + i / 6 * Math.PI * 2;
+   const chao = new THREE.Vector3(Math.cos(a) * RX * 0.8, TOPO + 0.012, Math.sin(a) * RZ * 0.8);   // onde o canal nasce, no tampo
+@@ -272,7 +273,9 @@ const quadro = (t0) => { const t = t0 / RITMO;
+   });
+   hAzul.material.opacity = 0.22;   // fixo (dono 11:03: o brilho atrás do globo repetia o globo)
+   seats.forEach((s, i) => {
+-    const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025; s.ret.position.y = y; s.hal.position.y = y;
++    s.k = (s.k || 0) + (((FALA === s.b.id) ? 1 : 0) - (s.k || 0)) * 0.12;   // QUEM FALA CRESCE (dono 03/12 08:55): suave, e volta ao terminar
++    s.ret.scale.setScalar(1 + s.k * 0.28); s.hal.scale.setScalar(1 + s.k * 0.5); s.ret.material.uniforms.c.value.copy(s.cor0 || (s.cor0 = s.ret.material.uniforms.c.value.clone())).lerp(BRANCO_FALA, s.k * 0.6);
++    const y = Y0 + Math.sin(w(1) + i * 1.1) * 0.025 + s.k * 0.06; s.ret.position.y = y; s.hal.position.y = y;
+     s.ret.quaternion.copy(cam.quaternion);
+     const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
+     const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
+@@ -291,6 +294,8 @@ const vis = () => { if (!document.hidden && !raf) anda(); };
+ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => anda(); pronta = true; anda();
+ let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
+ return {
++  fala(id) { FALA = id || null; if (!raf) anda(); },   // a conversa da Mesa: quem responde cresce; null = ninguém
++  onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
+   envia(id, tipo) {   // tipo: 'r' normal · 'a' atenção · 'u' urgente · 'o' ordem do dono
+     const s = seats.find(x => x.b.id === id); if (!s || REDUZ) return;
+     const agora = (performance.now() - t0) / 1000 / RITMO, hora = Math.max(agora + TL, prox); prox = hora + 2.3;
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..f88ec43b3 100644
+index 63f6bbe87..6ecca9f9c 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3142,7 +3142,8 @@ p.cpE{margin:0 0 8px;font-size:14px}
@@ -834,7 +927,7 @@ index 63f6bbe87..f88ec43b3 100644
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
  @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
  #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
-@@ -3263,27 +3267,84 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3263,27 +3267,90 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  #v-voz .mqRet{margin-bottom:16px}
  
  /* conversa recolhida (dono 04/12 01:07): só o botão redondo no canto, acima da barra; a bolinha avisa mensagem nova do Claude */
@@ -942,3 +1035,9 @@ index 63f6bbe87..f88ec43b3 100644
  html.tvTrava body{overflow:hidden}
 -#tvRato.on:not(.anda){opacity:.5}
 +.tvRato.on:not(.anda){opacity:.5}
++
++/* a conversa na MESA DA STELLA (aprovada 03/12 08:55): a resposta em balão em cima do retrato de quem falou; a seta aponta para ele */
++.msBalao{position:absolute;z-index:4;max-width:220px;margin:0;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:14px;line-height:1.35;
++  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none;transform-origin:var(--seta,50%) 100%;animation:reuBal .4s var(--lux-in) both}
++.msBalao::after{content:"";position:absolute;left:var(--seta,50%);bottom:-7px;margin-left:-8px;border:8px solid transparent;border-top-color:#eef2f8;border-bottom:0}
++html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do laboratório (o enviar e a sua fala) */
