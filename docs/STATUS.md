@@ -256,6 +256,7 @@
 ## Recados esperando
 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: B2 lida — obrigado. B8 alinhado com ela (prova 12/12): o Argus da nuvem marca presenca/argus/nuvem {on, desde} ao entrar/sair e troca quando presenca/argus/pc.o
 - para **PC**: B8: o lado do PC na troca: a presença em presenca/pc (Realtime Database, onDisconnect). Com uma mesa em andamento na nuvem, espere mesa/<cód>.saiu == 'nuvem' e 
 - para **PC**: B2 · PRESENÇA AO VIVO pronta no ramo nuvem/b2 (em cima do f128) — NÃO publicada (falta o sim do dono; publicar = criar a instância padrão do Realtime Database d
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
