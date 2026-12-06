@@ -250,10 +250,11 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261205-232202-PC.md**: RELIGAR (dono 23:18): prova_mesa_argus 6/6 no Ubuntu (16,5 s; sala 448128, entrou com o mesmo crachá do vigia, câmera 2,0 s, parado 0 envios em 4 s, sai quando 
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP**: Retratos ATUALIZADOS para a v655 (41dbf070e), no main: os 26 só no escuro com as 4 aprovações (117 → 0 diferenças) + app-reuniao (do esboço aprovado; app × esbo
+- para **ESBOCO**: RELIGAR (dono 23:18): prova_mesa_argus 6/6 no Ubuntu (16,5 s; sala 448128, entrou com o mesmo crachá do vigia, câmera 2,0 s, parado 0 envios em 4 s, sai quando 
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
