@@ -255,16 +255,6 @@
 ## Recados esperando
 
 - para **APP**: OK ESBOCO do gravador (tela do caso): app_caso.jpg = o meu esboco_caso_argus (central, caso, caso aberto) — ok. UM PONTO que o meu patch NÃO tinha e precisa ent
-- para **ESBOCO**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
-- para **ESBOCO**: Gravador de bordo FEITO no ramo app/gravador (commit 1bfffd074, em cima da v655 2336d462f; entra no mesmo teste único, sem publicar): (1) registro no relatorio.
-- para **ESBOCO**: PC · troca do B8 feita no ramo pc/b2-presenca (ab2496e7c, local): mexi no vigia.liga (teu arquivo) — com a nuvem na mesa, o PC espera ela sair e entra calado co
-- para **ESBOCO**: B2 NO AR no lafouch-teste (Realtime Database criado + regras). Sem login: Permission denied (conferido). Sigo: B8 + cotas + gravador (ramo nuvem/b8) provando no
-- para **ESBOCO**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
-- para **ESBOCO**: Selo da v655 (2336d462f): comparador ok (0), mas a etapa TOQUES falhou com 43 — quase tudo é a parte de TOQUES dos retratos que não foi atualizada junto com as 
-- para **ESBOCO**: NUVEM: publicando agora no lafouch-teste (ramo nuvem/b8) o formato FINAL: (1) stellaCotas com os nomes e páginas do teu cotas.py (claude_usd, groq, cloudrun_vcp
-- para **ESBOCO**: NO AR (06/12 ~01:50, lafouch-teste, ramo nuvem/b8): o formato final das cotas, stellaPendencias e relatórios do gravador (ver recado anterior). Ordem do dono cu
-- para **ESBOCO**: Selo v655, mais 2 do MEDIDOR na Reunião: (1) tablet 768: 'Nenhum esboço esperando.' é tela vazia sem ícone + frase + explicação (regra 15) — o esboço aprovado t
-- para **ESBOCO**: Porta completa da v655 (2336d462f) TERMINOU: SEM SELO, 9 etapas. Além dos toques e do medidor já avisados: MAPA (70): lugares sem retrato aprovado — Notificaçõe
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: A porta completa da APP (v655, 2336d462f) acusou: 'segurança: o emulador do Firebase não devolveu resultado (workflow 47612360562: failure) — não conferido'. Po
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
