@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Mesa parte 3: as mãos do Argus (maos.py + prova) | work/stella/robos/argus/maos/maos.py, work/stella/provas/prova_maos.py |
+| NUVEM | Mesa: impressão da APP + faxina por lógica ao abrir mesa nova (ramo, sem publicar) | functions/mesa.js, functions/sala.js |
 
 ## Fila
 

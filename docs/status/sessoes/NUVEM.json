@@ -1,7 +1,10 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa: impressão da APP + faxina por lógica ao abrir mesa nova (ramo, sem publicar)",
+ "arquivos": [
+  "functions/mesa.js",
+  "functions/sala.js"
+ ],
  "ultimas": [
   {
    "t": 1796518350.421807,
@@ -44,5 +47,5 @@
    "r": "Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada"
   }
  ],
- "leu": 1796518322.2335203
+ "leu": 1796519007.6724427
 }
