@@ -93,6 +93,7 @@ class SalaNuvem:
         auth = os.environ.get('SALA_AUTH', 'https://identitytoolkit.googleapis.com')   # o emulador: http://127.0.0.1:9099/identitytoolkit.googleapis.com
         t = self._pede('POST', '%s/v1/accounts:signInWithCustomToken?key=%s' % (auth.rstrip('/'), chave_web_teste()), {'token': j['token'], 'returnSecureToken': True}, auth=False)
         self.token, self.vence = t['idToken'], j.get('vence', 0) / 1000.0
+        self.porta = j   # a resposta da porta (o crachá desta geração): o aparelho do Argus entra com ELA, sem abrir outra geração
         # a faxina da mesa (NUVEM f128, dono 22:02) passa para a sala nova as ordens SEM resposta da anterior com o mesmo nome
         # <SESSÃO>-nnnn: a numeração desta sessão continua depois da maior que já existe (nunca colide com uma ordem passada)
         j = self._pede('GET', self._doc('/ordens?pageSize=300')) or {}

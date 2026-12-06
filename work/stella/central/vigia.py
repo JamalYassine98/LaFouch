@@ -60,7 +60,33 @@ def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não
     except Exception: pass
 
 
-def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None):
+def maos_na_mesa(S, vence, log, para, teste=None):
+    """O APARELHO DO ARGUS NA MESA (Mesa parte 3, ESBOCO-MAOS.md + CAMERA.md): o LaFouch Teste publicado, aberto no navegador dele,
+    entra na mesa com o MESMO crachá do vigia (a resposta da porta que o vigia já recebeu — uma geração só: a regra da NUVEM recusa
+    login velho) e a câmera dele manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada 15 s parada).
+    Roda até a sala acabar ou para.is_set(). teste = {'pasta': www já baixado, 'rotas': função(contexto)} (as provas)."""
+    sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
+    import aparelho, camera
+    from playwright.sync_api import sync_playwright
+    try:
+        www = (teste or {}).get('pasta') or aparelho.baixa()[0]
+        with sync_playwright() as pw:
+            A = aparelho.Aparelho(pw, perfil=None if teste else os.path.join(aparelho.PASTA, 'perfil'))
+            A.ctx.route('**/salaEntra', lambda r: r.fulfill(json=S.porta))   # a mesma porta do vigia (nada de 2ª geração)
+            if teste and teste.get('rotas'): teste['rotas'](A.ctx)
+            A.abre(www); r = A.entra(S.codigo); log('mãos: o aparelho do Argus entrou na mesa (%s)' % r)
+            C = camera.Camera(A.maos); ultimo, t_ult = None, 0
+            while time.time() < vence and not para.is_set():
+                agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
+                if agora != ultimo or time.time() - t_ult > 15:
+                    if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
+                para.wait(1)
+            A.fecha()
+    except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
+    log('mãos: o aparelho do Argus saiu da mesa')
+
+
+def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True):
     """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si)."""
     if time.time() >= vence: return
     pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
@@ -68,6 +94,8 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None):
     S.entra()
     visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
     S.fala('Entrei. Estou olhando a tela.'); log('vigia: entrou na sala')
+    para = threading.Event()
+    if maos and getattr(S, 'porta', None): threading.Thread(target=maos_na_mesa, args=(S, vence, log, para), daemon=True).start()   # a câmera dele na Reunião
     threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
     n = 0
     while time.time() < vence:
@@ -85,7 +113,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None):
         except SystemExit as e:   # a sala fechou para o Argus (desligada, vencida ou sem permissão): sai
             log('vigia: %s' % str(e)[:200]); break
         dorme(1)
-    log('vigia: saiu da sala')
+    para.set(); log('vigia: saiu da sala')
 
 
 def liga(codigo, vence, CX, log=None):
