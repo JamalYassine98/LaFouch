@@ -1,0 +1,104 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index dfb35ac..b8a27f0 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -97,6 +97,9 @@
+   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
+   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
+   function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos'].indexOf(v) >= 0; }
++  // a VISITA (dono 06/12 19:33–19:41): abrir a câmera de alguém = a tela DELE na tela inteira, como se ele te desse uma visita.
++  // Uma lista só: a câmera aberta da Reunião e a câmera ampliada do escritório do Argus. O setView põe html.visita; o CSS faz o resto.
++  function emVisita(v) { return ['reucam', 'argcam'].indexOf(v) >= 0; }
+   S.view = 'inicio';
+   S.hmode = 'lista';
+   S.day = '';
+diff --git a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
+index 86e47e0..ea97a64 100644
+--- a/src/90-navegacao-dashboard.js
++++ b/src/90-navegacao-dashboard.js
+@@ -16,7 +16,8 @@
+     window.__onlAba = '';
+     S.view = v;
+     document.documentElement.dataset.view = v;
+-    document.documentElement.classList.toggle('semBarra', semBarra(v));   // a tela aberta no <html>: o CSS de uma área inteira mora num lugar só (ex.: a aba azul da Stella)
++    document.documentElement.classList.toggle('semBarra', semBarra(v));
++    document.documentElement.classList.toggle('visita', emVisita(v));   // a tela aberta no <html>: o CSS de uma área inteira mora num lugar só (ex.: a aba azul da Stella)
+     S.msg = '';
+     // o endereço só mostra a tela (o voltar mora na pilha, src/99c-navegacao-s435.js): troca no lugar e mantém a guarda do voltar
+     try { history.replaceState(history.state, '', '#' + v); } catch (e) {}
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+index f3d577b..b583ec9 100644
+--- a/src/97-reuniao-teste.js
++++ b/src/97-reuniao-teste.js
+@@ -28,7 +28,7 @@
+   // a fala de cada um vira BALÃO em cima da câmera dele (como os robôs na Mesa da Stella); fica até a próxima fala dele
+   function reuFala(ses, texto) {
+     if (ses === null) { if (REU.fala && Object.keys(REU.fala).length) { REU.fala = {}; render(); } return true; }   // o dono falou: os balões saem
+-    if (S.view !== 'reuniao' || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
++    if (!(S.view === 'reuniao' || (S.view === 'reucam' && S.reuVez === ses)) || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
+     REU.fala = REU.fala || {}; if (REU.fala[ses] !== texto) { REU.fala[ses] = texto; render(); } return true;   // só redesenha quando muda
+   }
+   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
+@@ -89,14 +89,17 @@
+     if (REU.sala) h += '<button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>';
+     el.innerHTML = h;
+   }
+-  // a câmera aberta: a tela da pessoa grande (o mesmo quadro da câmera ampliada do Argus) e a conversa só com ela
++  // A VISITA (aprovada 06/12 19:41; substitui a câmera aberta de 05/12): a tela da pessoa na tela inteira (html.visita, emVisita);
++  // por cima só o que é do dono — o "‹ Reunião" da navegação (vira a pílula), a conversa redonda e a resposta dela em balão
+   function renderReuCam() {
+     var el = $('v-reucam');
+     if (!el || S.view !== 'reucam') return;
+     var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
+     if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
+-    el.innerHTML = '<div class="top saCab"><div><h1>' + esc(p.nome) + '</h1></div><span class="saNums">' + esc(p.faz || 'na mesa') + (p.tela ? ' · <b>' + esc(p.tela) + '</b>' : '') + '</span></div>' +
+-      '<div class="saCam"><span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>';
++    var fala = REU.fala && REU.fala[p.id];
++    el.innerHTML = '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
++      (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>' +
++      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(fala) + '</p>' : '');
+   }
+   ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
+   // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
+@@ -172,7 +175,7 @@
+   function reuChamados() { return reuNaMesa().filter(function (p) { return p.aqui; }); }
+   function reuPip() {
+     // a conversa da MESA: presa embaixo nas telas da Reunião; no escritório de um robô some (lá a conversa é com ele); nas outras, o botão
+-    if (typeof TV_CV === 'object' && TV_CV) { TV_CV.doca(S.view === 'reuniao' || S.view === 'reucam'); TV_CV.el.hidden = S.view === 'argus'; }
++    if (typeof TV_CV === 'object' && TV_CV) { TV_CV.doca(S.view === 'reuniao'); TV_CV.el.hidden = S.view === 'argus'; }
+     var c = document.getElementById('reuPip'), L = reuTeste() && S.view !== 'reuniao' && S.view !== 'reucam' ? reuChamados() : [];
+     if (!L.length) { if (c) c.remove(); return; }
+     if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }
+diff --git a/www/style.css b/www/style.css
+index fc95208..a46fc19 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3319,8 +3319,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ .reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
+ .reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
+ .reuJn .ljCorpo{align-items:stretch;text-align:left}
+-#v-reuniao,#v-reucam{padding-bottom:136px}   /* o espaço da conversa presa (a caixa + a sua última fala) */
+-#v-reucam .saCam{height:480px;width:236px;margin-top:16px}
++#v-reuniao{padding-bottom:136px}   /* o espaço da conversa presa (a caixa + a sua última fala) */
+ /* a MESMA conversa do laboratório, presa embaixo nas telas da Reunião (só a caixa); em qualquer outra tela, o botão redondo */
+ #v-argus{padding-bottom:136px}   /* o espaço da conversa presa do escritório (a caixa + a última fala) */
+ #saConversa{--accent-fg:#5cc8ff}   /* no escritório do Argus, o azul dele (o enviar e a fala do dono) */
+@@ -3375,3 +3374,18 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do
+ /* ===== O CASO do Argus (esboço do gravador, 06/12): linhas de ler ⌄ (a família da dobra: dbS/dbV/dobraSeta) ===== */
+ .ctCaso{margin-top:8px}.ctLer{border-bottom:1px solid var(--line2,var(--line));padding:13px 0}.ctLer summary{font-size:14px}
+ .ctLer .dbV{font-weight:400;color:var(--sub);max-width:60%;text-align:right}.ctLer p{margin:8px 0 0;color:var(--sub);font-size:13px;line-height:1.45}
++/* ===== A VISITA (dono 06/12 19:33–19:41): a câmera aberta (Reunião) e a câmera ampliada (escritório do Argus) = a tela da pessoa na tela
++   inteira. A lista é emVisita() (40-formatos-venda). Saem o topo, a barra, a faixa e o cabeçalho da tela; o "‹ voltar" da navegação vira a
++   pílula; a conversa é o botão redondo e o balão sobe acima da barra DELE (--chao). ===== */
++html.visita{--chao:72px}
++html.visita .top.logo-top,html.visita #mainnav,html.visita #canalFaixa,html.visita .saCab{display:none}
++html.visita .saCam{position:fixed;inset:0;z-index:50;width:auto;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
++html.visita .nvVs{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 48px);z-index:60;margin:0;padding:0 16px;border-radius:22px;
++  background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--accent);color:var(--fg);font-size:14px;letter-spacing:.02em;text-transform:none;backdrop-filter:blur(8px)}
++.vsBal{position:fixed;left:16px;right:88px;bottom:calc(var(--chao) + 16px);z-index:60;margin:0;padding:12px 16px;border-radius:16px;
++  background:color-mix(in srgb,var(--surface,#161b22) 94%,transparent);border:1px solid rgba(255,255,255,.14);font-size:15px;line-height:20px}
++.vsBal small{display:block;margin-bottom:4px;opacity:.7;font-size:12px}
++/* no escritório do Argus, o aviso dele é a fala dele: vira o mesmo balão; a lista da rodada fica na Sala (não tampa a visita) */
++html.visita #v-argcam .saAv{position:fixed;left:16px;right:88px;bottom:calc(var(--chao) + 16px);z-index:60;margin:0}
++html.visita #v-argcam .saLst,html.visita #v-argcam > .note{display:none}
++
