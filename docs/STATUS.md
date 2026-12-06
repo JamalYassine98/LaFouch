@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | câmera apagada: token da mesa anterior (token-camera.patch, por dentro) | src/97-nuvem.js, src/97-nuvem-segura.js, src/nucleo/teste-ao-vivo.js |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila

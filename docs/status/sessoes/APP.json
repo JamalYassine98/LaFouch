@@ -1,7 +1,11 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "câmera apagada: token da mesa anterior (token-camera.patch, por dentro)",
+ "arquivos": [
+  "src/97-nuvem.js",
+  "src/97-nuvem-segura.js",
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1796597797.9550133,
