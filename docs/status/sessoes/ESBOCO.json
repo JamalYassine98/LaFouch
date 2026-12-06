@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8: chegada = pensando…; presença",
- "arquivos": [
-  "work/esbocos/argus-nuvem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796525583.271761,
+   "r": "B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)"
+  },
   {
    "t": 1796525451.4949133,
    "r": "B8: um Argus só nas falas + chegada mais curta (dono 23:50)"
@@ -40,10 +42,6 @@
   {
    "t": 1796501906.29123,
    "r": "Reunião parte 1: esboço montável (v654) pronto, esperando o dono"
-  },
-  {
-   "t": 1796501402.4971018,
-   "r": "Mesa compartilhada: testes 1 e 2 + esboço (NUVEM crachá da sala provado no emulador; APP porta da sessão); esperando o dono"
   }
  ],
  "leu": 1796525035.6633174
