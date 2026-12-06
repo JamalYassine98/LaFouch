@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | Conversas partes 2 e 3 (delta 4c5ba3921), sem publicar | src/nucleo/conversa.js, www/style.css |
+| NUVEM | Publicar nuvem/f128 (Mesa, camera e faxina) so no lafouch-teste (dono 22:53) | functions/mesa.js, functions/faxina.js |
 
 ## Fila
 

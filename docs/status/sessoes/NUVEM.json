@@ -1,7 +1,10 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Publicar nuvem/f128 (Mesa, camera e faxina) so no lafouch-teste (dono 22:53)",
+ "arquivos": [
+  "functions/mesa.js",
+  "functions/faxina.js"
+ ],
  "ultimas": [
   {
    "t": 1796520600.6038485,
@@ -44,5 +47,5 @@
    "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
   }
  ],
- "leu": 1796519794.5563614
+ "leu": 1796522139.7507381
 }
