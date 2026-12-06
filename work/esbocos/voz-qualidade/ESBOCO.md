@@ -79,3 +79,17 @@ cearense, APENAS o puro e verdadeiro português brasileiro"). Substitui a ideia 
   locutores da Rádio Câmara/arquivo sonoro da Câmara (CC BY — já é o espelho.json) como exemplo OUVIDO do neutro; Wikcionário/Lingua Libre
   para palavra por palavra (licença a conferir). Grafia de leitura nunca é a verdade: "istá" pode virar gaúcho — o juiz é o neutro ouvido.
 - O espanhol segue o alvo aprovado: o do Paraguai (limpa-6), até o dono dizer outra coisa.
+
+## BIBLIOTECA (06/12 16:15) — o que já está no PC (D:\Stella\ferramentas\voz\dados) e o que cada prateleira ensina
+| Prateleira | Fonte (licença) | Onde | Ensina |
+|---|---|---|---|
+| Normas da pronúncia neutra | Herr 2007 (Per Musi) sobre as Normas 1938 / 1958 (teatro) / 2005 (canto, "neutro, equidistante dos regionais") | resumo abaixo | as REGRAS do neutro |
+| Dicionário de pronúncia por região | Wikcionário via kaikki.org (CC BY-SA 4.0) — 78.943 palavras; marcas Brazil, São Paulo, Rio, Southern, Caipira, Northeast, Portugal | dados/wikcionario | o certo e o errado ESCRITOS, palavra por palavra (ex.: está = Brasil /isˈta/ · Rio /iʃˈta/ · Portugal /(i)ʃˈta/) |
+| Locutor profissional | Rádio Câmara, Radioagência (CC BY) — 40 matérias de 12/2026 | dados/radio-camara | o neutro OUVIDO (separar o locutor das falas de deputados) |
+| Nativos por região | Common Voice 17 (CC0) | dados/commonvoice-17 | regionais e Portugal OUVIDOS (o "não deve ser") |
+| Âncoras e aulas | br1, limpa-6, julgamentos do dono | ficha do Argus | o gosto final |
+Regras do neutro (Normas 2005, conferidas com 1958): S no fim da sílaba SEM chiado ([s], o "exta" é proibido) · R no fim da sílaba
+levemente vibrado (tepe), sem o R carioca forte nem o caipira · T/D antes de i e do e final: tʃ/dʒ SUAVE (cidade, noite) — antes de e tônico
+ou pré-tônico ficam t/d (dever) · e final → i, o final → u · L no fim da sílaba → u (mel, Brasil).
+FALTA: Lingua Libre (gravações por palavra, CC BY-SA) e um OUVIDO que ouça DIREITO cada contraste (s×ʃ, tepe×h×ɻ, tʃ×t) — o atual
+só ouve bem o tʃ (AUC 0,93); s×ʃ 0,64. Próximo: provar 2–3 ouvidos de sons nos nativos (carioca × paulista × Portugal × caipira) e ficar com o que ouve direito.
