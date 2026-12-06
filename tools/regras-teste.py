@@ -2,48 +2,185 @@
 """Monta as regras do projeto de TESTE (lafouch-teste) a partir das regras REAIS (dono 28/11/2026, Fase 3).
 
 Um lugar só: quem edita, edita o firestore.rules (o da loja). Daqui saem:
-  firestore.teste.rules = firestore.rules, com o UID do dono do projeto de teste, + SÓ o bloco dos relatórios;
-  storage.teste.rules   = tudo fechado, menos a foto da tela do relatório (só criar).
+  firestore.teste.rules = firestore.rules, com o UID do dono do projeto de teste, + SÓ os blocos do teste
+                          (relatórios do LaFouch Teste, o Argus AO VIVO da Sala e a SALA do teste ao vivo, 03/12);
+  storage.teste.rules   = tudo fechado, menos a foto da tela do relatório (só criar) e as fotos do aviso do Argus ao vivo.
 Nunca editar os .teste.rules à mão: o teste functions/teste-regras-teste.js falha se eles não forem o que este script monta.
 
 Uso:  python3 tools/regras-teste.py           (grava os dois arquivos)
       python3 tools/regras-teste.py --conferir (só confere; sai com erro se estiverem diferentes)
 """
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, sys
+import json, os, sys
 
 RAIZ = casa.raiz()
 UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (projeto lafouch-2f6bd)
 UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (projeto lafouch-teste)
 
+# Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
+SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']
+NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
+
 CABECA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.\n"
-          "// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só a área de relatórios.\n")
+          "// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só as áreas do teste (relatórios e Argus ao vivo).\n")
 
 # Relatório de erro do app "LaFouch Teste": o app (login anônimo) só CRIA; ninguém lê, muda ou apaga pelo celular.
 # As sessões leem com a conta só-leitura (tools/relatorios). No máximo 20 por aparelho por hora: o nome do documento é
 # <uid>_<hora>_<n>, com a hora de agora e n de 0 a 19, e criar um nome que já existe é negado.
-RELATORIOS = """    // TESTE (28/11/2026): relatório de erro do app "LaFouch Teste" — só criar; leitura só pelas sessões (conta só-leitura)
+# (06/12: era math.floor(int/int) — nas regras int/int já é inteiro e math.floor(int) dá erro → TODO relatório era recusado;
+#  agora int(...). Achado pela prova do emulador do GRAVADOR.)
+RELATORIOS = """    // TESTE (28/11/2026): relatório de erro — só criar (e somar as vezes); leitura só pelas sessões (conta só-leitura).
+    // GRAVADOR DE BORDO (dono 06/12 00:32): o app OFICIAL também entrega aqui (canal 'oficial', a mesma conta anônima técnica);
+    // o mesmo caso na mesma hora soma 'vezes' (+1 por vez) no documento que o mesmo aparelho criou.
     match /relatorios/{id} {
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
-        && id.matches('^' + request.auth.uid + '_' + string(math.floor(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
-        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto'])
+        && id.matches('^' + request.auth.uid + '_' + string(int(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
+        && request.resource.data.keys().hasOnly(['canal', 'v', 'tipo', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'registro', 'vezes', 'ts', 'foto'])
         && request.resource.data.keys().hasAll(['canal', 'v', 'tela', 'erro', 'ts'])
-        && request.resource.data.canal == 'teste'
+        && request.resource.data.canal in ['teste', 'oficial']
         && request.resource.data.v is string && request.resource.data.v.size() <= 20
+        && request.resource.data.get('tipo', 'erro') in ['erro', 'travada', 'sync']
         && request.resource.data.tela is string && request.resource.data.tela.size() <= 60
         && request.resource.data.get('acao', '') is string && request.resource.data.get('acao', '').size() <= 80
         && request.resource.data.erro is string && request.resource.data.erro.size() <= 500
         && request.resource.data.get('pilha', '') is string && request.resource.data.get('pilha', '').size() <= 4000
         && request.resource.data.get('aparelho', '') is string && request.resource.data.get('aparelho', '').size() <= 120
+        && request.resource.data.get('registro', '') is string && request.resource.data.get('registro', '').size() <= 30000
+        && request.resource.data.get('vezes', 1) == 1
         && request.resource.data.ts == request.time
         && request.resource.data.get('foto', false) is bool;
+      allow update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && id.matches('^' + request.auth.uid + '_[0-9]+_(1?[0-9])$')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vezes'])
+        && request.resource.data.vezes == resource.data.get('vezes', 1) + 1;
+    }
+"""
+
+# Argus AO VIVO na Sala do celular (03/12, parte 2 da Sala; ESBOCO): a porta do Argus escreve o estado da rodada a cada passo,
+# num documento por frente (app | site | cam), sempre substituído; só o dono lê. Quem escreve: o crachá do Argus (stellaPasse:
+# PC ou nuvem), sem chave no projeto (regra 22). O formato é o S.argusRodada que o app espera.
+ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
+    match /stellaArgus/{que} {
+      allow read: if dono();
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && que in ['app', 'site', 'cam']
+        && request.resource.data.keys().hasOnly(['que', 'rodada', 'feitas', 'total', 'toques', 'avisos', 'seg', 'olhos', 'aviso', 'selo', 'quando', 'onde'])
+        && request.resource.data.keys().hasAll(['que', 'rodada', 'feitas', 'total', 'olhos', 'quando', 'onde'])
+        && request.resource.data.que == que && request.resource.data.onde == request.auth.token.onde
+        && request.resource.data.rodada is string && request.resource.data.rodada.size() <= 40
+        && request.resource.data.feitas is int && request.resource.data.total is int
+        && request.resource.data.get('toques', 0) is int && request.resource.data.get('avisos', 0) is int && request.resource.data.get('seg', 0) is int
+        && request.resource.data.olhos is list && request.resource.data.olhos.size() <= 30
+        && (request.resource.data.get('aviso', null) == null
+            || (request.resource.data.aviso is map && request.resource.data.aviso.keys().hasOnly(['olho', 'tela', 'texto', 'fotos', 'zona'])
+                && request.resource.data.aviso.get('texto', '') is string && request.resource.data.aviso.get('texto', '').size() <= 500))
+        && (request.resource.data.get('selo', null) == null || request.resource.data.selo is map)
+        && request.resource.data.quando == request.time;
+    }
+"""
+
+# SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/argus/esbocos/teste-ao-vivo/): o app de teste
+# (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
+# com a marca sala=<código> e ate=vence. O aparelho só a sala dele; a sessão só a da marca; ninguém lista; nada depois de vence.
+# MESA (aprovada pelo dono 05/12 17:26 e 18:48; work/esbocos/mesa-compartilhada): o CRACHÁ DA EQUIPE na sincronização é o login da sala
+# (daSala: código do dono, 1 h, uma geração por sessão). A equipe lê e cria movimentos, lê as cópias e só PEDE para entrar (zap-<aparelho>);
+# aprovar, revogar, a base (zbase-sync) e a cópia do dia continuam só do dono. Só no projeto de teste; a loja real nunca vê isto.
+MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala) na sincronização; nunca aprova, nunca a base, nunca a cópia do dia
+    function equipe() { return request.auth != null && request.auth.token.get('sala', '') != '' && daSala(request.auth.token.sala) && viva(request.auth.token.sala); }
+    function zapDe(d) { return d.matches('^zap-AP[A-Z0-9]{4}$') && request.resource.data.get('ap', '') == d.split('-')[1]; }
+    function zapCampos() { return request.resource.data.keys().hasOnly(['nome', 'ts', 'ap', 'st', 'cod', 'rev']); }
+    match /mov/{d} {
+      allow read, create: if equipe();
+    }
+    match /backups/{d} {
+      allow read: if equipe();
+      allow create: if equipe() && zapDe(d) && request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false && zapCampos();
+      allow update: if equipe() && zapDe(d) && zapCampos() && (
+        (request.resource.data.st == 'pend' && request.resource.data.get('rev', false) == false)        // pedir (de novo): o dono decide
+        || (request.resource.data.st == 'no' && request.resource.data.get('rev', false) == true)        // cancelar o próprio pedido
+        || (request.resource.data.get('st', '') == resource.data.get('st', '')
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
+    }
+"""
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
+    function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    // a sessão que entrou pela porta: a marca da sala, dentro do prazo, e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho)
+    function daSala(c) {
+      return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+    }
+    function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
+    function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
+    function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
+    function viva(c) { return fim(sala(c)) > request.time; }
+    function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
+    function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs
+      return (!('versao' in d) || (d.versao is string && d.versao.size() <= 40)) && (!('passo' in d) || d.passo is int) && (!('total' in d) || d.total is int)
+        && (!('agora' in d) || (d.agora is string && d.agora.size() <= 80)) && (!('difs' in d) || d.difs is int);
+    }
+    match /salas/{c} {
+      allow create: if c.matches('^[0-9]{6}$') && aparelho()
+        && request.resource.data.keys().hasAll(['uid', 'criada', 'vence', 'estado'])
+        && request.resource.data.keys().hasOnly(['uid', 'criada', 'vence', 'estado', 'versao', 'passo', 'total', 'agora', 'difs'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.criada == request.time
+        && request.resource.data.vence is timestamp && request.resource.data.vence > request.time
+        && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando' && painel(request.resource.data);
+      allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c));
+      // o aparelho atualiza a faixa e pode parar/terminar; quem LIGA é só a porta salaEntra (servidor)
+      allow update: if aparelho() && resource.data.uid == request.auth.uid && fim(resource.data) > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'versao', 'passo', 'total', 'agora', 'difs'])
+        && (request.resource.data.estado == resource.data.estado || request.resource.data.estado in ['parada', 'terminada']) && painel(request.resource.data);
+      allow delete: if aparelho() && resource.data.uid == request.auth.uid;
+      // ordens/<SESSÃO>-0001…: cada sessão escreve só com o próprio nome na frente; 'criada' = hora do servidor (o celular cumpre por ela)
+      match /ordens/{n} {
+        allow create: if n.matches('^""" + NOME + """$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.criada == request.time
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
+          && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
+        allow get, list: if doAparelho(c) && viva(c);
+      }
+      // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
+      match /mensagens/{m} {
+        allow create: if viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
+              || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+        // B8: o "pensando…" que a nuvem escreve ao ligar o Argus da nuvem; só o próprio Argus (login da sala, sessão ARGUS) o troca pela 1ª fala
+        allow update: if m == 'ARGUS-chegando' && daSala(c) && request.auth.token.sessao == 'ARGUS' && viva(c)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
+          && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
+          && request.resource.data.em is string && request.resource.data.em.size() <= 40;
+      }
+      // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
+      match /aqui/{s} {
+        allow create, update: if daSala(c) && viva(c) && s == request.auth.token.sessao && request.resource.data.sessao == s
+          && request.resource.data.keys().hasOnly(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.keys().hasAll(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
+          && request.resource.data.tela is string && request.resource.data.tela.size() <= 80
+          && request.resource.data.faz is string && request.resource.data.faz.size() <= 80
+          && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 100
+          && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 100
+          && request.resource.data.foto in ['', 'salas/' + c + '/aqui/' + s + '.jpg'] && request.resource.data.em is number;
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+      }
+      // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
+      match /respostas/{n} {
+        allow create: if n.matches('^""" + NOME + """$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
+          && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
+          && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
+          && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');
+        allow get: if daSala(c) && daSessao(n) && viva(c);
+      }
     }
 """
 
 STORAGE = """rules_version = '2';
 // GERADO por tools/regras-teste.py — NÃO EDITAR À MÃO. Projeto lafouch-teste: tudo fechado, menos a foto da tela do
-// relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório).
+// relatório (o app de teste só CRIA; ninguém lê pelo celular; até 400 KB, só JPEG; mesmo nome do relatório) e as fotos do aviso
+// do Argus ao vivo (03/12: o crachá do Argus grava, sempre o mesmo nome por olho — não acumula; só o dono do teste lê).
 service firebase.storage {
   match /b/{bucket}/o {
     match /relatorios/{uid}/{arq} {
@@ -54,9 +191,121 @@ service firebase.storage {
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
     }
+    match /salas/{c}/fotos/{arq} {
+      allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && arq.matches('^""" + NOME + """[.]jpg$')
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && request.auth.token.get('sala', '') == c
+        && request.auth.token.get('ate', 0) > request.time.toMillis() && arq.split('-')[0] == request.auth.token.get('sessao', '')
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+    }
+    // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
+    match /salas/{c}/aqui/{arq} {
+      allow write: if request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq == request.auth.token.get('sessao', '') + '.jpg'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && (
+        (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
+        || (request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+            && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)));
+    }
+    match /stellaArgus/{que}/{arq} {
+      allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';
+      allow write: if request.auth != null && request.auth.token.get('robo', '') == 'argus'
+        && request.auth.token.get('onde', '') in ['pc', 'nuvem']
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && que in ['app', 'site', 'cam']
+        && arq.matches('^[0-9]{1,2}-(agora|aprovado)[.]jpg$')
+        && request.resource != null
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType == 'image/jpeg';
+    }
+    // VOZES (Fila 124, 04/12): o áudio que o robô gerou no PC para o pedido voz_gera; só o crachá DAQUELE robô no PC grava, só o dono ouve
+    match /stellaVozes/{robo}/{arq} {
+      allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';
+      allow write: if request.auth != null && request.auth.token.get('robo', '') == robo
+        && robo in ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
+        && request.auth.token.get('onde', '') == 'pc'
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$')
+        && request.resource != null
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType == 'audio/mpeg';
+    }
   }
 }
 """
+
+
+# B2 · PRESENÇA AO VIVO (aprovada 02/12 07:03 e 05/12 23:54; work/esbocos/argus-nuvem/ESBOCO.md): no Realtime Database do teste,
+# presenca/<robô>/<onde> = {on, desde}. O robô liga com o crachá (stellaPasse) e deixa o "ao desconectar" marcando on:false — caiu a
+# conexão, a nuvem marca na hora (sem relógio). Vale para TODOS os robôs. Lê: o dono do teste e os robôs; as funções leem como admin.
+# A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
+ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
+ONDES_PRESENCA = ['pc', 'nuvem']
+# TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/cerebro/cotas.py, TABELA): UM livro só
+# na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'credito' (até recarregar) ou 'estado' (o tamanho de agora).
+# Só os crachás da Stella (qualquer robô, PC ou nuvem) escrevem: cada cota é um número que só cresce (incremento) — menos na página
+# 'estado', que guarda o tamanho de agora —, e <cota>_fechado (sim/não) marca o degrau fechado. Ninguém apaga; o dono e os robôs leem.
+# Os nomes são os da TABELA do cotas.py (teste-regras-teste.js confere que são iguais).
+CAMPOS_COTAS = ['claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb']
+def cotas():
+    cresce = '\n          && '.join("(!('%s' in d) || (d.%s is number && (p == 'estado' || d.%s >= a.get('%s', 0))))" % (c, c, c, c) for c in CAMPOS_COTAS)
+    fechado = '\n          && '.join("(!('%s_fechado' in d) || d.%s_fechado is bool)" % (c, c) for c in CAMPOS_COTAS)
+    todos = CAMPOS_COTAS + [c + '_fechado' for c in CAMPOS_COTAS]
+    return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
+    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga
+    function cotaOk(p, d, a) {
+      return d.keys().hasOnly(%s)
+          && %s
+          && %s;
+    }
+    match /stellaCotas/{p} {
+      allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
+      allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|credito|estado)$') && cotaOk(p, request.resource.data, {});
+      allow update: if cracha() && cotaOk(p, request.resource.data, resource.data);
+    }
+    // TESTE (06/12/2026): as PENDÊNCIAS dos robôs para a Central Stella — UM lugar só (avisos das cotas e os casos do gravador).
+    // O robô do crachá cria e substitui as suas (o caso do gravador conta as vezes); 'em' é a hora do servidor; o dono lê e apaga.
+    match /stellaPendencias/{id} {
+      allow read, delete: if dono();
+      allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
+        && (resource == null || resource.data.robo == request.auth.token.robo)
+        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem'])
+        && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
+        && request.resource.data.robo == request.auth.token.robo && texto(request.resource.data.titulo, 80)
+        && request.resource.data.grave is bool && request.resource.data.em == request.time
+        && request.resource.data.get('sub', '') is string && request.resource.data.get('sub', '').size() <= 200
+        && request.resource.data.get('vezes', '') is string && request.resource.data.get('vezes', '').size() <= 10
+        && request.resource.data.get('desde', '') is string && request.resource.data.get('desde', '').size() <= 40
+        && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
+        && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
+        && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
+        && request.resource.data.get('quem', '') in %s;
+    }
+""" % (repr(todos).replace('"', "'"), cresce, fechado, repr([''] + SESSOES))
+
+
+def presenca():
+    return json.dumps({'rules': {
+        '.read': False, '.write': False,
+        'presenca': {
+            '.read': "auth != null && (auth.uid === '" + UID_TESTE + "' || (auth.token.robo != null && auth.token.ate > now))",
+            '$robo': {'$onde': {
+                '.write': 'auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now',
+                '.validate': '$robo.matches(/^(' + '|'.join(ROBOS_PRESENCA) + ')$/) && $onde.matches(/^(' + '|'.join(ONDES_PRESENCA) + ')$/)'
+                             " && newData.hasChildren(['on', 'desde']) && newData.child('on').isBoolean()"
+                             " && newData.child('desde').isNumber() && newData.child('desde').val() <= now",
+                'on': {}, 'desde': {},
+                '$outro': {'.validate': False},
+            }},
+        },
+    }}, ensure_ascii=False, indent=2) + '\n'
 
 
 def monta():
@@ -69,17 +318,17 @@ def monta():
     if linhas[-1].strip() != '}' or linhas[-2].strip() != '}':
         raise SystemExit('firestore.rules: fim inesperado (esperava "  }" e "}")')
     corte = '\n'.join(linhas[:-2]) + '\n'
-    return CABECA + corte + RELATORIOS + '  }\n}\n', STORAGE
+    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE
 
 
 def main():
     fs_teste, st_teste = monta()
-    alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste}
+    alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste, 'database.teste.rules.json': presenca()}
     if '--conferir' in sys.argv:
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:
             raise SystemExit('regras de teste desatualizadas: ' + ', '.join(ruins) + ' — rode python3 tools/regras-teste.py')
-        print('regras de teste: iguais às reais + relatórios')
+        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa + presença + cotas')
         return
     for n, t in alvos.items():
         open(os.path.join(RAIZ, n), 'w', encoding='utf-8').write(t)

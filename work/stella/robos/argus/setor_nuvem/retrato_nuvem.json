@@ -1,6 +1,6 @@
 {
  "_o_que": "O retrato da NUVEM: quem pode o quê em cada coleção do banco (Firestore). É a regra aprovada escrita como tabela, não copiada do firestore.rules: se a NUVEM mudar as regras e o resultado sair diferente daqui, o Argus avisa e o dono decide. Quem: todos (até sem login) · dono (o uid E o e-mail do dono) · dona_do_doc (a cliente logada cujo uid é o nome do documento). Ação ausente = ninguém. 'fechada' = só o servidor (funções) usa; nenhum aparelho lê nem grava.",
- "_aprovado": "regras da nuvem como publicadas até 25/11/2026 (S1, S2, S3, S181, S191, S197, S206, S409, App Check 20/11, suspeitas 22/11)",
+ "_aprovado": "regras da nuvem como publicadas até 25/11/2026 (S1, S2, S3, S181, S191, S197, S206, S409, App Check 20/11, suspeitas 22/11) + a Central da STELLA (aprovada pelo dono 02/12 12:49; fatia 1 da nuvem 03/12, ainda não publicada)",
  "dono": {"uid": "jJzNDoMHtuRNOAF1GhJfNYDMlE63", "email": "jamalaliyassine@gmail.com", "_nota": "a conta do dono (a mesma do app); dono = uid E e-mail juntos"},
  "colecoes": {
   "produtos": {"get": ["todos"], "list": ["todos"], "create": ["dono"], "update": ["dono"], "delete": ["dono"]},
@@ -55,6 +55,13 @@
   "redeRes": "fechada",
   "site": "fechada",
   "saidas": "fechada",
+  "stellaEntrada": {"get": ["dono"], "list": ["dono"], "_nota": "Central da STELLA (aprovada 02/12 12:49): criar só no formato certo e com o nome do crachá — provado nos testes da Stella (regras.mjs)"},
+  "stellaPedidos": {"get": ["dono"], "list": ["dono"], "_nota": "o robô 'para' lê e responde; o dono cancela; o que mexe na loja só com a digital — testes da Stella"},
+  "stellaAvisos": {"get": ["dono"], "list": ["dono"]},
+  "stellaAprendizado": {"get": ["dono"], "list": ["dono"], "delete": ["dono"], "_nota": "cada robô escreve/lê só o próprio — testes da Stella"},
+  "stellaMaquinas": {"get": ["dono"], "list": ["dono"], "_nota": "documento pc | nuvem: só o crachá daquela máquina escreve — testes da Stella"},
+  "stellaEstudos": {"get": ["dono"], "list": ["dono"], "_nota": "só cria, pelo robô que estudou — testes da Stella"},
+  "stellaDigital": "fechada", "salas": "fechada", "salaBloqueio": "fechada",
   "argusColecaoNova": "fechada"
  }
 }

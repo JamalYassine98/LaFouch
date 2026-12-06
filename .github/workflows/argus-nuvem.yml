@@ -2,7 +2,7 @@ name: Argus - setor Nuvem (regras do banco no emulador do Firebase + testes das 
 
 # 25/11/2026 (Parte 7d do Argus): não toca na nuvem de verdade — o banco é o EMULADOR do Firebase, vazio, dentro do GitHub.
 # 1) as regras (firestore.rules) × o retrato da nuvem (work/stella/robos/argus/setor_nuvem/retrato_nuvem.json), para cada pessoa e cada ação,
-#    e 4 estragos de propósito que têm de ser vistos; 2) todos os testes das funções (functions/teste-*.js).
+#    e os estragos de propósito (lista em regras.mjs) que têm de ser vistos; 2) todos os testes das funções (functions/teste-*.js).
 # Chamado só à mão ou pelo Argus (gh api ... dispatches). Fecha por padrão: se algo não roda, o resultado é falha.
 on:
   workflow_dispatch:
@@ -24,8 +24,14 @@ jobs:
         working-directory: work/stella/robos/argus/setor_nuvem
         run: |
           npm install --no-audit --no-fund
-          npx firebase emulators:exec --only firestore --project demo-argus "node regras.mjs ../../../firestore.rules $RUNNER_TEMP/regras.json" 2>&1 | tee $RUNNER_TEMP/regras.txt
+          npx firebase emulators:exec --only firestore --project demo-argus "node regras.mjs $GITHUB_WORKSPACE/firestore.rules $RUNNER_TEMP/regras.json" 2>&1 | tee $RUNNER_TEMP/regras.txt
           test -s $RUNNER_TEMP/regras.json
+      - name: Áreas só do teste no emulador (Argus ao vivo, salas, mesa, presença, cotas, gravador)
+        if: always()
+        working-directory: work/stella/robos/argus/setor_nuvem
+        run: |
+          npx firebase emulators:exec --only firestore,storage,database --project demo-argus-teste "node teste_vivo.mjs $GITHUB_WORKSPACE/firestore.teste.rules $GITHUB_WORKSPACE/storage.teste.rules $RUNNER_TEMP/teste_vivo.json" 2>&1 | tee $RUNNER_TEMP/teste_vivo.txt
+          test -s $RUNNER_TEMP/teste_vivo.json
       - name: Testes das funções
         if: always()
         working-directory: functions
@@ -42,5 +48,7 @@ jobs:
           path: |
             ${{ runner.temp }}/regras.json
             ${{ runner.temp }}/regras.txt
+            ${{ runner.temp }}/teste_vivo.json
+            ${{ runner.temp }}/teste_vivo.txt
             ${{ runner.temp }}/funcoes.txt
             ${{ runner.temp }}/f-*.txt

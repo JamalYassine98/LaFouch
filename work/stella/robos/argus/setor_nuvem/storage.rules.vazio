@@ -1,0 +1,3 @@
+rules_version = '2';
+// só para o emulador do Storage subir: as regras de verdade entram pelo teste_vivo.mjs
+service firebase.storage { match /b/{bucket}/o { match /{a=**} { allow read, write: if false; } } }
