@@ -35,6 +35,37 @@ def monta(commit):
     return d, git('rev-parse', 'HEAD', cwd=d).stdout.strip()
 
 
+# ── B8 · A MESA (aprovada pelo dono 05/12 23:54, work/esbocos/argus-nuvem/ESBOCO.md): PC ausente → a NUVEM liga este trabalho com
+#    `mesa <código> <vence em segundos desde 1970>`; ele roda o MESMO vigia do PC (conversa, mãos, câmera). Um Argus só: a 1ª fala troca o
+#    "pensando…" e diz que o PC está desligado; o PC voltou (presença ao vivo, B2) → termina as respostas em curso, sai calado e deixa
+#    até onde respondeu para o PC seguir dali.
+RTDB = os.environ.get('ARGUS_RTDB', '')   # o Realtime Database do teste (B2, NUVEM); vazio = sem troca (o da nuvem fica até a mesa acabar)
+
+
+def rtdb(S, caminho, valor=None):
+    """lê (valor None) ou grava no Realtime Database com o login da sala (o mesmo crachá do vigia). Falhou = None (nunca derruba a mesa)."""
+    import urllib.request
+    if not RTDB: return None
+    u = '%s/%s.json?auth=%s' % (RTDB.rstrip('/'), caminho, getattr(S, 'token', '') or '')
+    r = urllib.request.Request(u, data=None if valor is None else json.dumps(valor).encode(), method='GET' if valor is None else 'PUT', headers={'Content-Type': 'application/json'})
+    try: return json.load(urllib.request.urlopen(r, timeout=10))
+    except Exception: return None
+
+
+def mesa(codigo, vence, S=None, vigia=None, log=diz, dorme=time.sleep, cada=3):
+    sys.path.insert(0, casa.central()); vigia = vigia or __import__('vigia')
+    S = S or vigia.abre_sala(codigo); olhado = [0]
+    def troca():   # o PC está presente? (lido no máximo a cada 3 s)
+        if time.time() - olhado[0] < cada: return False
+        olhado[0] = time.time(); return bool(rtdb(S, 'presenca/pc'))
+    def ao_sair(visto): rtdb(S, 'mesa/%s' % codigo, {'saiu': 'nuvem', 'desde': visto})
+    os.makedirs(TRAB, exist_ok=True)
+    vigia.vigia(S, TRAB, log, vence, dorme=dorme, abertura=vigia.SEM_PC, troca=troca, ao_sair=ao_sair)
+    return 0
+
+
+if __name__ == '__main__' and len(sys.argv) > 3 and sys.argv[1] == 'mesa':
+    sys.exit(mesa(sys.argv[2], float(sys.argv[3])))
 if __name__ == '__main__':
     setor = sys.argv[1] if len(sys.argv) > 1 else 'app'; modo = sys.argv[2] if len(sys.argv) > 2 else 'rapida'
     commit = sys.argv[3] if len(sys.argv) > 3 else 'main'

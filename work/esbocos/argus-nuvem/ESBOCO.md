@@ -118,3 +118,9 @@ Quem faz: NUVEM (presença B2 + função que liga o trabalho + regras), ESBOCO (
 Cloud Shell com o sobe.sh, como em 02/12). Depende: teste da v655 com o dono primeiro (dono 23:43).
 Dono decidiu (1) 23:48: volta ao PC sozinho; (2) 23:52: tempo ok, chegada como "pensando…"; (3) 23:52: ordem B2 → B8 → B1 (B2 em discussão: hoje o PC dá sinal a cada 2 min). Antigas: (2) 1 vCPU / 2 GiB (cerca de 1 min para chegar)? (3) ordem: B2 presença →
 B8 mesa → B1 caixa comum?
+B8 · parte ESBOCO FEITA (05/12 ~00:2x, sem publicar; prova_mesa_nuvem 11/11, prova_plantao 105/105, parte123 10/10, prova_mesa_argus 6/6):
+vigia.vigia(abertura, desde, troca, ao_sair) + vigia.SEM_PC; ao_vivo.SalaNuvem.chegou(); nuvem/entrada.py `mesa <código> <vence>`.
+O COMBINADO (um lugar só para NUVEM e PC): Firestore salas/<cód>/mensagens/ARGUS-chegando {de:'claude', sessao:'ARGUS', texto:'',
+pensando:true, em} escrito pela função que liga o trabalho (o Argus o troca com PATCH: texto, pensando=false, em) · Realtime Database
+(env ARGUS_RTDB no trabalho): presenca/pc (o PC, com onDisconnect) e mesa/<cód> = {saiu:'nuvem', desde:<em da última respondida>}
+(a nuvem grava ao sair; o PC entra com vigia(..., abertura=None, desde=...)). O Argus lê/grava com o login da sala (?auth=<idToken>).

@@ -111,6 +111,11 @@ class SalaNuvem:
     def fala(self, texto):   # balão no celular (Fale com o Claude), com o nome da sessão
         self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': texto[:500]},
             'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
+    def chegou(self, texto):   # B8: a 1ª fala troca o "pensando…" que a NUVEM deixou (mensagens/<SESSÃO>-chegando) enquanto a máquina ligava
+        u = self._doc('/mensagens/%s-chegando' % self.sessao)
+        if not self._pede('GET', u): return self.fala(texto)   # sem "pensando…" (o PC entrou direto): uma fala comum
+        self._pede('PATCH', u + '?updateMask.fieldPaths=texto&updateMask.fieldPaths=pensando&updateMask.fieldPaths=em', {'fields': {
+            'texto': {'stringValue': texto[:500]}, 'pensando': {'booleanValue': False}, 'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
     def resposta(self, n):
         j = self._pede('GET', self._doc('/respostas/' + self._id(n)))
         return {k: _py(v) for k, v in j['fields'].items()} if j else None
