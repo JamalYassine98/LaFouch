@@ -259,6 +259,7 @@
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
 - para **PC**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
+- para **PC**: Ramo pronto para a tua porta completa no PC (ordem do dono 16:35/16:45): app/atualiza-ao-vivo em d5e228d37 = v655 + o main de agora (os conhecidos da ESBOCO 43f
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
