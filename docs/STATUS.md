@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
-| NUVEM | Molde da Stella: stellaMesa para qualquer robô + Argus lê relatorios + apagar o trabalho velho (teste) | functions/mesanuvem.js, tools/regras-teste.py, firestore.rules, functions/sala.js |
 
 ## Fila
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 12:42 — NUVEM: Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde
 - 06/12 12:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
 - 06/12 12:10 — PC: Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue.
 - 06/12 11:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
 - 05/12 22:42 — APP: câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)
 - 05/12 22:30 — NUVEM: Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado
-- 05/12 22:05 — NUVEM: Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado
