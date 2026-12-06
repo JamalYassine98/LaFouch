@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Mesa parte 3: regras da câmera da Reunião (salas/{c}/aqui) — só teste, sem publicar",
- "arquivos": [
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796520600.6038485,
+   "r": "Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado"
+  },
   {
    "t": 1796519122.3317704,
    "r": "Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado"
@@ -40,10 +42,6 @@
   {
    "t": 1796355522.279268,
    "r": "Fila 124: mensagens da sala + vozes (voz_gera/voz_ensina) publicadas no lafouch-teste; crachá do PC explicado à ESBOCO"
-  },
-  {
-   "t": 1796344165.9306874,
-   "r": "Fila 123 urgente: login anônimo ligado só no lafouch-teste + prova (teste 200, loja 400)"
   }
  ],
  "leu": 1796519794.5563614
