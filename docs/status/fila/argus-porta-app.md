@@ -1,18 +1,16 @@
-SEM SELO · completa · 2026-12-06 02:19 · 9 falha(s) · 169.6 min · commit 2336d462f · passou do limite de 30 min
+SEM SELO · completa · 2026-12-06 16:22 · 7 falha(s) · 246.5 min · commit b5274e0a3 · passou do limite de 30 min
 - aviso bordas inteiras (nenhuma borda com meio pixel) — conhecida (Fila 125): .fmSem { border: 1.5px dashed var(--line) }
 - aviso desvios abertos no mapa dos aprovados — Atacado: desvio aberto D01 D02 D03 D09
-- FALHA toques (ligações e regras) — Ajustes: botão "Pendências" faz "sai para: Notificações [notif]"; o retrato diz "sai para: Pendências [notif]"
-- aviso relatório: vídeos dos toques que falharam — /tmp/argus/relatorio/app/app-ajustes_toque_Pendências.mp4
-- aviso toques: regra × aprovado (o dono decide; não trava) — Ajustes: defeito conhecido (consertar nas fases): botão "Pendências" o voltar (voltar do aparelho) foi para " [inicio]", não para "Ajustes [ajustes]"
-- FALHA medidor de família nos modos do app — Reunião · tablet 768 · escuro · letra 1.0 · tela vazia sem ícone + frase + explicação · Nenhum esboço esperando. 
+- FALHA toques (ligações e regras) — Ajustes: botão "Impressora Nenhuma" faz "nada"; o retrato diz "abre ali"
+- aviso relatório: vídeos dos toques que falharam — /tmp/argus/relatorio/app/app-ajustes_toque_Impressora-Nenhuma.mp4
+- aviso toques: regra × aprovado (o dono decide; não trava) — Ajustes: regra × aprovado (o dono decide): botão "Instagram não ligado" não faz nada (botão que não faz nada é falha; linha só de estado não pode ser botão)
+- FALHA medidor de família nos modos do app — Sala do Argus · celular 320 · escuro · letra 1.0 · L4 sai da tela · Caminho app → site 
 - aviso regra × aprovado (o dono decide; não trava) — Ajustes · Xiaomi 13T (dono) · escuro · letra 1.0 · L3 espaço fora de 8/16/24/32/48 · ajGrp 18 px
-- FALHA tempo com a loja cheia — Ajustes: abrir com a loja cheia levou 13822 ms
-- FALHA mapa: lugar sem retrato aprovado — Notificações [notif]
-- aviso código morto (para o dono ver; não trava) — 2467 de 4543 funções nunca rodaram no passeio
-- FALHA lógica do app (tests/run.py) —     at UtilityScript.<anonymous> (<anonymous>:1:44)
-- FALHA limpeza: nada pode piorar — cor/px fora dos tokens subiu em www/style.css: 4920 → 5316
-- FALHA limpeza FASE 2: o que o commit apaga — apagou b, e não há cobertura do commit publicado a74316adf (rode a completa nele) — não dá para saber se roda
-- FALHA segurança (setor NUVEM: emulador do Firebase + funções) — nuvem: o emulador do Firebase não devolveu resultado (workflow 47612360562: failure) — não conferido
-- FALHA Android emulado (failure) — não conferido: Ajustes · escuro · letra 1.0: não conferido — a abertura não começou limpa: a origem do app já tinha localStorage:lf_boas (vazamento da abertura 
-- aviso Android: tempo com a loja cheia (só aviso — o emulador não é o celular do dono) — Clientes (Android, loja cheia): abrir levou 5158 ms (o simulador trava acima de 3000)
-- aviso relatório: o que não foi feito (enfeite, não trava) — vídeo Pendências: não feito — ValueError: invalid literal for int() with base 10: '#'
+- FALHA tempo com a loja cheia — Ajustes: abrir com a loja cheia levou 15263 ms
+- FALHA mapa: lugar sem retrato aprovado —  [mesa]
+- aviso código morto (para o dono ver; não trava) — 2479 de 4645 funções nunca rodaram no passeio
+- FALHA lógica do app (tests/run.py) — 395/400 testes passaram  |  FALHARAM: nota com RUC, ficha cliente, 40b peca reta, 41 camera para qual peca, despesas 108
+- aviso limpeza: nada pode piorar — EXCEÇÃO DO DONO (v655): - 06/12/2026 09:12 · DONO: SAI tudo do tema claro ("Sim, remover tudo do tema claro") — os 46 itens da limpeza fase 2 (o claro saiu com 
+- FALHA limpeza FASE 2: o que o commit apaga — corte fora da lista do dono: functions/stellamesa.js (falta "DONO: SAI `functions/stellamesa.js`")
+- FALHA Android emulado (success) — Reunião (Android, loja cheia): a tela muda sozinha sem parar (60 mudanças em 1 s, parada) — laço; tempos de toque não conferidos
+- aviso Android: tempo com a loja cheia (só aviso — o emulador não é o celular do dono) — Atacado (Android, loja cheia): abrir levou 4414 ms (o simulador trava acima de 3000)

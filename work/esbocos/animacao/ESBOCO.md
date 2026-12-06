@@ -15,3 +15,9 @@ retrato aprovado da ficha), ÓCULOS/ARMAÇÃO inteiros (e o aro do Argus), BOCA 
 "grave, calmo" → movimentos pequenos e lentos; atendente mais animada). Não passou = não chega ao app; gera de novo.
 ## O que só o PC responde (medir, não prometer)
 Tempo por segundo de vídeo e memória de vídeo na RTX 4060 Ti 8 GB (05/12 14:45: "o nível 2 é MEDIDO no PC para decidir a placa nova").
+## Decidido (dono 06/12 11:55–11:56)
+- A FERRAMENTA DO PC (realismo máximo), não as cenas gravadas paradas nem a deformação no celular: a placa só no que é NOVO; o resto da
+  MEMÓRIA; a madrugada prepara o mais usado. A tabela de cenas da ficha (02/12 17:28) diz QUAL momento; a ferramenta GERA o momento.
+- A MEMÓRIA (voz + animação de cada fala e de cada gesto) mora NA NUVEM (o Storage do teste, ao lado de stellaVozes/; a loja depois),
+  para o celular, o PC e o robô na nuvem usarem a mesma; o celular guarda cópia do que já tocou (não baixa duas vezes). Entra na trava
+  das cotas: armazenamento e download do Storage (avisa 80%, fecha 100%).

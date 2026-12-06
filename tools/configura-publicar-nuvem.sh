@@ -63,10 +63,10 @@ if [ "$ONDE" = teste ]; then
   [ -n "$B" ] && tenta gcloud storage buckets update "gs://$B" --cors-file=/tmp/cors.json \
     && echo "ok  CORS de leitura no depósito $B (só teste)" || { echo "ERRO no CORS do depósito (${B:-não achei})"; FALHOU=1; }
 fi
-# só no TESTE (B8, aprovada 05/12 23:54): a função argusMesa (conta padrão das funções) LIGA o trabalho stella-argus-mesa com o código
-# e o prazo da sala (executar com argumentos próprios).
+# só no TESTE (B8, aprovada 05/12 23:54; o molde da Stella 06/12): a função stellaMesa (conta padrão das funções) LIGA o trabalho
+# stella-mesa com o robô, o código e o prazo da sala (executar com argumentos próprios).
 [ "$ONDE" = teste ] && papel "$N-compute@developer.gserviceaccount.com" roles/run.jobsExecutorWithOverrides
-# só no TESTE (B8, 06/12 09:18): a github-publica sobe o trabalho stella-argus-mesa RODANDO COMO stella-nuvem (o crachá do Argus da nuvem,
+# só no TESTE (B8, 06/12 09:18): a github-publica sobe o trabalho stella-mesa RODANDO COMO stella-nuvem (o crachá dos robôs na nuvem,
 # sem chave). Para isso ela precisa "usar" aquela conta — o papel vale SÓ na conta stella-nuvem, não no projeto.
 if [ "$ONDE" = teste ]; then
   # a github-publica não pode mudar a permissão de outra conta (de propósito); quem dá é o dono, UMA vez, no Cloud Shell. Aqui só confere.

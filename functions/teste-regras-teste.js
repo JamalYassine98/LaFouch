@@ -13,9 +13,10 @@ ok(!/relatorios/.test(real) && !/stellaArgus/.test(real) && !/salas/.test(real) 
 ok(!/jJzNDoMHtuRNOAF1GhJfNYDMlE63/.test(teste) && /uvYpqxPJZjTsSE9SACouW0nZH4d2/.test(teste), 'o teste só conhece o dono do projeto de teste');
 const bloco = teste.slice(teste.indexOf('match /relatorios/'));
 const relB = bloco.slice(0, bloco.indexOf('\n    }'));
-ok(/allow create:/.test(relB) && !/allow (read|get|list|delete|write)/.test(relB) && (relB.match(/allow update/g) || []).length === 1
+ok(/allow create:/.test(relB) && !/allow (read|delete|write)/.test(relB) && (relB.match(/allow update/g) || []).length === 1
+  && (relB.match(/allow get, list/g) || []).length === 1 && /allow get, list: if cracha\(\) && request\.auth\.token\.robo == 'argus';/.test(relB)
   && /affectedKeys\(\)\.hasOnly\(\['vezes'\]\)/.test(relB) && /vezes == resource\.data\.get\('vezes', 1\) \+ 1/.test(relB) && /_\[0-9\]\+_\(1\?\[0-9\]\)\$/.test(relB),
-  'relatórios: criar e somar as vezes (+1, só no que o mesmo aparelho criou) — ninguém lê, muda outra coisa ou apaga pelo celular');
+  'relatórios: criar e somar as vezes (+1, só no que o mesmo aparelho criou); só o crachá do Argus lê (para os casos); o celular nunca lê, muda outra coisa ou apaga');
 const st = fs.readFileSync(path.join(RAIZ, 'storage.teste.rules'), 'utf8');
 const stRel = st.slice(st.indexOf('match /relatorios/'), st.indexOf('match /salas/'));
 ok(/allow create:/.test(stRel) && !/allow (read|get|list|update|delete|write)/.test(stRel) && /400 \* 1024/.test(stRel) && /image\/jpeg/.test(stRel), 'foto do relatório: só criar, até 400 KB, só JPEG');
@@ -34,9 +35,9 @@ ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsS
 const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
 ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
 const sal = teste.slice(teste.indexOf('match /salas/'), teste.indexOf('// TESTE (05/12/2026): MESA'));
-ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow create: if n\.matches\('\^\(ESBOCO\|APP\|NUVEM\|SITE\|PC\|IDEIAS\|RETRATOS\|ARGUS\)-\[0-9\]\{4\}\$'\) && daSala\(c\) && daSessao\(n\)/.test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
+ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow create: if n\.matches\('\^\(ESBOCO\|APP\|NUVEM\|SITE\|PC\|IDEIAS\|RETRATOS\|ARGUS\|SEMP\|TITAN\|ELIA\|LULINET\|LAULINET\)-\[0-9\]\{4\}\$'\) && daSala\(c\) && daSessao\(n\)/.test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
   && /duration\.value\(1, 'h'\)/.test(sal) && (sal.slice(sal.indexOf('match /ordens/')).match(/allow (write|update|delete)/g) || []).length === 1
-  && /allow update: if m == 'ARGUS-chegando' && daSala\(c\) && request\.auth\.token\.sessao == 'ARGUS'/.test(sal), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem, resposta e mensagem ninguém muda nem apaga — só o Argus troca o próprio "pensando…" (B8)');
+  && /allow update: if m == request\.auth\.token\.get\('sessao', ''\) \+ '-chegando' && m\.matches\('\^\(SEMP\|TITAN\|ELIA\|LULINET\|LAULINET\|ARGUS\)-chegando\$'\)/.test(sal), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem, resposta e mensagem ninguém muda nem apaga — só o Argus troca o próprio "pensando…" (B8)');
 const mesa = teste.slice(teste.indexOf('// TESTE (05/12/2026): MESA'));
 ok(/match \/mov\/\{d\} \{\s*allow read, create: if equipe\(\);\s*\}/.test(mesa) && !/allow (delete|write)/.test(mesa) && !/zbase/.test(mesa)
   && /zapDe\(d\) && request\.resource\.data\.st == 'pend'/.test(mesa) && !/st == 'ok'/.test(mesa), 'mesa: a equipe lê e cria movimentos, lê as cópias e só pede/cancela/diz "estou aqui" no zap-<aparelho>; nunca apaga, nunca aprova');
@@ -52,7 +53,7 @@ const cotB = cot.slice(0, cot.indexOf('// TESTE (06/12/2026): as PENDÊNCIAS'));
 const pend = cot.slice(cot.indexOf('match /stellaPendencias/'));
 const tabela = (() => { try { return [...fs.readFileSync(path.join(RAIZ, 'work/stella/cerebro/cotas.py'), 'utf8').matchAll(/^    '([a-z_]+)':\s+\{'nome'/gm)].map((m) => m[1]); } catch (e) { return null; } })();
 ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cotB) && /allow create: if cracha\(\)/.test(cotB) && /allow update: if cracha\(\) && cotaOk\(p, request\.resource\.data, resource\.data\)/.test(cotB)
-  && !/allow (delete|write)/.test(cotB) && cotB.includes("'" + require('./mesanuvem').COTA.campo + "'")
+  && !/allow (delete|write)/.test(cotB) && cotB.includes("'" + require('./stellamesa').COTA.campo + "'")
   && (!tabela || tabela.every((c) => cotB.includes("'" + c + "'") && cotB.includes("'" + c + "_fechado'"))),
   'livro das cotas: só os crachás da Stella escrevem (cada cota só cresce, menos o estado), o dono e os robôs leem, ninguém apaga; os nomes = a TABELA do cotas.py; o campo da B8 é um deles');
 ok(/allow read, delete: if dono\(\);/.test(pend) && /allow create, update: if cracha\(\)/.test(pend) && /resource\.data\.robo == request\.auth\.token\.robo/.test(pend)

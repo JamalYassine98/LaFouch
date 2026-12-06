@@ -29,6 +29,7 @@ const P = {
   'outro aparelho': { uid: 'aparelho2', claims: { firebase: { sign_in_provider: 'anonymous' } } },
   'sessão da sala': { uid: 'sala-123456-APP', claims: { sala: '123456', sessao: 'APP', ger: 1, ate: FUT } },
   'argus na sala': { uid: 'sala-123456-ARGUS', claims: { sala: '123456', sessao: 'ARGUS', ger: 1, ate: FUT } },
+  'semp na sala': { uid: 'sala-123456-SEMP', claims: { sala: '123456', sessao: 'SEMP', ger: 1, ate: FUT } },
   'login velho da sessão': { uid: 'sala-123456-APP', claims: { sala: '123456', sessao: 'APP', ger: 0, ate: FUT } },
   'sessão de outra sala': { uid: 'sala-654321-APP', claims: { sala: '654321', sessao: 'APP', ger: 1, ate: FUT } },
   'sessão vencida': { uid: 'sala-123456-APP', claims: { sala: '123456', sessao: 'APP', ger: 1, ate: Date.now() - 60e3 } },
@@ -53,7 +54,7 @@ const MIN = 60e3, AGORA = Date.now(), VENCE = (ha) => Timestamp.fromMillis(AGORA
 const FOTO = 'salas/123456/fotos/APP-0001.jpg';
 const salaPronta = (estado, ha = 5 * MIN, mais = {}) => () => env.withSecurityRulesDisabled(async (c) => {
   const f = c.firestore();
-  await setDoc(doc(f, 'salas', '123456'), { uid: 'aparelho1', criada: Timestamp.fromMillis(AGORA - ha), vence: VENCE(ha), estado, versao: 'v643', passo: 0, total: 80, agora: 'Início', difs: 0, sessoes: { APP: 1, ARGUS: 1 } });
+  await setDoc(doc(f, 'salas', '123456'), { uid: 'aparelho1', criada: Timestamp.fromMillis(AGORA - ha), vence: VENCE(ha), estado, versao: 'v643', passo: 0, total: 80, agora: 'Início', difs: 0, sessoes: { APP: 1, ARGUS: 1, SEMP: 1 } });
   if (mais.ordem) await setDoc(doc(f, 'salas', '123456', 'ordens', 'APP-0001'), { n: 1, faz: 'toca', nome: 'Caixa', criada: Timestamp.now() });
   if (mais.resposta) await setDoc(doc(f, 'salas', '123456', 'respostas', 'APP-0001'), { n: 1, ok: true, tela: 'caixa', ms: 120 });
   if (mais.foto) await uploadBytes(ref(c.storage(), FOTO), jpg(5), { contentType: 'image/jpeg' });
@@ -73,6 +74,7 @@ const AQUI = (o) => Object.assign({ sessao: 'ARGUS', tela: 'Caixa', faz: 'toca n
 const aquiPronto = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'aqui', 'ARGUS'), AQUI())); };
 const camPronta = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => uploadBytes(ref(c.storage(), CAM), jpg(50), { contentType: 'image/jpeg' })); };
 const CHEG = (f) => doc(f, 'salas', '123456', 'mensagens', 'ARGUS-chegando');
+const chegandoDe = (R) => async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', R + '-chegando'), { de: 'claude', sessao: R, texto: '', pensando: true, em: new Date().toISOString() })); };
 const chegando = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: new Date().toISOString() })); };
 const livro = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 3600, claude_usd: 1 }));
 // GRAVADOR: relatório (nome <uid>_<hora>_<n>) e caso do Argus
@@ -210,6 +212,13 @@ const CASOS = [
   ['fs', 'sessão da sala', 'a APP troca o "pensando…" do Argus', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { texto: 'Oi', pensando: false, em: 'x' })],
   ['fs', 'argus na sala', 'o Argus muda quem falou', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { de: 'dono', texto: 'Oi', pensando: false, em: 'x' })],
   ['fs', 'argus na sala', 'o Argus volta a "pensando"', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { texto: 'Oi', pensando: true, em: 'x' })],
+  ['fs', 'semp na sala', 'o Semp troca o "pensando…" dele (SEMP-chegando)', true, chegandoDe('SEMP'), (c) => updateDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'SEMP-chegando'), { texto: 'Cheguei pela nuvem.', pensando: false, em: new Date().toISOString() })],
+  ['fs', 'semp na sala', 'o Semp troca o "pensando…" do Argus', false, chegando, (c) => updateDoc(CHEG(c.firestore()), { texto: 'Oi', pensando: false, em: 'x' })],
+  ['fs', 'argus na sala', 'o Argus troca o "pensando…" do Semp', false, chegandoDe('SEMP'), (c) => updateDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'SEMP-chegando'), { texto: 'Oi', pensando: false, em: 'x' })],
+  ['fs', 'sessão da sala', 'a APP cria um APP-chegando e troca (não é robô)', false, chegandoDe('APP'), (c) => updateDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'APP-chegando'), { texto: 'Oi', pensando: false, em: 'x' })],
+  ['fs', 'argus no PC', 'o Argus (crachá) lê os relatórios do gravador', true, relPronto, (c) => getDocs(collection(c.firestore(), 'relatorios'))],
+  ['fs', 'semp no PC', 'outro robô lê os relatórios', false, relPronto, (c) => getDocs(collection(c.firestore(), 'relatorios'))],
+  ['fs', 'argus vencido', 'crachá vencido lê os relatórios', false, relPronto, (c) => getDocs(collection(c.firestore(), 'relatorios'))],
   ['fs', 'argus na sala', 'o Argus muda outra mensagem', false, comMsg, (c) => updateDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { texto: 'Mudei' })],
   ['fs', 'aparelho', 'o celular cria o "pensando…" do Argus', false, salaPronta('ligada'), (c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: 'x' })],
   // TRAVA DAS COTAS: o livro único stellaCotas/<AAAA-MM> — os crachás somam (só cresce), o dono lê

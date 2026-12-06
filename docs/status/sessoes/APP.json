@@ -1,10 +1,12 @@
 {
  "nome": "APP",
- "agora": "juntar o main + porta completa e selo da v655 (sem publicar)",
- "arquivos": [
-  "src/89-notificacoes.js"
- ],
+ "agora": "v655: esperar ESBOCO (conhecidos + A–C), NUVEM (DONO: SAI functions) e PC (lf_boas no main); a porta completa roda no PC do dono (regra 03/12–05/12)",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796585095.5626366,
+   "r": "porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android"
+  },
   {
    "t": 1796559887.2047586,
    "r": "casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa"
@@ -40,11 +42,7 @@
   {
    "t": 1796509169.5718455,
    "r": "A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO"
-  },
-  {
-   "t": 1796486006.5056374,
-   "r": "v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641"
   }
  ],
- "leu": 1796570075.715185
+ "leu": 1796583833.840144
 }

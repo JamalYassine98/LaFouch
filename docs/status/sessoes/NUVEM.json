@@ -1,13 +1,16 @@
 {
  "nome": "NUVEM",
- "agora": "Molde da Stella: stellaMesa para qualquer robô + Argus lê relatorios + apagar o trabalho velho (teste)",
- "arquivos": [
-  "functions/mesanuvem.js",
-  "tools/regras-teste.py",
-  "firestore.rules",
-  "functions/sala.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796585953.2957835,
+   "r": "Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main"
+  },
+  {
+   "t": 1796571743.8203874,
+   "r": "Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde"
+  },
   {
    "t": 1796566683.0901732,
    "r": "stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem"
@@ -39,15 +42,7 @@
   {
    "t": 1796518350.421807,
    "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
-  },
-  {
-   "t": 1796515743.1800659,
-   "r": "Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado"
-  },
-  {
-   "t": 1796508966.8285959,
-   "r": "Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono"
   }
  ],
- "leu": 1796570083.49323
+ "leu": 1796585847.4362504
 }

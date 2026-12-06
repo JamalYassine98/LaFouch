@@ -132,13 +132,15 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   Só o crachá daquele robô naquele lugar escreve. Leem o dono do teste e os robôs; as funções leem como admin.
   As regras são geradas pelo `tools/regras-teste.py` em `database.teste.rules.json` (robôs e lugares = os do stella.js; o teste-regras-teste
   confere) e sobem no publicar-nuvem (teste). A loja real não tem Realtime Database.
-- B8 · O ARGUS DA NUVEM NA MESA (aprovada 05/12 23:54; só teste — `exports.argusMesa` só existe quando o projeto é o lafouch-teste):
-  gatilho na criação de `stellaPedidos`. Num `sala_entra` ao Argus: PC presente (`presenca/argus/pc/on`) → nada (o PC pega). PC ausente →
-  pergunta ao livro das cotas se a mesa inteira (vCPU-s até o prazo) cabe no mês; marca `stellaMesaNuvem/<código>` (create: um trabalho só
-  por sala); escreve `salas/<c>/mensagens/ARGUS-chegando` {de:'claude', sessao:'ARGUS', texto:'', pensando:true, em} e liga o trabalho
-  `stella-argus-mesa` (us-central1) com `mesa <código> <vence em s>`. Não cabe → a sala recebe "Argus fora: PC desligado e a cota do mês
-  acabou.". Só o Argus (login da sala, sessão ARGUS) troca o ARGUS-chegando pela 1ª fala (texto, pensando:false, em).
-  Lógica em `functions/mesanuvem.js`; prova `teste-mesanuvem.js`.
+- O MOLDE DA STELLA — a mesa na nuvem (B8 aprovada 05/12 23:54; dono 06/12 11:28: é da Stella, vale para QUALQUER robô; só teste —
+  `exports.stellaMesa` só existe quando o projeto é o lafouch-teste): gatilho na criação de `stellaPedidos`. Num `sala_entra` a um dos seis
+  robôs: PC dele presente (`presenca/<robô>/pc/on`) → nada (o PC pega). PC ausente → pergunta ao livro das cotas se a mesa inteira cabe
+  no mês; marca `stellaMesaNuvem/<código>-<robô>` (create: um trabalho só por sala E robô); escreve `salas/<c>/mensagens/<ROBÔ>-chegando`
+  {de:'claude', sessao:'<ROBÔ>', texto:'', pensando:true, em} e liga o trabalho `stella-mesa` (us-central1, conta stella-nuvem) com
+  `[robô, código, vence em s]`. Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
+  da sala, sessão = o nome dele) troca o <ROBÔ>-chegando pela 1ª fala. Os seis robôs também são sessões da sala (sala.js SESSOES).
+  Lógica em `functions/stellamesa.js`; prova `teste-stellamesa.js`. Apagar coisa velha no teste: publicar-nuvem com o_que=apagar e o alvo
+  escrito (funcao:/trabalho:/imagem:), só com o sim do dono.
 - LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'credito' ou 'estado' (as páginas do
   work/stella/cerebro/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
   (menos na página 'estado', o tamanho de agora), e <cota>_fechado (sim/não). Só os crachás da Stella escrevem; o dono e os robôs leem;
@@ -148,7 +150,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; o dono lê e apaga.
 - GRAVADOR DE BORDO (aprovado 06/12 00:32; só teste): `relatorios/` aceita também o app OFICIAL (canal 'oficial', a mesma conta anônima
   técnica; a nuvem da loja não é tocada). Campos: tipo erro|travada|sync, registro (texto ≤ 30000: o anel técnico dos últimos minutos),
-  vezes = 1 ao criar. O mesmo caso na mesma hora soma `vezes` +1, só no documento do próprio aparelho (`allow update` só de vezes).
+  vezes = 1 ao criar. O crachá do Argus lê os relatórios (para montar os casos); o celular nunca lê. O mesmo caso na mesma hora soma `vezes` +1, só no documento do próprio aparelho (`allow update` só de vezes).
   06/12: a regra usava math.floor de um inteiro (erro nas regras) e recusava TODO relatório; agora int(). A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)

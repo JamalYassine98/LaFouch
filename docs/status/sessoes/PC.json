@@ -1,7 +1,10 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "lf_boas no main; depois a porta completa do app/atualiza-ao-vivo no PC",
+ "arquivos": [
+  "work/stella/robos/argus/setor_app/no_emulador/coleta.py",
+  "work/stella/robos/argus/provas/parte10e_android.py"
+ ],
  "ultimas": [
   {
    "t": 1796569823.63056,
@@ -44,5 +47,5 @@
    "r": "cérebro visto do Ubuntu (só conferir): Ollama NÃO alcançável do WSL (escuta só 127.0.0.1 no Windows; WSL em NAT, sem .wslconfig); GROQ_API_KEY chega ao Ubuntu pelo WSLENV do usuário (shell e plantão pid 3370 têm); rodada 1728-app-m1 intocada"
   }
  ],
- "leu": 1796569512.0173197
+ "leu": 1796585785.618172
 }

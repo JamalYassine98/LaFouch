@@ -121,13 +121,14 @@ service cloud.firestore {
              && p.dados.keys().hasAll(['estudo', 'fala', 'palavras', 'motivo']) && texto(p.dados.estudo, 120)
              && p.dados.fala in ['boa', 'robotica'] && p.dados.palavras is list && p.dados.palavras.size() <= 20
              && p.dados.motivo is string && p.dados.motivo.size() <= 300)
-        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido ao Argus e na sala
-          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence', 'chama'])
+        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido e na sala;
+                                  // o molde da Stella (06/12): qualquer robô pode ser chamado à mesa (PC primeiro, nuvem de reserva)
+          ? (p.para in robos() && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence', 'chama'])
              && p.dados.keys().hasAll(['codigo', 'vence']) && p.dados.codigo is string && p.dados.codigo.matches('^[0-9]{6}$')
              && p.dados.vence is timestamp
              // MESA (05/12 18:48): quem o Argus chama para a sala — as sessões da porta salaEntra (a mesma lista do functions/sala.js)
              && (!('chama' in p.dados) || (p.dados.chama is list && p.dados.chama.size() <= 8
-                 && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']))))
+                 && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']))))
         : p.acao == 'conversa'  // conversar com o Argus sem código (dono 05/12 15:41): na Sala ou na Mesa
           ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar'])
              && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa'])
@@ -238,6 +239,8 @@ service cloud.firestore {
         && request.resource.data.get('vezes', 1) == 1
         && request.resource.data.ts == request.time
         && request.resource.data.get('foto', false) is bool;
+      // o Argus (crachá) lê os relatórios para montar os casos do gravador (dono 06/12 12:14); o celular continua sem ler
+      allow get, list: if cracha() && request.auth.token.robo == 'argus';
       allow update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && id.matches('^' + request.auth.uid + '_[0-9]+_(1?[0-9])$')
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vezes'])
@@ -291,7 +294,7 @@ service cloud.firestore {
       allow delete: if aparelho() && resource.data.uid == request.auth.uid;
       // ordens/<SESSÃO>-0001…: cada sessão escreve só com o próprio nome na frente; 'criada' = hora do servidor (o celular cumpre por ela)
       match /ordens/{n} {
-        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
+        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4}$') && daSala(c) && daSessao(n) && viva(c) && sala(c).estado == 'ligada'
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.criada == request.time
           && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
           && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
@@ -305,8 +308,10 @@ service cloud.firestore {
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
-        // B8: o "pensando…" que a nuvem escreve ao ligar o Argus da nuvem; só o próprio Argus (login da sala, sessão ARGUS) o troca pela 1ª fala
-        allow update: if m == 'ARGUS-chegando' && daSala(c) && request.auth.token.sessao == 'ARGUS' && viva(c)
+        // o molde da Stella (06/12): o "pensando…" que a nuvem escreve ao ligar um robô na mesa (<ROBÔ>-chegando); só o próprio robô
+        // (login da sala, sessão = o nome dele) o troca pela 1ª fala
+        allow update: if m == request.auth.token.get('sessao', '') + '-chegando' && m.matches('^(SEMP|TITAN|ELIA|LULINET|LAULINET|ARGUS)-chegando$')
+          && daSala(c) && viva(c)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
           && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
           && request.resource.data.em is string && request.resource.data.em.size() <= 40;
@@ -325,7 +330,7 @@ service cloud.firestore {
       }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       match /respostas/{n} {
-        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
+        allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
           && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
@@ -391,7 +396,7 @@ service cloud.firestore {
         && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
         && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
         && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
-        && request.resource.data.get('quem', '') in ['', 'ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];
+        && request.resource.data.get('quem', '') in ['', 'ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET'];
     }
   }
 }
