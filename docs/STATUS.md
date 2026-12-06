@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | retratos da v655: toques atualizados (27) + 9 telas novas | work/stella/robos/argus/retratos/app/ |
 | PC | cotas no plantão (crachá do argus) + régua de qualidade da voz (voz-qualidade/PROMPT-PC.md) | work/stella/central/plantao.py |
 
 ## Fila
