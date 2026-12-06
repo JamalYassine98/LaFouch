@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Mesa: chave da NUVEM no Cofre + função mesaEntra (só teste, sem publicar)",
- "arquivos": [
-  "functions/mesa.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796515743.1800659,
+   "r": "Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado"
+  },
   {
    "t": 1796508966.8285959,
    "r": "Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1796332872.0371819,
    "r": "Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP"
-  },
-  {
-   "t": 1796324544.8230908,
-   "r": "Argus ao vivo da Sala publicado no lafouch-teste (stellaArgus + Storage; ramo nuvem/teste-03-12b); APP e ESBOCO avisadas"
   }
  ],
  "leu": 1796515733.8028378
