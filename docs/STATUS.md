@@ -205,6 +205,7 @@
 - **argus-aprende** — esboço pronto — esperando o dono (carga inicial já feita, por dentro)
 - **argus-completa-rapida** — FEITO (ESBOCO, Argus) — A·B·C·D aprovados 02/12 15:56–16:02; prova parteA7 10/10; falta a 1ª completa medida (no commit v642 + conserto do 12 + só escuro, pela APP)
 - **argus-conferencia-inteligente** — parte 1 (o mapa) FEITA 3ce3d3c09 — esperando o ok do dono para a parte 2 (a escolha pelo pedido)
+- **argus-inteligente** — DIREÇÃO APROVADA 06/12 20:56 — B1 (cérebro Groq+PC) em andamento (ESBOCO)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-nuvem-b2-presenca** — IMPLEMENTAR (NUVEM + PC) — aprovado 05/12 23:54 — presença ao vivo do PC (Realtime Database), 1º da ordem B2→B8→B1
 - **argus-nuvem-b8-mesa** — IMPLEMENTAR — aprovado 05/12 23:54 — depois da B2: NUVEM liga o stella-argus-mesa; ESBOCO entrada.py mesa + provas; dono sobe a imagem
