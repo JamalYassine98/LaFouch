@@ -174,3 +174,12 @@ tʃ/dʒ→t/d); o ouvido de sons (CTC) diz qual explica melhor. Δ>0 = Portugal.
   as GRAFIAS DE LEITURA FUNCIONAM no Qwen. A RÉGUA PROTÓTIPO ERROU (disse que não melhorou): a hipótese "Brasil" dela é a do eSpeak
   ("e s t a"), mas o brasileiro fala "is-tá" — a régua castigou o próprio acerto. Lição: o lado "certo" do livro precisa das formas
   REAIS do Brasil (e inicial/final→i, o final→u, sei→sêi), não só a do eSpeak. Régua ainda NÃO confiável — conferir de novo nestes áudios.
+
+## Régua BR×PT v2 + CALIBRAÇÃO DAS REGRAS com nativos (06/12 15:35) — medir/brpt_juiz2.py, medir/calibra_regras.py
+v2 (formas reais do Brasil) AINDA discordou do dono: acusou "venda", "causa", "agora", "caixa" (regra do "a" final).
+Calibração: 30 brasileiros × 28 portugueses do Common Voice, 6 falas cada; para cada regra, Δ = Brasil − Portugal por palavra;
+"separa" = AUC (1 = separa perfeito, 0,5 = moeda, <0,5 = ao contrário):
+- tʃ ("tchi" × "ti")  0,93 ✓  ·  dʒ ("dji" × "di") 0,74  ·  ei ("sêi" × "sâi") 0,65  ·  s no fim da sílaba (s × ʃ) 0,64
+- "a" final 0,32 ✗ · "e" inicial 0,32 ✗ · "e" final 0,41 ✗  (os brasileiros soam "Portugal" nelas para este ouvido — por isso a régua errou)
+Conclusão: palavra por palavra, com este ouvido de sons, só o tʃ é confiável; longe dos 99%. Próximo: um ouvido de SOTAQUE da frase
+inteira aprendido com centenas de nativos (BR × PT), e as regras boas (tʃ, dʒ) só para apontar a palavra.
