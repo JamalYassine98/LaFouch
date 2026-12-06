@@ -1,8 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "porta da APP v655: stellamesa.js aparece como apagado (o ramo da APP é anterior ao main)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796585953.2957835,
+   "r": "Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main"
+  },
   {
    "t": 1796571743.8203874,
    "r": "Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde"
@@ -38,10 +42,6 @@
   {
    "t": 1796518350.421807,
    "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
-  },
-  {
-   "t": 1796515743.1800659,
-   "r": "Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado"
   }
  ],
  "leu": 1796585847.4362504
