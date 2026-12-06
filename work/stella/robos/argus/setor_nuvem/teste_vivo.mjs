@@ -325,6 +325,11 @@ const CASOS = [
   ['fs', 'sessão da sala', 'ordem com campos demais', false, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), ordem({ a: 1, b: 2, c: 3, d: 4 }))],
   ['fs', 'sessão da sala', 'a sessão muda uma ordem já mandada', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => setDoc(O(c.firestore()), ordem({ nome: 'Outro' }))],
   ['fs', 'aparelho', 'o aparelho lê as ordens', true, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
+  ['fs', 'sessão da sala', 'a sessão lista as ordens da sala (numerar depois da faxina)', true, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
+  ['fs', 'argus na sala', 'o Argus lista as ordens com a sala ainda esperando', true, salaPronta('esperando', 5 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
+  ['fs', 'sessão de outra sala', 'outra sala lista as ordens', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
+  ['fs', 'login velho da sessão', 'login velho lista as ordens', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
+  ['fs', 'sessão da sala', 'sala de 61 min atrás: não lista', false, salaPronta('ligada', 61 * MIN, { ordem: 1 }), (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'ordens'))],
   ['fs', 'outro aparelho', 'outro aparelho lê as ordens', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => getDoc(O(c.firestore()))],
   ['fs', 'aparelho', 'o aparelho apaga a ordem', false, salaPronta('ligada', 5 * MIN, { ordem: 1 }), (c) => deleteDoc(O(c.firestore()))],
   // SALA: respostas/0001… (o aparelho escreve, a sessão lê)
