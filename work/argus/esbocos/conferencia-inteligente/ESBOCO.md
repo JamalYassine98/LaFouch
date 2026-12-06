@@ -10,13 +10,16 @@ dela, Ajustes 347, Câmbio 266, Clientes 189, Peças 30). Mexeu no núcleo = tod
 ## Como fica (em 4 partes; cada uma com prova e o ok do dono)
 1. O MAPA: na completa, o Argus grava por tela as linhas de src/ que rodaram e as regras do style.css usadas (dados/mapa_telas_app.json,
    com o commit). Só grava; não muda selo nenhum.
-2. A ESCOLHA: no commit novo, o git diff desde o último selo completo dá as LINHAS mexidas → as telas cujo mapa contém alguma delas
-   + o grupo fixo (abertura, Início, navegação) + as que mais quebraram (o que a rápida já faz). Volta COMPLETA sozinha quando:
-   não há selo completo antes · arquivo novo ou fora do mapa · build.js/index.html/sw.js de verdade (não só o número da versão) ·
-   mais de N telas escolhidas (então a completa sai quase igual).
+2. A ESCOLHA (ajuste do dono 20:21: "ele já não tem a minha solicitação de onde mexer?"): as telas vêm do PEDIDO — o item da Fila
+   que a implementadora está fazendo diz as telas do esboço aprovado (a linha do mapa, o mudanca.patch, as fotos do esboço). O MAPA só
+   CONFERE o pedido: as linhas que o commit mexeu precisam cair nas telas pedidas; caiu linha fora delas (código que outras telas
+   usam) = essas telas entram também e o Argus avisa "mexeu além do pedido: <telas>". Sempre junto: abertura, Início e navegação.
+   Volta COMPLETA sozinha quando: não há selo completo antes · o item não diz as telas · arquivo novo ou fora do mapa ·
+   build.js/index.html/sw.js de verdade (não só o número da versão) · as telas somam quase todas.
 3. O SELO INTELIGENTE: a rodada escolhida passa em TUDO que a completa faz nessas telas (autoprova, versão, tests/run.py, comparador,
    toques, medidor) → selo "inteligente sobre <commit do selo completo>". O selo.py aceita; publicar segue igual (regras 20/21).
    PROVA antes: defeito plantado numa tela → a inteligente escolhe essa tela e TRAVA; defeito no núcleo → escolhe todas; CSS de uma
    tela só → só ela.
-4. A COMPLETA DA NOITE: uma por dia sozinha, para o que escapou (rodada agendada = gasto de máquina: só com a autorização do dono, regra 23).
+4. (SAIU — dono 20:21: rodar sozinho à noite atrapalha os outros robôs da Stella no PC.) A completa roda só quando a escolha manda
+   (item 2) ou quando o dono pedir (ex.: antes do teste único).
 Ganho esperado: mudança de uma tela = minutos, não horas.
