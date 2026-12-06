@@ -1,0 +1,56 @@
+# Medidas Claude × Argus — 06/12 12:40 (ESBOCO)
+
+62 frases iguais (31 PT, 31 ES): gravação da voz do Claude (só para medir, fica no PC em
+D:\Stella\ferramentas\voz\aprendizado\espelho-claude) × Argus tomada 1 (origem antiga).
+Só números aqui; nenhum áudio no projeto. Scripts: medir/medir.py e medir/analisa.py.
+
+```
+
+== PT (31 frases) ==   Claude | Argus | dif | Argus>Claude em
+dur                 3.30     3.89    +0.59   100%
+f0                148.33    98.42   -49.91     0%
+f0_faixa_st        13.46     9.99    -3.48    10%
+f0_var_st           4.94     3.87    -1.07    10%
+silabas_s           7.40     6.18    -1.22     0%
+pausa_pct          15.92    11.85    -4.08    26%
+pausas              1.00     1.00    +0.00    19%
+jitter              3.11     3.78    +0.67    90%
+shimmer            10.39     9.07    -1.32    19%
+hnr                12.44     9.25    -3.20     0%
+sibilo_pct          0.45     2.12    +1.67    97%
+brilho_db         -15.47   -12.40    +3.07    94%
+centroide        1559.07  1400.31  -158.76    23%
+F1                345.35   333.54   -11.81    42%
+F2               1546.91  1453.35   -93.56    10%
+queda_final_st    -11.85    -4.07    +7.78    94%
+forma da melodia (correl. Claude×Argus, mesma frase): mediana 0.46  (1=idêntica, 0=nada a ver)
+duração Argus/Claude: 1.17
+
+== ES (31 frases) ==   Claude | Argus | dif | Argus>Claude em
+dur                 3.62     4.06    +0.45    97%
+f0                103.67    96.71    -6.96    29%
+f0_faixa_st         8.15     9.84    +1.69    84%
+f0_var_st           3.19     3.65    +0.46    90%
+silabas_s           6.74     5.60    -1.14     3%
+pausa_pct          11.29    12.12    +0.83    58%
+pausas              1.00     0.00    -1.00    16%
+jitter              3.46     3.61    +0.15    48%
+shimmer            11.35     9.38    -1.97    10%
+hnr                 9.68     9.27    -0.41    29%
+sibilo_pct          0.72     2.25    +1.52    94%
+brilho_db         -11.91   -11.91    -0.00    52%
+centroide        1528.42  1450.04   -78.38    32%
+F1                389.34   349.35   -39.99     3%
+F2               1457.10  1394.01   -63.08    26%
+queda_final_st     -7.00    -4.70    +2.30    77%
+forma da melodia (correl. Claude×Argus, mesma frase): mediana 0.56  (1=idêntica, 0=nada a ver)
+duração Argus/Claude: 1.18
+```
+
+## Leitura
+- Ritmo: Argus 17% mais lento (PT 6,2 × 7,4 sílabas/s; ES 5,6 × 6,7).
+- Fim de frase: Claude PT desce 11,9 semitons no final; Argus só 4,1 → frase fica "pendurada".
+- Melodia PT achatada (faixa 10,0 × 13,5 st); forma da melodia parecida só 0,46 (PT) e 0,56 (ES).
+- Limpeza do timbre PT: HNR 9,3 × 12,4 dB (mais rouco/soprado); jitter maior em 90% das frases.
+- Chiado 4–8 kHz (S, Z, X): 4–5× mais que o Claude em ~95% das frases.
+- Atenção: a voz do Claude gravada em PT (148 Hz) e em ES (104 Hz) não é a mesma — por isso a régua mede relativo.
