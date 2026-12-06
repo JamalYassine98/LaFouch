@@ -74,9 +74,13 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 # manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
 # e responde no jeito dele. Só os degraus grátis. Não muda nada no app nem dá selo: ele só olha e conta (a ficha manda).
 def _ficha():
-    try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read()
-    except OSError: return 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
-    return t.split('## Voz')[0][:3500]
+    try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Voz')[0][:3500]
+    except OSError: t = 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
+    # O CADERNO (aula 3, dono 06/12 18:36: "transmitir conhecimento de base"): relido a CADA mensagem, do disco — lição nova escrita
+    # no caderno vale na próxima resposta, sem religar nada (só o código precisa religar; o conhecimento é ao vivo)
+    try: t += '\n\nO QUE VOCÊ JÁ APRENDEU (o teu caderno):\n' + open(casa.robo('argus', 'identidade', 'CADERNO-ARGUS.md'), encoding='utf-8').read()[:3000]
+    except OSError: pass
+    return t
 
 
 PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)

@@ -24,4 +24,12 @@ ok('erro na linha fica escrito no vigia.log (nunca calado)', any('parou com erro
 for t, quer in [('Esboço olha o Argus por favor', False), ('Argus... Fica quieto por favor', True), ('Tenta apertar qualquer botão', True),
                 ('app chame a esboço', False), ('Pelo menos você consegue receber minhas mensagens claude?', False), ('Oi', True)]:
     ok('para o Argus? "%s" → %s' % (t, quer), vigia.para_mim(t) == quer)
+# O CADERNO AO VIVO (aula 3, dono 06/12 18:36): lição nova no caderno vale na PRÓXIMA resposta, sem religar
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella
+CAD = os.path.join(R, 'robos', 'argus', 'identidade', 'CADERNO-ARGUS.md'); orig = open(CAD, encoding='utf-8').read()
+ok('o cérebro lê o caderno', 'Quem é quem na mesa' in pede_stella._ficha())
+try:
+    open(CAD, 'a', encoding='utf-8').write('\n- LIÇÃO-DE-PROVA-123\n')
+    ok('lição nova vale na próxima resposta (sem religar)', 'LIÇÃO-DE-PROVA-123' in pede_stella._ficha())
+finally: open(CAD, 'w', encoding='utf-8').write(orig)
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)
