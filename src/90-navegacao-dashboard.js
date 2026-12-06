@@ -2,6 +2,7 @@
   // Troca de aba.
   // window.__slide = +1 / -1 é posto por quem navega pela barra de baixo ou pelas abas Vendas·WhatsApp·Site: a tela desliza.
   // Sem isso (ex.: botão Catálogo na tela Início) vale a cascata de sempre.
+  var NV_ROLA = {};   // a rolagem de cada tela quando se saiu dela (só na memória)
   function setView(v) {
     // trocar de tela solta a altura que a tela anterior estava segurando (dobras que fecham: src/98z-s374.js, lfSegura)
     segH = 0;
@@ -10,6 +11,7 @@
     if (S.modoCli && v !== 'vendas') v = 'vendas';
     if (S.view !== v) { if (AO_SAIR[S.view]) AO_SAIR[S.view](); if (AO_ABRIR[v]) AO_ABRIR[v](); }   // o que cada tela faz ao sair e ao abrir (40-formatos-venda)
     var mudou = S.view !== v;
+    if (mudou) NV_ROLA[S.view] = window.scrollY || 0;   // onde se estava nesta tela: o voltar devolve ao mesmo ponto (regra 16)
     S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
     window.__onlAba = '';
     S.view = v;
@@ -20,6 +22,10 @@
     try { history.replaceState(history.state, '', '#' + v); } catch (e) {}
     render();
     window.scrollTo(0, 0);
+    if (mudou && window.__navVolta && NV_ROLA[v]) {   // voltar (‹, aparelho, sino) = de onde se saiu — no quadro seguinte, com a tela já medida
+      var y = NV_ROLA[v];
+      requestAnimationFrame(function () { if (S.view === v) window.scrollTo({ top: y, left: 0, behavior: 'instant' }); });
+    }
     var dir = window.__slide || 0,
       el = $('v-' + v),
       lado = !REDUCED && el && dir;

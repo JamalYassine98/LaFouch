@@ -2504,6 +2504,72 @@ async def main():
             print(('  ok  ' if sn_ok else ' FALHA ') + 'o sino por cima: das Notificações, o voltar do aparelho e o sino de novo voltam ao lugar de onde se veio; o nome do sino é Notificações')
             if not sn_ok: falhas.append('sino por cima'); print('        veio', sn_res)
 
+            # 06/12 (Argus, toques da v655) · O VOLTAR VOLTA AO MESMO PONTO (regra 16): a rolagem de cada tela fica guardada ao sair
+            # (setView, NV_ROLA) e o voltar — "‹" ou o do aparelho — devolve a ela; ir para outra tela começa do topo
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 700}, has_touch=True, is_mobile=True, service_workers='block')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page()
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
+            await pr.evaluate("() => window.__LF.ACT.view('central')"); await pr.wait_for_timeout(800)
+            rl_res = []
+            for alvo, modo in (('dia', 'aparelho'), ('ajustes', '‹')):
+                await pr.evaluate("i => document.querySelector('#v-central [data-act=view][data-id=' + i + ']').scrollIntoView({ block: 'center' })", alvo); await pr.wait_for_timeout(500)
+                y0 = await pr.evaluate("() => scrollY")
+                r = await pr.evaluate("i => { const e = document.querySelector('#v-central [data-act=view][data-id=' + i + ']').getBoundingClientRect(); return [e.left + e.width / 2, e.top + e.height / 2]; }", alvo)
+                await pr.touchscreen.tap(r[0], r[1]); await pr.wait_for_timeout(900); y1 = await pr.evaluate("() => scrollY")
+                if modo == 'aparelho': await pr.go_back()
+                else:
+                    v = await pr.evaluate("() => { const r = [...document.querySelectorAll('[data-act=nvVolta]')].find(e => e.offsetParent).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }")
+                    await pr.touchscreen.tap(v[0], v[1])
+                await pr.wait_for_timeout(1000)
+                rl_res.append((alvo, y0, y1, await pr.evaluate("() => [window.__LF.S.view, scrollY]")))
+            await ctx_r.close(); await bt.close()
+            rl_ok = all(y0 > 100 and y1 == 0 and v == ['central', y0] for a, y0, y1, v in rl_res)
+            total += 1
+            print(('  ok  ' if rl_ok else ' FALHA ') + 'o voltar volta ao mesmo ponto: "‹" e o voltar do aparelho devolvem a rolagem da tela; ir começa do topo')
+            if not rl_ok: falhas.append('voltar ao mesmo ponto'); print('        veio', rl_res)
+
+            # 06/12 (dono 03/12 17:48, ESBOCO 06/12) · A SALA DO ARGUS sem os botões dos trabalhos: o que está rodando vai na linha dos
+            # números; "Selo dado" só com o selo dado (o selo vem como { dado }); "AO VIVO" só com a rodada rodando
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page()
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
+            sa_res = []
+            for r in ({'que': 'app', 'feitas': 2, 'total': 24, 'toques': 40, 'avisos': 1, 'selo': {'dado': False}, 'olhos': []},
+                      {'que': 'app', 'feitas': 24, 'total': 24, 'toques': 300, 'avisos': 0, 'selo': {'dado': True}, 'olhos': []},
+                      {'que': 'site', 'feitas': 24, 'total': 24, 'toques': 9, 'avisos': 3, 'selo': {'dado': False}, 'olhos': []}):
+                await pr.evaluate("r => { window.__LF.S.argusRodada = r; window.__LF.ACT.view('argus'); }", r); await pr.wait_for_timeout(400)
+                sa_res.append(await pr.evaluate("() => [document.querySelector('.saNums').textContent.split(' · ')[0], document.querySelector('.saEst').textContent, !!document.querySelector('.saRec'), /Conferir o app|Caminho app/.test(document.querySelector('#v-argus').textContent)]"))
+            await ctx_r.close(); await bt.close()
+            sa_ok = sa_res == [['Conferindo o app', 'Conferindo', True, False], ['24/24 telas', 'Selo dado', False, False], ['24/24 telas', 'Em repouso', False, False]]
+            total += 1
+            print(('  ok  ' if sa_ok else ' FALHA ') + 'Sala do Argus: sem os botões dos trabalhos (o que roda vai nos números); "Selo dado" só com o selo dado; "AO VIVO" só rodando')
+            if not sa_ok: falhas.append('Sala do Argus estados'); print('        veio', sa_res)
+
+            # 06/12 (Argus: "a tela muda sozinha sem parar", 60–180/s em quase toda tela) · TELA PARADA NÃO MUDA: o realce da barra
+            # (98-botoes-anim.js) regravava a classe "sl-ok" a cada quadro — o classList.add regrava mesmo igual e acordava o próprio
+            # observador. Parada, a tela não pode ter nenhuma mudança no DOM em 1 s.
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page()
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
+            lc_res = {}
+            for v in ('inicio', 'vendas', 'caixa', 'central', 'argus'):
+                await pr.evaluate("v => window.__LF.ACT.view(v)", v); await pr.wait_for_timeout(1500)
+                lc_res[v] = await pr.evaluate("() => new Promise(res => { let n = 0; const o = new MutationObserver(l => { n += l.length; }); o.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true }); setTimeout(() => { o.disconnect(); res(n); }, 1000); })")
+            await ctx_r.close(); await bt.close()
+            lc_ok = all(n == 0 for n in lc_res.values())
+            total += 1
+            print(('  ok  ' if lc_ok else ' FALHA ') + 'tela parada não muda: nenhuma mudança no DOM em 1 s (Início, Vendas, Caixa, Central, Sala do Argus) — o realce da barra não se regrava')
+            if not lc_ok: falhas.append('tela parada muda'); print('        veio', lc_res)
+
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
             # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).

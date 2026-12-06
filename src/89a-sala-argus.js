@@ -5,7 +5,10 @@
   // Tocar num olho = a CÂMERA AMPLIADA daquele olho (lugar ›, "‹ Sala do Argus"). PARTE 1: o desenho com dados de verdade — a rodada
   // ao vivo (S.argusRodada) chega da nuvem na parte 2; até lá a sala diz que não há conferência agora, sem nada inventado.
   // A conversa com ele é a parte 3 (quando a S.T.E.L.L.A virar IA). Sem "escuro" nem "1×": o app é só escuro e só letra 1× (dono 14:35).
-  var SA_TRAB = [['app', 'Conferir o app'], ['site', 'Conferir o site'], ['cam', 'Caminho app → site']];
+  // o trabalho que está rodando vai na linha dos números (dono 03/12 17:48: saíram os botões 'Conferir o app · Conferir o site · Caminho
+  // app → site' — o pedido de rodada vai pela caixa de mensagens)
+  var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
+  function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
   var SA_OLHOS = 8;
   function saRodada() { return S.argusRodada || null; }   // parte 2: { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
@@ -24,14 +27,14 @@
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
     var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
-    var nums = r ? '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
-    var est = r ? (r.selo ? 'Selo dado' : 'Conferindo') : 'Em repouso';
+    var roda = r && !saSelo(r) && r.feitas < r.total;
+    var nums = r ? (roda && SA_QUE[r.que] ? SA_QUE[r.que] + ' · ' : '') + '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
+    var est = r ? (saSelo(r) ? 'Selo dado' : roda ? 'Conferindo' : 'Em repouso') : 'Em repouso';
     var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
     var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
       '<div class="saBar"><i style="width:' + (r ? Math.round(100 * r.feitas / Math.max(1, r.total)) : 0) + '%"></i></div>' +
-      '<div class="saFila">' + SA_TRAB.map(function (t) { return '<span class="saTr' + (r && r.que === t[0] ? ' on' : '') + '">' + t[1] + '</span>'; }).join('') + '</div>' +
       '<div class="saBloco"><section class="saCena"><div class="saQ"><video class="saV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>' +
-      (r ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (r && r.selo ? ' ok' : '') + '">' + est + '</span></div>' +
+      (roda ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (saSelo(r) ? ' ok' : '') + '">' + est + '</span></div>' +
       '<div class="saLb">' + saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>') + '</div>' +
       '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + saMon(saOlho(vez), 'on') + saMon(saOlho(pro), 'lado d') + '</div>' +
       '<div class="saPts">' + Array.apply(null, Array(SA_OLHOS)).map(function (_, i) { var o = saOlho(i + 1); return '<i class="' + (i + 1 === vez ? 'on' : (o.estado === 'at' || o.estado === 'al') ? 'at' : '') + '"></i>'; }).join('') + '</div></section>' +

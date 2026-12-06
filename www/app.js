@@ -22953,7 +22953,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // Tocar num olho = a CÂMERA AMPLIADA daquele olho (lugar ›, "‹ Sala do Argus"). PARTE 1: o desenho com dados de verdade — a rodada
   // ao vivo (S.argusRodada) chega da nuvem na parte 2; até lá a sala diz que não há conferência agora, sem nada inventado.
   // A conversa com ele é a parte 3 (quando a S.T.E.L.L.A virar IA). Sem "escuro" nem "1×": o app é só escuro e só letra 1× (dono 14:35).
-  var SA_TRAB = [['app', 'Conferir o app'], ['site', 'Conferir o site'], ['cam', 'Caminho app → site']];
+  // o trabalho que está rodando vai na linha dos números (dono 03/12 17:48: saíram os botões 'Conferir o app · Conferir o site · Caminho
+  // app → site' — o pedido de rodada vai pela caixa de mensagens)
+  var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
+  function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
   var SA_OLHOS = 8;
   function saRodada() { return S.argusRodada || null; }   // parte 2: { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
@@ -22972,14 +22975,14 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
     var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
-    var nums = r ? '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
-    var est = r ? (r.selo ? 'Selo dado' : 'Conferindo') : 'Em repouso';
+    var roda = r && !saSelo(r) && r.feitas < r.total;
+    var nums = r ? (roda && SA_QUE[r.que] ? SA_QUE[r.que] + ' · ' : '') + '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
+    var est = r ? (saSelo(r) ? 'Selo dado' : roda ? 'Conferindo' : 'Em repouso') : 'Em repouso';
     var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
     var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
       '<div class="saBar"><i style="width:' + (r ? Math.round(100 * r.feitas / Math.max(1, r.total)) : 0) + '%"></i></div>' +
-      '<div class="saFila">' + SA_TRAB.map(function (t) { return '<span class="saTr' + (r && r.que === t[0] ? ' on' : '') + '">' + t[1] + '</span>'; }).join('') + '</div>' +
       '<div class="saBloco"><section class="saCena"><div class="saQ"><video class="saV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>' +
-      (r ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (r && r.selo ? ' ok' : '') + '">' + est + '</span></div>' +
+      (roda ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (saSelo(r) ? ' ok' : '') + '">' + est + '</span></div>' +
       '<div class="saLb">' + saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>') + '</div>' +
       '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + saMon(saOlho(vez), 'on') + saMon(saOlho(pro), 'lado d') + '</div>' +
       '<div class="saPts">' + Array.apply(null, Array(SA_OLHOS)).map(function (_, i) { var o = saOlho(i + 1); return '<i class="' + (i + 1 === vez ? 'on' : (o.estado === 'at' || o.estado === 'al') ? 'at' : '') + '"></i>'; }).join('') + '</div></section>' +
@@ -23208,6 +23211,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // Troca de aba.
   // window.__slide = +1 / -1 é posto por quem navega pela barra de baixo ou pelas abas Vendas·WhatsApp·Site: a tela desliza.
   // Sem isso (ex.: botão Catálogo na tela Início) vale a cascata de sempre.
+  var NV_ROLA = {};   // a rolagem de cada tela quando se saiu dela (só na memória)
   function setView(v) {
     // trocar de tela solta a altura que a tela anterior estava segurando (dobras que fecham: src/98z-s374.js, lfSegura)
     segH = 0;
@@ -23216,6 +23220,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (S.modoCli && v !== 'vendas') v = 'vendas';
     if (S.view !== v) { if (AO_SAIR[S.view]) AO_SAIR[S.view](); if (AO_ABRIR[v]) AO_ABRIR[v](); }   // o que cada tela faz ao sair e ao abrir (40-formatos-venda)
     var mudou = S.view !== v;
+    if (mudou) NV_ROLA[S.view] = window.scrollY || 0;   // onde se estava nesta tela: o voltar devolve ao mesmo ponto (regra 16)
     S.onlAba = v === 'onl' ? window.__onlAba || '' : '';
     window.__onlAba = '';
     S.view = v;
@@ -23226,6 +23231,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     try { history.replaceState(history.state, '', '#' + v); } catch (e) {}
     render();
     window.scrollTo(0, 0);
+    if (mudou && window.__navVolta && NV_ROLA[v]) {   // voltar (‹, aparelho, sino) = de onde se saiu — no quadro seguinte, com a tela já medida
+      var y = NV_ROLA[v];
+      requestAnimationFrame(function () { if (S.view === v) window.scrollTo({ top: y, left: 0, behavior: 'instant' }); });
+    }
     var dir = window.__slide || 0,
       el = $('v-' + v),
       lado = !REDUCED && el && dir;
@@ -47848,7 +47857,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         sl = q('.slider', cont);
       if (!on) {
         if (sl) sl.style.opacity = 0;
-        cont.classList.remove('sl-ok');
+        if (cont.classList.contains('sl-ok')) cont.classList.remove('sl-ok');   // só se muda: mexer na classe acorda o observador de novo (era um laço de 60/s)
         return;
       }
       if (!on.offsetWidth || !cont.offsetWidth) return;
@@ -47873,7 +47882,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       void sl.offsetWidth;
       sl.style.transition = REDUCED ? 'none' : 'transform .38s cubic-bezier(.2,.8,.2,1)';
       sl.style.transform = 'translate(' + to.x + 'px,' + to.y + 'px)';
-      cont.classList.add('sl-ok');
+      if (!cont.classList.contains('sl-ok')) cont.classList.add('sl-ok');   // o classList.add regrava a classe mesmo igual → o observador acordava a cada quadro
       POS[key] = to;
       var i = on.querySelector('.ti,.mi');
       if (i && mudou && !REDUCED && ic !== 0) {

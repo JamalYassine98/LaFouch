@@ -1634,7 +1634,6 @@ body.modoCli.mcAberto #vDetail{overscroll-behavior:contain;-webkit-overflow-scro
 /* principal = B1 */
 #btnAdd,[data-act="clinovo"],.pri{border-color:var(--pri-bd)!important;color:var(--pri)!important}
 /* afundar ao tocar (volta com mola ao soltar) */
-.go,.mini,.chip,.tl,.mn,.pdB1,.bsolid,.tab,.trkB,.ib{transition:transform .32s cubic-bezier(.2,1.25,.35,1),background-color .18s,border-color .18s,color .18s!important}
 .go:not(:disabled):active,.mini:not(:disabled):active,.pdB1:active,.bsolid:active,.chip:active,.tab:active,.ib:active{transform:scale(.96) translateY(1px)!important;transition-duration:.1s!important;background-color:var(--sec-tint)!important;border-color:var(--sec-bdA)!important}
 #btnAdd:active,[data-act="clinovo"]:active,.pri:active{background-color:var(--pri-tint)!important;border-color:var(--pri-bdA)!important}
 .tl:active{transform:scale(.97) translateY(1px)!important;transition-duration:.1s!important}
@@ -2360,7 +2359,7 @@ html{overscroll-behavior-y:none}
 .ljBk.anim{transition:opacity .32s var(--lux-out)}
 .lfEspCx{animation-timing-function:var(--lux-in)}
 .ebBar{transition:transform .32s var(--lux-in)}
-/* o movimento dos botões só com o movimento ligado: com "reduzir movimento" vale a regra única do começo (regra 17; o !important daqui vencia a dela) */
+/* o movimento dos botões: UMA regra só (saiu a de .32s, que esta já vencia), e só com o movimento ligado — com "reduzir movimento" vale a regra única do começo (regra 17) */
 @media (prefers-reduced-motion:no-preference){.go,.mini,.chip,.tl,.mn,.pdB1,.bsolid,.tab,.trkB,.ib{transition:transform .28s var(--lux-in),background-color .18s var(--lux-out),border-color .18s var(--lux-out),color .18s var(--lux-out)!important}}
 .lfPill{transition-timing-function:var(--lux-in)!important}
 /* S370 · lote 8: trilho arrastável */
@@ -3165,7 +3164,6 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .saCab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.saCab h1{margin:0}
 .saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saNums b{color:var(--fg);font-weight:600}
 .saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
-.saFila{display:flex;gap:8px;margin:0;overflow:hidden}.saTr{flex:none;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.saTr.on{color:var(--accent);border-color:var(--accent)}
 .saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
 .saQ{position:relative;height:156px;border-radius:16px;overflow:hidden;background:#12161a}
 .saV{position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);mask-composite:intersect}

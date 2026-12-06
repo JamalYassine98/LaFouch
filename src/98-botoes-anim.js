@@ -35,7 +35,7 @@
         sl = q('.slider', cont);
       if (!on) {
         if (sl) sl.style.opacity = 0;
-        cont.classList.remove('sl-ok');
+        if (cont.classList.contains('sl-ok')) cont.classList.remove('sl-ok');   // só se muda: mexer na classe acorda o observador de novo (era um laço de 60/s)
         return;
       }
       if (!on.offsetWidth || !cont.offsetWidth) return;
@@ -60,7 +60,7 @@
       void sl.offsetWidth;
       sl.style.transition = REDUCED ? 'none' : 'transform .38s cubic-bezier(.2,.8,.2,1)';
       sl.style.transform = 'translate(' + to.x + 'px,' + to.y + 'px)';
-      cont.classList.add('sl-ok');
+      if (!cont.classList.contains('sl-ok')) cont.classList.add('sl-ok');   // o classList.add regrava a classe mesmo igual → o observador acordava a cada quadro
       POS[key] = to;
       var i = on.querySelector('.ti,.mi');
       if (i && mudou && !REDUCED && ic !== 0) {
