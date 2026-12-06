@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "regra das ordens: as sessões da sala listam as ordens (403 do ao_vivo) — só teste",
+ "arquivos": [
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796591047.2616796,

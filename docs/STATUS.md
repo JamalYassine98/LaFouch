@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | regra das ordens: as sessões da sala listam as ordens (403 do ao_vivo) — só teste | tools/regras-teste.py |
 | PC | lf_boas no main; depois a porta completa do app/atualiza-ao-vivo no PC | work/stella/robos/argus/setor_app/no_emulador/coleta.py, work/stella/robos/argus/provas/parte10e_android.py |
 
 ## Fila
