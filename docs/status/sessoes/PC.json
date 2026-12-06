@@ -1,9 +1,9 @@
 {
  "nome": "PC",
- "agora": "lf_boas no main; depois a porta completa do app/atualiza-ao-vivo no PC",
+ "agora": "conserto: o modelo do PC respondia vazio (pensava alto até o teto)",
  "arquivos": [
-  "work/stella/robos/argus/setor_app/no_emulador/coleta.py",
-  "work/stella/robos/argus/provas/parte10e_android.py"
+  "work/stella/cerebro/escada.py",
+  "work/stella/provas/prova_cerebro.py"
  ],
  "ultimas": [
   {
