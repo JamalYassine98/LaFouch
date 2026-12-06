@@ -158,6 +158,8 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
             if troca and troca(): log('vigia: o PC voltou; a mesa passa a ele'); break   # depois de responder tudo o que já estava escrito
         except SystemExit as e:   # a sala fechou para o Argus (desligada, vencida ou sem permissão): sai
             log('vigia: %s' % str(e)[:200]); break
+        except (TimeoutError, ConnectionError, OSError) as e:   # a internet piscou (20:05: um 'read timed out' derrubou o Argus da mesa):
+            log('vigia: a internet falhou (%s: %s); sigo na mesa' % (type(e).__name__, str(e)[:120])); dorme(3); continue   # tenta de novo
         dorme(1)
     para.set(); log('vigia: saiu da sala')
     if ao_sair: ao_sair(visto)

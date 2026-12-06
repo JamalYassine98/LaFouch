@@ -38,4 +38,18 @@ ok('a fala do dono não entra como texto da tela: %r' % tx, tx == ['Reunião', '
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella, inspect
 src = inspect.getsource(pede_stella.conversa)
 ok('a ficha manda dizer "Não sei a causa, senhor." em vez de inventar', 'Não sei a causa, senhor.' in src and 'A conversa NÃO é a tela' in src)
+# A INTERNET PISCA E ELE FICA (20:05: 'The read operation timed out' derrubou o vigia)
+import time as _t
+class Sala:
+    def __init__(s): s.n = 0; s.token = 'x'; s.falas = []
+    def entra(s): pass
+    def sala(s):
+        s.n += 1
+        if s.n == 2: raise TimeoutError('The read operation timed out')
+        return {'estado': 'ligada' if s.n < 4 else 'parada'}
+    def mensagens(s): return []
+    def fala(s, t): s.falas.append(t)
+import tempfile; LG = []; SL = Sala()
+vigia.vigia(SL, tempfile.mkdtemp(), LG.append, _t.time() + 30, dorme=lambda x: None, maos=False, abertura=None)
+ok('a internet pisca: ele anota e continua na mesa até ela parar', SL.n >= 4 and any('a internet falhou' in x for x in LG) and not any('parou com erro' in x for x in LG))
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)
