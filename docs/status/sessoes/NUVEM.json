@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "github-publica pode usar a conta stella-nuvem (teste) + run 47612360562 + juntar main",
- "arquivos": [
-  "tools/configura-publicar-nuvem.sh"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796561222.477985,
+   "r": "Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono"
+  },
   {
    "t": 1796530586.3846354,
    "r": "Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado"
@@ -40,10 +42,6 @@
   {
    "t": 1796485438.5915482,
    "r": "Stella passo 3: ARGUS na sala + sala_entra/religar publicados no lafouch-teste; emulador 3787/3787, estragos 9/9, salas 128/128"
-  },
-  {
-   "t": 1796361393.343201,
-   "r": "Voz: CORS de leitura no depósito do teste + papel Storage→Firestore aplicados; APP orientada a ler com o login do dono (blob com token)"
   }
  ],
  "leu": 1796559517.3742363
