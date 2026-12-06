@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o gravador de bordo (debugger) + Argus",
+ "arquivos": [
+  "work/esbocos/gravador/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796526799.775647,
@@ -44,5 +46,5 @@
    "r": "B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)"
   }
  ],
- "leu": 1796526021.9870954
+ "leu": 1796526849.6410575
 }

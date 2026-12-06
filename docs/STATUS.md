@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | esboço: o gravador de bordo (debugger) + Argus | work/esbocos/gravador/ESBOCO.md |
 
 ## Fila
 
