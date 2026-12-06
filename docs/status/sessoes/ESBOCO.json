@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "limpeza do acordar automático (porteiro) — encerrado",
- "arquivos": [
-  "work/esbocos/mesa-compartilhada/CHAMAR.md",
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796518094.5327168,
+   "r": "Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida"
+  },
   {
    "t": 1796501906.29123,
    "r": "Reunião parte 1: esboço montável (v654) pronto, esperando o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1796479141.6902206,
    "r": "IMPLEMENTADO o escudinho da Stella (9f7db3c335): símbolo da Stella com os seis raios, opção C, um clique abre a Central, menu aprovado; provas 52/52, 14/14, 12/12, 7/7. Falta: ver no Windows (deve chegar sozinho pela atualização automática)."
-  },
-  {
-   "t": 1796478372.2724776,
-   "r": "Escudinho e plantão novos testados no PC de verdade (recado PC 10:40): tudo OK. Mesa conferida pela foto, nada mudado (dono: depois). Esboço do escudinho da Stella esperando o dono."
   }
  ],
  "leu": 1796518081.714294
