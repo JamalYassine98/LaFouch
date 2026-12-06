@@ -12,7 +12,7 @@ on:
         required: true
         default: functions
         type: choice
-        options: [functions, regras, tudo, limpeza, app, info]
+        options: [functions, regras, tudo, limpeza, app, info, apagar]
       onde:
         description: 'Onde (teste = lafouch-teste, Fase 3; só functions, regras ou tudo)'
         required: true
@@ -23,6 +23,10 @@ on:
         description: 'Ramo a publicar (outro que não o main só no teste)'
         required: true
         default: main
+      alvo:
+        description: 'Só com o_que=apagar, só no teste, só com o sim do dono: o que apagar, separado por vírgula (funcao:NOME, trabalho:NOME, imagem:NOME)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -58,7 +62,7 @@ jobs:
           O_QUE: ${{ inputs.o_que }}
         run: |
           if [ "$ONDE" = teste ]; then
-            case "$O_QUE" in functions|regras|tudo) ;; *) echo "no teste só functions, regras ou tudo"; exit 1;; esac
+            case "$O_QUE" in functions|regras|tudo|apagar) ;; *) echo "no teste só functions, regras, tudo ou apagar"; exit 1;; esac
             python3 tools/regras-teste.py --conferir   # as regras do teste são as da loja + relatórios, nunca outra coisa
             P=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['provedor'])")
             C=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['conta_publica'])")
@@ -85,8 +89,26 @@ jobs:
           echo "== selo do App Check por dia (seloDia)"; T=$(gcloud auth print-access-token)
           curl -s -H "Authorization: Bearer $T" "https://firestore.googleapis.com/v1/projects/lafouch-2f6bd/databases/(default)/documents/seloDia?pageSize=60" \
             | python3 -c "import json,sys; d=json.load(sys.stdin); [print(x['name'].split('/')[-1], {k:int(v.get('integerValue',0)) for k,v in sorted(x.get('fields',{}).items())}) for x in d.get('documents',[])] or print(d.get('error',{}).get('message','vazio'))"
+      - name: Apagar o que o dono mandou (o_que=apagar; SÓ no teste; só o que está escrito no alvo)
+        if: inputs.o_que == 'apagar' && inputs.onde == 'teste'
+        env:
+          ALVO: ${{ inputs.alvo }}
+        run: |
+          [ -n "$ALVO" ] || { echo "nada para apagar (alvo vazio)"; exit 1; }
+          r=0
+          for item in $(echo "$ALVO" | tr ',' ' '); do
+            tipo=${item%%:*}; nome=${item#*:}
+            echo "$nome" | grep -qE '^[a-zA-Z0-9-]+$' || { echo "nome estranho: $nome"; r=1; continue; }
+            case "$tipo" in
+              funcao) npx --yes firebase-tools functions:delete "$nome" --region southamerica-east1 --project lafouch-teste --force && echo "apagada a função $nome" || r=1 ;;
+              trabalho) gcloud run jobs delete "$nome" --region us-central1 --project lafouch-teste -q && echo "apagado o trabalho $nome" || r=1 ;;
+              imagem) gcloud artifacts packages delete "$nome" --repository stella --location us-central1 --project lafouch-teste -q && echo "apagada a imagem $nome" || r=1 ;;
+              *) echo "tipo desconhecido: $tipo"; r=1 ;;
+            esac
+          done
+          exit $r
       - name: Publicar
-        if: inputs.o_que != 'limpeza' && inputs.o_que != 'info'
+        if: inputs.o_que != 'limpeza' && inputs.o_que != 'info' && inputs.o_que != 'apagar'
         env:
           O_QUE: ${{ inputs.o_que }}
           PROJ: ${{ steps.alvo.outputs.proj }}

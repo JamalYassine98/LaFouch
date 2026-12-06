@@ -1014,27 +1014,29 @@ exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (r
     abriu: (nova, agora) => Faxina.faz(faxinaIo, nova, agora),
   }, b, Date.now()));
 });
-// B8 · a MESA NO ARGUS DA NUVEM (mesanuvem.js): só existe no lafouch-teste (na loja real esta função nem é publicada)
-const MesaNuvem = require('./mesanuvem');
+// O MOLDE DA STELLA — a mesa na nuvem para QUALQUER robô (stellamesa.js; B8 aprovada 05/12 23:54, dono 06/12 11:28):
+// só existe no lafouch-teste (na loja real esta função nem é publicada)
+const StellaMesa = require('./stellamesa');
 if (Ambiente.TESTE) {
   const { GoogleAuth } = require('google-auth-library');
   const google = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
-  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.PROJETO + '/locations/us-central1/jobs/stella-argus-mesa:run';
-  exports.argusMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
+  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.PROJETO + '/locations/us-central1/jobs/stella-mesa:run';
+  const presenca = () => admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com');
+  exports.stellaMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
     const p = ev.data && ev.data.data();
-    const r = await MesaNuvem.atende({
-      pcOn: async () => (await admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com').ref('presenca/argus/pc/on').get()).val() === true,
+    const r = await StellaMesa.atende({
+      pcOn: async (robo) => (await presenca().ref('presenca/' + robo + '/pc/on').get()).val() === true,
       // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
       usado: async (m) => { const d = await fsx().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
-        return d.get(MesaNuvem.COTA.campo + '_fechado') === true ? Infinity : +d.get(MesaNuvem.COTA.campo) || 0; },
-      // um trabalho só por sala: o marco é criado uma vez (create falha se já existe)
-      marca: (c) => fsx().doc('stellaMesaNuvem/' + c).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
+        return d.get(StellaMesa.COTA.campo + '_fechado') === true ? Infinity : +d.get(StellaMesa.COTA.campo) || 0; },
+      // um trabalho só por sala E robô: o marco é criado uma vez (create falha se já existe)
+      marca: (c, robo) => fsx().doc('stellaMesaNuvem/' + c + '-' + robo).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
         .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),
-      fala: (c, m) => fsx().doc('salas/' + c + '/mensagens/' + MesaNuvem.ID_CHEGANDO).set(m),
-      liga: async (c, vence) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
-        data: { overrides: { containerOverrides: [{ args: ['mesa', c, String(vence)] }] } } }),
+      fala: (c, id, m) => fsx().doc('salas/' + c + '/mensagens/' + id).set(m),
+      liga: async (robo, c, vence) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
+        data: { overrides: { containerOverrides: [{ args: [robo, c, String(vence)] }] } } }),
     }, p, Date.now());
-    if (r.faz !== 'nada') console.log('argusMesa', ev.params.id, r.faz, r.codigo || '');
+    if (r.faz !== 'nada') console.log('stellaMesa', ev.params.id, r.faz, r.robo || '', r.codigo || '');
   });
 }
 

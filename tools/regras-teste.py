@@ -18,8 +18,10 @@ UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (proje
 UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (projeto lafouch-teste)
 
 # Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
-SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']
+SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']
 NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
+# os robôs da Stella (a mesma lista do functions/stella.js ROBOS; teste-regras-teste.js confere)
+ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
 
 CABECA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.\n"
           "// Projeto lafouch-teste: as MESMAS regras da loja, com o dono do teste, + só as áreas do teste (relatórios e Argus ao vivo).\n")
@@ -50,6 +52,8 @@ RELATORIOS = """    // TESTE (28/11/2026): relatório de erro — só criar (e s
         && request.resource.data.get('vezes', 1) == 1
         && request.resource.data.ts == request.time
         && request.resource.data.get('foto', false) is bool;
+      // o Argus (crachá) lê os relatórios para montar os casos do gravador (dono 06/12 12:14); o celular continua sem ler
+      allow get, list: if cracha() && request.auth.token.robo == 'argus';
       allow update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && id.matches('^' + request.auth.uid + '_[0-9]+_(1?[0-9])$')
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vezes'])
@@ -147,8 +151,10 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
-        // B8: o "pensando…" que a nuvem escreve ao ligar o Argus da nuvem; só o próprio Argus (login da sala, sessão ARGUS) o troca pela 1ª fala
-        allow update: if m == 'ARGUS-chegando' && daSala(c) && request.auth.token.sessao == 'ARGUS' && viva(c)
+        // o molde da Stella (06/12): o "pensando…" que a nuvem escreve ao ligar um robô na mesa (<ROBÔ>-chegando); só o próprio robô
+        // (login da sala, sessão = o nome dele) o troca pela 1ª fala
+        allow update: if m == request.auth.token.get('sessao', '') + '-chegando' && m.matches('^(""" + '|'.join(x.upper() for x in ROBOS_PRESENCA) + """)-chegando$')
+          && daSala(c) && viva(c)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
           && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
           && request.resource.data.em is string && request.resource.data.em.size() <= 40;
@@ -246,7 +252,6 @@ service firebase.storage {
 # presenca/<robô>/<onde> = {on, desde}. O robô liga com o crachá (stellaPasse) e deixa o "ao desconectar" marcando on:false — caiu a
 # conexão, a nuvem marca na hora (sem relógio). Vale para TODOS os robôs. Lê: o dono do teste e os robôs; as funções leem como admin.
 # A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
-ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
 ONDES_PRESENCA = ['pc', 'nuvem']
 # TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/cerebro/cotas.py, TABELA): UM livro só
 # na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'credito' (até recarregar) ou 'estado' (o tamanho de agora).

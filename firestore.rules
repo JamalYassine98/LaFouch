@@ -119,13 +119,14 @@ service cloud.firestore {
              && p.dados.keys().hasAll(['estudo', 'fala', 'palavras', 'motivo']) && texto(p.dados.estudo, 120)
              && p.dados.fala in ['boa', 'robotica'] && p.dados.palavras is list && p.dados.palavras.size() <= 20
              && p.dados.motivo is string && p.dados.motivo.size() <= 300)
-        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido ao Argus e na sala
-          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence', 'chama'])
+        : p.acao == 'sala_entra'  // Stella passo 3 (05/12): o código do laboratório só mora no pedido e na sala;
+                                  // o molde da Stella (06/12): qualquer robô pode ser chamado à mesa (PC primeiro, nuvem de reserva)
+          ? (p.para in robos() && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['codigo', 'vence', 'chama'])
              && p.dados.keys().hasAll(['codigo', 'vence']) && p.dados.codigo is string && p.dados.codigo.matches('^[0-9]{6}$')
              && p.dados.vence is timestamp
              // MESA (05/12 18:48): quem o Argus chama para a sala — as sessões da porta salaEntra (a mesma lista do functions/sala.js)
              && (!('chama' in p.dados) || (p.dados.chama is list && p.dados.chama.size() <= 8
-                 && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS']))))
+                 && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']))))
         : p.acao == 'conversa'  // conversar com o Argus sem código (dono 05/12 15:41): na Sala ou na Mesa
           ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar'])
              && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa'])
