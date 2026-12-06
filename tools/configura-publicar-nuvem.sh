@@ -74,9 +74,11 @@ if [ "$ONDE" = teste ]; then
   if curl -sf -H "Authorization: Bearer $TK" -H "x-goog-user-project: $P" "$RTDB/$P-default-rtdb" >/dev/null; then
     echo "ok  Realtime Database do teste já existe ($P-default-rtdb)"
   else
-    tenta curl -sf -X POST -H "Authorization: Bearer $TK" -H "x-goog-user-project: $P" -H "Content-Type: application/json" \
-      "$RTDB?databaseId=$P-default-rtdb" -d '{"type":"DEFAULT_DATABASE"}' >/dev/null \
-      && echo "ok  Realtime Database do teste criado ($P-default-rtdb, us-central1)" || { echo "ERRO ao criar o Realtime Database do teste"; FALHOU=1; }
+    tenta gcloud services enable firebasedatabase.googleapis.com --project "$P" -q >/dev/null 2>&1 || true
+    RESP=$(curl -s -X POST -H "Authorization: Bearer $TK" -H "x-goog-user-project: $P" -H "Content-Type: application/json" \
+      "$RTDB?databaseId=$P-default-rtdb" -d '{"type":"DEFAULT_DATABASE"}')
+    if echo "$RESP" | grep -q '"state"'; then echo "ok  Realtime Database do teste criado ($P-default-rtdb, us-central1)"
+    else echo "ERRO ao criar o Realtime Database do teste: $(echo "$RESP" | tr -d '\n' | head -c 400)"; FALHOU=1; fi
   fi
 fi
 # só no TESTE (Fila 123, 03/12 21:18): o LaFouch Teste entra ANÔNIMO (relatório de erro e sala do teste ao vivo). Na loja real, nunca.
