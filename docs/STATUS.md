@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| NUVEM | B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect) | tools/regras-teste.py |
 
 ## Fila
 

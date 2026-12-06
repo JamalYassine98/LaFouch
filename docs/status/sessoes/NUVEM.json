@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect)",
+ "arquivos": [
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796522387.3002458,
