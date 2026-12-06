@@ -10,8 +10,12 @@ const cfg = JSON.parse(fs.readFileSync(path.join(R, 'tools/teste-projeto.json'),
 ok(/default: loja/.test(wf) && /P=projects\/462328668572\/locations\/global\/workloadIdentityPools\/github\/providers\/lafouch/.test(wf) && /C=github-publica@lafouch-2f6bd\.iam\.gserviceaccount\.com/.test(wf), 'loja real continua o padrão, com a mesma ponte e a mesma conta');
 ok(/if: github\.ref == 'refs\/heads\/main'/.test(wf) && wf.indexOf('teste-*.js') < wf.indexOf('google-github-actions/auth'), 'só no main e só depois de todas as provas da nuvem');
 ok(/if: inputs\.onde != 'teste' && inputs\.ramo != 'main'\n\s+run: [^\n]*exit 1/.test(wf) && wf.indexOf('Loja real só publica o main') < wf.indexOf('actions/checkout'), 'TRAVA: outro ramo só no teste; a loja real só publica o main');
-ok(!/--force/.test(wf.replace(/#.*$/gm, '')), 'TRAVA: sem --force (nunca apaga função sozinho)');
-ok(/tools\/regras-teste\.py --conferir/.test(wf) && /config=firebase\.teste\.json/.test(wf) && /functions\|regras\|tudo\) ;;/.test(wf), 'teste: confere as regras geradas, usa firebase.teste.json e só publica funções/regras');
+const semComent = wf.replace(/#.*$/gm, ''), passoApagar = semComent.slice(semComent.indexOf('- name: Apagar o que o dono mandou'), semComent.indexOf('- name: Publicar'));
+ok(!/--force/.test(semComent.replace(passoApagar, '')) && /firebase-tools deploy --only "\$A"[^\n]*--non-interactive\n/.test(semComent),
+  'TRAVA: a publicação nunca usa --force (nunca apaga função sozinha)');
+ok(/if: inputs\.o_que == 'apagar' && inputs\.onde == 'teste'/.test(passoApagar) && /\[ -n "\$ALVO" \]/.test(passoApagar) && /--project lafouch-teste/.test(passoApagar)
+  && !/lafouch-2f6bd/.test(passoApagar), 'apagar: só no teste, só o que o alvo escrito nomeia (o dono manda), nunca a loja real');
+ok(/tools\/regras-teste\.py --conferir/.test(wf) && /config=firebase\.teste\.json/.test(wf) && /functions\|regras\|tudo\|apagar\) ;;/.test(wf), 'teste: confere as regras geradas, usa firebase.teste.json e só publica funções/regras (ou apaga o que o dono nomear)');
 ok(/name: Conferir a nuvem[^\n]*\n\s+if: inputs\.onde != 'teste'/.test(wf) && /o_que == 'limpeza' && inputs\.onde != 'teste'/.test(wf), 'sonda e limpeza só na loja real');
 ok(/--project "\$PROJ"/.test(wf) && !/--project lafouch-2f6bd --non-interactive/.test(wf), 'o projeto da publicação vem de um lugar só (passo "Qual projeto")');
 ok(cfg.projeto === 'lafouch-teste' && (cfg.conta_publica === '' || cfg.conta_publica === 'github-publica@lafouch-teste.iam.gserviceaccount.com') && (cfg.provedor === '' || /^projects\/\d+\/locations\/global\/workloadIdentityPools\/github\/providers\/lafouch$/.test(cfg.provedor)), 'tools/teste-projeto.json só aponta para o projeto de teste');
