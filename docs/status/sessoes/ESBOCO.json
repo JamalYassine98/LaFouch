@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: o gravador de bordo (debugger) + Argus",
- "arquivos": [
-  "work/esbocos/gravador/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796527264.5796819,
+   "r": "esboço do gravador de bordo (4 partes) — esperando o dono"
+  },
   {
    "t": 1796526799.775647,
    "r": "trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM"
@@ -40,10 +42,6 @@
   {
    "t": 1796525339.7527108,
    "r": "B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)"
-  },
-  {
-   "t": 1796525238.6106946,
-   "r": "B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)"
   }
  ],
  "leu": 1796527261.5821903
