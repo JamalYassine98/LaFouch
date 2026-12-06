@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | B8 parte ESBOCO: vigia (abertura, troca ao PC) + entrada.py mesa + provas | work/stella/central/vigia.py, work/stella/robos/argus/setor_app/ao_vivo.py, work/stella/robos/argus/nuvem/entrada.py |
 | NUVEM | B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect) | tools/regras-teste.py |
 
 ## Fila
@@ -265,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:00 — ESBOCO: B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado
 - 05/12 23:55 — ESBOCO: B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC
 - 05/12 23:53 — ESBOCO: B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)
 - 05/12 23:50 — ESBOCO: B8: um Argus só nas falas + chegada mais curta (dono 23:50)
@@ -282,7 +282,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 22:05 — NUVEM: Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado
 - 05/12 21:54 — APP: Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote
 - 05/12 21:52 — NUVEM: Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado
-- 05/12 21:48 — ESBOCO: Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida
 - 05/12 21:10 — APP: Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM
 - 05/12 21:09 — NUVEM: Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado
 - 05/12 20:27 — PC: Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono

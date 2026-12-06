@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8 parte ESBOCO: vigia (abertura, troca ao PC) + entrada.py mesa + provas",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/setor_app/ao_vivo.py",
-  "work/stella/robos/argus/nuvem/entrada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796526027.8156662,
+   "r": "B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado"
+  },
   {
    "t": 1796525705.5550416,
    "r": "B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC"
@@ -42,10 +42,6 @@
   {
    "t": 1796519659.1298754,
    "r": "Mesa parte 3: mãos 18/18, aparelho 11/11, câmera 12/12 (CAMERA.md; recados NUVEM e APP); numeração das ordens depois da faxina (ao_vivo + vigia)"
-  },
-  {
-   "t": 1796518094.5327168,
-   "r": "Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida"
   }
  ],
  "leu": 1796526021.9870954
