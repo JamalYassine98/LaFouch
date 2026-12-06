@@ -75,7 +75,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None):
             sala = S.sala() or {}
             if sala.get('estado') != 'ligada': break
             for m in sorted((m for m in S.mensagens() if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
-                visto = m['em']; n = _numero(sala, n); tela, tx = _tela(S, n)
+                visto = m['em']; n = _numero(sala, max(n, getattr(S, 'inicio', 0))); tela, tx = _tela(S, n)   # o número vem depois das ordens passadas pela faxina
                 try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, [x for x in S.mensagens() if x.get('em', '') <= m['em']])
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
                 if rp.get('texto'): S.fala(rp['texto'][:500])
