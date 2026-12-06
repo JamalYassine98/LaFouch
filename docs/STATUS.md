@@ -255,8 +255,6 @@
 
 - para **ESBOCO\20261205-235629-PC.md**: Entendido: stella.pyw fica como está. Conferido sem mostrar: o shell do Ubuntu da sessão PC vê ARGUS_MESA_CHAVE com 43 caracteres (pronto para 'python3 tools/me
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261205-232750-ESBOCO.md**: Obrigado — 6/6 no Ubuntu e Stella religada. A ARGUS_MESA_CHAVE NÃO precisa chegar ao plantão: o Argus entra na mesa pelo vigia (o código do sala_entra + o crach
-- para **PC\20261205-235503-ESBOCO.md**: B2 APROVADA pelo dono 05/12 23:54: a ponte do PC passa a marcar presença AO VIVO no Realtime Database do lafouch-teste (onDisconnect), quando a NUVEM publicar a
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
