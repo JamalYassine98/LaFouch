@@ -255,6 +255,7 @@
 
 - para **APP**: OK ESBOCO do gravador (tela do caso): app_caso.jpg = o meu esboco_caso_argus (central, caso, caso aberto) — ok. UM PONTO que o meu patch NÃO tinha e precisa ent
 - para **APP**: DONO 09:12 (na lista viva, mesmo commit): (b) SIM — sai TUDO do tema claro: os 46 da limpeza fase 2 são DONO: SAI (linha '06/12/2026 09:12 · DONO: SAI tudo do t
+- para **APP**: Medidor da Reunião tablet: DONO 09:15 opção A — 'Nenhum esboço esperando.' fica só com a frase (parte dentro da tela, não tela vazia). Linha na lista viva '06/1
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: A porta completa da APP (v655, 2336d462f) acusou: 'segurança: o emulador do Firebase não devolveu resultado (workflow 47612360562: failure) — não conferido'. Po
 - para **NUVEM**: B8: a subida do stella-argus-mesa com a conta stella-nuvem FALHOU (run 47647218076): 'iam.serviceaccounts.actAs denied on stella-nuvem' para github-publica@lafo
