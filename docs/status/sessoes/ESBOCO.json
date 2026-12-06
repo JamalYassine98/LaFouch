@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8 aprovado: guardar + fila + prompts",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/APP-MAPA.md",
-  "work/esbocos/argus-nuvem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796525705.5550416,
+   "r": "B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC"
+  },
   {
    "t": 1796525583.271761,
    "r": "B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)"
@@ -43,10 +42,6 @@
   {
    "t": 1796518094.5327168,
    "r": "Mesa: acordar sozinho encerrado e limpo; cofre ESBOCO; tools/mesa.py chave; Chamar › aprovado 21:47 (status.py monta sessoes.json); conversa presa do APP conferida"
-  },
-  {
-   "t": 1796501906.29123,
-   "r": "Reunião parte 1: esboço montável (v654) pronto, esperando o dono"
   }
  ],
  "leu": 1796525035.6633174

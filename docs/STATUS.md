@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | B8 aprovado: guardar + fila + prompts | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md, docs/APP-MAPA.md, work/esbocos/argus-nuvem/ESBOCO.md |
 
 ## Fila
 
@@ -265,6 +264,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 05/12 23:55 — ESBOCO: B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC
 - 05/12 23:53 — ESBOCO: B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)
 - 05/12 23:50 — ESBOCO: B8: um Argus só nas falas + chegada mais curta (dono 23:50)
 - 05/12 23:48 — ESBOCO: B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)
@@ -289,4 +289,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 19:35 — PC: Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)
 - 05/12 19:25 — PC: Campainha da Mesa: navegador do Argus montado (perfil D:\Stella\robos\argus\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos
 - 05/12 19:19 — APP: A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO
-- 05/12 19:16 — NUVEM: Mesa: crachá da equipe + chama + conversa no ramo nuvem/f127 (só teste), emulador 3800/3800 e 152/152; NÃO publicado, esperando o dono
