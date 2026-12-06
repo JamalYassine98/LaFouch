@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "cotas: cerebro/cotas.py + a escada anotando no caderno único",
+ "arquivos": [
+  "work/stella/cerebro/",
+  "work/stella/provas/prova_cerebro.py"
+ ],
  "ultimas": [
   {
    "t": 1796528621.200434,

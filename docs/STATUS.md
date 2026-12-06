@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | cotas: cerebro/cotas.py + a escada anotando no caderno único | work/stella/cerebro/, work/stella/provas/prova_cerebro.py |
 | NUVEM | B2 publicar no teste → B8 → cotas → gravador (dono 00:43) | database.teste.rules.json |
 | PC | B2 lado do PC (presença ao vivo) + troca da mesa (vigia.respondido_ate) — ramo pc/b2-presenca | work/stella/central/ponte_stella.py, work/stella/central/presenca.mjs |
 
@@ -256,10 +257,10 @@
 
 ## Recados esperando
 
-- para **APP\20261206-003338-ESBOCO.md**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **APP**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
