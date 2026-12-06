@@ -32,6 +32,8 @@ ok('tela que não para (laço) continua travando', any('muda sozinha' in x for x
 C = open(os.path.join(A, 'setor_app/no_emulador/coleta.py')).read()
 ab = C[C.index('def abre('):C.index('pasta = os.environ')]
 ok('cada abertura começa limpa (apaga a origem do app antes de pôr a loja)', 'Storage.clearDataForOrigin' in ab and ab.index('Storage.clearDataForOrigin') < ab.index('loja.POE'))
+ok('a limpeza é feita numa página quieta (sem o app rodando): o que o app grava sozinho ao abrir (lf_boas no APK) não parece vazamento',
+   "url=QUIETA" in ab and '#test' not in ab[:ab.index('Storage.clearDataForOrigin')] and "QUIETA = ORIGEM + '/version.json'" in C)
 lp = C[C.index('for pl in retratos:'):]
 ok('a tela é gravada antes das medidas de tempo', lp.index("json.dump(r, open(os.path.join(OUT, nome + '.json')") < lp.index("if LETRA == '1.0' and TEMA == 'escuro':"))
 S = open(os.path.join(A, 'setor_app/no_emulador/roda.sh')).read()
