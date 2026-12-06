@@ -30,6 +30,7 @@
  for(const v of document.querySelectorAll('.lfVazio'))if(A.vis(v))out.vazios.push({ic:!!v.querySelector('svg'),b:!!v.querySelector('b'),s:!!v.querySelector('span')});
  for(const e of document.querySelectorAll('body *')){if(!A.vis(e)||e.closest('.lfVazio,#mainnav,nav,button,a,[data-act],[role=button],label'))continue;const t=A.own(e);
   if(!/^(Nenhum|Nenhuma|Nada)\b/.test(t)||t.length>=90||t.includes(' · '))continue;   // tela vazia é a FRASE solta, não o resumo de uma linha
+  const ant=e.previousElementSibling;if(ant&&A.vis(ant)&&ant.matches('.lbl,h2,h3'))continue;   // PARTE vazia (frase logo abaixo do título de uma parte da tela) ≠ TELA vazia (dono 06/12 09:15, opção A)
   const sec=e.parentElement&&e.parentElement.closest('section,.view,.cnt');if(!(sec&&[...sec.querySelectorAll('button,[data-act]')].some(x=>A.vis(x)&&x.getBoundingClientRect().width>=vw*0.6)))out.vazios.push({solto:t.slice(0,60)})}
  // L3: espaço entre BLOCOS que vêm um embaixo do outro (mesma margem esquerda)
  const V=document.querySelector('.view:not([hidden])')||document.body,BLOCO='section,div,ul,ol,li,p,h1,h2,h3,form,fieldset,details,table,button,a';

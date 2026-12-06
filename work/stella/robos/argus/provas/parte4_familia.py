@@ -20,7 +20,7 @@ RETRATO = r"""()=>{const V=document.querySelector('.view:not([hidden])')||docume
  add('<p style="color:#123456">Texto com cor de fora</p>');                                                                                               // cor
  add('<button type="button" class="btn" style="width:100%;min-height:48px">+ Nova conta</button>');                                                        // "+"
  add('<div><button type="button" class="mini">Guardar</button></div>');add('<div><button type="button" class="mini">Salvar</button></div>');               // verbos
- add('<section><p>Nenhum item por aqui</p></section>');                                                                                                                         // vazio
+ add('<section><p>Nenhum item por aqui</p></section>');add('<section><div class="lbl">Uma parte</div><p class="hint">Nenhuma parte esperando</p></section>');                                                                                                                         // vazio
  add('<h1>Outro título</h1>');const h=col.lastElementChild;h.style.setProperty('font-size','40px','important');h.style.setProperty('font-family','serif','important');                                                                                    // família
  add('<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></div>');col.lastElementChild.querySelector('svg').style.setProperty('stroke-width','3px','important');  // ícone
  add('<div class="argusMov">movimento de teste</div>');col.lastElementChild.style.setProperty('transition','opacity 0.43s ease-in','important');                                                                            // movimento
@@ -44,6 +44,8 @@ with sync_playwright() as pw:
     for e in ESPERA:   # o defeito colocado tem de aparecer como achado NOVO (regra + peça que não existiam antes de retrator)
         hit = [x for x in a1 + ar if e in x[0] and chave(x) not in b0 and (e != 'L3 espaço fora' or 'argusL3' in str(x[2]))]
         ok('autoprova pega: ' + e, bool(hit), (str(hit[0][2])[:50] + (' · ' + str(hit[0][3])[:50] if len(hit[0]) > 3 and hit[0][3] else '')) if hit else 'NÃO viu')
+    pv = [x for x in a1 + ar if 'tela vazia' in x[0] and 'Nenhuma parte esperando' in str(x[2:])]
+    ok('PARTE vazia (frase sob o título de uma parte) não é TELA vazia (dono 06/12 09:15, opção A)', not pv, str(pv[:1]))
     if os.environ.get('ARGUS_SO_AUTOPROVA'): print('(os lugares do explorador não rodaram de novo nesta rodada)'); raise SystemExit
     # 2 nos lugares do explorador
     E = json.load(open(os.path.join(A, 'provas', 'parte3_explorador_24-11.json')))
