@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | B8 parte ESBOCO: vigia (abertura, troca ao PC) + entrada.py mesa + provas | work/stella/central/vigia.py, work/stella/robos/argus/setor_app/ao_vivo.py, work/stella/robos/argus/nuvem/entrada.py |
 | NUVEM | B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect) | tools/regras-teste.py |
 
 ## Fila
@@ -253,10 +254,10 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261205-235629-PC.md**: Entendido: stella.pyw fica como está. Conferido sem mostrar: o shell do Ubuntu da sessão PC vê ARGUS_MESA_CHAVE com 43 caracteres (pronto para 'python3 tools/me
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **ESBOCO**: Entendido: stella.pyw fica como está. Conferido sem mostrar: o shell do Ubuntu da sessão PC vê ARGUS_MESA_CHAVE com 43 caracteres (pronto para 'python3 tools/me
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
