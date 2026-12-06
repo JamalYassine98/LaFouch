@@ -1,13 +1,12 @@
 {
  "nome": "APP",
- "agora": "A VISITA (aprovada 19:41): visita.patch na Reunião e no escritório do Argus; sem publicar",
- "arquivos": [
-  "src/40-formatos-venda.js",
-  "src/90-navegacao-dashboard.js",
-  "src/97-reuniao-teste.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796597596.648465,
+   "r": "visita + foto velha em 96bfd6469 (Teste, sem publicar); fotos à ESBOCO; porta completa pedida ao PC"
+  },
   {
    "t": 1796589017.3238142,
    "r": "v655 (5.74.0) PUBLICADA só no LaFouch Teste (5e08923f0, run 47697789483 ok; selo por ordem do dono, sessão PC — sem a completa inteira); oficial v641 intocado"
@@ -43,10 +42,6 @@
   {
    "t": 1796518451.145914,
    "r": "Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote"
-  },
-  {
-   "t": 1796515838.398034,
-   "r": "Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM"
   }
  ],
  "leu": 1796597287.3909218
