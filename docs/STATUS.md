@@ -207,7 +207,7 @@
 - **argus-nuvem-b2-presenca** — IMPLEMENTAR (NUVEM + PC) — aprovado 05/12 23:54 — presença ao vivo do PC (Realtime Database), 1º da ordem B2→B8→B1
 - **argus-nuvem-b8-mesa** — IMPLEMENTAR — aprovado 05/12 23:54 — depois da B2: NUVEM liga o stella-argus-mesa; ESBOCO entrada.py mesa + provas; dono sobe a imagem
 - **argus-nuvem** — Fase B APROVADA 02/12 07:16 — subindo o stella-argus para o Google (Cloud Shell do dono)
-- **argus-porta-app** — SEM SELO · completa · 2026-12-06 02:19 · 9 falha(s) · 169.6 min · commit 2336d462f · passou do limite de 30 min
+- **argus-porta-app** — SEM SELO · completa · 2026-12-06 16:22 · 7 falha(s) · 246.5 min · commit b5274e0a3 · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **argus-repartido** — SUPERADO pelo Argus novo (Fase A aprovada 02/12 00:59; Fase B aprovada 02/12 07:16)
