@@ -63,6 +63,19 @@ if [ "$ONDE" = teste ]; then
   [ -n "$B" ] && tenta gcloud storage buckets update "gs://$B" --cors-file=/tmp/cors.json \
     && echo "ok  CORS de leitura no depósito $B (só teste)" || { echo "ERRO no CORS do depósito (${B:-não achei})"; FALHOU=1; }
 fi
+# só no TESTE (B2, aprovada 05/12 23:54): a PRESENÇA AO VIVO dos robôs mora no Realtime Database do teste (a instância padrão,
+# grátis). Cria se não existir; as regras dela (database.teste.rules.json) sobem pelo publicar-nuvem.yml.
+if [ "$ONDE" = teste ]; then
+  RTDB="https://firebasedatabase.googleapis.com/v1beta/projects/$P/locations/us-central1/instances"
+  TK=$(gcloud auth print-access-token)
+  if curl -sf -H "Authorization: Bearer $TK" -H "x-goog-user-project: $P" "$RTDB/$P-default-rtdb" >/dev/null; then
+    echo "ok  Realtime Database do teste já existe ($P-default-rtdb)"
+  else
+    tenta curl -sf -X POST -H "Authorization: Bearer $TK" -H "x-goog-user-project: $P" -H "Content-Type: application/json" \
+      "$RTDB?databaseId=$P-default-rtdb" -d '{"type":"DEFAULT_DATABASE"}' >/dev/null \
+      && echo "ok  Realtime Database do teste criado ($P-default-rtdb, us-central1)" || { echo "ERRO ao criar o Realtime Database do teste"; FALHOU=1; }
+  fi
+fi
 # só no TESTE (Fila 123, 03/12 21:18): o LaFouch Teste entra ANÔNIMO (relatório de erro e sala do teste ao vivo). Na loja real, nunca.
 if [ "$ONDE" = teste ]; then
   anonimo() { curl -sf -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/$P/config?updateMask=signIn.anonymous.enabled" \

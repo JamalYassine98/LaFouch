@@ -63,7 +63,7 @@ jobs:
             P=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['provedor'])")
             C=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['conta_publica'])")
             [ "$C" = github-publica@lafouch-teste.iam.gserviceaccount.com ] || { echo "publicação do teste ainda não configurada (tools/teste-projeto.json)"; exit 1; }
-            echo "proj=lafouch-teste" >> "$GITHUB_OUTPUT"; echo "config=firebase.teste.json" >> "$GITHUB_OUTPUT"; echo "regras=firestore:rules,storage" >> "$GITHUB_OUTPUT"
+            echo "proj=lafouch-teste" >> "$GITHUB_OUTPUT"; echo "config=firebase.teste.json" >> "$GITHUB_OUTPUT"; echo "regras=firestore:rules,storage,database" >> "$GITHUB_OUTPUT"
           else
             P=projects/462328668572/locations/global/workloadIdentityPools/github/providers/lafouch
             C=github-publica@lafouch-2f6bd.iam.gserviceaccount.com
