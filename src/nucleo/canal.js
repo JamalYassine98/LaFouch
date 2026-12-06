@@ -7,7 +7,8 @@
   //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
   //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
-  //   dado de cliente) · relatorio = gravar erro + tela na área de testes (src/nucleo/relatorio.js), só no teste
+  //   dado de cliente) · diagnostico = para onde o GRAVADOR DE BORDO (src/nucleo/relatorio.js) manda o erro grave: a nuvem de TESTE nos
+  //   dois canais (dono 06/12 00:20 — o oficial também; nunca a nuvem da loja)
   //   aoVivo = o teste ao vivo com o Claude (src/nucleo/teste-ao-vivo.js, Fila 123), só no teste
   // A nuvem de teste também vale quando o endereço tem #projteste (lido uma vez na abertura): é o que os testes da sincronização
   // (tests/sync-*.py) usam no navegador — sem trocar o canal da atualização nem a faixa.
@@ -15,10 +16,11 @@
   var NUVEM_TESTE = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
   var CANAL_NUVEM_TESTE = APP_CANAL === 'teste' || /projteste/.test(location.hash);
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, relatorio: true, aoVivo: true }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, relatorio: false, aoVivo: false };
+    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, aoVivo: true }
+    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
   CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
+  CANAL.diagnostico = NUVEM_TESTE;
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   if (CANAL.marca) {
     var canalFaixa = function () {

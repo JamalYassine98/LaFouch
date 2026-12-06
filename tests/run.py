@@ -2403,9 +2403,10 @@ async def main():
             print(('  ok  ' if ok else ' FALHA ') + 'Android num lugar só: todo workflow que cria o Android roda o patch-android-sdk (compile 35, mínimo 23); atualização ao vivo em versão fixa')
             if not ok: falhas.append('android sdk'); print('        veio', sem_sdk, dep, ps.stdout, ps.stderr, gv)
 
-            # 28/11 · CANAL DE TESTE, fatia 4: relatório de erro SÓ no "LaFouch Teste" (abre em https://lafouch-teste) → login anônimo e
-            # documento em relatorios/ do lafouch-teste (id <uid>_<hora>_<0-19>, campos da regra, hora do servidor); no máximo 20 por hora;
-            # o mesmo erro em seguida conta 1; o oficial não manda nada e fala com a loja; o teste nunca fala com o projeto da loja
+            # 06/12 · O GRAVADOR DE BORDO (cresceu do relatório de erro de 28/11; dono 00:20: TAMBÉM no oficial): nos DOIS canais o erro
+            # grave vai para relatorios/ da nuvem de TESTE (login anônimo no lafouch-teste, nunca a loja), com o pacote dos últimos
+            # minutos (registro: aparelho + anel); id <uid>_<hora>_<0-19> → no máximo 20 por hora; o mesmo caso na hora só SOMA
+            # (vezes + 1 no documento que já foi, nunca um documento novo); o toque gravado é QUAL botão, nunca o texto dele
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             rel_res = {}
             for host in ('lafouch-teste', 'localhost'):
@@ -2420,26 +2421,36 @@ async def main():
                 pr = await ctx_r.new_page()
                 await pr.goto('http://%s:%d/index.html#test' % (host, PORTA)); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(800)
                 await pr.evaluate("""async () => { const w = t => new Promise(r => setTimeout(r, t));
-                    for (let i = 0; i < 2; i++) setTimeout(() => { throw new Error('quebrou igual'); }, 0);
+                    const b = document.createElement('button'); b.setAttribute('data-act', 'gvProva'); b.textContent = 'Maria 0981 555'; document.body.appendChild(b); b.click(); b.remove();
+                    for (let i = 0; i < 2; i++) { setTimeout(() => { throw new Error('quebrou igual'); }, 0); await w(150); }
                     await w(300); for (let i = 0; i < 24; i++) { setTimeout(() => { throw new Error('quebrou ' + i); }, 0); await w(70); } await w(1500); }""")
                 rel_res[host] = [x for x in pedidos]
                 await ctx_r.close()
             await bt.close()
-            com = [json.loads(d) for u, d in rel_res['lafouch-teste'] if u.endswith('documents:commit')]
-            ids = [c['writes'][0]['update']['name'].rsplit('/', 1)[1] for c in com]
-            hora = int(time.time() // 3600)
-            f0 = com[0]['writes'][0] if com else {}
-            campos = sorted((f0.get('update') or {}).get('fields', {}).keys())
-            rel_ok = (len(com) == 20 and all(re.match(r'^uidT_(%d|%d)_(1?[0-9])$' % (hora, hora + 1), i) for i in ids) and len(set(ids)) == 20
-                      and all('lafouch-teste' in u for u, d in rel_res['lafouch-teste'] if 'firestore' in u) and all('key=AIzaSyDifvgzl' in u for u, d in rel_res['lafouch-teste'] if 'accounts:' in u)
-                      and not any('lafouch-2f6bd' in u for u, d in rel_res['lafouch-teste'])
-                      and campos == ['acao', 'aparelho', 'canal', 'erro', 'foto', 'pilha', 'tela', 'v'] and f0['update']['fields']['canal'] == {'stringValue': 'teste'}
-                      and f0.get('updateTransforms') == [{'fieldPath': 'ts', 'setToServerValue': 'REQUEST_TIME'}] and f0.get('currentDocument') == {'exists': False}
-                      and sum(1 for c in com if 'quebrou igual' in c['writes'][0]['update']['fields']['erro']['stringValue']) == 1
-                      and not any('relatorios' in d or 'accounts:signUp' in u for u, d in rel_res['localhost'].__iter__()))
+            def escritas(host): return [json.loads(d)['writes'][0] for u, d in rel_res[host] if u.endswith('documents:commit')]
+            rel_ok, rel_veio = True, {}
+            for host, canal in (('lafouch-teste', 'teste'), ('localhost', 'oficial')):
+                ws = escritas(host); cria = [w for w in ws if w.get('currentDocument') == {'exists': False}]; soma = [w for w in ws if w.get('currentDocument') == {'exists': True}]
+                ids = [w['update']['name'].rsplit('/', 1)[1] for w in cria]; hora = int(time.time() // 3600)
+                f0 = cria[0] if cria else {}; campos = sorted((f0.get('update') or {}).get('fields', {}).keys())
+                try: reg = json.loads(f0['update']['fields']['registro']['stringValue'])
+                except Exception: reg = {}
+                igual = [w for w in cria if 'quebrou igual' in w['update']['fields']['erro']['stringValue']]
+                ok = (len(cria) == 20 and len(set(ids)) == 20 and all(re.match(r'^uidT_(%d|%d)_(1?[0-9])$' % (hora, hora + 1), i) for i in ids)
+                      and all(w['update']['name'].startswith('projects/lafouch-teste/') for w in ws)
+                      and all('key=AIzaSyDifvgzl' in u for u, d in rel_res[host] if 'accounts:' in u)
+                      and not any('lafouch-2f6bd' in u and 'relatorios' in d for u, d in rel_res[host])
+                      and campos == ['acao', 'aparelho', 'canal', 'erro', 'foto', 'pilha', 'registro', 'tela', 'tipo', 'v', 'vezes']
+                      and f0['update']['fields']['canal'] == {'stringValue': canal} and f0['update']['fields']['tipo'] == {'stringValue': 'erro'}
+                      and f0.get('updateTransforms') == [{'fieldPath': 'ts', 'setToServerValue': 'REQUEST_TIME'}]
+                      and len(igual) == 1 and len(soma) == 1 and soma[0]['update']['name'] == igual[0]['update']['name']
+                      and soma[0].get('updateTransforms') == [{'fieldPath': 'vezes', 'increment': {'integerValue': '1'}}]
+                      and reg.get('aparelho', {}).get('canal') == canal and any(x.get('k') == 'toque' and x.get('a') == 'gvProva' for x in reg.get('anel', []))
+                      and 'Maria' not in json.dumps([d for u, d in rel_res[host]]))
+                rel_ok = rel_ok and ok; rel_veio[host] = (len(cria), len(soma), campos, ids[:2])
             total += 1
-            print(('  ok  ' if rel_ok else ' FALHA ') + 'relatório de erro: só no LaFouch Teste, na nuvem de teste (login anônimo, campos da regra, hora do servidor), no máximo 20 por hora, repetido conta 1; o oficial não manda nada')
-            if not rel_ok: falhas.append('relatório de erro'); print('        veio', len(com), ids[:3], campos, [u for u, d in rel_res['localhost']][:5])
+            print(('  ok  ' if rel_ok else ' FALHA ') + 'gravador de bordo: nos dois canais o erro grave vai à nuvem de TESTE (nunca a loja) com o registro, no máximo 20 por hora, o mesmo caso só soma; o toque sem texto')
+            if not rel_ok: falhas.append('gravador de bordo'); print('        veio', rel_veio)
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
             # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).

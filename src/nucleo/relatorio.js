@@ -1,11 +1,16 @@
-  // ===== RELATÓRIO DE ERRO do "LaFouch Teste" (28/11, canal de teste fatia 4; nuvem: docs/NUVEM-COMO-FUNCIONA.md) =====
-  // Só no app de teste (CANAL.relatorio, src/nucleo/canal.js): todo erro do app (error, unhandledrejection) vira um documento em
-  // relatorios/ da nuvem de teste (CANAL.nuvem) — versão, tela, último toque, mensagem, pilha e aparelho; a hora é a do servidor.
-  // As sessões leem com `python3 tools/relatorios.py`. O app oficial nunca liga isto (nada sai do celular do dono).
-  // Regras da nuvem (firestore.teste.rules): só cria, com login anônimo; id <uid>_<hora>_<0-19> → no máximo 20 por hora.
-  // Foto da tela: ainda não (o campo foto vai false) — o app não tem como fotografar a própria tela sem um plugin.
-  // o login anônimo do aparelho no projeto de teste (CANAL.nuvem), guardado no aparelho e renovado sozinho — UM lugar só:
-  // o relatório de erro e o teste ao vivo (src/nucleo/teste-ao-vivo.js) entram com a mesma conta
+  // ===== O GRAVADOR DE BORDO (06/12, aprovado pelo dono 00:32; esboço work/esbocos/gravador/ESBOCO.md) =====
+  // Cresceu do RELATÓRIO DE ERRO do Teste (28/11) — um lugar só (regra 7). Vale nos DOIS canais (decisão do dono 06/12 00:20, que
+  // trocou a de 28/11 "o oficial nunca liga"): grava SEMPRE os últimos minutos, só na memória do aparelho (um anel: o mais velho sai):
+  //   erros (error, promessa recusada, console.error, com a pilha) · travadas (cada quadro > 50 ms, com o que rodava) e quadros/s
+  //   (1 s medido depois de cada toque e troca de tela — quando importa) · rede (endereço SEM chaves nem consulta, tempo, resposta;
+  //   nunca o conteúdo) · sincronização (contagens e estado, gravSync) · o caminho (telas e QUAL botão — nunca o que foi digitado) ·
+  //   o aparelho (versão, canal, memória, internet, bateria baixa).
+  // PRIVACIDADE (nos dois canais): nada de clientes, valores, textos, fotos, senhas, chaves ou tokens — só o técnico.
+  // ERRO GRAVE (o app quebrou · travada > 2 s · sincronização presa) → o pacote vai SOZINHO para relatorios/ da nuvem de TESTE
+  // (CANAL.diagnostico — o oficial também, com a conta anônima técnica; nunca a nuvem da loja). No máximo 20 por hora por aparelho
+  // (id <uid>_<hora>_<0-19>); o mesmo caso repetido na hora só SOMA (vezes + 1 no documento que já foi), não reenvia.
+  // Quem lê: o Argus (os casos na Central Stella) e as sessões (`python3 tools/relatorios.py`). #semgrav = o app sem o gravador
+  // (o Argus mede o peso com e sem: passou de 1%, não publica).
   // UM lugar só para "o que deu errado com a nuvem de teste" (regra 17: estados honestos): sem rede de verdade × a nuvem recusou.
   // relResposta: a resposta da nuvem → o JSON, ou um erro com .recusa = { codigo: 400, motivo: 'ADMIN_ONLY_OPERATION' }
   function relResposta(r) {
@@ -20,14 +25,18 @@
     if (e && e.recusa) return 'A nuvem de teste recusou: ' + e.recusa.motivo + ' (' + e.recusa.codigo + ').';
     return 'Sem internet: ' + oQue + '. Tente de novo.';
   }
+  // o fetch de antes do gravador: o que o próprio gravador pede à nuvem não entra no anel
+  var REL_FETCH = window.fetch && window.fetch.bind(window);
+  // o login anônimo do aparelho no projeto de teste (CANAL.diagnostico), guardado no aparelho e renovado sozinho — UM lugar só:
+  // o gravador e o teste ao vivo (src/nucleo/teste-ao-vivo.js) entram com a mesma conta
   function relConta() {
-    var K = CANAL.nuvem.k;
+    var K = CANAL.diagnostico.k;
     var le = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
     var c = le('lf_rel_conta');
     if (c && c.tok && c.exp > Date.now() + 60000) return Promise.resolve(c);
     var url = c && c.rt ? 'https://securetoken.googleapis.com/v1/token?key=' + K : 'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + K;
     var corpo = c && c.rt ? 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(c.rt) : JSON.stringify({ returnSecureToken: true });
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': c && c.rt ? 'application/x-www-form-urlencoded' : 'application/json' }, body: corpo })
+    return REL_FETCH(url, { method: 'POST', headers: { 'Content-Type': c && c.rt ? 'application/x-www-form-urlencoded' : 'application/json' }, body: corpo })
       .then(relResposta)
       .then(function (j) {
         var n = { uid: j.localId || j.user_id, tok: j.idToken || j.id_token, rt: j.refreshToken || j.refresh_token, exp: Date.now() + (+(j.expiresIn || j.expires_in) || 3600) * 1000 };
@@ -36,51 +45,146 @@
         return n;
       });
   }
+  // a sincronização conta o que fez a cada ciclo (src/97-sync.js) — o gravador decide sozinho quando ela está PRESA
+  var gravSync = function () {};
   function relLiga() {
-    if (!CANAL.relatorio) return;
-    var R = { acao: '', ult: '', ultT: 0, fila: Promise.resolve() };
-    var P = CANAL.nuvem.p;
+    if (/semgrav/.test(location.hash)) return;
+    var ANEL = [], JANELA = 5 * 60000, MAX = 300;
+    var R = { acao: '', tela: '', fila: Promise.resolve(), casos: {}, bat: false, syncRuim: 0, syncAvisou: false, medindo: false };
+    var P = CANAL.diagnostico.p;
     var corta = function (t, n) { t = String(t == null ? '' : t); return t.length > n ? t.slice(0, n) : t; };
     var le = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
-    var grava = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-    // o último toque (para saber "o que o dono fez" antes do erro)
+    var guarda = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    // o anel: cada coisa com a hora; sai o que passou da janela e o mais velho quando enche
+    function grava(k, o) {
+      o = o || {}; o.t = Date.now(); o.k = k; ANEL.push(o);
+      while (ANEL.length > MAX || (ANEL.length && o.t - ANEL[0].t > JANELA)) ANEL.shift();
+    }
+    // o endereço sem a consulta (?key=…, tokens) e curto
+    function endereco(u) { u = String(u || ''); var q = u.indexOf('?'); return corta((q >= 0 ? u.slice(0, q) + '?…' : u).replace(/^https?:\/\//, ''), 90); }
+    // ---- o caminho: QUAL botão (data-act; nunca o texto) e cada tela aberta (o setView marca <html data-view>)
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest && e.target.closest('[data-act],button,a');
-      if (a) R.acao = corta((a.getAttribute('data-act') || '') + ' ' + (a.textContent || '').trim().replace(/\s+/g, ' '), 80).trim();
+      if (!a) return;
+      R.acao = corta(a.getAttribute('data-act') || ((a.tagName === 'A' ? 'link' : 'botão') + (a.id ? '#' + a.id : '')), 40);
+      grava('toque', { a: R.acao }); quadros();
     }, true);
+    try {
+      new MutationObserver(function () {
+        var v = document.documentElement.dataset.view || '';
+        if (v && v !== R.tela) { R.tela = v; grava('tela', { v: corta(v, 30) }); quadros(); }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-view'] });
+    } catch (e) {}
+    // ---- quadros/s: 1 s medido pelo navegador depois de cada toque e troca de tela (sem laço parado gastando bateria)
+    function quadros() {
+      if (R.medindo || document.hidden || !window.requestAnimationFrame) return;
+      R.medindo = true; var n = 0, t0 = performance.now();
+      var passo = function (t) { n++; if (t - t0 < 1000) return requestAnimationFrame(passo); R.medindo = false; grava('qps', { n: Math.round(n * 1000 / (t - t0)) }); };
+      requestAnimationFrame(passo);
+    }
+    // ---- travadas: o navegador avisa cada quadro longo (> 50 ms) e o que rodava; > 2 s = erro grave
+    function travou(ms, oQue) {
+      grava('trava', { ms: Math.round(ms), o: corta(oQue, 80) });
+      if (ms > 2000) envia('travada', 'travada de ' + Math.round(ms / 100) / 10 + ' s', oQue);
+    }
+    try {
+      var tipos = (window.PerformanceObserver && PerformanceObserver.supportedEntryTypes) || [];
+      if (tipos.indexOf('long-animation-frame') >= 0) {
+        new PerformanceObserver(function (l) {
+          l.getEntries().forEach(function (e) {
+            var s = (e.scripts || []).slice().sort(function (a, b) { return b.duration - a.duration; })[0];
+            travou(e.duration, s ? (s.invoker || s.sourceFunctionName || '') + ' ' + endereco(s.sourceURL) + (s.sourceCharPosition >= 0 ? ':' + s.sourceCharPosition : '') : 'desenho');
+          });
+        }).observe({ type: 'long-animation-frame' });
+      } else if (tipos.indexOf('longtask') >= 0) {
+        new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { travou(e.duration, (e.attribution && e.attribution[0] && e.attribution[0].containerType) || e.name); }); }).observe({ type: 'longtask' });
+      }
+    } catch (e) {}
+    // ---- rede: cada pedido (fetch e XHR) com o endereço sem chaves, o tempo e a resposta — nunca o conteúdo
+    function pedido(m, u, t0, r) { grava('rede', { m: m, u: endereco(u), ms: Math.round(performance.now() - t0), r: r }); }
+    if (REL_FETCH) window.fetch = function (u, o) {
+      var t0 = performance.now(), m = (o && o.method) || (u && u.method) || 'GET', end = typeof u === 'string' ? u : u && u.url;
+      return REL_FETCH(u, o).then(function (r) { pedido(m, end, t0, r.status); return r; }, function (e) { pedido(m, end, t0, navigator.onLine === false ? 'sem internet' : 'falhou'); throw e; });
+    };
+    try {
+      var XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.open = function (m, u) { this.__gv = [m, u]; return XO.apply(this, arguments); };
+      XMLHttpRequest.prototype.send = function () {
+        var x = this, t0 = performance.now();
+        if (x.__gv) x.addEventListener('loadend', function () { pedido(x.__gv[0], x.__gv[1], t0, x.status || (navigator.onLine === false ? 'sem internet' : 'falhou')); });
+        return XS.apply(this, arguments);
+      };
+    } catch (e) {}
+    // ---- sincronização: o que desceu, subiu e ficou na fila; 5 ciclos seguidos com erro e coisa esperando = PRESA (erro grave, uma vez)
+    gravSync = function (info, desceu, subiu) {
+      grava('sync', { e: info.estado, d: desceu || 0, s: subiu || 0, f: info.pend || 0, m: corta(info.msg, 60) });
+      if (info.estado === 'erro' && info.pend > 0) R.syncRuim++; else if (info.estado === 'ok') { R.syncRuim = 0; R.syncAvisou = false; }
+      if (R.syncRuim >= 5 && !R.syncAvisou) { R.syncAvisou = true; envia('sync', 'sincronização presa: ' + info.pend + ' na fila · ' + corta(info.msg, 80), ''); }
+    };
+    // ---- erros: tudo vai ao anel; o que quebra o app vai também para a nuvem
+    var CE = console.error;
+    console.error = function () {
+      try { grava('console', { m: corta([].map.call(arguments, function (a) { return a && a.message || String(a); }).join(' '), 200) }); } catch (e) {}
+      return CE.apply(console, arguments);
+    };
+    window.addEventListener('error', function (e) {
+      var m = e.message || (e.error && e.error.message), p = e.error && e.error.stack || (e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : '');
+      grava('erro', { m: corta(m, 200), p: corta(p, 600) }); envia('erro', m, p);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var r = e.reason, m = 'promessa recusada: ' + (r && r.message || r);
+      grava('erro', { m: corta(m, 200), p: corta(r && r.stack, 600) }); envia('erro', m, r && r.stack || '');
+    });
+    // ---- o aparelho (vai no pacote)
+    try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var v = function () { R.bat = !b.charging && b.level < 0.15; }; v(); b.addEventListener('levelchange', v); b.addEventListener('chargingchange', v); }).catch(function () {}); } catch (e) {}
+    function aparelho() {
+      var c = navigator.connection || {};
+      return { v: APP_BUILD, canal: CANAL.nome, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
+    }
+    // o pacote dos últimos minutos: o aparelho + o anel (cortando do mais velho até caber)
+    function pacote() {
+      var a = ANEL.slice(), txt;
+      for (;;) { txt = JSON.stringify({ aparelho: aparelho(), agora: Date.now(), anel: a }); if (txt.length <= 30000 || !a.length) return txt; a = a.slice(Math.ceil(a.length / 10)); }
+    }
     // até 20 por hora (o número 0–19 do id, contado no aparelho)
-    function vaga(uid) {
-      var h = Math.floor(Date.now() / 3600000), c = le('lf_rel_hora') || {};
+    function vaga(uid, h) {
+      var c = le('lf_rel_hora') || {};
       if (c.h !== h) c = { h: h, n: 0 };
       if (c.n > 19) return null;
       var id = uid + '_' + h + '_' + c.n;
-      c.n++; grava('lf_rel_hora', c);
+      c.n++; guarda('lf_rel_hora', c);
       return id;
     }
-    function envia(erro, pilha) {
-      var msg = corta(erro || 'erro sem mensagem', 500);
-      if (msg === R.ult && Date.now() - R.ultT < 60000) return; // o mesmo erro repetido em seguida conta uma vez
-      R.ult = msg; R.ultT = Date.now();
-      var tela = corta((S.view || '') + (S.nvP && S.nvP.length ? ' · ' + S.nvP[S.nvP.length - 1] : ''), 60);
+    function commit(c, w) {
+      return REL_FETCH('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents:commit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok }, body: JSON.stringify({ writes: [w] })
+      });
+    }
+    // o CASO = o tipo + a mensagem + o começo da pilha: o mesmo caso na mesma hora só SOMA (vezes + 1 no documento que já foi)
+    function envia(tipo, erro, pilha) {
+      var msg = corta(erro || 'erro sem mensagem', 500), h = Math.floor(Date.now() / 3600000);
+      var chave = tipo + '|' + msg + '|' + String(pilha || '').split('\n').slice(0, 2).join(' ');
+      if (R.casos.h !== h) R.casos = { h: h };
+      var ja = R.casos[chave], meu = null;
+      if (!ja) R.casos[chave] = new Promise(function (res) { meu = res; });
+      var doc = 'projects/' + P + '/databases/(default)/documents/relatorios/';
+      var tela = corta((S.view || '') + (S.nvP && S.nvP.length ? ' · ' + S.nvP[S.nvP.length - 1] : ''), 60), acao = R.acao, pac = ja ? '' : pacote();
       R.fila = R.fila.then(function () {
         return relConta().then(function (c) {
-          var id = vaga(c.uid);
+          if (ja) return ja.then(function (id) {
+            if (id) return commit(c, { update: { name: doc + id, fields: {} }, updateMask: { fieldPaths: [] }, currentDocument: { exists: true }, updateTransforms: [{ fieldPath: 'vezes', increment: { integerValue: '1' } }] });
+          });
+          var id = vaga(c.uid, h); meu(id);
           if (!id) return;
           var s = function (v) { return { stringValue: v }; };
-          var doc = 'projects/' + P + '/databases/(default)/documents/relatorios/' + id;
-          return fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents:commit', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok },
-            body: JSON.stringify({ writes: [{
-              update: { name: doc, fields: { canal: s('teste'), v: s(corta(APP_BUILD, 20)), tela: s(tela), acao: s(R.acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), foto: { booleanValue: false } } },
-              currentDocument: { exists: false },
-              updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
-            }] })
+          return commit(c, {
+            update: { name: doc + id, fields: { canal: s(CANAL.nome), v: s(corta(APP_BUILD, 20)), tipo: s(tipo), tela: s(tela), acao: s(acao), erro: s(msg), pilha: s(corta(pilha, 4000)), aparelho: s(corta(navigator.userAgent, 120)), registro: s(pac), vezes: { integerValue: '1' }, foto: { booleanValue: false } } },
+            currentDocument: { exists: false },
+            updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]
           });
         });
-      }).catch(function () {}); // o relatório nunca derruba o app
+      }).catch(function () { if (meu) meu(null); }); // o gravador nunca derruba o app
     }
-    window.addEventListener('error', function (e) { envia(e.message || (e.error && e.error.message), e.error && e.error.stack || (e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : '')); });
-    window.addEventListener('unhandledrejection', function (e) { var r = e.reason; envia('promessa recusada: ' + (r && r.message || r), r && r.stack || ''); });
-    if (/#test/.test(location.hash)) window.__rel = { envia: envia };
+    if (/#test/.test(location.hash)) window.__rel = { envia: envia, anel: function () { return ANEL.slice(); }, pacote: pacote, travou: travou, sync: function (i, d, s) { gravSync(i, d, s); } };
   }
   relLiga();

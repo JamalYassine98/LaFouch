@@ -55,6 +55,7 @@
     renderMesa();
     renderRobo();
     renderCentral();
+    renderCaso();
     renderVoz();
     renderSalaArgus();
     saConversa(); msConversa();

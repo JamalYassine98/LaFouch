@@ -189,9 +189,27 @@
     el.innerHTML = h;
   }
   // o que o Argus e a Elia têm para a mesa hoje (dados de verdade do app; nada inventado)
+  // OS CASOS DO GRAVADOR (esboço 06/12, work/esbocos/gravador): cada erro que o app mandou sozinho, lido pelo Argus — repetidos juntos
+  // num caso, com a contagem e a causa provável. Chegam da nuvem de teste em S.argCasos (a parte da NUVEM); grave = urgente.
+  function casoLinha(c) {
+    return { t: c.titulo, s: c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde, urg: !!c.grave,
+      c: c.grave ? 'var(--bad)' : 'var(--warn)', act: 'argCaso', id: c.id };
+  }
   function mesaExtra(k) {
-    if (k === 'argus') return [{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }];
+    if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
     return [];
+  }
+  // O CASO (lugar ›, "‹ Central Stella"): o que o Argus leu do registro, em linhas de ler (⌄), e quem conserta (Chamar ›, o mesmo da Reunião)
+  function renderCaso() {
+    var el = $('v-caso');
+    if (!el || S.view !== 'caso') return;
+    var c = (S.argCasos || []).filter(function (x) { return x.id === S.casoId; })[0];
+    if (!c) { el.innerHTML = '<div class="top"><div><h1>Caso</h1></div></div>' + lfVazioHtml(ICO_D.notif, 'Caso resolvido', 'O Argus tira o caso da lista quando o erro para de aparecer.'); return; }
+    var ler = function (t, v, d) { return '<details class="ctLer"><summary class="dbS">' + t + '<b class="dbV">' + esc(v) + '</b>' + dobraSeta() + '</summary><p>' + esc(d) + '</p></details>'; };
+    el.innerHTML = '<div class="top"><div><h1>' + esc(c.titulo) + '</h1><p class="msSub">' + (c.grave ? '<span class="msUr">urgente</span> · ' : '') + 'Argus</p></div></div>' +
+      '<section class="ctCaso">' + ler('Quando', c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde, 'Última vez às ' + c.ultimo + '. ' + c.aparelhos) +
+      ler('Onde', c.onde, c.caminho) + ler('Causa provável', c.causa, c.porque) + '</section>' +
+      '<div class="lbl">Quem conserta</div><section class="nvLista"><button type="button" class="nvL ntL" data-act="reuChama" data-id="' + esc(c.quem) + '"><span class="nvTx"><b>Chamar a ' + esc(c.quem) + '</b><small>ela recebe o registro completo e faz o esboço do conserto</small></span><i aria-hidden="true">›</i></button></section>';
   }
   function renderMesa() {
     var el = $('v-mesa');

@@ -79,6 +79,7 @@
   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
   ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
   // Central Stella (dono 03/12): Pendências | Máquinas, escolha de dois lados (o desenho mora em 89-notificacoes, renderCentral)
+  ACT.argCaso = function (id) { S.casoId = id; setView('caso'); };
   ACT.ctAba = function (k) { S.ctAba = k === 'maq' ? 'maq' : 'pend'; render(); };
   // todas as conferências por assunto
   ACT.guardAbre = function () {

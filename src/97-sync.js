@@ -258,7 +258,7 @@
     }
     syncBusy = true;
     SYNC_INFO.estado = 'env';
-    var mudou = false;
+    var mudou = false, desceu = 0, subiu = 0;   // o que o ciclo fez, para o gravador de bordo (gravSync)
     syncP = syncRevogado()
       .then(function (rev) {
         if (rev) throw new Error('desconectado');
@@ -269,6 +269,7 @@
       .then(function (r) {
         // recebe primeiro, depois envia: aparelho que ficou muito tempo fora só se atualiza e não atropela ninguém
         var ap = syncAplica(S, S.syncSnap, r.ops, S.syncFeitos);
+        desceu = r.ops.length;
         S._atvRem = r.ops;
         if (ap.n) {
           mudou = true;
@@ -280,6 +281,7 @@
         S.syncSnap = d.snap;
         SYNC_INFO.aviso = d.aviso || '';
         S.syncSeq = d.seq;
+        subiu = d.ops.length;
         d.ops.forEach(function (o) {
           S.syncFeitos[o.i] = o.ts;
           S.syncOut.push(o);
@@ -307,6 +309,7 @@
         SYNC_INFO.ts = Date.now();
         SYNC_INFO.pend = (S.syncOut || []).length;
         apPoll();
+        gravSync(SYNC_INFO, desceu, subiu);
         var corte = Date.now() - 7 * 86400000;
         Object.keys(S.syncFeitos).forEach(function (k) {
           if (S.syncFeitos[k] < corte) delete S.syncFeitos[k];

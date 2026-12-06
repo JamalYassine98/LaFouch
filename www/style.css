@@ -3373,3 +3373,7 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do 
 .msAura.on{opacity:calc(.25 + var(--n,0) * .75)}
 .msAura i{position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(150,220,255,calc(var(--n,0) * .8));transform:scale(calc(1.02 + var(--n,0) * .22))}
 @media (prefers-reduced-motion:reduce){.msAura{transition:none}}
+
+/* ===== O CASO do Argus (esboço do gravador, 06/12): linhas de ler ⌄ (a família da dobra: dbS/dbV/dobraSeta) ===== */
+.ctCaso{margin-top:8px}.ctLer{border-bottom:1px solid var(--line2,var(--line));padding:13px 0}.ctLer summary{font-size:14px}
+.ctLer .dbV{font-weight:400;color:var(--sub);max-width:60%;text-align:right}.ctLer p{margin:8px 0 0;color:var(--sub);font-size:13px;line-height:1.45}

@@ -80,6 +80,7 @@
     ['mesa', 'Stella'],
     ['robo', 'Escritório'],
     ['central', 'Central Stella'],
+    ['caso', 'Caso'],
     ['voz', 'Vozes'],
     ['argus', 'Sala do Argus'],
     ['argcam', 'Olho'],
@@ -95,7 +96,7 @@
   var AO_ABRIR = {}, AO_SAIR = {};
   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
-  function semBarra(v) { return ['mesa', 'central', 'voz', 'argus', 'argcam', 'argfotos'].indexOf(v) >= 0; }
+  function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos'].indexOf(v) >= 0; }
   S.view = 'inicio';
   S.hmode = 'lista';
   S.day = '';
