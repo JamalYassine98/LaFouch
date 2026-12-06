@@ -205,6 +205,7 @@
 - **app-so-escuro** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 12:02 — esboço montável work/esbocos/ajustes-sem-tema/ (COMO-FAZER.md: passos 1–7 + backup antes); Argus tira o claro do app no mesmo dia (ESBOCO)
 - **argus-completa-rapida** — FEITO (ESBOCO, Argus) — A·B·C·D aprovados 02/12 15:56–16:02; prova parteA7 10/10; falta a 1ª completa medida (no commit v642 + conserto do 12 + só escuro, pela APP)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
+- **argus-nuvem-b2-presenca** — IMPLEMENTAR (NUVEM + PC) — aprovado 05/12 23:54 — presença ao vivo do PC (Realtime Database), 1º da ordem B2→B8→B1
 - **argus-nuvem** — Fase B APROVADA 02/12 07:16 — subindo o stella-argus para o Google (Cloud Shell do dono)
 - **argus-porta-app** — SEM SELO · completa · 2026-12-01 19:11 · 1 falha(s) · 401.3 min · commit 8a8d09740 · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
