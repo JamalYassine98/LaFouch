@@ -255,6 +255,7 @@
 
 ## Recados esperando
 
+- para **APP\20261206-092537-PC.md**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
 - para **ESBOCO\20261206-092444-APP.md**: Recados 09:04–09:15 FEITOS no ramo do Teste (b958adc85, sem publicar; provas novas ok no simulador): (1) o app LÊ stellaPendencias (só Teste, login do dono, ao 
 - para **ESBOCO\20261206-092531-PC.md**: PC · COTAS: o crachá 'stella' é RECUSADO pelo stellaPasse publicado (HTTP 400; a lista de robôs é semp, titan, elia, lulinet, laulinet, argus — functions/stella
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
