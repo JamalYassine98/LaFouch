@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "cotas: cerebro/cotas.py + a escada anotando no caderno único",
- "arquivos": [
-  "work/stella/cerebro/",
-  "work/stella/provas/prova_cerebro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796528817.7809465,
+   "r": "cotas: caderno único pronto (19/19 + cérebro 38/38); recados NUVEM (stellaCotas + stellaPendencias único) e PC"
+  },
   {
    "t": 1796528621.200434,
    "r": "B8: ação subir-mesa na automação Stella - Argus na nuvem"
@@ -41,10 +42,6 @@
   {
    "t": 1796526517.251623,
    "r": "câmeras de verdade das sessões (Reunião parte 2): aparelho de cada sessão + um crachá só; provas 6/6 ARGUS, 6/6 ESBOCO, 7/7 porta, 11/11, 10/10, 105/105"
-  },
-  {
-   "t": 1796526122.6243181,
-   "r": "B8: imagem leve da mesa pronta (sobe_mesa.sh, sem subir; contexto 121 MB, prova 11/11 de dentro dele); sobe.sh consertado (caminho quebrado desde a mudança para work/stella)"
   }
  ],
  "leu": 1796528362.8293588
