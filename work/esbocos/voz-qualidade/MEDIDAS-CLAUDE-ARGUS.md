@@ -183,3 +183,13 @@ Calibração: 30 brasileiros × 28 portugueses do Common Voice, 6 falas cada; pa
 - "a" final 0,32 ✗ · "e" inicial 0,32 ✗ · "e" final 0,41 ✗  (os brasileiros soam "Portugal" nelas para este ouvido — por isso a régua errou)
 Conclusão: palavra por palavra, com este ouvido de sons, só o tʃ é confiável; longe dos 99%. Próximo: um ouvido de SOTAQUE da frase
 inteira aprendido com centenas de nativos (BR × PT), e as regras boas (tʃ, dʒ) só para apontar a palavra.
+
+## EXAME DE AUDIÇÃO (06/12 16:40) — medir/exame_ouvido.py · juiz_wik.py
+O ouvido de sons (wav2vec2-xlsr-53-espeak) NÃO estava surdo: as hipóteses das minhas regras é que eram ruins. Com as formas REAIS de cada
+região do Wikcionário, nos nativos do Common Voice (~12 pessoas por lado, 6 falas):
+- S: s × ʃ no fim da sílaba (paulista/sul/neutro × carioca): 0,96 ✓   · R: r do fim da sílaba (paulista ɾ × carioca ʁ/χ/h): 0,98 ✓
+- T: tʃ × t (Brasil × Portugal): 0,58 ✗   · E: i × ɨ final (Brasil × Portugal): 0,64 ✗   (lv-60 não coube no disco; fica para o PC)
+Juiz só com os contrastes aprovados e o NEUTRO = forma São Paulo (r tepe) senão Brasil (s sem chiado):
+- frase 1: ANTES "está" chiado (Rio/Portugal) → DEPOIS limpo  = o "exta" que o dono ouviu ✓ (sem alarme falso nas outras palavras).
+- frases 2 e 3: nada nos contrastes S/R — o que o dono ouviu lá ("já sei a causa", a frase 3) é de vogais/melodia, que o ouvido ainda não ouve direito.
+Se juntar os fracos (T, E, palavras curtas), aparecem alarmes falsos ("senhor", "bom", "e" = Portugal) — por isso ficam de fora até passarem no exame.
