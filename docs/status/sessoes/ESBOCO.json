@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboços: trava das cotas · câmera de cada sessão · arrumação mesa-compartilhada",
- "arquivos": [],
+ "agora": "câmeras de verdade das sessões (Reunião parte 2): o aparelho de cada sessão",
+ "arquivos": [
+  "work/stella/robos/argus/maos/aparelho.py",
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/setor_app/ao_vivo.py",
+  "tools/mesa.py"
+ ],
  "ultimas": [
   {
    "t": 1796526122.6243181,

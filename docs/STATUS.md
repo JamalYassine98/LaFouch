@@ -20,7 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | esboços: trava das cotas · câmera de cada sessão · arrumação mesa-compartilhada | — |
+| ESBOCO | câmeras de verdade das sessões (Reunião parte 2): o aparelho de cada sessão | work/stella/robos/argus/maos/aparelho.py, work/stella/central/vigia.py, work/stella/robos/argus/setor_app/ao_vivo.py, tools/mesa.py |
 | NUVEM | B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect) | tools/regras-teste.py |
 
 ## Fila
