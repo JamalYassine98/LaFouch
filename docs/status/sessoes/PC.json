@@ -1,7 +1,9 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "cotas no plantão (crachá do argus) + régua de qualidade da voz (voz-qualidade/PROMPT-PC.md)",
+ "arquivos": [
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1796559946.3972018,
@@ -44,5 +46,5 @@
    "r": "cérebro da Stella (só conferir): Ollama 0.40.20 responde, só qwen3-vl:8b (5,8 GB); Groq responde com a chave do Windows, 11 modelos, só qwen/qwen3.8-27b aceita imagem; rodada do Argus 1728-app-m1 intocada"
   }
  ],
- "leu": 1796559535.0424752
+ "leu": 1796562730.5122461
 }
