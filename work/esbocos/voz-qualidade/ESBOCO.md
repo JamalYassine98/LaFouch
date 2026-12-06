@@ -32,7 +32,11 @@ um lugar só; nenhum robô tem régua própria. Duas camadas e um caderno:
    velocidade dela) — nunca Hz absolutos: a voz do Claude MUDA toda hora (língua, modo, voz escolhida; dono 11:05) e os robôs são
    graves e agudos. Cada gravação do Claude entra como uma VOZ SEPARADA; a régua guarda o que se repete em todas (isso é a
    qualidade) e aprende a não cobrar o que muda (o timbre). Quanto mais vozes diferentes do Claude, melhor.
-2. IDENTIDADE (uma FICHA por robô, no lugar da identidade dele): o timbre de origem, o tom médio, a faixa de velocidade e a energia
+2. IDENTIDADE — mora na FICHA de cada robô, NÃO na régua (dono 06/12 11:11–11:12: "a voz de cada um deveria ser para a ficha de cada um"):
+   work/stella/robos/<robô>/identidade/voz/ = o áudio de origem do timbre + ficha_voz.json (tom médio, faixa de velocidade, energia,
+   línguas, a aprovação do dono). A RÉGUA só MEDE e JULGA (e aprende no caderno da Stella); para conferir "soa como ele" ela LÊ a ficha.
+   Hoje o argus.wav está DENTRO da ferramenta (ferramentas/voz/verdade/vozes) — muda para robos/argus/identidade/voz/ no dia da
+   arrumação, com backup antes (regra 8); cada robô ganha a mesma pasta. Antes era: o timbre de origem, o tom médio, a faixa de velocidade e a energia
    (Argus grave e calmo; Lulinet e Laulinet mais leves e rápidas — atendem cliente; …). A régua confere que a voz soa como ELA e nunca
    escorrega para a de outro robô (distância de timbre entre as seis).
 3. O CADERNO DA STELLA (o mesmo do cérebro): cada "bom/ruim" do dono vira LIÇÃO com o áudio, a medida e o veredito — a régua aprende
