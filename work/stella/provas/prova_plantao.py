@@ -385,6 +385,56 @@ if S:
     except ValueError: vazio = True
     caso('21 conversa sem texto é recusada', vazio)
     caso('21 conversando, a ponte olha a cada 3 s; parada, a cada 15 s', PS.espera() == 3 and (PS.CONVERSANDO.__setitem__(0, 0) or PS.espera() == 15))
+    # 23 · B8 TROCA DA MESA (dono 05/12 23:54): a nuvem está na mesa → o PC espera ela sair e entra calado, seguindo de onde ela parou
+    class SalaTroca(SalaFalsa):
+        def __init__(s, msgs): SalaFalsa.__init__(s); s.msgs = msgs
+    falou = [{'de': 'dono', 'texto': 'oi', 'em': '2026-12-05T18:00:00.000Z'}, {'sessao': 'ARGUS', 'texto': 'Boa noite, senhor.', 'em': '2026-12-05T18:00:02.000Z'},
+             {'de': 'dono', 'texto': 'e agora?', 'em': '2026-12-05T18:00:05.000Z'}]
+    caso('23 respondido_ate = a última mensagem do dono já respondida', V.respondido_ate(SalaTroca(falou)) == '2026-12-05T18:00:00.000Z')
+    na_mesa, esperas, rodou, abriu = [True, True, False], [], [], []
+    def abre_t(c): abriu.append(c); return SalaTroca(falou)
+    th = V.liga('654321', time.time() + 600, CX6, log=lambda t: None, nuvem=lambda: na_mesa.pop(0) if len(na_mesa) > 1 else na_mesa[0],
+                abre=abre_t, roda=lambda S, CX, log, vence, **k: rodou.append(k), dorme=lambda s: esperas.append(s))
+    th.join(5)
+    caso('23 com a nuvem na mesa o PC não abre a sala antes de ela sair', len(esperas) >= 1 and abriu == ['654321'])
+    caso('23 o PC entra calado e segue de onde a nuvem parou', rodou == [{'abertura': None, 'desde': '2026-12-05T18:00:00.000Z'}])
+    rodou.clear()
+    V.liga('654322', time.time() + 600, CX6, log=lambda t: None, nuvem=lambda: False, abre=lambda c: SalaTroca([{'de': 'dono', 'texto': 'oi', 'em': '2026-12-05T18:00:00.000Z'}]),
+           roda=lambda S, CX, log, vence, **k: rodou.append(k), dorme=lambda s: None).join(5)
+    caso('23 sala nova (o Argus nunca falou): entra com a saudação de sempre', rodou == [{}])
+    rodou.clear(); abriu.clear(); vence_ja = [time.time() + 0.2]
+    V.liga('654323', vence_ja[0], CX6, log=lambda t: None, nuvem=lambda: True, abre=abre_t, roda=lambda S, CX, log, vence, **k: rodou.append(k),
+           dorme=lambda s: time.sleep(0.05)).join(5)
+    caso('23 a sala venceu com a nuvem ainda lá: o PC não entra', rodou == [] and abriu == [])
+    try: V.liga('654324', time.time() + 600, CX6, log=lambda t: None, nuvem=lambda: False, abre=lambda c: (_ for _ in ()).throw(SystemExit('sala: 404'))); erro = None
+    except SystemExit as e: erro = str(e)
+    caso('23 sem a nuvem, erro ao abrir a sala volta no pedido (como antes)', erro == 'sala: 404')
+    # 23 · B2 PRESENÇA AO VIVO: um Node só (mesmo depois do reload), o crachá novo só quando muda, e a nuvem lida da linha dele
+    class Tubo:
+        def __init__(s): s.linhas = []
+        def write(s, t): s.linhas.append(json.loads(t))
+        def flush(s): pass
+    class NodeFalso:
+        def __init__(s, linhas): s.stdin = Tubo(); s.stdout = iter(linhas); s.morto = None
+        def poll(s): return s.morto
+    nascidos, logs = [], []
+    def inicia(cmd, **k): nascidos.append(cmd); return NodeFalso(['{"presente": true}\n', '{"nuvem": true}\n', '{"erro": "marcar: x"}\n', '{"erro": "marcar: x"}\n'])
+    PS._TOK.pop('_presenca', None)
+    PS.presenca(logs.append, 'passe-1', inicia=inicia); time.sleep(0.2)
+    P = PS._pres(); n1 = P['proc']
+    caso('23 presença: o Node do PC marca argus/pc e recebe o crachá', nascidos and nascidos[0][-2:] == ['argus', 'pc'] and n1.stdin.linhas == [{'token': 'passe-1'}])
+    caso('23 presença: depois do fim da linha (Node fechou) nuvem e presente voltam a falso', P['nuvem'] is False and P['presente'] is False)
+    caso('23 presença: cada erro vai ao registro uma vez só', sum('marcar: x' in l for l in logs) == 1)
+    guarda = dict(PS._TOK); importlib.reload(PS); PS._TOK.update(guarda)
+    PS.presenca(logs.append, 'passe-1', inicia=inicia)
+    caso('23 presença: depois do reload, o mesmo Node, sem crachá repetido', len(nascidos) == 1 and n1.stdin.linhas == [{'token': 'passe-1'}])
+    PS.presenca(logs.append, 'passe-2', inicia=inicia)
+    caso('23 presença: crachá novo vai ao mesmo Node', len(nascidos) == 1 and n1.stdin.linhas[-1] == {'token': 'passe-2'})
+    n1.morto = 1; PS.presenca(logs.append, 'passe-2', inicia=inicia)
+    caso('23 presença: o Node morreu → nasce outro e recebe o crachá', len(nascidos) == 2 and PS._pres()['proc'].stdin.linhas == [{'token': 'passe-2'}])
+    P = PS._pres(); P['nuvem'] = True
+    caso('23 nuvem_na_mesa lê o que o Node viu', PS.nuvem_na_mesa() is True and (P.__setitem__('nuvem', False) or PS.nuvem_na_mesa() is False))
+    PS._TOK.pop('_presenca', None)
 
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)
