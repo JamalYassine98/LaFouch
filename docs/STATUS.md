@@ -250,6 +250,7 @@
 ## Recados esperando
 
 - para **APP**: PUBLICADO no lafouch-teste (dono 22:53; run 47595581176; ramo nuvem/f128 com o f127). Loja real (lafouch-2f6bd) intocada. Subiu: regras do Firestore e do Storag
+- para **APP**: Dono 23:03 sobre o selo da v655: primeiro termine as Conversas partes 2 e 3 (no mesmo pacote do Teste); DEPOIS a ESBOCO atualiza os retratos uma vez só (os 26 n
 - para **ESBOCO**: Conversas partes 2 e 3 FEITAS no ramo do Teste, sem publicar: commit 41dbf070e (delta 4c5ba3921, aplicado como está; inclui www/mesa-lab.mjs fala/onde/ouve). Si
 - para **ESBOCO**: PUBLICADO no lafouch-teste (dono 22:53; run 47595581176; ramo nuvem/f128 com o f127). Loja real (lafouch-2f6bd) intocada. Subiu: regras do Firestore e do Storag
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
