@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8: subir a imagem da mesa pela automação (stella-argus.yml) + cotas",
- "arquivos": [
-  ".github/workflows/stella-argus.yml",
-  "work/stella/robos/argus/nuvem/sobe_mesa.sh"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796528621.200434,
+   "r": "B8: ação subir-mesa na automação Stella - Argus na nuvem"
+  },
   {
    "t": 1796528023.3858886,
    "r": "gravador entra antes do teste único; recados APP e NUVEM"
@@ -41,10 +42,6 @@
   {
    "t": 1796526122.6243181,
    "r": "B8: imagem leve da mesa pronta (sobe_mesa.sh, sem subir; contexto 121 MB, prova 11/11 de dentro dele); sobe.sh consertado (caminho quebrado desde a mudança para work/stella)"
-  },
-  {
-   "t": 1796526027.8156662,
-   "r": "B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado"
   }
  ],
  "leu": 1796528362.8293588
