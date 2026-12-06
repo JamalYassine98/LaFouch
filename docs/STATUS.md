@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
+| ESBOCO | escada oficial aprovada (guardar) | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
