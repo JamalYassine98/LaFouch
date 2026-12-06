@@ -1,4 +1,4 @@
-# ESBOCO 05/12 21:1x — COPIAR CHAMADO (dono 21:08: o acordar sozinho foi encerrado; quem chama é o dono). Na câmera de quem foi
+# ESBOCO 05/12 21:2x — CHAMAR › (era COPIAR CHAMADO 21:1x) (dono 21:08: o acordar sozinho foi encerrado; quem chama é o dono). Na câmera de quem foi
 # marcado e ainda não chegou: "Copiar chamado" → o dono cola na conversa daquela sessão; ela entra com a própria chave.
 # HOJE = o patch aprovado (antes desta mudança, /tmp/reu_patch_antes.patch) × PROPOSTA = o mudanca.patch novo.
 import sys, os, json
@@ -12,7 +12,7 @@ BASE = open(D + '/base.txt').read().strip()
 H = esboco._monta('/tmp/argus_reu5_hoje', BASE, sys.argv[1] if len(sys.argv) > 1 else '/tmp/reu_patch_antes.patch'); P = esboco.prepara('reuniao', BASE)
 esboco.serve(H, 8891); esboco.serve(P, 8892)
 W, Hh, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]
-CHEGA = {'ate': '21:40', 'chama': ['ARGUS', 'APP', 'ESBOCO', 'NUVEM'], 'quem': {
+CHEGA = {'ate': '21:40', 'chama': ['ARGUS', 'APP', 'ESBOCO', 'NUVEM', 'PC'], 'quem': {
     'ARGUS': {'faz': 'chegou', 'tela': 'Início', 'foto': 'reu-cam/argus.jpg', 'ponteiro': {'x': 50, 'y': 40}}}}
 def abre(pw, porta):
     b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
@@ -21,6 +21,9 @@ def abre(pw, porta):
     c.add_init_script("if(!navigator.clipboard){let T='';Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{T=t;return Promise.resolve()},readText:()=>Promise.resolve(T)}})}")
     c.route('**/firestore.googleapis.com/**', lambda r: r.fulfill(status=404, body=''))
     c.route('**/esboco.json', lambda r: r.fulfill(status=404, body=''))
+    # a lista dos endereços (o status monta das assinaturas): APP e NUVEM conhecidos; ESBOCO de propósito sem (só copia)
+    c.route('**/sessoes.json', lambda r: r.fulfill(json={'APP': 'https://claude.ai/code/session_01Vj5GPTfG5eDogMGwkzQs1t', 'NUVEM': 'https://claude.ai/code/session_01NUVEMexemplo', 'PC': 'javascript:alert(1)'}))
+    c.add_init_script("window.__abriu=[];window.open=u=>{window.__abriu.push(u);return null}")
     c.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
     pg = c.new_page(); base = 'http://lafouch-teste:%d/' % porta
     d = loja.cenario('normal'); pg.goto(base + 'version.json'); pg.evaluate(loja.POE, [loja.CHAVE, d['ls'], d['big']])
@@ -34,10 +37,11 @@ with sync_playwright() as pw:
         b, pg = abre(pw, porta); E = []; pg.on('pageerror', lambda e: E.append(str(e)))
         pg.evaluate("t=>window.__LF.setView(t)", 'reuniao'); pg.wait_for_timeout(1200)
         pg.evaluate("o=>window.__reuEsboco(o)", CHEGA); pg.wait_for_timeout(900)
-        r = {'botoes': pg.evaluate("()=>[...document.querySelectorAll('.reuCopia')].map(b=>{const q=b.getBoundingClientRect();return [b.dataset.id,Math.round(q.width),Math.round(q.height),getComputedStyle(b).opacity]})")}
+        r = {'botoes': pg.evaluate("()=>[...document.querySelectorAll('.reuChama')].map(b=>{const q=b.getBoundingClientRect();return [b.dataset.id,b.textContent,Math.round(q.width),Math.round(q.height),getComputedStyle(b).opacity]})")}
         if copia:
-            pg.click('.reuCopia[data-id=APP]'); pg.wait_for_timeout(700)
+            pg.click('.reuChama[data-id=APP]'); pg.wait_for_timeout(700)
             r['copiado'] = pg.evaluate("()=>navigator.clipboard.readText()")
+            r['abriu'] = pg.evaluate("()=>window.__abriu")
             r['aviso'] = pg.evaluate("()=>{const t=document.getElementById('lfToast');return t?t.textContent:''}")
         r['erros'] = E; out[nome] = r
         pg.screenshot(path=OUT + '/%s.png' % nome); b.close()
@@ -46,6 +50,6 @@ ims = [Image.open(OUT + '/%s.png' % f).convert('RGB') for f in CEN]
 w, h = ims[0].size; g = 40; top = 90
 fol = Image.new('RGB', (len(ims) * w + (len(ims) + 1) * g, h + top + g), (28, 28, 32)); dr = ImageDraw.Draw(fol)
 fn = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 40)
-for i, (im, t) in enumerate(zip(ims, ['HOJE · chamando…', 'PROPOSTA · Copiar chamado', 'Tocou no do APP'])):
+for i, (im, t) in enumerate(zip(ims, ['HOJE · chamando…', 'PROPOSTA · Chamar ›', 'Tocou no do APP'])):
     x = g + i * (w + g); fol.paste(im, (x, top)); dr.text((x, 24), t, fill=(240, 240, 240), font=fn)
-fol.save(D + '/esboco_copiar_chamado.jpg', quality=85)
+fol.save(D + '/esboco_chamar.jpg', quality=85)

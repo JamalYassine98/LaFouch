@@ -135,10 +135,10 @@ index 1a1e80c7e..df8874db5 100644
    function ajOrdem() {
 diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
 new file mode 100644
-index 000000000..acda5d8e9
+index 000000000..6c1fdea3f
 --- /dev/null
 +++ b/src/97-reuniao-teste.js
-@@ -0,0 +1,181 @@
+@@ -0,0 +1,189 @@
 +  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
 +  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
 +  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
@@ -170,6 +170,8 @@ index 000000000..acda5d8e9
 +  function reuCarrega() {
 +    if (!reuTeste() || REU.lista) return;
 +    REU.lista = [];
++    fetch(CANAL.atualiza + 'sessoes.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
++      .then(function (e) { if (e && typeof e === 'object') { REU.ender = e; render(); } }).catch(function () {});
 +    fetch(CANAL.atualiza + 'esbocos/lista.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; })
 +      .then(function (l) { REU.lista = Array.isArray(l) ? l : []; render(); }).catch(function () {});
 +    // o próprio endereço é um esboço? (o GitHub põe esboco.json ao lado do app do esboço)
@@ -188,10 +190,12 @@ index 000000000..acda5d8e9
 +    return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
 +  }
 +  function reuCamHtml(p) {
-+    // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado): "Copiar chamado" → ele cola na
-+    // conversa da sessão; ela entra sozinha com a PRÓPRIA chave (tools/mesa.py). O texto não leva código nenhum.
-+    if (p.vem) return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
-+      '<button type="button" class="mini reuCopia" data-act="reuCopia" data-id="' + p.id + '">Copiar chamado</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
++    // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado; 21:18 "gera MUITA eficiência"):
++    // "Chamar ›" copia o chamado e abre a CONVERSA da sessão no Claude (o endereço mais novo dela, REU.ender); ele cola e envia; ela
++    // entra sozinha com a PRÓPRIA chave (tools/mesa.py). Sem endereço conhecido: "Copiar chamado" (só copia). O texto não leva código.
++    if (p.vem) { var u = reuEndereco(p.id);
++      return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
++        '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">' + (u ? 'Chamar ›' : 'Copiar chamado') + '</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>'; }
 +    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
 +      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span>' +
 +      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
@@ -204,7 +208,7 @@ index 000000000..acda5d8e9
 +      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span></div>';
 +    h += REU.sala
 +      ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
-+      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: copie o chamado de cada um e cole na conversa dele; quem chega senta aqui com a sua tela.') +
++      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: chame cada um pela câmera dele; quem chega senta aqui com a sua tela.') +
 +        '<div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
 +    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
 +      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
@@ -224,7 +228,7 @@ index 000000000..acda5d8e9
 +  ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
 +  // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
 +  // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
-+  // entrar quem foi marcado). Quem chama é o DONO ("Copiar chamado" em cada câmera, 05/12 20:56); o dono não vê nem copia código nenhum.
++  // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
 +  ACT.reuAbre = function () {
 +    var marca = (S.reuQuem || REU_CHAMAVEIS).slice();
 +    lfJanela({ titulo: 'Abrir mesa', cls: 'tvJn reuJn', monta: function (c, api) {
@@ -248,9 +252,13 @@ index 000000000..acda5d8e9
 +    var c = REU_CADEIRAS.filter(function (x) { return x[0] === id; })[0];
 +    return 'Mesa aberta até ' + ((REU.sala && REU.sala.ate) || '') + ' — ' + (c ? c[1] : id) + ', entre na mesa.';
 +  }
-+  ACT.reuCopia = function (id) {
++  // o endereço mais novo da conversa de cada sessão: a lista que o status monta das assinaturas dos commits (a sessão que renasce
++  // assina com o endereço novo no 1º commit — o dono não faz nada). Só endereços da conversa do Claude passam.
++  function reuEndereco(id) { var u = REU.ender && REU.ender[id]; return typeof u === 'string' && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9]+$/.test(u) ? u : ''; }
++  ACT.reuChama = function (id) {
 +    if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return;
-+    var ok = function () { lfToast('Copiado · cole na conversa do ' + id, 'ok'); };
++    var u = reuEndereco(id);
++    var ok = function () { lfToast(u ? 'Chamado copiado · cole e envie' : 'Copiado · cole na conversa do ' + id, 'ok'); if (u) window.open(u, '_blank'); };
 +    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reuChamado(id)).then(ok, ok); else ok();
 +  };
 +  ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
@@ -679,7 +687,7 @@ index 297488c6a..aeea3d17a 100644
    <div id="v-desp" class="view"></div>
    <div id="v-fx" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..ac92303fe 100644
+index 63f6bbe87..99736b1d4 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3142,7 +3142,8 @@ p.cpE{margin:0 0 8px;font-size:14px}
@@ -771,7 +779,7 @@ index 63f6bbe87..ac92303fe 100644
 +.saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
 +.saMon.reuCam .saEt i,.saMon.reuMini .saEt i{background:var(--ok)}
 +.saMon.reuCam.vem{border-color:var(--line)}.saMon.reuCam.vem .saLivre,.saMon.reuCam.vem .saEt{opacity:.55}.saMon.reuCam.vem .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
-+.saMon.reuCam.vem .saTela{align-content:center;gap:16px}.reuCopia{min-height:44px}
++.saMon.reuCam.vem .saTela{align-content:center;gap:16px}.reuChama{min-height:44px}
 +.reuPorta{gap:8px;align-items:stretch;margin:24px 0}.reuFecha{display:block;margin:24px auto 0}
 +.reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
 +.reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
