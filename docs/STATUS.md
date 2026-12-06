@@ -254,10 +254,6 @@
 
 ## Recados esperando
 
-- para **APP**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
-- para **APP**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
-- para **APP**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
-- para **APP**: RETRATOS PRONTOS no main (06/12 ~11:0x, feitos sobre b958adc85): (1) os toques das 25 telas antigas atualizados — cada mudança explicada por uma aprovação (sino
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
