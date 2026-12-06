@@ -140,3 +140,11 @@ Dono: as amostras esboco-sotaque-1 (timbre = argus.wav) "ficaram robóticas". Ve
   micro-tom 0,45 × 0,35 · ruído 10,7 × 6,5 · HNR 9,4 × 11,8. Cada troca para o argus.wav herda o robô.
 - Teste esboco-sotaque-2: mesmas falas com o timbre tirado da gravação REAL (paraguaio-b0be.wav). Desvio médio do nativo original:
   micro-tom +0,062 → +0,040 · ruído +2,75 → +1,67 · ritmo −0,044 → −0,008. Mais perto do humano em 3 de 4 medidas (HNR igual).
+
+## Referências limpas (06/12 14:30) — dono: "essas vozes são péssimas referências"
+O dono tinha razão: o NISQA (modelo geral, nisqa.tar) é o PORTEIRO das referências. Nota média por pessoa (homens):
+Common Voice PT 2,9 (7 de 62 ≥4) · MLS PT 3,6 (7/20) · CML-TTS PT (audiolivro curado, CC BY 4.0) 4,05 (5/10) ·
+Google Colômbia (estúdio, CC BY-SA) 4,61 (15/17) · Common Voice "Paraguai" (rio-platense sem sh) 3,17 (10/61).
+O paraguaio-b0be (origem do timbre do Argus) é o MELHOR paraguaio: 4,94.
+Pedido esboco-sotaque-3 (troca para argus.wav), só nota ≥4,5: BR CML 5417 · 8655 · 12710 · PY b0be1eb2 · 1f914d56 · 8f83c6cc · CO 4310 · 1523.
+Faltam BR com região marcada E limpos (os audiolivros não dizem a região).
