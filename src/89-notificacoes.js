@@ -195,6 +195,28 @@
     return { t: c.titulo, s: c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde, urg: !!c.grave,
       c: c.grave ? 'var(--bad)' : 'var(--warn)', act: 'argCaso', id: c.id };
   }
+  // OS CASOS NA NUVEM (ESBOCO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
+  // único dos avisos dos robôs (robo, titulo, sub, grave, vezes/desde/ultimo, onde, caminho, causa, porque, aparelhos, quem). O app lê
+  // como a Sala lê o stellaArgus (89b): só no canal com a Central (a nuvem de teste) e com o login do dono, ao abrir a Stella, a
+  // Central, um escritório ou um caso e a cada 30 s enquanto alguma delas está aberta. robo 'argus' → S.argCasos. Nada é inventado:
+  // sem login ou sem nuvem, a lista fica como estava.
+  // (o AO_ABRIR roda antes de o S.view mudar: a primeira leitura espera a tela trocar)
+  var PD_TELAS = ['mesa', 'central', 'robo', 'caso'], PD_VIVO = { t: 0, ultimo: '' };
+  function pdLe() {
+    if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+    nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
+      var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
+        .filter(function (o) { return o.robo === 'argus'; })
+        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes; });
+      var txt = JSON.stringify(casos);
+      if (txt === PD_VIVO.ultimo) return;
+      PD_VIVO.ultimo = txt; S.argCasos = casos;
+      if (PD_TELAS.indexOf(S.view) >= 0) render();
+    }, function () {});
+  }
+  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); }
+  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } }
+  PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
   function mesaExtra(k) {
     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
     return [];

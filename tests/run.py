@@ -2453,6 +2453,57 @@ async def main():
             total += 1
             print(('  ok  ' if rel_ok else ' FALHA ') + 'gravador de bordo: nos dois canais o erro grave vai à nuvem de TESTE (nunca a loja) com o registro, no máximo 20 por hora, o mesmo caso só soma; o toque sem texto')
             if not rel_ok: falhas.append('gravador de bordo'); print('        veio', rel_veio)
+            # 06/12 (ESBOCO 09:04) · OS CASOS NA NUVEM: no Teste, com o login do dono, abrir a Central lê stellaPendencias e os casos do
+            # Argus (robo 'argus') viram linhas na Central e a tela do caso; o oficial nunca lê (a Central é só do Teste)
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            pd_res = {}
+            for host in ('lafouch-teste', 'localhost'):
+                ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block'); lidos = []
+                caso = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/caso-abc', 'fields': {k: {'stringValue': v} for k, v in
+                        {'robo': 'argus', 'titulo': 'Venda não salvou', 'sub': '3 vezes desde 10:02', 'vezes': '3', 'desde': '10:02', 'ultimo': '10:40', 'onde': 'Vender', 'caminho': 'x', 'causa': 'c', 'porque': 'p', 'aparelhos': 'a', 'quem': 'APP'}.items()}}
+                caso['fields']['grave'] = {'booleanValue': True}
+                cota = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/cota-x', 'fields': {'robo': {'stringValue': 'stella'}, 'titulo': {'stringValue': 'Cota'}}}
+                async def pega(route, *_, lidos=lidos):
+                    u = route.request.url
+                    if 'securetoken' in u: return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'id_token': 'tok', 'refresh_token': 'rt'}))
+                    if '/documents/stellaPendencias' in u: lidos.append(u); return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'documents': [caso, cota]}))
+                    await route.fulfill(status=200, content_type='application/json', body='{}')
+                await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), pega)
+                await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+                pr = await ctx_r.new_page(); er4 = []; pr.on('pageerror', lambda e: er4.append(str(e)))
+                await pr.goto('http://%s:%d/index.html#test' % (host, PORTA)); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
+                await pr.evaluate("() => { const L = window.__LF; L.S.nuvem.rt = 'rt0'; L.ACT.view('central'); }"); await pr.wait_for_timeout(1200)
+                pd_res[host] = (len(lidos), await pr.evaluate("() => [(window.__LF.S.argCasos || []).map(c => c.id + ':' + c.vezes).join(','), !!document.querySelector('#v-central [data-act=argCaso][data-id=caso-abc]')]"), er4[:2])
+                await ctx_r.close()
+            await bt.close()
+            pd_ok = pd_res['lafouch-teste'][0] >= 1 and pd_res['lafouch-teste'][1] == ['caso-abc:3', True] and pd_res['localhost'][0] == 0 and not pd_res['lafouch-teste'][2]
+            total += 1
+            print(('  ok  ' if pd_ok else ' FALHA ') + 'casos na nuvem: no Teste a Central lê stellaPendencias (só os do Argus viram casos, com a contagem); o oficial não lê')
+            if not pd_ok: falhas.append('casos na nuvem'); print('        veio', pd_res)
+
+            # 06/12 (ESBOCO 09:12) · O SINO POR CIMA: as Notificações ficam por cima do lugar onde se estava — o voltar do aparelho e o
+            # sino de novo voltam a ele (da Reunião ia para o Início); o nome do sino é "Notificações" (o título da tela, regra 17)
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            sn_res = {}
+            for nome, ida, volta in (('reuniao', 'reuniao', 'aparelho'), ('ajustes', 'ajustes', 'sino'), ('ajustes2', 'ajustes', 'aparelho')):
+                pr = await ctx_r.new_page()
+                await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(500)
+                await pr.evaluate("v => window.__LF.ACT.view(v)", ida); await pr.wait_for_timeout(400)
+                await pr.click('#sino'); await pr.wait_for_timeout(500); v1 = await pr.evaluate("() => window.__LF.S.view")
+                if volta == 'aparelho': await pr.go_back()
+                else: await pr.click('#sino')
+                await pr.wait_for_timeout(700)
+                sn_res[nome] = (v1, await pr.evaluate("() => window.__LF.S.view"), await pr.get_attribute('#sino', 'aria-label'))
+                await pr.close()
+            await ctx_r.close(); await bt.close()
+            sn_ok = sn_res == {'reuniao': ('notif', 'reuniao', 'Notificações'), 'ajustes': ('notif', 'ajustes', 'Notificações'), 'ajustes2': ('notif', 'ajustes', 'Notificações')}
+            total += 1
+            print(('  ok  ' if sn_ok else ' FALHA ') + 'o sino por cima: das Notificações, o voltar do aparelho e o sino de novo voltam ao lugar de onde se veio; o nome do sino é Notificações')
+            if not sn_ok: falhas.append('sino por cima'); print('        veio', sn_res)
+
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
             # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).

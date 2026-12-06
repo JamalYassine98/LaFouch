@@ -83,11 +83,8 @@
       else fotosFila();
     },
     view: function (id) {
-      // sino: tocar de novo volta para a tela onde o dono estava antes de abrir as notificações
-      if (id === 'notif') {
-        if (S.view === 'notif') return setView(S.viewAntesNotif && S.viewAntesNotif !== 'notif' ? S.viewAntesNotif : 'inicio');
-        S.viewAntesNotif = S.view;
-      }
+      // sino: tocar de novo nas Notificações = voltar (o mesmo passo do "‹" e do voltar do aparelho, src/99c-navegacao-s435.js)
+      if (id === 'notif' && S.view === 'notif') return ACT.nvVolta();
       setView(id);
     },
     per: function (id) {

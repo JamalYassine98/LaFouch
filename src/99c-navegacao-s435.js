@@ -65,6 +65,7 @@
     // volta uma tela na pilha (versalete, título pequeno, arrastar, voltar do Android)
     function nvVolta() {
       var P = S.nvP;
+      if (S.view === 'notif' && S.nvNotifDe && S.nvNotifDe.length) { P = S.nvNotifDe.concat('notif'); S.nvNotifDe = null; }
       if (P.length < 2) {
         S.nvP = [];
         window.__navVolta = true;
@@ -93,7 +94,10 @@
     function nvPilha() {
       var k = nvChave(), P = S.nvP, m = S._nvModo;
       S._nvModo = 0;
-      if (k === 'inicio' || k === 'notif') { S.nvP = []; return; }
+      // as Notificações (o sino) ficam POR CIMA do lugar onde se estava: guardam a pilha de lá para o voltar (e o sino de novo) voltarem
+      // ao mesmo lugar (ESBOCO 06/12: da Reunião, o voltar ia para o Início)
+      if (k === 'notif') { if (P.length) S.nvNotifDe = P.slice(); S.nvP = []; return; }
+      if (k === 'inicio') { S.nvP = []; S.nvNotifDe = null; return; }
       if (P[P.length - 1] === k) return;
       var i = P.indexOf(k);
       if (i >= 0) { P.length = i + 1; return; }

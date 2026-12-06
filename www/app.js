@@ -22833,6 +22833,28 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     return { t: c.titulo, s: c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde, urg: !!c.grave,
       c: c.grave ? 'var(--bad)' : 'var(--warn)', act: 'argCaso', id: c.id };
   }
+  // OS CASOS NA NUVEM (ESBOCO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
+  // único dos avisos dos robôs (robo, titulo, sub, grave, vezes/desde/ultimo, onde, caminho, causa, porque, aparelhos, quem). O app lê
+  // como a Sala lê o stellaArgus (89b): só no canal com a Central (a nuvem de teste) e com o login do dono, ao abrir a Stella, a
+  // Central, um escritório ou um caso e a cada 30 s enquanto alguma delas está aberta. robo 'argus' → S.argCasos. Nada é inventado:
+  // sem login ou sem nuvem, a lista fica como estava.
+  // (o AO_ABRIR roda antes de o S.view mudar: a primeira leitura espera a tela trocar)
+  var PD_TELAS = ['mesa', 'central', 'robo', 'caso'], PD_VIVO = { t: 0, ultimo: '' };
+  function pdLe() {
+    if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+    nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
+      var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
+        .filter(function (o) { return o.robo === 'argus'; })
+        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes; });
+      var txt = JSON.stringify(casos);
+      if (txt === PD_VIVO.ultimo) return;
+      PD_VIVO.ultimo = txt; S.argCasos = casos;
+      if (PD_TELAS.indexOf(S.view) >= 0) render();
+    }, function () {});
+  }
+  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); }
+  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } }
+  PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
   function mesaExtra(k) {
     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
     return [];
@@ -24631,11 +24653,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       else fotosFila();
     },
     view: function (id) {
-      // sino: tocar de novo volta para a tela onde o dono estava antes de abrir as notificações
-      if (id === 'notif') {
-        if (S.view === 'notif') return setView(S.viewAntesNotif && S.viewAntesNotif !== 'notif' ? S.viewAntesNotif : 'inicio');
-        S.viewAntesNotif = S.view;
-      }
+      // sino: tocar de novo nas Notificações = voltar (o mesmo passo do "‹" e do voltar do aparelho, src/99c-navegacao-s435.js)
+      if (id === 'notif' && S.view === 'notif') return ACT.nvVolta();
       setView(id);
     },
     per: function (id) {
@@ -30289,7 +30308,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     ['ata', 'Atacado', 'Loja › Atacado', 'atacado lojista revenda mayorista'],
     ['mkt', 'Marketing', 'Início › Marketing', 'divulgar video post instagram'],
     ['est', 'Estúdio de fotos', 'Início › Estúdio', 'foto fundo branco camera 360'],
-    ['notif', 'Pendências', 'Sino', 'aviso avisos notificacao alerta pendencia'],
+    ['notif', 'Notificações', 'Sino', 'aviso avisos notificacao alerta pendencia pendencias'],
     ['ajustes', 'Ajustes', 'Barra › Ajustes', 'configuracao nuvem backup impressora avisos de pedidos senha tema escuro']
   ];
   function buFuncoes(q) {
@@ -54472,6 +54491,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // volta uma tela na pilha (versalete, título pequeno, arrastar, voltar do Android)
     function nvVolta() {
       var P = S.nvP;
+      if (S.view === 'notif' && S.nvNotifDe && S.nvNotifDe.length) { P = S.nvNotifDe.concat('notif'); S.nvNotifDe = null; }
       if (P.length < 2) {
         S.nvP = [];
         window.__navVolta = true;
@@ -54500,7 +54520,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     function nvPilha() {
       var k = nvChave(), P = S.nvP, m = S._nvModo;
       S._nvModo = 0;
-      if (k === 'inicio' || k === 'notif') { S.nvP = []; return; }
+      // as Notificações (o sino) ficam POR CIMA do lugar onde se estava: guardam a pilha de lá para o voltar (e o sino de novo) voltarem
+      // ao mesmo lugar (ESBOCO 06/12: da Reunião, o voltar ia para o Início)
+      if (k === 'notif') { if (P.length) S.nvNotifDe = P.slice(); S.nvP = []; return; }
+      if (k === 'inicio') { S.nvP = []; S.nvNotifDe = null; return; }
       if (P[P.length - 1] === k) return;
       var i = P.indexOf(k);
       if (i >= 0) { P.length = i + 1; return; }

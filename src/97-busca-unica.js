@@ -92,7 +92,7 @@
     ['ata', 'Atacado', 'Loja › Atacado', 'atacado lojista revenda mayorista'],
     ['mkt', 'Marketing', 'Início › Marketing', 'divulgar video post instagram'],
     ['est', 'Estúdio de fotos', 'Início › Estúdio', 'foto fundo branco camera 360'],
-    ['notif', 'Pendências', 'Sino', 'aviso avisos notificacao alerta pendencia'],
+    ['notif', 'Notificações', 'Sino', 'aviso avisos notificacao alerta pendencia pendencias'],
     ['ajustes', 'Ajustes', 'Barra › Ajustes', 'configuracao nuvem backup impressora avisos de pedidos senha tema escuro']
   ];
   function buFuncoes(q) {
