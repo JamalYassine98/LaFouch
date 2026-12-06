@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Mesa: impressões digitais do PC e da APP na mesaEntra (ramo nuvem/f127, sem publicar)",
- "arquivos": [
-  "functions/mesa.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796518350.421807,
+   "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
+  },
   {
    "t": 1796515743.1800659,
    "r": "Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado"
@@ -40,10 +42,6 @@
   {
    "t": 1796338762.2560313,
    "r": "Fila 123: sala publicada no lafouch-teste (regras, salaEntra, TTL salas.vence); loja não tocada"
-  },
-  {
-   "t": 1796332872.0371819,
-   "r": "Fila 123 fatia 1: SALA no formato do contrato (regras de teste + porta salaEntra + provas: salas 96/96, regras 3764/3764, funções ok); ramo nuvem/sala, NÃO publicado; formato e 5 pontos enviados à ESBOCO e à APP"
   }
  ],
  "leu": 1796518322.2335203
