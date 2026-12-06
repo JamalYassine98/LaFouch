@@ -68,3 +68,14 @@ regua/confere.py e sons.py (coração da régua) · sotaque.py (PY × rio da Pra
 medidas de robô) · banco de erros/aprende.py (placar) · troca.py (timbre do Argus). SAI para work/obsoletos: os consertos à mão de 03/12
 (esticar/redesenhar tom) e as contagens livres de sons de 06/12.
 ORDEM: (a) prova da régua BR × PT com nativos → (b) grafias de leitura + placar → (c) disputa dos geradores (Chatterbox, Qwen…) no kit fixo de frases.
+
+## ALVO DO PORTUGUÊS = a pronúncia NEUTRA (dono 06/12 16:08: "como os dubladores sérios… sem sotaque nordestino, gaúcho, sulista,
+cearense, APENAS o puro e verdadeiro português brasileiro"). Substitui a ideia do Celso Portiolli (dono 13:15: "só uma ideia").
+- A Stella tem OLHOS, OUVIDOS (fixos, só percebem), o LIVRINHO (biblioteca) e DOIS PROFESSORES: o dono (ouvido final, aulas curtas até
+  não precisar mais dele — dono 16:06) e o Claude (professor técnico; o ouvido dele também é conferido contra o dono). O que o cérebro aprende
+  vai para a FICHA de cada robô (o que é dele) ou para a Stella (o que vale para todos) — nada se perde (dono 16:03).
+- Biblioteca para o neutro: as Normas de pronúncia do teatro (1º Congresso Brasileiro de Língua Falada no Teatro, 1956/1958) e do canto
+  (1938; Normas do PB cantado 2005–2007, "pronúncia neutra"); estudos da fala de telejornal (neutralização de sotaque regional);
+  locutores da Rádio Câmara/arquivo sonoro da Câmara (CC BY — já é o espelho.json) como exemplo OUVIDO do neutro; Wikcionário/Lingua Libre
+  para palavra por palavra (licença a conferir). Grafia de leitura nunca é a verdade: "istá" pode virar gaúcho — o juiz é o neutro ouvido.
+- O espanhol segue o alvo aprovado: o do Paraguai (limpa-6), até o dono dizer outra coisa.
