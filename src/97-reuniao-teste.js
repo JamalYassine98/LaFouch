@@ -19,6 +19,12 @@
     (TV.sessoes || []).forEach(function (s) { quem[s] = (REU.vistos && REU.vistos[s]) || { faz: 'na mesa' }; });
     return { ate: tvHora(TV.vence), quem: quem, chama: S.reuChama || [] };
   }
+  // o que a câmera de cada um mostra (tvLeAqui, a cada 2 s com a Reunião à vista): redesenha só quando muda
+  function reuVe(ses, v) {
+    REU.vistos = REU.vistos || {};
+    var era = JSON.stringify(REU.vistos[ses] || null); REU.vistos[ses] = v;
+    if (era !== JSON.stringify(v) && (S.view === 'reuniao' || S.view === 'reucam')) render();
+  }
   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
     REU.sala = reuSala();
     var q = (REU.sala && REU.sala.quem) || {}, ch = (REU.sala && REU.sala.chama) || [];

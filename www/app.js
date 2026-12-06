@@ -402,6 +402,7 @@
       // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
+      if (TV.sessoes && TV.sessoes.length && (S.view === 'reuniao' || S.view === 'reucam') && typeof reuVe === 'function') tvLeAqui(cod);
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
@@ -429,6 +430,25 @@
         return vai;
       });
     }).catch(function () {}).then(function () { tvOcupado = false; });
+  }
+  // as câmeras: o documento "aqui" de cada um; a foto só é baixada quando mudou (em) — com o login do dono (a imagem precisa dele)
+  var TV_FOTOS = {};
+  function tvLeAqui(cod) {
+    tvPede('GET', TV_DOC() + '/salas/' + cod + '/aqui?pageSize=20').then(function (j) {
+      ((j && j.documents) || []).forEach(function (x) {
+        var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); });
+        var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0 || cod !== TV.codigo) return;
+        var v = { faz: o.faz || 'na mesa', tela: o.tela || '', ponteiro: { x: +o.x || 50, y: +o.y || 50 } }, ja = TV_FOTOS[ses];
+        if (ja && ja.em === o.em) { v.foto = ja.url; return reuVe(ses, v); }
+        if (!o.foto || o.foto !== 'salas/' + cod + '/aqui/' + ses + '.jpg') return reuVe(ses, v);
+        relConta().then(function (c) {
+          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(o.foto) + '?alt=media', { headers: { Authorization: 'Firebase ' + c.tok } });
+        }).then(function (r) { if (!r.ok) throw new Error('foto'); return r.blob(); }).then(function (b) {
+          if (ja && ja.url) URL.revokeObjectURL(ja.url);
+          TV_FOTOS[ses] = { em: o.em, url: URL.createObjectURL(b) }; v.foto = TV_FOTOS[ses].url; reuVe(ses, v);
+        }).catch(function () { reuVe(ses, v); });
+      });
+    }).catch(function () {});
   }
   function tvAnda() { if (!tvVez) tvVez = setInterval(tvRonda, 2000); }
   // A CONVERSA DO LABORATÓRIO, refeita do zero (dono 04/12 02:01: "refazer esse chat, tá muito bugado"). UM componente, DOIS estados:
@@ -495,7 +515,30 @@
     ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0)) tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
     // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
-    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); },
+    // A CÂMERA DE CADA UM NA REUNIÃO (Mesa parte 3, contrato em work/esbocos/mesa-compartilhada/CAMERA.md): o aparelho de uma sessão
+    // (o do Argus, as mãos) publica ONDE ESTÁ — a tela, o que faz, o ponteiro (x, y em % da tela) e a foto — num documento SÓ DELE,
+    // salas/{código}/aqui/{SESSÃO}, sobrescrito a cada vez (nada se acumula); a foto em salas/{código}/aqui/{SESSÃO}.jpg (≤ 200 KB).
+    function tvAqui(o) {
+      var ses = S.nuvem.equipe, cod = TV.codigo;
+      if (!ses || !cod || TV_SESSOES.indexOf(ses) < 0) return Promise.reject(new Error('fora da mesa'));
+      var x = Math.max(0, Math.min(100, +o.x || 50)), y = Math.max(0, Math.min(100, +o.y || 50)), cam = 'salas/' + cod + '/aqui/' + ses;
+      return nvToken().then(function (tok) {
+        var foto = !o.jpg ? Promise.resolve('') : (function () {
+          var bin = atob(String(o.jpg)), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          if (u.length > 200 * 1024) return Promise.reject(new Error('foto grande demais'));
+          var f = 'lfaqui' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam + '.jpg', contentType: 'image/jpeg' }) +
+            '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
+          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam + '.jpg'), {
+            method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + tok }, body: corpo })
+            .then(relResposta).then(function () { return cam + '.jpg'; });
+        })();
+        return foto.then(function (f) {
+          var campos = { sessao: ses, tela: String(tvTela()).slice(0, 80), faz: String(o.faz || '').slice(0, 80), x: x, y: y, foto: f, em: Date.now() };
+          return fetch(TV_URL + TV_DOC() + '/' + cam, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ fields: tvCampos(campos) }) }).then(relResposta);
+        });
+      });
+    }
+    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); }, aqui: tvAqui,
       sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
@@ -41612,6 +41655,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var quem = {};
     (TV.sessoes || []).forEach(function (s) { quem[s] = (REU.vistos && REU.vistos[s]) || { faz: 'na mesa' }; });
     return { ate: tvHora(TV.vence), quem: quem, chama: S.reuChama || [] };
+  }
+  // o que a câmera de cada um mostra (tvLeAqui, a cada 2 s com a Reunião à vista): redesenha só quando muda
+  function reuVe(ses, v) {
+    REU.vistos = REU.vistos || {};
+    var era = JSON.stringify(REU.vistos[ses] || null); REU.vistos[ses] = v;
+    if (era !== JSON.stringify(v) && (S.view === 'reuniao' || S.view === 'reucam')) render();
   }
   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
     REU.sala = reuSala();
