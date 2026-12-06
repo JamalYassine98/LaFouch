@@ -170,3 +170,7 @@ tʃ/dʒ→t/d); o ouvido de sons (CTC) diz qual explica melhor. Δ>0 = Portugal.
 - Grafias de leitura (esboco-grafia-1..3: "istá", "di", "sêi", "cáuza", "Treis", "sôbri", "armaçõis") com o mesmo Qwen e modelo:
   a régua diz que NÃO resolveu — "está" 1,98–5,11 (antes 2,13–4,22), Três/sobre/armações seguem Portugal.
   Antes × depois enviados ao dono para conferir a régua E o método.
+- 06/12 15:21 · DONO (ouvido, antes × depois): "o depois melhorou consideravelmente… tirou quase todo o resquício de Portugal" —
+  as GRAFIAS DE LEITURA FUNCIONAM no Qwen. A RÉGUA PROTÓTIPO ERROU (disse que não melhorou): a hipótese "Brasil" dela é a do eSpeak
+  ("e s t a"), mas o brasileiro fala "is-tá" — a régua castigou o próprio acerto. Lição: o lado "certo" do livro precisa das formas
+  REAIS do Brasil (e inicial/final→i, o final→u, sei→sêi), não só a do eSpeak. Régua ainda NÃO confiável — conferir de novo nestes áudios.
