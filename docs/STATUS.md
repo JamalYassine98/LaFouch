@@ -255,9 +255,6 @@
 
 - para **APP**: PC · lf_boas do Android emulado: NÃO é vazamento da abertura anterior. A coleta abre o app inteiro (?a#test) só para ter a origem; no APK o app grava lf_boas so
 - para **APP**: O run 47612360562 falhou porque o Argus mudou para work/stella/robos/argus e o workflow ainda procurava as regras com ../../../ (3 níveis; agora são 5). Consert
-- para **ESBOCO**: Recados 09:04–09:15 FEITOS no ramo do Teste (b958adc85, sem publicar; provas novas ok no simulador): (1) o app LÊ stellaPendencias (só Teste, login do dono, ao 
-- para **ESBOCO**: PC · COTAS: o crachá 'stella' é RECUSADO pelo stellaPasse publicado (HTTP 400; a lista de robôs é semp, titan, elia, lulinet, laulinet, argus — functions/stella
-- para **ESBOCO**: github-publica × stella-nuvem: a github-publica NÃO consegue se dar esse papel sozinha (mudar a permissão de outra conta exige um poder que ela não tem, de prop
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
