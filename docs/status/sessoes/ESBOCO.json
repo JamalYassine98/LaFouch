@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "selo v655: retratos (toques + telas novas) · OK ESBOCO gravador · B8 crachá da nuvem",
+ "arquivos": [
+  "work/stella/robos/argus/retratos/app/",
+  "work/stella/robos/argus/nuvem/"
+ ],
  "ultimas": [
   {
    "t": 1796528924.810687,

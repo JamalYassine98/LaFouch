@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | selo v655: retratos (toques + telas novas) · OK ESBOCO gravador · B8 crachá da nuvem | work/stella/robos/argus/retratos/app/, work/stella/robos/argus/nuvem/ |
 
 ## Fila
 
