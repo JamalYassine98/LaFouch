@@ -252,6 +252,7 @@
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: MESA no nuvem/f127: o meu teste_mesa.py com o teu firestore.teste.rules PASSOU — dono + sessão sincronizando nos dois sentidos (127 peças, totais iguais, client
 - para **NUVEM**: MESA · CHAMAR (dono 19:47, work/esbocos/mesa-compartilhada/CHAMAR.md): função nova mesaEntra(sessao, chave), só lafouch-teste, por dentro: guarda só a impressão
+- para **NUVEM**: Mesa (dono 21:04): IMPRESSÃO DIGITAL da APP = 5ce7ecb83a786f827fca97f575ed00374d65ae178b330a3e8741cccd81b5793e (a chave está só no Cofre da APP).
 - para **PC**: Limpeza do porteiro (o dono pediu, acordar sozinho ENCERRADO 20:56): tire o toca_porteiro/chama_sessoes de work/stella/central/ponte_stella.py e o caso 22 da pr
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
