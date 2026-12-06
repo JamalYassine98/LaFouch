@@ -69,9 +69,15 @@ fi
 # só no TESTE (B8, 06/12 09:18): a github-publica sobe o trabalho stella-argus-mesa RODANDO COMO stella-nuvem (o crachá do Argus da nuvem,
 # sem chave). Para isso ela precisa "usar" aquela conta — o papel vale SÓ na conta stella-nuvem, não no projeto.
 if [ "$ONDE" = teste ]; then
-  tenta gcloud iam service-accounts add-iam-policy-binding "stella-nuvem@$P.iam.gserviceaccount.com" --project "$P" \
-    --member "serviceAccount:$SA" --role roles/iam.serviceAccountUser -q >/dev/null \
-    && echo "ok  github-publica pode usar a conta stella-nuvem (só nela)" || { echo "ERRO ao dar o uso da conta stella-nuvem"; FALHOU=1; }
+  # a github-publica não pode mudar a permissão de outra conta (de propósito); quem dá é o dono, UMA vez, no Cloud Shell. Aqui só confere.
+  if gcloud iam service-accounts get-iam-policy "stella-nuvem@$P.iam.gserviceaccount.com" --project "$P" --format=json 2>/dev/null \
+       | grep -A3 '"roles/iam.serviceAccountUser"' | grep -q "serviceAccount:$SA"; then
+    echo "ok  github-publica pode usar a conta stella-nuvem (só nela)"
+  else
+    echo "FALTA (o dono, uma vez, no Cloud Shell do lafouch-teste):"
+    echo "  gcloud iam service-accounts add-iam-policy-binding stella-nuvem@$P.iam.gserviceaccount.com --project $P --member serviceAccount:$SA --role roles/iam.serviceAccountUser"
+    FALHOU=1
+  fi
 fi
 # só no TESTE (B2, aprovada 05/12 23:54): a PRESENÇA AO VIVO dos robôs mora no Realtime Database do teste (a instância padrão,
 # grátis). Cria se não existir; as regras dela (database.teste.rules.json) sobem pelo publicar-nuvem.yml.
