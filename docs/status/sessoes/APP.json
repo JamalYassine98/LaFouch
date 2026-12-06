@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "publicar a v656 SÓ no LaFouch Teste (OK ESBOCO e selo concedidos pelo dono 19:54)",
- "arquivos": [
-  "www/sw.js",
-  "docs/novidades.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796597797.9550133,
+   "r": "v656 (5.75.0) PUBLICADA só no LaFouch Teste (592d20dbf, run 47712920420); OK ESBOCO e selo concedidos pelo dono 19:54; oficial v641 intocado"
+  },
   {
    "t": 1796597596.648465,
    "r": "visita + foto velha em 96bfd6469 (Teste, sem publicar); fotos à ESBOCO; porta completa pedida ao PC"
@@ -41,10 +42,6 @@
   {
    "t": 1796521348.6238992,
    "r": "câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)"
-  },
-  {
-   "t": 1796518451.145914,
-   "r": "Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote"
   }
  ],
  "leu": 1796597287.3909218
