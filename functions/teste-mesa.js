@@ -27,7 +27,7 @@ function nuvem(mesas, salas) {
   const r = await Mesa.entra(db.io, { sessao: 'retratos', chave: K }, T);
   ok(r.ok && r.codigo === '398614' && r.sessao === 'RETRATOS' && r.vence === T - 60e3 + H, 'chave certa + mesa aberta + chamada: devolve o código e até quando vale');
   ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K + 'x' }, T)) === 'chave' && db.erros.length === 1, 'chave errada: recusa e conta o erro');
-  ok(await falha(Mesa.entra(db.io, { sessao: 'APP', chave: K }, T)) === 'chave', 'a chave de uma sessão não serve para outra (APP sem impressão aqui)');
+  ok(await falha(Mesa.entra(db.io, { sessao: 'APP', chave: K }, T)) === 'chave', 'a chave de uma sessão não serve para outra');
   ok(await falha(Mesa.entra(db.io, { sessao: 'CHATGPT', chave: K }, T)) === 'sessao', 'sessão fora da lista: 400');
   db = nuvem([Object.assign({}, aberta, { chama: ['ESBOCO'] })], ligada);
   ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'mesa aberta, mas a sessão não foi chamada: sem-mesa');
