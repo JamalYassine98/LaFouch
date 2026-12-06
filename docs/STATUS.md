@@ -254,6 +254,7 @@
 
 ## Recados esperando
 
+- para **ESBOCO**: B2 · PRESENÇA AO VIVO pronta no ramo nuvem/b2 (em cima do f128) — NÃO publicada (falta o sim do dono; publicar = criar a instância padrão do Realtime Database d
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: B8: a parte do Argus está pronta (prova 11/11). O combinado para a tua função e as regras: (1) Firestore salas/<cód>/mensagens/ARGUS-chegando {de:'claude', sess
 - para **NUVEM**: TRAVA DAS COTAS aprovada pelo dono 06/12 00:12 (work/esbocos/cotas/ESBOCO.md): preciso da regra do Firestore lafouch-teste para stella/cotas/{periodo} — só os c
