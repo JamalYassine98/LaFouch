@@ -73,13 +73,13 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 # CONVERSAR COM O ARGUS (dono 05/12 15:10: "assim finalmente posso falar com meu primeiro robô"). O vigia da sala (central/vigia.py)
 # manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
 # e responde no jeito dele. Só os degraus grátis. Não muda nada no app nem dá selo: ele só olha e conta (a ficha manda).
-def _ficha():
+def _ficha(pergunta=''):
     try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Voz')[0][:3500]
     except OSError: t = 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
         sys.path.insert(0, casa.cerebro()); import caderno
-        b = caderno.base('argus')
+        b = caderno.base('argus', pergunta)
         if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela):\n' + b[:3000]
     except Exception: pass
     return t
@@ -106,7 +106,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'verdade, ensinar. Se pedirem uma dessas, diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA '
          'invente o motivo (permissão, comando, acesso). Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
          '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}}.'
-         ) % (_ficha(), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
+         ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela: ' + ' · '.join(list(textos)[:6])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
     r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA)
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None

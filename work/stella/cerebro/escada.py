@@ -116,6 +116,20 @@ def aquece_pc():
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
+# DEGRAU DOENTE (teste da v655, 06/12 18:41: o PC devolvia resposta ilegível em TODA mensagem do Argus e cada uma perdia ~20 s antes
+# do Groq): o degrau que falha 3 vezes seguidas fica pulado por 10 minutos e volta sozinho; um acerto zera a conta. Na memória do
+# processo (cada máquina sabe do seu); a causa continua sendo consertada no degrau — isto só não deixa o dono esperando por ela.
+FALHAS_SEGUIDAS, PAUSA_DOENTE = 3, 600
+_SAUDE = {}   # nome do degrau -> {'falhas': n, 'ate': instante em que volta}
+def _doente(nome):
+    s = _SAUDE.get(nome) or {}
+    return s.get('ate', 0) > time.time()
+def _falhou(nome):
+    s = _SAUDE.setdefault(nome, {'falhas': 0, 'ate': 0}); s['falhas'] += 1
+    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0
+def _acertou(nome): _SAUDE.pop(nome, None)
+
+
 def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
@@ -129,14 +143,16 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
             caminho.append('%s: pulado (sem crédito ou sem o caderno das cotas)' % d['nome'])
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
+        elif _doente(d['nome']):
+            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(_SAUDE[d['nome']]['ate']))))
         else:
             try:
                 txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso)
-                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome'])
+                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
-            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e))
-            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
+            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _falhou(d['nome']) if 'sem a chave' not in str(e) else None
+            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
         if ate and d['nome'] == ate: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza

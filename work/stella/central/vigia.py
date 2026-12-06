@@ -18,7 +18,7 @@ def abre_sala(codigo):
     return A.SalaNuvem(codigo, sessao=QUEM)
 
 
-def _tela(S, n, prazo=8):
+def _tela(S, n, prazo=3):   # 3 s no máximo (06/12 18:41: a mesa lenta — sem a tela a tempo, ele responde com o que tem)
     """a tela que o celular mostra agora, em texto (a "coleta retrato" do laboratório): (nome, [textos de cima para baixo])."""
     try:
         S.manda(n, {'faz': 'coleta', 'modo': 'retrato'}); t = time.time(); r = None
