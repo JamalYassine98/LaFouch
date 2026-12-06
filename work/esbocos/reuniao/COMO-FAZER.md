@@ -69,3 +69,16 @@ conhecido (ou um que não seja https://claude.ai/code/session_…): o MESMO "Cha
 'sessoes.json' ({APP: url, …}) — o status monta das assinaturas Claude-Session dos commits (a sessão que renasce assina com o endereço
 novo no 1º commit); publicar junto do teste no Pages (parte 2, por dentro). O apagado do chamado passa do cartão para .saLivre/.saEt —
 o botão fica aceso (44 px). Mesa fechada: "chame cada um pela câmera dele". Prova: fotos5.py → esboco_chamar.jpg (endereço javascript: recusado).
+
+## Esboço 05/12 22:4x — CONVERSAS · PARTE 1: A CAIXA PADRÃO (espera o dono; dono 22:21–22:28: o desenho aprovado das Conversas da
+## Stella, 03/12 09:09 opção A, vira o de TODAS as conversas — Reunião, Sala do Argus e o botão flutuante; a Mesa da Stella é a parte 2)
+- src/nucleo/conversa.js (cvCria): a caixa sai de dentro do painel e mora sozinha: ÍCONE DE CONVERSAS (.cvHist, dois balões) no começo
+  do campo + "Fale com …" + microfone + enviar (48 px). O ícone (ou puxar a caixa para cima) abre a janela "Conversas" (título serifado,
+  alça, fecha no ⌄, puxando para baixo, fora ou Esc): HOJE inteira (a sua fala à direita; a dos outros com o ROSTO e "Nome · 08:40")
+  + ANTES (um ⌄ por dia, com a primeira fala e a data). Tocar no campo NÃO abre mais a conversa: só escreve.
+- PRESA (doca): a sua última fala fica acima da caixa até responderem; a resposta de HOJE vai para o lugar de quem falou (o.fala) —
+  na Reunião, um BALÃO em cima da câmera dele (reuFala → REU.fala, .reuBal, a mesma entrada dos balões da Stella); a sua fala nova tira
+  os balões de antes. Sem lugar (ex.: Sala do Argus, ou quem não está na mesa): a resposta fica acima da caixa, com o rosto.
+- Novas opções do cvCria: quem(m) = o nome, rosto(m) = a foto (img/stella/<robô>.jpg; sem foto = a inicial), fala(m). Sai 'titulo'.
+- CSS: o bloco .cvz inteiro trocado; sai a regra velha .tvB .tvQuem e o bloco "doca" antigo (a caixa dentro do painel).
+Fotos: fotos6.py → esboco_conversas_reuniao.jpg e esboco_conversas_janela.jpg.
