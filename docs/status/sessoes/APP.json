@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "Conversas partes 2 e 3 (delta 4c5ba3921), sem publicar",
- "arquivos": [
-  "src/nucleo/conversa.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796522288.197668,
+   "r": "Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo"
+  },
   {
    "t": 1796521348.6238992,
    "r": "câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)"
@@ -41,10 +42,6 @@
   {
    "t": 1796358092.1596165,
    "r": "v651 (conserto da conversa) e v652 (Fila 125 parte APP: laboratório para todas as sessões) publicadas SÓ no LaFouch Teste, sem testes a pedido do dono; oficial segue v641"
-  },
-  {
-   "t": 1796355988.152991,
-   "r": "v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641"
   }
  ],
  "leu": 1796522121.8986614
