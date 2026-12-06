@@ -30,3 +30,11 @@ do Argus somam; o dono lê) e a função que liga o trabalho pergunta `pode` ant
 
 ## O dono decide
 1. Um livro só na nuvem? — UM SÓ, sem cópia (dono 06/12 00:11).  2. Os avisos de 80%/100% chegam como Pendência na Central Stella? — SIM (dono 06/12 00:10).
+
+## FEITO (ESBOCO, 06/12 ~01:0x; prova_cotas 19/19, prova_cerebro 38/38)
+work/stella/cerebro/cotas.py (a tabela + pode/gastou/regua/fecha/abre; CadernoNuvem = stellaCotas/<período> com incremento e
+stellaPendencias/<id fixo> "só se não existe") · a escada anota no caderno (o gasto.json e o crédito no escada.json SAÍRAM), lê a régua
+do Groq (x-ratelimit-*) e fecha o degrau no 429 / "sem crédito"; sem o caderno ligado, os pagos fecham e o Groq segue.
+UM LUGAR SÓ para o que os robôs têm para o dono na nuvem: stellaPendencias/{id} {robo, titulo, sub, grave, em} — os avisos das cotas
+E os casos do gravador (o app lê dali para a Central Stella).
+Falta: NUVEM (regras de stellaCotas e stellaPendencias) e ligar o caderno no PC (cracha) e na nuvem (stellaPasse onde:nuvem).
