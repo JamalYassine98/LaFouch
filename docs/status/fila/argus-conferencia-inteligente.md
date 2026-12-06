@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-work/argus/esbocos/conferencia-inteligente/ESBOCO.md (4 partes) + prova de conceito do mapa por tela
+APROVADO 06/12 20:22 — parte 1 (o mapa) em andamento (ESBOCO)
+work/argus/esbocos/conferencia-inteligente/ESBOCO.md
