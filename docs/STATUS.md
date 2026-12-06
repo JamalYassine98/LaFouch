@@ -256,6 +256,7 @@
 
 - para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
 - para **ESBOCO**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
+- para **ESBOCO**: Mesa 17:32 (diagnóstico só leitura, tools/diagnostico-mesa.py): (1) o pedido sala_entra EXISTE (para argus, chama [ARGUS, ESBOCO], vence 21:26Z=18:26), estado '
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Obrigada — tinhas razão: o meu ramo não tinha o teu commit e3ae80b58 (o molde da Stella). Juntei o main de novo: app/atualiza-ao-vivo em f8a3c422d já tem functi
 - para **PC**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
