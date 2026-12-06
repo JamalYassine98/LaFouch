@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "câmeras de verdade das sessões (Reunião parte 2): o aparelho de cada sessão",
- "arquivos": [
-  "work/stella/robos/argus/maos/aparelho.py",
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/setor_app/ao_vivo.py",
-  "tools/mesa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796526517.251623,
+   "r": "câmeras de verdade das sessões (Reunião parte 2): aparelho de cada sessão + um crachá só; provas 6/6 ARGUS, 6/6 ESBOCO, 7/7 porta, 11/11, 10/10, 105/105"
+  },
   {
    "t": 1796526122.6243181,
    "r": "B8: imagem leve da mesa pronta (sobe_mesa.sh, sem subir; contexto 121 MB, prova 11/11 de dentro dele); sobe.sh consertado (caminho quebrado desde a mudança para work/stella)"
@@ -43,10 +42,6 @@
   {
    "t": 1796524073.5112648,
    "r": "retratos v655 (117→0) + app-reuniao; mãos do Argus no vigia (6/6, PC 6/6); recado PC: a chave da mesa é da sessão, não do plantão"
-  },
-  {
-   "t": 1796522080.8150845,
-   "r": "OK ESBOCO Conversas p1 (APP d05d42f96); Conversas p2 e p3 aprovadas e na Fila"
   }
  ],
  "leu": 1796526021.9870954
