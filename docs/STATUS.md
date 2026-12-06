@@ -203,7 +203,7 @@
 - **99-lucro-kit-realista** — 99b v2 aprovado · do 99d v2 só a contagem e 'Kit de Natal na caixa' (aprovado 13:47); janela superada pelo 103 · 99a cancelado (cartão de luxo no 98 v6)
 - **app-so-escuro** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 12:02 — esboço montável work/esbocos/ajustes-sem-tema/ (COMO-FAZER.md: passos 1–7 + backup antes); Argus tira o claro do app no mesmo dia (ESBOCO)
 - **argus-completa-rapida** — FEITO (ESBOCO, Argus) — A·B·C·D aprovados 02/12 15:56–16:02; prova parteA7 10/10; falta a 1ª completa medida (no commit v642 + conserto do 12 + só escuro, pela APP)
-- **argus-conferencia-inteligente** — APROVADO 06/12 20:22 — parte 1 (o mapa) em andamento (ESBOCO)
+- **argus-conferencia-inteligente** — parte 1 (o mapa) FEITA 3ce3d3c09 — esperando o ok do dono para a parte 2 (a escolha pelo pedido)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-nuvem-b2-presenca** — IMPLEMENTAR (NUVEM + PC) — aprovado 05/12 23:54 — presença ao vivo do PC (Realtime Database), 1º da ordem B2→B8→B1
 - **argus-nuvem-b8-mesa** — IMPLEMENTAR — aprovado 05/12 23:54 — depois da B2: NUVEM liga o stella-argus-mesa; ESBOCO entrada.py mesa + provas; dono sobe a imagem
