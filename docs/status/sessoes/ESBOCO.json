@@ -1,8 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "voz: amostras de sotaque PT (3) e ES (2) para o dono escolher",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796574308.2601132,
+   "r": "voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido."
+  },
   {
    "t": 1796570810.4025943,
    "r": "voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md"
@@ -38,10 +42,6 @@
   {
    "t": 1796562628.453402,
    "r": "voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)"
-  },
-  {
-   "t": 1796559140.2164443,
-   "r": "decisões do dono 09:12 guardadas e passadas à APP"
   }
  ],
  "leu": 1796574283.6077545
