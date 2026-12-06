@@ -69,3 +69,18 @@ Três "ouvidos" prontos (grátis, CPU): VoxLingua107 (que língua/sotaque é), W
 - Whisper no Argus PT: "Senyor, a venda no salvo. Ja sé a causa." · "Qualche cosa è so mi s'amare per un nome."
 - Timbre estável: Argus consigo 0,76 (PT×ES 0,75); Claude consigo só 0,27 (a voz do Claude muda — confirma medir relativo).
 - UTMOS (nota de naturalidade 1–5) não baixou daqui (403); fica para a placa do PC.
+
+## Ouvido nas tomadas PT novas (origem PT neutra, pedidos esboco-ptref-1..3)
+Frase: "Senhor, a venda não salvou. Já sei a causa."
+
+| | Claude | Argus antigo | Argus NOVA (3 tomadas) |
+|---|---|---|---|
+| P(português) VoxLingua | 1,00 | 0,00–0,02 (catalão) | 1,00 · 1,00 · 1,00 |
+| Whisper entendeu | certo | "Senyor Avenda no salvo" | certo nas 3 |
+| sílabas/s | 6,1 | 4,6 | 4,3 · 3,9 · 3,7 |
+| queda no fim (st) | −9,9 | −3,8 | −7,9 · −11,2 · −8,8 |
+| chiado S/Z/X % | 0,79 | 3,29 | 5,79 · 4,46 · 5,26 |
+| HNR dB | 12,1 | 10,1 | 8,4 · 10,7 · 10,4 |
+| tom médio Hz | 168 | 98 | 98 · 130 · 113 |
+
+Timbre (ECAPA): NOVA × antiga PT 0,74 · NOVA × Argus ES 0,61 · antiga × Argus ES 0,74.
