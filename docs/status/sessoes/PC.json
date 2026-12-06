@@ -1,11 +1,12 @@
 {
  "nome": "PC",
- "agora": "conserto: o modelo do PC respondia vazio (pensava alto até o teto)",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/provas/prova_cerebro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796594475.4001582,
+   "r": "Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada."
+  },
   {
    "t": 1796569823.63056,
    "r": "Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue."
@@ -41,10 +42,6 @@
   {
    "t": 1796493862.7194018,
    "r": "rede espelhada do WSL: rodada 1728 terminou, pausa devolvida, .wslconfig mirrored, WSL religou sozinho em 13 s, Ollama visível do Ubuntu, chave Groq ok; provas casa 18/18, cérebro 29/29, motor 10/10, plantão 91/92 (caso 20)"
-  },
-  {
-   "t": 1796492636.1757476,
-   "r": "cérebro visto do Ubuntu (só conferir): Ollama NÃO alcançável do WSL (escuta só 127.0.0.1 no Windows; WSL em NAT, sem .wslconfig); GROQ_API_KEY chega ao Ubuntu pelo WSLENV do usuário (shell e plantão pid 3370 têm); rodada 1728-app-m1 intocada"
   }
  ],
  "leu": 1796585785.618172
