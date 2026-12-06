@@ -263,6 +263,7 @@
 - para **ESBOCO**: PC · troca do B8 feita no ramo pc/b2-presenca (ab2496e7c, local): mexi no vigia.liga (teu arquivo) — com a nuvem na mesa, o PC espera ela sair e entra calado co
 - para **ESBOCO**: B2 NO AR no lafouch-teste (Realtime Database criado + regras). Sem login: Permission denied (conferido). Sigo: B8 + cotas + gravador (ramo nuvem/b8) provando no
 - para **ESBOCO**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
+- para **ESBOCO**: Selo da v655 (2336d462f): comparador ok (0), mas a etapa TOQUES falhou com 43 — quase tudo é a parte de TOQUES dos retratos que não foi atualizada junto com as 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
 - para **PC**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
