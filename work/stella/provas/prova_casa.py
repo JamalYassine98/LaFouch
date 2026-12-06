@@ -119,8 +119,8 @@ if ANTES and C:
 if ANTES:
     sys.path.insert(0, C.robo('argus', 'motor')); import esboco as ESB
     caso('9 commit de antes da casa: a cópia leva o Argus no endereço velho', ESB.js_do_argus('97d0906daf1f92f8c479fc00e7ab6d0f16ad646e') == ['work/argus/motor/js'])
-    caso('9 commit de depois da casa: no endereço novo', ESB.js_do_argus(ANTES.get('mudanca') or 'HEAD') == ['work/stella/robos/argus/motor/js'])
-    caso('9b a cópia leva a casa quando o commit a tem (o build.js do teste pergunta a ela)', ESB.CASA in ESB.partes_de('HEAD') and ESB.CASA not in ESB.partes_de('97d0906daf1f92f8c479fc00e7ab6d0f16ad646e'))
+    caso('9 commit de depois da casa: no endereço novo', ESB.js_do_argus(ANTES.get('mudanca') or 'HEAD')[:1] == ['work/stella/robos/argus/motor/js'])
+    caso('9b a cópia leva a casa quando o commit a tem (o build.js do teste pergunta a ela)', 'work/stella/casa.py' in ESB.js_do_argus('HEAD') and 'work/stella/casa.py' not in ESB.js_do_argus('97d0906daf1f92f8c479fc00e7ab6d0f16ad646e'))
 
 # 10 · o histórico não foi tocado: na memória e na lista viva só se ACRESCENTA (nenhuma linha removida); obsoletos intactos
 if ANTES:

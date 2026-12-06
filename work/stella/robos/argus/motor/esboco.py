@@ -27,19 +27,11 @@ def js_do_argus(base):
         if tem(p): return [p] + casa_
     return casa_
 
-CASA = 'work/stella/casa.py'
-def partes_de(base):
-    """tudo que o build.js do commit 'base' lê: as PARTES, o Argus (motor/js) onde aquele commit o tem e, se o commit a tem, a casa
-    da Stella — o build.js do ramo do teste pergunta à casa onde mora o Argus (05/12 22:1x: a cópia da v655 não montava sem ela)."""
-    tem = subprocess.run(['git', '-C', R, 'cat-file', '-e', base + ':' + CASA], capture_output=True).returncode == 0
-    return PARTES + js_do_argus(base) + ([CASA] if tem else [])
-
-
 def _monta(c, base, patch=None):
     """A cópia do app num commit (com a mudança, se houver), montada com o mesmo build.js do app de verdade e do APK."""
     shutil.rmtree(c, ignore_errors=True); os.makedirs(c)
     # o build.js da v644 em diante embute o Argus (motor/js) no pacote do teste: a cópia leva essa pasta ONDE aquele commit a tem
-    ar = subprocess.run(['git', '-C', R, 'archive', base] + partes_de(base), capture_output=True)
+    ar = subprocess.run(['git', '-C', R, 'archive', base] + PARTES + js_do_argus(base), capture_output=True)
     if ar.returncode: raise SystemExit('git archive falhou: ' + ar.stderr.decode()[:200])
     subprocess.run(['tar', '-x', '-C', c], input=ar.stdout, check=True)
     if patch and os.path.exists(patch) and os.path.getsize(patch):
