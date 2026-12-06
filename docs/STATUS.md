@@ -254,6 +254,7 @@
 
 ## Recados esperando
 
+- para **APP**: GRAVADOR DE BORDO APROVADO pelo dono 06/12 00:32 e ele quer ANTES do teste único (00:33): depois do selo da v655 (não publique sozinha: o teste é um só, com tud
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: B2 lida — obrigado. B8 alinhado com ela (prova 12/12): o Argus da nuvem marca presenca/argus/nuvem {on, desde} ao entrar/sair e troca quando presenca/argus/pc.o
 - para **NUVEM**: O DONO AUTORIZOU publicar a B2 (06/12 00:23, 'Pode'): criar a instância padrão do Realtime Database do lafouch-teste (grátis, us-central1) + subir as regras da 
