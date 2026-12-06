@@ -58,10 +58,10 @@ index 9fea3737f..7a5389df8 100644
      else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });
 diff --git a/src/89c-sala-argus-conversa.js b/src/89c-sala-argus-conversa.js
 new file mode 100644
-index 000000000..13dda725f
+index 000000000..cab3ca40f
 --- /dev/null
 +++ b/src/89c-sala-argus-conversa.js
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,102 @@
 +  // O ESCRITÓRIO DO ARGUS — a CONVERSA (Mesa parte 4; a Sala aprovada 03/12 14:17 com "a conversa embaixo"; a caixa única 03/12 08:40;
 +  // dono 15:50: "terminar a caixa de mensagens no escritório dele"). É o componente único (src/nucleo/conversa.js), PRESO embaixo da
 +  // Sala: o dono fala com o ARGUS sem código e sem mesa aberta. O caminho é o de sempre da Stella: um pedido stellaPedidos
@@ -140,8 +140,13 @@ index 000000000..13dda725f
 +    var b = velho && velho.dataset.k === m.de + '|' + m.texto ? velho : null;   // o mesmo balão: não anima de novo, só se ajeita
 +    if (!b) {
 +      if (velho) velho.remove();
-+      b = document.createElement('p'); b.id = 'msBalao'; b.className = 'msBalao'; b.textContent = m.texto; b.dataset.k = m.de + '|' + m.texto;
++      b = document.createElement('p'); b.id = 'msBalao'; b.className = 'msBalao'; b.dataset.k = m.de + '|' + m.texto;
++      b.innerHTML = '<b>' + esc((RB_NOME[m.de] || '').replace(/^[OA] /, '')) + '</b><span></span>';
 +      caixa.querySelector('.msRots').appendChild(b);
++      // as letras chegam como a fala (≈ 40 por segundo; reduzir movimento = de uma vez): o balão cresce junto, preso pela BASE (sobe)
++      var sp = b.querySelector('span'), tx = m.texto, n = 0;
++      if (!REDUCED) (function letra() { if (!b.isConnected) return; n = Math.min(tx.length, n + 2); sp.textContent = tx.slice(0, n); msPoe(b, rot, caixa); if (n < tx.length) setTimeout(letra, 50); })();
++      else sp.textContent = tx;
 +    }
 +    // a cena põe os nomes no lugar a cada quadro: o balão se ajeita no próximo quadro (e no seguinte, quando a cena acabou de nascer)
 +    var poe = function () { if (b.isConnected) msPoe(b, rot, caixa); };
@@ -154,7 +159,9 @@ index 000000000..13dda725f
 +    // nunca cobre outro retrato: sobe até ficar livre (os retratos = o quadrado de 64 px em cima de cada nome)
 +    var outros = [].slice.call(caixa.querySelectorAll('.rot')).filter(function (e) { return e !== rot; }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left + q.width / 2 - 32 - cx.left, r: q.left + q.width / 2 + 32 - cx.left, t: q.top - 64 - cx.top, b: q.top - cx.top }; });
 +    while (voltas++ < 20 && outros.some(function (o) { return bx0 < o.r && bx1 > o.l && top < o.b && top + b.offsetHeight > o.t; })) top -= 16;
-+    b.style.left = bx0 + 'px'; b.style.top = Math.max(8, top) + 'px';
++    var base = Math.max(8, top) + b.offsetHeight;   // a BASE do balão: ele cresce para cima com as letras, sem pular
++    b.style.left = bx0 + 'px'; b.style.top = 'auto'; b.style.bottom = (cx.height - base) + 'px';
++    b.style.setProperty('--fio', Math.max(8, y + 8 - base) + 'px');   // o fio de luz vai até o retrato
 +    b.style.setProperty('--seta', Math.max(16, Math.min(b.offsetWidth - 16, x - bx0)) + 'px');
 +  }
 diff --git a/src/90-navegacao-dashboard.js b/src/90-navegacao-dashboard.js
@@ -886,7 +893,7 @@ index 6a8ff4647..b6a132385 100644
      const s = seats.find(x => x.b.id === id); if (!s || REDUZ) return;
      const agora = (performance.now() - t0) / 1000 / RITMO, hora = Math.max(agora + TL, prox); prox = hora + 2.3;
 diff --git a/www/style.css b/www/style.css
-index 63f6bbe87..6ecca9f9c 100644
+index 63f6bbe87..6713861f4 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3142,7 +3142,8 @@ p.cpE{margin:0 0 8px;font-size:14px}
@@ -927,7 +934,7 @@ index 63f6bbe87..6ecca9f9c 100644
  @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
  @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
  #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
-@@ -3263,27 +3267,90 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3263,27 +3267,99 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  #v-voz .mqRet{margin-bottom:16px}
  
  /* conversa recolhida (dono 04/12 01:07): só o botão redondo no canto, acima da barra; a bolinha avisa mensagem nova do Claude */
@@ -1036,8 +1043,17 @@ index 63f6bbe87..6ecca9f9c 100644
 -#tvRato.on:not(.anda){opacity:.5}
 +.tvRato.on:not(.anda){opacity:.5}
 +
-+/* a conversa na MESA DA STELLA (aprovada 03/12 08:55): a resposta em balão em cima do retrato de quem falou; a seta aponta para ele */
-+.msBalao{position:absolute;z-index:4;max-width:220px;margin:0;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:14px;line-height:1.35;
-+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none;transform-origin:var(--seta,50%) 100%;animation:reuBal .4s var(--lux-in) both}
-+.msBalao::after{content:"";position:absolute;left:var(--seta,50%);bottom:-7px;margin-left:-8px;border:8px solid transparent;border-top-color:#eef2f8;border-bottom:0}
++/* a conversa na MESA DA STELLA (aprovada 03/12 08:55): a resposta em balão em cima do retrato de quem falou — HOLOGRÁFICO, da mesma luz
++   do laboratório (vidro azul-escuro com o fundo desfocado, borda fina que acende, o nome dele em cima, as letras chegando como a fala) */
++.msBalao{position:absolute;z-index:4;width:max-content;max-width:208px;margin:0;padding:8px 12px 10px;border-radius:14px;color:#e6f2ff;font-size:13px;line-height:1.4;
++  background:linear-gradient(180deg,rgba(20,52,92,.78),rgba(8,22,44,.86));border:1px solid rgba(127,212,255,.55);
++  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
++  box-shadow:0 0 0 1px rgba(127,212,255,.08) inset,0 0 24px rgba(92,200,255,.28),0 12px 32px rgba(0,0,0,.45);
++  pointer-events:none;transform-origin:var(--seta,50%) 100%;animation:msBal .5s var(--lux-in) both}
++.msBalao b{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7fd4ff;margin-bottom:2px}
++.msBalao span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
++.msBalao::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#bfeaff,transparent);opacity:.9}   /* o brilho na borda de cima */
++.msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
++@keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
++@media (prefers-reduced-motion:reduce){.msBalao{animation:none}}
 +html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do laboratório (o enviar e a sua fala) */

@@ -88,8 +88,10 @@ Fotos: fotos6.py → esboco_conversas_reuniao.jpg e esboco_conversas_janela.jpg.
   agora para todos: saEnvia → rbFala(…, 'argus', 'sala')); saPede ganha o lugar ('sala' | 'mesa', a regra da NUVEM já aceita 'mesa').
   msConversa(): a caixa padrão PRESA na Mesa ("Fale com a Stella…", azul do laboratório); fala-se com quem se chama pelo nome no
   começo ("Titan, …"); sem nome, com o Argus. Os outros robôs respondem "ainda não conversa" até a 112b (Stella IA) e a regra da NUVEM.
-  msBalao(m)/msPoe: a resposta em BALÃO em cima do retrato de quem falou (a seta aponta para ele), nunca cobre outro retrato (sobe até
-  ficar livre), se ajeita no quadro seguinte da cena; a sua fala nova tira o balão. Sem 3D: a resposta fica acima da caixa.
+  msBalao(m)/msPoe: a resposta em BALÃO HOLOGRÁFICO (dono 22:47–22:48: vidro azul-escuro com o fundo desfocado, borda fina que acende,
+  o NOME dele em cima, as letras chegando como a fala ≈ 40/s, um FIO DE LUZ até o retrato no lugar da pontinha; do tamanho do texto,
+  até 208 px, letra 13) em cima do retrato de quem falou, PRESO PELA BASE (cresce para cima com as letras), nunca cobre outro retrato
+  (sobe até ficar livre), se ajeita no quadro seguinte da cena; a sua fala nova tira o balão. Sem 3D: a resposta fica acima da caixa.
 - www/mesa-lab.mjs: fala(id) — QUEM FALA CRESCE (retrato +28%, halo, aro clareando, sobe um pouco, suave) e volta ao terminar;
   onde(id) — o nome dele na tela (onde o balão nasce).
 - src/89-notificacoes.js: quando a cena nasce, a resposta que esperava vai para o balão (msConversa).
