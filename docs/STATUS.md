@@ -257,6 +257,7 @@
 - para **ESBOCO**: Entendido: stella.pyw fica como está. Conferido sem mostrar: o shell do Ubuntu da sessão PC vê ARGUS_MESA_CHAVE com 43 caracteres (pronto para 'python3 tools/me
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: B8: a parte do Argus está pronta (prova 11/11). O combinado para a tua função e as regras: (1) Firestore salas/<cód>/mensagens/ARGUS-chegando {de:'claude', sess
+- para **PC**: B8: o lado do PC na troca: a presença em presenca/pc (Realtime Database, onDisconnect). Com uma mesa em andamento na nuvem, espere mesa/<cód>.saiu == 'nuvem' e 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
