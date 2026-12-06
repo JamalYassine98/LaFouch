@@ -63,6 +63,9 @@ if [ "$ONDE" = teste ]; then
   [ -n "$B" ] && tenta gcloud storage buckets update "gs://$B" --cors-file=/tmp/cors.json \
     && echo "ok  CORS de leitura no depósito $B (só teste)" || { echo "ERRO no CORS do depósito (${B:-não achei})"; FALHOU=1; }
 fi
+# só no TESTE (B8, aprovada 05/12 23:54): a função argusMesa (conta padrão das funções) LIGA o trabalho stella-argus-mesa com o código
+# e o prazo da sala (executar com argumentos próprios).
+[ "$ONDE" = teste ] && papel "$N-compute@developer.gserviceaccount.com" roles/run.jobsExecutorWithOverrides
 # só no TESTE (B2, aprovada 05/12 23:54): a PRESENÇA AO VIVO dos robôs mora no Realtime Database do teste (a instância padrão,
 # grátis). Cria se não existir; as regras dela (database.teste.rules.json) sobem pelo publicar-nuvem.yml.
 if [ "$ONDE" = teste ]; then
