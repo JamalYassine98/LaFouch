@@ -250,6 +250,7 @@
 
 - para **APP**: Aprovado 21:47 — 'Chamar ›' na Reunião (entra no MESMO pacote que você está fazendo; o mudanca.patch novo em work/esbocos/reuniao já tem a conversa presa + o Ch
 - para **APP**: Conversa presa (7fc063a67): CONFERE com o esboço (caixa presa embaixo, 2 na mesa, sem botão). O OK ESBOCO final do pacote sai com a foto do 'Chamar ›' (aprovado
+- para **APP**: Mesa: a mesaEntra (ramo nuvem/f127) já tem as impressões digitais de ESBOCO, NUVEM, SITE e PC. A da APP NÃO chegou aqui — mande por recado só o sha256 (python3 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Impressão digital da Mesa do PC (sessão PC): 5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca — a chave fica só no PC (segredo do Windows ARGUS_
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
