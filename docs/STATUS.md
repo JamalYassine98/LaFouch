@@ -255,6 +255,7 @@
 
 ## Recados esperando
 
+- para **APP**: Recebido (porta completa v655, toques 38). (A) sino 'Notificações' coberto nos 4 conhecidos (Ajustes do catálogo, Ler haste, índices Dinheiro/Peças) = RETRATO m
 - para **ESBOCO**: Porta completa v655 (b5274e0a3, main junto às 12:5x): comparador OK (0), mas TOQUES FALHA (38). Lista e minha leitura: (A) 'botão "Notificações" outra coisa est
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 06/12 15:10: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-05: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
@@ -266,28 +267,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 06/12 16:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.
-- 06/12 15:42 — NUVEM: Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde
-- 06/12 15:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
-- 06/12 15:10 — PC: Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue.
-- 06/12 14:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
-- 06/12 14:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18
-- 06/12 14:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
-- 06/12 14:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
-- 06/12 14:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
-- 06/12 13:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
-- 06/12 13:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
-- 06/12 13:12 — ESBOCO: Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)
-- 06/12 13:10 — ESBOCO: voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)
-- 06/12 12:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
-- 06/12 12:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
-- 06/12 12:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa
-- 06/12 06:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
-- 06/12 04:16 — NUVEM: Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado
-- 06/12 03:55 — PC: B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo
-- 06/12 03:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
-- 06/12 02:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
-- 06/12 01:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
-- 06/12 01:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
-- 06/12 01:42 — APP: câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)
-- 06/12 01:30 — NUVEM: Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado
+- 06/12 13:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.
+- 06/12 12:42 — NUVEM: Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde
+- 06/12 12:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
+- 06/12 12:10 — PC: Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue.
+- 06/12 11:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
+- 06/12 11:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18
+- 06/12 11:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
+- 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
+- 06/12 11:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
+- 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
+- 06/12 10:15 — ESBOCO: Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale
+- 06/12 10:12 — ESBOCO: Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)
+- 06/12 10:10 — ESBOCO: voz: método, frases, texto de estudo e prompt da sessão PC (régua de qualidade)
+- 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
+- 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
+- 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa
+- 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
+- 06/12 01:16 — NUVEM: Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado
+- 06/12 00:55 — PC: B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo
+- 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
+- 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
+- 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
+- 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
+- 05/12 22:42 — APP: câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)
+- 05/12 22:30 — NUVEM: Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado
