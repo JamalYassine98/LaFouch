@@ -47,6 +47,7 @@ cdp('Page.enable')
 cdp('Network.enable'); cdp('Network.setBlockedURLs', urls=mundo.bloqueio_android())   # a rede do mundo fixo (motor/mundo.py)
 for s in (js('base'), js('relogio').replace('__T0__', str(T0))): cdp('Page.addScriptToEvaluateOnNewDocument', source=s)
 base = ev("()=>location.href.split('#')[0].split('?')[0]"); ORIGEM = ev("()=>location.origin")
+QUIETA = ORIGEM + '/version.json'   # a página quieta da limpeza: da origem do app, mas sem o app (abre)
 # o TEMPO DE MENTIRA da foto (dono 30/11 08:30; motor/js/tempo_mentira.js): entra só nas aberturas de FOTO; nas de tempo e toque, sai
 _FOTO = [js('tempo_mentira_lib'), js('tempo_mentira').replace('__T0__', str(T0))]; _FOTO_IDS = []
 def modo_foto(sim):
@@ -65,10 +66,12 @@ def parada():
     ev("()=>window.__argus.vigia()"); return ev("()=>window.__argus.parou()")
 def abre(cen, passos, foto=False):
     del PASSOS_ERRO[:]; modo_foto(foto)
-    d = loja.cenario(cen); cdp('Page.navigate', url=base + '?a=%d#test' % N[0]); espera("()=>!!window.__LF")
     # começa LIMPO, como o simulador (cada abertura é um contexto novo lá): o WebView do APK guarda tudo entre aberturas — a cotação que
     # o app buscou, a loja cheia das medidas de tempo, o que mudou com o dia — e isso vazava para a tela seguinte (APP 01/12: Câmbio,
     # Ajustes, Caixa, Reservas só no escuro, que é o tema das medidas). Apaga tudo da origem do app e põe a loja do retrato.
+    # A limpeza é feita numa página QUIETA da mesma origem (um arquivo do app, sem o app rodando): com o app aberto, o que ele grava
+    # sozinho depois de abrir (no APK, o lf_boas da atualização ao vivo, PC 06/12) caía depois da limpeza e parecia vazamento.
+    d = loja.cenario(cen); cdp('Page.navigate', url=QUIETA); espera("()=>document.readyState==='complete'&&!window.__LF")
     cdp('Storage.clearDataForOrigin', origin=ORIGEM, storageTypes='all')
     guardado = ev(loja.POE, [loja.CHAVE, d['ls'], d['big']]); t = time.time()
     sujo = mundo.confere([True, True, True, 1], guardado=guardado)   # MUNDO FIXO: a abertura não começou limpa = a tela não vale
