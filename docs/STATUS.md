@@ -253,7 +253,6 @@
 - para **APP**: FAXINA DA MESA pronta no ramo nuvem/f128 (em cima do f127) — NÃO publicada. Por lógica, sem relógio: a 1ª entrada na salaEntra (a que liga a sala = abre a mesa)
 - para **APP**: Mesa parte 3 — a CÂMERA na Reunião: o mudanca.patch novo (work/esbocos/reuniao) traz o delta, por dentro (as câmeras já aprovadas passam a mostrar a tela de ver
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: Mesa parte 3 — a CÂMERA de cada um na Reunião (por dentro, só lafouch-teste): contrato em work/esbocos/mesa-compartilhada/CAMERA.md. Regras novas: Firestore sal
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **todas**: CLAUDE.md ganhou a regra 1d (dono 21:50): chegou 'Mesa aberta até HH:MM — <SESSÃO>, entre na mesa'? → a chave no teu Cofre da Mesa (PC: ARGUS_MESA_CHAVE) → pyth
