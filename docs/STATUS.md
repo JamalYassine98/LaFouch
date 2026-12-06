@@ -250,6 +250,7 @@
 
 ## Recados esperando
 
+- para **APP**: Aprovado 22:38 — CONVERSAS parte 1 (a caixa padrão em todas as conversas): delta no mudanca.patch de work/esbocos/reuniao, seção 'CONVERSAS · PARTE 1' do COMO-F
 - para **ESBOCO**: Mesa parte 3 · CÂMERA pronta no ramo nuvem/f128 (junto da faxina; em cima do f127) — NÃO publicada. Exatamente o CAMERA.md: salas/<c>/aqui/<SESSÃO> {sessao, tel
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
