@@ -59,6 +59,13 @@ volta(); json.dump({'testes': {'run': 395, 'provas': 10 ** 6}}, open(BASE, 'w'))
 ok('número de testes que cai = FALHA', any('tests/run.py 395 → 393' in x for x in F) and any('provas do Argus' in x for x in F)); json.dump({}, open(BASE, 'w'))
 # 10 seletor
 volta(); corte('function usa(){return 1}\nfunction velha(){return 2}\n', css='.ok{color:red}\n'); F = roda(); ok('seletor apagado fora da lista = FALHA', any('.sobra' in x for x in F), '; '.join(F))
+# 12 RAMO ATRÁS DO PUBLICADO (06/12 16:40, v655: a stellaMesa "sumiu" porque o ramo era de 301 commits antes): o publicado ganhou um
+#    arquivo que o ramo não tem — não é corte; a limpeza para e manda trazer o main, SEM pedir "DONO: SAI"
+volta(); g('checkout', '-q', '-b', 'ramo-velho'); g('checkout', '-q', 'main'); escreve('functions/vivo.js', 'module.exports=1\n')
+g('add', '-A'); g('commit', '-qm', 'publicado ganhou functions/vivo.js'); g('push', '-q', 'origin', 'main'); g('checkout', '-q', 'ramo-velho')
+F = roda(); ok('ramo atrás do publicado = FALHA "traga o main", sem pedir DONO: SAI', any('atrás do main publicado' in x for x in F) and not any('DONO: SAI `' in x for x in F), '; '.join(F))
+g('merge', '-q', 'main'); F = roda(); ok('depois de trazer o main, nenhum corte falso', not any('fora da lista' in x or 'atrás do main' in x for x in F), '; '.join(F))
+g('checkout', '-q', 'main')
 # 11 a cobertura é medida no relógio DE VERDADE (o tempo de mentira da foto faria o código de temporizador parecer morto)
 import inspect, explorador, abrir
 ok('cobertura no relógio de verdade (o explorador não liga o tempo de mentira)', 'foto=True' not in inspect.getsource(explorador) and inspect.signature(abrir.abre).parameters['foto'].default is False)

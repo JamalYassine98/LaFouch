@@ -225,6 +225,11 @@ def confere_fase2(setor='app', repo=None, de='origin/main', ate='HEAD', testes=N
     """(falhas, resumo). testes = o total de testes do tests/run.py desta rodada (None = não rodou nesta rodada)."""
     repo = repo or (R if setor == 'app' else selo.CAT); base = base or BASE
     de_sha = _git(repo, 'rev-parse', de).strip(); ate_sha = _git(repo, 'rev-parse', ate).strip(); F = []
+    # RAMO ATRÁS DO PUBLICADO (06/12 16:40, v655: o app/gravador estava 301 commits atrás e a stellaMesa "sumiu"): o que o ramo não tem
+    # parece apagado, e a mensagem pedia "DONO: SAI" de código vivo. Antes de qualquer corte: o ramo tem de conter o publicado.
+    if de_sha and ate_sha and subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', de_sha, ate_sha]).returncode != 0:
+        return ['o ramo está atrás do main publicado (%s): traga o main antes (git merge origin/main) — sem isso o que o ramo não tem parece '
+                'apagado; nada de "DONO: SAI" aqui' % de_sha[:9]], {'funcoes': [], 'seletores': [], 'arquivos': []}
     C = apagados(repo, de_sha, ate_sha, setor); cortou = C['funcoes'] or C['seletores'] or C['arquivos']
     if cortou:
         ok = cortes_aprovados(lista); D = json.load(open(cob)) if os.path.exists(cob) else {}
