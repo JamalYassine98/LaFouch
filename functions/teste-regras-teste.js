@@ -36,7 +36,14 @@ ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && /allow cre
 const mesa = teste.slice(teste.indexOf('// TESTE (05/12/2026): MESA'));
 ok(/match \/mov\/\{d\} \{\s*allow read, create: if equipe\(\);\s*\}/.test(mesa) && !/allow (delete|write)/.test(mesa) && !/zbase/.test(mesa)
   && /zapDe\(d\) && request\.resource\.data\.st == 'pend'/.test(mesa) && !/st == 'ok'/.test(mesa), 'mesa: a equipe lê e cria movimentos, lê as cópias e só pede/cancela/diz "estou aqui" no zap-<aparelho>; nunca apaga, nunca aprova');
+// B2 · presença ao vivo (Realtime Database do teste): os robôs e os lugares são os da Stella; só o crachá daquele robô naquele lugar escreve
+const rtdb = JSON.parse(fs.readFileSync(path.join(RAIZ, 'database.teste.rules.json'), 'utf8')).rules;
+const Stella = require('./stella');
+const pres = rtdb.presenca.$robo.$onde;
+ok(rtdb['.read'] === false && rtdb['.write'] === false && pres['.validate'].includes('/^(' + Stella.ROBOS.join('|') + ')$/') && pres['.validate'].includes('/^(' + Stella.ONDES.join('|') + ')$/')
+  && pres['.write'] === 'auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now' && pres.$outro['.validate'] === false,
+  'presença ao vivo: só presenca/<robô>/<onde> {on, desde}, escrita só pelo crachá daquele robô naquele lugar; robôs e lugares = os da Stella; o resto fechado');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
-ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage, 'publicar no teste usa firebase.teste.json; a loja real continua com firebase.json');
+ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && cfg.database.rules === 'database.teste.rules.json' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage && !cfgReal.database, 'publicar no teste usa firebase.teste.json (com a presença); a loja real continua com firebase.json, sem Realtime Database');
 console.log(falhas ? falhas + ' FALHA(S)' : 'regras-teste: tudo ok');
 process.exit(falhas ? 1 : 0);

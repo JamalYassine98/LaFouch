@@ -30,7 +30,7 @@ jobs:
         if: always()
         working-directory: work/argus/setor_nuvem
         run: |
-          npx firebase emulators:exec --only firestore,storage --project demo-argus-teste "node teste_vivo.mjs ../../../firestore.teste.rules ../../../storage.teste.rules $RUNNER_TEMP/teste_vivo.json" 2>&1 | tee $RUNNER_TEMP/teste_vivo.txt
+          npx firebase emulators:exec --only firestore,storage,database --project demo-argus-teste "node teste_vivo.mjs ../../../firestore.teste.rules ../../../storage.teste.rules $RUNNER_TEMP/teste_vivo.json" 2>&1 | tee $RUNNER_TEMP/teste_vivo.txt
           test -s $RUNNER_TEMP/teste_vivo.json
       - name: Testes das funções
         if: always()

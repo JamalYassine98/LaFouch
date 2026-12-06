@@ -8,8 +8,10 @@ import fs from 'node:fs';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
 import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getBytes, deleteObject } from 'firebase/storage';
+import { ref as dbRef, set as dbSet, get as dbGet, onDisconnect, serverTimestamp as dbAgora } from 'firebase/database';
 
 const [, , ARQ_FS, ARQ_ST, SAIDA] = process.argv;
+const ARQ_DB = new URL('../../../database.teste.rules.json', import.meta.url); // B2: a presença ao vivo (Realtime Database do teste)
 const RETRATO = JSON.parse(fs.readFileSync(new URL('./retrato_nuvem.json', import.meta.url)));
 const UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'; // o dono do projeto lafouch-teste (tools/regras-teste.py)
 const FUT = Date.now() + 6 * 3600e3;
@@ -29,11 +31,13 @@ const P = {
   'login velho da sessão': { uid: 'sala-123456-APP', claims: { sala: '123456', sessao: 'APP', ger: 0, ate: FUT } },
   'sessão de outra sala': { uid: 'sala-654321-APP', claims: { sala: '654321', sessao: 'APP', ger: 1, ate: FUT } },
   'sessão vencida': { uid: 'sala-123456-APP', claims: { sala: '123456', sessao: 'APP', ger: 1, ate: Date.now() - 60e3 } },
+  'robô inventado': { uid: 'robo-hal-pc', claims: { robo: 'hal', onde: 'pc', ate: FUT } },
 };
 const env = await initializeTestEnvironment({
   projectId: 'demo-argus-teste',
   firestore: { rules: fs.readFileSync(ARQ_FS, 'utf8'), host: '127.0.0.1', port: 8080 },
   storage: { rules: fs.readFileSync(ARQ_ST, 'utf8'), host: '127.0.0.1', port: 9199 },
+  database: { rules: fs.readFileSync(ARQ_DB, 'utf8'), host: '127.0.0.1', port: 9000 },
 });
 const ctx = (p) => (p ? env.authenticatedContext(p.uid, p.claims || { email: p.email, email_verified: true }) : env.unauthenticatedContext());
 const olho = (n) => ({ n, tela: 'Início', estado: 'conf', feitos: [{ tela: 'Caixa', res: 'ok' }], fila: ['Pedidos'] });
@@ -171,6 +175,26 @@ const CASOS = [
   ['st', 'sessão da sala', 'a equipe vê a foto da câmera', true, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
   ['st', 'outro aparelho', 'outro celular vê a foto da câmera', false, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
   ['st', 'sessão de outra sala', 'outra sala vê a foto da câmera', false, camPronta, (c) => getBytes(ref(c.storage(), CAM))],
+  // B2 · PRESENÇA AO VIVO (Realtime Database): presenca/<robô>/<onde> {on, desde}; o "ao desconectar" marca on:false na hora
+  ['db', 'argus no PC', 'o Argus do PC marca que está presente', true, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/pc'), { on: true, desde: dbAgora() })],
+  ['db', 'argus no PC', 'o Argus do PC deixa o "ao desconectar" (on:false)', true, null, (c) => onDisconnect(dbRef(c.database(), 'presenca/argus/pc')).set({ on: false, desde: dbAgora() })],
+  ['db', 'argus na nuvem', 'o Argus da nuvem marca a presença dele', true, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/nuvem'), { on: true, desde: dbAgora() })],
+  ['db', 'semp no PC', 'o Semp marca a dele (vale para todos os robôs)', true, null, (c) => dbSet(dbRef(c.database(), 'presenca/semp/pc'), { on: true, desde: dbAgora() })],
+  ['db', 'argus no PC', 'o Argus marca no lugar do Semp', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/semp/pc'), { on: true, desde: dbAgora() })],
+  ['db', 'argus no PC', 'o Argus do PC marca como nuvem', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/nuvem'), { on: true, desde: dbAgora() })],
+  ['db', 'argus vencido', 'crachá vencido marca presença', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/pc'), { on: true, desde: dbAgora() })],
+  ['db', 'robô inventado', 'robô que não é da Stella marca presença', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/hal/pc'), { on: true, desde: dbAgora() })],
+  ['db', 'argus no PC', 'presença com campo a mais', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/pc'), { on: true, desde: dbAgora(), ip: 'x' })],
+  ['db', 'argus no PC', 'presença com hora no futuro', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/pc'), { on: true, desde: Date.now() + 3600e3 })],
+  ['db', 'argus no PC', 'presença com on em texto', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/pc'), { on: 'sim', desde: dbAgora() })],
+  ['db', 'cliente', 'cliente marca presença', false, null, (c) => dbSet(dbRef(c.database(), 'presenca/argus/pc'), { on: true, desde: dbAgora() })],
+  ['db', 'dono do teste', 'escrever fora da presença', false, null, (c) => dbSet(dbRef(c.database(), 'outra/coisa'), { a: 1 })],
+  ['db', 'dono do teste', 'o dono vê quem está presente', true, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
+  ['db', 'semp no PC', 'um robô vê quem está presente', true, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
+  ['db', 'argus vencido', 'crachá vencido vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
+  ['db', 'cliente', 'cliente vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
+  ['db', 'aparelho', 'o celular anônimo vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
+  ['db', 'sem login', 'sem login vê a presença', false, null, (c) => dbGet(dbRef(c.database(), 'presenca'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],
@@ -270,7 +294,7 @@ const CASOS = [
 ];
 const R = [];
 for (const [onde, quem, o_que, deve, sem, f] of CASOS) {
-  await env.clearFirestore(); await env.clearStorage();
+  await env.clearFirestore(); await env.clearStorage(); await env.clearDatabase();
   if (typeof sem === 'function') await sem(); else if (sem) { if (onde === 'fs') await semFs(...sem); else await semSt(sem); }
   try { await (deve ? assertSucceeds : assertFails)(f(ctx(P[quem]))); R.push([onde, quem, o_que, deve, true, '']); }
   catch (e) { R.push([onde, quem, o_que, deve, false, String(e && e.message || e).slice(0, 160)]); }
@@ -278,6 +302,6 @@ for (const [onde, quem, o_que, deve, sem, f] of CASOS) {
 await env.cleanup();
 const ruins = R.filter((r) => !r[4]);
 for (const r of ruins) console.log('FALHA  ' + r[0] + ' · ' + r[1] + ' · ' + r[2] + (r[5] ? ' · ' + r[5] : ''));
-console.log('teste (Argus ao vivo + salas): ' + (R.length - ruins.length) + '/' + R.length + ' como esperado');
+console.log('teste (Argus ao vivo + salas + presença): ' + (R.length - ruins.length) + '/' + R.length + ' como esperado');
 fs.writeFileSync(SAIDA, JSON.stringify({ casos: R }, null, 1));
 process.exit(ruins.length ? 1 : 0);

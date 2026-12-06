@@ -10,7 +10,7 @@ Nunca editar os .teste.rules à mão: o teste functions/teste-regras-teste.js fa
 Uso:  python3 tools/regras-teste.py           (grava os dois arquivos)
       python3 tools/regras-teste.py --conferir (só confere; sai com erro se estiverem diferentes)
 """
-import os, sys
+import json, os, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (projeto lafouch-2f6bd)
@@ -224,6 +224,29 @@ service firebase.storage {
 """
 
 
+# B2 · PRESENÇA AO VIVO (aprovada 02/12 07:03 e 05/12 23:54; work/esbocos/argus-nuvem/ESBOCO.md): no Realtime Database do teste,
+# presenca/<robô>/<onde> = {on, desde}. O robô liga com o crachá (stellaPasse) e deixa o "ao desconectar" marcando on:false — caiu a
+# conexão, a nuvem marca na hora (sem relógio). Vale para TODOS os robôs. Lê: o dono do teste e os robôs; as funções leem como admin.
+# A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
+ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
+ONDES_PRESENCA = ['pc', 'nuvem']
+def presenca():
+    return json.dumps({'rules': {
+        '.read': False, '.write': False,
+        'presenca': {
+            '.read': "auth != null && (auth.uid === '" + UID_TESTE + "' || (auth.token.robo != null && auth.token.ate > now))",
+            '$robo': {'$onde': {
+                '.write': 'auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now',
+                '.validate': '$robo.matches(/^(' + '|'.join(ROBOS_PRESENCA) + ')$/) && $onde.matches(/^(' + '|'.join(ONDES_PRESENCA) + ')$/)'
+                             " && newData.hasChildren(['on', 'desde']) && newData.child('on').isBoolean()"
+                             " && newData.child('desde').isNumber() && newData.child('desde').val() <= now",
+                'on': {}, 'desde': {},
+                '$outro': {'.validate': False},
+            }},
+        },
+    }}, ensure_ascii=False, indent=2) + '\n'
+
+
 def monta():
     real = open(os.path.join(RAIZ, 'firestore.rules'), encoding='utf-8').read()
     if real.count(UID_REAL) != 1:
@@ -239,12 +262,12 @@ def monta():
 
 def main():
     fs_teste, st_teste = monta()
-    alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste}
+    alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste, 'database.teste.rules.json': presenca()}
     if '--conferir' in sys.argv:
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:
             raise SystemExit('regras de teste desatualizadas: ' + ', '.join(ruins) + ' — rode python3 tools/regras-teste.py')
-        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa')
+        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa + presença')
         return
     for n, t in alvos.items():
         open(os.path.join(RAIZ, n), 'w', encoding='utf-8').write(t)

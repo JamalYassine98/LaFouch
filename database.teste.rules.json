@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presenca": {
+      ".read": "auth != null && (auth.uid === 'uvYpqxPJZjTsSE9SACouW0nZH4d2' || (auth.token.robo != null && auth.token.ate > now))",
+      "$robo": {
+        "$onde": {
+          ".write": "auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now",
+          ".validate": "$robo.matches(/^(semp|titan|elia|lulinet|laulinet|argus)$/) && $onde.matches(/^(pc|nuvem)$/) && newData.hasChildren(['on', 'desde']) && newData.child('on').isBoolean() && newData.child('desde').isNumber() && newData.child('desde').val() <= now",
+          "on": {},
+          "desde": {},
+          "$outro": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

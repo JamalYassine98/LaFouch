@@ -122,7 +122,13 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   {sessao, tela ≤ 80, faz ≤ 80, x, y (0–100), foto '' ou 'salas/<c>/aqui/<SESSÃO>.jpg', em (número)}, só esses campos.
   Grava (cria e sobrescreve, nunca apaga) só a própria sessão, com o login da sala (geração atual) e a sala viva.
   Leem o dono da sala (o celular que a criou) e a equipe dela. A foto `salas/<c>/aqui/<SESSÃO>.jpg` (JPEG ≤ 200 KB) segue o mesmo:
-  só a própria sessão grava, leem o dono e a equipe. A faxina leva tudo junto (recursiveDelete + as fotos do prefixo da sala). A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  só a própria sessão grava, leem o dono e a equipe. A faxina leva tudo junto (recursiveDelete + as fotos do prefixo da sala).
+- B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; só teste): Realtime Database do teste (instância padrão `lafouch-teste-default-rtdb`,
+  us-central1, criada pelo configurar-teste). `presenca/<robô>/<onde>` = {on, desde (hora do servidor)}. O robô entra com o crachá
+  (stellaPasse → signInWithCustomToken), grava on:true e deixa o onDisconnect gravando on:false: caiu a conexão, marca na hora.
+  Só o crachá daquele robô naquele lugar escreve. Leem o dono do teste e os robôs; as funções leem como admin.
+  As regras são geradas pelo `tools/regras-teste.py` em `database.teste.rules.json` (robôs e lugares = os do stella.js; o teste-regras-teste
+  confere) e sobem no publicar-nuvem (teste). A loja real não tem Realtime Database. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);
