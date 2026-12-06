@@ -16,37 +16,45 @@ class Sala:
     def entra(s): pass
     def sala(s): return {'estado': s.estado, 'criada': '2026-12-05T23:00:00'}
     def mensagens(s): return list(s.msgs)
-    def fala(s, t): s.falas.append(t)
-    def chegou(s, t): s.chegou_usado += 1; s.falas.append(t)
+    def _em(s):   # a hora da fala: logo depois da última mensagem da sala
+        u = max([m['em'] for m in s.msgs] or ['2026-12-05T23:00:00']); return u[:17] + '%02d' % (int(u[17:19]) + 1)
+    def fala(s, t): s.falas.append(t); s.msgs.append({'de': 'claude', 'sessao': 'ARGUS', 'texto': t, 'em': s._em()})
+    def chegou(s, t): s.chegou_usado += 1; s.fala(t)
     def manda(s, n, o): pass
     def resposta(s, n): return {'tela': 'inicio', 'coleta': {'pecas': []}}
     def dono(s, t, em): s.msgs.append({'de': 'dono', 'texto': t, 'em': em})
 
 S = Sala(); RT = {}; passo = [0]
-entrada.rtdb = lambda S_, c, v=None: (RT.__setitem__(c, v) if v is not None else RT.get(c))   # o Realtime Database de mentira
+ACESO = []
+def rt(S_, c, v=None):   # o Realtime Database de mentira
+    if v is None: return RT.get(c)
+    if c == 'presenca/argus/nuvem' and v['on']: ACESO.append(True)
+    RT[c] = v
+entrada.rtdb = rt
 def roteiro(_):   # cada volta do vigia é um passo do dono / do PC
     passo[0] += 1; p = passo[0]
     if p == 1: S.dono('Argus, confere a tela', '2026-12-05T23:10:01')
-    if p == 3: S.dono('e o preço?', '2026-12-05T23:10:05'); RT['presenca/pc'] = True   # o PC voltou junto com a 2ª pergunta
+    if p == 3: S.dono('e o preço?', '2026-12-05T23:10:05'); RT['presenca/argus/pc'] = {'on': True}   # o PC voltou junto com a 2ª pergunta
 entrada.mesa('123456', time.time() + 30, S=S, vigia=vigia, log=lambda t: None, dorme=roteiro, cada=0)
 caso('1ª fala: troca o "pensando…" (chegou) e avisa que o PC está desligado', S.chegou_usado == 1 and S.falas[0] == vigia.SEM_PC)
 caso('um Argus só: nada de "Entrei" nem de "Argus da nuvem"', not any('Entrei' in f or 'nuvem' in f.lower() for f in S.falas))
 caso('respondeu as perguntas de antes da troca', 'Conferido: Argus, confere a tela' in S.falas and 'Conferido: e o preço?' in S.falas)
-caso('o PC voltou → saiu e deixou até onde respondeu', RT.get('mesa/123456') == {'saiu': 'nuvem', 'desde': '2026-12-05T23:10:05'})
+caso('trabalhando na nuvem: marcou presenca/argus/nuvem e apagou ao sair', ACESO == [True] and RT.get('presenca/argus/nuvem', {}).get('on') is False)
+caso('o PC sabe até onde o Argus respondeu pela própria conversa (sem caminho a mais)', vigia.respondido_ate(S) == '2026-12-05T23:10:05')
 caso('saiu sem falar da troca', S.falas[-1] == 'Conferido: e o preço?')
 nuvem = list(S.falas); S.falas.clear(); S.chegou_usado = 0
-S.dono('chegou no meio da troca', '2026-12-05T23:10:09')   # escrita depois que a nuvem saiu e antes de o PC entrar
+S.dono('chegou no meio da troca', '2026-12-05T23:10:19')   # escrita depois que a nuvem saiu e antes de o PC entrar
 passo2 = [0]
 def roteiro_pc(_):
     passo2[0] += 1
     if passo2[0] >= 2: S.estado = 'desligada'
-vigia.vigia(S, os.environ['ARGUS_TRABALHO'], lambda t: None, time.time() + 30, dorme=roteiro_pc, maos=False, abertura=None, desde=RT['mesa/123456']['desde'])
+vigia.vigia(S, os.environ['ARGUS_TRABALHO'], lambda t: None, time.time() + 30, dorme=roteiro_pc, maos=False, abertura=None, desde=vigia.respondido_ate(S))
 caso('o PC entra calado', S.chegou_usado == 0 and S.falas and not S.falas[0].startswith('Senhor'))
 caso('o PC responde o que chegou no meio da troca', S.falas == ['Conferido: chegou no meio da troca'])
 caso('nada respondido duas vezes', not set(S.falas) & set(nuvem))
 RT.clear(); entrada.RTDB = ''
 import importlib; importlib.reload(entrada)   # sem o banco ao vivo configurado: sem troca e sem quebrar
-caso('sem ARGUS_RTDB: rtdb não lê nem grava (None)', entrada.rtdb(S, 'presenca/pc') is None and entrada.rtdb(S, 'mesa/x', {'a': 1}) is None)
+caso('sem ARGUS_RTDB: rtdb não lê nem grava (None)', entrada.rtdb(S, 'presenca/argus/pc') is None and entrada.rtdb(S, 'presenca/argus/nuvem', {'on': False}) is None)
 # a sala de verdade: chegou() troca o "pensando…" se ele existe, senão fala normal
 class SN(ao_vivo.SalaNuvem):
     def __init__(s, existe): super().__init__('123456', sessao='ARGUS'); s.existe, s.pedidos = existe, []

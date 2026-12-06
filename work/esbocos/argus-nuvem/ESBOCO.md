@@ -131,3 +131,7 @@ tudo o que a mesa usa. O "ligar já ao abrir o laboratório" já vem de graça: 
 (tvNovaSala → tvAvisaArgus), não quando o dono chama — a função da NUVEM só precisa ligar o trabalho nesse pedido. Tempo real: medir.
 Achado: o sobe.sh (imagem grande) estava quebrado desde a mudança para work/stella (caminho fixo ../../.. = work/stella) → agora acha a
 raiz pelo git, como o sobe_mesa.sh.
+B8 · ALINHADO COM A B2 DA NUVEM (06/12 00:3x; prova_mesa_nuvem 12/12): a presença é presenca/<robô>/<onde> = {on, desde}. O Argus da
+nuvem marca presenca/argus/nuvem on ao entrar e off ao sair (também se cair: finally) e troca quando presenca/argus/pc.on. SAI o caminho
+mesa/<cód> do combinado anterior: o PC sabe até onde o Argus respondeu lendo a própria conversa da sala (vigia.respondido_ate) e entra
+quando presenca/argus/nuvem apagar. Falta da NUVEM: com que crachá o Argus da nuvem lê/grava a presença (o da sala ou um stellaPasse).

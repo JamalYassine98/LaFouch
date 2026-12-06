@@ -71,11 +71,21 @@ ENTREI = 'Entrei. Estou olhando a tela.'
 SEM_PC = 'Senhor, o PC está desligado. Sigo assim, um pouco mais lento.'   # B8 (dono 05/12 23:50): um Argus só — onde ele trabalha não vira outro Argus
 
 
+def respondido_ate(S):
+    """até onde o Argus já respondeu nesta sala (B8: o PC recebe a mesa da nuvem e segue dali, sem caminho a mais): a hora da última
+    mensagem do dono que já tem uma fala do Argus depois dela. '' = nada respondido ainda."""
+    ate, dono = '', None
+    for m in sorted(S.mensagens(), key=lambda m: m.get('em', '')):
+        if m.get('de') == 'dono': dono = m.get('em', '')
+        elif m.get('sessao') == QUEM and dono: ate = dono
+    return ate
+
+
 def _primeira(S, texto):   # a 1ª fala troca o "pensando…" que a nuvem deixou enquanto a máquina ligava (B8), se a sala souber trocar
     (getattr(S, 'chegou', None) or S.fala)(texto)
 
 
-def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, desde=None, troca=None, ao_sair=None):
+def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, desde=None, troca=None, ao_sair=None, ao_entrar=None):
     """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si).
     B8 (aprovado 05/12 23:54) — a mesa passa de um lugar ao outro sem parecer outro Argus: abertura=None entra calado (o PC que recebe
     a mesa da nuvem); desde = a última mensagem já respondida por quem saiu (nada do dono fica sem resposta na troca); troca() = True
@@ -84,6 +94,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
     bat, pac = os.path.join(pasta, 'vigia.json'), os.path.join(pasta, 'pacote.jsonl')
     S.entra()
+    if ao_entrar: ao_entrar()
     visto = desde if desde is not None else max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
     if abertura: _primeira(S, abertura)
     log('vigia: entrou na sala')
