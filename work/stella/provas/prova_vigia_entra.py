@@ -27,9 +27,10 @@ for t, quer in [('Esboço olha o Argus por favor', False), ('Argus... Fica quiet
 # O CADERNO DA STELLA AO VIVO (um só — dono 06/12 18:39): lição nova no caderno vale na PRÓXIMA resposta, sem religar
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella
 CAD = os.path.join(R, 'cerebro', 'caderno', 'BASE.md'); orig = open(CAD, encoding='utf-8').read()
-ok('o Argus recebe o que a Stella passa (geral + seção argus), de um caderno só', 'Quem é quem na mesa' in pede_stella._ficha() and 'Você é o Argus, o fiscal' in pede_stella._ficha() and not os.path.exists(os.path.join(R, 'robos', 'argus', 'identidade', 'CADERNO-ARGUS.md')))
+ok('o Argus recebe o que a Stella passa (geral + seção argus), de um caderno só', 'quem é quem na mesa' in pede_stella._ficha() and 'Você é o Argus, o fiscal' in pede_stella._ficha() and not os.path.exists(os.path.join(R, 'robos', 'argus', 'identidade', 'CADERNO-ARGUS.md')))
 try:
-    open(CAD, 'a', encoding='utf-8').write('\n- LIÇÃO-DE-PROVA-123\n')
-    ok('lição nova vale na próxima resposta (sem religar)', 'LIÇÃO-DE-PROVA-123' in pede_stella._ficha())
+    open(CAD, 'a', encoding='utf-8').write('\n### Lição: o filtro zebrado de prova\n- LIÇÃO-DE-PROVA-123\n')
+    ok('lição nova vale na próxima resposta (sem religar)', 'LIÇÃO-DE-PROVA-123' in pede_stella._ficha('Argus, olha o filtro zebrado'))
+    ok('lição que não tem a ver com a mensagem não vai (o cérebro pequeno não se afoga)', 'LIÇÃO-DE-PROVA-123' not in pede_stella._ficha('Argus, abre o Câmbio'))
 finally: open(CAD, 'w', encoding='utf-8').write(orig)
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

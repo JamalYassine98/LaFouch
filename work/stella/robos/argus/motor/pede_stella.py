@@ -80,7 +80,7 @@ def _ficha(pergunta=''):
     try:
         sys.path.insert(0, casa.cerebro()); import caderno
         b = caderno.base('argus', pergunta)
-        if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela):\n' + b[:3000]
+        if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela):\n' + b[:5200]
     except Exception: pass
     return t
 

@@ -24,9 +24,22 @@ def base(robo, pergunta=''):
     try: t = open(pasta('BASE.md'), encoding='utf-8').read()
     except OSError: t = ''
     partes = re.split(r'(?m)^## +', t); sec = {p.split('\n', 1)[0].strip().lower(): p.split('\n', 1)[1] if '\n' in p else '' for p in partes[1:]}
-    out = (sec.get('geral', '') + '\n' + sec.get(robo, '')).strip()
+    out = '\n'.join(x for x in (_escolhe(sec.get('geral', ''), pergunta), _escolhe(sec.get(robo, ''), pergunta)) if x).strip()
     m = do_mapa(pergunta)
     return out + ('\n\nO QUE O DONO APROVOU SOBRE ISSO (o mapa):\n' + m if m else '')
+
+
+def _escolhe(secao, pergunta, n=5):
+    """MUITO conhecimento sem afogar o cérebro pequeno (dono 06/12 20:47): da seção vai SEMPRE o texto antes do 1º "###" e os blocos
+    "### Sempre: …"; das LIÇÕES (os outros "###") vão só as n que mais têm a ver com a mensagem (palavras em comum; o título vale o
+    dobro). Mensagem sem palavra em comum com nenhuma lição = nenhuma lição (só o sempre)."""
+    blocos = re.split(r'(?m)^(?=### )', secao); topo = blocos[0].strip() if blocos and not blocos[0].startswith('### ') else ''
+    lic = [b.strip() for b in blocos if b.startswith('### ')]
+    sempre = [b for b in lic if b.lower().startswith('### sempre')]
+    q = _palavras(pergunta)
+    def nota(b): t = b.split('\n', 1)[0]; return 2 * len(q & _palavras(t)) + len(q & _palavras(b))
+    outras = [b for b in sorted((b for b in lic if b not in sempre), key=nota, reverse=True)[:n] if nota(b) > 0]
+    return '\n'.join([topo] + sempre + outras).strip()
 
 
 _PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela'.split())
