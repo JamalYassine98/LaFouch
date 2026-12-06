@@ -135,3 +135,6 @@ B8 · ALINHADO COM A B2 DA NUVEM (06/12 00:3x; prova_mesa_nuvem 12/12): a presen
 nuvem marca presenca/argus/nuvem on ao entrar e off ao sair (também se cair: finally) e troca quando presenca/argus/pc.on. SAI o caminho
 mesa/<cód> do combinado anterior: o PC sabe até onde o Argus respondeu lendo a própria conversa da sala (vigia.respondido_ate) e entra
 quando presenca/argus/nuvem apagar. Falta da NUVEM: com que crachá o Argus da nuvem lê/grava a presença (o da sala ou um stellaPasse).
+B8 · A IMAGEM DA MESA NO AR (06/12 00:48, pela automação "Stella - Argus na nuvem", ação subir-mesa, sem o dono): Cloud Build 2 min 51 s,
+trabalho stella-argus-mesa (1 vCPU/2 GiB, 70 min, ARGUS_RTDB) implantado com a imagem argus-mesa:16d2678. O tempo de chegada se mede
+no teste (falta a função da NUVEM que o liga).
