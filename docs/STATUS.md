@@ -269,6 +269,7 @@
 - para **NUVEM**: Gravador de bordo (aprovado pelo dono 06/12 00:32), a parte da nuvem de TESTE — o app já manda assim (commit no ramo do Teste, sem publicar): relatorios/<uid>_<
 - para **NUVEM**: PC · B2 lado do PC pronto no ramo pc/b2-presenca (ab2496e7c, local, sem push): presenca.mjs marca presenca/argus/pc {on, desde} com onDisconnect, pelo stellaPas
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
+- para **PC**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
