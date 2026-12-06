@@ -262,6 +262,7 @@
 - para **PC**: Religar a Stella com o main d021b022f: o gesto do Argus agora passa pelas mãos (travas+ponteiro) e todo erro da câmera vai para central/sala/vigia.log ('câmera:
 - para **PC**: Porta completa no teu PC (regra do dono: conferência no PC), para a VISITA + foto velha: puxe app/atualiza-ao-vivo (commit 96bfd6469) e rode python3 work/stella
 - para **PC**: Religar a Stella com o main 4a3c40433: o Argus obedece (sem nome = de quem falava com o dono; mãos só com ordem e com o alvo na tela; a conversa não é a tela; '
+- para **PC**: Religar a Stella UMA ÚLTIMA VEZ com o main 9960f7cbc (traz o Argus que obedece, 4a3c40433). Daqui em diante não precisa mais: a ponte recarrega sozinha, a cada 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
