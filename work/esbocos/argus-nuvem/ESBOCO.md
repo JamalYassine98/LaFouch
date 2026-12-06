@@ -90,7 +90,7 @@ presença e a Stella nascem para os SEIS (Semp, Titan, Elia, Lulinet, Laulinet, 
 entregam: o Argus (resultados das conferências), o Titan (os avisos que o app já calcula: caixa, preços, margem) e os outros pelas
 pendências do app que já são deles (o campo robo da Mesa 112a). Quando cada um virar IA, só passa a falar mais — a estrutura não muda.
 
-## 05/12 23:5x — B8 · A MESA NO ARGUS DA NUVEM (esboço ESBOCO · ESPERANDO O DONO · escada oficial aprovada 23:43)
+## 05/12 23:5x — B8 · A MESA NO ARGUS DA NUVEM (APROVADO PELO DONO 05/12 23:54 · escada oficial aprovada 23:43)
 Hoje: o dono chama o Argus na mesa → o pedido `sala_entra` vai para a nuvem → SÓ a ponte do PC o pega (vigia.py). PC desligado = o
 Argus nunca chega. O que muda (mesmo código, nada novo de tela):
 - **Quem pega o pedido — lógica, não tempo:** a presença ao vivo da B2 (aprovada 02/12 07:03; Realtime Database: o PC conectado,
