@@ -12,3 +12,9 @@ Decisão de 05/12 15:27 mantida: ninguém olha os pixels do celular do dono; cad
 - APP: uma função só lfOnde() (lê o lugar) e lfVai(onde) (volta a ele) — servem também ao Argus e às provas; a fala do dono grava `onde`.
 - NUVEM: a regra de salas/<c>/mensagens aceita o campo `onde` (só do dono, ≤ 200 caracteres).
 - PC/sessões: o aparelho da sessão (aparelho.na_mesa) faz lfVai(onde) da fala para ele e a câmera manda a foto; a sessão lê a foto.
+
+# ANTES do item 8 · A CÂMERA ABERTA VIRA "VISITA" (ESBOCO 06/12 19:4x — dono 19:28/19:33: "ocupando a tela inteira como se eu te desse uma visita")
+esboco_visita.jpg (fotos_visita.py): HOJE = a câmera aberta (quadro pequeno) × PROPOSTA = tocar numa câmera = a tela da sessão na
+TELA INTEIRA do celular do dono (sai o seu topo, a sua barra, a sua faixa e a conversa presa). Por cima, só o que é seu: a pílula
+"‹ Reunião" no alto (sai da visita; também o voltar do Android/Esc) e a conversa como o botão redondo de sempre; a resposta dele
+aparece em balão acima da barra dele. O ponteiro dele continua por cima. Substitui a câmera aberta de 05/12 (regra 7).
