@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Mesa: as mãos do Argus no vigia do PC | work/stella/central/vigia.py, work/stella/robos/argus/setor_app/ao_vivo.py |
 
 ## Fila
 
