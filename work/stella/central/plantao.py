@@ -204,13 +204,15 @@ def faz_voz(p, pid, saida):
     ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
     porta = os.path.join(casa.ferramenta('voz'), 'porta.py'); t = time.time()
     with open(os.path.join(saida, 'rodada.log'), 'w') as log:
-        if p.get('desenho'):   # voz nova por descrição: o Qwen3-TTS no venv dele
-            try: py = venv_python(QWEN_WIN, QWEN_REQ, log)
-            except subprocess.CalledProcessError as e: return {'estado': 'não rodou', 'motivo': 'preparar o Qwen3-TTS falhou (ver rodada.log): %s' % e}
-        else: py = voz_python()
+        qual = next((k for k in VENVS if p.get(k)), None)   # a ferramenta que tem venv próprio (tabela VENVS); senão, o das vozes
+        if qual:
+            nome, pasta, req = VENVS[qual]
+            try: py = venv_python(pasta, req, log)
+            except subprocess.CalledProcessError as e: return {'estado': 'não rodou', 'motivo': 'preparar o venv %s falhou (ver rodada.log): %s' % (nome, e)}
+        else: nome, py = 'voz', voz_python()
         win = py.endswith('.exe')   # o python do Windows só entende caminho do Windows
         cam = (lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()) if win else (lambda x: x)
-        m = motor('qwen' if p.get('desenho') else 'voz', py, cam, log); rc = None
+        m = motor(nome, py, cam, log); rc = None
         if m:
             sai = os.path.join(m, 'sai', pid + '.json')
             json.dump({'pedido': cam(ped), 'saida': cam(saida)}, open(os.path.join(m, 'entra', pid + '.json'), 'w', encoding='utf-8'))
@@ -236,6 +238,10 @@ PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
 TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124']
 GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
 QWEN_REQ = ['qwen-tts', 'soundfile']                    # Qwen3-TTS (Apache 2.0): voz nova desenhada por descrição
+CHATTER_WIN = casa.pc_ferramenta('voz', 'chatterbox-mtl')
+CHATTER_REQ = ['chatterbox-tts==0.1.4', 'soundfile']     # Chatterbox multilíngue (MIT): fala no jeito de um modelo (dono 06/12 15:00)
+# Uma tabela só: a chave do pedido de voz → (nome do motor quente, pasta do venv no PC, o que instalar além do torch)
+VENVS = {'desenho': ('qwen', QWEN_WIN, QWEN_REQ), 'chatterbox': ('chatterbox', CHATTER_WIN, CHATTER_REQ)}
 
 
 def venv_python(pasta, req, log):
