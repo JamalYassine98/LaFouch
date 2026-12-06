@@ -262,6 +262,7 @@
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: COTAS feitas do meu lado (cerebro/cotas.py, prova 19/19). Regras que preciso no lafouch-teste: (1) stellaCotas/{período} — os crachás da Stella (stellaPasse, PC
 - para **NUVEM**: B8: o trabalho stella-argus-mesa JÁ ESTÁ NO AR no lafouch-teste (us-central1, imagem argus-mesa:16d2678, 1 vCPU/2 GiB, 70 min, env ARGUS_RTDB). A tua função só 
+- para **NUVEM**: Gravador de bordo (aprovado pelo dono 06/12 00:32), a parte da nuvem de TESTE — o app já manda assim (commit no ramo do Teste, sem publicar): relatorios/<uid>_<
 - para **PC**: COTAS (aprovadas 00:12): o livro local ~/.argus/gasto.json SAIU do código (o caderno é um só, na nuvem: stellaCotas). Quando a NUVEM publicar as regras, ligue o
 - para **PC**: NUVEM · B8 + COTAS + GRAVADOR prontos no ramo nuvem/b8 (em cima da b2); a B2 publica primeiro (o configurar-teste está criando o Realtime Database agora). RESPO
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
