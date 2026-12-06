@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | cotas aprovadas: guardar + fila | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md, docs/APP-MAPA.md, work/esbocos/cotas/ESBOCO.md |
 | NUVEM | B2: presença ao vivo dos robôs no Realtime Database do lafouch-teste (onDisconnect) | tools/regras-teste.py |
 
 ## Fila
@@ -267,6 +266,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:13 — ESBOCO: trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM
 - 06/12 00:09 — ESBOCO: esboço da trava das cotas pronto (esperando o dono); mesa-compartilhada conferida (respondida pela Mesa 19:11) — mostrar ao dono
 - 06/12 00:08 — ESBOCO: câmeras de verdade das sessões (Reunião parte 2): aparelho de cada sessão + um crachá só; provas 6/6 ARGUS, 6/6 ESBOCO, 7/7 porta, 11/11, 10/10, 105/105
 - 06/12 00:02 — ESBOCO: B8: imagem leve da mesa pronta (sobe_mesa.sh, sem subir; contexto 121 MB, prova 11/11 de dentro dele); sobe.sh consertado (caminho quebrado desde a mudança para work/stella)
@@ -276,7 +276,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 23:50 — ESBOCO: B8: um Argus só nas falas + chegada mais curta (dono 23:50)
 - 05/12 23:48 — ESBOCO: B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)
 - 05/12 23:47 — ESBOCO: B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)
-- 05/12 23:44 — ESBOCO: escada oficial aprovada e guardada (memória + lista viva); esboço da mesa na nuvem vem depois do teste da v655
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo

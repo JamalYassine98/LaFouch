@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "cotas aprovadas: guardar + fila",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/APP-MAPA.md",
-  "work/esbocos/cotas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796526799.775647,
+   "r": "trava das cotas APROVADA 00:12 e guardada (memória, lista viva, mapa); fila cotas-trava; recado NUVEM"
+  },
   {
    "t": 1796526568.9935818,
    "r": "esboço da trava das cotas pronto (esperando o dono); mesa-compartilhada conferida (respondida pela Mesa 19:11) — mostrar ao dono"
@@ -43,10 +42,6 @@
   {
    "t": 1796525238.6106946,
    "r": "B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)"
-  },
-  {
-   "t": 1796525051.389306,
-   "r": "escada oficial aprovada e guardada (memória + lista viva); esboço da mesa na nuvem vem depois do teste da v655"
   }
  ],
  "leu": 1796526021.9870954
