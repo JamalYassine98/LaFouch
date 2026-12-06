@@ -50,3 +50,8 @@ Parte 1 · Parte 2 · Parte 3 · Parte 4 — cada uma com "aprovado". Depois: o 
 Fotos sem erro de página (Hoje × Proposta). NÃO testado: aparelho real. O registro e a leitura das sessões não são tela do dono.
 - Dono 00:31: "é exatamente o que precisamos" + PEDIR PELO CHAT: na conversa compartilhada o dono pode pedir o diagnóstico ("Argus,
   o que houve com a venda?") e o Argus responde ali com a leitura do caso (curta, no jeito dele); o registro completo segue só com as sessões.
+- FEITO (ESBOCO 06/12 ~01:1x, prova_casos 14/14): a LEITURA do Argus — work/stella/robos/argus/motor/casos.py: agrupa (mesma mensagem,
+  números trocados por #, no mesmo arquivo:linha = um caso; Teste e oficial juntos), urgente = oficial desde a 1ª ou 3 vezes; a Stella
+  (grátis) dá título ≤ 28 letras, causa ≤ 40 e o porquê — sem certeza fica "Erro em <tela>" / "sem causa provável ainda"; entrega em
+  stellaPendencias/caso-<assinatura> (o mesmo documento, a contagem sobe); só relê o caso que mudou. Falta: ligar no plantão (PC) e no
+  Argus da nuvem, lendo relatorios/ (NUVEM: a regra de leitura para o crachá do Argus).

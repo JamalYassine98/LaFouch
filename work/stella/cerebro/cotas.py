@@ -42,6 +42,9 @@ class CadernoMemoria:
     def pendencia(self, id_, doc):   # o mesmo id = a mesma pendência (uma vez por período): escrever de novo não duplica
         if self.fora: raise IOError('sem acesso ao caderno')
         self.pend.setdefault(id_, doc)
+    def poe_pendencia(self, id_, doc):   # a pendência que MUDA (o caso do gravador: a contagem sobe) — substitui
+        if self.fora: raise IOError('sem acesso ao caderno')
+        self.pend[id_] = doc
 
 
 class CadernoNuvem:
@@ -76,6 +79,10 @@ class CadernoNuvem:
     def pendencia(self, id_, doc):
         f = {k: ({'booleanValue': v} if isinstance(v, bool) else {'stringValue': str(v)}) for k, v in doc.items()}
         self._commit({'update': {'name': self._nome('stellaPendencias', id_), 'fields': f}, 'currentDocument': {'exists': False},
+                      'updateTransforms': [{'fieldPath': 'em', 'setToServerValue': 'REQUEST_TIME'}]})
+    def poe_pendencia(self, id_, doc):   # o caso do gravador (a contagem sobe): o mesmo documento, substituído
+        f = {k: ({'booleanValue': v} if isinstance(v, bool) else {'stringValue': str(v)}) for k, v in doc.items()}
+        self._commit({'update': {'name': self._nome('stellaPendencias', id_), 'fields': f},
                       'updateTransforms': [{'fieldPath': 'em', 'setToServerValue': 'REQUEST_TIME'}]})
 
 
