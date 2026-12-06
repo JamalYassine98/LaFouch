@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | v655: esperar ESBOCO (conhecidos + A–C), NUVEM (DONO: SAI functions) e PC (lf_boas no main); a porta completa roda no PC do dono (regra 03/12–05/12) | — |
 | PC | lf_boas no main; depois a porta completa do app/atualiza-ao-vivo no PC | work/stella/robos/argus/setor_app/no_emulador/coleta.py, work/stella/robos/argus/provas/parte10e_android.py |
 
 ## Fila
@@ -269,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 17:08 — APP: v655 em 5e08923f0 (main junto, conhecidos da ESBOCO); a porta completa roda no PC do dono — esperando o resultado do PC
 - 06/12 17:07 — ESBOCO: v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta
 - 06/12 16:39 — NUVEM: Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main
 - 06/12 16:24 — APP: porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android
@@ -293,4 +293,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 00:16 — NUVEM: B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
-- 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo
