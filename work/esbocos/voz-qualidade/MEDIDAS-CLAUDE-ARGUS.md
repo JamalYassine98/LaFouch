@@ -148,3 +148,6 @@ Google Colômbia (estúdio, CC BY-SA) 4,61 (15/17) · Common Voice "Paraguai" (r
 O paraguaio-b0be (origem do timbre do Argus) é o MELHOR paraguaio: 4,94.
 Pedido esboco-sotaque-3 (troca para argus.wav), só nota ≥4,5: BR CML 5417 · 8655 · 12710 · PY b0be1eb2 · 1f914d56 · 8f83c6cc · CO 4310 · 1523.
 Faltam BR com região marcada E limpos (os audiolivros não dizem a região).
+- 06/12 14:19 · DONO (ouvido): "limpa 6 do Paraguai é absolutamente perfeita" = fala do paraguaio REAL 8f83c6cc (Common Voice CC0,
+  rio-platense sem sh, 30–39 anos, nota NISQA 4,54) + timbre argus.wav. Primeiro par de verdade da régua (nota máxima do dono).
+  Não é a voz final do Argus: é a referência de JEITO DE FALAR em espanhol que o dono aprovou de ouvido.
