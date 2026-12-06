@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | câmera apagada: token da mesa anterior (token-camera.patch, por dentro) | src/97-nuvem.js, src/97-nuvem-segura.js, src/nucleo/teste-ao-vivo.js |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila
@@ -271,6 +270,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 20:29 — APP: v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC
 - 06/12 19:56 — APP: v656 (5.75.0) PUBLICADA só no LaFouch Teste (592d20dbf, run 47712920420); OK ESBOCO e selo concedidos pelo dono 19:54; oficial v641 intocado
 - 06/12 19:53 — APP: visita + foto velha em 96bfd6469 (Teste, sem publicar); fotos à ESBOCO; porta completa pedida ao PC
 - 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
@@ -295,4 +295,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
 - 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono
 - 06/12 09:25 — PC: B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)
-- 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa

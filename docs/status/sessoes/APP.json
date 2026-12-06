@@ -1,12 +1,12 @@
 {
  "nome": "APP",
- "agora": "câmera apagada: token da mesa anterior (token-camera.patch, por dentro)",
- "arquivos": [
-  "src/97-nuvem.js",
-  "src/97-nuvem-segura.js",
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796599767.6178253,
+   "r": "v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC"
+  },
   {
    "t": 1796597797.9550133,
    "r": "v656 (5.75.0) PUBLICADA só no LaFouch Teste (592d20dbf, run 47712920420); OK ESBOCO e selo concedidos pelo dono 19:54; oficial v641 intocado"
@@ -42,10 +42,6 @@
   {
    "t": 1796522288.197668,
    "r": "Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo"
-  },
-  {
-   "t": 1796521348.6238992,
-   "r": "câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)"
   }
  ],
  "leu": 1796599669.8527873
