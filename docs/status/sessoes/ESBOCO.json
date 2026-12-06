@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "arrumação: inventário voz + gesto + cérebro (só leitura)",
- "arquivos": [
-  "work/esbocos/voz-qualidade/INVENTARIO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796582628.6897657,
+   "r": "inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo)."
+  },
   {
    "t": 1796580817.2792249,
    "r": "voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus)."
@@ -40,10 +42,6 @@
   {
    "t": 1796562902.9742215,
    "r": "Argus: parte vazia ≠ tela vazia (opção A); exceção da limpeza v655; SAI do dono vale"
-  },
-  {
-   "t": 1796562771.184449,
-   "r": "Argus: exceção da limpeza (v655) e SAI do dono para código que roda (14/14)"
   }
  ],
  "leu": 1796574283.6077545
