@@ -120,3 +120,12 @@ Conclusão (prova antes de construir):
 - NÃO VALE (ainda): ɨ — os brasileiros têm muito (o reconhecedor escreve o "i/e" reduzido como ɨ). O "sɨŋor = Portugal" de antes estava ERRADO.
 - NÃO VALE: tʃ/dʒ — o reconhecedor quase nunca escreve; e o "Portugal" deu mais que os brasileiros (rótulo duvidoso).
 - Uma pessoa por grupo não basta: a variação entre pessoas é maior que entre sotaques. Calibrar exige muitas vozes com o sotaque rotulado (Common Voice: campo "accents").
+
+## Acervo Common Voice 17 com sotaque rotulado (06/12 13:50, dono: "sim, tudo que precisarem")
+Fonte: HF fixie-ai/common_voice_17_0 (CC0), só falas com sotaque/variante marcados, até 20 por pessoa
+(medir/baixa_commonvoice.py). Indo para D:\Stella\ferramentas\voz\dados\commonvoice-17 (pt pronto; es em partes).
+- PT: 3.481 falas — Brasil (variante) 155 pessoas, Portugal 13+, Paulista 21 homens, Carioca 8, Nordeste 12, Sul 9, Mineiro 9, "neutro"/"pouco sotaque" 5.
+- ES: 23 mil+ falas, 4.000 pessoas — México 988, Andino 627, España Norte 428 / Centro 325 / Sur 177 / Canarias 133, Rioplatense 379, Caribe 385, América central 261, Chile 198.
+Amostras para o dono escolher o sotaque (pedido esboco-sotaque-1, troca de timbre Chatterbox VC para argus.wav):
+pt-neutro (17406c73, "neutro") · pt-sp (d36c73b1, Paulista) · pt-rio (b59b5827, Carioca) · es-paraguai (939991df, rio-platense sem "sh") · es-mexico (1e27ca7f).
+Calibração do ouvido (medir/sotaque_ouvido.py): rodando — 18 pessoas por região, 5 falas cada.
