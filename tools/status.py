@@ -93,7 +93,22 @@ def marcados(menos):
     if s==menos: continue
     for a in sess(s)['arquivos']: m[a]=s
   return m
+SESSOES_MESA=('APP','ESBOCO','NUVEM','SITE','PC')
+def enderecos(dias=30):
+  """o endereço MAIS NOVO da conversa de cada sessão (dono 21:47, botão "Chamar ›" da Reunião): tirado das assinaturas
+  Claude-Session dos commits dela ('status: APP …' / 'APP: …'). A sessão que renasce assina com o endereço novo no 1º commit."""
+  import re
+  try: out=subprocess.run(['git','-C',RAIZ,'log','--since=%d days ago'%dias,'--format=%x1e%s%x1f%b'],capture_output=True,text=True).stdout
+  except Exception: return {}
+  e={}
+  for r in out.split('\x1e')[1:]:
+    s,b=(r.split('\x1f',1)+[''])[:2]
+    m=re.search(r'Claude-Session: (https://claude\.ai/code/session_[A-Za-z0-9]+)',b)
+    q=re.match(r'status: (?:recado de )?([A-Z]+)\b',s) or re.match(r'([A-Z]+):',s)
+    if m and q and q.group(1) in SESSOES_MESA and q.group(1) not in e: e[q.group(1)]=m.group(1)
+  return e
 def monta():
+  json.dump(enderecos(),open(os.path.join(D,'sessoes.json'),'w'),indent=1,sort_keys=True)
   L=['# STATUS — MONTADO AUTOMATICAMENTE por tools/status.py (NÃO editar à mão)','',le(os.path.join(D,'cabecalho.md')).strip(),'','## Em andamento','','| Sessão | Agora | Arquivos marcados |','|---|---|---|']
   for s in todas():
     o=sess(s)
