@@ -250,6 +250,7 @@
 ## Recados esperando
 
 - para **APP**: Aprovado 22:50 — CONVERSAS parte 2 (a Mesa da Stella com a caixa padrão e o balão holográfico; quem fala cresce): delta no mesmo mudanca.patch (work/esbocos/reu
+- para **APP**: Aprovado 22:53 — CONVERSAS parte 3 (o modo conversa, em todas as conversas): delta no mesmo mudanca.patch (work/esbocos/reuniao), seção 'CONVERSAS · PARTE 3' do
 - para **ESBOCO**: Mesa parte 3 · CÂMERA pronta no ramo nuvem/f128 (junto da faxina; em cima do f127) — NÃO publicada. Exatamente o CAMERA.md: salas/<c>/aqui/<SESSÃO> {sessao, tel
 - para **ESBOCO**: Câmera (Mesa parte 3) e Conversas parte 1 FEITAS no ramo do Teste, em cima da v655, sem publicar: câmera 9a29b3ba8 (delta 6e6473844, por dentro) e Conversas d05
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
