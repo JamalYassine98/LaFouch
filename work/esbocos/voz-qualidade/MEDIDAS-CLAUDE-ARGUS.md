@@ -84,3 +84,20 @@ Frase: "Senhor, a venda não salvou. Já sei a causa."
 | tom médio Hz | 168 | 98 | 98 · 130 · 113 |
 
 Timbre (ECAPA): NOVA × antiga PT 0,74 · NOVA × Argus ES 0,61 · antiga × Argus ES 0,74.
+
+## Ouvido de sotaque — fonemas (06/12 13:20) — medir/fonemas.py
+Reconhecedor de fonemas (wav2vec2-xlsr-53-espeak) + o esperado do espeak-ng (pt-br / es-419).
+Conta marcas de sotaque nas 31 frases de cada língua.
+
+PT (esperado BR | Claude | Argus antigo):
+- ditongo nasal ão/õe/ãe 13 | 10 | 0 · vogal nasal 33 | 16 | 0
+- z sonoro (casa, causa) 36 | 23 | 6 · ʒ/ʃ (já, chave) 49 | 47 | 21
+- exemplo: "durante a noite" → Argus "durante noiji ti"; "resumo" → "xeʒumu".
+Tomadas NOVA: nɐ̃ʊ̃ e kaʊzɐ certos; "salvou" sai "saʊlvo" e "senhor" sai "sɨŋor" (ɨ = marca de Portugal).
+Antiga: "não"→"no", "causa"→"kausa", "salvou"→"salvo".
+
+ES (esperado es-419 | Claude | Argus):
+- θ (zeta da Espanha) 0 | 25 | 17 — suspeito: pode ser confusão s/θ do reconhecedor; precisa calibrar
+  com vozes nativas conhecidas antes de valer (prova antes de construir).
+- ʝ (yo, llama) 7 | 0 | 0 · z, nasal 0 | 0 | 0.
+Contagem de tʃ/dʒ e ɨ ainda não vale: o reconhecedor escreve "t ɨ ʃ" separado (ajustar).
