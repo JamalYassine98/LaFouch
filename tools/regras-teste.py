@@ -26,11 +26,13 @@ CABECA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — N
 # Relatório de erro do app "LaFouch Teste": o app (login anônimo) só CRIA; ninguém lê, muda ou apaga pelo celular.
 # As sessões leem com a conta só-leitura (tools/relatorios). No máximo 20 por aparelho por hora: o nome do documento é
 # <uid>_<hora>_<n>, com a hora de agora e n de 0 a 19, e criar um nome que já existe é negado.
+# (06/12: era math.floor(int/int) — nas regras int/int já é inteiro e math.floor(int) dá erro → TODO relatório era recusado;
+#  agora int(...). Achado pela prova do emulador do GRAVADOR.)
 RELATORIOS = """    // TESTE (28/11/2026): relatório de erro do app "LaFouch Teste" — só criar; leitura só pelas sessões (conta só-leitura)
     match /relatorios/{id} {
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
-        && id.matches('^' + request.auth.uid + '_' + string(math.floor(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
+        && id.matches('^' + request.auth.uid + '_' + string(int(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
         && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto', 'grave', 'pacote'])
         && request.resource.data.keys().hasAll(['canal', 'v', 'tela', 'erro', 'ts'])
         && request.resource.data.canal in ['teste', 'oficial']   // GRAVADOR (dono 06/12 00:32): o app oficial também entrega aqui
