@@ -233,6 +233,7 @@
 - **mesa-compartilhada** — implementado junto com a Mesa (dono 05/12 19:11: crachá = código da sala; porta interna __lfMesa) — as 2 perguntas respondidas
 - **mesa-encaminhar-lugar** — APROVADO 06/12 19:28 — montável a fazer (ESBOCO) depois do conserto da câmera aberta; IMPLEMENTAR: APP + NUVEM + PC
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
+- **mesa-visita** — APROVADO 06/12 19:41 — montável a fazer (ESBOCO); depois IMPLEMENTAR (APP); vem ANTES de mesa-encaminhar-lugar
 - **modo-visita** — aprovado pelo dono 02/12 12:16 — sem tela nem botão; entra com a 112b (robôs com IA); digital do dono só no 'sim' do que mexe na loja (mapa, linha da Mesa da Stella)
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
 - **modularizacao** — APROVADO como caminho 27/11 10:40 — começa amanhã pelo P0 (com o dono); nada de implementar hoje
