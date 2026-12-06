@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | github-publica pode usar a conta stella-nuvem (teste) + run 47612360562 + juntar main | tools/configura-publicar-nuvem.sh |
 
 ## Fila
 

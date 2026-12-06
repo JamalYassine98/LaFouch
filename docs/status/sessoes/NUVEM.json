@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "github-publica pode usar a conta stella-nuvem (teste) + run 47612360562 + juntar main",
+ "arquivos": [
+  "tools/configura-publicar-nuvem.sh"
+ ],
  "ultimas": [
   {
    "t": 1796530586.3846354,
