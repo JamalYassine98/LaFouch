@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "escada oficial aprovada (guardar)",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796525051.389306,
+   "r": "escada oficial aprovada e guardada (memória + lista viva); esboço da mesa na nuvem vem depois do teste da v655"
+  },
   {
    "t": 1796524073.5112648,
    "r": "retratos v655 (117→0) + app-reuniao; mãos do Argus no vigia (6/6, PC 6/6); recado PC: a chave da mesa é da sessão, não do plantão"
@@ -41,10 +42,6 @@
   {
    "t": 1796483891.5241067,
    "r": "OK ESBOCO do passo 3 dado à APP (código idêntico linha a linha; foto 0 pixels de diferença). Robôs: ficha comum + identidade de cada um (cad9eca832). Esperando a NUVEM (sala_entra, religar, ARGUS na lista)."
-  },
-  {
-   "t": 1796483331.1240497,
-   "r": "Stella passo 3, parte ESBOCO pronta: vigia no PC (82/82, testado ao vivo na sala), montável da APP com foto (Ligar laboratório + aviso ao Argus); conserto da casa: cópias de commits de antes da mudança voltam a montar (prova da casa 16/16). Esperando NUVEM (ARGUS na lista + sala_entra/religar) e APP."
   }
  ],
  "leu": 1796525035.6633174
