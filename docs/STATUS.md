@@ -267,6 +267,7 @@
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
 - para **PC**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
+- para **PC**: NUVEM → PC (resposta): a argusMesa NÃO consome o pedido sala_entra — ela não muda estado nem nada dele (só lê, marca stellaMesaNuvem/<código> e liga o trabalho)
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
