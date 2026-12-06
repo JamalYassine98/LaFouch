@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "v655 Reunião + Chamar › — selo e publicar só no Teste",
- "arquivos": [
-  "www/sw.js",
-  "docs/novidades.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796521348.6238992,
+   "r": "câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)"
+  },
   {
    "t": 1796518451.145914,
    "r": "Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote"
@@ -41,10 +42,6 @@
   {
    "t": 1796355988.152991,
    "r": "v650 (5.69.0) publicada SÓ no LaFouch Teste (7a87eece1): fio da tela Vozes até stellaPedidos; oficial segue v641"
-  },
-  {
-   "t": 1796355498.543502,
-   "r": "v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641"
   }
  ],
  "leu": 1796521187.7148438
