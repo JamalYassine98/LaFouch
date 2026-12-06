@@ -2,7 +2,7 @@
 # UM CADERNO SÓ, na nuvem de testes (Firestore lafouch-teste, stellaCotas/<período>), somado por quem gasta — o PC e o Argus da nuvem —
 # com "incremento" (duas máquinas somando juntas não se atropelam). SEM cópia no PC (dono 00:11: "um único caderno, assim NUNCA erra";
 # sem internet não há o que gastar). UMA tabela só (aqui): os robôs só perguntam pode() antes e anotam gastou() depois.
-#   80% → um aviso (Pendência na Central Stella, dono 00:10), uma vez por período · 100% → urgente + o degrau fecha.
+#   80% → um aviso (Pendência na Central Stella, linhas do ARGUS — ele cuida das máquinas, 03/12 06:27), uma vez por período · 100% → urgente + o degrau fecha.
 # Sem acesso ao caderno: o que se paga ou tem cota contada FECHA (na dúvida, não gasta); o Groq segue, porque a régua é dele mesmo.
 # Prova: work/stella/provas/prova_cotas.py
 import time, datetime
@@ -101,7 +101,7 @@ def _avisa(cota, usado, limite, pag):
     quanto = '%s de %s %s' % (num(usado), num(limite), t.get('unid', '')) if limite else ''
     texto = ('Cota de %s em %d%%' % (t['nome'], nivel)) if nivel == 80 else ('Cota de %s acabou' % t['nome'])
     sub = quanto + (' · ' + t['fecha'] if nivel == 100 else '')
-    try: _cad().pendencia('cota-%s-%s-%d' % (cota, pag, nivel), {'robo': 'stella', 'titulo': texto, 'sub': sub.strip(' ·'), 'grave': nivel == 100})
+    try: _cad().pendencia('cota-%s-%s-%d' % (cota, pag, nivel), {'robo': 'argus', 'titulo': texto, 'sub': sub.strip(' ·'), 'grave': nivel == 100})
     except IOError: pass
 
 
@@ -141,7 +141,7 @@ def fecha(cota, agora=None):
     try: _cad().poe(pag, cota + '_fechado', True)
     except IOError: return
     t = TABELA[cota]
-    try: _cad().pendencia('cota-%s-%s-100' % (cota, pag), {'robo': 'stella', 'titulo': 'Cota de %s acabou' % t['nome'], 'sub': t['fecha'], 'grave': True})
+    try: _cad().pendencia('cota-%s-%s-100' % (cota, pag), {'robo': 'argus', 'titulo': 'Cota de %s acabou' % t['nome'], 'sub': t['fecha'], 'grave': True})
     except IOError: pass
 
 
