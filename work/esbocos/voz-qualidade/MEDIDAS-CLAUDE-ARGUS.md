@@ -54,3 +54,18 @@ duração Argus/Claude: 1.18
 - Limpeza do timbre PT: HNR 9,3 × 12,4 dB (mais rouco/soprado); jitter maior em 90% das frases.
 - Chiado 4–8 kHz (S, Z, X): 4–5× mais que o Claude em ~95% das frases.
 - Atenção: a voz do Claude gravada em PT (148 Hz) e em ES (104 Hz) não é a mesma — por isso a régua mede relativo.
+
+## Ouvido virtual (06/12 12:50) — medir/ouvido.py
+Três "ouvidos" prontos (grátis, CPU): VoxLingua107 (que língua/sotaque é), Whisper small
+(o que entendeu e em que língua), ECAPA (quem fala / timbre).
+
+| | Claude PT | Argus PT | Claude ES | Argus ES |
+|---|---|---|---|---|
+| chance de ser a língua certa (VoxLingua) | 1,00 | 0,00 | 0,86 | 0,76 |
+| Whisper reconhece a língua certa | 31/31 | 8/31 | 31/31 | 25/31 |
+| erro de palavras (WER) | 0,00 | 0,58 | 0,07 | 0,00 |
+
+- Argus PT, segundo o VoxLingua: galego 15, catalão 4, português 4, occitano 2, espanhol 2, outros 4.
+- Whisper no Argus PT: "Senyor, a venda no salvo. Ja sé a causa." · "Qualche cosa è so mi s'amare per un nome."
+- Timbre estável: Argus consigo 0,76 (PT×ES 0,75); Claude consigo só 0,27 (a voz do Claude muda — confirma medir relativo).
+- UTMOS (nota de naturalidade 1–5) não baixou daqui (403); fica para a placa do PC.
