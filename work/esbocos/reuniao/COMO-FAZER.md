@@ -59,3 +59,9 @@ mesa pelo __reuEsboco. Agora a mesa sai da sala (um lugar só): aberta = o códi
 pela porta (`sessoes` do documento da sala, lido na ronda de 2 s que já existe → TV.sessoes); chamados = S.reuChama (gravado ao
 abrir). `reuSala()` no 97-reuniao-teste.js; __reuEsboco só nas fotos (REU.esboco). Provado: sala testando com ARGUS e ESBOCO →
 "2 na mesa · até 21:10" e 2 câmeras; as 15 telas dos esboços sem erro.
+
+## Esboço 05/12 21:1x — COPIAR CHAMADO (espera o dono; acordar sozinho encerrado 20:56)
+Na câmera de quem foi marcado e ainda não chegou (reuCamHtml, p.vem): botão "Copiar chamado" (data-act reuCopia) abaixo de "chamando…";
+copia "Mesa aberta até HH:MM — <NOME>, entre na mesa." (reuChamado; sem código: a sessão entra com a própria chave, tools/mesa.py) e
+avisa "Copiado · cole na conversa do <ID>" (lfToast 'ok'). O apagado do chamado passa do cartão inteiro para .saLivre/.saEt — o botão
+fica aceso (44 px). Texto da mesa fechada: "copie o chamado de cada um e cole na conversa dele". Prova: fotos5.py → esboco_copiar_chamado.jpg.
