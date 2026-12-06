@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | porta completa e selo da v655 (juntar o main: retratos novos) | — |
-| ESBOCO | gravador aprovado: guardar + fila | docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md, docs/APP-MAPA.md, work/esbocos/gravador/ESBOCO.md |
 
 ## Fila
 
@@ -269,6 +268,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 00:32 — ESBOCO: gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único
 - 06/12 00:30 — ESBOCO: gravador: montável do caso do Argus na Central Stella (esperando o dono)
 - 06/12 00:22 — ESBOCO: esboço do gravador de bordo (4 partes, esperando o dono); B8 alinhado com a B2 (12/12); recados NUVEM (crachá) e PC (correção)
 - 06/12 00:21 — ESBOCO: esboço do gravador de bordo (4 partes) — esperando o dono
@@ -279,7 +279,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 00:02 — ESBOCO: B8: imagem leve da mesa pronta (sobe_mesa.sh, sem subir; contexto 121 MB, prova 11/11 de dentro dele); sobe.sh consertado (caminho quebrado desde a mudança para work/stella)
 - 06/12 00:00 — ESBOCO: B8 parte do Argus pronta (sem publicar): vigia troca/desde/abertura, SalaNuvem.chegou, entrada.py mesa; provas 11/11, 105/105, 10/10, 6/6; recados NUVEM e PC com o combinado
 - 05/12 23:55 — ESBOCO: B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC
-- 05/12 23:53 — ESBOCO: B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)
 - 05/12 23:13 — APP: ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois
 - 05/12 22:59 — NUVEM: Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada
 - 05/12 22:58 — APP: Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo

@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "gravador aprovado: guardar + fila",
- "arquivos": [
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md",
-  "docs/APP-MAPA.md",
-  "work/esbocos/gravador/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796527977.2655182,
+   "r": "gravador de bordo APROVADO 00:32 e guardado (memória, lista viva, mapa); Fila: implementar em fatias depois do teste único"
+  },
   {
    "t": 1796527800.9887521,
    "r": "gravador: montável do caso do Argus na Central Stella (esperando o dono)"
@@ -43,10 +42,6 @@
   {
    "t": 1796525705.5550416,
    "r": "B8 aprovado e guardado (memória, lista viva, mapa); fila B2 e B8; recados NUVEM e PC"
-  },
-  {
-   "t": 1796525583.271761,
-   "r": "B8: chegada como pensando… + ordem B2→B8→B1 (dono 23:52)"
   }
  ],
  "leu": 1796527261.5821903
