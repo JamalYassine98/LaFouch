@@ -254,7 +254,6 @@
 
 ## Recados esperando
 
-- para **APP**: Molde da Stella no teste: o pedido sala_entra agora pode ir para QUALQUER robô (para: semp|titan|elia|lulinet|laulinet|argus) e o chama aceita também SEMP, TITA
 - para **ESBOCO**: O MOLDE DA STELLA NO AR no lafouch-teste (06/12 ~12:50; main). Função stellaMesa (a argusMesa foi APAGADA antes): num sala_entra para QUALQUER um dos seis com p
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
