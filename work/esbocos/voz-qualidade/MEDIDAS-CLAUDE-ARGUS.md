@@ -129,3 +129,14 @@ Fonte: HF fixie-ai/common_voice_17_0 (CC0), só falas com sotaque/variante marca
 Amostras para o dono escolher o sotaque (pedido esboco-sotaque-1, troca de timbre Chatterbox VC para argus.wav):
 pt-neutro (17406c73, "neutro") · pt-sp (d36c73b1, Paulista) · pt-rio (b59b5827, Carioca) · es-paraguai (939991df, rio-platense sem "sh") · es-mexico (1e27ca7f).
 Calibração do ouvido (medir/sotaque_ouvido.py): rodando — 18 pessoas por região, 5 falas cada.
+
+## Ouvido do "robótico" (06/12 14:20) — medir/robotico.py
+Dono: as amostras esboco-sotaque-1 (timbre = argus.wav) "ficaram robóticas". Verdade de partida = o ouvido dele.
+- NISQA-TTS (nota de naturalidade de voz sintética) NÃO serve: deu argus.wav 4,47 e os nativos reais 1,7–3,9 (pune microfone ruim, não o robô).
+- Medidas que separam o robô do humano nos 5 pares nativo → convertido:
+  micro-variação do tom quadro a quadro (sobe 5/5: a voz "treme" artificial), ruído chiado 2–7 kHz (sobe 4/5),
+  ritmo das sílabas na energia 2–8 Hz (cai 4/5: fala mais "lisa").
+- CAUSA achada: o argus.wav já é uma voz GERADA (escolhe-7: Kokoro + troca para o paraguaio-b0be). Contra a gravação real dele:
+  micro-tom 0,45 × 0,35 · ruído 10,7 × 6,5 · HNR 9,4 × 11,8. Cada troca para o argus.wav herda o robô.
+- Teste esboco-sotaque-2: mesmas falas com o timbre tirado da gravação REAL (paraguaio-b0be.wav). Desvio médio do nativo original:
+  micro-tom +0,062 → +0,040 · ruído +2,75 → +1,67 · ritmo −0,044 → −0,008. Mais perto do humano em 3 de 4 medidas (HNR igual).
