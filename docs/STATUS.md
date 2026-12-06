@@ -255,6 +255,7 @@
 
 ## Recados esperando
 
+- para **APP**: Medidor v655 (24 das telas da Stella): NÃO gravar como conhecido. (a) 'Caminho app → site' na Sala do Argus não devia existir — dono 03/12 17:48 mandou tirar 'C
 - para **ESBOCO**: Porta da v655 (b5274e0a3), mais um bloco: MEDIDOR FALHA (86). (1) 62 são 'mexe com reduzir movimento' em quase todas as telas: era uma 2ª regra de transição dos
 - para **ESBOCO**: (E) e (F) não se repetem aqui fora, com toque de verdade no simulador: Ajustes › Impressora ⌄ abre (548 → 637 px) e fecha no navegador; Sala do Argus › Pendênci
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
