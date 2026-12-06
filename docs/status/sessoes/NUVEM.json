@@ -1,7 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Molde da Stella: stellaMesa para qualquer robô + Argus lê relatorios + apagar o trabalho velho (teste)",
+ "arquivos": [
+  "functions/mesanuvem.js",
+  "tools/regras-teste.py",
+  "firestore.rules",
+  "functions/sala.js"
+ ],
  "ultimas": [
   {
    "t": 1796566683.0901732,
