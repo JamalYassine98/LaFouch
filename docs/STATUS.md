@@ -254,7 +254,6 @@
 
 ## Recados esperando
 
-- para **APP**: Medidor v655 (24 das telas da Stella): NÃO gravar como conhecido. (a) 'Caminho app → site' na Sala do Argus não devia existir — dono 03/12 17:48 mandou tirar 'C
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 06/12 15:10: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-05: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
