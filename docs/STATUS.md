@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila
 
