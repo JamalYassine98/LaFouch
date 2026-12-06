@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796518451.145914,
+   "r": "Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote"
+  },
+  {
    "t": 1796515838.398034,
    "r": "Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796355498.543502,
    "r": "v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641"
-  },
-  {
-   "t": 1796353441.8196893,
-   "r": "v648 (5.67.0) publicada SÓ no LaFouch Teste (02612ec89, run 47255917636): conserto por dentro do download do APK (cria a pasta 'apk' do cache antes do downloadFile); sem rodada de testes a pedido do dono; oficial segue v641"
   }
  ],
  "leu": 1796355306.329449
