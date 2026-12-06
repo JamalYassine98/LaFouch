@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "v655 Reunião + Chamar › — selo e publicar só no Teste",
+ "arquivos": [
+  "www/sw.js",
+  "docs/novidades.json"
+ ],
  "ultimas": [
   {
    "t": 1796518451.145914,
@@ -44,5 +47,5 @@
    "r": "v649 (5.68.0) publicada SÓ no LaFouch Teste (22b0a9545): super patch Fila 124 (mouse + Fale com o Claude + Máquinas/Vozes), sem selo a pedido do dono; OK ESBOCO pelo laboratório; oficial segue v641"
   }
  ],
- "leu": 1796355306.329449
+ "leu": 1796519050.027899
 }
