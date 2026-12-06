@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "B8: troca automática nuvem→PC",
- "arquivos": [
-  "work/esbocos/argus-nuvem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796525339.7527108,
+   "r": "B8: PC voltou → a mesa passa ao PC sozinha (dono 23:48)"
+  },
   {
    "t": 1796525238.6106946,
    "r": "B8 esboço: a mesa no Argus da nuvem (esperando o dono); escada guardada corrigida (B2 ao vivo)"
@@ -40,10 +42,6 @@
   {
    "t": 1796497181.025507,
    "r": "Hoje à tarde: parte 1a do Argus PROVADA NO PC (rodada inteira 31,8 min, lista guardada); a Stella OLHOU as fotos reais pelo Groq (4/4, 9 achados) — o PC (Ollama) ajustado para responder a tempo; cérebro na casa da Stella com caderno (C2); conversa no laboratório e sem código (Sala/Mesa: o PC já responde); consertos achados no PC de verdade; D:\\\\Stella com o escudinho stella.pyw; esboço do passo 0 da Mesa esperando o dono."
-  },
-  {
-   "t": 1796486882.6192794,
-   "r": "Stella passo 3 TESTADO AO VIVO (sala 265146, v654): Argus entra em ~1 s pelo Ligar laboratório e responde o dono com a tela que vê. Conserto do vigia (96147e7472): ordens na regra da sala 0001–9999 (antes 6 dígitos → 403 → 'não consegui ler'); prova_plantao 85/85. Autoprova aqui 26/26 em 6,1 min (no PC cai: obra sem www/)."
   }
  ],
  "leu": 1796525035.6633174
