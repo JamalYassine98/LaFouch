@@ -1,4 +1,4 @@
-  // A SALA DO ARGUS no celular (dono 03/12 14:17, esboço work/argus/esbocos/salas-celular/esboco_sala_argus_final.png; fundamento
+  // A SALA DO ARGUS no celular (dono 03/12 14:17, esboço work/esbocos/salas-celular/esboco_sala_argus_final.png; fundamento
   // da casa 03/12 14:12): na Stella o dono VÊ o robô trabalhando — o trabalho é a cena. Uma tela de celular, sem rolar: o nome e os
   // números da rodada, a fila dos trabalhos dele, ele ao vivo, a parede de olhos em carrossel (a tela da vez no meio; amarelo =
   // atenção), o selo por cima do quadro no fim e, ao pé da cena, Pendências ⌄ | Mesa de trabalho › numa faixa azulada.

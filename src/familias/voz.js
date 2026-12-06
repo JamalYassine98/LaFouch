@@ -66,7 +66,7 @@
     document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-voz'); if (k) vozS()[k] = e.target.value; });
   });
   // A CAIXA DE PEDIDOS DA STELLA (stellaPedidos, regras da NUVEM 04/12 00:38): o dono (login da nuvem do app) cria o pedido para o
-  // robô escolhido; o plantão do PC (work/argus/plantao/ponte_stella.py, com o crachá do robô) faz e responde no mesmo documento
+  // robô escolhido; o plantão do PC (work/stella/central/ponte_stella.py, com o crachá do robô) faz e responde no mesmo documento
   // (estado feito|falhou + resposta JSON). Aqui: cria, olha a cada 5 s e mostra. PC ligado = stellaMaquinas/pc com "vivo" recente.
   function vozFs(o) { var f = {}; Object.keys(o).forEach(function (k) { var v = o[k]; f[k] = Array.isArray(v) ? { arrayValue: { values: v.map(function (x) { return { stringValue: String(x) }; }) } } : v && typeof v === 'object' ? { mapValue: { fields: vozFs(v) } } : { stringValue: String(v) }; }); return f; }
   function vozCaixa(acao, ordem, dados) {

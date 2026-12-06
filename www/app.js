@@ -187,7 +187,7 @@
   // O dono toca em Ajustes › "Ligar laboratório" (antes "Testar com o Claude"; dono 05/12 12:00): nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
   // diferente. Um estado só (TV), uma janela só e a MESMA faixa do canal ("TESTE · vNNN") mostrando o que está acontecendo.
-  // A SALA (contrato: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA"): salas/{código} no Firestore de teste,
+  // A SALA (contrato: work/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA"): salas/{código} no Firestore de teste,
   // ordens/0001… (a sessão escreve, uma ação do VOCABULÁRIO fechado cada), respostas/0001… (o aparelho escreve). Login = o mesmo do
   // relatório (relConta). Lê as ordens a cada 2 s só enquanto a sala vive; nada vindo da nuvem é código: só o vocabulário abaixo.
   var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0, erro: '', quem: '' }; // desligado · esperando · testando · terminado · sessao (este aparelho é uma sessão na Mesa)
@@ -304,7 +304,7 @@
   function tvApaga(cod) { if (cod) tvPede('DELETE', TV_DOC() + '/salas/' + cod).catch(function () {}); }
   // ---------- o CONDUTOR: só o vocabulário fechado (nunca código da nuvem) ----------
   var TV_A = null;
-  function tvArgus() { // as peças do Argus (as mesmas do simulador e do Android: work/argus/motor/js, embutidas pelo build.js)
+  function tvArgus() { // as peças do Argus (as mesmas do simulador e do Android: work/stella/robos/argus/motor/js, embutidas pelo build.js)
     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
     return TV_A;
   }
@@ -333,7 +333,7 @@
     aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
     toca: function (o) {
-      // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/argus/motor/js/base.js: tocaveis, nome)
+      // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
       tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
       if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"');
       var e = achados[k]; e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect();
@@ -360,7 +360,7 @@
       return F.tela().then(function (r) {
         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
         // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
-        // (o mesmo jeito do Argus no PC, work/argus/motor/aovivo.py, já provado na nuvem de teste)
+        // (o mesmo jeito do Argus no PC, work/stella/robos/argus/motor/aovivo.py, já provado na nuvem de teste)
         var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
           '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
         return relConta().then(function (c) {
@@ -613,7 +613,7 @@
     document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-voz'); if (k) vozS()[k] = e.target.value; });
   });
   // A CAIXA DE PEDIDOS DA STELLA (stellaPedidos, regras da NUVEM 04/12 00:38): o dono (login da nuvem do app) cria o pedido para o
-  // robô escolhido; o plantão do PC (work/argus/plantao/ponte_stella.py, com o crachá do robô) faz e responde no mesmo documento
+  // robô escolhido; o plantão do PC (work/stella/central/ponte_stella.py, com o crachá do robô) faz e responde no mesmo documento
   // (estado feito|falhou + resposta JSON). Aqui: cria, olha a cada 5 s e mostra. PC ligado = stellaMaquinas/pc com "vivo" recente.
   function vozFs(o) { var f = {}; Object.keys(o).forEach(function (k) { var v = o[k]; f[k] = Array.isArray(v) ? { arrayValue: { values: v.map(function (x) { return { stringValue: String(x) }; }) } } : v && typeof v === 'object' ? { mapValue: { fields: vozFs(v) } } : { stringValue: String(v) }; }); return f; }
   function vozCaixa(acao, ordem, dados) {
@@ -22664,7 +22664,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
 
 
-  // A SALA DO ARGUS no celular (dono 03/12 14:17, esboço work/argus/esbocos/salas-celular/esboco_sala_argus_final.png; fundamento
+  // A SALA DO ARGUS no celular (dono 03/12 14:17, esboço work/esbocos/salas-celular/esboco_sala_argus_final.png; fundamento
   // da casa 03/12 14:12): na Stella o dono VÊ o robô trabalhando — o trabalho é a cena. Uma tela de celular, sem rolar: o nome e os
   // números da rodada, a fila dos trabalhos dele, ele ao vivo, a parede de olhos em carrossel (a tela da vez no meio; amarelo =
   // atenção), o selo por cima do quadro no fim e, ao pé da cena, Pendências ⌄ | Mesa de trabalho › numa faixa azulada.
