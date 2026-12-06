@@ -66,6 +66,13 @@ fi
 # só no TESTE (B8, aprovada 05/12 23:54): a função argusMesa (conta padrão das funções) LIGA o trabalho stella-argus-mesa com o código
 # e o prazo da sala (executar com argumentos próprios).
 [ "$ONDE" = teste ] && papel "$N-compute@developer.gserviceaccount.com" roles/run.jobsExecutorWithOverrides
+# só no TESTE (B8, 06/12 09:18): a github-publica sobe o trabalho stella-argus-mesa RODANDO COMO stella-nuvem (o crachá do Argus da nuvem,
+# sem chave). Para isso ela precisa "usar" aquela conta — o papel vale SÓ na conta stella-nuvem, não no projeto.
+if [ "$ONDE" = teste ]; then
+  tenta gcloud iam service-accounts add-iam-policy-binding "stella-nuvem@$P.iam.gserviceaccount.com" --project "$P" \
+    --member "serviceAccount:$SA" --role roles/iam.serviceAccountUser -q >/dev/null \
+    && echo "ok  github-publica pode usar a conta stella-nuvem (só nela)" || { echo "ERRO ao dar o uso da conta stella-nuvem"; FALHOU=1; }
+fi
 # só no TESTE (B2, aprovada 05/12 23:54): a PRESENÇA AO VIVO dos robôs mora no Realtime Database do teste (a instância padrão,
 # grátis). Cria se não existir; as regras dela (database.teste.rules.json) sobem pelo publicar-nuvem.yml.
 if [ "$ONDE" = teste ]; then
