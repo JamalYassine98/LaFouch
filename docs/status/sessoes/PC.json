@@ -1,7 +1,10 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "B2 lado do PC (presença ao vivo) + troca da mesa (vigia.respondido_ate) — ramo pc/b2-presenca",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/presenca.mjs"
+ ],
  "ultimas": [
   {
    "t": 1796513276.8901315,
@@ -44,5 +47,5 @@
    "r": "casa D:\\Stella passo 3: escudinho novo instalado e ligado (batida ok, ponte ligada, Argus verde); prova_casa 18/18, prova_plantao 89/89 (só com o python do venv: o python3 do sistema não tem PIL), prova_motor 8/10 (casos 8 e 10: taskkill.exe em pid Linux no WSL); VOZ.bat copiado"
   }
  ],
- "leu": 1796525770.9587853
+ "leu": 1796528630.2280252
 }
