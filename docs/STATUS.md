@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | juntar o main + porta completa e selo da v655 (sem publicar) | src/89-notificacoes.js |
+| ESBOCO | voz: amostras de sotaque PT (3) e ES (2) para o dono escolher | — |
 
 ## Fila
 
