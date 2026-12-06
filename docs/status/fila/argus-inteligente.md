@@ -1,2 +1,2 @@
-DIREÇÃO APROVADA 06/12 20:56 — B1 (cérebro Groq+PC) em andamento (ESBOCO)
+STELLA inteligente (Argus 1º) — B1 FEITO b260de59d; próximo B2 (o ciclo olha→planeja→toca→confere)
 work/esbocos/argus-aprende/PLANO.md
