@@ -112,7 +112,12 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - Porta `mesaEntra` (dono 05/12 19:47 e 21:04; só teste; chamar é MANUAL: o dono diz "vem"): POST {sessao, chave} → {ok, sessao, codigo, vence}.
   Confere a IMPRESSÃO DIGITAL (sha256) da chave em `functions/mesa.js` (DIGITAIS; a chave mora só no Cofre de cada sessão). Devolve o código
   da mesa aberta mais nova: pedido `sala_entra` ao Argus que ainda vale, com a sessão no `chama`, e sala ligada dentro de 1 h.
-  Senão 404 'sem-mesa'. Chave errada = 403 'chave', contada em `salaBloqueio/mesa`; 5 em 10 min = 429 (a regra do sala.js). Prova: teste-mesa.js. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  Senão 404 'sem-mesa'. Chave errada = 403 'chave', contada em `salaBloqueio/mesa`; 5 em 10 min = 429 (a regra do sala.js). Prova: teste-mesa.js.
+- FAXINA DA MESA (dono 05/12 22:01; só teste; por lógica, sem relógio): a 1ª entrada na salaEntra liga a sala = ABRE a mesa e chama
+  `functions/faxina.js`. Ela lê todas as salas, inclusive as que o TTL apagou e só sobraram em subcoleções. As fechadas (parada, terminada,
+  passada de 1 h ou sem documento) são apagadas inteiras: documento, mensagens, ordens, respostas e fotos. Antes disso, as pendências
+  passam para a sala nova: mensagens do dono depois da última fala do Claude e ordens sem resposta. Sala viva nunca é tocada.
+  Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

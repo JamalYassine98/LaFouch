@@ -1011,8 +1011,35 @@ exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (r
       return r;
     }),
     criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
+    abriu: (nova, agora) => Faxina.faz(faxinaIo, nova, agora),
   }, b, Date.now()));
 });
+// a FAXINA DA MESA (faxina.js): lê todas as salas — inclusive as que o TTL apagou e só sobraram em subcoleções —, passa as pendências
+// para a sala nova e apaga o resto (documento, subcoleções e fotos)
+const Faxina = require('./faxina');
+const faxinaIo = {
+  salas: async () => Promise.all((await fsx().collection('salas').listDocuments()).map(async (ref) => {
+    const [d, ms, os, rs] = await Promise.all([ref.get(), ref.collection('mensagens').get(), ref.collection('ordens').get(), ref.collection('respostas').get()]);
+    const x = d.exists ? d.data() : null;
+    return {
+      codigo: ref.id,
+      doc: x && { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 },
+      mensagens: ms.docs.map((m) => ({ id: m.id, de: m.get('de'), t: m.createTime.toMillis(), dados: m.data() })),
+      ordens: os.docs.map((o) => ({ id: o.id, dados: o.data() })),
+      respostas: rs.docs.map((r) => r.id),
+    };
+  })),
+  move: async (nova, p) => {
+    const lote = fsx().batch(), base = fsx().doc('salas/' + nova);
+    for (const m of p.mensagens) lote.set(base.collection('mensagens').doc(m.id), m.dados);
+    for (const o of p.ordens) lote.set(base.collection('ordens').doc(o.id), o.dados);
+    await lote.commit();
+  },
+  limpa: async (c) => {
+    await fsx().recursiveDelete(fsx().doc('salas/' + c));
+    await admin.storage().bucket().deleteFiles({ prefix: 'salas/' + c + '/' });
+  },
+};
 
 // a porta da MESA (dono 05/12 19:47 e 21:04; só no teste): a sessão com a chave do Cofre recebe o código da sala da mesa aberta
 const Mesa = require('./mesa');

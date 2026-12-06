@@ -30,11 +30,13 @@ async function entra(io, b, agora) {
     }
     const ger = (+((s.sessoes || {})[sessao]) || 0) + 1; // entrar de novo troca o login velho (as regras só aceitam a geração atual)
     tx.liga(c, agora, sessao, ger);
-    return { ok: true, sala: c, sessao, ger, vence, uid: 'sala-' + c + '-' + sessao };
+    return { ok: true, sala: c, sessao, ger, vence, uid: 'sala-' + c + '-' + sessao, abriu: s.estado === 'esperando' };
   });
   if (r.erro === 'bloqueado') throw new Falha('bloqueado', 429);
   if (r.erro) throw new Falha('codigo', 403);
   const token = await io.criaToken(r.uid, { sala: r.sala, sessao: r.sessao, ger: r.ger, ate: r.vence });
+  // a 1ª entrada ABRE a mesa: a faxina das salas anteriores (faxina.js) — se falhar, a entrada vale assim mesmo
+  if (r.abriu && io.abriu) { try { await io.abriu(r.sala, agora); } catch (e) { console.error('faxina da mesa', e && e.message); } }
   return { ok: true, sala: r.sala, sessao: r.sessao, vence: r.vence, uid: r.uid, token };
 }
 

@@ -55,6 +55,12 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   ok(Sala.BLOQUEIO.erros === 5 && Sala.BLOQUEIO.janelaMin === 10 && Sala.DURA === H && Sala.SESSOES.join() === 'ESBOCO,APP,NUVEM,SITE,PC,IDEIAS,RETRATOS,ARGUS'
     && /SESSOES = \['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'\]/.test(require('fs').readFileSync(__dirname + '/../tools/regras-teste.py', 'utf8'))
     && /chama\.hasOnly\(\['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'\]\)/.test(require('fs').readFileSync(__dirname + '/../firestore.rules', 'utf8')) && String(Sala.CODIGO) === String(/^[0-9]{6}$/), 'a regra (5 erros / 10 min / 6 números / 1 h / sessões = as das regras e o chama do sala_entra) mora num lugar só (sala.js)');
+  // a 1ª entrada ABRE a mesa e chama a faxina uma vez só; erro na faxina não impede a entrada
+  db = nuvem({ '888888': { estado: 'esperando', criada: T } }); const abriu = [];
+  db.io.abriu = async (c) => { abriu.push(c); throw new Error('falhou de propósito'); };
+  const e1 = await Sala.entra(db.io, { codigo: '888888', sessao: 'ARGUS' }, T + 1);
+  await Sala.entra(db.io, { codigo: '888888', sessao: 'APP' }, T + 2);
+  ok(e1.ok && abriu.join() === '888888' && !('abriu' in e1), 'a 1ª entrada abre a mesa (faxina 1 vez); as seguintes não; erro na faxina não impede a entrada');
   console.log(falhas ? falhas + ' FALHA(S)' : 'sala: ' + n + ' testes ok');
   process.exit(falhas ? 1 : 0);
 })();
