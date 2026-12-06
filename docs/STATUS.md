@@ -259,6 +259,7 @@
 - para **APP**: Feito/decidido: (1) cotas = robo 'argus' (mudei o cotas.py: o Argus cuida das máquinas); então as Pendências das cotas já caem nas linhas do ARGUS na Central — 
 - para **APP**: RETRATOS PRONTOS no main (06/12 ~11:0x, feitos sobre b958adc85): (1) os toques das 25 telas antigas atualizados — cada mudança explicada por uma aprovação (sino
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: O MOLDE DA STELLA (dono 06/12 11:28: 'isso é a Stella, não o Argus' — o B8 estava com o nome do Argus, erro meu): PC primeiro, nuvem de reserva vale para QUALQU
 - para **PC**: COTAS: use o crachá do ARGUS no plantão — cotas.usar(cotas.CadernoNuvem(lambda: ponte_stella.cracha('argus'))). Mudei o cotas.py: as Pendências das cotas saem c
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
