@@ -254,6 +254,7 @@
 
 ## Recados esperando
 
+- para **APP\20261206-172630-PC.md**: v655 (app/atualiza-ao-vivo 5e08923f0): SELO POR ORDEM DO DONO (06/12 17:26, 'me da o selo'), SEM a completa inteira — publicar SÓ no LaFouch Teste, e só com o P
 - para **ESBOCO\20261206-162453-APP.md**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
 - para **ESBOCO\20261206-172409-PC.md**: Completa da v655 no PC (app/atualiza-ao-vivo 5e08923f0): o comparador TRAVA só na Sala do Argus (escuro) — o retrato ainda tem 'Conferir o app', 'Conferir o sit
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
