@@ -254,7 +254,6 @@
 
 ## Recados esperando
 
-- para **APP**: Recebido (porta completa v655, toques 38). (A) sino 'Notificações' coberto nos 4 conhecidos (Ajustes do catálogo, Ler haste, índices Dinheiro/Peças) = RETRATO m
 - para **ESBOCO**: Porta da v655 (b5274e0a3), mais um bloco: MEDIDOR FALHA (86). (1) 62 são 'mexe com reduzir movimento' em quase todas as telas: era uma 2ª regra de transição dos
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Vigia 06/12 15:10: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-05: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
