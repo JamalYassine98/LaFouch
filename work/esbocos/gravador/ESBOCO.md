@@ -6,6 +6,11 @@ De onde vem: o medidor do site de 16/11 (quadros/s e travadas; achou o selo gira
 Teste (28/11, src/nucleo/relatorio.js → relatorios/ na nuvem de teste, `tools/relatorios.py`), que hoje diz "o app oficial nunca liga
 isto (nada sai do celular do dono)" — a decisão de 00:20 MUDA isso (o dono foi avisado).
 
+## A IDEIA DO DONO (00:23): DOIS diagnósticos diferentes
+- a RADIOGRAFIA = o exame: o que aconteceu, cru e completo, sem opinião (o gravador + a entrega: partes 1 e 2);
+- o DIAGNÓSTICO DO DOUTOR = a leitura do exame: o "doutor Argus" (plantão, primeira leitura, sempre) e o "doutor Claude" (as sessões,
+  o especialista: a causa a fundo e o tratamento = o conserto, com esboço e aprovação) (partes 3 e 4).
+
 ## Parte 1 · O GRAVADOR (um lugar só: cresce o relatorio.js — nada paralelo, regra 7)
 Grava SEMPRE os últimos minutos, só na memória do aparelho (um anel: o mais velho sai), sem pesar no app:
 - **erros**: toda falha do código (error, promessa rejeitada, console.error) com a pilha e o arquivo/linha;
