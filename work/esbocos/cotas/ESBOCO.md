@@ -1,4 +1,4 @@
-# A TRAVA DAS COTAS — esboço ESBOCO 06/12/2026 · ESPERANDO O DONO
+# A TRAVA DAS COTAS — esboço ESBOCO 06/12/2026 · APROVADO PELO DONO 06/12 00:12
 Vem da escada oficial (aprovada 05/12 23:43): "toda cota avisa em 80% e fecha o degrau em 100%". Por dentro: nenhuma tela nova.
 
 ## O problema de hoje
