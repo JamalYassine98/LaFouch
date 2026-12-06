@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "Conversas partes 2 e 3 (delta 4c5ba3921), sem publicar",
+ "arquivos": [
+  "src/nucleo/conversa.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1796521348.6238992,

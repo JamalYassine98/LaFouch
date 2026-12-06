@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Conversas partes 2 e 3 (delta 4c5ba3921), sem publicar | src/nucleo/conversa.js, www/style.css |
 
 ## Fila
 
