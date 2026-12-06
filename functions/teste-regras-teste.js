@@ -12,7 +12,10 @@ const real = fs.readFileSync(path.join(RAIZ, 'firestore.rules'), 'utf8'), teste 
 ok(!/relatorios/.test(real) && !/stellaArgus/.test(real) && !/salas/.test(real) && !/equipe\(\)/.test(real) && !/stellaCotas/.test(real), 'as áreas do teste (relatórios, Argus ao vivo, salas, o crachá da mesa e o livro das cotas) NUNCA entram nas regras da loja real');
 ok(!/jJzNDoMHtuRNOAF1GhJfNYDMlE63/.test(teste) && /uvYpqxPJZjTsSE9SACouW0nZH4d2/.test(teste), 'o teste só conhece o dono do projeto de teste');
 const bloco = teste.slice(teste.indexOf('match /relatorios/'));
-ok(/allow create:/.test(bloco) && !/allow (read|get|list|update|delete|write)/.test(bloco.slice(0, bloco.indexOf('\n    }'))), 'relatórios: só criar — ninguém lê, muda ou apaga pelo celular');
+const relB = bloco.slice(0, bloco.indexOf('\n    }'));
+ok(/allow create:/.test(relB) && !/allow (read|get|list|delete|write)/.test(relB) && (relB.match(/allow update/g) || []).length === 1
+  && /affectedKeys\(\)\.hasOnly\(\['vezes'\]\)/.test(relB) && /vezes == resource\.data\.get\('vezes', 1\) \+ 1/.test(relB) && /_\[0-9\]\+_\(1\?\[0-9\]\)\$/.test(relB),
+  'relatórios: criar e somar as vezes (+1, só no que o mesmo aparelho criou) — ninguém lê, muda outra coisa ou apaga pelo celular');
 const st = fs.readFileSync(path.join(RAIZ, 'storage.teste.rules'), 'utf8');
 const stRel = st.slice(st.indexOf('match /relatorios/'), st.indexOf('match /salas/'));
 ok(/allow create:/.test(stRel) && !/allow (read|get|list|update|delete|write)/.test(stRel) && /400 \* 1024/.test(stRel) && /image\/jpeg/.test(stRel), 'foto do relatório: só criar, até 400 KB, só JPEG');
@@ -45,9 +48,15 @@ ok(rtdb['.read'] === false && rtdb['.write'] === false && pres['.validate'].incl
   && pres['.write'] === 'auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now' && pres.$outro['.validate'] === false,
   'presença ao vivo: só presenca/<robô>/<onde> {on, desde}, escrita só pelo crachá daquele robô naquele lugar; robôs e lugares = os da Stella; o resto fechado');
 const cot = teste.slice(teste.indexOf('// TESTE (06/12/2026): o LIVRO DAS COTAS'));
-ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cot) && /allow create: if cracha\(\)/.test(cot) && /allow update: if cracha\(\) && cotaCresce\(request\.resource\.data, resource\.data\)/.test(cot)
-  && !/allow (delete|write)/.test(cot.slice(0, cot.indexOf('match /', cot.indexOf('match /stellaCotas/') + 5) > 0 ? cot.indexOf('match /', cot.indexOf('match /stellaCotas/') + 5) : cot.length))
-  && cot.includes("'" + require('./mesanuvem').COTA.campo + "'"), 'livro das cotas: só os crachás da Stella somam (só cresce), o dono e os robôs leem, ninguém apaga; o campo da B8 é um dos do livro');
+const cotB = cot.slice(0, cot.indexOf('// TESTE (06/12/2026): as PENDÊNCIAS'));
+const pend = cot.slice(cot.indexOf('match /stellaPendencias/'));
+const tabela = (() => { try { return [...fs.readFileSync(path.join(RAIZ, 'work/stella/cerebro/cotas.py'), 'utf8').matchAll(/^    '([a-z_]+)':\s+\{'nome'/gm)].map((m) => m[1]); } catch (e) { return null; } })();
+ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cotB) && /allow create: if cracha\(\)/.test(cotB) && /allow update: if cracha\(\) && cotaOk\(p, request\.resource\.data, resource\.data\)/.test(cotB)
+  && !/allow (delete|write)/.test(cotB) && cotB.includes("'" + require('./mesanuvem').COTA.campo + "'")
+  && (!tabela || tabela.every((c) => cotB.includes("'" + c + "'") && cotB.includes("'" + c + "_fechado'"))),
+  'livro das cotas: só os crachás da Stella escrevem (cada cota só cresce, menos o estado), o dono e os robôs leem, ninguém apaga; os nomes = a TABELA do cotas.py; o campo da B8 é um deles');
+ok(/allow read, delete: if dono\(\);/.test(pend) && /allow create, update: if cracha\(\)/.test(pend) && /resource\.data\.robo == request\.auth\.token\.robo/.test(pend)
+  && /request\.resource\.data\.em == request\.time/.test(pend), 'pendências: o robô do crachá cria e substitui as suas (em = hora do servidor); o dono lê e apaga');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
 ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && cfg.database.rules === 'database.teste.rules.json' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage && !cfgReal.database, 'publicar no teste usa firebase.teste.json (com a presença); a loja real continua com firebase.json, sem Realtime Database');
 console.log(falhas ? falhas + ' FALHA(S)' : 'regras-teste: tudo ok');

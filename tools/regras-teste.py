@@ -28,38 +28,31 @@ CABECA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — N
 # <uid>_<hora>_<n>, com a hora de agora e n de 0 a 19, e criar um nome que já existe é negado.
 # (06/12: era math.floor(int/int) — nas regras int/int já é inteiro e math.floor(int) dá erro → TODO relatório era recusado;
 #  agora int(...). Achado pela prova do emulador do GRAVADOR.)
-RELATORIOS = """    // TESTE (28/11/2026): relatório de erro do app "LaFouch Teste" — só criar; leitura só pelas sessões (conta só-leitura)
+RELATORIOS = """    // TESTE (28/11/2026): relatório de erro — só criar (e somar as vezes); leitura só pelas sessões (conta só-leitura).
+    // GRAVADOR DE BORDO (dono 06/12 00:32): o app OFICIAL também entrega aqui (canal 'oficial', a mesma conta anônima técnica);
+    // o mesmo caso na mesma hora soma 'vezes' (+1 por vez) no documento que o mesmo aparelho criou.
     match /relatorios/{id} {
       allow create: if request.auth != null
         && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && id.matches('^' + request.auth.uid + '_' + string(int(request.time.toMillis() / 3600000)) + '_(1?[0-9])$')
-        && request.resource.data.keys().hasOnly(['canal', 'v', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'ts', 'foto', 'grave', 'pacote'])
+        && request.resource.data.keys().hasOnly(['canal', 'v', 'tipo', 'tela', 'acao', 'erro', 'pilha', 'aparelho', 'registro', 'vezes', 'ts', 'foto'])
         && request.resource.data.keys().hasAll(['canal', 'v', 'tela', 'erro', 'ts'])
-        && request.resource.data.canal in ['teste', 'oficial']   // GRAVADOR (dono 06/12 00:32): o app oficial também entrega aqui
+        && request.resource.data.canal in ['teste', 'oficial']
         && request.resource.data.v is string && request.resource.data.v.size() <= 20
+        && request.resource.data.get('tipo', 'erro') in ['erro', 'travada', 'sync']
         && request.resource.data.tela is string && request.resource.data.tela.size() <= 60
         && request.resource.data.get('acao', '') is string && request.resource.data.get('acao', '').size() <= 80
         && request.resource.data.erro is string && request.resource.data.erro.size() <= 500
         && request.resource.data.get('pilha', '') is string && request.resource.data.get('pilha', '').size() <= 4000
         && request.resource.data.get('aparelho', '') is string && request.resource.data.get('aparelho', '').size() <= 120
+        && request.resource.data.get('registro', '') is string && request.resource.data.get('registro', '').size() <= 30000
+        && request.resource.data.get('vezes', 1) == 1
         && request.resource.data.ts == request.time
-        && request.resource.data.get('foto', false) is bool
-        // GRAVADOR DE BORDO: o pacote técnico dos últimos minutos (erros, travadas, rede, sincronização, caminho, aparelho) — nunca dados de cliente
-        && request.resource.data.get('grave', false) is bool
-        && (!('pacote' in request.resource.data) || (request.resource.data.pacote is map && request.resource.data.pacote.size() <= 10));
-    }
-    // TESTE (06/12/2026): os CASOS que o Argus monta dos relatórios (GRAVADOR, parte 3) — só o crachá do Argus escreve e tira; o dono lê
-    match /stellaCasos/{id} {
-      allow read: if dono();
-      allow create, update: if cracha() && request.auth.token.robo == 'argus' && id.matches('^[A-Za-z0-9_-]{1,60}$')
-        && request.resource.data.keys().hasOnly(['titulo', 'vezes', 'desde', 'ultimo', 'grave', 'onde', 'causa', 'quem'])
-        && request.resource.data.keys().hasAll(['titulo', 'vezes', 'desde', 'ultimo', 'grave'])
-        && texto(request.resource.data.titulo, 80) && request.resource.data.vezes is int && request.resource.data.vezes > 0
-        && request.resource.data.desde is timestamp && request.resource.data.ultimo is timestamp && request.resource.data.grave is bool
-        && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
-        && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
-        && request.resource.data.get('quem', '') in ['', """ + ', '.join("'%s'" % x for x in SESSOES) + """];
-      allow delete: if cracha() && request.auth.token.robo == 'argus';   // caso resolvido: o Argus tira da lista
+        && request.resource.data.get('foto', false) is bool;
+      allow update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && id.matches('^' + request.auth.uid + '_[0-9]+_(1?[0-9])$')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vezes'])
+        && request.resource.data.vezes == resource.data.get('vezes', 1) + 1;
     }
 """
 
@@ -254,23 +247,47 @@ service firebase.storage {
 # A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
 ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
 ONDES_PRESENCA = ['pc', 'nuvem']
-# TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md): UM livro só, na nuvem de teste —
-# stellaCotas/<AAAA-MM> e <AAAA-MM-DD>. Só os crachás da Stella (qualquer robô, PC ou nuvem) SOMAM: os campos são números e só crescem
-# (incremento); ninguém apaga; o dono e os robôs leem (o robô pergunta se cabe antes de gastar). Os campos são os da tabela das cotas (um lugar só: esta lista; o cerebro/cotas.py usa os mesmos nomes).
-CAMPOS_COTAS = ['claude_usd', 'groq_pedidos', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'build_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_mb']
+# TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/cerebro/cotas.py, TABELA): UM livro só
+# na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'credito' (até recarregar) ou 'estado' (o tamanho de agora).
+# Só os crachás da Stella (qualquer robô, PC ou nuvem) escrevem: cada cota é um número que só cresce (incremento) — menos na página
+# 'estado', que guarda o tamanho de agora —, e <cota>_fechado (sim/não) marca o degrau fechado. Ninguém apaga; o dono e os robôs leem.
+# Os nomes são os da TABELA do cotas.py (teste-regras-teste.js confere que são iguais).
+CAMPOS_COTAS = ['claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb']
 def cotas():
-    cresce = '\n          && '.join("(!('%s' in d) || (d.%s is number && d.%s >= a.get('%s', 0)))" % (c, c, c, c) for c in CAMPOS_COTAS)
-    return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem); o dono lê; ninguém apaga
-    function cotaCresce(d, a) {
+    cresce = '\n          && '.join("(!('%s' in d) || (d.%s is number && (p == 'estado' || d.%s >= a.get('%s', 0))))" % (c, c, c, c) for c in CAMPOS_COTAS)
+    fechado = '\n          && '.join("(!('%s_fechado' in d) || d.%s_fechado is bool)" % (c, c) for c in CAMPOS_COTAS)
+    todos = CAMPOS_COTAS + [c + '_fechado' for c in CAMPOS_COTAS]
+    return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
+    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga
+    function cotaOk(p, d, a) {
       return d.keys().hasOnly(%s)
+          && %s
           && %s;
     }
     match /stellaCotas/{p} {
       allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
-      allow create: if cracha() && p.matches('^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$') && cotaCresce(request.resource.data, {});
-      allow update: if cracha() && cotaCresce(request.resource.data, resource.data);
+      allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|credito|estado)$') && cotaOk(p, request.resource.data, {});
+      allow update: if cracha() && cotaOk(p, request.resource.data, resource.data);
     }
-""" % (json.dumps(CAMPOS_COTAS).replace('"', "'"), cresce)
+    // TESTE (06/12/2026): as PENDÊNCIAS dos robôs para a Central Stella — UM lugar só (avisos das cotas e os casos do gravador).
+    // O robô do crachá cria e substitui as suas (o caso do gravador conta as vezes); 'em' é a hora do servidor; o dono lê e apaga.
+    match /stellaPendencias/{id} {
+      allow read, delete: if dono();
+      allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
+        && (resource == null || resource.data.robo == request.auth.token.robo)
+        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem'])
+        && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
+        && request.resource.data.robo == request.auth.token.robo && texto(request.resource.data.titulo, 80)
+        && request.resource.data.grave is bool && request.resource.data.em == request.time
+        && request.resource.data.get('sub', '') is string && request.resource.data.get('sub', '').size() <= 200
+        && request.resource.data.get('vezes', '') is string && request.resource.data.get('vezes', '').size() <= 10
+        && request.resource.data.get('desde', '') is string && request.resource.data.get('desde', '').size() <= 40
+        && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
+        && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
+        && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
+        && request.resource.data.get('quem', '') in %s;
+    }
+""" % (repr(todos).replace('"', "'"), cresce, fechado, repr([''] + SESSOES))
 
 
 def presenca():

@@ -136,13 +136,17 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   `stella-argus-mesa` (us-central1) com `mesa <código> <vence em s>`. Não cabe → a sala recebe "Argus fora: PC desligado e a cota do mês
   acabou.". Só o Argus (login da sala, sessão ARGUS) troca o ARGUS-chegando pela 1ª fala (texto, pensando:false, em).
   Lógica em `functions/mesanuvem.js`; prova `teste-mesanuvem.js`.
-- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<AAAA-MM>` e `<AAAA-MM-DD>`. Os crachás da Stella somam com incremento;
-  os campos (lista CAMPOS_COTAS do regras-teste.py) são números que só crescem. O dono e os robôs leem; ninguém apaga.
+- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'credito' ou 'estado' (as páginas do
+  work/stella/cerebro/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
+  (menos na página 'estado', o tamanho de agora), e <cota>_fechado (sim/não). Só os crachás da Stella escrevem; o dono e os robôs leem;
+  ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês.
+- PENDÊNCIAS DOS ROBÔS (06/12): `stellaPendencias/{id}` é o lugar único do que os robôs têm para o dono na Central: os avisos das cotas
+  e os casos do gravador. Campos {robo, titulo ≤ 80, sub ≤ 200, grave, em = hora do servidor, e no caso: vezes, desde, ultimo, onde ≤ 120,
+  causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; o dono lê e apaga.
 - GRAVADOR DE BORDO (aprovado 06/12 00:32; só teste): `relatorios/` aceita também o app OFICIAL (canal 'oficial', a mesma conta anônima
-  técnica do Teste, 20/h por aparelho; a nuvem da loja não é tocada), com `grave` (bool) e `pacote` (mapa técnico de até 10 partes: erros,
-  travadas, rede, sincronização, caminho, aparelho — nunca dado de cliente). `stellaCasos/{id}`: os casos que o Argus monta
-  {titulo ≤ 80, vezes, desde, ultimo, grave, onde ≤ 120, causa ≤ 500, quem = uma sessão ou ''}. Só o crachá do Argus escreve e tira
-  (caso resolvido); o dono lê. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  técnica; a nuvem da loja não é tocada). Campos: tipo erro|travada|sync, registro (texto ≤ 30000: o anel técnico dos últimos minutos),
+  vezes = 1 ao criar. O mesmo caso na mesma hora soma `vezes` +1, só no documento do próprio aparelho (`allow update` só de vezes).
+  06/12: a regra usava math.floor de um inteiro (erro nas regras) e recusava TODO relatório; agora int(). A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

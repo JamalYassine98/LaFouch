@@ -1024,7 +1024,9 @@ if (Ambiente.TESTE) {
     const p = ev.data && ev.data.data();
     const r = await MesaNuvem.atende({
       pcOn: async () => (await admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com').ref('presenca/argus/pc/on').get()).val() === true,
-      usado: async (m) => { const d = await fsx().doc('stellaCotas/' + m).get(); return d.exists ? +d.get(MesaNuvem.COTA.campo) || 0 : 0; },
+      // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
+      usado: async (m) => { const d = await fsx().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
+        return d.get(MesaNuvem.COTA.campo + '_fechado') === true ? Infinity : +d.get(MesaNuvem.COTA.campo) || 0; },
       // um trabalho só por sala: o marco é criado uma vez (create falha se já existe)
       marca: (c) => fsx().doc('stellaMesaNuvem/' + c).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
         .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),

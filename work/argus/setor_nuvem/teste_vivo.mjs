@@ -77,8 +77,9 @@ const livro = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(
 // GRAVADOR: relatório (nome <uid>_<hora>_<n>) e caso do Argus
 const REL = (n) => 'aparelho1_' + Math.floor(Date.now() / 3600000) + '_' + n;
 const rel = (o) => Object.assign({ canal: 'teste', v: 'v655', tela: 'Vendas', acao: 'Salvar', erro: 'TypeError: x', ts: serverTimestamp() }, o);
-const caso = (o) => Object.assign({ titulo: 'Venda não salvou', vezes: 14, desde: Timestamp.now(), ultimo: Timestamp.now(), grave: true, onde: 'Vendas › Salvar', causa: 'A sincronização recusou o movimento.', quem: 'APP' }, o);
-const casoPronto = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'), caso()));
+const pend = (o) => Object.assign({ robo: 'argus', titulo: 'Venda não salvou', sub: '14 vezes desde 09:10', grave: true, em: serverTimestamp(), vezes: '14', desde: '09:10', ultimo: '09:42', onde: 'Vendas › Salvar', causa: 'A sincronização recusou o movimento.', quem: 'APP' }, o);
+const pendPronta = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), Object.assign(pend(), { em: Timestamp.now() })));
+const relPronto = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'relatorios', REL(0)), Object.assign(rel(), { ts: Timestamp.now(), vezes: 1 })));
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -211,9 +212,13 @@ const CASOS = [
   ['fs', 'argus na sala', 'o Argus muda outra mensagem', false, comMsg, (c) => updateDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { texto: 'Mudei' })],
   ['fs', 'aparelho', 'o celular cria o "pensando…" do Argus', false, salaPronta('ligada'), (c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: 'x' })],
   // TRAVA DAS COTAS: o livro único stellaCotas/<AAAA-MM> — os crachás somam (só cresce), o dono lê
-  ['fs', 'argus na nuvem', 'o Argus da nuvem soma no livro do mês', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: increment(3600), cloudrun_gib_s: increment(7200) }, { merge: true })],
+  ['fs', 'argus na nuvem', 'o Argus da nuvem soma no livro do mês', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: increment(3600), cloudrun_gib_s: increment(7200), cloudrun_vcpu_s_fechado: false }, { merge: true })],
   ['fs', 'argus no PC', 'o Argus do PC soma no mesmo livro', true, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(0.12) })],
-  ['fs', 'semp no PC', 'outro robô soma no livro do dia', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12-06'), { groq_pedidos: increment(1) }, { merge: true })],
+  ['fs', 'semp no PC', 'outro robô soma no livro do dia', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12-06'), { cloudbuild_min: increment(1.5) }, { merge: true })],
+  ['fs', 'argus no PC', 'fechar o degrau (<cota>_fechado)', true, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s_fechado: true })],
+  ['fs', 'argus no PC', 'a página estado guarda o tamanho de agora (pode baixar)', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'estado'), { imagens_gb: 0.4 })), (c) => updateDoc(doc(c.firestore(), 'stellaCotas', 'estado'), { imagens_gb: 0.2 })],
+  ['fs', 'argus no PC', 'a página do crédito', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'credito'), { claude_usd: increment(0.05) }, { merge: true })],
+  ['fs', 'argus no PC', 'fechado em texto', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s_fechado: 'sim' })],
   ['fs', 'argus no PC', 'diminuir o que já foi gasto', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 10 })],
   ['fs', 'argus no PC', 'campo que não é da tabela', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { gpu_s: increment(1) })],
   ['fs', 'argus no PC', 'valor em texto', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: '0,12' })],
@@ -225,25 +230,35 @@ const CASOS = [
   ['fs', 'dono do teste', 'o dono lê o livro', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   ['fs', 'argus no PC', 'o robô lê o livro (para perguntar se cabe)', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   // GRAVADOR DE BORDO (dono 06/12 00:32): relatórios do app de teste E do oficial (anônimo técnico, 20/h) + os casos do Argus
-  ['fs', 'aparelho', 'o app oficial entrega um erro grave com o pacote', true, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(0)), rel({ canal: 'oficial', grave: true, pacote: { erros: [{ m: 'x' }], travadas: [], rede: [], caminho: ['Vendas'], aparelho: { v: 'v655' } } }))],
+  ['fs', 'aparelho', 'o app oficial entrega uma travada com o registro', true, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(0)), rel({ canal: 'oficial', tipo: 'travada', registro: JSON.stringify({ aparelho: { v: 'v655' }, anel: [{ t: 1, e: 'quadro longo 2300 ms' }] }), vezes: 1 }))],
   ['fs', 'aparelho', 'o app de teste entrega como sempre', true, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(1)), rel())],
   ['fs', 'aparelho', 'canal inventado', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(2)), rel({ canal: 'site' }))],
-  ['fs', 'aparelho', 'pacote em texto', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(3)), rel({ pacote: 'tudo' }))],
-  ['fs', 'aparelho', 'pacote com mais de 10 partes', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(4)), rel({ pacote: Object.fromEntries(Array.from({ length: 11 }, (_, i) => ['p' + i, 1])) }))],
+  ['fs', 'aparelho', 'tipo inventado', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(3)), rel({ tipo: 'bug' }))],
+  ['fs', 'aparelho', 'criar já com vezes 5', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(5)), rel({ vezes: 5 }))],
+  ['fs', 'aparelho', 'o mesmo caso na hora: soma +1', true, relPronto, (c) => updateDoc(doc(c.firestore(), 'relatorios', REL(0)), { vezes: increment(1) })],
+  ['fs', 'aparelho', 'somar +5 de uma vez', false, relPronto, (c) => updateDoc(doc(c.firestore(), 'relatorios', REL(0)), { vezes: increment(5) })],
+  ['fs', 'aparelho', 'somar e mudar o erro junto', false, relPronto, (c) => updateDoc(doc(c.firestore(), 'relatorios', REL(0)), { vezes: increment(1), erro: 'outro' })],
+  ['fs', 'outro aparelho', 'outro aparelho soma no relatório dele', false, relPronto, (c) => updateDoc(doc(c.firestore(), 'relatorios', REL(0)), { vezes: increment(1) })],
+  ['fs', 'aparelho', 'apagar o relatório', false, relPronto, (c) => deleteDoc(doc(c.firestore(), 'relatorios', REL(0)))],
+  ['fs', 'aparelho', 'registro de mais de 30000 letras', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(4)), rel({ registro: 'x'.repeat(30001) }))],
   ['fs', 'aparelho', 'o 21º relatório da hora', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', REL(20)), rel())],
   ['fs', 'aparelho', 'relatório no nome de outro aparelho', false, null, (c) => setDoc(doc(c.firestore(), 'relatorios', 'aparelho2_' + Math.floor(Date.now() / 3600000) + '_0'), rel())],
   ['fs', 'aparelho', 'o celular lê os relatórios', false, null, (c) => getDocs(collection(c.firestore(), 'relatorios'))],
-  ['fs', 'argus no PC', 'o Argus monta um caso', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'), caso())],
-  ['fs', 'argus no PC', 'o Argus soma vezes no caso', true, casoPronto, (c) => updateDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'), { vezes: 15, ultimo: Timestamp.now() })],
-  ['fs', 'argus no PC', 'o Argus tira o caso resolvido', true, casoPronto, (c) => deleteDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'))],
-  ['fs', 'semp no PC', 'outro robô monta caso', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso())],
-  ['fs', 'argus vencido', 'crachá vencido monta caso', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso())],
-  ['fs', 'argus no PC', 'caso com campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso({ cliente: 'Maria' }))],
-  ['fs', 'argus no PC', 'caso chamando quem não é sessão', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso({ quem: 'CHATGPT' }))],
-  ['fs', 'argus no PC', 'caso com título de mais de 80 letras', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCasos', 'x'), caso({ titulo: 'x'.repeat(81) }))],
-  ['fs', 'dono do teste', 'o dono lê os casos', true, casoPronto, (c) => getDocs(collection(c.firestore(), 'stellaCasos'))],
-  ['fs', 'cliente', 'cliente lê os casos', false, casoPronto, (c) => getDocs(collection(c.firestore(), 'stellaCasos'))],
-  ['fs', 'dono do teste', 'o dono apaga um caso pelo celular', false, casoPronto, (c) => deleteDoc(doc(c.firestore(), 'stellaCasos', 'venda-nao-salvou'))],
+  ['fs', 'argus no PC', 'o Argus põe um caso nas pendências', true, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), pend())],
+  ['fs', 'argus no PC', 'o Argus substitui o caso (as vezes sobem)', true, pendPronta, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), pend({ vezes: '15' }))],
+  ['fs', 'argus no PC', 'aviso de cota (só robo, titulo, sub, grave, em)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'cota-cloudrun-2026-12-80'), { robo: 'argus', titulo: 'Cota do Argus na nuvem em 80% do mês', sub: '192 mil de 240 mil. Renova dia 1.', grave: false, em: serverTimestamp() })],
+  ['fs', 'semp no PC', 'outro robô substitui a pendência do Argus', false, pendPronta, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), pend({ robo: 'semp' }))],
+  ['fs', 'argus no PC', 'pendência no nome de outro robô', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ robo: 'semp' }))],
+  ['fs', 'argus no PC', 'pendência com a hora dele (não a do servidor)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ em: Timestamp.fromMillis(Date.now() - 60e3) }))],
+  ['fs', 'argus vencido', 'crachá vencido põe pendência', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend())],
+  ['fs', 'argus no PC', 'pendência com campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ cliente: 'Maria' }))],
+  ['fs', 'argus no PC', 'pendência chamando quem não é sessão', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ quem: 'CHATGPT' }))],
+  ['fs', 'argus no PC', 'pendência com título de mais de 80 letras', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ titulo: 'x'.repeat(81) }))],
+  ['fs', 'argus no PC', 'o robô apaga a pendência', false, pendPronta, (c) => deleteDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'))],
+  ['fs', 'argus no PC', 'o robô lê as pendências', false, pendPronta, (c) => getDocs(collection(c.firestore(), 'stellaPendencias'))],
+  ['fs', 'dono do teste', 'o dono lê as pendências', true, pendPronta, (c) => getDocs(collection(c.firestore(), 'stellaPendencias'))],
+  ['fs', 'dono do teste', 'o dono apaga uma pendência', true, pendPronta, (c) => deleteDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'))],
+  ['fs', 'cliente', 'cliente lê as pendências', false, pendPronta, (c) => getDocs(collection(c.firestore(), 'stellaPendencias'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],
