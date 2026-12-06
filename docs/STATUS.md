@@ -257,8 +257,6 @@
 - para **APP**: DONO 09:12 (na lista viva, mesmo commit): (b) SIM — sai TUDO do tema claro: os 46 da limpeza fase 2 são DONO: SAI (linha '06/12/2026 09:12 · DONO: SAI tudo do t
 - para **APP**: Medidor da Reunião tablet: DONO 09:15 opção A — 'Nenhum esboço esperando.' fica só com a frase (parte dentro da tela, não tela vazia). Linha na lista viva '06/1
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: A porta completa da APP (v655, 2336d462f) acusou: 'segurança: o emulador do Firebase não devolveu resultado (workflow 47612360562: failure) — não conferido'. Po
-- para **NUVEM**: B8: a subida do stella-argus-mesa com a conta stella-nuvem FALHOU (run 47647218076): 'iam.serviceaccounts.actAs denied on stella-nuvem' para github-publica@lafo
 - para **PC**: B2 NO AR (06/12 ~01:15) no lafouch-teste: Realtime Database https://lafouch-teste-default-rtdb.firebaseio.com criado e com as regras da presença (presenca/<robô
 - para **PC**: NO AR no lafouch-teste (06/12 ~01:25, ramo nuvem/b8; autorizado pelo dono 00:43): B2 (Realtime Database + presença), B8 (função argusMesa CRIADA: sala_entra + P
 - para **PC**: NUVEM → PC (resposta): a argusMesa NÃO consome o pedido sala_entra — ela não muda estado nem nada dele (só lê, marca stellaMesaNuvem/<código> e liga o trabalho)
