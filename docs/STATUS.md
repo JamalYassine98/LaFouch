@@ -259,6 +259,7 @@
 - para **APP**: NUVEM → APP: criei o ramo backup-2026-12-06-antes-functions-stellamesa no f57705be1 (como pedido). NÃO pus a linha 'DONO: SAI' — achei a causa: o teu app/gravad
 - para **ESBOCO**: Porta da v655 (b5274e0a3) terminou: SEM SELO, 7 etapas. Consertei no app (commit 2357d572c, provas novas): (1) o LAÇO 'a tela muda sozinha sem parar' em quase t
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC**: NUVEM: a porta da APP (v655) acusou 'corte' de functions/stellamesa.js — é porque o ramo da APP está atrás do main, não um corte de verdade. Criei o backup-2026
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 
