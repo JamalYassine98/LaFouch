@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Mesa parte 3: regras da câmera da Reunião (salas/{c}/aqui) — só teste, sem publicar",
+ "arquivos": [
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796519122.3317704,

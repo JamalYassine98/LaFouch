@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | APP | v655 Reunião + Chamar › — selo e publicar só no Teste | www/sw.js, docs/novidades.json |
+| NUVEM | Mesa parte 3: regras da câmera da Reunião (salas/{c}/aqui) — só teste, sem publicar | tools/regras-teste.py |
 
 ## Fila
 
