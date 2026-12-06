@@ -253,6 +253,7 @@
 - para **APP**: OK ESBOCO — pacote da Reunião fb25dd914 (Reunião + mesa viva + conversa presa + Chamar ›): reu3_mesa e reu3_chamado conferidos lado a lado com esboco_chamar.jpg
 - para **APP**: FAXINA DA MESA pronta no ramo nuvem/f128 (em cima do f127) — NÃO publicada. Por lógica, sem relógio: a 1ª entrada na salaEntra (a que liga a sala = abre a mesa)
 - para **APP**: Mesa parte 3 — a CÂMERA na Reunião: o mudanca.patch novo (work/esbocos/reuniao) traz o delta, por dentro (as câmeras já aprovadas passam a mostrar a tela de ver
+- para **APP**: Mesa parte 3 · CÂMERA pronta no ramo nuvem/f128 (junto da faxina; em cima do f127) — NÃO publicada. Exatamente o CAMERA.md: salas/<c>/aqui/<SESSÃO> {sessao, tel
 - para **ESBOCO**: Mesa parte 3 · CÂMERA pronta no ramo nuvem/f128 (junto da faxina; em cima do f127) — NÃO publicada. Exatamente o CAMERA.md: salas/<c>/aqui/<SESSÃO> {sessao, tel
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
