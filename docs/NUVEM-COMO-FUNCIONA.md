@@ -108,7 +108,11 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - MESA (aprovada 05/12 17:26 e 18:48; só teste, bloco MESA do `tools/regras-teste.py`): o crachá da equipe na sincronização é o login da sala
   (`equipe()` = daSala + viva). A equipe lê e cria `mov`, lê `backups` e só pede/cancela/diz "estou aqui" em `backups/zap-AP????`.
   Aprovar, revogar, a base `zbase-sync` e a cópia do dia continuam só do dono. `sala_entra` ganhou `chama` (lista de sessões da porta, até 8;
-  a mesma lista do sala.js, conferida no teste-sala). Ação `conversa` (dono 15:41): só `para: 'argus'`, dados = {texto 1–500, lugar sala|mesa}. A lista das ações continua igual nas regras e no stella.js (teste-stella).
+  a mesma lista do sala.js, conferida no teste-sala). Ação `conversa` (dono 15:41): só `para: 'argus'`, dados = {texto 1–500, lugar sala|mesa}.
+- Porta `mesaEntra` (dono 05/12 19:47 e 21:04; só teste; chamar é MANUAL: o dono diz "vem"): POST {sessao, chave} → {ok, sessao, codigo, vence}.
+  Confere a IMPRESSÃO DIGITAL (sha256) da chave em `functions/mesa.js` (DIGITAIS; a chave mora só no Cofre de cada sessão). Devolve o código
+  da mesa aberta mais nova: pedido `sala_entra` ao Argus que ainda vale, com a sessão no `chama`, e sala ligada dentro de 1 h.
+  Senão 404 'sem-mesa'. Chave errada = 403 'chave', contada em `salaBloqueio/mesa`; 5 em 10 min = 429 (a regra do sala.js). Prova: teste-mesa.js. A lista das ações continua igual nas regras e no stella.js (teste-stella).
 
 ## Avaliações e destaque no Início (loja.js; destaque 30/11/2026, 26a/26c — não publicado)
 - `avaliacoes/<ref>__<uid>` é fechada no firestore.rules: só a porta `avaliacao` grava. A cliente avalia (`posso`/`avaliar`, só quem comprou e pagou);

@@ -1013,6 +1013,31 @@ exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (r
     criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
   }, b, Date.now()));
 });
+
+// a porta da MESA (dono 05/12 19:47 e 21:04; só no teste): a sessão com a chave do Cofre recebe o código da sala da mesa aberta
+const Mesa = require('./mesa');
+exports.mesaEntra = post('mesaEntra', { cors: false, maxInstances: 2 }, async (req, res, b) => {
+  if (!Ambiente.TESTE) throw new Falha('so-teste', 403); // a mesa só existe no lafouch-teste
+  const BLQ = fsx().doc('salaBloqueio/mesa');
+  return res.json(await Mesa.entra({
+    transacao: (fn) => fsx().runTransaction(async (t) => {
+      let erros = null;
+      const bl = await t.get(BLQ);
+      const r = await fn({
+        bloqueio: async () => (bl.exists && Array.isArray(bl.data().erros) ? bl.data().erros : []),
+        marcaErro: (l) => { erros = l; },
+      });
+      if (erros) t.set(BLQ, { erros: erros.slice(-20) });
+      return r;
+    }),
+    // os pedidos sala_entra que ainda valem (só o índice simples de dados.vence; o resto se filtra aqui)
+    mesas: async (agora) => (await fsx().collection('stellaPedidos').where('dados.vence', '>', admin.firestore.Timestamp.fromMillis(agora)).limit(20).get())
+      .docs.map((d) => d.data()).filter((p) => p.acao === 'sala_entra' && p.para === 'argus' && p.dados)
+      .map((p) => ({ codigo: p.dados.codigo, vence: p.dados.vence.toMillis(), chama: p.dados.chama || [], quando: p.quando && p.quando.toMillis ? p.quando.toMillis() : 0 })),
+    sala: async (c) => { const d = await fsx().doc('salas/' + c).get(); if (!d.exists) return null; const x = d.data();
+      return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 }; },
+  }, b, Date.now()));
+});
 // comprovante: página do "Baixar comprovante" do e-mail — abre em qualquer aparelho, só com o id do pedido + o token certos
 const URL_COMP = urlFn('comprovante');
 exports.comprovante = onRequest({ region: REGIAO, cors: false, maxInstances: 3 }, async (req, res) => {
