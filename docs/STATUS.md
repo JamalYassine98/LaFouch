@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | v655: esperar ESBOCO (conhecidos + A–C), NUVEM (DONO: SAI functions) e PC (lf_boas no main); a porta completa roda no PC do dono (regra 03/12–05/12) | — |
 
 ## Fila
 
