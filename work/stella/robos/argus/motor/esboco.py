@@ -20,9 +20,12 @@ JS_DO_ARGUS = ('work/stella/robos/argus/motor/js', 'work/argus/motor/js')   # a 
 def js_do_argus(base):
     """a pasta motor/js do Argus como o commit 'base' a tem: um commit de antes da casa da Stella (05/12) a tem no endereço velho,
     e o build.js dele a procura lá — a cópia leva a pasta no MESMO endereço do commit, nunca no de hoje. [] = o commit não tem."""
+    tem = lambda p: subprocess.run(['git', '-C', R, 'cat-file', '-e', base + ':' + p], capture_output=True).returncode == 0
+    # o build.js de depois da casa (05/12, a Mesa) pergunta o endereço à própria casa (work/stella/casa.py): a cópia leva a casa junto
+    casa_ = ['work/stella/casa.py'] if tem('work/stella/casa.py') else []
     for p in JS_DO_ARGUS:
-        if subprocess.run(['git', '-C', R, 'cat-file', '-e', base + ':' + p], capture_output=True).returncode == 0: return [p]
-    return []
+        if tem(p): return [p] + casa_
+    return casa_
 
 
 def _monta(c, base, patch=None):
