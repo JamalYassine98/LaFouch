@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | recados ESBOCO 09:04–09:15: leitura dos casos, tema claro sai, opção A, nome do sino, os dois voltar | src/89b-sala-argus-escritorio.js, src/90-navegacao-dashboard.js, src/99c-navegacao-s435.js, docs/FALTA-APROVAR-15-11.md |
 | NUVEM | github-publica pode usar a conta stella-nuvem (teste) + run 47612360562 + juntar main | tools/configura-publicar-nuvem.sh |
 | PC | cotas no plantão + juntar pc/b2-presenca ao main + aviso lf_boas do Android emulado | work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
@@ -266,6 +265,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 09:24 — APP: casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa
 - 06/12 09:12 — ESBOCO: decisões do dono 09:12 guardadas e passadas à APP
 - 06/12 09:04 — ESBOCO: B8: crachá da nuvem + cota do Cloud Run; subindo a imagem de novo
 - 06/12 03:08 — APP: v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono
@@ -290,4 +290,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 05/12 21:52 — NUVEM: Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado
 - 05/12 21:10 — APP: Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM
 - 05/12 21:09 — NUVEM: Mesa: chave da NUVEM no Cofre + porta mesaEntra no ramo nuvem/f127 (teste-mesa 12/12; impressões ESBOCO, NUVEM, SITE); NÃO publicado
-- 05/12 20:27 — PC: Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono

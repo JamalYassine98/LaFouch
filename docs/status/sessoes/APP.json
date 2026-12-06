@@ -1,13 +1,12 @@
 {
  "nome": "APP",
- "agora": "recados ESBOCO 09:04–09:15: leitura dos casos, tema claro sai, opção A, nome do sino, os dois voltar",
- "arquivos": [
-  "src/89b-sala-argus-escritorio.js",
-  "src/90-navegacao-dashboard.js",
-  "src/99c-navegacao-s435.js",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796559887.2047586,
+   "r": "casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa"
+  },
   {
    "t": 1796537293.7942514,
    "r": "v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono"
@@ -43,10 +42,6 @@
   {
    "t": 1796486006.5056374,
    "r": "v654 (5.73.0) publicada SÓ no LaFouch Teste (9b06b8fbc): Stella passo 3 — Ligar laboratório + sala_entra para o Argus; oficial segue v641"
-  },
-  {
-   "t": 1796483580.7211277,
-   "r": "Stella passo 3 implementado (7a6a823f, sem publicar): Ligar laboratório + sala_entra para o Argus; espera NUVEM (sala_entra) e OK ESBOCO"
   }
  ],
  "leu": 1796559520.517452
