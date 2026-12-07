@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796616317.0271032,
+   "r": "fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07"
+  },
+  {
    "t": 1796615398.9832847,
    "r": "v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba"
   },
@@ -38,11 +42,7 @@
   {
    "t": 1796607373.1732736,
    "r": "v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual"
-  },
-  {
-   "t": 1796606822.9365296,
-   "r": "v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)"
   }
  ],
- "leu": 1796612468.2499123
+ "leu": 1796616267.6197486
 }
