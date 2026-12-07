@@ -1,0 +1,52 @@
+# PARA QUEM É A MENSAGEM DO DONO NA MESA — a regra ÚNICA da conversa de grupo (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo):
+# usada pelas sessões (tools/mesa.py) e pela Stella/Argus (central/vigia.py) — mora na casa da Stella porque ela roda no PC e na nuvem
+# (onde tools/ não existe: 07/12 04:59 o Argus calou no PC ao buscar a regra em tools/). Prova: work/stella/provas/prova_conversa_grupo.py
+NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
+OUTROS = {'ARGUS': ('argus',), 'STELLA': ('stella',), 'CLAUDE': ('claude',), 'SEMP': ('semp',), 'TITAN': ('titan',), 'ELIA': ('elia',),
+          'LULINET': ('lulinet',), 'LAULINET': ('laulinet',), 'IDEIAS': ('ideias',), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
+PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma'}
+def chamados(texto):
+    """quem o dono CHAMOU pelo nome (UM lugar só para as sessões e para o Argus — o vigia usa esta mesma regra):
+    (1) os nomes que ABREM a frase ("App, …", "Nuvem e site: …", "Oi esboço …"); "todos"/"todo mundo" = todas as sessões;
+    (2) sem nome no começo, o nome que FECHA a frase como vocativo ("Abre Ajustes, Argus", "…minhas mensagens claude?") — nunca uma
+    menção ("o escritório do Argus", "e sim o Argus": depois de do/o/a/para… é falar DELE, não com ele)."""
+    import re, unicodedata
+    t = unicodedata.normalize('NFC', (texto or '').lower())
+    dono = {x: k for k, v in list(NOMES.items()) + list(OUTROS.items()) for x in v}
+    cab = re.split(r'[,:;\-–—!?.]', t, maxsplit=1)[0]; pal = re.findall(r'[a-zçáéíóúâêôãõ]+', cab)
+    if {'todos', 'todas'} & set(pal) or ('todo' in pal and 'mundo' in pal): return set(NOMES)
+    while pal and pal[0] in ('oi', 'ola', 'olá', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde'): pal = pal[1:]
+    quem = set()
+    for w in pal:   # os nomes que ABREM a frase; a 1ª palavra que não é nome encerra
+        if w in dono: quem.add(dono[w])
+        elif w != 'e' or not quem: break
+    if quem: return quem
+    tudo = re.findall(r'[a-zçáéíóúâêôãõ]+', t)
+    if len(tudo) >= 2 and tudo[-1] in dono and tudo[-2] not in PREP: return {dono[tudo[-1]]}   # o vocativo do fim
+    return set()
+
+
+def para_quem(m, todas):
+    """A CONVERSA DE GRUPO (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo — "é tipo uma conversa de grupo do WhatsApp"):
+    a quem vai esta mensagem do dono, nesta ordem: (1) ela RESPONDE a outra (arrastou o balão) → a sessão daquela mensagem;
+    (2) abre com nome(s) ou "todos" → esses; (3) sem nada → o FIO: quem o dono chamou por último (pelo nome ou arrastando), mesmo que
+    outra sessão tenha falado no meio; depois de um "todos" (ou sem ninguém chamado ainda) → a última voz da mesa antes dela."""
+    antes = [x for x in todas() if x.get('em', '') < m.get('em', '') and x.get('texto')]
+    voz = [x for x in antes if x.get('de') != 'dono']
+    def claude(f):   # "Claude" = a sessão que estava falando com ele (a última voz que não é robô)
+        s = [(x.get('sessao') or '').upper() for x in voz if (x.get('sessao') or '').upper() in NOMES]
+        return (f - {'CLAUDE'}) | ({s[-1]} if 'CLAUDE' in f and s else set())
+    r = m.get('responde') or {}
+    if isinstance(r, dict) and str(r.get('sessao', '')).upper() in set(NOMES) | set(OUTROS): return {str(r['sessao']).upper()}
+    ch = chamados(m.get('texto', ''))
+    if ch: return claude(ch)
+    for x in reversed(antes):   # o fio: a última mensagem do dono que chamou alguém
+        if x.get('de') != 'dono': continue
+        r = x.get('responde') or {}
+        f = {str(r['sessao']).upper()} if isinstance(r, dict) and r.get('sessao') else chamados(x.get('texto', ''))
+        if f and f != set(NOMES): return claude(f)
+        if f: break   # "todos" desfaz o fio
+    # sem fio: a última voz da mesa; mesa sem voz nenhuma = o Argus (a recepção da mesa, aprovada 06/12 22:34)
+    return {(voz[-1].get('sessao') or '').upper()} if voz else {'ARGUS'}
+
+

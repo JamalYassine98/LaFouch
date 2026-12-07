@@ -52,5 +52,9 @@ caso('os 6 robôs são os mesmos (lugar.py e a regra da presença)', tuple(lugar
 caso('a Reunião continua atendida com o PC desligado (B8)', bool(linhas('functions/index.js', r'stellaMesa')))
 so = ''.join(linhas('functions/stellamesa.js', r"acao !== 'sala_entra'"))   # a função da nuvem que acorda a Stella quando o PC está fora
 caso('o escritório continua atendido com o PC desligado', not so, "a função da nuvem só atende 'sala_entra' (functions/stellamesa.js): a conversa do escritório só tem a ponte do PC")
+# 5 · a Stella só depende da casa dela (07/12 04:59: o Argus calou no PC ao buscar a regra em tools/, que não existe no PC nem na nuvem)
+fora_da_casa = [f + ':' + l.strip()[:60] for d in ('central', 'cerebro') for f in os.listdir(os.path.join(L, 'work/stella', d)) if f.endswith('.py')
+                for l in open(os.path.join(L, 'work/stella', d, f), encoding='utf-8') if re.search(r"raiz\(\), 'tools'|/tools'", l)]
+caso('a Stella não depende de nada fora da casa dela (tools/ não existe no PC nem na nuvem)', not fora_da_casa, '; '.join(fora_da_casa))
 os.environ.pop('STELLA_TRABALHO', None)
 print('\n'.join(casos)); print('UMA STELLA: %d/%d' % (ok, len(casos)))

@@ -76,13 +76,13 @@ def _palavras(t):
 
 
 def para_mim(texto, historico=()):
-    """PARA QUEM É: a MESMA regra das sessões (tools/mesa.py para_quem — a conversa de grupo, aprovada 07/12 04:16): o nome que abre
+    """PARA QUEM É: a MESMA regra das sessões (central/quem.py para_quem — a conversa de grupo, aprovada 07/12 04:16): o nome que abre
     a frase, o vocativo do fim, a resposta arrastada e o fio (quem o dono chamou por último); mesa sem ninguém = o Argus."""
-    sys.path.insert(0, os.path.join(casa.raiz(), 'tools')); import mesa
+    import quem   # a mesma regra das sessões (central/quem.py), na casa da Stella: existe no PC e na nuvem
     h = [dict(x, em=x.get('em') or '%06d' % i) for i, x in enumerate(historico)]
     m = texto if isinstance(texto, dict) else {'de': 'dono', 'texto': texto}
     m = dict(m, em=m.get('em') or '~')   # depois de todo o histórico
-    return QUEM in mesa.para_quem(m, lambda: h)
+    return QUEM in quem.para_quem(m, lambda: h)
 
 
 TOQUE = ('toca', 'toque', 'tocar', 'aperta', 'aperte', 'apertar', 'clica', 'clique', 'clicar', 'abre', 'abra', 'abrir', 'entra', 'entre',
