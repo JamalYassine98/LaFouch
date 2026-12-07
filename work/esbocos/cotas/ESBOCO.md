@@ -38,3 +38,19 @@ do Groq (x-ratelimit-*) e fecha o degrau no 429 / "sem crédito"; sem o caderno 
 UM LUGAR SÓ para o que os robôs têm para o dono na nuvem: stellaPendencias/{id} {robo, titulo, sub, grave, em} — os avisos das cotas
 E os casos do gravador (o app lê dali para a Central Stella).
 Falta: NUVEM (regras de stellaCotas e stellaPendencias) e ligar o caderno no PC (cracha) e na nuvem (stellaPasse onde:nuvem).
+
+## MELHORIA (dono 07/12 noite, esperando o "aprovado"): A ESCADA SEGUE O PLANO DO MÊS — "eu quero investir PESADO na Stella"
+Não é cota nova nem arquivo novo: MELHORA esta tabela (cerebro/cotas.py) e a escada oficial de 05/12. A conta é UMA SÓ (a do dono, esta
+aqui); o PLANO muda com o mês, conforme o dinheiro e a necessidade (dono: "às vezes não posso pagar o Max, às vezes não preciso agora do
+Max ou do Pro — é eficiência"; "para um conserto o Pro é suficiente; junto dinheiro e faço um mega projeto e compro o Max").
+1. O PLANO DO MÊS é um dado só (sem plano · Pro · Max · Ultra), na mesma tabela; a Stella monta a escada por ele:
+   | plano | as sessões e o Argus PROGRAMANDO (Claude Code) | o Argus e os robôs RESPONDENDO (API) |
+   | sem plano | só em emergência: a reserva, com teto | grátis (PC + Groq) |
+   | Pro | o limite do Pro (conserto) | grátis; a reserva só em emergência (o Pro não traz créditos de API) |
+   | Max | o limite do Max (o mega projeto) | grátis → os US$ 100 do mês (expiram; usar antes da reserva) → a reserva |
+   | Ultra | o limite do Ultra | grátis → os US$ 200 do mês → a reserva |
+2. A RESERVA = os créditos de API que o dono COMPRA: só emergência, com TETO mensal (o limite de gasto da plataforma) e AVISO ao dono na
+   1ª vez que for tocada no mês — substitui o "US$ 10 pré-pago" desta tabela. Os 80%/100% de sempre valem para cada degrau.
+3. "Infinito" não existe; "previsível" sim: o plano tem limite de 5 horas e semanal; limite apertando sempre = subir de plano, não gastar
+   a reserva. Atender CLIENTES (Lulinet, Laulinet) é sempre pela API (o plano é para o uso do dono).
+4. Ordem do dono: espera a régua e a voz (prioridade); entra junto com as melhorias do cérebro.
