@@ -15,7 +15,9 @@ a régua da voz (a escola) → o gerador → a voz e os ouvidos do Argus → o c
   ajuste próprio. Hoje só o **Argus** está implementado (telas, testes e consertos); os outros têm a pasta e o fio esperando.
 - **Um cérebro só** (dono 05/12 14:31–14:33): a Stella é a IA; os seis robôs pedem a ela, cada um com o seu ofício e a sua identidade.
   Uma fila (cliente primeiro), um gasto, um caderno. **A IA ensina e a lição vira REGRA**: cada acerto dela confirmado pelo dono pode
-  virar regra fixa do robô — assim ele erra menos e depende cada vez menos da IA. A IA nunca dá o selo.
+  virar regra fixa do robô — assim ele erra menos e depende cada vez menos da IA. A IA nunca dá o selo. (07/12: a lição que a Stella
+  ESTUDA sozinha e passa nas travas entra valendo, sem o sim do dono; a lição nova APRIMORA a velha — junta o certo, tira só o errado
+  provado.)
 - **"A ferramenta sabe fazer, o robô sabe quem é"** (dono 05/12 08:30): a voz e o gesto são ferramentas da Stella; a voz e os gestos
   de cada robô moram na pasta dele.
 - **O time** (dono 05/12 15:27–15:48): o dono, as sessões do Claude e o Argus trabalham JUNTOS no mesmo LaFouch Teste, cada um no seu
@@ -42,16 +44,19 @@ a régua da voz (a escola) → o gerador → a voz e os ouvidos do Argus → o c
 5. **Mundo de teste é seguro**: o emulador, a nuvem de mentira e o APARELHO PRÓPRIO do Argus (o LaFouch Teste no PC, mesmos dados do
    time) — ali ele testa à vontade. O celular do dono e o app oficial: só depois do vazamento fechado. Todo dado do oficial é teste
    (dono 15:55), mas a porta da loja real continua trancada.
-6. **PC potenciador, nuvem reserva** (dono 03/12 10:35): PC vivo, o trabalho vai ao PC; senão, à nuvem. Todos têm o Groq grátis;
-   o PC só soma (dono 05/12). Pago (Haiku em diante) só com o dono (regra 23).
+6. **A escada** (era "PC potenciador, nuvem reserva", 03/12 e 05/12; MELHORADA 07/12): a Stella MORA na nuvem e fica mais forte com o
+   PC (PC desligado = mais fraca, nunca parada). Os degraus: grátis (PC + Groq) → o PLANO DO MÊS do Claude (sem plano · Pro · Max · Ultra
+   — o mesmo da conta do dono; as sessões e o Argus PROGRAMANDO) → os créditos de API do mês (os robôs RESPONDENDO) → a RESERVA (comprada,
+   só emergência, com teto e aviso). A ESCADA QUE SOMA: quem sobe leva os degraus de baixo junto (eles juntam os fatos e o rascunho; o
+   de cima decide e confere; a concordância vira certeza). Clientes sempre pela API. O cérebro, o plano e as chaves são da Stella.
 7. **Uma central só** (dono 05/12 09:31): a Central Stella do app; o escudinho do PC não tem tela própria, é atalho.
 8. **Uma ordem só para os seis** (dono 05/12 10:36): o relógio de seis — 1 Semp embaixo à esquerda · 2 Titan em cima à esquerda ·
    3 Elia no alto · 4 Lulinet em cima à direita · 5 Laulinet embaixo à direita · 6 Argus na base. Vale no Início e no escudinho;
    a Mesa já segue a mesma ordem no sentido do relógio (o ponto de partida dela se elabora depois).
 9. **Ensinamentos sem hierarquia** (dono 05:45): o dono, o Claude e o Opus da Stella ensinam juntos. Meta: capaz de consertar os
    erros futuros, não igual ao Claude.
-10. **Orçamento por conserto** (dono 07:19): o dono diz quanto há para cada conserto e recarrega; a Stella pergunta antes de subir a
-    escada paga (regra 23).
+10. **Orçamento** (era "por conserto", 05/12 07:19; MELHORADO 07/12): o teto é o plano do mês + os créditos do mês; a reserva tem teto
+    mensal e avisa o dono na 1ª vez que é tocada (regra 23); as cotas avisam em 80% e fecham o degrau em 100% (work/esbocos/cotas).
 11. **Nada publica sem as travas de hoje**: selo do Argus, OK ESBOCO, regras 20 e 21.
 12. **Antes de propor, ler o que já existe**: o índice da memória (regra 2), ESTE CADERNO e o app de teste. Lições de 05/12: a Central
     já estava no LaFouch Teste desde a v649; o "Esboços no celular" já estava aprovado desde 02/12; os braços do Argus já eram o
@@ -111,7 +116,11 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
 ("não é díax, é días"), a dúvida vira pergunta ao dono, a Stella pede certo (receitas), o boletim.
 
 ### Esperando a vez (aprovados)
-- **O cérebro (4):** pensar e conferir = EXERCÍCIO (o estudo quieto) · as 7 ideias (lição nova APRIMORA a velha, sem apagar o certo) ·
+- **O cérebro (4)** — é o "Passo 7 · o cérebro que aprende" de 05/12, MELHORADO: conhecimento desde o dia 1 (o índice, os erros e as
+  lições, os manuais, o histórico) · o ESTUDO DIÁRIO de 05/12 (de dia trabalha e anota; a placa livre pratica; de madrugada treina; de
+  manhã a prova — só troca se melhorar; o pedido do dono pausa na hora; a placa 4060 Ti 8 GB + 64 GB, voz e cérebro revezam) virou o
+  ESTUDO AUTOMÁTICO (07/12: o PC em passos pequenos que se conferem + a sobra do Groq e, sob o pedido do dono, a sobra do Claude) ·
+  pensar e conferir = EXERCÍCIO (o estudo quieto) · as 7 ideias (lição nova APRIMORA a velha, sem apagar o certo) ·
   o estudo automático e A STELLA ESTUDA SOZINHA (os 6, cada um na sua área; Elia: a Bíblia em português) · a ESCADA QUE SOMA (três
   cérebros) · a ESCADA QUE SEGUE O PLANO DO MÊS (sem plano/Pro/Max/Ultra; os créditos do mês; a reserva com teto) · a SOBRA DO CLAUDE
   ESTUDA sob o pedido do dono · NÃO SER MENTE FECHADA (o print da mãe: a regra "não inventar" vale para fatos, não para a gentileza).
