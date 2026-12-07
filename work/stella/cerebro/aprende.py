@@ -6,6 +6,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #             e a mensagem seguinte do dono dá o VEREDITO (bom / ruim). Ao responder, ele relê os casos parecidos que deram certo
 #             (e os que deram errado, para não repetir).
 #   PARTE 2 · "Argus, aprende: …" / "Argus, esquece: …" — o dono ensina e desensina direto (a lição dele já nasce aprovada).
+#   PARTE 3 · a lição DELE: um caso que deu errado vira um rascunho de lição escrito pelo próprio Argus (a Stella pensa), que fica
+#             PENDENTE — não vale nada até o dono dizer "Argus, aprova" (ou "recusa"). O que o dono aprova passa a valer sempre.
 # Prova: work/stella/provas/prova_aprende.py
 import json, os, re, time
 
@@ -110,6 +112,42 @@ def comando(robo, texto):
     if not saiu: return 'Não achei essa lição, senhor. Diga com as palavras dela.'
     _grava('licoes.jsonl', fica)
     return 'Esqueci, senhor: %s' % '; '.join(l['texto'][:120] for l in saiu)[:300]
+
+
+# ── parte 3 · a lição dele, pendente até o dono aprovar ──────────────────────────────────────────────────────────────────────
+def ultimo_ruim(robo):
+    C = [c for c in _le('casos.jsonl') if c.get('robo') == robo and c.get('veredito') == 'ruim']
+    return C[-1] if C else None
+
+
+def rascunha(robo, c, pensa):
+    """o Argus escreve a lição do caso que deu errado (pensa = a escada da Stella; volta o JSON {'licao': '…'}). Fica PENDENTE."""
+    p = ('Você é o Argus e ERROU. O dono pediu: "%s". Você estava na tela: %s. Você respondeu: "%s". O que aconteceu de verdade: %s. '
+         'O dono disse: "%s". Escreva UMA lição curta (no máximo 25 palavras), em português, como uma regra para você não repetir '
+         'esse erro — concreta (o que fazer da próxima vez), sem desculpa e sem inventar o que não está aqui. Responda só com JSON: '
+         '{"licao": "…"}') % (c.get('pedido'), c.get('tela'), c.get('resposta'), c.get('resultado') or '(nada)', c.get('porque', ''))
+    r = pensa(p)
+    t = ((r or {}).get('licao') or '').strip()
+    if not t: return None
+    L = _le('licoes.jsonl')
+    L.append({'robo': robo, 'texto': t[:300], 'de': robo, 'estado': 'pendente', 'caso': c.get('id'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
+    _grava('licoes.jsonl', L); return t[:300]
+
+
+DECIDE = re.compile(r'^\s*(?:argus[\s,:]+)?(aprova|aprovo|aprovada|recusa|recuso|recusada)\b', re.I)
+
+
+def decide(robo, texto):
+    """'Argus, aprova' / 'Argus, recusa' → a lição pendente mais nova dele: aprovada passa a valer sempre; recusada sai."""
+    m = DECIDE.match(texto or '')
+    if not m: return None
+    L = _le('licoes.jsonl'); pend = [l for l in L if l.get('robo') == robo and l.get('estado') == 'pendente']
+    if not pend: return 'Não há lição minha esperando o senhor.'
+    l = pend[-1]
+    if m.group(1).lower().startswith('aprov'):
+        l['estado'], l['aprovada_em'] = 'aprovada', time.strftime('%Y-%m-%dT%H:%M:%S'); _grava('licoes.jsonl', L)
+        return 'Aprovada, senhor. Vale a partir de agora: %s' % l['texto'][:200]
+    L.remove(l); _grava('licoes.jsonl', L); return 'Recusada, senhor. Não vale.'
 
 
 def licoes(robo, pergunta='', n=6):

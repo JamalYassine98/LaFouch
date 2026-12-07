@@ -28,6 +28,16 @@ v('DEU CERTO' in e and 'Ajustes' in e, 'o caso parecido que deu certo vira exemp
 e2 = A.exemplos('argus', 'abre o câmbio')
 v('DEU ERRADO' in e2 and 'errado' in e2, 'o que deu errado também volta, com o que o dono disse (para não repetir)')
 v(A.julga('Excelente mas você não apertou') == 'ruim', 'elogio com bronca = bronca')
+# parte 3 · a lição DELE, pendente até o dono aprovar
+c = A.ultimo_ruim('argus'); vi = []
+lic = A.rascunha('argus', c, lambda p: (vi.append(p), {'licao': 'Quando não achar o botão, diga o nome que eu vejo e pergunte.'})[1])
+v(lic and 'abre o câmbio' in vi[0] and 'errado' in vi[0], 'do caso que deu errado, ele escreve a lição (a Stella recebe o pedido, a tela e o que o dono disse)')
+v('Quando não achar' not in A.licoes('argus', 'botão câmbio'), 'lição dele PENDENTE não vale nada ainda')
+v(A.decide('argus', 'Argus, aprova').startswith('Aprovada') and 'Quando não achar' in A.licoes('argus', 'botão'), '"Argus, aprova" → passa a valer')
+A.rascunha('argus', c, lambda p: {'licao': 'Lição ruim de propósito.'})
+v(A.decide('argus', 'Argus, recusa') == 'Recusada, senhor. Não vale.' and 'ruim de propósito' not in A.licoes('argus', 'lição ruim'), '"Argus, recusa" → some')
+v(A.decide('argus', 'Argus, aprova').startswith('Não há'), 'sem lição esperando: diz que não há (nada aprovado por engano)')
+v(A.rascunha('argus', c, lambda p: {}) is None, 'a Stella não conseguiu pensar: nenhuma lição inventada')
 # o vigia usa o aprendizado (sem ele, segue como antes)
 import vigia
 CXp = tempfile.mkdtemp(); v(vigia._aprende(CXp) is A and A.PASTA == os.path.join(CXp, 'aprendizado'), 'o vigia liga o aprendizado na caixa DELE (a prova nunca escreve no PC)')

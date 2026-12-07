@@ -128,6 +128,12 @@ def _aprende(CX=None):   # o aprendizado da Stella (cerebro/aprende.py), na caix
     except Exception: return None
 
 
+def _pensa_licao(p):   # a Stella pensa a lição (o mesmo cérebro, os degraus grátis: Groq, e o PC de reserva)
+    sys.path.insert(0, casa.cerebro()); import escada
+    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('licao'), str) and bool(j['licao'].strip()), ordem=escada.PENSAR, prazo=25)
+    return r['resposta']
+
+
 def nao_toquei(mensagem, acao, textos):
     """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
     if not set(_palavras(mensagem)) & set(TOQUE): return 'Não toquei, senhor: o senhor não mandou mexer.'
@@ -196,10 +202,15 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
                 ap = _aprende(CX)   # B5 (dono 06/12 23:55): o veredito do caso anterior, e "Argus, aprende/esquece: …"
                 if ap:
                     try:
-                        ap.veredito(QUEM.lower(), m.get('texto'))
-                        ensinou = ap.comando(QUEM.lower(), m.get('texto'))
-                    except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
+                        ruim = ap.veredito(QUEM.lower(), m.get('texto')) == 'ruim'
+                        ensinou = ap.comando(QUEM.lower(), m.get('texto')) or ap.decide(QUEM.lower(), m.get('texto'))
+                    except Exception as e: ruim, ensinou = False, None; log('aprendizado: %s' % str(e)[:160])
                     if ensinou: S.fala(ensinou[:500]); continue
+                    if ruim:   # B5 parte 3: errou → ele mesmo escreve a lição e pede a aprovação do dono (pendente até lá)
+                        try:
+                            lic = ap.rascunha(QUEM.lower(), ap.ultimo_ruim(QUEM.lower()), _pensa_licao)
+                            if lic: S.fala(('Anotei o meu erro, senhor. Lição para o senhor aprovar: "%s" — diga "Argus, aprova" ou "Argus, recusa".' % lic)[:500])
+                        except Exception as e: log('aprendizado: %s' % str(e)[:160])
                 n = _numero(sala, max(n, getattr(S, 'inicio', 0)))   # o número vem depois das ordens passadas pela faxina
                 tela, tx = _olhos(pedidos) if pedidos is not None else (None, [])   # a tela DELE (onde as mãos tocam)
                 if tela is None: tela, tx = _tela(S, n, falas=hist)   # sem o aparelho dele: a do celular do dono, como antes
