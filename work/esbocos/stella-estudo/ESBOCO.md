@@ -82,3 +82,11 @@ Uma resposta do dono vira lição DO DONO na hora. Sem resposta, nada trava: o i
 - Rodízio por robô, os itens de maior prioridade primeiro; cada estudo é pequeno e GUARDA onde parou — o PC desligou no meio, a
   próxima noite (ou a sobra do Groq) continua dali, nada se perde.
 - Antes de dormir de novo, a prova de raciocínio de cada área (a nota da manhã).
+
+## A SOBRA DO CLAUDE TAMBÉM ESTUDA (dono 07/12 noite: "em caso de créditos de API grátis do plano Max/Ultra sobrando + o limite de uso
+## da semana, a Stella pode usar isso para estudar SOB MINHA SOLICITAÇÃO para evitar desperdícios"; "Sim, gostei")
+MELHORA o estudo automático aprovado (que dizia "pagos nunca"): a SOBRA JÁ PAGA pode, quando o dono pedir.
+- Os créditos de API do mês (expiram no fim do ciclo): o que sobrar perto do fim vai para o estudo.
+- O limite semanal do plano: o que sobrar perto da virada da semana — só quando as sessões não estiverem precisando (o limite é o mesmo).
+- A RESERVA (créditos comprados) NUNCA entra no estudo: é só emergência.
+Ordem do dono: depois da régua e da voz, junto com o cérebro.

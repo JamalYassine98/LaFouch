@@ -61,7 +61,7 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
     cérebro (vereditos e saúde dos degraus na nuvem, lição nova APRIMORA a velha — junta o certo, tira só o que se provou errado, degrau pela nota da prova, ata vira memória, memória resumida,
     certeza da resposta) · o ESTUDO AUTOMÁTICO (PC em passos pequenos + a sobra do Groq; pagos nunca) · A STELLA ESTUDA SOZINHA P1–P5
     (6 robôs, sem precisar do sim do dono; Elia = a Bíblia em português, a tradução fica para depois) · B3/R1 (o Argus responde o simples
-    pelo status — "Em andamento" no status) · a ideia nova "aprender com as próprias respostas boas" (NÃO aprovada).
+    pelo status — "Em andamento" no status) · a ESCADA QUE SOMA e a SOBRA DO CLAUDE ESTUDA (aprovadas 07/12 noite) · a ESCADA QUE SEGUE O PLANO DO MÊS (cotas, aprovada) · a ideia nova "aprender com as próprias respostas boas" (NÃO aprovada).
 - 07/12 ~05:15: o dono foi dormir ("vocês conseguem terminar a Stella sem mim?" → sim, só o POR DENTRO no teste, com as provas; tela, celular e oficial esperam por ele). A mesa 099747 fechou. Última prova: UMA STELLA: 8/13. A NUVEM está fazendo as chaves e as regras do cérebro.
 0. **PRIORIDADE DO DONO: UMA STELLA SÓ** (04:40–05:04: "é apenas um Argus"; "Stella é a colmeia, MORA na nuvem e fica mais forte com o PC; PC
    desligado = mais fraca, mas trabalhando"; "o cérebro é dela"; "eu DEI as chaves do Groq e do Claude para a Stella nuvem, vocês não

@@ -56,3 +56,12 @@ conferência estranhar vira CASO PARA ESTUDO no aprendizado ('estudar'); (3) num
 cada afirmação (tela · conversa · conta · regra · língua): o que se justifica passa; o inventado de verdade (botão ou número que não
 existe) vira lição de "não inventar", que o dono aprova como as outras; (4) ela nunca aprende a fugir com "Não sei" — a prova é a trava.
 Feito no ramo esboco/pensa-confere: (1) e (2). Falta: (3) o estudo quieto, depois que a prova der ≥ 12/12 com o ramo.
+
+## A ESCADA QUE SOMA — "três cérebros potenciados" (dono 07/12 noite; "Sim, gostei — podemos alcançar um NOVO NÍVEL, um super robô")
+MELHORA a escada (hoje escolhe UM degrau) e a ideia aprovada da "certeza da resposta"; não é peça nova.
+1. Os degraus de baixo TRABALHAM para o de cima: o PC e o Groq juntam os fatos (tela, conversa, lições, conta) e o rascunho; o degrau de
+   cima (o Claude, pelo plano do mês) recebe tudo pronto e DECIDE e CONFERE — gasta menos e acerta mais.
+2. A CONCORDÂNCIA vira certeza: degraus que chegam SOZINHOS à mesma resposta = mais certeza; discordam = sobe o degrau ou "dúvida".
+   Cuidado: o de cima recebe os fatos com a fonte, não a opinião do de baixo como verdade (não se deixar levar por um rascunho errado).
+3. A TRAVA: só entra se a prova de raciocínio (ponto 1) não piorar — a mesma que barrou a 1ª versão do ponto 2.
+Ordem do dono: depois da régua e da voz, junto com o cérebro.
