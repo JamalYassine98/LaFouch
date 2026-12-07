@@ -6,6 +6,9 @@
         entra na mesa aberta: a NUVEM (mesaEntra) confere a chave, a mesa aberta e se o dono te marcou, e devolve o código
         da sala SÓ para ti; liga o TEU APARELHO na mesa (a tua câmera na Reunião, parte 2 aprovada 05/12 17:26) e segue a
         porta de sempre do laboratório (ao_vivo.py --sessao) com o MESMO crachá dele, sem o código passar pelo chat
+  python3 tools/mesa.py escuta <SESSÃO> [segundos]   O SEGUNDO MONITOR (dono 06/12 22:16): rode EM SEGUNDO PLANO enquanto trabalha;
+        ele termina — e te acorda — no instante em que o DONO escreve na mesa, mostrando SÓ as mensagens novas (guarda até onde
+        você já leu). Não gasta tokens esperando. Ao acordar: responda NA MESA e rode o escuta de novo.
   (interno) python3 tools/mesa.py aparelho <SESSÃO>   o aparelho da sessão, em segundo plano (o código vem por MESA_CODIGO)
 
 A CHAVE nunca vai para o projeto, o chat, um arquivo ou um recado (o repositório é público): ela mora só no
@@ -106,12 +109,35 @@ def aparelho(nome):
     AP.na_mesa(S, S.vence, log, threading.Event(), s)
 
 
+def escuta(nome, segundos=1800):
+    """O SEGUNDO MONITOR (dono 06/12 22:16: "imagina que você tem dois monitores… e não deveriam reler toda a conversa"): espera, sem
+    gastar tokens, até o DONO escrever na mesa em que esta sessão está; aí mostra SÓ o que é novo desde a última leitura e termina."""
+    s = sessao(nome); sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
+    try: c = json.load(open(A._arq_porta(s)))['codigo']
+    except Exception: sys.exit('escuta: você não está em nenhuma mesa (entre primeiro: mesa.py entra)')
+    S = A.SalaNuvem(c, sessao=s); S.entra()
+    marca = os.path.join(A.PORTAS, s + '.lido')
+    try: visto = open(marca).read().strip()
+    except OSError: visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # 1ª vez: só o que vier daqui para frente
+    fim = time.time() + float(segundos)
+    while time.time() < fim:
+        try: M = [m for m in S.mensagens() if m.get('em', '') > visto]
+        except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
+        if any(m.get('de') == 'dono' for m in M):
+            for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
+            open(marca, 'w').write(max(m['em'] for m in M)); return
+        time.sleep(3)
+    print('escuta: nada do dono em %d s' % segundos)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'chave':
         chave(a[1])
     elif len(a) in (3, 4) and a[0] == 'entra':
         entra(a[1], a[2], a[3:])
+    elif len(a) in (2, 3) and a[0] == 'escuta':
+        escuta(a[1], *(a[2:]))
     elif len(a) == 2 and a[0] == 'aparelho':
         aparelho(a[1])
     else:
