@@ -1,0 +1,822 @@
+[
+ {
+  "n": 1,
+  "arquivo": "1.mp3",
+  "frase": "—¡Hola! —¡Hola! —Hola, Antonio. ¿Qué tal? —Hola, Marta, muy bien, ¿y tú? —Muy bien, muy bien… —Hola, buenos días. —Buenos días, señor González. —Hombre, Manolo, ¿cómo estás? —Hola, Lucía. Muy bien. ¿Y tú?",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¡Hola!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Hola!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "Hola, Antonio.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿Qué tal?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "¿y tú?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Muy bien, muy bien…",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Hola, buenos días.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenos días, señor González.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿cómo estás?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Hola, Lucía.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Muy bien.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿Y tú?",
+    "tipo": "pergunta"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit2.2.1 Activity 1",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/8be0a086/lxs001_wk1_act_aud001.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 2,
+  "arquivo": "2.mp3",
+  "frase": "—Hola, buenos días. —Buenos días. —Señoras, señores, buenas tardes y bienvenidos a la Conferencia Anual de la Asociación de... —Buenas noches. —Buenas noches.",
+  "tipo": "afirmação",
+  "frases": [
+   {
+    "frase": "Hola, buenos días.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenos días.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Señoras, señores, buenas tardes y bienvenidos a la Conferencia Anual de la Asociación de.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenas noches.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenas noches.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit2.6.1 Activity 5",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/a3b73307/lxs001_wk1_act_aud006.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 3,
+  "arquivo": "3.mp3",
+  "frase": "—¡Hasta luego, Pedro! —¡Hasta luego! —¡Adiós, Clara! —¡Adiós, adiós! —¡Chao, Liliana! —¡Chaíto! —¡Hasta mañana! —¡Hasta mañana, Aurora!",
+  "tipo": "exclamação",
+  "frases": [
+   {
+    "frase": "¡Hasta luego, Pedro!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Hasta luego!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Adiós, Clara!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Adiós, adiós!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Chao, Liliana!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Chaíto!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Hasta mañana!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Hasta mañana, Aurora!",
+    "tipo": "exclamação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit2.7.1 Activity 7",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/36e0b765/lxs001_wk1_act_aud007.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 4,
+  "arquivo": "4.mp3",
+  "frase": "Buenos días. a —Buenos días. —Buenos días.",
+  "tipo": "afirmação",
+  "frases": [
+   {
+    "frase": "Buenos días.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenos días.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenos días.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit2.7.3 Activity 9",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/a68c082b/lxs001_wk1_act_aud009a.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 5,
+  "arquivo": "5.mp3",
+  "frase": "—Hola, buenas tardes. —Buenas tardes.",
+  "tipo": "afirmação",
+  "frases": [
+   {
+    "frase": "Hola, buenas tardes.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenas tardes.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/13b8d32f/lxs001_wk1_act_aud009b.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 6,
+  "arquivo": "6.mp3",
+  "frase": "—Adiós. —Adiós, María Luisa.",
+  "tipo": "afirmação",
+  "frases": [
+   {
+    "frase": "Adiós.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Adiós, María Luisa.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/53cb9ac2/lxs001_wk1_act_aud009c.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 7,
+  "arquivo": "7.mp3",
+  "frase": "—Hasta mañana. —Adiós, hasta mañana.",
+  "tipo": "afirmação",
+  "frases": [
+   {
+    "frase": "Hasta mañana.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Adiós, hasta mañana.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/bd160d6c/lxs001_wk1_act_aud009d.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 8,
+  "arquivo": "8.mp3",
+  "frase": "—Hola. —Hola, ¿qué tal? —Muy bien, ¿y tú? —Muy bien, gracias.",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "Hola.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿qué tal?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "¿y tú?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Muy bien, gracias.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/a5ebe32e/lxs001_wk1_act_aud009e.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 9,
+  "arquivo": "9.mp3",
+  "frase": "—Hola, ¿cómo estás? —Muy bien, gracias, ¿y tú?",
+  "tipo": "pergunta",
+  "frases": [
+   {
+    "frase": "¿cómo estás?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "¿y tú?",
+    "tipo": "pergunta"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/806408d4/lxs001_wk1_act_aud009f.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 10,
+  "arquivo": "10.mp3",
+  "frase": "Soy Susana. Hola, soy Jennifer. Soy la señora Planas. Soy Esteban Juárez Torres.",
+  "tipo": "afirmação",
+  "frases": [
+   {
+    "frase": "Soy Susana.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Hola, soy Jennifer.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Soy la señora Planas.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Soy Esteban Juárez Torres.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit3.2.1 Activity 1",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/5dff6b61/lxs001_wk2_act_aud001.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 11,
+  "arquivo": "11.mp3",
+  "frase": "—¿Eres Eduardo? —Sí, soy Eduardo. —Hola, ¿qué tal? Soy Vanesa.",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¿Eres Eduardo?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Sí, soy Eduardo.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿qué tal?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Soy Vanesa.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit3.3.1 Activity 2",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/2d1c710e/lxs001_wk2_act_aud002a.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 12,
+  "arquivo": "12.mp3",
+  "frase": "—Hola, ¿eres Mónica? —Sí, soy Mónica. —Hola, Mónica, ¿qué tal?",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¿eres Mónica?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Sí, soy Mónica.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿qué tal?",
+    "tipo": "pergunta"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/5b18d729/lxs001_wk2_act_aud002b.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 13,
+  "arquivo": "13.mp3",
+  "frase": "—Buenos días, soy Damián Álvarez. ¿Es usted la señora Manetti? —Sí, soy Luz Manetti. —Buenos días, señora Manetti.",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "Buenos días, soy Damián Álvarez.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿Es usted la señora Manetti?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Sí, soy Luz Manetti.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Buenos días, señora Manetti.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/8a2b86a3/lxs001_wk2_act_aud002c.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 14,
+  "arquivo": "14.mp3",
+  "frase": "—¿Eres Maribel? —Sí, soy yo, Maribel Estévez.",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¿Eres Maribel?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Sí, soy yo, Maribel Estévez.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/14e7717e/lxs001_wk2_act_aud002d.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 15,
+  "arquivo": "15.mp3",
+  "frase": "—¿Usted es el señor Llorente? —Sí, Julián Llorente, buenos días.",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¿Usted es el señor Llorente?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Sí, Julián Llorente, buenos días.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/703e3b24/lxs001_wk2_act_aud002e.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 16,
+  "arquivo": "16.mp3",
+  "frase": "¿Cómo te llamas? Me llamo Teresa. Soy María.",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¿Cómo te llamas?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Me llamo Teresa.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Soy María.",
+    "tipo": "afirmação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit3.5.1 Activity 4",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/a18a52d6/lxs001_wk2_act_aud007.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 17,
+  "arquivo": "17.mp3",
+  "frase": "Cristina ¡Hola, Fernando! Fernando ¡Hola, Cristina! Mira, esta es María, una amiga. Y esta Liliana, mi pareja. María Hola. Liliana Hola, ¿qué tal?",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "¡Hola, Fernando!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Hola, Cristina!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "Mira, esta es María, una amiga.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Y esta Liliana, mi pareja.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "María Hola.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿qué tal?",
+    "tipo": "pergunta"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit3.6.1 Activity 6",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/4ca7ab35/lxs001_wk2_act_aud014a.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 18,
+  "arquivo": "18.mp3",
+  "frase": "Sra. García ¡Buenos días, señora Hernández! ¿Cómo está? Sra. Hernández Bien, gracias. Sra. García Le presento al señor Fernando Cortés, un colega. Sra. Hernández ¡Encantada! Sr. Cortés ¡Encantado!",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "Sra.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Buenos días, señora Hernández!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¿Cómo está?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Sra.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Hernández Bien, gracias.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Sra.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "García Le presento al señor Fernando Cortés, un colega.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Sra.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Encantada!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "Sr.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Encantado!",
+    "tipo": "exclamação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Transcript",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/9c4c5b38/lxs001_wk2_act_aud014b.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 19,
+  "arquivo": "19.mp3",
+  "frase": "Le presento a la señora García. —¡Encantada! Este es Luis. —Hola, ¿qué tal? Le presento a María del Mar Quintero. Mucho gusto. Esta es Lucía. —Hola, ¿qué tal? Le presento al señor Torres. —¡Encantado!",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "Le presento a la señora García.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Encantada!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "Este es Luis.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿qué tal?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Le presento a María del Mar Quintero.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Mucho gusto.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Esta es Lucía.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿qué tal?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "Le presento al señor Torres.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Encantado!",
+    "tipo": "exclamação"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit3.6.2 Activity 7",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/c2df60c0/lxs001_wk2_act_aud015.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 20,
+  "arquivo": "20.mp3",
+  "frase": "Le presento al señor Iturri. Mucho gusto. ¡Encantado! / ¡Encantada! Este es Jorge, un amigo. ¡Hola! ¿Qué tal?",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "Le presento al señor Iturri.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "Mucho gusto.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Encantado!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¡Encantada!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "Este es Jorge, un amigo.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¡Hola!",
+    "tipo": "exclamação"
+   },
+   {
+    "frase": "¿Qué tal?",
+    "tipo": "pergunta"
+   }
+  ],
+  "lingua": "es",
+  "aula": "seção vizinha: Activity _unit3.8.1 Activity 9",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/692349b5/lxs001_wk2_act_aud016.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a pontuação da transcrição"
+ },
+ {
+  "n": 21,
+  "arquivo": "21.mp3",
+  "frase": "¿Eres Javier?",
+  "tipo": "pergunta",
+  "frases": null,
+  "lingua": "es",
+  "aula": "entonação (seção 8 The intonation of questions)",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045&section=_unit3.9",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/1d1e623d/lxs001_wk2_act_aud017a.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a aula diz (Activity 10: Question/Statement)"
+ },
+ {
+  "n": 22,
+  "arquivo": "22.mp3",
+  "frase": "Eres Javier.",
+  "tipo": "afirmação",
+  "frases": null,
+  "lingua": "es",
+  "aula": "entonação (seção 8 The intonation of questions)",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045&section=_unit3.9",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/af97a5b7/lxs001_wk2_act_aud017b.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a aula diz (Activity 10: Question/Statement)"
+ },
+ {
+  "n": 23,
+  "arquivo": "23.mp3",
+  "frase": "Es el señor Clark.",
+  "tipo": "afirmação",
+  "frases": null,
+  "lingua": "es",
+  "aula": "entonação (seção 8 The intonation of questions)",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045&section=_unit3.9",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/3f9e177b/lxs001_wk2_act_aud018a.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a aula diz (Activity 10: Question/Statement)"
+ },
+ {
+  "n": 24,
+  "arquivo": "24.mp3",
+  "frase": "¿Es el señor Clark?",
+  "tipo": "pergunta",
+  "frases": null,
+  "lingua": "es",
+  "aula": "entonação (seção 8 The intonation of questions)",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045&section=_unit3.9",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/eb12acb4/lxs001_wk2_act_aud018b.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a aula diz (Activity 10: Question/Statement)"
+ },
+ {
+  "n": 25,
+  "arquivo": "25.mp3",
+  "frase": "¿Es Angelines Segarra?",
+  "tipo": "pergunta",
+  "frases": null,
+  "lingua": "es",
+  "aula": "entonação (seção 8 The intonation of questions)",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045&section=_unit3.9",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/496f3fc7/lxs001_wk2_act_aud019a.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a aula diz (Activity 10: Question/Statement)"
+ },
+ {
+  "n": 26,
+  "arquivo": "26.mp3",
+  "frase": "Es Angelines Segarra.",
+  "tipo": "afirmação",
+  "frases": null,
+  "lingua": "es",
+  "aula": "entonação (seção 8 The intonation of questions)",
+  "fonte": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=109045&section=_unit3.9",
+  "audio_original": "https://www.open.edu/openlearn/pluginfile.php/2916215/mod_oucontent/oucontent/102627/33825b11/d5be0101/lxs001_wk2_act_aud019b.mp3",
+  "licenca": "CC BY-NC-SA 4.0 (The Open University, OpenLearn — salvo material de terceiros)",
+  "tipo_por": "a aula diz (Activity 10: Question/Statement)"
+ },
+ {
+  "n": 27,
+  "arquivo": "27.m4a",
+  "frase": "Hace calor. / ¿Hace calor? / ¡Hace calor!",
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": "Hace calor.",
+    "tipo": "afirmação"
+   },
+   {
+    "frase": "¿Hace calor?",
+    "tipo": "pergunta"
+   },
+   {
+    "frase": "¡Hace calor!",
+    "tipo": "exclamação"
+   }
+  ],
+  "tipo_por": "o livro diz: a mesma frase como afirmação, pergunta e exclamação, nesta ordem",
+  "lingua": "es",
+  "aula": "entonação (5.3 Intonation)",
+  "fonte": "https://uw.pressbooks.pub/jorgestextbook/chapter/5-3-intonation/",
+  "licenca": "CC BY-NC-ND 4.0 (Jorge's textbook, Pressbooks UW) — sem obras derivadas"
+ },
+ {
+  "n": 28,
+  "arquivo": "28.m4a",
+  "frase": null,
+  "tipo": "mistura",
+  "frases": [
+   {
+    "frase": null,
+    "tipo": "exclamação"
+   },
+   {
+    "frase": null,
+    "tipo": "pergunta"
+   },
+   {
+    "frase": null,
+    "tipo": "afirmação"
+   },
+   {
+    "frase": null,
+    "tipo": "afirmação"
+   },
+   {
+    "frase": null,
+    "tipo": "pergunta"
+   },
+   {
+    "frase": null,
+    "tipo": "exclamação"
+   },
+   {
+    "frase": null,
+    "tipo": "pergunta"
+   },
+   {
+    "frase": null,
+    "tipo": "afirmação"
+   },
+   {
+    "frase": null,
+    "tipo": "pergunta"
+   },
+   {
+    "frase": null,
+    "tipo": "exclamação"
+   }
+  ],
+  "tipo_por": "as respostas certas do exercício H5P da página (10 frases em ordem); o texto das frases não está escrito na página",
+  "lingua": "es",
+  "aula": "entonação (5.3 Intonation)",
+  "fonte": "https://uw.pressbooks.pub/jorgestextbook/chapter/5-3-intonation/",
+  "licenca": "CC BY-NC-ND 4.0 (Jorge's textbook, Pressbooks UW) — sem obras derivadas"
+ }
+]
