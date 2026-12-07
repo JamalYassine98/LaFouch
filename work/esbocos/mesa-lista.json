@@ -19,5 +19,12 @@
   "desde": "06/12",
   "onde": "Todas as telas",
   "pasta": "troca-sem-vazio"
+ },
+ {
+  "id": "conversa-com-fundo",
+  "nome": "Caixa de conversa com fundo",
+  "desde": "07/12",
+  "onde": "Reunião e Mesa da Stella",
+  "pasta": "conversa-com-fundo"
  }
 ]
