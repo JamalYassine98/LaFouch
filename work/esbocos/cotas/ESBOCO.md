@@ -39,7 +39,7 @@ UM LUGAR SÓ para o que os robôs têm para o dono na nuvem: stellaPendencias/{i
 E os casos do gravador (o app lê dali para a Central Stella).
 Falta: NUVEM (regras de stellaCotas e stellaPendencias) e ligar o caderno no PC (cracha) e na nuvem (stellaPasse onde:nuvem).
 
-## MELHORIA (dono 07/12 noite, esperando o "aprovado"): A ESCADA SEGUE O PLANO DO MÊS — "eu quero investir PESADO na Stella"
+## MELHORIA — APROVADA pelo dono 07/12 noite ("Sim, isso é maravilhoso"): A ESCADA SEGUE O PLANO DO MÊS — "eu quero investir PESADO na Stella"
 Não é cota nova nem arquivo novo: MELHORA esta tabela (cerebro/cotas.py) e a escada oficial de 05/12. A conta é UMA SÓ (a do dono, esta
 aqui); o PLANO muda com o mês, conforme o dinheiro e a necessidade (dono: "às vezes não posso pagar o Max, às vezes não preciso agora do
 Max ou do Pro — é eficiência"; "para um conserto o Pro é suficiente; junto dinheiro e faço um mega projeto e compro o Max").
