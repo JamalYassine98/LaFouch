@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | MESA EM VÍDEO V1 (aprovado 21:13): video-app.patch + prova_video.py; sem publicar | — |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila
