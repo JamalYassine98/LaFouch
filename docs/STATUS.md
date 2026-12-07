@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | mesa sobrevive ao reinício (mesa-reinicia.patch, por dentro) | src/99-render-persistencia.js, src/nucleo/teste-ao-vivo.js |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila
@@ -286,6 +285,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 22:27 — APP: v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)
 - 06/12 22:10 — APP: v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO
 - 06/12 21:56 — APP: vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)
 - 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
@@ -310,4 +310,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 11:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
 - 06/12 11:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18
 - 06/12 11:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
-- 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem

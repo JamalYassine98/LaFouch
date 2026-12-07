@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "mesa sobrevive ao reinício (mesa-reinicia.patch, por dentro)",
- "arquivos": [
-  "src/99-render-persistencia.js",
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796606822.9365296,
+   "r": "v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)"
+  },
   {
    "t": 1796605821.9133935,
    "r": "v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO"
@@ -41,10 +42,6 @@
   {
    "t": 1796585095.5626366,
    "r": "porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android"
-  },
-  {
-   "t": 1796559887.2047586,
-   "r": "casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa"
   }
  ],
  "leu": 1796606333.705874
