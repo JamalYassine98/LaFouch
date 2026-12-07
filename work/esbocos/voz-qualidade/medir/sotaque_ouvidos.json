@@ -1,0 +1,2 @@
+{"data": "07/12", "acervo": "Common Voice 22, 138 pessoas (69 PT × 69 BR), 812 falas", "medida": "acerto equilibrado por frase, pessoas do exame nunca vistas (5 rodadas)",
+ "xlsr_camada9": 0.8848, "whisper_small_camada8": 0.9119, "ecapa_voxlingua107": 0.8959, "juntos_whisper10_ecapa_xlsr9": 0.9253, "meta": 0.99, "passou": false}
