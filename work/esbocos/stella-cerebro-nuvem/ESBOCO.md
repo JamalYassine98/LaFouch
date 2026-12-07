@@ -10,7 +10,8 @@ PC desligado → o Argus que roda pela nuvem (central/lugar.py, B8) nasce sem li
 ## O jeito natural (um lugar só)
 1. UMA porta de guardar do cérebro: `cerebro/guarda.py` — `le(nome)`, `grava(nome, linhas)`, `acrescenta(nome, linha)` — e o aprende.py e o
    memoria.py usam SÓ ela (saem os _le/_grava de arquivo de cada um, regra 12d).
-2. A guarda fala com a NUVEM de teste com o crachá do robô (stellaPasse — o mesmo do PC e da nuvem): a casa é a nuvem. O PC guarda uma
+2. A guarda fala com a NUVEM de teste com o crachá do robô (stellaPasse — o mesmo do PC e da nuvem): a Stella MORA na nuvem (dono 04:48:
+   "ela mora na nuvem e fica mais forte com o pc, se o pc desligar ela enfraquece mas continua trabalhando"). O PC guarda uma
    CÓPIA para ficar rápido e para não perder nada se a internet cair (escreve aqui e manda quando voltar) — o PC potencializa, não é a casa.
 3. A primeira vez: o que já está no disco do PC sobe para a nuvem (nada se perde).
 4. NUVEM: as regras de `stellaAprendizado` (casos, lições, pendentes, vereditos) e de uma `stellaMemoria` (falas: {em, robo, lugar, de,
