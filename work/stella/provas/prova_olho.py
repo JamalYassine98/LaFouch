@@ -28,4 +28,21 @@ with sync_playwright() as pw:
     os.utime(os.path.join(OLHO, 'quer'), (time.time() - 60, time.time() - 60)); T.volta()
     v(not T.gravando and not T.filmando, '"quer" velho (sessão saiu): para de gravar e a câmera desliga')
     T.fecha(); b.close()
-print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
+print("RESULTADO: %d/%d" % (ok, tot))
+if ok != tot: sys.exit(1)
+# O FILME EM 2× (dono 06/12 23:06 "a resolução está estranha"): o aparelho do Argus abre o Chrome forçando a escala do celular
+sys.path[:0] = [os.path.join(R, 'robos/argus/maos'), os.path.join(os.path.dirname(R), 'kit')]
+import aparelho, base64 as B64, io
+from PIL import Image
+ok2 = 0
+with sync_playwright() as pw:
+    A = aparelho.Aparelho(pw); A.pg.set_content('<div id=t style="font:40px sans-serif">0</div>'); TAM = []
+    cdp = A.ctx.new_cdp_session(A.pg)
+    cdp.on('Page.screencastFrame', lambda e: (cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']}), TAM.append(Image.open(io.BytesIO(B64.b64decode(e['data']))).size)))
+    W = A.pg.viewport_size['width']; cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 75, 'maxWidth': W * aparelho.DPR, 'maxHeight': 4000})
+    for i in range(3): A.pg.evaluate("n=>document.getElementById('t').textContent=n", str(i)); A.pg.wait_for_timeout(250)
+    print(('ok  ' if TAM and all(t[0] == W * aparelho.DPR for t in TAM) else 'FALHA ') + 'todo quadro do filme sai em %d× (%s)' % (aparelho.DPR, TAM[-1:] if TAM else '—'))
+    ok2 = TAM and all(t[0] == W * aparelho.DPR for t in TAM)
+    A.ctx.close()
+    if A.b: A.b.close()
+sys.exit(0 if ok2 else 1)

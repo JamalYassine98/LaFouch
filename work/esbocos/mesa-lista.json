@@ -1,0 +1,4 @@
+[
+ {"id": "109-gerenciar-grupo", "nome": "Gerenciar grupo sem a seta", "desde": "29/11", "onde": "Peças › grupo", "pasta": "gerenciar-grupo"},
+ {"id": "111-backup-janela", "nome": "Janela do backup em linhas", "desde": "29/11", "onde": "Ajustes › Cópias e nuvem", "pasta": "backup-janela"}
+]

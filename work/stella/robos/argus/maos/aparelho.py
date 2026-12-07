@@ -49,7 +49,9 @@ class Aparelho:
         import sim, aparelhos
         self.pw, self.barrados = pw, []
         W, H, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]   # o mesmo tamanho do celular do dono: a câmera mostra o que ele veria
-        k = dict(executable_path=sim.EXE, args=sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
+        # --force-device-scale-factor (dono 06/12 23:06 "a resolução está estranha"): sem ele, o filme do Chrome (screencast) sai em
+        # 1× — metade da nitidez do celular dele — e alguns quadros em 2×: o vídeo pulava de nítido para borrado. Com ele, todo quadro é 2×.
+        k = dict(executable_path=sim.EXE, args=sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1', '--force-device-scale-factor=%d' % DPR])
         if perfil:   # o aparelho do Argus guarda o que aprendeu entre uma mesa e outra (a aprovação do dono, a loja sincronizada)
             self.ctx = pw.chromium.launch_persistent_context(perfil, viewport={'width': W, 'height': H}, device_scale_factor=DPR,
                 has_touch=bool(toque), is_mobile=bool(toque), locale='pt-BR', color_scheme='dark', timezone_id=aparelhos.FUSO, **k)
