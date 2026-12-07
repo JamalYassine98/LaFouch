@@ -1,25 +1,26 @@
 # O ACERVO DE NATIVOS do Common Voice 22 (CC0) para a régua da Stella (projeto voz, trava T1 — dono 07/12): o v17 tinha só 25
 # portugueses; o v22 tem ~73. Baixa os pacotes de áudio do português e guarda só as falas com o sotaque marcado (até 20 por pessoa),
 # no mesmo formato do acervo de antes (pt.tsv: client_id, path, sentence, up, down, age, gender, accent, variant).
-#   python3 baixa_cv22.py [saida=/tmp/cv22/acervo]
+#   python3 baixa_cv22.py [saida=/tmp/cv22/acervo] [língua=pt]   (es = o espanhol: Paraguai × rio da Prata × Espanha, parte 4 da régua)
 import csv, os, re, sys, tarfile, subprocess, collections
 csv.field_size_limit(10 ** 8)
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
+LG = sys.argv[2] if len(sys.argv) > 2 else 'pt'
 B = 'https://huggingface.co/datasets/fsicoli/common_voice_22_0/resolve/main/'
-T = os.path.join(os.path.dirname(OUT), 'meta'); os.makedirs(T, exist_ok=True); os.makedirs(os.path.join(OUT, 'pt', 'clips'), exist_ok=True)
+T = os.path.join(os.path.dirname(OUT), 'meta'); os.makedirs(T, exist_ok=True); os.makedirs(os.path.join(OUT, LG, 'clips'), exist_ok=True)
 POR_PESSOA = 20
 quer, conta = {}, collections.Counter()
 for parte in ('validated', 'other'):
-    f = os.path.join(T, parte + '.tsv')
-    if not os.path.exists(f): subprocess.run(['curl', '-sL', '--retry', '3', '-o', f, B + 'transcript/pt/%s.tsv' % parte], check=True)
+    f = os.path.join(T, LG + '-' + parte + '.tsv')
+    if not os.path.exists(f): subprocess.run(['curl', '-sL', '--retry', '3', '-o', f, B + 'transcript/%s/%s.tsv' % (LG, parte)], check=True)
     for x in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
         if not ((x.get('accents') or '').strip() or (x.get('variant') or '').strip()): continue
         if conta[x['client_id']] >= POR_PESSOA or x['path'] in quer: continue
         conta[x['client_id']] += 1; quer[x['path']] = x
 print('falas com sotaque marcado:', len(quer), 'de', len(conta), 'pessoas', flush=True)
-meta = open(os.path.join(OUT, 'pt.tsv'), 'w', encoding='utf-8'); n = 0
+meta = open(os.path.join(OUT, LG + '.tsv'), 'w', encoding='utf-8'); n = 0
 for parte in ('train', 'dev', 'test', 'other'):
-    lista = subprocess.check_output(['curl', '-s', 'https://huggingface.co/api/datasets/fsicoli/common_voice_22_0/tree/main/audio/pt/' + parte]).decode()
+    lista = subprocess.check_output(['curl', '-s', 'https://huggingface.co/api/datasets/fsicoli/common_voice_22_0/tree/main/audio/%s/' % LG + parte]).decode()
     for nome in re.findall(r'"path":"([^"]+\.tar)"', lista):
         tmp = os.path.join(T, 'pacote.tar')
         subprocess.run(['curl', '-sL', '--retry', '3', '-o', tmp, B + nome], check=True)
@@ -27,7 +28,7 @@ for parte in ('train', 'dev', 'test', 'other'):
             for m in tf:
                 b = os.path.basename(m.name)
                 if not m.isfile() or b not in quer: continue
-                open(os.path.join(OUT, 'pt', 'clips', b), 'wb').write(tf.extractfile(m).read())
+                open(os.path.join(OUT, LG, 'clips', b), 'wb').write(tf.extractfile(m).read())
                 x = quer.pop(b)
                 meta.write('\t'.join(str(x.get(k) or '').replace('\t', ' ').replace('\n', ' ') for k in
                                      ('client_id', 'path', 'sentence', 'up_votes', 'down_votes', 'age', 'gender', 'accents', 'variant')) + '\n'); n += 1
