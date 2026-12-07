@@ -33,5 +33,12 @@
   "desde": "07/12",
   "onde": "Reunião › Conversas",
   "pasta": "conversa-grupo"
+ },
+ {
+  "id": "escritorio-argus",
+  "nome": "Escritório do Argus: um Argus só",
+  "desde": "07/12",
+  "onde": "Stella › Argus",
+  "pasta": "escritorio-argus"
  }
 ]
