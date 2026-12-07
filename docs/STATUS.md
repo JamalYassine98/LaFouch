@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
-| PC | cérebro não falha calado: aviso no guarda.py + prova 403 | work/stella/cerebro/guarda.py, work/stella/provas/prova_cerebro_nuvem.py |
 
 ## Fila
 
@@ -306,6 +305,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 12:16 — PC: cérebro nunca falha calado (56bf9da42): aviso no vigia.log; prova 11/11, plantão 124/124
 - 07/12 11:04 — PC: cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)
 - 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
@@ -330,4 +330,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 16:39 — NUVEM: Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main
 - 06/12 15:43 — ESBOCO: inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo).
 - 06/12 15:13 — ESBOCO: voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus).
-- 06/12 13:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.

@@ -1,11 +1,12 @@
 {
  "nome": "PC",
- "agora": "cérebro não falha calado: aviso no guarda.py + prova 403",
- "arquivos": [
-  "work/stella/cerebro/guarda.py",
-  "work/stella/provas/prova_cerebro_nuvem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796656608.1960628,
+   "r": "cérebro nunca falha calado (56bf9da42): aviso no vigia.log; prova 11/11, plantão 124/124"
+  },
   {
    "t": 1796652254.821984,
    "r": "cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)"
@@ -41,10 +42,6 @@
   {
    "t": 1796510116.270072,
    "r": "Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)"
-  },
-  {
-   "t": 1796509528.9602177,
-   "r": "Campainha da Mesa: navegador do Argus montado (perfil D:\\Stella\\robos\\argus\\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos"
   }
  ],
  "leu": 1796656472.7577374
