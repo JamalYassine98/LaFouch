@@ -342,3 +342,10 @@ DICA DE OURO DO DONO (07/12 noite): "às vezes não é a frase inteira que mant�
 3. Um tipo novo: a PERGUNTA DE CONFIRMAÇÃO ("¿no?", "¿verdad?", "né?"): quem fala já sabe e pede um "sim" — melodia própria.
 4. O livro de falas (B) e as receitas (a Stella pede certo) guardam a entonação POR PEDAÇO; a emenda das frases-modelo também.
 5. Os três exemplos do dono viram aula de contraste (o mesmo "Hace calor" em três combinações).
+- PASSO 1 feito: o corte das aulas Javier/Clark — DUAS causas no alinhamento (um lugar só): o ouvido escreve a vogal LONGA ("eː", "ɑː")
+  e ela contava como outra vogal (sheismo_exame._custo: a vogal longa é a mesma vogal); e o núcleo "ie" de "Javier" virou um "eː" só
+  (entonacao.nucleo: vale a 1ª vogal do núcleo INTEIRO que o ouvido achou). Clark voltou; a prova foi a 6 de 6 (3 frases independentes);
+  a regra: −0,3 · +8,9 · +16,4 semitons; o Argus: D 1,16 · E −0,03 · F 0,21. O controle do "sh" não mudou (100% / 99%). Javier "." ainda falta.
+- PASSO 2 (os bons professores do próprio livro): 42 pessoas do Common Voice com pergunta sim/não E afirmação; a pergunta delas × a
+  própria afirmação, pela régua do professor (1 = tão clara quanto ele): 17 ≥ 0,5 (bons professores) · 17 entre 0 e 0,5 · 8 ≤ 0 (leram
+  a pergunta como afirmação). O ouvido do dono confere 4 às cegas (as 2 melhores e as 2 piores; chave em /tmp/cv22/professores_cego.json).

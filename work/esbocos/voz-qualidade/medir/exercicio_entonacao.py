@@ -43,6 +43,7 @@ def regra(sem=None):
 
 
 R = regra()
+if R is not None: np.save('/tmp/cv22/regra_pergunta.npy', R)   # a regra do professor, para achar os bons professores do livro
 if R is not None:
     print('A REGRA, com as palavras dela: quando a pessoa quer saber, a melodia, da sílaba forte até o fim, fica %+.1f semitons em relação '
           'à afirmação no começo, %+.1f no meio e %+.1f no fim.' % (R[:5].mean(), R[8:12].mean(), R[-5:].mean()))

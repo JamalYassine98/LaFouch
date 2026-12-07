@@ -83,8 +83,9 @@ def nucleo(frase, a, sr=16000):
         if grupos and grupos[-1][-1] == i - 1 and not (S[i - 1] in 'aeo' and S[i] in 'aeo'): grupos[-1].append(i)
         else: grupos.append([i])
     if k >= len(grupos): return None, None
-    E = sx.esperados(frase); inicio = len(E) - len(S); alvo = inicio + grupos[k][0]
+    E = sx.esperados(frase); inicio = len(E) - len(S); alvo = [inicio + g for g in grupos[k]]   # o núcleo INTEIRO ("ie" de "Javier")
     H = horas(a, sr); O = [s for s, _ in H]; acaba = H[-1][1] + 0.15 if H else None
-    for i, j in sx.alinha(E, O):
-        if i == alvo: return H[j][1], acaba
+    par = dict(sx.alinha(E, O))
+    for i in alvo:   # a 1ª vogal do núcleo que o ouvido achou (ele pode juntar "ie" num "eː" só)
+        if i in par: return H[par[i]][1], acaba
     return None, acaba

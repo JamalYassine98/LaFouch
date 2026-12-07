@@ -41,6 +41,7 @@ def esperados(frase):
 
 
 def _custo(a, b):
+    b = b.replace('ː', '')   # a vogal longa é a mesma vogal (o ouvido escreve "eː", "ɑː"; 07/12: sem isso a sílaba forte se perdia)
     if a == 'Y': return 0.1 if b in SH | NAO else 1.0
     if a == b: return 0.0
     return 0.3 if any(a in g and b in g for g in PARECE) or (a == 'tʃ' and b in ('tʃ', 'ʃ')) else 1.0
