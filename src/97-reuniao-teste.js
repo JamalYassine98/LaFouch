@@ -66,7 +66,8 @@
   }
   // o que a câmera mostra (um lugar só para a grade e a visita): o VÍDEO ao vivo; sem vídeo, a foto; sem foto, o olho
   function reuImagem(p) {
-    return vsTem(p.id) ? vsTela(p) + reuPonto(p) : p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>';
+    return vsTem(p.id) ? vsTela(p) : p.foto ?   // o vídeo ao vivo já traz o ponteiro que anda DENTRO da tela da pessoa: um ponteiro só (07/12 00:37)
+      '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>';
   }
   function reuCamHtml(p) {
     // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado; 21:18 "gera MUITA eficiência"):

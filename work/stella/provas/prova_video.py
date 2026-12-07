@@ -75,7 +75,7 @@ with sync_playwright() as pw:
         if dono.evaluate(MARCA) != antes: mudou = time.time() - t; break
         time.sleep(0.1)
     caso('o Argus troca de tela e o VÍDEO mostra em %s s (antes: foto a cada 2–3 s)' % (round(mudou, 2) if mudou else '—'), mudou is not None and mudou < 1.5)
-    caso('o ponteiro dele continua por cima do vídeo', dono.evaluate("()=>!!document.querySelector('.reuCam .tvRato.argus')"))
+    caso('um ponteiro só: com o vídeo ao vivo, o app não desenha outro por cima (o dele vem dentro do vídeo, 07/12)', dono.evaluate("()=>!document.querySelector('.reuCam .tvRato')"))
     dono.screenshot(path='/tmp/prova_video_reuniao.png')
     dono.click('[data-act=reuCam][data-id=ARGUS]'); dono.wait_for_timeout(800); roda(T, 1)
     caso('na VISITA (tela inteira) o vídeo é o mesmo, ao vivo', dono.evaluate("()=>{const v=document.querySelector('#v-reucam video[data-vs=ARGUS]');return !!(v&&v.videoWidth>100)}"))
