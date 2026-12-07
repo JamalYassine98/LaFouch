@@ -1,8 +1,7 @@
 {
- "nome": "5.76.3",
+ "nome": "5.76.4",
  "notas": [
-  "Reunião: o botão \"+\" ao lado do título chama mais sessões com a mesa já aberta.",
-  "\"Fechar mesa\" agora fecha a Reunião na hora (antes ela continuava parecendo aberta)."
+  "Reunião: a caixa \"Fale com o Claude\" não cobre mais o botão \"Fechar mesa\" — a tela guarda o lugar dela embaixo."
  ],
- "build": 661
+ "build": 662
 }

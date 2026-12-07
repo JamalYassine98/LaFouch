@@ -3279,6 +3279,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .cvz.aberta .tvCx,.cvz.doca .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
 .cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (sem a barra) */
 .cvz.doca:not(.aberta) .tvCx{z-index:50}
+body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
 .cvz.doca:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
 .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
