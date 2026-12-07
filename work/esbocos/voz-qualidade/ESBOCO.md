@@ -284,3 +284,12 @@ ENTONAÇÃO NA ESCOLA · espanhol (07/12; 9.362 falas de 2.082 pessoas): prova e
 todas em dúvida (≤ 0,58), e as frases curtas puxam para "exclamação" — CAUSA provável: nos livros as "!" são frases CURTAS ("¡Hola!"),
 então ela aprendeu "curta = exclamação" (o tamanho, não a melodia). Ainda NÃO passou. Remédios (escola): comparar com livros do mesmo
 tamanho (frases curtas com frases curtas) e livros de LEITORES QUE ATUAM; e o teste às cegas do dono (10 falas) diz se o livro é fraco.
+PRONÚNCIA POR PALAVRA · 1º EXAME (07/12, medir/palavras_nativos.py + palavras_exame.py; 48 palavras com turma de 5–20 nativos de
+espanhol, a impressão XLS-R da palavra; "cabe" = tão perto da turma quanto os nativos entre si). CONTROLE 1 (nativo tirado da turma):
+802 cabem, 93 dúvida, 0 "não cabe". CONTROLE 2 (nativos de PORTUGUÊS dizendo lado/frente/dias/sem): quase todos "CABEM" — REPROVADO:
+o "cabe" é frouxo (a impressão guarda mais a VOZ e o microfone da pessoa que a pronúncia). A pergunta de duas turmas ("soa mais à
+turma do espanhol ou à do português?") acerta mais (sem: 13 de 20 → português; dias: 4 de 7), mas não basta. O ARGUS às cegas: tudo
+"cabe" (frouxo); na pergunta das duas turmas, o "días" da C (9) saiu "mais perto do PORTUGUÊS" — o que o dono ouviu ("díaX") — e
+também 10b e 11; 9b e 10 "espanhol". Pista, não prova (o controle 2 não passou). PRÓXIMO (a escola, sem regra): (1) o ouvido certo
+para pronúncia — a camada de dentro do OUVIDO DE SONS (treinado para dizer o SOM, não quem fala), no lugar do ouvido do sotaque;
+(2) turmas maiores (centenas de nativos por palavra) e mais palavras escritas igual nas duas línguas para o controle.

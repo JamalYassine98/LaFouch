@@ -36,28 +36,29 @@ def impressoes(frase, a):
     return out
 
 
-feitos = collections.Counter(); vistos = set()
-if os.path.exists(OUT):
-    for l in open(OUT, encoding='utf-8'):
-        x = json.loads(l); feitos[(x['lg'], x['w'])] += 1; vistos.add(x['path'])
-o = open(OUT, 'a', encoding='utf-8'); random.seed(31)
-for lg, alvo in (('es', ALVO_ES), ('pt', ALVO_PT)):
-    R = [r for r in csv.reader(open(os.path.join(AC, lg + '.tsv'), encoding='utf-8'), delimiter='\t') if 3 <= len(r[2].split()) <= 14]
-    random.shuffle(R); usados = collections.defaultdict(set)
-    for r in R:
-        if all(feitos[(lg, w)] >= POR for w in alvo): break
-        if r[1] in vistos: continue
-        quer = [w for w in set(sx.palavras(r[2])) if w in alvo and feitos[(lg, w)] < POR and r[0] not in usados[w]]
-        if not quer: continue
-        try:
-            a, _ = librosa.load(os.path.join(AC, lg, 'clips', r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
-            imp = impressoes(r[2], a)
-        except Exception as e: print('erro', r[1], e, flush=True); continue
-        for w in quer:
-            if w in imp:
-                o.write(json.dumps({'lg': lg, 'w': w, 'cid': r[0], 'path': r[1], 'v': [round(float(x), 4) for x in imp[w]]}) + '\n')
-                feitos[(lg, w)] += 1; usados[w].add(r[0])
-        o.flush()
-    falta = [w for w in alvo if feitos[(lg, w)] < POR]
-    print(lg, 'pronto · palavras com menos de %d pessoas: %s' % (POR, ', '.join('%s %d' % (w, feitos[(lg, w)]) for w in falta) or 'nenhuma'), flush=True)
-print('PRONTO palavras', flush=True)
+if __name__ == '__main__':
+    feitos = collections.Counter(); vistos = set()
+    if os.path.exists(OUT):
+        for l in open(OUT, encoding='utf-8'):
+            x = json.loads(l); feitos[(x['lg'], x['w'])] += 1; vistos.add(x['path'])
+    o = open(OUT, 'a', encoding='utf-8'); random.seed(31)
+    for lg, alvo in (('es', ALVO_ES), ('pt', ALVO_PT)):
+        R = [r for r in csv.reader(open(os.path.join(AC, lg + '.tsv'), encoding='utf-8'), delimiter='\t') if 3 <= len(r[2].split()) <= 14]
+        random.shuffle(R); usados = collections.defaultdict(set)
+        for r in R:
+            if all(feitos[(lg, w)] >= POR for w in alvo): break
+            if r[1] in vistos: continue
+            quer = [w for w in set(sx.palavras(r[2])) if w in alvo and feitos[(lg, w)] < POR and r[0] not in usados[w]]
+            if not quer: continue
+            try:
+                a, _ = librosa.load(os.path.join(AC, lg, 'clips', r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
+                imp = impressoes(r[2], a)
+            except Exception as e: print('erro', r[1], e, flush=True); continue
+            for w in quer:
+                if w in imp:
+                    o.write(json.dumps({'lg': lg, 'w': w, 'cid': r[0], 'path': r[1], 'v': [round(float(x), 4) for x in imp[w]]}) + '\n')
+                    feitos[(lg, w)] += 1; usados[w].add(r[0])
+            o.flush()
+        falta = [w for w in alvo if feitos[(lg, w)] < POR]
+        print(lg, 'pronto · palavras com menos de %d pessoas: %s' % (POR, ', '.join('%s %d' % (w, feitos[(lg, w)]) for w in falta) or 'nenhuma'), flush=True)
+    print('PRONTO palavras', flush=True)
