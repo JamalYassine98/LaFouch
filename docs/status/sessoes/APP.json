@@ -1,11 +1,16 @@
 {
  "nome": "APP",
- "agora": "botão Copiar na conversa da mesa (copiar.patch, aprovado 22:28)",
- "arquivos": [
-  "src/nucleo/conversa.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796609005.2666237,
+   "r": "v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular"
+  },
+  {
+   "t": 1796607373.1732736,
+   "r": "v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual"
+  },
   {
    "t": 1796606822.9365296,
    "r": "v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)"
@@ -37,15 +42,7 @@
   {
    "t": 1796589017.3238142,
    "r": "v655 (5.74.0) PUBLICADA só no LaFouch Teste (5e08923f0, run 47697789483 ok; selo por ordem do dono, sessão PC — sem a completa inteira); oficial v641 intocado"
-  },
-  {
-   "t": 1796587722.8680394,
-   "r": "v655 em 5e08923f0 (main junto, conhecidos da ESBOCO); a porta completa roda no PC do dono — esperando o resultado do PC"
-  },
-  {
-   "t": 1796585095.5626366,
-   "r": "porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android"
   }
  ],
- "leu": 1796607083.4098544
+ "leu": 1796608775.9792504
 }

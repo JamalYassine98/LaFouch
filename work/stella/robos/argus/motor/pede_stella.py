@@ -81,6 +81,10 @@ def _ficha(pergunta=''):
         sys.path.insert(0, casa.cerebro()); import caderno
         b = caderno.base('argus', pergunta)
         if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela):\n' + b[:5200]
+        # R1 da RECEPÇÃO (dono 22:34): o que o time está fazendo AGORA, do próprio projeto (docs/STATUS.md) — para responder o simples
+        # ("o que a APP está fazendo?", "a v659 saiu?") sem inventar e sem acordar ninguém
+        import consulta; st = consulta.status()
+        if st: t += '\n\nO TIME AGORA (docs/STATUS.md — use para perguntas sobre quem faz o quê; sem a resposta aqui, diga "Não sei, senhor — chamo a <SESSÃO>?"):\n' + st[:1800]
     except Exception: pass
     return t
 

@@ -205,13 +205,35 @@ def presenca(log, passe_atual, robo='argus', inicia=None):
 def nuvem_na_mesa(robo='argus'): return _pres(robo).get('nuvem') is True   # o robô está trabalhando na nuvem (lido ao vivo pelo presenca.mjs)
 
 
+def retoma(CX, log, abre=None, liga=None, agora=time.time):
+    """A MESA SOBREVIVE AO PC RELIGAR (dono 06/12 22:52: "o Argus começou a me ignorar" — a Stella religou às 22:48 e o vigia, que só
+    nasce do pedido sala_entra do celular, não voltou). A verdade é a própria sala: se a última mesa do vigia continua 'ligada' e dentro
+    do prazo, e a batida dele parou (ninguém está lá), o Argus volta sozinho — calado, seguindo de onde parou (vigia.respondido_ate)."""
+    import vigia
+    cod = vigia.ultima(CX); bat = vigia.bate_arq(CX, cod)
+    try: b = json.load(open(bat, encoding='utf-8'))
+    except Exception: b = {}
+    if b.get('fechada') or not (cod.isdigit() and len(cod) == 6) or agora() - b.get('batida', 0) < 30: return False
+    json.dump({'codigo': cod, 'batida': agora()}, open(bat, 'w'))   # uma tentativa por vez (a próxima, só se a batida parar de novo)
+    S = (abre or vigia.abre_sala)(cod); S.entra(); d = S.sala() or {}
+    import datetime
+    try: vence = datetime.datetime.fromisoformat(str(d.get('vence', '')).replace('Z', '+00:00')).timestamp()
+    except ValueError: vence = 0
+    if d.get('estado') != 'ligada' or vence <= agora():   # a mesa acabou: não se tenta mais (a próxima nasce do sala_entra)
+        json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w')); return False
+    log('a mesa %s continua aberta: o Argus volta sozinho' % cod)
+    (liga or (lambda c, v, cx: vigia.liga(c, v, cx, nuvem=nuvem_na_mesa)))(cod, vence, CX)
+    return True
+
+
 def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
         d = doc.get('dados') or {}; cod, vence = str(d.get('codigo', '')), float(d.get('vence') or 0)
         if not (cod.isdigit() and len(cod) == 6) or vence <= time.time(): raise ValueError('sala_entra sem código válido ou já vencida')
-        pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = os.path.join(pasta, 'vigia.json')
+        import vigia; os.makedirs(os.path.join(CX, 'sala'), exist_ok=True); bat = vigia.bate_arq(CX, cod)
+        json.dump({'codigo': cod}, open(vigia.ultima_arq(CX), 'w'))   # a mesa mais nova manda: o vigia de uma mesa antiga sai sozinho
         try: b = json.load(open(bat, encoding='utf-8'))
         except Exception: b = {}
         if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
@@ -339,6 +361,8 @@ def laco(CX, ff, log=print):
 def ciclo(CX, ff, log):
     try: recarrega(log)   # o código novo da Stella vale já na próxima mesa (nada de religar)
     except Exception as e: log('código novo (segue): %s' % str(e)[:200])
+    try: retoma(CX, log)
+    except (Exception, SystemExit) as e: log('mesa (retomar, segue): %s' % str(e)[:200])
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
     for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)

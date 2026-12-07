@@ -13,6 +13,15 @@ QUEM = 'ARGUS'
 ATIVO = {}   # código → a linha do vigia que roda nesta ponte
 
 
+def bate_arq(CX, cod): return os.path.join(CX, 'sala', 'vigia-%s.json' % cod)   # a batida de UM vigia (uma por mesa: nunca se pisam)
+def ultima_arq(CX): return os.path.join(CX, 'sala', 'ultima.json')   # a mesa mais nova que chamou o Argus (o sala_entra)
+
+
+def ultima(CX):
+    try: return str(json.load(open(ultima_arq(CX), encoding='utf-8')).get('codigo', ''))
+    except Exception: return ''
+
+
 def abre_sala(codigo):
     import ao_vivo as A
     return A.SalaNuvem(codigo, sessao=QUEM)
@@ -146,7 +155,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     quando o PC voltou e quer a mesa: termina as respostas em curso e sai; ao_sair(visto) avisa até onde respondeu."""
     if time.time() >= vence: return
     pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
-    bat, pac = os.path.join(pasta, 'vigia.json'), os.path.join(pasta, 'pacote.jsonl')
+    bat, pac = bate_arq(CX, getattr(S, 'codigo', '')), os.path.join(pasta, 'pacote.jsonl')
     if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou para ler a conversa: um crachá só
     if ao_entrar: ao_entrar()
     visto = desde if desde is not None else max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
@@ -180,6 +189,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
                     except queue.Empty: S.fala('Tentei, senhor, mas as minhas mãos não responderam a tempo.')
                 with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': tela, 'textos': tx, 'argus': rp.get('texto'), 'degrau': rp.get('degrau'), 'caminho': rp.get('caminho')}, ensure_ascii=False) + '\n')
             json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
+            if ultima(CX) not in ('', getattr(S, 'codigo', '')): log('vigia: o senhor abriu outra mesa; o Argus vai para ela'); break   # um corpo só: as mãos já foram
             if troca and troca(): log('vigia: o PC voltou; a mesa passa a ele'); break   # depois de responder tudo o que já estava escrito
         except SystemExit as e:   # a sala fechou para o Argus (desligada, vencida ou sem permissão): sai
             log('vigia: %s' % str(e)[:200]); break

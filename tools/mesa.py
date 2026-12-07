@@ -169,8 +169,11 @@ def escuta(nome, segundos=1800):
     marca = os.path.join(A.PORTAS, s + '.lido')
     try: visto = open(marca).read().strip()
     except OSError: visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # 1ª vez: só o que vier daqui para frente
-    fim = time.time() + float(segundos)
+    fim, olhou = time.time() + float(segundos), 0
     while time.time() < fim:
+        if time.time() - olhou > 20:   # a mesa ainda está aberta? (dono 06/12 23:02: a APP ficou presa ouvindo a mesa antiga)
+            olhou = time.time(); d = S.sala() or {}
+            if d.get('estado') != 'ligada': sys.exit('escuta: A MESA %s FECHOU — espere a campainha da nova (o Cofre) e entre nela' % c)
         try: M = [m for m in S.mensagens() if m.get('em', '') > visto]
         except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
         if any(m.get('de') == 'dono' for m in M):

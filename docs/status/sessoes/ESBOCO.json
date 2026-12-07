@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "item 8: sessão vê a tela do dono na mesa (estudo)",
- "arquivos": [],
+ "agora": "Stella B3/R1: o Argus responde o simples pelo status",
+ "arquivos": [
+  "work/stella/cerebro/consulta.py"
+ ],
  "ultimas": [
   {
    "t": 1796587678.405807,

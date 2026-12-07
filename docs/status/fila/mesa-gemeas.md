@@ -1,2 +1,2 @@
-esboço a fazer (ESBOCO) — Lulinet recepção + Laulinet ata (dono 22:27)
+SUBSTITUÍDO 06/12 22:33 por argus-recepcao (regra 7)
 
