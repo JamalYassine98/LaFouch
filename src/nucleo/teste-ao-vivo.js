@@ -72,7 +72,21 @@
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
+  // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
+  // sozinho (tvVolta) — a sala continua viva na nuvem e as sessões nunca saíram. Fechada, vencida ou terminada: nada guardado.
+  function tvGuarda() {
+    var viva = (TV.estado === 'esperando' || TV.estado === 'testando' || TV.estado === 'sessao') && TV.codigo && TV.vence > Date.now();
+    var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '' } : null;
+    if (JSON.stringify(S.tvMesa || null) !== JSON.stringify(novo)) { S.tvMesa = novo; saveSoon(); }
+  }
+  function tvVolta() {
+    var m = S.tvMesa;
+    if (!m || !m.codigo || !(m.vence > Date.now() + 30000) || TV.codigo) return;
+    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
+    if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
+  }
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';
@@ -378,6 +392,7 @@
         });
       });
     }
+    tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
     window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); }, aqui: tvAqui,
       sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o

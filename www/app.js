@@ -448,7 +448,21 @@
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
+  // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
+  // sozinho (tvVolta) — a sala continua viva na nuvem e as sessões nunca saíram. Fechada, vencida ou terminada: nada guardado.
+  function tvGuarda() {
+    var viva = (TV.estado === 'esperando' || TV.estado === 'testando' || TV.estado === 'sessao') && TV.codigo && TV.vence > Date.now();
+    var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '' } : null;
+    if (JSON.stringify(S.tvMesa || null) !== JSON.stringify(novo)) { S.tvMesa = novo; saveSoon(); }
+  }
+  function tvVolta() {
+    var m = S.tvMesa;
+    if (!m || !m.codigo || !(m.vence > Date.now() + 30000) || TV.codigo) return;
+    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
+    if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
+  }
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';
@@ -754,6 +768,7 @@
         });
       });
     }
+    tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
     window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); }, aqui: tvAqui,
       sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
@@ -2059,9 +2074,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 658;
+  var APP_BUILD = 659;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.76.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -54330,7 +54345,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       'giroSite',
       'giroIni',
       'vistas',
-      'vistasTs'
+      'vistasTs',
+      'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
+      'reuChama',
+      'reuQuem'
     ];
   // Carrega o estado salvo.
   function loadSaved() {

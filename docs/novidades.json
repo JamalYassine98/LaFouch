@@ -1,7 +1,7 @@
 {
- "nome": "5.76.0",
+ "nome": "5.76.1",
  "notas": [
-  "Reunião: a câmera de cada sessão e a visita andam em VÍDEO ao vivo (direto do computador dela); sem vídeo, a foto continua de reserva."
+  "A mesa aberta não fecha mais quando o app reinicia ou atualiza: ele volta sozinho para a mesma mesa."
  ],
- "build": 658
+ "build": 659
 }

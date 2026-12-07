@@ -425,7 +425,10 @@
       'giroSite',
       'giroIni',
       'vistas',
-      'vistasTs'
+      'vistasTs',
+      'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
+      'reuChama',
+      'reuQuem'
     ];
   // Carrega o estado salvo.
   function loadSaved() {
