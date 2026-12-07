@@ -128,3 +128,14 @@ T3 o treino se examina sozinho a cada etapa em nativos guardados à parte; pioro
 T4 a voz de hoje NUNCA é apagada; a nova só substitui quando ganhar no ouvido do dono, às cegas.
 T5 o juiz final é o DONO, não a régua.
 APROVADO pelo dono 07/12 (manhã): "Concordo, assim eu acho que vai fluir perfeitamente" — A, B, C, D e as 5 travas. Começa por T1.
+
+## RÉGUA PARTE 4 · ESPANHOL: a pista do "sh" (07/12, dono: "é o exercício PERFEITO para a régua")
+O Common Voice junta Paraguai, Argentina e Uruguai em "Rioplatense". A pista: o porteño/uruguaio diz "ll"/"y" como "sh/zh" ("posho"); o
+paraguaio não (ʎ / dʒ). Ouvido de SONS: wav2vec2 xlsr-53 espeak (medir/sheismo.py), exame por pessoa (medir/sheismo_exame.py), 1568 falas.
+- CONTROLE (o ouvido não inventa "sh"): Espanha 184 pessoas → 96% zero "sh"; México 180 → 98% zero. Passou.
+- GABARITO escondido: Argentina/Uruguai 7 de 8 com "sh" ≥ metade dos ll/y; Paraguai 2 de 2 com zero "sh"; interior (Córdoba, Catamarca)
+  quase zero (1 cordobês com "sh"). Poucos com o país escrito: vale como pista forte, não como os 99% da T1.
+- A VOZ DE REFERÊNCIA paraguaia (paraguaio-b0be.wav): zero "sh", "malaya" com ʎ e "y java" com dʒ = o paraguaio de livro.
+- O ARGUS (argus.wav, "¿Podés leer la frase acá frente a mí, sin esfuerzo?"): a frase NÃO tem ll/y — não dá para julgar o "sh" com ela.
+  E o ouvido ouviu um "sh" falso em "mí, sin" (o s colado). Por isso: (1) só conta o "sh" onde a frase tem ll/y (alinhar som × letra);
+  (2) o Argus precisa ser gerado com frases de prova cheias de ll/y ("Ya llegó la lluvia a la calle").

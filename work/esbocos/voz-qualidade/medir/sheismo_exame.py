@@ -15,7 +15,7 @@ for x in L:
 def gab(sot):
     if re.search('aragua', sot.split(':')[-1] if 'Rioplatense' in sot and ',' not in sot else sot.replace('Rioplatense: Argentina, Uruguay, este de Bolivia, Paraguay', ''), re.I): return 'PY'
     resto = sot.replace('Rioplatense: Argentina, Uruguay, este de Bolivia, Paraguay', '')
-    if re.search('ordob|atamarc', resto, re.I): return 'AR-interior'
+    if re.search('[oó]rdob|atamarc', resto, re.I): return 'AR-interior'
     if re.search('rgentin|ruguay|Paysand|Plata', resto, re.I): return 'AR/UY'
     return None
 
