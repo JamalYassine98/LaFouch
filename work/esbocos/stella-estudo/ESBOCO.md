@@ -1,0 +1,45 @@
+# A STELLA ESTUDA SOZINHA (dono 07/12: "o dia que eu estiver ocupado, ou dormindo, e o dia que você não estiver, ela tem que estudar por conta
+# própria, e isso precisa ser BEM elaborado, porque são 6 robôs") — esboço, parte 1: o desenho. Junta e AMPLIA (não duplica) o que existe:
+# B5 aprendizado (casos, lições, veredito), B6 exercício, o estudo automático aprovado hoje (PC em passos pequenos + sobra do Groq) e a
+# prova de raciocínio. Tudo é da STELLA; cada robô é a área (Argus conferência · Titan finanças · Semp marketing · Elia · Lulinet e Laulinet atendimento).
+
+## 1 · O QUE ESTUDAR — a lista do que ela NÃO SABE, montada sozinha, por robô
+Entra na lista (cada item com a área, de onde veio e a prioridade):
+  · o caso em que o dono disse que ela errou (veredito "ruim") ............................ prioridade 1
+  · o que a conferência estranhou (fato sem fonte, "estudar") ............................. prioridade 2
+  · a pergunta em que ela disse "não sei" ou ficou em "dúvida" ............................ prioridade 2
+  · o TIPO de caso em que a nota da prova de raciocínio da área caiu ....................... prioridade 2
+  · o que o dono pergunta muitas vezes (3+ vezes na memória) ............................... prioridade 3
+  · o que mudou no projeto desde a última noite (aprovados novos, telas novas, atas) ....... prioridade 3
+  · o CURRÍCULO da área (o básico que todo robô da área precisa saber — começa pelo Argus;
+    cada robô ganha o dele quando a área abrir) ............................................. prioridade 4
+Cada noite: no máximo N itens por robô, os de maior prioridade primeiro, e um rodízio para nenhum robô ficar sem estudar.
+
+## 2 · ONDE PROCURAR — a escada das fontes (de dentro para fora; para no primeiro degrau que responde com prova)
+  1. a CASA: o projeto (STATUS, o mapa dos aprovados, a memória do projeto, as atas, os retratos das telas)
+  2. o CÉREBRO: as lições, os casos parecidos (o que deu certo e o que deu errado), a memória das conversas
+  3. os DADOS DA ÁREA pelas ferramentas (B3): vendas, estoque e câmbio (Titan), o site e os pedidos (Semp), as telas (Argus)
+  4. FORA, só fontes confiáveis da área e só com o sim do dono para ligar (custo e licença): ex. a cotação do dia, a regra de um imposto
+Ela sempre guarda DE ONDE tirou (a fonte, o trecho) — sem fonte não vira lição (a conferência de hoje).
+
+## 3 · COMO ESTUDAR — bem feito, em passos pequenos que se conferem (o estudo automático aprovado)
+  a) a pergunta do estudo: um item da lista vira UMA pergunta fechada ("na tela X existe o botão Y?", "quanto é 27 − 19?")
+  b) procura na escada das fontes e copia o trecho que prova
+  c) o código confere o trecho (existe mesmo?) e refaz contas; 3 vezes a mesma pergunta, só vale se concordarem
+  d) a resposta vira um RASCUNHO DE LIÇÃO ("Quando o dono perguntar X, a resposta é Y, porque [fonte]")
+  e) EXAME: antes de propor, a lição passa por um caso da prova da área (ou um caso novo feito dela): se piorar a nota, a lição cai
+  Onde roda: o PC parado à noite (grátis, sem limite) · os difíceis na SOBRA do Groq no fim do dia · os pagos NUNCA.
+
+## 4 · O QUE CHEGA AO DONO — de manhã, nas Pendências (o bom-dia da Stella = as pendências, dono 07/12)
+  · "Lições para aprovar": cada rascunho com a área, o porquê, a fonte e os botões Aprovar | Recusar (2 opções = escolha de dois lados)
+  · "O que estudei esta noite": uma linha por robô (quantos itens, quantas lições, a nota da prova antes × depois)
+  · nada muda o jeito dela responder até o dono aprovar (a lição dela nasce PENDENTE, como hoje no B5)
+
+## 5 · AS TRAVAS (para não aprender errado sozinha)
+  · lição sem fonte não existe · lição que piora a prova cai · lição que contradiz outra substitui a velha (aprovado hoje, item c)
+  · o "Não sei" nunca é premiado (ela não aprende a fugir) · tudo no projeto de TESTE; o oficial nunca é tocado
+  · um teto por noite e a cota do Groq com folga para a conversa do dia · o registro de cada estudo (o que perguntou, onde achou, o
+    que concluiu) fica no cérebro para o dono ou uma sessão conferir
+
+## Partes (cada uma com prova, o desenho das telas e o ok do dono): P1 a lista do que não sei · P2 a escada das fontes (de dentro)
+## · P3 o estudo em passos + o exame · P4 as Pendências da manhã (TELA — esboço montável) · P5 fontes de fora (só com o sim do dono)
