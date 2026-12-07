@@ -154,7 +154,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   (central/lugar.no_escritorio → o MESMO atendimento do PC, ponte_stella.conversa → vigia.atende); a marca `stellaMesaNuvem/escritorio-<robô>`
   (transação) vale 2 min depois da última conversa e o trabalho só sai depois de 3 min parado — um trabalho por robô e nenhuma conversa órfã;
   quem PEGA o pedido primeiro (ponte_stella.pega, commit com a versão lida) atende: o PC e a nuvem nunca respondem o mesmo. Cota cheia →
-  o pedido volta 'falhou' com "<Robô> fora…". As chaves do Groq e da Anthropic: o stella-mesa lê do COFRE do teste (sobe.sh liga só as que
+  o pedido volta 'falhou' com "<Robô> fora…". As chaves do Groq e da Anthropic (no cofre: stella-groq e stella-anthropic): o stella-mesa lê do COFRE do teste (sobe.sh liga só as que
   existem; a conta stella-nuvem lê só aquele segredo). A imagem leva também docs/STATUS.md, docs/APP-MAPA.md e os caminhos (retratos/app/*.json). Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
   da sala, sessão = o nome dele) troca o <ROBÔ>-chegando pela 1ª fala. Os seis robôs também são sessões da sala (sala.js SESSOES).
   Lógica em `functions/stellamesa.js`; prova `teste-stellamesa.js`. Apagar coisa velha no teste: publicar-nuvem com o_que=apagar e o alvo
