@@ -42,3 +42,9 @@ O lugar (regra 16 — "lugar" = linha com ›, outra tela com título e ‹ volt
   · a mesa ABERTA continua com a conversa de hoje (a caixa presa e o arrastar para responder); o ícone de histórico SAI de dentro da caixa
     da Reunião (o histórico mora em "Reuniões"); nas conversas da Stella e dos escritórios fica como está até o senhor decidir.
 Montável: a ESBOCO faz o patch sobre o app de hoje + as fotos Hoje × Proposta; o senhor vê no celular e aprova antes da APP implementar.
+
+## Desenhos (dono 07/12: "toda vez que eu peço esboço é o desenho, como ficaria a tela")
+- Ponto 2: `esboco_pensar_conferir.jpg` — a mesma conversa da Reunião: HOJE a resposta inventa a causa e erra a conta × PROPOSTA "Não sei a
+  causa, senhor" + o fato que ela tem, e a conta certa com o cálculo. A tela não muda; muda o que a Stella diz.
+- Ponto 1 (a prova): não tem tela; a nota sai no status e na mesa ("Prova de raciocínio · Argus: 18 de 20").
+- Ponto 3: `../reuniao-atas/esboco_atas.jpg` (montável).
