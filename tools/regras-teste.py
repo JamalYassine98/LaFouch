@@ -141,7 +141,8 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.criada == request.time
           && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
           && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
-        allow get, list: if doAparelho(c) && viva(c);
+        // o celular lê para cumprir; as sessões da sala também LISTAM (para numerar depois da faxina, que traz pendências; 06/12 18:10)
+        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
       }
       // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
       match /mensagens/{m} {

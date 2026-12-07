@@ -92,6 +92,14 @@ def roda(modo='rapida', so_telas=None):
                     it += ['%s (%s): %s %s' % (pl['tela'], tm, a, b) for a, b, *_ in D]
                     (difs if D else iguais).add((pl['id'], tm))
             RD.etapa('comparador (app × retrato)', 'FALHA' if it else 'ok', it)
+            # 3a o MAPA das telas (conferência inteligente, parte 1 — dono 06/12 20:22): só na completa; só GRAVA (nunca FALHA)
+            if completa:
+                import mapa_telas
+                r = F([(['mapa', pl['id']], 'itens:mapa_da_tela', [pl['id']]) for pl in apr])
+                M = {pl['id']: dict(_r(r, ['mapa', pl['id']], {}), tela=pl['tela']) for pl in apr if isinstance(_r(r, ['mapa', pl['id']], None), dict)}
+                arq = mapa_telas.grava(selo.commit(), M)
+                RD.etapa('mapa das telas (conferência inteligente, parte 1)', 'ok' if len(M) == len(apr) else 'aviso',
+                         ['%d de %d telas no mapa → %s' % (len(M), len(apr), os.path.relpath(arq, R))] + ['sem mapa: %s' % pl['tela'] for pl in apr if pl['id'] not in M])
             # 3b o MAPA dos aprovados (docs/APP-MAPA.md §6): retrato com desvio D aberto guardou o erro de 26/11 — só AVISO aqui;
             #    a diferença dela continua FALHA acima até a ESBOCO conferir com o esboço e regravar o retrato (dono 29/11 15:07)
             av_m = mapa.avisos([x for x, _ in P], difs)

@@ -59,9 +59,9 @@ with sync_playwright() as pw:
     caso('o dono abriu a mesa (sala %s)' % N['sala'], bool(N['sala']))
     class Sala: pass
     S = Sala(); S.codigo = N['sala']; S.porta = {'ok': True, 'sala': N['sala'], 'sessao': QUEM, 'vence': int(time.time() * 1000) + 3600000, 'uid': 'sala-' + QUEM, 'token': 'cracha-do-vigia'}
-    para = threading.Event()
+    para = threading.Event(); import queue; PED = queue.Queue()
     import aparelho
-    alvo, args = (vigia.maos_na_mesa, (S, time.time() + 300, LOG.append, para, {'pasta': W, 'rotas': rotas})) if QUEM == 'ARGUS' else \
+    alvo, args = (vigia.maos_na_mesa, (S, time.time() + 300, LOG.append, para, {'pasta': W, 'rotas': rotas}, PED)) if QUEM == 'ARGUS' else \
         (aparelho.na_mesa, (S, time.time() + 300, LOG.append, para, QUEM, {'pasta': W, 'rotas': rotas}))
     th = threading.Thread(target=alvo, args=args, daemon=True); th.start()
     t0 = time.time()
@@ -71,6 +71,16 @@ with sync_playwright() as pw:
     try: dono.wait_for_function("()=>{return [...document.querySelectorAll('.reuCam img')].some(i=>i.complete&&i.naturalWidth>0)}", timeout=15000); viu = True
     except Exception: viu = False
     caso('o DONO vê a tela de %s na Reunião' % QUEM, viu)
+    if QUEM == 'ARGUS':   # AS MÃOS (06/12 18:28): o cérebro pede um toque; o aparelho DELE toca e conta o que aconteceu
+        volta = queue.Queue(); PED.put(({'faz': 'toca', 'texto': 'Ajustes'}, volta))
+        try: r = volta.get(timeout=20)
+        except queue.Empty: r = ''
+        caso('as mãos: "toca Ajustes" no aparelho do Argus → %s' % r, 'ajustes' in r and 'para ajustes' in r)
+        volta = queue.Queue(); PED.put(({'faz': 'toca', 'texto': 'Botão que não existe'}, volta))
+        try: r = volta.get(timeout=20)
+        except queue.Empty: r = ''
+        caso('as mãos: botão que não existe → diz que não achou (não inventa) · %s' % r, r.startswith('não achei'))
+        dono.wait_for_timeout(3000)   # depois de um gesto a tela muda de verdade: a medida do "parado" começa com ela quieta
     n = len(N['escritas']); dono.wait_for_timeout(4000)
     caso('parado, a câmera não fica mandando (%d envios em 4 s)' % (len(N['escritas']) - n), len(N['escritas']) - n <= 1)
     para.set(); th.join(30)

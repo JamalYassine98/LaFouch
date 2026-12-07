@@ -16,10 +16,10 @@ class S(http.server.BaseHTTPRequestHandler):
         PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
         AGENTES.append(self.headers.get('user-agent', ''))
         if 'NÚMERO' in json.dumps(corpo, ensure_ascii=False):   # a pergunta da foto marcada: responde número por número
-            q = 'pc' if self.path == '/api/chat' else 'groq'; itens = FOTO[q]
-            txt = json.dumps({'itens': itens}); out = {'message': {'content': txt}} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
+            q = 'pc' if self.path == '/api/generate' else 'groq'; itens = FOTO[q]
+            txt = json.dumps({'itens': itens}); out = {'response': txt} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
             CHAMADAS.append(q + ':foto'); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b); return
-        if self.path == '/api/chat': q = 'pc'; v, c = MODO['pc']; out = {'message': {'content': json.dumps({'veredito': v, 'certeza': c, 'motivo': 'pc'})}}
+        if self.path == '/api/generate': q = 'pc'; v, c = MODO['pc']; out = {'response': json.dumps({'veredito': v, 'certeza': c, 'motivo': 'pc'})}
         elif self.path == '/chat/completions': q = 'groq'; v, c = MODO['groq']; out = {'choices': [{'message': {'content': json.dumps({'veredito': v, 'certeza': c, 'motivo': 'groq'})}}]}
         else:
             q = 'claude:' + corpo['model']
@@ -108,24 +108,30 @@ ok('C2 a prova nunca escreve no caderno de verdade', caderno.pagina('argus').sta
 _srv_ant = S.do_POST
 def _conv(self):
     n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n)); PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
-    txt = json.dumps({'resposta': 'Boa tarde, senhor. Vejo a tela Ajustes.'}); q = 'pc' if self.path == '/api/chat' else 'groq'
-    out = {'message': {'content': txt}} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
+    txt = json.dumps({'resposta': 'Boa tarde, senhor. Vejo a tela Ajustes.'}); q = 'pc' if self.path == '/api/generate' else 'groq'
+    out = {'response': txt} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
     CHAMADAS.append(q + ':conversa'); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
 S.do_POST = _conv; PERGUNTAS.clear(); CHAMADAS.clear()
 r = pede_stella.conversa('Argus, o que você vê?', 'ajustes', ['Ajustes', 'Contas ligadas'], [{'de': 'dono', 'texto': 'Oi'}])
 S.do_POST = _srv_ant
-ok('conversa: o Argus responde pela Stella, no degrau grátis', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'PC' and CHAMADAS == ['pc:conversa'], str(r))
+ok('conversa: B1 (dono 06/12 20:52) — quem PENSA a conversa é o Groq (o grande, grátis); o PC fica de reserva', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq' and CHAMADAS == ['groq:conversa'], str(r))
 ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a mensagem', all(x in PERGUNTAS[-1] for x in ('Ficha de personalidade do Argus', 'ajustes', 'Contas ligadas', 'Argus, o que você vê?', 'dono: Oi')), PERGUNTAS[-1][:160])
 ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
 # os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
 ok('o pedido leva o nome LaFouch-Stella (o Cloudflare do Groq barrava o nome do Python: 403 1010)', AGENTES and all(a == 'LaFouch-Stella/1.0' for a in AGENTES), str(set(AGENTES)))
-ok('o Ollama recebe contexto de 8 mil (o padrão de 4096 não cabia a foto) e um teto do que escreve (sem teto passava dos 3 min)', any('"num_ctx": 8192' in p and '"num_predict": 500' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
 # a conversa de verdade no PC (15:23): o PC demorou a carregar e o Groq de visão recusou a pergunta sem imagem no plano grátis
 PERGUNTAS.clear(); _srv_ant2 = S.do_POST; S.do_POST = _conv; MODO_PC_LENTO = None
 os.environ['GROQ_API_KEY'] = 'gsk_mentira'
+cotas.fecha('groq')   # a cota do Groq acabou: a RESERVA (o PC) responde
 r1 = pede_stella.conversa('oi', 'ajustes', [], [])
-S.do_POST = _srv_ant2
-ok('conversa: o PC responde direto (sem pensar alto) e mantém o modelo na placa', any('"think": false' in p and '"keep_alive": "30m"' in p for p in PERGUNTAS), PERGUNTAS[-1][:120])
+S.do_POST = _srv_ant2; cotas.abre('groq')
+ok('B1: sem a cota do Groq, o PC responde a conversa (o robô nunca some)', r1['degrau'] == 'PC', str(r1))
+ok('o Ollama recebe contexto de 8 mil (o padrão de 4096 não cabia a foto) e um teto do que escreve (sem teto passava dos 3 min)', any('"num_ctx": 8192' in p and '"num_predict": 500' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
+ok('conversa: o PC responde direto — a conversa vai montada com o pensamento JÁ FECHADO (o molde do modelo do PC é cru: o think falso não valia e a resposta vinha vazia) — e mantém o modelo na placa',
+   any(json.loads(p).get('prompt', '').endswith('</think>' + chr(10) * 2) and json.loads(p).get('keep_alive') == '30m' for p in PERGUNTAS), PERGUNTAS[-1][:120])
+ok('conversa sem foto vai crua (o Ollama não monta nada por cima: para no fim do JSON)', any(json.loads(p).get('raw') is True and not json.loads(p).get('images') for p in PERGUNTAS))
+ok('conversa_qwen: a mensagem do dono vai inteira, entre o começo do usuário e o assistente com o pensamento vazio',
+   escada.conversa_qwen('oi') == '<|im_start|>user' + chr(10) + 'oi<|im_end|>' + chr(10) + '<|im_start|>assistant' + chr(10) + '<think>' + chr(10) * 2 + '</think>' + chr(10) * 2)
 c = escada.cfg(); c['degraus'][0]['url'] = 'http://127.0.0.1:9'   # o PC fora: a conversa vai ao Groq
 json.dump(c, open(escada.CFG_ARQ, 'w')); PERGUNTAS.clear(); S.do_POST = _conv
 r2 = pede_stella.conversa('oi', 'ajustes', [], [])

@@ -1,0 +1,644 @@
+{
+ "id": "app-mesa",
+ "tela": "Stella",
+ "passos": [
+  "()=>window.__LF.setView('mesa')"
+ ],
+ "cenario": "normal",
+ "data": "2026-11-24T15:00:00-03:00",
+ "aparelho": "Xiaomi 13T (dono)",
+ "aprovacao": "03/12/2026 07:57 · DONO: APROVADO na Mesa da Stella (caso especial)",
+ "temas": {
+  "escuro": {
+   "titulo": "Stella [mesa]",
+   "pecas": [
+    {
+     "tipo": "texto",
+     "texto": "Início",
+     "caixa": [
+      24,
+      26,
+      55.9,
+      44
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "12px",
+      "600",
+      "Segoe UI",
+      "1.68px",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "‹",
+     "caixa": [
+      24,
+      35.4,
+      4.8,
+      23.2
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "16px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "uppercase"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Semp",
+     "caixa": [
+      110.1,
+      523,
+      38.8,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "700",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "· 1",
+     "caixa": [
+      152.6,
+      523,
+      16.1,
+      18
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Titan",
+     "caixa": [
+      240.3,
+      521.8,
+      34.8,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "700",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "· 9",
+     "caixa": [
+      278.8,
+      521.8,
+      16.1,
+      18
+     ],
+     "cor": "rgb(255, 154, 154)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Elia",
+     "caixa": [
+      321.7,
+      593.6,
+      24.4,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "700",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "· —",
+     "caixa": [
+      349.8,
+      593.6,
+      19.4,
+      18
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Lulinet",
+     "caixa": [
+      250.2,
+      684.1,
+      45.9,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "700",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "· 1",
+     "caixa": [
+      299.8,
+      684.1,
+      16.1,
+      18
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Laulinet",
+     "caixa": [
+      85.4,
+      682.2,
+      54.1,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "700",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "· —",
+     "caixa": [
+      143.2,
+      682.2,
+      19.4,
+      18
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "fora do ar",
+     "caixa": [
+      85.4,
+      703,
+      77.2,
+      15.9
+     ],
+     "cor": "rgb(91, 107, 128)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "11px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Argus",
+     "caixa": [
+      31.6,
+      592.5,
+      40.1,
+      18
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "700",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "· 1",
+     "caixa": [
+      75.5,
+      592.5,
+      16.1,
+      18
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "15px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "fora do ar",
+     "caixa": [
+      31.6,
+      613.3,
+      59.9,
+      15.9
+     ],
+     "cor": "rgb(91, 107, 128)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "11px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Stella",
+     "caixa": [
+      24,
+      66,
+      343,
+      32.2
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "28px",
+      "500",
+      "Fraunces",
+      "-0.28px",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "texto",
+     "texto": "Señor, Tu Eres La Luz, Amén",
+     "caixa": [
+      24,
+      102.2,
+      359,
+      18.8
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": [
+      "13px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      32,
+      782,
+      20,
+      20
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4",
+      "traco": "1.6px",
+      "cor": "rgb(230, 240, 251)"
+     }
+    },
+    {
+     "tipo": "campo",
+     "texto": "Fale com a Stella…",
+     "caixa": [
+      16,
+      768,
+      319,
+      48
+     ],
+     "cor": "rgb(230, 240, 251)",
+     "fundo": "rgb(4, 10, 21)",
+     "borda": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+     "raio": "24px",
+     "letra": [
+      "16px",
+      "400",
+      "Segoe UI",
+      "normal",
+      "none"
+     ],
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      301,
+      782,
+      20,
+      20
+     ],
+     "cor": "rgb(127, 151, 181)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
+      "traco": "1.6px",
+      "cor": "rgb(127, 151, 181)"
+     }
+    },
+    {
+     "tipo": "caixa",
+     "texto": "",
+     "caixa": [
+      343,
+      768,
+      48,
+      48
+     ],
+     "cor": "rgb(4, 10, 21)",
+     "fundo": "rgb(92, 200, 255)",
+     "borda": "",
+     "raio": "50%",
+     "letra": null,
+     "fixo": false
+    },
+    {
+     "tipo": "icone",
+     "texto": "",
+     "caixa": [
+      357,
+      782,
+      20,
+      20
+     ],
+     "cor": "rgb(4, 10, 21)",
+     "fundo": "",
+     "borda": "",
+     "raio": "",
+     "letra": null,
+     "fixo": false,
+     "icone": {
+      "geo": "path:d=M5 12h14M13 6l6 6-6 6",
+      "traco": "1.6px",
+      "cor": "rgb(4, 10, 21)"
+     }
+    }
+   ],
+   "origem": {
+    "setor": "app",
+    "commit": "b958adc85",
+    "esboco": null
+   },
+   "foto": "app-mesa_escuro.jpg"
+  }
+ },
+ "versao_app": "5.74.0",
+ "titulo": "Stella [mesa]",
+ "ligacoes": [
+  {
+   "i": 0,
+   "nome": "Voltar para Início",
+   "act": "nvVolta",
+   "id": "",
+   "tag": "button",
+   "sinal": "‹",
+   "aba": -1,
+   "faz": "sai para:  [inicio]"
+  },
+  {
+   "i": 1,
+   "nome": "Central Stella",
+   "act": "view",
+   "id": "central",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Central Stella [central]"
+  },
+  {
+   "i": 2,
+   "nome": "Semp, 1",
+   "act": "msVer",
+   "id": "semp",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Semp [robo]"
+  },
+  {
+   "i": 3,
+   "nome": "Titan, 9",
+   "act": "msVer",
+   "id": "titan",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Titan [robo]"
+  },
+  {
+   "i": 4,
+   "nome": "Elia",
+   "act": "msVer",
+   "id": "elia",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Elia [robo]"
+  },
+  {
+   "i": 5,
+   "nome": "Lulinet, 1",
+   "act": "msVer",
+   "id": "lulinet",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Lulinet [robo]"
+  },
+  {
+   "i": 6,
+   "nome": "Laulinet, fora do ar",
+   "act": "msVer",
+   "id": "laulinet",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Laulinet [robo]"
+  },
+  {
+   "i": 7,
+   "nome": "Argus, 1, fora do ar",
+   "act": "msVer",
+   "id": "argus",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "sai para: Argus [argus]"
+  },
+  {
+   "i": 8,
+   "nome": "Ver as conversas",
+   "act": "",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "mostra aviso: Conversas"
+  },
+  {
+   "i": 9,
+   "nome": "Falar em vez de escrever",
+   "act": "",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "nada"
+  },
+  {
+   "i": 10,
+   "nome": "Enviar",
+   "act": "",
+   "id": "",
+   "tag": "button",
+   "sinal": "",
+   "aba": -1,
+   "faz": "não tocado (perigo)"
+  }
+ ],
+ "nota": "retrato novo da v655 (26977de5f = o app com OK ESBOCO das telas aprovadas), 06/12 ESBOCO — o mapa pedia retrato deste lugar",
+ "conhecidos": {
+  "toques": [],
+  "medidor": [
+   "cor fora da paleta oficial | fora do ar | rgb(# # #)",
+   "texto pouco legível sobre o fundo (contraste) | fora do ar | #:# (mínimo #:#)"
+  ],
+  "gravado": "06/12/2026 16:57"
+ }
+}

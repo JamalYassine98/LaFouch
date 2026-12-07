@@ -1,8 +1,32 @@
 {
  "nome": "APP",
- "agora": "v655: esperar ESBOCO (conhecidos + A–C), NUVEM (DONO: SAI functions) e PC (lf_boas no main); a porta completa roda no PC do dono (regra 03/12–05/12)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796599927.7453277,
+   "r": "v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30"
+  },
+  {
+   "t": 1796599767.6178253,
+   "r": "v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC"
+  },
+  {
+   "t": 1796597797.9550133,
+   "r": "v656 (5.75.0) PUBLICADA só no LaFouch Teste (592d20dbf, run 47712920420); OK ESBOCO e selo concedidos pelo dono 19:54; oficial v641 intocado"
+  },
+  {
+   "t": 1796597596.648465,
+   "r": "visita + foto velha em 96bfd6469 (Teste, sem publicar); fotos à ESBOCO; porta completa pedida ao PC"
+  },
+  {
+   "t": 1796589017.3238142,
+   "r": "v655 (5.74.0) PUBLICADA só no LaFouch Teste (5e08923f0, run 47697789483 ok; selo por ordem do dono, sessão PC — sem a completa inteira); oficial v641 intocado"
+  },
+  {
+   "t": 1796587722.8680394,
+   "r": "v655 em 5e08923f0 (main junto, conhecidos da ESBOCO); a porta completa roda no PC do dono — esperando o resultado do PC"
+  },
   {
    "t": 1796585095.5626366,
    "r": "porta v655 sem selo (7); consertos do app em 2357d572c; espero ESBOCO A–C, NUVEM DONO: SAI e PC Android"
@@ -18,31 +42,7 @@
   {
    "t": 1796523226.2690363,
    "r": "ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois"
-  },
-  {
-   "t": 1796522288.197668,
-   "r": "Conversas partes 2 e 3 em 41dbf070e no ramo do Teste (sem publicar); v655 + câmera + Conversas esperam o selo"
-  },
-  {
-   "t": 1796521348.6238992,
-   "r": "câmera 9a29b3ba8 + Conversas parte 1 d05d42f96 no ramo do Teste (sem publicar); v655 espera o dono (selo × diferenças antigas)"
-  },
-  {
-   "t": 1796518451.145914,
-   "r": "Reunião › Chamar (fb25dd914, sem publicar); fotos à ESBOCO para o OK do pacote"
-  },
-  {
-   "t": 1796515838.398034,
-   "r": "Reunião: conversa nasce presa (7fc063a67, sem publicar); foto à ESBOCO; impressão digital da APP à NUVEM"
-  },
-  {
-   "t": 1796513017.2175663,
-   "r": "Reunião: mesa viva vem da sala (7a23aa5a0, sem publicar); fotos de novo à ESBOCO"
-  },
-  {
-   "t": 1796509169.5718455,
-   "r": "A Mesa implementada (e229c504a, sem publicar) + build.js pela casa da Stella (main juntado no ramo, backup antes) + trava do aparelho de sessão; espera selo do Argus + OK ESBOCO"
   }
  ],
- "leu": 1796586266.2948656
+ "leu": 1796604536.7807212
 }

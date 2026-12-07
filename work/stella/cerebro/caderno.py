@@ -17,6 +17,47 @@ def pasta(*m): return os.path.join(RAIZ, *m)
 def pagina(robo): return pasta('%s.jsonl' % robo)
 
 
+def base(robo, pergunta=''):
+    """O que a Stella passa ao robô (dono 06/12 18:39: um caderno só, o dela): a parte GERAL da BASE.md + a seção com o nome dele +
+    (dono 18:43: "uma grande quantidade de conhecimento, para ele não ficar zerado") o que o MAPA APROVADO diz sobre o assunto da
+    pergunta — o mapa é a fonte (docs/APP-MAPA.md, regra 2): nada copiado para cá, nada inventado. Relida a cada chamada."""
+    try: t = open(pasta('BASE.md'), encoding='utf-8').read()
+    except OSError: t = ''
+    partes = re.split(r'(?m)^## +', t); sec = {p.split('\n', 1)[0].strip().lower(): p.split('\n', 1)[1] if '\n' in p else '' for p in partes[1:]}
+    out = '\n'.join(x for x in (_escolhe(sec.get('geral', ''), pergunta), _escolhe(sec.get(robo, ''), pergunta)) if x).strip()
+    m = do_mapa(pergunta)
+    return out + ('\n\nO QUE O DONO APROVOU SOBRE ISSO (o mapa):\n' + m if m else '')
+
+
+def _escolhe(secao, pergunta, n=5):
+    """MUITO conhecimento sem afogar o cérebro pequeno (dono 06/12 20:47): da seção vai SEMPRE o texto antes do 1º "###" e os blocos
+    "### Sempre: …"; das LIÇÕES (os outros "###") vão só as n que mais têm a ver com a mensagem (palavras em comum; o título vale o
+    dobro). Mensagem sem palavra em comum com nenhuma lição = nenhuma lição (só o sempre)."""
+    blocos = re.split(r'(?m)^(?=### )', secao); topo = blocos[0].strip() if blocos and not blocos[0].startswith('### ') else ''
+    lic = [b.strip() for b in blocos if b.startswith('### ')]
+    sempre = [b for b in lic if b.lower().startswith('### sempre')]
+    q = _palavras(pergunta)
+    def nota(b): t = b.split('\n', 1)[0]; return 2 * len(q & _palavras(t)) + len(q & _palavras(b))
+    outras = [b for b in sorted((b for b in lic if b not in sempre), key=nota, reverse=True)[:n] if nota(b) > 0]
+    return '\n'.join([topo] + sempre + outras).strip()
+
+
+_PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela'.split())
+def _palavras(t): return {w for w in re.findall(r'[a-zà-ú0-9]+', (t or '').lower()) if len(w) > 2 and w not in _PARADA}
+def do_mapa(pergunta, n=4, teto=2400):
+    """as n linhas do mapa aprovado que mais têm a ver com a pergunta (palavras em comum; a 1ª coluna — o nome da tela — vale o dobro)"""
+    q = _palavras(pergunta)
+    if not q: return ''
+    try: linhas = [l for l in open(os.path.join(casa.raiz(), 'docs', 'APP-MAPA.md'), encoding='utf-8') if l.startswith('| ') and not l.startswith('| ---')]
+    except (OSError, RuntimeError): return ''
+    def nota(l):
+        c = [x.strip() for x in l.strip().strip('|').split('|')]
+        return 2 * len(q & _palavras(c[0] if c else '')) + len(q & _palavras(l))
+    melhores = [l for l in sorted(linhas, key=nota, reverse=True)[:n] if nota(l) > 0]
+    limpa = lambda l: re.sub(r'`[^`]*`|\*\*|\s+', ' ', l).strip(' |')[:600]
+    return '\n'.join('- ' + limpa(l) for l in melhores)[:teto]
+
+
 def licoes(robo):
     try: return [json.loads(l) for l in open(pagina(robo), encoding='utf-8') if l.strip()]
     except FileNotFoundError: return []

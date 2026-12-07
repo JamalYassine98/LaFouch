@@ -4,6 +4,14 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796591758.8695598,
+   "r": "Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266"
+  },
+  {
+   "t": 1796591047.2616796,
+   "r": "mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14"
+  },
+  {
    "t": 1796585953.2957835,
    "r": "Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main"
   },
@@ -34,15 +42,7 @@
   {
    "t": 1796520600.6038485,
    "r": "Mesa parte 3: câmera da Reunião (salas/<c>/aqui + foto) no ramo nuvem/f128, emulador 183/183; nada publicado"
-  },
-  {
-   "t": 1796519122.3317704,
-   "r": "Mesa: impressão da APP na mesaEntra (f127) + FAXINA DA MESA no ramo nuvem/f128 (teste-faxina 10/10); nada publicado"
-  },
-  {
-   "t": 1796518350.421807,
-   "r": "Mesa: impressão do PC na mesaEntra (ESBOCO, NUVEM, SITE, PC); a da APP não chegou, pedida por recado; não publicado"
   }
  ],
- "leu": 1796585847.4362504
+ "leu": 1796591470.955641
 }

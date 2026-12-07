@@ -44,6 +44,7 @@ Detalhes e histórico ficam em docs/MEMORIA-PROJETO.md; aqui só a regra viva, c
 
 ## 6. Testar
 18. **Tudo, com calma, antes de mandar ou publicar:** cada tela mexida aberta e fechada, cada botão tocado várias vezes, cada cupom (inclusive tentar burlar), logado/deslogado, celular/tablet/PC até 2560. Site: todas as temáticas, letra do celular até 1,2×. App: só escuro (dono 02/12 12:02), só a letra 1× (dono 01/12: as letras maiores são só do site), com e sem biometria. O programa mede, e quem fez **olha a foto** de cada tela mexida (app só escuro; site claro; as letras de cada um — app 1×, site até 1,2× —, dobras abertas, textos compridos) e a **compara lado a lado com o esboço aprovado**; diferença sem motivo trava a publicação (dono 24/11).
+18b. **TESTE DE VERDADE (aprovado pelo dono 06/12 20:33):** toda mudança de TELA do app é provada no CELULAR DO DONO, com a mesa aberta: a sessão abre a tela, toca e tira a FOTO REAL (ordens da sala: view/aba/toca/foto) e compara com o esboço aprovado. O simulador não vale mais como prova — só como filtro de erro bobo antes. Sem mesa aberta, o teste espera o dono. Só o LaFouch Teste e a nuvem de teste; o oficial nunca é tocado. Responder sempre o que foi visto no celular dele e o que ainda não.
 19. **Aparelho real:** Firebase Test Lab só dentro dos 30 min grátis por dia (rodada de no máximo 25 min); o que não couber fica para o dia seguinte e é avisado.
 
 ## 7. Publicar

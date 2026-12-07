@@ -114,13 +114,16 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   a mesma lista do sala.js, conferida no teste-sala). Ação `conversa` (dono 15:41): só `para: 'argus'`, dados = {texto 1–500, lugar sala|mesa}.
 - Porta `mesaEntra` (dono 05/12 19:47 e 21:04; só teste; chamar é MANUAL: o dono diz "vem"): POST {sessao, chave} → {ok, sessao, codigo, vence}.
   Confere a IMPRESSÃO DIGITAL (sha256) da chave em `functions/mesa.js` (DIGITAIS; a chave mora só no Cofre de cada sessão). Devolve o código
-  da mesa aberta mais nova: pedido `sala_entra` ao Argus que ainda vale, com a sessão no `chama`, e sala ligada dentro de 1 h.
+  da mesa aberta mais nova: pedido `sala_entra` que ainda vale, com a sessão no `chama`, e a sala viva (esperando ou ligada) dentro de 1 h —
+  a mesa abre quando o DONO a abre, não depende de o Argus ter entrado (dono 06/12 17:59; parada ou terminada fecha).
   Senão 404 'sem-mesa'. Chave errada = 403 'chave', contada em `salaBloqueio/mesa`; 5 em 10 min = 429 (a regra do sala.js). Prova: teste-mesa.js.
 - FAXINA DA MESA (dono 05/12 22:01; só teste; por lógica, sem relógio): a 1ª entrada na salaEntra liga a sala = ABRE a mesa e chama
   `functions/faxina.js`. Ela lê todas as salas, inclusive as que o TTL apagou e só sobraram em subcoleções. As fechadas (parada, terminada,
   passada de 1 h ou sem documento) são apagadas inteiras: documento, mensagens, ordens, respostas e fotos. Antes disso, as pendências
   passam para a sala nova: mensagens do dono depois da última fala do Claude e ordens sem resposta. Sala viva nunca é tocada.
   Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js.
+- ORDENS DA SALA (06/12 18:10): além do celular, as sessões da sala (login atual, sala viva) LISTAM `salas/<c>/ordens`, para numerar depois
+  da faxina, que traz pendências. Escrever continua só com o próprio nome (<SESSÃO>-nnnn).
 - CÂMERA DA REUNIÃO (Mesa parte 3, 05/12; work/esbocos/mesa-compartilhada/CAMERA.md; só teste): `salas/<c>/aqui/<SESSÃO>` =
   {sessao, tela ≤ 80, faz ≤ 80, x, y (0–100), foto '' ou 'salas/<c>/aqui/<SESSÃO>.jpg', em (número)}, só esses campos.
   Grava (cria e sobrescreve, nunca apaga) só a própria sessão, com o login da sala (geração atual) e a sala viva.

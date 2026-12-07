@@ -9,11 +9,11 @@ LIMITE = 200 * 1024
 
 class Camera:
     def __init__(self, maos, intervalo=1.0):
-        self.m, self.intervalo, self.ultima, self.enviadas, self.erros = maos, intervalo, 0.0, 0, []
+        self.m, self.intervalo, self.ultima, self.enviadas, self.erros, self.ultimo_erro = maos, intervalo, 0.0, 0, [], ''
 
     def _jpg(self):
-        for q in (60, 45, 30):   # a foto cabe no limite da regra (diminui a qualidade, nunca corta a tela)
-            b = self.m.pg.screenshot(type='jpeg', quality=q, scale='css')
+        for q in (72, 60, 48, 36, 26):   # a foto em 2× cabe no limite da regra (diminui a qualidade, nunca corta nem encolhe a tela)
+            b = self.m.pg.screenshot(type='jpeg', quality=q, scale='device')
             if len(b) <= LIMITE: return b
         return None
 
@@ -27,4 +27,4 @@ class Camera:
         r = self.m.pg.evaluate("o=>window.__lfMesa&&window.__lfMesa.aqui?window.__lfMesa.aqui(o).then(()=>'ok',e=>'erro: '+e.message):'sem a porta'", o)
         self.ultima = time.monotonic()
         if r != 'ok': self.erros.append(r); return False
-        self.enviadas += 1; return True
+        self.enviadas += 1; self.ultimo_erro = ''; return True

@@ -69,16 +69,25 @@ def _b64(img): return base64.b64encode(_bytes(img)).decode()
 def _tipo(img): return 'image/jpeg' if _bytes(img)[:3] == b'\xff\xd8\xff' else 'image/png'   # a foto marcada do relatório é JPG
 
 
+def conversa_qwen(texto):
+    """A conversa no formato do Qwen, com o PENSAMENTO JÁ FECHADO. O qwen3-vl:8b do PC é o de pensar, importado com o molde cru
+    ({{ .Prompt }}): o Ollama não monta a conversa e o 'think': False não vale — ele pensava alto até o teto (500 pedaços), a
+    resposta vinha VAZIA ('resposta que não deu para ler') e levava ~26 s (teste da v655, 06/12; achado do PC 19:05). Com o
+    <think> vazio já escrito, ele responde direto: JSON legível em ~5 s (com foto, ~20 s)."""
+    return '<|im_start|>user\n' + texto + '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+
+
 def _pergunta_degrau(d, texto, imagens, prazo=None):
     """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
     chave = os.environ.get(d['chave']) if d.get('chave') else None
     if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
     try:
-        if d['tipo'] == 'ollama':
-            r = _post(d['url'] + '/api/chat', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
-                      'think': False, 'keep_alive': MANTEM_PC,   # responde direto (sem 'pensar alto') e o modelo fica na placa entre as perguntas
-                      'messages': [{'role': 'user', 'content': texto, 'images': [_b64(i) for i in imagens]}]}, {}, tempo=prazo or 180)
-            return r['message']['content'], None
+        if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)
+            r = _post(d['url'] + '/api/generate', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
+                      'keep_alive': MANTEM_PC, 'prompt': conversa_qwen(texto), 'images': [_b64(i) for i in imagens],
+                      'raw': not imagens},   # sem foto, a conversa vai CRUA (o Ollama não põe nada por cima): JSON em ~3 s, parando no fim;
+                     {}, tempo=prazo or 180)   # com foto o modo cru não aceita a imagem ('Failed to tokenize prompt'): vai pelo normal (~20 s)
+            return r['response'], None
         if d['tipo'] == 'openai':
             cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
             h = {}
@@ -116,7 +125,24 @@ def aquece_pc():
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
+# DEGRAU DOENTE (teste da v655, 06/12 18:41: o PC devolvia resposta ilegível em TODA mensagem do Argus e cada uma perdia ~20 s antes
+# do Groq): o degrau que falha 3 vezes seguidas fica pulado por 10 minutos e volta sozinho; um acerto zera a conta. Na memória do
+# processo (cada máquina sabe do seu); a causa continua sendo consertada no degrau — isto só não deixa o dono esperando por ela.
+FALHAS_SEGUIDAS, PAUSA_DOENTE = 3, 600
+_SAUDE = {}   # nome do degrau -> {'falhas': n, 'ate': instante em que volta}
+def _doente(nome):
+    s = _SAUDE.get(nome) or {}
+    return s.get('ate', 0) > time.time()
+def _falhou(nome):
+    s = _SAUDE.setdefault(nome, {'falhas': 0, 'ate': 0}); s['falhas'] += 1
+    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0
+def _acertou(nome): _SAUDE.pop(nome, None)
+
+
+# B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
+# o PC (com visão, em casa) é a reserva quando a cota acaba ou a internet cai — e continua o primeiro para OLHAR fotos.
+PENSAR = ('Groq', 'PC')
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
@@ -124,19 +150,22 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None):
     pagos são pulados até recarregar."""
     c = cfg(); caminho = []; ultima = None
     nomes = [d['nome'] for d in c['degraus']]
-    for d in c['degraus'][nomes.index(de) if de in nomes else 0:]:
+    fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
+    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
         if d.get('usd_mtok') and not cotas.pode('claude_usd'):
             caminho.append('%s: pulado (sem crédito ou sem o caderno das cotas)' % d['nome'])
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
+        elif _doente(d['nome']):
+            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(_SAUDE[d['nome']]['ate']))))
         else:
             try:
                 txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso)
-                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome'])
+                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
-            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e))
-            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome'])
-        if ate and d['nome'] == ate: break
+            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _falhou(d['nome']) if 'sem a chave' not in str(e) else None
+            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
+        if ate and d['nome'] == ate and not ordem: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza

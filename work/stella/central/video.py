@@ -1,0 +1,80 @@
+# MESA · VÍDEO DE VERDADE · O TRANSMISSOR (aprovado pelo dono 06/12 21:13; work/esbocos/mesa-video/ESBOCO.md). UM sistema só para
+# todo aparelho que mora no PC — o do Argus na mesa (V1), os olhos do Argus no escritório (V2), o de cada sessão (V3).
+# O Chrome do aparelho FILMA a própria aba (CDP Page.startScreencast: os quadros já prontos) → uma aba "transmissora" no mesmo
+# navegador desenha cada quadro num canvas → canvas.captureStream() → WebRTC → o celular do dono recebe num <video>.
+# Quem COMEÇA é quem olha (o celular, com a Reunião ou a visita aberta): ele deixa a OFERTA em salas/{c}/videoPede/{QUEM}; o
+# Transmissor responde em salas/{c}/videoResp/{QUEM} (o mesmo id). Sem ninguém olhando, a câmera do Chrome fica DESLIGADA (não pesa
+# no PC nem nos outros robôs). O vídeo não passa pela nuvem — só a apresentação (a oferta e a resposta, uma vez).
+import json, time
+
+STUN = [{'urls': 'stun:stun.l.google.com:19302'}]
+QPS = 15             # quadros por segundo do vídeo
+TAXA = 2_500_000     # bits por segundo no máximo (nítido para texto pequeno)
+JS = """
+window.vsIni = (w, h, qps, stun) => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; document.body.appendChild(c);
+  window._vs = { cx: c.getContext('2d'), w, h, stun, pcs: [], q: 0, stream: c.captureStream(qps) };
+  window._vs.stream.getVideoTracks().forEach(t => { try { t.contentHint = 'detail'; } catch (e) {} });   // texto nítido > movimento liso
+  window.vsQuadro = b64 => { const i = new Image(); i.onload = () => { _vs.cx.drawImage(i, 0, 0, w, h); _vs.q++; }; i.src = 'data:image/jpeg;base64,' + b64; };
+};
+window.vsResponde = async (oferta, taxa, id) => {
+  const pc = new RTCPeerConnection({ iceServers: _vs.stun }); pc._id = id; _vs.pcs.push(pc);
+  _vs.stream.getTracks().forEach(t => { const s = pc.addTrack(t, _vs.stream);
+    try { const p = s.getParameters(); p.encodings = [{ maxBitrate: taxa, scaleResolutionDownBy: 1 }]; p.degradationPreference = 'maintain-resolution'; s.setParameters(p); } catch (e) {} });
+  pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) { _vs.pcs = _vs.pcs.filter(x => x !== pc); try { pc.close(); } catch (e) {} } };
+  await pc.setRemoteDescription(JSON.parse(oferta)); await pc.setLocalDescription(await pc.createAnswer());
+  await new Promise(r => { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && r(); });
+  return JSON.stringify(pc.localDescription);
+};
+window.vsOlhando = () => (window._vs ? _vs.pcs.filter(p => ['new', 'connecting', 'connected'].includes(p.connectionState)).length : 0);
+window.vsFechaId = id => { _vs.pcs.filter(p => p._id === id).forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = _vs.pcs.filter(p => p._id !== id); };
+window.vsFecha = () => { if (window._vs) { _vs.pcs.forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = []; } };
+"""
+
+
+class SinalSala:
+    """A apresentação pela sala de teste (o crachá da sessão — SalaNuvem do ao_vivo): lê o pedido do celular, grava a resposta."""
+    def __init__(self, S, quem): self.S, self.quem = S, quem
+    def pedido(self):
+        try: j = self.S._pede('GET', self.S._doc('/videoPede/%s' % self.quem))
+        except SystemExit: return None
+        f = (j or {}).get('fields') or {}
+        return {'id': f['id']['stringValue'], 'oferta': f['oferta']['stringValue']} if 'id' in f and 'oferta' in f else None
+    def responde(self, id_, resposta):
+        campos = {'id': {'stringValue': id_}, 'resposta': {'stringValue': resposta}, 'em': {'integerValue': str(int(time.time() * 1000))}}
+        self.S._pede('PATCH', self.S._doc('/videoResp/%s' % self.quem), {'fields': campos})
+
+
+class Transmissor:
+    """Para UM aparelho (a aba pg do app, no contexto ctx). volta() a cada ~1 s: responde pedido novo; liga/desliga a filmagem."""
+    def __init__(self, ctx, pg, sinal, w, h, dpr=2, log=print):
+        self.pg, self.sinal, self.log, self.visto, self.filmando = pg, sinal, log, None, False
+        self.w, self.h, self.dpr, self.quadros = w, h, dpr, 0
+        self.tx = ctx.new_page(); self.tx.evaluate(JS); self.tx.evaluate('([w,h,q,s])=>vsIni(w,h,q,s)', [w * dpr, h * dpr, QPS, STUN])
+        self.cdp = ctx.new_cdp_session(pg); self.cdp.on('Page.screencastFrame', self._quadro)
+
+    def _quadro(self, e):
+        try:
+            self.cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
+            self.tx.evaluate('b=>vsQuadro(b)', e['data']); self.quadros += 1
+        except Exception: pass
+
+    def _filma(self, sim):
+        if sim == self.filmando: return
+        if sim: self.cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 75, 'maxWidth': self.w * self.dpr, 'maxHeight': self.h * self.dpr, 'everyNthFrame': 1})
+        else: self.cdp.send('Page.stopScreencast')
+        self.filmando = sim; self.log('vídeo: %s' % ('alguém está olhando — filmando' if sim else 'ninguém olhando — câmera desligada'))
+
+    def volta(self):
+        p = self.sinal.pedido()
+        if p and not p['oferta']:   # quem olhava saiu (o celular avisa: oferta vazia com o mesmo id) — fecha na hora, sem esperar a rede
+            if p['id'] == self.visto: self.tx.evaluate('id=>vsFechaId(id)', p['id']); self.visto = p['id'] + ':fim'
+        elif p and p['id'] != self.visto:
+            self.visto = p['id']
+            try: self.sinal.responde(p['id'], self.tx.evaluate('([o,t,i])=>vsResponde(o,t,i)', [p['oferta'], TAXA, p['id']]))
+            except Exception as e: self.log('vídeo: não deu para responder (%s)' % str(e)[:120])
+        self._filma(bool(self.tx.evaluate('()=>vsOlhando()')))
+
+    def fecha(self):
+        try: self._filma(False); self.tx.evaluate('()=>vsFecha()'); self.tx.close()
+        except Exception: pass

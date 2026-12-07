@@ -40,6 +40,9 @@ def baixa():
     return www, v
 
 
+DPR = 2   # a foto nítida no celular do dono (20:40: em 1× ela chegava esticada e borrada)
+
+
 class Aparelho:
     """abre(www) → o app rodando; entra(código, quem) → na mesa como quem (ARGUS ou a sessão) e pede a sincronização. self.maos = as mãos."""
     def __init__(self, pw, perfil=None):
@@ -48,12 +51,12 @@ class Aparelho:
         W, H, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]   # o mesmo tamanho do celular do dono: a câmera mostra o que ele veria
         k = dict(executable_path=sim.EXE, args=sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
         if perfil:   # o aparelho do Argus guarda o que aprendeu entre uma mesa e outra (a aprovação do dono, a loja sincronizada)
-            self.ctx = pw.chromium.launch_persistent_context(perfil, viewport={'width': W, 'height': H}, device_scale_factor=1,
+            self.ctx = pw.chromium.launch_persistent_context(perfil, viewport={'width': W, 'height': H}, device_scale_factor=DPR,
                 has_touch=bool(toque), is_mobile=bool(toque), locale='pt-BR', color_scheme='dark', timezone_id=aparelhos.FUSO, **k)
             self.b = None
         else:
             self.b = pw.chromium.launch(**k)
-            self.ctx = sim.contexto(self.b, W, H, toque=toque, dpr=1, lingua='pt-BR', escuro=True, fuso=aparelhos.FUSO)
+            self.ctx = sim.contexto(self.b, W, H, toque=toque, dpr=DPR, lingua='pt-BR', escuro=True, fuso=aparelhos.FUSO)
         maos.cerca(self.ctx, self.barrados)
         self.pg = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
         self.maos = maos.Maos(self.pg)
@@ -78,7 +81,35 @@ class Aparelho:
         (self.b or self.ctx).close()
 
 
-def na_mesa(S, vence, log, para, quem='ARGUS', teste=None):
+# AS MÃOS DO ARGUS NO APARELHO DELE (dono 05/12 15:48: aparelho e mãos próprios — ele mexe no LaFouch Teste DELE, nunca no do dono;
+# 06/12 18:28: "combinamos dar braços a ele"). Um gesto por pedido, só o que se vê: tocar o botão/linha com aquele texto. Volta o que
+# aconteceu em palavras (a tela antes → depois), para o cérebro contar ao dono sem inventar.
+def olha(A):
+    """OS OLHOS DELE (dono 06/12 20:37: "o botão Ajustes não está visível" — ele lia a tela do DONO, que estava na visita mostrando
+    ele mesmo): o que está na tela do aparelho DELE — a tela aberta, o título e tudo o que dá para tocar, a barra de baixo inclusive.
+    É a mesma tela em que as mãos tocam e que a câmera mostra."""
+    v = A.pg.evaluate("()=>[__LF.S.view, ((document.querySelector('.view:not([hidden]) h1')||{}).innerText||'').trim()]")
+    nomes = []
+    for t in A.pg.evaluate(maos.ALVOS, ''):
+        if t['nome'] and t['nome'] not in nomes: nomes.append(t['nome'])
+    return {'tela': v[0], 'textos': ([v[1]] if v[1] else []) + nomes[:30]}
+
+
+def faz(A, o):
+    """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
+    ponteiro que a câmera mostra), nunca por um clique solto na página."""
+    if (o or {}).get('faz') == 'olha': return olha(A)
+    alvo = str((o or {}).get('texto') or '').strip()
+    if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
+    antes = A.pg.evaluate("()=>__LF.S.view")
+    try: nome = A.maos.toca(alvo)
+    except maos.Recusa as e: return '%s (%s)' % (e, antes)
+    except Exception as e: return 'achei "%s", mas o toque falhou (%s)' % (alvo, type(e).__name__)
+    A.pg.wait_for_timeout(700); depois = A.pg.evaluate("()=>__LF.S.view")
+    return 'toquei em "%s": %s' % (nome, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
+
+
+def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
     """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
     17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
     regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
@@ -94,11 +125,28 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None):
             if teste and teste.get('rotas'): teste['rotas'](A.ctx)
             A.abre(www); r = A.entra(S.codigo, quem); log('mãos: o aparelho de %s entrou na mesa (%s)' % (quem, r))
             C = camera.Camera(A.maos); ultimo, t_ult = None, 0
+            T = None   # O VÍDEO DE VERDADE (aprovado 06/12 21:13): o Transmissor filma esta aba só com alguém olhando; a foto fica de reserva
+            if not teste:
+                try:
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'central')); import video, aparelhos
+                    W, H = aparelhos.FAIXA[aparelhos.DONO][:2]; T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log)
+                except Exception as e: log('vídeo: não ligou (%s); sigo com a foto' % str(e)[:160])
             while time.time() < vence and not para.is_set():
+                while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
+                    o, volta = pedidos.get(); volta.put(faz(A, o))
+                    if (o or {}).get('faz') != 'olha': C.mostra(forca=True)
                 agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
                 if agora != ultimo or time.time() - t_ult > 15:
                     if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
+                if T:
+                    try: T.volta()
+                    except Exception as e: log('vídeo: %s' % str(e)[:160])
+                if C.erros:   # a câmera nunca falha calada (06/12 19:10: a foto não chegava e ninguém sabia por quê)
+                    e = C.erros.pop()
+                    if e != C.ultimo_erro: log('câmera: %s' % e[:200]); C.ultimo_erro = e
+                    C.erros.clear()
                 para.wait(1)
+            if T: T.fecha()
             A.fecha()
     except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
     log('mãos: o aparelho de %s saiu da mesa' % quem)

@@ -2,7 +2,7 @@
 // (o pedido sala_entra ao Argus, com a lista 'chama') e diz "vem"; a sessão chama mesaEntra(sessao, chave) e recebe o CÓDIGO
 // da sala vigente, com o qual entra pela salaEntra como sempre.
 // A chave mora só no Cofre de cada sessão; aqui fica só a IMPRESSÃO DIGITAL (sha256), que chega por recado de cada sessão.
-// Devolve o código só se: a impressão bate E há mesa aberta (sala_entra que ainda vale, sala ligada) E a sessão está no 'chama'.
+// Devolve o código só se: a impressão bate E há mesa aberta (sala_entra que ainda vale, sala viva — esperando ou ligada) E a sessão está no 'chama'.
 // Chave errada conta erro; 5 erros em 10 min bloqueiam (a mesma regra da salaEntra, que mora em sala.js).
 'use strict';
 const crypto = require('crypto');
@@ -45,7 +45,9 @@ async function entra(io, b, agora) {
     && Sala.CODIGO.test(m.codigo)).sort((a, z) => z.quando - a.quando);
   for (const m of mesas) {
     const s = await io.sala(m.codigo);
-    if (s && s.estado === 'ligada' && s.criada + Sala.DURA > agora) return { ok: true, sessao, codigo: m.codigo, vence: Math.min(m.vence, s.criada + Sala.DURA) };
+    // a mesa está aberta quando o DONO a abre (o pedido vale e a sala existe, viva) — não depende de o Argus ter entrado (dono 06/12 17:59);
+    // parada ou terminada fecha
+    if (s && ['esperando', 'ligada'].includes(s.estado) && s.criada + Sala.DURA > agora) return { ok: true, sessao, codigo: m.codigo, vence: Math.min(m.vence, s.criada + Sala.DURA) };
   }
   throw new Falha('sem-mesa', 404);
 }
