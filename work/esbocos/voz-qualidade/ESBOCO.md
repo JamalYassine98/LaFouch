@@ -349,3 +349,4 @@ DICA DE OURO DO DONO (07/12 noite): "às vezes não é a frase inteira que mant�
 - PASSO 2 (os bons professores do próprio livro): 42 pessoas do Common Voice com pergunta sim/não E afirmação; a pergunta delas × a
   própria afirmação, pela régua do professor (1 = tão clara quanto ele): 17 ≥ 0,5 (bons professores) · 17 entre 0 e 0,5 · 8 ≤ 0 (leram
   a pergunta como afirmação). O ouvido do dono confere 4 às cegas (as 2 melhores e as 2 piores; chave em /tmp/cv22/professores_cego.json).
+- O OUVIDO DO DONO nos 4 professores (07/12 noite): "as que eu desconfiei, acertou" — a régua do professor separou os bons professores (2 e 4) dos que leram chapado (1 e 3) como o dono ouviu. A escolha dos bons professores pelo próprio livro VALE. (A 3 tem pedaços — ", ¿vale?" — a medir por pedaço.)
