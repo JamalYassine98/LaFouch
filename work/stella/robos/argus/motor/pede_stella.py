@@ -118,6 +118,7 @@ def sem_fonte(fatos, fontes, mensagem=''):
     for f in fatos:
         if not isinstance(f, dict) or not str(f.get('diz') or '').strip(): continue
         fonte = str(f.get('fonte') or '').lower(); diz = _palavras(f.get('diz'))
+        if fonte in ('regra', 'lingua', 'língua'): continue   # raciocínio que não está escrito em lugar nenhum: o estudo quieto é que confere
         if fonte == 'conta':
             base = set(_palavras(mensagem)) | {w for v in fontes.values() for w in _palavras(v)}
             if [w for w in diz if not w.isdigit() and w not in base]: ruins.append(f)
@@ -147,24 +148,22 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aparelho já sabe), {"resposta": "…", "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '. '
          'PENSE ANTES (dono 07/12): ponha também "fatos": a lista do que você afirma, cada um com a FONTE de onde tirou — '
          '[{"diz": "o botão Salvar não está na tela", "fonte": "tela"}] — fontes: tela · conversa · mensagem · ficha · conta (uma conta '
-         'com os números da mensagem). O que não tem fonte você NÃO afirma: diga "Não sei, senhor" e o que falta para saber.'
+         'com os números da mensagem) · regra (o que você sabe de lógica ou do seu trabalho) · língua. Não invente botão, número nem causa.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
     pede = lambda q: escada.pensa(q, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
                                   ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
     r = pede(p)
-    # PENSAR E CONFERIR (ponto 2, aprovado pelo dono 07/12): cada fato que ela afirma tem de existir na fonte que ela disse — regra fixa
-    # no código, não depende de lembrar. Fato sem fonte: volta UMA vez com o motivo; de novo sem fonte = "Não sei, senhor".
+    # PENSAR E CONFERIR = EXERCÍCIO, NÃO CENSURA (proposta do dono 07/12, pela PC: a 1ª versão — trocar por "Não sei" — deu 7/12 na prova
+    # de raciocínio e não entrou). A resposta do cérebro vai INTEIRA ao dono; o que a conferência estranhar (fato sem a fonte que ela disse)
+    # volta em 'estranhos' e vira CASO DE ESTUDO no aprendizado: num momento quieto a Stella refaz e justifica (tela, conversa, conta,
+    # regra, língua); o que foi inventado mesmo vira lição de "não inventar" para o dono aprovar. Ela nunca aprende a fugir com "Não sei".
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem)}
-    sem = sem_fonte((r['resposta'] or {}).get('fatos'), fontes, mensagem) if r['resposta'] else []
-    if sem:
-        r2 = pede(p + '\nCONFERÊNCIA: estes fatos NÃO estão na fonte que você disse: ' + ' · '.join('"%s" (%s)' % (f.get('diz'), f.get('fonte')) for f in sem)[:600] +
-                  '. Responda de novo só com o que tem fonte; o resto, diga que não sabe e o que falta.')
-        if r2['resposta'] and not sem_fonte(r2['resposta'].get('fatos'), fontes, mensagem): r = dict(r2, caminho=r['caminho'] + ['conferência: refez'] + r2['caminho'])
-        else: r = dict(r, resposta={'resposta': 'Não sei, senhor — não achei isso na tela nem na conversa.'}, caminho=r['caminho'] + ['conferência: sem fonte'])
+    estranhos = sem_fonte((r['resposta'] or {}).get('fatos'), fontes, mensagem) if r['resposta'] else []
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
     a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
                                       or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
-    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho']}
+    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho'],
+            'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

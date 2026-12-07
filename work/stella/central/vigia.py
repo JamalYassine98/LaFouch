@@ -224,7 +224,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             diz(rp['resultado'])
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
-            try: ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em)
+            try: ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'))
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:
