@@ -65,3 +65,14 @@ MELHORA a escada (hoje escolhe UM degrau) e a ideia aprovada da "certeza da resp
    Cuidado: o de cima recebe os fatos com a fonte, não a opinião do de baixo como verdade (não se deixar levar por um rascunho errado).
 3. A TRAVA: só entra se a prova de raciocínio (ponto 1) não piorar — a mesma que barrou a 1ª versão do ponto 2.
 Ordem do dono: depois da régua e da voz, junto com o cérebro.
+
+## NÃO SER "MENTE FECHADA" (dono 07/12 noite, com o print do Argus: "Quero lhe apresentar a minha mãe" → "Não possuo dados sobre sua mãe,
+## senhor… abra a tela"; "Você não entendeu" → a MESMA resposta). O dono: "ele tem que entender as regras, sim, mas também não pode ser
+## mente fechada igual uma porta". Fica para quando o CÉREBRO começar (depois de as vozes ficarem perfeitas).
+CAUSA provável (lida na instrução, pede_stella.conversa): tudo nela é a TELA ("só com o que você sabe — a tela, a conversa e a ficha;
+quando não sabe, diga o que falta"); nenhuma linha diz que ele também conversa com PESSOAS — a trava "não invente" virou resposta para
+tudo; e a correção do dono não o faz repensar. (Qual degrau respondeu — Groq ou PC — ainda não visto.)
+O CONSERTO (pela escola, quando for a vez): (1) os dois casos entram na prova de raciocínio — "quero te apresentar minha mãe" =
+cumprimentar a pessoa ("Muito prazer, senhora! Sou o Argus…"), nunca pedir dados ou tela; "você não entendeu" = repensar, nunca repetir
+a mesma resposta; (2) o cérebro distingue a mensagem da TELA da mensagem de PESSOAS (a mãe, os parentes, os clientes da Lulinet); (3) a
+regra "não inventar" vale para FATOS (causa, número, botão), não para a gentileza; (4) a correção do dono vira lição (o caderno).
