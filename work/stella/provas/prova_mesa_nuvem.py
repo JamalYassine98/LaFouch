@@ -71,7 +71,7 @@ caso('2º robô: marcou-se na nuvem e apagou ao sair', RT2.get('presenca/titan/n
 N = Sala(); r = lugar.na_nuvem('lulinet', '111222', S=N, log=lambda t: None)
 caso('robô ainda sem corpo: troca o "pensando…" por "ainda não converso" e não fica na mesa', r == 0 and N.falas == [lugar.NAO_CONVERSA] and N.chegou_usado == 1)
 caso('robô que não é da S.T.E.L.L.A: recusado', lugar.na_nuvem('zeca', '1', S=Sala(), log=lambda t: None) == 2)
-caso('a lista dos seis é a mesma do stellaPasse (semp, titan, elia, lulinet, laulinet, argus)', lugar.ROBOS == ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'))
+caso('a lista dos seis é a mesma do stellaPasse (semp, titan, elia, lulinet, laulinet, argus)', set(lugar.ROBOS) == {'semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'})   # a mesma lista (casa.ROBOS), qualquer ordem
 # a sala de verdade: chegou() troca o "pensando…" se ele existe, senão fala normal
 class SN(ao_vivo.SalaNuvem):
     def __init__(s, existe): super().__init__('123456', sessao='ARGUS'); s.existe, s.pedidos = existe, []

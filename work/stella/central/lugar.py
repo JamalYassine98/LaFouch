@@ -9,7 +9,8 @@
 # O CORPO de cada robô (o que ele faz na mesa) é dele: o do Argus é o vigia (central/vigia.py). Robô sem corpo ainda não conversa.
 # Prova: work/stella/provas/prova_mesa_nuvem.py (Argus e um segundo robô com o mesmo molde).
 import os, sys, json, time
-ROBOS = ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus')   # os seis da S.T.E.L.L.A (a mesma lista do stellaPasse)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
+ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
 CORPOS = {'argus': 'vigia'}   # robô → módulo do corpo (em central/) com abre_sala, vigia e SEM_PC; os outros nascem e entram aqui
 NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa

@@ -18,6 +18,7 @@ A CHAVE nunca vai para o projeto, o chat, um arquivo ou um recado (o repositóri
 Só a IMPRESSÃO DIGITAL (sha256) vai à NUVEM, por recado.
 """
 import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.request
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 
 SESSOES = ('APP', 'ESBOCO', 'NUVEM', 'SITE', 'PC')
 
@@ -41,7 +42,7 @@ def chave(nome):
 
 
 FUNCOES = os.environ.get('MESA_FUNCOES', 'https://southamerica-east1-lafouch-teste.cloudfunctions.net')   # SÓ o projeto de teste
-AO_VIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'stella', 'robos', 'argus', 'setor_app', 'ao_vivo.py')
+AO_VIVO = casa.robo('argus', 'setor_app', 'ao_vivo.py')
 MOTIVO = {'sem-mesa': 'não há mesa aberta para você (o dono não abriu ou não te marcou) — nada a fazer',
           'chave': 'a chave não confere (o Cofre é o desta sessão?)', 'bloqueado': 'muitas tentativas erradas — espere 10 min',
           'so-teste': 'isso só existe no projeto de teste', 'sessao': 'sessão fora da lista'}
@@ -128,8 +129,7 @@ def aparelho(nome):
     AP.na_mesa(S, log, para, s)
 
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'stella', 'central'))
-from quem import NOMES, OUTROS, chamados, para_quem   # a regra única de "para quem é" mora na casa da Stella (o PC e a nuvem a têm)
+sys.path.insert(0, casa.stella('central')); from quem import NOMES, OUTROS, chamados, para_quem   # a regra única de "para quem é" mora na casa da Stella (o PC e a nuvem a têm)
 
 
 def e_comigo(m, s, todas):

@@ -49,9 +49,12 @@ caso('a nuvem deixa o robô guardar o cérebro (regras stellaAprendizado e stell
      'falta a regra da stellaMemoria (e a stellaAprendizado ampliada) — NUVEM')
 # 3 · os 6 robôs
 import lugar
-seis = ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus')
+seis = ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus')   # o dono 07/12 05:07: Semp, Titan, Elia, Lulinet, Laulinet e Argus
 rt = ''.join(linhas('database.teste.rules.json', r'matches'))
-caso('os 6 robôs são os mesmos (lugar.py e a regra da presença)', tuple(lugar.ROBOS) == seis and all(r in rt for r in seis))
+import casa
+caso('UMA lista dos 6 robôs (casa.ROBOS), lida por todos; a regra da presença tem os mesmos', lugar.ROBOS is casa.ROBOS and set(casa.ROBOS) == set(seis) and all(r in rt for r in seis))
+caso('UM de cada: o mesmo robô nunca trabalha em dois corpos ao mesmo tempo (o PC espera a nuvem sair, B8)',
+     bool(linhas('work/stella/central/vigia.py', r'while nuvem\(\): dorme')) and bool(linhas('work/stella/central/lugar.py', r'def troca')))
 # 4 · PC desligado = mais fraca, mas trabalhando
 caso('a Reunião continua atendida com o PC desligado (B8)', bool(linhas('functions/index.js', r'stellaMesa')))
 so = ''.join(linhas('functions/stellamesa.js', r"acao !== 'sala_entra'"))   # a função da nuvem que acorda a Stella quando o PC está fora
