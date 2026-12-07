@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796657277.6475658,
+   "r": "prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)"
+  },
+  {
    "t": 1796656608.1960628,
    "r": "cérebro nunca falha calado (56bf9da42): aviso no vigia.log; prova 11/11, plantão 124/124"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796513276.8901315,
    "r": "Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono"
-  },
-  {
-   "t": 1796510116.270072,
-   "r": "Campainha: Argus logado no próprio navegador (dono entrou sem automação) e mandou o teste na Sessão ESBOCO às 19:33; resposta não vista em 60 s (ESBOCO ocupada)"
   }
  ],
  "leu": 1796656472.7577374
