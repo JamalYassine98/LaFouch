@@ -415,3 +415,8 @@ A ESCOLA COM A CARTILHA 2 (07/12 noite; o gabarito: 245 pedaços — espanhol 18
   "Tu és honesto." afirmação · "São canadenses." afirmação → o GABARITO estava certo nas 4; quem errou foi ELA (precisa estudar mais o
   português, não ajustar o gabarito). A "Você é honesta?" fica marcada DIFÍCIL: nela o certo da régua é a "dúvida", não o chute.
   Confirmações anotadas no gabarito (campo ouvido_do_dono).
+MUITOS EXEMPLOS (dono 07/12 noite: "se der MUITOS exemplos para ela praticar, ela vai ter uma melhoria explosiva — estamos indo na
+direção certa agora"): a melodia do lugar certo de TODO o livro (português ~7 mil falas, espanhol ~11 mil; até 6 de cada tipo por
+pessoa — medir/extrai_melodia.py, horas de máquina, roda sozinho) → os bons professores escolhidos pela régua do professor (só quem faz a
+melodia de verdade entra: a QUALIDADE do exemplo continua sendo a lição do Common Voice) → ela estuda de novo → a prova de sempre (o
+exercício do Jorge, a mesma frase de 2–3 jeitos, cada pedaço sozinho).

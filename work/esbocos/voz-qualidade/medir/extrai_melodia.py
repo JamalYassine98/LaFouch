@@ -15,7 +15,7 @@ o = open(OUT, 'a', encoding='utf-8'); n = len(feitos)
 for r in R:
     if n >= N: break
     k = ee.TIPOS.index(ee.tipo(r[2]))
-    if por[r[0]][k] >= 3 or 'cv-' + r[1] in feitos: continue
+    if por[r[0]][k] >= 6 or 'cv-' + r[1] in feitos: continue   # até 6 de cada tipo por pessoa (07/12: muitos exemplos)
     por[r[0]][k] += 1
     try:
         a, _ = librosa.load(os.path.join('/tmp/cv22/entonacao', LG, 'clips', r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
