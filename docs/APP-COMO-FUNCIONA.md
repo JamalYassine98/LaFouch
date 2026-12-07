@@ -713,3 +713,7 @@ Como fazer: work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md. Causa do "volto
 - `src/nucleo/video.js` (`vsDesenha` + `vsIgual`): o desenho da Reunião e da visita é comparado nó a nó com o que está na tela; o que não mudou fica (o mesmo elemento: a foto não recarrega, o balão não refaz a entrada, o `<video>` não fica preto); mudou só o texto ou o atributo que mudou. O `<video>` vivo de cada um passa da grade para a visita e de volta.
 - O "‹ voltar" (`.nvVs`) que a navegação põe dentro da tela é dela: o desenho nunca o apaga (antes cada ronda o apagava e recriava, e um toque no meio caía no vazio).
 - Trava: tests/run.py "a Reunião não pisca".
+
+### Mesa sem prazo (v664, dono 06/12 23:45 "Sim publica")
+- A nuvem marca a última atividade da sala; a sala só acaba depois de 1 hora parada (ou no "Fechar mesa"). O app não tem mais relógio próprio: saiu `tvMin` (o fim pelo `vence`), o "até HH:MM" da Reunião, os "N min" do resumo de Ajustes e da cópia do código, e o "até" do chamado ("Mesa aberta — X, entre na mesa.").
+- A ronda (`tvRonda`) fecha a mesa quando a sala diz que acabou: estado diferente de ligada, a sala sumiu (404) ou a regra não deixa mais ler (403). A mesa guardada (`tvGuarda`/`tvVolta`) volta sem olhar hora; a ronda confere se ela ainda vive.

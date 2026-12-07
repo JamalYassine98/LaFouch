@@ -9,14 +9,13 @@
   var TV = { estado: 'desligado', codigo: '', vence: 0, passo: 0, total: 0, agora: '', difs: 0, erro: '', quem: '' }; // desligado · esperando · testando · terminado · sessao (este aparelho é uma sessão na Mesa)
   var TV_HORA = 3600000;
   function tvLigado() { return typeof CANAL !== 'undefined' && CANAL.aoVivo === true; }
-  function tvMin() { return Math.max(0, Math.ceil((TV.vence - Date.now()) / 60000)); }
   function tvCodigo() { // 6 números de verdade aleatórios (o código é a chave da sala: nunca Math.random)
     var a = new Uint32Array(1); crypto.getRandomValues(a); return ('00000' + (a[0] % 1000000)).slice(-6);
   }
   function tvResumo() { // o resumo da linha em Ajustes
-    if (TV.estado === 'esperando') return 'Código · ' + tvMin() + ' min';
+    if (TV.estado === 'esperando') return 'Código';
     if (TV.estado === 'testando') return 'Testando · ' + TV.passo + ' de ' + TV.total;
-    if (TV.estado === 'sessao') return TV.quem + ' na mesa · ' + tvMin() + ' min';
+    if (TV.estado === 'sessao') return TV.quem + ' na mesa';
     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
     return 'Desligado';
   }
@@ -26,7 +25,7 @@
     var cod = TV.codigo.slice(0, 3) + ' ' + TV.codigo.slice(3);
     if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCodL"><div class="tvCod">' + cod + '</div>' +
       '<button type="button" class="tvCp" data-act="tvCopia" aria-label="Copiar para o Claude">' + TV_COPIA + '</button></div>' +
-      '<p class="tvSub">Vale por ' + tvMin() + ' min · só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
+      '<p class="tvSub">Só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
       '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
       '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
@@ -76,13 +75,13 @@
   // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
   // sozinho (tvVolta) — a sala continua viva na nuvem e as sessões nunca saíram. Fechada, vencida ou terminada: nada guardado.
   function tvGuarda() {
-    var viva = (TV.estado === 'esperando' || TV.estado === 'testando' || TV.estado === 'sessao') && TV.codigo && TV.vence > Date.now();
+    var viva = (TV.estado === 'esperando' || TV.estado === 'testando' || TV.estado === 'sessao') && TV.codigo;
     var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '' } : null;
     if (JSON.stringify(S.tvMesa || null) !== JSON.stringify(novo)) { S.tvMesa = novo; saveSoon(); }
   }
   function tvVolta() {
     var m = S.tvMesa;
-    if (!m || !m.codigo || !(m.vence > Date.now() + 30000) || TV.codigo) return;
+    if (!m || !m.codigo || TV.codigo) return;   // a sala diz se ainda vive (a ronda): nenhum relógio daqui
     Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
     if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
@@ -225,7 +224,6 @@
   }
   function tvRonda() { // a cada 2 s, só enquanto a sala vive
     if (tvOcupado || !TV.codigo) return;
-    if (tvMin() === 0) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); return; }
     tvOcupado = true;
     var cod = TV.codigo;
     tvPede('GET', TV_DOC() + '/salas/' + cod).then(function (d) {
@@ -263,7 +261,9 @@
         });
         return vai;
       });
-    }).catch(function () {}).then(function () { tvOcupado = false; });
+    }).catch(function (e) {   // a sala acabou (parada há 1 h: a regra não deixa mais ler) — o celular fecha a mesa; outro erro: tenta na próxima ronda
+      if (cod === TV.codigo && e && e.recusa && e.recusa.codigo === 403) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); }
+    }).then(function () { tvOcupado = false; });
   }
   // as câmeras: o documento "aqui" de cada um; a foto só é baixada quando mudou (em) — com o login do dono (a imagem precisa dele)
   // As fotos são DA SALA (ESBOCO 06/12 19:15: a câmera mostrava a foto da mesa anterior como se fosse ao vivo): guardadas pelo código;
@@ -369,7 +369,7 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
-    ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado' || tvMin() === 0)) tvNovaSala(); tvJanela(); };
+    ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado')) tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
     // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
     // A CÂMERA DE CADA UM NA REUNIÃO (Mesa parte 3, contrato em work/esbocos/mesa-compartilhada/CAMERA.md): o aparelho de uma sessão
@@ -401,8 +401,7 @@
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
     ACT.tvCopia = function () {
-      var ate = new Date(TV.vence), hh = ('0' + ate.getHours()).slice(-2) + ':' + ('0' + ate.getMinutes()).slice(-2);
-      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + ' — vale até ' + hh + '. Vale para todas as sessões.',
+      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + '. Vale para todas as sessões.',
         ok = function () { lfToast('Copiado: cole para o Claude', 'ok'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { tvCopiaVelho(txt) ? ok() : lfToast('Não deu para copiar: anote o número', 'erro'); });
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');

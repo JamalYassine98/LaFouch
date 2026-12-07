@@ -1,7 +1,7 @@
 {
- "nome": "5.76.5",
+ "nome": "5.76.6",
  "notas": [
-  "Reunião: as câmeras, as fotos e os balões não piscam mais quando alguém mexe; o \"‹ Reunião\" da tela de alguém não some no meio do toque."
+  "A mesa não tem mais hora para acabar: fica aberta enquanto houver movimento e só fecha depois de 1 hora parada (ou no \"Fechar mesa\"). Sai o \"até HH:MM\"."
  ],
- "build": 663
+ "build": 664
 }

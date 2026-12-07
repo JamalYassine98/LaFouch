@@ -7,7 +7,7 @@
   // amarela + "Decidir"). O oficial nunca mostra nada disto (CANAL.aoVivo, decidido só no src/nucleo/canal.js).
   var REU_CADEIRAS = [['ARGUS', 'Argus'], ['APP', 'APP'], ['ESBOCO', 'ESBOÇO'], ['NUVEM', 'NUVEM'], ['SITE', 'SITE'], ['PC', 'PC']];
   var REU = { sala: null, lista: null, aberto: null };
-  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { ate: 'HH:MM', quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama). As fotos e o ponteiro de cada um
@@ -18,7 +18,7 @@
     if (REU.vistosDe !== TV.codigo) { REU.vistos = {}; REU.vistosDe = TV.codigo; }   // o que as câmeras mostram é DESTA sala: sala nova, nada de antes
     var quem = {};
     (TV.sessoes || []).forEach(function (s) { quem[s] = REU.vistos[s] || { faz: 'na mesa' }; });
-    return { ate: tvHora(TV.vence), quem: quem, chama: S.reuChama || [] };
+    return { quem: quem, chama: S.reuChama || [] };
   }
   // o que a câmera de cada um mostra (tvLeAqui, a cada 2 s com a Reunião à vista): redesenha só quando muda
   function reuVe(ses, v) {
@@ -83,7 +83,7 @@
     if (!el || S.view !== 'reuniao') return;
     var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
     var h = '<div class="top saCab"><div><h1>Reunião</h1></div><div class="saDir"><span class="saNums">' +
-      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span>' +
+      (REU.sala ? '<b>' + nA + '</b> na mesa' : 'mesa fechada') + '</span>' +
       (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
     h += REU.sala
       ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
@@ -152,7 +152,7 @@
   }
   function reuChamado(id) {   // o texto que o dono cola na conversa da sessão (sem código: a sessão tem a chave dela)
     var c = REU_CADEIRAS.filter(function (x) { return x[0] === id; })[0];
-    return 'Mesa aberta até ' + ((REU.sala && REU.sala.ate) || '') + ' — ' + (c ? c[1] : id) + ', entre na mesa.';
+    return 'Mesa aberta — ' + (c ? c[1] : id) + ', entre na mesa.';
   }
   // o endereço mais novo da conversa de cada sessão: a lista que o status monta das assinaturas dos commits (a sessão que renasce
   // assina com o endereço novo no 1º commit — o dono não faz nada). Só endereços da conversa do Claude passam.
