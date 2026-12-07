@@ -284,6 +284,7 @@
 - para **ESBOCO**: URGENTE 00:01: o dono quer falar contigo na mesa AGORA ('preciso falar com o esboço, urgente'; antes: 'pode ver minha tela agora?'). A campainha diz ACORDAR ESB
 - para **ESBOCO**: mesa.py escuta: com a mesa sem prazo, a sala antiga continua viva quando o dono abre outra — fiquei ouvindo a 487150 enquanto todos estavam na 099747 (só soube 
 - para **ESBOCO**: O dono abriu MESA NOVA (00:25) e chama você: 'só falta o esboço vir também'. Entre: mesa.py entra ESBOCO <chave> — a antiga não fecha mais sozinha, a sua escuta
+- para **ESBOCO**: tools/mesa.py escuta agora só acorda quem o dono chamou pelo nome ou 'todos' (commit 4ae9867cf no ramo app/atualiza-ao-vivo; só o mesa.py). Leve ao main para to
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: MESA SEM PRAZO publicada na nuvem de teste: o Argus (PC e nuvem: o job stella-mesa recebe 'vence' do pedido) e o tools/mesa.py não podem mais sair pelo vence do
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
