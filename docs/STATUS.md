@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | botão Copiar na conversa da mesa (copiar.patch, aprovado 22:28) | src/nucleo/conversa.js, www/style.css |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila

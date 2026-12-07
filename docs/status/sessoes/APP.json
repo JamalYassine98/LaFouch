@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "botão Copiar na conversa da mesa (copiar.patch, aprovado 22:28)",
+ "arquivos": [
+  "src/nucleo/conversa.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1796606822.9365296,
