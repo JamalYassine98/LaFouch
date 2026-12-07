@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
-| PC | trava das mãos não apaga resposta certa (prova de raciocínio 10/12) | work/stella/central/vigia.py, work/stella/provas/prova_raciocinio.py, work/stella/cerebro/prova/argus.json |
 
 ## Fila
 
@@ -312,6 +311,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 13:11 — PC: trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12
 - 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
 - 07/12 12:27 — PC: prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)
 - 07/12 12:16 — PC: cérebro nunca falha calado (56bf9da42): aviso no vigia.log; prova 11/11, plantão 124/124
@@ -336,4 +336,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
 - 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14
 - 06/12 17:07 — ESBOCO: v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta
-- 06/12 16:39 — NUVEM: Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main

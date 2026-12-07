@@ -1,12 +1,12 @@
 {
  "nome": "PC",
- "agora": "trava das mãos não apaga resposta certa (prova de raciocínio 10/12)",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_raciocinio.py",
-  "work/stella/cerebro/prova/argus.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796659889.0718894,
+   "r": "trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12"
+  },
   {
    "t": 1796657277.6475658,
    "r": "prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)"
@@ -42,10 +42,6 @@
   {
    "t": 1796529333.0104225,
    "r": "B2 lado do PC + troca do B8 no ramo pc/b2-presenca (ab2496e7c, sem push); provas verdes; espera a NUVEM publicar a B2 para testar ao vivo"
-  },
-  {
-   "t": 1796513276.8901315,
-   "r": "Porteiro da Mesa: o Argus tocou o porteiro novo com 'chama: ESBOCO' às 20:27 (API aceitou, sessão cse_01Vj5…); endereço e chave guardados só no PC; código pronto (3f1f31e6, 0454750c, prova 114/114), push esperando o dono"
   }
  ],
  "leu": 1796659028.0148034
