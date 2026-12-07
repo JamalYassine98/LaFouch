@@ -723,3 +723,4 @@ Como fazer: work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md. Causa do "volto
 - `voltaInicio(v)` (40-formatos-venda): os lugares que mostram "‹ Início" sem pilha — as telas sem barra e a Reunião. A navegação (99c `nvDesenha`) lê essa lista só.
 - O workflow publicar-app passa `--base-url` ao esbocos_mesa.py (o zip de cada esboço vai com endereço completo).
 - (v666) Com o vídeo ao vivo (`vsTem`), a câmera não desenha o ponteiro do app (`reuPonto`): o ponteiro que anda vem dentro do vídeo, na tela da pessoa. Sem vídeo (foto), o ponteiro do app continua. Prova: prova_video "um ponteiro só".
+- (v667) O condutor (`TV_FAZ.aba`) toca a aba de baixo pelo mesmo caminho do `toca`: o ponteiro anda até ela, faz a onda e toca. O ponteiro nasce no meio já desenhado (`void r.offsetWidth`), então o primeiro movimento também anda.

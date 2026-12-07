@@ -543,6 +543,7 @@
     if (!r) {
       r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
       r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
+      void r.offsetWidth;   // nasce no meio JÁ desenhado: o primeiro caminho anda daqui (sem isto, o 1º movimento saltava direto ao botão)
     }
     return r;
   }
@@ -551,7 +552,14 @@
   function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   var TV_FAZ = {
-    aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
+    // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
+    // seu botão vai direto") — o mesmo caminho do toca
+    aba: function (o) {
+      if (typeof o.n !== 'number') throw new Error('falta n');
+      var e = document.querySelectorAll('#mainnav .mn')[o.n]; if (!e) throw new Error('aba não existe');
+      var q = e.getBoundingClientRect();
+      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
+    },
     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
     toca: function (o) {
       // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
@@ -2108,9 +2116,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 666;
+  var APP_BUILD = 667;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.8'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.76.9'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

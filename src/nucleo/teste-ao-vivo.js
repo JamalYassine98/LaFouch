@@ -154,6 +154,7 @@
     if (!r) {
       r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
       r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
+      void r.offsetWidth;   // nasce no meio JÁ desenhado: o primeiro caminho anda daqui (sem isto, o 1º movimento saltava direto ao botão)
     }
     return r;
   }
@@ -162,7 +163,14 @@
   function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   var TV_FAZ = {
-    aba: function (o) { if (typeof o.n !== 'number') throw new Error('falta n'); tvArgus(); window.__argus.aba(o.n); },
+    // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
+    // seu botão vai direto") — o mesmo caminho do toca
+    aba: function (o) {
+      if (typeof o.n !== 'number') throw new Error('falta n');
+      var e = document.querySelectorAll('#mainnav .mn')[o.n]; if (!e) throw new Error('aba não existe');
+      var q = e.getBoundingClientRect();
+      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
+    },
     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
     toca: function (o) {
       // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
