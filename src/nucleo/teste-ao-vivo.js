@@ -219,6 +219,7 @@
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
       if (TV.sessoes && TV.sessoes.length && (S.view === 'reuniao' || S.view === 'reucam') && typeof reuVe === 'function') tvLeAqui(cod);
+      else vsFecha();   // ninguém olhando: o vídeo fecha (o PC para de filmar)
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
@@ -262,6 +263,7 @@
     tvPede('GET', TV_DOC() + '/salas/' + cod + '/aqui?pageSize=20').then(function (j) {
       if (cod !== TV.codigo) return;
       var FOTOS = tvFotosDa(cod), com = {};
+      vsGarante(cod, ((j && j.documents) || []).map(function (x) { return x.name.split('/').pop(); }).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }));
       ((j && j.documents) || []).forEach(function (x) {
         var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); });
         var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0) return;

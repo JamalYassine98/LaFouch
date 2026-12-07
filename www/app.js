@@ -595,6 +595,7 @@
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
       if (TV.sessoes && TV.sessoes.length && (S.view === 'reuniao' || S.view === 'reucam') && typeof reuVe === 'function') tvLeAqui(cod);
+      else vsFecha();   // ninguém olhando: o vídeo fecha (o PC para de filmar)
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
@@ -638,6 +639,7 @@
     tvPede('GET', TV_DOC() + '/salas/' + cod + '/aqui?pageSize=20').then(function (j) {
       if (cod !== TV.codigo) return;
       var FOTOS = tvFotosDa(cod), com = {};
+      vsGarante(cod, ((j && j.documents) || []).map(function (x) { return x.name.split('/').pop(); }).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }));
       ((j && j.documents) || []).forEach(function (x) {
         var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); });
         var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0) return;
@@ -766,6 +768,70 @@
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
     if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; window.__tvAnda = tvAnda; } // provas e fotos: mostram cada estado sem a nuvem
   });
+  // MESA · VÍDEO DE VERDADE (aprovado pelo dono 06/12 21:13; work/esbocos/mesa-video): a câmera de quem está na mesa anda AO VIVO.
+  // Quem começa é quem OLHA (este celular, com a Reunião ou a visita aberta): uma conexão WebRTC por pessoa da mesa — a OFERTA vai
+  // para salas/{código}/videoPede/{QUEM}; o Transmissor do PC (work/stella/central/video.py) responde em videoResp/{QUEM} com o mesmo
+  // id. O vídeo vai direto PC → celular (não passa pela nuvem). Saiu da Reunião/visita: tudo fecha (o PC para de filmar). Sem vídeo
+  // (rede ruim, Transmissor fora), a FOTO de sempre continua de reserva — a câmera nunca fica vazia por causa do vídeo.
+  var VS = { cod: '', por: {} };   // por pessoa: { pc, id, stream, desde }
+  var VS_STUN = [{ urls: 'stun:stun.l.google.com:19302' }];
+  function vsTem(ses) { var v = VS.por[ses]; return !!(v && v.stream && v.pc.connectionState === 'connected'); }
+  function vsFecha(ses) {
+    Object.keys(VS.por).forEach(function (s) {
+      if (ses && s !== ses) return;
+      var v = VS.por[s]; delete VS.por[s];
+      try { v.pc.close(); } catch (e) {}
+      // avisa o PC na hora (a oferta vazia com o mesmo id): ele para de filmar sem esperar a rede perceber
+      if (VS.cod && TV.codigo === VS.cod) tvPede('PATCH', TV_DOC() + '/salas/' + VS.cod + '/videoPede/' + s, { fields: tvCampos({ id: v.id, oferta: '', em: Date.now() }) }).catch(function () {});
+    });
+  }
+  function vsNova(cod, ses) {
+    var pc = new RTCPeerConnection({ iceServers: VS_STUN }), id = ses + '-' + Date.now(), v = { pc: pc, id: id, stream: null, desde: Date.now() };
+    VS.por[ses] = v;
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
+    pc.onconnectionstatechange = function () {
+      if (pc.connectionState === 'connected' && (S.view === 'reuniao' || S.view === 'reucam')) render();
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (VS.por[ses] === v) delete VS.por[ses]; render(); }   // volta a foto
+    };
+    pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+      return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
+    }).then(function () {
+      if (VS.por[ses] !== v) return;
+      return tvPede('PATCH', TV_DOC() + '/salas/' + cod + '/videoPede/' + ses, { fields: tvCampos({ id: id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) });
+    }).catch(function () { if (VS.por[ses] === v) { vsFecha(ses); } });
+  }
+  // a cada ronda (2 s) com a Reunião ou a visita aberta: uma conexão por quem tem câmera; a resposta do PC chega; quem saiu fecha
+  function vsGarante(cod, quem) {
+    if (VS.cod !== cod) { vsFecha(); VS.cod = cod; }
+    Object.keys(VS.por).forEach(function (s) { if (quem.indexOf(s) < 0) vsFecha(s); });
+    quem.forEach(function (ses) {
+      var v = VS.por[ses];
+      if (!v) return vsNova(cod, ses);
+      if (v.pc.currentRemoteDescription) return;
+      if (Date.now() - v.desde > 30000) return vsFecha(ses);   // o PC não respondeu em 30 s: tenta de novo na próxima ronda
+      tvPede('GET', TV_DOC() + '/salas/' + cod + '/videoResp/' + ses).then(function (d) {
+        var o = {}; Object.keys((d && d.fields) || {}).forEach(function (k) { o[k] = tvJs(d.fields[k]); });
+        if (VS.por[ses] !== v || o.id !== v.id || v.pc.currentRemoteDescription) return;
+        return v.pc.setRemoteDescription(JSON.parse(o.resposta));
+      }).catch(function () {});
+    });
+  }
+  // desenha a câmera ou a visita SEM matar o vídeo que já está tocando: o desenho troca o HTML a cada ponteiro/foto que muda (a cada
+  // ronda), e um <video> novo fica preto até o PRÓXIMO quadro — e o Transmissor só manda quadro quando a tela da pessoa muda (a visita
+  // de uma tela parada nunca mostrava nada). O <video> vivo de cada pessoa — onde estiver: na grade da Reunião ou na visita — passa
+  // para o lugar do novo, com o quadro que já tem; quem ainda não tinha recebe o vídeo.
+  function vsDesenha(el, html) {
+    var vivos = {};
+    [].forEach.call(document.querySelectorAll('video[data-vs]'), function (x) { var v = VS.por[x.dataset.vs]; if (v && v.stream && x.srcObject === v.stream) vivos[x.dataset.vs] = x; });
+    el.innerHTML = html;
+    [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
+      var ses = x.dataset.vs, v = VS.por[ses];
+      if (vivos[ses]) { x.replaceWith(vivos[ses]); delete vivos[ses]; return; }
+      if (v && v.stream) { x.srcObject = v.stream; x.play().catch(function () {}); }
+    });
+  }
+  function vsTela(p) { return '<video data-vs="' + esc(p.id) + '" autoplay muted playsinline></video>'; }
   // ===== CENTRAL STELLA › MÁQUINAS (aprovado 03/12: central-pc/app/esboco_central_stella.jpg; dados = FATIA2-MAQUINAS.md) =====
   // De cima para baixo: as FERRAMENTAS DA STELLA (Vozes, dono 04/12 00:18: "não do Argus, e sim DOS ROBÔS, da STELLA") · os RETRATOS dos
   // seis com a bolinha (verde trabalhando bem · amarelo atenção · cinza sem notícia) · o PAINEL do escolhido (o que faz e onde; saúde e
@@ -42030,6 +42096,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var q = p.ponteiro || { x: 50, y: 50 };
     return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
   }
+  // o que a câmera mostra (um lugar só para a grade e a visita): o VÍDEO ao vivo; sem vídeo, a foto; sem foto, o olho
+  function reuImagem(p) {
+    return vsTem(p.id) ? vsTela(p) + reuPonto(p) : p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>';
+  }
   function reuCamHtml(p) {
     // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado; 21:18 "gera MUITA eficiência"):
     // "Chamar ›" copia o chamado e abre a CONVERSA da sessão no Claude (o endereço mais novo dela, REU.ender); ele cola e envia; ela
@@ -42039,7 +42109,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
         '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">Chamar ›</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
     return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
-      '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') +
+      '<span class="saTela">' + reuImagem(p) +
       (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(REU.fala[p.id]) + '</span>' : '') + '</span>' +
       '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
   }
@@ -42057,7 +42127,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
     }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
     if (REU.sala) h += '<button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>';
-    el.innerHTML = h;
+    vsDesenha(el, h);
   }
   // A VISITA (aprovada 06/12 19:41; substitui a câmera aberta de 05/12): a tela da pessoa na tela inteira (html.visita, emVisita);
   // por cima só o que é do dono — o "‹ Reunião" da navegação (vira a pílula), a conversa redonda e a resposta dela em balão
@@ -42067,9 +42137,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
     if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
     var fala = REU.fala && REU.fala[p.id];
-    el.innerHTML = '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
-      (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>') + '</span></div>' +
-      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(fala) + '</p>' : '');
+    vsDesenha(el, '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
+      reuImagem(p) + '</span></div>' +
+      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(fala) + '</p>' : ''));
   }
   ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
   // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada

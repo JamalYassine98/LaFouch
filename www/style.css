@@ -3184,7 +3184,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .saF[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPendL{margin-top:16px}
 .saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
 .saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}
-.saTela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.saTela img,.saTela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}   /* a câmera: foto ou VÍDEO ao vivo, o mesmo quadro */
 .saZona{position:absolute;border:2px dashed var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .saAv{margin-top:16px;border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:16px;padding:8px 16px 16px;background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
 .saAv b{color:var(--warn);font-size:14px}.saAv p{font-size:13px;color:var(--mute);margin:4px 0 8px}
