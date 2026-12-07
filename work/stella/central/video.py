@@ -21,14 +21,20 @@ window.vsIni = (w, h, qps, stun) => {
   const c = document.createElement('canvas'); c.width = w; c.height = h; document.body.appendChild(c);
   window._vs = { cx: c.getContext('2d'), w, h, stun, pcs: [], q: 0, stream: c.captureStream(qps) };
   window._vs.stream.getVideoTracks().forEach(t => { try { t.contentHint = 'detail'; } catch (e) {} });   // texto nítido > movimento liso
-  window.vsQuadro = b64 => { const i = new Image(); i.onload = () => { _vs.cx.drawImage(i, 0, 0, w, h); _vs.q++; }; i.src = 'data:image/jpeg;base64,' + b64; };
+  window.vsQuadro = b64 => { const i = new Image(); i.onload = () => { _vs.ultima = i; _vs.cx.drawImage(i, 0, 0, w, h); _vs.q++; }; i.src = 'data:image/jpeg;base64,' + b64; };
+  // A TELA PARADA FICA NÍTIDA (dono 07/12 00:40: "moles e com quadradinhos"): o Chrome só manda quadro quando a tela muda, e o vídeo
+  // ficava no 1º quadro depois da mudança — o mais borrado. Redesenhar o último quadro sem parar deixa o codificador refinar a
+  // imagem parada até ela ficar limpa (texto parado = imagem perfeita em ~1 s).
+  setInterval(() => { if (_vs.ultima) _vs.cx.drawImage(_vs.ultima, 0, 0, w, h); }, Math.round(1000 / qps));
 };
 window.vsResponde = async (oferta, taxa, id) => {
   const pc = new RTCPeerConnection({ iceServers: _vs.stun }); pc._id = id; _vs.pcs.push(pc);
-  _vs.stream.getTracks().forEach(t => { const s = pc.addTrack(t, _vs.stream);
-    try { const p = s.getParameters(); p.encodings = [{ maxBitrate: taxa, scaleResolutionDownBy: 1 }]; p.degradationPreference = 'maintain-resolution'; s.setParameters(p); } catch (e) {} });
+  const env = _vs.stream.getTracks().map(t => pc.addTrack(t, _vs.stream));
   pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) { _vs.pcs = _vs.pcs.filter(x => x !== pc); try { pc.close(); } catch (e) {} } };
-  await pc.setRemoteDescription(JSON.parse(oferta)); await pc.setLocalDescription(await pc.createAnswer());
+  await pc.setRemoteDescription(JSON.parse(oferta));
+  await pc.setLocalDescription(await pc.createAnswer());
+  // o teto e o "nunca baixar a resolução" valem só DEPOIS da negociação (antes dela, o setParameters falhava calado e nada valia)
+  env.forEach(s => { try { const p = s.getParameters(); (p.encodings && p.encodings.length ? p.encodings : (p.encodings = [{}])).forEach(e => { e.maxBitrate = taxa; e.scaleResolutionDownBy = 1; }); p.degradationPreference = 'maintain-resolution'; s.setParameters(p); } catch (e) {} });
   await new Promise(r => { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && r(); });
   return JSON.stringify(pc.localDescription);
 };
