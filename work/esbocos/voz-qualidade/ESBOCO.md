@@ -209,3 +209,10 @@ juntava 3 países. O ouvido do dono decide se são 2 pessoas; se forem, essas co
   a mesma pessoa 66,7% respondidas, 0,8% erro (2 pares); cruzamento 4,2% → 3,0–3,3%. Sobram 3 contas que não se parecem consigo
   mesmas sem dar 2 + 2 (es 5379aa78, pt 5319e4ca, pt 7b6a772c): microfone/ruído diferente ou 3 vozes — o ouvido do dono decide.
 - O OUVIDO DO DONO conferiu também QUAIS: "1 e 4 são uma pessoa, 2 e 3 são a outra" — exatamente o que o ouvido de timbre disse antes (0,69 e 0,72). A pista da identidade vale.
+MATÉRIA SOM LIMPO · PASSO 1 (07/12, medir/limpo_passo1.py): 5 estragos feitos à mão (o gabarito: sabemos o que estragamos) em falas de
+nativos; o corte de cada pista = o pior nativo "limpo" da metade A; prova na metade B (nunca vista), sem comparar com a original (na voz
+gerada não existe original). CORTE (buraco de silêncio digital) 30/30 · ESTOURO 29/30 · nenhum dos dois acusou fala limpa. RUÍDO 12/30
+e ESTALO 12/30: os LIVROS estão sujos — o Common Voice é gravado em casa (o pior nativo tem 13 dB de chiado e cliques de verdade), então
+o corte fica frouxo. METAL 3/30: a pista (harmônicos, HNR) é fraca. Lições: (1) para esta matéria os livros têm de ser gravações LIMPAS
+(as âncoras do dono br1/limpa-6, o espelho da Rádio Câmara — no PC); (2) o metal se aprende de EXEMPLOS (a voz × a mesma voz refeita sem
+fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natural.py) roda no PC (aqui o download é bloqueado).
