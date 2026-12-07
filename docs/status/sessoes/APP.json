@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "pacote: fechar-mesa + botão + (mais sessões)",
- "arquivos": [
-  "src/97-reuniao-teste.js",
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796609005.2666237,
+   "r": "v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular"
+  },
   {
    "t": 1796607373.1732736,
    "r": "v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual"
@@ -41,10 +42,6 @@
   {
    "t": 1796589017.3238142,
    "r": "v655 (5.74.0) PUBLICADA só no LaFouch Teste (5e08923f0, run 47697789483 ok; selo por ordem do dono, sessão PC — sem a completa inteira); oficial v641 intocado"
-  },
-  {
-   "t": 1796587722.8680394,
-   "r": "v655 em 5e08923f0 (main junto, conhecidos da ESBOCO); a porta completa roda no PC do dono — esperando o resultado do PC"
   }
  ],
  "leu": 1796608775.9792504
