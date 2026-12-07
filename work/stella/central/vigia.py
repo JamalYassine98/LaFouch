@@ -120,6 +120,14 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     return acao
 
 
+def nao_toquei(mensagem, acao, textos):
+    """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
+    if not set(_palavras(mensagem)) & set(TOQUE): return 'Não toquei, senhor: o senhor não mandou mexer.'
+    if not textos: return 'Não toquei, senhor: não consegui ver a minha tela agora.'
+    alvo = acao.get('tela') if acao.get('faz') == 'vai' else acao.get('texto')
+    return ('Não toquei, senhor: não achei "%s" na minha tela.' % alvo) if alvo else 'Não toquei, senhor: não entendi em qual botão.'
+
+
 def pensa_argus(mensagem, tela, textos, historico):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
     return pede_stella.conversa(mensagem, tela, textos, historico)
@@ -183,9 +191,11 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
                 if tela is None: tela, tx = _tela(S, n, falas=hist)   # sem o aparelho dele: a do celular do dono, como antes
                 try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, hist + [m])
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
+                quis = rp.get('acao'); rp['acao'] = toque_pedido(m.get('texto') or '', quis, tx, hist)   # as mãos só com ordem do dono
+                if quis and not rp['acao']:   # NUNCA DIZER QUE FEZ O QUE NÃO FEZ (23:25: "Abrindo Ajustes, senhor." e a mão parada)
+                    rp['texto'] = nao_toquei(m.get('texto') or '', quis, tx)
                 if rp.get('texto'): S.fala(rp['texto'][:500])
                 else: S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
-                rp['acao'] = toque_pedido(m.get('texto') or '', rp.get('acao'), tx, hist)   # as mãos só com ordem do dono
                 if rp.get('acao') and pedidos is not None:   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
                     volta = queue.Queue(); pedidos.put((rp['acao'], volta))
                     try: S.fala(('Feito: %s.' % volta.get(timeout=20))[:500])
