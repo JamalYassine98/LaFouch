@@ -183,3 +183,11 @@ afirmação que "sobe" 25 semitons no fim — provável ruído/voz rouca no fim,
   ≥ 40 ms e dentro de uma oitava da nota do meio da própria fala. Nas mesmas 10 pessoas: 10 de 10. Em 10 pessoas NOVAS (semente 11):
   7 de 10 — a olhada crua (último 30% × meio) não basta: o passo 2 (medir na sílaba forte) é necessário. Entraram também "perguntas"
   que não são (inglês "Am I Right?", duas perguntas numa fala, "Pero… ¿…?"): a escolha das falas também é do passo 2.
+PASSO 2 (07/12, medir/entonacao_passo2.py + entonacao.py: a sílaba forte pela regra fixa, a hora dela pelo mesmo ouvido de sons do "sh"):
+- 1ª tentativa ("o fim" = o último pedaço com voz): PIOROU (3 de 8 nas duas sementes). Causa vista: em "¿no se encuentra bien?" o tom sobe
+  118 → 158 Hz no "bien" e cai a 87 Hz no "n" final (voz rouca no fim) — o último pedaço escondia a subida.
+- 2ª: a subida = o ponto mais alto depois da sílaba forte − o tom dela. O PAR (pergunta sobe mais que a afirmação da mesma pessoa): 6 de 8
+  e 7 de 8 (13 de 16 = 81%). Cada uma por si (pergunta > 2 semitons ≥ afirmação): 5/8 e 4/8 — ainda longe. 3 falas sem a sílaba forte
+  achada (o alinhamento). Ainda não é o "perfeito" do "sh": o senhor ouve as 2 perguntas que "não sobem" e as 2 afirmações que "sobem"
+  — se quem leu leu assim, o erro é do gabarito; se não, é do medidor.
+- Obs.: a escolha nova das falas trocou algumas pessoas (não são exatamente as 20 do passo 1).

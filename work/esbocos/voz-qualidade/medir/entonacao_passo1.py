@@ -5,6 +5,7 @@
 #   python3 entonacao_passo1.py [acervo=/tmp/cv22/acervo] [pessoas=10] [semente=3]
 import csv, os, re, sys, random, collections
 import numpy as np, librosa, parselmouth
+from entonacao import limpa   # o tom que voz humana pode ter (um lugar só)
 csv.field_size_limit(10 ** 8)
 AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 10
@@ -32,23 +33,6 @@ def tons(arq):
     conc = float(np.mean(np.abs(st) < 1.0)) if len(st) else 0.0      # quantos pedaços os dois dão a mesma nota (± 1 semitom)
     oit = float(np.mean(np.abs(st) > 9)) if len(st) else 0.0          # quantos pulam oitava (um dá o dobro/metade do outro)
     return tp, fp, conc, oit, len(a) / sr
-
-
-def limpa(fp):
-    """o tom que uma voz humana pode ter (dono 07/12: no áudio 3 "ele não sobe" — o medidor pegou 400 Hz num estalo do "te" de uma voz
-    de 105 Hz): fica só o pedaço com voz de ≥ 40 ms seguidos e dentro de uma oitava da nota do meio da própria fala"""
-    f = fp.copy(); v = f > 0
-    if v.sum() < 5: return f
-    med = np.median(f[v]); f[v & (np.abs(12 * np.log2(np.where(v, f, 1) / med)) > 12)] = 0
-    i = 0
-    while i < len(f):
-        if f[i] > 0:
-            j = i
-            while j < len(f) and f[j] > 0: j += 1
-            if j - i < 4: f[i:j] = 0
-            i = j
-        else: i += 1
-    return f
 
 
 def fim(tp, fp, dur, mediana):   # o fim cru: o tom do último 30% da fala menos o do meio, em semitons da pessoa

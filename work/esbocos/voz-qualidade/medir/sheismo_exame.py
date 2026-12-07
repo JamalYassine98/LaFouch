@@ -10,26 +10,34 @@ PARECE = [set('bβvw'), set('dðt'), set('gɡɣk'), set('rɾɹ'), {'s', 'θ', 'z
           {'n', 'ŋ', 'ɲ', 'm'}, {'l', 'ʎ'}, {'x', 'h', 'χ'}]
 
 
-def esperados(frase):
-    """a frase em sons do espanhol (aproximado), com "Y" no lugar de cada ll e y+vogal"""
-    t = ''.join(c for c in unicodedata.normalize('NFD', frase.lower()) if unicodedata.category(c) != 'Mn' or c == '̃')
-    t = unicodedata.normalize('NFC', t); out = []
-    for w in re.findall(r'[a-zñ]+', t):
-        i = 0
-        while i < len(w):
-            c, d = w[i], w[i + 1:i + 2]; e = w[i + 1:i + 3]
-            if c + d == 'll': out.append('Y'); i += 2; continue
-            if c == 'y': out.append('Y' if d and d in 'aeiou' else 'i'); i += 1; continue
-            if c + d == 'ch': out.append('tʃ'); i += 2; continue
-            if c + d == 'rr': out.append('r'); i += 2; continue
-            if c + d == 'qu': out.append('k'); i += 2; continue
-            if c + d == 'gu' and e[1:] in ('e', 'i'): out.append('g'); i += 2; continue
-            if c == 'c': out.append('s' if d in ('e', 'i') else 'k'); i += 1; continue
-            if c == 'g': out.append('x' if d in ('e', 'i') else 'g'); i += 1; continue
-            if c == 'x': out += ['k', 's']; i += 1; continue
-            if c == 'h': i += 1; continue
-            out.append({'z': 's', 'j': 'x', 'v': 'b', 'ñ': 'ɲ', 'ü': 'u'}.get(c, c)); i += 1
+def palavras(frase):
+    """a frase em PALAVRAS (minúsculas, sem pontuação; o acento gráfico fica — ele diz a sílaba forte)"""
+    return re.findall(r'[a-záéíóúüñ]+', frase.lower())
+
+
+def sons(w):
+    """uma palavra em sons do espanhol (aproximado), com "Y" no lugar de cada ll e y+vogal"""
+    t = ''.join(c for c in unicodedata.normalize('NFD', w) if unicodedata.category(c) != 'Mn' or c == '\u0303')
+    w = unicodedata.normalize('NFC', t); out = []; i = 0
+    while i < len(w):
+        c, d = w[i], w[i + 1:i + 2]; e = w[i + 1:i + 3]
+        if c + d == 'll': out.append('Y'); i += 2; continue
+        if c == 'y': out.append('Y' if d and d in 'aeiou' else 'i'); i += 1; continue
+        if c + d == 'ch': out.append('tʃ'); i += 2; continue
+        if c + d == 'rr': out.append('r'); i += 2; continue
+        if c + d == 'qu': out.append('k'); i += 2; continue
+        if c + d == 'gu' and e[1:] in ('e', 'i'): out.append('g'); i += 2; continue
+        if c == 'c': out.append('s' if d in ('e', 'i') else 'k'); i += 1; continue
+        if c == 'g': out.append('x' if d in ('e', 'i') else 'g'); i += 1; continue
+        if c == 'x': out += ['k', 's']; i += 1; continue
+        if c == 'h': i += 1; continue
+        out.append({'z': 's', 'j': 'x', 'v': 'b', 'ñ': 'ɲ', 'ü': 'u'}.get(c, c)); i += 1
     return out
+
+
+def esperados(frase):
+    """a frase inteira em sons esperados"""
+    return [s for w in palavras(frase) for s in sons(w)]
 
 
 def _custo(a, b):
@@ -38,22 +46,28 @@ def _custo(a, b):
     return 0.3 if any(a in g and b in g for g in PARECE) or (a == 'tʃ' and b in ('tʃ', 'ʃ')) else 1.0
 
 
-def conta(frase, fon):
-    """(quantos ll/y, quantos saíram sh, quantos saíram y/lh/dj) — alinhando o esperado com o que o ouvido escreveu"""
-    E, O = esperados(frase), fon.split(); n, m = len(E), len(O); G = 0.7
+def alinha(E, O):
+    """os pares (som esperado i, som ouvido j) que se casam — o mesmo alinhamento para o "sh" e para a entonação (a hora de cada som)"""
+    n, m = len(E), len(O); G = 0.7
     D = [[0.0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1): D[i][0] = i * G
     for j in range(1, m + 1): D[0][j] = j * G
     for i in range(1, n + 1):
         for j in range(1, m + 1):
             D[i][j] = min(D[i - 1][j - 1] + _custo(E[i - 1], O[j - 1]), D[i - 1][j] + G, D[i][j - 1] + G)
-    i, j, sh, nao = n, m, 0, 0
+    i, j, par = n, m, []
     while i > 0 and j > 0:
-        if D[i][j] == D[i - 1][j - 1] + _custo(E[i - 1], O[j - 1]):
-            if E[i - 1] == 'Y': sh += O[j - 1] in SH; nao += O[j - 1] in NAO
-            i, j = i - 1, j - 1
+        if D[i][j] == D[i - 1][j - 1] + _custo(E[i - 1], O[j - 1]): par.append((i - 1, j - 1)); i, j = i - 1, j - 1
         elif D[i][j] == D[i - 1][j] + G: i -= 1
         else: j -= 1
+    return par[::-1]
+
+
+def conta(frase, fon):
+    """(quantos ll/y, quantos saíram sh, quantos saíram y/lh/dj) — alinhando o esperado com o que o ouvido escreveu"""
+    E, O = esperados(frase), fon.split(); sh = nao = 0
+    for i, j in alinha(E, O):
+        if E[i] == 'Y': sh += O[j] in SH; nao += O[j] in NAO
     return E.count('Y'), sh, nao
 
 

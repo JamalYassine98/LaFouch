@@ -1,0 +1,87 @@
+# O OUVIDO DA MELODIA da régua (parte 3, entonação) — as peças num lugar só, usadas pelos passos (entonacao_passo1/2.py):
+#   limpa(f)            o tom que voz humana pode ter (o estalo de 400 Hz, dono 07/12)
+#   tom(a, sr)          o tom (praat) já limpo, de 10 em 10 ms
+#   silaba_forte(w)     qual vogal da palavra é a forte (regra fixa do espanhol)
+#   horas(a)            o ouvido de sons com a HORA de cada som (o mesmo do "sh": wav2vec2 xlsr-53 espeak)
+#   nucleo(frase, a)    a hora em que começa a última sílaba forte da frase (onde mora a melodia)
+import re, unicodedata
+import numpy as np, parselmouth
+import sheismo_exame as sx
+
+VOGAIS, FORTES = 'aeiouáéíóú', 'aeoáéíóú'
+
+
+def limpa(fp):
+    """fica só o pedaço com voz de ≥ 40 ms seguidos e dentro de uma oitava da nota do meio da própria fala (no áudio 3, "Tome el gatillo
+    un poco fuerte.", o medidor pegou 400 Hz num estalo do "te" de uma voz de 105 Hz; o dono ouviu: "não sobe")"""
+    f = fp.copy(); v = f > 0
+    if v.sum() < 5: return f
+    med = np.median(f[v]); f[v & (np.abs(12 * np.log2(np.where(v, f, 1) / med)) > 12)] = 0
+    i = 0
+    while i < len(f):
+        if f[i] > 0:
+            j = i
+            while j < len(f) and f[j] > 0: j += 1
+            if j - i < 4: f[i:j] = 0
+            i = j
+        else: i += 1
+    return f
+
+
+def tom(a, sr=16000):
+    p = parselmouth.Sound(a.astype(np.float64), sr).to_pitch(time_step=0.01, pitch_floor=70, pitch_ceiling=450)
+    return p.xs(), limpa(p.selected_array['frequency'])
+
+
+def silaba_forte(w):
+    """(nº de núcleos, qual núcleo é o forte, contando do começo) — o acento gráfico manda; sem ele: termina em vogal, n ou s = a
+    penúltima; senão a última. Núcleo = grupo de vogais (duas fortes juntas, como "ea", são dois)."""
+    nuc = []
+    for i, c in enumerate(w):
+        if c not in VOGAIS: continue
+        if nuc and nuc[-1][1] == i - 1 and not (w[i - 1] in FORTES and c in FORTES): nuc[-1] = (nuc[-1][0] + c, i)
+        else: nuc.append((c, i))
+    nuc = [n for n, _ in nuc]
+    if not nuc: return 0, -1
+    for k, n in enumerate(nuc):
+        if re.search('[áéíóú]', n): return len(nuc), k
+    if len(nuc) == 1: return 1, 0
+    return len(nuc), (len(nuc) - 2 if w[-1] in 'aeiouns' else len(nuc) - 1)
+
+
+_M = {}
+
+
+def horas(a, sr=16000):
+    """[(som, hora em segundos)] — o ouvido de sons, com a hora em que cada som começa (cada passo do modelo = 20 ms)"""
+    import torch
+    from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+    if not _M:
+        torch.set_num_threads(2); n = 'facebook/wav2vec2-xlsr-53-espeak-cv-ft'
+        _M['p'] = Wav2Vec2Processor.from_pretrained(n); _M['m'] = Wav2Vec2ForCTC.from_pretrained(n).eval()
+    p, m = _M['p'], _M['m']
+    with torch.no_grad(): ids = m(p(a, sampling_rate=sr, return_tensors='pt').input_values).logits.argmax(-1)[0].tolist()
+    passo = len(a) / sr / len(ids); out = []; antes = None
+    for k, i in enumerate(ids):
+        if i != antes and i != p.tokenizer.pad_token_id: out.append((p.tokenizer.convert_ids_to_tokens(i), k * passo))
+        antes = i
+    return out
+
+
+def nucleo(frase, a, sr=16000):
+    """a hora em que começa a vogal forte da ÚLTIMA palavra (None se o alinhamento não achou)"""
+    ws = sx.palavras(frase)
+    if not ws: return None
+    ult = ws[-1]; n, k = silaba_forte(ult)
+    if k < 0: return None
+    S = sx.sons(ult); vog = [i for i, s in enumerate(S) if s in 'aeiou']   # as vogais da última palavra nos sons esperados
+    grupos = []                                                             # vogais seguidas = um núcleo
+    for i in vog:
+        if grupos and grupos[-1][-1] == i - 1 and not (S[i - 1] in 'aeo' and S[i] in 'aeo'): grupos[-1].append(i)
+        else: grupos.append([i])
+    if k >= len(grupos): return None
+    E = sx.esperados(frase); inicio = len(E) - len(S); alvo = inicio + grupos[k][0]
+    H = horas(a, sr); O = [s for s, _ in H]
+    for i, j in sx.alinha(E, O):
+        if i == alvo: return H[j][1]
+    return None
