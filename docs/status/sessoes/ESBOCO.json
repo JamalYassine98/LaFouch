@@ -1,10 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "Escola da voz (aprovada 07/12): matérias identidade+limpo primeiro",
+ "agora": "Escola da voz: pronúncia por palavra (nativos) + livros da entonação",
  "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md",
-  "docs/MEMORIA-PROJETO.md",
-  "docs/FALTA-APROVAR-15-11.md"
+  "work/esbocos/voz-qualidade/"
  ],
  "ultimas": [
   {
