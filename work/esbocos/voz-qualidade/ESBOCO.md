@@ -278,3 +278,9 @@ decide: 10 falas às cegas (5 perguntas + 5 afirmações) para o ouvido do dono 
 | dúvida da régua vira pergunta ao dono | o caderno da Stella + as pendências do bom dia | NOVO só o caminho (a dúvida entra nas pendências, poucas por vez); a resposta vai para o mesmo caderno |
 | identidade pela família de falas aprovadas | regua/confere.py "semelhança com a voz aprovada" (com 1 áudio) e a ficha_voz.json de cada robô | MELHORA: a semelhança passa a ser com a família aprovada pelo dono |
 | matéria 7, o jeito de falar | ficha_voz.json: tom médio, faixa de velocidade, energia ESCRITOS À MÃO ("Argus grave e calmo; Lulinet e Laulinet mais leves e rápidas") | MELHORA: os números saem da família que o dono escolheu de ouvido (aprendidos), não escritos à mão |
+ENTONAÇÃO NA ESCOLA · espanhol (07/12; 9.362 falas de 2.082 pessoas): prova em pessoas nunca ouvidas 67% (acaso 33%); com certeza
+≥ 0,8 responde 20% e acerta 88% (afirma 92%, pergunta 90%, exclamação 37%). No ARGUS, às cegas (sem saber o que o dono ouviu): só a D
+("¿Buenos días?" 10) com certeza — "pergunta 0,98" (o dono: "quase perfeito, mas ainda soa como afirmação"); E, F, C, a 12 e a 8:
+todas em dúvida (≤ 0,58), e as frases curtas puxam para "exclamação" — CAUSA provável: nos livros as "!" são frases CURTAS ("¡Hola!"),
+então ela aprendeu "curta = exclamação" (o tamanho, não a melodia). Ainda NÃO passou. Remédios (escola): comparar com livros do mesmo
+tamanho (frases curtas com frases curtas) e livros de LEITORES QUE ATUAM; e o teste às cegas do dono (10 falas) diz se o livro é fraco.
