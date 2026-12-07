@@ -48,12 +48,15 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
   precisa dizer na conversa da ESBOCO "pode acessar D:\Stella").
 
 ## O que está ABERTO (o próximo passo)
-0. **PRIORIDADE DO DONO (04:40–04:47): "é apenas um Argus" + "Stella é a colmeia, mora na NUVEM, o PC potencializa; o cérebro é dela".**
-   Feito: vigia.atende (Reunião e escritório), cerebro/memoria.py (memória da Stella por robô). FAZENDO: work/esbocos/stella-cerebro-nuvem
-   — cerebro/guarda.py (uma porta de guardar; casa = Firestore teste com o crachá do robô; cópia no PC sem internet; sobe o que já está no
-   PC) e aprende.py + memoria.py passam a usá-la. NUVEM tem o recado das regras (stellaAprendizado ampliada + stellaMemoria). Sem isso o
-   Argus da nuvem (B8, central/lugar.py) nasce sem lições nem memória. LIÇÃO DESTA CONVERSA: na mesa, RESPONDER PRIMEIRO ("ouvi, fazendo")
-   e depois trabalhar; e lembrar sempre: a Stella MORA na nuvem e fica mais forte com o PC; PC desligado = mais fraca, mas trabalhando (dono 04:48 — nunca "PC primeiro, nuvem de reserva").
+0. **PRIORIDADE DO DONO: UMA STELLA SÓ** (04:40–05:04: "é apenas um Argus"; "Stella é a colmeia, MORA na nuvem e fica mais forte com o PC; PC
+   desligado = mais fraca, mas trabalhando"; "o cérebro é dela"; "eu DEI as chaves do Groq e do Claude para a Stella nuvem, vocês não
+   fizeram o trabalho"; "estuda a Stella antes de emendar"). Estudo: work/esbocos/stella-cerebro-nuvem/ESTUDO.md. A TRAVA:
+   work/stella/provas/prova_uma_stella.py — hoje 7/12; só está certo com 12/12. Feito (main): vigia.atende (um atendimento), central/quem.py
+   (regra única "para quem é", dentro da casa da Stella), cerebro/memoria.py e cerebro/guarda.py (o cérebro mora na nuvem
+   stellaAprendizado/stellaMemoria; cópia na máquina; prova_cerebro_nuvem 7/7). FALTA (recados à NUVEM): ligar as chaves (cofre) ao
+   trabalho stella-mesa; regras stellaAprendizado/stellaMemoria (qualquer crachá da Stella); saber do projeto na nuvem (docs/retratos);
+   escritório atendido pela nuvem (stellamesa.js só faz sala_entra). PC: explicar a demora de ~2,5 min do Argus (04:58:59→05:01:43).
+   LIÇÕES DESTA CONVERSA: responder primeiro na mesa; nunca afirmar causa sem prova (errei 2× hoje); testar de verdade antes.
 1. **Escritório do Argus (dono 04:22 "a sala está toda bugada"; "Sim" 04:29 para esboçar):** vistos no celular v667: (3) olhos vazios e
    "Em repouso" com ele trabalhando na Reunião; (4) 8 pontinhos para 3 olhos; (5) "fora do ar" na Mesa da Stella; (6) ao rolar, topo
    "‹ Argus" colado na faixa TESTE. (1) tela encolhe/metade preta e (2) resposta cobre Pendências foram vistos COM O TECLADO ABERTO —
