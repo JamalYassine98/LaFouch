@@ -1,0 +1,31 @@
+{
+ "modelo": "facebook/wav2vec2-xls-r-300m",
+ "falas_por_pessoa": 6,
+ "pessoas_por_lado": 25,
+ "treino_pessoas": 17,
+ "exame_pessoas": 8,
+ "camadas": {
+  "camada 6": {
+   "acerto_por_frase": 0.7867,
+   "acerto_por_pessoa": 0.8125
+  },
+  "camada 9": {
+   "acerto_por_frase": 0.8267,
+   "acerto_por_pessoa": 0.8125
+  },
+  "camada 12": {
+   "acerto_por_frase": 0.8,
+   "acerto_por_pessoa": 0.875
+  },
+  "camada 15": {
+   "acerto_por_frase": 0.72,
+   "acerto_por_pessoa": 0.6875
+  },
+  "camada 18": {
+   "acerto_por_frase": 0.7333,
+   "acerto_por_pessoa": 0.8125
+  }
+ },
+ "melhor": "camada 9",
+ "passou_99": false
+}
