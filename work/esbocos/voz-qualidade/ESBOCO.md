@@ -366,3 +366,12 @@ o E do Argus). PROVA (cada frase tirada do estudo): 23 de 28 (82%). Acertou o qu
 medida: "Eres Javier." e "vale". O ARGUS às cegas: C afirma 0,72 · D pergunta 0,82 · F afirma 0,50 / pergunta 0,41 (não exclamação, como
 o dono ouviu) · "¿Dónde está el Argus?" afirma 0,67. PRÓXIMO (dono: "depois aumenta"): mais pedaços no gabarito — perguntas que
 descem, bons professores do livro (os 17), afirmações que sobem antes de vírgula — e ela estuda de novo.
+A PROVA DIFÍCIL (dono 07/12 noite: "dificultar: a MESMA frase com entonações diferentes"; medir/prova_dificil.py):
+- O TRIO "Hace calor" (. ? !, a mesma frase, a mesma voz; ela estudou o gabarito SEM ele): acertou as 3 versões em 8 de 8 trios.
+- O EXERCÍCIO DO JORGE (10 frases que ela nunca estudou; licença sem obra derivada = só prova; o número da frase é dito em INGLÊS no
+  áudio e ficou fora): 7 de 10 — todas as perguntas e afirmações certas; as 3 EXCLAMAÇÕES ("¡Qué mala cara tienes!", "¡Es una pena!",
+  "¡Tienes unas notas buenísimas!") ela chamou de afirmação. A exclamação é o ponto fraco: no gabarito só há o "¡Hace calor!" e as
+  despedidas da cartilha 3 ("¡Hasta luego!") — outro tipo de exclamação. Falta: exclamações de ênfase/emoção (pedido ao PC: cartilha 2;
+  e os bons professores do livro para "!").
+- Obs.: a prova pequena caiu para 20 de 36 porque tirar a cartilha 3 inteira (um diálogo = uma "frase") tira 8 das 10 exclamações do
+  estudo — a prova por frase não serve para um diálogo: tirar por PEDAÇO nesses casos.

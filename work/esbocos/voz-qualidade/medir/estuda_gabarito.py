@@ -20,6 +20,7 @@ def ouvir(ref):
     if k == 'cartilha':
         n, _, i = resto.partition(':'); a = cb.le(os.path.join(cb.CART, n + ('.m4a' if n == '27' else '.mp3')))
         ch = [a[s:e] for s, e in librosa.effects.split(a, top_db=30) if (e - s) / 16000 >= 0.25]
+        if i == 'todo': return librosa.effects.trim(a, top_db=35)[0]   # a aula inteira (um diálogo com várias frases)
         return ch[int(i)] if i else ch[-1]   # sem índice: o último pedaço (o 1º é o número da aula)
     pasta = {'cv': '/tmp/cv22/entonacao/es/clips', 'acervo': '/tmp/cv22/acervo/es/clips', 'argus': cb.PROVA_ARGUS}[k]
     a, _ = librosa.load(os.path.join(pasta, resto + ('.wav' if k == 'argus' else '')), sr=16000); return librosa.effects.trim(a, top_db=35)[0]
