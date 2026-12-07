@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | esboço abre dentro do app (pacote, como atualização) | src/97-reuniao-teste.js, src/97-atualiza.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 
 ## Fila
@@ -264,6 +263,7 @@
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
+- **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
 - **voz-motor-quente** — PARADO pelo dono 05/12 07:20 (voz fica para depois); parte 1 no PC: Qwen na placa; falta medir 2 frases
 
 ## Recados esperando
@@ -295,6 +295,9 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 00:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba
+- 07/12 00:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
+- 07/12 00:41 — APP: v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos
 - 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
 - 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
 - 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
@@ -304,10 +307,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 23:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
 - 06/12 22:36 — APP: v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual
 - 06/12 22:27 — APP: v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)
-- 06/12 22:10 — APP: v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO
-- 06/12 21:56 — APP: vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)
 - 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
-- 06/12 20:32 — APP: v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30
 - 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
 - 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
 - 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14

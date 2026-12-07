@@ -1,11 +1,20 @@
 {
  "nome": "APP",
- "agora": "esboço abre dentro do app (pacote, como atualização)",
- "arquivos": [
-  "src/97-reuniao-teste.js",
-  "src/97-atualiza.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796615398.9832847,
+   "r": "v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba"
+  },
+  {
+   "t": 1796615078.915437,
+   "r": "v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11"
+  },
+  {
+   "t": 1796614862.6396668,
+   "r": "v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos"
+  },
   {
    "t": 1796612636.3038347,
    "r": "v664 no Teste (607217e17): mesa sem prazo no app"
@@ -33,18 +42,6 @@
   {
    "t": 1796606822.9365296,
    "r": "v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)"
-  },
-  {
-   "t": 1796605821.9133935,
-   "r": "v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO"
-  },
-  {
-   "t": 1796604975.9001846,
-   "r": "vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)"
-  },
-  {
-   "t": 1796599927.7453277,
-   "r": "v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30"
   }
  ],
  "leu": 1796612468.2499123
