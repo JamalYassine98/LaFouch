@@ -1,0 +1,198 @@
+[
+ {
+  "arquivo": "br1-01.wav",
+  "fonte": "common_voice_pt_37423627.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-02.wav",
+  "fonte": "common_voice_pt_37423604.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-03.wav",
+  "fonte": "common_voice_pt_37423626.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-04.wav",
+  "fonte": "common_voice_pt_37423671.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-05.wav",
+  "fonte": "common_voice_pt_37423557.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-06.wav",
+  "fonte": "common_voice_pt_37423624.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-07.wav",
+  "fonte": "common_voice_pt_37423556.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "br1-08.wav",
+  "fonte": "common_voice_pt_37423667.mp3",
+  "quem": "br1",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "limpa6-01.wav",
+  "fonte": "common_voice_es_20882496.mp3",
+  "quem": "limpa6",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "limpa6-02.wav",
+  "fonte": "common_voice_es_20882508.mp3",
+  "quem": "limpa6",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "limpa6-03.wav",
+  "fonte": "common_voice_es_20882498.mp3",
+  "quem": "limpa6",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "limpa6-04.wav",
+  "fonte": "common_voice_es_20882504.mp3",
+  "quem": "limpa6",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "limpa6-05.wav",
+  "fonte": "common_voice_es_20882505.mp3",
+  "quem": "limpa6",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "limpa6-06.wav",
+  "fonte": "common_voice_es_20882510.mp3",
+  "quem": "limpa6",
+  "licenca": "Common Voice CC0"
+ },
+ {
+  "arquivo": "camara-01.wav",
+  "fonte": "20261127-ap-data-novemro-azul.mp3",
+  "de_s": 36,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-02.wav",
+  "fonte": "20261127-kn-cdhmir-maria-penha-homoafetivos-pl-891-25.mp3",
+  "de_s": 36,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-03.wav",
+  "fonte": "20261130-ap-atendimento-virtual-mulheres-pl-1292-26.mp3",
+  "de_s": 42,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-04.wav",
+  "fonte": "20261130-mt-repercussao-eunicio-oliveira.mp3",
+  "de_s": 84,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-05.wav",
+  "fonte": "20261201-ap-prevencao-endometriose-pl-2403-25.mp3",
+  "de_s": 36,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-06.wav",
+  "fonte": "20261201-lx-velorio-motta.mp3",
+  "de_s": 36,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-07.wav",
+  "fonte": "20261202-ap-remicao-trabalho-domestico-pl-1028-24.mp3",
+  "de_s": 30,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-08.wav",
+  "fonte": "20261202-av-plenario-bioconomia.mp3",
+  "de_s": 30,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-09.wav",
+  "fonte": "20261202-av-plenario-transporte-no-enem.mp3",
+  "de_s": 42,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-10.wav",
+  "fonte": "20261202-ia-cp-ccti-conteudo-politico-eleitoral.mp3",
+  "de_s": 66,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-11.wav",
+  "fonte": "20261202-jc-ce-maioridade-penal.mp3",
+  "de_s": 108,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-12.wav",
+  "fonte": "20261202-ml-plenario-cancer-minha-casa-minha-vida.mp3",
+  "de_s": 36,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-13.wav",
+  "fonte": "20261202-ml-plenario-inovacao-tecnologica.mp3",
+  "de_s": 30,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-14.wav",
+  "fonte": "20261202-sm-votacao-setorias-loa-27.mp3",
+  "de_s": 138,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-15.wav",
+  "fonte": "20261203-av-plenario-bigtechs-cade.mp3",
+  "de_s": 30,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ },
+ {
+  "arquivo": "camara-16.wav",
+  "fonte": "20261203-jc-capadr-cme-cvt-desabastecimento-oleo-diesel.mp3",
+  "de_s": 48,
+  "quem": "camara",
+  "licenca": "CC BY — Rádio Câmara / Câmara dos Deputados"
+ }
+]
