@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796652254.821984,
+   "r": "cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)"
+  },
+  {
    "t": 1796615722.5593543,
    "r": "escuta: a regra nova já estava feita por outra sessão (525bd9358); minha cópia desfeita, nada mudado"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796509528.9602177,
    "r": "Campainha da Mesa: navegador do Argus montado (perfil D:\\Stella\\robos\\argus\\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos"
-  },
-  {
-   "t": 1796495685.72077,
-   "r": "Stella nas 4 fotos de novo: Groq 4/4 respondeu (9 achados); PC 0/4 por tempo (qwen3 pensa 1000+ tokens a 11,5 t/s, só 25/37 camadas na placa) — causa provada, recado à ESBOCO; código não mexido"
   }
  ],
  "leu": 1796652133.22307
