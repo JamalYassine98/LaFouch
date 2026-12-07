@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796660767.4108167,
+   "r": "relatório dos problemas do Argus enviado à ESBOCO"
+  },
+  {
    "t": 1796660736.5071201,
    "r": "proposta do dono (conferência vira exercício) passada à ESBOCO"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796610591.349041,
    "r": "Mesa 977556: Stella religada 22:32, 23:09, 23:20 e 23:28 (mains da ESBOCO); achei o Groq fechado o dia por recusa do minuto (3 pedidos só) e reabri o caderno; achei a trava do toque do Argus (alvo já citado no chat) — ESBOCO consertou em 0c3c8d426"
-  },
-  {
-   "t": 1796594475.4001582,
-   "r": "Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada."
   }
  ],
  "leu": 1796660115.2294564
