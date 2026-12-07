@@ -219,3 +219,6 @@ fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natu
 - O METAL APRENDIDO (medir/limpo_metal.py, como o sotaque: XLS-R + separador, 80 pessoas nos livros, 40 OUTRAS na prova): 70 de 80
   certas, 0 erro, 10 dúvida (a conta pensada pegava 3 de 30). Controle: o RUÍDO foi chamado de metal 10 de 40 (estalo 0, corte 0,
   estouro 1) — ela aprendeu "sujo", não "metal". Conserto da escola: mostrar nos livros também o que NÃO é metal (--com-outros).
+- COM O QUE NÃO É METAL nos livros (--com-outros): prova 71 de 80 certas, 0 erro, 9 dúvida; CONTROLE: ruído, estalo, corte e estouro
+  chamados de metal 0 de 40 cada (era o ruído 10 de 40). O metal vale. Falta: chiado e estalo com LIVROS LIMPOS e o "soar humano"
+  (UTMOS) — os dois no PC.
