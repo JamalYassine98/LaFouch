@@ -381,3 +381,8 @@ pedaços (os melhores, cada um com a própria afirmação). Gabarito: 55 pedaço
 Resultado: o TRIO 8 de 8 · o EXERCÍCIO DO JORGE 8 de 10 (a 1ª exclamação certa: "¡Tienes unas notas buenísimas!") · a prova do gabarito
 39 de 55 (71% — com mais casos difíceis; a confusão maior: afirmação ↔ exclamação). O Argus: C afirma 0,81 · D pergunta 0,91 · F afirma
 0,60 (não exclamação, como o dono ouviu). Falta exclamação de verdade no gabarito — esperando a cartilha 2 do PC.
+AS DUAS AULAS (dono 07/12 noite: "ela precisa ter DUAS aulas, português e espanhol"; e, corrigindo o meu cuidado de separá-las: "é por
+isso que ela tem que estudar as duas línguas — para saber exatamente DIFERENCIAR o português do espanhol"): as duas línguas na MESMA
+escola, lado a lado, como o sotaque aprendeu Brasil × Portugal. O contraste entre as línguas é aula: "a pergunta em espanhol soa assim, em
+português assim". Serve para pegar o VAZAMENTO (o português no espanhol do Argus — o "díaX", o "buenʊs", a pergunta com melodia
+brasileira — e o espanhol nos robôs que falam português). Professor de português: pedido ao PC (o "Tá Falado", UT Austin/COERLL).
