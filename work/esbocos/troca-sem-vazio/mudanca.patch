@@ -1,0 +1,24 @@
+diff --git a/www/style.css b/www/style.css
+index 07f715972..463252f8b 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -786,8 +786,8 @@ button:not(:disabled):active.go,.go:not(:disabled):active{box-shadow:0 0 0 6px #
+ .chip{transition:background-color .15s,border-color .15s,color .15s,transform .12s}
+ .chip:active{transform:scale(.95)}
+ /* ===== Transições direcionais entre seções ===== */
+-@keyframes slideInL{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+-@keyframes slideInR{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
++@keyframes slideInL{from{transform:translateX(30px)}to{transform:none}}
++@keyframes slideInR{from{transform:translateX(-30px)}to{transform:none}}
+ .slideL,.view.lxIr,.view.slideL.enter,.view.lxIr.enter{animation:slideInL .36s cubic-bezier(.16,1,.3,1)}
+ .slideR,.view.lxVolta,.view.slideR.enter,.view.lxVolta.enter{animation:slideInR .36s cubic-bezier(.16,1,.3,1)}
+ @media (prefers-reduced-motion:reduce){.slideL,.slideR,.view.lxIr,.view.lxVolta{animation:none}}
+@@ -2100,7 +2100,7 @@ html.mlOn #lockScr{z-index:2147483600}
+ .view #btnAdd,.view .gBtn{transition:transform .08s ease-out,background-color .08s ease-out!important}
+ .view #btnAdd:active,.view .gBtn:active{transform:scale(.96)!important;background:color-mix(in srgb,currentColor 12%,transparent)!important}
+ /* movimento: 1 só ao abrir a tela (0,2 s); fila curta nos atalhos do Início */
+-@keyframes lfEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
++@keyframes lfEntra{from{transform:translateY(6px)}to{transform:none}}
+ .view.enter{animation:lfEntra .2s cubic-bezier(.2,.8,.2,1)}
+ .cascata .tl,.cascata .hero{animation-duration:.24s}
+ @media (prefers-reduced-motion:reduce){.view.enter{animation:none}.view #btnAdd:active,.view .gBtn:active{transform:none!important}}
