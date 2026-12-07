@@ -69,13 +69,24 @@ def _palavras(t):
     return re.findall(r'[\wç]+', unicodedata.normalize('NFC', (t or '').lower()))
 
 
+def _vocativo(texto):
+    """com quem o dono FALA: o nome que abre a frase ("Argus, abre…", "Esboço também…") ou que a fecha ("…, Argus?"). Um nome no
+    MEIO da frase é só uma menção ("Percebe que o Argus não tem tela?" é para quem estava falando, não para o Argus)."""
+    import re, unicodedata
+    t = unicodedata.normalize('NFC', (texto or '').lower())
+    partes = [p for p in re.split(r'[,:;!?.\-–—]', t) if p.strip()]
+    if not partes: return set()
+    ab = re.findall(r'[\wç]+', partes[0])[:2]; fe = re.findall(r'[\wç]+', partes[-1]) if len(partes) > 1 else []
+    ult = re.findall(r'[\wç]+', partes[-1])[-1:]   # "…mensagens, claude?" ou "…mensagens claude?": a última palavra chama
+    return {w for w in ab + (fe if len(fe) <= 2 else []) + ult if w in OUTROS or w == 'argus'}
+
+
 def para_mim(texto, historico=()):
-    """PARA QUEM É (dono 06/12 18:29 e 20:00): com nome, é de quem foi chamado; SEM nome, é de quem estava falando com o dono — a última
-    voz da mesa antes dela (o dono respondeu "Tudo bem, faz o conserto" à ESBOCO e o Argus respondeu: não era para ele)."""
-    lista = _palavras(texto); pal = set(lista)
-    if lista and lista[0] in OUTROS: return False   # começa chamando outro ("Esboço, olha o Argus") = é para esse outro
-    if 'argus' in pal: return True
-    if any(o in pal for o in OUTROS): return False
+    """PARA QUEM É (dono 06/12 18:29, 20:00 e 22:22): se o dono chama alguém pelo nome (abrindo ou fechando a frase), é desse;
+    sem chamar ninguém, é de quem estava falando com ele — a última voz da mesa antes dela."""
+    v = _vocativo(texto)
+    if 'argus' in v: return True
+    if v: return False
     antes = [m for m in historico if m.get('de') != 'dono' and m.get('texto')]
     return not antes or (antes[-1].get('sessao') or '').upper() == 'ARGUS'
 
