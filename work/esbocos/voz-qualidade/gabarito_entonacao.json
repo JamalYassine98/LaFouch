@@ -2564,7 +2564,8 @@
      "tom está lá",
      "pergunta"
     ]
-   ]
+   ],
+   "ouvido_do_dono": "pergunta (dono: \"é pergunta\")"
   },
   {
    "fonte": "professor (Tatoeba, Ricardo14)",
@@ -2707,7 +2708,8 @@
      "tu és honesto",
      "afirma"
     ]
-   ]
+   ],
+   "ouvido_do_dono": "afirmação (dono)"
   },
   {
    "fonte": "professor (Tatoeba, Lemmy)",
@@ -2759,7 +2761,8 @@
      "são canadenses",
      "afirma"
     ]
-   ]
+   ],
+   "ouvido_do_dono": "afirmação (dono)"
   },
   {
    "fonte": "professor (Tatoeba, Ricardo14)",
@@ -2824,7 +2827,9 @@
      "você é honesta",
      "pergunta"
     ]
-   ]
+   ],
+   "ouvido_do_dono": "pergunta (dono: \"até eu duvidei, parecia afirmação, mas depois de analisar é pergunta — super difícil\")",
+   "dificil": true
   },
   {
    "fonte": "professor (Tatoeba, Lemmy)",

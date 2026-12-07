@@ -411,3 +411,7 @@ A ESCOLA COM A CARTILHA 2 (07/12 noite; o gabarito: 245 pedaços — espanhol 18
 - Os erros do português são frases curtas de leitura ("Tom está lá?", "Você é honesta?" → afirmação): pode ser o leitor que leu sem
   melodia (o gabarito) — o OUVIDO DO DONO (nativo do português) decide alguns; o que ele corrigir, ajusta-se o gabarito.
 - O Argus: C afirma 0,83 · D pergunta 0,98 · F afirma 0,63 (não exclamação, como o dono ouviu).
+- O OUVIDO DO DONO nas 4 do português: "Tom está lá?" pergunta · "Você é honesta?" pergunta ("até eu duvidei… super difícil") ·
+  "Tu és honesto." afirmação · "São canadenses." afirmação → o GABARITO estava certo nas 4; quem errou foi ELA (precisa estudar mais o
+  português, não ajustar o gabarito). A "Você é honesta?" fica marcada DIFÍCIL: nela o certo da régua é a "dúvida", não o chute.
+  Confirmações anotadas no gabarito (campo ouvido_do_dono).
