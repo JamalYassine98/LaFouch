@@ -5,11 +5,17 @@
 # Quem COMEÇA é quem olha (o celular, com a Reunião ou a visita aberta): ele deixa a OFERTA em salas/{c}/videoPede/{QUEM}; o
 # Transmissor responde em salas/{c}/videoResp/{QUEM} (o mesmo id). Sem ninguém olhando, a câmera do Chrome fica DESLIGADA (não pesa
 # no PC nem nos outros robôs). O vídeo não passa pela nuvem — só a apresentação (a oferta e a resposta, uma vez).
-import json, time
+import base64, glob, json, os, time
 
 STUN = [{'urls': 'stun:stun.l.google.com:19302'}]
 QPS = 15             # quadros por segundo do vídeo
 TAXA = 2_500_000     # bits por segundo no máximo (nítido para texto pequeno)
+# O OLHO DAS SESSÕES (dono 06/12 23:07: "tela a cada 15 segundos é extremamente ineficiente… você precisa de um vídeo também"). As
+# sessões moram na nuvem, onde o WebRTC não passa (sem UDP); mas elas leem a pasta do PC. Então o MESMO filme vai, quadro a quadro,
+# para a pasta central/sala/olho/<quem>/ (cada quadro = uma mudança na tela, com a hora no nome) enquanto uma sessão olha — ela
+# deixa o arquivo "quer" e o renova; sem renovar em 30 s, para. Só no disco do PC: nada passa pela nuvem.
+OLHO_GUARDA = 400    # os últimos quadros (os mais velhos saem)
+OLHO_VALE = 30       # segundos que um "quer" vale
 JS = """
 window.vsIni = (w, h, qps, stun) => {
   const c = document.createElement('canvas'); c.width = w; c.height = h; document.body.appendChild(c);
@@ -47,8 +53,10 @@ class SinalSala:
 
 class Transmissor:
     """Para UM aparelho (a aba pg do app, no contexto ctx). volta() a cada ~1 s: responde pedido novo; liga/desliga a filmagem."""
-    def __init__(self, ctx, pg, sinal, w, h, dpr=2, log=print):
+    def __init__(self, ctx, pg, sinal, w, h, dpr=2, log=print, olho=None, agora=time.time):
         self.pg, self.sinal, self.log, self.visto, self.filmando = pg, sinal, log, None, False
+        self.olho, self.agora, self.gravando = olho, agora, False
+        if olho: os.makedirs(olho, exist_ok=True)
         self.w, self.h, self.dpr, self.quadros = w, h, dpr, 0
         self.tx = ctx.new_page(); self.tx.evaluate(JS); self.tx.evaluate('([w,h,q,s])=>vsIni(w,h,q,s)', [w * dpr, h * dpr, QPS, STUN])
         self.cdp = ctx.new_cdp_session(pg); self.cdp.on('Page.screencastFrame', self._quadro)
@@ -58,6 +66,18 @@ class Transmissor:
             self.cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
             self.tx.evaluate('b=>vsQuadro(b)', e['data']); self.quadros += 1
         except Exception: pass
+        if self.gravando: self._grava(e['data'])
+
+    def _grava(self, b64):
+        try:
+            open(os.path.join(self.olho, '%d.jpg' % int(self.agora() * 1000)), 'wb').write(base64.b64decode(b64))
+            q = sorted(glob.glob(os.path.join(self.olho, '[0-9]*.jpg')))
+            for f in q[:-OLHO_GUARDA]: os.remove(f)
+        except OSError: pass
+
+    def sessao_olhando(self):
+        try: return self.agora() - os.path.getmtime(os.path.join(self.olho, 'quer')) < OLHO_VALE
+        except (OSError, TypeError): return False
 
     def _filma(self, sim):
         if sim == self.filmando: return
@@ -73,7 +93,9 @@ class Transmissor:
             self.visto = p['id']
             try: self.sinal.responde(p['id'], self.tx.evaluate('([o,t,i])=>vsResponde(o,t,i)', [p['oferta'], TAXA, p['id']]))
             except Exception as e: self.log('vídeo: não deu para responder (%s)' % str(e)[:120])
-        self._filma(bool(self.tx.evaluate('()=>vsOlhando()')))
+        g = bool(self.olho) and self.sessao_olhando()
+        if g != self.gravando: self.gravando = g; self.log('olho: %s' % ('uma sessão está olhando — gravando os quadros' if g else 'nenhuma sessão olhando'))
+        self._filma(bool(self.tx.evaluate('()=>vsOlhando()')) or g)
 
     def fecha(self):
         try: self._filma(False); self.tx.evaluate('()=>vsFecha()'); self.tx.close()
