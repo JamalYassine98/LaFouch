@@ -1,7 +1,9 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "escuta acorda só a sessão chamada (nova regra do dono 07/12 00:53)",
+ "arquivos": [
+  "tools/mesa.py"
+ ],
  "ultimas": [
   {
    "t": 1796610591.349041,
@@ -44,5 +46,5 @@
    "r": "Stella nas fotos: 0/8 respostas — Ollama sem contexto (4096 < 4246 tokens, falta num_ctx) e Groq 403 1010 (Cloudflare barra o User-Agent do Python); causas provadas, código não mexido"
   }
  ],
- "leu": 1796609025.1987357
+ "leu": 1796615683.7062216
 }
