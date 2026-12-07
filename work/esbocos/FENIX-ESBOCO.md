@@ -58,7 +58,7 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
     às cegas de 10 falas com o dono, chave em /tmp/cv22/cego10.json — NÃO olhar a régua antes da resposta) e es (rodando).
   · CÉREBRO (aprovado, ESPERA a régua): ponto 2 "pensar e conferir = exercício" passo (3) o estudo quieto (ramo esboco/pensa-confere;
     só entra com a prova ≥ 12/12) · a ATA (falta a regra da NUVEM stellaMemoria/atas e a tela da APP, recados dados) · as 7 ideias do
-    cérebro (vereditos e saúde dos degraus na nuvem, lição nova substitui, degrau pela nota da prova, ata vira memória, memória resumida,
+    cérebro (vereditos e saúde dos degraus na nuvem, lição nova APRIMORA a velha — junta o certo, tira só o que se provou errado, degrau pela nota da prova, ata vira memória, memória resumida,
     certeza da resposta) · o ESTUDO AUTOMÁTICO (PC em passos pequenos + a sobra do Groq; pagos nunca) · A STELLA ESTUDA SOZINHA P1–P5
     (6 robôs, sem precisar do sim do dono; Elia = a Bíblia em português, a tradução fica para depois) · B3/R1 (o Argus responde o simples
     pelo status — "Em andamento" no status) · a ideia nova "aprender com as próprias respostas boas" (NÃO aprovada).

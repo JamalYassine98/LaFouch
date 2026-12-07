@@ -36,7 +36,8 @@ Ela sempre guarda DE ONDE tirou (a fonte, o trecho) — sem fonte não vira liç
   · nada muda o jeito dela responder até o dono aprovar (a lição dela nasce PENDENTE, como hoje no B5)
 
 ## 5 · AS TRAVAS (para não aprender errado sozinha)
-  · lição sem fonte não existe · lição que piora a prova cai · lição que contradiz outra substitui a velha (aprovado hoje, item c)
+  · lição sem fonte não existe · lição que piora a prova cai · lição nova APRIMORA a velha (item c; dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): junta o que
+    a velha tinha de certo com o novo e tira SÓ o que se provou errado (com a fonte que prova) — nunca troca a lição inteira às cegas
   · o "Não sei" nunca é premiado (ela não aprende a fugir) · tudo no projeto de TESTE; o oficial nunca é tocado
   · um teto por noite e a cota do Groq com folga para a conversa do dia · o registro de cada estudo (o que perguntou, onde achou, o
     que concluiu) fica no cérebro para o dono ou uma sessão conferir
