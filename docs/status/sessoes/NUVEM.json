@@ -1,14 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Stella por dentro: cérebro, chaves, escritório, saber",
- "arquivos": [
-  "tools/regras-teste.py",
-  "functions/stellamesa.js",
-  "work/stella/central/lugar.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/nuvem/sobe.sh"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796622348.3865082,
+   "r": "UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa."
+  },
   {
    "t": 1796612307.755445,
    "r": "mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)"
@@ -44,10 +42,6 @@
   {
    "t": 1796530586.3846354,
    "r": "Publicado no lafouch-teste: B2 (Realtime Database + presença), B8 (argusMesa), livro das cotas, stellaPendencias, gravador (relatórios oficial + soma); consertado o relatório que era sempre recusado"
-  },
-  {
-   "t": 1796527010.7391908,
-   "r": "B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas"
   }
  ],
  "leu": 1796620054.6069057
