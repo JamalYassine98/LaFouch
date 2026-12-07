@@ -87,7 +87,10 @@ def _vocativo(texto):
     if not partes: return set()
     ab = re.findall(r'[\wç]+', partes[0])[:2]; fe = re.findall(r'[\wç]+', partes[-1]) if len(partes) > 1 else []
     ult = re.findall(r'[\wç]+', partes[-1])[-1:]   # "…mensagens, claude?" ou "…mensagens claude?": a última palavra chama
-    return {w for w in ab + (fe if len(fe) <= 2 else []) + ult if w in OUTROS or w == 'argus'}
+    nome = lambda ws: {w for w in ws if w in OUTROS or w == 'argus'}
+    # quem ABRE a frase é chamado; o nome do fim só conta sem ninguém no começo (07/12 00:23: "PC, você precisa se atualizar… e sim
+    # o Argus" era para o PC — o Argus do fim era só uma menção, e ele respondeu)
+    return nome(ab) or nome((fe if len(fe) <= 2 else []) + ult)
 
 
 def para_mim(texto, historico=()):
