@@ -1,35 +1,88 @@
-# O EXAME DA PISTA DO "SH" (régua parte 4): por PESSOA, quantos ll/y da frase saíram "sh/zh" puros (ʃ/ʒ sem o "d"/"t" antes) e quantos
-# "dj" (dʒ, o "y" com toque, comum no Paraguai). Compara a pilha "Rioplatense" com o controle (Espanha, México: quase nunca "sh") e
-# olha o gabarito escondido (quem escreveu "Paraguay"/"Argentina"/"Uruguay" no sotaque).
-#   python3 sheismo_exame.py [entrada=/tmp/cv22/sheismo.jsonl]
-import json, re, sys, collections
-E = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/sheismo.jsonl'
-L = [json.loads(l) for l in open(E, encoding='utf-8') if l.strip()]
-P = collections.defaultdict(lambda: {'esp': 0, 'sh': 0, 'dj': 0, 'n': 0, 'sot': '', 'grupo': ''})
-for x in L:
-    s = x['fon'].replace(' ', '')
-    p = P[x['cid']]; p['esp'] += x['esperados']; p['n'] += 1; p['sot'] = x['sotaque']; p['grupo'] = x['grupo']
-    p['sh'] += len(re.findall(r'(?<![td])[ʃʒ]', s)); p['dj'] += s.count('dʒ')
+# O EXAME DA PISTA DO "SH" (régua parte 4). O "sh" só conta ONDE A FRASE TEM ll/y (dono 07/12: "testarmos a melhoria antes de prosseguir"):
+# a frase vira os sons esperados (letra → som do espanhol, ll/y = "Y"), o que o ouvido escreveu é ALINHADO com eles, e cada "Y" diz o que
+# saiu ali: "sh/zh" (ʃ/ʒ = porteño/uruguaio) · "y/lh/dj" (ʝ j ʎ dʒ = não sheísta, o paraguaio) · nada (sumiu). Um "sh" fora de um ll/y
+# (o "s" colado de "mí, sin") não conta mais. Compara a pilha "Rioplatense" com o controle (Espanha, México) e o gabarito escondido.
+#   python3 sheismo_exame.py [entrada=/tmp/cv22/sheismo.jsonl]       ·  import sheismo_exame; sheismo_exame.conta(frase, fon)
+import json, re, sys, collections, unicodedata
+
+SH, NAO = {'ʃ', 'ʒ'}, {'ʝ', 'j', 'ʎ', 'dʒ', 'ɟ', 'i', 'ɪ', 'y'}
+PARECE = [set('bβvw'), set('dðt'), set('gɡɣk'), set('rɾɹ'), {'s', 'θ', 'z', 'ʃ'}, set('eɛəɪ'), set('oɔʊu'), set('aɐɑ'), {'i', 'j', 'ɪ'},
+          {'n', 'ŋ', 'ɲ', 'm'}, {'l', 'ʎ'}, {'x', 'h', 'χ'}]
+
+
+def esperados(frase):
+    """a frase em sons do espanhol (aproximado), com "Y" no lugar de cada ll e y+vogal"""
+    t = ''.join(c for c in unicodedata.normalize('NFD', frase.lower()) if unicodedata.category(c) != 'Mn' or c == '̃')
+    t = unicodedata.normalize('NFC', t); out = []
+    for w in re.findall(r'[a-zñ]+', t):
+        i = 0
+        while i < len(w):
+            c, d = w[i], w[i + 1:i + 2]; e = w[i + 1:i + 3]
+            if c + d == 'll': out.append('Y'); i += 2; continue
+            if c == 'y': out.append('Y' if d and d in 'aeiou' else 'i'); i += 1; continue
+            if c + d == 'ch': out.append('tʃ'); i += 2; continue
+            if c + d == 'rr': out.append('r'); i += 2; continue
+            if c + d == 'qu': out.append('k'); i += 2; continue
+            if c + d == 'gu' and e[1:] in ('e', 'i'): out.append('g'); i += 2; continue
+            if c == 'c': out.append('s' if d in ('e', 'i') else 'k'); i += 1; continue
+            if c == 'g': out.append('x' if d in ('e', 'i') else 'g'); i += 1; continue
+            if c == 'x': out += ['k', 's']; i += 1; continue
+            if c == 'h': i += 1; continue
+            out.append({'z': 's', 'j': 'x', 'v': 'b', 'ñ': 'ɲ', 'ü': 'u'}.get(c, c)); i += 1
+    return out
+
+
+def _custo(a, b):
+    if a == 'Y': return 0.1 if b in SH | NAO else 1.0
+    if a == b: return 0.0
+    return 0.3 if any(a in g and b in g for g in PARECE) or (a == 'tʃ' and b in ('tʃ', 'ʃ')) else 1.0
+
+
+def conta(frase, fon):
+    """(quantos ll/y, quantos saíram sh, quantos saíram y/lh/dj) — alinhando o esperado com o que o ouvido escreveu"""
+    E, O = esperados(frase), fon.split(); n, m = len(E), len(O); G = 0.7
+    D = [[0.0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1): D[i][0] = i * G
+    for j in range(1, m + 1): D[0][j] = j * G
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            D[i][j] = min(D[i - 1][j - 1] + _custo(E[i - 1], O[j - 1]), D[i - 1][j] + G, D[i][j - 1] + G)
+    i, j, sh, nao = n, m, 0, 0
+    while i > 0 and j > 0:
+        if D[i][j] == D[i - 1][j - 1] + _custo(E[i - 1], O[j - 1]):
+            if E[i - 1] == 'Y': sh += O[j - 1] in SH; nao += O[j - 1] in NAO
+            i, j = i - 1, j - 1
+        elif D[i][j] == D[i - 1][j] + G: i -= 1
+        else: j -= 1
+    return E.count('Y'), sh, nao
 
 
 def gab(sot):
-    if re.search('aragua', sot.split(':')[-1] if 'Rioplatense' in sot and ',' not in sot else sot.replace('Rioplatense: Argentina, Uruguay, este de Bolivia, Paraguay', ''), re.I): return 'PY'
     resto = sot.replace('Rioplatense: Argentina, Uruguay, este de Bolivia, Paraguay', '')
+    if re.search('aragua', resto, re.I): return 'PY'
     if re.search('[oó]rdob|atamarc', resto, re.I): return 'AR-interior'
     if re.search('rgentin|ruguay|Paysand|Plata', resto, re.I): return 'AR/UY'
     return None
 
 
-def taxa(p): return p['sh'] / max(p['esp'], 1)
-
-
-por = collections.defaultdict(list)
-for cid, p in P.items(): por[p['grupo']].append(taxa(p))
-print('pessoas · clipes:', len(P), len(L))
-for g, v in sorted(por.items()):
-    v = sorted(v); n = len(v)
-    print('%-6s %4d pessoas · "sh" por ll/y: mediana %.2f · ≥0,5: %d%% · zero: %d%%' % (g, n, v[n // 2], 100 * sum(t >= .5 for t in v) / n, 100 * sum(t == 0 for t in v) / n))
-print('-- o gabarito escondido (quem disse de onde é):')
-for cid, p in sorted(P.items(), key=lambda kv: str(gab(kv[1]['sot']))):
-    g = gab(p['sot'])
-    if g: print('%-12s %s  clipes %2d  ll/y %2d  sh %2d  dj %2d  → %.2f   (%s)' % (g, cid[:8], p['n'], p['esp'], p['sh'], p['dj'], taxa(p), p['sot'][-50:]))
+if __name__ == '__main__':
+    E = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/sheismo.jsonl'
+    L = [json.loads(l) for l in open(E, encoding='utf-8') if l.strip()]
+    P = collections.defaultdict(lambda: {'esp': 0, 'sh': 0, 'nao': 0, 'velho': 0, 'n': 0, 'sot': '', 'grupo': ''})
+    for x in L:
+        y, sh, nao = conta(x['frase'], x['fon']); p = P[x['cid']]
+        p['esp'] += y; p['sh'] += sh; p['nao'] += nao; p['n'] += 1; p['sot'] = x['sotaque']; p['grupo'] = x['grupo']
+        p['velho'] += len(re.findall(r'(?<![td])[ʃʒ]', x['fon'].replace(' ', '')))   # a conta de antes (todo "sh" da fala), só para comparar
+    taxa = lambda p, k='sh': p[k] / max(p['esp'], 1)
+    por = collections.defaultdict(list)
+    for p in P.values(): por[p['grupo']].append(p)
+    print('pessoas · clipes:', len(P), len(L))
+    for g, v in sorted(por.items()):
+        n = len(v); a = sorted(taxa(p) for p in v); b = sorted(taxa(p, 'velho') for p in v)
+        print('%-6s %4d pessoas · AGORA "sh" nos ll/y: mediana %.2f · ≥0,5: %2d%% · zero: %2d%%   | ANTES ≥0,5: %2d%% · zero: %2d%%' % (
+            g, n, a[n // 2], 100 * sum(t >= .5 for t in a) / n, 100 * sum(t == 0 for t in a) / n,
+            100 * sum(t >= .5 for t in b) / n, 100 * sum(t == 0 for t in b) / n))
+    print('-- o gabarito escondido:')
+    for cid, p in sorted(P.items(), key=lambda kv: str(gab(kv[1]['sot']))):
+        g = gab(p['sot'])
+        if g: print('%-12s %s  ll/y %2d  sh %2d  y/lh/dj %2d  → %.2f (antes %.2f)' % (g, cid[:8], p['esp'], p['sh'], p['nao'], taxa(p), taxa(p, 'velho')))

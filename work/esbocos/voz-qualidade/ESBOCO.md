@@ -139,3 +139,7 @@ paraguaio não (ʎ / dʒ). Ouvido de SONS: wav2vec2 xlsr-53 espeak (medir/sheism
 - O ARGUS (argus.wav, "¿Podés leer la frase acá frente a mí, sin esfuerzo?"): a frase NÃO tem ll/y — não dá para julgar o "sh" com ela.
   E o ouvido ouviu um "sh" falso em "mí, sin" (o s colado). Por isso: (1) só conta o "sh" onde a frase tem ll/y (alinhar som × letra);
   (2) o Argus precisa ser gerado com frases de prova cheias de ll/y ("Ya llegó la lluvia a la calle").
+- MELHORIA 1 testada (dono 07/12: "testarmos a melhoria antes de prosseguir"): o "sh" só conta ONDE a frase tem ll/y (a frase vira sons
+  esperados e é alinhada com o que o ouvido escreveu). Controle: Espanha 96% → 100% zero; México 98% → 99%. Gabarito igual (AR/UY 7/8, PY
+  2/2 com y/lh/dj). O "sh" falso do Argus em "mí, sin" sumiu: a frase dele agora diz "0 ll/y = nada a julgar". MELHORIA 2 (o Argus com
+  frases cheias de ll/y): pedida ao PC (recado 07/12), frases em argus-prova/.
