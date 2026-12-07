@@ -21,8 +21,8 @@ Só leitura, nada mudado. Fontes com arquivo:linha.
 
 ## Onde o desenho de hoje contradiz a regra ("mora na nuvem; PC desligado = mais fraca, mas trabalhando")
 1. Aprendizado e memória no disco do PC → o corpo da nuvem (B8, lugar.py:19 CX=/tmp/stella-mesa) nasce sem lições e sem memória e perde o que aprende.
-2. As chaves (Groq) só no PC (escada.py:8); o trabalho stella-mesa não recebe o Groq (sobe.sh:19) → na nuvem talvez nem o Groq pense
-   (cairia no "Recebido… o Claude responde", vigia.py:204). A CONFIRMAR com a NUVEM (Secret Manager B5 do argus-nuvem/ESBOCO.md:35,67).
+2. O DONO DEU as chaves do Groq e do Claude para a Stella da nuvem (dono 07/12 05:04); o trabalho stella-mesa nunca foi ligado a elas
+   (sobe.sh só passa STELLA_RTDB) → sem o PC a escada pula os degraus. NUVEM: ligar o cofre ao trabalho.
 3. O escritório só é atendido pela ponte do PC: PC desligado = o escritório não responde (deveria responder mais fraco).
 4. O caderno de vereditos grava no checkout de quem roda (caderno.py:15,79): na nuvem se perde.
 5. A imagem da nuvem não leva docs/ nem os retratos: sem STATUS, APP-MAPA e caminhos (Dockerfile:10; sobe.sh:12-14).
