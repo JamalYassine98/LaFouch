@@ -1,7 +1,13 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella por dentro: cérebro, chaves, escritório, saber",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "functions/stellamesa.js",
+  "work/stella/central/lugar.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/nuvem/sobe.sh"
+ ],
  "ultimas": [
   {
    "t": 1796612307.755445,
@@ -44,5 +50,5 @@
    "r": "B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas"
   }
  ],
- "leu": 1796611453.7074118
+ "leu": 1796620054.6069057
 }
