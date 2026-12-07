@@ -112,3 +112,9 @@ só ouve bem o tʃ (AUC 0,93); s×ʃ 0,64. Próximo: provar 2–3 ouvidos de son
 3. O que ele diz sempre (bom dia, PC desligado, conferido…) a Stella grava antes, com o PC parado (como as 390 falas do site).
 4. Mudou a voz do robô ou a grafia de leitura de uma palavra → só as falas com aquela palavra são refeitas.
 Mora na ferramenta de voz da Stella (work/stella/ferramentas/voz), o livro de cada robô junto da voz dele.
+### C · Fechar o ciclo (dono 07/12 manhã: "o cérebro da própria Stella já saber o que falar, antes mesmo de ser solicitada a frase")
+5. O CÉREBRO FALA PELO LIVRO: quando a Stella pensa a resposta de um robô, ela já conhece o livro de falas dele e prefere as frases
+   (e frases-modelo) que ele já tem na voz — a resposta sai na hora, sem gerar. Só escreve uma frase nova quando nenhuma serve.
+6. ELA ADIANTA: com o PC parado (grátis), a Stella olha o que vem (a mesa aberta, as pendências, o que o dono costuma perguntar, os
+   casos parecidos do aprendizado) e prepara antes as falas prováveis de cada robô — quando o dono pergunta, a voz já está pronta.
+   Fala preparada e não usada some com o tempo (o livro não incha); a régua confere todas antes de entrarem no livro.
