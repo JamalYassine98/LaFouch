@@ -708,3 +708,8 @@ Como fazer: work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md. Causa do "volto
 - `src/97-reuniao-teste.js`: o "+" redondo (`reuMais`) ao lado do título, com a mesa aberta e alguém faltando (`reuFaltam`). Abre a MESMA janela "Quem vem" (`reuQuemVem`, usada também pelo "Abrir mesa"), só com quem falta; "Chamar" junta os novos a `S.reuChama` e manda um `sala_entra` novo com o mesmo código (a NUVEM entrega o código a quem foi chamado depois).
 - `src/nucleo/teste-ao-vivo.js` (`tvMuda`): quando a mesa muda de estado, a Reunião, a câmera e o Início se redesenham na hora — "Fechar mesa" deixa de mostrar as câmeras e o botão como se a mesa continuasse aberta.
 - (v662) A conversa PRESA (`.cvz.doca`) mora embaixo; uma regra só no CSS (`body:has(.cvz.doca:not([hidden]))`) reserva o lugar dela no fim da página, em qualquer tela que a prenda — a caixa nunca cobre o conteúdo (o "Fechar mesa", dono 06/12 23:01).
+
+### A Reunião não pisca (v663, dono 06/12 23:37)
+- `src/nucleo/video.js` (`vsDesenha` + `vsIgual`): o desenho da Reunião e da visita é comparado nó a nó com o que está na tela; o que não mudou fica (o mesmo elemento: a foto não recarrega, o balão não refaz a entrada, o `<video>` não fica preto); mudou só o texto ou o atributo que mudou. O `<video>` vivo de cada um passa da grade para a visita e de volta.
+- O "‹ voltar" (`.nvVs`) que a navegação põe dentro da tela é dela: o desenho nunca o apaga (antes cada ronda o apagava e recriava, e um toque no meio caía no vazio).
+- Trava: tests/run.py "a Reunião não pisca".

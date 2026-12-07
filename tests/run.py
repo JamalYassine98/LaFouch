@@ -2595,6 +2595,32 @@ async def main():
             print(('  ok  ' if vs_ok else ' FALHA ') + 'a visita: câmera aberta (Reunião e escritório do Argus) = a tela da pessoa no celular inteiro, sem topo/barra/faixa, com a pílula "‹"')
             if not vs_ok: falhas.append('a visita'); print('        veio', vs_reu, vs_esc, er5[:2])
 
+            # 06/12 (dono 23:37) · A REUNIÃO NÃO PISCA e O "‹" DA VISITA NÃO SOME: um desenho novo (a ronda, a cada ponteiro/foto que muda)
+            # mexe só no que mudou — a câmera, a foto e o balão que não mudaram são os MESMOS elementos; o "‹ Reunião" da visita também
+            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
+            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
+            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), lambda r: r.fulfill(status=404, body=''))
+            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
+            pr = await ctx_r.new_page(); er6 = []; pr.on('pageerror', lambda e: er6.append(str(e)))
+            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('reuniao'); }")
+            await pr.wait_for_timeout(600)
+            MARCA = "() => { window.__mk = [...document.querySelectorAll('#v-reuniao .reuCam, #v-reuniao h1, .nvVs')]; }"
+            IGUAL = "() => { const a = [...document.querySelectorAll('#v-reuniao .reuCam, #v-reuniao h1, .nvVs')]; return a.length > 0 && a.length === window.__mk.length && a.every((e, i) => e === window.__mk[i]); }"
+            await pr.evaluate(MARCA); await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Peças' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
+            np_reu = await pr.evaluate(IGUAL)
+            np_txt = await pr.evaluate("() => document.querySelector('#v-reuniao .reuCam').textContent.includes('Peças')")
+            await pr.evaluate("() => { const b = document.querySelector('[data-act=reuCam][data-id=ARGUS]'); b && b.click(); }"); await pr.wait_for_timeout(700)
+            await pr.evaluate("() => { window.__mk = [...document.querySelectorAll('#v-reucam .nvVs, #v-reucam .saCam')]; window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
+            np_vis = await pr.evaluate("() => { const a = [...document.querySelectorAll('#v-reucam .nvVs, #v-reucam .saCam')]; return a.length === 2 && a.every((e, i) => e === window.__mk[i]); }")
+            await pr.evaluate("() => document.querySelector('#v-reucam .nvVs').click()"); await pr.wait_for_timeout(500)
+            np_volta = await pr.evaluate("() => window.__LF.S.view")
+            await ctx_r.close(); await bt.close()
+            np_ok = np_reu and np_txt and np_vis and np_volta == 'reuniao' and not er6
+            total += 1
+            print(('  ok  ' if np_ok else ' FALHA ') + 'a Reunião não pisca: um desenho novo mexe só no que mudou (câmeras, título e o "‹" da visita são os mesmos elementos) e o "‹ Reunião" volta')
+            if not np_ok: falhas.append('reuniao pisca'); print('        veio', np_reu, np_txt, np_vis, np_volta, er6[:2])
+
             # 06/12 (ESBOCO 19:15, foto do dono) · A CÂMERA NUNCA MOSTRA A FOTO DA MESA ANTERIOR: as fotos são guardadas pelo código da
             # sala e saem na troca; na mesa nova, sem o documento "aqui" da sessão, a câmera fica apagada
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)

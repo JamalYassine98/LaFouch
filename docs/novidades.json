@@ -1,7 +1,7 @@
 {
- "nome": "5.76.4",
+ "nome": "5.76.5",
  "notas": [
-  "Reunião: a caixa \"Fale com o Claude\" não cobre mais o botão \"Fechar mesa\" — a tela guarda o lugar dela embaixo."
+  "Reunião: as câmeras, as fotos e os balões não piscam mais quando alguém mexe; o \"‹ Reunião\" da tela de alguém não some no meio do toque."
  ],
- "build": 662
+ "build": 663
 }

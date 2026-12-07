@@ -848,20 +848,39 @@
       }).catch(function () {});
     });
   }
-  // desenha a câmera ou a visita SEM matar o vídeo que já está tocando: o desenho troca o HTML a cada ponteiro/foto que muda (a cada
-  // ronda), e um <video> novo fica preto até o PRÓXIMO quadro — e o Transmissor só manda quadro quando a tela da pessoa muda (a visita
-  // de uma tela parada nunca mostrava nada). O <video> vivo de cada pessoa — onde estiver: na grade da Reunião ou na visita — passa
-  // para o lugar do novo, com o quadro que já tem; quem ainda não tinha recebe o vídeo.
+  // desenha a Reunião e a visita SÓ NO QUE MUDOU (dono 06/12 23:37: "os vídeos ficam piscando, os balões de fala também"): o desenho
+  // vem a cada ponteiro/foto que muda (a cada ronda, de cada um); trocar o HTML inteiro recriava cada foto (pisca enquanto decodifica),
+  // cada balão (refaz a entrada) e cada <video> (preto até o próximo quadro, e o Transmissor só manda quadro quando a tela muda).
+  // Agora o desenho novo é comparado nó a nó com o que está na tela: igual fica (o mesmo elemento, sem piscar); mudou só o que mudou
+  // (o texto, um atributo — a foto troca o src no lugar, a antiga fica até a nova chegar); o <video> de cada pessoa é sempre o mesmo.
   function vsDesenha(el, html) {
-    var vivos = {};
-    [].forEach.call(document.querySelectorAll('video[data-vs]'), function (x) { var v = VS.por[x.dataset.vs]; if (v && v.stream && x.srcObject === v.stream) vivos[x.dataset.vs] = x; });
-    el.innerHTML = html;
+    var t = document.createElement('template'); t.innerHTML = html;
+    vsIgual(el, t.content);
     [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
-      var ses = x.dataset.vs, v = VS.por[ses];
-      if (vivos[ses]) { x.replaceWith(vivos[ses]); delete vivos[ses]; return; }
-      if (v && v.stream) { x.srcObject = v.stream; x.play().catch(function () {}); }
+      var ses = x.dataset.vs, v = VS.por[ses]; if (!v || !v.stream || x.readyState >= 2) return;
+      // o <video> vivo da pessoa em OUTRA tela (da grade para a visita e de volta) passa para cá, com o quadro que já tem
+      var vivo = [].filter.call(document.querySelectorAll('video[data-vs]'), function (o) { return o.dataset.vs === ses && o.readyState >= 2 && !el.contains(o); })[0];
+      if (vivo) { x.replaceWith(vivo); vivo.play().catch(function () {}); return; }
+      if (x.srcObject !== v.stream) { x.srcObject = v.stream; x.play().catch(function () {}); }   // quem ainda não tinha recebe o vídeo
     });
   }
+  // o "‹ voltar" (.nvVs) que a navegação põe dentro da tela é dela, não do desenho: fica onde está, nunca é trocado nem apagado
+  // (antes cada desenho o apagava e a navegação o recriava — um toque no meio caía no vazio: "o Voltar da visita não funcionou")
+  function vsIgual(a, b) {   // a = o que está na tela, b = o desenho novo: a fica igual a b mexendo só no que é diferente
+    var A = [].filter.call(a.childNodes, function (n) { return !(n.nodeType === 1 && n.parentNode.classList.contains('view') && n.classList.contains('nvVs')); }), B = [].slice.call(b.childNodes);
+    B.forEach(function (y, i) {
+      var x = A[i];
+      if (!x) return a.appendChild(y);
+      if (x.isEqualNode(y)) return;
+      if (x.nodeType === 3 && y.nodeType === 3) { x.nodeValue = y.nodeValue; return; }
+      if (x.nodeType !== 1 || y.nodeType !== 1 || x.tagName !== y.tagName || (x.tagName === 'VIDEO' && x.dataset.vs !== y.dataset.vs)) return a.replaceChild(y, x);
+      [].slice.call(x.attributes).forEach(function (at) { if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); });
+      [].slice.call(y.attributes).forEach(function (at) { if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); });
+      if (x.tagName !== 'VIDEO') vsIgual(x, y);
+    });
+    for (var k = A.length - 1; k >= B.length; k--) a.removeChild(A[k]);
+  }
+
   function vsTela(p) { return '<video data-vs="' + esc(p.id) + '" autoplay muted playsinline></video>'; }
   // ===== CENTRAL STELLA › MÁQUINAS (aprovado 03/12: central-pc/app/esboco_central_stella.jpg; dados = FATIA2-MAQUINAS.md) =====
   // De cima para baixo: as FERRAMENTAS DA STELLA (Vozes, dono 04/12 00:18: "não do Argus, e sim DOS ROBÔS, da STELLA") · os RETRATOS dos
@@ -2090,9 +2109,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 662;
+  var APP_BUILD = 663;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.4'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.76.5'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
