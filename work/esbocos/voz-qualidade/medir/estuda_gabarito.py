@@ -22,13 +22,13 @@ def ouvir(ref):
         ch = [a[s:e] for s, e in librosa.effects.split(a, top_db=30) if (e - s) / 16000 >= 0.25]
         if i == 'todo': return librosa.effects.trim(a, top_db=35)[0]   # a aula inteira (um diálogo com várias frases)
         return ch[int(i)] if i else ch[-1]   # sem índice: o último pedaço (o 1º é o número da aula)
-    pasta = {'cv': '/tmp/cv22/entonacao/es/clips', 'acervo': '/tmp/cv22/acervo/es/clips', 'argus': cb.PROVA_ARGUS}[k]
+    pasta = {'cv': '/tmp/cv22/entonacao/es/clips', 'cvpt': '/tmp/cv22/entonacao/pt/clips', 'acervo': '/tmp/cv22/acervo/es/clips', 'argus': cb.PROVA_ARGUS}[k]
     a, _ = librosa.load(os.path.join(pasta, resto + ('.wav' if k == 'argus' else '')), sr=16000); return librosa.effects.trim(a, top_db=35)[0]
 
 
-def pedacos(frase, a, partes):
+def pedacos(frase, a, partes, lingua='es'):
     """[(texto do pedaço, áudio do pedaço)] — cada pedaço pelas horas das palavras dele"""
-    P = en.palavras_tempo(frase, a); ws = [p[0] for p in P]; out, i = [], 0
+    P = en.palavras_tempo(frase, a, lingua); ws = [p[0] for p in P]; out, i = [], 0
     for texto, _ in partes:
         alvo = sx.palavras(texto); j = i
         while j < len(ws) and ws[j:j + len(alvo)] != alvo: j += 1
@@ -37,28 +37,36 @@ def pedacos(frase, a, partes):
     return out
 
 
-X, Y, Q, D = [], [], [], []   # melodia, tipo certo, de qual frase, descrição
+X, Y, Q, D, LG = [], [], [], [], []   # melodia, tipo certo, grupo (o que sai junto na prova), descrição, língua
 for q, it in enumerate(G['itens']):
-    a = ouvir(it['audio'])
-    for (texto, tipo), (_, pa) in zip(it['pedacos'], pedacos(it['frase'], a, it['pedacos'])):
-        m = el.melodia_lugar(texto, pa) if pa is not None else None
+    lg = it.get('lingua', 'es'); a = ouvir(it['audio'])
+    for (texto, tipo), (_, pa) in zip(it['pedacos'], pedacos(it['frase'], a, it['pedacos'], lg)):
+        m = el.melodia_lugar(texto, pa, lingua=lg) if pa is not None else None
         if m is None: print('   (sem medida) %s · "%s"' % (it['audio'], texto)); continue
-        # na prova, cada frase sai inteira do estudo; um DIÁLOGO (a aula inteira, muitas frases) sai pedaço por pedaço — senão a prova
-        # tira de uma vez todas as despedidas (07/12: 20 de 36)
-        X.append(m); Y.append(TIPOS.index(tipo)); Q.append(q * 100 + len(X) if it['audio'].endswith(':todo') else q * 100); D.append('%s · "%s"' % (it['frase'][:34], texto[:26]))
-X, Y, Q = np.array(X), np.array(Y), np.array(Q)
-print('o gabarito: %d pedaços de %d frases (%s)' % (len(Y), len(set(Q)), ', '.join('%s %d' % (t, (Y == k).sum()) for k, t in enumerate(TIPOS))))
-ok = 0
-print('A PROVA (cada frase tirada do estudo):')
-for q in sorted(set(Q)):
-    tr = Q != q
-    if len(set(Y[tr])) < 2: continue
-    clf = make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=4000, class_weight='balanced')).fit(X[tr], Y[tr])
-    for i in np.where(Q == q)[0]:
-        p = clf.predict_proba([X[i]])[0]; k = clf.classes_[int(p.argmax())]; ok += k == Y[i]
-        print('   %-64s certo: %-8s · ela: %-8s %s' % (D[i], TIPOS[Y[i]], TIPOS[k], '' if k == Y[i] else '← ERRO'))
-print('PROVA: %d de %d pedaços' % (ok, len(Y)))
-clf = make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=4000, class_weight='balanced')).fit(X, Y)
+        # na prova sai junto o GRUPO (a mesma frase dita de 2–3 jeitos pela mesma pessoa) ou a frase; um DIÁLOGO sai pedaço por pedaço
+        g = it.get('grupo') or ('d%d-%d' % (q, len(X)) if it['audio'].endswith(':todo') and len(it['pedacos']) > 1 else 'f%d' % q)
+        X.append(m); Y.append(TIPOS.index(tipo)); Q.append(g); LG.append(lg); D.append('%s · "%s"' % (it['frase'][:34], texto[:26]))
+X, Y, Q, LG = np.array(X), np.array(Y), np.array(Q), np.array(LG)
+nova = lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=4000, class_weight='balanced'))
+for lg in sorted(set(LG)):   # cada língua com o SEU professor (dono: "professor de espanhol, e professor de português")
+    s = LG == lg
+    print('== %s: o gabarito tem %d pedaços (%s)' % (lg, s.sum(), ', '.join('%s %d' % (t, ((Y == k) & s).sum()) for k, t in enumerate(TIPOS))))
+    ok = n = trio_ok = trio_n = 0; erros = []
+    for g in sorted(set(Q[s])):
+        te = s & (Q == g); tr = s & (Q != g)
+        if len(set(Y[tr])) < 2: continue
+        clf = nova().fit(X[tr], Y[tr]); col = {c: i for i, c in enumerate(clf.classes_)}; P = clf.predict_proba(X[te])
+        for i, p in zip(np.where(te)[0], P):
+            k = clf.classes_[int(p.argmax())]; ok += k == Y[i]; n += 1
+            if k != Y[i]: erros.append('%s (certo: %s · ela: %s)' % (D[i], TIPOS[Y[i]], TIPOS[k]))
+        tipos = list(Y[te])
+        if str(g).startswith('tat-') and len(set(tipos)) == len(tipos) >= 2 and all(t in col for t in tipos):   # O TRIO/PAR: qual versão é qual
+            import itertools
+            melhor = max(itertools.permutations(tipos), key=lambda pm: sum(np.log(P[j, col[pm[j]]] + 1e-9) for j in range(len(tipos))))
+            trio_n += 1; trio_ok += list(melhor) == tipos
+    print('   PROVA %s: %d de %d pedaços (%.0f%%) · a MESMA frase dita de 2–3 jeitos: acertou qual é qual em %d de %d' % (lg, ok, n, 100 * ok / max(n, 1), trio_ok, trio_n))
+    for e in erros[:8]: print('      erro: ' + e)
+s = LG == 'es'; clf = nova().fit(X[s], Y[s])
 F = json.load(open(os.path.join(cb.PROVA_ARGUS, 'frases.json'), encoding='utf-8'))
 print('O ARGUS (às cegas; o E já está no gabarito):')
 for k in ('9', '9b', '10', '11', '12'):

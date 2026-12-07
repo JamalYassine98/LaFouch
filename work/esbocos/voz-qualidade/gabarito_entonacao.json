@@ -589,6 +589,2632 @@
      "afirma"
     ]
    ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:29:todo",
+   "frase": "Nos vemos mañana.",
+   "lingua": "es",
+   "grupo": "tat-29",
+   "pedacos": [
+    [
+     "nos vemos mañana",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:30:todo",
+   "frase": "¿Nos vemos mañana?",
+   "lingua": "es",
+   "grupo": "tat-29",
+   "pedacos": [
+    [
+     "nos vemos mañana",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:31:todo",
+   "frase": "¡Nos vemos mañana!",
+   "lingua": "es",
+   "grupo": "tat-29",
+   "pedacos": [
+    [
+     "nos vemos mañana",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:32:todo",
+   "frase": "Estudia.",
+   "lingua": "es",
+   "grupo": "tat-32",
+   "pedacos": [
+    [
+     "estudia",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:33:todo",
+   "frase": "¿Estudia?",
+   "lingua": "es",
+   "grupo": "tat-32",
+   "pedacos": [
+    [
+     "estudia",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:34:todo",
+   "frase": "¡Estudia!",
+   "lingua": "es",
+   "grupo": "tat-32",
+   "pedacos": [
+    [
+     "estudia",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:35:todo",
+   "frase": "Estás borracho.",
+   "lingua": "es",
+   "grupo": "tat-35",
+   "pedacos": [
+    [
+     "estás borracho",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:36:todo",
+   "frase": "¿Estás borracho?",
+   "lingua": "es",
+   "grupo": "tat-35",
+   "pedacos": [
+    [
+     "estás borracho",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:37:todo",
+   "frase": "¡Estás borracho!",
+   "lingua": "es",
+   "grupo": "tat-35",
+   "pedacos": [
+    [
+     "estás borracho",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:38:todo",
+   "frase": "Estás loco.",
+   "lingua": "es",
+   "grupo": "tat-38",
+   "pedacos": [
+    [
+     "estás loco",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:39:todo",
+   "frase": "¿Estás loco?",
+   "lingua": "es",
+   "grupo": "tat-38",
+   "pedacos": [
+    [
+     "estás loco",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:40:todo",
+   "frase": "¡Estás loco!",
+   "lingua": "es",
+   "grupo": "tat-38",
+   "pedacos": [
+    [
+     "estás loco",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:41:todo",
+   "frase": "Es verdad.",
+   "lingua": "es",
+   "grupo": "tat-41",
+   "pedacos": [
+    [
+     "es verdad",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:43:todo",
+   "frase": "¡Es verdad!",
+   "lingua": "es",
+   "grupo": "tat-41",
+   "pedacos": [
+    [
+     "es verdad",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:44:todo",
+   "frase": "Ha venido.",
+   "lingua": "es",
+   "grupo": "tat-44",
+   "pedacos": [
+    [
+     "ha venido",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:45:todo",
+   "frase": "¿Ha venido?",
+   "lingua": "es",
+   "grupo": "tat-44",
+   "pedacos": [
+    [
+     "ha venido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:46:todo",
+   "frase": "¡Ha venido!",
+   "lingua": "es",
+   "grupo": "tat-44",
+   "pedacos": [
+    [
+     "ha venido",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:47:todo",
+   "frase": "De acuerdo.",
+   "lingua": "es",
+   "grupo": "tat-47",
+   "pedacos": [
+    [
+     "de acuerdo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:48:todo",
+   "frase": "¿De acuerdo?",
+   "lingua": "es",
+   "grupo": "tat-47",
+   "pedacos": [
+    [
+     "de acuerdo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:49:todo",
+   "frase": "¡De acuerdo!",
+   "lingua": "es",
+   "grupo": "tat-47",
+   "pedacos": [
+    [
+     "de acuerdo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:50:todo",
+   "frase": "Eres idiota.",
+   "lingua": "es",
+   "grupo": "tat-50",
+   "pedacos": [
+    [
+     "eres idiota",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:51:todo",
+   "frase": "¿Eres idiota?",
+   "lingua": "es",
+   "grupo": "tat-50",
+   "pedacos": [
+    [
+     "eres idiota",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:52:todo",
+   "frase": "¡Eres idiota!",
+   "lingua": "es",
+   "grupo": "tat-50",
+   "pedacos": [
+    [
+     "eres idiota",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:53:todo",
+   "frase": "Estás enfermo.",
+   "lingua": "es",
+   "grupo": "tat-53",
+   "pedacos": [
+    [
+     "estás enfermo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:54:todo",
+   "frase": "¿Estás enfermo?",
+   "lingua": "es",
+   "grupo": "tat-53",
+   "pedacos": [
+    [
+     "estás enfermo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:55:todo",
+   "frase": "¡Estás enfermo!",
+   "lingua": "es",
+   "grupo": "tat-53",
+   "pedacos": [
+    [
+     "estás enfermo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:56:todo",
+   "frase": "Otra vez.",
+   "lingua": "es",
+   "grupo": "tat-56",
+   "pedacos": [
+    [
+     "otra vez",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:57:todo",
+   "frase": "¿Otra vez?",
+   "lingua": "es",
+   "grupo": "tat-56",
+   "pedacos": [
+    [
+     "otra vez",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:58:todo",
+   "frase": "¡Otra vez!",
+   "lingua": "es",
+   "grupo": "tat-56",
+   "pedacos": [
+    [
+     "otra vez",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:59:todo",
+   "frase": "Eso no es cierto.",
+   "lingua": "es",
+   "grupo": "tat-59",
+   "pedacos": [
+    [
+     "eso no es cierto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:60:todo",
+   "frase": "¿Eso no es cierto?",
+   "lingua": "es",
+   "grupo": "tat-59",
+   "pedacos": [
+    [
+     "eso no es cierto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:61:todo",
+   "frase": "¡Eso no es cierto!",
+   "lingua": "es",
+   "grupo": "tat-59",
+   "pedacos": [
+    [
+     "eso no es cierto",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:62:todo",
+   "frase": "Eso no es verdad.",
+   "lingua": "es",
+   "grupo": "tat-62",
+   "pedacos": [
+    [
+     "eso no es verdad",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:63:todo",
+   "frase": "¿Eso no es verdad?",
+   "lingua": "es",
+   "grupo": "tat-62",
+   "pedacos": [
+    [
+     "eso no es verdad",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:64:todo",
+   "frase": "¡Eso no es verdad!",
+   "lingua": "es",
+   "grupo": "tat-62",
+   "pedacos": [
+    [
+     "eso no es verdad",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:65:todo",
+   "frase": "Hemos terminado.",
+   "lingua": "es",
+   "grupo": "tat-65",
+   "pedacos": [
+    [
+     "hemos terminado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:66:todo",
+   "frase": "¿Hemos terminado?",
+   "lingua": "es",
+   "grupo": "tat-65",
+   "pedacos": [
+    [
+     "hemos terminado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:67:todo",
+   "frase": "¡Hemos terminado!",
+   "lingua": "es",
+   "grupo": "tat-65",
+   "pedacos": [
+    [
+     "hemos terminado",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:68:todo",
+   "frase": "Perdón.",
+   "lingua": "es",
+   "grupo": "tat-68",
+   "pedacos": [
+    [
+     "perdón",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:69:todo",
+   "frase": "¿Perdón?",
+   "lingua": "es",
+   "grupo": "tat-68",
+   "pedacos": [
+    [
+     "perdón",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:70:todo",
+   "frase": "¡Perdón!",
+   "lingua": "es",
+   "grupo": "tat-68",
+   "pedacos": [
+    [
+     "perdón",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:71:todo",
+   "frase": "Me mentiste.",
+   "lingua": "es",
+   "grupo": "tat-71",
+   "pedacos": [
+    [
+     "me mentiste",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:72:todo",
+   "frase": "¿Me mentiste?",
+   "lingua": "es",
+   "grupo": "tat-71",
+   "pedacos": [
+    [
+     "me mentiste",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:73:todo",
+   "frase": "¡Me mentiste!",
+   "lingua": "es",
+   "grupo": "tat-71",
+   "pedacos": [
+    [
+     "me mentiste",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:74:todo",
+   "frase": "Estamos perdidos.",
+   "lingua": "es",
+   "grupo": "tat-74",
+   "pedacos": [
+    [
+     "estamos perdidos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:75:todo",
+   "frase": "¿Estamos perdidos?",
+   "lingua": "es",
+   "grupo": "tat-74",
+   "pedacos": [
+    [
+     "estamos perdidos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:76:todo",
+   "frase": "¡Estamos perdidos!",
+   "lingua": "es",
+   "grupo": "tat-74",
+   "pedacos": [
+    [
+     "estamos perdidos",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:77:todo",
+   "frase": "Estoy listo.",
+   "lingua": "es",
+   "grupo": "tat-77",
+   "pedacos": [
+    [
+     "estoy listo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:78:todo",
+   "frase": "¿Estoy listo?",
+   "lingua": "es",
+   "grupo": "tat-77",
+   "pedacos": [
+    [
+     "estoy listo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:79:todo",
+   "frase": "¡Estoy listo!",
+   "lingua": "es",
+   "grupo": "tat-77",
+   "pedacos": [
+    [
+     "estoy listo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:80:todo",
+   "frase": "Gané.",
+   "lingua": "es",
+   "grupo": "tat-80",
+   "pedacos": [
+    [
+     "gané",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:81:todo",
+   "frase": "¿Gané?",
+   "lingua": "es",
+   "grupo": "tat-80",
+   "pedacos": [
+    [
+     "gané",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:82:todo",
+   "frase": "¡Gané!",
+   "lingua": "es",
+   "grupo": "tat-80",
+   "pedacos": [
+    [
+     "gané",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:83:todo",
+   "frase": "Ganamos.",
+   "lingua": "es",
+   "grupo": "tat-83",
+   "pedacos": [
+    [
+     "ganamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:84:todo",
+   "frase": "¿Ganamos?",
+   "lingua": "es",
+   "grupo": "tat-83",
+   "pedacos": [
+    [
+     "ganamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:85:todo",
+   "frase": "¡Ganamos!",
+   "lingua": "es",
+   "grupo": "tat-83",
+   "pedacos": [
+    [
+     "ganamos",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:86:todo",
+   "frase": "Vamos.",
+   "lingua": "es",
+   "grupo": "tat-86",
+   "pedacos": [
+    [
+     "vamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:87:todo",
+   "frase": "¿Vamos?",
+   "lingua": "es",
+   "grupo": "tat-86",
+   "pedacos": [
+    [
+     "vamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:88:todo",
+   "frase": "Duele.",
+   "lingua": "es",
+   "grupo": "tat-88",
+   "pedacos": [
+    [
+     "duele",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:89:todo",
+   "frase": "¿Duele?",
+   "lingua": "es",
+   "grupo": "tat-88",
+   "pedacos": [
+    [
+     "duele",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:90:todo",
+   "frase": "Es todo.",
+   "lingua": "es",
+   "grupo": "tat-90",
+   "pedacos": [
+    [
+     "es todo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:91:todo",
+   "frase": "¿Es todo?",
+   "lingua": "es",
+   "grupo": "tat-90",
+   "pedacos": [
+    [
+     "es todo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:92:todo",
+   "frase": "Él vino.",
+   "lingua": "es",
+   "grupo": "tat-92",
+   "pedacos": [
+    [
+     "él vino",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:93:todo",
+   "frase": "¿Él vino?",
+   "lingua": "es",
+   "grupo": "tat-92",
+   "pedacos": [
+    [
+     "él vino",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:94:todo",
+   "frase": "Ya está.",
+   "lingua": "es",
+   "grupo": "tat-94",
+   "pedacos": [
+    [
+     "ya está",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:95:todo",
+   "frase": "¿Ya está?",
+   "lingua": "es",
+   "grupo": "tat-94",
+   "pedacos": [
+    [
+     "ya está",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:96:todo",
+   "frase": "Es suyo.",
+   "lingua": "es",
+   "grupo": "tat-96",
+   "pedacos": [
+    [
+     "es suyo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:97:todo",
+   "frase": "¿Es suyo?",
+   "lingua": "es",
+   "grupo": "tat-96",
+   "pedacos": [
+    [
+     "es suyo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:98:todo",
+   "frase": "Es malo.",
+   "lingua": "es",
+   "grupo": "tat-98",
+   "pedacos": [
+    [
+     "es malo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:99:todo",
+   "frase": "¿Es malo?",
+   "lingua": "es",
+   "grupo": "tat-98",
+   "pedacos": [
+    [
+     "es malo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:100:todo",
+   "frase": "Es alta.",
+   "lingua": "es",
+   "grupo": "tat-100",
+   "pedacos": [
+    [
+     "es alta",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:101:todo",
+   "frase": "¿Es alta?",
+   "lingua": "es",
+   "grupo": "tat-100",
+   "pedacos": [
+    [
+     "es alta",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:102:todo",
+   "frase": "Es rojo.",
+   "lingua": "es",
+   "grupo": "tat-102",
+   "pedacos": [
+    [
+     "es rojo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:103:todo",
+   "frase": "¿Es rojo?",
+   "lingua": "es",
+   "grupo": "tat-102",
+   "pedacos": [
+    [
+     "es rojo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:104:todo",
+   "frase": "Debo ir.",
+   "lingua": "es",
+   "grupo": "tat-104",
+   "pedacos": [
+    [
+     "debo ir",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:105:todo",
+   "frase": "¿Debo ir?",
+   "lingua": "es",
+   "grupo": "tat-104",
+   "pedacos": [
+    [
+     "debo ir",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:106:todo",
+   "frase": "Es guapa.",
+   "lingua": "es",
+   "grupo": "tat-106",
+   "pedacos": [
+    [
+     "es guapa",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:107:todo",
+   "frase": "¿Es guapa?",
+   "lingua": "es",
+   "grupo": "tat-106",
+   "pedacos": [
+    [
+     "es guapa",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:108:todo",
+   "frase": "Te llevo.",
+   "lingua": "es",
+   "grupo": "tat-108",
+   "pedacos": [
+    [
+     "te llevo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:109:todo",
+   "frase": "¿Te llevo?",
+   "lingua": "es",
+   "grupo": "tat-108",
+   "pedacos": [
+    [
+     "te llevo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:110:todo",
+   "frase": "Funciona.",
+   "lingua": "es",
+   "grupo": "tat-110",
+   "pedacos": [
+    [
+     "funciona",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:111:todo",
+   "frase": "¿Funciona?",
+   "lingua": "es",
+   "grupo": "tat-110",
+   "pedacos": [
+    [
+     "funciona",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:112:todo",
+   "frase": "Es mi CD.",
+   "lingua": "es",
+   "grupo": "tat-112",
+   "pedacos": [
+    [
+     "es mi cd",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:113:todo",
+   "frase": "¿Es mi CD?",
+   "lingua": "es",
+   "grupo": "tat-112",
+   "pedacos": [
+    [
+     "es mi cd",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:114:todo",
+   "frase": "Lo harás.",
+   "lingua": "es",
+   "grupo": "tat-114",
+   "pedacos": [
+    [
+     "lo harás",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:116:todo",
+   "frase": "Está ahí.",
+   "lingua": "es",
+   "grupo": "tat-116",
+   "pedacos": [
+    [
+     "está ahí",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:117:todo",
+   "frase": "¿Está ahí?",
+   "lingua": "es",
+   "grupo": "tat-116",
+   "pedacos": [
+    [
+     "está ahí",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:118:todo",
+   "frase": "Lo viste.",
+   "lingua": "es",
+   "grupo": "tat-118",
+   "pedacos": [
+    [
+     "lo viste",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:119:todo",
+   "frase": "¿Lo viste?",
+   "lingua": "es",
+   "grupo": "tat-118",
+   "pedacos": [
+    [
+     "lo viste",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:120:todo",
+   "frase": "Lo harán.",
+   "lingua": "es",
+   "grupo": "tat-120",
+   "pedacos": [
+    [
+     "lo harán",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:121:todo",
+   "frase": "¿Lo harán?",
+   "lingua": "es",
+   "grupo": "tat-120",
+   "pedacos": [
+    [
+     "lo harán",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:122:todo",
+   "frase": "Bailamos.",
+   "lingua": "es",
+   "grupo": "tat-122",
+   "pedacos": [
+    [
+     "bailamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:123:todo",
+   "frase": "¿Bailamos?",
+   "lingua": "es",
+   "grupo": "tat-122",
+   "pedacos": [
+    [
+     "bailamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:124:todo",
+   "frase": "No fumas.",
+   "lingua": "es",
+   "grupo": "tat-124",
+   "pedacos": [
+    [
+     "no fumas",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:125:todo",
+   "frase": "¿No fumas?",
+   "lingua": "es",
+   "grupo": "tat-124",
+   "pedacos": [
+    [
+     "no fumas",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:126:todo",
+   "frase": "Es chino.",
+   "lingua": "es",
+   "grupo": "tat-126",
+   "pedacos": [
+    [
+     "es chino",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:127:todo",
+   "frase": "¿Es chino?",
+   "lingua": "es",
+   "grupo": "tat-126",
+   "pedacos": [
+    [
+     "es chino",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:128:todo",
+   "frase": "Puedo ir.",
+   "lingua": "es",
+   "grupo": "tat-128",
+   "pedacos": [
+    [
+     "puedo ir",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:129:todo",
+   "frase": "¿Puedo ir?",
+   "lingua": "es",
+   "grupo": "tat-128",
+   "pedacos": [
+    [
+     "puedo ir",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:130:todo",
+   "frase": "Lo saben.",
+   "lingua": "es",
+   "grupo": "tat-130",
+   "pedacos": [
+    [
+     "lo saben",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:131:todo",
+   "frase": "¿Lo saben?",
+   "lingua": "es",
+   "grupo": "tat-130",
+   "pedacos": [
+    [
+     "lo saben",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:132:todo",
+   "frase": "Eso vale.",
+   "lingua": "es",
+   "grupo": "tat-132",
+   "pedacos": [
+    [
+     "eso vale",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:133:todo",
+   "frase": "¿Eso vale?",
+   "lingua": "es",
+   "grupo": "tat-132",
+   "pedacos": [
+    [
+     "eso vale",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:134:todo",
+   "frase": "Eres rico.",
+   "lingua": "es",
+   "grupo": "tat-134",
+   "pedacos": [
+    [
+     "eres rico",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:135:todo",
+   "frase": "¿Eres rico?",
+   "lingua": "es",
+   "grupo": "tat-134",
+   "pedacos": [
+    [
+     "eres rico",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:136:todo",
+   "frase": "Me conoce.",
+   "lingua": "es",
+   "grupo": "tat-136",
+   "pedacos": [
+    [
+     "me conoce",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:137:todo",
+   "frase": "¿Me conoce?",
+   "lingua": "es",
+   "grupo": "tat-136",
+   "pedacos": [
+    [
+     "me conoce",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:138:todo",
+   "frase": "Es cierto.",
+   "lingua": "es",
+   "grupo": "tat-138",
+   "pedacos": [
+    [
+     "es cierto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:139:todo",
+   "frase": "¿Es cierto?",
+   "lingua": "es",
+   "grupo": "tat-138",
+   "pedacos": [
+    [
+     "es cierto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:140:todo",
+   "frase": "Nos vamos.",
+   "lingua": "es",
+   "grupo": "tat-140",
+   "pedacos": [
+    [
+     "nos vamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:141:todo",
+   "frase": "¿Nos vamos?",
+   "lingua": "es",
+   "grupo": "tat-140",
+   "pedacos": [
+    [
+     "nos vamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:142:todo",
+   "frase": "No es mío.",
+   "lingua": "es",
+   "grupo": "tat-142",
+   "pedacos": [
+    [
+     "no es mío",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:143:todo",
+   "frase": "¿No es mío?",
+   "lingua": "es",
+   "grupo": "tat-142",
+   "pedacos": [
+    [
+     "no es mío",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:144:todo",
+   "frase": "Está roto.",
+   "lingua": "es",
+   "grupo": "tat-144",
+   "pedacos": [
+    [
+     "está roto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:145:todo",
+   "frase": "¿Está roto?",
+   "lingua": "es",
+   "grupo": "tat-144",
+   "pedacos": [
+    [
+     "está roto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:146:todo",
+   "frase": "Eso duele.",
+   "lingua": "es",
+   "grupo": "tat-146",
+   "pedacos": [
+    [
+     "eso duele",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:147:todo",
+   "frase": "¿Eso duele?",
+   "lingua": "es",
+   "grupo": "tat-146",
+   "pedacos": [
+    [
+     "eso duele",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:148:todo",
+   "frase": "Está aquí.",
+   "lingua": "es",
+   "grupo": "tat-148",
+   "pedacos": [
+    [
+     "está aquí",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:149:todo",
+   "frase": "¿Está aquí?",
+   "lingua": "es",
+   "grupo": "tat-148",
+   "pedacos": [
+    [
+     "está aquí",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:150:todo",
+   "frase": "Entendido.",
+   "lingua": "es",
+   "grupo": "tat-150",
+   "pedacos": [
+    [
+     "entendido",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:151:todo",
+   "frase": "¿Entendido?",
+   "lingua": "es",
+   "grupo": "tat-150",
+   "pedacos": [
+    [
+     "entendido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:152:todo",
+   "frase": "Bebe café.",
+   "lingua": "es",
+   "grupo": "tat-152",
+   "pedacos": [
+    [
+     "bebe café",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:153:todo",
+   "frase": "¿Bebe café?",
+   "lingua": "es",
+   "grupo": "tat-152",
+   "pedacos": [
+    [
+     "bebe café",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:154:todo",
+   "frase": "Está frío.",
+   "lingua": "es",
+   "grupo": "tat-154",
+   "pedacos": [
+    [
+     "está frío",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:155:todo",
+   "frase": "¿Está frío?",
+   "lingua": "es",
+   "grupo": "tat-154",
+   "pedacos": [
+    [
+     "está frío",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:156:todo",
+   "frase": "Es inglés.",
+   "lingua": "es",
+   "grupo": "tat-156",
+   "pedacos": [
+    [
+     "es inglés",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:158:todo",
+   "frase": "Es alemán.",
+   "lingua": "es",
+   "grupo": "tat-158",
+   "pedacos": [
+    [
+     "es alemán",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:159:todo",
+   "frase": "¿Es alemán?",
+   "lingua": "es",
+   "grupo": "tat-158",
+   "pedacos": [
+    [
+     "es alemán",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:160:todo",
+   "frase": "Se escapó.",
+   "lingua": "es",
+   "grupo": "tat-160",
+   "pedacos": [
+    [
+     "se escapó",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:161:todo",
+   "frase": "¿Se escapó?",
+   "lingua": "es",
+   "grupo": "tat-160",
+   "pedacos": [
+    [
+     "se escapó",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:162:todo",
+   "frase": "Ahí estás.",
+   "lingua": "es",
+   "grupo": "tat-162",
+   "pedacos": [
+    [
+     "ahí estás",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:163:todo",
+   "frase": "¿Ahí estás?",
+   "lingua": "es",
+   "grupo": "tat-162",
+   "pedacos": [
+    [
+     "ahí estás",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:164:todo",
+   "frase": "Le conoces.",
+   "lingua": "es",
+   "grupo": "tat-164",
+   "pedacos": [
+    [
+     "le conoces",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:165:todo",
+   "frase": "¿Le conoces?",
+   "lingua": "es",
+   "grupo": "tat-164",
+   "pedacos": [
+    [
+     "le conoces",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:166:todo",
+   "frase": "Estás bien.",
+   "lingua": "es",
+   "grupo": "tat-166",
+   "pedacos": [
+    [
+     "estás bien",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:167:todo",
+   "frase": "¿Estás bien?",
+   "lingua": "es",
+   "grupo": "tat-166",
+   "pedacos": [
+    [
+     "estás bien",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:168:todo",
+   "frase": "Está lá.",
+   "lingua": "pt",
+   "grupo": "tat-168",
+   "pedacos": [
+    [
+     "está lá",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:169:todo",
+   "frase": "Está lá?",
+   "lingua": "pt",
+   "grupo": "tat-168",
+   "pedacos": [
+    [
+     "está lá",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:170:todo",
+   "frase": "É do Tom.",
+   "lingua": "pt",
+   "grupo": "tat-170",
+   "pedacos": [
+    [
+     "é do tom",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:171:todo",
+   "frase": "É do Tom?",
+   "lingua": "pt",
+   "grupo": "tat-170",
+   "pedacos": [
+    [
+     "é do tom",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:172:todo",
+   "frase": "O Tom tem.",
+   "lingua": "pt",
+   "grupo": "tat-172",
+   "pedacos": [
+    [
+     "o tom tem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:173:todo",
+   "frase": "O Tom tem?",
+   "lingua": "pt",
+   "grupo": "tat-172",
+   "pedacos": [
+    [
+     "o tom tem",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:174:todo",
+   "frase": "Já tá bom.",
+   "lingua": "pt",
+   "grupo": "tat-174",
+   "pedacos": [
+    [
+     "já tá bom",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:175:todo",
+   "frase": "Já tá bom?",
+   "lingua": "pt",
+   "grupo": "tat-174",
+   "pedacos": [
+    [
+     "já tá bom",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:176:todo",
+   "frase": "Eu entendi.",
+   "lingua": "pt",
+   "grupo": "tat-176",
+   "pedacos": [
+    [
+     "eu entendi",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:177:todo",
+   "frase": "Eu entendi?",
+   "lingua": "pt",
+   "grupo": "tat-176",
+   "pedacos": [
+    [
+     "eu entendi",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:178:todo",
+   "frase": "Já comeste.",
+   "lingua": "pt",
+   "grupo": "tat-178",
+   "pedacos": [
+    [
+     "já comeste",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:179:todo",
+   "frase": "Já comeste?",
+   "lingua": "pt",
+   "grupo": "tat-178",
+   "pedacos": [
+    [
+     "já comeste",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:180:todo",
+   "frase": "São do Tom.",
+   "lingua": "pt",
+   "grupo": "tat-180",
+   "pedacos": [
+    [
+     "são do tom",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:181:todo",
+   "frase": "São do Tom?",
+   "lingua": "pt",
+   "grupo": "tat-180",
+   "pedacos": [
+    [
+     "são do tom",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:182:todo",
+   "frase": "Tom está lá.",
+   "lingua": "pt",
+   "grupo": "tat-182",
+   "pedacos": [
+    [
+     "tom está lá",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:183:todo",
+   "frase": "Tom está lá?",
+   "lingua": "pt",
+   "grupo": "tat-182",
+   "pedacos": [
+    [
+     "tom está lá",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:184:todo",
+   "frase": "Tom é famoso.",
+   "lingua": "pt",
+   "grupo": "tat-184",
+   "pedacos": [
+    [
+     "tom é famoso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:185:todo",
+   "frase": "Tom é famoso?",
+   "lingua": "pt",
+   "grupo": "tat-184",
+   "pedacos": [
+    [
+     "tom é famoso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:186:todo",
+   "frase": "Isto é vinho.",
+   "lingua": "pt",
+   "grupo": "tat-186",
+   "pedacos": [
+    [
+     "isto é vinho",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:187:todo",
+   "frase": "Isto é vinho?",
+   "lingua": "pt",
+   "grupo": "tat-186",
+   "pedacos": [
+    [
+     "isto é vinho",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:188:todo",
+   "frase": "Isto é falso.",
+   "lingua": "pt",
+   "grupo": "tat-188",
+   "pedacos": [
+    [
+     "isto é falso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:189:todo",
+   "frase": "Isto é falso?",
+   "lingua": "pt",
+   "grupo": "tat-188",
+   "pedacos": [
+    [
+     "isto é falso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:190:todo",
+   "frase": "Tom está aqui.",
+   "lingua": "pt",
+   "grupo": "tat-190",
+   "pedacos": [
+    [
+     "tom está aqui",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:191:todo",
+   "frase": "Tom está aqui?",
+   "lingua": "pt",
+   "grupo": "tat-190",
+   "pedacos": [
+    [
+     "tom está aqui",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:192:todo",
+   "frase": "Isso é grátis.",
+   "lingua": "pt",
+   "grupo": "tat-192",
+   "pedacos": [
+    [
+     "isso é grátis",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:193:todo",
+   "frase": "Isso é grátis?",
+   "lingua": "pt",
+   "grupo": "tat-192",
+   "pedacos": [
+    [
+     "isso é grátis",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:194:todo",
+   "frase": "Tu és honesto.",
+   "lingua": "pt",
+   "grupo": "tat-194",
+   "pedacos": [
+    [
+     "tu és honesto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:195:todo",
+   "frase": "Tu és honesto?",
+   "lingua": "pt",
+   "grupo": "tat-194",
+   "pedacos": [
+    [
+     "tu és honesto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:196:todo",
+   "frase": "Tu és honesta.",
+   "lingua": "pt",
+   "grupo": "tat-196",
+   "pedacos": [
+    [
+     "tu és honesta",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:197:todo",
+   "frase": "Tu és honesta?",
+   "lingua": "pt",
+   "grupo": "tat-196",
+   "pedacos": [
+    [
+     "tu és honesta",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:198:todo",
+   "frase": "São canadenses.",
+   "lingua": "pt",
+   "grupo": "tat-198",
+   "pedacos": [
+    [
+     "são canadenses",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:199:todo",
+   "frase": "São canadenses?",
+   "lingua": "pt",
+   "grupo": "tat-198",
+   "pedacos": [
+    [
+     "são canadenses",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:200:todo",
+   "frase": "Posso te ligar.",
+   "lingua": "pt",
+   "grupo": "tat-200",
+   "pedacos": [
+    [
+     "posso te ligar",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:201:todo",
+   "frase": "Posso te ligar?",
+   "lingua": "pt",
+   "grupo": "tat-200",
+   "pedacos": [
+    [
+     "posso te ligar",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:202:todo",
+   "frase": "Você é honesta.",
+   "lingua": "pt",
+   "grupo": "tat-202",
+   "pedacos": [
+    [
+     "você é honesta",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:203:todo",
+   "frase": "Você é honesta?",
+   "lingua": "pt",
+   "grupo": "tat-202",
+   "pedacos": [
+    [
+     "você é honesta",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:204:todo",
+   "frase": "Tom é aposentado.",
+   "lingua": "pt",
+   "grupo": "tat-204",
+   "pedacos": [
+    [
+     "tom é aposentado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:205:todo",
+   "frase": "Tom é aposentado?",
+   "lingua": "pt",
+   "grupo": "tat-204",
+   "pedacos": [
+    [
+     "tom é aposentado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:206:todo",
+   "frase": "Eu não disse isso.",
+   "lingua": "pt",
+   "grupo": "tat-206",
+   "pedacos": [
+    [
+     "eu não disse isso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:207:todo",
+   "frase": "Eu não disse isso?",
+   "lingua": "pt",
+   "grupo": "tat-206",
+   "pedacos": [
+    [
+     "eu não disse isso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:208:todo",
+   "frase": "Você está morrendo.",
+   "lingua": "pt",
+   "grupo": "tat-208",
+   "pedacos": [
+    [
+     "você está morrendo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:209:todo",
+   "frase": "Você está morrendo?",
+   "lingua": "pt",
+   "grupo": "tat-208",
+   "pedacos": [
+    [
+     "você está morrendo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:210:todo",
+   "frase": "Vocês são honestas.",
+   "lingua": "pt",
+   "grupo": "tat-210",
+   "pedacos": [
+    [
+     "vocês são honestas",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:211:todo",
+   "frase": "Vocês são honestas?",
+   "lingua": "pt",
+   "grupo": "tat-210",
+   "pedacos": [
+    [
+     "vocês são honestas",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:212:todo",
+   "frase": "Tom está aposentado.",
+   "lingua": "pt",
+   "grupo": "tat-212",
+   "pedacos": [
+    [
+     "tom está aposentado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:213:todo",
+   "frase": "Tom está aposentado?",
+   "lingua": "pt",
+   "grupo": "tat-212",
+   "pedacos": [
+    [
+     "tom está aposentado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:214:todo",
+   "frase": "É isso o que o Tom quer.",
+   "lingua": "pt",
+   "grupo": "tat-214",
+   "pedacos": [
+    [
+     "é isso o que o tom quer",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:215:todo",
+   "frase": "É isso o que o Tom quer?",
+   "lingua": "pt",
+   "grupo": "tat-214",
+   "pedacos": [
+    [
+     "é isso o que o tom quer",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:216:todo",
+   "frase": "Tom não quer fazer isso.",
+   "lingua": "pt",
+   "grupo": "tat-216",
+   "pedacos": [
+    [
+     "tom não quer fazer isso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:217:todo",
+   "frase": "Tom não quer fazer isso?",
+   "lingua": "pt",
+   "grupo": "tat-216",
+   "pedacos": [
+    [
+     "tom não quer fazer isso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:218:todo",
+   "frase": "Eu tenho que ir para Boston.",
+   "lingua": "pt",
+   "grupo": "tat-218",
+   "pedacos": [
+    [
+     "eu tenho que ir para boston",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:219:todo",
+   "frase": "Eu tenho que ir para Boston?",
+   "lingua": "pt",
+   "grupo": "tat-218",
+   "pedacos": [
+    [
+     "eu tenho que ir para boston",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:220:todo",
+   "frase": "Acordem.",
+   "lingua": "pt",
+   "grupo": "tat-220",
+   "pedacos": [
+    [
+     "acordem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:221:todo",
+   "frase": "Acordem!",
+   "lingua": "pt",
+   "grupo": "tat-220",
+   "pedacos": [
+    [
+     "acordem",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:222:todo",
+   "frase": "Não pule.",
+   "lingua": "pt",
+   "grupo": "tat-222",
+   "pedacos": [
+    [
+     "não pule",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:223:todo",
+   "frase": "Não pule!",
+   "lingua": "pt",
+   "grupo": "tat-222",
+   "pedacos": [
+    [
+     "não pule",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:224:todo",
+   "frase": "Venha de novo.",
+   "lingua": "pt",
+   "grupo": "tat-224",
+   "pedacos": [
+    [
+     "venha de novo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:225:todo",
+   "frase": "Venha de novo!",
+   "lingua": "pt",
+   "grupo": "tat-224",
+   "pedacos": [
+    [
+     "venha de novo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:226:todo",
+   "frase": "Vocês venceram.",
+   "lingua": "pt",
+   "grupo": "tat-226",
+   "pedacos": [
+    [
+     "vocês venceram",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:227:todo",
+   "frase": "Vocês venceram!",
+   "lingua": "pt",
+   "grupo": "tat-226",
+   "pedacos": [
+    [
+     "vocês venceram",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:228:todo",
+   "frase": "Pare de brigar.",
+   "lingua": "pt",
+   "grupo": "tat-228",
+   "pedacos": [
+    [
+     "pare de brigar",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:229:todo",
+   "frase": "Pare de brigar!",
+   "lingua": "pt",
+   "grupo": "tat-228",
+   "pedacos": [
+    [
+     "pare de brigar",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:230:todo",
+   "frase": "Fique abaixado.",
+   "lingua": "pt",
+   "grupo": "tat-230",
+   "pedacos": [
+    [
+     "fique abaixado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:231:todo",
+   "frase": "Fique abaixado!",
+   "lingua": "pt",
+   "grupo": "tat-230",
+   "pedacos": [
+    [
+     "fique abaixado",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:232:todo",
+   "frase": "Essa é a minha fala.",
+   "lingua": "pt",
+   "grupo": "tat-232",
+   "pedacos": [
+    [
+     "essa é a minha fala",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:233:todo",
+   "frase": "Essa é a minha fala!",
+   "lingua": "pt",
+   "grupo": "tat-232",
+   "pedacos": [
+    [
+     "essa é a minha fala",
+     "exclama"
+    ]
+   ]
   }
  ]
 }

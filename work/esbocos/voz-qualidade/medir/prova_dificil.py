@@ -15,7 +15,7 @@ from sklearn.pipeline import make_pipeline
 nova = lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=4000, class_weight='balanced'))
 T = eg.TIPOS
 # 1 · O TRIO
-sem_hc = np.array(['Hace calor' not in d for d in eg.D])
+sem_hc = np.array(['Hace calor' not in d for d in eg.D]) & (eg.LG == 'es')
 clf = nova().fit(eg.X[sem_hc], eg.Y[sem_hc])
 V = {t: [] for t in range(3)}
 for d, x, y in zip(eg.D, eg.X, eg.Y):
@@ -38,7 +38,7 @@ def escreve(a):
     return WP.batch_decode(ids, skip_special_tokens=True)[0].strip()
 
 
-clf = nova().fit(eg.X, eg.Y)
+clf = nova().fit(eg.X[eg.LG == 'es'], eg.Y[eg.LG == 'es'])
 C28 = {x['n']: x for x in json.load(open(os.path.join(cb.CART, 'cartilha.json'), encoding='utf-8'))}[28]
 certos = [{'afirmação': 0, 'pergunta': 1, 'exclamação': 2}[f['tipo']] for f in C28['frases']]
 a = cb.le(os.path.join(cb.CART, '28.m4a'))
