@@ -173,3 +173,8 @@ CONTROLE que prova que o ouvido não inventa, (4) um GABARITO escondido, (5) o O
 O ACERVO (contado): pt 98 sim/não · 63 com palavra · 102 "!" (84 pessoas); es 302 · 69 · 409 (252 pessoas). O português é pouco:
 baixar do Common Voice só as perguntas e exclamações (e as afirmações das mesmas pessoas).
 ORDEM: 3 (o medidor) → 2 (o lugar) → 4a sim/não × afirma → pergunta com palavra → 6 viva/morta → 5 o senhor → exclamação → 7 o Argus.
+PASSO 1 feito (07/12, dono: "ir aos poucos"; medir/entonacao_passo1.py, 10 pessoas × pergunta sim/não + afirmação): o MEDIDOR presta —
+praat × pyin concordam em 95% dos pedaços; 1 fala reprovada no controle (era inglês, "Do You Puffy?"), 1 com oitava pulando (16%).
+Olhada crua (sem o lugar certo): a pergunta sobe mais que a afirmação da mesma pessoa em 9 de 10 (mediana +7 semitons). Lições para o
+passo 2: (a) "pergunta" só se a frase COMEÇA com ¿ (títulos entre aspas "¿Sabes?" no meio da frase não são pergunta); (b) a falha é uma
+afirmação que "sobe" 25 semitons no fim — provável ruído/voz rouca no fim, o lugar certo (sílaba forte) deve resolver; o dono ouve.
