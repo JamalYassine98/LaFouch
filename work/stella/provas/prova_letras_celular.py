@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     v('Roboto' in fonte('#a'), "'Segoe UI' do app → Roboto, a letra do Android (%s)" % fonte('#a'))
     v('Roboto' in fonte('#b'), 'negrito também na Roboto (%s)' % fonte('#b'))
     v('Roboto' in fonte('#c'), 'itálico na Roboto itálica (%s)' % fonte('#c'))
-    v('Liberation Serif' in fonte('#d'), 'Georgia (a letra do título) → a serifa do celular (%s)' % fonte('#d'))
+    v('Noto Serif' in fonte('#d'), 'Georgia (a letra do título) → a Noto Serif, a serifa do Android do dono (%s)' % fonte('#d'))
     v('Roboto' in fonte('#e'), 'Inter → Roboto, como no Android (%s)' % fonte('#e'))
     A.ctx.close()
     if A.b: A.b.close()

@@ -47,17 +47,19 @@ DPR = 2   # a foto nítida no celular do dono (20:40: em 1× ela chegava esticad
 # sua tela"). O app pede 'Segoe UI', system-ui…: no Android do dono isso é a Roboto; no Windows do PC era a Segoe UI. O aparelho do
 # Argus é o celular do dono, em qualquer computador: as letras do Android (as mesmas do simulador, motor/letras/arquivos) entram
 # pela própria página antes de ela nascer (FontFace, servidas no endereço do app — nada da máquina, nada mexe no app).
+# a serifa (os títulos, --display: Georgia, serif) é a NOTO SERIF, a do Android do dono (07/12 00:37: "a tela dele continua estranha" —
+# a Liberation Serif, de jornal, não é a do celular dele). Arquivos da Noto Serif (OFL) em motor/letras/arquivos.
 LETRAS_CELULAR = {'Segoe UI': 'Roboto[wdth,wght].ttf', 'Inter': 'Roboto[wdth,wght].ttf', 'Roboto': 'Roboto[wdth,wght].ttf',
-                  'Georgia': 'LiberationSerif-Regular.ttf', 'Times New Roman': 'LiberationSerif-Regular.ttf'}
-LETRAS_ITALICO = {'Roboto[wdth,wght].ttf': 'Roboto-Italic[wdth,wght].ttf', 'LiberationSerif-Regular.ttf': 'LiberationSerif-Italic.ttf'}
-LETRAS_NEGRITO = {'LiberationSerif-Regular.ttf': 'LiberationSerif-Bold.ttf'}
+                  'Georgia': 'NotoSerif-latin-400-normal.woff2', 'Times New Roman': 'NotoSerif-latin-400-normal.woff2', 'Noto Serif': 'NotoSerif-latin-400-normal.woff2'}
+LETRAS_ITALICO = {'Roboto[wdth,wght].ttf': 'Roboto-Italic[wdth,wght].ttf', 'NotoSerif-latin-400-normal.woff2': 'NotoSerif-latin-400-italic.woff2'}
+LETRAS_NEGRITO = {'NotoSerif-latin-400-normal.woff2': 'NotoSerif-latin-700-normal.woff2'}
 
 
 def letras_do_celular(ctx):
     import sim, json as J
     pasta = os.path.join(sim.LETRAS_DIR, 'arquivos')
     ctx.route('**/__letras__/*', lambda r: r.fulfill(path=os.path.join(pasta, os.path.basename(r.request.url.split('?')[0]).replace('%5B', '[').replace('%5D', ']').replace('%2C', ',')),
-                                                      headers={'content-type': 'font/ttf', 'cache-control': 'max-age=31536000'}))
+                                                      headers={'content-type': 'font/woff2' if r.request.url.split('?')[0].endswith('.woff2') else 'font/ttf', 'cache-control': 'max-age=31536000'}))
     faces = []
     for fam, arq in LETRAS_CELULAR.items():
         variavel = '[' in arq
