@@ -120,6 +120,14 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     return acao
 
 
+def _aprende(CX=None):   # o aprendizado da Stella (cerebro/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
+    try:
+        sys.path.insert(0, casa.cerebro()); import aprende
+        if CX: aprende.PASTA = os.path.join(CX, 'aprendizado')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
+        return aprende
+    except Exception: return None
+
+
 def nao_toquei(mensagem, acao, textos):
     """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
     if not set(_palavras(mensagem)) & set(TOQUE): return 'Não toquei, senhor: o senhor não mandou mexer.'
@@ -185,6 +193,13 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
                 visto = m['em']
                 hist = [x for x in S.mensagens() if x.get('em', '') < m['em']]
                 if not para_mim(m.get('texto') or '', hist): continue   # falou com outro da mesa: o Argus fica quieto
+                ap = _aprende(CX)   # B5 (dono 06/12 23:55): o veredito do caso anterior, e "Argus, aprende/esquece: …"
+                if ap:
+                    try:
+                        ap.veredito(QUEM.lower(), m.get('texto'))
+                        ensinou = ap.comando(QUEM.lower(), m.get('texto'))
+                    except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
+                    if ensinou: S.fala(ensinou[:500]); continue
                 n = _numero(sala, max(n, getattr(S, 'inicio', 0)))   # o número vem depois das ordens passadas pela faxina
                 tela, tx = _olhos(pedidos) if pedidos is not None else (None, [])   # a tela DELE (onde as mãos tocam)
                 if tela is None: tela, tx = _tela(S, n, falas=hist)   # sem o aparelho dele: a do celular do dono, como antes
@@ -197,8 +212,13 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
                 else: S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
                 if rp.get('acao') and pedidos is not None:   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
                     volta = queue.Queue(); pedidos.put((rp['acao'], volta))
-                    try: S.fala(('Feito: %s.' % volta.get(timeout=20))[:500])
-                    except queue.Empty: S.fala('Tentei, senhor, mas as minhas mãos não responderam a tempo.')
+                    try: rp['resultado'] = 'Feito: %s.' % volta.get(timeout=20)
+                    except queue.Empty: rp['resultado'] = 'Tentei, senhor, mas as minhas mãos não responderam a tempo.'
+                    S.fala(rp['resultado'][:500])
+                elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
+                if ap:
+                    try: ap.caso(QUEM.lower(), m.get('texto'), tela, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=m.get('em'))
+                    except Exception as e: log('aprendizado: %s' % str(e)[:160])
                 with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': tela, 'textos': tx, 'argus': rp.get('texto'), 'degrau': rp.get('degrau'), 'caminho': rp.get('caminho')}, ensure_ascii=False) + '\n')
             json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
             if ultima(CX) not in ('', getattr(S, 'codigo', '')): log('vigia: o senhor abriu outra mesa; o Argus vai para ela'); break   # um corpo só: as mãos já foram

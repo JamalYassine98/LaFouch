@@ -85,6 +85,9 @@ def _ficha(pergunta=''):
         # ("o que a APP está fazendo?", "a v659 saiu?") sem inventar e sem acordar ninguém
         import consulta; st = consulta.status()
         if st: t += '\n\nO TIME AGORA (docs/STATUS.md — use para perguntas sobre quem faz o quê; sem a resposta aqui, diga "Não sei, senhor — chamo a <SESSÃO>?"):\n' + st[:1800]
+        # B5 (dono 06/12 23:55): o que o DONO ensinou ("Argus, aprende: …") e os casos parecidos que ele já viveu (deu certo / errado)
+        import aprende; ap = aprende.para_o_cerebro('argus', pergunta)
+        if ap: t += '\n\n' + ap[:1600]
     except Exception: pass
     return t
 
