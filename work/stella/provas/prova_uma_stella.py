@@ -29,7 +29,8 @@ def onde(mod, nuvem):   # onde o cérebro guarda, rodando no PC (casa) ou no cor
 # 1 · o pensar
 caso('o mesmo código pensa nos dois corpos (vigia.atende → pede_stella → escada)',
      bool(linhas('work/stella/central/lugar.py', r'corpo\.vigia\(')) and bool(linhas('work/stella/central/ponte_stella.py', r'vigia\.atende\(')))
-env = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'set-env-vars|set-secrets'))
+# as chaves vêm do COFRE do teste (Secret Manager): o laço das chaves e o --set-secrets do trabalho (NUVEM 07/12)
+env = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'set-env-vars|for K in')) if linhas('work/stella/central/nuvem/sobe.sh', r'--set-secrets') else ''
 caso('a nuvem tem a chave do Groq (a escada grátis pensa com o PC desligado)', 'GROQ' in env,
      'o trabalho stella-mesa só recebe STELLA_RTDB: sem a chave a escada pula o Groq')
 caso('a nuvem pode subir aos pagos com o sim do dono (Haiku → Sonnet → Opus)', 'ANTHROPIC' in env, 'sem a chave da Anthropic no trabalho da nuvem')
@@ -37,7 +38,8 @@ caso('a nuvem pode subir aos pagos com o sim do dono (Haiku → Sonnet → Opus)
 fora = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'--exclude'))
 leva = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'-cf - '))
 caso('o caderno é o mesmo (está no projeto e vai na imagem da nuvem)', 'work/stella' in leva and 'caderno' not in fora)
-caso('o saber do projeto (STATUS, mapa, caminhos das telas) chega à nuvem', 'docs' in leva and 'retratos' not in fora,
+# o saber do projeto: o STATUS, o mapa e os caminhos das telas (os .json dos retratos do app; as fotos dos retratos ficam fora)
+caso('o saber do projeto (STATUS, mapa, caminhos das telas) chega à nuvem', all(x in leva for x in ('docs/STATUS.md', 'docs/APP-MAPA.md', 'retratos/app/*.json')),
      'a imagem leva só work/stella e work/kit, sem docs/ e sem os retratos')
 # as lições e a memória moram na NUVEM (cerebro/guarda.py): os dois corpos leem e escrevem o MESMO documento; o disco é só a cópia
 casa_ap = ''.join(linhas('work/stella/cerebro/aprende.py', r"guarda\.(le|grava)\('stellaAprendizado'"))

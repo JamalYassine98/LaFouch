@@ -11,7 +11,10 @@ function nuvem({ pc = false, usado = 0 } = {}) {
     pcOn: async (r) => { db.pcPerguntado = r; return pc; }, usado: async (m) => { db.mes = m; return usado; },
     marca: async (c, r) => { const k = c + '-' + r; if (db.marcas.has(k)) return false; db.marcas.add(k); return true; },
     fala: async (c, id, m) => db.falas.push([c, m, id]), liga: async (r, c, ...mais) => db.ligou.push([c, mais.length, r]),
+    escritorio: async (r, ate) => { const v = db.esc[r] || 0; db.esc[r] = ate; return !(v > db.agora); },
+    recusa: async (t) => db.recusas.push(t),
   };
+  db.esc = {}; db.recusas = []; db.agora = T;
   return db;
 }
 
@@ -33,7 +36,21 @@ function nuvem({ pc = false, usado = 0 } = {}) {
   ok((await M.atende(db.io, ped(), T)).faz === 'liga', 'cabe exatamente: liga');
   db = nuvem();
   ok((await M.atende(db.io, ped({ dados: { codigo: '398614', vence: T - 1 } }), T)).faz === 'vencida' && db.ligou.length === 0, 'pedido com a sala já vencida: não liga');
-  ok((await M.atende(db.io, ped({ acao: 'conversa' }), T)).faz === 'nada' && (await M.atende(db.io, ped({ para: 'hal' }), T)).faz === 'nada', 'outros pedidos (conversa, robô que não existe): não é com esta função');
+  ok((await M.atende(db.io, ped({ acao: 'voz_gera' }), T)).faz === 'nada' && (await M.atende(db.io, ped({ para: 'hal' }), T)).faz === 'nada', 'outros pedidos (voz, robô que não existe): não é com esta função');
+  // O ESCRITÓRIO (UMA Stella, dono 07/12 05:04): a conversa com o PC desligado é atendida pela nuvem — o mesmo atendimento, um trabalho só
+  const conv = (o) => ped(Object.assign({ acao: 'conversa', dados: { texto: 'Oi, Argus', lugar: 'sala' } }, o));
+  db = nuvem(); r = await M.atende(db.io, conv(), T);
+  ok(r.faz === 'liga' && db.ligou.length === 1 && db.ligou[0][0] === M.ESCR && db.ligou[0][2] === 'argus' && db.falas.length === 0, 'conversa com o PC desligado: liga o stella-mesa no escritório (argus, escritorio), sem "pensando…" na sala');
+  db.agora = T + 30e3; r = await M.atende(db.io, conv(), T + 30e3);
+  ok(r.faz === 'ja' && db.ligou.length === 1 && db.esc.argus === T + 30e3 + M.JANELA, 'a 2ª conversa com o trabalho valendo: não liga outro e renova a marca');
+  db.agora = T + 30e3 + M.JANELA + 1; r = await M.atende(db.io, conv(), db.agora);
+  ok(r.faz === 'liga' && db.ligou.length === 2, 'passou a janela sem conversa: a próxima liga um novo trabalho');
+  db = nuvem({ pc: true }); r = await M.atende(db.io, conv({ dados: { texto: 'Oi', lugar: 'mesa' } }), T);
+  ok(r.faz === 'pc' && db.ligou.length === 0, 'conversa com o PC presente: a ponte do PC atende, a nuvem não liga nada (um de cada)');
+  db = nuvem({ usado: M.COTA.limite - 10 }); r = await M.atende(db.io, conv(), T);
+  ok(r.faz === 'cota' && db.ligou.length === 0 && db.recusas[0] === M.textoFora('argus'), 'cota cheia: não liga e responde a conversa com "Argus fora…"');
+  db = nuvem(); ok((await M.atende(db.io, conv({ dados: { texto: 'x', lugar: 'cozinha' } }), T)).faz === 'nada', 'conversa de lugar inventado: nada');
+  ok(M.JANELA / 1000 < 180, 'a janela da marca é menor que a espera do trabalho (lugar.ESPERA_ESCRITORIO = 180 s): nenhuma conversa fica órfã');
   ok((await M.atende(db.io, ped({ dados: { codigo: '12ab', vence: T + H } }), T)).faz === 'nada' && db.ligou.length === 0, 'código fora do formato: nada');
   ok((await M.atende(db.io, ped({ dados: { codigo: '111111', vence: { toMillis: () => T + H } } }), T)).faz === 'liga', 'vence como Timestamp do Firestore também serve');
   // o molde da Stella: qualquer robô

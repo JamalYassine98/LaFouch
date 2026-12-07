@@ -106,15 +106,18 @@ MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
     }
 """
-SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; fecha depois de 1 h parada
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
-    // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual (o crachá não tem hora: vale enquanto a sala viver — viva()) do login daquela sessão (entrar de novo troca o velho)
+    // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {
       return request.auth != null && request.auth.token.get('sala', '') == c
         && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
     }
     function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
     function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
+    // a conversa de grupo (07/12 04:16): a quem a fala do dono responde — uma sessão da lista e o 'em' daquela fala
+    function respondeOk(r) { return r is map && r.keys().hasOnly(['sessao', 'em']) && r.keys().hasAll(['sessao', 'em'])
+      && r.sessao is string && r.sessao.matches('^(""" + '|'.join(SESSOES) + """)$') && r.em is string && r.em.size() <= 40; }
     // MESA SEM PRAZO (dono 06/12 23:40): a sala acaba 1 h depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') —
     // a mesma conta de functions/sala.js; 'vence' é só para o TTL
     function fim(d) { return d.get('ativa', d.criada) + duration.value(1, 'h'); }
@@ -149,8 +152,10 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
       // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
       match /mensagens/{m} {
         allow create: if viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao', 'responde']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
           && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          // conversa de grupo (aprovada 07/12 04:16): a fala do dono pode responder a uma sessão — responde:{sessao (da lista), em ≤ 40}
+          && (!('responde' in request.resource.data) || (request.resource.data.de == 'dono' && respondeOk(request.resource.data.responde)))
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);

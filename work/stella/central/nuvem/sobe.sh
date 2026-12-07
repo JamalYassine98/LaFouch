@@ -1,6 +1,6 @@
 #!/bin/bash
 # STELLA · monta a imagem LEVE da mesa NO GOOGLE (Cloud Build) e põe/atualiza o trabalho "stella-mesa" — a mesa de QUALQUER robô
-# na nuvem (o molde, dono 06/12 11:28; B8 aprovada 05/12 23:54). Args do trabalho: <robô> <código> <vence>.
+# na nuvem (o molde, dono 06/12 11:28; B8 aprovada 05/12 23:54). Args do trabalho: <robô> <código> (sem prazo: sai quando a sala acaba).
 # Mesmo repositório "stella" da colmeia; conta PRINCIPAL, projeto lafouch-teste, só o grátis. Precisa de: gcloud logado (o dono faz o
 # login; nenhuma senha passa por aqui) e ARGUS_RTDB = o endereço do Realtime Database do teste (a NUVEM passa, B2).
 set -e
@@ -12,11 +12,25 @@ R=$(git -C "$(dirname "$0")" rev-parse --show-toplevel); CTX=$(mktemp -d)   # a 
 tar -C "$R" --exclude=__pycache__ --exclude=work/esbocos --exclude=saida --exclude='work/stella/robos/argus/retratos' \
     --exclude='work/stella/robos/argus/projetos' --exclude='work/stella/robos/argus/provas' --exclude='work/stella/robos/argus/relatorios' \
     --exclude='work/stella/provas' --exclude='work/stella/ferramentas' -cf - work/stella work/kit | tar -C "$CTX" -xf -
+# o SABER DO PROJETO (UMA Stella, dono 07/12 05:07): o mesmo que o Argus do PC lê — o que o time faz (docs/STATUS.md), o mapa aprovado
+# (docs/APP-MAPA.md) e os caminhos das telas (só os .json dos retratos do app, ~1 MB; as fotos ficam fora). É o retrato da hora da montagem.
+tar -C "$R" -cf - docs/STATUS.md docs/APP-MAPA.md $(cd "$R" && ls work/stella/robos/argus/retratos/app/*.json) | tar -C "$CTX" -xf -
 cp "$R/work/stella/central/nuvem/Dockerfile" "$CTX/Dockerfile"
 gcloud builds submit "$CTX" --tag "$IMG" --project "$P"
-# 1 vCPU / 2 GiB (conversa é leve; 60 min = 1,5% do grátis do mês), até 70 min (a mesa dura menos de 1 h), sem repetir sozinho
-gcloud run jobs deploy stella-mesa --image "$IMG" --region "$REG" --project "$P" --cpu 1 --memory 2Gi --task-timeout 70m \
-    --max-retries 0 --set-env-vars "STELLA_RTDB=$RTDB" \
+# as chaves dos cérebros (dono 07/12 05:04: "eu dei as chaves para a Stella da nuvem"): o trabalho lê do COFRE do teste (Secret Manager),
+# nunca do projeto nem da imagem. Liga só as que existem no cofre (sem ela, a escada pula aquele degrau); a conta stella-nuvem ganha a
+# leitura só daquele segredo. Os pagos (Anthropic) continuam só com o sim do dono: quem decide é a escada, pelas cotas (cerebro/cotas.py).
+SEGREDOS=""
+for K in GROQ_API_KEY ANTHROPIC_API_KEY; do
+  if gcloud secrets describe "$K" --project "$P" >/dev/null 2>&1; then
+    gcloud secrets add-iam-policy-binding "$K" --project "$P" --member "serviceAccount:stella-nuvem@$P.iam.gserviceaccount.com" \
+      --role roles/secretmanager.secretAccessor --condition=None -q >/dev/null
+    SEGREDOS="$SEGREDOS,$K=$K:latest"
+  else echo "AVISO: o cofre do teste não tem $K — a Stella da nuvem pensa sem ele (o dono cria o segredo $K no Secret Manager do teste)"; fi
+done
+# 1 vCPU / 2 GiB; a mesa não tem prazo (06/12 23:40): o trabalho sai quando a sala acaba; 8 h é só o teto de segurança (o grátis do mês: ~66 h de 1 vCPU), sem repetir sozinho
+gcloud run jobs deploy stella-mesa --image "$IMG" --region "$REG" --project "$P" --cpu 1 --memory 2Gi --task-timeout 8h \
+    --max-retries 0 --set-env-vars "STELLA_RTDB=$RTDB" ${SEGREDOS:+--set-secrets "${SEGREDOS#,}"} \
     --service-account "stella-nuvem@$P.iam.gserviceaccount.com"   # o crachá da nuvem (stellaPasse onde:nuvem), sem chave
 # só a imagem nova fica guardada (o grátis do Artifact Registry é 0,5 GB)
 T=${IMG##*:}

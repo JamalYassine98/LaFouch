@@ -182,12 +182,22 @@ service cloud.firestore {
       allow read: if dono();
     }
     // o que o robô aprendeu na conversa com o dono (D3): cada robô escreve e lê só o próprio; o dono lê tudo e pode apagar
+    // O CÉREBRO DA STELLA (dono 07/12 04:47: "a Stella é a colmeia, mora na nuvem; o PC potencializa"): UM cérebro só para os seis
+    // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos e /licoes) e o que lembra (stellaMemoria/<robô>).
+    // Cada documento: {robo (quem gravou por último), linhas (uma linha JSON por linha)}; qualquer crachá da Stella lê e grava; o dono lê e apaga.
+    function cerebro() {
+      return request.resource.data.keys().hasOnly(['robo', 'linhas']) && request.resource.data.keys().hasAll(['robo', 'linhas'])
+        && request.resource.data.robo == request.auth.token.robo
+        && request.resource.data.linhas is string && request.resource.data.linhas.size() <= 900000;
+    }
     match /stellaAprendizado/{d} {
-      allow read: if dono() || (cracha() && resource.data.robo == request.auth.token.robo);
-      allow create: if request.resource.data.keys().hasOnly(['robo', 'licao', 'quando'])
-        && request.resource.data.keys().hasAll(['robo', 'licao', 'quando'])
-        && texto(request.resource.data.licao, 500) && request.resource.data.quando == request.time
-        && ((cracha() && request.resource.data.robo == request.auth.token.robo) || (dono() && request.resource.data.robo in robos()));
+      allow read: if dono() || cracha();
+      allow create, update: if cracha() && d in ['casos', 'licoes'] && cerebro();
+      allow delete: if dono();
+    }
+    match /stellaMemoria/{r} {
+      allow read: if dono() || cracha();
+      allow create, update: if cracha() && r in robos() && cerebro();
       allow delete: if dono();
     }
     // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina

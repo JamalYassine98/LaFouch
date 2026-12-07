@@ -27,10 +27,13 @@ const PESSOAS = {
   'sessão (passe de 1 h)': { uid: 'sessao-1', claims: { sessao: true, ate: Date.now() + 3600e3 } },
   'sessão vencida': { uid: 'sessao-2', claims: { sessao: true, ate: Date.now() - 60e3 } },
 };
+// um documento do cérebro da Stella: {robo, linhas (uma linha JSON por linha)}
+const cer = (robo) => ({ robo, linhas: '{"robo":"' + robo + '","texto":"Tela 2 px fora não é urgente."}' });
 const ctx = (env, p) => (p ? env.authenticatedContext(p.uid, p.claims || { email: p.email, email_verified: true }).firestore() : env.unauthenticatedContext().firestore());
 const ACOES = ['get', 'list', 'create', 'update', 'delete'];
 
 // quem o retrato deixa: 'todos' | 'dono' | 'dona_do_doc' (o documento testado da cliente tem o nome = uid dela)
+const ROBOS = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'];   // os robôs da Stella (robos() nas regras)
 function pode(regra, acao, pessoa, idDoc) {
   if (regra === 'fechada') return false;
   const q = regra[acao] || [];
@@ -38,6 +41,7 @@ function pode(regra, acao, pessoa, idDoc) {
   if (!pessoa) return false;
   if (q.includes('dono') && pessoa.uid === DONO.uid && pessoa.email === DONO.email) return true;
   if (q.includes('dona_do_doc') && pessoa.uid === idDoc) return true;
+  if (q.includes('cracha') && pessoa.claims && ROBOS.includes(pessoa.claims.robo) && pessoa.claims.ate > Date.now()) return true;
   return false;
 }
 function tenta(db, col, id, acao) {
@@ -168,10 +172,27 @@ async function confere(regrasTexto, nome) {
       ['stellaPedidos', 'dono', 'o dono apaga um pedido', false, ['stellaPedidos', 'p1', ped({ quando: Timestamp.now() })], (db) => deleteDoc(doc(db, 'stellaPedidos', 'p1'))],
       // avisos, aprendizado e digital
       ['stellaAvisos', 'robô argus no PC', 'robô escreve um aviso direto', false, null, (db) => setDoc(doc(db, 'stellaAvisos', 'a1'), { texto: 'oi' })],
-      ['stellaAprendizado', 'robô argus no PC', 'o robô guarda a própria lição', true, null, (db) => addDoc(collection(db, 'stellaAprendizado'), { robo: 'argus', licao: 'Tela 2 px fora não é urgente.', quando: serverTimestamp() })],
-      ['stellaAprendizado', 'robô argus no PC', 'o robô guarda lição de outro', false, null, (db) => addDoc(collection(db, 'stellaAprendizado'), { robo: 'titan', licao: 'x', quando: serverTimestamp() })],
-      ['stellaAprendizado', 'robô semp na nuvem', 'outro robô lê a lição do argus', false, ['stellaAprendizado', 'l1', { robo: 'argus', licao: 'x' }], (db) => getDoc(doc(db, 'stellaAprendizado', 'l1'))],
-      ['stellaAprendizado', 'dono', 'o app guarda a lição do Titan', true, null, (db) => addDoc(collection(db, 'stellaAprendizado'), { robo: 'titan', licao: 'Dólar 3% não é urgente.', quando: serverTimestamp() })],
+      // O CÉREBRO DA STELLA (dono 07/12 04:47): um só para os seis robôs — stellaAprendizado/{casos|licoes} e stellaMemoria/<robô>
+      ['stellaAprendizado', 'robô argus no PC', 'o Argus guarda as lições da Stella', true, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'licoes'), cer('argus'))],
+      ['stellaAprendizado', 'robô semp na nuvem', 'o Semp na nuvem lê o que o Argus gravou (um cérebro só)', true, ['stellaAprendizado', 'casos', cer('argus')], (db) => getDoc(doc(db, 'stellaAprendizado', 'casos'))],
+      ['stellaAprendizado', 'robô semp na nuvem', 'o Semp grava os casos por cima do Argus', true, ['stellaAprendizado', 'casos', cer('argus')], (db) => setDoc(doc(db, 'stellaAprendizado', 'casos'), cer('semp'))],
+      ['stellaAprendizado', 'robô argus no PC', 'TRAVA: grava assinando como outro robô', false, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'licoes'), cer('titan'))],
+      ['stellaAprendizado', 'robô argus no PC', 'TRAVA: documento inventado', false, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'senhas'), cer('argus'))],
+      ['stellaAprendizado', 'robô argus no PC', 'TRAVA: campo a mais', false, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'licoes'), Object.assign(cer('argus'), { dono: true }))],
+      ['stellaAprendizado', 'robô argus no PC', 'TRAVA: mais de 900 mil letras', false, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'licoes'), { robo: 'argus', linhas: 'x'.repeat(900001) })],
+      ['stellaAprendizado', 'robô argus no PC', 'TRAVA: o robô apaga o cérebro', false, ['stellaAprendizado', 'casos', cer('argus')], (db) => deleteDoc(doc(db, 'stellaAprendizado', 'casos'))],
+      ['stellaAprendizado', 'robô com crachá vencido', 'TRAVA: crachá vencido lê o cérebro', false, ['stellaAprendizado', 'casos', cer('argus')], (db) => getDoc(doc(db, 'stellaAprendizado', 'casos'))],
+      ['stellaAprendizado', 'robô inventado', 'TRAVA: robô inventado grava', false, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'licoes'), cer('intruso'))],
+      ['stellaAprendizado', 'cliente', 'TRAVA: cliente lê o cérebro', false, ['stellaAprendizado', 'casos', cer('argus')], (db) => getDoc(doc(db, 'stellaAprendizado', 'casos'))],
+      ['stellaAprendizado', 'sessão (passe de 1 h)', 'TRAVA: sessão grava o cérebro', false, null, (db) => setDoc(doc(db, 'stellaAprendizado', 'licoes'), cer('argus'))],
+      ['stellaAprendizado', 'dono', 'o dono lê o cérebro', true, ['stellaAprendizado', 'casos', cer('argus')], (db) => getDoc(doc(db, 'stellaAprendizado', 'casos'))],
+      ['stellaAprendizado', 'dono', 'o dono apaga', true, ['stellaAprendizado', 'casos', cer('argus')], (db) => deleteDoc(doc(db, 'stellaAprendizado', 'casos'))],
+      ['stellaMemoria', 'robô argus no PC', 'o Argus guarda a própria memória', true, null, (db) => setDoc(doc(db, 'stellaMemoria', 'argus'), cer('argus'))],
+      ['stellaMemoria', 'robô semp na nuvem', 'o Semp lê a memória do Argus (a colmeia lembra junto)', true, ['stellaMemoria', 'argus', cer('argus')], (db) => getDoc(doc(db, 'stellaMemoria', 'argus'))],
+      ['stellaMemoria', 'robô argus no PC', 'TRAVA: memória de robô inventado', false, null, (db) => setDoc(doc(db, 'stellaMemoria', 'intruso'), cer('argus'))],
+      ['stellaMemoria', 'cliente', 'TRAVA: cliente lê a memória', false, ['stellaMemoria', 'argus', cer('argus')], (db) => getDoc(doc(db, 'stellaMemoria', 'argus'))],
+      ['stellaMemoria', 'robô argus no PC', 'TRAVA: o robô apaga a memória', false, ['stellaMemoria', 'argus', cer('argus')], (db) => deleteDoc(doc(db, 'stellaMemoria', 'argus'))],
+      ['stellaMemoria', 'dono', 'o dono apaga a memória', true, ['stellaMemoria', 'argus', cer('argus')], (db) => deleteDoc(doc(db, 'stellaMemoria', 'argus'))],
       ['stellaDigital', 'dono', 'o dono grava a digital pelo aparelho', false, null, (db) => setDoc(doc(db, 'stellaDigital', 'dg9'), { ate: dias(1) })],
       // máquinas e estudos (fatia 2)
       ['stellaMaquinas', 'robô argus no PC', 'o PC escreve o sinal de vida do PC', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq())],

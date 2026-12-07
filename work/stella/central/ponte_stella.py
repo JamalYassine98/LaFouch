@@ -88,8 +88,20 @@ def novos(robo, tok):
     for d in _http('POST', FS + ':runQuery', q, tok):
         if 'document' in d:
             doc = d['document']; f = {k: _v(x) for k, x in doc.get('fields', {}).items()}
-            if f.get('acao') in ACOES_DA_PONTE: f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; out.append(f)
+            if f.get('acao') in ACOES_DA_PONTE: f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; f['_versao'] = doc.get('updateTime'); out.append(f)
     return out
+
+
+def pega(doc, tok):
+    """PEGA o pedido para si, de uma vez (um de cada, dono 07/12 05:07): marca 'recebido' só se ninguém mexeu nele desde a leitura
+    (a versão lida em novos). O PC e a nuvem leem os mesmos pedidos; quem pega primeiro atende — o outro recebe False e passa."""
+    w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': 'recebido'}}}, 'updateMask': {'fieldPaths': ['estado']},
+         'updateTransforms': [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]}
+    if doc.get('_versao'): w['currentDocument'] = {'updateTime': doc['_versao']}
+    try: _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok); return True
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 409, 412): return False   # FAILED_PRECONDITION / ABORTED: outro corpo já pegou
+        raise
 
 
 def responde(doc, estado, resposta, tok):
@@ -367,7 +379,8 @@ def ciclo(CX, ff, log):
             try:
                 tok = cracha(robo)
                 for doc in novos(robo, tok):
-                    responde(doc, 'recebido', None, tok); log('ponte: %s %s' % (doc['acao'], doc['_id']))
+                    if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
+                    log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:
                         res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo) if doc['acao'] in ACOES_CONVERSA else
                                gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
