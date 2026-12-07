@@ -21,6 +21,7 @@
 |---|---|---|
 | APP | MESA EM VÍDEO V1 (aprovado 21:13): video-app.patch + prova_video.py; sem publicar | — |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
+| NUVEM | Mesa em vídeo V1: regras videoPede/videoResp (só teste) | tools/regras-teste.py |
 
 ## Fila
 
