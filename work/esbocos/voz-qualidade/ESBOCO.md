@@ -93,3 +93,22 @@ levemente vibrado (tepe), sem o R carioca forte nem o caipira · T/D antes de i 
 ou pré-tônico ficam t/d (dever) · e final → i, o final → u · L no fim da sílaba → u (mel, Brasil).
 FALTA: Lingua Libre (gravações por palavra, CC BY-SA) e um OUVIDO que ouça DIREITO cada contraste (s×ʃ, tepe×h×ɻ, tʃ×t) — o atual
 só ouve bem o tʃ (AUC 0,93); s×ʃ 0,64. Próximo: provar 2–3 ouvidos de sons nos nativos (carioca × paulista × Portugal × caipira) e ficar com o que ouve direito.
+
+## OBJETIVO DE HOJE (dono 07/12 manhã): "fazer a régua estudar a voz, para nunca mais errar SOTAQUE e ENTONAÇÃO; e uma forma de fazer as
+## frases eficientes, assim não precisa gerar centenas de milhares de frases repetidas". A régua é da Stella; a voz é de cada robô.
+### A · A régua estuda (sotaque + entonação) — aprende com nativos, nunca com regra inventada
+- SOTAQUE da frase inteira: ouvido XLS-R (medir/sotaque_frase.py). 1º exame 82,7% por frase (só 25 portugueses no Common Voice) — falta
+  mais acervo de Portugal (e do rio da Prata/Espanha para o espanhol) antes de valer; só entra na régua com ≥ 99% em quem ela nunca ouviu.
+- ENTONAÇÃO: o contorno da melodia (o tom ao longo da frase) aprendido de nativos lendo frases com "?", "!" e "." (as mesmas pessoas):
+  pergunta sobe no fim, exclamação tem força, afirmação pousa. Exame igual: acertar o tipo em ≥ 99% de quem ela nunca ouviu. Depois,
+  toda fala gerada passa pelos dois ouvidos; a que erra não sai (o gerador tenta de novo).
+### B · Frases eficientes — o LIVRO DE FALAS de cada robô (na voz dele), com a lógica:
+1. UMA frase = as palavras (sem pontuação, sem maiúscula); dentro dela as ENTONAÇÕES (afirma · pergunta · exclama…). "Buenos días",
+   "Buenos días?" e "Buenos días!" = uma frase, três entonações. Cada entonação é gerada UMA vez (na 1ª vez que é pedida) e fica.
+2. FRASES-MODELO com lugares: o que muda (números, nomes, telas) vai num LUGAR da frase ("Conferi {n} telas", "Senhor, {nome} chegou").
+   A parte fixa é gerada uma vez; o lugar é gerado à parte e entra NUMA PAUSA NATURAL da frase (onde se respira), nunca no meio da
+   melodia — é assim que soam bem os avisos de estação e de aeroporto. A régua confere a emenda (sem degrau de tom, volume ou ritmo);
+   emenda reprovada = a frase inteira é gerada de novo. Assim "Conferi 27 telas" e "Conferi 31 telas" não são duas gerações inteiras.
+3. O que ele diz sempre (bom dia, PC desligado, conferido…) a Stella grava antes, com o PC parado (como as 390 falas do site).
+4. Mudou a voz do robô ou a grafia de leitura de uma palavra → só as falas com aquela palavra são refeitas.
+Mora na ferramenta de voz da Stella (work/stella/ferramentas/voz), o livro de cada robô junto da voz dele.
