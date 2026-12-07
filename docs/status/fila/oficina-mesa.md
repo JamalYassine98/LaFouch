@@ -1,2 +1,2 @@
-IMPLEMENTAR — APROVADA 06/12 21:53 (pacote) + o '+' de adicionar gente (esboço a fazer)
+IMPLEMENTAR — APROVADA 06/12 21:53 (pacote)
 work/esbocos/oficina-mesa/ESBOCO.md
