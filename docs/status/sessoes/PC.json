@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796660453.3441403,
+   "r": "prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO"
+  },
+  {
    "t": 1796660097.9188206,
    "r": "correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796569823.63056,
    "r": "Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue."
-  },
-  {
-   "t": 1796559946.3972018,
-   "r": "B2 junta ao main (presença testada ao vivo); conserto do lf_boas no ramo pc/android-abertura-limpa; cotas esperam o dono (crachá stella recusado)"
   }
  ],
  "leu": 1796660115.2294564

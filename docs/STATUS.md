@@ -314,6 +314,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
 - 07/12 13:14 — PC: correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC
 - 07/12 13:11 — PC: trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12
 - 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
@@ -338,4 +339,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
 - 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
 - 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
-- 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14
