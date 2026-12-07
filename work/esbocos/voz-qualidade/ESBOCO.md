@@ -143,3 +143,4 @@ paraguaio não (ʎ / dʒ). Ouvido de SONS: wav2vec2 xlsr-53 espeak (medir/sheism
   esperados e é alinhada com o que o ouvido escreveu). Controle: Espanha 96% → 100% zero; México 98% → 99%. Gabarito igual (AR/UY 7/8, PY
   2/2 com y/lh/dj). O "sh" falso do Argus em "mí, sin" sumiu: a frase dele agora diz "0 ll/y = nada a julgar". MELHORIA 2 (o Argus com
   frases cheias de ll/y): pedida ao PC (recado 07/12), frases em argus-prova/.
+- O OUVIDO DO DONO conferiu (07/12): os 6 áudios (2 com "sh", 3 sem, o Argus de hoje) — "Excelente, funcionou à perfeição". A pista do "sh" vale.
