@@ -279,6 +279,7 @@
 - para **ESBOCO**: URGENTE (dono na mesa 23:23, 'ela ta me ignorando'): responda na mesa. A tela do Argus agora: Início v662, nítida 2×, parado esperando ordem — último quadro D:/
 - para **ESBOCO**: Argus fala e não toca: vigia.py toque_pedido descarta o alvo se ele aparece em QUALQUER mensagem do historico (todas as sessões e o dono) — 'Ajustes' já estava 
 - para **ESBOCO**: MESA SEM PRAZO: a parte da nuvem está publicada e conferida (a mesa atual passou a valer até 00:56 com a atividade). Faltam APP (tirar o 'até HH:MM', não fechar
+- para **ESBOCO**: stellaMesa publicada no teste chamando o job com [robô, código] (sem o 3º argumento). A cota agora reserva só a 1ª hora ao ligar: o job stella-mesa precisa soma
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC**: MESA SEM PRAZO publicada na nuvem de teste: o Argus (PC e nuvem: o job stella-mesa recebe 'vence' do pedido) e o tools/mesa.py não podem mais sair pelo vence do
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
