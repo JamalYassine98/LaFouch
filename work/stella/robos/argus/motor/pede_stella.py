@@ -93,6 +93,12 @@ ONDE = {'laboratorio': 'na SALA DO LABORATÓRIO, conversando com o dono pelo app
         'mesa': 'na MESA DE REUNIÃO da Stella, com o dono (os outros robôs ainda não chegaram: você é o primeiro)'}
 
 
+def _telas():
+    try:
+        sys.path.insert(0, casa.cerebro()); import caminhos; return caminhos.telas()
+    except Exception: return []
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
@@ -107,12 +113,14 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'invente o motivo (permissão, comando, acesso). Quando não sabe a CAUSA de um problema, responda "Não sei a causa, senhor." e '
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
          'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
-         '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}}.'
+         '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
+         'aparelho já sabe), {"resposta": "…", "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
     r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
                      ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
     a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
-    a = a if isinstance(a, dict) and a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip() else None
+    a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
+                                      or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
     return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho']}

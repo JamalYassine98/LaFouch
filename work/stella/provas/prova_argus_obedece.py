@@ -19,6 +19,10 @@ ok('"Não consigo ver a tela de vocês" logo depois do Argus é para ele', vigia
 ok('com o nome dele é para ele, mesmo depois da ESBOCO', vigia.para_mim('Argus, abre Ajustes', H) is True)
 ok('"Esboço você esta ai?" não é para ele', vigia.para_mim('Esboço você esta ai?', H[:3]) is False)
 ok('começo da mesa, sem nome: é para ele', vigia.para_mim('Oi', []) is True)
+H2 = H + [{'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'ESBOCO: olhei o seu celular.'}]
+ok('"Percebe que o Argus não tem tela?" depois da ESBOCO: é para a ESBOCO (menção não é chamado)', vigia.para_mim('Percebe que o Argus não tem tela?', H2) is False)
+ok('"Devo te parabenizar esboço, o argus está muito mais inteligente": é para a ESBOCO', vigia.para_mim('Devo te parabenizar esboço, o argus esta muito mais inteligente', H2) is False)
+ok('"Abre Ajustes, Argus": o nome no fim chama o Argus', vigia.para_mim('Abre Ajustes, Argus', H2) is True)
 # AS MÃOS SÓ COM ORDEM
 TELA = ['Reunião', 'Ajustes', 'Peças']
 ok('sem ordem de tocar, nada de gesto ("Não consigo ver a tela de vocês")',

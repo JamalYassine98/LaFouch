@@ -95,10 +95,35 @@ def olha(A):
     return {'tela': v[0], 'textos': ([v[1]] if v[1] else []) + nomes[:30]}
 
 
+def vai(A, destino):
+    """B2 · O CICLO (pacote do dono 21:13): ir até uma tela = o CAMINHO dos retratos aprovados (cerebro/caminhos.py), passo a passo:
+    olha → toca → CONFERE (a tela mudou?) → próximo. Um passo que não muda a tela para tudo e conta onde parou: ele nunca diz que
+    chegou sem ter chegado. No fim confere o título da tela (o destino)."""
+    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+    p = caminhos.plano(destino or '')
+    if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (destino, ', '.join(caminhos.telas()))
+    feitos = []
+    for tipo, alvo in p['passos']:
+        antes = olha(A)
+        try:
+            if tipo == 'aba': A.maos.aba(alvo)
+            else: A.maos.toca(alvo)
+        except maos.Recusa as e: return 'parei antes de "%s": %s (fiz: %s)' % (alvo, e, ' → '.join(feitos) or 'nada')
+        except Exception as e: return 'o toque em "%s" falhou (%s; fiz: %s)' % (alvo, type(e).__name__, ' → '.join(feitos) or 'nada')
+        A.pg.wait_for_timeout(700); depois = olha(A)
+        if depois == antes and not (tipo == 'aba' and antes['tela'] == depois['tela'] and feitos == []):
+            return 'parei: tocar em "%s" não mudou a tela (fiquei em %s; fiz: %s)' % (alvo, depois['tela'], ' → '.join(feitos) or 'nada')
+        feitos.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
+    fim = olha(A); titulo = (fim['textos'] or [''])[0]
+    ok = caminhos._n(p['tela']) in caminhos._n(titulo) or caminhos._n(titulo) in caminhos._n(p['tela'])
+    return ('cheguei em %s: %s' if ok else 'fiz o caminho de %s (%s), mas a tela diz "' + titulo + '"') % (p['tela'], ' → '.join(feitos))
+
+
 def faz(A, o):
     """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
     ponteiro que a câmera mostra), nunca por um clique solto na página."""
     if (o or {}).get('faz') == 'olha': return olha(A)
+    if (o or {}).get('faz') == 'vai': return vai(A, o.get('tela'))
     alvo = str((o or {}).get('texto') or '').strip()
     if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
     antes = A.pg.evaluate("()=>__LF.S.view")
@@ -109,14 +134,24 @@ def faz(A, o):
     return 'toquei em "%s": %s' % (nome, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
 
 
+_ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
+
+
 def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
     """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
     17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
     regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
     15 s parada). Roda até a sala acabar ou para.is_set(); acabou o turno da sessão = a câmera fica na última foto ("parado = mais
     apagado", 04/12 01:43). teste = {'pasta': www já baixado, 'rotas': função(contexto)} (as provas)."""
-    import time, camera
+    import time, camera, threading
     from playwright.sync_api import sync_playwright
+    # UM APARELHO SÓ POR QUEM (dono 06/12 22:21: as câmeras 'sem imagem' — o aparelho da mesa anterior seguia aberto e prendia o perfil
+    # do navegador): o novo manda o velho parar e espera ele soltar o perfil antes de abrir
+    velho = _ATIVOS.get(quem)
+    if velho and velho is not para:
+        velho.set(); t0 = time.time()
+        while _VIVOS.get(quem) is velho and time.time() - t0 < 15: time.sleep(0.5)
+    _ATIVOS[quem] = para; _VIVOS[quem] = para
     try:
         www = (teste or {}).get('pasta') or baixa()[0]
         with sync_playwright() as pw:
@@ -149,4 +184,6 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
             if T: T.fecha()
             A.fecha()
     except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
+    finally:
+        if _VIVOS.get(quem) is para: _VIVOS[quem] = None   # soltou o perfil
     log('mãos: o aparelho de %s saiu da mesa' % quem)

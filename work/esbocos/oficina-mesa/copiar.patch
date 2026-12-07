@@ -1,0 +1,73 @@
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+index 0d60682..56712dc 100644
+--- a/src/97-reuniao-teste.js
++++ b/src/97-reuniao-teste.js
+@@ -75,7 +75,7 @@
+         '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">Chamar ›</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
+     return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
+       '<span class="saTela">' + reuImagem(p) +
+-      (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(REU.fala[p.id]) + '</span>' : '') + '</span>' +
++      (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(String(REU.fala[p.id]).replace(/```/g, '')) + '</span>' : '') + '</span>' +
+       '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
+   }
+   function renderReuniao() {
+@@ -105,7 +105,7 @@
+     var fala = REU.fala && REU.fala[p.id];
+     el.innerHTML = '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
+       reuImagem(p) + '</span></div>' +
+-      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(fala) + '</p>' : '');
++      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : '');
+     vsLiga(el);
+   }
+   ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index ee0e41a..b86c391 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -41,12 +41,19 @@
+       var L = c.querySelector('.tvLista'); if (L) L.scrollTop = L.scrollHeight;
+     };
+     // uma fala: a sua à direita; a dos outros com o rosto e "Nome · 08:40" (o desenho aprovado das Conversas)
++    // O BOTÃO COPIAR (dono 06/12 22:28: "aquele botãozinho para eu poder copiar seus prompts"): o texto que a sessão escreve entre
++    // ``` … ``` (o recado para o dono colar noutra sessão) vira um bloco próprio com "Copiar" ao lado — um toque, está copiado
++    var cvTexto = function (t) {
++      return String(t || '').split('```').map(function (x, i) {
++        return i % 2 ? '<span class="cvCp"><code>' + esc(x.trim()) + '</code><button type="button" class="cvCpB" data-cp="' + esc(x.trim()) + '">Copiar</button></span>' : esc(x);
++      }).join('');
++    };
+     var fala = function (m) {
+       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
+       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
+       return '<div class="cvL">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em)].filter(Boolean).join(' · ')) + '</small>' +
+-        (m.pensando ? '<small>pensando…</small>' : esc(m.texto)) + '</p></div>';
++        (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p></div>';
+     };
+     api.desenha = function (lista) {
+       if (lista) api.msgs = lista;
+@@ -80,6 +87,12 @@
+     api.doca = function (sim) { c.classList.toggle('doca', !!sim); };   // presa embaixo (só a caixa) ou o botão redondo
+     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
+     c.querySelector('.tvBola').onclick = c.querySelector('.cvHist').onclick = function () { api.abre(true); };
++    c.addEventListener('click', function (e) {   // o Copiar de cada bloco (um ouvinte só para a conversa inteira)
++      var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
++      e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
++      var velho = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (x) {} a.remove(); r ? ok() : lfToast('Não deu para copiar', 'erro'); };
++      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, velho); else velho();
++    });
+     // puxar a caixa para cima abre as Conversas; puxar a janela para baixo fecha (o jeito das janelas de baixo)
+     var y0 = null, cx = c.querySelector('.tvCx'), pn = c.querySelector('.tvPainel');
+     cx.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+diff --git a/www/style.css b/www/style.css
+index ac32e0d..34b1d5c 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3388,4 +3388,8 @@ html.visita .nvVs{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px)
+ /* no escritório do Argus, o aviso dele é a fala dele: vira o mesmo balão; a lista da rodada fica na Sala (não tampa a visita) */
+ html.visita #v-argcam .saAv{position:fixed;left:16px;right:88px;bottom:calc(var(--chao) + 16px);z-index:60;margin:0}
+ html.visita #v-argcam .saLst,html.visita #v-argcam > .note{display:none}
++/* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
++.cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
++.cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
++.cvCpB{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent);background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600}
+ 

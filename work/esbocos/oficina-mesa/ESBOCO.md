@@ -25,3 +25,7 @@ PUBLICA o esboço; e o Aprovar/Pedir ajuste fica só no celular (S.esbDecisoes �
 Abrir mesa (uma função só: reuQuemVem), só com quem ainda não está nem foi chamado → "Chamar · N" → a lista de chamados da sala
 cresce (o mesmo pedido sala_entra da porta, com todos) e cada novo aparece com "chamando…" + "Chamar ›" de sempre.
 NUVEM: a mesaEntra precisa aceitar o chamado novo na sala viva (o pedido sala_entra mais novo daquela sala vale).
+
+## O BOTÃO COPIAR na conversa (dono 22:28 "Exatamente") · esboco_copiar.jpg · copiar.patch (sobre o pacote)
+O que a sessão escreve entre ``` … ``` vira um bloco com "Copiar" ao lado (44 px); um toque copia (área de transferência; sem
+ela, o jeito antigo) e mostra "Copiado". No balão em cima da câmera, os ``` somem. Provado no simulador: copia o texto exato.
