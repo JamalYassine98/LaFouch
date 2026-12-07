@@ -199,3 +199,8 @@ AS MATÉRIAS e a ORDEM aprovada (com as peças que JÁ existem — nada se refaz
    Peça: ritmo.py.
  4 SOTAQUE regional do Brasil (neutro × carioca/caipira/nordestino) pelas pistas do mesmo tipo do "sh": o "s" chiado no fim da sílaba,
    o "r" caipira, o "ti/di" sem o "tchi/dji", as vogais. O sotaque frase inteira (BR × PT) e o do Argus (PY × rio da Prata) já passaram.
+MATÉRIA IDENTIDADE · PASSO 1 (07/12, medir/identidade_passo1.py, 80 nativos es+pt × 4 falas, ECAPA VoxCeleb): o ouvido de timbre
+separa — a mesma pessoa se parece 0,62 (mediana), pessoas diferentes 0,08. Na prova (metade nunca vista): "é a mesma" nunca errou
+(85% respondidas, 15% dúvida); o cruzamento dá 4,2% de erro dos dois lados. A maior parte do erro vem do GABARITO: contas do Common
+Voice com MAIS DE UMA VOZ (pt 39ab5350: as falas 1 e 4 se parecem 0,69, as 2 e 3 0,72, e entre elas ~0) — como o "Rioplatense" que
+juntava 3 países. O ouvido do dono decide se são 2 pessoas; se forem, essas contas saem do gabarito e a prova roda de novo.
