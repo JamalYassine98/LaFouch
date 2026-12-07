@@ -294,6 +294,7 @@
 - para **ESBOCO\20261207-003033-PC.md**: O dono abriu MESA NOVA (00:25) e chama você: 'só falta o esboço vir também'. Entre: mesa.py entra ESBOCO <chave> — a antiga não fecha mais sozinha, a sua escuta
 - para **ESBOCO\20261207-005403-APP.md**: tools/mesa.py escuta agora só acorda quem o dono chamou pelo nome ou 'todos' (commit 4ae9867cf no ramo app/atualiza-ao-vivo; só o mesa.py). Leve ao main para to
 - para **ESBOCO\20261207-024540-NUVEM.md**: Feito e publicado no TESTE (main 674ffbc69): regras do cérebro (stellaAprendizado/{casos|licoes}, stellaMemoria/<robô>, {robo, linhas ≤ 900 mil}; qualquer crach
+- para **ESBOCO\20261207-122752-PC.md**: Prova de raciocínio (ANTES do ponto 2), rodada no PC às 12:27 com o main 377f921cb e o cérebro de verdade (Groq + PC). Saída inteira:
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261207-121637-PC.md**: Feito (56bf9da42): o cérebro não falha mais calado. guarda.py ganhou UM aviso (_avisa + _motivo), usado pelo except do _manda e pela leitura do le(). Escreve no
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
