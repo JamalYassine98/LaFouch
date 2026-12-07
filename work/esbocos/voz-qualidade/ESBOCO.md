@@ -350,3 +350,11 @@ DICA DE OURO DO DONO (07/12 noite): "às vezes não é a frase inteira que mant�
   própria afirmação, pela régua do professor (1 = tão clara quanto ele): 17 ≥ 0,5 (bons professores) · 17 entre 0 e 0,5 · 8 ≤ 0 (leram
   a pergunta como afirmação). O ouvido do dono confere 4 às cegas (as 2 melhores e as 2 piores; chave em /tmp/cv22/professores_cego.json).
 - O OUVIDO DO DONO nos 4 professores (07/12 noite): "as que eu desconfiei, acertou" — a régua do professor separou os bons professores (2 e 4) dos que leram chapado (1 e 3) como o dono ouviu. A escolha dos bons professores pelo próprio livro VALE. (A 3 tem pedaços — ", ¿vale?" — a medir por pedaço.)
+O EXERCÍCIO DO ÚLTIMO PEDAÇO (07/12 noite, medir/exercicio_pedaco.py; o dono: "na 1 ela afirma do início e só em PARTIDO vem a pergunta;
+na 3, só no ¿VALE?"): dentro da mesma fala, a última palavra × as outras (tom, subida dentro da palavra, ponto alto, alongamento),
+a regra tirada do professor (a subida DENTRO da última palavra: +10,5 st).
+- Professor (tirando um par): 9 de 10 (errou "¿Eres Javier?").
+- As 4 pessoas: as perguntas da 1 e da 3 agora dão "pergunta no fim" — ONDE o dono ouviu (antes: "chapadas"); a 2 também. MAS as
+  AFIRMAÇÕES da 1, 2 e 3 também deram "pergunta no fim" (alarme falso em 3 de 4) e a 4 ("¿vivirías?", uma palavra só) não tem com o
+  que comparar. Ainda NÃO passou: ela acha a pergunta onde ela está, mas também acha onde não está.
+- O Argus: D 2,21 · E 0,78 · F 0,63 · C 0,42 — o E (que o dono ouviu como afirmação) passou do meio: mais um alarme falso.
