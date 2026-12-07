@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | MESA EM VÍDEO V1 (aprovado 21:13): video-app.patch + prova_video.py; sem publicar | — |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila
@@ -285,6 +284,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 21:56 — APP: vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)
 - 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
 - 06/12 20:32 — APP: v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30
 - 06/12 20:29 — APP: v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC
@@ -309,4 +309,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 11:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
 - 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
 - 06/12 11:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
-- 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2

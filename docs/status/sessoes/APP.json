@@ -1,8 +1,12 @@
 {
  "nome": "APP",
- "agora": "MESA EM VÍDEO V1 (aprovado 21:13): video-app.patch + prova_video.py; sem publicar",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796604975.9001846,
+   "r": "vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)"
+  },
   {
    "t": 1796599927.7453277,
    "r": "v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30"
@@ -38,10 +42,6 @@
   {
    "t": 1796537293.7942514,
    "r": "v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono"
-  },
-  {
-   "t": 1796523226.2690363,
-   "r": "ramo do Teste no GitHub em 41dbf070e para a ESBOCO refazer os retratos; selo depois"
   }
  ],
  "leu": 1796604536.7807212
