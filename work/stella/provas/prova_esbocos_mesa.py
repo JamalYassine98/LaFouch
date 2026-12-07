@@ -15,10 +15,14 @@ open(os.path.join(es, 'velho', 'mudanca.patch'), 'w').write('--- a/src/a.js\n+++
 L = [{'id': 'b1', 'nome': 'Bom', 'desde': '29/11', 'onde': 'Peças', 'pasta': 'bom'}, {'id': 'v1', 'nome': 'Velho', 'desde': '20/11', 'onde': 'X', 'pasta': 'velho'},
      {'id': 'i1', 'nome': 'Só imagem', 'desde': '20/11', 'onde': 'Y', 'pasta': 'imagem'}, {'id': 'f1', 'nome': 'Sem onde', 'desde': '1/12', 'pasta': 'bom'}]
 json.dump(L, open(os.path.join(T, 'lista.json'), 'w')); S = os.path.join(T, 'saida')
-pronta, falhas = M.main(['--raiz', raiz, '--lista', os.path.join(T, 'lista.json'), '--esbocos', es, '--saida', S])
+pronta, falhas = M.main(['--raiz', raiz, '--lista', os.path.join(T, 'lista.json'), '--esbocos', es, '--saida', S, '--base-url', 'https://x/teste/esbocos/'])
 v([x['id'] for x in json.load(open(os.path.join(S, 'lista.json')))] == ['b1'], 'só o esboço que monta no app de hoje entra na lista')
 v(open(os.path.join(S, 'b1', 'app.js')).read().count('Gerenciar grupo")') == 1, 'o esboço é o app de hoje COM a mudança (montado pelo build.js)')
 v(json.load(open(os.path.join(S, 'b1', 'esboco.json'))) == {'id': 'b1', 'nome': 'Bom', 'desde': '29/11', 'onde': 'Peças'}, 'esboco.json ao lado (a faixa "ESBOÇO · nome" + Decidir)')
+import hashlib, zipfile
+L1 = json.load(open(os.path.join(S, 'lista.json')))[0]
+v(L1['zip'] == 'https://x/teste/esbocos/b1.zip' and L1['soma'] == hashlib.sha256(open(os.path.join(S, 'b1.zip'), 'rb').read()).hexdigest(), 'o esboço vai como PACOTE: zip + soma na lista (o app troca para ele sem sair, 07/12 00:35)')
+N = zipfile.ZipFile(os.path.join(S, 'b1.zip')).namelist(); v('app.js' in N and 'esboco.json' in N, 'o pacote tem o app montado e o esboco.json (o app sabe que está num esboço) (%s)' % N)
 F = dict(falhas)
 v('não entra no app de hoje' in F.get('v1', ''), 'mudança que não entra mais: fora da lista, com o motivo')
 v('não é montável' in F.get('i1', ''), 'esboço só com imagem: fora da lista, com o motivo')

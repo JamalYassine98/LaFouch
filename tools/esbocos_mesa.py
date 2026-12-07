@@ -6,10 +6,13 @@ celular: o app de hoje (a pasta --raiz, o mesmo código que vai para o /teste/) 
 montado com o mesmo build.js. Sai em <saida>/<id>/ (com esboco.json, que o app lê para a faixa "ESBOÇO · nome" + Decidir) e a
 lista em <saida>/lista.json (o botão Esboços da Reunião). Esboço cuja mudança não entra mais no app de hoje NÃO vai à lista — sai
 o motivo, para a ESBOCO refazer (nunca um esboço velho fingindo ser o de hoje).
+O PACOTE (dono 07/12 00:35: "ao serem pressionados ele abre o GitHub em vez de abrir na tela do app"): cada esboço vai também como
+<id>.zip + a soma (sha256) — o MESMO jeito das atualizações do Teste: o app baixa o pacote pelo plugin e troca para ele, sem sair do
+app; "Sair do esboço" volta ao Teste. A lista traz {id, nome, desde, onde, zip, soma}.
 
   python3 tools/esbocos_mesa.py --raiz <app de hoje> --lista work/esbocos/mesa-lista.json --saida _site/teste/esbocos
 """
-import argparse, json, os, shutil, subprocess, sys, tempfile
+import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile, zipfile
 
 PARTES = ('src', 'www', 'lib', 'build.js', 'docs/novidades.json', 'work/stella/casa.py', 'work/stella/robos/argus/motor/js')
 CAMPOS = ('id', 'nome', 'desde', 'onde')
@@ -37,9 +40,19 @@ def monta(raiz, pasta_esboco, destino):
         shutil.rmtree(c, ignore_errors=True)
 
 
+def pacote(pasta, zip_saida):
+    """a pasta www do esboço num zip (como o www-<v>.zip do Teste) → a soma sha256 do zip."""
+    with zipfile.ZipFile(zip_saida, 'w', zipfile.ZIP_DEFLATED) as z:
+        for raiz_, _, arqs in os.walk(pasta):
+            for f in sorted(arqs):
+                c = os.path.join(raiz_, f); z.write(c, os.path.relpath(c, pasta))
+    return hashlib.sha256(open(zip_saida, 'rb').read()).hexdigest()
+
+
 def main(a=None):
     p = argparse.ArgumentParser(); p.add_argument('--raiz', default='.'); p.add_argument('--lista', required=True)
     p.add_argument('--saida', required=True); p.add_argument('--esbocos', default=None, help='onde ficam as pastas (padrão: ao lado da lista)')
+    p.add_argument('--base-url', default='', help='o endereço público da pasta de saída (ex.: https://…/teste/esbocos/): o zip vai com ele')
     a = p.parse_args(a)
     itens = json.load(open(a.lista, encoding='utf-8')); base = a.esbocos or os.path.dirname(os.path.abspath(a.lista))
     os.makedirs(a.saida, exist_ok=True); pronta, falhas = [], []
@@ -49,7 +62,9 @@ def main(a=None):
         motivo = monta(a.raiz, os.path.join(base, e['pasta']), os.path.join(a.saida, e['id']))
         if motivo: falhas.append((e['id'], motivo)); continue
         ficha = {k: e[k] for k in CAMPOS}
-        json.dump(ficha, open(os.path.join(a.saida, e['id'], 'esboco.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        json.dump(ficha, open(os.path.join(a.saida, e['id'], 'esboco.json'), 'w', encoding='utf-8'), ensure_ascii=False)   # dentro do pacote também
+        ficha['soma'] = pacote(os.path.join(a.saida, e['id']), os.path.join(a.saida, e['id'] + '.zip'))
+        ficha['zip'] = a.base_url + e['id'] + '.zip'
         pronta.append(ficha)
     json.dump(pronta, open(os.path.join(a.saida, 'lista.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for i, m in falhas: print('FORA DA LISTA %s: %s' % (i, m))
