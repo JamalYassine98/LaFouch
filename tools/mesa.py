@@ -80,6 +80,11 @@ def _vivo(pid):
     except (OSError, TypeError): return False
 
 
+def _cmd(pid):
+    try: return open('/proc/%d/cmdline' % pid, 'rb').read().replace(b'\0', b' ').decode(errors='ignore').strip()
+    except OSError: return ''
+
+
 def liga_aparelho(s, c, espera=90):
     """o aparelho da sessão (uma vez por sala): em segundo plano, guarda a porta e mostra a tela dela na Reunião. As ordens esperam a
     porta dele (um crachá só por sessão). Sem a porta — o aparelho caiu ou demorou — as ordens seguem sozinhas, como antes."""
@@ -88,6 +93,16 @@ def liga_aparelho(s, c, espera=90):
     try: pid = int(open(pidf).read())
     except (OSError, ValueError): pid = None
     if A.porta_guardada(c, s) and _vivo(pid): return print('o teu aparelho já está na mesa')
+    # UM APARELHO SÓ POR SESSÃO (dono 06/12 22:21): o de uma mesa anterior ainda vivo prende o perfil do navegador — sai antes
+    # (todos os 'mesa.py aparelho <SESSÃO>' vivos, não só o do arquivo .pid; cada um fecha o próprio navegador ao receber o aviso)
+    import signal
+    velhos = [int(d) for d in os.listdir('/proc') if d.isdigit() and int(d) != os.getpid() and _cmd(int(d)).endswith(' aparelho ' + s)]
+    for v in velhos:
+        try: os.kill(v, signal.SIGTERM)
+        except OSError: pass
+    for _ in range(30):
+        if not any(_vivo(v) for v in velhos): break
+        time.sleep(0.5)
     os.makedirs(A.PORTAS, mode=0o700, exist_ok=True)
     p = subprocess.Popen([sys.executable, os.path.abspath(__file__), 'aparelho', s], env=dict(os.environ, MESA_CODIGO=c),
                          stdout=open(os.path.join(A.PORTAS, s + '.log'), 'a'), stderr=subprocess.STDOUT, start_new_session=True)
@@ -106,9 +121,11 @@ def aparelho(nome):
     sys.path[:0] = [os.path.join(os.path.dirname(AO_VIVO), '..', 'maos'), os.path.join(os.path.dirname(AO_VIVO), '..', 'motor'),
                     os.path.join(os.path.dirname(AO_VIVO), '..', '..', '..', '..', 'kit')]
     import aparelho as AP, threading
+    import signal; para = threading.Event()
+    signal.signal(signal.SIGTERM, lambda *_: para.set())   # outro aparelho desta sessão vai abrir: este fecha o navegador direito e sai
     S = A.SalaNuvem(c, sessao=s); S.entra(guarda=True)
     log = lambda t: print(time.strftime('%d/%m %H:%M:%S ') + t, flush=True)
-    AP.na_mesa(S, S.vence, log, threading.Event(), s)
+    AP.na_mesa(S, S.vence, log, para, s)
 
 
 NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
