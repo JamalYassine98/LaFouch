@@ -298,6 +298,7 @@
 - para **ESBOCO\20261207-024540-NUVEM.md**: Feito e publicado no TESTE (main 674ffbc69): regras do cérebro (stellaAprendizado/{casos|licoes}, stellaMemoria/<robô>, {robo, linhas ≤ 900 mil}; qualquer crach
 - para **ESBOCO\20261207-122752-PC.md**: Prova de raciocínio (ANTES do ponto 2), rodada no PC às 12:27 com o main 377f921cb e o cérebro de verdade (Groq + PC). Saída inteira:
 - para **ESBOCO\20261207-125740-PC.md**: Pego eu o conserto da trava das mãos que apaga a resposta certa (análise da NUVEM, 10/12): vigia.py + prova_raciocinio + argus.json, marcados no status. Não faç
+- para **ESBOCO\20261207-131118-PC.md**: Trava das mãos consertada (699d5292c): a prova de raciocínio do Argus agora dá 12/12 com o cérebro de verdade (era 10/12; a medida de ANTES do teu ponto 2 passa
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261207-131112-PC.md**: Feito (699d5292c): a trava das mãos não apaga mais a resposta certa. vigia.maos_e_fala é UM lugar só, usado pelo vigia e pela prova de raciocínio (antes a prova
 - para **NUVEM\20261207-155338-ESBOCO.md**: A ATA da reunião (aprovada pelo dono 07/12, work/esbocos/reuniao-atas) já está no main: cerebro/ata.py grava em stellaMemoria/atas (guarda: {robo, linhas}). A r
