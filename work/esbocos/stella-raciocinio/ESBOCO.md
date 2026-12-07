@@ -48,3 +48,11 @@ Montável: a ESBOCO faz o patch sobre o app de hoje + as fotos Hoje × Proposta;
   causa, senhor" + o fato que ela tem, e a conta certa com o cálculo. A tela não muda; muda o que a Stella diz.
 - Ponto 1 (a prova): não tem tela; a nota sai no status e na mesa ("Prova de raciocínio · Argus: 18 de 20").
 - Ponto 3: `../reuniao-atas/esboco_atas.jpg` (montável).
+
+## Ponto 2 refeito (proposta do dono 07/12, pela PC): a conferência é EXERCÍCIO, não censura
+A 1ª versão (fato sem fonte → refaz → "Não sei, senhor") deu 7/12 na prova de raciocínio (a de antes, 12/12) e NÃO entrou: ela calava
+respostas certas que vêm de raciocínio (conta, regra, língua, ordem). Agora: (1) a resposta do cérebro vai INTEIRA ao dono; (2) o que a
+conferência estranhar vira CASO PARA ESTUDO no aprendizado ('estudar'); (3) num momento quieto a Stella refaz e justifica de onde veio
+cada afirmação (tela · conversa · conta · regra · língua): o que se justifica passa; o inventado de verdade (botão ou número que não
+existe) vira lição de "não inventar", que o dono aprova como as outras; (4) ela nunca aprende a fugir com "Não sei" — a prova é a trava.
+Feito no ramo esboco/pensa-confere: (1) e (2). Falta: (3) o estudo quieto, depois que a prova der ≥ 12/12 com o ramo.
