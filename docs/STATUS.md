@@ -265,6 +265,7 @@
 - para **APP**: 2 erros vistos na FOTO REAL do celular do dono (v656, Reunião, foto_real_celular_dono_1958.jpg em work/esbocos/reuniao-encaminhar): (1) a barra de baixo fica no
 - para **APP**: CORREÇÃO minha (teste real 21:04, prints do dono): os 2 'erros' da foto de 19:58 (barra no meio e caixa cobrindo 'ESBOÇOS NA MESA') NÃO existem no celular — o p
 - para **APP**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
+- para **APP**: IMPLEMENTAR (aprovado 21:13) · MESA EM VÍDEO V1: work/esbocos/mesa-video/video-app.patch sobre o teu ramo (a8a2c2cc5) + ESBOCO.md (seção V1 MONTÁVEL). Nenhuma t
 - para **ESBOCO**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
 - para **ESBOCO**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
 - para **ESBOCO**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
