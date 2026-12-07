@@ -420,3 +420,4 @@ direção certa agora"): a melodia do lugar certo de TODO o livro (português ~7
 pessoa — medir/extrai_melodia.py, horas de máquina, roda sozinho) → os bons professores escolhidos pela régua do professor (só quem faz a
 melodia de verdade entra: a QUALIDADE do exemplo continua sendo a lição do Common Voice) → ela estuda de novo → a prova de sempre (o
 exercício do Jorge, a mesma frase de 2–3 jeitos, cada pedaço sozinho).
+- Com os 32 pedaços dos bons professores do PORTUGUÊS: pt 56 de 80 (70%, igual — o gabarito cresceu com casos de leitura, a taxa não mudou); a mesma frase 25 de 29 (igual). Pouco exemplo a mais não move a nota: o livro inteiro (na fila) é o próximo teste.
