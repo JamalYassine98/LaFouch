@@ -305,6 +305,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
 - 07/12 01:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
 - 07/12 00:55 — PC: escuta: a regra nova já estava feita por outra sessão (525bd9358); minha cópia desfeita, nada mudado
@@ -329,4 +330,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 15:13 — ESBOCO: voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus).
 - 06/12 13:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.
 - 06/12 12:42 — NUVEM: Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde
-- 06/12 12:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
