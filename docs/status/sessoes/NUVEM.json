@@ -1,7 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "mesa sem prazo (nuvem)",
+ "arquivos": [
+  "functions/sala.js",
+  "functions/mesa.js",
+  "functions/faxina.js",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796604813.727292,
@@ -44,5 +49,5 @@
    "r": "Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada"
   }
  ],
- "leu": 1796606400.8073099
+ "leu": 1796611453.7074118
 }

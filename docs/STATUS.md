@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
+| NUVEM | mesa sem prazo (nuvem) | functions/sala.js, functions/mesa.js, functions/faxina.js, tools/regras-teste.py |
 
 ## Fila
 
