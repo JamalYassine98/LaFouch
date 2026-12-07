@@ -51,6 +51,7 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
   precisa dizer na conversa da ESBOCO "pode acessar D:\Stella").
 
 ## O que está ABERTO (o próximo passo)
+- **A ORDEM GRANDE DO DONO (07/12 noite): a régua → o gerador (plano D) → a voz e os ouvidos do Argus → o CÉREBRO → todos os outros robôs e os papéis deles (o dono já planejou) → só então a SUPER LIMPEZA ("eles vão vir bugados").**
 - **ORDEM DO DONO (07/12 tarde): 1º a RÉGUA e a VOZ, depois o CÉREBRO** ("não esqueça das melhorias que temos planejado para o cérebro
   dela, que também aprovei, mas decidi priorizar a régua e a voz primeiro").
   · RÉGUA/VOZ (agora): a ESCOLA DA VOZ (work/esbocos/voz-qualidade/ESBOCO.md, seções "A ESCOLA DA VOZ", "O ARGUS NA ESCOLA", matéria 7,
