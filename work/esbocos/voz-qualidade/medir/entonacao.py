@@ -8,7 +8,7 @@ import re, unicodedata
 import numpy as np, parselmouth
 import sheismo_exame as sx
 
-VOGAIS, FORTES = 'aeiouáéíóú', 'aeoáéíóú'
+VOGAIS, FORTES = 'aeiouáéíóúâêôãõà', 'aeoáéíóúâêôãõà'
 
 
 def limpa(fp):
@@ -34,9 +34,10 @@ def tom(a, sr=16000):
     return p.xs(), limpa(p.selected_array['frequency'])
 
 
-def silaba_forte(w):
-    """(nº de núcleos, qual núcleo é o forte, contando do começo) — o acento gráfico manda; sem ele: termina em vogal, n ou s = a
-    penúltima; senão a última. Núcleo = grupo de vogais (duas fortes juntas, como "ea", são dois)."""
+def silaba_forte(w, lingua='es'):
+    """(nº de núcleos, qual núcleo é o forte, contando do começo) — o acento gráfico manda; sem ele: espanhol — termina em vogal, n ou s =
+    a penúltima, senão a última; português — termina em a/e/o (+s), am/em/ens = a penúltima, senão (i, u, r, l, z, im, um…) a última;
+    o til (ã/õ) marca a forte quando não há outro acento. Núcleo = grupo de vogais (duas fortes juntas, como "ea", são dois)."""
     nuc = []
     for i, c in enumerate(w):
         if c not in VOGAIS: continue
@@ -45,8 +46,12 @@ def silaba_forte(w):
     nuc = [n for n, _ in nuc]
     if not nuc: return 0, -1
     for k, n in enumerate(nuc):
-        if re.search('[áéíóú]', n): return len(nuc), k
+        if re.search('[áéíóúâêô]', n): return len(nuc), k
+    if lingua == 'pt':
+        for k, n in enumerate(nuc):
+            if re.search('[ãõ]', n): return len(nuc), k
     if len(nuc) == 1: return 1, 0
+    if lingua == 'pt': return len(nuc), (len(nuc) - 2 if re.search(r'([aeo]s?|am|em|ens)$', w) else len(nuc) - 1)
     return len(nuc), (len(nuc) - 2 if w[-1] in 'aeiouns' else len(nuc) - 1)
 
 
@@ -69,21 +74,21 @@ def horas(a, sr=16000):
     return out
 
 
-def nucleo(frase, a, sr=16000):
+def nucleo(frase, a, sr=16000, lingua='es'):
     """(a hora em que começa a vogal forte da ÚLTIMA palavra, a hora em que a fala ACABA) — None onde o alinhamento não achou. A fala acaba
     no último som que o ouvido escreveu + 0,15 s: o que vem depois (respiro, estalo — o "Niña Chole." tinha um pingo de tom 0,7 s depois
     da última palavra) não é melodia."""
     ws = sx.palavras(frase)
     if not ws: return None, None
-    ult = ws[-1]; n, k = silaba_forte(ult)
+    ult = ws[-1]; n, k = silaba_forte(ult, lingua)
     if k < 0: return None, None
-    S = sx.sons(ult); vog = [i for i, s in enumerate(S) if s in 'aeiou']   # as vogais da última palavra nos sons esperados
+    S = sx.sons(ult, lingua); vog = [i for i, s in enumerate(S) if s in 'aeiou']   # as vogais da última palavra nos sons esperados
     grupos = []                                                             # vogais seguidas = um núcleo
     for i in vog:
         if grupos and grupos[-1][-1] == i - 1 and not (S[i - 1] in 'aeo' and S[i] in 'aeo'): grupos[-1].append(i)
         else: grupos.append([i])
     if k >= len(grupos): return None, None
-    E = sx.esperados(frase); inicio = len(E) - len(S); alvo = [inicio + g for g in grupos[k]]   # o núcleo INTEIRO ("ie" de "Javier")
+    E = sx.esperados(frase, lingua); inicio = len(E) - len(S); alvo = [inicio + g for g in grupos[k]]   # o núcleo INTEIRO ("ie" de "Javier")
     H = horas(a, sr); O = [s for s, _ in H]; acaba = H[-1][1] + 0.15 if H else None
     par = dict(sx.alinha(E, O))
     for i in alvo:   # a 1ª vogal do núcleo que o ouvido achou (ele pode juntar "ie" num "eː" só)
@@ -91,15 +96,15 @@ def nucleo(frase, a, sr=16000):
     return None, acaba
 
 
-def palavras_tempo(frase, a):
+def palavras_tempo(frase, a, lingua='es'):
     """[(palavra, início, fim, início da vogal forte, fim dela)] pela hora que o ouvido de sons dá a cada som"""
-    ws = sx.palavras(frase); E = sx.esperados(frase); H = horas(a); par = dict(sx.alinha(E, [s for s, _ in H])); fim_fala = H[-1][1] + 0.12 if H else len(a) / 16000
+    ws = sx.palavras(frase); E = sx.esperados(frase, lingua); H = horas(a); par = dict(sx.alinha(E, [s for s, _ in H])); fim_fala = H[-1][1] + 0.12 if H else len(a) / 16000
     out, i = [], 0
     for w in ws:
-        S = sx.sons(w); idx = [k for k in range(i, i + len(S)) if k in par]
+        S = sx.sons(w, lingua); idx = [k for k in range(i, i + len(S)) if k in par]
         if idx:
             t0 = H[par[idx[0]]][1]; nxt = next((H[par[k]][1] for k in range(i + len(S), len(E)) if k in par), fim_fala)
-            n, forte = silaba_forte(w); vog = [k for k in range(i, i + len(S)) if S[k - i] in 'aeiou' and k in par]
+            n, forte = silaba_forte(w, lingua); vog = [k for k in range(i, i + len(S)) if S[k - i] in 'aeiou' and k in par]
             v0 = H[par[vog[min(forte, len(vog) - 1)]]][1] if vog and forte >= 0 else t0
             pj = par[vog[min(forte, len(vog) - 1)]] if vog and forte >= 0 else None
             v1 = H[pj + 1][1] if pj is not None and pj + 1 < len(H) else nxt

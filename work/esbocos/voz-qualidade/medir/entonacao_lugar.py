@@ -15,8 +15,8 @@ GUARDA = '/tmp/cv22/melodia_lugar.jsonl'
 def _pts(x, n): return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x) if len(x) >= 2 else np.zeros(n)
 
 
-def melodia_lugar(frase, a, sr=16000):
-    t0, acaba = en.nucleo(frase, a, sr)
+def melodia_lugar(frase, a, sr=16000, lingua='es'):
+    t0, acaba = en.nucleo(frase, a, sr, lingua)
     if t0 is None: return None
     tp, fp = en.tom(a, sr); v = fp > 0
     nuc = fp[v & (tp >= t0) & (tp < t0 + 0.08)]

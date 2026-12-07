@@ -386,3 +386,11 @@ isso que ela tem que estudar as duas línguas — para saber exatamente DIFERENC
 escola, lado a lado, como o sotaque aprendeu Brasil × Portugal. O contraste entre as línguas é aula: "a pergunta em espanhol soa assim, em
 português assim". Serve para pegar o VAZAMENTO (o português no espanhol do Argus — o "díaX", o "buenʊs", a pergunta com melodia
 brasileira — e o espanhol nos robôs que falam português). Professor de português: pedido ao PC (o "Tá Falado", UT Austin/COERLL).
+AS DUAS LÍNGUAS NA RÉGUA (07/12 noite): sheismo_exame.sons/esperados e entonacao.silaba_forte/nucleo/palavras_tempo e
+entonacao_lugar.melodia_lugar ganharam lingua='pt' (o português do Brasil: lh, nh, ch/x, j, rr, s entre vogais, o "e"/"o" átono do fim
+= i/u, ti/di = tʃ/dʒ, o nasal do fim; a sílaba forte do português — a/e/o(s), am/em/ens = penúltima; o til marca). O espanhol não mudou
+(o controle do "sh": 100% / 99%). Começou a melodia do livro de português (medir/extrai_melodia.py pt) — para os bons professores do
+português quando o professor dele (o "Tá Falado", pedido ao PC) chegar.
+PRONÚNCIA com o OUVIDO DE SONS (40 nativos por palavra): o controle 2 ainda NÃO passa — "sem" do português sai "mais perto do português"
+(30 de 35), mas "lado" e "dias" ainda caem no espanhol (as turmas do português são pequenas: lado 9, dias 7). O Argus: o "días" da C, da E
+e da F "mais perto do português". A pronúncia precisa da mesma escola da entonação (o gabarito por palavra, o professor, os bons do livro).

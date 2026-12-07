@@ -11,12 +11,14 @@ PARECE = [set('bβvw'), set('dðt'), set('gɡɣk'), set('rɾɹ'), {'s', 'θ', 'z
 
 
 def palavras(frase):
-    """a frase em PALAVRAS (minúsculas, sem pontuação; o acento gráfico fica — ele diz a sílaba forte)"""
-    return re.findall(r'[a-záéíóúüñ]+', frase.lower())
+    """a frase em PALAVRAS (minúsculas, sem pontuação; o acento gráfico fica — ele diz a sílaba forte). Espanhol e português."""
+    return re.findall(r'[a-záéíóúüñàâêôãõç]+', frase.lower())
 
 
-def sons(w):
-    """uma palavra em sons do espanhol (aproximado), com "Y" no lugar de cada ll e y+vogal"""
+def sons(w, lingua='es'):
+    """uma palavra em sons (aproximado), com "Y" no lugar de cada ll e y+vogal do espanhol. lingua='pt': as regras do português do Brasil
+    (dono 07/12: "ela precisa ter DUAS aulas, português e espanhol" — a mesma escola, cada língua com o seu jeito de escrever o som)"""
+    if lingua == 'pt': return _sons_pt(w)
     t = ''.join(c for c in unicodedata.normalize('NFD', w) if unicodedata.category(c) != 'Mn' or c == '\u0303')
     w = unicodedata.normalize('NFC', t); out = []; i = 0
     while i < len(w):
@@ -35,9 +37,41 @@ def sons(w):
     return out
 
 
-def esperados(frase):
+def _sons_pt(w):
+    """o português do Brasil (aproximado; o alinhamento tolera a diferença): lh ɲ ch/x ʃ, j/g(e,i) ʒ, rr e r do começo = x, s entre
+    vogais = z, o "e"/"o" átono do fim = i/u, ti/di = tʃ/dʒ, o m/n do fim nasaliza (sai), ã/õ = a/o"""
+    w = w.replace('ç', 's'); M = {'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'é': 'e', 'ê': 'e', 'í': 'i', 'ó': 'o', 'ô': 'o', 'õ': 'o', 'ú': 'u', 'ü': 'u'}
+    forte = re.search('[áéíóúâêô]', w) is not None
+    b = ''.join(M.get(c, c) for c in w); out = []; i = 0; V = 'aeiou'
+    while i < len(b):
+        c, d = b[i], b[i + 1:i + 2]; e = b[i + 1:i + 3]
+        if c + d == 'lh': out.append('ʎ'); i += 2; continue
+        if c + d == 'nh': out.append('ɲ'); i += 2; continue
+        if c + d == 'ch': out.append('ʃ'); i += 2; continue
+        if c + d == 'rr': out.append('x'); i += 2; continue
+        if c + d == 'ss': out.append('s'); i += 2; continue
+        if c + d == 'qu': out.append('k'); i += 2; continue
+        if c + d == 'gu' and e[1:] in ('e', 'i'): out.append('g'); i += 2; continue
+        if c == 'r' and i == 0: out.append('x'); i += 1; continue
+        if c == 'c': out.append('s' if d in ('e', 'i') else 'k'); i += 1; continue
+        if c == 'g': out.append('ʒ' if d in ('e', 'i') else 'g'); i += 1; continue
+        if c == 'j': out.append('ʒ'); i += 1; continue
+        if c == 'x': out.append('ʃ'); i += 1; continue
+        if c == 'h': i += 1; continue
+        if c == 's' and 0 < i < len(b) - 1 and b[i - 1] in V and d in V: out.append('z'); i += 1; continue
+        if c in 'mn' and (i == len(b) - 1 or (d and d not in V)) and i > 0 and b[i - 1] in V: i += 1; continue   # nasal: sai
+        out.append({'y': 'i', 'w': 'u'}.get(c, c)); i += 1
+    if not forte and len(out) > 1:   # o "e"/"o" átono do fim: i/u ("cidade" → ...dʒi; "tudo" → ...du)
+        k = len(out) - 1 - (1 if out[-1] == 's' else 0)
+        if out[k] in ('e', 'o'): out[k] = {'e': 'i', 'o': 'u'}[out[k]]
+    for k in range(len(out) - 1):   # ti/di = tʃi/dʒi
+        if out[k] in ('t', 'd') and out[k + 1] == 'i': out[k] = {'t': 'tʃ', 'd': 'dʒ'}[out[k]]
+    return out
+
+
+def esperados(frase, lingua='es'):
     """a frase inteira em sons esperados"""
-    return [s for w in palavras(frase) for s in sons(w)]
+    return [s for w in palavras(frase) for s in sons(w, lingua)]
 
 
 def _custo(a, b):
