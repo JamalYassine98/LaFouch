@@ -6,8 +6,8 @@
 import os, sys, re, json, glob
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/central', L + '/work/stella/cerebro']
-import vigia
-PASTA = os.path.join(L, 'work', 'stella', 'cerebro', 'prova')
+import vigia, casa
+PASTA = casa.cerebro('prova')
 a = [x for x in sys.argv[1:] if not x.startswith('--')]; falso = '--falso' in sys.argv
 quais = sorted(glob.glob(os.path.join(PASTA, '*.json'))) if not a or a[0] == 'todos' else [os.path.join(PASTA, a[0] + '.json')]
 
