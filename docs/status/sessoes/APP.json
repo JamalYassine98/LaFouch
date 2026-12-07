@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "esboço abre dentro do app (pacote, como atualização)",
- "arquivos": [
-  "src/97-reuniao-teste.js",
-  "src/97-atualiza.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796614862.6396668,
+   "r": "v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos"
+  },
   {
    "t": 1796612636.3038347,
    "r": "v664 no Teste (607217e17): mesa sem prazo no app"
@@ -41,10 +42,6 @@
   {
    "t": 1796604975.9001846,
    "r": "vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)"
-  },
-  {
-   "t": 1796599927.7453277,
-   "r": "v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30"
   }
  ],
  "leu": 1796612468.2499123
