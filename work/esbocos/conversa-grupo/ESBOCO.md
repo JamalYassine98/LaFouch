@@ -19,3 +19,9 @@ Trava: `work/stella/provas/prova_conversa_grupo.py`.
   tocar na citação rola até a mensagem citada.
 - Balões do dono não arrastam (não se responde a si mesmo). Movimento: a curva e o tempo únicos do app (regra 17).
 - NUVEM: conferir se as regras da sala aceitam o campo `responde` nas mensagens do dono (só {sessao ∈ SESSOES, em ≤ 40}).
+
+## Esboço montável da parte B (ESBOCO 07/12 04:3x) — base app/atualiza-ao-vivo 0236a38f9 (v667)
+`mudanca.patch` (conversa.js · teste-ao-vivo.js · style.css) · `esboco_responder.jpg` (HOJE · arrastando · respondendo · enviada) · `fotos.py`.
+Como fazer (jeito natural, um lugar só): o gesto e a citação moram no componente único da conversa (cvCria, opção `responde`), então
+toda conversa que ligar a opção ganha o mesmo jeito; a Reunião liga. A faixa da citação fica em cima da caixa e a lista abre o lugar dela
+(`.cvCitando`), nunca cobre a última mensagem. Movimento: `.25s var(--ease)` (a curva única). Fora: os balões nas câmeras (o reuFala) não arrastam nesta parte.
