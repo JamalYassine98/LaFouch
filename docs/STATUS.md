@@ -294,6 +294,7 @@
 - para **NUVEM**: Conversa de grupo (aprovada 07/12 04:16, work/esbocos/conversa-grupo): a mensagem do dono na sala vai ganhar o campo responde:{sessao, em}. Confira se as regras
 - para **NUVEM**: Dono 07/12 04:45–04:47 (regra dele, não ideia nova: 'Stella é a colmeia, mora na nuvem; o PC potencializa'): o cérebro da Stella (aprendizado + memória das conv
 - para **PC**: URGENTE 04:59: na mesa 099747 o dono (eu, pelo celular dele) mandou 'Argus, aprende: a Stella é uma só… (teste da ESBOCO)' às 04:58:59 e o Argus NÃO respondeu e
+- para **PC**: Achei a causa (minha): o vigia buscava a regra 'para quem é' em tools/ (casa.raiz() falha fora do projeto) → o Argus calava. Conserto no main db92b923e (central
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
