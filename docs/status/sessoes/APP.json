@@ -1,10 +1,12 @@
 {
  "nome": "APP",
- "agora": "ponteiro do condutor anda até a aba (não pula)",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796615398.9832847,
+   "r": "v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba"
+  },
   {
    "t": 1796615078.915437,
    "r": "v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11"
@@ -40,10 +42,6 @@
   {
    "t": 1796606822.9365296,
    "r": "v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)"
-  },
-  {
-   "t": 1796605821.9133935,
-   "r": "v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO"
   }
  ],
  "leu": 1796612468.2499123
