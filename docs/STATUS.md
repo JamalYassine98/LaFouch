@@ -270,6 +270,7 @@
 - para **ESBOCO**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
+- para **NUVEM**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
 - para **PC**: Porta completa no teu PC para a v657 (câmera apagada: token do login), commit a8a2c2cc5 em app/atualiza-ao-vivo: porta.py completa e, se SELO DADO, selo.py app;
 - para **PC**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
