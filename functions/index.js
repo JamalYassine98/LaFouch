@@ -993,6 +993,10 @@ exports.stellaPasse = post('stellaPasse', { cors: false, maxInstances: 2 }, asyn
 // SALA do teste ao vivo (Fila 123, 03/12): {codigo} → login curto da sessão com a marca sala=<código>. SÓ no projeto de teste.
 // A regra (bloqueio, vence, "ligada") mora no sala.js; aqui só o banco e o token do Firebase.
 const Sala = require('./sala');
+// a sala lida do banco, do jeito que sala.js conta (ms): estado, criada, ativa (a última atividade), sessoes — um lugar só
+const ms = (t) => (t && t.toMillis ? t.toMillis() : 0);
+const salaDe = (d) => { if (!d || !d.exists) return null; const x = d.data(); return { estado: x.estado, criada: ms(x.criada), ativa: ms(x.ativa), sessoes: x.sessoes || {} }; };
+const marcas = (r) => ({ ativa: admin.firestore.Timestamp.fromMillis(r.ativa), vence: admin.firestore.Timestamp.fromMillis(r.vence) });
 exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (req, res, b) => {
   if (!Ambiente.TESTE) throw new Falha('so-teste', 403); // a sala só existe no lafouch-teste // a loja real não tem salas
   const BLQ = fsx().doc('salaBloqueio/geral');
@@ -1002,18 +1006,31 @@ exports.salaEntra = post('salaEntra', { cors: false, maxInstances: 2 }, async (r
       const bl = await t.get(BLQ);
       const r = await fn({
         bloqueio: async () => (bl.exists && Array.isArray(bl.data().erros) ? bl.data().erros : []),
-        sala: async (c) => { const d = await t.get(fsx().doc('salas/' + c)); if (!d.exists) return null; const x = d.data(); return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0, sessoes: x.sessoes || {} }; },
+        sala: async (c) => salaDe(await t.get(fsx().doc('salas/' + c))),
         marcaErro: (l) => { erros = l; },
         liga: (c, agora, sessao, ger) => { liga = [c, agora, sessao, ger]; },
       });
       if (erros) t.set(BLQ, { erros: erros.slice(-20) });
-      if (liga) t.update(fsx().doc('salas/' + liga[0]), { estado: 'ligada', ['sessoes.' + liga[2]]: liga[3] }); // a 1ª entrada liga; cada entrada grava a geração do login da sessão
+      // a 1ª entrada liga; cada entrada grava a geração do login da sessão e conta como atividade (ativa = agora)
+      if (liga) t.update(fsx().doc('salas/' + liga[0]), Object.assign({ estado: 'ligada', ['sessoes.' + liga[2]]: liga[3] }, marcas({ ativa: liga[1], vence: liga[1] + Sala.DURA })));
       return r;
     }),
     criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
     abriu: (nova, agora) => Faxina.faz(faxinaIo, nova, agora),
   }, b, Date.now()));
 });
+// MESA SEM PRAZO (dono 06/12 23:40; só no teste): toda mensagem, ordem, resposta ou vídeo gravado numa sala é ATIVIDADE — a nuvem
+// marca 'ativa' (e o 'vence' do TTL) na sala, no máximo uma vez por minuto (Sala.renova); sala parada, terminada ou acabada não revive
+if (Ambiente.TESTE) {
+  exports.salaAtiva = onDocumentWritten({ document: 'salas/{c}/{col}/{id}', region: REGIAO }, async (ev) => {
+    if (!ev.data || !ev.data.after || !ev.data.after.exists) return; // apagar não é atividade (a faxina apaga)
+    const ref = fsx().doc('salas/' + ev.params.c);
+    await fsx().runTransaction(async (t) => {
+      const r = Sala.renova(salaDe(await t.get(ref)), Date.now());
+      if (r) t.update(ref, marcas(r));
+    });
+  });
+}
 // O MOLDE DA STELLA — a mesa na nuvem para QUALQUER robô (stellamesa.js; B8 aprovada 05/12 23:54, dono 06/12 11:28):
 // só existe no lafouch-teste (na loja real esta função nem é publicada)
 const StellaMesa = require('./stellamesa');
@@ -1046,10 +1063,9 @@ const Faxina = require('./faxina');
 const faxinaIo = {
   salas: async () => Promise.all((await fsx().collection('salas').listDocuments()).map(async (ref) => {
     const [d, ms, os, rs] = await Promise.all([ref.get(), ref.collection('mensagens').get(), ref.collection('ordens').get(), ref.collection('respostas').get()]);
-    const x = d.exists ? d.data() : null;
     return {
       codigo: ref.id,
-      doc: x && { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 },
+      doc: salaDe(d),
       mensagens: ms.docs.map((m) => ({ id: m.id, de: m.get('de'), t: m.createTime.toMillis(), dados: m.data() })),
       ordens: os.docs.map((o) => ({ id: o.id, dados: o.data() })),
       respostas: rs.docs.map((r) => r.id),
@@ -1083,12 +1099,11 @@ exports.mesaEntra = post('mesaEntra', { cors: false, maxInstances: 2 }, async (r
       if (erros) t.set(BLQ, { erros: erros.slice(-20) });
       return r;
     }),
-    // os pedidos sala_entra que ainda valem (só o índice simples de dados.vence; o resto se filtra aqui)
-    mesas: async (agora) => (await fsx().collection('stellaPedidos').where('dados.vence', '>', admin.firestore.Timestamp.fromMillis(agora)).limit(20).get())
-      .docs.map((d) => d.data()).filter((p) => p.acao === 'sala_entra' && p.para === 'argus' && p.dados)
-      .map((p) => ({ codigo: p.dados.codigo, vence: p.dados.vence.toMillis(), chama: p.dados.chama || [], quando: p.quando && p.quando.toMillis ? p.quando.toMillis() : 0 })),
-    sala: async (c) => { const d = await fsx().doc('salas/' + c).get(); if (!d.exists) return null; const x = d.data();
-      return { estado: x.estado, criada: x.criada && x.criada.toMillis ? x.criada.toMillis() : 0 }; },
+    // os pedidos sala_entra ao Argus (um por mesa aberta; o índice simples de 'acao'); mesa.js fica só com o mais novo
+    mesas: async () => (await fsx().collection('stellaPedidos').where('acao', '==', 'sala_entra').get())
+      .docs.map((d) => d.data()).filter((p) => p.para === 'argus' && p.dados)
+      .map((p) => ({ codigo: p.dados.codigo, chama: p.dados.chama || [], quando: ms(p.quando) })),
+    sala: async (c) => salaDe(await fsx().doc('salas/' + c).get()),
   }, b, Date.now()));
 });
 // comprovante: página do "Baixar comprovante" do e-mail — abre em qualquer aparelho, só com o id do pedido + o token certos

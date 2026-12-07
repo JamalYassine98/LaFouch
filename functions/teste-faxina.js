@@ -63,6 +63,10 @@ function nuvem(salas) {
   const limpa = idx.slice(idx.indexOf('  limpa: async (c) => {'), idx.indexOf('\n  },', idx.indexOf('  limpa: async (c) => {')));
   ok(/fsx\(\)\.recursiveDelete\(fsx\(\)\.doc\('salas\/' \+ c\)\)/.test(limpa) && /deleteFiles\(\{ prefix: 'salas\/' \+ c \+ '\/' \}\)/.test(limpa),
     'a limpeza apaga a sala inteira (recursiveDelete: leva videoPede/videoResp e qualquer subcoleção) e as fotos do prefixo');
+  // MESA SEM PRAZO (dono 06/12 23:40): sala aberta há horas mas mexida na última hora está VIVA — a faxina não toca
+  const pl = Faxina.plano(T, '999999', [{ codigo: '121212', doc: { estado: 'ligada', criada: T - 4 * H, ativa: T - 5 * MIN }, mensagens: [], ordens: [], respostas: [] },
+    { codigo: '131313', doc: { estado: 'ligada', criada: T - 4 * H, ativa: T - H - 1 }, mensagens: [], ordens: [], respostas: [] }]);
+  ok(pl.limpar.length === 1 && pl.limpar[0] === '131313', 'sala velha com gente trabalhando fica; parada há mais de 1 h é limpa');
   console.log(falhas ? falhas + ' FALHA(S)' : 'faxina: ' + n + ' testes ok');
   process.exit(falhas ? 1 : 0);
 })();

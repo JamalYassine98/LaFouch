@@ -108,14 +108,16 @@ MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala
 """
 SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
-    // a sessão que entrou pela porta: a marca da sala, dentro do prazo, e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho)
+    // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual (o crachá não tem hora: vale enquanto a sala viver — viva()) do login daquela sessão (entrar de novo troca o velho)
     function daSala(c) {
-      return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+      return request.auth != null && request.auth.token.get('sala', '') == c
         && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
     }
     function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
     function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
-    function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
+    // MESA SEM PRAZO (dono 06/12 23:40): a sala acaba 1 h depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') —
+    // a mesma conta de functions/sala.js; 'vence' é só para o TTL
+    function fim(d) { return d.get('ativa', d.criada) + duration.value(1, 'h'); }
     function viva(c) { return fim(sala(c)) > request.time; }
     function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
     function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs
@@ -207,6 +209,11 @@ STORAGE = """rules_version = '2';
 // do Argus ao vivo (03/12: o crachá do Argus grava, sempre o mesmo nome por olho — não acumula; só o dono do teste lê).
 service firebase.storage {
   match /b/{bucket}/o {
+    // a sala no banco (a mesma conta de fim() nas regras do banco): viva = alguém mexeu nela na última hora ('ativa'; sem ela, 'criada');
+    // daSalaS = a sessão da marca, na geração atual, com a sala viva (o crachá não tem hora: vale enquanto a sala viver)
+    function salaS(c) { return firestore.get(/databases/(default)/documents/salas/$(c)).data; }
+    function vivaS(c) { return salaS(c).get('ativa', salaS(c).criada) + duration.value(1, 'h') > request.time; }
+    function daSalaS(c) { return request.auth.token.get('sessao', '') != '' && salaS(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1) && vivaS(c); }
     match /relatorios/{uid}/{arq} {
       allow create: if request.auth != null
         && request.auth.uid == uid
@@ -218,25 +225,21 @@ service firebase.storage {
     match /salas/{c}/fotos/{arq} {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+        && vivaS(c)
         && arq.matches('^""" + NOME + """[.]jpg$')
         && request.resource.size < 400 * 1024
         && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && request.auth.token.get('ate', 0) > request.time.toMillis() && arq.split('-')[0] == request.auth.token.get('sessao', '')
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
+        && arq.split('-')[0] == request.auth.token.get('sessao', '') && daSalaS(c);
     }
     // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
     match /salas/{c}/aqui/{arq} {
-      allow write: if request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
-        && arq == request.auth.token.get('sessao', '') + '.jpg'
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.criada + duration.value(1, 'h') > request.time
+      allow write: if request.auth != null && request.auth.token.get('sala', '') == c
+        && arq == request.auth.token.get('sessao', '') + '.jpg' && daSalaS(c)
         && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && (
         (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
-        || (request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
-            && firestore.get(/databases/(default)/documents/salas/$(c)).data.get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1)));
+        || (request.auth.token.get('sala', '') == c && daSalaS(c)));
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';

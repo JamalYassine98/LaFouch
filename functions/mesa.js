@@ -2,7 +2,7 @@
 // (o pedido sala_entra ao Argus, com a lista 'chama') e diz "vem"; a sessão chama mesaEntra(sessao, chave) e recebe o CÓDIGO
 // da sala vigente, com o qual entra pela salaEntra como sempre.
 // A chave mora só no Cofre de cada sessão; aqui fica só a IMPRESSÃO DIGITAL (sha256), que chega por recado de cada sessão.
-// Devolve o código só se: a impressão bate E há mesa aberta (sala_entra que ainda vale, sala viva — esperando ou ligada) E a sessão está no 'chama'.
+// Devolve o código só se: a impressão bate E a mesa MAIS NOVA está aberta (sala viva — esperando ou ligada, mexida na última hora) E a sessão está no 'chama'.
 // Chave errada conta erro; 5 erros em 10 min bloqueiam (a mesma regra da salaEntra, que mora em sala.js).
 'use strict';
 const crypto = require('crypto');
@@ -26,8 +26,8 @@ function confere(sessao, chave) {
 }
 
 // io.transacao(fn): fn recebe { bloqueio() → [ms], marcaErro(lista) }
-// io.mesas(agora) → [{ codigo, vence (ms), chama: [..], quando (ms) }] — os pedidos sala_entra ao Argus que ainda valem
-// io.sala(codigo) → { estado, criada (ms) } | null
+// io.mesas() → [{ codigo, chama: [..], quando (ms) }] — os pedidos sala_entra ao Argus mais recentes (o 'vence' do pedido não conta mais)
+// io.sala(codigo) → { estado, criada (ms), ativa? (ms) } | null
 async function entra(io, b, agora) {
   const sessao = String((b && b.sessao) || '').toUpperCase();
   if (!Sala.SESSOES.includes(sessao)) throw new Falha('sessao', 400);
@@ -40,14 +40,12 @@ async function entra(io, b, agora) {
   });
   if (r.erro === 'bloqueado') throw new Falha('bloqueado', 429);
   if (r.erro) throw new Falha('chave', 403);
-  // a mesa aberta mais nova em que esta sessão foi chamada, com a sala ligada e dentro da hora
-  const mesas = (await io.mesas(agora)).filter((m) => m.vence > agora && Array.isArray(m.chama) && m.chama.includes(sessao)
-    && Sala.CODIGO.test(m.codigo)).sort((a, z) => z.quando - a.quando);
-  for (const m of mesas) {
+  // a mesa é SÓ a mais nova que o dono abriu (dono 06/12 23:40: nunca devolver uma antiga quando a nova acaba); ela vale enquanto a
+  // sala viver (sem prazo: fecha só pelo dono ou depois de 1 h parada — Sala.viva) e esta sessão estiver no 'chama'
+  const m = (await io.mesas()).filter((x) => Sala.CODIGO.test(x.codigo)).sort((a, z) => z.quando - a.quando)[0];
+  if (m && Array.isArray(m.chama) && m.chama.includes(sessao)) {
     const s = await io.sala(m.codigo);
-    // a mesa está aberta quando o DONO a abre (o pedido vale e a sala existe, viva) — não depende de o Argus ter entrado (dono 06/12 17:59);
-    // parada ou terminada fecha
-    if (s && ['esperando', 'ligada'].includes(s.estado) && s.criada + Sala.DURA > agora) return { ok: true, sessao, codigo: m.codigo, vence: Math.min(m.vence, s.criada + Sala.DURA) };
+    if (Sala.viva(s, agora)) return { ok: true, sessao, codigo: m.codigo, vence: Sala.fim(s) };
   }
   throw new Falha('sem-mesa', 404);
 }

@@ -29,12 +29,14 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - SALA do teste ao vivo (Fila 123, 03/12): só nas regras de teste (bloco SALAS do `tools/regras-teste.py`),
   no formato do CONTRATO DA SALA (work/esbocos/teste-ao-vivo/COMO-FAZER.md). O app de teste (login anônimo) cria `salas/<6 números>`
   {uid, criada = hora do servidor, vence (≤ 1 h, só para o TTL), estado esperando, e versao/passo/total/agora/difs (a faixa)}. Ele atualiza a faixa
-  e pode pôr `parada`/`terminada`; quem liga a sala é só a porta. A sala vale 1 h contada de `criada` — uma conta só, igual nas regras e no
-  `functions/sala.js` (DURA). A porta `salaEntra` (só no teste; na loja, 403) confere o código numa transação e liga a sala. Ela devolve
-  {token, vence}: o login `sala-<código>` com a marca {sala, ate = vence}. Cada erro é gravado em `salaBloqueio/geral` (só o servidor);
+  e pode pôr `parada`/`terminada`; quem liga a sala é só a porta. MESA SEM PRAZO (dono 06/12 23:40): a sala vive enquanto alguém mexe e
+  acaba 1 h depois da ÚLTIMA ATIVIDADE — `ativa` (sem ela, `criada`), que só a nuvem grava: cada entrada pela porta e a função `salaAtiva`
+  (toda escrita em `salas/<c>/<sub>/<id>`, no máximo 1 vez por minuto; parada/terminada/acabada não revive); `vence` = ativa + 1 h, só para o
+  TTL. Uma conta só: `fim()`/`viva()` em `functions/sala.js`, `fim()` nas regras do banco e `vivaS()` nas do Storage. A porta `salaEntra` (só no teste; na loja, 403) confere o código numa transação e liga a sala. Ela devolve
+  {token, vence}: o login `sala-<código>` com a marca {sala, sessao, ger} — SEM hora para acabar: vale enquanto a sala viver e for a geração atual. Cada erro é gravado em `salaBloqueio/geral` (só o servidor);
   5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
   `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
-  o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h; ordem e resposta ninguém muda nem apaga.
+  o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h parada; ordem e resposta ninguém muda nem apaga.
   `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono', a sessão de:'claude'; os dois leem;
   só com a sala ligada; ninguém muda nem apaga.
   O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
@@ -114,12 +116,13 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   a mesma lista do sala.js, conferida no teste-sala). Ação `conversa` (dono 15:41): só `para: 'argus'`, dados = {texto 1–500, lugar sala|mesa}.
 - Porta `mesaEntra` (dono 05/12 19:47 e 21:04; só teste; chamar é MANUAL: o dono diz "vem"): POST {sessao, chave} → {ok, sessao, codigo, vence}.
   Confere a IMPRESSÃO DIGITAL (sha256) da chave em `functions/mesa.js` (DIGITAIS; a chave mora só no Cofre de cada sessão). Devolve o código
-  da mesa aberta mais nova: pedido `sala_entra` que ainda vale, com a sessão no `chama`, e a sala viva (esperando ou ligada) dentro de 1 h —
+  SÓ da mesa mais nova (o pedido `sala_entra` mais recente; o `vence` do pedido não conta): a sessão no `chama` e a sala viva — nunca cai numa
+  mesa antiga quando a nova acaba (06/12 23:40) —
   a mesa abre quando o DONO a abre, não depende de o Argus ter entrado (dono 06/12 17:59; parada ou terminada fecha).
   Senão 404 'sem-mesa'. Chave errada = 403 'chave', contada em `salaBloqueio/mesa`; 5 em 10 min = 429 (a regra do sala.js). Prova: teste-mesa.js.
 - FAXINA DA MESA (dono 05/12 22:01; só teste; por lógica, sem relógio): a 1ª entrada na salaEntra liga a sala = ABRE a mesa e chama
   `functions/faxina.js`. Ela lê todas as salas, inclusive as que o TTL apagou e só sobraram em subcoleções. As fechadas (parada, terminada,
-  passada de 1 h ou sem documento) são apagadas inteiras: documento, mensagens, ordens, respostas e fotos. Antes disso, as pendências
+  parada há mais de 1 h ou sem documento) são apagadas inteiras: documento, mensagens, ordens, respostas e fotos. Antes disso, as pendências
   passam para a sala nova: mensagens do dono depois da última fala do Claude e ordens sem resposta. Sala viva nunca é tocada.
   Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js.
 - ORDENS DA SALA (06/12 18:10): além do celular, as sessões da sala (login atual, sala viva) LISTAM `salas/<c>/ordens`, para numerar depois
