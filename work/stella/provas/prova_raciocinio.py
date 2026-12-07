@@ -32,8 +32,7 @@ def responde(caso):
     try: rp = pensa(caso['msg'], caso.get('tela'), caso.get('textos') or [], [{'de': 'dono', 'texto': caso['msg']}]) or {}
     except Exception as e: rp = {'texto': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
     quis = rp.get('acao'); acao = vigia.toque_pedido(caso['msg'], quis, caso.get('textos') or [], [])   # a mesma trava das mãos
-    texto = rp.get('texto')
-    if quis and not acao: texto = vigia.nao_toquei(caso['msg'], quis, caso.get('textos') or [])
+    texto = vigia.fala_final(caso['msg'], rp.get('texto'), quis, acao, caso.get('textos') or [])      # o mesmo "o que chega ao dono" da Reunião
     return texto, acao, rp
 
 

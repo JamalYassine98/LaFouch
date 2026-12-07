@@ -131,6 +131,21 @@ def _pensa_licao(p):   # a Stella pensa a lição (o mesmo cérebro, os degraus 
     return r['resposta']
 
 
+ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|clicar|entrar|voltar|mostrar|ir)|tocando|toquei|aperta?ndo|apertei|'
+                     r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando)\b', re.I)
+
+
+def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
+    """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da NUVEM na prova de raciocínio 10/12): a trava das mãos só
+    troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
+    MANDOU mexer e não deu. Sem ordem e sem anúncio, o toque é descartado calado e a resposta certa do cérebro vai inteira."""
+    if not quis or acao: return texto
+    mandou = bool(set(_palavras(mensagem)) & set(TOQUE))
+    if not mandou and not ANUNCIA.search(texto or ''): return texto
+    if sem_maos: return 'Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião).'
+    return nao_toquei(mensagem, quis, textos)
+
+
 def nao_toquei(mensagem, acao, textos):
     """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
     if not set(_palavras(mensagem)) & set(TOQUE): return 'Não toquei, senhor: o senhor não mandou mexer.'
@@ -198,8 +213,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         rp.update(r or {})
         quis = rp.get('acao'); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
-        if quis and not rp['acao']:   # NUNCA DIZER QUE FEZ O QUE NÃO FEZ (23:25: "Abrindo Ajustes, senhor." e a mão parada)
-            rp['texto'] = 'Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião).' if pedidos is None and S is None else nao_toquei(texto, quis, tx)
+        rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None)   # nunca dizer que fez o que não fez
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
         else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')

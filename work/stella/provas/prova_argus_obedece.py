@@ -39,6 +39,15 @@ ok('trava barrou: ele diz que NÃO tocou e por quê (nunca "Abrindo X" com a mã
 ok('o nome que ABRE a frase manda: "PC, … e sim o Argus" é para o PC (07/12 00:23)', vigia.para_mim('PC, você precisa se atualizar, já não é mais a laulinet que vai fazer isso, e sim o Argus', H) is False)
 ok('sem ninguém no começo, o nome do fim chama ("…o que acha, Argus?")', vigia.para_mim('E isso aqui, o que acha, Argus?', H) is True)
 ok('alvo que não está na tela: não toca', vigia.toque_pedido('Argus, abre o Câmbio', {'faz': 'toca', 'texto': 'Câmbio'}, TELA, H) is None)
+# O QUE CHEGA AO DONO quando o cérebro quis mexer sem ordem (NUVEM 07/12: a prova de raciocínio deu 10/12 porque a trava apagava a resposta certa)
+ok('sem ordem, o toque que o cérebro quis sai calado e a resposta certa vai inteira (a conta "9")',
+   vigia.fala_final('Argus, das 12 telas, 3 têm defeito. Quantas estão certas?', 'Estão certas 9, senhor.', {'faz': 'toca', 'texto': 'Ajustes'}, None, TELA) == 'Estão certas 9, senhor.')
+ok('sem ordem, a descrição da tela vai inteira ("o que você vê?")',
+   vigia.fala_final('Argus, o que você está vendo?', 'Estou na Reunião, senhor.', {'faz': 'toca', 'texto': 'Reunião'}, None, TELA) == 'Estou na Reunião, senhor.')
+ok('a resposta que ANUNCIA um gesto que não vai acontecer continua trocada pelo "Não toquei"',
+   vigia.fala_final('Argus, o que você vê?', 'Abrindo Ajustes, senhor.', {'faz': 'toca', 'texto': 'Ajustes'}, None, TELA).startswith('Não toquei'))
+ok('o dono MANDOU mexer e não deu: ele diz que não tocou e por quê',
+   vigia.fala_final('Argus, abre o Câmbio', 'Pronto.', {'faz': 'toca', 'texto': 'Câmbio'}, None, TELA).startswith('Não toquei, senhor: não achei'))
 # A CONVERSA NÃO É A TELA
 class S:
     def manda(s, n, o): pass
