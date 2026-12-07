@@ -135,8 +135,16 @@ class SalaNuvem:
         self._pede('POST', self._doc('').split('/documents/')[0] + '/documents:commit', {'writes': [{'update': {'name': nome, 'fields': {k: _val(v) for k, v in f.items()}},
             'currentDocument': {'exists': False}, 'updateTransforms': [{'fieldPath': 'criada', 'setToServerValue': 'REQUEST_TIME'}]}]})
     def fala(self, texto):   # balão no celular (Fale com o Claude), com o nome da sessão
-        self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': texto[:500]},
-            'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
+        # a sala aceita até 500 letras por mensagem: texto maior vai em VÁRIAS, cortadas entre palavras — nunca some o fim
+        # (dono 06/12 23:12: "o pc não conseguiu terminar o texto dele")
+        partes, t = [], str(texto).strip()
+        while len(t) > 500:
+            i = t.rfind(' ', 0, 499); i = i if i > 300 else 499
+            partes.append(t[:i].rstrip() + ' …'); t = t[i:].strip()
+        for p in partes + [t]:
+            self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': p},
+                'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
+            time.sleep(1.1)   # 'em' tem segundos: uma por segundo mantém a ordem
     def chegou(self, texto):   # B8: a 1ª fala troca o "pensando…" que a NUVEM deixou (mensagens/<SESSÃO>-chegando) enquanto a máquina ligava
         u = self._doc('/mensagens/%s-chegando' % self.sessao)
         if not self._pede('GET', u): return self.fala(texto)   # sem "pensando…" (o PC entrou direto): uma fala comum
