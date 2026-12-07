@@ -394,3 +394,12 @@ português quando o professor dele (o "Tá Falado", pedido ao PC) chegar.
 PRONÚNCIA com o OUVIDO DE SONS (40 nativos por palavra): o controle 2 ainda NÃO passa — "sem" do português sai "mais perto do português"
 (30 de 35), mas "lado" e "dias" ainda caem no espanhol (as turmas do português são pequenas: lado 9, dias 7). O Argus: o "días" da C, da E
 e da F "mais perto do português". A pronúncia precisa da mesma escola da entonação (o gabarito por palavra, o professor, os bons do livro).
+
+## QUANDO A RÉGUA FICAR PRONTA (dono 07/12 noite): "vamos implementar para já dar VOZ e OUVIDOS para o Argus; por mais que a ferramenta é
+## da Stella, CADA ROBÔ TEM O SEU OUVIDO E A SUA VOZ, como se estivéssemos falando com diferentes pessoas"
+- A FERRAMENTA (a escola, a régua, os ouvidos aprendidos, os professores) é da Stella — uma só, vale para os 6.
+- CADA ROBÔ tem o que é DELE, na identidade dele (casa.robo_voz / robos/<robô>/identidade/voz): a VOZ (a família de falas aprovada
+  pelo dono — a identidade), o JEITO DE FALAR (a personalidade, matéria 7), a LÍNGUA dele (Argus: espanhol do Paraguai) e o OUVIDO dele —
+  as pessoas que ELE conheceu (a voz da mãe do dono que o Argus conheceu é memória do Argus; sem gravação, só o aprendido) e como ele
+  responde a elas. Como pessoas diferentes: a mesma escola, cada aluno com a sua voz e os seus conhecidos.
+- 1º o ARGUS. Implementar = esboço → aprovação → a sessão de cada área (o app é da APP; a ESBOCO não mexe em src/).
