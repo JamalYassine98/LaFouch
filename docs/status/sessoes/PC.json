@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796674300.2391963,
+   "r": "cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO"
+  },
+  {
    "t": 1796669884.085138,
    "r": "Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796652254.821984,
    "r": "cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)"
-  },
-  {
-   "t": 1796615722.5593543,
-   "r": "escuta: a regra nova já estava feita por outra sessão (525bd9358); minha cópia desfeita, nada mudado"
   }
  ],
  "leu": 1796673741.0470572
