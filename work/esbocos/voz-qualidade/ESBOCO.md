@@ -311,3 +311,17 @@ professor fraco continua fraco; (2) o que funcionou até hoje foi COMPARAR vers�
 passo 2; o "Buenos días" × 3 do dono). Caminhos (para o dono escolher): mais aulas de professor (o PC procura outros cursos abertos com
 áudio); o DONO como professor (bilíngue, do Paraguai: a mesma frase dita de 3 jeitos — o sotaque certo do Argus); e a régua comparando
 as versões da mesma frase com as do professor ("o professor diz assim, você disse assim").
+
+## ENTONAÇÃO · O EXERCÍCIO (dono 07/12 noite: "você ensinou a ela o que é uma pergunta?" — a raiz: ela aprendeu o SOM sem o SENTIDO;
+## "não precisamos trocar o material, podemos ser criativos e reutilizar o próprio material"; o formato: "é exatamente o que eu imaginei")
+O material precisa das 4 coisas — INTENÇÃO (por que a pessoa fala assim) · CONTEXTO (a pergunta seguida da resposta) · CONTRASTE (a mesma
+frase com intenções diferentes) · EXPLICAÇÃO (o que muda e por quê) — e o material de hoje JÁ as tem, se reaproveitado:
+- contraste: a pergunta de cada pessoa × a afirmação DELA MESMA (o Common Voice baixado tem as duas por pessoa);
+- os bons professores saem do próprio livro: fica quem faz a pergunta soar diferente da própria afirmação; quem lê tudo igual sai;
+- contexto: nos diálogos da cartilha a RESPOSTA prova a pergunta ("¿qué tal?" → "Muy bien");
+- intenção: o TEXTO diz (palavra de pergunta, "¿", "¿no?"); a Stella lê o sentido e a régua confere se a voz entregou.
+O FORMATO de cada exercício (aprovado): 1 o sentido antes do som (o que a pessoa quer) · 2 o contraste (o que mudou e ONDE — da sílaba
+forte ao fim) · 3 o contexto (a resposta prova a pergunta) · 4 a regra com as palavras dela ("nesta voz, quando a pessoa quer saber, a
+melodia faz ___ a partir da sílaba forte") · o gabarito: o texto, a resposta do diálogo e o ouvido do dono.
+CUIDADO (dono): no diálogo C (cartilha 8) a professora fala INGLÊS por um momento — as aulas têm instruções em inglês no áudio. Antes de
+qualquer exercício, cada pedaço passa pelo ouvido de LÍNGUA (o VoxLingua que a régua já tem): o que não é espanhol sai.
