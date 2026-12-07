@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796610225.4377198,
+   "r": "publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780"
+  },
+  {
    "t": 1796609227.3979797,
    "r": "v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular"
   },
@@ -38,11 +42,7 @@
   {
    "t": 1796597797.9550133,
    "r": "v656 (5.75.0) PUBLICADA só no LaFouch Teste (592d20dbf, run 47712920420); OK ESBOCO e selo concedidos pelo dono 19:54; oficial v641 intocado"
-  },
-  {
-   "t": 1796597596.648465,
-   "r": "visita + foto velha em 96bfd6469 (Teste, sem publicar); fotos à ESBOCO; porta completa pedida ao PC"
   }
  ],
- "leu": 1796608775.9792504
+ "leu": 1796610035.7821798
 }
