@@ -178,3 +178,8 @@ praat × pyin concordam em 95% dos pedaços; 1 fala reprovada no controle (era i
 Olhada crua (sem o lugar certo): a pergunta sobe mais que a afirmação da mesma pessoa em 9 de 10 (mediana +7 semitons). Lições para o
 passo 2: (a) "pergunta" só se a frase COMEÇA com ¿ (títulos entre aspas "¿Sabes?" no meio da frase não são pergunta); (b) a falha é uma
 afirmação que "sobe" 25 semitons no fim — provável ruído/voz rouca no fim, o lugar certo (sílaba forte) deve resolver; o dono ouve.
+- O OUVIDO DO DONO no áudio 3 ("Tome el gatillo un poco fuerte."): "não sobe". CAUSA achada: os dois medidores pegaram 400 Hz num
+  estalo do "te" de uma voz de 105 Hz. CONSERTO (lógica, um lugar só: limpa()): só vale o tom que voz humana pode ter — pedaço com voz
+  ≥ 40 ms e dentro de uma oitava da nota do meio da própria fala. Nas mesmas 10 pessoas: 10 de 10. Em 10 pessoas NOVAS (semente 11):
+  7 de 10 — a olhada crua (último 30% × meio) não basta: o passo 2 (medir na sílaba forte) é necessário. Entraram também "perguntas"
+  que não são (inglês "Am I Right?", duas perguntas numa fala, "Pero… ¿…?"): a escolha das falas também é do passo 2.
