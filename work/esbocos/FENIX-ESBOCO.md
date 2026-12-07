@@ -51,6 +51,17 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
   precisa dizer na conversa da ESBOCO "pode acessar D:\Stella").
 
 ## O que está ABERTO (o próximo passo)
+- **ORDEM DO DONO (07/12 tarde): 1º a RÉGUA e a VOZ, depois o CÉREBRO** ("não esqueça das melhorias que temos planejado para o cérebro
+  dela, que também aprovei, mas decidi priorizar a régua e a voz primeiro").
+  · RÉGUA/VOZ (agora): a ESCOLA DA VOZ (work/esbocos/voz-qualidade/ESBOCO.md, seções "A ESCOLA DA VOZ", "O ARGUS NA ESCOLA", matéria 7,
+    "A STELLA PEDE CERTO"). Rodando/feito 07/12: pronúncia por palavra (medir/palavras_nativos.py), entonação na escola pt (58%; teste
+    às cegas de 10 falas com o dono, chave em /tmp/cv22/cego10.json — NÃO olhar a régua antes da resposta) e es (rodando).
+  · CÉREBRO (aprovado, ESPERA a régua): ponto 2 "pensar e conferir = exercício" passo (3) o estudo quieto (ramo esboco/pensa-confere;
+    só entra com a prova ≥ 12/12) · a ATA (falta a regra da NUVEM stellaMemoria/atas e a tela da APP, recados dados) · as 7 ideias do
+    cérebro (vereditos e saúde dos degraus na nuvem, lição nova substitui, degrau pela nota da prova, ata vira memória, memória resumida,
+    certeza da resposta) · o ESTUDO AUTOMÁTICO (PC em passos pequenos + a sobra do Groq; pagos nunca) · A STELLA ESTUDA SOZINHA P1–P5
+    (6 robôs, sem precisar do sim do dono; Elia = a Bíblia em português, a tradução fica para depois) · B3/R1 (o Argus responde o simples
+    pelo status — "Em andamento" no status) · a ideia nova "aprender com as próprias respostas boas" (NÃO aprovada).
 - 07/12 ~05:15: o dono foi dormir ("vocês conseguem terminar a Stella sem mim?" → sim, só o POR DENTRO no teste, com as provas; tela, celular e oficial esperam por ele). A mesa 099747 fechou. Última prova: UMA STELLA: 8/13. A NUVEM está fazendo as chaves e as regras do cérebro.
 0. **PRIORIDADE DO DONO: UMA STELLA SÓ** (04:40–05:04: "é apenas um Argus"; "Stella é a colmeia, MORA na nuvem e fica mais forte com o PC; PC
    desligado = mais fraca, mas trabalhando"; "o cérebro é dela"; "eu DEI as chaves do Groq e do Claude para a Stella nuvem, vocês não
