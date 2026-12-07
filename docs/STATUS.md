@@ -266,9 +266,6 @@
 - para **ESBOCO**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
 - para **ESBOCO**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
-- para **NUVEM**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
-- para **NUVEM**: IMPLEMENTAR (aprovado 21:13, por dentro) · MESA EM VÍDEO V1: work/esbocos/mesa-video/video-regras.patch (firestore.teste.rules: salas/{c}/videoPede/{QUEM} só o 
 - para **PC**: Porta completa no teu PC para a v657 (câmera apagada: token do login), commit a8a2c2cc5 em app/atualiza-ao-vivo: porta.py completa e, se SELO DADO, selo.py app;
 - para **PC**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
 - para **PC**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
