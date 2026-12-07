@@ -36,18 +36,24 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
 - Oficina: tools/esbocos_mesa.py monta cada esboço de work/esbocos/mesa-lista.json sobre o app de hoje → pacote (zip+soma).
   Na lista: 109, 111, troca-sem-vazio (a tela preta), conversa-com-fundo (a caixa de conversa sem fundo).
 
+## Feito na conversa fênix (07/12 04:05–04:35)
+- Cofre novo "Cofre da Mesa — ESBOCO (fênix)" (o antigo apagado com o "autorizo" do dono). A ESBOCO velha pode ser excluída (dono perguntou).
+- CONVERSA DE GRUPO (aprovada 04:16, work/esbocos/conversa-grupo): parte A no main (tools/mesa.py para_quem: nome que abre, vocativo do fim
+  — nunca menção "do Argus" —, resposta arrastada, o FIO = quem o dono chamou por último; prova_conversa_grupo 16/16). Parte B (arrastar
+  para responder) = esboço montável pronto (mudanca.patch sobre app 0236a38f9) e na mesa-lista.json → APP implementa (recado deixado).
+  NUVEM: conferir regra do campo responde (recado deixado).
+- UM ARGUS SÓ (dono 04:21: "EU FALEI desde o princípio"): vigia.atende = o atendimento único (Reunião e escritório); ponte.conversa usa
+  ele; memória única conversa/argus/diario.jsonl; para_mim = mesa.para_quem. A lição do erro (B5 p3) estava morta atrás de um continue: roda.
+- V3: desenho em work/esbocos/v3-sessoes-no-pc/ESBOCO.md; PARADO: falta acesso à pasta D:\Stella nesta conversa (o app barrou; o dono
+  precisa dizer na conversa da ESBOCO "pode acessar D:\Stella").
+
 ## O que está ABERTO (o próximo passo)
-1. **V3 (aprovado 07/12 00:49): a tela de cada sessão mora no PC e é filmada → vídeo ao vivo para todos.** Desenho combinado:
-   a sessão deixa a porta dela (o ~/.mesa/<S>.json, com o 'renova') em D:\Stella\central\sala\aparelhos\<S>.json; a ponte do PC
-   abre aparelho.na_mesa(..., quem=<S>) com o Transmissor; comandos da sessão por arquivos de pedido nessa pasta. Começar pela ESBOCO,
-   provar no celular do dono, depois as outras. O PC testa junto.
-2. Câmera única (proposta 03:44, dono perguntou, sem "aprovado" ainda): parado = foto nítida para todos; mexendo = vídeo.
-3. Esboço da caixa de conversa: juntar o caso com as Conversas ABERTAS (a APP achou) e decidir o lugar do ícone do histórico
-   (perguntei A/B/C — sem resposta).
-4. Conferência dos ~75 aprovados na Fila (o dono perguntou; ofereci a lista limpa — sem resposta).
-5. Ficha enxuta do Argus (só o que importa por pergunta) — oferecida, sem resposta.
-6. Pendentes do plano: B3/B4 (ferramentas, 10 áreas), B5 parte 4 (lição repetida vira regra no código), B6 etapa 2 (como consertar),
-   recepção R2 (ata) e R3 (campainha pelo Argus), conferência inteligente partes 2–3.
+1. **Escritório do Argus (dono 04:22 "a sala está toda bugada"; "Sim" 04:29 para esboçar):** vistos no celular v667: (3) olhos vazios e
+   "Em repouso" com ele trabalhando na Reunião; (4) 8 pontinhos para 3 olhos; (5) "fora do ar" na Mesa da Stella; (6) ao rolar, topo
+   "‹ Argus" colado na faixa TESTE. (1) tela encolhe/metade preta e (2) resposta cobre Pendências foram vistos COM O TECLADO ABERTO —
+   conferir de novo (a foto do app não desenha o teclado). (3)(5) = "um Argus só" na tela: o escritório lê outro estado. Esboço montável.
+2. V3 (esperando o acesso à pasta). 3. Câmera única (sem aprovado). 4. Caixa de conversa: ícone do histórico A/B/C (sem resposta).
+5. Lista dos ~75 aprovados e ficha enxuta do Argus (oferecidas, sem resposta). 6. Pendentes do plano (B3/B4, B5 p4, B6 e2, R2, R3).
 
 ## Para a ESBOCO nova se ligar
 1. `cd /home/claude/lafouch && git pull --rebase` (ou clone se não existir — leia as regras antes).
