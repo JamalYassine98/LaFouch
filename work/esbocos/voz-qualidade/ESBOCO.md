@@ -325,3 +325,12 @@ forte ao fim) · 3 o contexto (a resposta prova a pergunta) · 4 a regra com as 
 melodia faz ___ a partir da sílaba forte") · o gabarito: o texto, a resposta do diálogo e o ouvido do dono.
 CUIDADO (dono): no diálogo C (cartilha 8) a professora fala INGLÊS por um momento — as aulas têm instruções em inglês no áudio. Antes de
 qualquer exercício, cada pedaço passa pelo ouvido de LÍNGUA (o VoxLingua que a régua já tem): o que não é espanhol sai.
+O EXERCÍCIO EM POUCAS FRASES (07/12 noite, medir/exercicio_entonacao.py; a didática do dono: o sentido pelo texto do PROFESSOR, o
+contraste da MESMA frase no lugar certo, a regra com as palavras dela; o número da aula — "uno", "dos" — tirado do começo de cada áudio):
+- A REGRA que ela tirou das aulas: "quando a pessoa quer saber, a melodia, da sílaba forte até o fim, fica −0,6 semitons em relação à
+  afirmação no começo, +4,7 no meio e +15,7 no fim" (sobe no fim).
+- A PROVA (tira um par, aprende com os outros): 5 de 5 — mas são só 2 pares independentes (Angelines e Hace calor); em Javier e Clark a
+  afirmação ficou sem a sílaba forte achada (o alinhamento — a consertar).
+- O ARGUS às cegas (1 = tão clara quanto a pergunta do professor): D "¿Buenos días?" (10) 1,22 · E (10b) −0,04 · F (11) 0,22.
+  O dono tinha dito: E "soa como afirmação" — a régua CONCORDA (−0,04). D "quase perfeito, mas ainda soa como afirmação" — a régua diz
+  pergunta clara (1,22, sobe até mais que o professor): DISCORDAM — o dono decide.
