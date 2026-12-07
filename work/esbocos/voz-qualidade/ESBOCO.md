@@ -222,3 +222,13 @@ fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natu
 - COM O QUE NÃO É METAL nos livros (--com-outros): prova 71 de 80 certas, 0 erro, 9 dúvida; CONTROLE: ruído, estalo, corte e estouro
   chamados de metal 0 de 40 cada (era o ruído 10 de 40). O metal vale. Falta: chiado e estalo com LIVROS LIMPOS e o "soar humano"
   (UTMOS) — os dois no PC.
+
+## O ARGUS NA ESCOLA (07/12, medir/argus_prova.py; as 15 falas que o PC gerou em argus-prova/ + 30 livros limpos em limpos/)
+- SOTAQUE: 22 de 22 ll/y sem "sh" (y/lh/dj) — o paraguaio dele está certo no "ll/y".
+- SOM LIMPO: as 15 limpas (sem corte, estouro, chiado, estalo; metal 0,00 em todas); UTMOS do PC 4,03–4,42.
+- IDENTIDADE: 11 de 15 "é ele" (0,65–0,86 com a voz aprovada); 4 em DÚVIDA (frases 1, 1b, 4, 5: 0,43–0,49) — e nessas ele se parece
+  IGUAL com a voz paraguaia de referência (0,44–0,49), enquanto nas "é ele" se parece mais com ele que com ela. Pista (não prova) de
+  que nessas tomadas a voz escorregou. Tomadas entre si 0,60–0,69. O ouvido do dono decide (1 × 2).
+- ENTONAÇÃO (o par): "¿Buenos días?" tomada 10 sobe +10,3 st (pergunta); tomada 10b +0,4 (chapada ou pergunta que desce?);
+  "Buenos días." +0,9; "¡Buenos días!" sem mais força que a afirmação (−19,7 × −20,5 dB) e mais grave (91 × 110 Hz); 9b sem medida.
+  "¿Dónde está el Argus?" +0,6 (a pergunta com palavra pode descer). O ouvido do dono decide 10 × 10b e a exclamação.
