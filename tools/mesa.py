@@ -115,8 +115,12 @@ NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',),
 def chamados(texto):
     """as sessões que o dono chamou pelo nome na mensagem ("App, …", "nuvem e site, …"); "todos"/"todo mundo" = todas."""
     import re, unicodedata
-    p = set(re.findall(r'[a-zç]+', unicodedata.normalize('NFC', (texto or '').lower())))
-    if {'todos', 'todas'} & p or ('todo' in p and 'mundo' in p): return set(NOMES)
+    t = unicodedata.normalize('NFC', (texto or '').lower())
+    # quem é CHAMADO é quem abre a frase ("App, …", "Nuvem e site: …", "Escutem todos") — não quem só aparece no meio dela
+    # ("se o app reinicia, a mesa fecha" não chama a APP)
+    cab = re.split(r'[,:;\-–—!?.]', t, 1)[0]; pal = re.findall(r'[a-zç]+', cab)
+    p = set(pal[:4])
+    if {'todos', 'todas'} & set(pal) or ('todo' in pal and 'mundo' in pal): return set(NOMES)
     return {k for k, v in NOMES.items() if p & set(v)}
 
 
