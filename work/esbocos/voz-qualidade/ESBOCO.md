@@ -260,3 +260,9 @@ ENTONAÇÃO NA ESCOLA · 1ª prova (07/12, medir/entonacao_escola.py; livros: 7.
 Pergunta: é a régua que ouve mal ou as pessoas do acervo LEEM sem fazer a melodia (o que o dono já ouviu nos áudios 1–4)? O teto humano
 decide: 10 falas às cegas (5 perguntas + 5 afirmações) para o ouvido do dono — se ele também não distingue, o livro é que é fraco
 (e o remédio é o "leitor que atua"); se ele distingue e a régua não, a régua precisa ouvir mais (a impressão inteira, não só o tom).
+## MATÉRIA 7 · PERSONALIDADE — o JEITO DE FALAR (dono 07/12: "a forma que a pessoa fala reflete a personalidade dela, isso vai servir
+## para quando gerarmos os outros 5 robôs"; "Sim" = entra como matéria 7). A ficha de personalidade de cada robô (a do Argus já existe,
+## pede_stella) passa a valer também para COMO ele soa: velocidade, energia, tamanho da melodia, pausas, calor/firmeza — aprendidos de
+## exemplos (pessoas reais com jeitos diferentes; acervos de fala com emoção/estilo), nunca regra minha. O DONO escolhe pelo ouvido o jeito
+## de cada robô entre candidatas; as escolhidas viram a FAMÍLIA dele (como a identidade); toda fala tem de caber no jeito dele ("não é
+## assim, é assim", com o exemplo). Objetivo do dono: com a régua completa, escolher a voz de cada robô e ele já nasce com a voz pronta.
