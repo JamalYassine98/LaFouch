@@ -7,10 +7,11 @@
 # PC: natural.py; aqui não baixa.)
 #   python3 limpo_passo1.py [acervo=/tmp/cv22/acervo] [falas=30]
 import csv, os, sys, random
+ARGS = [x for x in sys.argv[1:] if not x.startswith('--')] if __name__ == '__main__' else []   # importado por outro estudo: os padrões
 import numpy as np, librosa, parselmouth
 csv.field_size_limit(10 ** 8)
-AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
-N = int(sys.argv[2]) if len(sys.argv) > 2 else 30
+AC = ARGS[0] if len(ARGS) > 0 else '/tmp/cv22/acervo'
+N = int(ARGS[1]) if len(ARGS) > 1 else 30
 SR = 16000; HOP = 80   # 5 ms
 
 

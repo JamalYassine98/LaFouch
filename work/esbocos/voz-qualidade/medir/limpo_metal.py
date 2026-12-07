@@ -4,13 +4,14 @@
 # pessoas que ela nunca viu, com "dúvida" no meio; e o controle: os outros estragos (ruído, estalo, corte, estouro) NÃO são metal.
 #   python3 limpo_metal.py [acervo=/tmp/cv22/acervo] [livros=80] [prova=40] [--com-outros]
 import csv, os, sys, random
+ARGS = [x for x in sys.argv[1:] if not x.startswith('--')] if __name__ == '__main__' else []   # importado por outro estudo: os padrões
 import numpy as np, torch, librosa
 from sklearn.linear_model import LogisticRegression
 import limpo_passo1 as lp   # os estragos num lugar só
 csv.field_size_limit(10 ** 8)
-AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
-NL = int(sys.argv[2]) if len(sys.argv) > 2 else 80
-NP = int(sys.argv[3]) if len(sys.argv) > 3 else 40
+AC = ARGS[0] if len(ARGS) > 0 else '/tmp/cv22/acervo'
+NL = int(ARGS[1]) if len(ARGS) > 1 else 80
+NP = int(ARGS[2]) if len(ARGS) > 2 else 40
 _M = {}
 
 

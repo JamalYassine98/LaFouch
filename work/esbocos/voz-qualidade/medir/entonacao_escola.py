@@ -9,8 +9,9 @@ import csv, os, sys, re, pickle, collections
 import numpy as np, librosa
 import entonacao as en
 csv.field_size_limit(10 ** 8)
-LG = sys.argv[1] if len(sys.argv) > 1 else 'pt'
-AC = sys.argv[2] if len(sys.argv) > 2 else '/tmp/cv22/entonacao'
+ARGS = sys.argv[1:] if __name__ == '__main__' else []   # importado por outro estudo: os padrões
+LG = ARGS[0] if len(ARGS) > 0 else 'pt'
+AC = ARGS[1] if len(ARGS) > 1 else '/tmp/cv22/entonacao'
 QW = {'pt': r'^(o que|que|como|onde|quando|qual|quais|quem|por que|porque|quanto|quantos|quantas|cadê|aonde)\b',
       'es': r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b'}[LG]
 TIPOS = ['afirma', 'pergunta', 'exclama']
