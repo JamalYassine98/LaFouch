@@ -48,6 +48,12 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
   precisa dizer na conversa da ESBOCO "pode acessar D:\Stella").
 
 ## O que está ABERTO (o próximo passo)
+0. **PRIORIDADE DO DONO (04:40–04:47): "é apenas um Argus" + "Stella é a colmeia, mora na NUVEM, o PC potencializa; o cérebro é dela".**
+   Feito: vigia.atende (Reunião e escritório), cerebro/memoria.py (memória da Stella por robô). FAZENDO: work/esbocos/stella-cerebro-nuvem
+   — cerebro/guarda.py (uma porta de guardar; casa = Firestore teste com o crachá do robô; cópia no PC sem internet; sobe o que já está no
+   PC) e aprende.py + memoria.py passam a usá-la. NUVEM tem o recado das regras (stellaAprendizado ampliada + stellaMemoria). Sem isso o
+   Argus da nuvem (B8, central/lugar.py) nasce sem lições nem memória. LIÇÃO DESTA CONVERSA: na mesa, RESPONDER PRIMEIRO ("ouvi, fazendo")
+   e depois trabalhar; e lembrar sempre: a Stella é a colmeia (nuvem), os robôs são pedaços, o PC só dá força.
 1. **Escritório do Argus (dono 04:22 "a sala está toda bugada"; "Sim" 04:29 para esboçar):** vistos no celular v667: (3) olhos vazios e
    "Em repouso" com ele trabalhando na Reunião; (4) 8 pontinhos para 3 olhos; (5) "fora do ar" na Mesa da Stella; (6) ao rolar, topo
    "‹ Argus" colado na faixa TESTE. (1) tela encolhe/metade preta e (2) resposta cobre Pendências foram vistos COM O TECLADO ABERTO —
