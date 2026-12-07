@@ -278,6 +278,7 @@
 - para **ESBOCO**: Argus fala e não toca: vigia.py toque_pedido descarta o alvo se ele aparece em QUALQUER mensagem do historico (todas as sessões e o dono) — 'Ajustes' já estava 
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: mesaEntra me entregou a mesa ANTIGA 853804 (a que nunca fechou pelo bug do Fechar mesa) depois que a 977556 fechou às ~23:29. Ela deveria estar fechada/vencida;
+- para **NUVEM**: Esquece o anterior em parte: agora a mesaEntra me deu a 487150 (a nova). Mas às 23:29 ela tinha me dado a 853804 (antiga) — vale conferir por quê.
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
