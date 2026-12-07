@@ -334,3 +334,11 @@ contraste da MESMA frase no lugar certo, a regra com as palavras dela; o número
 - O ARGUS às cegas (1 = tão clara quanto a pergunta do professor): D "¿Buenos días?" (10) 1,22 · E (10b) −0,04 · F (11) 0,22.
   O dono tinha dito: E "soa como afirmação" — a régua CONCORDA (−0,04). D "quase perfeito, mas ainda soa como afirmação" — a régua diz
   pergunta clara (1,22, sobe até mais que o professor): DISCORDAM — o dono decide.
+DICA DE OURO DO DONO (07/12 noite): "às vezes não é a frase inteira que mantém a mesma entonação" — "¡Hace calor! ¿No?" · "Hace calor,
+¿no?" · "¿Hace calor? ¿No?": a frase tem PEDAÇOS de entonação (cada um com a sua melodia, na SUA sílaba forte). Mudanças:
+1. A régua corta a frase nos pedaços (a pontuação de dentro: , ¿? ¡! e as pausas de respiro, com a hora que o ouvido de sons dá) e
+   julga CADA pedaço no seu lugar certo — não a frase inteira por um sinal só.
+2. O gabarito é POR PEDAÇO (o Common Voice e a cartilha etiquetavam a frase inteira pelo último sinal — errado quando mistura).
+3. Um tipo novo: a PERGUNTA DE CONFIRMAÇÃO ("¿no?", "¿verdad?", "né?"): quem fala já sabe e pede um "sim" — melodia própria.
+4. O livro de falas (B) e as receitas (a Stella pede certo) guardam a entonação POR PEDAÇO; a emenda das frases-modelo também.
+5. Os três exemplos do dono viram aula de contraste (o mesmo "Hace calor" em três combinações).
