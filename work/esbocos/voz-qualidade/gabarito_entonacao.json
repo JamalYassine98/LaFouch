@@ -3220,6 +3220,422 @@
      "exclama"
     ]
    ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.79 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_33488890.mp3",
+   "frase": "Diga, filho, posso permitir isso?",
+   "pedacos": [
+    [
+     "diga filho posso permitir isso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.79 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_33450992.mp3",
+   "frase": "Em abril, todo pardal é ninho.",
+   "pedacos": [
+    [
+     "em abril todo pardal é ninho",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.18 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_19364266.mp3",
+   "frase": "Foi essa pergunta retórica?",
+   "pedacos": [
+    [
+     "foi essa pergunta retórica",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.18 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19364263.mp3",
+   "frase": "Scanners com alimentadores automáticos de documentos realmente existem.",
+   "pedacos": [
+    [
+     "scanners com alimentadores automáticos de documentos realmente existem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.55 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_28537677.mp3",
+   "frase": "É um segredo?",
+   "pedacos": [
+    [
+     "é um segredo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.55 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_28537663.mp3",
+   "frase": "Eu vou dar uma corrida.",
+   "pedacos": [
+    [
+     "eu vou dar uma corrida",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.47 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_25281277.mp3",
+   "frase": "Você está acordado?",
+   "pedacos": [
+    [
+     "voc está acordado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.47 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_25281233.mp3",
+   "frase": "Não tenha medo.",
+   "pedacos": [
+    [
+     "n o tenha medo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.29 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_39751054.mp3",
+   "frase": "Você se lembra da Juliana?",
+   "pedacos": [
+    [
+     "voc se lembra da juliana",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.29 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20574965.mp3",
+   "frase": "O maquinista prendeu uma mulher que havia evitado a passagem.",
+   "pedacos": [
+    [
+     "o maquinista prendeu uma mulher que havia evitado a passagem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.18 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_19887563.mp3",
+   "frase": "Você entende que?",
+   "pedacos": [
+    [
+     "voc entende que",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.18 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19887531.mp3",
+   "frase": "A loja da esquina foi roubada na noite passada.",
+   "pedacos": [
+    [
+     "a loja da esquina foi roubada na noite passada",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.98 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_21479101.mp3",
+   "frase": "Você sabe mesmo?",
+   "pedacos": [
+    [
+     "voc sabe mesmo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.98 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20848749.mp3",
+   "frase": "Ele é um alcoólatra furioso.",
+   "pedacos": [
+    [
+     "ele é um alcoólatra furioso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.74 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_30458423.mp3",
+   "frase": "É suficiente?",
+   "pedacos": [
+    [
+     "é suficiente",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.74 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_30458435.mp3",
+   "frase": "Um pedaço de pão preto melhor que uma bolsa vazia.",
+   "pedacos": [
+    [
+     "um peda o de p o preto melhor que uma bolsa vazia",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.00 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19387997.mp3",
+   "frase": "Uau, esta é uma boa mesa!",
+   "pedacos": [
+    [
+     "uau esta é uma boa mesa",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.00 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19387998.mp3",
+   "frase": "Ela diluiu o caldo com caldo de galinha.",
+   "pedacos": [
+    [
+     "ela diluiu o caldo com caldo de galinha",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.48 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_20607339.mp3",
+   "frase": "Diabo!",
+   "pedacos": [
+    [
+     "diabo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.48 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20607332.mp3",
+   "frase": "Quem faz carvão come um dia sim e o outro não.",
+   "pedacos": [
+    [
+     "quem faz carv o come um dia sim e o outro n o",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.45 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27024867.mp3",
+   "frase": "Ei, pare de olhar para o meu decote!",
+   "pedacos": [
+    [
+     "ei pare de olhar para o meu decote",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.45 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27024550.mp3",
+   "frase": "O cuidado que os americanos tiveram de separar a Igreja do Estado.",
+   "pedacos": [
+    [
+     "o cuidado que os americanos tiveram de separar a igreja do estado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.21 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27468332.mp3",
+   "frase": "Veja como esses atletas são adaptáveis!",
+   "pedacos": [
+    [
+     "veja como esses atletas s o adaptáveis",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.21 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27468313.mp3",
+   "frase": "Foi o perecível de outras épocas, nascido para passar a existência na taverna.",
+   "pedacos": [
+    [
+     "foi o perecível de outras épocas nascido para passar a exist ncia na taverna",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.17 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27310190.mp3",
+   "frase": "Claro!",
+   "pedacos": [
+    [
+     "claro",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.17 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27310169.mp3",
+   "frase": "Mas eu não posso evitar fazer um comentário geral.",
+   "pedacos": [
+    [
+     "mas eu n o posso evitar fazer um comentário geral",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.13 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_39849580.mp3",
+   "frase": "Ora bolas, o barco está atrasado!",
+   "pedacos": [
+    [
+     "ora bolas o barco está atrasado",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.13 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_39843234.mp3",
+   "frase": "Preparamos um elevator pitch para nossa apresentação.",
+   "pedacos": [
+    [
+     "preparamos um elevator pitch para nossa apresenta o",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.12 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_21753567.mp3",
+   "frase": "Somos feitos um para o outro!",
+   "pedacos": [
+    [
+     "somos feitos um para o outro",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.12 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_21753560.mp3",
+   "frase": "Um menino brincando com um avião em um campo.",
+   "pedacos": [
+    [
+     "um menino brincando com um avi o em um campo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.09 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19337995.mp3",
+   "frase": "Tenho um mau pressentimento sobre isso!",
+   "pedacos": [
+    [
+     "tenho um mau pressentimento sobre isso",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.09 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19337804.mp3",
+   "frase": "Flutuando no cosmos eternamente.",
+   "pedacos": [
+    [
+     "flutuando no cosmos eternamente",
+     "afirma"
+    ]
+   ]
   }
  ]
 }

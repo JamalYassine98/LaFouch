@@ -9,13 +9,26 @@ import numpy as np
 csv.field_size_limit(10 ** 8)
 AQUI = os.path.dirname(os.path.abspath(__file__)); GAB = os.path.join(AQUI, '..', 'gabarito_entonacao.json')
 N = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 8
-QW = r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b'
-D = [json.loads(l) for l in open('/tmp/cv22/melodia_lugar.jsonl', encoding='utf-8')]
-T = {r[1]: r[2] for r in csv.reader(open('/tmp/cv22/entonacao/es.tsv', encoding='utf-8'), delimiter='\t')}
+LG = 'pt' if '--pt' in sys.argv else 'es'   # as DUAS aulas (dono 07/12): o português com o professor DELE (os pares do Tatoeba)
+QW = {'es': r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b',
+      'pt': r'^(o que|que|como|onde|quando|qual|quais|quem|por que|porque|quanto|quantos|quantas|cadê|aonde)\b'}[LG]
+D = [json.loads(l) for l in open('/tmp/cv22/melodia_lugar.jsonl' if LG == 'es' else '/tmp/cv22/melodia_lugar_pt.jsonl', encoding='utf-8')]
+if LG == 'pt':
+    for x in D: x['cv'] = True
+T = {r[1]: r[2] for r in csv.reader(open('/tmp/cv22/entonacao/%s.tsv' % LG, encoding='utf-8'), delimiter='\t')}
 MEL = lambda m: np.array(m[:20])   # a melodia da sílaba forte ao fim (o lugar certo) — a mesma que o dono validou na pergunta
 prof = collections.defaultdict(list)
-for x in D:
-    if not x['cv'] and x['m'] is not None and 'Hace calor' in x['id']: prof[x['tipo']].append(MEL(x['m']))   # o trio do professor
+if LG == 'es':
+    for x in D:
+        if not x['cv'] and x['m'] is not None and 'Hace calor' in x['id']: prof[x['tipo']].append(MEL(x['m']))   # o trio do professor
+else:   # o professor do português: a MESMA frase dita de 2–3 jeitos pela mesma pessoa (a cartilha 2, Tatoeba), na melodia do lugar certo
+    import librosa, entonacao_lugar as el, cartilha_escola_base as cb
+    TT = {'afirmação': 0, 'pergunta': 1, 'exclamação': 2}
+    for x in json.load(open(os.path.join(cb.CART, 'cartilha.json'), encoding='utf-8')):
+        if x.get('lingua') != 'pt' or x['n'] < 29: continue
+        a, _ = librosa.load(os.path.join(cb.CART, x['arquivo']), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
+        m = el.melodia_lugar(x['frase'], a, lingua='pt')
+        if m is not None: prof[TT[x['tipo']]].append(MEL([float(z) for z in m]))
 P = collections.defaultdict(lambda: collections.defaultdict(list))
 for x in D:
     if not x['cv'] or x['m'] is None: continue
@@ -25,7 +38,7 @@ for x in D:
 g = json.load(open(GAB, encoding='utf-8')); ja = {it['audio'] for it in g['itens']}; novos = []
 for tipo, nome in ((1, 'pergunta'), (2, 'exclama')):
     # a régua do professor: na pergunta, a das 4 aulas (exercicio_entonacao.py, a que o dono validou); na exclamação, o "Hace calor"
-    R = np.load('/tmp/cv22/regra_pergunta.npy') if tipo == 1 else np.mean(prof[tipo], 0) - np.mean(prof[0], 0)
+    R = np.load('/tmp/cv22/regra_pergunta.npy') if tipo == 1 and LG == 'es' else np.mean(prof[tipo], 0) - np.mean(prof[0], 0)
     nota = {c: float((np.mean([m for _, m in v[tipo]], 0) - np.mean([m for _, m in v[0]], 0)) @ R / (R @ R)) for c, v in P.items() if v[tipo] and v[0]}
     o = sorted(nota, key=nota.get, reverse=True)
     print('%s: %d pessoas · ≥ 0,5: %d · ≤ 0 (leram chapado): %d · os melhores: %s' % (nome, len(nota), sum(v >= .5 for v in nota.values()),
@@ -34,10 +47,10 @@ for tipo, nome in ((1, 'pergunta'), (2, 'exclama')):
         if nota[c] < 0.5: break
         (pt, _), (pa, _) = P[c][tipo][0], P[c][0][0]
         for audio, tp in ((pt, nome), (pa, 'afirma')):
-            if 'cv:' + audio in ja: continue
+            if ('cv:' if LG == 'es' else 'cvpt:') + audio in ja: continue
             frase = T[audio]; palavras = ' '.join(re.findall(r'[a-záéíóúüñ]+', frase.lower()))
-            novos.append({'fonte': 'bom professor do livro', 'nota': 'nota %.2f (a régua do professor; %s)' % (nota[c], 'o ' + nome + ' dela' if tp != 'afirma' else 'a afirmação dela'),
-                          'audio': 'cv:' + audio, 'frase': frase, 'pedacos': [[palavras, tp]]})
+            novos.append({'fonte': 'bom professor do livro', 'lingua': LG, 'nota': 'nota %.2f (a régua do professor; %s)' % (nota[c], 'o ' + nome + ' dela' if tp != 'afirma' else 'a afirmação dela'),
+                          'audio': ('cv:' if LG == 'es' else 'cvpt:') + audio, 'frase': frase, 'pedacos': [[palavras, tp]]})
 print('novos no gabarito: %d' % len(novos))
 if '--grava' in sys.argv:
     g['itens'] += novos; json.dump(g, open(GAB, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('gravado em', GAB)
