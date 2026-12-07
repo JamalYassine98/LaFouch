@@ -118,3 +118,13 @@ Mora na ferramenta de voz da Stella (work/stella/ferramentas/voz), o livro de ca
 6. ELA ADIANTA: com o PC parado (grátis), a Stella olha o que vem (a mesa aberta, as pendências, o que o dono costuma perguntar, os
    casos parecidos do aprendizado) e prepara antes as falas prováveis de cada robô — quando o dono pergunta, a voz já está pronta.
    Fala preparada e não usada some com o tempo (o livro não incha); a régua confere todas antes de entrarem no livro.
+### D · O caminho principal: ensinar o gerador NA FONTE (dono 07/12: "Sinceramente eu concordo com o plano, porque aí fecha tudo")
+7. Um treino curto do gerador de cada robô com horas de fala limpa de nativos do sotaque certo (o neutro brasileiro; o paraguaio do Argus)
+   — a régua da Stella é a professora no treino e a fiscal depois. Fala em fluxo (começa a falar antes de terminar), se o gerador fizer bem na placa.
+### AS 5 TRAVAS (a falha crítica do dono: "se a régua errar são horas jogadas no lixo ou aprendizado que não presta")
+T1 a régua passa no exame dela PRIMEIRO (≥ 99% em nativos nunca ouvidos), aqui, sem gastar o PC — abaixo disso não se treina nada.
+T2 PILOTO de 15–30 min com poucas falas; o dono ouve às cegas 5 frases antes × depois; não melhorou = para (perde-se meia hora, não horas).
+T3 o treino se examina sozinho a cada etapa em nativos guardados à parte; piorou = para e fica a melhor etapa.
+T4 a voz de hoje NUNCA é apagada; a nova só substitui quando ganhar no ouvido do dono, às cegas.
+T5 o juiz final é o DONO, não a régua.
+APROVADO pelo dono 07/12 (manhã): "Concordo, assim eu acho que vai fluir perfeitamente" — A, B, C, D e as 5 travas. Começa por T1.
