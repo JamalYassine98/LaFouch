@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "publicar a v658 (vídeo V1) SÓ no Teste — ordem direta do dono 22:06: escutar a ESBOCO (que mandou publicar)",
+ "arquivos": [
+  "www/sw.js",
+  "docs/novidades.json"
+ ],
  "ultimas": [
   {
    "t": 1796604975.9001846,
@@ -44,5 +47,5 @@
    "r": "v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono"
   }
  ],
- "leu": 1796604536.7807212
+ "leu": 1796605020.6131036
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | publicar a v658 (vídeo V1) SÓ no Teste — ordem direta do dono 22:06: escutar a ESBOCO (que mandou publicar) | www/sw.js, docs/novidades.json |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila
