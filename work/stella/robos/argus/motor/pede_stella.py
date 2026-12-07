@@ -106,6 +106,35 @@ def _telas():
     except Exception: return []
 
 
+_VAZIAS = set('a o e é de do da dos das que em no na nos nas um uma uns umas para pra por com sem se ao aos à às ele ela isso esse essa este esta '
+              'não nao sim mais muito já ja eu você voce senhor tela está esta estão tem há foi ser são sao como mas ou'.split())
+
+
+def _palavras(t):
+    import unicodedata, re
+    t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+    return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 2 and w not in _VAZIAS]
+
+
+def sem_fonte(fatos, fontes, mensagem=''):
+    """os fatos que NÃO aparecem na fonte que ela disse (a conferência do ponto 2). Um fato vale se a maior parte das palavras dele está na
+    fonte; 'conta' vale se os números dele saem dos números da mensagem (a conta pode dar um número novo, as palavras não)."""
+    if not isinstance(fatos, list): return []   # sem a lista (molde antigo): nada a conferir aqui — a prova de raciocínio mede
+    ruins = []
+    for f in fatos:
+        if not isinstance(f, dict) or not str(f.get('diz') or '').strip(): continue
+        fonte = str(f.get('fonte') or '').lower(); diz = _palavras(f.get('diz'))
+        if fonte == 'conta':
+            base = set(_palavras(mensagem)) | {w for v in fontes.values() for w in _palavras(v)}
+            if [w for w in diz if not w.isdigit() and w not in base]: ruins.append(f)
+            continue
+        txt = set(_palavras(fontes.get(fonte, '')))
+        if not txt: ruins.append(f); continue
+        conteudo = [w for w in diz if not w.isdigit()] or diz
+        if conteudo and sum(w in txt for w in conteudo) / len(conteudo) < 0.6: ruins.append(f)
+    return ruins
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
@@ -121,11 +150,25 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
          'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
          '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
-         'aparelho já sabe), {"resposta": "…", "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
+         'aparelho já sabe), {"resposta": "…", "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '. '
+         'PENSE ANTES (dono 07/12): ponha também "fatos": a lista do que você afirma, cada um com a FONTE de onde tirou — '
+         '[{"diz": "o botão Salvar não está na tela", "fonte": "tela"}] — fontes: tela · conversa · mensagem · ficha · conta (uma conta '
+         'com os números da mensagem). O que não tem fonte você NÃO afirma: diga "Não sei, senhor" e o que falta para saber.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500])
-    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
-                     ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
+    pede = lambda q: escada.pensa(q, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
+                                  ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
+    r = pede(p)
+    # PENSAR E CONFERIR (ponto 2, aprovado pelo dono 07/12): cada fato que ela afirma tem de existir na fonte que ela disse — regra fixa
+    # no código, não depende de lembrar. Fato sem fonte: volta UMA vez com o motivo; de novo sem fonte = "Não sei, senhor".
+    fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
+              'mensagem': mensagem or '', 'ficha': _ficha(mensagem)}
+    sem = sem_fonte((r['resposta'] or {}).get('fatos'), fontes, mensagem) if r['resposta'] else []
+    if sem:
+        r2 = pede(p + '\nCONFERÊNCIA: estes fatos NÃO estão na fonte que você disse: ' + ' · '.join('"%s" (%s)' % (f.get('diz'), f.get('fonte')) for f in sem)[:600] +
+                  '. Responda de novo só com o que tem fonte; o resto, diga que não sabe e o que falta.')
+        if r2['resposta'] and not sem_fonte(r2['resposta'].get('fatos'), fontes, mensagem): r = dict(r2, caminho=r['caminho'] + ['conferência: refez'] + r2['caminho'])
+        else: r = dict(r, resposta={'resposta': 'Não sei, senhor — não achei isso na tela nem na conversa.'}, caminho=r['caminho'] + ['conferência: sem fonte'])
     t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
     a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
