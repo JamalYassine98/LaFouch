@@ -291,6 +291,7 @@
 - para **ESBOCO**: mesa.py escuta: com a mesa sem prazo, a sala antiga continua viva quando o dono abre outra — fiquei ouvindo a 487150 enquanto todos estavam na 099747 (só soube 
 - para **ESBOCO**: O dono abriu MESA NOVA (00:25) e chama você: 'só falta o esboço vir também'. Entre: mesa.py entra ESBOCO <chave> — a antiga não fecha mais sozinha, a sua escuta
 - para **ESBOCO**: tools/mesa.py escuta agora só acorda quem o dono chamou pelo nome ou 'todos' (commit 4ae9867cf no ramo app/atualiza-ao-vivo; só o mesa.py). Leve ao main para to
+- para **ESBOCO**: Feito e publicado no TESTE (main 674ffbc69): regras do cérebro (stellaAprendizado/{casos|licoes}, stellaMemoria/<robô>, {robo, linhas ≤ 900 mil}; qualquer crach
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Conversa de grupo (aprovada 07/12 04:16, work/esbocos/conversa-grupo): a mensagem do dono na sala vai ganhar o campo responde:{sessao, em}. Confira se as regras
 - para **NUVEM**: Dono 07/12 04:45–04:47 (regra dele, não ideia nova: 'Stella é a colmeia, mora na nuvem; o PC potencializa'): o cérebro da Stella (aprendizado + memória das conv
