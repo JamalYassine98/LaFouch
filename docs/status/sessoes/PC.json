@@ -1,10 +1,12 @@
 {
  "nome": "PC",
- "agora": "cartilha 2: mesma frase em 2-3 entonações",
- "arquivos": [
-  "work/esbocos/voz-qualidade/cartilha/"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796683999.1138988,
+   "r": "cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)"
+  },
   {
    "t": 1796674300.2391963,
    "r": "cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO"
@@ -40,10 +42,6 @@
   {
    "t": 1796656608.1960628,
    "r": "cérebro nunca falha calado (56bf9da42): aviso no vigia.log; prova 11/11, plantão 124/124"
-  },
-  {
-   "t": 1796652254.821984,
-   "r": "cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)"
   }
  ],
  "leu": 1796682572.4453552

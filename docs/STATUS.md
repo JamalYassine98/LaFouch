@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | Escola da voz: pronúncia por palavra (nativos) + livros da entonação | work/esbocos/voz-qualidade/ |
-| PC | cartilha 2: mesma frase em 2-3 entonações | work/esbocos/voz-qualidade/cartilha/ |
 
 ## Fila
 
@@ -320,6 +319,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
 - 07/12 17:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
 - 07/12 15:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
 - 07/12 13:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
@@ -330,7 +330,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
 - 07/12 12:27 — PC: prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)
 - 07/12 12:16 — PC: cérebro nunca falha calado (56bf9da42): aviso no vigia.log; prova 11/11, plantão 124/124
-- 07/12 11:04 — PC: cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)
 - 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
 - 07/12 01:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
