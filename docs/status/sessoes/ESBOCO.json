@@ -1,8 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "Stella B3/R1: o Argus responde o simples pelo status",
+ "agora": "Escola da voz (aprovada 07/12): matérias identidade+limpo primeiro",
  "arquivos": [
-  "work/stella/cerebro/consulta.py"
+  "work/esbocos/voz-qualidade/ESBOCO.md",
+  "docs/MEMORIA-PROJETO.md",
+  "docs/FALTA-APROVAR-15-11.md"
  ],
  "ultimas": [
   {

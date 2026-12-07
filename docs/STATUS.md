@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
+| ESBOCO | Escola da voz (aprovada 07/12): matérias identidade+limpo primeiro | work/esbocos/voz-qualidade/ESBOCO.md, docs/MEMORIA-PROJETO.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
