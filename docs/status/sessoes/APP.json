@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "publicar a v658 (vídeo V1) SÓ no Teste — ordem direta do dono 22:06: escutar a ESBOCO (que mandou publicar)",
- "arquivos": [
-  "www/sw.js",
-  "docs/novidades.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796605821.9133935,
+   "r": "v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO"
+  },
   {
    "t": 1796604975.9001846,
    "r": "vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)"
@@ -41,10 +42,6 @@
   {
    "t": 1796559887.2047586,
    "r": "casos de stellaPendencias, sino por cima e nome Notificações (b958adc85, Teste, sem publicar); lista viva DONO: SAI com os nomes; backup do publicado; espero a ESBOCO (retratos + exceção no Argus) para a completa"
-  },
-  {
-   "t": 1796537293.7942514,
-   "r": "v655 + gravador de bordo no ramo do Teste (26977de5f), lógica 398/398; selo bloqueado (retratos/toques ESBOCO, DONO: SAI do tema claro, limpeza grande, segurança NUVEM, Android Argus) — esperando o dono"
   }
  ],
  "leu": 1796605020.6131036
