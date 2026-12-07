@@ -216,13 +216,10 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
     if b.get('fechada') or not (cod.isdigit() and len(cod) == 6) or agora() - b.get('batida', 0) < 30: return False
     json.dump({'codigo': cod, 'batida': agora()}, open(bat, 'w'))   # uma tentativa por vez (a próxima, só se a batida parar de novo)
     S = (abre or vigia.abre_sala)(cod); S.entra(); d = S.sala() or {}
-    import datetime
-    try: vence = datetime.datetime.fromisoformat(str(d.get('vence', '')).replace('Z', '+00:00')).timestamp()
-    except ValueError: vence = 0
-    if d.get('estado') != 'ligada' or vence <= agora():   # a mesa acabou: não se tenta mais (a próxima nasce do sala_entra)
+    if d.get('estado') != 'ligada':   # a mesa acabou (a sala diz; ela não tem prazo): não se tenta mais (a próxima nasce do sala_entra)
         json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w')); return False
     log('a mesa %s continua aberta: o Argus volta sozinho' % cod)
-    (liga or (lambda c, v, cx: vigia.liga(c, v, cx, nuvem=nuvem_na_mesa)))(cod, vence, CX)
+    (liga or (lambda c, cx: vigia.liga(c, cx, nuvem=nuvem_na_mesa)))(cod, CX)
     return True
 
 
@@ -230,17 +227,17 @@ def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
-        d = doc.get('dados') or {}; cod, vence = str(d.get('codigo', '')), float(d.get('vence') or 0)
-        if not (cod.isdigit() and len(cod) == 6) or vence <= time.time(): raise ValueError('sala_entra sem código válido ou já vencida')
+        d = doc.get('dados') or {}; cod = str(d.get('codigo', ''))
+        if not (cod.isdigit() and len(cod) == 6): raise ValueError('sala_entra sem código válido')   # se a mesa já acabou, a própria sala recusa a entrada
         import vigia; os.makedirs(os.path.join(CX, 'sala'), exist_ok=True); bat = vigia.bate_arq(CX, cod)
         json.dump({'codigo': cod}, open(vigia.ultima_arq(CX), 'w'))   # a mesa mais nova manda: o vigia de uma mesa antiga sai sozinho
         try: b = json.load(open(bat, encoding='utf-8'))
         except Exception: b = {}
         if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
         json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
-        if liga: liga(cod, vence, CX)
+        if liga: liga(cod, CX)
         else:
-            import vigia; vigia.liga(cod, vence, CX, nuvem=nuvem_na_mesa)   # B8: se o Argus está na mesa pela nuvem, o PC espera ela sair e entra calado
+            import vigia; vigia.liga(cod, CX, nuvem=nuvem_na_mesa)   # B8: se o Argus está na mesa pela nuvem, o PC espera ela sair e entra calado
         return json.dumps({'vigia': 'ligado'})
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})

@@ -13,13 +13,13 @@ def caso(bat, sala, agora=1000.0):
     CX = tempfile.mkdtemp(); os.makedirs(os.path.join(CX, 'sala'))
     import vigia
     if bat is not None: json.dump({'codigo': bat['codigo']}, open(vigia.ultima_arq(CX), 'w')); json.dump(bat, open(vigia.bate_arq(CX, bat['codigo']), 'w'))
-    L = []; r = P.retoma(CX, lambda t: None, abre=lambda c: Sala(sala), liga=lambda c, ve, cx: L.append((c, ve)), agora=lambda: agora)
+    L = []; r = P.retoma(CX, lambda t: None, abre=lambda c: Sala(sala), liga=lambda c, cx: L.append(c), agora=lambda: agora)
     return r, L, (json.load(open(vigia.bate_arq(CX, bat['codigo']))) if bat is not None else None)
-aberta = {'estado': 'ligada', 'vence': '1970-01-01T01:00:00Z'}   # 3600 s
-r, L, b = caso({'codigo': '977556', 'batida': 900}, aberta); v(r and L == [('977556', 3600.0)], 'PC religou com a mesa aberta → o Argus volta sozinho, com o prazo da sala')
+aberta = {'estado': 'ligada'}
+r, L, b = caso({'codigo': '977556', 'batida': 900}, aberta); v(r and L == ['977556'], 'PC religou com a mesa aberta → o Argus volta sozinho')
 r, L, b = caso({'codigo': '977556', 'batida': 990}, aberta); v(not r and not L, 'o vigia ainda bate (há 10 s) → não entra de novo (nunca dois Argus)')
-r, L, b = caso({'codigo': '977556', 'batida': 900}, {'estado': 'desligada', 'vence': '1970-01-01T01:00:00Z'}); v(not L and b.get('fechada'), 'mesa fechada → não volta e marca para não tentar mais')
-r, L, b = caso({'codigo': '977556', 'batida': 900}, {'estado': 'ligada', 'vence': '1970-01-01T00:10:00Z'}); v(not L and b.get('fechada'), 'mesa vencida → não volta')
+r, L, b = caso({'codigo': '977556', 'batida': 900}, {'estado': 'desligada'}); v(not L and b.get('fechada'), 'mesa fechada → não volta e marca para não tentar mais')
+r, L, b = caso({'codigo': '977556', 'batida': 900}, {'estado': 'ligada', 'vence': '1970-01-01T00:10:00Z'}); v(r and L == ['977556'], 'o vence velho da sala não conta mais: ligada = viva (a mesa não tem prazo)')
 r, L, b = caso({'codigo': '977556', 'batida': 900, 'fechada': True}, aberta); v(not L, 'já marcada fechada → nem pergunta à nuvem')
 r, L, b = caso(None, aberta); v(not r and not L, 'nunca houve mesa → nada')
 r, L, b = caso({'codigo': '977556', 'batida': 900}, aberta); v(b['batida'] == 1000.0, 'a tentativa marca a batida (uma por vez)')

@@ -56,7 +56,7 @@ def rtdb(robo, caminho, valor=None):
     except Exception: return None
 
 
-def na_nuvem(robo, codigo, vence, log=print, dorme=time.sleep, cada=3, S=None):
+def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
     """O robô trabalha na mesa PELA NUVEM até a mesa acabar ou o PC dele voltar. Devolve 0 (ou 2 se o robô não existe)."""
     if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
     here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
@@ -75,7 +75,7 @@ def na_nuvem(robo, codigo, vence, log=print, dorme=time.sleep, cada=3, S=None):
         olhado[0] = time.time(); return bool((rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'))
     marca = lambda on: rtdb(robo, 'presenca/%s/nuvem' % robo, {'on': on, 'desde': {'.sv': 'timestamp'}})   # o robô está trabalhando na nuvem
     os.makedirs(TRAB, exist_ok=True)
-    try: corpo.vigia(S, TRAB, log, vence, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_sair=lambda visto: marca(False), ao_entrar=lambda: marca(True))
+    try: corpo.vigia(S, TRAB, log, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_sair=lambda visto: marca(False), ao_entrar=lambda: marca(True))
     finally:
         marca(False)   # caiu no meio: a nuvem apaga mesmo assim
         seg = time.time() - t0   # o que esta mesa gastou da cota do mês

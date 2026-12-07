@@ -165,7 +165,7 @@ def faz(A, o):
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
 
 
-def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
+def na_mesa(S, log, para, quem='ARGUS', teste=None, pedidos=None):
     """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
     17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
     regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
@@ -195,7 +195,13 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
                     W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
                     T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log, olho=casa.pc_central('sala', 'olho', quem.lower()))
                 except Exception as e: log('vídeo: não ligou (%s); sigo com a foto' % str(e)[:160])
-            while time.time() < vence and not para.is_set():
+            viva_em = time.time()
+            while not para.is_set():
+                if time.time() - viva_em > 20:   # a mesa NÃO tem prazo (dono 06/12 23:40): quem diz que acabou é a sala
+                    viva_em = time.time()
+                    try: viva = (S.sala() or {}).get('estado') == 'ligada'
+                    except SystemExit: viva = False
+                    if not viva: log('mãos: a mesa acabou (a sala disse)'); break
                 while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
                     o, volta = pedidos.get(); volta.put(faz(A, o))
                     if (o or {}).get('faz') != 'olha': C.mostra(forca=True)

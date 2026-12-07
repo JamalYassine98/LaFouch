@@ -59,7 +59,7 @@ class Sala:
     def mensagens(s): return []
     def fala(s, t): s.falas.append(t)
 import tempfile; LG = []; SL = Sala()
-vigia.vigia(SL, tempfile.mkdtemp(), LG.append, _t.time() + 30, dorme=lambda x: None, maos=False, abertura=None)
+vigia.vigia(SL, tempfile.mkdtemp(), LG.append, dorme=lambda x: None, maos=False, abertura=None)
 ok('a internet pisca: ele anota e continua na mesa até ela parar', SL.n >= 4 and any('a internet falhou' in x for x in LG) and not any('parou com erro' in x for x in LG))
 # OS OLHOS SÃO OS DELE (20:37): o vigia pergunta ao aparelho dele, pela fila das mãos
 import queue, threading
