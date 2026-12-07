@@ -1,6 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # VOZ DO ARGUS — gerar e ENSINAR a ferramenta pelo ouvido (dono 03/12 23:02). Abre com VOZ.bat (duplo clique).
-# Gera pelo caminho que o dono aprovou (03/12 23:31–23:52): o Qwen3-TTS fala clonando a voz do Argus (verdade/vozes/argus.wav),
+# Gera pelo caminho que o dono aprovou (03/12 23:31–23:52): o Qwen3-TTS fala clonando a voz do Argus (robos/argus/voz/argus.wav — a voz é do robô, dono 07/12),
 # em várias tomadas; a RÉGUA mede todas e fica a que tem menos problemas e soa mais humana. Ninguém corrige à mão.
 # Não precisa do Claude: escreve os pedidos na caixa do plantão (o escudinho precisa estar ligado), espera e toca o resultado.
 import os, sys, json, time, glob, shutil, subprocess
