@@ -87,6 +87,9 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     (um verbo de toque) e o alvo está na tela dele — nunca o texto de uma fala da conversa (ele tentou tocar na própria mensagem)."""
     if not acao: return None
     if not set(_palavras(mensagem)) & set(TOQUE): return None
+    if acao.get('faz') == 'vai':   # B2: ir até uma tela — o caminho é do código (cerebro/caminhos.py), nunca inventado
+        sys.path.insert(0, casa.cerebro()); import caminhos
+        return acao if isinstance(acao.get('tela'), str) and caminhos.plano(acao['tela']) else None
     alvo = (acao.get('texto') or '').strip().lower()
     aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
     if not alvo or any(aspas(alvo) in aspas((m.get('texto') or '').lower()) for m in historico): return None

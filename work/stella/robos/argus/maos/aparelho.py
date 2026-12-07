@@ -95,10 +95,35 @@ def olha(A):
     return {'tela': v[0], 'textos': ([v[1]] if v[1] else []) + nomes[:30]}
 
 
+def vai(A, destino):
+    """B2 · O CICLO (pacote do dono 21:13): ir até uma tela = o CAMINHO dos retratos aprovados (cerebro/caminhos.py), passo a passo:
+    olha → toca → CONFERE (a tela mudou?) → próximo. Um passo que não muda a tela para tudo e conta onde parou: ele nunca diz que
+    chegou sem ter chegado. No fim confere o título da tela (o destino)."""
+    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+    p = caminhos.plano(destino or '')
+    if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (destino, ', '.join(caminhos.telas()))
+    feitos = []
+    for tipo, alvo in p['passos']:
+        antes = olha(A)
+        try:
+            if tipo == 'aba': A.maos.aba(alvo)
+            else: A.maos.toca(alvo)
+        except maos.Recusa as e: return 'parei antes de "%s": %s (fiz: %s)' % (alvo, e, ' → '.join(feitos) or 'nada')
+        except Exception as e: return 'o toque em "%s" falhou (%s; fiz: %s)' % (alvo, type(e).__name__, ' → '.join(feitos) or 'nada')
+        A.pg.wait_for_timeout(700); depois = olha(A)
+        if depois == antes and not (tipo == 'aba' and antes['tela'] == depois['tela'] and feitos == []):
+            return 'parei: tocar em "%s" não mudou a tela (fiquei em %s; fiz: %s)' % (alvo, depois['tela'], ' → '.join(feitos) or 'nada')
+        feitos.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
+    fim = olha(A); titulo = (fim['textos'] or [''])[0]
+    ok = caminhos._n(p['tela']) in caminhos._n(titulo) or caminhos._n(titulo) in caminhos._n(p['tela'])
+    return ('cheguei em %s: %s' if ok else 'fiz o caminho de %s (%s), mas a tela diz "' + titulo + '"') % (p['tela'], ' → '.join(feitos))
+
+
 def faz(A, o):
     """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
     ponteiro que a câmera mostra), nunca por um clique solto na página."""
     if (o or {}).get('faz') == 'olha': return olha(A)
+    if (o or {}).get('faz') == 'vai': return vai(A, o.get('tela'))
     alvo = str((o or {}).get('texto') or '').strip()
     if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
     antes = A.pg.evaluate("()=>__LF.S.view")
