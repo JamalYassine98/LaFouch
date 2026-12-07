@@ -316,24 +316,20 @@ CONVERSANDO = [0.0]
 def espera(): return 3 if time.time() < CONVERSANDO[0] else 15
 
 
-def conversa(CX, doc, robo, pensa=None):
+def conversa(CX, doc, robo, pensa=None, log=print):
+    """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
+    (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
     d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
     if not texto.strip(): raise ValueError('conversa sem texto')
+    if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
     CONVERSANDO[0] = time.time() + 120
-    pasta = os.path.join(CX, 'conversa', robo); os.makedirs(pasta, exist_ok=True); arq = os.path.join(pasta, lugar + '.jsonl')
-    try: hist = [json.loads(l) for l in open(arq, encoding='utf-8').read().splitlines()[-12:] if l.strip()]
-    except FileNotFoundError: hist = []
-    if pensa is None:
-        sys.path.insert(0, casa.robo(robo, 'motor')); import pede_stella
-        pensa = lambda m, h: pede_stella.conversa(m, None, (), h, lugar=lugar)
-    try: r = pensa(texto, hist + [{'de': 'dono', 'texto': texto}])
-    except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
-    fala = r.get('texto') or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.'
-    with open(arq, 'a', encoding='utf-8') as f:
-        agora = time.strftime('%Y-%m-%dT%H:%M:%S')
-        f.write(json.dumps({'em': agora, 'de': 'dono', 'texto': texto}, ensure_ascii=False) + '\n')
-        f.write(json.dumps({'em': agora, 'de': robo, 'texto': fala, 'degrau': r.get('degrau'), 'caminho': r.get('caminho')}, ensure_ascii=False) + '\n')
-    return json.dumps({'texto': fala, 'degrau': r.get('degrau')}, ensure_ascii=False)
+    import vigia, datetime
+    em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
+    if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
+    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar)
+    falas = []
+    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
+    return json.dumps({'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}, ensure_ascii=False)
 
 
 def laco(CX, ff, log=print):
