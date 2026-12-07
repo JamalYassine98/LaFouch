@@ -5,13 +5,13 @@
 #   · CONTROLE 2 (às avessas): o nativo de PORTUGUÊS dizendo a palavra escrita igual ("lado", "frente", "dias"→"días", "sem"→"sin")
 #     tem de NÃO caber — e, perguntada "isso soa mais à turma do espanhol ou à do português?", tem de dizer português.
 #   · O ARGUS (às cegas: o que o dono ouviu não entra): cada palavra das falas dele, e o exemplo do nativo mais parecido ("é assim").
-#   python3 palavras_exame.py
+#   python3 palavras_exame.py [--sons]
 import json, os, collections
 import numpy as np, librosa
 import palavras_nativos as pn
 AQUI = os.path.dirname(os.path.abspath(__file__)); PROVA = os.path.join(AQUI, '..', 'argus-prova')
 K = 3
-L = [json.loads(l) for l in open('/tmp/cv22/palavras.jsonl', encoding='utf-8')]
+L = [json.loads(l) for l in open(pn.OUT, encoding='utf-8')]   # o mesmo ouvido dos livros (--sons ou o do sotaque)
 V = collections.defaultdict(list)
 for x in L: V[(x['lg'], x['w'])].append((x['cid'], np.array(x['v'])))
 norm = lambda v: v / (np.linalg.norm(v) + 1e-9)

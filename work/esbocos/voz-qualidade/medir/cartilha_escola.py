@@ -29,10 +29,18 @@ def corta(a, frases):
     return out
 
 
+def le(arq):
+    """o áudio a 16 kHz; o .m4a (o livro do Jorge, guardado original — sem obra derivada) é lido pelo ffmpeg, sem gravar cópia"""
+    if not arq.endswith('.m4a'): return librosa.load(arq, sr=16000)[0]
+    import subprocess
+    raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-i', arq, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
 C = json.load(open(os.path.join(CART, 'cartilha.json'), encoding='utf-8')); AULAS = []
 for x in C:
     arq = os.path.join(CART, x['arquivo'])
-    a, _ = librosa.load(arq, sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
+    a = le(arq); a, _ = librosa.effects.trim(a, top_db=35)
     frases = x.get('frases') or [{'frase': x['frase'], 'tipo': x['tipo']}]
     if x['n'] == 28: continue   # o exercício do Jorge: o texto não está na página (só os tipos)
     for f, t, p in corta(a, frases):

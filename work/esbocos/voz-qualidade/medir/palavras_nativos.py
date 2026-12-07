@@ -9,14 +9,17 @@ import csv, json, os, sys, random, re, collections
 import numpy as np, librosa
 import sheismo_exame as sx, entonacao as en, limpo_metal as lm
 csv.field_size_limit(10 ** 8)
-AC = '/tmp/cv22/acervo'; OUT = '/tmp/cv22/palavras.jsonl'
-POR = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+AC = '/tmp/cv22/acervo'
+OUVIDO = 'sons' if '--sons' in sys.argv else 'sotaque'   # --sons (07/12, o 1º exame: o ouvido do sotaque guarda a VOZ da pessoa): a camada
+                                                          # do meio do OUVIDO DE SONS (treinado para dizer o som, não quem fala)
+OUT = '/tmp/cv22/palavras.jsonl' if OUVIDO == 'sotaque' else '/tmp/cv22/palavras_sons.jsonl'
+POR = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 20
 ARGUS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'argus-prova', 'frases.json'), encoding='utf-8'))
 ALVO_ES = sorted({w for f in ARGUS.values() for w in sx.palavras(f)} - {'argus'})
 ALVO_PT = ['lado', 'frente', 'casa', 'nada', 'todos', 'mesa', 'vida', 'mundo', 'dias', 'sem', 'mais', 'cada']   # escritas como em espanhol
 
 
-def impressoes(frase, a):
+def impressoes(frase, a, ouvido=None):
     """{palavra: impressão} — cada palavra da frase pela hora que o ouvido de sons deu a ela"""
     ws = sx.palavras(frase); E = sx.esperados(frase); H = en.horas(a); par = dict(sx.alinha(E, [s for s, _ in H]))
     lim, i = [], 0
@@ -25,8 +28,11 @@ def impressoes(frase, a):
     for w, a0, a1 in lim:
         js = [par[k] for k in range(a0, a1) if k in par]; ini.append((w, H[min(js)][1] if js else None, H[max(js)][1] if js else None))
     import torch
-    if 'fe' not in lm._M: lm.ouve(a[:1600])   # carrega o ouvido do sotaque
-    with torch.no_grad(): h = lm._M['md'](lm._M['fe'](a, sampling_rate=16000, return_tensors='pt').input_values).hidden_states[8][0].numpy()
+    if (ouvido or OUVIDO) == 'sons':   # o mesmo modelo do ouvido de sons (en.horas já o carregou)
+        with torch.no_grad(): h = en._M['m'](en._M['p'](a, sampling_rate=16000, return_tensors='pt').input_values, output_hidden_states=True).hidden_states[12][0].numpy()
+    else:
+        if 'fe' not in lm._M: lm.ouve(a[:1600])   # carrega o ouvido do sotaque
+        with torch.no_grad(): h = lm._M['md'](lm._M['fe'](a, sampling_rate=16000, return_tensors='pt').input_values).hidden_states[8][0].numpy()
     passo = len(a) / 16000 / len(h); out = {}
     for k, (w, t0, t1) in enumerate(ini):
         if t0 is None: continue
