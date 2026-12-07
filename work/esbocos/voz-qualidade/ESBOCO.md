@@ -254,3 +254,9 @@ Nos nativos NÃO separou: chiadores (carioca/Portugal) mediana ~4,5 kHz × pauli
 onde o som é CERTO para qualquer pessoa — "ch"/"x" do português ("chuva", "xícara": sempre ʃ) × o "s" do começo ("sapo": sempre s) —
 o espectro inteiro do pedaço, como o metal; depois ver para que lado cai o "s" do fim de sílaba (controle: o carioca cai mais para ʃ que o
 paulista) e o do Argus.
+ENTONAÇÃO NA ESCOLA · 1ª prova (07/12, medir/entonacao_escola.py; livros: 7.037 falas de 1.632 pessoas em português, baixa_cv22.py
+--entonacao): a régua ouviu só a MELODIA (tom em semitons, força, duração — sem regra) e aprendeu. Prova em pessoas nunca ouvidas:
+58% no geral (o acaso é 33%); com certeza ≥ 0,8 responde 12% e acerta 85% (afirma 89%, pergunta 90%, exclamação só 11%). FRACO.
+Pergunta: é a régua que ouve mal ou as pessoas do acervo LEEM sem fazer a melodia (o que o dono já ouviu nos áudios 1–4)? O teto humano
+decide: 10 falas às cegas (5 perguntas + 5 afirmações) para o ouvido do dono — se ele também não distingue, o livro é que é fraco
+(e o remédio é o "leitor que atua"); se ele distingue e a régua não, a régua precisa ouvir mais (a impressão inteira, não só o tom).
