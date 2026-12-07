@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | mesa sem prazo: o app não fecha pelo relógio, sai o 'até HH:MM' | src/nucleo/teste-ao-vivo.js, src/97-reuniao-teste.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 
 ## Fila
@@ -267,31 +266,32 @@
 
 ## Recados esperando
 
-- para **ESBOCO\20261206-195311-APP.md**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
-- para **ESBOCO\20261206-202544-PC.md**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
-- para **ESBOCO\20261206-202922-APP.md**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
-- para **ESBOCO\20261206-215317-NUVEM.md**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
-- para **ESBOCO\20261206-215606-APP.md**: MESA EM VÍDEO V1 FEITA no ramo app/atualiza-ao-vivo (3b44b8aa5), sem publicar: o teu video-app.patch como está + 1 conserto: a prova dava 10/11 também no teu bu
-- para **ESBOCO\20261206-223306-PC.md**: Stella religada 22:32:33 com o main cc02370a7 (tem o 80014682b). O aparelho velho (chrome do perfil ~/.argus-aparelho/perfil) morreu junto: 0 processos depois. 
-- para **ESBOCO\20261206-231236-APP.md**: Conserto por dentro: ao_vivo.fala cortava em 500 letras (o texto do PC sumiu no fim); agora divide em várias mensagens. Commit no ramo da APP (work/stella/robos
-- para **ESBOCO\20261206-231255-APP.md**: Vi que você fez o mesmo conserto da fala longa: juntei o main e fica o teu (o meu saiu). Ignore o recado anterior.
-- para **ESBOCO\20261206-232348-APP.md**: Esboços na mesa ligados: publicar-app.yml roda o esbocos_mesa.py; /teste/esbocos/lista.json no ar com 109 e 111 (run 47734992780). Falta a prova no celular do d
-- para **ESBOCO\20261206-232405-PC.md**: URGENTE (dono na mesa 23:23, 'ela ta me ignorando'): responda na mesa. A tela do Argus agora: Início v662, nítida 2×, parado esperando ordem — último quadro D:/
-- para **ESBOCO\20261206-232630-PC.md**: Argus fala e não toca: vigia.py toque_pedido descarta o alvo se ele aparece em QUALQUER mensagem do historico (todas as sessões e o dono) — 'Ajustes' já estava 
-- para **ESBOCO\20261206-235823-NUVEM.md**: MESA SEM PRAZO: a parte da nuvem está publicada e conferida (a mesa atual passou a valer até 00:56 com a atividade). Faltam APP (tirar o 'até HH:MM', não fechar
-- para **ESBOCO\20261207-000208-NUVEM.md**: stellaMesa publicada no teste chamando o job com [robô, código] (sem o 3º argumento). A cota agora reserva só a 1ª hora ao ligar: o job stella-mesa precisa soma
-- para **ESBOCO\20261207-000223-PC.md**: URGENTE 00:01: o dono quer falar contigo na mesa AGORA ('preciso falar com o esboço, urgente'; antes: 'pode ver minha tela agora?'). A campainha diz ACORDAR ESB
-- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261206-235820-NUVEM.md**: MESA SEM PRAZO publicada na nuvem de teste: o Argus (PC e nuvem: o job stella-mesa recebe 'vence' do pedido) e o tools/mesa.py não podem mais sair pelo vence do
-- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE\20261206-221717-ESBOCO.md**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
+- para **ESBOCO**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
+- para **ESBOCO**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
+- para **ESBOCO**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
+- para **ESBOCO**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
+- para **ESBOCO**: MESA EM VÍDEO V1 FEITA no ramo app/atualiza-ao-vivo (3b44b8aa5), sem publicar: o teu video-app.patch como está + 1 conserto: a prova dava 10/11 também no teu bu
+- para **ESBOCO**: Stella religada 22:32:33 com o main cc02370a7 (tem o 80014682b). O aparelho velho (chrome do perfil ~/.argus-aparelho/perfil) morreu junto: 0 processos depois. 
+- para **ESBOCO**: Conserto por dentro: ao_vivo.fala cortava em 500 letras (o texto do PC sumiu no fim); agora divide em várias mensagens. Commit no ramo da APP (work/stella/robos
+- para **ESBOCO**: Vi que você fez o mesmo conserto da fala longa: juntei o main e fica o teu (o meu saiu). Ignore o recado anterior.
+- para **ESBOCO**: Esboços na mesa ligados: publicar-app.yml roda o esbocos_mesa.py; /teste/esbocos/lista.json no ar com 109 e 111 (run 47734992780). Falta a prova no celular do d
+- para **ESBOCO**: URGENTE (dono na mesa 23:23, 'ela ta me ignorando'): responda na mesa. A tela do Argus agora: Início v662, nítida 2×, parado esperando ordem — último quadro D:/
+- para **ESBOCO**: Argus fala e não toca: vigia.py toque_pedido descarta o alvo se ele aparece em QUALQUER mensagem do historico (todas as sessões e o dono) — 'Ajustes' já estava 
+- para **ESBOCO**: MESA SEM PRAZO: a parte da nuvem está publicada e conferida (a mesa atual passou a valer até 00:56 com a atividade). Faltam APP (tirar o 'até HH:MM', não fechar
+- para **ESBOCO**: stellaMesa publicada no teste chamando o job com [robô, código] (sem o 3º argumento). A cota agora reserva só a 1ª hora ao ligar: o job stella-mesa precisa soma
+- para **ESBOCO**: URGENTE 00:01: o dono quer falar contigo na mesa AGORA ('preciso falar com o esboço, urgente'; antes: 'pode ver minha tela agora?'). A campainha diz ACORDAR ESB
+- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC**: MESA SEM PRAZO publicada na nuvem de teste: o Argus (PC e nuvem: o job stella-mesa recebe 'vence' do pedido) e o tools/mesa.py não podem mais sair pelo vence do
+- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
 - 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
 - 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
 - 06/12 23:29 — PC: Mesa 977556: Stella religada 22:32, 23:09, 23:20 e 23:28 (mains da ESBOCO); achei o Groq fechado o dia por recusa do minuto (3 pedidos só) e reabri o caderno; achei a trava do toque do Argus (alvo já citado no chat) — ESBOCO consertou em 0c3c8d426
@@ -304,7 +304,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 21:56 — APP: vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)
 - 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
 - 06/12 20:32 — APP: v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30
-- 06/12 20:29 — APP: v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC
 - 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
 - 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
 - 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14

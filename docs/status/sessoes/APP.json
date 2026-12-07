@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "mesa sem prazo: o app não fecha pelo relógio, sai o 'até HH:MM'",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js",
-  "src/97-reuniao-teste.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796612636.3038347,
+   "r": "v664 no Teste (607217e17): mesa sem prazo no app"
+  },
   {
    "t": 1796611562.701093,
    "r": "v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www"
@@ -41,10 +42,6 @@
   {
    "t": 1796599927.7453277,
    "r": "v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30"
-  },
-  {
-   "t": 1796599767.6178253,
-   "r": "v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC"
   }
  ],
  "leu": 1796612468.2499123
