@@ -160,37 +160,12 @@ def maos_na_mesa(S, log, para, teste=None, pedidos=None):
 # UM ARGUS SÓ (dono 07/12 04:21: "EU FALEI desde o princípio que é um Argus só"). O atendimento de UMA mensagem do dono, igual em todo
 # lugar onde ele está — a Reunião (o vigia, com a sala) e o escritório dele (a ponte, pelo pedido de conversa): os comandos de aprender
 # ("Argus, aprende/esquece/aprova…"), o veredito do caso anterior, a lição que ele mesmo rascunha quando errou, o exercício, o cérebro,
-# as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA (o diário: o que se falou num lugar ele sabe no outro).
+# as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA — a da Stella (cerebro/memoria.py): o que se falou num lugar ele sabe no outro.
 # fala(texto) = como ele responde ali (S.fala na sala; a resposta do pedido no escritório). Volta a resposta do cérebro (rp).
-LUGARES = {'reuniao': 'na Reunião', 'sala': 'no escritório', 'mesa': 'na Mesa da Stella'}
-
-
-def _diario(CX): return os.path.join(CX, 'conversa', 'argus', 'diario.jsonl')
-
-
-def memoria(CX, lugar, n=12):
-    """as últimas falas do Argus com o dono, de TODOS os lugares (as de outro lugar vêm marcadas: "[no escritório] …")"""
-    f = _diario(CX)
-    try: linhas = [json.loads(l) for l in open(f, encoding='utf-8').read().splitlines() if l.strip()]
-    except FileNotFoundError:   # a 1ª vez: o diário nasce das conversas que a ponte guardava por lugar (sala.jsonl, mesa.jsonl)
-        linhas = []
-        for lg in ('sala', 'mesa'):
-            try: linhas += [dict(json.loads(l), lugar=lg) for l in open(os.path.join(CX, 'conversa', 'argus', lg + '.jsonl'), encoding='utf-8') if l.strip()]
-            except FileNotFoundError: pass
-        linhas.sort(key=lambda x: x.get('em', ''))
-    out = []
-    for x in linhas[-n:]:
-        tx = x.get('texto') or ''
-        if x.get('lugar') != lugar: tx = '[%s] %s' % (LUGARES.get(x.get('lugar'), x.get('lugar') or '?'), tx)
-        out.append({'em': x.get('em', ''), 'de': 'dono' if x.get('de') == 'dono' else 'claude', 'sessao': None if x.get('de') == 'dono' else QUEM, 'texto': tx})
-    return out
-
-
-def _lembra(CX, lugar, em, texto, fala):
-    f = _diario(CX); os.makedirs(os.path.dirname(f), exist_ok=True)
-    with open(f, 'a', encoding='utf-8') as o:
-        o.write(json.dumps({'em': em, 'lugar': lugar, 'de': 'dono', 'texto': texto}, ensure_ascii=False) + '\n')
-        if fala: o.write(json.dumps({'em': em, 'lugar': lugar, 'de': 'argus', 'texto': fala}, ensure_ascii=False) + '\n')
+def _memoria(CX=None):   # a MEMÓRIA DA STELLA (cerebro/memoria.py): o cérebro é dela, o Argus é um pedaço (dono 07/12 04:45)
+    sys.path.insert(0, casa.cerebro()); import memoria
+    if CX: memoria.PASTA = os.path.join(CX, 'memoria')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
+    return memoria
 
 
 def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None):
@@ -217,7 +192,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         tl, tx = (tela() if tela else None) or (None, [])
         rp['tela'], rp['textos'] = tl, tx
-        mem = memoria(CX, lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
+        mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         try: r = (pensa or pensa_argus)(texto, tl, tx, h + [{'de': 'dono', 'texto': texto, 'em': em}])
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
@@ -239,7 +214,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:
-        try: _lembra(CX, lugar, em, texto, ' '.join(disse))
+        try: _memoria(CX).lembra(QUEM.lower(), lugar, em, texto, ' '.join(disse))
         except Exception as e: log('memória: %s' % str(e)[:160])
 
 
