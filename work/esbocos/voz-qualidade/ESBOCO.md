@@ -145,34 +145,21 @@ paraguaio não (ʎ / dʒ). Ouvido de SONS: wav2vec2 xlsr-53 espeak (medir/sheism
   frases cheias de ll/y): pedida ao PC (recado 07/12), frases em argus-prova/.
 - O OUVIDO DO DONO conferiu (07/12): os 6 áudios (2 com "sh", 3 sem, o Argus de hoje) — "Excelente, funcionou à perfeição". A pista do "sh" vale.
 
-## RÉGUA PARTE 3 · ENTONAÇÃO — versão 2, mais funda (dono 07/12: "o mesmo progresso que a régua teve no sotaque") — espera o sim do dono
-POR QUE O "SH" DEU CERTO (e a entonação copia cada peça): (1) uma pista FÍSICA, (2) medida NO LUGAR CERTO (alinhada à letra), (3) um
-CONTROLE que prova que o ouvido não inventa, (4) um GABARITO escondido, (5) o OUVIDO DO DONO por último.
-1 · A PISTA FÍSICA = a melodia (o tom em semitons de cada pessoa) + a força + o alongamento. Os tipos: afirma (pousa) · pergunta sim/não
-    (sobe no fim) · pergunta com palavra (alta na palavra, desce no fim — a versão 1 errava aqui) · exclama (pico forte, desce) · continua
-    (vírgula/lista: fica no ar) · chama ("Señor,").
-2 · NO LUGAR CERTO: a melodia mora na ÚLTIMA SÍLABA FORTE e no que vem depois (em "Buenos DÍas" é o "dí"; em "¿Dónde está el ARgus?"
-    é o "ar" + o "gus"). A sílaba forte sai da escrita (regra fixa do espanhol e do português: acento gráfico, senão a penúltima/última),
-    e o MESMO ouvido de sons dá a hora de cada som (alinhamento) — então se mede do "dí" até o fim, não "o último meio segundo". Na pergunta
-    com palavra, mede-se também a palavra ("dónde") — onde deve estar o alto.
-3 · O CONTROLE do medidor: dois medidores de tom diferentes (praat e um segundo) têm de concordar fala a fala; onde discordam (oitava
-    pulada, voz rouca) a fala sai do exame. E o controle do tipo: as AFIRMAÇÕES das mesmas pessoas (a régua não pode ver "pergunta" nelas).
-4 · O GABARITO escondido: a pontuação NÃO basta (no Common Voice muita gente lê "!" como "."). Dois gabaritos: (a) o par das MESMAS
-    PESSOAS — a sua pergunta contra a sua afirmação (o que muda é só a melodia; a voz é a mesma); (b) LEITORES QUE ATUAM: audiolivros de
-    domínio público lidos por gente que interpreta os diálogos (procurar acervo com pontuação e licença livre; só para estudo).
-5 · O OUVIDO DO SENHOR, às cegas: 10–20 falas sem o texto; o senhor diz "pergunta · afirma · exclama". A régua tem de concordar com o
-    senhor tanto quanto o senhor concorda com a pontuação — aí ela ouve como gente. Onde a régua não tem certeza: "dúvida", nunca chute.
-6 · VIVA OU MORTA (o "entonação viva" da qualidade): além do TIPO, a régua mede se a melodia tem o tamanho de gente (a faixa dos nativos):
-    o gerador costuma falar a pergunta certa mas chapada. Chapada = reprovada, mesmo com o tipo certo.
-7 · A PROVA DO ARGUS É O PAR PERFEITO: "Buenos días." · "¿Buenos días?" · "¡Buenos días!" — as mesmas palavras, a mesma voz: a régua
-    compara as três ENTRE SI (a pergunta tem de subir mais que a afirmação no "dí…as", a exclamação ter mais força) — não depende de
-    número absoluto. + "¿Dónde está el Argus?" (a pergunta que desce). Pedido ao PC.
-8 · A EMENDA (frases-modelo, B2): no ponto onde o lugar entra ("Conferi {27} telas"), o tom e a força não podem dar degrau — a mesma
-    medida, no ponto da emenda.
-9 · O SOTAQUE DA MELODIA (depois): paraguaio × porteño também diferem na melodia; a mesma régua, com o gabarito do "sh".
-O ACERVO (contado): pt 98 sim/não · 63 com palavra · 102 "!" (84 pessoas); es 302 · 69 · 409 (252 pessoas). O português é pouco:
-baixar do Common Voice só as perguntas e exclamações (e as afirmações das mesmas pessoas).
-ORDEM: 3 (o medidor) → 2 (o lugar) → 4a sim/não × afirma → pergunta com palavra → 6 viva/morta → 5 o senhor → exclamação → 7 o Argus.
+## RÉGUA PARTE 3 · ENTONAÇÃO — versão 3: A ESCOLA (dono 07/12: "a régua aprende, que nem a minha lógica da escola" — a mesma que deu
+## MUITO certo no sotaque). Substitui a v2 (regras "pergunta sobe"): o dono ouviu perguntas que DESCEM (áudios 1 e 2) — a regra erra.
+1 · OS LIVROS = exemplos de nativos (Common Voice es + pt; no português baixar mais perguntas e exclamações). Ninguém escreve regra.
+2 · OS SENTIDOS = o que ela percebe (já feitos e conferidos pelo ouvido do dono): o tom limpo em semitons da pessoa (o estalo e o pingo
+    reprovados), a força, o ritmo, a sílaba forte e o fim da fala; + a "impressão" da frase inteira (o mesmo ouvido que aprendeu o sotaque).
+3 · AS SÉRIES, do simples ao completo — só passa de série com a prova: 1ª pergunta sim/não × afirmação · 2ª exclamação · 3ª pergunta com
+    palavra ("¿Dónde…?") · 4ª o "fica no ar" (vírgula, lista) · 5ª o sotaque da melodia (paraguaio × porteño, com o gabarito do "sh").
+4 · A PROVA de cada série = nativos que ela nunca ouviu; responde só com certeza (≥ 99%), no resto "dúvida" — como no sotaque (69% das
+    falas respondidas com 99,4%). Ao passar de série, as provas das séries anteriores rodam de novo: ela não esquece.
+5 · O PROFESSOR (o dono) ouve só os ERROS e as DÚVIDAS, poucos por vez. A correção dele vira o gabarito (quando a pontuação mente — uma
+    pergunta lida como afirmação) e fica guardada para sempre no caderno da Stella; os erros do medidor viram conserto (como o 3 e o 4).
+6 · O QUE ELA APRENDE é da STELLA (vale para os 6 robôs); a voz é de cada robô.
+7 · A FORMATURA = ensinar o Argus: as frases de prova do PC ("Buenos días" × 3 e as do "sh") têm de soar como as dos nativos que ela
+    estudou; a que não soa, o gerador refaz.
+Feito antes da escola (vira os sentidos, item 2):
 PASSO 1 feito (07/12, dono: "ir aos poucos"; medir/entonacao_passo1.py, 10 pessoas × pergunta sim/não + afirmação): o MEDIDOR presta —
 praat × pyin concordam em 95% dos pedaços; 1 fala reprovada no controle (era inglês, "Do You Puffy?"), 1 com oitava pulando (16%).
 Olhada crua (sem o lugar certo): a pergunta sobe mais que a afirmação da mesma pessoa em 9 de 10 (mediana +7 semitons). Lições para o
