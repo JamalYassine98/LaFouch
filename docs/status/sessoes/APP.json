@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "pacote: fechar-mesa + botão + (mais sessões)",
+ "arquivos": [
+  "src/97-reuniao-teste.js",
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1796607373.1732736,
@@ -44,5 +47,5 @@
    "r": "v655 em 5e08923f0 (main junto, conhecidos da ESBOCO); a porta completa roda no PC do dono — esperando o resultado do PC"
   }
  ],
- "leu": 1796607083.4098544
+ "leu": 1796608775.9792504
 }

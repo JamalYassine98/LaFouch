@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | pacote: fechar-mesa + botão + (mais sessões) | src/97-reuniao-teste.js, src/nucleo/teste-ao-vivo.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 
 ## Fila
