@@ -38,5 +38,11 @@ for c in dict.fromkeys(reversed(codigos)):
         print('   mensagens:', [(x['name'].split('/')[-1], val(x['fields'].get('de')), val(x['fields'].get('sessao')), val(x['fields'].get('pensando'))) for x in m.get('documents', [])])
 mn = pede(BASE + '/stellaMesaNuvem?pageSize=20')
 print('== stellaMesaNuvem (marcos):', [(mask(x['name'].split('/')[-1].split('-')[0]) + '-' + x['name'].split('-')[-1], x.get('createTime')) for x in mn.get('documents', [])] or mn)
+# o CÉREBRO da Stella (07/12): só o tamanho e a hora de cada documento — nunca o conteúdo
+for col in ('stellaAprendizado', 'stellaMemoria'):
+    r = pede(BASE + '/' + col + '?pageSize=20')
+    print('== cérebro %s:' % col, [(x['name'].split('/')[-1], x.get('fields', {}).get('robo', {}).get('stringValue'),
+        len([l for l in x.get('fields', {}).get('linhas', {}).get('stringValue', '').splitlines() if l.strip()]), x.get('updateTime'))
+        for x in r.get('documents', [])] or r)
 pr = pede('https://%s-default-rtdb.firebaseio.com/presenca.json?access_token=%s' % (P, T))
 print('== presença ao vivo:', pr)
