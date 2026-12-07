@@ -54,7 +54,8 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
    conferir de novo (a foto do app não desenha o teclado). CAUSAS (04:40): (4) NÃO é defeito (SA_OLHOS=8 aprovados, carrossel de 3);
    (5) o app nunca preenche S.stellaPres (ninguém lê presenca/argus/pc do Realtime DB) → Argus sempre "fora do ar"; (3) renderSalaArgus
    só usa S.argusRodada (rodada de conferência), o trabalho na Reunião não chega. Proposta enviada ao dono (esperando): estado pela
-   presença ("Na Reunião"/"No PC"/"Fora do ar") + olho da vez = a câmera ao vivo dele (a mesma da Reunião). Esboço montável depois do sim.
+   presença ("Na Reunião"/"No PC"/"Fora do ar") + olho da vez = a câmera ao vivo dele. Dono 04:32 "Sim esboço" → ESBOÇO MONTÁVEL PRONTO
+   (work/esbocos/escritorio-argus, na mesa-lista) — esperando o dono ver no celular e aprovar.
 2. V3 (esperando o acesso à pasta). 3. Câmera única (sem aprovado). 4. Caixa de conversa: ícone do histórico A/B/C (sem resposta).
 5. Lista dos ~75 aprovados e ficha enxuta do Argus (oferecidas, sem resposta). 6. Pendentes do plano (B3/B4, B5 p4, B6 e2, R2, R3).
 
