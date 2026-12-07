@@ -1,10 +1,12 @@
 {
  "nome": "PC",
- "agora": "escuta acorda só a sessão chamada (nova regra do dono 07/12 00:53)",
- "arquivos": [
-  "tools/mesa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796615722.5593543,
+   "r": "escuta: a regra nova já estava feita por outra sessão (525bd9358); minha cópia desfeita, nada mudado"
+  },
   {
    "t": 1796610591.349041,
    "r": "Mesa 977556: Stella religada 22:32, 23:09, 23:20 e 23:28 (mains da ESBOCO); achei o Groq fechado o dia por recusa do minuto (3 pedidos só) e reabri o caderno; achei a trava do toque do Argus (alvo já citado no chat) — ESBOCO consertou em 0c3c8d426"
@@ -40,10 +42,6 @@
   {
    "t": 1796495685.72077,
    "r": "Stella nas 4 fotos de novo: Groq 4/4 respondeu (9 achados); PC 0/4 por tempo (qwen3 pensa 1000+ tokens a 11,5 t/s, só 25/37 camadas na placa) — causa provada, recado à ESBOCO; código não mexido"
-  },
-  {
-   "t": 1796494254.5027494,
-   "r": "Stella nas fotos: 0/8 respostas — Ollama sem contexto (4096 < 4246 tokens, falta num_ctx) e Groq 403 1010 (Cloudflare barra o User-Agent do Python); causas provadas, código não mexido"
   }
  ],
  "leu": 1796615683.7062216
