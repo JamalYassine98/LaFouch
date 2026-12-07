@@ -43,3 +43,38 @@ Ela sempre guarda DE ONDE tirou (a fonte, o trecho) — sem fonte não vira liç
 
 ## Partes (cada uma com prova, o desenho das telas e o ok do dono): P1 a lista do que não sei · P2 a escada das fontes (de dentro)
 ## · P3 o estudo em passos + o exame · P4 as Pendências da manhã (TELA — esboço montável) · P5 fontes de fora (só com o sim do dono)
+
+# PARTE 2 · APROFUNDADO (dono 07/12: "vamos aprofundar tudo, gostei de tudo… os estudos da Stella não são ruins, e NÃO PRECISA DO MEU SIM, assim
+# todos os robôs ganham os conhecimentos que precisam para trabalhar melhor")
+## A mudança do dono: o estudo VALE SOZINHO (substitui o "pendente até o dono aprovar" das lições que ela mesma escreve — B5 parte 3)
+- A lição que passa nas TRAVAS (fonte provada · 3 respostas iguais · a prova da área não piora · não contradiz uma lição do dono) entra
+  VALENDO na hora. O que segura a qualidade não é mais o sim do dono, são as travas.
+- O dono continua vendo tudo de manhã ("O que a Stella aprendeu esta noite") e pode DESFAZER qualquer lição com um toque; desfeita, ela
+  vira caso "ruim" e a Stella estuda por que errou.
+- A lição DO DONO ("Argus, aprende: …") manda mais que a da Stella: se as duas brigam, fica a do dono.
+- Ligar uma fonte de FORA (custo, licença) continua com o sim do dono — uma vez por fonte, não por lição.
+## O que cada robô estuda (dono 07/12) — o CURRÍCULO de cada área
+- LULINET · o ATENDIMENTO: as perguntas que os clientes fazem, as respostas aprovadas, os produtos, prazos e o jeito da loja falar.
+- LAULINET · a CONSULTA: o Provador, o grau, a leitura (Mochi), o que medir e como explicar ao cliente.
+- ARGUS · as CONFERÊNCIAS e as CORREÇÕES: as telas aprovadas (o mapa), as regras de design (CLAUDE.md 14–17), os defeitos já achados — e
+  AJUDAR AS SESSÕES (conferir o que elas implementam: a conferência inteligente, depois da régua).
+- TITAN · as FINANÇAS: câmbio, margem, caixa, despesas, preços — sempre com os números da loja (as ferramentas, B3).
+- SEMP · o MARKETING e as DISTRIBUIDORAS: o site, as campanhas, os pedidos de atacado e as distribuidoras.
+- ELIA · a área dela (a confirmar com o dono).
+## Um robô ensina o outro (o conhecimento é da Stella)
+Toda lição nasce com a ÁREA dela e as áreas que ela TOCA. Ex.: o Argus acha um preço errado na tela → a lição "conferir o preço X" vai ao
+Argus (a conferência) E ao Titan (o preço). O conhecimento é um só, da Stella; cada robô usa o pedaço da área dele.
+## O progresso visível
+Toda manhã, uma linha por robô: a nota da prova da área hoje × ontem × a semana, quantas lições entraram, quantas o dono desfez.
+Nota parada por 7 dias = a Stella muda o jeito de estudar aquela área (outra fonte, outro tipo de pergunta) e avisa.
+## Esquecer o que ficou velho
+Cada lição guarda DE ONDE veio (a tela, o aprovado, a ata). Mudou a fonte (a tela foi trocada, o aprovado foi substituído — regra 7)
+→ a lição volta para a lista do que estudar; se não se confirma mais, sai sozinha, com aviso na manhã.
+## O dono como professor rápido (sem obrigação)
+De manhã, no máximo 3 perguntas curtas, só onde ela ficou em DÚVIDA de verdade (ex.: "Senhor, o câmbio vale o da Lamoneda ou o do banco?").
+Uma resposta do dono vira lição DO DONO na hora. Sem resposta, nada trava: o item continua na lista.
+## A agenda da noite
+- Começa quando o PC está parado (sem o dono usando) e a mesa está fechada; para quando o dono volta.
+- Rodízio por robô, os itens de maior prioridade primeiro; cada estudo é pequeno e GUARDA onde parou — o PC desligou no meio, a
+  próxima noite (ou a sobra do Groq) continua dali, nada se perde.
+- Antes de dormir de novo, a prova de raciocínio de cada área (a nota da manhã).
