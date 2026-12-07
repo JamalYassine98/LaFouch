@@ -125,6 +125,12 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
             if teste and teste.get('rotas'): teste['rotas'](A.ctx)
             A.abre(www); r = A.entra(S.codigo, quem); log('mãos: o aparelho de %s entrou na mesa (%s)' % (quem, r))
             C = camera.Camera(A.maos); ultimo, t_ult = None, 0
+            T = None   # O VÍDEO DE VERDADE (aprovado 06/12 21:13): o Transmissor filma esta aba só com alguém olhando; a foto fica de reserva
+            if not teste:
+                try:
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'central')); import video, aparelhos
+                    W, H = aparelhos.FAIXA[aparelhos.DONO][:2]; T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log)
+                except Exception as e: log('vídeo: não ligou (%s); sigo com a foto' % str(e)[:160])
             while time.time() < vence and not para.is_set():
                 while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
                     o, volta = pedidos.get(); volta.put(faz(A, o))
@@ -132,11 +138,15 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
                 agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
                 if agora != ultimo or time.time() - t_ult > 15:
                     if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
+                if T:
+                    try: T.volta()
+                    except Exception as e: log('vídeo: %s' % str(e)[:160])
                 if C.erros:   # a câmera nunca falha calada (06/12 19:10: a foto não chegava e ninguém sabia por quê)
                     e = C.erros.pop()
                     if e != C.ultimo_erro: log('câmera: %s' % e[:200]); C.ultimo_erro = e
                     C.erros.clear()
                 para.wait(1)
+            if T: T.fecha()
             A.fecha()
     except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
     log('mãos: o aparelho de %s saiu da mesa' % quem)
