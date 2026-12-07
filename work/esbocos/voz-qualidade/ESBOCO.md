@@ -303,3 +303,11 @@ ENTONAÇÃO PELA CARTILHA (07/12 noite, medir/cartilha_escola.py; a cartilha do 
   professor (muitas de diálogo, várias vozes) é pouco para aprender sozinho.
 - PRÓXIMO: o mesmo estudo com a melodia NO LUGAR CERTO (da sílaba forte ao fim, medida em relação ao tom da própria sílaba forte, com a
   hora que o ouvido de sons dá) e o PAR da mesma pessoa (a cartilha tem a mesma frase dita de 2–3 jeitos): comparar as versões entre si.
+ENTONAÇÃO NO LUGAR CERTO (07/12 noite, medir/entonacao_lugar.py; a melodia da última sílaba forte ao fim; 989 falas do CV + a cartilha):
+PROVA 3 de 7 (2 aulas ficaram sem a sílaba forte achada) — de novo errando COM CERTEZA ("Hace calor." → pergunta 0,99; "¡Hace calor!" →
+pergunta 0,99). O livro limpo ficou com só 41 perguntas. REPROVADO de novo. O que as duas tentativas mostram: (1) o professor da
+cartilha é POUCO (80 frases de diálogo, só 4 conjuntos da MESMA frase dita de jeitos diferentes) e o Common Voice limpo por um
+professor fraco continua fraco; (2) o que funcionou até hoje foi COMPARAR versões da mesma frase da mesma pessoa (13 de 16 pares no
+passo 2; o "Buenos días" × 3 do dono). Caminhos (para o dono escolher): mais aulas de professor (o PC procura outros cursos abertos com
+áudio); o DONO como professor (bilíngue, do Paraguai: a mesma frase dita de 3 jeitos — o sotaque certo do Argus); e a régua comparando
+as versões da mesma frase com as do professor ("o professor diz assim, você disse assim").
