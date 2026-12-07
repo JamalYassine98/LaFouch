@@ -239,6 +239,7 @@
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
 - **mesa-gemeas** — SUBSTITUÍDO 06/12 22:33 por argus-recepcao (regra 7)
 - **mesa-mais-sessoes** — esboço a fazer (ESBOCO) — dono 21:53: adicionar sessões depois que a mesa já foi criada (o '+')
+- **mesa-sem-prazo** — IMPLEMENTAR — aprovado pelo dono 06/12 23:40–23:45 (um pacote: NUVEM última atividade + regras + faxina · APP sem fim pelo vence + Fechar com confirmação + sai o 'até HH:MM' · ESBOCO/PC feito no main d697307be)
 - **mesa-sessao-ve-celular** — APROVADO 06/12 20:33 — esboço refinado a fazer (ESBOCO), depois IMPLEMENTAR
 - **mesa-video** — IMPLEMENTAR — APROVADO 06/12 21:13 (pacote com a Stella inteligente). V1 primeiro: ESBOCO faz o Transmissor + o montável do <video> e a regra; depois PC/NUVEM/APP
 - **mesa-visita** — IMPLEMENTAR (APP) — APROVADO 06/12 19:41, montável pronto (fad97b47d): work/esbocos/reuniao-encaminhar/visita.patch + COMO-FAZER-VISITA.md; publicar só no Teste com selo + OK ESBOCO
