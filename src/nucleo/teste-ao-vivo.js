@@ -86,7 +86,10 @@
     Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
     if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+    // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
+    // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
+    if (era !== TV.estado && (S.view === 'reuniao' || S.view === 'reucam' || S.view === 'inicio')) render(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';

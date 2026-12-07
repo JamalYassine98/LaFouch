@@ -179,7 +179,7 @@ def escuta(nome, segundos=1800):
             if ch: print('CHAMADOS: %s  (dormindo? → python3 tools/mesa.py dormindo %s)' % (','.join(ch), ','.join(ch)))
             open(marca, 'w').write(max(m['em'] for m in M)); return
         time.sleep(3)
-    print('escuta: nada do dono em %d s' % segundos)
+    print('escuta: nada do dono em %d s' % float(segundos))
 
 
 if __name__ == '__main__':

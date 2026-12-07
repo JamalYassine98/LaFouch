@@ -1,7 +1,8 @@
 {
- "nome": "5.76.2",
+ "nome": "5.76.3",
  "notas": [
-  "Nas Conversas, o texto entre ``` vira um bloco com o botão \"Copiar\": um toque copia só aquele recado."
+  "Reunião: o botão \"+\" ao lado do título chama mais sessões com a mesa já aberta.",
+  "\"Fechar mesa\" agora fecha a Reunião na hora (antes ela continuava parecendo aberta)."
  ],
- "build": 660
+ "build": 661
 }

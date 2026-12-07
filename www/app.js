@@ -475,7 +475,10 @@
     Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
     if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes(); }
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+    // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
+    // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
+    if (era !== TV.estado && (S.view === 'reuniao' || S.view === 'reucam' || S.view === 'inicio')) render(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';
@@ -2087,9 +2090,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 660;
+  var APP_BUILD = 661;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.76.3'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -42145,8 +42148,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var el = $('v-reuniao');
     if (!el || S.view !== 'reuniao') return;
     var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
-    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><span class="saNums">' +
-      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span></div>';
+    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><div class="saDir"><span class="saNums">' +
+      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span>' +
+      (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
     h += REU.sala
       ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
       : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: chame cada um pela câmera dele; quem chega senta aqui com a sua tela.') +
@@ -42174,19 +42178,39 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
   // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
   ACT.reuAbre = function () {
-    var marca = (S.reuQuem || REU_CHAMAVEIS).slice();
-    lfJanela({ titulo: 'Abrir mesa', cls: 'tvJn reuJn', monta: function (c, api) {
+    reuQuemVem({ titulo: 'Abrir mesa', cadeiras: REU_CADEIRAS, marca: (S.reuQuem || REU_CHAMAVEIS).slice(), verbo: 'Abrir',
+      faz: function (marca) { S.reuQuem = marca.slice(); saveSoon(); reuAbre(marca); } });
+  };
+  // CHAMAR MAIS (dono 06/12 21:53: "adicionar as sessões depois que a mesa já foi criada"): o "+" redondo ao lado do título, com a
+  // mesa aberta — a MESMA janela "Quem vem", só com quem ainda não está nem foi chamado; Chamar = a lista da sala cresce (o mesmo
+  // pedido da porta, com todos os chamados) e cada novo aparece na grade com "chamando…" e o "Chamar ›" de sempre.
+  function reuFaltam() {
+    var q = (REU.sala && REU.sala.quem) || {}, ch = S.reuChama || [];
+    return REU_CADEIRAS.filter(function (c) { return !q[c[0]] && ch.indexOf(c[0]) < 0 && c[0] !== 'ARGUS'; });
+  }
+  ACT.reuMais = function () {
+    var L = reuFaltam(); if (!L.length || !TV.codigo) return;
+    reuQuemVem({ titulo: 'Chamar mais', cadeiras: L, marca: L.map(function (c) { return c[0]; }), verbo: 'Chamar',
+      faz: function (marca) {
+        S.reuChama = (S.reuChama || []).concat(marca.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
+        tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render();
+      } });
+  };
+  // QUEM VEM (uma janela só, para abrir a mesa e para chamar mais): cada linha liga/desliga; o botão diz quantos
+  function reuQuemVem(o) {
+    var marca = o.marca;
+    lfJanela({ titulo: o.titulo, cls: 'tvJn reuJn', monta: function (c, api) {
       var desenha = function () {
-        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + REU_CADEIRAS.map(function (x) {
+        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + o.cadeiras.map(function (x) {
           var on = marca.indexOf(x[0]) >= 0;
           return '<button type="button" class="nvL" role="checkbox" aria-checked="' + on + '" data-q="' + x[0] + '"><span class="nvTx"><b>' + esc(x[1]) + '</b></span><i class="reuCk' + (on ? ' on' : '') + '" aria-hidden="true"></i></button>';
-        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>Abrir' + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
+        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>' + o.verbo + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
         [].forEach.call(c.querySelectorAll('[data-q]'), function (b) { b.onclick = function () { var q = b.dataset.q, i = marca.indexOf(q); if (i >= 0) marca.splice(i, 1); else marca.push(q); desenha(); }; });
-        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; S.reuQuem = marca.slice(); saveSoon(); api.fecha(); reuAbre(marca); };
+        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; api.fecha(); o.faz(marca.slice()); };
       };
       desenha();
     } });
-  };
+  }
   function reuAbre(marca) {
     S.reuChama = marca.slice(); saveSoon();
     tvNovaSala(marca);

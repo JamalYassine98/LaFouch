@@ -3162,7 +3162,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 
 /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
 .saCab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.saCab h1{margin:0}
-.saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saNums b{color:var(--fg);font-weight:600}
+.saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saDir{display:flex;align-items:center;gap:16px}.saDir .pl78{margin-top:0}   /* a Reunião: os números e o "+" lado a lado (dono 21:53) */.saNums b{color:var(--fg);font-weight:600}
 .saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
 .saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
 .saQ{position:relative;height:156px;border-radius:16px;overflow:hidden;background:#12161a}
