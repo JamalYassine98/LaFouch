@@ -209,13 +209,12 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
     """A MESA SOBREVIVE AO PC RELIGAR (dono 06/12 22:52: "o Argus começou a me ignorar" — a Stella religou às 22:48 e o vigia, que só
     nasce do pedido sala_entra do celular, não voltou). A verdade é a própria sala: se a última mesa do vigia continua 'ligada' e dentro
     do prazo, e a batida dele parou (ninguém está lá), o Argus volta sozinho — calado, seguindo de onde parou (vigia.respondido_ate)."""
-    bat = os.path.join(CX, 'sala', 'vigia.json')
+    import vigia
+    cod = vigia.ultima(CX); bat = vigia.bate_arq(CX, cod)
     try: b = json.load(open(bat, encoding='utf-8'))
-    except Exception: return False
-    cod = str(b.get('codigo', ''))
+    except Exception: b = {}
     if b.get('fechada') or not (cod.isdigit() and len(cod) == 6) or agora() - b.get('batida', 0) < 30: return False
     json.dump({'codigo': cod, 'batida': agora()}, open(bat, 'w'))   # uma tentativa por vez (a próxima, só se a batida parar de novo)
-    import vigia
     S = (abre or vigia.abre_sala)(cod); S.entra(); d = S.sala() or {}
     import datetime
     try: vence = datetime.datetime.fromisoformat(str(d.get('vence', '')).replace('Z', '+00:00')).timestamp()
@@ -233,7 +232,8 @@ def atende(CX, doc, liga=None):
     if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
         d = doc.get('dados') or {}; cod, vence = str(d.get('codigo', '')), float(d.get('vence') or 0)
         if not (cod.isdigit() and len(cod) == 6) or vence <= time.time(): raise ValueError('sala_entra sem código válido ou já vencida')
-        pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = os.path.join(pasta, 'vigia.json')
+        import vigia; os.makedirs(os.path.join(CX, 'sala'), exist_ok=True); bat = vigia.bate_arq(CX, cod)
+        json.dump({'codigo': cod}, open(vigia.ultima_arq(CX), 'w'))   # a mesa mais nova manda: o vigia de uma mesa antiga sai sozinho
         try: b = json.load(open(bat, encoding='utf-8'))
         except Exception: b = {}
         if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
