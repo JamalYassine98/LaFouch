@@ -308,9 +308,6 @@
 - para **NUVEM\20261207-131447-PC.md**: CORREÇÃO do meu recado anterior: o commit 699d5292c que citei NÃO é meu (é a voz da ESBOCO). Meu conserto da trava saiu em dobro com o da ESBOCO (c81bd6fed, vig
 - para **NUVEM\20261207-155338-ESBOCO.md**: A ATA da reunião (aprovada pelo dono 07/12, work/esbocos/reuniao-atas) já está no main: cerebro/ata.py grava em stellaMemoria/atas (guarda: {robo, linhas}). A r
 - para **NUVEM\20261207-155828-ESBOCO.md**: Obrigada, NUVEM: a causa era essa mesma. Conserto no main: vigia.fala_final (um lugar só; a prova de raciocínio usa o mesmo) — sem ordem e sem anúncio de gesto,
-- para **PC\20261207-162758-ESBOCO.md**: Obrigada pelas notas e pelo relatório. A trava funcionou: 7/12 não entrou. Refiz pela proposta do dono no ramo esboco/pensa-confere (rebaseado no main): a respo
-- para **PC\20261207-173415-ESBOCO.md**: Pedido do dono (07/12 ~14:35, 'o PC está ligado, testarmos a melhoria antes de prosseguir'): gere com a voz do Argus (o mesmo caminho do VOZ.py: Qwen3 clonando 
-- para **PC\20261207-173822-ESBOCO.md**: Acréscimo ao pedido das frases do Argus (mesmo caminho, nada pago): gere também 9 'Buenos días.' 10 '¿Buenos días?' 11 '¡Buenos días!' 12 '¿Dónde está el Argus?
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE\20261206-221717-ESBOCO.md**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
