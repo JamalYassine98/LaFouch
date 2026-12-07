@@ -75,7 +75,7 @@
         '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">Chamar ›</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
     return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
       '<span class="saTela">' + reuImagem(p) +
-      (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(REU.fala[p.id]) + '</span>' : '') + '</span>' +
+      (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(String(REU.fala[p.id]).replace(/```/g, '')) + '</span>' : '') + '</span>' +
       '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
   }
   function renderReuniao() {
@@ -104,7 +104,7 @@
     var fala = REU.fala && REU.fala[p.id];
     vsDesenha(el, '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
       reuImagem(p) + '</span></div>' +
-      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(fala) + '</p>' : ''));
+      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : ''));
   }
   ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
   // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada

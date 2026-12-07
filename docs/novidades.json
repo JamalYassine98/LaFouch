@@ -1,7 +1,7 @@
 {
- "nome": "5.76.1",
+ "nome": "5.76.2",
  "notas": [
-  "A mesa aberta não fecha mais quando o app reinicia ou atualiza: ele volta sozinho para a mesma mesa."
+  "Nas Conversas, o texto entre ``` vira um bloco com o botão \"Copiar\": um toque copia só aquele recado."
  ],
- "build": 659
+ "build": 660
 }
