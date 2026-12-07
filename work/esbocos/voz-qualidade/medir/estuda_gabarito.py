@@ -37,7 +37,7 @@ def pedacos(frase, a, partes, lingua='es'):
     return out
 
 
-X, Y, Q, D, LG = [], [], [], [], []   # melodia, tipo certo, grupo (o que sai junto na prova), descrição, língua
+X, Y, Q, D, LG, A = [], [], [], [], [], []   # melodia, tipo certo, grupo (o que sai junto na prova), descrição, língua, o áudio do pedaço
 for q, it in enumerate(G['itens']):
     lg = it.get('lingua', 'es'); a = ouvir(it['audio'])
     for (texto, tipo), (_, pa) in zip(it['pedacos'], pedacos(it['frase'], a, it['pedacos'], lg)):
@@ -45,7 +45,7 @@ for q, it in enumerate(G['itens']):
         if m is None: print('   (sem medida) %s · "%s"' % (it['audio'], texto)); continue
         # na prova sai junto o GRUPO (a mesma frase dita de 2–3 jeitos pela mesma pessoa) ou a frase; um DIÁLOGO sai pedaço por pedaço
         g = it.get('grupo') or ('d%d-%d' % (q, len(X)) if it['audio'].endswith(':todo') and len(it['pedacos']) > 1 else 'f%d' % q)
-        X.append(m); Y.append(TIPOS.index(tipo)); Q.append(g); LG.append(lg); D.append('%s · "%s"' % (it['frase'][:34], texto[:26]))
+        X.append(m); Y.append(TIPOS.index(tipo)); Q.append(g); LG.append(lg); A.append(pa); D.append('%s · "%s"' % (it['frase'][:34], texto[:26]))
 X, Y, Q, LG = np.array(X), np.array(Y), np.array(Q), np.array(LG)
 nova = lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=4000, class_weight='balanced'))
 for lg in sorted(set(LG)):   # cada língua com o SEU professor (dono: "professor de espanhol, e professor de português")
