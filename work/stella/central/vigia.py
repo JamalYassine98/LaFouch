@@ -248,12 +248,13 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
         pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
     threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
-    n = 0
+    n = 0; ultimas, fechou = [], False
     while True:
         try:
             sala = S.sala() or {}
-            if sala.get('estado') != 'ligada': break
-            for m in sorted((m for m in S.mensagens() if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
+            if sala.get('estado') != 'ligada': fechou = True; break
+            ultimas = S.mensagens() or ultimas   # a conversa da mesa (a ata usa a última que conseguiu ler)
+            for m in sorted((m for m in ultimas if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
                 visto = m['em']
                 hist = [x for x in S.mensagens() if x.get('em', '') < m['em']]
                 if not para_mim(m, hist): continue   # falou com outro da mesa: o Argus fica quieto
@@ -272,6 +273,12 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
             log('vigia: a internet falhou (%s: %s); sigo na mesa' % (type(e).__name__, str(e)[:120])); dorme(3); continue   # tenta de novo
         dorme(1)
     para.set(); log('vigia: saiu da sala')
+    if fechou:   # A ATA (ponto 3, aprovado pelo dono 07/12): a mesa fechou → a Stella escreve o que foi decidido, o que ficou e quem fez
+        try:
+            sys.path.insert(0, casa.cerebro()); import ata
+            a = ata.escreve(getattr(S, 'codigo', ''), ultimas); ata.guarda_ata(a, CX)
+            log('ata: %s — %d decididos, %d pendentes' % ((a or {}).get('titulo'), len((a or {}).get('decidido') or []), len((a or {}).get('pendente') or [])))
+        except Exception as e: log('ata: %s: %s' % (type(e).__name__, str(e)[:160]))
     if ao_sair: ao_sair(visto)
 
 
