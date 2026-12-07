@@ -232,3 +232,11 @@ fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natu
 - ENTONAÇÃO (o par): "¿Buenos días?" tomada 10 sobe +10,3 st (pergunta); tomada 10b +0,4 (chapada ou pergunta que desce?);
   "Buenos días." +0,9; "¡Buenos días!" sem mais força que a afirmação (−19,7 × −20,5 dB) e mais grave (91 × 110 Hz); 9b sem medida.
   "¿Dónde está el Argus?" +0,6 (a pergunta com palavra pode descer). O ouvido do dono decide 10 × 10b e a exclamação.
+- O OUVIDO DO DONO no Argus (07/12): C "Buenos días." → "buenos díaX (leve, mas fala)" · D "¿Buenos días?" (a que subia +10 st)
+  "quase perfeito, mas ainda soa como AFIRMAÇÃO" · E soa como afirmação · F "não soa como exclamação". B (identidade) — pendente.
+  LIÇÕES: (1) o ouvido de sons escreveu "s" em C: ele é grosso demais para o "s" que puxa para "x" — a pista tem de ser FÍSICA no lugar
+  certo: o "brilho" do chiado de cada "s" alinhado (o "s" ~ 7 kHz, o "x/ʃ" ~ 4 kHz; medidas.py já tem sopro_centro_hz), com o controle
+  dos nativos de espanhol. Ele achou OUTRO vazamento do português: "buenʊs" (o "o" fechado em "u", que o espanhol nunca faz) em 9 e
+  10b. (2) A ENTONAÇÃO ainda não passou na prova da escola — usei antes da hora: subir +10 st NÃO bastou para soar pergunta. Ela tem de
+  aprender das perguntas dos NATIVOS (a escola, série 1) e não de "subiu quanto". (3) O conserto no gerador já tem peça: geracao/prosodia.py
+  (copia a melodia de uma referência) — o Argus pode copiar a melodia de uma pergunta/exclamação de nativo.
