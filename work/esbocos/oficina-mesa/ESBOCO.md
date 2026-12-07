@@ -19,3 +19,9 @@ PUBLICA o esboço; e o Aprovar/Pedir ajuste fica só no celular (S.esbDecisoes �
 - NUVEM: nada novo (as mensagens da sala já existem).
 - ESBOCO: work/esbocos/mesa-lista.json (id, nome, desde, onde, base, patch) + publicar = pedir o workflow; ler as decisões na sala.
 - Regra 6 (dono 21:50): SEM FATIAS — cada aprovação é UM pacote, testado na mesa no celular dele.
+
+## O "+" — chamar mais com a mesa aberta (dono 21:53) · esboco_mais.jpg · mais-sessoes.patch (sobre o ramo da APP + o vídeo V1)
+"+" redondo (família pl78) ao lado de "N na mesa · até HH:MM" (os dois lado a lado: .saDir); toca → a MESMA janela "Quem vem" do
+Abrir mesa (uma função só: reuQuemVem), só com quem ainda não está nem foi chamado → "Chamar · N" → a lista de chamados da sala
+cresce (o mesmo pedido sala_entra da porta, com todos) e cada novo aparece com "chamando…" + "Chamar ›" de sempre.
+NUVEM: a mesaEntra precisa aceitar o chamado novo na sala viva (o pedido sala_entra mais novo daquela sala vale).
