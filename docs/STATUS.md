@@ -288,6 +288,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 23:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
 - 06/12 23:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
 - 06/12 22:36 — APP: v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual
 - 06/12 22:27 — APP: v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)
@@ -301,7 +302,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
 - 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
 - 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14
-- 06/12 17:30 — APP: v655 (5.74.0) PUBLICADA só no LaFouch Teste (5e08923f0, run 47697789483 ok; selo por ordem do dono, sessão PC — sem a completa inteira); oficial v641 intocado
 - 06/12 17:07 — ESBOCO: v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta
 - 06/12 16:39 — NUVEM: Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main
 - 06/12 15:43 — ESBOCO: inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo).
