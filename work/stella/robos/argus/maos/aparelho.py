@@ -147,6 +147,29 @@ def vai(A, destino):
     return ('cheguei em %s: %s' if ok else 'fiz o caminho de %s (%s), mas a tela diz "' + titulo + '"') % (p['tela'], ' → '.join(feitos))
 
 
+def exercicio(pasta, log=print):
+    """B6 · o exercício do bug (estudo/exercicio.py) com os olhos e as mãos DELE: dois aparelhos novos (o app de hoje e a cópia com o
+    defeito), cada um andando pelas telas pelo mapa de caminhos — o aparelho da mesa segue onde está."""
+    from playwright.sync_api import sync_playwright
+    sys.path[:0] = [os.path.join(AQUI, '..', 'estudo'), os.path.join(AQUI, '..', '..', '..', 'cerebro')]
+    import exercicio as E, caminhos
+    www = baixa()[0]; portas = iter((PORTA + 11, PORTA + 12))
+    with sync_playwright() as pw:
+        abertos = []
+        def abre(w):
+            A = Aparelho(pw); A.abre(w, next(portas)); abertos.append(A); return A
+        def ir(A, t):   # do lugar em que está (o 1º passo é a aba); se não chegar (tela sem a barra), recomeça do Início
+            r = vai(A, t)
+            if not str(r).startswith('cheguei'):
+                A.pg.goto(A.pg.url.split('#')[0] + '#test'); A.pg.wait_for_function('window.__LF', timeout=60000); r = vai(A, t)
+            return r
+        try: return E.roda(www, pasta, abre, caminhos.telas(), ir, lambda A: olha(A)['textos'], log)
+        finally:
+            for A in abertos:
+                try: A.fecha()
+                except Exception: pass
+
+
 def faz(A, o):
     """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
     ponteiro que a câmera mostra), nunca por um clique solto na página."""
