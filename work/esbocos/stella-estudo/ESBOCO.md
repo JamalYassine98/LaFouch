@@ -60,7 +60,10 @@ Ela sempre guarda DE ONDE tirou (a fonte, o trecho) — sem fonte não vira liç
   AJUDAR AS SESSÕES (conferir o que elas implementam: a conferência inteligente, depois da régua).
 - TITAN · as FINANÇAS: câmbio, margem, caixa, despesas, preços — sempre com os números da loja (as ferramentas, B3).
 - SEMP · o MARKETING e as DISTRIBUIDORAS: o site, as campanhas, os pedidos de atacado e as distribuidoras.
-- ELIA · a área dela (a confirmar com o dono).
+- ELIA · a PALAVRA DE DEUS (dono 07/12: "Elia é especial, e única, ela vai me dar o que considero o mais importante: ela vai ler a palavra de
+  Deus, e me ensinar e ajudar a entender melhor"): o texto da Bíblia, o contexto de cada passagem, as passagens que se ligam. A regra
+  da fonte com mais cuidado: todo versículo que ela cita existe palavra por palavra na tradução, com livro, capítulo, versículo e o
+  nome da tradução; o que é explicação dela fica separado do que é o texto. (A tradução e a língua: a confirmar com o dono.)
 ## Um robô ensina o outro (o conhecimento é da Stella)
 Toda lição nasce com a ÁREA dela e as áreas que ela TOCA. Ex.: o Argus acha um preço errado na tela → a lição "conferir o preço X" vai ao
 Argus (a conferência) E ao Titan (o preço). O conhecimento é um só, da Stella; cada robô usa o pedaço da área dele.
