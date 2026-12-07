@@ -263,6 +263,7 @@
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
+- **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
 - **voz-motor-quente** — PARADO pelo dono 05/12 07:20 (voz fica para depois); parte 1 no PC: Qwen na placa; falta medir 2 frases
 
 ## Recados esperando
