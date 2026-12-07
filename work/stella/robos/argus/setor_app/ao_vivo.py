@@ -1,4 +1,4 @@
-import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+import urllib.parse, sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # ARGUS · TESTE AO VIVO NO CELULAR (Fila 123, aprovado pelo dono 03/12 17:39): a sessão fala com o LaFouch Teste do dono pela SALA da
 # nuvem de testes. Contrato num lugar só: work/esbocos/teste-ao-vivo/COMO-FAZER.md, "O CONTRATO DA SALA".
 #   o dono abre Ajustes › "Testar com o Claude" → código de 6 números (1 h) → manda na conversa
@@ -83,7 +83,10 @@ def porta_guardada(codigo, sessao):
     try: d = json.load(open(_arq_porta(sessao)))
     except Exception: return None
     j = d.get('porta') or {}
-    return j if d.get('codigo') == str(codigo) and j.get('vence', 0) / 1000.0 > time.time() + 30 else None
+    # a MESA SEM PRAZO (dono 06/12 23:40): a porta vale enquanto a sala viver — com o 'renova' (o crachá de renovar do login), ela
+    # serve depois da 1ª hora; sem ele, só enquanto o token de entrada (1 h) ainda serve
+    ok = j.get('renova') or j.get('vence', 0) / 1000.0 > time.time() + 30
+    return j if d.get('codigo') == str(codigo) and ok else None
 
 
 def partes(texto, n=500):
@@ -105,8 +108,17 @@ class SalaNuvem:
         # Fila 125 (dono 04/12 01:14): cada sessão entra na MESMA sala com o próprio login e a própria fila (ordens/<SESSÃO>-0001)
         self.codigo, self.base, self.sessao = codigo, base.rstrip('/'), sessao
         self.funcoes = funcoes or 'https://%s-%s.cloudfunctions.net' % (REGIAO, PROJETO)
-        self.token, self.vence = None, 0
+        self.token, self.vence, self.renova, self.tok_vence = None, 0, None, 0
+    def _renova(self):
+        """o login do Firebase vence em 1 h; a mesa não (dono 06/12 23:40). Antes de vencer, troca pelo crachá de renovar."""
+        base = os.environ.get('SALA_TOKEN', 'https://securetoken.googleapis.com').rstrip('/')
+        r = urllib.request.Request('%s/v1/token?key=%s' % (base, chave_web_teste()), data=urllib.parse.urlencode({'grant_type': 'refresh_token', 'refresh_token': self.renova}).encode(),
+                                   headers={'Content-Type': 'application/x-www-form-urlencoded'}, method='POST')
+        try: t = json.load(urllib.request.urlopen(r, timeout=20))
+        except urllib.error.HTTPError as e: raise SystemExit('sala: o crachá não renovou (%d)' % e.code)
+        self.token, self.renova, self.tok_vence = t['id_token'], t.get('refresh_token', self.renova), time.time() + int(t.get('expires_in', 3600))
     def _pede(self, metodo, url, corpo=None, auth=True):
+        if auth and self.renova and time.time() > self.tok_vence - 300: self._renova()
         h = {'Content-Type': 'application/json'}
         if auth and self.token: h['Authorization'] = 'Bearer ' + self.token
         r = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo is not None else None, headers=h, method=metodo)
@@ -120,7 +132,7 @@ class SalaNuvem:
         O token é de login PERSONALIZADO: troca-se pelo de uso no login do Firebase com a chave pública de web do teste.
         UM CRACHÁ POR SESSÃO (Reunião parte 2): cada salaEntra abre uma geração nova e derruba a anterior — então, se o aparelho da
         sessão já entrou nesta sala (porta guardada nesta máquina), as ordens usam a MESMA porta; guarda=True = quem entra primeiro guarda."""
-        j = porta_guardada(self.codigo, self.sessao)
+        j = porta_guardada(self.codigo, self.sessao); daqui = bool(j)
         if not j:
             r = urllib.request.Request(self.funcoes + '/salaEntra', data=json.dumps({'codigo': self.codigo, 'sessao': self.sessao}).encode(), headers={'Content-Type': 'application/json'}, method='POST')
             try: j = json.load(urllib.request.urlopen(r, timeout=20))
@@ -130,8 +142,13 @@ class SalaNuvem:
                 raise SystemExit('a sala não abriu: %s' % {'codigo': 'código errado, vencido ou já em uso', 'bloqueado': 'muitos códigos errados — espere 10 min', 'so-teste': 'isso só existe no projeto de teste', 'sessao': 'sessão fora da lista'}.get(m, 'erro %d' % e.code))
             if guarda: guarda_porta(self.codigo, self.sessao, j)
         auth = os.environ.get('SALA_AUTH', 'https://identitytoolkit.googleapis.com')   # o emulador: http://127.0.0.1:9099/identitytoolkit.googleapis.com
-        t = self._pede('POST', '%s/v1/accounts:signInWithCustomToken?key=%s' % (auth.rstrip('/'), chave_web_teste()), {'token': j['token'], 'returnSecureToken': True}, auth=False)
-        self.token, self.vence = t['idToken'], j.get('vence', 0) / 1000.0
+        if j.get('renova'):   # a porta já tem o crachá de renovar (entrou há mais de 1 h, ou outra máquina dela): renova em vez de entrar
+            self.renova = j['renova']; self._renova()
+        else:
+            t = self._pede('POST', '%s/v1/accounts:signInWithCustomToken?key=%s' % (auth.rstrip('/'), chave_web_teste()), {'token': j['token'], 'returnSecureToken': True}, auth=False)
+            self.token, self.renova, self.tok_vence = t['idToken'], t.get('refreshToken'), time.time() + int(t.get('expiresIn', 3600))
+            if self.renova and (guarda or daqui): j = dict(j, renova=self.renova); guarda_porta(self.codigo, self.sessao, j)   # a porta desta máquina ganha o renovar
+        self.vence = j.get('vence', 0) / 1000.0
         self.porta = j   # a resposta da porta (o crachá desta geração): o aparelho do Argus entra com ELA, sem abrir outra geração
         # a faxina da mesa (NUVEM f128, dono 22:02) passa para a sala nova as ordens SEM resposta da anterior com o mesmo nome
         # <SESSÃO>-nnnn: a numeração desta sessão continua depois da maior que já existe (nunca colide com uma ordem passada)
