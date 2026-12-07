@@ -216,3 +216,6 @@ e ESTALO 12/30: os LIVROS estão sujos — o Common Voice é gravado em casa (o 
 o corte fica frouxo. METAL 3/30: a pista (harmônicos, HNR) é fraca. Lições: (1) para esta matéria os livros têm de ser gravações LIMPAS
 (as âncoras do dono br1/limpa-6, o espelho da Rádio Câmara — no PC); (2) o metal se aprende de EXEMPLOS (a voz × a mesma voz refeita sem
 fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natural.py) roda no PC (aqui o download é bloqueado).
+- O METAL APRENDIDO (medir/limpo_metal.py, como o sotaque: XLS-R + separador, 80 pessoas nos livros, 40 OUTRAS na prova): 70 de 80
+  certas, 0 erro, 10 dúvida (a conta pensada pegava 3 de 30). Controle: o RUÍDO foi chamado de metal 10 de 40 (estalo 0, corte 0,
+  estouro 1) — ela aprendeu "sujo", não "metal". Conserto da escola: mostrar nos livros também o que NÃO é metal (--com-outros).

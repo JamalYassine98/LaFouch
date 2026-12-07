@@ -65,28 +65,29 @@ def pistas(a):
 # e nos estragos dela (quem a régua nunca viu). Sem comparar com a original: na voz gerada não existe original.
 ESTRAGOS = ['ruído', 'estalo', 'corte', 'estouro', 'metal']
 PIOR = {'ruído': min, 'metal': min, 'estalo': max, 'corte': max, 'estouro': max}   # para que lado é sujo
-rng = np.random.default_rng(4); random.seed(4)
-R = []
-for lg in ('es', 'pt'): R += [(lg, r) for r in csv.reader(open(os.path.join(AC, lg + '.tsv'), encoding='utf-8'), delimiter='\t')]
-amostra = random.sample(R, 2 * N); livros, prova = amostra[:N], amostra[N:]
-
-
 def carrega(lg, r):
     a, _ = librosa.load(os.path.join(AC, lg, 'clips', r[1]), sr=SR); a, _ = librosa.effects.trim(a, top_db=35); return a
 
 
-L = [pistas(estraga(carrega(*x), None, rng)) for x in livros]
-corte = {p: PIOR[p](v[p] for v in L) for p in ESTRAGOS}
-folga = {'ruído': -3, 'metal': -3, 'estalo': 1, 'corte': 0, 'estouro': 0.001}   # um passo além do pior nativo
-acusa = lambda p, v: v < corte[p] + folga[p] if PIOR[p] is min else v > corte[p] + folga[p]
-print('cortes (o pior nativo limpo + folga):', ', '.join('%s %.3g' % (p, corte[p] + folga[p]) for p in ESTRAGOS))
-pega = {e: 0 for e in ESTRAGOS}; falso = {e: 0 for e in ESTRAGOS}; outra = {e: 0 for e in ESTRAGOS}
-for x in prova:
-    a = carrega(*x); o = pistas(estraga(a, None, rng))
-    for p in ESTRAGOS: falso[p] += acusa(p, o[p])
+if __name__ == '__main__':
+    rng = np.random.default_rng(4); random.seed(4)
+    R = []
+    for lg in ('es', 'pt'): R += [(lg, r) for r in csv.reader(open(os.path.join(AC, lg + '.tsv'), encoding='utf-8'), delimiter='\t')]
+    amostra = random.sample(R, 2 * N); livros, prova = amostra[:N], amostra[N:]
+
+
+    L = [pistas(estraga(carrega(*x), None, rng)) for x in livros]
+    corte = {p: PIOR[p](v[p] for v in L) for p in ESTRAGOS}
+    folga = {'ruído': -3, 'metal': -3, 'estalo': 1, 'corte': 0, 'estouro': 0.001}   # um passo além do pior nativo
+    acusa = lambda p, v: v < corte[p] + folga[p] if PIOR[p] is min else v > corte[p] + folga[p]
+    print('cortes (o pior nativo limpo + folga):', ', '.join('%s %.3g' % (p, corte[p] + folga[p]) for p in ESTRAGOS))
+    pega = {e: 0 for e in ESTRAGOS}; falso = {e: 0 for e in ESTRAGOS}; outra = {e: 0 for e in ESTRAGOS}
+    for x in prova:
+        a = carrega(*x); o = pistas(estraga(a, None, rng))
+        for p in ESTRAGOS: falso[p] += acusa(p, o[p])
+        for e in ESTRAGOS:
+            v = pistas(estraga(a, e, rng)); pega[e] += acusa(e, v[e]); outra[e] += any(acusa(p, v[p]) for p in ESTRAGOS if p != e)
+    print('PROVA em %d falas nunca vistas:' % N)
     for e in ESTRAGOS:
-        v = pistas(estraga(a, e, rng)); pega[e] += acusa(e, v[e]); outra[e] += any(acusa(p, v[p]) for p in ESTRAGOS if p != e)
-print('PROVA em %d falas nunca vistas:' % N)
-for e in ESTRAGOS:
-    print('%-8s pega o estrago dele em %2d de %d · acusa a fala LIMPA: %d de %d · no estrago dele, acusa também outra pista: %d'
-          % (e, pega[e], N, falso[e], N, outra[e]))
+        print('%-8s pega o estrago dele em %2d de %d · acusa a fala LIMPA: %d de %d · no estrago dele, acusa também outra pista: %d'
+              % (e, pega[e], N, falso[e], N, outra[e]))
