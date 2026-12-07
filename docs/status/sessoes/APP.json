@@ -1,7 +1,9 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "ponteiro do condutor anda até a aba (não pula)",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1796615078.915437,

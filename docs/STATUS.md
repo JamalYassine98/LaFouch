@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | ponteiro do condutor anda até a aba (não pula) | src/nucleo/teste-ao-vivo.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 
 ## Fila
