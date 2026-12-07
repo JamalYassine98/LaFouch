@@ -1,0 +1,75 @@
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+index e18099a..0d60682 100644
+--- a/src/97-reuniao-teste.js
++++ b/src/97-reuniao-teste.js
+@@ -82,8 +82,9 @@
+     var el = $('v-reuniao');
+     if (!el || S.view !== 'reuniao') return;
+     var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
+-    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><span class="saNums">' +
+-      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span></div>';
++    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><div class="saDir"><span class="saNums">' +
++      (REU.sala ? '<b>' + nA + '</b> na mesa · até ' + esc(REU.sala.ate) : 'mesa fechada') + '</span>' +
++      (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
+     h += REU.sala
+       ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
+       : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: chame cada um pela câmera dele; quem chega senta aqui com a sua tela.') +
+@@ -112,19 +113,39 @@
+   // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
+   // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
+   ACT.reuAbre = function () {
+-    var marca = (S.reuQuem || REU_CHAMAVEIS).slice();
+-    lfJanela({ titulo: 'Abrir mesa', cls: 'tvJn reuJn', monta: function (c, api) {
++    reuQuemVem({ titulo: 'Abrir mesa', cadeiras: REU_CADEIRAS, marca: (S.reuQuem || REU_CHAMAVEIS).slice(), verbo: 'Abrir',
++      faz: function (marca) { S.reuQuem = marca.slice(); saveSoon(); reuAbre(marca); } });
++  };
++  // CHAMAR MAIS (dono 06/12 21:53: "adicionar as sessões depois que a mesa já foi criada"): o "+" redondo ao lado do título, com a
++  // mesa aberta — a MESMA janela "Quem vem", só com quem ainda não está nem foi chamado; Chamar = a lista da sala cresce (o mesmo
++  // pedido da porta, com todos os chamados) e cada novo aparece na grade com "chamando…" e o "Chamar ›" de sempre.
++  function reuFaltam() {
++    var q = (REU.sala && REU.sala.quem) || {}, ch = S.reuChama || [];
++    return REU_CADEIRAS.filter(function (c) { return !q[c[0]] && ch.indexOf(c[0]) < 0 && c[0] !== 'ARGUS'; });
++  }
++  ACT.reuMais = function () {
++    var L = reuFaltam(); if (!L.length || !TV.codigo) return;
++    reuQuemVem({ titulo: 'Chamar mais', cadeiras: L, marca: L.map(function (c) { return c[0]; }), verbo: 'Chamar',
++      faz: function (marca) {
++        S.reuChama = (S.reuChama || []).concat(marca.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
++        tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render();
++      } });
++  };
++  // QUEM VEM (uma janela só, para abrir a mesa e para chamar mais): cada linha liga/desliga; o botão diz quantos
++  function reuQuemVem(o) {
++    var marca = o.marca;
++    lfJanela({ titulo: o.titulo, cls: 'tvJn reuJn', monta: function (c, api) {
+       var desenha = function () {
+-        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + REU_CADEIRAS.map(function (x) {
++        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + o.cadeiras.map(function (x) {
+           var on = marca.indexOf(x[0]) >= 0;
+           return '<button type="button" class="nvL" role="checkbox" aria-checked="' + on + '" data-q="' + x[0] + '"><span class="nvTx"><b>' + esc(x[1]) + '</b></span><i class="reuCk' + (on ? ' on' : '') + '" aria-hidden="true"></i></button>';
+-        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>Abrir' + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
++        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>' + o.verbo + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
+         [].forEach.call(c.querySelectorAll('[data-q]'), function (b) { b.onclick = function () { var q = b.dataset.q, i = marca.indexOf(q); if (i >= 0) marca.splice(i, 1); else marca.push(q); desenha(); }; });
+-        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; S.reuQuem = marca.slice(); saveSoon(); api.fecha(); reuAbre(marca); };
++        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; api.fecha(); o.faz(marca.slice()); };
+       };
+       desenha();
+     } });
+-  };
++  }
+   function reuAbre(marca) {
+     S.reuChama = marca.slice(); saveSoon();
+     tvNovaSala(marca);
+diff --git a/www/style.css b/www/style.css
+index 72335fb..ac32e0d 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3162,7 +3162,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ 
+ /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
+ .saCab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.saCab h1{margin:0}
+-.saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saNums b{color:var(--fg);font-weight:600}
++.saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saDir{display:flex;align-items:center;gap:16px}.saDir .pl78{margin-top:0}   /* a Reunião: os números e o "+" lado a lado (dono 21:53) */.saNums b{color:var(--fg);font-weight:600}
+ .saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
+ .saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
+ .saQ{position:relative;height:156px;border-radius:16px;overflow:hidden;background:#12161a}

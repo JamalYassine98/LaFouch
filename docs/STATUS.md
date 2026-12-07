@@ -236,6 +236,7 @@
 - **mesa-compartilhada** — implementado junto com a Mesa (dono 05/12 19:11: crachá = código da sala; porta interna __lfMesa) — as 2 perguntas respondidas
 - **mesa-encaminhar-lugar** — SUBSTITUÍDO 06/12 20:33 por mesa-sessao-ve-celular (regra 7)
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
+- **mesa-mais-sessoes** — esboço a fazer (ESBOCO) — dono 21:53: adicionar sessões depois que a mesa já foi criada (o '+')
 - **mesa-sessao-ve-celular** — APROVADO 06/12 20:33 — esboço refinado a fazer (ESBOCO), depois IMPLEMENTAR
 - **mesa-video** — IMPLEMENTAR — APROVADO 06/12 21:13 (pacote com a Stella inteligente). V1 primeiro: ESBOCO faz o Transmissor + o montável do <video> e a regra; depois PC/NUVEM/APP
 - **mesa-visita** — IMPLEMENTAR (APP) — APROVADO 06/12 19:41, montável pronto (fad97b47d): work/esbocos/reuniao-encaminhar/visita.patch + COMO-FAZER-VISITA.md; publicar só no Teste com selo + OK ESBOCO
@@ -244,6 +245,7 @@
 - **modularizacao** — APROVADO como caminho 27/11 10:40 — começa amanhã pelo P0 (com o dono); nada de implementar hoje
 - **motores-semp-titan** — decidido 28/11 20:59: Groq grátis (volume) no lugar da Meta; Claude cérebro; Haiku reserva
 - **notif-lida-ao-abrir** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 15:24 (opção 1) — conserto do '12' do sino na v642: montável work/esbocos/notif-lida-ao-abrir/ (prova: 11 × 11; Câmbio 1·0·1); retrato já em 11; depois a rápida e a v642 só no Teste (com a autorização do dono)
+- **oficina-mesa** — IMPLEMENTAR — APROVADA 06/12 21:53 (pacote)
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
@@ -261,25 +263,33 @@
 
 ## Recados esperando
 
+- para **APP**: URGENTE do dono (22:06): a mesa fecha quando o app reinicia. CAUSA: a mesa (TV) só mora na memória, e S.reuChama/S.reuQuem não estão no PERSIST. CONSERTO por de
+- para **APP**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 - para **ESBOCO**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
 - para **ESBOCO**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
 - para **ESBOCO**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
+- para **ESBOCO**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
+- para **ESBOCO**: MESA EM VÍDEO V1 FEITA no ramo app/atualiza-ao-vivo (3b44b8aa5), sem publicar: o teu video-app.patch como está + 1 conserto: a prova dava 10/11 também no teu bu
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
-- para **NUVEM**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
-- para **NUVEM**: IMPLEMENTAR (aprovado 21:13, por dentro) · MESA EM VÍDEO V1: work/esbocos/mesa-video/video-regras.patch (firestore.teste.rules: salas/{c}/videoPede/{QUEM} só o 
+- para **NUVEM**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 - para **PC**: Porta completa no teu PC para a v657 (câmera apagada: token do login), commit a8a2c2cc5 em app/atualiza-ao-vivo: porta.py completa e, se SELO DADO, selo.py app;
 - para **PC**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
 - para **PC**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
+- para **PC**: REGRA 6 mudou (dono 21:50): SEM FATIAS — cada aprovação é UM pacote, testado na MESA no celular do dono (regra 18b), com selo + OK ESBOCO.
+- para **PC**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
+- para **PC**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
+- para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 06/12 22:10 — APP: v658 (5.76.0) vídeo V1 PUBLICADA só no LaFouch Teste (a5aab056d, run 47726798001) — ordem do dono 22:06 via ESBOCO
+- 06/12 21:56 — APP: vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)
+- 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
 - 06/12 20:32 — APP: v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30
 - 06/12 20:29 — APP: v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC
 - 06/12 19:56 — APP: v656 (5.75.0) PUBLICADA só no LaFouch Teste (592d20dbf, run 47712920420); OK ESBOCO e selo concedidos pelo dono 19:54; oficial v641 intocado
@@ -302,6 +312,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 11:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18
 - 06/12 11:22 — ESBOCO: B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)
 - 06/12 11:18 — NUVEM: stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem
-- 06/12 11:01 — ESBOCO: retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final
-- 06/12 10:40 — ESBOCO: Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2
-- 06/12 09:47 — NUVEM: Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono

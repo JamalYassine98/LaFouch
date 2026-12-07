@@ -83,6 +83,11 @@ const rel = (o) => Object.assign({ canal: 'teste', v: 'v655', tela: 'Vendas', ac
 const pend = (o) => Object.assign({ robo: 'argus', titulo: 'Venda não salvou', sub: '14 vezes desde 09:10', grave: true, em: serverTimestamp(), vezes: '14', desde: '09:10', ultimo: '09:42', onde: 'Vendas › Salvar', causa: 'A sincronização recusou o movimento.', quem: 'APP' }, o);
 const pendPronta = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), Object.assign(pend(), { em: Timestamp.now() })));
 const relPronto = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'relatorios', REL(0)), Object.assign(rel(), { ts: Timestamp.now(), vezes: 1 })));
+const VP = (f, q) => doc(f, 'salas', '123456', 'videoPede', q), VR = (f, q) => doc(f, 'salas', '123456', 'videoResp', q);
+const pede = (o) => Object.assign({ id: 'o1', oferta: 'v=0 sdp de mentira', em: Date.now() }, o);
+const resp = (o) => Object.assign({ id: 'o1', resposta: 'v=0 sdp de mentira', em: Date.now() }, o);
+const ofertaPronta = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(VP(c.firestore(), 'ARGUS'), pede())); };
+const respPronta = async () => { await ofertaPronta(); await env.withSecurityRulesDisabled((c) => setDoc(VR(c.firestore(), 'ARGUS'), resp())); };
 const S = (f) => doc(f, 'salas', '123456'), O = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'ordens', n), RS = (f, n = 'APP-0001') => doc(f, 'salas', '123456', 'respostas', n);
 
 const CASOS = [
@@ -269,6 +274,26 @@ const CASOS = [
   ['fs', 'dono do teste', 'o dono lê as pendências', true, pendPronta, (c) => getDocs(collection(c.firestore(), 'stellaPendencias'))],
   ['fs', 'dono do teste', 'o dono apaga uma pendência', true, pendPronta, (c) => deleteDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'))],
   ['fs', 'cliente', 'cliente lê as pendências', false, pendPronta, (c) => getDocs(collection(c.firestore(), 'stellaPendencias'))],
+  // MESA EM VÍDEO V1 (dono 06/12 21:13): videoPede/<QUEM> (o celular dono da sala oferece) · videoResp/<QUEM> (o crachá de QUEM responde)
+  ['fs', 'aparelho', 'o celular pede o vídeo do Argus (oferta)', true, salaPronta('ligada'), (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede())],
+  ['fs', 'aparelho', 'o celular troca a oferta (renegociar)', true, async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(VP(c.firestore(), 'ARGUS'), pede())); }, (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede({ id: 'o2' }))],
+  ['fs', 'aparelho', 'oferta para quem não é sessão', false, salaPronta('ligada'), (c) => setDoc(VP(c.firestore(), 'HAL'), pede())],
+  ['fs', 'aparelho', 'oferta de mais de 20000 letras', false, salaPronta('ligada'), (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede({ oferta: 'x'.repeat(20001) }))],
+  ['fs', 'aparelho', 'oferta com campo a mais', false, salaPronta('ligada'), (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede({ ip: '1.2.3.4' }))],
+  ['fs', 'outro aparelho', 'outro celular pede o vídeo', false, salaPronta('ligada'), (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede())],
+  ['fs', 'argus na sala', 'o Argus escreve a oferta (só o celular)', false, salaPronta('ligada'), (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede())],
+  ['fs', 'aparelho', 'oferta em sala de 61 min atrás', false, salaPronta('ligada', 61 * MIN), (c) => setDoc(VP(c.firestore(), 'ARGUS'), pede())],
+  ['fs', 'argus na sala', 'o Argus lê a oferta para ele', true, ofertaPronta, (c) => getDoc(VP(c.firestore(), 'ARGUS'))],
+  ['fs', 'semp na sala', 'o Semp lê a oferta do Argus', false, ofertaPronta, (c) => getDoc(VP(c.firestore(), 'ARGUS'))],
+  ['fs', 'argus na sala', 'o Argus responde (resposta)', true, ofertaPronta, (c) => setDoc(VR(c.firestore(), 'ARGUS'), resp())],
+  ['fs', 'argus na sala', 'o Argus responde no lugar do Semp', false, ofertaPronta, (c) => setDoc(VR(c.firestore(), 'SEMP'), resp())],
+  ['fs', 'login velho da sessão', 'login velho responde', false, ofertaPronta, (c) => setDoc(VR(c.firestore(), 'APP'), resp())],
+  ['fs', 'aparelho', 'o celular escreve a resposta (só o crachá)', false, ofertaPronta, (c) => setDoc(VR(c.firestore(), 'ARGUS'), resp())],
+  ['fs', 'argus na sala', 'resposta de mais de 20000 letras', false, ofertaPronta, (c) => setDoc(VR(c.firestore(), 'ARGUS'), resp({ resposta: 'x'.repeat(20001) }))],
+  ['fs', 'aparelho', 'o celular lê a resposta', true, respPronta, (c) => getDoc(VR(c.firestore(), 'ARGUS'))],
+  ['fs', 'semp na sala', 'o Semp lê a resposta do Argus', false, respPronta, (c) => getDoc(VR(c.firestore(), 'ARGUS'))],
+  ['fs', 'aparelho', 'listar as ofertas (ninguém lista)', false, ofertaPronta, (c) => getDocs(collection(c.firestore(), 'salas', '123456', 'videoPede'))],
+  ['fs', 'aparelho', 'apagar a oferta', false, ofertaPronta, (c) => deleteDoc(VP(c.firestore(), 'ARGUS'))],
   // SALA (Fila 123): criar
   ['fs', 'aparelho', 'o aparelho cria a sala dele (1 h)', true, null, (c) => setDoc(S(c.firestore()), novaSala())],
   ['fs', 'aparelho', 'cria só com os campos obrigatórios', true, null, (c) => setDoc(S(c.firestore()), { uid: 'aparelho1', criada: serverTimestamp(), vence: Timestamp.fromMillis(Date.now() + 55 * MIN), estado: 'esperando' })],
