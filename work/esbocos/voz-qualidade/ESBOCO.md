@@ -144,3 +144,20 @@ paraguaio não (ʎ / dʒ). Ouvido de SONS: wav2vec2 xlsr-53 espeak (medir/sheism
   2/2 com y/lh/dj). O "sh" falso do Argus em "mí, sin" sumiu: a frase dele agora diz "0 ll/y = nada a julgar". MELHORIA 2 (o Argus com
   frases cheias de ll/y): pedida ao PC (recado 07/12), frases em argus-prova/.
 - O OUVIDO DO DONO conferiu (07/12): os 6 áudios (2 com "sh", 3 sem, o Argus de hoje) — "Excelente, funcionou à perfeição". A pista do "sh" vale.
+
+## RÉGUA PARTE 3 · ENTONAÇÃO aprofundada (dono 07/12: "vamos aprofundar primeiro") — espera o sim do dono
+O erro do plano A ("pergunta sobe no fim"): só vale para a pergunta de SIM/NÃO ("¿Venís mañana?" sobe). A pergunta com palavra de
+pergunta ("¿Dónde está?", "O que houve?") DESCE no fim — começa alta na palavra. Uma régua que exige "subir" reprovaria a certa.
+OS TIPOS (cada um com a sua melodia, aprendida de nativos): afirma (pousa) · pergunta sim/não (sobe no fim) · pergunta com palavra (alta
+no começo, desce) · exclama (pico forte, mais força, desce) · continua (vírgula, lista: fica no ar) · chama ("Señor," — o vocativo).
+O OUVIDO DA MELODIA: um medidor de tom (praat/parselmouth) em semitons de cada pessoa (a voz grave e a aguda ficam iguais), olhando o
+FIM da frase (as últimas sílabas, onde mora a melodia): a subida/queda, onde está o pico, a força e o alongamento.
+O EXAME (igual ao do "sh"): 1º o controle do medidor (o tom lido certo, sem pular oitava, conferido em falas de que se sabe o tom);
+2º sim/não × afirma nas MESMAS pessoas (o par mais claro); 3º a pergunta com palavra; 4º a exclamação por último — no Common Voice as
+pessoas LEEM sem atuar, então muitas "!" soam como "." (o gabarito é a pontuação, que nem sempre foi dita): faixa de "dúvida" e o
+ouvido do senhor como juiz das que sobrarem. Pessoas nunca ouvidas no exame; ≥ 99% onde a régua responde.
+O ACERVO (contado): pt 98 sim/não · 63 com palavra · 102 "!" (84 pessoas); es 302 · 69 · 409 (252 pessoas). Pouco no português: baixar
+do Common Voice só as perguntas e exclamações (sem baixar o resto), como no acervo dos sotaques.
+O SOTAQUE DA MELODIA (depois): o paraguaio e o porteño também diferem na melodia, não só no "sh" — a mesma régua compara.
+O ARGUS: as frases de prova pedidas ao PC ganham as três: "Buenos días." · "¿Buenos días?" · "¡Buenos días!" (uma frase, três
+entonações — o livro de falas, B1) + uma pergunta com palavra ("¿Dónde está el Argus?"). A régua diz se cada uma saiu com a sua melodia.
