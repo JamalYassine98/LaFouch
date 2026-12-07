@@ -267,7 +267,7 @@
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
-- **voz-motor-quente** — RETOMADO pelo dono 07/12 (manhã) — parte 1: o ouvido de sotaque da frase (régua da Stella)
+- **voz-motor-quente** — FAZENDO (ESBOCO) — plano da voz APROVADO 07/12 (A·B·C·D + 5 travas); agora T1: a régua passa no exame (mais acervo de Portugal)
 
 ## Recados esperando
 
