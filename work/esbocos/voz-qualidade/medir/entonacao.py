@@ -12,8 +12,9 @@ VOGAIS, FORTES = 'aeiouáéíóú', 'aeoáéíóú'
 
 
 def limpa(fp):
-    """fica só o pedaço com voz de ≥ 40 ms seguidos e dentro de uma oitava da nota do meio da própria fala (no áudio 3, "Tome el gatillo
-    un poco fuerte.", o medidor pegou 400 Hz num estalo do "te" de uma voz de 105 Hz; o dono ouviu: "não sobe")"""
+    """fica só o pedaço com voz de ≥ 60 ms seguidos e dentro de uma oitava da nota do meio da própria fala. Os dois erros que o ouvido do
+    dono pegou (07/12, "não sobe"): um estalo de 400 Hz no "te" de "fuerte" (voz de 105 Hz) e um pingo de 40 ms a 252 Hz no "e" final de
+    "Árabe" (voz de 160 Hz) — voz de verdade não dura só 40 ms."""
     f = fp.copy(); v = f > 0
     if v.sum() < 5: return f
     med = np.median(f[v]); f[v & (np.abs(12 * np.log2(np.where(v, f, 1) / med)) > 12)] = 0
@@ -22,7 +23,7 @@ def limpa(fp):
         if f[i] > 0:
             j = i
             while j < len(f) and f[j] > 0: j += 1
-            if j - i < 4: f[i:j] = 0
+            if j - i < 6: f[i:j] = 0
             i = j
         else: i += 1
     return f
@@ -69,19 +70,21 @@ def horas(a, sr=16000):
 
 
 def nucleo(frase, a, sr=16000):
-    """a hora em que começa a vogal forte da ÚLTIMA palavra (None se o alinhamento não achou)"""
+    """(a hora em que começa a vogal forte da ÚLTIMA palavra, a hora em que a fala ACABA) — None onde o alinhamento não achou. A fala acaba
+    no último som que o ouvido escreveu + 0,15 s: o que vem depois (respiro, estalo — o "Niña Chole." tinha um pingo de tom 0,7 s depois
+    da última palavra) não é melodia."""
     ws = sx.palavras(frase)
-    if not ws: return None
+    if not ws: return None, None
     ult = ws[-1]; n, k = silaba_forte(ult)
-    if k < 0: return None
+    if k < 0: return None, None
     S = sx.sons(ult); vog = [i for i, s in enumerate(S) if s in 'aeiou']   # as vogais da última palavra nos sons esperados
     grupos = []                                                             # vogais seguidas = um núcleo
     for i in vog:
         if grupos and grupos[-1][-1] == i - 1 and not (S[i - 1] in 'aeo' and S[i] in 'aeo'): grupos[-1].append(i)
         else: grupos.append([i])
-    if k >= len(grupos): return None
+    if k >= len(grupos): return None, None
     E = sx.esperados(frase); inicio = len(E) - len(S); alvo = inicio + grupos[k][0]
-    H = horas(a, sr); O = [s for s, _ in H]
+    H = horas(a, sr); O = [s for s, _ in H]; acaba = H[-1][1] + 0.15 if H else None
     for i, j in sx.alinha(E, O):
-        if i == alvo: return H[j][1]
-    return None
+        if i == alvo: return H[j][1], acaba
+    return None, acaba

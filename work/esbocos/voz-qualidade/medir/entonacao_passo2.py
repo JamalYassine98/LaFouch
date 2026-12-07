@@ -24,10 +24,10 @@ todos = sorted(set(sim) & set(afi))
 def mede(r):
     """(subida em semitons da sílaba forte ao fim, hora da sílaba forte, duração) — None onde não deu para medir"""
     a, sr = librosa.load(os.path.join(AC, 'es', 'clips', r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=30)
-    t0 = en.nucleo(r[2], a, sr)
+    t0, acaba = en.nucleo(r[2], a, sr)
     if t0 is None: return None, None, len(a) / sr
     tp, fp = en.tom(a, sr); v = fp > 0
-    nuc = fp[v & (tp >= t0) & (tp < t0 + 0.08)]; dep = fp[v & (tp >= t0)]
+    nuc = fp[v & (tp >= t0) & (tp < t0 + 0.08)]; dep = fp[v & (tp >= t0) & (tp <= acaba)]
     if len(nuc) < 3 or len(dep) < 5: return None, t0, len(a) / sr
     # a SUBIDA = o ponto mais alto depois da sílaba forte − o tom da sílaba forte. Não "o último pedaço": em "¿no se encuentra bien?" o
     # tom sobe 118 → 158 Hz no "bien" e cai a 87 Hz no "n" final (voz rouca no fim da fala) — o último pedaço escondia a subida.
