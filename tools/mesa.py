@@ -125,7 +125,7 @@ def aparelho(nome):
     signal.signal(signal.SIGTERM, lambda *_: para.set())   # outro aparelho desta sessão vai abrir: este fecha o navegador direito e sai
     S = A.SalaNuvem(c, sessao=s); S.entra(guarda=True)
     log = lambda t: print(time.strftime('%d/%m %H:%M:%S ') + t, flush=True)
-    AP.na_mesa(S, S.vence, log, para, s)
+    AP.na_mesa(S, log, para, s)
 
 
 NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}

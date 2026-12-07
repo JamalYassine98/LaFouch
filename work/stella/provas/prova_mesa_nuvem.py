@@ -37,7 +37,7 @@ def roteiro(_):   # cada volta do vigia é um passo do dono / do PC
     passo[0] += 1; p = passo[0]
     if p == 1: S.dono('Argus, confere a tela', '2026-12-05T23:10:01')
     if p == 3: S.dono('e o preço?', '2026-12-05T23:10:05'); RT['presenca/argus/pc'] = {'on': True}   # o PC voltou junto com a 2ª pergunta
-lugar.na_nuvem('argus', '123456', time.time() + 30, S=S, log=lambda t: None, dorme=roteiro, cada=0)
+lugar.na_nuvem('argus', '123456', S=S, log=lambda t: None, dorme=roteiro, cada=0)
 caso('1ª fala: troca o "pensando…" (chegou) e avisa que o PC está desligado', S.chegou_usado == 1 and S.falas[0] == vigia.SEM_PC)
 caso('um Argus só: nada de "Entrei" nem de "Argus da nuvem"', not any('Entrei' in f or 'nuvem' in f.lower() for f in S.falas))
 caso('respondeu as perguntas de antes da troca', 'Conferido: Argus, confere a tela' in S.falas and 'Conferido: e o preço?' in S.falas)
@@ -51,7 +51,7 @@ passo2 = [0]
 def roteiro_pc(_):
     passo2[0] += 1
     if passo2[0] >= 2: S.estado = 'desligada'
-vigia.vigia(S, os.environ['STELLA_TRABALHO'], lambda t: None, time.time() + 30, dorme=roteiro_pc, maos=False, abertura=None, desde=vigia.respondido_ate(S))
+vigia.vigia(S, os.environ['STELLA_TRABALHO'], lambda t: None, dorme=roteiro_pc, maos=False, abertura=None, desde=vigia.respondido_ate(S))
 caso('o PC entra calado', S.chegou_usado == 0 and S.falas and not S.falas[0].startswith('Senhor'))
 caso('o PC responde o que chegou no meio da troca', S.falas == ['Conferido: chegou no meio da troca'])
 caso('nada respondido duas vezes', not set(S.falas) & set(nuvem))
@@ -65,12 +65,12 @@ pt = [0]
 def rot2(_):
     pt[0] += 1
     if pt[0] >= 2: RT2['presenca/titan/pc'] = {'on': True}
-lugar.na_nuvem('titan', '654321', time.time() + 30, S=T, log=lambda t: None, dorme=rot2, cada=0)
+lugar.na_nuvem('titan', '654321', S=T, log=lambda t: None, dorme=rot2, cada=0)
 caso('2º robô no mesmo molde: a presença e a troca são as DELE (presenca/titan/…), nada do Argus', VISTO and all(r == 'titan' and c.startswith('presenca/titan/') for r, c in VISTO), VISTO[:3])
 caso('2º robô: marcou-se na nuvem e apagou ao sair', RT2.get('presenca/titan/nuvem', {}).get('on') is False)
-N = Sala(); r = lugar.na_nuvem('lulinet', '111222', time.time() + 30, S=N, log=lambda t: None)
+N = Sala(); r = lugar.na_nuvem('lulinet', '111222', S=N, log=lambda t: None)
 caso('robô ainda sem corpo: troca o "pensando…" por "ainda não converso" e não fica na mesa', r == 0 and N.falas == [lugar.NAO_CONVERSA] and N.chegou_usado == 1)
-caso('robô que não é da S.T.E.L.L.A: recusado', lugar.na_nuvem('zeca', '1', time.time() + 30, S=Sala(), log=lambda t: None) == 2)
+caso('robô que não é da S.T.E.L.L.A: recusado', lugar.na_nuvem('zeca', '1', S=Sala(), log=lambda t: None) == 2)
 caso('a lista dos seis é a mesma do stellaPasse (semp, titan, elia, lulinet, laulinet, argus)', lugar.ROBOS == ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'))
 # a sala de verdade: chegou() troca o "pensando…" se ele existe, senão fala normal
 class SN(ao_vivo.SalaNuvem):

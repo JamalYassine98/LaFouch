@@ -31,7 +31,7 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   let db = nuvem({ '123456': { estado: 'esperando', criada: T } });
   const r = await Sala.entra(db.io, { codigo: '123 456', sessao: 'esboco' }, T);
   ok(r.ok && r.sala === '123456' && r.vence === T + H && r.token === 'tok-sala-123456-ESBOCO' && r.sessao === 'ESBOCO', 'código certo: entra e devolve { token, vence } (contrato da sala)');
-  ok(db.tokens[0].claims.sala === '123456' && db.tokens[0].claims.sessao === 'ESBOCO' && db.tokens[0].claims.ger === 1 && db.tokens[0].claims.ate === T + H && Object.keys(db.tokens[0].claims).length === 4, 'o login leva só sala, sessao, ger e ate = vence (nada mais)');
+  ok(db.tokens[0].claims.sala === '123456' && db.tokens[0].claims.sessao === 'ESBOCO' && db.tokens[0].claims.ger === 1 && Object.keys(db.tokens[0].claims).length === 3, 'o login leva só sala, sessao e ger — sem hora para acabar (mesa sem prazo, dono 06/12 23:40)');
   ok(db.salas['123456'].estado === 'ligada', 'a sala fica "ligada"');
   const r3 = await Sala.entra(db.io, { codigo: '123456', sessao: 'APP' }, T + 1);
   ok(r3.ok && db.salas['123456'].sessoes.APP === 1 && db.salas['123456'].sessoes.ESBOCO === 1, 'sala já ligada: OUTRA sessão entra com o próprio login (Fila 125)');
@@ -61,6 +61,18 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   const e1 = await Sala.entra(db.io, { codigo: '888888', sessao: 'ARGUS' }, T + 1);
   await Sala.entra(db.io, { codigo: '888888', sessao: 'APP' }, T + 2);
   ok(e1.ok && abriu.join() === '888888' && !('abriu' in e1), 'a 1ª entrada abre a mesa (faxina 1 vez); as seguintes não; erro na faxina não impede a entrada');
+  // MESA SEM PRAZO (dono 06/12 23:40): a sala vive enquanto alguém mexe; fecha sozinha depois de 1 h parada
+  db = nuvem({ '343434': { estado: 'ligada', criada: T - 6 * H, ativa: T - 59 * 60e3 } });
+  ok((await Sala.entra(db.io, { codigo: '343434', sessao: 'APP' }, T)).ok, 'sala aberta há 6 h, mexida há 59 min: ainda entra');
+  db = nuvem({ '353535': { estado: 'ligada', criada: T - 2 * H, ativa: T - H } });
+  ok(await falha(Sala.entra(db.io, { codigo: '353535', sessao: 'APP' }, T)) === 'codigo', '1 h sem ninguém mexer: fechou');
+  const viva = { estado: 'ligada', criada: T - 3 * H, ativa: T - 2 * 60e3 };
+  const rn = Sala.renova(viva, T);
+  ok(rn && rn.ativa === T && rn.vence === T + H, 'atividade: a nuvem marca ativa = agora e vence = agora + 1 h');
+  ok(Sala.renova(Object.assign({}, viva, { ativa: T - 30e3 }), T) === null, 'marcada há menos de 1 min: não grava de novo');
+  ok(Sala.renova(Object.assign({}, viva, { estado: 'parada' }), T) === null && Sala.renova(Object.assign({}, viva, { estado: 'terminada' }), T) === null, 'sala parada ou terminada: atividade não reabre');
+  ok(Sala.renova(Object.assign({}, viva, { ativa: T - H - 1 }), T) === null && Sala.renova(null, T) === null, 'sala que já acabou (ou sumiu): atividade não revive');
+  ok(Sala.renova({ estado: 'esperando', criada: T - 10e3 }, T).ativa === T, 'sala nova sem ativa: conta de criada e marca');
   console.log(falhas ? falhas + ' FALHA(S)' : 'sala: ' + n + ' testes ok');
   process.exit(falhas ? 1 : 0);
 })();

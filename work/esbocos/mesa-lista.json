@@ -1,4 +1,23 @@
 [
- {"id": "109-gerenciar-grupo", "nome": "Gerenciar grupo sem a seta", "desde": "29/11", "onde": "Peças › grupo", "pasta": "gerenciar-grupo"},
- {"id": "111-backup-janela", "nome": "Janela do backup em linhas", "desde": "29/11", "onde": "Ajustes › Cópias e nuvem", "pasta": "backup-janela"}
+ {
+  "id": "109-gerenciar-grupo",
+  "nome": "Gerenciar grupo sem a seta",
+  "desde": "29/11",
+  "onde": "Peças › grupo",
+  "pasta": "gerenciar-grupo"
+ },
+ {
+  "id": "111-backup-janela",
+  "nome": "Janela do backup em linhas",
+  "desde": "29/11",
+  "onde": "Ajustes › Cópias e nuvem",
+  "pasta": "backup-janela"
+ },
+ {
+  "id": "troca-sem-vazio",
+  "nome": "Troca de tela sem o piscar preto",
+  "desde": "06/12",
+  "onde": "Todas as telas",
+  "pasta": "troca-sem-vazio"
+ }
 ]

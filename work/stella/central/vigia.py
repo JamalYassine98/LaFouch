@@ -2,7 +2,7 @@
 O dono liga o laboratório → o app manda o pedido sala_entra (com o código) → a ponte do PC liga este vigia, que entra na sala como
 ARGUS (o crachá é o nome: ninguém fala com o nome de outro), diz que entrou e responde NA HORA cada mensagem nova do dono, com a tela
 que vê; guarda o pacote (a mensagem + a tela) na caixa do PC para as sessões do Claude, que chegam quando acordam. Só olha e fala:
-as mãos na sala esperam o vazamento fechado (passo 5). Sai quando a sala para ou vence.
+as mãos na sala esperam o vazamento fechado (passo 5). Sai quando a SALA diz que acabou (a mesa não tem prazo: dono 06/12 23:40 — só o Fechar mesa dele ou 1 h parada, quem conta é a nuvem).
 CONVERSA (dono 05/12 15:10: "finalmente posso falar com meu primeiro robô"): a resposta é pensada pela STELLA no jeito do Argus
 (robos/argus/motor/pede_stella.conversa: a ficha dele, a tela que o dono vê e a conversa recente; só os degraus grátis). A Stella
 fora do ar = a resposta de sempre ("Recebido… estou vendo a tela…") — a sala nunca fica sem resposta."""
@@ -112,9 +112,20 @@ def toque_pedido(mensagem, acao, textos, historico=()):
         return acao if isinstance(acao.get('tela'), str) and caminhos.plano(acao['tela']) else None
     alvo = (acao.get('texto') or '').strip().lower()
     aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
-    if not alvo or any(aspas(alvo) in aspas((m.get('texto') or '').lower()) for m in historico): return None
-    if textos and not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
+    # o alvo é um texto da TELA dele (um botão), nunca uma fala da conversa. Antes bastava o nome aparecer em QUALQUER fala para barrar
+    # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque a ESBOCO tinha escrito "aperte Ajustes" no chat).
+    # As falas já saem dos textos da tela (_tela, falas=); o que sobra é: a fala INTEIRA nunca é alvo, e o alvo tem de estar na tela.
+    if not alvo or not textos or any(aspas(alvo) == aspas((m.get('texto') or '').strip().lower()) for m in historico): return None
+    if not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
     return acao
+
+
+def nao_toquei(mensagem, acao, textos):
+    """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
+    if not set(_palavras(mensagem)) & set(TOQUE): return 'Não toquei, senhor: o senhor não mandou mexer.'
+    if not textos: return 'Não toquei, senhor: não consegui ver a minha tela agora.'
+    alvo = acao.get('tela') if acao.get('faz') == 'vai' else acao.get('texto')
+    return ('Não toquei, senhor: não achei "%s" na minha tela.' % alvo) if alvo else 'Não toquei, senhor: não entendi em qual botão.'
 
 
 def pensa_argus(mensagem, tela, textos, historico):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
@@ -128,11 +139,11 @@ def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não
     except Exception: pass
 
 
-def maos_na_mesa(S, vence, log, para, teste=None, pedidos=None):
+def maos_na_mesa(S, log, para, teste=None, pedidos=None):
     """O APARELHO DO ARGUS NA MESA (Mesa parte 3): o mesmo aparelho.na_mesa das sessões, como ARGUS e com o crachá do vigia."""
     sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
     import aparelho
-    aparelho.na_mesa(S, vence, log, para, 'ARGUS', teste, pedidos)
+    aparelho.na_mesa(S, log, para, 'ARGUS', teste, pedidos)
 
 
 ENTREI = 'Entrei. Estou olhando a tela.'
@@ -148,12 +159,11 @@ def _primeira(S, texto):   # a 1ª fala troca o "pensando…" que a nuvem deixou
     (getattr(S, 'chegou', None) or S.fala)(texto)
 
 
-def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, desde=None, troca=None, ao_sair=None, ao_entrar=None):
-    """roda até a sala parar ou vencer. Responde só o dono (as sessões falam por si).
+def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, desde=None, troca=None, ao_sair=None, ao_entrar=None):
+    """roda até a sala dizer que acabou. Responde só o dono (as sessões falam por si).
     B8 (aprovado 05/12 23:54) — a mesa passa de um lugar ao outro sem parecer outro Argus: abertura=None entra calado (o PC que recebe
     a mesa da nuvem); desde = a última mensagem já respondida por quem saiu (nada do dono fica sem resposta na troca); troca() = True
     quando o PC voltou e quer a mesa: termina as respostas em curso e sai; ao_sair(visto) avisa até onde respondeu."""
-    if time.time() >= vence: return
     pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
     bat, pac = bate_arq(CX, getattr(S, 'codigo', '')), os.path.join(pasta, 'pacote.jsonl')
     if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou para ler a conversa: um crachá só
@@ -164,10 +174,10 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     para = threading.Event()
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
-        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, vence, log, para, None, pedidos), daemon=True).start()
+        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
     threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
     n = 0
-    while time.time() < vence:
+    while True:
         try:
             sala = S.sala() or {}
             if sala.get('estado') != 'ligada': break
@@ -180,9 +190,11 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
                 if tela is None: tela, tx = _tela(S, n, falas=hist)   # sem o aparelho dele: a do celular do dono, como antes
                 try: rp = (pensa or pensa_argus)(m.get('texto') or '', tela, tx, hist + [m])
                 except Exception as e: rp = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
+                quis = rp.get('acao'); rp['acao'] = toque_pedido(m.get('texto') or '', quis, tx, hist)   # as mãos só com ordem do dono
+                if quis and not rp['acao']:   # NUNCA DIZER QUE FEZ O QUE NÃO FEZ (23:25: "Abrindo Ajustes, senhor." e a mão parada)
+                    rp['texto'] = nao_toquei(m.get('texto') or '', quis, tx)
                 if rp.get('texto'): S.fala(rp['texto'][:500])
                 else: S.fala(('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % ((m.get('texto') or '')[:200], _frase(tela, tx)))[:500])
-                rp['acao'] = toque_pedido(m.get('texto') or '', rp.get('acao'), tx, hist)   # as mãos só com ordem do dono
                 if rp.get('acao') and pedidos is not None:   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
                     volta = queue.Queue(); pedidos.put((rp['acao'], volta))
                     try: S.fala(('Feito: %s.' % volta.get(timeout=20))[:500])
@@ -200,7 +212,7 @@ def vigia(S, CX, log, vence, dorme=time.sleep, pensa=None, maos=True, abertura=E
     if ao_sair: ao_sair(visto)
 
 
-def liga(codigo, vence, CX, log=None, nuvem=None, abre=None, roda=None, dorme=time.sleep):
+def liga(codigo, CX, log=None, nuvem=None, abre=None, roda=None, dorme=time.sleep):
     """liga o vigia numa linha própria (dentro do plantão do PC).
     B8 · a mesa passa da nuvem ao PC (lado do PC): nuvem() = o mesmo Argus está trabalhando na nuvem (presenca/argus/nuvem.on, que a
     ponte lê ao vivo). Ela sai sozinha ao ver o PC presente, depois de terminar a resposta em curso — o PC espera ela apagar (lógica,
@@ -218,12 +230,11 @@ def liga(codigo, vence, CX, log=None, nuvem=None, abre=None, roda=None, dorme=ti
         try:
             if espera:
                 log('vigia: o Argus está na mesa pela nuvem; espero ela sair')
-                while nuvem() and time.time() < vence: dorme(1)
-                if time.time() >= vence: return
+                while nuvem(): dorme(1)   # se a mesa acabar nesse meio-tempo, a sala recusa a entrada logo abaixo e ele não fica
                 S = abre(codigo)
             S.entra()
             ja = any(m.get('sessao') == QUEM for m in S.mensagens())
-            (roda or vigia)(S, CX, log, vence, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
+            (roda or vigia)(S, CX, log, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
         except BaseException as e:
             log('vigia: parou com erro: %s: %s' % (type(e).__name__, str(e)[:300])); raise
     th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th

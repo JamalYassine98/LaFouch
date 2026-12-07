@@ -43,6 +43,31 @@ def baixa():
 DPR = 2   # a foto nítida no celular do dono (20:40: em 1× ela chegava esticada e borrada)
 
 
+# AS LETRAS DO CELULAR DO DONO (APP 06/12 23:24: "a letra dele não é a do app… por isso os títulos ficam mais largos e diferentes da
+# sua tela"). O app pede 'Segoe UI', system-ui…: no Android do dono isso é a Roboto; no Windows do PC era a Segoe UI. O aparelho do
+# Argus é o celular do dono, em qualquer computador: as letras do Android (as mesmas do simulador, motor/letras/arquivos) entram
+# pela própria página antes de ela nascer (FontFace, servidas no endereço do app — nada da máquina, nada mexe no app).
+LETRAS_CELULAR = {'Segoe UI': 'Roboto[wdth,wght].ttf', 'Inter': 'Roboto[wdth,wght].ttf', 'Roboto': 'Roboto[wdth,wght].ttf',
+                  'Georgia': 'LiberationSerif-Regular.ttf', 'Times New Roman': 'LiberationSerif-Regular.ttf'}
+LETRAS_ITALICO = {'Roboto[wdth,wght].ttf': 'Roboto-Italic[wdth,wght].ttf', 'LiberationSerif-Regular.ttf': 'LiberationSerif-Italic.ttf'}
+LETRAS_NEGRITO = {'LiberationSerif-Regular.ttf': 'LiberationSerif-Bold.ttf'}
+
+
+def letras_do_celular(ctx):
+    import sim, json as J
+    pasta = os.path.join(sim.LETRAS_DIR, 'arquivos')
+    ctx.route('**/__letras__/*', lambda r: r.fulfill(path=os.path.join(pasta, os.path.basename(r.request.url.split('?')[0]).replace('%5B', '[').replace('%5D', ']').replace('%2C', ',')),
+                                                      headers={'content-type': 'font/ttf', 'cache-control': 'max-age=31536000'}))
+    faces = []
+    for fam, arq in LETRAS_CELULAR.items():
+        variavel = '[' in arq
+        faces.append([fam, arq, {'weight': '100 900' if variavel else '400', 'style': 'normal'}])
+        if LETRAS_ITALICO.get(arq): faces.append([fam, LETRAS_ITALICO[arq], {'weight': '100 900' if variavel else '400', 'style': 'italic'}])
+        if LETRAS_NEGRITO.get(arq): faces.append([fam, LETRAS_NEGRITO[arq], {'weight': '700', 'style': 'normal'}])
+    ctx.add_init_script('(' + '''F => { if (!location.protocol.startsWith('http')) return;
+      F.forEach(([fam, arq, d]) => { try { document.fonts.add(new FontFace(fam, 'url(/__letras__/' + encodeURIComponent(arq) + ')', d)); } catch (e) {} }); }''' + ')(' + J.dumps(faces) + ')')
+
+
 class Aparelho:
     """abre(www) → o app rodando; entra(código, quem) → na mesa como quem (ARGUS ou a sessão) e pede a sincronização. self.maos = as mãos."""
     def __init__(self, pw, perfil=None):
@@ -60,6 +85,7 @@ class Aparelho:
             self.b = pw.chromium.launch(**k)
             self.ctx = sim.contexto(self.b, W, H, toque=toque, dpr=DPR, lingua='pt-BR', escuro=True, fuso=aparelhos.FUSO)
         maos.cerca(self.ctx, self.barrados)
+        letras_do_celular(self.ctx)
         self.pg = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
         self.maos = maos.Maos(self.pg)
 
@@ -139,7 +165,7 @@ def faz(A, o):
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
 
 
-def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
+def na_mesa(S, log, para, quem='ARGUS', teste=None, pedidos=None):
     """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
     17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
     regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
@@ -169,7 +195,13 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
                     W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
                     T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log, olho=casa.pc_central('sala', 'olho', quem.lower()))
                 except Exception as e: log('vídeo: não ligou (%s); sigo com a foto' % str(e)[:160])
-            while time.time() < vence and not para.is_set():
+            viva_em = time.time()
+            while not para.is_set():
+                if time.time() - viva_em > 20:   # a mesa NÃO tem prazo (dono 06/12 23:40): quem diz que acabou é a sala
+                    viva_em = time.time()
+                    try: viva = (S.sala() or {}).get('estado') == 'ligada'
+                    except SystemExit: viva = False
+                    if not viva: log('mãos: a mesa acabou (a sala disse)'); break
                 while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
                     o, volta = pedidos.get(); volta.put(faz(A, o))
                     if (o or {}).get('faz') != 'olha': C.mostra(forca=True)

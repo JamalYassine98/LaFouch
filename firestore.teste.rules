@@ -265,14 +265,16 @@ service cloud.firestore {
     }
     // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
-    // a sessão que entrou pela porta: a marca da sala, dentro do prazo, e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho)
+    // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual (o crachá não tem hora: vale enquanto a sala viver — viva()) do login daquela sessão (entrar de novo troca o velho)
     function daSala(c) {
-      return request.auth != null && request.auth.token.get('sala', '') == c && request.auth.token.get('ate', 0) > request.time.toMillis()
+      return request.auth != null && request.auth.token.get('sala', '') == c
         && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
     }
     function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
     function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
-    function fim(d) { return d.criada + duration.value(1, 'h'); }  // 1 h de 'criada' (hora do servidor); 'vence' é só para o TTL
+    // MESA SEM PRAZO (dono 06/12 23:40): a sala acaba 1 h depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') —
+    // a mesma conta de functions/sala.js; 'vence' é só para o TTL
+    function fim(d) { return d.get('ativa', d.criada) + duration.value(1, 'h'); }
     function viva(c) { return fim(sala(c)) > request.time; }
     function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
     function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs

@@ -31,6 +31,11 @@ ok('com ordem e o alvo na tela: toca ("Argus, abre Ajustes")',
    vigia.toque_pedido('Argus, abre Ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, TELA, H) == {'faz': 'toca', 'texto': 'Ajustes'})
 ok('nunca toca no texto de uma fala da conversa (a própria mensagem dele)',
    vigia.toque_pedido('Argus toca aí', {'faz': 'toca', 'texto': "Feito: não achei 'Reunião mesa fechada'"}, TELA, H) is None)
+ok('o botão citado numa fala da conversa continua tocável (06/12 23:25: "Abrindo Ajustes" sem tocar)',
+   vigia.toque_pedido('Argus, aperte o botão ajuste', {'faz': 'toca', 'texto': 'Ajustes'}, TELA, H + [{'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'Pode falar com ele: "Argus, aperte Ajustes".'}]) == {'faz': 'toca', 'texto': 'Ajustes'})
+ok('sem a tela dele, não toca às cegas', vigia.toque_pedido('Argus, abre Ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, [], H) is None)
+ok('trava barrou: ele diz que NÃO tocou e por quê (nunca "Abrindo X" com a mão parada)',
+   vigia.nao_toquei('Argus, abre o Câmbio', {'faz': 'toca', 'texto': 'Câmbio'}, TELA).startswith('Não toquei') and 'Câmbio' in vigia.nao_toquei('Argus, abre o Câmbio', {'faz': 'toca', 'texto': 'Câmbio'}, TELA))
 ok('alvo que não está na tela: não toca', vigia.toque_pedido('Argus, abre o Câmbio', {'faz': 'toca', 'texto': 'Câmbio'}, TELA, H) is None)
 # A CONVERSA NÃO É A TELA
 class S:
@@ -54,7 +59,7 @@ class Sala:
     def mensagens(s): return []
     def fala(s, t): s.falas.append(t)
 import tempfile; LG = []; SL = Sala()
-vigia.vigia(SL, tempfile.mkdtemp(), LG.append, _t.time() + 30, dorme=lambda x: None, maos=False, abertura=None)
+vigia.vigia(SL, tempfile.mkdtemp(), LG.append, dorme=lambda x: None, maos=False, abertura=None)
 ok('a internet pisca: ele anota e continua na mesa até ela parar', SL.n >= 4 and any('a internet falhou' in x for x in LG) and not any('parou com erro' in x for x in LG))
 # OS OLHOS SÃO OS DELE (20:37): o vigia pergunta ao aparelho dele, pela fila das mãos
 import queue, threading

@@ -92,6 +92,9 @@ def partes(texto, n=500):
     while len(texto) > n:
         corte = max(texto.rfind(x, 0, n) for x in ('. ', '? ', '! ', ': ', '\n'))
         corte = corte + 1 if corte > n // 3 else (texto.rfind(' ', 0, n) if texto.rfind(' ', 0, n) > 0 else n)
+        if texto[:corte].count('```') % 2:   # o corte cairia DENTRO de um bloco ``` (o Copiar quebraria): corta antes do bloco
+            ini = texto.rfind('```', 0, corte)
+            corte = ini if ini > 0 else corte
         saida.append(texto[:corte].strip()); texto = texto[corte:].strip()
     return saida + ([texto] if texto else [])
 

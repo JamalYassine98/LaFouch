@@ -4,10 +4,10 @@
 'use strict';
 const Sala = require('./sala');
 
-// viva = existe, não parou nem terminou, e está dentro de 1 h de 'criada' (a mesma conta das regras)
-const viva = (doc, agora) => !!doc && ['esperando', 'ligada'].includes(doc.estado) && doc.criada + Sala.DURA > agora;
+// viva = a conta única de sala.js (não parou nem terminou, e alguém mexeu nela na última hora)
+const viva = Sala.viva;
 
-// salas: [{ codigo, doc: {estado, criada}|null (null = o documento já sumiu e sobraram as subcoleções),
+// salas: [{ codigo, doc: {estado, criada, ativa?}|null (null = o documento já sumiu e sobraram as subcoleções),
 //           mensagens: [{id, de, t (ms em que foi gravada), dados}], ordens: [{id, dados}], respostas: [id] }]
 // devolve { limpar: [códigos], mensagens: [{id, dados}], ordens: [{id, dados}] } — o que vai para a sala nova
 function plano(agora, nova, salas) {
