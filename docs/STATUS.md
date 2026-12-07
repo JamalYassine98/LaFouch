@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | mesa sem prazo: o app não fecha pelo relógio, sai o 'até HH:MM' | src/nucleo/teste-ao-vivo.js, src/97-reuniao-teste.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 | NUVEM | mesa sem prazo (nuvem) | functions/sala.js, functions/mesa.js, functions/faxina.js, tools/regras-teste.py |
 

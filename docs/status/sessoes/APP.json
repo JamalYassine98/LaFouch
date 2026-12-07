@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "mesa sem prazo: o app não fecha pelo relógio, sai o 'até HH:MM'",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js",
+  "src/97-reuniao-teste.js"
+ ],
  "ultimas": [
   {
    "t": 1796611562.701093,
