@@ -317,6 +317,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 15:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
 - 07/12 13:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
 - 07/12 13:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
 - 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
@@ -336,7 +337,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
 - 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
 - 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
-- 06/12 23:29 — PC: Mesa 977556: Stella religada 22:32, 23:09, 23:20 e 23:28 (mains da ESBOCO); achei o Groq fechado o dia por recusa do minuto (3 pedidos só) e reabri o caderno; achei a trava do toque do Argus (alvo já citado no chat) — ESBOCO consertou em 0c3c8d426
 - 06/12 23:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780
 - 06/12 23:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
 - 06/12 23:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
