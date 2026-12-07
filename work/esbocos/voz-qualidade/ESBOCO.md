@@ -246,3 +246,11 @@ fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natu
   natural é QUALIDADE, não outra pessoa. A régua comparava com UMA
   gravação só (argus.wav); o certo é comparar com a FAMÍLIA de falas aprovadas do robô (agora as 15 do PC, todas "é ele" pelo dono) —
   o tamanho da variação dele vem delas, e a dúvida só fica para o que sai dessa família. A B entra na família como resposta do professor.
+MATÉRIA PRONÚNCIA · PASSO 1 (07/12, medir/pronuncia.py + pronuncia_passo1.py): o "brilho" do "s" no fim da sílaba (o centro do chiado,
+no pedaço alinhado). No Argus "Buenos días.": 5,1 kHz no "buenos" e 4,3 kHz no "días" — o "días" é o mais baixo (o "díaX" do dono).
+Nos nativos NÃO separou: chiadores (carioca/Portugal) mediana ~4,5 kHz × paulistas/espanhol ~5,3 kHz, mas misturados (prova 6 certas,
+3 ERROS, 37 dúvida; medir a 16 kHz — cortado em 8 kHz — era pior ainda e foi trocado pela taxa original). CAUSA: o gabarito é fraco —
+"sou carioca" não quer dizer que TODO "s" dele chia — e um número só (o centro) é pouco. PRÓXIMO (a escola): aprender o "s" × "x/ʃ"
+onde o som é CERTO para qualquer pessoa — "ch"/"x" do português ("chuva", "xícara": sempre ʃ) × o "s" do começo ("sapo": sempre s) —
+o espectro inteiro do pedaço, como o metal; depois ver para que lado cai o "s" do fim de sílaba (controle: o carioca cai mais para ʃ que o
+paulista) e o do Argus.
