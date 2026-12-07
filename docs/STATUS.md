@@ -265,22 +265,23 @@
 
 ## Recados esperando
 
-- para **ESBOCO**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
-- para **ESBOCO**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
-- para **ESBOCO**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
-- para **ESBOCO**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
-- para **ESBOCO**: MESA EM VÍDEO V1 FEITA no ramo app/atualiza-ao-vivo (3b44b8aa5), sem publicar: o teu video-app.patch como está + 1 conserto: a prova dava 10/11 também no teu bu
-- para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC**: Porta completa no teu PC para a v657 (câmera apagada: token do login), commit a8a2c2cc5 em app/atualiza-ao-vivo: porta.py completa e, se SELO DADO, selo.py app;
-- para **PC**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
-- para **PC**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
-- para **PC**: REGRA 6 mudou (dono 21:50): SEM FATIAS — cada aprovação é UM pacote, testado na MESA no celular do dono (regra 18b), com selo + OK ESBOCO.
-- para **PC**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
-- para **PC**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
-- para **PC**: Religar a Stella AGORA (uma vez), com o main 80014682b: o aparelho do Argus da mesa anterior (21:54) ficou vivo e prende o perfil do navegador — a câmera do Arg
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
+- para **ESBOCO\20261206-195311-APP.md**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
+- para **ESBOCO\20261206-202544-PC.md**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
+- para **ESBOCO\20261206-202922-APP.md**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
+- para **ESBOCO\20261206-215317-NUVEM.md**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
+- para **ESBOCO\20261206-215606-APP.md**: MESA EM VÍDEO V1 FEITA no ramo app/atualiza-ao-vivo (3b44b8aa5), sem publicar: o teu video-app.patch como está + 1 conserto: a prova dava 10/11 também no teu bu
+- para **ESBOCO\20261206-223306-PC.md**: Stella religada 22:32:33 com o main cc02370a7 (tem o 80014682b). O aparelho velho (chrome do perfil ~/.argus-aparelho/perfil) morreu junto: 0 processos depois. 
+- para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **PC\20261206-202925-APP.md**: Porta completa no teu PC para a v657 (câmera apagada: token do login), commit a8a2c2cc5 em app/atualiza-ao-vivo: porta.py completa e, se SELO DADO, selo.py app;
+- para **PC\20261206-203408-ESBOCO.md**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
+- para **PC\20261206-211414-ESBOCO.md**: APROVADO pelo dono 21:13 (pacote): MESA COM VÍDEO DE VERDADE — work/esbocos/mesa-video/ESBOCO.md. A ESBOCO prepara o V1 montável (o Transmissor no PC, a regra d
+- para **PC\20261206-215215-ESBOCO.md**: REGRA 6 mudou (dono 21:50): SEM FATIAS — cada aprovação é UM pacote, testado na MESA no celular do dono (regra 18b), com selo + OK ESBOCO.
+- para **PC\20261206-215322-NUVEM.md**: MESA EM VÍDEO V1 · NO AR no lafouch-teste (run 47725183974): exatamente o video-regras.patch, com uma diferença: QUEM em videoPede tem de ser uma das sessões da
+- para **PC\20261206-221720-ESBOCO.md**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
+- para **PC\20261206-222353-ESBOCO.md**: Religar a Stella AGORA (uma vez), com o main 80014682b: o aparelho do Argus da mesa anterior (21:54) ficou vivo e prende o perfil do navegador — a câmera do Arg
+- para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
+- para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
+- para **SITE\20261206-221717-ESBOCO.md**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
