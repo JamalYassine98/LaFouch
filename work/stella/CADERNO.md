@@ -170,6 +170,9 @@ Vistos ao vivo em 05/12 11:24–11:43 (v653): (10) dentro da Stella não há com
 - A Mesa da Stella: o ponto de partida dos seis lugares — elaborar depois.
 
 ## 10. A super limpeza (projeto próprio, depois da Mesa)
+- **QUANDO (dono 07/12 noite):** só DEPOIS de a régua → o gerador → a voz e os ouvidos do Argus → o cérebro → TODOS os outros robôs e os
+  papéis deles ("decidi fazer isso tudo antes da super limpeza, porque é certeza que eles vão vir bugados"). Antes era "o Argus 100%
+  antes dela, como molde" (05/12 14:43); agora são os seis.
 - O que o dono quer: "Toma MUITO cuidado para não excluir semanas de progresso" · "uma pasta limpa somente com o que está aprovado,
   e esse aprovado é substituído" (regra 7) · "assim TUDO funciona direitinho, e todo o lixo vai embora" (11:12).
 - Por que a limpeza costuma tirar o importante: decide-se pelo sinal errado ("alguém aponta?", "é velho?"); o importante (estudos,
