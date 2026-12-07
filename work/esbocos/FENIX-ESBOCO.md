@@ -51,7 +51,10 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
 1. **Escritório do Argus (dono 04:22 "a sala está toda bugada"; "Sim" 04:29 para esboçar):** vistos no celular v667: (3) olhos vazios e
    "Em repouso" com ele trabalhando na Reunião; (4) 8 pontinhos para 3 olhos; (5) "fora do ar" na Mesa da Stella; (6) ao rolar, topo
    "‹ Argus" colado na faixa TESTE. (1) tela encolhe/metade preta e (2) resposta cobre Pendências foram vistos COM O TECLADO ABERTO —
-   conferir de novo (a foto do app não desenha o teclado). (3)(5) = "um Argus só" na tela: o escritório lê outro estado. Esboço montável.
+   conferir de novo (a foto do app não desenha o teclado). CAUSAS (04:40): (4) NÃO é defeito (SA_OLHOS=8 aprovados, carrossel de 3);
+   (5) o app nunca preenche S.stellaPres (ninguém lê presenca/argus/pc do Realtime DB) → Argus sempre "fora do ar"; (3) renderSalaArgus
+   só usa S.argusRodada (rodada de conferência), o trabalho na Reunião não chega. Proposta enviada ao dono (esperando): estado pela
+   presença ("Na Reunião"/"No PC"/"Fora do ar") + olho da vez = a câmera ao vivo dele (a mesma da Reunião). Esboço montável depois do sim.
 2. V3 (esperando o acesso à pasta). 3. Câmera única (sem aprovado). 4. Caixa de conversa: ícone do histórico A/B/C (sem resposta).
 5. Lista dos ~75 aprovados e ficha enxuta do Argus (oferecidas, sem resposta). 6. Pendentes do plano (B3/B4, B5 p4, B6 e2, R2, R3).
 
