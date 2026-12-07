@@ -54,3 +54,6 @@ Max ou do Pro — é eficiência"; "para um conserto o Pro é suficiente; junto 
 3. "Infinito" não existe; "previsível" sim: o plano tem limite de 5 horas e semanal; limite apertando sempre = subir de plano, não gastar
    a reserva. Atender CLIENTES (Lulinet, Laulinet) é sempre pela API (o plano é para o uso do dono).
 4. Ordem do dono: espera a régua e a voz (prioridade); entra junto com as melhorias do cérebro.
+5. DE QUEM É (dono 07/12 noite): "o Argus vai ser o PROGRAMADOR como as sessões, mas o CÉREBRO onde ele pega o plano do Claude, o Groq,
+   o PC e as APIs é da STELLA". A escada, o plano do mês, os créditos, a reserva e as cotas moram no cérebro da Stella (cerebro/escada.py,
+   cerebro/cotas.py) e valem para os 6 robôs; o Argus (e cada robô) só PEDE ao cérebro — nenhum robô tem chave, plano ou cota própria.
