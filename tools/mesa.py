@@ -129,27 +129,47 @@ def aparelho(nome):
 
 
 NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
+OUTROS = {'ARGUS': ('argus',), 'STELLA': ('stella',)}   # os robôs da mesa também são chamados pelo nome (não são sessões; não acordam ninguém aqui)
 def chamados(texto):
-    """as sessões que o dono chamou pelo nome na mensagem ("App, …", "nuvem e site, …"); "todos"/"todo mundo" = todas."""
+    """quem o dono chamou pelo nome na mensagem ("App, …", "nuvem e site, …", "Argus, …"); "todos"/"todo mundo" = todas as sessões."""
     import re, unicodedata
     t = unicodedata.normalize('NFC', (texto or '').lower())
     # quem é CHAMADO é quem abre a frase ("App, …", "Nuvem e site: …", "Escutem todos") — não quem só aparece no meio dela
     # ("se o app reinicia, a mesa fecha" não chama a APP)
-    cab = re.split(r'[,:;\-–—!?.]', t, 1)[0]; pal = re.findall(r'[a-zç]+', cab)
-    p = set(pal[:4])
+    cab = re.split(r'[,:;\-–—!?.]', t, maxsplit=1)[0]; pal = re.findall(r'[a-zç]+', cab)
     if {'todos', 'todas'} & set(pal) or ('todo' in pal and 'mundo' in pal): return set(NOMES)
-    return {k for k, v in NOMES.items() if p & set(v)}
+    dono = {x: k for k, v in list(NOMES.items()) + list(OUTROS.items()) for x in v}
+    while pal and pal[0] in ('oi', 'ola', 'olá', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde'): pal = pal[1:]
+    quem = set()
+    for w in pal:   # os nomes que ABREM a frase ("Nuvem e site: …"); a 1ª palavra que não é nome encerra
+        if w in dono: quem.add(dono[w])
+        elif w != 'e' or not quem: break
+    return quem
+
+
+def para_quem(m, todas):
+    """A CONVERSA DE GRUPO (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo — "é tipo uma conversa de grupo do WhatsApp"):
+    a quem vai esta mensagem do dono, nesta ordem: (1) ela RESPONDE a outra (arrastou o balão) → a sessão daquela mensagem;
+    (2) abre com nome(s) ou "todos" → esses; (3) sem nada → o FIO: quem o dono chamou por último (pelo nome ou arrastando), mesmo que
+    outra sessão tenha falado no meio; depois de um "todos" (ou sem ninguém chamado ainda) → a última voz da mesa antes dela."""
+    r = m.get('responde') or {}
+    if isinstance(r, dict) and str(r.get('sessao', '')).upper() in set(NOMES) | set(OUTROS): return {str(r['sessao']).upper()}
+    ch = chamados(m.get('texto', ''))
+    if ch: return ch
+    antes = [x for x in todas() if x.get('em', '') < m.get('em', '') and x.get('texto')]
+    for x in reversed(antes):   # o fio: a última mensagem do dono que chamou alguém
+        if x.get('de') != 'dono': continue
+        r = x.get('responde') or {}
+        f = {str(r['sessao']).upper()} if isinstance(r, dict) and r.get('sessao') else chamados(x.get('texto', ''))
+        if f and f != set(NOMES): return f
+        if f: break   # "todos" desfaz o fio
+    voz = [x for x in antes if x.get('de') != 'dono']
+    return {(voz[-1].get('sessao') or '').upper()} if voz else set()
 
 
 def e_comigo(m, s, todas):
-    """REGRA DO DONO (07/12 00:53: "eu chamo pelo nome, ou por 'todos'… não faz sentido todo mundo acordar quando estou chamando
-    apenas um"): a mensagem do dono acorda esta sessão só se a chama pelo nome (ou "todos"); sem nome nenhum, ela responde a quem
-    estava falando com ele — a última voz da mesa antes dela. As outras NÃO acordam (nem gastam): quando forem chamadas, leem tudo
-    o que ficou desde a última vez (a marca de leitura delas não anda)."""
-    ch = chamados(m.get('texto', ''))
-    if ch: return s in ch
-    antes = [x for x in todas() if x.get('em', '') < m.get('em', '') and x.get('de') != 'dono' and x.get('texto')]
-    return bool(antes) and (antes[-1].get('sessao') or '').upper() == s
+    """a mensagem do dono acorda esta sessão? (só quem ela chama — os outros não acordam nem gastam; leem tudo quando forem chamados)"""
+    return s in para_quem(m, todas)
 
 
 def dormindo(lista, segundos=45):
@@ -189,7 +209,7 @@ def escuta(nome, segundos=1800):
         except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
         if any(m.get('de') == 'dono' and e_comigo(m, s, S.mensagens) for m in M):
             for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
-            ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} - {s})
+            ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} & set(NOMES) - {s})
             if ch: print('CHAMADOS: %s  (dormindo? → python3 tools/mesa.py dormindo %s)' % (','.join(ch), ','.join(ch)))
             open(marca, 'w').write(max(m['em'] for m in M)); return
         time.sleep(3)

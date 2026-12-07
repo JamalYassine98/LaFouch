@@ -1,0 +1,40 @@
+# PROVA · CONVERSA DE GRUPO na mesa (aprovada pelo dono 07/12 04:16; work/esbocos/conversa-grupo): quem a mensagem do dono acorda
+# (tools/mesa.py para_quem / e_comigo). Casos reais da mesa de 07/12 (a APP e o PC falando no meio roubavam a conversa).
+import os, sys
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, L + '/tools'); import mesa
+ok = 0; casos = []
+def caso(n, c):
+    global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n)
+def M(*xs):
+    out = []
+    for i, x in enumerate(xs):
+        quem, txt = x[0], x[1]; m = {'em': '2026-12-07T04:%02d:00' % i, 'texto': txt}
+        if quem == 'dono': m['de'] = 'dono'
+        else: m['de'] = 'claude'; m['sessao'] = quem
+        if len(x) > 2: m['responde'] = x[2]
+        out.append(m)
+    return out
+def acorda(ms):
+    m = ms[-1]; return {s for s in mesa.SESSOES if mesa.e_comigo(m, s, lambda: ms)}
+
+# o caso de hoje: chamou a ESBOCO, a APP e o PC falaram no meio, o dono segue sem nome → é a ESBOCO
+h = M(('dono', 'Esboço, tenho uma proposta'), ('ESBOCO', 'Pode dizer'), ('APP', 'APP renascida, na mesa.'), ('PC', 'Stella religada'),
+      ('dono', 'concorda comigo que estou falando com você?'))
+caso('sem nome segue com quem o dono chamou (APP e PC no meio não roubam)', acorda(h) == {'ESBOCO'})
+caso('nome na frente chama só ela', acorda(M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('dono', 'App, veja o recado'))) == {'APP'})
+caso('nome no MEIO não chama', acorda(M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('dono', 'se o app reinicia a mesa fecha?'))) == {'ESBOCO'})
+caso('"todos" acorda todas', acorda(M(('dono', 'Todos, fênix'))) == set(mesa.SESSOES))
+t = M(('dono', 'Todos, bom dia'), ('APP', 'bom dia'), ('NUVEM', 'bom dia'), ('dono', 'e o vídeo?'))
+caso('depois de "todos", sem nome → a última voz', acorda(t) == {'NUVEM'})
+caso('"Argus, exercício" não acorda nenhuma sessão', acorda(M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('dono', 'Argus, exercicio'))) == set())
+a = M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('dono', 'Argus, exercicio'), ('ARGUS', 'começando'), ('dono', 'achou?'))
+caso('depois de chamar o Argus, sem nome segue com o Argus (sessões dormem)', acorda(a) == set())
+r = M(('dono', 'Esboço, oi'), ('APP', 'v668 no Teste'), ('ESBOCO', 'oi'), ('dono', 'isso já está no celular?', {'sessao': 'APP', 'em': '2026-12-07T04:01:00'}))
+caso('ARRASTOU o balão da APP → só a APP (mesmo com o fio na ESBOCO)', acorda(r) == {'APP'})
+r2 = r + M(('APP', 'sim'))[:0] + [{'em': '2026-12-07T04:09:00', 'de': 'claude', 'sessao': 'APP', 'texto': 'sim'},
+                                   {'em': '2026-12-07T04:10:00', 'de': 'dono', 'texto': 'ótimo, e o resto?'}]
+caso('depois de responder arrastando, o fio passa a ser a APP', acorda(r2) == {'APP'})
+caso('responde com sessão estranha é ignorado (cai no fio)', acorda(M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('dono', 'e?', {'sessao': 'X<script>'}))) == {'ESBOCO'})
+caso('mesa vazia, sem nome → ninguém', acorda(M(('dono', 'alguém aí?'))) == set())
+print('\n'.join(casos)); print('%d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
