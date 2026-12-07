@@ -1,7 +1,7 @@
 {
- "nome": "5.75.1",
+ "nome": "5.76.0",
  "notas": [
-  "A câmera de cada sessão na Reunião volta a aparecer: ao entrar numa mesa nova, o aparelho usa o login dessa mesa (antes ficava com o da mesa anterior e a imagem não subia)."
+  "Reunião: a câmera de cada sessão e a visita andam em VÍDEO ao vivo (direto do computador dela); sem vídeo, a foto continua de reserva."
  ],
- "build": 657
+ "build": 658
 }
