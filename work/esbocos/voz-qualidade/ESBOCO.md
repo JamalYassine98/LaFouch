@@ -403,3 +403,11 @@ e da F "mais perto do português". A pronúncia precisa da mesma escola da enton
   as pessoas que ELE conheceu (a voz da mãe do dono que o Argus conheceu é memória do Argus; sem gravação, só o aprendido) e como ele
   responde a elas. Como pessoas diferentes: a mesma escola, cada aluno com a sua voz e os seus conhecidos.
 - 1º o ARGUS. Implementar = esboço → aprovação → a sessão de cada área (o app é da APP; a ESBOCO não mexe em src/).
+A ESCOLA COM A CARTILHA 2 (07/12 noite; o gabarito: 245 pedaços — espanhol 184, português 61; cada língua com o seu professor):
+- ESPANHOL: 73% dos pedaços · a MESMA frase dita de 2–3 jeitos (qual é qual): 44 de 55 (80%) · o trio "Hace calor" 6 de 8 · o exercício
+  do Jorge 8 de 10. PORTUGUÊS: 70% dos pedaços · a mesma frase de 2–3 jeitos: 25 de 29 (86%).
+- O que mostra: COMPARAR as versões da mesma frase já funciona (80–86%); julgar um pedaço SOZINHO ainda não (~70%). Para o Argus o
+  comparar é o uso natural (gerar as versões e conferir que soam diferentes e no tipo certo).
+- Os erros do português são frases curtas de leitura ("Tom está lá?", "Você é honesta?" → afirmação): pode ser o leitor que leu sem
+  melodia (o gabarito) — o OUVIDO DO DONO (nativo do português) decide alguns; o que ele corrigir, ajusta-se o gabarito.
+- O Argus: C afirma 0,83 · D pergunta 0,98 · F afirma 0,63 (não exclamação, como o dono ouviu).
