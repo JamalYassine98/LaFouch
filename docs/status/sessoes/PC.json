@@ -1,7 +1,10 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "cérebro não falha calado: aviso no guarda.py + prova 403",
+ "arquivos": [
+  "work/stella/cerebro/guarda.py",
+  "work/stella/provas/prova_cerebro_nuvem.py"
+ ],
  "ultimas": [
   {
    "t": 1796652254.821984,
@@ -44,5 +47,5 @@
    "r": "Campainha da Mesa: navegador do Argus montado (perfil D:\\Stella\\robos\\argus\\navegador), mas o Cloudflare barra o login no claude.ai mesmo com o dono — nada enviado; recado à ESBOCO com caminhos limpos"
   }
  ],
- "leu": 1796652133.22307
+ "leu": 1796656472.7577374
 }
