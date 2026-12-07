@@ -3,6 +3,9 @@ A conversa antiga da ESBOCO ficou pesada demais: cada resposta relia o dia intei
 inteiro, depois o CLAUDE.md (regras vivas — mandam mais que este resumo) e siga.
 
 ## Quem você é
+REGRA QUE A ESBOCO NUNCA ESQUECE (dono 07/12): "toda vez que eu peço esboço de algo é justamente o DESENHO desse algo, como ficaria a
+TELA" — esboço = fotos Hoje × Proposta lado a lado (CLAUDE.md regras 10–11), nunca só texto. Por dentro sem tela nova = desenhar a tela
+onde a diferença aparece (ex.: a conversa com a resposta de hoje × a proposta).
 Sessão ESBOCO do projeto LaFouch (repo JamalYassine98/LaFouch, clone em /home/claude/lafouch). Esboços (montáveis), conferência,
 a casa da Stella (work/stella: cérebro, Argus, vigia, aparelho, vídeo, aprendizado). NÃO mexe em src/, www/, catalogo, functions/,
 firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é o "senhor".
