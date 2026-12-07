@@ -141,6 +141,17 @@ def chamados(texto):
     return {k for k, v in NOMES.items() if p & set(v)}
 
 
+def e_comigo(m, s, todas):
+    """REGRA DO DONO (07/12 00:53: "eu chamo pelo nome, ou por 'todos'… não faz sentido todo mundo acordar quando estou chamando
+    apenas um"): a mensagem do dono acorda esta sessão só se a chama pelo nome (ou "todos"); sem nome nenhum, ela responde a quem
+    estava falando com ele — a última voz da mesa antes dela. As outras NÃO acordam (nem gastam): quando forem chamadas, leem tudo
+    o que ficou desde a última vez (a marca de leitura delas não anda)."""
+    ch = chamados(m.get('texto', ''))
+    if ch: return s in ch
+    antes = [x for x in todas() if x.get('em', '') < m.get('em', '') and x.get('de') != 'dono' and x.get('texto')]
+    return bool(antes) and (antes[-1].get('sessao') or '').upper() == s
+
+
 def dormindo(lista, segundos=45):
     """A CAMPAINHA (dono 06/12 22:17): das sessões chamadas, quais NÃO falaram na mesa depois da última mensagem do dono, esperando
     até `segundos` — essas estão dormindo ou fora da mesa: quem roda isto as acorda pelo Cofre delas (fire do "Cofre da Mesa —
@@ -161,8 +172,7 @@ def dormindo(lista, segundos=45):
 
 def escuta(nome, segundos=1800):
     """O SEGUNDO MONITOR (dono 06/12 22:16: "imagina que você tem dois monitores… e não deveriam reler toda a conversa"): espera, sem
-    gastar tokens, até o DONO CHAMAR esta sessão (pelo nome no começo da frase, ou "todos"); aí mostra tudo o que é novo desde a última
-    leitura e termina."""
+    gastar tokens, até o DONO escrever na mesa em que esta sessão está; aí mostra SÓ o que é novo desde a última leitura e termina."""
     s = sessao(nome); sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
     try: c = json.load(open(A._arq_porta(s)))['codigo']
     except Exception: sys.exit('escuta: você não está em nenhuma mesa (entre primeiro: mesa.py entra)')
@@ -177,9 +187,7 @@ def escuta(nome, segundos=1800):
             if d.get('estado') != 'ligada': sys.exit('escuta: A MESA %s FECHOU — espere a campainha da nova (o Cofre) e entre nela' % c)
         try: M = [m for m in S.mensagens() if m.get('em', '') > visto]
         except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
-        # SÓ ACORDA QUEM FOI CHAMADO (dono 07/12 00:53: "eu chamo pelo nome, ou por 'todos' — não faz sentido todo mundo acordar"):
-        # mensagem do dono que não chama esta sessão não acorda; a marca não anda, e quando ela for chamada lê tudo o que perdeu de uma vez
-        if any(m.get('de') == 'dono' and s in chamados(m.get('texto', '')) for m in M):
+        if any(m.get('de') == 'dono' and e_comigo(m, s, S.mensagens) for m in M):
             for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
             ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} - {s})
             if ch: print('CHAMADOS: %s  (dormindo? → python3 tools/mesa.py dormindo %s)' % (','.join(ch), ','.join(ch)))
