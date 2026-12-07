@@ -147,7 +147,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   robôs: PC dele presente (`presenca/<robô>/pc/on`) → nada (o PC pega). PC ausente → pergunta ao livro das cotas se a mesa inteira cabe
   no mês; marca `stellaMesaNuvem/<código>-<robô>` (create: um trabalho só por sala E robô); escreve `salas/<c>/mensagens/<ROBÔ>-chegando`
   {de:'claude', sessao:'<ROBÔ>', texto:'', pensando:true, em} e liga o trabalho `stella-mesa` (us-central1, conta stella-nuvem) com
-  `[robô, código, vence em s]`. Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
+  `[robô, código]` (sem prazo: o trabalho sai quando a sala acaba; a cota conta a 1ª hora ao ligar). Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
   da sala, sessão = o nome dele) troca o <ROBÔ>-chegando pela 1ª fala. Os seis robôs também são sessões da sala (sala.js SESSOES).
   Lógica em `functions/stellamesa.js`; prova `teste-stellamesa.js`. Apagar coisa velha no teste: publicar-nuvem com o_que=apagar e o alvo
   escrito (funcao:/trabalho:/imagem:), só com o sim do dono.
