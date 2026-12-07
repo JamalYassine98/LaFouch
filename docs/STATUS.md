@@ -213,7 +213,7 @@
 - **argus-nuvem** — Fase B APROVADA 02/12 07:16 — subindo o stella-argus para o Google (Cloud Shell do dono)
 - **argus-porta-app** — SEM SELO · completa · 2026-12-06 16:22 · 7 falha(s) · 246.5 min · commit b5274e0a3 · passou do limite de 30 min
 - **argus-porta-site** — rápida · rapida · 2026-11-30 02:33 · 1 falha(s) · 14.5 min · commit edc625321 · passou do limite de 10 min
-- **argus-recepcao** — esboço pronto — esperando o dono
+- **argus-recepcao** — IMPLEMENTAR — APROVADO 22:34; R1 em andamento (ESBOCO, por dentro)
 - **argus-regras-20-21** — APROVADO e feito 26/11 06:23
 - **argus-repartido** — SUPERADO pelo Argus novo (Fase A aprovada 02/12 00:59; Fase B aprovada 02/12 07:16)
 - **argus-retratos-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (retrato = hoje) e o Início (= esboço) o ESBOCO grava em seguida
