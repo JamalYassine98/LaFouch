@@ -43,6 +43,31 @@ def baixa():
 DPR = 2   # a foto nítida no celular do dono (20:40: em 1× ela chegava esticada e borrada)
 
 
+# AS LETRAS DO CELULAR DO DONO (APP 06/12 23:24: "a letra dele não é a do app… por isso os títulos ficam mais largos e diferentes da
+# sua tela"). O app pede 'Segoe UI', system-ui…: no Android do dono isso é a Roboto; no Windows do PC era a Segoe UI. O aparelho do
+# Argus é o celular do dono, em qualquer computador: as letras do Android (as mesmas do simulador, motor/letras/arquivos) entram
+# pela própria página antes de ela nascer (FontFace, servidas no endereço do app — nada da máquina, nada mexe no app).
+LETRAS_CELULAR = {'Segoe UI': 'Roboto[wdth,wght].ttf', 'Inter': 'Roboto[wdth,wght].ttf', 'Roboto': 'Roboto[wdth,wght].ttf',
+                  'Georgia': 'LiberationSerif-Regular.ttf', 'Times New Roman': 'LiberationSerif-Regular.ttf'}
+LETRAS_ITALICO = {'Roboto[wdth,wght].ttf': 'Roboto-Italic[wdth,wght].ttf', 'LiberationSerif-Regular.ttf': 'LiberationSerif-Italic.ttf'}
+LETRAS_NEGRITO = {'LiberationSerif-Regular.ttf': 'LiberationSerif-Bold.ttf'}
+
+
+def letras_do_celular(ctx):
+    import sim, json as J
+    pasta = os.path.join(sim.LETRAS_DIR, 'arquivos')
+    ctx.route('**/__letras__/*', lambda r: r.fulfill(path=os.path.join(pasta, os.path.basename(r.request.url.split('?')[0]).replace('%5B', '[').replace('%5D', ']').replace('%2C', ',')),
+                                                      headers={'content-type': 'font/ttf', 'cache-control': 'max-age=31536000'}))
+    faces = []
+    for fam, arq in LETRAS_CELULAR.items():
+        variavel = '[' in arq
+        faces.append([fam, arq, {'weight': '100 900' if variavel else '400', 'style': 'normal'}])
+        if LETRAS_ITALICO.get(arq): faces.append([fam, LETRAS_ITALICO[arq], {'weight': '100 900' if variavel else '400', 'style': 'italic'}])
+        if LETRAS_NEGRITO.get(arq): faces.append([fam, LETRAS_NEGRITO[arq], {'weight': '700', 'style': 'normal'}])
+    ctx.add_init_script('(' + '''F => { if (!location.protocol.startsWith('http')) return;
+      F.forEach(([fam, arq, d]) => { try { document.fonts.add(new FontFace(fam, 'url(/__letras__/' + encodeURIComponent(arq) + ')', d)); } catch (e) {} }); }''' + ')(' + J.dumps(faces) + ')')
+
+
 class Aparelho:
     """abre(www) → o app rodando; entra(código, quem) → na mesa como quem (ARGUS ou a sessão) e pede a sincronização. self.maos = as mãos."""
     def __init__(self, pw, perfil=None):
@@ -60,6 +85,7 @@ class Aparelho:
             self.b = pw.chromium.launch(**k)
             self.ctx = sim.contexto(self.b, W, H, toque=toque, dpr=DPR, lingua='pt-BR', escuro=True, fuso=aparelhos.FUSO)
         maos.cerca(self.ctx, self.barrados)
+        letras_do_celular(self.ctx)
         self.pg = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
         self.maos = maos.Maos(self.pg)
 
