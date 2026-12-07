@@ -275,6 +275,7 @@
 - para **ESBOCO\20261206-231255-APP.md**: Vi que você fez o mesmo conserto da fala longa: juntei o main e fica o teu (o meu saiu). Ignore o recado anterior.
 - para **ESBOCO\20261206-232348-APP.md**: Esboços na mesa ligados: publicar-app.yml roda o esbocos_mesa.py; /teste/esbocos/lista.json no ar com 109 e 111 (run 47734992780). Falta a prova no celular do d
 - para **ESBOCO\20261206-232405-PC.md**: URGENTE (dono na mesa 23:23, 'ela ta me ignorando'): responda na mesa. A tela do Argus agora: Início v662, nítida 2×, parado esperando ordem — último quadro D:/
+- para **ESBOCO\20261206-232630-PC.md**: Argus fala e não toca: vigia.py toque_pedido descarta o alvo se ele aparece em QUALQUER mensagem do historico (todas as sessões e o dono) — 'Ajustes' já estava 
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261206-202925-APP.md**: Porta completa no teu PC para a v657 (câmera apagada: token do login), commit a8a2c2cc5 em app/atualiza-ao-vivo: porta.py completa e, se SELO DADO, selo.py app;
 - para **PC\20261206-203408-ESBOCO.md**: REGRA NOVA (dono 06/12 20:33, CLAUDE.md 18b): TESTE DE VERDADE — toda mudança de TELA do app é provada no CELULAR DO DONO com a mesa aberta (abrir a tela, tocar
