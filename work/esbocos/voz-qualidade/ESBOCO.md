@@ -293,3 +293,13 @@ turma do espanhol ou à do português?") acerta mais (sem: 13 de 20 → portugu�
 também 10b e 11; 9b e 10 "espanhol". Pista, não prova (o controle 2 não passou). PRÓXIMO (a escola, sem regra): (1) o ouvido certo
 para pronúncia — a camada de dentro do OUVIDO DE SONS (treinado para dizer o SOM, não quem fala), no lugar do ouvido do sotaque;
 (2) turmas maiores (centenas de nativos por palavra) e mais palavras escritas igual nas duas línguas para o controle.
+ENTONAÇÃO PELA CARTILHA (07/12 noite, medir/cartilha_escola.py; a cartilha do PC cortada em 102 frases do professor):
+- DIAGNÓSTICO: o ouvido do Common Voice ouvindo o PROFESSOR acertou 28 de 102 (abaixo do acaso; chamava toda frase curta de "exclamação")
+  — o dono estava certo: o livro era o problema.
+- O professor LIMPOU o Common Voice (ficaram 3.312 de 9.362) e a régua estudou o livro limpo. PROVA nas aulas nunca ouvidas
+  ("¿Eres Javier?"/"Eres Javier.", Clark, Angelines, "Hace calor" × 3): 3 de 9 — e errando COM CERTEZA. REPROVADO.
+- CAUSA (a metodologia do "sh", passo 2 esquecido): a melodia foi dada ESTICADA na frase inteira, e não NO LUGAR CERTO (a última sílaba
+  forte até o fim, onde a pergunta e a afirmação se separam — o par "¿Eres Javier?"/"Eres Javier." só difere ali). E 93 frases do
+  professor (muitas de diálogo, várias vozes) é pouco para aprender sozinho.
+- PRÓXIMO: o mesmo estudo com a melodia NO LUGAR CERTO (da sílaba forte ao fim, medida em relação ao tom da própria sílaba forte, com a
+  hora que o ouvido de sons dá) e o PAR da mesma pessoa (a cartilha tem a mesma frase dita de 2–3 jeitos): comparar as versões entre si.
