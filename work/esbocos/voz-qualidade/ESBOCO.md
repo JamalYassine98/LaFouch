@@ -178,3 +178,24 @@ PASSO 2 (07/12, medir/entonacao_passo2.py + entonacao.py: a sílaba forte pela r
   achada (o alinhamento). Ainda não é o "perfeito" do "sh": o senhor ouve as 2 perguntas que "não sobem" e as 2 afirmações que "sobem"
   — se quem leu leu assim, o erro é do gabarito; se não, é do medidor.
 - Obs.: a escolha nova das falas trocou algumas pessoas (não são exatamente as 20 do passo 1).
+
+## A ESCOLA DA VOZ — APROVADA pelo dono 07/12 ("Aprovado, continue") — substitui a divisão em "partes 1–4" da régua
+A régua da Stella é UMA escola; cada problema da voz é uma MATÉRIA, e toda matéria usa a MESMA metodologia que acertou o sotaque
+(dono: "é só aplicar a mesma metodologia para essas matérias"): (1) estudar nativos, sem regra · (2) uma pista física medida no lugar
+certo · (3) um controle que prova que o ouvido não inventa · (4) prova em quem ela nunca ouviu, gabarito escondido, "dúvida" sem certeza
+· (5) o ouvido do dono por último — o erro vira a causa e o conserto; a correção dele vira gabarito para sempre. Só entra em uso a
+matéria que passou na prova; daí ela ensina o gerador (refaz · grafia de leitura · treino curto, plano D). O que ela aprende é da Stella
+(os 6 robôs); a voz é de cada robô. Mora onde já existe (ferramentas/voz/regua), nada de nome novo.
+AS MATÉRIAS e a ORDEM aprovada (com as peças que JÁ existem — nada se refaz em dobro):
+ 1 IDENTIDADE (nova): o Argus soa sempre o Argus, cada robô a sua voz — o timbre de cada fala × a voz aprovada (casa.robo_voz).
+ 1 SOM LIMPO e SOAR HUMANO: sem metal, chiado, estalo, corte, respiro falso; melodia viva. Peças: natural.py (UTMOS), o porteiro NISQA,
+   medidas.py (o robótico), ouvido.py (aprende do banco de erros).
+ 2 PRONÚNCIA de cada palavra: sons difíceis → palavras da loja → frases; o som esperado × o ouvido, letra por letra (o alinhamento do
+   "sh", sheismo_exame.alinha). Peças: sons.py, os dicionários, as grafias de leitura. Erros do dono 06/12: "está"→"exta", "já sei a causa".
+ 3 ENTONAÇÃO: as séries (sim/não × afirma → exclama → pergunta com palavra → "fica no ar" → melodia PY × porteño); a pergunta pode subir
+   ou DESCER (o dono ouviu). Peças: medir/entonacao.py (tom limpo, sílaba forte, fim da fala) — e regua_forte.py tem OUTRA sílaba
+   forte (Whisper + Kokoro): ao montar a matéria, fica UMA só (regra 12c).
+ 3 RITMO e PAUSAS: respirar na vírgula/ponto, velocidade e alongamento na faixa dos nativos, a emenda das frases-modelo sem degrau.
+   Peça: ritmo.py.
+ 4 SOTAQUE regional do Brasil (neutro × carioca/caipira/nordestino) pelas pistas do mesmo tipo do "sh": o "s" chiado no fim da sílaba,
+   o "r" caipira, o "ti/di" sem o "tchi/dji", as vogais. O sotaque frase inteira (BR × PT) e o do Argus (PY × rio da Prata) já passaram.
