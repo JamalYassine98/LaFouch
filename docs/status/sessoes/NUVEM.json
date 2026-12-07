@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796657650.6902707,
+   "r": "Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui)."
+  },
+  {
    "t": 1796649838.4119709,
    "r": "Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas."
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796566683.0901732,
    "r": "stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem"
-  },
-  {
-   "t": 1796561222.477985,
-   "r": "Argus nuvem do main consertado (caminhos do lugar novo) e nuvem/b8 junto ao main — run 47649516741 verde; uso da stella-nuvem pela github-publica depende de 1 comando do dono"
   }
  ],
  "leu": 1796620054.6069057
