@@ -358,3 +358,11 @@ a regra tirada do professor (a subida DENTRO da última palavra: +10,5 st).
   AFIRMAÇÕES da 1, 2 e 3 também deram "pergunta no fim" (alarme falso em 3 de 4) e a 4 ("¿vivirías?", uma palavra só) não tem com o
   que comparar. Ainda NÃO passou: ela acha a pergunta onde ela está, mas também acha onde não está.
 - O Argus: D 2,21 · E 0,78 · F 0,63 · C 0,42 — o E (que o dono ouviu como afirmação) passou do meio: mais um alarme falso.
+ELA ESTUDA O GABARITO (07/12 noite; o gabarito é DADO e se ajusta: work/esbocos/voz-qualidade/gabarito_entonacao.json — por pedaço;
+medir/estuda_gabarito.py). Pequeno, como o dono pediu: 24 frases, 28 pedaços (o professor, as 4 pessoas, as 4 falas que o dono julgou,
+o E do Argus). PROVA (cada frase tirada do estudo): 23 de 28 (82%). Acertou o que antes errava: "vosotros no hubierais" = afirma e
+"partido" = pergunta (o pedaço, como o dono ouviu); as afirmações das pessoas sem alarme falso (só 1). Errou: "¿Eres Javier?", 1 afirmação
+("Participa con relatos…"), as 2 perguntas que DESCEM (só 2 no gabarito: tirando uma, sobra 1 para aprender) e o E do Argus. Sem
+medida: "Eres Javier." e "vale". O ARGUS às cegas: C afirma 0,72 · D pergunta 0,82 · F afirma 0,50 / pergunta 0,41 (não exclamação, como
+o dono ouviu) · "¿Dónde está el Argus?" afirma 0,67. PRÓXIMO (dono: "depois aumenta"): mais pedaços no gabarito — perguntas que
+descem, bons professores do livro (os 17), afirmações que sobem antes de vírgula — e ela estuda de novo.

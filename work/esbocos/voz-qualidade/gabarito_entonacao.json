@@ -1,0 +1,31 @@
+{
+ "_leia": "O GABARITO DA ENTONAÇÃO (dono 07/12 noite: 'você não precisa corrigir, é só ajustar o gabarito, assim ela aprende de novo'). A resposta certa POR PEDAÇO ('às vezes não é a frase inteira que mantém a mesma entonação'). Errou? Ajusta-se AQUI e ela estuda de novo — ninguém mexe nela. Fontes: o professor (cartilha), os bons professores do livro e o OUVIDO DO DONO. Começo pequeno (dono: 'comece com pequenas frases, depois aumenta').",
+ "tipos": ["afirma", "pergunta", "exclama"],
+ "itens": [
+  {"fonte": "professor", "audio": "cartilha:21", "frase": "¿Eres Javier?", "pedacos": [["eres javier", "pergunta"]]},
+  {"fonte": "professor", "audio": "cartilha:22", "frase": "Eres Javier.", "pedacos": [["eres javier", "afirma"]]},
+  {"fonte": "professor", "audio": "cartilha:23", "frase": "Es el señor Clark.", "pedacos": [["es el señor clark", "afirma"]]},
+  {"fonte": "professor", "audio": "cartilha:24", "frase": "¿Es el señor Clark?", "pedacos": [["es el señor clark", "pergunta"]]},
+  {"fonte": "professor", "audio": "cartilha:25", "frase": "¿Es Angelines Segarra?", "pedacos": [["es angelines segarra", "pergunta"]]},
+  {"fonte": "professor", "audio": "cartilha:26", "frase": "Es Angelines Segarra.", "pedacos": [["es angelines segarra", "afirma"]]},
+  {"fonte": "professor", "audio": "cartilha:27:1", "frase": "Hace calor.", "pedacos": [["hace calor", "afirma"]]},
+  {"fonte": "professor", "audio": "cartilha:27:2", "frase": "Hace calor.", "pedacos": [["hace calor", "afirma"]]},
+  {"fonte": "professor", "audio": "cartilha:27:4", "frase": "¿Hace calor?", "pedacos": [["hace calor", "pergunta"]]},
+  {"fonte": "professor", "audio": "cartilha:27:5", "frase": "¿Hace calor?", "pedacos": [["hace calor", "pergunta"]]},
+  {"fonte": "professor", "audio": "cartilha:27:7", "frase": "¡Hace calor!", "pedacos": [["hace calor", "exclama"]]},
+  {"fonte": "professor", "audio": "cartilha:27:8", "frase": "¡Hace calor!", "pedacos": [["hace calor", "exclama"]]},
+  {"fonte": "dono", "nota": "dono: 'ela afirma do início, e só quando fala PARTIDO é onde vem a pergunta'", "audio": "cv:common_voice_es_33844933.mp3", "frase": "¿vosotros no hubierais partido?", "pedacos": [["vosotros no hubierais", "afirma"], ["partido", "pergunta"]]},
+  {"fonte": "dono", "audio": "cv:common_voice_es_33806209.mp3", "frase": "Participa con relatos y reseñas en varios números.", "pedacos": [["participa con relatos y reseñas en varios números", "afirma"]]},
+  {"fonte": "dono", "nota": "a régua e o dono: bom professor", "audio": "cv:common_voice_es_18709030.mp3", "frase": "¿ encima se pone finolis?", "pedacos": [["encima se pone finolis", "pergunta"]]},
+  {"fonte": "dono", "audio": "cv:common_voice_es_18709006.mp3", "frase": "Es joven, pero ya tiene mucha experiencia.", "pedacos": [["es joven", "afirma"], ["pero ya tiene mucha experiencia", "afirma"]]},
+  {"fonte": "dono", "nota": "dono: 'só na parte do ¿VALE? vem a intenção de pergunta'", "audio": "cv:common_voice_es_34013409.mp3", "frase": "yo no quiero salir con Ainhoa, no me gusta, ¿ vale?", "pedacos": [["yo no quiero salir con ainhoa", "afirma"], ["no me gusta", "afirma"], ["vale", "pergunta"]]},
+  {"fonte": "dono", "audio": "cv:common_voice_es_34012459.mp3", "frase": "Entre ellos están la aceituna y el aceite de olivo.", "pedacos": [["entre ellos están la aceituna y el aceite de olivo", "afirma"]]},
+  {"fonte": "dono", "nota": "a régua e o dono: bom professor", "audio": "cv:common_voice_es_30600901.mp3", "frase": "¿vivirías?", "pedacos": [["vivirías", "pergunta"]]},
+  {"fonte": "dono", "audio": "cv:common_voice_es_25006251.mp3", "frase": "Con el Athletic Club, se proclamó campeón del Campeonato Regional de Vizcaya.", "pedacos": [["con el athletic club", "afirma"], ["se proclamó campeón del campeonato regional de vizcaya", "afirma"]]},
+  {"fonte": "dono", "nota": "dono: perguntas que DESCEM ('alguns descem como 1 e 2')", "audio": "cv:common_voice_es_28678880.mp3", "frase": "¿ellas no habrán bebido?", "pedacos": [["ellas no habrán bebido", "pergunta"]]},
+  {"fonte": "dono", "nota": "dono: pergunta que DESCE", "audio": "cv:common_voice_es_18330899.mp3", "frase": "¿Me podrías decir las respuestas del test?", "pedacos": [["me podrías decir las respuestas del test", "pergunta"]]},
+  {"fonte": "dono", "nota": "dono: 'não sobe' (o medidor dizia que subia)", "audio": "acervo:common_voice_es_28660637.mp3", "frase": "Nuri as-Said llegó a ser el Premier de la Unión Árabe.", "pedacos": [["nuri as said llegó a ser el premier de la unión árabe", "afirma"]]},
+  {"fonte": "dono", "nota": "dono: 'não sobe'", "audio": "cv:common_voice_es_18673746.mp3", "frase": "volví la cabeza y halléme con la Niña Chole.", "pedacos": [["volví la cabeza y halléme con la niña chole", "afirma"]]},
+  {"fonte": "dono", "nota": "dono: o E do Argus 'soa como afirmação' (escrito como pergunta)", "audio": "argus:10b", "frase": "¿Buenos días?", "pedacos": [["buenos días", "afirma"]]}
+ ]
+}

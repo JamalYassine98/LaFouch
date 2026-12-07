@@ -89,3 +89,20 @@ def nucleo(frase, a, sr=16000):
     for i in alvo:   # a 1ª vogal do núcleo que o ouvido achou (ele pode juntar "ie" num "eː" só)
         if i in par: return H[par[i]][1], acaba
     return None, acaba
+
+
+def palavras_tempo(frase, a):
+    """[(palavra, início, fim, início da vogal forte, fim dela)] pela hora que o ouvido de sons dá a cada som"""
+    ws = sx.palavras(frase); E = sx.esperados(frase); H = horas(a); par = dict(sx.alinha(E, [s for s, _ in H])); fim_fala = H[-1][1] + 0.12 if H else len(a) / 16000
+    out, i = [], 0
+    for w in ws:
+        S = sx.sons(w); idx = [k for k in range(i, i + len(S)) if k in par]
+        if idx:
+            t0 = H[par[idx[0]]][1]; nxt = next((H[par[k]][1] for k in range(i + len(S), len(E)) if k in par), fim_fala)
+            n, forte = silaba_forte(w); vog = [k for k in range(i, i + len(S)) if S[k - i] in 'aeiou' and k in par]
+            v0 = H[par[vog[min(forte, len(vog) - 1)]]][1] if vog and forte >= 0 else t0
+            pj = par[vog[min(forte, len(vog) - 1)]] if vog and forte >= 0 else None
+            v1 = H[pj + 1][1] if pj is not None and pj + 1 < len(H) else nxt
+            out.append((w, t0, nxt, v0, v1))
+        i += len(S)
+    return out
