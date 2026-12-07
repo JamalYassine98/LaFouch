@@ -65,9 +65,29 @@ def _guarda_copia(arq, linhas, por_mandar):
     elif os.path.exists(arq + '.por-mandar'): os.remove(arq + '.por-mandar')
 
 
+def _motivo(e):   # o porquê, sem o conteúdo nem o crachá: o código HTTP e a mensagem da nuvem, ou o erro da rede
+    if isinstance(e, urllib.error.HTTPError):
+        try: m = (json.loads(e.read() or b'{}').get('error') or {}).get('message', '')
+        except Exception: m = ''
+        return 'HTTP %d %s' % (e.code, (m or e.reason or '')[:160])
+    if isinstance(e, urllib.error.URLError): return 'rede: %s' % str(e.reason)[:160]
+    return '%s: %s' % (type(e).__name__, str(e)[:160])
+
+
+def _avisa(o_que, col, doc, arq, e):
+    """O CÉREBRO NUNCA FALHA CALADO (dono 07/12 11:23): todo erro com a nuvem fica escrito no registro do corpo onde ele está — a pasta
+    da cópia é <caixa>/<parte>/<arquivo>, o registro é <caixa>/sala/vigia.log (no PC: a central; na nuvem: o trabalho; numa prova: a
+    caixa dela). Só a coleção, o documento e o motivo."""
+    try:
+        reg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(arq))), 'sala', 'vigia.log'); os.makedirs(os.path.dirname(reg), exist_ok=True)
+        open(reg, 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + 'cérebro: não %s %s/%s na nuvem (%s) — sigo com a cópia%s\n'
+                                               % (o_que, col, doc, _motivo(e), ', fica por mandar' if o_que == 'mandou' else ''))
+    except Exception: pass
+
+
 def _manda(col, doc, linhas, arq=''):
     try: return bool(_nuvem(arq).grava(col, doc, linhas[-MAX:]))
-    except Exception: return False   # sem internet ou a nuvem recusou: fica "por mandar" na cópia (a Stella enfraquece, não perde)
+    except Exception as e: _avisa('mandou', col, doc, arq, e); return False   # fica "por mandar" na cópia (a Stella enfraquece, não perde)
 
 
 def le(col, doc, arq):
@@ -79,7 +99,7 @@ def le(col, doc, arq):
         if _manda(col, doc, copia, arq): _guarda_copia(arq, copia, False)
         _VISTO[k] = (time.time(), copia); return list(copia)
     try: L = _nuvem(arq).le(col, doc)
-    except Exception: L = None
+    except Exception as e: _avisa('leu', col, doc, arq, e); L = None
     if L is None: _VISTO[k] = (time.time(), copia or []); return copia or []   # sem a nuvem: a cópia (e não insiste a cada leitura)
     if L is NAO_EXISTE:                                                # a primeira vez: o que estava no arquivo sobe
         L = copia or []

@@ -1,6 +1,7 @@
 # PROVA · O CÉREBRO DA STELLA MORA NA NUVEM (dono 07/12 04:47–05:04; cerebro/guarda.py). Uma nuvem de mentira, dois corpos (o PC e a
 # nuvem, cada um com a sua cópia): o que um aprende e lembra o outro sabe; sem internet nada se perde; a primeira vez o arquivo antigo
-# sobe; o que o dono apagou não volta; uma caixa de prova nunca fala com a nuvem de verdade.
+# sobe; o que o dono apagou não volta; a nuvem que recusa (403) fica escrita no registro e nada se perde; uma caixa de prova nunca
+# fala com a nuvem de verdade.
 import os, sys, tempfile, importlib
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central']
@@ -48,6 +49,23 @@ caso('a primeira vez, o que estava no disco do PC sobe para a nuvem', N2.docs.ge
 # 4 · o que o dono apagou não volta
 aprende._grava('casos.jsonl', []); guarda._VISTO.clear()
 caso('o que foi apagado não volta da cópia velha', aprende._le('casos.jsonl') == [] and N2.docs[('stellaAprendizado', 'casos')] == [])
+# 6 · a nuvem RECUSA (403): o erro fica no registro e nada se perde (dono 07/12 11:23: "o cérebro não pode falhar calado")
+import io, json, urllib.error
+class NuvemRecusa:
+    def _nao(s): return urllib.error.HTTPError('https://firestore', 403, 'Forbidden', {}, io.BytesIO(json.dumps({'error': {'message': 'Missing or insufficient permissions.'}}).encode()))
+    def le(s, col, doc): raise s._nao()
+    def grava(s, col, doc, linhas): raise s._nao()
+RE = tempfile.mkdtemp(); guarda.NUVEM = NuvemRecusa(); corpo(RE)
+aprende._grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'segredo da lição'}])
+arq = os.path.join(RE, 'aprendizado', 'licoes.jsonl'); reg = os.path.join(RE, 'sala', 'vigia.log')
+txt = open(reg, encoding='utf-8').read() if os.path.exists(reg) else ''
+caso('a recusa ao mandar fica no registro, com a coleção, o documento e o motivo da nuvem',
+     'não mandou stellaAprendizado/licoes' in txt and 'HTTP 403' in txt and 'insufficient permissions' in txt, txt)
+caso('o registro nunca leva o conteúdo', 'segredo' not in txt, txt)
+caso('e a cópia fica "por mandar" (nada se perde)', os.path.exists(arq + '.por-mandar') and 'segredo' in open(arq, encoding='utf-8').read())
+os.remove(arq + '.por-mandar'); guarda._VISTO.clear(); aprende._le('licoes.jsonl')
+txt = open(reg, encoding='utf-8').read()
+caso('a recusa ao ler também fica no registro (e a Stella segue com a cópia)', 'não leu stellaAprendizado/licoes' in txt and 'HTTP 403' in txt, txt)
 # 5 · prova nunca escreve na nuvem de verdade
 guarda.NUVEM = None
 caso('uma caixa de prova (fora do cérebro de verdade) não fala com a nuvem', isinstance(guarda._nuvem(os.path.join(PC, 'x.jsonl')), guarda.SoCopia))
