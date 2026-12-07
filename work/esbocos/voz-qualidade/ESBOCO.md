@@ -204,3 +204,7 @@ separa — a mesma pessoa se parece 0,62 (mediana), pessoas diferentes 0,08. Na 
 (85% respondidas, 15% dúvida); o cruzamento dá 4,2% de erro dos dois lados. A maior parte do erro vem do GABARITO: contas do Common
 Voice com MAIS DE UMA VOZ (pt 39ab5350: as falas 1 e 4 se parecem 0,69, as 2 e 3 0,72, e entre elas ~0) — como o "Rioplatense" que
 juntava 3 países. O ouvido do dono decide se são 2 pessoas; se forem, essas contas saem do gabarito e a prova roda de novo.
+- O OUVIDO DO DONO (07/12): "são duas pessoas" (pt 39ab5350). Virou regra (duas_vozes: as 4 falas se dividem em 2 + 2 parecidas por
+  dentro ≥ 0,5 e diferentes entre si ≤ 0,2) e saiu do gabarito. Prova de novo: pessoas diferentes 80,6% respondidas com 0 erro;
+  a mesma pessoa 66,7% respondidas, 0,8% erro (2 pares); cruzamento 4,2% → 3,0–3,3%. Sobram 3 contas que não se parecem consigo
+  mesmas sem dar 2 + 2 (es 5379aa78, pt 5319e4ca, pt 7b6a772c): microfone/ruído diferente ou 3 vozes — o ouvido do dono decide.

@@ -3,7 +3,7 @@
 # speechbrain — treinado para dizer QUEM fala, não a língua). Controle: duas falas da MESMA pessoa têm de se parecer; de pessoas
 # DIFERENTES, não. Prova: o corte é escolhido com metade das pessoas e examinado na outra metade (quem ela nunca viu), com "dúvida"
 # entre os dois cortes. Depois (passo 2): as tomadas do Argus × a voz aprovada dele, e o ouvido do dono ("esse não é o Argus").
-#   python3 identidade_passo1.py [acervo=/tmp/cv22/acervo] [pessoas por língua=40]
+#   python3 identidade_passo1.py [acervo=/tmp/cv22/acervo] [pessoas por língua=40] [--refaz]
 import csv, os, sys, random, collections, itertools
 import numpy as np, torch, librosa
 csv.field_size_limit(10 ** 8)
@@ -20,14 +20,36 @@ def timbre(arq):
     return e / np.linalg.norm(e)
 
 
+GUARDA = '/tmp/cv22/timbres.npz'
 random.seed(5); E = {}
-for lg in ('es', 'pt'):
-    por = collections.defaultdict(list)
-    for r in csv.reader(open(os.path.join(AC, lg + '.tsv'), encoding='utf-8'), delimiter='\t'): por[r[0]].append(r[1])
-    gente = random.sample([c for c, v in por.items() if len(v) >= 4], N)
-    for c in gente: E[(lg, c)] = [timbre(os.path.join(AC, lg, 'clips', p)) for p in random.sample(por[c], 4)]
-    print(lg, 'pronto', flush=True)
-np.savez('/tmp/cv22/timbres.npz', **{'%s|%s|%d' % (k[0], k[1], i): e for k, v in E.items() for i, e in enumerate(v)})
+if os.path.exists(GUARDA) and '--refaz' not in sys.argv:   # as impressões já tiradas (o modelo não precisa rodar de novo)
+    d = np.load(GUARDA)
+    for k in d.files:
+        lg, c, i = k.split('|'); E.setdefault((lg, c), []).append(d[k])
+else:
+    for lg in ('es', 'pt'):
+        por = collections.defaultdict(list)
+        for r in csv.reader(open(os.path.join(AC, lg + '.tsv'), encoding='utf-8'), delimiter='\t'): por[r[0]].append(r[1])
+        gente = random.sample([c for c, v in por.items() if len(v) >= 4], N)
+        for c in gente: E[(lg, c)] = [timbre(os.path.join(AC, lg, 'clips', p)) for p in random.sample(por[c], 4)]
+        print(lg, 'pronto', flush=True)
+    np.savez(GUARDA, **{'%s|%s|%d' % (k[0], k[1], i): e for k, v in E.items() for i, e in enumerate(v)})
+
+
+def duas_vozes(es):
+    """a conta tem DUAS pessoas? (o ouvido do dono 07/12: "são duas pessoas" na pt 39ab5350) — as 4 falas se dividem em 2 + 2 que se
+    parecem por dentro (≥ 0,5) e não se parecem entre si (≤ 0,2)"""
+    for g in ((0, 1), (0, 2), (0, 3)):
+        h = tuple(i for i in range(4) if i not in g)
+        dentro = min(float(es[g[0]] @ es[g[1]]), float(es[h[0]] @ es[h[1]]))
+        fora = max(float(es[i] @ es[j]) for i in g for j in h)
+        if dentro >= 0.5 and fora <= 0.2: return True
+    return False
+
+
+tiradas = [k for k in E if duas_vozes(E[k])]
+print('contas com DUAS vozes (saem do gabarito):', ', '.join('%s %s' % (k[0], k[1][:8]) for k in tiradas) or 'nenhuma')
+for k in tiradas: del E[k]
 
 
 def pares(quem):
