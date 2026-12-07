@@ -1,11 +1,12 @@
 # Caderno da Stella
 
-Um documento só, sempre a última versão (regra 7). Reorganizado em 05/12 17:4x (o de antes está no ramo
-backup-2026-12-05-antes-caderno); o histórico de cada decisão está na MEMORIA-PROJETO (04/12 e 05/12). Desenho para o dono: artefato
+Um documento só, sempre a última versão (regra 7). Reorganizado em 05/12 17:4x e atualizado em 07/12 noite (os de antes estão nos ramos
+backup-2026-12-05-antes-caderno e backup-2026-12-07-antes-caderno); o histórico de cada decisão está na MEMORIA-PROJETO. Desenho para o dono: artefato
 "Colmeia Stella: o sistema que aprende" (https://claude.ai/artifact/Ci3ZTSFxDEPFdkYpcig2v1).
 
-**Onde estamos (05/12 17:40):** a Stella essencial está pronta (passos 1–3). Agora: **A MESA** (§5) — a ferramenta com que se faz
-todo o resto. Depois: as melhorias do Argus que sobrarem, o vazamento, o cérebro aprendendo.
+**Onde estamos (07/12 noite):** quase tudo o que este caderno propunha em 05/12 JÁ ESTÁ IMPLEMENTADO no LaFouch Teste (dono 07/12:
+"bugado, mas está implementado") — a Mesa inteira, uma Stella só morando na nuvem, o cérebro com prova. Agora: **A ORDEM GRANDE** (§5):
+a régua da voz (a escola) → o gerador → a voz e os ouvidos do Argus → o cérebro → os outros robôs → a super limpeza.
 
 ## 1. Quem é quem
 - **A Stella é o sistema** (dono 05/12 06:41: "é da Stella que nasce o Argus"). Tudo o que é comum mora nela: a central, a memória
@@ -80,68 +81,45 @@ work/esbocos/  work/kit/  work/obsoletos/
   robos\<robô>\vozes e gestos · _para_apagar\ (o dono apaga). O escudinho (%LOCALAPPDATA%\Stella) leva a casa junto.
 
 ## 5. O caminho
-**A ORDEM (dono 05/12 12:20; atualizada 15:48 e 16:42):** (1) a Stella essencial — passos 1 a 3, FEITOS → (2) **A MESA**, a
-ferramenta: o time compartilhando o mesmo app (inclui as mãos do Argus e o ver ao vivo) → (3) o plano da estrutura do app (passo 0
-do laboratório) → (4) as melhorias do Argus que sobrarem → (5) o super patch e a super limpeza. O vazamento (passo 4) fica para
-quando o laboratório for ao oficial (dono 16:47). Cada parte começa com a sua prova escrita e com o ok do dono.
+**A ORDEM GRANDE (dono 07/12 noite):** (1) a RÉGUA da voz — a escola, as 7 matérias nas duas línguas → (2) o GERADOR aperfeiçoado (plano D,
+as 5 travas) → (3) a VOZ e os OUVIDOS do Argus (a régua vira o ouvido real: quem fala e o que quer) → (4) o CÉREBRO (as melhorias
+aprovadas; "não ser mente fechada") → (5) TODOS os outros robôs e os papéis deles (o dono já planejou) → (6) a SUPER LIMPEZA (§10) —
+"é certeza que eles vão vir bugados". O vazamento (passo 4) continua para quando o laboratório for ao oficial.
 
-### Feito
-**Passo 1 · A Stella saber o que vale** — o índice da memória (work/stella/memoria/indice.py) mostra primeiro a linha do mapa e avisa
-"não está no mapa"; toda sessão busca nele antes de propor (regra 2). Prova 7/7 aqui e no PC.
+### Feito (05–07/12) — implementado, bugado em partes (os defeitos vão para os passos da ordem)
+- **Os passos 1–3** de 05/12: o índice da memória · o sinal de vida do PC e o escudinho · os olhos e ouvidos do Argus na sala.
+- **A MESA, as 5 partes:** a Reunião (v655 em diante, OK ESBOCO) · a porta das sessões (crachá = o código da sala; MESA SEM PRAZO — o
+  crachá se renova sozinho) · o aparelho e as MÃOS do Argus no PC, com o ponteiro, e a MESA EM VÍDEO V1 (v666–v667: um ponteiro só
+  com vídeo ao vivo; o ponteiro anda até a aba) · o esboço abre dentro do app e "‹ Início" na Reunião (v665) · a visita. A escuta das
+  sessões só acorda quem o dono chama pelo nome (regra 1d) · a FÊNIX (a sessão pesada renasce sozinha, regra 1e).
+- **UMA STELLA SÓ** (dono 07/12 04:47: "a Stella é a colmeia, MORA na nuvem e fica mais forte com o PC"): o cérebro na nuvem de teste
+  (stellaAprendizado, stellaMemoria; cerebro/guarda.py — uma cópia em cada máquina, nada se perde sem internet, nunca falha calado) ·
+  as chaves do Groq e do Claude no cofre do teste · o corpo da nuvem (B8) e a presença do PC · um atendimento só (vigia.atende) e uma
+  regra só de "para quem é" (central/quem.py) · prova_uma_stella 13/13.
+- **O cérebro com prova:** a PROVA DE RACIOCÍNIO (12 casos do Argus nascidos dos erros reais; 12/12 no PC) · a trava das mãos que não
+  apaga a resposta certa · a ATA da reunião (o cérebro escreve; falta a tela da APP).
+- **Cada robô tem a sua voz** (robos/<robô>/voz; a régua é da Stella e só lê).
 
-**Passo 2 · O PC avisar que está vivo, de verdade**
-- O sinal de vida honesto (central/saude.py): vivo, online, atualizado; cada etapa com prazo; passou do prazo = travado. Os arquivos
-  de estado se gravam de um jeito só (saude.grava: no Windows a troca espera o leitor soltar).
-- O escudinho é **a Stella no PC** (central/stella.pyw em %LOCALAPPDATA%\Stella, dono 13:56): a cruz com os seis raios na ordem do
-  relógio, cada um na cor do estado do seu robô; um clique abre a Central; menu: estado · robôs · Pausar/Continuar · Religar ·
-  Desligar. Religa sozinho quando o plantão trava; se atualiza sozinho, nunca com código quebrado nem no meio de um pedido.
-- A ponte conta o estado à Central (stellaMaquinas/pc) e atende pausar, retomar, religar e conversa (do celular).
-- O motor quente da voz só vale com o código de hoje (sai sozinho quando o código muda; o plantão aposenta o velho; prova_motor 10/10).
-- Falta: ver "PC ligado" na tela Vozes do celular (exercício 11) · jogar fora as cópias velhas do escudinho (a sessão PC confere antes).
+### Agora: (1) A RÉGUA DA VOZ — a ESCOLA (work/esbocos/voz-qualidade/ESBOCO.md)
+A régua da Stella é UMA escola: cada problema da voz é uma MATÉRIA (identidade · som limpo e soar humano · pronúncia · entonação ·
+ritmo · sotaque regional · personalidade), com a metodologia que acertou o sotaque — estudar nativos, sem regra · a pista no lugar certo
+· o controle · a prova em quem ela nunca ouviu, com "dúvida" · o ouvido do dono por último. DUAS aulas, português e espanhol, cada uma
+com o SEU professor (o contraste entre as línguas também é aula). O GABARITO é dado e se ajusta (gabarito_entonacao.json): "não precisa
+corrigir, é só ajustar o gabarito". BOLETIM (07/12 noite): sotaque ✓ · identidade ✓ · som limpo: corte, estouro, metal ✓ (falta chiado e
+estalo com os livros limpos) · entonação estudando (a mesma frase de 2–3 jeitos 80% es / 86% pt; cada pedaço sozinho ~70%) · pronúncia,
+ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela (ferramentas/voz/regua), a correção ligada ao gerador
+("não é díax, é días"), a dúvida vira pergunta ao dono, a Stella pede certo (receitas), o boletim.
 
-**Passo 3 · Olhos e ouvidos do Argus na sala** — TESTADO AO VIVO (05/12 13:07, v654, sala 265146): o dono toca "Ligar laboratório",
-o Argus entra em ~1 s e responde com a tela que vê. As ordens do vigia seguem a regra da sala (ARGUS-0001…9999; 96147e7472). Quem
-nunca dorme é o Argus no PC: ouve na hora e responde; as sessões leem quando acordam (regra 1c). Só lê e escuta.
-
-**O cérebro ligado** (passo 7, a 1ª parte): a escada (cerebro/escada.py: PC Ollama → Groq grátis; pagos só com o dono), o Argus pede
-pela pede_stella.py (olhar foto, frase, conversa com a ficha dele) e o caderno de lições (cerebro/caderno.py). O GRANDE MOMENTO
-(05/12 15:34, PC): a Stella olhou 4/4 fotos reais pelo Groq, 9 achados. Falta: os vereditos do dono → as primeiras lições (dono 19:16: no FINAL, depois de terminar tudo).
-
-### Agora: A MESA (um patch só; dono 15:44–17:39) — work/esbocos/reuniao · mesa-compartilhada
-O dono, as sessões e o Argus em volta do mesmo LaFouch Teste, com os mesmos dados (a sincronização do app é o cano — provado com dois
-aparelhos no emulador, 05/12 17:0x). Cinco partes; cada uma vira esboço, o dono lê, e no fim APP + NUVEM + PC implementam juntos:
-1. **A Reunião** — APROVADA 05/12 17:26 (v2) + ponteiros/Argus azul/sair da câmera (v3–v4): câmeras de quem está na mesa, esboços na
-   mesa, UM chat só (preso na Reunião, botão nas outras telas), CHAMAR = a câmera pequena flutuando, o ponteiro de cada um que nunca
-   some enquanto a sala vive, sair pela pilha ("‹ de onde veio").
-2. **A porta das sessões** — o crachá da equipe = o login da sala (código do dono, 1 h); NUVEM: regra provada no emulador (fluxo
-   completo + 6 travas: nunca se aprova, nunca troca a base, nunca lê fora da mesa); APP: "Entrar como sessão" no laboratório.
-   CHAMAR (dono 20:56): MANUAL — o dono abre a mesa, marca quem vem e diz "vem" a cada sessão; ela entra com a PRÓPRIA chave
-   (fora do chat e do projeto). Acordar sozinho tentado e encerrado (plataforma não junta API + campainha): work/obsoletos/CHAMAR-…
-3. **O aparelho e as MÃOS do Argus** (era o passo 5 "mãos na sala"; ideia do dono 15:27 + a junção da ESBOCO 17:37): as mãos mexem no
-   aparelho DELE (o Teste no navegador do PC, entrando pela mesma porta), não no celular do dono — por isso não esperam o vazamento.
-   Mãos livres: "volta", "aba" pelo nome, "toca" por parte do nome; travas só nas bordas. RAPIDEZ: medir antes (hoje cada olhada
-   leva 20 s–1 min e uma rodada ~3 h) e desenhar o conserto com os números. A câmera da Reunião mostra o aparelho dele com o ponteiro azul.
-4. **O escritório do Argus** (dono 15:50): a caixa de conversa na Sala dele — o PC já responde (ponte, ação 'conversa', lugar sala ×
-   mesa); falta a NUVEM aceitar a ação e a tela.
-5. **Sair da Stella** (exercício 10): o caminho de volta ao app, a mesma regra da câmera aberta.
-Teste final: primeiro no emulador (dois aparelhos, como 05/12); depois de verdade — o dono no celular, o Argus no PC e as sessões.
-
-### Depois
-**As melhorias do Argus que sobrarem** (diagnóstico: work/esbocos/argus-melhorias/DIAGNOSTICO.md): primeiro CONFIANÇA (terminar a
-rodada, a autoprova passar, guardar cada falha com o motivo e o veredito), depois VELOCIDADE (os toques 17 de 26 min, a autoprova
-6 min; conferir de novo só o que a mudança pode ter afetado). Parte 1a (a rodada que não cai) feita: 31,8 min no PC, autoprova OK.
-
-**Passo 4 · O vazamento** (05/12 06:46: "aparelho principal" escolhido no LABORATÓRIO apagou a base do app PRINCIPAL; visto 16:44:
-o oficial zerado na 5.17.0 (524)). Fica para quando o laboratório for ao oficial (dono 16:47). O Argus reproduz o apagão no mundo de
-teste (duas nuvens de mentira), a Stella acha na memória como a sincronização foi feita, o Claude e o Opus acham a causa; o caso
-inteiro vira a primeira aula do caderno.
-
-**Passo 7 · O cérebro que aprende** (o resto): conhecimento desde o dia 1 (o que o Claude lê, pelo índice, os erros e lições, os
-manuais e o histórico) · estudo diário (de dia trabalha e anota; placa livre pratica; madrugada treina; manhã prova — só troca se
-melhorar; pedido do dono pausa na hora) · placa dividida (4060 Ti 8 GB + 64 GB): voz e cérebro revezam.
-
-**Mais adiante:** o Argus 100% (as qualidades da voz como régua; gestos com memória e variações) · os outros robôs nascendo da
-Stella · as sessões entrando sem código · a placa nova · a VOZ (parada: "é enfeite").
+### Esperando a vez (aprovados)
+- **O cérebro (4):** pensar e conferir = EXERCÍCIO (o estudo quieto) · as 7 ideias (lição nova APRIMORA a velha, sem apagar o certo) ·
+  o estudo automático e A STELLA ESTUDA SOZINHA (os 6, cada um na sua área; Elia: a Bíblia em português) · a ESCADA QUE SOMA (três
+  cérebros) · a ESCADA QUE SEGUE O PLANO DO MÊS (sem plano/Pro/Max/Ultra; os créditos do mês; a reserva com teto) · a SOBRA DO CLAUDE
+  ESTUDA sob o pedido do dono · NÃO SER MENTE FECHADA (o print da mãe: a regra "não inventar" vale para fatos, não para a gentileza).
+  O cérebro é da Stella; o Argus programa como as sessões, pedindo a ela.
+- **O ouvido real dos robôs:** o microfone (o da Reunião precisa de conserto) · sem gravações, só o aprendizado · a identidade diz
+  QUEM fala, a entonação o que a pessoa QUER.
+- **A Central Stella** (§6) · **as melhorias do Argus que sobrarem** (diagnóstico em work/esbocos/argus-melhorias/DIAGNOSTICO.md) ·
+  **o vazamento** (passo 4: o oficial zerado na 5.17.0 — reproduzir no mundo de teste antes de ir ao oficial).
 
 ## 6. A Central Stella
 - Existe no LaFouch Teste desde a v649: Pendências | Máquinas; Máquinas = Ferramentas da Stella (Vozes) · os seis · o robô escolhido
