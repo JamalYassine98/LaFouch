@@ -266,3 +266,15 @@ decide: 10 falas às cegas (5 perguntas + 5 afirmações) para o ouvido do dono 
 ## exemplos (pessoas reais com jeitos diferentes; acervos de fala com emoção/estilo), nunca regra minha. O DONO escolhe pelo ouvido o jeito
 ## de cada robô entre candidatas; as escolhidas viram a FAMÍLIA dele (como a identidade); toda fala tem de caber no jeito dele ("não é
 ## assim, é assim", com o exemplo). Objetivo do dono: com a régua completa, escolher a voz de cada robô e ele já nasce com a voz pronta.
+
+## A STELLA PEDE CERTO — eficiência da geração (dono 07/12: "a Stella aprender a solicitar corretamente a voz, para não ficar refazendo
+## toda hora"; "certifique que não sejam duplicadas… acrescentar coisas novas e melhorar o que já existe"). CONFERIDO contra o que existe:
+| ideia | o que JÁ existe | o que muda |
+| caderno de receitas (o que fez a régua aprovar: grafia, pontuação, melodia de referência, ajustes do gerador) | verdade/grafias_<gerador>.json (só a GRAFIA de cada palavra, por gerador) | MELHORA: o mesmo arquivo passa a guardar a receita inteira do pedido, por tipo de frase (pergunta curta, exclamação, número…) — nada de arquivo novo |
+| pedir certo da 1ª vez | escolha.py gera SEMPRE várias versões (4 velocidades × 2 finais = 8) e fica a melhor | MELHORA: começa pela receita que já deu certo; só gera as outras se a régua reprovar — 1 tomada em vez de 8 quando a receita existe |
+| receita que reprovou não se repete | o caderno da Stella guarda cada "bom/ruim" do dono como lição | MELHORA: o caderno passa a guardar também o "ruim" da RÉGUA (a receita que falhou), não só o do dono |
+| placar de eficiência (tomadas por fala, por robô) | o placar do aprende.py (quantas palavras cada gerador domina) | MELHORA: o mesmo placar ganha "tomadas por fala"; se não cair com o tempo, vira assunto de estudo da Stella (o estudo sozinha) |
+| não gerar de novo o que já foi falado | o livro de falas (B, aprovado) — que já substituiu o "banco de falas" de 28/11 | nada novo: é o B |
+| dúvida da régua vira pergunta ao dono | o caderno da Stella + as pendências do bom dia | NOVO só o caminho (a dúvida entra nas pendências, poucas por vez); a resposta vai para o mesmo caderno |
+| identidade pela família de falas aprovadas | regua/confere.py "semelhança com a voz aprovada" (com 1 áudio) e a ficha_voz.json de cada robô | MELHORA: a semelhança passa a ser com a família aprovada pelo dono |
+| matéria 7, o jeito de falar | ficha_voz.json: tom médio, faixa de velocidade, energia ESCRITOS À MÃO ("Argus grave e calmo; Lulinet e Laulinet mais leves e rápidas") | MELHORA: os números saem da família que o dono escolheu de ouvido (aprendidos), não escritos à mão |
