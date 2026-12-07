@@ -1,0 +1,14 @@
+diff --git a/www/style.css b/www/style.css
+index 07f715972..c9aa4e3f7 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3278,7 +3278,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ .cvz .cvAlca{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 0 8px}
+ .cvz.aberta .tvCx,.cvz.doca .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
+ .cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (sem a barra) */
+-.cvz.doca:not(.aberta) .tvCx{z-index:50}
++.cvz.doca:not(.aberta) .tvCx{z-index:50;left:0;right:0;padding:8px 16px;bottom:var(--chao,0px);background:var(--bg)}   /* presa, a caixa mora numa FAIXA com o fundo da tela (dono 07/12 00:20: "o meu chat ta sem fundo na parte onde eu escrevo"): o conteúdo nunca aparece por trás nem ao redor dela */
++.cvz.doca:not(.aberta) .tvCx::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
+ .cvz.doca:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
+ .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}

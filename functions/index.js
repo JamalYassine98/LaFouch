@@ -1050,8 +1050,9 @@ if (Ambiente.TESTE) {
       marca: (c, robo) => fsx().doc('stellaMesaNuvem/' + c + '-' + robo).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
         .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),
       fala: (c, id, m) => fsx().doc('salas/' + c + '/mensagens/' + id).set(m),
-      liga: async (robo, c, vence) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
-        data: { overrides: { containerOverrides: [{ args: [robo, c, String(vence)] }] } } }),
+      // [robô, código]: o trabalho sai quando a SALA acaba, não por hora (mesa sem prazo, dono 06/12 23:40)
+      liga: async (robo, c) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
+        data: { overrides: { containerOverrides: [{ args: [robo, c] }] } } }),
     }, p, Date.now());
     if (r.faz !== 'nada') console.log('stellaMesa', ev.params.id, r.faz, r.robo || '', r.codigo || '');
   });

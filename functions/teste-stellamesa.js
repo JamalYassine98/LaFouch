@@ -10,7 +10,7 @@ function nuvem({ pc = false, usado = 0 } = {}) {
   db.io = {
     pcOn: async (r) => { db.pcPerguntado = r; return pc; }, usado: async (m) => { db.mes = m; return usado; },
     marca: async (c, r) => { const k = c + '-' + r; if (db.marcas.has(k)) return false; db.marcas.add(k); return true; },
-    fala: async (c, id, m) => db.falas.push([c, m, id]), liga: async (r, c, v) => db.ligou.push([c, v, r]),
+    fala: async (c, id, m) => db.falas.push([c, m, id]), liga: async (r, c, ...mais) => db.ligou.push([c, mais.length, r]),
   };
   return db;
 }
@@ -18,7 +18,7 @@ function nuvem({ pc = false, usado = 0 } = {}) {
 (async () => {
   let db = nuvem();
   let r = await M.atende(db.io, ped(), T);
-  ok(r.faz === 'liga' && db.ligou.length === 1 && db.ligou[0][0] === '398614' && db.ligou[0][1] === Math.floor((T + H) / 1000), 'PC ausente: liga o trabalho com o código e o prazo da sala (em segundos)');
+  ok(r.faz === 'liga' && db.ligou.length === 1 && db.ligou[0][0] === '398614' && db.ligou[0][1] === 0, 'PC ausente: liga o trabalho só com o robô e o código — sem prazo (mesa sem prazo, 06/12 23:40)');
   ok(db.falas.length === 1 && db.falas[0][1].pensando === true && db.falas[0][1].texto === '' && db.falas[0][1].sessao === 'ARGUS' && db.falas[0][1].de === 'claude', 'escreve o "pensando…" do Argus na conversa da sala');
   ok(db.mes === '2026-12', 'pergunta ao livro do mês certo (AAAA-MM)');
   r = await M.atende(db.io, ped(), T + 1000);

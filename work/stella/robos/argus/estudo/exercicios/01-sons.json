@@ -1,0 +1,1 @@
+{"id": "01-sons", "habilidade": "ler tela", "troca": {"arquivo": "app.js", "de": "'Sons e avisos'", "para": "'Sons e aviso'"}, "gabarito": {"tela": "Ajustes", "antes": "Sons e avisos", "depois": "Sons e aviso"}}

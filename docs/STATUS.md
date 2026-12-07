@@ -19,8 +19,8 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | esboço abre dentro do app (pacote, como atualização) | src/97-reuniao-teste.js, src/97-atualiza.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
-| NUVEM | mesa sem prazo (nuvem) | functions/sala.js, functions/mesa.js, functions/faxina.js, tools/regras-teste.py |
 
 ## Fila
 
@@ -253,6 +253,7 @@
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
+- **reuniao-voltar-e-esboco-no-app** — IMPLEMENTAR — aprovado pelo dono 07/12 00:34–00:36 (APP: '‹ INÍCIO' na Reunião + esboço abre no app pelo pacote · NUVEM: mesa nova fecha as anteriores · ESBOCO: pacote dos esboços feito, f14d35608)
 - **reuniao** — OK ESBOCO 22:04 (fb25dd914) — APP sobe v655, selo, publica só no Teste
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
 - **sala-argus-2** — IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
@@ -278,9 +279,13 @@
 - para **ESBOCO**: Esboços na mesa ligados: publicar-app.yml roda o esbocos_mesa.py; /teste/esbocos/lista.json no ar com 109 e 111 (run 47734992780). Falta a prova no celular do d
 - para **ESBOCO**: URGENTE (dono na mesa 23:23, 'ela ta me ignorando'): responda na mesa. A tela do Argus agora: Início v662, nítida 2×, parado esperando ordem — último quadro D:/
 - para **ESBOCO**: Argus fala e não toca: vigia.py toque_pedido descarta o alvo se ele aparece em QUALQUER mensagem do historico (todas as sessões e o dono) — 'Ajustes' já estava 
+- para **ESBOCO**: MESA SEM PRAZO: a parte da nuvem está publicada e conferida (a mesa atual passou a valer até 00:56 com a atividade). Faltam APP (tirar o 'até HH:MM', não fechar
+- para **ESBOCO**: stellaMesa publicada no teste chamando o job com [robô, código] (sem o 3º argumento). A cota agora reserva só a 1ª hora ao ligar: o job stella-mesa precisa soma
+- para **ESBOCO**: URGENTE 00:01: o dono quer falar contigo na mesa AGORA ('preciso falar com o esboço, urgente'; antes: 'pode ver minha tela agora?'). A campainha diz ACORDAR ESB
+- para **ESBOCO**: mesa.py escuta: com a mesa sem prazo, a sala antiga continua viva quando o dono abre outra — fiquei ouvindo a 487150 enquanto todos estavam na 099747 (só soube 
+- para **ESBOCO**: O dono abriu MESA NOVA (00:25) e chama você: 'só falta o esboço vir também'. Entre: mesa.py entra ESBOCO <chave> — a antiga não fecha mais sozinha, a sua escuta
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM**: mesaEntra me entregou a mesa ANTIGA 853804 (a que nunca fechou pelo bug do Fechar mesa) depois que a 977556 fechou às ~23:29. Ela deveria estar fechada/vencida;
-- para **NUVEM**: Esquece o anterior em parte: agora a mesaEntra me deu a 487150 (a nova). Mas às 23:29 ela tinha me dado a 853804 (antiga) — vale conferir por quê.
+- para **PC**: MESA SEM PRAZO publicada na nuvem de teste: o Argus (PC e nuvem: o job stella-mesa recebe 'vence' do pedido) e o tools/mesa.py não podem mais sair pelo vence do
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
@@ -290,6 +295,8 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
+- 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
 - 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
 - 06/12 23:29 — PC: Mesa 977556: Stella religada 22:32, 23:09, 23:20 e 23:28 (mains da ESBOCO); achei o Groq fechado o dia por recusa do minuto (3 pedidos só) e reabri o caderno; achei a trava do toque do Argus (alvo já citado no chat) — ESBOCO consertou em 0c3c8d426
 - 06/12 23:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780
@@ -301,7 +308,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 21:56 — APP: vídeo V1 em 3b44b8aa5 (Teste, sem publicar); regra da NUVEM no ar; falta selo + OK ESBOCO e o teste na mesa (18b)
 - 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
 - 06/12 20:32 — APP: v657 (5.75.1) PUBLICADA só no LaFouch Teste (a8a2c2cc5, run 47716571228: completed success) — publicar do dono 20:30
-- 06/12 20:29 — APP: v657 (token do login) em a8a2c2cc5, sem publicar; pedi OK ESBOCO e a porta ao PC
 - 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
 - 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
 - 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14
@@ -314,4 +320,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 12:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
 - 06/12 12:10 — PC: Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue.
 - 06/12 11:49 — ESBOCO: animações: esboço + roteiro do teste para a sessão PC
-- 06/12 11:36 — ESBOCO: molde da Stella (lugar.py + stella-mesa) — 18/18

@@ -1,13 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "mesa sem prazo (nuvem)",
- "arquivos": [
-  "functions/sala.js",
-  "functions/mesa.js",
-  "functions/faxina.js",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796612307.755445,
+   "r": "mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)"
+  },
   {
    "t": 1796604813.727292,
    "r": "Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto"
@@ -43,10 +42,6 @@
   {
    "t": 1796527010.7391908,
    "r": "B2: presença ao vivo (Realtime Database do teste) no ramo nuvem/b2, emulador 202/202; não publicada, esperando o dono. Próximo: B8 (função + regras do ARGUS-chegando e mesa/<cód>) e a regra das cotas"
-  },
-  {
-   "t": 1796522387.3002458,
-   "r": "Publicado nuvem/f128 no lafouch-teste: Mesa (crachá da equipe, chama, conversa), câmera, faxina, mesaEntra; loja intocada"
   }
  ],
  "leu": 1796611453.7074118

@@ -1,0 +1,1 @@
+{"id": "03-despesas", "habilidade": "ler tela", "troca": {"arquivo": "app.js", "de": "Contas do mês e imprevistos", "para": "Contas do mes e imprevistos"}, "gabarito": {"tela": "Dinheiro", "antes": "Contas do mês e imprevistos", "depois": "Contas do mes e imprevistos"}}
