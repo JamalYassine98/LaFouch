@@ -29,4 +29,16 @@ v('ERREI' in f2 and 'Placar: 1 de 2' in f2 and 'Dinheiro' not in f2.split('ERREI
 v(E.escolhe(P) is not None, 'sempre há um próximo exercício (os errados voltam)')
 v('não cabe' in E.monta(W, dict(ex, troca={'arquivo': 'app.js', 'de': 'texto que não existe', 'para': 'x'}), os.path.join(P, 'c')), 'exercício que não cabe na versão do app: diz isso (nada fingido)')
 v(len(E.lista()) >= 4 and all({'troca', 'gabarito'} <= set(x) for x in E.lista()), 'há exercícios preparados, cada um com a troca e o gabarito')
+# INFINITO: a Stella inventa o exercício a partir do que o app mostra
+import random
+hoje = {'Ajustes': ['Impressora Nenhuma ⌄', 'Sons e avisos Ligados ⌄'], 'Dinheiro': ['Câmbio Cotações e trocas ›']}
+js = "x('Impressora');y('Sons e avisos');z('Cotações e trocas');w('Câmbio');w('Câmbio')"
+G = [E.gera(hoje, js, random.Random(i)) for i in range(40)]
+v(all(g and js.count(g['troca']['de']) == 1 for g in G), 'cada exercício inventado estraga um texto que existe UMA vez no app (só aquele lugar)')
+v(len({(g['gabarito']['tela'], g['troca']['para']) for g in G}) >= 8, 'sem repetir: 40 sorteios dão exercícios diferentes (%d)' % len({(g['gabarito']['tela'], g['troca']['para']) for g in G}))
+v({g['jeito'] for g in G} >= {'letra', 'acento', 'some'}, 'vários jeitos de estragar (%s)' % sorted({g['jeito'] for g in G}))
+v(all(g['troca']['de'] != "'Câmbio'" for g in G), 'texto que aparece 2 vezes no app nunca é usado (estragaria o lugar errado)')
+W2 = tempfile.mkdtemp(); open(os.path.join(W2, 'app.js'), 'w').write("tela('Ajustes',['Impressora','Sons e avisos']);tela('Dinheiro',['Cotações e trocas'])")
+f3 = E.roda(W2, tempfile.mkdtemp(), abre_ap, ['Ajustes', 'Dinheiro'], ir_ap, ler_ap, log=lambda t: None)
+v('ACERTEI' in f3, 'sem exercício pedido, ele inventa um do app de hoje e acha (%s)' % f3[:80])
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
