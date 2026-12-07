@@ -1,7 +1,9 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "cartilha 2: mesma frase em 2-3 entonações",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/cartilha/"
+ ],
  "ultimas": [
   {
    "t": 1796674300.2391963,
@@ -44,5 +46,5 @@
    "r": "cérebro da Stella: plantão estava com código antigo (desde 02:13); religado 11:03 com o main; mudança única feita (casos 11, licoes 1, memoria argus 22 na nuvem de teste)"
   }
  ],
- "leu": 1796673741.0470572
+ "leu": 1796682572.4453552
 }
