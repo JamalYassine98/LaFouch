@@ -31,6 +31,9 @@ ok('com ordem e o alvo na tela: toca ("Argus, abre Ajustes")',
    vigia.toque_pedido('Argus, abre Ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, TELA, H) == {'faz': 'toca', 'texto': 'Ajustes'})
 ok('nunca toca no texto de uma fala da conversa (a própria mensagem dele)',
    vigia.toque_pedido('Argus toca aí', {'faz': 'toca', 'texto': "Feito: não achei 'Reunião mesa fechada'"}, TELA, H) is None)
+ok('o botão citado numa fala da conversa continua tocável (06/12 23:25: "Abrindo Ajustes" sem tocar)',
+   vigia.toque_pedido('Argus, aperte o botão ajuste', {'faz': 'toca', 'texto': 'Ajustes'}, TELA, H + [{'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'Pode falar com ele: "Argus, aperte Ajustes".'}]) == {'faz': 'toca', 'texto': 'Ajustes'})
+ok('sem a tela dele, não toca às cegas', vigia.toque_pedido('Argus, abre Ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, [], H) is None)
 ok('alvo que não está na tela: não toca', vigia.toque_pedido('Argus, abre o Câmbio', {'faz': 'toca', 'texto': 'Câmbio'}, TELA, H) is None)
 # A CONVERSA NÃO É A TELA
 class S:

@@ -112,8 +112,11 @@ def toque_pedido(mensagem, acao, textos, historico=()):
         return acao if isinstance(acao.get('tela'), str) and caminhos.plano(acao['tela']) else None
     alvo = (acao.get('texto') or '').strip().lower()
     aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
-    if not alvo or any(aspas(alvo) in aspas((m.get('texto') or '').lower()) for m in historico): return None
-    if textos and not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
+    # o alvo é um texto da TELA dele (um botão), nunca uma fala da conversa. Antes bastava o nome aparecer em QUALQUER fala para barrar
+    # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque a ESBOCO tinha escrito "aperte Ajustes" no chat).
+    # As falas já saem dos textos da tela (_tela, falas=); o que sobra é: a fala INTEIRA nunca é alvo, e o alvo tem de estar na tela.
+    if not alvo or not textos or any(aspas(alvo) == aspas((m.get('texto') or '').strip().lower()) for m in historico): return None
+    if not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
     return acao
 
 
