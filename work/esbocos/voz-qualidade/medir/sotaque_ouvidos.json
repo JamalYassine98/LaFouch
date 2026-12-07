@@ -22,5 +22,19 @@
    "acerto": 0.995
   },
   "nota": "abaixo da segurança = \"dúvida\" (gera de novo ou vai ao ouvido do dono)"
+ },
+ "lote2": {
+  "acervo": "1134 falas, 637 pessoas (todas as 567 de Portugal + 567 do Brasil)",
+  "ouvidos": "Whisper (camadas 8 e 10) + ECAPA",
+  "tudo": 0.934,
+  "seguranca_0.8_C0.003": {
+   "responde": 0.69,
+   "acerto": 0.994
+  },
+  "seguranca_0.9_C0.003": {
+   "responde": 0.55,
+   "acerto": 0.997
+  },
+  "parte1": "PRONTA: 99%+ quando segura; o resto = dúvida"
  }
 }
