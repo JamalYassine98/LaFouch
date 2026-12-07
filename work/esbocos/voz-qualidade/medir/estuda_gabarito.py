@@ -43,7 +43,9 @@ for q, it in enumerate(G['itens']):
     for (texto, tipo), (_, pa) in zip(it['pedacos'], pedacos(it['frase'], a, it['pedacos'])):
         m = el.melodia_lugar(texto, pa) if pa is not None else None
         if m is None: print('   (sem medida) %s · "%s"' % (it['audio'], texto)); continue
-        X.append(m); Y.append(TIPOS.index(tipo)); Q.append(q); D.append('%s · "%s"' % (it['frase'][:34], texto[:26]))
+        # na prova, cada frase sai inteira do estudo; um DIÁLOGO (a aula inteira, muitas frases) sai pedaço por pedaço — senão a prova
+        # tira de uma vez todas as despedidas (07/12: 20 de 36)
+        X.append(m); Y.append(TIPOS.index(tipo)); Q.append(q * 100 + len(X) if it['audio'].endswith(':todo') else q * 100); D.append('%s · "%s"' % (it['frase'][:34], texto[:26]))
 X, Y, Q = np.array(X), np.array(Y), np.array(Q)
 print('o gabarito: %d pedaços de %d frases (%s)' % (len(Y), len(set(Q)), ', '.join('%s %d' % (t, (Y == k).sum()) for k, t in enumerate(TIPOS))))
 ok = 0

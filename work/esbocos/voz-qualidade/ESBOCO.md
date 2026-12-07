@@ -375,3 +375,9 @@ A PROVA DIFÍCIL (dono 07/12 noite: "dificultar: a MESMA frase com entonações 
   e os bons professores do livro para "!").
 - Obs.: a prova pequena caiu para 20 de 36 porque tirar a cartilha 3 inteira (um diálogo = uma "frase") tira 8 das 10 exclamações do
   estudo — a prova por frase não serve para um diálogo: tirar por PEDAÇO nesses casos.
+MAIS PROFESSORES (07/12 noite, medir/bons_professores.py --grava; a régua do professor que o dono validou): pergunta — 17 das 42 pessoas
+≥ 0,5 (8 leram chapado); exclamação — só 4 das 47 ≥ 0,5 (19 leram chapado: no livro quase ninguém exclama de verdade). Entraram 20
+pedaços (os melhores, cada um com a própria afirmação). Gabarito: 55 pedaços. A prova por diálogo passou a tirar pedaço por pedaço.
+Resultado: o TRIO 8 de 8 · o EXERCÍCIO DO JORGE 8 de 10 (a 1ª exclamação certa: "¡Tienes unas notas buenísimas!") · a prova do gabarito
+39 de 55 (71% — com mais casos difíceis; a confusão maior: afirmação ↔ exclamação). O Argus: C afirma 0,81 · D pergunta 0,91 · F afirma
+0,60 (não exclamação, como o dono ouviu). Falta exclamação de verdade no gabarito — esperando a cartilha 2 do PC.
