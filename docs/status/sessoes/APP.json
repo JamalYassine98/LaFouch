@@ -1,7 +1,9 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "investigar: Voltar da visita (reucam) e a mesa que sumiu",
+ "arquivos": [
+  "src/97-reuniao-teste.js"
+ ],
  "ultimas": [
   {
    "t": 1796610225.4377198,

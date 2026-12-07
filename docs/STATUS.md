@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | investigar: Voltar da visita (reucam) e a mesa que sumiu | src/97-reuniao-teste.js |
 | ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 
 ## Fila
