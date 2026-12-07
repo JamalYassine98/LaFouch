@@ -106,14 +106,8 @@ def _telas():
     except Exception: return []
 
 
-_VAZIAS = set('a o e é de do da dos das que em no na nos nas um uma uns umas para pra por com sem se ao aos à às ele ela isso esse essa este esta '
-              'não nao sim mais muito já ja eu você voce senhor tela está esta estão tem há foi ser são sao como mas ou'.split())
-
-
-def _palavras(t):
-    import unicodedata, re
-    t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
-    return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 2 and w not in _VAZIAS]
+def _palavras(t):   # a regra única da conferência mora no cérebro da Stella (cerebro/confere.py)
+    sys.path.insert(0, casa.cerebro()); import confere; return confere.palavras(t)
 
 
 def sem_fonte(fatos, fontes, mensagem=''):
