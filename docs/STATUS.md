@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | mesa sobrevive ao reinício (mesa-reinicia.patch, por dentro) | src/99-render-persistencia.js, src/nucleo/teste-ao-vivo.js |
 | ESBOCO | item 8: sessão vê a tela do dono na mesa (estudo) | — |
 
 ## Fila

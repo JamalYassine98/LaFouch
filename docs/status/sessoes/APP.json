@@ -1,7 +1,10 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "mesa sobrevive ao reinício (mesa-reinicia.patch, por dentro)",
+ "arquivos": [
+  "src/99-render-persistencia.js",
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1796605821.9133935,
