@@ -12,6 +12,8 @@ v(' '.join(P) == t.strip(), 'nada se perde: juntos, os balões são o texto inte
 v(all(p.endswith('.') for p in P), 'o corte cai no fim de uma frase')
 v(A.partes('curto') == ['curto'], 'texto curto: um balão só, igual')
 v([len(p) for p in A.partes('x' * 1200)] == [500, 500, 200], 'uma palavra gigante ainda cabe (corte seco só nesse caso)')
+cod = 'APP: a linha do workflow fica assim, depois do canal.js teste, e o resto do recado vem antes dela. ' * 4 + '\n```\npython3 _oficial/tools/esbocos_mesa.py --raiz . --saida _site/teste/esbocos\n```\nE conferir a faixa.'
+v(all(p.count('```') % 2 == 0 for p in A.partes(cod)) and ' '.join(A.partes(cod)).replace('\n', ' ').split() == cod.replace('\n', ' ').split(), 'um bloco ``` nunca é cortado no meio (o Copiar continua inteiro)')
 class S(A.SalaNuvem):
     def __init__(s): s.sessao, s.codigo, s.base, s.ditos = 'PC', '123456', 'b', []
     def _pede(s, m, u, c=None, auth=True): s.ditos.append(c['fields'])
