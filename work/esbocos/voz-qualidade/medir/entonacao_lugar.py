@@ -8,7 +8,7 @@ import os, sys, json, csv, pickle, random, collections
 import numpy as np, librosa
 import entonacao as en, entonacao_escola as ee, cartilha_escola_base as cb
 csv.field_size_limit(10 ** 8)
-NCV = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
+NCV = int(sys.argv[1]) if __name__ == '__main__' and len(sys.argv) > 1 else 3000   # importado: o padrão
 GUARDA = '/tmp/cv22/melodia_lugar.jsonl'
 
 
