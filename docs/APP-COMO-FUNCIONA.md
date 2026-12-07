@@ -717,3 +717,8 @@ Como fazer: work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md. Causa do "volto
 ### Mesa sem prazo (v664, dono 06/12 23:45 "Sim publica")
 - A nuvem marca a última atividade da sala; a sala só acaba depois de 1 hora parada (ou no "Fechar mesa"). O app não tem mais relógio próprio: saiu `tvMin` (o fim pelo `vence`), o "até HH:MM" da Reunião, os "N min" do resumo de Ajustes e da cópia do código, e o "até" do chamado ("Mesa aberta — X, entre na mesa.").
 - A ronda (`tvRonda`) fecha a mesa quando a sala diz que acabou: estado diferente de ligada, a sala sumiu (404) ou a regra não deixa mais ler (403). A mesa guardada (`tvGuarda`/`tvVolta`) volta sem olhar hora; a ronda confere se ela ainda vive.
+
+### Esboço dentro do app e "‹ Início" na Reunião (v665, aprovado 07/12 00:36)
+- `ACT.esbAbre` (97-reuniao-teste): no celular, baixa o pacote do esboço (zip + soma da `esbocos/lista.json`, só do endereço do Teste) pelo CapacitorUpdater e troca para ele — mesma origem, mesmos dados. Antes guarda o pacote do Teste em `lf_esbVolta`; `ACT.esbSair` troca de volta. O `updLimpa` (97-atualiza) nunca apaga o pacote guardado em `lf_esbVolta`; de volta ao Teste (sem esboco.json) a marca sai. Fora do celular, o endereço.
+- `voltaInicio(v)` (40-formatos-venda): os lugares que mostram "‹ Início" sem pilha — as telas sem barra e a Reunião. A navegação (99c `nvDesenha`) lê essa lista só.
+- O workflow publicar-app passa `--base-url` ao esbocos_mesa.py (o zip de cada esboço vai com endereço completo).

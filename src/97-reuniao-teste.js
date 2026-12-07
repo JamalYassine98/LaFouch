@@ -48,7 +48,10 @@
       .then(function (l) { REU.lista = Array.isArray(l) ? l : []; render(); }).catch(function () {});
     // o próprio endereço é um esboço? (o GitHub põe esboco.json ao lado do app do esboço)
     fetch('esboco.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (e) { if (e && e.id) { REU.aberto = e; reuModoEsboco(); } }).catch(function () {});
+      .then(function (e) {
+        if (e && e.id) { REU.aberto = e; reuModoEsboco(); return; }
+        try { localStorage.removeItem(ESB_VOLTA); } catch (x) {}   // de volta ao Teste: a marca de volta já cumpriu
+      }).catch(function () {});
   }
   function reuModoEsboco() {
     var f = $('canalFaixa');
@@ -164,8 +167,27 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reuChamado(id)).then(ok, ok); else ok();
   };
   ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
-  ACT.esbAbre = function (id) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; };
-  ACT.esbSair = function () { location.href = CANAL.atualiza + 'index.html#reuniao'; };   // o voltar da 1ª tela do esboço (99c)
+  // ABRIR UM ESBOÇO DENTRO DO APP (dono 07/12 00:35: "abre o github em vez de abrir na tela do app"): no celular o esboço entra do
+  // MESMO jeito que uma atualização — o app baixa o pacote dele (zip + soma, da lista) e troca para ele: mesmos dados, dentro do app.
+  // Antes de trocar, guarda o pacote do Teste (ESB_VOLTA); "sair do esboço" troca de volta para ele. Fora do celular, o endereço.
+  var ESB_VOLTA = 'lf_esbVolta';
+  ACT.esbAbre = function (id) {
+    var CU = typeof updCU === 'function' && updCU(), e = (REU.lista || []).filter(function (x) { return x.id === id; })[0];
+    if (!CU) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; return; }
+    if (!e || String(e.zip || '').indexOf(CANAL.atualiza) !== 0 || !/^[0-9a-f]{64}$/.test(String(e.soma || ''))) { lfToast('Este esboço ainda não tem o pacote', 'erro'); return; }
+    lfToast('Abrindo o esboço…', 'neutro');
+    CU.current().then(function (c) {
+      var ja = ''; try { ja = localStorage.getItem(ESB_VOLTA) || ''; } catch (x) {}
+      if (!ja && c && c.bundle && c.bundle.id) try { localStorage.setItem(ESB_VOLTA, c.bundle.id); } catch (x) {}   // de esboço em esboço, a volta é sempre o Teste
+      return CU.download({ url: e.zip, version: 'esb-' + id + '-' + Date.now(), checksum: e.soma });
+    }).then(function (b) { return CU.set({ id: b.id }); })   // o plugin troca e reabre já no esboço
+      .catch(function () { lfToast('Não deu para abrir o esboço', 'erro'); });
+  };
+  ACT.esbSair = function () {   // o voltar da 1ª tela do esboço (99c)
+    var CU = typeof updCU === 'function' && updCU(), volta = ''; try { volta = localStorage.getItem(ESB_VOLTA) || ''; } catch (x) {}
+    if (!CU) { location.href = CANAL.atualiza + 'index.html#reuniao'; return; }
+    (volta ? CU.set({ id: volta }) : Promise.reject()).catch(function () { lfToast('Não achei o Teste guardado: busque a atualização em Ajustes', 'erro'); });
+  };
   // A DECISÃO (aprovada 02/12 v3, sem mudança): janela de baixo — Aprovar · Pedir ajuste (etapa "‹ Decidir"); Aprovar + "Desfazer"
   ACT.esbDecide = function () {
     var e = REU.aberto;

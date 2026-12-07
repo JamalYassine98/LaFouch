@@ -169,6 +169,8 @@
       try { boas = JSON.parse(localStorage.getItem(UPD_BOAS) || '[]'); } catch (e) {}
       if (id && id !== 'builtin') boas = [id].concat(boas.filter(function (x) { return x !== id; })).slice(0, 2);
       try { localStorage.setItem(UPD_BOAS, JSON.stringify(boas)); } catch (e) {}
+      var volta = ''; try { volta = localStorage.getItem('lf_esbVolta') || ''; } catch (e) {}   // dentro de um esboço, o Teste de volta nunca sai
+      if (volta) boas = boas.concat(volta);
       return CU.list().then(function (l) {
         return Promise.all(((l && l.bundles) || []).filter(function (b) { return b.id !== 'builtin' && boas.indexOf(b.id) < 0 && b.id !== updMarca().id; })
           .map(function (b) { return CU.delete({ id: b.id }).catch(function () {}); }));

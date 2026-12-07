@@ -2108,9 +2108,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 664;
+  var APP_BUILD = 665;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.6'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.76.7'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -8150,6 +8150,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
   function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos'].indexOf(v) >= 0; }
+  // os lugares que se abrem por um quadrado do Início e mostram "‹ Início" em cima do título, como a Stella (regra 16; a Reunião, dono
+  // 07/12 00:36): as telas sem barra e estes. Uma lista só, lida pela navegação (99c, nvDesenha)
+  function voltaInicio(v) { return semBarra(v) || ['reuniao'].indexOf(v) >= 0; }
   // a VISITA (dono 06/12 19:33–19:41): abrir a câmera de alguém = a tela DELE na tela inteira, como se ele te desse uma visita.
   // Uma lista só: a câmera aberta da Reunião e a câmera ampliada do escritório do Argus. O setView põe html.visita; o CSS faz o resto.
   function emVisita(v) { return ['reucam', 'argcam'].indexOf(v) >= 0; }
@@ -30127,6 +30130,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       try { boas = JSON.parse(localStorage.getItem(UPD_BOAS) || '[]'); } catch (e) {}
       if (id && id !== 'builtin') boas = [id].concat(boas.filter(function (x) { return x !== id; })).slice(0, 2);
       try { localStorage.setItem(UPD_BOAS, JSON.stringify(boas)); } catch (e) {}
+      var volta = ''; try { volta = localStorage.getItem('lf_esbVolta') || ''; } catch (e) {}   // dentro de um esboço, o Teste de volta nunca sai
+      if (volta) boas = boas.concat(volta);
       return CU.list().then(function (l) {
         return Promise.all(((l && l.bundles) || []).filter(function (b) { return b.id !== 'builtin' && boas.indexOf(b.id) < 0 && b.id !== updMarca().id; })
           .map(function (b) { return CU.delete({ id: b.id }).catch(function () {}); }));
@@ -42132,7 +42137,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       .then(function (l) { REU.lista = Array.isArray(l) ? l : []; render(); }).catch(function () {});
     // o próprio endereço é um esboço? (o GitHub põe esboco.json ao lado do app do esboço)
     fetch('esboco.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (e) { if (e && e.id) { REU.aberto = e; reuModoEsboco(); } }).catch(function () {});
+      .then(function (e) {
+        if (e && e.id) { REU.aberto = e; reuModoEsboco(); return; }
+        try { localStorage.removeItem(ESB_VOLTA); } catch (x) {}   // de volta ao Teste: a marca de volta já cumpriu
+      }).catch(function () {});
   }
   function reuModoEsboco() {
     var f = $('canalFaixa');
@@ -42248,8 +42256,27 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reuChamado(id)).then(ok, ok); else ok();
   };
   ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
-  ACT.esbAbre = function (id) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; };
-  ACT.esbSair = function () { location.href = CANAL.atualiza + 'index.html#reuniao'; };   // o voltar da 1ª tela do esboço (99c)
+  // ABRIR UM ESBOÇO DENTRO DO APP (dono 07/12 00:35: "abre o github em vez de abrir na tela do app"): no celular o esboço entra do
+  // MESMO jeito que uma atualização — o app baixa o pacote dele (zip + soma, da lista) e troca para ele: mesmos dados, dentro do app.
+  // Antes de trocar, guarda o pacote do Teste (ESB_VOLTA); "sair do esboço" troca de volta para ele. Fora do celular, o endereço.
+  var ESB_VOLTA = 'lf_esbVolta';
+  ACT.esbAbre = function (id) {
+    var CU = typeof updCU === 'function' && updCU(), e = (REU.lista || []).filter(function (x) { return x.id === id; })[0];
+    if (!CU) { location.href = CANAL.atualiza + 'esbocos/' + encodeURIComponent(id) + '/index.html'; return; }
+    if (!e || String(e.zip || '').indexOf(CANAL.atualiza) !== 0 || !/^[0-9a-f]{64}$/.test(String(e.soma || ''))) { lfToast('Este esboço ainda não tem o pacote', 'erro'); return; }
+    lfToast('Abrindo o esboço…', 'neutro');
+    CU.current().then(function (c) {
+      var ja = ''; try { ja = localStorage.getItem(ESB_VOLTA) || ''; } catch (x) {}
+      if (!ja && c && c.bundle && c.bundle.id) try { localStorage.setItem(ESB_VOLTA, c.bundle.id); } catch (x) {}   // de esboço em esboço, a volta é sempre o Teste
+      return CU.download({ url: e.zip, version: 'esb-' + id + '-' + Date.now(), checksum: e.soma });
+    }).then(function (b) { return CU.set({ id: b.id }); })   // o plugin troca e reabre já no esboço
+      .catch(function () { lfToast('Não deu para abrir o esboço', 'erro'); });
+  };
+  ACT.esbSair = function () {   // o voltar da 1ª tela do esboço (99c)
+    var CU = typeof updCU === 'function' && updCU(), volta = ''; try { volta = localStorage.getItem(ESB_VOLTA) || ''; } catch (x) {}
+    if (!CU) { location.href = CANAL.atualiza + 'index.html#reuniao'; return; }
+    (volta ? CU.set({ id: volta }) : Promise.reject()).catch(function () { lfToast('Não achei o Teste guardado: busque a atualização em Ajustes', 'erro'); });
+  };
   // A DECISÃO (aprovada 02/12 v3, sem mudança): janela de baixo — Aprovar · Pedir ajuste (etapa "‹ Decidir"); Aprovar + "Desfazer"
   ACT.esbDecide = function () {
     var e = REU.aberto;
@@ -54747,8 +54774,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       // "‹ GRUPO" em versalete acima do título
       // exercício 10 (dono 05/12 17:31, "para eu não ficar preso igual a Stella"): todo lugar tem o caminho de volta. Com a barra de baixo
       // à vista, o Início está nela; nas telas SEM a barra (a família da Stella, aprovada 03/12 sem barra) o "‹ Início" vem em cima
-      var semBarra = !nvRail() && document.documentElement.classList.contains('semBarra');
-      var P = S.nvP, quer = !nvRail() && S.view !== 'grp' && P.length >= 2 ? nvNome(P[P.length - 2]) : semBarra && S.view !== 'inicio' ? 'Início' : '';
+      var P = S.nvP, quer = !nvRail() && S.view !== 'grp' && P.length >= 2 ? nvNome(P[P.length - 2]) : !nvRail() && voltaInicio(S.view) ? 'Início' : '';
       var vs = v.querySelector(':scope > .nvVs');
       if (!quer) { if (vs) vs.remove(); return; }
       if (!vs) {

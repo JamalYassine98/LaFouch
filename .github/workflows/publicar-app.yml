@@ -45,7 +45,7 @@ jobs:
           # Reunião › Chamar (05/12 21:47): o endereço de cada sessão (o status.py monta docs/status/sessoes.json no main) vai só para o /teste/
           cp _oficial/docs/status/sessoes.json _site/teste/sessoes.json
           # os ESBOÇOS NA MESA (oficina, aprovada 06/12 21:53): cada esboço da lista vira um app de verdade em /teste/esbocos/<id>/ + a lista
-          python3 _oficial/tools/esbocos_mesa.py --raiz . --lista _oficial/work/esbocos/mesa-lista.json --saida _site/teste/esbocos
+          python3 _oficial/tools/esbocos_mesa.py --raiz . --lista _oficial/work/esbocos/mesa-lista.json --saida _site/teste/esbocos --base-url https://jamalyassine98.github.io/LaFouch/teste/esbocos/
       - name: Trava - a raiz tem de ser igual ao oficial do main (so o /teste/ muda)
         run: |
           diff -r --exclude=teste _oficial/www _site && echo "raiz = oficial do main"
