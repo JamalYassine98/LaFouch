@@ -241,6 +241,8 @@ fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natu
   aprender das perguntas dos NATIVOS (a escola, série 1) e não de "subiu quanto". (3) O conserto no gerador já tem peça: geracao/prosodia.py
   (copia a melodia de uma referência) — o Argus pode copiar a melodia de uma pergunta/exclamação de nativo.
 - O OUVIDO DO DONO no B (identidade, frase 1, 0,43 com a voz aprovada): "Ainda é o Argus, e inclusive eu AMEI, porque a voz do ser humano
-  tem leves mudanças dependendo do tom e da forma de falar". LIÇÃO: a variação natural é QUALIDADE, não erro. A régua comparava com UMA
+  tem leves mudanças dependendo do tom e da forma de falar"; e (dono): "não é bem um erro, ela ACERTOU que ela soa diferente dos demais,
+  mas ainda soa como o Argus". LIÇÃO: a régua ouviu certo (a diferença existe); faltava saber o que a diferença QUER DIZER — a variação
+  natural é QUALIDADE, não outra pessoa. A régua comparava com UMA
   gravação só (argus.wav); o certo é comparar com a FAMÍLIA de falas aprovadas do robô (agora as 15 do PC, todas "é ele" pelo dono) —
   o tamanho da variação dele vem delas, e a dúvida só fica para o que sai dessa família. A B entra na família como resposta do professor.
