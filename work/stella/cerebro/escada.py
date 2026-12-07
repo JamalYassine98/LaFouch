@@ -77,7 +77,7 @@ def conversa_qwen(texto):
     return '<|im_start|>user\n' + texto + '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
 
 
-def _pergunta_degrau(d, texto, imagens, prazo=None):
+def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
     """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
     chave = os.environ.get(d['chave']) if d.get('chave') else None
     if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
@@ -104,13 +104,37 @@ def _pergunta_degrau(d, texto, imagens, prazo=None):
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors='ignore')[:300]
         if 'credit balance' in corpo.lower(): cotas.fecha('claude_usd'); raise Pula('sem crédito')
-        if e.code == 429 and d['tipo'] == 'openai': cotas.fecha('groq'); raise Pula('a cota do %s acabou hoje' % d['nome'])
+        if e.code == 429 and d['tipo'] == 'openai':
+            # O DIA × O MINUTO (PC 06/12 23:10: uma recusa por excesso no MINUTO fechava o Groq o DIA inteiro — o Argus ficou só com o PC
+            # com 3 pedidos gastos). Só o limite do DIA fecha o dia; o do minuto espera o tempo que o próprio Groq pede e tenta de novo.
+            if por_dia(corpo): cotas.fecha('groq'); raise Pula('a cota do %s acabou hoje' % d['nome'])
+            espera = espera_429(e.headers, corpo)
+            if not _de_novo and espera <= ESPERA_MAX_429:
+                time.sleep(espera); return _pergunta_degrau(d, texto, imagens, prazo, _de_novo=True)
+            raise Pula('o %s pediu %d s de pausa (limite por minuto)' % (d['nome'], espera))
         raise Pula('o %s respondeu %d: %s' % (d['nome'], e.code, corpo[:120]))
     except (urllib.error.URLError, OSError, TimeoutError) as e: raise Pula('o %s não respondeu (%s)' % (d['nome'], getattr(e, 'reason', e)))
     raise Pula('tipo de degrau desconhecido: %s' % d['tipo'])
 
 
 class Pula(Exception): pass
+
+
+ESPERA_MAX_429 = 20   # segundos que a conversa ao vivo aguenta esperar o minuto do Groq virar
+
+
+def por_dia(corpo):
+    """o 429 é do limite do DIA? (o Groq diz qual: '... per day (TPD)' / '(RPD)'; o do minuto é '(TPM)' / '(RPM)')"""
+    c = corpo.lower(); return 'per day' in c or '(tpd)' in c or '(rpd)' in c
+
+
+def espera_429(headers, corpo):
+    """quantos segundos o Groq pede: o cabeçalho retry-after; sem ele, o 'try again in 7.5s' do corpo; sem nada, 10 s."""
+    import re
+    try: return max(1, int(float((headers or {}).get('retry-after'))))
+    except (TypeError, ValueError): pass
+    m = re.search(r'try again in (?:(\d+)m)?([\d.]+)s', corpo.lower())
+    return max(1, int((int(m.group(1) or 0) * 60) + float(m.group(2)) + 0.999)) if m else 10
 
 
 def aquece_pc():

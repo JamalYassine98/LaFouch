@@ -86,6 +86,16 @@ def porta_guardada(codigo, sessao):
     return j if d.get('codigo') == str(codigo) and j.get('vence', 0) / 1000.0 > time.time() + 30 else None
 
 
+def partes(texto, n=500):
+    """o texto em pedaços de até n letras, cortados no fim de uma frase (ou de uma palavra, se a frase for maior que n)."""
+    texto, saida = (texto or '').strip(), []
+    while len(texto) > n:
+        corte = max(texto.rfind(x, 0, n) for x in ('. ', '? ', '! ', ': ', '\n'))
+        corte = corte + 1 if corte > n // 3 else (texto.rfind(' ', 0, n) if texto.rfind(' ', 0, n) > 0 else n)
+        saida.append(texto[:corte].strip()); texto = texto[corte:].strip()
+    return saida + ([texto] if texto else [])
+
+
 class SalaNuvem:
     """A sala no Firestore do teste. base = o endereço do Firestore (o emulador: http://127.0.0.1:8080)."""
     def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None, sessao='ESBOCO'):
@@ -135,16 +145,12 @@ class SalaNuvem:
         self._pede('POST', self._doc('').split('/documents/')[0] + '/documents:commit', {'writes': [{'update': {'name': nome, 'fields': {k: _val(v) for k, v in f.items()}},
             'currentDocument': {'exists': False}, 'updateTransforms': [{'fieldPath': 'criada', 'setToServerValue': 'REQUEST_TIME'}]}]})
     def fala(self, texto):   # balão no celular (Fale com o Claude), com o nome da sessão
-        # a sala aceita até 500 letras por mensagem: texto maior vai em VÁRIAS, cortadas entre palavras — nunca some o fim
-        # (dono 06/12 23:12: "o pc não conseguiu terminar o texto dele")
-        partes, t = [], str(texto).strip()
-        while len(t) > 500:
-            i = t.rfind(' ', 0, 499); i = i if i > 300 else 499
-            partes.append(t[:i].rstrip() + ' …'); t = t[i:].strip()
-        for p in partes + [t]:
-            self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': p},
-                'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime())}}})
-            time.sleep(1.1)   # 'em' tem segundos: uma por segundo mantém a ordem
+        # TEXTO LONGO VAI INTEIRO (dono 06/12 23:12: "o PC não conseguiu terminar o texto dele" — tudo depois da letra 500 sumia): a regra
+        # da sala aceita até 500 por balão, então o texto vira balões seguidos, cortados no fim de uma frase, na ordem (hora em ms).
+        for i, parte in enumerate(partes(texto)):
+            t = time.time() + i / 1000
+            self._pede('POST', self._doc('/mensagens'), {'fields': {'de': {'stringValue': 'claude'}, 'sessao': {'stringValue': self.sessao}, 'texto': {'stringValue': parte},
+                'em': {'stringValue': time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(t)) + '.%03dZ' % int(t % 1 * 1000)}}})
     def chegou(self, texto):   # B8: a 1ª fala troca o "pensando…" que a NUVEM deixou (mensagens/<SESSÃO>-chegando) enquanto a máquina ligava
         u = self._doc('/mensagens/%s-chegando' % self.sessao)
         if not self._pede('GET', u): return self.fala(texto)   # sem "pensando…" (o PC entrou direto): uma fala comum

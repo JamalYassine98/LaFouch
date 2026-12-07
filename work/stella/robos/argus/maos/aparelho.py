@@ -163,8 +163,9 @@ def na_mesa(S, vence, log, para, quem='ARGUS', teste=None, pedidos=None):
             T = None   # O VÍDEO DE VERDADE (aprovado 06/12 21:13): o Transmissor filma esta aba só com alguém olhando; a foto fica de reserva
             if not teste:
                 try:
-                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'central')); import video, aparelhos
-                    W, H = aparelhos.FAIXA[aparelhos.DONO][:2]; T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log)
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'central')); import video, aparelhos, casa
+                    W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
+                    T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log, olho=casa.pc_central('sala', 'olho', quem.lower()))
                 except Exception as e: log('vídeo: não ligou (%s); sigo com a foto' % str(e)[:160])
             while time.time() < vence and not para.is_set():
                 while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
