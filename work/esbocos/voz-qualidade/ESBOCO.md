@@ -208,3 +208,4 @@ juntava 3 países. O ouvido do dono decide se são 2 pessoas; se forem, essas co
   dentro ≥ 0,5 e diferentes entre si ≤ 0,2) e saiu do gabarito. Prova de novo: pessoas diferentes 80,6% respondidas com 0 erro;
   a mesma pessoa 66,7% respondidas, 0,8% erro (2 pares); cruzamento 4,2% → 3,0–3,3%. Sobram 3 contas que não se parecem consigo
   mesmas sem dar 2 + 2 (es 5379aa78, pt 5319e4ca, pt 7b6a772c): microfone/ruído diferente ou 3 vozes — o ouvido do dono decide.
+- O OUVIDO DO DONO conferiu também QUAIS: "1 e 4 são uma pessoa, 2 e 3 são a outra" — exatamente o que o ouvido de timbre disse antes (0,69 e 0,72). A pista da identidade vale.
