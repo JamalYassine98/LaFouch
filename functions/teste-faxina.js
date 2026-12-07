@@ -57,6 +57,12 @@ function nuvem(salas) {
   db = nuvem([salas[0], { codigo: '777777', doc: { estado: 'parada', criada: T - 2 * H }, mensagens: [msg('s1', 'dono', 5), msg('s2', 'dono', 6)], ordens: [], respostas: [] }]);
   await Faxina.faz(db.io, '222222', T);
   ok(db.movidas.p.mensagens.map((m) => m.id).join() === 's1,s2', 'sala sem nenhuma fala do Claude: passam todas as do dono, na ordem');
+  // a limpeza de verdade (index.js) apaga a SALA INTEIRA — documento e TODAS as subcoleções (mensagens, ordens, respostas, aqui,
+  // videoPede, videoResp…) — e as fotos do prefixo da sala: nada de lista de subcoleções para esquecer uma nova (mesa em vídeo, 06/12)
+  const idx = require('fs').readFileSync(__dirname + '/index.js', 'utf8');
+  const limpa = idx.slice(idx.indexOf('  limpa: async (c) => {'), idx.indexOf('\n  },', idx.indexOf('  limpa: async (c) => {')));
+  ok(/fsx\(\)\.recursiveDelete\(fsx\(\)\.doc\('salas\/' \+ c\)\)/.test(limpa) && /deleteFiles\(\{ prefix: 'salas\/' \+ c \+ '\/' \}\)/.test(limpa),
+    'a limpeza apaga a sala inteira (recursiveDelete: leva videoPede/videoResp e qualquer subcoleção) e as fotos do prefixo');
   console.log(falhas ? falhas + ' FALHA(S)' : 'faxina: ' + n + ' testes ok');
   process.exit(falhas ? 1 : 0);
 })();

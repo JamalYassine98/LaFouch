@@ -124,6 +124,10 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   Se a faxina falhar, a entrada vale assim mesmo. Prova: teste-faxina.js e teste-sala.js.
 - ORDENS DA SALA (06/12 18:10): além do celular, as sessões da sala (login atual, sala viva) LISTAM `salas/<c>/ordens`, para numerar depois
   da faxina, que traz pendências. Escrever continua só com o próprio nome (<SESSÃO>-nnnn).
+- MESA EM VÍDEO V1 (aprovado 06/12 21:13; work/esbocos/mesa-video; só teste): só a APRESENTAÇÃO WebRTC passa pela nuvem.
+  `salas/<c>/videoPede/<QUEM>` {id ≤ 40, oferta ≤ 20000, em}: só o celular dono da sala escreve. `videoResp/<QUEM>` {id, resposta ≤ 20000, em}:
+  só o crachá de QUEM (login da sala, sessão = QUEM) escreve. Leem o celular e QUEM; ninguém lista nem apaga; QUEM = uma das sessões (SESSOES).
+  A faxina leva tudo (apaga a sala inteira com recursiveDelete).
 - CÂMERA DA REUNIÃO (Mesa parte 3, 05/12; work/esbocos/mesa-compartilhada/CAMERA.md; só teste): `salas/<c>/aqui/<SESSÃO>` =
   {sessao, tela ≤ 80, faz ≤ 80, x, y (0–100), foto '' ou 'salas/<c>/aqui/<SESSÃO>.jpg', em (número)}, só esses campos.
   Grava (cria e sobrescreve, nunca apaga) só a própria sessão, com o login da sala (geração atual) e a sala viva.

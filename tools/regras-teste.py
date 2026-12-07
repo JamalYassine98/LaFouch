@@ -172,6 +172,23 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
           && request.resource.data.foto in ['', 'salas/' + c + '/aqui/' + s + '.jpg'] && request.resource.data.em is number;
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
       }
+      // VÍDEO DE VERDADE (aprovado pelo dono 06/12 21:13; work/esbocos/mesa-video): só a APRESENTAÇÃO WebRTC — o vídeo não passa aqui.
+      // videoPede/<QUEM>: o celular do dono (quem olha) deixa a OFERTA; videoResp/<QUEM>: o aparelho de QUEM (o crachá dele) responde.
+      // QUEM = uma das sessões da sala (a mesma lista SESSOES). A faxina da mesa leva os dois junto (apaga a sala inteira).
+      match /videoPede/{s} {
+        allow create, update: if doAparelho(c) && viva(c) && s.matches('^(""" + '|'.join(SESSOES) + """)$')
+          && request.resource.data.keys().hasOnly(['id', 'oferta', 'em']) && request.resource.data.keys().hasAll(['id', 'oferta', 'em'])
+          && request.resource.data.id is string && request.resource.data.id.size() <= 40
+          && request.resource.data.oferta is string && request.resource.data.oferta.size() <= 20000 && request.resource.data.em is number;
+        allow get: if (doAparelho(c) || (daSala(c) && s == request.auth.token.sessao)) && viva(c);
+      }
+      match /videoResp/{s} {
+        allow create, update: if daSala(c) && viva(c) && s == request.auth.token.sessao
+          && request.resource.data.keys().hasOnly(['id', 'resposta', 'em']) && request.resource.data.keys().hasAll(['id', 'resposta', 'em'])
+          && request.resource.data.id is string && request.resource.data.id.size() <= 40
+          && request.resource.data.resposta is string && request.resource.data.resposta.size() <= 20000 && request.resource.data.em is number;
+        allow get: if (doAparelho(c) || (daSala(c) && s == request.auth.token.sessao)) && viva(c);
+      }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       match /respostas/{n} {
         allow create: if n.matches('^""" + NOME + """$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
