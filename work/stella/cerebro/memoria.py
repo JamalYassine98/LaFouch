@@ -1,8 +1,8 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # A MEMÓRIA DA STELLA (dono 07/12 04:45: "se lembre da Stella, o cérebro é dela, o Argus é só um pedaço"; 04:21: "é um Argus só").
 # Cada conversa do dono com um robô fica AQUI, no cérebro da Stella — não no código do robô nem num lugar: o que o dono disse ao Argus
-# na Reunião ele sabe no escritório, e o contrário. Uma linha por fala {em, robo, lugar, de, texto}. Mora junto do aprendizado
-# (D:\Stella\central\memoria); a prova troca a PASTA por uma de mentira. Prova: work/stella/provas/prova_plantao.py (21) e prova_argus_obedece.py.
+# na Reunião ele sabe no escritório, e o contrário. Uma linha por fala {em, robo, lugar, de, texto}. MORA NA NUVEM (stellaMemoria/<robô>,
+# guarda.py; dono 07/12 04:47); a máquina onde ela está guarda a cópia em <central>/memoria. A prova troca a PASTA por uma de mentira. Prova: work/stella/provas/prova_plantao.py (21) e prova_argus_obedece.py.
 import json, os
 
 PASTA = None
@@ -22,12 +22,19 @@ def _velhas(robo):
     return sorted(L, key=lambda x: x.get('em', ''))
 
 
+def _todas(robo):   # a memória mora na NUVEM (guarda.py; dono 07/12 04:47) — o arquivo é a cópia desta máquina
+    import guarda
+    L = guarda.le('stellaMemoria', robo, _arq(robo))
+    if not L:   # a primeira vez: a memória nasce das conversas que a ponte guardava por lugar (nada se perde na mudança)
+        V = [dict(x, robo=robo) for x in _velhas(robo)]
+        if V: guarda.grava('stellaMemoria', robo, _arq(robo), V); L = V
+    return L
+
+
 def recente(robo, lugar, n=12):
     """as últimas falas do robô com o dono, de TODOS os lugares (as de outro lugar vêm marcadas: "[no escritório] …"), no formato da sala"""
-    try: linhas = [json.loads(l) for l in open(_arq(robo), encoding='utf-8').read().splitlines() if l.strip()]
-    except FileNotFoundError: linhas = _velhas(robo)
     out = []
-    for x in linhas[-n:]:
+    for x in _todas(robo)[-n:]:
         tx = x.get('texto') or ''
         if x.get('lugar') != lugar: tx = '[%s] %s' % (LUGARES.get(x.get('lugar'), x.get('lugar') or '?'), tx)
         out.append({'em': x.get('em', ''), 'de': 'dono' if x.get('de') == 'dono' else 'claude', 'sessao': None if x.get('de') == 'dono' else robo.upper(), 'texto': tx})
@@ -35,10 +42,6 @@ def recente(robo, lugar, n=12):
 
 
 def lembra(robo, lugar, em, texto, fala):
-    f = _arq(robo)
-    if not os.path.exists(f):   # a memória velha entra antes da primeira linha nova (nada se perde na mudança)
-        with open(f, 'a', encoding='utf-8') as o:
-            for x in _velhas(robo): o.write(json.dumps(dict(x, robo=robo), ensure_ascii=False) + '\n')
-    with open(f, 'a', encoding='utf-8') as o:
-        o.write(json.dumps({'em': em, 'robo': robo, 'lugar': lugar, 'de': 'dono', 'texto': texto}, ensure_ascii=False) + '\n')
-        if fala: o.write(json.dumps({'em': em, 'robo': robo, 'lugar': lugar, 'de': robo, 'texto': fala}, ensure_ascii=False) + '\n')
+    import guarda
+    novas = [{'em': em, 'robo': robo, 'lugar': lugar, 'de': 'dono', 'texto': texto}] + ([{'em': em, 'robo': robo, 'lugar': lugar, 'de': robo, 'texto': fala}] if fala else [])
+    guarda.grava('stellaMemoria', robo, _arq(robo), _todas(robo) + novas)

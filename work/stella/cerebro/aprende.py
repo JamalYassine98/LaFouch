@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O APRENDIZADO DA STELLA (B5 do plano aprovado 06/12 20:56; dono 23:55: "sim, imediatamente… se consertarmos todos os bugs ele fica
-# sem coisas para consertar"). Mora no PC (D:\Stella\central\aprendizado): é da Stella, não do Argus nem do Groq — não se perde
-# quando a cota acaba nem quando o projeto muda.
+# sem coisas para consertar"). É da Stella, não do Argus nem do Groq: MORA NA NUVEM (dono 07/12 04:47, guarda.py — stellaAprendizado);
+# a máquina onde ela está (PC ou nuvem) guarda a cópia em <central>/aprendizado.
 #   PARTE 1 · O DIÁRIO DE CASOS: cada pedido do dono vira um caso (o pedido, a tela, o que ele respondeu, o que a mão fez, o resultado)
 #             e a mensagem seguinte do dono dá o VEREDITO (bom / ruim). Ao responder, ele relê os casos parecidos que deram certo
 #             (e os que deram errado, para não repetir).
@@ -18,20 +18,15 @@ def pasta(*m):
     p = PASTA or casa.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, *m)
 
 
-def _le(nome):
-    try: return [json.loads(l) for l in open(pasta(nome), encoding='utf-8') if l.strip()]
-    except OSError: return []
+def _le(nome):   # o cérebro mora na NUVEM (guarda.py; dono 07/12 04:47); o arquivo de sempre é a cópia desta máquina
+    import guarda; return guarda.le('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome))
 
 
 def _grava(nome, linhas):
-    f = pasta(nome); t = f + '.novo'
-    with open(t, 'w', encoding='utf-8') as o:
-        for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
-    os.replace(t, f)
+    import guarda; guarda.grava('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), linhas)
 
 
-def _soma(nome, x):
-    with open(pasta(nome), 'a', encoding='utf-8') as o: o.write(json.dumps(x, ensure_ascii=False) + '\n')
+def _soma(nome, x): _grava(nome, _le(nome) + [x])
 
 
 _PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela argus senhor '

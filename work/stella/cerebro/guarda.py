@@ -1,0 +1,93 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# A PORTA DE GUARDAR DO CÉREBRO DA STELLA (dono 07/12 04:47–05:04: "Stella é a colmeia, ela MORA na nuvem e fica mais forte com o PC; se o
+# PC desligar ela enfraquece mas continua trabalhando"; "o cérebro é dela, o Argus é só um pedaço"). O que ela aprende (aprende.py) e
+# lembra (memoria.py) passa SÓ por aqui. A casa é a NUVEM de teste (Firestore: <coleção>/<documento> {linhas}), com o crachá do robô —
+# o mesmo no PC e na nuvem. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
+# perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
+# Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
+import json, os, time, urllib.request, urllib.error
+
+NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
+MAX = 1500            # a nuvem guarda as últimas N linhas de cada documento (o documento tem limite de tamanho)
+FS = 'https://firestore.googleapis.com/v1/projects/lafouch-teste/databases/(default)/documents'
+_VISTO = {}           # (coleção, documento) → (hora, linhas): várias leituras na mesma resposta não vão à nuvem de novo
+FRESCO = 3            # segundos
+NAO_EXISTE = ()       # a nuvem ainda não tem o documento (≠ documento vazio: o dono pode ter apagado tudo)
+
+
+class Firestore:
+    """a nuvem de verdade: <coleção>/<documento> {linhas: uma linha JSON por linha}, com o crachá do robô (stellaPasse)"""
+    def __init__(s, robo='argus'): s.robo = robo
+    def _tok(s):
+        if os.environ.get('STELLA_TRABALHO'):   # o corpo da NUVEM (central/lugar.py): o Google prova quem é a máquina
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import lugar
+            return lugar.passe(s.robo)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import ponte_stella
+        return ponte_stella.cracha(s.robo)   # o PC
+    def le(s, col, doc):
+        r = urllib.request.Request('%s/%s/%s' % (FS, col, doc), headers={'Authorization': 'Bearer ' + s._tok()})
+        try: d = json.loads(urllib.request.urlopen(r, timeout=15).read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return NAO_EXISTE
+            raise
+        return [json.loads(l) for l in ((d.get('fields') or {}).get('linhas') or {}).get('stringValue', '').splitlines() if l.strip()]
+    def grava(s, col, doc, linhas):
+        corpo = {'fields': {'robo': {'stringValue': s.robo}, 'linhas': {'stringValue': '\n'.join(json.dumps(x, ensure_ascii=False) for x in linhas)}}}
+        r = urllib.request.Request('%s/%s/%s?updateMask.fieldPaths=robo&updateMask.fieldPaths=linhas' % (FS, col, doc), data=json.dumps(corpo).encode(),
+                                   headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'}, method='PATCH')
+        urllib.request.urlopen(r, timeout=15).read(); return True
+
+
+class SoCopia:   # uma caixa de PROVA (fora do cérebro de verdade) nunca escreve na nuvem de verdade
+    def le(s, col, doc): return None
+    def grava(s, col, doc, linhas): return False
+
+
+def _de_verdade(arq):   # o arquivo é do cérebro de verdade? (a central do PC ou o trabalho da nuvem) — só ele fala com a nuvem
+    raiz = os.environ.get('STELLA_TRABALHO') or casa.pc_central()
+    return os.path.abspath(arq).startswith(os.path.abspath(raiz) + os.sep)
+
+
+def _nuvem(arq=''): return NUVEM if NUVEM is not None else (Firestore() if _de_verdade(arq) else SoCopia())
+
+
+def _copia(arq):
+    try: return [json.loads(l) for l in open(arq, encoding='utf-8') if l.strip()]
+    except OSError: return None
+
+
+def _guarda_copia(arq, linhas, por_mandar):
+    os.makedirs(os.path.dirname(arq), exist_ok=True); t = arq + '.novo'
+    with open(t, 'w', encoding='utf-8') as o:
+        for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
+    os.replace(t, arq)
+    if por_mandar: open(arq + '.por-mandar', 'w').write(str(time.time()))
+    elif os.path.exists(arq + '.por-mandar'): os.remove(arq + '.por-mandar')
+
+
+def _manda(col, doc, linhas, arq=''):
+    try: return bool(_nuvem(arq).grava(col, doc, linhas[-MAX:]))
+    except Exception: return False   # sem internet ou a nuvem recusou: fica "por mandar" na cópia (a Stella enfraquece, não perde)
+
+
+def le(col, doc, arq):
+    """as linhas de <coleção>/<documento>. A nuvem manda; sem ela, a cópia desta máquina (arq)."""
+    k = (col, doc, arq); v = _VISTO.get(k)
+    if v and time.time() - v[0] < FRESCO: return list(v[1])
+    copia = _copia(arq)
+    if copia is not None and os.path.exists(arq + '.por-mandar'):   # a cópia tem coisa nova que a nuvem ainda não tem: manda antes
+        if _manda(col, doc, copia, arq): _guarda_copia(arq, copia, False)
+        _VISTO[k] = (time.time(), copia); return list(copia)
+    try: L = _nuvem(arq).le(col, doc)
+    except Exception: L = None
+    if L is None: _VISTO[k] = (time.time(), copia or []); return copia or []   # sem a nuvem: a cópia (e não insiste a cada leitura)
+    if L is NAO_EXISTE:                                                # a primeira vez: o que estava no arquivo sobe
+        L = copia or []
+        _guarda_copia(arq, L, not _manda(col, doc, L, arq))
+    else: L = list(L); _guarda_copia(arq, L, False)
+    _VISTO[k] = (time.time(), L); return list(L)
+
+
+def grava(col, doc, arq, linhas):
+    linhas = list(linhas); _guarda_copia(arq, linhas, True); _VISTO[(col, doc, arq)] = (time.time(), linhas)
+    if _manda(col, doc, linhas, arq): _guarda_copia(arq, linhas, False)

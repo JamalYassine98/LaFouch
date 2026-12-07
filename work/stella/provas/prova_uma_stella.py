@@ -39,10 +39,14 @@ leva = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'-cf - '))
 caso('o caderno é o mesmo (está no projeto e vai na imagem da nuvem)', 'work/stella' in leva and 'caderno' not in fora)
 caso('o saber do projeto (STATUS, mapa, caminhos das telas) chega à nuvem', 'docs' in leva and 'retratos' not in fora,
      'a imagem leva só work/stella e work/kit, sem docs/ e sem os retratos')
-pa, na = onde('aprende', False), onde('aprende', True)
-caso('as LIÇÕES e os casos são os mesmos nos dois corpos', pa == na, 'PC: %s · nuvem: %s' % (pa, na))
-pm, nm = onde('memoria', False), onde('memoria', True)
-caso('a MEMÓRIA das conversas é a mesma nos dois corpos', pm == nm, 'PC: %s · nuvem: %s' % (pm, nm))
+# as lições e a memória moram na NUVEM (cerebro/guarda.py): os dois corpos leem e escrevem o MESMO documento; o disco é só a cópia
+casa_ap = ''.join(linhas('work/stella/cerebro/aprende.py', r"guarda\.(le|grava)\('stellaAprendizado'"))
+casa_me = ''.join(linhas('work/stella/cerebro/memoria.py', r"guarda\.(le|grava)\('stellaMemoria'"))
+regras = ''.join(linhas('firestore.teste.rules', r'match /stella(Aprendizado|Memoria)/'))
+caso('as LIÇÕES e os casos moram num lugar só (a nuvem; o disco é a cópia)', bool(casa_ap))
+caso('a MEMÓRIA das conversas mora num lugar só (a nuvem; o disco é a cópia)', bool(casa_me))
+caso('a nuvem deixa o robô guardar o cérebro (regras stellaAprendizado e stellaMemoria)', 'stellaMemoria' in regras and 'stellaAprendizado' in regras,
+     'falta a regra da stellaMemoria (e a stellaAprendizado ampliada) — NUVEM')
 # 3 · os 6 robôs
 import lugar
 seis = ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus')
