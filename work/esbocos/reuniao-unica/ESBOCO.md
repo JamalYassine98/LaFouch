@@ -40,7 +40,7 @@ FALTA (não é tela): as Reuniões anteriores (a ata, 07/12) entram aqui na pró
 - AJUSTE do dono 08/12 ("voltar a temática azulada da caixa de mensagens; ele tá sem caixa"): na família da Stella a caixa volta ao azul (html.semBarra .cvz, uma regra pela família) e a caixa presa mora numa FAIXA com o fundo da tela + o degradê (o esboço conversa-com-fundo de 07/12 entra aqui). Pendências | Mesa de trabalho: o dono vai trazer a proposta dele.
 
 ## A CONVERSA DE 08/12 À TARDE (o desenho B, decidido com o dono — falta o esboço montável; "não faz esboço ainda")
-- O ESCRITÓRIO = o cartão que se adapta (desenho_cartao_unico.png B + desenho_B_integrado.png): parado, o Argus é o fundo (o rosto inteiro
+- O ESCRITÓRIO = o cartão que se adapta (os desenhos de antes desta conversa — desenho_cartao_unico.png e desenho_B_integrado.png — estão SUPERADOS em work/obsoletos/esbocos/reuniao-unica-desenho-b-superado-08-12: mostravam a linha de aviso, o rosto enorme com fundo de outra cor e o chat por cima do menu; dono 08/12 noite: "isto está ERRADO"; vale ESTE texto): parado, o Argus é o fundo (o rosto inteiro
   dentro do quadro, sem o círculo preto); trabalhando, o rosto vai para o canto (abaixo do "‹ Stella", nunca por cima) e as câmeras
   ocupam o lugar. As 8 câmeras: deslizar para o lado (a 4ª aparece cortada) · as que trabalham primeiro · 8 bolinhas com a cor do estado.
 - PENDÊNCIAS = o pé do cartão do Argus ("Pendências · 7 ›"), leva à tela dela: os AVISOS entram sozinhos como "Novos" (nenhuma linha
