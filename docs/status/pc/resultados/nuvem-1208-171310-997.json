@@ -1,0 +1,14 @@
+{
+ "id": "nuvem-1208-171310-997",
+ "papel": "NUVEM",
+ "quem": "mesa 532769",
+ "commit": "5214d64150c4c5cac5069619f644f489daea330b",
+ "ramo": "pc/nuvem/nuvem-1208-171310-997",
+ "pedido_em": "2026-12-08 17:13:10",
+ "comeco": "2026-12-08 17:14:18",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 24.81,
+ "gasto_hoje_usd": 0.41
+}
