@@ -1,0 +1,52 @@
+# PROVA · O ARGUS CHAMA O OLHO (dono 08/12 18:17, na mesa: "Isso é o exemplo PERFEITO" — o Argus disse que a ESBOCO podia contar o mapa,
+# mas que "ainda não chama as sessões"): quando falta um FATO do projeto, ele mesmo pede ao olho–PC da sessão certa, espera e fala na
+# mesa o que ela achou, dizendo quem conferiu. Tudo de mentira (o cérebro, o PC e o resultado).
+import os, sys, json, tempfile, threading, time
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, L + '/work/stella/central'); sys.path.insert(0, L + '/work/stella/robos/argus/motor')
+import vigia as V, pede_stella as PS, escada
+ok = 0; casos = []
+def caso(n, c, d=''):
+    global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
+# 1 · o cérebro pede o olho: a conversa devolve o "chama" (só sessão conhecida, tarefa curta)
+def com_resposta(j):
+    PS.escada.soma = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
+    return PS.conversa('Argus, quantas telas aprovadas tem o mapa?', lugar='reuniao')
+_soma = escada.soma
+import ferramentas; _ant = ferramentas.antecipa; ferramentas.antecipa = lambda m: []
+r = com_resposta({'resposta': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'certeza': 0.9, 'tipo': 'andamento',
+                  'chama': {'sessao': 'esboco', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'}})
+caso('o cérebro chamou a ESBOCO: a conversa devolve o pedido ao olho', r['chama'] == {'sessao': 'ESBOCO', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'} and 'ESBOCO' in r['texto'], r)
+r = com_resposta({'resposta': 'Vou pedir, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'ROOT; rm -rf', 'tarefa': 'x'}})
+caso('sessão desconhecida no "chama" é ignorada (nada vai ao PC)', r['chama'] is None, r)
+r = com_resposta({'resposta': 'Bom dia, senhor.', 'certeza': 0.9})
+caso('conversa comum: nenhum olho é chamado', r['chama'] is None)
+escada.soma = _soma; ferramentas.antecipa = _ant
+caso('a instrução do cérebro manda chamar sem perguntar (e diz quem cuida de quê)', 'NÃO pergunte se pode' in open(PS.__file__, encoding='utf-8').read())
+# 2 · o vigia: pede ao PC, espera e fala o que a sessão achou
+FALAS, PED = [], []
+RES = {}
+pede = lambda s, t, q: PED.append((s, t, q)) or 'esboco-1208-190000-001'
+res = lambda raiz, p: RES.get(p['id'])
+th = threading.Thread(target=V.chama_olho, args=({'sessao': 'ESBOCO', 'tarefa': 'contar as telas'}, 'Argus, quantas telas?', FALAS.append),
+                      kwargs=dict(log=lambda t: None, pede=pede, resultado=res, raiz='/x', espera=0.05, prazo=5)); th.start()
+time.sleep(0.2); RES['esboco-1208-190000-001'] = {'estado': 'rodando'}; time.sleep(0.2)
+caso('o pedido foi ao olho–PC da ESBOCO, com a pergunta do dono, sem mudar nada, pedindo a linha "PARA O DONO"', PED and PED[0][0] == 'ESBOCO' and PED[0][2] == 'ARGUS'
+     and 'quantas telas' in PED[0][1] and 'NÃO mude nada' in PED[0][1] and 'PARA O DONO' in PED[0][1], PED)
+caso('enquanto a sessão trabalha, o Argus não fala pela metade', FALAS == [], FALAS)
+RES['esboco-1208-190000-001'] = {'estado': 'pronto', 'resumo': 'Li o mapa.\n\nPARA O DONO: São 58 telas aprovadas (docs/APP-MAPA.md §2).'}
+th.join(3)
+caso('terminou: o Argus fala na mesa o que a ESBOCO achou, dizendo quem conferiu', FALAS == ['A ESBOCO conferiu, senhor: São 58 telas aprovadas (docs/APP-MAPA.md §2).'], FALAS)
+FALAS.clear(); RES['e2'] = {'estado': 'erro', 'motivo': 'o Claude Code não está instalado no Ubuntu do PC'}
+V.chama_olho({'sessao': 'APP', 'tarefa': 'x'}, 'p', FALAS.append, log=lambda t: None, pede=lambda *a: 'e2', resultado=res, raiz='/x', espera=0.01, prazo=2)
+caso('o olho falhou: o Argus diz o motivo (nunca fica mudo)', FALAS and 'não conseguiu conferir' in FALAS[0] and 'não está instalado' in FALAS[0], FALAS)
+FALAS.clear(); V.chama_olho({'sessao': 'NUVEM', 'tarefa': 'x'}, 'p', FALAS.append, log=lambda t: None, pede=lambda *a: 'e3', resultado=res, raiz='/x', espera=0.01, prazo=0.05)
+caso('o PC não respondeu no prazo: o Argus avisa que ainda não terminou', FALAS and 'ainda não terminou' in FALAS[0], FALAS)
+# 3 · o atende liga tudo: a resposta "Vou pedir…" sai na hora e o olho é chamado
+CX = tempfile.mkdtemp(); FALAS.clear(); CHAMOU = []
+_co = V.chama_olho; V.chama_olho = lambda ch, t, f, l: CHAMOU.append(ch)
+V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='reuniao',
+         pensa=lambda *a: {'texto': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []})
+time.sleep(0.2); V.chama_olho = _co
+caso('na mesa: o Argus diz que vai pedir e chama o olho', FALAS and 'Vou pedir à ESBOCO' in FALAS[0] and CHAMOU == [{'sessao': 'ESBOCO', 'tarefa': 'contar'}], (FALAS, CHAMOU))
+print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

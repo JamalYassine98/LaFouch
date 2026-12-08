@@ -83,10 +83,10 @@ ok('com a tela dele, "Aperta a aba de ajustes" vira toque em Ajustes',
    vigia.toque_pedido('Aperta a aba de ajustes', {'faz': 'toca', 'texto': 'Ajustes'}, ['Início', 'Ajustes'], H) == {'faz': 'toca', 'texto': 'Ajustes'})
 ok('a ficha vai sem os "Exemplos de fala" (ele repetia "selo dado. 12 telas")', 'selo dado' not in pede_stella._ficha() and 'Argus' in pede_stella._ficha())
 # R1 DA RECEPÇÃO (dono 22:34) → B3 (dono 08/12: "consultar, não decorar"): o retrato do time (docs/STATUS.md) não vai mais enfiado na
-# ficha; o Argus CONSULTA "mudou_hoje" quando precisa, e sem achar diz "Não sei, senhor — chamo a <SESSÃO>?"
+# ficha; o Argus CONSULTA "mudou_hoje" quando precisa, e sem achar ele mesmo CHAMA o olho da sessão (dono 08/12: não pergunta se pode)
 import ferramentas
 f = pede_stella._ficha('o que a APP está fazendo?'); t = ferramentas.consulta({'onde': 'mudou_hoje'})
 src = open(os.path.join(os.path.dirname(pede_stella.__file__), 'pede_stella.py'), encoding='utf-8').read()
-ok('o time agora vem pela consulta "mudou_hoje" (quem faz o quê + o que foi enviado), não enfiado na ficha, e o "chamo a <SESSÃO>?" continua',
-   'O TIME AGORA' not in f and ('Quem está fazendo o quê agora' in t or 'Últimas mudanças' in t) and 'chamo a <SESSÃO>' in src)   # quem faz o quê só aparece quando alguém marcou o começo
+ok('o time agora vem pela consulta "mudou_hoje" (quem faz o quê + o que foi enviado), não enfiado na ficha, e sem achar ele chama o olho (o "chama")',
+   'O TIME AGORA' not in f and ('Quem está fazendo o quê agora' in t or 'Últimas mudanças' in t) and '"chama": {"sessao"' in src)   # quem faz o quê só aparece quando alguém marcou o começo
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

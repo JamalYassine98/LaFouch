@@ -159,6 +159,9 @@ def _mesma_resposta(a, b):
     return ac(a) == ac(b) and num(a) == num(b)
 
 
+OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')   # os olhos que o Argus pode chamar (as sessões)
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     sys.path.insert(0, casa.cerebro()); import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
@@ -183,7 +186,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
          'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
-         '(se for coisa do time: "Não sei, senhor — chamo a <SESSÃO>?"). '
+         '(nunca chute). CHAMAR O OLHO (dono 08/12: "o exemplo PERFEITO"): se o que falta é coisa do time que se acha lendo o projeto ou '
+         'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: chame você mesmo a sessão '
+         'certa — ESBOCO (esboços, mapa, aprovados) · APP (o código do app) · SITE · NUVEM (functions, regras) · PC (o computador, Android) · '
+         'RETRATOS · IDEIAS — pondo {"chama": {"sessao": "<SESSÃO>", "tarefa": "<o que ela deve achar, uma frase>"}, "resposta": "Vou pedir '
+         'à <SESSÃO>, senhor; respondo assim que ela conferir.", "certeza": 0.9}. Só para FATO do projeto, nunca para conversa. '
          'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
          'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '
          'andamento · outro). PENSE ANTES (dono 07/12): ponha também "fatos", a lista do que você afirma, cada um com a FONTE de onde '
@@ -225,9 +232,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     a = j.get('acao') if j else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
                                       or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
+    ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
+    ch = {'sessao': ch['sessao'].upper(), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
+          and ch['sessao'].upper() in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
     # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
+    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'chama': ch, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

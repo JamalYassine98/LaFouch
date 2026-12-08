@@ -247,6 +247,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
         else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')
+        if rp.get('chama'):   # o Argus chamou o olho certo: o pedido vai ao PC agora e a resposta chega na mesa quando a sessão conferir
+            threading.Thread(target=chama_olho, args=(rp['chama'], texto, fala, log), daemon=True).start()
         if rp.get('acao'):   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
             import queue; volta = queue.Queue(); pedidos.put((rp['acao'], volta))
             try: rp['resultado'] = 'Feito: %s.' % volta.get(timeout=20)
@@ -260,6 +262,34 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
     finally:
         try: _memoria(CX).lembra(QUEM.lower(), lugar, em, texto, ' '.join(disse))
         except Exception as e: log('memória: %s' % str(e)[:160])
+
+
+OLHO_TAREFA = ('O Argus está na mesa com o dono e precisa de um FATO do projeto para responder. O dono perguntou: "%s". O que achar: %s. '
+               'Leia o que precisar (CLAUDE.md, docs/, work/esbocos/…) e NÃO mude nada no projeto. Termine o resumo com UMA linha assim: '
+               '"PARA O DONO: <a resposta em até 2 frases, em português, dizendo de onde tirou>".')
+
+
+def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
+    """O ARGUS CHAMA O OLHO (dono 08/12 18:17: "o exemplo PERFEITO"): o pedido ao olho–PC da sessão (pelo plano primeiro; o plantão
+    roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
+    import trabalho as T
+    s = ch['sessao']
+    try: pid = (pede or T.pede_local)(s, OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa']), 'ARGUS')
+    except Exception as e: fala('Senhor, não consegui chamar a %s agora (%s).' % (s, str(e)[:120])); return None
+    log('o Argus chamou o olho %s: %s' % (s, pid))
+    fim = time.time() + prazo
+    while time.time() < fim:
+        time.sleep(espera)
+        r = (resultado or T.resultado)(raiz or casa.raiz(), {'id': pid, 'papel': s})
+        if not r or r.get('estado') not in T.ESTADOS_FIM: continue
+        if r['estado'] == 'pronto':
+            txt = str(r.get('resumo') or '')
+            m = re.search(r'PARA O DONO:\s*(.+)', txt)
+            fala(('A %s conferiu, senhor: %s' % (s, (m.group(1) if m else txt).strip().strip('"')))[:500])
+        else: fala('Senhor, a %s não conseguiu conferir: %s' % (s, str(r.get('motivo') or r.get('resumo') or r['estado'])[:300]))
+        return pid
+    fala('Senhor, a %s ainda não terminou de conferir (o PC pode estar ocupado ou desligado). Pergunte de novo daqui a pouco.' % s)
+    return pid
 
 
 ENTREI = 'Entrei. Estou olhando a tela.'

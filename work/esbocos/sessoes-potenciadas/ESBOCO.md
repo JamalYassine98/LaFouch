@@ -87,3 +87,9 @@ manda (a linha rate_limit_event do stream-json: o uso da semana e das 5 h, o est
 semana 87%, 5 h 45%); os créditos valem até essa hora, depois o plano de novo. Rede de segurança: QUALQUER falha do plano (frase nova,
 queda) faz o mesmo trabalho seguir UMA vez pelos créditos. Cada resultado guarda o uso do plano.
 Código: central/trabalho.py (conta · creditos · plano · plano_cheio · le_plano · bateu_limite · _lanca). Prova: prova_trabalho 34/34.
+
+## O Argus chama o olho (dono 08/12 18:17, na mesa: "Isso é o exemplo PERFEITO") — por dentro, sem tela
+Quando falta um FATO do projeto (contar no mapa, conferir um esboço, o código de uma tela), o cérebro do Argus põe
+{"chama": {"sessao", "tarefa"}} e responde "Vou pedir à <SESSÃO>, senhor…"; o vigia pede ao olho–PC dessa sessão (pelo plano primeiro),
+espera o resultado e fala na mesa "A <SESSÃO> conferiu, senhor: …" (a linha "PARA O DONO" do resumo). Erro e demora também são ditos.
+Código: robos/argus/motor/pede_stella.py (conversa → chama) · central/vigia.py (chama_olho). Prova: prova_argus_chama_olho 10/10.
