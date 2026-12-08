@@ -132,8 +132,7 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   **O BOLETIM DO CÉREBRO (08/12):** FEITO — a escada que SEGUE O PLANO DO MÊS (cotas: bolsos, Titan) · os DEGRAUS por pergunta (a certeza)
   · a ESCADA QUE SOMA (Groq e PC juntos; o Claude decide com os fatos e os rascunhos) · NÃO SER MENTE FECHADA (pessoas × fatos; repensar;
   2 casos na prova) · a STELLA ESTUDA SOZINHA (4 faixas, a lista dos casos, o estudo com fonte e exame, o ciclo) · a sobra que estuda · a
-  conta exata e a conferência do Titan · B1 (o cérebro) · B5 (o aprendizado: casos, aprende/esquece, lições). FALTA — o ponto 2 refeito
-  (a conferência como EXERCÍCIO: o ramo esboco/pensa-confere tem (1)(2); falta juntar com a escada nova e o estudo quieto) · B2 (o ciclo
+  conta exata e a conferência do Titan · B1 (o cérebro) · B5 (o aprendizado: casos, aprende/esquece, lições). FEITO 08/12 — o ponto 2 refeito (a conferência como EXERCÍCIO, juntada à escada nova; o estranho vira estudo quieto). FALTA — B2 (o ciclo
   olha → planeja → toca → CONFERE, vários passos) · B3 (as ferramentas NA CONVERSA: a memória, o mapa, o que mudou hoje) · B4 (os 10
   conhecimentos) · B6 (o PLACAR por habilidade) · B7 (o treino do modelo do PC, depois) · a CONFERÊNCIA INTELIGENTE do Argus (o selo,
   3 partes) · o Argus lê as páginas de cobrança · a memória só (uma porta) · ligar tudo (NUVEM e PC).
@@ -159,10 +158,9 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   nasce com a ÁREA dela (atendimento, finanças, conferência, código do app…) e só entra na hora de pensar quando a pergunta é daquela área;
   outra área só a usa se a lição disser que a TOCA (ex.: um preço errado na tela = conferência E finanças); e ela só entra valendo se a
   prova de CADA área que ela toca não piorar.
-  AS 7 IDEIAS (07/12, aprovadas): (a) os vereditos na nuvem — FEITO (aprende pela guarda) · (b) a SAÚDE DOS DEGRAUS na nuvem — FALTA
-  (hoje só na memória de cada máquina) · (c) a lição nova APRIMORA a velha — FALTA (o estudo ainda só acrescenta) · (d) o DEGRAU ESCOLHIDO
-  PELA NOTA da prova (por tipo de pergunta) — FALTA · (e) a ATA vira memória — em parte (ata.py) · (f) a MEMÓRIA LONGA RESUMIDA — FALTA ·
-  (g) a certeza — FEITO; "sem certeza, pergunta ao dono" — FALTA (hoje fala a melhor). E a RECEPÇÃO da mesa pela Lulinet e a ATA pela
+  AS 7 IDEIAS (07/12, aprovadas): (a) os vereditos na nuvem — FEITO (aprende pela guarda) · (b) a SAÚDE DOS DEGRAUS na nuvem — FEITO 08/12 · (c) a lição nova APRIMORA a velha — FEITO 08/12 (+ as áreas não se misturam) · (d) o ROTEADOR QUE APRENDE
+  (por tipo, com a auditoria por amostra) — FEITO 08/12 · (e) a ATA vira memória — em parte (ata.py) · (f) a MEMÓRIA EM CAMADAS com a prova da memória — FEITO 08/12 ·
+  (g) a certeza — FEITO; "sem certeza, diz ao dono e vira estudo" — FEITO 08/12. E a RECEPÇÃO da mesa pela Lulinet e a ATA pela
   Laulinet (06/12 22:27, para gastar menos) — com a mesa. NOVO 08/12 (o dono: "e se o PC e o Groq concordam mas estão errados?"): a
   AUDITORIA POR AMOSTRA — uma parte das respostas em que os dois concordaram vai ao Claude (com a sobra) para conferir; o tipo de pergunta
   em que os dois erram JUNTOS passa a subir sempre · o que o código confere (conta, botão que existe) é conferido pelo código.
