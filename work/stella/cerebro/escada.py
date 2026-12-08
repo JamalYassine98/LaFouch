@@ -411,8 +411,8 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
 # modelo: o trabalho do olho vem com o modelo do peso — o Opus para programar e para a lógica pesada, o Sonnet para investigar e
 # comparar, o Haiku para o simples (ler, contar, resumir, conferir uma lista). Na dúvida, sobe (os mesmos resultados vêm antes do gasto).
 MODELO_SESSAO = {'simples': 'haiku', 'normal': 'sonnet', 'pesado': 'sonnet', 'muito': 'opus'}
-_LEVE = re.compile(r'^\W*(conta|lista|resume|l[eê]\b|busca|procura|confere a lista|copia|mostra)', re.I)
-_MEXE = re.compile(r'(implementa|conserta|corrig|muda[r ]|escrev|cria[r ]|refaz|edita|commit|publica)', re.I)
+_LEVE = re.compile(r'^\W*(conta|conte|lista|liste|resume|resuma|l[eê]|leia|busca|busque|procura|procure|confere a lista|copia|copie|mostra|mostre)\b', re.I)   # o imperativo e o presente (PC 08/12: "Leia…" ia ao sonnet)
+_MEXE = re.compile(r'(implement|consert|corri[gj]|mud[ae]|escrev|cri[ae]\b|refa[zç]|edit|commit|publi[cq])', re.I)   # a raiz do verbo: "Implemente…" também (PC 08/12)
 
 
 def modelo_sessao(pedido):
