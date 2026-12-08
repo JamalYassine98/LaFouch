@@ -23,7 +23,23 @@ r, L, b = caso({'codigo': '977556', 'batida': 900}, {'estado': 'ligada', 'vence'
 r, L, b = caso({'codigo': '977556', 'batida': 900, 'fechada': True}, aberta); v(not L, 'já marcada fechada → nem pergunta à nuvem')
 r, L, b = caso(None, aberta); v(not r and not L, 'nunca houve mesa → nada')
 r, L, b = caso({'codigo': '977556', 'batida': 900}, aberta); v(b['batida'] == 1000.0, 'a tentativa marca a batida (uma por vez)')
-import vigia
+import vigia, threading
+class Rec:
+    def entra(s): raise SystemExit('a sala não abriu: código errado, vencido ou já em uso')
+class Trancada:
+    def entra(s): raise SystemExit('a sala não abriu: muitos códigos errados — espere 10 min')
+for S_, nome in ((Rec(), 'código recusado'), (Trancada(), 'sala trancada')):
+    CX = tempfile.mkdtemp(); os.makedirs(os.path.join(CX, 'sala')); b0 = {'codigo': '977556', 'batida': 900}
+    json.dump({'codigo': '977556'}, open(vigia.ultima_arq(CX), 'w')); json.dump(b0, open(vigia.bate_arq(CX, '977556'), 'w'))
+    try: P.retoma(CX, lambda t: None, abre=lambda c: S_, liga=lambda c, cx: None, agora=lambda: 1000.0)
+    except SystemExit: pass
+    r2 = P.retoma(CX, lambda t: None, abre=lambda c: 1/0, liga=lambda c, cx: None, agora=lambda: 1040.0)   # 40 s depois: se tentasse, daria ZeroDivisionError
+    v(r2 is False, '%s → 30 s depois NÃO tenta de novo (o laço de "códigos errados")' % nome)
+ev = threading.Event(); th = threading.Thread(target=ev.wait, daemon=True); th.start(); vigia.ATIVO['977556'] = th
+CX = tempfile.mkdtemp(); os.makedirs(os.path.join(CX, 'sala')); json.dump({'codigo': '977556'}, open(vigia.ultima_arq(CX), 'w')); json.dump({'codigo': '977556', 'batida': 900}, open(vigia.bate_arq(CX, '977556'), 'w'))
+v(P.retoma(CX, lambda t: None, abre=lambda c: 1/0, liga=lambda c, cx: 1/0, agora=lambda: 1000.0) is False, 'vigia VIVO (só ocupado, batida velha) → a ponte não entra de novo nem abre outro')
+ev.set(); th.join(); v(not vigia.vivo('977556'), 'vigia que acabou deixa de contar como vivo')
+import importlib; vigia.ATIVO['x'] = 1; importlib.reload(vigia); v(vigia.ATIVO.get('x') == 1, 'o código novo sem religar não esquece os vigias vivos'); vigia.ATIVO.clear()
 CX = tempfile.mkdtemp(); os.makedirs(os.path.join(CX, 'sala'))
 json.dump({'codigo': '111111'}, open(vigia.ultima_arq(CX), 'w')); v(vigia.ultima(CX) == '111111', 'a mesa mais nova fica anotada (o sala_entra)')
 v(vigia.bate_arq(CX, '111111') != vigia.bate_arq(CX, '222222'), 'cada mesa tem a sua batida (dois vigias nunca se pisam)')

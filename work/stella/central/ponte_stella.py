@@ -231,8 +231,15 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
     try: b = json.load(open(bat, encoding='utf-8'))
     except Exception: b = {}
     if b.get('fechada') or not (cod.isdigit() and len(cod) == 6) or agora() - b.get('batida', 0) < 30: return False
+    if vigia.vivo(cod): return False   # o vigia está na mesa (só ocupado): entrar de novo abriria outra geração do crachá e derrubaria ele e as mãos
     json.dump({'codigo': cod, 'batida': agora()}, open(bat, 'w'))   # uma tentativa por vez (a próxima, só se a batida parar de novo)
-    S = (abre or vigia.abre_sala)(cod); S.entra(); d = S.sala() or {}
+    S = (abre or vigia.abre_sala)(cod)
+    try: S.entra()
+    except SystemExit as e:   # a sala recusou: código vencido/de mesa fechada = acabou (cada tentativa conta como 'código errado' e trancava a sala de todos por 10 min)
+        if 'bloqueado' in str(e): json.dump({'codigo': cod, 'batida': agora() + 900}, open(bat, 'w'))   # trancada: espera 15 min, nem pergunta
+        elif 'código' in str(e): json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w'))
+        raise
+    d = S.sala() or {}
     if d.get('estado') != 'ligada':   # a mesa acabou (a sala diz; ela não tem prazo): não se tenta mais (a próxima nasce do sala_entra)
         json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w')); return False
     log('a mesa %s continua aberta: o Argus volta sozinho' % cod)
@@ -271,7 +278,7 @@ def atende(CX, doc, liga=None):
         json.dump({'codigo': cod}, open(vigia.ultima_arq(CX), 'w'))   # a mesa mais nova manda: o vigia de uma mesa antiga sai sozinho
         try: b = json.load(open(bat, encoding='utf-8'))
         except Exception: b = {}
-        if b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15: return json.dumps({'vigia': 'já estava'})
+        if vigia.vivo(cod) or (b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15): return json.dumps({'vigia': 'já estava'})
         json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
         if liga: liga(cod, CX)
         else:
