@@ -307,9 +307,8 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
         try:
             txt, uso = _pergunta_degrau(d, texto, [], prazo); j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); _acertou(nome)
             if isinstance(j, dict): R[nome] = j
-        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); PAUSA.add(nome) if 'pausa' in str(e) else None; _falhou(nome) if 'sem a chave' not in str(e) else None
+        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); _falhou(nome) if 'sem a chave' not in str(e) else None
         except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler' % nome); _falhou(nome)
-    PAUSA = set()   # quem ficou de fora só por uma PAUSA de minutos (o limite por minuto do Groq), não pelo dia
     T = [threading.Thread(target=um, args=(n,)) for n in baixo]
     for x in T: x.start()
     for x in T: x.join()
@@ -325,10 +324,10 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
             return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)]}
     if len(R) == 1 and serve:   # só um pôde responder (o outro fora)
         n = serve[0]
-        # o mais FRACO sozinho porque o mais forte só PAUSOU (o limite por minuto do Groq) não vale por conta própria quando há o Claude:
-        # ele confere com o rascunho — era onde nasciam quase todas as falhas da prova no PC (08/12). O Groq fora pelo DIA (a cota
-        # acabou, doente, sem chave) = o PC é a reserva e vale sozinho, como sempre (B1); sem o Claude, também.
-        if not (n != baixo[0] and baixo[0] in PAUSA and cotas.bolso(0) == 'mes'):
+        # A REGRA DO DONO (08/12: "usa PC + Groq + Claude; se o Groq cair, continua normalmente usando PC + Claude, e vice-versa"): os
+        # três trabalham juntos; caiu um dos dois de baixo (pausa do minuto, a cota do dia, doente, sem chave — qualquer motivo), o que
+        # sobrou + o Claude seguem: o Claude confere o rascunho dele. Só sem o Claude (sem créditos) o que sobrou vale sozinho.
+        if cotas.bolso(0) != 'mes':
             return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n]}
         caminho.append('só o %s respondeu (o outro fora) — o Claude confere com o rascunho' % n)
     if not caminho or not ('arriscado' in caminho[-1] or 'o Claude confere com o rascunho' in caminho[-1]):

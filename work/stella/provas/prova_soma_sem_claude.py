@@ -29,7 +29,7 @@ caso('o Claude nem foi chamado (sem plano)', not any(n in CH for n in ('Haiku', 
 serve_so_pc = lambda j: j is PC or j.get('resposta') == PC['resposta']
 r = escada.soma('x', aceita=serve_so_pc, compara=difere)
 caso('o que SERVE vem antes: o Groq não serve e o PC serve → vale o PC', r['ultima'] and r['ultima'][1] == 'PC', r.get('ultima'))
-# o PC SOZINHO (o Groq pausado pelo limite do minuto): sem o Claude vale o PC; com o Claude, o Claude confere com o rascunho
+# A REGRA DO DONO (08/12): caiu um dos dois de baixo → o que sobrou + o Claude; sem o Claude, o que sobrou sozinho
 def so_pc(d, texto, imagens, prazo=None, _de_novo=False, **k):
     CH.append(d['nome'])
     if d['tipo'] == 'openai': raise escada.Pula('o Groq pediu 12 s de pausa (limite por minuto)')
@@ -42,4 +42,12 @@ cotas.poe_plano('max', 1, 10); CH.clear(); escada._SAUDE.clear()
 r = escada.soma('x', compara=difere)
 caso('o PC sozinho, COM o Claude: o Claude confere com o rascunho (não vale o mais fraco sozinho)', r['degrau'] == 'Haiku' and 'Haiku' in CH, (r.get('degrau'), CH))
 caso('a resposta do Claude tem espaço para o JSON inteiro (o teto subiu de 400)', escada.MAX_SAIDA_CLAUDE >= 1200)
+def so_groq(d, texto, imagens, prazo=None, _de_novo=False, **k):
+    CH.append(d['nome'])
+    if d['tipo'] == 'ollama': raise escada.Pula('o PC não respondeu (desligado)')
+    if d['tipo'] == 'openai': return json.dumps(GROQ), None
+    return json.dumps({'resposta': 'claude decidiu', 'certeza': 0.9}), (10, 10)
+escada._pergunta_degrau = so_groq; CH.clear(); escada._SAUDE.clear()
+r = escada.soma('x', compara=difere)
+caso('e vice-versa: o PC caiu → o Groq + o Claude (o Claude confere o rascunho do Groq)', r['degrau'] == 'Haiku' and 'Groq' in CH and 'Haiku' in CH, (r.get('degrau'), CH))
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
