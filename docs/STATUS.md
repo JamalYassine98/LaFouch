@@ -104,6 +104,7 @@
 - **28-s5s7-nuvem** — ✅ completo: nuvem 20/11 23:52 + site 1795234339 ('Enviamos um e-mail para confirmar')
 - **29-remendos-parte-4a-dashboard-dia-historico** — ✅ v582 (5.50.7, 20/11) — 0 diferenças em 60 telas · APP
 - **29-s6-vip-nuvem** — ✅ publicado 20/11 15:40 (run 44793310738, sonda 0 falhas) — SITE manda o login no 'presentes' e no 'reservar' (recado 15:41)
+- **30-casa-stella** — esboço pronto — esperando o dono
 - **30-s3-pedido-pela-nuvem** — ✅ completo: parte 1 (15:55) + parte 2 SITE v1795215331 (20:25) + parte 3 regras (20:08, run 44834391367; sonda no ar: criar pedido direto = 403)
 - **30-vistas-pela-analise** — ✅ v583 (5.50.8, 20/11) · APP
 - **31-atendente-ia** — aprovado 28/11 16:46 — implementar (SITE, depois da modularização; fatias pequenas, Argus + OK ESBOCO)
@@ -334,28 +335,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 08/12 06:19 — ESBOCO: Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga).
-- 08/12 05:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
-- 08/12 05:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
-- 07/12 22:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
-- 07/12 20:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
-- 07/12 18:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
-- 07/12 16:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
-- 07/12 16:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
-- 07/12 16:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
-- 07/12 16:14 — PC: correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC
-- 07/12 16:11 — PC: trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12
-- 07/12 15:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
-- 07/12 15:27 — PC: prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)
-- 07/12 13:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
-- 07/12 05:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
-- 07/12 04:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
-- 07/12 03:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba
-- 07/12 03:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
-- 07/12 03:41 — APP: v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos
-- 07/12 03:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
-- 07/12 02:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
-- 07/12 02:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
-- 07/12 02:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780
-- 07/12 02:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
-- 07/12 02:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
+- 08/12 03:19 — ESBOCO: Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga).
+- 08/12 02:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
+- 08/12 02:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
+- 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
+- 07/12 17:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
+- 07/12 15:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
+- 07/12 13:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
+- 07/12 13:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
+- 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
+- 07/12 13:14 — PC: correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC
+- 07/12 13:11 — PC: trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12
+- 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
+- 07/12 12:27 — PC: prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)
+- 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
+- 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
+- 07/12 01:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
+- 07/12 00:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba
+- 07/12 00:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
+- 07/12 00:41 — APP: v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos
+- 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
+- 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
+- 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
+- 06/12 23:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780
+- 06/12 23:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
+- 06/12 23:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
