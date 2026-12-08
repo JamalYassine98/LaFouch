@@ -1,0 +1,9 @@
+{
+ "id": "nuvem-1208-215827",
+ "papel": "NUVEM",
+ "tarefa": "Você é a NUVEM (no PC). O dono autorizou por escrito (08/12 noite): 'Autorizo a NUVEM no PC ajustar a ponte do projeto de teste para aceitar o ramo app/atualiza-ao-vivo e disparar o robô configurar-teste; o oficial continua fechado.' Faça: (1) em tools/configura-publicar-nuvem.sh, SÓ no caminho do TESTE (lafouch-teste), a condição da ponte GitHub→Google passa a aceitar refs/heads/main E refs/heads/app/atualiza-ao-vivo (a loja real continua só o main — não mexa no caminho dela); confira que o papel de Hosting (firebasehosting.admin) da github-publica do teste está no script. (2) git pull, commit e git push (sem forçar) no main. (3) dispare o robô: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/dispatches -f ref=main, e acompanhe (gh api repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/runs) até terminar. Devolva: o que mudou, o número e o resultado da rodada. Nada no oficial (lafouch-2f6bd).",
+ "commit": "b39b46b153b80339db0aacc83b444256cf045bd9",
+ "quem": "NUVEM",
+ "em": "2026-12-08 21:58:27",
+ "modelo": "sonnet"
+}
