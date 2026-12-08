@@ -103,4 +103,4 @@ MELHORA o "onde roda" da parte 1 (PC à noite + sobra do Groq; pagos nunca → a
   pedaço dele), dividida pelos dias até renovar; "usa tudo" (o dono) = a sobra inteira. A reserva NUNCA estuda.
 - RODÍZIO DAS ÁREAS (os robôs são as áreas da Stella); o dono chamou = para na hora; a fila mora na nuvem do cérebro (stellaAprendizado/estudo).
 - Começa pela área do ARGUS (a única com prova: a de raciocínio, que já tem o caso da mãe); cada área abre quando a prova dela existir.
-Falta: P1 (a lista nasce sozinha dos casos ruins — o print da mãe é o 1º) · P3 (quem FAZ o item: o estudo em passos + o exame) · ligar no PC.
+P1 FEITO (estudo.lista: o veredito ruim — agora também "você não entendeu" —, a resposta REPETIDA e o "não sei/não possuo dados" viram itens; o print da mãe vira 4; prova_estudo 23/23). Falta: P3 (quem FAZ o item: o estudo em passos + o exame) · ligar no PC.

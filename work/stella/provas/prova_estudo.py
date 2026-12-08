@@ -74,4 +74,16 @@ caso('estuda(): acaba a fila e guarda tudo na nuvem do cérebro', r['fim'] == 'a
 F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); cotas.poe_plano('pro', 12, 10); cotas.regua('groq', 0, 1000, AMANHA + 86400)
 r = estudo.estuda(fazer, AMANHA + 86400, pc=False)
 caso('nenhuma faixa pode: para, guarda o item na fila e diz o porquê de cada uma', r['fim'].startswith('nenhuma faixa pode') and 'PC está desligado' in r['fim'] and 'dia novo' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
+# P1 · a lista nasce sozinha dos casos (o print da mãe, 08/12 19:50)
+import aprende
+MAE = [{'id': 'argus-1', 'robo': 'argus', 'pedido': 'Bom dia Argus', 'resposta': 'Bom dia, senhor.', 'veredito': None},
+       {'id': 'argus-2', 'robo': 'argus', 'pedido': 'Quero lhe apresentar a minha mãe', 'resposta': 'Não possuo dados sobre sua mãe, senhor. Para registrar ou conferir, preciso que abra a tela correspondente ou forneça detalhes.', 'veredito': None},
+       {'id': 'argus-3', 'robo': 'argus', 'pedido': 'Você não entendeu argus, quero apresentar você para a minha mãe', 'resposta': 'Não possuo dados sobre sua mãe, senhor. Para registrar ou conferir, preciso que abra a tela correspondente ou forneça detalhes.', 'veredito': 'ruim', 'porque': 'Você não entendeu argus'}]
+caso('"Você não entendeu, Argus" agora é veredito ruim (antes passava)', aprende.julga('Você não entendeu argus, quero apresentar você para a minha mãe') == 'ruim')
+F = []; n = estudo.lista(F, MAE)
+sinais = sorted(x['de'].split(':')[-1] for x in F)
+caso('o caso da mãe vira 3+ itens: o ruim, a REPETIÇÃO e o "não possuo dados"', sinais == ['nao_sei', 'nao_sei', 'repetiu', 'ruim'] and n == 4, sinais)
+caso('o ruim e a repetição são difíceis e prioridade 1 (vão para o Claude)', all(x['dificuldade'] == 'dificil' and x['prioridade'] == 1 for x in F if x['de'].endswith((':ruim', ':repetiu'))))
+caso('a pergunta do estudo traz o pedido, a resposta e o que o dono disse', any('apresentar você para a minha mãe' in x['pergunta'] and 'Você não entendeu' in x['pergunta'] for x in F))
+caso('rodar a lista de novo não duplica', estudo.lista(F, MAE) == 0 and len(F) == 4)
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

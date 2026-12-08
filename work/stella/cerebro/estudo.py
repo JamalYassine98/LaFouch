@@ -15,7 +15,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   · RODÍZIO DAS ÁREAS: dentro da mesma prioridade, a área que estudou há mais tempo vai primeiro (nenhum robô fica sem estudar).
 #   · O DONO CHAMOU: para na hora (o item volta à fila, guardando onde parou).
 #   · A LIÇÃO SÓ ENTRA SE A PROVA DA ÁREA NÃO PIORAR (quem faz o item devolve 'feito' só depois do exame; 'caiu' = volta mais difícil).
-import os, json, time, threading, datetime
+import os, re, json, time, threading, datetime
 sys.path.insert(0, casa.cerebro()); import cotas
 
 FAIXAS = ('claude', 'groq', 'pc')
@@ -142,3 +142,40 @@ def estuda(fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, ro
         if 'todas' in r['fechadas']: return {'fim': r['fechadas']['todas'], 'fila': fila}
         if not r['rodou']: return {'fim': 'nenhuma faixa pode agora: ' + '; '.join('%s — %s' % kv for kv in r['fechadas'].items()), 'fila': fila}
     return {'fim': 'o teto de rodadas', 'fila': fila}
+
+
+# ---- P1 · A LISTA DO QUE ELA NÃO SABE nasce SOZINHA das conversas (dono 08/12: "para não ter essas interações burrinhas como no print do
+# Argus" — "Não possuo dados sobre sua mãe… abra a tela correspondente", duas vezes). Três sinais, do diário de casos (aprende.py):
+#   · o dono disse que foi RUIM ("você não entendeu", "errado"…) ............................... difícil · prioridade 1
+#   · ela respondeu A MESMA COISA duas vezes seguidas (o dono repetiu porque não foi entendido) .. difícil · prioridade 1
+#   · ela disse que NÃO SABE / não tem os dados ..................................................... médio · prioridade 2
+# Cada caso entra uma vez só (o id do caso vai no 'de'); a área é o robô que respondeu.
+NAO_SEI = ('não sei', 'nao sei', 'não possuo', 'nao possuo', 'não tenho dados', 'não consigo', 'não encontrei')
+
+
+def _norma(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
+
+
+def lista(fila, casos=None):
+    """põe na fila o que os casos mostram que ela não sabe; volta quantos itens novos entraram."""
+    import aprende
+    C = casos if casos is not None else aprende._le('casos.jsonl')
+    ja = {x.get('de') for x in fila}; novos = 0
+    def entra(c, sinal, pergunta, dif, pri):
+        nonlocal novos
+        de = 'caso:%s:%s' % (c.get('id'), sinal)
+        if de in ja: return
+        if poe(fila, c.get('robo') or 'argus', pergunta, dif, pri, de): novos += 1; ja.add(de)
+    for i, c in enumerate(C):
+        pedido, resp = c.get('pedido', ''), c.get('resposta', '')
+        if c.get('veredito') == 'ruim':
+            entra(c, 'ruim', 'O dono pediu "%s" e eu respondi "%s"; ele disse: "%s". O que ele queria e como eu devia ter respondido?'
+                  % (pedido[:160], resp[:160], c.get('porque', '')[:120]), 'dificil', 1)
+        ant = next((x for x in reversed(C[:i]) if x.get('robo') == c.get('robo')), None)
+        if ant and resp and _norma(ant.get('resposta')) == _norma(resp):
+            entra(c, 'repetiu', 'Respondi a mesma coisa duas vezes ("%s") — primeiro a "%s", depois a "%s". Por que o dono repetiu e o que eu não entendi?'
+                  % (resp[:140], ant.get('pedido', '')[:120], pedido[:120]), 'dificil', 1)
+        if any(n in resp.lower() for n in NAO_SEI):
+            entra(c, 'nao_sei', 'Não soube responder "%s". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'
+                  % pedido[:200], 'medio', 2)
+    return novos
