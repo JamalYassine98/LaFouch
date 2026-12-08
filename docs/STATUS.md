@@ -317,6 +317,7 @@
 - para **ESBOCO**: Resumo NUVEM 08/12: Hosting do oficial (lafouch-2f6bd.web.app) e do teste (lafouch-teste.web.app) configurado para o app + APK (alvo app, predeploy tools/hostin
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Casa da Stella: decisões do dono (08/12) — nome lafouch-stella, opção B, R2 depois (pede cartão), mesma conta de cobrança nos 3 (conferido). PASSO 1 FEITO pelo 
+- para **NUVEM**: Casa da Stella: o dono está COPIANDO os 3 segredos (stella-groq, stella-anthropic, stella-anthropic-reserva) do cofre do teste para o de lafouch-stella pelo Clo
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
