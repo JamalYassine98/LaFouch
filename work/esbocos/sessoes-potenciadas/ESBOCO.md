@@ -82,4 +82,8 @@ O plantão roda o olho–PC com `claude -p --model <m>`, m = escada.modelo_sessa
 PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS: o olho–PC começa sempre pelo login do plano; se o Claude Code diz que o plano bateu no limite, o
 MESMO trabalho continua na mesma pasta pela chave dos créditos (o pedido diz "continuação"), e os próximos vão direto aos créditos por 1 h;
 depois o plano é tentado de novo. Créditos com o teto do dia (sobra ÷ dias até 11/12); sem plano e sem créditos → para com o motivo.
-Código: central/trabalho.py (conta · creditos · plano_cheio · bateu_limite · _lanca). Prova: prova_trabalho 29/29.
+GARANTIA (dono 08/12: "precisa garantir que isso funciona, assim o projeto nunca estanca"): o limite é lido do que o PRÓPRIO Claude Code
+manda (a linha rate_limit_event do stream-json: o uso da semana e das 5 h, o estado "rejected" e a hora em que volta — visto no PC 08/12:
+semana 87%, 5 h 45%); os créditos valem até essa hora, depois o plano de novo. Rede de segurança: QUALQUER falha do plano (frase nova,
+queda) faz o mesmo trabalho seguir UMA vez pelos créditos. Cada resultado guarda o uso do plano.
+Código: central/trabalho.py (conta · creditos · plano · plano_cheio · le_plano · bateu_limite · _lanca). Prova: prova_trabalho 34/34.

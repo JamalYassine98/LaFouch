@@ -23,13 +23,14 @@ ESTADOS_FIM = ('pronto', 'erro', 'parado')
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
 # DE ONDE O OLHO TRABALHA (dono 08/12 18:5x: "o certo é ele usar o plano de uso primeiro E DEPOIS os créditos" — as sessões SÃO os
 # olhos do Argus): PRIMEIRO O LOGIN DO PLANO; quando o plano bate no limite (o Claude Code diz), o MESMO trabalho continua na mesma
-# pasta pelos CRÉDITOS DE API (a chave), e os próximos vão direto aos créditos por PLANO_DESCANSA; depois o plano é tentado de novo.
+# pasta pelos CRÉDITOS DE API (a chave), e os próximos vão direto aos créditos ATÉ A HORA QUE O CLAUDE CODE DISSE que o plano volta
+# (o rate_limit_event do stream-json; sem a hora, PLANO_DESCANSA). Qualquer outra falha do plano também segue uma vez pelos créditos.
 # Os créditos têm o TETO DO DIA = o que sobra ÷ os dias que faltam até CREDITO_ATE ("com calma, que eu quero ver os progressos");
 # passou do teto, acabou ou passou a data → sem créditos, o trabalho para com o motivo. Cada trabalho anota o custo (caderno + resultado).
 CREDITO_ATE = '2026-12-11 23:59'
 GASTOS = os.path.join(SESSOES, 'gasto-api.jsonl')
-PLANO_CHEIO = os.path.join(SESSOES, 'plano-cheio.txt')   # quando o plano bateu no limite (hora)
-PLANO_DESCANSA = 3600   # s: depois de bater no limite, por quanto tempo os novos trabalhos vão direto aos créditos
+PLANO_CHEIO = os.path.join(SESSOES, 'plano.json')   # o que o Claude Code disse do plano na última vez (o uso e até quando está cheio)
+PLANO_DESCANSA = 3600   # s: limite sem a hora da volta (só pela frase) → os novos trabalhos vão aos créditos por este tempo
 _LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|out of (extra )?usage|weekly limit|limite de uso", re.I)
 
 
@@ -65,11 +66,15 @@ def creditos(agora=None, arq=None):
     return bool(_chave()) and gasto_hoje(arq) < teto_hoje(agora)
 
 
+def plano(arq=None):
+    """o último retrato do plano que o próprio Claude Code mandou (rate_limit_event): o uso da semana e das 5 h, e até quando está cheio."""
+    try: return json.load(open(arq or PLANO_CHEIO, encoding='utf-8'))
+    except (OSError, ValueError): return {}
+
+
 def plano_cheio(agora=None, arq=None):
-    """o plano bateu no limite há menos de PLANO_DESCANSA?"""
-    try: t = float(open(arq or PLANO_CHEIO).read().strip())
-    except (OSError, ValueError): return False
-    return (agora or time.time()) - t < PLANO_DESCANSA
+    """o plano está no limite agora? (cheio até a hora que o Claude Code disse que volta)"""
+    return (agora or time.time()) < float(plano(arq).get('cheio_ate') or 0)
 
 
 def conta(agora=None, arq=None, cheio=None):
@@ -77,8 +82,24 @@ def conta(agora=None, arq=None, cheio=None):
     return 'api' if plano_cheio(agora, cheio) and creditos(agora, arq) else 'plano'
 
 
-def bateu_limite(j, saida=''):
-    """o Claude Code parou porque o PLANO bateu no limite? (o resultado com erro, ou a saída, diz "usage limit…")"""
+def le_plano(saida):
+    """o retrato do plano na saída do Claude Code (a linha rate_limit_event do stream-json; a última vale). {} = não veio."""
+    rl = {}
+    for l in (saida or '').splitlines():
+        if '"rate_limit_event"' not in l: continue
+        try: rl = json.loads(l).get('rate_limit_info') or rl
+        except ValueError: pass
+    if not rl: return {}
+    jan = rl.get('unifiedWindows') or {}
+    fora = [w for w in jan.values() if isinstance(w, dict) and w.get('status') == 'rejected'] or ([rl] if rl.get('status') == 'rejected' else [])
+    return {'em': time.time(), 'semana': (jan.get('seven_day') or {}).get('utilization'), 'cinco_horas': (jan.get('five_hour') or {}).get('utilization'),
+            'estado': rl.get('status'), 'cheio_ate': max([float(w.get('resetsAt') or 0) for w in fora] or [0])}
+
+
+def bateu_limite(j, saida='', rl=None):
+    """o Claude Code parou porque o PLANO bateu no limite? 1º pelo que ele mesmo manda (rate_limit_event "rejected"); 2º pela frase."""
+    rl = le_plano(saida) if rl is None else rl
+    if rl.get('cheio_ate'): return True
     return bool((j.get('is_error') or not j) and _LIMITE.search(str(j.get('result') or '') + ' ' + (saida or '')[-3000:]))
 _RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'info', 'pasta', 't', 'log'} (a ponte recarrega o código: o dicionário fica)
 
@@ -232,13 +253,23 @@ def _fecha(pid, estado=None, motivo=None):
         except ValueError: j = {}
     info['fonte_chave'] = ini.get('apiKeySource') or '?'   # 'ANTHROPIC_API_KEY' = os créditos da API · 'none' = o login do plano
     rc = e['proc'].poll()
-    if not estado and info.get('conta') == 'plano' and bateu_limite(j, saida):   # o PLANO acabou: o mesmo trabalho segue pelos créditos
-        os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); open(PLANO_CHEIO, 'w').write(str(time.time()))
+    rl = le_plano(saida)
+    if rl:   # o retrato do plano (o uso da semana e das 5 h) fica guardado: é ele que decide o próximo trabalho
+        if not rl['cheio_ate'] and info.get('conta') == 'plano' and bateu_limite(j, saida, rl): rl['cheio_ate'] = time.time() + PLANO_DESCANSA
+        os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump(rl, open(PLANO_CHEIO, 'w'))
+        info['plano'] = {k: rl.get(k) for k in ('semana', 'cinco_horas', 'estado')}
+    falhou = not estado and (rc != 0 or j.get('is_error') or not j)
+    if falhou and info.get('conta') == 'plano' and not info.get('do_plano'):
+        # O PROJETO NUNCA ESTANCA (dono 08/12: "precisa garantir que isso funciona"): o plano falhou — pelo limite (o Claude Code
+        # disse) ou por QUALQUER outro motivo (frase nova, queda) — → o MESMO trabalho segue UMA vez pelos créditos, na mesma pasta.
+        cheio = bateu_limite(j, saida, rl)
+        if cheio and not rl:
+            os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump({'em': time.time(), 'estado': 'rejected', 'cheio_ate': time.time() + PLANO_DESCANSA}, open(PLANO_CHEIO, 'w'))
         if creditos():
-            info.update(do_plano={'fim': _agora(), 'voltas': j.get('num_turns'), 'resumo': str(j.get('result') or '')[:300]})
+            info.update(do_plano={'fim': _agora(), 'voltas': j.get('num_turns'), 'limite': cheio, 'resumo': str(j.get('result') or saida[-300:])[:300]})
             _lanca(e['pasta'], e['p'], info, 'api', e.get('claude') or 'claude', e.get('sessoes') or SESSOES)
             _conta(e['pasta'], e['p'], info, saida); return 'rodando'
-        motivo = motivo or 'o plano da semana bateu no limite e os créditos de hoje acabaram (ou passou a data) — continua quando o plano voltar'
+        if cheio: motivo = motivo or 'o plano da semana bateu no limite e os créditos de hoje acabaram (ou passou a data) — continua quando o plano voltar'
     custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
                 minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],

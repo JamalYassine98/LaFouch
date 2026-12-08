@@ -28,7 +28,13 @@ if 'LIMITE' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano da se
     open('meio.txt', 'w').write('metade feita pelo plano\\n')
     print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'none'}))
     print(json.dumps({'type': 'result', 'is_error': True, 'result': 'Claude AI usage limit reached|1765300000', 'num_turns': 2, 'total_cost_usd': 0.02})); sys.exit(1)
-if 'CONTINUA' in a[1] and not os.path.exists('meio.txt'): sys.exit(3)   # a continuação tem de achar o que o plano já fez
+RL = lambda st, w=0.87: print(json.dumps({'type': 'rate_limit_event', 'rate_limit_info': {'status': st, 'resetsAt': 1797051600, 'rateLimitType': 'seven_day',   # o formato REAL (PC 08/12 15:56)
+    'utilization': w, 'unifiedWindows': {'five_hour': {'utilization': 0.45, 'resetsAt': 1796756400, 'status': 'allowed'}, 'seven_day': {'utilization': w, 'resetsAt': 1797051600, 'status': st}}}}))
+if 'REJEITA' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano no limite dito SÓ pelo rate_limit_event (sem frase nenhuma)
+    RL('rejected', 1.0); print(json.dumps({'type': 'result', 'is_error': True, 'result': 'xyz', 'num_turns': 1})); sys.exit(1)
+if 'QUEBRA' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ: sys.exit(7)   # o plano caiu por outro motivo, sem dizer nada
+if 'ANTHROPIC_API_KEY' not in os.environ: RL('allowed_warning')
+if 'LIMITE CONTINUA' in a[1] and not os.path.exists('meio.txt'): sys.exit(3)   # a continuação tem de achar o que o plano já fez
 open('feito.txt', 'w').write('o olho fez\\n'); subprocess.run(['git', 'add', '-A']); subprocess.run(['git', '-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-qm', 'feito'])
 print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'ANTHROPIC_API_KEY' if 'ANTHROPIC_API_KEY' in os.environ else 'none'}))
 print(json.dumps({'type': 'result', 'is_error': False, 'result': 'Contei 12 telas. Prova: nenhuma.', 'num_turns': 3, 'total_cost_usd': 0.01}))
@@ -107,6 +113,16 @@ caso('passada 1 h, o plano é tentado de novo', T.conta(time.time() + T.PLANO_DE
 T.teto_hoje = lambda agora=None: 0.005; os.remove(T.PLANO_CHEIO)   # passou do teto de hoje e o plano também acaba
 E, r = roda('ideias-1208-100650', 'IDEIAS', 'LIMITE: pesquisa')
 caso('plano no limite E créditos de hoje acabados: para com o motivo (nunca gasta além do teto)', not E['chave'] and r and r['estado'] == 'erro' and 'limite' in r.get('motivo', ''), r)
+os.remove(T.PLANO_CHEIO) if os.path.exists(T.PLANO_CHEIO) else None; T.teto_hoje = lambda agora=None: 25.0
+E, r = roda('app-1208-100700', 'APP', 'conta os botões')
+caso('o olho lê o USO DO PLANO que o Claude Code manda (semana 87%, 5 h 45%) e guarda', r and r.get('plano', {}).get('semana') == 0.87 and T.plano().get('cinco_horas') == 0.45 and not T.plano_cheio(), (r and r.get('plano'), T.plano()))
+E, r = roda('esboco-1208-100800', 'ESBOCO', 'REJEITA: confere o mapa')
+caso('o plano no limite dito SÓ pelo Claude Code (rate_limit_event "rejected", sem frase): segue pelos créditos', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api' and r['do_plano']['limite'], r)
+caso('fica nos créditos até a HORA que o Claude Code disse que o plano volta (e volta ao plano depois)', T.plano_cheio(1797051600 - 60) and not T.plano_cheio(1797051600 + 60) and T.conta(1797051600 + 60) == 'plano')
+os.remove(T.PLANO_CHEIO)
+E, r = roda('pc-1208-100900', 'PC', 'QUEBRA: fotografa')
+caso('o plano falhou por OUTRO motivo, sem dizer nada: o mesmo trabalho segue UMA vez pelos créditos (o projeto não estanca)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api', r)
+caso('…e isso não marca o plano como cheio (o próximo tenta o plano)', not T.plano_cheio() and T.conta() == 'plano')
 T.teto_hoje = _tt
 caso('o teto do dia = o que sobra ÷ os dias até o dia 11 (hoje 08/12 com 100 = 25; dia 12 = 0)', abs(T.teto_hoje(time.mktime(time.strptime('2026-12-08 18:00', '%Y-%m-%d %H:%M'))) - (100 - 0.01) / 4) < 0.01 and T.teto_hoje(time.mktime(time.strptime('2026-12-12 08:00', '%Y-%m-%d %H:%M'))) == 0)
 for pid in list(T._RODANDO): T.para(pid)
