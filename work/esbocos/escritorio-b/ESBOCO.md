@@ -13,7 +13,7 @@ esboco_parado.jpg · esboco_trabalhando.jpg · esboco_pendencias.jpg · esboco_p
 2. A PÍLULA do estado (Em repouso · Conferindo · Trabalhando · Selo dado) mora AO LADO DO NOME, pequena e neutra (contorno da linha,
    letra apagada) — dono 08/12: "o rosto está sendo tampado pelo Em repouso … ao lado do nome, mais discreta". A linha de baixo só tem
    os números ("8 olhos livres", "9/24 telas"), sem repetir o estado.
-3. PARADO: o rosto inteiro no quadro (208 px), sem quadro de outra cor nem círculo: o vídeo do Argus refeito no MESMO azul-noite da tela
+3. PARADO: o rosto inteiro no quadro (208 px, o busto apoiado na linha de Pendências), sem quadro de outra cor nem círculo: o vídeo do Argus refeito no MESMO azul-noite da tela
    (#040a15; o de hoje tem fundo cinza #101116 — o "conflito"). Nada por cima do rosto.
 4. TRABALHANDO: o rosto no canto (48 px, ao lado do nome, abaixo do "‹ Início"); a barra fina = o progresso; as 8 câmeras deslizam
    (3 inteiras + a 4ª cortada), quem trabalha primeiro; no cartão pequeno só o NOME do olho (o texto nunca é cortado — L4); 8 bolinhas.
@@ -29,7 +29,8 @@ esboco_parado.jpg · esboco_trabalhando.jpg · esboco_pendencias.jpg · esboco_p
 9. O VÍDEO DO ARGUS consertado pela causa (dono 08/12: "as animações dele toda bugada"; "o rosto tão para baixo"): o original tem
    ~60% dos quadros REPETIDOS (congela 4 s e anda aos trancos), um salto num quadro só e a volta do laço pulando; e 16% vazio em cima.
    Agora: só os quadros que andam, o movimento espalhado por igual (quadros intermediários de verdade), o laço fechado (fim = começo),
-   sem a faixa vazia (o rosto sobe) e no azul da tela. Receita: video_argus.sh. Lado a lado: esboco_video_argus.mp4 (24 s).
+   sem a faixa vazia (o rosto sobe) e no azul da tela — cada ponto vai ao azul pelo quanto é escuro (sem o halo que o recorte de
+   uma cor deixava: dono 08/12 "um sombreado estranho em volta do rosto"); o rosto INTEIRO, sem esmaecer o queixo, apoiado na linha do pé. Receita: video_argus.sh. Lado a lado: esboco_video_argus.mp4 (24 s).
 Sem login/nuvem, a linha diz o porquê ("entre na nuvem em Ajustes para ver o Argus"), como hoje — nunca "em repouso" inventado.
 BOTÕES (dono 08/12: "seguindo a mesma temática, algo mais neutro"): na família da Stella, pílula e linhas em contorno neutro (a cor da
 linha e a letra apagada); o "Iniciar o laboratório"/"Aplicar no oficial" da parte seguinte nasce no MESMO neutro azul-noite, não vinho.

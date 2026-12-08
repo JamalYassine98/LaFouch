@@ -955,7 +955,7 @@ index cd10b7577..d0380001a 100644
    <div id="v-caixa" class="view"></div>
    <div id="v-desp" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 07f715972..b1ae38567 100644
+index 07f715972..1b61e5388 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -1718,6 +1718,10 @@ body.modoCli.mcAberto #vDetail{overscroll-behavior:contain;-webkit-overflow-scro
@@ -978,7 +978,7 @@ index 07f715972..b1ae38567 100644
  html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
  /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
  html.semBarra .top.logo-top,html.semBarra #mainnav{display:none}
-@@ -3161,35 +3165,42 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3161,35 +3165,41 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
  
  /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
@@ -988,8 +988,7 @@ index 07f715972..b1ae38567 100644
 +.saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
 +.saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
 +.saRostoV{display:block;width:100%;height:100%;object-fit:cover}
-+.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:0 auto 8px}
-+.saQuadro .saRostoV{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
++.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
 +
 +.saB .saBar{margin:8px 16px}
 +.saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
@@ -1038,7 +1037,7 @@ index 07f715972..b1ae38567 100644
  .saVf{position:relative;margin-top:16px;height:min(600px,70dvh);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1117;touch-action:none}
  .saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
  .saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
-@@ -3265,22 +3276,19 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3265,22 +3275,19 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .mqVz{margin:0;font-size:14px;color:var(--mute)}
  #v-voz .mqRet{margin-bottom:16px}
  
@@ -1072,7 +1071,7 @@ index 07f715972..b1ae38567 100644
  .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
  .cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
  .cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
-@@ -3312,18 +3320,18 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
+@@ -3312,18 +3319,18 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
  .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
  /* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
  .reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
@@ -1099,7 +1098,7 @@ index 07f715972..b1ae38567 100644
  /* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
  #reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
  #reuPip.esq{right:auto;left:16px}
-@@ -3360,12 +3368,11 @@ html.tvTrava body{overflow:hidden}
+@@ -3360,12 +3367,11 @@ html.tvTrava body{overflow:hidden}
  .msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
  @keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
  @media (prefers-reduced-motion:reduce){.msBalao{animation:none}}
@@ -1113,7 +1112,7 @@ index 07f715972..b1ae38567 100644
  .msAura{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--n,0) * .28));pointer-events:none;border-radius:50%;opacity:0;
    background:radial-gradient(circle,rgba(120,210,255,.55) 0%,rgba(80,170,255,.25) 35%,rgba(60,140,255,0) 70%);mix-blend-mode:screen;transition:opacity .3s}
  .msAura.on{opacity:calc(.25 + var(--n,0) * .75)}
-@@ -3378,16 +3385,17 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do
+@@ -3378,16 +3384,17 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do
  /* ===== A VISITA (dono 06/12 19:33–19:41): a câmera aberta (Reunião) e a câmera ampliada (escritório do Argus) = a tela da pessoa na tela
     inteira. A lista é emVisita() (40-formatos-venda). Saem o topo, a barra, a faixa e o cabeçalho da tela; o "‹ voltar" da navegação vira a
     pílula; a conversa é o botão redondo e o balão sobe acima da barra DELE (--chao). ===== */
