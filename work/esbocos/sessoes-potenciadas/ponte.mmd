@@ -1,29 +1,34 @@
 %%{init: {'theme':'dark','themeVariables':{'fontSize':'18px','fontFamily':'Arial','primaryColor':'#2a2f3a','primaryTextColor':'#ffffff','lineColor':'#c9a24a','clusterBkg':'#161a22','clusterBorder':'#555'}}}%%
 flowchart LR
-  DONO(["👤 DONO<br/>fala com a sessão<br/>no chat dela"])
-  subgraph NUVEM["☁️ NUVEM — onde a sessão MORA"]
+  DONO(["👤 DONO<br/>fala no chat do olho<br/>(app do Claude ou app LaFouch)"])
+  subgraph NUVEM["☁️ NUVEM — a CASA dos 8 olhos"]
     direction TB
-    S["💬 SESSÃO APP (exemplo)<br/>pensa · conversa · CONFERE<br/><i>PC desligado: faz daqui o que dá;<br/>o resto espera na fila, à vista</i>"]
-    M[("🧠 memória da Stella<br/>caderno · status · mapa")]
+    S["💬 APP – nuvem (exemplo)<br/>conversa · pensa · CONFERE"]
+    D{"PC<br/>disponível?"}
+    F["☁️ faz daqui o que dá<br/>(o que só o PC faz espera,<br/>à vista no chat)"]
+    M[("🧠 memória da Stella")]
+    S --> D
+    D -->|"não"| F
     S --- M
   end
   subgraph GH["📦 O CÓDIGO (GitHub privado)"]
     direction TB
-    PED["📨 PEDIDO<br/>papel · tarefa · commit"]
+    PED["📨 PEDIDO<br/>olho · tarefa · commit"]
     RAMO["🌿 RAMO pc/app/&lt;id&gt;<br/>+ log + resumo"]
-    MAIN["⭐ MAIN<br/>só a sessão junta"]
+    MAIN["⭐ MAIN<br/>só o olho – nuvem junta"]
   end
-  subgraph PC["🖥️ PC — o MÚSCULO (quando ligado)"]
+  subgraph PC["🖥️ PC — o MÚSCULO"]
     direction TB
     PL["⏱️ PLANTÃO<br/>vê o pedido"]
-    CC["⚙️ CLAUDE CODE sem janela<br/>claude -p · papel app"]
-    WT["📁 PASTA SÓ DO PAPEL<br/>placa · Android · provas"]
+    CC["⚙️ APP – PC<br/>Claude Code sem janela"]
+    WT["📁 pasta só do APP<br/>placa · Android · provas"]
     PL --> CC --> WT
   end
   DONO -->|"1 · pede"| S
-  S -->|"2 · o pesado vira pedido"| PED
+  D -->|"2 · sim: o pesado vira pedido"| PED
   PED -->|"3 · o PC puxa"| PL
   WT -->|"4 · terminou"| RAMO
-  RAMO -->|"5 · a sessão confere"| S
+  RAMO -->|"5 · confere"| S
   S -->|"6 · aprovado"| MAIN
   S -->|"7 · responde no MESMO chat"| DONO
+  WT -. "o PC caiu: o olho percebe<br/>e refaz pela nuvem" .-> F

@@ -13,6 +13,27 @@ SUBSTITUI (quando aprovado): os "8 olhos dentro de um Claude Code só" e a TRAVA
   espera na fila, à vista ("espera o PC: <o quê>").
 - Uma sessão por papel, nunca duas: não há gêmeo no PC para coordenar — a trava some sozinha. O PC é o músculo, não outra sessão.
 
+## OS 8 OLHOS NOS DOIS LUGARES (dono 08/12: "o nome é o mesmo, só muda onde é cada coisa")
+| Olho | – NUVEM (a casa: o chat que o dono vê) | – PC (o músculo, por pedido) |
+|---|---|---|
+| ESBOÇO | desenha, estuda, confere fotos | as fotos/vídeos pesados, os retratos em todos os aparelhos |
+| APP | conversa, planeja, confere o que o PC fez | implementa e prova no Android/celular do dono |
+| SITE | idem | monta e prova o site em todas as temáticas |
+| NUVEM | regras e funções (esboço, revisão) | o emulador do Firebase, publicar no teste com o login do dono |
+| PC | conversa sobre o PC | o próprio PC: plantão, placa, Ubuntu, D:\Stella |
+| PLANTAS | confere contra a planta | fotografa as telas (o Retrato) |
+| IDEIAS | pesquisa e propõe | (quase nunca precisa do PC) |
+| AJUDANTE | o simples e repetido, no modelo barato | (quase nunca precisa do PC) |
+Um olho = UMA conversa (opção A, dono 08/12): o dono fala com o olho aqui no app do Claude ou, depois do chat único, no app LaFouch —
+a mesma conversa; o andamento do PC aparece NO MESMO CHAT ("o PC está rodando as provas…").
+
+## A MARCHA AUTOMÁTICA (dono 08/12: "se o PC tá disponível usem o PC, se não usem a nuvem")
+- A cada trabalho o olho decide sozinho: PC DISPONÍVEL → o pesado vai ao PC; senão, faz pela nuvem. O dono não escolhe nem precisa saber.
+- DISPONÍVEL = o PC ligado E a Stella com sinal de vida (a batida que o escudinho já lê); para trabalho de placa, a placa livre (a voz
+  tem a vez).
+- O PC CAIU NO MEIO: o olho percebe (a batida parou) e refaz pela nuvem o que dá; o que só o PC faz (Android, placa) espera ele voltar,
+  e o dono é avisado no chat.
+
 ## Como o pedido anda (o mesmo caminho do "estuda", que já existe)
 1. A sessão pede: `python3 tools/status.py pede-pc <PAPEL> "<a tarefa, completa>"` → um arquivo docs/status/pc/<id>.json no main
    ({id, papel, tarefa, commit de base, quem, porquê}). O canal é o mesmo dos recados (o GitHub fica para o código — decisão 08/12).
