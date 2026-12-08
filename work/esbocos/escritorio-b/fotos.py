@@ -33,15 +33,15 @@ def cena(pg, roda, pend, toca):
     pg.evaluate("t=>window.__LF.setView(t)", 'argus'); pg.wait_for_timeout(1200)
     if roda: pg.evaluate("a=>window.__saEsboco(a[0],a[1])", [RODA, FOTOS])
     pg.wait_for_timeout(1500)
-    if pend:   # o dedo do dono em Pendências (a abertura de verdade)
-        el = pg.query_selector('#v-argus [data-act=saPend]'); el.tap() if toque else el.click(); pg.wait_for_timeout(900)
+    if pend:   # o dedo do dono em Pendências (hoje abre no lugar; na proposta, a tela dela)
+        el = pg.query_selector('#v-argus [data-act=saPend], #v-argus [data-id=argpend]'); el.tap() if toque else el.click(); pg.wait_for_timeout(900)
     if toca:   # o dedo do dono na câmera amarela (o olho 6, Plantas)
         el = pg.query_selector('#v-argus [data-act=saOlho][data-id="6"]')
         if el: el.scroll_into_view_if_needed(); el.tap() if toque else el.click()
         else: pg.evaluate("()=>{window.__LF.S.saVez=6;window.__LF.setView('argcam')}")   # hoje a câmera 6 não está à vista: o mesmo lugar
         pg.wait_for_timeout(1500)
 CEN = [('parado', False, False, False), ('trabalhando', True, False, False), ('pendencias', True, True, False), ('camera', True, False, True)]
-TIT = {'parado': 'parado', 'trabalhando': 'trabalhando', 'pendencias': 'Pendências aberta', 'camera': 'tocar na câmera amarela'}
+TIT = {'parado': 'parado', 'trabalhando': 'trabalhando', 'pendencias': 'tocar em Pendências', 'camera': 'tocar na câmera amarela'}
 out = {}
 with sync_playwright() as pw:
     for lado, porta in (('hoje', 8885), ('prop', 8886)):
@@ -60,18 +60,17 @@ for nome, *_ in CEN:   # um arquivo por tela: celular Hoje × Proposta lado a la
         x = g + i * (w + g); fol.paste(im, (x, top)); dr.text((x, 24), t + TIT[nome], fill=(240, 240, 240), font=fn)
     fol.save(D + '/esboco_%s.jpg' % nome, quality=85)
 
-# A ABERTURA DE PENDÊNCIAS em quadros (regra 11: sem GIF) — 0 · 80 · 160 · 260 · 420 ms depois do toque, e o fechar
+# A ENTRADA DA TELA DE PENDÊNCIAS em quadros (regra 11: sem GIF) — a entrada de tela do app (a curva e o tempo de sempre), 0 · 80 · 160 · 260 · 420 ms
 with sync_playwright() as pw:
     b, pg = abre(pw, 8886); cena(pg, True, False, False); Q = []
-    el = pg.query_selector('#v-argus [data-act=saPend]'); el.tap() if toque else el.click()
+    el = pg.query_selector('#v-argus [data-act=view][data-id=argpend]'); el.tap() if toque else el.click()
     t0 = time.time()
     for ms in (0, 80, 160, 260, 420):
-        pg.wait_for_timeout(max(0, ms - int((time.time() - t0) * 1000))); f = OUT + '/abre_%d.png' % ms; pg.screenshot(path=f, clip={'x': 0, 'y': 0, 'width': W, 'height': 620}); Q.append((f, '%d ms' % ms))
-    pg.wait_for_timeout(400); el = pg.query_selector('#v-argus [data-act=saPend]'); el.tap() if toque else el.click(); pg.wait_for_timeout(200)
-    f = OUT + '/fecha_200.png'; pg.screenshot(path=f, clip={'x': 0, 'y': 0, 'width': W, 'height': 620}); Q.append((f, 'fechando'))
-    pg.wait_for_timeout(500); f = OUT + '/fechado.png'; pg.screenshot(path=f, clip={'x': 0, 'y': 0, 'width': W, 'height': 620}); Q.append((f, 'fechado')); b.close()
-ims = [Image.open(f).convert('RGB') for f, _ in Q]; w, h = ims[0].size; g = 30; top = 90
+        pg.wait_for_timeout(max(0, ms - int((time.time() - t0) * 1000))); f = OUT + '/entra_%d.png' % ms; pg.screenshot(path=f); Q.append((f, '%d ms' % ms))
+    b.close()
+ims = [Image.open(f).convert('RGB').resize((Image.open(f).width // 2, Image.open(f).height // 2)) for f, _ in Q]; w, h = ims[0].size; g = 30; top = 70
+fn2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
 fol = Image.new('RGB', (len(ims) * w + (len(ims) + 1) * g, h + top + g), (28, 28, 32)); dr = ImageDraw.Draw(fol)
 for i, (im, (_, t)) in enumerate(zip(ims, Q)):
-    x = g + i * (w + g); fol.paste(im, (x, top)); dr.text((x, 24), 'PROPOSTA · ' + t, fill=(240, 240, 240), font=fn)
-fol.save(D + '/esboco_pendencias_abrindo.jpg', quality=85)
+    x = g + i * (w + g); fol.paste(im, (x, top)); dr.text((x, 20), 'PROPOSTA · ' + t, fill=(240, 240, 240), font=fn2)
+fol.save(D + '/esboco_pendencias_entrando.jpg', quality=85)
