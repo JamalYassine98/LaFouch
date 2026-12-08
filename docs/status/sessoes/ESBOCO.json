@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da conferência inteligente do Argus (o selo)",
+ "arquivos": [
+  "work/esbocos/conferencia-inteligente"
+ ],
  "ultimas": [
   {
    "t": 1796710766.940403,
