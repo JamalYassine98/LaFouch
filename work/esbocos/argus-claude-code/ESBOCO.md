@@ -19,26 +19,18 @@ o olho trabalha, devolve o resultado e fecha. Ninguém precisa ser acordado: o A
 ## Os cuidados (honestos)
 - É o PRÓPRIO Claude Code (o programa da Anthropic) rodando no PC, com o plano do dono, para o uso dele — dentro das regras. Um programa
   NOSSO usando o login do plano não é permitido (para isso existe a chave de API).
-- SEM PC, SEM OLHOS (como "sem PC, sem réplica"): na nuvem fica só o Argus de hoje (conversa e vigia, pela chave de API).
+- (Superado pelo sessoes-potenciadas: PC desligado = o olho–nuvem continua, mais fraco; o que só o PC faz espera.)
 - As PERMISSÕES de cada olho ficam escritas (o que pode rodar, onde pode escrever) — as mesmas regras de hoje: ESBOCO nunca mexe em src/,
   www/, functions/, firestore.rules; chaves nunca no projeto (regra 22); sem gasto sem o dono (regra 23); o oficial só com PUBLICAR.
 - Um olho por papel de cada vez; o dono para qualquer um pelo chat ("Esboço, para").
-- [SUPERADO 08/12 pelo aprovado work/esbocos/sessoes-potenciadas/: os olhos moram na nuvem e o PC é o músculo por pedido; não há mais trava] A TRAVA, CORRIGIDA PELO DONO 08/12 (a leitura antiga "PC ligado = só o PC trabalha" virava uma fila gigante): a trava é por PAPEL —
-  o MESMO papel nunca trabalha em dois lugares ao mesmo tempo (o olho esboco no PC e a sessão ESBOCO na nuvem, por exemplo), para não haver
-  conflito; quando os dois podem, o PC tem a preferência (é melhor). Papéis diferentes trabalham EM PARALELO, uns no PC e outros na nuvem.
-  Quem pega um trabalho marca no status (status.py comeco) — quem chega depois vê e não faz em dobro. PC desligado = a nuvem faz tudo.
 
 ## As partes (cada uma com prova e o ok do dono)
-P1 · O DONO instala o Claude Code no PC e entra com a conta do plano (~10 min; o PC guia passo a passo). A pasta do projeto já está lá.
-P2 · OS 8 OLHOS (APROVADOS 08/12: esboco, app, site, nuvem, AJUDANTE no modelo barato só lendo; + PC, PLANTAS — o conferente, a sessão
+P1 · FEITA 08/12 (o Claude Code no Ubuntu, login do plano) · O DONO instala o Claude Code no PC e entra com a conta do plano (~10 min; o PC guia passo a passo). A pasta do projeto já está lá.
+P2 · FEITA (.claude/agents/) · OS 8 OLHOS (APROVADOS 08/12: esboco, app, site, nuvem, AJUDANTE no modelo barato só lendo; + PC, PLANTAS — o conferente, a sessão
      que o dono já tinha (30/11) — e IDEIAS; moram em .claude/agents/ do projeto — um lugar só): um arquivo por papel (.claude/agents/esboco.md, app.md, site.md, nuvem.md) com a função, as regras do CLAUDE.md e as
      permissões; provado abrindo cada um com um pedido pequeno.
-P3 · O ARGUS CHAMA: a mensagem do dono no chat → o Argus decide (o degrau barato da Stella) → abre o olho (o Claude Code sem tela, com o
-     papel e o pedido) → a resposta volta ao chat único, do lugar dele; o "falta muito?" responde o Argus pelo andamento.
-P4 · LADO A LADO: a ESBOCO primeiro — o mesmo pedido feito pelo jeito de hoje e pelo olho do Argus; só troca quando o olho do Argus
-     fizer igual ou melhor (no celular do dono, na mesa). Depois APP, SITE, NUVEM.
-P5 · O jeito de hoje (as conversas soltas, a Fênix) sai só no fim, com backup (regra 8) e o sim do dono.
-Ordem: entra com a MESA NOVA (depois da voz e do cérebro), salvo o dono adiantar.
+P3–P5 · SUPERADAS 08/12 pelo aprovado work/esbocos/sessoes-potenciadas/ (o olho–nuvem pede, o olho–PC faz por pedido; sem trava).
+     O texto antigo (a trava, P3–P5): work/obsoletos/argus-claude-code-ESBOCO-08-12-antes-da-parte3.md.
 
 ## + O ESTUDO PELO PLANO (dono 08/12): sendo os olhos parte do Argus, são parte da STELLA — a sobra da semana do plano também estuda
 (a 4ª faixa do estudo: work/esbocos/stella-estudo/ESBOCO.md §AS TRÊS FAIXAS +). O dono e o trabalho dele sempre primeiro.
