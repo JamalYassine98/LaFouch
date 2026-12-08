@@ -54,3 +54,11 @@ Mesa aberta: 532769. O Cofre antigo continua valendo.
 `cd /home/claude/lafouch && git pull --rebase` → `python3 tools/status.py ler ESBOCO` → o Cofre (list_triggers) → `mesa.py entra` +
 `mesa.py escuta ESBOCO 1750` em segundo plano → "ESBOCO renascida, na mesa." → conferir a v668 (Pages verde → passo ao dono por
 PushNotification) → COMEÇAR A MESA NOVA, parte (a), e mandar as fotos ao dono.
+
+## Depois do renascer (08/12 22:30–22:45, a ESBOCO nova)
+- v668 NO AR no teste: Hosting + Pages /teste/ (rodada nova 48176349741 verde; o rerun da 48174750811 falha SEMPRE: "2 artefatos
+  github-pages" — rerun não serve para este robô, só rodada nova). Dono confirmou no celular: "a atualização funcionou". Oficial 641.
+- A campainha: o fire do Cofre da APP e da NUVEM é BARRADO pela trava do modo automático; o do SITE passou. Recados deixados.
+- Mesa nova parte (a) PRONTA (Fila 143, esperando o dono): work/esbocos/mesa-nova — o ponteiro preso ao lugar. Dono 22:40: as partes
+  restantes incluem a REUNIÃO NOVA (vemos e tocamos na tela dele) = parte (b) do ESBOCO.md.
+- Lembrete 00:16 UTC nesta conversa (trig_01DGjzqSFPMckuCR5f859UDs): a prova do cérebro pelo PC.
