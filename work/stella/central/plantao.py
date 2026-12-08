@@ -27,6 +27,7 @@ os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (i
                                                                     # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
 sys.path.append(casa.central()); import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
+import estuda as E   # o pedido "estuda" (as sessões usam a placa do PC: pedido-estudar, dono 08/12)
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
 
@@ -340,11 +341,16 @@ def chave(p):
 def uma():
     """faz os pedidos da caixa, do mais velho para o mais novo. Um pedido igual a outro que já espera na fila (dois cliques,
     a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
-    vistos = set()
+    vistos = set(); E.rodando()   # fecha o estudo que terminou (resultados/<id>.json pronto|erro e o registro)
     for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
         if os.path.basename(arq).startswith('religar'): continue   # o pedido "religar" é do escudinho (saude.escudinho_decide)
         try: pj = json.load(open(arq, encoding='utf-8-sig')); k = chave(pj)
         except Exception: pj, k = {}, None
+        if pj.get('acao') == 'para_estudos':   # "Stella, para os estudos": na hora
+            print('para os estudos:', E.para(CX), flush=True); shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); continue
+        if pj.get('acao') == 'estuda':   # o ESTUDO (central/estuda.py): roda ao lado, o plantão nunca espera por ele
+            if not P.pausado('estudo'): print('estudo', os.path.basename(arq), '→', E.comeca(CX, arq, voz_python()), flush=True)
+            continue
         if P.pausado(pj.get('setor', 'app')): continue   # pausado para este setor: o pedido espera na caixa
         if k is not None and k in vistos:
             os.makedirs(os.path.join(CX, 'repetidos'), exist_ok=True)
@@ -363,6 +369,8 @@ if __name__ == '__main__':
     try: fcntl.flock(trava, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: sys.exit(0)
     print('Argus de plantão · caixa:', CX, flush=True)
+    try: E.arruma(CX)   # um estudo que ficou "rodando" de antes de religar: a placa fica livre e o estado conta por quê
+    except Exception as e: print('estudos (arrumar, segue):', e, flush=True)
     threading.Thread(target=coracao, daemon=True).start()
     ultima = 0; PONTE = []
     while True:

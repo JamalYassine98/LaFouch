@@ -171,6 +171,9 @@ def conta_maquina(CX, log, manda=None, fs=FS):
 # os pedidos de longe que a ponte atende: as VOZES e os da MÁQUINA (Central, dono 05/12): pausar, retomar e religar viram na caixa
 # do PC o MESMO que o menu do escudinho faz (a pausa da caixa; o pedido religar, que o escudinho atende) — um jeito só
 ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o laboratório ligou → o vigia do Argus entra (passo 3)
+# estuda / para_estudos (pedido-estudar, dono 08/12): o estudo de uma sessão vira o pedido na caixa do PC (central/estuda.py) — a resposta
+# diz o id; o andamento fica em resultados/<id>.json e .log
+ACOES_MAQUINA += ('estuda', 'para_estudos')
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
@@ -260,6 +263,11 @@ def atende(CX, doc, liga=None):
         pid = 'religar-central-' + str(doc.get('_id', int(time.time())))
         json.dump({'id': pid, 'religar': True, 'pedido_por': 'dono (Central)'}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'))
         return json.dumps({'religar': True})
+    if a in ('estuda', 'para_estudos'):
+        import estuda
+        if a == 'para_estudos': return json.dumps({'para_estudos': estuda.pede_parar(CX, 'dono (Central)')})
+        estuda.valida(doc)   # pedido fora do combinado volta 'falhou' já aqui, com o motivo
+        return json.dumps({'estudo': estuda.pede(CX, doc.get('dados') or {}, 'estudo-' + str(doc.get('_id', int(time.time()))))})
     raise ValueError('a ponte não faz "%s" pela máquina' % a)
 
 
