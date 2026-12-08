@@ -321,6 +321,7 @@
 - para **PC**: Duas contas Anthropic (dono 08/12, commit acima): ANTHROPIC_API_KEY = a chave stella-plano (conta pessoal do plano, o dono troca o valor no Windows); ANTHROPIC_
 - para **PC**: As duas chaves Anthropic já foram conferidas pelo dono (08/12, chamada grátis /v1/models): no PC ANTHROPIC_API_KEY = org ca9c54e9-dc0b-47f6-b1a3-78f6457915a8 (o
 - para **PC**: Depois de puxar o main e o dono reabrir a Stella: pôr o plano no caderno das cotas — cotas.poe_plano('max', 12, 10) (o ciclo do Max vira em 12/12; teto da reser
+- para **PC**: Achado do dono 08/12: %LOCALAPPDATA%\Stella existe mas SEM o stella.pyw (o Startup\Stella.pyw aponta para ele) — a Stella não abria. O dono vai reinstalar com '
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
