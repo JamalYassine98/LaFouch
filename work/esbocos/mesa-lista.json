@@ -47,5 +47,12 @@
   "desde": "08/12",
   "onde": "Todas as telas",
   "pasta": "chat-todo-lugar"
+ },
+ {
+  "id": "reuniao-unica",
+  "nome": "Uma reunião só + os olhos (com o chat único)",
+  "desde": "08/12",
+  "onde": "Stella e escritório do Argus",
+  "pasta": "reuniao-unica"
  }
 ]
