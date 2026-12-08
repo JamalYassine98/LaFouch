@@ -57,5 +57,5 @@ Riscos: (1) um aparelho com o APK velho para de receber atualização quando o G
   Provado no canal de prévia do teste com um pacote v668 de prova (guarda na pasta temporária): CORS em tudo, version.json com zip+soma, soma do zip confere.
 - **08/12 noite (APP–PC) — robô `publicar-app` (ramo app/atualiza-ao-vivo) publica também o Hosting do TESTE:** Hosting → conferir no ar
   (versão, soma do zip e do APK) → Pages /teste/; se o Hosting falha, o Pages não publica. firebase.json e travas do main, app do ramo (`LF_APP`),
-  APK de teste mais novo da release "apk". **Ainda não rodou:** a ponte GitHub → Google do teste só aceita `refs/heads/main`
-  (tools/configura-publicar-nuvem.sh); a NUVEM precisa aceitar também `refs/heads/app/atualiza-ao-vivo` no lafouch-teste.
+  APK de teste mais novo da release "apk". **No ar 08/12:** a NUVEM abriu a ponte do teste para o ramo; a rodada 48174750811 terminou em falha (o Pages ficou na v667)
+  e a rodada nova 48176349741 passou: v668 no Hosting do teste e no Pages /teste/, mesma soma; oficial segue v641.
