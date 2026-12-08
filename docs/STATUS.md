@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | mesa nova parte (a): ponteiro preso ao lugar — esboço montável | work/esbocos/mesa-nova |
 
 ## Fila
 
@@ -306,6 +305,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 22:38 — ESBOCO: v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando
 - 08/12 19:32 — ESBOCO: Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono.
 - 08/12 19:21 — ESBOCO: Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele).
 - 08/12 19:14 — ESBOCO: Esboço 0 (chat único no celular) PARADO: o Pages só publica do main e do ramo app, e o ramo app está na v668, que aponta as atualizações para o Hosting do teste — fora do ar (404). Publicar agora deixaria o celular sem atualizações. Os 8 esboços montam sobre a 667 (conferido). Recados à APP e à NUVEM. Ficou um ramo teste/v667-esbocos no GitHub (não consegui apagar: 403), igual a 3d3cb713f.
@@ -330,4 +330,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 05:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
 - 07/12 22:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
 - 07/12 20:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
-- 07/12 18:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO

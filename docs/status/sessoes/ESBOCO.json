@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "mesa nova parte (a): ponteiro preso ao lugar — esboço montável",
- "arquivos": [
-  "work/esbocos/mesa-nova"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796769532.2272527,
+   "r": "v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando"
+  },
   {
    "t": 1796758334.4241643,
    "r": "Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono."
@@ -40,19 +42,15 @@
   {
    "t": 1796587678.405807,
    "r": "v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta"
-  },
-  {
-   "t": 1796582628.6897657,
-   "r": "inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo)."
   }
  ],
  "leu": 1796768962.1858122,
  "bateria": {
-  "C": 173154,
+  "C": 219729,
   "B": 95305,
-  "N": 15.3,
-  "passos": 52,
+  "N": 9.6,
+  "passos": 119,
   "renascer": true,
-  "em": 1796769114.0950367
+  "em": 1796769532.2354891
  }
 }
