@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Escola da voz: pronúncia por palavra (nativos) + livros da entonação | work/esbocos/voz-qualidade/ |
+| ESBOCO | cérebro parte 1: o plano do mês (cotas/escada) | work/stella/cerebro/cotas.py, work/stella/cerebro/escada.py |
 
 ## Fila
 
