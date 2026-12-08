@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # soma o gasto do Claude, avisa chave vencendo e crédito acabando — e nunca mexe no selo. Tudo com servidores DE MENTIRA aqui
 # (nenhuma chamada de verdade: nada se gasta).
 import os, sys, json, threading, http.server, socketserver, tempfile, datetime
-CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = CASA
+CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = os.environ['USERPROFILE'] = CASA   # no Windows o '~' é o USERPROFILE: só o HOME deixava a prova gravar na escada de verdade (08/12)
 sys.path[:0] = [casa.cerebro(), casa.robo('argus', 'motor')]
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
