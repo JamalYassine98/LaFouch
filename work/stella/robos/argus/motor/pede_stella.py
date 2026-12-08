@@ -162,6 +162,7 @@ def _mesma_resposta(a, b):
     return ac(a) == ac(b) and num(a) == num(b)
 
 
+PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar)|respondo assim que', re.I)   # a promessa de buscar o fato
 OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')   # os olhos que o Argus pode chamar (as sessões)
 
 
@@ -238,6 +239,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
     ch = {'sessao': ch['sessao'].upper(), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
           and ch['sessao'].upper() in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
+    if t and not ch and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém (mesa 08/12 20:10) = promessa falsa: diz a verdade
+        t = 'Não sei isso agora, senhor, e não chamei nenhuma sessão para conferir. Pergunte de novo que eu chamo.'
     # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}

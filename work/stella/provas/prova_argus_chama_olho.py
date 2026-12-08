@@ -21,6 +21,8 @@ r = com_resposta({'resposta': 'Vou pedir, senhor.', 'certeza': 0.9, 'chama': {'s
 caso('sessão desconhecida no "chama" é ignorada (nada vai ao PC)', r['chama'] is None, r)
 r = com_resposta({'resposta': 'Bom dia, senhor.', 'certeza': 0.9})
 caso('conversa comum: nenhum olho é chamado', r['chama'] is None)
+r = com_resposta({'resposta': 'Ainda não conferi, senhor. Vou pedir ao PC para verificar as sessões agora e respondo assim que ele conferir.', 'certeza': 0.8})
+caso('prometeu pedir ao PC sem chamar ninguém (mesa 08/12 20:10): a promessa falsa sai, ele diz a verdade', r['chama'] is None and 'não chamei' in r['texto'], r['texto'])
 escada.soma = _soma; ferramentas.antecipa = _ant
 caso('a instrução do cérebro manda chamar sem perguntar (e diz quem cuida de quê)', 'NÃO pergunte se pode' in open(PS.__file__, encoding='utf-8').read())
 # 2 · o vigia: pede ao PC, espera e fala o que a sessão achou
