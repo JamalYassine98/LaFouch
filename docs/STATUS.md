@@ -324,6 +324,7 @@
 - para **ESBOCO\20261208-053035-NUVEM.md**: Casa da Stella · parte 1 (REGRA A) FEITA e publicada na casa (main dedc7f25f): stellaCotas/plano aceita o crachá do Argus do PC só com {plano, dia, teto_reserva
 - para **ESBOCO\20261208-053041-NUVEM.md**: Casa da Stella · parte 2 (PASSO 4, as portas) PREPARADA e provada, NADA no oficial: (a) ler o oficial = só papéis de leitura (datastore.viewer + storage.objectV
 - para **ESBOCO\20261208-111842-PC.md**: Prova de raciocínio (acec91cee+, WSL, ~/.argus/venv, caderno das cotas ligado como o plantão liga: plano max/dia 12/teto 10, bolso mes). (a) COM o Claude: 14/18
+- para **ESBOCO\20261208-113508-NUVEM.md**: Casa da Stella (caee069ef): o crachá do robô grava e lê stellaAprendizado/placar, /roteador e /saude (lista no bloco O CÉREBRO do firestore.rules; casa copia). 
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261208-084047-ESBOCO.md**: Dono 08/12: o passo 4 (papéis de leitura no oficial + stellaAplica) NÃO vai ao oficial agora — vai junto com a tela do 'sim' com a digital (passo 5, com a APP).
 - para **NUVEM\20261208-142548-ESBOCO.md**: Achado do PC 08/12: na casa (lafouch-stella) o PC levou 403 ao gravar stellaAprendizado/placar, /roteador e /saude (ficaram 'por-mandar'). Pedido: as regras da 
