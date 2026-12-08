@@ -7,8 +7,14 @@
  "pedido_em": "2026-12-08 18:36:48",
  "comeco": "2026-12-08 15:37:01",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 24.82,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "saiu": 0,
+ "fim": "2026-12-08 15:38:02",
+ "minutos": 0.8,
+ "resumo": "Rule 1f says: each session lives here in the chat the owner sees, and its heavy work (long tests, Android, builds, renders, emulator, GPU) goes to the PC as a request via `status.py pede-pc`; the session then checks the branch and only the session merges it to main. If the PC hasn't started within about 5 minutes, it's off, so the session does what it can and tells the owner what it's waiting for.\n\nNothing was changed.",
+ "voltas": 3,
+ "custo_usd": 0.00448981
 }
