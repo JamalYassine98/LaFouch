@@ -154,7 +154,7 @@ def _conv_duvida(self):
     CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
 escada._SAUDE.clear(); S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
 r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
-ok('a escada que soma: o Groq e o PC sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + os rascunhos e decide', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and sorted(CHAMADAS[:2]) == ['groq', 'pc'] and CHAMADAS[2:] == ['claude:claude-haiku-5-5'] and 'RASCUNHOS DE DOIS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
+ok('a escada que soma: o Groq e o PC sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + os rascunhos e decide', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and sorted(CHAMADAS[:2]) == ['groq', 'pc'] and CHAMADAS[2:] == ['claude:claude-haiku-5-5'] and 'RASCUNHOS DOS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
 ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
 cotas.poe_plano('sem', 1, 10); CHAMADAS.clear()
 r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])

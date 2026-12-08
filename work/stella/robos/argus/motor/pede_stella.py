@@ -199,10 +199,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         except (TypeError, ValueError): return True
     # 08/12: os degraus por pergunta + A ESCADA QUE SOMA (07/12): o Groq e o PC respondem JUNTOS; concordam (o mesmo toque, os mesmos
     # números) com certeza = vale; discordam ou sem certeza = o Claude (pelo plano do mês) recebe os FATOS + os rascunhos e DECIDE
-    pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta) if ate == escada.GRATIS else escada.pensa(q, (), aceita=serve, prazo=PRAZO_CONVERSA)
-    achou, caminho = [], []
+    pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem)) if ate == escada.GRATIS else escada.pensa(q, (), aceita=serve, prazo=PRAZO_CONVERSA)
+    achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
         r = pensa_(p); caminho += r['caminho']
+        for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
@@ -221,5 +222,5 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho'],
+    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

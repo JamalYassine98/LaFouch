@@ -1,4 +1,4 @@
-# A ESCADA INTELIGENTE (ESBOCO · 08/12/2026 · esperando o dono) — parte do cérebro (work/esbocos/cerebro-final), por dentro (6b)
+# A ESCADA INTELIGENTE (ESBOCO · 08/12/2026 · o dono: "você tem que ver a rota de maior eficiência" → FEITA por dentro 08/12, falta o PC) — parte do cérebro (work/esbocos/cerebro-final), por dentro (6b)
 Pedido do dono (08/12): "não é que os 3 cérebros são usados ao mesmo tempo. Ele decide exatamente o que precisa" · "quanto mais ele
 precisa subir o nível, ele aproveita os níveis anteriores também como suporte, assim economizando tokens" · "o Claude mesmo precisa ter
 essa inteligência interna, alternar entre Haiku, Sonnet e Opus, de forma inteligente, usando Groq e PC como suporte, de forma autônoma
@@ -56,6 +56,14 @@ Nenhuma tela; a reserva nunca na conversa; o Claude só com os créditos do mês
 ## Custo
 Menos que hoje: o grátis faz mais; o Claude recebe menos e para mais cedo. Nenhum gasto novo.
 
-## O dono decide
+## FEITO 08/12 (cerebro/escada.py: peso, rota, sobe, _resumo; prova_escada_inteligente 15/15; as provas de antes sem queda; --falso 18/18)
+A ROTA DE MENOR GASTO (dono 08/12: "os tokens já são calculados antes — rotas de maior eficiência, o menor gasto para os mesmos
+resultados"): antes de pagar, conta os pedaços da pergunta e calcula o gasto esperado de cada começo, C(i) = preço(i) + (1 − chance de
+o degrau i resolver) × C(i+1); começa no de menor gasto entre os que têm chance ≥ 50%. A chance vem do peso e é corrigida pela experiência
+do tipo (as subidas gravadas no cérebro). Na conta, o Haiku é tão barato que vale tentá-lo primeiro até no pesado; na programação e na
+lógica pesada o Haiku e o Sonnet ficam abaixo do piso e vai direto ao Opus. A tabela fixa dos pesos (acima) virou só o palpite inicial.
+Falta: a prova de raciocínio no PC (nota não cai; os pedaços pagos por pergunta caem) — a conta vem em cada resposta ('gasto').
+
+## O dono decidiu (08/12): "não sou eu quem decide, você tem que ver a rota de maior eficiência"
 1. A tabela dos pesos (o Opus só para programação e lógica pesada — certo?). 2. Os de baixo fazem as consultas e o rascunho; o Claude só
 decide. 3. Começo pela peça 2 + 3 (a economia maior) e depois a triagem que aprende?

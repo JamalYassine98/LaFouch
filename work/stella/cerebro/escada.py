@@ -11,7 +11,7 @@
 # conta da loja, US$ 10 de emergência) = ANTHROPIC_RESERVA_API_KEY. A chave segue o BOLSO (chave_do_bolso): o dia a dia nunca alcança a reserva.
 # Os nomes dos modelos e as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
 # Prova: work/stella/provas/prova_cerebro.py
-import os, sys, json, time, base64, datetime, urllib.request, urllib.error
+import os, re, sys, json, time, base64, datetime, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cotas   # o caderno único das cotas (06/12 00:12)
 CFG_ARQ = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
 PADRAO = {
@@ -223,7 +223,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
     cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Os degraus pagos gastam os créditos do mês
     do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados."""
-    c = cfg(); caminho = []; ultima = None
+    c = cfg(); caminho = []; ultima = None; g = {'usd': 0.0, 'pedacos': 0}   # g = a CONTA desta pergunta (escada inteligente, peça 4)
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
@@ -237,14 +237,15 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
         else:
             try:
                 txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b); _anota_gasto(d, uso, b)
+                if uso and d.get('usd_mtok'): g['usd'] += custo(d, uso); g['pedacos'] += sum(uso[:2])
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
-                    return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
+                    return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu'], 'gasto': g}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
             except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _falhou(d['nome']) if 'sem a chave' not in str(e) else None
             except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
         if ate and d['nome'] == ate and not ordem: break
-    return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
+    return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
 
 
 # A ESCADA QUE SOMA (dono 07/12 noite: "dois pensam melhor que um… três cérebros potenciados"; feita 08/12 — work/esbocos/stella-raciocinio
@@ -252,7 +253,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
 # certeza — os dois concordam (compara) e com certeza = vale, sem gastar nada; (3) discordam, ou ninguém tem certeza = o de CIMA (o Claude,
 # pelos créditos do mês) recebe os FATOS (a pergunta inteira) + os rascunhos MARCADOS como rascunhos (podem estar errados: conferir com os
 # fatos, nunca copiar) e DECIDE; (4) sem o Claude, fala a melhor resposta (a de mais certeza) — o robô nunca fica mudo.
-RASCUNHOS = ('\n\nRASCUNHOS DE DOIS COLEGAS (podem estar ERRADOS — confira cada coisa com os fatos acima; não copie a opinião deles):\n%s\n'
+RASCUNHOS = ('\n\nRASCUNHOS DOS COLEGAS (podem estar ERRADOS — confira cada coisa com os fatos acima; não copie a opinião deles):\n%s\n'
              'Decida a resposta certa e responda no MESMO formato JSON pedido acima.')
 
 
@@ -276,7 +277,7 @@ def placar(tipo=None):
     import guarda
     P = {}
     for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
-        if isinstance(x, dict) and x.get('tipo'): n, ok = P.get(x['tipo'], (0, 0)); P[x['tipo']] = (n + 1, ok + bool(x.get('ok')))
+        if isinstance(x, dict) and x.get('tipo') and 'subiu' not in x: n, ok = P.get(x['tipo'], (0, 0)); P[x['tipo']] = (n + 1, ok + bool(x.get('ok')))
     P = {k: (n, ok / n) for k, (n, ok) in P.items()}
     return P.get(tipo) if tipo else P
 
@@ -289,14 +290,96 @@ def arriscado(tipo):
 def _audita(texto, j, rasc, aceita, prazo, compara, cima):
     """o Claude confere uma resposta em que o par concordou; anota no placar do tipo se o par estava certo."""
     import guarda
-    r = pensa(texto + RASCUNHOS % rasc, (), aceita=aceita, prazo=prazo, ordem=cima)
+    r = pensa(texto + RASCUNHOS % '\n'.join(rasc), (), aceita=aceita, prazo=prazo, ordem=cima)
     if not r['resposta']: return
     ok = compara(j, r['resposta']) if compara else True
     L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
     guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
 
 
-def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus')):
+# A ESCADA INTELIGENTE (dono 08/12: "ele decide exatamente o que precisa"; "quanto mais sobe, aproveita os níveis anteriores como suporte,
+# economizando tokens"; "o Claude alterna Haiku, Sonnet e Opus de forma inteligente, usando o Groq e o PC como suporte"; "os tokens já são
+# calculados antes: rotas de maior eficiência — o menor gasto para os mesmos resultados"; work/esbocos/escada-inteligente). Quatro peças:
+# (1) a ROTA: antes de pagar, conta os pedaços da pergunta e escolhe o degrau do Claude onde COMEÇAR pelo menor gasto esperado
+#     (o preço de cada degrau × a chance de ele resolver, que vem do peso da pergunta e é corrigida pelo que já aconteceu neste tipo);
+# (2) os de baixo como SUPORTE: a consulta que eles pedem é feita sem o Claude, e o que sobe são os rascunhos RESUMIDOS;
+# (3) SUBIR SEM RECOMEÇAR: quem sobe recebe o que o degrau pago de baixo disse e confere;
+# (4) a CONTA de cada pergunta (US$ e pedaços) volta na resposta.
+_MUITO = re.compile(r'(c[oó]digo|programa[rç]|programaci|\bfun[cç][aã]o\b|\bfunci[oó]n\b|algoritmo|l[oó]gica|refator|\bscript\b|python|javascript|\bdebug)', re.I)
+_PESADO = re.compile(r'(\bpor ?qu[eé]\b|\bcausa\b|\bmotivo\b|\bcompar|\bdiferen[cç]a|\bexplica|\banalis|\bpasso a passo\b|\bplaneja)', re.I)
+_SIMPLES = re.compile(r'^\W*(\w+[,!]?\s+)?(oi|ol[aá]|bom dia|boa (tarde|noite)|buen[oa]s|hola|obrigad|gracias|valeu|ok\b|sil[eê]ncio|falta muito|tudo bem|muito prazer)', re.I)
+def peso(mensagem):
+    """o peso da pergunta, pelo código (grátis, ~0 s): simples · normal · pesado · muito (programação e lógica pesada)."""
+    m = mensagem or ''
+    if _MUITO.search(m): return 'muito'
+    if _PESADO.search(m): return 'pesado'
+    if _SIMPLES.search(m) and len(m.split()) <= 8: return 'simples'
+    return 'normal'
+
+
+# a chance de cada degrau RESOLVER (sem precisar subir), por peso, antes de haver experiência; a experiência do tipo corrige (CONFIA = quantas
+# vezes valem o mesmo que o palpite). PISO: abaixo disso o degrau nem é tentado como começo (os mesmos resultados vêm antes do menor gasto).
+CHANCE = {'simples': {'Haiku': 0.95, 'Sonnet': 0.98, 'Opus': 1.0}, 'normal': {'Haiku': 0.85, 'Sonnet': 0.95, 'Opus': 1.0},
+          'pesado': {'Haiku': 0.55, 'Sonnet': 0.9, 'Opus': 1.0}, 'muito': {'Haiku': 0.2, 'Sonnet': 0.45, 'Opus': 1.0}}
+CONFIA, PISO, SAIDA_PREVISTA = 5, 0.5, 300
+
+
+def pedacos(texto):
+    """os pedaços (tokens) de uma pergunta, contados ANTES de mandar (~3,5 letras por pedaço no português; a conta real volta no uso)."""
+    return int(len(texto or '') / 3.5) + 1
+
+
+def chance(nome, peso_, tipo=None):
+    """a chance de o degrau resolver: o palpite do peso, corrigido pelas subidas já vividas neste tipo (stellaAprendizado/roteador)."""
+    p0 = CHANCE.get(peso_, CHANCE['normal']).get(nome, 1.0)
+    n, ok = 0, 0
+    if tipo:
+        import guarda
+        for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
+            if isinstance(x, dict) and 'subiu' in x and x.get('tipo') == tipo and x.get('degrau') == nome: n += 1; ok += not x['subiu']
+    return (p0 * CONFIA + ok) / (CONFIA + n)
+
+
+def rota(texto, cima=('Haiku', 'Sonnet', 'Opus'), peso_='normal', tipo=None):
+    """o degrau onde começar e o gasto esperado de cada começo: C(i) = custo(i) + (1 − chance(i)) × C(i+1). O menor gasto vence, entre os
+    degraus com chance ≥ PISO (o Opus sempre pode). Volta (o começo, {degrau: US$ esperado})."""
+    D = {d['nome']: d for d in cfg()['degraus']}; cima = [n for n in cima if n in D]
+    if not cima: return None, {}
+    e = pedacos(texto); C = {}; seguinte = 0.0
+    for n in reversed(cima):
+        C[n] = custo(D[n], (e, SAIDA_PREVISTA)) + (1 - chance(n, peso_, tipo)) * seguinte; seguinte = C[n]
+    pode = [n for n in cima if chance(n, peso_, tipo) >= PISO or n == cima[-1]]
+    return min(pode, key=lambda n: C[n]), C
+
+
+def _resumo(j):   # o rascunho que sobe: só o que decide (o JSON inteiro dobrava a pergunta)
+    return json.dumps({k: j[k] for k in ('resposta', 'certeza', 'tipo', 'acao', 'consulta') if k in j}, ensure_ascii=False)[:400]
+
+
+def _anota_subida(tipo, nome, subiu):
+    import guarda
+    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
+    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': tipo or 'outro', 'degrau': nome, 'subiu': bool(subiu), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+
+
+def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None):
+    """o Claude decide, do degrau `comeca` para cima; cada um recebe os rascunhos + o que o degrau pago de baixo disse (confere, não recomeça)."""
+    cima = list(cima); i = cima.index(comeca) if comeca in cima else 0
+    caminho, g, ultima, primeiro = [], {'usd': 0.0, 'pedacos': 0}, None, None
+    for nome in cima[i:]:
+        r = pensa(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=(nome,))
+        caminho += r['caminho']; g['usd'] += r['gasto']['usd']; g['pedacos'] += r['gasto']['pedacos']
+        u = r['resposta'] or (r.get('ultima') or (None,))[0]
+        if isinstance(u, dict) and primeiro is None: primeiro = nome
+        if r['resposta']:
+            if primeiro: _anota_subida(tipo, primeiro, primeiro != nome)
+            return dict(r, caminho=caminho, gasto=g)
+        if isinstance(u, dict): ultima = (u, nome); rasc = list(rasc) + ['- %s (sem certeza — o de cima confere): %s' % (nome, _resumo(u))]
+    if primeiro: _anota_subida(tipo, primeiro, True)
+    return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}
+
+
+def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):
     import threading
     c = cfg(); D = {d['nome']: d for d in c['degraus']}; R, caminho = {}, []
     def um(nome):
@@ -313,7 +396,10 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
     for x in T: x.start()
     for x in T: x.join()
     serve = [n for n in baixo if n in R and (aceita is None or aceita(R[n]))]
-    rasc = '\n'.join('- %s: %s' % (n, json.dumps(R[n], ensure_ascii=False)[:600]) for n in baixo if n in R)
+    zero = {'usd': 0.0, 'pedacos': 0}
+    pede = [n for n in serve if isinstance(R[n].get('consulta'), dict)]   # peça 2: a consulta pedida pelos de baixo é feita sem o Claude
+    if pede: return {'resposta': R[pede[0]], 'degrau': pede[0], 'caminho': caminho + ['%s pediu uma consulta — os de baixo consultam (o Claude não paga por isso)' % pede[0]], 'gasto': zero}
+    rasc = ['- %s: %s' % (n, _resumo(R[n])) for n in baixo if n in R]
     if len(R) >= 2 and len(serve) == len(R) and (compara is None or compara(*[R[n] for n in baixo if n in R])):
         n = serve[0]; tipo = R[n].get('tipo')
         if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o par costuma errar JUNTO neste tipo: o Claude confere (se há créditos)
@@ -321,22 +407,25 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
         else:
             if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
                 import threading; threading.Thread(target=_audita, args=(texto, R[n], rasc, aceita, prazo, compara, cima), daemon=True).start()
-            return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)]}
+            return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)], 'gasto': zero}
     if len(R) == 1 and serve:   # só um pôde responder (o outro fora)
         n = serve[0]
         # A REGRA DO DONO (08/12: "usa PC + Groq + Claude; se o Groq cair, continua normalmente usando PC + Claude, e vice-versa"): os
         # três trabalham juntos; caiu um dos dois de baixo (pausa do minuto, a cota do dia, doente, sem chave — qualquer motivo), o que
         # sobrou + o Claude seguem: o Claude confere o rascunho dele. Só sem o Claude (sem créditos) o que sobrou vale sozinho.
         if cotas.bolso(0) != 'mes':
-            return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n]}
+            return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n], 'gasto': zero}
         caminho.append('só o %s respondeu (o outro fora) — o Claude confere com o rascunho' % n)
     if not caminho or not ('arriscado' in caminho[-1] or 'o Claude confere com o rascunho' in caminho[-1]):
         caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
-    r = pensa(texto + (RASCUNHOS % rasc if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=cima)
+    tipo = next((R[n].get('tipo') for n in baixo if n in R and R[n].get('tipo')), None)
+    comeca, C = rota(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), cima, peso or 'normal', tipo)   # peça 1: a rota de menor gasto
+    if comeca: caminho.append('rota: começa no %s (peso %s%s; esperado %s)' % (comeca, peso or 'normal', ', tipo ' + tipo if tipo else '', ' · '.join('%s US$ %.4f' % (k, C[k]) for k in cima if k in C)))
+    r = sobe(texto, rasc, aceita, prazo, cima, comeca, tipo)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
     # o Claude não pôde decidir (sem créditos, fora do ar): vale o MAIS FORTE dos de baixo, na ordem da escada (o Groq antes do PC) —
     # nunca a "certeza" que cada um diz de si: o modelo pequeno se dá certeza alta e respondia por cima do Groq (a prova de raciocínio
     # caiu de 12/12 para 7–10 de 14 no PC, 08/12, sem o plano gravado: era sempre este caminho). O que serve vem antes do que não serve.
     ordem = [n for n in baixo if n in serve] + [n for n in baixo if n in R and n not in serve]
     melhor = ordem[0] if ordem else None
-    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (R[melhor], melhor) if melhor else r.get('ultima')}
+    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (R[melhor], melhor) if melhor else r.get('ultima'), 'gasto': r['gasto']}
