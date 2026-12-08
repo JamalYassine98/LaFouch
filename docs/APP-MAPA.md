@@ -132,6 +132,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 
 ## 3. Aprovado como caminho, sem tela ainda (não é para implementar sem o dono)
 - STELLA inteligente (o Argus primeiro; dono 20:57) + Reunião perfeita (DIREÇÃO APROVADA 06/12 20:56, em partes B1–B7): `work/esbocos/argus-aprende/PLANO.md`.
+- **AS SESSÕES MORAM NA NUVEM E SÃO POTENCIADAS PELO PC (APROVADO 08/12, dono: "ficou PERFEITO, aprovado")**: cada um dos 8 olhos tem o MESMO nome em dois lugares — o olho – nuvem (a casa: o chat que o dono vê, aqui ou no app LaFouch depois do chat único) e o olho – PC (o músculo, por pedido: Claude Code sem janela numa pasta só do olho, ramo próprio; o olho – nuvem confere e junta no main); a MARCHA AUTOMÁTICA (PC disponível = ligado + batida da Stella, e a placa livre para trabalho de placa → PC; senão, nuvem; o PC caiu no meio → refaz pela nuvem o que dá); uma conversa por olho; o código fica no GitHub PRIVADO (grátis); SUBSTITUI os 8 olhos colados à mão e a TRAVA (work/esbocos/argus-claude-code P2/P3): `work/esbocos/sessoes-potenciadas/` (ESBOCO.md + ponte.png), 4 partes com prova e o ok do dono.
 - Conferência inteligente do Argus (APROVADA 06/12 20:22, 3 partes, cada uma com o ok do dono): `work/argus/esbocos/conferencia-inteligente/ESBOCO.md`.
 - Modularização (27/11 10:40): `work/esboco/modular/PLANO-MODULAR.md`.
 - Atualização ao vivo + canal de teste (Fase 2): `work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md`, `work/ideias/COMO-FAZER-CANAL-DE-TESTE.md` (APP fazendo a v642).
