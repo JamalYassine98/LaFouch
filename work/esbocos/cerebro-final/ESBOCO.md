@@ -1,4 +1,4 @@
-# O CÉREBRO DA STELLA ATÉ O FIM (ESBOCO · 08/12/2026 · esperando o dono)
+# O CÉREBRO DA STELLA ATÉ O FIM (ESBOCO · 08/12/2026 · APROVADO pelo dono: "vamos começar"; o B7 por último)
 Pedido do dono (08/12): "vamos terminar o cérebro antes de partirmos para os robôs". Por dentro: nenhuma tela muda (regra 6b);
 cada parte com prova escrita ANTES, o teste com o cérebro de verdade no PC e o ok do dono antes da próxima.
 Base: work/esbocos/argus-aprende/PLANO.md (B1–B7, direção aprovada 06/12 20:56) e o caderno da Stella (§5, (h) e (i)).
@@ -10,7 +10,7 @@ Base: work/esbocos/argus-aprende/PLANO.md (B1–B7, direção aprovada 06/12 20:
   lições), a cada mensagem — a pergunta fica enorme (o modelo pequeno se perde) e o que não coube, ele não sabe.
 
 ## AS PARTES, NA ORDEM
-### 1 · B3 — AS FERRAMENTAS NA CONVERSA (consultar, não decorar) — a primeira
+### 1 · B3 — AS FERRAMENTAS NA CONVERSA (consultar, não decorar) — FEITA 08/12 (cerebro/ferramentas.py; prova_ferramentas 14/14; 4 casos novos na prova de raciocínio) — falta o PC
 O robô pensa e, se precisar de um FATO que não está na pergunta, PEDE uma consulta; o código faz a consulta e pergunta de novo com
 o resultado. No máximo 2 consultas por mensagem; tudo SÓ LEITURA; o que a consulta não achou, ele diz que não sabe.
   {"consulta": {"onde": "memoria", "busca": "chat único aprovado"}}  →  o código busca  →  a mesma pergunta + "O QUE A CONSULTA ACHOU: …"

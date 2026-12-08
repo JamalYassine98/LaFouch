@@ -1,0 +1,41 @@
+# PROVA · B3 — AS FERRAMENTAS NA CONVERSA (dono 08/12: "vamos começar"; work/esbocos/cerebro-final). O robô pede uma consulta, o código
+# consulta (só leitura) e pergunta de novo com o que achou; no máximo 2; além disso, "não achei" (nunca inventa). O cérebro é de mentira;
+# as ferramentas são as DE VERDADE, no projeto de agora.
+import os, sys, json
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+for p in ('cerebro', os.path.join('robos', 'argus', 'motor')): sys.path.insert(0, os.path.join(R, p))
+import escada, ferramentas, pede_stella
+ok_ = tot = 0
+def ok(n, c, d=''):
+    global ok_, tot
+    tot += 1; ok_ += bool(c); print(('ok   ' if c else 'FALHA'), n, ('· %s' % d) if d and not c else '')
+# as ferramentas de verdade
+t = ferramentas.consulta({'onde': 'memoria', 'busca': 'chat único aprovado'})
+ok('memoria: acha a decisão do dono no mapa (o chat único, 08/12)', 'APP-MAPA' in t and '08/12' in t, t[:200])
+ok('mudou_hoje: quem faz o quê agora', 'Quem está fazendo o quê agora' in ferramentas.consulta({'onde': 'mudou_hoje'}))
+ok('tela: os botões da tela aprovada (Câmbio → Registrar troca)', 'Registrar troca' in ferramentas.consulta({'onde': 'tela', 'busca': 'câmbio'}))
+ok('botao: o que o Salvar faz (APP-BOTOES)', 'APP-BOTOES' in ferramentas.consulta({'onde': 'botao', 'busca': 'salvar'}))
+ok('o que não existe: "não achei" (nunca erro, nunca inventa)', 'não achei' in ferramentas.consulta({'onde': 'memoria', 'busca': 'zzqqxx'}) and 'não existe' in ferramentas.consulta({'onde': 'cofre'}))
+ok('cada consulta devolve pouco (a pergunta continua curta)', len(ferramentas.consulta({'onde': 'mudou_hoje'})) <= ferramentas.TAM)
+ok('as ferramentas só LEEM (nenhuma escreve, apaga ou toca)', not any(w in open(ferramentas.__file__, encoding='utf-8').read() for w in ('.write(', 'os.remove', 'guarda.grava', 'shutil.')))
+# o laço, com um cérebro de mentira
+P = []; ROTEIRO = []
+def soma_mentira(q, aceita=None, prazo=None, compara=None, **k):
+    P.append(q); j = ROTEIRO.pop(0)
+    return {'resposta': j if (aceita is None or aceita(j)) else None, 'degrau': 'Groq+PC', 'caminho': ['mentira'], 'ultima': (j, 'Groq')}
+escada.soma = soma_mentira
+ROTEIRO[:] = [{'consulta': {'onde': 'memoria', 'busca': 'chat único aprovado'}},
+              {'resposta': 'O chat único foi aprovado em 08/12, senhor.', 'certeza': 0.9, 'fatos': [{'diz': 'chat único aprovado 08/12', 'fonte': 'consulta'}]}]
+r = pede_stella.conversa('Argus, quando o chat único foi aprovado?', 'Início', ['Início'], [])
+ok('pediu a consulta → o código consultou e perguntou de novo COM o que achou', len(P) == 2 and 'O QUE ACHOU' in P[1] and 'APP-MAPA' in P[1] and '08/12' in (r['texto'] or ''), r)
+ok('o fato tirado da consulta não vira "estranho" (a fonte "consulta" vale)', r['estranhos'] == [], r['estranhos'])
+ok('o caminho mostra o que foi consultado', any('consultou memoria' in c for c in r['caminho']), r['caminho'])
+P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'memoria', 'busca': 'a'}}, {'consulta': {'onde': 'memoria', 'busca': 'b'}}, {'consulta': {'onde': 'memoria', 'busca': 'c'}}]
+r = pede_stella.conversa('Argus, me fala do mapa', 'Início', ['Início'], [])
+ok('no máximo 2 consultas; a 3ª vira "não achei" (nunca inventa)', len(P) == 3 and 'sem mais consultas' in P[2] and 'Não achei' in (r['texto'] or ''), (len(P), r['texto']))
+P.clear(); ROTEIRO[:] = [{'resposta': 'Muito prazer, senhora.', 'certeza': 0.9}]
+r = pede_stella.conversa('Argus, esta é a minha mãe', 'Início', ['Início'], [])
+ok('quando não precisa, não consulta (uma pergunta só)', len(P) == 1 and 'prazer' in r['texto'], (len(P), r))
+ok('a pergunta ensina a consultar e lista as ferramentas', 'CONSULTAR, NÃO INVENTAR' in P[0] and '"mudou_hoje"' in P[0] and '"memoria"' in P[0])
+ok('a ficha ficou curta (o caderno ≤ 1500, o time saiu)', 'O TIME AGORA' not in P[0])
+print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

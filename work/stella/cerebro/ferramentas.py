@@ -1,0 +1,72 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# B3 · AS FERRAMENTAS NA CONVERSA — CONSULTAR, NÃO DECORAR (work/esbocos/cerebro-final/ESBOCO.md, dono 08/12: "vamos começar").
+# O robô pensa; se precisa de um FATO que não está na pergunta, ele pede {"consulta": {"onde": "<ferramenta>", "busca": "<o quê>"}};
+# o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
+# na casa da Stella, para os seis robôs (cada ficha diz quais usa). O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
+import os, re, json, glob, subprocess
+MAX_CONSULTAS = 2
+TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta)
+R = casa.raiz()
+
+
+def _memoria(busca, robo):
+    sys.path.insert(0, os.path.join(casa.raiz(), 'work', 'stella', 'memoria')); import indice
+    A = indice.busca(busca or '', n=4)
+    return '\n'.join('- %s:%s — %s%s' % (x['arq'], x['linha'], re.sub(r'\s+', ' ', x['texto'])[:330], ' (%s)' % x['aviso'] if x.get('aviso') else '') for x in A)
+
+
+def _casos(busca, robo):
+    import aprende; return aprende.para_o_cerebro(robo, busca or '')
+
+
+def _mudou_hoje(busca, robo):
+    import consulta; st = consulta.status() or ''
+    try: g = subprocess.run(['git', '-C', R, 'log', '--since=midnight', '--format=%h %s', '-n', '12'], capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception: g = ''
+    return (st + ('\nO que foi enviado hoje:\n' + '\n'.join('- ' + l[:160] for l in g.splitlines()) if g else '')).strip()
+
+
+def _tela(busca, robo):
+    b = (busca or '').lower().strip(); out = []
+    for f in sorted(glob.glob(os.path.join(casa.robo('argus', 'retratos', 'app'), '*.json'))):
+        try: x = json.load(open(f, encoding='utf-8'))
+        except Exception: continue
+        if b and b in (x.get('tela') or '').lower():
+            lig = x.get('ligacoes') or []
+            out.append('- a tela "%s" (aprovada %s): %s%s' % (x['tela'], x.get('aprovacao') or '?', x.get('lugar_mapa') or x.get('titulo') or '',
+                       ('; os botões e linhas: ' + ', '.join(('%s (%s)' % (l.get('nome'), l.get('faz')) if isinstance(l, dict) else str(l))[:70] for l in lig[:12])) if lig else ''))
+    return '\n'.join(out[:3])
+
+
+def _botao(busca, robo):
+    b = (busca or '').lower().strip(); out = []
+    if not b: return ''
+    for doc in ('APP-BOTOES.md', 'APP-COMO-FUNCIONA.md'):
+        try: L = open(os.path.join(R, 'docs', doc), encoding='utf-8').read().splitlines()
+        except OSError: continue
+        out += ['- %s:%d — %s' % (doc, i + 1, re.sub(r'\s+', ' ', l)[:300]) for i, l in enumerate(L) if b in l.lower()][:4]
+    return '\n'.join(out[:6])
+
+
+FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase para todos os robôs; a função)
+    'memoria': ('as decisões do dono, o mapa do que foi aprovado e os documentos do projeto', _memoria),
+    'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos),
+    'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje),
+    'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela),
+    'botao': ('o que um botão do app faz', _botao),
+}
+
+
+def lista(quais=None):
+    """a frase das ferramentas para a pergunta (só as que o robô usa)."""
+    return '; '.join('"%s" = %s' % (n, FERRAMENTAS[n][0]) for n in (quais or FERRAMENTAS) if n in FERRAMENTAS)
+
+
+def consulta(pedido, robo='argus', quais=None):
+    """faz UMA consulta pedida pelo cérebro → o texto do que achou (≤ TAM), ou a frase de "não achei". Nunca levanta erro."""
+    if not isinstance(pedido, dict): return 'consulta inválida (não achei nada).'
+    onde = str(pedido.get('onde') or '').strip().lower(); busca = str(pedido.get('busca') or '')[:200]
+    if onde not in FERRAMENTAS or (quais and onde not in quais): return 'a ferramenta "%s" não existe para você (não achei nada).' % onde
+    try: t = (FERRAMENTAS[onde][1](busca, robo) or '').strip()
+    except Exception as e: t = ''
+    return t[:TAM] if t else 'não achei nada sobre "%s" em %s.' % (busca, onde)

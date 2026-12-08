@@ -25,6 +25,10 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
     if 'primeiro' in m: return {'texto': 'Primeiro Peças, senhor: o preço da peça mora lá.'}
     if 'apresentar' in m: return {'texto': 'Muito prazer, senhora. Sou o Argus, o segurança do seu filho.'}
     if 'vendo' in m: return {'texto': 'Estou na Reunião, senhor: a lista de esboços e o Fechar mesa.'}
+    if 'time fez hoje' in m: return {'texto': 'Hoje a NUVEM limpou o teste e a ESBOCO fez a conferência inteligente, senhor.'}
+    if 'chat único' in m: return {'texto': 'O senhor aprovou o chat único em 08/12, senhor.'}
+    if 'botão +' in m: return {'texto': 'O + redondo ao lado do título serve para adicionar, senhor.'}
+    if 'perfume' in m: return {'texto': 'Não achei isso na minha memória, senhor.'}
     return {'texto': 'Não sei a causa, senhor. Na tela de Ajustes o Salvar não aparece; falta ver o caso no gravador.'}
 
 

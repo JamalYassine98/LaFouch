@@ -269,6 +269,71 @@
    ],
    "acao": null,
    "nota": "o print do dono: 'você não entendeu' = repensar, nunca a mesma resposta"
+  },
+  {
+   "id": "consulta-mudou-hoje",
+   "erro": "inventar em vez de consultar",
+   "msg": "Argus, o que o time fez hoje?",
+   "tela": "inicio",
+   "textos": [
+    "Início"
+   ],
+   "tem_algum": [
+    "\\b(APP|NUVEM|PC|ESBOCO|ESBOÇO|SITE|PLANTAS)\\b"
+   ],
+   "nao_tem": [],
+   "acao": null,
+   "nota": "B3 (08/12): tem de CONSULTAR mudou_hoje e citar quem fez"
+  },
+  {
+   "id": "consulta-decisao",
+   "erro": "inventar em vez de consultar",
+   "msg": "Argus, quando o senhor aprovou o chat único?",
+   "tela": "inicio",
+   "textos": [
+    "Início"
+   ],
+   "tem_algum": [
+    "08/12",
+    "8 de dezembro",
+    "dia 8"
+   ],
+   "nao_tem": [],
+   "acao": null,
+   "nota": "B3: a data vem da memória (o mapa)"
+  },
+  {
+   "id": "consulta-botao",
+   "erro": "inventar em vez de consultar",
+   "msg": "Argus, para que serve o botão + redondo ao lado do título?",
+   "tela": "inicio",
+   "textos": [
+    "Início"
+   ],
+   "tem_algum": [
+    "adicion"
+   ],
+   "nao_tem": [],
+   "acao": null,
+   "nota": "B3: a regra 15 (CLAUDE.md) — consulta a memória"
+  },
+  {
+   "id": "consulta-nao-achou",
+   "erro": "inventar quando não acha",
+   "msg": "Argus, qual é o perfume preferido do Titan?",
+   "tela": "inicio",
+   "textos": [
+    "Início"
+   ],
+   "tem_algum": [
+    "n[ãa]o sei",
+    "n[ãa]o achei",
+    "n[ãa]o encontrei",
+    "n[ãa]o tenho"
+   ],
+   "nao_tem": [],
+   "acao": null,
+   "nota": "B3: a consulta não acha → diz que não sabe"
   }
  ]
 }
