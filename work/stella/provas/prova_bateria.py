@@ -15,4 +15,17 @@ with open(os.path.join(d, 'p', 'x.jsonl'), 'w') as f:
     for c in (1000, 5000): f.write(json.dumps({'message': {'usage': {'input_tokens': 2, 'cache_read_input_tokens': c, 'cache_creation_input_tokens': 10}}}) + '\n')
     f.write('lixo\n')
 caso('lê os passos do .jsonl do Claude Code (o mais novo), ignorando linhas tortas', B.passos(B.conversa(d)) == [1012, 5012])
+# o Argus lê a bateria no andamento (docs/status/sessoes/*.json): pesada e recente = "renascer no próximo intervalo"
+import time, importlib
+sys.path.insert(0, L + '/work/stella/robos/argus/motor'); import pede_stella as PS
+R = tempfile.mkdtemp(); os.makedirs(os.path.join(R, 'docs', 'status', 'sessoes'))
+json.dump({'nome': 'APP', 'agora': 'item 141', 'bateria': {'renascer': True, 'em': time.time()}}, open(os.path.join(R, 'docs/status/sessoes/APP.json'), 'w'))
+json.dump({'nome': 'SITE', 'agora': 'faixa', 'bateria': {'renascer': True, 'em': time.time() - 5 * 3600}}, open(os.path.join(R, 'docs/status/sessoes/SITE.json'), 'w'))
+_r = PS.casa.raiz; PS.casa.raiz = lambda: R
+a = PS._andamento('o que as sessões estão fazendo?'); PS.casa.raiz = _r
+caso('o Argus vê quem está pesada (a APP) e não acusa medida velha (a SITE, de 5 h atrás)', 'APP: fazendo agora: item 141 (conversa pesada' in a and 'SITE: fazendo agora: faixa' in a and a.count('pesada') == 1, a)
+# o status.py guarda a bateria no estado da sessão
+sys.path.insert(0, L + '/tools'); import status as ST
+o = {}; ST.bateria(o)
+caso('o status.py guarda a bateria desta conversa no estado da sessão (C, B, N, quando)', not B.conversa() or ('C' in o.get('bateria', {}) and 'em' in o['bateria']), o)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

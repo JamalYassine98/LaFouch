@@ -93,3 +93,10 @@ Quando falta um FATO do projeto (contar no mapa, conferir um esboço, o código 
 {"chama": {"sessao", "tarefa"}} e responde "Vou pedir à <SESSÃO>, senhor…"; o vigia pede ao olho–PC dessa sessão (pelo plano primeiro),
 espera o resultado e fala na mesa "A <SESSÃO> conferiu, senhor: …" (a linha "PARA O DONO" do resumo). Erro e demora também são ditos.
 Código: robos/argus/motor/pede_stella.py (conversa → chama) · central/vigia.py (chama_olho). Prova: prova_argus_chama_olho 10/10.
+
+## A bateria dos olhos, partes 1–2 (dono 08/12: "o Argus se encarrega de recarregar essa bateria") — por dentro
+1. tools/bateria.py mede a conversa da própria sessão: C (o que cada passo relê), B (o nascer: o 1º passo, ou depois do último resumo)
+   e N ≈ 12,5·B/(C−B); N ≤ 20 = renascer no próximo intervalo. Medido na ESBOCO 08/12 19:25: C 260k, B 131k, N 12,8.
+2. status.py comeco/fim guarda a bateria no estado da sessão (docs/status/sessoes/<S>.json) e, no fim, mostra o conselho à própria sessão;
+   o Argus a lê no andamento ("conversa pesada: renascer no próximo intervalo", só medida de menos de 3 h). Prova: prova_bateria 6/6.
+Falta (parte 3): a Fênix numa volta agendada precisa de uma mensagem do dono (a tarefa "Fênix — <S>" não pode ser criada sozinha ali).

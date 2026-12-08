@@ -80,6 +80,15 @@ def sess(n):
   except: return {'nome':n,'agora':'','arquivos':[],'ultimas':[]}
 def grava(n,o):
   os.makedirs(os.path.join(D,'sessoes'),exist_ok=True);json.dump(o,open(os.path.join(D,'sessoes',n+'.json'),'w'),ensure_ascii=False,indent=1)
+def bateria(o):
+  """A BATERIA DOS OLHOS (dono 08/12): a cada comeco/fim, o peso da conversa desta sessão (tools/bateria.py) vai no estado dela —
+  o Argus lê e diz quem deve renascer; e a própria sessão já vê o conselho no fim. Sem a conversa (PC, outro lugar) = nada muda."""
+  try:
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import bateria as B
+    a=B.conversa();m=B.mede(B.passos(a)) if a else None
+    if m: o['bateria']=dict(m,em=time.time())
+    return m and B.linha(m)
+  except Exception: return None
 def todas(): return [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(D,'sessoes','*.json')))]
 def recados(n): return sorted(glob.glob(os.path.join(D,'recados','para-'+n,'*.md')))+sorted(p for p in glob.glob(os.path.join(D,'recados','para-todas','*.md')) if n not in le(p+'.lido').split())
 def _caminho(x):
@@ -141,11 +150,13 @@ def main(a):
     n,ass,arqs=a[1],a[2],a[3:];m=marcados(n)
     bate=[(x,y) for x in arqs for y in m if cruza(x,y)]
     if bate: print('PARE: já marcado por outra sessão:',', '.join('%s × %s (%s)'%(x,y,m[y]) for x,y in bate));return 2
-    o=sess(n);o['agora']=ass;o['arquivos']=arqs;grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado');return 0
+    o=sess(n);o['agora']=ass;o['arquivos']=arqs;bateria(o);grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado');return 0
   if c=='fim':
     n,res=a[1],a[2];o=sess(n);r=recados(n)
     if r and o.get('leu',0)<max(os.path.getmtime(p) for p in r): print('BARRADO: há %d recado(s) para %s que ainda não foram lidos. Rode: status.py ler %s'%(len(r),n,n));return 3
-    o['ultimas']=([{'t':time.time(),'r':res}]+o['ultimas'])[:10];o['agora']='';o['arquivos']=[];grava(n,o);envia('status: %s terminou — %s'%(n,res));print('ok, anotado');return 0
+    o['ultimas']=([{'t':time.time(),'r':res}]+o['ultimas'])[:10];o['agora']='';o['arquivos']=[];b=bateria(o);grava(n,o);envia('status: %s terminou — %s'%(n,res));print('ok, anotado')
+    if b and o['bateria'].get('renascer'): print(b+' — work/esbocos/FENIX.md')
+    return 0
   if c=='recado':
     de,para,t=a[1],a[2],a[3];d=os.path.join(D,'recados','para-'+para);os.makedirs(d,exist_ok=True)
     open(os.path.join(d,time.strftime('%Y%m%d-%H%M%S')+'-'+de+'.md'),'w').write(t+'\n\n— de '+de+'\n');envia('status: recado de %s para %s'%(de,para));print('ok, recado deixado');return 0

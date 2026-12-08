@@ -101,14 +101,16 @@ def _andamento(mensagem=''):
     """O ANDAMENTO anotado (o "falta muito?" respondido no degrau barato): o que cada sessão está fazendo (docs/status/sessoes/*.json).
     SÓ quando a mensagem pergunta de andamento (a prova de raciocínio do PC, 08/12: com o andamento em TODA pergunta, ele vazava para
     respostas de outra coisa — "sem a conferência, não dou o selo", "sinal do Android" — e a nota caiu de 12 para 10). Curto."""
-    import json, glob
+    import json, glob, time
     if not ANDAMENTO.search(mensagem or ''): return ''
     out = []
     for f in sorted(glob.glob(os.path.join(casa.raiz(), 'docs', 'status', 'sessoes', '*.json'))):
         try: s = json.load(open(f, encoding='utf-8'))
         except Exception: continue
         ult = (s.get('ultimas') or [{}])[0].get('r', '')
-        if s.get('agora') or ult: out.append('%s: %s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora'][:90]) if s.get('agora') else ('terminou: ' + ult[:90])))
+        b = s.get('bateria') or {}   # a bateria dos olhos: a conversa pesada (medida há menos de 3 h) = renascer no próximo intervalo
+        cansada = ' (conversa pesada: renascer no próximo intervalo)' if b.get('renascer') and time.time() - b.get('em', 0) < 3 * 3600 else ''
+        if s.get('agora') or ult: out.append('%s: %s%s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora'][:90]) if s.get('agora') else ('terminou: ' + ult[:90]), cansada))
     return ' · '.join(out)[:700]
 
 
