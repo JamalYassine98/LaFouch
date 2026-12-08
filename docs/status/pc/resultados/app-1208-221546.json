@@ -1,0 +1,14 @@
+{
+ "id": "app-1208-221546",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "6ad56f55eb7007f855e3bc0e4953ab40579333a6",
+ "ramo": "pc/app/app-1208-221546",
+ "pedido_em": "2026-12-08 22:15:46",
+ "comeco": "2026-12-08 19:16:42",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 24.81,
+ "gasto_hoje_usd": 0.41
+}
