@@ -1,25 +1,31 @@
-/* ESBOÇO 08/12 — o CHAT ÚNICO: só o que não existe hoje. O resto é o CSS real da conversa (.cvz, .tvPainel, .tvCx, .cvUlt).
-   Mesmas cores em todo lugar: sai o azul próprio da Stella (html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}). */
+/* ESBOÇO 08/12 — o CHAT ÚNICO (o que o dono decidiu na conversa de 08/12). Só o que não existe hoje; o resto é o CSS REAL da conversa
+   (.cvz, .tvPainel, .tvCx, .cvUlt). Mesmas cores em todo lugar: sai o azul próprio da Stella (html[data-view=mesa] #msConversa{…}). */
 #tvConversa,#msConversa,#saConversa{display:none!important}
-#pxRosto{position:fixed;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);padding:0;left:16px;transition:box-shadow .25s ease,opacity .25s ease}
-#pxRosto img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-#pxRosto i{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg);display:none}
-#pxRosto.nova i{display:block}
-#pxRosto.ouve{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-fg) 45%,transparent),0 0 24px var(--accent-fg)}
-#pxRosto[hidden]{display:none}
-/* o aviso NÃO tem rosto próprio (dono 08/12: "dois ícones do Titan ao mesmo tempo"): é a fala que SAI do rosto do topo —
-   a pontinha aponta para ele e o balão cresce dali; um rosto só na tela */
-#pxAviso{position:fixed;left:16px;right:16px;z-index:9990;padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--accent-fg);box-shadow:0 8px 24px rgba(0,0,0,.45);transform-origin:22px -8px;transform:scale(.4);opacity:0;transition:transform .25s ease,opacity .25s ease}
-#pxAviso.on{transform:none;opacity:1}
-#pxAviso::before{content:"";position:absolute;left:15px;top:-7px;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--accent-fg);border-top:1px solid var(--accent-fg);transform:rotate(45deg)}
-#pxAviso p{margin:0;font-size:15px;line-height:1.4;color:var(--fg)} #pxAviso small{display:block;font-size:12px;color:var(--mute)}
-.pxFichas{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
-.pxFichas button{flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 4px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--fg);font-size:14px}
-.pxFichas button.on{background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel));border-color:var(--accent-fg)}
-.pxFichas button.so{padding:0 16px}
-.pxFichas img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-#pxChat .tvPainel,#pxChat .tvFundo{transition:transform .25s ease,opacity .25s ease}
+/* aberta: a caixa mora DENTRO da janela (uma peça só, o fundo dela vai até o pé) — some a faixa da tela de trás entre as duas */
+#pxChat.aberta .tvPainel{bottom:0;padding-bottom:calc(var(--tvTec,0px) + 76px);max-height:min(78vh,calc(100vh - var(--tvTec,0px) - 80px))}
+#pxChat.aberta .tvCx{bottom:calc(var(--tvTec,0px) + 12px)}
 #pxChat.ouvindo .cvMic{color:var(--accent-fg)}
-#pxChat.ouvindo .cvCampo{box-shadow:0 0 0 2px var(--accent-fg)}
+#pxChat.ouvindo .cvCampo input{border-color:var(--accent-fg);box-shadow:0 0 0 2px var(--accent-fg)}
+/* a fala do robô: sai de onde ele está — do topo (não está na tela), da câmera dele (escritório) ou do ponteiro dele */
+.pxFala{position:fixed;z-index:9990;display:flex;gap:8px;align-items:flex-start;max-width:calc(100vw - 32px);padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:transform .25s ease,opacity .25s ease;box-sizing:border-box}
+.pxFala.topo{left:16px;right:16px;transform:translateY(-24px)}
+.pxFala.lugar{transform:scale(.6);transform-origin:24px 0}
+.pxFala.on{opacity:1;transform:none}
+.pxFala img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.pxFala p{margin:0;font-size:15px;line-height:1.4;color:var(--fg)} .pxFala small{display:block;font-size:12px;color:var(--mute)}
+/* o ponteiro do robô: só o nome escrito (dono 08/12) */
+#pxPont{position:fixed;z-index:9989;left:0;top:0;pointer-events:none;transition:transform .7s ease,opacity .25s ease;opacity:0}
+#pxPont.on{opacity:1}
+#pxPont svg{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+#pxPont b{position:absolute;left:18px;top:18px;padding:2px 8px;border-radius:8px;background:var(--accent-fg);color:var(--bg);font-size:12px;font-weight:600;white-space:nowrap}
+#pxPont.esq b{left:auto;right:4px}
 #pxDedo{position:fixed;z-index:99999;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;transform:scale(.6);opacity:0;transition:transform .25s ease,opacity .25s ease}
 #pxDedo.on{transform:scale(1);opacity:1}
+/* só para o vídeo: o celular em segundo plano (a tela inicial com a notificação do sistema) */
+#pxFora{position:fixed;inset:0;z-index:100000;background:linear-gradient(160deg,#1b2433,#0b0f16);opacity:0;transition:opacity .25s ease;pointer-events:none}
+#pxFora.on{opacity:1}
+#pxFora .not{position:absolute;left:12px;right:12px;top:-120px;display:flex;gap:12px;padding:12px 16px;border-radius:20px;background:#2a2f38;color:#fff;transition:top .25s ease;font:14px/1.35 system-ui,sans-serif}
+#pxFora.on .not{top:40px}
+#pxFora .not img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#pxFora .not small{display:block;color:#aab;font-size:12px}
+#pxFora .hora{position:absolute;top:42%;width:100%;text-align:center;color:#fff;font:300 64px system-ui,sans-serif}

@@ -1,7 +1,7 @@
 # ESBOCO 08/12 — o VÍDEO de como funcionaria o chat único (dono 08/12: "me dá um vídeo… tecnicamente deveria ser um ÚNICO chat,
 # mesmas cores, mesmo tudo, sem chat duplicado"). Desenho por cima do app real (base 0236a38f9), com as classes REAIS da conversa:
 # UMA conversa só (#pxChat) que atravessa as telas com as mesmas mensagens e as mesmas cores; as três de hoje (tvConversa, msConversa,
-# saConversa) somem. Fechada = o rosto no topo; na Reunião e na Stella, a mesma caixa presa embaixo.
+# saConversa) somem. Refeito com o que o dono decidiu em 08/12: barra presa em todas as telas; o robô fala de onde ele está.
 #   python3 video_chat.py  → esboco_chat.mp4
 import sys, os, time, glob, shutil, subprocess
 L = '/home/claude/lafouch'
@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     d = loja.cenario('normal'); pg.goto(base + 'version.json'); pg.evaluate(loja.POE, [loja.CHAVE, d['ls'], d['big']])
     pg.evaluate("u=>location.replace(u)", base + 'index.html#test'); pg.wait_for_function('window.__LF', timeout=20000)
     pg.route('**/reu-cam/*.jpg', lambda r: r.fulfill(path=L + '/work/esbocos/reuniao/img/' + r.request.url.rsplit('/', 1)[1]))
-    pg.evaluate("t=>window.__LF.setView(t)", 'estoque'); pg.wait_for_timeout(800)
+    pg.wait_for_timeout(1500); pg.evaluate("t=>window.__LF.setView(t)", 'estoque'); pg.wait_for_timeout(800)
     pg.add_style_tag(content=CSS); pg.evaluate(JS); pg.wait_for_timeout(300)
     # os quadros pela tela do próprio Chrome (screencast): nítidos, no tamanho real do celular (2×), cada um com o seu segundo
     QD = []; cdp = c.new_cdp_session(pg)
@@ -44,33 +44,41 @@ with sync_playwright() as pw:
     px = lambda f, *a: pg.evaluate('a=>window.PX.%s(...a)' % f, list(a))
     espera = pg.wait_for_timeout
 
-    leg('Peças: a conversa fechada é o rosto no topo, do lado do sino'); espera(2500)
-    leg('Um robô responde: o aviso desce do topo e some sozinho')
-    px('responde', 'titan', 'Titan', 'Três peças estão acabando. Toque para ver.'); espera(3500)
-    leg('Tocar no rosto abre a conversa — uma só, com todos'); px('toca', '#pxRosto'); espera(500); px('abre', True); espera(2600)
-    leg('Tocar num robô = o escritório dele (a mesma conversa, só ele)'); pg.evaluate("()=>document.querySelector('.pxFichas [data-f=titan]').scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})"); espera(500); px('toca', '.pxFichas [data-f=titan]'); espera(400); px('filtra', 'titan'); espera(2200)
-    px('toca', '.pxFichas [data-f=""]'); espera(400); px('filtra', ''); espera(800)
-    leg('Escrever: chame pelo nome'); px('toca', '#pxChat input'); espera(300)
-    pg.locator('#pxChat input').press_sequentially('Argus, confere o filtro comigo', delay=55); espera(400)
-    px('toca', '#pxChat .tvEnv'); espera(200); px('envia'); espera(1400)
-    px('responde', 'argus', 'Argus', 'Conferido, senhor: o filtro está certo.'); espera(2400)
-    leg('Fecha arrastando para baixo; segue trabalhando'); px('abre', False); espera(900)
-    px('tocaNav', 'Vender'); espera(250)
-    pg.evaluate("()=>{const e=[...document.querySelectorAll('button,a')].find(x=>x.textContent.trim()==='Vender'&&x.getBoundingClientRect().top>innerHeight-120);e?e.click():window.__LF.setView('vendas')}")
-    espera(300); px('tela'); espera(1300)
-    leg('Segurar o rosto: fale. O que você diz aparece EMBAIXO, no lugar do chat'); px('segura', True); espera(300)
+    leg('Um chat só: a barra embaixo em todas as telas, sem cobrir nenhum botão'); espera(3000)
+    leg('Robô fora da tela responde no topo, como o WhatsApp')
+    px('toca', '#pxChat input'); espera(300); pg.locator('#pxChat input').press_sequentially('Titan, quantas peças estão acabando?', delay=45)
+    px('toca', '#pxChat .tvEnv'); espera(150); px('envia'); espera(1300)
+    px('responde', 'titan', 'Titan', 'Três: Lote Kazwini, o de acetato e o redondo dourado.', 'topo'); espera(3200); px('limpaFalas'); espera(400)
+    leg('Chamou dois: cada um responde a sua parte')
+    pg.locator('#pxChat input').press_sequentially('Titan e Semp, separem as que estão acabando', delay=40)
+    px('toca', '#pxChat .tvEnv'); espera(150); px('envia'); espera(1200)
+    px('responde', 'titan', 'Titan', 'Separei as três no estoque.', 'topo'); espera(900)
+    px('responde', 'semp', 'Semp', 'E já pus as três na lista do giro.', 'topo'); espera(3000); px('limpaFalas'); espera(400)
+    leg('Trabalho na tela: você vê o ponteiro dele tocar, e a fala sai do ponteiro')
+    pg.locator('#pxChat input').press_sequentially('Argus, confere o filtro comigo', delay=45)
+    px('toca', '#pxChat .tvEnv'); espera(150); px('envia'); espera(700)
+    px('ponteiro', 'Argus', '#btnFilt'); espera(1100); px('pontToca', '#btnFilt'); espera(900)
+    px('responde', 'argus', 'Argus', 'Conferido, senhor: o filtro está certo.', 'ponteiro'); espera(3200); px('limpaFalas'); px('pontSai'); espera(500)
+    leg('Conversa aberta: a resposta entra direto, sem aviso')
+    px('toca', '#pxChat .cvHist'); espera(300); px('abre', True); espera(2200)
+    px('responde', 'semp', 'Semp', 'O giro de amanhã já tem as três peças.', 'topo'); espera(2600); px('abre', False); espera(800)
+    leg('Falar: segure o microfone; o que você diz aparece na barra')
+    px('tocaNav', 'Vender'); espera(1300); px('segura', True); espera(300)
     for w in 'Semp, separa o redondo dourado para o giro'.split(' '):
-        px('ouve', w); espera(260)
-    espera(700); leg('Soltou: enviado. EM CIMA, só o que o robô responde'); px('segura', False); espera(1500)
-    px('responde', 'semp', 'Semp', 'Separado, senhor. Já está na lista do giro.'); espera(3200)
-    leg('Reunião: a MESMA conversa, presa embaixo — mesmas cores, mesmas mensagens')
+        px('ouve', w); espera(240)
+    espera(500); px('segura', False); espera(1300)
+    px('responde', 'semp', 'Semp', 'Separado, senhor.', 'topo'); espera(2600); px('limpaFalas'); espera(400)
+    leg('Escritório do Argus: quem está na tela fala da câmera dele')
     pg.evaluate("t=>window.__LF.setView(t)", 'reuniao'); espera(300)
-    pg.evaluate("o=>window.__reuEsboco&&window.__reuEsboco(o)", {'ate': '', 'chama': ['ARGUS', 'ESBOCO'], 'quem': {}}); px('tela'); espera(2600)
-    px('toca', '#pxChat .tvCx'); espera(300); px('abre', True); espera(2600); px('abre', False); espera(700)
-    leg('Stella: a MESMA conversa de novo — não existe outro chat')
-    pg.evaluate("t=>window.__LF.setView(t)", 'mesa'); espera(300); px('tela'); espera(2600)
-    px('toca', '#pxChat .tvCx'); espera(300); px('abre', True); espera(3000)
-    leg(''); espera(600)
+    pg.evaluate("()=>window.__tvEsboco&&window.__tvEsboco({estado:'testando',codigo:'123456',vence:Date.now()+3600000})")
+    pg.evaluate("o=>window.__reuEsboco&&window.__reuEsboco(o)", {'ate': '', 'chama': ['ARGUS', 'ESBOCO'], 'quem': {}}); espera(1500)
+    pg.locator('#pxChat input').press_sequentially('Esboço, olha os Ajustes', delay=45)
+    px('toca', '#pxChat .tvEnv'); espera(150); px('envia'); espera(1200)
+    px('responde', 'esboco', 'Claude · ESBOCO', 'Estou em Ajustes, senhor.', 'ESBOÇO'); espera(3400); px('limpaFalas'); espera(400)
+    leg('App em segundo plano: chega a notificação; tocar abre a conversa')
+    px('fora', True, 'titan', 'Titan', 'Chegou o pedido do lote Kazwini.'); espera(3200)
+    px('fora', False); px('abre', True); px('responde', 'titan', 'Titan', 'Chegou o pedido do lote Kazwini.', 'topo'); espera(2800)
+    leg(''); espera(500)
     cdp.send('Page.stopScreencast'); print('erros:', E[:3], 'quadros:', len(QD)); c.close(); b.close()
 
 # a montagem: cada quadro + a faixa da legenda (PIL, duas linhas se precisar) → uma sequência de 30 quadros por segundo → MP4
