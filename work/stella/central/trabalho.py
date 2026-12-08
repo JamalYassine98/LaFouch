@@ -140,6 +140,7 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
         _conta(pasta, p, info); return 'erro'
     m = modelo(p); info.update(modelo=m, estado='rodando')
     env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO, nunca os créditos da API
+    env.update({'STELLA_' + k: os.environ[k] for k in SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + '.saida'), 'w', encoding='utf-8')
     pr = subprocess.Popen([claude, '-p', instrucao(p), '--model', m, '--output-format', 'json', '--permission-mode', 'acceptEdits',

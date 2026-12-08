@@ -88,5 +88,5 @@ import ferramentas
 f = pede_stella._ficha('o que a APP está fazendo?'); t = ferramentas.consulta({'onde': 'mudou_hoje'})
 src = open(os.path.join(os.path.dirname(pede_stella.__file__), 'pede_stella.py'), encoding='utf-8').read()
 ok('o time agora vem pela consulta "mudou_hoje" (quem faz o quê + o que foi enviado), não enfiado na ficha, e o "chamo a <SESSÃO>?" continua',
-   'O TIME AGORA' not in f and 'Quem está fazendo o quê agora' in t and 'chamo a <SESSÃO>' in src)
+   'O TIME AGORA' not in f and ('Quem está fazendo o quê agora' in t or 'Últimas mudanças' in t) and 'chamo a <SESSÃO>' in src)   # quem faz o quê só aparece quando alguém marcou o começo
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

@@ -98,7 +98,8 @@ def chave_do_bolso(d, b):
 def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
     """Uma pergunta a UM degrau (b = o bolso de onde sai, para o pago). Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
     nome_chave = chave_do_bolso(d, b)
-    chave = os.environ.get(nome_chave) if nome_chave else None
+    # no olho–PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (PC 08/12)
+    chave = (os.environ.get(nome_chave) or os.environ.get('STELLA_' + nome_chave)) if nome_chave else None
     if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
         if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)

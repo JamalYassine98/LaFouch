@@ -12,7 +12,7 @@ def ok(n, c, d=''):
 # as ferramentas de verdade
 t = ferramentas.consulta({'onde': 'memoria', 'busca': 'chat único aprovado'})
 ok('memoria: acha a decisão do dono no mapa (o chat único, 08/12)', 'APP-MAPA' in t and '08/12' in t, t[:200])
-ok('mudou_hoje: quem faz o quê agora', 'Quem está fazendo o quê agora' in ferramentas.consulta({'onde': 'mudou_hoje'}))
+ok('mudou_hoje: quem faz o quê agora e as últimas mudanças (o que houver no status)', any(x in ferramentas.consulta({'onde': 'mudou_hoje'}) for x in ('Quem está fazendo o quê agora', 'Últimas mudanças')))
 ok('tela: os botões da tela aprovada (Câmbio → Registrar troca)', 'Registrar troca' in ferramentas.consulta({'onde': 'tela', 'busca': 'câmbio'}))
 ok('botao: o que o Salvar faz (APP-BOTOES)', 'APP-BOTOES' in ferramentas.consulta({'onde': 'botao', 'busca': 'salvar'}))
 ok('o que não existe: "não achei" (nunca erro, nunca inventa)', 'não achei' in ferramentas.consulta({'onde': 'memoria', 'busca': 'zzqqxx'}) and 'não existe' in ferramentas.consulta({'onde': 'cofre'}))
@@ -31,11 +31,18 @@ ok('pediu a consulta → o código consultou e perguntou de novo COM o que achou
 ok('o fato tirado da consulta não vira "estranho" (a fonte "consulta" vale)', r['estranhos'] == [], r['estranhos'])
 ok('o caminho mostra o que foi consultado', any('consultou memoria' in c for c in r['caminho']), r['caminho'])
 P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'memoria', 'busca': 'a'}}, {'consulta': {'onde': 'memoria', 'busca': 'b'}}, {'consulta': {'onde': 'memoria', 'busca': 'c'}}]
-r = pede_stella.conversa('Argus, me fala do mapa', 'Início', ['Início'], [])
+r = pede_stella.conversa('Argus, me fala disso', 'Início', ['Início'], [])   # sem pré-consulta: o limite das consultas pedidas pelo modelo
 ok('no máximo 2 consultas; a 3ª vira "não achei" (nunca inventa)', len(P) == 3 and 'sem mais consultas' in P[2] and 'Não achei' in (r['texto'] or ''), (len(P), r['texto']))
 P.clear(); ROTEIRO[:] = [{'resposta': 'Muito prazer, senhora.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, esta é a minha mãe', 'Início', ['Início'], [])
 ok('quando não precisa, não consulta (uma pergunta só)', len(P) == 1 and 'prazer' in r['texto'], (len(P), r))
 ok('a pergunta ensina a consultar e lista as ferramentas', 'CONSULTAR, NÃO INVENTAR' in P[0] and '"mudou_hoje"' in P[0] and '"memoria"' in P[0])
 ok('a ficha ficou curta (o caderno ≤ 1500, o time saiu)', 'O TIME AGORA' not in P[0])
+P.clear(); ROTEIRO[:] = [{'resposta': 'Hoje: o chat único montável e a escada inteligente, senhor.', 'certeza': 0.9}]
+r = pede_stella.conversa('Argus, o que mudou hoje?', 'Início', ['Início'], [])
+ok('A PRÉ-CONSULTA (PC 08/12): "o que mudou hoje?" já chega com o que mudou, sem o modelo pedir', len(P) == 1 and 'O QUE ACHOU' in P[0] and 'mudou_hoje' in P[0] and any('pré-consulta mudou_hoje' in c for c in r['caminho']), (len(P), r['caminho']))
+P.clear(); ROTEIRO[:] = [{'resposta': 'O mapa tem 57 telas, senhor.', 'certeza': 0.9}]
+r = pede_stella.conversa('Argus, quantas telas aprovadas tem o mapa?', 'Início', ['Início'], [])
+ok('"quantas telas tem o mapa?" já chega com a memória (o mapa)', len(P) == 1 and 'consulta' in P[0] and any('pré-consulta memoria' in c for c in r['caminho']), r['caminho'])
+ok('a personalidade não leva as frases de exemplo compridas (o modelo pequeno as copiava)', 'Não consegui abrir o Android. Sem ele' not in pede_stella._ficha('x') and 'Conferido.' in pede_stella._ficha('x'))
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

@@ -76,6 +76,9 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 def _ficha(pergunta=''):
     try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Exemplos de fala')[0].split('## Voz')[0][:3500]   # os exemplos são do JEITO de falar: o modelo pequeno os repetia como fato (06/12 20:36)
     except OSError: t = 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
+    # as FRASES de exemplo (entre aspas, compridas) eram copiadas como resposta pelo modelo pequeno (PC 08/12: "quantas telas tem o mapa?"
+    # → "Não consegui abrir o Android. Sem ele, não dou o selo."): na pergunta fica só o jeito; as expressões curtas ("Conferido.") ficam
+    t = re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t)
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
         sys.path.insert(0, casa.cerebro()); import caderno
@@ -201,6 +204,10 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # números) com certeza = vale; discordam ou sem certeza = o Claude (pelo plano do mês) recebe os FATOS + os rascunhos e DECIDE
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem)) if ate == escada.GRATIS else escada.pensa(q, (), aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
+    for c in ferramentas.antecipa(mensagem):   # a PRÉ-CONSULTA: a pergunta comum já chega com o fato (cada uma conta como uma consulta)
+        n_cons[0] += 1; res = ferramentas.consulta(c, 'argus'); achou.append(res); caminho.append('pré-consulta %s "%s"' % (c['onde'], c['busca'][:40]))
+        p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c['onde'], c['busca'][:60], res)
+              + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda com isto, ou peça mais UMA consulta se ainda faltar.'))
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
         r = pensa_(p); caminho += r['caminho']
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)

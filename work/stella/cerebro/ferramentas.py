@@ -57,6 +57,23 @@ FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase 
 }
 
 
+# A PRÉ-CONSULTA (PC 08/12: "o que mudou hoje?" e "quantas telas tem o mapa?" saíram inventadas — o modelo pequeno não pedia a consulta):
+# as perguntas comuns já chegam com o fato que precisam, pelo código (grátis, antes de pensar). Cada uma conta como UMA consulta.
+_ANTES = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\bhoje\b|\bhoje\b.{0,20}(mudou|fizeram|aconteceu)|\bandamento\b', re.I), 'mudou_hoje', None),
+          (re.compile(r'\b(bot[aã]o|bot[oõ]es)\b', re.I), 'botao', re.compile(r'bot[aã]o\s+(?:de\s+|do\s+|da\s+)?["“]?([^"”?,.]{1,40})', re.I)),
+          (re.compile(r'\b(telas?|mapa|aprovad[oa]s?|esbo[cç]os?|decid|aprovou|recusou)\b', re.I), 'memoria', None))
+
+
+def antecipa(mensagem):
+    """as consultas que a pergunta comum já pede → [{'onde', 'busca'}] (no máximo MAX_CONSULTAS)."""
+    m = str(mensagem or ''); out = []
+    for rx, onde, alvo in _ANTES:
+        if not rx.search(m): continue
+        b = (alvo.search(m).group(1).strip() if alvo and alvo.search(m) else re.sub(r'^\W*\w+[,:]\s*', '', m))[:120]
+        out.append({'onde': onde, 'busca': b})
+    return out[:MAX_CONSULTAS]
+
+
 def lista(quais=None):
     """a frase das ferramentas para a pergunta (só as que o robô usa)."""
     return '; '.join('"%s" = %s' % (n, FERRAMENTAS[n][0]) for n in (quais or FERRAMENTAS) if n in FERRAMENTAS)
