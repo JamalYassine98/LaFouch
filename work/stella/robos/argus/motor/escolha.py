@@ -37,7 +37,8 @@ VERSAO = re.compile(r"lafouch-v\d+|\bv\d{3,}\b|\d+\.\d+\.\d+|\b1[6-9]\d{8}\b")  
 
 def telas_do_pedido(item, fila_dir=None):
     """a linha 'Telas: A, B' do item da Fila (docs/status/fila/<item>.md); [] se não disser."""
-    d = fila_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..', 'docs', 'status', 'fila')
+    import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
+    d = fila_dir or os.path.join(casa.raiz(), 'docs', 'status', 'fila')
     try: t = open(os.path.join(d, item + '.md'), encoding='utf-8').read()
     except OSError: return []
     m = re.search(r'^\s*telas\s*:\s*(.+)$', t, re.I | re.M)

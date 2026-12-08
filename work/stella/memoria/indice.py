@@ -17,7 +17,8 @@ ARQ = os.path.join(ONDE, 'indice.json')
 FONTES = ['CLAUDE.md', 'docs/*.md', 'work/stella/robos/argus/*/provas/**/*.json', 'work/stella/robos/argus/*/provas/**/*.md', 'work/stella/ferramentas/*/provas/**/*.json', 'work/stella/ferramentas/*/provas/**/*.md', 'work/esbocos/*/ESBOCO.md',
           'work/esbocos/*/COMO-FAZER*.md',
           # B4 (08/12): os 10 conhecimentos, o caderno, a ficha comum dos robôs e as personalidades — a mesma porta para robôs e olhos
-          'work/stella/conhecimentos/*.md', 'work/stella/CADERNO.md', 'work/stella/robos/COMO-SAO-OS-ROBOS.md', 'work/stella/robos/*/identidade/PERSONALIDADE-*.md']
+          'work/stella/conhecimentos/*.md', 'work/stella/CADERNO.md', 'work/stella/robos/COMO-SAO-OS-ROBOS.md', 'work/stella/robos/*/identidade/PERSONALIDADE-*.md',
+          'work/stella/memoria/camadas/*.md']   # os resumos do dia (a memória em camadas)
 TAM = 1500             # tamanho do trecho em letras (as linhas da memória são longas: um trecho = uma ideia, não uma página)
 VAZIAS = set('a o e de da do das dos em no na nos nas um uma para por com que se ao à os as é foi ser não sim mais como ou'.split())
 
@@ -26,12 +27,33 @@ def palavras(t):
     # raiz curta (6 letras): sincronização/sincronizar/sincroniza caem juntas — português flexiona muito
     return [w[:6] for w in re.findall(r'[a-zà-ú0-9]+', t) if len(w) > 1 and w not in VAZIAS]
 
+# A MEMÓRIA COM UMA PORTA SÓ (dono 08/12, cerebro-final parte 4): a busca lê também o que mora na CASA DA STELLA na nuvem — as lições
+# que valem (aprovadas pelo dono ou provadas pelo app), de todos os robôs, com a área. A cópia desta máquina se renova no máximo a cada
+# CASA_SEG (guarda: sem internet, vale a última cópia). Os robôs (a ferramenta "memoria") e os olhos (indice.py busca) usam a MESMA porta.
+CASA_SEG = 300
+CASA_MD = os.path.join(ONDE, 'casa-licoes.md')
+_CASA = [0.0]
+def da_casa():
+    import time
+    if time.time() - _CASA[0] > CASA_SEG:
+        _CASA[0] = time.time()
+        try:
+            sys.path.insert(0, casa.cerebro()); import aprende
+            L = [l for l in aprende._le('licoes.jsonl') if isinstance(l, dict) and l.get('estado') in ('aprovada', 'provada') and l.get('texto')]
+            t = '# AS LIÇÕES QUE VALEM (a casa da Stella, stellaAprendizado/licoes)\n' + ''.join(
+                '- [%s%s] %s (%s; fonte: %s)\n' % (l.get('robo'), (' · toca ' + ', '.join(l['toca'])) if l.get('toca') else '', re.sub(r'\s+', ' ', l['texto'])[:400],
+                                                   l.get('de') or '?', (l.get('fonte') or l.get('estado'))[:120]) for l in L)
+            velho = open(CASA_MD, encoding='utf-8').read() if os.path.exists(CASA_MD) else None
+            if t != velho: open(CASA_MD, 'w', encoding='utf-8').write(t)   # só reescreve se mudou (a assinatura do índice não muda à toa)
+        except Exception: pass
+    return [CASA_MD] if os.path.exists(CASA_MD) else []
+
 def arquivos():
     vistos = []
     for f in FONTES:
         for p in sorted(glob.glob(os.path.join(RAIZ, f), recursive=True)):
             if os.path.isfile(p) and p not in vistos: vistos.append(p)
-    return vistos
+    return vistos + [p for p in da_casa() if p not in vistos]
 
 def assinatura(lista):
     h = hashlib.sha1()
@@ -61,7 +83,8 @@ def monta(forca=False):
             tf = {}
             for w in palavras(txt): tf[w] = tf.get(w, 0) + 1
             for w in tf: df[w] = df.get(w, 0) + 1
-            docs.append({'arq': os.path.relpath(p, RAIZ), 'linha': ln, 'texto': txt, 'tf': tf, 'n': sum(tf.values())})
+            arq = os.path.relpath(p, RAIZ) if os.path.abspath(p).startswith(RAIZ + os.sep) else 'casa da Stella: ' + os.path.basename(p)
+            docs.append({'arq': arq, 'linha': ln, 'texto': txt, 'tf': tf, 'n': sum(tf.values())})
     json.dump({'assinatura': ass, 'df': df, 'docs': docs, 'media': sum(d['n'] for d in docs) / max(1, len(docs))},
               open(ARQ, 'w', encoding='utf-8'), ensure_ascii=False)
     return ARQ

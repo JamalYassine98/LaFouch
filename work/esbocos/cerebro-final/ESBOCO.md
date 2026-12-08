@@ -47,6 +47,7 @@ memória (a região dos fatos ou a das habilidades), lida pelas ferramentas da p
 PROVA: uma pergunta por conhecimento (10 casos), com a fonte certa.
 
 ### 4 · A MEMÓRIA COM UMA PORTA SÓ, LIGADA PARA TODOS
+**FEITA 08/12:** a busca (indice.py) lê também a casa na nuvem — as lições que valem, de todos os robôs, com a área (a cópia se renova a cada 5 min; sem internet, vale a última) — e os resumos do dia (memoria/camadas); os olhos (indice.py busca) e os robôs (a ferramenta "memoria") usam a mesma porta. prova_memoria_porta 5/5.
 O índice (a busca) passa a ler TAMBÉM a casa na nuvem (as lições, os casos, os resumos do dia), não só os arquivos do projeto; as
 sessões (os olhos) e os robôs usam a MESMA porta. PROVA: uma lição gravada na nuvem aparece na busca do PC e da nuvem.
 

@@ -10,7 +10,7 @@ R = casa.raiz()
 
 
 def _memoria(busca, robo):
-    sys.path.insert(0, os.path.join(casa.raiz(), 'work', 'stella', 'memoria')); import indice
+    sys.path.insert(0, casa.memoria()); import indice
     A = indice.busca(busca or '', n=4)
     return '\n'.join('- %s:%s — %s%s' % (x['arq'], x['linha'], re.sub(r'\s+', ' ', x['texto'])[:330], ' (%s)' % x['aviso'] if x.get('aviso') else '') for x in A)
 
