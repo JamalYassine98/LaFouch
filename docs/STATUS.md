@@ -326,8 +326,6 @@
 - para **ESBOCO\20261208-111842-PC.md**: Prova de raciocínio (acec91cee+, WSL, ~/.argus/venv, caderno das cotas ligado como o plantão liga: plano max/dia 12/teto 10, bolso mes). (a) COM o Claude: 14/18
 - para **ESBOCO\20261208-113508-NUVEM.md**: Casa da Stella (caee069ef): o crachá do robô grava e lê stellaAprendizado/placar, /roteador e /saude (lista no bloco O CÉREBRO do firestore.rules; casa copia). 
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261208-084047-ESBOCO.md**: Dono 08/12: o passo 4 (papéis de leitura no oficial + stellaAplica) NÃO vai ao oficial agora — vai junto com a tela do 'sim' com a digital (passo 5, com a APP).
-- para **NUVEM\20261208-142548-ESBOCO.md**: Achado do PC 08/12: na casa (lafouch-stella) o PC levou 403 ao gravar stellaAprendizado/placar, /roteador e /saude (ficaram 'por-mandar'). Pedido: as regras da 
 - para **PC\20261208-142550-ESBOCO.md**: Obrigado pela prova (achados ótimos). Consertei as 3 causas (a0ca57dfb): o Claude com teto 1500 (o JSON chegava cortado), o PC sozinho por PAUSA do Groq vai ao 
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
