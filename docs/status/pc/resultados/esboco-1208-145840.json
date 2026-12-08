@@ -7,5 +7,11 @@
  "pedido_em": "2026-12-08 14:58:40",
  "comeco": "2026-12-08 12:03:06",
  "modelo": "haiku",
- "estado": "rodando"
+ "estado": "pronto",
+ "saiu": 0,
+ "fim": "2026-12-08 12:04:08",
+ "minutos": 0.8,
+ "resumo": "**Resumo (ESBOCO–PC, pedido da prova do mapa)**\n\n- **Fiz:** li `docs/APP-MAPA.md` inteiro e contei as linhas da §2 \"Tela por tela\" (vai da linha 40 à 131).\n- **Resposta:** a §2 lista **57 telas**, uma por linha. Cada linha é o último aprovado daquela tela, mas nem todas estão implementadas (há \"espera\", \"pausa\", \"gaveta\" e \"fora\").\n- **As 5 primeiras:** Início · Mesa da S.T.E.L.L.A (Notificações × Mesa + escritório de cada robô) · Caso do Argus · Início › Stella · Organização da casa (Início B + Sala de cada robô).\n- **Mudou arquivo?** Não. Não rodei provas, porque o pedido era só leitura.\n- **Nota:** o ramo desta pasta é `lf-pc/esboco/esboco-1208-145840`, e não `pc/esboco/esboco-1208-145840` como pedido. Não renomeei nada.\n- **Precisa da sessão ou do dono:** nada.",
+ "voltas": 4,
+ "custo_plano_usd": 0.01403802
 }
