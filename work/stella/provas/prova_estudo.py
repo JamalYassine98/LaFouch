@@ -119,4 +119,30 @@ caso('a área sem prova (Titan): a lição fica PENDENTE para o dono', r['estado
 caso('sem fonte de dentro nenhuma: nem pergunta (não inventa)', estudo.faz(IT, 'groq', ('Groq',), pensa=lambda t: 1 / 0, fontes_=lambda it: [])['estado'] == 'caiu')
 r = estudo.faz(dict(IT, id='argus-v'), 'groq', ('Groq',), pensa=lambda t: {'resposta': None, 'caminho': ['Groq: pulado (a cota de hoje acabou)']}, fontes_=FON)
 caso('a faixa não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
+# (c) A LIÇÃO NOVA APRIMORA A VELHA · a do DONO manda · as ÁREAS não se misturam (08/12)
+aprende.PASTA = tempfile.mkdtemp(prefix='aprende2_')
+aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, responda com cortesia e diga o prazo de entrega.', 'de': 'stella', 'estado': 'provada', 'fonte': 'ficha da Lulinet'}])
+FON2 = lambda it: ['Ficha da Lulinet: ao cliente, responda com cortesia, diga o prazo de entrega e o nome da transportadora.']
+NOVA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e a transportadora.', 'trecho': 'diga o prazo de entrega e o nome da transportadora', 'certeza': 0.9}
+JUNTADA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e o nome da transportadora.'}
+RESP = iter([{'resposta': NOVA}] * 3 + [{'resposta': JUNTADA}])
+r = estudo.faz({'id': 'lu-1', 'area': 'lulinet', 'pergunta': 'o que dizer da entrega?'}, 'groq', ('Groq',), pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=FON2)
+L = aprende._le('licoes.jsonl')
+caso('a parecida da mesma área é APRIMORADA: a nova junta a velha + o novo, a velha sai de uso mas fica guardada', r['estado'] == 'feito' and any(l.get('aprimora', '').startswith('Ao cliente') and l['estado'] == 'provada' for l in L) and any(l['estado'] == 'aprimorada' for l in L), [(l['texto'][:40], l['estado']) for l in L])
+aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, diga o prazo de entrega só depois de conferir o estoque.', 'de': 'dono', 'estado': 'aprovada'}])
+RESP = iter([{'resposta': dict(NOVA, licao='Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.', trecho='diga o prazo de entrega na hora')}] * 3)
+r = estudo.faz({'id': 'lu-2', 'area': 'lulinet', 'pergunta': 'quando dizer o prazo?'}, 'groq', ('Groq',), pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=lambda it: ['Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.'])
+caso('bate com uma lição do DONO: a dele manda — a da Stella não entra e o item vai para o dono', r['estado'] == 'dono' and len(aprende._le('licoes.jsonl')) == 1, r)
+F3 = [{'id': 'lu-3', 'area': 'lulinet', 'pergunta': 'x', 'dificuldade': 'medio', 'prioridade': 1, 'estado': 'fila', 'tentativas': 0}]
+estudo.rodada(F3, lambda i, fx, d: {'estado': 'dono'}, AMANHA, pc=True)
+caso('na fila, o item "dono" fica para ele decidir (não insiste)', F3[0]['estado'] == 'dono')
+aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, cortesia sempre.', 'de': 'stella', 'estado': 'provada'},
+                                {'robo': 'argus', 'toca': ['titan'], 'texto': 'Preço diferente do aprovado na tela: avise o Titan.', 'de': 'stella', 'estado': 'provada'}])
+caso('AS ÁREAS NÃO SE MISTURAM: a lição do atendimento não aparece para o código do app', 'cortesia' not in aprende.licoes('app', 'o botão Salvar') and 'cortesia' in aprende.licoes('lulinet', 'cliente'))
+caso('a lição que TOCA outra área (o preço na tela: conferência E finanças) vale para as duas', 'Titan' in aprende.licoes('titan', 'preço') and 'Titan' in aprende.licoes('argus', 'preço'))
+aprende._grava('licoes.jsonl', [])
+NOT = {'argus': iter([12 / 12, 12 / 12]), 'titan': iter([10 / 12, 8 / 12])}
+RESP = iter([{'resposta': dict(BOA, toca=['titan'])}] * 3)
+r = estudo.faz(dict(IT, id='argus-t'), 'claude', ('Haiku',), pensa=lambda t: next(RESP), exame=lambda a: next(NOT[a]), fontes_=FON)
+caso('a lição que toca o Titan piorou a prova DELE (10 → 8): sai, mesmo sem piorar a do Argus', r['estado'] == 'caiu' and 'titan' in r['onde_parou'] and not aprende._le('licoes.jsonl'), r)
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

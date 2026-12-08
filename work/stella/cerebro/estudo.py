@@ -138,6 +138,7 @@ def rodada(fila, fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: Fal
         r = res.get(fx, {'estado': 'pulou'}); it['onde_parou'] = r.get('onde_parou', it.get('onde_parou'))
         if fx == 'claude' and r.get('gasto_usd'): cotas.gastou('estudo_claude_usd', r['gasto_usd'], agora)
         if r['estado'] == 'feito': it['estado'] = 'feito'; it['quando'] = agora or time.time(); it['faixa'] = fx
+        elif r['estado'] == 'dono': it['estado'] = 'dono'; it['quando'] = agora or time.time()   # bate com uma lição do dono: ele decide
         elif r['estado'] == 'caiu':   # a lição piorou a prova: volta com mais cabeça; 3 vezes = fica para o dono olhar
             it['tentativas'] += 1; it['dificuldade'] = SOBE[it['dificuldade']]; it['quando'] = agora or time.time()
             it['estado'] = 'dono' if it['tentativas'] >= TENTATIVAS else 'fila'
@@ -217,7 +218,8 @@ def fontes(item, n=6):
 
 PERGUNTA_ESTUDO = ('Você é a Stella, o cérebro de seis robôs, estudando a área "%s". A pergunta do estudo: %s\n\nAS FONTES (só vale o que está '
                    'nelas; copie o TRECHO que prova, palavra por palavra):\n%s\n\nResponda SÓ com JSON: {"licao": "uma regra curta (no máximo 30 '
-                   'palavras), concreta: o que fazer da próxima vez", "trecho": "o trecho das fontes que prova", "certeza": 0 a 1} — sem fonte que '
+                   'palavras), concreta: o que fazer da próxima vez", "trecho": "o trecho das fontes que prova", "toca": [as OUTRAS áreas que '
+                   'esta lição também muda, se mudar — senão vazio], "certeza": 0 a 1} — sem fonte que '
                    'prove, {"licao": "", "trecho": "", "certeza": 0}.')
 
 
@@ -250,19 +252,53 @@ def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
     if not trecho or trecho not in juntas:              # o trecho citado não existe nas fontes: inventou
         return {'estado': 'caiu', 'onde_parou': 'o trecho citado não está nas fontes', 'gasto_usd': gasto}
     licao = R[0]['licao'].strip()[:300]
+    toca = [a for a in (R[0].get('toca') or []) if isinstance(a, str) and a in AREAS and a != item['area']][:3]   # outra área só se TOCA
+    nova = {'robo': item['area'], 'toca': toca, 'texto': licao, 'de': 'stella', 'estado': 'pendente', 'fonte': R[0]['trecho'][:300],
+            'item': item['id'], 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    # (c) A LIÇÃO NOVA APRIMORA A VELHA (dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): a parecida da MESMA
+    # área é juntada — fica o que a velha tinha de certo + o novo; sai só o que a fonte prova errado. A do DONO manda: nunca é trocada.
     L = aprende._le('licoes.jsonl')
-    nova = {'robo': item['area'], 'texto': licao, 'de': 'stella', 'estado': 'pendente', 'fonte': R[0]['trecho'][:300], 'item': item['id'],
-            'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    velha = parecida(L, item['area'], licao)
+    if velha and velha.get('de') == 'dono':
+        return {'estado': 'dono', 'onde_parou': 'parece com uma lição do dono ("%s") — ela manda; o dono decide' % velha['texto'][:80], 'gasto_usd': gasto}
+    if velha:
+        j = pen(JUNTA % (velha['texto'], velha.get('fonte', ''), licao, R[0]['trecho']))
+        j = j.get('resposta') if isinstance(j, dict) and 'resposta' in j else j
+        if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida', 'gasto_usd': gasto}
+        nova['texto'] = j['licao'].strip()[:300]; nova['aprimora'] = velha['texto']; nova['fonte'] = (velha.get('fonte', '') + ' | ' + nova['fonte'])[:500]
     ex = exame or exame_area
-    antes_n = ex(item['area'])
-    if antes_n is None:                                 # a área ainda não tem prova: fica pendente para o dono olhar de manhã
-        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': licao, 'onde_parou': 'pendente: a área sem prova', 'gasto_usd': gasto}
-    nova['estado'] = 'provada'; aprende._grava('licoes.jsonl', L + [nova])
-    depois_n = ex(item['area'])
-    if depois_n is None or depois_n < antes_n:           # piorou (ou a prova caiu no meio): a lição sai
-        aprende._grava('licoes.jsonl', [l for l in aprende._le('licoes.jsonl') if l is not nova and l.get('item') != item['id']])
-        return {'estado': 'caiu', 'onde_parou': 'a prova da área piorou (%s → %s)' % (antes_n, depois_n), 'gasto_usd': gasto}
-    return {'estado': 'feito', 'licao': licao, 'onde_parou': 'provada (%s → %s)' % (antes_n, depois_n), 'gasto_usd': gasto}
+    areas = [item['area']] + toca
+    antes_n = {a: ex(a) for a in areas}
+    if all(v is None for v in antes_n.values()):        # nenhuma área tocada tem prova: fica pendente para o dono olhar de manhã
+        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova', 'gasto_usd': gasto}
+    nova['estado'] = 'provada'
+    if velha: velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
+    aprende._grava('licoes.jsonl', L + [nova])
+    depois_n = {a: ex(a) for a in areas if antes_n[a] is not None}
+    piorou = [a for a, d in depois_n.items() if d is None or d < antes_n[a]]
+    if piorou:                                           # piorou a prova de ALGUMA área que ela toca: a lição sai e a velha volta
+        L2 = [l for l in aprende._le('licoes.jsonl') if l.get('item') != item['id'] or l.get('texto') != nova['texto']]
+        for l in L2:
+            if velha and l.get('texto') == velha['texto'] and l.get('estado') == 'aprimorada': l['estado'] = l.pop('estado_antes', 'provada')
+        aprende._grava('licoes.jsonl', L2)
+        return {'estado': 'caiu', 'onde_parou': 'a prova piorou em %s' % ', '.join('%s (%s → %s)' % (a, antes_n[a], depois_n[a]) for a in piorou), 'gasto_usd': gasto}
+    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
+
+
+AREAS = ('argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet', 'app', 'site', 'nuvem', 'pc', 'esboco')   # os robôs e os olhos (a área de cada lição)
+JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TUDO o que a velha tinha de certo e com o novo; tire só o que a fonte '
+         'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
+
+
+def parecida(L, area, texto, minimo=0.5):
+    """a lição VALENDO da mesma área que fala da mesma coisa (palavras em comum) — a candidata a ser aprimorada."""
+    import aprende
+    q = aprende.palavras(texto)
+    if not q: return None
+    cands = [(len(q & aprende.palavras(l.get('texto'))) / max(len(q), 1), l) for l in L
+             if l.get('robo') == area and l.get('estado') in ('aprovada', 'provada', 'pendente')]
+    cands = [c for c in cands if c[0] >= minimo]
+    return max(cands, key=lambda c: c[0])[1] if cands else None
 
 
 def exame_area(area):

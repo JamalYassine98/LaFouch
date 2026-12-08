@@ -149,7 +149,7 @@ def decide(robo, texto):
 def licoes(robo, pergunta='', n=6):
     """as lições valendo (aprovadas pelo dono ou provadas pelo app): as n que mais têm a ver com a mensagem; sem palavra em comum, as
     mais novas (uma lição do dono vale sempre um pouco)."""
-    L = [l for l in _le('licoes.jsonl') if l.get('robo') == robo and l.get('estado') in ('aprovada', 'provada')]
+    L = [l for l in _le('licoes.jsonl') if (l.get('robo') == robo or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]   # a área dela, ou a que ela TOCA (08/12: as áreas não se misturam)
     q = palavras(pergunta)
     L.sort(key=lambda l: (len(q & palavras(l.get('texto'))), l.get('em', '')), reverse=True)
     return '\n'.join('- ' + l['texto'] for l in L[:n])
