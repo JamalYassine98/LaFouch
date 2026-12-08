@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Casa da Stella: backup, casa por dentro, cerebro para lafouch-stella, lista do passo 6",
+ "arquivos": [
+  "work/stella/cerebro/guarda.py",
+  "work/stella/cerebro/cotas.py",
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1796712339.5285535,
