@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | esboço da conferência inteligente do Argus (o selo) | work/esbocos/conferencia-inteligente |
+| NUVEM | Casa da Stella: regra A (plano pelo Argus PC) e passo 4 (as portas) no emulador | tools/regras-teste.py, firestore.stella.rules, functions/ |
 
 ## Fila
 

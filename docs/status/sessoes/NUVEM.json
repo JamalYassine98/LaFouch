@@ -1,7 +1,11 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Casa da Stella: regra A (plano pelo Argus PC) e passo 4 (as portas) no emulador",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "firestore.stella.rules",
+  "functions/"
+ ],
  "ultimas": [
   {
    "t": 1796717165.3428028,
