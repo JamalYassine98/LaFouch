@@ -25,6 +25,7 @@ a = sys.argv[1:]; json.dump({'args': a, 'chave': 'ANTHROPIC_API_KEY' in os.envir
                              'lf_git': os.environ.get('LF_GIT'), 'cwd': os.getcwd()}, open(%r, 'w'))
 if 'DEMORA' in a[1]: time.sleep(30)
 open('feito.txt', 'w').write('o olho fez\\n'); subprocess.run(['git', 'add', '-A']); subprocess.run(['git', '-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-qm', 'feito'])
+print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'ANTHROPIC_API_KEY' if 'ANTHROPIC_API_KEY' in os.environ else 'none'}))
 print(json.dumps({'type': 'result', 'is_error': False, 'result': 'Contei 12 telas. Prova: nenhuma.', 'num_turns': 3, 'total_cost_usd': 0.01}))
 ''' % ESPIA)
 os.chmod(FALSO, os.stat(FALSO).st_mode | stat.S_IEXEC)
@@ -87,6 +88,7 @@ _tt = T.teto_hoje; T.teto_hoje = lambda agora=None: 25.0
 pede('app-1208-100500', papel='APP', tarefa='conta as telas'); espera('app-1208-100500')
 E = json.load(open(ESPIA)); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'app-1208-100500.json')))))
 caso('com crédito e abaixo do teto: o olho trabalha pelos CRÉDITOS (a chave vai ao claude) e o resultado diz "api"', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
+caso('o resultado guarda a FONTE DA CHAVE que o próprio Claude Code disse (a prova de que não usou o plano)', r and r.get('fonte_chave') == 'ANTHROPIC_API_KEY', r and r.get('fonte_chave'))
 caso('o custo do trabalho é anotado (no diário de hoje e no caderno das cotas)', abs(T.gasto_hoje(T.GASTOS) - 0.01) < 1e-9 and abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, (T.gasto_hoje(T.GASTOS), C.le(cotas.periodo('claude_mes_usd'))))
 T.teto_hoje = lambda agora=None: 0.005   # passou do teto de hoje → o plano
 pede('site-1208-100600', papel='SITE', tarefa='conta as telas'); espera('site-1208-100600')

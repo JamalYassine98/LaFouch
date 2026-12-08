@@ -180,7 +180,9 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     env.update({'STELLA_' + k: os.environ[k] for k in SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + '.saida'), 'w', encoding='utf-8')
-    pr = subprocess.Popen([claude, '-p', instrucao(p), '--model', m, '--output-format', 'json', '--permission-mode', 'acceptEdits',
+    # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource) — a prova de que o olho usou os créditos da
+    # API e não o plano da semana (dono 08/12: "testar se o Argus também usa o plano de uso semanal com os olhos dele"); a última, o resultado
+    pr = subprocess.Popen([claude, '-p', instrucao(p), '--model', m, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
                            '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
                           cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': time.time(), 'log': log, 'p': p}
@@ -190,8 +192,16 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
 def _fecha(pid, estado=None, motivo=None):
     e = _RODANDO.pop(pid); e['log'].close(); info = e['info']
     saida = open(e['log'].name, encoding='utf-8', errors='ignore').read()
-    try: j = json.loads(saida[saida.find('{'):saida.rfind('}') + 1])
-    except ValueError: j = {}
+    j, ini = {}, {}
+    for l in saida.splitlines():   # uma linha JSON por evento: o init (a fonte da chave) e o result (o resumo, o custo)
+        try: x = json.loads(l)
+        except ValueError: continue
+        if isinstance(x, dict) and x.get('type') == 'system' and x.get('subtype') == 'init': ini = x
+        if isinstance(x, dict) and x.get('type') == 'result': j = x
+    if not j:   # o formato antigo (um JSON só) ainda é lido
+        try: j = json.loads(saida[saida.find('{'):saida.rfind('}') + 1])
+        except ValueError: j = {}
+    info['fonte_chave'] = ini.get('apiKeySource') or '?'   # 'ANTHROPIC_API_KEY' = os créditos da API · 'none' = o login do plano
     rc = e['proc'].poll()
     custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
