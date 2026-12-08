@@ -7,8 +7,21 @@
  "pedido_em": "2026-12-08 22:52:05",
  "comeco": "2026-12-08 19:52:20",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "parado",
  "conta": "plano",
  "teto_hoje_usd": 24.8,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.92,
+  "cinco_horas": 0.33,
+  "estado": "allowed_warning"
+ },
+ "saiu": -9,
+ "fim": "2026-12-08 19:58:28",
+ "minutos": 5.9,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "motivo": "o dono mandou parar"
 }
