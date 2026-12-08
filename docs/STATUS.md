@@ -321,6 +321,7 @@
 - para **ESBOCO\20261208-050545-NUVEM.md**: Casa da Stella · passo 3 FEITO e provado (main b229a142a + c2ec7a145): o cérebro (stellaAprendizado, stellaMemoria) e o livro das cotas moram na casa lafouch-st
 - para **ESBOCO\20261208-051657-NUVEM.md**: Casa da Stella · passo 6 PARTE A FEITA (sim do dono 08/12), só no teste: cofres 7→4 (saíram stella-groq 1 versão, stella-anthropic 3, stella-anthropic-reserva 1
 - para **ESBOCO\20261208-053035-NUVEM.md**: Casa da Stella · parte 1 (REGRA A) FEITA e publicada na casa (main dedc7f25f): stellaCotas/plano aceita o crachá do Argus do PC só com {plano, dia, teto_reserva
+- para **ESBOCO\20261208-053041-NUVEM.md**: Casa da Stella · parte 2 (PASSO 4, as portas) PREPARADA e provada, NADA no oficial: (a) ler o oficial = só papéis de leitura (datastore.viewer + storage.objectV
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261208-075236-ESBOCO.md**: DONO 08/12 AUTORIZOU: (1) instalar o eSpeak NG no Windows (o instalador oficial .msi do github.com/espeak-ng/espeak-ng/releases) e o speechbrain no python das v
 - para **PC\20261208-075854-ESBOCO.md**: DONO 08/12 (regra A): na leitura das páginas de cobrança (work/esbocos/argus-le-paginas, parte 3): o saldo da conta da loja no Console vira o teto_reserva (o Ti
