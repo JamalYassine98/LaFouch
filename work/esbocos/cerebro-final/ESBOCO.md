@@ -30,6 +30,11 @@ chat único foi aprovado?" (a data certa, da memória) · "o que faz o botão + 
 resposta na memória (tem de dizer que não achou, sem inventar) · e os 14 de hoje NÃO podem cair.
 
 ### 2 · B2 — O CICLO DE VÁRIOS PASSOS (olha → planeja → toca → confere)
+**O QUE JÁ EXISTE (06/12, achado ao estudar):** o "vai até uma tela" já anda pelo caminho dos retratos com o ciclo olha → toca → CONFERE
+(maos/aparelho.vai, cerebro/caminhos.py) e para contando onde parou. **O QUE FALTA (preparado 08/12, AINDA NÃO LIGADO):** (a) vários
+gestos num pedido ("acoes", até 4 — central/vigia.executa), um por vez, o código conferindo cada um e parando no primeiro que não deu;
+(b) o "Feito" honesto: hoje sai "Feito: parei…" / "Feito: não conheço o caminho…" mesmo quando não deu — o executa só diz "Feito"
+quando TUDO deu. prova_varios_passos 7/7. Liga depois da nota do B3 no PC (e com a prova no celular do dono, na mesa).
 Um pedido de vários passos ("Argus, abre Despesas" = Dinheiro → Despesas): ele planeja os passos, toca um, OLHA se a tela mudou
 como esperado, segue ou corrige; nunca diz "feito" sem ter feito (o código confere cada passo). Máximo de passos por pedido; parou
 no meio = diz onde parou. PROVA: 3 pedidos de 2–3 passos no aparelho do Argus + um impossível (tem de dizer que não achou).

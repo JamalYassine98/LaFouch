@@ -154,6 +154,28 @@ def nao_toquei(mensagem, acao, textos):
     return ('Não toquei, senhor: não achei "%s" na minha tela.' % alvo) if alvo else 'Não toquei, senhor: não entendi em qual botão.'
 
 
+# B2 · VÁRIOS PASSOS NUM PEDIDO (work/esbocos/cerebro-final, dono 08/12; ainda NÃO ligado na conversa — entra depois da nota do B3 no PC).
+# O cérebro pode pedir até MAX_PASSOS gestos em ordem ({"acoes": [{"faz": "vai", "tela": "Despesas"}, {"faz": "toca", "texto": "Nova"}]});
+# o aparelho faz UM de cada vez e o CÓDIGO confere cada um (o "vai" só vale se chegou; o toque, se não falhou): no primeiro que não deu,
+# PARA e conta onde parou. O "Feito" só sai quando TUDO deu — antes saía "Feito: parei…" mesmo quando o caminho não chegava.
+MAX_PASSOS = 4
+NAO_DEU = re.compile(r'^(parei|n[ãa]o conhe[çc]o|n[ãa]o entendi|o toque em|achei .* mas o toque falhou|fiz o caminho de .* mas a tela diz)|recus|n[ãa]o achei', re.I)
+def deu(resultado):
+    """um passo DEU? (o texto que o aparelho devolveu: aparelho.faz/vai) — o "vai" só quando chegou; o toque, quando não falhou."""
+    r = str(resultado or '').strip()
+    return bool(r) and not NAO_DEU.search(r) and (not r.lower().startswith('fiz o caminho'))
+def executa(acoes, faz_um):
+    """faz os gestos em ordem, conferindo cada um → (o que dizer ao dono, se deu tudo, [(gesto, resultado)])."""
+    feitos = []
+    for a in list(acoes or [])[:MAX_PASSOS]:
+        r = faz_um(a); feitos.append((a, r))
+        if not deu(r):
+            antes = '; '.join(str(x) for _, x in feitos[:-1])
+            return ('Não consegui tudo, senhor: %s%s.' % (r, (' (antes: %s)' % antes) if antes else '')), False, feitos
+    if len(list(acoes or [])) > MAX_PASSOS: return 'Fiz os %d primeiros passos, senhor (mais que isso, peço de novo): %s.' % (MAX_PASSOS, '; '.join(str(x) for _, x in feitos)), False, feitos
+    return ('Feito: %s.' % '; '.join(str(x) for _, x in feitos)) if feitos else '', bool(feitos), feitos
+
+
 def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar)
