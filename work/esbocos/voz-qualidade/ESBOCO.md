@@ -434,3 +434,16 @@ exercício do Jorge, a mesma frase de 2–3 jeitos, cada pedaço sozinho).
 Lição: era o OUVIDO, não a prática. O caderno de erros sozinho PIORA (decora os casos difíceis/errados do gabarito); um ouvido já
 estudado + a escola sobe ~8 pontos nas duas línguas; o Whisper sem a escola fica em ~61% — é a ESCOLA que ensina, o ouvido melhor só
 ouve melhor. Próximo: os dois ouvidos como base; o caderno de erros só depois de o dono conferir os erros (pode ser o gabarito errado).
+
+## OS DOIS OUVIDOS NA PROVA DIFÍCIL (estudo_dois_ouvidos.py, 08/12 ~04:40) — a mesma frase dita de 2–3 jeitos (qual é qual?)
+| | es: pedaço · a mesma frase | pt: pedaço · a mesma frase |
+|---|---|---|
+| só a melodia (antes) | 73% · 44 de 55 (80%) | 70% · 25 de 29 (86%) |
+| só o ouvido do Whisper | 80% · 44 de 55 (80%) | 77% · **28 de 29 (96%)** |
+| os DOIS ouvidos | 80% · 44 de 55 (80%) | 78% · 27 de 29 (93%) |
+O ARGUS às cegas com os dois ouvidos × o OUVIDO DO DONO (07/12): F "¡Buenos días!" (11) → afirmação 0,92 = CONCORDA com o dono ("não soa
+como exclamação") · D "¿Buenos días?" (10, a que sobe +10 st) → pergunta 0,95 × o dono "ainda soa como AFIRMAÇÃO" = DISCORDA (o ouvido
+novo ainda acredita na subida; o do dono ouve mais) · 9 "Buenos días." → afirmação 0,93 ✓ · 12 "¿Dónde está el Argus?" → afirmação 0,79
+(a pergunta com palavra pode descer — o dono não julgou). Lição: no português o ouvido novo quase gabaritou a prova difícil; no espanhol
+ficou igual (80%) — os erros que sobram são os mesmos com qualquer ouvido (o gabarito desses grupos a conferir com o dono). O caso D
+vira gabarito do dono: "subir muito não basta" — o ouvido aprende com ele na próxima rodada.
