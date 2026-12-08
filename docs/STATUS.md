@@ -74,6 +74,7 @@
 - **129-provador-sem-camera** — implementar
 - **13-p1b-orfas-app-depois-do-item-12-publicad** — ✅ v567 (19/11) · APP · pedido 19/11 16:12
 - **130-aviso-atualizacao** — descartado
+- **130-chat-unico** — implementar — APROVADO 08/12 (vez da mesa nova: depois da voz e do cérebro; montável da ESBOCO antes)
 - **131-avaliar-a-compra** — implementar
 - **132-avaliacoes-destacar** — implementar
 - **133-retrato-foto-e-dados-juntos** — esboço pronto — esperando o dono
