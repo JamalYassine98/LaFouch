@@ -421,3 +421,16 @@ pessoa — medir/extrai_melodia.py, horas de máquina, roda sozinho) → os bons
 melodia de verdade entra: a QUALIDADE do exemplo continua sendo a lição do Common Voice) → ela estuda de novo → a prova de sempre (o
 exercício do Jorge, a mesma frase de 2–3 jeitos, cada pedaço sozinho).
 - Com os 32 pedaços dos bons professores do PORTUGUÊS: pt 56 de 80 (70%, igual — o gabarito cresceu com casos de leitura, a taxa não mudou); a mesma frase 25 de 29 (igual). Pouco exemplo a mais não move a nota: o livro inteiro (na fila) é o próximo teste.
+
+## ENTONAÇÃO · PRÁTICA OU OUVIDO? — o resultado (estudo_ouvidos.py, 08/12 03:2x; mesmo gabarito, mesma prova, cada grupo tirado do estudo)
+| | es | pt |
+|---|---|---|
+| 0 · hoje (a melodia, 46 números) | 73% | 70% |
+| 1 · + o caderno de erros (o errado vale 3×) | 65% | 65% |
+| 2 · o ouvido do Whisper (o ouvido já estudado) | **80%** | **78%** |
+| 3 · os dois ouvidos juntos | 80% | 79% |
+| 4 · os dois ouvidos + o caderno de erros | 79% | **81%** |
+| o Whisper SEM escola (o sinal que ele mesmo escreve) | 61% | 62% |
+Lição: era o OUVIDO, não a prática. O caderno de erros sozinho PIORA (decora os casos difíceis/errados do gabarito); um ouvido já
+estudado + a escola sobe ~8 pontos nas duas línguas; o Whisper sem a escola fica em ~61% — é a ESCOLA que ensina, o ouvido melhor só
+ouve melhor. Próximo: os dois ouvidos como base; o caderno de erros só depois de o dono conferir os erros (pode ser o gabarito errado).
