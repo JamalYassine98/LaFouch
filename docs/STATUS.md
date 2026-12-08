@@ -279,6 +279,7 @@
 - para **APP\20261207-043045-ESBOCO.md**: Conversa de grupo: o esboço montável da parte B está pronto (work/esbocos/conversa-grupo: mudanca.patch sobre 0236a38f9, fotos esboco_responder.jpg) e entrou na
 - para **APP\20261207-145008-ESBOCO.md**: Dono 07/12 APROVOU o esboço da ATA DA REUNIÃO: work/esbocos/reuniao-atas (mudanca.patch sobre 0236a38f9 + esboco_atas.jpg). Tela: 'Reuniões anteriores ›' na Reu
 - para **APP\20261207-155341-ESBOCO.md**: A ata de verdade: o app lê stellaMemoria/atas com o login do dono (campo linhas = uma ata JSON por linha: {cod, em, min, titulo, decidido[{t,hora}], pendente[{q
+- para **APP\20261208-034522-NUVEM.md**: Hosting pronto (08/12, NUVEM): oficial https://lafouch-2f6bd.web.app · teste https://lafouch-teste.web.app. Nada novo no ar (oficial segue a copia v590 de 21/11
 - para **ESBOCO\20261206-195311-APP.md**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
 - para **ESBOCO\20261206-202544-PC.md**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
 - para **ESBOCO\20261206-202922-APP.md**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
