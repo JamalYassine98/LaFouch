@@ -66,19 +66,8 @@ fi
 # só no TESTE (B8, aprovada 05/12 23:54; o molde da Stella 06/12): a função stellaMesa (conta padrão das funções) LIGA o trabalho
 # stella-mesa com o robô, o código e o prazo da sala (executar com argumentos próprios).
 [ "$ONDE" = teste ] && papel "$N-compute@developer.gserviceaccount.com" roles/run.jobsExecutorWithOverrides
-# só no TESTE (B8, 06/12 09:18): a github-publica sobe o trabalho stella-mesa RODANDO COMO stella-nuvem (o crachá dos robôs na nuvem,
-# sem chave). Para isso ela precisa "usar" aquela conta — o papel vale SÓ na conta stella-nuvem, não no projeto.
-if [ "$ONDE" = teste ]; then
-  # a github-publica não pode mudar a permissão de outra conta (de propósito); quem dá é o dono, UMA vez, no Cloud Shell. Aqui só confere.
-  if gcloud iam service-accounts get-iam-policy "stella-nuvem@$P.iam.gserviceaccount.com" --project "$P" --format=json 2>/dev/null \
-       | grep -A3 '"roles/iam.serviceAccountUser"' | grep -q "serviceAccount:$SA"; then
-    echo "ok  github-publica pode usar a conta stella-nuvem (só nela)"
-  else
-    echo "FALTA (o dono, uma vez, no Cloud Shell do lafouch-teste):"
-    echo "  gcloud iam service-accounts add-iam-policy-binding stella-nuvem@$P.iam.gserviceaccount.com --project $P --member serviceAccount:$SA --role roles/iam.serviceAccountUser"
-    FALHOU=1
-  fi
-fi
+# (a conta stella-nuvem e o trabalho stella-mesa saíram do teste em 08/12 — moram na casa lafouch-stella, passo 6 da Casa da Stella;
+#  a conferência do papel dela aqui pedia ao dono um comando para uma conta que não existe mais)
 # só no TESTE (B2, aprovada 05/12 23:54): a PRESENÇA AO VIVO dos robôs mora no Realtime Database do teste (a instância padrão,
 # grátis). Cria se não existir; as regras dela (database.teste.rules.json) sobem pelo publicar-nuvem.yml.
 if [ "$ONDE" = teste ]; then
