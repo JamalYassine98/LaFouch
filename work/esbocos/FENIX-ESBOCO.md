@@ -1,4 +1,4 @@
-# FÊNIX · ESBOCO renasce (08/12/2026 ~19:30 — a bateria mandou: C 260k, nascer 131k, renascer se pagava em 13 passos)
+# FÊNIX · ESBOCO renasce (08/12/2026 20:3x — o dono disse "fenix"; a bateria: C 279k+, nascer 131k, renascer em ~11 passos)
 A conversa antiga da ESBOCO ficou pesada. Esta é a ESBOCO NOVA, leve. Leia este arquivo inteiro, depois o CLAUDE.md (as regras vivas
 mandam mais que este resumo) e siga. `python3 tools/bateria.py` mede a sua bateria a qualquer hora.
 
@@ -23,7 +23,23 @@ arquivo da porta, não aqui). O Argus só responde ao DONO.
 - c97c5fff0 mesa: a conversa VOLTA (pergunta de lado ao Argus não rouba o fio) — prova_conversa_grupo 19/19. Ideia futura do dono (NÃO aprovada): "para quem é" inteligente tipo WhatsApp + swipe (anotado em work/esbocos/conversa-grupo)
 - 726752e1d + 996630aab olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS; o limite lido do próprio Claude Code (rate_limit_event: semana/5 h, "rejected", hora da volta) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC: pelo plano, semana 87% (o dono viu 88%)
 - 972bcd916 o ARGUS CHAMA O OLHO: falta fato do projeto → pede ao olho–PC da sessão e fala na mesa "A <SESSÃO> conferiu, senhor: …". prova_argus_chama_olho 10/10; no PC real o olho deu "PARA O DONO: 58 telas…" em 0,8 min pelo plano. Convite ao dono deixado na mesa
-- tools/bateria.py + prova_bateria 4/4 (C, B, N ≈ 12,5·B/(C−B)) — a 1ª peça da BATERIA DOS OLHOS
+- tools/bateria.py + status.py guarda a bateria de cada sessão (comeco/fim) + o Argus a lê no andamento — prova_bateria 7/7
+- 5214d6415 Argus: promessa falsa ("vou pedir ao PC…" sem chamar ninguém) vira a verdade — prova_argus_chama_olho 11/11
+- 7e5b1e07d plantão: o que o Argus LÊ (docs/status, mapa, memória, lista viva, CLAUDE.md) chega fresco a cada volta (antes o docs/ do PC
+  nunca atualizava). PROVADO NO CELULAR DO DONO 20:16 (mesa 532769): "A ESBOCO precisa renascer… relê 279k… diga fênix no chat dela"
+- 275741a6d A MESMA SESSÃO (dono 08/12): a da nuvem e o olho–PC são uma sessão só; o olho lê work/esbocos/FENIX-<S>.md; regra 1f no CLAUDE.md
+- A mesa abre e fecha: quando a mesa antiga fecha (403), entre de novo com a chave do Cofre (`mesa.py entra ESBOCO <chave> -`)
+- Um Argus aberto numa mesa roda o código de quando ela abriu; só a mesa nova nasce com o de agora
+
+## O QUE O DONO DECIDIU / PERGUNTOU no fim (08/12 20:2x) — responder primeiro
+- Visão aprovada na conversa: UMA ESBOCO, dois corpos; quem está ligado senta na mesa — PC ligado = o olho–PC (leve), a daqui quieta;
+  PC desligado = a daqui assume; as duas leem e escrevem a MESMA memória viva; só uma responde por vez (o molde do Argus PC↔nuvem).
+  Fiquei de fazer por dentro (sem tela) — ele não disse "não"; perguntei "Sigo?" e ele seguiu perguntando: confirmar com ele e fazer.
+- PROPOSTA ESPERANDO O DONO: a "Fênix diária" — uma tarefa agendada aprovada por ele UMA vez, num horário calmo (sugeri 3h), que abre a
+  sessão nova; ela lê a bateria da antiga (docs/status/sessoes/<S>.json) e só assume se estiver pesada, senão encerra. Pedi o horário.
+- "O Argus se conserta" (o "isso foi ruim" vira pedido de conserto ao olho; outro olho confere; por dentro entra sozinho) — por dentro (6b);
+  perguntei "sigo assim?" — confirmar.
+- Falta: o olho–PC ATUALIZAR a memória viva ao terminar (ele já lê); 2º recado à NUVEM (mesaEntra aceitar o olho chamado) — perguntei se mando.
 
 ## ABERTO, em ordem
 1. **Esboço 0 PARADO:** publicar os esboços da mesa (chat único, reunião única…) no Teste para testar no celular. O Pages só aceita deploy
