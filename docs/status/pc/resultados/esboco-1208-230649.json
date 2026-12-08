@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 23:06:49",
  "comeco": "2026-12-08 20:22:57",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.8,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.93,
+  "cinco_horas": 0.43,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 20:23:56",
+ "minutos": 0.7,
+ "resumo": "Resumo da leitura (só leitura, não mexi em nada):\n\n- **Agora:** não consegui ver os processos da placa. `nvidia-smi` pediu aprovação e não rodou aqui. Pelos arquivos do PC (`D:\\Stella\\central\\resultados`), não há nenhum estudo com estado \"rodando\". Os 8 resultados que existem têm registro de fim.\n- **Último que terminou:** `estudo-escola-es-livro`, melodias do livro em espanhol, da escola de voz (`extrai_melodia.py`). Começou 12:53:48 e terminou 13:00:53 (hora do PC, 7,1 min), saiu com código 0, estado \"pronto\". Ele mesmo mostra a placa com 1095 de 8188 MiB em uso quando começou.\n- **Fila:** a caixa de pedidos (`D:\\Stella\\central\\pedidos`) não mostrou nenhum pedido esperando.\n- **Histórico de hoje:** 6 estudos da escola de voz (50 e 60 melodias em português, o livro em português, os bons professores e o livro em espanhol) e 2 provas de placa (`estudo-prova-placa-1` e `estudo-prova-para-1`, esta última parada de propósito). Todos \"pronto\" ou \"parado\".\n\nPara confirmar agora se a placa está ociosa, é preciso rodar o `nvidia-smi` no PC com aprovação.",
+ "voltas": 18,
+ "custo_usd": 0.01913959
 }
