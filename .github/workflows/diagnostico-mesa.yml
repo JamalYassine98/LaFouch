@@ -34,6 +34,8 @@ jobs:
       - name: Cofre (só os NOMES dos segredos e quem lê; nunca o valor)
         run: |
           gcloud secrets list --project lafouch-teste --format='value(name)' || true
+          echo "== versões ativas por segredo (o grátis do cofre é 6 versões por conta de cobrança):"
+          for S in $(gcloud secrets list --project lafouch-teste --format='value(name)'); do echo "$S: $(gcloud secrets versions list $S --project lafouch-teste --filter='state!=DESTROYED' --format='value(name)' | wc -l)"; done
           for S in $(gcloud secrets list --project lafouch-teste --format='value(name)' | grep -iE 'groq|anthropic|claude' || true); do
             echo "== quem lê $S:"; gcloud secrets get-iam-policy "$S" --project lafouch-teste --format='value(bindings.members)' || true; done
           echo "== stella-mesa: nomes das variáveis e dos segredos"
