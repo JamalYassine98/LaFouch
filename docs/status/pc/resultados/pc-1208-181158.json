@@ -7,8 +7,14 @@
  "pedido_em": "2026-12-08 18:11:58",
  "comeco": "2026-12-08 15:12:33",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 24.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.41,
+ "saiu": 0,
+ "fim": "2026-12-08 15:17:37",
+ "minutos": 4.8,
+ "resumo": "As provas que ficaram pendentes terminaram: `prova_mesa_reinicia.py` deu 6/6, mas `prova_mesa_argus.py` deu 2/8, com falha em \"mandou parar: o aparelho sai da mesa\".\n\nEssa prova abre um navegador de verdade com as mãos do Argus. Não sei se já falhava antes da minha mudança, porque não rodei a versão sem a mudança. Pelo que li, ela cobre o aparelho do Argus e não a ponte nem o `retoma()`, que foi o que mexi.\n\n`prova_vigia_entra.py` segue em 11/12, com a falha em \"lição nova vale na próxima resposta\". Essa também não conferi se já falhava antes.\n\nA sessão deve rodar `prova_mesa_argus.py` num ramo limpo antes de juntar no main. Se ela falhar lá também, a falha é antiga. Se passar lá, a minha mudança no vigia precisa de revisão.",
+ "voltas": 2,
+ "custo_usd": 0.4051839
 }
