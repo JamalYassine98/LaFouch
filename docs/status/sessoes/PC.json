@@ -1,7 +1,9 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "pull + plano nas cotas + prova de raciocinio 14 + causa do stella.pyw + sobra",
+ "arquivos": [
+  "work/stella/provas"
+ ],
  "ultimas": [
   {
    "t": 1796706653.128217,
@@ -44,5 +46,5 @@
    "r": "prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)"
   }
  ],
- "leu": 1796706640.0702066
+ "leu": 1796711272.1914644
 }
