@@ -74,6 +74,17 @@ caso('estuda(): acaba a fila e guarda tudo na nuvem do cérebro', r['fim'] == 'a
 F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); cotas.poe_plano('pro', 12, 10); cotas.regua('groq', 0, 1000, AMANHA + 86400)
 r = estudo.estuda(fazer, AMANHA + 86400, pc=False)
 caso('nenhuma faixa pode: para, guarda o item na fila e diz o porquê de cada uma', r['fim'].startswith('nenhuma faixa pode') and 'PC está desligado' in r['fim'] and 'dia novo' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
+# A FAIXA DO PLANO (08/12): o Claude Code no PC com a sobra da semana — só lida, só perto da virada, o dono primeiro
+cotas.poe_plano('max', 12, 10)
+caso('sem ler a semana do plano: a faixa do plano fica fechada (sem ler, não usa)', 'plano' in estudo.abertas(AMANHA, pc=True)[1])
+S_LIVRE = {'livre': 0.5, 'dias': 1, 'dono_ocupado': False}
+caso('perto da virada e sobrando 50%: a faixa do plano abre (os 15% finais são do dono)', estudo.abertas(AMANHA, pc=True, semana=S_LIVRE)[0].get('plano') == '35% da semana sobrando', estudo.abertas(AMANHA, pc=True, semana=S_LIVRE)[0])
+caso('o dono usando o plano agora: fechada (eles primeiro)', 'plano' not in estudo.abertas(AMANHA, pc=True, semana=dict(S_LIVRE, dono_ocupado=True))[0])
+caso('longe da virada (5 dias): fechada', 'plano' not in estudo.abertas(AMANHA, pc=True, semana=dict(S_LIVRE, dias=5))[0])
+caso('PC desligado: a faixa do plano fecha (o Claude Code roda nele)', 'plano' not in estudo.abertas(AMANHA, pc=False, semana=S_LIVRE)[0])
+F = []; estudo.poe(F, 'argus', 'por que não entendi a apresentação?', 'dificil', 1); QUEM.clear()
+estudo.rodada(F, fazer, AMANHA, pc=True, semana=S_LIVRE)
+caso('com a sobra da semana aberta, o difícil vai para o PLANO antes do Claude da API (já está pago e expira)', QUEM.get('argus:dificil', ('',))[0] == 'plano', QUEM)
 # P1 · a lista nasce sozinha dos casos (o print da mãe, 08/12 19:50)
 import aprende
 MAE = [{'id': 'argus-1', 'robo': 'argus', 'pedido': 'Bom dia Argus', 'resposta': 'Bom dia, senhor.', 'veredito': None},

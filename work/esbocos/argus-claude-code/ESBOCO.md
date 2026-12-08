@@ -34,3 +34,6 @@ P4 · LADO A LADO: a ESBOCO primeiro — o mesmo pedido feito pelo jeito de hoje
      fizer igual ou melhor (no celular do dono, na mesa). Depois APP, SITE, NUVEM.
 P5 · O jeito de hoje (as conversas soltas, a Fênix) sai só no fim, com backup (regra 8) e o sim do dono.
 Ordem: entra com a MESA NOVA (depois da voz e do cérebro), salvo o dono adiantar.
+
+## + O ESTUDO PELO PLANO (dono 08/12): sendo os olhos parte do Argus, são parte da STELLA — a sobra da semana do plano também estuda
+(a 4ª faixa do estudo: work/esbocos/stella-estudo/ESBOCO.md §AS TRÊS FAIXAS +). O dono e o trabalho dele sempre primeiro.

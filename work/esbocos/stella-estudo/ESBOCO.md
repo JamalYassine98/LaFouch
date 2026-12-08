@@ -104,3 +104,8 @@ MELHORA o "onde roda" da parte 1 (PC à noite + sobra do Groq; pagos nunca → a
 - RODÍZIO DAS ÁREAS (os robôs são as áreas da Stella); o dono chamou = para na hora; a fila mora na nuvem do cérebro (stellaAprendizado/estudo).
 - Começa pela área do ARGUS (a única com prova: a de raciocínio, que já tem o caso da mãe); cada área abre quando a prova dela existir.
 P1 FEITO (estudo.lista: o veredito ruim — agora também "você não entendeu" —, a resposta REPETIDA e o "não sei/não possuo dados" viram itens; o print da mãe vira 4; prova_estudo 23/23). Falta: P3 (quem FAZ o item: o estudo em passos + o exame) · ligar no PC.
++ A FAIXA DO PLANO (dono 08/12: "se vocês são parte do Argus, são parte da STELLA — os robôs podem aprender usando o limite de uso da
+  semana também"): a 4ª faixa = o próprio Claude Code no PC (os olhos do Argus, work/esbocos/argus-claude-code) com a SOBRA da semana
+  do plano. Abre só quando o Argus LEU a página de uso (sem ler, não usa), perto da virada (≤ 2 dias), com o PC ligado, sem o dono nem as
+  sessões usando, e deixa os últimos 15% da semana para o dono. Já está paga e expira: no difícil vem ANTES do Claude da API.
+  prova_estudo 29/29.
