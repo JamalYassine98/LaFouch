@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1208-230649",
+ "papel": "ESBOCO",
+ "tarefa": "Só leitura, sem mexer em nada: a Stella está estudando agora na placa do PC (o pedido 'estuda', central/estuda.py, a escola de voz em D:\\Stella\\escola-voz)? Responda: o que está rodando agora (processo, script, desde quando, quanto falta), o último estudo que terminou (nome, hora, resultado) e se há estudo na fila. Se nada roda, diga desde quando.",
+ "commit": "45d8339814053d9a7de449a960c20c695db3cf0f",
+ "quem": "ESBOCO",
+ "em": "2026-12-08 23:06:49",
+ "modelo": "haiku"
+}
