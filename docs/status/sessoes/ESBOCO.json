@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Argus chama o olho",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796757292.5532563,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o Argus chama o olho | work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
