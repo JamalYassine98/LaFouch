@@ -1,12 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Casa da Stella: regra A (plano pelo Argus PC) e passo 4 (as portas) no emulador",
- "arquivos": [
-  "tools/regras-teste.py",
-  "firestore.stella.rules",
-  "functions/"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796718651.502735,
+   "r": "Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)"
+  },
   {
    "t": 1796717165.3428028,
    "r": "Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado"
@@ -42,10 +42,6 @@
   {
    "t": 1796612307.755445,
    "r": "mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)"
-  },
-  {
-   "t": 1796604813.727292,
-   "r": "Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto"
   }
  ],
  "leu": 1796713634.1877573
