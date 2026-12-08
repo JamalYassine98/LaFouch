@@ -10,7 +10,12 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, re, time, threading
 sys.path.append(casa.robo('argus', 'setor_app'))
 QUEM = 'ARGUS'
-ATIVO = {}   # código → a linha do vigia que roda nesta ponte
+ATIVO = globals().get('ATIVO', {})   # código → a linha do vigia que roda nesta ponte (sobrevive ao 'código novo sem religar': o reload não pode esquecer quem está na mesa)
+
+
+def vivo(codigo):
+    """há um vigia VIVO nesta ponte para esta mesa? A verdade é a linha (thread), não a batida: uma resposta longa não faz o vigia 'sumir'."""
+    th = ATIVO.get(str(codigo)); return bool(th and th.is_alive())
 
 
 def bate_arq(CX, cod): return os.path.join(CX, 'sala', 'vigia-%s.json' % cod)   # a batida de UM vigia (uma por mesa: nunca se pisam)
@@ -283,6 +288,12 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     if abertura: _primeira(S, abertura)
     log('vigia: entrou na sala')
     para = threading.Event()
+    def pulsa():   # a BATIDA é do relógio, não do laço: durante uma resposta longa (a Stella pensando) o laço não passa por aqui e a batida
+        while not para.is_set():   # parava >30 s → a ponte achava a mesa abandonada, entrava de novo (derrubando o crachá dele e das mãos) e abria um 2º vigia
+            try: json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
+            except Exception: pass
+            para.wait(5)
+    threading.Thread(target=pulsa, daemon=True).start()
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
         pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
