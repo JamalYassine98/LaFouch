@@ -18,3 +18,6 @@ Dono: "prefiro que seja OLHOS, mas ao interagir vocês tenham um PONTEIRO como o
 - ESCREVENDO = a barrinha I piscando no campo, andando com as letras.
 - O TIME: no vídeo a ESBOCO lê os cartões, a APP busca "Kazwini" (a busca filtra de verdade) e toca no cartão (abre de verdade);
   a ESBOCO acompanha e lê o detalhe. Substitui o olho-anel da v2 (a transformação v2 vira esta: olho ⇄ seta ⇄ barrinha I).
+v3.1 (dono 08/12: "não sei por que piscava quando digitava; os olhos precisam ser da mesma cor dos olhos do Argus"): a barrinha I
+fica FIRME enquanto escreve · os olhos são os do ARO do Argus (contorno prata-azulado #a9cde0, a íris de luz branca → #8fdcff com o
+brilho), em todas as sessões; a seta e o nome na mesma cor (é o mesmo olho que se transforma) · o nome passa para a esquerda perto da borda.

@@ -1,4 +1,4 @@
-# ESBOCO 08/12 v3 — OS OLHOS E O PONTEIRO, O TIME TRABALHANDO (dono 08/12 23:5x): olhando = um OLHO (a íris acompanha o que lê e ele
+# ESBOCO 08/12 v3.1 (dono: a barrinha não pisca; os olhos na cor dos olhos do Argus) — OS OLHOS E O PONTEIRO, O TIME TRABALHANDO (dono 08/12 23:5x): olhando = um OLHO (a íris acompanha o que lê e ele
 # pisca); interagindo = o PONTEIRO como o do navegador do Claude (a seta; escrevendo = a barrinha I); "ver vocês trabalhando como um time".
 # Sobre o app REAL (v668, Peças/Inventário, os dados de verdade): a ESBOCO lê os cartões; a APP vai à busca, vira a barrinha I e
 # escreve "Kazwini" (a busca filtra de verdade); vira a seta e toca no cartão (abre de verdade); a ESBOCO acompanha e lê o detalhe.
@@ -12,10 +12,9 @@ esboco.serve(esboco._monta('/tmp/rn_hoje', '0047d68df'), 8895)
 W, Hh, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]
 VID = '/tmp/camvid3'; shutil.rmtree(VID, ignore_errors=True)
 CSS = """
-.olh{--c:var(--accent-fg);--ix:0px;--iy:0px;position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transition:transform .7s var(--lux-in)}
-.olh.argus{--c:#5cc8ff}
-.olh .o{position:absolute;left:-17px;top:-10px;width:34px;height:20px;border-radius:50%;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--bg));box-sizing:border-box;transition:transform .3s var(--lux-in),opacity .2s var(--lux-out)}
-.olh .o::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--c);transform:translate(var(--ix),var(--iy));transition:transform .35s var(--lux-in)}
+.olh{--c:#a9cde0;--iris:#8fdcff;--ix:0px;--iy:0px;position:fixed;left:0;top:0;z-index:99999;pointer-events:none;transition:transform .7s var(--lux-in)}
+.olh .o{position:absolute;left:-17px;top:-10px;width:34px;height:20px;border-radius:50%;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#0b0d12);box-shadow:0 0 8px color-mix(in srgb,var(--iris) 45%,transparent);box-sizing:border-box;transition:transform .3s var(--lux-in),opacity .2s var(--lux-out)}
+.olh .o::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--iris) 55%,#3a8fb8 100%);box-shadow:0 0 6px var(--iris);transform:translate(var(--ix),var(--iy));transition:transform .35s var(--lux-in)}
 .olh.pisca .o{animation:olPisca .22s var(--lux-out)}
 @keyframes olPisca{50%{transform:scaleY(.1)}}
 .olh em{position:absolute;left:20px;top:10px;padding:2px 8px;border-radius:8px;background:var(--c);color:var(--bg);font:700 12px/16px system-ui,sans-serif;font-style:normal;white-space:nowrap}
@@ -25,13 +24,13 @@ CSS = """
 .olh .ib::before,.olh .ib::after{content:"";position:absolute;left:-4px;width:10px;height:2px;background:var(--c)}.olh .ib::before{top:0}.olh .ib::after{bottom:0}
 .olh.seta .o,.olh.texto .o{opacity:0;transform:scale(.3)}
 .olh.seta svg{opacity:1;transform:none}
-.olh.texto .ib{opacity:1;animation:olCur 1s steps(1) infinite}
-@keyframes olCur{50%{opacity:.35}}
+.olh.texto .ib{opacity:1}   /* firme enquanto escreve (o dono: não pisca) */
 .olh.seta em,.olh.texto em{left:22px;top:22px}
+.olh.esq em{left:auto;right:20px}.olh.esq.seta em,.olh.esq.texto em{right:4px}
 .olh .w{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--c);box-sizing:border-box;opacity:0}
 .olh.toque .w{animation:olOnda .5s var(--lux-out) forwards}
 @keyframes olOnda{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2)}}
-@media (prefers-reduced-motion:reduce){.olh,.olh .o,.olh .o::after,.olh svg{transition:none}.olh.pisca .o,.olh.toque .w,.olh.texto .ib{animation:none}}
+@media (prefers-reduced-motion:reduce){.olh,.olh .o,.olh .o::after,.olh svg{transition:none}.olh.pisca .o,.olh.toque .w{animation:none}}
 """
 JS = r"""
 async (css) => {
@@ -40,7 +39,7 @@ async (css) => {
   const novo = (nome, cls) => { const e = document.createElement('div'); e.className = 'olh ' + (cls || '');
     e.innerHTML = '<span class="w"></span><span class="o"></span><span class="ib"></span><svg viewBox="0 0 22 26"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z" fill="var(--c)" stroke="#0b0d12" stroke-width="1.6" stroke-linejoin="round"/></svg><em>' + nome + '</em>';
     document.body.appendChild(e); return e; };
-  const vai = (e, x, y, ms) => { e.style.transitionDuration = (ms || 700) + 'ms'; e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return dorme(ms || 700); };
+  const vai = (e, x, y, ms) => { e.classList.toggle('esq', x > innerWidth - 120); /* perto da borda o nome passa para a esquerda (L4: cabe) */ e.style.transitionDuration = (ms || 700) + 'ms'; e.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return dorme(ms || 700); };
   const olha = (e, dx, dy) => { e.style.setProperty('--ix', dx + 'px'); e.style.setProperty('--iy', dy + 'px'); };
   const pisca = async e => { e.classList.remove('pisca'); void e.offsetWidth; e.classList.add('pisca'); await dorme(240); e.classList.remove('pisca'); };
   const centro = el => { const q = el.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; };
