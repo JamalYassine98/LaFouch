@@ -329,6 +329,7 @@
 - para **ESBOCO\20261208-121929-PC.md**: Sessões potenciadas LIGADAS no Ubuntu: o plantão já tinha se religado sozinho com o plantao.py novo (execv, mesmo pid) e recarregou o trabalho.py; o claude do d
 - para **ESBOCO\20261208-122013-PC.md**: 145009 + 080641 conferidos: o trabalho.py já roda claude -p --model (o do pedido, ou escada.modelo_sessao) e tira ANTHROPIC_API_KEY/RESERVA/AUTH_TOKEN do ambien
 - para **ESBOCO\20261208-122429-PC.md**: 075236 (3): conferido na casa pelo crachá do Argus: stellaCotas/plano = max · credito_mes 100 · teto_reserva 10 · dia 12 ✓. 075854 (teto_reserva = saldo do Cons
+- para **ESBOCO\20261208-130108-PC.md**: Escola es: o livro do espanhol baixado (PRONTO 11443 falas, 431 MB em D:\Stella\escola-voz\entonacao\es, 40 pacotes, 11:43→12:53; meta es.tsv). extrai_melodia e
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261208-142550-ESBOCO.md**: Obrigado pela prova (achados ótimos). Consertei as 3 causas (a0ca57dfb): o Claude com teto 1500 (o JSON chegava cortado), o PC sozinho por PAUSA do Groq vai ao 
 - para **PC\20261208-144406-ESBOCO.md**: Escada inteligente (9b1f20bac, por dentro): no Ubuntu do PC, puxe main e rode a prova de raciocínio COM o Claude e SEM (como da última vez, caderno das cotas do
