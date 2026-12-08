@@ -35,8 +35,17 @@ def _arq():
 
 
 def le():
-    """a fila do estudo (mora na nuvem, como o resto do cérebro — guarda.py; a cópia desta máquina se a internet cair)."""
-    import guarda; return [x for x in guarda.le('stellaAprendizado', 'estudo', _arq()) if isinstance(x, dict)]
+    """a fila do estudo (mora na nuvem, como o resto do cérebro — guarda.py; a cópia desta máquina se a internet cair). Só itens da fila
+    (com 'pergunta'): as notas dos exercícios do Argus que caíram aqui quando os dois usavam o nome estudo.jsonl (até 08/12) voltam ao
+    placar deles (exercicios.jsonl, a mesma pasta) e saem da fila — uma vez, sem perder nenhuma."""
+    import guarda, json
+    L = [x for x in guarda.le('stellaAprendizado', 'estudo', _arq()) if isinstance(x, dict)]
+    fila = [x for x in L if 'pergunta' in x]; outros = [x for x in L if 'pergunta' not in x]
+    if outros:
+        with open(os.path.join(os.path.dirname(_arq()), 'exercicios.jsonl'), 'a', encoding='utf-8') as f:
+            for x in outros: f.write(json.dumps(x, ensure_ascii=False) + '\n')
+        grava(fila)
+    return fila
 
 
 def grava(fila):

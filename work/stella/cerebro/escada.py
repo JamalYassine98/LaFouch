@@ -323,5 +323,9 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
         caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
     r = pensa(texto + (RASCUNHOS % rasc if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=cima)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
-    melhor = max(R.items(), key=lambda kv: float(kv[1].get('certeza') or 0) if str(kv[1].get('certeza') or '').replace('.', '', 1).isdigit() else 0, default=None)
-    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (melhor[1], melhor[0]) if melhor else r.get('ultima')}
+    # o Claude não pôde decidir (sem créditos, fora do ar): vale o MAIS FORTE dos de baixo, na ordem da escada (o Groq antes do PC) —
+    # nunca a "certeza" que cada um diz de si: o modelo pequeno se dá certeza alta e respondia por cima do Groq (a prova de raciocínio
+    # caiu de 12/12 para 7–10 de 14 no PC, 08/12, sem o plano gravado: era sempre este caminho). O que serve vem antes do que não serve.
+    ordem = [n for n in baixo if n in serve] + [n for n in baixo if n in R and n not in serve]
+    melhor = ordem[0] if ordem else None
+    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (R[melhor], melhor) if melhor else r.get('ultima')}

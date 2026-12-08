@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # B6 · O EXERCÍCIO DO BUG (dono 07/12 00:00: "Sim" — ideia dele 23:55: "deveríamos deixar um bug para ver se ele conserta sozinho").
 # Etapa 1 · ACHAR ONDE: uma CÓPIA do app de hoje com UM defeito escondido (exercicios/<id>.json: a troca e o gabarito, que o cérebro
 # nunca vê). O Argus abre as duas no aparelho dele, anda pelas telas pelo MAPA DE CAMINHOS (o mesmo das ordens do dono), lê cada tela
-# nas duas e diz onde está a diferença. A resposta é conferida com o gabarito → a nota vai ao placar (aprendizado/estudo.jsonl) e o
+# nas duas e diz onde está a diferença. A resposta é conferida com o gabarito → a nota vai ao placar (aprendizado/exercicios.jsonl) e o
 # erro vira caso. O app de verdade (o Teste do dono) nunca é mexido: a cópia mora numa pasta própria.
 # INFINITO (dono 07/12 00:17: "não adianta você preparar, precisa ser infinito"): ninguém prepara — a Stella INVENTA cada exercício
 # na hora (gera): lê as telas do app de hoje, sorteia uma tela e um texto que exista UMA vez no app.js e estraga de um jeito sorteado
@@ -65,18 +65,22 @@ def frase(achados):
     return 'Achei na tela %s: %s.' % (a['tela'], ' e '.join(partes)) + (' (e mais %d diferença%s)' % (len(achados) - 1, 's' if len(achados) > 2 else '') if len(achados) > 1 else '')
 
 
+ARQ = 'exercicios.jsonl'   # o placar DOS EXERCÍCIOS (08/12: antes 'estudo.jsonl', o mesmo nome da FILA DO ESTUDO do cérebro na mesma pasta —
+                           # dois escritores num lugar só quebravam o ciclo: KeyError 'area' em estudo.poe; achado do PC)
+
+
 def placar(pasta, ex, acertou, achados):
     os.makedirs(pasta, exist_ok=True)
-    with open(os.path.join(pasta, 'estudo.jsonl'), 'a', encoding='utf-8') as f:
+    with open(os.path.join(pasta, ARQ), 'a', encoding='utf-8') as f:
         f.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'exercicio': ex['id'], 'habilidade': ex.get('habilidade'),
                             'acertou': acertou, 'achou': achados[:3]}, ensure_ascii=False) + '\n')
-    linhas = [json.loads(l) for l in open(os.path.join(pasta, 'estudo.jsonl'), encoding='utf-8') if l.strip()]
+    linhas = [json.loads(l) for l in open(os.path.join(pasta, ARQ), encoding='utf-8') if l.strip()]
     return sum(1 for l in linhas if l['acertou']), len(linhas)
 
 
 def escolhe(pasta):
     """o próximo exercício: um que ele ainda não acertou (os errados voltam); todos acertados = qualquer um."""
-    try: feitos = {json.loads(l)['exercicio'] for l in open(os.path.join(pasta, 'estudo.jsonl'), encoding='utf-8') if l.strip() and json.loads(l)['acertou']}
+    try: feitos = {json.loads(l)['exercicio'] for l in open(os.path.join(pasta, ARQ), encoding='utf-8') if l.strip() and json.loads(l)['acertou']}
     except OSError: feitos = set()
     L = lista(); faltam = [e for e in L if e['id'] not in feitos]
     return random.choice(faltam or L) if L else None

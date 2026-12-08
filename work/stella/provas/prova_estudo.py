@@ -145,4 +145,15 @@ NOT = {'argus': iter([12 / 12, 12 / 12]), 'titan': iter([10 / 12, 8 / 12])}
 RESP = iter([{'resposta': dict(BOA, toca=['titan'])}] * 3)
 r = estudo.faz(dict(IT, id='argus-t'), 'claude', ('Haiku',), pensa=lambda t: next(RESP), exame=lambda a: next(NOT[a]), fontes_=FON)
 caso('a lição que toca o Titan piorou a prova DELE (10 → 8): sai, mesmo sem piorar a do Argus', r['estado'] == 'caiu' and 'titan' in r['onde_parou'] and not aprende._le('licoes.jsonl'), r)
+# 08/12 (achado do PC): as notas dos exercícios do Argus caíam na fila (os dois usavam estudo.jsonl na mesma pasta) e o ciclo
+# quebrava (KeyError 'area' em estudo.poe). A fila só aceita itens dela; as notas voltam ao placar deles, sem perder nenhuma.
+import json as _j
+estudo.grava([{'id': 'argus-1', 'area': 'argus', 'pergunta': 'p?', 'dificuldade': 'medio', 'prioridade': 3, 'estado': 'novo', 'de': ''},
+              {'em': '2026-12-08T03:00:00', 'exercicio': 'ex-1', 'habilidade': 'tela', 'acertou': True, 'achou': []}])
+F2 = estudo.le(); estudo.poe(F2, 'titan', 'nova?')
+EX = [_j.loads(l) for l in open(os.path.join(estudo.PASTA, 'exercicios.jsonl'), encoding='utf-8')]
+caso('a fila mista não quebra o poe, e a nota do exercício volta ao placar dele (exercicios.jsonl)',
+     len(F2) == 2 and all('pergunta' in x for x in F2) and EX and EX[0]['exercicio'] == 'ex-1' and all('pergunta' in x for x in estudo.le()), (F2, EX))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'robos', 'argus', 'estudo')); import exercicio as _ex
+caso('o exercício do Argus escreve no placar DELE, nunca no nome da fila do estudo', _ex.ARQ == 'exercicios.jsonl' and _ex.ARQ != os.path.basename(estudo._arq()))
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
