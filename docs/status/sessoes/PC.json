@@ -1,7 +1,9 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "prova de raciocínio 18 casos (com e sem o Claude), no WSL",
+ "arquivos": [
+  "work/stella/provas/prova_raciocinio.py"
+ ],
  "ultimas": [
   {
    "t": 1796714646.0570235,
@@ -44,5 +46,5 @@
    "r": "correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC"
   }
  ],
- "leu": 1796713804.9112287
+ "leu": 1796738755.5762427
 }
