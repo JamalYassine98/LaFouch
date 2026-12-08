@@ -55,3 +55,7 @@ Riscos: (1) um aparelho com o APK velho para de receber atualização quando o G
   **Neste PC não há `gh` nem `zip`:** o `canal.js hosting` só baixa o pacote (usa `gh`, ou `LF_GUARDA=<pasta>`); o `zip` só entra ao FAZER o
   pacote (`canal.js teste`/`pacote.js`). Sem instalar nada: guarda local (`LF_GUARDA`) e o zip pelo próprio Node/Python (é da APP).
   Provado no canal de prévia do teste com um pacote v668 de prova (guarda na pasta temporária): CORS em tudo, version.json com zip+soma, soma do zip confere.
+- **08/12 noite (APP–PC) — robô `publicar-app` (ramo app/atualiza-ao-vivo) publica também o Hosting do TESTE:** Hosting → conferir no ar
+  (versão, soma do zip e do APK) → Pages /teste/; se o Hosting falha, o Pages não publica. firebase.json e travas do main, app do ramo (`LF_APP`),
+  APK de teste mais novo da release "apk". **Ainda não rodou:** a ponte GitHub → Google do teste só aceita `refs/heads/main`
+  (tools/configura-publicar-nuvem.sh); a NUVEM precisa aceitar também `refs/heads/app/atualiza-ao-vivo` no lafouch-teste.
