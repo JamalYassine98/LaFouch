@@ -335,6 +335,7 @@
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 - para **SITE**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
+- para **todas**: NOVO (dono 08/12, sessões potenciadas parte 3 — CLAUDE.md regra 1f): o PC agora é o MÚSCULO de cada sessão. O trabalho pesado (provas longas, Android, builds, r
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
