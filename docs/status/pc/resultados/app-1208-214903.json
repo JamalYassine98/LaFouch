@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 21:49:03",
  "comeco": "2026-12-08 18:50:06",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.9,
+  "cinco_horas": 0.2,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 18:55:11",
+ "minutos": 4.9,
+ "resumo": "**A v668 não foi publicada e não há rodada.** O robô está escrito e commitado aqui (`111978a3b`), mas ainda não rodou no GitHub.\n\n**O que mudou**\n- `.github/workflows/publicar-app.yml`: publica o Hosting do teste, confere no ar (versão, soma do zip e do APK) e só então o Pages `/teste/`. Se o Hosting falhar, o celular continua na v667, atualizando pelo Pages.\n- Usa o `firebase.json` e as travas do main, o app do ramo e o APK de teste mais novo (hoje o 647). Passei o Node de 20 para 22.\n- `docs/PLANO-HOSPEDAGEM-20-11.md`: anotei o robô e o bloqueio.\n\n**Provas (simulação local, sem publicar)**\n- `build.js --check` do ramo da v668: em dia.\n- Pacote e Hosting: v668, 6 esboços (2 de fora por não serem montáveis) e APK presente (arquivo falso no lugar do 647).\n- Conferência do robô sobre a pasta montada: passou. A trava do oficial parou, como devia. O YAML é válido.\n- No ar agora: `lafouch-teste.web.app/version.json` dá **404**; o Pages `/teste/` está na **v667**.\n\n**O que falta**\n1. **Precisa da NUVEM:** a ponte GitHub → Google do `lafouch-teste` só aceita o ramo `main`, então a rodada no ramo da APP falharia ao entrar. Ela precisa aceitar também `refs/heads/app/atualiza-ao-vivo`. Isso dá a esse ramo o acesso da `github-publica`, só no teste. Vi isso no script de configuração, não na nuvem. O papel de Hosting já está no script.\n2. **Precisa do dono ou da sessão:** push e disparo. Este pedido veio com a regra antiga (\"nunca git push nem gh\") e o `git fetch` foi barrado; o plantão do PC provavelmente precisa religar para pegar a lista nova. Depois do item 1, levar só o robô para o ramo (não juntar no main):\n\n```\ngit switch app/atualiza-ao-vivo\n```\n```\ngit checkout origin/pc/app/app-1208-214903 -- .github/workflows/publicar-app.yml\n```\n```\ngit commit -m \"publicar-app: publica também o Hosting do teste\"\n```\n```\ngit push origin app/atualiza-ao-vivo\n```\n```\ngh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo\n```\n\n**Atualizar o celular (só depois da rodada verde):** abrir o LaFouch Teste com internet, esperar baixar, fechar e abrir de novo. A faixa no topo deve mostrar **TESTE · v668**. Nada foi testado no celular.\n\n**Risco que já existia:** o `publicar-app.yml` do main é o antigo. Um push no main que mexa em `www/` ou `src/` publica por cima do Pages inteiro e apaga o `/teste/`.",
+ "voltas": 38,
+ "custo_usd": 0.9060682
 }
