@@ -187,12 +187,14 @@ def modelo(p):
 
 def instrucao(p):
     return ('Você é o olho %s–PC do Argus (parte da Stella): o músculo da sessão %s, que mora na nuvem e conversa com o dono. Ela te '
-            'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto.\n\nO TRABALHO:\n%s\n\n'
+            'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto; e, se existir, '
+            'work/esbocos/FENIX-%s.md — a memória viva da SUA sessão (quem você é, o cargo que o dono deu, o feito e o aberto): você e ela '
+            'são a MESMA sessão (dono 08/12), só o lugar muda.\n\nO TRABALHO:\n%s\n\n'
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe só nesta pasta e no ramo dela (o plantão o envia como %s); faça os commits aqui; NUNCA '
             'git push, chaves, o oficial, gh, firebase nem gcloud — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
             'tools/status.py (a sessão da nuvem cuida do status). No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
             '(arquivos), as provas que rodou e o resultado de cada uma, e o que precisa da sessão ou do dono.'
-            % (p['papel'], p['papel'], p['papel'].lower(), p['tarefa'], ramo(p)))
+            % (p['papel'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa'], ramo(p)))
 
 
 def _conta(pasta, p, info, log=''):
