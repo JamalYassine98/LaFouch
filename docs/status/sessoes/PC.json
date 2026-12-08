@@ -1,7 +1,9 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "prova de raciocínio (com e sem Claude, --grava) + escola de voz (eSpeak NG, speechbrain, livro es, estudos)",
+ "arquivos": [
+  "work/stella/provas/prova_raciocinio.py"
+ ],
  "ultimas": [
   {
    "t": 1796739542.138872,
@@ -44,5 +46,5 @@
    "r": "prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO"
   }
  ],
- "leu": 1796738755.5762427
+ "leu": 1796740562.6193805
 }
