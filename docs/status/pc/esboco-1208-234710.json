@@ -5,5 +5,6 @@
  "commit": "a5038f91a7f30e1cf623920586b3dcdcfb3e7626",
  "quem": "ESBOCO",
  "em": "2026-12-08 23:47:10",
- "modelo": "opus"
+ "modelo": "opus",
+ "para": true
 }
