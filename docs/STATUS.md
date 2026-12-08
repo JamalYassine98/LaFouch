@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Reunião nova (a casa e a geladeira): esboço | work/esbocos/reuniao-nova |
+| ESBOCO | câmera: animação de construção (esboço) | work/esbocos/camera-construindo |
 
 ## Fila
 

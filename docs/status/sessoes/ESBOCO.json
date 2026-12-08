@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "Reunião nova (a casa e a geladeira): esboço",
+ "agora": "câmera: animação de construção (esboço)",
  "arquivos": [
-  "work/esbocos/reuniao-nova"
+  "work/esbocos/camera-construindo"
  ],
  "ultimas": [
   {
@@ -48,13 +48,13 @@
  ],
  "leu": 1796768962.1858122,
  "bateria": {
-  "C": 239127,
+  "C": 287983,
   "B": 95305,
   "P": 173154,
   "R": 926572,
-  "N": 140.4,
-  "passos": 143,
+  "N": 80.7,
+  "passos": 226,
   "renascer": false,
-  "em": 1796770082.1833684
+  "em": 1796771909.4672542
  }
 }
