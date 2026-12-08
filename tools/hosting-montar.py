@@ -8,7 +8,12 @@ O que vai para o ar:
   - o app inteiro (www/: index.html, version.json, app.js, style.css, sw.js, loja/ ...);
   - apk/LaFouch-<N>.apk (oficial) ou apk/LaFouch-Teste-<N>.apk (teste): SÓ o mais novo daquele canal,
     tirado da pasta dos APKs montados no PC (LF_APKS; padrão ~/LaFouch-apks, fora do projeto);
-  - apk/ultimo.json: {"n", "arquivo", "tam", "sha256"} — o app lê este para saber se há APK novo.
+  - apk/ultimo.json: {"n", "arquivo", "tam", "sha256"} — o app lê este para saber se há APK novo;
+  - o pacote do canal (www-<v>.zip + version.json com zip e soma; no teste também sessoes.json e os esboços):
+    quem faz é o `node tools/canal.js hosting <canal> .hosting` da APP (um lugar só); sem o canal.js, vai o www puro.
+
+De onde vem o app: LF_APP=<pasta do ramo da APP> (padrão: este projeto). O www/ e o tools/canal.js saem de lá;
+o firebase.json e as travas saem sempre daqui. Ex.: LF_APP=D:/Dev/LaFouch-app-hosting firebase deploy --only hosting:app --project teste
 
 Travas:
   - OFICIAL só com LF_HOSTING_OFICIAL=sim (o dono pediu "PUBLICAR", ou a automação aprovada).
@@ -20,11 +25,13 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORIGEM = os.path.join(RAIZ, 'www')
+APP = os.path.abspath(os.environ.get('LF_APP') or RAIZ)
+ORIGEM = os.path.join(APP, 'www')
 DESTINO = os.path.join(RAIZ, '.hosting')
 CANAIS = {
     'lafouch-2f6bd': {'canal': 'oficial', 'apk': re.compile(r'^LaFouch-(\d+)\.apk$')},
@@ -58,6 +65,16 @@ def ar_tem_apk(projeto):
         return False
 
 
+def pacote(canal):
+    canal_js = os.path.join(APP, 'tools', 'canal.js')
+    if not os.path.isfile(canal_js):
+        print('hosting-montar: sem tools/canal.js em %s (o www puro, sem zip/soma)' % APP)
+        return
+    r = subprocess.run(['node', canal_js, 'hosting', canal, DESTINO], cwd=APP)
+    if r.returncode != 0:
+        para('o canal.js não montou o pacote do %s (o app recusaria este version.json)' % canal)
+
+
 def sha256(caminho):
     h = hashlib.sha256()
     with open(caminho, 'rb') as f:
@@ -78,7 +95,8 @@ def main():
 
     if os.path.isdir(DESTINO):
         shutil.rmtree(DESTINO)
-    shutil.copytree(ORIGEM, DESTINO, ignore=shutil.ignore_patterns('.*'))
+    shutil.copytree(ORIGEM, DESTINO, ignore=shutil.ignore_patterns('.*', 'www-*.zip'))
+    pacote(c['canal'])
 
     apk = apk_mais_novo(c['apk'])
     if apk:
