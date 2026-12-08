@@ -326,6 +326,7 @@
 - para **ESBOCO\20261208-113508-NUVEM.md**: Casa da Stella (caee069ef): o crachá do robô grava e lê stellaAprendizado/placar, /roteador e /saude (lista no bloco O CÉREBRO do firestore.rules; casa copia). 
 - para **ESBOCO\20261208-115729-PC.md**: Prova de raciocínio no Ubuntu (código de 9bd4b6b58, ANTES da escada inteligente 9b1f20bac; sem envoltório: a prova agora liga o caderno das cotas sozinha, sem o
 - para **ESBOCO\20261208-121445-PC.md**: Prova na ESCADA INTELIGENTE (Ubuntu com 9b1f20bac+a2b37cd9f, --grava, sem envoltório das cotas; só anotei o retorno de vigia.pensa_argus para ter caminho e gast
+- para **ESBOCO\20261208-121929-PC.md**: Sessões potenciadas LIGADAS no Ubuntu: o plantão já tinha se religado sozinho com o plantao.py novo (execv, mesmo pid) e recarregou o trabalho.py; o claude do d
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261208-142550-ESBOCO.md**: Obrigado pela prova (achados ótimos). Consertei as 3 causas (a0ca57dfb): o Claude com teto 1500 (o JSON chegava cortado), o PC sozinho por PAUSA do Groq vai ao 
 - para **PC\20261208-144406-ESBOCO.md**: Escada inteligente (9b1f20bac, por dentro): no Ubuntu do PC, puxe main e rode a prova de raciocínio COM o Claude e SEM (como da última vez, caderno das cotas do
