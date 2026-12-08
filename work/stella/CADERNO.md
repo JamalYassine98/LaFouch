@@ -145,6 +145,11 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   em camadas (o dia → o assunto → "onde estamos"), cada linha com o LINK para o bruto de onde veio; (3) a PROVA DA MEMÓRIA: um banco de
   perguntas sobre as decisões do dono ("qual a ordem?", "o que é a planta?", "quem escreve o plano?") — o resumo novo só entra se responder
   TODAS (como a lição que não pode piorar a prova); (4) a Fênix lê o "onde estamos" e BUSCA o detalhe no bruto pelo índice quando precisa.
+  (h) AS SESSÕES SÃO PARTE DO CÉREBRO (dono 08/12: "acrescentar justamente isso na melhoria do cérebro — vocês vão ser parte da memória
+  e parte do Argus"): cada sessão (os 8 OLHOS do Argus, .claude/agents/) lê e ESCREVE na MESMA memória da Stella — uma porta só (a busca do
+  índice) para ler; o que o dono decide vai na hora para o bruto; o que a sessão aprende (um conserto, uma causa, uma receita) vira lição do
+  cérebro como as dos robôs (com fonte e prova); a sessão nasce do "onde estamos" + busca, trabalha curto e o que fica mora na memória — as
+  Fênix renascem dela, sem esquecer. O mesmo cérebro para os robôs e para as sessões.
   AS 7 IDEIAS (07/12, aprovadas): (a) os vereditos na nuvem — FEITO (aprende pela guarda) · (b) a SAÚDE DOS DEGRAUS na nuvem — FALTA
   (hoje só na memória de cada máquina) · (c) a lição nova APRIMORA a velha — FALTA (o estudo ainda só acrescenta) · (d) o DEGRAU ESCOLHIDO
   PELA NOTA da prova (por tipo de pergunta) — FALTA · (e) a ATA vira memória — em parte (ata.py) · (f) a MEMÓRIA LONGA RESUMIDA — FALTA ·
