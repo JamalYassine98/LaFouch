@@ -21,4 +21,7 @@ Por dentro (a região CORPO da memória). Quem faz: o PC (o navegador do PC, ond
 - O PLANO É PARTE DA STELLA (dono 08/12 — corrigindo a ESBOCO): os OLHOS do Argus usam o plano pelo Claude Code do PC, e cada trabalho de um
   olho informa no fim quanto usou → a Stella SOMA o uso do plano como soma os créditos (com o PC ligado só o Claude Code do PC trabalha:
   quase todo o uso passa por ela). A janela de 5 h é um CONTADOR: começa no primeiro uso e vira 5 h depois (como o app do Claude mostra)
-  — no Ultra verificado nem existe. A página só CONFERE, uma vez por dia.
+  — no Ultra verificado nem existe. A página só CONFERE, uma vez por dia. O dono (08/12): a Stella NÃO depende do contador (o próprio
+  Claude Code avisa "limite atingido, volta às …" e a faixa do plano fecha até lá, como o Groq) — mas o MONITORAMENTO fica, de graça, como
+  informação no lugar único dos gastos: "a janela começou às 14:10, vira às 19:10" + o uso da semana (são só as horas dos trabalhos dos
+  olhos, nenhuma chamada a mais).
