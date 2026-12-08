@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1208-191943",
+ "papel": "ESBOCO",
+ "tarefa": "O Argus está na mesa com o dono e precisa de um FATO do projeto para responder. O dono perguntou: \"Argus, quantas telas aprovadas tem o mapa?\". O que achar: contar as telas aprovadas no docs/APP-MAPA.md. Leia o que precisar (CLAUDE.md, docs/, work/esbocos/…) e NÃO mude nada no projeto. Termine o resumo com UMA linha assim: \"PARA O DONO: <a resposta em até 2 frases, em português, dizendo de onde tirou>\".",
+ "commit": "972bcd9169ec3669a51a9da0fd36dc28c9a6a20a",
+ "quem": "ESBOCO",
+ "em": "2026-12-08 19:19:43",
+ "modelo": "haiku"
+}
