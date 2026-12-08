@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | bateria + fênix | tools/bateria.py, work/esbocos/FENIX-ESBOCO.md |
 
 ## Fila
 
