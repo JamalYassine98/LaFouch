@@ -77,6 +77,9 @@ def pc_escola(*m):   # a ESCOLA DE VOZ (dono 08/12: os estudos longos na placa d
     # o cache do Whisper. É a pasta de dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola-voz.
     # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta.
     return os.path.join(os.environ.get('ESTUDO_DADOS') or _pc('escola-voz'), *m)
+ESPEAK_WIN = r'D:\Dev\eSpeak NG\eSpeak NG'   # o eSpeak NG do PC (o oficial do GitHub, 1.52.0; a PC 08/12, sem admin: msiexec /a)
+def pc_espeak():   # as variáveis que o phonemizer lê no python das vozes (o ouvido de sons wav2vec2-espeak): a biblioteca e os dados
+    return {'PHONEMIZER_ESPEAK_LIBRARY': ESPEAK_WIN + r'\libespeak-ng.dll', 'PHONEMIZER_ESPEAK_DATA_PATH': ESPEAK_WIN + r'\espeak-ng-data'}
 def pc_robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s' % nome)
     return _pc('robos', nome, *m)                                    # vozes\ e gestos\ com data e frase no nome
