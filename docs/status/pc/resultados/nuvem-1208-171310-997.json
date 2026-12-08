@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 17:13:10",
  "comeco": "2026-12-08 17:14:18",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.88,
+  "cinco_horas": 0.06,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 17:15:09",
+ "minutos": 0.6,
+ "resumo": "Não consegui entrar na mesa, então não li nem respondi nenhuma mensagem do dono.\n\n**O que aconteceu:** o `mesa.py entra NUVEM` parou com \"falta a chave\". A `ARGUS_MESA_CHAVE` não chegou ao ambiente deste olho–PC. Só existem `ARGUS_ESTADO` e `ARGUS_PAUSA`; conferi pelos nomes, sem mostrar valores. Sem entrar, o `mesa.py escuta NUVEM` também recusa (\"você não está em nenhuma mesa\").\n\n**Arquivos:** não mexi em nada e não fiz commit.\n\n**Provas:** nenhuma, porque não houve trabalho no código. Os dois comandos acima foram as únicas tentativas.\n\n**Precisa do dono:** colocar o segredo `ARGUS_MESA_CHAVE` no ambiente do plantão quando ele abre o olho–PC. Depois a NUVEM pede de novo com `pede-pc`. Enquanto isso, a própria sessão NUVEM pode entrar na mesa direto, com a chave do \"Cofre da Mesa — NUVEM\", e avisar ao dono que o olho–PC não entrou.",
+ "voltas": 9,
+ "custo_usd": 0.4172818
 }
