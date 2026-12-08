@@ -320,6 +320,7 @@
 - para **PC**: Pedido pequeno (cérebro novo, parte 1): sem mostrar a chave em lugar nenhum, faça UMA pergunta mínima ao Claude com a ANTHROPIC_API_KEY do cofre (Haiku, max_tok
 - para **PC**: Cérebro novo, PARTE 2 (os degraus por pergunta) — AGORA a prova de raciocínio é essencial: depois do pull, rode work/stella/provas/prova_raciocinio.py com o cér
 - para **PC**: ACHADO (dono 08/12, teste do Claude Code no PC): o dono instalou o Claude Code no Ubuntu do PC (~/.local/bin/claude, v2.1.339, logado no plano Max) e abriu em ~
+- para **PC**: PEDIDO NOVO NO PLANTÃO (o dono aprovou o método 08/12: 'é perfeito… as sessões, como parte da Stella, podem usar a placa de vídeo de forma livre'): leia work/es
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
