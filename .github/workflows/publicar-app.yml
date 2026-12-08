@@ -1,7 +1,9 @@
 name: Publicar atualização do app
 
-# Canal de teste (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md): a cada mudança no app o pacote novo vai SÓ para /teste/
+# Canal de teste (28/11, work/ideias/COMO-FAZER-CANAL-DE-TESTE.md): a cada mudança no app o pacote novo vai SÓ para o teste
 # (o "LaFouch Teste" baixa sozinho). O oficial não muda: ele só recebe o mesmo pacote pelo promover-app.yml (PUBLICAR do dono).
+# Desde a v668 o celular busca no FIREBASE HOSTING do teste (src/nucleo/canal.js); o Pages /teste/ continua para quem ainda está
+# numa versão anterior. A ordem é Hosting → conferir no ar → Pages: se o Hosting falhar, ninguém recebe a versão que olha para ele.
 on:
   push:
     branches: [main]
@@ -27,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Conferir que o app montado esta em dia
         run: node build.js --check
       # o pacote (www-<v>.zip + soma) vai para a release app-zips e o site é montado com o oficial guardado + o /teste/ novo
@@ -50,6 +52,52 @@ jobs:
         run: |
           diff -r --exclude=teste _oficial/www _site && echo "raiz = oficial do main"
           test -f _site/teste/version.json && cat _site/teste/version.json
+      # ===== FIREBASE HOSTING DO TESTE (08/12). Só lafouch-teste, entrando como o publicar-nuvem.yml (sem chave guardada).
+      # O firebase.json, o .firebaserc e o tools/hosting-montar.py (travas) são os do main (_oficial); o app é o deste ramo (LF_APP).
+      - name: Conta do teste
+        id: teste
+        run: |
+          P=$(python3 -c "import json;print(json.load(open('_oficial/tools/teste-projeto.json'))['provedor'])")
+          C=$(python3 -c "import json;print(json.load(open('_oficial/tools/teste-projeto.json'))['conta_publica'])")
+          [ "$C" = github-publica@lafouch-teste.iam.gserviceaccount.com ] || { echo "conta do teste não configurada"; exit 1; }
+          echo "provedor=$P" >> "$GITHUB_OUTPUT"; echo "conta=$C" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ steps.teste.outputs.provedor }}
+          service_account: ${{ steps.teste.outputs.conta }}
+      - name: Publicar no Hosting do teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # o Hosting troca o site inteiro: o APK de teste mais novo (release "apk") vai junto, para não sair do ar
+          mkdir -p "$RUNNER_TEMP/apks"
+          NOMES=$(gh release view apk --json assets --jq '.assets[].name')
+          APK=$(echo "$NOMES" | grep -E '^LaFouch-Teste-[0-9]+\.apk$' | sort -V | tail -1 || true)
+          if [ -n "$APK" ]; then gh release download apk -p "$APK" -D "$RUNNER_TEMP/apks"; fi
+          # as sessões e os esboços da mesa saem do main, os mesmos do /teste/ do Pages
+          cp _oficial/docs/status/sessoes.json docs/status/sessoes.json
+          cp _oficial/work/esbocos/mesa-lista.json work/esbocos/mesa-lista.json
+          cp _oficial/tools/esbocos_mesa.py tools/esbocos_mesa.py
+          cd _oficial
+          LF_APP="$GITHUB_WORKSPACE" LF_APKS="$RUNNER_TEMP/apks" npx --yes firebase-tools deploy --only hosting:app --project lafouch-teste --non-interactive
+      - name: Conferir o Hosting do teste no ar (versão, soma do pacote, APK)
+        run: |
+          python3 - <<'FIM'
+          import hashlib, json, os, time, urllib.request
+          BASE = 'https://lafouch-teste.web.app/'
+          def baixa(u): return urllib.request.urlopen(u + '?t=%d' % time.time(), timeout=60).read()
+          v = json.load(open('www/version.json'))['v']
+          ar = json.loads(baixa(BASE + 'version.json'))
+          assert ar['v'] == v, 'no ar v%s, esperado v%s' % (ar['v'], v)
+          assert ar['zip'] == BASE + 'www-%s.zip' % v, ar['zip']
+          assert hashlib.sha256(baixa(ar['zip'])).hexdigest() == ar['soma'], 'a soma do zip não bate'
+          apks = os.listdir(os.path.join(os.environ['RUNNER_TEMP'], 'apks'))
+          if apks:
+              u = json.loads(baixa(BASE + 'apk/ultimo.json'))
+              assert u['arquivo'] == 'apk/' + apks[0], u
+              assert hashlib.sha256(baixa(BASE + u['arquivo'])).hexdigest() == u['sha256'], 'a soma do APK não bate'
+          print('Hosting do teste: v%s · soma %s · APK %s' % (v, ar['soma'], apks or 'nenhum'))
+          FIM
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
