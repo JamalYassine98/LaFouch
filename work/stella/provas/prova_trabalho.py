@@ -1,0 +1,83 @@
+# PROVA · O PEDIDO "TRABALHO" (sessões potenciadas, Fila 140 partes 1 e 2; work/esbocos/sessoes-potenciadas, aprovado 08/12).
+# Tudo de mentira: um "GitHub" numa pasta, um main com o pedido e um "claude" falso (escreve um arquivo, faz o commit e devolve o JSON
+# do -p). Prova: o pedido vira o olho–PC no ramo pc/<papel>/<id>; o modelo vem do peso; as chaves da API NÃO vão ao claude (o login do
+# plano); o main não é tocado; o mesmo pedido não roda duas vezes; o "para" para; o órfão conta por quê; o pedido torto é recusado.
+import os, sys, json, time, tempfile, subprocess, stat
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, L + '/work/stella/central'); import trabalho as T
+ok = 0; casos = []
+def caso(n, c, d=''):
+    global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
+def g(cwd, *a): return subprocess.run(['git', '-C', cwd] + list(a), capture_output=True, text=True)
+B = tempfile.mkdtemp(); ORIGEM = os.path.join(B, 'origem.git'); RAIZ = os.path.join(B, 'pc'); SES = os.path.join(B, 'sessoes'); os.makedirs(SES)
+subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', ORIGEM]); subprocess.run(['git', 'clone', '-q', ORIGEM, RAIZ], capture_output=True)
+for k, v in (('user.name', 'prova'), ('user.email', 'p@p')): g(RAIZ, 'config', k, v)
+open(os.path.join(RAIZ, 'LEIA.md'), 'w').write('projeto\n'); g(RAIZ, 'add', '-A'); g(RAIZ, 'commit', '-qm', 'base'); g(RAIZ, 'push', '-q', 'origin', 'HEAD:main')
+BASE = g(RAIZ, 'rev-parse', 'HEAD').stdout.strip()
+def pede(pid, papel='ESBOCO', tarefa='conta quantas telas tem o mapa', **extra):
+    os.makedirs(os.path.join(RAIZ, T.PASTA), exist_ok=True)
+    json.dump(dict({'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': BASE, 'quem': papel}, **extra), open(os.path.join(RAIZ, T.PASTA, pid + '.json'), 'w'))
+    g(RAIZ, 'add', '-A'); g(RAIZ, 'commit', '-qm', 'pede ' + pid); g(RAIZ, 'push', '-q', 'origin', 'HEAD:main')
+FALSO = os.path.join(B, 'claude'); ESPIA = os.path.join(B, 'espia.json')
+open(FALSO, 'w').write('''#!/usr/bin/env python3
+import os, sys, json, subprocess, time
+a = sys.argv[1:]; json.dump({'args': a, 'chave': 'ANTHROPIC_API_KEY' in os.environ, 'reserva': 'ANTHROPIC_RESERVA_API_KEY' in os.environ,
+                             'lf_git': os.environ.get('LF_GIT'), 'cwd': os.getcwd()}, open(%r, 'w'))
+if 'DEMORA' in a[1]: time.sleep(30)
+open('feito.txt', 'w').write('o olho fez\\n'); subprocess.run(['git', 'add', '-A']); subprocess.run(['git', '-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-qm', 'feito'])
+print(json.dumps({'type': 'result', 'is_error': False, 'result': 'Contei 12 telas. Prova: nenhuma.', 'num_turns': 3, 'total_cost_usd': 0.01}))
+''' % ESPIA)
+os.chmod(FALSO, os.stat(FALSO).st_mode | stat.S_IEXEC)
+os.environ['ANTHROPIC_API_KEY'] = 'mentira'; os.environ['ANTHROPIC_RESERVA_API_KEY'] = 'mentira'
+olha = lambda: T.olha(RAIZ, FALSO, SES, avisa=lambda t: None)
+def espera(pid, n=40):
+    for _ in range(n):
+        f = olha()
+        if any(x == pid and e in T.ESTADOS_FIM for x, e in f): return True
+        time.sleep(0.3)
+    return False
+# 1 · o pedido vira o olho–PC e o resultado volta no ramo dele
+pede('esboco-1208-100000')
+p = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'esboco-1208-100000.json'))))
+caso('o pedido começou e terminou', espera(p['id']))
+r = T.resultado(RAIZ, p)
+caso('o resultado está no ramo pc/esboco/<id>, pronto, com o resumo do olho', r and r['estado'] == 'pronto' and 'Contei 12 telas' in r['resumo'], r)
+E = json.load(open(ESPIA))
+caso('o modelo veio do peso (contar = haiku: o simples não gasta o Opus)', E['args'][E['args'].index('--model') + 1] == 'haiku', E['args'])
+caso('as chaves da API NÃO foram ao claude (usa o login do plano, nunca os créditos)', not E['chave'] and not E['reserva'], E)
+caso('o status.py dentro do olho roda sem git (LF_GIT=0: nunca escreve no main)', E['lf_git'] == '0')
+caso('o olho trabalhou na pasta só do papel', E['cwd'].endswith(os.path.join('sessoes', 'esboco')), E['cwd'])
+caso('a lista do que pode e do que nunca (git push recusado)', 'Bash(git push:*)' in E['args'][E['args'].index('--disallowedTools') + 1] and 'Edit' in E['args'][E['args'].index('--allowedTools') + 1])
+g(RAIZ, 'fetch', '-q', 'origin')
+caso('o trabalho do olho está no ramo (o arquivo e o commit dele)', 'feito.txt' in g(RAIZ, 'ls-tree', '--name-only', 'origin/' + T.ramo(p)).stdout)
+caso('o main NÃO foi tocado pelo olho', 'feito.txt' not in g(RAIZ, 'ls-tree', '--name-only', 'origin/main').stdout)
+os.remove(ESPIA); olha(); time.sleep(0.5); olha()
+caso('o mesmo pedido não roda duas vezes', not os.path.exists(ESPIA))
+# 2 · o modelo escrito pela sessão vale; implementar = opus
+pede('app-1208-100100', papel='APP', tarefa='implementa o item 141', modelo='sonnet'); espera('app-1208-100100')
+E = json.load(open(ESPIA)); caso('o modelo escrito pela sessão vale (sonnet)', E['args'][E['args'].index('--model') + 1] == 'sonnet')
+# 3 · o "para" para na hora
+pede('site-1208-100200', papel='SITE', tarefa='DEMORA: implementa a faixa'); olha(); time.sleep(0.5)
+caso('começou (rodando no ramo)', 'site-1208-100200' in T._RODANDO)
+os.chdir(RAIZ); d = json.load(open(os.path.join(RAIZ, T.PASTA, 'site-1208-100200.json'))); d['para'] = True
+json.dump(d, open(os.path.join(RAIZ, T.PASTA, 'site-1208-100200.json'), 'w')); g(RAIZ, 'add', '-A'); g(RAIZ, 'commit', '-qm', 'para'); g(RAIZ, 'push', '-q', 'origin', 'HEAD:main')
+f = olha(); r = T.resultado(RAIZ, T.valida(d))
+caso('o dono mandou parar: o olho para e o ramo diz "parado"', ('site-1208-100200', 'parado') in f and r and r['estado'] == 'parado', (f, r))
+# 4 · o órfão: ficou "rodando" de antes de o plantão religar
+pede('plantas-1208-100300', papel='PLANTAS', tarefa='DEMORA: fotografa'); olha(); time.sleep(0.5)
+e = T._RODANDO.pop('plantas-1208-100300'); e['proc'].kill(); e['log'].close()   # o plantão "religou": ninguém mais o acompanha
+olha(); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'plantas-1208-100300.json')))))
+caso('o órfão: o ramo passa a dizer "erro" e por quê (e não roda de novo)', r and r['estado'] == 'erro' and 'religou' in r.get('motivo', ''), r)
+# 5 · o pedido torto é recusado
+for bruto, n in (({'id': 'x-1', 'papel': 'ESBOCO', 'tarefa': 't', 'commit': BASE}, 'id curto'), ({'id': 'hacker-1208', 'papel': 'ROOT', 'tarefa': 't', 'commit': BASE}, 'papel'),
+                 ({'id': 'esboco-1208-1', 'papel': 'ESBOCO', 'tarefa': 't', 'commit': 'main; rm -rf /'}, 'commit'), ({'id': 'esboco-1208-2', 'papel': 'ESBOCO', 'tarefa': 't', 'commit': BASE, 'modelo': 'gpt'}, 'modelo')):
+    try: T.valida(bruto); caso('recusa o pedido com %s torto' % n, False)
+    except ValueError: caso('recusa o pedido com %s torto' % n, True)
+# 6 · sem o Claude Code instalado: erro honesto no ramo
+pede('ideias-1208-100400', papel='IDEIAS', tarefa='pesquisa')
+p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ideias-1208-100400.json'))))
+os.environ.pop('STELLA_CLAUDE', None); _w = T.shutil.which; T.shutil.which = lambda x: None; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which = _w
+r = T.resultado(RAIZ, p6)
+caso('sem o Claude Code no Ubuntu: o ramo diz "erro" e o que falta (nada fica mudo)', r and r['estado'] == 'erro' and 'não está instalado' in r.get('motivo', ''), r)
+for pid in list(T._RODANDO): T.para(pid)
+print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

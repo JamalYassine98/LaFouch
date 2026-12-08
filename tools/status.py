@@ -12,6 +12,9 @@ Comandos:
   status.py recado <DE> <PARA> "texto"           deixa recado
   status.py lido  <SESSAO>                       apaga os recados lidos
   status.py fila  <SESSAO> <NN-assunto> "estado" ["descrição"]   cria/atualiza item da Fila
+  status.py pede-pc <PAPEL> "tarefa" [haiku|sonnet|opus]   o olho–PC faz o trabalho (sessões potenciadas, aprovado 08/12)
+  status.py pc <id>                              o andamento/resultado do pedido (o que mudou no ramo dele)
+  status.py para-pc <id>                         para o pedido no PC
 SESSÕES: APP (APP · implementa, S436) · SITE (SITE · implementa, S429) · NUVEM (NUVEM · implementa) · ESBOCO (Esboço · famílias, S435); 'todas' = recado para todas.
 Cada comando: git fetch + rebase antes; commit + push depois (tenta de novo se der conflito).\nSe não der para juntar ou enviar, PARA com 'PAROU:' e sai com código 2 (nunca fica pela metade nem em silêncio).
 O 'fim' é BARRADO se houver recado para a sessão que ela não leu, ou se um arquivo dela estiver marcado por outra."""
@@ -156,6 +159,28 @@ def main(a):
       if '/para-todas/' in p: open(p+'.lido','a').write(a[1]+'\n')
       else: os.remove(p)
     envia('status: %s leu os recados'%a[1]);print('ok');return 0
+  if c=='pede-pc':
+    # SESSÕES POTENCIADAS (work/esbocos/sessoes-potenciadas, aprovado 08/12): o pedido ao olho–PC (o plantão: work/stella/central/trabalho.py)
+    papel=a[1].upper();tarefa=a[2];mod=a[3].lower() if len(a)>3 else None
+    pid='%s-%s'%(papel.lower(),time.strftime('%m%d-%H%M%S'))
+    commit=(git('rev-parse','origin/main').stdout.strip() if GIT else '0'*40)
+    o={'id':pid,'papel':papel,'tarefa':tarefa,'commit':commit,'quem':papel,'em':time.strftime('%Y-%m-%d %H:%M:%S')}
+    if mod: o['modelo']=mod
+    os.makedirs(os.path.join(D,'pc'),exist_ok=True);json.dump(o,open(os.path.join(D,'pc',pid+'.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    envia('status: %s pede ao PC %s'%(papel,pid));print('ok, pedido ao PC:',pid);return 0
+  if c in ('pc','para-pc'):
+    pid=a[1];f=os.path.join(D,'pc',pid+'.json')
+    try: o=json.load(open(f,encoding='utf-8'))
+    except Exception: print('não achei o pedido',pid);return 2
+    if c=='para-pc':
+      o['para']=True;json.dump(o,open(f,'w',encoding='utf-8'),ensure_ascii=False,indent=1);envia('status: parar o pedido %s'%pid);print('ok, o PC para na próxima volta (até 1 min)');return 0
+    rm='pc/%s/%s'%(o['papel'].lower(),pid)
+    if GIT: git('fetch','-q','origin','+refs/heads/%s:refs/remotes/origin/%s'%(rm,rm))
+    r=git('show','origin/%s:docs/status/pc/resultados/%s.json'%(rm,pid)) if GIT else None
+    if not r or r.returncode: print('o PC ainda não começou %s (o plantão olha a cada minuto; o PC pode estar desligado)'%pid);return 0
+    v=json.loads(r.stdout);print('estado:',v.get('estado'),'·',v.get('modelo') or '','·',v.get('minutos') or '','min ·',v.get('motivo') or '')
+    if v.get('resumo'): print(v['resumo'])
+    print(git('diff','--stat','%s...origin/%s'%(o['commit'],rm)).stdout.strip());return 0
 if __name__=='__main__':
   try: sys.exit(main(sys.argv[1:]) or 0)
   except Para as e: print('PAROU:',e);sys.exit(2)

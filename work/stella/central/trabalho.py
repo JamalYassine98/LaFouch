@@ -1,0 +1,165 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# O PEDIDO "TRABALHO" — AS SESSÕES MORAM NA NUVEM E SÃO POTENCIADAS PELO PC (work/esbocos/sessoes-potenciadas/ESBOCO.md, aprovado 08/12;
+# Fila 140 partes 1 e 2). O olho–nuvem (a conversa que o dono vê) pede: `tools/status.py pede-pc <PAPEL> "<tarefa>"` → um arquivo
+# docs/status/pc/<id>.json no main. O plantão do PC (que já roda sempre) olha o main a cada OLHA_SEG, e cada pedido novo vira o olho–PC:
+# o Claude Code do plano SEM janela (`claude -p`), com o modelo do peso (escada.modelo_sessao: o simples não gasta o Opus), numa pasta só
+# daquele papel (~/.stella/sessoes/<papel>), num ramo novo pc/<papel>/<id> a partir do commit pedido. O andamento e o resultado vão NO
+# PRÓPRIO RAMO (docs/status/pc/resultados/<id>.json + .log): a sessão lê, confere e só ela junta no main.
+# OS CUIDADOS (esboço §Os cuidados): sem janela ninguém aprova um comando — o que ele pode fazer é uma lista (PODE); o resto (push, gh,
+# firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
+# `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
+# o olho–PC nunca escreve no main. Um pedido por papel; no máximo MAX_JUNTOS ao mesmo tempo; TEMPO_MAX por pedido.
+import os, re, json, time, shutil, subprocess
+
+PAPEIS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'PLANTAS', 'IDEIAS', 'AJUDANTE')
+PASTA = 'docs/status/pc'
+SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
+OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 2, 60 * 60
+PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3:*)', 'Bash(node:*)', 'Bash(git status:*)', 'Bash(git diff:*)',
+        'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)']
+NUNCA = ['Bash(git push:*)', 'Bash(gh:*)', 'Bash(firebase:*)', 'Bash(gcloud:*)', 'Bash(curl:*)', 'Bash(wget:*)', 'Bash(rm -rf:*)', 'WebFetch']
+SEM_CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')
+ESTADOS_FIM = ('pronto', 'erro', 'parado')
+_ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
+_RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'info', 'pasta', 't', 'log'} (a ponte recarrega o código: o dicionário fica)
+
+
+def _agora(): return time.strftime('%Y-%m-%d %H:%M:%S')
+def _g(raiz, *a, **k): return subprocess.run(['git', '-C', raiz] + list(a), capture_output=True, text=True, **k)
+def ramo(p): return 'pc/%s/%s' % (p['papel'].lower(), p['id'])
+
+
+def valida(p):
+    """o pedido → ele mesmo, limpo; levanta ValueError com o motivo se pede algo fora do combinado."""
+    if not isinstance(p, dict): raise ValueError('pedido que não é um objeto')
+    pid, papel, tarefa, commit = str(p.get('id') or ''), str(p.get('papel') or '').upper(), str(p.get('tarefa') or '').strip(), str(p.get('commit') or '')
+    if not _ID.match(pid): raise ValueError('id inválido')
+    if papel not in PAPEIS: raise ValueError('papel desconhecido: %s' % papel)
+    if not tarefa or len(tarefa) > 8000: raise ValueError('a tarefa precisa de 1 a 8000 letras')
+    if not re.fullmatch(r'[0-9a-f]{7,40}', commit): raise ValueError('commit inválido (precisa do hash do main)')
+    m = str(p.get('modelo') or '').lower()
+    if m and m not in ('haiku', 'sonnet', 'opus'): raise ValueError('modelo desconhecido: %s' % m)
+    return dict(p, id=pid, papel=papel, tarefa=tarefa, commit=commit, modelo=m or None)
+
+
+def pedidos(raiz):
+    """os pedidos que estão no main (o canal é o mesmo dos recados)."""
+    _g(raiz, 'fetch', '-q', 'origin', 'main', '+refs/heads/pc/*:refs/remotes/origin/pc/*')
+    L = []
+    for f in _g(raiz, 'ls-tree', '--name-only', 'origin/main', PASTA + '/').stdout.split():
+        if not f.endswith('.json'): continue
+        try: L.append(json.loads(_g(raiz, 'show', 'origin/main:' + f).stdout))
+        except ValueError: continue
+    return L
+
+
+def resultado(raiz, p):
+    """o resultado que está no ramo do pedido (o que o olho–PC já contou), ou None."""
+    r = _g(raiz, 'show', 'origin/%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
+    try: return json.loads(r.stdout) if r.returncode == 0 else None
+    except ValueError: return None
+
+
+def modelo(p):
+    if p.get('modelo'): return p['modelo']
+    sys.path.insert(0, casa.cerebro()); import escada
+    return escada.modelo_sessao(p['tarefa'])[0]
+
+
+def instrucao(p):
+    return ('Você é o olho %s–PC do Argus (parte da Stella): o músculo da sessão %s, que mora na nuvem e conversa com o dono. Ela te '
+            'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto.\n\nO TRABALHO:\n%s\n\n'
+            'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe só nesta pasta e neste ramo (%s); faça os commits aqui; NUNCA '
+            'git push, chaves, o oficial, gh, firebase nem gcloud — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
+            'tools/status.py (a sessão da nuvem cuida do status). No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
+            '(arquivos), as provas que rodou e o resultado de cada uma, e o que precisa da sessão ou do dono.'
+            % (p['papel'], p['papel'], p['papel'].lower(), p['tarefa'], ramo(p)))
+
+
+def _conta(pasta, p, info, log=''):
+    """o andamento no ramo do pedido (a sessão lê pelo git): grava, commita e empurra SÓ o ramo pc/… (nunca o main)."""
+    d = os.path.join(pasta, PASTA, 'resultados'); os.makedirs(d, exist_ok=True)
+    json.dump(info, open(os.path.join(d, p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if log: open(os.path.join(d, p['id'] + '.log'), 'w', encoding='utf-8').write(log[-60000:])
+    _g(pasta, 'add', '-A'); _g(pasta, '-c', 'user.name=Argus PC', '-c', 'user.email=argus-pc@lafouch', 'commit', '-qm',
+                               'olho %s–PC · %s · %s' % (p['papel'], p['id'], info['estado']))
+    return _g(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p)).returncode == 0
+
+
+def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
+    """o olho–PC começa o pedido: a pasta do papel no commit pedido, o ramo novo e o `claude -p` sem as chaves. Volta o estado."""
+    claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude')
+    pasta = os.path.join(pasta_sessoes, p['papel'].lower())
+    info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora()}
+    if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
+    _g(raiz, 'worktree', 'prune')
+    r = _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, p['commit'])
+    if r.returncode: raise ValueError('não montei o commit %s: %s' % (p['commit'][:12], r.stderr[-200:]))
+    if not claude:
+        info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
+        _conta(pasta, p, info); return 'erro'
+    m = modelo(p); info.update(modelo=m, estado='rodando')
+    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO, nunca os créditos da API
+    env.update(LF_GIT='0', LF_RAIZ=pasta)
+    log = open(os.path.join(pasta_sessoes, p['id'] + '.saida'), 'w', encoding='utf-8')
+    pr = subprocess.Popen([claude, '-p', instrucao(p), '--model', m, '--output-format', 'json', '--permission-mode', 'acceptEdits',
+                           '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
+                          cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+    _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': time.time(), 'log': log, 'p': p}
+    _conta(pasta, p, info); return 'rodando'
+
+
+def _fecha(pid, estado=None, motivo=None):
+    e = _RODANDO.pop(pid); e['log'].close(); info = e['info']
+    saida = open(e['log'].name, encoding='utf-8', errors='ignore').read()
+    try: j = json.loads(saida[saida.find('{'):saida.rfind('}') + 1])
+    except ValueError: j = {}
+    rc = e['proc'].poll()
+    info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
+                minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],
+                voltas=j.get('num_turns'), custo_plano_usd=j.get('total_cost_usd'))
+    if motivo: info['motivo'] = motivo
+    _conta(e['pasta'], e['p'], info, saida)
+    return info['estado']
+
+
+def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
+    pasta = os.path.join(pasta_sessoes, p['papel'].lower())
+    if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
+    _g(raiz, 'worktree', 'prune'); _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, 'origin/' + ramo(p))
+    _conta(pasta, p, dict(r, estado='erro', motivo='o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)', fim=_agora()))
+
+
+def para(pid, motivo='o dono mandou parar'):
+    e = _RODANDO.get(pid)
+    if not e: return False
+    e['proc'].kill()
+    try: e['proc'].wait(10)
+    except subprocess.TimeoutExpired: pass
+    _fecha(pid, 'parado', motivo); return True
+
+
+def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print):
+    """uma volta: fecha o que terminou, para o que o dono mandou parar (ou passou do tempo) e começa o que é novo. Nunca levanta erro."""
+    raiz = raiz or casa.raiz(); feitos = []
+    for pid, e in list(_RODANDO.items()):
+        if e['proc'].poll() is not None: feitos.append((pid, _fecha(pid)))
+        elif time.time() - e['t'] > TEMPO_MAX: para(pid, 'passou de %d min' % (TEMPO_MAX // 60)); feitos.append((pid, 'parado'))
+    try: L = pedidos(raiz)
+    except Exception as x: avisa('trabalho: não li os pedidos (%s)' % x); return feitos
+    for bruto in L:
+        try: p = valida(bruto)
+        except ValueError as x: avisa('trabalho: pedido recusado (%s): %s' % (bruto.get('id'), x)); continue
+        if bruto.get('para') and p['id'] in _RODANDO: para(p['id']); feitos.append((p['id'], 'parado')); continue
+        if p['id'] in _RODANDO: continue
+        r = resultado(raiz, p)
+        if r and r.get('estado') == 'rodando':   # ficou "rodando" de antes de o plantão religar: ninguém o acompanha mais — conta por quê
+            try: _orfao(raiz, p, r, pasta_sessoes); feitos.append((p['id'], 'erro'))
+            except Exception as x: avisa('trabalho %s: não marquei o órfão (%s)' % (p['id'], x))
+            continue
+        if r or bruto.get('para'): continue   # já começou (ou terminou) uma vez: nunca roda duas vezes o mesmo pedido
+        if len(_RODANDO) >= MAX_JUNTOS or any(e['p']['papel'] == p['papel'] for e in _RODANDO.values()): continue   # um por papel
+        try: feitos.append((p['id'], comeca(raiz, p, claude, pasta_sessoes)))
+        except Exception as x: avisa('trabalho %s não começou: %s' % (p['id'], x))
+    for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
+    return feitos

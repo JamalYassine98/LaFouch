@@ -70,6 +70,7 @@ Um pedido por vez por papel; papéis diferentes ao mesmo tempo (o PC aguenta; a 
 ## As partes (cada uma com prova e o ok do dono)
 1. PC: o pedido "trabalho" no plantão (como o estuda) + a pasta por papel + a lista do que pode. Prova: um pedido de mentira.
 2. ESBOCO: o `status.py pede-pc` e a leitura do resultado. Prova: a ESBOCO pede uma prova ao PC e responde no chat.
+   **1 e 2 ESCRITAS 08/12 (dono: "não dá para adiantar?"):** central/trabalho.py (o olho–PC: `claude -p` sem as chaves da API = o login do plano, o modelo do peso, a pasta do papel, o ramo pc/<papel>/<id>, o andamento no próprio ramo, o "para", o órfão, um por papel, no máximo 2 juntos, 60 min) ligado no laço do plantão a cada minuto; tools/status.py `pede-pc` · `pc <id>` · `para-pc <id>`. prova_trabalho 19/19 (de mentira); prova_plantao 124/124. FALTA no PC: o Claude Code no Ubuntu com o login do plano + religar o plantão + o 1º pedido de verdade.
 3. Todas as sessões passam a usar; sai a trava e os "olhos" colados à mão (o esboço antigo vai para work/obsoletos).
 4. Arrumar o app do Claude (o "desorganizado"): uma conversa por papel, com o nome; as velhas e as Fênix antigas arquivadas pelo dono.
 

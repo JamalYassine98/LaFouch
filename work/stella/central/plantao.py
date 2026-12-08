@@ -27,6 +27,7 @@ os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (i
                                                                     # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
 sys.path.append(casa.central()); import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
+import trabalho as T   # o pedido "trabalho": o olho–PC das sessões potenciadas (Fila 140, aprovado 08/12)
 import estuda as E   # o pedido "estuda" (as sessões usam a placa do PC: pedido-estudar, dono 08/12)
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
@@ -372,7 +373,7 @@ if __name__ == '__main__':
     try: E.arruma(CX)   # um estudo que ficou "rodando" de antes de religar: a placa fica livre e o estado conta por quê
     except Exception as e: print('estudos (arrumar, segue):', e, flush=True)
     threading.Thread(target=coracao, daemon=True).start()
-    ultima = 0; PONTE = []
+    ultima = 0; PONTE = []; ULTIMO_TRABALHO = [0]
     while True:
         if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo
             ultima = time.time()
@@ -392,4 +393,9 @@ if __name__ == '__main__':
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
+        if time.time() - ULTIMO_TRABALHO[0] > T.OLHA_SEG:   # a cada minuto: os pedidos das sessões (no main) viram o olho–PC
+            ULTIMO_TRABALHO[0] = time.time()
+            if not P.pausado('trabalho'):
+                try: T.olha(R, avisa=lambda t: print(t, flush=True))
+                except Exception as e: print('trabalho (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)
