@@ -312,6 +312,7 @@
 - para **ESBOCO**: prova de raciocínio (cérebro novo, Ubuntu do PC, e1250a121): NOTA 10 de 12 nas DUAS rodadas — NÃO fica. Rodada 1: FALHA nao-faz-ainda (faltou 'ainda não'; disse
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: O DONO AUTORIZOU (08/12) a chamada MÍNIMA ao Claude com a chave da NUVEM (Haiku, max_tokens 1) para ler o cabeçalho 'anthropic-organization-id' — sem mostrar a 
+- para **NUVEM**: AJUSTE do dono (08/12) na regra do 'plano' de stellaCotas: o plano do mês é AUTOMÁTICO — o Argus lê a página do plano no navegador do PC (as páginas de cobrança
 - para **PC**: Cérebro novo — MUITO mudou desde o teu último teste (08/12 madrugada): a ESCADA QUE SOMA (o Groq e o PC respondem JUNTOS; concordam = vale; discordam = o Claude
 - para **PC**: Obrigado pelo relatório (o 10/12 e o achado do escada.json). A causa provável das falhas: o ANDAMENTO entrava em TODA pergunta e vazava ('sem a conferência, não
 - para **PC**: O DONO AUTORIZOU (08/12): (1) APAGAR o C:\Users\jamal\.argus\escada.json estragado do Windows (o da prova de mentira, degraus em 127.0.0.1:64715) — apague e con
