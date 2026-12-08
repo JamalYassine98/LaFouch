@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço da escada inteligente | work/esbocos/escada-inteligente/ESBOCO.md |
 | PC | prova de raciocínio (com e sem Claude, --grava) + escola de voz (eSpeak NG, speechbrain, livro es, estudos) | work/stella/provas/prova_raciocinio.py |
 
 ## Fila
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 14:44 — ESBOCO: escada inteligente feita por dentro (9b1f20bac): rota de menor gasto, consulta só nos de baixo, subir sem recomeçar, conta por pergunta; prova 15/15; falta a prova no PC
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
 - 08/12 08:30 — NUVEM: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
@@ -362,4 +362,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 13:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 05:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
 - 07/12 04:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
-- 07/12 03:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba

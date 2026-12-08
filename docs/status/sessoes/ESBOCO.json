@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço da escada inteligente",
- "arquivos": [
-  "work/esbocos/escada-inteligente/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796741049.4047673,
+   "r": "escada inteligente feita por dentro (9b1f20bac): rota de menor gasto, consulta só nos de baixo, subir sem recomeçar, conta por pergunta; prova 15/15; falta a prova no PC"
+  },
   {
    "t": 1796710766.940403,
    "r": "Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga)."
@@ -40,10 +42,6 @@
   {
    "t": 1796566963.5792038,
    "r": "B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)"
-  },
-  {
-   "t": 1796565680.1060789,
-   "r": "retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final"
   }
  ],
  "leu": 1796740652.7514818
