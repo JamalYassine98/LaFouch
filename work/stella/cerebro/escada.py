@@ -219,7 +219,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
         elif _doente(d['nome']):
-            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(_SAUDE[d['nome']]['ate']))))
+            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(max((_SAUDE.get(d['nome']) or {}).get('ate', 0), _saude_le().get(d['nome'], 0))))))
         else:
             try:
                 txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso, b)

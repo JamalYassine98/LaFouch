@@ -189,6 +189,9 @@ def lista(fila, casos=None):
         if ant and resp and _norma(ant.get('resposta')) == _norma(resp):
             entra(c, 'repetiu', 'Respondi a mesma coisa duas vezes ("%s") — primeiro a "%s", depois a "%s". Por que o dono repetiu e o que eu não entendi?'
                   % (resp[:140], ant.get('pedido', '')[:120], pedido[:120]), 'dificil', 1)
+        for f in (c.get('estudar') or [])[:3]:   # PENSAR E CONFERIR = EXERCÍCIO (07/12): o fato que a conferência estranhou → o ESTUDO QUIETO
+            entra(c, 'estranho-%s' % abs(hash(str(f.get('diz')))) % 997, 'Eu disse "%s" (fonte: %s) ao responder "%s". De onde veio isso de verdade? '
+                  'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2)
         if any(n in resp.lower() for n in NAO_SEI):
             entra(c, 'nao_sei', 'Não soube responder "%s". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'
                   % pedido[:200], 'medio', 2)

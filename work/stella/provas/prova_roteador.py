@@ -11,6 +11,7 @@ class NuvemMentira:
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
 guarda.NUVEM = NuvemMentira(); escada._ARQ_ROT = tempfile.mkdtemp(); guarda._VISTO.clear()
+_T2 = tempfile.mkdtemp(); escada._saude_arq = lambda: os.path.join(_T2, 'saude.jsonl')   # a saúde dos degraus numa pasta de mentira
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 1, 10)
 CH = []; PAR = {'resposta': 'Faltam 8 telas, senhor.', 'certeza': 0.9, 'tipo': 'conta'}; CL = {'resposta': 'Faltam 9 telas, senhor.', 'certeza': 0.95, 'tipo': 'conta'}
 def falso(d, texto, imagens, prazo=None, _de_novo=False):

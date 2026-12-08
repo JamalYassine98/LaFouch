@@ -31,6 +31,7 @@ class S(http.server.BaseHTTPRequestHandler):
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), S); U = 'http://127.0.0.1:%d' % srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 import escada, pede_stella, cotas
+escada._saude_arq = lambda: os.path.join(CASA, 'saude.jsonl')   # a saúde dos degraus numa pasta de mentira
 escada.SORTE = lambda: 0.99   # a auditoria por amostra fica de fora destas provas (ela tem a prova dela: prova_roteador)
 CAD = cotas.CadernoMemoria(); cotas.usar(CAD)   # o caderno único das cotas (na nuvem de verdade; aqui em memória)
 cotas.poe_plano('max', 1, 20)   # o plano do mês (08/12): o Max traz os créditos do mês; reserva com teto de US$ 20

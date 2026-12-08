@@ -119,6 +119,31 @@ def _telas():
     except Exception: return []
 
 
+def _palavras(t):   # a regra única da conferência mora no cérebro da Stella (cerebro/confere.py)
+    sys.path.insert(0, casa.cerebro()); import confere; return confere.palavras(t)
+
+
+def sem_fonte(fatos, fontes, mensagem=''):
+    """PENSAR E CONFERIR = EXERCÍCIO (dono 07/12): os fatos que NÃO aparecem na fonte que ela disse. Um fato vale se a maior parte das
+    palavras dele está na fonte; 'conta' vale se as palavras saem da mensagem (a conta pode dar um número novo); regra e língua são
+    raciocínio (o estudo quieto confere). Nunca cala a resposta: o estranho vira CASO PARA ESTUDO."""
+    if not isinstance(fatos, list): return []
+    ruins = []
+    for f in fatos:
+        if not isinstance(f, dict) or not str(f.get('diz') or '').strip(): continue
+        fonte = str(f.get('fonte') or '').lower(); diz = _palavras(f.get('diz'))
+        if fonte in ('regra', 'lingua', 'língua', 'pessoas'): continue
+        if fonte == 'conta':
+            base = set(_palavras(mensagem)) | {w for v in fontes.values() for w in _palavras(v)}
+            if [w for w in diz if not w.isdigit() and w not in base]: ruins.append(f)
+            continue
+        txt = set(_palavras(fontes.get(fonte, '')))
+        if not txt: ruins.append(f); continue
+        conteudo = [w for w in diz if not w.isdigit()] or diz
+        if conteudo and sum(w in txt for w in conteudo) / len(conteudo) < 0.6: ruins.append(f)
+    return ruins
+
+
 def _mesma_resposta(a, b):
     """duas respostas da conversa CONCORDAM? (texto livre nunca sai igual): o mesmo toque (ou nenhum) e os mesmos números."""
     import re
@@ -148,7 +173,10 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'O ANDAMENTO do trabalho (para quando ele perguntar "falta muito?", "o que estão fazendo?"): %s. '
          'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
          'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '
-         'andamento · outro), por exemplo: '
+         'andamento · outro). PENSE ANTES (dono 07/12): ponha também "fatos", a lista do que você afirma, cada um com a FONTE de onde '
+         'tirou — [{"diz": "o botão Salvar não está na tela", "fonte": "tela"}]; fontes: tela · conversa · mensagem · ficha · conta (com os '
+         'números da mensagem) · regra (lógica ou o seu trabalho) · língua · pessoas (a gentileza). Não invente botão, número nem causa. '
+         'Por exemplo: '
          '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
@@ -167,4 +195,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     a = j.get('acao') if j else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
                                       or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
-    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho']}
+    # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
+    fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
+              'mensagem': mensagem or '', 'ficha': _ficha(mensagem)}
+    estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
+    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho'],
+            'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

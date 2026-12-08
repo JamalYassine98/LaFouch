@@ -39,10 +39,12 @@ def palavras(t):   # sem o plural ("ajuste" = "ajustes") e sem acento ("inventá
 
 
 # ── parte 1 · o diário de casos ─────────────────────────────────────────────────────────────────────────────────────────────────
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None):
-    """um pedido do dono e o que aconteceu. resultado = o que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app."""
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None):
+    """um pedido do dono e o que aconteceu. resultado = o que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app.
+    estranhos = o que a conferência não achou na fonte (pensar e conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
     c = {'id': '%s-%d' % (robo, int(time.time() * 1000)), 'robo': robo, 'em': em or time.strftime('%Y-%m-%dT%H:%M:%S'), 'pedido': (pedido or '')[:300],
          'tela': tela, 'resposta': (resposta or '')[:300], 'acao': acao, 'resultado': (resultado or '')[:200], 'veredito': None}
+    if estranhos: c['estudar'] = list(estranhos)[:6]
     _soma('casos.jsonl', c); return c['id']
 
 
