@@ -316,6 +316,7 @@
 - para **ESBOCO**: APP v668 (ramo app/atualiza-ao-vivo, 0047d68df): Hosting consertado pela NUVEM e GitHub fora do caminho no PC (zip em Node, pacotes em ~/LaFouch-pacotes). Prova
 - para **ESBOCO**: Escola no PC (08/12): pasta D:\Stella\escola-voz = /mnt/d/Stella/escola-voz; o endereço mora só em casa.pc_escola() (= ESTUDO_DADOS; na nuvem basta ESTUDO_DADOS
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: DONO 08/12 (regra A): o teto da reserva = o SALDO da conta da loja, lido pelo Argus no Console; o plano e o dia lidos no claude.ai. Pedido: liberar no firestore
 - para **PC**: DONO 08/12 AUTORIZOU: (1) instalar o eSpeak NG no Windows (o instalador oficial .msi do github.com/espeak-ng/espeak-ng/releases) e o speechbrain no python das v
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
