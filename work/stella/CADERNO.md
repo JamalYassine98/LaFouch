@@ -263,3 +263,4 @@ Vistos ao vivo em 05/12 11:24–11:43 (v653): (10) dentro da Stella não há com
 - 08/12 · A TRAVA (o dono corrigiu minha leitura): é por PAPEL — a mesma sessão não trabalha no PC e na nuvem ao mesmo tempo (conflito); o PC tem preferência; papéis diferentes trabalham em PARALELO (senão o PC vira uma fila gigante). Quem pega marca no status.
 - 08/12 · ESBOÇO "as sessões potenciadas pelo PC" (work/esbocos/sessoes-potenciadas/ESBOCO.md) — a mesma lógica dos robôs: a sessão mora na nuvem (o chat que o dono vê), o PC é o músculo por pedido (claude -p numa pasta por papel, ramo próprio; a sessão confere e junta); PC desligado = mais fraca mas continua. Substitui os 8 olhos colados à mão e a trava. Esperando o dono.
 - 08/12 · APROVADO: as sessões potenciadas pelo PC (o "ESBOÇO" acima). Parte 1 (PC) na Fila.
+- 08/12 · DONO (correção do aprovado): os 8 OLHOS são parte do ARGUS, que é parte da STELLA (olho – nuvem e olho – PC = o mesmo olho do Argus).

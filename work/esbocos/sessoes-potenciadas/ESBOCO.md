@@ -4,6 +4,8 @@ Pedido do dono (08/12): "Stella e os robôs moram na nuvem e são potenciados no
 SUBSTITUI (quando aprovado): os "8 olhos dentro de um Claude Code só" e a TRAVA de work/esbocos/argus-claude-code/ESBOCO.md (P2/P3).
 
 ## A regra (uma só, a mesma dos robôs)
+- QUEM SOMOS (dono 08/12): os 8 OLHOS são parte do ARGUS, que é parte da STELLA — o olho – nuvem e o olho – PC são o mesmo olho do Argus;
+  o que um olho faz, o Argus fez; o que o Argus faz, a Stella fez (a mesma memória, o mesmo cérebro, as mesmas regras).
 - A SESSÃO MORA NA NUVEM: é a conversa que o dono já vê no app do Claude — ESBOCO, APP, SITE, NUVEM, PC, PLANTAS, IDEIAS (uma por papel,
   sempre a mesma, com o nome dela). É ali que o dono fala, vê o andamento e recebe a resposta. A memória é a da Stella (caderno, status,
   mapa, índice) — a mesma para todos.
