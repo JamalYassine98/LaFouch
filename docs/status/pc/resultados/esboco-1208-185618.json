@@ -7,8 +7,15 @@
  "pedido_em": "2026-12-08 18:56:18",
  "comeco": "2026-12-08 15:56:25",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "saiu": 0,
+ "fim": "2026-12-08 15:57:25",
+ "minutos": 0.8,
+ "resumo": "A regra 1d manda: quando chegar \"Mesa aberta até HH:MM — <SESSÃO>, entre na mesa\", a sessão lê a chave no seu \"Cofre da Mesa — <SESSÃO>\", roda `python3 tools/mesa.py entra <SESSÃO> <chave>` e nunca grava a chave no projeto, no chat ou em arquivo; e só responde quem o dono chamou pelo nome (ou \"todos\") ou quem estava falando com ele.\n\n- **Fiz:** li o CLAUDE.md e `.claude/agents/esboco.md`. Não mudei nada.\n- **Arquivos alterados:** nenhum.\n- **Provas:** nenhuma rodada, pedido só de leitura.\n- **Precisa do dono ou da sessão:** nada.",
+ "voltas": 3,
+ "custo_usd": 0.00992844
 }
