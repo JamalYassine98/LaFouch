@@ -25,3 +25,7 @@ Trava: `work/stella/provas/prova_conversa_grupo.py`.
 Como fazer (jeito natural, um lugar só): o gesto e a citação moram no componente único da conversa (cvCria, opção `responde`), então
 toda conversa que ligar a opção ganha o mesmo jeito; a Reunião liga. A faixa da citação fica em cima da caixa e a lista abre o lugar dela
 (`.cvCitando`), nunca cobre a última mensagem. Movimento: `.25s var(--ease)` (a curva única). Fora: os balões nas câmeras (o reuFala) não arrastam nesta parte.
+
+## Para o futuro (dono 08/12 18:4x — "fica para o futuro", não é aprovação)
+- A regra de "para quem é" vai crescer até uma interação INTELIGENTE, como num grupo de WhatsApp (o ajuste de hoje, c97c5fff0 — a conversa volta depois de uma pergunta de lado —, é só um passo).
+- Responder arrastando (swipe) uma mensagem = só aquela sessão responde (já existe na parte B, `responde`); o dono vai detalhar mais.
