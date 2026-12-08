@@ -34,8 +34,9 @@ done
 gcloud run jobs deploy stella-mesa --image "$IMG" --region "$REG" --project "$P" --cpu 1 --memory 2Gi --task-timeout 8h \
     --max-retries 0 --set-env-vars "STELLA_RTDB=$RTDB" ${SEGREDOS:+--set-secrets "${SEGREDOS#,}"} \
     --service-account "$CONTA"   # o crachá da nuvem (stellaPasse onde:nuvem, na casa e no escritório), sem chave
-# só a imagem nova fica guardada (o grátis do Artifact Registry é 0,5 GB)
+# só a imagem nova fica guardada (o grátis do Artifact Registry é 0,5 GB). No Windows o gcloud termina cada linha com \r: sem tirar, a
+# etiqueta nunca batia e a imagem NOVA também era apagada (08/12: o trabalho da casa ficou sem imagem)
 T=${IMG##*:}
-gcloud artifacts docker images list "$REG-docker.pkg.dev/$P/stella/stella-mesa" --project "$P" --include-tags --format='value(version,tags)' | \
+gcloud artifacts docker images list "$REG-docker.pkg.dev/$P/stella/stella-mesa" --project "$P" --include-tags --format='value(version,tags)' | tr -d '\r' | \
   while read -r d tags; do case ",$tags," in *",$T,"*) ;; *) gcloud artifacts docker images delete -q "$REG-docker.pkg.dev/$P/stella/stella-mesa@$d" --project "$P" --delete-tags >/dev/null 2>&1 || true;; esac; done
 rm -rf "$CTX"; echo "PRONTO: $IMG"

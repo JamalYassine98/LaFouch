@@ -17,6 +17,7 @@ CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota som
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
 TRAB = os.environ.get('STELLA_TRABALHO', '/tmp/stella-mesa')
 _PASSE = {}
+METADATA_ID = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=%s&format=full'
 
 
 def respondido_ate(S, quem):
@@ -37,7 +38,8 @@ def passe(robo, projeto=None):
     projeto = projeto or casa.ESCRITORIO; k = (robo, projeto); PASSE = casa.porta_passe(projeto)
     t = _PASSE.get(k)
     if t and t['ate'] > time.time() + 120: return t['id']
-    r = urllib.request.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-account/identity?audience=%s&format=full' % PASSE,
+    # o endereço do Google é service-accounts/default/identity (08/12: era service-account/identity, que dá 404 — a nuvem nunca tinha crachá)
+    r = urllib.request.Request(METADATA_ID % PASSE,
                                headers={'Metadata-Flavor': 'Google'})
     prova = urllib.request.urlopen(r, timeout=10).read().decode()
     pede = lambda u, c: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(c).encode(), headers={'Content-Type': 'application/json'}), timeout=20))

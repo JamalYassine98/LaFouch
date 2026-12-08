@@ -80,4 +80,6 @@ class SN(ao_vivo.SalaNuvem):
 a = SN(True); a.chegou(vigia.SEM_PC); b = SN(False); b.chegou(vigia.SEM_PC)
 caso('chegou: com o "pensando…" → PATCH no mesmo documento (ARGUS-chegando), pensando=false', a.pedidos[-1][0] == 'PATCH' and 'mensagens/ARGUS-chegando' in a.pedidos[-1][1] and a.pedidos[-1][2]['fields']['pensando'] == {'booleanValue': False})
 caso('chegou: sem "pensando…" → uma fala comum (POST)', b.pedidos[-1][0] == 'POST' and b.pedidos[-1][1].endswith('/mensagens'))
+# TRAVA (08/12): o crachá da nuvem pede a prova no endereço CERTO do Google (o errado dava 404 e a nuvem nunca entrava)
+caso('o crachá da nuvem pede a prova em service-accounts/default/identity, com o e-mail (format=full)', lugar.METADATA_ID.startswith('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?') and 'format=full' in lugar.METADATA_ID)
 print('\n'.join(casos)); print('prova_mesa_nuvem: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
