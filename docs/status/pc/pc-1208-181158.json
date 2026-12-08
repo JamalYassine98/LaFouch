@@ -1,0 +1,9 @@
+{
+ "id": "pc-1208-181158",
+ "papel": "PC",
+ "tarefa": "URGENTE, com a mesa do dono ABERTA agora (sala no D:\\Stella\\central\\sala): o Argus da mesa (central/vigia.py, dentro do plantão) está em laço — 'vigia: entrou na sala' → 'sala: POST salas/<código>/mensagens → 403 Missing or insufficient permissions' → 'vigia: saiu da sala', a cada ~30 s, desde 15:09 (hora do PC), logo depois de 'código novo carregado sem religar: escada / ferramentas, pede_stella / trabalho'. O dono perguntou na mesa às 15:08 'Argus, quantas telas aprovadas tem o mapa?' e ficou sem resposta. Hipótese: o vigia e as mãos do ARGUS (o aparelho dele) entram com o MESMO crachá e um derruba o token do outro ('mãos: o aparelho de ARGUS saiu/entrou' logo antes de cada 403); a ESBOCO consegue falar na mesma sala. Também: antes disso a ponte ficou em 'mesa (retomar): muitos códigos errados' a cada 30 s (14:50–15:00), o que trancou a sala para todos por 10 min. Leia sala/vigia.log e ponte.log, ache a CAUSA (regra 12: raiz, sem remendo), conserte no código (work/stella/central e/ou robos/argus) num commit no teu ramo com uma prova, e diga no resumo o que era e o que mudou. Não mexa no app nem na nuvem.",
+ "commit": "1d648bee0c8745568ba0ea9be0174693c48493ff",
+ "quem": "PC",
+ "em": "2026-12-08 18:11:58",
+ "modelo": "sonnet"
+}
