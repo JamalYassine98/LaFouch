@@ -1,7 +1,13 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Hosting oficial+teste para app e APK (config, sem publicar no oficial)",
+ "arquivos": [
+  "firebase.json",
+  ".firebaserc",
+  "tools/hosting-montar.py",
+  ".gitignore",
+  "docs/PLANO-HOSPEDAGEM-20-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796711631.4654386,

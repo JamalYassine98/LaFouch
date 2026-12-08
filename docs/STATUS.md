@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| NUVEM | Hosting oficial+teste para app e APK (config, sem publicar no oficial) | firebase.json, .firebaserc, tools/hosting-montar.py, .gitignore, docs/PLANO-HOSPEDAGEM-20-11.md |
 
 ## Fila
 
