@@ -1,0 +1,20 @@
+# O ARGUS LÊ AS PÁGINAS — o "corpo" da Stella visto como o dono vê (ESBOCO 08/12; dono: "eu AMEI"; "ele vê LITERALMENTE tudo que precisa")
+Por dentro (a região CORPO da memória). Quem faz: o PC (o navegador do PC, onde o dono já está logado; PC protegido) + o cérebro (cotas).
+
+## O que ele lê (uma vez por dia, e quando o dono pedir) — SÓ LÊ, nunca toca em botão numa página de cobrança
+| página | o número que importa |
+|---|---|
+| Firebase / Google Cloud (Blaze) | os créditos de teste que restam (US$ 298,06 em 08/12) e até quando valem (31/01/2027) |
+| claude.ai — o plano | o plano (Max/Ultra), o dia em que renova, o uso da semana e das 5 h (só a página mostra) |
+| Console da Anthropic | o saldo da API (os créditos do plano + a recarga de US$ 10) e a organização |
+| Groq | quanto sobra hoje (a régua dele também vem em cada resposta) |
+| Google Flow | os créditos de vídeo que restam |
+| Cloudflare — o domínio | quando o domínio do site vence |
+
+## O que ele faz com isso
+- Escreve tudo no CORPO do cérebro (stellaCotas: o plano, os saldos, a hora da leitura, a fonte "página") — é a VERDADE do dia.
+- O TITAN compara com a conta da Stella e só chama o dono se não bater; avisa antes de vencer (o domínio, os créditos do Google em
+  31/01/2027, o plano) e quando algo muda ("o seu plano agora é Ultra, renova dia X").
+- PC DESLIGADO: vale a ÚLTIMA leitura + a CONTA da Stella (cada resposta do Claude soma o seu custo; o Groq dá a régua dele) — a conta
+  continua até a próxima leitura acertar tudo. O uso da semana do plano sem a página = não usa a sobra da semana (não chuta).
+- Não conseguiu ler (a página mudou, saiu do login): avisa "não consegui ler X", nunca inventa um número.
