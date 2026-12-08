@@ -55,7 +55,8 @@ Teste no ar → cérebro 18/18 + B2 + estudo → mesa terminada → desenho (car
 2. Cérebro: 5991664ea (botão + pelas palavras; alvo-ausente = ir pelo caminho; novo alvo-inexistente). --falso 19/19. A rodada real no
    PC NÃO rodou: Groq com a cota do dia fechada (vira 00:00 UTC). Lembrete agendado para 00:15 UTC (trig_01RBS4iDNp48xn8XgzMwx4Bv).
 3. Mesa: espera o 1.
-4. Desenho: work/esbocos/escritorio-b (montável + 4 fotos, Fila 142 "esboço pronto — esperando o dono", 3 perguntas A/B/C).
+4. Desenho: work/esbocos/escritorio-b v3 (respostas A/B/C do dono aplicadas; pílula neutra ao lado do nome; Pendências tela própria;
+   o vídeo do Argus consertado — video_argus.sh). Fila 142 "esperando o dono". Próxima parte: Iniciar laboratório / Aplicar no oficial (neutro).
 LIÇÃO (dono 08/12): imagem velha × texto da decisão → vale o texto; superado vai para work/obsoletos (regra 7) — os desenhos B foram.
 
 ## ABERTO, em ordem (antigo; ver a ordem acima)
