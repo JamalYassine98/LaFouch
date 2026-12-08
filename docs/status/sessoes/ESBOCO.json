@@ -1,6 +1,6 @@
 {
  "nome": "ESBOCO",
- "agora": "",
+ "agora": "renascida (fênix) — na mesa 532769, escutando; esperando o dono nas 3 perguntas do fim de 08/12",
  "arquivos": [],
  "ultimas": [
   {
@@ -44,13 +44,13 @@
    "r": "inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo)."
   }
  ],
- "leu": 1796756888.9700358,
+ "leu": 1796761842.2147362,
  "bateria": {
-  "C": 279256,
-  "B": 131510,
-  "N": 11.1,
-  "passos": 236,
-  "renascer": true,
-  "em": 1796758334.4356112
+  "C": 137689,
+  "B": 107244,
+  "N": 44.0,
+  "passos": 27,
+  "renascer": false,
+  "em": 1796761863.4409354
  }
 }
