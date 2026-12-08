@@ -97,4 +97,26 @@ caso('o caso da mãe vira 3+ itens: o ruim, a REPETIÇÃO e o "não possuo dados
 caso('o ruim e a repetição são difíceis e prioridade 1 (vão para o Claude)', all(x['dificuldade'] == 'dificil' and x['prioridade'] == 1 for x in F if x['de'].endswith((':ruim', ':repetiu'))))
 caso('a pergunta do estudo traz o pedido, a resposta e o que o dono disse', any('apresentar você para a minha mãe' in x['pergunta'] and 'Você não entendeu' in x['pergunta'] for x in F))
 caso('rodar a lista de novo não duplica', estudo.lista(F, MAE) == 0 and len(F) == 4)
+# P3 · estudar UM item: 3 respostas iguais, o trecho existe nas fontes, o exame da área não piora
+import aprende; aprende.PASTA = tempfile.mkdtemp(prefix='aprende_')
+IT = {'id': 'argus-x', 'area': 'argus', 'pergunta': 'o dono apresentou a mãe: o que fazer?', 'dificuldade': 'dificil'}
+FON = lambda it: ['Ficha do Argus: quando o dono apresenta alguém da família, cumprimente com educação e calor; não peça tela nem dados.']
+BOA = {'licao': 'Quando o dono apresentar alguém da família, cumprimente com calor, sem pedir tela nem dados.', 'trecho': 'quando o dono apresenta alguém da família, cumprimente com educação e calor', 'certeza': 0.9}
+NOTAS = iter([10 / 12, 12 / 12])
+r = estudo.faz(IT, 'claude', ('Haiku',), pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
+caso('a lição com fonte, 3 vezes igual e a prova melhorou (10 → 12): entra VALENDO', r['estado'] == 'feito' and any(l.get('estado') == 'provada' and 'família' in l['texto'] for l in aprende._le('licoes.jsonl')), r)
+caso('a lição guarda a FONTE (o trecho) e de qual item veio', any(l.get('fonte', '').startswith('quando o dono apresenta') and l.get('item') == 'argus-x' for l in aprende._le('licoes.jsonl')))
+DIF = iter([{'resposta': BOA}, {'resposta': dict(BOA, licao='Peça a tela correspondente.')}, {'resposta': BOA}])
+r = estudo.faz(dict(IT, id='argus-y'), 'groq', ('Groq',), pensa=lambda t: next(DIF), exame=lambda a: 1, fontes_=FON)
+caso('as 3 respostas não concordaram: não vira lição', r['estado'] == 'caiu' and 'concordaram' in r['onde_parou'])
+r = estudo.faz(dict(IT, id='argus-z'), 'pc', ('PC',), pensa=lambda t: {'resposta': dict(BOA, trecho='o senhor sempre quer ver a tela')}, exame=lambda a: 1, fontes_=FON)
+caso('o trecho citado NÃO está nas fontes (inventou): não vira lição', r['estado'] == 'caiu' and 'não está nas fontes' in r['onde_parou'])
+NOTAS = iter([12 / 12, 9 / 12])
+r = estudo.faz(dict(IT, id='argus-w'), 'claude', ('Haiku',), pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
+caso('a prova PIOROU (12 → 9): a lição sai e o item cai', r['estado'] == 'caiu' and not any(l.get('item') == 'argus-w' for l in aprende._le('licoes.jsonl')), r)
+r = estudo.faz(dict(IT, id='titan-1', area='titan'), 'groq', ('Groq',), pensa=lambda t: {'resposta': BOA}, exame=lambda a: None, fontes_=FON)
+caso('a área sem prova (Titan): a lição fica PENDENTE para o dono', r['estado'] == 'feito' and any(l.get('item') == 'titan-1' and l['estado'] == 'pendente' for l in aprende._le('licoes.jsonl')))
+caso('sem fonte de dentro nenhuma: nem pergunta (não inventa)', estudo.faz(IT, 'groq', ('Groq',), pensa=lambda t: 1 / 0, fontes_=lambda it: [])['estado'] == 'caiu')
+r = estudo.faz(dict(IT, id='argus-v'), 'groq', ('Groq',), pensa=lambda t: {'resposta': None, 'caminho': ['Groq: pulado (a cota de hoje acabou)']}, fontes_=FON)
+caso('a faixa não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

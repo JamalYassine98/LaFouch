@@ -191,3 +191,86 @@ def lista(fila, casos=None):
             entra(c, 'nao_sei', 'Não soube responder "%s". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'
                   % pedido[:200], 'medio', 2)
     return novos
+
+
+# ---- P3 · COMO ESTUDAR UM ITEM (o esboço §3; o dono 07/12: o estudo VALE SOZINHO, segurado pelas TRAVAS) ----------------------------------
+#   a) a pergunta do item · b) as FONTES de dentro (a casa: o índice da memória; o cérebro: as lições e os casos) · c) responde 3 VEZES
+#   pela faixa (os degraus dela) — só vale se as 3 concordarem e o trecho que ela cita EXISTE nas fontes (sem fonte não vira lição)
+#   · d) a LIÇÃO ("Quando …, …, porque …") · e) o EXAME: a prova da área antes × depois — piorou, a lição cai ('caiu'); igual ou melhor,
+#   entra VALENDO ('provada'); sem prova da área, fica PENDENTE para o dono (de manhã).
+VEZES = 3
+
+
+def fontes(item, n=6):
+    """os trechos de DENTRO que podem responder: a memória do projeto (o índice) e o que o cérebro já sabe da área."""
+    out = []
+    try:
+        sys.path.insert(0, casa.memoria()); import indice
+        for r in (indice.busca(item['pergunta'], n) or [])[:n]: out.append(str(r)[:600])
+    except Exception: pass
+    try:
+        import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'])
+        if t: out.append(t[:1200])
+    except Exception: pass
+    return out
+
+
+PERGUNTA_ESTUDO = ('Você é a Stella, o cérebro de seis robôs, estudando a área "%s". A pergunta do estudo: %s\n\nAS FONTES (só vale o que está '
+                   'nelas; copie o TRECHO que prova, palavra por palavra):\n%s\n\nResponda SÓ com JSON: {"licao": "uma regra curta (no máximo 30 '
+                   'palavras), concreta: o que fazer da próxima vez", "trecho": "o trecho das fontes que prova", "certeza": 0 a 1} — sem fonte que '
+                   'prove, {"licao": "", "trecho": "", "certeza": 0}.')
+
+
+def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
+
+
+def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
+    """estuda UM item na faixa (degraus = os dela). Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
+    import escada, aprende
+    F = (fontes_ or fontes)(item)
+    if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
+    texto = PERGUNTA_ESTUDO % (item['area'], item['pergunta'], '\n---\n'.join(F))
+    try: antes = cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0)
+    except IOError: antes = None
+    pen = pensa or (lambda t: escada.pensa(t, (), ordem=degraus, aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
+    R = []
+    for _ in range(VEZES):
+        r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
+        if not j: return {'estado': 'pulou', 'onde_parou': 'a faixa não respondeu (%s)' % ' | '.join((r or {}).get('caminho', [])[-2:]) if isinstance(r, dict) else ''}
+        R.append(j)
+    gasto = 0.0
+    if antes is not None:
+        try: gasto = max(cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - antes, 0.0)
+        except IOError: pass
+    licoes_ = {_normal(x.get('licao')) for x in R}
+    juntas = ' '.join(_normal(f) for f in F)
+    if len(licoes_) != 1 or not next(iter(licoes_)):   # as 3 não concordaram (ou não acharam fonte): não vira lição
+        return {'estado': 'caiu', 'onde_parou': 'as 3 respostas não concordaram', 'gasto_usd': gasto}
+    trecho = _normal(R[0].get('trecho'))
+    if not trecho or trecho not in juntas:              # o trecho citado não existe nas fontes: inventou
+        return {'estado': 'caiu', 'onde_parou': 'o trecho citado não está nas fontes', 'gasto_usd': gasto}
+    licao = R[0]['licao'].strip()[:300]
+    L = aprende._le('licoes.jsonl')
+    nova = {'robo': item['area'], 'texto': licao, 'de': 'stella', 'estado': 'pendente', 'fonte': R[0]['trecho'][:300], 'item': item['id'],
+            'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    ex = exame or exame_area
+    antes_n = ex(item['area'])
+    if antes_n is None:                                 # a área ainda não tem prova: fica pendente para o dono olhar de manhã
+        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': licao, 'onde_parou': 'pendente: a área sem prova', 'gasto_usd': gasto}
+    nova['estado'] = 'provada'; aprende._grava('licoes.jsonl', L + [nova])
+    depois_n = ex(item['area'])
+    if depois_n is None or depois_n < antes_n:           # piorou (ou a prova caiu no meio): a lição sai
+        aprende._grava('licoes.jsonl', [l for l in aprende._le('licoes.jsonl') if l is not nova and l.get('item') != item['id']])
+        return {'estado': 'caiu', 'onde_parou': 'a prova da área piorou (%s → %s)' % (antes_n, depois_n), 'gasto_usd': gasto}
+    return {'estado': 'feito', 'licao': licao, 'onde_parou': 'provada (%s → %s)' % (antes_n, depois_n), 'gasto_usd': gasto}
+
+
+def exame_area(area):
+    """a nota da prova da área (a prova de raciocínio — só existe a do Argus, e só roda com o cérebro de verdade: o PC ou a nuvem).
+    None = a área não tem prova ou não deu para rodar aqui."""
+    import subprocess
+    if not os.path.exists(os.path.join(casa.cerebro('prova'), area + '.json')): return None
+    try: s = subprocess.run([sys.executable, casa.provas('prova_raciocinio.py'), area], capture_output=True, text=True, timeout=900).stdout
+    except Exception: return None
+    m = re.search(r'NOTA: (\d+) de (\d+)', s)
+    return int(m.group(1)) / int(m.group(2)) if m else None
