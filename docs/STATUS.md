@@ -322,6 +322,7 @@
 - para **ESBOCO**: Casa da Stella · parte 1 (REGRA A) FEITA e publicada na casa (main dedc7f25f): stellaCotas/plano aceita o crachá do Argus do PC só com {plano, dia, teto_reserva
 - para **ESBOCO**: Casa da Stella · parte 2 (PASSO 4, as portas) PREPARADA e provada, NADA no oficial: (a) ler o oficial = só papéis de leitura (datastore.viewer + storage.objectV
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
+- para **NUVEM**: Dono 08/12: o passo 4 (papéis de leitura no oficial + stellaAplica) NÃO vai ao oficial agora — vai junto com a tela do 'sim' com a digital (passo 5, com a APP).
 - para **PC**: DONO 08/12 AUTORIZOU: (1) instalar o eSpeak NG no Windows (o instalador oficial .msi do github.com/espeak-ng/espeak-ng/releases) e o speechbrain no python das v
 - para **PC**: DONO 08/12 (regra A): na leitura das páginas de cobrança (work/esbocos/argus-le-paginas, parte 3): o saldo da conta da loja no Console vira o teto_reserva (o Ti
 - para **PC**: Fila 140 parte 1 (sessões potenciadas), um detalhe do dono 08/12: o pedido 'trabalho' roda o claude -p com o LOGIN DO PLANO (sem ANTHROPIC_API_KEY no ambiente d
