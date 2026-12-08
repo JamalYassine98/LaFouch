@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | conduzindo o projeto (cargo do dono 08/12): testes na mesa, o Argus mais esperto, o chat único e a reunião única no Teste | — |
+| ESBOCO | mesa: a conversa volta (pergunta de lado não rouba) | work/stella/central/quem.py, work/stella/provas/prova_conversa_grupo.py |
 
 ## Fila
 

@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "conduzindo o projeto (cargo do dono 08/12): testes na mesa, o Argus mais esperto, o chat único e a reunião única no Teste",
- "arquivos": [],
+ "agora": "mesa: a conversa volta (pergunta de lado não rouba)",
+ "arquivos": [
+  "work/stella/central/quem.py",
+  "work/stella/provas/prova_conversa_grupo.py"
+ ],
  "ultimas": [
   {
    "t": 1796741049.4047673,
@@ -44,5 +47,5 @@
    "r": "B8: imagem da mesa no ar com a conta stella-nuvem (crachá do Argus na nuvem)"
   }
  ],
- "leu": 1796741316.0688355
+ "leu": 1796755274.052129
 }
