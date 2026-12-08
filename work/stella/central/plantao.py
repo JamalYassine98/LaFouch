@@ -83,6 +83,9 @@ def prepara(commit):
     return d, c
 
 
+LEITURA = ('docs/status', 'docs/APP-MAPA.md', 'docs/MEMORIA-PROJETO.md', 'docs/FALTA-APROVAR-15-11.md', 'CLAUDE.md')
+
+
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
@@ -92,6 +95,9 @@ def atualiza_argus():
     REDE.clear(); REDE.update({'online': r['online'], 'atualizado': r['atualizado'], 'commit': r['commit'], 'motivo_rede': r['motivo']})
     if r['atualizado']:
         git('checkout', '-q', 'origin/main', '--', *[p for p, _ in M.PECAS])   # todas as peças do Argus (o kit/sim.py com as letras também)
+        # o que o Argus LÊ do projeto também chega fresco (mesa 08/12 20:13: ele respondeu com o andamento e a bateria de dias atrás,
+        # porque o docs/ do PC nunca era atualizado): o andamento das sessões, o mapa e a memória — só leitura, ninguém escreve aqui
+        git('checkout', '-q', 'origin/main', '--', *LEITURA)
     ferramentas()
     if open(eu, 'rb').read() != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
