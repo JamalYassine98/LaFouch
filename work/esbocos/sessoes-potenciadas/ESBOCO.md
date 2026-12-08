@@ -6,6 +6,9 @@ SUBSTITUI (quando aprovado): os "8 olhos dentro de um Claude Code só" e a TRAVA
 ## A regra (uma só, a mesma dos robôs)
 - QUEM SOMOS (dono 08/12): os 8 OLHOS são parte do ARGUS, que é parte da STELLA — o olho – nuvem e o olho – PC são o mesmo olho do Argus;
   o que um olho faz, o Argus fez; o que o Argus faz, a Stella fez (a mesma memória, o mesmo cérebro, as mesmas regras).
+- O CICLO (dono 08/12, ciclo.png): por serem parte do Argus, os olhos são parte da Stella — os olhos são a FERRAMENTA do Argus, MAS o que
+  aprendem (um conserto, uma causa, uma receita, o que o dono decidiu) VOLTA para a memória da Stella, e é essa MESMA memória que os olhos
+  leem para continuar o projeto (nascem sabendo, até a Fênix): cada trabalho deixa o próximo mais esperto (cérebro (h)).
 - A SESSÃO MORA NA NUVEM: é a conversa que o dono já vê no app do Claude — ESBOCO, APP, SITE, NUVEM, PC, PLANTAS, IDEIAS (uma por papel,
   sempre a mesma, com o nome dela). É ali que o dono fala, vê o andamento e recebe a resposta. A memória é a da Stella (caderno, status,
   mapa, índice) — a mesma para todos.
