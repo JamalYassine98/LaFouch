@@ -7,8 +7,15 @@
  "pedido_em": "2026-12-08 18:53:54",
  "comeco": "2026-12-08 15:54:20",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-08 15:55:21",
+ "minutos": 0.8,
+ "resumo": "**Regra 1f:** o PC é o músculo das sessões: trabalho pesado (provas longas, Android, builds, retratos, emulador, placa) vai ao PC como pedido, a sessão confere o ramo que o PC entregou e só ela junta no main.\n\nNão mudei nada. Só li o CLAUDE.md e o `.claude/agents/esboco.md`, e não rodei provas.\n\nPrecisa da sessão ou do dono: nada.",
+ "voltas": 3,
+ "custo_usd": 0.004922775
 }
