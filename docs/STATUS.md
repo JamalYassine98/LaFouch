@@ -85,6 +85,7 @@
 - **142-escritorio-cartao-b** — implementar (APP) — APROVADO 08/12 noite; UM pacote sobre a reunião única; provar no celular do dono na mesa + OK ESBOCO
 - **143-mesa-nova-a-ponteiro-no-lugar** — SUPERADO pela correção do dono 08/12 (ver a tela dele sem puxá-lo) — esboço novo a caminho
 - **144-reuniao-nova-casa-geladeira** — APROVADO 08/12 — Reunião nova (trabalhar sem puxar o dono) · implementar (APP), um pacote · falta o montável da ESBOCO (no PC)
+- **145-camera-construindo** — esboço pronto — esperando o dono
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
