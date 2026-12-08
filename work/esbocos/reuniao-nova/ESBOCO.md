@@ -83,3 +83,8 @@ C. O vídeo do PC (video.js + o Transmissor work/stella/central/video.py) sai �
    "aqui" das sessões) a ESBOCO/APP tira depois da implementação.
 D. Os dados: o cômodo SÓ LÊ (nada que a sessão faça lá é guardado) até o laboratório (a parte seguinte) dar a cópia.
 Não visto no celular do dono: tudo acima (simulador). No aparelho: medir a memória, conferir que o cômodo não pede biometria/push.
+
+## Respostas do dono (08/12 ~00:0x)
+- A (o aviso "venha ver" fica no topo até o dono tocar): SIM.
+- C (sai o vídeo das câmeras feito pelo PC; o cômodo ao vivo faz o papel): SIM.
+- B e D: o dono não entendeu — explicados de novo, esperando.
