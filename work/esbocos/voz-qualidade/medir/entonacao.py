@@ -64,9 +64,9 @@ def horas(a, sr=16000):
     from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
     if not _M:
         torch.set_num_threads(2); n = 'facebook/wav2vec2-xlsr-53-espeak-cv-ft'
-        _M['d'] = 'cuda' if torch.cuda.is_available() else 'cpu'   # a placa do PC quando há (o pedido 'estuda'); sem ela, o processador
-        print('ouvido de sons em', _M['d'], flush=True)
-        _M['p'] = Wav2Vec2Processor.from_pretrained(n); _M['m'] = Wav2Vec2ForCTC.from_pretrained(n).eval().to(_M['d'])
+        d = 'cuda' if torch.cuda.is_available() else 'cpu'   # a placa do PC quando há (o pedido 'estuda'); sem ela, o processador
+        p = Wav2Vec2Processor.from_pretrained(n)   # o tokenizador deste modelo precisa do espeak (phonemizer) instalado
+        _M.update(p=p, m=Wav2Vec2ForCTC.from_pretrained(n).eval().to(d), d=d); print('ouvido de sons em', d, flush=True)
     p, m = _M['p'], _M['m']
     with torch.no_grad(): ids = m(p(a, sampling_rate=sr, return_tensors='pt').input_values.to(_M['d'])).logits.argmax(-1)[0].tolist()
     passo = len(a) / sr / len(ids); out = []; antes = None
