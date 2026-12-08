@@ -6,7 +6,7 @@
 # Pode rodar de novo sem estragar nada (o que já existe é pulado). Nunca apaga dados.
 # O que faz:
 #  1) cria a conta "github-publica" (só publica funções e regras) e dá a ela só os papéis da publicação
-#  2) cria a "ponte" GitHub → Google que só aceita ESTE repositório no ramo main
+#  2) cria a "ponte" GitHub → Google que só aceita ESTE repositório no ramo main (no teste, também o app/atualiza-ao-vivo)
 #  só no teste: 3) conta "github-le" (só LÊ Firestore e Storage, para tools/relatorios.py)
 #               4) segredos de mentira (RESEND_KEY, GH_APP_ID, GH_APP_KEY, PIX_ROBO) — no teste nada sai para fora (functions/ambiente.js)
 #               5) liga os serviços que as funções usam e o que o primeiro build precisa
@@ -45,7 +45,7 @@ for R in roles/cloudfunctions.admin roles/run.admin roles/iam.serviceAccountUser
 # próprio projeto de teste, então a NUVEM roda este script pelo GitHub (configurar-teste.yml). Na loja real, nunca.
 if [ "$ONDE" = teste ]; then
   for R in roles/resourcemanager.projectIamAdmin roles/iam.serviceAccountAdmin roles/serviceusage.serviceUsageAdmin roles/secretmanager.admin \
-           roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin roles/firebase.admin; do papel "$SA" "$R"; done
+           roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin roles/firebase.admin roles/firebasehosting.admin; do papel "$SA" "$R"; done
 fi
 # só no TESTE (Fila 123, dono 03/12 19:45): a SALA do teste ao vivo some sozinha pelo campo 'vence' (TTL do Firestore)
 if [ "$ONDE" = teste ]; then
@@ -131,12 +131,25 @@ fi
 gcloud iam workload-identity-pools describe github --location=global >/dev/null 2>&1 \
   || gcloud iam workload-identity-pools create github --location=global --display-name="GitHub" >/dev/null
 echo "ok  ponte (pool) github"
-gcloud iam workload-identity-pools providers describe lafouch --location=global --workload-identity-pool=github >/dev/null 2>&1 \
-  || gcloud iam workload-identity-pools providers create-oidc lafouch --location=global --workload-identity-pool=github \
-       --issuer-uri="https://token.actions.githubusercontent.com" \
-       --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
-       --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/main'" >/dev/null
-echo "ok  ponte só para $REPO no ramo main"
+# quais ramos a ponte aceita (um lugar só). Loja real: só o main. Teste: também o ramo do app ao vivo (dono 08/12 noite, por escrito)
+RAMOS="main"
+[ "$ONDE" = teste ] && RAMOS="main app/atualiza-ao-vivo"
+REFS=""
+for R in $RAMOS; do REFS="${REFS:+$REFS || }assertion.ref=='refs/heads/$R'"; done
+CONDICAO="assertion.repository=='$REPO' && ($REFS)"
+if gcloud iam workload-identity-pools providers describe lafouch --location=global --workload-identity-pool=github >/dev/null 2>&1; then
+  # no teste a condição da ponte que já existe acompanha a lista acima; a da loja real não é tocada
+  if [ "$ONDE" = teste ]; then
+    tenta gcloud iam workload-identity-pools providers update-oidc lafouch --location=global --workload-identity-pool=github \
+      --attribute-condition="$CONDICAO" || { echo "ERRO ao ajustar a condição da ponte"; exit 1; }
+  fi
+else
+  gcloud iam workload-identity-pools providers create-oidc lafouch --location=global --workload-identity-pool=github \
+    --issuer-uri="https://token.actions.githubusercontent.com" \
+    --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
+    --attribute-condition="$CONDICAO" >/dev/null || { echo "ERRO ao criar a ponte"; exit 1; }
+fi
+echo "ok  ponte só para $REPO, ramos: $RAMOS"
 
 liga() {
   tenta gcloud iam service-accounts add-iam-policy-binding "$1@$P.iam.gserviceaccount.com" --role=roles/iam.workloadIdentityUser \
