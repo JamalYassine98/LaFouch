@@ -1,0 +1,9 @@
+{
+ "id": "ajudante-1208-183648",
+ "papel": "AJUDANTE",
+ "tarefa": "Prova de conta (dono 08/12): leia a regra 1f do CLAUDE.md e diga numa frase o que ela manda. Não mude nenhum arquivo.",
+ "commit": "b63bc4dfc0a30c41ccdd33416d178e6b7fd23d6d",
+ "quem": "AJUDANTE",
+ "em": "2026-12-08 18:36:48",
+ "modelo": "haiku"
+}
