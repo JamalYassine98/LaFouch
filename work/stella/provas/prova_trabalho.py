@@ -60,7 +60,10 @@ caso('as chaves da API NÃO foram ao claude (usa o login do plano, nunca os cré
 caso('o status.py dentro do olho roda sem git (LF_GIT=0: nunca escreve no main)', E['lf_git'] == '0')
 caso('o olho lê a memória viva da SUA sessão (FENIX-<PAPEL>.md): é a mesma sessão, só o lugar muda', 'FENIX-ESBOCO.md' in E['args'][1] and 'MESMA sessão' in E['args'][1])
 caso('o olho trabalhou na pasta só do papel', E['cwd'].endswith(os.path.join('sessoes', 'esboco')), E['cwd'])
-caso('a lista do que pode e do que nunca (git push recusado)', 'Bash(git push:*)' in E['args'][E['args'].index('--disallowedTools') + 1] and 'Edit' in E['args'][E['args'].index('--allowedTools') + 1])
+_P, _N = E['args'][E['args'].index('--allowedTools') + 1], E['args'][E['args'].index('--disallowedTools') + 1]
+caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publicar-app) — dono 08/12 noite', 'Bash(git push:*)' in _P and 'publicar-app.yml/dispatches' in _P and 'Edit' in _P)
+caso('o OFICIAL continua fechado: push forçado, promover-app, publicar-nuvem, APK, firebase e gcloud em NUNCA', all(x in _N for x in ('git push --force', 'git push -f', 'promover-app.yml', 'publicar-nuvem.yml', 'build-apk.yml', 'Bash(firebase:*)', 'Bash(gcloud:*)')))
+caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P for x in ('promover-app', 'publicar-nuvem', 'firebase', 'gcloud', 'build-apk')))
 g(RAIZ, 'fetch', '-q', 'origin')
 caso('o trabalho do olho está no ramo (o arquivo e o commit dele)', 'feito.txt' in g(RAIZ, 'ls-tree', '--name-only', 'origin/' + T.ramo(p)).stdout)
 caso('o main NÃO foi tocado pelo olho', 'feito.txt' not in g(RAIZ, 'ls-tree', '--name-only', 'origin/main').stdout)

@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # docs/status/pc/<id>.json no main. O plantão do PC (que já roda sempre) olha o main a cada OLHA_SEG, e cada pedido novo vira o olho–PC:
 # o Claude Code do plano SEM janela (`claude -p`), com o modelo do peso (escada.modelo_sessao: o simples não gasta o Opus), numa pasta só
 # daquele papel (~/.stella/sessoes/<papel>), num ramo novo pc/<papel>/<id> a partir do commit pedido. O andamento e o resultado vão NO
-# PRÓPRIO RAMO (docs/status/pc/resultados/<id>.json + .log): a sessão lê, confere e só ela junta no main.
+# PRÓPRIO RAMO (docs/status/pc/resultados/<id>.json + .log); o olho–PC É a sessão (dono 08/12 noite): faz e publica no Teste.
 # OS CUIDADOS (esboço §Os cuidados): sem janela ninguém aprova um comando — o que ele pode fazer é uma lista (PODE); o resto (push, gh,
 # firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
 # `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
@@ -15,9 +15,26 @@ PAPEIS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'PLANTAS', 'IDEIAS', 'AJUDANTE
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 2, 60 * 60
+# O OLHO–PC É A SESSÃO e PUBLICA NO TESTE (dono 08/12 noite, por escrito: "Autorizo mudar a lista do ajudante do PC: as sessões no PC
+# podem publicar no Teste (git push sem forçar e o robô publicar-app); o oficial continua fechado."). A lista antiga proibia todo push e
+# todo gh, e as versões pedidas paravam no PC ("sua regra tá quebrada"). O OFICIAL continua fechado: o robô dele (promover-app.yml), o
+# da nuvem (publicar-nuvem.yml, que publica também a loja real), o APK, o firebase/gcloud direto (o login do dono) e o push forçado ou
+# de apagar ficam em NUNCA — que vale mais que PODE.
 PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3:*)', 'Bash(node:*)', 'Bash(git status:*)', 'Bash(git diff:*)',
-        'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)']
-NUNCA = ['Bash(git push:*)', 'Bash(gh:*)', 'Bash(firebase:*)', 'Bash(gcloud:*)', 'Bash(curl:*)', 'Bash(wget:*)', 'Bash(rm -rf:*)', 'WebFetch']
+        'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)',
+        'Bash(git fetch:*)', 'Bash(git pull:*)', 'Bash(git merge:*)', 'Bash(git rebase:*)', 'Bash(git switch:*)', 'Bash(git checkout:*)',
+        'Bash(git branch:*)', 'Bash(git push:*)',
+        'Bash(gh api repos/JamalYassine98/LaFouch/actions/runs:*)', 'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/runs:*)',
+        'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches:*)']
+NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origin --force:*)', 'Bash(git push origin -f:*)',
+         'Bash(git push --force-with-lease:*)', 'Bash(git push origin --force-with-lease:*)',
+         'Bash(git push origin +:*)', 'Bash(git push --delete:*)', 'Bash(git push origin --delete:*)', 'Bash(git push origin :*)',
+         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/promover-app.yml:*)',
+         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml:*)',
+         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml:*)',
+         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-windows.yml:*)',
+         'Bash(gh api -X DELETE:*)', 'Bash(gh api -X PUT:*)', 'Bash(gh api -X PATCH:*)',
+         'Bash(firebase:*)', 'Bash(gcloud:*)', 'Bash(curl:*)', 'Bash(wget:*)', 'Bash(rm -rf:*)', 'WebFetch']
 SEM_CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
@@ -190,8 +207,11 @@ def instrucao(p):
             'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto; e, se existir, '
             'work/esbocos/FENIX-%s.md — a memória viva da SUA sessão (quem você é, o cargo que o dono deu, o feito e o aberto): você e ela '
             'são a MESMA sessão (dono 08/12), só o lugar muda.\n\nO TRABALHO:\n%s\n\n'
-            'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe só nesta pasta e no ramo dela (o plantão o envia como %s); faça os commits aqui; NUNCA '
-            'git push, chaves, o oficial, gh, firebase nem gcloud — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
+            'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você É a '
+            'sessão: faça o trabalho inteiro do papel, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
+            'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'
+            'dispatches -f ref=<ramo>). NUNCA o OFICIAL (promover-app, publicar-nuvem, Hosting oficial, APK), push forçado, chaves, firebase '
+            'nem gcloud direto — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
             'tools/status.py (a sessão da nuvem cuida do status). No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
             '(arquivos), as provas que rodou e o resultado de cada uma, e o que precisa da sessão ou do dono.'
             % (p['papel'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa'], ramo(p)))
