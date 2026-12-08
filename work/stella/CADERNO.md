@@ -1,8 +1,9 @@
 # Caderno da Stella
 
 Um documento só, sempre a última versão (regra 7). Reorganizado em 05/12 17:4x e atualizado em 07/12 noite (os de antes estão nos ramos
-backup-2026-12-05-antes-caderno e backup-2026-12-07-antes-caderno); o histórico de cada decisão está na MEMORIA-PROJETO. Desenho para o dono: artefato
-"Colmeia Stella: o sistema que aprende" (https://claude.ai/artifact/Ci3ZTSFxDEPFdkYpcig2v1).
+backup-2026-12-05-antes-caderno e backup-2026-12-07-antes-caderno); o histórico de cada decisão está na MEMORIA-PROJETO. **O DESENHO DE REFERÊNCIA (dono 08/12: "é um desenho que pode ser útil para nós"): O CIRCUITO DA STELLA** —
+work/esbocos/sessoes-potenciadas/circuito.png (a fonte: circuito_gera.py, com as fontes de cada ligação). Mudou o sistema → muda o
+circuito no mesmo passo (um lugar só). O desenho antigo "Colmeia Stella" (https://claude.ai/artifact/Ci3ZTSFxDEPFdkYpcig2v1) fica superado por ele.
 
 **Onde estamos (07/12 noite):** quase tudo o que este caderno propunha em 05/12 JÁ ESTÁ IMPLEMENTADO no LaFouch Teste (dono 07/12:
 "bugado, mas está implementado") — a Mesa inteira, uma Stella só morando na nuvem, o cérebro com prova. Agora: **A ORDEM GRANDE** (§5):
