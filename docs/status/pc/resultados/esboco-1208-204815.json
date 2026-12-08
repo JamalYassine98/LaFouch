@@ -7,8 +7,10 @@
  "pedido_em": "2026-12-08 20:48:15",
  "comeco": "2026-12-08 17:49:14",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "motivo": "o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)",
+ "fim": "2026-12-08 17:52:09"
 }
