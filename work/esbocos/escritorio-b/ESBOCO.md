@@ -26,6 +26,10 @@ esboco_parado.jpg · esboco_trabalhando.jpg · esboco_pendencias.jpg · esboco_p
    "Agora × aprovado" (dono 08/12: "tira já"; o Argus vai mostrar o aprovado quando pedirem, e as fotos ficam em Pendências). A tela
    visitada termina ACIMA da faixa da conversa — a conversa nunca cobre o menu dela; o mesmo na câmera da Reunião (html.visita --cxAlt).
 8. SAEM: "Mesa de trabalho ›" (dono 08/12: "sai"), "31 toques · 1 aviso" da linha, "AO VIVO", "OLHO 1 · livre", o carrossel de 3.
+9. O VÍDEO DO ARGUS consertado pela causa (dono 08/12: "as animações dele toda bugada"; "o rosto tão para baixo"): o original tem
+   ~60% dos quadros REPETIDOS (congela 4 s e anda aos trancos), um salto num quadro só e a volta do laço pulando; e 16% vazio em cima.
+   Agora: só os quadros que andam, o movimento espalhado por igual (quadros intermediários de verdade), o laço fechado (fim = começo),
+   sem a faixa vazia (o rosto sobe) e no azul da tela. Receita: video_argus.sh. Lado a lado: esboco_video_argus.mp4 (24 s).
 Sem login/nuvem, a linha diz o porquê ("entre na nuvem em Ajustes para ver o Argus"), como hoje — nunca "em repouso" inventado.
 BOTÕES (dono 08/12: "seguindo a mesma temática, algo mais neutro"): na família da Stella, pílula e linhas em contorno neutro (a cor da
 linha e a letra apagada); o "Iniciar o laboratório"/"Aplicar no oficial" da parte seguinte nasce no MESMO neutro azul-noite, não vinho.
