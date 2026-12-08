@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "renascida (fênix) — na mesa 532769, escutando; esperando o dono nas 3 perguntas do fim de 08/12",
- "arquivos": [],
+ "agora": "mesa nova parte (a): ponteiro preso ao lugar — esboço montável",
+ "arquivos": [
+  "work/esbocos/mesa-nova"
+ ],
  "ultimas": [
   {
    "t": 1796758334.4241643,
@@ -44,13 +46,13 @@
    "r": "inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo)."
   }
  ],
- "leu": 1796761842.2147362,
+ "leu": 1796768962.1858122,
  "bateria": {
-  "C": 137689,
-  "B": 107244,
-  "N": 44.0,
-  "passos": 27,
-  "renascer": false,
-  "em": 1796761863.4409354
+  "C": 173154,
+  "B": 95305,
+  "N": 15.3,
+  "passos": 52,
+  "renascer": true,
+  "em": 1796769114.0950367
  }
 }

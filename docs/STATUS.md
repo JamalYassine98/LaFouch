@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | renascida (fênix) — na mesa 532769, escutando; esperando o dono nas 3 perguntas do fim de 08/12 | — |
+| ESBOCO | mesa nova parte (a): ponteiro preso ao lugar — esboço montável | work/esbocos/mesa-nova |
 
 ## Fila
 
