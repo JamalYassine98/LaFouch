@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Reunião nova (a casa e a geladeira): esboço | work/esbocos/reuniao-nova |
 
 ## Fila
 

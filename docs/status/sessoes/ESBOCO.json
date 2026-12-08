@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Reunião nova (a casa e a geladeira): esboço",
+ "arquivos": [
+  "work/esbocos/reuniao-nova"
+ ],
  "ultimas": [
   {
    "t": 1796769532.2272527,
@@ -46,11 +48,13 @@
  ],
  "leu": 1796768962.1858122,
  "bateria": {
-  "C": 219729,
+  "C": 239127,
   "B": 95305,
-  "N": 9.6,
-  "passos": 119,
-  "renascer": true,
-  "em": 1796769532.2354891
+  "P": 173154,
+  "R": 926572,
+  "N": 140.4,
+  "passos": 143,
+  "renascer": false,
+  "em": 1796770082.1833684
  }
 }
