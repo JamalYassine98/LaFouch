@@ -126,7 +126,8 @@ if [ "$ONDE" = teste ]; then
   tenta gcloud iam service-accounts add-iam-policy-binding "$SA" --member="serviceAccount:$SA" --role=roles/iam.serviceAccountTokenCreator -q \
     && echo "ok  github-publica assina logins de prova (só no teste)" || { echo "ERRO na assinatura de prova"; FALHOU=1; }
 fi
-[ "$FALHOU" = 1 ] && { echo "ERRO: algum papel não foi dado. Mande a foto desta tela para a sessão NUVEM."; exit 1; }
+# um papel que faltou (ex.: o que só o dono dá no Cloud Shell) não impede o resto — a ponte e a ligação seguem; o erro é dito NO FIM
+# (08/12 noite: o papel da stella-nuvem, que já faltava, parava o script antes de a ponte do teste aceitar o ramo do app)
 
 gcloud iam workload-identity-pools describe github --location=global >/dev/null 2>&1 \
   || gcloud iam workload-identity-pools create github --location=global --display-name="GitHub" >/dev/null
@@ -159,5 +160,6 @@ liga() {
 }
 liga github-publica
 [ "$ONDE" = teste ] && liga github-le
+[ "$FALHOU" = 1 ] && { echo; echo "ERRO: algum papel não foi dado (veja o FALTA acima). Mande a foto desta tela para a sessão NUVEM."; exit 1; }
 echo
 echo "PRONTO. Avise a sessão NUVEM: 'configurei $ONDE, número $N'."
