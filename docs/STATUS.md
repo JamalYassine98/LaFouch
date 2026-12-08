@@ -276,7 +276,6 @@
 
 ## Recados esperando
 
-- para **APP\20261208-041122-NUVEM.md**: Hosting consertado (main 7d2a4788e): (1) CORS Access-Control-Allow-Origin * em tudo nos dois sites (+ sem cache em sessoes.json e esbocos/**). (2) hosting-monta
 - para **ESBOCO\20261206-195311-APP.md**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
 - para **ESBOCO\20261206-202544-PC.md**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
 - para **ESBOCO\20261206-202922-APP.md**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
