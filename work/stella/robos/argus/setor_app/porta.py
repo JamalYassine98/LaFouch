@@ -3,6 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 work/stella/robos/argus/setor_app/porta.py rapida     (a cada passo da implementadora: o que mudou + autoprova)
 #   python3 work/stella/robos/argus/setor_app/porta.py completa   (antes de publicar: tudo, e só ela dá o selo)
 #   python3 work/stella/robos/argus/setor_app/porta.py rapida --pedido <item da Fila> | --telas "Início, Peças"   (parte 2: as telas do pedido)
+#   python3 work/stella/robos/argus/setor_app/porta.py inteligente --pedido <item>   (parte 3: a completa só nessas telas → o selo inteligente)
 # Etapas: autoprova · lógica (tests/run.py) · retratos válidos · comparador · toques · medidor nos modos do app · tempo com a loja
 # cheia · mapa (lugar sem retrato) e código morto (completa) · segurança (provas da NUVEM) · selo.
 import os, re, sys, json, subprocess, time
@@ -38,7 +39,22 @@ def _r(res, chave, vazio=None):
     if x is None: return 'não conferido: o item não rodou (rodada pausada ou caiu — rode de novo, ela continua daqui)'
     return x['resultado'] if x.get('ok') else x.get('erro', 'não conferido')
 def roda(modo='rapida', so_telas=None, pedido=None):
-    completa = modo == 'completa'; RD = rodada.Rodada('app', modo); t0 = RD.t0   # a rodada: anota na hora, nunca cai no meio (motor/rodada.py)
+    inteligente = modo == 'inteligente'; sobre = None   # PARTE 3 (dono 08/12): a completa SÓ nas telas do pedido, com o selo inteligente
+    completa = modo in ('completa', 'inteligente'); RD = rodada.Rodada('app', modo); t0 = RD.t0   # a rodada: anota na hora, nunca cai no meio (motor/rodada.py)
+    if inteligente:
+        import mapa_telas
+        M = mapa_telas.le(); pedidas = pedido if isinstance(pedido, list) else escolha.telas_do_pedido(pedido or '')
+        lin, novos, build = escolha.mexidas(M['commit'], R) if M and M.get('commit') else ({}, [], [])
+        E = escolha.pelo_pedido(pedidas, M, lin, novos, build)
+        if not E['completa'] and M.get('commit') != selo.ultimo_completo('app'): E['completa'] = 'o mapa não é do último selo completo'
+        if E['completa']:   # a escolha manda a completa: vira a completa de verdade (o selo de sempre)
+            inteligente = False; modo = 'completa'
+            RD.etapa('a escolha pelo pedido (conferência inteligente, parte 3)', 'aviso', ['vira a COMPLETA: %s' % E['completa']])
+        else:
+            so_telas, sobre = E['telas'], M['commit']
+            RD.etapa('a escolha pelo pedido (conferência inteligente, parte 3)', 'aviso' if E['alem'] else 'ok',
+                     ['pedidas: %s' % ', '.join(pedidas), 'conferidas com a força da completa: %s' % ', '.join(E['telas']),
+                      'sobre o selo completo %s' % sobre[:9]] + (['mexeu além do pedido: %s' % ', '.join(E['alem'])] if E['alem'] else []))
     if pedido is not None and not completa:   # CONFERÊNCIA INTELIGENTE · PARTE 2 (dono 08/12): as telas vêm do PEDIDO; o mapa confere
         import mapa_telas
         M = mapa_telas.le(); pedidas = pedido if isinstance(pedido, list) else escolha.telas_do_pedido(pedido)
@@ -66,6 +82,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
             pasta = os.path.relpath(retrato.P_APP, R) if os.path.abspath(retrato.P_APP).startswith(R + os.sep) else None
             if completa:
                 FUNDO['logica'] = _fundo('logica', ['python3', 'tests/run.py'])
+            if completa and not inteligente:
                 jp = '/tmp/argus/fundo_app_passeio.json'
                 if os.path.exists(jp): os.remove(jp)
                 FUNDO['passeio'] = _fundo('passeio', [sys.executable, '-c', PASSEIO % (os.path.join(A, 'motor'), os.path.join(A, 'setor_app')), str(abrir.porta_hoje()), jp]) + (jp,)
@@ -107,7 +124,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
                     (difs if D else iguais).add((pl['id'], tm))
             RD.etapa('comparador (app × retrato)', 'FALHA' if it else 'ok', it)
             # 3a o MAPA das telas (conferência inteligente, parte 1 — dono 06/12 20:22): só na completa; só GRAVA (nunca FALHA)
-            if completa:
+            if completa and not inteligente:
                 import mapa_telas
                 r = F([(['mapa', pl['id']], 'itens:mapa_da_tela', [pl['id']]) for pl in apr])
                 M = {pl['id']: dict(_r(r, ['mapa', pl['id']], {}), tela=pl['tela']) for pl in apr if isinstance(_r(r, ['mapa', pl['id']], None), dict)}
@@ -214,8 +231,8 @@ def roda(modo='rapida', so_telas=None, pedido=None):
                     elif ms > tempo.TOQUE_MS: it.append('%s: toque em "%s" levou %d ms (limite %d)' % (pl['tela'], nome[:30], ms, tempo.TOQUE_MS))
             RD.etapa('tempo com a loja cheia', 'FALHA' if it else 'ok', it + av_t)
             escolha.anota('app', com, apr, difs)   # o que quebrou nesta rodada vai na frente da próxima
-            # 7 mapa e código morto (completa)
-            if completa:
+            # 7 mapa e código morto (completa de verdade: o passeio é do app inteiro)
+            if completa and not inteligente:
                 X = _passeio_fim(*FUNDO['passeio'])   # B: o passeio correu em paralelo desde o começo
                 M = explorador.mapa(X['lugares'], retrato.P_APP); sem = [n for n, v in M.items() if v[1] != 'aprovada']
                 # os lugares que já existiam em 28/11 (passeio da FASE 1) e ficaram fora do mapa aprovado são aviso; lugar NOVO sem retrato é falha
@@ -226,7 +243,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
                 mor = explorador.morto(X['cobertura'])
                 import limpeza; limpeza.guarda_cobertura({k[0] for k, v in X['cobertura'].items() if v > 0 and k[0] != '(anônima)'}, selo.commit('app'))   # o que RODOU neste commit (relógio de verdade): a FASE 2 da limpeza usa a do publicado
                 RD.etapa('código morto (para o dono ver; não trava)', 'aviso' if mor else 'ok', ['%d de %d funções nunca rodaram no passeio' % (len(mor), len(X['cobertura']))] + mor[:50])
-            else: RD.etapa('mapa, erros do passeio e código morto', 'não rodou', ['só na rodada completa'])
+            else: RD.etapa('mapa, erros do passeio e código morto', 'não rodou', ['só na rodada completa' + (' (a inteligente confere as telas do pedido)' if inteligente else '')])
             if completa:
                 # onde cada diferença com o retrato NASCEU (a primeira versão que já tinha a diferença)
                 it = []
@@ -272,6 +289,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
         RD.etapa('segurança (setor NUVEM%s)' % (': emulador do Firebase + funções' if completa else ': funções, aqui'), 'FALHA' if F else 'ok', F + AV)
     except SystemExit as e: RD.etapa('segurança (setor NUVEM)', 'FALHA', ['não rodou: %s' % e])
     if completa and apr and not pasta: RD.etapa('Android emulado', 'FALHA', ['não conferido: os retratos não estão no repositório'])
+    elif inteligente: RD.etapa('Android emulado', 'não rodou', ['só na completa de verdade (o Android confere o app inteiro)'])
     elif completa and apr:   # 9 o Android emulado (GitHub): a MESMA versão, no tamanho do celular do dono, letras de verdade, claro e escuro
         try:
             if 'android_erro' in FUNDO: raise SystemExit(FUNDO['android_erro'])
@@ -284,13 +302,14 @@ def roda(modo='rapida', so_telas=None, pedido=None):
             if r['tempo_aviso']: RD.etapa('Android: tempo com a loja cheia (só aviso — o emulador não é o celular do dono)', 'aviso', r['tempo_aviso'])
         except SystemExit as e: RD.etapa('Android emulado', 'FALHA', ['não rodou: %s' % e])
     RD.fecha_enfeites(); falhas = RD.falhas(); E = RD.E
-    res = {'setor': 'app', 'modo': modo, 'completa': completa, 'commit': selo.commit(), 'falhas': len(falhas), 'autoprova_ok': ok,
+    res = {'setor': 'app', 'modo': modo, 'completa': completa, 'inteligente': inteligente, 'sobre': sobre, 'telas': so_telas if inteligente else None,
+           'commit': selo.commit(), 'falhas': len(falhas), 'autoprova_ok': ok,
            'etapas': E, 'minutos': round((time.time() - t0) / 60, 1), 'resumo': '%d etapas, %d com falha' % (len(E), len(falhas))}
     s = selo.grava('app', res)
     res['selo'] = bool(s); res['data'] = time.strftime('%Y-%m-%d %H:%M')
     aovivo.selo('app', com, res)   # a Sala do Teste vê o fim da rodada (selo dado ou não)
     RD.grava(res)   # o resultado final no lugar do parcial
-    print('\n' + ('SELO DADO: ' + s['commit'][:9] if s else 'SEM SELO: %s' % ('rodada rápida não dá selo' if not completa else '%d etapa(s) com falha' % len(falhas))))
+    print('\n' + (('SELO INTELIGENTE DADO: %s (sobre %s)' % (s['commit'][:9], s['sobre'][:9]) if s.get('tipo') == 'inteligente' else 'SELO DADO: ' + s['commit'][:9]) if s else 'SEM SELO: %s' % ('rodada rápida não dá selo' if not completa else '%d etapa(s) com falha' % len(falhas))))
     return res
 if __name__ == '__main__':
     _ped = sys.argv[sys.argv.index('--pedido') + 1] if '--pedido' in sys.argv else None   # o item da Fila (a linha "Telas: …")

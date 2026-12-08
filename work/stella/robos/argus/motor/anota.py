@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, subprocess
 R = casa.raiz()
 QUEM = {'app': 'APP', 'site': 'SITE'}   # quem roda a porta de cada setor (CLAUDE.md 1b); LF_SESSAO troca
-LIMITE_MIN = {'rapida': 10, 'completa': 30}   # o portão demorado do dono (22/11: ~30 min); passou = aviso no resultado
+LIMITE_MIN = {'rapida': 10, 'completa': 30, 'inteligente': 30}   # o portão demorado do dono (22/11: ~30 min); passou = aviso no resultado
 def linha(res):
     """O estado curto (1ª linha do item) e a descrição (as etapas com falha, cada uma com o 1º item)."""
     s = 'SELO DADO' if res.get('selo') else ('SEM SELO' if res['completa'] else 'rápida')

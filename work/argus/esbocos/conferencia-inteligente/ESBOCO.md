@@ -16,7 +16,7 @@ dela, Ajustes 347, Câmbio 266, Clientes 189, Peças 30). Mexeu no núcleo = tod
    usam) = essas telas entram também e o Argus avisa "mexeu além do pedido: <telas>". Sempre junto: abertura, Início e navegação.
    Volta COMPLETA sozinha quando: não há selo completo antes · o item não diz as telas · arquivo novo ou fora do mapa ·
    build.js/index.html/sw.js de verdade (não só o número da versão) · as telas somam quase todas.
-3. O SELO INTELIGENTE: a rodada escolhida passa em TUDO que a completa faz nessas telas (autoprova, versão, tests/run.py, comparador,
+3. **[FEITA 08/12 — porta.py inteligente --pedido <item>; selo.py: o selo "inteligente" só sobre o ÚLTIMO SELO COMPLETO (selos/app-completo.json), o publicar diz qual; a inteligente não grava o mapa nem roda o passeio e o Android (do app inteiro); prova_selo_inteligente 13/13 com o mapa REAL de 3 telas. Falta a prova de ponta a ponta no PC: uma completa (o chão) e depois uma inteligente com um defeito plantado.]** O SELO INTELIGENTE: a rodada escolhida passa em TUDO que a completa faz nessas telas (autoprova, versão, tests/run.py, comparador,
    toques, medidor) → selo "inteligente sobre <commit do selo completo>". O selo.py aceita; publicar segue igual (regras 20/21).
    PROVA antes: defeito plantado numa tela → a inteligente escolhe essa tela e TRAVA; defeito no núcleo → escolhe todas; CSS de uma
    tela só → só ela.
