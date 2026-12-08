@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 17:10:58",
  "comeco": "2026-12-08 17:11:47",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.88,
+  "cinco_horas": 0.04,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 17:12:47",
+ "minutos": 0.8,
+ "resumo": "Só a **ESBOCO** precisa renascer; nenhuma outra sessão tem bateria medida, então para elas não dá para dizer se precisam.\n\nLi `docs/status/sessoes/*.json` (o mais novo, commit 55aed356c), `tools/bateria.py` e `work/esbocos/FENIX-*.md`. Não mudei nada e não fiz commit. Não rodei prova; só rodei `tools/bateria.py`, que aqui mede a conversa deste olho, não a de uma sessão.\n\n| Sessão | Último registro | Bateria |\n|---|---|---|\n| ESBOCO | 16:32 de hoje (há ~40 min) | relê 279k por passo (nasceu com 131k); renascer se paga em 11 passos → **renascer** |\n| PC | 13:03 | sem medida |\n| NUVEM | 11:35 | sem medida |\n| APP | 04:17 | sem medida |\n| SITE | 03/12 (parada por ordem do dono) | sem medida |\n| IDEIAS, RETRATOS | 30/11 | sem medida |\n\n- O `FENIX-ESBOCO.md` já está pronto. Segundo a própria ESBOCO, a tarefa \"Fênix — ESBOCO\" só começa com uma mensagem do dono (dizer \"fênix\" no chat dela).\n- As outras sessões ganham bateria na próxima vez que passarem por `status.py comeco/fim`.\n- \"Ativa\" aqui quer dizer só o último registro no status. Daqui não consigo ver as conversas da nuvem.\n\nPARA O DONO: Só a ESBOCO precisa renascer: ela relê 279 mil tokens por passo e renascer se paga em 11 passos; o FENIX-ESBOCO.md está pronto, basta você dizer \"fênix\" no chat dela. As outras (PC, NUVEM e APP ativas hoje; SITE, IDEIAS e RETRATOS paradas desde 30/11–03/12) ainda não têm bateria medida (fonte: docs/status/sessoes/*.json, commit 55aed356c).",
+ "voltas": 7,
+ "custo_usd": 0.49588139999999997
 }
