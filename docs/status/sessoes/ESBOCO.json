@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "cérebro: a escada que soma + não ser mente fechada + 2 casos na prova",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/cerebro/prova/argus.json",
-  "work/stella/provas/prova_raciocinio.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796710766.940403,
+   "r": "Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga)."
+  },
   {
    "t": 1796587678.405807,
    "r": "v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta"
@@ -43,10 +42,6 @@
   {
    "t": 1796565680.1060789,
    "r": "retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final"
-  },
-  {
-   "t": 1796564450.7687838,
-   "r": "Argus: 'sai para' antes de 'abre o menu' (Início › Stella); prova parte3b 2/2"
   }
  ],
  "leu": 1796709924.5128057

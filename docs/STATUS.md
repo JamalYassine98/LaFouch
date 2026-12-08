@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | cérebro: a escada que soma + não ser mente fechada + 2 casos na prova | work/stella/cerebro/escada.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/cerebro/prova/argus.json, work/stella/provas/prova_raciocinio.py |
 
 ## Fila
 
@@ -331,6 +330,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 06:19 — ESBOCO: Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga).
 - 08/12 05:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
 - 08/12 05:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
 - 07/12 22:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
@@ -355,4 +355,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 02:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780
 - 07/12 02:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
 - 07/12 02:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
-- 07/12 01:36 — APP: v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual
