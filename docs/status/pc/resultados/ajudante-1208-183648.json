@@ -1,0 +1,14 @@
+{
+ "id": "ajudante-1208-183648",
+ "papel": "AJUDANTE",
+ "quem": "AJUDANTE",
+ "commit": "b63bc4dfc0a30c41ccdd33416d178e6b7fd23d6d",
+ "ramo": "pc/ajudante/ajudante-1208-183648",
+ "pedido_em": "2026-12-08 18:36:48",
+ "comeco": "2026-12-08 15:37:01",
+ "modelo": "haiku",
+ "estado": "rodando",
+ "conta": "api",
+ "teto_hoje_usd": 24.82,
+ "gasto_hoje_usd": 0.41
+}
