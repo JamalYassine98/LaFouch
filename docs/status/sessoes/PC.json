@@ -1,10 +1,12 @@
 {
  "nome": "PC",
- "agora": "pull + plano nas cotas + prova de raciocinio 14 + causa do stella.pyw + sobra",
- "arquivos": [
-  "work/stella/provas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796712044.9179053,
+   "r": "pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)"
+  },
   {
    "t": 1796706653.128217,
    "r": "Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows"
@@ -40,10 +42,6 @@
   {
    "t": 1796659889.0718894,
    "r": "trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12"
-  },
-  {
-   "t": 1796657277.6475658,
-   "r": "prova de raciocínio do Argus rodada: nota 10/12 (recado à ESBOCO)"
   }
  ],
  "leu": 1796711272.1914644
