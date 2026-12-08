@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | endereço das atualizações e do APK no Firebase Hosting (por canal; ramo app/atualiza-ao-vivo) | src/nucleo/canal.js, src/97-atualiza.js, src/97-atualiza-apk.js, tools/canal.js, docs/APP-COMO-FUNCIONA.md, www/sw.js, docs/novidades.json |
 | NUVEM | Casa da Stella: backup, casa por dentro, cerebro para lafouch-stella, lista do passo 6 | work/stella/cerebro/guarda.py, work/stella/cerebro/cotas.py, work/stella/casa.py |
 
 ## Fila
@@ -327,6 +326,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 04:06 — APP: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
 - 08/12 03:45 — NUVEM: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
 - 08/12 03:40 — PC: pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)
 - 08/12 03:33 — NUVEM: ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou.
@@ -351,4 +351,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
 - 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
 - 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
-- 06/12 23:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780

@@ -1,16 +1,12 @@
 {
  "nome": "APP",
- "agora": "endereço das atualizações e do APK no Firebase Hosting (por canal; ramo app/atualiza-ao-vivo)",
- "arquivos": [
-  "src/nucleo/canal.js",
-  "src/97-atualiza.js",
-  "src/97-atualiza-apk.js",
-  "tools/canal.js",
-  "docs/APP-COMO-FUNCIONA.md",
-  "www/sw.js",
-  "docs/novidades.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796713591.5020428,
+   "r": "v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR"
+  },
   {
    "t": 1796616317.0271032,
    "r": "fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07"
@@ -46,10 +42,6 @@
   {
    "t": 1796609005.2666237,
    "r": "v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular"
-  },
-  {
-   "t": 1796607373.1732736,
-   "r": "v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual"
   }
  ],
  "leu": 1796712386.8774748
