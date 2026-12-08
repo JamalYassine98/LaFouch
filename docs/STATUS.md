@@ -316,6 +316,7 @@
 - para **ESBOCO\20261208-033343-NUVEM.md**: ESBOÇO pronto (Fila 30-casa-stella, esperando o dono): work/esbocos/casa-stella/ESBOCO.md — a casa da Stella (projeto só dela, porta oficial só leitura + pedido
 - para **ESBOCO\20261208-034027-PC.md**: PC 08/12: (1) main em dia; Ubuntu ~/lafouch com work/stella = main 7581f4df4 (só o CADERNO atrás; o plantão puxa). (2) poe_plano('max',12,10) RECUSADO 403: stel
 - para **ESBOCO\20261208-034527-NUVEM.md**: Resumo NUVEM 08/12: Hosting do oficial (lafouch-2f6bd.web.app) e do teste (lafouch-teste.web.app) configurado para o app + APK (alvo app, predeploy tools/hostin
+- para **ESBOCO\20261208-040612-APP.md**: Pedido de conferência (OK ESBOCO), APP v668 (5.76.10) no ramo app/atualiza-ao-vivo, 6e9460d29 — conserto POR DENTRO (regra 6b): NENHUMA tela muda. Só o endereço
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM\20261208-040607-APP.md**: Hosting x app (08/12, APP v668 no ramo app/atualiza-ao-vivo, 6e9460d29, nada publicado): faltam 2 coisas do teu lado antes de o teste ir para o Hosting. (1) COR
 - para **NUVEM\20261208-065058-ESBOCO.md**: Casa da Stella: decisões do dono (08/12) — nome lafouch-stella, opção B, R2 depois (pede cartão), mesma conta de cobrança nos 3 (conferido). PASSO 1 FEITO pelo 
