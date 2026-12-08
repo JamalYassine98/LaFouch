@@ -32,6 +32,7 @@ srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), S); U = 'http://127.0.0.
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 import escada, pede_stella, cotas
 CAD = cotas.CadernoMemoria(); cotas.usar(CAD)   # o caderno único das cotas (na nuvem de verdade; aqui em memória)
+cotas.poe_plano('max', 1, 20)   # o plano do mês (08/12): o Max traz os créditos do mês; reserva com teto de US$ 20
 c = escada.cfg()
 for d in c['degraus']: d['url'] = U
 c['vence'] = {'ANTHROPIC_API_KEY': (datetime.date.today() + datetime.timedelta(days=10)).isoformat()}
@@ -46,7 +47,7 @@ MODO['groq'] = ('defeito', 0.5); CHAMADAS.clear(); r = pede_stella.olha('x', PNG
 ok('sem a chave do Claude no computador: os degraus pagos são pulados', r['veredito'] == 'nao_sei' and CHAMADAS == ['pc', 'groq'] and 'sem a chave' in r['caminho'][2], ' | '.join(r['caminho']))
 os.environ['ANTHROPIC_API_KEY'] = 'sk-ant-mentira'; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('com a chave: sobe para o Haiku (o mais barato primeiro)', r['degrau'] == 'Haiku' and CHAMADAS[-1] == 'claude:claude-haiku-5-5', ' | '.join(r['caminho']))
-ok('o gasto do Claude é somado NO CADERNO ÚNICO pelo uso (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le('credito').get('claude_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
+ok('o gasto do Claude é somado NO CADERNO ÚNICO, nos créditos do mês do plano (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
 ok('nada de livro local no PC (um caderno só)', not os.path.exists(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json')))
 MODO['claude'] = ('nao_sei', 0.1); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('ninguém sabe: chega ao Opus e fica para o dono (nunca inventa)', r['veredito'] == 'nao_sei' and CHAMADAS[-1] == 'claude:claude-opus-5-5', ' | '.join(r['caminho']))
@@ -58,8 +59,8 @@ CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('depois de acabar: nem tenta os pagos (até recarregar)', all(not x.startswith('claude') for x in CHAMADAS), str(CHAMADAS))
 av = escada.avisos()
 ok('aviso: a chave do Claude vence em 10 dias', any('vence em 10 dia' in a for a in av), str(av))
-ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só)', any(k.startswith('cota-claude_usd-credito-100') and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
-cotas.abre('claude_usd')   # o dono recarregou e autorizou: o degrau abre de novo
+ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só)', any(k.startswith('cota-claude_mes_usd-') and k.endswith('-100') and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
+cotas.recarregou()   # o dono recarregou e autorizou: o degrau abre de novo
 fonte = open(casa.cerebro('escada.py')).read() + open(casa.robo('argus', 'motor', 'pede_stella.py')).read()
 ok('a IA nunca dá nem tira o selo (a escada não fala com o selo)', 'import selo' not in fonte and 'selo.grava' not in fonte)
 CAD.fora = True; MODO['sem_credito'] = False; MODO['claude'] = ('defeito', 0.9); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)

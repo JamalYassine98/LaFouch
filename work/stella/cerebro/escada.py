@@ -3,7 +3,8 @@
 # Quem pede manda a pergunta (com a identidade e o ofício dele) e diz o que conta como resposta certa; a escada sobe só quando o
 # degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
 #   PC (Ollama no PC do dono, qwen3-vl:8b, grátis) → Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
-# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis).
+# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
+# CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
 # As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY e ANTHROPIC_API_KEY; regra 22) — nunca no projeto. Os nomes dos modelos e
 # as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
@@ -34,9 +35,9 @@ def cfg():
     return c
 
 
-def _anota_gasto(d, uso):   # o gasto vai ao CADERNO ÚNICO na nuvem (cotas.py, aprovado 06/12 00:12) — sem livro local
+def _anota_gasto(d, uso, b):   # o gasto vai ao CADERNO ÚNICO na nuvem (cotas.py, aprovado 06/12 00:12), no bolso de onde saiu
     if not d.get('usd_mtok') or not uso: return
-    cotas.gastou('claude_usd', uso[0] / 1e6 * d['usd_mtok'][0] + uso[1] / 1e6 * d['usd_mtok'][1])
+    cotas.gastou_claude(uso[0] / 1e6 * d['usd_mtok'][0] + uso[1] / 1e6 * d['usd_mtok'][1], b)
 
 
 def avisos(hoje=None):
@@ -103,7 +104,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
             return ''.join(b.get('text', '') for b in r['content']), (r['usage']['input_tokens'], r['usage']['output_tokens'])
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors='ignore')[:300]
-        if 'credit balance' in corpo.lower(): cotas.fecha('claude_usd'); raise Pula('sem crédito')
+        if 'credit balance' in corpo.lower(): cotas.sem_credito(); raise Pula('sem crédito')
         if e.code == 429 and d['tipo'] == 'openai':
             # O DIA × O MINUTO (PC 06/12 23:10: uma recusa por excesso no MINUTO fechava o Groq o DIA inteiro — o Argus ficou só com o PC
             # com 3 pedidos gastos). Só o limite do DIA fecha o dia; o do minuto espera o tempo que o próprio Groq pede e tenta de novo.
@@ -166,25 +167,26 @@ def _acertou(nome): _SAUDE.pop(nome, None)
 # B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
 # o PC (com visão, em casa) é a reserva quando a cota acaba ou a internet cai — e continua o primeiro para OLHAR fotos.
 PENSAR = ('Groq', 'PC')
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None):
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
-    cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Sem crédito, os degraus
-    pagos são pulados até recarregar."""
+    cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Os degraus pagos gastam os créditos do mês
+    do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados."""
     c = cfg(); caminho = []; ultima = None
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
-        if d.get('usd_mtok') and not cotas.pode('claude_usd'):
-            caminho.append('%s: pulado (sem crédito ou sem o caderno das cotas)' % d['nome'])
+        b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
+        if d.get('usd_mtok') and not b:
+            caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
         elif _doente(d['nome']):
             caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(_SAUDE[d['nome']]['ate']))))
         else:
             try:
-                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso)
+                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso, b)
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}

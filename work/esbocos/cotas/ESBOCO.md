@@ -57,3 +57,14 @@ Max ou do Pro — é eficiência"; "para um conserto o Pro é suficiente; junto 
 5. DE QUEM É (dono 07/12 noite): "o Argus vai ser o PROGRAMADOR como as sessões, mas o CÉREBRO onde ele pega o plano do Claude, o Groq,
    o PC e as APIs é da STELLA". A escada, o plano do mês, os créditos, a reserva e as cotas moram no cérebro da Stella (cerebro/escada.py,
    cerebro/cotas.py) e valem para os 6 robôs; o Argus (e cada robô) só PEDE ao cérebro — nenhum robô tem chave, plano ou cota própria.
+
+## FEITO — O PLANO DO MÊS, parte 1 do cérebro novo (ESBOCO 08/12, dono: "vamos lá"; prova_cotas 31/31, prova_cerebro 41/41)
+cerebro/cotas.py: o PLANO é um dado só no caderno (página 'plano': plano sem/pro/max/ultra · dia em que renova · teto_reserva) —
+poe_plano()/plano() · PLANOS = os créditos de API por ciclo (Max US$ 100, Ultra US$ 200; Pro e sem plano 0 — support.claude.com 08/12;
+não passam de um ciclo para o outro) · sai o 'claude_usd' (US$ 10 pré-pago, página 'credito') e entram DOIS bolsos: claude_mes_usd
+(página 'ciclo-AAAA-MM-DD', do dia em que o plano renova) e claude_reserva_usd (mês, teto do dono) · bolso(quanto, emergencia) =
+'mes' → 'reserva' (só emergência; 1ª vez no mês = aviso) → None · os avisos do Claude são do TITAN (finanças) · sem_credito()/recarregou().
+cerebro/escada.py: pensa(..., emergencia=False) gasta do bolso certo; o 'credit balance' fecha os dois. O padrão continua ate='Groq'
+(regra 23): QUEM passa a usar o pago é a parte 2 (os degraus por pergunta).
+Falta: NUVEM (as regras de stellaCotas: os campos e as páginas novas, o 'plano' que só o dono escreve, a pendência do Titan escrita
+pelo crachá do cérebro) · o dono: o dia em que o Max renova, o teto da reserva e conferir se a chave do cofre é da organização ligada ao Max.

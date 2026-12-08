@@ -10,7 +10,7 @@ def falso(d, texto, imagens, prazo=None):
     chamadas.append(d['nome'])
     if d['nome'] == 'PC': return 'isto não é json', None
     return '{"resposta": "ok"}', None
-escada._pergunta_degrau = falso; escada._anota_gasto = lambda d, u: None; escada.cotas.pode = lambda k: True
+escada._pergunta_degrau = falso; escada._anota_gasto = lambda d, u, b: None; escada.cotas.pode = lambda k: True
 escada.cfg = lambda: {'degraus': [{'nome': 'PC', 'tipo': 'ollama'}, {'nome': 'Groq', 'tipo': 'openai'}]}
 for _ in range(3): escada.pensa('x', ate='Groq')
 ok('3 falhas seguidas do PC: ele foi perguntado 3 vezes', chamadas.count('PC') == 3, str(chamadas))
