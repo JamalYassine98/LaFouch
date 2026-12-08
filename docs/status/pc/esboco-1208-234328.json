@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1208-234328",
+ "papel": "ESBOCO",
+ "tarefa": "Você é a ESBOCO (no PC). Ajuste o MONTÁVEL da Fila 144 (work/esbocos/reuniao-nova/mudanca.patch, o teu de esboco-1208-225911, já no main) com as respostas do dono (ESBOCO.md §'Respostas do dono'): A = o aviso 'venha ver' fica até ele tocar (já é assim, confirme); C = sai o vídeo do PC (já saiu, confirme); B = cada cômodo tira a PRÓPRIA foto de prova, sem chamar o dono (o mesmo jeito do Argus: a ordem 'foto' da sessão fotografa o cômodo DELA, não a tela do dono; diga no ESBOCO.md como fica fiel à tela do celular e o que precisa ser conferido no aparelho); D = o cômodo GUARDA de verdade nos dados do Teste (sai o 'só lê'), e o vocabulário fechado ganha 'ponto' (marca o estado dos dados antes do teste), 'desfaz' (volta ao ponto) e 'refaz' (repete o que foi feito desde o ponto), quantas vezes precisar — um lugar só, sem tela nova; diga o que entra no ponto (localStorage + IndexedDB do app; e a nuvem de teste? se a sincronização estiver ligada, proponha como o ponto não briga com ela) e escreva na NUVEM.md se a nuvem precisar de algo. Atualize prova_comodos.py (foto do cômodo sem mexer na tela do dono; ponto → mudança → desfaz = igual ao ponto; refaz = igual ao depois; 3 vezes seguidas) e as fotos do montável. Regras 10–12; não mexa em src/ www/ functions/ firestore.rules do projeto (só no patch). Commit no teu ramo; resumo: o que mudou, as provas, o que falta ver no celular.",
+ "commit": "93d0655edda2e30a329987f716083d826f7021d2",
+ "quem": "ESBOCO",
+ "em": "2026-12-08 23:43:28",
+ "modelo": "opus"
+}
