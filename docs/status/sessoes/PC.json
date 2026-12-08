@@ -1,12 +1,12 @@
 {
  "nome": "PC",
- "agora": "escola de voz na placa: pasta D:\\Stella\\escola-voz (casa.py), scripts medir lendo a casa, prova estuda",
- "arquivos": [
-  "work/stella/casa.py",
-  "work/stella/central/estuda.py",
-  "work/esbocos/voz-qualidade/medir"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796714646.0570235,
+   "r": "escola de voz em D:\\Stella\\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono"
+  },
   {
    "t": 1796712044.9179053,
    "r": "pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)"
@@ -42,10 +42,6 @@
   {
    "t": 1796660097.9188206,
    "r": "correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC"
-  },
-  {
-   "t": 1796659889.0718894,
-   "r": "trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12"
   }
  ],
  "leu": 1796713804.9112287

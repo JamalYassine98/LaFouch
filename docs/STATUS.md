@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | esboço da conferência inteligente do Argus (o selo) | work/esbocos/conferencia-inteligente |
-| PC | escola de voz na placa: pasta D:\Stella\escola-voz (casa.py), scripts medir lendo a casa, prova estuda | work/stella/casa.py, work/stella/central/estuda.py, work/esbocos/voz-qualidade/medir |
 
 ## Fila
 
@@ -325,6 +324,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 04:24 — PC: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
 - 08/12 04:17 — APP: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
 - 08/12 04:11 — NUVEM: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
 - 08/12 04:06 — APP: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
@@ -341,7 +341,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 13:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
 - 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
 - 07/12 13:14 — PC: correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC
-- 07/12 13:11 — PC: trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12
 - 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
 - 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
