@@ -1,0 +1,23 @@
+/* ESBOÇO 08/12 — o CHAT ÚNICO: só o que não existe hoje. O resto é o CSS real da conversa (.cvz, .tvPainel, .tvCx, .cvUlt).
+   Mesmas cores em todo lugar: sai o azul próprio da Stella (html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}). */
+#tvConversa,#msConversa,#saConversa{display:none!important}
+#pxRosto{position:fixed;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);padding:0;left:16px;transition:box-shadow .25s ease,opacity .25s ease}
+#pxRosto img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#pxRosto i{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg);display:none}
+#pxRosto.nova i{display:block}
+#pxRosto.ouve{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-fg) 45%,transparent),0 0 24px var(--accent-fg)}
+#pxRosto[hidden]{display:none}
+#pxAviso{position:fixed;left:16px;right:16px;z-index:9990;display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);transform:translateY(-140%);opacity:0;transition:transform .25s ease,opacity .25s ease}
+#pxAviso.on{transform:none;opacity:1}
+#pxAviso img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+#pxAviso p{margin:0;font-size:15px;line-height:1.4;color:var(--fg)} #pxAviso small{display:block;font-size:12px;color:var(--mute)}
+.pxFichas{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
+.pxFichas button{flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 4px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--fg);font-size:14px}
+.pxFichas button.on{background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel));border-color:var(--accent-fg)}
+.pxFichas button.so{padding:0 16px}
+.pxFichas img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+#pxChat .tvPainel,#pxChat .tvFundo{transition:transform .25s ease,opacity .25s ease}
+#pxChat.ouvindo .cvMic{color:var(--accent-fg)}
+#pxChat.ouvindo .cvCampo{box-shadow:0 0 0 2px var(--accent-fg)}
+#pxDedo{position:fixed;z-index:99999;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none;transform:scale(.6);opacity:0;transition:transform .25s ease,opacity .25s ease}
+#pxDedo.on{transform:scale(1);opacity:1}

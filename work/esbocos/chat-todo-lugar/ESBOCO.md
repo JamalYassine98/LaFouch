@@ -16,3 +16,11 @@ PROPOSTA (desenho por cima do app real, com as classes reais da conversa — .cv
 5–6. Reunião e Stella: a caixa presa continua (já reserva o lugar dela embaixo), mas é a MESMA conversa; o rosto do topo não repete.
 Montável (mudanca.patch) quando chegar a vez da mesa nova na Fila (ordem grande: depois da voz e do cérebro).
 Fotos: fotos_hoje.py (serve a base na 8891) e fotos_prop.py.
+
+## VÍDEO (dono 08/12: "me dá um vídeo… tecnicamente deveria ser um ÚNICO chat, mesmas cores, mesmo tudo, sem chat duplicado")
+esboco_chat.mp4 (47 s, legendado) — video_chat.py + chat_unico.js/.css, por cima do app real (base 0236a38f9).
+- UM componente e UMA conversa (#pxChat) para o app inteiro: as mesmas mensagens atravessam Peças → Vender → Reunião → Stella.
+- Saem as três de hoje: tvConversa ("Fale com o Claude"), msConversa ("Fale com a Stella…"), saConversa ("Fale com o Argus…").
+- Mesmas cores: sai o azul próprio da Stella (style.css: html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}); o rosa de ação em tudo.
+- Fechada: o rosto no topo (telas de trabalho) · presa embaixo (Reunião, Stella) — o MESMO chat, só o lugar de descanso muda.
+- Você embaixo (escrevendo ou falando: a própria caixa do chat, o microfone aceso); o robô em cima (o aviso desce e some).
