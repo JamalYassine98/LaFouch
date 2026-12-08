@@ -61,3 +61,22 @@ def aceita(novo, antigo, fatos=None):
     a, n = prova(antigo, fatos), prova(novo, fatos)
     perdeu = [k for k, v in a.items() if v and not n.get(k)]
     return not perdeu, perdeu
+
+
+# (h) AS SESSÕES SÃO PARTE DA MEMÓRIA: antes de uma Fênix renascer (ou de reescrever o "onde estamos"), a sessão confere o que escreveu:
+#   python3 work/stella/memoria/camadas.py prova work/stella/CADERNO.md work/esbocos/FENIX-<SESSÃO>.md   → os fatos que FALTAM (nenhum = ok)
+# e a lição que a sessão aprendeu (um conserto, uma causa, uma receita) entra no cérebro como as dos robôs, na ÁREA dela:
+#   python3 work/stella/memoria/camadas.py licao <área: app|site|nuvem|pc|esboco|argus|…> "<a lição>" "<a fonte: arquivo, commit, linha>"
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['prova']:
+        t = ''.join(open(os.path.join(casa.raiz(), f), encoding='utf-8').read() for f in a[1:])
+        falta = [k for k, v in prova(t).items() if not v]
+        print('a memória guarda todos os fatos da prova' if not falta else 'FALTAM: ' + ', '.join(falta)); sys.exit(1 if falta else 0)
+    if a[:1] == ['licao'] and len(a) >= 4:
+        import time
+        sys.path.insert(0, casa.cerebro()); import aprende
+        aprende._grava('licoes.jsonl', aprende._le('licoes.jsonl') + [{'robo': a[1], 'texto': a[2][:300], 'fonte': a[3][:300], 'de': 'sessão',
+                       'estado': 'pendente', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+        print('lição guardada (pendente até a prova da área ou o dono): %s' % a[2][:120]); sys.exit(0)
+    print(__doc__ or 'uso: camadas.py prova <arquivos…> | licao <área> "<lição>" "<fonte>"')

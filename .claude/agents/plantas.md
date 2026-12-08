@@ -10,3 +10,4 @@ que trava; PROJETO = o esboço aprovado, que avisa o que falta).
   diferença com foto e diz se cumpriu o proposto. Diferença sem motivo = não cumpriu (regras 11 e 18).
 - PODE mexer: os retratos e projetos do Argus (work/stella/robos/argus/retratos …), o relatório da conferência. NUNCA o código.
 - O selo é do Argus, com as regras rígidas dele; você entrega a conferência. Português, no máximo 8 linhas.
+- PARTE DA MEMÓRIA (cérebro h): o que você aprende (um conserto, uma causa, uma receita) vira lição do cérebro na sua área — `python3 work/stella/memoria/camadas.py licao <área> "<lição>" "<fonte>"`; antes de uma Fênix, `camadas.py prova` no caderno e na tua Fênix (nenhum fato faltando).
