@@ -255,3 +255,4 @@ Vistos ao vivo em 05/12 11:24–11:43 (v653): (10) dentro da Stella não há com
   1 do Semp, 49 sem robô certo) · a limpeza inteira vira caso do caderno.
 
 - 08/12 · DUAS CONTAS ANTHROPIC (dono): o PLANO fica na conta pessoal (Max agora, Ultra depois; créditos US$ 100 ligados à "Jamal's Individual Org" pessoal; chave stella-plano, vence 15/12/2027) = ANTHROPIC_API_KEY / cofre stella-anthropic. A RESERVA (US$ 10, emergência) fica na conta da loja = ANTHROPIC_RESERVA_API_KEY / cofre stella-anthropic-reserva (vence 03/12/2027). A chave segue o bolso (escada.chave_do_bolso); sem saldo fecha só a conta que recusou. Prova: provas/prova_duas_contas.py 7/7.
+- 08/12 · IDEIA DO DONO (via ESBOCO): A CASA DA STELLA = um projeto Google só dela, com duas portas (oficial pela barra + digital; laboratório livre). Esboço pedido à NUVEM; a mudança junto com a ponte oficial→Stella. Por que: o teste volta a ser só laboratório; o oficial sem robô em obra; as chaves ficam onde ela mora.
