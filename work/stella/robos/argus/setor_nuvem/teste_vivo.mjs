@@ -75,7 +75,7 @@ const camPronta = async () => { await salaPronta('ligada')(); await env.withSecu
 const CHEG = (f) => doc(f, 'salas', '123456', 'mensagens', 'ARGUS-chegando');
 const chegandoDe = (R) => async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', R + '-chegando'), { de: 'claude', sessao: R, texto: '', pensando: true, em: new Date().toISOString() })); };
 const chegando = async () => { await salaPronta('ligada')(); await env.withSecurityRulesDisabled((c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: new Date().toISOString() })); };
-const livro = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 3600, claude_usd: 1 }));
+const livro = () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 3600, claude_mes_usd: 1 }));
 // GRAVADOR: relatório (nome <uid>_<hora>_<n>) e caso do Argus
 const REL = (n) => 'aparelho1_' + Math.floor(Date.now() / 3600000) + '_' + n;
 const rel = (o) => Object.assign({ canal: 'teste', v: 'v655', tela: 'Vendas', acao: 'Salvar', erro: 'TypeError: x', ts: serverTimestamp() }, o);
@@ -227,18 +227,32 @@ const CASOS = [
   ['fs', 'aparelho', 'o celular cria o "pensando…" do Argus', false, salaPronta('ligada'), (c) => setDoc(CHEG(c.firestore()), { de: 'claude', sessao: 'ARGUS', texto: '', pensando: true, em: 'x' })],
   // TRAVA DAS COTAS: o livro único stellaCotas/<AAAA-MM> — os crachás somam (só cresce), o dono lê
   ['fs', 'argus na nuvem', 'o Argus da nuvem soma no livro do mês', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: increment(3600), cloudrun_gib_s: increment(7200), cloudrun_vcpu_s_fechado: false }, { merge: true })],
-  ['fs', 'argus no PC', 'o Argus do PC soma no mesmo livro', true, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(0.12) })],
+  ['fs', 'argus no PC', 'o Argus do PC soma no mesmo livro', true, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_mes_usd: increment(0.12) })],
   ['fs', 'semp no PC', 'outro robô soma no livro do dia', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12-06'), { cloudbuild_min: increment(1.5) }, { merge: true })],
   ['fs', 'argus no PC', 'fechar o degrau (<cota>_fechado)', true, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s_fechado: true })],
   ['fs', 'argus no PC', 'a página estado guarda o tamanho de agora (pode baixar)', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'estado'), { imagens_gb: 0.4 })), (c) => updateDoc(doc(c.firestore(), 'stellaCotas', 'estado'), { imagens_gb: 0.2 })],
-  ['fs', 'argus no PC', 'a página do crédito', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'credito'), { claude_usd: increment(0.05) }, { merge: true })],
+  ['fs', 'argus no PC', 'o ciclo do plano soma os créditos do mês (08/12)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'ciclo-2026-11-12'), { claude_mes_usd: increment(0.05) }, { merge: true })],
+  ['fs', 'argus no PC', 'a reserva e o estudo somam no livro (08/12)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12-08'), { claude_reserva_usd: increment(0.5), estudo_claude_usd: increment(0.2), claude_reserva_usd_fechado: false }, { merge: true })],
+  ['fs', 'argus no PC', 'TRAVA: a página velha do crédito (saiu em 08/12)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'credito'), { claude_mes_usd: increment(0.05) }, { merge: true })],
+  ['fs', 'argus no PC', 'TRAVA: o campo velho claude_usd (saiu em 08/12)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12-08'), { claude_usd: increment(0.05) }, { merge: true })],
+  // o PLANO DO MÊS (08/12): só o dono escreve; os robôs leem
+  ['fs', 'dono do teste', 'o dono anota o plano (Max, renova dia 12, reserva US$ 20)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })],
+  ['fs', 'dono do teste', 'o dono troca para Ultra', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })), (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'ultra', dia: 12, teto_reserva: 20 })],
+  ['fs', 'argus no PC', 'o robô lê o plano', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })), (c) => getDoc(doc(c.firestore(), 'stellaCotas', 'plano'))],
+  ['fs', 'argus no PC', 'TRAVA: o robô escreve o plano (o dinheiro é do dono)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'ultra', dia: 12, teto_reserva: 999 })],
+  ['fs', 'argus no PC', 'TRAVA: o robô aumenta o teto da reserva', false, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })), (c) => updateDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { teto_reserva: 999 })],
+  ['fs', 'dono do teste', 'TRAVA: plano inventado', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'gold', dia: 12, teto_reserva: 20 })],
+  ['fs', 'dono do teste', 'TRAVA: dia 32', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 32, teto_reserva: 20 })],
+  ['fs', 'dono do teste', 'TRAVA: teto negativo', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: -1 })],
+  ['fs', 'dono do teste', 'TRAVA: campo a mais no plano', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20, cartao: 'x' })],
+  ['fs', 'cliente', 'TRAVA: cliente escreve o plano', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'ultra', dia: 12, teto_reserva: 20 })],
   ['fs', 'argus no PC', 'fechado em texto', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s_fechado: 'sim' })],
   ['fs', 'argus no PC', 'diminuir o que já foi gasto', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { cloudrun_vcpu_s: 10 })],
   ['fs', 'argus no PC', 'campo que não é da tabela', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { gpu_s: increment(1) })],
-  ['fs', 'argus no PC', 'valor em texto', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: '0,12' })],
-  ['fs', 'argus no PC', 'período fora do formato', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'dezembro'), { claude_usd: 1 })],
-  ['fs', 'argus vencido', 'crachá vencido soma', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(1) })],
-  ['fs', 'cliente', 'cliente soma no livro', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_usd: increment(1) })],
+  ['fs', 'argus no PC', 'valor em texto', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_mes_usd: '0,12' })],
+  ['fs', 'argus no PC', 'período fora do formato', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'dezembro'), { claude_mes_usd: 1 })],
+  ['fs', 'argus vencido', 'crachá vencido soma', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_mes_usd: increment(1) })],
+  ['fs', 'cliente', 'cliente soma no livro', false, livro, (c) => updateDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), { claude_mes_usd: increment(1) })],
   ['fs', 'argus no PC', 'apagar o livro', false, livro, (c) => deleteDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   ['fs', 'cliente', 'cliente lê o livro', false, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
   ['fs', 'dono do teste', 'o dono lê o livro', true, livro, (c) => getDoc(doc(c.firestore(), 'stellaCotas', '2026-12'))],
@@ -261,6 +275,13 @@ const CASOS = [
   ['fs', 'argus no PC', 'o Argus põe um caso nas pendências', true, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), pend())],
   ['fs', 'argus no PC', 'o Argus substitui o caso (as vezes sobem)', true, pendPronta, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), pend({ vezes: '15' }))],
   ['fs', 'argus no PC', 'aviso de cota (só robo, titulo, sub, grave, em)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'cota-cloudrun-2026-12-80'), { robo: 'argus', titulo: 'Cota do Argus na nuvem em 80% do mês', sub: '192 mil de 240 mil. Renova dia 1.', grave: false, em: serverTimestamp() })],
+  // as pendências do CÉREBRO (08/12): 'cota-*' e as do Titan são escritas por qualquer crachá, com o robô da TABELA
+  ['fs', 'argus no PC', 'o cérebro (crachá do Argus) avisa no nome do Titan (cota do Claude)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'cota-claude_mes_usd-ciclo-2026-11-12-80'), { robo: 'titan', titulo: 'Créditos do mês do Claude em 80%', sub: 'Renova dia 12.', grave: false, em: serverTimestamp() })],
+  ['fs', 'argus na nuvem', 'o cérebro na nuvem: titan-confere', true, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'titan-confere-2026-50'), { robo: 'titan', titulo: 'Conferir o gasto do Claude', grave: false, em: serverTimestamp() })],
+  ['fs', 'argus no PC', 'TRAVA: aviso do cérebro com robô inventado', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'titan-sobra-2026-12'), { robo: 'hal', titulo: 'x', grave: false, em: serverTimestamp() })],
+  ['fs', 'argus no PC', 'TRAVA: troca o dono de um aviso do Titan', false, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'titan-sobra-2026-12'), { robo: 'titan', titulo: 'x', grave: false, em: Timestamp.now() })), (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'titan-sobra-2026-12'), { robo: 'argus', titulo: 'x', grave: false, em: serverTimestamp() })],
+  ['fs', 'argus no PC', 'TRAVA: pendência comum no nome do Titan (só as do cérebro)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-titan'), pend({ robo: 'titan' }))],
+  ['fs', 'argus vencido', 'TRAVA: crachá vencido avisa como Titan', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'cota-x-80'), { robo: 'titan', titulo: 'x', grave: false, em: serverTimestamp() })],
   ['fs', 'semp no PC', 'outro robô substitui a pendência do Argus', false, pendPronta, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'caso-venda'), pend({ robo: 'semp' }))],
   ['fs', 'argus no PC', 'pendência no nome de outro robô', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ robo: 'semp' }))],
   ['fs', 'argus no PC', 'pendência com a hora dele (não a do servidor)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaPendencias', 'x'), pend({ em: Timestamp.fromMillis(Date.now() - 60e3) }))],

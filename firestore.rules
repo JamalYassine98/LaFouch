@@ -192,12 +192,12 @@ service cloud.firestore {
     }
     match /stellaAprendizado/{d} {
       allow read: if dono() || cracha();
-      allow create, update: if cracha() && d in ['casos', 'licoes'] && cerebro();
+      allow create, update: if cracha() && d in ['casos', 'licoes', 'estudo'] && cerebro();   // estudo = a fila do estudo (08/12)
       allow delete: if dono();
     }
     match /stellaMemoria/{r} {
       allow read: if dono() || cracha();
-      allow create, update: if cracha() && r in robos() && cerebro();
+      allow create, update: if cracha() && (r in robos() || r == 'atas') && cerebro();   // atas = as atas da reunião (cerebro/ata.py, 07/12)
       allow delete: if dono();
     }
     // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina

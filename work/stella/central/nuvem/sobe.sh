@@ -13,8 +13,8 @@ tar -C "$R" --exclude=__pycache__ --exclude=work/esbocos --exclude=saida --exclu
     --exclude='work/stella/robos/argus/projetos' --exclude='work/stella/robos/argus/provas' --exclude='work/stella/robos/argus/relatorios' \
     --exclude='work/stella/provas' --exclude='work/stella/ferramentas' -cf - work/stella work/kit | tar -C "$CTX" -xf -
 # o SABER DO PROJETO (UMA Stella, dono 07/12 05:07): o mesmo que o Argus do PC lê — o que o time faz (docs/STATUS.md), o mapa aprovado
-# (docs/APP-MAPA.md) e os caminhos das telas (só os .json dos retratos do app, ~1 MB; as fotos ficam fora). É o retrato da hora da montagem.
-tar -C "$R" -cf - docs/STATUS.md docs/APP-MAPA.md $(cd "$R" && ls work/stella/robos/argus/retratos/app/*.json) | tar -C "$CTX" -xf -
+# (docs/APP-MAPA.md), o andamento de cada sessão (docs/status/sessoes, 08/12) e os caminhos das telas (só os .json dos retratos do app, ~1 MB; as fotos ficam fora). É o retrato da hora da montagem.
+tar -C "$R" -cf - docs/STATUS.md docs/APP-MAPA.md docs/status/sessoes $(cd "$R" && ls work/stella/robos/argus/retratos/app/*.json) | tar -C "$CTX" -xf -
 cp "$R/work/stella/central/nuvem/Dockerfile" "$CTX/Dockerfile"
 gcloud builds submit "$CTX" --tag "$IMG" --project "$P"
 # as chaves dos cérebros (dono 07/12 05:04: "eu dei as chaves para a Stella da nuvem"): o trabalho lê do COFRE do teste (Secret Manager),

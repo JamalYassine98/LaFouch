@@ -90,7 +90,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   - `stellaEntrada`: o robô entrega; o dono lê.
   - `stellaPedidos`: o dono e as sessões pedem; o robô "para" lê e responde.
   - `stellaAvisos`: só o servidor escreve.
-  - O CÉREBRO DA STELLA (dono 07/12 04:47, "a Stella mora na nuvem"): `stellaAprendizado/{casos|licoes}` e `stellaMemoria/<robô>`, cada um
+  - O CÉREBRO DA STELLA (dono 07/12 04:47, "a Stella mora na nuvem"): `stellaAprendizado/{casos|licoes|estudo}` (estudo = a fila do estudo, 08/12) e `stellaMemoria/<robô>` (e `stellaMemoria/atas`, as atas da reunião, 07/12), cada um
     `{robo (quem gravou por último), linhas (uma linha JSON por linha, ≤ 900 mil letras)}`; qualquer crachá da Stella lê e grava (um cérebro
     só para os seis); o dono lê e apaga. Quem usa: work/stella/cerebro/guarda.py.
   - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde.
@@ -159,13 +159,15 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   da sala, sessão = o nome dele) troca o <ROBÔ>-chegando pela 1ª fala. Os seis robôs também são sessões da sala (sala.js SESSOES).
   Lógica em `functions/stellamesa.js`; prova `teste-stellamesa.js`. Apagar coisa velha no teste: publicar-nuvem com o_que=apagar e o alvo
   escrito (funcao:/trabalho:/imagem:), só com o sim do dono.
-- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'credito' ou 'estado' (as páginas do
+- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'ciclo-AAAA-MM-DD' (o ciclo do plano do Claude, 08/12) ou 'estado' (as páginas do
   work/stella/cerebro/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
   (menos na página 'estado', o tamanho de agora), e <cota>_fechado (sim/não). Só os crachás da Stella escrevem; o dono e os robôs leem;
-  ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês.
+  ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês. O PLANO DO MÊS (08/12): `stellaCotas/plano` = {plano:
+  sem|pro|max|ultra, dia: 1–31 (o dia em que renova), teto_reserva: US$ ≥ 0} — SÓ O DONO escreve (é dinheiro dele); os robôs leem.
 - PENDÊNCIAS DOS ROBÔS (06/12): `stellaPendencias/{id}` é o lugar único do que os robôs têm para o dono na Central: os avisos das cotas
   e os casos do gravador. Campos {robo, titulo ≤ 80, sub ≤ 200, grave, em = hora do servidor, e no caso: vezes, desde, ultimo, onde ≤ 120,
-  causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; o dono lê e apaga.
+  causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; as do CÉREBRO (`cota-*`, `titan-confere|sobra|diferenca-*`, 08/12)
+  qualquer crachá escreve com o robô da TABELA (o Titan fala das finanças), sem trocar o robô de uma que já existe. O dono lê e apaga.
 - GRAVADOR DE BORDO (aprovado 06/12 00:32; só teste): `relatorios/` aceita também o app OFICIAL (canal 'oficial', a mesma conta anônima
   técnica; a nuvem da loja não é tocada). Campos: tipo erro|travada|sync, registro (texto ≤ 30000: o anel técnico dos últimos minutos),
   vezes = 1 ao criar. O crachá do Argus lê os relatórios (para montar os casos); o celular nunca lê. O mesmo caso na mesma hora soma `vezes` +1, só no documento do próprio aparelho (`allow update` só de vezes).
