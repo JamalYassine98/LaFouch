@@ -1,4 +1,4 @@
-# A REUNIÃO NOVA — "a casa e a geladeira" (dono 08/12 23:0x) — esboço da IDEIA, esperando o dono
+# A REUNIÃO NOVA — "a casa e a geladeira" (dono 08/12 23:0x) — APROVADO 08/12 23:1x ("Excelente, aprovado"); falta o montável (ESBOCO)
 Dono: "o app é a minha CASA; convido vocês para consertarem a GELADEIRA (bug); não faz sentido eu ser puxado para a cozinha se estou
 no quarto (câmeras ou outra sessão do app), a menos que você me CHAME para inspecionar a geladeira". Substitui: o ponteiro preso ao
 lugar (work/obsoletos/esbocos/mesa-nova-a-ponteiro-no-lugar-superado-08-12). Base v668 (0047d68df). Fotos: esboco_celular.jpg
