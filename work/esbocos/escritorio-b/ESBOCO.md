@@ -40,4 +40,4 @@ C. Pendências abre NO LUGAR (⌄) como hoje; a tela própria de Pendências (�
 - arquivos/www/img/stella/vida/argus-calmo.mp4 = o mesmo vídeo com o fundo trocado pelo azul da família (ffmpeg colorkey 0x101116 →
   #040a15); é o único lugar que usa o vídeo (VIDA.argus).
 - 89b: window.__saEsboco (só com #test, como o __reuEsboco) — a rodada e as fotos para fotos e provas.
-- Contagem: 89a 113 → 112 linhas · style.css 3397 → 3405 (antes do chat único: ver reuniao-unica).
+- Contagem: 89a 113 → 122 linhas · style.css 3397 → 3404 (antes do chat único: ver reuniao-unica).
