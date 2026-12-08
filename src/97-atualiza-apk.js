@@ -1,9 +1,10 @@
   // ===== S334 (15/11/2026, pedido do dono): a atualização do app cuida do APK também =====
-  // Quando o dono manda gerar um APK, o build-apk.yml (com a chave FIXA) publica o arquivo LaFouch-<build>.apk na "release" apk do GitHub.
+  // Quando o dono manda gerar um APK, ele vai para o Firebase Hosting do canal (08/12): <CANAL.atualiza>apk/ultimo.json diz {n, arquivo, tam,
+  // sha256} e o arquivo fica em <CANAL.atualiza>apk/LaFouch-<n>.apk (teste: LaFouch-Teste-<n>.apk) — montado pelo tools/hosting-montar.py.
   // Aqui (só no APK que tem o plugin LfInstall): o app vê se esse APK é mais novo que o instalado (versionName do Android,
   // gravado pelo build-apk.yml), baixa para o cache (no Wi-Fi sozinho; nos dados móveis só quando o dono toca) e o botão do cartão "Atualização do app" vira
   // "Atualização pronta · Toque para instalar" (S335: um botão só, como uma atualização qualquer). Tocar abre o instalador do Android, que sempre pede a confirmação.
-  var APK_API = 'https://api.github.com/repos/JamalYassine98/LaFouch/releases/tags/apk';
+  var APK_ULT = CANAL.atualiza + 'apk/ultimo.json'; // o APK mais novo do canal (src/nucleo/canal.js)
   var APK = { emb: 0, n: 0, url: '', tam: 0, est: '', msg: '', t: 0, busy: false, avisou: 0 }; // est: '' · tem · baixa · pronto · erro
   function apkNat() {
     var C = window.Capacitor, P = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins;
@@ -85,13 +86,13 @@
       .then(function (c) {
         APK.emb = parseInt(c && c.native, 10) || 0;
         if (!APK.emb) throw new Error('sem número');
-        return fetch(APK_API, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+        return fetch(APK_ULT + '?t=' + Date.now(), { cache: 'no-store' });
       })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (rel) {
-        var a = ((rel && rel.assets) || []).map(function (x) { var m = String(x.name || '').indexOf(CANAL.apk) === 0 && /^(\d+)\.apk$/.exec(String(x.name).slice(CANAL.apk.length)); return m && x.state !== 'starter' ? { n: +m[1], url: String(x.browser_download_url || ''), tam: +x.size || 0 } : null; })
-          .filter(Boolean).sort(function (x, y) { return y.n - x.n; })[0];
-        if (!a || a.n <= APK.emb || a.tam < 1000000 || a.url.indexOf('https://github.com/JamalYassine98/LaFouch/releases/download/') !== 0) {
+      .then(function (u) {
+        // só aceita o APK do PRÓPRIO canal, com o nome certo para o número e no endereço do canal
+        var n = +(u && u.n) || 0, a = n && String(u.arquivo || '') === 'apk/' + CANAL.apk + n + '.apk' ? { n: n, url: CANAL.atualiza + u.arquivo, tam: +u.tam || 0 } : null;
+        if (!a || a.n <= APK.emb || a.tam < 1000000) {
           APK.est = ''; APK.n = 0;
           return P.Filesystem.rmdir({ path: 'apk', directory: 'CACHE', recursive: true }).catch(function () {}).then(function () { return 'em dia'; });
         }

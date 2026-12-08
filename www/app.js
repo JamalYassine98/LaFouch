@@ -5,7 +5,9 @@
   // build-apk.yml, variante teste); o oficial, em https://localhost. Sem espera e sem rede: o canal já vale no primeiro instante.
   // ÚNICO lugar que sabe "se é teste": daqui saem o endereço da atualização ao vivo (e, nas próximas fatias, a nuvem e a marca).
   var APP_CANAL = location.hostname === 'lafouch-teste' ? 'teste' : 'oficial';
-  //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
+  //   atualiza = o endereço do canal no Firebase Hosting (08/12, docs/PLANO-HOSPEDAGEM-20-11.md): dele vêm a atualização ao vivo
+  //   (version.json + www-<v>.zip), o APK (apk/ultimo.json + o arquivo), a loja, as sessões e os esboços — UM endereço por canal, só aqui
+  //   (o tools/canal.js lê este mesmo endereço para montar o Hosting) · apk = o começo do nome do APK do canal (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
   //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
   //   dado de cliente) · diagnostico = para onde o GRAVADOR DE BORDO (src/nucleo/relatorio.js) manda o erro grave: a nuvem de TESTE nos
@@ -17,8 +19,8 @@
   var NUVEM_TESTE = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
   var CANAL_NUVEM_TESTE = APP_CANAL === 'teste' || /projteste/.test(location.hash);
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, aoVivo: true }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, aoVivo: false };
+    ? { nome: 'teste', atualiza: 'https://lafouch-teste.web.app/', apk: 'LaFouch-Teste-', marca: true, aoVivo: true }
+    : { nome: 'oficial', atualiza: 'https://lafouch-2f6bd.web.app/', apk: 'LaFouch-', marca: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
   CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
   CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio
@@ -2116,9 +2118,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 667;
+  var APP_BUILD = 668;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.9'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.76.10'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -29733,11 +29735,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     });
   }
   // ===== S334 (15/11/2026, pedido do dono): a atualização do app cuida do APK também =====
-  // Quando o dono manda gerar um APK, o build-apk.yml (com a chave FIXA) publica o arquivo LaFouch-<build>.apk na "release" apk do GitHub.
+  // Quando o dono manda gerar um APK, ele vai para o Firebase Hosting do canal (08/12): <CANAL.atualiza>apk/ultimo.json diz {n, arquivo, tam,
+  // sha256} e o arquivo fica em <CANAL.atualiza>apk/LaFouch-<n>.apk (teste: LaFouch-Teste-<n>.apk) — montado pelo tools/hosting-montar.py.
   // Aqui (só no APK que tem o plugin LfInstall): o app vê se esse APK é mais novo que o instalado (versionName do Android,
   // gravado pelo build-apk.yml), baixa para o cache (no Wi-Fi sozinho; nos dados móveis só quando o dono toca) e o botão do cartão "Atualização do app" vira
   // "Atualização pronta · Toque para instalar" (S335: um botão só, como uma atualização qualquer). Tocar abre o instalador do Android, que sempre pede a confirmação.
-  var APK_API = 'https://api.github.com/repos/JamalYassine98/LaFouch/releases/tags/apk';
+  var APK_ULT = CANAL.atualiza + 'apk/ultimo.json'; // o APK mais novo do canal (src/nucleo/canal.js)
   var APK = { emb: 0, n: 0, url: '', tam: 0, est: '', msg: '', t: 0, busy: false, avisou: 0 }; // est: '' · tem · baixa · pronto · erro
   function apkNat() {
     var C = window.Capacitor, P = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins;
@@ -29819,13 +29822,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       .then(function (c) {
         APK.emb = parseInt(c && c.native, 10) || 0;
         if (!APK.emb) throw new Error('sem número');
-        return fetch(APK_API, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+        return fetch(APK_ULT + '?t=' + Date.now(), { cache: 'no-store' });
       })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (rel) {
-        var a = ((rel && rel.assets) || []).map(function (x) { var m = String(x.name || '').indexOf(CANAL.apk) === 0 && /^(\d+)\.apk$/.exec(String(x.name).slice(CANAL.apk.length)); return m && x.state !== 'starter' ? { n: +m[1], url: String(x.browser_download_url || ''), tam: +x.size || 0 } : null; })
-          .filter(Boolean).sort(function (x, y) { return y.n - x.n; })[0];
-        if (!a || a.n <= APK.emb || a.tam < 1000000 || a.url.indexOf('https://github.com/JamalYassine98/LaFouch/releases/download/') !== 0) {
+      .then(function (u) {
+        // só aceita o APK do PRÓPRIO canal, com o nome certo para o número e no endereço do canal
+        var n = +(u && u.n) || 0, a = n && String(u.arquivo || '') === 'apk/' + CANAL.apk + n + '.apk' ? { n: n, url: CANAL.atualiza + u.arquivo, tam: +u.tam || 0 } : null;
+        if (!a || a.n <= APK.emb || a.tam < 1000000) {
           APK.est = ''; APK.n = 0;
           return P.Filesystem.rmdir({ path: 'apk', directory: 'CACHE', recursive: true }).catch(function () {}).then(function () { return 'em dia'; });
         }
@@ -29968,13 +29971,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     setInterval(function () { if (!document.hidden && Date.now() - LJU.t > 4 * 3600 * 1000) ljuBusca(); }, 600000);
   } else window.__lju = { busca: ljuBusca, src: ljuSrc, marca: ljuMarca, estado: LJU, ruim: ljuRuim };
   // ===== Atualização ao vivo do app (26/11, work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md): o app INTEIRO troca e vira a base. =====
-  // A cada versão o GitHub Pages publica www-<v>.zip (a pasta www inteira) e o version.json traz zip + soma (sha256) — tools/pacote.js.
+  // A cada versão o Firebase Hosting do canal publica www-<v>.zip (a pasta www inteira) e o version.json traz zip + soma (sha256) — tools/pacote.js.
   //  · celular (APK): o plugin CapacitorUpdater baixa o pacote e confere a soma; "Atualizar agora" troca para ele. Se a versão nova
   //    não disser "pronto" em 10 s, o próprio plugin volta para a ÚLTIMA versão que abriu bem (nunca para a cópia do APK).
   //  · PC (Windows): o servidor local (desktop/pc-atualiza.js) baixa o MESMO pacote e serve o app inteiro da última pasta boa.
   //  · navegador (PWA): segue com o sw.js; "Atualizar agora" só recarrega.
   // "Abriu bem" = appPronto(), UM lugar só, no fim do primeiro desenho (não por tempo). No aparelho ficam no máximo duas versões.
-  var UPD_URL = CANAL.atualiza; // oficial: /version.json · teste: /teste/version.json (src/nucleo/canal.js)
+  var UPD_URL = CANAL.atualiza; // o Firebase Hosting do canal (o endereço mora só em src/nucleo/canal.js)
   var UPD = { pronta: 0, msg: '', busy: false, nat: false, t: 0, ok: false, ult: 0 };
   function updCU() { // o plugin da atualização ao vivo (só no APK novo)
     var C = window.Capacitor;

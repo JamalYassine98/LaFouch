@@ -2310,7 +2310,7 @@ async def main():
             await pg.wait_for_timeout(300)
             u1 = await pg.evaluate("() => [window.__cu.pronto, window.__cu.apagou.slice().sort(), JSON.parse(localStorage.getItem('lf_boas'))]")
             u2 = await pg.evaluate("""async () => { const of = window.fetch, B = window.__LF.APP_BUILD || 0;
-                window.fetch = (u, o) => String(u).indexOf('github.io') < 0 ? of(u, o) : Promise.resolve(new Response(JSON.stringify({ v: 999999, nat: 2, nome: '9.9', notas: ['Nova'], zip: 'https://jamalyassine98.github.io/LaFouch/www-999999.zip', soma: 'a'.repeat(64) })));
+                window.fetch = (u, o) => String(u).indexOf('lafouch-2f6bd.web.app') < 0 ? of(u, o) : Promise.resolve(new Response(JSON.stringify({ v: 999999, nat: 2, nome: '9.9', notas: ['Nova'], zip: 'https://lafouch-2f6bd.web.app/www-999999.zip', soma: 'a'.repeat(64) })));
                 await window.__upd.busca(true); const d = window.__cu.baixou[0] || {};
                 return [d.url, d.version, d.checksum === 'a'.repeat(64), window.__upd.estado.pronta, !!document.getElementById('updBar'), window.__upd.marca().id]; }""")
             await pg.evaluate("() => window.__LF.ACT.updgo()"); await pg.wait_for_timeout(1800)
@@ -2322,11 +2322,11 @@ async def main():
             await cctx.add_init_script("try{localStorage.setItem('lf_pacote', JSON.stringify({ v: 999999, nome: '9.9', id: 'b999999', usou: 1 }))}catch(e){}")
             pg = await pagina(ctx=cctx); await pg.wait_for_timeout(600)
             u4 = await pg.evaluate("""async () => { const of = window.fetch; const m0 = window.__upd.marca();
-                window.fetch = (u, o) => String(u).indexOf('github.io') < 0 ? of(u, o) : Promise.resolve(new Response(JSON.stringify({ v: 999999, nat: 2, zip: 'https://jamalyassine98.github.io/LaFouch/www-999999.zip', soma: 'a'.repeat(64) })));
+                window.fetch = (u, o) => String(u).indexOf('lafouch-2f6bd.web.app') < 0 ? of(u, o) : Promise.resolve(new Response(JSON.stringify({ v: 999999, nat: 2, zip: 'https://lafouch-2f6bd.web.app/www-999999.zip', soma: 'a'.repeat(64) })));
                 await window.__upd.busca(true); return [m0.ruim, window.__cu.baixou.length, window.__upd.estado.pronta]; }""")
             erros_u = pg.erros; await pg.close(); await cctx.close()
             total += 1
-            ok = sem_velho and u1 == [1, ['b639'], ['b641', 'b640']] and u2 == ['https://jamalyassine98.github.io/LaFouch/www-999999.zip', '999999', True, 999999, True, 'b999999'] and u3 == [['b999999'], 1] and u4 == [999999, 0, 0] and not erros_u
+            ok = sem_velho and u1 == [1, ['b639'], ['b641', 'b640']] and u2 == ['https://lafouch-2f6bd.web.app/www-999999.zip', '999999', True, 999999, True, 'b999999'] and u3 == [['b999999'], 1] and u4 == [999999, 0, 0] and not erros_u
             print(('  ok  ' if ok else ' FALHA ') + 'atualização ao vivo: sem o carregador velho; "pronto" 1 vez no 1º desenho; baixa o pacote com a soma; troca; não volta para versão ruim; no máximo 2 pacotes')
             if not ok: falhas.append('atualização ao vivo'); print('        veio', sem_velho, u1, u2, u3, u4, erros_u)
 
@@ -2356,32 +2356,37 @@ async def main():
             open(os.path.join(W1, 'app.js'), 'a').write('\n// mudou sem subir a versão\n')
             c4 = canal(W1, 'teste'); passo4 = c4.returncode == 0 and 'AVISO' in c4.stderr and sha(os.path.join(GU, 'www-%d.zip' % v1)) == t1.get('soma')
             c5 = canal(W1, 'promover', str(v1 + 7)); passo5 = c5.returncode != 0 and lj(os.path.join(SI, 'version.json')).get('v') == v1
-            pac_ok, pac_limpo = passo1 and passo2 and passo3, passo4 and passo5
+            # 08/12 · FIREBASE HOSTING: o Hosting do oficial serve o MESMO pacote promovido, com o zip no endereço do canal (o de
+            # src/nucleo/canal.js); www/ de outra versão que não a guardada = para (nunca serve pacote e www diferentes)
+            HO = os.path.join(tw, 'ho'); shutil.copytree(W2, HO); c6 = canal(W1, 'hosting', 'oficial', HO)
+            shutil.rmtree(HO); shutil.copytree(W1, HO); c7 = canal(W1, 'hosting', 'oficial', HO); h7 = lj(os.path.join(HO, 'version.json'))
+            passo6 = c6.returncode != 0 and c7.returncode == 0 and h7.get('zip') == 'https://lafouch-2f6bd.web.app/www-%d.zip' % v1 and h7.get('soma') == t1.get('soma') and sha(os.path.join(HO, 'www-%d.zip' % v1)) == t1.get('soma')
+            pac_ok, pac_limpo = passo1 and passo2 and passo3 and passo6, passo4 and passo5
             rp = c1
             shutil.rmtree(tw, ignore_errors=True)
             rpc = subprocess.run(['node', os.path.join(RAIZ, 'desktop', 'teste-pc.js')], capture_output=True, text=True, timeout=120)
             total += 1
             ok = pac_ok and pac_limpo and rpc.returncode == 0
             print(('  ok  ' if ok else ' FALHA ') + 'pacote e canal: publicar só em /teste/ (oficial igual); promover = mesmo pacote e mesma soma; pacote publicado não muda; no PC volta para a última boa, soma errada não instala, ≤ 2 pastas')
-            if not ok: falhas.append('pacote ao vivo'); print('        veio', passo1, passo2, passo3, passo4, passo5, c1.stderr[-200:], c2.stderr[-200:], c3.stderr[-200:], rpc.stdout[-600:])
+            if not ok: falhas.append('pacote ao vivo'); print('        veio', passo1, passo2, passo3, passo4, passo5, passo6, c7.stderr[-200:], c1.stderr[-200:], c2.stderr[-200:], c3.stderr[-200:], rpc.stdout[-600:])
 
             # 28/11 · CANAL DE TESTE, fatia 1 (work/ideias/COMO-FAZER-CANAL-DE-TESTE.md, opção A): o MESMO pacote nos dois apps; quem diz
             # "sou o teste" é a casca (endereço interno https://lafouch-teste); "se é teste" só em src/nucleo/canal.js;
             # o oficial busca a atualização em /version.json e nunca em /teste/; o teste busca em /teste/
             # (fatia 4: a nuvem de teste também é escolhida só no src/nucleo/canal.js — '#projteste' dos testes de sincronização incluído)
             todos_src = sorted(glob.glob(os.path.join(RAIZ, 'src', '**', '*.js'), recursive=True))
-            fora = [os.path.relpath(f, os.path.join(RAIZ, 'src')) for f in todos_src if not f.endswith(os.path.join('nucleo', 'canal.js')) and re.search(r"APP_CANAL|LaFouch/teste/|CANAL\.nome|lafouch-teste|projteste", open(f).read())]
+            fora = [os.path.relpath(f, os.path.join(RAIZ, 'src')) for f in todos_src if not f.endswith(os.path.join('nucleo', 'canal.js')) and re.search(r"APP_CANAL|LaFouch/teste/|github\.io|releases/tags/apk|\.web\.app|CANAL\.nome|lafouch-teste|projteste", open(f).read())]
             rc = subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const f=h=>{const ap=[];const doc={readyState:'loading',body:{appendChild:e=>ap.push(e.textContent)},getElementById:()=>null,createElement:()=>({setAttribute(){}}),addEventListener(ev,fn){fn()}};return new Function('location','document','APP_BUILD','ap',s+';return [APP_CANAL,CANAL.atualiza,CANAL.apk,ap]')({hostname:h},doc,642,ap)};console.log(JSON.stringify([f('localhost'),f('lafouch-teste'),f('127.0.0.1')]))", os.path.join(RAIZ, 'src', 'nucleo', 'canal.js')], capture_output=True, text=True)
             byml = open(os.path.join(RAIZ, '.github', 'workflows', 'build-apk.yml')).read()
             # o sabor do teste não pode começar com "test" (o Gradle recusa; 03/12): o nome mora só no patch-android-canal.py
             sabor = subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'patch-android-canal.py'), '--sabor'], capture_output=True, text=True).stdout.strip()
             apk2 = bool(sabor) and not sabor.lower().startswith('test') and 'patch-android-canal.py' in byml and 'assembleOficialDebug' in byml and 'assemble${S^}Debug' in byml and 'patch-android-canal.py --sabor' in byml and 'LaFouch-Teste-$N.apk' in byml and 'assembleDebug\n' not in byml
             pg = await pagina()
-            cv = await pg.evaluate("""async () => { const of = window.fetch, pedidos = []; window.fetch = (u, o) => { if (String(u).indexOf('github.io') >= 0) { pedidos.push(String(u).split('?')[0]); return Promise.resolve(new Response(JSON.stringify({ v: 1, nat: 2 }))); } return of(u, o); };
+            cv = await pg.evaluate("""async () => { const of = window.fetch, pedidos = []; window.fetch = (u, o) => { if (String(u).indexOf('.web.app') >= 0) { pedidos.push(String(u).split('?')[0]); return Promise.resolve(new Response(JSON.stringify({ v: 1, nat: 2 }))); } return of(u, o); };
                 await window.__upd.busca(true); window.fetch = of; return pedidos; }""")
             sem_faixa = await pg.evaluate("() => !document.getElementById('canalFaixa')")
             await pg.close()
-            OF, TE = 'https://jamalyassine98.github.io/LaFouch/', 'https://jamalyassine98.github.io/LaFouch/teste/'
+            OF, TE = 'https://lafouch-2f6bd.web.app/', 'https://lafouch-teste.web.app/'   # 08/12: o Firebase Hosting de cada canal
             total += 1
             ok = not fora and rc.returncode == 0 and json.loads(rc.stdout) == [['oficial', OF, 'LaFouch-', []], ['teste', TE, 'LaFouch-Teste-', ['TESTE · v642']], ['oficial', OF, 'LaFouch-', []]] and cv == [OF + 'version.json'] and sem_faixa and apk2
             print(('  ok  ' if ok else ' FALHA ') + 'canal: um pacote só; a casca diz se é teste; "se é teste" só no src/nucleo/canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois')
@@ -6091,10 +6096,10 @@ async def main():
             pg = await pagina()
             EMBN = int(json.load(open(os.path.join(RAIZ, 'www', 'version.json')))['v'])  # 26/11: o número do APK vem do Android (CapacitorUpdater.current().native)
             rel = {'n': EMBN + 1, 'tam': 18500000}
+            # 08/12: o APK vem do Firebase Hosting do canal (apk/ultimo.json + o arquivo), não mais da release do GitHub
             async def ghapi(route):
-                await route.fulfill(json={'tag_name': 'apk', 'assets': [{'name': 'chave.enc', 'size': 2800, 'browser_download_url': 'https://github.com/JamalYassine98/LaFouch/releases/download/apk/chave.enc'},
-                  {'name': 'LaFouch-%d.apk' % rel['n'], 'size': rel['tam'], 'state': 'uploaded', 'browser_download_url': 'https://github.com/JamalYassine98/LaFouch/releases/download/apk/LaFouch-%d.apk' % rel['n']}]}, headers={'access-control-allow-origin': '*'})
-            await pg.context.route(re.compile(r'api\.github\.com/repos/JamalYassine98/LaFouch/releases/tags/apk'), ghapi)
+                await route.fulfill(json={'n': rel['n'], 'arquivo': 'apk/LaFouch-%d.apk' % rel['n'], 'tam': rel['tam'], 'sha256': 'a' * 64}, headers={'access-control-allow-origin': '*'})
+            await pg.context.route(re.compile(r'lafouch-2f6bd\.web\.app/apk/ultimo\.json'), ghapi)
             await pg.evaluate("(n) => { window.__embn = n; }", EMBN)
             # 03/12 23:56 (LaFouch Teste): o download falhava com ENOENT — o downloadFile do Android não cria a pasta. O Filesystem falso
             # agora faz como o do Android: sem a pasta 'apk', o arquivo não abre (a trava: o download só começa com a pasta criada).
@@ -6105,7 +6110,7 @@ async def main():
               const cel = t => Object.defineProperty(navigator, 'connection', { value: { type: t }, configurable: true });
               L.setView('ajustes'); await w(300);
               cel('wifi'); const r1 = await A.busca(false); const h1 = window.__upd.card();
-              const wifi = r1 === 'pronto' && log.baixou.length === 1 && /releases\\/download\\/apk\\/LaFouch-\\d+\\.apk$/.test(log.baixou[0]) && /Atualização pronta/.test(h1) && /data-act="apkgo"/.test(h1) && (h1.match(/<button/g) || []).length === 1;
+              const wifi = r1 === 'pronto' && log.baixou.length === 1 && /^https:\\/\\/lafouch-2f6bd\\.web\\.app\\/apk\\/LaFouch-\\d+\\.apk$/.test(log.baixou[0]) && /Atualização pronta/.test(h1) && /data-act="apkgo"/.test(h1) && (h1.match(/<button/g) || []).length === 1;
               L.ACT.apkgo(); await w(100); const instala = log.instalou.length === 1 && log.instalou[0] === 'LaFouch-' + A.estado.n + '.apk';
               const r1b = await A.busca(false); const semBaixarDeNovo = r1b === 'pronto' && log.baixou.length === 1;
               log.arq = {}; A.estado.est = ''; cel('cellular'); const r2 = await A.busca(false); const h2 = window.__upd.card();

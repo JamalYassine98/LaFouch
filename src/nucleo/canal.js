@@ -4,7 +4,9 @@
   // build-apk.yml, variante teste); o oficial, em https://localhost. Sem espera e sem rede: o canal já vale no primeiro instante.
   // ÚNICO lugar que sabe "se é teste": daqui saem o endereço da atualização ao vivo (e, nas próximas fatias, a nuvem e a marca).
   var APP_CANAL = location.hostname === 'lafouch-teste' ? 'teste' : 'oficial';
-  //   atualiza = de onde vem a atualização ao vivo · apk = nome do APK de cada app na release "apk" (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
+  //   atualiza = o endereço do canal no Firebase Hosting (08/12, docs/PLANO-HOSPEDAGEM-20-11.md): dele vêm a atualização ao vivo
+  //   (version.json + www-<v>.zip), o APK (apk/ultimo.json + o arquivo), a loja, as sessões e os esboços — UM endereço por canal, só aqui
+  //   (o tools/canal.js lê este mesmo endereço para montar o Hosting) · apk = o começo do nome do APK do canal (LaFouch-<n>.apk / LaFouch-Teste-<n>.apk)
   //   marca = a faixa fina "TESTE · vNNN" no topo, só no app de teste (para nunca confundir os dois apps)
   //   nuvem = o projeto do Firebase (o teste nunca fala com a loja real) · sincroniza = sincronizar sempre (a nuvem de teste não tem
   //   dado de cliente) · diagnostico = para onde o GRAVADOR DE BORDO (src/nucleo/relatorio.js) manda o erro grave: a nuvem de TESTE nos
@@ -16,8 +18,8 @@
   var NUVEM_TESTE = { p: 'lafouch-teste', k: 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU' };
   var CANAL_NUVEM_TESTE = APP_CANAL === 'teste' || /projteste/.test(location.hash);
   var CANAL = APP_CANAL === 'teste'
-    ? { nome: 'teste', atualiza: 'https://jamalyassine98.github.io/LaFouch/teste/', apk: 'LaFouch-Teste-', marca: true, aoVivo: true }
-    : { nome: 'oficial', atualiza: 'https://jamalyassine98.github.io/LaFouch/', apk: 'LaFouch-', marca: false, aoVivo: false };
+    ? { nome: 'teste', atualiza: 'https://lafouch-teste.web.app/', apk: 'LaFouch-Teste-', marca: true, aoVivo: true }
+    : { nome: 'oficial', atualiza: 'https://lafouch-2f6bd.web.app/', apk: 'LaFouch-', marca: false, aoVivo: false };
   CANAL.nuvem = CANAL_NUVEM_TESTE ? NUVEM_TESTE : NUVEM_LOJA;
   CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
   CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio

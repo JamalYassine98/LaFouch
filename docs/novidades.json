@@ -1,7 +1,7 @@
 {
- "nome": "5.76.9",
+ "nome": "5.76.10",
  "notas": [
-  "Quando uma sessão mexe no seu celular, o ponteiro dela ANDA até o botão (também nas abas de baixo) antes de tocar — não pula mais."
+  "As atualizações do app e o aplicativo novo (APK) passam a vir do servidor próprio da loja (Firebase), cada app do seu: o La Fouch do oficial e o LaFouch Teste do teste."
  ],
- "build": 667
+ "build": 668
 }

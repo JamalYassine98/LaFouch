@@ -8,12 +8,23 @@
 //   /loja/ = a loja do repositório (o site da loja segue com o atualizador próprio dela, como antes)
 //   /teste/ = www-<t>.zip + version.json do teste (zip + soma)
 // Guarda: release "app-zips" do GitHub (gh); para o Argus, LF_GUARDA=<pasta> faz o mesmo numa pasta local.
+// FIREBASE HOSTING (08/12, docs/PLANO-HOSPEDAGEM-20-11.md): cada canal tem o SEU endereço (o mesmo de src/nucleo/canal.js, lido de lá)
+//   node tools/canal.js hosting <oficial|teste> <pasta>  → completa a pasta que o tools/hosting-montar.py monta (o www/ + o APK):
+//   www-<v>.zip guardado + version.json (zip + soma no endereço do canal); no teste também sessoes.json e os esboços da mesa.
+// O GitHub Pages (montaSite) sai depois que os dois aparelhos pegarem a versão com o endereço novo.
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { zipa, soma } = require('./pacote');
 const RAIZ = path.join(__dirname, '..');
 const WWW = process.env.LF_WWW || path.join(RAIZ, 'www');
 const SITE = process.env.LF_SITE || path.join(RAIZ, '_site');
-const OF = 'https://jamalyassine98.github.io/LaFouch/', TE = OF + 'teste/';
+const OF = 'https://jamalyassine98.github.io/LaFouch/', TE = OF + 'teste/'; // GitHub Pages (a última vez)
+// o endereço do Hosting de cada canal: um lugar só, src/nucleo/canal.js (o app e a montagem nunca divergem)
+const HOSTING = (() => {
+  const t = fs.readFileSync(path.join(RAIZ, 'src', 'nucleo', 'canal.js'), 'utf8'), h = {};
+  for (const m of t.matchAll(/nome: '(oficial|teste)', atualiza: '(https:\/\/[a-z0-9-]+\.web\.app\/)'/g)) h[m[1]] = m[2];
+  if (!h.oficial || !h.teste) throw new Error('não achei os endereços do Hosting em src/nucleo/canal.js');
+  return h;
+})();
 const REL = 'app-zips';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-canal-'));
 
@@ -65,6 +76,29 @@ function montaSite() {
   return { oficial: o ? o.v : 0, teste: t ? t.v : 0 };
 }
 
+// o que o Hosting de UM canal serve além do www/ e do APK: o pacote guardado do canal + version.json no endereço dele
+function hosting(canal, pasta) {
+  const base = HOSTING[canal];
+  if (!base || !pasta || !fs.existsSync(path.join(pasta, 'version.json'))) throw new Error('uso: hosting <oficial|teste> <pasta montada pelo hosting-montar.py>');
+  for (const f of fs.readdirSync(pasta)) if (/^www-\d+\.zip$/.test(f)) fs.rmSync(path.join(pasta, f));
+  const reg = G.json(canal === 'teste' ? 'teste.json' : 'oficial.json');
+  if (!reg) { console.log('hosting ' + canal + ': sem pacote guardado (o www como sempre, sem zip/soma)'); return 0; }
+  const local = JSON.parse(fs.readFileSync(path.join(pasta, 'version.json'), 'utf8'));
+  if (+local.v !== +reg.v) throw new Error('o www/ é a v' + local.v + ' e o pacote guardado do ' + canal + ' é a v' + reg.v + ' (publique o canal primeiro)');
+  const z = G.baixa('www-' + reg.v + '.zip');
+  if (soma(z) !== reg.soma) throw new Error('o pacote ' + reg.v + ' guardado não bate com a soma');
+  fs.copyFileSync(z, path.join(pasta, 'www-' + reg.v + '.zip'));
+  fs.writeFileSync(path.join(pasta, 'version.json'), vjson(reg.meta, base, reg.v, reg.soma));
+  if (canal === 'teste') {
+    const ses = path.join(RAIZ, 'docs', 'status', 'sessoes.json');
+    if (fs.existsSync(ses)) fs.copyFileSync(ses, path.join(pasta, 'sessoes.json'));
+    execFileSync(process.env.LF_PY || 'python3', [path.join(RAIZ, 'tools', 'esbocos_mesa.py'), '--raiz', RAIZ, '--lista', path.join(RAIZ, 'work', 'esbocos', 'mesa-lista.json'),
+      '--saida', path.join(pasta, 'esbocos'), '--base-url', base + 'esbocos/'], { stdio: 'inherit' });
+  }
+  console.log('hosting ' + canal + ': v' + reg.v + ' · ' + base + 'www-' + reg.v + '.zip');
+  return reg.v;
+}
+
 function teste() {
   const z = path.join(TMP, 'novo.zip'), p = zipa(WWW, z), nome = 'www-' + p.v + '.zip';
   const ja = G.json('teste-' + p.v + '.json');
@@ -96,7 +130,8 @@ if (require.main === module) {
     if (cmd === 'teste') teste();
     else if (cmd === 'promover') promover(arg);
     else if (cmd === 'site') console.log(JSON.stringify(montaSite()));
-    else { console.error('uso: node tools/canal.js teste | promover <versão>'); process.exitCode = 2; }
+    else if (cmd === 'hosting') hosting(arg, process.argv[4]);
+    else { console.error('uso: node tools/canal.js teste | promover <versão> | hosting <oficial|teste> <pasta>'); process.exitCode = 2; }
   } catch (e) { console.error('PAROU: ' + e.message); process.exitCode = 1; } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 }
-module.exports = { montaSite, teste, promover };
+module.exports = { montaSite, teste, promover, hosting, HOSTING };

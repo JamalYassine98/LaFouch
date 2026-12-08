@@ -1,11 +1,11 @@
   // ===== Atualização ao vivo do app (26/11, work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md): o app INTEIRO troca e vira a base. =====
-  // A cada versão o GitHub Pages publica www-<v>.zip (a pasta www inteira) e o version.json traz zip + soma (sha256) — tools/pacote.js.
+  // A cada versão o Firebase Hosting do canal publica www-<v>.zip (a pasta www inteira) e o version.json traz zip + soma (sha256) — tools/pacote.js.
   //  · celular (APK): o plugin CapacitorUpdater baixa o pacote e confere a soma; "Atualizar agora" troca para ele. Se a versão nova
   //    não disser "pronto" em 10 s, o próprio plugin volta para a ÚLTIMA versão que abriu bem (nunca para a cópia do APK).
   //  · PC (Windows): o servidor local (desktop/pc-atualiza.js) baixa o MESMO pacote e serve o app inteiro da última pasta boa.
   //  · navegador (PWA): segue com o sw.js; "Atualizar agora" só recarrega.
   // "Abriu bem" = appPronto(), UM lugar só, no fim do primeiro desenho (não por tempo). No aparelho ficam no máximo duas versões.
-  var UPD_URL = CANAL.atualiza; // oficial: /version.json · teste: /teste/version.json (src/nucleo/canal.js)
+  var UPD_URL = CANAL.atualiza; // o Firebase Hosting do canal (o endereço mora só em src/nucleo/canal.js)
   var UPD = { pronta: 0, msg: '', busy: false, nat: false, t: 0, ok: false, ult: 0 };
   function updCU() { // o plugin da atualização ao vivo (só no APK novo)
     var C = window.Capacitor;
