@@ -91,10 +91,16 @@ work/esbocos/  work/kit/  work/obsoletos/
 as 5 travas) → (3) a VOZ e os OUVIDOS do Argus (a régua vira o ouvido real: quem fala e o que quer) → (4) o CÉREBRO (as melhorias
 aprovadas; "não ser mente fechada") → (5) TODOS os outros robôs e os papéis deles (o dono já planejou) → (6) a SUPER LIMPEZA (§10) —
 "é certeza que eles vão vir bugados". O vazamento (passo 4) continua para quando o laboratório for ao oficial.
-**A ORDEM NOVA (dono 08/12 madrugada: "quanto antes fizermos essa melhoria do cérebro, melhor"):** (1) o CÉREBRO agora (a versão
-"praticamente final": o plano do mês, os degraus, o estudo em faixas, os olhos do Argus no PC, a placa de vídeo pelos pedidos) → (2) TODOS
-os ROBÔS → (3) a melhoria da MESA DE REUNIÃO (a mesa nova, o chat único) → (4) as VOZES (a régua já corre EM PARALELO) → (5) as ANIMAÇÕES
-(depois da régua das vozes, também em paralelo com o resto) → a SUPER LIMPEZA no fim.
+**A ORDEM DE AGORA (APROVADA pelo dono 08/12 noite, no chat da ESBOCO; substitui a "ordem nova" da madrugada — "com o Argus completo
+e a mesa terminada, fica super fácil resolver os bugs, implementar as coisas e testar tudo"):**
+(1) DESTRAVAR O TESTE — a NUVEM põe o lafouch-teste.web.app no ar (sem isso nada se prova no celular do dono) →
+(2) TERMINAR O CÉREBRO — a prova de raciocínio 18/18 (errou → conserta → só então roda de novo; nunca repetir a rodada sem conserto),
+depois ligar o B2 (vários passos) e o estudo, provados na mesa →
+(3) TERMINAR A MESA — o chat único e a reunião única no Teste, provados no celular do dono →
+(4) O DESENHO — o cartão do Argus (as 8 câmeras) e a sala de reunião (desenho antes, regras 10–11) →
+(5) O ARGUS PROPÕE O RENASCER (a bateria dos olhos; sem "Fênix diária" — dono 08/12) →
+(6) OS APROVADOS QUE ESPERAM — revistos e ordenados por prioridade com o dono.
+Depois: os ROBÔS → as VOZES (a régua segue EM PARALELO) → as ANIMAÇÕES → a SUPER LIMPEZA no fim.
 
 ### Feito (05–07/12) — implementado, bugado em partes (os defeitos vão para os passos da ordem)
 - **Os passos 1–3** de 05/12: o índice da memória · o sinal de vida do PC e o escudinho · os olhos e ouvidos do Argus na sala.

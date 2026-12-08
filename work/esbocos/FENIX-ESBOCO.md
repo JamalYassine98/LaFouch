@@ -46,7 +46,10 @@ que nasce por pedido e some ao terminar.
   perguntei "sigo assim?" — confirmar.
 - Falta: o olho–PC ATUALIZAR a memória viva ao terminar (ele já lê); 2º recado à NUVEM (mesaEntra aceitar o olho chamado) — perguntei se mando.
 
-## ABERTO, em ordem
+## A ORDEM DE AGORA (APROVADA 08/12 noite) mora no caderno da Stella §5 (work/stella/CADERNO.md) — ela manda mais que o ABERTO abaixo:
+Teste no ar → cérebro 18/18 + B2 + estudo → mesa terminada → desenho (cartão do Argus, sala) → Argus propõe renascer → aprovados.
+
+## ABERTO, em ordem (antigo; ver a ordem acima)
 1. **Esboço 0 PARADO:** publicar os esboços da mesa (chat único, reunião única…) no Teste para testar no celular. O Pages só aceita deploy
    do main e do ramo app/atualiza-ao-vivo; o ramo está na v668 (6e9460d29), que aponta as atualizações para https://lafouch-teste.web.app —
    404 (fora do ar). Publicar = celular preso na 668. Recados à APP (não publicar até o Hosting estar no ar) e à NUVEM (pôr no ar + mesaEntra
