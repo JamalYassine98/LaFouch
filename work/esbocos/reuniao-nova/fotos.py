@@ -1,4 +1,4 @@
-# ESBOCO 08/12 — A REUNIÃO NOVA ("o app é a minha casa… não faz sentido eu ser puxado para a cozinha se estou no quarto, a menos
+# ESBOCO 08/12 — A REUNIÃO NOVA, trabalhar sem puxar o dono (o conceito do dono: "o app é a minha casa… não faz sentido eu ser puxado para a cozinha, a menos
 # que você me chame para inspecionar a geladeira"). HOJE × PROPOSTA no celular do dono (só escuro, letra 1×), base v668 (0047d68df).
 # DESENHO por cima do app real (as telas são as de verdade, com os mesmos dados); o montável vem depois do ok da ideia.
 #   python3 work/esbocos/reuniao-nova/fotos.py   → /tmp/reunova/*.png
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     pg.screenshot(path=OUT + '/p2_cameras.png')
     # PROPOSTA 3: o CHAMADO — só quando a ESBOCO chama, o senhor vai (de onde estiver: aqui, em Peças)
     tela(pg, 'estoque')
-    pg.evaluate("i=>{const a=document.createElement('div');a.id='pxAviso';a.innerHTML='<p><small>Claude · ESBOCO</small>Senhor, vem ver a geladeira: Ajustes › Sincronização</p><button type=\"button\">Ir ›</button>';document.body.appendChild(a)}", 'data:image/jpeg;base64,' + base64.b64encode(open(L + '/work/esbocos/reuniao/img/esboco.jpg', 'rb').read()).decode())
+    pg.evaluate("i=>{const a=document.createElement('div');a.id='pxAviso';a.innerHTML='<p><small>Claude · ESBOCO</small>Senhor, venha ver: Ajustes › Sincronização</p><button type=\"button\">Ir ›</button>';document.body.appendChild(a)}", 'data:image/jpeg;base64,' + base64.b64encode(open(L + '/work/esbocos/reuniao/img/esboco.jpg', 'rb').read()).decode())
     pg.wait_for_timeout(500); pg.screenshot(path=OUT + '/p3_chamado.png')
     # PROPOSTA 4: tocou "Ir ›" → entra no cômodo dela (a mesma tela, o ponteiro dela trabalhando) e "‹ Peças" o leva de volta
     pg.evaluate("()=>document.getElementById('pxAviso').remove()"); tela(pg, 'ajustes')
