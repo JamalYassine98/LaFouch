@@ -36,7 +36,7 @@ CSS = """
 .pxFichas button.on{background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel));border-color:var(--accent-fg)}
 .pxFichas button.so{padding:0 16px}
 .pxFichas img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-#pxOuve{position:fixed;left:16px;right:16px;z-index:61;text-align:center;padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--accent-fg);color:var(--fg);font-size:15px}
+#pxOuve{position:fixed;left:16px;right:16px;z-index:9990;text-align:left;padding:8px 24px;border-radius:24px;min-height:56px;box-sizing:border-box;background:var(--panel);border:1px solid var(--accent-fg);color:var(--fg);font-size:15px}
 #pxOuve small{display:block;color:var(--mute);font-size:12px}
 """
 IMG = 'img/stella/%s.jpg'
@@ -53,7 +53,7 @@ JS = r"""
   // o sino do topo: o rosto mora no lado oposto, na mesma altura e no mesmo tamanho (o topo é reservado: não cobre nada)
   const sino = [...document.querySelectorAll('button')].find(b => b.innerHTML.includes('M6 16V11') && b.getBoundingClientRect().top < 120 && b.offsetParent);
   const r = sino ? sino.getBoundingClientRect() : {top: 32, height: 44, bottom: 76};
-  if (cena === 'fechada' || cena === 'aberta' || cena === 'voz') {
+  if (cena === 'fechada' || cena === 'aberta' || cena === 'voz' || cena === 'voz2') {
     const t = document.createElement('button'); t.id = 'pxRosto'; t.setAttribute('aria-label', 'Conversas');
     t.style.top = (r.top + (r.height - 44) / 2) + 'px'; t.style.left = '16px';
     t.innerHTML = '<img alt="" src="' + img.replace('%s', 'titan') + '">' + (cena === 'fechada' ? '<i></i>' : '');
@@ -67,10 +67,22 @@ JS = r"""
     a.innerHTML = '<img alt="" src="' + img.replace('%s', 'titan') + '"><p><small>Titan · agora</small>Três peças estão acabando. Toque para ver.</p>';
     document.body.appendChild(a);
   }
-  if (cena === 'voz') {
-    const a = document.createElement('div'); a.id = 'pxOuve'; a.style.top = (r.bottom + 8) + 'px';
-    a.innerHTML = '<small>Ouvindo… solte para enviar</small>“Semp, separa o redondo dourado para o giro”';
+  if (cena === 'voz' || cena === 'voz2') {
+    // ajuste do dono 08/12: o que ele fala aparece EMBAIXO, no lugar da caixa do chat (a mesma da Reunião e da Stella);
+    // em cima, descendo do topo, só o que o robô responde — um lugar para cada um, sem confundir
+    const a = document.createElement('div'); a.id = 'pxOuve';
+    const nav = document.querySelector('nav, .tabbar, #tabbar'); const nb = nav ? nav.getBoundingClientRect().top : innerHeight - 90;
+    a.style.bottom = (innerHeight - nb + 8) + 'px';
+    a.innerHTML = cena === 'voz' ? '<small>Ouvindo… solte para enviar</small>“Semp, separa o redondo dourado para o giro”'
+                                 : '<small>Você · enviado</small>“Semp, separa o redondo dourado para o giro”';
     document.body.appendChild(a);
+    if (cena === 'voz2') {
+      const s = document.createElement('div'); s.id = 'pxAviso'; s.style.top = (r.bottom + 8) + 'px';
+      s.innerHTML = '<img alt="" src="' + img.replace('%s', 'semp') + '"><p><small>Semp · agora</small>Separado, senhor. Já está na lista do giro.</p>';
+      document.body.appendChild(s);
+      document.querySelector('#pxRosto img').src = img.replace('%s', 'semp');
+      document.querySelector('#pxRosto').classList.remove('ouve');
+    }
   }
   if (cena === 'aberta') {
     const fala = ([de, quem, tx]) => de === 'dono' ? '<p class="tvB eu">' + esc(tx) + '</p>' :
@@ -96,7 +108,7 @@ JS = r"""
 """
 TV = [{'de': 'dono', 'texto': 'Titan, quantas peças estão acabando?'}, {'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'Desenho pronto: um chat só, em todo lugar.'}]
 with sync_playwright() as pw:
-    for nome, view, cena in (('fechada', 'estoque', 'fechada'), ('aberta', 'estoque', 'aberta'), ('voz', 'vendas', 'voz'),
+    for nome, view, cena in (('fechada', 'estoque', 'fechada'), ('aberta', 'estoque', 'aberta'), ('voz', 'vendas', 'voz'), ('voz2', 'vendas', 'voz2'),
                              ('reuniao', 'reuniao', 'doca'), ('mesa', 'mesa', 'doca')):
         b, pg = abre(pw); E = []; pg.on('pageerror', lambda e: E.append(str(e)))
         pg.route('**/reu-cam/*.jpg', lambda r: r.fulfill(path=L + '/work/esbocos/reuniao/img/' + r.request.url.rsplit('/', 1)[1]))

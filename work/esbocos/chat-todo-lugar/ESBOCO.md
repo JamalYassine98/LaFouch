@@ -11,6 +11,8 @@ PROPOSTA (desenho por cima do app real, com as classes reais da conversa — .cv
    Semp · Titan · Elia · Lulinet · Laulinet · Sessões. Ficha de um robô = o escritório particular dele (a mesma conversa, filtrada).
    A caixa: "Chame pelo nome…" (quem é chamado responde; a regra de 07/12 00:53 da mesa).
 3. Segurar o rosto: fala por voz, diz o nome, solta para enviar — sem tocar em nada da tela.
-4–5. Reunião e Stella: a caixa presa continua (já reserva o lugar dela embaixo), mas é a MESMA conversa; o rosto do topo não repete.
+   AJUSTE do dono 08/12: o que ele fala aparece EMBAIXO, no lugar da caixa do chat ("Ouvindo…" → "Você · enviado");
+   EM CIMA, descendo do topo, só o que o robô responde — um lugar para cada um, para não confundir.
+5–6. Reunião e Stella: a caixa presa continua (já reserva o lugar dela embaixo), mas é a MESMA conversa; o rosto do topo não repete.
 Montável (mudanca.patch) quando chegar a vez da mesa nova na Fila (ordem grande: depois da voz e do cérebro).
 Fotos: fotos_hoje.py (serve a base na 8891) e fotos_prop.py.
