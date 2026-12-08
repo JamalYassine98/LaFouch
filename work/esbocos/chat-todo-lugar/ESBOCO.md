@@ -18,7 +18,7 @@ HOJE (v667, base 0236a38f9): fotos em esboco_chat.jpg (fotos_hoje.py) — a prim
 9. Uma mesa só: a Reunião vira o ESCRITÓRIO do Argus (a mesa de trabalho dele, com os olhos) — no vídeo, a tela Reunião faz esse papel.
 Arquivos: video_chat.py + chat_unico.js/.css (desenho por cima do app real). Montável (mudanca.patch) na vez da mesa nova na Fila.
 
-## PROPOSTA 08/12 — AS SESSÕES NO CHAT ÚNICO (esperando o dono; junta o chat único com as sessões potenciadas)
+## APROVADO 08/12 ("sim") — AS SESSÕES NO CHAT ÚNICO ( junta o chat único com as sessões potenciadas)
 Dono 08/12: "vocês serem parte do Argus e eu simplesmente controlo tudo no app". Hoje uma sessão só ouve o app com a MESA aberta
 (mesa.py escuta). Proposta — uma regra só, pelo nome no começo da mensagem:
 - "Titan, …" (um robô) → o robô, como hoje (stellaPedidos → a ponte do PC).
