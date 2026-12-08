@@ -27,6 +27,17 @@ const casos = [
   ['argus no PC', 'TRAVA: grava em nome de outro robô', false, null, (c) => setDoc(doc(c.firestore(), 'stellaMemoria', 'argus'), cer('semp'))],
   ['sem login', 'TRAVA: lê o cérebro', false, null, (c) => getDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   ['alguém com login', 'TRAVA: lê o cérebro', false, null, (c) => getDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
+  // o placar da prova, o roteador e a saúde dos degraus (08/12): o crachá grava e lê; login comum e sem login não; nome fora da lista não
+  ...['placar', 'roteador', 'saude'].flatMap((d) => [
+    ['argus no PC', 'grava ' + d, true, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
+    ['argus na nuvem', 'lê ' + d, true, (e) => e.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))), (c) => getDoc(doc(c.firestore(), 'stellaAprendizado', d))],
+    ['alguém com login', 'TRAVA: login comum grava ' + d, false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
+    ['alguém com login', 'TRAVA: login comum lê ' + d, false, null, (c) => getDoc(doc(c.firestore(), 'stellaAprendizado', d))],
+    ['sem login', 'TRAVA: sem login grava ' + d, false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
+    ['argus no PC', 'TRAVA: ' + d + ' em nome de outro robô', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('semp'))],
+    ['argus no PC', 'TRAVA: ' + d + ' com campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), Object.assign(cer('argus'), { x: 1 }))],
+  ]),
+  ['argus no PC', 'TRAVA: documento do cérebro fora da lista (exercicios)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'exercicios'), cer('argus'))],
   ['argus vencido', 'TRAVA: crachá vencido grava', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'casos'), cer('argus'))],
   ['argus no PC', 'TRAVA: apaga o cérebro', false, null, (c) => deleteDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   // o livro das cotas e a REGRA A

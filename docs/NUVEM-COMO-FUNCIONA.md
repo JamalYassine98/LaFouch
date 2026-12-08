@@ -25,7 +25,11 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   da casa e lê o livro da casa (a conta das funções do teste tem só run.jobsExecutorWithOverrides no trabalho e datastore.viewer na casa).
 - REGRA A (dono 08/12): a página stellaCotas/plano aceita também o crachá do ARGUS DO PC, só com {plano, dia, teto_reserva,
   fonte:'pagina', lido_em ≤ agora} (o que ele leu nas páginas de cobrança); o dono grava os 3 campos ou o mesmo formato. Prova:
-  `casa_vivo.mjs` (casa, 27 casos) e `teste_vivo.mjs` (teste) em work/stella/robos/argus/setor_nuvem, no emulador.
+  `casa_vivo.mjs` (casa, 49 casos) e `teste_vivo.mjs` (teste) em work/stella/robos/argus/setor_nuvem, no emulador.
+- O CÉREBRO na casa (08/12): stellaAprendizado/{casos, licoes, estudo, placar, roteador, saude} e stellaMemoria/<robô>|atas — o crachá
+  do robô lê e grava {robo = ele, linhas}; login comum e sem login não; o dono só pelo console. A lista mora no firestore.rules (bloco
+  "O CÉREBRO DA STELLA") e a casa a copia. exercicios.jsonl (o placar dos exercícios do Argus) é só da máquina: não tem documento na nuvem.
+  O que ficou "por mandar" (guarda.py) sobe sozinho na próxima leitura com o crachá — no PC, pelo Ubuntu (o crachá sai do gcloud do Windows via cmd.exe).
 - A PORTA DO OFICIAL (passo 4, PREPARADA, nada no oficial): a Stella pede a mudança na casa (stellaMudancas: {caminho, muda, antes,
   por, porque?, criado}; só cria, ninguém muda nem apaga; coleções: `COLECOES_LOJA` do regras-teste.py = `aplica.COLECOES`); a
   função `stellaAplica` (functions/aplica.js) do OFICIAL aplica só com o SIM da digital: desafio → stellaSim/<sim> {pedido, tipo,

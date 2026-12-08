@@ -183,7 +183,7 @@ service cloud.firestore {
     }
     // o que o robô aprendeu na conversa com o dono (D3): cada robô escreve e lê só o próprio; o dono lê tudo e pode apagar
     // O CÉREBRO DA STELLA (dono 07/12 04:47: "a Stella é a colmeia, mora na nuvem; o PC potencializa"): UM cérebro só para os seis
-    // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos e /licoes) e o que lembra (stellaMemoria/<robô>).
+    // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos, /licoes, /estudo, /placar, /roteador, /saude) e o que lembra (stellaMemoria/<robô>).
     // Cada documento: {robo (quem gravou por último), linhas (uma linha JSON por linha)}; qualquer crachá da Stella lê e grava; o dono lê e apaga.
     function cerebro() {
       return request.resource.data.keys().hasOnly(['robo', 'linhas']) && request.resource.data.keys().hasAll(['robo', 'linhas'])
@@ -192,7 +192,8 @@ service cloud.firestore {
     }
     match /stellaAprendizado/{d} {
       allow read: if dono() || cracha();
-      allow create, update: if cracha() && d in ['casos', 'licoes', 'estudo'] && cerebro();   // estudo = a fila do estudo (08/12)
+      // estudo = a fila do estudo; placar, roteador e saude = o placar da prova, o roteador que aprende e a saúde dos degraus (08/12)
+      allow create, update: if cracha() && d in ['casos', 'licoes', 'estudo', 'placar', 'roteador', 'saude'] && cerebro();
       allow delete: if dono();
     }
     match /stellaMemoria/{r} {
