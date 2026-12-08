@@ -1,0 +1,127 @@
+diff -ru a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+--- a/src/97-reuniao-teste.js	2026-12-08 22:32:42.108585940 +0000
++++ b/src/97-reuniao-teste.js	2026-12-08 22:33:10.346160675 +0000
+@@ -60,8 +60,8 @@
+     f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
+   }
+   // a câmera de quem está na mesa: o MESMO monitor dos olhos do Argus (família .saMon), em grade
+-  function reuPonto(p) {   // o ponteiro dele por cima da câmera (x, y em % da tela dele; vem da sala junto com a foto) — nunca some
+-    var q = p.ponteiro || { x: 50, y: 50 };
++  function reuPonto(p) {   // o ponteiro dele por cima da câmera, no LUGAR dele (x, y em % da tela; vem da sala junto com a foto); sem lugar, nenhum
++    var q = p.ponteiro; if (!q) return '';
+     return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
+   }
+   // o que a câmera mostra (um lugar só para a grade e a visita): o VÍDEO ao vivo; sem vídeo, a foto; sem foto, o olho
+@@ -80,7 +80,7 @@
+     return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
+       '<span class="saTela">' + reuImagem(p) +
+       (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(String(REU.fala[p.id]).replace(/```/g, '')) + '</span>' : '') + '</span>' +
+-      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
++      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · olhando ' + esc(p.tela) : '') + '</span></button>';
+   }
+   function renderReuniao() {
+     var el = $('v-reuniao');
+diff -ru a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+--- a/src/nucleo/teste-ao-vivo.js	2026-12-08 22:32:42.092585939 +0000
++++ b/src/nucleo/teste-ao-vivo.js	2026-12-08 22:34:12.510906683 +0000
+@@ -140,27 +140,51 @@
+     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
+     return TV_A;
+   }
+-  // O PONTEIRO DE CADA UM (dono 04/12 00:07 "um mouse seu"; 05/12 17:26: "eu poder ver o ponteiro de cada um, e ele não deve
+-  // desaparecer, já que estou vendo sua tela — inclui o Argus e todas as sessões"): UM ponteiro por sessão, com o nome dela. Nasce na
+-  // 1ª ação (ou quando ela atende um chamado) e FICA na tela enquanto a sala vive — parado, mais apagado (dono 04/12 01:43); só sai
+-  // quando a sala termina. Antes de cada toque ele desliza até o botão, faz a onda e SÓ ENTÃO toca. Mesma curva do app.
+-  // O mesmo desenho (.tvRato) vai por cima das câmeras da Reunião, no ponto em que cada um está na tela DELE (97-reuniao-teste.js).
+-  var TV_RATOS = {}, TV_QUEM = '';
++  // O PONTEIRO DE CADA UM (dono 04/12 00:07 "um mouse seu"; 05/12 17:26 "não deve desaparecer, já que estou vendo sua tela") PRESO AO
++  // LUGAR (a mesa nova, dono 08/12: "Esboço olhando Ajustes" aparece EM AJUSTES; não há ponteiro "fora da tela"): o lugar de cada
++  // sessão é {tela, nome, k, x, y} — a tela em que ela está e o botão (o mesmo nome que o Argus usa; x, y = o ponto do último toque,
++  // em % da tela, quando o botão não está à vista). UM lugar só põe o ponteiro (tvRatoPoe, depois de cada desenho, ao rolar e ao
++  // girar): o dono está na MESMA tela → o ponteiro aparece em cima do botão (ele acompanha a rolagem); o dono em outra tela → nada no
++  // celular (a câmera da Reunião diz "olhando <tela>"). Antes de cada toque ele desliza até o botão, faz a onda e SÓ ENTÃO toca.
++  var TV_RATOS = {}, TV_LUGAR = {}, TV_QUEM = '';
+   function tvRatoNomeDe(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
+   function tvRatoHtml(s) { return '<i></i><b>' + esc(tvRatoNomeDe(s)) + '</b>'; }
+   function tvRato(s) {
+     s = s || TV_QUEM;
+     var r = TV_RATOS[s];
+-    if (!r) {
+-      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
+-      r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
+-      void r.offsetWidth;   // nasce no meio JÁ desenhado: o primeiro caminho anda daqui (sem isto, o 1º movimento saltava direto ao botão)
+-    }
++    if (!r) { r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s); document.body.appendChild(r); }
+     return r;
+   }
+-  function tvRatoVai(x, y, s) { var r = tvRato(s); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
+-  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
+-  function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
++  function tvAlvo(L) {   // o botão do lugar, se ele está nesta tela (o mesmo "o que se pode tocar" e o mesmo nome do Argus)
++    if (!L || !L.nome) return null;
++    tvArgus(); var a = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === L.nome; });
++    return a[L.k || 0] || null;
++  }
++  function tvRatoPonto(L) {   // onde o ponteiro do lugar fica NESTA tela: o meio do botão; sem o botão, o último toque; fora da vista = nenhum
++    var e = tvAlvo(L), q = e && e.getBoundingClientRect(), x, y;
++    if (q && q.width) { x = q.left + q.width / 2; y = q.top + q.height / 2; } else if (L && L.x != null) { x = L.x * innerWidth / 100; y = L.y * innerHeight / 100; } else return null;
++    return x < 0 || y < 0 || x > innerWidth || y > innerHeight ? null : { x: x, y: y };
++  }
++  function tvRatoPoe() {
++    Object.keys(TV_LUGAR).forEach(function (s) {
++      var L = TV_LUGAR[s], p = L.tela === S.view ? tvRatoPonto(L) : null, r = tvRato(s);
++      r.classList.toggle('on', !!p);
++      if (p) { r.classList.toggle('esq', p.x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(p.x) + 'px,' + Math.round(p.y) + 'px)'; }
++    });
++  }
++  function tvLugar(s, L) { TV_LUGAR[s || TV_QUEM] = L; tvRatoPoe(); }
++  function tvRatoVai(el, s) {   // vai até o botão: o lugar passa a ser ele, e o ponteiro desliza (a mesma curva do app)
++    s = s || TV_QUEM; var r = tvRato(s), q = el.getBoundingClientRect(); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900);
++    tvArgus(); var nome = window.__argus.nome(el), k = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; }).indexOf(el);
++    tvLugar(s, { tela: S.view, nome: nome, k: Math.max(0, k), x: (q.left + q.width / 2) * 100 / innerWidth, y: (q.top + q.height / 2) * 100 / innerHeight });
++    return tvPausa(REDUCED ? 0 : 460);
++  }
++  function tvRatoToque(el) {   // a onda; o toque que muda de tela leva o lugar junto (ele continua olhando a tela que abriu)
++    var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque');
++    return tvPausa(REDUCED ? 0 : 200).then(function () { el.click(); var L = TV_LUGAR[TV_QUEM]; if (L && L.tela !== S.view) tvLugar(TV_QUEM, Object.assign({}, L, { tela: S.view })); });
++  }
++  function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; TV_LUGAR = {}; }   // a sala terminou: cada um sai da tela
++  aposRender(tvRatoPoe); addEventListener('scroll', tvRatoPoe, { passive: true }); addEventListener('resize', tvRatoPoe);
+   function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+   var TV_FAZ = {
+     // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
+@@ -168,22 +192,18 @@
+     aba: function (o) {
+       if (typeof o.n !== 'number') throw new Error('falta n');
+       var e = document.querySelectorAll('#mainnav .mn')[o.n]; if (!e) throw new Error('aba não existe');
+-      var q = e.getBoundingClientRect();
+-      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
++      return tvRatoVai(e).then(function () { return tvRatoToque(e); });
+     },
+     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
+     toca: function (o) {
+       // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
+       tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
+       if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"');
+-      var e = achados[k]; e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect();
+-      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
++      var e = achados[k]; e.scrollIntoView({ block: 'nearest' });
++      return tvRatoVai(e).then(function () { return tvRatoToque(e); });
+     },
+-    rola: function (o) { // o arrasto: o dedo desce ou sobe no meio da tela, e a tela rola junto
+-      var y = +o.y || 0, sobe = y > scrollY, x = innerWidth / 2;
+-      return tvRatoVai(x, innerHeight * (sobe ? 0.7 : 0.3)).then(function () {
+-        window.scrollTo({ top: y, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvRatoVai(x, innerHeight * (sobe ? 0.3 : 0.7));
+-      });
++    rola: function (o) { // o arrasto: a tela rola e o ponteiro acompanha o botão dele (o lugar não muda)
++      window.scrollTo({ top: +o.y || 0, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvPausa(REDUCED ? 0 : 460).then(tvRatoPoe);
+     },
+     digita: function (o) {
+       var c = String(o.campo || ''), e = [].slice.call(document.querySelectorAll('input,textarea')).find(function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
+@@ -415,5 +435,5 @@
+       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
+     };
+     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
+-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; window.__tvAnda = tvAnda; } // provas e fotos: mostram cada estado sem a nuvem
++    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; window.__tvLugar = tvLugar; window.__tvAnda = tvAnda; } // provas e fotos: mostram cada estado sem a nuvem
+   });
