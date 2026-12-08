@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 19:05:36",
  "comeco": "2026-12-08 16:06:37",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.87,
+  "cinco_horas": 0,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 16:07:37",
+ "minutos": 0.7,
+ "resumo": "A regra 1e manda que uma sessão pesada (conversa longa) renasça sozinha numa conversa nova, com o mesmo nome, papel e chave: escreve `work/esbocos/FENIX-<SESSÃO>.md`, cria de uma vez a tarefa \"Fênix — <SESSÃO>\" e sai quando a nova chega à mesa.\n\n- **Fez:** leu o CLAUDE.md e `.claude/agents/esboco.md`. Não mudou nenhum arquivo e não rodou `tools/status.py`.\n- **Provas:** nenhuma, porque o trabalho era só ler.\n- **Precisa do dono:** nada.",
+ "voltas": 3,
+ "custo_usd": 0.00989989
 }
