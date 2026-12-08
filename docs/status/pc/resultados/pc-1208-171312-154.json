@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 17:13:12",
  "comeco": "2026-12-08 17:14:33",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.88,
+  "cinco_horas": 0.06,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 17:15:11",
+ "minutos": 0.4,
+ "resumo": "Não consegui entrar na mesa: a chave da mesa não está no ambiente. O segredo `ARGUS_MESA_CHAVE` não existe nesta rodada (conferi só se ele existe, nunca o valor).\n\n**O que fiz**\n- Tentei entrar com `mesa.py entra PC`. Ele parou com \"falta a chave\", então não entrei.\n- Por isso não escutei a mesa e não respondi nada nela. Não sei o que o dono pediu.\n\n**O que mudou:** nada. Não alterei arquivos nem fiz commits no ramo.\n\n**Provas:** não rodei nenhuma, porque não houve trabalho no código.\n\n**Precisa do dono:** colocar o segredo `ARGUS_MESA_CHAVE` no ambiente do plantão, a partir do \"Cofre da Mesa — PC\". Depois disso a sessão pode pedir este trabalho de novo ao PC.",
+ "voltas": 6,
+ "custo_usd": 0.38602580000000003
 }
