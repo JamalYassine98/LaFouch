@@ -137,6 +137,14 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   olha → planeja → toca → CONFERE, vários passos) · B3 (as ferramentas NA CONVERSA: a memória, o mapa, o que mudou hoje) · B4 (os 10
   conhecimentos) · B6 (o PLACAR por habilidade) · B7 (o treino do modelo do PC, depois) · a CONFERÊNCIA INTELIGENTE do Argus (o selo,
   3 partes) · o Argus lê as páginas de cobrança · a memória só (uma porta) · ligar tudo (NUVEM e PC).
+  (d) ATUALIZADA 08/12 (dono): não é mais "escolher UM degrau" — é o ROTEADOR QUE APRENDE em cima da escada que soma: por TIPO de
+  pergunta (conta, tela, pessoas, regra, toque…) ela guarda como o par grátis (Groq + PC) se sai (a prova, a auditoria, os vereditos do
+  dono) e decide a cada pergunta, conforme o que está DISPONÍVEL agora: só o par · o par + o Claude conferindo · o Claude direto.
+  (f) ATUALIZADA 08/12 (dono: "o resumo precisa ser MUITO bem elaborado — vocês farão parte da memória e as Fênix precisam dos detalhes"):
+  a MEMÓRIA EM CAMADAS que nunca perde — (1) o bruto fica INTEIRO para sempre (a lista viva, as atas, os casos, os commits); (2) os resumos
+  em camadas (o dia → o assunto → "onde estamos"), cada linha com o LINK para o bruto de onde veio; (3) a PROVA DA MEMÓRIA: um banco de
+  perguntas sobre as decisões do dono ("qual a ordem?", "o que é a planta?", "quem escreve o plano?") — o resumo novo só entra se responder
+  TODAS (como a lição que não pode piorar a prova); (4) a Fênix lê o "onde estamos" e BUSCA o detalhe no bruto pelo índice quando precisa.
   AS 7 IDEIAS (07/12, aprovadas): (a) os vereditos na nuvem — FEITO (aprende pela guarda) · (b) a SAÚDE DOS DEGRAUS na nuvem — FALTA
   (hoje só na memória de cada máquina) · (c) a lição nova APRIMORA a velha — FALTA (o estudo ainda só acrescenta) · (d) o DEGRAU ESCOLHIDO
   PELA NOTA da prova (por tipo de pergunta) — FALTA · (e) a ATA vira memória — em parte (ata.py) · (f) a MEMÓRIA LONGA RESUMIDA — FALTA ·
