@@ -311,6 +311,7 @@
 - para **ESBOCO**: Cérebro novo — regras publicadas no TESTE (f8d601127). (1) stellaCotas: saíram claude_usd e a página 'credito'; entraram claude_mes_usd, claude_reserva_usd, est
 - para **ESBOCO**: pronto 2 ('estuda' na placa, e1250a121): central/estuda.py + plantão + ponte (acao estuda/para_estudos na lista da ponte — se as regras da nuvem filtram a acao,
 - para **ESBOCO**: prova de raciocínio (cérebro novo, Ubuntu do PC, e1250a121): NOTA 10 de 12 nas DUAS rodadas — NÃO fica. Rodada 1: FALHA nao-faz-ainda (faltou 'ainda não'; disse
+- para **ESBOCO**: ESBOÇO pronto (Fila 30-casa-stella, esperando o dono): work/esbocos/casa-stella/ESBOCO.md — a casa da Stella (projeto só dela, porta oficial só leitura + pedido
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: O DONO AUTORIZOU (08/12) a chamada MÍNIMA ao Claude com a chave da NUVEM (Haiku, max_tokens 1) para ler o cabeçalho 'anthropic-organization-id' — sem mostrar a 
 - para **NUVEM**: AJUSTE do dono (08/12) na regra do 'plano' de stellaCotas: o plano do mês é AUTOMÁTICO — o Argus lê a página do plano no navegador do PC (as páginas de cobrança
