@@ -1,0 +1,14 @@
+{
+ "id": "pc-1208-181158",
+ "papel": "PC",
+ "quem": "PC",
+ "commit": "1d648bee0c8745568ba0ea9be0174693c48493ff",
+ "ramo": "pc/pc/pc-1208-181158",
+ "pedido_em": "2026-12-08 18:11:58",
+ "comeco": "2026-12-08 15:12:33",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "api",
+ "teto_hoje_usd": 24.93,
+ "gasto_hoje_usd": 0.0
+}
