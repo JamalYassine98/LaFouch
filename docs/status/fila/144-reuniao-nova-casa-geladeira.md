@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-work/esbocos/reuniao-nova (a ideia; montável depois do ok). Telas: Peças, Reunião, Ajustes
+APROVADO 08/12 — implementar (APP), um pacote · falta o montável da ESBOCO (fazendo)
+work/esbocos/reuniao-nova; mapa §1 reunião-nova. Telas: Peças, Reunião/escritório do Argus, Ajustes
