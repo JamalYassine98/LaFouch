@@ -16,6 +16,8 @@ const ARQ_DB = path.join(path.dirname(ARQ_FS), 'database.teste.rules.json'); // 
 const RETRATO = JSON.parse(fs.readFileSync(new URL('./retrato_nuvem.json', import.meta.url)));
 const UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'; // o dono do projeto lafouch-teste (tools/regras-teste.py)
 const FUT = Date.now() + 6 * 3600e3;
+// REGRA A: o plano no formato da página (o Argus do PC leu): {plano, dia, teto_reserva, fonte, lido_em}
+const PAG = (o) => Object.assign({ plano: 'max', dia: 12, teto_reserva: 10, fonte: 'pagina', lido_em: Timestamp.fromMillis(Date.now() - 60e3) }, o || {});
 const P = {
   'sem login': null,
   'dono do teste': { uid: UID_TESTE, email: RETRATO.dono.email },
@@ -239,6 +241,21 @@ const CASOS = [
   ['fs', 'dono do teste', 'o dono anota o plano (Max, renova dia 12, reserva US$ 20)', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })],
   ['fs', 'dono do teste', 'o dono troca para Ultra', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })), (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'ultra', dia: 12, teto_reserva: 20 })],
   ['fs', 'argus no PC', 'o robô lê o plano', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })), (c) => getDoc(doc(c.firestore(), 'stellaCotas', 'plano'))],
+  // REGRA A (dono 08/12): o Argus do PC anota o que LEU nas páginas — só {plano, dia, teto_reserva, fonte:'pagina', lido_em}
+  ['fs', 'argus no PC', 'REGRA A: o Argus do PC anota o plano lido na página', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG())],
+  ['fs', 'argus no PC', 'REGRA A: troca o que leu (Ultra, novo saldo)', true, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 10 })), (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG({ plano: 'ultra', teto_reserva: 37.5 }))],
+  ['fs', 'argus no PC', 'TRAVA A: campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG({ cartao: 'x' }))],
+  ['fs', 'argus no PC', 'TRAVA A: fonte que não é a página', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG({ fonte: 'chute' }))],
+  ['fs', 'argus no PC', 'TRAVA A: sem a hora da leitura', false, null, (c) => { const d = PAG(); delete d.lido_em; return setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), d); }],
+  ['fs', 'argus no PC', 'TRAVA A: hora da leitura no futuro', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG({ lido_em: Timestamp.fromMillis(Date.now() + 3600e3) }))],
+  ['fs', 'argus no PC', 'TRAVA A: hora da leitura em texto', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG({ lido_em: '08/12' }))],
+  ['fs', 'argus no PC', 'TRAVA A: teto negativo', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG({ teto_reserva: -1 }))],
+  ['fs', 'argus no PC', 'TRAVA A: outra página com o formato do plano', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', '2026-12'), PAG())],
+  ['fs', 'argus na nuvem', 'TRAVA A: o Argus da NUVEM não anota o plano', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG())],
+  ['fs', 'semp no PC', 'TRAVA A: outro robô no PC não anota o plano', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG())],
+  ['fs', 'argus vencido', 'TRAVA A: crachá vencido', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG())],
+  ['fs', 'cliente', 'TRAVA A: cliente com o formato da página', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG())],
+  ['fs', 'dono do teste', 'REGRA A: o dono também pode gravar no formato da página', true, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), PAG())],
   ['fs', 'argus no PC', 'TRAVA: o robô escreve o plano (o dinheiro é do dono)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'ultra', dia: 12, teto_reserva: 999 })],
   ['fs', 'argus no PC', 'TRAVA: o robô aumenta o teto da reserva', false, () => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'max', dia: 12, teto_reserva: 20 })), (c) => updateDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { teto_reserva: 999 })],
   ['fs', 'dono do teste', 'TRAVA: plano inventado', false, null, (c) => setDoc(doc(c.firestore(), 'stellaCotas', 'plano'), { plano: 'gold', dia: 12, teto_reserva: 20 })],

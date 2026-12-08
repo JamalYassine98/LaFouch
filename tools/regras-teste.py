@@ -284,7 +284,8 @@ ONDES_PRESENCA = ['pc', 'nuvem']
 # TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/cerebro/cotas.py, TABELA): UM livro só
 # na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'ciclo-AAAA-MM-DD' (o ciclo do plano do Claude, do dia em
 # que renova; 08/12) ou 'estado' (o tamanho de agora). E a página 'plano' (o PLANO DO MÊS, 08/12): {plano (sem|pro|max|ultra), dia (1–31),
-# teto_reserva (US$ ≥ 0)} — SÓ O DONO escreve (é dinheiro dele); os robôs só leem.
+# teto_reserva (US$ ≥ 0)} — o dono escreve; e o crachá do ARGUS DO PC também, só com fonte 'pagina' + lido_em (REGRA A, 08/12: ele
+# lê as páginas de cobrança); os outros robôs só leem.
 # Só os crachás da Stella (qualquer robô, PC ou nuvem) escrevem: cada cota é um número que só cresce (incremento) — menos na página
 # 'estado', que guarda o tamanho de agora —, e <cota>_fechado (sim/não) marca o degrau fechado. Ninguém apaga; o dono e os robôs leem.
 # Os nomes são os da TABELA do cotas.py (teste-regras-teste.js confere que são iguais).
@@ -294,23 +295,34 @@ def cotas():
     fechado = '\n          && '.join("(!('%s_fechado' in d) || d.%s_fechado is bool)" % (c, c) for c in CAMPOS_COTAS)
     todos = CAMPOS_COTAS + [c + '_fechado' for c in CAMPOS_COTAS]
     return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
-    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é só do dono
+    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
     function cotaOk(p, d, a) {
       return d.keys().hasOnly(%s)
           && %s
           && %s;
     }
-    // o PLANO DO MÊS (08/12): um dado só, do dono — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
-    function planoOk(d) {
-      return d.keys().hasOnly(['plano', 'dia', 'teto_reserva']) && d.keys().hasAll(['plano', 'dia', 'teto_reserva'])
-          && d.plano in ['sem', 'pro', 'max', 'ultra'] && d.dia is int && d.dia >= 1 && d.dia <= 31
+    // o PLANO DO MÊS (08/12): um dado só — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
+    function planoValores(d) {
+      return d.plano in ['sem', 'pro', 'max', 'ultra'] && d.dia is int && d.dia >= 1 && d.dia <= 31
           && d.teto_reserva is number && d.teto_reserva >= 0;
     }
+    // o dono anota à mão: só os 3 campos
+    function planoDono(d) {
+      return d.keys().hasOnly(['plano', 'dia', 'teto_reserva']) && d.keys().hasAll(['plano', 'dia', 'teto_reserva']) && planoValores(d);
+    }
+    // REGRA A (dono 08/12): o Argus do PC LÊ as páginas (o plano e o dia no claude.ai, o saldo da conta da loja = o teto da reserva) e
+    // anota com a marca de onde veio (fonte 'pagina') e quando leu (lido_em, a hora do servidor ou antes) — nenhum outro campo
+    function planoPagina(d) {
+      return d.keys().hasOnly(['plano', 'dia', 'teto_reserva', 'fonte', 'lido_em']) && d.keys().hasAll(['plano', 'dia', 'teto_reserva', 'fonte', 'lido_em'])
+          && planoValores(d) && d.fonte == 'pagina' && d.lido_em is timestamp && d.lido_em <= request.time;
+    }
+    function argusPc() { return cracha() && request.auth.token.robo == 'argus' && request.auth.token.onde == 'pc'; }
     match /stellaCotas/{p} {
       allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
       allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|ciclo-[0-9]{4}-[0-9]{2}-[0-9]{2}|estado)$') && cotaOk(p, request.resource.data, {});
       allow update: if cracha() && p != 'plano' && cotaOk(p, request.resource.data, resource.data);
-      allow create, update: if dono() && p == 'plano' && planoOk(request.resource.data);
+      allow create, update: if p == 'plano' && ((dono() && (planoDono(request.resource.data) || planoPagina(request.resource.data)))
+                                              || (argusPc() && planoPagina(request.resource.data)));
     }
     // TESTE (06/12/2026): as PENDÊNCIAS dos robôs para a Central Stella — UM lugar só (avisos das cotas e os casos do gravador).
     // O robô do crachá cria e substitui as suas (o caso do gravador conta as vezes); 'em' é a hora do servidor; o dono lê e apaga.
@@ -352,11 +364,35 @@ CABECA_CASA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules 
                "// O dono ainda não tem login na casa (o app abre a casa no passo 5): dono() = ninguém; ele vê pelo console. O resto fica fechado.\n")
 
 
+# A PORTA DO OFICIAL (passo 4 da casa, 08/12): o PEDIDO de mudança na loja (stellaMudancas/<id>) — o robô do crachá cria só a mudança
+# (muda) e como desfazer (antes), com os MESMOS campos, num documento de uma coleção permitida; ninguém muda nem apaga (o sim da digital
+# é preso à impressão do pedido inteiro). Quem aplica é a stellaAplica do OFICIAL (functions/aplica.js; a mesma lista COLECOES, o
+# teste-aplica.js confere).
+COLECOES_LOJA = ['produtos']
+def mudancas():
+    return """    // A PORTA DO OFICIAL (08/12): o pedido de mudança na loja — só a mudança e como desfazer; ninguém muda nem apaga; quem aplica é a
+    // stellaAplica do OFICIAL, só com o sim da digital do dono
+    match /stellaMudancas/{id} {
+      allow read: if dono() || cracha();
+      allow create: if cracha() && id.matches('^[A-Za-z0-9_-]{1,80}$')
+        && request.resource.data.keys().hasOnly(['caminho', 'muda', 'antes', 'por', 'porque', 'criado'])
+        && request.resource.data.keys().hasAll(['caminho', 'muda', 'antes', 'por', 'criado'])
+        && request.resource.data.caminho is string && request.resource.data.caminho.matches('^(%s)/[A-Za-z0-9_-]{1,120}$')
+        && request.resource.data.muda is map && request.resource.data.antes is map
+        && request.resource.data.muda.size() >= 1 && request.resource.data.muda.size() <= 20
+        && request.resource.data.muda.keys().hasOnly(request.resource.data.antes.keys())
+        && request.resource.data.antes.keys().hasOnly(request.resource.data.muda.keys())
+        && request.resource.data.por == request.auth.token.robo && request.resource.data.criado == request.time
+        && request.resource.data.get('porque', '') is string && request.resource.data.get('porque', '').size() <= 500;
+    }
+""" % '|'.join(COLECOES_LOJA)
+
+
 def casa_regras(real):
     cracha = pedaco(real, 'function robos()', 'function sessao()')
     cerebro = pedaco(real, '// O CÉREBRO DA STELLA', '// máquinas (fatia 2)')
     return (CABECA_CASA + "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n"
-            "    function dono() { return false; }\n" + cracha + cerebro + livro() + '  }\n}\n')
+            "    function dono() { return false; }\n" + cracha + cerebro + livro() + mudancas() + '  }\n}\n')
 
 
 

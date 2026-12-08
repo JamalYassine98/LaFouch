@@ -23,6 +23,15 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - Publicar: `firebase deploy --config firebase.stella.json --project lafouch-stella --only firestore:rules,functions:stellaPasse`;
   o corpo: `bash work/stella/central/nuvem/sobe.sh` (projeto, conta e presença vêm da casa.py). A stellaMesa do teste liga o trabalho
   da casa e lê o livro da casa (a conta das funções do teste tem só run.jobsExecutorWithOverrides no trabalho e datastore.viewer na casa).
+- REGRA A (dono 08/12): a página stellaCotas/plano aceita também o crachá do ARGUS DO PC, só com {plano, dia, teto_reserva,
+  fonte:'pagina', lido_em ≤ agora} (o que ele leu nas páginas de cobrança); o dono grava os 3 campos ou o mesmo formato. Prova:
+  `casa_vivo.mjs` (casa, 27 casos) e `teste_vivo.mjs` (teste) em work/stella/robos/argus/setor_nuvem, no emulador.
+- A PORTA DO OFICIAL (passo 4, PREPARADA, nada no oficial): a Stella pede a mudança na casa (stellaMudancas: {caminho, muda, antes,
+  por, porque?, criado}; só cria, ninguém muda nem apaga; coleções: `COLECOES_LOJA` do regras-teste.py = `aplica.COLECOES`); a
+  função `stellaAplica` (functions/aplica.js) do OFICIAL aplica só com o SIM da digital: desafio → stellaSim/<sim> {pedido, tipo,
+  impressão, ate = 5 min, usado}; aplica confere a passkey sobre o sim, o prazo, o uso único, a impressão e se a loja ainda está como o
+  pedido viu; guarda stellaAplicados/<pedido> {antes, depois}; desfazer = o mesmo caminho com sim novo. Prova: functions/teste-aplica.js
+  (banco de mentira + emulador do Firestore). Ler o oficial = papéis só de leitura para a stella-casa (a lista para o dono publicar).
 
 ## Projeto de TESTE lafouch-teste (Fase 3, liberada pelo dono 28/11 17:25)
 - Regras: `firestore.teste.rules` e `storage.teste.rules` são GERADAS por `python3 tools/regras-teste.py` a partir do `firestore.rules`

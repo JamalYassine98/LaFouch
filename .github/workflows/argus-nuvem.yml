@@ -32,6 +32,10 @@ jobs:
         run: |
           npx firebase emulators:exec --only firestore,storage,database --project demo-argus-teste "node teste_vivo.mjs $GITHUB_WORKSPACE/firestore.teste.rules $GITHUB_WORKSPACE/storage.teste.rules $RUNNER_TEMP/teste_vivo.json" 2>&1 | tee $RUNNER_TEMP/teste_vivo.txt
           test -s $RUNNER_TEMP/teste_vivo.json
+      - name: A casa da Stella no emulador (cérebro, regra A do plano, pedido de mudança na loja)
+        if: always()
+        working-directory: work/stella/robos/argus/setor_nuvem
+        run: npx firebase emulators:exec --only firestore --project demo-casa-stella "node casa_vivo.mjs $GITHUB_WORKSPACE/firestore.stella.rules"
       - name: Testes das funções
         if: always()
         working-directory: functions
