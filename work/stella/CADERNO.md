@@ -90,6 +90,10 @@ work/esbocos/  work/kit/  work/obsoletos/
 as 5 travas) → (3) a VOZ e os OUVIDOS do Argus (a régua vira o ouvido real: quem fala e o que quer) → (4) o CÉREBRO (as melhorias
 aprovadas; "não ser mente fechada") → (5) TODOS os outros robôs e os papéis deles (o dono já planejou) → (6) a SUPER LIMPEZA (§10) —
 "é certeza que eles vão vir bugados". O vazamento (passo 4) continua para quando o laboratório for ao oficial.
+**A ORDEM NOVA (dono 08/12 madrugada: "quanto antes fizermos essa melhoria do cérebro, melhor"):** (1) o CÉREBRO agora (a versão
+"praticamente final": o plano do mês, os degraus, o estudo em faixas, os olhos do Argus no PC, a placa de vídeo pelos pedidos) → (2) TODOS
+os ROBÔS → (3) a melhoria da MESA DE REUNIÃO (a mesa nova, o chat único) → (4) as VOZES (a régua já corre EM PARALELO) → (5) as ANIMAÇÕES
+(depois da régua das vozes, também em paralelo com o resto) → a SUPER LIMPEZA no fim.
 
 ### Feito (05–07/12) — implementado, bugado em partes (os defeitos vão para os passos da ordem)
 - **Os passos 1–3** de 05/12: o índice da memória · o sinal de vida do PC e o escudinho · os olhos e ouvidos do Argus na sala.
