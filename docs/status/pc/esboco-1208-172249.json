@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1208-172249",
+ "papel": "ESBOCO",
+ "tarefa": "No Ubuntu do PC, na pasta do projeto (é só leitura: não mude nenhum arquivo), rode a conversa de VERDADE do Argus com o cérebro da Stella (a escada inteligente) para 2 perguntas simples do dono e me devolva o resultado exato. Use o python do Argus (~/.argus/venv/bin/python) e o caderno das cotas como o plantão liga (cotas.usar(cotas.CadernoNuvem(...)) se precisar; senão o padrão). Código: cd work/stella/robos/argus/motor && ~/.argus/venv/bin/python -c \"import json,pede_stella as P; [print(json.dumps(dict(pergunta=q, **{k:v for k,v in P.conversa(q).items() if k in ('texto','degrau','caminho','gasto')}), ensure_ascii=False)) for q in ('Argus, o que mudou hoje?','Argus, quantas telas aprovadas tem o mapa?')]\". No resumo final: para cada pergunta, a resposta (texto) inteira, o degrau, o gasto e as 3 primeiras linhas do caminho. Se der erro, o erro exato.",
+ "commit": "d6caab1412cd9f2b054d24658b22bedd2bdb268c",
+ "quem": "ESBOCO",
+ "em": "2026-12-08 17:22:49",
+ "modelo": "sonnet"
+}
