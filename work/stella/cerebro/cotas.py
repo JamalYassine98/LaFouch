@@ -250,3 +250,51 @@ def confere_real(real, agora=None):
                                'sub': 'eu contei US$ %s; o Console mostra US$ %s — procurar o motivo' % (num(y), num(real)), 'grave': True})
         except IOError: pass
     return dif
+
+
+# A SOBRA QUE ESTUDA (dono 08/12: "isso é matemática — se eu tenho 50% do plano e já é quinta, ele reseta no sábado, e a Stella viu que
+# todas as minhas pendências acabaram, ela pode estudar; sobra 10%, eu digo se ela estuda esse resto ou se uso para outra coisa").
+# Só nos últimos dias do ciclo; a conta usa o RITMO do próprio ciclo (com folga) para não tirar o que o dono ainda vai usar; o ÚLTIMO
+# pedaço (10% do mês) é sempre do dono. Ela CONSULTA primeiro (uma pendência do Titan); se o dono esquecer (24 h sem resposta) e as
+# pendências dele acabaram, pode estudar. O pedido do dono para o estudo na hora (o estudo diário aprovado; não é daqui).
+DIAS_FINAIS, FOLGA_RITMO, ULTIMO, ESPERA_H = 3, 1.3, 0.10, 24
+
+
+def _proximo_ciclo(agora, dia):
+    import calendar
+    ini = datetime.date.fromisoformat(_ciclo(agora, dia)); a, m = (ini.year + 1, 1) if ini.month == 12 else (ini.year, ini.month + 1)
+    return datetime.date(a, m, min(dia, calendar.monthrange(a, m)[1]))
+
+
+def sobra_estudo(agora=None, pendencias_do_dono=0, dono=None, ultimo=None, esperou_h=0):
+    """quanto dos CRÉDITOS DO MÊS a Stella pode usar para estudar agora (US$) e se precisa perguntar.
+    dono = a resposta à pergunta ('sim' / 'nao' / None = não respondeu); ultimo = o que o dono decidiu do último pedaço ('estuda' /
+    'guarda' / None); esperou_h = horas desde que perguntou. Volta {'pode', 'sobra', 'ultimo', 'pergunta', 'motivo'}."""
+    p = plano(agora); lim = p['credito_mes']
+    nada = lambda m: {'pode': 0.0, 'sobra': 0.0, 'ultimo': 0.0, 'pergunta': False, 'motivo': m}
+    if not lim: return nada('o plano não traz créditos do mês')
+    if not pode('claude_mes_usd', 0, agora): return nada('os créditos do mês estão fechados')
+    hoje = datetime.datetime.utcfromtimestamp(agora or time.time()).date()
+    ini = datetime.date.fromisoformat(_ciclo(agora, p['dia'])); fim = _proximo_ciclo(agora, p['dia'])
+    faltam, passaram = (fim - hoje).days, max((hoje - ini).days, 1)
+    if faltam > DIAS_FINAIS: return nada('ainda faltam %d dias para renovar' % faltam)
+    try: usado = _cad().le(periodo('claude_mes_usd', agora)).get('claude_mes_usd', 0)
+    except IOError: return nada('sem o caderno das cotas')
+    previsto = usado / passaram * faltam * FOLGA_RITMO   # o que o dono ainda deve usar até renovar, pelo ritmo do ciclo, com folga
+    livre = max(lim - usado - previsto, 0.0); ult = min(lim * ULTIMO, livre); sobra = livre - ult
+    r = {'pode': 0.0, 'sobra': round(sobra, 2), 'ultimo': round(ult, 2), 'pergunta': False, 'motivo': ''}
+    if sobra <= 0 and ult <= 0: r['motivo'] = 'não sobra nada (o ritmo do mês usa tudo)'; return r
+    if dono == 'nao': r['motivo'] = 'o dono disse não'; return r
+    if dono is None:
+        if esperou_h < ESPERA_H or pendencias_do_dono:
+            r['pergunta'] = esperou_h == 0; r['motivo'] = 'perguntar ao dono' if esperou_h == 0 else 'esperando a resposta do dono'
+            if r['pergunta']:
+                num = lambda x: ('%.2f' % x).replace('.', ',')
+                try: _cad().pendencia('titan-sobra-%s' % periodo('claude_mes_usd', agora), {'robo': 'titan', 'titulo': 'Sobraram créditos do mês',
+                                     'sub': 'US$ %s até renovar em %s; posso estudar? (os últimos US$ %s são seus)' % (num(sobra), fim.strftime('%d/%m'), num(ult)), 'grave': False})
+                except IOError: pass
+            return r
+        r['motivo'] = 'o dono não respondeu em %d h e as pendências dele acabaram' % ESPERA_H
+    else: r['motivo'] = 'o dono disse sim'
+    r['pode'] = round(sobra + (ult if ultimo == 'estuda' else 0), 2)
+    return r

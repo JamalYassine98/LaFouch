@@ -80,3 +80,11 @@ certeza = fala a melhor resposta que tem (o robô nunca fica mudo). A pergunta l
 sessão faz agora / terminou por último) — o "falta muito?" responde no degrau barato. Quem fala é o robô; o degrau fica por baixo.
 Falta: o PC rodar a prova de raciocínio com o cérebro de verdade (só fica se 12/12) · a NUVEM refazer a imagem do Argus da nuvem
 (o código novo + docs/status/sessoes na imagem, para o andamento) · ligar o plano de verdade no caderno (o dono: Max até 12/12 → Ultra).
+
+## FEITO — A SOBRA QUE ESTUDA, parte 4 (a conta) (ESBOCO 08/12; prova_cotas 46/46)
+cotas.sobra_estudo(agora, pendencias_do_dono, dono, ultimo, esperou_h): só nos 3 últimos dias do ciclo · o que o dono ainda deve usar =
+o ritmo do ciclo × os dias que faltam × 1,3 (folga) · o ÚLTIMO pedaço (10% do mês) é sempre do dono ('estuda' ou 'guarda') · 1ª vez =
+pendência do Titan "Sobraram créditos do mês… posso estudar?" · sim = estuda a sobra · não = zero · sem resposta em 24 h e sem
+pendências do dono = estuda a sobra (nunca o último pedaço). Vale para os CRÉDITOS DE API do plano (contados pela Stella); a sobra do
+USO DO PLANO (5 h / semana) entra quando o Argus ler a página de uso (parte 3). Falta ligar: quem chama a conta (o ciclo do PC) e o
+estudo de verdade (work/esbocos/stella-estudo/).
