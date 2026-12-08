@@ -76,4 +76,7 @@ caso('o Haiku respondeu com certeza e o Sonnet conferiu em segundo plano', r['de
 R2 = escada.rota('x' * 8000, peso_='pesado', tipo='outro')
 caso('o Haiku errou 12 vezes COM certeza: o tipo cai abaixo do piso e começa no Sonnet', R2[0] == 'Sonnet' and escada.chance('Haiku', 'pesado', 'outro') < escada.PISO, (R2, escada.chance('Haiku', 'pesado', 'outro')))
 escada.SORTE = lambda: 1.0
+# 9 · as sessões (o claude -p do olho no PC) escolhem o modelo pelo mesmo peso
+M = [escada.modelo_sessao(t)[0] for t in ('conta quantas telas tem o mapa', 'compara o retrato da tela Início com a foto', 'implementa o item 141 em src/', 'por que a prova caiu?')]
+caso('a sessão: contar = haiku · comparar = sonnet · implementar = opus · investigar a causa = sonnet', M == ['haiku', 'sonnet', 'opus', 'sonnet'], M)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

@@ -6,7 +6,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o mesmo no PC e na nuvem. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
 # perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
 # Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
-import json, os, time, urllib.request, urllib.error
+import json, os, time, threading, urllib.request, urllib.error
+_TRAVA = threading.RLock()   # duas linhas ao mesmo tempo (a conversa e a conferência em segundo plano) não se atropelam
 
 NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
 MAX = 1500            # a nuvem guarda as últimas N linhas de cada documento (o documento tem limite de tamanho)
@@ -58,7 +59,7 @@ def _copia(arq):
 
 
 def _guarda_copia(arq, linhas, por_mandar):
-    os.makedirs(os.path.dirname(arq), exist_ok=True); t = arq + '.novo'
+    os.makedirs(os.path.dirname(arq), exist_ok=True); t = '%s.novo-%d-%d' % (arq, os.getpid(), threading.get_ident())   # cada um com o seu rascunho
     with open(t, 'w', encoding='utf-8') as o:
         for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
     os.replace(t, arq)
@@ -110,5 +111,11 @@ def le(col, doc, arq):
 
 
 def grava(col, doc, arq, linhas):
-    linhas = list(linhas); _guarda_copia(arq, linhas, True); _VISTO[(col, doc, arq)] = (time.time(), linhas)
-    if _manda(col, doc, linhas, arq): _guarda_copia(arq, linhas, False)
+    with _TRAVA:
+        linhas = list(linhas); _guarda_copia(arq, linhas, True); _VISTO[(col, doc, arq)] = (time.time(), linhas)
+        if _manda(col, doc, linhas, arq): _guarda_copia(arq, linhas, False)
+
+
+def acrescenta(col, doc, arq, linha):
+    """põe UMA linha no fim, lendo e gravando sob a mesma trava (ler, somar e gravar em dois passos perdia a linha do outro)."""
+    with _TRAVA: grava(col, doc, arq, le(col, doc, arq) + [linha])

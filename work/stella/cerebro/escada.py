@@ -293,8 +293,7 @@ def _audita(texto, j, rasc, aceita, prazo, compara, cima):
     r = pensa(texto + RASCUNHOS % '\n'.join(rasc), (), aceita=aceita, prazo=prazo, ordem=cima)
     if not r['resposta']: return
     ok = compara(j, r['resposta']) if compara else True
-    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
-    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+    guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
 
 
 # A ESCADA INTELIGENTE (dono 08/12: "ele decide exatamente o que precisa"; "quanto mais sobe, aproveita os níveis anteriores como suporte,
@@ -363,8 +362,7 @@ def _resumo(j):   # o rascunho que sobe: só o que decide (o JSON inteiro dobrav
 
 def _anota_subida(tipo, nome, subiu):
     import guarda
-    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
-    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': tipo or 'outro', 'degrau': nome, 'subiu': bool(subiu), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+    guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': tipo or 'outro', 'degrau': nome, 'subiu': bool(subiu), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
 
 
 # O HAIKU TAMBÉM ERRA (dono 08/12: "se até o Haiku errar fica difícil"): não basta contar quando ele sobe — o perigo é ele responder com
@@ -384,8 +382,7 @@ def _confere_degrau(texto, rasc, j, nome, de_cima, aceita, prazo, compara, tipo)
     if not r['resposta']: return
     certo = compara(j, r['resposta']) if compara else True
     import guarda
-    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
-    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': tipo or 'outro', 'degrau': nome, 'subiu': not certo, 'auditado': True, 'por': de_cima, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+    guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': tipo or 'outro', 'degrau': nome, 'subiu': not certo, 'auditado': True, 'por': de_cima, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
 
 
 def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None, compara=None):
@@ -407,6 +404,22 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
         if isinstance(u, dict): ultima = (u, nome); rasc = list(rasc) + ['- %s (sem certeza — o de cima confere): %s' % (nome, _resumo(u))]
     if primeiro: _anota_subida(tipo, primeiro, True)
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}
+
+
+# AS SESSÕES TAMBÉM ESCOLHEM O MODELO (dono 08/12: "o Claude mesmo precisa alternar entre Haiku, Sonnet e Opus de forma inteligente";
+# work/esbocos/sessoes-potenciadas: o olho–PC roda `claude -p`). A sessão gasta o LIMITE DA SEMANA do plano, que pesa como o preço do
+# modelo: o trabalho do olho vem com o modelo do peso — o Opus para programar e para a lógica pesada, o Sonnet para investigar e
+# comparar, o Haiku para o simples (ler, contar, resumir, conferir uma lista). Na dúvida, sobe (os mesmos resultados vêm antes do gasto).
+MODELO_SESSAO = {'simples': 'haiku', 'normal': 'sonnet', 'pesado': 'sonnet', 'muito': 'opus'}
+_LEVE = re.compile(r'^\W*(conta|lista|resume|l[eê]\b|busca|procura|confere a lista|copia|mostra)', re.I)
+_MEXE = re.compile(r'(implementa|conserta|corrig|muda[r ]|escrev|cria[r ]|refaz|edita|commit|publica)', re.I)
+
+
+def modelo_sessao(pedido):
+    """o modelo do `claude -p` de um olho para este pedido → (haiku|sonnet|opus, o peso). Mexer em código = programar = opus."""
+    p = 'muito' if _MEXE.search(pedido or '') else peso(pedido)
+    if p == 'normal' and _LEVE.search(pedido or ''): p = 'simples'
+    return MODELO_SESSAO[p], p
 
 
 def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):

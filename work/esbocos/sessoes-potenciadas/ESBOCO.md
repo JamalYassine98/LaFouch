@@ -72,3 +72,7 @@ Um pedido por vez por papel; papéis diferentes ao mesmo tempo (o PC aguenta; a 
 2. ESBOCO: o `status.py pede-pc` e a leitura do resultado. Prova: a ESBOCO pede uma prova ao PC e responde no chat.
 3. Todas as sessões passam a usar; sai a trava e os "olhos" colados à mão (o esboço antigo vai para work/obsoletos).
 4. Arrumar o app do Claude (o "desorganizado"): uma conversa por papel, com o nome; as velhas e as Fênix antigas arquivadas pelo dono.
+
+## O MODELO DE CADA TRABALHO (08/12, a escada inteligente — dono: "o Claude mesmo precisa alternar entre Haiku, Sonnet e Opus")
+O plantão roda o olho–PC com `claude -p --model <m>`, m = escada.modelo_sessao(pedido): mexer em código (implementar, consertar, escrever) = opus · investigar, comparar, "por que" = sonnet · ler, contar, listar, resumir = haiku. O limite da semana do plano pesa pelo modelo: o simples não gasta o Opus. O pedido (docs/status/pc/<id>.json) pode trazer "modelo" escrito pela sessão-nuvem; sem ele, vale a escolha da escada.
+

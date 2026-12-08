@@ -50,4 +50,7 @@ def so_groq(d, texto, imagens, prazo=None, _de_novo=False, **k):
 escada._pergunta_degrau = so_groq; CH.clear(); escada._SAUDE.clear()
 r = escada.soma('x', compara=difere)
 caso('e vice-versa: o PC caiu → o Groq + o Claude (o Claude confere o rascunho do Groq)', r['degrau'] == 'Haiku' and 'Groq' in CH and 'Haiku' in CH, (r.get('degrau'), CH))
+import threading as _th
+for _t in _th.enumerate():
+    if _t.daemon: _t.join(5)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
