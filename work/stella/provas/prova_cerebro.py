@@ -117,7 +117,7 @@ def _conv(self):
 S.do_POST = _conv; PERGUNTAS.clear(); CHAMADAS.clear()
 r = pede_stella.conversa('Argus, o que você vê?', 'ajustes', ['Ajustes', 'Contas ligadas'], [{'de': 'dono', 'texto': 'Oi'}])
 S.do_POST = _srv_ant
-ok('conversa: B1 (dono 06/12 20:52) — quem PENSA a conversa é o Groq (o grande, grátis); o PC fica de reserva', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq' and CHAMADAS == ['groq:conversa'], str(r))
+ok('conversa: A ESCADA QUE SOMA (07/12) — o Groq e o PC pensam JUNTOS; concordaram = vale, sem gastar', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq+PC' and sorted(CHAMADAS) == ['groq:conversa', 'pc:conversa'], str(r))
 ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a mensagem', all(x in PERGUNTAS[-1] for x in ('Ficha de personalidade do Argus', 'ajustes', 'Contas ligadas', 'Argus, o que você vê?', 'dono: Oi')), PERGUNTAS[-1][:160])
 ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
 # os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
@@ -151,11 +151,11 @@ def _conv_duvida(self):
     CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
 S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
 r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
-ok('degraus por pergunta: o Groq sem certeza (0,3) → sobe (o PC, menor, é só reserva: não é perguntado); o Haiku, pago pelos créditos do mês, responde', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and CHAMADAS == ['groq', 'claude:claude-haiku-5-5'], str(r3) + str(CHAMADAS))
+ok('a escada que soma: o Groq e o PC sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + os rascunhos e decide', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and sorted(CHAMADAS[:2]) == ['groq', 'pc'] and CHAMADAS[2:] == ['claude:claude-haiku-5-5'] and 'RASCUNHOS DE DOIS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
 ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
 cotas.poe_plano('sem', 1, 10); CHAMADAS.clear()
 r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
-ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a melhor resposta que tem', r4['texto'] == 'Acho que falta pouco.' and CHAMADAS == ['groq'], str(r4) + str(CHAMADAS))
+ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a melhor resposta que tem', r4['texto'] == 'Acho que falta pouco.' and sorted(CHAMADAS) == ['groq', 'pc'], str(r4) + str(CHAMADAS))
 ok('a reserva nunca é tocada na conversa', not any(k.endswith('-tocada') for k in CAD.pend), str(list(CAD.pend)))
 S.do_POST = _srv_ant2; cotas.poe_plano('max', 1, 10)
 GER = []

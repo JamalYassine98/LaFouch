@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS · o Argus PEDE À STELLA (dono 05/12 14:33: "um cérebro só"). O cérebro é dela (work/stella/cerebro/escada.py); aqui mora só
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
-import os
+import os, json
 sys.path.insert(0, casa.cerebro()); import escada, caderno   # o cérebro e o caderno da Stella (um só para os seis)
 
 PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
@@ -119,13 +119,25 @@ def _telas():
     except Exception: return []
 
 
+def _mesma_resposta(a, b):
+    """duas respostas da conversa CONCORDAM? (texto livre nunca sai igual): o mesmo toque (ou nenhum) e os mesmos números."""
+    import re
+    ac = lambda j: json.dumps(j.get('acao'), sort_keys=True, ensure_ascii=False).lower() if isinstance(j.get('acao'), dict) else ''
+    num = lambda j: sorted(re.findall(r'\d+(?:[.,]\d+)?', j.get('resposta') or ''))
+    return ac(a) == ac(b) and num(a) == num(b)
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
     p = ('%s\n\nVocê está %s. A tela do SEU aparelho (a que '
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
-         'espanhol), no máximo 3 frases curtas, só com o que você sabe (a tela, a conversa e a sua ficha); quando não sabe, diga o que '
-         'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
+         'espanhol), no máximo 3 frases curtas. Os FATOS (causa, número, botão, o que há na tela) só com o que você sabe (a tela, a '
+         'conversa e a sua ficha); quando não sabe um fato, diga o que falta para saber. Mas você também conversa com PESSOAS: quando a '
+         'mensagem é gente e não dado (o dono apresenta alguém — a mãe, um parente, um cliente —, cumprimenta, agradece, brinca), responda '
+         'como uma pessoa educada e calorosa, no seu jeito sério ("Muito prazer, senhora. Sou o Argus…"), sem pedir tela nem dados: a regra '
+         '"não inventar" vale para FATOS, não para a gentileza. Se o dono disser que você não entendeu (ou repetir o pedido), REPENSE o que ele '
+         'quis dizer e responda diferente — nunca repita a mesma resposta. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
          'conversar e TOCAR um botão no SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera na Reunião — nunca no '
          'celular dele): para tocar, ponha na resposta "acao": {"faz": "toca", "texto": "<o texto visível do botão ou da linha>"} e diga '
          'em "resposta" o que vai tocar. Um toque por mensagem. O QUE AINDA NÃO FAZ: chamar ou acordar as sessões, mudar o app de '
@@ -144,8 +156,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
         try: return j.get('certeza') is None or float(j['certeza']) >= minimo
         except (TypeError, ValueError): return True
-    r = escada.pensa(p, (), aceita=serve, prazo=PRAZO_CONVERSA,
-                     ordem=escada.CONVERSA if ate == escada.GRATIS else None, reserva=escada.RESERVA)   # 08/12: os degraus por pergunta (o grátis primeiro; sobe na dúvida)
+    # 08/12: os degraus por pergunta + A ESCADA QUE SOMA (07/12): o Groq e o PC respondem JUNTOS; concordam (o mesmo toque, os mesmos
+    # números) com certeza = vale; discordam ou sem certeza = o Claude (pelo plano do mês) recebe os FATOS + os rascunhos e DECIDE
+    r = escada.soma(p, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta) if ate == escada.GRATIS else escada.pensa(p, (), aceita=serve, prazo=PRAZO_CONVERSA)
     # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
     j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
     t = j.get('resposta') if j and isinstance(j.get('resposta'), str) else None

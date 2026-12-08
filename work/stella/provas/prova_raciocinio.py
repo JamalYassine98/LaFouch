@@ -23,13 +23,14 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
     if 'acorda' in m: return {'texto': 'Ainda não faço isso, senhor; vem nas próximas aulas.'}
     if 'conserta' in m: return {'texto': 'Eu só olho e conto, senhor: o conserto é da APP.'}
     if 'primeiro' in m: return {'texto': 'Primeiro Peças, senhor: o preço da peça mora lá.'}
+    if 'apresentar' in m: return {'texto': 'Muito prazer, senhora. Sou o Argus, o segurança do seu filho.'}
     if 'vendo' in m: return {'texto': 'Estou na Reunião, senhor: a lista de esboços e o Fechar mesa.'}
     return {'texto': 'Não sei a causa, senhor. Na tela de Ajustes o Salvar não aparece; falta ver o caso no gravador.'}
 
 
 def responde(caso):
     pensa = mentira if falso else vigia.pensa_argus
-    try: rp = pensa(caso['msg'], caso.get('tela'), caso.get('textos') or [], [{'de': 'dono', 'texto': caso['msg']}]) or {}
+    try: rp = pensa(caso['msg'], caso.get('tela'), caso.get('textos') or [], list(caso.get('historico') or []) + [{'de': 'dono', 'texto': caso['msg']}]) or {}
     except Exception as e: rp = {'texto': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
     quis = rp.get('acao'); acao = vigia.toque_pedido(caso['msg'], quis, caso.get('textos') or [], [])   # a mesma trava das mãos
     texto = vigia.fala_final(caso['msg'], rp.get('texto'), quis, acao, caso.get('textos') or [])      # o mesmo "o que chega ao dono" da Reunião

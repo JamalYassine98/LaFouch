@@ -38,5 +38,5 @@ ok('B1: sem cota do Groq, o PC responde (o Argus nunca some)', chamadas == ['Gro
 escada._SAUDE.clear(); escada._pergunta_degrau = bom; chamadas.clear(); escada.pensa('x', ate='Groq')
 ok('B1: sem ordem (olhar fotos), a escada de sempre: o PC primeiro', chamadas[0] == 'PC', str(chamadas))
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import inspect, pede_stella
-ok('B1 + 08/12: a conversa do Argus usa a escada da conversa (Groq pensa, PC reserva, depois os pagos do plano)', 'ordem=escada.CONVERSA' in inspect.getsource(pede_stella.conversa) and escada.CONVERSA[:2] == escada.PENSAR)
+ok('a conversa do Argus usa A ESCADA QUE SOMA (o Groq e o PC juntos; o Claude decide quando discordam)', 'escada.soma(' in inspect.getsource(pede_stella.conversa) and escada.CONVERSA[:2] == escada.PENSAR)
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)
