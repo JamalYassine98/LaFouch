@@ -50,6 +50,18 @@ const post = (nome, opcoes, fn) => onRequest(Object.assign({ region: REGIAO }, o
   if (req.method !== 'POST') return res.status(405).json({ ok: false, motivo: 'metodo' });
   try { return await fn(req, res, corpo(req)); } catch (e) { return falhou(res, nome, e); }
 });
+// Central da STELLA · porta stellaPasse (fatia 2 da nuvem, 03/12): {robo, token do Google} → o crachá do robô (token do Firebase,
+// claims robo/onde/ate). A regra mora no stella.js; aqui só a conferência do Google (audience = esta porta) e o token do Firebase.
+const Stella = require('./stella');
+const { OAuth2Client } = require('google-auth-library');
+const googleId = new OAuth2Client();
+exports.stellaPasse = post('stellaPasse', { cors: false, maxInstances: 2 }, async (req, res, b) => res.json(await Stella.passe({
+  verifica: async (t) => (await googleId.verifyIdToken({ idToken: t, audience: urlFn('stellaPasse') })).getPayload(),
+  criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
+}, b, process.env.GCLOUD_PROJECT, Date.now())));
+// a CASA DA STELLA (lafouch-stella, 08/12) só tem a porta do crachá: o resto da loja e do teste nem é carregado lá
+// (nenhum segredo da loja existe na casa, e nenhuma porta da loja pode nascer nela por engano)
+if (Ambiente.PROJETO === Ambiente.CASA) return;
 // Cliente VIP (status para sempre, compradores/t<tel>.vip)
 async function ehVip(tel) {
   if (tel.length < 6) return false;
@@ -981,15 +993,6 @@ exports.entregaMail = onDocumentCreated({ document: 'entregas/{id}', region: REG
     console.log('entregaMail', ev.params.id, JSON.stringify(await Cupom.entregue(cupDb, pmEnvia(), b, agora)));
   } catch (e) { console.error('entregaMail', ev.params.id, e && e.message); }
 });
-// Central da STELLA · porta stellaPasse (fatia 2 da nuvem, 03/12): {robo, token do Google} → o crachá do robô (token do Firebase,
-// claims robo/onde/ate). A regra mora no stella.js; aqui só a conferência do Google (audience = esta porta) e o token do Firebase.
-const Stella = require('./stella');
-const { OAuth2Client } = require('google-auth-library');
-const googleId = new OAuth2Client();
-exports.stellaPasse = post('stellaPasse', { cors: false, maxInstances: 2 }, async (req, res, b) => res.json(await Stella.passe({
-  verifica: async (t) => (await googleId.verifyIdToken({ idToken: t, audience: urlFn('stellaPasse') })).getPayload(),
-  criaToken: (uid, claims) => admin.auth().createCustomToken(uid, claims),
-}, b, process.env.GCLOUD_PROJECT, Date.now())));
 // SALA do teste ao vivo (Fila 123, 03/12): {codigo} → login curto da sessão com a marca sala=<código>. SÓ no projeto de teste.
 // A regra (bloqueio, vence, "ligada") mora no sala.js; aqui só o banco e o token do Firebase.
 const Sala = require('./sala');
@@ -1037,14 +1040,18 @@ const StellaMesa = require('./stellamesa');
 if (Ambiente.TESTE) {
   const { GoogleAuth } = require('google-auth-library');
   const google = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
-  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.PROJETO + '/locations/us-central1/jobs/stella-mesa:run';
+  // o corpo da Stella na nuvem e o livro das cotas moram na CASA DELA (08/12); a conversa (pedidos, salas, presença) segue aqui até o
+  // app abrir a casa (passo 5). Esta função lê o livro da casa (só leitura) e liga o trabalho de lá.
+  const TRABALHO = 'https://run.googleapis.com/v2/projects/' + Ambiente.CASA + '/locations/us-central1/jobs/stella-mesa:run';
+  const { getFirestore } = require('firebase-admin/firestore');
+  const casa = () => getFirestore(admin.apps.find((a) => a && a.name === 'casa') || admin.initializeApp({ projectId: Ambiente.CASA }, 'casa'));
   const presenca = () => admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com');
   exports.stellaMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
     const p = ev.data && ev.data.data();
     const r = await StellaMesa.atende({
       pcOn: async (robo) => (await presenca().ref('presenca/' + robo + '/pc/on').get()).val() === true,
       // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
-      usado: async (m) => { const d = await fsx().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
+      usado: async (m) => { const d = await casa().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
         return d.get(StellaMesa.COTA.campo + '_fechado') === true ? Infinity : +d.get(StellaMesa.COTA.campo) || 0; },
       // um trabalho só por sala E robô: o marco é criado uma vez (create falha se já existe)
       marca: (c, robo) => fsx().doc('stellaMesaNuvem/' + c + '-' + robo).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })

@@ -387,7 +387,7 @@ if __name__ == '__main__':
                     import ponte_stella
                     sys.path.insert(0, os.path.join(A, 'motor')); import mundo
                     # o CADERNO ÚNICO das cotas (aprovado 06/12 00:12), na nuvem de testes, com o crachá do Argus (ele cuida das máquinas)
-                    sys.path.insert(0, casa.cerebro()); import cotas; cotas.usar(cotas.CadernoNuvem(lambda: ponte_stella.cracha('argus')))
+                    sys.path.insert(0, casa.cerebro()); import cotas; cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))
                     threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()

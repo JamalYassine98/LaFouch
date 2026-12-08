@@ -5,6 +5,9 @@
 // aparelhos de teste, que são os únicos cadastrados nesse projeto.
 const PROJETO = process.env.GCLOUD_PROJECT || '';
 const TESTE = PROJETO === 'lafouch-teste';
+// a CASA DA STELLA (08/12, work/esbocos/casa-stella): o projeto só dela — o cérebro, o livro das cotas, o cofre das chaves e o corpo
+// na nuvem (o trabalho stella-mesa). As contas dela (stella-pc, stella-casa) são reconhecidas pelas portas dos outros projetos.
+const CASA = 'lafouch-stella';
 
 const PROJETOS = {
   'lafouch-2f6bd': { donoUid: 'jJzNDoMHtuRNOAF1GhJfNYDMlE63', chavePublica: 'AIzaSyAW-54tS1A_VL2EC9OJWFsw1EtboptpEvc' },
@@ -20,4 +23,4 @@ function registraSaida(db, tipo, resumo) {
   return db ? db.collection('saidas').add(r).then(() => r, () => r) : Promise.resolve(r);
 }
 
-module.exports = { PROJETO, TESTE, SAIDA_FORA, DONO_UID: P.donoUid, CHAVE_PUBLICA: P.chavePublica, registraSaida };
+module.exports = { PROJETO, TESTE, CASA, SAIDA_FORA, DONO_UID: P.donoUid, CHAVE_PUBLICA: P.chavePublica, registraSaida };

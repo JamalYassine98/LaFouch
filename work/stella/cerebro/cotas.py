@@ -1,5 +1,5 @@
 # A TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; esboço work/esbocos/cotas/ESBOCO.md; vem da escada oficial de 05/12 23:43).
-# UM CADERNO SÓ, na nuvem de testes (Firestore lafouch-teste, stellaCotas/<período>), somado por quem gasta — o PC e o Argus da nuvem —
+# UM CADERNO SÓ, na casa da Stella (Firestore lafouch-stella desde 08/12, stellaCotas/<período>), somado por quem gasta — o PC e o Argus da nuvem —
 # com "incremento" (duas máquinas somando juntas não se atropelam). SEM cópia no PC (dono 00:11: "um único caderno, assim NUNCA erra";
 # sem internet não há o que gastar). UMA tabela só (aqui): os robôs só perguntam pode() antes e anotam gastou() depois.
 #   80% → um aviso (Pendência na Central Stella, linhas do ARGUS — ele cuida das máquinas, 03/12 06:27; as do Claude são do TITAN, que
@@ -10,6 +10,7 @@
 # pago gasta primeiro os CRÉDITOS DO MÊS do plano (Max US$ 100, Ultra US$ 200; Pro e sem plano: nenhum — support.claude.com, 08/12;
 # não passam de um ciclo para o outro) e só em EMERGÊNCIA a RESERVA que o dono compra, com teto e um aviso na 1ª vez do mês.
 # Prova: work/stella/provas/prova_cotas.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import time, datetime
 
 # a TABELA: limite, período e o que acontece em 100% (o texto entra no aviso). 'regua' = o próprio serviço diz quanto sobra.
@@ -87,21 +88,25 @@ class CadernoMemoria:
 
 
 class CadernoNuvem:
-    """stellaCotas/<página> no Firestore do teste, com o crachá de quem gasta (token() → o idToken: PC = stellaPasse onde:pc;
-    nuvem = stellaPasse onde:nuvem). A soma é um incremento do próprio Firestore; a pendência nasce com id fixo e 'só se não existe'."""
-    FS = 'https://firestore.googleapis.com/v1/projects/lafouch-teste/databases/(default)/documents'
+    """stellaCotas/<página> na CASA DA STELLA (casa.CASA_NUVEM, 08/12) e as pendências no escritório (casa.ESCRITORIO: o app as lê lá
+    até o passo 5), com o crachá de quem gasta para aquele projeto (token(projeto) → o idToken: PC = stellaPasse onde:pc; nuvem =
+    stellaPasse onde:nuvem). A soma é um incremento do próprio Firestore; a pendência nasce com id fixo e 'só se não existe'."""
+    FS = casa.firestore(casa.CASA_NUVEM)
+    FS_PEND = casa.firestore(casa.ESCRITORIO)
     def __init__(self, token): self.token = token
     def _http(self, metodo, url, corpo=None):
         import json, urllib.request
+        projeto = url.split('/projects/', 1)[1].split('/', 1)[0]   # o crachá é o do projeto com quem se fala
         r = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo is not None else None, method=metodo,
-                                   headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + self.token()})
+                                   headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + self.token(projeto)})
         with urllib.request.urlopen(r, timeout=20) as x: return json.loads(x.read() or b'{}')
-    def _commit(self, w):
-        try: self._http('POST', self.FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]})
+    def _commit(self, w):   # grava no projeto do próprio documento (o nome dele diz onde mora)
+        nome = (w.get('update') or {}).get('name') or w['transform']['document']
+        try: self._http('POST', 'https://firestore.googleapis.com/v1/' + nome.split('/documents/', 1)[0] + '/documents:commit', {'writes': [w]})
         except Exception as e:
             if getattr(e, 'code', 0) == 409 or 'ALREADY_EXISTS' in str(getattr(e, 'read', lambda: b'')()): return   # a pendência já existia
             raise
-    def _nome(self, col, id_): return self.FS.split('/v1/', 1)[1] + '/%s/%s' % (col, id_)
+    def _nome(self, col, id_): return (self.FS_PEND if col == 'stellaPendencias' else self.FS).split('/v1/', 1)[1] + '/%s/%s' % (col, id_)
     def le(self, pag):
         import urllib.error
         try: j = self._http('GET', self.FS + '/stellaCotas/' + pag)

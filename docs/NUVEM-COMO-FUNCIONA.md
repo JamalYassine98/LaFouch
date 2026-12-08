@@ -10,6 +10,20 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   `tools/hosting-montar.py`, que monta `.hosting/` com o `www/` + o APK mais novo do canal + `apk/ultimo.json`; oficial só com `LF_HOSTING_OFICIAL=sim`.
   Detalhes, cabeçalhos e comandos: docs/PLANO-HOSPEDAGEM-20-11.md (08/12).
 
+## CASA DA STELLA lafouch-stella (08/12; esboço work/esbocos/casa-stella/ESBOCO.md)
+- O projeto só da Stella. Mora lá: o cérebro (stellaAprendizado, stellaMemoria), o livro das cotas (stellaCotas), o cofre das chaves
+  (stella-groq, stella-anthropic, stella-anthropic-reserva) e o corpo na nuvem (trabalho Cloud Run stella-mesa, us-central1, conta stella-casa).
+- O ESCRITÓRIO (o que o app lê: stellaPedidos, salas, presença, stellaPendencias, stellaMaquinas, vozes) continua no lafouch-teste até o app
+  abrir a casa (passo 5). Onde mora cada parte: `work/stella/casa.py` (CASA_NUVEM, ESCRITORIO, CHAVE_PUBLICA, conta(), porta_passe()).
+- Contas sem chave, que moram na casa: stella-pc (o PC; só o login do dono a empresta) e stella-casa (o corpo). A porta stellaPasse de cada
+  projeto aceita as contas dele OU as da casa (`functions/ambiente.js` CASA; `stella.js` ondeDaConta). O robô pede um crachá por projeto.
+- Na casa só a porta stellaPasse é publicada (o index.js para logo depois dela quando o projeto é a casa); regras: `firestore.stella.rules`,
+  geradas pelo `tools/regras-teste.py` dos MESMOS pedaços do firestore.rules (dono() = ninguém até o passo 5). Login: Identity Platform sem
+  nenhum provedor de pessoa (só o token do crachá).
+- Publicar: `firebase deploy --config firebase.stella.json --project lafouch-stella --only firestore:rules,functions:stellaPasse`;
+  o corpo: `bash work/stella/central/nuvem/sobe.sh` (projeto, conta e presença vêm da casa.py). A stellaMesa do teste liga o trabalho
+  da casa e lê o livro da casa (a conta das funções do teste tem só run.jobsExecutorWithOverrides no trabalho e datastore.viewer na casa).
+
 ## Projeto de TESTE lafouch-teste (Fase 3, liberada pelo dono 28/11 17:25)
 - Regras: `firestore.teste.rules` e `storage.teste.rules` são GERADAS por `python3 tools/regras-teste.py` a partir do `firestore.rules`
   (mesmas regras, dono do teste, + só a área `relatorios/` — o app de teste só cria; ninguém lê pelo celular). Nunca editar à mão;

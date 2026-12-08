@@ -43,6 +43,12 @@ t('stellaDigital e stellaAvisos: nenhum aparelho grava', !/match \/stellaDigital
   t('o crachá leva só robo, onde e ate', JSON.stringify(feitos[0]) === JSON.stringify(['robo-semp-pc', { robo: 'semp', onde: 'pc', ate: AGORA + 12 * 3600e3 }]));
   const nv = await S.passe(io({ email: 'stella-nuvem@' + PROJ + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, PROJ, AGORA);
   t('a conta da nuvem → onde nuvem', nv.onde === 'nuvem' && nv.token === 'tk-robo-argus-nuvem');
+  // a CASA DA STELLA (08/12): as contas dela valem na porta do teste e na da própria casa; o corpo da nuvem de lá é a stella-casa
+  const CASA = require('./ambiente').CASA;
+  const cp = await S.passe(io({ email: 'stella-pc@' + CASA + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, PROJ, AGORA);
+  const cn = await S.passe(io({ email: 'stella-casa@' + CASA + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, CASA, AGORA);
+  t('a conta do PC da casa vale no teste → onde pc; a stella-casa → onde nuvem', CASA === 'lafouch-stella' && cp.onde === 'pc' && cn.onde === 'nuvem');
+  t('outra conta de serviço da casa → recusada', (await erro({ email: 'github-le@' + CASA + '.iam.gserviceaccount.com', email_verified: true }, { robo: 'semp', token: 'x' })) === 'sem-permissao');
   t('robô inventado → recusado', (await erro(pc, { robo: 'intruso', token: 'x' })) === 'robo');
   t('sem token → recusado', (await erro(pc, { robo: 'semp' })) === 'token');
   t('token falso (assinatura) → recusado', (await erro(pc, { robo: 'semp', token: 'falso' })) === 'token');

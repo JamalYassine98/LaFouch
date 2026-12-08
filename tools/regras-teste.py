@@ -4,7 +4,9 @@
 Um lugar só: quem edita, edita o firestore.rules (o da loja). Daqui saem:
   firestore.teste.rules = firestore.rules, com o UID do dono do projeto de teste, + SÓ os blocos do teste
                           (relatórios do LaFouch Teste, o Argus AO VIVO da Sala e a SALA do teste ao vivo, 03/12);
-  storage.teste.rules   = tudo fechado, menos a foto da tela do relatório (só criar) e as fotos do aviso do Argus ao vivo.
+  storage.teste.rules   = tudo fechado, menos a foto da tela do relatório (só criar) e as fotos do aviso do Argus ao vivo;
+  firestore.stella.rules = a CASA DA STELLA (lafouch-stella, 08/12): SÓ o cérebro — os mesmos crachás, lições, memória e livro das
+                          cotas do firestore.rules/daqui, copiados destes mesmos pedaços (nada escrito duas vezes); o resto fechado.
 Nunca editar os .teste.rules à mão: o teste functions/teste-regras-teste.js falha se eles não forem o que este script monta.
 
 Uso:  python3 tools/regras-teste.py           (grava os dois arquivos)
@@ -335,6 +337,30 @@ def cotas():
 """ % (repr(todos).replace('"', "'"), cresce, fechado, repr([''] + SESSOES))
 
 
+def livro():   # só o LIVRO DAS COTAS (sem as pendências, que o app lê no teste até o passo 5 da casa)
+    return cotas().split('    // TESTE (06/12/2026): as PENDÊNCIAS')[0]
+
+
+def pedaco(real, comeco, fim):   # o trecho do firestore.rules de `comeco` (inclusive) até `fim` (exclusive) — um lugar só
+    i = real.find(comeco); j = real.find(fim, i + 1)
+    if i < 0 or j < 0: raise SystemExit('firestore.rules: não achei o pedaço "%s" … "%s"' % (comeco, fim))
+    return real[real.rfind('\n', 0, i) + 1:real.rfind('\n', 0, j) + 1]
+
+
+CABECA_CASA = ("// GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.\n"
+               "// Projeto lafouch-stella (a CASA DA STELLA, 08/12): só o cérebro (lições, memória, livro das cotas), com os crachás da Stella.\n"
+               "// O dono ainda não tem login na casa (o app abre a casa no passo 5): dono() = ninguém; ele vê pelo console. O resto fica fechado.\n")
+
+
+def casa_regras(real):
+    cracha = pedaco(real, 'function robos()', 'function sessao()')
+    cerebro = pedaco(real, '// O CÉREBRO DA STELLA', '// máquinas (fatia 2)')
+    return (CABECA_CASA + "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n"
+            "    function dono() { return false; }\n" + cracha + cerebro + livro() + '  }\n}\n')
+
+
+
+
 def presenca():
     return json.dumps({'rules': {
         '.read': False, '.write': False,
@@ -362,20 +388,21 @@ def monta():
     if linhas[-1].strip() != '}' or linhas[-2].strip() != '}':
         raise SystemExit('firestore.rules: fim inesperado (esperava "  }" e "}")')
     corte = '\n'.join(linhas[:-2]) + '\n'
-    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE
+    return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE, casa_regras(real)
 
 
 def main():
-    fs_teste, st_teste = monta()
-    alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste, 'database.teste.rules.json': presenca()}
+    fs_teste, st_teste, fs_casa = monta()
+    alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste, 'database.teste.rules.json': presenca(),
+             'firestore.stella.rules': fs_casa}
     if '--conferir' in sys.argv:
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:
             raise SystemExit('regras de teste desatualizadas: ' + ', '.join(ruins) + ' — rode python3 tools/regras-teste.py')
-        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa + presença + cotas')
+        print('regras de teste: iguais às reais + relatórios + Argus ao vivo + salas + mesa + presença + cotas; casa da Stella: o cérebro')
         return
     for n, t in alvos.items():
-        open(os.path.join(RAIZ, n), 'w', encoding='utf-8').write(t)
+        open(os.path.join(RAIZ, n), 'w', encoding='utf-8', newline='\n').write(t)   # LF também no Windows
     print('gravado: ' + ', '.join(alvos))
 
 

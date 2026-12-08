@@ -1,0 +1,70 @@
+// GERADO por tools/regras-teste.py a partir do firestore.rules — NÃO EDITAR À MÃO.
+// Projeto lafouch-stella (a CASA DA STELLA, 08/12): só o cérebro (lições, memória, livro das cotas), com os crachás da Stella.
+// O dono ainda não tem login na casa (o app abre a casa no passo 5): dono() = ninguém; ele vê pelo console. O resto fica fechado.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dono() { return false; }
+    function robos() { return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']; }
+    function vale(t) { return 'ate' in t && t.ate is int && t.ate > request.time.toMillis(); }
+    function cracha() {
+      return request.auth != null && 'robo' in request.auth.token && request.auth.token.robo in robos()
+        && 'onde' in request.auth.token && request.auth.token.onde in ['pc', 'nuvem'] && vale(request.auth.token);
+    }
+    // O CÉREBRO DA STELLA (dono 07/12 04:47: "a Stella é a colmeia, mora na nuvem; o PC potencializa"): UM cérebro só para os seis
+    // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos e /licoes) e o que lembra (stellaMemoria/<robô>).
+    // Cada documento: {robo (quem gravou por último), linhas (uma linha JSON por linha)}; qualquer crachá da Stella lê e grava; o dono lê e apaga.
+    function cerebro() {
+      return request.resource.data.keys().hasOnly(['robo', 'linhas']) && request.resource.data.keys().hasAll(['robo', 'linhas'])
+        && request.resource.data.robo == request.auth.token.robo
+        && request.resource.data.linhas is string && request.resource.data.linhas.size() <= 900000;
+    }
+    match /stellaAprendizado/{d} {
+      allow read: if dono() || cracha();
+      allow create, update: if cracha() && d in ['casos', 'licoes', 'estudo'] && cerebro();   // estudo = a fila do estudo (08/12)
+      allow delete: if dono();
+    }
+    match /stellaMemoria/{r} {
+      allow read: if dono() || cracha();
+      allow create, update: if cracha() && (r in robos() || r == 'atas') && cerebro();   // atas = as atas da reunião (cerebro/ata.py, 07/12)
+      allow delete: if dono();
+    }
+    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
+    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é só do dono
+    function cotaOk(p, d, a) {
+      return d.keys().hasOnly(['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb', 'claude_mes_usd_fechado', 'claude_reserva_usd_fechado', 'estudo_claude_usd_fechado', 'groq_fechado', 'cloudrun_vcpu_s_fechado', 'cloudrun_gib_s_fechado', 'cloudbuild_min_fechado', 'testlab_fisico_min_fechado', 'testlab_virtual_min_fechado', 'imagens_gb_fechado'])
+          && (!('claude_mes_usd' in d) || (d.claude_mes_usd is number && (p == 'estado' || d.claude_mes_usd >= a.get('claude_mes_usd', 0))))
+          && (!('claude_reserva_usd' in d) || (d.claude_reserva_usd is number && (p == 'estado' || d.claude_reserva_usd >= a.get('claude_reserva_usd', 0))))
+          && (!('estudo_claude_usd' in d) || (d.estudo_claude_usd is number && (p == 'estado' || d.estudo_claude_usd >= a.get('estudo_claude_usd', 0))))
+          && (!('groq' in d) || (d.groq is number && (p == 'estado' || d.groq >= a.get('groq', 0))))
+          && (!('cloudrun_vcpu_s' in d) || (d.cloudrun_vcpu_s is number && (p == 'estado' || d.cloudrun_vcpu_s >= a.get('cloudrun_vcpu_s', 0))))
+          && (!('cloudrun_gib_s' in d) || (d.cloudrun_gib_s is number && (p == 'estado' || d.cloudrun_gib_s >= a.get('cloudrun_gib_s', 0))))
+          && (!('cloudbuild_min' in d) || (d.cloudbuild_min is number && (p == 'estado' || d.cloudbuild_min >= a.get('cloudbuild_min', 0))))
+          && (!('testlab_fisico_min' in d) || (d.testlab_fisico_min is number && (p == 'estado' || d.testlab_fisico_min >= a.get('testlab_fisico_min', 0))))
+          && (!('testlab_virtual_min' in d) || (d.testlab_virtual_min is number && (p == 'estado' || d.testlab_virtual_min >= a.get('testlab_virtual_min', 0))))
+          && (!('imagens_gb' in d) || (d.imagens_gb is number && (p == 'estado' || d.imagens_gb >= a.get('imagens_gb', 0))))
+          && (!('claude_mes_usd_fechado' in d) || d.claude_mes_usd_fechado is bool)
+          && (!('claude_reserva_usd_fechado' in d) || d.claude_reserva_usd_fechado is bool)
+          && (!('estudo_claude_usd_fechado' in d) || d.estudo_claude_usd_fechado is bool)
+          && (!('groq_fechado' in d) || d.groq_fechado is bool)
+          && (!('cloudrun_vcpu_s_fechado' in d) || d.cloudrun_vcpu_s_fechado is bool)
+          && (!('cloudrun_gib_s_fechado' in d) || d.cloudrun_gib_s_fechado is bool)
+          && (!('cloudbuild_min_fechado' in d) || d.cloudbuild_min_fechado is bool)
+          && (!('testlab_fisico_min_fechado' in d) || d.testlab_fisico_min_fechado is bool)
+          && (!('testlab_virtual_min_fechado' in d) || d.testlab_virtual_min_fechado is bool)
+          && (!('imagens_gb_fechado' in d) || d.imagens_gb_fechado is bool);
+    }
+    // o PLANO DO MÊS (08/12): um dado só, do dono — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
+    function planoOk(d) {
+      return d.keys().hasOnly(['plano', 'dia', 'teto_reserva']) && d.keys().hasAll(['plano', 'dia', 'teto_reserva'])
+          && d.plano in ['sem', 'pro', 'max', 'ultra'] && d.dia is int && d.dia >= 1 && d.dia <= 31
+          && d.teto_reserva is number && d.teto_reserva >= 0;
+    }
+    match /stellaCotas/{p} {
+      allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
+      allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|ciclo-[0-9]{4}-[0-9]{2}-[0-9]{2}|estado)$') && cotaOk(p, request.resource.data, {});
+      allow update: if cracha() && p != 'plano' && cotaOk(p, request.resource.data, resource.data);
+      allow create, update: if dono() && p == 'plano' && planoOk(request.resource.data);
+    }
+  }
+}

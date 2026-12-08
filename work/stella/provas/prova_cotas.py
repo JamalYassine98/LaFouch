@@ -85,13 +85,13 @@ C.fora = False
 cotas.usar(None)
 caso('caderno não ligado nesta máquina = o mesmo que sem acesso (fecha o pago)', cotas.bolso(0, True, T) is None)
 # o caderno da NUVEM: o que ele manda ao Firestore (sem rede)
-N = cotas.CadernoNuvem(lambda: 'id-cracha'); ENV = []
+N = cotas.CadernoNuvem(lambda projeto: 'id-cracha-' + projeto); ENV = []
 N._http = lambda m, u, c=None: ENV.append((m, u, c)) or {}
 N.soma('2026-12', 'cloudrun_vcpu_s', 3600)
 w = ENV[-1][2]['writes'][0]
-caso('nuvem: a soma é um INCREMENTO do Firestore (duas máquinas não se atropelam)', w['transform']['fieldTransforms'][0] == {'fieldPath': 'cloudrun_vcpu_s', 'increment': {'doubleValue': 3600.0}} and w['transform']['document'].endswith('/stellaCotas/2026-12'), w)
+caso('nuvem: a soma é um INCREMENTO do Firestore (duas máquinas não se atropelam)', w['transform']['fieldTransforms'][0] == {'fieldPath': 'cloudrun_vcpu_s', 'increment': {'doubleValue': 3600.0}} and w['transform']['document'].endswith('/stellaCotas/2026-12') and w['transform']['document'].startswith('projects/lafouch-stella/') and '/projects/lafouch-stella/' in ENV[-1][1], w)   # o livro mora na casa (08/12)
 N.pendencia('cota-x-2026-12-80', {'robo': 'stella', 'titulo': 't', 'grave': False})
 w = ENV[-1][2]['writes'][0]
-caso('nuvem: a Pendência nasce com id fixo e SÓ SE NÃO EXISTE (uma vez por período)', w['currentDocument'] == {'exists': False} and w['update']['name'].endswith('/stellaPendencias/cota-x-2026-12-80'), w)
+caso('nuvem: a Pendência nasce com id fixo e SÓ SE NÃO EXISTE (uma vez por período)', w['currentDocument'] == {'exists': False} and w['update']['name'].endswith('/stellaPendencias/cota-x-2026-12-80') and '/projects/lafouch-teste/' in ENV[-1][1], w)   # a pendência no escritório (o app lê lá)
 import re; caso('nenhum livro local: o caderno não grava arquivo nenhum', not re.search(r'(?<![.\w])open\(', open(L + '/work/stella/cerebro/cotas.py').read()))
 print('\n'.join(casos)); print('prova_cotas: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

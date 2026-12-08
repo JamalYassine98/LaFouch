@@ -15,8 +15,6 @@ CORPOS = {'argus': 'vigia'}   # robô → módulo do corpo (em central/) com abr
 NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
-PASSE = 'https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse'
-CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do teste (a mesma do app)
 TRAB = os.environ.get('STELLA_TRABALHO', '/tmp/stella-mesa')
 _PASSE = {}
 
@@ -31,19 +29,21 @@ def respondido_ate(S, quem):
     return ate
 
 
-def passe(robo):
-    """o crachá do robô NA NUVEM, sem chave: a conta stella-nuvem pede a prova ao Google (metadata, format=full traz o e-mail) →
-    stellaPasse {robo} → login → idToken. Vale ~1 h por robô; renova sozinho."""
+def passe(robo, projeto=None):
+    """o crachá do robô NA NUVEM, sem chave: a conta do corpo (casa.conta('nuvem'), que mora na casa) pede a prova ao Google
+    (metadata, format=full traz o e-mail) → stellaPasse {robo} do `projeto` (o escritório, se não disser; o cérebro: casa.CASA_NUVEM)
+    → login → idToken. Vale ~1 h por robô e projeto; renova sozinho."""
     import urllib.request
-    t = _PASSE.get(robo)
+    projeto = projeto or casa.ESCRITORIO; k = (robo, projeto); PASSE = casa.porta_passe(projeto)
+    t = _PASSE.get(k)
     if t and t['ate'] > time.time() + 120: return t['id']
     r = urllib.request.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-account/identity?audience=%s&format=full' % PASSE,
                                headers={'Metadata-Flavor': 'Google'})
     prova = urllib.request.urlopen(r, timeout=10).read().decode()
     pede = lambda u, c: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(c).encode(), headers={'Content-Type': 'application/json'}), timeout=20))
     p = pede(PASSE, {'robo': robo, 'token': prova})
-    s = pede('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
-    _PASSE[robo] = {'id': s['idToken'], 'ate': time.time() + 3300}; return s['idToken']
+    s = pede('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + casa.CHAVE_PUBLICA[projeto], {'token': p['token'], 'returnSecureToken': True})
+    _PASSE[k] = {'id': s['idToken'], 'ate': time.time() + 3300}; return s['idToken']
 
 
 def rtdb(robo, caminho, valor=None):
@@ -62,7 +62,7 @@ def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
     if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
     here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
     import cotas
-    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda: passe(robo)))   # o caderno único (a escada daqui anota nele)
+    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único (a escada daqui anota nele)
     nome = CORPOS.get(robo)
     if not nome:   # ainda sem corpo: entra, troca o "pensando…" pela frase e sai (a mesa não fica esperando)
         if S is None:
@@ -94,7 +94,7 @@ def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
     here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
     import cotas, ponte_stella as P
-    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda: passe(robo)))   # o caderno único das cotas
+    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único das cotas
     os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
     try:
         while time.time() - ultimo < ESPERA_ESCRITORIO:

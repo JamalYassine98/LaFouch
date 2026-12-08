@@ -44,7 +44,7 @@ caso('o saber do projeto (STATUS, mapa, caminhos das telas) chega à nuvem', all
 # as lições e a memória moram na NUVEM (cerebro/guarda.py): os dois corpos leem e escrevem o MESMO documento; o disco é só a cópia
 casa_ap = ''.join(linhas('work/stella/cerebro/aprende.py', r"guarda\.(le|grava)\('stellaAprendizado'"))
 casa_me = ''.join(linhas('work/stella/cerebro/memoria.py', r"guarda\.(le|grava)\('stellaMemoria'"))
-regras = ''.join(linhas('firestore.teste.rules', r'match /stella(Aprendizado|Memoria)/'))
+regras = ''.join(linhas('firestore.stella.rules', r'match /stella(Aprendizado|Memoria)/'))   # a casa da Stella (08/12)
 caso('as LIÇÕES e os casos moram num lugar só (a nuvem; o disco é a cópia)', bool(casa_ap))
 caso('a MEMÓRIA das conversas mora num lugar só (a nuvem; o disco é a cópia)', bool(casa_me))
 caso('a nuvem deixa o robô guardar o cérebro (regras stellaAprendizado e stellaMemoria)', 'stellaMemoria' in regras and 'stellaAprendizado' in regras,

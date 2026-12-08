@@ -6,10 +6,9 @@
 # e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
-PROJ, REG = 'lafouch-teste', 'southamerica-east1'
-FS = 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % PROJ
-CHAVE_PUB = 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU'   # a chave PÚBLICA de web do projeto de teste (a mesma do app, src/97-nuvem.js NV_T)
-BALDE = 'lafouch-teste.firebasestorage.app'
+PROJ = casa.ESCRITORIO   # a conversa com o app (pedidos, máquinas, vozes); o cérebro mora na casa (casa.CASA_NUVEM)
+FS = casa.firestore(PROJ)
+BALDE = PROJ + '.firebasestorage.app'
 ROBOS_COM_VOZ = {'argus': ('qwen-argus-1/argus.wav', '¿Podés leer la frase acá frente a mí, sin esfuerzo?')}   # a voz aprovada e o que ela diz
 _TOK = {}
 _MT = globals().get('_MT') or {}   # a hora de cada arquivo da Stella já carregado (o reload da ponte mantém o dicionário)
@@ -45,10 +44,13 @@ def _http(metodo, url, corpo=None, tok=None, cab=None, cru=None):
     with urllib.request.urlopen(r, timeout=60) as x: return json.loads(x.read() or b'{}')
 
 
-def cracha(robo):
-    t = _TOK.get(robo)
+def cracha(robo, projeto=None):
+    """o crachá do robô NO PC para falar com `projeto` (o escritório, se não disser; o cérebro: casa.CASA_NUVEM). A conta do PC mora
+    na casa da Stella (casa.conta('pc')); cada projeto tem a sua porta stellaPasse e devolve o crachá que vale nele."""
+    projeto = projeto or PROJ; k = (robo, projeto)
+    t = _TOK.get(k)
     if t and t['ate'] > time.time() + 120: return t['id']
-    sa = 'stella-pc@%s.iam.gserviceaccount.com' % PROJ; aud = 'https://%s-%s.cloudfunctions.net/stellaPasse' % (REG, PROJ)
+    sa = casa.conta('pc'); aud = casa.porta_passe(projeto)
     # o cmd.exe do Windows escreve na página de código dele (não UTF-8) e reclama da pasta do Ubuntu (UNC): roda a partir do C:
     # e lê os bytes sem quebrar; a prova é a linha que começa com eyJ (o próprio token)
     import re
@@ -58,14 +60,14 @@ def cracha(robo):
     if not m: raise RuntimeError('o gcloud do Windows não deu a prova: ' + (r.stderr or r.stdout).decode('cp850', 'replace').strip()[-200:])
     prova = m.group(0).decode()
     p = _http('POST', aud, {'robo': robo, 'token': prova})
-    s = _http('POST', 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CHAVE_PUB, {'token': p['token'], 'returnSecureToken': True})
-    _TOK[robo] = {'id': s['idToken'], 'ate': time.time() + 3300, 'passe': p['token']}   # o passe (custom token) vai também à presença ao vivo
+    s = _http('POST', 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + casa.CHAVE_PUBLICA[projeto], {'token': p['token'], 'returnSecureToken': True})
+    _TOK[k] = {'id': s['idToken'], 'ate': time.time() + 3300, 'passe': p['token']}   # o passe (custom token) vai também à presença ao vivo
     return s['idToken']
 
 
 def passe(robo):
     """o crachá na forma que o SDK de tempo real aceita (custom token do stellaPasse); renova junto com o crachá"""
-    cracha(robo); return _TOK[robo]['passe']
+    cracha(robo); return _TOK[(robo, PROJ)]['passe']
 
 
 def _v(x):   # valor do Firestore REST → python

@@ -1,7 +1,8 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # A PORTA DE GUARDAR DO CÉREBRO DA STELLA (dono 07/12 04:47–05:04: "Stella é a colmeia, ela MORA na nuvem e fica mais forte com o PC; se o
 # PC desligar ela enfraquece mas continua trabalhando"; "o cérebro é dela, o Argus é só um pedaço"). O que ela aprende (aprende.py) e
-# lembra (memoria.py) passa SÓ por aqui. A casa é a NUVEM de teste (Firestore: <coleção>/<documento> {linhas}), com o crachá do robô —
+# lembra (memoria.py) passa SÓ por aqui. A casa é a CASA DA STELLA na nuvem (casa.CASA_NUVEM, 08/12; antes o teste) — Firestore:
+# <coleção>/<documento> {linhas}, com o crachá do robô para a casa —
 # o mesmo no PC e na nuvem. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
 # perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
 # Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
@@ -9,7 +10,7 @@ import json, os, time, urllib.request, urllib.error
 
 NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
 MAX = 1500            # a nuvem guarda as últimas N linhas de cada documento (o documento tem limite de tamanho)
-FS = 'https://firestore.googleapis.com/v1/projects/lafouch-teste/databases/(default)/documents'
+FS = casa.firestore(casa.CASA_NUVEM)
 _VISTO = {}           # (coleção, documento) → (hora, linhas): várias leituras na mesma resposta não vão à nuvem de novo
 FRESCO = 3            # segundos
 NAO_EXISTE = ()       # a nuvem ainda não tem o documento (≠ documento vazio: o dono pode ter apagado tudo)
@@ -21,9 +22,9 @@ class Firestore:
     def _tok(s):
         if os.environ.get('STELLA_TRABALHO'):   # o corpo da NUVEM (central/lugar.py): o Google prova quem é a máquina
             sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import lugar
-            return lugar.passe(s.robo)
+            return lugar.passe(s.robo, casa.CASA_NUVEM)
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import ponte_stella
-        return ponte_stella.cracha(s.robo)   # o PC
+        return ponte_stella.cracha(s.robo, casa.CASA_NUVEM)   # o PC
     def le(s, col, doc):
         r = urllib.request.Request('%s/%s/%s' % (FS, col, doc), headers={'Authorization': 'Bearer ' + s._tok()})
         try: d = json.loads(urllib.request.urlopen(r, timeout=15).read())

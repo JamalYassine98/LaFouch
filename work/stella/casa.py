@@ -53,6 +53,17 @@ def robo(nome, *m):
 def robo_voz(nome, *m): return robo(nome, 'voz', *m)      # o timbre aprovado DELE (a ferramenta sabe fazer, o robô sabe quem é)
 def robo_gesto(nome, *m): return robo(nome, 'gesto', *m)
 
+# ── a NUVEM ── (a CASA DA STELLA, dono 08/12: work/esbocos/casa-stella/ESBOCO.md) — onde mora cada parte dela fora do PC
+CASA_NUVEM = 'lafouch-stella'      # a casa dela: o cérebro (lições, memória), o livro das cotas, o cofre das chaves e o corpo na nuvem
+ESCRITORIO = 'lafouch-teste'       # a conversa com o app (pedidos, salas, presença, pendências, vozes): troca para a casa no passo 5
+REGIAO_NUVEM = 'southamerica-east1'
+CHAVE_PUBLICA = {'lafouch-teste': 'AIzaSyDifvgzljzelUrabP903Z0F1m9m6snC_kU',    # as chaves PÚBLICAS de web (as do app; nada secreto)
+                 'lafouch-stella': 'AIzaSyDaLXRxY1Nxm8o8quH0mXG-kQvDsqeX24E'}
+CONTA = {'pc': 'stella-pc', 'nuvem': 'stella-casa'}   # o crachá de cada máquina: contas SEM chave, que moram na casa
+def conta(onde): return '%s@%s.iam.gserviceaccount.com' % (CONTA[onde], CASA_NUVEM)
+def firestore(projeto): return 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % projeto
+def porta_passe(projeto): return 'https://%s-%s.cloudfunctions.net/stellaPasse' % (REGIAO_NUVEM, projeto)
+
 # ── o PC do dono ── (a caixa e os resultados; D:\Stella, visto do Windows ou do Ubuntu do WSL)
 PC_WIN, PC_WSL = 'D:\\Stella', '/mnt/d/Stella'
 def pc_raiz():
