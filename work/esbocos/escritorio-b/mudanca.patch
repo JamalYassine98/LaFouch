@@ -79,10 +79,10 @@ index c68bba203..580e11346 100644
      if (ML.mod) vai(ML.mod);
      else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });
 diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
-index da5cba195..21a277d59 100644
+index da5cba195..da38750b6 100644
 --- a/src/89a-sala-argus.js
 +++ b/src/89a-sala-argus.js
-@@ -9,39 +9,76 @@
+@@ -9,39 +9,78 @@
    // app → site' — o pedido de rodada vai pela caixa de mensagens)
    var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
    function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
@@ -143,11 +143,12 @@ index da5cba195..21a277d59 100644
 +  var SA_ORDEM = { mesa: 0, conf: 1, pc: 2, chamado: 3, livre: 4 };   // quem trabalha vem primeiro
 +  function saTrabalhando() { return SA_NOMES.filter(function (x) { return olhoEstado(x[0]).e !== 'livre'; }).length; }
 +  function saLinha(r, roda, nt) {
-+    if (r && roda) return 'conferindo · <b>' + r.feitas + '</b>/' + r.total + ' telas';
-+    if (r && saSelo(r)) return 'selo dado · <b>' + r.total + '</b> telas';
-+    if (nt) return 'trabalhando · <b>' + nt + '</b> ' + (nt === 1 ? 'olho' : 'olhos');
-+    var sem = saSemRodada(); return sem === 'nenhuma conferência agora' ? 'em repouso · ' + SA_OLHOS + ' olhos livres' : esc(sem);
++    if (r && (roda || saSelo(r))) return '<b>' + r.feitas + '</b>/' + r.total + ' telas';
++    if (nt) return '<b>' + nt + '</b> ' + (nt === 1 ? 'olho trabalhando' : 'olhos trabalhando');
++    var sem = saSemRodada(); return sem === 'nenhuma conferência agora' ? SA_OLHOS + ' olhos livres' : esc(sem);
 +  }
++  // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
++  function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
    function renderSalaArgus() {
      var el = $('v-argus');
      if (!el || S.view !== 'argus') return;
@@ -169,21 +170,22 @@ index da5cba195..21a277d59 100644
 -    el.innerHTML = h;
 +    var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
 +    var tot = pend.length + novos, parado = !nt && !roda;
-+    var rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
-+    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><h1>Argus</h1><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
-+    var meio = parado ? '<div class="saQuadro">' + rosto + '</div><div class="saEstL"><span class="saEst">Em repouso</span></div>'
++    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
++    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
++    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
 +      : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
 +        '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
 +          .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
 +        '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div>';
 +    var pe = '<button type="button" class="saPend" data-act="saPend" aria-expanded="' + !!S.saPend + '"><span>Pendências' + (tot ? ' · ' + tot : '') +
 +      '<small>' + (tot ? (novos ? '<b>' + novos + ' novo</b>' + (pend.length ? ' · ' : '') : '') + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : '') : 'nada agora') + '</small></span>' + SETA + '</button>';
-+    el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + '</section>' +
-+      (S.saPend ? '<section class="nvLista saPendL">' + (tot ? (novos ? '<div class="note n-warn">' + esc(saNomeOlho(r.aviso.olho || 1)) + ' achou: ' + esc(r.aviso.texto || '') + '</div>' : '') + pend.map(linhaAv).join('') : '<div class="note n-ok">nada para o senhor agora</div>') + '</section>' : '');
++    var lista = S.saPend ? '<div class="saPendW' + (Date.now() - (S.saPendT || 0) < 600 ? ' abre' : '') + '"><section class="nvLista saPendL">' +
++      (tot ? (novos ? '<div class="note n-warn">' + esc(saNomeOlho(r.aviso.olho || 1)) + ' achou: ' + esc(r.aviso.texto || '') + '</div>' : '') + pend.map(linhaAv).join('') : '<div class="note n-ok">nada para o senhor agora</div>') + '</section></div>' : '';
++    el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + lista + '</section>';
    }
    // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)
    function renderArgCam() {
-@@ -51,8 +88,7 @@
+@@ -51,8 +90,7 @@
      var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
        '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
      var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
@@ -468,6 +470,25 @@ index fb302635d..a5fb6c3fc 100644
      if (!L.length) { if (c) c.remove(); return; }
      if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }
      c.innerHTML = L.map(function (p) {
+diff --git a/src/97w-guardiao.js b/src/97w-guardiao.js
+index 9e0212b81..75c9cfcc2 100644
+--- a/src/97w-guardiao.js
++++ b/src/97w-guardiao.js
+@@ -73,7 +73,13 @@
+   };
+   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
+   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
+-  ACT.saPend = function () { S.saPend = !S.saPend; render(); };
++  // abrir = a lista nasce com a abertura (.saPendW.abre); fechar = ela se recolhe e só então sai (o mesmo tempo e a mesma curva; sem
++  // movimento quando o aparelho pede "reduzir movimento" — REDUCED, um lugar só)
++  ACT.saPend = function () {
++    var w = document.querySelector('#v-argus .saPendW');
++    if (S.saPend && w && !REDUCED) { w.classList.remove('abre'); w.classList.add('fecha'); return setTimeout(function () { S.saPend = false; render(); }, 420); }
++    S.saPend = !S.saPend; S.saPendT = Date.now(); render();
++  };
+   // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
+   ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
+   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
 diff --git a/src/98-anim-novas.js b/src/98-anim-novas.js
 index 9a6dfab9b..1dbae4753 100644
 --- a/src/98-anim-novas.js
@@ -905,7 +926,7 @@ index cd10b7577..6a61a4a9f 100644
    <div id="v-caixa" class="view"></div>
    <div id="v-desp" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 07f715972..26de472ea 100644
+index 07f715972..4a50e5093 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -1718,6 +1718,10 @@ body.modoCli.mcAberto #vDetail{overscroll-behavior:contain;-webkit-overflow-scro
@@ -919,19 +940,19 @@ index 07f715972..26de472ea 100644
  .lfTopo.sai{animation:lfTopoSai .3s ease-in both}
  @keyframes lfTopoIn{from{transform:translateY(-140%)}to{transform:none}}@keyframes lfTopoSai{to{transform:translateY(-140%);opacity:0}}
  /* m: meta batida */
-@@ -3161,35 +3165,42 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3161,35 +3165,50 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
  
  /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
 +/* O CARTÃO QUE SE ADAPTA (dono 08/12, reuniao-unica/ESBOCO.md): um cartão só, no MESMO azul da tela (o vídeo do Argus nasce nesse azul);
 +   parado = o rosto inteiro no quadro; trabalhando = o rosto no canto e as câmeras deslizando; Pendências é o pé. */
 +.saB{border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
-+.saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
++.saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
 +.saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
 +.saRostoV{display:block;width:100%;height:100%;object-fit:cover}
 +.saQuadro{position:relative;width:208px;height:208px;margin:0 auto 8px}
 +.saQuadro .saRostoV{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-+.saEstL{display:flex;justify-content:center;margin:0 0 16px}.saEst{white-space:nowrap}
++
 +.saB .saBar{margin:8px 16px}
 +.saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
 +.saMon.fila{position:relative;top:auto;left:auto;flex:none;width:calc((100% - 24px) / 3.3);aspect-ratio:9/19.5;height:auto;opacity:1;scroll-snap-align:start}
@@ -940,7 +961,15 @@ index 07f715972..26de472ea 100644
 +.saPend{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 16px;border:0;border-top:1px solid var(--line);
 +  background:color-mix(in srgb,var(--panel) 60%,transparent);color:var(--accent);font:inherit;text-align:left;cursor:pointer}
 +.saPend>span{color:var(--fg);font-size:15px}.saPend small{display:block;color:var(--mute);font-size:13px}.saPend small b{color:var(--warn);font-weight:600}
-+.saPend[aria-expanded=true] .dbSt{transform:rotate(180deg)}
++.saPend[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPend .dbSt{transition:transform .42s var(--lux-in)}
++/* Pendências abre no pé do cartão como no iPhone: a altura cresce na curva do app, as linhas chegam uma a uma; fechar = o caminho de volta */
++.saPendW{display:grid;grid-template-rows:1fr}.saPendW>.saPendL{min-height:0;overflow:hidden;margin:0;padding:0 16px}
++.saPendW.abre{animation:saAbre .42s var(--lux-in) both}.saPendW.abre .saPendL>*{animation:saChega .42s var(--lux-in) both}
++.saPendW.abre .saPendL>:nth-child(2){animation-delay:40ms}.saPendW.abre .saPendL>:nth-child(3){animation-delay:80ms}.saPendW.abre .saPendL>:nth-child(n+4){animation-delay:120ms}
++.saPendW.fecha{animation:saAbre .42s var(--lux-in) reverse both}
++@keyframes saAbre{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
++@keyframes saChega{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
++@media (prefers-reduced-motion:reduce){.saPendW.abre,.saPendW.abre .saPendL>*,.saPendW.fecha{animation:none}}
  .saCab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.saCab h1{margin:0}
  .saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saDir{display:flex;align-items:center;gap:16px}.saDir .pl78{margin-top:0}   /* a Reunião: os números e o "+" lado a lado (dono 21:53) */.saNums b{color:var(--fg);font-weight:600}
 -.saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
@@ -952,7 +981,7 @@ index 07f715972..26de472ea 100644
 -.saLb{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:8px 8px}.saLb b{color:var(--accent);font-weight:600;letter-spacing:0;text-transform:none}
 -.saCar{position:relative;height:240px;margin:0 -8px;overflow:hidden}
 +.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
-+.saEst{display:inline-block;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;background:#000b;border:1px solid var(--accent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
++.saEst{white-space:nowrap;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
  .saMon{position:absolute;top:18px;width:108px;height:204px;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1117;opacity:.45;cursor:pointer}
 -.saMon.on{top:0;width:128px;height:240px;left:calc(50% - 64px);opacity:1;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
 -.saMon.e{left:0}.saMon.d{right:0}.saMon.at{border-color:var(--warn)}
@@ -965,7 +994,7 @@ index 07f715972..26de472ea 100644
 -.saF{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 16px;background:none;border:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer}
 -.saF+.saF{border-left:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}.saF>span{color:var(--fg);font-size:15px}.saF small{display:block;color:var(--mute);font-size:13px}
 -.saF[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPendL{margin-top:16px}
-+.saPendL{margin-top:16px}
++
  .saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
  .saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}
  .saTela img,.saTela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}   /* a câmera: foto ou VÍDEO ao vivo, o mesmo quadro */
@@ -979,7 +1008,7 @@ index 07f715972..26de472ea 100644
  .saVf{position:relative;margin-top:16px;height:min(600px,70dvh);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1117;touch-action:none}
  .saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
  .saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
-@@ -3265,22 +3276,19 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3265,22 +3284,19 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .mqVz{margin:0;font-size:14px;color:var(--mute)}
  #v-voz .mqRet{margin-bottom:16px}
  
@@ -1013,7 +1042,7 @@ index 07f715972..26de472ea 100644
  .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
  .cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
  .cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
-@@ -3312,18 +3320,18 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
+@@ -3312,18 +3328,18 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
  .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
  /* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
  .reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
@@ -1040,7 +1069,7 @@ index 07f715972..26de472ea 100644
  /* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
  #reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
  #reuPip.esq{right:auto;left:16px}
-@@ -3360,12 +3368,11 @@ html.tvTrava body{overflow:hidden}
+@@ -3360,12 +3376,11 @@ html.tvTrava body{overflow:hidden}
  .msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
  @keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
  @media (prefers-reduced-motion:reduce){.msBalao{animation:none}}
@@ -1054,7 +1083,7 @@ index 07f715972..26de472ea 100644
  .msAura{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--n,0) * .28));pointer-events:none;border-radius:50%;opacity:0;
    background:radial-gradient(circle,rgba(120,210,255,.55) 0%,rgba(80,170,255,.25) 35%,rgba(60,140,255,0) 70%);mix-blend-mode:screen;transition:opacity .3s}
  .msAura.on{opacity:calc(.25 + var(--n,0) * .75)}
-@@ -3378,16 +3385,17 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do
+@@ -3378,16 +3393,17 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do
  /* ===== A VISITA (dono 06/12 19:33–19:41): a câmera aberta (Reunião) e a câmera ampliada (escritório do Argus) = a tela da pessoa na tela
     inteira. A lista é emVisita() (40-formatos-venda). Saem o topo, a barra, a faixa e o cabeçalho da tela; o "‹ voltar" da navegação vira a
     pílula; a conversa é o botão redondo e o balão sobe acima da barra DELE (--chao). ===== */
