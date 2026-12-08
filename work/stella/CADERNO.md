@@ -125,6 +125,27 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   cérebros) · a ESCADA QUE SEGUE O PLANO DO MÊS (sem plano/Pro/Max/Ultra; os créditos do mês; a reserva com teto) · a SOBRA DO CLAUDE
   ESTUDA sob o pedido do dono · NÃO SER MENTE FECHADA (o print da mãe: a regra "não inventar" vale para fatos, não para a gentileza).
   O cérebro é da Stella; o Argus programa como as sessões, pedindo a ela.
+- **A MESA NOVA (dono 08/12; vem depois da voz e do cérebro, junto dos robôs)** — o dono passa a ficar o tempo todo no app LaFouch
+  (o app do Claude vira a "sala de máquinas"):
+  · **O CHAT ÚNICO — APROVADO 08/12** (mapa §1 chat-único; work/esbocos/chat-todo-lugar/; Fila 130): uma conversa com todos, a barra
+    presa embaixo em todas as telas, o robô fala de onde está (topo como o WhatsApp · a câmera · o ponteiro), vários de uma vez,
+    a notificação em segundo plano.
+  · **UMA MESA SÓ:** a Reunião vira o ESCRITÓRIO do Argus (a mesa de trabalho dele, com os olhos); as sessões são os OLHOS do Argus
+    (a Fênix = o olho renascendo); a réplica no PC (sem PC, sem réplica; a réplica do laboratório quando o dono pedir); os ponteiros
+    presos ao lugar, só com o nome; os robôs na tela do dono e a câmera para ver o trabalho de fora; o Semp no giro, como um time.
+  · **O ARGUS GERENTE:** sempre de pé, acorda a sessão certa quando algo fica pronto (o dono deixa de ser o despertador) e garante que
+    TODA mensagem do dono tem resposta ("está no meio de um trabalho, recebe ao terminar"); o Argus = a fusão Claude + Groq + PC com a
+    super memória — o que uma sessão aplica, o Argus aplicou.
+  · **OS DEGRAUS NA CONVERSA:** a mensagem chega primeiro ao degrau barato (Groq; o Haiku pelo plano Max) — "falta muito?" ele responde
+    lendo o andamento anotado ("etapa 67 de 274"); o Opus só no trabalho pesado; na dúvida, sobe.
+  · **O LABORATÓRIO COMPLETO (o círculo fechado):** app E site (o painel do site no app + o canal de teste do site; a nuvem é da sessão
+    NUVEM); 8 telas = os 8 olhos (o dono pede ao Argus o que quer ver, sem botões) — base das conferências inteligentes.
+    O FLUXO DO BUG: o trabalho normal vai direto ao oficial; o que BUGOU → quem publicou reverte (ex.: o Semp) → o dono fala com o Argus
+    (ou o robô avisa) → o Argus prepara o laboratório e o backup → o LaFouch Teste pega a cópia → a cirurgia testada junto com o dono →
+    o patch corrige SOMENTE o bug (dado: só a mudança, nunca a cópia inteira) → o desfazer do Argus volta o código e só o que o patch mexeu.
+    Os dois testes: TOCAR e ver no oficial (seguro) × a CIRURGIA só no Teste. Pedido do dono (ex.: excluir um produto) o robô faz direto —
+    o desfazer e os backups de emergência seguram.
+  · Tudo isso condiz com a SUPER LIMPEZA (§10) — "mais uma vez tudo planejado".
 - **O ouvido real dos robôs:** o microfone (o da Reunião precisa de conserto) · sem gravações, só o aprendizado · a identidade diz
   QUEM fala, a entonação o que a pessoa QUER.
 - **A Central Stella** (§6) · **as melhorias do Argus que sobrarem** (diagnóstico em work/esbocos/argus-melhorias/DIAGNOSTICO.md) ·
@@ -152,7 +173,7 @@ Vistos ao vivo em 05/12 11:24–11:43 (v653): (10) dentro da Stella não há com
 - O Opus da Stella não tem a conversa do Claude: trabalha com o pacote, este caderno e os documentos. Por isso o caderno é a peça central.
 
 ## 9. Em aberto (perguntas ao dono)
-- A caixa "Fale com a Stella…" (Mesa da Stella, 03/12 08:40): vem junto da Mesa (como a do Argus) ou depois?
+- ~~A caixa "Fale com a Stella…": vem junto da Mesa ou depois?~~ Respondida pelo CHAT ÚNICO (08/12): uma conversa só em todo lugar.
 - Passo 0 do laboratório: manter o mesmo pacote byte a byte (opção A)? uma porta só do laboratório no Início?
 - A Mesa da Stella: o ponto de partida dos seis lugares — elaborar depois.
 
