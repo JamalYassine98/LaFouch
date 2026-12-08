@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 21:32:41",
  "comeco": "2026-12-08 18:32:47",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.9,
+  "cinco_horas": 0.17,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 18:33:49",
+ "minutos": 0.7,
+ "resumo": "Parei no passo 1: nada foi publicado e nada ficou no ar.\n\n- **Por quê:** o passo 1 só sai com `firebase deploy` usando o login do PC, e este modo proíbe usar firebase, chaves e push. O passo 2 (conferir de fora) também não rodou, porque o acesso à rede foi negado aqui. Pela tua ordem, sem 1 e 2 o passo 3 (Pages `/teste/`) não foi feito.\n- **Conferi:** o v668 (`0047d68df`) existe no ramo `origin/app/atualiza-ao-vivo` e traz o `tools/hosting-montar.py`. Esse script já recusa o oficial sem `LF_HOSTING_OFICIAL=sim` e para se a publicação fosse apagar o APK que está no ar.\n- **Arquivos mudados:** nenhum. Também não houve commit.\n- **Oficial:** não foi tocado.\n- **Precisa do dono:** rodar no PC, a partir de uma pasta com o ramo `app/atualiza-ao-vivo` no `0047d68df` (o `LF_APP` aponta para ela):\n\n```\nLF_APP=<pasta do ramo app/atualiza-ao-vivo> firebase deploy --only hosting:app --project teste\n```\n\nDepois, conferir que o version.json responde 200 com v668 e com a mesma soma do www-668.zip:\n\n```\ncurl -s -w \"\\n%{http_code}\\n\" https://lafouch-teste.web.app/version.json\n```\n\nSó se der 200 e a soma bater, a sessão faz o Pages `/teste/`. Para o dono ver no LaFouch Teste: fechar o app por completo e abrir de novo, para ele buscar a v668. Isso não foi testado no simulador nem no celular.",
+ "voltas": 6,
+ "custo_usd": 0.39432760000000006
 }
