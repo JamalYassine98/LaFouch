@@ -3,13 +3,14 @@
 # "Eres Javier." só difere ali). O que ela recebe continua sem regra: o tom em semitons em relação ao tom da própria sílaba forte
 # (20 pontos da sílaba forte ao fim + 10 pontos antes dela) e a força nos mesmos pedaços. Quem separa os tipos é o aprendizado.
 # Livros: a cartilha (aulas 1–20) + o Common Voice LIMPO pelo professor (cartilha_escola.py); PROVA: as aulas 21–27 e, às cegas, o Argus.
-# Retomável: guarda a melodia de cada fala em /tmp/cv22/melodia_lugar.jsonl.   python3 entonacao_lugar.py [falas do CV=3000]
+# Retomável: guarda a melodia de cada fala em <escola>/melodia_lugar.jsonl.   python3 entonacao_lugar.py [falas do CV=3000]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, sys, json, csv, pickle, random, collections
 import numpy as np, librosa
 import entonacao as en, entonacao_escola as ee, cartilha_escola_base as cb
 csv.field_size_limit(10 ** 8)
 NCV = int(sys.argv[1]) if __name__ == '__main__' and len(sys.argv) > 1 else 3000   # importado: o padrão
-GUARDA = '/tmp/cv22/melodia_lugar.jsonl'
+GUARDA = casa.pc_escola('melodia_lugar.jsonl')
 
 
 def _pts(x, n): return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x) if len(x) >= 2 else np.zeros(n)
@@ -45,7 +46,7 @@ if __name__ == '__main__':
     for z in cb.aulas():   # a cartilha cortada (frase, tipo, pedaço, aula)
         i = 'cart-%d-%s' % (z['n'], z['frase'])
         if i not in feitos: guarda(i, z['tipo'], melodia_lugar(z['frase'], z['a']), {'prova': z['n'] >= 21, 'cv': False})
-    R = [r for r in csv.reader(open('/tmp/cv22/entonacao/es.tsv', encoding='utf-8'), delimiter='\t') if ee.tipo(r[2])]
+    R = [r for r in csv.reader(open(casa.pc_escola('entonacao/es.tsv'), encoding='utf-8'), delimiter='\t') if ee.tipo(r[2])]
     random.seed(8); random.shuffle(R)
     por = collections.Counter(); alvo = {0: NCV // 2, 1: NCV // 4, 2: NCV // 4}
     for r in R:
@@ -54,7 +55,7 @@ if __name__ == '__main__':
         i = 'cv-' + r[1]; por[k] += 1
         if i in feitos: continue
         try:
-            a, _ = librosa.load(os.path.join('/tmp/cv22/entonacao/es/clips', r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
+            a, _ = librosa.load(os.path.join(casa.pc_escola('entonacao/es/clips'), r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
             guarda(i, k, melodia_lugar(r[2], a), {'prova': False, 'cv': True, 'cid': r[0]})
         except Exception as e: print('erro', r[1], e, flush=True)
         if sum(por.values()) % 300 == 0: print('cv', dict(por), flush=True)
@@ -66,7 +67,7 @@ if __name__ == '__main__':
     print('livro limpo: %d de %d do Common Voice (%s)' % (limpo.sum(), len(Yc), ', '.join('%s %d' % (ee.TIPOS[k], (limpo & (Yc == k)).sum()) for k in range(3))))
     reg = make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=4000, class_weight='balanced')).fit(
         np.concatenate([Xc[limpo], Xp]), np.concatenate([Yc[limpo], Yp]))
-    pickle.dump(reg, open('/tmp/cv22/entonacao-lugar-es.pkl', 'wb'))
+    pickle.dump(reg, open(casa.pc_escola('entonacao-lugar-es.pkl'), 'wb'))
     ok = n = 0
     for x in D:
         if not x['prova']: continue

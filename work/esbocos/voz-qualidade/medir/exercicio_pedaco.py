@@ -6,6 +6,7 @@
 # fala) e o quanto a vogal forte se alonga (em relação às vogais da própria fala). O CONTRASTE = a última palavra − a média das outras.
 # A REGRA vem do professor (a cartilha: a mesma frase como pergunta e como afirmação): o contraste da pergunta − o da afirmação.
 # PROVA: o professor (tirando um par), as 4 pessoas que o dono ouviu (1 e 3: a pergunta SÓ no fim) e o Argus, às cegas.
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, json
 import numpy as np, librosa
 import sheismo_exame as sx, entonacao as en, cartilha_escola_base as cb
@@ -63,14 +64,14 @@ for par in sorted({a[0] for a in AULA}):
     r, s0 = regra(sem=par)
     for a in AULA:
         if a[0] == par and a[3] is not None and r is not None: print('   %-26s certo: %s · nota %.2f → %s' % (a[2], a[1], nota(a[3], r, s0), 'pergunta' if nota(a[3], r, s0) >= 0.5 else 'afirma'))
-CH = json.load(open('/tmp/cv22/professores_cego.json', encoding='utf-8'))
+CH = json.load(open(casa.pc_escola('professores_cego.json'), encoding='utf-8'))
 import csv
 csv.field_size_limit(10 ** 8)
-T = {r[2]: r[1] for r in csv.reader(open('/tmp/cv22/entonacao/es.tsv', encoding='utf-8'), delimiter='\t')}
+T = {r[2]: r[1] for r in csv.reader(open(casa.pc_escola('entonacao/es.tsv'), encoding='utf-8'), delimiter='\t')}
 print('AS 4 PESSOAS que o dono ouviu (1 e 3: "a pergunta só no fim"):')
 for k, v in CH.items():
     for tipo in ('pergunta', 'afirmacao'):
-        f = v[tipo]; a, _ = librosa.load(os.path.join('/tmp/cv22/entonacao/es/clips', T[f]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
+        f = v[tipo]; a, _ = librosa.load(os.path.join(casa.pc_escola('entonacao/es/clips'), T[f]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35)
         c = contraste(f, a)
         print('   pessoa %s %-9s %-48s %s' % (k, tipo, f[:48], '—' if c is None else 'nota %.2f → %s' % (nota(c, R, S0), 'pergunta no fim' if nota(c, R, S0) >= 0.5 else 'afirma')))
 print('O ARGUS (às cegas):')

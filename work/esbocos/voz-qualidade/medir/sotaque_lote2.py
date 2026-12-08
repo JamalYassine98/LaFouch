@@ -1,8 +1,9 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import numpy as np, re, collections, random, os
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-A='/tmp/cv22/acervo'
+A=casa.pc_escola('acervo')
 PT=r'Portugal|Lisbo|Porto|Minho|Alentej|Algarve|Açores|Madeira|europeu|European'
 BR=r'Brasil|Brazil|Carioca|Paulist|São Paulo|Sul|Gauch|Gaúch|catarin|Paran|Rio Grande|Nordest|Baian|Mineir|Minas|Nortist|Ceará|Pernambuc|Bras[ií]lia|Goi'
 def lado(a,v):

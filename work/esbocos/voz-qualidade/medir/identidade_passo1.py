@@ -3,15 +3,16 @@
 # speechbrain — treinado para dizer QUEM fala, não a língua). Controle: duas falas da MESMA pessoa têm de se parecer; de pessoas
 # DIFERENTES, não. Prova: o corte é escolhido com metade das pessoas e examinado na outra metade (quem ela nunca viu), com "dúvida"
 # entre os dois cortes. Depois (passo 2): as tomadas do Argus × a voz aprovada dele, e o ouvido do dono ("esse não é o Argus").
-#   python3 identidade_passo1.py [acervo=/tmp/cv22/acervo] [pessoas por língua=40] [--refaz]
+#   python3 identidade_passo1.py [acervo=<escola>/acervo] [pessoas por língua=40] [--refaz]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, os, sys, random, collections, itertools
 import numpy as np, torch, librosa
 csv.field_size_limit(10 ** 8)
-AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
+AC = sys.argv[1] if len(sys.argv) > 1 else casa.pc_escola('acervo')
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 40
 from speechbrain.inference.speaker import EncoderClassifier
 torch.set_num_threads(2)
-M = EncoderClassifier.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb', savedir='/tmp/cv22/spkrec')
+M = EncoderClassifier.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb', savedir=casa.pc_escola('spkrec'))
 
 
 def timbre(arq):
@@ -20,7 +21,7 @@ def timbre(arq):
     return e / np.linalg.norm(e)
 
 
-GUARDA = '/tmp/cv22/timbres.npz'
+GUARDA = casa.pc_escola('timbres.npz')
 random.seed(5); E = {}
 if os.path.exists(GUARDA) and '--refaz' not in sys.argv:   # as impressões já tiradas (o modelo não precisa rodar de novo)
     d = np.load(GUARDA)

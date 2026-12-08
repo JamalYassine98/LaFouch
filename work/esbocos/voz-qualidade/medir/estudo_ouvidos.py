@@ -8,6 +8,7 @@
 #   3 · os dois ouvidos juntos.
 #   E o Whisper "sem estudo": o que ele mesmo escreve no fim do pedaço (?, ! ou .) — o ouvido dele sem a escola.
 #   python3 estudo_ouvidos.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import numpy as np, collections
 import estuda_gabarito as eg
 from estudo_ouvidos_base import whisper, nova
@@ -16,7 +17,7 @@ from estudo_ouvidos_base import whisper, nova
 W, S = [], []
 for a, lg in zip(eg.A, eg.LG):
     w, s = whisper(a, lg); W.append(w); S.append(s)
-W = np.array(W); np.save('/tmp/cv22/whisper_W.npy', W); print('o ouvido do Whisper ouviu %d pedaços' % len(W), flush=True)
+W = np.array(W); np.save(casa.pc_escola('whisper_W.npy'), W); print('o ouvido do Whisper ouviu %d pedaços' % len(W), flush=True)
 
 
 def prova(X, peso=None, C=0.05):

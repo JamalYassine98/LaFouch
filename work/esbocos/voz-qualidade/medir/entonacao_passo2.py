@@ -2,12 +2,13 @@
 # é do "se" ao fim). Pergunta de sim/não: o fim fica ACIMA da sílaba forte; afirmação: o fim pousa (abaixo ou igual).
 # As mesmas pessoas do passo 1 (semente 3) e as 10 novas (semente 11), com a escolha certa das falas: pergunta = a fala COMEÇA com ¿ e
 # tem uma pergunta só, sem aspas; afirmação = termina em "." sem ?, !, … nem aspas.
-#   python3 entonacao_passo2.py [acervo=/tmp/cv22/acervo] [pessoas=10] [sementes=3,11]
+#   python3 entonacao_passo2.py [acervo=<escola>/acervo] [pessoas=10] [sementes=3,11]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, os, re, sys, random, collections
 import numpy as np, librosa
 import entonacao as en
 csv.field_size_limit(10 ** 8)
-AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
+AC = sys.argv[1] if len(sys.argv) > 1 else casa.pc_escola('acervo')
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 10
 SEMS = [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '3,11').split(',')]
 QW = r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b'

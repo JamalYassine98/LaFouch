@@ -5,12 +5,13 @@
 # · ESTOURO (o volume que passa do teto) · METAL (a voz refeita sem a fase — o som "de lata" de robô).
 # Cada pista mede UMA coisa; o controle: na original ela fica quieta; no estrago dela ela acusa. (O "soar humano" — o UTMOS — mora no
 # PC: natural.py; aqui não baixa.)
-#   python3 limpo_passo1.py [acervo=/tmp/cv22/acervo] [falas=30]
+#   python3 limpo_passo1.py [acervo=<escola>/acervo] [falas=30]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, os, sys, random
 ARGS = [x for x in sys.argv[1:] if not x.startswith('--')] if __name__ == '__main__' else []   # importado por outro estudo: os padrões
 import numpy as np, librosa, parselmouth
 csv.field_size_limit(10 ** 8)
-AC = ARGS[0] if len(ARGS) > 0 else '/tmp/cv22/acervo'
+AC = ARGS[0] if len(ARGS) > 0 else casa.pc_escola('acervo')
 N = int(ARGS[1]) if len(ARGS) > 1 else 30
 SR = 16000; HOP = 80   # 5 ms
 

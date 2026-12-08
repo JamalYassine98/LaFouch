@@ -5,6 +5,7 @@
 # sílaba forte dele ao fim — entonacao_lugar.melodia_lugar), sem regra minha. A PROVA: cada frase do gabarito é tirada do estudo e ela
 # responde os pedaços dela sem nunca os ter ouvido. Depois, às cegas, o Argus.
 #   python3 estuda_gabarito.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, json
 import numpy as np, librosa
 import sheismo_exame as sx, entonacao as en, entonacao_lugar as el, cartilha_escola_base as cb
@@ -22,7 +23,7 @@ def ouvir(ref):
         ch = [a[s:e] for s, e in librosa.effects.split(a, top_db=30) if (e - s) / 16000 >= 0.25]
         if i == 'todo': return librosa.effects.trim(a, top_db=35)[0]   # a aula inteira (um diálogo com várias frases)
         return ch[int(i)] if i else ch[-1]   # sem índice: o último pedaço (o 1º é o número da aula)
-    pasta = {'cv': '/tmp/cv22/entonacao/es/clips', 'cvpt': '/tmp/cv22/entonacao/pt/clips', 'acervo': '/tmp/cv22/acervo/es/clips', 'argus': cb.PROVA_ARGUS}[k]
+    pasta = {'cv': casa.pc_escola('entonacao/es/clips'), 'cvpt': casa.pc_escola('entonacao/pt/clips'), 'acervo': casa.pc_escola('acervo/es/clips'), 'argus': cb.PROVA_ARGUS}[k]
     a, _ = librosa.load(os.path.join(pasta, resto + ('.wav' if k == 'argus' else '')), sr=16000); return librosa.effects.trim(a, top_db=35)[0]
 
 

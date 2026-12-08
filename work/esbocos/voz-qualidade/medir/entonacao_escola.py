@@ -4,14 +4,15 @@
 # própria fala, a frase inteira em 30 pontos + o último 0,6 s em 20 pontos, a força (volume) em 20 pontos e a duração. Quem descobre o
 # que faz uma pergunta soar pergunta é o separador (aprende dos exemplos), não eu.
 # PROVA: pessoas que ela nunca ouviu (5 grupos de pessoas separadas); ela só responde com certeza; no resto, "dúvida".
-#   python3 entonacao_escola.py [língua=pt] [acervo=/tmp/cv22/entonacao]   → guarda o ouvido em /tmp/cv22/entonacao-<língua>.pkl
+#   python3 entonacao_escola.py [língua=pt] [acervo=<escola>/entonacao]   → guarda o ouvido em <escola>/entonacao-<língua>.pkl
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, os, sys, re, pickle, collections
 import numpy as np, librosa
 import entonacao as en
 csv.field_size_limit(10 ** 8)
 ARGS = sys.argv[1:] if __name__ == '__main__' else []   # importado por outro estudo: os padrões
 LG = ARGS[0] if len(ARGS) > 0 else 'pt'
-AC = ARGS[1] if len(ARGS) > 1 else '/tmp/cv22/entonacao'
+AC = ARGS[1] if len(ARGS) > 1 else casa.pc_escola('entonacao')
 QW = {'pt': r'^(o que|que|como|onde|quando|qual|quais|quem|por que|porque|quanto|quantos|quantas|cadê|aonde)\b',
       'es': r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b'}[LG]
 TIPOS = ['afirma', 'pergunta', 'exclama']
@@ -74,4 +75,4 @@ if __name__ == '__main__':
     print('  perguntas com palavra (que, onde…): acerta %d%% de %d · de sim/não: %d%% de %d' % (
         100 * (P[pq & Q].argmax(1) == 1).mean(), (pq & Q).sum(), 100 * (P[pq & ~Q].argmax(1) == 1).mean(), (pq & ~Q).sum()))
     clf = make_pipeline(StandardScaler(), LogisticRegression(C=0.3, max_iter=4000, class_weight=pesos)).fit(X, Y)
-    pickle.dump(clf, open('/tmp/cv22/entonacao-%s.pkl' % LG, 'wb')); print('PRONTO entonação', LG, flush=True)
+    pickle.dump(clf, open(casa.pc_escola('entonacao-%s.pkl' % LG), 'wb')); print('PRONTO entonação', LG, flush=True)

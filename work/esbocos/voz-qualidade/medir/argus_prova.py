@@ -4,6 +4,7 @@
 #   estouro; chiado e estalo com os cortes dos LIVROS LIMPOS do PC; metal pelo ouvido aprendido) · SOAR HUMANO (UTMOS, medido no PC) ·
 #   ENTONAÇÃO (o par "Buenos días." × "¿Buenos días?" × "¡Buenos días!": a subida depois da sílaba forte e a força).
 #   python3 argus_prova.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, json, pickle, sys
 import numpy as np, librosa, torch
 import sheismo_exame as sx, entonacao as en, limpo_passo1 as lp
@@ -26,7 +27,7 @@ for k in sorted(F, key=lambda x: (int(x.rstrip('b')), x)):
     if y: print('  %-4s ll/y %d · sh %d · y/lh/dj %d   %s' % (k, y, sh, nao, F[k]))
 print('== IDENTIDADE (parecença com a voz aprovada; nativos: ≥ %.2f "é ele", ≤ %.2f "não é")' % (ALTO, BAIXO))
 from speechbrain.inference.speaker import EncoderClassifier
-SP = EncoderClassifier.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb', savedir='/tmp/cv22/spkrec')
+SP = EncoderClassifier.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb', savedir=casa.pc_escola('spkrec'))
 def timbre(a):
     with torch.no_grad(): e = SP.encode_batch(torch.tensor(a)[None])[0, 0].numpy()
     return e / np.linalg.norm(e)
@@ -40,7 +41,7 @@ print('== SOM LIMPO')
 L = [lp.pistas(carrega(os.path.join(LIMPOS, f))) for f in sorted(os.listdir(LIMPOS)) if f.endswith('.wav')]
 corte = {'ruído': min(x['ruído'] for x in L) - 3, 'estalo': max(x['estalo'] for x in L) + 1}
 print('  livros limpos do PC: %d gravações · chiado acusa se a voz ficar < %.1f dB acima do fundo · estalo acusa ≥ %d' % (len(L), corte['ruído'], corte['estalo'] + 1))
-met = pickle.load(open('/tmp/cv22/metal.pkl', 'rb')) if os.path.exists('/tmp/cv22/metal.pkl') else None
+met = pickle.load(open(casa.pc_escola('metal.pkl'), 'rb')) if os.path.exists(casa.pc_escola('metal.pkl')) else None
 if met:
     import limpo_metal as mo   # o mesmo ouvido com que o metal foi aprendido
 for k in sorted(A, key=lambda x: (int(x.rstrip('b')), x)):

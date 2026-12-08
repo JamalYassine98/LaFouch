@@ -4,15 +4,16 @@
 # vem do ouvido de sons (o mesmo alinhamento do "sh"). Nada de escolher "olhe o s": a impressão guarda tudo.
 # CONTROLE às avessas: as mesmas palavras ditas por nativos de PORTUGUÊS (as que se escrevem igual: lado, frente, casa, nada…) — essas
 # NÃO podem caber no jeito dos nativos de espanhol.
-# Retomável: guarda cada palavra em /tmp/cv22/palavras.jsonl.   python3 palavras_nativos.py [por palavra=20]
+# Retomável: guarda cada palavra em <escola>/palavras.jsonl.   python3 palavras_nativos.py [por palavra=20]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, json, os, sys, random, re, collections
 import numpy as np, librosa
 import sheismo_exame as sx, entonacao as en, limpo_metal as lm
 csv.field_size_limit(10 ** 8)
-AC = '/tmp/cv22/acervo'
+AC = casa.pc_escola('acervo')
 OUVIDO = 'sons' if '--sons' in sys.argv else 'sotaque'   # --sons (07/12, o 1º exame: o ouvido do sotaque guarda a VOZ da pessoa): a camada
                                                           # do meio do OUVIDO DE SONS (treinado para dizer o som, não quem fala)
-OUT = '/tmp/cv22/palavras.jsonl' if OUVIDO == 'sotaque' else '/tmp/cv22/palavras_sons.jsonl'
+OUT = casa.pc_escola('palavras.jsonl') if OUVIDO == 'sotaque' else casa.pc_escola('palavras_sons.jsonl')
 POR = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 20
 ARGUS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'argus-prova', 'frases.json'), encoding='utf-8'))
 ALVO_ES = sorted({w for f in ARGUS.values() for w in sx.palavras(f)} - {'argus'})

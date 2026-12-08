@@ -2,14 +2,15 @@
 # estuda EXEMPLOS: a mesma fala limpa × refeita sem a fase (o som "de lata" de robô, Griffin-Lim) — de pessoas DIFERENTES na prova.
 # O ouvido: a camada do meio do XLS-R (o mesmo do sotaque), média da fala. Separador simples (regressão logística). A prova: falas e
 # pessoas que ela nunca viu, com "dúvida" no meio; e o controle: os outros estragos (ruído, estalo, corte, estouro) NÃO são metal.
-#   python3 limpo_metal.py [acervo=/tmp/cv22/acervo] [livros=80] [prova=40] [--com-outros]
+#   python3 limpo_metal.py [acervo=<escola>/acervo] [livros=80] [prova=40] [--com-outros]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, os, sys, random
 ARGS = [x for x in sys.argv[1:] if not x.startswith('--')] if __name__ == '__main__' else []   # importado por outro estudo: os padrões
 import numpy as np, torch, librosa
 from sklearn.linear_model import LogisticRegression
 import limpo_passo1 as lp   # os estragos num lugar só
 csv.field_size_limit(10 ** 8)
-AC = ARGS[0] if len(ARGS) > 0 else '/tmp/cv22/acervo'
+AC = ARGS[0] if len(ARGS) > 0 else casa.pc_escola('acervo')
 NL = int(ARGS[1]) if len(ARGS) > 1 else 80
 NP = int(ARGS[2]) if len(ARGS) > 2 else 40
 _M = {}
@@ -41,7 +42,7 @@ if __name__ == '__main__':
             e = ('ruído', 'estalo', 'corte', 'estouro')[len(X) // 3 % 4]; X.append(ouve(lp.estraga(a, e, rng))); Y.append(0)
     print('livros prontos', len(X), flush=True)
     clf = LogisticRegression(C=0.1, max_iter=3000).fit(np.array(X), np.array(Y))
-    import pickle; pickle.dump(clf, open('/tmp/cv22/metal.pkl', 'wb'))   # o ouvido do metal guardado (para julgar o Argus)
+    import pickle; pickle.dump(clf, open(casa.pc_escola('metal.pkl'), 'wb'))   # o ouvido do metal guardado (para julgar o Argus)
     ok = err = duv = 0; ctrl = {e: [0, 0] for e in ('ruído', 'estalo', 'corte', 'estouro')}
     for p in PP:
         lg, r = random.choice(quem[p]); a = lp.carrega(lg, r)

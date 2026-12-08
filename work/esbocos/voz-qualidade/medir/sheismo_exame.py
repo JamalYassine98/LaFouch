@@ -2,7 +2,8 @@
 # a frase vira os sons esperados (letra → som do espanhol, ll/y = "Y"), o que o ouvido escreveu é ALINHADO com eles, e cada "Y" diz o que
 # saiu ali: "sh/zh" (ʃ/ʒ = porteño/uruguaio) · "y/lh/dj" (ʝ j ʎ dʒ = não sheísta, o paraguaio) · nada (sumiu). Um "sh" fora de um ll/y
 # (o "s" colado de "mí, sin") não conta mais. Compara a pilha "Rioplatense" com o controle (Espanha, México) e o gabarito escondido.
-#   python3 sheismo_exame.py [entrada=/tmp/cv22/sheismo.jsonl]       ·  import sheismo_exame; sheismo_exame.conta(frase, fon)
+#   python3 sheismo_exame.py [entrada=<escola>/sheismo.jsonl]       ·  import sheismo_exame; sheismo_exame.conta(frase, fon)
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import json, re, sys, collections, unicodedata
 
 SH, NAO = {'ʃ', 'ʒ'}, {'ʝ', 'j', 'ʎ', 'dʒ', 'ɟ', 'i', 'ɪ', 'y'}
@@ -115,7 +116,7 @@ def gab(sot):
 
 
 if __name__ == '__main__':
-    E = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/sheismo.jsonl'
+    E = sys.argv[1] if len(sys.argv) > 1 else casa.pc_escola('sheismo.jsonl')
     L = [json.loads(l) for l in open(E, encoding='utf-8') if l.strip()]
     P = collections.defaultdict(lambda: {'esp': 0, 'sh': 0, 'nao': 0, 'velho': 0, 'n': 0, 'sot': '', 'grupo': ''})
     for x in L:

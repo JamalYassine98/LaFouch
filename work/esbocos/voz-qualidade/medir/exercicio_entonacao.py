@@ -9,6 +9,7 @@
 # 3 · A REGRA com as palavras dela: a média do contraste das aulas ("quando quer saber, a melodia faz ___ a partir da sílaba forte").
 # 4 · A PROVA: tira UM par, aprende a regra com os outros e diz, nas duas versões do par tirado, qual é a pergunta (ela nunca o ouviu).
 # 5 · O ARGUS, às cegas: das versões do "Buenos días", qual soa pergunta — e se tão clara quanto a do professor.
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, json
 import numpy as np, librosa
 import cartilha_escola_base as cb, entonacao_lugar as el
@@ -43,7 +44,7 @@ def regra(sem=None):
 
 
 R = regra()
-if R is not None: np.save('/tmp/cv22/regra_pergunta.npy', R)   # a regra do professor, para achar os bons professores do livro
+if R is not None: np.save(casa.pc_escola('regra_pergunta.npy'), R)   # a regra do professor, para achar os bons professores do livro
 if R is not None:
     print('A REGRA, com as palavras dela: quando a pessoa quer saber, a melodia, da sílaba forte até o fim, fica %+.1f semitons em relação '
           'à afirmação no começo, %+.1f no meio e %+.1f no fim.' % (R[:5].mean(), R[8:12].mean(), R[-5:].mean()))

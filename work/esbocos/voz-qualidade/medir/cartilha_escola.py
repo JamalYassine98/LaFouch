@@ -7,6 +7,7 @@
 #       que soa afirmação —, a régua estuda o livro limpo e faz a PROVA nas aulas 21–27 (o par "¿Eres Javier?"/"Eres Javier." e o
 #       "Hace calor" × 3, que ela nunca ouviu) e, às cegas, no Argus.
 #   python3 cartilha_escola.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, json, csv, pickle, re, collections
 import numpy as np, librosa
 import entonacao_escola as ee
@@ -19,7 +20,7 @@ for z in aulas():
 print('a cartilha cortada: %d frases (aprender: %d · prova: %d) · %s' % (len(AULAS), sum(not z['prova'] for z in AULAS), sum(z['prova'] for z in AULAS),
       dict(collections.Counter(z['tipo'] for z in AULAS))), flush=True)
 NOMES = ['afirma', 'pergunta', 'exclama']
-cv = pickle.load(open('/tmp/cv22/entonacao-es.pkl', 'rb'))
+cv = pickle.load(open(casa.pc_escola('entonacao-es.pkl'), 'rb'))
 print('== DIAGNÓSTICO: o ouvido do Common Voice ouvindo o PROFESSOR')
 ok = sum(int(cv.predict([z['m']])[0]) == z['tipo'] for z in AULAS); print('  acerta %d de %d frases da cartilha' % (ok, len(AULAS)))
 for z in AULAS:
@@ -30,11 +31,11 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 Xc = np.array([z['m'] for z in AULAS if not z['prova']]); Yc = np.array([z['tipo'] for z in AULAS if not z['prova']])
 prof = make_pipeline(StandardScaler(), LogisticRegression(C=0.3, max_iter=4000, class_weight='balanced')).fit(Xc, Yc)
-R = [r for r in csv.reader(open('/tmp/cv22/entonacao/es.tsv', encoding='utf-8'), delimiter='\t') if ee.tipo(r[2])]
+R = [r for r in csv.reader(open(casa.pc_escola('entonacao/es.tsv'), encoding='utf-8'), delimiter='\t') if ee.tipo(r[2])]
 X, Y, G = [], [], []
 for r in R:
     try:
-        a, _ = librosa.load(os.path.join('/tmp/cv22/entonacao/es/clips', r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35); m = ee.melodia(a)
+        a, _ = librosa.load(os.path.join(casa.pc_escola('entonacao/es/clips'), r[1]), sr=16000); a, _ = librosa.effects.trim(a, top_db=35); m = ee.melodia(a)
     except Exception: m = None
     if m is None: continue
     X.append(m); Y.append(ee.TIPOS.index(ee.tipo(r[2]))); G.append(r[0])
@@ -44,7 +45,7 @@ print('== O LIVRO LIMPO: das %d falas do Common Voice, o professor reconhece %d 
       ', '.join('%s %d de %d' % (NOMES[k], (limpo & (Y == k)).sum(), (Y == k).sum()) for k in range(3))), flush=True)
 reg = make_pipeline(StandardScaler(), LogisticRegression(C=0.3, max_iter=4000, class_weight='balanced')).fit(
     np.concatenate([X[limpo], Xc]), np.concatenate([Y[limpo], Yc]))
-pickle.dump(reg, open('/tmp/cv22/entonacao-es-cartilha.pkl', 'wb'))
+pickle.dump(reg, open(casa.pc_escola('entonacao-es-cartilha.pkl'), 'wb'))
 print('== A PROVA (aulas 21–27, que ela nunca ouviu)')
 ok = 0; n = 0
 for z in AULAS:

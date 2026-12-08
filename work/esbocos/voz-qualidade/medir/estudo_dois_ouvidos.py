@@ -1,13 +1,14 @@
 # ENTONAÇÃO · OS DOIS OUVIDOS NA PROVA DIFÍCIL (08/12, depois do "prática ou ouvido?": era o ouvido — o Whisper + a escola deu 80% es /
 # 78–81% pt no pedaço sozinho). Agora a MESMA frase dita de 2–3 jeitos (o trio/par do Tatoeba): ela acerta qual é qual? Antes, só com a
-# melodia: 80% es / 86% pt. E o Argus às cegas com os dois ouvidos. O ouvido do Whisper fica guardado em /tmp/cv22/whisper_W.npy
+# melodia: 80% es / 86% pt. E o Argus às cegas com os dois ouvidos. O ouvido do Whisper fica guardado em <escola>/whisper_W.npy
 # (o contêiner reinicia: não ouvir tudo de novo).
 #   python3 estudo_dois_ouvidos.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import os, itertools, collections
 import numpy as np
 import estuda_gabarito as eg
 from estudo_ouvidos_base import whisper, nova
-CACHE = '/tmp/cv22/whisper_W.npy'
+CACHE = casa.pc_escola('whisper_W.npy')
 if os.path.exists(CACHE) and len(np.load(CACHE)) == len(eg.A): W = np.load(CACHE)
 else:
     W = np.array([whisper(a, lg)[0] for a, lg in zip(eg.A, eg.LG)]); np.save(CACHE, W)

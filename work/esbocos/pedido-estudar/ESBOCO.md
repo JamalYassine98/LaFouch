@@ -11,11 +11,12 @@ placa) já atende uma lista FECHADA de pedidos (voz_gera e voz_ensina na placa; 
 1. QUEM PEDE: qualquer sessão (é parte da Stella) — escreve o pedido na CAIXA do PC pela ponte (D:\Stella\central\pedidos\<id>.json) ou
    pela nuvem (o mesmo caminho dos outros pedidos da ponte).
    {"acao": "estuda", "dados": {"commit": "<o commit do main>", "script": "work/esbocos/voz-qualidade/medir/estudo_dois_ouvidos.py",
-    "args": ["..."], "dados_de": "D:\\Stella\\estudos\\dados", "quem": "ESBOCO", "porque": "a prova dos dois ouvidos"}}
+    "args": ["..."], "dados_de" (opcional, padrão casa.pc_escola()): "D:\\Stella\\escola-voz", "quem": "ESBOCO", "porque": "a prova dos dois ouvidos"}}
 2. LIVRE, MAS DENTRO DO PROJETO: roda QUALQUER script Python do projeto (só debaixo de work/), no COMMIT pedido do main (código que já
    está no GitHub — nada escrito na hora, nenhum comando de shell solto). Nunca toca o oficial, src/, www/, functions/ (são estudos).
 3. ONDE RODA: numa cópia só dos estudos (~/.stella/estudos: o projeto no commit pedido) com o ambiente da Stella e a PLACA (CUDA no WSL);
-   os dados grandes em D:\Stella\estudos\dados (o /tmp/cv22 da nuvem vira isto).
+   os dados grandes na escola, D:\Stella\escola-voz (o endereço mora só na casa: casa.pc_escola() = o ESTUDO_DADOS; o /tmp/cv22 da
+   nuvem virou isto, 08/12).
 4. A RESPOSTA: D:\Stella\central\resultados\<id>.log (a saída inteira, ao vivo) + <id>.json {estado: rodando|pronto|erro, começo, fim,
    a placa usada} — a sessão lê pela ponte, sem esperar ninguém e sem cair quando a nuvem reinicia.
 5. A VEZ DA PLACA (a regra de 05/12: voz e cérebro REVEZAM a placa de 8 GB): um estudo por vez; a voz do dono e a conversa vêm primeiro;

@@ -62,6 +62,10 @@ def _pc(*m): return os.path.join(pc_raiz(), *m)
 def pc_central(*m): return _pc('central', *m)                       # a caixa: pedidos, feitos, estado, sinal de vida
 def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
 def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
+def pc_escola(*m):   # a ESCOLA DE VOZ (dono 08/12: os estudos longos na placa do PC): o livro do Common Voice (entonacao\), as melodias,
+    # o cache do Whisper. É a pasta de dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola-voz.
+    # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta.
+    return os.path.join(os.environ.get('ESTUDO_DADOS') or _pc('escola-voz'), *m)
 def pc_robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s' % nome)
     return _pc('robos', nome, *m)                                    # vozes\ e gestos\ com data e frase no nome

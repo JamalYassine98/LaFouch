@@ -2,12 +2,13 @@
 # 10 pessoas do espanhol que leram uma pergunta de sim/não E uma afirmação (20 falas). Dois medidores diferentes (praat e o pyin do
 # librosa) medem o tom de cada fala; o controle: eles têm de concordar (mesma nota, sem pular oitava). Onde concordam, a fala vale.
 # De brinde, a olhada crua: o fim da pergunta sobe mais que o fim da afirmação da MESMA pessoa? (sem o lugar certo ainda — é o passo 2)
-#   python3 entonacao_passo1.py [acervo=/tmp/cv22/acervo] [pessoas=10] [semente=3]
+#   python3 entonacao_passo1.py [acervo=<escola>/acervo] [pessoas=10] [semente=3]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, os, re, sys, random, collections
 import numpy as np, librosa, parselmouth
 from entonacao import limpa   # o tom que voz humana pode ter (um lugar só)
 csv.field_size_limit(10 ** 8)
-AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
+AC = sys.argv[1] if len(sys.argv) > 1 else casa.pc_escola('acervo')
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 10
 SEM = int(sys.argv[3]) if len(sys.argv) > 3 else 3   # outra semente = outras pessoas (a prova de que o conserto não foi feito sob medida)
 QW = r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b'

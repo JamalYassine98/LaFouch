@@ -2,11 +2,12 @@
 # num rótulo só ("Rioplatense"). O porteño/uruguaio diz o "ll" e o "y" como "sh/zh" (ʃ/ʒ: "pollo" = "posho"); o paraguaio não (ʝ/ʎ).
 # Um ouvido de FONEMAS (wav2vec2 xlsr-53 espeak, que escreve o som e não a palavra) conta, em cada fala, quantos ll/y da frase saíram
 # como ʃ/ʒ. Retomável: guarda cada fala em <saida>.jsonl e pula as já feitas.
-#   python3 sheismo.py [acervo=/tmp/cv22/acervo] [saida=/tmp/cv22/sheismo.jsonl] [controle por grupo=200]
+#   python3 sheismo.py [acervo=<escola>/acervo] [saida=<escola>/sheismo.jsonl] [controle por grupo=200]
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
 import csv, json, os, re, sys, random
 csv.field_size_limit(10 ** 8)
-AC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/cv22/acervo'
-OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/cv22/sheismo.jsonl'
+AC = sys.argv[1] if len(sys.argv) > 1 else casa.pc_escola('acervo')
+OUT = sys.argv[2] if len(sys.argv) > 2 else casa.pc_escola('sheismo.jsonl')
 CTRL = int(sys.argv[3]) if len(sys.argv) > 3 else 200
 torch_threads = 2
 
