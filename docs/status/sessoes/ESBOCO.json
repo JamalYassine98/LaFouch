@@ -1,9 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "cérebro parte 1: o plano do mês (cotas/escada)",
+ "agora": "cérebro parte 4: a sobra que estuda (a conta)",
  "arquivos": [
-  "work/stella/cerebro/cotas.py",
-  "work/stella/cerebro/escada.py"
+  "work/stella/cerebro/cotas.py"
  ],
  "ultimas": [
   {

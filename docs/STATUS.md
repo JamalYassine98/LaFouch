@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | cérebro parte 1: o plano do mês (cotas/escada) | work/stella/cerebro/cotas.py, work/stella/cerebro/escada.py |
+| ESBOCO | cérebro parte 4: a sobra que estuda (a conta) | work/stella/cerebro/cotas.py |
 
 ## Fila
 
