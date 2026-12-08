@@ -1,0 +1,191 @@
+# O CIRCUITO DA STELLA — gera circuito.html (a fonte) e, com --png, o circuito.png. Um lugar só: mudou o sistema, muda AQUI.
+# Fontes de cada ligação: work/stella/robos/COMO-SAO-OS-ROBOS.md · docs/APP-MAPA.md §3 "Comunicação entre os robôs" e "Argus na colmeia"
+# · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
+# (a escada que soma) · cotas.py (o Titan) · guarda.py (uma porta) · work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md (central, crachá, digital)
+# · work/esbocos/casa-stella/ESBOCO.md · work/esbocos/sessoes-potenciadas/ESBOCO.md · os LEIA de cada robô (só o Argus implementado).
+#   python3 circuito_gera.py [--png]
+import os, sys, html
+AQUI = os.path.dirname(os.path.abspath(__file__))
+W, H = 1800, 1380
+O = []
+def a(x): O.append(x)
+def esc(t): return html.escape(t)
+
+def chip(x, y, w, h, cor, titulo, linhas=(), tam=15, tracejado=False, fundo='url(#chip)', glow=True, pinos=False):
+    d = ' stroke-dasharray="6 5"' if tracejado else ''
+    g = ' filter="url(#glow)"' if glow and not tracejado else ''
+    a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fundo}" stroke="{cor}" stroke-width="2"{d}{g}/>')
+    if pinos:
+        a('<g stroke="%s" stroke-width="2">%s</g>' % (cor, ''.join(f'<path d="M{px} {y}v-8"/>' for px in range(x + 14, x + w - 8, 24))))
+    cy = y + 24
+    a(f'<text x="{x + w / 2}" y="{cy}" class="h" font-size="{tam}" text-anchor="middle">{esc(titulo)}</text>')
+    for i, l in enumerate(linhas):
+        a(f'<text x="{x + w / 2}" y="{cy + 20 + i * 16}" class="s" text-anchor="middle">{esc(l)}</text>')
+
+def trilha(d, cor, seta=True, tracejado=False, glow=True, larg=2.6, op=1):
+    m = {'#d4a843': 'ag', '#3fd0e6': 'ac', '#c76bff': 'am', '#f0a5c0': 'ap', '#5fdc7a': 'av', '#8fa0b6': 'ax'}.get(cor, 'ag')
+    a(f'<path d="{d}" fill="none" stroke="{cor}" stroke-width="{larg}" stroke-linecap="round" stroke-linejoin="round"'
+      + (' stroke-dasharray="7 6"' if tracejado else '') + (f' marker-end="url(#{m})"' if seta else '')
+      + (' filter="url(#glow)"' if glow and not tracejado else '') + f' opacity="{op}"/>')
+
+def via(x, y, cor): a(f'<circle cx="{x}" cy="{y}" r="4" fill="#05080c" stroke="{cor}" stroke-width="2"/>')
+def rotulo(x, y, t, cor='#e9dcb5', ancora='start', tam=12.5): a(f'<text x="{x}" y="{y}" class="lbl" fill="{cor}" font-size="{tam}" text-anchor="{ancora}">{esc(t)}</text>')
+def silk(x, y, t, ancora='start'): a(f'<text x="{x}" y="{y}" class="silk" text-anchor="{ancora}">{esc(t)}</text>')
+def regiao(x, y, w, h, t):
+    a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="2 6"/>'); silk(x + 16, y + 22, t)
+def num(x, y, n, cor='#d4a843'):
+    a(f'<circle cx="{x}" cy="{y}" r="12" fill="{cor}" filter="url(#glow)"/><text x="{x}" y="{y}" class="num">{n}</text>')
+
+OURO, CIANO, ROXO, ROSA, VERDE, CINZA = '#d4a843', '#3fd0e6', '#c76bff', '#f0a5c0', '#5fdc7a', '#8fa0b6'
+ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULINET': '#f4c2d0', 'ELIA': '#f0d98a'}
+
+# ---------- cabeçalho ----------
+a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
+a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
+a('<text x="40" y="82" class="s" font-size="14">tudo é parte dela · os robôs e os olhos moram na nuvem e o PC os potencia · '
+  'o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer</text>')
+
+# ---------- regiões ----------
+regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
+regiao(270, 110, 850, 1150, 'NUVEM · A CASA DA STELLA (lafouch-stella)')
+regiao(1346, 110, 434, 1150, 'PC · O MÚSCULO (quando ligado)')
+silk(1233, 132, 'DE FORA', 'middle')
+
+# ---------- TRILHAS (embaixo dos chips) ----------
+def rot_v(x, y, t, cor):   # rótulo em pé, ao lado de uma trilha vertical
+    a(f'<text x="{x}" y="{y}" class="lbl" fill="{cor}" font-size="11.5" text-anchor="middle" transform="rotate(-90 {x} {y})">{esc(t)}</text>')
+# o dono fala com o Argus e os olhos; e com os robôs (o chat único)
+trilha('M240 205 H470', OURO); rotulo(355, 197, 'fala', '#e9dcb5', 'middle')
+trilha('M240 260 H282 V800 H300', OURO, tracejado=True); rot_v(292, 400, 'o chat único: fala com os robôs', '#e9dcb5')
+# clientes → Lulinet e Laulinet (sempre pela API)
+trilha('M240 420 H270 V948 H749 V924', ROSA, tracejado=True); trilha('M619 948 V924', ROSA, tracejado=True); via(619, 948, ROSA)
+rotulo(330, 942, 'clientes: sempre pela API', '#f6c6d6', 'start', 11.5)
+# a loja: a Stella só LÊ; mudar = a digital · o laboratório: livre
+trilha('M372 600 H262 V590 H244', OURO, tracejado=True); rotulo(296, 592, 'só lê', '#e9dcb5', 'start', 11); rotulo(296, 616, 'muda: digital', '#e9dcb5', 'start', 11)
+trilha('M372 680 H262 V760 H244', VERDE, tracejado=True); rotulo(296, 672, 'livre', '#b9f3c6', 'start', 11)
+# Argus → olhos
+trilha('M690 242 V268 M347 268 H1047 ' + ' '.join(f'M{347 + i * 100} 268 V290' for i in range(8)), CIANO, seta=False)
+via(690, 268, CIANO)
+# o ciclo: os olhos leem a memória (A) e devolvem o que aprenderam (B)
+trilha('M650 352 V418', ROXO); num(650, 385, 'A', ROXO); rotulo(636, 390, 'lê a memória', '#e2c3ff', 'end')
+trilha('M740 418 V352', ROXO, tracejado=True); num(740, 385, 'B', ROXO); rotulo(754, 390, 'o que aprendeu volta', '#e2c3ff')
+# Argus: vê tudo, só informa (até o barramento dos robôs)
+trilha('M910 205 H1104 V792', CIANO, seta=False); rot_v(1094, 560, 'Argus: vê tudo, só informa', '#9be7f2'); via(1104, 792, CIANO)
+# a central ↔ o barramento dos robôs
+trilha('M490 722 V792', ROSA, seta=False); via(490, 792, ROSA)
+a('<path d="M300 792 H1104" stroke="#f0a5c0" stroke-width="5" opacity=".9" filter="url(#glow)"/>')
+for i in range(5): trilha(f'M{359 + i * 130} 792 V812', ROSA, seta=False)
+trilha('M1021 792 V812', ROSA, seta=False)
+# a escada: o cérebro → o Groq e o Claude (de fora)
+trilha('M895 460 V400 H1140 V180 H1150', OURO); trilha('M1140 260 H1150', OURO); trilha('M1140 340 H1150', OURO, tracejado=True)
+via(1140, 260, OURO); via(1140, 340, OURO); rotulo(1010, 393, 'a escada', '#e9dcb5', 'middle')
+# o PC no cérebro (Ollama) → o cérebro
+trilha('M1372 515 H1012', OURO); rotulo(1250, 508, 'o PC pensa junto e enxerga', '#e9dcb5', 'middle', 11.5)
+# a batida do PC → a presença
+trilha('M1372 190 H1352 V445 H1012', VERDE); rotulo(1250, 438, 'a batida: PC presente', '#b9f3c6', 'middle', 11.5)
+# o plantão e a ponte ↔ a central (os pedidos)
+trilha('M1372 290 H1358 V610 H1012', ROSA); rotulo(1250, 603, 'os pedidos da central', '#f6c6d6', 'middle', 11.5)
+# o corpo dos robôs no PC ↔ o barramento
+trilha('M1372 400 H1364 V770 H1112 V792', ROSA, seta=False); rotulo(1240, 764, 'o corpo no PC', '#f6c6d6', 'middle', 11.5)
+# a placa → a voz de cada robô
+trilha('M1372 760 H1366 V850 H1112 V800', VERDE); rotulo(1240, 844, 'a voz de cada robô', '#b9f3c6', 'middle', 11.5)
+# os olhos pedem ao PC pelo código: 1 pede · 2 o PC puxa · 3 devolve no ramo · 4 o olho confere e junta
+trilha('M1097 320 H1132 V1100 H1160', OURO); num(1132, 700, 1)
+trilha('M1240 1100 H1372', OURO); num(1352, 1100, 2)
+trilha('M1372 1160 H1240', OURO); num(1352, 1160, 3)
+trilha('M1160 1160 H1122 V335 H1097', OURO, tracejado=True); num(1122, 900, 4)
+
+# ---------- COMPONENTES ----------
+chip(34, 140, 206, 150, OURO, '◉ DONO', ('o chat único (app LaFouch)', 'a voz (o microfone)', 'o app do Claude: os olhos', 'a DIGITAL muda a loja'), 17)
+chip(34, 350, 206, 130, ROSA, '☺ CLIENTES · VISITAS', ('o site · o WhatsApp', 'a Lulinet atende', 'o teste de leitura', 'modo visita: só o público'), 14)
+chip(34, 530, 206, 120, OURO, '▤ A LOJA (oficial)', ('lafouch-2f6bd', 'clientes · vendas · catálogo', 'a Stella só LÊ'), 15)
+chip(34, 700, 206, 110, VERDE, '⚗ O LABORATÓRIO', ('lafouch-teste', 'a cópia da loja · livre'), 15)
+chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
+chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
+
+chip(470, 152, 440, 90, CIANO, 'ARGUS', ('o segurança e o gerente dos olhos · o 6º robô', 'vê tudo e só informa · as regras dele, ninguém muda'), 22, fundo='url(#argus)')
+for i, n in enumerate(('ESBOÇO', 'APP', 'SITE', 'NUVEM', 'PC', 'PLANTAS', 'IDEIAS', 'AJUDANTE')):
+    x = 300 + i * 100
+    a(f'<rect x="{x}" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="{CIANO}" stroke-width="1.8"/>')
+    a(f'<text x="{x + 47}" y="316" class="h" font-size="12.5" text-anchor="middle">{n}</text><text x="{x + 47}" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>')
+silk(300, 372, 'OS 8 OLHOS DO ARGUS')
+
+a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
+a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
+a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
+chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'os pedidos (as ordens)', 'o crachá (stellaPasse)', 'a presença: PC · nuvem', 'a digital (5 min)'), 15, fundo='#0c0814')
+chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA porta (a guarda)', 'as decisões do dono', 'casos e lições por ÁREA', '(as áreas não se misturam)', 'o caderno · o índice', 'as cotas do mês', 'cópia em cada máquina'), 15, fundo='#0c0814')
+chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a escada que soma:', 'o Groq e o PC juntos;', 'sem certeza → o Claude', 'o roteador que aprende', 'a auditoria por amostra', 'o estudo sozinho'), 15, fundo='#0c0814')
+
+silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · CONVERSAM PELA CENTRAL')
+R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
+     ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
+for i, (n, papel, hoje, nascer) in enumerate(R):
+    chip(300 + i * 130, 812, 118, 112, ROBO_COR[n], n, (papel, hoje), 15, tracejado=nascer)
+chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o corpo na NUVEM', 'quando o PC sai', 'volta sozinho'), 13, fundo='url(#argus)')
+
+a('<rect x="300" y="968" width="800" height="138" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
+silk(316, 988, 'QUEM CONVERSA COM QUEM · PELA CENTRAL · O DONO VÊ TUDO')
+for i, l in enumerate(('Semp ↔ Titan: as campanhas × a margem, o estoque e o câmbio',
+                       'Titan → Lulinet: preços, cupons e regras (fora da regra: o Titan e o dono decidem)',
+                       'Lulinet → Semp: o que as clientes procuram · Laulinet → Lulinet: o grau e o formato na compra',
+                       'Laulinet ↔ Titan: os graus mais comuns × os graus em estoque · Laulinet → Semp: só totais, sem nomes',
+                       'nunca dado de saúde por nome · o Argus não aprende as lições dos outros · a Elia é só do dono')):
+    a(f'<text x="316" y="{1010 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
+a('<rect x="300" y="1120" width="800" height="120" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
+silk(316, 1140, 'A MARCHA AUTOMÁTICA · UMA REGRA PARA OS ROBÔS E PARA OS OLHOS')
+for i, l in enumerate(('PC presente (a batida da Stella) → os robôs e os olhos trabalham no PC, mais fortes',
+                       'PC fora → os robôs vão para a stella-mesa e os olhos fazem daqui o que dá; o resto espera, à vista',
+                       'o PC voltou → tudo volta ao PC sozinho, sem parecer outro robô',
+                       'mudar a loja (preço, cupom, publicar, dinheiro, apagar) só com o "sim" do dono pela DIGITAL')):
+    a(f'<text x="316" y="{1162 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
+
+chip(1150, 150, 170, 62, OURO, 'GROQ', ('grátis · com o PC',), 14)
+chip(1150, 230, 170, 62, OURO, 'CLAUDE · PLANO', ('conta pessoal · o mês',), 13)
+chip(1150, 310, 170, 62, OURO, 'CLAUDE · RESERVA', ('conta da loja · emergência',), 12, tracejado=True)
+
+a('<rect x="1150" y="1060" width="180" height="180" rx="10" fill="#0a1016" stroke="#5c6b7d" stroke-width="2"/>')
+silk(1240, 1052, 'O CÓDIGO · GITHUB', 'middle')
+for j, (n, t) in enumerate((('PEDIDO', 'o olho pede'), ('RAMO', 'o PC devolve'), ('MAIN', 'o olho junta'))):
+    y = 1078 + j * 58
+    a(f'<rect x="1160" y="{y}" width="80" height="44" rx="6" fill="url(#chip)" stroke="{OURO}" stroke-width="1.6"/><text x="1200" y="{y + 27}" class="h" font-size="12" text-anchor="middle">{n}</text>')
+    a(f'<text x="1286" y="{y + 27}" class="s" font-size="10.5" text-anchor="middle">{t}</text>')
+
+chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
+chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
+chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
+chip(1372, 470, 390, 90, OURO, '⚙ O PC NO CÉREBRO (Ollama)', ('qwen3-vl: pensa junto com o Groq', 'e ENXERGA as telas · o degrau grátis de casa'), 14)
+chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'os estudos (a escola · o "estuda")', 'o modelo do PC (o cérebro)', 'a voz tem a vez · um de cada vez', '"Stella, para os estudos" = para'), 15, fundo='#0b1a10', pinos=True)
+chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS – PC (Claude Code)', ('o plano do dono · sem janela, por pedido', 'uma pasta e um ramo só de cada olho', 'provas · Android · builds'), 14, fundo='url(#argus)', tracejado=True)
+
+a(f'<rect x="20" y="1286" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
+a('<text x="40" y="1310" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o olho pede ao PC pelo código · o PC puxa · devolve no ramo · o olho confere e junta no main · '
+  '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
+a('<text x="40" y="1330" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
+  '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
+a('<text x="40" y="1350" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, central/lugar.py, ponte_stella.py, cerebro/escada.py, casa-stella, sessoes-potenciadas</text>')
+
+SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#0e1620" stroke-width="1"/></pattern>
+  <radialGradient id="bg" cx="45%" cy="45%" r="80%"><stop offset="0" stop-color="#0b1a1c"/><stop offset="1" stop-color="#05080c"/></radialGradient>
+  <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>
+  <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#120d1d"/></linearGradient>
+  <linearGradient id="argus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132a33"/><stop offset="1" stop-color="#0a161b"/></linearGradient>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow2" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  {''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (('ag', OURO), ('ac', CIANO), ('am', ROXO), ('ap', ROSA), ('av', VERDE), ('ax', CINZA)))}
+</defs>
+{chr(10).join(O)}
+</svg>'''
+PAGINA = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O circuito da Stella</title><style>
+html,body{{margin:0;background:#05080c}} svg{{display:block;width:{W}px;height:{H}px;font-family:"Segoe UI",Roboto,Arial,sans-serif}}
+.silk{{fill:#7f8ea3;font-size:12px;letter-spacing:2px;font-weight:600}} .h{{fill:#f4f1e8;font-weight:700}} .t{{fill:#c9d3e0;font-size:14px}}
+.s{{fill:#8fa0b6;font-size:12px}} .lbl{{font-weight:600}}
+.num{{font-size:13px;font-weight:800;fill:#05080c;text-anchor:middle;dominant-baseline:central}}
+</style></head><body>{SVG}</body></html>'''
+open(os.path.join(AQUI, 'circuito.html'), 'w', encoding='utf-8').write(PAGINA)
+if '--png' in sys.argv:
+    import subprocess
+    subprocess.run(['node', '-e', "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:%d,height:%d},deviceScaleFactor:2});await p.goto('file://%s');await p.waitForTimeout(300);await p.screenshot({path:'%s'});await b.close();})()" % (W, H, os.path.join(AQUI, 'circuito.html'), os.path.join(AQUI, 'circuito.png'))], check=True)
+print('ok')

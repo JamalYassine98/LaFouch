@@ -1,221 +1,251 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>O circuito da Stella</title>
-<style>
-  html,body{margin:0;background:#05080c}
-  svg{display:block;width:1600px;height:1250px;font-family:"Segoe UI",Roboto,Arial,sans-serif}
-  .silk{fill:#7f8ea3;font-size:13px;letter-spacing:2px;font-weight:600}
-  .h{fill:#f4f1e8;font-weight:700}
-  .t{fill:#c9d3e0;font-size:14px}
-  .s{fill:#8fa0b6;font-size:12px}
-  .gold{stroke:#d4a843;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .cyan{stroke:#3fd0e6;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .mag{stroke:#c76bff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .dash{stroke-dasharray:6 7}
-  .num{font-size:15px;font-weight:800;fill:#05080c;text-anchor:middle;dominant-baseline:central}
-  .lbl{font-size:13px;fill:#e9dcb5;font-weight:600}
-</style></head><body>
-<svg viewBox="0 0 1600 1250" xmlns="http://www.w3.org/2000/svg">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O circuito da Stella</title><style>
+html,body{margin:0;background:#05080c} svg{display:block;width:1800px;height:1380px;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.silk{fill:#7f8ea3;font-size:12px;letter-spacing:2px;font-weight:600} .h{fill:#f4f1e8;font-weight:700} .t{fill:#c9d3e0;font-size:14px}
+.s{fill:#8fa0b6;font-size:12px} .lbl{font-weight:600}
+.num{font-size:13px;font-weight:800;fill:#05080c;text-anchor:middle;dominant-baseline:central}
+</style></head><body><svg viewBox="0 0 1800 1380" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#0e1620" stroke-width="1"/></pattern>
-  <radialGradient id="bg" cx="45%" cy="50%" r="75%"><stop offset="0" stop-color="#0b1a1c"/><stop offset="1" stop-color="#05080c"/></radialGradient>
+  <radialGradient id="bg" cx="45%" cy="45%" r="80%"><stop offset="0" stop-color="#0b1a1c"/><stop offset="1" stop-color="#05080c"/></radialGradient>
   <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>
   <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#120d1d"/></linearGradient>
   <linearGradient id="argus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132a33"/><stop offset="1" stop-color="#0a161b"/></linearGradient>
-  <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1250"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="glow2" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1250"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4a843"/></marker>
-  <marker id="ac" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fd0e6"/></marker>
-  <marker id="am" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c76bff"/></marker>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1800" height="1380"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow2" filterUnits="userSpaceOnUse" x="0" y="0" width="1800" height="1380"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4a843"/></marker><marker id="ac" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fd0e6"/></marker><marker id="am" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c76bff"/></marker><marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0a5c0"/></marker><marker id="av" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fdc7a"/></marker><marker id="ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa0b6"/></marker>
 </defs>
-<rect width="1600" height="1250" fill="url(#bg)"/><rect width="1600" height="1250" fill="url(#grid)"/>
-
-<!-- TÍTULO -->
-<text x="60" y="58" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>
-<text x="60" y="84" class="s" font-size="14">os 8 olhos são parte do Argus, que é parte da Stella · os robôs e os olhos moram na nuvem e são potenciados pelo PC · o que aprendem volta para a memória</text>
-
-<!-- REGIÕES (serigrafia) -->
-<rect x="270" y="110" width="660" height="1000" rx="18" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="2 6"/>
-<text x="290" y="134" class="silk">NUVEM · A CASA (SEMPRE LIGADA)</text>
-<rect x="1110" y="150" width="440" height="690" rx="18" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="2 6"/>
-<text x="1130" y="174" class="silk">PC · O MÚSCULO (QUANDO LIGADO)</text>
-
-<!-- ===== TRILHAS ===== -->
-<!-- 1 · dono → olho (entrada) -->
-<path class="gold" d="M232 470 H300 V430" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- 7 · olho → dono (resposta) -->
-<path class="gold" d="M330 430 V530 H236" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- Argus → olhos (barramento) -->
-<path class="cyan" d="M600 262 V300 M330 300 H870 M330 300 V330 M407 300 V330 M484 300 V330 M561 300 V330 M638 300 V330 M715 300 V330 M792 300 V330 M869 300 V330" filter="url(#glow)"/>
-<!-- olhos → núcleo: LÊ (ciclo) -->
-<path class="mag" d="M480 400 V560" marker-end="url(#am)" filter="url(#glow)"/>
-<!-- núcleo → olhos: o que aprenderam volta -->
-<path class="mag dash" d="M640 560 V400" marker-end="url(#am)" filter="url(#glow)"/>
-<!-- olho → portão -->
-<path class="gold" d="M869 400 V500 H820" filter="url(#glow)"/>
-<!-- 2 · portão sim → PEDIDO -->
-<path class="gold" d="M836 470 V250 H990" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- não → faz pela nuvem -->
-<path class="gold dash" d="M790 530 V545 H960 V1070 H764" marker-end="url(#ag)"/>
-<!-- 3 · PEDIDO → plantão -->
-<path class="gold" d="M1070 250 H1150" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- PC interno -->
-<path class="cyan" d="M1330 290 V330 M1330 430 V470" filter="url(#glow)"/>
-<!-- 4 · pasta → RAMO -->
-<path class="gold" d="M1150 560 H1070" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- 5 · RAMO → olho (confere) -->
-<path class="gold" d="M990 560 H900 V400" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- 6 · olho → MAIN -->
-<path class="gold" d="M760 400 V420 H945 V830 H990" marker-end="url(#ag)" filter="url(#glow)"/>
-<!-- PC caiu → nuvem -->
-<path class="gold dash" d="M1490 580 V1035 H764" marker-end="url(#ag)" opacity=".75"/>
-
-<!-- vias -->
-<g fill="#05080c" stroke="#d4a843" stroke-width="2">
-  <circle cx="300" cy="470" r="4"/><circle cx="330" cy="530" r="4"/><circle cx="836" cy="250" r="4"/><circle cx="900" cy="560" r="4"/><circle cx="945" cy="420" r="4"/><circle cx="960" cy="1070" r="4"/><circle cx="1490" cy="1035" r="4"/>
-</g>
-<g fill="#05080c" stroke="#3fd0e6" stroke-width="2"><circle cx="600" cy="300" r="4"/></g>
-
-<!-- ===== COMPONENTES ===== -->
-<!-- DONO -->
-<g>
-  <rect x="40" y="420" width="192" height="130" rx="14" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
-  <text x="136" y="454" class="h" font-size="18" text-anchor="middle">◉ DONO</text>
-  <text x="136" y="480" class="t" text-anchor="middle">fala no chat do olho</text>
-  <text x="136" y="502" class="s" text-anchor="middle">app do Claude</text>
-  <text x="136" y="520" class="s" text-anchor="middle">ou o app LaFouch</text>
-</g>
-
-<!-- ARGUS -->
-<g>
-  <rect x="440" y="160" width="320" height="102" rx="10" fill="url(#argus)" stroke="#3fd0e6" stroke-width="2.5" filter="url(#glow)"/>
-  <g stroke="#3fd0e6" stroke-width="2"><path d="M460 160v-10M490 160v-10M520 160v-10M550 160v-10M580 160v-10M620 160v-10M650 160v-10M680 160v-10M710 160v-10M740 160v-10"/></g>
-  <text x="600" y="200" class="h" font-size="22" text-anchor="middle" letter-spacing="4">ARGUS</text>
-  <text x="600" y="226" class="t" text-anchor="middle">o gerente · parte da Stella</text>
-  <text x="600" y="248" class="s" text-anchor="middle">o 6º robô · os 8 olhos são as ferramentas dele</text>
-</g>
-
-<!-- 8 OLHOS -->
-<g font-size="12" text-anchor="middle">
-  <g><rect x="296" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="330" y="358" class="h" font-size="12">ESBOÇO</text><text x="330" y="378" class="s" font-size="10">– nuvem</text><text x="330" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="373" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="407" y="358" class="h" font-size="12">APP</text><text x="407" y="378" class="s" font-size="10">– nuvem</text><text x="407" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="450" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="484" y="358" class="h" font-size="12">SITE</text><text x="484" y="378" class="s" font-size="10">– nuvem</text><text x="484" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="527" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="561" y="358" class="h" font-size="12">NUVEM</text><text x="561" y="378" class="s" font-size="10">– nuvem</text><text x="561" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="604" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="638" y="358" class="h" font-size="12">PC</text><text x="638" y="378" class="s" font-size="10">– nuvem</text><text x="638" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="681" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="715" y="358" class="h" font-size="12">PLANTAS</text><text x="715" y="378" class="s" font-size="10">– nuvem</text><text x="715" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="758" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="792" y="358" class="h" font-size="12">IDEIAS</text><text x="792" y="378" class="s" font-size="10">– nuvem</text><text x="792" y="391" class="s" font-size="10">– PC</text></g>
-  <g><rect x="835" y="330" width="68" height="70" rx="7" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.6"/><text x="869" y="356" class="h" font-size="11">AJUDANTE</text><text x="869" y="378" class="s" font-size="10">– nuvem</text><text x="869" y="391" class="s" font-size="10">– PC</text></g>
-</g>
-
-<!-- STELLA (núcleo) -->
-<g>
-  <rect x="400" y="560" width="400" height="190" rx="14" fill="url(#core)" stroke="#c76bff" stroke-width="3" filter="url(#glow2)"/>
-  <g stroke="#c76bff" stroke-width="2"><path d="M420 750v12M450 750v12M480 750v12M510 750v12M540 750v12M570 750v12M600 750v12M630 750v12M660 750v12M690 750v12M720 750v12M750 750v12M780 750v12"/></g>
-  <text x="600" y="602" class="h" font-size="28" text-anchor="middle" letter-spacing="8">STELLA</text>
-  <text x="600" y="628" class="t" text-anchor="middle">o núcleo · tudo é parte dela</text>
-  <rect x="440" y="644" width="320" height="86" rx="8" fill="#0c0814" stroke="#7b4bb0" stroke-width="1.5"/>
-  <text x="600" y="668" class="h" font-size="15" text-anchor="middle">◈ A MEMÓRIA</text>
-  <text x="600" y="690" class="s" text-anchor="middle">decisões do dono · lições · receitas</text>
-  <text x="600" y="708" class="s" text-anchor="middle">caderno · mapa · casos · o cérebro</text>
-</g>
-
-<!-- PORTÃO: PC disponível? -->
-<g>
-  <path d="M790 470 L820 500 L790 530 L760 500 Z" fill="#1a1406" stroke="#d4a843" stroke-width="2.5" filter="url(#glow)"/>
-  <text x="790" y="505" class="h" font-size="13" text-anchor="middle">?</text>
-  <text x="752" y="505" class="lbl" text-anchor="end">PC disponível?</text>
-</g>
-
-<!-- FAZ PELA NUVEM -->
-<g>
-  <rect x="560" y="1010" width="200" height="86" rx="10" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6" stroke-dasharray="5 5"/>
-  <text x="660" y="1036" class="h" font-size="14" text-anchor="middle">☁ FAZ PELA NUVEM</text>
-  <text x="660" y="1058" class="s" text-anchor="middle">o que dá, daqui;</text>
-  <text x="660" y="1076" class="s" text-anchor="middle">o resto espera, à vista</text>
-</g>
-
-<!-- BARRAMENTO: CÓDIGO -->
-<g>
-  <rect x="980" y="200" width="100" height="690" rx="12" fill="#0a1016" stroke="#5c6b7d" stroke-width="2"/>
-  <text x="1030" y="190" class="silk" text-anchor="middle" font-size="11">CÓDIGO</text>
-  <text x="1030" y="906" class="silk" text-anchor="middle" font-size="11">GITHUB PRIVADO</text>
-  <rect x="990" y="226" width="80" height="50" rx="6" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6"/>
-  <text x="1030" y="248" class="h" font-size="12" text-anchor="middle">PEDIDO</text><text x="1030" y="265" class="s" font-size="10" text-anchor="middle">olho·tarefa</text>
-  <rect x="990" y="536" width="80" height="50" rx="6" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6"/>
-  <text x="1030" y="558" class="h" font-size="12" text-anchor="middle">RAMO</text><text x="1030" y="575" class="s" font-size="10" text-anchor="middle">log+resumo</text>
-  <rect x="990" y="806" width="80" height="50" rx="6" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6"/>
-  <text x="1030" y="828" class="h" font-size="12" text-anchor="middle">MAIN</text><text x="1030" y="845" class="s" font-size="10" text-anchor="middle">o olho junta</text>
-</g>
-
-<!-- PC -->
-<g>
-  <rect x="1150" y="210" width="360" height="80" rx="10" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
-  <text x="1330" y="242" class="h" font-size="16" text-anchor="middle">⏱ PLANTÃO</text>
-  <text x="1330" y="266" class="s" text-anchor="middle">já roda sempre · vê o pedido</text>
-  <rect x="1150" y="330" width="360" height="100" rx="10" fill="url(#argus)" stroke="#3fd0e6" stroke-width="2.5" filter="url(#glow)"/>
-  <text x="1330" y="364" class="h" font-size="17" text-anchor="middle">⚙ OLHO – PC</text>
-  <text x="1330" y="388" class="t" text-anchor="middle">Claude Code sem janela · o plano do dono</text>
-  <text x="1330" y="410" class="s" text-anchor="middle">o mesmo olho, no músculo</text>
-  <rect x="1150" y="470" width="360" height="110" rx="10" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
-  <text x="1330" y="502" class="h" font-size="16" text-anchor="middle">▣ PASTA SÓ DO OLHO</text>
-  <text x="1330" y="526" class="s" text-anchor="middle">ramo próprio · nunca o main</text>
-  <text x="1330" y="546" class="s" text-anchor="middle">provas · Android · builds</text>
-  <rect x="1200" y="610" width="260" height="90" rx="8" fill="#0b1a10" stroke="#5fdc7a" stroke-width="2" filter="url(#glow)"/>
-  <g stroke="#5fdc7a" stroke-width="2"><path d="M1215 610v-8M1240 610v-8M1265 610v-8M1290 610v-8M1315 610v-8M1340 610v-8M1365 610v-8M1390 610v-8M1415 610v-8M1440 610v-8"/></g>
-  <text x="1330" y="645" class="h" font-size="16" text-anchor="middle">▦ A PLACA</text>
-  <text x="1330" y="670" class="s" text-anchor="middle">a voz tem a vez</text>
-  <path class="cyan" d="M1330 580 V610" filter="url(#glow)"/>
-</g>
-
-
-<!-- ===== OS ROBÔS ===== -->
-<style>.rob{stroke:#f0a5c0;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
-<path class="rob" d="M352 820 V764 M476 820 V764 M600 820 V764 M724 820 V764 M848 820 V764" filter="url(#glow)"/>
-<path class="rob" d="M300 862 H136 V554" marker-end="url(#ap)" filter="url(#glow)"/>
-<path class="rob" d="M352 905 V1010 H236" marker-end="url(#ap)" filter="url(#glow)"/>
-<path class="rob" d="M900 880 V935 H1330 V704" marker-end="url(#ap)" filter="url(#glow)"/>
-<marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0a5c0"/></marker>
-<g fill="#05080c" stroke="#f0a5c0" stroke-width="2"><circle cx="136" cy="862" r="4"/><circle cx="352" cy="1010" r="4"/><circle cx="1330" cy="935" r="4"/></g>
-<g text-anchor="middle">
-  <g><rect x="300" y="820" width="104" height="85" rx="8" fill="url(#chip)" stroke="#e8a0b4" stroke-width="2" filter="url(#glow)"/><text x="352" y="846" class="h" font-size="14">SEMP</text><text x="352" y="866" class="s" font-size="11">o marketing</text><text x="352" y="882" class="s" font-size="11">posts · vendas</text></g>
-  <g><rect x="424" y="820" width="104" height="85" rx="8" fill="url(#chip)" stroke="#b8913a" stroke-width="2" filter="url(#glow)"/><text x="476" y="846" class="h" font-size="14">TITAN</text><text x="476" y="866" class="s" font-size="11">o tesoureiro</text><text x="476" y="882" class="s" font-size="11">preços · contas</text></g>
-  <g><rect x="548" y="820" width="104" height="85" rx="8" fill="url(#chip)" stroke="#f0d98a" stroke-width="2" filter="url(#glow)"/><text x="600" y="846" class="h" font-size="14">ELIA</text><text x="600" y="866" class="s" font-size="11">a fé</text><text x="600" y="882" class="s" font-size="11">só do dono</text></g>
-  <g><rect x="672" y="820" width="104" height="85" rx="8" fill="url(#chip)" stroke="#e9e4da" stroke-width="2" filter="url(#glow)"/><text x="724" y="846" class="h" font-size="14">LULINET</text><text x="724" y="866" class="s" font-size="11">a secretária</text><text x="724" y="882" class="s" font-size="11">loja · pedidos</text></g>
-  <g><rect x="792" y="820" width="112" height="85" rx="8" fill="url(#chip)" stroke="#f4c2d0" stroke-width="2" filter="url(#glow)"/><text x="848" y="846" class="h" font-size="14">LAULINET</text><text x="848" y="866" class="s" font-size="11">a irmãzinha</text><text x="848" y="882" class="s" font-size="11">leitura · cuidado</text></g>
-</g>
-<text x="300" y="928" class="silk" font-size="11">OS ROBÔS · PARTES DA STELLA (O 6º É O ARGUS)</text>
-<text x="160" y="850" class="lbl" fill="#f6c6d6">falam com você</text>
-<text x="1000" y="952" class="lbl" fill="#f6c6d6">potenciados pelo PC: a voz, a placa</text>
-<!-- A LOJA -->
-<g>
-  <rect x="40" y="965" width="192" height="100" rx="14" fill="url(#chip)" stroke="#f0a5c0" stroke-width="2" filter="url(#glow)"/>
-  <text x="136" y="995" class="h" font-size="16" text-anchor="middle">▤ A LOJA</text>
-  <text x="136" y="1018" class="s" text-anchor="middle">o oficial · pedidos · preços</text>
-  <text x="136" y="1040" class="s" text-anchor="middle">mudar só com a sua digital</text>
-</g>
-
-<!-- NÚMEROS DOS PASSOS -->
-<g filter="url(#glow)">
-  <circle cx="266" cy="470" r="13" fill="#d4a843"/><text x="266" y="470" class="num">1</text>
-  <circle cx="900" cy="250" r="13" fill="#d4a843"/><text x="900" y="250" class="num">2</text>
-  <circle cx="1110" cy="250" r="13" fill="#d4a843"/><text x="1110" y="250" class="num">3</text>
-  <circle cx="1110" cy="560" r="13" fill="#d4a843"/><text x="1110" y="560" class="num">4</text>
-  <circle cx="945" cy="560" r="13" fill="#d4a843"/><text x="945" y="560" class="num">5</text>
-  <circle cx="945" cy="760" r="13" fill="#d4a843"/><text x="945" y="760" class="num">6</text>
-  <circle cx="266" cy="530" r="13" fill="#d4a843"/><text x="266" y="530" class="num">7</text>
-  <circle cx="480" cy="500" r="13" fill="#c76bff"/><text x="480" y="500" class="num">A</text>
-  <circle cx="640" cy="470" r="13" fill="#c76bff"/><text x="640" y="470" class="num">B</text>
-</g>
-<text x="466" y="505" class="lbl" fill="#e2c3ff" text-anchor="end">lê a memória</text>
-<text x="652" y="550" class="lbl" fill="#e2c3ff">o que aprendeu volta</text>
-<text x="850" y="236" class="lbl">sim → pedido</text>
-<text x="970" y="1000" class="lbl" text-anchor="start">não</text>
-<text x="1250" y="1027" class="lbl" fill="#c9b27a">o PC caiu → refaz pela nuvem</text>
-
-<!-- LEGENDA -->
-<g>
-  <rect x="40" y="1140" width="1520" height="84" rx="10" fill="#0a1016" stroke="#1f2a37"/>
-  <text x="60" y="1164" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1</tspan> você pede · <tspan fill="#d4a843" font-weight="700">2</tspan> o pesado vira pedido · <tspan fill="#d4a843" font-weight="700">3</tspan> o PC puxa · <tspan fill="#d4a843" font-weight="700">4</tspan> terminou: ramo + resultado · <tspan fill="#d4a843" font-weight="700">5</tspan> o olho – nuvem confere · <tspan fill="#d4a843" font-weight="700">6</tspan> aprovado: junta no main · <tspan fill="#d4a843" font-weight="700">7</tspan> responde no MESMO chat</text>
-  <text x="60" y="1184" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">A · B</tspan> o CICLO: os olhos leem a memória da Stella e devolvem o que aprendem — cada trabalho deixa o próximo mais esperto · PC disponível = ligado + batida da Stella (+ placa livre) · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> = o Argus e os olhos · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> = a placa</text>
-  <text x="60" y="1204" class="t" font-size="13"><tspan fill="#f0a5c0" font-weight="700">os robôs</tspan> (e o Argus, o 6º) moram na nuvem, usam a MESMA memória, falam com você pelo chat único, cuidam da loja (mudar só com a sua digital) e o PC os potencia</text>
-</g>
+<rect width="1800" height="1380" fill="url(#bg)"/><rect width="1800" height="1380" fill="url(#grid)"/>
+<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>
+<text x="40" y="82" class="s" font-size="14">tudo é parte dela · os robôs e os olhos moram na nuvem e o PC os potencia · o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer</text>
+<rect x="20" y="110" width="232" height="1150" rx="16" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="36" y="132" class="silk" text-anchor="start">AS PESSOAS E OS LUGARES</text>
+<rect x="270" y="110" width="850" height="1150" rx="16" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="286" y="132" class="silk" text-anchor="start">NUVEM · A CASA DA STELLA (lafouch-stella)</text>
+<rect x="1346" y="110" width="434" height="1150" rx="16" fill="none" stroke="#2a3a4c" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="1362" y="132" class="silk" text-anchor="start">PC · O MÚSCULO (quando ligado)</text>
+<text x="1233" y="132" class="silk" text-anchor="middle">DE FORA</text>
+<path d="M240 205 H470" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<text x="355" y="197" class="lbl" fill="#e9dcb5" font-size="12.5" text-anchor="middle">fala</text>
+<path d="M240 260 H282 V800 H300" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ag)" opacity="1"/>
+<text x="292" y="400" class="lbl" fill="#e9dcb5" font-size="11.5" text-anchor="middle" transform="rotate(-90 292 400)">o chat único: fala com os robôs</text>
+<path d="M240 420 H270 V948 H749 V924" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ap)" opacity="1"/>
+<path d="M619 948 V924" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ap)" opacity="1"/>
+<circle cx="619" cy="948" r="4" fill="#05080c" stroke="#f0a5c0" stroke-width="2"/>
+<text x="330" y="942" class="lbl" fill="#f6c6d6" font-size="11.5" text-anchor="start">clientes: sempre pela API</text>
+<path d="M372 600 H262 V590 H244" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ag)" opacity="1"/>
+<text x="296" y="592" class="lbl" fill="#e9dcb5" font-size="11" text-anchor="start">só lê</text>
+<text x="296" y="616" class="lbl" fill="#e9dcb5" font-size="11" text-anchor="start">muda: digital</text>
+<path d="M372 680 H262 V760 H244" fill="none" stroke="#5fdc7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#av)" opacity="1"/>
+<text x="296" y="672" class="lbl" fill="#b9f3c6" font-size="11" text-anchor="start">livre</text>
+<path d="M690 242 V268 M347 268 H1047 M347 268 V290 M447 268 V290 M547 268 V290 M647 268 V290 M747 268 V290 M847 268 V290 M947 268 V290 M1047 268 V290" fill="none" stroke="#3fd0e6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<circle cx="690" cy="268" r="4" fill="#05080c" stroke="#3fd0e6" stroke-width="2"/>
+<path d="M650 352 V418" fill="none" stroke="#c76bff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#am)" filter="url(#glow)" opacity="1"/>
+<circle cx="650" cy="385" r="12" fill="#c76bff" filter="url(#glow)"/><text x="650" y="385" class="num">A</text>
+<text x="636" y="390" class="lbl" fill="#e2c3ff" font-size="12.5" text-anchor="end">lê a memória</text>
+<path d="M740 418 V352" fill="none" stroke="#c76bff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#am)" opacity="1"/>
+<circle cx="740" cy="385" r="12" fill="#c76bff" filter="url(#glow)"/><text x="740" y="385" class="num">B</text>
+<text x="754" y="390" class="lbl" fill="#e2c3ff" font-size="12.5" text-anchor="start">o que aprendeu volta</text>
+<path d="M910 205 H1104 V792" fill="none" stroke="#3fd0e6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<text x="1094" y="560" class="lbl" fill="#9be7f2" font-size="11.5" text-anchor="middle" transform="rotate(-90 1094 560)">Argus: vê tudo, só informa</text>
+<circle cx="1104" cy="792" r="4" fill="#05080c" stroke="#3fd0e6" stroke-width="2"/>
+<path d="M490 722 V792" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<circle cx="490" cy="792" r="4" fill="#05080c" stroke="#f0a5c0" stroke-width="2"/>
+<path d="M300 792 H1104" stroke="#f0a5c0" stroke-width="5" opacity=".9" filter="url(#glow)"/>
+<path d="M359 792 V812" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<path d="M489 792 V812" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<path d="M619 792 V812" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<path d="M749 792 V812" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<path d="M879 792 V812" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<path d="M1021 792 V812" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<path d="M895 460 V400 H1140 V180 H1150" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<path d="M1140 260 H1150" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<path d="M1140 340 H1150" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ag)" opacity="1"/>
+<circle cx="1140" cy="260" r="4" fill="#05080c" stroke="#d4a843" stroke-width="2"/>
+<circle cx="1140" cy="340" r="4" fill="#05080c" stroke="#d4a843" stroke-width="2"/>
+<text x="1010" y="393" class="lbl" fill="#e9dcb5" font-size="12.5" text-anchor="middle">a escada</text>
+<path d="M1372 515 H1012" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<text x="1250" y="508" class="lbl" fill="#e9dcb5" font-size="11.5" text-anchor="middle">o PC pensa junto e enxerga</text>
+<path d="M1372 190 H1352 V445 H1012" fill="none" stroke="#5fdc7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#av)" filter="url(#glow)" opacity="1"/>
+<text x="1250" y="438" class="lbl" fill="#b9f3c6" font-size="11.5" text-anchor="middle">a batida: PC presente</text>
+<path d="M1372 290 H1358 V610 H1012" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ap)" filter="url(#glow)" opacity="1"/>
+<text x="1250" y="603" class="lbl" fill="#f6c6d6" font-size="11.5" text-anchor="middle">os pedidos da central</text>
+<path d="M1372 400 H1364 V770 H1112 V792" fill="none" stroke="#f0a5c0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity="1"/>
+<text x="1240" y="764" class="lbl" fill="#f6c6d6" font-size="11.5" text-anchor="middle">o corpo no PC</text>
+<path d="M1372 760 H1366 V850 H1112 V800" fill="none" stroke="#5fdc7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#av)" filter="url(#glow)" opacity="1"/>
+<text x="1240" y="844" class="lbl" fill="#b9f3c6" font-size="11.5" text-anchor="middle">a voz de cada robô</text>
+<path d="M1097 320 H1132 V1100 H1160" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<circle cx="1132" cy="700" r="12" fill="#d4a843" filter="url(#glow)"/><text x="1132" y="700" class="num">1</text>
+<path d="M1240 1100 H1372" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<circle cx="1352" cy="1100" r="12" fill="#d4a843" filter="url(#glow)"/><text x="1352" y="1100" class="num">2</text>
+<path d="M1372 1160 H1240" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ag)" filter="url(#glow)" opacity="1"/>
+<circle cx="1352" cy="1160" r="12" fill="#d4a843" filter="url(#glow)"/><text x="1352" y="1160" class="num">3</text>
+<path d="M1160 1160 H1122 V335 H1097" fill="none" stroke="#d4a843" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#ag)" opacity="1"/>
+<circle cx="1122" cy="900" r="12" fill="#d4a843" filter="url(#glow)"/><text x="1122" y="900" class="num">4</text>
+<rect x="34" y="140" width="206" height="150" rx="9" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
+<text x="137.0" y="164" class="h" font-size="17" text-anchor="middle">◉ DONO</text>
+<text x="137.0" y="184" class="s" text-anchor="middle">o chat único (app LaFouch)</text>
+<text x="137.0" y="200" class="s" text-anchor="middle">a voz (o microfone)</text>
+<text x="137.0" y="216" class="s" text-anchor="middle">o app do Claude: os olhos</text>
+<text x="137.0" y="232" class="s" text-anchor="middle">a DIGITAL muda a loja</text>
+<rect x="34" y="350" width="206" height="130" rx="9" fill="url(#chip)" stroke="#f0a5c0" stroke-width="2" filter="url(#glow)"/>
+<text x="137.0" y="374" class="h" font-size="14" text-anchor="middle">☺ CLIENTES · VISITAS</text>
+<text x="137.0" y="394" class="s" text-anchor="middle">o site · o WhatsApp</text>
+<text x="137.0" y="410" class="s" text-anchor="middle">a Lulinet atende</text>
+<text x="137.0" y="426" class="s" text-anchor="middle">o teste de leitura</text>
+<text x="137.0" y="442" class="s" text-anchor="middle">modo visita: só o público</text>
+<rect x="34" y="530" width="206" height="120" rx="9" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
+<text x="137.0" y="554" class="h" font-size="15" text-anchor="middle">▤ A LOJA (oficial)</text>
+<text x="137.0" y="574" class="s" text-anchor="middle">lafouch-2f6bd</text>
+<text x="137.0" y="590" class="s" text-anchor="middle">clientes · vendas · catálogo</text>
+<text x="137.0" y="606" class="s" text-anchor="middle">a Stella só LÊ</text>
+<rect x="34" y="700" width="206" height="110" rx="9" fill="url(#chip)" stroke="#5fdc7a" stroke-width="2" filter="url(#glow)"/>
+<text x="137.0" y="724" class="h" font-size="15" text-anchor="middle">⚗ O LABORATÓRIO</text>
+<text x="137.0" y="744" class="s" text-anchor="middle">lafouch-teste</text>
+<text x="137.0" y="760" class="s" text-anchor="middle">a cópia da loja · livre</text>
+<rect x="34" y="860" width="206" height="80" rx="9" fill="url(#chip)" stroke="#8fa0b6" stroke-width="2" filter="url(#glow)"/>
+<text x="137.0" y="884" class="h" font-size="15" text-anchor="middle">◎ O SITE</text>
+<text x="137.0" y="904" class="s" text-anchor="middle">Cloudflare · lafouch.com</text>
+<rect x="34" y="980" width="206" height="80" rx="9" fill="url(#chip)" stroke="#8fa0b6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="137.0" y="1004" class="h" font-size="15" text-anchor="middle">⬢ O APP</text>
+<text x="137.0" y="1024" class="s" text-anchor="middle">atualiza pelo Firebase</text>
+<rect x="470" y="152" width="440" height="90" rx="9" fill="url(#argus)" stroke="#3fd0e6" stroke-width="2" filter="url(#glow)"/>
+<text x="690.0" y="176" class="h" font-size="22" text-anchor="middle">ARGUS</text>
+<text x="690.0" y="196" class="s" text-anchor="middle">o segurança e o gerente dos olhos · o 6º robô</text>
+<text x="690.0" y="212" class="s" text-anchor="middle">vê tudo e só informa · as regras dele, ninguém muda</text>
+<rect x="300" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="347" y="316" class="h" font-size="12.5" text-anchor="middle">ESBOÇO</text><text x="347" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="400" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="447" y="316" class="h" font-size="12.5" text-anchor="middle">APP</text><text x="447" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="500" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="547" y="316" class="h" font-size="12.5" text-anchor="middle">SITE</text><text x="547" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="600" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="647" y="316" class="h" font-size="12.5" text-anchor="middle">NUVEM</text><text x="647" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="700" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="747" y="316" class="h" font-size="12.5" text-anchor="middle">PC</text><text x="747" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="800" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="847" y="316" class="h" font-size="12.5" text-anchor="middle">PLANTAS</text><text x="847" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="900" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="947" y="316" class="h" font-size="12.5" text-anchor="middle">IDEIAS</text><text x="947" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<rect x="1000" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="#3fd0e6" stroke-width="1.8"/>
+<text x="1047" y="316" class="h" font-size="12.5" text-anchor="middle">AJUDANTE</text><text x="1047" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>
+<text x="300" y="372" class="silk" text-anchor="start">OS 8 OLHOS DO ARGUS</text>
+<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="#c76bff" stroke-width="3" filter="url(#glow2)"/>
+<g stroke="#c76bff" stroke-width="2"><path d="M392 722v9"/><path d="M418 722v9"/><path d="M444 722v9"/><path d="M470 722v9"/><path d="M496 722v9"/><path d="M522 722v9"/><path d="M548 722v9"/><path d="M574 722v9"/><path d="M600 722v9"/><path d="M626 722v9"/><path d="M652 722v9"/><path d="M678 722v9"/><path d="M704 722v9"/><path d="M730 722v9"/><path d="M756 722v9"/><path d="M782 722v9"/><path d="M808 722v9"/><path d="M834 722v9"/><path d="M860 722v9"/><path d="M886 722v9"/><path d="M912 722v9"/><path d="M938 722v9"/><path d="M964 722v9"/><path d="M990 722v9"/></g>
+<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>
+<rect x="390" y="460" width="196" height="245" rx="9" fill="#0c0814" stroke="#f0a5c0" stroke-width="2" filter="url(#glow)"/>
+<text x="488.0" y="484" class="h" font-size="15" text-anchor="middle">⇄ A CENTRAL</text>
+<text x="488.0" y="504" class="s" text-anchor="middle">tudo passa por ela</text>
+<text x="488.0" y="520" class="s" text-anchor="middle">visível só ao dono</text>
+<text x="488.0" y="536" class="s" text-anchor="middle">pendências · avisos</text>
+<text x="488.0" y="552" class="s" text-anchor="middle">os pedidos (as ordens)</text>
+<text x="488.0" y="568" class="s" text-anchor="middle">o crachá (stellaPasse)</text>
+<text x="488.0" y="584" class="s" text-anchor="middle">a presença: PC · nuvem</text>
+<text x="488.0" y="600" class="s" text-anchor="middle">a digital (5 min)</text>
+<rect x="596" y="460" width="196" height="245" rx="9" fill="#0c0814" stroke="#c76bff" stroke-width="2" filter="url(#glow)"/>
+<text x="694.0" y="484" class="h" font-size="15" text-anchor="middle">◈ A MEMÓRIA</text>
+<text x="694.0" y="504" class="s" text-anchor="middle">UMA porta (a guarda)</text>
+<text x="694.0" y="520" class="s" text-anchor="middle">as decisões do dono</text>
+<text x="694.0" y="536" class="s" text-anchor="middle">casos e lições por ÁREA</text>
+<text x="694.0" y="552" class="s" text-anchor="middle">(as áreas não se misturam)</text>
+<text x="694.0" y="568" class="s" text-anchor="middle">o caderno · o índice</text>
+<text x="694.0" y="584" class="s" text-anchor="middle">as cotas do mês</text>
+<text x="694.0" y="600" class="s" text-anchor="middle">cópia em cada máquina</text>
+<rect x="802" y="460" width="196" height="245" rx="9" fill="#0c0814" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
+<text x="900.0" y="484" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO</text>
+<text x="900.0" y="504" class="s" text-anchor="middle">um só para os seis</text>
+<text x="900.0" y="520" class="s" text-anchor="middle">a escada que soma:</text>
+<text x="900.0" y="536" class="s" text-anchor="middle">o Groq e o PC juntos;</text>
+<text x="900.0" y="552" class="s" text-anchor="middle">sem certeza → o Claude</text>
+<text x="900.0" y="568" class="s" text-anchor="middle">o roteador que aprende</text>
+<text x="900.0" y="584" class="s" text-anchor="middle">a auditoria por amostra</text>
+<text x="900.0" y="600" class="s" text-anchor="middle">o estudo sozinho</text>
+<text x="300" y="784" class="silk" text-anchor="start">OS ROBÔS · ÁREAS DA STELLA · CONVERSAM PELA CENTRAL</text>
+<rect x="300" y="812" width="118" height="112" rx="9" fill="url(#chip)" stroke="#e8a0b4" stroke-width="2" filter="url(#glow)"/>
+<text x="359.0" y="836" class="h" font-size="15" text-anchor="middle">SEMP</text>
+<text x="359.0" y="856" class="s" text-anchor="middle">o marketing</text>
+<text x="359.0" y="872" class="s" text-anchor="middle">hoje: por regras</text>
+<rect x="430" y="812" width="118" height="112" rx="9" fill="url(#chip)" stroke="#b8913a" stroke-width="2" filter="url(#glow)"/>
+<text x="489.0" y="836" class="h" font-size="15" text-anchor="middle">TITAN</text>
+<text x="489.0" y="856" class="s" text-anchor="middle">o tesoureiro</text>
+<text x="489.0" y="872" class="s" text-anchor="middle">hoje: os avisos</text>
+<rect x="560" y="812" width="118" height="112" rx="9" fill="url(#chip)" stroke="#e9e4da" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="619.0" y="836" class="h" font-size="15" text-anchor="middle">LULINET</text>
+<text x="619.0" y="856" class="s" text-anchor="middle">a secretária</text>
+<text x="619.0" y="872" class="s" text-anchor="middle">a nascer</text>
+<rect x="690" y="812" width="118" height="112" rx="9" fill="url(#chip)" stroke="#f4c2d0" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="749.0" y="836" class="h" font-size="15" text-anchor="middle">LAULINET</text>
+<text x="749.0" y="856" class="s" text-anchor="middle">a irmãzinha</text>
+<text x="749.0" y="872" class="s" text-anchor="middle">a nascer</text>
+<rect x="820" y="812" width="118" height="112" rx="9" fill="url(#chip)" stroke="#f0d98a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="879.0" y="836" class="h" font-size="15" text-anchor="middle">ELIA</text>
+<text x="879.0" y="856" class="s" text-anchor="middle">a fé · do dono</text>
+<text x="879.0" y="872" class="s" text-anchor="middle">a nascer</text>
+<rect x="954" y="812" width="140" height="112" rx="9" fill="url(#argus)" stroke="#3fd0e6" stroke-width="2" filter="url(#glow)"/>
+<text x="1024.0" y="836" class="h" font-size="13" text-anchor="middle">☁ stella-mesa</text>
+<text x="1024.0" y="856" class="s" text-anchor="middle">o corpo na NUVEM</text>
+<text x="1024.0" y="872" class="s" text-anchor="middle">quando o PC sai</text>
+<text x="1024.0" y="888" class="s" text-anchor="middle">volta sozinho</text>
+<rect x="300" y="968" width="800" height="138" rx="10" fill="#0a1016" stroke="#2a3a4c"/>
+<text x="316" y="988" class="silk" text-anchor="start">QUEM CONVERSA COM QUEM · PELA CENTRAL · O DONO VÊ TUDO</text>
+<text x="316" y="1010" class="t" font-size="12.5">Semp ↔ Titan: as campanhas × a margem, o estoque e o câmbio</text>
+<text x="316" y="1029" class="t" font-size="12.5">Titan → Lulinet: preços, cupons e regras (fora da regra: o Titan e o dono decidem)</text>
+<text x="316" y="1048" class="t" font-size="12.5">Lulinet → Semp: o que as clientes procuram · Laulinet → Lulinet: o grau e o formato na compra</text>
+<text x="316" y="1067" class="t" font-size="12.5">Laulinet ↔ Titan: os graus mais comuns × os graus em estoque · Laulinet → Semp: só totais, sem nomes</text>
+<text x="316" y="1086" class="t" font-size="12.5">nunca dado de saúde por nome · o Argus não aprende as lições dos outros · a Elia é só do dono</text>
+<rect x="300" y="1120" width="800" height="120" rx="10" fill="#0a1016" stroke="#2a3a4c"/>
+<text x="316" y="1140" class="silk" text-anchor="start">A MARCHA AUTOMÁTICA · UMA REGRA PARA OS ROBÔS E PARA OS OLHOS</text>
+<text x="316" y="1162" class="t" font-size="12.5">PC presente (a batida da Stella) → os robôs e os olhos trabalham no PC, mais fortes</text>
+<text x="316" y="1181" class="t" font-size="12.5">PC fora → os robôs vão para a stella-mesa e os olhos fazem daqui o que dá; o resto espera, à vista</text>
+<text x="316" y="1200" class="t" font-size="12.5">o PC voltou → tudo volta ao PC sozinho, sem parecer outro robô</text>
+<text x="316" y="1219" class="t" font-size="12.5">mudar a loja (preço, cupom, publicar, dinheiro, apagar) só com o &quot;sim&quot; do dono pela DIGITAL</text>
+<rect x="1150" y="150" width="170" height="62" rx="9" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
+<text x="1235.0" y="174" class="h" font-size="14" text-anchor="middle">GROQ</text>
+<text x="1235.0" y="194" class="s" text-anchor="middle">grátis · com o PC</text>
+<rect x="1150" y="230" width="170" height="62" rx="9" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
+<text x="1235.0" y="254" class="h" font-size="13" text-anchor="middle">CLAUDE · PLANO</text>
+<text x="1235.0" y="274" class="s" text-anchor="middle">conta pessoal · o mês</text>
+<rect x="1150" y="310" width="170" height="62" rx="9" fill="url(#chip)" stroke="#d4a843" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1235.0" y="334" class="h" font-size="12" text-anchor="middle">CLAUDE · RESERVA</text>
+<text x="1235.0" y="354" class="s" text-anchor="middle">conta da loja · emergência</text>
+<rect x="1150" y="1060" width="180" height="180" rx="10" fill="#0a1016" stroke="#5c6b7d" stroke-width="2"/>
+<text x="1240" y="1052" class="silk" text-anchor="middle">O CÓDIGO · GITHUB</text>
+<rect x="1160" y="1078" width="80" height="44" rx="6" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6"/><text x="1200" y="1105" class="h" font-size="12" text-anchor="middle">PEDIDO</text>
+<text x="1286" y="1105" class="s" font-size="10.5" text-anchor="middle">o olho pede</text>
+<rect x="1160" y="1136" width="80" height="44" rx="6" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6"/><text x="1200" y="1163" class="h" font-size="12" text-anchor="middle">RAMO</text>
+<text x="1286" y="1163" class="s" font-size="10.5" text-anchor="middle">o PC devolve</text>
+<rect x="1160" y="1194" width="80" height="44" rx="6" fill="url(#chip)" stroke="#d4a843" stroke-width="1.6"/><text x="1200" y="1221" class="h" font-size="12" text-anchor="middle">MAIN</text>
+<text x="1286" y="1221" class="s" font-size="10.5" text-anchor="middle">o olho junta</text>
+<rect x="1372" y="150" width="390" height="70" rx="9" fill="url(#chip)" stroke="#5fdc7a" stroke-width="2" filter="url(#glow)"/>
+<text x="1567.0" y="174" class="h" font-size="14" text-anchor="middle">♥ O ESCUDINHO · A BATIDA</text>
+<text x="1567.0" y="194" class="s" text-anchor="middle">o sinal de vida a cada 10 s · a presença do PC</text>
+<rect x="1372" y="250" width="390" height="80" rx="9" fill="url(#chip)" stroke="#f0a5c0" stroke-width="2" filter="url(#glow)"/>
+<text x="1567.0" y="274" class="h" font-size="14" text-anchor="middle">⏱ O PLANTÃO + A PONTE</text>
+<text x="1567.0" y="294" class="s" text-anchor="middle">pega os pedidos da central e dos olhos</text>
+<text x="1567.0" y="310" class="s" text-anchor="middle">pausar · religar · estudar · a voz</text>
+<rect x="1372" y="360" width="390" height="80" rx="9" fill="url(#chip)" stroke="#f0a5c0" stroke-width="2" filter="url(#glow)"/>
+<text x="1567.0" y="384" class="h" font-size="14" text-anchor="middle">☗ O CORPO DOS ROBÔS NO PC</text>
+<text x="1567.0" y="404" class="s" text-anchor="middle">o vigia (hoje: o Argus) · cada robô o seu</text>
+<text x="1567.0" y="420" class="s" text-anchor="middle">o mesmo molde para os seis</text>
+<rect x="1372" y="470" width="390" height="90" rx="9" fill="url(#chip)" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>
+<text x="1567.0" y="494" class="h" font-size="14" text-anchor="middle">⚙ O PC NO CÉREBRO (Ollama)</text>
+<text x="1567.0" y="514" class="s" text-anchor="middle">qwen3-vl: pensa junto com o Groq</text>
+<text x="1567.0" y="530" class="s" text-anchor="middle">e ENXERGA as telas · o degrau grátis de casa</text>
+<rect x="1372" y="600" width="390" height="200" rx="9" fill="#0b1a10" stroke="#5fdc7a" stroke-width="2" filter="url(#glow)"/>
+<g stroke="#5fdc7a" stroke-width="2"><path d="M1386 600v-8"/><path d="M1410 600v-8"/><path d="M1434 600v-8"/><path d="M1458 600v-8"/><path d="M1482 600v-8"/><path d="M1506 600v-8"/><path d="M1530 600v-8"/><path d="M1554 600v-8"/><path d="M1578 600v-8"/><path d="M1602 600v-8"/><path d="M1626 600v-8"/><path d="M1650 600v-8"/><path d="M1674 600v-8"/><path d="M1698 600v-8"/><path d="M1722 600v-8"/><path d="M1746 600v-8"/></g>
+<text x="1567.0" y="624" class="h" font-size="15" text-anchor="middle">▦ A PLACA (4060 Ti · 8 GB)</text>
+<text x="1567.0" y="644" class="s" text-anchor="middle">a voz de cada robô (o Qwen · a régua)</text>
+<text x="1567.0" y="660" class="s" text-anchor="middle">o gesto (as cenas · a boca certa)</text>
+<text x="1567.0" y="676" class="s" text-anchor="middle">os estudos (a escola · o &quot;estuda&quot;)</text>
+<text x="1567.0" y="692" class="s" text-anchor="middle">o modelo do PC (o cérebro)</text>
+<text x="1567.0" y="708" class="s" text-anchor="middle">a voz tem a vez · um de cada vez</text>
+<text x="1567.0" y="724" class="s" text-anchor="middle">&quot;Stella, para os estudos&quot; = para</text>
+<rect x="1372" y="1070" width="390" height="110" rx="9" fill="url(#argus)" stroke="#3fd0e6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1567.0" y="1094" class="h" font-size="14" text-anchor="middle">⚙ OS OLHOS – PC (Claude Code)</text>
+<text x="1567.0" y="1114" class="s" text-anchor="middle">o plano do dono · sem janela, por pedido</text>
+<text x="1567.0" y="1130" class="s" text-anchor="middle">uma pasta e um ramo só de cada olho</text>
+<text x="1567.0" y="1146" class="s" text-anchor="middle">provas · Android · builds</text>
+<rect x="20" y="1286" width="1760" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>
+<text x="40" y="1310" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o olho pede ao PC pelo código · o PC puxa · devolve no ramo · o olho confere e junta no main · <tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>
+<text x="40" y="1330" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · <tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>
+<text x="40" y="1350" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, central/lugar.py, ponte_stella.py, cerebro/escada.py, casa-stella, sessoes-potenciadas</text>
 </svg></body></html>
