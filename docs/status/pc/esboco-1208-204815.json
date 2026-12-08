@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1208-204815",
+ "papel": "ESBOCO",
+ "tarefa": "Rode UMA vez a prova de raciocínio do Argus com o cérebro de verdade, no main 5991664ea ou mais novo (git pull antes): cd work/stella/provas && python3 prova_raciocinio.py argus --grava. São 19 casos (novo: alvo-inexistente; alvo-ausente agora espera ir ao Câmbio pelo caminho). UMA rodada só — se o Groq ainda estiver com a cota do dia fechada, diga isso e NÃO repita. Devolva: a nota, cada FALHA com o que ele disse e o caminho (degraus), e o gasto. Não mexa em código.",
+ "commit": "5991664ea89cc9b24f0b98d9c57dddbf435e15b2",
+ "quem": "ESBOCO",
+ "em": "2026-12-08 20:48:15",
+ "modelo": "sonnet"
+}
