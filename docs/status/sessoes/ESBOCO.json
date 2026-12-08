@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796756253.9924386,
+   "r": "Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado)."
+  },
+  {
    "t": 1796755310.210544,
    "r": "Mesa: a conversa VOLTA (c97c5fff0) — pergunta de lado ao Argus não rouba o fio; sessão com quem o dono já conversava retoma a mensagem sem nome. prova_conversa_grupo 19/19. Teste Stella→Argus: olho ajudante-1208-183648 rodou pelos CRÉDITOS da API (aviso do Claude Code: a chave tem prioridade sobre o login), US$ 0,0045; o 1º olho do dia (145840) rodou pelo plano. Argus respondeu 58 telas em 23 s."
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796568585.2060041,
    "r": "animações: esboço + roteiro do teste para a sessão PC"
-  },
-  {
-   "t": 1796567800.389977,
-   "r": "molde da Stella (lugar.py + stella-mesa) — 18/18"
   }
  ],
  "leu": 1796755274.052129
