@@ -129,6 +129,14 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   cérebros) · a ESCADA QUE SEGUE O PLANO DO MÊS (sem plano/Pro/Max/Ultra; os créditos do mês; a reserva com teto) · a SOBRA DO CLAUDE
   ESTUDA sob o pedido do dono · NÃO SER MENTE FECHADA (o print da mãe: a regra "não inventar" vale para fatos, não para a gentileza).
   O cérebro é da Stella; o Argus programa como as sessões, pedindo a ela.
+  **O BOLETIM DO CÉREBRO (08/12):** FEITO — a escada que SEGUE O PLANO DO MÊS (cotas: bolsos, Titan) · os DEGRAUS por pergunta (a certeza)
+  · a ESCADA QUE SOMA (Groq e PC juntos; o Claude decide com os fatos e os rascunhos) · NÃO SER MENTE FECHADA (pessoas × fatos; repensar;
+  2 casos na prova) · a STELLA ESTUDA SOZINHA (4 faixas, a lista dos casos, o estudo com fonte e exame, o ciclo) · a sobra que estuda · a
+  conta exata e a conferência do Titan · B1 (o cérebro) · B5 (o aprendizado: casos, aprende/esquece, lições). FALTA — o ponto 2 refeito
+  (a conferência como EXERCÍCIO: o ramo esboco/pensa-confere tem (1)(2); falta juntar com a escada nova e o estudo quieto) · B2 (o ciclo
+  olha → planeja → toca → CONFERE, vários passos) · B3 (as ferramentas NA CONVERSA: a memória, o mapa, o que mudou hoje) · B4 (os 10
+  conhecimentos) · B6 (o PLACAR por habilidade) · B7 (o treino do modelo do PC, depois) · a CONFERÊNCIA INTELIGENTE do Argus (o selo,
+  3 partes) · o Argus lê as páginas de cobrança · a memória só (uma porta) · ligar tudo (NUVEM e PC).
   **+ 08/12 (dono), os DEGRAUS e o MÊS:** cada pergunta no degrau certo (o simples no Groq/PC ou no Haiku do plano; o Opus só no pesado;
   na dúvida, sobe; quem responde ao dono é o robô que faz o trabalho — o degrau fica por baixo) · o MÊS RUIM (sem dinheiro para o plano):
   não param os avisos da loja, o Argus vigiando e o atendimento aos clientes (PC + Groq); a programação pesada espera numa fila à vista;
