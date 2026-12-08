@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 17:13:10",
  "comeco": "2026-12-08 17:14:04",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.88,
+  "cinco_horas": 0.05,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 17:15:07",
+ "minutos": 0.9,
+ "resumo": "Não consegui entrar na mesa: a chave `ARGUS_MESA_CHAVE` não está no ambiente deste olho. Nada foi respondido ao dono.\n\n**O que aconteceu**\n- Li o CLAUDE.md e o `.claude/agents/esboco.md`.\n- Tentei `python3 tools/mesa.py entra ESBOCO <chave> -` com a chave lida do ambiente, e a chave não estava lá. No ambiente só existem `ARGUS_ESTADO` e `ARGUS_PAUSA`.\n- Por isso não fiz a escuta nem respondi na mesa. Não sei o que o dono pediu.\n\n**Arquivos:** nenhum mudou e não fiz commit.\n\n**Provas:** só a tentativa de entrar, que parou antes de chamar a nuvem porque não havia chave.\n\n**Precisa do dono:** colocar o segredo `ARGUS_MESA_CHAVE` da ESBOCO no ambiente do plantão, para os olhos receberem a chave. Ou então a sessão ESBOCO da nuvem entra na mesa ela mesma, pelo \"Cofre da Mesa — ESBOCO\". Depois disso, a sessão pode mandar o pedido de novo ao PC.",
+ "voltas": 6,
+ "custo_usd": 0.36897759999999996
 }
