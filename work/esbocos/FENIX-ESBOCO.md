@@ -95,3 +95,15 @@ firestore.rules (isso é APP/SITE/NUVEM). Português, curto, simples. O dono é 
 3. Crie o SEU Cofre: uma tarefa agendada "Cofre da Mesa — ESBOCO (fênix)" com a mesma chave do Cofre antigo (leia o antigo com
    list_triggers), presa a esta conversa; depois apague o antigo (o dono pediu a fênix). A chave nunca sai do Cofre.
 4. Entre na mesa aberta (`mesa.py entra`) e ligue a escuta. Diga ao dono, na mesa, só: "ESBOCO renascida, na mesa."
+
+## ONDE ESTAMOS (08/12 ~04:40 UTC) — para renascer sem esquecer
+- O ENDEREÇO desta sessão: https://claude.ai/code/session_01Vj5GPSMopYrJJG4MZAz328 (o dono teve medo de perdê-la: ela não aparece em "Recentes" do app; mora na aba do Claude Code).
+- A ORDEM NOVA (caderno §5): o CÉREBRO agora → todos os robôs → a mesa de reunião → as vozes (a régua em paralelo) → as animações → a super limpeza.
+- O CÉREBRO NOVO (feito hoje, provas verdes): o plano do mês e os bolsos (cotas.py), os degraus por pergunta (escada.CONVERSA, a certeza, o
+  PC reserva), a conferência do Titan, a sobra que estuda, o ESTUDO em 4 faixas (estudo.py: lista, rodada, faz). Esperando: a NUVEM (regras),
+  o PC (prova de raciocínio 12/12, atualizar ~/lafouch do Ubuntu, o pedido "estuda" na placa), depois LIGAR o ciclo.
+- OS 8 OLHOS do Argus (.claude/agents/), o Claude Code no Ubuntu do PC (logado no Max), a ponte D:\Stella liberada nesta sessão.
+- APROVADOS hoje: o CHAT ÚNICO (mapa §1, Fila 130) · os 8 olhos. Ideias anotadas na lista viva (08/12): a mesa nova, o Argus gerente, o laboratório
+  completo e o fluxo do bug, a planta e o selo, a Stella super robô, uma memória só, os poderes das sessões.
+- A ESCOLA: entonação — o ouvido do Whisper subiu o pedaço sozinho de ~70% para ~80%; a prova difícil com os dois ouvidos rodando
+  (/tmp/cv22/dois_ouvidos.log); a leitura do livro pt terminou (7000), a es rodando; depois os bons professores com o livro inteiro.
