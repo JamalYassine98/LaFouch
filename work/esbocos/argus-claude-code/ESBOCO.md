@@ -23,10 +23,10 @@ o olho trabalha, devolve o resultado e fecha. Ninguém precisa ser acordado: o A
 - As PERMISSÕES de cada olho ficam escritas (o que pode rodar, onde pode escrever) — as mesmas regras de hoje: ESBOCO nunca mexe em src/,
   www/, functions/, firestore.rules; chaves nunca no projeto (regra 22); sem gasto sem o dono (regra 23); o oficial só com PUBLICAR.
 - Um olho por papel de cada vez; o dono para qualquer um pelo chat ("Esboço, para").
-- A TRAVA (dono 08/12: "se o PC tá ligado, apenas o Claude Code do PC trabalha"): PC ligado = SÓ os olhos do PC trabalham; as sessões
-  da nuvem (abertas pelo celular) só conversam e esperam. "Ligado" = o SINAL DE VIDA do PC que já existe (o escudinho). PC desligado =
-  a nuvem volta a trabalhar como hoje (o plano B, chamado à mão). Se o PC está ligado mas o Claude Code dele falha, o Argus avisa o dono
-  (não passa sozinho para a nuvem).
+- A TRAVA, CORRIGIDA PELO DONO 08/12 (a leitura antiga "PC ligado = só o PC trabalha" virava uma fila gigante): a trava é por PAPEL —
+  o MESMO papel nunca trabalha em dois lugares ao mesmo tempo (o olho esboco no PC e a sessão ESBOCO na nuvem, por exemplo), para não haver
+  conflito; quando os dois podem, o PC tem a preferência (é melhor). Papéis diferentes trabalham EM PARALELO, uns no PC e outros na nuvem.
+  Quem pega um trabalho marca no status (status.py comeco) — quem chega depois vê e não faz em dobro. PC desligado = a nuvem faz tudo.
 
 ## As partes (cada uma com prova e o ok do dono)
 P1 · O DONO instala o Claude Code no PC e entra com a conta do plano (~10 min; o PC guia passo a passo). A pasta do projeto já está lá.
