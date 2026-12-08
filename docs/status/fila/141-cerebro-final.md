@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-work/esbocos/cerebro-final/ESBOCO.md: B3 (as ferramentas na conversa) → B2 (vários passos) → B4 (os 10 conhecimentos) → a memória com uma porta → ligar tudo
+FAZENDO (ESBOCO) — APROVADO 08/12; B3 feito (acec91cee), falta o PC; próximo B2
+work/esbocos/cerebro-final/ESBOCO.md
