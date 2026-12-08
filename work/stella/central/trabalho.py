@@ -21,6 +21,42 @@ NUNCA = ['Bash(git push:*)', 'Bash(gh:*)', 'Bash(firebase:*)', 'Bash(gcloud:*)',
 SEM_CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
+# OS CRÉDITOS DE API (dono 08/12: "sim, mas com calma, que eu quero ver os progressos" · "temos até o dia 11 à noite para usar os 100
+# dólares"): até CREDITO_ATE o olho–PC trabalha pelos CRÉDITOS DO MÊS (a chave do plano, o bolso 'mes' do caderno das cotas) e o plano
+# da semana descansa; o TETO DO DIA se ajusta sozinho = o que sobra ÷ os dias que faltam (calma, mas sem desperdiçar). Passou do teto
+# de hoje, acabou o crédito ou passou a data → volta ao login do plano. Cada trabalho anota o custo (no caderno e no resultado).
+CREDITO_ATE = '2026-12-11 23:59'
+GASTOS = os.path.join(SESSOES, 'gasto-api.jsonl')
+
+
+def _cotas():
+    sys.path.insert(0, casa.cerebro()); import cotas; return cotas
+
+
+def gasto_hoje(arq=None, hoje=None):
+    arq = arq or GASTOS; hoje = hoje or time.strftime('%Y-%m-%d'); t = 0.0
+    try:
+        for l in open(arq, encoding='utf-8'):
+            x = json.loads(l); t += x.get('usd', 0) if x.get('dia') == hoje else 0
+    except (OSError, ValueError): pass
+    return t
+
+
+def teto_hoje(agora=None):
+    """o teto de hoje = o que sobra dos créditos ÷ os dias que faltam até CREDITO_ATE (o dia de hoje conta). 0 = acabou ou passou a data."""
+    agora = agora or time.time(); fim = time.mktime(time.strptime(CREDITO_ATE, '%Y-%m-%d %H:%M'))
+    if agora > fim: return 0.0
+    c = _cotas()
+    try: sobra = max(0.0, c.limite('claude_mes_usd', agora) - (c._cad().le(c.periodo('claude_mes_usd', agora)).get('claude_mes_usd', 0)))
+    except Exception: return 0.0
+    dias = int((time.mktime(time.strptime(time.strftime('%Y-%m-%d', time.localtime(fim)), '%Y-%m-%d')) - time.mktime(time.strptime(time.strftime('%Y-%m-%d', time.localtime(agora)), '%Y-%m-%d'))) // 86400) + 1
+    return sobra / max(1, dias)
+
+
+def conta(agora=None, arq=None):
+    """de onde o olho–PC trabalha agora: 'api' (os créditos do mês, com a chave) ou 'plano' (o login da semana)."""
+    chave = os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
+    return 'api' if chave and gasto_hoje(arq) < teto_hoje(agora) else 'plano'
 _RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'info', 'pasta', 't', 'log'} (a ponte recarrega o código: o dicionário fica)
 
 
@@ -138,8 +174,9 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
         _conta(pasta, p, info); return 'erro'
-    m = modelo(p); info.update(modelo=m, estado='rodando')
-    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO, nunca os créditos da API
+    m = modelo(p); qual = conta(); info.update(modelo=m, estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
+    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão
+    if qual == 'api': env['ANTHROPIC_API_KEY'] = os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')   # os créditos do mês (dono 08/12)
     env.update({'STELLA_' + k: os.environ[k] for k in SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + '.saida'), 'w', encoding='utf-8')
@@ -156,9 +193,16 @@ def _fecha(pid, estado=None, motivo=None):
     try: j = json.loads(saida[saida.find('{'):saida.rfind('}') + 1])
     except ValueError: j = {}
     rc = e['proc'].poll()
+    custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
                 minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],
-                voltas=j.get('num_turns'), custo_plano_usd=j.get('total_cost_usd'))
+                voltas=j.get('num_turns'), custo_usd=custo)
+    if info.get('conta') == 'api' and custo:   # o gasto dos créditos: no caderno das cotas (o bolso 'mes') e no diário de hoje
+        try: _cotas().gastou('claude_mes_usd', custo)
+        except Exception: pass
+        os.makedirs(os.path.dirname(GASTOS), exist_ok=True)
+        with open(GASTOS, 'a', encoding='utf-8') as f: f.write(json.dumps({'dia': time.strftime('%Y-%m-%d'), 'usd': custo, 'id': pid}) + '\n')
+        info['gasto_hoje_usd'] = round(gasto_hoje(), 2)
     if motivo: info['motivo'] = motivo
     _conta(e['pasta'], e['p'], info, saida)
     return info['estado']

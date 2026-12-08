@@ -79,5 +79,20 @@ p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ideias-1208-100400.jso
 os.environ.pop('STELLA_CLAUDE', None); _w, _a = T.shutil.which, T.os.access; T.shutil.which = lambda x: None; T.os.access = lambda *x: False; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which, T.os.access = _w, _a
 r = T.resultado(RAIZ, p6)
 caso('sem o Claude Code no Ubuntu: o ramo diz "erro" e o que falta (nada fica mudo)', r and r['estado'] == 'erro' and 'não está instalado' in r.get('motivo', ''), r)
+# 7 · os créditos de API (dono 08/12): até o dia 11 o olho trabalha pelos créditos do mês, com o teto do dia que se ajusta; depois, o plano
+sys.path.insert(0, L + '/work/stella/cerebro'); import cotas
+C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
+T.GASTOS = os.path.join(B, 'gasto.jsonl')
+_tt = T.teto_hoje; T.teto_hoje = lambda agora=None: 25.0
+pede('app-1208-100500', papel='APP', tarefa='conta as telas'); espera('app-1208-100500')
+E = json.load(open(ESPIA)); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'app-1208-100500.json')))))
+caso('com crédito e abaixo do teto: o olho trabalha pelos CRÉDITOS (a chave vai ao claude) e o resultado diz "api"', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
+caso('o custo do trabalho é anotado (no diário de hoje e no caderno das cotas)', abs(T.gasto_hoje(T.GASTOS) - 0.01) < 1e-9 and abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, (T.gasto_hoje(T.GASTOS), C.le(cotas.periodo('claude_mes_usd'))))
+T.teto_hoje = lambda agora=None: 0.005   # passou do teto de hoje → o plano
+pede('site-1208-100600', papel='SITE', tarefa='conta as telas'); espera('site-1208-100600')
+E = json.load(open(ESPIA)); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'site-1208-100600.json')))))
+caso('passou do teto de hoje: volta ao LOGIN DO PLANO (a chave não vai ao claude)', not E['chave'] and r and r.get('conta') == 'plano', (E['chave'], r and r.get('conta')))
+T.teto_hoje = _tt
+caso('o teto do dia = o que sobra ÷ os dias até o dia 11 (hoje 08/12 com 100 = 25; dia 12 = 0)', abs(T.teto_hoje(time.mktime(time.strptime('2026-12-08 18:00', '%Y-%m-%d %H:%M'))) - (100 - 0.01) / 4) < 0.01 and T.teto_hoje(time.mktime(time.strptime('2026-12-12 08:00', '%Y-%m-%d %H:%M'))) == 0)
 for pid in list(T._RODANDO): T.para(pid)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
