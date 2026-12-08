@@ -45,4 +45,9 @@ P.vigia = None
 import vigia; vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None: (fala('Bom dia, senhor.'), {'degrau': 'Groq'})[1]
 r = P.conversa(CX, dict(doc, dados={'texto': 'Argus, bom dia', 'lugar': 'sala'}), 'argus')
 caso('"Argus, bom dia": responde na hora, sem pedido ao PC', r and json.loads(r)['texto'] == 'Bom dia, senhor.' and not PED, r)
+# 6 · os olhos vêm sozinhos à mesa (dono 08/12): a mesa chamou sessões → um pedido ao olho–PC de cada uma (sem o Argus, sem robôs)
+PED2 = []
+ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q: PED2.append((s, t, q)) or s.lower() + '-x')
+caso('a mesa chamou ARGUS, APP, ESBOCO e TITAN: o PC abre só os olhos APP e ESBOCO', [x[0] for x in PED2] == ['APP', 'ESBOCO'] and ids == ['app-x', 'esboco-x'], PED2)
+caso('a instrução: entrar com a chave do AMBIENTE (nunca escrita), escutar e responder com mesa.py diz, até a mesa fechar', all('"$ARGUS_MESA_CHAVE"' in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for _, t, _ in PED2))
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

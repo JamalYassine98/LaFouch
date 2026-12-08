@@ -243,7 +243,9 @@ def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print):
             except Exception as x: avisa('trabalho %s: não marquei o órfão (%s)' % (p['id'], x))
             continue
         if r or bruto.get('para'): continue   # já começou (ou terminou) uma vez: nunca roda duas vezes o mesmo pedido
-        if len(_RODANDO) >= MAX_JUNTOS or any(e['p']['papel'] == p['papel'] for e in _RODANDO.values()): continue   # um por papel
+        mesa = str(p.get('quem') or '').startswith('mesa')   # o olho na mesa passa o tempo ESCUTANDO (quase nada de máquina): não espera a vez
+        if any(e['p']['papel'] == p['papel'] for e in _RODANDO.values()): continue   # um por papel
+        if not mesa and sum(1 for e in _RODANDO.values() if not str(e['p'].get('quem') or '').startswith('mesa')) >= MAX_JUNTOS: continue
         try: feitos.append((p['id'], comeca(raiz, p, claude, pasta_sessoes)))
         except Exception as x: avisa('trabalho %s não começou: %s' % (p['id'], x))
     for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))

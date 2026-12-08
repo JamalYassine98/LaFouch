@@ -11,6 +11,7 @@
         você já leu). Não gasta tokens esperando. Ao acordar: responda NA MESA e rode o escuta de novo.
   python3 tools/mesa.py dormindo APP,NUVEM [segundos]   A CAMPAINHA: das chamadas, quem não respondeu em 45 s → "ACORDAR <SESSÃO>";
         quem está acordado as acorda pelo Cofre delas (fire do "Cofre da Mesa — <SESSÃO>" com a mensagem do dono)
+  python3 tools/mesa.py diz <SESSÃO> "texto"   (ou "-" = o texto pela entrada) fala NA MESA, com o teu nome (o balão no celular do dono)
   (interno) python3 tools/mesa.py aparelho <SESSÃO>   o aparelho da sessão, em segundo plano (o código vem por MESA_CODIGO)
 
 A CHAVE nunca vai para o projeto, o chat, um arquivo ou um recado (o repositório é público): ela mora só no
@@ -181,6 +182,15 @@ def escuta(nome, segundos=1800):
     print('escuta: nada do dono em %d s' % float(segundos))
 
 
+def diz(nome, texto):
+    """FALAR NA MESA (08/12: cada sessão fazia o seu jeito; um lugar só, para as da nuvem e os olhos do PC): o texto vira balão no celular
+    do dono, com o nome da sessão (texto longo vai em balões seguidos, cortado no fim de uma frase — ao_vivo.fala)."""
+    s = sessao(nome); sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
+    try: c = json.load(open(A._arq_porta(s)))['codigo']
+    except Exception: sys.exit('diz: você não está em nenhuma mesa (entre primeiro: mesa.py entra)')
+    S = A.SalaNuvem(c, sessao=s); S.entra(); S.fala(texto); print('dito na mesa %s' % c)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'chave':
@@ -191,6 +201,8 @@ if __name__ == '__main__':
         escuta(a[1], *(a[2:]))
     elif len(a) in (2, 3) and a[0] == 'dormindo':
         dormindo(a[1], *(a[2:]))
+    elif len(a) >= 3 and a[0] == 'diz':
+        diz(a[1], ' '.join(a[2:]) if a[2] != '-' else sys.stdin.read().strip())
     elif len(a) == 2 and a[0] == 'aparelho':
         aparelho(a[1])
     else:

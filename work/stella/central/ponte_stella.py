@@ -240,6 +240,27 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
     return True
 
 
+# OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: "cadê as outras sessões? não era que já não preciso mais chamar vocês na nuvem? o Claude
+# Code tá aberto e o PC tá ligado"): a mesa abriu chamando sessões → o PC abre o olho–PC de cada uma (central/trabalho.py, pelos créditos),
+# que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: NUVEM), ouve (mesa.py escuta) e responde (mesa.py
+# diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
+OLHOS_DA_MESA = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')
+MESA_INSTRUCAO = ('O dono abriu a MESA no celular dele e chamou você (%s). Você é um olho do Argus sentado na mesa. Entre: python3 tools/mesa.py '
+                  'entra %s "$ARGUS_MESA_CHAVE" -  (a chave vem do ambiente: NUNCA a escreva na conversa, num arquivo ou num commit). Depois, em laço: '
+                  'python3 tools/mesa.py escuta %s 900 ; a cada mensagem do dono para você, leia o CLAUDE.md se precisar e responda NA MESA com '
+                  'python3 tools/mesa.py diz %s "<a sua resposta, curta, em português>" ; e volte a escutar. Pare quando a escuta disser que a mesa '
+                  'fechou, ou depois de 50 minutos. Mudança no código só no seu ramo, como sempre. No resumo final: o que o dono pediu e o que você respondeu.')
+
+
+def olhos_na_mesa(cod, chama, pede=None):
+    """os olhos chamados (sem o Argus e sem robôs) → o pedido ao olho–PC de cada um. Devolve os ids."""
+    import trabalho; pede = pede or trabalho.pede_local; out = []
+    for x in [c for c in chama if c in OLHOS_DA_MESA]:
+        try: out.append(pede(x, MESA_INSTRUCAO % (x, x, x, x), 'mesa ' + cod))
+        except Exception as e: out.append('erro %s: %s' % (x, str(e)[:80]))
+    return out
+
+
 def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
@@ -255,7 +276,8 @@ def atende(CX, doc, liga=None):
         if liga: liga(cod, CX)
         else:
             import vigia; vigia.liga(cod, CX, nuvem=nuvem_na_mesa)   # B8: se o Argus está na mesa pela nuvem, o PC espera ela sair e entra calado
-        return json.dumps({'vigia': 'ligado'})
+        olhos = olhos_na_mesa(cod, d.get('chama') or [])
+        return json.dumps({'vigia': 'ligado', 'olhos': olhos})
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
     if a == 'retomar':
