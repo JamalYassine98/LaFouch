@@ -1,0 +1,446 @@
+{
+ "1. o senhor em Peças › Inventário (Hoje 1 × Proposta 1: depois da ordem da ESBOCO)": [
+  {
+   "peça": "“TESTE · v668”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    0,
+    0,
+    407,
+    16.5
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“TESTE · v668 · CLAUDE TESTANDO 0/0”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    0,
+    0,
+    407,
+    16.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    0,
+    701,
+    407,
+    64
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    32,
+    723,
+    20,
+    20
+   ]
+  },
+  {
+   "peça": "“Chame pelo nome…”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    16,
+    709,
+    319,
+    48
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    301,
+    723,
+    20,
+    20
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    343,
+    709,
+    48,
+    48
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    357,
+    723,
+    20,
+    20
+   ]
+  }
+ ],
+ "2. o chamado (Hoje 1 × Proposta 3: a mesma tela, com o aviso do topo)": [
+  {
+   "peça": "“TESTE · v668”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    0,
+    0,
+    407,
+    16.5
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“TESTE · v668 · CLAUDE TESTANDO 0/0”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    0,
+    0,
+    407,
+    16.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    0,
+    701,
+    407,
+    64
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    32,
+    723,
+    20,
+    20
+   ]
+  },
+  {
+   "peça": "“Chame pelo nome…”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    16,
+    709,
+    319,
+    48
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    301,
+    723,
+    20,
+    20
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    343,
+    709,
+    48,
+    48
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    357,
+    723,
+    20,
+    20
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    12,
+    10,
+    383,
+    85.4
+   ]
+  },
+  {
+   "peça": "“imagem”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    27,
+    23,
+    32,
+    32
+   ]
+  },
+  {
+   "peça": "“Claude · ESBOCO”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    71,
+    23,
+    262.2,
+    17.4
+   ]
+  },
+  {
+   "peça": "“Senhor, venha ver: Ajustes › Sincronizaç”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    71,
+    40.4,
+    262.2,
+    42
+   ]
+  },
+  {
+   "peça": "“Ir ›”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    345.2,
+    23,
+    34.8,
+    22.3
+   ]
+  }
+ ],
+ "3. Ajustes (Hoje 2, o senhor puxado × Proposta 4, a visita: o que o cômodo mostra)": [
+  {
+   "peça": "“Inventário”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    24,
+    106,
+    111.7,
+    44
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“‹”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    24,
+    115.4,
+    6.4,
+    23.2
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“TESTE · v668 · CLAUDE TESTANDO 0/0”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    0,
+    0,
+    407,
+    16.5
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    353,
+    711,
+    20,
+    20
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    190,
+    366,
+    28,
+    28
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "tamanho",
+   "hoje": [
+    24.2,
+    24.2
+   ],
+   "proposta": [
+    22,
+    22
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "cor",
+   "hoje": "rgb(191, 139, 169)",
+   "proposta": "rgb(139, 155, 176)"
+  },
+  {
+   "peça": "ícone",
+   "o que": "traço/cor do ícone",
+   "hoje": [
+    "1.6px",
+    "rgb(191, 139, 169)"
+   ],
+   "proposta": [
+    "1.6px",
+    "rgb(139, 155, 176)"
+   ]
+  },
+  {
+   "peça": "“Peças”",
+   "o que": "cor",
+   "hoje": "rgb(191, 139, 169)",
+   "proposta": "rgb(139, 155, 176)"
+  },
+  {
+   "peça": "ícone",
+   "o que": "tamanho",
+   "hoje": [
+    22,
+    22
+   ],
+   "proposta": [
+    24.2,
+    24.2
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "cor",
+   "hoje": "rgb(139, 155, 176)",
+   "proposta": "rgb(191, 139, 169)"
+  },
+  {
+   "peça": "ícone",
+   "o que": "traço/cor do ícone",
+   "hoje": [
+    "1.6px",
+    "rgb(139, 155, 176)"
+   ],
+   "proposta": [
+    "1.6px",
+    "rgb(191, 139, 169)"
+   ]
+  },
+  {
+   "peça": "“Ajustes”",
+   "o que": "cor",
+   "hoje": "rgb(139, 155, 176)",
+   "proposta": "rgb(191, 139, 169)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    56,
+    56
+   ],
+   "proposta": [
+    28,
+    28
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "cor",
+   "hoje": "rgb(15, 18, 22)",
+   "proposta": "rgb(231, 237, 245)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(191, 139, 169)",
+   "proposta": "color(srgb 0.74902 0.545098 0.662745 / 0.3)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "",
+   "proposta": "2px rgb(191, 139, 169) / 2px rgb(191, 139, 169)"
+  },
+  {
+   "peça": "“Ajustes”",
+   "o que": "a partir daqui, 39 peças deslocadas +0.0 px (lado) -28.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -145.0 px (lado) -355.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +0.0 px (lado) -80.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "posição +1.1 px (lado) -76.9 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "posição -1.1 px (lado) -83.1 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "a partir daqui, 8 peças deslocadas +0.0 px (lado) -80.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  }
+ ],
+ "4. a visita: o que é do dono por cima do cômodo (Proposta 4, a tela de cima)": [
+  {
+   "peça": "Inventário",
+   "tipo": "texto"
+  },
+  {
+   "peça": "‹",
+   "tipo": "texto"
+  },
+  {
+   "peça": "Chame pelo nome…",
+   "tipo": "campo"
+  }
+ ]
+}
