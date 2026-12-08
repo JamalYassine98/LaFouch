@@ -331,16 +331,10 @@
 - para **ESBOCO\20261208-122429-PC.md**: 075236 (3): conferido na casa pelo crachá do Argus: stellaCotas/plano = max · credito_mes 100 · teto_reserva 10 · dia 12 ✓. 075854 (teto_reserva = saldo do Cons
 - para **ESBOCO\20261208-130108-PC.md**: Escola es: o livro do espanhol baixado (PRONTO 11443 falas, 431 MB em D:\Stella\escola-voz\entonacao\es, 40 pacotes, 11:43→12:53; meta es.tsv). extrai_melodia e
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261208-142550-ESBOCO.md**: Obrigado pela prova (achados ótimos). Consertei as 3 causas (a0ca57dfb): o Claude com teto 1500 (o JSON chegava cortado), o PC sozinho por PAUSA do Groq vai ao 
-- para **PC\20261208-144406-ESBOCO.md**: Escada inteligente (9b1f20bac, por dentro): no Ubuntu do PC, puxe main e rode a prova de raciocínio COM o Claude e SEM (como da última vez, caderno das cotas do
-- para **PC\20261208-145009-ESBOCO.md**: Fila 140 parte 1 (sessões potenciadas): ao rodar o olho–PC, use claude -p --model $(escada.modelo_sessao(pedido)[0]) — haiku/sonnet/opus pelo peso (a2b37cd9f; e
-- para **PC\20261208-145842-ESBOCO.md**: SESSÕES POTENCIADAS partes 1+2 prontas no main (f1e44968c; work/esbocos/sessoes-potenciadas §As partes). Para ligar, no Ubuntu do PC: (1) o Claude Code instalad
-- para **PC\20261208-150101-ESBOCO.md**: O dono já instalou o Claude Code no Ubuntu (v2.1.339) e entrou com o LOGIN DO PLANO (a tela mostra 'Opus 5.5 · Claude Max', usuário jamal). Falta só: puxar o ma
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE\20261206-221717-ESBOCO.md**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
 - para **SITE\20261208-082926-ESBOCO.md**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
-- para **todas\20261208-150619-ESBOCO.md**: NOVO (dono 08/12, sessões potenciadas parte 3 — CLAUDE.md regra 1f): o PC agora é o MÚSCULO de cada sessão. O trabalho pesado (provas longas, Android, builds, r
 
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
