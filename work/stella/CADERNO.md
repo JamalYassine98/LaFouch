@@ -133,6 +133,10 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   nos meses ruins) · a SOBRA QUE ESTUDA: ela consulta o dono; se ele esquecer, faz a conta (ex.: 50% numa quinta, renova no sábado, as
   pendências acabaram) e estuda; o último pedaço (ex.: 10%) o dono decide; o mesmo para os créditos grátis do plano; o pedido do dono
   para o estudo na hora.
+  · **O ARGUS LÊ AS PÁGINAS DE COBRANÇA (dono 08/12: "eu AMEI"):** uma vez por dia, no navegador do PC (logado, protegido), só LENDO —
+  o saldo da Anthropic, os créditos do Google (até 31/01/2027), o uso do plano Claude, o domínio do site — e conta ao TITAN, que compara
+  com a conta da Stella (a conferência semanal vira automática) e só chama o dono se não bater. A conta da Stella (escada.custo, com a
+  memória rápida) e a conferência do Titan (cotas.semanal/confere_real) já estão feitas.
 - **A MESA NOVA (dono 08/12; vem depois da voz e do cérebro, junto dos robôs)** — o dono passa a ficar o tempo todo no app LaFouch
   (o app do Claude vira a "sala de máquinas"):
   · **O CHAT ÚNICO — APROVADO 08/12** (mapa §1 chat-único; work/esbocos/chat-todo-lugar/; Fila 130): uma conversa com todos, a barra
