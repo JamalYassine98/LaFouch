@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 17:13:09",
  "comeco": "2026-12-08 17:13:48",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.88,
+  "cinco_horas": 0.05,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 17:15:05",
+ "minutos": 1.1,
+ "resumo": "Não consegui entrar na mesa, então não li nem respondi nada do dono.\n\n- **O que fiz:** rodei `mesa.py entra APP` lendo a chave do ambiente, sem mostrá-la. A `ARGUS_MESA_CHAVE` não existe neste processo do PC, e o `mesa.py` parou com \"falta a chave\". Também tentei avisar o dono com `mesa.py diz`, mas ele exige ter entrado antes e também falhou (\"você não está em nenhuma mesa\").\n- **O que o dono pediu / o que respondi:** nada. Não entrei na sala, então não li mensagens nem respondi.\n- **Arquivos mudados:** nenhum, nenhum commit. Já havia no ramo a apagada de `docs/status/pc/resultados/app-1208-171309-827.json`, que não foi feita por mim e deixei como estava.\n- **Provas:** nenhuma prova de código. Só testei a entrada (falhou, sem chave) e o `diz` (falhou, sem entrada). Nada foi visto no celular do dono, nem no simulador.\n\nO dono pode estar esperando a APP na mesa sem resposta.\n\nPrecisa do dono: a chave do \"Cofre da Mesa — APP\" tem que chegar ao plantão do PC como `ARGUS_MESA_CHAVE`, ou a sessão APP entra na mesa pela nuvem. Depois disso, mande o pedido de novo.",
+ "voltas": 9,
+ "custo_usd": 0.424259
 }
