@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | Hosting v668: zip em Node no pacote.js, guarda local dos pacotes no PC, prévia do teste | tools/pacote.js, tools/canal.js |
 | PC | escola de voz na placa: pasta D:\Stella\escola-voz (casa.py), scripts medir lendo a casa, prova estuda | work/stella/casa.py, work/stella/central/estuda.py, work/esbocos/voz-qualidade/medir |
 
 ## Fila
