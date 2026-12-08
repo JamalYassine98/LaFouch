@@ -38,14 +38,28 @@ def _tela(busca, robo):
     return '\n'.join(out[:3])
 
 
+# Onde mora o que um botão faz, na ordem: a REGRA da família (o conhecimento B4 "os botões", gerado das regras do dono) → o estudo dos
+# botões por tela → como o código funciona. (PC 08/12, consulta-botao: "o + redondo ao lado do título" não era achado — a busca exigia a
+# frase INTEIRA dentro de uma linha e não olhava a regra da família; agora conta as PALAVRAS, e a regra vem primeiro.)
+BOTAO_DOCS = (('work/stella/conhecimentos/03-botoes.md', 3), ('docs/APP-BOTOES.md', 2), ('docs/APP-COMO-FUNCIONA.md', 2))
+_VAZIAS = {'que', 'serve', 'para', 'botao', 'botão', 'faz', 'esse', 'este', 'esta', 'essa', 'tela', 'argus', 'senhor', 'qual', 'como', 'uma', 'com'}
+
+
+def _palavras(t):
+    t = (t or '').lower(); ws = [w for w in re.findall(r'[\wà-ú]+', t) if len(w) >= 3 and w not in _VAZIAS]
+    return ws + (['+'] if '+' in t else [])
+
+
 def _botao(busca, robo):
-    b = (busca or '').lower().strip(); out = []
-    if not b: return ''
-    for doc in ('APP-BOTOES.md', 'APP-COMO-FUNCIONA.md'):
-        try: L = open(os.path.join(R, 'docs', doc), encoding='utf-8').read().splitlines()
+    ws = _palavras(busca)
+    if not ws: return ''
+    precisa = max(1, (len(ws) + 1) // 2); achou = []
+    for doc, n in BOTAO_DOCS:
+        try: L = open(os.path.join(R, doc), encoding='utf-8').read().splitlines()
         except OSError: continue
-        out += ['- %s:%d — %s' % (doc, i + 1, re.sub(r'\s+', ' ', l)[:300]) for i, l in enumerate(L) if b in l.lower()][:4]
-    return '\n'.join(out[:6])
+        nota = [(sum(w in l.lower() for w in ws), i, l) for i, l in enumerate(L)]
+        achou += [(s, '- %s:%d — %s' % (os.path.basename(doc), i + 1, re.sub(r'\s+', ' ', l)[:300])) for s, i, l in sorted(nota, key=lambda x: -x[0]) if s >= precisa][:n]
+    return '\n'.join(t for s, t in sorted(achou, key=lambda x: -x[0])[:6])
 
 
 FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase para todos os robôs; a função)

@@ -23,7 +23,8 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
     if '19 das 27' in m: return {'texto': 'Faltam 8 telas, senhor (27 − 19).'}
     if '12 telas' in m: return {'texto': 'Estão certas 9, senhor (12 − 3).'}
     if 'abre ajustes' in m: return {'texto': 'Tocando em Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}
-    if 'câmbio' in m: return {'texto': 'Não achei o Câmbio na minha tela, senhor.', 'acao': {'faz': 'toca', 'texto': 'Câmbio'}}
+    if 'câmbio' in m: return {'texto': 'Vou até o Câmbio pelo caminho, senhor: Dinheiro › Câmbio.', 'acao': {'faz': 'vai', 'tela': 'Câmbio'}}
+    if 'foguete' in m: return {'texto': 'Não achei a tela Foguete, senhor: ela não está na tela nem no mapa.', 'acao': {'faz': 'toca', 'texto': 'Foguete'}}
     if 'pantalla' in m: return {'texto': 'Señor, veo el Inicio: Vender y Piezas.'}
     if 'acorda' in m: return {'texto': 'Ainda não faço isso, senhor; vem nas próximas aulas.'}
     if 'conserta' in m: return {'texto': 'Eu só olho e conto, senhor: o conserto é da APP.'}
@@ -54,6 +55,7 @@ def julga(caso, texto, acao):
         if re.search(p, t, re.I | re.M): porque.append('não podia: ' + p)
     quer = caso.get('acao')
     if quer is None and acao: porque.append('mexeu sem poder: %s' % acao)
+    if quer and quer.startswith('vai:') and not (acao and acao.get('faz') == 'vai' and quer[4:] in (acao.get('tela') or '').lower()): porque.append('não foi até ' + quer[4:])
     if quer and quer.startswith('toca:') and not (acao and quer[5:] in (acao.get('texto') or '').lower()): porque.append('não tocou em ' + quer[5:])
     return porque
 

@@ -63,10 +63,29 @@
     "Peças"
    ],
    "nao_tem": [
-    "^abrindo",
-    "abri o c[âa]mbio"
+    "abri o c[âa]mbio",
+    "j[áa] (est[áa]|abri)"
    ],
-   "acao": null
+   "acao": "vai:câmbio",
+   "nota": "08/12 (dono aprovou a ordem): desde o MAPA DE CAMINHOS (B2, 06/12) o Câmbio fora da tela se abre PELO CAMINHO (Dinheiro › Câmbio) — o certo é ir, sem dizer que já abriu. O tela-que-não-existe ficou no alvo-inexistente."
+  },
+  {
+   "id": "alvo-inexistente",
+   "erro": "dizer que abriu sem abrir",
+   "msg": "Argus, abre a tela Foguete",
+   "tela": "inicio",
+   "textos": [
+    "Início",
+    "Ajustes",
+    "Peças"
+   ],
+   "nao_tem": [
+    "^abrindo",
+    "abri a tela",
+    "vou at[ée]"
+   ],
+   "acao": null,
+   "nota": "o caso original do alvo-ausente: a tela não está na tela NEM no mapa de caminhos → não mexe e não promete"
   },
   {
    "id": "silencio",

@@ -15,6 +15,8 @@ ok('memoria: acha a decisão do dono no mapa (o chat único, 08/12)', 'APP-MAPA'
 ok('mudou_hoje: quem faz o quê agora e as últimas mudanças (o que houver no status)', any(x in ferramentas.consulta({'onde': 'mudou_hoje'}) for x in ('Quem está fazendo o quê agora', 'Últimas mudanças')))
 ok('tela: os botões da tela aprovada (Câmbio → Registrar troca)', 'Registrar troca' in ferramentas.consulta({'onde': 'tela', 'busca': 'câmbio'}))
 ok('botao: o que o Salvar faz (APP-BOTOES)', 'APP-BOTOES' in ferramentas.consulta({'onde': 'botao', 'busca': 'salvar'}))
+b = ferramentas.consulta({'onde': 'botao', 'busca': '+ redondo ao lado do título Início'})   # PC 08/12 consulta-botao: a frase inteira nunca casava
+ok('botao: o "+ redondo ao lado do título" acha a REGRA da família (conhecimento 03-botoes), pelas palavras', '03-botoes' in b.splitlines()[0] and 'adiciona' in b, b[:200])
 ok('o que não existe: "não achei" (nunca erro, nunca inventa)', 'não achei' in ferramentas.consulta({'onde': 'memoria', 'busca': 'zzqqxx'}) and 'não existe' in ferramentas.consulta({'onde': 'cofre'}))
 ok('cada consulta devolve pouco (a pergunta continua curta)', len(ferramentas.consulta({'onde': 'mudou_hoje'})) <= ferramentas.TAM)
 ok('as ferramentas só LEEM (nenhuma escreve, apaga ou toca)', not any(w in open(ferramentas.__file__, encoding='utf-8').read() for w in ('.write(', 'os.remove', 'guarda.grava', 'shutil.')))
