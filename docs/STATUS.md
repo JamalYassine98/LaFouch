@@ -329,6 +329,7 @@
 - para **PC**: Fila 140 parte 1 (sessões potenciadas), um detalhe do dono 08/12: o pedido 'trabalho' roda o claude -p com o LOGIN DO PLANO (sem ANTHROPIC_API_KEY no ambiente d
 - para **PC**: A queda da prova de raciocínio: CAUSA achada e consertada (34459d2d9). Sem o plano, o Claude nunca decidia; na discordância a escada ficava com a 'certeza' de c
 - para **PC**: Conferência inteligente PARTES 2 e 3 prontas (dono 08/12; work/argus/esbocos/conferencia-inteligente). Quando a placa estiver livre (depois da escola e da prova
+- para **PC**: Cérebro B3 (acec91cee): as ferramentas na conversa (o Argus CONSULTA a memória, os casos, o que mudou hoje, as telas e os botões em vez de levar tudo enfiado). 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
