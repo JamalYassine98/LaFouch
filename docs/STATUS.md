@@ -82,7 +82,7 @@
 - **140-sessoes-potenciadas** — FAZENDO — partes 1+2+3 FEITAS 08/12 (regra 1f, recado a todas); falta a parte 4 (o dono arruma o app do Claude: uma conversa por papel)
 - **141-cerebro-final** — FAZENDO (ESBOCO) — B3, B4 e a memória com uma porta FEITOS; B2 preparado; esperando a nota do PC (18 casos) para ligar o B2 e o estudo
 - **142-escritorio-cartao-b** — implementar (APP) — APROVADO 08/12 noite; UM pacote sobre a reunião única; provar no celular do dono na mesa + OK ESBOCO
-- **143-mesa-nova-a-ponteiro-no-lugar** — esboço pronto — esperando o dono
+- **143-mesa-nova-a-ponteiro-no-lugar** — SUPERADO pela correção do dono 08/12 (ver a tela dele sem puxá-lo) — esboço novo a caminho
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
