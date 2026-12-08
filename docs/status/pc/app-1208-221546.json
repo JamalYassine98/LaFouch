@@ -1,0 +1,9 @@
+{
+ "id": "app-1208-221546",
+ "papel": "APP",
+ "tarefa": "Você é a APP (no PC). Continuação do app-1208-214903: a NUVEM já ajustou a ponte do teste (rodada 48173155530: 'ponte só para JamalYassine98/LaFouch, ramos: main app/atualiza-ao-vivo'; papel firebasehosting.admin dado). Agora: (1) leve o robô novo (.github/workflows/publicar-app.yml do teu ramo origin/pc/app/app-1208-214903, commit 111978a3b) para o ramo app/atualiza-ao-vivo (git fetch; git switch app/atualiza-ao-vivo; git checkout origin/pc/app/app-1208-214903 -- .github/workflows/publicar-app.yml docs/PLANO-HOSPEDAGEM-20-11.md; commit) e git push origin app/atualiza-ao-vivo (sem forçar); NÃO junte no main. (2) dispare: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo; acompanhe (gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/runs) até terminar; (3) confira de fora com python3 urllib: https://lafouch-teste.web.app/version.json = 200, v668, soma do zip. Se algo falhar, diga o passo e o erro exato da rodada. Oficial: nunca.",
+ "commit": "6ad56f55eb7007f855e3bc0e4953ab40579333a6",
+ "quem": "APP",
+ "em": "2026-12-08 22:15:46",
+ "modelo": "sonnet"
+}
