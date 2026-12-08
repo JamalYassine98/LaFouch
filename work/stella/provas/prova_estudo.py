@@ -1,0 +1,77 @@
+# PROVA · O ESTUDO DA STELLA, AS TRÊS FAIXAS (dono 08/12: "não uma escada travada"): três faixas ao mesmo tempo, cada item na faixa certa,
+# nada fica preso (o que reabre volta a ser usado), o Claude repartido pelos dias, o rodízio das áreas, o dono chamou = para.
+# Sem rede: o caderno das cotas em memória, a fila numa pasta de mentira, quem estuda é de mentira.
+import os, sys, time, tempfile, threading
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, estudo, guarda
+ok = 0; casos = []
+def caso(n, c, d=''):
+    global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
+class NuvemMentira:
+    def __init__(s): s.d = {}
+    def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
+    def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
+guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_')
+C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
+T = time.mktime((2026, 12, 2, 12, 0, 0, 0, 0, -1))   # 02/12, ciclo de 12/11 a 12/12: 20 dias passados, 10 faltando
+cotas.gastou_claude(20.0, 'mes', T)                   # o dono usou US$ 20 em 20 dias (US$ 1/dia)
+o = estudo.orcamento_claude(T)
+caso('o Claude do estudo = a sobra (100 − 20 − ritmo 1/dia × 10 × 1,3 − 10 do dono) ÷ 10 dias', abs(o - (100 - 20 - 13 - 10) / 10) < 1e-9, o)
+caso('"usa tudo": a sobra inteira, sem dividir e com o último pedaço', abs(estudo.orcamento_claude(T, tudo=True) - (100 - 20 - 13)) < 1e-9)
+F = []
+estudo.poe(F, 'argus', 'por que respondi "não possuo dados sobre sua mãe"?', 'dificil', 1, 'caso ruim do dono')
+estudo.poe(F, 'titan', 'o câmbio vale o da Lamoneda ou o do banco?', 'medio', 2)
+estudo.poe(F, 'argus', 'treinar: a tela Ajustes tem o botão Contas?', 'repetitivo', 3)
+caso('o mesmo item não entra duas vezes', estudo.poe(F, 'titan', 'o câmbio vale o da Lamoneda ou o do banco?') is None and len(F) == 3)
+QUEM = {}; JUNTOS = []; ativo = [0]; trava = threading.Lock()
+def fazer(it, fx, degraus):
+    with trava: ativo[0] += 1; JUNTOS.append(ativo[0])
+    time.sleep(0.05); QUEM[it['area'] + ':' + it['dificuldade']] = (fx, degraus)
+    with trava: ativo[0] -= 1
+    return {'estado': 'feito', 'gasto_usd': 0.5 if fx == 'claude' else 0}
+r = estudo.rodada(F, fazer, T, pc=True)
+caso('cada item na faixa certa: difícil → Claude (Haiku→Sonnet→Opus) · médio → Groq · repetitivo → PC',
+     QUEM == {'argus:dificil': ('claude', ('Haiku', 'Sonnet', 'Opus')), 'titan:medio': ('groq', ('Groq',)), 'argus:repetitivo': ('pc', ('PC',))}, QUEM)
+caso('as três faixas trabalham AO MESMO TEMPO', max(JUNTOS) == 3, JUNTOS)
+caso('o gasto do Claude no estudo é contado (US$ 0,50 hoje)', abs(estudo.gasto_estudo_hoje(T) - 0.5) < 1e-9)
+# o Groq acaba: o médio vai para o Claude; o Claude acaba (a parte de hoje): o difícil vai para o Groq/PC; nada fica preso
+F = []; estudo.poe(F, 'semp', 'como a La Fouch fala nos comerciais?', 'medio', 2); QUEM.clear()
+cotas.regua('groq', 0, 1000, T)
+estudo.rodada(F, fazer, T, pc=True)
+caso('acabou o Groq: o médio vai para o Claude (o próximo da preferência)', QUEM.get('semp:medio', ('',))[0] == 'claude', QUEM)
+F = []; estudo.poe(F, 'elia', 'o contexto de João 3', 'dificil', 2); QUEM.clear()
+cotas.gastou('estudo_claude_usd', 10, T)   # a parte de hoje do Claude acabou
+a, f = estudo.abertas(T, pc=True)
+caso('a parte de hoje do Claude acabou e o Groq também: só o PC aberto, e diz por quê', list(a) == ['pc'] and 'repartida pelos dias' in f['claude'] and 'dia novo' in f['groq'], (a, f))
+estudo.rodada(F, fazer, T, pc=True)
+caso('sem Claude e sem Groq: o difícil vai para o PC (até onde der)', QUEM.get('elia:dificil', ('',))[0] == 'pc', QUEM)
+F = []; estudo.poe(F, 'argus', 'por que repeti a mesma frase?', 'dificil', 1); QUEM.clear()
+AMANHA = T + 86400
+estudo.rodada(F, fazer, AMANHA, pc=True)
+caso('NÃO FICA PRESA NO PC: no dia seguinte o Groq e a parte do Claude voltaram e o difícil já vai para o Claude', QUEM.get('argus:dificil', ('',))[0] == 'claude', QUEM)
+# a faixa fecha no meio do item: volta à fila sem contar tentativa; o exame reprova: volta mais difícil; 3 vezes: fica para o dono
+F = []; it = estudo.poe(F, 'lulinet', 'o prazo de entrega para Encarnación', 'repetitivo', 2)
+estudo.rodada(F, lambda i, fx, d: {'estado': 'pulou', 'onde_parou': 'achei a tabela de prazos'}, AMANHA, pc=True)
+caso('a faixa fechou no meio: o item volta à fila, guarda onde parou e não conta tentativa', it['estado'] == 'fila' and it['tentativas'] == 0 and it['onde_parou'] == 'achei a tabela de prazos', it)
+estudo.rodada(F, lambda i, fx, d: {'estado': 'caiu'}, AMANHA, pc=True)
+caso('a lição piorou a prova: volta MAIS difícil (repetitivo → médio)', it['estado'] == 'fila' and it['dificuldade'] == 'medio' and it['tentativas'] == 1, it)
+estudo.rodada(F, lambda i, fx, d: {'estado': 'caiu'}, AMANHA, pc=True); estudo.rodada(F, lambda i, fx, d: {'estado': 'caiu'}, AMANHA, pc=True)
+caso('3 vezes reprovada: fica para o dono olhar (não insiste para sempre)', it['estado'] == 'dono', it)
+# o rodízio: com a mesma prioridade, a área que estudou há mais tempo vai primeiro
+F = [{'id': 'a1', 'area': 'argus', 'pergunta': 'x', 'dificuldade': 'medio', 'prioridade': 2, 'estado': 'feito', 'quando': T + 50},
+     {'id': 'a2', 'area': 'argus', 'pergunta': 'y', 'dificuldade': 'medio', 'prioridade': 2, 'estado': 'fila', 'tentativas': 0},
+     {'id': 't1', 'area': 'titan', 'pergunta': 'z', 'dificuldade': 'medio', 'prioridade': 2, 'estado': 'fila', 'tentativas': 0}]
+caso('o rodízio: o Titan (que não estudou) vai antes do Argus (que acabou de estudar)', estudo.escolhe(F, 'groq', {'groq': 1})['id'] == 't1')
+F = []; estudo.poe(F, 'argus', 'x', 'medio')
+r = estudo.rodada(F, fazer, AMANHA, pc=True, dono_chamou=lambda: True)
+caso('o dono chamou: o estudo para na hora e nada roda', not r['rodou'] and F[0]['estado'] == 'fila')
+cotas.poe_plano('pro', 12, 10)
+caso('plano sem créditos do mês: o Claude não estuda (a reserva NUNCA estuda)', 'claude' not in estudo.abertas(AMANHA, pc=True)[0])
+# estuda() inteiro: guarda a fila na nuvem a cada rodada e diz por que parou
+cotas.poe_plano('max', 12, 10); estudo.grava([]); F = estudo.le(); estudo.poe(F, 'argus', 'a', 'medio'); estudo.poe(F, 'titan', 'b', 'repetitivo'); estudo.grava(F)
+r = estudo.estuda(fazer, AMANHA + 86400, pc=True)
+caso('estuda(): acaba a fila e guarda tudo na nuvem do cérebro', r['fim'] == 'a fila acabou' and all(x['estado'] == 'feito' for x in guarda.NUVEM.d[('stellaAprendizado', 'estudo')]), r['fim'])
+F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); cotas.poe_plano('pro', 12, 10); cotas.regua('groq', 0, 1000, AMANHA + 86400)
+r = estudo.estuda(fazer, AMANHA + 86400, pc=False)
+caso('nenhuma faixa pode: para, guarda o item na fila e diz o porquê de cada uma', r['fim'].startswith('nenhuma faixa pode') and 'PC está desligado' in r['fim'] and 'dia novo' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
+print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

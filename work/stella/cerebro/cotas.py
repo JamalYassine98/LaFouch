@@ -17,6 +17,7 @@ TABELA = {
     # o limite destas duas vem do PLANO DO MÊS (limite None + 'plano'): os créditos do ciclo e o teto da reserva
     'claude_mes_usd':    {'nome': 'créditos do mês do Claude', 'limite': None, 'plano': 'credito_mes', 'periodo': 'ciclo', 'robo': 'titan', 'unid': 'US$', 'fecha': 'daqui até renovar, o Claude só em emergência (a reserva)'},
     'claude_reserva_usd': {'nome': 'reserva do Claude', 'limite': None, 'plano': 'teto_reserva', 'periodo': 'mes', 'robo': 'titan', 'unid': 'US$', 'fecha': 'a reserva chegou ao teto do mês: os degraus pagos ficam de fora'},
+    'estudo_claude_usd': {'nome': 'Claude do estudo (hoje)', 'limite': None, 'periodo': 'dia', 'unid': 'US$', 'fecha': 'o estudo de hoje usou a parte dele'},   # a parte da sobra do mês que o estudo usa por dia (estudo.py)
     'groq':              {'nome': 'Groq', 'limite': None, 'periodo': 'dia', 'regua': True, 'fecha': 'o Groq volta amanhã'},
     'cloudrun_vcpu_s':   {'nome': 'Argus na nuvem (processador)', 'limite': 240000, 'periodo': 'mes', 'unid': 'vCPU-s', 'fecha': 'o Argus da nuvem não liga até o dia 1'},
     'cloudrun_gib_s':    {'nome': 'Argus na nuvem (memória)', 'limite': 450000, 'periodo': 'mes', 'unid': 'GiB-s', 'fecha': 'o Argus da nuvem não liga até o dia 1'},

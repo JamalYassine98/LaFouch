@@ -90,3 +90,17 @@ MELHORA o estudo automático aprovado (que dizia "pagos nunca"): a SOBRA JÁ PAG
 - O limite semanal do plano: o que sobrar perto da virada da semana — só quando as sessões não estiverem precisando (o limite é o mesmo).
 - A RESERVA (créditos comprados) NUNCA entra no estudo: é só emergência.
 Ordem do dono: depois da régua e da voz, junto com o cérebro.
+
+## AS TRÊS FAIXAS — o estudo com poder, "não uma escada travada" (dono 08/12: "Sim"; "a STELLA é o cérebro") · FEITO: cerebro/estudo.py, prova_estudo 18/18
+MELHORA o "onde roda" da parte 1 (PC à noite + sobra do Groq; pagos nunca → a sobra do Claude estuda, 07/12 e 08/12):
+- TRÊS FAIXAS AO MESMO TEMPO: claude (Haiku → Sonnet → Opus, sobe só na dúvida) · groq · pc — cada uma pega um item por vez.
+- NADA FICA PRESO: a cada item ela pergunta de novo o que está ABERTO agora; o Groq que volta no dia novo e o Claude que volta no ciclo
+  novo (ou na parte do dia) já são usados no item seguinte.
+- CADA ITEM NA FAIXA CERTA, pela dificuldade: difícil → claude → groq → pc · médio → groq → claude → pc · repetitivo → pc → groq → claude.
+- A faixa fechou no meio: o item VOLTA à fila guardando onde parou (não conta tentativa). A lição piorou a prova: volta mais difícil;
+  3 vezes = fica para o dono olhar.
+- O CLAUDE REPARTIDO PELOS DIAS: só a SOBRA dos créditos do mês (sem o que o dono ainda deve usar, pelo ritmo com folga, e sem o último
+  pedaço dele), dividida pelos dias até renovar; "usa tudo" (o dono) = a sobra inteira. A reserva NUNCA estuda.
+- RODÍZIO DAS ÁREAS (os robôs são as áreas da Stella); o dono chamou = para na hora; a fila mora na nuvem do cérebro (stellaAprendizado/estudo).
+- Começa pela área do ARGUS (a única com prova: a de raciocínio, que já tem o caso da mãe); cada área abre quando a prova dela existir.
+Falta: P1 (a lista nasce sozinha dos casos ruins — o print da mãe é o 1º) · P3 (quem FAZ o item: o estudo em passos + o exame) · ligar no PC.
