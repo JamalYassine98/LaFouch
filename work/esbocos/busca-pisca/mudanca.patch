@@ -1,0 +1,28 @@
+diff -ru a/src/98-anim-novas.js b/src/98-anim-novas.js
+--- a/src/98-anim-novas.js	2026-12-08 23:51:33.876755161 +0000
++++ b/src/98-anim-novas.js	2026-12-08 23:51:33.894077696 +0000
+@@ -489,16 +489,21 @@
+     };
+ 
+     // ---------- l. busca em cascata ----------
+-    var buscaAnt = null;
++    // Só ENTRA quem é NOVO no resultado (Fila 146, dono 08/12: "os produtos ficam piscando" ao digitar): a cada letra a busca muda,
++    // mas o cartão que já estava à vista FICA — antes os 12 primeiros sumiam e reentravam a cada letra. Um lugar só: os cartões
++    // (data-ref) vistos da última vez em cada tela; entra, em cascata, só o que não estava lá.
++    var buscaAnt = null, buscaVistos = {};
+     function buscaCascata() {
+       var q = S.view === 'vendas' ? S.vq || '' : S.view === 'estoque' ? S.q || '' : null;
+       if (q == null) return;
++      var cs = [].slice.call(document.querySelectorAll('#v-' + S.view + ' .pcard[data-ref]')), ant = buscaVistos[S.view] || {}, agora = {};
++      cs.forEach(function (c) { agora[c.dataset.ref] = 1; });
++      buscaVistos[S.view] = agora;
+       if (buscaAnt === null) buscaAnt = q;
+       if (q === buscaAnt) return;
+       buscaAnt = q;
+       if (REDUCED) return;
+-      var l = [].slice.call(document.querySelectorAll('#v-' + S.view + ' .pcard')).slice(0, 12);
+-      l.forEach(function (c, i) {
++      cs.filter(function (c) { return !ant[c.dataset.ref]; }).slice(0, 12).forEach(function (c, i) {
+         c.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+       });
+     }
