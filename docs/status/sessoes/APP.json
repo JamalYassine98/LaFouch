@@ -1,7 +1,15 @@
 {
  "nome": "APP",
- "agora": "",
- "arquivos": [],
+ "agora": "endereço das atualizações e do APK no Firebase Hosting (por canal; ramo app/atualiza-ao-vivo)",
+ "arquivos": [
+  "src/nucleo/canal.js",
+  "src/97-atualiza.js",
+  "src/97-atualiza-apk.js",
+  "tools/canal.js",
+  "docs/APP-COMO-FUNCIONA.md",
+  "www/sw.js",
+  "docs/novidades.json"
+ ],
  "ultimas": [
   {
    "t": 1796616317.0271032,
@@ -44,5 +52,5 @@
    "r": "v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual"
   }
  ],
- "leu": 1796616267.6197486
+ "leu": 1796712386.8774748
 }

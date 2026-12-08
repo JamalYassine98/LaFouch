@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| APP | endereço das atualizações e do APK no Firebase Hosting (por canal; ramo app/atualiza-ao-vivo) | src/nucleo/canal.js, src/97-atualiza.js, src/97-atualiza-apk.js, tools/canal.js, docs/APP-COMO-FUNCIONA.md, www/sw.js, docs/novidades.json |
 
 ## Fila
 
