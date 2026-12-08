@@ -23,6 +23,17 @@ def hora_do_estudo(agora=None, liberado=False):
     return NOITE[0] <= h < NOITE[1] or liberado
 
 
+def memoria_do_dia(agora=None, pensa=None):
+    """(f) a camada do DIA: o resumo de ONTEM (com link para o bruto em cada linha; o que o resumo esquecer entra inteiro), uma vez só."""
+    sys.path.insert(0, casa.memoria()); import camadas, escada
+    d = datetime.date.fromtimestamp((agora or time.time()) - 86400); data = d.strftime('%d/%m/%Y')
+    if os.path.exists(os.path.join(camadas.PASTA, 'dia-%s.md' % d.isoformat())): return 'o dia %s já está resumido' % data
+    pen = pensa or (lambda p: escada.pensa(p, (), ordem=escada.CONVERSA, aceita=lambda j: bool(j.get('topicos')), prazo=120)['resposta'])
+    texto, faltam = camadas.resume_dia(data, pen)
+    if not texto: return 'o dia %s não tem decisões no bruto' % data
+    camadas.grava_dia(data, texto); return 'o dia %s resumido (%d linhas entraram inteiras)' % (data, len(faltam))
+
+
 def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, pendencias_do_dono=lambda: 0,
           resposta_sobra=lambda: (None, None, 0), fazer=None, pc=None, forca=False):
     """UMA volta do ciclo. Volta o que fez (para o registro e a prova)."""
@@ -30,6 +41,8 @@ def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, p
     if not forca and agora - _ULTIMO[0] < PERIODO: return feito
     _ULTIMO[0] = agora; feito['agiu'] = True
     fila = estudo.le(); feito['novos'] = estudo.lista(fila); estudo.grava(fila)                       # 1 · a lista
+    try: feito['memoria'] = memoria_do_dia(agora)                                                     # (f) o resumo de ontem, com link
+    except Exception as e: feito['memoria'] = 'erro: %s' % str(e)[:80]
     cotas.semanal(agora)                                                                                # 2 · o Titan
     dono, ultimo, esperou = resposta_sobra()
     s = cotas.sobra_estudo(agora, pendencias_do_dono(), dono, ultimo, esperou); feito['sobra'] = s

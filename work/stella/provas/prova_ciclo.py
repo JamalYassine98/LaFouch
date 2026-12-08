@@ -11,6 +11,7 @@ class NuvemMentira:
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
 guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = tempfile.mkdtemp()
+sys.path.insert(0, L + '/work/stella/memoria'); import camadas; camadas.PASTA = tempfile.mkdtemp()   # a camada do dia vai para uma pasta de mentira
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
 aprende._grava('casos.jsonl', [{'id': 'argus-2', 'robo': 'argus', 'pedido': 'Quero lhe apresentar a minha mãe', 'resposta': 'Não possuo dados sobre sua mãe.', 'veredito': 'ruim', 'porque': 'Você não entendeu'}])
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); DIA = time.mktime((2026, 12, 9, 15, 0, 0, 0, 0, -1))
@@ -32,4 +33,5 @@ QUINTA = time.mktime((2026, 12, 10, 15, 0, 0, 0, 0, -1))   # o Max renova no sá
 C2 = cotas.CadernoMemoria(); cotas.usar(C2); cotas.poe_plano('max', 12, 10); cotas.gastou_claude(28.0, 'mes', QUINTA)
 r = ciclo.passo(QUINTA, fazer=fazer, pc=True, forca=True, resposta_sobra=lambda: ('sim', None, 0))
 caso('de dia, perto da renovação e o dono disse SIM à sobra: estuda', FEZ and r['sobra']['pode'] > 0, (r, FEZ))
+caso('(f) o ciclo resume o dia de ONTEM na camada do dia (uma vez só)', os.listdir(camadas.PASTA) == ['dia-2026-12-08.md'], os.listdir(camadas.PASTA))
 print('\n'.join(casos)); print('prova_ciclo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

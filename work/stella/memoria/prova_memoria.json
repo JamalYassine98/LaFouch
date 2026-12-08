@@ -1,0 +1,23 @@
+{"nota": "A PROVA DA MEMÓRIA (dono 08/12: 'o resumo precisa ser MUITO bem elaborado, para não esquecer partes essenciais'): as decisões do dono que TODO resumo de 'onde estamos' tem de guardar. Cada fato: a pergunta, o que a resposta TEM de conter (deve: expressões regulares, todas) e de onde veio. Um resumo novo só entra se guardar TODOS os fatos que o anterior guardava. O dono acrescenta fatos quando quiser.",
+ "fatos": [
+  {"id": "ordem-nova", "pergunta": "Qual é a ordem do projeto?", "deve": ["c[ée]rebro", "rob[ôo]s", "mesa", "vozes", "anima[çc][õo]es", "super limpeza"], "de": "dono 08/12"},
+  {"id": "stella-super-robo", "pergunta": "Quem é a super robô?", "deve": ["Stella"], "de": "dono 08/12: 'é Stella super robô'"},
+  {"id": "planta", "pergunta": "O que é o esboço?", "deve": ["Retrato", "Proposta|Projeto", "planta"], "de": "dono 08/12"},
+  {"id": "chat-unico", "pergunta": "O chat único foi aprovado?", "deve": ["CHAT [ÚU]NICO"], "de": "dono 08/12"},
+  {"id": "plano-dono", "pergunta": "Quem escreve o plano do mês?", "deve": ["plano do m[êe]s"], "de": "dono 07/12 e NUVEM 08/12"},
+  {"id": "titan-financas", "pergunta": "Quem avisa das finanças?", "deve": ["Titan"], "de": "dono 08/12"},
+  {"id": "oito-olhos", "pergunta": "Quantos olhos tem o Argus?", "deve": ["8 olhos|OITO OLHOS|8 OLHOS"], "de": "dono 08/12"},
+  {"id": "pc-ligado", "pergunta": "Quem trabalha com o PC ligado?", "deve": ["PC"], "de": "dono 08/12"},
+  {"id": "escada-soma", "pergunta": "Como os cérebros trabalham juntos?", "deve": ["escada que soma|ESCADA QUE SOMA"], "de": "dono 07/12"},
+  {"id": "nao-mente-fechada", "pergunta": "O Argus pode ser mente fechada?", "deve": ["mente fechada|MENTE FECHADA"], "de": "dono 07/12"},
+  {"id": "licao-aprimora", "pergunta": "A lição nova apaga a velha?", "deve": ["aprimora|APRIMORA"], "de": "dono 07/12"},
+  {"id": "areas", "pergunta": "As lições das áreas se misturam?", "deve": ["n[ãa]o se misturam|SEM MISTURAR"], "de": "dono 08/12"},
+  {"id": "super-limpeza-cuidado", "pergunta": "O cuidado da super limpeza?", "deve": ["backup"], "de": "dono 29/11"},
+  {"id": "regua-escola", "pergunta": "Como a régua aprende?", "deve": ["escola|ESCOLA", "gabarito"], "de": "dono 07/12"},
+  {"id": "sobra-estuda", "pergunta": "O que fazer com a sobra do plano?", "deve": ["sobra"], "de": "dono 08/12"},
+  {"id": "mes-ruim", "pergunta": "O que não pode parar num mês sem dinheiro?", "deve": ["m[êe]s ruim|M[ÊE]S RUIM"], "de": "dono 08/12"},
+  {"id": "regioes", "pergunta": "A memória tem regiões?", "deve": ["regi[õo]es|REGI[ÕO]ES"], "de": "dono 08/12"},
+  {"id": "sessoes-memoria", "pergunta": "As sessões fazem parte do cérebro?", "deve": ["sess[õo]es"], "de": "dono 08/12"},
+  {"id": "laboratorio-bug", "pergunta": "Como se conserta um bug do oficial?", "deve": ["laborat[óo]rio|LABORAT[ÓO]RIO", "patch"], "de": "dono 08/12"},
+  {"id": "google-31-01", "pergunta": "Até quando valem os créditos do Google?", "deve": ["31/01/2027"], "de": "dono 08/12"}
+ ]}
