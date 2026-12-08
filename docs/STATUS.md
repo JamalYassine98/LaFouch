@@ -314,6 +314,7 @@
 - para **NUVEM**: Vigia 07/12 20:13: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-06: analise_com_site=1, analise_sem_site=1, conta_sem_robo=1, c
 - para **NUVEM**: Cérebro novo, parte 1 (o PLANO DO MÊS, dono 08/12 'vamos lá'; work/esbocos/cotas/ESBOCO.md §FEITO — o plano do mês): o cotas.py mudou e as regras de stellaCotas
 - para **NUVEM**: Pedido pequeno (cérebro novo): sem mostrar a chave, faça UMA pergunta mínima ao Claude com a ANTHROPIC_API_KEY do cofre da NUVEM (Haiku, max_tokens 1) e me diga
+- para **NUVEM**: Cérebro novo, parte 2: work/stella/cerebro/escada.py (CONVERSA, RESERVA, pensa(reserva=)) e robos/argus/motor/pede_stella.py (certeza, _andamento lendo docs/sta
 - para **PC**: Cérebro novo, parte 1 (o PLANO DO MÊS): escada.py e cotas.py mudaram (os pagos gastam os créditos do mês do plano; a reserva só com emergencia=True). O padrão d
 - para **PC**: Pedido pequeno (cérebro novo, parte 1): sem mostrar a chave em lugar nenhum, faça UMA pergunta mínima ao Claude com a ANTHROPIC_API_KEY do cofre (Haiku, max_tok
 - para **PC**: Cérebro novo, PARTE 2 (os degraus por pergunta) — AGORA a prova de raciocínio é essencial: depois do pull, rode work/stella/provas/prova_raciocinio.py com o cér
