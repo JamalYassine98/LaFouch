@@ -1,7 +1,13 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "casa da Stella: placar, roteador e saude no cérebro (crachá do robô)",
+ "arquivos": [
+  "firestore.rules",
+  "tools/regras-teste.py",
+  "firestore.stella.rules",
+  "work/stella/robos/argus/setor_nuvem/casa_vivo.mjs",
+  "docs/NUVEM-COMO-FUNCIONA.md"
+ ],
  "ultimas": [
   {
    "t": 1796718651.502735,
@@ -44,5 +50,5 @@
    "r": "mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)"
   }
  ],
- "leu": 1796713634.1877573
+ "leu": 1796740209.8906448
 }
