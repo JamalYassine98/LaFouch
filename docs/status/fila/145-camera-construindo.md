@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-work/esbocos/camera-construindo (vídeo). Telas: câmeras (Reunião/escritório do Argus)
+esboço v2 pronto — esperando o dono
+work/esbocos/camera-construindo (construção fiel + olho→ponteiro). Telas: cômodos/câmeras, a tela do dono
