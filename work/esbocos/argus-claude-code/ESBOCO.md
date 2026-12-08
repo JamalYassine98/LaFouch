@@ -30,8 +30,8 @@ o olho trabalha, devolve o resultado e fecha. Ninguém precisa ser acordado: o A
 
 ## As partes (cada uma com prova e o ok do dono)
 P1 · O DONO instala o Claude Code no PC e entra com a conta do plano (~10 min; o PC guia passo a passo). A pasta do projeto já está lá.
-P2 · OS OLHOS (ESCRITOS 08/12, esperando o dono: work/esbocos/argus-claude-code/olhos/ — esboco, app, site, nuvem e o AJUDANTE no modelo
-     barato, só lendo; aprovados, vão para .claude/agents/ do projeto): um arquivo por papel (.claude/agents/esboco.md, app.md, site.md, nuvem.md) com a função, as regras do CLAUDE.md e as
+P2 · OS 8 OLHOS (APROVADOS 08/12: esboco, app, site, nuvem, AJUDANTE no modelo barato só lendo; + PC, PLANTAS — o conferente, a sessão
+     que o dono já tinha (30/11) — e IDEIAS; work/esbocos/argus-claude-code/olhos/ → vão para .claude/agents/ do projeto): um arquivo por papel (.claude/agents/esboco.md, app.md, site.md, nuvem.md) com a função, as regras do CLAUDE.md e as
      permissões; provado abrindo cada um com um pedido pequeno.
 P3 · O ARGUS CHAMA: a mensagem do dono no chat → o Argus decide (o degrau barato da Stella) → abre o olho (o Claude Code sem tela, com o
      papel e o pedido) → a resposta volta ao chat único, do lugar dele; o "falta muito?" responde o Argus pelo andamento.
