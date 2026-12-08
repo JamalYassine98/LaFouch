@@ -1,2 +1,2 @@
-a fazer (ESBOCO: esboço do conserto)
-Achado no vídeo dos olhos (dono 08/12: 'do segundo 3 a 6 os produtos ficam piscando'): ao DIGITAR na busca de Peças (e de Vender), a cada letra os 12 primeiros cartões somem e reentram — src/98-anim-novas.js 'l. busca em cascata' reanima por letra (q mudou) mesmo com os MESMOS cartões. Medido: o brilho da grade cai de ~55 para ~25 a cada letra (5,2–6,5 s do vídeo). Jeito natural: só entra quem é NOVO no resultado; quem fica, fica. Telas: Peças, Vender
+esboço pronto — esperando o dono
+work/esbocos/busca-pisca (montável + prova 6/6). Telas: Peças, Vender
