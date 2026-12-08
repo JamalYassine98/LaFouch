@@ -9,3 +9,12 @@ Vídeo: esboco_construindo_v2.mp4 (17 s, celular do dono, só escuro; video2.py 
 2) O OLHO: enquanto olha, a sessão é um OLHO (amêndoa + íris, na cor do ponteiro) passeando pela tela; na hora de tocar, ele se
    TRANSFORMA no ponteiro (a amêndoa vira o anel, a íris some, o nome "Claude · APP" aparece), faz a onda do toque e volta a ser olho.
    A mesma curva do app (.46 s); com "reduzir movimento", troca sem animar. Vale no celular do dono, nos cômodos e nas câmeras.
+
+## v3 — OS OLHOS E O PONTEIRO, O TIME (dono 08/12 23:5x) — esboco_olhos_ponteiro.mp4 (17 s; video3.py, Peças com os dados reais)
+Dono: "prefiro que seja OLHOS, mas ao interagir vocês tenham um PONTEIRO como o navegador do Claude" · íris acompanha e pisca: "isso"
+· digitando = a barrinha I: "gostei" · no cômodo e nas câmeras: "de certa forma sim" · "ver vocês trabalhando como um TIME".
+- OLHANDO = o olho (o redondo de hoje vira olho; o nome ao lado; rosa as sessões, azul o Argus); a íris acompanha a leitura e ele pisca.
+- TOCANDO = a SETA do navegador, na cor de quem toca, com o nome; a ponta no ponto exato; a onda no toque; acabou, volta a ser olho.
+- ESCREVENDO = a barrinha I piscando no campo, andando com as letras.
+- O TIME: no vídeo a ESBOCO lê os cartões, a APP busca "Kazwini" (a busca filtra de verdade) e toca no cartão (abre de verdade);
+  a ESBOCO acompanha e lê o detalhe. Substitui o olho-anel da v2 (a transformação v2 vira esta: olho ⇄ seta ⇄ barrinha I).
