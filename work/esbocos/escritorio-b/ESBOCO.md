@@ -1,4 +1,4 @@
-# O CARTÃO QUE SE ADAPTA — o escritório do Argus (ESBOCO · 08/12/2026 noite · v2 com as respostas do dono — esperando o dono)
+# O CARTÃO QUE SE ADAPTA — o escritório do Argus (ESBOCO · 08/12/2026 noite · v4 · APROVADO pelo dono 08/12 noite: "Aprovado")
 Ordem aprovada 08/12 noite, item 4 (o desenho). Base: o texto da conversa de 08/12 à tarde (work/esbocos/reuniao-unica/ESBOCO.md,
 "A CONVERSA DE 08/12 À TARDE") — os desenhos de antes dela foram para work/obsoletos/esbocos/reuniao-unica-desenho-b-superado-08-12
 (dono 08/12 noite: "isto está ERRADO": a linha de aviso, o fundo do Argus de outra cor, a cabeça enorme, o chat por cima do menu).
