@@ -12,9 +12,14 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 8
 LG = 'pt' if '--pt' in sys.argv else 'es'   # as DUAS aulas (dono 07/12): o português com o professor DELE (os pares do Tatoeba)
 QW = {'es': r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b',
       'pt': r'^(o que|que|como|onde|quando|qual|quais|quem|por que|porque|quanto|quantos|quantas|cadê|aonde)\b'}[LG]
-D = [json.loads(l) for l in open('/tmp/cv22/melodia_lugar.jsonl' if LG == 'es' else '/tmp/cv22/melodia_lugar_pt.jsonl', encoding='utf-8')]
-if LG == 'pt':
-    for x in D: x['cv'] = True
+# o espanhol: o arquivo antigo (com as aulas da cartilha, cv False) + o LIVRO INTEIRO (extrai_melodia.py es → melodia_lugar_es.jsonl)
+ARQS = ['/tmp/cv22/melodia_lugar.jsonl', '/tmp/cv22/melodia_lugar_es.jsonl'] if LG == 'es' else ['/tmp/cv22/melodia_lugar_pt.jsonl']
+D, vistos = [], set()
+for arq in ARQS:
+    if not os.path.exists(arq): continue
+    for l in open(arq, encoding='utf-8'):
+        x = json.loads(l); x.setdefault('cv', x['id'].startswith('cv-'))
+        if x['id'] not in vistos: vistos.add(x['id']); D.append(x)
 T = {r[1]: r[2] for r in csv.reader(open('/tmp/cv22/entonacao/%s.tsv' % LG, encoding='utf-8'), delimiter='\t')}
 MEL = lambda m: np.array(m[:20])   # a melodia da sílaba forte ao fim (o lugar certo) — a mesma que o dono validou na pergunta
 prof = collections.defaultdict(list)
