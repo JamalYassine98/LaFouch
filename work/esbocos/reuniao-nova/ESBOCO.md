@@ -87,4 +87,9 @@ Não visto no celular do dono: tudo acima (simulador). No aparelho: medir a mem�
 ## Respostas do dono (08/12 ~00:0x)
 - A (o aviso "venha ver" fica no topo até o dono tocar): SIM.
 - C (sai o vídeo das câmeras feito pelo PC; o cômodo ao vivo faz o papel): SIM.
-- B e D: o dono não entendeu — explicados de novo, esperando.
+- B (a foto de prova): o dono — "vocês não conseguem tirar suas fotos? (tecnicamente o Argus pode)" → SIM: cada cômodo tira a PRÓPRIA foto,
+  sem chamar o dono (o mesmo jeito do Argus no aparelho dele); a regra 18b continua no celular do dono, sem puxá-lo. Conferir no
+  celular dele que a foto do cômodo sai igual à tela.
+- D (os dados): o dono — "não, isso tira todo o propósito dos testes; a ideia é que podemos DESFAZER e REFAZER quantas vezes for
+  necessário para testar os bugs" → o cômodo GUARDA de verdade (os dados do Teste) e as sessões marcam um PONTO antes de cada teste:
+  "desfaz" volta ao ponto, "refaz" repete — quantas vezes precisar (ordens novas no vocabulário: ponto · desfaz · refaz; sem tela nova).
