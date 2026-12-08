@@ -8,33 +8,15 @@
 #   3 · os dois ouvidos juntos.
 #   E o Whisper "sem estudo": o que ele mesmo escreve no fim do pedaço (?, ! ou .) — o ouvido dele sem a escola.
 #   python3 estudo_ouvidos.py
-import numpy as np, torch, collections
+import numpy as np, collections
 import estuda_gabarito as eg
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
-from transformers import WhisperProcessor, WhisperForConditionalGeneration
-torch.set_num_threads(2)
-WP = WhisperProcessor.from_pretrained('openai/whisper-small'); WM = WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval()
-
-
-def whisper(a, lg):
-    """(a impressão do pedaço pelo ouvido do Whisper: média + o último 0,6 s; o sinal que ele mesmo escreve no fim)"""
-    f = WP(a, sampling_rate=16000, return_tensors='pt').input_features
-    with torch.no_grad():
-        h = WM.model.encoder(f).last_hidden_state[0].numpy()
-        ids = WM.generate(f, language=lg, task='transcribe', max_new_tokens=40)
-    n = max(int(len(a) / 16000 * 50), 2)   # o Whisper: 50 quadros por segundo (até 30 s)
-    h = h[:n]; fim = h[-max(int(0.6 * 50), 1):]
-    txt = WP.batch_decode(ids, skip_special_tokens=True)[0].strip()
-    return np.concatenate([h.mean(0), fim.mean(0)]), (txt[-1:] if txt[-1:] in '?!.' else '.')
+from estudo_ouvidos_base import whisper, nova
 
 
 W, S = [], []
 for a, lg in zip(eg.A, eg.LG):
     w, s = whisper(a, lg); W.append(w); S.append(s)
-W = np.array(W); print('o ouvido do Whisper ouviu %d pedaços' % len(W), flush=True)
-nova = lambda C: make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=5000, class_weight='balanced'))
+W = np.array(W); np.save('/tmp/cv22/whisper_W.npy', W); print('o ouvido do Whisper ouviu %d pedaços' % len(W), flush=True)
 
 
 def prova(X, peso=None, C=0.05):
