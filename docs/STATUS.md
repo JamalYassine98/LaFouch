@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | câmera: animação de construção (esboço) | work/esbocos/camera-construindo |
+| ESBOCO | 146 busca pisca ao digitar: esboço | work/esbocos/busca-pisca |
 
 ## Fila
 

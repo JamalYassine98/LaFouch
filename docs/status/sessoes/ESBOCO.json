@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "câmera: animação de construção (esboço)",
+ "agora": "146 busca pisca ao digitar: esboço",
  "arquivos": [
-  "work/esbocos/camera-construindo"
+  "work/esbocos/busca-pisca"
  ],
  "ultimas": [
   {
@@ -48,13 +48,13 @@
  ],
  "leu": 1796768962.1858122,
  "bateria": {
-  "C": 287983,
+  "C": 381637,
   "B": 95305,
   "P": 173154,
   "R": 926572,
-  "N": 80.7,
-  "passos": 226,
+  "N": 44.4,
+  "passos": 351,
   "renascer": false,
-  "em": 1796771909.4672542
+  "em": 1796773877.6392329
  }
 }
