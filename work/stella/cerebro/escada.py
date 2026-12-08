@@ -117,7 +117,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
             return r['choices'][0]['message']['content'], None
         if d['tipo'] == 'anthropic':
             cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
-            r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': 400, 'messages': [{'role': 'user', 'content': cont}]},
+            r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': MAX_SAIDA_CLAUDE, 'messages': [{'role': 'user', 'content': cont}]},
                       {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=prazo or 90)
             u = r['usage']
             return ''.join(b.get('text', '') for b in r['content']), (u['input_tokens'], u['output_tokens'], u.get('cache_creation_input_tokens') or 0, u.get('cache_read_input_tokens') or 0)
@@ -138,6 +138,11 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
 
 
 class Pula(Exception): pass
+
+
+# a resposta do Claude em JSON (resposta + certeza + tipo + fatos com fonte) passava de 400 pedaços e chegava CORTADA — 'resposta que não
+# deu para ler' e o Haiku doente (prova do PC 08/12). O limite é só o teto: paga-se o que ele escreve.
+MAX_SAIDA_CLAUDE = 1500
 
 
 ESPERA_MAX_429 = 20   # segundos que a conversa ao vivo aguenta esperar o minuto do Groq virar
@@ -302,8 +307,9 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
         try:
             txt, uso = _pergunta_degrau(d, texto, [], prazo); j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); _acertou(nome)
             if isinstance(j, dict): R[nome] = j
-        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); _falhou(nome) if 'sem a chave' not in str(e) else None
+        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); PAUSA.add(nome) if 'pausa' in str(e) else None; _falhou(nome) if 'sem a chave' not in str(e) else None
         except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler' % nome); _falhou(nome)
+    PAUSA = set()   # quem ficou de fora só por uma PAUSA de minutos (o limite por minuto do Groq), não pelo dia
     T = [threading.Thread(target=um, args=(n,)) for n in baixo]
     for x in T: x.start()
     for x in T: x.join()
@@ -317,9 +323,15 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
             if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
                 import threading; threading.Thread(target=_audita, args=(texto, R[n], rasc, aceita, prazo, compara, cima), daemon=True).start()
             return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)]}
-    if len(R) == 1 and serve:   # só um pôde responder (o outro fora): vale como antes
-        n = serve[0]; return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n]}
-    if not caminho or 'arriscado' not in caminho[-1]:
+    if len(R) == 1 and serve:   # só um pôde responder (o outro fora)
+        n = serve[0]
+        # o mais FRACO sozinho porque o mais forte só PAUSOU (o limite por minuto do Groq) não vale por conta própria quando há o Claude:
+        # ele confere com o rascunho — era onde nasciam quase todas as falhas da prova no PC (08/12). O Groq fora pelo DIA (a cota
+        # acabou, doente, sem chave) = o PC é a reserva e vale sozinho, como sempre (B1); sem o Claude, também.
+        if not (n != baixo[0] and baixo[0] in PAUSA and cotas.bolso(0) == 'mes'):
+            return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n]}
+        caminho.append('só o %s respondeu (o outro fora) — o Claude confere com o rascunho' % n)
+    if not caminho or not ('arriscado' in caminho[-1] or 'o Claude confere com o rascunho' in caminho[-1]):
         caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
     r = pensa(texto + (RASCUNHOS % rasc if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=cima)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r

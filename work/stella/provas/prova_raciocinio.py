@@ -8,6 +8,11 @@ L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/central', L + '/work/stella/cerebro']
 import vigia, casa
 PASTA = casa.cerebro('prova')
+if '--falso' not in sys.argv:   # a prova pensa COMO O PLANTÃO pensa: com o caderno das cotas ligado (o plano do mês, o Claude) — achado do PC 08/12
+    try:
+        sys.path.insert(0, casa.cerebro()); import cotas, ponte_stella
+        if cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))
+    except Exception as e: print('aviso: sem o caderno das cotas (%s) — o Claude fica fechado nesta prova' % str(e)[:120])
 a = [x for x in sys.argv[1:] if not x.startswith('--')]; falso = '--falso' in sys.argv
 quais = sorted(glob.glob(os.path.join(PASTA, '*.json'))) if not a or a[0] == 'todos' else [os.path.join(PASTA, a[0] + '.json')]
 
