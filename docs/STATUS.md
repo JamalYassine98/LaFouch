@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| PC | escola de voz na placa: pasta D:\Stella\escola-voz (casa.py), scripts medir lendo a casa, prova estuda | work/stella/casa.py, work/stella/central/estuda.py, work/esbocos/voz-qualidade/medir |
 
 ## Fila
 

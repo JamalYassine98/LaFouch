@@ -1,7 +1,11 @@
 {
  "nome": "PC",
- "agora": "",
- "arquivos": [],
+ "agora": "escola de voz na placa: pasta D:\\Stella\\escola-voz (casa.py), scripts medir lendo a casa, prova estuda",
+ "arquivos": [
+  "work/stella/casa.py",
+  "work/stella/central/estuda.py",
+  "work/esbocos/voz-qualidade/medir"
+ ],
  "ultimas": [
   {
    "t": 1796712044.9179053,
