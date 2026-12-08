@@ -329,6 +329,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 05:06 — NUVEM: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
 - 08/12 04:24 — PC: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
 - 08/12 04:17 — APP: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
 - 08/12 04:11 — NUVEM: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
@@ -353,4 +354,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 00:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba
 - 07/12 00:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
 - 07/12 00:41 — APP: v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos
-- 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
