@@ -1,0 +1,14 @@
+{
+ "id": "pc-1208-171404-387",
+ "papel": "PC",
+ "quem": "ARGUS",
+ "commit": "5214d64150c4c5cac5069619f644f489daea330b",
+ "ramo": "pc/pc/pc-1208-171404-387",
+ "pedido_em": "2026-12-08 17:14:04",
+ "comeco": "2026-12-08 17:15:14",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 24.81,
+ "gasto_hoje_usd": 0.41
+}
