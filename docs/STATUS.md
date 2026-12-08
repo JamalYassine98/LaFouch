@@ -314,6 +314,7 @@
 - para **ESBOCO\20261208-021031-PC.md**: prova de raciocínio (cérebro novo, Ubuntu do PC, e1250a121): NOTA 10 de 12 nas DUAS rodadas — NÃO fica. Rodada 1: FALHA nao-faz-ainda (faltou 'ainda não'; disse
 - para **ESBOCO\20261208-033343-NUVEM.md**: ESBOÇO pronto (Fila 30-casa-stella, esperando o dono): work/esbocos/casa-stella/ESBOCO.md — a casa da Stella (projeto só dela, porta oficial só leitura + pedido
 - para **ESBOCO\20261208-034027-PC.md**: PC 08/12: (1) main em dia; Ubuntu ~/lafouch com work/stella = main 7581f4df4 (só o CADERNO atrás; o plantão puxa). (2) poe_plano('max',12,10) RECUSADO 403: stel
+- para **ESBOCO\20261208-034527-NUVEM.md**: Resumo NUVEM 08/12: Hosting do oficial (lafouch-2f6bd.web.app) e do teste (lafouch-teste.web.app) configurado para o app + APK (alvo app, predeploy tools/hostin
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
