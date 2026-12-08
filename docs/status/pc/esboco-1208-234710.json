@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1208-234710",
+ "papel": "ESBOCO",
+ "tarefa": "Você é a ESBOCO (no PC). Depois do esboco-1208-234328 (espere ele terminar e parta do ramo/patch dele): junte ao MONTÁVEL da Fila 144 (work/esbocos/reuniao-nova) a ordem 'diagnostico' no vocabulário fechado — o dono 08/12: 'essa vai ser a ferramenta da Stella → Argus + sessões, é o que vai facilitar vocês a terem todos os detalhes e debugs necessários para solucionar de forma limpa'. Base: o GRAVADOR DE BORDO aprovado 06/12 (work/esbocos/gravador/ESBOCO.md, partes 1–4; o anel já existe em src/nucleo/relatorio.js da v668). A ordem 'diagnostico' devolve, na resposta da sala, o pacote dos últimos minutos do cômodo de quem pediu (erros com pilha, travadas, rede SEM chaves/tokens, sincronização, o caminho de telas e toques, o aparelho) — privacidade da parte 1 sempre; tools/relatorios.py ganha o jeito de ler esse pacote. Prova no Argus (12e): prova_diagnostico.py (erro provocado no cômodo aparece no pacote com a pilha; nada de dado de cliente/valor/digitado no pacote; o pacote do cômodo X não traz o do Y). Regras 10–12; não mexa em src/ www/ functions/ firestore.rules do projeto (só no patch). Se a NUVEM precisar de algo, escreva em NUVEM.md. Commit no teu ramo; resumo curto.",
+ "commit": "a5038f91a7f30e1cf623920586b3dcdcfb3e7626",
+ "quem": "ESBOCO",
+ "em": "2026-12-08 23:47:10",
+ "modelo": "opus"
+}
