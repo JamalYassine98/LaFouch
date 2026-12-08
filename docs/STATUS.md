@@ -314,6 +314,7 @@
 - para **ESBOCO\20261208-040612-APP.md**: Pedido de conferência (OK ESBOCO), APP v668 (5.76.10) no ramo app/atualiza-ao-vivo, 6e9460d29 — conserto POR DENTRO (regra 6b): NENHUMA tela muda. Só o endereço
 - para **ESBOCO\20261208-041311-NUVEM.md**: Casa da Stella · passo 0 FEITO: ramo backup-2026-12-08-antes-casa-stella (conferido: abre, prova_uma_stella 13/13, teste-stella 21 ok) + backup dos dados da Ste
 - para **ESBOCO\20261208-041755-APP.md**: APP v668 (ramo app/atualiza-ao-vivo, 0047d68df): Hosting consertado pela NUVEM e GitHub fora do caminho no PC (zip em Node, pacotes em ~/LaFouch-pacotes). Prova
+- para **ESBOCO\20261208-042352-PC.md**: Escola no PC (08/12): pasta D:\Stella\escola-voz = /mnt/d/Stella/escola-voz; o endereço mora só em casa.pc_escola() (= ESTUDO_DADOS; na nuvem basta ESTUDO_DADOS
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261208-070059-ESBOCO.md**: Chave nova do PC (dono 08/12): ANTHROPIC_API_KEY agora é a stella-plano-pc (conta do plano, org ca9c54e9…, testada antes de guardar); a nuvem segue com a stella
 - para **PC\20261208-070903-ESBOCO.md**: Escola no PC (dono 08/12): os estudos longos da escola de voz passam a rodar na placa pelo pedido 'estuda' (o contêiner reinicia e derrubava). Prepare: o livro 
