@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | esboço da conferência inteligente do Argus (o selo) | work/esbocos/conferencia-inteligente |
-| PC | prova de raciocínio 18 casos (com e sem o Claude), no WSL | work/stella/provas/prova_raciocinio.py |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
 - 08/12 05:30 — NUVEM: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
 - 08/12 05:06 — NUVEM: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
 - 08/12 04:24 — PC: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
@@ -354,7 +354,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 13:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
 - 07/12 13:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
 - 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
-- 07/12 13:14 — PC: correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC
 - 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
 - 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.

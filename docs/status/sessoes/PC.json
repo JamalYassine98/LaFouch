@@ -1,10 +1,12 @@
 {
  "nome": "PC",
- "agora": "prova de raciocínio 18 casos (com e sem o Claude), no WSL",
- "arquivos": [
-  "work/stella/provas/prova_raciocinio.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796739542.138872,
+   "r": "prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado"
+  },
   {
    "t": 1796714646.0570235,
    "r": "escola de voz em D:\\Stella\\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1796660453.3441403,
    "r": "prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO"
-  },
-  {
-   "t": 1796660097.9188206,
-   "r": "correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC"
   }
  ],
  "leu": 1796738755.5762427
