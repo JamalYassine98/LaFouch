@@ -1,0 +1,9 @@
+{
+ "id": "app-1208-213241",
+ "papel": "APP",
+ "tarefa": "Você é a APP (olho–PC). Leia os recados para APP (python3 tools/status.py ler APP): o OK ESBOCO da v668 (ESBOCO, 08/12 ~21h UTC) e a Fila 142. Publique a v668 (ramo app/atualiza-ao-vivo, 0047d68df) SÓ no TESTE, NESTA ORDEM: (1) o Firebase Hosting do TESTE (lafouch-teste.web.app) no ar com a v668 — version.json, www-668.zip, apk/ultimo.json e os esbocos — pelo caminho preparado pela NUVEM (tools/hosting-montar.py e o deploy do alvo app no projeto de teste, com o login do PC); (2) confira de fora: https://lafouch-teste.web.app/version.json responde 200, v668, soma igual à do zip; (3) SÓ ENTÃO o Pages /teste/. O OFICIAL não é tocado (nem o Hosting oficial lafouch-2f6bd, nem o main do oficial). Se o passo 1 ou 2 falhar, PARE e não faça o 3. Devolva: o que ficou no ar, as conferências (códigos HTTP, somas) e o passo exato para o dono atualizar o LaFouch Teste.",
+ "commit": "7155f369434f92e6819b618f0d8d6dd65e4b5417",
+ "quem": "APP",
+ "em": "2026-12-08 21:32:41",
+ "modelo": "opus"
+}
