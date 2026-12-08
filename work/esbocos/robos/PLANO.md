@@ -11,7 +11,7 @@ já tem, cada robô ganha na sua área. Por dentro primeiro (sem tela nova); as 
 4. O CURRÍCULO (o que estudar: work/esbocos/stella-estudo/ESBOCO.md §O que cada robô estuda).
 5. Depois, com a mesa e as vozes: o escritório, a voz e o ouvido (a régua), as cenas.
 
-## A ordem proposta (o dono decide)
+## A ordem — APROVADA pelo dono 08/12 (Titan → Lulinet → Semp → Laulinet → Elia; a Elia com as duas traduções: Almeida e Reina-Valera)
 1. TITAN — já fala das finanças nos avisos do cérebro (as cotas, a sobra, a conferência da semana); é o mais perto de pronto.
 2. LULINET — o atendimento: clientes de verdade dependem dela (sempre pela API, nunca pelo plano).
 3. SEMP — o marketing e o time do giro (o exemplo do dono).
