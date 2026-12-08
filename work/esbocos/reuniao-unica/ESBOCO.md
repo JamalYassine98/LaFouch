@@ -38,3 +38,23 @@ no alto e rolada até a mesa) · esboco_inicio.jpg (sai o quadrado Reunião).
 - Contagem (antes → depois): 97-reuniao 255 → 240 · 89a 86 → 113 (o cartão) · 89c 105 → 36 · teste-ao-vivo 419 → 396 · style.css 3396 → 3394.
 FALTA (não é tela): as Reuniões anteriores (a ata, 07/12) entram aqui na próxima parte · o PC contar o "no PC" e a NUVEM aceitar a chave.
 - AJUSTE do dono 08/12 ("voltar a temática azulada da caixa de mensagens; ele tá sem caixa"): na família da Stella a caixa volta ao azul (html.semBarra .cvz, uma regra pela família) e a caixa presa mora numa FAIXA com o fundo da tela + o degradê (o esboço conversa-com-fundo de 07/12 entra aqui). Pendências | Mesa de trabalho: o dono vai trazer a proposta dele.
+
+## A CONVERSA DE 08/12 À TARDE (o desenho B, decidido com o dono — falta o esboço montável; "não faz esboço ainda")
+- O ESCRITÓRIO = o cartão que se adapta (desenho_cartao_unico.png B + desenho_B_integrado.png): parado, o Argus é o fundo (o rosto inteiro
+  dentro do quadro, sem o círculo preto); trabalhando, o rosto vai para o canto (abaixo do "‹ Stella", nunca por cima) e as câmeras
+  ocupam o lugar. As 8 câmeras: deslizar para o lado (a 4ª aparece cortada) · as que trabalham primeiro · 8 bolinhas com a cor do estado.
+- PENDÊNCIAS = o pé do cartão do Argus ("Pendências · 7 ›"), leva à tela dela: os AVISOS entram sozinhos como "Novos" (nenhuma linha
+  de aviso na tela); no oficial, tocar = ver a foto/vídeo (sem alarme falso) e embaixo "Iniciar o laboratório" (o backup: dados reais +
+  código); no laboratório, quem está em cada uma e "Aplicar no oficial · N" (a lista + a digital, ou "Argus, publica"). Sem o "+": a
+  pendência nasce falando com o Argus.
+- A CÂMERA amarela leva à TELA do problema: o ponteiro do Argus na zona, o balão explica; "Argus, mostra como deveria ser" = ele mostra
+  o aprovado e volta; o dono responde pela conversa: "é bug" → Pendências; "pode ignorar" → descarta.
+- A MESA AO VIVO nos dois: no OFICIAL os olhos conferem e tocam só para OLHAR (o que mudaria algo de verdade — vender, salvar, apagar,
+  preço — é bloqueado); no LABORATÓRIO tocam em tudo (acham mais bugs) e conferem de novo depois do conserto (a prova): só o que está
+  provado vai ao "Aplicar no oficial". A cópia do laboratório = a foto do oficial no "Iniciar".
+- CHAMAR uma sessão: pelo PC, sozinho (ela entra na mesa, a câmera acende); PC desligado = o "Chamar ›" abre a conversa ATUAL do olho
+  (a mais nova — a Fênix de agora; o endereço em docs/status/sessoes.json; uma conversa por olho, parte 4 das potenciadas).
+- A BATERIA DOS OLHOS (o setor do Argus; a Stella sabe a eficiência): o Argus mede o tamanho de cada conversa (C) e o custo de nascer de
+  novo (B = ler o CLAUDE.md, a Fênix e a memória); renascer se paga em N ≈ 12,5·B/(C−B) mensagens (o cache relê a ~10%; a 1ª leitura
+  ×1,25) — com N pequeno e trabalho pela frente, ele manda renascer, sempre num intervalo natural. B e o desconto do plano medidos nas
+  primeiras Fênix de verdade.
