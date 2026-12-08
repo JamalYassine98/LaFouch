@@ -1,4 +1,4 @@
-# A CÂMERA DE QUEM ESTÁ CONSTRUINDO + O OLHO QUE VIRA PONTEIRO — v2 (dono 08/12 23:4x) — esperando o dono
+# A CÂMERA DE QUEM ESTÁ CONSTRUINDO + O OLHO QUE VIRA PONTEIRO — v2 (dono 08/12 23:4x) — APROVADO 08/12 noite ("Aprovado tudo": v2 a construção fiel + v3.1 os olhos e o ponteiro)
 Dono: "não era bem isso: uma animação FIEL à construção do esboço" + "que os OLHOS se transformem em PONTEIROS (uma animação suave
 ao transformar), na hora que vão clicar". v1 (molduras cinza genéricas) → work/obsoletos/esbocos/camera-construindo-v1-superado-08-12.
 Vídeo: esboco_construindo_v2.mp4 (17 s, celular do dono, só escuro; video2.py — sobre o app real v668, a tela de verdade).
