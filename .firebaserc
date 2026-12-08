@@ -1,1 +1,23 @@
-{ "projects": { "default": "lafouch-2f6bd", "teste": "lafouch-teste" } }
+{
+  "projects": {
+    "default": "lafouch-2f6bd",
+    "teste": "lafouch-teste"
+  },
+  "targets": {
+    "lafouch-2f6bd": {
+      "hosting": {
+        "app": [
+          "lafouch-2f6bd"
+        ]
+      }
+    },
+    "lafouch-teste": {
+      "hosting": {
+        "app": [
+          "lafouch-teste"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

@@ -5,6 +5,11 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 
 > Onde parei (troca de conta 29/11): `work/nuvem/CONTINUAR-AQUI.md`. Também: app Android com.lafouch.app.teste no lafouch-teste (`app-android-teste.yml`, segredo GOOGLE_SERVICES_JSON_TESTE).
 
+## Hosting do app (oficial e teste, 08/12)
+- `firebase.json` (só ele tem `hosting`): alvo `app` = lafouch-2f6bd.web.app (oficial) e lafouch-teste.web.app (teste). O `predeploy` roda
+  `tools/hosting-montar.py`, que monta `.hosting/` com o `www/` + o APK mais novo do canal + `apk/ultimo.json`; oficial só com `LF_HOSTING_OFICIAL=sim`.
+  Detalhes, cabeçalhos e comandos: docs/PLANO-HOSPEDAGEM-20-11.md (08/12).
+
 ## Projeto de TESTE lafouch-teste (Fase 3, liberada pelo dono 28/11 17:25)
 - Regras: `firestore.teste.rules` e `storage.teste.rules` são GERADAS por `python3 tools/regras-teste.py` a partir do `firestore.rules`
   (mesmas regras, dono do teste, + só a área `relatorios/` — o app de teste só cria; ninguém lê pelo celular). Nunca editar à mão;

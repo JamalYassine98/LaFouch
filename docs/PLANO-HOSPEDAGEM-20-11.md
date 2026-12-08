@@ -29,3 +29,20 @@ Riscos: (1) um aparelho com o APK velho para de receber atualização quando o G
 
 ## Decisão do dono
 21/11 08:00 — "Aprovado A, parte 1 agora e o resto no fim": Firebase Hosting. Parte 1 no ar (lafouch-2f6bd.web.app, em paralelo; nada mudou nos aparelhos). Partes 2 e 3 só no fim, antes de lançar.
+
+## 08/12 — Hosting dos dois projetos pronto (NUVEM, pedido do dono; nada novo no ar do oficial)
+- **Endereços:** oficial `https://lafouch-2f6bd.web.app` · teste `https://lafouch-teste.web.app` (alvo `app` nos dois, no `.firebaserc`).
+- **Um lugar só:** o bloco `hosting` mora só no `firebase.json` (o `firebase.teste.json` não tem hosting). Antes de toda publicação o
+  `predeploy` roda `tools/hosting-montar.py`, que monta `.hosting/` (fora do git): o `www/` inteiro + `apk/<o APK mais novo do canal>`
+  (oficial `LaFouch-<N>.apk`, teste `LaFouch-Teste-<N>.apk`, tirados de `~/LaFouch-apks`, ou `LF_APKS`) + `apk/ultimo.json`
+  (`n`, `arquivo`, `tam`, `sha256`) — o substituto da release "apk" do GitHub.
+- **Cache:** sem cache (revalida pelo ETag) em sw.js, version.json, index.html, app.js, style.css, loja/** e apk/ultimo.json;
+  o APK com nome de versão = cache de 1 ano, tipo `application/vnd.android.package-archive`.
+- **Travas:** o oficial só publica com `LF_HOSTING_OFICIAL=sim` (o PUBLICAR do dono; o robô `publicar-nuvem` opção `app` já põe);
+  se o ar já tem APK e não há nenhum aqui, para (o Hosting troca o site inteiro e apagaria o APK; `LF_SEM_APK=sim` se for isso).
+- **Publicar:** teste `firebase deploy --only hosting:app --project teste` · oficial `LF_HOSTING_OFICIAL=sim firebase deploy --only hosting:app --project default`.
+- **Provado 08/12:** dry-run no oficial ok; canal de prévia no teste (`prova-hosting`, some em 1 dia) com version.json, app.js,
+  style.css, sw.js, loja/loja.html, apk/ultimo.json e o APK 647 abrindo com os cabeçalhos certos. O ar do teste segue "Site Not Found"
+  e o do oficial segue a cópia de 21/11 (v590), que nenhum aparelho lê (o UPD_URL ainda é o GitHub Pages).
+- **Falta (APP, com esboço):** UPD_URL (src/97-atualiza.js) e o APK novo (src/97-atualiza-apk.js lê a release do GitHub) passarem
+  para estes endereços, por canal; só então publicar o conteúdo no ar.

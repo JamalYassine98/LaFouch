@@ -2,12 +2,22 @@
   "functions": [{ "source": "functions", "codebase": "default" }],
   "firestore": { "rules": "firestore.rules" },
   "hosting": {
-    "public": "www",
+    "target": "app",
+    "public": ".hosting",
+    "predeploy": ["python3 tools/hosting-montar.py"],
     "ignore": ["**/.*"],
     "headers": [
       { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
       { "source": "/version.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-      { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/app.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/style.css", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/loja/**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/apk/ultimo.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/apk/*.apk", "headers": [
+        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ] }
     ]
   }
 }

@@ -7,3 +7,7 @@ work/relatorios/
 
 # cache do Python (gerado ao rodar; nunca vai para o projeto)
 __pycache__/
+
+# pasta montada pelo tools/hosting-montar.py antes de publicar no Firebase Hosting (nunca no repositório)
+.hosting/
+.firebase/
