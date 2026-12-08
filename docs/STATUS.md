@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | conduzindo o projeto (cargo do dono 08/12): testes na mesa, o Argus mais esperto, o chat único e a reunião única no Teste | — |
 
 ## Fila
 
