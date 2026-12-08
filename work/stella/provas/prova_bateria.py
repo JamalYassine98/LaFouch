@@ -22,8 +22,9 @@ R = tempfile.mkdtemp(); os.makedirs(os.path.join(R, 'docs', 'status', 'sessoes')
 json.dump({'nome': 'APP', 'agora': 'item 141', 'bateria': {'renascer': True, 'em': time.time()}}, open(os.path.join(R, 'docs/status/sessoes/APP.json'), 'w'))
 json.dump({'nome': 'SITE', 'agora': 'faixa', 'bateria': {'renascer': True, 'em': time.time() - 5 * 3600}}, open(os.path.join(R, 'docs/status/sessoes/SITE.json'), 'w'))
 _r = PS.casa.raiz; PS.casa.raiz = lambda: R
-a = PS._andamento('o que as sessões estão fazendo?'); PS.casa.raiz = _r
-caso('o Argus vê quem está pesada (a APP) e não acusa medida velha (a SITE, de 5 h atrás)', 'APP: fazendo agora: item 141 (conversa pesada' in a and 'SITE: fazendo agora: faixa' in a and a.count('pesada') == 1, a)
+a = PS._andamento('o que as sessões estão fazendo?'); a2 = PS._andamento('Argus, alguma sessão precisa renascer?'); PS.casa.raiz = _r
+caso('"alguma sessão precisa renascer?" já traz a bateria ao Argus (e diz como: o dono diz "fênix" no chat dela)', 'APP' in a2 and 'precisa renascer' in a2 and 'fênix' in a2, a2)
+caso('o Argus vê quem está pesada (a APP) e não acusa medida velha (a SITE, de 5 h atrás)', 'APP: fazendo agora: item 141 (CONVERSA PESADA' in a and 'SITE: fazendo agora: faixa' in a and a.count('PESADA') == 1, a)
 # o status.py guarda a bateria no estado da sessão
 sys.path.insert(0, L + '/tools'); import status as ST
 o = {}; ST.bateria(o)
