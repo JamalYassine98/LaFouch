@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | cérebro parte 4: a sobra que estuda (a conta) | work/stella/cerebro/cotas.py |
+| ESBOCO | cérebro: a escada que soma + não ser mente fechada + 2 casos na prova | work/stella/cerebro/escada.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/cerebro/prova/argus.json, work/stella/provas/prova_raciocinio.py |
 
 ## Fila
 

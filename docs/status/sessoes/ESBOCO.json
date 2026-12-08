@@ -1,8 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "cérebro parte 4: a sobra que estuda (a conta)",
+ "agora": "cérebro: a escada que soma + não ser mente fechada + 2 casos na prova",
  "arquivos": [
-  "work/stella/cerebro/cotas.py"
+  "work/stella/cerebro/escada.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/cerebro/prova/argus.json",
+  "work/stella/provas/prova_raciocinio.py"
  ],
  "ultimas": [
   {
