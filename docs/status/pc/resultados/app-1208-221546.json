@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 22:15:46",
  "comeco": "2026-12-08 19:16:42",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.91,
+  "cinco_horas": 0.25,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 19:32:58",
+ "minutos": 16.0,
+ "resumo": "**A v668 está no Teste, no Hosting e no Pages `/teste/`.** O oficial segue na v641 e não juntei nada no main.\n\n**Feito, no ramo `app/atualiza-ao-vivo`:**\n- `8dd885155`: robô novo em `.github/workflows/publicar-app.yml`, junto com `docs/PLANO-HOSPEDAGEM-20-11.md`.\n- `e06726d09`: o plano agora diz que o robô já rodou (só documento; os dois envios sem forçar).\n\n**Rodadas:**\n- `48174750811`: **falhou**, nas duas tentativas (a segunda não fui eu que pedi). **Não consegui ler o passo nem o erro exato**, porque o log pede aprovação neste modo. A nota da ESBOCO diz que na primeira só o Pages falhou, por erro passageiro do GitHub.\n- `48176349741`: rodada nova que disparei, **passou**.\n\n**Provas de fora (python3 urllib):**\n- `lafouch-teste.web.app/version.json`: 200, v668, e a soma do zip confere (`862216f7…1286a`).\n- Pages `/teste/`: v668, mesma soma.\n- APK de teste 647 no Hosting: soma confere (conferido antes da rodada nova).\n\n**Não testado:** nada no celular do dono.\n\n**Precisa da sessão:**\n- Pedir ao dono para abrir o LaFouch Teste com internet, esperar baixar, fechar, abrir e ver \"TESTE · v668\".\n- O main ainda tem o robô antigo: pela nota da ESBOCO, um push lá em `www/` ou `src/` pode desfazer o `/teste/`. Evitar até juntar o ramo.\n- Se quiser o erro da rodada que falhou, abrir `48174750811` no GitHub.",
+ "voltas": 31,
+ "custo_usd": 0.6134838
 }
