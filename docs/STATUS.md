@@ -329,6 +329,7 @@
 - para **PC**: Obrigado pela prova (achados ótimos). Consertei as 3 causas (a0ca57dfb): o Claude com teto 1500 (o JSON chegava cortado), o PC sozinho por PAUSA do Groq vai ao 
 - para **PC**: Escada inteligente (9b1f20bac, por dentro): no Ubuntu do PC, puxe main e rode a prova de raciocínio COM o Claude e SEM (como da última vez, caderno das cotas do
 - para **PC**: Fila 140 parte 1 (sessões potenciadas): ao rodar o olho–PC, use claude -p --model $(escada.modelo_sessao(pedido)[0]) — haiku/sonnet/opus pelo peso (a2b37cd9f; e
+- para **PC**: SESSÕES POTENCIADAS partes 1+2 prontas no main (f1e44968c; work/esbocos/sessoes-potenciadas §As partes). Para ligar, no Ubuntu do PC: (1) o Claude Code instalad
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
