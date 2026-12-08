@@ -221,6 +221,46 @@ RASCUNHOS = ('\n\nRASCUNHOS DE DOIS COLEGAS (podem estar ERRADOS — confira cad
              'Decida a resposta certa e responda no MESMO formato JSON pedido acima.')
 
 
+# (d) O ROTEADOR QUE APRENDE + A AUDITORIA POR AMOSTRA (dono 08/12: "e se o PC e o Groq concordam mas estão errados?"; "o degrau agora é
+# usar Groq + PC + Claude juntos, atualizando de acordo com a disponibilidade"): cada resposta diz o seu TIPO (pessoas, conta, tela, toque,
+# regra, andamento, outro). Uma AMOSTRA das que o par concordou vai ao Claude conferir (em segundo plano, só com os créditos do mês); o
+# placar por tipo mora no cérebro (stellaAprendizado/roteador). O tipo em que o par erra JUNTO (< 80% em 10+ conferências) passa a subir
+# SEMPRE para o Claude conferir — quando há créditos; sem eles, vale o par e a resposta diz a dúvida.
+AUDITA, MINIMO_AUDITADAS, ACERTO_MINIMO = 0.10, 10, 0.80
+SORTE = __import__('random').random
+_ARQ_ROT = None
+
+
+def _rot_arq():
+    import casa as _c
+    p = _ARQ_ROT or _c.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, 'roteador.jsonl')
+
+
+def placar(tipo=None):
+    """{tipo: (conferidas, acerto do par)} — da auditoria guardada no cérebro."""
+    import guarda
+    P = {}
+    for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
+        if isinstance(x, dict) and x.get('tipo'): n, ok = P.get(x['tipo'], (0, 0)); P[x['tipo']] = (n + 1, ok + bool(x.get('ok')))
+    P = {k: (n, ok / n) for k, (n, ok) in P.items()}
+    return P.get(tipo) if tipo else P
+
+
+def arriscado(tipo):
+    p = placar(tipo) if tipo else None
+    return bool(p and p[0] >= MINIMO_AUDITADAS and p[1] < ACERTO_MINIMO)
+
+
+def _audita(texto, j, rasc, aceita, prazo, compara, cima):
+    """o Claude confere uma resposta em que o par concordou; anota no placar do tipo se o par estava certo."""
+    import guarda
+    r = pensa(texto + RASCUNHOS % rasc, (), aceita=aceita, prazo=prazo, ordem=cima)
+    if not r['resposta']: return
+    ok = compara(j, r['resposta']) if compara else True
+    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
+    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+
+
 def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus')):
     import threading
     c = cfg(); D = {d['nome']: d for d in c['degraus']}; R, caminho = {}, []
@@ -238,12 +278,19 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
     for x in T: x.start()
     for x in T: x.join()
     serve = [n for n in baixo if n in R and (aceita is None or aceita(R[n]))]
+    rasc = '\n'.join('- %s: %s' % (n, json.dumps(R[n], ensure_ascii=False)[:600]) for n in baixo if n in R)
     if len(R) >= 2 and len(serve) == len(R) and (compara is None or compara(*[R[n] for n in baixo if n in R])):
-        n = serve[0]; return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)]}
+        n = serve[0]; tipo = R[n].get('tipo')
+        if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o par costuma errar JUNTO neste tipo: o Claude confere (se há créditos)
+            caminho.append('%s: concordaram, mas o tipo "%s" é arriscado — o Claude confere' % (' e '.join(serve), tipo))
+        else:
+            if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
+                import threading; threading.Thread(target=_audita, args=(texto, R[n], rasc, aceita, prazo, compara, cima), daemon=True).start()
+            return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)]}
     if len(R) == 1 and serve:   # só um pôde responder (o outro fora): vale como antes
         n = serve[0]; return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n]}
-    rasc = '\n'.join('- %s: %s' % (n, json.dumps(R[n], ensure_ascii=False)[:600]) for n in baixo if n in R)
-    caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
+    if not caminho or 'arriscado' not in caminho[-1]:
+        caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
     r = pensa(texto + (RASCUNHOS % rasc if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=cima)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
     melhor = max(R.items(), key=lambda kv: float(kv[1].get('certeza') or 0) if str(kv[1].get('certeza') or '').replace('.', '', 1).isdigit() else 0, default=None)

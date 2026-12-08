@@ -146,7 +146,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
          'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." '
          'O ANDAMENTO do trabalho (para quando ele perguntar "falta muito?", "o que estão fazendo?"): %s. '
-         'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa): '
+         'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
+         'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '
+         'andamento · outro), por exemplo: '
          '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',

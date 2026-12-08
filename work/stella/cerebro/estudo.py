@@ -163,7 +163,8 @@ def estuda(fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, ro
 #   · ela respondeu A MESMA COISA duas vezes seguidas (o dono repetiu porque não foi entendido) .. difícil · prioridade 1
 #   · ela disse que NÃO SABE / não tem os dados ..................................................... médio · prioridade 2
 # Cada caso entra uma vez só (o id do caso vai no 'de'); a área é o robô que respondeu.
-NAO_SEI = ('não sei', 'nao sei', 'não possuo', 'nao possuo', 'não tenho dados', 'não consigo', 'não encontrei')
+NAO_SEI = ('não sei', 'nao sei', 'não possuo', 'nao possuo', 'não tenho dados', 'não consigo', 'não encontrei', 'não tenho certeza',
+           'nao tenho certeza', 'no estoy seguro', 'no sé')   # (g) a dúvida dita ao dono também vira estudo
 
 
 def _norma(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
