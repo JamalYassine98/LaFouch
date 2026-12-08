@@ -57,7 +57,7 @@
     P.msgs.push({de: f, q, tx: t, f, h: hora()}); P.ult = f; r.querySelector('img').src = IMG(f); ult.innerHTML = '';
     if (c.classList.contains('aberta')) { P.desenha(); return; }
     r.classList.add('nova');
-    a.innerHTML = '<img alt="" src="' + IMG(f) + '"><p><small>' + esc(q) + ' · agora</small>' + esc(t) + '</p>'; a.classList.add('on');
+    a.innerHTML = '<p><small>' + esc(q) + ' · agora</small>' + esc(t) + '</p>'; a.classList.add('on');
     clearTimeout(P._t); P._t = setTimeout(() => a.classList.remove('on'), 2800);
   };
   // segurar o rosto: a caixa do chat aparece embaixo e o que você fala entra nela; soltar envia

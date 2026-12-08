@@ -7,9 +7,11 @@
 #pxRosto.nova i{display:block}
 #pxRosto.ouve{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-fg) 45%,transparent),0 0 24px var(--accent-fg)}
 #pxRosto[hidden]{display:none}
-#pxAviso{position:fixed;left:16px;right:16px;z-index:9990;display:flex;gap:8px;align-items:flex-start;padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);transform:translateY(-140%);opacity:0;transition:transform .25s ease,opacity .25s ease}
+/* o aviso NÃO tem rosto próprio (dono 08/12: "dois ícones do Titan ao mesmo tempo"): é a fala que SAI do rosto do topo —
+   a pontinha aponta para ele e o balão cresce dali; um rosto só na tela */
+#pxAviso{position:fixed;left:16px;right:16px;z-index:9990;padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--accent-fg);box-shadow:0 8px 24px rgba(0,0,0,.45);transform-origin:22px -8px;transform:scale(.4);opacity:0;transition:transform .25s ease,opacity .25s ease}
 #pxAviso.on{transform:none;opacity:1}
-#pxAviso img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+#pxAviso::before{content:"";position:absolute;left:15px;top:-7px;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--accent-fg);border-top:1px solid var(--accent-fg);transform:rotate(45deg)}
 #pxAviso p{margin:0;font-size:15px;line-height:1.4;color:var(--fg)} #pxAviso small{display:block;font-size:12px;color:var(--mute)}
 .pxFichas{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
 .pxFichas button{flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 4px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--fg);font-size:14px}
