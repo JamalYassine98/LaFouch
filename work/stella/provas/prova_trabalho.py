@@ -24,6 +24,11 @@ import os, sys, json, subprocess, time
 a = sys.argv[1:]; json.dump({'args': a, 'chave': 'ANTHROPIC_API_KEY' in os.environ, 'reserva': 'ANTHROPIC_RESERVA_API_KEY' in os.environ,
                              'lf_git': os.environ.get('LF_GIT'), 'cwd': os.getcwd()}, open(%r, 'w'))
 if 'DEMORA' in a[1]: time.sleep(30)
+if 'LIMITE' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano da semana no limite (só o login; com a chave, segue)
+    open('meio.txt', 'w').write('metade feita pelo plano\\n')
+    print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'none'}))
+    print(json.dumps({'type': 'result', 'is_error': True, 'result': 'Claude AI usage limit reached|1765300000', 'num_turns': 2, 'total_cost_usd': 0.02})); sys.exit(1)
+if 'CONTINUA' in a[1] and not os.path.exists('meio.txt'): sys.exit(3)   # a continuação tem de achar o que o plano já fez
 open('feito.txt', 'w').write('o olho fez\\n'); subprocess.run(['git', 'add', '-A']); subprocess.run(['git', '-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-qm', 'feito'])
 print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'ANTHROPIC_API_KEY' if 'ANTHROPIC_API_KEY' in os.environ else 'none'}))
 print(json.dumps({'type': 'result', 'is_error': False, 'result': 'Contei 12 telas. Prova: nenhuma.', 'num_turns': 3, 'total_cost_usd': 0.01}))
@@ -80,20 +85,28 @@ p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ideias-1208-100400.jso
 os.environ.pop('STELLA_CLAUDE', None); _w, _a = T.shutil.which, T.os.access; T.shutil.which = lambda x: None; T.os.access = lambda *x: False; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which, T.os.access = _w, _a
 r = T.resultado(RAIZ, p6)
 caso('sem o Claude Code no Ubuntu: o ramo diz "erro" e o que falta (nada fica mudo)', r and r['estado'] == 'erro' and 'não está instalado' in r.get('motivo', ''), r)
-# 7 · os créditos de API (dono 08/12): até o dia 11 o olho trabalha pelos créditos do mês, com o teto do dia que se ajusta; depois, o plano
+# 7 · PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (dono 08/12 18:5x: "o certo é ele usar o plano de uso primeiro E DEPOIS os créditos")
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
-T.GASTOS = os.path.join(B, 'gasto.jsonl')
+T.GASTOS = os.path.join(B, 'gasto.jsonl'); T.PLANO_CHEIO = os.path.join(B, 'plano-cheio.txt')
 _tt = T.teto_hoje; T.teto_hoje = lambda agora=None: 25.0
-pede('app-1208-100500', papel='APP', tarefa='conta as telas'); espera('app-1208-100500')
-E = json.load(open(ESPIA)); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'app-1208-100500.json')))))
-caso('com crédito e abaixo do teto: o olho trabalha pelos CRÉDITOS (a chave vai ao claude) e o resultado diz "api"', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
-caso('o resultado guarda a FONTE DA CHAVE que o próprio Claude Code disse (a prova de que não usou o plano)', r and r.get('fonte_chave') == 'ANTHROPIC_API_KEY', r and r.get('fonte_chave'))
-caso('o custo do trabalho é anotado (no diário de hoje e no caderno das cotas)', abs(T.gasto_hoje(T.GASTOS) - 0.01) < 1e-9 and abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, (T.gasto_hoje(T.GASTOS), C.le(cotas.periodo('claude_mes_usd'))))
-T.teto_hoje = lambda agora=None: 0.005   # passou do teto de hoje → o plano
-pede('site-1208-100600', papel='SITE', tarefa='conta as telas'); espera('site-1208-100600')
-E = json.load(open(ESPIA)); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'site-1208-100600.json')))))
-caso('passou do teto de hoje: volta ao LOGIN DO PLANO (a chave não vai ao claude)', not E['chave'] and r and r.get('conta') == 'plano', (E['chave'], r and r.get('conta')))
+def roda(pid, papel, tarefa):
+    pede(pid, papel=papel, tarefa=tarefa); espera(pid)
+    return json.load(open(ESPIA)), T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, pid + '.json')))))
+E, r = roda('app-1208-100500', 'APP', 'conta as telas')
+caso('com créditos sobrando, o olho começa pelo LOGIN DO PLANO (a chave não vai ao claude)', not E['chave'] and r and r.get('conta') == 'plano' and r.get('fonte_chave') == 'none', (E['chave'], r and r.get('conta')))
+caso('pelo plano, nada é anotado como gasto dos créditos', T.gasto_hoje(T.GASTOS) == 0)
+E, r = roda('nuvem-1208-100550', 'NUVEM', 'LIMITE CONTINUA: conta as regras')
+caso('o plano bateu no limite NO MEIO: o MESMO trabalho segue pelos CRÉDITOS, na mesma pasta (achou o que o plano fez)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api' and r.get('do_plano'), r)
+caso('a continuação sabe que é continuação (o pedido diz para conferir o que já foi feito)', 'CONTINUAÇÃO' in E['args'][1])
+caso('o resultado guarda a FONTE DA CHAVE que o próprio Claude Code disse (os créditos)', r and r.get('fonte_chave') == 'ANTHROPIC_API_KEY', r and r.get('fonte_chave'))
+caso('o custo dos créditos é anotado (no diário de hoje e no caderno das cotas)', abs(T.gasto_hoje(T.GASTOS) - 0.01) < 1e-9 and abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, (T.gasto_hoje(T.GASTOS), C.le(cotas.periodo('claude_mes_usd'))))
+E, r = roda('site-1208-100600', 'SITE', 'conta as telas')
+caso('com o plano no limite (menos de 1 h): o próximo já começa pelos créditos', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
+caso('passada 1 h, o plano é tentado de novo', T.conta(time.time() + T.PLANO_DESCANSA + 5) == 'plano')
+T.teto_hoje = lambda agora=None: 0.005; os.remove(T.PLANO_CHEIO)   # passou do teto de hoje e o plano também acaba
+E, r = roda('ideias-1208-100650', 'IDEIAS', 'LIMITE: pesquisa')
+caso('plano no limite E créditos de hoje acabados: para com o motivo (nunca gasta além do teto)', not E['chave'] and r and r['estado'] == 'erro' and 'limite' in r.get('motivo', ''), r)
 T.teto_hoje = _tt
 caso('o teto do dia = o que sobra ÷ os dias até o dia 11 (hoje 08/12 com 100 = 25; dia 12 = 0)', abs(T.teto_hoje(time.mktime(time.strptime('2026-12-08 18:00', '%Y-%m-%d %H:%M'))) - (100 - 0.01) / 4) < 0.01 and T.teto_hoje(time.mktime(time.strptime('2026-12-12 08:00', '%Y-%m-%d %H:%M'))) == 0)
 for pid in list(T._RODANDO): T.para(pid)

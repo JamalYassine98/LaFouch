@@ -21,12 +21,16 @@ NUNCA = ['Bash(git push:*)', 'Bash(gh:*)', 'Bash(firebase:*)', 'Bash(gcloud:*)',
 SEM_CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
-# OS CRÉDITOS DE API (dono 08/12: "sim, mas com calma, que eu quero ver os progressos" · "temos até o dia 11 à noite para usar os 100
-# dólares"): até CREDITO_ATE o olho–PC trabalha pelos CRÉDITOS DO MÊS (a chave do plano, o bolso 'mes' do caderno das cotas) e o plano
-# da semana descansa; o TETO DO DIA se ajusta sozinho = o que sobra ÷ os dias que faltam (calma, mas sem desperdiçar). Passou do teto
-# de hoje, acabou o crédito ou passou a data → volta ao login do plano. Cada trabalho anota o custo (no caderno e no resultado).
+# DE ONDE O OLHO TRABALHA (dono 08/12 18:5x: "o certo é ele usar o plano de uso primeiro E DEPOIS os créditos" — as sessões SÃO os
+# olhos do Argus): PRIMEIRO O LOGIN DO PLANO; quando o plano bate no limite (o Claude Code diz), o MESMO trabalho continua na mesma
+# pasta pelos CRÉDITOS DE API (a chave), e os próximos vão direto aos créditos por PLANO_DESCANSA; depois o plano é tentado de novo.
+# Os créditos têm o TETO DO DIA = o que sobra ÷ os dias que faltam até CREDITO_ATE ("com calma, que eu quero ver os progressos");
+# passou do teto, acabou ou passou a data → sem créditos, o trabalho para com o motivo. Cada trabalho anota o custo (caderno + resultado).
 CREDITO_ATE = '2026-12-11 23:59'
 GASTOS = os.path.join(SESSOES, 'gasto-api.jsonl')
+PLANO_CHEIO = os.path.join(SESSOES, 'plano-cheio.txt')   # quando o plano bateu no limite (hora)
+PLANO_DESCANSA = 3600   # s: depois de bater no limite, por quanto tempo os novos trabalhos vão direto aos créditos
+_LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|out of (extra )?usage|weekly limit|limite de uso", re.I)
 
 
 def _cotas():
@@ -53,10 +57,29 @@ def teto_hoje(agora=None):
     return sobra / max(1, dias)
 
 
-def conta(agora=None, arq=None):
-    """de onde o olho–PC trabalha agora: 'api' (os créditos do mês, com a chave) ou 'plano' (o login da semana)."""
-    chave = os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
-    return 'api' if chave and gasto_hoje(arq) < teto_hoje(agora) else 'plano'
+def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
+
+
+def creditos(agora=None, arq=None):
+    """os créditos de API podem pagar um trabalho agora? (há chave e o gasto de hoje está abaixo do teto do dia)"""
+    return bool(_chave()) and gasto_hoje(arq) < teto_hoje(agora)
+
+
+def plano_cheio(agora=None, arq=None):
+    """o plano bateu no limite há menos de PLANO_DESCANSA?"""
+    try: t = float(open(arq or PLANO_CHEIO).read().strip())
+    except (OSError, ValueError): return False
+    return (agora or time.time()) - t < PLANO_DESCANSA
+
+
+def conta(agora=None, arq=None, cheio=None):
+    """de onde o olho–PC começa agora: 'plano' (o login da semana) primeiro; 'api' (os créditos) só com o plano no limite."""
+    return 'api' if plano_cheio(agora, cheio) and creditos(agora, arq) else 'plano'
+
+
+def bateu_limite(j, saida=''):
+    """o Claude Code parou porque o PLANO bateu no limite? (o resultado com erro, ou a saída, diz "usage limit…")"""
+    return bool((j.get('is_error') or not j) and _LIMITE.search(str(j.get('result') or '') + ' ' + (saida or '')[-3000:]))
 _RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'info', 'pasta', 't', 'log'} (a ponte recarrega o código: o dicionário fica)
 
 
@@ -174,19 +197,25 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
         _conta(pasta, p, info); return 'erro'
-    m = modelo(p); qual = conta(); info.update(modelo=m, estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
+    info.update(modelo=modelo(p)); _lanca(pasta, p, info, conta(), claude, pasta_sessoes)
+    _conta(pasta, p, info); return 'rodando'
+
+
+def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
+    """roda o `claude -p` do pedido na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
+    info.update(estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
     env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão
-    if qual == 'api': env['ANTHROPIC_API_KEY'] = os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')   # os créditos do mês (dono 08/12)
+    if qual == 'api': env['ANTHROPIC_API_KEY'] = _chave()   # os créditos (só depois do plano)
     env.update({'STELLA_' + k: os.environ[k] for k in SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
-    log = open(os.path.join(pasta_sessoes, p['id'] + '.saida'), 'w', encoding='utf-8')
-    # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource) — a prova de que o olho usou os créditos da
-    # API e não o plano da semana (dono 08/12: "testar se o Argus também usa o plano de uso semanal com os olhos dele"); a última, o resultado
-    pr = subprocess.Popen([claude, '-p', instrucao(p), '--model', m, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
+    log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')
+    # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource: 'none' = o plano); a última, o resultado
+    tarefa = instrucao(p) if not info.get('do_plano') else (instrucao(p) + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
+             'no meio; o que já foi feito está nesta pasta — confira com git status/git diff e continue de onde parou.)')
+    pr = subprocess.Popen([claude, '-p', tarefa, '--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
                            '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
                           cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-    _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': time.time(), 'log': log, 'p': p}
-    _conta(pasta, p, info); return 'rodando'
+    _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'claude': claude, 'sessoes': pasta_sessoes}
 
 
 def _fecha(pid, estado=None, motivo=None):
@@ -203,6 +232,13 @@ def _fecha(pid, estado=None, motivo=None):
         except ValueError: j = {}
     info['fonte_chave'] = ini.get('apiKeySource') or '?'   # 'ANTHROPIC_API_KEY' = os créditos da API · 'none' = o login do plano
     rc = e['proc'].poll()
+    if not estado and info.get('conta') == 'plano' and bateu_limite(j, saida):   # o PLANO acabou: o mesmo trabalho segue pelos créditos
+        os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); open(PLANO_CHEIO, 'w').write(str(time.time()))
+        if creditos():
+            info.update(do_plano={'fim': _agora(), 'voltas': j.get('num_turns'), 'resumo': str(j.get('result') or '')[:300]})
+            _lanca(e['pasta'], e['p'], info, 'api', e.get('claude') or 'claude', e.get('sessoes') or SESSOES)
+            _conta(e['pasta'], e['p'], info, saida); return 'rodando'
+        motivo = motivo or 'o plano da semana bateu no limite e os créditos de hoje acabaram (ou passou a data) — continua quando o plano voltar'
     custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
                 minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],

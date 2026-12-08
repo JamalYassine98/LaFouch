@@ -77,3 +77,9 @@ Um pedido por vez por papel; papéis diferentes ao mesmo tempo (o PC aguenta; a 
 ## O MODELO DE CADA TRABALHO (08/12, a escada inteligente — dono: "o Claude mesmo precisa alternar entre Haiku, Sonnet e Opus")
 O plantão roda o olho–PC com `claude -p --model <m>`, m = escada.modelo_sessao(pedido): mexer em código (implementar, consertar, escrever) = opus · investigar, comparar, "por que" = sonnet · ler, contar, listar, resumir = haiku. O limite da semana do plano pesa pelo modelo: o simples não gasta o Opus. O pedido (docs/status/pc/<id>.json) pode trazer "modelo" escrito pela sessão-nuvem; sem ele, vale a escolha da escada.
 
+
+## De onde o olho trabalha (dono 08/12 18:5x — "as sessões serão os olhos do ARGUS de todos modos, é só você concretizar isso agora")
+PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS: o olho–PC começa sempre pelo login do plano; se o Claude Code diz que o plano bateu no limite, o
+MESMO trabalho continua na mesma pasta pela chave dos créditos (o pedido diz "continuação"), e os próximos vão direto aos créditos por 1 h;
+depois o plano é tentado de novo. Créditos com o teto do dia (sobra ÷ dias até 11/12); sem plano e sem créditos → para com o motivo.
+Código: central/trabalho.py (conta · creditos · plano_cheio · bateu_limite · _lanca). Prova: prova_trabalho 29/29.
