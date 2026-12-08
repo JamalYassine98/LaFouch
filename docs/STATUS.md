@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| NUVEM | Casa da Stella: backup, casa por dentro, cerebro para lafouch-stella, lista do passo 6 | work/stella/cerebro/guarda.py, work/stella/cerebro/cotas.py, work/stella/casa.py |
+| NUVEM | Hosting: CORS + pacote do canal.js no hosting-montar | firebase.json, tools/hosting-montar.py, docs/PLANO-HOSPEDAGEM-20-11.md |
 
 ## Fila
 

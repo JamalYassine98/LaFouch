@@ -1,10 +1,10 @@
 {
  "nome": "NUVEM",
- "agora": "Casa da Stella: backup, casa por dentro, cerebro para lafouch-stella, lista do passo 6",
+ "agora": "Hosting: CORS + pacote do canal.js no hosting-montar",
  "arquivos": [
-  "work/stella/cerebro/guarda.py",
-  "work/stella/cerebro/cotas.py",
-  "work/stella/casa.py"
+  "firebase.json",
+  "tools/hosting-montar.py",
+  "docs/PLANO-HOSPEDAGEM-20-11.md"
  ],
  "ultimas": [
   {
@@ -48,5 +48,5 @@
    "r": "mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14"
   }
  ],
- "leu": 1796711998.1403992
+ "leu": 1796713634.1877573
 }
