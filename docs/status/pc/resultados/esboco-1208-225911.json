@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 22:59:11",
  "comeco": "2026-12-08 19:59:29",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.8,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.93,
+  "cinco_horas": 0.43,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 20:22:55",
+ "minutos": 23.3,
+ "resumo": "O esboço montável da Fila 144 está pronto e commitado no ramo (dd6d45aa5). A prova passa 23/23 no simulador; nada foi visto ainda no celular do dono.\n\n**O que mudou no app (só no patch):** cada sessão da mesa ganha o seu cômodo, que é o mesmo app aberto escondido. As ordens das sessões (aba, view, toca, rola, digita, coleta) vão para o cômodo de quem mandou, e a tela do dono não mexe. A câmera mostra o cômodo ao vivo, e tocar nela abre a visita. A ordem nova `chama` vira o aviso do topo \"Senhor, venha ver: Ajustes › Sincronização · Ir ›\". O `‹` devolve o dono a onde ele estava. O app de hoje dizia \"‹ Inventário\", não \"‹ PEÇAS\" como no esboço da ideia, porque esse é o nome real da tela. Saem o vídeo do PC (`video.js`), a foto \"aqui\" das sessões e a câmera flutuante. No total o código fica cerca de 66 linhas menor.\n\n**Um erro achado e corrigido pela causa:** o navegador guarda uma história só para o app e os cômodos. O voltar de dentro do cômodo roubava o `‹` do dono, então o cômodo deixou de gravar passos nessa história.\n\n**Arquivos:** em `work/esbocos/reuniao-nova/`: `mudanca.patch` (patch inteiro sobre 0047d68df: escritório + esta parte), `arquivos/`, `fotos_montavel.py`, `esboco_montavel.jpg`, `comparador.json`, `gera_patch.py`, `ESBOCO.md` (cada diferença Hoje × Proposta explicada) e `NUVEM.md`. Fora dela: `work/stella/provas/prova_comodos.py` e a linha da Fila 144 em `docs/APP-MAPA.md`.\n\n**Provas:**\n- `prova_comodos.py`: 23/23 (inclui \"reduzir movimento\").\n- Memória com 3 cômodos: 6,0 → 18,6 MB, cerca de 4,2 MB por cômodo; depois de fechar a mesa, 11,0 MB.\n- O comparador e as fotos rodaram sem erro na página.\n\n**Para a NUVEM:** a `chama` não precisa de campo novo, a regra de hoje já aceita. Ficou só uma proposta opcional de limitar o tamanho dos campos, em `NUVEM.md`. Não mexi em `firestore.rules`.\n\n**Para o dono decidir:**\n- **A.** O chamado fica no topo até ele tocar (como está), ou some depois de um tempo?\n- **B.** A regra 18b muda: a sessão trabalha no cômodo, e a foto real só sai com o dono dentro dele, depois de ser chamado. Fica assim?\n- **C.** Sai o vídeo do PC. O Transmissor do lado do PC sai depois da implementação.\n- **D.** Até o laboratório existir, o cômodo só lê os dados: nada do que a sessão faz lá é guardado.\n\n**O próximo passo depende da mesa no celular dele:** medir a memória e conferir que o cômodo não pede biometria nem notificação. Depois, o \"implementar\" vai para a APP. Não rodei `tools/status.py`, como pedido.",
+ "voltas": 125,
+ "custo_usd": 8.5077064
 }
