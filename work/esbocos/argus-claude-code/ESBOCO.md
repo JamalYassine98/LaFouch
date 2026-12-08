@@ -23,6 +23,10 @@ o olho trabalha, devolve o resultado e fecha. Ninguém precisa ser acordado: o A
 - As PERMISSÕES de cada olho ficam escritas (o que pode rodar, onde pode escrever) — as mesmas regras de hoje: ESBOCO nunca mexe em src/,
   www/, functions/, firestore.rules; chaves nunca no projeto (regra 22); sem gasto sem o dono (regra 23); o oficial só com PUBLICAR.
 - Um olho por papel de cada vez; o dono para qualquer um pelo chat ("Esboço, para").
+- A TRAVA (dono 08/12: "se o PC tá ligado, apenas o Claude Code do PC trabalha"): PC ligado = SÓ os olhos do PC trabalham; as sessões
+  da nuvem (abertas pelo celular) só conversam e esperam. "Ligado" = o SINAL DE VIDA do PC que já existe (o escudinho). PC desligado =
+  a nuvem volta a trabalhar como hoje (o plano B, chamado à mão). Se o PC está ligado mas o Claude Code dele falha, o Argus avisa o dono
+  (não passa sozinho para a nuvem).
 
 ## As partes (cada uma com prova e o ok do dono)
 P1 · O DONO instala o Claude Code no PC e entra com a conta do plano (~10 min; o PC guia passo a passo). A pasta do projeto já está lá.
