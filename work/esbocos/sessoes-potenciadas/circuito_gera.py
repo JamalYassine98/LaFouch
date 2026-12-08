@@ -114,8 +114,8 @@ a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" str
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
 chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'os pedidos (as ordens)', 'o crachá (stellaPasse)', 'a presença: PC · nuvem', 'a digital (5 min)'), 15, fundo='#0c0814')
-chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA porta (a guarda)', 'as decisões do dono', 'casos e lições por ÁREA', '(as áreas não se misturam)', 'o caderno · o índice', 'as cotas do mês', 'cópia em cada máquina'), 15, fundo='#0c0814')
-chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a escada que soma:', 'o Groq e o PC juntos;', 'sem certeza → o Claude', 'o roteador que aprende', 'a auditoria por amostra', 'o estudo sozinho'), 15, fundo='#0c0814')
+chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA porta (a busca)', 'as decisões do dono', 'os 10 conhecimentos', 'casos e lições por ÁREA', '(as áreas não se misturam)', 'os resumos do dia', 'cópia em cada máquina'), 15, fundo='#0c0814')
+chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a escada que soma', '(sem o Claude: o mais forte)', 'CONSULTA antes de responder', 'vários passos, conferidos', 'o roteador · a auditoria', 'o estudo sozinho'), 15, fundo='#0c0814')
 
 silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · CONVERSAM PELA CENTRAL')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
