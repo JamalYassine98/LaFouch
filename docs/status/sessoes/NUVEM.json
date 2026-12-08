@@ -1,14 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "casa da Stella: placar, roteador e saude no cérebro (crachá do robô)",
- "arquivos": [
-  "firestore.rules",
-  "tools/regras-teste.py",
-  "firestore.stella.rules",
-  "work/stella/robos/argus/setor_nuvem/casa_vivo.mjs",
-  "docs/NUVEM-COMO-FUNCIONA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796740519.0283434,
+   "r": "casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram"
+  },
   {
    "t": 1796718651.502735,
    "r": "Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)"
@@ -44,10 +42,6 @@
   {
    "t": 1796622348.3865082,
    "r": "UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa."
-  },
-  {
-   "t": 1796612307.755445,
-   "r": "mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)"
   }
  ],
  "leu": 1796740209.8906448

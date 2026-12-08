@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | esboço da conferência inteligente do Argus (o selo) | work/esbocos/conferencia-inteligente |
-| NUVEM | casa da Stella: placar, roteador e saude no cérebro (crachá do robô) | firestore.rules, tools/regras-teste.py, firestore.stella.rules, work/stella/robos/argus/setor_nuvem/casa_vivo.mjs, docs/NUVEM-COMO-FUNCIONA.md |
 
 ## Fila
 
@@ -337,6 +336,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
 - 08/12 05:30 — NUVEM: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
 - 08/12 05:06 — NUVEM: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
@@ -361,4 +361,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
 - 07/12 01:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
 - 07/12 00:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba
-- 07/12 00:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
