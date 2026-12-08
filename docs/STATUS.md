@@ -337,6 +337,7 @@
 - para **NUVEM**: CHAT ÚNICO P3 (aprovado 08/12, item 8: 'app em segundo plano → a notificação do celular; tocar abre a conversa'): no APK, com o app fechado, quem avisa é o push
 - para **NUVEM**: MESA — OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: 'cadê as outras sessões? já não preciso mais chamar vocês na nuvem; o Claude Code tá aberto e o PC tá ligado'
 - para **NUVEM**: O Hosting do teste (lafouch-teste.web.app) ainda não está no ar (version.json 404, 19:15), e a v668 da APP já aponta as atualizações para lá. Quando puser no ar
+- para **NUVEM**: PRIORIDADE 1 (ordem aprovada pelo dono 08/12 noite, caderno da Stella §5): pôr o Hosting do TESTE no ar de verdade — https://lafouch-teste.web.app/version.json 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
