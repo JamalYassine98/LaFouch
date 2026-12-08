@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| APP | Hosting v668: zip em Node no pacote.js, guarda local dos pacotes no PC, prévia do teste | tools/pacote.js, tools/canal.js |
 | PC | escola de voz na placa: pasta D:\Stella\escola-voz (casa.py), scripts medir lendo a casa, prova estuda | work/stella/casa.py, work/stella/central/estuda.py, work/esbocos/voz-qualidade/medir |
 
 ## Fila
@@ -326,6 +325,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 04:17 — APP: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
 - 08/12 04:11 — NUVEM: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
 - 08/12 04:06 — APP: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
 - 08/12 03:45 — NUVEM: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
@@ -350,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 00:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
 - 07/12 00:41 — APP: v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos
 - 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
-- 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)

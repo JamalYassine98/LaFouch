@@ -1,11 +1,12 @@
 {
  "nome": "APP",
- "agora": "Hosting v668: zip em Node no pacote.js, guarda local dos pacotes no PC, prévia do teste",
- "arquivos": [
-  "tools/pacote.js",
-  "tools/canal.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796714262.5306044,
+   "r": "Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa"
+  },
   {
    "t": 1796713591.5020428,
    "r": "v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR"
@@ -41,10 +42,6 @@
   {
    "t": 1796609227.3979797,
    "r": "v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular"
-  },
-  {
-   "t": 1796609005.2666237,
-   "r": "v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular"
   }
  ],
  "leu": 1796714052.4326906
