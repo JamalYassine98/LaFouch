@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| PC | recados da ESBOCO: sessões potenciadas, claude -p pelo peso/plano, teto_reserva, credito_mes, escola es, prova ponta a ponta | work/stella/central/plantao.py |
 
 ## Fila
 
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:44 — ESBOCO: escada inteligente feita por dentro (9b1f20bac): rota de menor gasto, consulta só nos de baixo, subir sem recomeçar, conta por pergunta; prova 15/15; falta a prova no PC
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
@@ -361,7 +361,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 15:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
 - 07/12 13:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
 - 07/12 13:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
-- 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
 - 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
 - 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
 - 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
