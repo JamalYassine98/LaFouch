@@ -177,18 +177,27 @@ def _acertou(nome): _SAUDE.pop(nome, None)
 # B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
 # o PC (com visão, em casa) é a reserva quando a cota acaba ou a internet cai — e continua o primeiro para OLHAR fotos.
 PENSAR = ('Groq', 'PC')
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False):
+# OS DEGRAUS POR PERGUNTA (dono 08/12: "o Opus faz a programação e a lógica pesada; se pergunto algo simples — 'falta muito?' — o
+# Haiku ou até o Groq responde"): a CONVERSA começa no grátis (o Groq pensa, o PC é a reserva) e SÓ SOBE quando quem respondeu não tem
+# certeza — Haiku → Sonnet → Opus, pagos pelos CRÉDITOS DO MÊS do plano (cotas.bolso; sem plano ou sem créditos, são pulados sozinhos;
+# a reserva nunca na conversa). Quem fala com o dono continua sendo o robô; o degrau fica por baixo.
+CONVERSA = PENSAR + ('Haiku', 'Sonnet', 'Opus')
+RESERVA = ('PC',)   # o PC é a RESERVA da conversa: responde quando o Groq não pôde; na DÚVIDA do Groq, sobe-se para cima, nunca para o menor
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False, reserva=()):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
     cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Os degraus pagos gastam os créditos do mês
-    do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados."""
+    do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados. reserva = os degraus que só
+    respondem quando ninguém antes deu uma resposta legível (a dúvida de um degrau maior não desce para um menor)."""
     c = cfg(); caminho = []; ultima = None
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
         b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
-        if d.get('usd_mtok') and not b:
+        if d['nome'] in reserva and ultima:
+            caminho.append('%s: pulado (é a reserva; o %s já respondeu, só sem certeza — sobe)' % (d['nome'], ultima[1]))
+        elif d.get('usd_mtok') and not b:
             caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])

@@ -92,6 +92,19 @@ def _ficha(pergunta=''):
     return t
 
 
+def _andamento():
+    """O ANDAMENTO anotado (para o "falta muito?" ser respondido pelo degrau barato, sem acordar ninguém): o que cada sessão está
+    fazendo agora (docs/status/sessoes/*.json — o status.py escreve) e a última coisa que terminou. Sem os arquivos, nada."""
+    import json, glob
+    out = []
+    for f in sorted(glob.glob(os.path.join(casa.raiz(), 'docs', 'status', 'sessoes', '*.json'))):
+        try: s = json.load(open(f, encoding='utf-8'))
+        except Exception: continue
+        ult = (s.get('ultimas') or [{}])[0].get('r', '')
+        if s.get('agora') or ult: out.append('%s: %s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora']) if s.get('agora') else ('terminou por último: ' + ult[:140])))
+    return ' · '.join(out)[:1200]
+
+
 PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)
 
 
@@ -119,15 +132,24 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'verdade, ensinar. Se pedirem uma dessas, diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA '
          'invente o motivo (permissão, comando, acesso). Quando não sabe a CAUSA de um problema, responda "Não sei a causa, senhor." e '
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
-         'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
-         '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
-         'aparelho já sabe), {"resposta": "…", "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
+         'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." '
+         'O ANDAMENTO do trabalho (para quando ele perguntar "falta muito?", "o que estão fazendo?"): %s. '
+         'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa): '
+         '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
+         'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
-              h or '(começo da conversa)', (mensagem or '')[:500])
-    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
-                     ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
-    t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
-    a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
+              h or '(começo da conversa)', (mensagem or '')[:500], _andamento() or '(sem andamento anotado)')
+    minimo = escada.cfg()['certeza_minima']
+    def serve(j):   # uma resposta escrita E com certeza (sem o número = aceita, como antes); na dúvida, sobe um degrau
+        if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
+        try: return j.get('certeza') is None or float(j['certeza']) >= minimo
+        except (TypeError, ValueError): return True
+    r = escada.pensa(p, (), aceita=serve, prazo=PRAZO_CONVERSA,
+                     ordem=escada.CONVERSA if ate == escada.GRATIS else None, reserva=escada.RESERVA)   # 08/12: os degraus por pergunta (o grátis primeiro; sobe na dúvida)
+    # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
+    j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
+    t = j.get('resposta') if j and isinstance(j.get('resposta'), str) else None
+    a = j.get('acao') if j else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
                                       or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
     return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho']}

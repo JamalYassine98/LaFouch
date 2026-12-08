@@ -140,6 +140,24 @@ json.dump(c, open(escada.CFG_ARQ, 'w')); PERGUNTAS.clear(); S.do_POST = _conv
 r2 = pede_stella.conversa('oi', 'ajustes', [], [])
 S.do_POST = _srv_ant2; c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
 ok('conversa: no Groq vai o modelo de texto (gpt-oss), nunca o de visão', r2['degrau'] == 'Groq' and any('"model": "openai/gpt-oss-120b"' in p for p in PERGUNTAS) and not any('qwen3.8' in p for p in PERGUNTAS), str(r2))
+# OS DEGRAUS POR PERGUNTA (08/12): o grátis responde; sem certeza, sobe para os pagos do plano; sem créditos, fala o melhor que tem
+def _conv_duvida(self):
+    n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n)); PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
+    if self.path == '/v1/messages':
+        q = 'claude:' + corpo['model']; out = {'content': [{'type': 'text', 'text': json.dumps({'resposta': 'Etapa 67 de 274, senhor.', 'certeza': 0.95})}], 'usage': {'input_tokens': 1000, 'output_tokens': 50}}
+    else:
+        q = 'pc' if self.path == '/api/generate' else 'groq'; txt = json.dumps({'resposta': 'Acho que falta pouco.', 'certeza': 0.3})
+        out = {'response': txt} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
+    CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
+S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
+r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
+ok('degraus por pergunta: o Groq sem certeza (0,3) → sobe (o PC, menor, é só reserva: não é perguntado); o Haiku, pago pelos créditos do mês, responde', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and CHAMADAS == ['groq', 'claude:claude-haiku-5-5'], str(r3) + str(CHAMADAS))
+ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
+cotas.poe_plano('sem', 1, 10); CHAMADAS.clear()
+r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
+ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a melhor resposta que tem', r4['texto'] == 'Acho que falta pouco.' and CHAMADAS == ['groq'], str(r4) + str(CHAMADAS))
+ok('a reserva nunca é tocada na conversa', not any(k.endswith('-tocada') for k in CAD.pend), str(list(CAD.pend)))
+S.do_POST = _srv_ant2; cotas.poe_plano('max', 1, 10)
 GER = []
 class SG(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass

@@ -71,3 +71,12 @@ pelo crachá do cérebro) · o dono: o dia em que o Max renova, o teto da reserv
 + 08/12 (dono: "pode incluir"): a MEMÓRIA RÁPIDA do Claude entra na conta (escada.custo: escrita 1,25 × a entrada, leitura 0,1 ×) e a
 CONFERÊNCIA DO TITAN (cotas.semanal: uma pendência por semana "eu contei US$ Y; o Console mostra quanto?" · cotas.confere_real(real):
 diferença > 10% = aviso urgente para achar o motivo). prova_cotas 35/35, prova_cerebro 42/42. Falta ligar o semanal() no ciclo do PC.
+
+## FEITO — OS DEGRAUS POR PERGUNTA, parte 2 do cérebro novo (ESBOCO 08/12, dono "sim"; prova_cerebro 46/46, prova_plantao 124/124)
+escada.CONVERSA = Groq → PC → Haiku → Sonnet → Opus; o PC é RESERVA (escada.RESERVA: só responde quando o Groq não pôde — a dúvida do
+Groq sobe, nunca desce para o menor). pede_stella.conversa: a resposta vem SEMPRE com "certeza" (0–1); abaixo de certeza_minima (0,7)
+sobe um degrau; os pagos saem dos CRÉDITOS DO MÊS do plano (sem plano/sem créditos: pulados; a reserva nunca na conversa); ninguém com
+certeza = fala a melhor resposta que tem (o robô nunca fica mudo). A pergunta leva O ANDAMENTO anotado (docs/status/sessoes: o que cada
+sessão faz agora / terminou por último) — o "falta muito?" responde no degrau barato. Quem fala é o robô; o degrau fica por baixo.
+Falta: o PC rodar a prova de raciocínio com o cérebro de verdade (só fica se 12/12) · a NUVEM refazer a imagem do Argus da nuvem
+(o código novo + docs/status/sessoes na imagem, para o andamento) · ligar o plano de verdade no caderno (o dono: Max até 12/12 → Ultra).
