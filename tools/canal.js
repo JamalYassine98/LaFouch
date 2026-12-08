@@ -7,7 +7,7 @@
 //   raiz   = o pacote oficial aberto + www-<o>.zip + version.json oficial (zip + soma)   [antes da 1ª promoção: o www, sem zip/soma]
 //   /loja/ = a loja do repositório (o site da loja segue com o atualizador próprio dela, como antes)
 //   /teste/ = www-<t>.zip + version.json do teste (zip + soma)
-// Guarda: release "app-zips" do GitHub (gh); para o Argus, LF_GUARDA=<pasta> faz o mesmo numa pasta local.
+// Guarda: no PC, a pasta ~/LaFouch-pacotes (LF_GUARDA troca); no robô do GitHub, a release "app-zips" (gh).
 // FIREBASE HOSTING (08/12, docs/PLANO-HOSPEDAGEM-20-11.md): cada canal tem o SEU endereço (o mesmo de src/nucleo/canal.js, lido de lá)
 //   node tools/canal.js hosting <oficial|teste> <pasta>  → completa a pasta que o tools/hosting-montar.py monta (o www/ + o APK):
 //   www-<v>.zip guardado + version.json (zip + soma no endereço do canal); no teste também sessoes.json e os esboços da mesa.
@@ -28,8 +28,9 @@ const HOSTING = (() => {
 const REL = 'app-zips';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-canal-'));
 
-// --- a guarda dos pacotes (release do GitHub ou pasta local) ---
-const LOCAL = process.env.LF_GUARDA;
+// --- a guarda dos pacotes (08/12): no PC do dono, a pasta ~/LaFouch-pacotes (fora do projeto, como ~/LaFouch-apks; LF_GUARDA
+// troca a pasta); só no robô do GitHub (GITHUB_ACTIONS, a última publicação pelo Pages) a release "app-zips" ---
+const LOCAL = process.env.LF_GUARDA || (process.env.GITHUB_ACTIONS ? '' : path.join(os.homedir(), 'LaFouch-pacotes'));
 const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 let nomes = null;
 const G = {
