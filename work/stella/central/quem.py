@@ -40,11 +40,24 @@ def para_quem(m, todas):
     if isinstance(r, dict) and str(r.get('sessao', '')).upper() in set(NOMES) | set(OUTROS): return {str(r['sessao']).upper()}
     ch = chamados(m.get('texto', ''))
     if ch: return claude(ch)
-    for x in reversed(antes):   # o fio: a última mensagem do dono que chamou alguém
-        if x.get('de') != 'dono': continue
+    def chamou(x):   # quem esta mensagem do dono chamou (arrastando o balão ou pelo nome)
         r = x.get('responde') or {}
-        f = {str(r['sessao']).upper()} if isinstance(r, dict) and r.get('sessao') else chamados(x.get('texto', ''))
-        if f and f != set(NOMES): return claude(f)
+        return {str(r['sessao']).upper()} if isinstance(r, dict) and r.get('sessao') else chamados(x.get('texto', ''))
+    for i in range(len(antes) - 1, -1, -1):   # o fio: a última mensagem do dono que chamou alguém
+        x = antes[i]
+        if x.get('de') != 'dono': continue
+        f = chamou(x)
+        if f and f != set(NOMES):
+            f = claude(f)
+            # A CONVERSA VOLTA (dono 08/12 18:36, "Argus não falei com você, falei com o esboço"): uma pergunta de lado ("Argus, a
+            # ESBOCO está ocupada?") não rouba a conversa — se, depois de o chamado responder, fala uma sessão com quem o dono JÁ
+            # estava conversando antes (ele a chamou mais cedo), é com ela que ele segue. Quem só chega ou avisa no meio (nunca
+            # chamada antes) continua sem roubar o fio (07/12).
+            depois = [(y.get('sessao') or '').upper() for y in antes[i + 1:] if y.get('de') != 'dono']
+            ja = set().union(*[chamou(y) for y in antes[:i] if y.get('de') == 'dono'] or [set()]) - set(f)
+            resp = max([k for k, s_ in enumerate(depois) if s_ in f] or [-1])
+            volta = [s_ for s_ in depois[resp + 1:] if s_ in ja] if resp >= 0 else []
+            return {volta[-1]} if volta else f
         if f: break   # "todos" desfaz o fio
     # sem fio: a última voz da mesa; mesa sem voz nenhuma = o Argus (a recepção da mesa, aprovada 06/12 22:34)
     return {(voz[-1].get('sessao') or '').upper()} if voz else {'ARGUS'}

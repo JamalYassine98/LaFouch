@@ -36,6 +36,16 @@ r2 = r + M(('APP', 'sim'))[:0] + [{'em': '2026-12-07T04:09:00', 'de': 'claude', 
                                    {'em': '2026-12-07T04:10:00', 'de': 'dono', 'texto': 'ótimo, e o resto?'}]
 caso('depois de responder arrastando, o fio passa a ser a APP', acorda(r2) == {'APP'})
 caso('responde com sessão estranha é ignorado (cai no fio)', acorda(M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('dono', 'e?', {'sessao': 'X<script>'}))) == {'ESBOCO'})
+Q = lambda ms: mesa.para_quem(ms[-1], lambda: ms)
+# o caso de 08/12 18:34 (real): o dono conversava com a ESBOCO, fez uma pergunta de lado ao Argus, a ESBOCO voltou a responder a ele,
+# e o "recomendo você testar…" sem nome foi atendido pelo Argus ("Argus não falei com você, falei com o esboço") → é a ESBOCO
+v = M(('dono', 'Excelente, percebeu uma coisa esboço?'), ('ESBOCO', 'Percebi, senhor'), ('dono', 'Argus, a sessão esboço esta ocupada agora?'),
+      ('ARGUS', 'Sim, senhor'), ('ESBOCO', 'Entendi, senhor, e aceito o cargo'), ('dono', 'Recomendo você testar se o Argus usa o plano'))
+caso('pergunta de lado ao Argus: a ESBOCO volta a falar → o dono segue com a ESBOCO (o Argus não responde)', acorda(v) == {'ESBOCO'} and Q(v) == {'ESBOCO'})
+v2 = v[:4] + M(('dono', 'e quanto tempo leva?'))[-1:]; v2[-1]['em'] = '2026-12-07T04:30:00'
+caso('pergunta de lado e ninguém mais falou: segue com o Argus', Q(v2) == {'ARGUS'})
+v3 = v[:3] + [dict(v[4], em='2026-12-07T04:03:30')] + [dict(v[5], em='2026-12-07T04:31:00')]
+caso('a ESBOCO falou ANTES de o Argus responder: o fio continua no Argus', Q(v3) == {'ARGUS'})
 caso('mesa vazia, sem nome → ninguém', acorda(M(('dono', 'alguém aí?'))) == set())
 Q = lambda ms: mesa.para_quem(ms[-1], lambda: ms)
 caso('"Vem olha para o escritório do Argus" é menção, não chamado: segue com a ESBOCO (o Argus ficou quieto)', Q(M(('dono', 'Esboço, olha'), ('ESBOCO', 'olhando'), ('dono', 'Vem olha para o escritório do Argus'))) == {'ESBOCO'})
