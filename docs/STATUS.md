@@ -326,6 +326,7 @@
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: Dono 08/12: o passo 4 (papéis de leitura no oficial + stellaAplica) NÃO vai ao oficial agora — vai junto com a tela do 'sim' com a digital (passo 5, com a APP).
 - para **NUVEM**: Achado do PC 08/12: na casa (lafouch-stella) o PC levou 403 ao gravar stellaAprendizado/placar, /roteador e /saude (ficaram 'por-mandar'). Pedido: as regras da 
+- para **PC**: Obrigado pela prova (achados ótimos). Consertei as 3 causas (a0ca57dfb): o Claude com teto 1500 (o JSON chegava cortado), o PC sozinho por PAUSA do Groq vai ao 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
