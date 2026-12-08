@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| PC | prova de raciocínio (com e sem Claude, --grava) + escola de voz (eSpeak NG, speechbrain, livro es, estudos) | work/stella/provas/prova_raciocinio.py |
+| PC | recados da ESBOCO: sessões potenciadas, claude -p pelo peso/plano, teto_reserva, credito_mes, escola es, prova ponta a ponta | work/stella/central/plantao.py |
 
 ## Fila
 

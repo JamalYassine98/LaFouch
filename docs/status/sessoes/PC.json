@@ -1,8 +1,8 @@
 {
  "nome": "PC",
- "agora": "prova de raciocínio (com e sem Claude, --grava) + escola de voz (eSpeak NG, speechbrain, livro es, estudos)",
+ "agora": "recados da ESBOCO: sessões potenciadas, claude -p pelo peso/plano, teto_reserva, credito_mes, escola es, prova ponta a ponta",
  "arquivos": [
-  "work/stella/provas/prova_raciocinio.py"
+  "work/stella/central/plantao.py"
  ],
  "ultimas": [
   {
