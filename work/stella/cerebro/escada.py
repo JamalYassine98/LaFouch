@@ -6,8 +6,10 @@
 # Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
 # CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
-# As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY e ANTHROPIC_API_KEY; regra 22) — nunca no projeto. Os nomes dos modelos e
-# as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
+# As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY, ANTHROPIC_API_KEY e ANTHROPIC_RESERVA_API_KEY; regra 22) — nunca no projeto.
+# DUAS CONTAS ANTHROPIC (dono 08/12): a do PLANO (a conta pessoal, os créditos do mês do Max/Ultra) = ANTHROPIC_API_KEY; a da RESERVA (a
+# conta da loja, US$ 10 de emergência) = ANTHROPIC_RESERVA_API_KEY. A chave segue o BOLSO (chave_do_bolso): o dia a dia nunca alcança a reserva.
+# Os nomes dos modelos e as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
 # Prova: work/stella/provas/prova_cerebro.py
 import os, sys, json, time, base64, datetime, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cotas   # o caderno único das cotas (06/12 00:12)
@@ -24,7 +26,7 @@ PADRAO = {
     ],
     # preços por milhão de palavras-pedaço (entrada, saída), da tabela da Anthropic em 02/12/2026 (Haiku 5.5 até 100 mil pedaços)
     'certeza_minima': 0.7,
-    'vence': {'ANTHROPIC_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
+    'vence': {'ANTHROPIC_API_KEY': '2027-12-15', 'ANTHROPIC_RESERVA_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
 }
 
 
@@ -87,10 +89,17 @@ def conversa_qwen(texto):
     return '<|im_start|>user\n' + texto + '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
 
 
-def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
-    """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
-    chave = os.environ.get(d['chave']) if d.get('chave') else None
-    if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
+RESERVA_CHAVE = 'ANTHROPIC_RESERVA_API_KEY'
+def chave_do_bolso(d, b):
+    """o NOME da chave de um degrau: o pago que sai da reserva usa a chave da conta da reserva; o resto, a do degrau."""
+    return RESERVA_CHAVE if b == 'reserva' and d.get('usd_mtok') else d.get('chave')
+
+
+def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
+    """Uma pergunta a UM degrau (b = o bolso de onde sai, para o pago). Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
+    nome_chave = chave_do_bolso(d, b)
+    chave = os.environ.get(nome_chave) if nome_chave else None
+    if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
         if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)
             r = _post(d['url'] + '/api/generate', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
@@ -114,14 +123,14 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
             return ''.join(b.get('text', '') for b in r['content']), (u['input_tokens'], u['output_tokens'], u.get('cache_creation_input_tokens') or 0, u.get('cache_read_input_tokens') or 0)
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors='ignore')[:300]
-        if 'credit balance' in corpo.lower(): cotas.sem_credito(); raise Pula('sem crédito')
+        if 'credit balance' in corpo.lower(): cotas.sem_credito(b or 'mes'); raise Pula('sem crédito na conta d%s' % ('a reserva' if b == 'reserva' else 'o plano'))
         if e.code == 429 and d['tipo'] == 'openai':
             # O DIA × O MINUTO (PC 06/12 23:10: uma recusa por excesso no MINUTO fechava o Groq o DIA inteiro — o Argus ficou só com o PC
             # com 3 pedidos gastos). Só o limite do DIA fecha o dia; o do minuto espera o tempo que o próprio Groq pede e tenta de novo.
             if por_dia(corpo): cotas.fecha('groq'); raise Pula('a cota do %s acabou hoje' % d['nome'])
             espera = espera_429(e.headers, corpo)
             if not _de_novo and espera <= ESPERA_MAX_429:
-                time.sleep(espera); return _pergunta_degrau(d, texto, imagens, prazo, _de_novo=True)
+                time.sleep(espera); return _pergunta_degrau(d, texto, imagens, prazo, _de_novo=True, b=b)
             raise Pula('o %s pediu %d s de pausa (limite por minuto)' % (d['nome'], espera))
         raise Pula('o %s respondeu %d: %s' % (d['nome'], e.code, corpo[:120]))
     except (urllib.error.URLError, OSError, TimeoutError) as e: raise Pula('o %s não respondeu (%s)' % (d['nome'], getattr(e, 'reason', e)))
@@ -222,7 +231,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
             caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(max((_SAUDE.get(d['nome']) or {}).get('ate', 0), _saude_le().get(d['nome'], 0))))))
         else:
             try:
-                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso, b)
+                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b); _anota_gasto(d, uso, b)
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}

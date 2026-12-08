@@ -21,8 +21,8 @@ gcloud builds submit "$CTX" --tag "$IMG" --project "$P"
 # nunca do projeto nem da imagem. Liga só as que existem no cofre (sem ela, a escada pula aquele degrau); a conta stella-nuvem ganha a
 # leitura só daquele segredo. Os pagos (Anthropic) continuam só com o sim do dono: quem decide é a escada, pelas cotas (cerebro/cotas.py).
 SEGREDOS=""
-# no cofre as chaves têm o nome da Stella (dono 07/12 10:15); para o código continuam GROQ_API_KEY e ANTHROPIC_API_KEY
-for PAR in GROQ_API_KEY=stella-groq ANTHROPIC_API_KEY=stella-anthropic; do K=${PAR%%=*}; S=${PAR#*=}
+# no cofre as chaves têm o nome da Stella (dono 07/12 10:15); para o código continuam GROQ_API_KEY e ANTHROPIC_API_KEY (o plano, conta pessoal) + ANTHROPIC_RESERVA_API_KEY (a reserva, conta da loja — dono 08/12)
+for PAR in GROQ_API_KEY=stella-groq ANTHROPIC_API_KEY=stella-anthropic ANTHROPIC_RESERVA_API_KEY=stella-anthropic-reserva; do K=${PAR%%=*}; S=${PAR#*=}
   if gcloud secrets describe "$S" --project "$P" >/dev/null 2>&1; then
     gcloud secrets add-iam-policy-binding "$S" --project "$P" --member "serviceAccount:stella-nuvem@$P.iam.gserviceaccount.com" \
       --role roles/secretmanager.secretAccessor --condition=None -q >/dev/null

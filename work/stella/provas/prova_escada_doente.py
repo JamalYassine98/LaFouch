@@ -6,7 +6,7 @@ import escada, caderno
 T = []
 def ok(n, c, d=''): T.append(bool(c)); print(('ok    ' if c else 'FALHA ') + n + (' · ' + d if d else ''), flush=True)
 chamadas = []
-def falso(d, texto, imagens, prazo=None):
+def falso(d, texto, imagens, prazo=None, **k):
     chamadas.append(d['nome'])
     if d['nome'] == 'PC': return 'isto não é json', None
     return '{"resposta": "ok"}', None
@@ -27,11 +27,11 @@ ok('o Argus recebe do mapa aprovado o que fala da Reunião', 'Reunião' in b and
 ok('pergunta sem assunto não puxa o mapa', 'O QUE O DONO APROVOU' not in caderno.base('argus', 'oi'))
 # B1 (dono 06/12 20:52): o Groq PENSA a conversa, o PC é a reserva; para OLHAR fotos o PC continua primeiro
 escada._SAUDE.clear(); chamadas.clear()
-def bom(d, texto, imagens, prazo=None): chamadas.append(d['nome']); return '{"resposta": "%s"}' % d['nome'], None
+def bom(d, texto, imagens, prazo=None, **k): chamadas.append(d['nome']); return '{"resposta": "%s"}' % d['nome'], None
 escada._pergunta_degrau = bom
 r = escada.pensa('x', ordem=escada.PENSAR)
 ok('B1: a conversa vai primeiro ao Groq', chamadas == ['Groq'] and r['degrau'] == 'Groq', str(chamadas))
-def sem_cota(d, texto, imagens, prazo=None):
+def sem_cota(d, texto, imagens, prazo=None, **k):
     chamadas.append(d['nome'])
     if d['nome'] == 'Groq': raise escada.Pula('a cota do Groq acabou hoje')
     return '{"resposta": "do PC"}', None

@@ -209,13 +209,14 @@ def gastou_claude(usd, b, agora=None):
     if b: gastou('claude_%s_usd' % b, usd, agora)
 
 
-def sem_credito(agora=None):
-    """a Anthropic recusou por falta de saldo ('credit balance'): a conta inteira está vazia — os dois bolsos fecham até recarregar."""
-    fecha('claude_mes_usd', agora); fecha('claude_reserva_usd', agora)
+def sem_credito(b=None, agora=None):
+    """a Anthropic recusou por falta de saldo ('credit balance'). Cada bolso é uma CONTA própria (dono 08/12: o plano na conta pessoal,
+    a reserva na da loja): fecha só a conta que recusou ('mes' ou 'reserva'); sem dizer qual, as duas."""
+    for x in ((b,) if b else ('mes', 'reserva')): fecha('claude_%s_usd' % x, agora)
 
 
-def recarregou(agora=None):
-    abre('claude_mes_usd', agora); abre('claude_reserva_usd', agora)
+def recarregou(b=None, agora=None):
+    for x in ((b,) if b else ('mes', 'reserva')): abre('claude_%s_usd' % x, agora)
 
 
 # A CONFERÊNCIA DO TITAN (dono 08/12: "para não ter absurdos como 120 pela Stella e 30 reais"): uma vez por semana o Titan mostra ao dono

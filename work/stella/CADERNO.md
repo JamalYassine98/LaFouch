@@ -253,3 +253,5 @@ Vistos ao vivo em 05/12 11:24–11:43 (v653): (10) dentro da Stella não há com
 - Achados guardados: o mapa aponta 21 pastas de esboço · argus-sinal-destino.jpg É citado e argus-aro-banco é estudo de base — ficam ·
   39 arquivos com o endereço por extenso (/home/claude/lafouch) → casa.raiz() · separar os 103 resultados por robô (7 do Argus,
   1 do Semp, 49 sem robô certo) · a limpeza inteira vira caso do caderno.
+
+- 08/12 · DUAS CONTAS ANTHROPIC (dono): o PLANO fica na conta pessoal (Max agora, Ultra depois; créditos US$ 100 ligados à "Jamal's Individual Org" pessoal; chave stella-plano, vence 15/12/2027) = ANTHROPIC_API_KEY / cofre stella-anthropic. A RESERVA (US$ 10, emergência) fica na conta da loja = ANTHROPIC_RESERVA_API_KEY / cofre stella-anthropic-reserva (vence 03/12/2027). A chave segue o bolso (escada.chave_do_bolso); sem saldo fecha só a conta que recusou. Prova: provas/prova_duas_contas.py 7/7.
