@@ -3636,6 +3636,396 @@
      "afirma"
     ]
    ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.62 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_27023954.mp3",
+   "frase": "Está claro?",
+   "pedacos": [
+    [
+     "está claro",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.62 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27023953.mp3",
+   "frase": "A comida estava ruim.",
+   "pedacos": [
+    [
+     "a comida estava ruim",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.17 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_27846553.mp3",
+   "frase": "Você planejou visitá-los para lhes dar um presente?",
+   "pedacos": [
+    [
+     "voc planejou visitá los para lhes dar um presente",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.17 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27846444.mp3",
+   "frase": "Nomear pessoal estatutário fixo para o pessoal de destino previsto, listado no Anexo I.",
+   "pedacos": [
+    [
+     "nomear pessoal estatutário fixo para o pessoal de destino previsto listado no anexo i",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.12 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_38663846.mp3",
+   "frase": "Eu te amo mais que tudo nessa vida, sabia?",
+   "pedacos": [
+    [
+     "eu te amo mais que tudo nessa vida sabia",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.12 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_38663844.mp3",
+   "frase": "Como você vai pagar em espécie lhe darei um desconto.",
+   "pedacos": [
+    [
+     "como voc vai pagar em espécie lhe darei um desconto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_29834525.mp3",
+   "frase": "Se você tiver que sair, cuide de si mesmo?",
+   "pedacos": [
+    [
+     "se voc tiver que sair cuide de si mesmo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_29834523.mp3",
+   "frase": "De acordo com a receita, precisamos de mostarda.",
+   "pedacos": [
+    [
+     "de acordo com a receita precisamos de mostarda",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.71 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_27804417.mp3",
+   "frase": "Desde quando?",
+   "pedacos": [
+    [
+     "desde quando",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.71 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27804414.mp3",
+   "frase": "Infelizmente sim.",
+   "pedacos": [
+    [
+     "infelizmente sim",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.10 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_22196363.mp3",
+   "frase": "Você queria me ver?",
+   "pedacos": [
+    [
+     "voc queria me ver",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.10 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_22196370.mp3",
+   "frase": "Uma banda local tocando em um local local.",
+   "pedacos": [
+    [
+     "uma banda local tocando em um local local",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.95 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_24821112.mp3",
+   "frase": "Recebeu minha mensagem?",
+   "pedacos": [
+    [
+     "recebeu minha mensagem",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.95 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_24821113.mp3",
+   "frase": "Por esta questão não estar resolvida.",
+   "pedacos": [
+    [
+     "por esta quest o n o estar resolvida",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 4.05 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19691019.mp3",
+   "frase": "Essa mulher roubou minha bolsa!",
+   "pedacos": [
+    [
+     "essa mulher roubou minha bolsa",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 4.05 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19690794.mp3",
+   "frase": "Dois cães passam uns aos outros perto de um pouco de água.",
+   "pedacos": [
+    [
+     "dois c es passam uns aos outros perto de um pouco de água",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.94 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19475203.mp3",
+   "frase": "Não é meu dinheiro!",
+   "pedacos": [
+    [
+     "n o é meu dinheiro",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.94 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19475149.mp3",
+   "frase": "Um dos melhores jogadores do time.",
+   "pedacos": [
+    [
+     "um dos melhores jogadores do time",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27167965.mp3",
+   "frase": "Cinco!",
+   "pedacos": [
+    [
+     "cinco",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27167966.mp3",
+   "frase": "As experiências são o pai da sabedoria.",
+   "pedacos": [
+    [
+     "as experi ncias s o o pai da sabedoria",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.76 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27031483.mp3",
+   "frase": "Rápido!",
+   "pedacos": [
+    [
+     "rápido",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.76 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27031482.mp3",
+   "frase": "Preparar os relatórios dos programas que acompanham a proposta econômica do orçamento.",
+   "pedacos": [
+    [
+     "preparar os relatórios dos programas que acompanham a proposta econ mica do or amento",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.75 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_24972603.mp3",
+   "frase": "Os ratos levaram o maior susto!",
+   "pedacos": [
+    [
+     "os ratos levaram o maior susto",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.75 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_24971763.mp3",
+   "frase": "Vou dar uma olhada nos pedidos.",
+   "pedacos": [
+    [
+     "vou dar uma olhada nos pedidos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.48 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_20995943.mp3",
+   "frase": "Você é muito valioso!",
+   "pedacos": [
+    [
+     "voc é muito valioso",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.48 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20995951.mp3",
+   "frase": "E a infância é um jogo.",
+   "pedacos": [
+    [
+     "e a inf ncia é um jogo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27032803.mp3",
+   "frase": "Diga!",
+   "pedacos": [
+    [
+     "diga",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27032797.mp3",
+   "frase": "Todas as geadas de março são rochosas em maio.",
+   "pedacos": [
+    [
+     "todas as geadas de mar o s o rochosas em maio",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27032465.mp3",
+   "frase": "Nós vamos nos divertir!",
+   "pedacos": [
+    [
+     "nós vamos nos divertir",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27032336.mp3",
+   "frase": "Os mais preciosos são aqueles amigos que não conhecemos.",
+   "pedacos": [
+    [
+     "os mais preciosos s o aqueles amigos que n o conhecemos",
+     "afirma"
+    ]
+   ]
   }
  ]
 }
