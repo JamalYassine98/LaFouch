@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "bateria + fênix",
- "arquivos": [
-  "tools/bateria.py",
-  "work/esbocos/FENIX-ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796758334.4241643,
+   "r": "Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono."
+  },
   {
    "t": 1796757688.4921923,
    "r": "Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele)."
@@ -41,11 +42,15 @@
   {
    "t": 1796582628.6897657,
    "r": "inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo)."
-  },
-  {
-   "t": 1796580817.2792249,
-   "r": "voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus)."
   }
  ],
- "leu": 1796756888.9700358
+ "leu": 1796756888.9700358,
+ "bateria": {
+  "C": 279256,
+  "B": 131510,
+  "N": 11.1,
+  "passos": 236,
+  "renascer": true,
+  "em": 1796758334.4356112
+ }
 }
