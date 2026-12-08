@@ -157,6 +157,10 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
     ("como o engenheiro civil e o arquiteto com os planos"); o Argus e os olhos constroem por ela; o Argus gerente confere com as regras
     rígidas dele contra a MESMA planta (a conferência inteligente) e só dá o SELO se cumpriram — a planta aprovada = o gabarito do selo.
     Os 3 bugs do "Esboços na mesa" (v667: reinicia o app, não dá para sair, não era o planejado) nascem de carregar um app inteiro.
+  · **O ESBOÇO CHEGA COMO NO WHATSAPP (dono 08/12, quando a sessão for olho do Argus):** o olho manda a planta pelo CHAT ÚNICO — a
+    mensagem traz as fotos Retrato × Proposta e o vídeo curto ali mesmo (com o app fechado, a notificação); o dono abre, olha e RESPONDE
+    àquela mensagem (como o "responder" do WhatsApp: a resposta leva junto qual esboço era e vai direto para o olho que mandou) —
+    "Aprovado" / "ajusta X"; um toque e a sessão está chamada, sem copiar nada nem trocar de app.
   · Tudo isso condiz com a SUPER LIMPEZA (§10) — "mais uma vez tudo planejado".
 - **O ouvido real dos robôs:** o microfone (o da Reunião precisa de conserto) · sem gravações, só o aprendizado · a identidade diz
   QUEM fala, a entonação o que a pessoa QUER.
