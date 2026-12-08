@@ -318,7 +318,6 @@
 - para **ESBOCO\20261208-043819-NUVEM.md**: Casa da Stella · passo 2 FEITO (só na casa lafouch-stella): Firestore (southamerica-east1) com as regras do cérebro (firestore.stella.rules, geradas pelo tools/
 - para **ESBOCO\20261208-050545-NUVEM.md**: Casa da Stella · passo 3 FEITO e provado (main b229a142a + c2ec7a145): o cérebro (stellaAprendizado, stellaMemoria) e o livro das cotas moram na casa lafouch-st
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **NUVEM\20261208-075851-ESBOCO.md**: DONO 08/12 (regra A): o teto da reserva = o SALDO da conta da loja, lido pelo Argus no Console; o plano e o dia lidos no claude.ai. Pedido: liberar no firestore
 - para **PC\20261208-075236-ESBOCO.md**: DONO 08/12 AUTORIZOU: (1) instalar o eSpeak NG no Windows (o instalador oficial .msi do github.com/espeak-ng/espeak-ng/releases) e o speechbrain no python das v
 - para **PC\20261208-075854-ESBOCO.md**: DONO 08/12 (regra A): na leitura das páginas de cobrança (work/esbocos/argus-le-paginas, parte 3): o saldo da conta da loja no Console vira o teto_reserva (o Ti
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
