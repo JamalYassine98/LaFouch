@@ -33,7 +33,7 @@ PLANTAO = '[v]env/bin/python .*(plantao|central)/plantao[.]py$'   # o plantão n
 def wsl(comando, **kw):
     """roda um comando no Ubuntu, sem janela. As chaves de IA (guardadas só neste PC) passam para o Ubuntu só neste processo
     (WSLENV aqui dentro), sem mudar nada no Windows."""
-    env = dict(os.environ, WSLENV='GROQ_API_KEY/u:ANTHROPIC_API_KEY/u')
+    env = dict(os.environ, WSLENV='GROQ_API_KEY/u:ANTHROPIC_API_KEY/u:ANTHROPIC_RESERVA_API_KEY/u')
     return subprocess.Popen(['wsl.exe', '-d', 'Ubuntu', '--', 'bash', '-lc', comando], env=env, creationflags=SEM_JANELA, **kw)
 
 

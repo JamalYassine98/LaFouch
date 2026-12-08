@@ -5,6 +5,11 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 
 > Onde parei (troca de conta 29/11): `work/nuvem/CONTINUAR-AQUI.md`. Também: app Android com.lafouch.app.teste no lafouch-teste (`app-android-teste.yml`, segredo GOOGLE_SERVICES_JSON_TESTE).
 
+## Hosting do app (oficial e teste, 08/12)
+- `firebase.json` (só ele tem `hosting`): alvo `app` = lafouch-2f6bd.web.app (oficial) e lafouch-teste.web.app (teste). O `predeploy` roda
+  `tools/hosting-montar.py`, que monta `.hosting/` com o `www/` + o APK mais novo do canal + `apk/ultimo.json`; oficial só com `LF_HOSTING_OFICIAL=sim`.
+  Detalhes, cabeçalhos e comandos: docs/PLANO-HOSPEDAGEM-20-11.md (08/12).
+
 ## Projeto de TESTE lafouch-teste (Fase 3, liberada pelo dono 28/11 17:25)
 - Regras: `firestore.teste.rules` e `storage.teste.rules` são GERADAS por `python3 tools/regras-teste.py` a partir do `firestore.rules`
   (mesmas regras, dono do teste, + só a área `relatorios/` — o app de teste só cria; ninguém lê pelo celular). Nunca editar à mão;
@@ -37,7 +42,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
   `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
   o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h parada; ordem e resposta ninguém muda nem apaga.
-  `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono', a sessão de:'claude'; os dois leem;
+  `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono' (com `responde:{sessao da lista, em ≤ 40}` opcional — a conversa de grupo, 07/12), a sessão de:'claude'; os dois leem;
   só com a sala ligada; ninguém muda nem apaga.
   O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,
   os casos de sala do `teste_vivo.mjs` e `salas` fechada no retrato da loja.
@@ -90,7 +95,9 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   - `stellaEntrada`: o robô entrega; o dono lê.
   - `stellaPedidos`: o dono e as sessões pedem; o robô "para" lê e responde.
   - `stellaAvisos`: só o servidor escreve.
-  - `stellaAprendizado`: cada robô escreve a própria lição.
+  - O CÉREBRO DA STELLA (dono 07/12 04:47, "a Stella mora na nuvem"): `stellaAprendizado/{casos|licoes|estudo}` (estudo = a fila do estudo, 08/12) e `stellaMemoria/<robô>` (e `stellaMemoria/atas`, as atas da reunião, 07/12), cada um
+    `{robo (quem gravou por último), linhas (uma linha JSON por linha, ≤ 900 mil letras)}`; qualquer crachá da Stella lê e grava (um cérebro
+    só para os seis); o dono lê e apaga. Quem usa: work/stella/cerebro/guarda.py.
   - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde.
   - `stellaEstudos`: o resultado de cada estudo; só cria.
   - `stellaDigital`: fechada; as regras consultam por get().
@@ -147,17 +154,25 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   robôs: PC dele presente (`presenca/<robô>/pc/on`) → nada (o PC pega). PC ausente → pergunta ao livro das cotas se a mesa inteira cabe
   no mês; marca `stellaMesaNuvem/<código>-<robô>` (create: um trabalho só por sala E robô); escreve `salas/<c>/mensagens/<ROBÔ>-chegando`
   {de:'claude', sessao:'<ROBÔ>', texto:'', pensando:true, em} e liga o trabalho `stella-mesa` (us-central1, conta stella-nuvem) com
-  `[robô, código]` (sem prazo: o trabalho sai quando a sala acaba; a cota conta a 1ª hora ao ligar). Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
+  `[robô, código]` (sem prazo: o trabalho sai quando a sala acaba; a cota conta a 1ª hora ao ligar).
+  O ESCRITÓRIO (UMA Stella, 07/12): num pedido `conversa` (lugar sala|mesa) com o PC ausente, liga o mesmo trabalho com `[robô, 'escritorio']`
+  (central/lugar.no_escritorio → o MESMO atendimento do PC, ponte_stella.conversa → vigia.atende); a marca `stellaMesaNuvem/escritorio-<robô>`
+  (transação) vale 2 min depois da última conversa e o trabalho só sai depois de 3 min parado — um trabalho por robô e nenhuma conversa órfã;
+  quem PEGA o pedido primeiro (ponte_stella.pega, commit com a versão lida) atende: o PC e a nuvem nunca respondem o mesmo. Cota cheia →
+  o pedido volta 'falhou' com "<Robô> fora…". As chaves do Groq e da Anthropic (no cofre: stella-groq e stella-anthropic): o stella-mesa lê do COFRE do teste (sobe.sh liga só as que
+  existem; a conta stella-nuvem lê só aquele segredo). A imagem leva também docs/STATUS.md, docs/APP-MAPA.md e os caminhos (retratos/app/*.json). Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
   da sala, sessão = o nome dele) troca o <ROBÔ>-chegando pela 1ª fala. Os seis robôs também são sessões da sala (sala.js SESSOES).
   Lógica em `functions/stellamesa.js`; prova `teste-stellamesa.js`. Apagar coisa velha no teste: publicar-nuvem com o_que=apagar e o alvo
   escrito (funcao:/trabalho:/imagem:), só com o sim do dono.
-- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'credito' ou 'estado' (as páginas do
+- LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'ciclo-AAAA-MM-DD' (o ciclo do plano do Claude, 08/12) ou 'estado' (as páginas do
   work/stella/cerebro/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
   (menos na página 'estado', o tamanho de agora), e <cota>_fechado (sim/não). Só os crachás da Stella escrevem; o dono e os robôs leem;
-  ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês.
+  ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês. O PLANO DO MÊS (08/12): `stellaCotas/plano` = {plano:
+  sem|pro|max|ultra, dia: 1–31 (o dia em que renova), teto_reserva: US$ ≥ 0} — SÓ O DONO escreve (é dinheiro dele); os robôs leem.
 - PENDÊNCIAS DOS ROBÔS (06/12): `stellaPendencias/{id}` é o lugar único do que os robôs têm para o dono na Central: os avisos das cotas
   e os casos do gravador. Campos {robo, titulo ≤ 80, sub ≤ 200, grave, em = hora do servidor, e no caso: vezes, desde, ultimo, onde ≤ 120,
-  causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; o dono lê e apaga.
+  causa ≤ 500, quem}. O robô do crachá cria e substitui as suas; as do CÉREBRO (`cota-*`, `titan-confere|sobra|diferenca-*`, 08/12)
+  qualquer crachá escreve com o robô da TABELA (o Titan fala das finanças), sem trocar o robô de uma que já existe. O dono lê e apaga.
 - GRAVADOR DE BORDO (aprovado 06/12 00:32; só teste): `relatorios/` aceita também o app OFICIAL (canal 'oficial', a mesma conta anônima
   técnica; a nuvem da loja não é tocada). Campos: tipo erro|travada|sync, registro (texto ≤ 30000: o anel técnico dos últimos minutos),
   vezes = 1 ao criar. O crachá do Argus lê os relatórios (para montar os casos); o celular nunca lê. O mesmo caso na mesma hora soma `vezes` +1, só no documento do próprio aparelho (`allow update` só de vezes).

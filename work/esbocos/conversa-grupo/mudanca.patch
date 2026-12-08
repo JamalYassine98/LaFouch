@@ -1,0 +1,111 @@
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index b86c39179..7029460bf 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -24,7 +24,7 @@
+       '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
+       '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
+       '<div class="cvUlt" aria-live="polite"></div>' +
+-      '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
++      '<form class="tvCx"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
+       '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
+       '<button type="button" class="cvMic" aria-label="Falar em vez de escrever">' + CV_ICO(CV_MIC) + '</button></span>' +
+       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
+@@ -48,10 +48,17 @@
+         return i % 2 ? '<span class="cvCp"><code>' + esc(x.trim()) + '</code><button type="button" class="cvCpB" data-cp="' + esc(x.trim()) + '">Copiar</button></span>' : esc(x);
+       }).join('');
+     };
++    // ARRASTAR PARA RESPONDER (conversa de grupo, aprovada pelo dono 07/12 04:16 — "como no WhatsApp"): a citação = barra na cor de
++    // quem falou + o nome + a 1ª linha da mensagem; a mesma peça em cima da caixa (antes de enviar) e dentro do seu balão (depois)
++    var cita = function (r) {
++      if (!r) return '';
++      var x = api.msgs.filter(function (k) { return k.em === r.em && k.de !== 'dono'; })[0] || r, q = o.quem ? o.quem(x) : (x.sessao || '');
++      return '<span class="cvCita" data-em="' + esc(r.em || '') + '"><b>' + esc(q.split(' · ').pop() || '') + '</b>' + esc(String(x.texto || '').split('\n')[0]) + '</span>';
++    };
+     var fala = function (m) {
+-      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
++      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + cita(m.responde) + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
+       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
+-      return '<div class="cvL">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
++      return '<div class="cvL"' + (o.responde && m.em ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em)].filter(Boolean).join(' · ')) + '</small>' +
+         (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p></div>';
+     };
+@@ -100,7 +107,35 @@
+     pn.addEventListener('touchstart', function (e) { y0 = pn.querySelector('.tvLista').scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
+     pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
+     c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
+-    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; o.envia(t, api); };
++    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; var r = api.resp; api.responde(null); o.envia(t, api, r); };
++    api.resp = null;
++    api.responde = function (m) {   // m = a mensagem da sessão (null = desfaz); a faixa em cima da caixa mostra a quem vai
++      api.resp = m ? { sessao: m.sessao, em: m.em, texto: m.texto } : null;
++      var f = c.querySelector('.cvCitaCx'); f.hidden = !m; f.firstChild.outerHTML = m ? cita(api.resp) : '<span class="cvCita"></span>';
++      c.classList.toggle('cvCitando', !!m);   // a lista abre o lugar da faixa (ela nunca cobre a última mensagem)
++      if (m) { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} inp.focus(); }
++    };
++    c.querySelector('.cvCitaX').onclick = function () { api.responde(null); inp.focus(); };
++    // o gesto: arrastar o balão de uma sessão para a DIREITA (só na horizontal; na vertical a lista rola como sempre). Passou de 56 px
++    // = responde; o balão volta ao lugar com a curva única do app. Tocar numa citação rola até a mensagem citada.
++    if (o.responde) {
++      var g = null;
++      c.addEventListener('touchstart', function (e) { var b = e.target.closest && e.target.closest('.cvL[data-em]'); g = b ? { b: b, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, lado: null } : null; }, { passive: true });
++      c.addEventListener('touchmove', function (e) {
++        if (!g) return; var dx = e.touches[0].clientX - g.x, dy = e.touches[0].clientY - g.y;
++        if (g.lado === null && Math.abs(dx) + Math.abs(dy) > 8) g.lado = Math.abs(dx) > Math.abs(dy) && dx > 0;
++        if (!g.lado) return; g.dx = Math.max(0, Math.min(dx, 72)); g.b.style.transition = 'none'; g.b.style.transform = 'translateX(' + g.dx + 'px)'; g.b.classList.toggle('cvVai', g.dx >= 56);
++      }, { passive: true });
++      c.addEventListener('touchend', function () {
++        if (!g) return; var b = g.b, vai = g.lado && g.dx >= 56; g = null;
++        b.style.transition = ''; b.style.transform = ''; b.classList.remove('cvVai');
++        if (vai) api.responde(api.msgs.filter(function (k) { return k.em === b.dataset.em && k.de !== 'dono'; })[0] || null);
++      });
++      c.addEventListener('click', function (e) {
++        var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
++        var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: 'smooth' });
++      });
++    }
+     // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
+     // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
+     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
+diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+index 7f895f8c6..a3e47be14 100644
+--- a/src/nucleo/teste-ao-vivo.js
++++ b/src/nucleo/teste-ao-vivo.js
+@@ -329,9 +329,12 @@
+       rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+       fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
+       nomes: function () { return ['Claude', 'Argus', 'Esboço'].concat(TV_SESSOES); },
+-      envia: function (t) {
+-        var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
+-        tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
++      responde: true,   // arrastar o balão de uma sessão = responder a ela (conversa de grupo, 07/12 04:16)
++      envia: function (t, cv, r) {
++        var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, d = { de: 'dono', texto: t, em: m.em };
++        if (r) m.responde = d.responde = { sessao: r.sessao, em: r.em };   // a quem: a sessão daquela mensagem (tools/mesa.py para_quem)
++        TV_MSG.push(m); tvLista();
++        tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(d) })
+           .then(function () { delete m.indo; tvLista(); }, function () { delete m.indo; m.erro = 1; tvLista(); });
+       } });
+     if (typeof reuPip === 'function') reuPip();   // a Reunião é o único lugar que decide a doca (a conversa pode nascer depois do último desenho)
+diff --git a/www/style.css b/www/style.css
+index 07f715972..6d666dc37 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3303,6 +3303,16 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
+ .cvz .cvAnt summary::after{content:"⌄";color:var(--mute)}
+ .cvz .cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+ .cvz .cvUlt .tvB.eu{align-self:flex-end;pointer-events:auto}
++/* ARRASTAR PARA RESPONDER (conversa de grupo, 07/12 04:16): a citação — a mesma peça em cima da caixa e dentro do balão */
++.cvz .cvL[data-em]{transition:transform .25s var(--ease);touch-action:pan-y}
++.cvz .cvL.cvVai .tvB{border-color:var(--accent-fg)}
++.cvz .cvCita{display:block;min-width:0;padding:4px 8px 4px 8px;margin:0 0 4px;border-left:3px solid var(--accent-fg);border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.cvz .cvCita b{display:block;font-weight:600;color:var(--accent-fg)}
++.cvz .cvCitaCx{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:8px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
++.cvz .cvCitaCx[hidden]{display:none}
++.cvz.cvCitando .tvLista{padding-bottom:72px}
++.cvz .cvCitaCx .cvCita{flex:1;margin:4px 0}
++.cvz .cvCitaX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+ .cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
+ .cvz input{flex:1;min-width:0;min-height:48px;padding:0 48px 0 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+ .cvHist{position:absolute;left:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}

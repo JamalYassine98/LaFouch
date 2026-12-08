@@ -1,0 +1,162 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index 4d0de98a1..1a6484812 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -87,6 +87,7 @@
+     ['argfotos', 'Fotos do aviso'],
+     ['reuniao', 'Reunião'],
+     ['reucam', 'Câmera'],
++    ['reuatas', 'Reuniões'],
+     ['ajustes', 'Ajustes']
+   ];
+ 
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+index fb302635d..0a9da2361 100644
+--- a/src/97-reuniao-teste.js
++++ b/src/97-reuniao-teste.js
+@@ -8,6 +8,7 @@
+   var REU_CADEIRAS = [['ARGUS', 'Argus'], ['APP', 'APP'], ['ESBOCO', 'ESBOÇO'], ['NUVEM', 'NUVEM'], ['SITE', 'SITE'], ['PC', 'PC']];
+   var REU = { sala: null, lista: null, aberto: null };
+   var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
++  if (/#test/.test(location.hash)) window.__reuAtas = function (L) { REU.atas = L; render(); };   // as fotos do esboço (a nuvem traz as atas de verdade)
+   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
+   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
+   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama). As fotos e o ponteiro de cada um
+@@ -96,9 +97,32 @@
+     h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
+       return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
+     }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
++    // AS REUNIÕES ANTERIORES (dono 07/12: "o histórico de conversas da reunião está numa posição horrível"): um LUGAR (regra 16, linha
++    // com ›) — cada mesa com a ATA que a Stella escreveu; a conversa inteira só se o senhor quiser (⌄)
++    var nAt = (REU.atas || []).length;
++    h += '<div class="lbl">Reuniões</div><section class="nvLista"><button type="button" class="nvL" data-act="view" data-id="reuatas"><span class="nvTx"><b>Reuniões anteriores</b><small>' +
++      (nAt ? nAt + (nAt === 1 ? ' reunião' : ' reuniões') + ' · a ata de cada uma' : 'a ata de cada mesa fica aqui') + '</small></span><i aria-hidden="true">›</i></button></section>';
+     if (REU.sala) h += '<button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>';
+     vsDesenha(el, h);
+   }
++  // A ATA de cada mesa (escrita pela Stella quando a mesa fecha): {cod, em, min, titulo, decidido[{t, hora}], pendente[{quem, t}], feito[{quem, t}], msgs[]}
++  function reuAtaHtml(a) {
++    var d = a.em ? new Date(a.em) : null, quando = d ? ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + ' · ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) : '';
++    var lista = function (rot, L, fmt) { return L && L.length ? '<div class="reuAtaB"><b>' + rot + '</b><ul>' + L.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' : ''; };
++    return '<details class="cvAnt reuAta"><summary><span>' + esc(a.titulo || 'Reunião') + '</span><small>' + esc(quando + (a.min ? ' · ' + a.min + ' min' : '')) + '</small></summary>' +
++      lista('Decidido', a.decidido, function (x) { return esc(x.t) + (x.hora ? ' <small>' + esc(x.hora) + '</small>' : ''); }) +
++      lista('Pendente', a.pendente, function (x) { return '<i class="reuQuem">' + esc(x.quem) + '</i> ' + esc(x.t); }) +
++      lista('Feito', a.feito, function (x) { return '<i class="reuQuem">' + esc(x.quem) + '</i> ' + esc(x.t); }) +
++      (a.msgs && a.msgs.length ? '<details class="reuAtaConv"><summary><span>Ver a conversa inteira</span><small>' + a.msgs.length + ' mensagens</small></summary>' +
++        a.msgs.map(function (m) { return '<p class="reuAtaM"><b>' + esc(m.de === 'dono' ? 'Senhor' : (m.sessao === 'ARGUS' ? 'Argus' : 'Claude · ' + (m.sessao || ''))) + '</b> ' + esc(m.texto) + '</p>'; }).join('') + '</details>' : '') + '</details>';
++  }
++  function renderReuAtas() {
++    var el = $('v-reuatas');
++    if (!el || S.view !== 'reuatas') return;
++    var L = REU.atas || [];
++    el.innerHTML = '<div class="top"><div><h1>Reuniões</h1></div></div>' + (L.length ? '<section class="reuAtas">' + L.map(reuAtaHtml).join('') + '</section>'
++      : lfVazioHtml(ICO_D.reu, 'Nenhuma reunião ainda', 'Quando uma mesa fecha, a Stella escreve a ata dela aqui: o que foi decidido, o que ficou pendente e quem fez o quê.'));
++  }
+   // A VISITA (aprovada 06/12 19:41; substitui a câmera aberta de 05/12): a tela da pessoa na tela inteira (html.visita, emVisita);
+   // por cima só o que é do dono — o "‹ Reunião" da navegação (vira a pílula), a conversa redonda e a resposta dela em balão
+   function renderReuCam() {
+diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
+index c3fea0b91..79511212d 100644
+--- a/src/99-render-persistencia.js
++++ b/src/99-render-persistencia.js
+@@ -63,6 +63,7 @@
+     renderArgFotos();
+     renderReuniao();
+     renderReuCam();
++    renderReuAtas();
+     reuPip();
+     renderDash();
+     renderCaixa();
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index b86c39179..920f14cfc 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -24,7 +24,7 @@
+       '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
+       '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
+       '<div class="cvUlt" aria-live="polite"></div>' +
+-      '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
++      '<form class="tvCx"><span class="cvCampo' + (o.semHistorico ? ' semHist' : '') + '">' + (o.semHistorico ? '' : '<button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>') +
+       '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
+       '<button type="button" class="cvMic" aria-label="Falar em vez de escrever">' + CV_ICO(CV_MIC) + '</button></span>' +
+       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
+@@ -86,7 +86,8 @@
+     api.bolinha = function () { c.querySelector('.tvBola').classList.toggle('nova', api.msgs.slice(api.vistas).some(function (m) { return m.de !== 'dono'; })); };
+     api.doca = function (sim) { c.classList.toggle('doca', !!sim); };   // presa embaixo (só a caixa) ou o botão redondo
+     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
+-    c.querySelector('.tvBola').onclick = c.querySelector('.cvHist').onclick = function () { api.abre(true); };
++    c.querySelector('.tvBola').onclick = function () { api.abre(true); };
++    if (c.querySelector('.cvHist')) c.querySelector('.cvHist').onclick = function () { api.abre(true); };
+     c.addEventListener('click', function (e) {   // o Copiar de cada bloco (um ouvinte só para a conversa inteira)
+       var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
+       e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
+diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+index 7f895f8c6..4a42143a6 100644
+--- a/src/nucleo/teste-ao-vivo.js
++++ b/src/nucleo/teste-ao-vivo.js
+@@ -325,6 +325,7 @@
+   function tvConversa() {
+     if (TV.estado !== 'testando') { if (TV_CV) { TV_CV.remove(); TV_CV = null; } return; }
+     if (!TV_CV) TV_CV = cvCria({ id: 'tvConversa', ph: 'Fale com o Claude', vazio: 'Escreva para o Claude: ele lê enquanto está na sala.',
++      semHistorico: true,   // o histórico da Reunião mora em "Reuniões anteriores" (a ata de cada mesa, dono 07/12)
+       quem: function (m) { return m.de === 'dono' ? '' : tvRatoNomeDe(m.sessao); },
+       rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+       fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
+diff --git a/www/index.html b/www/index.html
+index cd10b7577..62cfdb9ed 100644
+--- a/www/index.html
++++ b/www/index.html
+@@ -163,6 +163,7 @@
+   <div id="v-argfotos" class="view" hidden></div>
+   <div id="v-reuniao" class="view" hidden></div>
+   <div id="v-reucam" class="view" hidden></div>
++  <div id="v-reuatas" class="view" hidden></div>
+   <div id="v-caixa" class="view"></div>
+   <div id="v-desp" class="view"></div>
+   <div id="v-fx" class="view"></div>
+diff --git a/www/style.css b/www/style.css
+index 07f715972..8ca587049 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3295,15 +3295,16 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
+ .cvz .tvB small{color:var(--mute);font-size:12px}
+ .cvz .tvQuem{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+ .cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
+-.cvz .cvAnt{border-bottom:1px solid var(--line)}
+-.cvz .cvAnt summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}
+-.cvz .cvAnt summary::-webkit-details-marker{display:none}
+-.cvz .cvAnt summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+-.cvz .cvAnt summary small{color:var(--mute);font-size:13px}
+-.cvz .cvAnt summary::after{content:"⌄";color:var(--mute)}
+-.cvz .cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
++.cvAnt{border-bottom:1px solid var(--line)}
++.cvAnt summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}
++.cvAnt summary::-webkit-details-marker{display:none}
++.cvAnt summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.cvAnt summary small{color:var(--mute);font-size:13px}
++.cvAnt summary::after{content:"⌄";color:var(--mute)}
++.cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+ .cvz .cvUlt .tvB.eu{align-self:flex-end;pointer-events:auto}
+ .cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
++.cvz .cvCampo.semHist input{padding-left:16px}   /* a Reunião: sem o ícone do histórico dentro da caixa */
+ .cvz input{flex:1;min-width:0;min-height:48px;padding:0 48px 0 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+ .cvHist{position:absolute;left:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
+ .cvMic{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+@@ -3394,3 +3395,17 @@ html.visita #v-argcam .saLst,html.visita #v-argcam > .note{display:none}
+ .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+ .cvCpB{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent);background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600}
+ 
++
++/* AS REUNIÕES ANTERIORES (dono 07/12): a ata de cada mesa — o mesmo ⌄ das Conversas (cvAnt), sem cartão novo */
++.reuAtas{display:flex;flex-direction:column}
++.reuAta[open]{gap:16px;padding-bottom:24px}
++.reuAtaB b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
++.reuAtaB ul{margin:0;padding:0 0 0 16px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
++.reuAtaB small{color:var(--mute);font-size:12px}
++.reuQuem{font-style:normal;font-weight:600;color:var(--accent-fg)}
++.reuAtaConv{border-top:1px solid var(--line)}
++.reuAtaConv summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}
++.reuAtaConv summary::-webkit-details-marker{display:none}
++.reuAtaConv summary::after{content:"⌄";color:var(--mute)}
++.reuAtaM{margin:0 0 8px;font-size:14px;line-height:1.4}
++.reuAtaM b{color:var(--mute);font-weight:600}

@@ -18,6 +18,7 @@ A CHAVE nunca vai para o projeto, o chat, um arquivo ou um recado (o repositóri
 Só a IMPRESSÃO DIGITAL (sha256) vai à NUVEM, por recado.
 """
 import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.request
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 
 SESSOES = ('APP', 'ESBOCO', 'NUVEM', 'SITE', 'PC')
 
@@ -41,7 +42,7 @@ def chave(nome):
 
 
 FUNCOES = os.environ.get('MESA_FUNCOES', 'https://southamerica-east1-lafouch-teste.cloudfunctions.net')   # SÓ o projeto de teste
-AO_VIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'work', 'stella', 'robos', 'argus', 'setor_app', 'ao_vivo.py')
+AO_VIVO = casa.robo('argus', 'setor_app', 'ao_vivo.py')
 MOTIVO = {'sem-mesa': 'não há mesa aberta para você (o dono não abriu ou não te marcou) — nada a fazer',
           'chave': 'a chave não confere (o Cofre é o desta sessão?)', 'bloqueado': 'muitas tentativas erradas — espere 10 min',
           'so-teste': 'isso só existe no projeto de teste', 'sessao': 'sessão fora da lista'}
@@ -128,28 +129,12 @@ def aparelho(nome):
     AP.na_mesa(S, log, para, s)
 
 
-NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
-def chamados(texto):
-    """as sessões que o dono chamou pelo nome na mensagem ("App, …", "nuvem e site, …"); "todos"/"todo mundo" = todas."""
-    import re, unicodedata
-    t = unicodedata.normalize('NFC', (texto or '').lower())
-    # quem é CHAMADO é quem abre a frase ("App, …", "Nuvem e site: …", "Escutem todos") — não quem só aparece no meio dela
-    # ("se o app reinicia, a mesa fecha" não chama a APP)
-    cab = re.split(r'[,:;\-–—!?.]', t, 1)[0]; pal = re.findall(r'[a-zç]+', cab)
-    p = set(pal[:4])
-    if {'todos', 'todas'} & set(pal) or ('todo' in pal and 'mundo' in pal): return set(NOMES)
-    return {k for k, v in NOMES.items() if p & set(v)}
+sys.path.insert(0, casa.stella('central')); from quem import NOMES, OUTROS, chamados, para_quem   # a regra única de "para quem é" mora na casa da Stella (o PC e a nuvem a têm)
 
 
 def e_comigo(m, s, todas):
-    """REGRA DO DONO (07/12 00:53: "eu chamo pelo nome, ou por 'todos'… não faz sentido todo mundo acordar quando estou chamando
-    apenas um"): a mensagem do dono acorda esta sessão só se a chama pelo nome (ou "todos"); sem nome nenhum, ela responde a quem
-    estava falando com ele — a última voz da mesa antes dela. As outras NÃO acordam (nem gastam): quando forem chamadas, leem tudo
-    o que ficou desde a última vez (a marca de leitura delas não anda)."""
-    ch = chamados(m.get('texto', ''))
-    if ch: return s in ch
-    antes = [x for x in todas() if x.get('em', '') < m.get('em', '') and x.get('de') != 'dono' and x.get('texto')]
-    return bool(antes) and (antes[-1].get('sessao') or '').upper() == s
+    """a mensagem do dono acorda esta sessão? (só quem ela chama — os outros não acordam nem gastam; leem tudo quando forem chamados)"""
+    return s in para_quem(m, todas)
 
 
 def dormindo(lista, segundos=45):
@@ -189,7 +174,7 @@ def escuta(nome, segundos=1800):
         except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
         if any(m.get('de') == 'dono' and e_comigo(m, s, S.mensagens) for m in M):
             for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
-            ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} - {s})
+            ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} & set(NOMES) - {s})
             if ch: print('CHAMADOS: %s  (dormindo? → python3 tools/mesa.py dormindo %s)' % (','.join(ch), ','.join(ch)))
             open(marca, 'w').write(max(m['em'] for m in M)); return
         time.sleep(3)

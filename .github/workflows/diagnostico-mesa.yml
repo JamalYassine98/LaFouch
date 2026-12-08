@@ -31,3 +31,12 @@ jobs:
         run: gcloud logging read 'resource.type="cloud_run_revision" AND (resource.labels.service_name="stellamesa" OR resource.labels.service_name="mesaentra" OR resource.labels.service_name="salaentra") AND timestamp>="'$(date -u -d '-2 hours' +%Y-%m-%dT%H:%M:%SZ)'"' --project lafouch-teste --limit 40 --format='value(timestamp,resource.labels.service_name,severity,textPayload)' || true
       - name: Trabalho stella-mesa (execuções)
         run: gcloud run jobs executions list --job stella-mesa --region us-central1 --project lafouch-teste --limit 5 || true
+      - name: Cofre (só os NOMES dos segredos e quem lê; nunca o valor)
+        run: |
+          gcloud secrets list --project lafouch-teste --format='value(name)' || true
+          echo "== versões ativas por segredo (o grátis do cofre é 6 versões por conta de cobrança):"
+          for S in $(gcloud secrets list --project lafouch-teste --format='value(name)'); do echo "$S: $(gcloud secrets versions list $S --project lafouch-teste --filter='state!=DESTROYED' --format='value(name)' | wc -l)"; done
+          for S in $(gcloud secrets list --project lafouch-teste --format='value(name)' | grep -iE 'groq|anthropic|claude' || true); do
+            echo "== quem lê $S:"; gcloud secrets get-iam-policy "$S" --project lafouch-teste --format='value(bindings.members)' || true; done
+          echo "== stella-mesa: nomes das variáveis e dos segredos"
+          gcloud run jobs describe stella-mesa --region us-central1 --project lafouch-teste --format='value(template.template.containers[0].env[].name)' || true

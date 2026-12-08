@@ -88,8 +88,20 @@ def novos(robo, tok):
     for d in _http('POST', FS + ':runQuery', q, tok):
         if 'document' in d:
             doc = d['document']; f = {k: _v(x) for k, x in doc.get('fields', {}).items()}
-            if f.get('acao') in ACOES_DA_PONTE: f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; out.append(f)
+            if f.get('acao') in ACOES_DA_PONTE: f['_nome'] = doc['name']; f['_id'] = doc['name'].rsplit('/', 1)[1]; f['_versao'] = doc.get('updateTime'); out.append(f)
     return out
+
+
+def pega(doc, tok):
+    """PEGA o pedido para si, de uma vez (um de cada, dono 07/12 05:07): marca 'recebido' só se ninguém mexeu nele desde a leitura
+    (a versão lida em novos). O PC e a nuvem leem os mesmos pedidos; quem pega primeiro atende — o outro recebe False e passa."""
+    w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': 'recebido'}}}, 'updateMask': {'fieldPaths': ['estado']},
+         'updateTransforms': [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]}
+    if doc.get('_versao'): w['currentDocument'] = {'updateTime': doc['_versao']}
+    try: _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok); return True
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 409, 412): return False   # FAILED_PRECONDITION / ABORTED: outro corpo já pegou
+        raise
 
 
 def responde(doc, estado, resposta, tok):
@@ -159,6 +171,9 @@ def conta_maquina(CX, log, manda=None, fs=FS):
 # os pedidos de longe que a ponte atende: as VOZES e os da MÁQUINA (Central, dono 05/12): pausar, retomar e religar viram na caixa
 # do PC o MESMO que o menu do escudinho faz (a pausa da caixa; o pedido religar, que o escudinho atende) — um jeito só
 ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o laboratório ligou → o vigia do Argus entra (passo 3)
+# estuda / para_estudos (pedido-estudar, dono 08/12): o estudo de uma sessão vira o pedido na caixa do PC (central/estuda.py) — a resposta
+# diz o id; o andamento fica em resultados/<id>.json e .log
+ACOES_MAQUINA += ('estuda', 'para_estudos')
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
 ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 
@@ -248,6 +263,11 @@ def atende(CX, doc, liga=None):
         pid = 'religar-central-' + str(doc.get('_id', int(time.time())))
         json.dump({'id': pid, 'religar': True, 'pedido_por': 'dono (Central)'}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'))
         return json.dumps({'religar': True})
+    if a in ('estuda', 'para_estudos'):
+        import estuda
+        if a == 'para_estudos': return json.dumps({'para_estudos': estuda.pede_parar(CX, 'dono (Central)')})
+        estuda.valida(doc)   # pedido fora do combinado volta 'falhou' já aqui, com o motivo
+        return json.dumps({'estudo': estuda.pede(CX, doc.get('dados') or {}, 'estudo-' + str(doc.get('_id', int(time.time()))))})
     raise ValueError('a ponte não faz "%s" pela máquina' % a)
 
 
@@ -316,24 +336,20 @@ CONVERSANDO = [0.0]
 def espera(): return 3 if time.time() < CONVERSANDO[0] else 15
 
 
-def conversa(CX, doc, robo, pensa=None):
+def conversa(CX, doc, robo, pensa=None, log=print):
+    """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
+    (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
     d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
     if not texto.strip(): raise ValueError('conversa sem texto')
+    if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
     CONVERSANDO[0] = time.time() + 120
-    pasta = os.path.join(CX, 'conversa', robo); os.makedirs(pasta, exist_ok=True); arq = os.path.join(pasta, lugar + '.jsonl')
-    try: hist = [json.loads(l) for l in open(arq, encoding='utf-8').read().splitlines()[-12:] if l.strip()]
-    except FileNotFoundError: hist = []
-    if pensa is None:
-        sys.path.insert(0, casa.robo(robo, 'motor')); import pede_stella
-        pensa = lambda m, h: pede_stella.conversa(m, None, (), h, lugar=lugar)
-    try: r = pensa(texto, hist + [{'de': 'dono', 'texto': texto}])
-    except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
-    fala = r.get('texto') or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.'
-    with open(arq, 'a', encoding='utf-8') as f:
-        agora = time.strftime('%Y-%m-%dT%H:%M:%S')
-        f.write(json.dumps({'em': agora, 'de': 'dono', 'texto': texto}, ensure_ascii=False) + '\n')
-        f.write(json.dumps({'em': agora, 'de': robo, 'texto': fala, 'degrau': r.get('degrau'), 'caminho': r.get('caminho')}, ensure_ascii=False) + '\n')
-    return json.dumps({'texto': fala, 'degrau': r.get('degrau')}, ensure_ascii=False)
+    import vigia, datetime
+    em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
+    if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
+    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar)
+    falas = []
+    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
+    return json.dumps({'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}, ensure_ascii=False)
 
 
 def laco(CX, ff, log=print):
@@ -371,7 +387,8 @@ def ciclo(CX, ff, log):
             try:
                 tok = cracha(robo)
                 for doc in novos(robo, tok):
-                    responde(doc, 'recebido', None, tok); log('ponte: %s %s' % (doc['acao'], doc['_id']))
+                    if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
+                    log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:
                         res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo) if doc['acao'] in ACOES_CONVERSA else
                                gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))

@@ -118,7 +118,7 @@ jobs:
           case "$O_QUE" in
             functions) A=functions ;;
             regras) A=$REGRAS ;;
-            app) A=hosting ;; # hospedagem parte 1 (20/11): o app (www/) também no Firebase Hosting, em paralelo ao GitHub Pages
+            app) A=hosting:app; CONFIG=firebase.json; export LF_HOSTING_OFICIAL=sim ;; # o app no Firebase Hosting (oficial ou teste); a pasta sai do tools/hosting-montar.py (predeploy); quem roda este robô é o dono
             *) A=functions,$REGRAS ;;
           esac
           # sem --force: se o Firebase quiser APAGAR alguma função, ele para (em vez de apagar sozinho)

@@ -1,0 +1,72 @@
+# PROVA · O CÉREBRO DA STELLA MORA NA NUVEM (dono 07/12 04:47–05:04; cerebro/guarda.py). Uma nuvem de mentira, dois corpos (o PC e a
+# nuvem, cada um com a sua cópia): o que um aprende e lembra o outro sabe; sem internet nada se perde; a primeira vez o arquivo antigo
+# sobe; o que o dono apagou não volta; a nuvem que recusa (403) fica escrita no registro e nada se perde; uma caixa de prova nunca
+# fala com a nuvem de verdade.
+import os, sys, tempfile, importlib
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central']
+import guarda, aprende, memoria
+ok = 0; casos = []
+
+
+def caso(n, c, d=''):
+    global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' — ' + str(d) if d and not c else ''))
+
+
+class NuvemFalsa:
+    def __init__(s): s.docs = {}; s.fora = False; s.escritas = 0
+    def le(s, col, doc):
+        if s.fora: raise OSError('sem internet')
+        return list(s.docs[(col, doc)]) if (col, doc) in s.docs else guarda.NAO_EXISTE
+    def grava(s, col, doc, linhas):
+        if s.fora: raise OSError('sem internet')
+        s.docs[(col, doc)] = list(linhas); s.escritas += 1; return True
+
+
+N = NuvemFalsa(); guarda.NUVEM = N
+PC, NV = tempfile.mkdtemp(), tempfile.mkdtemp()
+
+
+def corpo(cx):   # o corpo que está trabalhando agora (cada um com a sua cópia, como o PC e a máquina da nuvem)
+    aprende.PASTA = os.path.join(cx, 'aprendizado'); memoria.PASTA = os.path.join(cx, 'memoria'); guarda._VISTO.clear()
+
+
+# 1 · o que o PC aprende, a nuvem sabe
+corpo(PC); r = aprende.comando('argus', 'Argus, aprende: a Stella é uma só')
+corpo(NV); caso('a lição dada no PC vale na nuvem', 'a Stella é uma só' in (aprende.licoes('argus', 'stella') or ''), aprende.licoes('argus', 'stella'))
+corpo(PC); memoria.lembra('argus', 'reuniao', '2026-12-07T05:00:00Z', 'oi Argus', 'Boa noite, senhor.')
+corpo(NV); caso('a memória do PC está na nuvem (marcada de onde veio)', any('oi Argus' in x['texto'] for x in memoria.recente('argus', 'sala')), memoria.recente('argus', 'sala'))
+# 2 · sem internet: nada se perde
+N.fora = True; corpo(NV); memoria.lembra('argus', 'sala', '2026-12-07T05:01:00Z', 'sem internet', 'Anotado.')
+caso('sem internet a Stella continua (lê a cópia)', any('sem internet' in x['texto'] for x in memoria.recente('argus', 'sala')))
+N.fora = False; corpo(NV); memoria.recente('argus', 'sala')
+corpo(PC); caso('quando a internet volta, o que ficou "por mandar" sobe e o PC sabe', any('sem internet' in x['texto'] for x in memoria.recente('argus', 'reuniao')))
+# 3 · a primeira vez: o arquivo antigo sobe
+VE = tempfile.mkdtemp(); os.makedirs(os.path.join(VE, 'aprendizado'))
+open(os.path.join(VE, 'aprendizado', 'casos.jsonl'), 'w').write('{"robo": "argus", "pedido": "caso antigo"}\n')
+N2 = NuvemFalsa(); guarda.NUVEM = N2; corpo(VE); aprende._le('casos.jsonl')
+caso('a primeira vez, o que estava no disco do PC sobe para a nuvem', N2.docs.get(('stellaAprendizado', 'casos')) == [{'robo': 'argus', 'pedido': 'caso antigo'}], N2.docs)
+# 4 · o que o dono apagou não volta
+aprende._grava('casos.jsonl', []); guarda._VISTO.clear()
+caso('o que foi apagado não volta da cópia velha', aprende._le('casos.jsonl') == [] and N2.docs[('stellaAprendizado', 'casos')] == [])
+# 6 · a nuvem RECUSA (403): o erro fica no registro e nada se perde (dono 07/12 11:23: "o cérebro não pode falhar calado")
+import io, json, urllib.error
+class NuvemRecusa:
+    def _nao(s): return urllib.error.HTTPError('https://firestore', 403, 'Forbidden', {}, io.BytesIO(json.dumps({'error': {'message': 'Missing or insufficient permissions.'}}).encode()))
+    def le(s, col, doc): raise s._nao()
+    def grava(s, col, doc, linhas): raise s._nao()
+RE = tempfile.mkdtemp(); guarda.NUVEM = NuvemRecusa(); corpo(RE)
+aprende._grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'segredo da lição'}])
+arq = os.path.join(RE, 'aprendizado', 'licoes.jsonl'); reg = os.path.join(RE, 'sala', 'vigia.log')
+txt = open(reg, encoding='utf-8').read() if os.path.exists(reg) else ''
+caso('a recusa ao mandar fica no registro, com a coleção, o documento e o motivo da nuvem',
+     'não mandou stellaAprendizado/licoes' in txt and 'HTTP 403' in txt and 'insufficient permissions' in txt, txt)
+caso('o registro nunca leva o conteúdo', 'segredo' not in txt, txt)
+caso('e a cópia fica "por mandar" (nada se perde)', os.path.exists(arq + '.por-mandar') and 'segredo' in open(arq, encoding='utf-8').read())
+os.remove(arq + '.por-mandar'); guarda._VISTO.clear(); aprende._le('licoes.jsonl')
+txt = open(reg, encoding='utf-8').read()
+caso('a recusa ao ler também fica no registro (e a Stella segue com a cópia)', 'não leu stellaAprendizado/licoes' in txt and 'HTTP 403' in txt, txt)
+# 5 · prova nunca escreve na nuvem de verdade
+guarda.NUVEM = None
+caso('uma caixa de prova (fora do cérebro de verdade) não fala com a nuvem', isinstance(guarda._nuvem(os.path.join(PC, 'x.jsonl')), guarda.SoCopia))
+print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

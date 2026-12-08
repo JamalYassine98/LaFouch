@@ -38,3 +38,53 @@ do Groq (x-ratelimit-*) e fecha o degrau no 429 / "sem crédito"; sem o caderno 
 UM LUGAR SÓ para o que os robôs têm para o dono na nuvem: stellaPendencias/{id} {robo, titulo, sub, grave, em} — os avisos das cotas
 E os casos do gravador (o app lê dali para a Central Stella).
 Falta: NUVEM (regras de stellaCotas e stellaPendencias) e ligar o caderno no PC (cracha) e na nuvem (stellaPasse onde:nuvem).
+
+## MELHORIA — APROVADA pelo dono 07/12 noite ("Sim, isso é maravilhoso"): A ESCADA SEGUE O PLANO DO MÊS — "eu quero investir PESADO na Stella"
+Não é cota nova nem arquivo novo: MELHORA esta tabela (cerebro/cotas.py) e a escada oficial de 05/12. A conta é UMA SÓ (a do dono, esta
+aqui); o PLANO muda com o mês, conforme o dinheiro e a necessidade (dono: "às vezes não posso pagar o Max, às vezes não preciso agora do
+Max ou do Pro — é eficiência"; "para um conserto o Pro é suficiente; junto dinheiro e faço um mega projeto e compro o Max").
+1. O PLANO DO MÊS é um dado só (sem plano · Pro · Max · Ultra), na mesma tabela; a Stella monta a escada por ele:
+   | plano | as sessões e o Argus PROGRAMANDO (Claude Code) | o Argus e os robôs RESPONDENDO (API) |
+   | sem plano | só em emergência: a reserva, com teto | grátis (PC + Groq) |
+   | Pro | o limite do Pro (conserto) | grátis; a reserva só em emergência (o Pro não traz créditos de API) |
+   | Max | o limite do Max (o mega projeto) | grátis → os US$ 100 do mês (expiram; usar antes da reserva) → a reserva |
+   | Ultra | o limite do Ultra | grátis → os US$ 200 do mês → a reserva |
+2. A RESERVA = os créditos de API que o dono COMPRA: só emergência, com TETO mensal (o limite de gasto da plataforma) e AVISO ao dono na
+   1ª vez que for tocada no mês — substitui o "US$ 10 pré-pago" desta tabela. Os 80%/100% de sempre valem para cada degrau.
+3. "Infinito" não existe; "previsível" sim: o plano tem limite de 5 horas e semanal; limite apertando sempre = subir de plano, não gastar
+   a reserva. Atender CLIENTES (Lulinet, Laulinet) é sempre pela API (o plano é para o uso do dono).
+4. Ordem do dono: espera a régua e a voz (prioridade); entra junto com as melhorias do cérebro.
+5. DE QUEM É (dono 07/12 noite): "o Argus vai ser o PROGRAMADOR como as sessões, mas o CÉREBRO onde ele pega o plano do Claude, o Groq,
+   o PC e as APIs é da STELLA". A escada, o plano do mês, os créditos, a reserva e as cotas moram no cérebro da Stella (cerebro/escada.py,
+   cerebro/cotas.py) e valem para os 6 robôs; o Argus (e cada robô) só PEDE ao cérebro — nenhum robô tem chave, plano ou cota própria.
+
+## FEITO — O PLANO DO MÊS, parte 1 do cérebro novo (ESBOCO 08/12, dono: "vamos lá"; prova_cotas 31/31, prova_cerebro 41/41)
+cerebro/cotas.py: o PLANO é um dado só no caderno (página 'plano': plano sem/pro/max/ultra · dia em que renova · teto_reserva) —
+poe_plano()/plano() · PLANOS = os créditos de API por ciclo (Max US$ 100, Ultra US$ 200; Pro e sem plano 0 — support.claude.com 08/12;
+não passam de um ciclo para o outro) · sai o 'claude_usd' (US$ 10 pré-pago, página 'credito') e entram DOIS bolsos: claude_mes_usd
+(página 'ciclo-AAAA-MM-DD', do dia em que o plano renova) e claude_reserva_usd (mês, teto do dono) · bolso(quanto, emergencia) =
+'mes' → 'reserva' (só emergência; 1ª vez no mês = aviso) → None · os avisos do Claude são do TITAN (finanças) · sem_credito()/recarregou().
+cerebro/escada.py: pensa(..., emergencia=False) gasta do bolso certo; o 'credit balance' fecha os dois. O padrão continua ate='Groq'
+(regra 23): QUEM passa a usar o pago é a parte 2 (os degraus por pergunta).
+Falta: NUVEM (as regras de stellaCotas: os campos e as páginas novas, o 'plano' que só o dono escreve, a pendência do Titan escrita
+pelo crachá do cérebro) · o dono: o dia em que o Max renova, o teto da reserva e conferir se a chave do cofre é da organização ligada ao Max.
++ 08/12 (dono: "pode incluir"): a MEMÓRIA RÁPIDA do Claude entra na conta (escada.custo: escrita 1,25 × a entrada, leitura 0,1 ×) e a
+CONFERÊNCIA DO TITAN (cotas.semanal: uma pendência por semana "eu contei US$ Y; o Console mostra quanto?" · cotas.confere_real(real):
+diferença > 10% = aviso urgente para achar o motivo). prova_cotas 35/35, prova_cerebro 42/42. Falta ligar o semanal() no ciclo do PC.
+
+## FEITO — OS DEGRAUS POR PERGUNTA, parte 2 do cérebro novo (ESBOCO 08/12, dono "sim"; prova_cerebro 46/46, prova_plantao 124/124)
+escada.CONVERSA = Groq → PC → Haiku → Sonnet → Opus; o PC é RESERVA (escada.RESERVA: só responde quando o Groq não pôde — a dúvida do
+Groq sobe, nunca desce para o menor). pede_stella.conversa: a resposta vem SEMPRE com "certeza" (0–1); abaixo de certeza_minima (0,7)
+sobe um degrau; os pagos saem dos CRÉDITOS DO MÊS do plano (sem plano/sem créditos: pulados; a reserva nunca na conversa); ninguém com
+certeza = fala a melhor resposta que tem (o robô nunca fica mudo). A pergunta leva O ANDAMENTO anotado (docs/status/sessoes: o que cada
+sessão faz agora / terminou por último) — o "falta muito?" responde no degrau barato. Quem fala é o robô; o degrau fica por baixo.
+Falta: o PC rodar a prova de raciocínio com o cérebro de verdade (só fica se 12/12) · a NUVEM refazer a imagem do Argus da nuvem
+(o código novo + docs/status/sessoes na imagem, para o andamento) · ligar o plano de verdade no caderno (o dono: Max até 12/12 → Ultra).
+
+## FEITO — A SOBRA QUE ESTUDA, parte 4 (a conta) (ESBOCO 08/12; prova_cotas 46/46)
+cotas.sobra_estudo(agora, pendencias_do_dono, dono, ultimo, esperou_h): só nos 3 últimos dias do ciclo · o que o dono ainda deve usar =
+o ritmo do ciclo × os dias que faltam × 1,3 (folga) · o ÚLTIMO pedaço (10% do mês) é sempre do dono ('estuda' ou 'guarda') · 1ª vez =
+pendência do Titan "Sobraram créditos do mês… posso estudar?" · sim = estuda a sobra · não = zero · sem resposta em 24 h e sem
+pendências do dono = estuda a sobra (nunca o último pedaço). Vale para os CRÉDITOS DE API do plano (contados pela Stella); a sobra do
+USO DO PLANO (5 h / semana) entra quando o Argus ler a página de uso (parte 3). Falta ligar: quem chama a conta (o ciclo do PC) e o
+estudo de verdade (work/esbocos/stella-estudo/).

@@ -106,15 +106,18 @@ MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
     }
 """
-SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; vale 1 h
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; fecha depois de 1 h parada
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
-    // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual (o crachá não tem hora: vale enquanto a sala viver — viva()) do login daquela sessão (entrar de novo troca o velho)
+    // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {
       return request.auth != null && request.auth.token.get('sala', '') == c
         && request.auth.token.get('sessao', '') != '' && sala(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1);
     }
     function daSessao(n) { return n.split('-')[0] == request.auth.token.sessao; }  // ordens/respostas/fotos levam o nome da sessão na frente
     function sala(c) { return get(/databases/$(database)/documents/salas/$(c)).data; }
+    // a conversa de grupo (07/12 04:16): a quem a fala do dono responde — uma sessão da lista e o 'em' daquela fala
+    function respondeOk(r) { return r is map && r.keys().hasOnly(['sessao', 'em']) && r.keys().hasAll(['sessao', 'em'])
+      && r.sessao is string && r.sessao.matches('^(""" + '|'.join(SESSOES) + """)$') && r.em is string && r.em.size() <= 40; }
     // MESA SEM PRAZO (dono 06/12 23:40): a sala acaba 1 h depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') —
     // a mesma conta de functions/sala.js; 'vence' é só para o TTL
     function fim(d) { return d.get('ativa', d.criada) + duration.value(1, 'h'); }
@@ -149,8 +152,10 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
       // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
       match /mensagens/{m} {
         allow create: if viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao', 'responde']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
           && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          // conversa de grupo (aprovada 07/12 04:16): a fala do dono pode responder a uma sessão — responde:{sessao (da lista), em ≤ 40}
+          && (!('responde' in request.resource.data) || (request.resource.data.de == 'dono' && respondeOk(request.resource.data.responde)))
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
@@ -275,36 +280,49 @@ service firebase.storage {
 # A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
 ONDES_PRESENCA = ['pc', 'nuvem']
 # TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/cerebro/cotas.py, TABELA): UM livro só
-# na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'credito' (até recarregar) ou 'estado' (o tamanho de agora).
+# na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'ciclo-AAAA-MM-DD' (o ciclo do plano do Claude, do dia em
+# que renova; 08/12) ou 'estado' (o tamanho de agora). E a página 'plano' (o PLANO DO MÊS, 08/12): {plano (sem|pro|max|ultra), dia (1–31),
+# teto_reserva (US$ ≥ 0)} — SÓ O DONO escreve (é dinheiro dele); os robôs só leem.
 # Só os crachás da Stella (qualquer robô, PC ou nuvem) escrevem: cada cota é um número que só cresce (incremento) — menos na página
 # 'estado', que guarda o tamanho de agora —, e <cota>_fechado (sim/não) marca o degrau fechado. Ninguém apaga; o dono e os robôs leem.
 # Os nomes são os da TABELA do cotas.py (teste-regras-teste.js confere que são iguais).
-CAMPOS_COTAS = ['claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb']
+CAMPOS_COTAS = ['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb']
 def cotas():
     cresce = '\n          && '.join("(!('%s' in d) || (d.%s is number && (p == 'estado' || d.%s >= a.get('%s', 0))))" % (c, c, c, c) for c in CAMPOS_COTAS)
     fechado = '\n          && '.join("(!('%s_fechado' in d) || d.%s_fechado is bool)" % (c, c) for c in CAMPOS_COTAS)
     todos = CAMPOS_COTAS + [c + '_fechado' for c in CAMPOS_COTAS]
     return """    // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
-    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga
+    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é só do dono
     function cotaOk(p, d, a) {
       return d.keys().hasOnly(%s)
           && %s
           && %s;
     }
+    // o PLANO DO MÊS (08/12): um dado só, do dono — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
+    function planoOk(d) {
+      return d.keys().hasOnly(['plano', 'dia', 'teto_reserva']) && d.keys().hasAll(['plano', 'dia', 'teto_reserva'])
+          && d.plano in ['sem', 'pro', 'max', 'ultra'] && d.dia is int && d.dia >= 1 && d.dia <= 31
+          && d.teto_reserva is number && d.teto_reserva >= 0;
+    }
     match /stellaCotas/{p} {
       allow read: if dono() || cracha();   // o robô precisa ler para perguntar se cabe antes de gastar
-      allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|credito|estado)$') && cotaOk(p, request.resource.data, {});
-      allow update: if cracha() && cotaOk(p, request.resource.data, resource.data);
+      allow create: if cracha() && p.matches('^([0-9]{4}-[0-9]{2}(-[0-9]{2})?|ciclo-[0-9]{4}-[0-9]{2}-[0-9]{2}|estado)$') && cotaOk(p, request.resource.data, {});
+      allow update: if cracha() && p != 'plano' && cotaOk(p, request.resource.data, resource.data);
+      allow create, update: if dono() && p == 'plano' && planoOk(request.resource.data);
     }
     // TESTE (06/12/2026): as PENDÊNCIAS dos robôs para a Central Stella — UM lugar só (avisos das cotas e os casos do gravador).
     // O robô do crachá cria e substitui as suas (o caso do gravador conta as vezes); 'em' é a hora do servidor; o dono lê e apaga.
+    // As do LIVRO DAS COTAS (08/12: 'cota-*' e as do Titan 'titan-confere|sobra|diferenca-*') são do CÉREBRO da Stella: qualquer crachá
+    // as escreve, com o robô que a TABELA do cotas.py diz (o Titan fala das finanças, o Argus das máquinas) — nunca troca o dono delas.
+    function doCerebro(id) { return id.matches('^(cota|titan-(confere|sobra|diferenca))-.*'); }
     match /stellaPendencias/{id} {
       allow read, delete: if dono();
       allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
-        && (resource == null || resource.data.robo == request.auth.token.robo)
+        && (doCerebro(id) ? (request.resource.data.robo in robos() && (resource == null || resource.data.robo == request.resource.data.robo))
+                          : ((resource == null || resource.data.robo == request.auth.token.robo) && request.resource.data.robo == request.auth.token.robo))
         && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem'])
         && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
-        && request.resource.data.robo == request.auth.token.robo && texto(request.resource.data.titulo, 80)
+        && texto(request.resource.data.titulo, 80)
         && request.resource.data.grave is bool && request.resource.data.em == request.time
         && request.resource.data.get('sub', '') is string && request.resource.data.get('sub', '').size() <= 200
         && request.resource.data.get('vezes', '') is string && request.resource.data.get('vezes', '').size() <= 10

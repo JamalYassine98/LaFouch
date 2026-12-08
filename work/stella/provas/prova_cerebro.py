@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # soma o gasto do Claude, avisa chave vencendo e crédito acabando — e nunca mexe no selo. Tudo com servidores DE MENTIRA aqui
 # (nenhuma chamada de verdade: nada se gasta).
 import os, sys, json, threading, http.server, socketserver, tempfile, datetime
-CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = CASA
+CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = os.environ['USERPROFILE'] = CASA   # no Windows o '~' é o USERPROFILE: só o HOME deixava a prova gravar na escada de verdade (08/12)
 sys.path[:0] = [casa.cerebro(), casa.robo('argus', 'motor')]
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
@@ -31,7 +31,10 @@ class S(http.server.BaseHTTPRequestHandler):
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), S); U = 'http://127.0.0.1:%d' % srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 import escada, pede_stella, cotas
+escada._saude_arq = lambda: os.path.join(CASA, 'saude.jsonl')   # a saúde dos degraus numa pasta de mentira
+escada.SORTE = lambda: 0.99   # a auditoria por amostra fica de fora destas provas (ela tem a prova dela: prova_roteador)
 CAD = cotas.CadernoMemoria(); cotas.usar(CAD)   # o caderno único das cotas (na nuvem de verdade; aqui em memória)
+cotas.poe_plano('max', 1, 20)   # o plano do mês (08/12): o Max traz os créditos do mês; reserva com teto de US$ 20
 c = escada.cfg()
 for d in c['degraus']: d['url'] = U
 c['vence'] = {'ANTHROPIC_API_KEY': (datetime.date.today() + datetime.timedelta(days=10)).isoformat()}
@@ -46,7 +49,9 @@ MODO['groq'] = ('defeito', 0.5); CHAMADAS.clear(); r = pede_stella.olha('x', PNG
 ok('sem a chave do Claude no computador: os degraus pagos são pulados', r['veredito'] == 'nao_sei' and CHAMADAS == ['pc', 'groq'] and 'sem a chave' in r['caminho'][2], ' | '.join(r['caminho']))
 os.environ['ANTHROPIC_API_KEY'] = 'sk-ant-mentira'; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('com a chave: sobe para o Haiku (o mais barato primeiro)', r['degrau'] == 'Haiku' and CHAMADAS[-1] == 'claude:claude-haiku-5-5', ' | '.join(r['caminho']))
-ok('o gasto do Claude é somado NO CADERNO ÚNICO pelo uso (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le('credito').get('claude_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
+ok('o gasto do Claude é somado NO CADERNO ÚNICO, nos créditos do mês do plano (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
+h = next(d for d in escada.cfg()['degraus'] if d['nome'] == 'Haiku')
+ok('a memória rápida entra na conta (1 M escrita = 1,25 × entrada; 1 M leitura = 0,1 ×)', abs(escada.custo(h, (0, 0, 1_000_000, 1_000_000)) - (0.10 * 1.25 + 0.10 * 0.10)) < 1e-9, str(escada.custo(h, (0, 0, 1_000_000, 1_000_000))))
 ok('nada de livro local no PC (um caderno só)', not os.path.exists(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json')))
 MODO['claude'] = ('nao_sei', 0.1); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('ninguém sabe: chega ao Opus e fica para o dono (nunca inventa)', r['veredito'] == 'nao_sei' and CHAMADAS[-1] == 'claude:claude-opus-5-5', ' | '.join(r['caminho']))
@@ -58,8 +63,8 @@ CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('depois de acabar: nem tenta os pagos (até recarregar)', all(not x.startswith('claude') for x in CHAMADAS), str(CHAMADAS))
 av = escada.avisos()
 ok('aviso: a chave do Claude vence em 10 dias', any('vence em 10 dia' in a for a in av), str(av))
-ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só)', any(k.startswith('cota-claude_usd-credito-100') and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
-cotas.abre('claude_usd')   # o dono recarregou e autorizou: o degrau abre de novo
+ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só)', any(k.startswith('cota-claude_mes_usd-') and k.endswith('-100') and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
+cotas.recarregou()   # o dono recarregou e autorizou: o degrau abre de novo
 fonte = open(casa.cerebro('escada.py')).read() + open(casa.robo('argus', 'motor', 'pede_stella.py')).read()
 ok('a IA nunca dá nem tira o selo (a escada não fala com o selo)', 'import selo' not in fonte and 'selo.grava' not in fonte)
 CAD.fora = True; MODO['sem_credito'] = False; MODO['claude'] = ('defeito', 0.9); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
@@ -114,7 +119,7 @@ def _conv(self):
 S.do_POST = _conv; PERGUNTAS.clear(); CHAMADAS.clear()
 r = pede_stella.conversa('Argus, o que você vê?', 'ajustes', ['Ajustes', 'Contas ligadas'], [{'de': 'dono', 'texto': 'Oi'}])
 S.do_POST = _srv_ant
-ok('conversa: B1 (dono 06/12 20:52) — quem PENSA a conversa é o Groq (o grande, grátis); o PC fica de reserva', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq' and CHAMADAS == ['groq:conversa'], str(r))
+ok('conversa: A ESCADA QUE SOMA (07/12) — o Groq e o PC pensam JUNTOS; concordaram = vale, sem gastar', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq+PC' and sorted(CHAMADAS) == ['groq:conversa', 'pc:conversa'], str(r))
 ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a mensagem', all(x in PERGUNTAS[-1] for x in ('Ficha de personalidade do Argus', 'ajustes', 'Contas ligadas', 'Argus, o que você vê?', 'dono: Oi')), PERGUNTAS[-1][:160])
 ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
 # os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
@@ -137,6 +142,24 @@ json.dump(c, open(escada.CFG_ARQ, 'w')); PERGUNTAS.clear(); S.do_POST = _conv
 r2 = pede_stella.conversa('oi', 'ajustes', [], [])
 S.do_POST = _srv_ant2; c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
 ok('conversa: no Groq vai o modelo de texto (gpt-oss), nunca o de visão', r2['degrau'] == 'Groq' and any('"model": "openai/gpt-oss-120b"' in p for p in PERGUNTAS) and not any('qwen3.8' in p for p in PERGUNTAS), str(r2))
+# OS DEGRAUS POR PERGUNTA (08/12): o grátis responde; sem certeza, sobe para os pagos do plano; sem créditos, fala o melhor que tem
+def _conv_duvida(self):
+    n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n)); PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
+    if self.path == '/v1/messages':
+        q = 'claude:' + corpo['model']; out = {'content': [{'type': 'text', 'text': json.dumps({'resposta': 'Etapa 67 de 274, senhor.', 'certeza': 0.95})}], 'usage': {'input_tokens': 1000, 'output_tokens': 50}}
+    else:
+        q = 'pc' if self.path == '/api/generate' else 'groq'; txt = json.dumps({'resposta': 'Acho que falta pouco.', 'certeza': 0.3})
+        out = {'response': txt} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
+    CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
+S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
+r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
+ok('a escada que soma: o Groq e o PC sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + os rascunhos e decide', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and sorted(CHAMADAS[:2]) == ['groq', 'pc'] and CHAMADAS[2:] == ['claude:claude-haiku-5-5'] and 'RASCUNHOS DE DOIS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
+ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
+cotas.poe_plano('sem', 1, 10); CHAMADAS.clear()
+r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
+ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a melhor resposta que tem', r4['texto'] == 'Acho que falta pouco.' and sorted(CHAMADAS) == ['groq', 'pc'], str(r4) + str(CHAMADAS))
+ok('a reserva nunca é tocada na conversa', not any(k.endswith('-tocada') for k in CAD.pend), str(list(CAD.pend)))
+S.do_POST = _srv_ant2; cotas.poe_plano('max', 1, 10)
 GER = []
 class SG(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass

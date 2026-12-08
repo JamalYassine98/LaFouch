@@ -9,7 +9,8 @@
 # O CORPO de cada robô (o que ele faz na mesa) é dele: o do Argus é o vigia (central/vigia.py). Robô sem corpo ainda não conversa.
 # Prova: work/stella/provas/prova_mesa_nuvem.py (Argus e um segundo robô com o mesmo molde).
 import os, sys, json, time
-ROBOS = ('semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus')   # os seis da S.T.E.L.L.A (a mesma lista do stellaPasse)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
+ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
 CORPOS = {'argus': 'vigia'}   # robô → módulo do corpo (em central/) com abre_sala, vigia e SEM_PC; os outros nascem e entram aqui
 NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
@@ -79,5 +80,33 @@ def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
     finally:
         marca(False)   # caiu no meio: a nuvem apaga mesmo assim
         seg = time.time() - t0   # o que esta mesa gastou da cota do mês
+        cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
+    return 0
+
+
+ESPERA_ESCRITORIO = 180   # o escritório pela nuvem: 3 min sem conversa nova e o trabalho sai (a função da nuvem liga outro na próxima)
+
+
+def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
+    """UM ARGUS SÓ (dono 07/12 05:04–05:07): com o PC desligado, a conversa do escritório (pedido 'conversa', lugar sala|mesa) é
+    atendida AQUI pelo MESMO atendimento do PC (ponte_stella.conversa → vigia.atende: as lições, os casos, a memória única).
+    O PC voltou → sai (a ponte dele atende). Quem PEGA o pedido primeiro (ponte_stella.pega, de uma vez) responde: nunca os dois."""
+    if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
+    import cotas, ponte_stella as P
+    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda: passe(robo)))   # o caderno único das cotas
+    os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
+    try:
+        while time.time() - ultimo < ESPERA_ESCRITORIO:
+            if (rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'): log('o PC voltou: a ponte dele atende o escritório'); break
+            tok = passe(robo)
+            for doc in P.novos(robo, tok):
+                if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
+                ultimo = time.time(); log('escritório (nuvem): conversa %s' % doc['_id'])
+                try: P.responde(doc, 'feito', P.conversa(TRAB, doc, robo, log=log), passe(robo))
+                except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('escritório falhou: %s' % e)
+            dorme(cada)
+    finally:
+        seg = time.time() - t0   # o que o escritório gastou da cota do mês
         cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
     return 0

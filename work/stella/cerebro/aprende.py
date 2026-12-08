@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O APRENDIZADO DA STELLA (B5 do plano aprovado 06/12 20:56; dono 23:55: "sim, imediatamente… se consertarmos todos os bugs ele fica
-# sem coisas para consertar"). Mora no PC (D:\Stella\central\aprendizado): é da Stella, não do Argus nem do Groq — não se perde
-# quando a cota acaba nem quando o projeto muda.
+# sem coisas para consertar"). É da Stella, não do Argus nem do Groq: MORA NA NUVEM (dono 07/12 04:47, guarda.py — stellaAprendizado);
+# a máquina onde ela está (PC ou nuvem) guarda a cópia em <central>/aprendizado.
 #   PARTE 1 · O DIÁRIO DE CASOS: cada pedido do dono vira um caso (o pedido, a tela, o que ele respondeu, o que a mão fez, o resultado)
 #             e a mensagem seguinte do dono dá o VEREDITO (bom / ruim). Ao responder, ele relê os casos parecidos que deram certo
 #             (e os que deram errado, para não repetir).
@@ -18,20 +18,15 @@ def pasta(*m):
     p = PASTA or casa.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, *m)
 
 
-def _le(nome):
-    try: return [json.loads(l) for l in open(pasta(nome), encoding='utf-8') if l.strip()]
-    except OSError: return []
+def _le(nome):   # o cérebro mora na NUVEM (guarda.py; dono 07/12 04:47); o arquivo de sempre é a cópia desta máquina
+    import guarda; return guarda.le('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome))
 
 
 def _grava(nome, linhas):
-    f = pasta(nome); t = f + '.novo'
-    with open(t, 'w', encoding='utf-8') as o:
-        for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
-    os.replace(t, f)
+    import guarda; guarda.grava('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), linhas)
 
 
-def _soma(nome, x):
-    with open(pasta(nome), 'a', encoding='utf-8') as o: o.write(json.dumps(x, ensure_ascii=False) + '\n')
+def _soma(nome, x): _grava(nome, _le(nome) + [x])
 
 
 _PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela argus senhor '
@@ -44,16 +39,19 @@ def palavras(t):   # sem o plural ("ajuste" = "ajustes") e sem acento ("inventá
 
 
 # ── parte 1 · o diário de casos ─────────────────────────────────────────────────────────────────────────────────────────────────
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None):
-    """um pedido do dono e o que aconteceu. resultado = o que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app."""
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None):
+    """um pedido do dono e o que aconteceu. resultado = o que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app.
+    estranhos = o que a conferência não achou na fonte (pensar e conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
     c = {'id': '%s-%d' % (robo, int(time.time() * 1000)), 'robo': robo, 'em': em or time.strftime('%Y-%m-%dT%H:%M:%S'), 'pedido': (pedido or '')[:300],
          'tela': tela, 'resposta': (resposta or '')[:300], 'acao': acao, 'resultado': (resultado or '')[:200], 'veredito': None}
+    if estranhos: c['estudar'] = list(estranhos)[:6]
     _soma('casos.jsonl', c); return c['id']
 
 
 BOM = ('exatamente', 'excelente', 'perfeito', 'muito bem', 'isso mesmo', 'isso aí', 'certo', 'ótimo', 'otimo', 'parabéns', 'gostei', 'maravilha')
 RUIM = ('não fez', 'nao fez', 'não é isso', 'nao e isso', 'errado', 'errou', 'mentira', 'inventou', 'me ignora', 'ignorando', 'não apertou',
-        'nao apertou', 'não tocou', 'nao tocou', 'não funcionou', 'nao funcionou', 'burro', 'pior', 'bugado', 'bugou')
+        'nao apertou', 'não tocou', 'nao tocou', 'não funcionou', 'nao funcionou', 'burro', 'pior', 'bugado', 'bugou',
+        'não entendeu', 'nao entendeu', 'não entendi o que', 'burrinho')   # 08/12: "Você não entendeu, Argus" (o caso da mãe) não virava veredito
 
 
 def julga(texto):
@@ -153,7 +151,7 @@ def decide(robo, texto):
 def licoes(robo, pergunta='', n=6):
     """as lições valendo (aprovadas pelo dono ou provadas pelo app): as n que mais têm a ver com a mensagem; sem palavra em comum, as
     mais novas (uma lição do dono vale sempre um pouco)."""
-    L = [l for l in _le('licoes.jsonl') if l.get('robo') == robo and l.get('estado') in ('aprovada', 'provada')]
+    L = [l for l in _le('licoes.jsonl') if (l.get('robo') == robo or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]   # a área dela, ou a que ela TOCA (08/12: as áreas não se misturam)
     q = palavras(pergunta)
     L.sort(key=lambda l: (len(q & palavras(l.get('texto'))), l.get('em', '')), reverse=True)
     return '\n'.join('- ' + l['texto'] for l in L[:n])

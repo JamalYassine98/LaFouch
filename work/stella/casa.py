@@ -31,7 +31,7 @@ LUGAR = {
     'kit':       ('work', 'kit'),
     'obsoletos': ('work', 'obsoletos'),
 }
-ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')
+ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella, UM de cada (dono 07/12 05:07) — a lista única; todo o resto lê daqui
 
 def raiz():
     if _RAIZ is None: raise RuntimeError('esta cópia da casa está fora do projeto: só os endereços do PC (pc_*) valem aqui')

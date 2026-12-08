@@ -3,10 +3,13 @@
 # Quem pede manda a pergunta (com a identidade e o ofício dele) e diz o que conta como resposta certa; a escada sobe só quando o
 # degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
 #   PC (Ollama no PC do dono, qwen3-vl:8b, grátis) → Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
-# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis).
+# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
+# CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
-# As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY e ANTHROPIC_API_KEY; regra 22) — nunca no projeto. Os nomes dos modelos e
-# as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
+# As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY, ANTHROPIC_API_KEY e ANTHROPIC_RESERVA_API_KEY; regra 22) — nunca no projeto.
+# DUAS CONTAS ANTHROPIC (dono 08/12): a do PLANO (a conta pessoal, os créditos do mês do Max/Ultra) = ANTHROPIC_API_KEY; a da RESERVA (a
+# conta da loja, US$ 10 de emergência) = ANTHROPIC_RESERVA_API_KEY. A chave segue o BOLSO (chave_do_bolso): o dia a dia nunca alcança a reserva.
+# Os nomes dos modelos e as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
 # Prova: work/stella/provas/prova_cerebro.py
 import os, sys, json, time, base64, datetime, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cotas   # o caderno único das cotas (06/12 00:12)
@@ -23,7 +26,7 @@ PADRAO = {
     ],
     # preços por milhão de palavras-pedaço (entrada, saída), da tabela da Anthropic em 02/12/2026 (Haiku 5.5 até 100 mil pedaços)
     'certeza_minima': 0.7,
-    'vence': {'ANTHROPIC_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
+    'vence': {'ANTHROPIC_API_KEY': '2027-12-15', 'ANTHROPIC_RESERVA_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
 }
 
 
@@ -34,9 +37,18 @@ def cfg():
     return c
 
 
-def _anota_gasto(d, uso):   # o gasto vai ao CADERNO ÚNICO na nuvem (cotas.py, aprovado 06/12 00:12) — sem livro local
+# a MEMÓRIA RÁPIDA do Claude (o cache de prompt) tem preço próprio: escrever = 1,25 × a entrada; ler = 0,1 × a entrada (tabela da
+# Anthropic). Hoje não usamos, mas entra na conta para nenhum gasto escapar (dono 08/12: "para não ter nenhuma surpresa").
+CACHE_ESCREVE, CACHE_LE = 1.25, 0.10
+def custo(d, uso):
+    """US$ de uma resposta: uso = (entrada, saída, escrita na memória rápida, leitura da memória rápida), em palavras-pedaço."""
+    e, s = d['usd_mtok']; u = tuple(uso) + (0, 0)
+    return (u[0] * e + u[1] * s + u[2] * e * CACHE_ESCREVE + u[3] * e * CACHE_LE) / 1e6
+
+
+def _anota_gasto(d, uso, b):   # o gasto vai ao CADERNO ÚNICO na nuvem (cotas.py, aprovado 06/12 00:12), no bolso de onde saiu
     if not d.get('usd_mtok') or not uso: return
-    cotas.gastou('claude_usd', uso[0] / 1e6 * d['usd_mtok'][0] + uso[1] / 1e6 * d['usd_mtok'][1])
+    cotas.gastou_claude(custo(d, uso), b)
 
 
 def avisos(hoje=None):
@@ -77,10 +89,17 @@ def conversa_qwen(texto):
     return '<|im_start|>user\n' + texto + '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
 
 
-def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
-    """Uma pergunta a UM degrau. Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
-    chave = os.environ.get(d['chave']) if d.get('chave') else None
-    if d.get('chave') and not chave: raise Pula('sem a chave %s neste computador' % d['chave'])
+RESERVA_CHAVE = 'ANTHROPIC_RESERVA_API_KEY'
+def chave_do_bolso(d, b):
+    """o NOME da chave de um degrau: o pago que sai da reserva usa a chave da conta da reserva; o resto, a do degrau."""
+    return RESERVA_CHAVE if b == 'reserva' and d.get('usd_mtok') else d.get('chave')
+
+
+def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
+    """Uma pergunta a UM degrau (b = o bolso de onde sai, para o pago). Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
+    nome_chave = chave_do_bolso(d, b)
+    chave = os.environ.get(nome_chave) if nome_chave else None
+    if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
         if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)
             r = _post(d['url'] + '/api/generate', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
@@ -100,17 +119,18 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
             cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
             r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': 400, 'messages': [{'role': 'user', 'content': cont}]},
                       {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=prazo or 90)
-            return ''.join(b.get('text', '') for b in r['content']), (r['usage']['input_tokens'], r['usage']['output_tokens'])
+            u = r['usage']
+            return ''.join(b.get('text', '') for b in r['content']), (u['input_tokens'], u['output_tokens'], u.get('cache_creation_input_tokens') or 0, u.get('cache_read_input_tokens') or 0)
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors='ignore')[:300]
-        if 'credit balance' in corpo.lower(): cotas.fecha('claude_usd'); raise Pula('sem crédito')
+        if 'credit balance' in corpo.lower(): cotas.sem_credito(b or 'mes'); raise Pula('sem crédito na conta d%s' % ('a reserva' if b == 'reserva' else 'o plano'))
         if e.code == 429 and d['tipo'] == 'openai':
             # O DIA × O MINUTO (PC 06/12 23:10: uma recusa por excesso no MINUTO fechava o Groq o DIA inteiro — o Argus ficou só com o PC
             # com 3 pedidos gastos). Só o limite do DIA fecha o dia; o do minuto espera o tempo que o próprio Groq pede e tenta de novo.
             if por_dia(corpo): cotas.fecha('groq'); raise Pula('a cota do %s acabou hoje' % d['nome'])
             espera = espera_429(e.headers, corpo)
             if not _de_novo and espera <= ESPERA_MAX_429:
-                time.sleep(espera); return _pergunta_degrau(d, texto, imagens, prazo, _de_novo=True)
+                time.sleep(espera); return _pergunta_degrau(d, texto, imagens, prazo, _de_novo=True, b=b)
             raise Pula('o %s pediu %d s de pausa (limite por minuto)' % (d['nome'], espera))
         raise Pula('o %s respondeu %d: %s' % (d['nome'], e.code, corpo[:120]))
     except (urllib.error.URLError, OSError, TimeoutError) as e: raise Pula('o %s não respondeu (%s)' % (d['nome'], getattr(e, 'reason', e)))
@@ -154,37 +174,64 @@ GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 
 # processo (cada máquina sabe do seu); a causa continua sendo consertada no degrau — isto só não deixa o dono esperando por ela.
 FALHAS_SEGUIDAS, PAUSA_DOENTE = 3, 600
 _SAUDE = {}   # nome do degrau -> {'falhas': n, 'ate': instante em que volta}
+# (b) A SAÚDE DOS DEGRAUS NA NUVEM (07/12, aprovada): o degrau doente numa máquina fica doente para TODAS (o PC e o Argus da nuvem não
+# perdem 20 s cada um descobrindo a mesma coisa) — stellaAprendizado/saude, pela guarda (sem nuvem, vale a memória desta máquina).
+_SAUDE_NUVEM = [0.0, {}]   # (quando li, {degrau: até quando está doente})
+def _saude_arq():
+    import casa as _c
+    p = _c.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, 'saude.jsonl')
+def _saude_le():
+    if time.time() - _SAUDE_NUVEM[0] > 60:
+        try:
+            import guarda; L = guarda.le('stellaAprendizado', 'saude', _saude_arq())
+            _SAUDE_NUVEM[1] = {x['degrau']: x['ate'] for x in L if isinstance(x, dict) and x.get('degrau')}
+        except Exception: pass
+        _SAUDE_NUVEM[0] = time.time()
+    return _SAUDE_NUVEM[1]
+def _saude_grava(nome, ate):
+    try:
+        import guarda; L = [x for x in guarda.le('stellaAprendizado', 'saude', _saude_arq()) if isinstance(x, dict) and x.get('degrau') != nome]
+        guarda.grava('stellaAprendizado', 'saude', _saude_arq(), L + ([{'degrau': nome, 'ate': ate}] if ate else []))
+        _SAUDE_NUVEM[1][nome] = ate; _SAUDE_NUVEM[1] = {k: v for k, v in _SAUDE_NUVEM[1].items() if v}
+    except Exception: pass
 def _doente(nome):
     s = _SAUDE.get(nome) or {}
-    return s.get('ate', 0) > time.time()
+    return s.get('ate', 0) > time.time() or _saude_le().get(nome, 0) > time.time()
 def _falhou(nome):
     s = _SAUDE.setdefault(nome, {'falhas': 0, 'ate': 0}); s['falhas'] += 1
-    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0
-def _acertou(nome): _SAUDE.pop(nome, None)
+    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0; _saude_grava(nome, s['ate'])
+def _acertou(nome):
+    if _SAUDE.pop(nome, None) is not None or _saude_le().get(nome): _saude_grava(nome, 0)
 
 
 # B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
 # o PC (com visão, em casa) é a reserva quando a cota acaba ou a internet cai — e continua o primeiro para OLHAR fotos.
 PENSAR = ('Groq', 'PC')
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None):
+# OS DEGRAUS POR PERGUNTA (dono 08/12: "o Opus faz a programação e a lógica pesada; se pergunto algo simples — 'falta muito?' — o
+# Haiku ou até o Groq responde"): a CONVERSA começa no grátis (o Groq E o PC juntos — a escada que soma, soma()) e SÓ SOBE quando não tem
+# certeza — Haiku → Sonnet → Opus, pagos pelos CRÉDITOS DO MÊS do plano (cotas.bolso; sem plano ou sem créditos, são pulados sozinhos;
+# a reserva nunca na conversa). Quem fala com o dono continua sendo o robô; o degrau fica por baixo.
+CONVERSA = PENSAR + ('Haiku', 'Sonnet', 'Opus')
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
-    cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Sem crédito, os degraus
-    pagos são pulados até recarregar."""
+    cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Os degraus pagos gastam os créditos do mês
+    do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados."""
     c = cfg(); caminho = []; ultima = None
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
-        if d.get('usd_mtok') and not cotas.pode('claude_usd'):
-            caminho.append('%s: pulado (sem crédito ou sem o caderno das cotas)' % d['nome'])
+        b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
+        if d.get('usd_mtok') and not b:
+            caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
         elif _doente(d['nome']):
-            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(_SAUDE[d['nome']]['ate']))))
+            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(max((_SAUDE.get(d['nome']) or {}).get('ate', 0), _saude_le().get(d['nome'], 0))))))
         else:
             try:
-                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo); _anota_gasto(d, uso)
+                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b); _anota_gasto(d, uso, b)
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu']}
@@ -193,3 +240,88 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
             except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
         if ate and d['nome'] == ate and not ordem: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
+
+
+# A ESCADA QUE SOMA (dono 07/12 noite: "dois pensam melhor que um… três cérebros potenciados"; feita 08/12 — work/esbocos/stella-raciocinio
+# §A ESCADA QUE SOMA): (1) os de baixo TRABALHAM JUNTOS — o Groq e o PC respondem ao mesmo tempo, cada um SOZINHO; (2) a CONCORDÂNCIA vira
+# certeza — os dois concordam (compara) e com certeza = vale, sem gastar nada; (3) discordam, ou ninguém tem certeza = o de CIMA (o Claude,
+# pelos créditos do mês) recebe os FATOS (a pergunta inteira) + os rascunhos MARCADOS como rascunhos (podem estar errados: conferir com os
+# fatos, nunca copiar) e DECIDE; (4) sem o Claude, fala a melhor resposta (a de mais certeza) — o robô nunca fica mudo.
+RASCUNHOS = ('\n\nRASCUNHOS DE DOIS COLEGAS (podem estar ERRADOS — confira cada coisa com os fatos acima; não copie a opinião deles):\n%s\n'
+             'Decida a resposta certa e responda no MESMO formato JSON pedido acima.')
+
+
+# (d) O ROTEADOR QUE APRENDE + A AUDITORIA POR AMOSTRA (dono 08/12: "e se o PC e o Groq concordam mas estão errados?"; "o degrau agora é
+# usar Groq + PC + Claude juntos, atualizando de acordo com a disponibilidade"): cada resposta diz o seu TIPO (pessoas, conta, tela, toque,
+# regra, andamento, outro). Uma AMOSTRA das que o par concordou vai ao Claude conferir (em segundo plano, só com os créditos do mês); o
+# placar por tipo mora no cérebro (stellaAprendizado/roteador). O tipo em que o par erra JUNTO (< 80% em 10+ conferências) passa a subir
+# SEMPRE para o Claude conferir — quando há créditos; sem eles, vale o par e a resposta diz a dúvida.
+AUDITA, MINIMO_AUDITADAS, ACERTO_MINIMO = 0.10, 10, 0.80
+SORTE = __import__('random').random
+_ARQ_ROT = None
+
+
+def _rot_arq():
+    import casa as _c
+    p = _ARQ_ROT or _c.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, 'roteador.jsonl')
+
+
+def placar(tipo=None):
+    """{tipo: (conferidas, acerto do par)} — da auditoria guardada no cérebro."""
+    import guarda
+    P = {}
+    for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
+        if isinstance(x, dict) and x.get('tipo'): n, ok = P.get(x['tipo'], (0, 0)); P[x['tipo']] = (n + 1, ok + bool(x.get('ok')))
+    P = {k: (n, ok / n) for k, (n, ok) in P.items()}
+    return P.get(tipo) if tipo else P
+
+
+def arriscado(tipo):
+    p = placar(tipo) if tipo else None
+    return bool(p and p[0] >= MINIMO_AUDITADAS and p[1] < ACERTO_MINIMO)
+
+
+def _audita(texto, j, rasc, aceita, prazo, compara, cima):
+    """o Claude confere uma resposta em que o par concordou; anota no placar do tipo se o par estava certo."""
+    import guarda
+    r = pensa(texto + RASCUNHOS % rasc, (), aceita=aceita, prazo=prazo, ordem=cima)
+    if not r['resposta']: return
+    ok = compara(j, r['resposta']) if compara else True
+    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
+    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+
+
+def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus')):
+    import threading
+    c = cfg(); D = {d['nome']: d for d in c['degraus']}; R, caminho = {}, []
+    def um(nome):
+        d = D.get(nome)
+        if not d: return
+        if d['tipo'] == 'openai' and not cotas.pode('groq'): caminho.append('%s: pulado (a cota de hoje acabou)' % nome); return
+        if _doente(nome): caminho.append('%s: pulado (doente)' % nome); return
+        try:
+            txt, uso = _pergunta_degrau(d, texto, [], prazo); j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); _acertou(nome)
+            if isinstance(j, dict): R[nome] = j
+        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); _falhou(nome) if 'sem a chave' not in str(e) else None
+        except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler' % nome); _falhou(nome)
+    T = [threading.Thread(target=um, args=(n,)) for n in baixo]
+    for x in T: x.start()
+    for x in T: x.join()
+    serve = [n for n in baixo if n in R and (aceita is None or aceita(R[n]))]
+    rasc = '\n'.join('- %s: %s' % (n, json.dumps(R[n], ensure_ascii=False)[:600]) for n in baixo if n in R)
+    if len(R) >= 2 and len(serve) == len(R) and (compara is None or compara(*[R[n] for n in baixo if n in R])):
+        n = serve[0]; tipo = R[n].get('tipo')
+        if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o par costuma errar JUNTO neste tipo: o Claude confere (se há créditos)
+            caminho.append('%s: concordaram, mas o tipo "%s" é arriscado — o Claude confere' % (' e '.join(serve), tipo))
+        else:
+            if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
+                import threading; threading.Thread(target=_audita, args=(texto, R[n], rasc, aceita, prazo, compara, cima), daemon=True).start()
+            return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)]}
+    if len(R) == 1 and serve:   # só um pôde responder (o outro fora): vale como antes
+        n = serve[0]; return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n]}
+    if not caminho or 'arriscado' not in caminho[-1]:
+        caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
+    r = pensa(texto + (RASCUNHOS % rasc if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=cima)
+    if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
+    melhor = max(R.items(), key=lambda kv: float(kv[1].get('certeza') or 0) if str(kv[1].get('certeza') or '').replace('.', '', 1).isdigit() else 0, default=None)
+    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (melhor[1], melhor[0]) if melhor else r.get('ultima')}

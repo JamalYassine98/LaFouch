@@ -52,10 +52,11 @@ const cot = teste.slice(teste.indexOf('// TESTE (06/12/2026): o LIVRO DAS COTAS'
 const cotB = cot.slice(0, cot.indexOf('// TESTE (06/12/2026): as PENDÊNCIAS'));
 const pend = cot.slice(cot.indexOf('match /stellaPendencias/'));
 const tabela = (() => { try { return [...fs.readFileSync(path.join(RAIZ, 'work/stella/cerebro/cotas.py'), 'utf8').matchAll(/^    '([a-z_]+)':\s+\{'nome'/gm)].map((m) => m[1]); } catch (e) { return null; } })();
-ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cotB) && /allow create: if cracha\(\)/.test(cotB) && /allow update: if cracha\(\) && cotaOk\(p, request\.resource\.data, resource\.data\)/.test(cotB)
+ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cotB) && /allow create: if cracha\(\)/.test(cotB) && /allow update: if cracha\(\) && p != 'plano' && cotaOk\(p, request\.resource\.data, resource\.data\)/.test(cotB)
+  && /allow create, update: if dono\(\) && p == 'plano' && planoOk\(request\.resource\.data\)/.test(cotB)
   && !/allow (delete|write)/.test(cotB) && cotB.includes("'" + require('./stellamesa').COTA.campo + "'")
   && (!tabela || tabela.every((c) => cotB.includes("'" + c + "'") && cotB.includes("'" + c + "_fechado'"))),
-  'livro das cotas: só os crachás da Stella escrevem (cada cota só cresce, menos o estado), o dono e os robôs leem, ninguém apaga; os nomes = a TABELA do cotas.py; o campo da B8 é um deles');
+  'livro das cotas: só os crachás da Stella escrevem (cada cota só cresce, menos o estado), o plano do mês só o dono, o dono e os robôs leem, ninguém apaga; os nomes = a TABELA do cotas.py; o campo da B8 é um deles');
 ok(/allow read, delete: if dono\(\);/.test(pend) && /allow create, update: if cracha\(\)/.test(pend) && /resource\.data\.robo == request\.auth\.token\.robo/.test(pend)
   && /request\.resource\.data\.em == request\.time/.test(pend), 'pendências: o robô do crachá cria e substitui as suas (em = hora do servidor); o dono lê e apaga');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));

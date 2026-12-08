@@ -1,0 +1,157 @@
+diff --git a/src/89-notificacoes.js b/src/89-notificacoes.js
+index c68bba203..9b8d239d1 100644
+--- a/src/89-notificacoes.js
++++ b/src/89-notificacoes.js
+@@ -206,6 +206,7 @@
+   var PD_TELAS = ['mesa', 'central', 'robo', 'caso'], PD_VIVO = { t: 0, ultimo: '' };
+   function pdLe() {
+     if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
++    if (typeof stLePresenca === 'function') stLePresenca();   // quem está de pé (a Mesa mostra "fora do ar" só de quem está fora mesmo)
+     nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
+       var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
+         .filter(function (o) { return o.robo === 'argus'; })
+diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
+index da5cba195..1a3a52edc 100644
+--- a/src/89a-sala-argus.js
++++ b/src/89a-sala-argus.js
+@@ -22,6 +22,11 @@
+       '<span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '</span>') + '</span>' +
+       '<span class="saEt"><i></i>' + saNomeOlho(o.n) + (o.tela ? ' · ' + esc(o.tela) : '') + '</span></button>';
+   }
++  // o olho da vez quando ele está na Reunião: a câmera dele (reuImagem, o mesmo lugar da Reunião); tocar = ir à Reunião (lugar ›)
++  function saMonMesa(p, n) {
++    return '<button type="button" class="saMon on" data-act="view" data-id="reuniao" aria-label="Ver a Reunião">' +
++      '<span class="saTela">' + reuImagem(p) + '</span><span class="saEt"><i></i>' + saNomeOlho(n) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
++  }
+   var ICO_OLHO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+   function renderSalaArgus() {
+     var el = $('v-argus');
+@@ -29,14 +34,17 @@
+     var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
+     var roda = r && !saSelo(r) && r.feitas < r.total;
+     var nums = r ? (roda && SA_QUE[r.que] ? SA_QUE[r.que] + ' · ' : '') + '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
+-    var est = r ? (saSelo(r) ? 'Selo dado' : roda ? 'Conferindo' : 'Em repouso') : 'Em repouso';
++    // UM ARGUS SÓ (dono 07/12 04:32): sem rodada de conferência, o escritório diz o que ELE está fazendo de verdade — na Reunião (e o olho
++    // da vez mostra a câmera dele, a mesma da Reunião), de pé no PC ou na nuvem (a presença), ou fora do ar
++    var mesa = !roda && typeof reuArgus === 'function' ? reuArgus() : null, pres = (S.stellaPres || {}).argus;
++    var est = roda ? 'Conferindo' : saSelo(r) ? 'Selo dado' : mesa ? 'Na Reunião' : pres === 'pc' ? 'No PC' : pres === 'nuvem' ? 'Na nuvem' : 'Fora do ar';
+     var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
+     var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
+       '<div class="saBar"><i style="width:' + (r ? Math.round(100 * r.feitas / Math.max(1, r.total)) : 0) + '%"></i></div>' +
+       '<div class="saBloco"><section class="saCena"><div class="saQ"><video class="saV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>' +
+-      (roda ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (saSelo(r) ? ' ok' : '') + '">' + est + '</span></div>' +
+-      '<div class="saLb">' + saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>') + '</div>' +
+-      '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + saMon(saOlho(vez), 'on') + saMon(saOlho(pro), 'lado d') + '</div>' +
++      (roda ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (saSelo(r) ? ' ok' : est === 'Fora do ar' ? ' fora' : '') + '">' + est + '</span></div>' +
++      '<div class="saLb">' + (mesa ? 'Na Reunião' + (mesa.tela ? ' <b>' + esc(mesa.tela) + '</b>' : '') : saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>')) + '</div>' +
++      '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + (mesa ? saMonMesa(mesa, vez) : saMon(saOlho(vez), 'on')) + saMon(saOlho(pro), 'lado d') + '</div>' +
+       '<div class="saPts">' + Array.apply(null, Array(SA_OLHOS)).map(function (_, i) { var o = saOlho(i + 1); return '<i class="' + (i + 1 === vez ? 'on' : (o.estado === 'at' || o.estado === 'al') ? 'at' : '') + '"></i>'; }).join('') + '</div></section>' +
+       '<div class="saFaixa"><button type="button" class="saF" data-act="saPend" aria-expanded="' + !!S.saPend + '"><span>Pendências<small>' + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : 'nada agora') + '</small></span>' + SETA + '</button>' +
+       '<button type="button" class="saF" data-act="view" data-id="ajustes"><span>Mesa de trabalho<small>Ajustes</small></span><i aria-hidden="true">›</i></button></div>' +
+diff --git a/src/89b-sala-argus-vivo.js b/src/89b-sala-argus-vivo.js
+index 307fede0a..742d247d7 100644
+--- a/src/89b-sala-argus-vivo.js
++++ b/src/89b-sala-argus-vivo.js
+@@ -18,6 +18,21 @@
+   }
+   function fsMapa(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = fsV(f[k]); }); return o; }
+   function saAberta() { return S.view === 'argus' || S.view === 'argcam' || S.view === 'argfotos'; }
++  // A PRESENÇA DE VERDADE (dono 07/12 04:32): o PC e a nuvem escrevem presenca/<robô>/<pc|nuvem> {on} no banco ao vivo do teste; o app
++  // lê com o login do dono (a regra deixa) e S.stellaPres diz quem está de pé e onde — a Mesa da Stella e o escritório leem daqui
++  // (antes ninguém preenchia S.stellaPres: o Argus aparecia "fora do ar" trabalhando)
++  var ST_RTDB = 'https://lafouch-teste-default-rtdb.firebaseio.com';
++  function stLePresenca() {
++    if (!CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
++    nvToken().then(function (t) { return fetch(ST_RTDB + '/presenca.json?auth=' + encodeURIComponent(t), { cache: 'no-store' }); })
++      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
++      .then(function (d) {
++        var p = {}, antes = JSON.stringify(S.stellaPres || null);
++        Object.keys(d || {}).forEach(function (k) { var x = d[k] || {}; p[k] = (x.pc && x.pc.on === true) ? 'pc' : (x.nuvem && x.nuvem.on === true) ? 'nuvem' : ''; });
++        S.stellaPres = p;
++        if (JSON.stringify(p) !== antes && (saAberta() || S.view === 'mesa')) render();
++      }).catch(function () {});
++  }
+   // a frente que a sala mostra: a que está rodando agora; se nenhuma roda, a última que terminou
+   function saEscolhe() {
+     var L = SA_FRENTES.map(function (k) { return SA_VIVO.docs[k]; }).filter(Boolean);
+@@ -58,8 +73,11 @@
+   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
+   function saFotoOlho(n) { var r = saRodada(); return r ? saUrl('stellaArgus/' + r.que + '/' + n + '-agora.jpg') : ''; }
+   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
+-  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
+-  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
++  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } if (!SA_VIVO.p) { SA_VIVO.p = setInterval(stLePresenca, 15000); stLePresenca(); } }
++  function saDesliga() {
++    if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; }
++    if (SA_VIVO.p && !saAberta()) { clearInterval(SA_VIVO.p); SA_VIVO.p = 0; }
++  }
+   ['argus', 'argcam', 'argfotos'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
+   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
+   function saSemRodada() {
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+index fb302635d..5c9e9a184 100644
+--- a/src/97-reuniao-teste.js
++++ b/src/97-reuniao-teste.js
+@@ -21,10 +21,14 @@
+     return { quem: quem, chama: S.reuChama || [] };
+   }
+   // o que a câmera de cada um mostra (tvLeAqui, a cada 2 s com a Reunião à vista): redesenha só quando muda
++  // AS TELAS QUE MOSTRAM AS CÂMERAS DA MESA (um lugar só): a Reunião, a câmera ampliada e o escritório do Argus — UM ARGUS SÓ (dono
++  // 07/12 04:21): o Argus que trabalha na Reunião é o mesmo do escritório, e lá também se vê o que ele está fazendo
++  function reuCamVista() { return S.view === 'reuniao' || S.view === 'reucam' || S.view === 'argus'; }
++  function reuArgus() { return reuNaMesa().filter(function (p) { return p.id === 'ARGUS' && !p.vem; })[0] || null; }   // o Argus está na mesa agora?
+   function reuVe(ses, v) {
+     REU.vistos = REU.vistos || {};
+     var era = JSON.stringify(REU.vistos[ses] || null); REU.vistos[ses] = v;
+-    if (era !== JSON.stringify(v) && (S.view === 'reuniao' || S.view === 'reucam')) render();
++    if (era !== JSON.stringify(v) && reuCamVista()) render();
+   }
+   // a fala de cada um vira BALÃO em cima da câmera dele (como os robôs na Mesa da Stella); fica até a próxima fala dele
+   function reuFala(ses, texto) {
+diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
+index 7f895f8c6..262cc93e9 100644
+--- a/src/nucleo/teste-ao-vivo.js
++++ b/src/nucleo/teste-ao-vivo.js
+@@ -88,7 +88,7 @@
+   function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+     // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
+     // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
+-    if (era !== TV.estado && (S.view === 'reuniao' || S.view === 'reucam' || S.view === 'inicio')) render(); }
++    if (era !== TV.estado && (S.view === 'inicio' || (typeof reuCamVista === 'function' && reuCamVista()))) render(); }
+   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
+   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
+   var TV_URL = 'https://firestore.googleapis.com/v1/';
+@@ -241,7 +241,7 @@
+       // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
+       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
+       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
+-      if (TV.sessoes && TV.sessoes.length && (S.view === 'reuniao' || S.view === 'reucam') && typeof reuVe === 'function') tvLeAqui(cod);
++      if (TV.sessoes && TV.sessoes.length && typeof reuCamVista === 'function' && reuCamVista()) tvLeAqui(cod);
+       else vsFecha();   // ninguém olhando: o vídeo fecha (o PC para de filmar)
+       if (est === 'esperando') return;
+       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
+diff --git a/src/nucleo/video.js b/src/nucleo/video.js
+index a1f77df79..fe08c6021 100644
+--- a/src/nucleo/video.js
++++ b/src/nucleo/video.js
+@@ -21,7 +21,7 @@
+     pc.addTransceiver('video', { direction: 'recvonly' });
+     pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
+     pc.onconnectionstatechange = function () {
+-      if (pc.connectionState === 'connected' && (S.view === 'reuniao' || S.view === 'reucam')) render();
++      if (pc.connectionState === 'connected' && typeof reuCamVista === 'function' && reuCamVista()) render();
+       if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (VS.por[ses] === v) delete VS.por[ses]; render(); }   // volta a foto
+     };
+     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+diff --git a/www/style.css b/www/style.css
+index 07f715972..f64098206 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3169,6 +3169,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ .saV{position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);mask-composite:intersect}
+ .saRec{position:absolute;left:8px;top:8px;background:#000b;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}.saRec i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+ .saEst{position:absolute;left:8px;bottom:8px;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;background:#000b;border:1px solid var(--accent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
++.saEst.fora{border-color:var(--line);color:var(--mute)}   /* fora do ar: apagado (a presença de verdade, 07/12) */
+ .saLb{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:8px 8px}.saLb b{color:var(--accent);font-weight:600;letter-spacing:0;text-transform:none}
+ .saCar{position:relative;height:240px;margin:0 -8px;overflow:hidden}
+ .saMon{position:absolute;top:18px;width:108px;height:204px;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1117;opacity:.45;cursor:pointer}

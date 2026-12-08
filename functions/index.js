@@ -1050,7 +1050,16 @@ if (Ambiente.TESTE) {
       marca: (c, robo) => fsx().doc('stellaMesaNuvem/' + c + '-' + robo).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
         .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),
       fala: (c, id, m) => fsx().doc('salas/' + c + '/mensagens/' + id).set(m),
-      // [robô, código]: o trabalho sai quando a SALA acaba, não por hora (mesa sem prazo, dono 06/12 23:40)
+      // o escritório (UMA Stella, 07/12): um trabalho por robô — a marca escritorio-<robô> diz até quando o trabalho que está de pé
+      // espera conversa; true = não havia (liga um); cada conversa renova a marca (numa transação: duas conversas juntas ligam um só)
+      escritorio: (robo, ate) => fsx().runTransaction(async (t) => {
+        const ref = fsx().doc('stellaMesaNuvem/escritorio-' + robo), d = await t.get(ref);
+        const valia = d.exists && ms(d.get('ate')) > Date.now();
+        t.set(ref, { ate: admin.firestore.Timestamp.fromMillis(ate), pedido: ev.params.id });
+        return !valia;
+      }),
+      recusa: (texto) => ev.data.ref.update({ estado: 'falhou', resposta: JSON.stringify({ erro: texto }), respondido: admin.firestore.FieldValue.serverTimestamp() }),
+      // [robô, código | 'escritorio']: o trabalho sai quando a SALA acaba, não por hora (mesa sem prazo, dono 06/12 23:40)
       liga: async (robo, c) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
         data: { overrides: { containerOverrides: [{ args: [robo, c] }] } } }),
     }, p, Date.now());

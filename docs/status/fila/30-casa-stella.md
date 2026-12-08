@@ -1,0 +1,2 @@
+esboço pronto — esperando o dono
+A CASA DA STELLA + SAÍDA DO GITHUB (dono 08/12, vem primeiro): work/esbocos/casa-stella/ESBOCO.md — projeto só da Stella; porta OFICIAL só leitura + mudança só com o sim da digital (função stellaAplica no oficial); LABORATÓRIO livre; o teste vira só laboratório; saída do GitHub com as 12 dependências contadas; decisão do dono: sessões no PC (A) ou repositório só como mesa de trabalho (B, recomendado agora); backup no R2; custo ~zero (o cofre já passa do grátis: limpar versões); passo a passo com backup antes.

@@ -93,3 +93,357 @@ levemente vibrado (tepe), sem o R carioca forte nem o caipira · T/D antes de i 
 ou pré-tônico ficam t/d (dever) · e final → i, o final → u · L no fim da sílaba → u (mel, Brasil).
 FALTA: Lingua Libre (gravações por palavra, CC BY-SA) e um OUVIDO que ouça DIREITO cada contraste (s×ʃ, tepe×h×ɻ, tʃ×t) — o atual
 só ouve bem o tʃ (AUC 0,93); s×ʃ 0,64. Próximo: provar 2–3 ouvidos de sons nos nativos (carioca × paulista × Portugal × caipira) e ficar com o que ouve direito.
+
+## OBJETIVO DE HOJE (dono 07/12 manhã): "fazer a régua estudar a voz, para nunca mais errar SOTAQUE e ENTONAÇÃO; e uma forma de fazer as
+## frases eficientes, assim não precisa gerar centenas de milhares de frases repetidas". A régua é da Stella; a voz é de cada robô.
+### A · A régua estuda (sotaque + entonação) — aprende com nativos, nunca com regra inventada
+- SOTAQUE da frase inteira: ouvido XLS-R (medir/sotaque_frase.py). 1º exame 82,7% por frase (só 25 portugueses no Common Voice) — falta
+  mais acervo de Portugal (e do rio da Prata/Espanha para o espanhol) antes de valer; só entra na régua com ≥ 99% em quem ela nunca ouviu.
+- ENTONAÇÃO: o contorno da melodia (o tom ao longo da frase) aprendido de nativos lendo frases com "?", "!" e "." (as mesmas pessoas):
+  pergunta sobe no fim, exclamação tem força, afirmação pousa. Exame igual: acertar o tipo em ≥ 99% de quem ela nunca ouviu. Depois,
+  toda fala gerada passa pelos dois ouvidos; a que erra não sai (o gerador tenta de novo).
+### B · Frases eficientes — o LIVRO DE FALAS de cada robô (na voz dele), com a lógica:
+1. UMA frase = as palavras (sem pontuação, sem maiúscula); dentro dela as ENTONAÇÕES (afirma · pergunta · exclama…). "Buenos días",
+   "Buenos días?" e "Buenos días!" = uma frase, três entonações. Cada entonação é gerada UMA vez (na 1ª vez que é pedida) e fica.
+2. FRASES-MODELO com lugares: o que muda (números, nomes, telas) vai num LUGAR da frase ("Conferi {n} telas", "Senhor, {nome} chegou").
+   A parte fixa é gerada uma vez; o lugar é gerado à parte e entra NUMA PAUSA NATURAL da frase (onde se respira), nunca no meio da
+   melodia — é assim que soam bem os avisos de estação e de aeroporto. A régua confere a emenda (sem degrau de tom, volume ou ritmo);
+   emenda reprovada = a frase inteira é gerada de novo. Assim "Conferi 27 telas" e "Conferi 31 telas" não são duas gerações inteiras.
+3. O que ele diz sempre (bom dia, PC desligado, conferido…) a Stella grava antes, com o PC parado (como as 390 falas do site).
+4. Mudou a voz do robô ou a grafia de leitura de uma palavra → só as falas com aquela palavra são refeitas.
+Mora na ferramenta de voz da Stella (work/stella/ferramentas/voz), o livro de cada robô junto da voz dele.
+### C · Fechar o ciclo (dono 07/12 manhã: "o cérebro da própria Stella já saber o que falar, antes mesmo de ser solicitada a frase")
+5. O CÉREBRO FALA PELO LIVRO: quando a Stella pensa a resposta de um robô, ela já conhece o livro de falas dele e prefere as frases
+   (e frases-modelo) que ele já tem na voz — a resposta sai na hora, sem gerar. Só escreve uma frase nova quando nenhuma serve.
+6. ELA ADIANTA: com o PC parado (grátis), a Stella olha o que vem (a mesa aberta, as pendências, o que o dono costuma perguntar, os
+   casos parecidos do aprendizado) e prepara antes as falas prováveis de cada robô — quando o dono pergunta, a voz já está pronta.
+   Fala preparada e não usada some com o tempo (o livro não incha); a régua confere todas antes de entrarem no livro.
+### D · O caminho principal: ensinar o gerador NA FONTE (dono 07/12: "Sinceramente eu concordo com o plano, porque aí fecha tudo")
+7. Um treino curto do gerador de cada robô com horas de fala limpa de nativos do sotaque certo (o neutro brasileiro; o paraguaio do Argus)
+   — a régua da Stella é a professora no treino e a fiscal depois. Fala em fluxo (começa a falar antes de terminar), se o gerador fizer bem na placa.
+### AS 5 TRAVAS (a falha crítica do dono: "se a régua errar são horas jogadas no lixo ou aprendizado que não presta")
+T1 a régua passa no exame dela PRIMEIRO (≥ 99% em nativos nunca ouvidos), aqui, sem gastar o PC — abaixo disso não se treina nada.
+T2 PILOTO de 15–30 min com poucas falas; o dono ouve às cegas 5 frases antes × depois; não melhorou = para (perde-se meia hora, não horas).
+T3 o treino se examina sozinho a cada etapa em nativos guardados à parte; piorou = para e fica a melhor etapa.
+T4 a voz de hoje NUNCA é apagada; a nova só substitui quando ganhar no ouvido do dono, às cegas.
+T5 o juiz final é o DONO, não a régua.
+APROVADO pelo dono 07/12 (manhã): "Concordo, assim eu acho que vai fluir perfeitamente" — A, B, C, D e as 5 travas. Começa por T1.
+
+## RÉGUA PARTE 4 · ESPANHOL: a pista do "sh" (07/12, dono: "é o exercício PERFEITO para a régua")
+O Common Voice junta Paraguai, Argentina e Uruguai em "Rioplatense". A pista: o porteño/uruguaio diz "ll"/"y" como "sh/zh" ("posho"); o
+paraguaio não (ʎ / dʒ). Ouvido de SONS: wav2vec2 xlsr-53 espeak (medir/sheismo.py), exame por pessoa (medir/sheismo_exame.py), 1568 falas.
+- CONTROLE (o ouvido não inventa "sh"): Espanha 184 pessoas → 96% zero "sh"; México 180 → 98% zero. Passou.
+- GABARITO escondido: Argentina/Uruguai 7 de 8 com "sh" ≥ metade dos ll/y; Paraguai 2 de 2 com zero "sh"; interior (Córdoba, Catamarca)
+  quase zero (1 cordobês com "sh"). Poucos com o país escrito: vale como pista forte, não como os 99% da T1.
+- A VOZ DE REFERÊNCIA paraguaia (paraguaio-b0be.wav): zero "sh", "malaya" com ʎ e "y java" com dʒ = o paraguaio de livro.
+- O ARGUS (argus.wav, "¿Podés leer la frase acá frente a mí, sin esfuerzo?"): a frase NÃO tem ll/y — não dá para julgar o "sh" com ela.
+  E o ouvido ouviu um "sh" falso em "mí, sin" (o s colado). Por isso: (1) só conta o "sh" onde a frase tem ll/y (alinhar som × letra);
+  (2) o Argus precisa ser gerado com frases de prova cheias de ll/y ("Ya llegó la lluvia a la calle").
+- MELHORIA 1 testada (dono 07/12: "testarmos a melhoria antes de prosseguir"): o "sh" só conta ONDE a frase tem ll/y (a frase vira sons
+  esperados e é alinhada com o que o ouvido escreveu). Controle: Espanha 96% → 100% zero; México 98% → 99%. Gabarito igual (AR/UY 7/8, PY
+  2/2 com y/lh/dj). O "sh" falso do Argus em "mí, sin" sumiu: a frase dele agora diz "0 ll/y = nada a julgar". MELHORIA 2 (o Argus com
+  frases cheias de ll/y): pedida ao PC (recado 07/12), frases em argus-prova/.
+- O OUVIDO DO DONO conferiu (07/12): os 6 áudios (2 com "sh", 3 sem, o Argus de hoje) — "Excelente, funcionou à perfeição". A pista do "sh" vale.
+
+## RÉGUA PARTE 3 · ENTONAÇÃO — versão 3: A ESCOLA (dono 07/12: "a régua aprende, que nem a minha lógica da escola" — a mesma que deu
+## MUITO certo no sotaque). Substitui a v2 (regras "pergunta sobe"): o dono ouviu perguntas que DESCEM (áudios 1 e 2) — a regra erra.
+1 · OS LIVROS = exemplos de nativos (Common Voice es + pt; no português baixar mais perguntas e exclamações). Ninguém escreve regra.
+2 · OS SENTIDOS = o que ela percebe (já feitos e conferidos pelo ouvido do dono): o tom limpo em semitons da pessoa (o estalo e o pingo
+    reprovados), a força, o ritmo, a sílaba forte e o fim da fala; + a "impressão" da frase inteira (o mesmo ouvido que aprendeu o sotaque).
+3 · AS SÉRIES, do simples ao completo — só passa de série com a prova: 1ª pergunta sim/não × afirmação · 2ª exclamação · 3ª pergunta com
+    palavra ("¿Dónde…?") · 4ª o "fica no ar" (vírgula, lista) · 5ª o sotaque da melodia (paraguaio × porteño, com o gabarito do "sh").
+4 · A PROVA de cada série = nativos que ela nunca ouviu; responde só com certeza (≥ 99%), no resto "dúvida" — como no sotaque (69% das
+    falas respondidas com 99,4%). Ao passar de série, as provas das séries anteriores rodam de novo: ela não esquece.
+5 · O PROFESSOR (o dono) ouve só os ERROS e as DÚVIDAS, poucos por vez. A correção dele vira o gabarito (quando a pontuação mente — uma
+    pergunta lida como afirmação) e fica guardada para sempre no caderno da Stella; os erros do medidor viram conserto (como o 3 e o 4).
+6 · O QUE ELA APRENDE é da STELLA (vale para os 6 robôs); a voz é de cada robô.
+7 · A FORMATURA = ensinar o Argus: as frases de prova do PC ("Buenos días" × 3 e as do "sh") têm de soar como as dos nativos que ela
+    estudou; a que não soa, o gerador refaz.
+Feito antes da escola (vira os sentidos, item 2):
+PASSO 1 feito (07/12, dono: "ir aos poucos"; medir/entonacao_passo1.py, 10 pessoas × pergunta sim/não + afirmação): o MEDIDOR presta —
+praat × pyin concordam em 95% dos pedaços; 1 fala reprovada no controle (era inglês, "Do You Puffy?"), 1 com oitava pulando (16%).
+Olhada crua (sem o lugar certo): a pergunta sobe mais que a afirmação da mesma pessoa em 9 de 10 (mediana +7 semitons). Lições para o
+passo 2: (a) "pergunta" só se a frase COMEÇA com ¿ (títulos entre aspas "¿Sabes?" no meio da frase não são pergunta); (b) a falha é uma
+afirmação que "sobe" 25 semitons no fim — provável ruído/voz rouca no fim, o lugar certo (sílaba forte) deve resolver; o dono ouve.
+- O OUVIDO DO DONO no áudio 3 ("Tome el gatillo un poco fuerte."): "não sobe". CAUSA achada: os dois medidores pegaram 400 Hz num
+  estalo do "te" de uma voz de 105 Hz. CONSERTO (lógica, um lugar só: limpa()): só vale o tom que voz humana pode ter — pedaço com voz
+  ≥ 40 ms e dentro de uma oitava da nota do meio da própria fala. Nas mesmas 10 pessoas: 10 de 10. Em 10 pessoas NOVAS (semente 11):
+  7 de 10 — a olhada crua (último 30% × meio) não basta: o passo 2 (medir na sílaba forte) é necessário. Entraram também "perguntas"
+  que não são (inglês "Am I Right?", duas perguntas numa fala, "Pero… ¿…?"): a escolha das falas também é do passo 2.
+PASSO 2 (07/12, medir/entonacao_passo2.py + entonacao.py: a sílaba forte pela regra fixa, a hora dela pelo mesmo ouvido de sons do "sh"):
+- 1ª tentativa ("o fim" = o último pedaço com voz): PIOROU (3 de 8 nas duas sementes). Causa vista: em "¿no se encuentra bien?" o tom sobe
+  118 → 158 Hz no "bien" e cai a 87 Hz no "n" final (voz rouca no fim) — o último pedaço escondia a subida.
+- 2ª: a subida = o ponto mais alto depois da sílaba forte − o tom dela. O PAR (pergunta sobe mais que a afirmação da mesma pessoa): 6 de 8
+  e 7 de 8 (13 de 16 = 81%). Cada uma por si (pergunta > 2 semitons ≥ afirmação): 5/8 e 4/8 — ainda longe. 3 falas sem a sílaba forte
+  achada (o alinhamento). Ainda não é o "perfeito" do "sh": o senhor ouve as 2 perguntas que "não sobem" e as 2 afirmações que "sobem"
+  — se quem leu leu assim, o erro é do gabarito; se não, é do medidor.
+- Obs.: a escolha nova das falas trocou algumas pessoas (não são exatamente as 20 do passo 1).
+
+## A ESCOLA DA VOZ — APROVADA pelo dono 07/12 ("Aprovado, continue") — substitui a divisão em "partes 1–4" da régua
+A régua da Stella é UMA escola; cada problema da voz é uma MATÉRIA, e toda matéria usa a MESMA metodologia que acertou o sotaque
+(dono: "é só aplicar a mesma metodologia para essas matérias"): (1) estudar nativos, sem regra · (2) uma pista física medida no lugar
+certo · (3) um controle que prova que o ouvido não inventa · (4) prova em quem ela nunca ouviu, gabarito escondido, "dúvida" sem certeza
+· (5) o ouvido do dono por último — o erro vira a causa e o conserto; a correção dele vira gabarito para sempre. Só entra em uso a
+matéria que passou na prova; daí ela ensina o gerador (refaz · grafia de leitura · treino curto, plano D). O que ela aprende é da Stella
+(os 6 robôs); a voz é de cada robô. Mora onde já existe (ferramentas/voz/regua), nada de nome novo.
+AS MATÉRIAS e a ORDEM aprovada (com as peças que JÁ existem — nada se refaz em dobro):
+ 1 IDENTIDADE (nova): o Argus soa sempre o Argus, cada robô a sua voz — o timbre de cada fala × a voz aprovada (casa.robo_voz).
+ 1 SOM LIMPO e SOAR HUMANO: sem metal, chiado, estalo, corte, respiro falso; melodia viva. Peças: natural.py (UTMOS), o porteiro NISQA,
+   medidas.py (o robótico), ouvido.py (aprende do banco de erros).
+ 2 PRONÚNCIA de cada palavra: sons difíceis → palavras da loja → frases; o som esperado × o ouvido, letra por letra (o alinhamento do
+   "sh", sheismo_exame.alinha). Peças: sons.py, os dicionários, as grafias de leitura. Erros do dono 06/12: "está"→"exta", "já sei a causa".
+ 3 ENTONAÇÃO: as séries (sim/não × afirma → exclama → pergunta com palavra → "fica no ar" → melodia PY × porteño); a pergunta pode subir
+   ou DESCER (o dono ouviu). Peças: medir/entonacao.py (tom limpo, sílaba forte, fim da fala) — e regua_forte.py tem OUTRA sílaba
+   forte (Whisper + Kokoro): ao montar a matéria, fica UMA só (regra 12c).
+ 3 RITMO e PAUSAS: respirar na vírgula/ponto, velocidade e alongamento na faixa dos nativos, a emenda das frases-modelo sem degrau.
+   Peça: ritmo.py.
+ 4 SOTAQUE regional do Brasil (neutro × carioca/caipira/nordestino) pelas pistas do mesmo tipo do "sh": o "s" chiado no fim da sílaba,
+   o "r" caipira, o "ti/di" sem o "tchi/dji", as vogais. O sotaque frase inteira (BR × PT) e o do Argus (PY × rio da Prata) já passaram.
+MATÉRIA IDENTIDADE · PASSO 1 (07/12, medir/identidade_passo1.py, 80 nativos es+pt × 4 falas, ECAPA VoxCeleb): o ouvido de timbre
+separa — a mesma pessoa se parece 0,62 (mediana), pessoas diferentes 0,08. Na prova (metade nunca vista): "é a mesma" nunca errou
+(85% respondidas, 15% dúvida); o cruzamento dá 4,2% de erro dos dois lados. A maior parte do erro vem do GABARITO: contas do Common
+Voice com MAIS DE UMA VOZ (pt 39ab5350: as falas 1 e 4 se parecem 0,69, as 2 e 3 0,72, e entre elas ~0) — como o "Rioplatense" que
+juntava 3 países. O ouvido do dono decide se são 2 pessoas; se forem, essas contas saem do gabarito e a prova roda de novo.
+- O OUVIDO DO DONO (07/12): "são duas pessoas" (pt 39ab5350). Virou regra (duas_vozes: as 4 falas se dividem em 2 + 2 parecidas por
+  dentro ≥ 0,5 e diferentes entre si ≤ 0,2) e saiu do gabarito. Prova de novo: pessoas diferentes 80,6% respondidas com 0 erro;
+  a mesma pessoa 66,7% respondidas, 0,8% erro (2 pares); cruzamento 4,2% → 3,0–3,3%. Sobram 3 contas que não se parecem consigo
+  mesmas sem dar 2 + 2 (es 5379aa78, pt 5319e4ca, pt 7b6a772c): microfone/ruído diferente ou 3 vozes — o ouvido do dono decide.
+- O OUVIDO DO DONO conferiu também QUAIS: "1 e 4 são uma pessoa, 2 e 3 são a outra" — exatamente o que o ouvido de timbre disse antes (0,69 e 0,72). A pista da identidade vale.
+MATÉRIA SOM LIMPO · PASSO 1 (07/12, medir/limpo_passo1.py): 5 estragos feitos à mão (o gabarito: sabemos o que estragamos) em falas de
+nativos; o corte de cada pista = o pior nativo "limpo" da metade A; prova na metade B (nunca vista), sem comparar com a original (na voz
+gerada não existe original). CORTE (buraco de silêncio digital) 30/30 · ESTOURO 29/30 · nenhum dos dois acusou fala limpa. RUÍDO 12/30
+e ESTALO 12/30: os LIVROS estão sujos — o Common Voice é gravado em casa (o pior nativo tem 13 dB de chiado e cliques de verdade), então
+o corte fica frouxo. METAL 3/30: a pista (harmônicos, HNR) é fraca. Lições: (1) para esta matéria os livros têm de ser gravações LIMPAS
+(as âncoras do dono br1/limpa-6, o espelho da Rádio Câmara — no PC); (2) o metal se aprende de EXEMPLOS (a voz × a mesma voz refeita sem
+fase), como o sotaque, e não de uma conta pensada; o "soar humano" (UTMOS, natural.py) roda no PC (aqui o download é bloqueado).
+- O METAL APRENDIDO (medir/limpo_metal.py, como o sotaque: XLS-R + separador, 80 pessoas nos livros, 40 OUTRAS na prova): 70 de 80
+  certas, 0 erro, 10 dúvida (a conta pensada pegava 3 de 30). Controle: o RUÍDO foi chamado de metal 10 de 40 (estalo 0, corte 0,
+  estouro 1) — ela aprendeu "sujo", não "metal". Conserto da escola: mostrar nos livros também o que NÃO é metal (--com-outros).
+- COM O QUE NÃO É METAL nos livros (--com-outros): prova 71 de 80 certas, 0 erro, 9 dúvida; CONTROLE: ruído, estalo, corte e estouro
+  chamados de metal 0 de 40 cada (era o ruído 10 de 40). O metal vale. Falta: chiado e estalo com LIVROS LIMPOS e o "soar humano"
+  (UTMOS) — os dois no PC.
+
+## O ARGUS NA ESCOLA (07/12, medir/argus_prova.py; as 15 falas que o PC gerou em argus-prova/ + 30 livros limpos em limpos/)
+- SOTAQUE: 22 de 22 ll/y sem "sh" (y/lh/dj) — o paraguaio dele está certo no "ll/y".
+- SOM LIMPO: as 15 limpas (sem corte, estouro, chiado, estalo; metal 0,00 em todas); UTMOS do PC 4,03–4,42.
+- IDENTIDADE: 11 de 15 "é ele" (0,65–0,86 com a voz aprovada); 4 em DÚVIDA (frases 1, 1b, 4, 5: 0,43–0,49) — e nessas ele se parece
+  IGUAL com a voz paraguaia de referência (0,44–0,49), enquanto nas "é ele" se parece mais com ele que com ela. Pista (não prova) de
+  que nessas tomadas a voz escorregou. Tomadas entre si 0,60–0,69. O ouvido do dono decide (1 × 2).
+- ENTONAÇÃO (o par): "¿Buenos días?" tomada 10 sobe +10,3 st (pergunta); tomada 10b +0,4 (chapada ou pergunta que desce?);
+  "Buenos días." +0,9; "¡Buenos días!" sem mais força que a afirmação (−19,7 × −20,5 dB) e mais grave (91 × 110 Hz); 9b sem medida.
+  "¿Dónde está el Argus?" +0,6 (a pergunta com palavra pode descer). O ouvido do dono decide 10 × 10b e a exclamação.
+- O OUVIDO DO DONO no Argus (07/12): C "Buenos días." → "buenos díaX (leve, mas fala)" · D "¿Buenos días?" (a que subia +10 st)
+  "quase perfeito, mas ainda soa como AFIRMAÇÃO" · E soa como afirmação · F "não soa como exclamação". B (identidade) — pendente.
+  LIÇÕES: (1) o ouvido de sons escreveu "s" em C: ele é grosso demais para o "s" que puxa para "x" — a pista tem de ser FÍSICA no lugar
+  certo: o "brilho" do chiado de cada "s" alinhado (o "s" ~ 7 kHz, o "x/ʃ" ~ 4 kHz; medidas.py já tem sopro_centro_hz), com o controle
+  dos nativos de espanhol. Ele achou OUTRO vazamento do português: "buenʊs" (o "o" fechado em "u", que o espanhol nunca faz) em 9 e
+  10b. (2) A ENTONAÇÃO ainda não passou na prova da escola — usei antes da hora: subir +10 st NÃO bastou para soar pergunta. Ela tem de
+  aprender das perguntas dos NATIVOS (a escola, série 1) e não de "subiu quanto". (3) O conserto no gerador já tem peça: geracao/prosodia.py
+  (copia a melodia de uma referência) — o Argus pode copiar a melodia de uma pergunta/exclamação de nativo.
+- O OUVIDO DO DONO no B (identidade, frase 1, 0,43 com a voz aprovada): "Ainda é o Argus, e inclusive eu AMEI, porque a voz do ser humano
+  tem leves mudanças dependendo do tom e da forma de falar"; e (dono): "não é bem um erro, ela ACERTOU que ela soa diferente dos demais,
+  mas ainda soa como o Argus". LIÇÃO: a régua ouviu certo (a diferença existe); faltava saber o que a diferença QUER DIZER — a variação
+  natural é QUALIDADE, não outra pessoa. A régua comparava com UMA
+  gravação só (argus.wav); o certo é comparar com a FAMÍLIA de falas aprovadas do robô (agora as 15 do PC, todas "é ele" pelo dono) —
+  o tamanho da variação dele vem delas, e a dúvida só fica para o que sai dessa família. A B entra na família como resposta do professor.
+MATÉRIA PRONÚNCIA · PASSO 1 (07/12, medir/pronuncia.py + pronuncia_passo1.py): o "brilho" do "s" no fim da sílaba (o centro do chiado,
+no pedaço alinhado). No Argus "Buenos días.": 5,1 kHz no "buenos" e 4,3 kHz no "días" — o "días" é o mais baixo (o "díaX" do dono).
+Nos nativos NÃO separou: chiadores (carioca/Portugal) mediana ~4,5 kHz × paulistas/espanhol ~5,3 kHz, mas misturados (prova 6 certas,
+3 ERROS, 37 dúvida; medir a 16 kHz — cortado em 8 kHz — era pior ainda e foi trocado pela taxa original). CAUSA: o gabarito é fraco —
+"sou carioca" não quer dizer que TODO "s" dele chia — e um número só (o centro) é pouco. PRÓXIMO (a escola): aprender o "s" × "x/ʃ"
+onde o som é CERTO para qualquer pessoa — "ch"/"x" do português ("chuva", "xícara": sempre ʃ) × o "s" do começo ("sapo": sempre s) —
+o espectro inteiro do pedaço, como o metal; depois ver para que lado cai o "s" do fim de sílaba (controle: o carioca cai mais para ʃ que o
+paulista) e o do Argus.
+ENTONAÇÃO NA ESCOLA · 1ª prova (07/12, medir/entonacao_escola.py; livros: 7.037 falas de 1.632 pessoas em português, baixa_cv22.py
+--entonacao): a régua ouviu só a MELODIA (tom em semitons, força, duração — sem regra) e aprendeu. Prova em pessoas nunca ouvidas:
+58% no geral (o acaso é 33%); com certeza ≥ 0,8 responde 12% e acerta 85% (afirma 89%, pergunta 90%, exclamação só 11%). FRACO.
+Pergunta: é a régua que ouve mal ou as pessoas do acervo LEEM sem fazer a melodia (o que o dono já ouviu nos áudios 1–4)? O teto humano
+decide: 10 falas às cegas (5 perguntas + 5 afirmações) para o ouvido do dono — se ele também não distingue, o livro é que é fraco
+(e o remédio é o "leitor que atua"); se ele distingue e a régua não, a régua precisa ouvir mais (a impressão inteira, não só o tom).
+## MATÉRIA 7 · PERSONALIDADE — o JEITO DE FALAR (dono 07/12: "a forma que a pessoa fala reflete a personalidade dela, isso vai servir
+## para quando gerarmos os outros 5 robôs"; "Sim" = entra como matéria 7). A ficha de personalidade de cada robô (a do Argus já existe,
+## pede_stella) passa a valer também para COMO ele soa: velocidade, energia, tamanho da melodia, pausas, calor/firmeza — aprendidos de
+## exemplos (pessoas reais com jeitos diferentes; acervos de fala com emoção/estilo), nunca regra minha. O DONO escolhe pelo ouvido o jeito
+## de cada robô entre candidatas; as escolhidas viram a FAMÍLIA dele (como a identidade); toda fala tem de caber no jeito dele ("não é
+## assim, é assim", com o exemplo). Objetivo do dono: com a régua completa, escolher a voz de cada robô e ele já nasce com a voz pronta.
+
+## A STELLA PEDE CERTO — eficiência da geração (dono 07/12: "a Stella aprender a solicitar corretamente a voz, para não ficar refazendo
+## toda hora"; "certifique que não sejam duplicadas… acrescentar coisas novas e melhorar o que já existe"). CONFERIDO contra o que existe:
+| ideia | o que JÁ existe | o que muda |
+| caderno de receitas (o que fez a régua aprovar: grafia, pontuação, melodia de referência, ajustes do gerador) | verdade/grafias_<gerador>.json (só a GRAFIA de cada palavra, por gerador) | MELHORA: o mesmo arquivo passa a guardar a receita inteira do pedido, por tipo de frase (pergunta curta, exclamação, número…) — nada de arquivo novo |
+| pedir certo da 1ª vez | escolha.py gera SEMPRE várias versões (4 velocidades × 2 finais = 8) e fica a melhor | MELHORA: começa pela receita que já deu certo; só gera as outras se a régua reprovar — 1 tomada em vez de 8 quando a receita existe |
+| receita que reprovou não se repete | o caderno da Stella guarda cada "bom/ruim" do dono como lição | MELHORA: o caderno passa a guardar também o "ruim" da RÉGUA (a receita que falhou), não só o do dono |
+| placar de eficiência (tomadas por fala, por robô) | o placar do aprende.py (quantas palavras cada gerador domina) | MELHORA: o mesmo placar ganha "tomadas por fala"; se não cair com o tempo, vira assunto de estudo da Stella (o estudo sozinha) |
+| não gerar de novo o que já foi falado | o livro de falas (B, aprovado) — que já substituiu o "banco de falas" de 28/11 | nada novo: é o B |
+| dúvida da régua vira pergunta ao dono | o caderno da Stella + as pendências do bom dia | NOVO só o caminho (a dúvida entra nas pendências, poucas por vez); a resposta vai para o mesmo caderno |
+| identidade pela família de falas aprovadas | regua/confere.py "semelhança com a voz aprovada" (com 1 áudio) e a ficha_voz.json de cada robô | MELHORA: a semelhança passa a ser com a família aprovada pelo dono |
+| matéria 7, o jeito de falar | ficha_voz.json: tom médio, faixa de velocidade, energia ESCRITOS À MÃO ("Argus grave e calmo; Lulinet e Laulinet mais leves e rápidas") | MELHORA: os números saem da família que o dono escolheu de ouvido (aprendidos), não escritos à mão |
+ENTONAÇÃO NA ESCOLA · espanhol (07/12; 9.362 falas de 2.082 pessoas): prova em pessoas nunca ouvidas 67% (acaso 33%); com certeza
+≥ 0,8 responde 20% e acerta 88% (afirma 92%, pergunta 90%, exclamação 37%). No ARGUS, às cegas (sem saber o que o dono ouviu): só a D
+("¿Buenos días?" 10) com certeza — "pergunta 0,98" (o dono: "quase perfeito, mas ainda soa como afirmação"); E, F, C, a 12 e a 8:
+todas em dúvida (≤ 0,58), e as frases curtas puxam para "exclamação" — CAUSA provável: nos livros as "!" são frases CURTAS ("¡Hola!"),
+então ela aprendeu "curta = exclamação" (o tamanho, não a melodia). Ainda NÃO passou. Remédios (escola): comparar com livros do mesmo
+tamanho (frases curtas com frases curtas) e livros de LEITORES QUE ATUAM; e o teste às cegas do dono (10 falas) diz se o livro é fraco.
+PRONÚNCIA POR PALAVRA · 1º EXAME (07/12, medir/palavras_nativos.py + palavras_exame.py; 48 palavras com turma de 5–20 nativos de
+espanhol, a impressão XLS-R da palavra; "cabe" = tão perto da turma quanto os nativos entre si). CONTROLE 1 (nativo tirado da turma):
+802 cabem, 93 dúvida, 0 "não cabe". CONTROLE 2 (nativos de PORTUGUÊS dizendo lado/frente/dias/sem): quase todos "CABEM" — REPROVADO:
+o "cabe" é frouxo (a impressão guarda mais a VOZ e o microfone da pessoa que a pronúncia). A pergunta de duas turmas ("soa mais à
+turma do espanhol ou à do português?") acerta mais (sem: 13 de 20 → português; dias: 4 de 7), mas não basta. O ARGUS às cegas: tudo
+"cabe" (frouxo); na pergunta das duas turmas, o "días" da C (9) saiu "mais perto do PORTUGUÊS" — o que o dono ouviu ("díaX") — e
+também 10b e 11; 9b e 10 "espanhol". Pista, não prova (o controle 2 não passou). PRÓXIMO (a escola, sem regra): (1) o ouvido certo
+para pronúncia — a camada de dentro do OUVIDO DE SONS (treinado para dizer o SOM, não quem fala), no lugar do ouvido do sotaque;
+(2) turmas maiores (centenas de nativos por palavra) e mais palavras escritas igual nas duas línguas para o controle.
+ENTONAÇÃO PELA CARTILHA (07/12 noite, medir/cartilha_escola.py; a cartilha do PC cortada em 102 frases do professor):
+- DIAGNÓSTICO: o ouvido do Common Voice ouvindo o PROFESSOR acertou 28 de 102 (abaixo do acaso; chamava toda frase curta de "exclamação")
+  — o dono estava certo: o livro era o problema.
+- O professor LIMPOU o Common Voice (ficaram 3.312 de 9.362) e a régua estudou o livro limpo. PROVA nas aulas nunca ouvidas
+  ("¿Eres Javier?"/"Eres Javier.", Clark, Angelines, "Hace calor" × 3): 3 de 9 — e errando COM CERTEZA. REPROVADO.
+- CAUSA (a metodologia do "sh", passo 2 esquecido): a melodia foi dada ESTICADA na frase inteira, e não NO LUGAR CERTO (a última sílaba
+  forte até o fim, onde a pergunta e a afirmação se separam — o par "¿Eres Javier?"/"Eres Javier." só difere ali). E 93 frases do
+  professor (muitas de diálogo, várias vozes) é pouco para aprender sozinho.
+- PRÓXIMO: o mesmo estudo com a melodia NO LUGAR CERTO (da sílaba forte ao fim, medida em relação ao tom da própria sílaba forte, com a
+  hora que o ouvido de sons dá) e o PAR da mesma pessoa (a cartilha tem a mesma frase dita de 2–3 jeitos): comparar as versões entre si.
+ENTONAÇÃO NO LUGAR CERTO (07/12 noite, medir/entonacao_lugar.py; a melodia da última sílaba forte ao fim; 989 falas do CV + a cartilha):
+PROVA 3 de 7 (2 aulas ficaram sem a sílaba forte achada) — de novo errando COM CERTEZA ("Hace calor." → pergunta 0,99; "¡Hace calor!" →
+pergunta 0,99). O livro limpo ficou com só 41 perguntas. REPROVADO de novo. O que as duas tentativas mostram: (1) o professor da
+cartilha é POUCO (80 frases de diálogo, só 4 conjuntos da MESMA frase dita de jeitos diferentes) e o Common Voice limpo por um
+professor fraco continua fraco; (2) o que funcionou até hoje foi COMPARAR versões da mesma frase da mesma pessoa (13 de 16 pares no
+passo 2; o "Buenos días" × 3 do dono). Caminhos (para o dono escolher): mais aulas de professor (o PC procura outros cursos abertos com
+áudio); o DONO como professor (bilíngue, do Paraguai: a mesma frase dita de 3 jeitos — o sotaque certo do Argus); e a régua comparando
+as versões da mesma frase com as do professor ("o professor diz assim, você disse assim").
+
+## ENTONAÇÃO · O EXERCÍCIO (dono 07/12 noite: "você ensinou a ela o que é uma pergunta?" — a raiz: ela aprendeu o SOM sem o SENTIDO;
+## "não precisamos trocar o material, podemos ser criativos e reutilizar o próprio material"; o formato: "é exatamente o que eu imaginei")
+O material precisa das 4 coisas — INTENÇÃO (por que a pessoa fala assim) · CONTEXTO (a pergunta seguida da resposta) · CONTRASTE (a mesma
+frase com intenções diferentes) · EXPLICAÇÃO (o que muda e por quê) — e o material de hoje JÁ as tem, se reaproveitado:
+- contraste: a pergunta de cada pessoa × a afirmação DELA MESMA (o Common Voice baixado tem as duas por pessoa);
+- os bons professores saem do próprio livro: fica quem faz a pergunta soar diferente da própria afirmação; quem lê tudo igual sai;
+- contexto: nos diálogos da cartilha a RESPOSTA prova a pergunta ("¿qué tal?" → "Muy bien");
+- intenção: o TEXTO diz (palavra de pergunta, "¿", "¿no?"); a Stella lê o sentido e a régua confere se a voz entregou.
+O FORMATO de cada exercício (aprovado): 1 o sentido antes do som (o que a pessoa quer) · 2 o contraste (o que mudou e ONDE — da sílaba
+forte ao fim) · 3 o contexto (a resposta prova a pergunta) · 4 a regra com as palavras dela ("nesta voz, quando a pessoa quer saber, a
+melodia faz ___ a partir da sílaba forte") · o gabarito: o texto, a resposta do diálogo e o ouvido do dono.
+CUIDADO (dono): no diálogo C (cartilha 8) a professora fala INGLÊS por um momento — as aulas têm instruções em inglês no áudio. Antes de
+qualquer exercício, cada pedaço passa pelo ouvido de LÍNGUA (o VoxLingua que a régua já tem): o que não é espanhol sai.
+O EXERCÍCIO EM POUCAS FRASES (07/12 noite, medir/exercicio_entonacao.py; a didática do dono: o sentido pelo texto do PROFESSOR, o
+contraste da MESMA frase no lugar certo, a regra com as palavras dela; o número da aula — "uno", "dos" — tirado do começo de cada áudio):
+- A REGRA que ela tirou das aulas: "quando a pessoa quer saber, a melodia, da sílaba forte até o fim, fica −0,6 semitons em relação à
+  afirmação no começo, +4,7 no meio e +15,7 no fim" (sobe no fim).
+- A PROVA (tira um par, aprende com os outros): 5 de 5 — mas são só 2 pares independentes (Angelines e Hace calor); em Javier e Clark a
+  afirmação ficou sem a sílaba forte achada (o alinhamento — a consertar).
+- O ARGUS às cegas (1 = tão clara quanto a pergunta do professor): D "¿Buenos días?" (10) 1,22 · E (10b) −0,04 · F (11) 0,22.
+  O dono tinha dito: E "soa como afirmação" — a régua CONCORDA (−0,04). D "quase perfeito, mas ainda soa como afirmação" — a régua diz
+  pergunta clara (1,22, sobe até mais que o professor): DISCORDAM — o dono decide.
+DICA DE OURO DO DONO (07/12 noite): "às vezes não é a frase inteira que mantém a mesma entonação" — "¡Hace calor! ¿No?" · "Hace calor,
+¿no?" · "¿Hace calor? ¿No?": a frase tem PEDAÇOS de entonação (cada um com a sua melodia, na SUA sílaba forte). Mudanças:
+1. A régua corta a frase nos pedaços (a pontuação de dentro: , ¿? ¡! e as pausas de respiro, com a hora que o ouvido de sons dá) e
+   julga CADA pedaço no seu lugar certo — não a frase inteira por um sinal só.
+2. O gabarito é POR PEDAÇO (o Common Voice e a cartilha etiquetavam a frase inteira pelo último sinal — errado quando mistura).
+3. Um tipo novo: a PERGUNTA DE CONFIRMAÇÃO ("¿no?", "¿verdad?", "né?"): quem fala já sabe e pede um "sim" — melodia própria.
+4. O livro de falas (B) e as receitas (a Stella pede certo) guardam a entonação POR PEDAÇO; a emenda das frases-modelo também.
+5. Os três exemplos do dono viram aula de contraste (o mesmo "Hace calor" em três combinações).
+- PASSO 1 feito: o corte das aulas Javier/Clark — DUAS causas no alinhamento (um lugar só): o ouvido escreve a vogal LONGA ("eː", "ɑː")
+  e ela contava como outra vogal (sheismo_exame._custo: a vogal longa é a mesma vogal); e o núcleo "ie" de "Javier" virou um "eː" só
+  (entonacao.nucleo: vale a 1ª vogal do núcleo INTEIRO que o ouvido achou). Clark voltou; a prova foi a 6 de 6 (3 frases independentes);
+  a regra: −0,3 · +8,9 · +16,4 semitons; o Argus: D 1,16 · E −0,03 · F 0,21. O controle do "sh" não mudou (100% / 99%). Javier "." ainda falta.
+- PASSO 2 (os bons professores do próprio livro): 42 pessoas do Common Voice com pergunta sim/não E afirmação; a pergunta delas × a
+  própria afirmação, pela régua do professor (1 = tão clara quanto ele): 17 ≥ 0,5 (bons professores) · 17 entre 0 e 0,5 · 8 ≤ 0 (leram
+  a pergunta como afirmação). O ouvido do dono confere 4 às cegas (as 2 melhores e as 2 piores; chave em /tmp/cv22/professores_cego.json).
+- O OUVIDO DO DONO nos 4 professores (07/12 noite): "as que eu desconfiei, acertou" — a régua do professor separou os bons professores (2 e 4) dos que leram chapado (1 e 3) como o dono ouviu. A escolha dos bons professores pelo próprio livro VALE. (A 3 tem pedaços — ", ¿vale?" — a medir por pedaço.)
+O EXERCÍCIO DO ÚLTIMO PEDAÇO (07/12 noite, medir/exercicio_pedaco.py; o dono: "na 1 ela afirma do início e só em PARTIDO vem a pergunta;
+na 3, só no ¿VALE?"): dentro da mesma fala, a última palavra × as outras (tom, subida dentro da palavra, ponto alto, alongamento),
+a regra tirada do professor (a subida DENTRO da última palavra: +10,5 st).
+- Professor (tirando um par): 9 de 10 (errou "¿Eres Javier?").
+- As 4 pessoas: as perguntas da 1 e da 3 agora dão "pergunta no fim" — ONDE o dono ouviu (antes: "chapadas"); a 2 também. MAS as
+  AFIRMAÇÕES da 1, 2 e 3 também deram "pergunta no fim" (alarme falso em 3 de 4) e a 4 ("¿vivirías?", uma palavra só) não tem com o
+  que comparar. Ainda NÃO passou: ela acha a pergunta onde ela está, mas também acha onde não está.
+- O Argus: D 2,21 · E 0,78 · F 0,63 · C 0,42 — o E (que o dono ouviu como afirmação) passou do meio: mais um alarme falso.
+ELA ESTUDA O GABARITO (07/12 noite; o gabarito é DADO e se ajusta: work/esbocos/voz-qualidade/gabarito_entonacao.json — por pedaço;
+medir/estuda_gabarito.py). Pequeno, como o dono pediu: 24 frases, 28 pedaços (o professor, as 4 pessoas, as 4 falas que o dono julgou,
+o E do Argus). PROVA (cada frase tirada do estudo): 23 de 28 (82%). Acertou o que antes errava: "vosotros no hubierais" = afirma e
+"partido" = pergunta (o pedaço, como o dono ouviu); as afirmações das pessoas sem alarme falso (só 1). Errou: "¿Eres Javier?", 1 afirmação
+("Participa con relatos…"), as 2 perguntas que DESCEM (só 2 no gabarito: tirando uma, sobra 1 para aprender) e o E do Argus. Sem
+medida: "Eres Javier." e "vale". O ARGUS às cegas: C afirma 0,72 · D pergunta 0,82 · F afirma 0,50 / pergunta 0,41 (não exclamação, como
+o dono ouviu) · "¿Dónde está el Argus?" afirma 0,67. PRÓXIMO (dono: "depois aumenta"): mais pedaços no gabarito — perguntas que
+descem, bons professores do livro (os 17), afirmações que sobem antes de vírgula — e ela estuda de novo.
+A PROVA DIFÍCIL (dono 07/12 noite: "dificultar: a MESMA frase com entonações diferentes"; medir/prova_dificil.py):
+- O TRIO "Hace calor" (. ? !, a mesma frase, a mesma voz; ela estudou o gabarito SEM ele): acertou as 3 versões em 8 de 8 trios.
+- O EXERCÍCIO DO JORGE (10 frases que ela nunca estudou; licença sem obra derivada = só prova; o número da frase é dito em INGLÊS no
+  áudio e ficou fora): 7 de 10 — todas as perguntas e afirmações certas; as 3 EXCLAMAÇÕES ("¡Qué mala cara tienes!", "¡Es una pena!",
+  "¡Tienes unas notas buenísimas!") ela chamou de afirmação. A exclamação é o ponto fraco: no gabarito só há o "¡Hace calor!" e as
+  despedidas da cartilha 3 ("¡Hasta luego!") — outro tipo de exclamação. Falta: exclamações de ênfase/emoção (pedido ao PC: cartilha 2;
+  e os bons professores do livro para "!").
+- Obs.: a prova pequena caiu para 20 de 36 porque tirar a cartilha 3 inteira (um diálogo = uma "frase") tira 8 das 10 exclamações do
+  estudo — a prova por frase não serve para um diálogo: tirar por PEDAÇO nesses casos.
+MAIS PROFESSORES (07/12 noite, medir/bons_professores.py --grava; a régua do professor que o dono validou): pergunta — 17 das 42 pessoas
+≥ 0,5 (8 leram chapado); exclamação — só 4 das 47 ≥ 0,5 (19 leram chapado: no livro quase ninguém exclama de verdade). Entraram 20
+pedaços (os melhores, cada um com a própria afirmação). Gabarito: 55 pedaços. A prova por diálogo passou a tirar pedaço por pedaço.
+Resultado: o TRIO 8 de 8 · o EXERCÍCIO DO JORGE 8 de 10 (a 1ª exclamação certa: "¡Tienes unas notas buenísimas!") · a prova do gabarito
+39 de 55 (71% — com mais casos difíceis; a confusão maior: afirmação ↔ exclamação). O Argus: C afirma 0,81 · D pergunta 0,91 · F afirma
+0,60 (não exclamação, como o dono ouviu). Falta exclamação de verdade no gabarito — esperando a cartilha 2 do PC.
+AS DUAS AULAS (dono 07/12 noite: "ela precisa ter DUAS aulas, português e espanhol"; e, corrigindo o meu cuidado de separá-las: "é por
+isso que ela tem que estudar as duas línguas — para saber exatamente DIFERENCIAR o português do espanhol"): as duas línguas na MESMA
+escola, lado a lado, como o sotaque aprendeu Brasil × Portugal. O contraste entre as línguas é aula: "a pergunta em espanhol soa assim, em
+português assim". Serve para pegar o VAZAMENTO (o português no espanhol do Argus — o "díaX", o "buenʊs", a pergunta com melodia
+brasileira — e o espanhol nos robôs que falam português). Professor de português: pedido ao PC (o "Tá Falado", UT Austin/COERLL).
+AS DUAS LÍNGUAS NA RÉGUA (07/12 noite): sheismo_exame.sons/esperados e entonacao.silaba_forte/nucleo/palavras_tempo e
+entonacao_lugar.melodia_lugar ganharam lingua='pt' (o português do Brasil: lh, nh, ch/x, j, rr, s entre vogais, o "e"/"o" átono do fim
+= i/u, ti/di = tʃ/dʒ, o nasal do fim; a sílaba forte do português — a/e/o(s), am/em/ens = penúltima; o til marca). O espanhol não mudou
+(o controle do "sh": 100% / 99%). Começou a melodia do livro de português (medir/extrai_melodia.py pt) — para os bons professores do
+português quando o professor dele (o "Tá Falado", pedido ao PC) chegar.
+PRONÚNCIA com o OUVIDO DE SONS (40 nativos por palavra): o controle 2 ainda NÃO passa — "sem" do português sai "mais perto do português"
+(30 de 35), mas "lado" e "dias" ainda caem no espanhol (as turmas do português são pequenas: lado 9, dias 7). O Argus: o "días" da C, da E
+e da F "mais perto do português". A pronúncia precisa da mesma escola da entonação (o gabarito por palavra, o professor, os bons do livro).
+
+## QUANDO A RÉGUA FICAR PRONTA (dono 07/12 noite): "vamos implementar para já dar VOZ e OUVIDOS para o Argus; por mais que a ferramenta é
+## da Stella, CADA ROBÔ TEM O SEU OUVIDO E A SUA VOZ, como se estivéssemos falando com diferentes pessoas"
+- A FERRAMENTA (a escola, a régua, os ouvidos aprendidos, os professores) é da Stella — uma só, vale para os 6.
+- CADA ROBÔ tem o que é DELE, na identidade dele (casa.robo_voz / robos/<robô>/identidade/voz): a VOZ (a família de falas aprovada
+  pelo dono — a identidade), o JEITO DE FALAR (a personalidade, matéria 7), a LÍNGUA dele (Argus: espanhol do Paraguai) e o OUVIDO dele —
+  as pessoas que ELE conheceu (a voz da mãe do dono que o Argus conheceu é memória do Argus; sem gravação, só o aprendido) e como ele
+  responde a elas. Como pessoas diferentes: a mesma escola, cada aluno com a sua voz e os seus conhecidos.
+- 1º o ARGUS. Implementar = esboço → aprovação → a sessão de cada área (o app é da APP; a ESBOCO não mexe em src/).
+A ESCOLA COM A CARTILHA 2 (07/12 noite; o gabarito: 245 pedaços — espanhol 184, português 61; cada língua com o seu professor):
+- ESPANHOL: 73% dos pedaços · a MESMA frase dita de 2–3 jeitos (qual é qual): 44 de 55 (80%) · o trio "Hace calor" 6 de 8 · o exercício
+  do Jorge 8 de 10. PORTUGUÊS: 70% dos pedaços · a mesma frase de 2–3 jeitos: 25 de 29 (86%).
+- O que mostra: COMPARAR as versões da mesma frase já funciona (80–86%); julgar um pedaço SOZINHO ainda não (~70%). Para o Argus o
+  comparar é o uso natural (gerar as versões e conferir que soam diferentes e no tipo certo).
+- Os erros do português são frases curtas de leitura ("Tom está lá?", "Você é honesta?" → afirmação): pode ser o leitor que leu sem
+  melodia (o gabarito) — o OUVIDO DO DONO (nativo do português) decide alguns; o que ele corrigir, ajusta-se o gabarito.
+- O Argus: C afirma 0,83 · D pergunta 0,98 · F afirma 0,63 (não exclamação, como o dono ouviu).
+- O OUVIDO DO DONO nas 4 do português: "Tom está lá?" pergunta · "Você é honesta?" pergunta ("até eu duvidei… super difícil") ·
+  "Tu és honesto." afirmação · "São canadenses." afirmação → o GABARITO estava certo nas 4; quem errou foi ELA (precisa estudar mais o
+  português, não ajustar o gabarito). A "Você é honesta?" fica marcada DIFÍCIL: nela o certo da régua é a "dúvida", não o chute.
+  Confirmações anotadas no gabarito (campo ouvido_do_dono).
+MUITOS EXEMPLOS (dono 07/12 noite: "se der MUITOS exemplos para ela praticar, ela vai ter uma melhoria explosiva — estamos indo na
+direção certa agora"): a melodia do lugar certo de TODO o livro (português ~7 mil falas, espanhol ~11 mil; até 6 de cada tipo por
+pessoa — medir/extrai_melodia.py, horas de máquina, roda sozinho) → os bons professores escolhidos pela régua do professor (só quem faz a
+melodia de verdade entra: a QUALIDADE do exemplo continua sendo a lição do Common Voice) → ela estuda de novo → a prova de sempre (o
+exercício do Jorge, a mesma frase de 2–3 jeitos, cada pedaço sozinho).
+- Com os 32 pedaços dos bons professores do PORTUGUÊS: pt 56 de 80 (70%, igual — o gabarito cresceu com casos de leitura, a taxa não mudou); a mesma frase 25 de 29 (igual). Pouco exemplo a mais não move a nota: o livro inteiro (na fila) é o próximo teste.
+
+## ENTONAÇÃO · PRÁTICA OU OUVIDO? — o resultado (estudo_ouvidos.py, 08/12 03:2x; mesmo gabarito, mesma prova, cada grupo tirado do estudo)
+| | es | pt |
+|---|---|---|
+| 0 · hoje (a melodia, 46 números) | 73% | 70% |
+| 1 · + o caderno de erros (o errado vale 3×) | 65% | 65% |
+| 2 · o ouvido do Whisper (o ouvido já estudado) | **80%** | **78%** |
+| 3 · os dois ouvidos juntos | 80% | 79% |
+| 4 · os dois ouvidos + o caderno de erros | 79% | **81%** |
+| o Whisper SEM escola (o sinal que ele mesmo escreve) | 61% | 62% |
+Lição: era o OUVIDO, não a prática. O caderno de erros sozinho PIORA (decora os casos difíceis/errados do gabarito); um ouvido já
+estudado + a escola sobe ~8 pontos nas duas línguas; o Whisper sem a escola fica em ~61% — é a ESCOLA que ensina, o ouvido melhor só
+ouve melhor. Próximo: os dois ouvidos como base; o caderno de erros só depois de o dono conferir os erros (pode ser o gabarito errado).
+
+## OS DOIS OUVIDOS NA PROVA DIFÍCIL (estudo_dois_ouvidos.py, 08/12 ~04:40) — a mesma frase dita de 2–3 jeitos (qual é qual?)
+| | es: pedaço · a mesma frase | pt: pedaço · a mesma frase |
+|---|---|---|
+| só a melodia (antes) | 73% · 44 de 55 (80%) | 70% · 25 de 29 (86%) |
+| só o ouvido do Whisper | 80% · 44 de 55 (80%) | 77% · **28 de 29 (96%)** |
+| os DOIS ouvidos | 80% · 44 de 55 (80%) | 78% · 27 de 29 (93%) |
+O ARGUS às cegas com os dois ouvidos × o OUVIDO DO DONO (07/12): F "¡Buenos días!" (11) → afirmação 0,92 = CONCORDA com o dono ("não soa
+como exclamação") · D "¿Buenos días?" (10, a que sobe +10 st) → pergunta 0,95 × o dono "ainda soa como AFIRMAÇÃO" = DISCORDA (o ouvido
+novo ainda acredita na subida; o do dono ouve mais) · 9 "Buenos días." → afirmação 0,93 ✓ · 12 "¿Dónde está el Argus?" → afirmação 0,79
+(a pergunta com palavra pode descer — o dono não julgou). Lição: no português o ouvido novo quase gabaritou a prova difícil; no espanhol
+ficou igual (80%) — os erros que sobram são os mesmos com qualquer ouvido (o gabarito desses grupos a conferir com o dono). O caso D
+vira gabarito do dono: "subir muito não basta" — o ouvido aprende com ele na próxima rodada.

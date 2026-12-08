@@ -14,7 +14,12 @@ for _f in ('espelho_es_py.json', 'espelho_es.json'):
 ACAB = {'silencio_comeco_ms': (0, 60), 'silencio_fim_ms': (30, 250), 'pico': (0.30, 0.60), 'lufs': (-20.5, -17.5)}
 # as vozes: cada .wav de verdade/vozes/ (o Argus = o Guardião, dono 03/12 16:57; paraguaio-b0be = um paraguaio REAL do Common Voice (CC0),
 # o teste do dono 03/12 23:15: o robótico é da geração ou do timbre desenhado?)
+# CADA ROBÔ TEM A SUA VOZ (dono 07/12: "aprovado" — a voz mora na identidade do robô, casa.robo_voz; a régua é da Stella e só lê):
+# as vozes de referência ficam em verdade/vozes; a de cada robô (e a origem dela) na pasta voz/ dele
 VOZES = {f[:-4]: os.path.join(AQUI, 'vozes', f) for f in sorted(os.listdir(os.path.join(AQUI, 'vozes'))) if f.endswith('.wav')}
+import casa
+for _r in casa.robos():
+    if os.path.isdir(casa.robo_voz(_r)): VOZES.update({f[:-4]: casa.robo_voz(_r, f) for f in sorted(os.listdir(casa.robo_voz(_r))) if f.endswith('.wav')})
 SEMELHANCA_MIN = 0.85                                                # por frase, como a Mochi (resemblyzer)
 _ENC = {}
 def semelhanca(arq, voz):

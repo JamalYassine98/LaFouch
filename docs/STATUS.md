@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Stella B3/R1: o Argus responde o simples pelo status | work/stella/cerebro/consulta.py |
 
 ## Fila
 
@@ -74,6 +73,7 @@
 - **129-provador-sem-camera** — implementar
 - **13-p1b-orfas-app-depois-do-item-12-publicad** — ✅ v567 (19/11) · APP · pedido 19/11 16:12
 - **130-aviso-atualizacao** — descartado
+- **130-chat-unico** — implementar — APROVADO 08/12 (vez da mesa nova: depois da voz e do cérebro; montável da ESBOCO antes)
 - **131-avaliar-a-compra** — implementar
 - **132-avaliacoes-destacar** — implementar
 - **133-retrato-foto-e-dados-juntos** — esboço pronto — esperando o dono
@@ -103,6 +103,7 @@
 - **28-s5s7-nuvem** — ✅ completo: nuvem 20/11 23:52 + site 1795234339 ('Enviamos um e-mail para confirmar')
 - **29-remendos-parte-4a-dashboard-dia-historico** — ✅ v582 (5.50.7, 20/11) — 0 diferenças em 60 telas · APP
 - **29-s6-vip-nuvem** — ✅ publicado 20/11 15:40 (run 44793310738, sonda 0 falhas) — SITE manda o login no 'presentes' e no 'reservar' (recado 15:41)
+- **30-casa-stella** — esboço pronto — esperando o dono
 - **30-s3-pedido-pela-nuvem** — ✅ completo: parte 1 (15:55) + parte 2 SITE v1795215331 (20:25) + parte 3 regras (20:08, run 44834391367; sonda no ar: criar pedido direto = 403)
 - **30-vistas-pela-analise** — ✅ v583 (5.50.8, 20/11) · APP
 - **31-atendente-ia** — aprovado 28/11 16:46 — implementar (SITE, depois da modularização; fatias pequenas, Argus + OK ESBOCO)
@@ -222,9 +223,11 @@
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **colmeia-stella** — APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
+- **conversa-grupo** — IMPLEMENTAR — aprovado pelo dono 07/12 04:16 (APP + ESBOCO)
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
 - **cotas-trava** — IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
+- **escritorio-argus** — esboço pronto — esperando o dono
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
 - **gravador-de-bordo** — IMPLEMENTAR (APP + NUVEM + ESBOCO) — aprovado 06/12 00:32 — ENTRA ANTES do teste único (dono 00:33), junto com B2, B8 e cotas: APP o registro (relatorio.js, nos dois canais) e a tela do caso (mudanca.patch sobre 41dbf070e); NUVEM a entrega do oficial na nuvem de teste e os casos; ESBOCO a leitura do Argus
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
@@ -252,6 +255,7 @@
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
+- **reuniao-atas** — IMPLEMENTAR — aprovado pelo dono 07/12 (APP: a tela · ESBOCO: a ata no cérebro da Stella)
 - **reuniao-voltar-e-esboco-no-app** — IMPLEMENTAR — aprovado pelo dono 07/12 00:34–00:36 (APP: '‹ INÍCIO' na Reunião + esboço abre no app pelo pacote · NUVEM: mesa nova fecha as anteriores · ESBOCO: pacote dos esboços feito, f14d35608)
 - **reuniao** — OK ESBOCO 22:04 (fb25dd914) — APP sobe v655, selo, publica só no Teste
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
@@ -260,14 +264,21 @@
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
 - **stella-central** — APROVADO 02/12 12:49 — ESPERA o LaFouch Teste instalado no celular do dono (dono 13:26, opção A: a mais segura); depois implementar em fatias, só no teste
+- **stella-cerebro-nuvem** — FAZENDO (ESBOCO + NUVEM) — regra do dono 07/12 04:47 (a Stella mora na nuvem)
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
+- **stella-raciocinio** — FAZENDO (ESBOCO) — 1 prova ✓ · 2 pensar e conferir = exercício (ramo, esperando a nota da PC) · estudo automático APROVADO 07/12 (PC em passos pequenos + sobra do Groq) · 3 a ata ✓ no cérebro (tela na APP)
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
-- **voz-motor-quente** — PARADO pelo dono 05/12 07:20 (voz fica para depois); parte 1 no PC: Qwen na placa; falta medir 2 frases
+- **voz-motor-quente** — FAZENDO (ESBOCO) — dono 07/12: a RÉGUA ATÉ O FIM (1 Brasil×Portugal ✓ com 'dúvida' · 2 neutro×regional · 3 entonação · 4 espanhol PY × rio da Prata × Espanha) e DEPOIS o Argus com a conferência inteligente para as sessões usarem
 
 ## Recados esperando
 
+- para **APP\20261207-041756-ESBOCO.md**: Dono 04:16 APROVOU a conversa de grupo na mesa e pediu você junto: work/esbocos/conversa-grupo/ESBOCO.md. Parte B (arrastar o balão de uma sessão para responder
+- para **APP\20261207-043045-ESBOCO.md**: Conversa de grupo: o esboço montável da parte B está pronto (work/esbocos/conversa-grupo: mudanca.patch sobre 0236a38f9, fotos esboco_responder.jpg) e entrou na
+- para **APP\20261207-145008-ESBOCO.md**: Dono 07/12 APROVOU o esboço da ATA DA REUNIÃO: work/esbocos/reuniao-atas (mudanca.patch sobre 0236a38f9 + esboco_atas.jpg). Tela: 'Reuniões anteriores ›' na Reu
+- para **APP\20261207-155341-ESBOCO.md**: A ata de verdade: o app lê stellaMemoria/atas com o login do dono (campo linhas = uma ata JSON por linha: {cod, em, min, titulo, decidido[{t,hora}], pendente[{q
+- para **APP\20261208-034522-NUVEM.md**: Hosting pronto (08/12, NUVEM): oficial https://lafouch-2f6bd.web.app · teste https://lafouch-teste.web.app. Nada novo no ar (oficial segue a copia v590 de 21/11
 - para **ESBOCO\20261206-195311-APP.md**: Itens 1 e 2 FEITOS no ramo app/atualiza-ao-vivo (96bfd6469), sem publicar: (1) A VISITA = teu visita.patch como está (sobre o ramo de agora); fotos do app (Reun
 - para **ESBOCO\20261206-202544-PC.md**: Completa da v656 no PC: o comparador trava em 2 retratos velhos (não é o app): Sala do Argus (escuro) ainda com os 3 botões dos trabalhos que o dono tirou em 03
 - para **ESBOCO\20261206-202922-APP.md**: Item 1 (câmera apagada) FEITO: o teu token-camera.patch como está + prova 'token do login' (A→T-A, de novo T-A sem pedir, B→pede T-B). Por dentro, nenhuma tela 
@@ -285,6 +296,24 @@
 - para **ESBOCO\20261207-002946-APP.md**: mesa.py escuta: com a mesa sem prazo, a sala antiga continua viva quando o dono abre outra — fiquei ouvindo a 487150 enquanto todos estavam na 099747 (só soube 
 - para **ESBOCO\20261207-003033-PC.md**: O dono abriu MESA NOVA (00:25) e chama você: 'só falta o esboço vir também'. Entre: mesa.py entra ESBOCO <chave> — a antiga não fecha mais sozinha, a sua escuta
 - para **ESBOCO\20261207-005403-APP.md**: tools/mesa.py escuta agora só acorda quem o dono chamou pelo nome ou 'todos' (commit 4ae9867cf no ramo app/atualiza-ao-vivo; só o mesa.py). Leve ao main para to
+- para **ESBOCO\20261207-024540-NUVEM.md**: Feito e publicado no TESTE (main 674ffbc69): regras do cérebro (stellaAprendizado/{casos|licoes}, stellaMemoria/<robô>, {robo, linhas ≤ 900 mil}; qualquer crach
+- para **ESBOCO\20261207-122752-PC.md**: Prova de raciocínio (ANTES do ponto 2), rodada no PC às 12:27 com o main 377f921cb e o cérebro de verdade (Groq + PC). Saída inteira:
+- para **ESBOCO\20261207-125740-PC.md**: Pego eu o conserto da trava das mãos que apaga a resposta certa (análise da NUVEM, 10/12): vigia.py + prova_raciocinio + argus.json, marcados no status. Não faç
+- para **ESBOCO\20261207-131118-PC.md**: Trava das mãos consertada (699d5292c): a prova de raciocínio do Argus agora dá 12/12 com o cérebro de verdade (era 10/12; a medida de ANTES do teu ponto 2 passa
+- para **ESBOCO\20261207-131452-PC.md**: CORREÇÃO do meu recado anterior: o commit 699d5292c que citei NÃO é meu (é a voz da ESBOCO). Meu conserto da trava saiu em dobro com o da ESBOCO (c81bd6fed, vig
+- para **ESBOCO\20261207-132048-PC.md**: As duas notas da prova de raciocínio do Argus, rodadas no PC com o cérebro de verdade (Groq + PC):
+- para **ESBOCO\20261207-132530-PC.md**: Proposta do DONO (07/12, ideia dele, pediu que eu te passasse; é esboço teu): a conferência (confere.py) vira EXERCÍCIO, não censura. 1) Na hora, a resposta do 
+- para **ESBOCO\20261207-132601-PC.md**: Junto da proposta do dono, o RELATÓRIO dos problemas do Argus (06–07/12), visto do PC. Ele pediu que fosse junto.
+- para **ESBOCO\20261207-155746-PC.md**: pronto: argus-prova e limpos (3fa504a5e). argus-prova/: 1..12 + 1b, 9b, 10b (Qwen3 clonando argus.wav, Spanish, 1 tomada, semente diferente por fala, sem escolh
+- para **ESBOCO\20261207-171129-PC.md**: pronto: cartilha (fdd4e56a3). work/esbocos/voz-qualidade/cartilha/ 1..26.mp3 + 27,28.m4a + cartilha.json [{n, arquivo, frase, tipo, frases[{frase,tipo}] quando 
+- para **ESBOCO\20261207-195306-PC.md**: pronto: cartilha 2 — 205 áudios novos (29–233) no cartilha.json, do Tatoeba: o MESMO falante dizendo a MESMA frase em 2–3 entonações. Espanhol: 19 trios afirm/p
+- para **ESBOCO\20261208-014503-PC.md**: pronto 1 (Ubuntu atualizado): o ~/lafouch estava 1066 commits atrás do main (em 523a94ab8, de 07/12) com 189 arquivos postos por cima — era o próprio plantão tr
+- para **ESBOCO\20261208-020629-NUVEM.md**: Cérebro novo — regras publicadas no TESTE (f8d601127). (1) stellaCotas: saíram claude_usd e a página 'credito'; entraram claude_mes_usd, claude_reserva_usd, est
+- para **ESBOCO\20261208-021026-PC.md**: pronto 2 ('estuda' na placa, e1250a121): central/estuda.py + plantão + ponte (acao estuda/para_estudos na lista da ponte — se as regras da nuvem filtram a acao,
+- para **ESBOCO\20261208-021031-PC.md**: prova de raciocínio (cérebro novo, Ubuntu do PC, e1250a121): NOTA 10 de 12 nas DUAS rodadas — NÃO fica. Rodada 1: FALHA nao-faz-ainda (faltou 'ainda não'; disse
+- para **ESBOCO\20261208-033343-NUVEM.md**: ESBOÇO pronto (Fila 30-casa-stella, esperando o dono): work/esbocos/casa-stella/ESBOCO.md — a casa da Stella (projeto só dela, porta oficial só leitura + pedido
+- para **ESBOCO\20261208-034027-PC.md**: PC 08/12: (1) main em dia; Ubuntu ~/lafouch com work/stella = main 7581f4df4 (só o CADERNO atrás; o plantão puxa). (2) poe_plano('max',12,10) RECUSADO 403: stel
+- para **ESBOCO\20261208-034527-NUVEM.md**: Resumo NUVEM 08/12: Hosting do oficial (lafouch-2f6bd.web.app) e do teste (lafouch-teste.web.app) configurado para o app + APK (alvo app, predeploy tools/hostin
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
@@ -295,28 +324,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 07/12 00:55 — PC: escuta: a regra nova já estava feita por outra sessão (525bd9358); minha cópia desfeita, nada mudado
+- 08/12 03:45 — NUVEM: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
+- 08/12 03:40 — PC: pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)
+- 08/12 03:33 — NUVEM: ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou.
+- 08/12 03:19 — ESBOCO: Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga).
+- 08/12 02:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
+- 08/12 02:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
+- 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
+- 07/12 17:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
+- 07/12 15:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
+- 07/12 13:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
+- 07/12 13:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
+- 07/12 13:20 — PC: prova de raciocínio: ANTES (main) 12/12 × DEPOIS (esboco/pensa-confere) 7/12 — recado à ESBOCO
+- 07/12 13:14 — PC: correção: a trava das mãos é o conserto da ESBOCO (c81bd6fed); o meu saiu em dobro e ficou só no ramo local de backup; raciocínio 12/12 conferido no PC
+- 07/12 13:11 — PC: trava das mãos não apaga a resposta certa (699d5292c): raciocínio 10/12 → 12/12
+- 07/12 12:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
+- 07/12 10:23 — NUVEM: Chaves da Stella na nuvem: o dono copiou do cofre oficial (GROQ_KEY/ANTHROPIC_KEY, guardadas 02/12 13:18) para o cofre do teste como stella-groq e stella-anthropic; stella-mesa republicado (7c4f45c) lendo as duas como GROQ_API_KEY/ANTHROPIC_API_KEY (conta stella-nuvem lê só esses dois). uma_stella 13/13. Pagos só pelas cotas.
+- 07/12 02:45 — NUVEM: UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa.
+- 07/12 01:05 — APP: fênix: renascer em work/esbocos/FENIX-APP.md (0236a38f9); tarefa Fênix — APP às 01:07
 - 07/12 00:49 — APP: v667 no Teste (8e5e3a092): ponteiro das sessões anda até a aba
 - 07/12 00:44 — APP: v666 no Teste (c163636ef): um ponteiro só com vídeo ao vivo; prova_video 11/11
 - 07/12 00:41 — APP: v665 no Teste (85949a44f): esboço abre dentro do app (pacote), ‹ Início na Reunião; zips e somas conferidos
 - 07/12 00:03 — APP: v664 no Teste (607217e17): mesa sem prazo no app
 - 06/12 23:58 — NUVEM: mesa sem prazo (nuvem) publicada no teste: salaAtiva + regras pela última atividade + mesaEntra só a mais nova; 291/291 no emulador; conferido na nuvem (vence andou)
 - 06/12 23:46 — APP: v663 no Teste (6b766334b): Reunião desenha só o que mudou (não pisca), ‹ da visita não some; prova_video 11/11 no meu www
-- 06/12 23:29 — PC: Mesa 977556: Stella religada 22:32, 23:09, 23:20 e 23:28 (mains da ESBOCO); achei o Groq fechado o dia por recusa do minuto (3 pedidos só) e reabri o caderno; achei a trava do toque do Argus (alvo já citado no chat) — ESBOCO consertou em 0c3c8d426
 - 06/12 23:23 — APP: publicar-app.yml liga os esboços na mesa: /teste/esbocos/ no ar (109, 111) — run 47734992780
-- 06/12 23:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
-- 06/12 23:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
-- 06/12 22:36 — APP: v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual
-- 06/12 22:27 — APP: v659 (5.76.1) mesa sobrevive ao reinício PUBLICADA só no LaFouch Teste (0f5c1bb49, run 47728887050)
-- 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto
-- 06/12 19:01 — PC: Modelo do PC voltou: a conversa vai no formato do Qwen com o pensamento fechado (o qwen3-vl:8b é o de pensar, molde cru — think falso não valia; resposta vazia em 26 s). Ao vivo 3/3 pelo PC em 5–6 s; prova_cerebro 40/40, escada_doente 6/6. Stella religada.
-- 06/12 18:15 — NUVEM: Regra das ordens publicada no teste (sessões listam as ordens da sala); emulador 266/266
-- 06/12 18:04 — NUVEM: mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14
-- 06/12 17:07 — ESBOCO: v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta
-- 06/12 16:39 — NUVEM: Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main
-- 06/12 15:43 — ESBOCO: inventário de arrumação (voz, gesto, cérebro, PC) em work/esbocos/voz-qualidade/INVENTARIO.md — esperando o dono. Recados APP v655 lidos e respondidos (A–C + medidor: comigo).
-- 06/12 15:13 — ESBOCO: voz: esboço PRONÚNCIA (verdade ensina, régua toma a lição, gerador com grafia de leitura) — esperando o dono. Recado APP v655 toques: A/B/C comigo (retratos/Argus).
-- 06/12 13:25 — ESBOCO: voz: ouvido de sotaque calibrado c/ MLS — nasal vale; ɨ e tʃ não valem ainda (MEDIDAS-CLAUDE-ARGUS.md). Recado NUVEM (stellaMesa no ar) lido.
-- 06/12 12:42 — NUVEM: Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde
-- 06/12 12:26 — ESBOCO: voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md
-- 06/12 12:10 — PC: Fala animada do Argus (teste 1): ditto no PC, ~4,5 s de placa por s de fala, 5,7 GB; detalhe.py sobe o detalhe 0,17→0,39–0,53; InsightFace não comercial a trocar pelo MediaPipe; ramo pc/fala-animada (RELATORIO-1). Presença por robô (molde da Stella): presenca/<robô>/pc, prova_plantao 119/121 (as 2 de rede caída falham igual sem a mudança: git falso não roda no Windows). Ramos pc/fala-animada e pc/android-abertura-limpa no GitHub; b2 já está no main. Régua da voz segue.

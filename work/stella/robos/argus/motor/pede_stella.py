@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS · o Argus PEDE À STELLA (dono 05/12 14:33: "um cérebro só"). O cérebro é dela (work/stella/cerebro/escada.py); aqui mora só
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
-import os
+import os, json, re
 sys.path.insert(0, casa.cerebro()); import escada, caderno   # o cérebro e o caderno da Stella (um só para os seis)
 
 PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
@@ -92,6 +92,25 @@ def _ficha(pergunta=''):
     return t
 
 
+ANDAMENTO = re.compile(r'\b(falta|faltam|andamento|fazendo|progresso|status|terminou|terminaram|acabou|acabaram|etapa|quanto tempo|demora|'
+                       r'pronto|pronta|prontos|trabalhando|ocupad)', re.I)
+
+
+def _andamento(mensagem=''):
+    """O ANDAMENTO anotado (o "falta muito?" respondido no degrau barato): o que cada sessão está fazendo (docs/status/sessoes/*.json).
+    SÓ quando a mensagem pergunta de andamento (a prova de raciocínio do PC, 08/12: com o andamento em TODA pergunta, ele vazava para
+    respostas de outra coisa — "sem a conferência, não dou o selo", "sinal do Android" — e a nota caiu de 12 para 10). Curto."""
+    import json, glob
+    if not ANDAMENTO.search(mensagem or ''): return ''
+    out = []
+    for f in sorted(glob.glob(os.path.join(casa.raiz(), 'docs', 'status', 'sessoes', '*.json'))):
+        try: s = json.load(open(f, encoding='utf-8'))
+        except Exception: continue
+        ult = (s.get('ultimas') or [{}])[0].get('r', '')
+        if s.get('agora') or ult: out.append('%s: %s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora'][:90]) if s.get('agora') else ('terminou: ' + ult[:90])))
+    return ' · '.join(out)[:700]
+
+
 PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)
 
 
@@ -106,28 +125,85 @@ def _telas():
     except Exception: return []
 
 
+def _palavras(t):   # a regra única da conferência mora no cérebro da Stella (cerebro/confere.py)
+    sys.path.insert(0, casa.cerebro()); import confere; return confere.palavras(t)
+
+
+def sem_fonte(fatos, fontes, mensagem=''):
+    """PENSAR E CONFERIR = EXERCÍCIO (dono 07/12): os fatos que NÃO aparecem na fonte que ela disse. Um fato vale se a maior parte das
+    palavras dele está na fonte; 'conta' vale se as palavras saem da mensagem (a conta pode dar um número novo); regra e língua são
+    raciocínio (o estudo quieto confere). Nunca cala a resposta: o estranho vira CASO PARA ESTUDO."""
+    if not isinstance(fatos, list): return []
+    ruins = []
+    for f in fatos:
+        if not isinstance(f, dict) or not str(f.get('diz') or '').strip(): continue
+        fonte = str(f.get('fonte') or '').lower(); diz = _palavras(f.get('diz'))
+        if fonte in ('regra', 'lingua', 'língua', 'pessoas'): continue
+        if fonte == 'conta':
+            base = set(_palavras(mensagem)) | {w for v in fontes.values() for w in _palavras(v)}
+            if [w for w in diz if not w.isdigit() and w not in base]: ruins.append(f)
+            continue
+        txt = set(_palavras(fontes.get(fonte, '')))
+        if not txt: ruins.append(f); continue
+        conteudo = [w for w in diz if not w.isdigit()] or diz
+        if conteudo and sum(w in txt for w in conteudo) / len(conteudo) < 0.6: ruins.append(f)
+    return ruins
+
+
+def _mesma_resposta(a, b):
+    """duas respostas da conversa CONCORDAM? (texto livre nunca sai igual): o mesmo toque (ou nenhum) e os mesmos números."""
+    import re
+    ac = lambda j: json.dumps(j.get('acao'), sort_keys=True, ensure_ascii=False).lower() if isinstance(j.get('acao'), dict) else ''
+    num = lambda j: sorted(re.findall(r'\d+(?:[.,]\d+)?', j.get('resposta') or ''))
+    return ac(a) == ac(b) and num(a) == num(b)
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
     p = ('%s\n\nVocê está %s. A tela do SEU aparelho (a que '
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
-         'espanhol), no máximo 3 frases curtas, só com o que você sabe (a tela, a conversa e a sua ficha); quando não sabe, diga o que '
-         'falta para saber. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
+         'espanhol), no máximo 3 frases curtas. Os FATOS (causa, número, botão, o que há na tela) só com o que você sabe (a tela, a '
+         'conversa e a sua ficha); quando não sabe um fato, diga o que falta para saber. Mas você também conversa com PESSOAS: quando a '
+         'mensagem é gente e não dado (o dono apresenta alguém — a mãe, um parente, um cliente —, cumprimenta, agradece, brinca), responda '
+         'como uma pessoa educada e calorosa, no seu jeito sério ("Muito prazer, senhora. Sou o Argus…"), sem pedir tela nem dados: a regra '
+         '"não inventar" vale para FATOS, não para a gentileza. Se o dono disser que você não entendeu (ou repetir o pedido), REPENSE o que ele '
+         'quis dizer e responda diferente — nunca repita a mesma resposta. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
          'conversar e TOCAR um botão no SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera na Reunião — nunca no '
          'celular dele): para tocar, ponha na resposta "acao": {"faz": "toca", "texto": "<o texto visível do botão ou da linha>"} e diga '
          'em "resposta" o que vai tocar. Um toque por mensagem. O QUE AINDA NÃO FAZ: chamar ou acordar as sessões, mudar o app de '
          'verdade, ensinar. Se pedirem uma dessas, diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA '
          'invente o motivo (permissão, comando, acesso). Quando não sabe a CAUSA de um problema, responda "Não sei a causa, senhor." e '
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
-         'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." Responda SÓ com JSON: '
-         '{"resposta": "…"} ou {"resposta": "…", "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
-         'aparelho já sabe), {"resposta": "…", "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
+         'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." '
+         '%s'
+         'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
+         'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '
+         'andamento · outro). PENSE ANTES (dono 07/12): ponha também "fatos", a lista do que você afirma, cada um com a FONTE de onde '
+         'tirou — [{"diz": "o botão Salvar não está na tela", "fonte": "tela"}]; fontes: tela · conversa · mensagem · ficha · conta (com os '
+         'números da mensagem) · regra (lógica ou o seu trabalho) · língua · pessoas (a gentileza). Não invente botão, número nem causa. '
+         'Por exemplo: '
+         '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
+         'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
-              h or '(começo da conversa)', (mensagem or '')[:500])
-    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('resposta'), str) and bool(j['resposta'].strip()), ate=ate, prazo=PRAZO_CONVERSA,
-                     ordem=escada.PENSAR if ate == escada.GRATIS else None)   # B1: o Groq pensa, o PC é a reserva
-    t = (r['resposta'] or {}).get('resposta') if r['resposta'] else None
-    a = (r['resposta'] or {}).get('acao') if r['resposta'] else None
+              h or '(começo da conversa)', (mensagem or '')[:500], ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
+    minimo = escada.cfg()['certeza_minima']
+    def serve(j):   # uma resposta escrita E com certeza (sem o número = aceita, como antes); na dúvida, sobe um degrau
+        if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
+        try: return j.get('certeza') is None or float(j['certeza']) >= minimo
+        except (TypeError, ValueError): return True
+    # 08/12: os degraus por pergunta + A ESCADA QUE SOMA (07/12): o Groq e o PC respondem JUNTOS; concordam (o mesmo toque, os mesmos
+    # números) com certeza = vale; discordam ou sem certeza = o Claude (pelo plano do mês) recebe os FATOS + os rascunhos e DECIDE
+    r = escada.soma(p, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta) if ate == escada.GRATIS else escada.pensa(p, (), aceita=serve, prazo=PRAZO_CONVERSA)
+    # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
+    j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
+    t = j.get('resposta') if j and isinstance(j.get('resposta'), str) else None
+    a = j.get('acao') if j else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
                                       or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
-    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho']}
+    # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
+    fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
+              'mensagem': mensagem or '', 'ficha': _ficha(mensagem)}
+    estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
+    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'degrau': r['degrau'], 'caminho': r['caminho'],
+            'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

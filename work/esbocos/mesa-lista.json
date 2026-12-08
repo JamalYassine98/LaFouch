@@ -26,5 +26,19 @@
   "desde": "07/12",
   "onde": "Reunião e Mesa da Stella",
   "pasta": "conversa-com-fundo"
+ },
+ {
+  "id": "conversa-grupo",
+  "nome": "Arrastar para responder",
+  "desde": "07/12",
+  "onde": "Reunião › Conversas",
+  "pasta": "conversa-grupo"
+ },
+ {
+  "id": "escritorio-argus",
+  "nome": "Escritório do Argus: um Argus só",
+  "desde": "07/12",
+  "onde": "Stella › Argus",
+  "pasta": "escritorio-argus"
  }
 ]

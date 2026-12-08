@@ -1,0 +1,4031 @@
+{
+ "_leia": "O GABARITO DA ENTONAÇÃO (dono 07/12 noite: 'você não precisa corrigir, é só ajustar o gabarito, assim ela aprende de novo'). A resposta certa POR PEDAÇO ('às vezes não é a frase inteira que mantém a mesma entonação'). Errou? Ajusta-se AQUI e ela estuda de novo — ninguém mexe nela. Fontes: o professor (cartilha), os bons professores do livro e o OUVIDO DO DONO. Começo pequeno (dono: 'comece com pequenas frases, depois aumenta').",
+ "tipos": [
+  "afirma",
+  "pergunta",
+  "exclama"
+ ],
+ "itens": [
+  {
+   "fonte": "professor",
+   "audio": "cartilha:21",
+   "frase": "¿Eres Javier?",
+   "pedacos": [
+    [
+     "eres javier",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:22",
+   "frase": "Eres Javier.",
+   "pedacos": [
+    [
+     "eres javier",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:23",
+   "frase": "Es el señor Clark.",
+   "pedacos": [
+    [
+     "es el señor clark",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:24",
+   "frase": "¿Es el señor Clark?",
+   "pedacos": [
+    [
+     "es el señor clark",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:25",
+   "frase": "¿Es Angelines Segarra?",
+   "pedacos": [
+    [
+     "es angelines segarra",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:26",
+   "frase": "Es Angelines Segarra.",
+   "pedacos": [
+    [
+     "es angelines segarra",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:27:1",
+   "frase": "Hace calor.",
+   "pedacos": [
+    [
+     "hace calor",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:27:2",
+   "frase": "Hace calor.",
+   "pedacos": [
+    [
+     "hace calor",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:27:4",
+   "frase": "¿Hace calor?",
+   "pedacos": [
+    [
+     "hace calor",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:27:5",
+   "frase": "¿Hace calor?",
+   "pedacos": [
+    [
+     "hace calor",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:27:7",
+   "frase": "¡Hace calor!",
+   "pedacos": [
+    [
+     "hace calor",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "audio": "cartilha:27:8",
+   "frase": "¡Hace calor!",
+   "pedacos": [
+    [
+     "hace calor",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: 'ela afirma do início, e só quando fala PARTIDO é onde vem a pergunta'",
+   "audio": "cv:common_voice_es_33844933.mp3",
+   "frase": "¿vosotros no hubierais partido?",
+   "pedacos": [
+    [
+     "vosotros no hubierais",
+     "afirma"
+    ],
+    [
+     "partido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "audio": "cv:common_voice_es_33806209.mp3",
+   "frase": "Participa con relatos y reseñas en varios números.",
+   "pedacos": [
+    [
+     "participa con relatos y reseñas en varios números",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "a régua e o dono: bom professor",
+   "audio": "cv:common_voice_es_18709030.mp3",
+   "frase": "¿ encima se pone finolis?",
+   "pedacos": [
+    [
+     "encima se pone finolis",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "audio": "cv:common_voice_es_18709006.mp3",
+   "frase": "Es joven, pero ya tiene mucha experiencia.",
+   "pedacos": [
+    [
+     "es joven",
+     "afirma"
+    ],
+    [
+     "pero ya tiene mucha experiencia",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: 'só na parte do ¿VALE? vem a intenção de pergunta'",
+   "audio": "cv:common_voice_es_34013409.mp3",
+   "frase": "yo no quiero salir con Ainhoa, no me gusta, ¿ vale?",
+   "pedacos": [
+    [
+     "yo no quiero salir con ainhoa",
+     "afirma"
+    ],
+    [
+     "no me gusta",
+     "afirma"
+    ],
+    [
+     "vale",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "audio": "cv:common_voice_es_34012459.mp3",
+   "frase": "Entre ellos están la aceituna y el aceite de olivo.",
+   "pedacos": [
+    [
+     "entre ellos están la aceituna y el aceite de olivo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "a régua e o dono: bom professor",
+   "audio": "cv:common_voice_es_30600901.mp3",
+   "frase": "¿vivirías?",
+   "pedacos": [
+    [
+     "vivirías",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "audio": "cv:common_voice_es_25006251.mp3",
+   "frase": "Con el Athletic Club, se proclamó campeón del Campeonato Regional de Vizcaya.",
+   "pedacos": [
+    [
+     "con el athletic club",
+     "afirma"
+    ],
+    [
+     "se proclamó campeón del campeonato regional de vizcaya",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: perguntas que DESCEM ('alguns descem como 1 e 2')",
+   "audio": "cv:common_voice_es_28678880.mp3",
+   "frase": "¿ellas no habrán bebido?",
+   "pedacos": [
+    [
+     "ellas no habrán bebido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: pergunta que DESCE",
+   "audio": "cv:common_voice_es_18330899.mp3",
+   "frase": "¿Me podrías decir las respuestas del test?",
+   "pedacos": [
+    [
+     "me podrías decir las respuestas del test",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: 'não sobe' (o medidor dizia que subia)",
+   "audio": "acervo:common_voice_es_28660637.mp3",
+   "frase": "Nuri as-Said llegó a ser el Premier de la Unión Árabe.",
+   "pedacos": [
+    [
+     "nuri as said llegó a ser el premier de la unión árabe",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: 'não sobe'",
+   "audio": "cv:common_voice_es_18673746.mp3",
+   "frase": "volví la cabeza y halléme con la Niña Chole.",
+   "pedacos": [
+    [
+     "volví la cabeza y halléme con la niña chole",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "dono",
+   "nota": "dono: o E do Argus 'soa como afirmação' (escrito como pergunta)",
+   "audio": "argus:10b",
+   "frase": "¿Buenos días?",
+   "pedacos": [
+    [
+     "buenos días",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor",
+   "nota": "cartilha 3: despedidas, todas exclamação (dono: 'dificultar' — o trio precisa de exclamações além do Hace calor)",
+   "audio": "cartilha:3:todo",
+   "frase": "¡Hasta luego, Pedro! ¡Hasta luego! ¡Adiós, Clara! ¡Adiós, adiós! ¡Chao, Liliana! ¡Chaíto! ¡Hasta mañana! ¡Hasta mañana, Aurora!",
+   "pedacos": [
+    [
+     "hasta luego pedro",
+     "exclama"
+    ],
+    [
+     "hasta luego",
+     "exclama"
+    ],
+    [
+     "adiós clara",
+     "exclama"
+    ],
+    [
+     "adiós adiós",
+     "exclama"
+    ],
+    [
+     "chao liliana",
+     "exclama"
+    ],
+    [
+     "chaíto",
+     "exclama"
+    ],
+    [
+     "hasta mañana",
+     "exclama"
+    ],
+    [
+     "hasta mañana aurora",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 1.07 (a régua do professor; o pergunta dela)",
+   "audio": "cv:common_voice_es_21971962.mp3",
+   "frase": "¿ha bebido?",
+   "pedacos": [
+    [
+     "ha bebido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 1.07 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_21967283.mp3",
+   "frase": "Conocida como la líder del grupo T-ara.",
+   "pedacos": [
+    [
+     "conocida como la líder del grupo t ara",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.98 (a régua do professor; o pergunta dela)",
+   "audio": "cv:common_voice_es_18466824.mp3",
+   "frase": "¿ damos un paseo por la casa?",
+   "pedacos": [
+    [
+     "damos un paseo por la casa",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.98 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_18466823.mp3",
+   "frase": "si le parece bien desde luego.",
+   "pedacos": [
+    [
+     "si le parece bien desde luego",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.82 (a régua do professor; o pergunta dela)",
+   "audio": "cv:common_voice_es_33732243.mp3",
+   "frase": "¿ellos bebían?",
+   "pedacos": [
+    [
+     "ellos bebían",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.82 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_33732054.mp3",
+   "frase": "El resultado fue Marian Douglas.",
+   "pedacos": [
+    [
+     "el resultado fue marian douglas",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.81 (a régua do professor; o pergunta dela)",
+   "audio": "cv:common_voice_es_36382658.mp3",
+   "frase": "¿hubiese vivido?",
+   "pedacos": [
+    [
+     "hubiese vivido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.81 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_32237367.mp3",
+   "frase": "Su festividad se corresponde con el primer sábado de septiembre.",
+   "pedacos": [
+    [
+     "su festividad se corresponde con el primer sábado de septiembre",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.81 (a régua do professor; o pergunta dela)",
+   "audio": "cv:common_voice_es_18887262.mp3",
+   "frase": "del nuevo mundo compartiendo camarote con cinco marineros?",
+   "pedacos": [
+    [
+     "del nuevo mundo compartiendo camarote con cinco marineros",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.81 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_18887261.mp3",
+   "frase": "es lo que se suele hacer en estos casos.",
+   "pedacos": [
+    [
+     "es lo que se suele hacer en estos casos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.76 (a régua do professor; o pergunta dela)",
+   "audio": "cv:common_voice_es_24551733.mp3",
+   "frase": "¿no hubieran vivido ellos?",
+   "pedacos": [
+    [
+     "no hubieran vivido ellos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.76 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_22080378.mp3",
+   "frase": "Se basa en la vida de su padre.",
+   "pedacos": [
+    [
+     "se basa en la vida de su padre",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 1.08 (a régua do professor; o exclama dela)",
+   "audio": "cv:common_voice_es_20312133.mp3",
+   "frase": "Hora Cero Extra!",
+   "pedacos": [
+    [
+     "hora cero extra",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 1.08 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_20312099.mp3",
+   "frase": "La ciudad vive básicamente de los centros de salud, tiene poca industria.",
+   "pedacos": [
+    [
+     "la ciudad vive básicamente de los centros de salud tiene poca industria",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.74 (a régua do professor; o exclama dela)",
+   "audio": "cv:common_voice_es_18453792.mp3",
+   "frase": "¡ mi amito!",
+   "pedacos": [
+    [
+     "mi amito",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.74 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_18453786.mp3",
+   "frase": "pero ahora ni responde, solo delira.",
+   "pedacos": [
+    [
+     "pero ahora ni responde solo delira",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.56 (a régua do professor; o exclama dela)",
+   "audio": "cv:common_voice_es_18979826.mp3",
+   "frase": "¡ dime si hay nada tan dulce como esta reconciliación nuestra!",
+   "pedacos": [
+    [
+     "dime si hay nada tan dulce como esta reconciliación nuestra",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.56 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_18979781.mp3",
+   "frase": "igual, si me hago el dormido , la noche pasa como si nada.",
+   "pedacos": [
+    [
+     "igual si me hago el dormido la noche pasa como si nada",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.51 (a régua do professor; o exclama dela)",
+   "audio": "cv:common_voice_es_18475968.mp3",
+   "frase": "¡Qué dolor de cabeza que tengo!",
+   "pedacos": [
+    [
+     "qué dolor de cabeza que tengo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "nota": "nota 0.51 (a régua do professor; a afirmação dela)",
+   "audio": "cv:common_voice_es_18475978.mp3",
+   "frase": "estamos a doce horas de tierra a vuelo de pato.",
+   "pedacos": [
+    [
+     "estamos a doce horas de tierra a vuelo de pato",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:29:todo",
+   "frase": "Nos vemos mañana.",
+   "lingua": "es",
+   "grupo": "tat-29",
+   "pedacos": [
+    [
+     "nos vemos mañana",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:30:todo",
+   "frase": "¿Nos vemos mañana?",
+   "lingua": "es",
+   "grupo": "tat-29",
+   "pedacos": [
+    [
+     "nos vemos mañana",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:31:todo",
+   "frase": "¡Nos vemos mañana!",
+   "lingua": "es",
+   "grupo": "tat-29",
+   "pedacos": [
+    [
+     "nos vemos mañana",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:32:todo",
+   "frase": "Estudia.",
+   "lingua": "es",
+   "grupo": "tat-32",
+   "pedacos": [
+    [
+     "estudia",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:33:todo",
+   "frase": "¿Estudia?",
+   "lingua": "es",
+   "grupo": "tat-32",
+   "pedacos": [
+    [
+     "estudia",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:34:todo",
+   "frase": "¡Estudia!",
+   "lingua": "es",
+   "grupo": "tat-32",
+   "pedacos": [
+    [
+     "estudia",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:35:todo",
+   "frase": "Estás borracho.",
+   "lingua": "es",
+   "grupo": "tat-35",
+   "pedacos": [
+    [
+     "estás borracho",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:36:todo",
+   "frase": "¿Estás borracho?",
+   "lingua": "es",
+   "grupo": "tat-35",
+   "pedacos": [
+    [
+     "estás borracho",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:37:todo",
+   "frase": "¡Estás borracho!",
+   "lingua": "es",
+   "grupo": "tat-35",
+   "pedacos": [
+    [
+     "estás borracho",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:38:todo",
+   "frase": "Estás loco.",
+   "lingua": "es",
+   "grupo": "tat-38",
+   "pedacos": [
+    [
+     "estás loco",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:39:todo",
+   "frase": "¿Estás loco?",
+   "lingua": "es",
+   "grupo": "tat-38",
+   "pedacos": [
+    [
+     "estás loco",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:40:todo",
+   "frase": "¡Estás loco!",
+   "lingua": "es",
+   "grupo": "tat-38",
+   "pedacos": [
+    [
+     "estás loco",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:41:todo",
+   "frase": "Es verdad.",
+   "lingua": "es",
+   "grupo": "tat-41",
+   "pedacos": [
+    [
+     "es verdad",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:43:todo",
+   "frase": "¡Es verdad!",
+   "lingua": "es",
+   "grupo": "tat-41",
+   "pedacos": [
+    [
+     "es verdad",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:44:todo",
+   "frase": "Ha venido.",
+   "lingua": "es",
+   "grupo": "tat-44",
+   "pedacos": [
+    [
+     "ha venido",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:45:todo",
+   "frase": "¿Ha venido?",
+   "lingua": "es",
+   "grupo": "tat-44",
+   "pedacos": [
+    [
+     "ha venido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:46:todo",
+   "frase": "¡Ha venido!",
+   "lingua": "es",
+   "grupo": "tat-44",
+   "pedacos": [
+    [
+     "ha venido",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:47:todo",
+   "frase": "De acuerdo.",
+   "lingua": "es",
+   "grupo": "tat-47",
+   "pedacos": [
+    [
+     "de acuerdo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:48:todo",
+   "frase": "¿De acuerdo?",
+   "lingua": "es",
+   "grupo": "tat-47",
+   "pedacos": [
+    [
+     "de acuerdo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:49:todo",
+   "frase": "¡De acuerdo!",
+   "lingua": "es",
+   "grupo": "tat-47",
+   "pedacos": [
+    [
+     "de acuerdo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:50:todo",
+   "frase": "Eres idiota.",
+   "lingua": "es",
+   "grupo": "tat-50",
+   "pedacos": [
+    [
+     "eres idiota",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:51:todo",
+   "frase": "¿Eres idiota?",
+   "lingua": "es",
+   "grupo": "tat-50",
+   "pedacos": [
+    [
+     "eres idiota",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:52:todo",
+   "frase": "¡Eres idiota!",
+   "lingua": "es",
+   "grupo": "tat-50",
+   "pedacos": [
+    [
+     "eres idiota",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:53:todo",
+   "frase": "Estás enfermo.",
+   "lingua": "es",
+   "grupo": "tat-53",
+   "pedacos": [
+    [
+     "estás enfermo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:54:todo",
+   "frase": "¿Estás enfermo?",
+   "lingua": "es",
+   "grupo": "tat-53",
+   "pedacos": [
+    [
+     "estás enfermo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:55:todo",
+   "frase": "¡Estás enfermo!",
+   "lingua": "es",
+   "grupo": "tat-53",
+   "pedacos": [
+    [
+     "estás enfermo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:56:todo",
+   "frase": "Otra vez.",
+   "lingua": "es",
+   "grupo": "tat-56",
+   "pedacos": [
+    [
+     "otra vez",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:57:todo",
+   "frase": "¿Otra vez?",
+   "lingua": "es",
+   "grupo": "tat-56",
+   "pedacos": [
+    [
+     "otra vez",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:58:todo",
+   "frase": "¡Otra vez!",
+   "lingua": "es",
+   "grupo": "tat-56",
+   "pedacos": [
+    [
+     "otra vez",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:59:todo",
+   "frase": "Eso no es cierto.",
+   "lingua": "es",
+   "grupo": "tat-59",
+   "pedacos": [
+    [
+     "eso no es cierto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:60:todo",
+   "frase": "¿Eso no es cierto?",
+   "lingua": "es",
+   "grupo": "tat-59",
+   "pedacos": [
+    [
+     "eso no es cierto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:61:todo",
+   "frase": "¡Eso no es cierto!",
+   "lingua": "es",
+   "grupo": "tat-59",
+   "pedacos": [
+    [
+     "eso no es cierto",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:62:todo",
+   "frase": "Eso no es verdad.",
+   "lingua": "es",
+   "grupo": "tat-62",
+   "pedacos": [
+    [
+     "eso no es verdad",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:63:todo",
+   "frase": "¿Eso no es verdad?",
+   "lingua": "es",
+   "grupo": "tat-62",
+   "pedacos": [
+    [
+     "eso no es verdad",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:64:todo",
+   "frase": "¡Eso no es verdad!",
+   "lingua": "es",
+   "grupo": "tat-62",
+   "pedacos": [
+    [
+     "eso no es verdad",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:65:todo",
+   "frase": "Hemos terminado.",
+   "lingua": "es",
+   "grupo": "tat-65",
+   "pedacos": [
+    [
+     "hemos terminado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:66:todo",
+   "frase": "¿Hemos terminado?",
+   "lingua": "es",
+   "grupo": "tat-65",
+   "pedacos": [
+    [
+     "hemos terminado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:67:todo",
+   "frase": "¡Hemos terminado!",
+   "lingua": "es",
+   "grupo": "tat-65",
+   "pedacos": [
+    [
+     "hemos terminado",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:68:todo",
+   "frase": "Perdón.",
+   "lingua": "es",
+   "grupo": "tat-68",
+   "pedacos": [
+    [
+     "perdón",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:69:todo",
+   "frase": "¿Perdón?",
+   "lingua": "es",
+   "grupo": "tat-68",
+   "pedacos": [
+    [
+     "perdón",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:70:todo",
+   "frase": "¡Perdón!",
+   "lingua": "es",
+   "grupo": "tat-68",
+   "pedacos": [
+    [
+     "perdón",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:71:todo",
+   "frase": "Me mentiste.",
+   "lingua": "es",
+   "grupo": "tat-71",
+   "pedacos": [
+    [
+     "me mentiste",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:72:todo",
+   "frase": "¿Me mentiste?",
+   "lingua": "es",
+   "grupo": "tat-71",
+   "pedacos": [
+    [
+     "me mentiste",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:73:todo",
+   "frase": "¡Me mentiste!",
+   "lingua": "es",
+   "grupo": "tat-71",
+   "pedacos": [
+    [
+     "me mentiste",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:74:todo",
+   "frase": "Estamos perdidos.",
+   "lingua": "es",
+   "grupo": "tat-74",
+   "pedacos": [
+    [
+     "estamos perdidos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:75:todo",
+   "frase": "¿Estamos perdidos?",
+   "lingua": "es",
+   "grupo": "tat-74",
+   "pedacos": [
+    [
+     "estamos perdidos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:76:todo",
+   "frase": "¡Estamos perdidos!",
+   "lingua": "es",
+   "grupo": "tat-74",
+   "pedacos": [
+    [
+     "estamos perdidos",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:77:todo",
+   "frase": "Estoy listo.",
+   "lingua": "es",
+   "grupo": "tat-77",
+   "pedacos": [
+    [
+     "estoy listo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:78:todo",
+   "frase": "¿Estoy listo?",
+   "lingua": "es",
+   "grupo": "tat-77",
+   "pedacos": [
+    [
+     "estoy listo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:79:todo",
+   "frase": "¡Estoy listo!",
+   "lingua": "es",
+   "grupo": "tat-77",
+   "pedacos": [
+    [
+     "estoy listo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:80:todo",
+   "frase": "Gané.",
+   "lingua": "es",
+   "grupo": "tat-80",
+   "pedacos": [
+    [
+     "gané",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:81:todo",
+   "frase": "¿Gané?",
+   "lingua": "es",
+   "grupo": "tat-80",
+   "pedacos": [
+    [
+     "gané",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:82:todo",
+   "frase": "¡Gané!",
+   "lingua": "es",
+   "grupo": "tat-80",
+   "pedacos": [
+    [
+     "gané",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:83:todo",
+   "frase": "Ganamos.",
+   "lingua": "es",
+   "grupo": "tat-83",
+   "pedacos": [
+    [
+     "ganamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:84:todo",
+   "frase": "¿Ganamos?",
+   "lingua": "es",
+   "grupo": "tat-83",
+   "pedacos": [
+    [
+     "ganamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:85:todo",
+   "frase": "¡Ganamos!",
+   "lingua": "es",
+   "grupo": "tat-83",
+   "pedacos": [
+    [
+     "ganamos",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:86:todo",
+   "frase": "Vamos.",
+   "lingua": "es",
+   "grupo": "tat-86",
+   "pedacos": [
+    [
+     "vamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:87:todo",
+   "frase": "¿Vamos?",
+   "lingua": "es",
+   "grupo": "tat-86",
+   "pedacos": [
+    [
+     "vamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:88:todo",
+   "frase": "Duele.",
+   "lingua": "es",
+   "grupo": "tat-88",
+   "pedacos": [
+    [
+     "duele",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:89:todo",
+   "frase": "¿Duele?",
+   "lingua": "es",
+   "grupo": "tat-88",
+   "pedacos": [
+    [
+     "duele",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:90:todo",
+   "frase": "Es todo.",
+   "lingua": "es",
+   "grupo": "tat-90",
+   "pedacos": [
+    [
+     "es todo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:91:todo",
+   "frase": "¿Es todo?",
+   "lingua": "es",
+   "grupo": "tat-90",
+   "pedacos": [
+    [
+     "es todo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:92:todo",
+   "frase": "Él vino.",
+   "lingua": "es",
+   "grupo": "tat-92",
+   "pedacos": [
+    [
+     "él vino",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:93:todo",
+   "frase": "¿Él vino?",
+   "lingua": "es",
+   "grupo": "tat-92",
+   "pedacos": [
+    [
+     "él vino",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:94:todo",
+   "frase": "Ya está.",
+   "lingua": "es",
+   "grupo": "tat-94",
+   "pedacos": [
+    [
+     "ya está",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:95:todo",
+   "frase": "¿Ya está?",
+   "lingua": "es",
+   "grupo": "tat-94",
+   "pedacos": [
+    [
+     "ya está",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:96:todo",
+   "frase": "Es suyo.",
+   "lingua": "es",
+   "grupo": "tat-96",
+   "pedacos": [
+    [
+     "es suyo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:97:todo",
+   "frase": "¿Es suyo?",
+   "lingua": "es",
+   "grupo": "tat-96",
+   "pedacos": [
+    [
+     "es suyo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:98:todo",
+   "frase": "Es malo.",
+   "lingua": "es",
+   "grupo": "tat-98",
+   "pedacos": [
+    [
+     "es malo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:99:todo",
+   "frase": "¿Es malo?",
+   "lingua": "es",
+   "grupo": "tat-98",
+   "pedacos": [
+    [
+     "es malo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:100:todo",
+   "frase": "Es alta.",
+   "lingua": "es",
+   "grupo": "tat-100",
+   "pedacos": [
+    [
+     "es alta",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:101:todo",
+   "frase": "¿Es alta?",
+   "lingua": "es",
+   "grupo": "tat-100",
+   "pedacos": [
+    [
+     "es alta",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:102:todo",
+   "frase": "Es rojo.",
+   "lingua": "es",
+   "grupo": "tat-102",
+   "pedacos": [
+    [
+     "es rojo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:103:todo",
+   "frase": "¿Es rojo?",
+   "lingua": "es",
+   "grupo": "tat-102",
+   "pedacos": [
+    [
+     "es rojo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:104:todo",
+   "frase": "Debo ir.",
+   "lingua": "es",
+   "grupo": "tat-104",
+   "pedacos": [
+    [
+     "debo ir",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:105:todo",
+   "frase": "¿Debo ir?",
+   "lingua": "es",
+   "grupo": "tat-104",
+   "pedacos": [
+    [
+     "debo ir",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:106:todo",
+   "frase": "Es guapa.",
+   "lingua": "es",
+   "grupo": "tat-106",
+   "pedacos": [
+    [
+     "es guapa",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:107:todo",
+   "frase": "¿Es guapa?",
+   "lingua": "es",
+   "grupo": "tat-106",
+   "pedacos": [
+    [
+     "es guapa",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:108:todo",
+   "frase": "Te llevo.",
+   "lingua": "es",
+   "grupo": "tat-108",
+   "pedacos": [
+    [
+     "te llevo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:109:todo",
+   "frase": "¿Te llevo?",
+   "lingua": "es",
+   "grupo": "tat-108",
+   "pedacos": [
+    [
+     "te llevo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:110:todo",
+   "frase": "Funciona.",
+   "lingua": "es",
+   "grupo": "tat-110",
+   "pedacos": [
+    [
+     "funciona",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:111:todo",
+   "frase": "¿Funciona?",
+   "lingua": "es",
+   "grupo": "tat-110",
+   "pedacos": [
+    [
+     "funciona",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:112:todo",
+   "frase": "Es mi CD.",
+   "lingua": "es",
+   "grupo": "tat-112",
+   "pedacos": [
+    [
+     "es mi cd",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:113:todo",
+   "frase": "¿Es mi CD?",
+   "lingua": "es",
+   "grupo": "tat-112",
+   "pedacos": [
+    [
+     "es mi cd",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:114:todo",
+   "frase": "Lo harás.",
+   "lingua": "es",
+   "grupo": "tat-114",
+   "pedacos": [
+    [
+     "lo harás",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:116:todo",
+   "frase": "Está ahí.",
+   "lingua": "es",
+   "grupo": "tat-116",
+   "pedacos": [
+    [
+     "está ahí",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:117:todo",
+   "frase": "¿Está ahí?",
+   "lingua": "es",
+   "grupo": "tat-116",
+   "pedacos": [
+    [
+     "está ahí",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:118:todo",
+   "frase": "Lo viste.",
+   "lingua": "es",
+   "grupo": "tat-118",
+   "pedacos": [
+    [
+     "lo viste",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:119:todo",
+   "frase": "¿Lo viste?",
+   "lingua": "es",
+   "grupo": "tat-118",
+   "pedacos": [
+    [
+     "lo viste",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:120:todo",
+   "frase": "Lo harán.",
+   "lingua": "es",
+   "grupo": "tat-120",
+   "pedacos": [
+    [
+     "lo harán",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:121:todo",
+   "frase": "¿Lo harán?",
+   "lingua": "es",
+   "grupo": "tat-120",
+   "pedacos": [
+    [
+     "lo harán",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:122:todo",
+   "frase": "Bailamos.",
+   "lingua": "es",
+   "grupo": "tat-122",
+   "pedacos": [
+    [
+     "bailamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:123:todo",
+   "frase": "¿Bailamos?",
+   "lingua": "es",
+   "grupo": "tat-122",
+   "pedacos": [
+    [
+     "bailamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:124:todo",
+   "frase": "No fumas.",
+   "lingua": "es",
+   "grupo": "tat-124",
+   "pedacos": [
+    [
+     "no fumas",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:125:todo",
+   "frase": "¿No fumas?",
+   "lingua": "es",
+   "grupo": "tat-124",
+   "pedacos": [
+    [
+     "no fumas",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:126:todo",
+   "frase": "Es chino.",
+   "lingua": "es",
+   "grupo": "tat-126",
+   "pedacos": [
+    [
+     "es chino",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:127:todo",
+   "frase": "¿Es chino?",
+   "lingua": "es",
+   "grupo": "tat-126",
+   "pedacos": [
+    [
+     "es chino",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:128:todo",
+   "frase": "Puedo ir.",
+   "lingua": "es",
+   "grupo": "tat-128",
+   "pedacos": [
+    [
+     "puedo ir",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:129:todo",
+   "frase": "¿Puedo ir?",
+   "lingua": "es",
+   "grupo": "tat-128",
+   "pedacos": [
+    [
+     "puedo ir",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:130:todo",
+   "frase": "Lo saben.",
+   "lingua": "es",
+   "grupo": "tat-130",
+   "pedacos": [
+    [
+     "lo saben",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:131:todo",
+   "frase": "¿Lo saben?",
+   "lingua": "es",
+   "grupo": "tat-130",
+   "pedacos": [
+    [
+     "lo saben",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:132:todo",
+   "frase": "Eso vale.",
+   "lingua": "es",
+   "grupo": "tat-132",
+   "pedacos": [
+    [
+     "eso vale",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:133:todo",
+   "frase": "¿Eso vale?",
+   "lingua": "es",
+   "grupo": "tat-132",
+   "pedacos": [
+    [
+     "eso vale",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:134:todo",
+   "frase": "Eres rico.",
+   "lingua": "es",
+   "grupo": "tat-134",
+   "pedacos": [
+    [
+     "eres rico",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:135:todo",
+   "frase": "¿Eres rico?",
+   "lingua": "es",
+   "grupo": "tat-134",
+   "pedacos": [
+    [
+     "eres rico",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:136:todo",
+   "frase": "Me conoce.",
+   "lingua": "es",
+   "grupo": "tat-136",
+   "pedacos": [
+    [
+     "me conoce",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:137:todo",
+   "frase": "¿Me conoce?",
+   "lingua": "es",
+   "grupo": "tat-136",
+   "pedacos": [
+    [
+     "me conoce",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:138:todo",
+   "frase": "Es cierto.",
+   "lingua": "es",
+   "grupo": "tat-138",
+   "pedacos": [
+    [
+     "es cierto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:139:todo",
+   "frase": "¿Es cierto?",
+   "lingua": "es",
+   "grupo": "tat-138",
+   "pedacos": [
+    [
+     "es cierto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:140:todo",
+   "frase": "Nos vamos.",
+   "lingua": "es",
+   "grupo": "tat-140",
+   "pedacos": [
+    [
+     "nos vamos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:141:todo",
+   "frase": "¿Nos vamos?",
+   "lingua": "es",
+   "grupo": "tat-140",
+   "pedacos": [
+    [
+     "nos vamos",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:142:todo",
+   "frase": "No es mío.",
+   "lingua": "es",
+   "grupo": "tat-142",
+   "pedacos": [
+    [
+     "no es mío",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:143:todo",
+   "frase": "¿No es mío?",
+   "lingua": "es",
+   "grupo": "tat-142",
+   "pedacos": [
+    [
+     "no es mío",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:144:todo",
+   "frase": "Está roto.",
+   "lingua": "es",
+   "grupo": "tat-144",
+   "pedacos": [
+    [
+     "está roto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:145:todo",
+   "frase": "¿Está roto?",
+   "lingua": "es",
+   "grupo": "tat-144",
+   "pedacos": [
+    [
+     "está roto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:146:todo",
+   "frase": "Eso duele.",
+   "lingua": "es",
+   "grupo": "tat-146",
+   "pedacos": [
+    [
+     "eso duele",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:147:todo",
+   "frase": "¿Eso duele?",
+   "lingua": "es",
+   "grupo": "tat-146",
+   "pedacos": [
+    [
+     "eso duele",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:148:todo",
+   "frase": "Está aquí.",
+   "lingua": "es",
+   "grupo": "tat-148",
+   "pedacos": [
+    [
+     "está aquí",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:149:todo",
+   "frase": "¿Está aquí?",
+   "lingua": "es",
+   "grupo": "tat-148",
+   "pedacos": [
+    [
+     "está aquí",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:150:todo",
+   "frase": "Entendido.",
+   "lingua": "es",
+   "grupo": "tat-150",
+   "pedacos": [
+    [
+     "entendido",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:151:todo",
+   "frase": "¿Entendido?",
+   "lingua": "es",
+   "grupo": "tat-150",
+   "pedacos": [
+    [
+     "entendido",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:152:todo",
+   "frase": "Bebe café.",
+   "lingua": "es",
+   "grupo": "tat-152",
+   "pedacos": [
+    [
+     "bebe café",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:153:todo",
+   "frase": "¿Bebe café?",
+   "lingua": "es",
+   "grupo": "tat-152",
+   "pedacos": [
+    [
+     "bebe café",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:154:todo",
+   "frase": "Está frío.",
+   "lingua": "es",
+   "grupo": "tat-154",
+   "pedacos": [
+    [
+     "está frío",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:155:todo",
+   "frase": "¿Está frío?",
+   "lingua": "es",
+   "grupo": "tat-154",
+   "pedacos": [
+    [
+     "está frío",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:156:todo",
+   "frase": "Es inglés.",
+   "lingua": "es",
+   "grupo": "tat-156",
+   "pedacos": [
+    [
+     "es inglés",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:158:todo",
+   "frase": "Es alemán.",
+   "lingua": "es",
+   "grupo": "tat-158",
+   "pedacos": [
+    [
+     "es alemán",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:159:todo",
+   "frase": "¿Es alemán?",
+   "lingua": "es",
+   "grupo": "tat-158",
+   "pedacos": [
+    [
+     "es alemán",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:160:todo",
+   "frase": "Se escapó.",
+   "lingua": "es",
+   "grupo": "tat-160",
+   "pedacos": [
+    [
+     "se escapó",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:161:todo",
+   "frase": "¿Se escapó?",
+   "lingua": "es",
+   "grupo": "tat-160",
+   "pedacos": [
+    [
+     "se escapó",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:162:todo",
+   "frase": "Ahí estás.",
+   "lingua": "es",
+   "grupo": "tat-162",
+   "pedacos": [
+    [
+     "ahí estás",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:163:todo",
+   "frase": "¿Ahí estás?",
+   "lingua": "es",
+   "grupo": "tat-162",
+   "pedacos": [
+    [
+     "ahí estás",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:164:todo",
+   "frase": "Le conoces.",
+   "lingua": "es",
+   "grupo": "tat-164",
+   "pedacos": [
+    [
+     "le conoces",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:165:todo",
+   "frase": "¿Le conoces?",
+   "lingua": "es",
+   "grupo": "tat-164",
+   "pedacos": [
+    [
+     "le conoces",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:166:todo",
+   "frase": "Estás bien.",
+   "lingua": "es",
+   "grupo": "tat-166",
+   "pedacos": [
+    [
+     "estás bien",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, arh)",
+   "audio": "cartilha:167:todo",
+   "frase": "¿Estás bien?",
+   "lingua": "es",
+   "grupo": "tat-166",
+   "pedacos": [
+    [
+     "estás bien",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:168:todo",
+   "frase": "Está lá.",
+   "lingua": "pt",
+   "grupo": "tat-168",
+   "pedacos": [
+    [
+     "está lá",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:169:todo",
+   "frase": "Está lá?",
+   "lingua": "pt",
+   "grupo": "tat-168",
+   "pedacos": [
+    [
+     "está lá",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:170:todo",
+   "frase": "É do Tom.",
+   "lingua": "pt",
+   "grupo": "tat-170",
+   "pedacos": [
+    [
+     "é do tom",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:171:todo",
+   "frase": "É do Tom?",
+   "lingua": "pt",
+   "grupo": "tat-170",
+   "pedacos": [
+    [
+     "é do tom",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:172:todo",
+   "frase": "O Tom tem.",
+   "lingua": "pt",
+   "grupo": "tat-172",
+   "pedacos": [
+    [
+     "o tom tem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:173:todo",
+   "frase": "O Tom tem?",
+   "lingua": "pt",
+   "grupo": "tat-172",
+   "pedacos": [
+    [
+     "o tom tem",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:174:todo",
+   "frase": "Já tá bom.",
+   "lingua": "pt",
+   "grupo": "tat-174",
+   "pedacos": [
+    [
+     "já tá bom",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:175:todo",
+   "frase": "Já tá bom?",
+   "lingua": "pt",
+   "grupo": "tat-174",
+   "pedacos": [
+    [
+     "já tá bom",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:176:todo",
+   "frase": "Eu entendi.",
+   "lingua": "pt",
+   "grupo": "tat-176",
+   "pedacos": [
+    [
+     "eu entendi",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:177:todo",
+   "frase": "Eu entendi?",
+   "lingua": "pt",
+   "grupo": "tat-176",
+   "pedacos": [
+    [
+     "eu entendi",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:178:todo",
+   "frase": "Já comeste.",
+   "lingua": "pt",
+   "grupo": "tat-178",
+   "pedacos": [
+    [
+     "já comeste",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:179:todo",
+   "frase": "Já comeste?",
+   "lingua": "pt",
+   "grupo": "tat-178",
+   "pedacos": [
+    [
+     "já comeste",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:180:todo",
+   "frase": "São do Tom.",
+   "lingua": "pt",
+   "grupo": "tat-180",
+   "pedacos": [
+    [
+     "são do tom",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:181:todo",
+   "frase": "São do Tom?",
+   "lingua": "pt",
+   "grupo": "tat-180",
+   "pedacos": [
+    [
+     "são do tom",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:182:todo",
+   "frase": "Tom está lá.",
+   "lingua": "pt",
+   "grupo": "tat-182",
+   "pedacos": [
+    [
+     "tom está lá",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:183:todo",
+   "frase": "Tom está lá?",
+   "lingua": "pt",
+   "grupo": "tat-182",
+   "pedacos": [
+    [
+     "tom está lá",
+     "pergunta"
+    ]
+   ],
+   "ouvido_do_dono": "pergunta (dono: \"é pergunta\")"
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:184:todo",
+   "frase": "Tom é famoso.",
+   "lingua": "pt",
+   "grupo": "tat-184",
+   "pedacos": [
+    [
+     "tom é famoso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:185:todo",
+   "frase": "Tom é famoso?",
+   "lingua": "pt",
+   "grupo": "tat-184",
+   "pedacos": [
+    [
+     "tom é famoso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:186:todo",
+   "frase": "Isto é vinho.",
+   "lingua": "pt",
+   "grupo": "tat-186",
+   "pedacos": [
+    [
+     "isto é vinho",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:187:todo",
+   "frase": "Isto é vinho?",
+   "lingua": "pt",
+   "grupo": "tat-186",
+   "pedacos": [
+    [
+     "isto é vinho",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:188:todo",
+   "frase": "Isto é falso.",
+   "lingua": "pt",
+   "grupo": "tat-188",
+   "pedacos": [
+    [
+     "isto é falso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:189:todo",
+   "frase": "Isto é falso?",
+   "lingua": "pt",
+   "grupo": "tat-188",
+   "pedacos": [
+    [
+     "isto é falso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:190:todo",
+   "frase": "Tom está aqui.",
+   "lingua": "pt",
+   "grupo": "tat-190",
+   "pedacos": [
+    [
+     "tom está aqui",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:191:todo",
+   "frase": "Tom está aqui?",
+   "lingua": "pt",
+   "grupo": "tat-190",
+   "pedacos": [
+    [
+     "tom está aqui",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:192:todo",
+   "frase": "Isso é grátis.",
+   "lingua": "pt",
+   "grupo": "tat-192",
+   "pedacos": [
+    [
+     "isso é grátis",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:193:todo",
+   "frase": "Isso é grátis?",
+   "lingua": "pt",
+   "grupo": "tat-192",
+   "pedacos": [
+    [
+     "isso é grátis",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:194:todo",
+   "frase": "Tu és honesto.",
+   "lingua": "pt",
+   "grupo": "tat-194",
+   "pedacos": [
+    [
+     "tu és honesto",
+     "afirma"
+    ]
+   ],
+   "ouvido_do_dono": "afirmação (dono)"
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:195:todo",
+   "frase": "Tu és honesto?",
+   "lingua": "pt",
+   "grupo": "tat-194",
+   "pedacos": [
+    [
+     "tu és honesto",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:196:todo",
+   "frase": "Tu és honesta.",
+   "lingua": "pt",
+   "grupo": "tat-196",
+   "pedacos": [
+    [
+     "tu és honesta",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:197:todo",
+   "frase": "Tu és honesta?",
+   "lingua": "pt",
+   "grupo": "tat-196",
+   "pedacos": [
+    [
+     "tu és honesta",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:198:todo",
+   "frase": "São canadenses.",
+   "lingua": "pt",
+   "grupo": "tat-198",
+   "pedacos": [
+    [
+     "são canadenses",
+     "afirma"
+    ]
+   ],
+   "ouvido_do_dono": "afirmação (dono)"
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:199:todo",
+   "frase": "São canadenses?",
+   "lingua": "pt",
+   "grupo": "tat-198",
+   "pedacos": [
+    [
+     "são canadenses",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:200:todo",
+   "frase": "Posso te ligar.",
+   "lingua": "pt",
+   "grupo": "tat-200",
+   "pedacos": [
+    [
+     "posso te ligar",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:201:todo",
+   "frase": "Posso te ligar?",
+   "lingua": "pt",
+   "grupo": "tat-200",
+   "pedacos": [
+    [
+     "posso te ligar",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:202:todo",
+   "frase": "Você é honesta.",
+   "lingua": "pt",
+   "grupo": "tat-202",
+   "pedacos": [
+    [
+     "você é honesta",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:203:todo",
+   "frase": "Você é honesta?",
+   "lingua": "pt",
+   "grupo": "tat-202",
+   "pedacos": [
+    [
+     "você é honesta",
+     "pergunta"
+    ]
+   ],
+   "ouvido_do_dono": "pergunta (dono: \"até eu duvidei, parecia afirmação, mas depois de analisar é pergunta — super difícil\")",
+   "dificil": true
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:204:todo",
+   "frase": "Tom é aposentado.",
+   "lingua": "pt",
+   "grupo": "tat-204",
+   "pedacos": [
+    [
+     "tom é aposentado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:205:todo",
+   "frase": "Tom é aposentado?",
+   "lingua": "pt",
+   "grupo": "tat-204",
+   "pedacos": [
+    [
+     "tom é aposentado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:206:todo",
+   "frase": "Eu não disse isso.",
+   "lingua": "pt",
+   "grupo": "tat-206",
+   "pedacos": [
+    [
+     "eu não disse isso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:207:todo",
+   "frase": "Eu não disse isso?",
+   "lingua": "pt",
+   "grupo": "tat-206",
+   "pedacos": [
+    [
+     "eu não disse isso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:208:todo",
+   "frase": "Você está morrendo.",
+   "lingua": "pt",
+   "grupo": "tat-208",
+   "pedacos": [
+    [
+     "você está morrendo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:209:todo",
+   "frase": "Você está morrendo?",
+   "lingua": "pt",
+   "grupo": "tat-208",
+   "pedacos": [
+    [
+     "você está morrendo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:210:todo",
+   "frase": "Vocês são honestas.",
+   "lingua": "pt",
+   "grupo": "tat-210",
+   "pedacos": [
+    [
+     "vocês são honestas",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:211:todo",
+   "frase": "Vocês são honestas?",
+   "lingua": "pt",
+   "grupo": "tat-210",
+   "pedacos": [
+    [
+     "vocês são honestas",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:212:todo",
+   "frase": "Tom está aposentado.",
+   "lingua": "pt",
+   "grupo": "tat-212",
+   "pedacos": [
+    [
+     "tom está aposentado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:213:todo",
+   "frase": "Tom está aposentado?",
+   "lingua": "pt",
+   "grupo": "tat-212",
+   "pedacos": [
+    [
+     "tom está aposentado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:214:todo",
+   "frase": "É isso o que o Tom quer.",
+   "lingua": "pt",
+   "grupo": "tat-214",
+   "pedacos": [
+    [
+     "é isso o que o tom quer",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:215:todo",
+   "frase": "É isso o que o Tom quer?",
+   "lingua": "pt",
+   "grupo": "tat-214",
+   "pedacos": [
+    [
+     "é isso o que o tom quer",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:216:todo",
+   "frase": "Tom não quer fazer isso.",
+   "lingua": "pt",
+   "grupo": "tat-216",
+   "pedacos": [
+    [
+     "tom não quer fazer isso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:217:todo",
+   "frase": "Tom não quer fazer isso?",
+   "lingua": "pt",
+   "grupo": "tat-216",
+   "pedacos": [
+    [
+     "tom não quer fazer isso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:218:todo",
+   "frase": "Eu tenho que ir para Boston.",
+   "lingua": "pt",
+   "grupo": "tat-218",
+   "pedacos": [
+    [
+     "eu tenho que ir para boston",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:219:todo",
+   "frase": "Eu tenho que ir para Boston?",
+   "lingua": "pt",
+   "grupo": "tat-218",
+   "pedacos": [
+    [
+     "eu tenho que ir para boston",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:220:todo",
+   "frase": "Acordem.",
+   "lingua": "pt",
+   "grupo": "tat-220",
+   "pedacos": [
+    [
+     "acordem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:221:todo",
+   "frase": "Acordem!",
+   "lingua": "pt",
+   "grupo": "tat-220",
+   "pedacos": [
+    [
+     "acordem",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:222:todo",
+   "frase": "Não pule.",
+   "lingua": "pt",
+   "grupo": "tat-222",
+   "pedacos": [
+    [
+     "não pule",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:223:todo",
+   "frase": "Não pule!",
+   "lingua": "pt",
+   "grupo": "tat-222",
+   "pedacos": [
+    [
+     "não pule",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:224:todo",
+   "frase": "Venha de novo.",
+   "lingua": "pt",
+   "grupo": "tat-224",
+   "pedacos": [
+    [
+     "venha de novo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:225:todo",
+   "frase": "Venha de novo!",
+   "lingua": "pt",
+   "grupo": "tat-224",
+   "pedacos": [
+    [
+     "venha de novo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:226:todo",
+   "frase": "Vocês venceram.",
+   "lingua": "pt",
+   "grupo": "tat-226",
+   "pedacos": [
+    [
+     "vocês venceram",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:227:todo",
+   "frase": "Vocês venceram!",
+   "lingua": "pt",
+   "grupo": "tat-226",
+   "pedacos": [
+    [
+     "vocês venceram",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:228:todo",
+   "frase": "Pare de brigar.",
+   "lingua": "pt",
+   "grupo": "tat-228",
+   "pedacos": [
+    [
+     "pare de brigar",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Ricardo14)",
+   "audio": "cartilha:229:todo",
+   "frase": "Pare de brigar!",
+   "lingua": "pt",
+   "grupo": "tat-228",
+   "pedacos": [
+    [
+     "pare de brigar",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:230:todo",
+   "frase": "Fique abaixado.",
+   "lingua": "pt",
+   "grupo": "tat-230",
+   "pedacos": [
+    [
+     "fique abaixado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:231:todo",
+   "frase": "Fique abaixado!",
+   "lingua": "pt",
+   "grupo": "tat-230",
+   "pedacos": [
+    [
+     "fique abaixado",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:232:todo",
+   "frase": "Essa é a minha fala.",
+   "lingua": "pt",
+   "grupo": "tat-232",
+   "pedacos": [
+    [
+     "essa é a minha fala",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "professor (Tatoeba, Lemmy)",
+   "audio": "cartilha:233:todo",
+   "frase": "Essa é a minha fala!",
+   "lingua": "pt",
+   "grupo": "tat-232",
+   "pedacos": [
+    [
+     "essa é a minha fala",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.79 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_33488890.mp3",
+   "frase": "Diga, filho, posso permitir isso?",
+   "pedacos": [
+    [
+     "diga filho posso permitir isso",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.79 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_33450992.mp3",
+   "frase": "Em abril, todo pardal é ninho.",
+   "pedacos": [
+    [
+     "em abril todo pardal é ninho",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.18 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_19364266.mp3",
+   "frase": "Foi essa pergunta retórica?",
+   "pedacos": [
+    [
+     "foi essa pergunta retórica",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.18 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19364263.mp3",
+   "frase": "Scanners com alimentadores automáticos de documentos realmente existem.",
+   "pedacos": [
+    [
+     "scanners com alimentadores automáticos de documentos realmente existem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.55 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_28537677.mp3",
+   "frase": "É um segredo?",
+   "pedacos": [
+    [
+     "é um segredo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.55 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_28537663.mp3",
+   "frase": "Eu vou dar uma corrida.",
+   "pedacos": [
+    [
+     "eu vou dar uma corrida",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.47 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_25281277.mp3",
+   "frase": "Você está acordado?",
+   "pedacos": [
+    [
+     "voc está acordado",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.47 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_25281233.mp3",
+   "frase": "Não tenha medo.",
+   "pedacos": [
+    [
+     "n o tenha medo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.29 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_39751054.mp3",
+   "frase": "Você se lembra da Juliana?",
+   "pedacos": [
+    [
+     "voc se lembra da juliana",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.29 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20574965.mp3",
+   "frase": "O maquinista prendeu uma mulher que havia evitado a passagem.",
+   "pedacos": [
+    [
+     "o maquinista prendeu uma mulher que havia evitado a passagem",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.18 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_19887563.mp3",
+   "frase": "Você entende que?",
+   "pedacos": [
+    [
+     "voc entende que",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.18 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19887531.mp3",
+   "frase": "A loja da esquina foi roubada na noite passada.",
+   "pedacos": [
+    [
+     "a loja da esquina foi roubada na noite passada",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.98 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_21479101.mp3",
+   "frase": "Você sabe mesmo?",
+   "pedacos": [
+    [
+     "voc sabe mesmo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.98 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20848749.mp3",
+   "frase": "Ele é um alcoólatra furioso.",
+   "pedacos": [
+    [
+     "ele é um alcoólatra furioso",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.74 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_30458423.mp3",
+   "frase": "É suficiente?",
+   "pedacos": [
+    [
+     "é suficiente",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.74 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_30458435.mp3",
+   "frase": "Um pedaço de pão preto melhor que uma bolsa vazia.",
+   "pedacos": [
+    [
+     "um peda o de p o preto melhor que uma bolsa vazia",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.00 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19387997.mp3",
+   "frase": "Uau, esta é uma boa mesa!",
+   "pedacos": [
+    [
+     "uau esta é uma boa mesa",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.00 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19387998.mp3",
+   "frase": "Ela diluiu o caldo com caldo de galinha.",
+   "pedacos": [
+    [
+     "ela diluiu o caldo com caldo de galinha",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.48 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_20607339.mp3",
+   "frase": "Diabo!",
+   "pedacos": [
+    [
+     "diabo",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.48 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20607332.mp3",
+   "frase": "Quem faz carvão come um dia sim e o outro não.",
+   "pedacos": [
+    [
+     "quem faz carv o come um dia sim e o outro n o",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.45 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27024867.mp3",
+   "frase": "Ei, pare de olhar para o meu decote!",
+   "pedacos": [
+    [
+     "ei pare de olhar para o meu decote",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.45 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27024550.mp3",
+   "frase": "O cuidado que os americanos tiveram de separar a Igreja do Estado.",
+   "pedacos": [
+    [
+     "o cuidado que os americanos tiveram de separar a igreja do estado",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.21 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27468332.mp3",
+   "frase": "Veja como esses atletas são adaptáveis!",
+   "pedacos": [
+    [
+     "veja como esses atletas s o adaptáveis",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.21 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27468313.mp3",
+   "frase": "Foi o perecível de outras épocas, nascido para passar a existência na taverna.",
+   "pedacos": [
+    [
+     "foi o perecível de outras épocas nascido para passar a exist ncia na taverna",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.17 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27310190.mp3",
+   "frase": "Claro!",
+   "pedacos": [
+    [
+     "claro",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.17 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27310169.mp3",
+   "frase": "Mas eu não posso evitar fazer um comentário geral.",
+   "pedacos": [
+    [
+     "mas eu n o posso evitar fazer um comentário geral",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.13 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_39849580.mp3",
+   "frase": "Ora bolas, o barco está atrasado!",
+   "pedacos": [
+    [
+     "ora bolas o barco está atrasado",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.13 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_39843234.mp3",
+   "frase": "Preparamos um elevator pitch para nossa apresentação.",
+   "pedacos": [
+    [
+     "preparamos um elevator pitch para nossa apresenta o",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.12 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_21753567.mp3",
+   "frase": "Somos feitos um para o outro!",
+   "pedacos": [
+    [
+     "somos feitos um para o outro",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.12 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_21753560.mp3",
+   "frase": "Um menino brincando com um avião em um campo.",
+   "pedacos": [
+    [
+     "um menino brincando com um avi o em um campo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.09 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19337995.mp3",
+   "frase": "Tenho um mau pressentimento sobre isso!",
+   "pedacos": [
+    [
+     "tenho um mau pressentimento sobre isso",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 1.09 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19337804.mp3",
+   "frase": "Flutuando no cosmos eternamente.",
+   "pedacos": [
+    [
+     "flutuando no cosmos eternamente",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.62 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_27023954.mp3",
+   "frase": "Está claro?",
+   "pedacos": [
+    [
+     "está claro",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.62 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27023953.mp3",
+   "frase": "A comida estava ruim.",
+   "pedacos": [
+    [
+     "a comida estava ruim",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.17 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_27846553.mp3",
+   "frase": "Você planejou visitá-los para lhes dar um presente?",
+   "pedacos": [
+    [
+     "voc planejou visitá los para lhes dar um presente",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.17 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27846444.mp3",
+   "frase": "Nomear pessoal estatutário fixo para o pessoal de destino previsto, listado no Anexo I.",
+   "pedacos": [
+    [
+     "nomear pessoal estatutário fixo para o pessoal de destino previsto listado no anexo i",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.12 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_38663846.mp3",
+   "frase": "Eu te amo mais que tudo nessa vida, sabia?",
+   "pedacos": [
+    [
+     "eu te amo mais que tudo nessa vida sabia",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 5.12 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_38663844.mp3",
+   "frase": "Como você vai pagar em espécie lhe darei um desconto.",
+   "pedacos": [
+    [
+     "como voc vai pagar em espécie lhe darei um desconto",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_29834525.mp3",
+   "frase": "Se você tiver que sair, cuide de si mesmo?",
+   "pedacos": [
+    [
+     "se voc tiver que sair cuide de si mesmo",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_29834523.mp3",
+   "frase": "De acordo com a receita, precisamos de mostarda.",
+   "pedacos": [
+    [
+     "de acordo com a receita precisamos de mostarda",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.71 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_27804417.mp3",
+   "frase": "Desde quando?",
+   "pedacos": [
+    [
+     "desde quando",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.71 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27804414.mp3",
+   "frase": "Infelizmente sim.",
+   "pedacos": [
+    [
+     "infelizmente sim",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.10 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_22196363.mp3",
+   "frase": "Você queria me ver?",
+   "pedacos": [
+    [
+     "voc queria me ver",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.10 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_22196370.mp3",
+   "frase": "Uma banda local tocando em um local local.",
+   "pedacos": [
+    [
+     "uma banda local tocando em um local local",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.95 (a régua do professor; o pergunta dela)",
+   "audio": "cvpt:common_voice_pt_24821112.mp3",
+   "frase": "Recebeu minha mensagem?",
+   "pedacos": [
+    [
+     "recebeu minha mensagem",
+     "pergunta"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 2.95 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_24821113.mp3",
+   "frase": "Por esta questão não estar resolvida.",
+   "pedacos": [
+    [
+     "por esta quest o n o estar resolvida",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 4.05 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19691019.mp3",
+   "frase": "Essa mulher roubou minha bolsa!",
+   "pedacos": [
+    [
+     "essa mulher roubou minha bolsa",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 4.05 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19690794.mp3",
+   "frase": "Dois cães passam uns aos outros perto de um pouco de água.",
+   "pedacos": [
+    [
+     "dois c es passam uns aos outros perto de um pouco de água",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.94 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_19475203.mp3",
+   "frase": "Não é meu dinheiro!",
+   "pedacos": [
+    [
+     "n o é meu dinheiro",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.94 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_19475149.mp3",
+   "frase": "Um dos melhores jogadores do time.",
+   "pedacos": [
+    [
+     "um dos melhores jogadores do time",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27167965.mp3",
+   "frase": "Cinco!",
+   "pedacos": [
+    [
+     "cinco",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.89 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27167966.mp3",
+   "frase": "As experiências são o pai da sabedoria.",
+   "pedacos": [
+    [
+     "as experi ncias s o o pai da sabedoria",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.76 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27031483.mp3",
+   "frase": "Rápido!",
+   "pedacos": [
+    [
+     "rápido",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.76 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27031482.mp3",
+   "frase": "Preparar os relatórios dos programas que acompanham a proposta econômica do orçamento.",
+   "pedacos": [
+    [
+     "preparar os relatórios dos programas que acompanham a proposta econ mica do or amento",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.75 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_24972603.mp3",
+   "frase": "Os ratos levaram o maior susto!",
+   "pedacos": [
+    [
+     "os ratos levaram o maior susto",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.75 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_24971763.mp3",
+   "frase": "Vou dar uma olhada nos pedidos.",
+   "pedacos": [
+    [
+     "vou dar uma olhada nos pedidos",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.48 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_20995943.mp3",
+   "frase": "Você é muito valioso!",
+   "pedacos": [
+    [
+     "voc é muito valioso",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.48 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_20995951.mp3",
+   "frase": "E a infância é um jogo.",
+   "pedacos": [
+    [
+     "e a inf ncia é um jogo",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27032803.mp3",
+   "frase": "Diga!",
+   "pedacos": [
+    [
+     "diga",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27032797.mp3",
+   "frase": "Todas as geadas de março são rochosas em maio.",
+   "pedacos": [
+    [
+     "todas as geadas de mar o s o rochosas em maio",
+     "afirma"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; o exclama dela)",
+   "audio": "cvpt:common_voice_pt_27032465.mp3",
+   "frase": "Nós vamos nos divertir!",
+   "pedacos": [
+    [
+     "nós vamos nos divertir",
+     "exclama"
+    ]
+   ]
+  },
+  {
+   "fonte": "bom professor do livro",
+   "lingua": "pt",
+   "nota": "nota 3.42 (a régua do professor; a afirmação dela)",
+   "audio": "cvpt:common_voice_pt_27032336.mp3",
+   "frase": "Os mais preciosos são aqueles amigos que não conhecemos.",
+   "pedacos": [
+    [
+     "os mais preciosos s o aqueles amigos que n o conhecemos",
+     "afirma"
+    ]
+   ]
+  }
+ ]
+}
