@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 21:58:27",
  "comeco": "2026-12-08 18:59:15",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.9,
+  "cinco_horas": 0.21,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 19:01:17",
+ "minutos": 1.7,
+ "resumo": "**A ponte do TESTE ainda não mudou no Google:** o script está no main, mas o robô `configurar-teste` não foi disparado. Não há número nem resultado de rodada.\n\n**Feito** (`tools/configura-publicar-nuvem.sh`, commit `fa899abdd`, push no main sem forçar):\n- No teste, a ponte passa a aceitar `main` e `app/atualiza-ao-vivo`, inclusive atualizando a ponte que já existe. A loja real continua só no `main`.\n- O `firebasehosting.admin` não estava no script; acrescentei só para a `github-publica` do teste.\n\n**Barrado:** o disparo e a consulta das rodadas pediram aprovação. As duas estão liberadas em `trabalho.py`, então suponho que o plantão ainda rodava com a lista antiga.\n\n**Precisa da sessão ou do dono:** disparar o robô e acompanhar a rodada (ou reiniciar o plantão e pedir de novo):\n```\ngh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/dispatches -f ref=main\n```\n```\ngh api repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/runs\n```\n\n**Provas:** nenhuma rodou. O `bash -n` também foi barrado; só revisei o script lendo.\n\n**Avisos:**\n- Depois da rodada, quem puder enviar para `app/atualiza-ao-vivo` usa a conta de publicação do teste, que tem poderes amplos no `lafouch-teste`.\n- O `publicar-app.yml` desse ramo ainda não entra no Google; para usar a ponte, a sessão APP precisa acrescentar esse passo.\n\nNada foi tocado no oficial.",
+ "voltas": 30,
+ "custo_usd": 0.46526729999999994
 }
