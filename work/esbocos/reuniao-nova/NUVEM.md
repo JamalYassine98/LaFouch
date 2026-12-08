@@ -1,0 +1,7 @@
+# Reunião nova (Fila 144) — PROPOSTA para a NUVEM (a ESBOCO não mexe em firestore.rules nem em tools/regras-teste.py)
+1. A ordem nova `chama` NÃO precisa de campo novo: `{n, criada, faz:'chama', tela, nome}` = 5 campos; a regra de hoje
+   (salas/{c}/ordens/{SESSÃO}-nnnn: `faz` texto ≤ 20, até 7 campos) já aceita. O app corta tela e nome em 40 letras.
+   Proposta (opcional, a NUVEM decide): limitar na regra `tela` e `nome` a texto ≤ 80, como `texto` ≤ 500.
+2. Saem do app (quando a APP implementar): a leitura de salas/{c}/aqui/{SESSÃO} (+ a foto aqui/{SESSÃO}.jpg no Storage) e o vídeo
+   (videoPede/videoResp). Depois disso, a NUVEM pode tirar essas portas da regra do teste (com o backup da regra 8).
+3. Nada muda na porta salaEntra nem nas mensagens.

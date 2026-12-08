@@ -20,3 +20,66 @@ com a tela e o botão) que vira o aviso do topo. Cuidados: dois desenhos do app 
 seguinte resolve: os cômodos usam a cópia); o celular com 3–4 cômodos abertos (medir memória no aparelho do senhor).
 
 Dono 08/12 23:2x: "a casa e a geladeira foi só para te dar a minha ideia, para passar o CONCEITO" → nada da comparação vai ao app (o aviso diz "Senhor, venha ver: <tela> › <botão>").
+
+## O MONTÁVEL (ESBOCO no PC, 08/12 noite) — pronto para a APP (Fila 144)
+`mudanca.patch` = o patch INTEIRO sobre 0047d68df (o do escritorio-b, que já leva a reunião única e o chat único, + esta parte) e
+`arquivos/` (o vídeo do Argus, do escritorio-b). Monta com `esboco._monta`; refaz com `gera_patch.py <base pura> <cópia de trabalho>`.
+Fotos: `esboco_montavel.jpg` (fotos_montavel.py — o app de verdade, nada desenhado por cima; celular do dono, só escuro, letra 1×).
+Aprovados incluídos: a reunião única, o chat único P1–P4, o escritório do Argus v4 (escritorio-b), a mesa sem prazo, a visita (06/12),
+o ponteiro de cada um com o nome, e esta ideia (08/12 23:1x).
+
+### O que o montável faz (o jeito natural, um lugar só)
+1. `src/nucleo/comodos.js` (família própria): um CÔMODO por sessão na mesa = o mesmo index.html num iframe (`?comodo=SESSÃO`), numa
+   camada só (#comodos). O iframe nunca muda de lugar no DOM (mudar recarrega o app); quem anda é o transform até a VAGA (.cmdVaga)
+   da câmera ou da visita, medida a cada quadro enquanto há câmera à vista. Sai da mesa / a mesa fecha = o cômodo fecha.
+2. `canal.js` = o único lugar que sabe "sou um cômodo" (CANAL.comodo): sem faixa, sem mesa, sem conversa; o cômodo lê a casa e NUNCA
+   guarda (saveSoon/salvarAgora), nunca sincroniza (syncCiclo) e não tem as chaves do dono (cmdSoLe: sem nuvem, sem PIN).
+3. `tvCumpre`: toda ordem de sessão (aba, view, toca, rola, digita, coleta) vai para o cômodo de quem mandou — o MESMO TV_FAZ lá dentro,
+   com o ponteiro dela. Ficam na casa só espera, fim, chama e a foto. Ordem sem o nome da sessão ({SESSÃO}-nnnn) é recusada.
+4. A FOTO real (o LfFoto do aparelho) é do que o senhor vê: só com o senhor no cômodo da sessão (a visita). Fora dela a resposta diz
+   "o senhor não está no seu cômodo: chame-o (chama)". A coleta (o retrato das peças) funciona sempre, no cômodo.
+5. Ordem nova `chama {tela, nome}` → o aviso do topo do chat único (lfAvisoTopo ganhou `verbo` e `fica`): "Claude · ESBOCO / Senhor,
+   venha ver: Ajustes › Sincronização · Ir ›", fica até o senhor tocar. Ir › = ACT.reuCam (a mesma visita de tocar numa câmera).
+6. A câmera (olhoCartao, o mesmo cartão no escritório e na sala de reunião) = a vaga do cômodo; a etiqueta "Esboço · em Ajustes"
+   (na grade; na fila do escritório só o nome, como o escritorio-b aprovou). L4: a grade entra no lfCabe (a letra desce, nunca corta).
+7. A visita: renderReuCam põe a vaga da tela inteira; o cômodo cresce na curva das telas › (cmdTroca; reduzir movimento = sem animar);
+   o dedo do dono entra no cômodo; o "‹" da navegação diz de onde ele veio e o devolve lá.
+8. CAUSA achada no caminho: a história do navegador é UMA para o app e os iframes — a guarda do voltar de dentro do cômodo roubava o
+   "‹" do dono. O cômodo não guarda passo na história (vlGuarda); o voltar de dentro dele anda sem ela.
+9. SAEM (o que isto substitui): `src/nucleo/video.js` inteiro (o vídeo WebRTC do PC), tvLeAqui/TV_FOTOS (a foto "aqui" da sessão),
+   tvAqui (`__lfMesa.aqui`), reuVe/REU.vistos, reuImagem/reuPonto (a foto + o ponteiro por cima), reuPip/reuArrasta (a câmera
+   flutuante de 05/12), tvRatoSai, o TV_QUEM da ronda; no CSS #reuPip, .reuMini, .saTela .tvRato, .saTela video.
+   Contagem (base + escritorio-b → montável): comodos.js 0→104 · teste-ao-vivo 396→339 · 97-reuniao 240→196 · video.js 83→0 ·
+   99-render 635→639 · 99c 456→459 · canal 38→43 · chat-unico 176→177 · 98-anim 594→595 · style.css 3403→3404 (≈ −66 linhas).
+
+### Hoje × Proposta — toda diferença (o comparador: comparador.json, retrato.COLETA + compara.py)
+- Tela 1 (Inventário, depois da ordem da ESBOCO): IGUAL ao de hoje; só sobram a faixa "TESTE · v668 · CLAUDE TESTANDO 0/0" (a mesa
+  está aberta — hoje também diz isso com a mesa aberta) e a faixa da conversa (o chat único, aprovado). O senhor NÃO sai daqui.
+- Tela 3 (o chamado): a mesma tela + o aviso do topo (foto, "Claude · ESBOCO", a frase, "Ir ›").
+- Tela 4 (a visita × o "puxado" de hoje): o cômodo mostra Ajustes como o de hoje; diferenças e porquê: (a) "‹ INVENTÁRIO" do título
+  vira a pílula "‹ Inventário" do dono por cima (a visita aprovada 06/12) — o esboço da ideia dizia "‹ PEÇAS" como exemplo; o nome
+  real da tela de onde o senhor veio é Inventário (o "‹" da navegação, regra 16); (b) a barra acende Ajustes (no cômodo a sessão foi
+  direto a Ajustes; hoje a ordem deixava Peças aceso — errado); (c) sem a faixa TESTE (a visita a esconde) e sem o botão redondo da
+  conversa (a conversa é a do dono, a faixa de baixo); (d) a tela termina 80 px acima: acima da faixa da conversa (a conversa nunca
+  cobre o menu dela, escritorio-b item 7); (e) o ponteiro da ESBOCO depois do toque fica parado e mais apagado (o de sempre).
+- Telas 2 e 2b (as câmeras): no lugar da foto/vídeo, o cômodo ao vivo, inteiro dentro da câmera ("Argus · em Catálogo",
+  "Esboço · em Ajustes"); o resto é o escritorio-b aprovado.
+
+### A PROVA (12e) — work/stella/provas/prova_comodos.py: 23/23 no simulador (só filtro)
+ordem de sessão não muda S.view nem a rolagem do dono · muda o cômodo de quem mandou (ARGUS/ESBOCO/APP cada um na sua tela) · coleta e
+toca no cômodo · ordem sem sessão recusada · a câmera do escritório e a da sala de reunião mostram o cômodo (iframe à vista, dentro da
+vaga, escala ~0,22) e a etiqueta diz a tela · a câmera acompanha a ordem · foto recusada fora do cômodo · chama → aviso → fica → Ir ›
+entra (tela inteira, o dedo entra) · ‹ volta ao Inventário · o cômodo sem as chaves da nuvem · a mesa fecha → os cômodos fecham ·
+reduzir movimento: a visita entra sem animar · sem erro na página.
+MEMÓRIA com 3 cômodos (simulador, JS depois da coleta de lixo): 6,0 MB sem cômodos → 18,6 MB com 3 (+12,6 MB, ~4,2 MB por cômodo;
+8.591 nós) → 11,0 MB depois de fechar a mesa (os documentos saem; o resto é o que o senhor abriu: Stella, escritório). No celular do
+senhor falta medir (a WebView conta imagens e o desenho fora do JS) — a primeira coisa a ver na mesa.
+
+### Falta / para o dono decidir
+A. O chamado FICA no topo até o senhor tocar (o montável) — ou some em 15 s e a câmera de quem chamou fica amarela?
+B. A regra 18b ("a sessão abre a tela, toca e tira a FOTO REAL") muda com isto: a sessão trabalha no cômodo; a foto real só com o
+   senhor lá (ela chama). Fica assim?
+C. O vídeo do PC (video.js + o Transmissor work/stella/central/video.py) sai — a câmera é o cômodo. O lado do PC (Transmissor, o
+   "aqui" das sessões) a ESBOCO/APP tira depois da implementação.
+D. Os dados: o cômodo SÓ LÊ (nada que a sessão faça lá é guardado) até o laboratório (a parte seguinte) dar a cópia.
+Não visto no celular do dono: tudo acima (simulador). No aparelho: medir a memória, conferir que o cômodo não pede biometria/push.
