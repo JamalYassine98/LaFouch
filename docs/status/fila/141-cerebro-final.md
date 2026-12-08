@@ -1,2 +1,2 @@
-FAZENDO (ESBOCO) — APROVADO 08/12; B3 feito (acec91cee), falta o PC; próximo B2
-work/esbocos/cerebro-final/ESBOCO.md
+FAZENDO (ESBOCO) — B3, B4 e a memória com uma porta FEITOS; B2 preparado; esperando a nota do PC (18 casos) para ligar o B2 e o estudo
+work/esbocos/cerebro-final/ESBOCO.md (cb04b5ac6)
