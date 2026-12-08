@@ -345,6 +345,13 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     if not texto.strip(): raise ValueError('conversa sem texto')
     if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
     CONVERSANDO[0] = time.time() + 120
+    import trabalho
+    ses = trabalho.chamadas(texto)
+    if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao olho–PC de cada sessão; a resposta vai quando terminarem
+        ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s". Faça o que ele pediu à %s. O seu '
+                                      'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, s), 'chat') for s in ses]
+        _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
+        return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
     import vigia, datetime
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
     if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
@@ -352,6 +359,45 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
     return json.dumps({'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}, ensure_ascii=False)
+
+
+PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
+
+
+def _pendente(CX, doc, trabalhos):
+    f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id') if k in doc}, 'trabalhos': trabalhos, 'em': time.time()})
+    json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+
+
+def fecha_pendentes(CX, tok, log=print, raiz=None):
+    """a conversa que virou pedido ao PC: quando TODOS os olhos dela terminaram, a resposta vai ao app — a fala de cada sessão (o resumo
+    dela) e, se mexeu em arquivos, "esperando a <SESSÃO> conferir" (o código só entra no projeto quando a sessão confere, regra 1b)."""
+    import trabalho
+    f = os.path.join(CX, PENDENTES)
+    if not os.path.exists(f): return 0
+    L = json.load(open(f, encoding='utf-8')); fica, n = [], 0
+    raiz = raiz or casa.raiz()
+    for c in L:
+        R = []
+        for t in c['trabalhos']:
+            p = {'id': t['id'], 'papel': t['sessao']}; r = trabalho.resultado(raiz, p) or {}
+            R.append((t, r))
+        if not all(r.get('estado') in trabalho.ESTADOS_FIM for _, r in R) and time.time() - c['em'] < trabalho.TEMPO_MAX + 600: fica.append(c); continue
+        falas = []
+        for t, r in R:
+            est = r.get('estado'); txt = (r.get('resumo') or '').strip()
+            if est == 'pronto':
+                mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...origin/%s' % (r.get('commit', ''), r.get('ramo', ''))], capture_output=True, text=True).stdout.split()
+                mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/')]
+                txt = (txt[:560] or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
+            elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
+            else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
+            falas.append({'sessao': t['sessao'], 'texto': txt[:640]})
+        try: responde(c['doc'], 'feito', json.dumps({'falas': falas}, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
+        except Exception as e: log('conversa do PC (responder, tenta de novo): %s' % str(e)[:200]); fica.append(c)
+    json.dump(fica, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+    return n
 
 
 def laco(CX, ff, log=print):
@@ -384,6 +430,8 @@ def ciclo(CX, ff, log):
         try: presenca(log, passe(robo), robo)
         except Exception as e:
             if str(e) != _pres(robo)['erro']: _pres(robo)['erro'] = str(e); log('presença %s (segue): %s' % (robo, str(e)[:200]))
+    try: fecha_pendentes(CX, cracha('argus'), log)   # as conversas que viraram pedido ao PC (o chat único, P4)
+    except Exception as e: log('conversas do PC (segue): %s' % str(e)[:200])
     if True:
         for robo in ROBOS_COM_VOZ:
             try:
@@ -394,7 +442,7 @@ def ciclo(CX, ff, log):
                     try:
                         res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo) if doc['acao'] in ACOES_CONVERSA else
                                gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
-                        responde(doc, 'feito', res, cracha(robo))
+                        if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
                     except Exception as e:
                         responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo)); log('ponte falhou: %s' % e)
             except Exception as e: log('ponte (segue): %s' % str(e)[:200])

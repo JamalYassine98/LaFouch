@@ -1,0 +1,110 @@
+diff --git a/src/97-push.js b/src/97-push.js
+index 6a9ad1eef..7e0caaa1e 100644
+--- a/src/97-push.js
++++ b/src/97-push.js
+@@ -182,6 +182,13 @@
+         corpo = ps.join(' · ');
+       }
+       avTocar(q ? (q.n && a.n ? a.sn : q.c && a.c ? a.sc : a.sx) : a.sn);
++      avisoSistema(titulo, corpo, function () { setView('ped'); });
++    } catch (e) {}
++  }
++  // O AVISO DO SISTEMA (Windows/navegador), um lugar só: os pedidos do site e as falas do chat único com o app no fundo (08/12).
++  // No celular (APK) quem avisa com o app fechado é o push da nuvem; aqui, o navegador e o programa do PC.
++  function avisoSistema(titulo, corpo, aoTocar) {
++    try {
+       if (!('Notification' in window)) return;
+       var mostra = function () {
+         try {
+@@ -190,7 +197,7 @@
+             try {
+               window.focus();
+             } catch (e) {}
+-            setView('ped');
++            if (aoTocar) aoTocar();
+           };
+         } catch (e) {}
+       };
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index b03f007a0..8267e6d20 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -13,15 +13,25 @@
+   var CHAT_SESSAO = { esboco: 'ESBOCO', app: 'APP', site: 'SITE', nuvem: 'NUVEM', pc: 'PC', plantas: 'PLANTAS', ideias: 'IDEIAS', retratos: 'RETRATOS', claude: '' };
+   function chatSemAcento(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+   function chatMesa() { return typeof TV === 'object' && TV.estado === 'testando'; }
+-  // para quem vai a mensagem: {robo} ou {sessao} (sessao '' = a sala inteira, como o "Claude, …")
++  // para quem vai a mensagem → {robos: [...], sessoes: [...]} (sessao '' = a sala inteira, como o "Claude, …"). VÁRIOS CHAMADOS (aprovado
++  // 08/12, item 6): "Titan e Semp, …" / "APP, Esboço, …" — os nomes do começo; cada um responde a sua parte.
+   function chatPara(t) {
+-    var p = (chatSemAcento(t).match(/^[^a-z]*([a-z]+)/) || [])[1] || '';
+-    if (CHAT_ROBOS.indexOf(p) >= 0) return { robo: p };
+-    if (p === 'stella') return { robo: 'argus' };   // a Stella fala pela boca do Argus (o gerente da mesa)
+-    if (Object.prototype.hasOwnProperty.call(CHAT_SESSAO, p)) return { sessao: CHAT_SESSAO[p] };
++    var n = chatSemAcento(t), virgula = n.indexOf(','), R = [], SS = [];
++    var um = function (p) {
++      if (CHAT_ROBOS.indexOf(p) >= 0) { if (R.indexOf(p) < 0) R.push(p); return true; }
++      if (p === 'stella') { if (R.indexOf('argus') < 0) R.push('argus'); return true; }   // a Stella fala pela boca do Argus (o gerente da mesa)
++      if (Object.prototype.hasOwnProperty.call(CHAT_SESSAO, p)) { if (SS.indexOf(CHAT_SESSAO[p]) < 0) SS.push(CHAT_SESSAO[p]); return true; }
++      return false;
++    };
++    var partes = n.split(/\s*(?:,|\be\b|\by\b|&|\/)\s*/);   // "Titan e Semp, …" · "APP, Esboço, …": os nomes seguidos, até a 1ª palavra que não é nome
++    for (var i = 0; i < partes.length; i++) {   // sem vírgula, só o primeiro nome conta ("Argus me diz…")
++      var w = (partes[i].match(/^[^a-z]*([a-z]+)/) || [])[1] || '';
++      if (!um(w) || virgula < 0) break;
++    }
++    if (R.length || SS.length) return { robos: R, sessoes: SS };
+     var u = chatLista().filter(function (m) { return m.de !== 'dono' && !m.pensando; }).pop();   // sem nome: quem estava falando
+-    if (u && u.de === 'claude' && chatMesa()) return { sessao: u.sessao || '' };
+-    return { robo: u && CHAT_ROBOS.indexOf(u.de) >= 0 ? u.de : 'argus' };
++    if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
++    return { robos: [u && CHAT_ROBOS.indexOf(u.de) >= 0 ? u.de : 'argus'], sessoes: [] };
+   }
+   function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
+     var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
+@@ -56,7 +66,8 @@
+     if (!CHAT_AVISADO[k] && Date.parse(m.em) >= CHAT_DESDE - 5000 && typeof lfAvisoTopo === 'function') {
+       CHAT_AVISADO[k] = 1;
+       var r = CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : 'img/stella/argus.jpg';
+-      lfAvisoTopo(chatQuem(m) + ' · agora', m.texto, function () { if (CHAT) CHAT.abre(true); }, { rosto: r, tempo: 8000, semVer: true });
++      if (document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo (navegador e PC)
++      else lfAvisoTopo(chatQuem(m) + ' · agora', m.texto, function () { if (CHAT) CHAT.abre(true); }, { rosto: r, tempo: 8000, semVer: true });
+     }
+     return true;
+   }
+@@ -75,22 +86,24 @@
+     b.style.left = x + 'px'; b.style.top = y + 'px';
+   }
+   function chatEnvia(t) {
+-    var d = chatPara(t);
+-    if (d.robo) return chatRobo(d.robo, t);
+-    if (chatMesa()) {   // a sessão está na sala: a mensagem vai à mesa (ela responde ao vivo)
+-      var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); chatDesenha();
+-      return tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
++    var d = chatPara(t), agora = new Date().toISOString(), eu = null;
++    if (d.sessoes.length && chatMesa()) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
++      var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
++      tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
+         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
++    } else if (d.sessoes.length) {   // a mesa fechada: a parte 4 (o pedido ao olho–PC) vem depois
++      eu = { de: 'dono', texto: t, em: agora }; S.chat = (S.chat || []).slice(-96);
++      S.chat.push(eu, { de: 'argus', em: agora, texto: (d.sessoes.filter(Boolean).join(' e ') || 'A sessão') + (d.sessoes.length > 1 ? ' só ouvem' : ' só ouve') + ' com a mesa aberta, senhor. Abro a mesa na Reunião?' });
++      saveSoon();
+     }
+-    var L = S.chat = (S.chat || []).slice(-96), agora = new Date().toISOString();   // a mesa fechada: a parte 4 (o pedido ao olho–PC) vem depois
+-    L.push({ de: 'dono', texto: t, em: agora }, { de: 'argus', em: agora, texto: (d.sessao ? 'A ' + d.sessao : 'A sessão') + ' só ouve com a mesa aberta, senhor. Abro a mesa na Reunião?' });
+-    saveSoon(); chatDesenha();
++    d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
++    chatDesenha();
+   }
+   // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 3 s,
+   // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
+-  function chatRobo(para, t) {
+-    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+-    L.push(eu, ele); chatDesenha();
++  function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
++    var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
++    if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
+     var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; saveSoon(); chatDesenha(); };
+     if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
+     chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala').then(function (id) {

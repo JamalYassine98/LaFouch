@@ -1,0 +1,48 @@
+# PROVA · O CHAT ÚNICO P4 — a sessão fora da mesa vira pedido ao olho–PC (aprovado 08/12: "APP, …" com a mesa fechada → o pedido ao
+# olho–PC; o resumo volta no chat; o código só entra quando a sessão confere — "esperando a APP conferir"). Tudo de mentira.
+import os, sys, json, tempfile, types
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, L + '/work/stella/central'); import trabalho as T, ponte_stella as P
+ok = 0; casos = []
+def caso(n, c, d=''):
+    global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
+# 1 · a mesma regra do nome do app (chat-unico.js chatPara)
+for t, e in (('APP, olha a tela', ['APP']), ('APP e Esboço, vejam isso', ['APP', 'ESBOCO']), ('APP, Esboço, vejam', ['APP', 'ESBOCO']),
+             ('Argus, bom dia', []), ('Titan e APP, vendas?', []), ('app me diz', ['APP']), ('olá, tudo bem?', []), ('Ideias y Nuvem, pensem', ['IDEIAS', 'NUVEM'])):
+    caso('as sessões chamadas em "%s" = %s' % (t, e), T.chamadas(t) == e, T.chamadas(t))
+# 2 · a conversa com sessão vira pedido local e fica pendente (não responde agora)
+CX = tempfile.mkdtemp(); PED = []
+T.pede_local = lambda s, tarefa, quem='chat', **k: PED.append((s, tarefa)) or '%s-1208-120000-001' % s.lower()
+doc = {'_nome': 'projects/x/databases/(default)/documents/stellaPedidos/conv1', '_id': 'conv1', 'dados': {'texto': 'APP e Esboço, conferem a tela de Início?', 'lugar': 'sala'}}
+r = P.conversa(CX, doc, 'argus', pensa=lambda m, h: {'resposta': 'não devia pensar'})
+caso('a conversa "APP e Esboço, …" não responde na hora (fica "recebido" até os olhos terminarem)', r is None, r)
+caso('um pedido ao olho–PC por sessão, com a mensagem do dono e o pedido do resumo curto', [s for s, _ in PED] == ['APP', 'ESBOCO'] and all('conferem a tela de Início' in t and 'resumo final' in t for _, t in PED), PED)
+pend = json.load(open(os.path.join(CX, P.PENDENTES)))
+caso('a conversa fica guardada na caixa (sobrevive a religar o PC)', len(pend) == 1 and pend[0]['doc']['_id'] == 'conv1' and len(pend[0]['trabalhos']) == 2, pend)
+# 3 · ainda trabalhando → não responde; terminou → responde a fala de cada uma
+RES = {'app-1208-120000-001': {'estado': 'rodando'}, 'esboco-1208-120000-001': {'estado': 'pronto', 'resumo': 'Conferi: igual ao aprovado.', 'commit': 'a', 'ramo': 'c'}}
+T.resultado = lambda raiz, p: RES.get(p['id'])
+DIFF = {'out': ''}
+P.subprocess = types.SimpleNamespace(run=lambda a, **k: types.SimpleNamespace(stdout=DIFF['out'] if a[-1].endswith('origin/b') else '', returncode=0))   # só o ramo da APP mudou arquivos
+RESP = []; P.responde = lambda d, est, res, tok: RESP.append((d['_id'], est, json.loads(res)))
+n = P.fecha_pendentes(CX, 'tok', log=lambda t: None, raiz=CX)
+caso('uma sessão ainda trabalhando: a conversa espera (não responde pela metade)', n == 0 and not RESP, RESP)
+RES['app-1208-120000-001'] = {'estado': 'pronto', 'resumo': 'Mudei o título.', 'commit': 'a', 'ramo': 'b'}
+DIFF['out'] = 'src/60-vendas.js\ndocs/status/pc/resultados/app-1.json\n'
+n = P.fecha_pendentes(CX, 'tok', log=lambda t: None, raiz=CX)
+F = RESP and {f['sessao']: f['texto'] for f in RESP[-1][2]['falas']}
+caso('as duas terminaram: responde "feito" com a fala de cada sessão', n == 1 and RESP[-1][:2] == ('conv1', 'feito') and set(F) == {'APP', 'ESBOCO'}, RESP)
+caso('mexeu em código: "esperando a APP conferir" (só os arquivos de verdade, não o resultado)', F and 'mudou 1 arquivo — esperando a APP conferir' in F['APP'], F)
+caso('a ESBOCO só conferiu (sem arquivo): o resumo dela, sem o "esperando"', F and 'esperando' not in F['ESBOCO'] and 'igual ao aprovado' in F['ESBOCO'], F)
+caso('respondida, sai da caixa (não responde duas vezes)', json.load(open(os.path.join(CX, P.PENDENTES))) == [] and P.fecha_pendentes(CX, 'tok', log=lambda t: None, raiz=CX) == 0)
+# 4 · o olho não deu: diz por quê (nunca fica mudo)
+P._pendente(CX, doc, [{'sessao': 'APP', 'id': 'app-x'}]); RES['app-x'] = {'estado': 'erro', 'motivo': 'o Claude Code não está instalado no Ubuntu do PC'}
+P.fecha_pendentes(CX, 'tok', log=lambda t: None, raiz=CX)
+caso('o olho falhou: a fala diz o motivo', 'não está instalado' in RESP[-1][2]['falas'][0]['texto'], RESP[-1])
+# 5 · conversa sem sessão: o Argus responde como sempre
+PED.clear()
+P.vigia = None
+import vigia; vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None: (fala('Bom dia, senhor.'), {'degrau': 'Groq'})[1]
+r = P.conversa(CX, dict(doc, dados={'texto': 'Argus, bom dia', 'lugar': 'sala'}), 'argus')
+caso('"Argus, bom dia": responde na hora, sem pedido ao PC', r and json.loads(r)['texto'] == 'Bom dia, senhor.' and not PED, r)
+print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

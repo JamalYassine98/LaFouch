@@ -31,3 +31,17 @@ Dono 08/12: "vocês serem parte do Argus e eu simplesmente controlo tudo no app"
 As partes do montável (mudanca.patch, cada uma com as fotos no celular do dono na mesa — regra 18b): P1 o chat único (uma conversa
 para todas as telas, presa embaixo com o lugar reservado; saem as três e o azul) + a regra do nome · P2 a resposta de onde o robô
 está (topo · escritório · ponteiro) · P3 vários chamados + a notificação do celular · P4 a sessão fora da mesa = pedido ao PC.
+
+## O MONTÁVEL (ESBOCO 08/12) — mudanca.patch (as 4 partes juntas, base-montavel.txt = app/atualiza-ao-vivo) · p1/ … p4/ (cada parte e o seu patch)
+Na mesa: work/esbocos/mesa-lista.json "chat-unico" (o esbocos_mesa.py monta o app de hoje + o patch: conferido, entra).
+- P1 (p1/COMO-FAZER.md): uma conversa (#chatUnico, src/nucleo/chat-unico.js) presa embaixo em todas as telas; a regra do nome; saem as três
+  conversas, o botão redondo e o azul; a janela aberta com a caixa dentro. + a medida do pé (88: chaoMede) não se engana com a abertura do app.
+- P2: a resposta de onde quem fala está — a Mesa (o balão do robô) · a Reunião (a câmera da sessão) · o ponteiro (#cvPerto ao lado dele) ·
+  fora da tela = o aviso do topo do app (lfAvisoTopo, agora com a foto e empilhando); janela aberta = direto na conversa.
+- P3: vários chamados ("Titan e Semp, …", "APP, Esboço, …": a sua mensagem uma vez, cada um responde); app no fundo = o aviso do sistema
+  (avisoSistema, um lugar só com o dos pedidos do site — navegador e PC). NO CELULAR (APK) com o app fechado: o push da nuvem (recado à NUVEM).
+- P4: a sessão fora da mesa — a mensagem vai ao Argus (o mesmo pedido de conversa: nenhuma regra nova) e a ponte do PC abre o olho–PC de
+  cada sessão (central/ponte_stella.conversa → trabalho.pede_local; fecha_pendentes responde quando todas terminam). No chat: "pensando…" →
+  "Recebi pelo PC, senhor: estou trabalhando nisso" → o resumo de cada uma (+ "mudou N arquivos — esperando a APP conferir"). PC desligado =
+  diz e segue esperando (até 75 min); fechar o app não perde (a fala guarda o pedido e volta a olhar). prova_chat_pc 18/18.
+Simulador (filtro): as 4 partes testadas no Chromium (390×844, escuro); tests/run.py no fim. A PROVA DE VERDADE é no celular do dono, na mesa (18b).

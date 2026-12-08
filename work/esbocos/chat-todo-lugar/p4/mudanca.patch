@@ -1,0 +1,83 @@
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index 8267e6d20..7dfe53c4a 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -4,7 +4,7 @@
+   // começo (uma regra só):
+   //   "Titan, …" (um robô)            → o robô (o pedido de conversa da Stella: stellaPedidos → a ponte do PC);
+   //   "APP, …" / "Esboço, …" (sessão) → a sessão: com a mesa aberta, a mensagem vai à sala e ela responde ao vivo; com a mesa fechada,
+-  //                                     o pedido ao olho–PC dela (parte 4) — até lá, o Argus diz que ela só ouve com a mesa aberta;
++  //                                     o pedido ao olho–PC dela (a ponte do PC; o resumo volta aqui — chatSessaoPC);
+   //   sem nome                         → quem estava falando com o senhor (a regra da mesa, CLAUDE.md 1d); ninguém = o Argus.
+   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
+   var CHAT = null, CHAT_PRAZO = 60000, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
+@@ -51,6 +51,7 @@
+       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
+       envia: chatEnvia });
+     if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
++    (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
+     chatDesenha();
+   }
+   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
+@@ -91,14 +92,56 @@
+       var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
+       tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
+         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
+-    } else if (d.sessoes.length) {   // a mesa fechada: a parte 4 (o pedido ao olho–PC) vem depois
+-      eu = { de: 'dono', texto: t, em: agora }; S.chat = (S.chat || []).slice(-96);
+-      S.chat.push(eu, { de: 'argus', em: agora, texto: (d.sessoes.filter(Boolean).join(' e ') || 'A sessão') + (d.sessoes.length > 1 ? ' só ouvem' : ' só ouve') + ' com a mesa aberta, senhor. Abro a mesa na Reunião?' });
+-      saveSoon();
+-    }
++    } else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+     d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
+     chatDesenha();
+   }
++  // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
++  // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
++  // ("a APP está trabalhando nisso") → o resumo de cada uma (e "esperando a APP conferir" quando mexeu em código: só entra no projeto
++  // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
++  // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
++  var CHAT_PC_PRAZO = 75 * 60000, CHAT_OLHANDO = {};
++  function chatSessaoPC(ses, t) {
++    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
++    var falas = ses.filter(Boolean).map(function (x) { return { de: 'claude', sessao: x, texto: '', pensando: 1 }; });
++    L.push(eu);
++    if (!falas.length) { delete eu.indo; L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
++    falas.forEach(function (f) { L.push(f); });
++    chatPede(t, 'sala').then(function (id) {
++      delete eu.indo;
++      if (!id) { falas.forEach(function (f) { delete f.pensando; f.erro = 1; f.em = new Date().toISOString(); f.texto = 'Não consegui mandar agora: entre na nuvem em Ajustes.'; }); saveSoon(); return chatDesenha(); }
++      falas.forEach(function (f) { f.pc = id; f.desde = eu.em; }); saveSoon(); chatDesenha(); chatAcompanha(id);
++    });
++    return eu;
++  }
++  function chatAcompanha(id) {   // olha o pedido até a resposta do PC: a cada 3 s no 1º minuto, depois a cada 20 s (até 75 min)
++    if (CHAT_OLHANDO[id]) return; CHAT_OLHANDO[id] = 1;
++    var minhas = function () { return (S.chat || []).filter(function (m) { return m.pc === id; }); };
++    var diz = function (txt, fim, erro) {
++      minhas().forEach(function (m) { if (m.texto === txt && !fim) return; delete m.pensando; m.texto = txt; m.em = new Date().toISOString(); if (fim) { delete m.pc; delete m.aguarda; } else m.aguarda = 1; if (erro) m.erro = 1; });
++      saveSoon(); chatDesenha();
++    };
++    (function olha() {
++      var M = minhas(); if (!M.length) { delete CHAT_OLHANDO[id]; return; }
++      var t0 = Date.parse(M[0].desde) || Date.now(), passou = Date.now() - t0, quem = M.map(function (m) { return m.sessao; }).join(' e ');
++      var de_novo = function () { if (passou > CHAT_PC_PRAZO) { delete CHAT_OLHANDO[id]; return diz('O PC não respondeu a tempo, senhor. A mensagem fica com ' + quem + '.', true, true); } setTimeout(olha, passou < 60000 ? 3000 : 20000); };
++      nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
++        var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
++        if (est === 'feito') {
++          var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
++          delete CHAT_OLHANDO[id];
++          var F = {}; (r.falas || []).forEach(function (x) { F[x.sessao] = x.texto; });
++          minhas().forEach(function (m) { delete m.pensando; delete m.aguarda; delete m.pc; m.em = new Date().toISOString(); m.texto = F[m.sessao] || r.texto || 'Pronto, senhor.'; });
++          saveSoon(); return chatDesenha();
++        }
++        if (est === 'falhou') { delete CHAT_OLHANDO[id]; return diz(quem + ' não conseguiu agora, senhor.', true, true); }
++        if (est === 'recebido') diz('Recebi pelo PC, senhor: estou trabalhando nisso. Respondo aqui quando terminar.');   // a fala de cada uma, na voz dela
++        else if (passou > 120000) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
++        de_novo();
++      }, de_novo);
++    })();
++  }
+   // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 3 s,
+   // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
+   function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)

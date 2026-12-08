@@ -1,0 +1,146 @@
+diff --git a/src/88-movimento-novo.js b/src/88-movimento-novo.js
+index 2a42b6771..da5a90c5a 100644
+--- a/src/88-movimento-novo.js
++++ b/src/88-movimento-novo.js
+@@ -216,8 +216,9 @@
+       });
+       if (topo != null) px = jr.bottom - topo;
+     } else {
+-      // o que está de fato no pé da tela (uma janela que está saindo já não conta)
+-      var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai'); })[0], nav = el && el.closest('#mainnav');
++      // o que está de fato no pé da tela (uma janela que está saindo já não conta, nem a abertura do app por cima de tudo — com ela a
++      // medida dava "nada" e a conversa presa ficava em cima da barra até o próximo desenho)
++      var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai') && !x.closest('#lfIntro'); })[0], nav = el && el.closest('#mainnav');
+       if (nav) px = H - nav.getBoundingClientRect().top;
+     }
+     var raiz = document.documentElement.style;
+diff --git a/src/98-anim-novas.js b/src/98-anim-novas.js
+index 9a6dfab9b..1dbae4753 100644
+--- a/src/98-anim-novas.js
++++ b/src/98-anim-novas.js
+@@ -469,12 +469,18 @@
+     }
+ 
+     // j. troca de tema em círculo: saiu com o app só escuro (dono 02/12)
+-    // ---------- k. aviso de pedido novo desce do topo ----------
+-    window.lfAvisoTopo = function (titulo, sub, acao) {
++    // ---------- k. o aviso que desce do topo (o pedido novo; a fala de quem não está na tela — o chat único, 08/12) ----------
++    // o = { rosto: a foto de quem fala (no lugar do ícone), tempo: ms à vista (4,5 s), semVer: sem o "Ver" (o cartão inteiro abre) }.
++    // Vários ao mesmo tempo EMPILHAM (chamou vários: cada um a sua), um embaixo do outro.
++    window.lfAvisoTopo = function (titulo, sub, acao, o) {
++      o = o || {};
+       var t = document.createElement('div');
+-      t.className = 'lfTopo';
++      t.className = 'lfTopo' + (o.rosto ? ' fala' : '');
+       t.setAttribute('role', 'status');
+-      t.innerHTML = '<span class="ic">' + (typeof lfaSvg === 'function' ? lfaSvg('cart') : '') + '</span><span class="tx"><b>' + esc(titulo) + '</b><small>' + esc(sub || '') + '</small></span>' + (acao ? '<button type="button">Ver</button>' : '');
++      t.innerHTML = (o.rosto ? '<img class="ic" alt="" src="' + esc(o.rosto) + '">' : '<span class="ic">' + (typeof lfaSvg === 'function' ? lfaSvg('cart') : '') + '</span>') +
++        '<span class="tx"><b>' + esc(titulo) + '</b><small>' + esc(sub || '') + '</small></span>' + (acao && !o.semVer ? '<button type="button">Ver</button>' : '');
++      var acima = [].slice.call(document.querySelectorAll('.lfTopo:not(.sai)')).reduce(function (h, x) { return h + x.offsetHeight + 8; }, 0);
++      if (acima) t.style.top = 'calc(env(safe-area-inset-top,0px) + 10px + ' + acima + 'px)';
+       document.body.appendChild(t);
+       var fecha = function () {
+         t.classList.add('sai');
+@@ -484,7 +490,7 @@
+         fecha();
+         if (acao) acao();
+       });
+-      setTimeout(fecha, 4500);
++      setTimeout(fecha, o.tempo || 4500);
+       vibrar(15);
+     };
+ 
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index 55737b776..b03f007a0 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -7,7 +7,7 @@
+   //                                     o pedido ao olho–PC dela (parte 4) — até lá, o Argus diz que ela só ouve com a mesa aberta;
+   //   sem nome                         → quem estava falando com o senhor (a regra da mesa, CLAUDE.md 1d); ninguém = o Argus.
+   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
+-  var CHAT = null, CHAT_PRAZO = 60000;
++  var CHAT = null, CHAT_PRAZO = 60000, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
+   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
+   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
+   var CHAT_SESSAO = { esboco: 'ESBOCO', app: 'APP', site: 'SITE', nuvem: 'NUVEM', pc: 'PC', plantas: 'PLANTAS', ideias: 'IDEIAS', retratos: 'RETRATOS', claude: '' };
+@@ -36,18 +36,44 @@
+     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+       quem: chatQuem,
+       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+-      fala: function (m) {   // a resposta no lugar de quem falou, quando a tela tem esse lugar (a Mesa: o robô; a Reunião: a câmera da sessão)
+-        if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); return true; }
+-        if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0) return msBalao(m);
+-        if (S.view === 'reuniao' && m.de === 'claude' && typeof reuFala === 'function') return reuFala(m.sessao, m.texto);
+-        return false;
+-      },
++      fala: chatFala,
+       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
+       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
+       envia: chatEnvia });
+     if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
+     chatDesenha();
+   }
++  // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
++  // sessão) → do lugar dele; com o ponteiro dele na tela → do ponteiro; fora da tela → do TOPO, como a notificação do WhatsApp (o aviso
++  // do app, lfAvisoTopo, com a foto e o nome; tocar abre a conversa). Só a resposta NOVA avisa (a de antes fica nas Conversas).
++  function chatFala(m) {
++    if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
++    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0 && msBalao(m)) return true;
++    if (S.view === 'reuniao' && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;
++    var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
++    chatPerto(null);
++    var k = m.de + '|' + (m.em || '') + '|' + m.texto;
++    if (!CHAT_AVISADO[k] && Date.parse(m.em) >= CHAT_DESDE - 5000 && typeof lfAvisoTopo === 'function') {
++      CHAT_AVISADO[k] = 1;
++      var r = CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : 'img/stella/argus.jpg';
++      lfAvisoTopo(chatQuem(m) + ' · agora', m.texto, function () { if (CHAT) CHAT.abre(true); }, { rosto: r, tempo: 8000, semVer: true });
++    }
++    return true;
++  }
++  function chatPonteiro(m) {   // o ponteiro de quem falou, se está na tela (o do Argus e o de cada sessão — teste-ao-vivo.js, TV_RATOS)
++    var s = m.de === 'claude' ? m.sessao : m.de === 'argus' ? 'ARGUS' : null, r = s && typeof TV_RATOS === 'object' && TV_RATOS[s];
++    return r && r.isConnected ? r : null;
++  }
++  function chatPerto(m, el) {   // a fala ao lado do ponteiro (fica até o dono falar de novo)
++    var b = document.getElementById('cvPerto');
++    if (!m) { if (b) b.remove(); return; }
++    if (!b) { b = document.createElement('p'); b.id = 'cvPerto'; b.className = 'cvPerto'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
++    var h = '<small>' + esc(chatQuem(m)) + ' · agora</small>' + esc(m.texto);
++    if (b.innerHTML !== h) b.innerHTML = h;
++    var q = el.getBoundingClientRect(), x = Math.max(16, Math.min(innerWidth - b.offsetWidth - 16, q.left + 16)), y = q.top + 40;
++    if (y + b.offsetHeight > innerHeight - 160) y = Math.max(16, q.top - b.offsetHeight - 8);   // perto do pé: a fala vai para cima do ponteiro
++    b.style.left = x + 'px'; b.style.top = y + 'px';
++  }
+   function chatEnvia(t) {
+     var d = chatPara(t);
+     if (d.robo) return chatRobo(d.robo, t);
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index 611caf874..2780d0261 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -70,6 +70,10 @@
+     // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
+     api.ultima = function () {
+       var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
++      if (c.classList.contains('aberta')) {   // a janela aberta: a resposta entra direto na conversa (sem balão nem aviso)
++        var z = M[i]; if (z && z.de !== 'dono' && !z.pensando && api.respostaNova) api.respostaNova(z);
++        if (u.innerHTML) u.innerHTML = ''; return;
++      }
+       while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
+       var m = M[i], h = '';
+       if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
+diff --git a/www/style.css b/www/style.css
+index 9308e6546..43599836c 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -1718,6 +1718,10 @@ body.modoCli.mcAberto #vDetail{overscroll-behavior:contain;-webkit-overflow-scro
+ .lfTopo .ic{width:40px;height:40px;border-radius:12px;background:var(--sel-bg);color:var(--pri);display:flex;align-items:center;justify-content:center;flex:none}.lfTopo .ic svg{width:20px;height:20px;fill:none;stroke:currentColor}
+ .lfTopo .tx{flex:1;min-width:0}.lfTopo b{display:block;font-size:15px}.lfTopo small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+ .lfTopo button{background:none;border:0;color:var(--pri);font-weight:600;font-size:14px}
++.lfTopo.fala{align-items:flex-start}.lfTopo img.ic{border-radius:50%;object-fit:cover;width:32px;height:32px}.lfTopo.fala b{font-size:12px;color:var(--mute);font-weight:400}.lfTopo.fala small{font-size:15px;line-height:1.4;color:var(--fg);margin-top:0}   /* a fala de um robô ou de uma sessão (o chat único): a foto, o nome pequeno, a fala inteira */
++.cvPerto{position:fixed;z-index:9988;max-width:min(280px,calc(100vw - 32px));padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:15px;line-height:1.4;color:var(--fg);pointer-events:none;animation:msBal .25s ease both}
++.cvPerto small{display:block;font-size:12px;color:var(--mute)}
++@media (prefers-reduced-motion:reduce){.cvPerto{animation:none}}
+ .lfTopo.sai{animation:lfTopoSai .3s ease-in both}
+ @keyframes lfTopoIn{from{transform:translateY(-140%)}to{transform:none}}@keyframes lfTopoSai{to{transform:translateY(-140%);opacity:0}}
+ /* m: meta batida */

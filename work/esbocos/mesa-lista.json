@@ -40,5 +40,12 @@
   "desde": "07/12",
   "onde": "Stella › Argus",
   "pasta": "escritorio-argus"
+ },
+ {
+  "id": "chat-unico",
+  "nome": "Chat único (partes 1 a 4)",
+  "desde": "08/12",
+  "onde": "Todas as telas",
+  "pasta": "chat-todo-lugar"
  }
 ]

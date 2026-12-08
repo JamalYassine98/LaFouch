@@ -9,7 +9,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
 # `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
 # o olho–PC nunca escreve no main. Um pedido por papel; no máximo MAX_JUNTOS ao mesmo tempo; TEMPO_MAX por pedido.
-import os, re, json, time, shutil, subprocess
+import os, re, json, glob, time, shutil, subprocess
 
 PAPEIS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'PLANTAS', 'IDEIAS', 'AJUDANTE')
 PASTA = 'docs/status/pc'
@@ -42,10 +42,49 @@ def valida(p):
     return dict(p, id=pid, papel=papel, tarefa=tarefa, commit=commit, modelo=m or None)
 
 
-def pedidos(raiz):
-    """os pedidos que estão no main (o canal é o mesmo dos recados)."""
-    _g(raiz, 'fetch', '-q', 'origin', 'main', '+refs/heads/pc/*:refs/remotes/origin/pc/*')
+# O PEDIDO QUE VEM DO CHAT DO APP (o chat único, aprovado 08/12: "APP, …" com a mesa fechada): a ponte do PC recebe a conversa e põe o
+# pedido AQUI, na pasta local (sem passar pelo main); o resto é o mesmo caminho (o olho–PC, o ramo pc/<papel>/<id>, o resultado no ramo).
+LOCAIS = os.path.join(SESSOES, 'pedidos')
+CHAMADA = {'esboco': 'ESBOCO', 'app': 'APP', 'site': 'SITE', 'nuvem': 'NUVEM', 'pc': 'PC', 'plantas': 'PLANTAS', 'ideias': 'IDEIAS', 'ajudante': 'AJUDANTE'}
+_SEP = re.compile(r'\s*(?:,|\be\b|\by\b|&|/)\s*')
+
+
+def chamadas(texto):
+    """as sessões chamadas pelo NOME no começo da mensagem ("APP, …", "APP e Esboço, …"), a mesma regra do chat do app
+    (src/nucleo/chat-unico.js chatPara): os nomes seguidos até a 1ª palavra que não é nome; sem vírgula, só o primeiro. Robôs não contam."""
+    import unicodedata
+    n = ''.join(c for c in unicodedata.normalize('NFD', str(texto or '')) if unicodedata.category(c) != 'Mn').lower()
+    out = []
+    for parte in _SEP.split(n):
+        w = (re.match(r'^[^a-z]*([a-z]+)', parte) or [None, ''])[1]
+        if w not in CHAMADA: break
+        if CHAMADA[w] not in out: out.append(CHAMADA[w])
+        if ',' not in n: break
+    return out
+
+
+def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None):
+    """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id."""
+    raiz = raiz or casa.raiz(); pasta = pasta or LOCAIS; os.makedirs(pasta, exist_ok=True)
+    _g(raiz, 'fetch', '-q', 'origin', 'main')
+    pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
+    p = {'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': _g(raiz, 'rev-parse', 'origin/main').stdout.strip(), 'quem': quem, 'em': _agora()}
+    json.dump(valida(p), open(os.path.join(pasta, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    return pid
+
+
+def locais(pasta=None):
     L = []
+    for f in sorted(glob.glob(os.path.join(pasta or LOCAIS, '*.json'))):
+        try: L.append(json.load(open(f, encoding='utf-8')))
+        except ValueError: continue
+    return L
+
+
+def pedidos(raiz, pasta_locais=None):
+    """os pedidos que estão no main (o canal é o mesmo dos recados) + os do chat do app (a pasta local)."""
+    _g(raiz, 'fetch', '-q', 'origin', 'main', '+refs/heads/pc/*:refs/remotes/origin/pc/*')
+    L = locais(pasta_locais)
     for f in _g(raiz, 'ls-tree', '--name-only', 'origin/main', PASTA + '/').stdout.split():
         if not f.endswith('.json'): continue
         try: L.append(json.loads(_g(raiz, 'show', 'origin/main:' + f).stdout))
@@ -146,7 +185,7 @@ def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print):
     for pid, e in list(_RODANDO.items()):
         if e['proc'].poll() is not None: feitos.append((pid, _fecha(pid)))
         elif time.time() - e['t'] > TEMPO_MAX: para(pid, 'passou de %d min' % (TEMPO_MAX // 60)); feitos.append((pid, 'parado'))
-    try: L = pedidos(raiz)
+    try: L = pedidos(raiz, os.path.join(pasta_sessoes, 'pedidos'))
     except Exception as x: avisa('trabalho: não li os pedidos (%s)' % x); return feitos
     for bruto in L:
         try: p = valida(bruto)
