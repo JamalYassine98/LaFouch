@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 19:19:43",
  "comeco": "2026-12-08 16:19:50",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.88,
+  "cinco_horas": 0.02,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 16:20:51",
+ "minutos": 0.8,
+ "resumo": "Resumo do olho ESBOCO–PC:\n\n- **O que fiz:** contei as telas aprovadas no `docs/APP-MAPA.md`, seção 2 \"Tela por tela\". Pelo próprio mapa (§0), cada linha da tabela é uma tela com o último esboço aprovado.\n- **Resultado:** 58 linhas, divididas em 8 tabelas por área (Início, Preços, Vender, Peças, Dinheiro, Resultados, Site/Marketing, Ajustes). Conferi com a busca de linhas da tabela, que deu as mesmas 58.\n- **Ressalvas (estado no próprio mapa):** 50 ativas; 1 superada (Reunião do LaFouch Teste); 2 com esboço pronto ainda sem o seu OK (Para presente, Arquivo de backup); 2 na gaveta (Semp Criar e Marketing do Semp); 1 fora até você liberar (Estúdio); 2 pausadas (Início e Titan que aprende o mercado).\n- **Mudou no projeto:** nada. Não fiz commit nem push.\n- **Precisa da sessão ou do dono:** nada.\n\nPARA O DONO: O mapa tem 58 telas aprovadas (seção 2 \"Tela por tela\" do docs/APP-MAPA.md). Dessas, 50 estão ativas e 8 têm alguma ressalva: superada, esboço pronto esperando o seu OK, gaveta, fora ou pausada.",
+ "voltas": 8,
+ "custo_usd": 0.01995254
 }
