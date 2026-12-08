@@ -64,4 +64,16 @@ def sem_groq(d, texto, imagens, prazo=None, _de_novo=False, **k):
 escada._pergunta_degrau = sem_groq; CH.clear(); escada._SAUDE.clear()
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='normal')
 caso('o trio: caiu o Groq → o PC + o Claude (o Haiku confere)', r['degrau'] == 'Haiku' and 'PC' in CH, (r.get('degrau'), CH))
+# 8 · o Haiku também erra: a amostra do Sonnet confere; errou com certeza = falha na chance dele → o tipo passa a começar no Sonnet
+import threading, time
+roda(Groq={'resposta': 'A', 'certeza': 0.5}, PC={'resposta': 'B', 'certeza': 0.5}, Haiku={'resposta': 'Errado, senhor.', 'certeza': 0.95}, Sonnet={'resposta': 'Certo, senhor.', 'certeza': 0.95}, Opus={'resposta': 'x'})
+escada._pergunta_degrau = falso; escada.SORTE = lambda: 0.0   # a amostra sempre sorteia
+for _ in range(12):
+    r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='pesado')
+    for t in threading.enumerate():
+        if t is not threading.current_thread() and t.daemon: t.join(5)
+caso('o Haiku respondeu com certeza e o Sonnet conferiu em segundo plano', r['degrau'] == 'Haiku' and any('confere esta resposta do Haiku' in c for c in r['caminho']), r.get('caminho'))
+R2 = escada.rota('x' * 8000, peso_='pesado', tipo='outro')
+caso('o Haiku errou 12 vezes COM certeza: o tipo cai abaixo do piso e começa no Sonnet', R2[0] == 'Sonnet' and escada.chance('Haiku', 'pesado', 'outro') < escada.PISO, (R2, escada.chance('Haiku', 'pesado', 'outro')))
+escada.SORTE = lambda: 1.0
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

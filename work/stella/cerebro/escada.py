@@ -322,6 +322,7 @@ def peso(mensagem):
 CHANCE = {'simples': {'Haiku': 0.95, 'Sonnet': 0.98, 'Opus': 1.0}, 'normal': {'Haiku': 0.85, 'Sonnet': 0.95, 'Opus': 1.0},
           'pesado': {'Haiku': 0.55, 'Sonnet': 0.9, 'Opus': 1.0}, 'muito': {'Haiku': 0.2, 'Sonnet': 0.45, 'Opus': 1.0}}
 CONFIA, PISO, SAIDA_PREVISTA = 5, 0.5, 300
+CERTO_PALPITE = 1.0   # antes da primeira conferência, o que o degrau aceita conta como certo (a amostra corrige)
 
 
 def pedacos(texto):
@@ -331,13 +332,17 @@ def pedacos(texto):
 
 def chance(nome, peso_, tipo=None):
     """a chance de o degrau resolver: o palpite do peso, corrigido pelas subidas já vividas neste tipo (stellaAprendizado/roteador)."""
+    # = a chance de ACEITAR (não precisou subir) × a chance de estar CERTO quando aceitou (a amostra conferida pelo de cima):
+    # responder com certeza e errado derruba a segunda parte — é o "o Haiku também erra" do dono.
     p0 = CHANCE.get(peso_, CHANCE['normal']).get(nome, 1.0)
-    n, ok = 0, 0
+    n, ok, na, certo = 0, 0, 0, 0
     if tipo:
         import guarda
         for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
-            if isinstance(x, dict) and 'subiu' in x and x.get('tipo') == tipo and x.get('degrau') == nome: n += 1; ok += not x['subiu']
-    return (p0 * CONFIA + ok) / (CONFIA + n)
+            if isinstance(x, dict) and 'subiu' in x and x.get('tipo') == tipo and x.get('degrau') == nome:
+                if x.get('auditado'): na += 1; certo += not x['subiu']
+                else: n += 1; ok += not x['subiu']
+    return (p0 * CONFIA + ok) / (CONFIA + n) * (CERTO_PALPITE * CONFIA + certo) / (CONFIA + na)
 
 
 def rota(texto, cima=('Haiku', 'Sonnet', 'Opus'), peso_='normal', tipo=None):
@@ -362,7 +367,28 @@ def _anota_subida(tipo, nome, subiu):
     guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': tipo or 'outro', 'degrau': nome, 'subiu': bool(subiu), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
 
 
-def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None):
+# O HAIKU TAMBÉM ERRA (dono 08/12: "se até o Haiku errar fica difícil"): não basta contar quando ele sobe — o perigo é ele responder com
+# certeza e ERRADO. Então uma AMOSTRA do que um degrau pago resolveu vai ao degrau de cima conferir, em segundo plano (o dono não espera):
+# 30% enquanto o tipo tem menos de MINIMO_AUDITADAS conferências daquele degrau, depois 10%. Errou = conta como falha na chance dele
+# (o mesmo placar das subidas) — o tipo em que o Haiku erra com certeza cai abaixo do PISO e passa a começar no Sonnet sozinho.
+AUDITA_NOVO = 0.30
+
+
+def _conferidas(tipo, nome):
+    import guarda
+    return sum(1 for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()) if isinstance(x, dict) and x.get('auditado') and x.get('tipo') == tipo and x.get('degrau') == nome)
+
+
+def _confere_degrau(texto, rasc, j, nome, de_cima, aceita, prazo, compara, tipo):
+    r = pensa(texto + RASCUNHOS % '\n'.join(list(rasc) + ['- %s (resolveu com certeza — confira): %s' % (nome, _resumo(j))]), (), aceita=aceita, prazo=prazo, ordem=(de_cima,))
+    if not r['resposta']: return
+    certo = compara(j, r['resposta']) if compara else True
+    import guarda
+    L = guarda.le('stellaAprendizado', 'roteador', _rot_arq())
+    guarda.grava('stellaAprendizado', 'roteador', _rot_arq(), L + [{'tipo': tipo or 'outro', 'degrau': nome, 'subiu': not certo, 'auditado': True, 'por': de_cima, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
+
+
+def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None, compara=None):
     """o Claude decide, do degrau `comeca` para cima; cada um recebe os rascunhos + o que o degrau pago de baixo disse (confere, não recomeça)."""
     cima = list(cima); i = cima.index(comeca) if comeca in cima else 0
     caminho, g, ultima, primeiro = [], {'usd': 0.0, 'pedacos': 0}, None, None
@@ -373,6 +399,10 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
         if isinstance(u, dict) and primeiro is None: primeiro = nome
         if r['resposta']:
             if primeiro: _anota_subida(tipo, primeiro, primeiro != nome)
+            k = cima.index(nome)
+            if k + 1 < len(cima) and SORTE() < (AUDITA_NOVO if _conferidas(tipo, nome) < MINIMO_AUDITADAS else AUDITA):   # a amostra do degrau pago
+                import threading; threading.Thread(target=_confere_degrau, args=(texto, rasc, r['resposta'], nome, cima[k + 1], aceita, prazo, compara, tipo), daemon=True).start()
+                caminho.append('o %s confere esta resposta do %s em segundo plano (amostra)' % (cima[k + 1], nome))
             return dict(r, caminho=caminho, gasto=g)
         if isinstance(u, dict): ultima = (u, nome); rasc = list(rasc) + ['- %s (sem certeza — o de cima confere): %s' % (nome, _resumo(u))]
     if primeiro: _anota_subida(tipo, primeiro, True)
@@ -421,7 +451,7 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
     tipo = next((R[n].get('tipo') for n in baixo if n in R and R[n].get('tipo')), None)
     comeca, C = rota(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), cima, peso or 'normal', tipo)   # peça 1: a rota de menor gasto
     if comeca: caminho.append('rota: começa no %s (peso %s%s; esperado %s)' % (comeca, peso or 'normal', ', tipo ' + tipo if tipo else '', ' · '.join('%s US$ %.4f' % (k, C[k]) for k in cima if k in C)))
-    r = sobe(texto, rasc, aceita, prazo, cima, comeca, tipo)
+    r = sobe(texto, rasc, aceita, prazo, cima, comeca, tipo, compara)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
     # o Claude não pôde decidir (sem créditos, fora do ar): vale o MAIS FORTE dos de baixo, na ordem da escada (o Groq antes do PC) —
     # nunca a "certeza" que cada um diz de si: o modelo pequeno se dá certeza alta e respondia por cima do Groq (a prova de raciocínio
