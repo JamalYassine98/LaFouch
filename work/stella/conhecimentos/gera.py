@@ -87,6 +87,21 @@ def defeitos_pagina():
     return ('OS DEFEITOS CONHECIDOS (aviso, não trava; consertar nas fases — dono 28/11)', L or [('nenhum defeito conhecido gravado', 'retratos')])
 
 
+def telas_pagina():
+    """04 · as telas: as regras fixas + a CONTA do mapa, tirada dele a cada geração (a mesa 08/12: "quantas telas aprovadas tem o mapa?"
+    — o modelo pequeno achava o mapa mas não conseguia contar pelos pedaços; o número vira um fato pronto, com a fonte)."""
+    ti, L = FIXAS['04-telas']
+    try: t = open(os.path.join(casa.raiz(), 'docs', 'APP-MAPA.md'), encoding='utf-8').read()
+    except OSError: return ti, L
+    i = t.find('\n## 2.'); j = t.find('\n## ', i + 5)
+    linhas = [l for l in t[i:j].splitlines() if l.startswith('| ') and not l.startswith('| Tela |') and not l.startswith('|---')]
+    nomes = [l.split('|')[1].strip() for l in linhas]
+    sup = [n for n, l in zip(nomes, linhas) if 'SUPERADA' in l]
+    conta = ('Quantas telas aprovadas tem o mapa: %d telas aprovadas (docs/APP-MAPA.md §2, "Tela por tela", uma por linha (o último aprovado de cada uma; nem todas implementadas)%s. As primeiras: %s.'
+             % (len(nomes), (', %d delas superadas (%s)' % (len(sup), ', '.join(sup)[:120])) if sup else '', ' · '.join(nomes[:5])[:300]))
+    return ti, [(conta, 'docs/APP-MAPA.md §2, contado por conhecimentos/gera.py')] + L
+
+
 def escreve(nome, titulo, linhas):
     t = '# %s\n_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._\n\n' % titulo
     t += '\n'.join('- %s  _(fonte: %s)_' % (l, f) for l, f in linhas) + '\n'
@@ -95,5 +110,5 @@ def escreve(nome, titulo, linhas):
 
 if __name__ == '__main__':
     for n, (ti, L) in FIXAS.items(): escreve(n, ti, L)
-    escreve('02-caminhos', *caminhos_pagina()); escreve('08-defeitos-conhecidos', *defeitos_pagina())
+    escreve('02-caminhos', *caminhos_pagina()); escreve('08-defeitos-conhecidos', *defeitos_pagina()); escreve('04-telas', *telas_pagina())
     print('ok: %d páginas' % len(glob.glob(os.path.join(AQUI, '*.md'))))
