@@ -849,7 +849,7 @@ index cd10b7577..6a61a4a9f 100644
    <div id="v-caixa" class="view"></div>
    <div id="v-desp" class="view"></div>
 diff --git a/www/style.css b/www/style.css
-index 07f715972..2be980d9e 100644
+index 07f715972..265df4f1c 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -1718,6 +1718,10 @@ body.modoCli.mcAberto #vDetail{overscroll-behavior:contain;-webkit-overflow-scro
@@ -863,7 +863,7 @@ index 07f715972..2be980d9e 100644
  .lfTopo.sai{animation:lfTopoSai .3s ease-in both}
  @keyframes lfTopoIn{from{transform:translateY(-140%)}to{transform:none}}@keyframes lfTopoSai{to{transform:translateY(-140%);opacity:0}}
  /* m: meta batida */
-@@ -3265,22 +3269,17 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3265,22 +3269,19 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .mqVz{margin:0;font-size:14px;color:var(--mute)}
  #v-voz .mqRet{margin-bottom:16px}
  
@@ -889,13 +889,15 @@ index 07f715972..2be980d9e 100644
 -.cvz.doca:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
 +.cvz .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
 +.cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (dentro dela) */
-+.cvz:not(.aberta) .tvCx{z-index:50}
++.cvz:not(.aberta) .tvCx{z-index:50;left:0;right:0;padding:8px 16px;bottom:var(--chao,0px);background:var(--bg)}   /* fechada, a caixa mora numa FAIXA com o fundo da tela (dono 07/12 00:20 "o meu chat ta sem fundo"; 08/12 "ele tá sem caixa de mensagens"): o conteúdo nunca aparece por trás nem ao redor dela */
++.cvz:not(.aberta) .tvCx::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
++html.semBarra .cvz{--accent-fg:#5cc8ff}   /* na família da Stella (a Mesa, o escritório do Argus, a Central…), a caixa azulada de antes (dono 08/12: "voltar a temática azulada da caixa de mensagens") — uma regra só, pela família, não por tela */
 +body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
 +.cvz:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
  .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
  .cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
  .cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
-@@ -3312,18 +3311,18 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
+@@ -3312,18 +3313,18 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa,
  .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
  /* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
  .reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
@@ -922,7 +924,7 @@ index 07f715972..2be980d9e 100644
  /* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
  #reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
  #reuPip.esq{right:auto;left:16px}
-@@ -3360,12 +3359,11 @@ html.tvTrava body{overflow:hidden}
+@@ -3360,12 +3361,11 @@ html.tvTrava body{overflow:hidden}
  .msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
  @keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
  @media (prefers-reduced-motion:reduce){.msBalao{animation:none}}

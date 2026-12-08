@@ -37,3 +37,4 @@ no alto e rolada até a mesa) · esboco_inicio.jpg (sai o quadrado Reunião).
 - O que mostra a fala da sessão: a câmera dela na Stella ou o olho dela no escritório (o chat único, chatFala; reuFala).
 - Contagem (antes → depois): 97-reuniao 255 → 240 · 89a 86 → 113 (o cartão) · 89c 105 → 36 · teste-ao-vivo 419 → 396 · style.css 3396 → 3394.
 FALTA (não é tela): as Reuniões anteriores (a ata, 07/12) entram aqui na próxima parte · o PC contar o "no PC" e a NUVEM aceitar a chave.
+- AJUSTE do dono 08/12 ("voltar a temática azulada da caixa de mensagens; ele tá sem caixa"): na família da Stella a caixa volta ao azul (html.semBarra .cvz, uma regra pela família) e a caixa presa mora numa FAIXA com o fundo da tela + o degradê (o esboço conversa-com-fundo de 07/12 entra aqui). Pendências | Mesa de trabalho: o dono vai trazer a proposta dele.
