@@ -40,7 +40,11 @@ def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, p
     agora = agora or time.time(); feito = {'agiu': False}
     if not forca and agora - _ULTIMO[0] < PERIODO: return feito
     _ULTIMO[0] = agora; feito['agiu'] = True
-    fila = estudo.le(); feito['novos'] = estudo.lista(fila); estudo.grava(fila)                       # 1 · a lista
+    fila = estudo.le(); feito['novos'] = estudo.lista(fila)                                           # 1 · a lista
+    try:
+        import placar; feito['exercicios'] = sum(placar.exercicios(fila, r) for r in ('argus',))   # B6: a habilidade fraca vira exercício
+    except Exception as e: feito['exercicios'] = 'erro: %s' % str(e)[:80]
+    estudo.grava(fila)
     try: feito['memoria'] = memoria_do_dia(agora)                                                     # (f) o resumo de ontem, com link
     except Exception as e: feito['memoria'] = 'erro: %s' % str(e)[:80]
     cotas.semanal(agora)                                                                                # 2 · o Titan

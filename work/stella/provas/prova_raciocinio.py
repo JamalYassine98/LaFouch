@@ -2,7 +2,7 @@
 # contra o cérebro DE VERDADE (a escada grátis: Groq + PC) — o mesmo caminho da Reunião (pensa → a trava das mãos → "Não toquei").
 # Dá a NOTA por robô e por tipo de erro. Toda mudança do cérebro roda ANTES e DEPOIS: piorou = não entra.
 # Precisa das chaves de pensar (o PC ou o trabalho da nuvem); sem elas diz isso e não dá nota.
-#   python3 prova_raciocinio.py [argus|todos] [--falso]     (--falso = um cérebro de mentira, só para conferir a própria prova)
+#   python3 prova_raciocinio.py [argus|todos] [--falso] [--grava]   (--grava = o resultado vai para o placar por habilidade, B6)     (--falso = um cérebro de mentira, só para conferir a própria prova)
 import os, sys, re, json, glob
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/central', L + '/work/stella/cerebro']
@@ -53,14 +53,18 @@ total_ok = total = 0
 for arq in quais:
     P = json.load(open(arq, encoding='utf-8')); ok = 0; erros = {}; sem_cerebro = 0
     print('== %s (%s)' % (P['robo'], P['area']))
+    res = []
     for c in P['casos']:
         texto, acao, rp = responde(c)
         if texto is None and not falso: sem_cerebro += 1
         porque = julga(c, texto, acao); ok += not porque
         if porque: erros.setdefault(c.get('erro', '?'), []).append(c['id'])
+        res.append((c['id'], c.get('erro', '?'), not porque, texto))
         print(('ok    ' if not porque else 'FALHA ') + c['id'] + ('' if not porque else ' — ' + '; '.join(porque) + ' — disse: "%s"' % (texto or '')[:160]))
     if sem_cerebro == len(P['casos']):
         print('SEM CÉREBRO AQUI: nenhuma resposta (faltam as chaves de pensar — rode no PC ou no trabalho da nuvem)'); continue
+    if '--grava' in sys.argv and not falso:   # B6: o resultado de cada caso vai para o PLACAR por habilidade (o cérebro)
+        import placar; placar.grava(P['robo'], res); print('placar gravado (%d casos)' % len(res))
     total_ok += ok; total += len(P['casos'])
     print('Prova de raciocínio · %s: %d de %d' % (P['robo'].capitalize(), ok, len(P['casos'])))
     for e, ids in erros.items(): print('  erro "%s": %s' % (e, ', '.join(ids)))
