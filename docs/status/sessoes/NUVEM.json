@@ -1,7 +1,9 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "cérebro novo: regras das cotas, plano, pendências do cérebro, estudo e atas",
+ "arquivos": [
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1796657650.6902707,
@@ -44,5 +46,5 @@
    "r": "stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem"
   }
  ],
- "leu": 1796620054.6069057
+ "leu": 1796705107.3918703
 }
