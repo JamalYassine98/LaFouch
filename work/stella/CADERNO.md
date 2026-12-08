@@ -150,6 +150,11 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   índice) para ler; o que o dono decide vai na hora para o bruto; o que a sessão aprende (um conserto, uma causa, uma receita) vira lição do
   cérebro como as dos robôs (com fonte e prova); a sessão nasce do "onde estamos" + busca, trabalha curto e o que fica mora na memória — as
   Fênix renascem dela, sem esquecer. O mesmo cérebro para os robôs e para as sessões.
+  (i) AS REGIÕES DA MEMÓRIA (dono 08/12: "o cérebro tem várias regiões da memória"): UMA memória (uma porta só), com regiões, e a Stella
+  USA o que aprende a cada pergunta: · os FATOS e as decisões (o que o dono decidiu, o mapa, os documentos — o índice) · os EPISÓDIOS (cada
+  conversa e o que deu certo ou errado — os casos, as atas) · as HABILIDADES (o como fazer — as lições, as receitas; o 100% repetido vira
+  programa) · a de TRABALHO (a conversa de agora, o "onde estamos" — curta) · o CORPO (o estado dela: o plano, as cotas, a saúde dos
+  degraus, a placa) · cada ROBÔ usa a região da área dele, mas o cérebro é um só — e as sessões leem e escrevem nas mesmas regiões (h).
   AS 7 IDEIAS (07/12, aprovadas): (a) os vereditos na nuvem — FEITO (aprende pela guarda) · (b) a SAÚDE DOS DEGRAUS na nuvem — FALTA
   (hoje só na memória de cada máquina) · (c) a lição nova APRIMORA a velha — FALTA (o estudo ainda só acrescenta) · (d) o DEGRAU ESCOLHIDO
   PELA NOTA da prova (por tipo de pergunta) — FALTA · (e) a ATA vira memória — em parte (ata.py) · (f) a MEMÓRIA LONGA RESUMIDA — FALTA ·
