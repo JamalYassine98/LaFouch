@@ -1,0 +1,12 @@
+diff --git a/src/89b-sala-argus-vivo.js b/src/89b-sala-argus-vivo.js
+index 307fede0a..fa8bcc0fd 100644
+--- a/src/89b-sala-argus-vivo.js
++++ b/src/89b-sala-argus-vivo.js
+@@ -49,6 +49,7 @@
+       if (saAberta()) render();
+     }).catch(function () {});
+   }
++  if (/#test/.test(location.hash)) window.__saEsboco = function (r, fotos) { S.argusRodada = r; Object.keys(fotos || {}).forEach(function (k) { SA_VIVO.fotos[k] = { k: 'esboco', url: fotos[k] }; }); render(); };
+   function saFotos(r) {
+     if (!r) return;
+     var v = r.rodada + ':' + r.feitas + ':' + r.avisos;
