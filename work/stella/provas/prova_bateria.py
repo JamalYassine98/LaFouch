@@ -1,20 +1,26 @@
-# PROVA · A BATERIA DA SESSÃO (tools/bateria.py): C, B e N ≈ 12,5·B/(C−B) pelos passos da conversa; o resumo conta como nascer de novo.
+# PROVA · A BATERIA DA SESSÃO (tools/bateria.py): a conta do dono — R (renascer = o que custou se ligar) × E (o a mais por passo de continuar); o resumo conta como nascer de novo.
 import os, sys, json, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/tools'); import bateria as B
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
-m = B.mede([100000, 120000, 150000, 200000])
-caso('nasceu com 100k, está em 200k: renascer se paga em 12,5 passos → renascer', m['B'] == 100000 and m['C'] == 200000 and m['N'] == 12.5 and m['renascer'], m)
+m = B.mede([100000, 150000, 200000, 210000], ligou=2)
+caso('acabou de se ligar (200k) e está em 210k: renascer custa mais que continuar → seguir (o dono 08/12: "a gente acabou de começar?")', m['P'] == 200000 and not m['renascer'] and m['N'] > 100, m)
+m = B.mede([100000, 150000, 200000] + [200000 + 20000 * k for k in range(1, 16)], ligou=2)
+caso('ligada em 200k, cresceu até 500k: os 30k a mais por passo pagam o renascer (~210k) em ~7 passos → renascer', m['renascer'] and 5 < m['N'] < 10, m)
 m = B.mede([300000, 80000, 90000, 100000])
-caso('o resumo (queda de mais da metade) é o nascer de novo: B = 80k', m['B'] == 80000 and m['N'] == 50.0 and not m['renascer'], m)
+caso('o resumo (queda de mais da metade) é o nascer de novo: B = 80k', m['B'] == 80000 and not m['renascer'], m)
 caso('conversa que ainda não cresceu: leve, seguir', 'leve' in B.linha(B.mede([50000])))
 d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'p'))
 with open(os.path.join(d, 'p', 'x.jsonl'), 'w') as f:
     for c in (1000, 5000): f.write(json.dumps({'message': {'usage': {'input_tokens': 2, 'cache_read_input_tokens': c, 'cache_creation_input_tokens': 10}}}) + '\n')
     f.write('lixo\n')
 caso('lê os passos do .jsonl do Claude Code (o mais novo), ignorando linhas tortas', B.passos(B.conversa(d)) == [1012, 5012])
+with open(os.path.join(d, 'p', 'x.jsonl'), 'a') as f:
+    f.write(json.dumps({'message': {'usage': {'input_tokens': 0, 'cache_read_input_tokens': 9000, 'cache_creation_input_tokens': 0},
+        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py comeco ESBOCO "x"'}}]}}) + '\n')
+caso('o se ligar termina no 1º status.py comeco', B.leitura(B.conversa(d)) == ([1012, 5012, 9000], 2))
 # o Argus lê a bateria no andamento (docs/status/sessoes/*.json): pesada e recente = "renascer no próximo intervalo"
 import time, importlib
 sys.path.insert(0, L + '/work/stella/robos/argus/motor'); import pede_stella as PS

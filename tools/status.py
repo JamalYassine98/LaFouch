@@ -85,7 +85,7 @@ def bateria(o):
   o Argus lê e diz quem deve renascer; e a própria sessão já vê o conselho no fim. Sem a conversa (PC, outro lugar) = nada muda."""
   try:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import bateria as B
-    a=B.conversa();m=B.mede(B.passos(a)) if a else None
+    a=B.conversa();m=B.mede(*B.leitura(a)) if a else None
     if m: o['bateria']=dict(m,em=time.time())
     return m and B.linha(m)
   except Exception: return None
