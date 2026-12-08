@@ -1,2 +1,2 @@
-parte 2 (a escolha pelo pedido) FEITA 08/12 — prova 13/13; esperando o ok do dono para a parte 3 (o selo inteligente)
+partes 2 e 3 FEITAS 08/12 (provas 13/13 e 13/13) — falta a prova de ponta a ponta no PC (uma completa = o chão; depois uma inteligente com defeito plantado)
 work/argus/esbocos/conferencia-inteligente/ESBOCO.md
