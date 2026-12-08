@@ -134,8 +134,8 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
     (a Fênix = o olho renascendo); a réplica no PC (sem PC, sem réplica; a réplica do laboratório quando o dono pedir); os ponteiros
     presos ao lugar, só com o nome; os robôs na tela do dono e a câmera para ver o trabalho de fora; o Semp no giro, como um time.
   · **O ARGUS GERENTE:** sempre de pé, acorda a sessão certa quando algo fica pronto (o dono deixa de ser o despertador) e garante que
-    TODA mensagem do dono tem resposta ("está no meio de um trabalho, recebe ao terminar"); o Argus = a fusão Claude + Groq + PC com a
-    super memória — o que uma sessão aplica, o Argus aplicou.
+    TODA mensagem do dono tem resposta ("está no meio de um trabalho, recebe ao terminar"); a STELLA = a SUPER ROBÔ, a fusão Claude + Groq + PC com a
+    super memória (dono 08/12: "é Stella super robô") — o que uma sessão aplica, a Stella aplicou; o Argus é o gerente.
   · **OS DEGRAUS NA CONVERSA:** a mensagem chega primeiro ao degrau barato (Groq; o Haiku pelo plano Max) — "falta muito?" ele responde
     lendo o andamento anotado ("etapa 67 de 274"); o Opus só no trabalho pesado; na dúvida, sobe.
   · **O LABORATÓRIO COMPLETO (o círculo fechado):** app E site (o painel do site no app + o canal de teste do site; a nuvem é da sessão
