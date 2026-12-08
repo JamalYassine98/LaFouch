@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796756897.5714753,
+   "r": "Garantia do plano→créditos (996630aab): o limite vem do próprio Claude Code (rate_limit_event) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC 19:05: esboco-1208-190536 pelo plano, semana 87%. Próximo: a corrente de publicação no Teste (APP-PC → OK de outro olho → plantão publica) para testar o chat único no celular do dono."
+  },
+  {
    "t": 1796756253.9924386,
    "r": "Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado)."
   },
@@ -38,11 +42,7 @@
   {
    "t": 1796570810.4025943,
    "r": "voz: medidas Claude x Argus (62 frases) em work/esbocos/voz-qualidade/MEDIDAS-CLAUDE-ARGUS.md"
-  },
-  {
-   "t": 1796568585.2060041,
-   "r": "animações: esboço + roteiro do teste para a sessão PC"
   }
  ],
- "leu": 1796755274.052129
+ "leu": 1796756888.9700358
 }
