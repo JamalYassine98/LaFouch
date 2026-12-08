@@ -125,6 +125,14 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   cérebros) · a ESCADA QUE SEGUE O PLANO DO MÊS (sem plano/Pro/Max/Ultra; os créditos do mês; a reserva com teto) · a SOBRA DO CLAUDE
   ESTUDA sob o pedido do dono · NÃO SER MENTE FECHADA (o print da mãe: a regra "não inventar" vale para fatos, não para a gentileza).
   O cérebro é da Stella; o Argus programa como as sessões, pedindo a ela.
+  **+ 08/12 (dono), os DEGRAUS e o MÊS:** cada pergunta no degrau certo (o simples no Groq/PC ou no Haiku do plano; o Opus só no pesado;
+  na dúvida, sobe; quem responde ao dono é o robô que faz o trabalho — o degrau fica por baixo) · o MÊS RUIM (sem dinheiro para o plano):
+  não param os avisos da loja, o Argus vigiando e o atendimento aos clientes (PC + Groq); a programação pesada espera numa fila à vista;
+  a reserva só em emergência · o AVISO ANTECIPADO ("o plano vence dia X; neste ritmo acaba dia Y") é do TITAN (finanças) · o que o Opus
+  resolve vira RECEITA na memória (uma melhoria da memória que já existe: ela fica mais inteligente com o tempo e depende menos do Claude
+  nos meses ruins) · a SOBRA QUE ESTUDA: ela consulta o dono; se ele esquecer, faz a conta (ex.: 50% numa quinta, renova no sábado, as
+  pendências acabaram) e estuda; o último pedaço (ex.: 10%) o dono decide; o mesmo para os créditos grátis do plano; o pedido do dono
+  para o estudo na hora.
 - **A MESA NOVA (dono 08/12; vem depois da voz e do cérebro, junto dos robôs)** — o dono passa a ficar o tempo todo no app LaFouch
   (o app do Claude vira a "sala de máquinas"):
   · **O CHAT ÚNICO — APROVADO 08/12** (mapa §1 chat-único; work/esbocos/chat-todo-lugar/; Fila 130): uma conversa com todos, a barra
@@ -145,6 +153,10 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
     o patch corrige SOMENTE o bug (dado: só a mudança, nunca a cópia inteira) → o desfazer do Argus volta o código e só o que o patch mexeu.
     Os dois testes: TOCAR e ver no oficial (seguro) × a CIRURGIA só no Teste. Pedido do dono (ex.: excluir um produto) o robô faz direto —
     o desfazer e os backups de emergência seguram.
+  · **A PLANTA E O SELO:** o esboço NÃO é um app inteiro — é o RETRATO × a PROPOSTA, tela por tela, + vídeos curtos onde há movimento
+    ("como o engenheiro civil e o arquiteto com os planos"); o Argus e os olhos constroem por ela; o Argus gerente confere com as regras
+    rígidas dele contra a MESMA planta (a conferência inteligente) e só dá o SELO se cumpriram — a planta aprovada = o gabarito do selo.
+    Os 3 bugs do "Esboços na mesa" (v667: reinicia o app, não dá para sair, não era o planejado) nascem de carregar um app inteiro.
   · Tudo isso condiz com a SUPER LIMPEZA (§10) — "mais uma vez tudo planejado".
 - **O ouvido real dos robôs:** o microfone (o da Reunião precisa de conserto) · sem gravações, só o aprendizado · a identidade diz
   QUEM fala, a entonação o que a pessoa QUER.
