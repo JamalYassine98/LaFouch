@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | cérebro: a escada que soma + não ser mente fechada + 2 casos na prova | work/stella/cerebro/escada.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/cerebro/prova/argus.json, work/stella/provas/prova_raciocinio.py |
-| NUVEM | cérebro novo: regras das cotas, plano, pendências do cérebro, estudo e atas | tools/regras-teste.py |
 
 ## Fila
 
@@ -325,6 +324,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 02:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
 - 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
 - 07/12 17:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
 - 07/12 15:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 06/12 23:07 — APP: v662 no Teste (8856adf21): caixa presa reserva o lugar (Fechar mesa à vista); falta prova no celular
 - 06/12 23:03 — APP: v661 no Teste (f6b923e8e): + chamar mais na Reunião, Fechar mesa redesenha; fotos = esboço; falta prova no celular
 - 06/12 22:36 — APP: v660 publicada no Teste (e6bf63fef, run 47729806777): botão Copiar nas Conversas, foto × esboço igual
-- 06/12 21:53 — NUVEM: Mesa em vídeo V1: regras videoPede/videoResp publicadas no teste (emulador 285/285); faxina leva junto

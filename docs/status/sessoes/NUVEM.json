@@ -1,10 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "cérebro novo: regras das cotas, plano, pendências do cérebro, estudo e atas",
- "arquivos": [
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796706394.9549563,
+   "r": "Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano."
+  },
   {
    "t": 1796657650.6902707,
    "r": "Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui)."
@@ -40,10 +42,6 @@
   {
    "t": 1796571743.8203874,
    "r": "Molde da Stella publicado no teste: stellaMesa (qualquer robô), <ROBÔ>-chegando, robôs como sessões; Argus lê relatorios; apagados argusMesa, stella-argus-mesa e argus-mesa; Argus nuvem verde"
-  },
-  {
-   "t": 1796566683.0901732,
-   "r": "stella-nuvem criada pelo dono e github-publica pode usá-la (só nela); ESBOCO avisada para subir o Argus da nuvem"
   }
  ],
  "leu": 1796705107.3918703
