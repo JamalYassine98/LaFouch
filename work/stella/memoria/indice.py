@@ -15,7 +15,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = casa.raiz()   # work/s
 ONDE = os.path.join(os.path.expanduser('~'), '.stella'); os.makedirs(ONDE, exist_ok=True)
 ARQ = os.path.join(ONDE, 'indice.json')
 FONTES = ['CLAUDE.md', 'docs/*.md', 'work/stella/robos/argus/*/provas/**/*.json', 'work/stella/robos/argus/*/provas/**/*.md', 'work/stella/ferramentas/*/provas/**/*.json', 'work/stella/ferramentas/*/provas/**/*.md', 'work/esbocos/*/ESBOCO.md',
-          'work/esbocos/*/COMO-FAZER*.md']
+          'work/esbocos/*/COMO-FAZER*.md',
+          # B4 (08/12): os 10 conhecimentos, o caderno, a ficha comum dos robôs e as personalidades — a mesma porta para robôs e olhos
+          'work/stella/conhecimentos/*.md', 'work/stella/CADERNO.md', 'work/stella/robos/COMO-SAO-OS-ROBOS.md', 'work/stella/robos/*/identidade/PERSONALIDADE-*.md']
 TAM = 1500             # tamanho do trecho em letras (as linhas da memória são longas: um trecho = uma ideia, não uma página)
 VAZIAS = set('a o e de da do das dos em no na nos nas um uma para por com que se ao à os as é foi ser não sim mais como ou'.split())
 

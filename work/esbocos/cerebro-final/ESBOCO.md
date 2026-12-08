@@ -40,6 +40,7 @@ como esperado, segue ou corrige; nunca diz "feito" sem ter feito (o código conf
 no meio = diz onde parou. PROVA: 3 pedidos de 2–3 passos no aparelho do Argus + um impossível (tem de dizer que não achou).
 
 ### 3 · B4 — OS 10 CONHECIMENTOS (o que ele sabe sem buscar)
+**FEITA 08/12:** work/stella/conhecimentos/ (10 páginas, cada linha com a fonte; 02 caminhos e 08 defeitos saem do código — gera.py), na memória (indice FONTES, junto com o caderno, a ficha comum e as personalidades); a ferramenta "memoria" fala deles. prova_conhecimentos 14/14.
 O jeito de pensar · os caminhos (retratos) · o que cada botão faz · como cada tela deve ser · as regras de design · as regras da loja
 · quem conserta o quê · os defeitos conhecidos · o vocabulário do dono (pt/es) · os casos resolvidos. Cada um vira uma PÁGINA curta na
 memória (a região dos fatos ou a das habilidades), lida pelas ferramentas da parte 1 — não um texto enfiado na pergunta.

@@ -49,7 +49,7 @@ def _botao(busca, robo):
 
 
 FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase para todos os robôs; a função)
-    'memoria': ('as decisões do dono, o mapa do que foi aprovado e os documentos do projeto', _memoria),
+    'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos),
     'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela),
