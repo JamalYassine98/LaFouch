@@ -2,6 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS · setor App · a PORTA do app. Roda tudo o que o app precisa passar antes de publicar e decide: selo ou trava.
 #   python3 work/stella/robos/argus/setor_app/porta.py rapida     (a cada passo da implementadora: o que mudou + autoprova)
 #   python3 work/stella/robos/argus/setor_app/porta.py completa   (antes de publicar: tudo, e só ela dá o selo)
+#   python3 work/stella/robos/argus/setor_app/porta.py rapida --pedido <item da Fila> | --telas "Início, Peças"   (parte 2: as telas do pedido)
 # Etapas: autoprova · lógica (tests/run.py) · retratos válidos · comparador · toques · medidor nos modos do app · tempo com a loja
 # cheia · mapa (lugar sem retrato) e código morto (completa) · segurança (provas da NUVEM) · selo.
 import os, re, sys, json, subprocess, time
@@ -36,8 +37,21 @@ def _r(res, chave, vazio=None):
     x = res.get(json.dumps(chave, ensure_ascii=False))
     if x is None: return 'não conferido: o item não rodou (rodada pausada ou caiu — rode de novo, ela continua daqui)'
     return x['resultado'] if x.get('ok') else x.get('erro', 'não conferido')
-def roda(modo='rapida', so_telas=None):
+def roda(modo='rapida', so_telas=None, pedido=None):
     completa = modo == 'completa'; RD = rodada.Rodada('app', modo); t0 = RD.t0   # a rodada: anota na hora, nunca cai no meio (motor/rodada.py)
+    if pedido is not None and not completa:   # CONFERÊNCIA INTELIGENTE · PARTE 2 (dono 08/12): as telas vêm do PEDIDO; o mapa confere
+        import mapa_telas
+        M = mapa_telas.le(); pedidas = pedido if isinstance(pedido, list) else escolha.telas_do_pedido(pedido)
+        lin, novos, build = escolha.mexidas(M['commit'], R) if M and M.get('commit') else ({}, [], [])
+        E = escolha.pelo_pedido(pedidas, M, lin, novos, build)
+        if E['completa']:
+            RD.etapa('a escolha pelo pedido (conferência inteligente, parte 2)', 'aviso', ['esta mudança pede a COMPLETA: %s — a rápida segue como sempre' % E['completa']])
+        else:
+            so_telas = E['telas']
+            RD.etapa('a escolha pelo pedido (conferência inteligente, parte 2)', 'aviso' if E['alem'] else 'ok',
+                     ['pedidas: %s' % ', '.join(pedidas), 'conferidas: %s' % ', '.join(E['telas'])]
+                     + (['mexeu além do pedido: %s' % ', '.join(E['alem'])] if E['alem'] else [])
+                     + (['linhas que nenhuma tela roda (não puxam tela): %s' % ', '.join(E['linhas_fora'][:8])] if E['linhas_fora'] else []))
     ok, apr, pasta, FUNDO, TESTES = False, [], None, {}, None   # o que vem depois do navegador existe mesmo se ele quebrar
     com = selo.commit()[:12] + '-' + fila.versao_argus()   # o commit E o Argus que confere
     from playwright.sync_api import sync_playwright
@@ -279,5 +293,7 @@ def roda(modo='rapida', so_telas=None):
     print('\n' + ('SELO DADO: ' + s['commit'][:9] if s else 'SEM SELO: %s' % ('rodada rápida não dá selo' if not completa else '%d etapa(s) com falha' % len(falhas))))
     return res
 if __name__ == '__main__':
-    res = roda(sys.argv[1] if len(sys.argv) > 1 else 'rapida')
+    _ped = sys.argv[sys.argv.index('--pedido') + 1] if '--pedido' in sys.argv else None   # o item da Fila (a linha "Telas: …")
+    if '--telas' in sys.argv: _ped = [x.strip() for x in sys.argv[sys.argv.index('--telas') + 1].split(',') if x.strip()]
+    res = roda(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'rapida', pedido=_ped)
     print('STATUS:', *anota.anota(res))   # o resultado entra sozinho na Fila do docs/STATUS.md (motor/anota.py)

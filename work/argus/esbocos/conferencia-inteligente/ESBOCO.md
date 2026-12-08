@@ -10,7 +10,7 @@ dela, Ajustes 347, Câmbio 266, Clientes 189, Peças 30). Mexeu no núcleo = tod
 ## Como fica (em 4 partes; cada uma com prova e o ok do dono)
 1. O MAPA: na completa, o Argus grava por tela as linhas de src/ que rodaram e as regras do style.css usadas (dados/mapa_telas_app.json,
    com o commit). Só grava; não muda selo nenhum.
-2. A ESCOLHA (ajuste do dono 20:21: "ele já não tem a minha solicitação de onde mexer?"): as telas vêm do PEDIDO — o item da Fila
+2. **[FEITA 08/12 — motor/escolha.py pelo_pedido; porta.py rapida --pedido <item> | --telas "A, B"; prova_escolha_pedido 13/13. O item da Fila diz as telas na linha "Telas: A, B".]** A ESCOLHA (ajuste do dono 20:21: "ele já não tem a minha solicitação de onde mexer?"): as telas vêm do PEDIDO — o item da Fila
    que a implementadora está fazendo diz as telas do esboço aprovado (a linha do mapa, o mudanca.patch, as fotos do esboço). O MAPA só
    CONFERE o pedido: as linhas que o commit mexeu precisam cair nas telas pedidas; caiu linha fora delas (código que outras telas
    usam) = essas telas entram também e o Argus avisa "mexeu além do pedido: <telas>". Sempre junto: abertura, Início e navegação.
