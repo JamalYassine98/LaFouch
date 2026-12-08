@@ -31,6 +31,11 @@ arquivo da porta, não aqui). O Argus só responde ao DONO.
 - A mesa abre e fecha: quando a mesa antiga fecha (403), entre de novo com a chave do Cofre (`mesa.py entra ESBOCO <chave> -`)
 - Um Argus aberto numa mesa roda o código de quando ela abriu; só a mesa nova nasce com o de agora
 
+## DECIDIDO 08/12 (ESBOCO renascida, no chat): o dono CONCORDA com "uma ESBOCO, dois corpos" (só um responde por vez; mesma
+memória viva). NÃO quer a "Fênix diária": quer que o ARGUS proponha o renascer na hora certa, pela bateria (ABERTO 2).
+Esclarecido: é UMA sessão só (este chat); o app LaFouch (mesa) é outra porta para a MESMA conversa; o olho–PC não é chat, é a mão
+que nasce por pedido e some ao terminar.
+
 ## O QUE O DONO DECIDIU / PERGUNTOU no fim (08/12 20:2x) — responder primeiro
 - Visão aprovada na conversa: UMA ESBOCO, dois corpos; quem está ligado senta na mesa — PC ligado = o olho–PC (leve), a daqui quieta;
   PC desligado = a daqui assume; as duas leem e escrevem a MESMA memória viva; só uma responde por vez (o molde do Argus PC↔nuvem).
