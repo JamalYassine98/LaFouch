@@ -89,7 +89,9 @@ LEITURA = ('docs/status', 'docs/APP-MAPA.md', 'docs/MEMORIA-PROJETO.md', 'docs/F
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
-    eu = os.path.abspath(__file__); antes = open(eu, 'rb').read()
+    # o plantão recomeça quando ELE ou um módulo que ele carrega uma vez só muda no main (08/12 noite: a lista nova do olho–PC — o que
+    # ele pode publicar no Teste — chegou ao disco, mas o trabalho.py já carregado seguia com a velha)
+    eu = os.path.abspath(__file__); meus = [eu, os.path.abspath(T.__file__)]; antes = [open(f, 'rb').read() for f in meus]
     entra('buscando o código')
     r = S.busca_codigo(R)   # com prazo: rede caída = desiste e conta por quê (05/12: um fetch sem prazo prendeu o plantão por horas)
     REDE.clear(); REDE.update({'online': r['online'], 'atualizado': r['atualizado'], 'commit': r['commit'], 'motivo_rede': r['motivo']})
@@ -99,7 +101,7 @@ def atualiza_argus():
         # porque o docs/ do PC nunca era atualizado): o andamento das sessões, o mapa e a memória — só leitura, ninguém escreve aqui
         git('checkout', '-q', 'origin/main', '--', *LEITURA)
     ferramentas()
-    if open(eu, 'rb').read() != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
+    if [open(f, 'rb').read() for f in meus] != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
         os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])
 

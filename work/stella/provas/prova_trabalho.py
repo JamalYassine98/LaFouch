@@ -63,6 +63,7 @@ caso('o olho trabalhou na pasta só do papel', E['cwd'].endswith(os.path.join('s
 _P, _N = E['args'][E['args'].index('--allowedTools') + 1], E['args'][E['args'].index('--disallowedTools') + 1]
 caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publicar-app) — dono 08/12 noite', 'Bash(git push:*)' in _P and 'publicar-app.yml/dispatches' in _P and 'Edit' in _P)
 caso('o OFICIAL continua fechado: push forçado, promover-app, publicar-nuvem, APK, firebase e gcloud em NUNCA', all(x in _N for x in ('git push --force', 'git push -f', 'promover-app.yml', 'publicar-nuvem.yml', 'build-apk.yml', 'Bash(firebase:*)', 'Bash(gcloud:*)')))
+caso('a NUVEM ajusta a ponte do TESTE pelo robô configurar-teste (dono 08/12 noite)', 'configurar-teste.yml/dispatches' in _P)
 caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P for x in ('promover-app', 'publicar-nuvem', 'firebase', 'gcloud', 'build-apk')))
 g(RAIZ, 'fetch', '-q', 'origin')
 caso('o trabalho do olho está no ramo (o arquivo e o commit dele)', 'feito.txt' in g(RAIZ, 'ls-tree', '--name-only', 'origin/' + T.ramo(p)).stdout)

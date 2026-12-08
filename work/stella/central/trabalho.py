@@ -25,7 +25,11 @@ PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3:*)', 'Bash(node:*
         'Bash(git fetch:*)', 'Bash(git pull:*)', 'Bash(git merge:*)', 'Bash(git rebase:*)', 'Bash(git switch:*)', 'Bash(git checkout:*)',
         'Bash(git branch:*)', 'Bash(git push:*)',
         'Bash(gh api repos/JamalYassine98/LaFouch/actions/runs:*)', 'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/runs:*)',
-        'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches:*)']
+        'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches:*)',
+        # e a NUVEM ajusta a PONTE do projeto de TESTE pelo robô dela (dono 08/12 noite, por escrito: "Autorizo a NUVEM no PC ajustar a
+        # ponte do projeto de teste para aceitar o ramo app/atualiza-ao-vivo e disparar o robô configurar-teste; o oficial continua fechado")
+        'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/dispatches:*)',
+        'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/runs:*)']
 NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origin --force:*)', 'Bash(git push origin -f:*)',
          'Bash(git push --force-with-lease:*)', 'Bash(git push origin --force-with-lease:*)',
          'Bash(git push origin +:*)', 'Bash(git push --delete:*)', 'Bash(git push origin --delete:*)', 'Bash(git push origin :*)',
