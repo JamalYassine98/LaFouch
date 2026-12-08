@@ -109,7 +109,7 @@ os ROBÔS → (3) a melhoria da MESA DE REUNIÃO (a mesa nova, o chat único) �
   apaga a resposta certa · a ATA da reunião (o cérebro escreve; falta a tela da APP).
 - **Cada robô tem a sua voz** (robos/<robô>/voz; a régua é da Stella e só lê).
 
-### Agora: (1) A RÉGUA DA VOZ — a ESCOLA (work/esbocos/voz-qualidade/ESBOCO.md)
+### Agora (ordem nova de 08/12): o CÉREBRO — e, EM PARALELO, a RÉGUA DA VOZ, a ESCOLA (work/esbocos/voz-qualidade/ESBOCO.md)
 A régua da Stella é UMA escola: cada problema da voz é uma MATÉRIA (identidade · som limpo e soar humano · pronúncia · entonação ·
 ritmo · sotaque regional · personalidade), com a metodologia que acertou o sotaque — estudar nativos, sem regra · a pista no lugar certo
 · o controle · a prova em quem ela nunca ouviu, com "dúvida" · o ouvido do dono por último. DUAS aulas, português e espanhol, cada uma
