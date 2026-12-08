@@ -76,7 +76,7 @@ for bruto, n in (({'id': 'x-1', 'papel': 'ESBOCO', 'tarefa': 't', 'commit': BASE
 # 6 · sem o Claude Code instalado: erro honesto no ramo
 pede('ideias-1208-100400', papel='IDEIAS', tarefa='pesquisa')
 p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ideias-1208-100400.json'))))
-os.environ.pop('STELLA_CLAUDE', None); _w = T.shutil.which; T.shutil.which = lambda x: None; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which = _w
+os.environ.pop('STELLA_CLAUDE', None); _w, _a = T.shutil.which, T.os.access; T.shutil.which = lambda x: None; T.os.access = lambda *x: False; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which, T.os.access = _w, _a
 r = T.resultado(RAIZ, p6)
 caso('sem o Claude Code no Ubuntu: o ramo diz "erro" e o que falta (nada fica mudo)', r and r['estado'] == 'erro' and 'não está instalado' in r.get('motivo', ''), r)
 for pid in list(T._RODANDO): T.para(pid)

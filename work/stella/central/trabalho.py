@@ -88,7 +88,8 @@ def _conta(pasta, p, info, log=''):
 
 def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     """o olho–PC começa o pedido: a pasta do papel no commit pedido, o ramo novo e o `claude -p` sem as chaves. Volta o estado."""
-    claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude')
+    claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(   # o instalador põe em ~/.local/bin, que o
+        (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)   # plantão (aberto pela Stella) pode não ter no caminho
     pasta = os.path.join(pasta_sessoes, p['papel'].lower())
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora()}
     if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
