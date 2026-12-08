@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o Argus chama o olho | work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
@@ -348,6 +347,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 19:21 — ESBOCO: Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele).
 - 08/12 19:14 — ESBOCO: Esboço 0 (chat único no celular) PARADO: o Pages só publica do main e do ramo app, e o ramo app está na v668, que aponta as atualizações para o Hosting do teste — fora do ar (404). Publicar agora deixaria o celular sem atualizações. Os 8 esboços montam sobre a 667 (conferido). Recados à APP e à NUVEM. Ficou um ramo teste/v667-esbocos no GitHub (não consegui apagar: 403), igual a 3d3cb713f.
 - 08/12 19:08 — ESBOCO: Garantia do plano→créditos (996630aab): o limite vem do próprio Claude Code (rate_limit_event) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC 19:05: esboco-1208-190536 pelo plano, semana 87%. Próximo: a corrente de publicação no Teste (APP-PC → OK de outro olho → plantão publica) para testar o chat único no celular do dono.
 - 08/12 18:57 — ESBOCO: Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado).
@@ -372,4 +372,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 20:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
 - 07/12 18:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
 - 07/12 16:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
-- 07/12 16:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
