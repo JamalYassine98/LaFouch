@@ -35,9 +35,18 @@ def cfg():
     return c
 
 
+# a MEMÓRIA RÁPIDA do Claude (o cache de prompt) tem preço próprio: escrever = 1,25 × a entrada; ler = 0,1 × a entrada (tabela da
+# Anthropic). Hoje não usamos, mas entra na conta para nenhum gasto escapar (dono 08/12: "para não ter nenhuma surpresa").
+CACHE_ESCREVE, CACHE_LE = 1.25, 0.10
+def custo(d, uso):
+    """US$ de uma resposta: uso = (entrada, saída, escrita na memória rápida, leitura da memória rápida), em palavras-pedaço."""
+    e, s = d['usd_mtok']; u = tuple(uso) + (0, 0)
+    return (u[0] * e + u[1] * s + u[2] * e * CACHE_ESCREVE + u[3] * e * CACHE_LE) / 1e6
+
+
 def _anota_gasto(d, uso, b):   # o gasto vai ao CADERNO ÚNICO na nuvem (cotas.py, aprovado 06/12 00:12), no bolso de onde saiu
     if not d.get('usd_mtok') or not uso: return
-    cotas.gastou_claude(uso[0] / 1e6 * d['usd_mtok'][0] + uso[1] / 1e6 * d['usd_mtok'][1], b)
+    cotas.gastou_claude(custo(d, uso), b)
 
 
 def avisos(hoje=None):
@@ -101,7 +110,8 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False):
             cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
             r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': 400, 'messages': [{'role': 'user', 'content': cont}]},
                       {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=prazo or 90)
-            return ''.join(b.get('text', '') for b in r['content']), (r['usage']['input_tokens'], r['usage']['output_tokens'])
+            u = r['usage']
+            return ''.join(b.get('text', '') for b in r['content']), (u['input_tokens'], u['output_tokens'], u.get('cache_creation_input_tokens') or 0, u.get('cache_read_input_tokens') or 0)
     except urllib.error.HTTPError as e:
         corpo = e.read().decode(errors='ignore')[:300]
         if 'credit balance' in corpo.lower(): cotas.sem_credito(); raise Pula('sem crédito')

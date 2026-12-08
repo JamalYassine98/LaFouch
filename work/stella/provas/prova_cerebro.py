@@ -48,6 +48,8 @@ ok('sem a chave do Claude no computador: os degraus pagos são pulados', r['vere
 os.environ['ANTHROPIC_API_KEY'] = 'sk-ant-mentira'; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('com a chave: sobe para o Haiku (o mais barato primeiro)', r['degrau'] == 'Haiku' and CHAMADAS[-1] == 'claude:claude-haiku-5-5', ' | '.join(r['caminho']))
 ok('o gasto do Claude é somado NO CADERNO ÚNICO, nos créditos do mês do plano (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
+h = next(d for d in escada.cfg()['degraus'] if d['nome'] == 'Haiku')
+ok('a memória rápida entra na conta (1 M escrita = 1,25 × entrada; 1 M leitura = 0,1 ×)', abs(escada.custo(h, (0, 0, 1_000_000, 1_000_000)) - (0.10 * 1.25 + 0.10 * 0.10)) < 1e-9, str(escada.custo(h, (0, 0, 1_000_000, 1_000_000))))
 ok('nada de livro local no PC (um caderno só)', not os.path.exists(os.path.join(os.path.dirname(escada.CFG_ARQ), 'gasto.json')))
 MODO['claude'] = ('nao_sei', 0.1); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('ninguém sabe: chega ao Opus e fica para o dono (nunca inventa)', r['veredito'] == 'nao_sei' and CHAMADAS[-1] == 'claude:claude-opus-5-5', ' | '.join(r['caminho']))

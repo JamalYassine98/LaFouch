@@ -215,3 +215,38 @@ def sem_credito(agora=None):
 
 def recarregou(agora=None):
     abre('claude_mes_usd', agora); abre('claude_reserva_usd', agora)
+
+
+# A CONFERÊNCIA DO TITAN (dono 08/12: "para não ter absurdos como 120 pela Stella e 30 reais"): uma vez por semana o Titan mostra ao dono
+# quanto a Stella contou do Claude no ciclo; o dono olha o Console e diz o real; diferença acima de 10% vira aviso para achar o motivo.
+DIFERENCA = 0.10
+def contado_claude(agora=None):
+    """quanto a Stella contou do Claude: os créditos do mês (no ciclo) + a reserva (no mês)."""
+    try:
+        c = _cad()
+        return c.le(periodo('claude_mes_usd', agora)).get('claude_mes_usd', 0) + c.le(periodo('claude_reserva_usd', agora)).get('claude_reserva_usd', 0)
+    except IOError: return None
+
+
+def semanal(agora=None):
+    """a pendência da semana (uma por semana: o id fixo não repete) — o Titan pede ao dono para conferir no Console."""
+    y = contado_claude(agora)
+    if y is None: return
+    sem = datetime.datetime.utcfromtimestamp(agora or time.time()).strftime('%G-S%V')
+    try: _cad().pendencia('titan-confere-%s' % sem, {'robo': 'titan', 'titulo': 'Conferir o gasto do Claude',
+                          'sub': 'eu contei US$ %s neste ciclo; o Console mostra quanto?' % ('%.2f' % y).replace('.', ','), 'grave': False})
+    except IOError: pass
+
+
+def confere_real(real, agora=None):
+    """o dono disse o real do Console: volta a diferença (0,25 = 25%); acima de 10% vira um aviso do Titan para achar o motivo."""
+    y = contado_claude(agora)
+    if y is None: return None
+    dif = abs(real - y) / max(real, y, 0.01)
+    if dif > DIFERENCA:
+        num = lambda x: ('%.2f' % x).replace('.', ',')
+        try: _cad().pendencia('titan-diferenca-%s' % datetime.datetime.utcfromtimestamp(agora or time.time()).strftime('%Y-%m-%d'),
+                              {'robo': 'titan', 'titulo': 'A conta do Claude não bate',
+                               'sub': 'eu contei US$ %s; o Console mostra US$ %s — procurar o motivo' % (num(y), num(real)), 'grave': True})
+        except IOError: pass
+    return dif

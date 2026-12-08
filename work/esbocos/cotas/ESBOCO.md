@@ -68,3 +68,6 @@ cerebro/escada.py: pensa(..., emergencia=False) gasta do bolso certo; o 'credit 
 (regra 23): QUEM passa a usar o pago é a parte 2 (os degraus por pergunta).
 Falta: NUVEM (as regras de stellaCotas: os campos e as páginas novas, o 'plano' que só o dono escreve, a pendência do Titan escrita
 pelo crachá do cérebro) · o dono: o dia em que o Max renova, o teto da reserva e conferir se a chave do cofre é da organização ligada ao Max.
++ 08/12 (dono: "pode incluir"): a MEMÓRIA RÁPIDA do Claude entra na conta (escada.custo: escrita 1,25 × a entrada, leitura 0,1 ×) e a
+CONFERÊNCIA DO TITAN (cotas.semanal: uma pendência por semana "eu contei US$ Y; o Console mostra quanto?" · cotas.confere_real(real):
+diferença > 10% = aviso urgente para achar o motivo). prova_cotas 35/35, prova_cerebro 42/42. Falta ligar o semanal() no ciclo do PC.
