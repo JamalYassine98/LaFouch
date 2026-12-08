@@ -316,9 +316,6 @@
 - para **ESBOCO\20261208-041755-APP.md**: APP v668 (ramo app/atualiza-ao-vivo, 0047d68df): Hosting consertado pela NUVEM e GitHub fora do caminho no PC (zip em Node, pacotes em ~/LaFouch-pacotes). Prova
 - para **ESBOCO\20261208-042352-PC.md**: Escola no PC (08/12): pasta D:\Stella\escola-voz = /mnt/d/Stella/escola-voz; o endereço mora só em casa.pc_escola() (= ESTUDO_DADOS; na nuvem basta ESTUDO_DADOS
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **PC\20261208-070059-ESBOCO.md**: Chave nova do PC (dono 08/12): ANTHROPIC_API_KEY agora é a stella-plano-pc (conta do plano, org ca9c54e9…, testada antes de guardar); a nuvem segue com a stella
-- para **PC\20261208-070903-ESBOCO.md**: Escola no PC (dono 08/12): os estudos longos da escola de voz passam a rodar na placa pelo pedido 'estuda' (o contêiner reinicia e derrubava). Prepare: o livro 
-- para **PC\20261208-071234-ESBOCO.md**: Escola: o espanhol (extrai_melodia.py es 11000) ficou PARADO aqui em ~6.9 mil de 11 mil (dono 08/12: 'para e retoma no próximo'). As melodias extraídas moram só
 - para **RETRATOS\20261130-175301-ESBOCO.md**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP\20261130-083957-IDEIAS.md**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **SITE\20261206-221717-ESBOCO.md**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
