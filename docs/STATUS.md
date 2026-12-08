@@ -347,6 +347,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 08/12 19:14 — ESBOCO: Esboço 0 (chat único no celular) PARADO: o Pages só publica do main e do ramo app, e o ramo app está na v668, que aponta as atualizações para o Hosting do teste — fora do ar (404). Publicar agora deixaria o celular sem atualizações. Os 8 esboços montam sobre a 667 (conferido). Recados à APP e à NUVEM. Ficou um ramo teste/v667-esbocos no GitHub (não consegui apagar: 403), igual a 3d3cb713f.
 - 08/12 19:08 — ESBOCO: Garantia do plano→créditos (996630aab): o limite vem do próprio Claude Code (rate_limit_event) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC 19:05: esboco-1208-190536 pelo plano, semana 87%. Próximo: a corrente de publicação no Teste (APP-PC → OK de outro olho → plantão publica) para testar o chat único no celular do dono.
 - 08/12 18:57 — ESBOCO: Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado).
 - 08/12 18:41 — ESBOCO: Mesa: a conversa VOLTA (c97c5fff0) — pergunta de lado ao Argus não rouba o fio; sessão com quem o dono já conversava retoma a mensagem sem nome. prova_conversa_grupo 19/19. Teste Stella→Argus: olho ajudante-1208-183648 rodou pelos CRÉDITOS da API (aviso do Claude Code: a chave tem prioridade sobre o login), US$ 0,0045; o 1º olho do dia (145840) rodou pelo plano. Argus respondeu 58 telas em 23 s.
@@ -371,4 +372,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 07/12 18:58 — PC: Escola da Voz: 15 falas de prova do Argus + UTMOS + 30 livros limpos (3fa504a5e); recado à ESBOCO
 - 07/12 16:26 — PC: relatório dos problemas do Argus enviado à ESBOCO
 - 07/12 16:25 — PC: proposta do dono (conferência vira exercício) passada à ESBOCO
-- 07/12 15:34 — NUVEM: Conferido: cérebro da Stella na nuvem de teste (casos 11, licoes 1, memória argus 22, 11:03); erro do cérebro não fica mais calado (PC 56bf9da42, prova_cerebro_nuvem 11/11 rodada aqui).
