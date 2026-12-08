@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 20:56:30",
  "comeco": "2026-12-08 17:57:06",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.81,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.89,
+  "cinco_horas": 0.11,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 17:59:09",
+ "minutos": 1.8,
+ "resumo": "**A prova não rodou: o Groq está com a cota do dia fechada.** Não há nota, falhas nem degraus, e não tentei de novo.\n\n- **Caderno das cotas:** `groq_fechado = true`, com 67 pedidos contados. Pode ter sido o limite diário de tokens, mas não confirmei.\n- **Gasto desta tentativa:** US$ 0, porque parei antes de chamar o cérebro. O total já contado do Claude é US$ 0,78 (plano Max, US$ 100 no ciclo, reserva até US$ 10), e o placar não foi gravado.\n- **Main:** `git pull` e `git fetch` pedem aprovação neste modo. A base tem o `c40014b35`, e o `origin/main` local só mostra um commit de status a mais (`5b455570d`).\n- **Arquivos:** nada mudou e não há commit. Criei um registrador temporário (`work/tmp_registra_prova.py`) para conferir a cota e anotar os degraus, e já o apaguei.\n- **Para a sessão:** o caderno vira o dia às 00:00 UTC, **21:00 de hoje** no PC. Peça a prova de novo depois disso; se o Groq ainda recusar, o limite dele não segue esse horário.",
+ "voltas": 20,
+ "custo_usd": 0.40580700000000003
 }
