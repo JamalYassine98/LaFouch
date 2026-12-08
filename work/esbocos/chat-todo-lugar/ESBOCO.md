@@ -17,3 +17,17 @@ HOJE (v667, base 0236a38f9): fotos em esboco_chat.jpg (fotos_hoje.py) — a prim
 8. App em segundo plano → a notificação do celular; tocar abre a conversa.
 9. Uma mesa só: a Reunião vira o ESCRITÓRIO do Argus (a mesa de trabalho dele, com os olhos) — no vídeo, a tela Reunião faz esse papel.
 Arquivos: video_chat.py + chat_unico.js/.css (desenho por cima do app real). Montável (mudanca.patch) na vez da mesa nova na Fila.
+
+## PROPOSTA 08/12 — AS SESSÕES NO CHAT ÚNICO (esperando o dono; junta o chat único com as sessões potenciadas)
+Dono 08/12: "vocês serem parte do Argus e eu simplesmente controlo tudo no app". Hoje uma sessão só ouve o app com a MESA aberta
+(mesa.py escuta). Proposta — uma regra só, pelo nome no começo da mensagem:
+- "Titan, …" (um robô) → o robô, como hoje (stellaPedidos → a ponte do PC).
+- "APP, …" / "Esboço, …" (uma sessão) → o olho daquela sessão: (a) a sessão está na mesa → ela responde AO VIVO (como hoje);
+  (b) não está → o Argus vira a mensagem num PEDIDO ao olho–PC daquela sessão (status.py pede-pc, o Claude Code do plano no PC) e o
+  resumo volta NO CHAT ("APP · pronto: …"). O que ele mexer em código fica no ramo pc/<papel>/<id> — só entra no projeto quando a
+  sessão (na nuvem) confere e junta, como manda a regra 1b; o chat mostra "esperando a APP conferir".
+- Sem nome → o Argus (ele responde ou pergunta "é para quem?").
+- PC desligado → o chat diz "o PC está desligado: a mensagem fica com a APP" e ela lê quando você a chamar.
+As partes do montável (mudanca.patch, cada uma com as fotos no celular do dono na mesa — regra 18b): P1 o chat único (uma conversa
+para todas as telas, presa embaixo com o lugar reservado; saem as três e o azul) + a regra do nome · P2 a resposta de onde o robô
+está (topo · escritório · ponteiro) · P3 vários chamados + a notificação do celular · P4 a sessão fora da mesa = pedido ao PC.
