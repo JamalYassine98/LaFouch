@@ -1,14 +1,12 @@
 {
  "nome": "NUVEM",
- "agora": "Hosting oficial+teste para app e APK (config, sem publicar no oficial)",
- "arquivos": [
-  "firebase.json",
-  ".firebaserc",
-  "tools/hosting-montar.py",
-  ".gitignore",
-  "docs/PLANO-HOSPEDAGEM-20-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796712339.5285535,
+   "r": "Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar"
+  },
   {
    "t": 1796711631.4654386,
    "r": "ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou."
@@ -44,10 +42,6 @@
   {
    "t": 1796591047.2616796,
    "r": "mesaEntra: a mesa abre quando o dono abre (sala esperando ou ligada) — publicado no teste; teste-mesa 14/14"
-  },
-  {
-   "t": 1796585953.2957835,
-   "r": "Criado backup-2026-12-06-antes-functions-stellamesa (f57705be1); NÃO pus 'DONO: SAI' — o ramo da APP é anterior ao main (falso corte); APP avisada para juntar o main"
   }
  ],
  "leu": 1796711998.1403992
