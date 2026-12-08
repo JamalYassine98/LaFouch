@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS · o Argus PEDE À STELLA (dono 05/12 14:33: "um cérebro só"). O cérebro é dela (work/stella/cerebro/escada.py); aqui mora só
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
-import os, json
+import os, json, re
 sys.path.insert(0, casa.cerebro()); import escada, caderno   # o cérebro e o caderno da Stella (um só para os seis)
 
 PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
@@ -92,17 +92,23 @@ def _ficha(pergunta=''):
     return t
 
 
-def _andamento():
-    """O ANDAMENTO anotado (para o "falta muito?" ser respondido pelo degrau barato, sem acordar ninguém): o que cada sessão está
-    fazendo agora (docs/status/sessoes/*.json — o status.py escreve) e a última coisa que terminou. Sem os arquivos, nada."""
+ANDAMENTO = re.compile(r'\b(falta|faltam|andamento|fazendo|progresso|status|terminou|terminaram|acabou|acabaram|etapa|quanto tempo|demora|'
+                       r'pronto|pronta|prontos|trabalhando|ocupad)', re.I)
+
+
+def _andamento(mensagem=''):
+    """O ANDAMENTO anotado (o "falta muito?" respondido no degrau barato): o que cada sessão está fazendo (docs/status/sessoes/*.json).
+    SÓ quando a mensagem pergunta de andamento (a prova de raciocínio do PC, 08/12: com o andamento em TODA pergunta, ele vazava para
+    respostas de outra coisa — "sem a conferência, não dou o selo", "sinal do Android" — e a nota caiu de 12 para 10). Curto."""
     import json, glob
+    if not ANDAMENTO.search(mensagem or ''): return ''
     out = []
     for f in sorted(glob.glob(os.path.join(casa.raiz(), 'docs', 'status', 'sessoes', '*.json'))):
         try: s = json.load(open(f, encoding='utf-8'))
         except Exception: continue
         ult = (s.get('ultimas') or [{}])[0].get('r', '')
-        if s.get('agora') or ult: out.append('%s: %s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora']) if s.get('agora') else ('terminou por último: ' + ult[:140])))
-    return ' · '.join(out)[:1200]
+        if s.get('agora') or ult: out.append('%s: %s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora'][:90]) if s.get('agora') else ('terminou: ' + ult[:90])))
+    return ' · '.join(out)[:700]
 
 
 PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)
@@ -170,7 +176,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'invente o motivo (permissão, comando, acesso). Quando não sabe a CAUSA de um problema, responda "Não sei a causa, senhor." e '
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
          'MANDAR tocar ou abrir algo; sem essa ordem, não ponha "acao". Se o dono pedir silêncio, responda só "Sim, senhor." '
-         'O ANDAMENTO do trabalho (para quando ele perguntar "falta muito?", "o que estão fazendo?"): %s. '
+         '%s'
          'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
          'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '
          'andamento · outro). PENSE ANTES (dono 07/12): ponha também "fatos", a lista do que você afirma, cada um com a FONTE de onde '
@@ -180,7 +186,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
-              h or '(começo da conversa)', (mensagem or '')[:500], _andamento() or '(sem andamento anotado)')
+              h or '(começo da conversa)', (mensagem or '')[:500], ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
     minimo = escada.cfg()['certeza_minima']
     def serve(j):   # uma resposta escrita E com certeza (sem o número = aceita, como antes); na dúvida, sobe um degrau
         if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
