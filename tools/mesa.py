@@ -173,6 +173,7 @@ def escuta(nome, segundos=1800):
             if d.get('estado') != 'ligada': sys.exit('escuta: A MESA %s FECHOU — espere a campainha da nova (o Cofre) e entre nela' % c)
         try: M = [m for m in S.mensagens() if m.get('em', '') > visto]
         except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
+        except OSError: time.sleep(5); continue   # a rede caiu um instante (conexão cortada, tempo esgotado): a escuta segue, não morre
         if any(m.get('de') == 'dono' and e_comigo(m, s, S.mensagens) for m in M):
             for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
             ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} & set(NOMES) - {s})
