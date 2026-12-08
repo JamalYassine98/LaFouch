@@ -10,13 +10,15 @@ def falso(d, texto, imagens, prazo=None):
     chamadas.append(d['nome'])
     if d['nome'] == 'PC': return 'isto não é json', None
     return '{"resposta": "ok"}', None
+import tempfile; _TMP = tempfile.mkdtemp(); escada._saude_arq = lambda: os.path.join(_TMP, 'saude.jsonl')   # a saúde numa pasta de mentira
 escada._pergunta_degrau = falso; escada._anota_gasto = lambda d, u, b: None; escada.cotas.pode = lambda k: True
 escada.cfg = lambda: {'degraus': [{'nome': 'PC', 'tipo': 'ollama'}, {'nome': 'Groq', 'tipo': 'openai'}]}
 for _ in range(3): escada.pensa('x', ate='Groq')
 ok('3 falhas seguidas do PC: ele foi perguntado 3 vezes', chamadas.count('PC') == 3, str(chamadas))
 r = escada.pensa('x', ate='Groq')
 ok('na 4ª o PC fica pulado (doente) e o Groq responde direto', chamadas.count('PC') == 3 and r['degrau'] == 'Groq' and any('falhou 3 vezes' in c for c in r['caminho']), str(r['caminho']))
-escada._SAUDE['PC']['ate'] = time.time() - 1; chamadas.clear(); r = escada.pensa('x', ate='Groq')
+ok('(b) a saúde vai para o CÉREBRO: a outra máquina (o Argus da nuvem) também vê o PC doente', escada._saude_le().get('PC', 0) > time.time() and (escada._SAUDE.pop('PC') and escada._doente('PC')))
+escada._SAUDE['PC'] = {'falhas': 0, 'ate': time.time() - 1}; escada._SAUDE_NUVEM[1]['PC'] = time.time() - 1; chamadas.clear(); r = escada.pensa('x', ate='Groq')
 ok('passados os 10 min o PC volta a ser perguntado', chamadas[0] == 'PC', str(chamadas))
 escada._SAUDE.clear(); escada._falhou('PC'); escada._falhou('PC'); escada._acertou('PC'); escada._falhou('PC'); escada._falhou('PC')
 ok('um acerto zera a conta (2 falhas + acerto + 2 falhas ≠ doente)', not escada._doente('PC'))

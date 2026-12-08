@@ -165,13 +165,34 @@ GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 
 # processo (cada máquina sabe do seu); a causa continua sendo consertada no degrau — isto só não deixa o dono esperando por ela.
 FALHAS_SEGUIDAS, PAUSA_DOENTE = 3, 600
 _SAUDE = {}   # nome do degrau -> {'falhas': n, 'ate': instante em que volta}
+# (b) A SAÚDE DOS DEGRAUS NA NUVEM (07/12, aprovada): o degrau doente numa máquina fica doente para TODAS (o PC e o Argus da nuvem não
+# perdem 20 s cada um descobrindo a mesma coisa) — stellaAprendizado/saude, pela guarda (sem nuvem, vale a memória desta máquina).
+_SAUDE_NUVEM = [0.0, {}]   # (quando li, {degrau: até quando está doente})
+def _saude_arq():
+    import casa as _c
+    p = _c.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, 'saude.jsonl')
+def _saude_le():
+    if time.time() - _SAUDE_NUVEM[0] > 60:
+        try:
+            import guarda; L = guarda.le('stellaAprendizado', 'saude', _saude_arq())
+            _SAUDE_NUVEM[1] = {x['degrau']: x['ate'] for x in L if isinstance(x, dict) and x.get('degrau')}
+        except Exception: pass
+        _SAUDE_NUVEM[0] = time.time()
+    return _SAUDE_NUVEM[1]
+def _saude_grava(nome, ate):
+    try:
+        import guarda; L = [x for x in guarda.le('stellaAprendizado', 'saude', _saude_arq()) if isinstance(x, dict) and x.get('degrau') != nome]
+        guarda.grava('stellaAprendizado', 'saude', _saude_arq(), L + ([{'degrau': nome, 'ate': ate}] if ate else []))
+        _SAUDE_NUVEM[1][nome] = ate; _SAUDE_NUVEM[1] = {k: v for k, v in _SAUDE_NUVEM[1].items() if v}
+    except Exception: pass
 def _doente(nome):
     s = _SAUDE.get(nome) or {}
-    return s.get('ate', 0) > time.time()
+    return s.get('ate', 0) > time.time() or _saude_le().get(nome, 0) > time.time()
 def _falhou(nome):
     s = _SAUDE.setdefault(nome, {'falhas': 0, 'ate': 0}); s['falhas'] += 1
-    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0
-def _acertou(nome): _SAUDE.pop(nome, None)
+    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0; _saude_grava(nome, s['ate'])
+def _acertou(nome):
+    if _SAUDE.pop(nome, None) is not None or _saude_le().get(nome): _saude_grava(nome, 0)
 
 
 # B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
