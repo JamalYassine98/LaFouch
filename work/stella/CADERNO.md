@@ -137,6 +137,13 @@ ritmo, sotaque regional e personalidade a começar. Depois: montar no lugar dela
   olha → planeja → toca → CONFERE, vários passos) · B3 (as ferramentas NA CONVERSA: a memória, o mapa, o que mudou hoje) · B4 (os 10
   conhecimentos) · B6 (o PLACAR por habilidade) · B7 (o treino do modelo do PC, depois) · a CONFERÊNCIA INTELIGENTE do Argus (o selo,
   3 partes) · o Argus lê as páginas de cobrança · a memória só (uma porta) · ligar tudo (NUVEM e PC).
+  AS 7 IDEIAS (07/12, aprovadas): (a) os vereditos na nuvem — FEITO (aprende pela guarda) · (b) a SAÚDE DOS DEGRAUS na nuvem — FALTA
+  (hoje só na memória de cada máquina) · (c) a lição nova APRIMORA a velha — FALTA (o estudo ainda só acrescenta) · (d) o DEGRAU ESCOLHIDO
+  PELA NOTA da prova (por tipo de pergunta) — FALTA · (e) a ATA vira memória — em parte (ata.py) · (f) a MEMÓRIA LONGA RESUMIDA — FALTA ·
+  (g) a certeza — FEITO; "sem certeza, pergunta ao dono" — FALTA (hoje fala a melhor). E a RECEPÇÃO da mesa pela Lulinet e a ATA pela
+  Laulinet (06/12 22:27, para gastar menos) — com a mesa. NOVO 08/12 (o dono: "e se o PC e o Groq concordam mas estão errados?"): a
+  AUDITORIA POR AMOSTRA — uma parte das respostas em que os dois concordaram vai ao Claude (com a sobra) para conferir; o tipo de pergunta
+  em que os dois erram JUNTOS passa a subir sempre · o que o código confere (conta, botão que existe) é conferido pelo código.
   **+ 08/12 (dono), os DEGRAUS e o MÊS:** cada pergunta no degrau certo (o simples no Groq/PC ou no Haiku do plano; o Opus só no pesado;
   na dúvida, sobe; quem responde ao dono é o robô que faz o trabalho — o degrau fica por baixo) · o MÊS RUIM (sem dinheiro para o plano):
   não param os avisos da loja, o Argus vigiando e o atendimento aos clientes (PC + Groq); a programação pesada espera numa fila à vista;
