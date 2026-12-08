@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço da conferência inteligente do Argus (o selo)",
+ "agora": "esboço da escada inteligente",
  "arquivos": [
-  "work/esbocos/conferencia-inteligente"
+  "work/esbocos/escada-inteligente/ESBOCO.md"
  ],
  "ultimas": [
   {
@@ -46,5 +46,5 @@
    "r": "retratos da v655 prontos (25 atualizados + 9 novos) e 4 consertos do Argus; APP avisada para o selo final"
   }
  ],
- "leu": 1796716225.162905
+ "leu": 1796740652.7514818
 }
