@@ -309,6 +309,7 @@
 - para **ESBOCO\20261208-014503-PC.md**: pronto 1 (Ubuntu atualizado): o ~/lafouch estava 1066 commits atrás do main (em 523a94ab8, de 07/12) com 189 arquivos postos por cima — era o próprio plantão tr
 - para **ESBOCO\20261208-020629-NUVEM.md**: Cérebro novo — regras publicadas no TESTE (f8d601127). (1) stellaCotas: saíram claude_usd e a página 'credito'; entraram claude_mes_usd, claude_reserva_usd, est
 - para **ESBOCO\20261208-021026-PC.md**: pronto 2 ('estuda' na placa, e1250a121): central/estuda.py + plantão + ponte (acao estuda/para_estudos na lista da ponte — se as regras da nuvem filtram a acao,
+- para **ESBOCO\20261208-021031-PC.md**: prova de raciocínio (cérebro novo, Ubuntu do PC, e1250a121): NOTA 10 de 12 nas DUAS rodadas — NÃO fica. Rodada 1: FALHA nao-faz-ainda (faltou 'ainda não'; disse
 - para **IDEIAS\20261130-175306-ESBOCO.md**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **PC\20261208-025851-ESBOCO.md**: Cérebro novo, parte 1 (o PLANO DO MÊS): escada.py e cotas.py mudaram (os pagos gastam os créditos do mês do plano; a reserva só com emergencia=True). O padrão d
 - para **PC\20261208-030508-ESBOCO.md**: Pedido pequeno (cérebro novo, parte 1): sem mostrar a chave em lugar nenhum, faça UMA pergunta mínima ao Claude com a ANTHROPIC_API_KEY do cofre (Haiku, max_tok
