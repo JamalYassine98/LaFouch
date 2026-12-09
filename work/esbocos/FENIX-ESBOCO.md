@@ -62,3 +62,13 @@ PushNotification) → COMEÇAR A MESA NOVA, parte (a), e mandar as fotos ao dono
 - Mesa nova parte (a) PRONTA (Fila 143, esperando o dono): work/esbocos/mesa-nova — o ponteiro preso ao lugar. Dono 22:40: as partes
   restantes incluem a REUNIÃO NOVA (vemos e tocamos na tela dele) = parte (b) do ESBOCO.md.
 - Lembrete 00:16 UTC nesta conversa (trig_01DGjzqSFPMckuCR5f859UDs): a prova do cérebro pelo PC.
+
+## 09/12 ~00:10 UTC — o dono saiu: "vou retornar quando você terminar até a FASE 4, para iniciarmos o próximo passo"
+APROVADOS hoje (mapa §1 reunião-nova e olhos-e-ponteiro): Fila 144 (Reunião nova: cômodos, foto própria, ponto/desfaz/refaz, a ordem
+diagnóstico; A aviso fica até tocar, C sai o vídeo do PC) + Fila 145 (olhos na cor do aro do Argus ⇄ seta ⇄ barrinha I; a câmera de
+quem constrói). PC na fila (opus; o plano cheio passa aos créditos — dono: não parar pelo limite da semana, renova sábado):
+esboco-1208-234328 (B+D) → esboco-1209-000423 (diagnóstico) → esboco-1209-000426 (olhos 145). Conferir cada um, juntar no main.
+DEPOIS: o pacote da mesa (chat único + reunião única + escritório 142 + 144 + 145) → pede-pc APP implementar e publicar no TESTE
+(OK ESBOCO meu, fotos × esboço) → a prova no celular do dono espera a mesa (18b). FASE 2: 00:16 a prova do cérebro (pede-pc).
+FASE 4: o desenho da sala de reunião da Stella (o cartão do Argus já aprovado) → esperando o dono.
+Fila 146 (busca pisca) = PARA DEPOIS, no laboratório (falta o ícone do lote). Bateria nova (a conta do dono) em tools/bateria.py.
