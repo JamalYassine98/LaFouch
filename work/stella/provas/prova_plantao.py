@@ -449,6 +449,52 @@ if S:
     caso('23 molde: o plantão marca todo robô com corpo (hoje só o Argus)', PS.CORPO == ('argus',))
     PS._TOK.pop('_presenca', None)
 
+if S:   # 24 · O ESTUDO SOZINHO (cerebro-final §5, dono 08/12): o plantão de verdade chama o ciclo do cérebro com as funções de verdade
+    CX4 = os.path.join(T, 'caixa24'); os.makedirs(os.path.join(CX4, 'pedidos'))
+    roda24 = r'''
+import sys, os, json, time, tempfile, importlib.util as U
+s = U.spec_from_file_location("plantao_central", %r); PL = U.module_from_spec(s); s.loader.exec_module(PL)
+import casa; sys.path.insert(0, casa.cerebro()); import cotas, estudo, guarda, aprende, ciclo, dono
+class NuvemMentira:
+    def __init__(s): s.d = {}
+    def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
+    def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
+guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = tempfile.mkdtemp()
+cotas.usar(cotas.CadernoMemoria()); cotas.poe_plano('max', 12, 10)
+ciclo.memoria_do_dia = lambda agora=None: 'a prova não resume o dia'
+PL.E.placa = lambda: None   # a placa de mentira: livre (a de verdade nunca é lida pela prova)
+NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); FEZ = []; VIU = {}
+def passo(**k):   # o ciclo DE VERDADE, de noite, com o que o plantão passou; guarda o que o plantão deu
+    VIU.update(dono=k['dono_ocupado'](), placa=k['placa_ocupada'](), pend=k['pendencias_do_dono'](), sobra=k['resposta_sobra']())
+    return ciclo.passo(NOITE, fazer=lambda it, fx, d: FEZ.append(fx) or {'estado': 'feito'}, pc=True, forca=True, **k)
+def volta():
+    F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.grava(F); FEZ.clear(); VIU.clear(); LOG = []
+    t = PL.estudo_sozinho(LOG.append, passo, cada=0); t.join(30)
+    return {'fez': list(FEZ), 'viu': dict(VIU), 'log': LOG, 'ciclo': json.load(open(os.path.join(PL.CX, 'ciclo.json')))}
+R = {}
+dono.falou(PL.CX, 'mesa'); R['dono'] = volta()
+json.dump({'em': time.time() - 31 * 60, 'onde': 'mesa'}, open(os.path.join(PL.CX, 'dono.json'), 'w'))
+os.makedirs(os.path.join(PL.CX, 'memoria')); open(os.path.join(PL.CX, 'memoria', 'argus.jsonl'), 'w').write(json.dumps({'em': time.strftime('%%Y-%%m-%%dT%%H:%%M:%%S.000Z', time.gmtime()), 'de': 'dono', 'texto': 'oi'}) + '\n')
+R['memoria'] = volta(); os.remove(os.path.join(PL.CX, 'memoria', 'argus.jsonl'))
+json.dump({'setor': 'voz', 'id': 'v1'}, open(os.path.join(PL.CX, 'pedidos', 'voz-1.json'), 'w')); R['placa_voz'] = volta(); os.remove(os.path.join(PL.CX, 'pedidos', 'voz-1.json'))
+PL.AGORA['fazendo'] = {'setor': 'gesto'}; R['placa_gesto'] = volta(); PL.AGORA['fazendo'] = None
+R['livre'] = volta()
+PL.CICLO['olhou'] = time.time(); R['de_minuto'] = PL.estudo_sozinho(print, passo) is None
+print(json.dumps(R, default=str))
+''' % os.path.join(PL, 'plantao.py')
+    r24 = subprocess.run([sys.executable, '-c', roda24], capture_output=True, text=True, timeout=120, env=dict(amb, ARGUS_CAIXA=CX4), cwd=T)
+    try: R24 = json.loads(r24.stdout.strip().splitlines()[-1])
+    except Exception: R24 = {}; print(r24.stdout[-1500:], r24.stderr[-1500:])
+    esp = lambda v: bool(v) and not v['fez'] and 'ocupados' in v['ciclo'].get('estudo', '')
+    caso('24 o plantão chama o ciclo e ele respeita o DONO OCUPADO (escreveu na mesa agora)', esp(R24.get('dono')) and R24['dono']['viu']['dono'] is True)
+    caso('24 dono ocupado também pela memória da casa (o plantão religou: a última fala dele vale)', esp(R24.get('memoria')))
+    caso('24 o ciclo respeita a PLACA OCUPADA (voz esperando na caixa)', esp(R24.get('placa_voz')) and R24['placa_voz']['viu']['placa'] is True)
+    caso('24 o ciclo respeita a PLACA OCUPADA (o gesto rodando agora)', esp(R24.get('placa_gesto')))
+    caso('24 tudo livre de noite: estuda no grátis, nunca o Claude sem o sim do dono', bool(R24.get('livre')) and R24['livre']['fez'] and all(f not in ('claude', 'plano') for f in R24['livre']['fez']))
+    caso('24 a volta vai ao log do plantão e a <caixa>/ciclo.json', bool(R24.get('livre')) and any('ciclo do cérebro' in l for l in R24['livre']['log']) and R24['livre']['ciclo'].get('agiu') is True)
+    caso('24 o plantão passa as funções de verdade (pendências e a resposta da sobra das cotas)', bool(R24.get('livre')) and R24['livre']['viu']['sobra'] == [None, None, 0] and isinstance(R24['livre']['viu']['pend'], int))
+    caso('24 no máximo uma olhada por minuto (o ciclo mesmo age de 30 em 30 min)', R24.get('de_minuto') is True)
+
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)
 print('PROVA OK %d/%d' % (casos, casos) if not falhas else 'FALHOU %d de %d:\n - ' % (len(falhas), casos) + '\n - '.join(falhas))

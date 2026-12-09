@@ -271,6 +271,8 @@ def olhos_na_mesa(cod, chama, pede=None):
 def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
+    if a != 'estuda':   # o dono mexeu na Central (o 'estuda' pode vir de uma sessão): está trabalhando — o estudo sozinho espera
+        import dono; dono.falou(CX, 'central')
     if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
         d = doc.get('dados') or {}; cod = str(d.get('codigo', ''))
         if not (cod.isdigit() and len(cod) == 6): raise ValueError('sala_entra sem código válido')   # se a mesa já acabou, a própria sala recusa a entrada
@@ -374,6 +376,7 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     if not texto.strip(): raise ValueError('conversa sem texto')
     if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
     CONVERSANDO[0] = time.time() + 120
+    import dono; dono.falou(CX, 'chat' if lugar == 'sala' else 'mesa')   # o dono está trabalhando (o estudo sozinho espera)
     import trabalho
     ses = trabalho.chamadas(texto)
     if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao olho–PC de cada sessão; a resposta vai quando terminarem

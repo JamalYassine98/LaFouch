@@ -85,6 +85,9 @@ class CadernoMemoria:
     def poe_pendencia(self, id_, doc):   # a pendência que MUDA (o caso do gravador: a contagem sobe) — substitui
         if self.fora: raise IOError('sem acesso ao caderno')
         self.pend[id_] = doc
+    def pendencias(self):   # quantas estão abertas (o dono apaga a que resolveu)
+        if self.fora: raise IOError('sem acesso ao caderno')
+        return len(self.pend)
 
 
 class CadernoNuvem:
@@ -128,6 +131,12 @@ class CadernoNuvem:
         f = {k: ({'booleanValue': v} if isinstance(v, bool) else {'stringValue': str(v)}) for k, v in doc.items()}
         self._commit({'update': {'name': self._nome('stellaPendencias', id_), 'fields': f},
                       'updateTransforms': [{'fieldPath': 'em', 'setToServerValue': 'REQUEST_TIME'}]})
+    def pendencias(self):   # quantas estão abertas no escritório (hoje a regra só deixa o DONO ler: o robô recebe 403 e não sabe)
+        n, tok = 0, ''
+        while True:
+            j = self._http('GET', self.FS_PEND + '/stellaPendencias?pageSize=300&mask.fieldPaths=robo' + ('&pageToken=' + tok if tok else ''))
+            n += len(j.get('documents', [])); tok = j.get('nextPageToken')
+            if not tok: return n
 
 
 _CADERNO = [None]
@@ -271,6 +280,23 @@ def _proximo_ciclo(agora, dia):
     import calendar
     ini = datetime.date.fromisoformat(_ciclo(agora, dia)); a, m = (ini.year + 1, 1) if ini.month == 12 else (ini.year, ini.month + 1)
     return datetime.date(a, m, min(dia, calendar.monthrange(a, m)[1]))
+
+
+def resposta_sobra(agora=None):
+    """(dono, ultimo, esperou_h) da pergunta da sobra DESTE ciclo — a página 'sobra-<ciclo>' do caderno: {dono: 'sim' | 'nao', ultimo:
+    'estuda' | 'guarda', perguntou: epoch}. Sem a página (a resposta do dono ainda não tem lugar na nuvem) = não respondeu e acabou de
+    perguntar: nunca libera sozinho."""
+    try: p = _cad().le('sobra-' + periodo('claude_mes_usd', agora))
+    except Exception: return None, None, 0
+    d = p.get('dono') if p.get('dono') in ('sim', 'nao') else None; u = p.get('ultimo') if p.get('ultimo') in ('estuda', 'guarda') else None
+    q = p.get('perguntou')
+    return d, u, max(((agora or time.time()) - q) / 3600, 0) if isinstance(q, (int, float)) and q else 0
+
+
+def pendencias_do_dono():
+    """quantas pendências da Central o dono tem abertas. Sem conseguir ler = 1 (não sei = conta como aberta: não libera sozinho)."""
+    try: return _cad().pendencias()
+    except Exception: return 1
 
 
 def sobra_estudo(agora=None, pendencias_do_dono=0, dono=None, ultimo=None, esperou_h=0):

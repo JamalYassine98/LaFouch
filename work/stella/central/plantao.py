@@ -369,6 +369,38 @@ def uma():
         print('pedido', os.path.basename(arq), '→', faz(arq)['estado'], flush=True)
 
 
+# O ESTUDO SOZINHO DA STELLA (work/esbocos/cerebro-final/ESBOCO.md §5 'Ligar tudo', dono 08/12 "vamos começar"): o plantão chama o
+# CICLO do cérebro (cerebro/ciclo.py — a lista do que ela não sabe, o Titan, o estudo) com as funções DE VERDADE; o ciclo mesmo só age
+# de 30 em 30 min. Roda numa linha AO LADO (o estudo leva minutos: os pedidos do dono e a voz nunca esperam), uma de cada vez; o
+# escudinho pausando o 'estudo' pausa também este. A volta que agiu vai ao log do plantão e a <caixa>/ciclo.json.
+CICLO = {'linha': None, 'olhou': 0.0}
+
+
+def placa_ocupada():
+    """a placa está ocupada: um pedido 'estuda' rodando, a voz/o gesto trabalhando agora ou esperando na caixa, ou outro programa
+    usando a placa (central/estuda.py: a mesma vez da placa dos estudos)."""
+    return bool(E.rodando() or (AGORA.get('fazendo') or {}).get('setor') in ('voz', 'gesto') or E.ocupado(CX))
+
+
+def estudo_sozinho(log=print, passo=None, cada=60):
+    """a cada minuto, se não há uma volta rodando: uma volta do ciclo, numa linha ao lado. passo = a prova troca o ciclo."""
+    if time.time() - CICLO['olhou'] < cada or P.pausado('estudo') or (CICLO['linha'] and CICLO['linha'].is_alive()): return None
+    CICLO['olhou'] = time.time()
+    sys.path.insert(0, casa.cerebro()); import cotas, dono
+    if passo is None: import ciclo; passo = ciclo.passo
+    def volta():
+        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX), placa_ocupada=placa_ocupada,
+                       pendencias_do_dono=cotas.pendencias_do_dono, resposta_sobra=cotas.resposta_sobra)
+        except Exception as e: r = {'agiu': True, 'erro': '%s: %s' % (type(e).__name__, str(e)[:200])}
+        if not r.get('agiu'): return
+        r = {k: (len(v) if isinstance(v, list) else v) for k, v in r.items()} | {'em': time.strftime('%Y-%m-%d %H:%M:%S')}
+        try: S.grava(os.path.join(CX, 'ciclo.json'), r)
+        except Exception: pass
+        log('ciclo do cérebro: ' + json.dumps(r, ensure_ascii=False, default=str)[:600])
+    CICLO['linha'] = threading.Thread(target=volta, daemon=True); CICLO['linha'].start()
+    return CICLO['linha']
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['uma']: uma(); sys.exit(0)
     # um plantão só: a trava fica com este processo enquanto ele vive (o ícone só manda ligar; se já há um, este sai)
@@ -406,4 +438,6 @@ if __name__ == '__main__':
             if not P.pausado('trabalho'):
                 try: T.olha(R, avisa=lambda t: print(t, flush=True))
                 except Exception as e: print('trabalho (segue):', e, flush=True)
+        try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (ele mesmo só age de 30 em 30 min)
+        except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)

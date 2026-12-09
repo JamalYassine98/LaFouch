@@ -6,7 +6,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #       dono; esquecido e sem pendências, libera).
 #   3 · O ESTUDO: se PODE estudar agora (a hora do estudo, o dono parado, ninguém usando a placa) — algumas rodadas das faixas abertas
 #       (estudo.estuda com estudo.faz), guardando a fila; o dono chamou = para.
-# Tudo o que decide é injetável (a prova troca); nada aqui gasta sem passar pelas cotas.
+# Tudo o que decide é injetável (a prova troca); nada aqui gasta sem passar pelas cotas. QUEM CHAMA: o plantão do PC (central/plantao.py
+# estudo_sozinho, numa linha ao lado — o plantão nunca espera o estudo), com as funções de verdade (central/dono.py, a placa, as cotas).
 # Prova: work/stella/provas/prova_ciclo.py
 import os, time, datetime
 sys.path.insert(0, casa.cerebro()); import cotas, estudo
@@ -53,5 +54,6 @@ def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, p
     liberado = s.get('pode', 0) > 0
     if dono_ocupado() or placa_ocupada(): feito['estudo'] = 'esperando: o dono ou a placa estão ocupados'; return feito
     if not hora_do_estudo(agora, liberado): feito['estudo'] = 'fora da hora do estudo (de dia, só com a sobra liberada)'; return feito
-    r = estudo.estuda(fazer or estudo.faz, agora, tudo=False, pc=pc, dono_chamou=dono_ocupado, rodadas=RODADAS)   # 3 · o estudo
+    r = estudo.estuda(fazer or estudo.faz, agora, tudo=False, pc=pc, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS,
+                      pagos=s.get('pode', 0))   # 3 · o estudo — o Claude só com a sobra que o dono liberou; de noite sem ela, só o grátis
     feito['estudo'] = r['fim']; return feito

@@ -346,7 +346,8 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
             ultimas = S.mensagens() or ultimas   # a conversa da mesa (a ata usa a última que conseguiu ler)
             for m in sorted((m for m in ultimas if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
                 visto = m['em']
-                hist = [x for x in S.mensagens() if x.get('em', '') < m['em']]
+                import dono; dono.falou(CX, 'mesa')   # o dono está trabalhando (o estudo sozinho espera) — escreva ele para quem for
+                hist =[x for x in S.mensagens() if x.get('em', '') < m['em']]
                 if not para_mim(m, hist): continue   # falou com outro da mesa: o Argus fica quieto
                 n = _numero(sala, max(n, getattr(S, 'inicio', 0)))   # o número vem depois das ordens passadas pela faxina
                 def tela(n=n, hist=hist):   # a tela DELE (onde as mãos tocam); sem o aparelho dele, a do celular do dono, como antes
