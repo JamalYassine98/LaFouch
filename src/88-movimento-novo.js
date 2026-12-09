@@ -208,7 +208,7 @@
     var H = window.innerHeight, px = 0,
       jn = [].slice.call(document.querySelectorAll('.ljJn:not(.ljSai)')).pop(),
       rep = cmdVisitado();   // na visita a um cômodo (a tela inteira), o pé da tela é o pé DELE: a conversa da casa fica onde a dele está
-    if (rep) px = parseFloat(rep.document.documentElement.style.getPropertyValue('--chao')) || 0;
+    if (rep) { var rn = rep.document.getElementById('mainnav'), rr = rn && rn.getBoundingClientRect(); px = rr && rr.height ? Math.max(0, H - rr.top) : 0; }   // a barra de abas dele, onde ela está na tela do dono (o teclado a cobriu = sem chão: a conversa senta no teclado)
     else if (jn) {
       // a janela descansa no pé da tela; mede-se pela distância ao pé DELA, para valer também enquanto ela sobe
       var jr = jn.getBoundingClientRect(), topo = null;

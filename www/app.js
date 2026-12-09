@@ -430,10 +430,14 @@
     Object.keys(CMD.por).forEach(function (s) {
       var f = CMD.por[s].f, v = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; })[0];
       f.classList.toggle('dentro', s === ab);
+      // visitado, o cômodo não pinta a própria conversa (o lugar dela fica): a que se vê e se usa é a da casa, por cima — nunca duas
+      try { CMD.por[s].w.document.documentElement.classList.toggle('visitado', s === ab); } catch (e) {}
       if (!v) { f.style.visibility = 'hidden'; return; }
       algum = true;
-      var r = v.getBoundingClientRect(), W = parseFloat(f.style.width), H = parseFloat(f.style.height), k = Math.min(r.width / W, r.height / H);
-      var x = r.left + (r.width - W * k) / 2, y = r.top + (r.height - H * k) / 2, q = v.closest('.saFila'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      // a câmera: inteiro dentro da vaga, em miniatura. A VISITA: a tela inteira na medida real, presa em cima — o teclado do dono cobre
+      // o pé dela (como cobre o do app), não a encolhe (v678: com o teclado aberto ela virava miniatura no meio da tela)
+      var r = v.getBoundingClientRect(), W = parseFloat(f.style.width), H = parseFloat(f.style.height), k = s === ab ? 1 : Math.min(r.width / W, r.height / H);
+      var x = s === ab ? 0 : r.left + (r.width - W * k) / 2, y = s === ab ? 0 : r.top + (r.height - H * k) / 2, q = v.closest('.saFila'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
       var L = Math.max(x, Q.left, 0), T = Math.max(y, Q.top, 0), R = Math.min(x + W * k, Q.right, innerWidth), B = Math.min(y + H * k, Q.bottom, innerHeight);
       if (R <= L || B <= T) { f.style.visibility = 'hidden'; return; }
       f.style.visibility = '';
@@ -2572,9 +2576,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 677;
+  var APP_BUILD = 678;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.80.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.80.3'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -22139,7 +22143,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var H = window.innerHeight, px = 0,
       jn = [].slice.call(document.querySelectorAll('.ljJn:not(.ljSai)')).pop(),
       rep = cmdVisitado();   // na visita a um cômodo (a tela inteira), o pé da tela é o pé DELE: a conversa da casa fica onde a dele está
-    if (rep) px = parseFloat(rep.document.documentElement.style.getPropertyValue('--chao')) || 0;
+    if (rep) { var rn = rep.document.getElementById('mainnav'), rr = rn && rn.getBoundingClientRect(); px = rr && rr.height ? Math.max(0, H - rr.top) : 0; }   // a barra de abas dele, onde ela está na tela do dono (o teclado a cobriu = sem chão: a conversa senta no teclado)
     else if (jn) {
       // a janela descansa no pé da tela; mede-se pela distância ao pé DELA, para valer também enquanto ela sobe
       var jr = jn.getBoundingClientRect(), topo = null;

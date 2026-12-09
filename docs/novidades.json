@@ -1,8 +1,7 @@
 {
- "nome": "5.80.2",
+ "nome": "5.80.3",
  "notas": [
-  "A réplica das sessões agora tem o tamanho inteiro da sua tela e a barra \"Chame pelo nome…\" no mesmo lugar.",
-  "Na visita à câmera a réplica aparece em tela cheia."
+  "Conserto da visita à câmera: uma barra de conversa só, e a tela não encolhe mais quando o teclado abre."
  ],
- "build": 677
+ "build": 678
 }

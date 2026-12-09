@@ -205,10 +205,14 @@
     Object.keys(CMD.por).forEach(function (s) {
       var f = CMD.por[s].f, v = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; })[0];
       f.classList.toggle('dentro', s === ab);
+      // visitado, o cômodo não pinta a própria conversa (o lugar dela fica): a que se vê e se usa é a da casa, por cima — nunca duas
+      try { CMD.por[s].w.document.documentElement.classList.toggle('visitado', s === ab); } catch (e) {}
       if (!v) { f.style.visibility = 'hidden'; return; }
       algum = true;
-      var r = v.getBoundingClientRect(), W = parseFloat(f.style.width), H = parseFloat(f.style.height), k = Math.min(r.width / W, r.height / H);
-      var x = r.left + (r.width - W * k) / 2, y = r.top + (r.height - H * k) / 2, q = v.closest('.saFila'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      // a câmera: inteiro dentro da vaga, em miniatura. A VISITA: a tela inteira na medida real, presa em cima — o teclado do dono cobre
+      // o pé dela (como cobre o do app), não a encolhe (v678: com o teclado aberto ela virava miniatura no meio da tela)
+      var r = v.getBoundingClientRect(), W = parseFloat(f.style.width), H = parseFloat(f.style.height), k = s === ab ? 1 : Math.min(r.width / W, r.height / H);
+      var x = s === ab ? 0 : r.left + (r.width - W * k) / 2, y = s === ab ? 0 : r.top + (r.height - H * k) / 2, q = v.closest('.saFila'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
       var L = Math.max(x, Q.left, 0), T = Math.max(y, Q.top, 0), R = Math.min(x + W * k, Q.right, innerWidth), B = Math.min(y + H * k, Q.bottom, innerHeight);
       if (R <= L || B <= T) { f.style.visibility = 'hidden'; return; }
       f.style.visibility = '';
