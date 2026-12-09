@@ -216,7 +216,9 @@ def instrucao(p):
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'
             'dispatches -f ref=<ramo>). NUNCA o OFICIAL (promover-app, publicar-nuvem, Hosting oficial, APK), push forçado, chaves, firebase '
             'nem gcloud direto — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
-            'tools/status.py (a sessão da nuvem cuida do status). No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
+            'tools/status.py (a sessão da nuvem cuida do status). NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
+            'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
+            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). Faça commits no caminho. No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
             '(arquivos), as provas que rodou e o resultado de cada uma, e o que precisa da sessão ou do dono.'
             % (p['papel'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa'], ramo(p)))
 
