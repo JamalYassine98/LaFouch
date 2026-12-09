@@ -204,7 +204,7 @@ def resultado(raiz, p):
 def modelo(p):
     if p.get('modelo'): return p['modelo']
     sys.path.insert(0, casa.cerebro()); import escada
-    return escada.modelo_sessao(p['tarefa'])[0]
+    return escada.modelo_argus(p['tarefa'])[0]   # o Argus decide pela escada (dono 09/12 08:58); sem cérebro, a lista de palavras
 
 
 # A MEMÓRIA COMPARTILHADA, SÓ O PEDAÇO (dono na mesa 09/12 08:27–08:29: "por que todo chamado as sessões precisam ficar relendo TODA

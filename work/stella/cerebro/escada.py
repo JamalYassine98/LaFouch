@@ -425,6 +425,28 @@ def modelo_sessao(pedido):
     return MODELO_SESSAO[p], p
 
 
+# O ARGUS DECIDE O MODELO DE CADA SESSÃO (dono na mesa 09/12 08:58: "uma ESCADA INTELIGENTE, que o ARGUS decide como vocês devem usar
+# automaticamente"): não é a lista de palavras — o próprio cérebro avalia o pedido (Groq + PC de graça; discordam ou sem certeza, o Haiku
+# desempata) e escolhe o modelo mais barato que dá conta. Sem cérebro (fora do ar), vale a lista de palavras (modelo_sessao) de reserva.
+ESCOLHE_MODELO = ('Você é o Argus, o robô da Stella. Escolha o modelo do Claude que uma sessão vai usar para fazer o PEDIDO abaixo, gastando o '
+                  'MÍNIMO que ainda faz bem feito: "haiku" = conversa, consulta, contar, listar, resumir, conferir; "sonnet" = investigar, '
+                  'comparar, achar a causa, propor ideias, esboçar; "opus" = programar (mudar código de verdade) ou lógica muito pesada. '
+                  'Proibições do pedido ("não mude", "nunca escreva") NÃO são o trabalho. Responda SÓ o JSON {"modelo": "haiku|sonnet|opus", '
+                  '"certeza": 0 a 1}.\n\nPEDIDO:\n')
+
+
+def modelo_argus(pedido, soma_=None):
+    """o modelo do `claude -p` decidido pelo Argus (a escada) → (haiku|sonnet|opus, de onde veio)."""
+    ok = lambda j: str(j.get('modelo', '')).lower() in ('haiku', 'sonnet', 'opus') and float(j.get('certeza', 1)) >= 0.6
+    try:
+        r = (soma_ or soma)(ESCOLHE_MODELO + str(pedido or '')[:6000], aceita=ok, prazo=40, compara=lambda a, b: str(a.get('modelo')).lower() == str(b.get('modelo')).lower(),
+                            cima=('Haiku',), peso='simples')
+        j = r.get('resposta') or {}
+        if ok(j): return j['modelo'].lower(), 'argus:' + str(r.get('degrau'))
+    except Exception: pass
+    return modelo_sessao(pedido)[0], 'regra'
+
+
 def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus'), peso=None, claude_decide=False):
     """claude_decide (dono na mesa 09/12 08:32: "quero que o Argus pense no degrau Haiku"; 08:26: "o Groq + PC para REFORÇAR"): com
     créditos, o Claude sempre decide — a partir do Haiku, pela rota — e os de baixo viram o rascunho dele; sem créditos, como antes."""

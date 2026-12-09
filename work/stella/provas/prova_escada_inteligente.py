@@ -87,4 +87,11 @@ M2 = [escada.modelo_sessao(t)[0] for t in ('Implemente o item 141', 'Leia docs/A
 caso('o imperativo também (achado do PC): Implemente = opus · Leia = haiku · Corrija = opus · Liste = haiku', M2 == ['opus', 'haiku', 'opus', 'haiku'], M2)
 M3 = [escada.modelo_sessao(t)[0] for t in ('Responda o dono na mesa (NUNCA a escreva na conversa)', 'Ache o fato e NÃO mude nada no projeto', 'Conserte o botão, sem mudar o resto')]
 caso('a proibição não é o pedido (PC 09/12): "NUNCA a escreva" e "NÃO mude nada" não sobem ao opus · "Conserte…, sem mudar" = opus', M3[0] != 'opus' and M3[1] != 'opus' and M3[2] == 'opus', M3)
+# 10 · o ARGUS decide o modelo de cada sessão (dono 09/12 08:58): a escada avalia o pedido; sem cérebro, a lista de palavras de reserva
+roda(Groq={'modelo': 'sonnet', 'certeza': 0.9}, PC={'modelo': 'sonnet', 'certeza': 0.9}, Haiku={'modelo': 'opus', 'certeza': 0.9})
+MA = escada.modelo_argus('Ache a causa de a mesa recusar as sessões; NÃO mude nada')
+def _caiu(*a, **k): raise RuntimeError('fora do ar')
+MB = escada.modelo_argus('Implemente o item 141', soma_=_caiu)
+caso('o Argus escolhe o modelo pela escada (Groq+PC concordaram: sonnet) e, sem cérebro, vale a lista de palavras (implementar = opus)',
+     MA == ('sonnet', 'argus:Groq+PC') and MB == ('opus', 'regra'), (MA, MB))
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
