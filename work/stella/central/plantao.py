@@ -86,6 +86,11 @@ def prepara(commit):
 LEITURA = ('docs/status', 'docs/APP-MAPA.md', 'docs/MEMORIA-PROJETO.md', 'docs/FALTA-APROVAR-15-11.md', 'CLAUDE.md')
 
 
+def recomeco(mudou, rodando):
+    """o código do plantão mudou no main: 'agora' (recomeça), 'espera' (há trabalho do olho–PC rodando — nunca no meio) ou None."""
+    return None if not mudou else ('espera' if rodando else 'agora')
+
+
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
@@ -101,7 +106,12 @@ def atualiza_argus():
         # porque o docs/ do PC nunca era atualizado): o andamento das sessões, o mapa e a memória — só leitura, ninguém escreve aqui
         git('checkout', '-q', 'origin/main', '--', *LEITURA)
     ferramentas()
-    if [open(f, 'rb').read() for f in meus] != antes and __name__ == '__main__' and sys.argv[1:] != ['uma']:
+    # NUNCA no meio de um trabalho do olho–PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
+    # do PC religou no meio do trabalho"): com trabalho rodando, o código novo espera; o recomeço vem na 1ª volta sem ninguém trabalhando
+    mudou = [open(f, 'rb').read() for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
+    atualiza_argus.pendente = recomeco(mudou, T._RODANDO) == 'espera'
+    if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho em curso terminar', flush=True); return
+    if mudou and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
         os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])
 

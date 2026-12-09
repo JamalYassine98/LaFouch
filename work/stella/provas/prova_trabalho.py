@@ -131,4 +131,12 @@ caso('…e isso não marca o plano como cheio (o próximo tenta o plano)', not T
 T.teto_hoje = _tt
 caso('o teto do dia = o que sobra ÷ os dias até o dia 11 (hoje 08/12 com 100 = 25; dia 12 = 0)', abs(T.teto_hoje(time.mktime(time.strptime('2026-12-08 18:00', '%Y-%m-%d %H:%M'))) - (100 - 0.01) / 4) < 0.01 and T.teto_hoje(time.mktime(time.strptime('2026-12-12 08:00', '%Y-%m-%d %H:%M'))) == 0)
 for pid in list(T._RODANDO): T.para(pid)
-print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
+print('\n'.join(casos)); # 09/12: o recomeço do plantão (código novo no main) NUNCA no meio de um trabalho — app-1209-023728 morreu assim
+import importlib.util as _u
+_sp = _u.spec_from_file_location('_pl_src', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'central', 'plantao.py'))
+_src = open(_sp.origin, encoding='utf-8').read(); _ns = {}
+exec(compile(_src[_src.index('def recomeco('):_src.index('def atualiza_argus(')], 'recomeco', 'exec'), _ns)
+caso('código novo do plantão com trabalho rodando = ESPERA (nunca mata o trabalho)', _ns['recomeco'](True, {'app-1': {}}) == 'espera')
+caso('código novo sem ninguém trabalhando = recomeça agora', _ns['recomeco'](True, {}) == 'agora')
+caso('código igual = nada', _ns['recomeco'](False, {'x': 1}) is None)
+print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
