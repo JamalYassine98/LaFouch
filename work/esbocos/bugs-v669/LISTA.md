@@ -9,3 +9,12 @@ Cada bug: o que o dono viu (palavras dele) · a foto · a causa (quando achada) 
    agora: dentro do Argus. Estado: anotado; esperando o print do dono.
 2. **A foto do cômodo não desenha o globo nem os rostos dos robôs** (a minha foto, 05:24) — o dono disse "excelente" ao ver; a conferir
    se ele vê os rostos no cômodo. Estado: anotado.
+3. **A MESMA FALA DUAS VEZES, COBRINDO A TELA** (print do dono 03:21, 03-visita-mensagem-dupla.jpg — ele visitando o meu cômodo, "‹ Stella"):
+   a minha fala aparece no balão em cima ("Claude · ESBOCO · agora") E no painel de baixo ("Esboço"), e os dois cobrem a tela visitada.
+   Regra aprovada (chat único): UM lugar só para a fala — do ponteiro/olho quando ele está na tela. Estado: anotado.
+4. **EU ERREI ONDE EU ESTAVA**: disse ao dono que o meu cômodo estava na Stella; o print dele mostra o meu cômodo no INÍCIO (o meu olho
+   em cima da busca). O "tela" das respostas da sala é a tela DO DONO, não a do cômodo — a sessão não tem como saber onde o PRÓPRIO
+   cômodo está. Conserto: a resposta leva também a tela do cômodo. Estado: anotado.
+5. **O MESMO AMBIENTE** (dono 05:29: "precisamos estar no mesmo cômodo e no mesmo ambiente; a única diferença é que seus cliques não me
+   puxam a menos que eu solicite"; 05:28: "se eu entro na Stella eu não encontro você, só te vejo pela câmera"): quem está na mesma tela
+   que o dono aparece NA tela dele (o olho), sem câmera. Estado: a desenhar.
