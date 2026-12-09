@@ -8,3 +8,10 @@
 4. (09/12, respostas B e D) NADA muda na nuvem: `foto` continua subindo em salas/{c}/fotos/{ordem}.jpg (JPEG < 400 KB, a regra de hoje);
    as ordens novas `ponto`, `desfaz`, `refaz` e o campo `aparelho` (foto {aparelho:true}) cabem na regra das ordens (faz ≤ 20, até 7
    campos); as respostas não ganham campo. O desfaz chega à nuvem de teste como uma sincronização comum (uma mudança nova).
+5. (09/12, a ordem `diagnostico` — o gravador de bordo, partes 2 e 4) **PRECISA da NUVEM**: a resposta ganha UM campo, `diagnostico`
+   (texto: o pacote do gravador em JSON, ≤ 30.000 letras — o mesmo texto do `registro` de relatorios/). Na regra de
+   salas/{c}/respostas/{n} (firestore.teste.rules ~l. 370): `hasOnly([... 'ms', 'diagnostico'])` e
+   `(!('diagnostico' in request.resource.data) || (request.resource.data.diagnostico is string && request.resource.data.diagnostico.size() <= 30000))`.
+   Sem isso, a resposta da ordem é recusada pela regra (a sessão fica "sem resposta"). Leitura: a de hoje (cada sessão lê só as suas).
+   A ordem em si cabe (`faz` ≤ 20, sem campo novo). Nada muda em relatorios/ (o erro grave já ia; agora vai LIMPO — mensagem e pilha
+   sem dado de cliente, número, e-mail nem texto entre aspas; o endereço sem o nome do documento).

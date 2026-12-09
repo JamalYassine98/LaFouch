@@ -920,7 +920,7 @@ new file mode 100644
 +  // ===== OS CÔMODOS (Fila 144 · A REUNIÃO NOVA, aprovada pelo dono 08/12 23:1x — work/esbocos/reuniao-nova/ESBOCO.md) =====
 +  // "Trabalhar sem puxar o dono": NENHUMA ordem de sessão mexe na tela do DONO. Cada sessão da mesa ganha o SEU CÔMODO = o MESMO app
 +  // (o mesmo index.html, a mesma origem = os mesmos dados) aberto escondido dentro do app do dono, um por sessão; as ordens dela (aba,
-+  // view, toca, rola, digita, coleta) são cumpridas LÁ, pelo mesmo TV_FAZ, com o ponteiro dela lá dentro (teste-ao-vivo.js, tvCumpre).
++  // view, toca, rola, digita, coleta, diagnostico) são cumpridas LÁ, pelo mesmo TV_FAZ, com o ponteiro dela lá dentro (teste-ao-vivo.js, tvCumpre).
 +  // A tela do dono só muda pelo dedo dele. A CÂMERA de cada sessão (o cartão do olho: o escritório do Argus e a mesa da sala de reunião)
 +  // é o próprio cômodo em miniatura, ao vivo; tocar = a VISITA (o cômodo cresce para a tela inteira; o "‹" da navegação diz de onde o
 +  // dono veio e o devolve lá). Só a ordem "chama" chega ao dono — e nem ela mexe na tela: vira o aviso do topo (Ir › = a visita).
@@ -1227,6 +1227,130 @@ diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
      c.addEventListener('click', function (e) {   // o Copiar de cada bloco (um ouvinte só para a conversa inteira)
        var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
        e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
+diff --git a/src/nucleo/relatorio.js b/src/nucleo/relatorio.js
+--- a/src/nucleo/relatorio.js
++++ b/src/nucleo/relatorio.js
+@@ -9,7 +9,9 @@
+   // ERRO GRAVE (o app quebrou · travada > 2 s · sincronização presa) → o pacote vai SOZINHO para relatorios/ da nuvem de TESTE
+   // (CANAL.diagnostico — o oficial também, com a conta anônima técnica; nunca a nuvem da loja). No máximo 20 por hora por aparelho
+   // (id <uid>_<hora>_<0-19>); o mesmo caso repetido na hora só SOMA (vezes + 1 no documento que já foi), não reenvia.
+-  // Quem lê: o Argus (os casos na Central Stella) e as sessões (`python3 tools/relatorios.py`). #semgrav = o app sem o gravador
++  // Quem lê: o Argus (os casos na Central Stella) e as sessões (`python3 tools/relatorios.py`). PEDIDO (parte 2, dono 08/12: "a
++  // ferramenta da Stella → Argus + sessões"): na mesa, a ordem 'diagnostico' devolve, na resposta, o pacote do CÔMODO de quem pediu
++  // (cada cômodo tem o seu gravador); `tools/relatorios.py pacote <arquivo>` o lê. #semgrav = o app sem o gravador
+   // (o Argus mede o peso com e sem: passou de 1%, não publica).
+   // UM lugar só para "o que deu errado com a nuvem de teste" (regra 17: estados honestos): sem rede de verdade × a nuvem recusou.
+   // relResposta: a resposta da nuvem → o JSON, ou um erro com .recusa = { codigo: 400, motivo: 'ADMIN_ONLY_OPERATION' }
+@@ -47,6 +49,9 @@
+   }
+   // a sincronização conta o que fez a cada ciclo (src/97-sync.js) — o gravador decide sozinho quando ela está PRESA
+   var gravSync = function () {};
++  // o PACOTE dos últimos minutos, pedido (parte 2 do gravador: a ordem 'diagnostico' da mesa, src/nucleo/teste-ao-vivo.js) — o
++  // mesmo pacote que vai sozinho com o erro grave. Sem o gravador (#semgrav) não há pacote: quem pede ouve o porquê
++  var relPacote = function () { throw new Error('o gravador está desligado neste app (#semgrav)'); };
+   function relLiga() {
+     if (/semgrav/.test(location.hash)) return;
+     var ANEL = [], JANELA = 5 * 60000, MAX = 300;
+@@ -55,13 +60,50 @@
+     var corta = function (t, n) { t = String(t == null ? '' : t); return t.length > n ? t.slice(0, n) : t; };
+     var le = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+     var guarda = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+-    // o anel: cada coisa com a hora; sai o que passou da janela e o mais velho quando enche
++    // o anel: cada coisa com a hora; sai o que passou da janela. Cheio, sai primeiro o ROTINEIRO (o pedido que deu certo, os quadros/s,
++    // a sincronização ok) — o app pede o câmbio às dezenas num segundo, e o mais velho de tudo era o ERRO que o pacote existe para levar
++    function rotina(o) { return o.k === 'qps' || (o.k === 'rede' && typeof o.r === 'number' && o.r < 400) || (o.k === 'sync' && o.e === 'ok'); }
++    function solta(a, n) {   // tira n do anel a: os rotineiros mais velhos primeiro; sem eles, os mais velhos
++      for (var i = 0; i < a.length && n > 0;) { if (rotina(a[i])) { a.splice(i, 1); n--; } else i++; }
++      if (n > 0) a.splice(0, n);
++    }
+     function grava(k, o) {
+       o = o || {}; o.t = Date.now(); o.k = k; ANEL.push(o);
+-      while (ANEL.length > MAX || (ANEL.length && o.t - ANEL[0].t > JANELA)) ANEL.shift();
+-    }
+-    // o endereço sem a consulta (?key=…, tokens) e curto
+-    function endereco(u) { u = String(u || ''); var q = u.indexOf('?'); return corta((q >= 0 ? u.slice(0, q) + '?…' : u).replace(/^https?:\/\//, ''), 90); }
++      while (ANEL.length && o.t - ANEL[0].t > JANELA) ANEL.shift();
++      if (ANEL.length > MAX) solta(ANEL, ANEL.length - MAX);
++    }
++    // o endereço sem a consulta (?key=…, tokens) e curto. Diz QUAL coleção, nunca QUAL documento: depois de /documents/ os nomes
++    // dos documentos (o uid, o código da sala — a chave dela —, o id do cliente) viram "…"; fora dali, o pedaço que é um número
++    // comprido ou um id longo também
++    function endereco(u) {
++      u = String(u || ''); var q = u.indexOf('?'), c = (q >= 0 ? u.slice(0, q) : u).replace(/^https?:\/\//, '').split('/'), d = c.indexOf('documents');
++      c = c.map(function (x, i) { return (d >= 0 && i > d && (i - d) % 2 === 0) || /\d{5,}/.test(x) || x.length > 24 ? '…' : x; });
++      return corta(c.join('/') + (q >= 0 ? '?…' : ''), 90);
++    }
++    // A PRIVACIDADE NA SAÍDA (parte 1: "nada de clientes, valores, textos digitados, senhas, chaves ou tokens — só o técnico"), UM
++    // lugar só para tudo o que sai do aparelho (o pacote e o erro grave): o texto livre que o app escreve (a mensagem do erro, o
++    // console, a frase da sincronização) passa por aqui. Sai: (1) toda palavra que existe nos DADOS da loja (clientes, peças, notas,
++    // as chaves da nuvem — os dados guardados, PERSIST) ou num campo da tela agora (o digitado); (2) todo número (valor, telefone,
++    // documento — o mesmo "#" com que o Argus junta os casos, motor/casos.py); (3) o e-mail; (4) o texto entre aspas que não é um nome
++    // técnico (uma frase; também a que o corte deixou sem a aspa de fechar). A PILHA é técnica (arquivo:linha:coluna) — só a linha da mensagem dela passa pela limpeza.
++    var PALAVRA = /[\p{L}\p{N}][\p{L}\p{N}_@.+-]*/gu;
++    function segredos() {
++      var s = new Set(), vai = function (v, n) {
++        if (n > 6 || v == null) return;
++        if (typeof v === 'string') { if (v.length <= 400 && v.indexOf('data:') !== 0) (v.match(PALAVRA) || []).forEach(function (w) { if (w.length >= 3) s.add(w.toLowerCase()); }); }
++        else if (typeof v === 'object') Object.keys(v).forEach(function (k) { if (k !== 'fotos') vai(v[k], n + 1); });
++      };
++      try { (typeof PERSIST !== 'undefined' ? PERSIST : []).forEach(function (k) { if (k !== 'fotos') vai(S[k], 0); }); } catch (e) {}
++      [].forEach.call(document.querySelectorAll('input,textarea'), function (e) { if (e.type !== 'checkbox' && e.type !== 'radio') vai(e.value, 0); });
++      return s;
++    }
++    function limpa(t, sg) {
++      return String(t == null ? '' : t)
++        .replace(/(["'“«])([^"'”»]{1,200})(["'”»]|$)/g, function (x, a, m, b) { return /^[A-Za-z_$][\w$.]{0,40}$/.test(m) ? x : a + '…' + b; })
++        .replace(PALAVRA, function (w) { return /@/.test(w) ? '…@…' : /\d/.test(w) ? '#' : sg.has(w.toLowerCase()) ? '…' : w; });
++    }
++    // a pilha: as linhas da mensagem (não as do "em arquivo:linha") passam pela limpeza
++    function limpaPilha(p, sg) { return String(p || '').split('\n').map(function (l) { return /^\s*at |@\S*:\d+:\d+/.test(l) ? l : limpa(l, sg); }).join('\n'); }
+     // ---- o caminho: QUAL botão (data-act; nunca o texto) e cada tela aberta (o setView marca <html data-view>)
+     document.addEventListener('click', function (e) {
+       var a = e.target && e.target.closest && e.target.closest('[data-act],button,a');
+@@ -119,7 +161,7 @@
+     gravSync = function (info, desceu, subiu) {
+       grava('sync', { e: info.estado, d: desceu || 0, s: subiu || 0, f: info.pend || 0, m: corta(info.msg, 60) });
+       if (info.estado === 'erro' && info.pend > 0) R.syncRuim++; else if (info.estado === 'ok') { R.syncRuim = 0; R.syncAvisou = false; }
+-      if (R.syncRuim >= 5 && !R.syncAvisou) { R.syncAvisou = true; envia('sync', 'sincronização presa: ' + info.pend + ' na fila · ' + corta(info.msg, 80), ''); }
++      if (R.syncRuim >= 5 && !R.syncAvisou) { R.syncAvisou = true; envia('sync', 'sincronização presa: ' + info.pend + ' na fila · ' + limpa(corta(info.msg, 80), segredos()), ''); }
+     };
+     // ---- erros: tudo vai ao anel; o que quebra o app vai também para a nuvem
+     var CE = console.error;
+@@ -139,13 +181,20 @@
+     try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var v = function () { R.bat = !b.charging && b.level < 0.15; }; v(); b.addEventListener('levelchange', v); b.addEventListener('chargingchange', v); }).catch(function () {}); } catch (e) {}
+     function aparelho() {
+       var c = navigator.connection || {};
+-      return { v: APP_BUILD, canal: CANAL.diagnostico.canal, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
+-    }
+-    // o pacote dos últimos minutos: o aparelho + o anel (cortando do mais velho até caber)
++      // comodo = de qual cômodo da mesa é este gravador (cada cômodo é o app inteiro, com o SEU anel: o pacote de um nunca traz o do outro)
++      return { v: APP_BUILD, canal: CANAL.diagnostico.canal, comodo: CANAL.comodo || '', mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
++    }
++    // o pacote dos últimos minutos: o aparelho + o anel limpo (a privacidade na saída), cortando até caber (o rotineiro sai primeiro)
+     function pacote() {
+-      var a = ANEL.slice(), txt;
+-      for (;;) { txt = JSON.stringify({ aparelho: aparelho(), agora: Date.now(), anel: a }); if (txt.length <= 30000 || !a.length) return txt; a = a.slice(Math.ceil(a.length / 10)); }
+-    }
++      var sg = segredos(), a = ANEL.map(function (o) {
++        var x = Object.assign({}, o);
++        if (x.m) x.m = limpa(x.m, sg);
++        if (x.p) x.p = limpaPilha(x.p, sg);
++        return x;
++      }), txt;
++      for (;;) { txt = JSON.stringify({ aparelho: aparelho(), agora: Date.now(), anel: a }); if (txt.length <= 30000 || !a.length) return txt; solta(a, Math.ceil(a.length / 10)); }
++    }
++    relPacote = pacote;
+     // até 20 por hora (o número 0–19 do id, contado no aparelho)
+     function vaga(uid, h) {
+       var c = le('lf_rel_hora') || {};
+@@ -162,6 +211,7 @@
+     }
+     // o CASO = o tipo + a mensagem + o começo da pilha: o mesmo caso na mesma hora só SOMA (vezes + 1 no documento que já foi)
+     function envia(tipo, erro, pilha) {
++      if (tipo === 'erro') { var sg = segredos(); erro = limpa(erro, sg); pilha = limpaPilha(pilha, sg); }   // a privacidade na saída (a travada é só técnica)
+       var msg = corta(erro || 'erro sem mensagem', 500), h = Math.floor(Date.now() / 3600000);
+       var chave = tipo + '|' + msg + '|' + String(pilha || '').split('\n').slice(0, 2).join(' ');
+       if (R.casos.h !== h) R.casos = { h: h };
 diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
 --- a/src/nucleo/teste-ao-vivo.js
 +++ b/src/nucleo/teste-ao-vivo.js
@@ -1264,12 +1388,17 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
    function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
    var TV_FAZ = {
      // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
-@@ -191,13 +190,20 @@
+@@ -191,13 +190,25 @@
      },
      espera: function (o) { return new Promise(function (r) { setTimeout(r, Math.min(10000, Math.max(0, +o.ms || 0))); }); },
      coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; },
 -    // a foto da tela: o plugin nativo LfFoto (android-extra/LfFotoPlugin.java, PixelCopy, JPEG < 400 KB) → Storage de teste
 -    // salas/{código}/fotos/{n}.jpg (a regra só aceita o aparelho dono da sala, viva, image/jpeg); a resposta leva o caminho
++    // O DIAGNÓSTICO (o gravador de bordo, parte 2 — dono 08/12: "a ferramenta da Stella → Argus + sessões"): o pacote dos últimos
++    // minutos do gravador (src/nucleo/relatorio.js: erros com a pilha, travadas, rede sem chaves, sincronização, o caminho, o
++    // aparelho), já limpo (a privacidade da parte 1). Cumprida no CÔMODO de quem pediu, como as ordens de tela: o pacote é o do
++    // gravador de lá — nunca o da casa do dono nem o de outra sessão. O mesmo texto que o erro grave leva sozinho (relatorios/)
++    diagnostico: function () { return { diagnostico: relPacote() }; },
 +    // a FOTO (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): a do CÔMODO da sessão, tirada por ele mesmo (comodos.js,
 +    // cmdRetrata) — a tela do senhor nem fica sabendo. {aparelho: true} = a do aparelho (o plugin nativo LfFoto, android-extra/
 +    // LfFotoPlugin.java, PixelCopy): o que o senhor vê, só com ele no cômodo da sessão (a visita) — a conferência de que as duas batem.
@@ -1290,7 +1419,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
          var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
          // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
          // (o mesmo jeito do Argus no PC, work/stella/robos/argus/motor/aovivo.py, já provado na nuvem de teste)
-@@ -209,10 +215,22 @@
+@@ -209,13 +220,25 @@
          }).then(relResposta).then(function () { return { foto: cam }; });
        });
      },
@@ -1313,8 +1442,12 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
 +    if (f && cmdLiga() && !TV_NA_CASA[o.faz]) return cmdFaz(o).catch(function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200), tela: cmdTela(o.sessao), ms: Date.now() - t0 }; });
      if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
      var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
-     return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
-@@ -240,9 +258,8 @@
+-    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
++    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}); },
+       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
+       .then(function (res) { return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });
+   }
+@@ -240,9 +263,8 @@
        if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
        // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
        var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
@@ -1326,7 +1459,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
        if (est === 'esperando') return;
        if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
        if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
-@@ -256,8 +273,7 @@
+@@ -256,8 +278,7 @@
            vai = vai.then(function () {
              if (cod !== TV.codigo || TV.estado !== 'testando') return;
              var feitas = Object.keys(tvLido).length;
@@ -1336,7 +1469,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
              return tvCumpre(o).then(function (res) {
                var fim = res.fim; delete res.fim; tvLido[o.id] = 1; res.id = o.id;
                return tvResponde(res).then(function () {
-@@ -273,78 +289,16 @@
+@@ -273,78 +294,16 @@
        if (cod === TV.codigo && e && e.recusa && e.recusa.codigo === 403) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); }
      }).then(function () { tvOcupado = false; });
    }
@@ -1418,7 +1551,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
      }).catch(function () {});
    }
    function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
-@@ -380,31 +334,8 @@
+@@ -380,31 +339,8 @@
      ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado')) tvNovaSala(); tvJanela(); };
      ACT.tvNovo = function () { tvNovaSala(); };
      // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
@@ -1451,7 +1584,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
        sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
      // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
      // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
-@@ -415,5 +346,5 @@
+@@ -415,5 +351,5 @@
        else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
      };
      ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está

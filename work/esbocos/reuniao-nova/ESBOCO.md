@@ -142,3 +142,31 @@ exemplo esse aviso vai e volta a cada poucos segundos — "subiu"/"voltou" —; 
 ### Falta ver no celular do senhor (nada disto foi visto no aparelho)
 A memória com 3–4 cômodos · a foto do cômodo × a foto do aparelho (fiel?) e o tempo dela · ponto → desfaz → refaz com a sincronização
 LIGADA (a nuvem de teste acompanha o desfaz; o outro aparelho do Teste segue) · o cômodo sem pedir biometria/push.
+
+## A ORDEM `diagnostico` (ESBOCO no PC, 09/12) — o GRAVADOR DE BORDO (aprovado 06/12, partes 2 e 4) dentro do montável da Fila 144
+Dono 08/12: "essa vai ser a ferramenta da Stella → Argus + sessões, é o que vai facilitar vocês a terem todos os detalhes e debugs
+necessários para solucionar de forma limpa". Sem tela nova (não muda nada que o dono vê). `mudanca.patch` refeito (25 arquivos, a mesma
+base 0047d68df; entra `src/nucleo/relatorio.js`).
+- **A ordem** (vocabulário fechado, `teste-ao-vivo.js` TV_FAZ.diagnostico): `{faz:'diagnostico'}` → a resposta da sala traz
+  `diagnostico` = o pacote dos últimos 5 minutos do gravador (o mesmo texto que o erro grave leva sozinho a relatorios/): o aparelho
+  (versão, canal, **de qual cômodo**, memória, internet, bateria, tela), os erros com a PILHA, as travadas, a rede, a sincronização e o
+  caminho (telas e QUAL botão). Cumprida no CÔMODO de quem pediu, como as ordens de tela (não está em TV_NA_CASA): cada cômodo é o app
+  inteiro com o SEU gravador — o pacote de um nunca traz o do outro, nem o da casa do dono. Um lugar só: `relPacote` (relatorio.js).
+- **A privacidade na saída** (parte 1, um lugar só para TUDO o que sai do aparelho — o pacote e o erro grave): o texto livre (mensagem
+  do erro, console, frase da sincronização) perde toda palavra que existe nos DADOS da loja (PERSIST: clientes, peças, notas, as chaves)
+  ou num campo da tela agora (o digitado), todo número (o "#" com que o Argus já junta os casos), o e-mail e o texto entre aspas que não é
+  nome técnico; a pilha guarda as linhas "em arquivo:linha:coluna". O endereço da rede diz QUAL coleção, nunca QUAL documento (o uid, o
+  código da sala — a chave dela — viram "…"). CAUSA achada: hoje (v668) a mensagem do erro ia crua à nuvem (com o que o app pusesse nela).
+- **CAUSA achada pela prova**: o anel enchia de pedidos de câmbio (≈200 num segundo, no cômodo) e o corte "do mais velho" derrubava os
+  ERROS — o pacote chegava sem o erro. Agora, cheio, sai primeiro o ROTINEIRO (pedido que deu certo, quadros/s, sincronização ok).
+  (Achado à parte para a APP: cada cômodo repete os pedidos do câmbio — 3 cômodos = 3× a rede; o relógio do app roda em cada um.)
+- **As sessões**: `ao_vivo.py <código> --sessao <SESSÃO>` com `{"faz":"diagnostico"}` guarda o pacote em work/relatorios/ (fora do
+  repositório) e o mostra legível; `python3 tools/relatorios.py pacote <arquivo>` lê qualquer pacote (a resposta, um relatório de
+  relatorios/, o pacote puro). Contagem: relatorio.js 190→240.
+- **PROVA (12e)** `work/stella/provas/prova_diagnostico.py`: **19/19** no simulador (só filtro) — o erro provocado no cômodo da ESBOCO
+  (um botão que quebra, tocado por ordem) está no pacote com a pilha (provaSalvarVenda, arquivo:linha:coluna), mais a promessa recusada e
+  o console · o caminho e a rede (sem código da sala, sem chave) · NADA de cliente, cor da peça, valor, digitado, e-mail, telefone, frase,
+  chave ou código no pacote nem no erro grave que vai sozinho · o pacote da ESBOCO sem o do ARGUS e vice-versa, a casa sem nenhum · a
+  tela do dono parada · relatorios.py lê · o ao_vivo.py aceita. O pacote leva ~10 ms (2.013 vendas). prova_comodos continua 44/44.
+- **Precisa da NUVEM** (NUVEM.md item 5): o campo `diagnostico` na regra das respostas da sala — sem ele a resposta é recusada.
+- Não visto no celular do dono: tudo (simulador). No aparelho: pedir o diagnóstico de um cômodo e conferir o tamanho e o tempo.
