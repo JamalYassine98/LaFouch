@@ -8,11 +8,11 @@
  "comeco": "2026-12-09 04:07:25",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "parado",
  "conta": "api",
  "teto_hoje_usd": 32.94,
  "gasto_hoje_usd": 0.0,
- "fonte_chave": "none",
+ "fonte_chave": "ANTHROPIC_API_KEY",
  "plano": {
   "semana": 1,
   "cinco_horas": 0.09,
@@ -23,5 +23,12 @@
   "voltas": 1,
   "limite": true,
   "resumo": "You've hit your weekly limit · resets Dec 12, 2am (America/Asuncion)"
- }
+ },
+ "saiu": -9,
+ "fim": "2026-12-09 05:08:19",
+ "minutos": 60.2,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "motivo": "passou de 60 min"
 }
