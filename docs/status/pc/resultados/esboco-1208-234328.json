@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-08 23:43:28",
  "comeco": "2026-12-08 20:44:23",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.8,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.94,
+  "cinco_horas": 0.01,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 21:04:47",
+ "minutos": 20.2,
+ "resumo": "O montável da Fila 144 está ajustado com as quatro respostas do senhor e a prova passou 44/44 no simulador. Nada foi visto ainda no celular dele.\n\n- **A (o aviso \"venha ver\" fica até ele tocar):** confirmado, já era assim. A prova espera 5 s e o aviso continua lá.\n- **C (sai o vídeo do PC):** confirmado, já tinha saído do app. Falta tirar o lado do PC (`work/stella/central/video.py`) depois da implementação.\n- **B (cada cômodo tira a própria foto):** a ordem `foto` agora fotografa o cômodo da sessão sem mexer na tela do senhor (tela, rolagem e avisos iguais antes e depois). Sai fiel porque quem desenha é a própria WebView, com o mesmo CSS e as mesmas letras. No simulador, 98,3% dos pixels iguais à tela. Saem de fora a barra do Android e a pílula \"‹ Inventário\", que é dele. A foto do aparelho (`foto {aparelho:true}`) continua, mas só com ele dentro do cômodo: serve para conferir.\n- **D (o cômodo guarda de verdade):** só a casa (o app do senhor) escreve no aparelho e sincroniza. O cômodo leva a ela o que a ordem da sessão mudou.\n  - **Ponto · desfaz · refaz:** são ordens novas, sem tela nova. Cada sessão tem um ponto, guardado no aparelho, que continua lá mesmo se o app fechar.\n  - **O que entra no ponto:** a cópia de segurança do app (o localStorage, as listas grandes do IndexedDB e as fotos, exatas).\n  - **O que fica de fora:** as chaves deste aparelho (nuvem, sincronização, PIN), as preferências de tela e a foto original grande.\n  - **Com a nuvem de teste:** o desfaz não volta a sincronização no tempo; ele chega à nuvem como uma mudança nova, pelo caminho de sempre. A nuvem não precisa de nada (escrito na `NUVEM.md`).\n- **Causa achada no caminho:** o cômodo é o app inteiro e também roda o câmbio e os avisos. Se ele gravasse tudo, os dois brigariam: o aviso \"Margem da loja subiu/voltou\" ia e voltava. Por isso só a ordem leva dados à casa; o que muda sozinho no cômodo fica nele.\n\n**Provas:**\n- `prova_comodos.py`: 44/44 no simulador. Inclui a foto sem mexer na tela dele, e ponto → mudança → desfaz igual ao ponto, refaz igual ao depois, 3 vezes seguidas.\n- `fotos_montavel.py`: refeito, sem erros; a folha ganhou a cena 5, a foto que o cômodo tira de si.\n- Comparador: a única diferença nova é o número do sino (2 × 3) na visita. Medi: a casa também passou a 3 no mesmo instante, por causa do aviso do câmbio; não vem desta mudança.\n\n**Arquivos (commit 99a47958c, ramo `pc/esboco/esboco-1208-234328`):** `mudanca.patch` (agora 24 arquivos, ainda sobre a base 0047d68df), `ESBOCO.md`, `NUVEM.md`, `fotos_montavel.py`, `esboco_montavel.jpg`, `comparador.json`, `work/stella/provas/prova_comodos.py`.\n\n**Para a sessão ou o dono:**\n- **No celular do senhor:** medir a memória com 3–4 cômodos; comparar a foto do cômodo com a do aparelho e o tempo dela; fazer ponto → desfaz → refaz com a sincronização ligada; ver se o cômodo pede biometria ou notificação.\n- **Cuidado do desfaz:** ele volta tudo ao ponto, inclusive o que outra sessão mudou no meio.\n- **Base:** o `main` mudou o código do app depois da base 0047d68df; o patch não foi refeito sobre o código novo.\n- **Para a APP, à parte:** com os dados de exemplo, o aviso \"Margem da loja subiu/voltou\" vai e volta a cada poucos segundos.",
+ "voltas": 112,
+ "custo_usd": 5.8845106
 }
