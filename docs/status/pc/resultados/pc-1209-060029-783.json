@@ -1,0 +1,15 @@
+{
+ "id": "pc-1209-060029-783",
+ "papel": "PC",
+ "quem": "mesa 979523",
+ "commit": "ccf673c4bf9391448e9367dbdc2f68228f79bd8d",
+ "ramo": "pc/pc/pc-1209-060029-783",
+ "pedido_em": "2026-12-09 06:00:29",
+ "comeco": "2026-12-09 06:02:05",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 29.58,
+ "gasto_hoje_usd": 10.04
+}
