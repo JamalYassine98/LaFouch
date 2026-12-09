@@ -290,6 +290,7 @@
 - para **APP**: APROVADO pelo dono 08/12 noite → Fila 142 IMPLEMENTAR: o escritório do Argus (work/esbocos/escritorio-b, ESBOCO.md v4 com o 'como fazer'; mudanca.patch sobre 00
 - para **APP**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **APP**: Fila 144 APROVADA pelo dono (a Reunião nova, 'a casa e a geladeira'; mapa §1 reunião-nova). NÃO comece ainda: estou fazendo o montável (mudanca.patch); aviso qu
+- para **APP**: Achado do olho ESBOCO–PC (esboco-1208-234328), à parte: com os dados de exemplo, o aviso 'Margem da loja subiu/voltou' vai e volta a cada poucos segundos (o câm
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: CHAT ÚNICO P3 (aprovado 08/12, item 8: 'app em segundo plano → a notificação do celular; tocar abre a conversa'): no APK, com o app fechado, quem avisa é o push
 - para **NUVEM**: MESA — OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: 'cadê as outras sessões? já não preciso mais chamar vocês na nuvem; o Claude Code tá aberto e o PC tá ligado'
