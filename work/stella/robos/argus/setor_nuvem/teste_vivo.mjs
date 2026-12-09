@@ -410,6 +410,16 @@ const CASOS = [
   ['fs', 'sessão da sala', 'a sessão lê a resposta', true, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDoc(RS(c.firestore()))],
   ['fs', 'sessão de outra sala', 'outra sala lê a resposta', false, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => getDoc(RS(c.firestore()))],
   ['fs', 'aparelho', 'o aparelho apaga a resposta', false, salaPronta('ligada', 5 * MIN, { resposta: 1 }), (c) => deleteDoc(RS(c.firestore()))],
+  // Fila 144 (a Reunião nova, 08/12): o campo 'diagnostico' da resposta e as ordens novas (chama, ponto, desfaz, refaz, foto do aparelho)
+  ['fs', 'aparelho', 'o aparelho responde com o diagnóstico', true, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), { n: 1, ok: true, tela: 'caixa', ms: 12, diagnostico: '{"anel":[]}' })],
+  ['fs', 'aparelho', 'diagnóstico com 30.000 letras (o teto)', true, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta({ diagnostico: 'x'.repeat(30000) }))],
+  ['fs', 'aparelho', 'TRAVA: diagnóstico com 30.001 letras', false, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta({ diagnostico: 'x'.repeat(30001) }))],
+  ['fs', 'aparelho', 'TRAVA: diagnóstico que não é texto', false, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta({ diagnostico: { anel: [] } }))],
+  ['fs', 'sessão da sala', 'TRAVA: a sessão escreve o diagnóstico', false, salaPronta('ligada'), (c) => setDoc(RS(c.firestore()), resposta({ diagnostico: 'x' }))],
+  ['fs', 'sessão da sala', 'a ordem diagnostico', true, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), { n: 1, faz: 'diagnostico', criada: serverTimestamp() })],
+  ['fs', 'sessão da sala', 'a ordem chama (tela e nome)', true, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), { n: 1, faz: 'chama', tela: 'Ajustes', nome: 'Salvar', criada: serverTimestamp() })],
+  ...['ponto', 'desfaz', 'refaz'].map((faz) => ['fs', 'sessão da sala', 'a ordem ' + faz, true, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), { n: 1, faz, criada: serverTimestamp() })]),
+  ['fs', 'sessão da sala', 'a ordem foto do aparelho', true, salaPronta('ligada'), (c) => setDoc(O(c.firestore()), { n: 1, faz: 'foto', aparelho: true, criada: serverTimestamp() })],
   // SALA: mensagens (Fale com o Claude, Fila 124)
   ['fs', 'aparelho', 'o dono fala do aparelho', true, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm1'), { de: 'dono', texto: 'Toca no Caixa.', em: new Date().toISOString() })],
   ['fs', 'sessão da sala', 'o Claude responde pela sessão', true, salaPronta('ligada'), (c) => setDoc(doc(c.firestore(), 'salas', '123456', 'mensagens', 'm2'), { de: 'claude', texto: 'Tocando.', em: new Date().toISOString(), sessao: 'APP' })],

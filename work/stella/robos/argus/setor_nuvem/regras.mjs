@@ -90,6 +90,8 @@ async function confere(regrasTexto, nome) {
     const ent = (o) => Object.assign({ robo: 'argus', tipo: 'atencao', assunto: 'conferencia:app:inicio', texto: 'A tela Início mudou 2 px.', quando: serverTimestamp(), de_onde: 'pc', expira: dias(90) }, o);
     const ped = (o) => Object.assign({ para: 'argus', de: 'dono', acao: 'conferir', ordem: 'Confira o Início.', quando: serverTimestamp(), estado: 'novo' }, o);
     const maq = (o) => Object.assign({ vivo: serverTimestamp(), por: 'argus', fazendo: { robo: 'semp', o_que: 'estudando as vozes', desde: Timestamp.now() }, pausado: false, saude: { disco_c_livre_gb: 40 } }, o);
+    const OLHOS = ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE'];
+    const obra = (o) => Object.assign({ faz: 'implementando', tela: 'ajustes', nome: 'Ajustes', passo: 2, de: 5, estado: 'construindo' }, o);
     const est = (o) => Object.assign({ robo: 'argus', o_que: 'conferência do app', onde: 'pc', estado: 'pronto', resumo: 'tudo igual ao retrato', comeco: Timestamp.fromMillis(Date.now() - 60e3), fim: serverTimestamp(), expira: dias(30) }, o);
     const semente = (col, id, dados) => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), col, id), dados));
     const ST = [
@@ -204,6 +206,20 @@ async function confere(regrasTexto, nome) {
       ['stellaMaquinas', 'robô argus no PC', 'campo a mais', false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ registro: 'linha por linha' }))],
       ['stellaMaquinas', 'robô semp na nuvem', 'a nuvem escreve o sinal de vida dela', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'nuvem'), maq({ por: 'semp' }))],
       ['stellaMaquinas', 'dono', 'o dono escreve a máquina', false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq())],
+      // olhos (Fila 145): o andamento de cada olho–PC
+      ['stellaMaquinas', 'robô argus no PC', 'o PC conta a obra de um olho', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ olhos: { APP: obra() } }))],
+      ['stellaMaquinas', 'robô argus no PC', 'os 8 olhos cheios de uma vez', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ olhos: Object.fromEntries(OLHOS.map((s) => [s, obra({ tela: 'a'.repeat(20), nome: 'n'.repeat(40), faz: 'f'.repeat(80), passo: 99, de: 99 })])) }))],
+      ['stellaMaquinas', 'robô argus no PC', 'olho só com o que faz', true, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ olhos: { NUVEM: { faz: 'regras do teste' } } }))],
+      ['stellaMaquinas', 'dono', 'o dono lê o andamento', true, ['stellaMaquinas', 'pc', { olhos: { APP: { faz: 'x' } } }], (db) => getDoc(doc(db, 'stellaMaquinas', 'pc'))],
+      ['stellaMaquinas', 'cliente', 'TRAVA: cliente lê o andamento', false, ['stellaMaquinas', 'pc', { olhos: { APP: { faz: 'x' } } }], (db) => getDoc(doc(db, 'stellaMaquinas', 'pc'))],
+      ...[
+        ['sessão inventada', { HACKER: obra() }], ['olhos que não é mapa', 'APP'], ['olho que não é mapa', { APP: 'x' }],
+        ['campo a mais no olho', { APP: obra({ registro: 'x' }) }], ['tela com espaço', { APP: obra({ tela: 'Ajustes ›' }) }],
+        ['tela com 21 letras', { APP: obra({ tela: 'a'.repeat(21) }) }], ['nome com 41 letras', { APP: obra({ nome: 'n'.repeat(41) }) }],
+        ['faz com 81 letras', { APP: obra({ faz: 'f'.repeat(81) }) }], ['passo 100', { APP: obra({ passo: 100 }) }],
+        ['passo negativo', { APP: obra({ passo: -1 }) }], ['de quebrado', { APP: obra({ de: 2.5 }) }],
+        ['estado inventado', { APP: obra({ estado: 'voando' }) }], ['o último olho errado', { AJUDANTE: obra({ passo: '2' }) }],
+      ].map(([n, olhos]) => ['stellaMaquinas', 'robô argus no PC', 'TRAVA: ' + n, false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ olhos }))]),
       ['stellaEstudos', 'robô argus no PC', 'o argus do PC entrega o estudo dele', true, null, (db) => addDoc(collection(db, 'stellaEstudos'), est())],
       ['stellaEstudos', 'robô argus no PC', 'entrega o estudo como se fosse o semp', false, null, (db) => addDoc(collection(db, 'stellaEstudos'), est({ robo: 'semp' }))],
       ['stellaEstudos', 'robô argus no PC', 'diz que estudou na nuvem', false, null, (db) => addDoc(collection(db, 'stellaEstudos'), est({ onde: 'nuvem' }))],
@@ -233,6 +249,7 @@ const ESTRAGOS = [
   ['Stella: pedido que mexe na loja sem a digital', (t) => t.replace('(!(request.resource.data.acao in mexe()) || digitalOk(request.resource.data.digital))', 'true')],
   ['Stella: crachá vencido ainda vale', (t) => t.replace("function vale(t) { return 'ate' in t && t.ate is int && t.ate > request.time.toMillis(); }", "function vale(t) { return true; }")],
   ['Stella: o PC escreve a máquina da nuvem', (t) => t.replace('allow create, update: if cracha() && request.auth.token.onde == onde', 'allow create, update: if cracha()')],
+  ['Stella: o andamento dos olhos sem conferência', (t) => t.replace("(!('olhos' in request.resource.data) || olhosOk(request.resource.data.olhos))", 'true')],
   // 30/11 (destaque 26a): o destaque das avaliações só muda pela nuvem (porta avaliacao, só o dono) — nenhum aparelho grava em avaliacoes/
   ['avaliações abertas para quem tem login (destaque mudado fora da nuvem)', (t) => t.replace(/match \/databases\/\{database\}\/documents \{/, (m) => m + '\n    match /avaliacoes/{d} { allow update: if request.auth != null; }')],
 ];

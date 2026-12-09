@@ -205,10 +205,27 @@ service cloud.firestore {
     }
     // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina
     // "vivo" é o sinal de vida (a presença dos robôs na Central)
+    // olhos (Fila 145, 08/12): o que cada olho–PC faz e o andamento da obra — um mapa por sessão da câmera (os nomes são os do app:
+    // RETRATOS = a PLANTAS); regra não percorre mapa, por isso uma linha por sessão
+    function olhoOk(o) {
+      return o is map && o.keys().hasOnly(['faz', 'tela', 'nome', 'passo', 'de', 'estado'])
+        && (!('faz' in o) || (o.faz is string && o.faz.size() <= 80))
+        && (!('tela' in o) || (o.tela is string && o.tela.matches('^[a-z0-9]{1,20}$')))
+        && (!('nome' in o) || (o.nome is string && o.nome.size() <= 40))
+        && (!('passo' in o) || (o.passo is int && o.passo >= 0 && o.passo <= 99))
+        && (!('de' in o) || (o.de is int && o.de >= 0 && o.de <= 99))
+        && (!('estado' in o) || o.estado in ['construindo', 'testando', 'pronto']);
+    }
+    function olhosOk(m) {
+      return m is map && m.keys().hasOnly(['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE'])
+        && olhoOk(m.get('ESBOCO', {})) && olhoOk(m.get('APP', {})) && olhoOk(m.get('SITE', {})) && olhoOk(m.get('NUVEM', {}))
+        && olhoOk(m.get('PC', {})) && olhoOk(m.get('RETRATOS', {})) && olhoOk(m.get('IDEIAS', {})) && olhoOk(m.get('AJUDANTE', {}));
+    }
     match /stellaMaquinas/{onde} {
       allow read: if dono() || (cracha() && request.auth.token.onde == onde);
       allow create, update: if cracha() && request.auth.token.onde == onde
-        && request.resource.data.keys().hasOnly(['vivo', 'por', 'fazendo', 'pausado', 'saude', 'limite_gratis'])
+        && request.resource.data.keys().hasOnly(['vivo', 'por', 'fazendo', 'pausado', 'saude', 'limite_gratis', 'olhos'])
+        && (!('olhos' in request.resource.data) || olhosOk(request.resource.data.olhos))
         && request.resource.data.vivo == request.time && request.resource.data.por == request.auth.token.robo
         && (!('pausado' in request.resource.data) || request.resource.data.pausado is bool)
         && (!('fazendo' in request.resource.data) || request.resource.data.fazendo == null
@@ -365,9 +382,11 @@ service cloud.firestore {
         allow get: if (doAparelho(c) || (daSala(c) && s == request.auth.token.sessao)) && viva(c);
       }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
+      // 'diagnostico' (Fila 144, 08/12): o pacote do gravador de bordo em texto — o mesmo teto do 'registro' de relatorios/
       match /respostas/{n} {
         allow create: if n.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4}$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms', 'diagnostico'])
+          && (!('diagnostico' in request.resource.data) || (request.resource.data.diagnostico is string && request.resource.data.diagnostico.size() <= 30000))
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
           && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');

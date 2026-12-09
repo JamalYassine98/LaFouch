@@ -199,9 +199,11 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
         allow get: if (doAparelho(c) || (daSala(c) && s == request.auth.token.sessao)) && viva(c);
       }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
+      // 'diagnostico' (Fila 144, 08/12): o pacote do gravador de bordo em texto — o mesmo teto do 'registro' de relatorios/
       match /respostas/{n} {
         allow create: if n.matches('^""" + NOME + """$') && doAparelho(c) && viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms'])
+          && request.resource.data.keys().hasOnly(['n', 'ok', 'erro', 'tela', 'coleta', 'foto', 'ms', 'diagnostico'])
+          && (!('diagnostico' in request.resource.data) || (request.resource.data.diagnostico is string && request.resource.data.diagnostico.size() <= 30000))
           && request.resource.data.n == int(n.split('-')[1]) && request.resource.data.ok is bool
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
           && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');

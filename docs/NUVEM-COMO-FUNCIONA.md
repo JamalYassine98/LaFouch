@@ -67,7 +67,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   TTL. Uma conta só: `fim()`/`viva()` em `functions/sala.js`, `fim()` nas regras do banco e `vivaS()` nas do Storage. A porta `salaEntra` (só no teste; na loja, 403) confere o código numa transação e liga a sala. Ela devolve
   {token, vence}: o login `sala-<código>` com a marca {sala, sessao, ger} — SEM hora para acabar: vale enquanto a sala viver e for a geração atual. Cada erro é gravado em `salaBloqueio/geral` (só o servidor);
   5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
-  `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
+  `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms, diagnostico? (texto ≤ 30000, o pacote do gravador; Fila 144, 08/12)}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
   o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h parada; ordem e resposta ninguém muda nem apaga.
   `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono' (com `responde:{sessao da lista, em ≤ 40}` opcional — a conversa de grupo, 07/12), a sessão de:'claude'; os dois leem;
   só com a sala ligada; ninguém muda nem apaga.
@@ -125,7 +125,10 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   - O CÉREBRO DA STELLA (dono 07/12 04:47, "a Stella mora na nuvem"): `stellaAprendizado/{casos|licoes|estudo}` (estudo = a fila do estudo, 08/12) e `stellaMemoria/<robô>` (e `stellaMemoria/atas`, as atas da reunião, 07/12), cada um
     `{robo (quem gravou por último), linhas (uma linha JSON por linha, ≤ 900 mil letras)}`; qualquer crachá da Stella lê e grava (um cérebro
     só para os seis); o dono lê e apaga. Quem usa: work/stella/cerebro/guarda.py.
-  - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde.
+  - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde e `olhos?` (Fila 145, 08/12):
+    um mapa por sessão da câmera (ESBOCO, APP, SITE, NUVEM, PC, RETRATOS = a PLANTAS, IDEIAS, AJUDANTE), cada um
+    {faz? ≤ 80, tela? [a-z0-9] ≤ 20, nome? ≤ 40, passo? e de? inteiros 0–99, estado? construindo|testando|pronto}. O PC substitui o
+    documento inteiro: `olhos` vai junto em toda escrita.
   - `stellaEstudos`: o resultado de cada estudo; só cria.
   - `stellaDigital`: fechada; as regras consultam por get().
 - Quem fala vem do login:
