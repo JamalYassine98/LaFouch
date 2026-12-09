@@ -25,10 +25,11 @@
   CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   // O CÔMODO (Fila 144, a reunião nova; src/nucleo/comodos.js): o mesmo app aberto ESCONDIDO dentro do app do dono, um por sessão da
-  // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": sem faixa, sem mesa, sem
+  // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": com a faixa do canal (v676, a
+  // réplica igual à tela do dono, 09/12 18:35 — o texto dela é o da casa: teste-ao-vivo.js, tvFaixa), sem mesa, sem
   // conversa e sem nuvem; lê a casa (os mesmos dados, a mesma tela) e nunca guarda nem sincroniza (salvarAgora/saveSoon, syncCiclo).
   CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
-  if (CANAL.comodo) { CANAL.aoVivo = false; CANAL.marca = false; }
+  if (CANAL.comodo) CANAL.aoVivo = false;
   if (CANAL.marca) {
     var canalFaixa = function () {
       if (document.getElementById('canalFaixa')) return;

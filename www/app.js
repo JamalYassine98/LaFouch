@@ -26,10 +26,11 @@
   CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
   // O CÔMODO (Fila 144, a reunião nova; src/nucleo/comodos.js): o mesmo app aberto ESCONDIDO dentro do app do dono, um por sessão da
-  // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": sem faixa, sem mesa, sem
+  // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": com a faixa do canal (v676, a
+  // réplica igual à tela do dono, 09/12 18:35 — o texto dela é o da casa: teste-ao-vivo.js, tvFaixa), sem mesa, sem
   // conversa e sem nuvem; lê a casa (os mesmos dados, a mesma tela) e nunca guarda nem sincroniza (salvarAgora/saveSoon, syncCiclo).
   CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
-  if (CANAL.comodo) { CANAL.aoVivo = false; CANAL.marca = false; }
+  if (CANAL.comodo) CANAL.aoVivo = false;
   if (CANAL.marca) {
     var canalFaixa = function () {
       if (document.getElementById('canalFaixa')) return;
@@ -276,7 +277,8 @@
   // e o ponteiro, receber os dados da casa, tirar a foto de si — e o aviso de que chegou, com o app já aberto (o fim do lfBoot)
   function cmdChegou() {
     TV_QUEM = CANAL.comodo; CMD.visto = cmdSemHora(backupDados());
-    window.__lfComodo = { faz: cmdOrdem, tela: tvTela, olho: function () { return TV_OLHOS[CANAL.comodo] || null; }, recebe: cmdRecebe, retrata: cmdRetrata, obra: cmdObra };
+    tvFaixa();
+    window.__lfComodo = { faixa: tvFaixa, faz: cmdOrdem, tela: tvTela, olho: function () { return TV_OLHOS[CANAL.comodo] || null; }, recebe: cmdRecebe, retrata: cmdRetrata, obra: cmdObra };
     try { window.parent.__lfComodos.chegou(CANAL.comodo, window); } catch (e) {}
   }
   // ---------- OS DADOS: um escritor só (a casa) ----------
@@ -329,6 +331,8 @@
     if (c.w) return Promise.resolve(c.w);
     return new Promise(function (ok, nao) { c.espera.push(ok); setTimeout(function () { nao(new Error('o cômodo não abriu')); }, 20000); });
   }
+  // a faixa do canal mudou na casa: cada cômodo aberto a copia (a réplica igual à tela do dono)
+  function cmdFaixa() { Object.keys(CMD.por).forEach(function (s) { try { CMD.por[s].w.__lfComodo.faixa(); } catch (e) {} }); }
   function cmdTela(ses) { var c = CMD.por[ses]; try { return c && c.w ? c.w.__lfComodo.tela() : ''; } catch (e) { return ''; } }
   function cmdNaMesa() {   // quem está na mesa (a sala viva)
     return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }) : [];
@@ -967,12 +971,17 @@
   // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela, durante o teste, abre a janela (para parar)
   function tvFaixa() {
     var f = document.getElementById('canalFaixa'); if (!f) return;
+    if (CANAL.comodo) {   // a réplica mostra a faixa da casa como ela está (o mesmo texto e a mesma cor); tocar nela é só na tela de verdade
+      var c = window.parent.document.getElementById('canalFaixa'); if (c) { f.textContent = c.textContent; f.className = c.className; }
+      return;
+    }
     var b = 'TESTE · v' + APP_BUILD;
     f.textContent = TV.estado === 'testando' ? b + ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : TV.estado === 'sessao' ? b + ' · ' + TV.quem + ' NA MESA' : b;
     f.classList.toggle('tvSesOn', TV.estado === 'sessao');
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
+    cmdFaixa();
   }
   // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
   // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
@@ -2559,9 +2568,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 675;
+  var APP_BUILD = 676;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.80.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.80.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

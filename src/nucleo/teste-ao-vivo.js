@@ -64,12 +64,17 @@
   // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela, durante o teste, abre a janela (para parar)
   function tvFaixa() {
     var f = document.getElementById('canalFaixa'); if (!f) return;
+    if (CANAL.comodo) {   // a réplica mostra a faixa da casa como ela está (o mesmo texto e a mesma cor); tocar nela é só na tela de verdade
+      var c = window.parent.document.getElementById('canalFaixa'); if (c) { f.textContent = c.textContent; f.className = c.className; }
+      return;
+    }
     var b = 'TESTE · v' + APP_BUILD;
     f.textContent = TV.estado === 'testando' ? b + ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : TV.estado === 'sessao' ? b + ' · ' + TV.quem + ' NA MESA' : b;
     f.classList.toggle('tvSesOn', TV.estado === 'sessao');
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
+    cmdFaixa();
   }
   // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
   // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela

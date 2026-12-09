@@ -1,7 +1,7 @@
 {
- "nome": "5.80.0",
+ "nome": "5.80.1",
  "notas": [
-  "A vez da sua tela: só um olho de cada vez trabalha na sua tela de verdade; os outros esperam na fila ou testam na réplica."
+  "A réplica das sessões ganhou a faixa do Teste, igual à da sua tela."
  ],
- "build": 675
+ "build": 676
 }

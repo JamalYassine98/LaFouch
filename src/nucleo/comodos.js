@@ -55,7 +55,8 @@
   // e o ponteiro, receber os dados da casa, tirar a foto de si — e o aviso de que chegou, com o app já aberto (o fim do lfBoot)
   function cmdChegou() {
     TV_QUEM = CANAL.comodo; CMD.visto = cmdSemHora(backupDados());
-    window.__lfComodo = { faz: cmdOrdem, tela: tvTela, olho: function () { return TV_OLHOS[CANAL.comodo] || null; }, recebe: cmdRecebe, retrata: cmdRetrata, obra: cmdObra };
+    tvFaixa();
+    window.__lfComodo = { faixa: tvFaixa, faz: cmdOrdem, tela: tvTela, olho: function () { return TV_OLHOS[CANAL.comodo] || null; }, recebe: cmdRecebe, retrata: cmdRetrata, obra: cmdObra };
     try { window.parent.__lfComodos.chegou(CANAL.comodo, window); } catch (e) {}
   }
   // ---------- OS DADOS: um escritor só (a casa) ----------
@@ -108,6 +109,8 @@
     if (c.w) return Promise.resolve(c.w);
     return new Promise(function (ok, nao) { c.espera.push(ok); setTimeout(function () { nao(new Error('o cômodo não abriu')); }, 20000); });
   }
+  // a faixa do canal mudou na casa: cada cômodo aberto a copia (a réplica igual à tela do dono)
+  function cmdFaixa() { Object.keys(CMD.por).forEach(function (s) { try { CMD.por[s].w.__lfComodo.faixa(); } catch (e) {} }); }
   function cmdTela(ses) { var c = CMD.por[ses]; try { return c && c.w ? c.w.__lfComodo.tela() : ''; } catch (e) { return ''; } }
   function cmdNaMesa() {   // quem está na mesa (a sala viva)
     return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }) : [];

@@ -43,6 +43,8 @@ with sync_playwright() as pw:
     # a VEZ da tela do dono é de um olho só: a ESBOCO a pega; a APP entra na fila e continua no cômodo dela
     rp = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); rq = pg.evaluate(ORDEM, {'n': 92, 'faz': 'puxa', 'sessao': 'APP'})
     prova('a vez: livre = a ESBOCO a pega; ocupada = a APP entra na fila e a ordem diz de quem é', rp.get('ok') and rq.get('ok') is False and 'ESBOCO' in rq.get('erro', '') and 'fila' in rq.get('erro', ''), rq.get('erro', ''))
+    fx = pg.evaluate("()=>{const a=document.getElementById('canalFaixa'),d=document.querySelector('#comodos iframe').contentWindow.document.getElementById('canalFaixa');return [a&&a.textContent,d&&d.textContent,a&&a.className,d&&d.className]}")
+    prova('a réplica tem a faixa do canal, com o mesmo texto e a mesma cor da casa', fx[0] and fx[0] == fx[1] and fx[2] == fx[3], json.dumps(fx, ensure_ascii=False))
     antes = pg.evaluate(COMODOS)
     # 1. com a vez, as ordens são cumpridas na tela do dono
     r1 = pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'ESBOCO'})
