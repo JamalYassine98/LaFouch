@@ -82,10 +82,10 @@ def _ficha(pergunta=''):
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
         sys.path.insert(0, casa.cerebro()); import caderno
-        b = caderno.base('argus', pergunta)
+        b = caderno.base('argus', pergunta, teto=1500)
         # B3 (dono 08/12, work/esbocos/cerebro-final): CONSULTAR, NÃO DECORAR — o caderno vem curto (o mais perto da pergunta) e o time
         # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)
-        if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela, o mais perto desta pergunta; o resto, consulte "memoria"):\n' + b[:1500]
+        if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela, o mais perto desta pergunta; o resto, consulte "memoria"):\n' + b
         # B5 (dono 06/12 23:55): o que o DONO ensinou ("Argus, aprende: …") e os casos parecidos que ele já viveu (deu certo / errado)
         import aprende; ap = aprende.para_o_cerebro('argus', pergunta)
         if ap: t += '\n\n' + ap[:1600]
