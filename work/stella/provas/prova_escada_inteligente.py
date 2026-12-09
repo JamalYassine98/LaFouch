@@ -81,4 +81,6 @@ M = [escada.modelo_sessao(t)[0] for t in ('conta quantas telas tem o mapa', 'com
 caso('a sessão: contar = haiku · comparar = sonnet · implementar = opus · investigar a causa = sonnet', M == ['haiku', 'sonnet', 'opus', 'sonnet'], M)
 M2 = [escada.modelo_sessao(t)[0] for t in ('Implemente o item 141', 'Leia docs/APP-MAPA.md e responda quantas telas', 'Corrija o botão', 'Liste os recados')]
 caso('o imperativo também (achado do PC): Implemente = opus · Leia = haiku · Corrija = opus · Liste = haiku', M2 == ['opus', 'haiku', 'opus', 'haiku'], M2)
+M3 = [escada.modelo_sessao(t)[0] for t in ('Responda o dono na mesa (NUNCA a escreva na conversa)', 'Ache o fato e NÃO mude nada no projeto', 'Conserte o botão, sem mudar o resto')]
+caso('a proibição não é o pedido (PC 09/12): "NUNCA a escreva" e "NÃO mude nada" não sobem ao opus · "Conserte…, sem mudar" = opus', M3[0] != 'opus' and M3[1] != 'opus' and M3[2] == 'opus', M3)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

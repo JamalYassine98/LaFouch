@@ -414,11 +414,13 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
 MODELO_SESSAO = {'simples': 'haiku', 'normal': 'sonnet', 'pesado': 'sonnet', 'muito': 'opus'}
 _LEVE = re.compile(r'^\W*(conta|conte|lista|liste|resume|resuma|l[eê]|leia|busca|busque|procura|procure|confere a lista|copia|copie|mostra|mostre)\b', re.I)   # o imperativo e o presente (PC 08/12: "Leia…" ia ao sonnet)
 _MEXE = re.compile(r'(implement|consert|corri[gj]|mud[ae]|escrev|cri[ae]\b|refa[zç]|edit|commit|publi[cq])', re.I)   # a raiz do verbo: "Implemente…" também (PC 08/12)
+# a PROIBIÇÃO não é o pedido (PC 09/12: "NUNCA a escreva na conversa" e "NÃO mude nada" mandavam a mesa e a pergunta do Argus ao Opus)
+_NAO = re.compile(r'\b(n[ãa]o|nunca|nem|sem)\b(\s+[\w/.-]+){1,3}', re.I)
 
 
 def modelo_sessao(pedido):
     """o modelo do `claude -p` de um olho para este pedido → (haiku|sonnet|opus, o peso). Mexer em código = programar = opus."""
-    p = 'muito' if _MEXE.search(pedido or '') else peso(pedido)
+    p = 'muito' if _MEXE.search(_NAO.sub(' ', pedido or '')) else peso(pedido)
     if p == 'normal' and _LEVE.search(pedido or ''): p = 'simples'
     return MODELO_SESSAO[p], p
 

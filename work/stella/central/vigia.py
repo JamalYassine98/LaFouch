@@ -284,7 +284,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
 
 
 OLHO_TAREFA = ('O Argus está na mesa com o dono e precisa de um FATO do projeto para responder. O dono perguntou: "%s". O que achar: %s. '
-               'Leia o que precisar (CLAUDE.md, docs/, work/esbocos/…) e NÃO mude nada no projeto. Termine o resumo com UMA linha assim: '
+               'Ache pela memória (python3 work/stella/memoria/indice.py busca "assunto") e abra só o trecho que ela indicar (o CLAUDE.md já vem '
+               'carregado; não leia docs inteiros) e NÃO mude nada no projeto. Termine o resumo com UMA linha assim: '
                '"PARA O DONO: <a resposta em até 2 frases, em português, dizendo de onde tirou>".')
 
 
