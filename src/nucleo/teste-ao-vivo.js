@@ -248,12 +248,12 @@
     diagnostico: function () { return { diagnostico: relPacote() }; },
     // a FOTO (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): a do CÔMODO da sessão, tirada por ele mesmo (comodos.js,
     // cmdRetrata) — a tela do senhor nem fica sabendo. {aparelho: true} = a do aparelho (o plugin nativo LfFoto, android-extra/
-    // LfFotoPlugin.java, PixelCopy): o que o senhor vê, só com ele no cômodo da sessão (a visita) — a conferência de que as duas batem.
+    // LfFotoPlugin.java, PixelCopy): o que o senhor vê, A QUALQUER HORA, esteja ele onde estiver — VER nunca o puxa (dono 08/12: "a MINHA
+    // TELA para VER, mas SEM ME PUXAREM"): a ordem só lê a tela, não a muda nem o leva ao cômodo de ninguém.
     // As duas → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
     foto: function (o) {
       var p;
       if (o.aparelho) {
-        if (cmdVisita() !== o.sessao) throw new Error('a foto do aparelho é a do que o senhor vê: só com ele no seu cômodo (chama)');
         var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
         if (!F || !F.tela) throw new Error('foto do aparelho ainda não: precisa do APK novo do Teste');
         p = F.tela();
