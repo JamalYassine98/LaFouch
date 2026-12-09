@@ -85,7 +85,7 @@
     Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); chatDesenha();
     if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvOlhoSai(); cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') { tvOlhoSai(); TV_PUXA = {}; } cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
     // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
     // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
     if (era !== TV.estado && (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam' || S.view === 'inicio')) render(); }
@@ -144,9 +144,9 @@
   // cada sessão na tela é um OLHO, na cor dos olhos do aro do Argus (o contorno prata-azulado, a íris de luz), com o nome ao lado. Os três
   // jeitos dele são UM elemento só, que se transforma na curva do app: OLHANDO = o olho (a íris olha para onde ele vai e o que lê; ele
   // pisca) · TOCANDO = a SETA do navegador, a ponta no ponto exato, a onda no toque, e volta a ser olho · ESCREVENDO = a barrinha I,
-  // firme, andando com as letras. Nasce na 1ª ação e FICA enquanto a sala vive — parado, mais apagado (dono 04/12 01:43). Ele anda na
-  // TELA DO DONO (dono 09/12 16:39: a tela da sessão é, literalmente, a dele), um por sessão: dois olhos podem trabalhar juntos na
-  // mesma tela. A sala terminou = todos saem (tvOlhoSai). "Reduzir movimento" = troca de jeito e de lugar sem animar.
+  // firme, andando com as letras. Nasce na 1ª ação e FICA enquanto a sala vive — parado, mais apagado (dono 04/12 01:43). Ele anda onde a
+  // sessão trabalha: no CÔMODO dela quando ela vai sozinha, na TELA DO DONO quando ele pede para ser puxado (os dois jeitos, tvCumpre)
+  // — um por sessão: dois olhos podem trabalhar juntos na mesma tela. Soltou ou a sala terminou = sai da tela dele. "Reduzir movimento" = troca de jeito e de lugar sem animar.
   var TV_OLHOS = {}, TV_QUEM = '';
   function tvOlhoNome(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
   var TV_SETA = '<svg class="st" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z"/></svg>';   // a seta do navegador: a ponta em (2,2)
@@ -246,15 +246,15 @@
     coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return tvOlhoLe().then(function () { return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; }); },
     // O DIAGNÓSTICO (o gravador de bordo, parte 2 — dono 08/12: "a ferramenta da Stella → Argus + sessões"): o pacote dos últimos
     // minutos do gravador (src/nucleo/relatorio.js: erros com a pilha, travadas, rede sem chaves, sincronização, o caminho, o
-    // aparelho), já limpo (a privacidade da parte 1). Cumprida na tela do dono, como as ordens de tela (dono 09/12 16:39): o pacote é o
-    // do gravador do app dele — o técnico lê o aparelho que foi consertar. O mesmo texto que o erro grave leva sozinho (relatorios/)
+    // aparelho), já limpo (a privacidade da parte 1). Cumprida onde a sessão está, como as ordens de tela (os dois jeitos): sozinha, o pacote é
+    // o do gravador do cômodo dela; puxando, o do app do dono — o técnico lê o aparelho que foi consertar. O mesmo texto que o erro grave leva sozinho (relatorios/)
     diagnostico: function () { return { diagnostico: relPacote() }; },
-    // a FOTO = a TELA DO DONO, como ela está (dono 09/12 16:39; antes, a do cômodo da sessão): no aparelho, o plugin nativo LfFoto
-    // (android-extra/LfFotoPlugin.java, PixelCopy) — o que o senhor vê; sem o plugin (o navegador, um APK antigo), a mesma tela
-    // desenhada pelo motor da WebView (comodos.js, cmdRetrata). VER nunca o puxa: a ordem só lê a tela, não a muda.
+    // a FOTO = a do lugar onde a sessão está: sozinha, a do CÔMODO dela, tirada por ele mesmo (comodos.js, cmdRetrata) — a tela do
+    // dono nem fica sabendo; puxando, a TELA DO DONO como ela está — no aparelho o plugin nativo LfFoto (android-extra/
+    // LfFotoPlugin.java, PixelCopy); sem o plugin (o navegador, um APK antigo), a mesma tela pelo motor da WebView (cmdRetrata).
     // → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
     foto: function (o) {
-      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto, p = F && F.tela ? F.tela() : cmdRetrata();
+      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto, p = tvSozinha(o.sessao) ? cmdFoto(o.sessao) : F && F.tela ? F.tela() : cmdRetrata();
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.doc || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
       return p.then(function (r) {
         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -268,6 +268,10 @@
         }).then(relResposta).then(function () { return { foto: cam }; });
       });
     },
+    // PUXA · SOLTA (os dois jeitos, acima): 'puxa' = o dono pediu — a sessão passa a trabalhar na tela dele; 'solta' = ela volta ao
+    // cômodo dela e o olho dela sai da tela dele
+    puxa: function (o) { if (TV_SESSOES.indexOf(o.sessao) < 0) throw new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)'); TV_PUXA[o.sessao] = true; },
+    solta: function (o) { delete TV_PUXA[o.sessao]; if (TV_OLHOS[o.sessao]) { TV_OLHOS[o.sessao].remove(); delete TV_OLHOS[o.sessao]; } },
     fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
     // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
     // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
@@ -278,11 +282,15 @@
     desfaz: function (o) { return cmdPonto(o.sessao, 'desfaz'); },
     refaz: function (o) { return cmdPonto(o.sessao, 'refaz'); }
   };
-  // AS ORDENS SÃO CUMPRIDAS NA TELA DO DONO (dono 09/12 16:39: a tela que a sessão vê "tem que ser no sentido LITERAL a minha tela";
-  // a sessão é o técnico que vai à casa dele; "quando você clica em qualquer local, você vai até aquele cômodo"). Foi ele que chamou o
-  // laboratório: o olho de quem mandou anda na tela dele, e a resposta diz a tela dele. Substitui a Fila 144 (as ordens no cômodo).
+  // OS DOIS JEITOS (dono 09/12 17:48, na mesa: "as duas coisas precisam funcionar, se você me 'puxa' quando eu pedir, e você vai e eu
+  // fico"). Sem pedido, a sessão VAI E O DONO FICA: as ordens de tela dela são cumpridas no cômodo dela (comodos.js) e a tela dele não
+  // muda. Quando ele pede, a sessão manda 'puxa' e passa a trabalhar NA TELA DELE (16:39: "no sentido LITERAL a minha tela") — o olho
+  // dela anda lá e a resposta diz a tela dele — até mandar 'solta' ou a sala terminar. TV_PUXA = quem está puxando, por sessão.
+  var TV_PUXA = {}, TV_DE_TELA = { aba: 1, view: 1, toca: 1, rola: 1, digita: 1, coleta: 1, diagnostico: 1 };
+  function tvSozinha(ses) { return cmdLiga() && !TV_PUXA[ses]; }   // a sessão trabalha no cômodo dela (o dono fica onde está)
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
+    if (f && TV_DE_TELA[o.faz] && tvSozinha(o.sessao)) return cmdFaz(o).catch(function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200), tela: cmdTela(o.sessao), ms: Date.now() - t0 }; });
     if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
     return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}); },
@@ -327,7 +335,7 @@
           vai = vai.then(function () {
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
             var feitas = Object.keys(tvLido).length;
-            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvTela() });
+            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvSozinha(o.sessao) ? cmdTela(o.sessao) : tvTela() });
             return tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; res.id = o.doc;
               return tvResponde(res).then(function () {

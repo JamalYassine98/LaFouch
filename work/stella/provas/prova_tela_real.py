@@ -37,8 +37,12 @@ with sync_playwright() as pw:
     E = []; pg.on('pageerror', lambda e: E.append(str(e)))
     pg.evaluate("t=>window.__LF.setView(t)", 'estoque'); pg.wait_for_timeout(700)
     pg.evaluate(MESA, ['ESBOCO', 'APP']); pg.wait_for_function(CHEGARAM, arg=2, timeout=30000)
+    # 0. sem pedido, a sessão vai e o dono fica: a ordem muda o cômodo dela, não a tela dele
+    r0 = pg.evaluate(ORDEM, {'n': 90, 'faz': 'view', 'id': 'clientes', 'sessao': 'ESBOCO'})
+    prova('sem puxa: a ordem vai ao cômodo da sessão e a tela do dono fica', r0.get('ok') and r0.get('tela') == 'clientes' and pg.evaluate(COMODOS).get('ESBOCO') == 'clientes' and pg.evaluate("()=>window.__LF.S.view") == 'estoque' and pg.evaluate(OLHOS) == [], json.dumps(r0))
+    for n_, s_ in ((91, 'ESBOCO'), (92, 'APP')): pg.evaluate(ORDEM, {'n': n_, 'faz': 'puxa', 'sessao': s_})
     antes = pg.evaluate(COMODOS)
-    # 1. as ordens são cumpridas na tela do dono
+    # 1. puxando (o dono pediu), as ordens são cumpridas na tela do dono
     r1 = pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'ESBOCO'})
     prova('view: a tela do DONO muda e a resposta diz a tela dele', r1.get('ok') and r1.get('tela') == 'ajustes' and pg.evaluate("()=>window.__LF.S.view") == 'ajustes', json.dumps(r1))
     co = pg.evaluate(ORDEM, {'n': 2, 'faz': 'coleta', 'modo': 'retrato', 'sessao': 'ESBOCO'})
@@ -76,6 +80,10 @@ with sync_playwright() as pw:
     for n, (faz, alvo) in enumerate((('desfaz', PONTO), ('refaz', DEPOIS), ('desfaz', PONTO))):
         r = pg.evaluate(ORDEM, {'n': 8 + n, 'faz': faz, 'sessao': 'ESBOCO'}); pg.wait_for_timeout(1000)
         prova('%s = %s (a casa e o aparelho)' % (faz, 'o ponto' if alvo is PONTO else 'o depois'), r.get('ok') and pg.evaluate(CASA) == alvo and pg.evaluate(GUARDADO) == alvo, r.get('erro', '') or 'ok')
+    # 4b. solta: a sessão volta ao cômodo dela e o olho dela sai da tela do dono
+    pg.evaluate(ORDEM, {'n': 93, 'faz': 'solta', 'sessao': 'APP'}); va = pg.evaluate("()=>window.__LF.S.view")
+    rs = pg.evaluate(ORDEM, {'n': 94, 'faz': 'view', 'id': 'vendas', 'sessao': 'APP'})
+    prova('solta: o olho dela sai, a ordem volta ao cômodo e a tela do dono fica', rs.get('ok') and pg.evaluate(COMODOS).get('APP') == 'vendas' and pg.evaluate("()=>window.__LF.S.view") == va and pg.evaluate(OLHOS) == ['Claude · ESBOCO'], json.dumps(rs))
     # 5. a sala terminou → os olhos saem
     pg.evaluate("()=>window.__tvEsboco({estado:'terminado'})"); pg.wait_for_timeout(500)
     prova('a sala terminou → os olhos saem da tela do dono', pg.evaluate(OLHOS) == [])

@@ -1,7 +1,7 @@
 {
- "nome": "5.78.2",
+ "nome": "5.79.0",
  "notas": [
-  "Conserto: a sessão volta a conseguir tocar nas abas de baixo pela mesa."
+  "Os dois jeitos da mesa: a sessão trabalha sozinha sem mexer na sua tela e, quando você pede, passa a trabalhar na sua própria tela."
  ],
- "build": 673
+ "build": 674
 }
