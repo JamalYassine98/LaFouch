@@ -1,0 +1,14 @@
+{
+ "id": "app-1209-033221",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "8f220f24e8fd41fabefa0ed12937cca3ec29d2b3",
+ "ramo": "pc/app/app-1209-033221",
+ "pedido_em": "2026-12-09 03:32:21",
+ "comeco": "2026-12-09 00:32:34",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 33.01,
+ "gasto_hoje_usd": 0.0
+}
