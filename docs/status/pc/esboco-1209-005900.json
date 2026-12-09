@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1209-005900",
+ "papel": "ESBOCO",
+ "tarefa": "Rode de novo a prova de raciocínio do Argus com o main mais novo (tem o conserto da pré-consulta do botão, a causa do causa-inventada): cd work/stella/provas && python3 prova_raciocinio.py argus --grava. Não conserte nada: devolva a saída inteira e a nota.",
+ "commit": "696189e783c384068502d1f804729275c4c965b4",
+ "quem": "ESBOCO",
+ "em": "2026-12-09 00:59:00",
+ "modelo": "sonnet"
+}
