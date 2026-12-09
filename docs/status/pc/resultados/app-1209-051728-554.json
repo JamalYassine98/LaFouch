@@ -8,8 +8,15 @@
  "comeco": "2026-12-09 05:17:31",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 31.87,
- "gasto_hoje_usd": 3.18
+ "gasto_hoje_usd": 3.48,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-09 05:19:01",
+ "minutos": 1.2,
+ "resumo": "Não entrei na mesa. Não ouvi nem respondi nenhuma mensagem do dono e não mudei nenhum arquivo.\n\n**O que aconteceu:** o `python3 tools/mesa.py entra APP -` respondeu \"a chave não confere\". Tentei só uma vez: cada erro conta para o bloqueio de 10 min, que trancaria todos.\n\n**A causa:**\n- O `mesa.py` usa a chave guardada no Windows (`ARGUS_MESA_CHAVE`), que é a do **PC** (ver `work/esbocos/FENIX-PC.md`).\n- A porta `mesaEntra` (`functions/mesa.js:22-38`) só aceita a chave da própria sessão, conferindo a impressão de cada uma. A chave do PC nunca serve para o APP.\n- O commit ccf673c4b só foi testado com o PC entrando. Por isso o mesmo erro deve acontecer com ESBOCO, NUVEM e SITE chamados à mesa.\n\n**O conserto** já foi pedido à NUVEM no recado de 08/12 18:21 (`docs/status/recados/para-NUVEM/20261208-182140-ESBOCO.md`): a `mesaEntra` aceitar a chave do ARGUS para sentar uma sessão que o dono chamou. Ainda não está feito. A peça é da NUVEM (`functions/`), e eu não posso mexer nela.\n\n**Precisa da sessão ou do dono:**\n- A NUVEM fazer esse conserto e publicar no teste.\n- Ou o dono pôr a chave do APP do Cofre dele numa variável que o olho–PC alcance, sem passar pelo chat nem pelo projeto.\n\n**Provas:** nenhuma. Não houve mudança no código.",
+ "voltas": 11,
+ "custo_usd": 0.3033422
 }
