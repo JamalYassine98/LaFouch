@@ -1,0 +1,22 @@
+{
+ "id": "app-1209-054948",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "9c23bc4dcd8d678689726a42e852eb0a8f480fe1",
+ "ramo": "pc/app/app-1209-054948",
+ "pedido_em": "2026-12-09 05:49:48",
+ "comeco": "2026-12-09 05:58:11",
+ "onde": "nuvem",
+ "modelo": "sonnet",
+ "estado": "pronto",
+ "conta": "api",
+ "teto_hoje_usd": 10.0,
+ "gasto_hoje_usd": 0.37,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-09 06:11:20",
+ "minutos": 13.0,
+ "resumo": "Não consegui confirmar se a v670 chegou ao Teste. O push e o disparo do robô foram feitos, mas o `gh run list` e o `curl` no `version.json` foram negados neste modo.\n\n**O que fiz**\n- Criei o ramo `v670` a partir do commit `4a6f452a6`. Não refiz o conserto.\n- Fiz `git push origin v670:app/atualiza-ao-vivo` sem forçar. Foi de `3f348e9fe` para `4a6f452a6`.\n- Disparei `publicar-app.yml` com `ref=app/atualiza-ao-vivo`. A API não deu erro, mas não vi se o robô terminou.\n\n**Provas**\n| Prova | Resultado |\n|---|---|\n| `prova_comodos` | 44/44. Inclui o caso novo do conserto: a foto do aparelho é a tela do dono sem puxá-lo. |\n| `prova_olhos` | 38/38 |\n| `prova_diagnostico` | Os itens 1 a 3 passaram, inclusive \"a ordem diagnostico não mexe na tela do dono\". O item 4 não rodou: a prova chama `relatorios.le_pacote`, e o `tools/relatorios.py` deste ramo não tem essa função. Isso não vem do conserto. |\n| `tests/run.py` | Tudo passou até \"o sino por cima\". Depois quebrou no \"o voltar volta ao mesmo ponto\" da Central (`scrollIntoView` em elemento nulo), o caso que já quebrava na v668/v669. |\n\nAs três provas `prova_*` esperam `work/esbocos/reuniao-nova/base.txt` e `mudanca.patch`, que não existem mais no ramo. Para rodá-las, recriei a pasta com a base `4a6f452a6` e um patch vazio. Essa pasta e o `run-v670.log` ficaram sem commit na pasta de trabalho, porque o comando de apagar foi negado. Não entram em nenhum commit.\n\n**O que precisa da sessão**\n- Conferir se `https://lafouch-teste.web.app/version.json` está em 670.\n- Decidir sobre o `tools/relatorios.py pacote` e sobre o caso da Central.\n- Apagar `work/esbocos/reuniao-nova/` e `run-v670.log` da pasta de trabalho.\n\nNão toquei no main nem no oficial.",
+ "voltas": 40,
+ "custo_usd": 0.24801120000000004
+}

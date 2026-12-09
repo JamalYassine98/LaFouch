@@ -1,0 +1,272 @@
+/home/runner/work/_temp/app/tests/run.py:189: SyntaxWarning: invalid escape sequence '\/'
+  ("site: o app publica o produto completo (cores com foto, estoque por cor, aviso automático)", """
+/home/runner/work/_temp/app/tests/run.py:202: SyntaxWarning: invalid escape sequence '\/'
+  ("site: um produto com erro não segura os outros; erro fica só interno (v467)", """
+/home/runner/work/_temp/app/tests/run.py:1231: SyntaxWarning: invalid escape sequence '\s'
+  u1 = await pg.evaluate("() => [document.getElementById('cartBar').hidden, /Carrinho\s*1 peça/.test(document.getElementById('cartBar').textContent), window.__LF.S.cart.length]")
+/home/runner/work/_temp/app/tests/run.py:3697: SyntaxWarning: invalid escape sequence '\/'
+  got = await pg.evaluate("""async () => { const L = window.__LF, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:4075: SyntaxWarning: invalid escape sequence '\/'
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:4239: SyntaxWarning: invalid escape sequence '\/'
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:4448: SyntaxWarning: invalid escape sequence '\/'
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:5103: SyntaxWarning: invalid escape sequence '\$'
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:5235: SyntaxWarning: invalid escape sequence '\.'
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S;
+/home/runner/work/_temp/app/tests/run.py:6270: SyntaxWarning: invalid escape sequence '\('
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:6287: SyntaxWarning: invalid escape sequence '\('
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+/home/runner/work/_temp/app/tests/run.py:6320: SyntaxWarning: invalid escape sequence '\$'
+  got = await pg.evaluate("""async () => { const L = window.__LF, S = L.S, w = ms => new Promise(r => setTimeout(r, ms));
+  ok  Item 18: nenhum remendo novo (regra 12: trocar no lugar e apagar o velho)
+  ok  desempenho: só a aba aberta é redesenhada
+  ok  S374: famílias (barra Vender · Peças · Dinheiro; Início com 6 botões do esboço 59; Peças com Inventário, Estúdio e Compras — 63 e 66)
+  ok  52a/54: Preços abre pelo Início em 1 toque (sem "Giro e preços"); Marketing abre a tela Marketing
+  ok  S374 (96/97): tela Site do app (estado + prévia, 4 números); painel aberto não marca Vender
+  ok  importar backup não apaga as fotos que já estão no aparelho
+  ok  etiqueta: lê grau e quantidade do pacote
+  ok  nota da compra: cria um lote por linha e soma o total
+  ok  memória do modelo some quando o produto é excluído
+  ok  descarte usa o custo real da peça, não a média do tipo
+  ok  exclusão de cor grava no histórico o que saiu e o custo
+  ok  produto sem peças sai do site e da oferta
+  ok  estorno volta para a linha de mesmo custo e recria a linha se foi excluída
+  ok  código automático para peça sem código na haste, em sequência
+  ok  entrada de peças novas renova o 'chegou esta semana'
+  ok  liberar para o site: toda cor precisa de foto (mesmo esgotada) e sem peças nenhuma não se publica
+  ok  piso do produto vale o pior caso entre cores com estoque
+  ok  pagamento em R$ com câmbio combinado e troco em G$: caixa, preço líquido e estorno
+  ok  pagamento misto: duas moedas somam no caixa e na venda
+  ok  período das vendas: hoje, semana (começa na segunda), mês e datas escolhidas
+  ok  taxa da maquininha: sai do lucro e do caixa, e o estorno devolve só o líquido
+  ok  resultado do mês: vendas, custo, taxas, contas pagas, retiradas e sobra
+  ok  fluxo de caixa: entra pelas vendas, sai em contas e avisa quando falta moeda
+  ok  capital do estoque e dólar favorável
+  ok  Trocar moedas: medidor segue o par escolhido e valor inicial por moeda
+  ok  importar backup: arquivo ruim não altera nada; bom substitui
+  ok  v-b9: 4 botões novos (Mensagens, Analisador, Temática, Atacado) e as 82 combinações têm nome e ícone próprios
+  ok  v-b9: faixas dos botões novos usam o resumo do painel (novas, avisos, próximo evento)
+  ok  primeira abertura: app limpo com os 20 modelos do catálogo
+  ok  piso: linha de 30% x linha de 50% (a de 50% tem piso maior e margem 0,5)
+  ok  rateio das contas: proporcional ao custo soma as contas do mês e peça cara carrega mais
+  ok  linha automática: custo dentro do tipo, marca de luxo e correção do dono vale mais
+  ok  destaque automático: manda por estoque (mais peças e mais tempo sem vender), só o que está no site
+  ok  site: o app publica o produto completo (cores com foto, estoque por cor, aviso automático)
+  ok  site: um produto com erro não segura os outros; erro fica só interno (v467)
+  ok  oferta: data final vencida volta ao preço anterior; sem data continua
+  ok  PIN: guarda só o resumo e confere
+  ok  PIN: resumo novo lento (p2) e quem tinha o antigo é atualizado ao entrar
+  ok  contas em dólar: valor em guaranis segue o câmbio e a reserva cambial entra na peça
+  ok  aviso de vencimento: dia, moeda e dica de troca
+  ok  calcSale: divisão básica
+  ok  calcSale: soma das partes = preço
+  ok  calcSale: preço manual
+  ok  calcSale: venda abaixo do custo não gera melhoria e fica negativa
+  ok  totalMensal e contasPeca
+  ok  ratePyg e conv
+  ok  walletGs soma as três moedas
+  ok  parseDec por moeda
+  ok  numAmt
+  ok  colchao: mínimo 5%
+  ok  colchao: acompanha a alta
+  ok  colchao: teto de 25%
+  ok  colchao: queda do câmbio não conta
+  ok  reservas: reposição, colchão, contas e livre
+  ok  reservas: venda estornada não reserva nada
+  ok  reservas: conta paga abate as contas a pagar
+  ok  gUnit: custo médio simples
+  ok  gUnit: desconta peças com custo próprio
+  ok  grpFalta: total − vendidas − detalhadas
+  ok  effCusto: próprio, do lote ou nenhum
+  ok  effCusto: média ponderada entre lotes do mesmo modelo e cor
+  ok  parsePedido: linhas com quantidade × preço e conferência
+  ok  trocarLivre: dólar que sobra vira guaranis sem pedir confirmação
+  ok  trocarLivre: vender dólar da reposição pede confirmação e desfaz
+  ok  trocarLivre: guarani por real só mexe no caixa
+  ok  lotCharge: desconta do caixa e registra a compra
+  ok  lotCharge: pagamento em guaranis
+  ok  lotRefund: devolve o valor ao caixa
+  ok  lotAdjust: custo editado ajusta o caixa
+  ok  dedupeItems: junta iguais e mantém diferentes
+  ok  lancarCompra: livro e histórico recebem o mesmo fato
+  ok  lancarMelhoria e lancarImprevisto
+  ok  lancarPagamento e desfazerPagamento
+  ok  logDespesa: formato e ordem dos campos
+  ok  entradaEstoque: registro de entrada
+  ok  parseHaste: código, medida e variação
+  ok  parseHaste: 3 letras no prefixo
+  ok  parseHaste: medidas separadas por espaço
+  ok  parseHaste: texto sem sentido não inventa nada
+  ok  flatParse: linha única
+  ok  parseVote: a maioria vence uma leitura errada
+  ok  hKey e lev (códigos parecidos)
+  ok  normRef e normGrau
+  ok  nrm: sem acento e minúsculo
+  ok  parseLote: quantidade da nota
+  ok  pisoPeca: faixa 30% sobre o preço
+  ok  pisoPeca: sem faixa o piso é trava + colchão
+  ok  pisoPeca: faixa com preço próprio
+  ok  calcSale: brinde entra na reposição e baixa o lucro
+  ok  calcPacote: peças e custo por peça
+  ok  sazonFator: solar sobe no verão e a curva é editável
+  ok  sazonFator: aprende a estação com o histórico de vendas
+  ok  reposicao: vende rápido e acaba logo
+  ok  parados: sem venda há 100 dias tem preço de saída
+  ok  parados: baixa estação não conta como parado
+  ok  metaInfo: lucro do mês por faixa
+  ok  curvaAbc: A, B e C pelo lucro
+  ok  sugestoes: vende muito e o estoque acaba, sugere subir a margem
+  ok  sugestoes: vende pouco e sobra estoque, sugere descer a margem
+  ok  sugestoes: sem histórico não sugere nada
+  ok  peças por mês aprendidas (66): antes de 14 dias a primeira compra; depois, a média real; sem nada, o padrão
+  ok  backup: exporta e restaura tudo
+  ok  app só escuro (dono 02/12): Ajustes sem Tema, fundo escuro e nenhuma regra de claro no CSS (o celular no claro não muda nada)
+  ok  sem erros de JavaScript nos testes
+  ok  tela Caixa: objetivo novo, pronto → Usar (tira do caixa e lança)
+  ok  tela Despesas: registrar imprevisto
+  ok  produto: 3 cores em cartões (como em Vendas) e sem botão Vender na ficha
+  ok  produto: tocar numa cor seleciona a cor (foto e estoque dela)
+  ok  produto: cor sem estoque não é escolhida por padrão
+  ok  janela Editar: quantidade e custo só valem ao salvar
+  ok  64/94/96c: ficha com Preço e Oferta (só mostram) e UMA janela Oferta em G$ — desconto ↔ preço, Até DD/MM, aviso do Titan, "de" honesto, Salvar e Encerrar
+  ok  Chave No site: fica abaixo da Oferta, exige foto, liga/desliga e saiu do Editar
+  ok  janela Editar: Cancelar descarta tudo
+  ok  janela Editar igual ao cadastro: código à esquerda e tipo à direita, etapas livres (Modelo/Cores e fotos), Salvar alterações fixo, lixeira que exclui na hora com Desfazer
+  ok  janela Editar: descrição salva e mostrada na tela
+  ok  janela Editar: trocar o código move o produto
+  ok  janela Editar: código repetido é recusado
+  ok  janela Editar: excluir a cor remove peças e foto dela
+  ok  tela Vendas: desconto abaixo do piso pede confirmação
+  ok  tela Vendas: brinde sai do estoque, entra no custo e volta no estorno
+  ok  venda sem cliente: nota desligada só registra (sem comprovante nem imprimir); chave liga a nota Sin nombre / X / IVA; imprime e confirma ao fechar
+  ok  venda com cliente com RUC: chave lembrada ligada, nota com nome e RUC, venda ligada ao cliente
+  ok  estrangeiro (do site): nota ligada = Sin nombre / RUC X (sem CPF), chave de nota aparece, não fecha sozinho
+  ok  ficha do cliente: compras, WhatsApp, Remover, Paraguaio/Estrangeiro troca RUC ↔ CI/CPF e salva
+  ok  impressora térmica: procura Wi-Fi + Bluetooth, usa os dois, teste, comprovante em ESC/POS (acentos, corte) e reserva no Bluetooth
+  ok  animações: gráficos desenham, progresso completa, leitor mostra o código letra a letra
+  ok  animações: obturador some e devolve a foto, vários liberados viram "N produtos liberados"
+  ok  Câmbio: aviso de bom momento também para o real; aba simples com os 3 valores e a reposição
+  ok  Editar produto: apertar botões mantém a posição da janela (não volta ao topo)
+  ok  entrada rápida: modelo existente soma na linha, pré-graduado com vários graus, avisos que se somam
+  ok  modelos parecidos por foto: o mais parecido (forma e cor) vem primeiro
+  ok  cadastro à mão: copiar de outro modelo, código livre, entrada rápida e rascunho
+  ok  Editar produto: diminuir peças pergunta o motivo e o ajuste fica no histórico
+  ok  venda confirmada: círculo gira, ✓, itens entram um a um, Imprimir pergunta antes (confirmação) e volta ao balcão
+  ok  tela Vendas: produto abre em janela própria, escolhe a variante e volta à lista
+  ok  Vendas: tipo e grau pela janela de ajustes, cores em cartões, sem código/bolinha, lotes iguais somados
+  ok  Estoque: sem abas (66), mapa de graus e o "Repor" que leva a Compras
+  ok  v469: contagem abre e fecha (sem os números grandes), barra Selecionar/lixeira fora, janela aberta trava o fundo e devolve a posição
+  ok  v470 + S370: Ajustes com a nuvem conectada — Cópias e nuvem enxuta (estado + 4 linhas; Aparelhos abre), Pagamento automático no mesmo grupo
+  ok  v471: Inventário limpo — busca do Catálogo, sinal no preço, Situação, preços para corrigir (Usar X), abrir peça não liga filtro
+  ok  v472: nomes "Óculos de grau…" viram "Óculos de leitura…" (uma vez, sem mexer em outros nomes); site sem GRAU
+  ok  Pedido: linhas, frete rateado, cabeçalho e cadastro enxuto
+  ok  tela Histórico: 30 dias, carregar mais, busca, filtros e calendário
+  ok  total convertido (G$/US$/R$) e descarte entra como prejuízo
+  ok  carrinho: piso sobre o total, preço por linha e pagamento repartido
+  ok  tela Vendas: carrinho (adicionar, abrir, sem campos de preço/tabela/cliente/código, esvaziar)
+  ok  campos de valor em guaranis, com a moeda de cada campo
+  ok  câmbio: cotações em G$ mesmo com dólar como moeda principal
+  ok  cotação da loja: dólar com margem a mais, no carrinho e na aba Câmbio
+  ok  dados de exemplo: fotos em tudo e mais de um ano de histórico
+  ok  sem fundo branco automático: foto entra como foi tirada
+  ok  Entrada da compra: só ícones haste e câmera e "Detalhar depois"
+  ok  Início sem o aviso repetido (57a); o Guardião leva às Compras
+  ok  Ler haste: o cadastro aparece preenchido depois da leitura
+  ok  Adicionar: menu único, voltar, um só leitor e sem abas Produto/Lote
+  ok  Ajustes: uma aberta por vez, segurar e arrastar dentro do bloco com Desfazer
+  ok  linha automática: o que está na tela não se mexe, Parecidas na vitrine, nenhum nome de linha
+  ok  preço automático: oferta em degraus para parados, desfazer não refaz, cadeado, pré-graduado e sem custo de fora
+  ok  S374: preço automático não sobe o preço de peça que vende rápido
+  ok  cliente achou caro: desce de linha com o mesmo estilo, parecidas mais em conta, Leve 2/Brinde e limite secreto
+  ok  44/45: Adicionar só com Chegou mercadoria e Preencher à mão (sem Ler haste, Foto, Dar entrada de novo e Fechar)
+  ok  44 + 88: Preencher à mão em linhas (escolher na janela, Mais detalhes ⌄, Continuar · cores) e Cores sem foto (Nova cor, −/+, No site, Concluir)
+  ok  Brindes: compra entra como despesa (sem estoque) e o app aprende quanto separar
+  ok  identidade: nome automático, descrição por cor, nº interno
+  ok  tela Início: 16 botões (66: sem o Giro) (v-b9: + Mensagens, Analisador, Temática, Atacado) + barra levam às telas certas
+  ok  v-b9 + S370 + 65: voltar do celular da raiz da aba vai ao Início; atalho Atacado abre a tela Atacado do app (3 abas; Enviar catálogo em Lojistas)
+  ok  animações: barra fixa, realce deslizante e segurar para apagar
+  ok  pedidos do site: chegam sozinhos, cadastram o cliente, detalhe e janela da peça
+  ok  pedidos com sincronização: mesmo id e número em todos os aparelhos
+  ok  modo de teste: às 18h o dia não fecha sozinho no meio de uma prova (fechoAuto só pelas provas)
+  ok  fechamento do caixa: dia passado automático e hoje pelo botão
+  ok  lista de espera: pedido de aviso entra e aparece quando a peça volta
+  ok  balcão respeita as reservas do site (disponível = físico − reservado)
+  ok  câmbio único: aparelho adota a cotação mais recente de outro
+  ok  histórico por aparelho e revisão de vendas feitas sem internet
+  ok  contagem compara com o movimento do dia; caixa conferido no fechamento
+  ok  assumir pedido ao agir; restaurar cópia só depois de digitar RESTAURAR
+  ok  fotos em segundo plano: baixa as que faltam e sobe as novas
+  ok  aprovação de aparelho novo: pede com código, dono aprova ou recusa
+  ok  atividade por aparelho: tipos, filtro, preço antigo→novo, baixa de venda não duplica
+  ok  fotos: lixeira (apagar, restaurar, apagado por outro, cheia, esvaziar com ESVAZIAR)
+  ok  login único: sessão só ao painel certo, com o app destravado não pede PIN de novo, painel entrega a sessão digitada
+  ok  atualização pronta fica nas notificações urgentes
+  ok  janela de atualização e abertura com logo
+  ok  46c: Pedidos online com o ⏻ — baixa e impressão automáticas ligam na janela, na hora; verde ligado, cinza desligado; saiu de Ajustes
+  ok  contagem animada mantém as casas decimais
+  ok  botões teste/atualização sem estilo herdado nem redesenho
+  ok  Ajustes sem lembretes/nota; botão em gradiente; troca desliza
+  ok  aviso dentro do app alinhado
+  ok  + na lista vai direto ao pedido com a foto voando
+  ok  lista de vendas (B): cores abrem logo abaixo, cada uma com o seu +
+  ok  tabelas de preço: ordem das margens, sugestão, chip e mensagem
+  ok  preço estável do site: trava, alta >3%, 30 dias com 2%, arredonda 1.000 para cima
+  ok  S370: Catálogo só varejo (sem a chave Varejo | Atacado)
+  ok  vitrine: arrastar de lado troca a peça e para baixo fecha
+  ok  compartilhar catálogo: o botão entra no modo de escolher peças do Compartilhar novo (a janela antiga saiu)
+  ok  voltar no tempo: guarda mudança de nome, custo e estoque; restaura nome e custo; não restaura estoque
+  ok  toque A: grade abre a vitrine direto (sem prévia); lista abre as cores no lugar (até com 1 cor) e + de 1 cor vai ao pedido
+  ok  enviar bonito: segurar seleciona, barra, cliente estrangeiro em R$, preço troca a moeda
+  ok  tocar na mesma aba não anima
+  ok  clientes: cadastro automático acha por telefone/e-mail, avisa duplicado e junta
+  ok  pedidos online: abas por urgência, busca e tempo de espera
+  ok  sons e avisos: som por tipo, janela de escolha e sem som
+  ok  atualização ao vivo: sem o carregador velho; "pronto" 1 vez no 1º desenho; baixa o pacote com a soma; troca; não volta para versão ruim; no máximo 2 pacotes
+  ok  pacote e canal: publicar só em /teste/ (oficial igual); promover = mesmo pacote e mesma soma; pacote publicado não muda; no PC volta para a última boa, soma errada não instala, ≤ 2 pastas
+  ok  canal: um pacote só; a casca diz se é teste; "se é teste" só no src/nucleo/canal.js; oficial busca /version.json e o APK LaFouch-, sem faixa; teste busca /teste/, APK LaFouch-Teste-, faixa TESTE; o build-apk gera os dois
+  ok  Android num lugar só: todo workflow que cria o Android roda o patch-android-sdk (compile 35, mínimo 23); atualização ao vivo em versão fixa
+  ok  gravador de bordo: nos dois canais o erro grave vai à nuvem de TESTE (nunca a loja) com o registro, no máximo 20 por hora, o mesmo caso só soma; o toque sem texto
+  ok  casos na nuvem: no Teste a Central lê stellaPendencias do Argus (caso com contagem abre a tela do caso; aviso sem contagem, como a cota, é linha simples); o oficial não lê
+  ok  o sino por cima: das Notificações, o voltar do aparelho e o sino de novo voltam ao lugar de onde se veio; o nome do sino é Notificações
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/app/tests/run.py", line 6428, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/app/tests/run.py", line 2524, in main
+    await pr.evaluate("i => document.querySelector('#v-central [data-act=view][data-id=' + i + ']').scrollIntoView({ block: 'center' })", alvo); await pr.wait_for_timeout(500)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 16713, in evaluate
+    await self._impl_obj.evaluate(
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/_impl/page.py", line 894, in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 380, in evaluate
+    result = await self._channel.evaluateExpression(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of null (reading 'scrollIntoView')
+    at eval (eval at evaluate (:370:30), <anonymous>:1:77)
+    at UtilityScript.evaluate (<anonymous>:377:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
