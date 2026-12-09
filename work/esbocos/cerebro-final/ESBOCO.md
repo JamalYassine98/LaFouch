@@ -52,6 +52,14 @@ O índice (a busca) passa a ler TAMBÉM a casa na nuvem (as lições, os casos, 
 sessões (os olhos) e os robôs usam a MESMA porta. PROVA: uma lição gravada na nuvem aparece na busca do PC e da nuvem.
 
 ### 5 · Ligar tudo (o estudo sozinho, o ciclo) — depois da prova de raciocínio passar no PC
+LIGADO (ESBOCO–PC, 09/12, depois do 19/19 de raciocínio): o plantão do PC (central/plantao.py estudo_sozinho) chama ciclo.passo numa
+linha ao lado, uma olhada por minuto (o ciclo age de 30 em 30 min), com as funções de verdade: dono ocupado = central/dono.py (o dono
+escreveu na mesa, no chat ou na Central nos últimos 30 min; ou a última fala dele na memória) · placa ocupada = um 'estuda' rodando, a
+voz/o gesto agora ou esperando, ou outro programa na placa · pendências e a resposta da sobra = cotas.pendencias_do_dono e
+cotas.resposta_sobra · os PAGOS (Claude, plano) só com a sobra que o dono liberou (estudo.abertas pagos; sem o sim = só o grátis).
+Falta da NUVEM/APP: o lugar da resposta do dono à pergunta da sobra (a página stellaCotas 'sobra-<ciclo>' {dono, ultimo, perguntou})
+e o robô poder contar as pendências — até lá o Claude nunca estuda sozinho (seguro). A hora EXATA da renovação na pergunta vem quando
+o Argus ler a página do plano.
 ### (B7, o treino do modelo do PC: mais tarde, com centenas de casos aprovados.)
 
 ## Custo

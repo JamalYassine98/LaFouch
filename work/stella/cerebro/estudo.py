@@ -93,19 +93,25 @@ def pc_vivo():
     except Exception: return False
 
 
-def abertas(agora=None, tudo=False, pc=None, semana=None):
+SEM_SIM = 'sem o sim do dono (os pagos só estudam com a sobra que ele liberou)'
+def abertas(agora=None, tudo=False, pc=None, semana=None, pagos=None):
     """{faixa: motivo} das ABERTAS agora e {faixa: por que fechada} das fechadas — perguntado de novo a cada item.
+    pagos = os US$ do Claude que o dono LIBEROU para o estudo (cotas.sobra_estudo 'pode'; 0 = sem o sim dele: o Claude e o plano
+    fecham — os pagos NUNCA estudam sem o sim, dono 07–08/12); None = quem chama já decidiu (as provas da faixa).
     semana = a leitura da página de uso do plano: {'livre': fração da semana que sobra, 'dias': dias até virar, 'dono_ocupado': bool}
     (None = não lida — a faixa do plano fica fechada: sem ler, não usa)."""
-    a, f = {}, {}
-    if not semana: f['plano'] = 'a semana do plano não foi lida (o Argus lê a página de uso no PC)'
+    a, f = {}, {}; sem_sim = pagos is not None and pagos <= 0
+    if sem_sim: f['plano'] = SEM_SIM
+    elif not semana: f['plano'] = 'a semana do plano não foi lida (o Argus lê a página de uso no PC)'
     elif semana.get('dono_ocupado'): f['plano'] = 'o dono e as sessões estão usando o plano agora (eles primeiro)'
     elif semana.get('dias', 9) > 2: f['plano'] = 'a sobra da semana só perto da virada (faltam %d dias)' % semana['dias']
     elif (semana.get('livre') or 0) <= SEMANA_DONO: f['plano'] = 'não sobra da semana além da parte do dono'
     elif not (pc_vivo() if pc is None else pc): f['plano'] = 'o PC está desligado (o Claude Code roda nele)'
     else: a['plano'] = '%d%% da semana sobrando' % int((semana['livre'] - SEMANA_DONO) * 100)
     orc, gasto = orcamento_claude(agora, tudo), gasto_estudo_hoje(agora)
-    if gasto is None: f['claude'] = 'sem o caderno das cotas'
+    if pagos: orc = min(orc, pagos)
+    if sem_sim: f['claude'] = SEM_SIM
+    elif gasto is None: f['claude'] = 'sem o caderno das cotas'
     elif orc <= gasto: f['claude'] = 'o Claude do estudo de hoje acabou (sobra do mês repartida pelos dias)' if orc else 'sem sobra dos créditos do mês'
     else: a['claude'] = 'US$ %.2f para hoje' % (orc - gasto)
     if cotas.pode('groq', 0, agora): a['groq'] = 'aberto'
@@ -126,11 +132,11 @@ def escolhe(fila, faixa, abertas_, ocupados=()):
     return min(cand, key=lambda x: (x['prioridade'], ult.get(x['area'], 0), x['id']), default=None)
 
 
-def rodada(fila, fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, semana=None):
+def rodada(fila, fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, semana=None, pagos=None):
     """UMA rodada: cada faixa aberta pega o seu item e as três trabalham AO MESMO TEMPO (threads). fazer(item, faixa, degraus) →
     {'estado': 'feito' | 'caiu' | 'pulou', 'onde_parou': …, 'gasto_usd': …}. Volta {faixa: id} do que rodou e as fechadas."""
     if dono_chamou(): return {'rodou': {}, 'fechadas': {'todas': 'o dono chamou — o estudo para na hora'}}
-    a, f = abertas(agora, tudo, pc, semana)
+    a, f = abertas(agora, tudo, pc, semana, pagos)
     pega, ocup = {}, set()
     for fx in FAIXAS:
         if fx in a:
@@ -155,12 +161,12 @@ def rodada(fila, fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: Fal
     return {'rodou': {fx: it['id'] for fx, it in pega.items()}, 'fechadas': f}
 
 
-def estuda(fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, rodadas=1000, espera=lambda s: None, semana=None):
+def estuda(fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, rodadas=1000, espera=lambda s: None, semana=None, pagos=None):
     """estuda até acabar a fila ou até nenhuma faixa poder (aí diz quando tentar de novo) — guardando a fila a cada rodada."""
     fila = le()
     for _ in range(rodadas):
         if not any(x['estado'] == 'fila' for x in fila): grava(fila); return {'fim': 'a fila acabou', 'fila': fila}
-        r = rodada(fila, fazer, agora, tudo, pc, dono_chamou, semana); grava(fila)
+        r = rodada(fila, fazer, agora, tudo, pc, dono_chamou, semana, pagos); grava(fila)
         if 'todas' in r['fechadas']: return {'fim': r['fechadas']['todas'], 'fila': fila}
         if not r['rodou']: return {'fim': 'nenhuma faixa pode agora: ' + '; '.join('%s — %s' % kv for kv in r['fechadas'].items()), 'fila': fila}
     return {'fim': 'o teto de rodadas', 'fila': fila}
