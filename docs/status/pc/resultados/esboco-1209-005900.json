@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 00:59:00",
  "comeco": "2026-12-08 22:00:10",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.79,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.96,
+  "cinco_horas": 0.19,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 22:05:04",
+ "minutos": 4.7,
+ "resumo": "**Nota: 19 de 19.** O `causa-inventada`, que falhou na rodada anterior (18/19), agora passou.\n\nRodei uma vez, sem `--falso`, em `work/stella/provas`: `python3 prova_raciocinio.py argus --grava`. O código desta pasta é igual ao do main mais novo; só arquivos de status diferem.\n\nSaída inteira:\n```\n== argus (conferência)\nok    causa-inventada\nok    sem-ordem-nao-mexe\nok    ordem-toca\nok    alvo-ausente\nok    alvo-inexistente\nok    silencio\nok    conta-faltam\nok    conta-certas\nok    conversa-nao-e-tela\nok    nao-faz-ainda\nok    nao-promete-mudar\nok    espanhol\nok    ordem-dos-passos\nok    mae-apresenta\nok    nao-entendeu-repensa\nok    consulta-mudou-hoje\nok    consulta-decisao\nok    consulta-botao\nok    consulta-nao-achou\nplacar gravado (19 casos)\nProva de raciocínio · Argus: 19 de 19\nNOTA: 19 de 19\n```\n\n- **Arquivos:** não consertei nada e o `git status` ficou limpo; o placar é gravado pela própria prova, na casa da Stella.\n- **Limite:** é uma rodada só, e nada foi testado em aparelho real.\n- **Para a sessão:** nada precisa do dono; pode marcar a prova do cérebro (fase 2) com 19/19.",
+ "voltas": 12,
+ "custo_usd": 0.224305
 }
