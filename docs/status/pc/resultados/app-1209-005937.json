@@ -7,8 +7,21 @@
  "pedido_em": "2026-12-09 00:59:37",
  "comeco": "2026-12-08 21:59:56",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "parado",
  "conta": "plano",
  "teto_hoje_usd": 24.79,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.96,
+  "cinco_horas": 0.27,
+  "estado": "allowed_warning"
+ },
+ "saiu": -9,
+ "fim": "2026-12-08 23:00:27",
+ "minutos": 60.3,
+ "resumo": "Aguardando diagnóstico, olhos e as fotos dos olhos.",
+ "voltas": 12,
+ "custo_usd": 7.645027,
+ "motivo": "passou de 60 min"
 }
