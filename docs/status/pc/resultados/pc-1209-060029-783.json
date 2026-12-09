@@ -8,11 +8,11 @@
  "comeco": "2026-12-09 06:02:05",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 29.58,
- "gasto_hoje_usd": 10.04,
- "fonte_chave": "none",
+ "gasto_hoje_usd": 15.94,
+ "fonte_chave": "ANTHROPIC_API_KEY",
  "plano": {
   "semana": 1,
   "cinco_horas": 0.09,
@@ -23,5 +23,11 @@
   "voltas": 1,
   "limite": true,
   "resumo": "You've hit your weekly limit · resets Dec 12, 2am (America/Asuncion)"
- }
+ },
+ "saiu": 0,
+ "fim": "2026-12-09 06:44:02",
+ "minutos": 41.0,
+ "resumo": "O dono fechou a mesa 979523, então parei de escutar. Os dois consertos já estão no main, mas o segundo só vai ser testado de verdade na próxima mesa.\n\n**O que o dono pediu e o que eu respondi**\n- **\"O Argus não ativa o Haiku e não chama as sessões\":**\n  - O caderno do Argus (`work/stella/cerebro/caderno/BASE.md`) ainda dizia \"Ainda NÃO faz: chamar ou acordar sessões\". O Haiku seguia isso, e não a instrução que manda chamar a sessão ou levar o recado. Corrigi o texto e pus uma prova que falha se essa frase voltar.\n  - O Haiku em si funciona: os créditos estão abertos (US$ 11 de 100 usados) e uma pergunta de teste respondeu em 0,7 s. O Haiku e o Groq ficaram marcados como \"doentes\" por 10 min depois de 3 falhas seguidas às 08:59, provavelmente uma queda de internet, e voltam sozinhos.\n  - Subiu no main como `4c7a7b658`.\n- **Gastar até 90% menos tokens, \"a Fênix e a escada inteligente\":**\n  - **Causa:** o olho da mesa nascia sempre em Opus, porque a instrução dele tem \"Mudança no código\" e a escada entendia isso como programar. Ele ainda ficava 50 min numa conversa só, relendo tudo a cada resposta. Hoje o plano bateu no limite e este trabalho continuou pelos créditos.\n  - **Conserto:** agora o plantão escuta a mesa sozinho (Python, sem gastar tokens). Cada mensagem do dono acorda um olho novo e curto, que lê as últimas 12 falas da mesa.\n  - O modelo é escolhido pela mensagem do dono, sem o nome do começo (\"PC, …\"): \"lista/conta/lê\" vai para o Haiku, conversa vai para o Sonnet, \"conserta/implementa\" vai para o Opus. Um olho por vez por sessão.\n  - Subiu no main como `7ad53e804`.\n- **\"Só tem você aqui\":** expliquei que as sessões paradas não gastam nada; agora só gastavam eu e o Argus.\n\n**Arquivos mudados**\n- `tools/mesa.py`: a escuta pode ser usada por código e há o comando novo `mesa.py ultimas`.\n- `work/stella/central/ponte_stella.py`: o plantão escuta a mesa e cria um olho por mensagem.\n- `work/stella/central/trabalho.py`: `pede_local` aceita o modelo, e `olha` tem uma trava para o plantão e a escuta não começarem o mesmo pedido duas vezes.\n- `work/stella/cerebro/caderno/BASE.md`: a frase corrigida.\n- Provas: `prova_chat_pc.py` e `prova_argus_chama_olho.py`, mais o `diag_haiku.py` novo (mostra créditos, chave e saúde do Haiku).\n\n**Provas**\n\n| Prova | Resultado |\n|---|---|\n| `prova_argus_chama_olho` | 17/17 |\n| `prova_chat_pc` | 28/28 |\n| `prova_trabalho` | 41/41 |\n| `prova_conversa_grupo` | 21/21 |\n| `prova_argus_obedece` | 27/28 (a falha é anterior à minha mudança: o texto \"Não sei a causa, senhor.\" mudou no `b9ba156da`) |\n| `prova_cerebro` | 2 falhas, ambas anteriores à minha mudança: este ambiente tem a chave da Anthropic, que a prova espera não encontrar |\n| `prova_plantao` | não rodou: aqui fora do venv falta o PIL, e o venv precisa de aprovação |\n\n**O que falta**\n- **Dono:** abrir uma mesa nova chamando o PC, para testar de verdade o plantão escutando e o modelo escolhido por mensagem.\n- **Sessão:**\n  - Apagar o `work/stella/provas/le_mesa.py`. Ele foi junto no `4c7a7b658` e agora é substituído pelo `mesa.py ultimas`, mas o `git rm` precisa de aprovação.\n  - RETRATOS e IDEIAS continuam sem conseguir entrar na mesa pelo `mesa.py` (problema anterior).\n  - Conversa curta ainda vai ao Sonnet, não ao Haiku. Ajustar isso na escada é com a ESBOCO.",
+ "voltas": 136,
+ "custo_usd": 5.8977623999999995
 }
