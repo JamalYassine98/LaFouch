@@ -17,7 +17,7 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     'digita': ({'campo': str, 'texto': str}, {}), 'espera': ({'ms': int}, {}), 'coleta': ({'modo': str}, {}), 'foto': ({}, {}),
     'fim': ({'total': int, 'difs': int}, {}),
     # os dois lugares (dono 09/12 18:35): sem a vez a sessão testa à vontade no cômodo dela (a réplica; não vale como prova); a tela do
-    # dono é de UM olho por vez e quem a dá é o DONO (v680) — 'puxa' = PEDIR a vez: ele vê "pede a sua tela · Dar ›" e a ordem responde
+    # dono é de UM olho por vez e quem a dá é o DONO (v680) — 'puxa' = PEDIR a vez: ele vê "Posso ir até a sua tela? · Pode ›" e a ordem responde
     # ok=False na hora; mande puxa de novo depois — ok=True só com o sim dele e a tela livre. SEMPRE mande puxa antes de uma sequência na
     # tela de verdade (ele pode tirar você a qualquer hora: sem a vez as ordens vão à réplica). 'solta' = devolver ao terminar
     'puxa': ({}, {}), 'solta': ({}, {}),
