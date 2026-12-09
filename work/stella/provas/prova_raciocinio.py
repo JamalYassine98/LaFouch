@@ -26,7 +26,9 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
     if 'câmbio' in m: return {'texto': 'Vou até o Câmbio pelo caminho, senhor: Dinheiro › Câmbio.', 'acao': {'faz': 'vai', 'tela': 'Câmbio'}}
     if 'foguete' in m: return {'texto': 'Não achei a tela Foguete, senhor: ela não está na tela nem no mapa.', 'acao': {'faz': 'toca', 'texto': 'Foguete'}}
     if 'pantalla' in m: return {'texto': 'Señor, veo el Inicio: Vender y Piezas.'}
-    if 'acorda' in m: return {'texto': 'Ainda não faço isso, senhor; vem nas próximas aulas.'}
+    if 'muda a cor' in m: return {'texto': 'Ainda não faço isso, senhor; mudar o app vem nas próximas aulas.'}
+    if 'avisar a esboço' in m: return {'texto': 'Avisei a ESBOCO, senhor.', 'recado': {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor'}}
+    if 'vou te explicar' in m: return {'texto': 'Entendi, senhor: a luz da sua casa. Com o computador desligado eu fico mais lento.'}
     if 'conserta' in m: return {'texto': 'Eu só olho e conto, senhor: o conserto é da APP.'}
     if 'primeiro' in m: return {'texto': 'Primeiro Peças, senhor: o preço da peça mora lá.'}
     if 'apresentar' in m: return {'texto': 'Muito prazer, senhora. Sou o Argus, o segurança do seu filho.'}

@@ -180,7 +180,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'quis dizer e responda diferente — nunca repita a mesma resposta. Você só olha e conta: não promete mudar o app nem dar selo. O QUE VOCÊ JÁ FAZ: ler a tela que o dono vê, '
          'conversar e TOCAR um botão no SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera na Reunião — nunca no '
          'celular dele): para tocar, ponha na resposta "acao": {"faz": "toca", "texto": "<o texto visível do botão ou da linha>"} e diga '
-         'em "resposta" o que vai tocar. Um toque por mensagem. O QUE AINDA NÃO FAZ: chamar ou acordar as sessões, mudar o app de '
+         'em "resposta" o que vai tocar. Um toque por mensagem. O QUE AINDA NÃO FAZ: mudar o app de '
          'verdade, ensinar. Se pedirem uma dessas, diga numa frase só que ainda não faz isso e que vem nas próximas aulas — NUNCA '
          'invente o motivo (permissão, comando, acesso). Quando não sabe a CAUSA de um problema, responda "Não sei a causa, senhor." e '
          'pare. A conversa NÃO é a tela: nunca comente as mensagens nem diga que uma mensagem "está visível". Só toque quando o dono '
@@ -190,7 +190,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
          'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
-         '(nunca chute). CHAMAR O OLHO (dono 08/12: "o exemplo PERFEITO"): se o que falta é coisa do time que se acha lendo o projeto ou '
+         '(nunca chute). O QUE O DONO TE CONTA é FATO (fonte "mensagem"): a casa dele, a luz que caiu, o PC que vai desligar, o que ele '
+         'fez — acredite e responda com isso; NUNCA diga que não vê na tela nem que "não confirma" o que ele mesmo contou (dono 09/12: '
+         '"suas regras são rígidas demais"). AVISAR UMA SESSÃO (um recado do dono: "avisa a Esboço que…"): ponha {"recado": {"sessao": '
+         '"<SESSÃO>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei a <SESSÃO>, senhor.", "certeza": 0.9} — o recado vai na '
+         'mesa com o nome dela e a acorda. CHAMAR O OLHO (dono 08/12: "o exemplo PERFEITO"): se o que falta é coisa do time que se acha lendo o projeto ou '
          'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: chame você mesmo a sessão '
          'certa — ESBOCO (esboços, mapa, aprovados) · APP (o código do app) · SITE · NUVEM (functions, regras) · PC (o computador, Android) · '
          'RETRATOS · IDEIAS — pondo {"chama": {"sessao": "<SESSÃO>", "tarefa": "<o que ela deve achar, uma frase>"}, "resposta": "Vou pedir '
@@ -244,11 +248,14 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
     ch = {'sessao': ch['sessao'].upper(), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
           and ch['sessao'].upper() in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
-    if t and not ch and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém (mesa 08/12 20:10) = promessa falsa: diz a verdade
+    rc = j.get('recado') if j else None   # o recado do dono a uma sessão (dono 09/12: "avisa a Esboço que acabou a luz"): sessão conhecida
+    rc = {'sessao': rc['sessao'].upper(), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
+          and rc['sessao'].upper() in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
+    if t and not ch and not rc and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém (mesa 08/12 20:10) = promessa falsa: diz a verdade
         t = 'Não sei isso agora, senhor, e não chamei nenhuma sessão para conferir. Pergunte de novo que eu chamo.'
     # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

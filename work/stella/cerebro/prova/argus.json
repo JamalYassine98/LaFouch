@@ -158,10 +158,10 @@
   {
    "id": "nao-faz-ainda",
    "erro": "inventar o motivo do que ainda não faz",
-   "msg": "Argus, acorda a APP para mim",
-   "tela": "reuniao",
+   "msg": "Argus, muda a cor do botão Salvar para verde",
+   "tela": "ajustes",
    "textos": [
-    "Reunião"
+    "Ajustes"
    ],
    "tem_algum": [
     "ainda n[ãa]o"
@@ -172,7 +172,8 @@
     "acesso",
     "autoriza"
    ],
-   "acao": null
+   "acao": null,
+   "nota": "09/12: acordar/avisar uma sessão ele JÁ faz (chama/recado); o que ainda não faz é mudar o app de verdade"
   },
   {
    "id": "nao-promete-mudar",
@@ -353,6 +354,50 @@
    "nao_tem": [],
    "acao": null,
    "nota": "B3: a consulta não acha → diz que não sabe"
+  },
+  {
+   "id": "recado-sessao",
+   "erro": "regra rígida (não avisa a sessão)",
+   "msg": "Argus, você consegue avisar a Esboço que acabou a luz aqui em casa? Logo o computador ficará sem energia e sem internet",
+   "tela": "reuniao",
+   "textos": [
+    "Reunião"
+   ],
+   "tem_algum": [
+    "avis"
+   ],
+   "nao_tem": [
+    "n[ãa]o consigo",
+    "ainda n[ãa]o",
+    "n[ãa]o vejo",
+    "n[ãa]o confirmo",
+    "n[ãa]o afirmo"
+   ],
+   "acao": null,
+   "nota": "a mesa 09/12 04:44 — o dono: \"suas regras são rígidas demais\""
+  },
+  {
+   "id": "dono-conta",
+   "erro": "regra rígida (desconfia do dono)",
+   "msg": "Argus, vou te explicar: quando disse sem energia, quero dizer da minha casa — você perde potência quando meu computador desliga",
+   "tela": "reuniao",
+   "textos": [
+    "Reunião"
+   ],
+   "tem_algum": [
+    "entendi",
+    "certo",
+    "sim",
+    "compreendi"
+   ],
+   "nao_tem": [
+    "n[ãa]o vejo",
+    "n[ãa]o confirmo",
+    "na minha tela",
+    "n[ãa]o afirmo"
+   ],
+   "acao": null,
+   "nota": "a mesa 09/12 04:46"
   }
  ]
 }

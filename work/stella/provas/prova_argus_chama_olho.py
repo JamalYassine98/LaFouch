@@ -51,4 +51,19 @@ V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', []
          pensa=lambda *a: {'texto': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []})
 time.sleep(0.2); V.chama_olho = _co
 caso('na mesa: o Argus diz que vai pedir e chama o olho', FALAS and 'Vou pedir à ESBOCO' in FALAS[0] and CHAMOU == [{'sessao': 'ESBOCO', 'tarefa': 'contar'}], (FALAS, CHAMOU))
+# 4 · O RECADO (dono 09/12 04:44: "Argus, você consegue avisar a Esboço que acabou a luz?" → ele dizia que não chama as sessões)
+escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei a ESBOCO, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'esboco', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
+ferramentas.antecipa = lambda m: []
+r = PS.conversa('Argus, avisa a Esboço que acabou a luz aqui em casa', lugar='reuniao')
+caso('a conversa devolve o recado (sessão conhecida, texto curto)', r['recado'] == {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'} and 'Avisei' in r['texto'], r)
+escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'ROOT', 'texto': 'x'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
+caso('recado para quem não é sessão é ignorado', PS.conversa('Argus, avisa o root', lugar='reuniao')['recado'] is None)
+escada.soma = _soma; ferramentas.antecipa = _ant
+FALAS.clear()
+V.atende('Argus, avisa a Esboço que acabou a luz', '2026-12-09T04:44:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao',
+         pensa=lambda *a: {'texto': 'Avisei a ESBOCO, senhor.', 'recado': {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor'}, 'degrau': 'Groq', 'caminho': []})
+caso('na mesa: o recado sai com o NOME da sessão no começo (a escuta dela acorda)', any(f.startswith('ESBOCO, recado do senhor: acabou a luz') for f in FALAS), FALAS)
+sys.path.insert(0, os.path.join(L, 'work', 'stella', 'central')); import quem
+caso('"ESBOCO, recado do senhor: …" chama a ESBOCO pela regra única de para quem é', 'ESBOCO' in quem.chamados('ESBOCO, recado do senhor: acabou a luz'))
+caso('a escuta das sessões acorda com o Argus chamando pelo nome', "(m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(" in open(os.path.join(L, 'tools', 'mesa.py'), encoding='utf-8').read())
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
