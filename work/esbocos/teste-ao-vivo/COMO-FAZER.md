@@ -49,7 +49,7 @@ resumo). Nada mais muda. No app oficial (endereço localhost) a linha, as açõe
 
 ## Como fazer — ESBOCO (o Argus)
 - **Um lugar só para o caminho até a tela:** hoje os passos dos Retratos são texto de código (`()=>window.__argus.aba(0)` …). Eles
-  passam a ser DADOS no vocabulário do condutor (`{faz:'aba',n:0}`, `{faz:'toca',nome:'…',k:0}`) — os mesmos para o simulador, o
+  passam a ser DADOS no vocabulário do condutor (`{faz:'aba',aba:0}`, `{faz:'toca',nome:'…',k:0}`) — os mesmos para o simulador, o
   Android emulado e o celular. Migração dos Retratos e Projetos com backup, contagem e as provas (é a maior parte do trabalho).
 - **A coleta do Android vira a coleta do aparelho** (`setor_app/no_emulador/coleta.py`): o que muda é só o TRANSPORTE — hoje `ev()` fala
   com o WebView pelo adb + CDP; amanhã fala também pela sala. A lógica (que telas, que modos, o que guardar) fica num lugar só.
@@ -75,7 +75,7 @@ Firestore do lafouch-teste (REST, como o resto do app):
 - `salas/{codigo}` (o aparelho cria): `{ uid, criada: hora do servidor, vence: criada + 3600 s, estado: "esperando"|"ligada"|"parada"|"terminada", versao: APP_BUILD, passo: n, total: N, agora: "nome da tela", difs: n }` — o app atualiza `passo`, `total`, `agora`, `difs` e `estado` (é o que a faixa e a janela mostram).
 - `salas/{codigo}/ordens/{n}` (a sessão escreve; n = 1, 2, 3… em ordem, com zeros à esquerda: `0001`): `{ n, faz, ...argumentos, criada }`.
   Vocabulário FECHADO (o resto é recusado com `erro: "fora do vocabulário"`; nunca `eval`):
-  `{faz:"aba", n}` · `{faz:"view", id}` · `{faz:"toca", nome, k?:0}` · `{faz:"rola", y}` · `{faz:"digita", campo, texto}` · `{faz:"espera", ms}` (máx. 10000) · `{faz:"coleta", modo:"retrato"}` · `{faz:"foto"}` · `{faz:"fim", total, difs}`.
+  `{faz:"aba", aba}` (qual aba; `n` é só o número da ordem — 09/12, v673) · `{faz:"view", id}` · `{faz:"toca", nome, k?:0}` · `{faz:"rola", y}` · `{faz:"digita", campo, texto}` · `{faz:"espera", ms}` (máx. 10000) · `{faz:"coleta", modo:"retrato"}` · `{faz:"foto"}` · `{faz:"fim", total, difs}`.
 - `salas/{codigo}/respostas/{n}` (o aparelho escreve, o mesmo n da ordem): `{ n, ok: true|false, erro?, tela: S.view, coleta?: {…o que o Argus coleta hoje (retrato.COLETA)…}, foto?: "salas/{codigo}/fotos/{n}.jpg", ms }`.
 - Fotos: Storage do teste `salas/{codigo}/fotos/{n}.jpg` (JPEG ≤ 400 KB).
 - O app lê as ordens novas a cada 2 s (a partir da última respondida) só enquanto `estado` = "ligada"; "Parar o teste" = `estado: "parada"` (a sessão vê e para).
