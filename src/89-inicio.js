@@ -208,11 +208,6 @@
         '<div class="tedit"><button type="button" class="x" data-act="inicioRm" data-id="' + id + '" aria-label="Remover ' + t[0] + '">' + ICO.x + '</button></div></div>'
       );
     }).join('');
-    // REUNIÃO (só no LaFouch Teste; o quadrado "Esboços" aprovado 02/12 virou a mesa, dono 05/12 15:44): um lugar como Clientes e Atacado
-    if (!ed && typeof reuTeste === 'function' && reuTeste()) {
-      var nM = reuNaMesa().length, nE = (REU.lista || []).length;
-      grid += tileHtml('data-act="reuniao"', 'reu', 'Reunião', nM ? [nM + ' na mesa', 'g'] : nE ? [nE + ' para aprovar', 'w'] : ['mesa fechada', ''], '', false);
-    }
     var livres = INI_TODOS.filter(function (id) {
       return L.indexOf(id) < 0 && B.indexOf(id) < 0;
     });

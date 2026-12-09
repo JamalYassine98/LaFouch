@@ -9,38 +9,95 @@
   // app → site' — o pedido de rodada vai pela caixa de mensagens)
   var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
   function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
-  var SA_OLHOS = 8;
-  function saRodada() { return S.argusRodada || null; }   // parte 2: { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
+  // CADA OLHO É UMA SESSÃO + UMA CÂMERA (aprovado 08/12, work/esbocos/reuniao-unica): os 8 olhos têm o nome da sessão; na conferência
+  // a câmera n é o olho n (o navegador do PC); fora dela, o olho faz o trabalho da sessão. O CARTÃO do olho é UM desenho só, o mesmo
+  // tamanho nos 5 estados, nesta ordem: NA MESA (o CÔMODO dela ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… +
+  // Chamar ›) · NO PC (o pedido do olho–PC: o que faz) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera
+  // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
+  var SA_NOMES = [['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias'], ['AJUDANTE', 'Ajudante']];
+  var SA_OLHOS = SA_NOMES.length;
+  function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
     var r = saRodada(), o = r && r.olhos ? r.olhos.filter(function (x) { return x.n === n; })[0] : null;
     return o || { n: n, tela: '', estado: 'livre' };
   }
-  function saNomeOlho(n) { return 'Olho ' + n; }
-  function saMon(o, cls) {
-    var at = o.estado === 'at' || o.estado === 'al';
-    return '<button type="button" class="saMon' + (cls ? ' ' + cls : '') + (at ? ' at' : '') + '" data-act="saOlho" data-id="' + o.n + '" aria-label="Ampliar o ' + saNomeOlho(o.n) + '">' +
-      '<span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '</span>') + '</span>' +
-      '<span class="saEt"><i></i>' + saNomeOlho(o.n) + (o.tela ? ' · ' + esc(o.tela) : '') + '</span></button>';
+  function saNomeOlho(n) { return SA_NOMES[n - 1][1]; }
+  function saN(id) { for (var i = 0; i < SA_NOMES.length; i++) if (SA_NOMES[i][0] === id) return i + 1; return 0; }
+  // o estado do olho (um lugar só): id = a sessão (ou ARGUS, a cadeira fixa da mesa, que só tem "na mesa")
+  function olhoEstado(id) {
+    var n = saN(id), p = typeof reuNaMesa === 'function' && reuTeste() ? reuNaMesa().filter(function (x) { return x.id === id; })[0] : null;
+    if (p && !p.vem) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };   // a tela do cômodo dela (a reunião nova)
+    if (p) return { e: 'chamado', p: p, diz: 'chamando' };
+    var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
+    if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
+    if (pc && pc.faz) return { e: 'pc', diz: 'no PC', faz: pc.faz };
+    var o = n ? saOlho(n) : null;
+    if (o && o.tela) return { e: 'conf', o: o, diz: o.tela, at: o.estado === 'at' || o.estado === 'al' };
+    return { e: 'livre', diz: 'livre' };
+  }
+  function olhoNome(id) { var n = saN(id); return n ? saNomeOlho(n) : id === 'ARGUS' ? 'Argus' : id; }
+  // o que a obra diz (um lugar só: a câmera, a visita): "construindo Ajustes · passo 2 de 5" → "testando"
+  function olhoObraDiz(o) { return o.estado === 'construindo' ? 'construindo ' + o.nome + ' · passo ' + o.passo + ' de ' + o.de : 'testando'; }
+  // a linha do andamento da obra (o passo de verdade), no pé da câmera e da visita
+  function olhoObraLinha(o) { return '<span class="obLinha" aria-hidden="true"><i style="transform:scaleX(' + (o.estado === 'construindo' ? (o.passo / o.de).toFixed(3) : 1) + ')"></i></span>'; }
+  function olhoCartao(id, cls) {
+    var c = olhoEstado(id), n = saN(id), nome = olhoNome(id), k = 'saMon olho-' + c.e + (c.obra ? ' obra' : '') + (cls ? ' ' + cls : '') + (c.at ? ' at' : '');
+    var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), et = '<span class="saEt"><i></i>' + esc(nome) + (curto ? (c.curto ? ' · ' + esc(c.curto) : '') : ' · ' + esc(c.diz)) + '</span>';
+    if (c.obra) return '<button type="button" class="' + k + '" data-act="reuCam" data-id="' + id + '" aria-label="Entrar na obra de ' + esc(nome) + ': ' + esc(c.diz) + '"><span class="saTela"><span class="cmdVaga" data-cmd="' + id + '"></span></span>' + olhoObraLinha(c.obra) + et + '</button>';
+    if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
+      '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
+    var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
+      : c.e === 'pc' ? '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'
+      : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';
+    var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
+      : c.e === 'pc' ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
+      : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
+    return '<button type="button" class="' + k + '" ' + act + '><span class="saTela">' + tela + '</span>' + et + '</button>';
   }
   var ICO_OLHO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  // O CARTÃO QUE SE ADAPTA (o dono 08/12 à tarde; work/esbocos/reuniao-unica/ESBOCO.md "A CONVERSA DE 08/12"): o MESMO cartão do Argus
+  // nos dois momentos — nada some, só troca o que é mais importante agora. PARADO (nenhum olho trabalhando): o rosto inteiro dentro do
+  // quadro, sem círculo, no MESMO azul-noite da tela (o vídeo já nasce nesse fundo: nenhum retângulo de outra cor). TRABALHANDO: o rosto
+  // vai para o canto (abaixo do "‹ Stella", nunca por cima) e as câmeras ocupam o lugar — deslizar para o lado (a 4ª aparece cortada),
+  // as que trabalham primeiro, 8 bolinhas com a cor do estado. O AVISO não ganha linha na tela: a câmera fica amarela (tocar = a tela
+  // do problema, com a zona e o balão) e ele entra em Pendências como "novo". Pendências é o pé do cartão.
+  var SA_ORDEM = { mesa: 0, conf: 1, pc: 2, chamado: 3, livre: 4 };   // quem trabalha vem primeiro
+  function saTrabalhando() { return SA_NOMES.filter(function (x) { return olhoEstado(x[0]).e !== 'livre'; }).length; }
+  function saLinha(r, roda, nt) {
+    if (r && (roda || saSelo(r))) return '<b>' + r.feitas + '</b>/' + r.total + ' telas';
+    if (nt) return '<b>' + nt + '</b> ' + (nt === 1 ? 'olho trabalhando' : 'olhos trabalhando');
+    var sem = saSemRodada(); return sem === 'nenhuma conferência agora' ? SA_OLHOS + ' olhos livres' : esc(sem);
+  }
+  // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
+  function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
   function renderSalaArgus() {
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
-    var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
-    var roda = r && !saSelo(r) && r.feitas < r.total;
-    var nums = r ? (roda && SA_QUE[r.que] ? SA_QUE[r.que] + ' · ' : '') + '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
-    var est = r ? (saSelo(r) ? 'Selo dado' : roda ? 'Conferindo' : 'Em repouso') : 'Em repouso';
-    var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
-    var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
-      '<div class="saBar"><i style="width:' + (r ? Math.round(100 * r.feitas / Math.max(1, r.total)) : 0) + '%"></i></div>' +
-      '<div class="saBloco"><section class="saCena"><div class="saQ"><video class="saV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>' +
-      (roda ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (saSelo(r) ? ' ok' : '') + '">' + est + '</span></div>' +
-      '<div class="saLb">' + saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>') + '</div>' +
-      '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + saMon(saOlho(vez), 'on') + saMon(saOlho(pro), 'lado d') + '</div>' +
-      '<div class="saPts">' + Array.apply(null, Array(SA_OLHOS)).map(function (_, i) { var o = saOlho(i + 1); return '<i class="' + (i + 1 === vez ? 'on' : (o.estado === 'at' || o.estado === 'al') ? 'at' : '') + '"></i>'; }).join('') + '</div></section>' +
-      '<div class="saFaixa"><button type="button" class="saF" data-act="saPend" aria-expanded="' + !!S.saPend + '"><span>Pendências<small>' + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : 'nada agora') + '</small></span>' + SETA + '</button>' +
-      '<button type="button" class="saF" data-act="view" data-id="ajustes"><span>Mesa de trabalho<small>Ajustes</small></span><i aria-hidden="true">›</i></button></div>' +
-      (S.saPend ? '<section class="nvLista saPendL">' + (pend.length ? pend.map(linhaAv).join('') : '<div class="note n-ok">nada para o senhor agora</div>') + '</section>' : '');
+    var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
+    var tot = pend.length + novos, parado = !nt && !roda;
+    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
+    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
+      : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+        '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
+          .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
+        '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div>';
+    var pe = '<button type="button" class="saPend" data-act="view" data-id="argpend"><span>Pendências' + (tot ? ' · ' + tot : '') +
+      '<small>' + (tot ? (novos ? '<b>' + novos + ' novo</b>' + (pend.length ? ' · ' : '') : '') + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : '') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
+    el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
+  }
+  // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
+  // sozinhos como NOVOS (nenhuma linha de aviso no escritório) e não se perdem: tocar = as fotos do aviso, agora × aprovado. Sem o "+":
+  // a pendência nasce falando com o Argus. (Iniciar o laboratório / Aplicar no oficial = a parte seguinte, o esboço dela.)
+  function renderArgPend() {
+    var el = $('v-argpend');
+    if (!el || S.view !== 'argpend') return;
+    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus;
+    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · fale com ele para mostrar um problema</p></div></div>';
+    if (av) h += '<section class="nvLista"><div class="saGr">Novos · 1</div><button type="button" class="nvL ntL" data-act="saFotos" data-id="0"><span class="nvIc"><i class="ntPt" style="background:var(--warn)"></i></span>' +
+      '<span class="nvTx"><b>' + esc(av.texto || '') + '</b><small>' + esc(saNomeOlho(av.olho || 1)) + ' achou · agora × aprovado</small></span><i aria-hidden="true">›</i></button></section>';
+    if (pend.length) h += '<section class="nvLista">' + (av ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
+    if (!av && !pend.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
     el.innerHTML = h;
   }
   // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)
@@ -51,8 +108,7 @@
     var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
       '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
     var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
-    if (av) h += '<section class="saAv"><b>Atenção · conferi duas vezes</b><p>' + esc(av.texto || '') + '</p><div class="saTh">' +
-      [['agora', 'Agora'], ['aprovado', 'Aprovado']].map(function (x, i) { var u = saUrl(av.fotos && av.fotos[x[0]]); return '<button type="button" data-act="saFotos" data-id="' + i + '">' + (u ? '<img alt="" src="' + u + '">' : '') + '<span>' + x[1] + '</span></button>'; }).join('') + '</div></section>';
+    if (av) h += '<section class="saAv"><small>' + esc(saNomeOlho(o.n)) + ' achou</small><p>' + esc(av.texto || '') + '</p></section>';
     if (av) {} else if (feitos.length || fila.length) {
       h += '<section class="saLst">' + feitos.map(function (f) { return '<div class="' + (f.res === 'falha' ? 'mau' : 'ok') + '"><span>' + esc(f.tela) + '</span><span>' + (f.res === 'falha' ? 'aviso' : 'conferida ✓') + '</span></div>'; }).join('') +
         (o.tela ? '<div class="ag"><span>' + esc(o.tela) + '</span><span>conferindo</span></div>' : '') +

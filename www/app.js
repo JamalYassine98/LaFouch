@@ -25,6 +25,11 @@
   CANAL.nuvem.balde = CANAL.nuvem.p + '.firebasestorage.app'; // o Storage do projeto que o canal escolheu (Sala do Argus e foto do Teste ao vivo)
   CANAL.diagnostico = { p: NUVEM_TESTE.p, k: NUVEM_TESTE.k, canal: CANAL.nome };   // e como o pacote diz de qual app veio
   CANAL.sincroniza = CANAL_NUVEM_TESTE;
+  // O CÔMODO (Fila 144, a reunião nova; src/nucleo/comodos.js): o mesmo app aberto ESCONDIDO dentro do app do dono, um por sessão da
+  // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": sem faixa, sem mesa, sem
+  // conversa e sem nuvem; lê a casa (os mesmos dados, a mesma tela) e nunca guarda nem sincroniza (salvarAgora/saveSoon, syncCiclo).
+  CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
+  if (CANAL.comodo) { CANAL.aoVivo = false; CANAL.marca = false; }
   if (CANAL.marca) {
     var canalFaixa = function () {
       if (document.getElementById('canalFaixa')) return;
@@ -37,14 +42,472 @@
     // o núcleo roda antes do resto do app (o número da versão ainda não existe): a faixa entra quando a página termina de carregar
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', canalFaixa); else setTimeout(canalFaixa, 0);
   }
+  // ===== O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar; + as sessões no chat, aprovado 08/12) =====
+  // UMA conversa para o app inteiro, a mesma em todas as telas (o componente: src/nucleo/conversa.js) — saem as três de antes (a do
+  // laboratório, a do escritório do Argus e a da Mesa da Stella) e o azul próprio de cada uma. Fala-se com quem se chama pelo NOME no
+  // começo (uma regra só):
+  //   "Titan, …" (um robô)            → o robô (o pedido de conversa da Stella: stellaPedidos → a ponte do PC);
+  //   "APP, …" / "Esboço, …" (sessão) → a sessão: com a mesa aberta, a mensagem vai à sala e ela responde ao vivo; com a mesa fechada,
+  //                                     o pedido ao olho–PC dela (a ponte do PC; o resumo volta aqui — chatSessaoPC);
+  //   sem nome                         → quem estava falando com o senhor (a regra da mesa, CLAUDE.md 1d); ninguém = o Argus.
+  // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
+  var CHAT = null, CHAT_PRAZO = 60000, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
+  var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
+  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
+  var CHAT_SESSAO = { esboco: 'ESBOCO', app: 'APP', site: 'SITE', nuvem: 'NUVEM', pc: 'PC', plantas: 'PLANTAS', ideias: 'IDEIAS', retratos: 'RETRATOS', claude: '' };
+  function chatSemAcento(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function chatMesa() { return typeof TV === 'object' && TV.estado === 'testando'; }
+  // para quem vai a mensagem → {robos: [...], sessoes: [...]} (sessao '' = a sala inteira, como o "Claude, …"). VÁRIOS CHAMADOS (aprovado
+  // 08/12, item 6): "Titan e Semp, …" / "APP, Esboço, …" — os nomes do começo; cada um responde a sua parte.
+  function chatPara(t) {
+    var n = chatSemAcento(t), virgula = n.indexOf(','), R = [], SS = [];
+    var um = function (p) {
+      if (CHAT_ROBOS.indexOf(p) >= 0) { if (R.indexOf(p) < 0) R.push(p); return true; }
+      if (p === 'stella') { if (R.indexOf('argus') < 0) R.push('argus'); return true; }   // a Stella fala pela boca do Argus (o gerente da mesa)
+      if (Object.prototype.hasOwnProperty.call(CHAT_SESSAO, p)) { if (SS.indexOf(CHAT_SESSAO[p]) < 0) SS.push(CHAT_SESSAO[p]); return true; }
+      return false;
+    };
+    var partes = n.split(/\s*(?:,|\be\b|\by\b|&|\/)\s*/);   // "Titan e Semp, …" · "APP, Esboço, …": os nomes seguidos, até a 1ª palavra que não é nome
+    for (var i = 0; i < partes.length; i++) {   // sem vírgula, só o primeiro nome conta ("Argus me diz…")
+      var w = (partes[i].match(/^[^a-z]*([a-z]+)/) || [])[1] || '';
+      if (!um(w) || virgula < 0) break;
+    }
+    if (R.length || SS.length) return { robos: R, sessoes: SS };
+    var u = chatLista().filter(function (m) { return m.de !== 'dono' && !m.pensando; }).pop();   // sem nome: quem estava falando
+    if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
+    return { robos: [u && CHAT_ROBOS.indexOf(u.de) >= 0 ? u.de : 'argus'], sessoes: [] };
+  }
+  function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
+    var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
+    var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
+    return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+  }
+  function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+  function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
+  function chatConversa() {
+    if (CANAL.comodo) return;   // a conversa é do dono: o cômodo de uma sessão não tem (src/nucleo/comodos.js)
+    if (!S.chat && (S.msConv || S.saConv)) S.chat = (S.saConv || []).concat(S.msConv || []).filter(function (m) { return !m.pensando; });   // a conversa de antes (as duas) vira uma só
+    delete S.msConv; delete S.saConv;
+    if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+      quem: chatQuem,
+      rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+      fala: chatFala,
+      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
+      ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
+      envia: chatEnvia });
+    if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
+    (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
+    chatDesenha();
+  }
+  // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
+  // sessão) → do lugar dele; com o ponteiro dele na tela → do ponteiro; fora da tela → do TOPO, como a notificação do WhatsApp (o aviso
+  // do app, lfAvisoTopo, com a foto e o nome; tocar abre a conversa). Só a resposta NOVA avisa (a de antes fica nas Conversas).
+  function chatFala(m) {
+    if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
+    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0 && msBalao(m)) return true;
+    if ((S.view === 'mesa' || S.view === 'argus') && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;   // a câmera / o olho dela
+    var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
+    chatPerto(null);
+    var k = m.de + '|' + (m.em || '') + '|' + m.texto;
+    if (!CHAT_AVISADO[k] && Date.parse(m.em) >= CHAT_DESDE - 5000 && typeof lfAvisoTopo === 'function') {
+      CHAT_AVISADO[k] = 1;
+      var r = CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : 'img/stella/argus.jpg';
+      if (document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo (navegador e PC)
+      else lfAvisoTopo(chatQuem(m) + ' · agora', m.texto, function () { if (CHAT) CHAT.abre(true); }, { rosto: r, tempo: 8000, semVer: true });
+    }
+    return true;
+  }
+  function chatPonteiro(m) {   // o olho de quem falou, se está na tela: o dele mora no cômodo dele — à vista só na visita (comodos.js)
+    var s = m.de === 'claude' ? m.sessao : m.de === 'argus' ? 'ARGUS' : null, r = s && cmdOlho(s);
+    return r && r.isConnected ? r : null;
+  }
+  function chatPerto(m, el) {   // a fala ao lado do ponteiro (fica até o dono falar de novo)
+    var b = document.getElementById('cvPerto');
+    if (!m) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('p'); b.id = 'cvPerto'; b.className = 'cvPerto'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+    var h = '<small>' + esc(chatQuem(m)) + ' · agora</small>' + esc(m.texto);
+    if (b.innerHTML !== h) b.innerHTML = h;
+    var q = el.getBoundingClientRect(), x = Math.max(16, Math.min(innerWidth - b.offsetWidth - 16, q.left + 16)), y = q.top + 40;
+    if (y + b.offsetHeight > innerHeight - 160) y = Math.max(16, q.top - b.offsetHeight - 8);   // perto do pé: a fala vai para cima do ponteiro
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+  }
+  function chatEnvia(t) {
+    var d = chatPara(t), agora = new Date().toISOString(), eu = null;
+    if (d.sessoes.length && chatMesa()) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
+      var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
+      tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
+        .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
+    } else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+    d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
+    chatDesenha();
+  }
+  // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
+  // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
+  // ("a APP está trabalhando nisso") → o resumo de cada uma (e "esperando a APP conferir" quando mexeu em código: só entra no projeto
+  // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
+  // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
+  var CHAT_PC_PRAZO = 75 * 60000, CHAT_OLHANDO = {};
+  function chatSessaoPC(ses, t) {
+    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
+    var falas = ses.filter(Boolean).map(function (x) { return { de: 'claude', sessao: x, texto: '', pensando: 1 }; });
+    L.push(eu);
+    if (!falas.length) { delete eu.indo; L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
+    falas.forEach(function (f) { L.push(f); });
+    chatPede(t, 'sala').then(function (id) {
+      delete eu.indo;
+      if (!id) { falas.forEach(function (f) { delete f.pensando; f.erro = 1; f.em = new Date().toISOString(); f.texto = 'Não consegui mandar agora: entre na nuvem em Ajustes.'; }); saveSoon(); return chatDesenha(); }
+      falas.forEach(function (f) { f.pc = id; f.desde = eu.em; }); saveSoon(); chatDesenha(); chatAcompanha(id);
+    });
+    return eu;
+  }
+  function chatAcompanha(id) {   // olha o pedido até a resposta do PC: a cada 3 s no 1º minuto, depois a cada 20 s (até 75 min)
+    if (CHAT_OLHANDO[id]) return; CHAT_OLHANDO[id] = 1;
+    var minhas = function () { return (S.chat || []).filter(function (m) { return m.pc === id; }); };
+    var diz = function (txt, fim, erro) {
+      minhas().forEach(function (m) { if (m.texto === txt && !fim) return; delete m.pensando; m.texto = txt; m.em = new Date().toISOString(); if (fim) { delete m.pc; delete m.aguarda; } else m.aguarda = 1; if (erro) m.erro = 1; });
+      saveSoon(); chatDesenha();
+    };
+    (function olha() {
+      var M = minhas(); if (!M.length) { delete CHAT_OLHANDO[id]; return; }
+      var t0 = Date.parse(M[0].desde) || Date.now(), passou = Date.now() - t0, quem = M.map(function (m) { return m.sessao; }).join(' e ');
+      var de_novo = function () { if (passou > CHAT_PC_PRAZO) { delete CHAT_OLHANDO[id]; return diz('O PC não respondeu a tempo, senhor. A mensagem fica com ' + quem + '.', true, true); } setTimeout(olha, passou < 60000 ? 3000 : 20000); };
+      nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+        var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
+        if (est === 'feito') {
+          var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
+          delete CHAT_OLHANDO[id];
+          var F = {}; (r.falas || []).forEach(function (x) { F[x.sessao] = x.texto; });
+          minhas().forEach(function (m) { delete m.pensando; delete m.aguarda; delete m.pc; m.em = new Date().toISOString(); m.texto = F[m.sessao] || r.texto || 'Pronto, senhor.'; });
+          saveSoon(); return chatDesenha();
+        }
+        if (est === 'falhou') { delete CHAT_OLHANDO[id]; return diz(quem + ' não conseguiu agora, senhor.', true, true); }
+        if (est === 'recebido') diz('Recebi pelo PC, senhor: estou trabalhando nisso. Respondo aqui quando terminar.');   // a fala de cada uma, na voz dela
+        else if (passou > 120000) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
+        de_novo();
+      }, de_novo);
+    })();
+  }
+  // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 3 s,
+  // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
+  function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
+    var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+    if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
+    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; saveSoon(); chatDesenha(); };
+    if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
+    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala').then(function (id) {
+      if (!id) return fim('Não consegui mandar agora: entre na nuvem em Ajustes.', true);
+      delete eu.indo; chatDesenha();
+      var t0 = Date.now();
+      (function olha() {
+        nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+          var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
+          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…'); }
+          if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
+          if (Date.now() - t0 > CHAT_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
+          setTimeout(olha, 3000);
+        }, function () { if (Date.now() - t0 > CHAT_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
+      })();
+    });
+  }
+  function chatPede(t, lugar) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
+    if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
+    var id = 'conv' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
+    var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'conversa' }, ordem: { stringValue: 'conversa no escritório' },
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: lugar || 'sala' } } } } };
+    return nvToken().then(function (tk) {
+      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
+        body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
+    }).then(function (r) { return r && r.ok ? id : null; }, function () { return null; });
+  }
+  // ===== OS CÔMODOS (Fila 144 · A REUNIÃO NOVA, aprovada pelo dono 08/12 23:1x — work/esbocos/reuniao-nova/ESBOCO.md) =====
+  // "Trabalhar sem puxar o dono": NENHUMA ordem de sessão mexe na tela do DONO. Cada sessão da mesa ganha o SEU CÔMODO = o MESMO app
+  // (o mesmo index.html, a mesma origem = os mesmos dados) aberto escondido dentro do app do dono, um por sessão; as ordens dela (aba,
+  // view, toca, rola, digita, coleta, diagnostico) são cumpridas LÁ, pelo mesmo TV_FAZ, com o ponteiro dela lá dentro (teste-ao-vivo.js, tvCumpre).
+  // A tela do dono só muda pelo dedo dele. A CÂMERA de cada sessão (o cartão do olho: o escritório do Argus e a mesa da sala de reunião)
+  // é o próprio cômodo em miniatura, ao vivo; tocar = a VISITA (o cômodo cresce para a tela inteira; o "‹" da navegação diz de onde o
+  // dono veio e o devolve lá). Só a ordem "chama" chega ao dono — e nem ela mexe na tela: vira o aviso do topo (Ir › = a visita).
+  // OS DADOS (dono 09/12 00:0x: "podemos DESFAZER e REFAZER quantas vezes for necessário"): o cômodo GUARDA de verdade — os dados do
+  // Teste são um só, e quem escreve no aparelho e sincroniza é só a CASA (o app do dono): o cômodo entrega à casa o que a ORDEM da
+  // sessão mudou (nos termos da cópia de segurança do app, backupDados, sem as chaves deste aparelho) e a casa guarda, sincroniza e
+  // passa aos outros cômodos (restaurarDados, o mesmo caminho de restaurar uma cópia). Sem
+  // mesa e sem conversa no cômodo; sem as chaves da nuvem nem o PIN do dono. O PONTO de cada sessão (ponto · desfaz · refaz) mora aqui.
+  // UMA camada (#comodos), fixa: o iframe NUNCA muda de lugar no DOM (mudar recarrega o app de dentro) — quem anda é o transform, até a
+  // VAGA (.cmdVaga) da câmera ou da visita, medida a cada quadro.
+  var CMD = { por: {}, laco: 0, volta: 0, visto: '' };   // por sessão: { f: o iframe, w: a janela de dentro quando chegou, espera: [], tela: '' } · visto = os últimos dados que o cômodo tem
+  function cmdLiga() { return !CANAL.comodo && CANAL.aoVivo === true; }
+  function cmdSoLe() { S.nuvem = {}; S.pinHash = ''; }   // dentro do cômodo: a casa sem as chaves do dono (só na memória; a tela é a mesma)
+  function cmdCamada() {
+    var c = document.getElementById('comodos');
+    if (!c) { c = document.createElement('div'); c.id = 'comodos'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); }
+    return c;
+  }
+  // a tela de um cômodo = a tela da visita: a tela inteira menos a faixa da conversa e o chão sem a barra — a conversa nunca cobre o
+  // menu dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
+  function cmdTam() { return { w: innerWidth, h: cmdCamada().offsetHeight || innerHeight }; }
+  function cmdAbre(ses) {
+    var c = CMD.por[ses];
+    if (c) return c;
+    var t = cmdTam(), f = document.createElement('iframe');
+    f.className = 'cmdF'; f.title = 'O cômodo de ' + olhoNome(ses); f.setAttribute('tabindex', '-1');
+    f.style.width = t.w + 'px'; f.style.height = t.h + 'px'; f.style.visibility = 'hidden';
+    f.src = location.pathname + '?comodo=' + ses + (window.__LF ? '#test' : '');   // o modo de teste (provas e fotos) passa ao cômodo
+    c = CMD.por[ses] = { f: f, w: null, espera: [], tela: '' };
+    cmdCamada().appendChild(f);
+    return c;
+  }
+  // o app de dentro avisa que chegou (teste-ao-vivo.js, ao abrir com CANAL.comodo) — só o iframe que ESTE app abriu é aceito
+  function cmdDeles(ses, w) { var c = CMD.por[ses]; return c && c.f.contentWindow === w ? c : null; }
+  if (cmdLiga()) window.__lfComodos = {
+    chegou: function (ses, w) {
+      var c = cmdDeles(ses, w); if (!c) return;
+      // o cômodo nasce do que está guardado no aparelho; a casa pode ter na memória algo mais novo (ainda por guardar): ele começa dos
+      // dados DELA — senão a primeira gravação dele levaria o velho de volta para a casa
+      c.w = w; w.__lfComodo.recebe(backupDados());
+      c.espera.splice(0).forEach(function (ok) { ok(w); }); cmdSegue();
+    },
+    // uma ordem da sessão mudou dados no cômodo: a casa põe SÓ o que mudou por cima dos dados dela (o que a casa tem de mais novo
+    // fica), guarda e sincroniza pelo caminho de sempre (salvarAgora passa aos outros cômodos)
+    guarda: function (ses, w, muda) {
+      if (!cmdDeles(ses, w)) return;
+      var o = JSON.parse(backupDados()); Object.assign(o.d, muda); cmdVolta(JSON.stringify(o));
+    }
+  };
+  // DENTRO DO CÔMODO: a porta que só o app do dono usa — cumprir a ordem (o mesmo tvCumpre, com o ponteiro desta sessão), dizer a tela
+  // e o ponteiro, receber os dados da casa, tirar a foto de si — e o aviso de que chegou, com o app já aberto (o fim do lfBoot)
+  function cmdChegou() {
+    TV_QUEM = CANAL.comodo; CMD.visto = cmdSemHora(backupDados());
+    window.__lfComodo = { faz: cmdOrdem, tela: tvTela, olho: function () { return TV_OLHOS[CANAL.comodo] || null; }, recebe: cmdRecebe, retrata: cmdRetrata, obra: cmdObra };
+    try { window.parent.__lfComodos.chegou(CANAL.comodo, window); } catch (e) {}
+  }
+  // ---------- OS DADOS: um escritor só (a casa) ----------
+  // a cópia sem a hora em que foi tirada: duas cópias dos mesmos dados = o mesmo texto
+  function cmdSemHora(txt) { return String(txt).replace(/^\{"app":"lafouch","v":1,"ts":\d+,/, '{'); }
+  // no cômodo, quem leva dados à casa é a ORDEM da sessão: o que ela mudou (os dados antes × depois dela) vai para a casa guardar. O
+  // relógio do app (o câmbio, os avisos, a nuvem) é da casa: o que muda sozinho no cômodo fica só na memória dele e a casa o cobre
+  // (por isso salvarAgora/saveSoon não escrevem no cômodo — dois relógios nos mesmos dados brigariam)
+  function cmdOrdem(o) {
+    var antes = JSON.parse(backupDados()).d;
+    return tvCumpre(o).then(function (r) {
+      var d = JSON.parse(backupDados()).d, muda = {};
+      Object.keys(d).forEach(function (k) { if (JSON.stringify(d[k]) !== JSON.stringify(antes[k])) muda[k] = d[k]; });
+      if (Object.keys(muda).length) { CMD.visto = cmdSemHora(backupDados()); window.parent.__lfComodos.guarda(CANAL.comodo, window, muda); }
+      return r;
+    });
+  }
+  // no cômodo: os dados novos da casa (o dono, outra sessão, o desfaz) entram como a restauração de uma cópia — a tela se redesenha
+  function cmdRecebe(txt) { var k = cmdSemHora(txt); if (k === CMD.visto) return; CMD.visto = k; restaurarDados(txt, true); }
+  // na casa: aplicar uma cópia (de um cômodo, do ponto) e guardar como qualquer mudança (saveSoon: o aparelho, a nuvem, os cômodos)
+  function cmdVolta(txt) { var e = restaurarDados(txt, true); if (e) throw new Error(e); saveSoon(); }
+  // na casa, ao guardar (salvarAgora, o único lugar que escreve no aparelho): cada cômodo aberto recebe os dados como estão agora
+  function cmdEspalha() {
+    if (!cmdLiga()) return;
+    var ks = Object.keys(CMD.por).filter(function (s) { return CMD.por[s].w; });
+    if (!ks.length) return;
+    var t = backupDados();
+    ks.forEach(function (s) { try { CMD.por[s].w.__lfComodo.recebe(t); } catch (e) {} });
+  }
+  // O PONTO (ponto · desfaz · refaz): a sessão marca os dados ANTES do teste; desfaz volta a eles; refaz repete o depois — quantas
+  // vezes precisar. Um ponto por sessão, guardado no aparelho (IndexedDB 'estado', ao lado das listas grandes): sobrevive a fechar o
+  // app. O que entra = a cópia de segurança do app (backupDados: os dados da loja — localStorage e as listas grandes do IndexedDB — e
+  // as fotos); fica de fora o que é DESTE aparelho (SEM_BACKUP: a nuvem, a sincronização, o PIN) e as preferências de tela. Por isso o
+  // desfaz não briga com a sincronização: ele é uma mudança NOVA (como a restauração de uma cópia), que vai à nuvem de teste pelo
+  // caminho de sempre — a sincronização nunca volta no tempo.
+  function cmdPonto(ses, faz) {
+    var k = 'ponto:' + ses;
+    return idbDo('estado', 'readonly', function (o) { return o.get(k); }).then(function (p) {
+      var agora = backupDados();
+      if (faz === 'ponto') p = { antes: agora, depois: '' };
+      else if (!p) throw new Error('sem ponto: marque um antes (ponto)');
+      else if (faz === 'desfaz') { if (cmdSemHora(agora) !== cmdSemHora(p.antes)) p.depois = agora; cmdVolta(p.antes); }
+      else if (!p.depois) throw new Error('nada para refazer: desfaça antes (desfaz)');
+      else cmdVolta(p.depois);
+      return idbDo('estado', 'readwrite', function (o) { return o.put(p, k); });
+    });
+  }
+  function cmdPronto(ses) {
+    var c = cmdAbre(ses);
+    if (c.w) return Promise.resolve(c.w);
+    return new Promise(function (ok, nao) { c.espera.push(ok); setTimeout(function () { nao(new Error('o cômodo não abriu')); }, 20000); });
+  }
+  function cmdTela(ses) { var c = CMD.por[ses]; try { return c && c.w ? c.w.__lfComodo.tela() : ''; } catch (e) { return ''; } }
+  function cmdNaMesa() {   // quem está na mesa (a sala viva)
+    return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }) : [];
+  }
+  // A OBRA (Fila 145, a câmera de quem IMPLEMENTA — aprovada 08/12 noite, work/esbocos/camera-construindo v2): a sessão que trabalha no
+  // PC conta o andamento de verdade (o plantão, em stellaMaquinas/pc → olhos.<SESSÃO> = { faz, tela, nome, passo, de, estado }; lido por
+  // 89b-sala-argus-vivo.js em S.olhosPC). Com a tela e o estado, a câmera dela é um CÔMODO também: a tela se construindo com as peças de
+  // verdade, na ordem do desenho, até onde o andamento chegou (passo N de M) → "testando" → "pronto" = o aviso "Senhor, venha ver".
+  var CMD_OBRA = { construindo: 1, testando: 1, pronto: 1 };
+  function cmdObraDe(ses) {
+    var o = (S.olhosPC || {})[ses];
+    if (!o || !CMD_OBRA[o.estado] || !/^[a-z0-9]+$/.test(String(o.tela || '')) || TV_SESSOES.indexOf(ses) < 0 || cmdNaMesa().indexOf(ses) >= 0) return null;   // na mesa, a câmera é a da mesa
+    var de = Math.max(1, Math.min(99, +o.de || 1));
+    return { tela: o.tela, nome: String(o.nome || o.tela).slice(0, 40), de: de, passo: Math.max(0, Math.min(de, +o.passo || 0)), estado: o.estado };
+  }
+  function cmdObras() { return TV_SESSOES.filter(cmdObraDe); }
+  // um cômodo por sessão NA MESA ou NA OBRA; saiu (ou a mesa fechou, ou a obra acabou) = o cômodo fecha e a memória dele volta. A tela de
+  // cada um muda a câmera ("Esboço · em Ajustes") — chamado a cada ronda da sala, a cada ordem cumprida, quando um cômodo chega e
+  // quando o andamento do PC muda.
+  function cmdSegue() {
+    if (!cmdLiga()) return;
+    var vivos = cmdNaMesa().concat(cmdObras()), mudou = false;
+    Object.keys(CMD.por).forEach(function (s) { if (vivos.indexOf(s) < 0) { CMD.por[s].f.remove(); delete CMD.por[s]; mudou = true; } });
+    vivos.forEach(function (s) {
+      var c = cmdAbre(s), t = cmdTela(s), ob = cmdObraDe(s), k = ob ? JSON.stringify(ob) : '';
+      if (t !== c.tela) { c.tela = t; mudou = true; }
+      if (k !== (c.obra || '') && c.w) { c.obra = k; mudou = true; try { c.w.__lfComodo.obra(ob); } catch (e) {} if (ob && ob.estado === 'pronto') cmdChama(s, ob.nome, ''); }
+    });
+    if (mudou && (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam')) render();
+  }
+  // DENTRO DO CÔMODO DA OBRA: a tela nasce com as PEÇAS DE VERDADE, nos lugares delas, na ordem do desenho (a marca → o título → cada
+  // bloco: o rótulo, a linha que se desenha da esquerda, o ícone, o texto, o valor). Até onde o andamento chegou, elas estão; as que
+  // chegam agora entram na curva do app, uma depois da outra; o resto ainda não. "testando"/"pronto" = a tela inteira. Um redesenho do
+  // app no meio (os dados mudaram) refaz a marcação sem animar (o observador). Sem obra = a tela como é.
+  function cmdPecas() {
+    var v = document.getElementById('v-' + S.view), L = [], m = document.querySelector('.brand');
+    if (!v) return L;
+    if (m && m.getClientRects().length) L.push([m, 'obEsc']);
+    (function anda(e) {
+      [].forEach.call(e.children, function (x) {
+        if (!x.getClientRects().length || x.classList.contains('tvOlho')) return;
+        var cs = getComputedStyle(x), folha = !x.children.length || /^(svg|img|input|textarea|select|canvas|video)$/i.test(x.tagName) || [].some.call(x.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+        if (folha) L.push([x, 'obEsc']);
+        else { if (parseFloat(cs.borderBottomWidth) > 0 || parseFloat(cs.borderTopWidth) > 0) L.push([x, 'obLin']); anda(x); }   // a linha se desenha, depois o que mora nela
+      });
+    })(v);
+    return L;
+  }
+  function cmdObra(o) {
+    var ob = CMD.obraEu || (CMD.obraEu = { n: 0, vis: null });
+    if (ob.vis) { ob.vis.disconnect(); ob.vis = null; }
+    if (!o) { [].forEach.call(document.querySelectorAll('.obEsc,.obLin'), function (e) { e.classList.remove('obEsc', 'obLin', 'obOn'); }); ob.n = 0; return; }
+    if (S.view !== o.tela && document.getElementById('v-' + o.tela)) { setView(o.tela); ob.n = 0; }
+    var marca = function (anima) {
+      var P = cmdPecas(), n = o.estado === 'construindo' ? Math.max(1, Math.round(P.length * o.passo / o.de)) : P.length, novas = [];
+      P.forEach(function (p, i) {
+        var e = p[0]; e.classList.add(p[1]);
+        if (i >= n) e.classList.remove('obOn');
+        else if (!e.classList.contains('obOn')) { if (anima && !REDUCED && i >= ob.n) novas.push(e); else e.classList.add('obOn'); }   // o que já estava fica, sem animar
+      });
+      void document.body.offsetWidth;   // as novas desenhadas apagadas antes de entrar (senão não há caminho para animar)
+      var cada = Math.min(110, 1400 / Math.max(1, novas.length));   // uma depois da outra; o passo inteiro entra em até ~1,4 s (muitas peças = mais juntas)
+      novas.forEach(function (e, i) { setTimeout(function () { e.classList.add('obOn'); }, cada * i); });
+      ob.n = n;
+    };
+    requestAnimationFrame(function () { marca(true); });   // a tela da obra desenhada primeiro: as peças começam apagadas e entram
+    var v = document.getElementById('v-' + o.tela);
+    if (v && window.MutationObserver) { ob.vis = new MutationObserver(function () { marca(false); }); ob.vis.observe(v, { childList: true, subtree: true }); }
+  }
+  function cmdObraP(ses) { var ob = cmdObraDe(ses); return ob && CMD.por[ses] ? { id: ses, nome: olhoNome(ses), tela: ob.nome, obra: ob } : null; }
+  // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
+  function cmdDe(ses) { return TV_SESSOES.indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
+  function cmdFaz(o) { return cmdDe(o.sessao).then(function (w) { return w.__lfComodo.faz(o); }).then(function (r) { cmdSegue(); return r; }); }
+  // a foto da sessão = a do cômodo dela, tirada lá dentro (cmdRetrata) — a tela do dono não muda
+  function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }
+  // o cômodo que o dono está visitando ('' = nenhum): a foto DO APARELHO só vale aí — ela é do que o senhor vê
+  function cmdVisita() { return S.view === 'reucam' && CMD.por[S.reuVez] ? S.reuVez : ''; }
+  function cmdOlho(ses) { var c = CMD.por[ses]; try { return cmdVisita() === ses && c.w ? c.w.__lfComodo.olho() : null; } catch (e) { return null; } }
+  // O CHAMADO: o aviso do topo (o do chat único, lfAvisoTopo) "Senhor, venha ver: <tela> › <botão>" com "Ir ›"; fica até o senhor tocar
+  function cmdChama(ses, tela, nome) {
+    if (!CMD.por[ses]) throw new Error('sem cômodo: a sessão não está na mesa');
+    lfAvisoTopo(tvOlhoNome(ses), 'Senhor, venha ver: ' + tela + (nome ? ' › ' + nome : ''), function () { ACT.reuCam(ses); },
+      { rosto: 'img/stella/argus.jpg', verbo: 'Ir ›', fica: true });
+  }
+  // A CÂMERA E A VISITA no mesmo desenho: cada iframe vai até a vaga dele que está à vista (o cartão do olho ou a tela da visita),
+  // inteiro dentro dela (sem cortar a tela da sessão), cortado só pelo que a cobre (a fila que desliza, a borda da tela). Sem vaga à
+  // vista = escondido. Na visita o dedo do dono entra no cômodo; na câmera o toque passa para o cartão (tocar = a visita).
+  function cmdPoe() {
+    if (!cmdLiga()) return;
+    var ab = cmdVisita(), algum = false;
+    Object.keys(CMD.por).forEach(function (s) {
+      var f = CMD.por[s].f, v = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; })[0];
+      f.classList.toggle('dentro', s === ab);
+      if (!v) { f.style.visibility = 'hidden'; return; }
+      algum = true;
+      var r = v.getBoundingClientRect(), W = parseFloat(f.style.width), H = parseFloat(f.style.height), k = Math.min(r.width / W, r.height / H);
+      var x = r.left + (r.width - W * k) / 2, y = r.top + (r.height - H * k) / 2, q = v.closest('.saFila'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      var L = Math.max(x, Q.left, 0), T = Math.max(y, Q.top, 0), R = Math.min(x + W * k, Q.right, innerWidth), B = Math.min(y + H * k, Q.bottom, innerHeight);
+      if (R <= L || B <= T) { f.style.visibility = 'hidden'; return; }
+      f.style.visibility = '';
+      f.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+      f.style.clipPath = 'inset(' + [T - y, x + W * k - R, y + H * k - B, L - x].map(function (d) { return Math.max(0, d / k).toFixed(1) + 'px'; }).join(' ') + (s === ab ? ')' : ' round ' + (12 / k).toFixed(1) + 'px)');
+    });
+    // enquanto há câmera à vista, a camada acompanha a tela a cada quadro (rolar, deslizar a fila, a entrada da tela); sem câmera, para
+    if (algum && !CMD.laco) CMD.laco = requestAnimationFrame(function () { CMD.laco = 0; cmdPoe(); });
+  }
+  // a visita entra e sai NA CURVA do app (o mesmo tempo das telas ›; "reduzir movimento" = sem animar): só no momento da troca
+  function cmdTroca() {
+    var c = cmdCamada(); clearTimeout(CMD.volta);
+    if (REDUCED) return c.classList.remove('anda');
+    c.classList.add('anda'); CMD.volta = setTimeout(function () { c.classList.remove('anda'); }, 420);
+  }
+  // A FOTO DO CÔMODO, tirada por ele mesmo (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): quem desenha é o próprio motor
+  // da WebView — o documento do cômodo como está agora (o DOM, o CSS inteiro do app, a rolagem) vira uma imagem SVG do tamanho da tela
+  // dele e a WebView a pinta num canvas → JPEG (< 400 KB, a regra da foto). Nada passa pela tela do dono. O que uma imagem SVG não
+  // busca sozinha vai por dentro: as imagens e os url() do CSS como data:, os canvas como imagem, o valor dos campos, a rolagem das
+  // listas; o que está no meio de uma animação vai como está NESTE instante. A resposta é a mesma do LfFoto ({jpg}): o resto é um só.
+  function cmdDado(u, cache) {
+    return cache[u] || (cache[u] = fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (ok) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.onerror = function () { ok(u); }; f.readAsDataURL(b); });
+    }).catch(function () { return u; }));
+  }
+  var CMD_URL = /url\((["']?)([^"')]+)\1\)/g;
+  function cmdFora(u) { return u.indexOf('data:') !== 0 && u.charAt(0) !== '#'; }   // o que a imagem SVG não alcança sozinha
+  function cmdUrls(txt, base, cache) {   // os url() de um texto de CSS → data: (relativos ao endereço de quem os escreveu)
+    var us = [];
+    txt.replace(CMD_URL, function (x, q, u) { if (cmdFora(u)) us.push(u); return x; });
+    return Promise.all(us.map(function (u) { return cmdDado(new URL(u, base).href, cache); })).then(function (ds) {
+      var i = 0; return txt.replace(CMD_URL, function (x, q, u) { return cmdFora(u) ? 'url("' + ds[i++] + '")' : x; });
+    });
+  }
+  function cmdRetrata() {
+    var W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, 3), raiz = document.documentElement, copia = raiz.cloneNode(true), cache = {}, vai = [];
+    var de = raiz.querySelectorAll('*'), pa = copia.querySelectorAll('*'), vivos = new Set();
+    (document.getAnimations ? document.getAnimations() : []).forEach(function (a) { if (a.effect && a.effect.target) vivos.add(a.effect.target); });
+    [].forEach.call(de, function (a, i) {
+      var b = pa[i], t = a.tagName;
+      if (t === 'SCRIPT' || t === 'NOSCRIPT' || t === 'LINK' || t === 'STYLE' || t === 'IFRAME') return b.remove();   // o CSS vai inteiro numa folha só
+      if (vivos.has(a)) { var cs = getComputedStyle(a); b.style.animation = 'none'; b.style.transition = 'none'; b.style.opacity = cs.opacity; b.style.transform = cs.transform; }
+      if (t === 'INPUT') { if (a.type === 'checkbox' || a.type === 'radio') b.toggleAttribute('checked', a.checked); else b.setAttribute('value', a.value); }
+      else if (t === 'TEXTAREA') b.textContent = a.value;
+      else if (t === 'SELECT') [].forEach.call(b.options, function (op, j) { op.toggleAttribute('selected', a.options[j].selected); });
+      else if (t === 'CANVAS') { try { var im = document.createElement('img'); [].forEach.call(a.attributes, function (x) { im.setAttribute(x.name, x.value); }); im.setAttribute('src', a.toDataURL()); b.replaceWith(im); } catch (e) {} }
+      else if (t === 'IMG' && a.currentSrc && cmdFora(a.currentSrc)) { b.removeAttribute('srcset'); vai.push(cmdDado(a.currentSrc, cache).then(function (d) { b.setAttribute('src', d); })); }
+      var st = b.getAttribute('style');
+      if (st && st.indexOf('url(') >= 0) vai.push(cmdUrls(st, location.href, cache).then(function (s) { b.setAttribute('style', s); }));
+      if ((a.scrollTop || a.scrollLeft) && a !== raiz && a !== document.body)   // a lista rolada: o conteúdo anda o que ela rolou
+        [].forEach.call(b.children, function (c) { c.style.translate = -a.scrollLeft + 'px ' + -a.scrollTop + 'px'; });
+    });
+    copia.style.marginTop = -scrollY + 'px';   // a rolagem da tela (o fixo continua fixo: ele é da janela da imagem)
+    var folhas = [].map.call(document.styleSheets, function (s) {
+      var txt = ''; try { txt = [].map.call(s.cssRules, function (r) { return r.cssText; }).join('\n'); } catch (e) {}
+      return cmdUrls(txt, s.href || location.href, cache);
+    });
+    return Promise.all(vai.concat(folhas)).then(function (r) {
+      var css = document.createElement('style'); css.textContent = r.slice(vai.length).join('\n');
+      (copia.querySelector('head') || copia).appendChild(css);
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><foreignObject x="0" y="0" width="100%" height="100%">' +
+        new XMLSerializer().serializeToString(copia) + '</foreignObject></svg>';
+      return new Promise(function (ok, nao) {
+        var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { nao(new Error('a foto do cômodo não saiu')); };
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      });
+    }).then(function (im) {
+      var cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+      c.fillStyle = getComputedStyle(document.body).backgroundColor || '#000'; c.fillRect(0, 0, cv.width, cv.height);
+      c.drawImage(im, 0, 0, cv.width, cv.height);
+      var q = 0.86, u; do { u = cv.toDataURL('image/jpeg', q); q -= 0.08; } while (u.length * 0.75 > 390 * 1024 && q > 0.3);
+      return { jpg: u.slice(u.indexOf(',') + 1) };
+    });
+  }
   // ===== A CONVERSA — UM COMPONENTE SÓ (dono 03/12 08:40: "uma caixa de conversa única"; 05/12 17:19: "é o mesmo chat") =====
-  // O mesmo desenho e o mesmo jeito para toda conversa do app: a da MESA (o laboratório: o dono e as sessões) e a do ESCRITÓRIO de
-  // cada robô (hoje o Argus). Muda só com quem se fala (o título, o "Fale com …" e para onde vai a mensagem). Dois estados:
-  //   FECHADA: o botão redondo no canto (a bolinha avisa resposta nova) — ou, "presa" (doca), só a caixa embaixo, sempre à vista;
-  //   ABERTA: o painel de baixo com a conversa inteira e a caixa; abre na última mensagem, sobe com o teclado, fecha no ⌄, Esc ou fora.
+  // O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar): UMA conversa para o app inteiro (src/nucleo/chat-unico.js diz com
+  // quem se fala e para onde vai). Dois estados — sai o botão redondo ("na janela de conversas eu já falo com o robô"):
+  //   FECHADA: a BARRA presa embaixo em todas as telas (a tela reserva o lugar dela: nunca cobre um botão);
+  //   ABERTA: a janela "Conversas" com a caixa DENTRO dela (uma peça só); abre na última mensagem, sobe com o teclado, fecha no ⌄, Esc ou fora.
   // A caixa: o ÍCONE DE CONVERSAS no começo (um toque abre a janela "Conversas": hoje inteira + as anteriores ⌄; puxar a caixa para
   // cima também abre — aprovado 03/12 09:09, opção A), o campo "Fale com …" com o MICROFONE dentro e o enviar redondo ao lado.
-  // PRESA (doca): a sua mensagem fica logo acima da caixa até alguém responder; a resposta aparece em BALÃO no lugar de quem falou
+  // FECHADA: a sua mensagem fica logo acima da caixa até alguém responder; a resposta aparece em BALÃO no lugar de quem falou
   // (o.fala(m) devolve true quando a tela tem esse lugar: a câmera na Reunião, o robô na Stella) — senão, acima da caixa, com o nome.
   // Padrão de TODAS as conversas (dono 05/12 22:21–22:28: "padronizar o chat da Stella com o chat flutuante").
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
@@ -59,20 +522,18 @@
     var c = document.getElementById(o.id);
     if (c && c._cv) return c._cv;
     c = document.createElement('div'); c.id = o.id; c.className = 'cvz';
-    c.innerHTML = '<button type="button" class="tvBola" aria-label="Abrir as conversas">' + CV_ICO('M4 5h16v11H9l-5 4z') + '</button>' +
-      '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
+    c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
       '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
       '<div class="cvUlt" aria-live="polite"></div>' +
       '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
       '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
       '<button type="button" class="cvMic" aria-label="Falar em vez de escrever">' + CV_ICO(CV_MIC) + '</button></span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
-    var api = { el: c, msgs: [], vistas: 0 };
+    var api = { el: c, msgs: [] };
     var inp = c.querySelector('input');
     api.abre = function (sim) {
       c.classList.toggle('aberta', !!sim); document.documentElement.classList.toggle('tvTrava', !!sim);
-      if (sim) { api.vistas = api.msgs.length; api.desenha(); api.teclado(); } else inp.blur();
-      api.bolinha();
+      if (sim) { api.desenha(); api.teclado(); } else inp.blur();
     };
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
       if (!window.visualViewport) return;
@@ -99,19 +560,22 @@
       var L = c.querySelector('.tvLista'), hoje = cvDia(), dias = {}, ordem = [];
       api.msgs.forEach(function (m) { var d = cvDia(m.em); if (!dias[d]) { dias[d] = []; ordem.push(d); } dias[d].push(m); });
       var ant = ordem.filter(function (d) { return d !== hoje; }).reverse();
-      L.innerHTML = !api.msgs.length ? '<p class="tvVazio">' + esc(o.vazio) + '</p>' :
+      var h = !api.msgs.length ? '<p class="tvVazio">' + esc(o.vazio) + '</p>' :
         (dias[hoje] ? '<div class="lbl">Hoje</div>' + dias[hoje].map(fala).join('') : '') +
         (ant.length ? '<div class="lbl">Antes</div>' + ant.map(function (d) {
           var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = (ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]).texto;
           return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
         }).join('') : '');
-      L.scrollTop = L.scrollHeight;   // sempre na última mensagem
-      if (c.classList.contains('aberta')) api.vistas = api.msgs.length;
-      api.ultima(); api.bolinha();
+      if (L.innerHTML !== h) { L.innerHTML = h; L.scrollTop = L.scrollHeight; }   // desenha só o que mudou (a tela parada não muda), sempre na última
+      api.ultima();
     };
     // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
     api.ultima = function () {
       var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
+      if (c.classList.contains('aberta')) {   // a janela aberta: a resposta entra direto na conversa (sem balão nem aviso)
+        var z = M[i]; if (z && z.de !== 'dono' && !z.pensando && api.respostaNova) api.respostaNova(z);
+        if (u.innerHTML) u.innerHTML = ''; return;
+      }
       while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
       var m = M[i], h = '';
       if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
@@ -120,12 +584,10 @@
         if (!(o.fala && o.fala(m))) h = fala(m);
         if (api.respostaNova) api.respostaNova(m);
       }
-      u.innerHTML = h;
+      if (u.innerHTML !== h) u.innerHTML = h;
     };
-    api.bolinha = function () { c.querySelector('.tvBola').classList.toggle('nova', api.msgs.slice(api.vistas).some(function (m) { return m.de !== 'dono'; })); };
-    api.doca = function (sim) { c.classList.toggle('doca', !!sim); };   // presa embaixo (só a caixa) ou o botão redondo
     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
-    c.querySelector('.tvBola').onclick = c.querySelector('.cvHist').onclick = function () { api.abre(true); };
+    c.querySelector('.cvHist').onclick = function () { api.abre(true); };
     c.addEventListener('click', function (e) {   // o Copiar de cada bloco (um ouvinte só para a conversa inteira)
       var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
       e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
@@ -210,7 +672,9 @@
   // ERRO GRAVE (o app quebrou · travada > 2 s · sincronização presa) → o pacote vai SOZINHO para relatorios/ da nuvem de TESTE
   // (CANAL.diagnostico — o oficial também, com a conta anônima técnica; nunca a nuvem da loja). No máximo 20 por hora por aparelho
   // (id <uid>_<hora>_<0-19>); o mesmo caso repetido na hora só SOMA (vezes + 1 no documento que já foi), não reenvia.
-  // Quem lê: o Argus (os casos na Central Stella) e as sessões (`python3 tools/relatorios.py`). #semgrav = o app sem o gravador
+  // Quem lê: o Argus (os casos na Central Stella) e as sessões (`python3 tools/relatorios.py`). PEDIDO (parte 2, dono 08/12: "a
+  // ferramenta da Stella → Argus + sessões"): na mesa, a ordem 'diagnostico' devolve, na resposta, o pacote do CÔMODO de quem pediu
+  // (cada cômodo tem o seu gravador); `tools/relatorios.py pacote <arquivo>` o lê. #semgrav = o app sem o gravador
   // (o Argus mede o peso com e sem: passou de 1%, não publica).
   // UM lugar só para "o que deu errado com a nuvem de teste" (regra 17: estados honestos): sem rede de verdade × a nuvem recusou.
   // relResposta: a resposta da nuvem → o JSON, ou um erro com .recusa = { codigo: 400, motivo: 'ADMIN_ONLY_OPERATION' }
@@ -248,6 +712,9 @@
   }
   // a sincronização conta o que fez a cada ciclo (src/97-sync.js) — o gravador decide sozinho quando ela está PRESA
   var gravSync = function () {};
+  // o PACOTE dos últimos minutos, pedido (parte 2 do gravador: a ordem 'diagnostico' da mesa, src/nucleo/teste-ao-vivo.js) — o
+  // mesmo pacote que vai sozinho com o erro grave. Sem o gravador (#semgrav) não há pacote: quem pede ouve o porquê
+  var relPacote = function () { throw new Error('o gravador está desligado neste app (#semgrav)'); };
   function relLiga() {
     if (/semgrav/.test(location.hash)) return;
     var ANEL = [], JANELA = 5 * 60000, MAX = 300;
@@ -256,13 +723,50 @@
     var corta = function (t, n) { t = String(t == null ? '' : t); return t.length > n ? t.slice(0, n) : t; };
     var le = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
     var guarda = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-    // o anel: cada coisa com a hora; sai o que passou da janela e o mais velho quando enche
+    // o anel: cada coisa com a hora; sai o que passou da janela. Cheio, sai primeiro o ROTINEIRO (o pedido que deu certo, os quadros/s,
+    // a sincronização ok) — o app pede o câmbio às dezenas num segundo, e o mais velho de tudo era o ERRO que o pacote existe para levar
+    function rotina(o) { return o.k === 'qps' || (o.k === 'rede' && typeof o.r === 'number' && o.r < 400) || (o.k === 'sync' && o.e === 'ok'); }
+    function solta(a, n) {   // tira n do anel a: os rotineiros mais velhos primeiro; sem eles, os mais velhos
+      for (var i = 0; i < a.length && n > 0;) { if (rotina(a[i])) { a.splice(i, 1); n--; } else i++; }
+      if (n > 0) a.splice(0, n);
+    }
     function grava(k, o) {
       o = o || {}; o.t = Date.now(); o.k = k; ANEL.push(o);
-      while (ANEL.length > MAX || (ANEL.length && o.t - ANEL[0].t > JANELA)) ANEL.shift();
+      while (ANEL.length && o.t - ANEL[0].t > JANELA) ANEL.shift();
+      if (ANEL.length > MAX) solta(ANEL, ANEL.length - MAX);
     }
-    // o endereço sem a consulta (?key=…, tokens) e curto
-    function endereco(u) { u = String(u || ''); var q = u.indexOf('?'); return corta((q >= 0 ? u.slice(0, q) + '?…' : u).replace(/^https?:\/\//, ''), 90); }
+    // o endereço sem a consulta (?key=…, tokens) e curto. Diz QUAL coleção, nunca QUAL documento: depois de /documents/ os nomes
+    // dos documentos (o uid, o código da sala — a chave dela —, o id do cliente) viram "…"; fora dali, o pedaço que é um número
+    // comprido ou um id longo também
+    function endereco(u) {
+      u = String(u || ''); var q = u.indexOf('?'), c = (q >= 0 ? u.slice(0, q) : u).replace(/^https?:\/\//, '').split('/'), d = c.indexOf('documents');
+      c = c.map(function (x, i) { return (d >= 0 && i > d && (i - d) % 2 === 0) || /\d{5,}/.test(x) || x.length > 24 ? '…' : x; });
+      return corta(c.join('/') + (q >= 0 ? '?…' : ''), 90);
+    }
+    // A PRIVACIDADE NA SAÍDA (parte 1: "nada de clientes, valores, textos digitados, senhas, chaves ou tokens — só o técnico"), UM
+    // lugar só para tudo o que sai do aparelho (o pacote e o erro grave): o texto livre que o app escreve (a mensagem do erro, o
+    // console, a frase da sincronização) passa por aqui. Sai: (1) toda palavra que existe nos DADOS da loja (clientes, peças, notas,
+    // as chaves da nuvem — os dados guardados, PERSIST) ou num campo da tela agora (o digitado); (2) todo número (valor, telefone,
+    // documento — o mesmo "#" com que o Argus junta os casos, motor/casos.py); (3) o e-mail; (4) o texto entre aspas que não é um nome
+    // técnico (uma frase; também a que o corte deixou sem a aspa de fechar). A PILHA é técnica (arquivo:linha:coluna) — só a linha da mensagem dela passa pela limpeza.
+    var PALAVRA = /[\p{L}\p{N}][\p{L}\p{N}_@.+-]*/gu;
+    function segredos() {
+      var s = new Set(), vai = function (v, n) {
+        if (n > 6 || v == null) return;
+        if (typeof v === 'string') { if (v.length <= 400 && v.indexOf('data:') !== 0) (v.match(PALAVRA) || []).forEach(function (w) { if (w.length >= 3) s.add(w.toLowerCase()); }); }
+        else if (typeof v === 'object') Object.keys(v).forEach(function (k) { if (k !== 'fotos') vai(v[k], n + 1); });
+      };
+      try { (typeof PERSIST !== 'undefined' ? PERSIST : []).forEach(function (k) { if (k !== 'fotos') vai(S[k], 0); }); } catch (e) {}
+      [].forEach.call(document.querySelectorAll('input,textarea'), function (e) { if (e.type !== 'checkbox' && e.type !== 'radio') vai(e.value, 0); });
+      return s;
+    }
+    function limpa(t, sg) {
+      return String(t == null ? '' : t)
+        .replace(/(["'“«])([^"'”»]{1,200})(["'”»]|$)/g, function (x, a, m, b) { return /^[A-Za-z_$][\w$.]{0,40}$/.test(m) ? x : a + '…' + b; })
+        .replace(PALAVRA, function (w) { return /@/.test(w) ? '…@…' : /\d/.test(w) ? '#' : sg.has(w.toLowerCase()) ? '…' : w; });
+    }
+    // a pilha: as linhas da mensagem (não as do "em arquivo:linha") passam pela limpeza
+    function limpaPilha(p, sg) { return String(p || '').split('\n').map(function (l) { return /^\s*at |@\S*:\d+:\d+/.test(l) ? l : limpa(l, sg); }).join('\n'); }
     // ---- o caminho: QUAL botão (data-act; nunca o texto) e cada tela aberta (o setView marca <html data-view>)
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest && e.target.closest('[data-act],button,a');
@@ -320,7 +824,7 @@
     gravSync = function (info, desceu, subiu) {
       grava('sync', { e: info.estado, d: desceu || 0, s: subiu || 0, f: info.pend || 0, m: corta(info.msg, 60) });
       if (info.estado === 'erro' && info.pend > 0) R.syncRuim++; else if (info.estado === 'ok') { R.syncRuim = 0; R.syncAvisou = false; }
-      if (R.syncRuim >= 5 && !R.syncAvisou) { R.syncAvisou = true; envia('sync', 'sincronização presa: ' + info.pend + ' na fila · ' + corta(info.msg, 80), ''); }
+      if (R.syncRuim >= 5 && !R.syncAvisou) { R.syncAvisou = true; envia('sync', 'sincronização presa: ' + info.pend + ' na fila · ' + limpa(corta(info.msg, 80), segredos()), ''); }
     };
     // ---- erros: tudo vai ao anel; o que quebra o app vai também para a nuvem
     var CE = console.error;
@@ -340,13 +844,20 @@
     try { if (navigator.getBattery) navigator.getBattery().then(function (b) { var v = function () { R.bat = !b.charging && b.level < 0.15; }; v(); b.addEventListener('levelchange', v); b.addEventListener('chargingchange', v); }).catch(function () {}); } catch (e) {}
     function aparelho() {
       var c = navigator.connection || {};
-      return { v: APP_BUILD, canal: CANAL.diagnostico.canal, mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
+      // comodo = de qual cômodo da mesa é este gravador (cada cômodo é o app inteiro, com o SEU anel: o pacote de um nunca traz o do outro)
+      return { v: APP_BUILD, canal: CANAL.diagnostico.canal, comodo: CANAL.comodo || '', mem: navigator.deviceMemory || 0, net: navigator.onLine === false ? 'sem' : (c.effectiveType || 'sim'), bat: R.bat ? 'baixa' : 'ok', tela: innerWidth + 'x' + innerHeight };
     }
-    // o pacote dos últimos minutos: o aparelho + o anel (cortando do mais velho até caber)
+    // o pacote dos últimos minutos: o aparelho + o anel limpo (a privacidade na saída), cortando até caber (o rotineiro sai primeiro)
     function pacote() {
-      var a = ANEL.slice(), txt;
-      for (;;) { txt = JSON.stringify({ aparelho: aparelho(), agora: Date.now(), anel: a }); if (txt.length <= 30000 || !a.length) return txt; a = a.slice(Math.ceil(a.length / 10)); }
+      var sg = segredos(), a = ANEL.map(function (o) {
+        var x = Object.assign({}, o);
+        if (x.m) x.m = limpa(x.m, sg);
+        if (x.p) x.p = limpaPilha(x.p, sg);
+        return x;
+      }), txt;
+      for (;;) { txt = JSON.stringify({ aparelho: aparelho(), agora: Date.now(), anel: a }); if (txt.length <= 30000 || !a.length) return txt; solta(a, Math.ceil(a.length / 10)); }
     }
+    relPacote = pacote;
     // até 20 por hora (o número 0–19 do id, contado no aparelho)
     function vaga(uid, h) {
       var c = le('lf_rel_hora') || {};
@@ -363,6 +874,7 @@
     }
     // o CASO = o tipo + a mensagem + o começo da pilha: o mesmo caso na mesma hora só SOMA (vezes + 1 no documento que já foi)
     function envia(tipo, erro, pilha) {
+      if (tipo === 'erro') { var sg = segredos(); erro = limpa(erro, sg); pilha = limpaPilha(pilha, sg); }   // a privacidade na saída (a travada é só técnica)
       var msg = corta(erro || 'erro sem mensagem', 500), h = Math.floor(Date.now() / 3600000);
       var chave = tipo + '|' + msg + '|' + String(pilha || '').split('\n').slice(0, 2).join(' ');
       if (R.casos.h !== h) R.casos = { h: h };
@@ -473,13 +985,13 @@
   function tvVolta() {
     var m = S.tvMesa;
     if (!m || !m.codigo || TV.codigo) return;   // a sala diz se ainda vive (a ronda): nenhum relógio daqui
-    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
+    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); chatDesenha();
     if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
     // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
     // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
-    if (era !== TV.estado && (S.view === 'reuniao' || S.view === 'reucam' || S.view === 'inicio')) render(); }
+    if (era !== TV.estado && (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam' || S.view === 'inicio')) render(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';
@@ -531,64 +1043,126 @@
     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
     return TV_A;
   }
-  // O PONTEIRO DE CADA UM (dono 04/12 00:07 "um mouse seu"; 05/12 17:26: "eu poder ver o ponteiro de cada um, e ele não deve
-  // desaparecer, já que estou vendo sua tela — inclui o Argus e todas as sessões"): UM ponteiro por sessão, com o nome dela. Nasce na
-  // 1ª ação (ou quando ela atende um chamado) e FICA na tela enquanto a sala vive — parado, mais apagado (dono 04/12 01:43); só sai
-  // quando a sala termina. Antes de cada toque ele desliza até o botão, faz a onda e SÓ ENTÃO toca. Mesma curva do app.
-  // O mesmo desenho (.tvRato) vai por cima das câmeras da Reunião, no ponto em que cada um está na tela DELE (97-reuniao-teste.js).
-  var TV_RATOS = {}, TV_QUEM = '';
-  function tvRatoNomeDe(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
-  function tvRatoHtml(s) { return '<i></i><b>' + esc(tvRatoNomeDe(s)) + '</b>'; }
-  function tvRato(s) {
+  // O OLHO DE CADA UM (Fila 145, aprovada 08/12 noite — work/esbocos/camera-construindo, v2 + v3.1; antes o ponteiro redondo de 04/12):
+  // cada sessão na tela é um OLHO, na cor dos olhos do aro do Argus (o contorno prata-azulado, a íris de luz), com o nome ao lado. Os três
+  // jeitos dele são UM elemento só, que se transforma na curva do app: OLHANDO = o olho (a íris olha para onde ele vai e o que lê; ele
+  // pisca) · TOCANDO = a SETA do navegador, a ponta no ponto exato, a onda no toque, e volta a ser olho · ESCREVENDO = a barrinha I,
+  // firme, andando com as letras. Nasce na 1ª ação e FICA enquanto a sala vive — parado, mais apagado (dono 04/12 01:43). Ele mora no
+  // CÔMODO de cada sessão (comodos.js): anda lá dentro, e por isso aparece no cômodo, na câmera (o cômodo em miniatura) e na tela do
+  // dono quando ele entra (a visita). "Reduzir movimento" = troca de jeito e de lugar sem animar.
+  var TV_OLHOS = {}, TV_QUEM = '';
+  function tvOlhoNome(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
+  var TV_SETA = '<svg class="st" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z"/></svg>';   // a seta do navegador: a ponta em (2,2)
+  function tvOlho(s) {
     s = s || TV_QUEM;
-    var r = TV_RATOS[s];
+    var r = TV_OLHOS[s];
     if (!r) {
-      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
-      r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
+      r = TV_OLHOS[s] = document.createElement('div'); r.className = 'tvOlho on'; r.setAttribute('aria-hidden', 'true');
+      r.innerHTML = '<span class="w"></span><span class="o"></span><span class="ib"></span>' + TV_SETA + '<em>' + esc(tvOlhoNome(s)) + '</em>';
+      r._x = innerWidth / 2; r._y = innerHeight / 2; r.style.transform = 'translate(' + r._x + 'px,' + r._y + 'px)'; document.body.appendChild(r);
       void r.offsetWidth;   // nasce no meio JÁ desenhado: o primeiro caminho anda daqui (sem isto, o 1º movimento saltava direto ao botão)
     }
     return r;
   }
-  function tvRatoVai(x, y, s) { var r = tvRato(s); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
-  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
-  function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
-  function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, REDUCED ? 0 : ms); }); }
+  // o jeito: '' = o olho · 'seta' = tocando · 'texto' = a barrinha I. A troca leva o tempo da curva (só quando muda)
+  function tvOlhoJeito(j, s) {
+    var r = tvOlho(s), era = r.classList.contains('seta') ? 'seta' : r.classList.contains('texto') ? 'texto' : '';
+    if (era === j) return Promise.resolve(r);
+    r.classList.remove('seta', 'texto'); if (j) r.classList.add(j);
+    return tvPausa(300).then(function () { return r; });
+  }
+  // anda até (x, y) — o centro do olho, a ponta da seta ou o meio da barrinha: o mesmo ponto. A íris olha para onde ele vai. Perto da
+  // borda o nome passa para a esquerda (L4: cabe — a medida é a do nome de verdade, não um número fixo)
+  function tvOlhoVai(x, y, s, ms) {
+    var r = tvOlho(s), dx = x - r._x, dy = y - r._y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    r.style.setProperty('--ix', (3 * dx / d).toFixed(1) + 'px'); r.style.setProperty('--iy', (2 * dy / d).toFixed(1) + 'px');
+    r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900);
+    r.classList.toggle('esq', x + 24 + r.querySelector('em').offsetWidth > innerWidth - 8);
+    r._x = x; r._y = y; r.style.transitionDuration = REDUCED ? '' : (ms || 460) + 'ms';
+    r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    return tvPausa(ms || 460);
+  }
+  function tvOlhoPisca(s) { var r = tvOlho(s); r.classList.remove('pisca'); void r.offsetWidth; r.classList.add('pisca'); return tvPausa(240).then(function () { r.classList.remove('pisca'); }); }
+  function tvOlhoOnda(s) { var r = tvOlho(s); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(200); }
+  // TOCAR (um lugar só para a aba, o toca e tudo o que é dedo): o olho anda até o alvo, vira a SETA com a ponta no centro dele, faz a
+  // onda, SÓ ENTÃO toca, e volta a ser olho (dono 07/12 00:46: "parece que o seu botão vai direto")
+  function tvOlhoToca(e) {
+    e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
+    return tvOlhoVai(x, y).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
+      .then(function () { e.click(); return tvOlhoJeito(''); });
+  }
+  // LER (a coleta): o olho passa pelo título e pelas peças à vista, de cima para baixo, a íris acompanhando, e pisca no fim
+  function tvOlhoLe() {
+    var vis = function (e) { var q = e.getBoundingClientRect(); return q.width > 40 && q.height > 0 && q.top >= 0 && q.bottom <= innerHeight; };
+    var v = document.getElementById('v-' + S.view), L = v ? [].filter.call(v.querySelectorAll('h1, .lbl, button, .nvL'), vis).slice(0, 4) : [];
+    var vai = Promise.resolve();
+    L.forEach(function (e) { vai = vai.then(function () { var q = e.getBoundingClientRect(); return tvOlhoVai(q.left + Math.min(q.width / 2, 120), q.top + q.height / 2, null, 380); }); });
+    return vai.then(function () { return tvOlhoPisca(); });
+  }
+  // ESCREVER: a barrinha I no campo, firme (o dono: não pisca), andando com as letras — cada letra entra como o dedo a escreveria
+  function tvOlhoEscreve(e, txt) {
+    var q = e.getBoundingClientRect(), cs = getComputedStyle(e), pl = parseFloat(cs.paddingLeft) || 0, y = q.top + q.height / 2;
+    var cv = tvOlhoEscreve.cv || (tvOlhoEscreve.cv = document.createElement('canvas').getContext('2d')); cv.font = cs.font;
+    var ate = function (t) { return Math.min(q.right - pl, q.left + pl + cv.measureText(t).width); };
+    e.focus(); e.value = '';
+    return tvOlhoVai(ate(''), y).then(function () { return tvOlhoJeito('texto'); }).then(function () {
+      var passo = Math.max(1, Math.ceil(txt.length / 24)), i = 0, vai = Promise.resolve();   // texto longo: em pedaços (no máximo ~24 passos)
+      while (i < txt.length) { (function (j) { vai = vai.then(function () { e.value = txt.slice(0, j); e.dispatchEvent(new Event('input', { bubbles: true })); return tvOlhoVai(ate(e.value), y, null, 60); }); })(i = Math.min(txt.length, i + passo)); }
+      return vai;
+    }).then(function () {
+      if (e.value !== txt) { e.value = txt; e.dispatchEvent(new Event('input', { bubbles: true })); }   // sem nada para escrever: o campo fica vazio, como pedido
+      e.dispatchEvent(new Event('change', { bubbles: true })); return tvPausa(300);
+    }).then(function () { return tvOlhoJeito(''); });
+  }
   var TV_FAZ = {
-    // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
-    // seu botão vai direto") — o mesmo caminho do toca
+    // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
     aba: function (o) {
       if (typeof o.n !== 'number') throw new Error('falta n');
       var e = document.querySelectorAll('#mainnav .mn')[o.n]; if (!e) throw new Error('aba não existe');
-      var q = e.getBoundingClientRect();
-      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
+      return tvOlhoToca(e);
     },
-    view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
+    view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); return tvOlhoPisca(); },
     toca: function (o) {
       // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
       tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
       if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"');
-      var e = achados[k]; e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect();
-      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
+      return tvOlhoToca(achados[k]);
     },
-    rola: function (o) { // o arrasto: o dedo desce ou sobe no meio da tela, e a tela rola junto
+    rola: function (o) { // o arrasto é dedo: a seta desce ou sobe no meio da tela, e a tela rola junto
       var y = +o.y || 0, sobe = y > scrollY, x = innerWidth / 2;
-      return tvRatoVai(x, innerHeight * (sobe ? 0.7 : 0.3)).then(function () {
-        window.scrollTo({ top: y, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvRatoVai(x, innerHeight * (sobe ? 0.3 : 0.7));
-      });
+      return tvOlhoVai(x, innerHeight * (sobe ? 0.7 : 0.3)).then(function () { return tvOlhoJeito('seta'); }).then(function () {
+        window.scrollTo({ top: y, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvOlhoVai(x, innerHeight * (sobe ? 0.3 : 0.7));
+      }).then(function () { return tvOlhoJeito(''); });
     },
     digita: function (o) {
-      var c = String(o.campo || ''), e = [].slice.call(document.querySelectorAll('input,textarea')).find(function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
-      if (!e) throw new Error('não achei o campo'); e.focus(); e.value = String(o.texto || ''); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
+      // o campo À VISTA com esse nome (a mesma busca mora em telas escondidas também: escrever nela não escreve em nada que se vê)
+      var c = String(o.campo || ''), L = [].filter.call(document.querySelectorAll('input,textarea'), function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
+      var e = L.filter(function (x) { return x.getClientRects().length; })[0] || L[0];
+      if (!e) throw new Error('não achei o campo');
+      return tvOlhoEscreve(e, String(o.texto || ''));
     },
     espera: function (o) { return new Promise(function (r) { setTimeout(r, Math.min(10000, Math.max(0, +o.ms || 0))); }); },
-    coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; },
-    // a foto da tela: o plugin nativo LfFoto (android-extra/LfFotoPlugin.java, PixelCopy, JPEG < 400 KB) → Storage de teste
-    // salas/{código}/fotos/{n}.jpg (a regra só aceita o aparelho dono da sala, viva, image/jpeg); a resposta leva o caminho
+    coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return tvOlhoLe().then(function () { return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; }); },
+    // O DIAGNÓSTICO (o gravador de bordo, parte 2 — dono 08/12: "a ferramenta da Stella → Argus + sessões"): o pacote dos últimos
+    // minutos do gravador (src/nucleo/relatorio.js: erros com a pilha, travadas, rede sem chaves, sincronização, o caminho, o
+    // aparelho), já limpo (a privacidade da parte 1). Cumprida no CÔMODO de quem pediu, como as ordens de tela: o pacote é o do
+    // gravador de lá — nunca o da casa do dono nem o de outra sessão. O mesmo texto que o erro grave leva sozinho (relatorios/)
+    diagnostico: function () { return { diagnostico: relPacote() }; },
+    // a FOTO (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): a do CÔMODO da sessão, tirada por ele mesmo (comodos.js,
+    // cmdRetrata) — a tela do senhor nem fica sabendo. {aparelho: true} = a do aparelho (o plugin nativo LfFoto, android-extra/
+    // LfFotoPlugin.java, PixelCopy): o que o senhor vê, só com ele no cômodo da sessão (a visita) — a conferência de que as duas batem.
+    // As duas → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
     foto: function (o) {
-      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
-      if (!F || !F.tela) throw new Error('foto ainda não: precisa do APK novo do Teste');
+      var p;
+      if (o.aparelho) {
+        if (cmdVisita() !== o.sessao) throw new Error('a foto do aparelho é a do que o senhor vê: só com ele no seu cômodo (chama)');
+        var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
+        if (!F || !F.tela) throw new Error('foto do aparelho ainda não: precisa do APK novo do Teste');
+        p = F.tela();
+      } else p = cmdFoto(o.sessao);
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.id || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
-      return F.tela().then(function (r) {
+      return p.then(function (r) {
         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
         // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
         // (o mesmo jeito do Argus no PC, work/stella/robos/argus/motor/aovivo.py, já provado na nuvem de teste)
@@ -600,13 +1174,25 @@
         }).then(relResposta).then(function () { return { foto: cam }; });
       });
     },
-    fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; } // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
+    fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
+    // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
+    // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
+    chama: function (o) { var t = String(o.tela || '').slice(0, 40); if (!t) throw new Error('falta tela'); cmdChama(o.sessao, t, String(o.nome || '').slice(0, 40)); },
+    // O PONTO (dono 09/12 00:0x: "DESFAZER e REFAZER quantas vezes for necessário"): ponto = marca os dados antes do teste · desfaz =
+    // volta a eles · refaz = repete o que foi feito desde o ponto (comodos.js, cmdPonto: o que entra e por que não briga com a nuvem)
+    ponto: function (o) { return cmdPonto(o.sessao, 'ponto'); },
+    desfaz: function (o) { return cmdPonto(o.sessao, 'desfaz'); },
+    refaz: function (o) { return cmdPonto(o.sessao, 'refaz'); }
   };
+  // AS ORDENS VÃO PARA O CÔMODO DE QUEM MANDOU (Fila 144): a tela do dono só muda pelo dedo dele. Ficam aqui só as que não mexem em
+  // tela nenhuma: espera, fim, chama, o ponto (os dados são um só: quem guarda é a casa) e a foto (a casa a leva à nuvem)
+  var TV_NA_CASA = { espera: 1, fim: 1, chama: 1, foto: 1, ponto: 1, desfaz: 1, refaz: 1 };
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
+    if (f && cmdLiga() && !TV_NA_CASA[o.faz]) return cmdFaz(o).catch(function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200), tela: cmdTela(o.sessao), ms: Date.now() - t0 }; });
     if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
-    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
+    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
       .then(function (res) { return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });
   }
@@ -631,9 +1217,8 @@
       if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
       // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
-      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
-      if (TV.sessoes && TV.sessoes.length && (S.view === 'reuniao' || S.view === 'reucam') && typeof reuVe === 'function') tvLeAqui(cod);
-      else vsFecha();   // ninguém olhando: o vídeo fecha (o PC para de filmar)
+      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
+      cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
@@ -647,8 +1232,7 @@
           vai = vai.then(function () {
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
             var feitas = Object.keys(tvLido).length;
-            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvTela() });
-            TV_QUEM = o.sessao;   // o mouse e o balão dizem QUEM está mexendo
+            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: cmdTela(o.sessao) });
             return tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.id] = 1; res.id = o.id;
               return tvResponde(res).then(function () {
@@ -664,78 +1248,16 @@
       if (cod === TV.codigo && e && e.recusa && e.recusa.codigo === 403) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); }
     }).then(function () { tvOcupado = false; });
   }
-  // as câmeras: o documento "aqui" de cada um; a foto só é baixada quando mudou (em) — com o login do dono (a imagem precisa dele)
-  // As fotos são DA SALA (ESBOCO 06/12 19:15: a câmera mostrava a foto da mesa anterior como se fosse ao vivo): guardadas pelo código;
-  // sala nova = todas as velhas saem (e a memória delas é solta). Quem está na mesa sem o documento "aqui" fica com a câmera apagada.
-  var TV_FOTOS = { cod: '', por: {} };
-  function tvFotosDa(cod) {
-    if (TV_FOTOS.cod !== cod) {
-      Object.keys(TV_FOTOS.por).forEach(function (s) { if (TV_FOTOS.por[s].url) URL.revokeObjectURL(TV_FOTOS.por[s].url); });
-      TV_FOTOS = { cod: cod, por: {} };
-    }
-    return TV_FOTOS.por;
-  }
-  function tvLeAqui(cod) {
-    tvPede('GET', TV_DOC() + '/salas/' + cod + '/aqui?pageSize=20').then(function (j) {
-      if (cod !== TV.codigo) return;
-      var FOTOS = tvFotosDa(cod), com = {};
-      vsGarante(cod, ((j && j.documents) || []).map(function (x) { return x.name.split('/').pop(); }).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }));
-      ((j && j.documents) || []).forEach(function (x) {
-        var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); });
-        var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0) return;
-        com[ses] = true;
-        var v = { faz: o.faz || 'na mesa', tela: o.tela || '', ponteiro: { x: +o.x || 50, y: +o.y || 50 } }, ja = FOTOS[ses];
-        if (ja && ja.em === o.em) { v.foto = ja.url; return reuVe(ses, v); }
-        if (!o.foto || o.foto !== 'salas/' + cod + '/aqui/' + ses + '.jpg') return reuVe(ses, v);
-        relConta().then(function (c) {
-          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(o.foto) + '?alt=media', { headers: { Authorization: 'Firebase ' + c.tok } });
-        }).then(function (r) { if (!r.ok) throw new Error('foto'); return r.blob(); }).then(function (b) {
-          if (cod !== TV.codigo) return;   // a sala trocou enquanto a foto vinha: ela é da sala velha
-          if (ja && ja.url) URL.revokeObjectURL(ja.url);
-          FOTOS[ses] = { em: o.em, url: URL.createObjectURL(b) }; v.foto = FOTOS[ses].url; reuVe(ses, v);
-        }).catch(function () { reuVe(ses, v); });
-      });
-      // na mesa, mas sem o "aqui" nesta sala: câmera apagada (nunca a foto de antes)
-      (TV.sessoes || []).forEach(function (ses) {
-        if (com[ses]) return;
-        if (FOTOS[ses]) { URL.revokeObjectURL(FOTOS[ses].url); delete FOTOS[ses]; }
-        reuVe(ses, { faz: 'na mesa' });
-      });
-    }).catch(function () {});
-  }
   function tvAnda() { if (!tvVez) tvVez = setInterval(tvRonda, 2000); }
-  // A CONVERSA DO LABORATÓRIO, refeita do zero (dono 04/12 02:01: "refazer esse chat, tá muito bugado"). UM componente, DOIS estados:
-  //   FECHADA: só o botão redondo no canto (a bolinha avisa mensagem nova); a tela fica livre — nada tampa, a navegação é normal.
-  //   ABERTA: um painel de baixo com a conversa TODA e a caixa dentro dele: abre sempre na última mensagem, recebe ao vivo e desce
-  //   sozinho, sobe com o teclado (visualViewport); abre uma vez só (é o mesmo painel). Fechar: o ⌄ do painel, Esc ou tocar fora.
-  // As mensagens: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das sessões)
-  // a cada ronda e desenha a partir da lista da nuvem — uma fonte só, nada de cópia local que se perde.
+  // AS MENSAGENS DA SALA: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das
+  // sessões) a cada ronda — uma fonte só, nada de cópia local que se perde. Quem as mostra é o chat único (src/nucleo/chat-unico.js).
   var TV_MSG = [];
-  // a conversa da MESA é o componente único (src/nucleo/conversa.js): aqui só o que é dela — com quem fala e para onde vai
-  var TV_CV = null;
-  function tvConversa() {
-    if (TV.estado !== 'testando') { if (TV_CV) { TV_CV.remove(); TV_CV = null; } return; }
-    if (!TV_CV) TV_CV = cvCria({ id: 'tvConversa', ph: 'Fale com o Claude', vazio: 'Escreva para o Claude: ele lê enquanto está na sala.',
-      quem: function (m) { return m.de === 'dono' ? '' : tvRatoNomeDe(m.sessao); },
-      rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
-      fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
-      nomes: function () { return ['Claude', 'Argus', 'Esboço'].concat(TV_SESSOES); },
-      envia: function (t) {
-        var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
-        tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
-          .then(function () { delete m.indo; tvLista(); }, function () { delete m.indo; m.erro = 1; tvLista(); });
-      } });
-    if (typeof reuPip === 'function') reuPip();   // a Reunião é o único lugar que decide a doca (a conversa pode nascer depois do último desenho)
-    tvLista();
-  }
-  function tvAbreConversa(sim) { if (TV_CV) TV_CV.abre(sim); }
-  function tvLista() { if (TV_CV) TV_CV.desenha(TV_MSG); }
   function tvLeMensagens(cod) { // a lista inteira da nuvem é a verdade (as do dono e as de todas as sessões, por hora)
     return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=300&orderBy=em').then(function (j) {
       var L = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; });
       var indo = TV_MSG.filter(function (m) { return m.indo || m.erro; }).filter(function (m) { return !L.some(function (x) { return x.de === m.de && x.em === m.em; }); });
       var novo = L.concat(indo);
-      if (novo.length !== TV_MSG.length || JSON.stringify(novo.map(function (m) { return m.em + m.texto; })) !== JSON.stringify(TV_MSG.map(function (m) { return m.em + m.texto; }))) { TV_MSG = novo; tvLista(); }
+      if (novo.length !== TV_MSG.length || JSON.stringify(novo.map(function (m) { return m.em + m.texto; })) !== JSON.stringify(TV_MSG.map(function (m) { return m.em + m.texto; }))) { TV_MSG = novo; chatDesenha(); }
     }).catch(function () {});
   }
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
@@ -771,31 +1293,8 @@
     ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado')) tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
     // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
-    // A CÂMERA DE CADA UM NA REUNIÃO (Mesa parte 3, contrato em work/esbocos/mesa-compartilhada/CAMERA.md): o aparelho de uma sessão
-    // (o do Argus, as mãos) publica ONDE ESTÁ — a tela, o que faz, o ponteiro (x, y em % da tela) e a foto — num documento SÓ DELE,
-    // salas/{código}/aqui/{SESSÃO}, sobrescrito a cada vez (nada se acumula); a foto em salas/{código}/aqui/{SESSÃO}.jpg (≤ 200 KB).
-    function tvAqui(o) {
-      var ses = S.nuvem.equipe, cod = TV.codigo;
-      if (!ses || !cod || TV_SESSOES.indexOf(ses) < 0) return Promise.reject(new Error('fora da mesa'));
-      var x = Math.max(0, Math.min(100, +o.x || 50)), y = Math.max(0, Math.min(100, +o.y || 50)), cam = 'salas/' + cod + '/aqui/' + ses;
-      return nvToken().then(function (tok) {
-        var foto = !o.jpg ? Promise.resolve('') : (function () {
-          var bin = atob(String(o.jpg)), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-          if (u.length > 200 * 1024) return Promise.reject(new Error('foto grande demais'));
-          var f = 'lfaqui' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam + '.jpg', contentType: 'image/jpeg' }) +
-            '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
-          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam + '.jpg'), {
-            method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + tok }, body: corpo })
-            .then(relResposta).then(function () { return cam + '.jpg'; });
-        })();
-        return foto.then(function (f) {
-          var campos = { sessao: ses, tela: String(tvTela()).slice(0, 80), faz: String(o.faz || '').slice(0, 80), x: x, y: y, foto: f, em: Date.now() };
-          return fetch(TV_URL + TV_DOC() + '/' + cam, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ fields: tvCampos(campos) }) }).then(relResposta);
-        });
-      });
-    }
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
-    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); }, aqui: tvAqui,
+    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); },
       sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
@@ -806,91 +1305,8 @@
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
     };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; window.__tvAnda = tvAnda; } // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); } }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });
-  // MESA · VÍDEO DE VERDADE (aprovado pelo dono 06/12 21:13; work/esbocos/mesa-video): a câmera de quem está na mesa anda AO VIVO.
-  // Quem começa é quem OLHA (este celular, com a Reunião ou a visita aberta): uma conexão WebRTC por pessoa da mesa — a OFERTA vai
-  // para salas/{código}/videoPede/{QUEM}; o Transmissor do PC (work/stella/central/video.py) responde em videoResp/{QUEM} com o mesmo
-  // id. O vídeo vai direto PC → celular (não passa pela nuvem). Saiu da Reunião/visita: tudo fecha (o PC para de filmar). Sem vídeo
-  // (rede ruim, Transmissor fora), a FOTO de sempre continua de reserva — a câmera nunca fica vazia por causa do vídeo.
-  var VS = { cod: '', por: {} };   // por pessoa: { pc, id, stream, desde }
-  var VS_STUN = [{ urls: 'stun:stun.l.google.com:19302' }];
-  function vsTem(ses) { var v = VS.por[ses]; return !!(v && v.stream && v.pc.connectionState === 'connected'); }
-  function vsFecha(ses) {
-    Object.keys(VS.por).forEach(function (s) {
-      if (ses && s !== ses) return;
-      var v = VS.por[s]; delete VS.por[s];
-      try { v.pc.close(); } catch (e) {}
-      // avisa o PC na hora (a oferta vazia com o mesmo id): ele para de filmar sem esperar a rede perceber
-      if (VS.cod && TV.codigo === VS.cod) tvPede('PATCH', TV_DOC() + '/salas/' + VS.cod + '/videoPede/' + s, { fields: tvCampos({ id: v.id, oferta: '', em: Date.now() }) }).catch(function () {});
-    });
-  }
-  function vsNova(cod, ses) {
-    var pc = new RTCPeerConnection({ iceServers: VS_STUN }), id = ses + '-' + Date.now(), v = { pc: pc, id: id, stream: null, desde: Date.now() };
-    VS.por[ses] = v;
-    pc.addTransceiver('video', { direction: 'recvonly' });
-    pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
-    pc.onconnectionstatechange = function () {
-      if (pc.connectionState === 'connected' && (S.view === 'reuniao' || S.view === 'reucam')) render();
-      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (VS.por[ses] === v) delete VS.por[ses]; render(); }   // volta a foto
-    };
-    pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
-      return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
-    }).then(function () {
-      if (VS.por[ses] !== v) return;
-      return tvPede('PATCH', TV_DOC() + '/salas/' + cod + '/videoPede/' + ses, { fields: tvCampos({ id: id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) });
-    }).catch(function () { if (VS.por[ses] === v) { vsFecha(ses); } });
-  }
-  // a cada ronda (2 s) com a Reunião ou a visita aberta: uma conexão por quem tem câmera; a resposta do PC chega; quem saiu fecha
-  function vsGarante(cod, quem) {
-    if (VS.cod !== cod) { vsFecha(); VS.cod = cod; }
-    Object.keys(VS.por).forEach(function (s) { if (quem.indexOf(s) < 0) vsFecha(s); });
-    quem.forEach(function (ses) {
-      var v = VS.por[ses];
-      if (!v) return vsNova(cod, ses);
-      if (v.pc.currentRemoteDescription) return;
-      if (Date.now() - v.desde > 30000) return vsFecha(ses);   // o PC não respondeu em 30 s: tenta de novo na próxima ronda
-      tvPede('GET', TV_DOC() + '/salas/' + cod + '/videoResp/' + ses).then(function (d) {
-        var o = {}; Object.keys((d && d.fields) || {}).forEach(function (k) { o[k] = tvJs(d.fields[k]); });
-        if (VS.por[ses] !== v || o.id !== v.id || v.pc.currentRemoteDescription) return;
-        return v.pc.setRemoteDescription(JSON.parse(o.resposta));
-      }).catch(function () {});
-    });
-  }
-  // desenha a Reunião e a visita SÓ NO QUE MUDOU (dono 06/12 23:37: "os vídeos ficam piscando, os balões de fala também"): o desenho
-  // vem a cada ponteiro/foto que muda (a cada ronda, de cada um); trocar o HTML inteiro recriava cada foto (pisca enquanto decodifica),
-  // cada balão (refaz a entrada) e cada <video> (preto até o próximo quadro, e o Transmissor só manda quadro quando a tela muda).
-  // Agora o desenho novo é comparado nó a nó com o que está na tela: igual fica (o mesmo elemento, sem piscar); mudou só o que mudou
-  // (o texto, um atributo — a foto troca o src no lugar, a antiga fica até a nova chegar); o <video> de cada pessoa é sempre o mesmo.
-  function vsDesenha(el, html) {
-    var t = document.createElement('template'); t.innerHTML = html;
-    vsIgual(el, t.content);
-    [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
-      var ses = x.dataset.vs, v = VS.por[ses]; if (!v || !v.stream || x.readyState >= 2) return;
-      // o <video> vivo da pessoa em OUTRA tela (da grade para a visita e de volta) passa para cá, com o quadro que já tem
-      var vivo = [].filter.call(document.querySelectorAll('video[data-vs]'), function (o) { return o.dataset.vs === ses && o.readyState >= 2 && !el.contains(o); })[0];
-      if (vivo) { x.replaceWith(vivo); vivo.play().catch(function () {}); return; }
-      if (x.srcObject !== v.stream) { x.srcObject = v.stream; x.play().catch(function () {}); }   // quem ainda não tinha recebe o vídeo
-    });
-  }
-  // o "‹ voltar" (.nvVs) que a navegação põe dentro da tela é dela, não do desenho: fica onde está, nunca é trocado nem apagado
-  // (antes cada desenho o apagava e a navegação o recriava — um toque no meio caía no vazio: "o Voltar da visita não funcionou")
-  function vsIgual(a, b) {   // a = o que está na tela, b = o desenho novo: a fica igual a b mexendo só no que é diferente
-    var A = [].filter.call(a.childNodes, function (n) { return !(n.nodeType === 1 && n.parentNode.classList.contains('view') && n.classList.contains('nvVs')); }), B = [].slice.call(b.childNodes);
-    B.forEach(function (y, i) {
-      var x = A[i];
-      if (!x) return a.appendChild(y);
-      if (x.isEqualNode(y)) return;
-      if (x.nodeType === 3 && y.nodeType === 3) { x.nodeValue = y.nodeValue; return; }
-      if (x.nodeType !== 1 || y.nodeType !== 1 || x.tagName !== y.tagName || (x.tagName === 'VIDEO' && x.dataset.vs !== y.dataset.vs)) return a.replaceChild(y, x);
-      [].slice.call(x.attributes).forEach(function (at) { if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); });
-      [].slice.call(y.attributes).forEach(function (at) { if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); });
-      if (x.tagName !== 'VIDEO') vsIgual(x, y);
-    });
-    for (var k = A.length - 1; k >= B.length; k--) a.removeChild(A[k]);
-  }
-
-  function vsTela(p) { return '<video data-vs="' + esc(p.id) + '" autoplay muted playsinline></video>'; }
   // ===== CENTRAL STELLA › MÁQUINAS (aprovado 03/12: central-pc/app/esboco_central_stella.jpg; dados = FATIA2-MAQUINAS.md) =====
   // De cima para baixo: as FERRAMENTAS DA STELLA (Vozes, dono 04/12 00:18: "não do Argus, e sim DOS ROBÔS, da STELLA") · os RETRATOS dos
   // seis com a bolinha (verde trabalhando bem · amarelo atenção · cinza sem notícia) · o PAINEL do escolhido (o que faz e onde; saúde e
@@ -2118,9 +2534,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 668;
+  var APP_BUILD = 669;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.76.10'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.77.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -8148,7 +8564,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     ['argus', 'Sala do Argus'],
     ['argcam', 'Olho'],
     ['argfotos', 'Fotos do aviso'],
-    ['reuniao', 'Reunião'],
+    ['argpend', 'Pendências'],
     ['reucam', 'Câmera'],
     ['ajustes', 'Ajustes']
   ];
@@ -8159,10 +8575,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   var AO_ABRIR = {}, AO_SAIR = {};
   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
-  function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos'].indexOf(v) >= 0; }
-  // os lugares que se abrem por um quadrado do Início e mostram "‹ Início" em cima do título, como a Stella (regra 16; a Reunião, dono
-  // 07/12 00:36): as telas sem barra e estes. Uma lista só, lida pela navegação (99c, nvDesenha)
-  function voltaInicio(v) { return semBarra(v) || ['reuniao'].indexOf(v) >= 0; }
+  function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
+  // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
+  // Uma lista só, lida pela navegação (99c, nvDesenha)
+  function voltaInicio(v) { return semBarra(v); }
   // a VISITA (dono 06/12 19:33–19:41): abrir a câmera de alguém = a tela DELE na tela inteira, como se ele te desse uma visita.
   // Uma lista só: a câmera aberta da Reunião e a câmera ampliada do escritório do Argus. O setView põe html.visita; o CSS faz o resto.
   function emVisita(v) { return ['reucam', 'argcam'].indexOf(v) >= 0; }
@@ -21693,8 +22109,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       });
       if (topo != null) px = jr.bottom - topo;
     } else {
-      // o que está de fato no pé da tela (uma janela que está saindo já não conta)
-      var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai'); })[0], nav = el && el.closest('#mainnav');
+      // o que está de fato no pé da tela (uma janela que está saindo já não conta, nem a abertura do app por cima de tudo — com ela a
+      // medida dava "nada" e a conversa presa ficava em cima da barra até o próximo desenho)
+      var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai') && !x.closest('#lfIntro'); })[0], nav = el && el.closest('#mainnav');
       if (nav) px = H - nav.getBoundingClientRect().top;
     }
     var raiz = document.documentElement.style;
@@ -22609,11 +23026,6 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         '<div class="tedit"><button type="button" class="x" data-act="inicioRm" data-id="' + id + '" aria-label="Remover ' + t[0] + '">' + ICO.x + '</button></div></div>'
       );
     }).join('');
-    // REUNIÃO (só no LaFouch Teste; o quadrado "Esboços" aprovado 02/12 virou a mesa, dono 05/12 15:44): um lugar como Clientes e Atacado
-    if (!ed && typeof reuTeste === 'function' && reuTeste()) {
-      var nM = reuNaMesa().length, nE = (REU.lista || []).length;
-      grid += tileHtml('data-act="reuniao"', 'reu', 'Reunião', nM ? [nM + ' na mesa', 'g'] : nE ? [nE + ' para aprovar', 'w'] : ['mesa fechada', ''], '', false);
-    }
     var livres = INI_TODOS.filter(function (id) {
       return L.indexOf(id) < 0 && B.indexOf(id) < 0;
     });
@@ -23028,7 +23440,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (!el || S.view !== 'mesa') return;
     var por = itensMesa();
     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
-      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>' +
+      (typeof reuPainelHtml === 'function' ? reuPainelHtml() : '');   // a SALA DE REUNIÃO: a mesa do laboratório embaixo da mesa redonda (uma reunião só, 08/12)
     el.innerHTML = h;
     mesaLab(por);
   }
@@ -23089,7 +23502,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
-      if (typeof msConversa === 'function') msConversa();   // a cena nasceu: a resposta que esperava vai para o balão do robô
+      if (typeof chatDesenha === 'function') chatDesenha();   // a cena nasceu: a resposta que esperava vai para o balão do robô
     };
     if (ML.mod) vai(ML.mod);
     else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });
@@ -23107,38 +23520,95 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // app → site' — o pedido de rodada vai pela caixa de mensagens)
   var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
   function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
-  var SA_OLHOS = 8;
-  function saRodada() { return S.argusRodada || null; }   // parte 2: { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
+  // CADA OLHO É UMA SESSÃO + UMA CÂMERA (aprovado 08/12, work/esbocos/reuniao-unica): os 8 olhos têm o nome da sessão; na conferência
+  // a câmera n é o olho n (o navegador do PC); fora dela, o olho faz o trabalho da sessão. O CARTÃO do olho é UM desenho só, o mesmo
+  // tamanho nos 5 estados, nesta ordem: NA MESA (o CÔMODO dela ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… +
+  // Chamar ›) · NO PC (o pedido do olho–PC: o que faz) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera
+  // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
+  var SA_NOMES = [['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias'], ['AJUDANTE', 'Ajudante']];
+  var SA_OLHOS = SA_NOMES.length;
+  function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
     var r = saRodada(), o = r && r.olhos ? r.olhos.filter(function (x) { return x.n === n; })[0] : null;
     return o || { n: n, tela: '', estado: 'livre' };
   }
-  function saNomeOlho(n) { return 'Olho ' + n; }
-  function saMon(o, cls) {
-    var at = o.estado === 'at' || o.estado === 'al';
-    return '<button type="button" class="saMon' + (cls ? ' ' + cls : '') + (at ? ' at' : '') + '" data-act="saOlho" data-id="' + o.n + '" aria-label="Ampliar o ' + saNomeOlho(o.n) + '">' +
-      '<span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '</span>') + '</span>' +
-      '<span class="saEt"><i></i>' + saNomeOlho(o.n) + (o.tela ? ' · ' + esc(o.tela) : '') + '</span></button>';
+  function saNomeOlho(n) { return SA_NOMES[n - 1][1]; }
+  function saN(id) { for (var i = 0; i < SA_NOMES.length; i++) if (SA_NOMES[i][0] === id) return i + 1; return 0; }
+  // o estado do olho (um lugar só): id = a sessão (ou ARGUS, a cadeira fixa da mesa, que só tem "na mesa")
+  function olhoEstado(id) {
+    var n = saN(id), p = typeof reuNaMesa === 'function' && reuTeste() ? reuNaMesa().filter(function (x) { return x.id === id; })[0] : null;
+    if (p && !p.vem) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };   // a tela do cômodo dela (a reunião nova)
+    if (p) return { e: 'chamado', p: p, diz: 'chamando' };
+    var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
+    if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
+    if (pc && pc.faz) return { e: 'pc', diz: 'no PC', faz: pc.faz };
+    var o = n ? saOlho(n) : null;
+    if (o && o.tela) return { e: 'conf', o: o, diz: o.tela, at: o.estado === 'at' || o.estado === 'al' };
+    return { e: 'livre', diz: 'livre' };
+  }
+  function olhoNome(id) { var n = saN(id); return n ? saNomeOlho(n) : id === 'ARGUS' ? 'Argus' : id; }
+  // o que a obra diz (um lugar só: a câmera, a visita): "construindo Ajustes · passo 2 de 5" → "testando"
+  function olhoObraDiz(o) { return o.estado === 'construindo' ? 'construindo ' + o.nome + ' · passo ' + o.passo + ' de ' + o.de : 'testando'; }
+  // a linha do andamento da obra (o passo de verdade), no pé da câmera e da visita
+  function olhoObraLinha(o) { return '<span class="obLinha" aria-hidden="true"><i style="transform:scaleX(' + (o.estado === 'construindo' ? (o.passo / o.de).toFixed(3) : 1) + ')"></i></span>'; }
+  function olhoCartao(id, cls) {
+    var c = olhoEstado(id), n = saN(id), nome = olhoNome(id), k = 'saMon olho-' + c.e + (c.obra ? ' obra' : '') + (cls ? ' ' + cls : '') + (c.at ? ' at' : '');
+    var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), et = '<span class="saEt"><i></i>' + esc(nome) + (curto ? (c.curto ? ' · ' + esc(c.curto) : '') : ' · ' + esc(c.diz)) + '</span>';
+    if (c.obra) return '<button type="button" class="' + k + '" data-act="reuCam" data-id="' + id + '" aria-label="Entrar na obra de ' + esc(nome) + ': ' + esc(c.diz) + '"><span class="saTela"><span class="cmdVaga" data-cmd="' + id + '"></span></span>' + olhoObraLinha(c.obra) + et + '</button>';
+    if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
+      '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
+    var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
+      : c.e === 'pc' ? '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'
+      : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';
+    var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
+      : c.e === 'pc' ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
+      : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
+    return '<button type="button" class="' + k + '" ' + act + '><span class="saTela">' + tela + '</span>' + et + '</button>';
   }
   var ICO_OLHO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  // O CARTÃO QUE SE ADAPTA (o dono 08/12 à tarde; work/esbocos/reuniao-unica/ESBOCO.md "A CONVERSA DE 08/12"): o MESMO cartão do Argus
+  // nos dois momentos — nada some, só troca o que é mais importante agora. PARADO (nenhum olho trabalhando): o rosto inteiro dentro do
+  // quadro, sem círculo, no MESMO azul-noite da tela (o vídeo já nasce nesse fundo: nenhum retângulo de outra cor). TRABALHANDO: o rosto
+  // vai para o canto (abaixo do "‹ Stella", nunca por cima) e as câmeras ocupam o lugar — deslizar para o lado (a 4ª aparece cortada),
+  // as que trabalham primeiro, 8 bolinhas com a cor do estado. O AVISO não ganha linha na tela: a câmera fica amarela (tocar = a tela
+  // do problema, com a zona e o balão) e ele entra em Pendências como "novo". Pendências é o pé do cartão.
+  var SA_ORDEM = { mesa: 0, conf: 1, pc: 2, chamado: 3, livre: 4 };   // quem trabalha vem primeiro
+  function saTrabalhando() { return SA_NOMES.filter(function (x) { return olhoEstado(x[0]).e !== 'livre'; }).length; }
+  function saLinha(r, roda, nt) {
+    if (r && (roda || saSelo(r))) return '<b>' + r.feitas + '</b>/' + r.total + ' telas';
+    if (nt) return '<b>' + nt + '</b> ' + (nt === 1 ? 'olho trabalhando' : 'olhos trabalhando');
+    var sem = saSemRodada(); return sem === 'nenhuma conferência agora' ? SA_OLHOS + ' olhos livres' : esc(sem);
+  }
+  // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
+  function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
   function renderSalaArgus() {
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
-    var r = saRodada(), pend = itensMesa().argus, vez = S.saVez || 1;
-    var roda = r && !saSelo(r) && r.feitas < r.total;
-    var nums = r ? (roda && SA_QUE[r.que] ? SA_QUE[r.que] + ' · ' : '') + '<b>' + r.feitas + '</b>/' + r.total + ' telas · <b>' + r.toques + '</b> toques · <b>' + r.avisos + '</b> ' + (r.avisos === 1 ? 'aviso' : 'avisos') : saSemRodada();
-    var est = r ? (saSelo(r) ? 'Selo dado' : roda ? 'Conferindo' : 'Em repouso') : 'Em repouso';
-    var ant = ((vez + SA_OLHOS - 2) % SA_OLHOS) + 1, pro = (vez % SA_OLHOS) + 1;
-    var h = '<div class="top saCab"><div><h1>Argus</h1></div><span class="saNums">' + nums + '</span></div>' +
-      '<div class="saBar"><i style="width:' + (r ? Math.round(100 * r.feitas / Math.max(1, r.total)) : 0) + '%"></i></div>' +
-      '<div class="saBloco"><section class="saCena"><div class="saQ"><video class="saV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>' +
-      (roda ? '<span class="saRec"><i></i>AO VIVO</span>' : '') + '<span class="saEst' + (saSelo(r) ? ' ok' : '') + '">' + est + '</span></div>' +
-      '<div class="saLb">' + saNomeOlho(vez) + (saOlho(vez).tela ? ' <b>' + esc(saOlho(vez).tela) + '</b>' : ' <b>livre</b>') + '</div>' +
-      '<div class="saCar">' + saMon(saOlho(ant), 'lado e') + saMon(saOlho(vez), 'on') + saMon(saOlho(pro), 'lado d') + '</div>' +
-      '<div class="saPts">' + Array.apply(null, Array(SA_OLHOS)).map(function (_, i) { var o = saOlho(i + 1); return '<i class="' + (i + 1 === vez ? 'on' : (o.estado === 'at' || o.estado === 'al') ? 'at' : '') + '"></i>'; }).join('') + '</div></section>' +
-      '<div class="saFaixa"><button type="button" class="saF" data-act="saPend" aria-expanded="' + !!S.saPend + '"><span>Pendências<small>' + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : 'nada agora') + '</small></span>' + SETA + '</button>' +
-      '<button type="button" class="saF" data-act="view" data-id="ajustes"><span>Mesa de trabalho<small>Ajustes</small></span><i aria-hidden="true">›</i></button></div>' +
-      (S.saPend ? '<section class="nvLista saPendL">' + (pend.length ? pend.map(linhaAv).join('') : '<div class="note n-ok">nada para o senhor agora</div>') + '</section>' : '');
+    var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
+    var tot = pend.length + novos, parado = !nt && !roda;
+    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
+    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
+      : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+        '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
+          .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
+        '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div>';
+    var pe = '<button type="button" class="saPend" data-act="view" data-id="argpend"><span>Pendências' + (tot ? ' · ' + tot : '') +
+      '<small>' + (tot ? (novos ? '<b>' + novos + ' novo</b>' + (pend.length ? ' · ' : '') : '') + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : '') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
+    el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
+  }
+  // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
+  // sozinhos como NOVOS (nenhuma linha de aviso no escritório) e não se perdem: tocar = as fotos do aviso, agora × aprovado. Sem o "+":
+  // a pendência nasce falando com o Argus. (Iniciar o laboratório / Aplicar no oficial = a parte seguinte, o esboço dela.)
+  function renderArgPend() {
+    var el = $('v-argpend');
+    if (!el || S.view !== 'argpend') return;
+    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus;
+    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · fale com ele para mostrar um problema</p></div></div>';
+    if (av) h += '<section class="nvLista"><div class="saGr">Novos · 1</div><button type="button" class="nvL ntL" data-act="saFotos" data-id="0"><span class="nvIc"><i class="ntPt" style="background:var(--warn)"></i></span>' +
+      '<span class="nvTx"><b>' + esc(av.texto || '') + '</b><small>' + esc(saNomeOlho(av.olho || 1)) + ' achou · agora × aprovado</small></span><i aria-hidden="true">›</i></button></section>';
+    if (pend.length) h += '<section class="nvLista">' + (av ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
+    if (!av && !pend.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
     el.innerHTML = h;
   }
   // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)
@@ -23149,8 +23619,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
       '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
     var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
-    if (av) h += '<section class="saAv"><b>Atenção · conferi duas vezes</b><p>' + esc(av.texto || '') + '</p><div class="saTh">' +
-      [['agora', 'Agora'], ['aprovado', 'Aprovado']].map(function (x, i) { var u = saUrl(av.fotos && av.fotos[x[0]]); return '<button type="button" data-act="saFotos" data-id="' + i + '">' + (u ? '<img alt="" src="' + u + '">' : '') + '<span>' + x[1] + '</span></button>'; }).join('') + '</div></section>';
+    if (av) h += '<section class="saAv"><small>' + esc(saNomeOlho(o.n)) + ' achou</small><p>' + esc(av.texto || '') + '</p></section>';
     if (av) {} else if (feitos.length || fila.length) {
       h += '<section class="saLst">' + feitos.map(function (f) { return '<div class="' + (f.res === 'falha' ? 'mau' : 'ok') + '"><span>' + esc(f.tela) + '</span><span>' + (f.res === 'falha' ? 'aviso' : 'conferida ✓') + '</span></div>'; }).join('') +
         (o.tela ? '<div class="ag"><span>' + esc(o.tela) + '</span><span>conferindo</span></div>' : '') +
@@ -23201,7 +23670,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     return null;
   }
   function fsMapa(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = fsV(f[k]); }); return o; }
-  function saAberta() { return S.view === 'argus' || S.view === 'argcam' || S.view === 'argfotos'; }
+  function saAberta() { return S.view === 'argus' || S.view === 'argcam' || S.view === 'argfotos' || S.view === 'argpend'; }
   // a frente que a sala mostra: a que está rodando agora; se nenhuma roda, a última que terminou
   function saEscolhe() {
     var L = SA_FRENTES.map(function (k) { return SA_VIVO.docs[k]; }).filter(Boolean);
@@ -23210,6 +23679,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   function saLe() {
     if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return Promise.resolve();
+    if (Date.now() - (SA_VIVO.tPC || 0) > 30000) {   // o que cada olho faz no PC (o olho–PC, aprovado 08/12): o PC conta em stellaMaquinas/pc
+      SA_VIVO.tPC = Date.now();
+      nvApi('GET', 'stellaMaquinas/pc').then(function (j) {
+        var o = (fsMapa(j.fields) || {}).olhos || {}, antes = JSON.stringify(S.olhosPC || {});
+        S.olhosPC = o; if (JSON.stringify(o) !== antes) { cmdSegue(); if (saAberta()) render(); }   // a obra de quem implementa abre/anda/fecha o cômodo dela
+      }, function () {});
+    }
     return Promise.all(SA_FRENTES.map(function (k) {
       return nvApi('GET', 'stellaArgus/' + k).then(function (j) { SA_VIVO.docs[k] = fsMapa(j.fields); }, function (e) { if (e && e.status === 404) delete SA_VIVO.docs[k]; else throw e; });
     })).then(function () {
@@ -23233,6 +23709,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       if (saAberta()) render();
     }).catch(function () {});
   }
+  // fotos dos esboços e provas (só com #test, como o __reuEsboco): a rodada e as fotos de cada olho vêm do roteiro, não da nuvem
+  if (/#test/.test(location.hash)) window.__olhosPC = function (o) { S.olhosPC = o; cmdSegue(); render(); };   // o andamento do PC, nas fotos e provas
+  if (/#test/.test(location.hash)) window.__saEsboco = function (r, fotos) { S.argusRodada = r; Object.keys(fotos || {}).forEach(function (k) { SA_VIVO.fotos[k] = { k: 'esboco', url: fotos[k] }; }); render(); };
   function saFotos(r) {
     if (!r) return;
     var v = r.rodada + ':' + r.feitas + ':' + r.avisos;
@@ -23244,7 +23723,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
-  ['argus', 'argcam', 'argfotos'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
+  ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
   function saSemRodada() {
     if (!CANAL_NUVEM_TESTE) return 'o ao vivo do Argus é só do LaFouch Teste';
@@ -23252,78 +23731,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (SA_VIVO.erro) return 'sem notícia da nuvem agora';
     return 'nenhuma conferência agora';
   }
-  // O ESCRITÓRIO DO ARGUS — a CONVERSA (Mesa parte 4; a Sala aprovada 03/12 14:17 com "a conversa embaixo"; a caixa única 03/12 08:40;
-  // dono 15:50: "terminar a caixa de mensagens no escritório dele"). É o componente único (src/nucleo/conversa.js), PRESO embaixo da
-  // Sala: o dono fala com o ARGUS sem código e sem mesa aberta. O caminho é o de sempre da Stella: um pedido stellaPedidos
-  // {para:'argus', acao:'conversa', dados:{texto, lugar:'sala'}}; a ponte do PC responde no jeito do Argus (a escada grátis: PC → Groq)
-  // e grava a resposta no pedido; o app olha o pedido a cada 3 s até 1 min. PC fora = a fala dele diz isso (nunca fica mudo).
-  var SA_CV = null, SA_PRAZO = 60000;
-  function saConversa() {
-    if (S.view !== 'argus') { if (SA_CV) { SA_CV.remove(); SA_CV = null; } return; }
-    if (!SA_CV) {
-      SA_CV = cvCria({ id: 'saConversa', ph: 'Fale com o Argus…', vazio: 'Fale com o Argus: ele responde do PC, aqui no escritório dele.',
-        quem: function (m) { return m.de === 'argus' ? 'Argus' : ''; }, rosto: function (m) { return m.de === 'argus' ? 'img/stella/argus.jpg' : ''; },
-        nomes: function () { return ['Argus']; }, envia: saEnvia });
-      SA_CV.doca(true);
-    }
-    SA_CV.desenha(S.saConv || []);
-  }
-  function saEnvia(t) { rbFala(S.saConv = (S.saConv || []).slice(-48), 'argus', 'sala', SA_CV, t); }
-  // UMA fala para um robô, num lugar (sala = o escritório dele · mesa = a Mesa da Stella): a sua mensagem, o "pensando…" dele e a
-  // resposta que a ponte do PC grava no pedido (o app olha a cada 3 s, até 1 min). O mesmo caminho para todos os robôs.
-  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
-  function rbFala(L, para, lugar, cv, t) {
-    var eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
-    L.push(eu, ele); cv.desenha(L);
-    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; saveSoon(); cv.desenha(L); };
-    if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
-    saPede(t, lugar).then(function (id) {
-      if (!id) return fim('Não consegui mandar agora: entre na nuvem em Ajustes.', true);
-      delete eu.indo; cv.desenha(L);
-      var t0 = Date.now();
-      (function olha() {
-        nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
-          var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
-          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…'); }
-          if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
-          if (Date.now() - t0 > SA_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
-          setTimeout(olha, 3000);
-        }, function () { if (Date.now() - t0 > SA_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
-      })();
-    });
-  }
-  function saPede(t, lugar) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
-    if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
-    var id = 'conv' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
-    var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'conversa' }, ordem: { stringValue: 'conversa no escritório' },
-      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: lugar || 'sala' } } } } };
-    return nvToken().then(function (tk) {
-      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
-        body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
-    }).then(function (r) { return r && r.ok ? id : null; }, function () { return null; });
-  }
-
-  // A CONVERSA NA MESA DA STELLA (aprovada 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a MESMA caixa (presa) e as
-  // falas em BALÃO no lugar de cada robô — quem fala cresce e o aro acende (a cena), o balão nunca cobre outro retrato (sobe até ficar
-  // livre). Fala-se com quem se chama pelo nome no começo ("Titan, …"); sem nome, com o Argus (o único que conversa até a 112b).
-  var MS_CV = null, MS_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
-  function msConversa() {
-    if (S.view !== 'mesa') { if (MS_CV) { MS_CV.remove(); MS_CV = null; } msBalao(null); return; }
-    if (!MS_CV) {
-      MS_CV = cvCria({ id: 'msConversa', ph: 'Fale com a Stella…', vazio: 'Chame pelo nome: "Titan, …" ou "Argus, …".',
-        quem: function (m) { return m.de === 'dono' ? '' : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); },
-        rosto: function (m) { return MS_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : ''; },
-        fala: function (m) { return msBalao(m); },
-        nomes: function () { return MS_ROBOS.concat(['Stella']); },
-        ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (cena && cena.ouve) cena.ouve(n, ligado); },   // o globo pulsa com a voz
-        envia: function (t) {
-          var n = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), para = MS_ROBOS.filter(function (k) { return n.indexOf(k) === 0; })[0] || 'argus';
-          rbFala(S.msConv = (S.msConv || []).slice(-48), para, 'mesa', MS_CV, t);
-        } });
-      MS_CV.doca(true);
-    }
-    MS_CV.desenha(S.msConv || []);
-  }
+  // A MESA DA STELLA — o BALÃO de quem fala (aprovado 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a resposta do robô
+  // no chat único (src/nucleo/chat-unico.js) aparece em BALÃO no lugar dele — quem fala cresce e o aro acende (a cena), o balão nunca
+  // cobre outro retrato (sobe até ficar livre). A conversa em si é a do chat único (saíram a do escritório e a da Mesa, 08/12).
   function msBalao(m) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce)
     var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
     if (cena && cena.fala) cena.fala(m ? m.de : null);
@@ -27455,7 +27865,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     return JSON.stringify({ app: 'lafouch', v: 1, ts: Date.now(), d: d });
   }
   // Restaura os dados a partir do texto do backup. Devolve '' se deu certo, ou a mensagem de erro.
-  function restaurarDados(txt) {
+  // exato = as fotos ficam EXATAMENTE as da cópia (o ponto da mesa e os cômodos, src/nucleo/comodos.js); sem ele, as deste aparelho ficam
+  function restaurarDados(txt, exato) {
     var o;
     try {
       o = JSON.parse(txt);
@@ -27474,7 +27885,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       PERSIST.forEach(function (k) {
         if (o.d[k] !== undefined && SEM_BACKUP.indexOf(k) < 0) S[k] = o.d[k];
       });
-      if (o.d.fotos && typeof o.d.fotos === 'object') {
+      if (exato) S.fotos = o.d.fotos && typeof o.d.fotos === 'object' ? o.d.fotos : {};
+      else if (o.d.fotos && typeof o.d.fotos === 'object') {
         /* o backup não apaga as fotos que já estão neste aparelho: elas só saem se o modelo não existir mais */
         var refs = {},
           nf = {},
@@ -41908,6 +42320,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         corpo = ps.join(' · ');
       }
       avTocar(q ? (q.n && a.n ? a.sn : q.c && a.c ? a.sc : a.sx) : a.sn);
+      avisoSistema(titulo, corpo, function () { setView('ped'); });
+    } catch (e) {}
+  }
+  // O AVISO DO SISTEMA (Windows/navegador), um lugar só: os pedidos do site e as falas do chat único com o app no fundo (08/12).
+  // No celular (APK) quem avisa com o app fechado é o push da nuvem; aqui, o navegador e o programa do PC.
+  function avisoSistema(titulo, corpo, aoTocar) {
+    try {
       if (!('Notification' in window)) return;
       var mostra = function () {
         try {
@@ -41916,7 +42335,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
             try {
               window.focus();
             } catch (e) {}
-            setView('ped');
+            if (aoTocar) aoTocar();
           };
         } catch (e) {}
       };
@@ -42098,38 +42517,35 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) pushIniciar();
   });
-  // ===== A REUNIÃO (só no LaFouch Teste) — o quadrado "Esboços" (aprovado 02/12 15:17 v3) virou a NOSSA MESA DE REUNIÃO =====
-  // Dono 05/12 15:44–15:48: o dono, as sessões e o Argus em volta do esboço aberto no app de verdade; ele VÊ o trabalho de cada um
-  // (a câmera = a tela do aparelho dele ao vivo); tocar numa câmera = ela cresce (lugar ›, "‹ Reunião"); "vejam a tela X" = cada um
-  // abre a mesma tela no SEU aparelho. Quem está na mesa vem da SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou
-  // pela porta salaEntra é uma cadeira; a câmera é a última foto que o aparelho dela mandou para a sala. O Argus tem cadeira fixa.
-  // Os esboços para aprovar continuam aqui (a lista do GitHub) — abrir um = o Teste vai para a cópia montável (MODO ESBOÇO, faixa
-  // amarela + "Decidir"). O oficial nunca mostra nada disto (CANAL.aoVivo, decidido só no src/nucleo/canal.js).
-  var REU_CADEIRAS = [['ARGUS', 'Argus'], ['APP', 'APP'], ['ESBOCO', 'ESBOÇO'], ['NUVEM', 'NUVEM'], ['SITE', 'SITE'], ['PC', 'PC']];
+  // ===== A MESA DO LABORATÓRIO (só no LaFouch Teste) — UMA REUNIÃO SÓ (dono 08/12: "vocês sessões ficarão como parte do Argus, serão
+  // os olhos dele, então vocês irão ficar no escritório dele" · "eu posso falar com vocês no escritório particular e também na sala de
+  // reunião da Stella"). A tela "Reunião" saiu; as partes dela foram reaproveitadas:
+  //   · a SALA DE REUNIÃO da Stella (89-notificacoes renderMesa, embaixo da mesa redonda): abrir/fechar a mesa (Quem vem), chamar mais,
+  //     as câmeras de quem está na mesa (o Argus e os olhos dele) e os esboços para aprovar — reuPainelHtml;
+  //   · o ESCRITÓRIO do Argus (89a): cada um dos 8 olhos é uma sessão; na mesa, o olho mostra a tela DELA ao vivo (reuOlho).
+  // Quem está na mesa vem da SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou pela porta salaEntra é uma cadeira;
+  // a câmera é o CÔMODO dela ao vivo (src/nucleo/comodos.js — a reunião nova, Fila 144). O Argus tem cadeira fixa. Tocar numa câmera =
+  // a visita (o cômodo dela na tela inteira).
+  // Os esboços: abrir um = o Teste vai para a cópia montável (MODO ESBOÇO). O oficial nunca mostra nada disto (CANAL.aoVivo).
+  // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
+  var REU_CADEIRAS = [['ARGUS', 'Argus'], ['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias']];
   var REU = { sala: null, lista: null, aberto: null };
   var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
-  // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama). As fotos e o ponteiro de cada um
-  // chegam por cima disso (parte 2). Fora do aparelho real, as fotos dos esboços põem a mesa inteira por __reuEsboco.
+  // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama); a tela de cada um = a do cômodo dele.
+  // Fora do aparelho real, as fotos dos esboços põem a mesa inteira por __reuEsboco.
   function reuSala() {
     if (REU.esboco) return REU.esboco;
     if (typeof TV !== 'object' || !TV.codigo || (TV.estado !== 'esperando' && TV.estado !== 'testando')) return null;
-    if (REU.vistosDe !== TV.codigo) { REU.vistos = {}; REU.vistosDe = TV.codigo; }   // o que as câmeras mostram é DESTA sala: sala nova, nada de antes
     var quem = {};
-    (TV.sessoes || []).forEach(function (s) { quem[s] = REU.vistos[s] || { faz: 'na mesa' }; });
+    (TV.sessoes || []).forEach(function (s) { quem[s] = { tela: cmdTela(s) }; });
     return { quem: quem, chama: S.reuChama || [] };
-  }
-  // o que a câmera de cada um mostra (tvLeAqui, a cada 2 s com a Reunião à vista): redesenha só quando muda
-  function reuVe(ses, v) {
-    REU.vistos = REU.vistos || {};
-    var era = JSON.stringify(REU.vistos[ses] || null); REU.vistos[ses] = v;
-    if (era !== JSON.stringify(v) && (S.view === 'reuniao' || S.view === 'reucam')) render();
   }
   // a fala de cada um vira BALÃO em cima da câmera dele (como os robôs na Mesa da Stella); fica até a próxima fala dele
   function reuFala(ses, texto) {
     if (ses === null) { if (REU.fala && Object.keys(REU.fala).length) { REU.fala = {}; render(); } return true; }   // o dono falou: os balões saem
-    if (!(S.view === 'reuniao' || (S.view === 'reucam' && S.reuVez === ses)) || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
+    if (!(S.view === 'mesa' || S.view === 'argus' || (S.view === 'reucam' && S.reuVez === ses)) || !REU.sala || !(REU.sala.quem || {})[ses]) return false;   // sem a câmera dele à vista: a conversa mostra
     REU.fala = REU.fala || {}; if (REU.fala[ses] !== texto) { REU.fala[ses] = texto; render(); } return true;   // só redesenha quando muda
   }
   function reuNaMesa() {   // as cadeiras de quem está na mesa ou foi CHAMADO e ainda vem, na ordem fixa (o Argus primeiro)
@@ -42159,59 +42575,36 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     f.classList.add('esb');
     f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
   }
-  // a câmera de quem está na mesa: o MESMO monitor dos olhos do Argus (família .saMon), em grade
-  function reuPonto(p) {   // o ponteiro dele por cima da câmera (x, y em % da tela dele; vem da sala junto com a foto) — nunca some
-    var q = p.ponteiro || { x: 50, y: 50 };
-    return '<span class="tvRato on' + (p.id === 'ARGUS' ? ' argus' : '') + (q.x > 55 ? ' esq' : '') + '" aria-hidden="true" style="left:' + (+q.x || 0) + '%;top:' + (+q.y || 0) + '%">' + tvRatoHtml(p.id) + '</span>';
-  }
-  // o que a câmera mostra (um lugar só para a grade e a visita): o VÍDEO ao vivo; sem vídeo, a foto; sem foto, o olho
-  function reuImagem(p) {
-    return vsTem(p.id) ? vsTela(p) : p.foto ?   // o vídeo ao vivo já traz o ponteiro que anda DENTRO da tela da pessoa: um ponteiro só (07/12 00:37)
-      '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '<span class="saLivre">' + ICO_OLHO + '<small>sem imagem ainda</small></span>';
-  }
-  function reuCamHtml(p) {
-    // chamado e ainda não chegou: o DONO chama (dono 05/12 20:56 — acordar sozinho encerrado; 21:18 "gera MUITA eficiência"):
-    // "Chamar ›" copia o chamado e abre a CONVERSA da sessão no Claude (o endereço mais novo dela, REU.ender); ele cola e envia; ela
-    // entra sozinha com a PRÓPRIA chave (tools/mesa.py). Sem endereço conhecido: abre a lista de conversas do Claude e o dono escolhe
-    // (dono 21:46: um botão só — mesma função, mesmo botão). O texto não leva código.
-    if (p.vem)
-      return '<div class="saMon reuCam vem" aria-label="' + esc(p.nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
-        '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + p.id + '">Chamar ›</button></span><span class="saEt"><i></i>' + esc(p.nome) + '</span></div>';
-    return '<button type="button" class="saMon reuCam" data-act="reuCam" data-id="' + p.id + '" aria-label="Ver a tela de ' + esc(p.nome) + '">' +
-      '<span class="saTela">' + reuImagem(p) +
-      (REU.fala && REU.fala[p.id] ? '<span class="reuBal">' + esc(String(REU.fala[p.id]).replace(/```/g, '')) + '</span>' : '') + '</span>' +
-      '<span class="saEt"><i></i>' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '</span></button>';
-  }
-  function renderReuniao() {
-    var el = $('v-reuniao');
-    if (!el || S.view !== 'reuniao') return;
+  // A MESA NA SALA DE REUNIÃO DA STELLA (embaixo da mesa redonda): fechada = "Abrir mesa" (Quem vem); aberta = quantos na mesa, o "+"
+  // (chamar mais), as câmeras (o Argus e os olhos dele) e "Fechar mesa"; e os esboços para aprovar. O mesmo de antes, num lugar só.
+  function reuPainelHtml() {
+    if (!reuTeste()) return '';
     var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
-    var h = '<div class="top saCab"><div><h1>Reunião</h1></div><div class="saDir"><span class="saNums">' +
+    var h = '<section class="reuSala"><div class="saCab reuCabSala"><b>Mesa</b><div class="saDir"><span class="saNums">' +
       (REU.sala ? '<b>' + nA + '</b> na mesa' : 'mesa fechada') + '</span>' +
       (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
-    h += REU.sala
-      ? '<div class="reuGrade">' + M.map(reuCamHtml).join('') + '</div>'
-      : lfVazioHtml(ICO_D.reu, 'Mesa fechada', 'Abra a mesa e escolha quem vem: chame cada um pela câmera dele; quem chega senta aqui com a sua tela.') +
-        '<div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
+    h += REU.sala ? '<div class="reuGrade">' + M.map(function (p) { return olhoCartao(p.id, 'grade'); }).join('') + '</div><button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>'
+      : '<p class="hint">Abra a mesa e escolha quem vem: o Argus e os olhos dele (as sessões) sentam aqui com a tela de cada um.</p><div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
     h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
       return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
     }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
-    if (REU.sala) h += '<button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>';
-    vsDesenha(el, h);
+    return h + '</section>';
   }
-  // A VISITA (aprovada 06/12 19:41; substitui a câmera aberta de 05/12): a tela da pessoa na tela inteira (html.visita, emVisita);
-  // por cima só o que é do dono — o "‹ Reunião" da navegação (vira a pílula), a conversa redonda e a resposta dela em balão
+  // A VISITA (aprovada 06/12 19:41; a reunião nova 08/12): o CÔMODO da pessoa na tela inteira (html.visita, emVisita) — a vaga da tela
+  // inteira; o cômodo cresce da câmera até ela na curva do app (comodos.js, cmdTroca) e o dedo do dono entra nele. Por cima só o que é
+  // do dono: o "‹" da navegação (diz de onde ele veio: "‹ Peças", e o devolve lá), a conversa e a resposta dela em balão.
   function renderReuCam() {
     var el = $('v-reucam');
     if (!el || S.view !== 'reucam') return;
-    var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0];
-    if (!p) { el.innerHTML = '<div class="top saCab"><div><h1>Reunião</h1></div></div><div class="note n-ok">saiu da mesa</div>'; return; }
-    var fala = REU.fala && REU.fala[p.id];
-    vsDesenha(el, '<div class="saCam" aria-label="A tela de ' + esc(p.nome) + (p.tela ? ' · ' + esc(p.tela) : '') + '"><span class="saTela">' +
-      reuImagem(p) + '</span></div>' +
-      (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : ''));
+    var p = reuNaMesa().filter(function (x) { return x.id === S.reuVez; })[0] || cmdObraP(S.reuVez);   // na mesa, ou na obra (a câmera de quem implementa)
+    var fala = p && REU.fala && REU.fala[p.id], ob = p && p.obra;
+    var h = !p ? '<div class="top saCab"><div><h1>Mesa</h1></div></div><div class="note n-ok">saiu da mesa</div>'
+      : '<div class="saCam cmdVaga" data-cmd="' + p.id + '" role="img" aria-label="O cômodo de ' + esc(p.nome) + (ob ? ': ' + esc(olhoObraDiz(ob)) : p.tela ? ' · em ' + esc(p.tela) : '') + '"></div>' +
+        (ob ? '<p class="obEt"><i></i><b>' + esc(p.nome) + ' · ' + esc(ob.estado === 'construindo' ? 'construindo ' + ob.nome : 'testando') + '</b>' + (ob.estado === 'construindo' ? '<span>passo ' + ob.passo + ' de ' + ob.de + '</span>' : '') + olhoObraLinha(ob) + '</p>' : '') +
+        (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : '');
+    if (el._h !== h) { [].slice.call(el.children).forEach(function (x) { if (!x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h; }   // o "‹" é da navegação: fica
   }
-  ACT.reuniao = function () { return ACT.view('reuniao'); };   // o quadrado do Início
+  AO_ABRIR.reucam = cmdTroca; AO_SAIR.reucam = cmdTroca;   // a visita entra e sai na curva do app
   // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
   // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
   // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
@@ -42267,6 +42660,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var ok = function () { lfToast(u ? 'Chamado copiado · cole e envie' : 'Chamado copiado · escolha a conversa do ' + id, 'ok'); window.open(u || 'https://claude.ai/code', '_blank'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(reuChamado(id)).then(ok, ok); else ok();
   };
+  ACT.olhoPC = function () { if (typeof CHAT === 'object' && CHAT) CHAT.abre(true); };   // o olho no PC: o que ele faz aparece na conversa
   ACT.reuCam = function (id) { if (!REU_CADEIRAS.some(function (c) { return c[0] === id; })) return; S.reuVez = id; return ACT.view('reucam'); };
   // ABRIR UM ESBOÇO DENTRO DO APP (dono 07/12 00:35: "abre o github em vez de abrir na tela do app"): no celular o esboço entra do
   // MESMO jeito que uma atualização — o app baixa o pacote dele (zip + soma, da lista) e troca para ele: mesmos dados, dentro do app.
@@ -42286,7 +42680,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   };
   ACT.esbSair = function () {   // o voltar da 1ª tela do esboço (99c)
     var CU = typeof updCU === 'function' && updCU(), volta = ''; try { volta = localStorage.getItem(ESB_VOLTA) || ''; } catch (x) {}
-    if (!CU) { location.href = CANAL.atualiza + 'index.html#reuniao'; return; }
+    if (!CU) { location.href = CANAL.atualiza + 'index.html'; return; }
     (volta ? CU.set({ id: volta }) : Promise.reject()).catch(function () { lfToast('Não achei o Teste guardado: busque a atualização em Ajustes', 'erro'); });
   };
   // A DECISÃO (aprovada 02/12 v3, sem mudança): janela de baixo — Aprovar · Pedir ajuste (etapa "‹ Decidir"); Aprovar + "Desfazer"
@@ -42315,42 +42709,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   // a decisão vai para a nuvem de TESTES (esbocos/<id>); a sessão do esboço lê de lá — liga com a NUVEM
   function reuGrava(d) { (S.esbDecisoes = S.esbDecisoes || []).push(d); saveSoon(); }
-  // A CONVERSA é a do laboratório (src/nucleo/teste-ao-vivo.js, tvConversa — a mesma sala, as mesmas mensagens): nas telas da
-  // Reunião ela fica PRESA embaixo (só a caixa, sempre à vista); em qualquer outra tela é o botão redondo no canto. Um componente só.
-  // CHAMAR (dono 05/12 17:20): "ESBOCO, vem ver" na conversa → a sessão entra e APARECE como uma câmera pequena flutuando na tela do
-  // dono, com a tela DELA ao vivo, sem tirá-lo de onde está. Tocar = ela cresce (a câmera aberta da Reunião); arrastar = muda de
-  // canto; arrastar para fora da tela = dispensa (a sessão volta para a mesa). Vários chamados = câmeras empilhadas.
-  // Quem está "aqui" vem da sala (quem.<SESSÃO>.aqui = true, escrito pela sessão quando atende); dispensar escreve aqui = false (parte 2).
-  function reuChamados() { return reuNaMesa().filter(function (p) { return p.aqui; }); }
-  function reuPip() {
-    // a conversa da MESA: presa embaixo nas telas da Reunião; no escritório de um robô some (lá a conversa é com ele); nas outras, o botão
-    if (typeof TV_CV === 'object' && TV_CV) { TV_CV.doca(S.view === 'reuniao'); TV_CV.el.hidden = S.view === 'argus'; }
-    var c = document.getElementById('reuPip'), L = reuTeste() && S.view !== 'reuniao' && S.view !== 'reucam' ? reuChamados() : [];
-    if (!L.length) { if (c) c.remove(); return; }
-    if (!c) { c = document.createElement('div'); c.id = 'reuPip'; document.body.appendChild(c); reuArrasta(c); }
-    c.innerHTML = L.map(function (p) {
-      return '<button type="button" class="saMon reuMini" data-id="' + p.id + '" aria-label="' + esc(p.nome) + ' está vendo com o senhor — tocar para ampliar">' +
-        '<span class="saTela">' + (p.foto ? '<img alt="" src="' + esc(p.foto) + '">' + reuPonto(p) : '') + '</span><span class="saEt"><i></i>' + esc(p.nome) + '</span></button>';
-    }).join('');
-  }
-  function reuArrasta(c) {   // um dedo só: tocar = ampliar · arrastar = mudar de canto · para fora = dispensar
-    var ini = null;
-    c.addEventListener('pointerdown', function (ev) {
-      var b = ev.target.closest('.reuMini'); if (!b) return;
-      var r = b.getBoundingClientRect(); ini = { b: b, x: ev.clientX, y: ev.clientY, dx: 0, dy: 0, w: r.width };
-      b.setPointerCapture(ev.pointerId);
-    });
-    c.addEventListener('pointermove', function (ev) {
-      if (!ini) return; ini.dx = ev.clientX - ini.x; ini.dy = ev.clientY - ini.y;
-      ini.b.style.transform = 'translate(' + ini.dx + 'px,' + ini.dy + 'px)';
-    });
-    c.addEventListener('pointerup', function () {
-      if (!ini) return; var b = ini.b, id = b.dataset.id, m = Math.abs(ini.dx) + Math.abs(ini.dy), r = b.getBoundingClientRect(); ini = null;
-      if (m < 8) { b.style.transform = ''; return ACT.reuCam(id); }
-      if (r.right < 24 || r.left > innerWidth - 24) { var q = REU.sala && REU.sala.quem[id]; if (q) { q.aqui = false; REU.vistos = REU.vistos || {}; REU.vistos[id] = q; } return reuPip(); }   // para fora = dispensa
-      b.style.transform = ''; c.classList.toggle('esq', r.left + r.width / 2 < innerWidth / 2);   // solta = gruda no canto mais perto
-    });
-  }
+  // A CONVERSA é o chat único (src/nucleo/chat-unico.js), presa embaixo em todas as telas; a mensagem das sessões vem da sala.
+  // CHAMAR O DONO (a reunião nova, 08/12): a sessão manda a ordem "chama" → o aviso do topo com "Ir ›" (comodos.js, cmdChama) — sai a
+  // câmera pequena flutuando de 05/12 (o "aqui" de quem atendia).
   if (/#test/.test(location.hash)) window.__reuEsboco = function (o) { REU.esboco = o; render(); };   // fotos dos esboços e provas
   reuCarrega();
   // ===== Site automático + chave "No site" (v427, aprovado 04/11/2026) =====
@@ -42965,7 +43326,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     }, Promise.resolve());
   }
   function syncCiclo() {
-    if (!S.syncOn) return Promise.resolve();
+    if (!S.syncOn || CANAL.comodo) return Promise.resolve();   // o cômodo de uma sessão mostra a sincronização como ela está, mas não sincroniza
     if (syncBusy) return syncP; // já tem um ciclo rodando: quem pediu espera esse terminar
     if (!S.nuvem || !S.nuvem.rt || navigator.onLine === false) {
       SYNC_INFO.estado = 'sem';
@@ -45637,9 +45998,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (k === 'argus') return ACT.view('argus');   // o Argus tem a SALA dele (dono 03/12 14:17); os outros, o escritório até a sala de cada um chegar
     S.rbK = k; return ACT.view('robo');
   };
-  // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
+  // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
-  ACT.saPend = function () { S.saPend = !S.saPend; render(); };
   // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
   ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
@@ -47912,12 +48272,19 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     }
 
     // j. troca de tema em círculo: saiu com o app só escuro (dono 02/12)
-    // ---------- k. aviso de pedido novo desce do topo ----------
-    window.lfAvisoTopo = function (titulo, sub, acao) {
+    // ---------- k. o aviso que desce do topo (o pedido novo; a fala de quem não está na tela — o chat único, 08/12) ----------
+    // o = { rosto: a foto de quem fala (no lugar do ícone), tempo: ms à vista (4,5 s), semVer: sem o "Ver" (o cartão inteiro abre),
+    //       verbo: o texto do botão (o chamado de uma sessão: "Ir ›"), fica: até o senhor tocar (o chamado não se perde) }.
+    // Vários ao mesmo tempo EMPILHAM (chamou vários: cada um a sua), um embaixo do outro.
+    window.lfAvisoTopo = function (titulo, sub, acao, o) {
+      o = o || {};
       var t = document.createElement('div');
-      t.className = 'lfTopo';
+      t.className = 'lfTopo' + (o.rosto ? ' fala' : '');
       t.setAttribute('role', 'status');
-      t.innerHTML = '<span class="ic">' + (typeof lfaSvg === 'function' ? lfaSvg('cart') : '') + '</span><span class="tx"><b>' + esc(titulo) + '</b><small>' + esc(sub || '') + '</small></span>' + (acao ? '<button type="button">Ver</button>' : '');
+      t.innerHTML = (o.rosto ? '<img class="ic" alt="" src="' + esc(o.rosto) + '">' : '<span class="ic">' + (typeof lfaSvg === 'function' ? lfaSvg('cart') : '') + '</span>') +
+        '<span class="tx"><b>' + esc(titulo) + '</b><small>' + esc(sub || '') + '</small></span>' + (acao && !o.semVer ? '<button type="button">' + esc(o.verbo || 'Ver') + '</button>' : '');
+      var acima = [].slice.call(document.querySelectorAll('.lfTopo:not(.sai)')).reduce(function (h, x) { return h + x.offsetHeight + 8; }, 0);
+      if (acima) t.style.top = 'calc(env(safe-area-inset-top,0px) + 10px + ' + acima + 'px)';
       document.body.appendChild(t);
       var fecha = function () {
         t.classList.add('sai');
@@ -47927,7 +48294,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         fecha();
         if (acao) acao();
       });
-      setTimeout(fecha, 4500);
+      if (!o.fica) setTimeout(fecha, o.tempo || 4500);
       vibrar(15);
     };
 
@@ -53738,7 +54105,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   // as linhas "lugar" (.nvLista: índice do grupo, Dashboard, fim do Inventário) e as vagas de Compras (.cpLs)
   // 46 e 89b: as linhas de interruptor das janelas de liga e desliga (.lgJn) e a linha "Investido em <mês>" (.lt89)
-  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b']]; // listas de linhas: a lista inteira é um grupo
+  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b'], ['.reuGrade', '.saEt'], ['.saFila', '.saEt'], ['.obEt', '.obEt b']]; // listas de linhas: a lista inteira é um grupo (a grade das câmeras: as etiquetas "Argus · em Catálogo"; a etiqueta da obra)
   function nvListaCabe(v) {
     LISTAS_CABE.forEach(function (lc) { [].forEach.call(v.querySelectorAll(lc[0]), function (l) {
       var tx = l.querySelectorAll(lc[1]);
@@ -54072,12 +54439,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     renderCaso();
     renderVoz();
     renderSalaArgus();
-    saConversa(); msConversa();
+    chatConversa();
     renderArgCam();
     renderArgFotos();
-    renderReuniao();
+    renderArgPend();
     renderReuCam();
-    reuPip();
+    cmdPoe();
     renderDash();
     renderCaixa();
     renderDesp();
@@ -54518,6 +54885,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     };
   }
   function salvarAgora() {
+    if (CANAL.comodo) return true;   // o cômodo de uma sessão guarda PELA CASA, pela ordem (src/nucleo/comodos.js, cmdOrdem): um escritor só
     var d = {},
       okLs = true,
       grandes = BIG_PRONTO && IDBOK;
@@ -54571,10 +54939,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         salvoAviso(false);
       }
     }
+    cmdEspalha();   // os cômodos abertos recebem os dados como ficaram
     return okLs;
   }
   // Agenda o salvamento (debounce).
   function saveSoon() {
+    if (CANAL.comodo) return;   // o cômodo não escreve: o que a ordem da sessão mudou vai à casa (src/nucleo/comodos.js, cmdOrdem)
     clearTimeout(saveT);
     saveT = setTimeout(function () {
       salvarAgora();
@@ -54601,6 +54971,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     haviaSalvo = !!localStorage.getItem(SK);
   } catch (e) {}
   loadSaved();
+  if (CANAL.comodo) cmdSoLe();   // o cômodo: a casa sem as chaves do dono (a nuvem, o PIN)
   // v438: espera o IndexedDB entregar as listas grandes antes de abrir o app (limite de 1,5 s; se demorar, abre assim mesmo
   // e NÃO grava as listas grandes até ler o que estava lá).
   function lfBoot() {
@@ -54634,6 +55005,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       lancarMelhoria: lancarMelhoria, lancarImprevisto: lancarImprevisto, lancarPagamento: lancarPagamento,
       desfazerPagamento: desfazerPagamento, hashPinAntigo: hashPinAntigo, confereHash: confereHash, pisoPeca: pisoPeca, faixaOf: faixaOf, contasPeca: contasPeca, volTipos: volTipos, nvDestaque: nvDestaque, vitProduto: vitProduto, ofertaManut: ofertaManut, ofertaFim: ofertaFim, vitConfere: vitConfere, pixEmailCheca: pixEmailCheca, c149Trava: c149Trava, appLib: appLib, estFotoServe: estFotoServe, cntDecisoes: cntDecisoes, pixSemParItens: pixSemParItens, rowLabel: rowLabel, renderDetail: function (ref, opt) { return renderDetail(ref, opt); }, nDias: nDias, precosTelaHtml: precosTelaHtml, lkSolto: lkSolto, lkLinha: lkLinha, camNivelDe: camNivelDe, confereGiro: confereGiro, estTem: estTem, pn: pn, invPrecosAcorrigir: invPrecosAcorrigir, notifAgora: notifAgora, invResumo: invResumo, invParados: invParados, lfJanela: lfJanela, popErr: popErr, lcThumb: lcThumb, contVelhos: contVelhos, paginas: paginas, cpVagas: cpVagas, cpFluxo: cpFluxo, cpMensagem: cpMensagem, aprendeFator: aprendeFator, primeiraCompraTipos: primeiraCompraTipos, estGaleria: estGaleria, corNova: corNova, coresDaLoja: coresDaLoja, corProximaClasse: corProximaClasse, estGiroGuarda: estGiroGuarda, galQuadro: galQuadro, galGrausPorPx: galGrausPorPx, estCamTag: estCamTag, c149Cabe: c149Cabe, medeQuadro: medeQuadro, cupTemaProx: cupTemaProx, semanaTema: semanaTema, giroGrava: giroGrava, estGiroEscolhe: estGiroEscolhe, vistasBusca: vistasBusca, vitNuvemTira: vitNuvemTira, siteFaltaDados: siteFaltaDados, pTesteMigra: pTesteMigra, siteAviso: siteAviso, siteSet: siteSet, vitSync: vitSync, fillAdd: fillAdd, sazonFator: sazonFator, calcPacote: calcPacote, prodStats: prodStats, reposicao: reposicao, parados: parados, curvaAbc: curvaAbc, sugestoes: sugestoes, metaInfo: metaInfo, backupDados: backupDados, volumeEfetivo: volumeEfetivo, restaurarDados: restaurarDados, abaixoDoPiso: abaixoDoPiso, perdasPropositais: perdasPropositais, ACT: ACT, logDespesa: logDespesa, entradaEstoque: entradaEstoque, syncTipos: syncTipos, avisosVenc: avisosVenc, efeitoCambio: efeitoCambio, reservaCambioContas: reservaCambioContas, expOrig: expOrig, proxVenc: proxVenc, resultadoMes: resultadoMes, fluxoCaixa: fluxoCaixa, capitalEstoque: capitalEstoque, dolarFavoravel: dolarFavoravel, cotacaoPar: cotacaoPar, primeiroUso: primeiroUso, precoPerigoso: precoPerigoso, formaSel: formaSel, hashPin: hashPin, exigirAuth: exigirAuth, pinAtivo: pinAtivo, resultadoCsv: resultadoCsv, ccDias: ccDias, addSale: addSale, periodoAtual: periodoAtual, vendasPeriodo: vendasPeriodo, showSplit: showSplit, cartFinalizar: cartFinalizar, totFmt: totFmt, rFmt: rFmt, livre3: livre3, trocarPlano: trocarPlano, trocarRegistrar: trocarRegistrar, trocarDesfazer: trocarDesfazer, trocarLivre: trocarLivre, fonteDolar: fonteDolar, separacaoMoedas: separacaoMoedas, rateDe: rateDe, fxLoja: fxLoja, FX_MARGEM: FX_MARGEM, tFor: tFor, cartPrevia: cartPrevia, gs: gs, tipoOf: tipoOf, descartar: descartar, ajusteEstoque: ajusteEstoque, exclusaoEstoque: exclusaoEstoque, limpaRefExcluido: limpaRefExcluido, refAuto: refAuto, pisoDoRef: pisoDoRef, siteCheck: siteCheck, quickOpen: quickOpen, quickGo: quickGo, simRank: simRank, imgSig: imgSig, lfEntrada: lfEntrada, cloneDe: cloneDe, rascunhoGuardar: rascunhoGuardar, warpDoc: warpDoc
     };
+  if (CANAL.comodo) cmdChegou();   // o cômodo aberto (o app inteiro de pé): avisa o app do dono (src/nucleo/comodos.js)
   }
   var lfBootT = setTimeout(lfBoot, 1500);
   estadoCarrega().then(function () {
@@ -55049,6 +55421,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     }
     function temGuarda() { return !!(history.state && history.state.lf === 'g'); }
     function vlGuarda() {
+      // o CÔMODO de uma sessão (comodos.js) não guarda passo na história: ela é UMA só para o app do dono e os cômodos de dentro (a
+      // história do navegador junta as janelas) — a guarda dele roubava o "‹" do dono. O voltar de dentro do cômodo anda sem ela (voltaUm)
+      if (CANAL.comodo) return;
       if (podeVoltar() && !temGuarda()) { try { history.pushState({ lf: 'g' }, '', location.href); } catch (e) {} }
     }
     // seta "‹", versalete "‹ GRUPO", título pequeno e arrastar da borda: o mesmo passo do navegador

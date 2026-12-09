@@ -182,6 +182,13 @@
         corpo = ps.join(' · ');
       }
       avTocar(q ? (q.n && a.n ? a.sn : q.c && a.c ? a.sc : a.sx) : a.sn);
+      avisoSistema(titulo, corpo, function () { setView('ped'); });
+    } catch (e) {}
+  }
+  // O AVISO DO SISTEMA (Windows/navegador), um lugar só: os pedidos do site e as falas do chat único com o app no fundo (08/12).
+  // No celular (APK) quem avisa com o app fechado é o push da nuvem; aqui, o navegador e o programa do PC.
+  function avisoSistema(titulo, corpo, aoTocar) {
+    try {
       if (!('Notification' in window)) return;
       var mostra = function () {
         try {
@@ -190,7 +197,7 @@
             try {
               window.focus();
             } catch (e) {}
-            setView('ped');
+            if (aoTocar) aoTocar();
           };
         } catch (e) {}
       };

@@ -216,8 +216,9 @@
       });
       if (topo != null) px = jr.bottom - topo;
     } else {
-      // o que está de fato no pé da tela (uma janela que está saindo já não conta)
-      var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai'); })[0], nav = el && el.closest('#mainnav');
+      // o que está de fato no pé da tela (uma janela que está saindo já não conta, nem a abertura do app por cima de tudo — com ela a
+      // medida dava "nada" e a conversa presa ficava em cima da barra até o próximo desenho)
+      var el = document.elementsFromPoint(window.innerWidth / 2, H - 4).filter(function (x) { return !x.closest('.ljSai') && !x.closest('#lfIntro'); })[0], nav = el && el.closest('#mainnav');
       if (nav) px = H - nav.getBoundingClientRect().top;
     }
     var raiz = document.documentElement.style;

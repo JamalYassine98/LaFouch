@@ -400,6 +400,9 @@
     }
     function temGuarda() { return !!(history.state && history.state.lf === 'g'); }
     function vlGuarda() {
+      // o CÔMODO de uma sessão (comodos.js) não guarda passo na história: ela é UMA só para o app do dono e os cômodos de dentro (a
+      // história do navegador junta as janelas) — a guarda dele roubava o "‹" do dono. O voltar de dentro do cômodo anda sem ela (voltaUm)
+      if (CANAL.comodo) return;
       if (podeVoltar() && !temGuarda()) { try { history.pushState({ lf: 'g' }, '', location.href); } catch (e) {} }
     }
     // seta "‹", versalete "‹ GRUPO", título pequeno e arrastar da borda: o mesmo passo do navegador

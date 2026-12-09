@@ -240,7 +240,8 @@
     if (!el || S.view !== 'mesa') return;
     var por = itensMesa();
     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
-      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>' +
+      (typeof reuPainelHtml === 'function' ? reuPainelHtml() : '');   // a SALA DE REUNIÃO: a mesa do laboratório embaixo da mesa redonda (uma reunião só, 08/12)
     el.innerHTML = h;
     mesaLab(por);
   }
@@ -301,7 +302,7 @@
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
-      if (typeof msConversa === 'function') msConversa();   // a cena nasceu: a resposta que esperava vai para o balão do robô
+      if (typeof chatDesenha === 'function') chatDesenha();   // a cena nasceu: a resposta que esperava vai para o balão do robô
     };
     if (ML.mod) vai(ML.mod);
     else import('./mesa-lab.mjs').then(function (m) { ML.mod = m; vai(m); }).catch(function () { caixa.classList.add('msParado'); });

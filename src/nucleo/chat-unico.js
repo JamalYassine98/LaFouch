@@ -1,0 +1,177 @@
+  // ===== O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar; + as sessões no chat, aprovado 08/12) =====
+  // UMA conversa para o app inteiro, a mesma em todas as telas (o componente: src/nucleo/conversa.js) — saem as três de antes (a do
+  // laboratório, a do escritório do Argus e a da Mesa da Stella) e o azul próprio de cada uma. Fala-se com quem se chama pelo NOME no
+  // começo (uma regra só):
+  //   "Titan, …" (um robô)            → o robô (o pedido de conversa da Stella: stellaPedidos → a ponte do PC);
+  //   "APP, …" / "Esboço, …" (sessão) → a sessão: com a mesa aberta, a mensagem vai à sala e ela responde ao vivo; com a mesa fechada,
+  //                                     o pedido ao olho–PC dela (a ponte do PC; o resumo volta aqui — chatSessaoPC);
+  //   sem nome                         → quem estava falando com o senhor (a regra da mesa, CLAUDE.md 1d); ninguém = o Argus.
+  // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
+  var CHAT = null, CHAT_PRAZO = 60000, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
+  var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
+  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
+  var CHAT_SESSAO = { esboco: 'ESBOCO', app: 'APP', site: 'SITE', nuvem: 'NUVEM', pc: 'PC', plantas: 'PLANTAS', ideias: 'IDEIAS', retratos: 'RETRATOS', claude: '' };
+  function chatSemAcento(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function chatMesa() { return typeof TV === 'object' && TV.estado === 'testando'; }
+  // para quem vai a mensagem → {robos: [...], sessoes: [...]} (sessao '' = a sala inteira, como o "Claude, …"). VÁRIOS CHAMADOS (aprovado
+  // 08/12, item 6): "Titan e Semp, …" / "APP, Esboço, …" — os nomes do começo; cada um responde a sua parte.
+  function chatPara(t) {
+    var n = chatSemAcento(t), virgula = n.indexOf(','), R = [], SS = [];
+    var um = function (p) {
+      if (CHAT_ROBOS.indexOf(p) >= 0) { if (R.indexOf(p) < 0) R.push(p); return true; }
+      if (p === 'stella') { if (R.indexOf('argus') < 0) R.push('argus'); return true; }   // a Stella fala pela boca do Argus (o gerente da mesa)
+      if (Object.prototype.hasOwnProperty.call(CHAT_SESSAO, p)) { if (SS.indexOf(CHAT_SESSAO[p]) < 0) SS.push(CHAT_SESSAO[p]); return true; }
+      return false;
+    };
+    var partes = n.split(/\s*(?:,|\be\b|\by\b|&|\/)\s*/);   // "Titan e Semp, …" · "APP, Esboço, …": os nomes seguidos, até a 1ª palavra que não é nome
+    for (var i = 0; i < partes.length; i++) {   // sem vírgula, só o primeiro nome conta ("Argus me diz…")
+      var w = (partes[i].match(/^[^a-z]*([a-z]+)/) || [])[1] || '';
+      if (!um(w) || virgula < 0) break;
+    }
+    if (R.length || SS.length) return { robos: R, sessoes: SS };
+    var u = chatLista().filter(function (m) { return m.de !== 'dono' && !m.pensando; }).pop();   // sem nome: quem estava falando
+    if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
+    return { robos: [u && CHAT_ROBOS.indexOf(u.de) >= 0 ? u.de : 'argus'], sessoes: [] };
+  }
+  function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
+    var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
+    var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
+    return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+  }
+  function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+  function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
+  function chatConversa() {
+    if (CANAL.comodo) return;   // a conversa é do dono: o cômodo de uma sessão não tem (src/nucleo/comodos.js)
+    if (!S.chat && (S.msConv || S.saConv)) S.chat = (S.saConv || []).concat(S.msConv || []).filter(function (m) { return !m.pensando; });   // a conversa de antes (as duas) vira uma só
+    delete S.msConv; delete S.saConv;
+    if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+      quem: chatQuem,
+      rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+      fala: chatFala,
+      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
+      ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
+      envia: chatEnvia });
+    if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
+    (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
+    chatDesenha();
+  }
+  // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
+  // sessão) → do lugar dele; com o ponteiro dele na tela → do ponteiro; fora da tela → do TOPO, como a notificação do WhatsApp (o aviso
+  // do app, lfAvisoTopo, com a foto e o nome; tocar abre a conversa). Só a resposta NOVA avisa (a de antes fica nas Conversas).
+  function chatFala(m) {
+    if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
+    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0 && msBalao(m)) return true;
+    if ((S.view === 'mesa' || S.view === 'argus') && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;   // a câmera / o olho dela
+    var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
+    chatPerto(null);
+    var k = m.de + '|' + (m.em || '') + '|' + m.texto;
+    if (!CHAT_AVISADO[k] && Date.parse(m.em) >= CHAT_DESDE - 5000 && typeof lfAvisoTopo === 'function') {
+      CHAT_AVISADO[k] = 1;
+      var r = CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : 'img/stella/argus.jpg';
+      if (document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo (navegador e PC)
+      else lfAvisoTopo(chatQuem(m) + ' · agora', m.texto, function () { if (CHAT) CHAT.abre(true); }, { rosto: r, tempo: 8000, semVer: true });
+    }
+    return true;
+  }
+  function chatPonteiro(m) {   // o olho de quem falou, se está na tela: o dele mora no cômodo dele — à vista só na visita (comodos.js)
+    var s = m.de === 'claude' ? m.sessao : m.de === 'argus' ? 'ARGUS' : null, r = s && cmdOlho(s);
+    return r && r.isConnected ? r : null;
+  }
+  function chatPerto(m, el) {   // a fala ao lado do ponteiro (fica até o dono falar de novo)
+    var b = document.getElementById('cvPerto');
+    if (!m) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('p'); b.id = 'cvPerto'; b.className = 'cvPerto'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+    var h = '<small>' + esc(chatQuem(m)) + ' · agora</small>' + esc(m.texto);
+    if (b.innerHTML !== h) b.innerHTML = h;
+    var q = el.getBoundingClientRect(), x = Math.max(16, Math.min(innerWidth - b.offsetWidth - 16, q.left + 16)), y = q.top + 40;
+    if (y + b.offsetHeight > innerHeight - 160) y = Math.max(16, q.top - b.offsetHeight - 8);   // perto do pé: a fala vai para cima do ponteiro
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+  }
+  function chatEnvia(t) {
+    var d = chatPara(t), agora = new Date().toISOString(), eu = null;
+    if (d.sessoes.length && chatMesa()) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
+      var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
+      tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
+        .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
+    } else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+    d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
+    chatDesenha();
+  }
+  // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
+  // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
+  // ("a APP está trabalhando nisso") → o resumo de cada uma (e "esperando a APP conferir" quando mexeu em código: só entra no projeto
+  // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
+  // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
+  var CHAT_PC_PRAZO = 75 * 60000, CHAT_OLHANDO = {};
+  function chatSessaoPC(ses, t) {
+    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
+    var falas = ses.filter(Boolean).map(function (x) { return { de: 'claude', sessao: x, texto: '', pensando: 1 }; });
+    L.push(eu);
+    if (!falas.length) { delete eu.indo; L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
+    falas.forEach(function (f) { L.push(f); });
+    chatPede(t, 'sala').then(function (id) {
+      delete eu.indo;
+      if (!id) { falas.forEach(function (f) { delete f.pensando; f.erro = 1; f.em = new Date().toISOString(); f.texto = 'Não consegui mandar agora: entre na nuvem em Ajustes.'; }); saveSoon(); return chatDesenha(); }
+      falas.forEach(function (f) { f.pc = id; f.desde = eu.em; }); saveSoon(); chatDesenha(); chatAcompanha(id);
+    });
+    return eu;
+  }
+  function chatAcompanha(id) {   // olha o pedido até a resposta do PC: a cada 3 s no 1º minuto, depois a cada 20 s (até 75 min)
+    if (CHAT_OLHANDO[id]) return; CHAT_OLHANDO[id] = 1;
+    var minhas = function () { return (S.chat || []).filter(function (m) { return m.pc === id; }); };
+    var diz = function (txt, fim, erro) {
+      minhas().forEach(function (m) { if (m.texto === txt && !fim) return; delete m.pensando; m.texto = txt; m.em = new Date().toISOString(); if (fim) { delete m.pc; delete m.aguarda; } else m.aguarda = 1; if (erro) m.erro = 1; });
+      saveSoon(); chatDesenha();
+    };
+    (function olha() {
+      var M = minhas(); if (!M.length) { delete CHAT_OLHANDO[id]; return; }
+      var t0 = Date.parse(M[0].desde) || Date.now(), passou = Date.now() - t0, quem = M.map(function (m) { return m.sessao; }).join(' e ');
+      var de_novo = function () { if (passou > CHAT_PC_PRAZO) { delete CHAT_OLHANDO[id]; return diz('O PC não respondeu a tempo, senhor. A mensagem fica com ' + quem + '.', true, true); } setTimeout(olha, passou < 60000 ? 3000 : 20000); };
+      nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+        var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
+        if (est === 'feito') {
+          var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
+          delete CHAT_OLHANDO[id];
+          var F = {}; (r.falas || []).forEach(function (x) { F[x.sessao] = x.texto; });
+          minhas().forEach(function (m) { delete m.pensando; delete m.aguarda; delete m.pc; m.em = new Date().toISOString(); m.texto = F[m.sessao] || r.texto || 'Pronto, senhor.'; });
+          saveSoon(); return chatDesenha();
+        }
+        if (est === 'falhou') { delete CHAT_OLHANDO[id]; return diz(quem + ' não conseguiu agora, senhor.', true, true); }
+        if (est === 'recebido') diz('Recebi pelo PC, senhor: estou trabalhando nisso. Respondo aqui quando terminar.');   // a fala de cada uma, na voz dela
+        else if (passou > 120000) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
+        de_novo();
+      }, de_novo);
+    })();
+  }
+  // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 3 s,
+  // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
+  function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
+    var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+    if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
+    var fim = function (texto, erro) { delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; saveSoon(); chatDesenha(); };
+    if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
+    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala').then(function (id) {
+      if (!id) return fim('Não consegui mandar agora: entre na nuvem em Ajustes.', true);
+      delete eu.indo; chatDesenha();
+      var t0 = Date.now();
+      (function olha() {
+        nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+          var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
+          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…'); }
+          if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
+          if (Date.now() - t0 > CHAT_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
+          setTimeout(olha, 3000);
+        }, function () { if (Date.now() - t0 > CHAT_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
+      })();
+    });
+  }
+  function chatPede(t, lugar) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
+    if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
+    var id = 'conv' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
+    var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'conversa' }, ordem: { stringValue: 'conversa no escritório' },
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { texto: { stringValue: t }, lugar: { stringValue: lugar || 'sala' } } } } };
+    return nvToken().then(function (tk) {
+      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk },
+        body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
+    }).then(function (r) { return r && r.ok ? id : null; }, function () { return null; });
+  }

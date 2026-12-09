@@ -1718,6 +1718,10 @@ body.modoCli.mcAberto #vDetail{overscroll-behavior:contain;-webkit-overflow-scro
 .lfTopo .ic{width:40px;height:40px;border-radius:12px;background:var(--sel-bg);color:var(--pri);display:flex;align-items:center;justify-content:center;flex:none}.lfTopo .ic svg{width:20px;height:20px;fill:none;stroke:currentColor}
 .lfTopo .tx{flex:1;min-width:0}.lfTopo b{display:block;font-size:15px}.lfTopo small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .lfTopo button{background:none;border:0;color:var(--pri);font-weight:600;font-size:14px}
+.lfTopo.fala{align-items:flex-start}.lfTopo img.ic{border-radius:50%;object-fit:cover;width:32px;height:32px}.lfTopo.fala b{font-size:12px;color:var(--mute);font-weight:400}.lfTopo.fala small{font-size:15px;line-height:1.4;color:var(--fg);margin-top:0}   /* a fala de um robô ou de uma sessão (o chat único): a foto, o nome pequeno, a fala inteira */
+.cvPerto{position:fixed;z-index:9988;max-width:min(280px,calc(100vw - 32px));padding:8px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:15px;line-height:1.4;color:var(--fg);pointer-events:none;animation:msBal .25s ease both}
+.cvPerto small{display:block;font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.cvPerto{animation:none}}
 .lfTopo.sai{animation:lfTopoSai .3s ease-in both}
 @keyframes lfTopoIn{from{transform:translateY(-140%)}to{transform:none}}@keyframes lfTopoSai{to{transform:translateY(-140%);opacity:0}}
 /* m: meta batida */
@@ -3139,7 +3143,7 @@ p.cpE{margin:0 0 8px;font-size:14px}
 
 /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
-html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
 html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
 /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
 html.semBarra .top.logo-top,html.semBarra #mainnav{display:none}
@@ -3161,35 +3165,41 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
 
 /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
+/* O CARTÃO QUE SE ADAPTA (dono 08/12, reuniao-unica/ESBOCO.md): um cartão só, no MESMO azul da tela (o vídeo do Argus nasce nesse azul);
+   parado = o rosto inteiro no quadro; trabalhando = o rosto no canto e as câmeras deslizando; Pendências é o pé. */
+.saB{border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
+.saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
+.saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
+.saRostoV{display:block;width:100%;height:100%;object-fit:cover}
+.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
+
+.saB .saBar{margin:8px 16px}
+.saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
+.saMon.fila{position:relative;top:auto;left:auto;flex:none;width:calc((100% - 24px) / 3.3);aspect-ratio:9/19.5;height:auto;opacity:1;scroll-snap-align:start}
+.saMon.fila.olho-livre{opacity:.45}.saMon.fila.olho-conf{border-color:var(--accent)}.saMon.fila.at{border-color:var(--warn)}
+.saPts i.mesa,.saPts i.chamado{background:var(--ok)}.saPts i.conf{background:var(--accent)}.saPts i.pc{background:var(--accent-fg)}
+.saPend{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 16px;border:0;border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 60%,transparent);color:var(--mute);font:inherit;text-align:left;cursor:pointer}
+.saPend>span{color:var(--fg);font-size:15px}.saPend small{display:block;color:var(--mute);font-size:13px}.saPend small b{color:var(--warn);font-weight:600}
+.saPend>i{font-style:normal;font-size:20px}
+.saGr{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
 .saCab{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.saCab h1{margin:0}
 .saNums{font-size:12px;color:var(--mute);white-space:nowrap}.saDir{display:flex;align-items:center;gap:16px}.saDir .pl78{margin-top:0}   /* a Reunião: os números e o "+" lado a lado (dono 21:53) */.saNums b{color:var(--fg);font-weight:600}
-.saBloco{display:block}.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
-.saCena{border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:8px;background:var(--panel)}
-.saQ{position:relative;height:156px;border-radius:16px;overflow:hidden;background:#12161a}
-.saV{position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(transparent,#000 22%);mask-composite:intersect}
-.saRec{position:absolute;left:8px;top:8px;background:#000b;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}.saRec i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
-.saEst{position:absolute;left:8px;bottom:8px;font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;background:#000b;border:1px solid var(--accent);color:var(--accent)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
-.saLb{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:8px 8px}.saLb b{color:var(--accent);font-weight:600;letter-spacing:0;text-transform:none}
-.saCar{position:relative;height:240px;margin:0 -8px;overflow:hidden}
+.saBar{height:4px;border-radius:4px;background:var(--line);margin:8px 0 12px;overflow:hidden}.saBar i{display:block;height:100%;background:var(--accent)}
+.saEst{white-space:nowrap;font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}.saEst.ok{border-color:var(--ok);color:var(--ok)}
 .saMon{position:absolute;top:18px;width:108px;height:204px;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0d1117;opacity:.45;cursor:pointer}
-.saMon.on{top:0;width:128px;height:240px;left:calc(50% - 64px);opacity:1;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent)}
-.saMon.e{left:0}.saMon.d{right:0}.saMon.at{border-color:var(--warn)}
+.saMon.at{border-color:var(--warn)}
 .saTela{position:absolute;inset:0;display:grid;place-items:center}.saLivre{display:grid;justify-items:center;gap:8px;color:var(--mute)}.saLivre small{font-size:12px}
 .saEt{position:absolute;left:0;right:0;bottom:0;background:#070b12dd;font-size:12px;font-weight:600;padding:4px 8px;display:flex;gap:8px;align-items:center;color:var(--fg);white-space:nowrap;overflow:hidden}
 .saEt i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}.saMon.at .saEt i{background:var(--warn)}
 .saPts{display:flex;gap:8px;justify-content:center;margin:8px 0}.saPts i{width:6px;height:6px;border-radius:50%;background:var(--line)}.saPts i.on{background:var(--accent)}.saPts i.at{background:var(--warn)}
-.saFaixa{display:flex;border:1px solid var(--line);border-top-color:color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:0 0 20px 20px;background:linear-gradient(var(--accent-soft),var(--panel));overflow:hidden}
-.saF{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:8px 16px;background:none;border:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer}
-.saF+.saF{border-left:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}.saF>span{color:var(--fg);font-size:15px}.saF small{display:block;color:var(--mute);font-size:13px}
-.saF[aria-expanded=true] .dbSt{transform:rotate(180deg)}.saPendL{margin-top:16px}
+
 .saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
 .saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}
-.saTela img,.saTela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}   /* a câmera: foto ou VÍDEO ao vivo, o mesmo quadro */
+.saTela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}   /* a câmera de um olho na conferência: a foto (na mesa, a câmera é o cômodo: .cmdVaga) */
 .saZona{position:absolute;border:2px dashed var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .saAv{margin-top:16px;border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:16px;padding:8px 16px 16px;background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
-.saAv b{color:var(--warn);font-size:14px}.saAv p{font-size:13px;color:var(--mute);margin:4px 0 8px}
-.saTh{display:flex;gap:8px}.saTh button{position:relative;flex:1;height:64px;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0d1117;cursor:pointer}
-.saTh img{position:absolute;left:0;top:-90px;width:100%}.saTh span{position:absolute;left:0;right:0;bottom:0;background:#070b12dd;font-size:12px;font-weight:600;padding:4px 8px;text-align:left;color:var(--fg)}
+.saAv small{display:block;color:var(--warn);font-size:12px;font-weight:600}.saAv p{font-size:15px;line-height:20px;color:var(--fg);margin:4px 0 8px}
 .saVf{position:relative;margin-top:16px;height:min(600px,70dvh);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1117;touch-action:none}
 .saIn{position:relative;display:block}.saIn img{display:block;width:100%}.saCima{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,60%))}
 .saDv{position:absolute;top:0;bottom:0;left:var(--x,60%);width:2px;background:var(--accent);box-shadow:0 0 8px var(--accent)}.saDv b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:#05101d;font-size:13px;border-radius:99px;padding:8px 12px}
@@ -3210,16 +3220,30 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 #canalFaixa.tvSesOn{background:var(--ok);color:var(--bg)}
 .tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
 .tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
-/* o MOUSE do Claude e a CONVERSA no Teste ao vivo (dono 04/12 00:07) — só no LaFouch Teste, só com a sala ligada */
-.tvRato{--rato:var(--accent-fg);position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
-.tvRato.on{opacity:1}
-.tvRato.esq b{left:auto;right:16px}
-.tvRato.argus{--rato:#5cc8ff}   /* o ponteiro do Argus no azul de sempre (o da Stella, dono 05/12 17:31); o das sessões no rosa */
-.tvRato i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--rato) 30%,transparent);border:2px solid var(--rato)}
-.tvRato b{position:absolute;left:16px;top:12px;padding:2px 8px;border-radius:8px;background:var(--rato);color:var(--bg);font-size:12px;font-weight:700;line-height:16px;white-space:nowrap}
-.tvRato.toque i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--rato);animation:tvOnda .5s var(--lux-out) forwards}
-@keyframes tvOnda{from{transform:scale(1);opacity:1}to{transform:scale(2.4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.tvRato{transition:none}.tvRato.toque i::after{animation:none}}
+/* O OLHO de cada sessão (Fila 145, aprovada 08/12 noite; work/esbocos/camera-construindo v2 + v3.1) — só no LaFouch Teste, só com a
+   sala ligada. UM elemento, três jeitos: o olho (olhando) ⇄ a seta do navegador (tocando) ⇄ a barrinha I (escrevendo). Os olhos são os
+   do ARO do Argus, iguais para todas as sessões: o contorno prata-azulado e a íris de luz (branco → azul) com o brilho. O ponto
+   (0,0) é o mesmo nos três: o centro do olho = a ponta da seta = o meio da barrinha. A mesma curva do app. */
+.tvOlho{--c:#a9cde0;--iris:#8fdcff;--ix:0px;--iy:0px;position:fixed;left:0;top:0;z-index:99990;pointer-events:none;opacity:0;transition:transform .46s var(--lux-in),opacity .2s var(--lux-out)}
+.tvOlho.on{opacity:1}
+.tvOlho.on:not(.anda):not(.seta):not(.texto){opacity:.5}   /* parado, mais apagado (dono 04/12 01:43); tocando ou escrevendo, aceso */
+.tvOlho .o{position:absolute;left:-17px;top:-10px;width:34px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));box-shadow:0 0 8px color-mix(in srgb,var(--iris) 45%,transparent);transition:transform .3s var(--lux-in),opacity .2s var(--lux-out)}
+.tvOlho .o::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,var(--iris) 55%,#3a8fb8 100%);box-shadow:0 0 6px var(--iris);transform:translate(var(--ix),var(--iy));transition:transform .35s var(--lux-in)}
+.tvOlho.pisca .o{animation:tvPisca .22s var(--lux-out)}
+@keyframes tvPisca{50%{transform:scaleY(.1)}}
+.tvOlho .st{position:absolute;left:-2px;top:-2px;width:22px;height:26px;opacity:0;transform:scale(.4);transform-origin:2px 2px;transition:transform .3s var(--lux-in),opacity .2s var(--lux-out);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.tvOlho .st path{fill:var(--c);stroke:var(--bg);stroke-width:1.6;stroke-linejoin:round}
+.tvOlho .ib{position:absolute;left:-1px;top:-12px;width:2px;height:24px;background:var(--c);opacity:0;transition:opacity .2s var(--lux-out)}
+.tvOlho .ib::before,.tvOlho .ib::after{content:"";position:absolute;left:-4px;width:10px;height:2px;background:var(--c)}.tvOlho .ib::before{top:0}.tvOlho .ib::after{bottom:0}
+.tvOlho.seta .o,.tvOlho.texto .o{opacity:0;transform:scale(.3)}
+.tvOlho.seta .st{opacity:1;transform:none}
+.tvOlho.texto .ib{opacity:1}   /* firme enquanto escreve: não pisca (dono 08/12) */
+.tvOlho em{position:absolute;left:24px;top:8px;padding:2px 8px;border-radius:8px;background:var(--c);color:var(--bg);font-size:12px;font-weight:700;font-style:normal;line-height:16px;white-space:nowrap}
+.tvOlho.seta em,.tvOlho.texto em{top:20px}
+.tvOlho.esq em{left:auto;right:24px}.tvOlho.esq.seta em,.tvOlho.esq.texto em{right:8px}   /* perto da borda o nome passa para a esquerda (L4: cabe) */
+.tvOlho .w{position:absolute;left:-14px;top:-14px;width:28px;height:28px;box-sizing:border-box;border-radius:50%;border:2px solid var(--c);opacity:0}
+.tvOlho.toque .w{animation:tvOnda .5s var(--lux-out) forwards}
+@keyframes tvOnda{from{transform:scale(.6);opacity:1}to{transform:scale(2);opacity:0}}   /* reduzir movimento: a regra única do app (o * de cima) */
 @keyframes tvPulso{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
 #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
@@ -3265,22 +3289,19 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .mqVz{margin:0;font-size:14px;color:var(--mute)}
 #v-voz .mqRet{margin-bottom:16px}
 
-/* conversa recolhida (dono 04/12 01:07): só o botão redondo no canto, acima da barra; a bolinha avisa mensagem nova do Claude */
-
-/* A CONVERSA — o desenho aprovado das Conversas da Stella (03/12 08:40–09:09) como padrão de todas (dono 05/12 22:21–22:28).
-   Fechada = o botão redondo; presa (doca) = só a caixa, com a sua última fala em cima; aberta = a janela "Conversas" em cima da caixa */
-.cvz .tvBola{position:fixed;right:16px;bottom:calc(var(--chao,0px) + 16px);z-index:9980;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.4)}
-.cvz .tvBola.nova::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
-.cvz .tvFundo,.cvz .tvPainel,.cvz .tvCx,.cvz .cvUlt{display:none}
-.cvz.aberta .tvBola,.cvz.doca .tvBola{display:none}
+/* O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar) — o desenho das Conversas da Stella (03/12) em TODAS as telas, as mesmas cores.
+   Fechada = a barra presa embaixo, com a sua última fala em cima (a tela reserva o lugar dela); aberta = a janela "Conversas" com a caixa DENTRO */
+.cvz .tvFundo,.cvz .tvPainel{display:none}
 .cvz.aberta .tvFundo{display:block;position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.5)}
-.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:calc(var(--tvTec,0px) + 68px);z-index:9986;max-height:min(70vh,calc(100vh - var(--tvTec,0px) - 148px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px 0;box-sizing:border-box}
+.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:9986;max-height:min(78vh,calc(100vh - var(--tvTec,0px) - 80px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(var(--tvTec,0px) + 76px);box-sizing:border-box}
 .cvz .cvAlca{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 0 8px}
-.cvz.aberta .tvCx,.cvz.doca .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
-.cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (sem a barra) */
-.cvz.doca:not(.aberta) .tvCx{z-index:50}
-body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
-.cvz.doca:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
+.cvz .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
+.cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (dentro dela) */
+.cvz:not(.aberta) .tvCx{z-index:50;left:0;right:0;padding:8px 16px;bottom:var(--chao,0px);background:var(--bg)}   /* fechada, a caixa mora numa FAIXA com o fundo da tela (dono 07/12 00:20 "o meu chat ta sem fundo"; 08/12 "ele tá sem caixa de mensagens"): o conteúdo nunca aparece por trás nem ao redor dela */
+.cvz:not(.aberta) .tvCx::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+html.semBarra .cvz{--accent-fg:#5cc8ff}   /* na família da Stella (a Mesa, o escritório do Argus, a Central…), a caixa azulada de antes (dono 08/12: "voltar a temática azulada da caixa de mensagens") — uma regra só, pela família, não por tela */
+body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
+.cvz:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
 .cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
 .cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
@@ -3312,32 +3333,23 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, 
 .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
 /* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
 .reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
-.saMon.reuCam{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}
-.saMon.reuCam .saEt i,.saMon.reuMini .saEt i{background:var(--ok)}
-.saMon.reuCam.vem{border-color:var(--line)}.saMon.reuCam.vem .saLivre,.saMon.reuCam.vem .saEt{opacity:.55}.saMon.reuCam.vem .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
-.saMon.reuCam.vem .saTela{align-content:center;gap:16px}.reuChama{min-height:44px}
+/* A SALA DE REUNIÃO da Stella (uma reunião só, 08/12): a mesa do laboratório embaixo da mesa redonda — rola por cima da cena, num cartão */
+#v-mesa .reuSala{margin-top:calc(100dvh - 232px);padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.reuCabSala{display:flex;align-items:center;justify-content:space-between;min-height:44px}.reuCabSala>b{font:400 24px/1.2 var(--serif,Georgia,serif)}
+.saMon.grade{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}   /* o cartão do olho na mesa da sala de reunião */
+.saMon.olho-mesa .saEt i{background:var(--ok)}.saMon.olho-pc .saEt i{background:var(--accent-fg)}
+.saMon.olho-chamado{border-color:var(--line)}.saMon.olho-chamado .saLivre,.saMon.olho-chamado .saEt{opacity:.55}.saMon.olho-chamado .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
+.saMon.olho-chamado .saTela,.saMon.olho-pc .saTela{display:grid;place-items:center;align-content:center;gap:16px}.reuChama{min-height:44px}
+.saMon .saLivre small{display:block;max-width:100%;padding:0 8px;font-size:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reuPorta{gap:8px;align-items:stretch;margin:24px 0}.reuFecha{display:block;margin:24px auto 0}
 .reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
 .reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
 .reuJn .ljCorpo{align-items:stretch;text-align:left}
-#v-reuniao{padding-bottom:136px}   /* o espaço da conversa presa (a caixa + a sua última fala) */
-/* a MESMA conversa do laboratório, presa embaixo nas telas da Reunião (só a caixa); em qualquer outra tela, o botão redondo */
-#v-argus{padding-bottom:136px}   /* o espaço da conversa presa do escritório (a caixa + a última fala) */
-#saConversa{--accent-fg:#5cc8ff}   /* no escritório do Argus, o azul dele (o enviar e a fala do dono) */
-/* CHAMAR (dono 05/12 17:20): quem o dono chama aparece numa câmera pequena flutuando, com a tela dele ao vivo; arrasta, toca, dispensa */
-#reuPip{position:fixed;right:16px;bottom:calc(var(--chao) + 88px);z-index:9970;display:flex;flex-direction:column;gap:8px;touch-action:none}
-#reuPip.esq{right:auto;left:16px}
-.saMon.reuMini{position:relative;top:auto;left:auto;right:auto;width:96px;height:172px;opacity:1;border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.saMon.reuMini .saEt{font-size:11px;padding:2px 6px}
 /* a resposta de cada um em BALÃO em cima da câmera dele (o mesmo balão dos robôs na Mesa da Stella, 03/12 08:55) */
-.reuBal{position:absolute;left:8px;right:8px;top:8px;z-index:3;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:13px;line-height:1.35;
+.reuBal{position:absolute;left:8px;right:8px;top:8px;z-index:6;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:13px;line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;animation:reuBal .4s var(--lux-in) both}
 @keyframes reuBal{from{opacity:0;transform:scale(.7) translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.reuBal{animation:none}}
-/* o ponteiro de cada um TAMBÉM nas câmeras: o mesmo desenho (.tvRato), no ponto em que ele está na tela dele, em escala da câmera */
-.saTela .tvRato{position:absolute;transform:scale(.6);transform-origin:0 0;transition:left .46s var(--lux-in),top .46s var(--lux-in);z-index:2}
-.saMon.reuMini .saTela .tvRato b{display:none}
-.saTela .tvRato.on{opacity:1}   /* na câmera ele está sempre à vista: é o que o dono veio ver */
 /* MODO ESBOÇO (aprovado 02/12 v3): a faixa do canal vira "ESBOÇO · nome" em amarelo, com "Decidir ⌃" (toque de 44 px) */
 #canalFaixa.esb{background:var(--warn);color:#1a1405;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
 #canalFaixa.esb button{position:relative;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
@@ -3345,7 +3357,6 @@ body:has(.cvz.doca:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, 
 .esbJn{gap:16px;padding:0 16px 16px}.esbJn .hint{margin:0}
 .esbVolta{border:0;background:none;font:inherit;min-height:44px;cursor:pointer;align-self:flex-start;color:var(--fg);padding:0}
 html.tvTrava body{overflow:hidden}
-.tvRato.on:not(.anda){opacity:.5}
 
 /* a conversa na MESA DA STELLA (aprovada 03/12 08:55): a resposta em balão em cima do retrato de quem falou — HOLOGRÁFICO, da mesma luz
    do laboratório (vidro azul-escuro com o fundo desfocado, borda fina que acende, o nome dele em cima, as letras chegando como a fala) */
@@ -3360,12 +3371,11 @@ html.tvTrava body{overflow:hidden}
 .msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
 @keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.msBalao{animation:none}}
-html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do laboratório (o enviar e a sua fala) */
 /* O MODO CONVERSA (dono 05/12 22:19–22:31): ouvindo = a borda da caixa acende azul e "OUVINDO" em cima; na Stella, o globo pulsa */
 .cvz.ouve .cvCampo input{border-color:#7fc8ff;box-shadow:0 0 18px rgba(100,180,255,.45)}
 .cvz.ouve .cvMic{color:#cfe6ff;background:rgba(110,190,255,.22)}
 .cvz.ouve .tvCx::before{content:"OUVINDO";position:absolute;left:0;right:0;top:-24px;text-align:center;color:#9fd4ff;font-size:12px;letter-spacing:.12em;pointer-events:none}
-.cvz.ouve.doca .cvUlt{bottom:calc(var(--chao,0px) + 88px)}
+.cvz.ouve:not(.aberta) .cvUlt{bottom:calc(var(--chao,0px) + 88px)}
 .msAura{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--n,0) * .28));pointer-events:none;border-radius:50%;opacity:0;
   background:radial-gradient(circle,rgba(120,210,255,.55) 0%,rgba(80,170,255,.25) 35%,rgba(60,140,255,0) 70%);mix-blend-mode:screen;transition:opacity .3s}
 .msAura.on{opacity:calc(.25 + var(--n,0) * .75)}
@@ -3378,17 +3388,41 @@ html[data-view=mesa] #msConversa{--accent-fg:#5cc8ff}   /* na Stella, o azul do 
 /* ===== A VISITA (dono 06/12 19:33–19:41): a câmera aberta (Reunião) e a câmera ampliada (escritório do Argus) = a tela da pessoa na tela
    inteira. A lista é emVisita() (40-formatos-venda). Saem o topo, a barra, a faixa e o cabeçalho da tela; o "‹ voltar" da navegação vira a
    pílula; a conversa é o botão redondo e o balão sobe acima da barra DELE (--chao). ===== */
-html.visita{--chao:72px}
+:root{--cxAlt:72px}   /* a faixa da conversa presa (8 + 56 + 8): a tela visitada — e a tela de cada cômodo (comodos.js, cmdTam) — termina acima dela */
 html.visita .top.logo-top,html.visita #mainnav,html.visita #canalFaixa,html.visita .saCab{display:none}
-html.visita .saCam{position:fixed;inset:0;z-index:50;width:auto;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
+html.visita .saCam{position:fixed;inset:0 0 calc(var(--cxAlt) + var(--chao,0px)) 0;z-index:50;width:auto;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
 html.visita .nvVs{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 48px);z-index:60;margin:0;padding:0 16px;border-radius:22px;
   background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--accent);color:var(--fg);font-size:14px;letter-spacing:.02em;text-transform:none;backdrop-filter:blur(8px)}
-.vsBal{position:fixed;left:16px;right:88px;bottom:calc(var(--chao) + 16px);z-index:60;margin:0;padding:12px 16px;border-radius:16px;
+.vsBal{position:fixed;left:16px;right:16px;bottom:calc(var(--cxAlt,0px) + var(--chao,0px) + 8px);z-index:60;margin:0;padding:12px 16px;border-radius:16px;
   background:color-mix(in srgb,var(--surface,#161b22) 94%,transparent);border:1px solid rgba(255,255,255,.14);font-size:15px;line-height:20px}
 .vsBal small{display:block;margin-bottom:4px;opacity:.7;font-size:12px}
 /* no escritório do Argus, o aviso dele é a fala dele: vira o mesmo balão; a lista da rodada fica na Sala (não tampa a visita) */
-html.visita #v-argcam .saAv{position:fixed;left:16px;right:88px;bottom:calc(var(--chao) + 16px);z-index:60;margin:0}
+html.visita #v-argcam .saAv{position:fixed;left:16px;right:16px;bottom:calc(var(--cxAlt) + var(--chao,0px) + 8px);z-index:60;margin:0;padding:8px 16px}
+html.visita .saCam .saTela img{object-fit:contain;object-position:top}
 html.visita #v-argcam .saLst,html.visita #v-argcam > .note{display:none}
+/* ===== OS CÔMODOS (a reunião nova, Fila 144; src/nucleo/comodos.js): UMA camada fixa com o app de cada sessão da mesa; cada um vai, pelo
+   transform, até a vaga dele — a câmera (miniatura ao vivo, o toque passa para o cartão) ou a visita (a tela inteira, o dedo entra) ===== */
+#comodos{position:fixed;left:0;top:0;width:0;height:calc(100dvh - var(--cxAlt) - 8px - env(safe-area-inset-bottom,0px));z-index:5}   /* a altura = a tela de um cômodo = a da visita (o chão sem a barra) */
+html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abaixo do "‹" e do balão (60) */
+.cmdF{position:absolute;left:0;top:0;border:0;background:var(--bg);transform-origin:0 0;pointer-events:none}
+.cmdF.dentro{pointer-events:auto}
+#comodos.anda .cmdF{transition:transform .42s var(--lux-in),clip-path .42s var(--lux-in)}   /* a visita entra e sai na curva das telas › */
+.cmdVaga{position:absolute;inset:0}
+/* A OBRA (Fila 145, a câmera de quem implementa; comodos.js cmdObra): dentro do cômodo, as peças de verdade entram na ordem do desenho
+   — a peça sobe e acende, a linha se desenha da esquerda — na curva do app; reduzir movimento = já estão. Fora, a linha do andamento
+   (o passo de verdade) no pé da câmera e a etiqueta "APP · construindo Ajustes · passo N de M" na visita. */
+.obEsc{opacity:0;transform:translateY(8px);transition:opacity .46s var(--lux-in),transform .46s var(--lux-in)}.obEsc.obOn{opacity:1;transform:none}
+.obLin{clip-path:inset(0 100% 0 0);transition:clip-path .46s var(--lux-in)}.obLin.obOn{clip-path:inset(0)}
+.obLinha{position:absolute;left:0;right:0;bottom:24px;z-index:6;height:2px;background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.obLinha i{position:absolute;inset:0;background:var(--accent-fg);transform-origin:0 0;transition:transform .46s var(--lux-in)}
+.obEt{position:fixed;left:16px;right:16px;bottom:calc(var(--cxAlt) + var(--chao,0px) + 8px);z-index:60;margin:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--panel);border:1px solid var(--line);font-size:14px;color:var(--fg);overflow:hidden}
+.obEt i{width:8px;height:8px;border-radius:50%;background:var(--accent-fg);flex:none}.obEt b{min-width:0;font-weight:600;white-space:nowrap;overflow:hidden}
+.obEt[data-cabe='1']{font-size:13px}.obEt[data-cabe='2']{font-size:12px}.obEt[data-cabe='3']{font-size:11px}   /* L4: a letra desce, nunca corta */
+.obEt span{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.obEt .obLinha{left:16px;right:16px;bottom:-1px}
+.obEt ~ .vsBal{bottom:calc(var(--cxAlt) + var(--chao,0px) + 60px)}   /* a fala de quem constrói fica em cima da etiqueta */
+.saMon .saEt{z-index:6}   /* a etiqueta ("Esboço · em Ajustes") por cima do cômodo */
+.reuGrade[data-cabe='1'] .saEt,.saFila[data-cabe='1'] .saEt{font-size:11px}.reuGrade[data-cabe='2'] .saEt,.reuGrade[data-cabe='3'] .saEt,.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.reuGrade[data-cabe='3'] .saEt,.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
 /* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
 .cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}

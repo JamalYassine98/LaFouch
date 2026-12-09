@@ -2430,7 +2430,8 @@ async def main():
                 await pr.evaluate("""async () => { const w = t => new Promise(r => setTimeout(r, t));
                     const b = document.createElement('button'); b.setAttribute('data-act', 'gvProva'); b.textContent = 'Maria 0981 555'; document.body.appendChild(b); b.click(); b.remove();
                     for (let i = 0; i < 2; i++) { setTimeout(() => { throw new Error('quebrou igual'); }, 0); await w(150); }
-                    await w(300); for (let i = 0; i < 24; i++) { setTimeout(() => { throw new Error('quebrou ' + i); }, 0); await w(70); } await w(1500); }""")
+                    // a privacidade da saída (Fila 144, relatorio.js) troca todo número por "#": casos diferentes = palavras diferentes
+                    await w(300); for (let i = 0; i < 24; i++) { setTimeout(() => { throw new Error('quebrou parte' + 'abcdefghijklmnopqrstuvwx'[i]); }, 0); await w(70); } await w(1500); }""")
                 rel_res[host] = [x for x in pedidos]
                 await ctx_r.close()
             await bt.close()
@@ -2551,9 +2552,11 @@ async def main():
                 await pr.evaluate("r => { window.__LF.S.argusRodada = r; window.__LF.ACT.view('argus'); }", r); await pr.wait_for_timeout(400)
                 sa_res.append(await pr.evaluate("() => [document.querySelector('.saNums').textContent.split(' · ')[0], document.querySelector('.saEst').textContent, !!document.querySelector('.saRec'), /Conferir o app|Caminho app/.test(document.querySelector('#v-argus').textContent)]"))
             await ctx_r.close(); await bt.close()
-            sa_ok = sa_res == [['Conferindo o app', 'Conferindo', True, False], ['24/24 telas', 'Selo dado', False, False], ['24/24 telas', 'Em repouso', False, False]]
+            # o escritório do Argus v4 (escritorio-b, Fila 142): a linha diz as telas só com a conferência rodando ou o selo dado; parado,
+            # o que há (sem nuvem: o caminho para vê-lo); a pílula do estado ao lado do nome; sem a pílula "AO VIVO" (.saRec)
+            sa_ok = sa_res == [['2/24 telas', 'Conferindo', False, False], ['24/24 telas', 'Selo dado', False, False], ['entre na nuvem em Ajustes para ver o Argus', 'Em repouso', False, False]]
             total += 1
-            print(('  ok  ' if sa_ok else ' FALHA ') + 'Sala do Argus: sem os botões dos trabalhos (o que roda vai nos números); "Selo dado" só com o selo dado; "AO VIVO" só rodando')
+            print(('  ok  ' if sa_ok else ' FALHA ') + 'Sala do Argus: sem os botões dos trabalhos (o que roda vai nos números); "Selo dado" só com o selo dado; parado = "Em repouso"')
             if not sa_ok: falhas.append('Sala do Argus estados'); print('        veio', sa_res)
 
             # 06/12 (Argus: "a tela muda sozinha sem parar", 60–180/s em quase toda tela) · TELA PARADA NÃO MUDA: o realce da barra
@@ -2587,7 +2590,8 @@ async def main():
                 const cam = [...document.querySelectorAll('#v-' + window.__LF.S.view + ' .saCam')].find(vis), r = cam && cam.getBoundingClientRect();
                 return [window.__LF.S.view, document.documentElement.classList.contains('visita'), !!r && r.width >= innerWidth - 1 && r.height >= innerHeight * 0.8,
                         ['#mainnav', '.logo-top', '#canalFaixa'].filter(q => vis(document.querySelector(q))), vis([...document.querySelectorAll('.nvVs')].find(vis))]; }"""
-            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes', aqui: true } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('reuniao'); }")
+            # a reunião única (Fila 142/144): a mesa mora na sala de reunião da Stella (view 'mesa'); a câmera é o cômodo
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('mesa'); }")
             await pr.wait_for_timeout(700)
             await pr.evaluate("() => { const b = document.querySelector('[data-act=reuCam][data-id=ARGUS]'); b && b.click(); }"); await pr.wait_for_timeout(900)
             vs_reu = await pr.evaluate(VIS)
@@ -2597,7 +2601,7 @@ async def main():
             await ctx_r.close(); await bt.close()
             vs_ok = vs_reu == ['reucam', True, True, [], True] and vs_esc == ['argcam', True, True, [], True] and not er5
             total += 1
-            print(('  ok  ' if vs_ok else ' FALHA ') + 'a visita: câmera aberta (Reunião e escritório do Argus) = a tela da pessoa no celular inteiro, sem topo/barra/faixa, com a pílula "‹"')
+            print(('  ok  ' if vs_ok else ' FALHA ') + 'a visita: câmera aberta (sala de reunião da Stella e escritório do Argus) = a tela da pessoa no celular inteiro, sem topo/barra/faixa, com a pílula "‹"')
             if not vs_ok: falhas.append('a visita'); print('        veio', vs_reu, vs_esc, er5[:2])
 
             # 06/12 (dono 23:37) · A REUNIÃO NÃO PISCA e O "‹" DA VISITA NÃO SOME: um desenho novo (a ronda, a cada ponteiro/foto que muda)
@@ -2608,54 +2612,27 @@ async def main():
             await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
             pr = await ctx_r.new_page(); er6 = []; pr.on('pageerror', lambda e: er6.append(str(e)))
             await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
-            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('reuniao'); }")
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('mesa'); }")
             await pr.wait_for_timeout(600)
-            MARCA = "() => { window.__mk = [...document.querySelectorAll('#v-reuniao .reuCam, #v-reuniao h1, .nvVs')]; }"
-            IGUAL = "() => { const a = [...document.querySelectorAll('#v-reuniao .reuCam, #v-reuniao h1, .nvVs')]; return a.length > 0 && a.length === window.__mk.length && a.every((e, i) => e === window.__mk[i]); }"
-            await pr.evaluate(MARCA); await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Peças' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
-            np_reu = await pr.evaluate(IGUAL)
-            np_txt = await pr.evaluate("() => document.querySelector('#v-reuniao .reuCam').textContent.includes('Peças')")
+            # a reunião única + a reunião nova (Fila 142/144): a mesa é a grade da sala de reunião da Stella e a câmera é só a VAGA do
+            # cômodo (o cômodo ao vivo é o iframe da camada #comodos, que nunca sai do lugar — prova_comodos); a etiqueta diz a tela
+            # nova; na visita, um desenho novo mantém o "‹" (é da navegação) e ele volta à sala de reunião
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Peças' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
+            np_reu = await pr.evaluate("() => document.querySelectorAll('#v-mesa .reuGrade .saMon .cmdVaga').length === 2")
+            np_txt = await pr.evaluate("() => [...document.querySelectorAll('#v-mesa .reuGrade .saMon')].some(e => e.textContent.includes('Peças'))")
             await pr.evaluate("() => { const b = document.querySelector('[data-act=reuCam][data-id=ARGUS]'); b && b.click(); }"); await pr.wait_for_timeout(700)
-            await pr.evaluate("() => { window.__mk = [...document.querySelectorAll('#v-reucam .nvVs, #v-reucam .saCam')]; window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
-            np_vis = await pr.evaluate("() => { const a = [...document.querySelectorAll('#v-reucam .nvVs, #v-reucam .saCam')]; return a.length === 2 && a.every((e, i) => e === window.__mk[i]); }")
+            await pr.evaluate("() => { window.__mk = [...document.querySelectorAll('#v-reucam .nvVs')]; window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
+            np_vis = await pr.evaluate("() => { const a = [...document.querySelectorAll('#v-reucam .nvVs')]; return a.length === 1 && a[0] === window.__mk[0] && !!document.querySelector('#v-reucam .saCam.cmdVaga'); }")
             await pr.evaluate("() => document.querySelector('#v-reucam .nvVs').click()"); await pr.wait_for_timeout(500)
             np_volta = await pr.evaluate("() => window.__LF.S.view")
             await ctx_r.close(); await bt.close()
-            np_ok = np_reu and np_txt and np_vis and np_volta == 'reuniao' and not er6
+            np_ok = np_reu and np_txt and np_vis and np_volta == 'mesa' and not er6
             total += 1
-            print(('  ok  ' if np_ok else ' FALHA ') + 'a Reunião não pisca: um desenho novo mexe só no que mudou (câmeras, título e o "‹" da visita são os mesmos elementos) e o "‹ Reunião" volta')
+            print(('  ok  ' if np_ok else ' FALHA ') + 'a reunião não pisca: a câmera é a vaga do cômodo e diz a tela nova; na visita o "‹" fica o mesmo num desenho novo e volta à sala de reunião')
             if not np_ok: falhas.append('reuniao pisca'); print('        veio', np_reu, np_txt, np_vis, np_volta, er6[:2])
 
-            # 06/12 (ESBOCO 19:15, foto do dono) · A CÂMERA NUNCA MOSTRA A FOTO DA MESA ANTERIOR: as fotos são guardadas pelo código da
-            # sala e saem na troca; na mesa nova, sem o documento "aqui" da sessão, a câmera fica apagada
-            bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
-            ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
-            JPG = base64.b64decode('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=')
-            async def nuvem_fv(route, *_):
-                u = route.request.url
-                if 'accounts:signUp' in u or 'securetoken' in u: return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'localId': 'u', 'idToken': 't', 'refreshToken': 'r', 'expiresIn': '3600', 'id_token': 't'}))
-                if 'firebasestorage' in u: return await route.fulfill(status=200, content_type='image/jpeg', body=JPG)
-                m = re.search(r'/salas/(\d{6})(/aqui)?(\?|$)', u)
-                if m and m.group(2):
-                    docs = [{'name': 'x/salas/%s/aqui/ARGUS' % m.group(1), 'fields': {'faz': {'stringValue': 'na mesa'}, 'tela': {'stringValue': 'Ajustes'}, 'em': {'stringValue': '1'}, 'foto': {'stringValue': 'salas/%s/aqui/ARGUS.jpg' % m.group(1)}}}] if m.group(1) == '111111' else []
-                    return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'documents': docs}))
-                if m: return await route.fulfill(status=200, content_type='application/json', body=json.dumps({'fields': {'estado': {'stringValue': 'esperando'}, 'sessoes': {'mapValue': {'fields': {'ARGUS': {'integerValue': '1'}}}}}}))
-                await route.fulfill(status=200, content_type='application/json', body='{}')
-            await ctx_r.route(re.compile(r'googleapis\.com|cloudfunctions\.net'), nuvem_fv)
-            await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
-            pr = await ctx_r.new_page(); er6 = []; pr.on('pageerror', lambda e: er6.append(str(e)))
-            await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
-            FOTO = "() => { const r = window.__LF.S.view; return [r, document.querySelectorAll('#v-reuniao img[src^=\"blob:\"]').length]; }"
-            await pr.evaluate("() => { window.__tvEsboco({ estado: 'esperando', codigo: '111111', vence: Date.now() + 3e6 }); window.__LF.setView('reuniao'); window.__tvAnda(); }")
-            await pr.wait_for_timeout(5500); fv_a = await pr.evaluate(FOTO)
-            await pr.evaluate("() => { window.__tvEsboco({ estado: 'esperando', codigo: '222222', vence: Date.now() + 3e6 }); window.__LF.render(); }")
-            fv_b0 = await pr.evaluate(FOTO)
-            await pr.wait_for_timeout(5000); fv_b = await pr.evaluate(FOTO)
-            await ctx_r.close(); await bt.close()
-            fv_ok = fv_a == ['reuniao', 1] and fv_b0 == ['reuniao', 0] and fv_b == ['reuniao', 0] and not er6
-            total += 1
-            print(('  ok  ' if fv_ok else ' FALHA ') + 'a câmera nunca mostra a foto da mesa anterior: sala nova esvazia as fotos; sem o "aqui" a câmera fica apagada')
-            if not fv_ok: falhas.append('foto da mesa anterior'); print('        veio', fv_a, fv_b0, fv_b, er6[:2])
+            # (Fila 144, 09/12) A FOTO DA MESA ANTERIOR saiu com a foto "aqui" das sessões: a câmera é o CÔMODO ao vivo, sem foto
+            # guardada — a trava agora é a prova do Argus work/stella/provas/prova_comodos.py (a câmera mostra o cômodo; a mesa fecha = fecha)
 
             # 06/12 19:58 (dono: "não consigo ver a tela de vocês") · O TOKEN É DO LOGIN QUE O FEZ: o aparelho da sessão entrava na mesa
             # nova com o token da mesa anterior guardado (nvToken, 50 min) e a câmera dava "Permission denied". Trocar S.nuvem.rt (outro
@@ -2717,9 +2694,11 @@ async def main():
             await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
             pr = await ctx_r.new_page(); er3 = []; pr.on('pageerror', lambda e: er3.append(str(e)))
             await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
-            await pr.evaluate("() => { __LF.ACT.view('reuniao'); }"); await pr.wait_for_timeout(500)
-            await pr.evaluate("() => { const r = document.querySelector('#v-reuniao [data-act=reuAbre]'); if (r) r.scrollIntoView({ block: 'center' }); }"); await pr.wait_for_timeout(400)
-            cx = await pr.evaluate("() => { const r = document.querySelector('#v-reuniao [data-act=reuAbre]'); if (!r) return null; const b = r.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")   # medido depois de rolar (o título encolhe ao rolar)
+            # a reunião única: a porta mora na sala de reunião da Stella — a cena da mesa redonda (mesa-lab.mjs) nasce depois e mexe na
+            # altura da página: espera ela assentar antes de medir o botão
+            await pr.evaluate("() => { __LF.ACT.view('mesa'); }"); await pr.wait_for_timeout(2500)
+            await pr.evaluate("() => { const r = document.querySelector('#v-mesa [data-act=reuAbre]'); if (r) r.scrollIntoView({ block: 'center' }); }"); await pr.wait_for_timeout(1200)
+            cx = await pr.evaluate("() => { const r = document.querySelector('#v-mesa [data-act=reuAbre]'); if (!r) return null; const b = r.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }")   # medido depois de rolar (o título encolhe ao rolar)
             abre, fecha = [], False
             if cx:
                 await pr.touchscreen.tap(cx[0], cx[1])

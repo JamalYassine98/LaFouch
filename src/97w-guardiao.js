@@ -71,9 +71,8 @@
     if (k === 'argus') return ACT.view('argus');   // o Argus tem a SALA dele (dono 03/12 14:17); os outros, o escritório até a sala de cada um chegar
     S.rbK = k; return ACT.view('robo');
   };
-  // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências abrem no lugar (⌄)
+  // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
-  ACT.saPend = function () { S.saPend = !S.saPend; render(); };
   // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
   ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };

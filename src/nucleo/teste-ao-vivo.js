@@ -82,13 +82,13 @@
   function tvVolta() {
     var m = S.tvMesa;
     if (!m || !m.codigo || TV.codigo) return;   // a sala diz se ainda vive (a ronda): nenhum relógio daqui
-    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); tvConversa();
+    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); chatDesenha();
     if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') tvRatoSai(); tvConversa(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
     // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
     // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
-    if (era !== TV.estado && (S.view === 'reuniao' || S.view === 'reucam' || S.view === 'inicio')) render(); }
+    if (era !== TV.estado && (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam' || S.view === 'inicio')) render(); }
   // ---------- a sala na nuvem de teste (Firestore REST, como o resto do app) ----------
   var TV_DOC = function () { return 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents'; };
   var TV_URL = 'https://firestore.googleapis.com/v1/';
@@ -140,64 +140,126 @@
     if (!TV_A) { new Function(ARGUS_JS.base)(); TV_A = { retrato: new Function('return (' + ARGUS_JS.retrato.replace(/^\s*\/\/.*$/mg, '').trim() + ')')() }; }
     return TV_A;
   }
-  // O PONTEIRO DE CADA UM (dono 04/12 00:07 "um mouse seu"; 05/12 17:26: "eu poder ver o ponteiro de cada um, e ele não deve
-  // desaparecer, já que estou vendo sua tela — inclui o Argus e todas as sessões"): UM ponteiro por sessão, com o nome dela. Nasce na
-  // 1ª ação (ou quando ela atende um chamado) e FICA na tela enquanto a sala vive — parado, mais apagado (dono 04/12 01:43); só sai
-  // quando a sala termina. Antes de cada toque ele desliza até o botão, faz a onda e SÓ ENTÃO toca. Mesma curva do app.
-  // O mesmo desenho (.tvRato) vai por cima das câmeras da Reunião, no ponto em que cada um está na tela DELE (97-reuniao-teste.js).
-  var TV_RATOS = {}, TV_QUEM = '';
-  function tvRatoNomeDe(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
-  function tvRatoHtml(s) { return '<i></i><b>' + esc(tvRatoNomeDe(s)) + '</b>'; }
-  function tvRato(s) {
+  // O OLHO DE CADA UM (Fila 145, aprovada 08/12 noite — work/esbocos/camera-construindo, v2 + v3.1; antes o ponteiro redondo de 04/12):
+  // cada sessão na tela é um OLHO, na cor dos olhos do aro do Argus (o contorno prata-azulado, a íris de luz), com o nome ao lado. Os três
+  // jeitos dele são UM elemento só, que se transforma na curva do app: OLHANDO = o olho (a íris olha para onde ele vai e o que lê; ele
+  // pisca) · TOCANDO = a SETA do navegador, a ponta no ponto exato, a onda no toque, e volta a ser olho · ESCREVENDO = a barrinha I,
+  // firme, andando com as letras. Nasce na 1ª ação e FICA enquanto a sala vive — parado, mais apagado (dono 04/12 01:43). Ele mora no
+  // CÔMODO de cada sessão (comodos.js): anda lá dentro, e por isso aparece no cômodo, na câmera (o cômodo em miniatura) e na tela do
+  // dono quando ele entra (a visita). "Reduzir movimento" = troca de jeito e de lugar sem animar.
+  var TV_OLHOS = {}, TV_QUEM = '';
+  function tvOlhoNome(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
+  var TV_SETA = '<svg class="st" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z"/></svg>';   // a seta do navegador: a ponta em (2,2)
+  function tvOlho(s) {
     s = s || TV_QUEM;
-    var r = TV_RATOS[s];
+    var r = TV_OLHOS[s];
     if (!r) {
-      r = TV_RATOS[s] = document.createElement('div'); r.className = 'tvRato on' + (s === 'ARGUS' ? ' argus' : ''); r.setAttribute('aria-hidden', 'true'); r.innerHTML = tvRatoHtml(s);
-      r.style.transform = 'translate(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px)'; document.body.appendChild(r);
+      r = TV_OLHOS[s] = document.createElement('div'); r.className = 'tvOlho on'; r.setAttribute('aria-hidden', 'true');
+      r.innerHTML = '<span class="w"></span><span class="o"></span><span class="ib"></span>' + TV_SETA + '<em>' + esc(tvOlhoNome(s)) + '</em>';
+      r._x = innerWidth / 2; r._y = innerHeight / 2; r.style.transform = 'translate(' + r._x + 'px,' + r._y + 'px)'; document.body.appendChild(r);
       void r.offsetWidth;   // nasce no meio JÁ desenhado: o primeiro caminho anda daqui (sem isto, o 1º movimento saltava direto ao botão)
     }
     return r;
   }
-  function tvRatoVai(x, y, s) { var r = tvRato(s); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900); r.classList.toggle('esq', x > innerWidth - 96); /* a etiqueta passa para a esquerda perto da borda (L4: cabe) */ r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; return tvPausa(REDUCED ? 0 : 460); }
-  function tvRatoToque() { var r = tvRato(); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(REDUCED ? 0 : 200); }
-  function tvRatoSai() { Object.keys(TV_RATOS).forEach(function (s) { TV_RATOS[s].remove(); }); TV_RATOS = {}; }   // a sala terminou: cada um sai da tela
-  function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, REDUCED ? 0 : ms); }); }
+  // o jeito: '' = o olho · 'seta' = tocando · 'texto' = a barrinha I. A troca leva o tempo da curva (só quando muda)
+  function tvOlhoJeito(j, s) {
+    var r = tvOlho(s), era = r.classList.contains('seta') ? 'seta' : r.classList.contains('texto') ? 'texto' : '';
+    if (era === j) return Promise.resolve(r);
+    r.classList.remove('seta', 'texto'); if (j) r.classList.add(j);
+    return tvPausa(300).then(function () { return r; });
+  }
+  // anda até (x, y) — o centro do olho, a ponta da seta ou o meio da barrinha: o mesmo ponto. A íris olha para onde ele vai. Perto da
+  // borda o nome passa para a esquerda (L4: cabe — a medida é a do nome de verdade, não um número fixo)
+  function tvOlhoVai(x, y, s, ms) {
+    var r = tvOlho(s), dx = x - r._x, dy = y - r._y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    r.style.setProperty('--ix', (3 * dx / d).toFixed(1) + 'px'); r.style.setProperty('--iy', (2 * dy / d).toFixed(1) + 'px');
+    r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 900);
+    r.classList.toggle('esq', x + 24 + r.querySelector('em').offsetWidth > innerWidth - 8);
+    r._x = x; r._y = y; r.style.transitionDuration = REDUCED ? '' : (ms || 460) + 'ms';
+    r.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    return tvPausa(ms || 460);
+  }
+  function tvOlhoPisca(s) { var r = tvOlho(s); r.classList.remove('pisca'); void r.offsetWidth; r.classList.add('pisca'); return tvPausa(240).then(function () { r.classList.remove('pisca'); }); }
+  function tvOlhoOnda(s) { var r = tvOlho(s); r.classList.remove('toque'); void r.offsetWidth; r.classList.add('toque'); return tvPausa(200); }
+  // TOCAR (um lugar só para a aba, o toca e tudo o que é dedo): o olho anda até o alvo, vira a SETA com a ponta no centro dele, faz a
+  // onda, SÓ ENTÃO toca, e volta a ser olho (dono 07/12 00:46: "parece que o seu botão vai direto")
+  function tvOlhoToca(e) {
+    e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
+    return tvOlhoVai(x, y).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
+      .then(function () { e.click(); return tvOlhoJeito(''); });
+  }
+  // LER (a coleta): o olho passa pelo título e pelas peças à vista, de cima para baixo, a íris acompanhando, e pisca no fim
+  function tvOlhoLe() {
+    var vis = function (e) { var q = e.getBoundingClientRect(); return q.width > 40 && q.height > 0 && q.top >= 0 && q.bottom <= innerHeight; };
+    var v = document.getElementById('v-' + S.view), L = v ? [].filter.call(v.querySelectorAll('h1, .lbl, button, .nvL'), vis).slice(0, 4) : [];
+    var vai = Promise.resolve();
+    L.forEach(function (e) { vai = vai.then(function () { var q = e.getBoundingClientRect(); return tvOlhoVai(q.left + Math.min(q.width / 2, 120), q.top + q.height / 2, null, 380); }); });
+    return vai.then(function () { return tvOlhoPisca(); });
+  }
+  // ESCREVER: a barrinha I no campo, firme (o dono: não pisca), andando com as letras — cada letra entra como o dedo a escreveria
+  function tvOlhoEscreve(e, txt) {
+    var q = e.getBoundingClientRect(), cs = getComputedStyle(e), pl = parseFloat(cs.paddingLeft) || 0, y = q.top + q.height / 2;
+    var cv = tvOlhoEscreve.cv || (tvOlhoEscreve.cv = document.createElement('canvas').getContext('2d')); cv.font = cs.font;
+    var ate = function (t) { return Math.min(q.right - pl, q.left + pl + cv.measureText(t).width); };
+    e.focus(); e.value = '';
+    return tvOlhoVai(ate(''), y).then(function () { return tvOlhoJeito('texto'); }).then(function () {
+      var passo = Math.max(1, Math.ceil(txt.length / 24)), i = 0, vai = Promise.resolve();   // texto longo: em pedaços (no máximo ~24 passos)
+      while (i < txt.length) { (function (j) { vai = vai.then(function () { e.value = txt.slice(0, j); e.dispatchEvent(new Event('input', { bubbles: true })); return tvOlhoVai(ate(e.value), y, null, 60); }); })(i = Math.min(txt.length, i + passo)); }
+      return vai;
+    }).then(function () {
+      if (e.value !== txt) { e.value = txt; e.dispatchEvent(new Event('input', { bubbles: true })); }   // sem nada para escrever: o campo fica vazio, como pedido
+      e.dispatchEvent(new Event('change', { bubbles: true })); return tvPausa(300);
+    }).then(function () { return tvOlhoJeito(''); });
+  }
   var TV_FAZ = {
-    // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
-    // seu botão vai direto") — o mesmo caminho do toca
+    // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
     aba: function (o) {
       if (typeof o.n !== 'number') throw new Error('falta n');
       var e = document.querySelectorAll('#mainnav .mn')[o.n]; if (!e) throw new Error('aba não existe');
-      var q = e.getBoundingClientRect();
-      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
+      return tvOlhoToca(e);
     },
-    view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); },
+    view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); return tvOlhoPisca(); },
     toca: function (o) {
       // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
       tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
       if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"');
-      var e = achados[k]; e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect();
-      return tvRatoVai(q.left + q.width / 2, q.top + q.height / 2).then(tvRatoToque).then(function () { e.click(); });
+      return tvOlhoToca(achados[k]);
     },
-    rola: function (o) { // o arrasto: o dedo desce ou sobe no meio da tela, e a tela rola junto
+    rola: function (o) { // o arrasto é dedo: a seta desce ou sobe no meio da tela, e a tela rola junto
       var y = +o.y || 0, sobe = y > scrollY, x = innerWidth / 2;
-      return tvRatoVai(x, innerHeight * (sobe ? 0.7 : 0.3)).then(function () {
-        window.scrollTo({ top: y, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvRatoVai(x, innerHeight * (sobe ? 0.3 : 0.7));
-      });
+      return tvOlhoVai(x, innerHeight * (sobe ? 0.7 : 0.3)).then(function () { return tvOlhoJeito('seta'); }).then(function () {
+        window.scrollTo({ top: y, left: 0, behavior: REDUCED ? 'instant' : 'smooth' }); return tvOlhoVai(x, innerHeight * (sobe ? 0.3 : 0.7));
+      }).then(function () { return tvOlhoJeito(''); });
     },
     digita: function (o) {
-      var c = String(o.campo || ''), e = [].slice.call(document.querySelectorAll('input,textarea')).find(function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
-      if (!e) throw new Error('não achei o campo'); e.focus(); e.value = String(o.texto || ''); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
+      // o campo À VISTA com esse nome (a mesma busca mora em telas escondidas também: escrever nela não escreve em nada que se vê)
+      var c = String(o.campo || ''), L = [].filter.call(document.querySelectorAll('input,textarea'), function (x) { return x.name === c || x.placeholder === c || x.getAttribute('aria-label') === c || x.id === c; });
+      var e = L.filter(function (x) { return x.getClientRects().length; })[0] || L[0];
+      if (!e) throw new Error('não achei o campo');
+      return tvOlhoEscreve(e, String(o.texto || ''));
     },
     espera: function (o) { return new Promise(function (r) { setTimeout(r, Math.min(10000, Math.max(0, +o.ms || 0))); }); },
-    coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; },
-    // a foto da tela: o plugin nativo LfFoto (android-extra/LfFotoPlugin.java, PixelCopy, JPEG < 400 KB) → Storage de teste
-    // salas/{código}/fotos/{n}.jpg (a regra só aceita o aparelho dono da sala, viva, image/jpeg); a resposta leva o caminho
+    coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return tvOlhoLe().then(function () { return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; }); },
+    // O DIAGNÓSTICO (o gravador de bordo, parte 2 — dono 08/12: "a ferramenta da Stella → Argus + sessões"): o pacote dos últimos
+    // minutos do gravador (src/nucleo/relatorio.js: erros com a pilha, travadas, rede sem chaves, sincronização, o caminho, o
+    // aparelho), já limpo (a privacidade da parte 1). Cumprida no CÔMODO de quem pediu, como as ordens de tela: o pacote é o do
+    // gravador de lá — nunca o da casa do dono nem o de outra sessão. O mesmo texto que o erro grave leva sozinho (relatorios/)
+    diagnostico: function () { return { diagnostico: relPacote() }; },
+    // a FOTO (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): a do CÔMODO da sessão, tirada por ele mesmo (comodos.js,
+    // cmdRetrata) — a tela do senhor nem fica sabendo. {aparelho: true} = a do aparelho (o plugin nativo LfFoto, android-extra/
+    // LfFotoPlugin.java, PixelCopy): o que o senhor vê, só com ele no cômodo da sessão (a visita) — a conferência de que as duas batem.
+    // As duas → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
     foto: function (o) {
-      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
-      if (!F || !F.tela) throw new Error('foto ainda não: precisa do APK novo do Teste');
+      var p;
+      if (o.aparelho) {
+        if (cmdVisita() !== o.sessao) throw new Error('a foto do aparelho é a do que o senhor vê: só com ele no seu cômodo (chama)');
+        var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
+        if (!F || !F.tela) throw new Error('foto do aparelho ainda não: precisa do APK novo do Teste');
+        p = F.tela();
+      } else p = cmdFoto(o.sessao);
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.id || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
-      return F.tela().then(function (r) {
+      return p.then(function (r) {
         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
         // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
         // (o mesmo jeito do Argus no PC, work/stella/robos/argus/motor/aovivo.py, já provado na nuvem de teste)
@@ -209,13 +271,25 @@
         }).then(relResposta).then(function () { return { foto: cam }; });
       });
     },
-    fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; } // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
+    fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
+    // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
+    // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
+    chama: function (o) { var t = String(o.tela || '').slice(0, 40); if (!t) throw new Error('falta tela'); cmdChama(o.sessao, t, String(o.nome || '').slice(0, 40)); },
+    // O PONTO (dono 09/12 00:0x: "DESFAZER e REFAZER quantas vezes for necessário"): ponto = marca os dados antes do teste · desfaz =
+    // volta a eles · refaz = repete o que foi feito desde o ponto (comodos.js, cmdPonto: o que entra e por que não briga com a nuvem)
+    ponto: function (o) { return cmdPonto(o.sessao, 'ponto'); },
+    desfaz: function (o) { return cmdPonto(o.sessao, 'desfaz'); },
+    refaz: function (o) { return cmdPonto(o.sessao, 'refaz'); }
   };
+  // AS ORDENS VÃO PARA O CÔMODO DE QUEM MANDOU (Fila 144): a tela do dono só muda pelo dedo dele. Ficam aqui só as que não mexem em
+  // tela nenhuma: espera, fim, chama, o ponto (os dados são um só: quem guarda é a casa) e a foto (a casa a leva à nuvem)
+  var TV_NA_CASA = { espera: 1, fim: 1, chama: 1, foto: 1, ponto: 1, desfaz: 1, refaz: 1 };
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
+    if (f && cmdLiga() && !TV_NA_CASA[o.faz]) return cmdFaz(o).catch(function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200), tela: cmdTela(o.sessao), ms: Date.now() - t0 }; });
     if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
-    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
+    return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
       .then(function (res) { return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });
   }
@@ -240,9 +314,8 @@
       if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
       // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
-      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'reuniao' || S.view === 'inicio') render(); }
-      if (TV.sessoes && TV.sessoes.length && (S.view === 'reuniao' || S.view === 'reucam') && typeof reuVe === 'function') tvLeAqui(cod);
-      else vsFecha();   // ninguém olhando: o vídeo fecha (o PC para de filmar)
+      if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
+      cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo
       if (est === 'esperando') return;
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
@@ -256,8 +329,7 @@
           vai = vai.then(function () {
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
             var feitas = Object.keys(tvLido).length;
-            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvTela() });
-            TV_QUEM = o.sessao;   // o mouse e o balão dizem QUEM está mexendo
+            tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: cmdTela(o.sessao) });
             return tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.id] = 1; res.id = o.id;
               return tvResponde(res).then(function () {
@@ -273,78 +345,16 @@
       if (cod === TV.codigo && e && e.recusa && e.recusa.codigo === 403) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); }
     }).then(function () { tvOcupado = false; });
   }
-  // as câmeras: o documento "aqui" de cada um; a foto só é baixada quando mudou (em) — com o login do dono (a imagem precisa dele)
-  // As fotos são DA SALA (ESBOCO 06/12 19:15: a câmera mostrava a foto da mesa anterior como se fosse ao vivo): guardadas pelo código;
-  // sala nova = todas as velhas saem (e a memória delas é solta). Quem está na mesa sem o documento "aqui" fica com a câmera apagada.
-  var TV_FOTOS = { cod: '', por: {} };
-  function tvFotosDa(cod) {
-    if (TV_FOTOS.cod !== cod) {
-      Object.keys(TV_FOTOS.por).forEach(function (s) { if (TV_FOTOS.por[s].url) URL.revokeObjectURL(TV_FOTOS.por[s].url); });
-      TV_FOTOS = { cod: cod, por: {} };
-    }
-    return TV_FOTOS.por;
-  }
-  function tvLeAqui(cod) {
-    tvPede('GET', TV_DOC() + '/salas/' + cod + '/aqui?pageSize=20').then(function (j) {
-      if (cod !== TV.codigo) return;
-      var FOTOS = tvFotosDa(cod), com = {};
-      vsGarante(cod, ((j && j.documents) || []).map(function (x) { return x.name.split('/').pop(); }).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }));
-      ((j && j.documents) || []).forEach(function (x) {
-        var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); });
-        var ses = x.name.split('/').pop(); if (TV_SESSOES.indexOf(ses) < 0) return;
-        com[ses] = true;
-        var v = { faz: o.faz || 'na mesa', tela: o.tela || '', ponteiro: { x: +o.x || 50, y: +o.y || 50 } }, ja = FOTOS[ses];
-        if (ja && ja.em === o.em) { v.foto = ja.url; return reuVe(ses, v); }
-        if (!o.foto || o.foto !== 'salas/' + cod + '/aqui/' + ses + '.jpg') return reuVe(ses, v);
-        relConta().then(function (c) {
-          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(o.foto) + '?alt=media', { headers: { Authorization: 'Firebase ' + c.tok } });
-        }).then(function (r) { if (!r.ok) throw new Error('foto'); return r.blob(); }).then(function (b) {
-          if (cod !== TV.codigo) return;   // a sala trocou enquanto a foto vinha: ela é da sala velha
-          if (ja && ja.url) URL.revokeObjectURL(ja.url);
-          FOTOS[ses] = { em: o.em, url: URL.createObjectURL(b) }; v.foto = FOTOS[ses].url; reuVe(ses, v);
-        }).catch(function () { reuVe(ses, v); });
-      });
-      // na mesa, mas sem o "aqui" nesta sala: câmera apagada (nunca a foto de antes)
-      (TV.sessoes || []).forEach(function (ses) {
-        if (com[ses]) return;
-        if (FOTOS[ses]) { URL.revokeObjectURL(FOTOS[ses].url); delete FOTOS[ses]; }
-        reuVe(ses, { faz: 'na mesa' });
-      });
-    }).catch(function () {});
-  }
   function tvAnda() { if (!tvVez) tvVez = setInterval(tvRonda, 2000); }
-  // A CONVERSA DO LABORATÓRIO, refeita do zero (dono 04/12 02:01: "refazer esse chat, tá muito bugado"). UM componente, DOIS estados:
-  //   FECHADA: só o botão redondo no canto (a bolinha avisa mensagem nova); a tela fica livre — nada tampa, a navegação é normal.
-  //   ABERTA: um painel de baixo com a conversa TODA e a caixa dentro dele: abre sempre na última mensagem, recebe ao vivo e desce
-  //   sozinho, sobe com o teclado (visualViewport); abre uma vez só (é o mesmo painel). Fechar: o ⌄ do painel, Esc ou tocar fora.
-  // As mensagens: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das sessões)
-  // a cada ronda e desenha a partir da lista da nuvem — uma fonte só, nada de cópia local que se perde.
+  // AS MENSAGENS DA SALA: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das
+  // sessões) a cada ronda — uma fonte só, nada de cópia local que se perde. Quem as mostra é o chat único (src/nucleo/chat-unico.js).
   var TV_MSG = [];
-  // a conversa da MESA é o componente único (src/nucleo/conversa.js): aqui só o que é dela — com quem fala e para onde vai
-  var TV_CV = null;
-  function tvConversa() {
-    if (TV.estado !== 'testando') { if (TV_CV) { TV_CV.remove(); TV_CV = null; } return; }
-    if (!TV_CV) TV_CV = cvCria({ id: 'tvConversa', ph: 'Fale com o Claude', vazio: 'Escreva para o Claude: ele lê enquanto está na sala.',
-      quem: function (m) { return m.de === 'dono' ? '' : tvRatoNomeDe(m.sessao); },
-      rosto: function (m) { return m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
-      fala: function (m) { return typeof reuFala === 'function' && reuFala(m ? m.sessao : null, m && m.texto); },   // a resposta no balão da câmera de quem falou
-      nomes: function () { return ['Claude', 'Argus', 'Esboço'].concat(TV_SESSOES); },
-      envia: function (t) {
-        var m = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }; TV_MSG.push(m); tvLista();
-        tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
-          .then(function () { delete m.indo; tvLista(); }, function () { delete m.indo; m.erro = 1; tvLista(); });
-      } });
-    if (typeof reuPip === 'function') reuPip();   // a Reunião é o único lugar que decide a doca (a conversa pode nascer depois do último desenho)
-    tvLista();
-  }
-  function tvAbreConversa(sim) { if (TV_CV) TV_CV.abre(sim); }
-  function tvLista() { if (TV_CV) TV_CV.desenha(TV_MSG); }
   function tvLeMensagens(cod) { // a lista inteira da nuvem é a verdade (as do dono e as de todas as sessões, por hora)
     return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=300&orderBy=em').then(function (j) {
       var L = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; });
       var indo = TV_MSG.filter(function (m) { return m.indo || m.erro; }).filter(function (m) { return !L.some(function (x) { return x.de === m.de && x.em === m.em; }); });
       var novo = L.concat(indo);
-      if (novo.length !== TV_MSG.length || JSON.stringify(novo.map(function (m) { return m.em + m.texto; })) !== JSON.stringify(TV_MSG.map(function (m) { return m.em + m.texto; }))) { TV_MSG = novo; tvLista(); }
+      if (novo.length !== TV_MSG.length || JSON.stringify(novo.map(function (m) { return m.em + m.texto; })) !== JSON.stringify(TV_MSG.map(function (m) { return m.em + m.texto; }))) { TV_MSG = novo; chatDesenha(); }
     }).catch(function () {});
   }
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
@@ -380,31 +390,8 @@
     ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado')) tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
     // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
-    // A CÂMERA DE CADA UM NA REUNIÃO (Mesa parte 3, contrato em work/esbocos/mesa-compartilhada/CAMERA.md): o aparelho de uma sessão
-    // (o do Argus, as mãos) publica ONDE ESTÁ — a tela, o que faz, o ponteiro (x, y em % da tela) e a foto — num documento SÓ DELE,
-    // salas/{código}/aqui/{SESSÃO}, sobrescrito a cada vez (nada se acumula); a foto em salas/{código}/aqui/{SESSÃO}.jpg (≤ 200 KB).
-    function tvAqui(o) {
-      var ses = S.nuvem.equipe, cod = TV.codigo;
-      if (!ses || !cod || TV_SESSOES.indexOf(ses) < 0) return Promise.reject(new Error('fora da mesa'));
-      var x = Math.max(0, Math.min(100, +o.x || 50)), y = Math.max(0, Math.min(100, +o.y || 50)), cam = 'salas/' + cod + '/aqui/' + ses;
-      return nvToken().then(function (tok) {
-        var foto = !o.jpg ? Promise.resolve('') : (function () {
-          var bin = atob(String(o.jpg)), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-          if (u.length > 200 * 1024) return Promise.reject(new Error('foto grande demais'));
-          var f = 'lfaqui' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam + '.jpg', contentType: 'image/jpeg' }) +
-            '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
-          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam + '.jpg'), {
-            method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + tok }, body: corpo })
-            .then(relResposta).then(function () { return cam + '.jpg'; });
-        })();
-        return foto.then(function (f) {
-          var campos = { sessao: ses, tela: String(tvTela()).slice(0, 80), faz: String(o.faz || '').slice(0, 80), x: x, y: y, foto: f, em: Date.now() };
-          return fetch(TV_URL + TV_DOC() + '/' + cam, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ fields: tvCampos(campos) }) }).then(relResposta);
-        });
-      });
-    }
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
-    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); }, aqui: tvAqui,
+    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); },
       sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
@@ -415,5 +402,5 @@
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
     };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); tvLista(); }; window.__tvAbre = tvAbreConversa; window.__tvRato = tvRatoVai; window.__tvAnda = tvAnda; } // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); } }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });

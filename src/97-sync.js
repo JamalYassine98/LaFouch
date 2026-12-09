@@ -249,7 +249,7 @@
     }, Promise.resolve());
   }
   function syncCiclo() {
-    if (!S.syncOn) return Promise.resolve();
+    if (!S.syncOn || CANAL.comodo) return Promise.resolve();   // o cômodo de uma sessão mostra a sincronização como ela está, mas não sincroniza
     if (syncBusy) return syncP; // já tem um ciclo rodando: quem pediu espera esse terminar
     if (!S.nuvem || !S.nuvem.rt || navigator.onLine === false) {
       SYNC_INFO.estado = 'sem';

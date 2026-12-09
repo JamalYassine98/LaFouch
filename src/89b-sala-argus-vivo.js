@@ -17,7 +17,7 @@
     return null;
   }
   function fsMapa(f) { var o = {}; Object.keys(f || {}).forEach(function (k) { o[k] = fsV(f[k]); }); return o; }
-  function saAberta() { return S.view === 'argus' || S.view === 'argcam' || S.view === 'argfotos'; }
+  function saAberta() { return S.view === 'argus' || S.view === 'argcam' || S.view === 'argfotos' || S.view === 'argpend'; }
   // a frente que a sala mostra: a que está rodando agora; se nenhuma roda, a última que terminou
   function saEscolhe() {
     var L = SA_FRENTES.map(function (k) { return SA_VIVO.docs[k]; }).filter(Boolean);
@@ -26,6 +26,13 @@
   }
   function saLe() {
     if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return Promise.resolve();
+    if (Date.now() - (SA_VIVO.tPC || 0) > 30000) {   // o que cada olho faz no PC (o olho–PC, aprovado 08/12): o PC conta em stellaMaquinas/pc
+      SA_VIVO.tPC = Date.now();
+      nvApi('GET', 'stellaMaquinas/pc').then(function (j) {
+        var o = (fsMapa(j.fields) || {}).olhos || {}, antes = JSON.stringify(S.olhosPC || {});
+        S.olhosPC = o; if (JSON.stringify(o) !== antes) { cmdSegue(); if (saAberta()) render(); }   // a obra de quem implementa abre/anda/fecha o cômodo dela
+      }, function () {});
+    }
     return Promise.all(SA_FRENTES.map(function (k) {
       return nvApi('GET', 'stellaArgus/' + k).then(function (j) { SA_VIVO.docs[k] = fsMapa(j.fields); }, function (e) { if (e && e.status === 404) delete SA_VIVO.docs[k]; else throw e; });
     })).then(function () {
@@ -49,6 +56,9 @@
       if (saAberta()) render();
     }).catch(function () {});
   }
+  // fotos dos esboços e provas (só com #test, como o __reuEsboco): a rodada e as fotos de cada olho vêm do roteiro, não da nuvem
+  if (/#test/.test(location.hash)) window.__olhosPC = function (o) { S.olhosPC = o; cmdSegue(); render(); };   // o andamento do PC, nas fotos e provas
+  if (/#test/.test(location.hash)) window.__saEsboco = function (r, fotos) { S.argusRodada = r; Object.keys(fotos || {}).forEach(function (k) { SA_VIVO.fotos[k] = { k: 'esboco', url: fotos[k] }; }); render(); };
   function saFotos(r) {
     if (!r) return;
     var v = r.rodada + ':' + r.feitas + ':' + r.avisos;
@@ -60,7 +70,7 @@
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
-  ['argus', 'argcam', 'argfotos'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
+  ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
   function saSemRodada() {
     if (!CANAL_NUVEM_TESTE) return 'o ao vivo do Argus é só do LaFouch Teste';

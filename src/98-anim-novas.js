@@ -469,12 +469,19 @@
     }
 
     // j. troca de tema em círculo: saiu com o app só escuro (dono 02/12)
-    // ---------- k. aviso de pedido novo desce do topo ----------
-    window.lfAvisoTopo = function (titulo, sub, acao) {
+    // ---------- k. o aviso que desce do topo (o pedido novo; a fala de quem não está na tela — o chat único, 08/12) ----------
+    // o = { rosto: a foto de quem fala (no lugar do ícone), tempo: ms à vista (4,5 s), semVer: sem o "Ver" (o cartão inteiro abre),
+    //       verbo: o texto do botão (o chamado de uma sessão: "Ir ›"), fica: até o senhor tocar (o chamado não se perde) }.
+    // Vários ao mesmo tempo EMPILHAM (chamou vários: cada um a sua), um embaixo do outro.
+    window.lfAvisoTopo = function (titulo, sub, acao, o) {
+      o = o || {};
       var t = document.createElement('div');
-      t.className = 'lfTopo';
+      t.className = 'lfTopo' + (o.rosto ? ' fala' : '');
       t.setAttribute('role', 'status');
-      t.innerHTML = '<span class="ic">' + (typeof lfaSvg === 'function' ? lfaSvg('cart') : '') + '</span><span class="tx"><b>' + esc(titulo) + '</b><small>' + esc(sub || '') + '</small></span>' + (acao ? '<button type="button">Ver</button>' : '');
+      t.innerHTML = (o.rosto ? '<img class="ic" alt="" src="' + esc(o.rosto) + '">' : '<span class="ic">' + (typeof lfaSvg === 'function' ? lfaSvg('cart') : '') + '</span>') +
+        '<span class="tx"><b>' + esc(titulo) + '</b><small>' + esc(sub || '') + '</small></span>' + (acao && !o.semVer ? '<button type="button">' + esc(o.verbo || 'Ver') + '</button>' : '');
+      var acima = [].slice.call(document.querySelectorAll('.lfTopo:not(.sai)')).reduce(function (h, x) { return h + x.offsetHeight + 8; }, 0);
+      if (acima) t.style.top = 'calc(env(safe-area-inset-top,0px) + 10px + ' + acima + 'px)';
       document.body.appendChild(t);
       var fecha = function () {
         t.classList.add('sai');
@@ -484,7 +491,7 @@
         fecha();
         if (acao) acao();
       });
-      setTimeout(fecha, 4500);
+      if (!o.fica) setTimeout(fecha, o.tempo || 4500);
       vibrar(15);
     };
 

@@ -16,7 +16,8 @@
     return JSON.stringify({ app: 'lafouch', v: 1, ts: Date.now(), d: d });
   }
   // Restaura os dados a partir do texto do backup. Devolve '' se deu certo, ou a mensagem de erro.
-  function restaurarDados(txt) {
+  // exato = as fotos ficam EXATAMENTE as da cópia (o ponto da mesa e os cômodos, src/nucleo/comodos.js); sem ele, as deste aparelho ficam
+  function restaurarDados(txt, exato) {
     var o;
     try {
       o = JSON.parse(txt);
@@ -35,7 +36,8 @@
       PERSIST.forEach(function (k) {
         if (o.d[k] !== undefined && SEM_BACKUP.indexOf(k) < 0) S[k] = o.d[k];
       });
-      if (o.d.fotos && typeof o.d.fotos === 'object') {
+      if (exato) S.fotos = o.d.fotos && typeof o.d.fotos === 'object' ? o.d.fotos : {};
+      else if (o.d.fotos && typeof o.d.fotos === 'object') {
         /* o backup não apaga as fotos que já estão neste aparelho: elas só saem se o modelo não existir mais */
         var refs = {},
           nf = {},

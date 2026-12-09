@@ -1,11 +1,11 @@
   // ===== A CONVERSA — UM COMPONENTE SÓ (dono 03/12 08:40: "uma caixa de conversa única"; 05/12 17:19: "é o mesmo chat") =====
-  // O mesmo desenho e o mesmo jeito para toda conversa do app: a da MESA (o laboratório: o dono e as sessões) e a do ESCRITÓRIO de
-  // cada robô (hoje o Argus). Muda só com quem se fala (o título, o "Fale com …" e para onde vai a mensagem). Dois estados:
-  //   FECHADA: o botão redondo no canto (a bolinha avisa resposta nova) — ou, "presa" (doca), só a caixa embaixo, sempre à vista;
-  //   ABERTA: o painel de baixo com a conversa inteira e a caixa; abre na última mensagem, sobe com o teclado, fecha no ⌄, Esc ou fora.
+  // O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar): UMA conversa para o app inteiro (src/nucleo/chat-unico.js diz com
+  // quem se fala e para onde vai). Dois estados — sai o botão redondo ("na janela de conversas eu já falo com o robô"):
+  //   FECHADA: a BARRA presa embaixo em todas as telas (a tela reserva o lugar dela: nunca cobre um botão);
+  //   ABERTA: a janela "Conversas" com a caixa DENTRO dela (uma peça só); abre na última mensagem, sobe com o teclado, fecha no ⌄, Esc ou fora.
   // A caixa: o ÍCONE DE CONVERSAS no começo (um toque abre a janela "Conversas": hoje inteira + as anteriores ⌄; puxar a caixa para
   // cima também abre — aprovado 03/12 09:09, opção A), o campo "Fale com …" com o MICROFONE dentro e o enviar redondo ao lado.
-  // PRESA (doca): a sua mensagem fica logo acima da caixa até alguém responder; a resposta aparece em BALÃO no lugar de quem falou
+  // FECHADA: a sua mensagem fica logo acima da caixa até alguém responder; a resposta aparece em BALÃO no lugar de quem falou
   // (o.fala(m) devolve true quando a tela tem esse lugar: a câmera na Reunião, o robô na Stella) — senão, acima da caixa, com o nome.
   // Padrão de TODAS as conversas (dono 05/12 22:21–22:28: "padronizar o chat da Stella com o chat flutuante").
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
@@ -20,20 +20,18 @@
     var c = document.getElementById(o.id);
     if (c && c._cv) return c._cv;
     c = document.createElement('div'); c.id = o.id; c.className = 'cvz';
-    c.innerHTML = '<button type="button" class="tvBola" aria-label="Abrir as conversas">' + CV_ICO('M4 5h16v11H9l-5 4z') + '</button>' +
-      '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
+    c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
       '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
       '<div class="cvUlt" aria-live="polite"></div>' +
       '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
       '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
       '<button type="button" class="cvMic" aria-label="Falar em vez de escrever">' + CV_ICO(CV_MIC) + '</button></span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
-    var api = { el: c, msgs: [], vistas: 0 };
+    var api = { el: c, msgs: [] };
     var inp = c.querySelector('input');
     api.abre = function (sim) {
       c.classList.toggle('aberta', !!sim); document.documentElement.classList.toggle('tvTrava', !!sim);
-      if (sim) { api.vistas = api.msgs.length; api.desenha(); api.teclado(); } else inp.blur();
-      api.bolinha();
+      if (sim) { api.desenha(); api.teclado(); } else inp.blur();
     };
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
       if (!window.visualViewport) return;
@@ -60,19 +58,22 @@
       var L = c.querySelector('.tvLista'), hoje = cvDia(), dias = {}, ordem = [];
       api.msgs.forEach(function (m) { var d = cvDia(m.em); if (!dias[d]) { dias[d] = []; ordem.push(d); } dias[d].push(m); });
       var ant = ordem.filter(function (d) { return d !== hoje; }).reverse();
-      L.innerHTML = !api.msgs.length ? '<p class="tvVazio">' + esc(o.vazio) + '</p>' :
+      var h = !api.msgs.length ? '<p class="tvVazio">' + esc(o.vazio) + '</p>' :
         (dias[hoje] ? '<div class="lbl">Hoje</div>' + dias[hoje].map(fala).join('') : '') +
         (ant.length ? '<div class="lbl">Antes</div>' + ant.map(function (d) {
           var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = (ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]).texto;
           return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
         }).join('') : '');
-      L.scrollTop = L.scrollHeight;   // sempre na última mensagem
-      if (c.classList.contains('aberta')) api.vistas = api.msgs.length;
-      api.ultima(); api.bolinha();
+      if (L.innerHTML !== h) { L.innerHTML = h; L.scrollTop = L.scrollHeight; }   // desenha só o que mudou (a tela parada não muda), sempre na última
+      api.ultima();
     };
     // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
     api.ultima = function () {
       var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
+      if (c.classList.contains('aberta')) {   // a janela aberta: a resposta entra direto na conversa (sem balão nem aviso)
+        var z = M[i]; if (z && z.de !== 'dono' && !z.pensando && api.respostaNova) api.respostaNova(z);
+        if (u.innerHTML) u.innerHTML = ''; return;
+      }
       while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
       var m = M[i], h = '';
       if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
@@ -81,12 +82,10 @@
         if (!(o.fala && o.fala(m))) h = fala(m);
         if (api.respostaNova) api.respostaNova(m);
       }
-      u.innerHTML = h;
+      if (u.innerHTML !== h) u.innerHTML = h;
     };
-    api.bolinha = function () { c.querySelector('.tvBola').classList.toggle('nova', api.msgs.slice(api.vistas).some(function (m) { return m.de !== 'dono'; })); };
-    api.doca = function (sim) { c.classList.toggle('doca', !!sim); };   // presa embaixo (só a caixa) ou o botão redondo
     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
-    c.querySelector('.tvBola').onclick = c.querySelector('.cvHist').onclick = function () { api.abre(true); };
+    c.querySelector('.cvHist').onclick = function () { api.abre(true); };
     c.addEventListener('click', function (e) {   // o Copiar de cada bloco (um ouvinte só para a conversa inteira)
       var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
       e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
