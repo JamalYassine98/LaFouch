@@ -1,0 +1,14 @@
+{
+ "id": "nuvem-1209-005935",
+ "papel": "NUVEM",
+ "quem": "NUVEM",
+ "commit": "250708430b2cf1a2aede92329e697f1cbfb7b74e",
+ "ramo": "pc/nuvem/nuvem-1209-005935",
+ "pedido_em": "2026-12-09 00:59:35",
+ "comeco": "2026-12-08 22:05:07",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 24.78,
+ "gasto_hoje_usd": 0.41
+}
