@@ -236,6 +236,17 @@
  ],
  "3. Ajustes (Hoje 2, o senhor puxado × Proposta 4, a visita: o que o cômodo mostra)": [
   {
+   "peça": "“2”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    368,
+    36,
+    20,
+    20
+   ],
+   "proposta": null
+  },
+  {
    "peça": "“Inventário”",
    "o que": "falta (está no retrato, não está no app)",
    "hoje": [
@@ -289,6 +300,17 @@
     28
    ],
    "proposta": null
+  },
+  {
+   "peça": "“3”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    368,
+    36,
+    20,
+    20
+   ]
   },
   {
    "peça": "ícone",
