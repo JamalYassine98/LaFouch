@@ -1,0 +1,9 @@
+{
+ "id": "nuvem-1209-005935",
+ "papel": "NUVEM",
+ "tarefa": "Você é a NUVEM (no PC). As Filas 144 e 145 (a Reunião nova e os olhos) foram APROVADAS pelo dono 08/12 e o montável está no main (work/esbocos/reuniao-nova). Faça o que work/esbocos/reuniao-nova/NUVEM.md pede — os itens 5 (o campo 'diagnostico', texto ≤ 30000, na regra de salas/{c}/respostas do teste) e 6 (stellaMaquinas/pc aceitar o andamento: tela, nome, passo, de, estado), e confira os itens 1–4 (a ordem 'chama', 'ponto/desfaz/refaz', se precisarem). Pelo caminho de sempre: firestore.rules → tools/regras-teste.py → as regras do TESTE (nunca o oficial), provadas no emulador (as provas da casa/teste que já existem + casos novos para os dois campos). Publique só no TESTE pela automação autorizada. Resumo curto: o que mudou, as provas, o que foi publicado.",
+ "commit": "250708430b2cf1a2aede92329e697f1cbfb7b74e",
+ "quem": "NUVEM",
+ "em": "2026-12-09 00:59:35",
+ "modelo": "sonnet"
+}
