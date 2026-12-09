@@ -1,0 +1,15 @@
+{
+ "id": "app-1209-040538-912",
+ "papel": "APP",
+ "quem": "mesa 401144",
+ "commit": "fa35152e60517907e5a1b00062cea643cfec3693",
+ "ramo": "pc/app/app-1209-040538-912",
+ "pedido_em": "2026-12-09 04:05:38",
+ "comeco": "2026-12-09 04:06:30",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 32.94,
+ "gasto_hoje_usd": 0.0
+}
