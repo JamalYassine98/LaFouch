@@ -1,0 +1,22 @@
+{
+ "id": "app-1209-053657",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "e89393c79dd0d992a6bc8f1f7bdaef9a570c958d",
+ "ramo": "pc/app/app-1209-053657",
+ "pedido_em": "2026-12-09 05:36:57",
+ "comeco": "2026-12-09 05:47:00",
+ "onde": "nuvem",
+ "modelo": "sonnet",
+ "estado": "pronto",
+ "conta": "api",
+ "teto_hoje_usd": 10.0,
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-09 05:48:30",
+ "minutos": 1.4,
+ "resumo": "O conserto da v670 está feito e commitado, mas **nenhuma prova rodou** e eu **não publiquei no Teste**.\n\n**Precisa da sessão ou do dono:** o ambiente negou `pip install playwright --break-system-packages`, então não há Playwright nem Chromium aqui. Sem isso não rodam `tests/run.py`, `prova_comodos`, `prova_olhos` nem `prova_diagnostico`. Sem prova verde não há OK ESBOCO, então não fiz push, não disparei o `publicar-app` e não conferi `version.json = 670`.\n\nPara destravar, é preciso liberar a instalação do Playwright e do Chromium aqui, ou rodar essas provas numa máquina que já os tenha. O commit está no ramo local `app/atualiza-ao-vivo`, em cima da v669 (`origin/app/atualiza-ao-vivo`). O push é sem forçar, e o ramo `pc/app/app-1209-053657` ainda estava na v641.\n\n**O que mudou (commit `4a6f452a6`):**\n- `src/nucleo/teste-ao-vivo.js`: saiu a trava `cmdVisita() !== o.sessao`. A ordem `foto` com `{aparelho:true}` agora fotografa a tela do dono a qualquer hora, sem mexer nela. A foto sem `aparelho` continua sendo o cômodo. Comentário atualizado.\n- `docs/APP-COMO-FUNCIONA.md`: linha da foto corrigida.\n- `www/sw.js` e `docs/novidades.json`: v670, versão 5.77.1. `www/app.js` e `www/version.json` foram regerados com `node build.js`.\n- `work/stella/provas/prova_comodos.py`: o caso antigo (\"foto do aparelho fora da visita é recusada\") virou \"com o dono fora do cômodo a foto passa da porta, só falta o APK, e a tela não muda\". Esse caso ainda não rodou.\n- As provas `prova_comodos`, `prova_olhos` e `prova_diagnostico` não existiam no ramo da v669, só no `main`. Copiei as três de `origin/main` para o commit, e só a `prova_comodos` foi editada. Vale ver se isso conflita ao juntar os ramos.",
+ "voltas": 38,
+ "custo_usd": 0.36679920000000016
+}
