@@ -5,5 +5,6 @@
  "commit": "45fca500e1cc84a418b2f5b20b1e21c4e69467e1",
  "quem": "APP",
  "em": "2026-12-09 05:23:52",
- "modelo": "sonnet"
+ "modelo": "sonnet",
+ "para": true
 }
