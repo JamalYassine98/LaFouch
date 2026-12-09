@@ -182,7 +182,14 @@ def executa(acoes, faz_um):
 
 
 def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
-    sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
+    sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella, importlib
+    # o código novo do cérebro vale na PRÓXIMA resposta, sem religar (09/12: o conserto "menos rígido" chegou ao disco do PC, mas o Argus
+    # seguia respondendo com o módulo de antes — "não sei a causa" à luz que caiu): mudou o arquivo, recarrega
+    try:
+        m = os.path.getmtime(pede_stella.__file__)
+        if getattr(pensa_argus, 'mtime', m) != m: pede_stella = importlib.reload(pede_stella)
+        pensa_argus.mtime = m
+    except OSError: pass
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar)
 
 

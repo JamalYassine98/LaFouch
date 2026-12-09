@@ -33,4 +33,15 @@ try:
     ok('lição nova vale na próxima resposta (sem religar)', 'LIÇÃO-DE-PROVA-123' in pede_stella._ficha('Argus, olha o filtro zebrado'))
     ok('lição que não tem a ver com a mensagem não vai (o cérebro pequeno não se afoga)', 'LIÇÃO-DE-PROVA-123' not in pede_stella._ficha('Argus, abre o Câmbio'))
 finally: open(CAD, 'w', encoding='utf-8').write(orig)
+# 09/12: o código NOVO do cérebro vale na próxima resposta, sem religar (o Argus seguia com o módulo velho depois do conserto)
+import importlib
+_gm, _rl, REC = os.path.getmtime, importlib.reload, []
+_conv = pede_stella.conversa; pede_stella.conversa = lambda *a, **k: {'texto': 'ok'}
+importlib.reload = lambda m: (REC.append(m.__name__), m)[1]
+try:
+    os.path.getmtime = lambda f: 100.0; vigia.pensa_argus('oi', None, [], [])
+    vigia.pensa_argus('oi', None, [], []); sem = list(REC)
+    os.path.getmtime = lambda f: 200.0; vigia.pensa_argus('oi', None, [], [])
+    ok('o arquivo do cérebro mudou → recarrega antes da próxima resposta (e só então)', sem == [] and REC == ['pede_stella'], str(REC))
+finally: os.path.getmtime, importlib.reload = _gm, _rl; pede_stella.conversa = _conv
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

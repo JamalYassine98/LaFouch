@@ -1,6 +1,7 @@
 # PARA QUEM É A MENSAGEM DO DONO NA MESA — a regra ÚNICA da conversa de grupo (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo):
 # usada pelas sessões (tools/mesa.py) e pela Stella/Argus (central/vigia.py) — mora na casa da Stella porque ela roda no PC e na nuvem
 # (onde tools/ não existe: 07/12 04:59 o Argus calou no PC ao buscar a regra em tools/). Prova: work/stella/provas/prova_conversa_grupo.py
+import re
 NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
 OUTROS = {'ARGUS': ('argus',), 'STELLA': ('stella',), 'CLAUDE': ('claude',), 'SEMP': ('semp',), 'TITAN': ('titan',), 'ELIA': ('elia',),
           'LULINET': ('lulinet',), 'LAULINET': ('laulinet',), 'IDEIAS': ('ideias',), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
@@ -40,6 +41,13 @@ def para_quem(m, todas):
     if isinstance(r, dict) and str(r.get('sessao', '')).upper() in set(NOMES) | set(OUTROS): return {str(r['sessao']).upper()}
     ch = chamados(m.get('texto', ''))
     if ch: return claude(ch)
+    # QUEM FALOU COM O DONO (dono 09/12 04:52: "Esboço, eu falei com você e ele respondeu fora de ordem"): depois da última mensagem do
+    # dono, a SESSÃO que se dirigiu a ele ("Senhor, …") é com quem ele está conversando — a mensagem sem nome vai a ela, não ao fio
+    # antigo. O aviso no meio (sem falar com ele: "ESBOCO renascida, na mesa.") continua sem roubar o fio (07/12).
+    ult_dono = max([k for k, x in enumerate(antes) if x.get('de') == 'dono'] or [-1])
+    fala_com = [(x.get('sessao') or '').upper() for x in antes[ult_dono + 1:] if x.get('de') != 'dono'
+                and (x.get('sessao') or '').upper() in NOMES and re.match(r'\s*senhor\b', x.get('texto') or '', re.I)]
+    if fala_com: return {fala_com[-1]}
     def chamou(x):   # quem esta mensagem do dono chamou (arrastando o balão ou pelo nome)
         r = x.get('responde') or {}
         return {str(r['sessao']).upper()} if isinstance(r, dict) and r.get('sessao') else chamados(x.get('texto', ''))

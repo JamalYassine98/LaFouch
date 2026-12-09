@@ -53,4 +53,13 @@ caso('"Abre Ajustes, Argus": o nome no fim chama', Q(M(('dono', 'Esboço, olha')
 caso('"…minhas mensagens claude?" = a sessão que estava falando', Q(M(('dono', 'Esboço, oi'), ('ESBOCO', 'oi'), ('ARGUS', 'Entrei'), ('dono', 'você recebe minhas mensagens claude?'))) == {'ESBOCO'})
 caso('"Titan, …" é de um robô: nenhuma sessão e nem o Argus', Q(M(('dono', 'Titan, como vão as finanças?'))) == {'TITAN'})
 caso('mesa sem ninguém falando ainda: o Argus atende (a recepção)', Q(M(('dono', 'Oi'))) == {'ARGUS'})
+# 09/12 04:51 (dono: "Esboço, eu falei com você e ele respondeu fora de ordem"): a ESBOCO falou COM o dono ("Senhor, …") depois da
+# última mensagem dele; a mensagem sem nome que vem é com ela — não com o Argus, que ele tinha chamado antes
+sys.path.insert(0, L + '/work/stella/central'); import quem as Q
+h = M(('dono', 'Argus vou te explicar, quando disse sem energia é da minha casa'), ('ARGUS', 'Entendi, senhor.'),
+      ('ESBOCO', 'Senhor, recebi. A v669 já foi publicada no Teste.'), ('ESBOCO', 'Senhor, o senhor tem razão sobre o Argus.'),
+      ('dono', 'O Pc esta ligado, o nobreak está mantendo ele'))
+caso('a sessão que FALOU COM o dono ("Senhor, …") recebe a mensagem sem nome que vem (não o Argus do fio antigo)', Q.para_quem(h[-1], lambda: h) == {'ESBOCO'} and acorda(h) == {'ESBOCO'})
+h = M(('dono', 'Argus, olha a tela'), ('ARGUS', 'Olhando, senhor.'), ('ESBOCO', 'ESBOCO renascida, na mesa.'), ('dono', 'e agora?'))
+caso('o aviso no meio (sem falar com o dono) continua sem roubar o fio', Q.para_quem(h[-1], lambda: h) == {'ARGUS'})
 print('\n'.join(casos)); print('%d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
