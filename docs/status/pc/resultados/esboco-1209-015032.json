@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 01:50:32",
  "comeco": "2026-12-08 22:55:21",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.75,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.97,
+  "cinco_horas": 0.33,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 23:07:35",
+ "minutos": 12.1,
+ "resumo": "Liguei o estudo sozinho da Stella no plantão do PC. Está no commit `3d5f07d17`, no ramo `pc/esboco/esboco-1209-015032`. A 1ª volta no log ainda não foi vista: o código só chega ao plantão depois de juntar no main, e daqui não consigo ler o log dele.\n\n**O que liguei** (`work/stella/central/plantao.py`, `estudo_sozinho`): uma vez por minuto o plantão chama `ciclo.passo` numa linha ao lado, para os pedidos e a voz nunca esperarem. O ciclo mesmo só age de 30 em 30 min, e a pausa do \"estudo\" no escudinho também o para. Cada volta vai ao log do plantão e a `<caixa>/ciclo.json`. As funções são as de verdade:\n- **Dono ocupado:** arquivo novo `central/dono.py`. Marca quando o dono escreve na mesa (para qualquer sessão), no chat ou mexe na Central (marcações em `vigia.py` e `ponte_stella.py`). Também vale a última fala dele guardada na memória da Stella. Janela de 30 min.\n- **Placa ocupada:** um pedido \"estuda\" rodando, a voz ou o gesto agora ou esperando na caixa, ou outro programa usando a placa acima de 60%.\n- **Pendências e resposta da sobra:** duas funções novas, `cotas.pendencias_do_dono` e `cotas.resposta_sobra`.\n- **Pagos:** achei um furo e fechei. Antes, de noite, o estudo podia usar o Claude sem o sim do dono. Agora o Claude e o plano só abrem com a sobra liberada (`estudo.abertas`); sem o sim, só o grátis (Groq e PC).\n\n**Provas:**\n- prova_ciclo: 14/14 (6 casos novos).\n- prova_plantao: 132/132, com o caso 24 novo (8 checagens): dono ocupado pela mesa e pela memória, placa ocupada pela voz e pelo gesto, de noite só o grátis, o log e o `ciclo.json`, uma olhada por minuto.\n- Vizinhas verdes: estudo 45/45, cotas 46/46, raciocínio --falso 19/19, vigia_entra 12/12, mesa_nuvem 19/19, olhos 38/38 e outras.\n- **Falharam, sem relação com a mudança:** prova_cerebro 44/46 e prova_casa 13/19. Na prova_cerebro, os 2 casos que falham são da chave do Claude neste ambiente. A prova_casa falha porque falta o pyflakes e por caminhos velhos; nenhuma das falhas cita os arquivos que mexi.\n- Para rodar a prova_plantao, instalei o Pillow numa pasta temporária dentro desta pasta, porque o Python daqui não tem; já apaguei e não entrou no commit.\n\n**Precisa da sessão ou do dono:**\n- **Sessão:** juntar o ramo e conferir no log do plantão a linha \"ciclo do cérebro:\".\n- **NUVEM e APP:** ainda não existe onde guardar a resposta do dono à pergunta da sobra. Hoje a regra da nuvem não aceita a página de que preciso no caderno das cotas, e o robô não consegue ler as pendências. Até isso existir, o Claude nunca estuda sozinho, o que é seguro.\n- **Hora da renovação:** a pergunta na Central ainda diz só o dia; a hora entra quando o Argus ler a página do plano.",
+ "voltas": 88,
+ "custo_usd": 3.856121800000001
 }
