@@ -253,7 +253,8 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
 # diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
 OLHOS_DA_MESA = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')
 MESA_INSTRUCAO = ('O dono abriu a MESA no celular dele e chamou você (%s). Você é um olho do Argus sentado na mesa. Entre: python3 tools/mesa.py '
-                  'entra %s "$ARGUS_MESA_CHAVE" -  (a chave vem do ambiente: NUNCA a escreva na conversa, num arquivo ou num commit). Depois, em laço: '
+                  'entra %s -  (o mesa.py lê a chave sozinho, do ambiente ou do Windows: NUNCA a escreva na conversa, num arquivo ou num commit; '
+                  'nada de variável no comando — o Claude sem janela a bloqueia). Depois, em laço: '
                   'python3 tools/mesa.py escuta %s 900 ; a cada mensagem do dono para você, leia o CLAUDE.md se precisar e responda NA MESA com '
                   'python3 tools/mesa.py diz %s "<a sua resposta, curta, em português>" ; e volte a escutar. Pare quando a escuta disser que a mesa '
                   'fechou, ou depois de 50 minutos. Mudança no código só no seu ramo, como sempre. No resumo final: o que o dono pediu e o que você respondeu.')
