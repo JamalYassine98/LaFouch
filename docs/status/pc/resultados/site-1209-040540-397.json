@@ -1,0 +1,15 @@
+{
+ "id": "site-1209-040540-397",
+ "papel": "SITE",
+ "quem": "mesa 401144",
+ "commit": "fa35152e60517907e5a1b00062cea643cfec3693",
+ "ramo": "pc/site/site-1209-040540-397",
+ "pedido_em": "2026-12-09 04:05:40",
+ "comeco": "2026-12-09 04:07:39",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 32.94,
+ "gasto_hoje_usd": 0.0
+}
