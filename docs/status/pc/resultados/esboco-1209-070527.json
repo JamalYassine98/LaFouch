@@ -8,8 +8,20 @@
  "comeco": "2026-12-09 04:05:41",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 32.94,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.99,
+  "cinco_horas": 0.08,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-09 04:06:27",
+ "minutos": 0.4,
+ "resumo": "PC ligado — hora do PC: Wed Dec 9 04:06:06 -03 2026; sem mexer em nada.\n\nNão consegui medir há quanto tempo o plantão está de pé: o `ps` foi bloqueado por aprovação. O uptime do sistema é 0 min, então o PC acabou de ligar e o plantão provavelmente também subiu agora, mas isso não está confirmado. Precisa do dono: aprovar um `ps` (ou me dizer onde o plantão grava o horário de início) para eu medir.",
+ "voltas": 5,
+ "custo_usd": 0.00950436
 }
