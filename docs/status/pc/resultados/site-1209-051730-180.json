@@ -8,8 +8,15 @@
  "comeco": "2026-12-09 05:18:38",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 31.87,
- "gasto_hoje_usd": 3.18
+ "gasto_hoje_usd": 4.09,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-09 05:20:03",
+ "minutos": 1.1,
+ "resumo": "Não entrei na mesa e não pude responder ao dono: a nuvem recusou a chave de SITE.\n\n- **O que rodei:** `python3 tools/mesa.py entra SITE -`. A resposta foi \"não entrou: a chave não confere (o Cofre é o desta sessão?)\".\n- **Causa provável:** o `mesa.py` lê a chave de um lugar só, a variável de usuário do Windows `ARGUS_MESA_CHAVE` (no ambiente do olho ela não existe). Como cada sessão tem a sua chave, ali deve estar a chave de outra sessão, não a de SITE. Conferi isso sem mostrar a chave.\n- **Não tentei de novo:** cada tentativa errada conta para o bloqueio de 10 minutos.\n- **Pedido do dono e resposta:** como não entrei, não ouvi nem respondi nada na mesa.\n- **Código e provas:** nenhum arquivo mudou, nada foi commitado e nenhuma prova rodou. `work/esbocos/FENIX-SITE.md` não existe.\n\n**Precisa do dono:** guardar a chave de SITE (do \"Cofre da Mesa — SITE\") onde o olho–PC de SITE consiga lê-la. A outra saída é o `mesa.py` ler uma variável por sessão, como `ARGUS_MESA_CHAVE_SITE`. Isso é mudança em `tools/`, então quem decide é a sessão NUVEM ou a PC. Depois disso, é só chamar SITE de novo na mesa.",
+ "voltas": 5,
+ "custo_usd": 0.1817802
 }
