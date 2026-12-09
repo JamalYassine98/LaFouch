@@ -192,7 +192,9 @@
   // onda, SÓ ENTÃO toca, e volta a ser olho (dono 07/12 00:46: "parece que o seu botão vai direto")
   function tvOlhoToca(e) {
     e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
-    return tvOlhoVai(x, y).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
+    // o alvo sem lugar na tela (a aba de baixo numa tela sem a barra, ex.: a mesa da Stella): o olho toca de onde está — antes ia ao
+    // canto de cima (0,0) e ficava lá (visto nas fotos de 09/12)
+    return (q.width || q.height ? tvOlhoVai(x, y) : Promise.resolve()).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
       .then(function () { e.click(); return tvOlhoJeito(''); });
   }
   // LER (a coleta): o olho passa pelo título e pelas peças à vista, de cima para baixo, a íris acompanhando, e pisca no fim
@@ -216,7 +218,7 @@
     }).then(function () {
       if (e.value !== txt) { e.value = txt; e.dispatchEvent(new Event('input', { bubbles: true })); }   // sem nada para escrever: o campo fica vazio, como pedido
       e.dispatchEvent(new Event('change', { bubbles: true })); return tvPausa(300);
-    }).then(function () { return tvOlhoJeito(''); });
+    }).then(function () { e.blur(); return tvOlhoJeito(''); });   // escreveu, solta o campo: com o cursor lá o teclado do dono subia a cada fala que chegava (09/12)
   }
   var TV_FAZ = {
     // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)

@@ -91,6 +91,12 @@ with sync_playwright() as pw:
     for n, (faz, alvo) in enumerate((('desfaz', PONTO), ('refaz', DEPOIS), ('desfaz', PONTO))):
         r = pg.evaluate(ORDEM, {'n': 8 + n, 'faz': faz, 'sessao': 'ESBOCO'}); pg.wait_for_timeout(1000)
         prova('%s = %s (a casa e o aparelho)' % (faz, 'o ponto' if alvo is PONTO else 'o depois'), r.get('ok') and pg.evaluate(CASA) == alvo and pg.evaluate(GUARDADO) == alvo, r.get('erro', '') or 'ok')
+    # 4c. digita solta o campo ao terminar (o teclado do dono não fica chamado) · a aba numa tela sem a barra: o olho não vai ao canto
+    rd = pg.evaluate(ORDEM, {'n': 30, 'faz': 'digita', 'campo': 'Chame pelo nome…', 'texto': 'oi', 'sessao': 'ESBOCO'})
+    prova('digita: escreve e solta o campo', rd.get('ok') and pg.evaluate("()=>{const i=document.querySelector('.cvz .tvCx input');const r=[i.value,document.activeElement===i];i.value='';return r}") == ['oi', False], json.dumps(rd))
+    pg.evaluate(ORDEM, {'n': 31, 'faz': 'view', 'id': 'mesa', 'sessao': 'ESBOCO'}); pg.evaluate(ORDEM, {'n': 32, 'faz': 'aba', 'aba': 2, 'sessao': 'ESBOCO'}); pg.wait_for_timeout(700)
+    oc = pg.evaluate("()=>{const e=document.querySelector('body > .tvOlho');return e?e.style.transform:''}")
+    prova('aba numa tela sem a barra: a tela troca e o olho não vai ao canto (0,0)', pg.evaluate("()=>window.__LF.S.view") != 'mesa' and 'translate(0px' not in oc.replace(' ', ''), oc)
     # 5. a sala terminou → os olhos saem
     pg.evaluate("()=>window.__tvEsboco({estado:'terminado'})"); pg.wait_for_timeout(500)
     prova('a sala terminou → os olhos saem da tela do dono', pg.evaluate(OLHOS) == [])

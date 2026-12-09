@@ -1107,7 +1107,9 @@
   // onda, SÓ ENTÃO toca, e volta a ser olho (dono 07/12 00:46: "parece que o seu botão vai direto")
   function tvOlhoToca(e) {
     e.scrollIntoView({ block: 'nearest' }); var q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
-    return tvOlhoVai(x, y).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
+    // o alvo sem lugar na tela (a aba de baixo numa tela sem a barra, ex.: a mesa da Stella): o olho toca de onde está — antes ia ao
+    // canto de cima (0,0) e ficava lá (visto nas fotos de 09/12)
+    return (q.width || q.height ? tvOlhoVai(x, y) : Promise.resolve()).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
       .then(function () { e.click(); return tvOlhoJeito(''); });
   }
   // LER (a coleta): o olho passa pelo título e pelas peças à vista, de cima para baixo, a íris acompanhando, e pisca no fim
@@ -1131,7 +1133,7 @@
     }).then(function () {
       if (e.value !== txt) { e.value = txt; e.dispatchEvent(new Event('input', { bubbles: true })); }   // sem nada para escrever: o campo fica vazio, como pedido
       e.dispatchEvent(new Event('change', { bubbles: true })); return tvPausa(300);
-    }).then(function () { return tvOlhoJeito(''); });
+    }).then(function () { e.blur(); return tvOlhoJeito(''); });   // escreveu, solta o campo: com o cursor lá o teclado do dono subia a cada fala que chegava (09/12)
   }
   var TV_FAZ = {
     // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
@@ -2576,9 +2578,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 678;
+  var APP_BUILD = 679;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.80.3'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.80.4'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
