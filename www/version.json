@@ -1,1 +1,1 @@
-{"v":671,"nat":2,"nome":"5.78.0","notas":["A tela real: as sessões e o Argus agora trabalham na sua própria tela, a mesma que você vê — não mais numa cópia.","A foto que a sessão tira é a da sua tela, como ela está."]}
+{"v":672,"nat":2,"nome":"5.78.1","notas":["Conserto: a sessão volta a conseguir trocar de tela pela mesa (a ordem de ir a uma tela falhava)."]}

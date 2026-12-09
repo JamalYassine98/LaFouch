@@ -1156,7 +1156,7 @@
     // → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
     foto: function (o) {
       var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto, p = F && F.tela ? F.tela() : cmdRetrata();
-      var cam = 'salas/' + TV.codigo + '/fotos/' + (o.id || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
+      var cam = 'salas/' + TV.codigo + '/fotos/' + (o.doc || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
       return p.then(function (r) {
         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
         // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
@@ -1195,6 +1195,8 @@
   // LABORATÓRIO PARA TODAS AS SESSÕES (Fila 125, dono 04/12 01:12–01:14): o mesmo código vale para todas; cada sessão escreve as suas
   // ordens como ordens/{SESSÃO}-{nnnn} (o prefixo é a sessão do login dela). O celular junta todas, por 'criada' (hora do servidor),
   // e cumpre UMA por vez; a resposta leva o MESMO nome da ordem. Ordem antiga sem prefixo (0001…) continua valendo (sessão '').
+  // O NOME da ordem (o documento) mora em o.doc — nunca num campo do vocabulário: como o.id ele apagava o 'id' da ordem view, que
+  // respondia "tela não existe" no celular (achado na mesa em 09/12, v671; as provas chamavam o tvCumpre direto e não viam)
   var tvLido = {}, tvVez = null, tvOcupado = false;
   function tvSessao(id) { var m = /^([A-Z]+)-\d{4}$/.exec(id); return m ? m[1] : ''; }
   function tvResponde(res) {
@@ -1218,9 +1220,9 @@
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
       tvLeMensagens(cod);
       return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=300').then(function (j) {
-        var todas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); o.id = x.name.split('/').pop(); o.sessao = tvSessao(o.id); return o; });
-        var ords = todas.filter(function (o) { return !tvLido[o.id]; })
-          .sort(function (a, b) { return String(a.criada || '') < String(b.criada || '') ? -1 : String(a.criada || '') > String(b.criada || '') ? 1 : a.id < b.id ? -1 : 1; });
+        var todas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); o.doc = x.name.split('/').pop(); o.sessao = tvSessao(o.doc); return o; });
+        var ords = todas.filter(function (o) { return !tvLido[o.doc]; })
+          .sort(function (a, b) { return String(a.criada || '') < String(b.criada || '') ? -1 : String(a.criada || '') > String(b.criada || '') ? 1 : a.doc < b.doc ? -1 : 1; });
         var vai = Promise.resolve();
         ords.forEach(function (o) {
           vai = vai.then(function () {
@@ -1228,7 +1230,7 @@
             var feitas = Object.keys(tvLido).length;
             tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvTela() });
             return tvCumpre(o).then(function (res) {
-              var fim = res.fim; delete res.fim; tvLido[o.id] = 1; res.id = o.id;
+              var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; res.id = o.doc;
               return tvResponde(res).then(function () {
                 if (fim) { tvPara(); tvMuda({ estado: 'terminado', difs: fim.difs, total: fim.total }); return tvPainel({ estado: 'terminada', passo: TV.passo, difs: TV.difs, total: TV.total }); }
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
@@ -2528,9 +2530,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 671;
+  var APP_BUILD = 672;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.78.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.78.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

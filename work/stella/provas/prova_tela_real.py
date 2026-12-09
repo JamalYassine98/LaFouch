@@ -79,6 +79,9 @@ with sync_playwright() as pw:
     # 5. a sala terminou → os olhos saem
     pg.evaluate("()=>window.__tvEsboco({estado:'terminado'})"); pg.wait_for_timeout(500)
     prova('a sala terminou → os olhos saem da tela do dono', pg.evaluate(OLHOS) == [])
+    # 6. a ronda não troca nenhum campo da ordem pelo nome do documento (o 'id' do view sumia: "tela não existe" no celular, 09/12)
+    fonte = open(R + '/src/nucleo/teste-ao-vivo.js', encoding='utf-8').read()
+    prova('a ronda guarda o nome da ordem em o.doc (o id do view fica)', 'o.doc = x.name' in fonte and 'o.id = x.name' not in fonte)
     prova('sem erro na página', not E, '; '.join(E[:3]))
     b.close()
 print('%d/%d' % (sum(OK), len(OK)))
