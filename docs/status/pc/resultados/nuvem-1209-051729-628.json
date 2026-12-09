@@ -8,8 +8,15 @@
  "comeco": "2026-12-09 05:18:08",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 31.87,
- "gasto_hoje_usd": 3.18
+ "gasto_hoje_usd": 3.91,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-09 05:19:07",
+ "minutos": 0.8,
+ "resumo": "I tentei entrar na mesa como NUVEM, mas a mesa recusou a chave. Antes de tentar de novo, conferi de onde ela vem (sem mostrar a chave): o ambiente não tem nenhuma, e a única do Windows (`ARGUS_MESA_CHAVE`) pertence a outra sessão, provavelmente a do PC. Parei aí: a mesa bloqueia depois de várias tentativas erradas.\n\n**Não entrei na mesa e nada mudou** (sem arquivo, commit ou push).\n\n- **O que o dono pediu:** que eu (NUVEM) entrasse na mesa aberta no celular dele. Não li nem respondi nenhuma mensagem dele, porque não cheguei a entrar.\n- **Causa:** o `mesa.py` só procura a chave em `ARGUS_MESA_CHAVE`, um nome só para todas as sessões. Cada sessão tem a sua chave, então neste PC só entra quem é dono dessa (pelo commit `ccf673c4b`, a entrada que deu certo foi a do PC). Por isso o olho NUVEM–PC fica de fora; deve acontecer o mesmo com APP, ESBOCO e SITE.\n\n**Precisa do dono:** guardar no Windows a chave do \"Cofre da Mesa — NUVEM\" num nome só da NUVEM, por exemplo `ARGUS_MESA_CHAVE_NUVEM`. Depois, o `chave_do_ambiente()` do `tools/mesa.py` passa a procurar primeiro `ARGUS_MESA_CHAVE_<SESSÃO>` e, se não achar, o nome de hoje. Essa mudança é do papel PC/Stella e eu não fiz. A sessão da nuvem leva o assunto ao dono.",
+ "voltas": 6,
+ "custo_usd": 0.19555180000000003
 }
