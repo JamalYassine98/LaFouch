@@ -19,6 +19,12 @@ caso('o PC não pegou em 6 min → vai para a nuvem', 'app-1209-010000' in v, v)
 caso('pedido de 1 min atrás: espera o PC (ele pega em até 1 min se ligado)', 'esboco-1209-010100' not in v, v)
 caso('o olho da MESA não vai para a nuvem (precisa da chave do PC)', 'nuvem-1209-010200' not in v, v)
 caso('o que já tem resultado (o PC ou a nuvem pegou) e o "para" ficam de fora', 'site-1209-010300' not in v and 'pc-1209-010400' not in v, v)
+# o PC caiu no meio (a luz, 09/12): o "rodando" dele sem notícia há mais de ORFAO volta para a nuvem; o recente, não
+RES.update({'pc-x': {'estado': 'rodando', 'onde': 'pc'}, 'pc-y': {'estado': 'rodando', 'onde': 'pc'}})
+P2 = [{'id': 'pc-x', 'papel': 'PC', 'tarefa': 'a', 'commit': 'a' * 40, 'em': quando(9000)}, {'id': 'pc-y', 'papel': 'PC', 'tarefa': 'b', 'commit': 'a' * 40, 'em': quando(9000)}]
+T.pedidos = lambda raiz, *a: [dict(p) for p in P2]; O._ultimo = lambda raiz, p: agora - (O.ORFAO + 60 if p['id'] == 'pc-x' else 600)
+v = [p['id'] for p in O.pendentes('/x', agora)]
+caso('o "rodando" do PC parado há mais de %d min (ele caiu) volta para a nuvem; o de 10 min, não' % (O.ORFAO // 60), v == ['pc-x'], v)
 # o PC, quando volta, não toca no pedido da nuvem (nem o marca órfão)
 ORF = []; T._orfao = lambda *a, **k: ORF.append(a[1]['id']); COM = []; T.comeca = lambda raiz, p, *a, **k: COM.append(p['id']) or 'rodando'
 RES2 = {'app-1209-010000': {'estado': 'rodando', 'onde': 'nuvem'}}

@@ -28,13 +28,25 @@ def gasto_hoje(raiz):
     return t
 
 
+ORFAO = (T.TEMPO_MAX // 60 + 10) * 60   # s: o PC dá no máximo TEMPO_MAX a um pedido; sem notícia além disso, ele caiu
+
+
+def _ultimo(raiz, p):
+    """a hora (época) do último registro no ramo do pedido."""
+    try: return float(T._g(raiz, 'log', '-1', '--format=%ct', 'origin/' + T.ramo(p)).stdout.strip() or 0)
+    except ValueError: return 0
+
+
 def pendentes(raiz, agora=None):
     """os pedidos que o PC NÃO pegou: válidos, sem resultado, sem "para", nem da mesa (o olho na mesa precisa da chave do PC), e com ESPERA."""
     agora = agora or time.time(); out = []
     for b in T.pedidos(raiz):
         try: p = T.valida(b)
         except ValueError: continue
-        if b.get('para') or str(p.get('quem') or '').startswith('mesa') or T.resultado(raiz, p): continue
+        if b.get('para') or str(p.get('quem') or '').startswith('mesa'): continue
+        r = T.resultado(raiz, p)
+        if r and not (r.get('estado') == 'rodando' and r.get('onde') != 'nuvem' and agora - _ultimo(raiz, p) >= ORFAO): continue
+        # (o "rodando" do PC parado há mais de ORFAO = o PC caiu no meio — 09/12, a luz: a nuvem refaz o pedido do começo)
         if agora - _em(p) >= ESPERA: out.append(p)
     return sorted(out, key=_em)
 
