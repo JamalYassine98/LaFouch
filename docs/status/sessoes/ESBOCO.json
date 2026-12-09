@@ -1,8 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "146 busca pisca ao digitar: esboço",
+ "agora": "a tela real, passo 1: as ordens de tela voltam à tela do dono (decisão 09/12 16:39); ramo esboco/tela-real, sem publicar",
  "arquivos": [
-  "work/esbocos/busca-pisca"
+  "src/nucleo/teste-ao-vivo.js",
+  "tests/run.py",
+  "work/stella/provas/prova_comodos.py"
  ],
  "ultimas": [
   {
@@ -46,7 +48,7 @@
    "r": "v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta"
   }
  ],
- "leu": 1796768962.1858122,
+ "leu": 1796847602.1068494,
  "bateria": {
   "C": 381637,
   "B": 95305,

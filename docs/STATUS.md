@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | 146 busca pisca ao digitar: esboço | work/esbocos/busca-pisca |
+| ESBOCO | a tela real, passo 1: as ordens de tela voltam à tela do dono (decisão 09/12 16:39); ramo esboco/tela-real, sem publicar | src/nucleo/teste-ao-vivo.js, tests/run.py, work/stella/provas/prova_comodos.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
