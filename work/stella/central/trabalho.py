@@ -164,12 +164,14 @@ def chamadas(texto):
     return out
 
 
-def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None):
-    """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id."""
+def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None):
+    """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id. `modelo` = já escolhido por quem pede (o ouvido
+    da mesa escolhe pela MENSAGEM DO DONO, não pela tarefa inteira); sem ele, a escada escolhe pela tarefa."""
     raiz = raiz or casa.raiz(); pasta = pasta or LOCAIS; os.makedirs(pasta, exist_ok=True)
     _g(raiz, 'fetch', '-q', 'origin', 'main')
     pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
     p = {'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': _g(raiz, 'rev-parse', 'origin/main').stdout.strip(), 'quem': quem, 'em': _agora()}
+    if modelo: p['modelo'] = modelo
     json.dump(valida(p), open(os.path.join(pasta, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return pid
 
@@ -330,8 +332,17 @@ def para(pid, motivo='o dono mandou parar'):
     _fecha(pid, 'parado', motivo); return True
 
 
+import threading
+_VOLTA = globals().get('_VOLTA') or threading.Lock()   # o laço do plantão (de minuto em minuto) e o OUVIDO da mesa (na hora) chamam
+                                                       # olha: uma volta por vez, senão os dois começam o mesmo pedido
+
+
 def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print):
     """uma volta: fecha o que terminou, para o que o dono mandou parar (ou passou do tempo) e começa o que é novo. Nunca levanta erro."""
+    with _VOLTA: return _olha(raiz, claude, pasta_sessoes, avisa)
+
+
+def _olha(raiz, claude, pasta_sessoes, avisa):
     raiz = raiz or casa.raiz(); feitos = []
     for pid, e in list(_RODANDO.items()):
         if e['proc'].poll() is not None: feitos.append((pid, _fecha(pid)))

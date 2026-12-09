@@ -5,7 +5,7 @@
 # VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
 # e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, json, time, glob, shutil, subprocess, urllib.request, urllib.error, urllib.parse
+import os, json, time, glob, shutil, subprocess, threading, urllib.request, urllib.error, urllib.parse
 PROJ = casa.ESCRITORIO   # a conversa com o app (pedidos, máquinas, vozes); o cérebro mora na casa (casa.CASA_NUVEM)
 FS = casa.firestore(PROJ)
 BALDE = PROJ + '.firebasestorage.app'
@@ -252,20 +252,75 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
 # que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: NUVEM), ouve (mesa.py escuta) e responde (mesa.py
 # diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
 OLHOS_DA_MESA = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')
-MESA_INSTRUCAO = ('O dono abriu a MESA no celular dele e chamou você (%s). Você é um olho do Argus sentado na mesa. Entre: python3 tools/mesa.py '
-                  'entra %s -  (o mesa.py lê a chave sozinho, do ambiente ou do Windows: NUNCA a escreva na conversa, num arquivo ou num commit; '
-                  'nada de variável no comando — o Claude sem janela a bloqueia). Depois, em laço: '
-                  'python3 tools/mesa.py escuta %s 900 ; a cada mensagem do dono para você, leia o CLAUDE.md se precisar e responda NA MESA com '
-                  'python3 tools/mesa.py diz %s "<a sua resposta, curta, em português>" ; e volte a escutar. Pare quando a escuta disser que a mesa '
-                  'fechou, ou depois de 50 minutos. Mudança no código só no seu ramo, como sempre. No resumo final: o que o dono pediu e o que você respondeu.')
+# O OUVIDO DA MESA (dono 09/12 09:12, na mesa: "a sessão FÊNIX é justamente isso" + "a escada INTELIGENTE: por que você não muda seus
+# modelos automaticamente?"). Antes, cada olho chamado era UM `claude -p` que passava 50 min escutando — sempre em Opus (a ordem dele
+# dizia "Mudança no código" e a escada lia isso como programar) e relendo a conversa inteira, cada vez maior, a cada resposta. Agora a
+# ESCUTA é do plantão (Python, zero tokens: mesa.novas) e CADA mensagem do dono acorda um olho NOVO e curto — a Fênix por natureza:
+# nasce com a memória da sessão (FENIX-<S>.md, pela instrução de sempre) + o fio da mesa — no modelo que a escada escolhe pela
+# MENSAGEM DO DONO (escada.modelo_sessao: conversa simples = Haiku, normal = Sonnet, programar = Opus).
+MESA_RESPOSTA = ('A MESA está aberta e o dono falou com você (%s). Você já está sentado nela: o plantão te pôs e escuta por você — NÃO rode '
+                 'mesa.py entra nem mesa.py escuta. O fio da conversa (as últimas falas; as novas, para você, no fim):\n%s\n\n'
+                 'Responda NA MESA, curto e em português: python3 tools/mesa.py diz %s "<a resposta>" — primeiro a resposta, em segundos '
+                 '(sem reler o projeto à toa; o fio mais longo: python3 tools/mesa.py ultimas %s 40). Se ele pediu um trabalho, faça-o inteiro '
+                 'aqui e diga na mesa quando terminar. Você nasceu só para esta mensagem: a próxima acorda um olho novo, que lê este fio. '
+                 'No resumo final: o que o dono pediu e o que você respondeu.')
+FIO = 12   # quantas falas da mesa o olho novo recebe (o resto ele busca com mesa.py ultimas, se precisar)
+_OUVIDOS = globals().get('_OUVIDOS') or {}   # sessão -> o fio (thread) que escuta por ela (o reload da ponte mantém)
 
 
-def olhos_na_mesa(cod, chama, pede=None):
-    """os olhos chamados (sem o Argus e sem robôs) → o pedido ao olho–PC de cada um. Devolve os ids."""
-    import trabalho; pede = pede or trabalho.pede_local; out = []
+def _mesa():
+    sys.path.insert(0, os.path.join(casa.raiz(), 'tools')); import mesa; return mesa
+
+
+def modelo_da_mesa(M):
+    """o modelo do olho que responde: pela MENSAGEM DO DONO (não pela instrução, que é sempre a mesma)."""
+    sys.path.insert(0, casa.cerebro()); import escada, re
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import NOMES, OUTROS
+    nomes = {n for v in list(NOMES.values()) + list(OUTROS.values()) for n in v} | {'todos', 'oi', 'e'}
+    def sem_vocativo(t):   # "PC, lista…" → "lista…": o nome que abre a frase não é o pedido (a escada lê o verbo do começo)
+        while True:
+            m = re.match(r'^\W*([^\W\d_]+)\b\s*[,:]?\s*', t)
+            if not m or m.group(1).lower() not in nomes: return t
+            t = t[m.end():]
+    return escada.modelo_sessao(' '.join(sem_vocativo(m.get('texto', '')) for m in M if m.get('de') == 'dono') or 'conversa')[0]
+
+
+def ouvido(cod, nome, log=print, entra=None, novas=None, ultimas=None, pede=None, volta=None, rodando=None, prazo=3 * 3600, espera=5):
+    """escuta a mesa pela sessão `nome` até ela fechar: cada mensagem do dono para ela → um pedido ao olho–PC (um por vez: as que
+    chegam enquanto ele trabalha vão juntas para o próximo)."""
+    import trabalho
+    mesa = None if (entra and novas and ultimas) else _mesa()
+    entra = entra or (lambda s: subprocess.run([sys.executable, mesa.__file__, 'entra', s, '-'], stdin=subprocess.DEVNULL,
+                                               capture_output=True, text=True, timeout=300).returncode == 0)
+    novas = novas or (lambda s: mesa.novas(s, 60)); ultimas = ultimas or (lambda s: mesa.ultimas(s, FIO))
+    pede = pede or trabalho.pede_local; volta = volta or (lambda: trabalho.olha(avisa=log))
+    rodando = rodando or (lambda pid: pid in trabalho._RODANDO)
+    linha = mesa.linha if mesa else (lambda m: '%s: %s' % (m.get('de'), m.get('texto')))
+    try:
+        if not entra(nome): return log('ouvido %s: não entrou na mesa %s' % (nome, cod))
+        log('ouvido %s: na mesa %s, escutando' % (nome, cod)); fim, pid = time.time() + prazo, None
+        while time.time() < fim:
+            if pid and rodando(pid): time.sleep(espera); continue   # o olho desta sessão ainda trabalha: a próxima espera por ele
+            M = novas(nome)
+            if not M: continue
+            fio = '\n'.join(linha(m)[:600] for m in ultimas(nome))
+            md = modelo_da_mesa(M)
+            pid = pede(nome, MESA_RESPOSTA % (nome, fio, nome, nome), 'mesa ' + cod, modelo=md)
+            log('ouvido %s: mensagem do dono → olho %s (%s)' % (nome, pid, md)); volta()
+    except SystemExit as e: log('ouvido %s: %s' % (nome, e))   # a mesa fechou
+    except Exception as e: log('ouvido %s parou: %s' % (nome, str(e)[:160]))
+    finally:
+        if _OUVIDOS.get(nome) is threading.current_thread(): _OUVIDOS.pop(nome, None)
+
+
+def olhos_na_mesa(cod, chama, ouvir=None):
+    """os olhos chamados (sem o Argus e sem robôs) → um OUVIDO por sessão (o que já escuta não ganha outro). Devolve as sessões."""
+    ouvir = ouvir or (lambda c, s: threading.Thread(target=ouvido, args=(c, s), kwargs=dict(log=lambda t: print(t, flush=True)), daemon=True))
+    out = []
     for x in [c for c in chama if c in OLHOS_DA_MESA]:
-        try: out.append(pede(x, MESA_INSTRUCAO % (x, x, x, x), 'mesa ' + cod))
-        except Exception as e: out.append('erro %s: %s' % (x, str(e)[:80]))
+        t = _OUVIDOS.get(x)
+        if t is not None and t.is_alive(): continue
+        t = _OUVIDOS[x] = ouvir(cod, x); t.start(); out.append(x)
     return out
 
 

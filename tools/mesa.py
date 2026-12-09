@@ -12,6 +12,7 @@
         você já leu). Não gasta tokens esperando. Ao acordar: responda NA MESA e rode o escuta de novo.
   python3 tools/mesa.py dormindo APP,NUVEM [segundos]   A CAMPAINHA: das chamadas, quem não respondeu em 45 s → "ACORDAR <SESSÃO>";
         quem está acordado as acorda pelo Cofre delas (fire do "Cofre da Mesa — <SESSÃO>" com a mensagem do dono)
+  python3 tools/mesa.py ultimas <SESSÃO> [n]   as últimas n falas da mesa (o fio inteiro, para quem acabou de nascer)
   python3 tools/mesa.py diz <SESSÃO> "texto"   (ou "-" = o texto pela entrada) fala NA MESA, com o teu nome (o balão no celular do dono)
   (interno) python3 tools/mesa.py aparelho <SESSÃO>   o aparelho da sessão, em segundo plano (o código vem por MESA_CODIGO)
 
@@ -175,6 +176,16 @@ def dormindo(lista, segundos=45):
 def escuta(nome, segundos=1800):
     """O SEGUNDO MONITOR (dono 06/12 22:16: "imagina que você tem dois monitores… e não deveriam reler toda a conversa"): espera, sem
     gastar tokens, até o DONO escrever na mesa em que esta sessão está; aí mostra SÓ o que é novo desde a última leitura e termina."""
+    M = novas(nome, segundos)
+    if not M: return print('escuta: nada do dono em %d s' % float(segundos))
+    for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
+    s = sessao(nome); ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} & set(NOMES) - {s})
+    if ch: print('CHAMADOS: %s  (dormindo? → python3 tools/mesa.py dormindo %s)' % (','.join(ch), ','.join(ch)))
+
+
+def novas(nome, segundos=1800):
+    """o coração da escuta, para quem escuta por código (o OUVIDO do plantão, ponte_stella): espera até o dono (ou o Argus) chamar esta
+    sessão e devolve as mensagens novas desde a última leitura (marcando-as lidas); [] = o tempo acabou; SystemExit = a mesa fechou."""
     s = sessao(nome); sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
     try: c = json.load(open(A._arq_porta(s)))['codigo']
     except Exception: sys.exit('escuta: você não está em nenhuma mesa (entre primeiro: mesa.py entra)')
@@ -192,12 +203,20 @@ def escuta(nome, segundos=1800):
         except OSError: time.sleep(5); continue   # a rede caiu um instante (conexão cortada, tempo esgotado): a escuta segue, não morre
         # o ARGUS também chama pelo nome (o recado do dono: "ESBOCO, recado do senhor: …" — dono 09/12, a luz caiu e o Argus não conseguia avisar)
         if any((m.get('de') == 'dono' and e_comigo(m, s, S.mensagens)) or ((m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(m.get('texto', ''))) for m in M):
-            for m in M: print('%s %s: %s' % (m['em'][11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', '')))
-            ch = sorted({x for m in M if m.get('de') == 'dono' for x in chamados(m.get('texto', ''))} & set(NOMES) - {s})
-            if ch: print('CHAMADOS: %s  (dormindo? → python3 tools/mesa.py dormindo %s)' % (','.join(ch), ','.join(ch)))
-            open(marca, 'w').write(max(m['em'] for m in M)); return
+            open(marca, 'w').write(max(m['em'] for m in M)); return M
         time.sleep(3)
-    print('escuta: nada do dono em %d s' % float(segundos))
+    return []
+
+
+def linha(m): return '%s %s: %s' % (m.get('em', '')[11:19], 'DONO' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), m.get('texto', ''))
+
+
+def ultimas(nome, n=12):
+    """as últimas n falas da mesa (a conversa inteira, não só o que é novo) — o olho que nasce para UMA mensagem lê o fio por aqui."""
+    s = sessao(nome); sys.path.insert(0, os.path.dirname(AO_VIVO)); import ao_vivo as A
+    try: c = json.load(open(A._arq_porta(s)))['codigo']
+    except Exception: sys.exit('ultimas: você não está em nenhuma mesa')
+    S = A.SalaNuvem(c, sessao=s); S.entra(); return S.mensagens()[-int(n):]
 
 
 def diz(nome, texto):
@@ -221,6 +240,8 @@ if __name__ == '__main__':
         dormindo(a[1], *(a[2:]))
     elif len(a) >= 3 and a[0] == 'diz':
         diz(a[1], ' '.join(a[2:]) if a[2] != '-' else sys.stdin.read().strip())
+    elif len(a) in (2, 3) and a[0] == 'ultimas':
+        for m in ultimas(a[1], *(a[2:])): print(linha(m)[:600])
     elif len(a) == 2 and a[0] == 'aparelho':
         aparelho(a[1])
     else:

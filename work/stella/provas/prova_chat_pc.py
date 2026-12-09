@@ -53,11 +53,41 @@ pend = json.load(open(os.path.join(CX2, P.PENDENTES)))
 caso('o recado vira pedido ao olho–PC da sessão (com o recado e a mensagem do dono) e espera a resposta dela no chat', PED and PED[0][0] == 'ESBOCO' and 'ligue o esboço' in PED[0][1] and 'liga o Esboço' in PED[0][1] and pend and pend[0]['trabalhos'][0]['sessao'] == 'ESBOCO', (PED, pend))
 caso('a resposta do Argus é só a dele (o recado não vai colado dentro dela)', json.loads(r)['texto'] == 'Avisei a ESBOCO, senhor.', r)
 # 6 · os olhos vêm sozinhos à mesa (dono 08/12): a mesa chamou sessões → um pedido ao olho–PC de cada uma (sem o Argus, sem robôs)
-PED2 = []
-ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q: PED2.append((s, t, q)) or s.lower() + '-x')
-caso('a mesa chamou ARGUS, APP, ESBOCO e TITAN: o PC abre só os olhos APP e ESBOCO', [x[0] for x in PED2] == ['APP', 'ESBOCO'] and ids == ['app-x', 'esboco-x'], PED2)
-caso('a instrução: entrar SEM variável no comando (o mesa.py lê a chave sozinho; o Claude sem janela bloqueia "$…" — PC 09/12 07:55), escutar e responder com mesa.py diz, até a mesa fechar',
-     all('$' not in t and ('entra %s -' % s) in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for s, t, _ in PED2), PED2)
+import threading as TH
+class _Fio:
+    def __init__(s, c, x): s.x = x; s.vivo = False
+    def start(s): s.vivo = True; OUV.append(s.x)
+    def is_alive(s): return s.vivo
+OUV = []; P._OUVIDOS.clear()
+ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], ouvir=_Fio)
+ids2 = P.olhos_na_mesa('509640', ['APP'], ouvir=_Fio)
+caso('a mesa chamou ARGUS, APP, ESBOCO e TITAN: o PC põe um OUVIDO só para APP e ESBOCO (e não um segundo para quem já escuta)',
+     OUV == ['APP', 'ESBOCO'] and ids == ['APP', 'ESBOCO'] and ids2 == [], (OUV, ids, ids2))
+P._OUVIDOS.clear()
+# 6b · O OUVIDO (dono 09/12 09:12: "a sessão FÊNIX é justamente isso" + "a escada INTELIGENTE"): a escuta é do plantão; cada mensagem
+# do dono acorda um olho NOVO, no modelo que a escada escolhe pela MENSAGEM (não pela instrução — antes era sempre Opus)
+def ouve(msgs, rodando=lambda pid: False):
+    PED3, VOLTAS, fila = [], [], list(msgs)
+    def novas(s):
+        if not fila: raise SystemExit('a mesa fechou')
+        return fila.pop(0)
+    P.ouvido('509640', 'PC', log=lambda t: None, entra=lambda s: True, novas=novas,
+             ultimas=lambda s: [{'de': 'dono', 'texto': 'oi PC'}, {'de': 'sessao', 'sessao': 'PC', 'texto': 'Estou aqui.'}],
+             pede=lambda s, t, q, modelo=None: PED3.append((s, t, q, modelo)) or 'pc-%d' % len(PED3), volta=lambda: VOLTAS.append(1),
+             rodando=rodando, espera=0)
+    return PED3, VOLTAS
+dono = lambda t: [{'de': 'dono', 'texto': t, 'em': '2026-12-09T09:00:00Z'}]
+PED3, VOLTAS = ouve([dono('PC, lista as sessões que estão na mesa'), [], dono('PC, conserta o laço do plantão e publica')])
+caso('cada mensagem do dono → um olho novo (e o plantão o começa na hora); o tempo vazio não acorda ninguém', len(PED3) == 2 and len(VOLTAS) == 2, PED3)
+caso('a escada escolhe pela MENSAGEM: listar = haiku; consertar = opus', [x[3] for x in PED3] == ['haiku', 'opus'], [x[3] for x in PED3])
+caso('o olho novo recebe o fio da mesa, responde com mesa.py diz e NÃO entra nem escuta (o ouvido faz isso, sem tokens)',
+     all('Estou aqui.' in t and 'mesa.py diz PC' in t and 'NÃO rode' in t and '$' not in t and q == 'mesa 509640' for _, t, q, _ in PED3), PED3[0][1][:400])
+caso('a instrução de sempre (sem a mensagem) não puxa o Opus: a conversa simples fica no barato', P.modelo_da_mesa(dono('PC, bom dia')) != 'opus', P.modelo_da_mesa(dono('PC, bom dia')))
+R = {'n': 0}
+def ocupado(pid): R['n'] += 1; return R['n'] < 3   # o 1º olho trabalha por 2 voltas
+PED4, _ = ouve([dono('PC, conta as telas'), dono('PC, e agora?')], rodando=ocupado)
+caso('um olho por vez: enquanto o da mensagem anterior trabalha, a próxima espera e vai junto ao seguinte', len(PED4) == 2 and R['n'] >= 3, (len(PED4), R))
+caso('a mesa fechou: o ouvido sai sozinho (sem erro)', True)
 # 7 · a chave vem do ambiente ou, sem ele, da variável de usuário do Windows (o olho–PC nasce sem ARGUS_MESA_CHAVE no ambiente)
 import importlib.util, subprocess as SP
 _sp = importlib.util.spec_from_file_location('mesa_t', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'mesa.py'))
