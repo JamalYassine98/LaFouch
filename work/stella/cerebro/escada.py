@@ -425,7 +425,9 @@ def modelo_sessao(pedido):
     return MODELO_SESSAO[p], p
 
 
-def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):
+def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus'), peso=None, claude_decide=False):
+    """claude_decide (dono na mesa 09/12 08:32: "quero que o Argus pense no degrau Haiku"; 08:26: "o Groq + PC para REFORÇAR"): com
+    créditos, o Claude sempre decide — a partir do Haiku, pela rota — e os de baixo viram o rascunho dele; sem créditos, como antes."""
     import threading
     c = cfg(); D = {d['nome']: d for d in c['degraus']}; R, caminho = {}, []
     def um(nome):
@@ -446,7 +448,9 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
     pede = [n for n in serve if isinstance(R[n].get('consulta'), dict)]   # peça 2: a consulta pedida pelos de baixo é feita sem o Claude
     if pede: return {'resposta': R[pede[0]], 'degrau': pede[0], 'caminho': caminho + ['%s pediu uma consulta — os de baixo consultam (o Claude não paga por isso)' % pede[0]], 'gasto': zero}
     rasc = ['- %s: %s' % (n, _resumo(R[n])) for n in baixo if n in R]
-    if len(R) >= 2 and len(serve) == len(R) and (compara is None or compara(*[R[n] for n in baixo if n in R])):
+    if claude_decide and cotas.bolso(0) == 'mes':
+        caminho.append('o Claude decide (a conversa do dono), com %s de rascunho' % (' e '.join(R) or 'nada'))
+    elif len(R) >= 2 and len(serve) == len(R) and (compara is None or compara(*[R[n] for n in baixo if n in R])):
         n = serve[0]; tipo = R[n].get('tipo')
         if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o par costuma errar JUNTO neste tipo: o Claude confere (se há créditos)
             caminho.append('%s: concordaram, mas o tipo "%s" é arriscado — o Claude confere' % (' e '.join(serve), tipo))
@@ -454,7 +458,7 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
             if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
                 import threading; threading.Thread(target=_audita, args=(texto, R[n], rasc, aceita, prazo, compara, cima), daemon=True).start()
             return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)], 'gasto': zero}
-    if len(R) == 1 and serve:   # só um pôde responder (o outro fora)
+    elif len(R) == 1 and serve:   # só um pôde responder (o outro fora)
         n = serve[0]
         # A REGRA DO DONO (08/12: "usa PC + Groq + Claude; se o Groq cair, continua normalmente usando PC + Claude, e vice-versa"): os
         # três trabalham juntos; caiu um dos dois de baixo (pausa do minuto, a cota do dia, doente, sem chave — qualquer motivo), o que
@@ -462,7 +466,7 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
         if cotas.bolso(0) != 'mes':
             return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n], 'gasto': zero}
         caminho.append('só o %s respondeu (o outro fora) — o Claude confere com o rascunho' % n)
-    if not caminho or not ('arriscado' in caminho[-1] or 'o Claude confere com o rascunho' in caminho[-1]):
+    if not caminho or not any(x in caminho[-1] for x in ('arriscado', 'o Claude confere com o rascunho', 'o Claude decide')):
         caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
     tipo = next((R[n].get('tipo') for n in baixo if n in R and R[n].get('tipo')), None)
     comeca, C = rota(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), cima, peso or 'normal', tipo)   # peça 1: a rota de menor gasto

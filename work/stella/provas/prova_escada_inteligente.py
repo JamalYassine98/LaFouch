@@ -33,6 +33,10 @@ caso('o peso: simples · pesado · muito · normal', P == ['simples', 'pesado', 
 roda(Groq={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9}, PC={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9}, Haiku={'resposta': 'x'})
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='simples')
 caso('simples + o par concorda: o Claude nem é chamado e a conta é zero', not any(n in CH for n in ('Haiku', 'Sonnet', 'Opus')) and r['gasto']['usd'] == 0, (CH, r.get('gasto')))
+# 2b · a conversa do dono (dono 09/12 08:32: "quero que o Argus pense no degrau Haiku"): com créditos, o Claude decide mesmo com o par de acordo
+roda(Groq={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9}, PC={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9}, Haiku={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9})
+r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='simples', claude_decide=True)
+caso('claude_decide: o Haiku decide com o Groq e o PC de rascunho (o par concordou e mesmo assim o Claude pensa)', r['degrau'] == 'Haiku' and CH.count('Haiku') == 1 and 'RASCUNHOS DOS COLEGAS' in PERG[CH.index('Haiku')], (r.get('degrau'), CH))
 # 3 · a consulta pedida pelos de baixo nunca vai ao Claude
 roda(Groq={'consulta': {'onde': 'memoria', 'busca': 'chat único'}}, PC={'resposta': 'Não sei, senhor.', 'certeza': 0.4}, Haiku={'resposta': 'x', 'certeza': 0.9})
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='normal')
