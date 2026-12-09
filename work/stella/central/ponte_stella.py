@@ -256,14 +256,15 @@ MESA_INSTRUCAO = ('O dono abriu a MESA no celular dele e chamou você (%s). Voc�
                   'entra %s -  (o mesa.py lê a chave sozinho, do ambiente ou do Windows: NUNCA a escreva na conversa, num arquivo ou num commit; '
                   'nada de variável no comando — o Claude sem janela a bloqueia). Depois, em laço: '
                   'python3 tools/mesa.py escuta %s 900 ; a cada mensagem do dono para você, responda do que já sabe (não releia CLAUDE.md, FENIX nem '
-                  'regras: já estão com você; abra um arquivo só se a pergunta pedir) NA MESA com '
+                  'regras: a memória já veio na ordem; faltou um fato, indice.py busca) NA MESA com '
                   'python3 tools/mesa.py diz %s "<a sua resposta, curta, em português>" ; e volte a escutar. Pare quando a escuta disser que a mesa '
                   'fechou, ou depois de 50 minutos. Mudança no código só no seu ramo, como sempre. No resumo final: o que o dono pediu e o que você respondeu.')
 
 
 # A MESA É CONVERSA (dono 09/12 08:09: "quase 10 dólares em mensagens simples"): o peso, quem sabe é quem chama — a escada lia o texto
-# da ordem ("NUNCA a escreva…" = 'escrev' = programar) e mandava todo olho da mesa no Opus. Conversa = Sonnet.
-MESA_MODELO = 'sonnet'
+# da ordem ("NUNCA a escreva…" = 'escrev' = programar) e mandava todo olho da mesa no Opus. A conversa nasce no degrau de baixo
+# (dono 08:26: "haiku/sonnet/opus de forma inteligente"); o resto da escada (Groq+PC reforçando, o ajudante Sonnet/Opus) = partes 2 e 3.
+MESA_MODELO = 'haiku'
 
 
 def olhos_na_mesa(cod, chama, pede=None):

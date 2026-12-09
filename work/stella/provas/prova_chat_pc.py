@@ -55,7 +55,17 @@ caso('a resposta do Argus é só a dele (o recado não vai colado dentro dela)',
 # 6 · os olhos vêm sozinhos à mesa (dono 08/12): a mesa chamou sessões → um pedido ao olho–PC de cada uma (sem o Argus, sem robôs)
 PED2 = []
 ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q, modelo=None: PED2.append((s, t, q, modelo)) or s.lower() + '-x')
-caso('a mesa é conversa: os olhos da mesa vão no Sonnet, não no Opus (dono 09/12: 10 dólares em frases simples)', all(x[3] == 'sonnet' for x in PED2), PED2)
+caso('a mesa é conversa: os olhos da mesa nascem no Haiku, não no Opus (dono 09/12: 10 dólares em frases simples)', all(x[3] == 'haiku' for x in PED2), PED2)
+# 6b · a memória compartilhada, só o pedaço (dono 09/12 08:29): o cartão da FENIX + os trechos do índice vão DENTRO da ordem; nada de reler
+import tempfile; _r = tempfile.mkdtemp(); os.makedirs(os.path.join(_r, 'work/esbocos'))
+open(os.path.join(_r, 'work/esbocos/FENIX-APP.md'), 'w', encoding='utf-8').write('# F\n## Quem você é\nAPP implementa.\n## O feito\n' + 'x' * 9000 + '\n## ABERTO\n1. item 141\n')
+_p = {'id': 'app-1', 'papel': 'APP', 'tarefa': 'conserte o botão do carrinho', 'quem': 'chat'}
+_m = T.memoria_do_pedido(_p, _r, busca=lambda t, n: [{'arq': 'docs/APP-MAPA.md', 'linha': 9, 'texto': 'Carrinho: botão aprovado'}])
+_mm = T.memoria_do_pedido(dict(_p, quem='mesa 1'), _r, busca=lambda t, n: [{'arq': 'X', 'linha': 1, 'texto': 'NAO'}])
+_o = T.instrucao(_p, _m)
+caso('a memória: o cartão (quem + aberto, sem o feito longo) e o trecho do mapa vão na ordem; a mesa leva só o cartão; a ordem não manda reler o CLAUDE.md',
+     'APP implementa' in _m and 'item 141' in _m and 'xxx' not in _m and 'APP-MAPA.md:9' in _m and 'NAO' not in _mm and 'APP implementa' in _mm
+     and _m in _o and 'conserte o botão' in _o and 'NÃO releia' in _o, _o[:600])
 caso('a mesa chamou ARGUS, APP, ESBOCO e TITAN: o PC abre só os olhos APP e ESBOCO', [x[0] for x in PED2] == ['APP', 'ESBOCO'] and ids == ['app-x', 'esboco-x'], PED2)
 caso('a instrução: entrar SEM variável no comando (o mesa.py lê a chave sozinho; o Claude sem janela bloqueia "$…" — PC 09/12 07:55), escutar e responder com mesa.py diz, até a mesa fechar',
      all('$' not in t and ('entra %s -' % s) in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for s, t, _, _m in PED2), PED2)

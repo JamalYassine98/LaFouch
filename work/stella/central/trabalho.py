@@ -207,12 +207,40 @@ def modelo(p):
     return escada.modelo_sessao(p['tarefa'])[0]
 
 
-def instrucao(p):
+# A MEMÓRIA COMPARTILHADA, SÓ O PEDAÇO (dono na mesa 09/12 08:27–08:29: "por que todo chamado as sessões precisam ficar relendo TODA
+# a memória? vocês são parte da Stella"): o Claude só sabe o que lê, então o plantão (grátis, sem IA) entrega ao olho, DENTRO da ordem,
+# o cartão da sessão (quem é + o aberto, da FENIX) e os trechos da memória que o pedido toca — o olho não abre nada para começar.
+CARTAO_SECOES = re.compile(r'^##\s.*(quem|aberto|cargo|papel)', re.I | re.M)
+CARTAO_MAX, TRECHO_MAX = 2500, 500
+
+
+def cartao(papel, raiz):
+    """o cartão da sessão: só as seções 'quem você é' e 'aberto' da FENIX dela (cortadas), ou ''."""
+    try: t = open(os.path.join(raiz, 'work/esbocos/FENIX-%s.md' % papel), encoding='utf-8').read()
+    except OSError: return ''
+    partes = re.split(r'(?m)^(?=##\s)', t)
+    sel = [x.strip() for x in partes if CARTAO_SECOES.match(x)] or [t.strip()]
+    return '\n\n'.join(sel)[:CARTAO_MAX]
+
+
+def memoria_do_pedido(p, raiz, busca=None):
+    """o pedaço da memória que o pedido precisa: o cartão + os trechos que o índice acha para a tarefa (a mesa é conversa: só o cartão)."""
+    out = [cartao(p['papel'], raiz)]
+    if not str(p.get('quem') or '').startswith('mesa'):
+        try:
+            if busca is None: sys.path.insert(0, os.path.join(casa.raiz(), 'work/stella/memoria')); import indice; busca = indice.busca
+            out += ['[%s:%s] %s' % (r['arq'], r['linha'], r['texto'][:TRECHO_MAX]) for r in busca(p['tarefa'], 4)]
+        except Exception: pass
+    return '\n\n'.join(x for x in out if x)
+
+
+def instrucao(p, memoria=''):
     return ('Você é o olho %s–PC do Argus (parte da Stella): o músculo da sessão %s, que mora na nuvem e conversa com o dono. Ela te '
-            'mandou um trabalho. O CLAUDE.md (as regras) já vem carregado sozinho: NÃO o releia. Leia uma vez .claude/agents/%s.md e, se '
-            'existir, só o começo de work/esbocos/FENIX-%s.md (quem você é e o ABERTO) — a memória viva da SUA sessão: você e ela são a MESMA '
-            'sessão (dono 08/12), só o lugar muda. O resto (decisões, docs, a FENIX inteira) vem da MEMÓRIA: python3 work/stella/memoria/indice.py busca "assunto" '
-            '→ abra só o trecho indicado (dono 09/12: ler o necessário, não tudo de novo).\n\nO TRABALHO:\n%s\n\n'
+            'mandou um trabalho. O CLAUDE.md (as regras) já vem carregado sozinho e a MEMÓRIA que o trabalho precisa vem logo abaixo: NÃO '
+            'releia nada para começar (nem CLAUDE.md, nem a FENIX, nem .claude/agents/%s.md). Faltou um fato? python3 '
+            'work/stella/memoria/indice.py busca "assunto" e abra só o trecho indicado (dono 09/12: a memória é da Stella, compartilhada; '
+            'ler só o necessário). Você e a sessão de work/esbocos/FENIX-%s.md (o cartão abaixo sai dela) são a MESMA sessão (dono 08/12), só o lugar muda.\n\n'
+            'A MEMÓRIA (o pedaço deste trabalho):\n%s\n\nO TRABALHO:\n%s\n\n'
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você É a '
             'sessão: faça o trabalho inteiro do papel, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'
@@ -222,7 +250,7 @@ def instrucao(p):
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
             'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). Faça commits no caminho. No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
             '(arquivos), as provas que rodou e o resultado de cada uma, e o que precisa da sessão ou do dono.'
-            % (p['papel'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa'], ramo(p)))
+            % (p['papel'], p['papel'], p['papel'].lower(), p['papel'], memoria or '(nada achado)', p['tarefa'], ramo(p)))
 
 
 def _conta(pasta, p, info, log=''):
@@ -262,7 +290,8 @@ def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')
     # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource: 'none' = o plano); a última, o resultado
-    tarefa = instrucao(p) if not info.get('do_plano') else (instrucao(p) + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
+    ordem = instrucao(p, memoria_do_pedido(p, pasta))
+    tarefa = ordem if not info.get('do_plano') else (ordem + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
              'no meio; o que já foi feito está nesta pasta — confira com git status/git diff e continue de onde parou.)')
     pr = subprocess.Popen([claude, '-p', tarefa, '--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
                            '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
