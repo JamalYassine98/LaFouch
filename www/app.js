@@ -86,7 +86,10 @@
   function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
   function chatConversa() {
-    if (CANAL.comodo) return;   // a conversa é do dono: o cômodo de uma sessão não tem (src/nucleo/comodos.js)
+    // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
+    // a conversa é do DONO: o Enviar de lá não manda nada (senão um olho falaria com o Argus em nome dele sem ele ver) e ela não
+    // acompanha pedido nenhum. Falar de verdade é só na tela dele (a vez) — e na visita a barra que se vê e se usa é a da casa.
+    var rep = !!CANAL.comodo;
     if (!S.chat && (S.msConv || S.saConv)) S.chat = (S.saConv || []).concat(S.msConv || []).filter(function (m) { return !m.pensando; });   // a conversa de antes (as duas) vira uma só
     delete S.msConv; delete S.saConv;
     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
@@ -95,9 +98,9 @@
       fala: chatFala,
       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
-      envia: chatEnvia });
+      envia: rep ? function () {} : chatEnvia });
     if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
-    (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
+    if (!rep) (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
     chatDesenha();
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
@@ -242,8 +245,8 @@
     if (!c) { c = document.createElement('div'); c.id = 'comodos'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); }
     return c;
   }
-  // a tela de um cômodo = a tela da visita: a tela inteira menos a faixa da conversa e o chão sem a barra — a conversa nunca cobre o
-  // menu dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
+  // a tela de um cômodo = a TELA DO DONO, inteira (v677, a réplica igual à tela dele — 09/12 18:35): a mesma largura e a mesma altura,
+  // com a barra da conversa dentro dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
   function cmdTam() { return { w: innerWidth, h: cmdCamada().offsetHeight || innerHeight }; }
   function cmdAbre(ses) {
     var c = CMD.por[ses];
@@ -410,6 +413,7 @@
   function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }
   // o cômodo que o dono está visitando ('' = nenhum): a foto DO APARELHO só vale aí — ela é do que o senhor vê
   function cmdVisita() { return S.view === 'reucam' && CMD.por[S.reuVez] ? S.reuVez : ''; }
+  function cmdVisitado() { var c = CMD.por[cmdVisita()]; return c && c.w || null; }   // a janela do cômodo que o dono está visitando
   function cmdOlho(ses) { var c = CMD.por[ses]; try { return cmdVisita() === ses && c.w ? c.w.__lfComodo.olho() : null; } catch (e) { return null; } }
   // O CHAMADO: o aviso do topo (o do chat único, lfAvisoTopo) "Senhor, venha ver: <tela> › <botão>" com "Ir ›"; fica até o senhor tocar
   function cmdChama(ses, tela, nome) {
@@ -2568,9 +2572,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 676;
+  var APP_BUILD = 677;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.80.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.80.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -22133,8 +22137,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // senão a barra de baixo (quando é ela que está no pé da tela), senão nada (câmera, Estúdio, barra ao lado no PC) — aí vale o padrão do CSS.
   function chaoMede() {
     var H = window.innerHeight, px = 0,
-      jn = [].slice.call(document.querySelectorAll('.ljJn:not(.ljSai)')).pop();
-    if (jn) {
+      jn = [].slice.call(document.querySelectorAll('.ljJn:not(.ljSai)')).pop(),
+      rep = cmdVisitado();   // na visita a um cômodo (a tela inteira), o pé da tela é o pé DELE: a conversa da casa fica onde a dele está
+    if (rep) px = parseFloat(rep.document.documentElement.style.getPropertyValue('--chao')) || 0;
+    else if (jn) {
       // a janela descansa no pé da tela; mede-se pela distância ao pé DELA, para valer também enquanto ela sobe
       var jr = jn.getBoundingClientRect(), topo = null;
       [].forEach.call(jn.querySelectorAll('button'), function (b) {

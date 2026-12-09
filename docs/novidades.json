@@ -1,7 +1,8 @@
 {
- "nome": "5.80.1",
+ "nome": "5.80.2",
  "notas": [
-  "A réplica das sessões ganhou a faixa do Teste, igual à da sua tela."
+  "A réplica das sessões agora tem o tamanho inteiro da sua tela e a barra \"Chame pelo nome…\" no mesmo lugar.",
+  "Na visita à câmera a réplica aparece em tela cheia."
  ],
- "build": 676
+ "build": 677
 }

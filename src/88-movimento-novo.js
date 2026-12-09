@@ -206,8 +206,10 @@
   // senão a barra de baixo (quando é ela que está no pé da tela), senão nada (câmera, Estúdio, barra ao lado no PC) — aí vale o padrão do CSS.
   function chaoMede() {
     var H = window.innerHeight, px = 0,
-      jn = [].slice.call(document.querySelectorAll('.ljJn:not(.ljSai)')).pop();
-    if (jn) {
+      jn = [].slice.call(document.querySelectorAll('.ljJn:not(.ljSai)')).pop(),
+      rep = cmdVisitado();   // na visita a um cômodo (a tela inteira), o pé da tela é o pé DELE: a conversa da casa fica onde a dele está
+    if (rep) px = parseFloat(rep.document.documentElement.style.getPropertyValue('--chao')) || 0;
+    else if (jn) {
       // a janela descansa no pé da tela; mede-se pela distância ao pé DELA, para valer também enquanto ela sobe
       var jr = jn.getBoundingClientRect(), topo = null;
       [].forEach.call(jn.querySelectorAll('button'), function (b) {

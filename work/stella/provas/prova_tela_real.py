@@ -45,6 +45,9 @@ with sync_playwright() as pw:
     prova('a vez: livre = a ESBOCO a pega; ocupada = a APP entra na fila e a ordem diz de quem é', rp.get('ok') and rq.get('ok') is False and 'ESBOCO' in rq.get('erro', '') and 'fila' in rq.get('erro', ''), rq.get('erro', ''))
     fx = pg.evaluate("()=>{const a=document.getElementById('canalFaixa'),d=document.querySelector('#comodos iframe').contentWindow.document.getElementById('canalFaixa');return [a&&a.textContent,d&&d.textContent,a&&a.className,d&&d.className]}")
     prova('a réplica tem a faixa do canal, com o mesmo texto e a mesma cor da casa', fx[0] and fx[0] == fx[1] and fx[2] == fx[3], json.dumps(fx, ensure_ascii=False))
+    rb = pg.evaluate("""()=>{const q=d=>{const e=d.querySelector('.cvz .tvCx'),i=e&&e.querySelector('input');if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),i&&i.placeholder]};
+      const f=document.querySelector('#comodos iframe');return {casa:q(document),rep:q(f.contentWindow.document),tam:[parseFloat(f.style.width),parseFloat(f.style.height)],tela:[innerWidth,innerHeight]}}""")
+    prova('a réplica tem o tamanho inteiro da tela do dono e a barra da conversa no mesmo lugar', rb['rep'] and rb['rep'] == rb['casa'] and rb['tam'] == rb['tela'], json.dumps(rb, ensure_ascii=False))
     antes = pg.evaluate(COMODOS)
     # 1. com a vez, as ordens são cumpridas na tela do dono
     r1 = pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'ESBOCO'})

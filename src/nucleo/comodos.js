@@ -20,8 +20,8 @@
     if (!c) { c = document.createElement('div'); c.id = 'comodos'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); }
     return c;
   }
-  // a tela de um cômodo = a tela da visita: a tela inteira menos a faixa da conversa e o chão sem a barra — a conversa nunca cobre o
-  // menu dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
+  // a tela de um cômodo = a TELA DO DONO, inteira (v677, a réplica igual à tela dele — 09/12 18:35): a mesma largura e a mesma altura,
+  // com a barra da conversa dentro dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
   function cmdTam() { return { w: innerWidth, h: cmdCamada().offsetHeight || innerHeight }; }
   function cmdAbre(ses) {
     var c = CMD.por[ses];
@@ -188,6 +188,7 @@
   function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }
   // o cômodo que o dono está visitando ('' = nenhum): a foto DO APARELHO só vale aí — ela é do que o senhor vê
   function cmdVisita() { return S.view === 'reucam' && CMD.por[S.reuVez] ? S.reuVez : ''; }
+  function cmdVisitado() { var c = CMD.por[cmdVisita()]; return c && c.w || null; }   // a janela do cômodo que o dono está visitando
   function cmdOlho(ses) { var c = CMD.por[ses]; try { return cmdVisita() === ses && c.w ? c.w.__lfComodo.olho() : null; } catch (e) { return null; } }
   // O CHAMADO: o aviso do topo (o do chat único, lfAvisoTopo) "Senhor, venha ver: <tela> › <botão>" com "Ir ›"; fica até o senhor tocar
   function cmdChama(ses, tela, nome) {
