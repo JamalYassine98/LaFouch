@@ -11,3 +11,4 @@ AJUSTE (dono 08/12: "no seu esboço busca, ele pisca o ícone do produto agora")
 (cartões novos no DOM) e cada foto nova nascia apagada e voltava em .45 s ("b. fotos carregando"). Jeito natural: a foto que JÁ
 apareceu (pelo endereço) nasce pronta (classe lfJa, sem o esmaecer); só a que chega pela 1ª vez tem o brilho cinza e a entrada.
 A prova passou a contar também o que há DENTRO do cartão (a foto): HOJE 4/6 · PROPOSTA 6/6.
+AINDA FALTA (dono 08/12: "olha o ícone do LOTE KAZWINI, ele fica piscando quando você digita… veremos isso depois, quando chegar a hora de corrigir os bugs do app no laboratório"): o cartão de lote não tem foto, então a caixa (.pbox) nunca ganha lfOk e o brilho cinza (::after, lfShm) recomeça a cada redesenho — provável 3ª causa, a conferir. A prova não pegou porque conta só o que apaga (opacidade), não o brilho. PARA DEPOIS (laboratório).
