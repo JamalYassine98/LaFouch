@@ -9,7 +9,19 @@
  "onde": "pc",
  "modelo": "opus",
  "estado": "rodando",
- "conta": "plano",
+ "conta": "api",
  "teto_hoje_usd": 32.94,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 1,
+  "cinco_horas": 0.09,
+  "estado": "rejected"
+ },
+ "do_plano": {
+  "fim": "2026-12-09 04:08:05",
+  "voltas": 1,
+  "limite": true,
+  "resumo": "You've hit your weekly limit · resets Dec 12, 2am (America/Asuncion)"
+ }
 }
