@@ -1,0 +1,14 @@
+{
+ "id": "esboco-1209-005900",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "696189e783c384068502d1f804729275c4c965b4",
+ "ramo": "pc/esboco/esboco-1209-005900",
+ "pedido_em": "2026-12-09 00:59:00",
+ "comeco": "2026-12-08 22:00:10",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 24.79,
+ "gasto_hoje_usd": 0.41
+}
