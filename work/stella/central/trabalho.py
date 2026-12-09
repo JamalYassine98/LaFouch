@@ -229,7 +229,7 @@ def _conta(pasta, p, info, log=''):
     json.dump(info, open(os.path.join(d, p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if log: open(os.path.join(d, p['id'] + '.log'), 'w', encoding='utf-8').write(log[-60000:])
     _g(pasta, 'add', '-A'); _g(pasta, '-c', 'user.name=Argus PC', '-c', 'user.email=argus-pc@lafouch', 'commit', '-qm',
-                               'olho %s–PC · %s · %s' % (p['papel'], p['id'], info['estado']))
+                               'olho %s–%s · %s · %s' % (p['papel'], 'NUVEM' if info.get('onde') == 'nuvem' else 'PC', p['id'], info['estado']))
     return _g(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p)).returncode == 0
 
 
@@ -238,7 +238,8 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(   # o instalador põe em ~/.local/bin, que o
         (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)   # plantão (aberto pela Stella) pode não ter no caminho
     pasta = os.path.join(pasta_sessoes, p['papel'].lower())
-    info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora()}
+    info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora(),
+            'onde': os.environ.get('STELLA_ONDE') or 'pc'}
     if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
     _g(raiz, 'worktree', 'prune')
     r = _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, p['commit'])
@@ -343,6 +344,7 @@ def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print):
         if bruto.get('para') and p['id'] in _RODANDO: para(p['id']); feitos.append((p['id'], 'parado')); continue
         if p['id'] in _RODANDO: continue
         r = resultado(raiz, p)
+        if r and r.get('onde') == 'nuvem': continue   # o OLHO NA NUVEM pegou (o PC estava desligado): é dele até o fim (work/esbocos/olhos-nuvem)
         if r and r.get('estado') == 'rodando':   # ficou "rodando" de antes de o plantão religar: ninguém o acompanha mais — conta por quê
             try: _orfao(raiz, p, r, pasta_sessoes); feitos.append((p['id'], 'erro'))
             except Exception as x: avisa('trabalho %s: não marquei o órfão (%s)' % (p['id'], x))

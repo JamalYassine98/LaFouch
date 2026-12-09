@@ -30,3 +30,5 @@ Os CRÉDITOS da API são os do mês (claude_mes_usd, o teto do dia do trabalho.p
 - Os OLHOS na câmera do escritório dizem "na nuvem" em vez de "no PC" (o mesmo estado; texto já aprovado no cartão do olho).
 - Esta conversa (a ESBOCO aqui) continua pelo plano: com o plano em 100%, o senhor fala com as sessões pelo CHAT do app ("Esboço, …"),
   e quem trabalha é o olho na nuvem, pelos créditos.
+
+## DECIDIDO (dono 09/12): "Sim use o github actions" — opção A. FEITO (ESBOCO): .github/workflows/olho-nuvem.yml + work/stella/central/olho_nuvem.py (o mesmo trabalho.py; onde="nuvem" no resultado; o PC não toca no pedido da nuvem; teto do dia OLHO_NUVEM_TETO_USD, padrão US$ 10, somado dos resultados de hoje nos ramos). prova_olho_nuvem 11/11, prova_trabalho 41/41. FALTA (dono): o segredo ANTHROPIC_API_KEY no GitHub (Settings › Secrets and variables › Actions); sem ele o robô não faz nada.

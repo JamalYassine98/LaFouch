@@ -1,0 +1,75 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella
+# OS OLHOS NA NUVEM (dono 09/12: "Sim! É a mesma lógica: tudo na nuvem e o PC é o potenciador" · "Sim use o github actions"; esboço
+# work/esbocos/olhos-nuvem). O MESMO pedido de sempre (docs/status/pc/<id>.json no main), o MESMO trabalho.py (a instrução, o ramo
+# pc/<papel>/<id>, o resumo) — só muda ONDE: quando o PC não pegou o pedido em ESPERA (está desligado), uma máquina do GitHub Actions
+# (.github/workflows/olho-nuvem.yml) o faz pelos CRÉDITOS da API (lá não existe o login do plano). O resultado leva onde="nuvem": o PC,
+# quando volta, não toca nesse pedido. Teto: o gasto de HOJE dos olhos na nuvem (somado dos resultados nos ramos) até TETO_USD.
+import os, time, json, subprocess
+sys.path.insert(0, casa.central()); import trabalho as T
+
+ESPERA = 6 * 60                                          # s: o PC olha a cada minuto; sem resultado em 6 min = o PC não está
+TETO_USD = float(os.environ.get('OLHO_NUVEM_TETO_USD') or 10)   # por dia, dos olhos na nuvem (o dono muda na variável do robô)
+
+
+def _em(p):
+    try: return time.mktime(time.strptime(str(p.get('em'))[:19], '%Y-%m-%d %H:%M:%S'))
+    except (ValueError, TypeError): return 0
+
+
+def gasto_hoje(raiz):
+    """o que os olhos na nuvem gastaram HOJE (UTC), somado dos resultados nos ramos pc/* (a máquina do GitHub não guarda nada)."""
+    dia, t = '-%s-' % time.strftime('%m%d', time.gmtime()), 0.0
+    for r in T._g(raiz, 'for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/pc').stdout.split():
+        pid = r.rsplit('/', 1)[-1]
+        if dia not in pid: continue   # o id já traz o dia (esboco-1209-…): só os de hoje
+        try: j = json.loads(T._g(raiz, 'show', '%s:%s/resultados/%s.json' % (r, T.PASTA, pid)).stdout)
+        except ValueError: continue
+        if j.get('onde') == 'nuvem': t += float(j.get('custo_usd') or 0)
+    return t
+
+
+def pendentes(raiz, agora=None):
+    """os pedidos que o PC NÃO pegou: válidos, sem resultado, sem "para", nem da mesa (o olho na mesa precisa da chave do PC), e com ESPERA."""
+    agora = agora or time.time(); out = []
+    for b in T.pedidos(raiz):
+        try: p = T.valida(b)
+        except ValueError: continue
+        if b.get('para') or str(p.get('quem') or '').startswith('mesa') or T.resultado(raiz, p): continue
+        if agora - _em(p) >= ESPERA: out.append(p)
+    return sorted(out, key=_em)
+
+
+def roda(raiz, p, pasta):
+    """um pedido inteiro aqui (em primeiro plano): começa, espera, fecha — pelos créditos."""
+    os.environ['STELLA_ONDE'] = 'nuvem'
+    T.conta = lambda *a, **k: 'api'                                  # na nuvem só há os créditos
+    T.teto_hoje = lambda *a, **k: TETO_USD; T.gasto_hoje = lambda *a, **k: gasto_hoje(raiz)
+    est = T.comeca(raiz, p, claude=os.environ.get('STELLA_CLAUDE') or 'claude', pasta_sessoes=pasta)
+    if est != 'rodando': return est
+    t0 = time.time()
+    while T._RODANDO[p['id']]['proc'].poll() is None:
+        if time.time() - t0 > T.TEMPO_MAX: T.para(p['id'], 'passou de %d min' % (T.TEMPO_MAX // 60)); return 'parado'
+        time.sleep(10)
+    est = T._fecha(p['id'])
+    while est == 'rodando' and p['id'] in T._RODANDO:   # (a nuvem não tem plano: não há o "segue pelos créditos", mas espera por segurança)
+        time.sleep(10)
+        if T._RODANDO[p['id']]['proc'].poll() is not None: est = T._fecha(p['id'])
+    return est
+
+
+def main(raiz=None, pasta=None, maximo=3):
+    raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/olho-nuvem'
+    if not T._chave(): print('olho na nuvem: sem a chave da API (segredo ANTHROPIC_API_KEY) — nada a fazer'); return []
+    feitos = []
+    for p in pendentes(raiz)[:maximo]:
+        if gasto_hoje(raiz) >= TETO_USD: print('olho na nuvem: o teto de hoje (US$ %.2f) foi atingido — o resto espera' % TETO_USD); break
+        if T.resultado(raiz, p): continue   # alguém pegou enquanto o anterior rodava
+        print('olho na nuvem: %s (%s)' % (p['id'], p['papel']), flush=True)
+        try: feitos.append((p['id'], roda(raiz, p, pasta)))
+        except Exception as e: feitos.append((p['id'], 'erro: %s' % str(e)[:200]))
+        print('olho na nuvem: %s → %s' % feitos[-1], flush=True)
+    return feitos
+
+
+if __name__ == '__main__':
+    main()

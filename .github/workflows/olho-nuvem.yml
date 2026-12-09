@@ -1,0 +1,46 @@
+name: Olho na nuvem (o PC desligado)
+
+# OS OLHOS NA NUVEM (dono 09/12: "Sim use o github actions"; work/esbocos/olhos-nuvem): o pedido às sessões (docs/status/pc/<id>.json
+# no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — o mesmo trabalho.py, o mesmo ramo pc/<papel>/<id>.
+# Só o TESTE (a lista do que o olho pode — trabalho.py PODE/NUNCA — vale igual; o oficial continua fechado). Sem o segredo
+# ANTHROPIC_API_KEY, não faz nada.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/status/pc/*.json']
+  schedule:
+    - cron: '7,22,37,52 * * * *'   # a rede de segurança: pedido que ficou para trás (de 15 em 15 min)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # empurrar só os ramos pc/* (e o que o papel publica no Teste)
+  actions: write    # o robô do Teste (publicar-app) por dispatch
+
+concurrency:
+  group: olho-nuvem
+  cancel-in-progress: false
+
+jobs:
+  olho:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Esperar o PC (se ele está ligado, pega em até 1 min)
+        if: github.event_name == 'push'
+        run: sleep 390
+      - name: O Claude Code
+        env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "sem o segredo ANTHROPIC_API_KEY: o olho na nuvem não liga"; exit 0; fi
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
+          git config --global user.name "Argus nuvem"; git config --global user.email "argus-nuvem@lafouch"
+      - name: Os pedidos que o PC não pegou
+        env:
+          ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}'
+          GH_TOKEN: '${{ github.token }}'
+          OLHO_NUVEM_TETO_USD: '${{ vars.OLHO_NUVEM_TETO_USD }}'
+        run: python3 work/stella/central/olho_nuvem.py
