@@ -8,11 +8,11 @@
  "comeco": "2026-12-09 04:06:58",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 32.94,
- "gasto_hoje_usd": 0.0,
- "fonte_chave": "none",
+ "gasto_hoje_usd": 0.53,
+ "fonte_chave": "ANTHROPIC_API_KEY",
  "plano": {
   "semana": 1,
   "cinco_horas": 0.09,
@@ -23,5 +23,11 @@
   "voltas": 1,
   "limite": true,
   "resumo": "You've hit your weekly limit · resets Dec 12, 2am (America/Asuncion)"
- }
+ },
+ "saiu": 0,
+ "fim": "2026-12-09 04:09:00",
+ "minutos": 1.0,
+ "resumo": "Não entrei na mesa, então não li nenhuma mensagem do dono e não respondi nada lá.\n\nDois problemas me travaram:\n1. **Falta a chave:** este olho–PC foi aberto sem a variável `ARGUS_MESA_CHAVE`. Ela não existe no ambiente e não há outra variável de chave de mesa. A nuvem de teste (`mesaEntra`) respondeu 403, \"a chave não confere\".\n2. **IDEIAS não é sessão da mesa:** o `tools/mesa.py` só aceita APP, ESBOCO, NUVEM, SITE e PC (linha 24), no ramo e também no main. Mesmo com a chave, o `entra` para em \"sessão desconhecida\". IDEIAS só aparece em `work/stella/central/quem.py`, que decide para quem é cada mensagem.\n\nNão mudei nenhum arquivo e não fiz commit.\n\n**Precisa do dono:**\n- decidir se IDEIAS entra na mesa;\n- se sim, gerar a chave dela: `mesa.py chave IDEIAS`, guardada no \"Cofre da Mesa — IDEIAS\", com a impressão digital enviada à NUVEM;\n- a NUVEM incluir IDEIAS na lista da `mesaEntra`;\n- o plantão abrir este olho–PC com a chave no ambiente.\n\nPara a sessão: tirando isso, colocar IDEIAS em `SESSOES` no `mesa.py` é uma linha. Mas não adianta sem a chave e sem a NUVEM aceitar IDEIAS.",
+ "voltas": 11,
+ "custo_usd": 0.2905322000000001
 }
