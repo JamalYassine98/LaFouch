@@ -329,6 +329,29 @@ diff --git a/src/89c-sala-argus-conversa.js b/src/89c-sala-argus-conversa.js
    function msBalao(m) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce)
      var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
      if (cena && cena.fala) cena.fala(m ? m.de : null);
+diff --git a/src/96-ajustes.js b/src/96-ajustes.js
+--- a/src/96-ajustes.js
++++ b/src/96-ajustes.js
+@@ -16,7 +16,8 @@
+     return JSON.stringify({ app: 'lafouch', v: 1, ts: Date.now(), d: d });
+   }
+   // Restaura os dados a partir do texto do backup. Devolve '' se deu certo, ou a mensagem de erro.
+-  function restaurarDados(txt) {
++  // exato = as fotos ficam EXATAMENTE as da cópia (o ponto da mesa e os cômodos, src/nucleo/comodos.js); sem ele, as deste aparelho ficam
++  function restaurarDados(txt, exato) {
+     var o;
+     try {
+       o = JSON.parse(txt);
+@@ -35,7 +36,8 @@
+       PERSIST.forEach(function (k) {
+         if (o.d[k] !== undefined && SEM_BACKUP.indexOf(k) < 0) S[k] = o.d[k];
+       });
+-      if (o.d.fotos && typeof o.d.fotos === 'object') {
++      if (exato) S.fotos = o.d.fotos && typeof o.d.fotos === 'object' ? o.d.fotos : {};
++      else if (o.d.fotos && typeof o.d.fotos === 'object') {
+         /* o backup não apaga as fotos que já estão neste aparelho: elas só saem se o modelo não existir mais */
+         var refs = {},
+           nf = {},
 diff --git a/src/97-push.js b/src/97-push.js
 --- a/src/97-push.js
 +++ b/src/97-push.js
@@ -646,19 +669,24 @@ diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
      };
    }
    function salvarAgora() {
-+    if (CANAL.comodo) return true;
++    if (CANAL.comodo) return true;   // o cômodo de uma sessão guarda PELA CASA, pela ordem (src/nucleo/comodos.js, cmdOrdem): um escritor só
      var d = {},
        okLs = true,
        grandes = BIG_PRONTO && IDBOK;
-@@ -561,6 +562,7 @@
+@@ -557,10 +558,12 @@
+         salvoAviso(false);
+       }
+     }
++    cmdEspalha();   // os cômodos abertos recebem os dados como ficaram
+     return okLs;
    }
    // Agenda o salvamento (debounce).
    function saveSoon() {
-+    if (CANAL.comodo) return;   // o cômodo de uma sessão só lê a casa (src/nucleo/comodos.js): nada dele vai para o aparelho nem para a nuvem
++    if (CANAL.comodo) return;   // o cômodo não escreve: o que a ordem da sessão mudou vai à casa (src/nucleo/comodos.js, cmdOrdem)
      clearTimeout(saveT);
      saveT = setTimeout(function () {
        salvarAgora();
-@@ -587,6 +589,7 @@
+@@ -587,6 +590,7 @@
      haviaSalvo = !!localStorage.getItem(SK);
    } catch (e) {}
    loadSaved();
@@ -666,7 +694,7 @@ diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
    // v438: espera o IndexedDB entregar as listas grandes antes de abrir o app (limite de 1,5 s; se demorar, abre assim mesmo
    // e NÃO grava as listas grandes até ler o que estava lá).
    function lfBoot() {
-@@ -620,6 +623,7 @@
+@@ -620,6 +624,7 @@
        lancarMelhoria: lancarMelhoria, lancarImprevisto: lancarImprevisto, lancarPagamento: lancarPagamento,
        desfazerPagamento: desfazerPagamento, hashPinAntigo: hashPinAntigo, confereHash: confereHash, pisoPeca: pisoPeca, faixaOf: faixaOf, contasPeca: contasPeca, volTipos: volTipos, nvDestaque: nvDestaque, vitProduto: vitProduto, ofertaManut: ofertaManut, ofertaFim: ofertaFim, vitConfere: vitConfere, pixEmailCheca: pixEmailCheca, c149Trava: c149Trava, appLib: appLib, estFotoServe: estFotoServe, cntDecisoes: cntDecisoes, pixSemParItens: pixSemParItens, rowLabel: rowLabel, renderDetail: function (ref, opt) { return renderDetail(ref, opt); }, nDias: nDias, precosTelaHtml: precosTelaHtml, lkSolto: lkSolto, lkLinha: lkLinha, camNivelDe: camNivelDe, confereGiro: confereGiro, estTem: estTem, pn: pn, invPrecosAcorrigir: invPrecosAcorrigir, notifAgora: notifAgora, invResumo: invResumo, invParados: invParados, lfJanela: lfJanela, popErr: popErr, lcThumb: lcThumb, contVelhos: contVelhos, paginas: paginas, cpVagas: cpVagas, cpFluxo: cpFluxo, cpMensagem: cpMensagem, aprendeFator: aprendeFator, primeiraCompraTipos: primeiraCompraTipos, estGaleria: estGaleria, corNova: corNova, coresDaLoja: coresDaLoja, corProximaClasse: corProximaClasse, estGiroGuarda: estGiroGuarda, galQuadro: galQuadro, galGrausPorPx: galGrausPorPx, estCamTag: estCamTag, c149Cabe: c149Cabe, medeQuadro: medeQuadro, cupTemaProx: cupTemaProx, semanaTema: semanaTema, giroGrava: giroGrava, estGiroEscolhe: estGiroEscolhe, vistasBusca: vistasBusca, vitNuvemTira: vitNuvemTira, siteFaltaDados: siteFaltaDados, pTesteMigra: pTesteMigra, siteAviso: siteAviso, siteSet: siteSet, vitSync: vitSync, fillAdd: fillAdd, sazonFator: sazonFator, calcPacote: calcPacote, prodStats: prodStats, reposicao: reposicao, parados: parados, curvaAbc: curvaAbc, sugestoes: sugestoes, metaInfo: metaInfo, backupDados: backupDados, volumeEfetivo: volumeEfetivo, restaurarDados: restaurarDados, abaixoDoPiso: abaixoDoPiso, perdasPropositais: perdasPropositais, ACT: ACT, logDespesa: logDespesa, entradaEstoque: entradaEstoque, syncTipos: syncTipos, avisosVenc: avisosVenc, efeitoCambio: efeitoCambio, reservaCambioContas: reservaCambioContas, expOrig: expOrig, proxVenc: proxVenc, resultadoMes: resultadoMes, fluxoCaixa: fluxoCaixa, capitalEstoque: capitalEstoque, dolarFavoravel: dolarFavoravel, cotacaoPar: cotacaoPar, primeiroUso: primeiroUso, precoPerigoso: precoPerigoso, formaSel: formaSel, hashPin: hashPin, exigirAuth: exigirAuth, pinAtivo: pinAtivo, resultadoCsv: resultadoCsv, ccDias: ccDias, addSale: addSale, periodoAtual: periodoAtual, vendasPeriodo: vendasPeriodo, showSplit: showSplit, cartFinalizar: cartFinalizar, totFmt: totFmt, rFmt: rFmt, livre3: livre3, trocarPlano: trocarPlano, trocarRegistrar: trocarRegistrar, trocarDesfazer: trocarDesfazer, trocarLivre: trocarLivre, fonteDolar: fonteDolar, separacaoMoedas: separacaoMoedas, rateDe: rateDe, fxLoja: fxLoja, FX_MARGEM: FX_MARGEM, tFor: tFor, cartPrevia: cartPrevia, gs: gs, tipoOf: tipoOf, descartar: descartar, ajusteEstoque: ajusteEstoque, exclusaoEstoque: exclusaoEstoque, limpaRefExcluido: limpaRefExcluido, refAuto: refAuto, pisoDoRef: pisoDoRef, siteCheck: siteCheck, quickOpen: quickOpen, quickGo: quickGo, simRank: simRank, imgSig: imgSig, lfEntrada: lfEntrada, cloneDe: cloneDe, rascunhoGuardar: rascunhoGuardar, warpDoc: warpDoc
      };
@@ -888,7 +916,7 @@ diff --git a/src/nucleo/comodos.js b/src/nucleo/comodos.js
 new file mode 100644
 --- /dev/null
 +++ b/src/nucleo/comodos.js
-@@ -0,0 +1,104 @@
+@@ -0,0 +1,224 @@
 +  // ===== OS CÔMODOS (Fila 144 · A REUNIÃO NOVA, aprovada pelo dono 08/12 23:1x — work/esbocos/reuniao-nova/ESBOCO.md) =====
 +  // "Trabalhar sem puxar o dono": NENHUMA ordem de sessão mexe na tela do DONO. Cada sessão da mesa ganha o SEU CÔMODO = o MESMO app
 +  // (o mesmo index.html, a mesma origem = os mesmos dados) aberto escondido dentro do app do dono, um por sessão; as ordens dela (aba,
@@ -896,10 +924,14 @@ new file mode 100644
 +  // A tela do dono só muda pelo dedo dele. A CÂMERA de cada sessão (o cartão do olho: o escritório do Argus e a mesa da sala de reunião)
 +  // é o próprio cômodo em miniatura, ao vivo; tocar = a VISITA (o cômodo cresce para a tela inteira; o "‹" da navegação diz de onde o
 +  // dono veio e o devolve lá). Só a ordem "chama" chega ao dono — e nem ela mexe na tela: vira o aviso do topo (Ir › = a visita).
-+  // O cômodo SÓ LÊ a casa (canal.js, CANAL.comodo): nunca guarda, nunca fala com a nuvem, sem mesa e sem conversa; mexer de verdade
-+  // nos dados é o laboratório (a parte seguinte, a cópia). UMA camada (#comodos), fixa: o iframe NUNCA muda de lugar no DOM (mudar
-+  // recarrega o app de dentro) — quem anda é o transform, até a VAGA (.cmdVaga) da câmera ou da visita, medida a cada quadro.
-+  var CMD = { por: {}, laco: 0, volta: 0 };   // por sessão: { f: o iframe, w: a janela de dentro quando chegou, espera: [], tela: '' }
++  // OS DADOS (dono 09/12 00:0x: "podemos DESFAZER e REFAZER quantas vezes for necessário"): o cômodo GUARDA de verdade — os dados do
++  // Teste são um só, e quem escreve no aparelho e sincroniza é só a CASA (o app do dono): o cômodo entrega à casa o que a ORDEM da
++  // sessão mudou (nos termos da cópia de segurança do app, backupDados, sem as chaves deste aparelho) e a casa guarda, sincroniza e
++  // passa aos outros cômodos (restaurarDados, o mesmo caminho de restaurar uma cópia). Sem
++  // mesa e sem conversa no cômodo; sem as chaves da nuvem nem o PIN do dono. O PONTO de cada sessão (ponto · desfaz · refaz) mora aqui.
++  // UMA camada (#comodos), fixa: o iframe NUNCA muda de lugar no DOM (mudar recarrega o app de dentro) — quem anda é o transform, até a
++  // VAGA (.cmdVaga) da câmera ou da visita, medida a cada quadro.
++  var CMD = { por: {}, laco: 0, volta: 0, visto: '' };   // por sessão: { f: o iframe, w: a janela de dentro quando chegou, espera: [], tela: '' } · visto = os últimos dados que o cômodo tem
 +  function cmdLiga() { return !CANAL.comodo && CANAL.aoVivo === true; }
 +  function cmdSoLe() { S.nuvem = {}; S.pinHash = ''; }   // dentro do cômodo: a casa sem as chaves do dono (só na memória; a tela é a mesma)
 +  function cmdCamada() {
@@ -922,16 +954,73 @@ new file mode 100644
 +    return c;
 +  }
 +  // o app de dentro avisa que chegou (teste-ao-vivo.js, ao abrir com CANAL.comodo) — só o iframe que ESTE app abriu é aceito
-+  if (cmdLiga()) window.__lfComodos = { chegou: function (ses, w) {
-+    var c = CMD.por[ses]; if (!c || c.f.contentWindow !== w) return;
-+    c.w = w; c.espera.splice(0).forEach(function (ok) { ok(w); }); cmdSegue();
-+  } };
++  function cmdDeles(ses, w) { var c = CMD.por[ses]; return c && c.f.contentWindow === w ? c : null; }
++  if (cmdLiga()) window.__lfComodos = {
++    chegou: function (ses, w) {
++      var c = cmdDeles(ses, w); if (!c) return;
++      // o cômodo nasce do que está guardado no aparelho; a casa pode ter na memória algo mais novo (ainda por guardar): ele começa dos
++      // dados DELA — senão a primeira gravação dele levaria o velho de volta para a casa
++      c.w = w; w.__lfComodo.recebe(backupDados());
++      c.espera.splice(0).forEach(function (ok) { ok(w); }); cmdSegue();
++    },
++    // uma ordem da sessão mudou dados no cômodo: a casa põe SÓ o que mudou por cima dos dados dela (o que a casa tem de mais novo
++    // fica), guarda e sincroniza pelo caminho de sempre (salvarAgora passa aos outros cômodos)
++    guarda: function (ses, w, muda) {
++      if (!cmdDeles(ses, w)) return;
++      var o = JSON.parse(backupDados()); Object.assign(o.d, muda); cmdVolta(JSON.stringify(o));
++    }
++  };
 +  // DENTRO DO CÔMODO: a porta que só o app do dono usa — cumprir a ordem (o mesmo tvCumpre, com o ponteiro desta sessão), dizer a tela
-+  // e o ponteiro — e o aviso de que chegou, com o app já aberto (o fim do lfBoot)
++  // e o ponteiro, receber os dados da casa, tirar a foto de si — e o aviso de que chegou, com o app já aberto (o fim do lfBoot)
 +  function cmdChegou() {
-+    TV_QUEM = CANAL.comodo;
-+    window.__lfComodo = { faz: tvCumpre, tela: tvTela, rato: function () { return TV_RATOS[CANAL.comodo] || null; } };
++    TV_QUEM = CANAL.comodo; CMD.visto = cmdSemHora(backupDados());
++    window.__lfComodo = { faz: cmdOrdem, tela: tvTela, rato: function () { return TV_RATOS[CANAL.comodo] || null; }, recebe: cmdRecebe, retrata: cmdRetrata };
 +    try { window.parent.__lfComodos.chegou(CANAL.comodo, window); } catch (e) {}
++  }
++  // ---------- OS DADOS: um escritor só (a casa) ----------
++  // a cópia sem a hora em que foi tirada: duas cópias dos mesmos dados = o mesmo texto
++  function cmdSemHora(txt) { return String(txt).replace(/^\{"app":"lafouch","v":1,"ts":\d+,/, '{'); }
++  // no cômodo, quem leva dados à casa é a ORDEM da sessão: o que ela mudou (os dados antes × depois dela) vai para a casa guardar. O
++  // relógio do app (o câmbio, os avisos, a nuvem) é da casa: o que muda sozinho no cômodo fica só na memória dele e a casa o cobre
++  // (por isso salvarAgora/saveSoon não escrevem no cômodo — dois relógios nos mesmos dados brigariam)
++  function cmdOrdem(o) {
++    var antes = JSON.parse(backupDados()).d;
++    return tvCumpre(o).then(function (r) {
++      var d = JSON.parse(backupDados()).d, muda = {};
++      Object.keys(d).forEach(function (k) { if (JSON.stringify(d[k]) !== JSON.stringify(antes[k])) muda[k] = d[k]; });
++      if (Object.keys(muda).length) { CMD.visto = cmdSemHora(backupDados()); window.parent.__lfComodos.guarda(CANAL.comodo, window, muda); }
++      return r;
++    });
++  }
++  // no cômodo: os dados novos da casa (o dono, outra sessão, o desfaz) entram como a restauração de uma cópia — a tela se redesenha
++  function cmdRecebe(txt) { var k = cmdSemHora(txt); if (k === CMD.visto) return; CMD.visto = k; restaurarDados(txt, true); }
++  // na casa: aplicar uma cópia (de um cômodo, do ponto) e guardar como qualquer mudança (saveSoon: o aparelho, a nuvem, os cômodos)
++  function cmdVolta(txt) { var e = restaurarDados(txt, true); if (e) throw new Error(e); saveSoon(); }
++  // na casa, ao guardar (salvarAgora, o único lugar que escreve no aparelho): cada cômodo aberto recebe os dados como estão agora
++  function cmdEspalha() {
++    if (!cmdLiga()) return;
++    var ks = Object.keys(CMD.por).filter(function (s) { return CMD.por[s].w; });
++    if (!ks.length) return;
++    var t = backupDados();
++    ks.forEach(function (s) { try { CMD.por[s].w.__lfComodo.recebe(t); } catch (e) {} });
++  }
++  // O PONTO (ponto · desfaz · refaz): a sessão marca os dados ANTES do teste; desfaz volta a eles; refaz repete o depois — quantas
++  // vezes precisar. Um ponto por sessão, guardado no aparelho (IndexedDB 'estado', ao lado das listas grandes): sobrevive a fechar o
++  // app. O que entra = a cópia de segurança do app (backupDados: os dados da loja — localStorage e as listas grandes do IndexedDB — e
++  // as fotos); fica de fora o que é DESTE aparelho (SEM_BACKUP: a nuvem, a sincronização, o PIN) e as preferências de tela. Por isso o
++  // desfaz não briga com a sincronização: ele é uma mudança NOVA (como a restauração de uma cópia), que vai à nuvem de teste pelo
++  // caminho de sempre — a sincronização nunca volta no tempo.
++  function cmdPonto(ses, faz) {
++    var k = 'ponto:' + ses;
++    return idbDo('estado', 'readonly', function (o) { return o.get(k); }).then(function (p) {
++      var agora = backupDados();
++      if (faz === 'ponto') p = { antes: agora, depois: '' };
++      else if (!p) throw new Error('sem ponto: marque um antes (ponto)');
++      else if (faz === 'desfaz') { if (cmdSemHora(agora) !== cmdSemHora(p.antes)) p.depois = agora; cmdVolta(p.antes); }
++      else if (!p.depois) throw new Error('nada para refazer: desfaça antes (desfaz)');
++      else cmdVolta(p.depois);
++      return idbDo('estado', 'readwrite', function (o) { return o.put(p, k); });
++    });
 +  }
 +  function cmdPronto(ses) {
 +    var c = cmdAbre(ses);
@@ -952,11 +1041,11 @@ new file mode 100644
 +    if (mudou && (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam')) render();
 +  }
 +  // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
-+  function cmdFaz(o) {
-+    if (TV_SESSOES.indexOf(o.sessao) < 0) return Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)'));
-+    return cmdPronto(o.sessao).then(function (w) { return w.__lfComodo.faz(o); }).then(function (r) { cmdSegue(); return r; });
-+  }
-+  // o cômodo que o dono está visitando ('' = nenhum): a foto real só vale aí — a foto é do que o senhor vê
++  function cmdDe(ses) { return TV_SESSOES.indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
++  function cmdFaz(o) { return cmdDe(o.sessao).then(function (w) { return w.__lfComodo.faz(o); }).then(function (r) { cmdSegue(); return r; }); }
++  // a foto da sessão = a do cômodo dela, tirada lá dentro (cmdRetrata) — a tela do dono não muda
++  function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }
++  // o cômodo que o dono está visitando ('' = nenhum): a foto DO APARELHO só vale aí — ela é do que o senhor vê
 +  function cmdVisita() { return S.view === 'reucam' && CMD.por[S.reuVez] ? S.reuVez : ''; }
 +  function cmdRato(ses) { var c = CMD.por[ses]; try { return cmdVisita() === ses && c.w ? c.w.__lfComodo.rato() : null; } catch (e) { return null; } }
 +  // O CHAMADO: o aviso do topo (o do chat único, lfAvisoTopo) "Senhor, venha ver: <tela> › <botão>" com "Ir ›"; fica até o senhor tocar
@@ -992,6 +1081,65 @@ new file mode 100644
 +    var c = cmdCamada(); clearTimeout(CMD.volta);
 +    if (REDUCED) return c.classList.remove('anda');
 +    c.classList.add('anda'); CMD.volta = setTimeout(function () { c.classList.remove('anda'); }, 420);
++  }
++  // A FOTO DO CÔMODO, tirada por ele mesmo (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): quem desenha é o próprio motor
++  // da WebView — o documento do cômodo como está agora (o DOM, o CSS inteiro do app, a rolagem) vira uma imagem SVG do tamanho da tela
++  // dele e a WebView a pinta num canvas → JPEG (< 400 KB, a regra da foto). Nada passa pela tela do dono. O que uma imagem SVG não
++  // busca sozinha vai por dentro: as imagens e os url() do CSS como data:, os canvas como imagem, o valor dos campos, a rolagem das
++  // listas; o que está no meio de uma animação vai como está NESTE instante. A resposta é a mesma do LfFoto ({jpg}): o resto é um só.
++  function cmdDado(u, cache) {
++    return cache[u] || (cache[u] = fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
++      return new Promise(function (ok) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.onerror = function () { ok(u); }; f.readAsDataURL(b); });
++    }).catch(function () { return u; }));
++  }
++  var CMD_URL = /url\((["']?)([^"')]+)\1\)/g;
++  function cmdFora(u) { return u.indexOf('data:') !== 0 && u.charAt(0) !== '#'; }   // o que a imagem SVG não alcança sozinha
++  function cmdUrls(txt, base, cache) {   // os url() de um texto de CSS → data: (relativos ao endereço de quem os escreveu)
++    var us = [];
++    txt.replace(CMD_URL, function (x, q, u) { if (cmdFora(u)) us.push(u); return x; });
++    return Promise.all(us.map(function (u) { return cmdDado(new URL(u, base).href, cache); })).then(function (ds) {
++      var i = 0; return txt.replace(CMD_URL, function (x, q, u) { return cmdFora(u) ? 'url("' + ds[i++] + '")' : x; });
++    });
++  }
++  function cmdRetrata() {
++    var W = innerWidth, H = innerHeight, k = Math.min(devicePixelRatio || 1, 3), raiz = document.documentElement, copia = raiz.cloneNode(true), cache = {}, vai = [];
++    var de = raiz.querySelectorAll('*'), pa = copia.querySelectorAll('*'), vivos = new Set();
++    (document.getAnimations ? document.getAnimations() : []).forEach(function (a) { if (a.effect && a.effect.target) vivos.add(a.effect.target); });
++    [].forEach.call(de, function (a, i) {
++      var b = pa[i], t = a.tagName;
++      if (t === 'SCRIPT' || t === 'NOSCRIPT' || t === 'LINK' || t === 'STYLE' || t === 'IFRAME') return b.remove();   // o CSS vai inteiro numa folha só
++      if (vivos.has(a)) { var cs = getComputedStyle(a); b.style.animation = 'none'; b.style.transition = 'none'; b.style.opacity = cs.opacity; b.style.transform = cs.transform; }
++      if (t === 'INPUT') { if (a.type === 'checkbox' || a.type === 'radio') b.toggleAttribute('checked', a.checked); else b.setAttribute('value', a.value); }
++      else if (t === 'TEXTAREA') b.textContent = a.value;
++      else if (t === 'SELECT') [].forEach.call(b.options, function (op, j) { op.toggleAttribute('selected', a.options[j].selected); });
++      else if (t === 'CANVAS') { try { var im = document.createElement('img'); [].forEach.call(a.attributes, function (x) { im.setAttribute(x.name, x.value); }); im.setAttribute('src', a.toDataURL()); b.replaceWith(im); } catch (e) {} }
++      else if (t === 'IMG' && a.currentSrc && cmdFora(a.currentSrc)) { b.removeAttribute('srcset'); vai.push(cmdDado(a.currentSrc, cache).then(function (d) { b.setAttribute('src', d); })); }
++      var st = b.getAttribute('style');
++      if (st && st.indexOf('url(') >= 0) vai.push(cmdUrls(st, location.href, cache).then(function (s) { b.setAttribute('style', s); }));
++      if ((a.scrollTop || a.scrollLeft) && a !== raiz && a !== document.body)   // a lista rolada: o conteúdo anda o que ela rolou
++        [].forEach.call(b.children, function (c) { c.style.translate = -a.scrollLeft + 'px ' + -a.scrollTop + 'px'; });
++    });
++    copia.style.marginTop = -scrollY + 'px';   // a rolagem da tela (o fixo continua fixo: ele é da janela da imagem)
++    var folhas = [].map.call(document.styleSheets, function (s) {
++      var txt = ''; try { txt = [].map.call(s.cssRules, function (r) { return r.cssText; }).join('\n'); } catch (e) {}
++      return cmdUrls(txt, s.href || location.href, cache);
++    });
++    return Promise.all(vai.concat(folhas)).then(function (r) {
++      var css = document.createElement('style'); css.textContent = r.slice(vai.length).join('\n');
++      (copia.querySelector('head') || copia).appendChild(css);
++      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><foreignObject x="0" y="0" width="100%" height="100%">' +
++        new XMLSerializer().serializeToString(copia) + '</foreignObject></svg>';
++      return new Promise(function (ok, nao) {
++        var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { nao(new Error('a foto do cômodo não saiu')); };
++        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
++      });
++    }).then(function (im) {
++      var cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
++      c.fillStyle = getComputedStyle(document.body).backgroundColor || '#000'; c.fillRect(0, 0, cv.width, cv.height);
++      c.drawImage(im, 0, 0, cv.width, cv.height);
++      var q = 0.86, u; do { u = cv.toDataURL('image/jpeg', q); q -= 0.08; } while (u.length * 0.75 > 390 * 1024 && q > 0.3);
++      return { jpg: u.slice(u.indexOf(',') + 1) };
++    });
 +  }
 diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
 --- a/src/nucleo/conversa.js
@@ -1116,15 +1264,33 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
    function tvPausa(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
    var TV_FAZ = {
      // a aba de baixo é um botão como os outros: o ponteiro ANDA até ela, faz a onda e só então toca (dono 07/12 00:46: "parece que o
-@@ -194,6 +193,7 @@
-     // a foto da tela: o plugin nativo LfFoto (android-extra/LfFotoPlugin.java, PixelCopy, JPEG < 400 KB) → Storage de teste
-     // salas/{código}/fotos/{n}.jpg (a regra só aceita o aparelho dono da sala, viva, image/jpeg); a resposta leva o caminho
+@@ -191,13 +190,20 @@
+     },
+     espera: function (o) { return new Promise(function (r) { setTimeout(r, Math.min(10000, Math.max(0, +o.ms || 0))); }); },
+     coleta: function (o) { if (o.modo !== 'retrato') throw new Error('coleta só "retrato"'); return { coleta: { titulo: (tvArgus(), window.__argus.titulo()), pecas: tvArgus().retrato() } }; },
+-    // a foto da tela: o plugin nativo LfFoto (android-extra/LfFotoPlugin.java, PixelCopy, JPEG < 400 KB) → Storage de teste
+-    // salas/{código}/fotos/{n}.jpg (a regra só aceita o aparelho dono da sala, viva, image/jpeg); a resposta leva o caminho
++    // a FOTO (dono 09/12 00:0x: "vocês não conseguem tirar suas fotos?"): a do CÔMODO da sessão, tirada por ele mesmo (comodos.js,
++    // cmdRetrata) — a tela do senhor nem fica sabendo. {aparelho: true} = a do aparelho (o plugin nativo LfFoto, android-extra/
++    // LfFotoPlugin.java, PixelCopy): o que o senhor vê, só com ele no cômodo da sessão (a visita) — a conferência de que as duas batem.
++    // As duas → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
      foto: function (o) {
-+      if (cmdVisita() !== o.sessao) throw new Error('o senhor não está no seu cômodo: chame-o (chama)');   // a foto é do que o senhor vê
-       var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
-       if (!F || !F.tela) throw new Error('foto ainda não: precisa do APK novo do Teste');
+-      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
+-      if (!F || !F.tela) throw new Error('foto ainda não: precisa do APK novo do Teste');
++      var p;
++      if (o.aparelho) {
++        if (cmdVisita() !== o.sessao) throw new Error('a foto do aparelho é a do que o senhor vê: só com ele no seu cômodo (chama)');
++        var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
++        if (!F || !F.tela) throw new Error('foto do aparelho ainda não: precisa do APK novo do Teste');
++        p = F.tela();
++      } else p = cmdFoto(o.sessao);
        var cam = 'salas/' + TV.codigo + '/fotos/' + (o.id || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
-@@ -209,10 +209,17 @@
+-      return F.tela().then(function (r) {
++      return p.then(function (r) {
+         var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+         // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
+         // (o mesmo jeito do Argus no PC, work/stella/robos/argus/motor/aovivo.py, já provado na nuvem de teste)
+@@ -209,10 +215,22 @@
          }).then(relResposta).then(function () { return { foto: cam }; });
        });
      },
@@ -1132,18 +1298,23 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
 +    fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
 +    // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
 +    // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
-+    chama: function (o) { var t = String(o.tela || '').slice(0, 40); if (!t) throw new Error('falta tela'); cmdChama(o.sessao, t, String(o.nome || '').slice(0, 40)); }
++    chama: function (o) { var t = String(o.tela || '').slice(0, 40); if (!t) throw new Error('falta tela'); cmdChama(o.sessao, t, String(o.nome || '').slice(0, 40)); },
++    // O PONTO (dono 09/12 00:0x: "DESFAZER e REFAZER quantas vezes for necessário"): ponto = marca os dados antes do teste · desfaz =
++    // volta a eles · refaz = repete o que foi feito desde o ponto (comodos.js, cmdPonto: o que entra e por que não briga com a nuvem)
++    ponto: function (o) { return cmdPonto(o.sessao, 'ponto'); },
++    desfaz: function (o) { return cmdPonto(o.sessao, 'desfaz'); },
++    refaz: function (o) { return cmdPonto(o.sessao, 'refaz'); }
    };
 +  // AS ORDENS VÃO PARA O CÔMODO DE QUEM MANDOU (Fila 144): a tela do dono só muda pelo dedo dele. Ficam aqui só as que não mexem em
-+  // tela nenhuma (espera, fim, chama) e a foto (a do que o senhor vê: só com ele no cômodo da sessão — a visita)
-+  var TV_NA_CASA = { espera: 1, fim: 1, chama: 1, foto: 1 };
++  // tela nenhuma: espera, fim, chama, o ponto (os dados são um só: quem guarda é a casa) e a foto (a casa a leva à nuvem)
++  var TV_NA_CASA = { espera: 1, fim: 1, chama: 1, foto: 1, ponto: 1, desfaz: 1, refaz: 1 };
    function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
      var t0 = Date.now(), f = TV_FAZ[o.faz];
 +    if (f && cmdLiga() && !TV_NA_CASA[o.faz]) return cmdFaz(o).catch(function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200), tela: cmdTela(o.sessao), ms: Date.now() - t0 }; });
      if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
      var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
      return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}); },
-@@ -240,9 +247,8 @@
+@@ -240,9 +258,8 @@
        if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
        // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
        var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
@@ -1155,7 +1326,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
        if (est === 'esperando') return;
        if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
        if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
-@@ -256,8 +262,7 @@
+@@ -256,8 +273,7 @@
            vai = vai.then(function () {
              if (cod !== TV.codigo || TV.estado !== 'testando') return;
              var feitas = Object.keys(tvLido).length;
@@ -1165,7 +1336,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
              return tvCumpre(o).then(function (res) {
                var fim = res.fim; delete res.fim; tvLido[o.id] = 1; res.id = o.id;
                return tvResponde(res).then(function () {
-@@ -273,78 +278,16 @@
+@@ -273,78 +289,16 @@
        if (cod === TV.codigo && e && e.recusa && e.recusa.codigo === 403) { tvPara(); tvMuda({ estado: 'desligado', codigo: '' }); }
      }).then(function () { tvOcupado = false; });
    }
@@ -1247,7 +1418,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
      }).catch(function () {});
    }
    function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
-@@ -380,31 +323,8 @@
+@@ -380,31 +334,8 @@
      ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado')) tvNovaSala(); tvJanela(); };
      ACT.tvNovo = function () { tvNovaSala(); };
      // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
@@ -1280,7 +1451,7 @@ diff --git a/src/nucleo/teste-ao-vivo.js b/src/nucleo/teste-ao-vivo.js
        sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
      // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
      // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
-@@ -415,5 +335,5 @@
+@@ -415,5 +346,5 @@
        else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
      };
      ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está

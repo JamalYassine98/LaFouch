@@ -5,3 +5,6 @@
 2. Saem do app (quando a APP implementar): a leitura de salas/{c}/aqui/{SESSÃO} (+ a foto aqui/{SESSÃO}.jpg no Storage) e o vídeo
    (videoPede/videoResp). Depois disso, a NUVEM pode tirar essas portas da regra do teste (com o backup da regra 8).
 3. Nada muda na porta salaEntra nem nas mensagens.
+4. (09/12, respostas B e D) NADA muda na nuvem: `foto` continua subindo em salas/{c}/fotos/{ordem}.jpg (JPEG < 400 KB, a regra de hoje);
+   as ordens novas `ponto`, `desfaz`, `refaz` e o campo `aparelho` (foto {aparelho:true}) cabem na regra das ordens (faz ≤ 20, até 7
+   campos); as respostas não ganham campo. O desfaz chega à nuvem de teste como uma sincronização comum (uma mudança nova).
