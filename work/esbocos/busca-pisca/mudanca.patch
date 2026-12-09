@@ -1,7 +1,24 @@
 diff -ru a/src/98-anim-novas.js b/src/98-anim-novas.js
 --- a/src/98-anim-novas.js	2026-12-08 23:51:33.876755161 +0000
-+++ b/src/98-anim-novas.js	2026-12-08 23:51:33.894077696 +0000
-@@ -489,16 +489,21 @@
++++ b/src/98-anim-novas.js	2026-12-08 23:59:21.830534050 +0000
+@@ -5,10 +5,16 @@
+   // l busca em cascata · m meta batida com confete. (a: folhas = lfaAbre/lfaGestos, já com mola e arrastar.)
+   (function () {
+     // ---------- b. fotos carregando ----------
++    // A foto que JÁ apareceu não entra de novo (Fila 146, dono 08/12: "pisca o ícone do produto"): a lista se redesenha a cada letra
++    // da busca e cada <img> nova nascia apagada e voltava em .45 s. Um lugar só: as fotos já mostradas (pelo endereço) nascem prontas,
++    // sem o esmaecer; só a foto que chega pela primeira vez tem o brilho cinza e a entrada.
++    var FOTOS_VISTAS = {};
+     function fotoPronta(im) {
+       if (!im || im._lfOk) return;
++      if (FOTOS_VISTAS[im.currentSrc || im.src] && im.complete && im.naturalWidth) im.classList.add('lfJa');
+       var ok = function () {
+         im._lfOk = 1;
++        FOTOS_VISTAS[im.currentSrc || im.src] = 1;
+         im.classList.add('lfOk');
+         var bx = im.closest('.pbox,.lfImg');
+         if (bx) bx.classList.add('lfOk');
+@@ -489,16 +495,21 @@
      };
  
      // ---------- l. busca em cascata ----------
@@ -26,3 +43,14 @@ diff -ru a/src/98-anim-novas.js b/src/98-anim-novas.js
          c.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, delay: i * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
        });
      }
+diff -ru a/www/style.css b/www/style.css
+--- a/www/style.css	2026-12-08 23:59:21.817880204 +0000
++++ b/www/style.css	2026-12-08 23:59:21.831805004 +0000
+@@ -1687,6 +1687,7 @@
+ .pbox:not(.lfOk)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);background-size:200% 100%;animation:lfShm 1.2s linear infinite;pointer-events:none}
+ .pbox img{transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+ .pbox img:not(.lfOk){opacity:0;transform:scale(1.03)}
++.pbox img.lfJa{transition:none}   /* a foto que já apareceu nasce pronta (Fila 146) */
+ @keyframes lfShm{from{background-position:150% 0}to{background-position:-50% 0}}
+ /* c: contador do câmbio */
+ .odo{display:inline-block;height:1.15em;line-height:1.15em;overflow:hidden;vertical-align:bottom}.odoR{display:block}.odoR span{display:block;height:1.15em}

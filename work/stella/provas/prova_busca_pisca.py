@@ -1,4 +1,4 @@
-# PROVA (Fila 146, a trava 12e) — conta só o que APAGA o cartão (opacidade < 1; o deslizar do lugar não pisca): ao digitar na busca de Peças e de Vender, o cartão que JÁ estava à vista não reanima (não pisca);
+# PROVA (Fila 146, a trava 12e) — conta só o que APAGA o cartão ou o que há DENTRO dele, como a foto (opacidade < 1; o deslizar do lugar não pisca): ao digitar na busca de Peças e de Vender, o cartão que JÁ estava à vista não reanima (não pisca);
 # só o que entrou de novo no resultado anima. Roda numa cópia do app: ARGUS_COMMIT/base + o patch do esboço (ou o app de hoje).
 #   python3 work/stella/provas/prova_busca_pisca.py [patch]
 import sys, os
@@ -13,7 +13,7 @@ W, Hh, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + ('' if c else ' · ' + str(d)))
-CONTA = """()=>{const v={};document.querySelectorAll('#v-'+window.__LF.S.view+' .pcard[data-ref]').forEach(c=>{v[c.dataset.ref]=(c.getAnimations?c.getAnimations().filter(a=>a.playState!=='finished'&&a.effect&&a.effect.getKeyframes().some(k=>k.opacity!==undefined&&+k.opacity<1)).length:0)});return v}"""
+CONTA = """()=>{const v={};document.querySelectorAll('#v-'+window.__LF.S.view+' .pcard[data-ref]').forEach(c=>{v[c.dataset.ref]=(c.getAnimations?c.getAnimations({subtree:true}).filter(a=>a.playState!=='finished'&&a.effect&&a.effect.getKeyframes().some(k=>k.opacity!==undefined&&+k.opacity<1)).length:0)});return v}"""
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS + ['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
     for view in ('estoque', 'vendas'):
