@@ -8,11 +8,11 @@
  "comeco": "2026-12-09 04:07:39",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 32.94,
- "gasto_hoje_usd": 0.0,
- "fonte_chave": "none",
+ "gasto_hoje_usd": 1.11,
+ "fonte_chave": "ANTHROPIC_API_KEY",
  "plano": {
   "semana": 1,
   "cinco_horas": 0.09,
@@ -23,5 +23,11 @@
   "voltas": 1,
   "limite": true,
   "resumo": "You've hit your weekly limit · resets Dec 12, 2am (America/Asuncion)"
- }
+ },
+ "saiu": 0,
+ "fim": "2026-12-09 04:09:06",
+ "minutos": 0.9,
+ "resumo": "Não consegui entrar na mesa, então não respondi nada ao dono.\n\n**O que fiz:** vi que a rodada anterior (do plano) parou no limite semanal sem fazer nada. Tentei entrar como SITE com a chave do ambiente, mas `mesa.py entra` respondeu: `falta a chave: ela está no teu \"Cofre da Mesa — SITE\"`. A variável `ARGUS_MESA_CHAVE` chega vazia a este olho–PC. Pelo código, o `ponte_stella.py` só escreve no pedido que a chave vem do ambiente; nada no projeto a coloca lá.\n\n**O que o dono pediu / o que respondi:** nenhuma mensagem chegou e nada foi dito na mesa.\n\n**Arquivos e provas:** nenhum arquivo mudou e não fiz commit. Só rodei a tentativa de entrada, que falhou como acima.\n\n**Precisa do dono:** guardar a chave da SITE como o segredo `ARGUS_MESA_CHAVE` do PC, no ambiente que o plantão passa ao olho–PC, ou entrar na mesa pela sessão da nuvem com o Cofre dela. Não tentei buscar a chave em outro lugar, porque a regra 1d proíbe.\n\n**Aviso:** o log anterior mostra o limite semanal do plano estourado até 12/12, às 2h. Outros pedidos ao PC podem parar do mesmo jeito.",
+ "voltas": 13,
+ "custo_usd": 0.3331762
 }
