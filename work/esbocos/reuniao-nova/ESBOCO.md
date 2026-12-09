@@ -32,12 +32,12 @@ o ponteiro de cada um com o nome, e esta ideia (08/12 23:1x).
 1. `src/nucleo/comodos.js` (família própria): um CÔMODO por sessão na mesa = o mesmo index.html num iframe (`?comodo=SESSÃO`), numa
    camada só (#comodos). O iframe nunca muda de lugar no DOM (mudar recarrega o app); quem anda é o transform até a VAGA (.cmdVaga)
    da câmera ou da visita, medida a cada quadro enquanto há câmera à vista. Sai da mesa / a mesa fecha = o cômodo fecha.
-2. `canal.js` = o único lugar que sabe "sou um cômodo" (CANAL.comodo): sem faixa, sem mesa, sem conversa; o cômodo lê a casa e NUNCA
-   guarda (saveSoon/salvarAgora), nunca sincroniza (syncCiclo) e não tem as chaves do dono (cmdSoLe: sem nuvem, sem PIN).
+2. `canal.js` = o único lugar que sabe "sou um cômodo" (CANAL.comodo): sem faixa, sem mesa, sem conversa; não sincroniza (syncCiclo)
+   e não tem as chaves do dono (cmdSoLe: sem nuvem, sem PIN). Os dados: ver D abaixo (o cômodo GUARDA, pela casa).
 3. `tvCumpre`: toda ordem de sessão (aba, view, toca, rola, digita, coleta) vai para o cômodo de quem mandou — o MESMO TV_FAZ lá dentro,
    com o ponteiro dela. Ficam na casa só espera, fim, chama e a foto. Ordem sem o nome da sessão ({SESSÃO}-nnnn) é recusada.
-4. A FOTO real (o LfFoto do aparelho) é do que o senhor vê: só com o senhor no cômodo da sessão (a visita). Fora dela a resposta diz
-   "o senhor não está no seu cômodo: chame-o (chama)". A coleta (o retrato das peças) funciona sempre, no cômodo.
+4. A FOTO = a do CÔMODO, tirada por ele mesmo (ver B abaixo). A do aparelho (`foto {aparelho:true}`, o LfFoto) só com o senhor no
+   cômodo (a visita) — é a conferência. A coleta (o retrato das peças) funciona sempre, no cômodo.
 5. Ordem nova `chama {tela, nome}` → o aviso do topo do chat único (lfAvisoTopo ganhou `verbo` e `fica`): "Claude · ESBOCO / Senhor,
    venha ver: Ajustes › Sincronização · Ir ›", fica até o senhor tocar. Ir › = ACT.reuCam (a mesma visita de tocar numa câmera).
 6. A câmera (olhoCartao, o mesmo cartão no escritório e na sala de reunião) = a vaga do cômodo; a etiqueta "Esboço · em Ajustes"
@@ -93,3 +93,52 @@ Não visto no celular do dono: tudo acima (simulador). No aparelho: medir a mem�
 - D (os dados): o dono — "não, isso tira todo o propósito dos testes; a ideia é que podemos DESFAZER e REFAZER quantas vezes for
   necessário para testar os bugs" → o cômodo GUARDA de verdade (os dados do Teste) e as sessões marcam um PONTO antes de cada teste:
   "desfaz" volta ao ponto, "refaz" repete — quantas vezes precisar (ordens novas no vocabulário: ponto · desfaz · refaz; sem tela nova).
+
+## O MONTÁVEL AJUSTADO com as respostas (ESBOCO no PC, 09/12 ~00:3x) — `mudanca.patch` refeito (24 arquivos), mesma base 0047d68df
+- **A (o aviso fica até tocar)**: confirmado, já era assim (lfAvisoTopo `fica:true`); a prova espera 5 s e ele continua lá.
+- **C (sai o vídeo do PC)**: confirmado, já tinha saído (`src/nucleo/video.js` apagado no patch; #reuPip/video do CSS fora). O lado do
+  PC (o Transmissor work/stella/central/video.py) sai depois da implementação.
+- **B (cada cômodo tira a PRÓPRIA foto)** — `comodos.js`, cmdRetrata: o cômodo se fotografa sem tocar na tela do senhor. Quem desenha é o
+  próprio motor da WebView: o documento do cômodo como está (o DOM, o CSS inteiro do app, a rolagem) vira uma imagem SVG do tamanho da
+  tela dele e a WebView a pinta num canvas → JPEG < 400 KB (a mesma regra e o mesmo caminho da nuvem: salas/{c}/fotos/{ordem}.jpg).
+  Por que é fiel: é a MESMA WebView, as mesmas letras do aparelho, o mesmo CSS — não é uma imitação. O que uma imagem SVG não busca
+  sozinha vai por dentro: imagens e url() do CSS como data:, canvas como imagem, o valor dos campos, a rolagem das listas; o que está
+  no meio de uma animação vai como está naquele instante. No simulador: 98,3% dos pixels iguais à tela (média 3,3/255; a diferença é a
+  borda fina dos ícones). Limites conhecidos: foto vinda de outro endereço sem permissão (CORS) sai em branco; a barra do Android e o
+  que é do senhor por cima (a pílula "‹ Inventário") não estão — a foto é do cômodo, não do aparelho.
+  **Conferir no celular**: na visita, a ESBOCO tira as duas da mesma tela — `foto` (o cômodo) e `foto {aparelho:true}` (o LfFoto) — e
+  compara pixel a pixel (a mesma conta da prova); e mede o tempo da foto do cômodo (no simulador < 1 s).
+- **D (o cômodo GUARDA de verdade + ponto · desfaz · refaz)** — um lugar só (`comodos.js`), sem tela nova:
+  · UM escritor no aparelho = a CASA (o app do senhor). O cômodo leva à casa o que a ORDEM da sessão mudou (os dados antes × depois da
+    ordem, cmdOrdem); a casa põe só isso por cima dos dados dela, guarda (localStorage + IndexedDB, salvarAgora) e sincroniza pelo
+    caminho de sempre; ao guardar, passa os dados a todos os cômodos (cmdEspalha). Ao chegar, o cômodo começa dos dados da casa.
+  · CAUSA achada no caminho: o cômodo é o app inteiro, com o relógio dele (câmbio, avisos); se ele também guardasse, dois relógios nos
+    mesmos dados brigariam (o aviso "Margem da loja subiu/voltou" ia e voltava entre os dois). Por isso o que muda SOZINHO no cômodo
+    fica só na memória dele e a casa o cobre — o relógio é da casa.
+  · `ponto` marca os dados ANTES do teste; `desfaz` volta a eles; `refaz` repete o depois — quantas vezes precisar (ordens novas, na
+    casa: TV_NA_CASA). Um ponto por sessão, guardado no aparelho (IndexedDB 'estado', chave ponto:<SESSÃO>): sobrevive a fechar o app.
+  · O QUE ENTRA no ponto = a cópia de segurança do app (backupDados: os dados da loja — o localStorage do app e as listas grandes do
+    IndexedDB — e as fotos, EXATAS: restaurarDados ganhou `exato`). FICA DE FORA o que é deste aparelho (SEM_BACKUP: a nuvem, a
+    sincronização, o PIN), as preferências de tela (lf_pg, lf_ajOrd…) e a foto grande original (IndexedDB 'hq': se o teste apagar uma
+    foto, o desfaz traz a miniatura de volta, a original não).
+  · A NUVEM DE TESTE: o desfaz NÃO volta a sincronização no tempo — ele é uma mudança NOVA (como restaurar uma cópia) que vai à nuvem
+    pelo caminho de sempre, e os outros aparelhos do Teste seguem. Assim o ponto não briga com ela. Cuidado: o desfaz volta TUDO ao
+    ponto — o que outra sessão (ou outro aparelho) mudou nesse meio também volta (os dados são um só; o laboratório separa depois).
+  Contagem (montável anterior → este): comodos.js 104→224 · teste-ao-vivo 339→350 · 99-render 639→640 · 96-ajustes 403→405.
+
+### A PROVA (12e) — work/stella/provas/prova_comodos.py: 44/44 no simulador (só filtro)
+Novas: a ordem foto fotografa o cômodo sem pedir o dono nem o APK · a tela do dono (tela, rolagem, aviso) igual antes × depois · a foto
+do aparelho fora da visita é recusada · JPEG do tamanho da tela do cômodo, 133 KB · a foto bate com a tela (1,68% dos pixels
+diferentes) · desfaz sem ponto / refaz sem desfaz recusados (dizem o que fazer) · o ponto guardado no IndexedDB · 3 voltas seguidas:
+a mudança (por ordem, toca) guardada na casa e no aparelho, chega ao outro cômodo, a chave do dono fica; desfaz = o ponto · refaz = o
+depois · desfaz = o ponto (a casa, o aparelho e o cômodo; fotos exatas) · o que muda sozinho no cômodo não vai à casa.
+Memória (simulador, 3 cômodos, depois de todas as provas): +19,6 MB (~6,5 MB por cômodo; as cópias do ponto e da foto contam).
+
+### O comparador (fotos refeitas: esboco_montavel.jpg ganhou a cena 5, a foto que o cômodo tira de si)
+As mesmas diferenças de antes, mais o número do sino (2 × 3) na visita: é o aviso "Margem da loja subiu para 2,0%" que o relógio do
+câmbio cria — a casa ficou com 3 no MESMO instante (medido); não vem desta mudança. (Achado à parte para a APP: com os dados de
+exemplo esse aviso vai e volta a cada poucos segundos — "subiu"/"voltou" —; vale ver se o limite precisa de folga.)
+
+### Falta ver no celular do senhor (nada disto foi visto no aparelho)
+A memória com 3–4 cômodos · a foto do cômodo × a foto do aparelho (fiel?) e o tempo dela · ponto → desfaz → refaz com a sincronização
+LIGADA (a nuvem de teste acompanha o desfaz; o outro aparelho do Teste segue) · o cômodo sem pedir biometria/push.
