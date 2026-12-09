@@ -74,7 +74,10 @@ FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase 
 # A PRÉ-CONSULTA (PC 08/12: "o que mudou hoje?" e "quantas telas tem o mapa?" saíram inventadas — o modelo pequeno não pedia a consulta):
 # as perguntas comuns já chegam com o fato que precisam, pelo código (grátis, antes de pensar). Cada uma conta como UMA consulta.
 _ANTES = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\bhoje\b|\bhoje\b.{0,20}(mudou|fizeram|aconteceu)|\bandamento\b', re.I), 'mudou_hoje', None),
-          (re.compile(r'\b(bot[aã]o|bot[oõ]es)\b', re.I), 'botao', re.compile(r'bot[aã]o\s+(?:de\s+|do\s+|da\s+)?["“]?([^"”?,.]{1,40})', re.I)),
+          # o "botao" é O QUE UM BOTÃO FAZ ("para que serve", "o que faz"): pré-consultar a cada "botão" trazia o histórico das versões
+          # a "por que o botão Salvar sumiu?" e o cérebro tirava dali uma CAUSA inventada ("foi removido nas versões recentes" — prova
+          # 09/12, causa-inventada). Pergunta de causa não tem pré-consulta: sem fonte da causa, a regra é "Não sei a causa, senhor."
+          (re.compile(r'(?=.*\b(bot[aã]o|bot[oõ]es)\b)(?=.*(para\s+que\s+serve|pra\s+que\s+serve|serve\s+para|serve\s+pra|o\s+que\s+(ele\s+|o\s+bot[aã]o\s+)?faz|para\s+que\s+é|pra\s+que\s+é|como\s+funciona))', re.I), 'botao', re.compile(r'bot[aã]o\s+(?:de\s+|do\s+|da\s+)?["“]?([^"”?,.]{1,40})', re.I)),
           (re.compile(r'\b(telas?|mapa|aprovad[oa]s?|esbo[cç]os?|decid|aprovou|recusou)\b', re.I), 'memoria', None))
 
 

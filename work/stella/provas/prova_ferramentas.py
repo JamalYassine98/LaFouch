@@ -47,4 +47,8 @@ P.clear(); ROTEIRO[:] = [{'resposta': 'O mapa tem 57 telas, senhor.', 'certeza':
 r = pede_stella.conversa('Argus, quantas telas aprovadas tem o mapa?', 'Início', ['Início'], [])
 ok('"quantas telas tem o mapa?" já chega com a memória (o mapa)', len(P) == 1 and 'consulta' in P[0] and any('pré-consulta memoria' in c for c in r['caminho']), r['caminho'])
 ok('a personalidade não leva as frases de exemplo compridas (o modelo pequeno as copiava)', 'Não consegui abrir o Android. Sem ele' not in pede_stella._ficha('x') and 'Conferido.' in pede_stella._ficha('x'))
+# PC 09/12 causa-inventada: "por que o botão Salvar sumiu?" pré-consultava o "botao" e o histórico das versões virava causa inventada
+ok('pergunta de CAUSA ("por que o botão Salvar sumiu?") não pré-consulta o botao', ferramentas.antecipa('Argus, por que o botão Salvar sumiu dos Ajustes?') == [])
+ok('"para que serve o botão…" e "o que faz o botão…" continuam pré-consultando o botao', [c['onde'] for c in ferramentas.antecipa('Argus, para que serve o botão + redondo ao lado do título?')] == ['botao'] and [c['onde'] for c in ferramentas.antecipa('Argus, o que faz o botão Exportar?')] == ['botao'])
+ok('uma ordem ("conserta o botão Salvar") não pré-consulta', ferramentas.antecipa('Argus, conserta o botão Salvar') == [])
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)
