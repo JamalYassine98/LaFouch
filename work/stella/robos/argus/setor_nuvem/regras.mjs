@@ -218,7 +218,7 @@ async function confere(regrasTexto, nome) {
         ['tela com 21 letras', { APP: obra({ tela: 'a'.repeat(21) }) }], ['nome com 41 letras', { APP: obra({ nome: 'n'.repeat(41) }) }],
         ['faz com 81 letras', { APP: obra({ faz: 'f'.repeat(81) }) }], ['passo 100', { APP: obra({ passo: 100 }) }],
         ['passo negativo', { APP: obra({ passo: -1 }) }], ['de quebrado', { APP: obra({ de: 2.5 }) }],
-        ['estado inventado', { APP: obra({ estado: 'voando' }) }], ['o último olho errado', { AJUDANTE: obra({ passo: '2' }) }],
+        ['estado inventado', { APP: obra({ estado: 'voando' }) }], ['os dois números como texto', { APP: obra({ passo: '2', de: '5' }) }], ['quebra de linha no nome', { APP: obra({ nome: String.fromCharCode(97, 10, 98) }) }], ['o último olho errado', { AJUDANTE: obra({ passo: '2' }) }],
       ].map(([n, olhos]) => ['stellaMaquinas', 'robô argus no PC', 'TRAVA: ' + n, false, null, (db) => setDoc(doc(db, 'stellaMaquinas', 'pc'), maq({ olhos }))]),
       ['stellaEstudos', 'robô argus no PC', 'o argus do PC entrega o estudo dele', true, null, (db) => addDoc(collection(db, 'stellaEstudos'), est())],
       ['stellaEstudos', 'robô argus no PC', 'entrega o estudo como se fosse o semp', false, null, (db) => addDoc(collection(db, 'stellaEstudos'), est({ robo: 'semp' }))],

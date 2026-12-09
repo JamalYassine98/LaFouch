@@ -204,20 +204,24 @@ service cloud.firestore {
     // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina
     // "vivo" é o sinal de vida (a presença dos robôs na Central)
     // olhos (Fila 145, 08/12): o que cada olho–PC faz e o andamento da obra — um mapa por sessão da câmera (os nomes são os do app:
-    // RETRATOS = a PLANTAS); regra não percorre mapa, por isso uma linha por sessão
-    function olhoOk(o) {
-      return o is map && o.keys().hasOnly(['faz', 'tela', 'nome', 'passo', 'de', 'estado'])
-        && (!('faz' in o) || (o.faz is string && o.faz.size() <= 80))
-        && (!('tela' in o) || (o.tela is string && o.tela.matches('^[a-z0-9]{1,20}$')))
-        && (!('nome' in o) || (o.nome is string && o.nome.size() <= 40))
-        && (!('passo' in o) || (o.passo is int && o.passo >= 0 && o.passo <= 99))
-        && (!('de' in o) || (o.de is int && o.de >= 0 && o.de <= 99))
-        && (!('estado' in o) || o.estado in ['construindo', 'testando', 'pronto']);
+    // RETRATOS = a PLANTAS); regra não percorre mapa, por isso uma linha por sessão. ENXUTA de propósito: o Firestore para em 1000 contas
+    // por pedido (cada conferência faz tipo e tamanho de uma vez; o que não é mapa ou texto dá erro, e erro recusa)
+    function olhoOk(olho) {
+      let o = olho;   // let = o mapa é buscado uma vez só
+      let p = o.get('passo', 0);
+      let d = o.get('de', 0);
+      // tudo numa conta só: o ponto do padrão não casa quebra de linha (um valor não invade o outro); a soma só é int se os
+      // dois números são int; negativo e 100 caem no padrão
+      return o.keys().hasOnly(['faz', 'tela', 'nome', 'passo', 'de', 'estado'])
+        && (p + d) is int
+        && (o.get('faz', '') + '\n' + o.get('nome', '') + '\n' + o.get('tela', 'a') + '\n' + o.get('estado', 'pronto') + '\n' + string(p) + '\n' + string(d))
+             .matches('.{0,80}\n.{0,40}\n[a-z0-9]{1,20}\n(construindo|testando|pronto)\n[0-9]{1,2}\n[0-9]{1,2}');
     }
-    function olhosOk(m) {
-      return m is map && m.keys().hasOnly(['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE'])
-        && olhoOk(m.get('ESBOCO', {})) && olhoOk(m.get('APP', {})) && olhoOk(m.get('SITE', {})) && olhoOk(m.get('NUVEM', {}))
-        && olhoOk(m.get('PC', {})) && olhoOk(m.get('RETRATOS', {})) && olhoOk(m.get('IDEIAS', {})) && olhoOk(m.get('AJUDANTE', {}));
+    function olhosOk(olhos) {
+      let m = olhos;
+      return m.keys().hasOnly(['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE'])
+        && (!('ESBOCO' in m) || olhoOk(m.ESBOCO)) && (!('APP' in m) || olhoOk(m.APP)) && (!('SITE' in m) || olhoOk(m.SITE)) && (!('NUVEM' in m) || olhoOk(m.NUVEM))
+        && (!('PC' in m) || olhoOk(m.PC)) && (!('RETRATOS' in m) || olhoOk(m.RETRATOS)) && (!('IDEIAS' in m) || olhoOk(m.IDEIAS)) && (!('AJUDANTE' in m) || olhoOk(m.AJUDANTE));
     }
     match /stellaMaquinas/{onde} {
       allow read: if dono() || (cracha() && request.auth.token.onde == onde);
