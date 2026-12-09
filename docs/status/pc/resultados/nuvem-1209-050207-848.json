@@ -1,0 +1,15 @@
+{
+ "id": "nuvem-1209-050207-848",
+ "papel": "NUVEM",
+ "quem": "mesa 401144",
+ "commit": "fa35152e60517907e5a1b00062cea643cfec3693",
+ "ramo": "pc/nuvem/nuvem-1209-050207-848",
+ "pedido_em": "2026-12-09 05:02:07",
+ "comeco": "2026-12-09 05:02:11",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "api",
+ "teto_hoje_usd": 32.4,
+ "gasto_hoje_usd": 1.57
+}
