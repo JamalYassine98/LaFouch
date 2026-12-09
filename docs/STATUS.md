@@ -87,6 +87,7 @@
 - **144-reuniao-nova-casa-geladeira** — APROVADO 08/12 — Reunião nova (trabalhar sem puxar o dono) · implementar (APP), um pacote · falta o montável da ESBOCO (no PC)
 - **145-camera-construindo** — APROVADO 08/12 — implementar (APP) no pacote da 144 · falta o montável da ESBOCO (no PC)
 - **146-busca-pisca-ao-digitar** — PARA DEPOIS (dono 08/12) — corrigir no laboratório, com os bugs do app; falta ainda o ícone do lote (ESBOCO.md)
+- **147-olhos-na-nuvem** — esboço pronto — esperando o dono (A ou B + a chave como segredo)
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
