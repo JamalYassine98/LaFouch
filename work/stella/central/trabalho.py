@@ -164,12 +164,13 @@ def chamadas(texto):
     return out
 
 
-def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None):
-    """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id."""
+def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None):
+    """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id. `modelo`: quem chama já sabe o peso (a mesa = conversa)."""
     raiz = raiz or casa.raiz(); pasta = pasta or LOCAIS; os.makedirs(pasta, exist_ok=True)
     _g(raiz, 'fetch', '-q', 'origin', 'main')
     pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
     p = {'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': _g(raiz, 'rev-parse', 'origin/main').stdout.strip(), 'quem': quem, 'em': _agora()}
+    if modelo: p['modelo'] = modelo
     json.dump(valida(p), open(os.path.join(pasta, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return pid
 
@@ -208,9 +209,10 @@ def modelo(p):
 
 def instrucao(p):
     return ('Você é o olho %s–PC do Argus (parte da Stella): o músculo da sessão %s, que mora na nuvem e conversa com o dono. Ela te '
-            'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto; e, se existir, '
-            'work/esbocos/FENIX-%s.md — a memória viva da SUA sessão (quem você é, o cargo que o dono deu, o feito e o aberto): você e ela '
-            'são a MESMA sessão (dono 08/12), só o lugar muda.\n\nO TRABALHO:\n%s\n\n'
+            'mandou um trabalho. O CLAUDE.md (as regras) já vem carregado sozinho: NÃO o releia. Leia uma vez .claude/agents/%s.md e, se '
+            'existir, só o começo de work/esbocos/FENIX-%s.md (quem você é e o ABERTO) — a memória viva da SUA sessão: você e ela são a MESMA '
+            'sessão (dono 08/12), só o lugar muda; o resto da FENIX e os docs, só se o trabalho precisar (dono 09/12: ler o necessário, não '
+            'tudo de novo).\n\nO TRABALHO:\n%s\n\n'
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você É a '
             'sessão: faça o trabalho inteiro do papel, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'

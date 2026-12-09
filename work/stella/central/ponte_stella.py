@@ -255,16 +255,22 @@ OLHOS_DA_MESA = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')
 MESA_INSTRUCAO = ('O dono abriu a MESA no celular dele e chamou você (%s). Você é um olho do Argus sentado na mesa. Entre: python3 tools/mesa.py '
                   'entra %s -  (o mesa.py lê a chave sozinho, do ambiente ou do Windows: NUNCA a escreva na conversa, num arquivo ou num commit; '
                   'nada de variável no comando — o Claude sem janela a bloqueia). Depois, em laço: '
-                  'python3 tools/mesa.py escuta %s 900 ; a cada mensagem do dono para você, leia o CLAUDE.md se precisar e responda NA MESA com '
+                  'python3 tools/mesa.py escuta %s 900 ; a cada mensagem do dono para você, responda do que já sabe (não releia CLAUDE.md, FENIX nem '
+                  'regras: já estão com você; abra um arquivo só se a pergunta pedir) NA MESA com '
                   'python3 tools/mesa.py diz %s "<a sua resposta, curta, em português>" ; e volte a escutar. Pare quando a escuta disser que a mesa '
                   'fechou, ou depois de 50 minutos. Mudança no código só no seu ramo, como sempre. No resumo final: o que o dono pediu e o que você respondeu.')
+
+
+# A MESA É CONVERSA (dono 09/12 08:09: "quase 10 dólares em mensagens simples"): o peso, quem sabe é quem chama — a escada lia o texto
+# da ordem ("NUNCA a escreva…" = 'escrev' = programar) e mandava todo olho da mesa no Opus. Conversa = Sonnet.
+MESA_MODELO = 'sonnet'
 
 
 def olhos_na_mesa(cod, chama, pede=None):
     """os olhos chamados (sem o Argus e sem robôs) → o pedido ao olho–PC de cada um. Devolve os ids."""
     import trabalho; pede = pede or trabalho.pede_local; out = []
     for x in [c for c in chama if c in OLHOS_DA_MESA]:
-        try: out.append(pede(x, MESA_INSTRUCAO % (x, x, x, x), 'mesa ' + cod))
+        try: out.append(pede(x, MESA_INSTRUCAO % (x, x, x, x), 'mesa ' + cod, modelo=MESA_MODELO))
         except Exception as e: out.append('erro %s: %s' % (x, str(e)[:80]))
     return out
 

@@ -54,10 +54,11 @@ caso('o recado vira pedido ao olho–PC da sessão (com o recado e a mensagem do
 caso('a resposta do Argus é só a dele (o recado não vai colado dentro dela)', json.loads(r)['texto'] == 'Avisei a ESBOCO, senhor.', r)
 # 6 · os olhos vêm sozinhos à mesa (dono 08/12): a mesa chamou sessões → um pedido ao olho–PC de cada uma (sem o Argus, sem robôs)
 PED2 = []
-ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q: PED2.append((s, t, q)) or s.lower() + '-x')
+ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q, modelo=None: PED2.append((s, t, q, modelo)) or s.lower() + '-x')
+caso('a mesa é conversa: os olhos da mesa vão no Sonnet, não no Opus (dono 09/12: 10 dólares em frases simples)', all(x[3] == 'sonnet' for x in PED2), PED2)
 caso('a mesa chamou ARGUS, APP, ESBOCO e TITAN: o PC abre só os olhos APP e ESBOCO', [x[0] for x in PED2] == ['APP', 'ESBOCO'] and ids == ['app-x', 'esboco-x'], PED2)
 caso('a instrução: entrar SEM variável no comando (o mesa.py lê a chave sozinho; o Claude sem janela bloqueia "$…" — PC 09/12 07:55), escutar e responder com mesa.py diz, até a mesa fechar',
-     all('$' not in t and ('entra %s -' % s) in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for s, t, _ in PED2), PED2)
+     all('$' not in t and ('entra %s -' % s) in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for s, t, _, _m in PED2), PED2)
 # 7 · a chave vem do ambiente ou, sem ele, da variável de usuário do Windows (o olho–PC nasce sem ARGUS_MESA_CHAVE no ambiente)
 import importlib.util, subprocess as SP
 _sp = importlib.util.spec_from_file_location('mesa_t', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'mesa.py'))
