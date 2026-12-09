@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1209-015032",
+ "papel": "ESBOCO",
+ "tarefa": "Você é a ESBOCO (no PC). LIGAR O ESTUDO SOZINHO DA STELLA (work/esbocos/cerebro-final/ESBOCO.md §5 'Ligar tudo', aprovado pelo dono 08/12 'vamos começar'; a condição — a prova de raciocínio passar no PC — foi cumprida: 19/19 em esboco-1209-005900). Hoje work/stella/cerebro/ciclo.py (passo, hora_do_estudo, memoria_do_dia) existe e tem prova (work/stella/provas/prova_ciclo.py), mas NINGUÉM o chama. Ligue-o no plantão do PC (work/stella/central/plantao.py), um lugar só, com as funções DE VERDADE: dono_ocupado = o dono escreveu na mesa/chat/central nos últimos 30 min (o que já existe para isso; se não existir, a última mensagem do dono na casa); placa_ocupada = um pedido 'estuda' rodando ou a voz/gesto usando a placa; pendencias_do_dono = as pendências abertas da Stella; resposta_sobra = o que cotas.sobra_estudo já usa; nada gasta sem passar pelas cotas (o Claude/créditos pagos NUNCA no estudo sem o sim do dono — regras de 07–08/12 no caderno §5 e em MEMORIA-PROJETO). Regras do dono a respeitar: a sobra só quando o dono NÃO está trabalhando, e o Argus pergunta na Central ('sobra X · renova em <dia e hora> · posso estudar?'); de noite (0–7 h do PC) o estudo grande grátis. Prova: prova_ciclo e prova_plantao verdes + um caso novo de 'o plantão chama o ciclo e ele respeita dono ocupado / placa ocupada'. Depois de juntar, o plantão se religa sozinho com o código novo; confira no log que o ciclo rodou uma volta. Commit no teu ramo; resumo curto (o que ligou, as provas, a 1ª volta no log).",
+ "commit": "91719e318d60cf52a60f7092ad4bd8e66cf8dbf6",
+ "quem": "ESBOCO",
+ "em": "2026-12-09 01:50:32",
+ "modelo": "opus"
+}
