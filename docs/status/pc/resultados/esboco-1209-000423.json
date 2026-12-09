@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 00:04:23",
  "comeco": "2026-12-08 21:04:50",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.8,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.95,
+  "cinco_horas": 0.08,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 21:17:02",
+ "minutos": 12.0,
+ "resumo": "A ordem `diagnostico` já está no montável da Fila 144 e está no commit `af0782aba` no meu ramo. Ela só funciona no celular depois que a NUVEM mudar uma regra da nuvem de teste (abaixo).\n\n**O que fiz**\n- Juntei o ramo do pedido esboco-1208-234328, que já tinha terminado, e parti dele.\n- **A ordem:** `{faz:'diagnostico'}` vai para o cômodo da sessão que pediu. A resposta da sala traz o pacote dos últimos 5 minutos desse cômodo: erros com a pilha, travadas, rede, sincronização, telas e botões tocados, e o aparelho (inclusive de qual cômodo veio). Cada cômodo grava separado, então o pacote de um nunca traz o de outro nem o da tela do dono.\n- **Privacidade:** tudo o que sai do aparelho, tanto o pacote quanto o erro grave que vai sozinho à nuvem, passa por uma limpeza só, num lugar só. Saem palavras dos dados da loja, o que está digitado nos campos, números, e-mail e frases entre aspas. Os endereços perdem o código da sala e os nomes dos documentos. Hoje, na v668, a mensagem de erro ia crua.\n- **Defeito que a prova achou e consertei:** o cômodo pede o câmbio umas 200 vezes por segundo. Isso enchia o registro e empurrava os erros para fora do pacote. Agora, quando enche, sai primeiro o rotineiro (pedido que deu certo, quadros por segundo, sincronização ok).\n- **Sessões:** o `ao_vivo.py` aceita a ordem e guarda o pacote em `work/relatorios/`. Para ler qualquer pacote:\n```\npython3 tools/relatorios.py pacote <arquivo>\n```\n\n**Arquivos:** `work/esbocos/reuniao-nova/mudanca.patch` (agora 25 arquivos, com `relatorio.js`), `ESBOCO.md` e `NUVEM.md` da mesma pasta, `tools/relatorios.py`, `work/stella/robos/argus/setor_app/ao_vivo.py`, a prova nova `work/stella/provas/prova_diagnostico.py` e uma linha no `docs/APP-MAPA.md`. Não mexi em `src/`, `www/`, `functions/` nem `firestore.rules` do projeto, só no patch.\n\n**Provas (só no simulador):**\n- `prova_diagnostico.py`: 19/19. Erro provocado aparece com a pilha; nada de cliente, valor, digitado, e-mail, chave ou código vazou, nem no envio automático; o cômodo X não traz o do Y; a tela do dono não mexe. O pacote leva cerca de 10 ms.\n- `prova_comodos.py`: continua 44/44.\n- Nada foi visto no celular do dono.\n\n**Precisa de outros:**\n- **NUVEM:** incluir o campo `diagnostico` (texto de até 30.000 letras) na regra de `salas/{c}/respostas` do `firestore.teste.rules`; o detalhe está em `NUVEM.md`, item 5. Sem isso, a resposta é recusada e a sessão fica sem resposta.\n- **APP:** cada cômodo repete os pedidos de câmbio, então 3 cômodos fazem 3 vezes esse tráfego.\n- **Sessão:** levar ao dono e ao status. No celular, falta medir o tamanho e o tempo do pacote.",
+ "voltas": 109,
+ "custo_usd": 4.5533090000000005
 }
