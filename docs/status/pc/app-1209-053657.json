@@ -1,0 +1,9 @@
+{
+ "id": "app-1209-053657",
+ "papel": "APP",
+ "tarefa": "Você é a APP. Conserto POR DENTRO (regra 6b: nenhuma tela muda) achado na mesa 09/12 05:22 com o dono: ele pediu 'olhe a minha tela' (estava na Stella) e a ordem foto da sessão trouxe o CÔMODO dela (o Início), não a tela dele — e a foto do aparelho ({faz:'foto', aparelho:true}) só vale com ele DENTRO do cômodo da sessão (src/nucleo/teste-ao-vivo.js, foto: 'if (cmdVisita() !== o.sessao) throw …'). O dono decidiu (08/12, MEMORIA-PROJETO 'CORREÇÃO da mesa nova'): 'a ideia é que vocês tenham a MINHA TELA para VER, mas SEM ME PUXAREM'. Ver nunca puxa: tire essa trava (apaga o que substitui, regra 12d) — {aparelho:true} = a foto da tela do dono, a qualquer hora, sem mexer nela; a foto sem aparelho continua sendo o cômodo. Atualize o comentário, docs/APP-COMO-FUNCIONA.md, a prova (prova_comodos ou a da foto: 'foto do aparelho com o dono fora do cômodo = a tela dele, a tela não muda') e suba a v670 (www/sw.js + docs/novidades.json). Rode tests/run.py (atenção: o teste do 'voltar volta ao mesmo ponto' na Central já quebra na v668 e na v669 — não é deste conserto), a prova da foto e as provas da mesa (prova_comodos, prova_olhos, prova_diagnostico). Verde = OK ESBOCO para ESTE conserto: push sem forçar em app/atualiza-ao-vivo e o robô publicar-app por workflow_dispatch nesse ramo (NUNCA o main nem o oficial); confira https://lafouch-teste.web.app/version.json = 670. Se faltar Chromium/Playwright na máquina, instale (pip install playwright --break-system-packages && python3 -m playwright install --with-deps chromium). Tudo em primeiro plano, commits no caminho. Resumo curto.",
+ "commit": "e89393c79dd0d992a6bc8f1f7bdaef9a570c958d",
+ "quem": "APP",
+ "em": "2026-12-09 05:36:57",
+ "modelo": "sonnet"
+}
