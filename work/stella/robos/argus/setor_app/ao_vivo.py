@@ -16,8 +16,9 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     'view': ({'id': str}, {}), 'toca': ({'nome': str}, {'k': int}), 'rola': ({'y': (int, float)}, {}),
     'digita': ({'campo': str, 'texto': str}, {}), 'espera': ({'ms': int}, {}), 'coleta': ({'modo': str}, {}), 'foto': ({}, {}),
     'fim': ({'total': int, 'difs': int}, {}),
-    # os dois jeitos (dono 09/12 17:48): sem pedido a sessão trabalha no cômodo dela e o dono fica; 'puxa' (só quando ELE pede) = passa
-    # a trabalhar na tela dele; 'solta' = volta ao cômodo
+    # os dois lugares (dono 09/12 18:35): sem a vez a sessão testa à vontade no cômodo dela (a réplica; não vale como prova); a tela do
+    # dono é de UM olho por vez — 'puxa' = pegar a vez (ocupada: ok=False 'a vez é de X', você entra na fila; mande de novo depois),
+    # 'solta' = devolver. Pegue a vez só para o que precisa do app de verdade e solte ao terminar (2 min parado com fila = perde a vez)
     'puxa': ({}, {}), 'solta': ({}, {}),
     # o pacote dos últimos minutos do gravador de bordo, do CÔMODO desta sessão (Fila 144 + gravador parte 2, dono 08/12); a resposta
     # traz 'diagnostico' (o texto do pacote) — o __main__ o guarda em work/relatorios/ e o lê com tools/relatorios.py pacote
