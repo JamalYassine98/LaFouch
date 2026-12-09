@@ -88,3 +88,24 @@ pendência do Titan "Sobraram créditos do mês… posso estudar?" · sim = estu
 pendências do dono = estuda a sobra (nunca o último pedaço). Vale para os CRÉDITOS DE API do plano (contados pela Stella); a sobra do
 USO DO PLANO (5 h / semana) entra quando o Argus ler a página de uso (parte 3). Falta ligar: quem chama a conta (o ciclo do PC) e o
 estudo de verdade (work/esbocos/stella-estudo/).
+
+## 09/12 — O ARGUS DA NUVEM MUDO ("Senhor, não consegui pensar agora") · diagnóstico da NUVEM–PC (esboço, nada mudado no código)
+O caderno (lido 09/12 com o crachá do PC): plano max, dia 12 · ciclo-2026-11-12 claude_mes_usd 2,79 (sem _fechado) · 2026-12-09
+groq 16 + groq_fechado · 2026-12-08 groq 67 + groq_fechado · saude vazia. A página é o dia em UTC (começa às 21:00 do dia anterior aqui).
+1. **Por que o Groq fechou com 16:** o 16 é PEDIDOS (x-ratelimit-remaining-requests); o que acaba no grátis é o limite de PEDAÇOS do DIA
+   (TPD) — por_dia() fecha só com "per day/(TPD)/(RPD)", então não é o minuto lido como dia. A pergunta do Argus tem ~8.500 letras
+   (~2.500 pedaços, medido) + o pensamento escondido do gpt-oss; consultas repetem tudo; o ESTUDO SOZINHO da noite usa a faixa groq
+   sem reserva para a conversa; e fecha('groq') fecha os DOIS modelos (o de visão e o de texto têm limites separados). Falta a prova:
+   o fecha não guarda o motivo (o corpo do 429).
+2. **Por que o Claude também não respondeu:** do PC, bolso = mes (deveria ter subido). O escritório não guarda o caminho da escada
+   (ponte_stella.conversa devolve só texto/degrau; o vigia.atende engole o erro no caminho) — a causa se perdeu. Suspeitas, em ordem:
+   (a) o olho na nuvem (GitHub Actions) usa a MESMA stella-anthropic e gasta FORA do caderno — limite de gasto da conta ("usage limits",
+   sem "credit balance" → Pula sem fechar nada); (b) a versão latest da stella-anthropic (a "versão nuvem" de 09/12?) inválida (401);
+   (c) o trabalho stella-mesa sem o segredo ligado (sobe.sh só liga o que existe na hora → "sem a chave"); (d) o crachá da casa falhando
+   na nuvem (sem caderno, o pago é pulado de propósito).
+**Proposta (para aprovar; conserto por dentro, regra 6b — dono da área: ESBOCO/cérebro):** (i) o caminho de cada resposta vai junto no
+pedido respondido e no log (a próxima falha se explica sozinha); (ii) fecha('groq') guarda o motivo (100 letras do 429) e fecha SÓ o
+modelo que recusou (groq:<modelo>); (iii) o estudo usa no máximo metade do dia do Groq (conta dos pedaços pelo 'usage' da resposta);
+(iv) o olho na nuvem com chave própria (ou o gasto dele anotado no caderno).
+**Precisa do dono:** o Console da Anthropic (conta pessoal): saldo, limite e uso de 09/12 por chave · os logs do trabalho stella-mesa
+(Cloud Run, lafouch-stella) na hora da mensagem · `gcloud secrets versions list stella-anthropic --project lafouch-stella`.
