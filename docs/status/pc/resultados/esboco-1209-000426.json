@@ -1,0 +1,14 @@
+{
+ "id": "esboco-1209-000426",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "a35ed98de66300cb79a66c451eb7c4b722ddd57a",
+ "ramo": "pc/esboco/esboco-1209-000426",
+ "pedido_em": "2026-12-09 00:04:26",
+ "comeco": "2026-12-08 21:17:05",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 24.8,
+ "gasto_hoje_usd": 0.41
+}
