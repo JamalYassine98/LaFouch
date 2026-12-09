@@ -1,0 +1,9 @@
+{
+ "id": "app-1209-054948",
+ "papel": "APP",
+ "tarefa": "Você é a APP. CONTINUAÇÃO da v670 (app-1209-053657): o conserto já está feito no commit 4a6f452a6 (ramo origin/pc/app/app-1209-053657, em cima da v669 de app/atualiza-ao-vivo) — só faltaram as provas e a publicação, porque a máquina não tinha Playwright/Chromium. AGORA a máquina já os tem (ARGUS_CHROMIUM no ambiente). Faça: git fetch origin pc/app/app-1209-053657 app/atualiza-ao-vivo; git switch -c v670 4a6f452a6 (não refaça o conserto). Rode em primeiro plano: tests/run.py (o caso 'o voltar volta ao mesmo ponto' na Central já quebra na v668/v669 — não é deste conserto; anote e siga), prova_comodos, prova_olhos, prova_diagnostico. Verde = OK ESBOCO para este conserto: git push sem forçar de 4a6f452a6 para app/atualiza-ao-vivo (git push origin v670:app/atualiza-ao-vivo) e o robô: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo; espere terminar e confira https://lafouch-teste.web.app/version.json = 670. NUNCA o main nem o oficial. Resumo curto.",
+ "commit": "9c23bc4dcd8d678689726a42e852eb0a8f480fe1",
+ "quem": "APP",
+ "em": "2026-12-09 05:49:48",
+ "modelo": "sonnet"
+}
