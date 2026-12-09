@@ -1,8 +1,8 @@
 {
- "nome": "5.81.0",
+ "nome": "5.81.1",
  "notas": [
-  "A vez da sua tela agora é você quem dá: a sessão pede e aparece no topo \"pede a sua tela · Dar ›\".",
-  "Enquanto uma sessão está na sua tela, a faixa de cima diz quem é; tocar nela abre \"Tirar da minha tela\"."
+  "O pedido da sessão ficou mais claro: \"Posso ir até a sua tela? · Pode ›\".",
+  "Ao tocar em Pode ›, o olho da sessão aparece na hora na sua tela."
  ],
- "build": 680
+ "build": 681
 }

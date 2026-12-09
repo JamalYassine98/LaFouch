@@ -41,12 +41,13 @@ with sync_playwright() as pw:
     r0 = pg.evaluate(ORDEM, {'n': 90, 'faz': 'view', 'id': 'clientes', 'sessao': 'ESBOCO'})
     prova('sem puxa: a ordem vai ao cômodo da sessão e a tela do dono fica', r0.get('ok') and r0.get('tela') == 'clientes' and pg.evaluate(COMODOS).get('ESBOCO') == 'clientes' and pg.evaluate("()=>window.__LF.S.view") == 'estoque' and pg.evaluate(OLHOS) == [], json.dumps(r0))
     # a VEZ da tela do dono é de um olho só: a ESBOCO a pega; a APP entra na fila e continua no cômodo dela
-    # a VEZ é o dono quem dá: puxa PEDE (o aviso do topo "Dar ›"); sem o sim dele a sessão continua na réplica
+    # a VEZ é o dono quem dá: puxa PEDE (o aviso do topo "Pode ›"); sem o sim dele a sessão continua na réplica
     rp0 = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); pg.wait_for_timeout(500)
     av = pg.evaluate("()=>{const t=document.querySelector('.lfTopo');return t?[t.innerText,(t.querySelector('button')||{}).innerText]:null}")
     rn = pg.evaluate(ORDEM, {'n': 89, 'faz': 'view', 'id': 'vendas', 'sessao': 'ESBOCO'})
-    prova('puxa pede a vez ao dono (aviso do topo com Dar ›) e, sem o sim, a ordem continua na réplica', rp0.get('ok') is False and 'dono' in rp0.get('erro', '') and av and 'pede a sua tela' in av[0].lower() and av[1] == 'Dar ›' and pg.evaluate(COMODOS).get('ESBOCO') == 'vendas' and pg.evaluate("()=>window.__LF.S.view") == 'estoque', '%s · %s' % (rp0.get('erro', ''), av))
+    prova('puxa pede a vez ao dono (aviso do topo com Pode ›) e, sem o sim, a ordem continua na réplica', rp0.get('ok') is False and 'dono' in rp0.get('erro', '') and av and 'posso ir até a sua tela' in av[0].lower() and av[1] == 'Pode ›' and pg.evaluate(COMODOS).get('ESBOCO') == 'vendas' and pg.evaluate("()=>window.__LF.S.view") == 'estoque', '%s · %s' % (rp0.get('erro', ''), av))
     pg.locator('.lfTopo button').first.click(); pg.wait_for_timeout(400)
+    prova('o dono deu: o olho de quem entrou aparece na hora na tela dele', pg.evaluate(OLHOS) == ['Claude · ESBOCO'])
     rp = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); fx2 = pg.evaluate("()=>document.getElementById('canalFaixa').textContent")
     rq = pg.evaluate(ORDEM, {'n': 92, 'faz': 'puxa', 'sessao': 'APP'}); pg.wait_for_timeout(500)
     prova('o dono deu: a ESBOCO tem a vez e a faixa diz quem está na tela dele; a APP pede e espera', rp.get('ok') and 'ESBOCO NA SUA TELA' in fx2 and rq.get('ok') is False, '%s · %s' % (fx2, rq.get('erro', '')))
