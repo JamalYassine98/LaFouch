@@ -1,7 +1,16 @@
 {
  "nome": "NUVEM",
- "agora": "",
- "arquivos": [],
+ "agora": "Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas",
+ "arquivos": [
+  "functions/sessoes.json",
+  "functions/sala.js",
+  "functions/mesa.js",
+  "functions/teste-sala.js",
+  "tools/regras-teste.py",
+  "firestore.rules",
+  "firestore.teste.rules",
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1796740519.0283434,
@@ -44,5 +53,15 @@
    "r": "UMA Stella por dentro, só no teste (main 674ffbc69): cérebro na nuvem (regras), escritório pela nuvem com PC fora (pega atômico), saber do projeto na imagem do stella-mesa (republicado), responde da conversa de grupo. Provas: uma_stella 13/13, emulador teste 296/296, loja 3878/3878 + 9/9 estragos, funções ok. FALTA O DONO: o cofre do teste não tem GROQ_API_KEY nem ANTHROPIC_API_KEY — criar os dois segredos no Secret Manager do lafouch-teste e rodar de novo o stella-argus subir-mesa."
   }
  ],
- "leu": 1796740209.8906448
+ "leu": 1796831752.1628435,
+ "bateria": {
+  "C": 103830,
+  "B": 47828,
+  "P": 47828,
+  "R": 59785,
+  "N": 10.7,
+  "passos": 64,
+  "renascer": true,
+  "em": 1796831760.5872521
+ }
 }
