@@ -139,4 +139,9 @@ exec(compile(_src[_src.index('def recomeco('):_src.index('def atualiza_argus(')]
 caso('código novo do plantão com trabalho rodando = ESPERA (nunca mata o trabalho)', _ns['recomeco'](True, {'app-1': {}}) == 'espera')
 caso('código novo sem ninguém trabalhando = recomeça agora', _ns['recomeco'](True, {}) == 'agora')
 caso('código igual = nada', _ns['recomeco'](False, {'x': 1}) is None)
+# a sessão não nasce do zero (dono 09/12 08:55): o mesmo papel, na mesma conta, dentro do cache → retoma; outra conta ou tarde → nasce nova
+_R = tempfile.mkdtemp(); T.guarda_conversa('APP', 'sid-1', 'api', _R, agora=1000)
+caso('retoma a conversa do papel na mesma conta dentro do cache; outra conta, outro papel ou depois do cache = nova',
+     T.conversa_viva('APP', 'api', _R, agora=1100) == 'sid-1' and T.conversa_viva('APP', 'plano', _R, agora=1100) is None
+     and T.conversa_viva('SITE', 'api', _R, agora=1100) is None and T.conversa_viva('APP', 'api', _R, agora=1000 + T.RETOMA_SEG + 1) is None)
 print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

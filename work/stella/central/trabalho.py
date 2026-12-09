@@ -281,6 +281,30 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     _conta(pasta, p, info); return 'rodando'
 
 
+# A SESSÃO NÃO NASCE DO ZERO (dono na mesa 09/12 08:55, "aplique IMEDIATAMENTE"): o próximo trabalho do mesmo papel, na mesma conta,
+# RETOMA a conversa anterior (claude --resume) enquanto o que ela já leu ainda está no cache da Anthropic (RETOMA_SEG); depois disso
+# reler a conversa velha inteira custa mais do que nascer com o cartão — nasce nova.
+RETOMA_SEG = 300
+
+
+def _retoma_arq(pasta_sessoes): return os.path.join(pasta_sessoes, 'retoma.json')
+
+
+def guarda_conversa(papel, sid, conta_, pasta_sessoes=SESSOES, agora=None):
+    try: d = json.load(open(_retoma_arq(pasta_sessoes), encoding='utf-8'))
+    except (OSError, ValueError): d = {}
+    d[papel] = {'sid': sid, 'conta': conta_, 'fim': agora or time.time()}
+    json.dump(d, open(_retoma_arq(pasta_sessoes), 'w', encoding='utf-8'))
+
+
+def conversa_viva(papel, conta_, pasta_sessoes=SESSOES, agora=None):
+    """o id da conversa do papel para retomar, ou None (outra conta, passou do cache ou não há)."""
+    try: x = json.load(open(_retoma_arq(pasta_sessoes), encoding='utf-8')).get(papel) or {}
+    except (OSError, ValueError): return None
+    ok = x.get('sid') and x.get('conta') == conta_ and (agora or time.time()) - float(x.get('fim') or 0) < RETOMA_SEG
+    return x['sid'] if ok else None
+
+
 def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
     """roda o `claude -p` do pedido na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
     info.update(estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
@@ -293,8 +317,10 @@ def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
     ordem = instrucao(p, memoria_do_pedido(p, pasta))
     tarefa = ordem if not info.get('do_plano') else (ordem + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
              'no meio; o que já foi feito está nesta pasta — confira com git status/git diff e continue de onde parou.)')
+    sid = None if info.get('do_plano') else conversa_viva(p['papel'], qual, pasta_sessoes)
+    if sid: info['retomou'] = sid
     pr = subprocess.Popen([claude, '-p', tarefa, '--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
-                           '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
+                           '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)] + (['--resume', sid] if sid else []),
                           cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'claude': claude, 'sessoes': pasta_sessoes}
 
@@ -341,6 +367,7 @@ def _fecha(pid, estado=None, motivo=None):
         with open(GASTOS, 'a', encoding='utf-8') as f: f.write(json.dumps({'dia': time.strftime('%Y-%m-%d'), 'usd': custo, 'id': pid}) + '\n')
         info['gasto_hoje_usd'] = round(gasto_hoje(), 2)
     if motivo: info['motivo'] = motivo
+    if ini.get('session_id'): guarda_conversa(e['p']['papel'], ini['session_id'], info.get('conta'), e.get('sessoes') or SESSOES)
     _conta(e['pasta'], e['p'], info, saida)
     return info['estado']
 
