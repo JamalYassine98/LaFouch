@@ -1,0 +1,15 @@
+{
+ "id": "app-1209-051728-554",
+ "papel": "APP",
+ "quem": "mesa 159290",
+ "commit": "ccf673c4bf9391448e9367dbdc2f68228f79bd8d",
+ "ramo": "pc/app/app-1209-051728-554",
+ "pedido_em": "2026-12-09 05:17:28",
+ "comeco": "2026-12-09 05:17:31",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "api",
+ "teto_hoje_usd": 31.87,
+ "gasto_hoje_usd": 3.18
+}
