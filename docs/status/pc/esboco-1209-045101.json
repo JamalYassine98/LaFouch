@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1209-045101",
+ "papel": "ESBOCO",
+ "tarefa": "Quando voltar a luz: rode a prova de raciocínio do Argus com o main mais novo (mudou 09/12: as proibições da conversa viraram um princípio; o recado; 21 casos): cd work/stella/provas && python3 prova_raciocinio.py argus --grava. Não conserte nada: devolva a saída inteira e a nota (a anterior, com 19 casos, foi 19/19).",
+ "commit": "2a9fe4d9adec027525271f2de07df2b0e510b801",
+ "quem": "ESBOCO",
+ "em": "2026-12-09 04:51:01",
+ "modelo": "sonnet"
+}
