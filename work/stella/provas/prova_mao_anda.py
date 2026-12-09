@@ -18,6 +18,10 @@ with sync_playwright() as pw:
     v(M.ponto == {'x': int(250 / 400 * 100 + .5), 'y': int(320 / 800 * 100 + .5)}, 'o ponto do toque é o centro do botão (o mesmo que a câmera mostra)')
     pg.evaluate('L.length=0'); M.aba('Peças'); L = pg.evaluate('L')
     v([x[0] for x in L] == ['anda', 'chegou', 'toque a'], 'aba: a mesma mão que anda (um jeito só de tocar) (%s)' % [x[0] for x in L])
-    pg.evaluate('delete window.__tvRato; L.length=0'); M.toca('Ajustes'); v(pg.evaluate('L') == [['toque b']], 'sem o ponteiro do app (fora do Teste): toca como antes')
+    # o app da Fila 145 (o OLHO): quem toca é o próprio olho do app (anda, vira a seta, a onda, toca, volta a ser olho) — a mão não toca de novo
+    pg.evaluate("L.length=0;window.__tvOlho={toca:(e,s)=>{L.push(['olho',e.id,s]);return new Promise(r=>setTimeout(()=>{e.click();r()},300))}}")
+    M.toca('Ajustes'); L = pg.evaluate('L')
+    v(L == [['olho', 'b', 'ARGUS'], ['toque b']], 'app com o olho (Fila 145): o olho do Argus toca, uma vez só (%s)' % L)
+    pg.evaluate('delete window.__tvRato; delete window.__tvOlho; L.length=0'); M.toca('Ajustes'); v(pg.evaluate('L') == [['toque b']], 'sem o ponteiro do app (fora do Teste): toca como antes')
     br.close()
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

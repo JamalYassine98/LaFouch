@@ -20,12 +20,14 @@ ALVOS = """(p)=>{const v=e=>{const r=e.getBoundingClientRect();return e.offsetPa
   const n=s=>(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
   return q.map((e,i)=>({i,nome:(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,80),act:e.dataset.act||e.dataset.vai||''}))
     .filter(t=>n(t.nome).includes(n(p)))}"""
-# A MÃO ANDA ATÉ O BOTÃO (dono 06/12 23:42: "o mouse dele pula diretamente para o botão em vez de mover até lá"): o ponteiro do
-# PRÓPRIO app (o mesmo .tvRato das ordens do laboratório, com a curva e o tempo de todo movimento) caminha até o centro do botão e
-# só então o toque acontece — no vídeo da tela dele aparece o caminho inteiro. Sem o ponteiro (app fora do Teste), toca como antes.
+# A MÃO ANDA ATÉ O BOTÃO (dono 06/12 23:42: "o mouse dele pula diretamente para o botão em vez de mover até lá"): o OLHO do
+# PRÓPRIO app (Fila 145: o mesmo .tvOlho das ordens do laboratório — anda, vira a seta, a onda e só então toca, e volta a ser olho)
+# — no vídeo da tela dele aparece o caminho inteiro. App de antes da Fila 145: o ponteiro redondo (__tvRato). Sem nenhum (fora do
+# Teste), toca como antes.
 ANDA_E_TOCA = """async e=>{e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  if(window.__tvRato) await window.__tvRato(cx,cy,'ARGUS');
-  e.click();return {x:Math.round(cx/innerWidth*100),y:Math.round(cy/innerHeight*100)}}"""
+  if(window.__tvOlho) await window.__tvOlho.toca(e,'ARGUS');
+  else { if(window.__tvRato) await window.__tvRato(cx,cy,'ARGUS'); e.click(); }
+  return {x:Math.round(cx/innerWidth*100),y:Math.round(cy/innerHeight*100)}}"""
 CLICA = """async ([p,i])=>{const v=e=>{const r=e.getBoundingClientRect();return e.offsetParent!==null&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight};
   const e=[...document.querySelectorAll('button,a,[role=button],[data-act],[data-vai]')].filter(v)[i];return (""" + ANDA_E_TOCA + """)(e)}"""
 

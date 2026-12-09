@@ -1,0 +1,26 @@
+{
+ "id": "esboco-1209-000426",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "a35ed98de66300cb79a66c451eb7c4b722ddd57a",
+ "ramo": "pc/esboco/esboco-1209-000426",
+ "pedido_em": "2026-12-09 00:04:26",
+ "comeco": "2026-12-08 21:17:05",
+ "modelo": "opus",
+ "estado": "pronto",
+ "conta": "plano",
+ "teto_hoje_usd": 24.8,
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.95,
+  "cinco_horas": 0.15,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 21:39:28",
+ "minutos": 22.2,
+ "resumo": "**Fila 145 entrou no montável da Reunião nova**, partindo do pacote do diagnóstico (esboco-1209-000423, que já estava pronto). Commit `5b72fa068` no meu ramo; não publiquei nada.\n\n- **O olho:** um elemento só por sessão no lugar do ponteiro redondo (`.tvRato`, que saiu inteiro). Ao ler é o olho com as cores do aro do Argus, a íris anda e ele pisca. Ao tocar vira a seta, faz a onda e só então toca. Ao escrever vira a barrinha I firme, letra por letra. Aparece no cômodo, na câmera e na tela do senhor quando ele entra. Com \"reduzir movimento\" usa a regra que o app já tem para tudo.\n- **A câmera de quem implementa:** com o andamento que o PC mandar, a tela se constrói na câmera até o passo real (\"APP · 2 de 5\", e na visita \"construindo Ajustes · passo 3 de 5\"). Depois mostra \"testando\", e no \"pronto\" aparece o aviso \"Senhor, venha ver: Ajustes · Ir ›\".\n- **Achados no caminho:** a ordem `digita` escrevia num campo escondido com o mesmo nome; agora escreve no que está à vista. E a foto mostrou \"APP · 2 de\" cortado na fila do escritório; agora a letra diminui e cabe.\n- **Mão do Argus:** `maos.py` passa a usar o olho do app, e continua funcionando com o app de hoje.\n\n**Provas, só no simulador:** prova_olhos 38/38 (a ponta da seta fica a 0,5 px do centro do alvo), prova_comodos 44/44, prova_diagnostico 19/19, prova_mao_anda 5/5, sem erro nas páginas. Nada foi visto no celular do senhor.\n\n**Fotos:** `esboco_olhos.jpg` (Hoje v668 × Proposta, 6 cenas) e `comparador_olhos.json`, com todas as diferenças explicadas no ESBOCO.md. O vídeo MP4 não saiu: este PC não tem ffmpeg e não instalei nada. Basta rodar `fotos_olhos.py` onde houver ffmpeg.\n\n**Precisa da sessão ou do dono:**\n- **Decidir (dono):** no celular, a construção mostra as peças da versão do app que roda no Teste, não as do esboço aprovado. O esboço é outro pacote e não abre dentro de um cômodo. Fazer isso é trabalho grande; o senhor diz se vale.\n- **NUVEM e PC (NUVEM.md item 6):** a regra de `stellaMaquinas/pc` precisa aceitar o andamento (tela, nome, passo, de, estado), e o PC precisa anotá-lo e mandá-lo. Sem isso a câmera continua \"no PC\", como hoje.\n- **Limite:** o \"venha ver\" da obra só aparece com o escritório do Argus aberto.",
+ "voltas": 134,
+ "custo_usd": 7.198653600000002
+}

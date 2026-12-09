@@ -15,6 +15,9 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     'aba': ({'n': int}, {}), 'view': ({'id': str}, {}), 'toca': ({'nome': str}, {'k': int}), 'rola': ({'y': (int, float)}, {}),
     'digita': ({'campo': str, 'texto': str}, {}), 'espera': ({'ms': int}, {}), 'coleta': ({'modo': str}, {}), 'foto': ({}, {}),
     'fim': ({'total': int, 'difs': int}, {}),
+    # o pacote dos últimos minutos do gravador de bordo, do CÔMODO desta sessão (Fila 144 + gravador parte 2, dono 08/12); a resposta
+    # traz 'diagnostico' (o texto do pacote) — o __main__ o guarda em work/relatorios/ e o lê com tools/relatorios.py pacote
+    'diagnostico': ({}, {}),
 }
 ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita
 
@@ -226,4 +229,9 @@ if __name__ == '__main__':
     arq = sys.argv[2] if len(sys.argv) > 2 else None
     roteiro = [json.loads(l) for l in sys.stdin if l.strip()] if arq == '-' else json.load(open(arq)) if arq else [{'faz': 'foto'}]
     r = roda(SalaNuvem(sys.argv[1], base=os.environ.get('SALA_FIRESTORE', 'https://firestore.googleapis.com'), funcoes=os.environ.get('SALA_FUNCOES'), sessao=ses), roteiro)
+    for f in r['feitas']:   # o diagnóstico: guardado fora do repositório (work/relatorios/ no .gitignore) e lido na hora
+        if f.get('diagnostico'):
+            sys.path.insert(0, os.path.join(R, 'tools')); import relatorios
+            arq = relatorios.guarda_pacote(f['diagnostico'], '%s-%04d' % (ses, f.get('n', 0)))
+            print(relatorios.le_pacote(f['diagnostico'])); print('guardado em', os.path.relpath(arq, R))
     print(json.dumps({'feitas': len(r['feitas']), 'falhas': r['falhas']}, ensure_ascii=False, indent=1))
