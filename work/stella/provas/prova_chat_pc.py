@@ -82,4 +82,18 @@ M.subprocess.run = _sem; k3 = M.chave_do_ambiente()
 M.subprocess.run = _run
 if _env is not None: os.environ['ARGUS_MESA_CHAVE'] = _env
 caso('a chave: do ambiente; sem ele, do Windows (sem o \\r\\n); sem os dois, vazia (entra diz "falta a chave")', (k1, k2, k3) == ('a' * 30, 'b' * 30, ''), (len(k1), len(k2), k3))
+# 7b · cada sessão, a sua chave (PC 09/12 08:35: APP/ESBOCO/NUVEM/SITE recusados com a chave do PC — e cada recusa tranca a mesa)
+_pedidas = []
+M.subprocess.run = lambda a, **k: _pedidas.append(a[-1]) or SP.CompletedProcess(a, 0, stdout='')
+_e2 = {n: os.environ.pop(n) for n in list(os.environ) if n.startswith('ARGUS_MESA_CHAVE')}
+os.environ['ARGUS_MESA_CHAVE'] = 'p' * 30; k4 = M.chave_do_ambiente('APP'); k5 = M.chave_do_ambiente('PC')
+os.environ['ARGUS_MESA_CHAVE_APP'] = 'q' * 30; k6 = M.chave_do_ambiente('APP')
+for n in [n for n in os.environ if n.startswith('ARGUS_MESA_CHAVE')]: os.environ.pop(n)
+os.environ.update(_e2); M.subprocess.run = _run
+_tentou = []; M.pede_codigo = lambda s, k: _tentou.append(s) or sys.exit('x')
+M.chave_do_ambiente = lambda s='PC': ''
+try: M.entra('APP', '-')
+except SystemExit as e: _msg = str(e)
+caso('a chave de cada sessão: a APP não usa a do PC (procura ARGUS_MESA_CHAVE_APP); o PC usa a sua; sem chave, nem tenta (não tranca a mesa)',
+     k4 == '' and k5 == 'p' * 30 and k6 == 'q' * 30 and any('ARGUS_MESA_CHAVE_APP' in x for x in _pedidas) and not _tentou and 'ARGUS_MESA_CHAVE_APP' in _msg, (k4, _pedidas, _tentou))
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

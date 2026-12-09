@@ -67,25 +67,34 @@ def pede_codigo(s, k):
     return c
 
 
-def chave_do_ambiente():
+def nomes_da_chave(s):
+    """CADA SESSÃO, A SUA CHAVE (PC 09/12 08:35: APP, ESBOCO, NUVEM e SITE foram recusados — 'a chave não confere' — porque todos
+    usavam ARGUS_MESA_CHAVE, que é a do PC; e cada recusa conta para trancar a mesa 10 min): ARGUS_MESA_CHAVE_<SESSÃO>; a do PC também
+    pelo nome antigo."""
+    return ['ARGUS_MESA_CHAVE_' + s] + (['ARGUS_MESA_CHAVE'] if s == 'PC' else [])
+
+
+def chave_do_ambiente(s='PC'):
     """A CHAVE SEM VARIÁVEL NO COMANDO (PC 09/12 07:55: os olhos–PC recebiam 'entra X "$ARGUS_MESA_CHAVE"', mas a variável mora no
     Windows, não no ambiente do olho, e o Claude sem janela bloqueia comando com variável — nenhum olho chamado chegava à mesa).
     Um lugar só: o ambiente, senão a variável de usuário do Windows (o WSL alcança o powershell.exe). Nunca é impressa."""
-    k = os.environ.get('ARGUS_MESA_CHAVE', '').strip()
-    if len(k) >= 20: return k
-    try:
-        return subprocess.run(['powershell.exe', '-NoProfile', '-Command',
-                               "[Environment]::GetEnvironmentVariable('ARGUS_MESA_CHAVE','User')"],
-                              capture_output=True, text=True, timeout=60).stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        return ''
+    for n in nomes_da_chave(s):
+        k = os.environ.get(n, '').strip()
+        if len(k) >= 20: return k
+        try:
+            k = subprocess.run(['powershell.exe', '-NoProfile', '-Command', "[Environment]::GetEnvironmentVariable('%s','User')" % n],
+                               capture_output=True, text=True, timeout=60).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            k = ''
+        if len(k) >= 20: return k
+    return ''
 
 
 def entra(nome, k, resto=()):
     s = sessao(nome)
-    if k in ('', '-'): k = chave_do_ambiente()
-    if not k or len(k) < 20:
-        sys.exit('falta a chave: ela está no teu "Cofre da Mesa — ' + s + '"')
+    if k in ('', '-'): k = chave_do_ambiente(s)
+    if not k or len(k) < 20:   # sem a chave DESTA sessão não se tenta: a recusa trancaria a mesa
+        sys.exit('falta a chave de %s neste PC (variável de usuário do Windows %s) ou no teu "Cofre da Mesa — %s"' % (s, nomes_da_chave(s)[0], s))
     c = pede_codigo(s, k)
     print('mesa aberta: entrando como ' + s + ' (código só nesta máquina, não vai para o chat)')
     liga_aparelho(s, c)
