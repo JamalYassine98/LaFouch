@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1209-014947",
+ "papel": "ESBOCO",
+ "tarefa": "Rode a prova de raciocínio do Argus com o main mais novo (mudou: o B2 ligado e o caderno curto que escolhe pela importância): cd work/stella/provas && python3 prova_raciocinio.py argus --grava. Não conserte nada: devolva a saída inteira e a nota.",
+ "commit": "469844bbd48b75dfacd2f5f7a61e8dd4e2312c74",
+ "quem": "ESBOCO",
+ "em": "2026-12-09 01:49:47",
+ "modelo": "sonnet"
+}
