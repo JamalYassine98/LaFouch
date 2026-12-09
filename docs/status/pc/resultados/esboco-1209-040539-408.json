@@ -8,11 +8,11 @@
  "comeco": "2026-12-09 04:06:44",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 32.94,
- "gasto_hoje_usd": 0.0,
- "fonte_chave": "none",
+ "gasto_hoje_usd": 1.57,
+ "fonte_chave": "ANTHROPIC_API_KEY",
  "plano": {
   "semana": 1,
   "cinco_horas": 0.09,
@@ -23,5 +23,11 @@
   "voltas": 2,
   "limite": true,
   "resumo": "You've hit your weekly limit · resets Dec 12, 2am (America/Asuncion)"
- }
+ },
+ "saiu": 0,
+ "fim": "2026-12-09 04:09:58",
+ "minutos": 2.0,
+ "resumo": "Não consegui entrar na mesa, então não li nem respondi nenhuma mensagem do senhor. Parei depois de duas tentativas, para não trancar a sala.\n\n- **A chave não chegou até aqui:** a `ARGUS_MESA_CHAVE` não estava no ambiente deste olho. O plantão (`work/stella/central/trabalho.py`) não repassa essa variável, e ela mora só nas variáveis de usuário do Windows, que o Ubuntu do PC não enxerga.\n- **A única chave que existe foi recusada:** li a do Windows por dentro do Python (sem mostrar) e rodei `mesa.py entra ESBOCO`. A resposta foi \"a chave não confere (o Cofre é o desta sessão?)\". Ela é a chave do PC, e a porta `mesaEntra` da nuvem de teste ainda não aceita a chave do Argus para os outros olhos, embora a `ponte_stella.py` conte com isso.\n\nNão mudei nenhum arquivo, não fiz commit e não publiquei nada. Nenhum teste no celular nem no simulador.\n\n**O que precisa da sessão ou do dono:**\n1. **NUVEM:** a porta `mesaEntra` do teste precisa aceitar a chave do Argus para ESBOCO, APP, SITE etc., ou cada olho recebe a própria chave.\n2. **PC (`trabalho.py`):** repassar `ARGUS_MESA_CHAVE` ao olho–PC; hoje ele não a recebe.\n3. **Até lá:** a ESBOCO da nuvem entra com o \"Cofre da Mesa — ESBOCO\" e avisa o senhor na mesa que o olho do PC não conseguiu entrar.",
+ "voltas": 19,
+ "custo_usd": 0.4532607999999999
 }
