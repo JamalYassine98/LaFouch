@@ -390,6 +390,16 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar)
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
+    rc = r.get('recado')
+    if rc:   # O RECADO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu): vai à
+        # sessão de verdade — o pedido ao olho–PC dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta dela
+        # chega ao chat quando terminar. PC desligado = o pedido espera na caixa e a fala diz isso.
+        try:
+            i = trabalho.pede_local(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça '
+                                    'o que couber ao seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto), 'chat')
+            _pendente(CX, doc, [{'sessao': rc['sessao'], 'id': i}]); log('recado → pedido ao PC: %s' % i)
+        except Exception as e:
+            falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
     return json.dumps({'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}, ensure_ascii=False)
 
 

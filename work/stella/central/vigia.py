@@ -256,8 +256,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
         else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')
-        if rp.get('recado'):   # o recado do dono a uma sessão: na mesa, com o NOME dela no começo — a escuta dela acorda (tools/mesa.py)
-            diz('%s, recado do senhor: %s' % (rp['recado']['sessao'], rp['recado']['texto']))
+        if rp.get('recado') and S is not None:   # na MESA: o recado sai com o NOME da sessão no começo — a escuta dela acorda (tools/mesa.py);
+            diz('%s, recado do senhor: %s' % (rp['recado']['sessao'], rp['recado']['texto']))   # no CHAT, quem entrega é a ponte (ponte_stella.responde)
         if rp.get('chama'):   # o Argus chamou o olho certo: o pedido vai ao PC agora e a resposta chega na mesa quando a sessão conferir
             threading.Thread(target=chama_olho, args=(rp['chama'], texto, fala, log), daemon=True).start()
         if rp.get('acao') and len(acoes) > 1:   # B2: os passos em ordem, cada um conferido; o "Feito" só quando todos deram

@@ -45,6 +45,13 @@ P.vigia = None
 import vigia; vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None: (fala('Bom dia, senhor.'), {'degrau': 'Groq'})[1]
 r = P.conversa(CX, dict(doc, dados={'texto': 'Argus, bom dia', 'lugar': 'sala'}), 'argus')
 caso('"Argus, bom dia": responde na hora, sem pedido ao PC', r and json.loads(r)['texto'] == 'Bom dia, senhor.' and not PED, r)
+# 5b · O RECADO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o recado ficava dentro da resposta e ninguém o recebia): vira pedido ao olho–PC
+PED.clear(); CX2 = tempfile.mkdtemp()
+vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None: (fala('Avisei a ESBOCO, senhor.'), {'degrau': 'Groq', 'recado': {'sessao': 'ESBOCO', 'texto': 'ligue o esboço'}})[1]
+r = P.conversa(CX2, dict(doc, dados={'texto': 'Argus, liga o Esboço para mim', 'lugar': 'sala'}), 'argus')
+pend = json.load(open(os.path.join(CX2, P.PENDENTES)))
+caso('o recado vira pedido ao olho–PC da sessão (com o recado e a mensagem do dono) e espera a resposta dela no chat', PED and PED[0][0] == 'ESBOCO' and 'ligue o esboço' in PED[0][1] and 'liga o Esboço' in PED[0][1] and pend and pend[0]['trabalhos'][0]['sessao'] == 'ESBOCO', (PED, pend))
+caso('a resposta do Argus é só a dele (o recado não vai colado dentro dela)', json.loads(r)['texto'] == 'Avisei a ESBOCO, senhor.', r)
 # 6 · os olhos vêm sozinhos à mesa (dono 08/12): a mesa chamou sessões → um pedido ao olho–PC de cada uma (sem o Argus, sem robôs)
 PED2 = []
 ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q: PED2.append((s, t, q)) or s.lower() + '-x')

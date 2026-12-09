@@ -61,7 +61,7 @@ caso('recado para quem não é sessão é ignorado', PS.conversa('Argus, avisa o
 escada.soma = _soma; ferramentas.antecipa = _ant
 FALAS.clear()
 V.atende('Argus, avisa a Esboço que acabou a luz', '2026-12-09T04:44:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao',
-         pensa=lambda *a: {'texto': 'Avisei a ESBOCO, senhor.', 'recado': {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor'}, 'degrau': 'Groq', 'caminho': []})
+         S=object(), pensa=lambda *a: {'texto': 'Avisei a ESBOCO, senhor.', 'recado': {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor'}, 'degrau': 'Groq', 'caminho': []})   # S = a mesa (no chat quem entrega é a ponte)
 caso('na mesa: o recado sai com o NOME da sessão no começo (a escuta dela acorda)', any(f.startswith('ESBOCO, recado do senhor: acabou a luz') for f in FALAS), FALAS)
 sys.path.insert(0, os.path.join(L, 'work', 'stella', 'central')); import quem
 caso('"ESBOCO, recado do senhor: …" chama a ESBOCO pela regra única de para quem é', 'ESBOCO' in quem.chamados('ESBOCO, recado do senhor: acabou a luz'))
