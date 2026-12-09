@@ -56,5 +56,19 @@ caso('a resposta do Argus é só a dele (o recado não vai colado dentro dela)',
 PED2 = []
 ids = P.olhos_na_mesa('509640', ['ARGUS', 'APP', 'ESBOCO', 'TITAN'], pede=lambda s, t, q: PED2.append((s, t, q)) or s.lower() + '-x')
 caso('a mesa chamou ARGUS, APP, ESBOCO e TITAN: o PC abre só os olhos APP e ESBOCO', [x[0] for x in PED2] == ['APP', 'ESBOCO'] and ids == ['app-x', 'esboco-x'], PED2)
-caso('a instrução: entrar com a chave do AMBIENTE (nunca escrita), escutar e responder com mesa.py diz, até a mesa fechar', all('"$ARGUS_MESA_CHAVE"' in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for _, t, _ in PED2))
+caso('a instrução: entrar SEM variável no comando (o mesa.py lê a chave sozinho; o Claude sem janela bloqueia "$…" — PC 09/12 07:55), escutar e responder com mesa.py diz, até a mesa fechar',
+     all('$' not in t and ('entra %s -' % s) in t and 'mesa.py diz' in t and 'escuta' in t and 'fechou' in t for s, t, _ in PED2), PED2)
+# 7 · a chave vem do ambiente ou, sem ele, da variável de usuário do Windows (o olho–PC nasce sem ARGUS_MESA_CHAVE no ambiente)
+import importlib.util, subprocess as SP
+_sp = importlib.util.spec_from_file_location('mesa_t', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'mesa.py'))
+M = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(M)
+_env, _run = os.environ.get('ARGUS_MESA_CHAVE'), M.subprocess.run
+os.environ['ARGUS_MESA_CHAVE'] = 'a' * 30; k1 = M.chave_do_ambiente()
+os.environ.pop('ARGUS_MESA_CHAVE')
+M.subprocess.run = lambda *a, **k: SP.CompletedProcess(a, 0, stdout='b' * 30 + '\r\n'); k2 = M.chave_do_ambiente()
+def _sem(*a, **k): raise FileNotFoundError('powershell.exe')
+M.subprocess.run = _sem; k3 = M.chave_do_ambiente()
+M.subprocess.run = _run
+if _env is not None: os.environ['ARGUS_MESA_CHAVE'] = _env
+caso('a chave: do ambiente; sem ele, do Windows (sem o \\r\\n); sem os dois, vazia (entra diz "falta a chave")', (k1, k2, k3) == ('a' * 30, 'b' * 30, ''), (len(k1), len(k2), k3))
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

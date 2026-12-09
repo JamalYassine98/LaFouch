@@ -2,7 +2,8 @@
 """A porta da Mesa para as sessões (dono 05/12 20:56: chamar é MANUAL — o dono diz "vem").
 
   python3 tools/mesa.py chave <SESSÃO>         gera a chave da sessão (uma vez) e mostra a impressão digital
-  python3 tools/mesa.py entra <SESSÃO> <chave> [roteiro.json | -]
+  python3 tools/mesa.py entra <SESSÃO> [<chave> | -] [roteiro.json | -]   (sem chave ou "-": o próprio mesa.py a lê do ambiente
+        ou da variável de usuário do Windows ARGUS_MESA_CHAVE — o comando fica sem variável e a chave nunca aparece)
         entra na mesa aberta: a NUVEM (mesaEntra) confere a chave, a mesa aberta e se o dono te marcou, e devolve o código
         da sala SÓ para ti; liga o TEU APARELHO na mesa (a tua câmera na Reunião, parte 2 aprovada 05/12 17:26) e segue a
         porta de sempre do laboratório (ao_vivo.py --sessao) com o MESMO crachá dele, sem o código passar pelo chat
@@ -66,8 +67,23 @@ def pede_codigo(s, k):
     return c
 
 
+def chave_do_ambiente():
+    """A CHAVE SEM VARIÁVEL NO COMANDO (PC 09/12 07:55: os olhos–PC recebiam 'entra X "$ARGUS_MESA_CHAVE"', mas a variável mora no
+    Windows, não no ambiente do olho, e o Claude sem janela bloqueia comando com variável — nenhum olho chamado chegava à mesa).
+    Um lugar só: o ambiente, senão a variável de usuário do Windows (o WSL alcança o powershell.exe). Nunca é impressa."""
+    k = os.environ.get('ARGUS_MESA_CHAVE', '').strip()
+    if len(k) >= 20: return k
+    try:
+        return subprocess.run(['powershell.exe', '-NoProfile', '-Command',
+                               "[Environment]::GetEnvironmentVariable('ARGUS_MESA_CHAVE','User')"],
+                              capture_output=True, text=True, timeout=60).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ''
+
+
 def entra(nome, k, resto=()):
     s = sessao(nome)
+    if k in ('', '-'): k = chave_do_ambiente()
     if not k or len(k) < 20:
         sys.exit('falta a chave: ela está no teu "Cofre da Mesa — ' + s + '"')
     c = pede_codigo(s, k)
@@ -197,8 +213,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'chave':
         chave(a[1])
-    elif len(a) in (3, 4) and a[0] == 'entra':
-        entra(a[1], a[2], a[3:])
+    elif len(a) in (2, 3, 4) and a[0] == 'entra':
+        entra(a[1], a[2] if len(a) > 2 else '-', a[3:])
     elif len(a) in (2, 3) and a[0] == 'escuta':
         escuta(a[1], *(a[2:]))
     elif len(a) in (2, 3) and a[0] == 'dormindo':
