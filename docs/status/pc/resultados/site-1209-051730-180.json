@@ -1,0 +1,15 @@
+{
+ "id": "site-1209-051730-180",
+ "papel": "SITE",
+ "quem": "mesa 159290",
+ "commit": "ccf673c4bf9391448e9367dbdc2f68228f79bd8d",
+ "ramo": "pc/site/site-1209-051730-180",
+ "pedido_em": "2026-12-09 05:17:30",
+ "comeco": "2026-12-09 05:18:38",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "api",
+ "teto_hoje_usd": 31.87,
+ "gasto_hoje_usd": 3.18
+}
