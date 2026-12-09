@@ -87,7 +87,7 @@
 - **144-reuniao-nova-casa-geladeira** — APROVADO 08/12 — Reunião nova (trabalhar sem puxar o dono) · implementar (APP), um pacote · falta o montável da ESBOCO (no PC)
 - **145-camera-construindo** — APROVADO 08/12 — implementar (APP) no pacote da 144 · falta o montável da ESBOCO (no PC)
 - **146-busca-pisca-ao-digitar** — PARA DEPOIS (dono 08/12) — corrigir no laboratório, com os bugs do app; falta ainda o ícone do lote (ESBOCO.md)
-- **147-olhos-na-nuvem** — FEITO (A, GitHub Actions) — falta o dono pôr o segredo ANTHROPIC_API_KEY
+- **147-olhos-na-nuvem** — FEITO (A, GitHub Actions; a chave lida do cofre da casa) — falta o dono rodar tools/configura-olho-nuvem.sh no Cloud Shell do lafouch-stella
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja

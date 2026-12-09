@@ -1,2 +1,2 @@
-FEITO (A, GitHub Actions) — falta o dono pôr o segredo ANTHROPIC_API_KEY
+FEITO (A, GitHub Actions; a chave lida do cofre da casa) — falta o dono rodar tools/configura-olho-nuvem.sh no Cloud Shell do lafouch-stella
 work/esbocos/olhos-nuvem/ESBOCO.md
