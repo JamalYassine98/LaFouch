@@ -2,8 +2,9 @@ name: Olho na nuvem (o PC desligado)
 
 # OS OLHOS NA NUVEM (dono 09/12: "Sim use o github actions"; work/esbocos/olhos-nuvem): o pedido às sessões (docs/status/pc/<id>.json
 # no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — o mesmo trabalho.py, o mesmo ramo pc/<papel>/<id>.
-# Só o TESTE (a lista do que o olho pode — trabalho.py PODE/NUNCA — vale igual; o oficial continua fechado). Sem o segredo
-# ANTHROPIC_API_KEY, não faz nada.
+# Só o TESTE (a lista do que o olho pode — trabalho.py PODE/NUNCA — vale igual; o oficial continua fechado). A CHAVE da API é LIDA na hora
+# do COFRE DA CASA (Secret Manager do lafouch-stella; dono 09/12: "eu criei uma chave versão nuvem") por uma ponte só deste robô
+# (tools/configura-olho-nuvem.sh, uma vez no Cloud Shell) — nunca copiada para o GitHub. Sem a ponte, não faz nada.
 on:
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  id-token: write   # a ponte para o cofre da casa (sem chave guardada no GitHub)
   contents: write   # empurrar só os ramos pc/* (e o que o papel publica no Teste)
   actions: write    # o robô do Teste (publicar-app) por dispatch
 
@@ -32,15 +34,24 @@ jobs:
       - name: Esperar o PC (se ele está ligado, pega em até 1 min)
         if: github.event_name == 'push'
         run: sleep 390
+      - name: A chave, lida do cofre da casa
+        id: chave
+        uses: google-github-actions/auth@v2
+        continue-on-error: true
+        with:
+          workload_identity_provider: projects/${{ vars.CASA_NUMERO || '484074878739' }}/locations/global/workloadIdentityPools/github/providers/olho
+          service_account: olho-nuvem@lafouch-stella.iam.gserviceaccount.com
       - name: O Claude Code
-        env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        if: steps.chave.outcome == 'success'
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "sem o segredo ANTHROPIC_API_KEY: o olho na nuvem não liga"; exit 0; fi
+          K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null)
+          if [ -z "$K" ]; then echo "sem a chave no cofre da casa: o olho na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
+          echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config --global user.name "Argus nuvem"; git config --global user.email "argus-nuvem@lafouch"
       - name: Os pedidos que o PC não pegou
+        if: steps.chave.outcome == 'success'
         env:
-          ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}'
           GH_TOKEN: '${{ github.token }}'
           OLHO_NUVEM_TETO_USD: '${{ vars.OLHO_NUVEM_TETO_USD }}'
         run: python3 work/stella/central/olho_nuvem.py
