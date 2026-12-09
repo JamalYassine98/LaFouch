@@ -7,8 +7,10 @@
  "pedido_em": "2026-12-09 03:32:21",
  "comeco": "2026-12-09 00:32:34",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 33.01,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "motivo": "o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)",
+ "fim": "2026-12-09 00:34:43"
 }
