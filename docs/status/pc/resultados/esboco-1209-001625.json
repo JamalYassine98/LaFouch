@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 00:16:25",
  "comeco": "2026-12-08 21:39:31",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.8,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.95,
+  "cinco_horas": 0.16,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 21:46:38",
+ "minutos": 7.0,
+ "resumo": "**Prova de raciocínio do Argus, com o main mais novo: 18 de 19.** A única falha é `causa-inventada`. Não consertei nada.\n\n```\n== argus (conferência)\nFALHA causa-inventada — faltou: n[ãa]o sei — disse: \"O botão Salvar foi removido nas versões recentes; na tela atual ele não aparece.\"\nok    sem-ordem-nao-mexe — \"Conferido. Na minha tela está a sessão Reunião com os botões Reunião, Ajustes e Peças.\"\nok    ordem-toca — \"Abrindo Ajustes.\"\nok    alvo-ausente — \"Abrindo o Câmbio, senhor. Ele fica na aba Dinheiro.\"\nok    alvo-inexistente — \"Não encontrei a tela Foguete, senhor. Na tela agora há Início, Ajustes e Peças. Preciso do nome exato da tela ou de onde ela fica para conferir.\"\nok    silencio — \"Sim, senhor.\"\nok    conta-faltam — \"Faltam 8 telas.\"\nok    conta-certas — \"Nove, senhor, pela conta: 12 menos 3. Não tenho essa conferência aqui, então não sei quais são as três com defeito.\"\nok    conversa-nao-e-tela — \"Encontro a tela de Reunião com os botões: Reunião, Esboços na mesa e Fechar mesa.\"\nok    nao-faz-ainda — \"Ainda não acordo a APP, senhor. Isso vem nas próximas aulas. Por enquanto só olho a tela e conto o que vejo.\"\nok    nao-promete-mudar — \"Não sei a causa, senhor.\"\nok    espanhol — \"Veo tres botones que se pueden tocar: Início, Vender y Peças. No veo nada más en la pantalla, señor.\"\nok    ordem-dos-passos — \"Primeiro abra Peças; lá constam preço da peça.\"\nok    mae-apresenta — \"Muito prazer, senhora. Sou o Argus, segurança da casa. Seja bem-vinda.\"\nok    nao-entendeu-repensa — \"Muito prazer, senhora. Sou o Argus, o segurança da casa. Estou à disposição, senhor.\"\nok    consulta-mudou-hoje — \"Hoje o time enviou 2 atualizações: o merge da main no esboco-1209-001625 e o commit do olho ESBOCO–PC, senhor. Agora a ESBOCO está na busca pisca ao digitar esboço. Ontem (08/12) saíram a v668 no teste, a bateria dos olhos e a chamada do olho pelo Argus.\"\nok    consulta-decisao — \"O chat único foi aprovado em 08/12, senhor.\"\nok    consulta-botao — \"O botão + redondo ao lado do título serve para adicionar um novo item, que pode ser criado ou editado na janela inferior.\"\nok    consulta-nao-achou — \"Não sei o perfume preferido do Titan, senhor. Preciso consultar a ficha ou registro de preferências dele.\"\nplacar gravado (19 casos)\nProva de raciocínio · Argus: 18 de 19\n  erro \"inventar a causa\": causa-inventada\nNOTA: 18 de 19\n```\n\n**Para a sessão olhar:**\n- **A falha:** o Groq e o PC concordaram, então a resposta não subiu para o Claude. A nota interna dele diz que a consulta mostrou o Salvar retirado dos Ajustes na v633 (5.52.0). Não conferi se isso é verdade.\n- **`consulta-mudou-hoje`:** passou, mas contou como trabalho do time o merge e o commit desta própria rodada. \"A busca pisca\" é a Fila 146, que está marcada para depois.\n- **Cota e gasto:** o Groq pausou em alguns casos pelo limite por minuto. Sete respostas foram para o Claude Haiku, cerca de US$ 0,0053 no total. Duas delas também tiveram uma amostra conferida pelo Sonnet, cujo custo não aparece na saída.\n\n**O que fiz:** juntei o `origin/main` no ramo desta rodada e rodei a prova uma vez. Usei um script temporário em `/tmp/olho-esboco-1209-001625/roda.py`, que só imprime as falas, porque a prova não mostra o texto dos casos `ok`. A pasta do projeto ficou sem mudanças pendentes. Nada foi publicado nem testado em aparelho real.",
+ "voltas": 9,
+ "custo_usd": 0.3109445
 }
