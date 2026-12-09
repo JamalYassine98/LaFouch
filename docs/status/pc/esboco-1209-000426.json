@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1209-000426",
+ "papel": "ESBOCO",
+ "tarefa": "Você é a ESBOCO (no PC). Depois do esboco-1208-234710 (espere e parta do patch dele): junte ao MONTÁVEL da Reunião nova (work/esbocos/reuniao-nova/mudanca.patch) a Fila 145 APROVADA — work/esbocos/camera-construindo/ESBOCO.md (v2 + v3.1) e docs/APP-MAPA.md §1 'olhos-e-ponteiro': o olho (cor do aro do Argus, íris que lê e pisca, o nome) ⇄ a seta do navegador ao tocar ⇄ a barrinha I firme ao escrever, num lugar só, SUBSTITUINDO o .tvRato (apaga o que substitui, regra 12d), no cômodo, nas câmeras e na tela do dono quando ele entra; e a câmera de quem implementa: a tela se construindo com as peças do esboço aprovado montado, 'construindo <tela> · passo N de M' pelo andamento real (docs/status/pc/<id>.json / o resultado), depois 'testando' e o aviso 'venha ver'. Os vídeos video2.py/video3.py são o desenho a seguir (curva .46 s lux-in; reduzir movimento = sem animar). Prova no Argus: prova_olhos.py (olho ao ler, seta ao tocar com a ponta no centro do alvo, barrinha I ao digitar, volta a olho; nome cabe perto da borda; reduzir movimento). Fotos/vídeo do montável Hoje × Proposta. Regras 10–12; só no patch. Commit no teu ramo; resumo curto.",
+ "commit": "a35ed98de66300cb79a66c451eb7c4b722ddd57a",
+ "quem": "ESBOCO",
+ "em": "2026-12-09 00:04:26",
+ "modelo": "opus"
+}
