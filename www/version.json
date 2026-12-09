@@ -1,1 +1,1 @@
-{"v":679,"nat":2,"nome":"5.80.4","notas":["Conserto: o teclado não sobe mais sozinho depois que uma sessão escreve num campo.","Conserto: o olho da sessão não vai mais para o canto de cima ao tocar numa aba que não está à vista."]}
+{"v":680,"nat":2,"nome":"5.81.0","notas":["A vez da sua tela agora é você quem dá: a sessão pede e aparece no topo \"pede a sua tela · Dar ›\".","Enquanto uma sessão está na sua tela, a faixa de cima diz quem é; tocar nela abre \"Tirar da minha tela\"."]}

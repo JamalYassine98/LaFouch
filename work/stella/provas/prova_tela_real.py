@@ -41,8 +41,16 @@ with sync_playwright() as pw:
     r0 = pg.evaluate(ORDEM, {'n': 90, 'faz': 'view', 'id': 'clientes', 'sessao': 'ESBOCO'})
     prova('sem puxa: a ordem vai ao cômodo da sessão e a tela do dono fica', r0.get('ok') and r0.get('tela') == 'clientes' and pg.evaluate(COMODOS).get('ESBOCO') == 'clientes' and pg.evaluate("()=>window.__LF.S.view") == 'estoque' and pg.evaluate(OLHOS) == [], json.dumps(r0))
     # a VEZ da tela do dono é de um olho só: a ESBOCO a pega; a APP entra na fila e continua no cômodo dela
-    rp = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); rq = pg.evaluate(ORDEM, {'n': 92, 'faz': 'puxa', 'sessao': 'APP'})
-    prova('a vez: livre = a ESBOCO a pega; ocupada = a APP entra na fila e a ordem diz de quem é', rp.get('ok') and rq.get('ok') is False and 'ESBOCO' in rq.get('erro', '') and 'fila' in rq.get('erro', ''), rq.get('erro', ''))
+    # a VEZ é o dono quem dá: puxa PEDE (o aviso do topo "Dar ›"); sem o sim dele a sessão continua na réplica
+    rp0 = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); pg.wait_for_timeout(500)
+    av = pg.evaluate("()=>{const t=document.querySelector('.lfTopo');return t?[t.innerText,(t.querySelector('button')||{}).innerText]:null}")
+    rn = pg.evaluate(ORDEM, {'n': 89, 'faz': 'view', 'id': 'vendas', 'sessao': 'ESBOCO'})
+    prova('puxa pede a vez ao dono (aviso do topo com Dar ›) e, sem o sim, a ordem continua na réplica', rp0.get('ok') is False and 'dono' in rp0.get('erro', '') and av and 'pede a sua tela' in av[0].lower() and av[1] == 'Dar ›' and pg.evaluate(COMODOS).get('ESBOCO') == 'vendas' and pg.evaluate("()=>window.__LF.S.view") == 'estoque', '%s · %s' % (rp0.get('erro', ''), av))
+    pg.locator('.lfTopo button').first.click(); pg.wait_for_timeout(400)
+    rp = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); fx2 = pg.evaluate("()=>document.getElementById('canalFaixa').textContent")
+    rq = pg.evaluate(ORDEM, {'n': 92, 'faz': 'puxa', 'sessao': 'APP'}); pg.wait_for_timeout(500)
+    prova('o dono deu: a ESBOCO tem a vez e a faixa diz quem está na tela dele; a APP pede e espera', rp.get('ok') and 'ESBOCO NA SUA TELA' in fx2 and rq.get('ok') is False, '%s · %s' % (fx2, rq.get('erro', '')))
+    pg.locator('.lfTopo button').first.click(); pg.wait_for_timeout(400)   # o dono dá a vez à APP também: ela entra quando a ESBOCO soltar
     fx = pg.evaluate("()=>{const a=document.getElementById('canalFaixa'),d=document.querySelector('#comodos iframe').contentWindow.document.getElementById('canalFaixa');return [a&&a.textContent,d&&d.textContent,a&&a.className,d&&d.className]}")
     prova('a réplica tem a faixa do canal, com o mesmo texto e a mesma cor da casa', fx[0] and fx[0] == fx[1] and fx[2] == fx[3], json.dumps(fx, ensure_ascii=False))
     rb = pg.evaluate("""()=>{const q=d=>{const e=d.querySelector('.cvz .tvCx'),i=e&&e.querySelector('input');if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),i&&i.placeholder]};
@@ -65,7 +73,10 @@ with sync_playwright() as pw:
     prova('a ESBOCO soltou: a vez passou à APP (a primeira da fila) e a tela do dono rola com ela', r2.get('ok') and r2.get('tela') == 'estoque' and r3.get('ok') and pg.evaluate("()=>scrollY") > 100, 'y %s' % pg.evaluate("()=>scrollY"))
     ol = pg.evaluate(OLHOS)
     prova('um olho só na tela do dono: o de quem tem a vez', ol == ['Claude · APP'], json.dumps(ol, ensure_ascii=False))
-    pg.evaluate(ORDEM, {'n': 97, 'faz': 'solta', 'sessao': 'APP'}); pg.evaluate(ORDEM, {'n': 98, 'faz': 'puxa', 'sessao': 'ESBOCO'})
+    # o dono tira a APP da tela dele (a janela Mesa: Tirar da minha tela) → ninguém tem a vez
+    pg.evaluate("()=>window.__LF.ACT.tvVezTira()"); rt = pg.evaluate(ORDEM, {'n': 99, 'faz': 'view', 'id': 'clientes', 'sessao': 'APP'})
+    prova('o dono tirou: a APP volta à réplica e o olho dela sai', rt.get('ok') and pg.evaluate(COMODOS).get('APP') == 'clientes' and pg.evaluate(OLHOS) == [] and pg.evaluate("()=>window.__LF.S.view") == 'estoque', json.dumps(rt))
+    pg.evaluate(ORDEM, {'n': 98, 'faz': 'puxa', 'sessao': 'ESBOCO'}); pg.wait_for_timeout(400); pg.locator('.lfTopo button').first.click(); pg.wait_for_timeout(400); pg.evaluate(ORDEM, {'n': 98, 'faz': 'puxa', 'sessao': 'ESBOCO'})
     # 3. a foto = a tela do dono
     pg.evaluate("()=>window.scrollTo(0,0)"); v0 = pg.evaluate("()=>({v:window.__LF.S.view,y:scrollY})")
     # a conta do relatório já aberta (de mentira) e a subida anotada: o que a casa levaria ao Storage de teste

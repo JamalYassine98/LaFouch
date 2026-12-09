@@ -17,8 +17,9 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     'digita': ({'campo': str, 'texto': str}, {}), 'espera': ({'ms': int}, {}), 'coleta': ({'modo': str}, {}), 'foto': ({}, {}),
     'fim': ({'total': int, 'difs': int}, {}),
     # os dois lugares (dono 09/12 18:35): sem a vez a sessão testa à vontade no cômodo dela (a réplica; não vale como prova); a tela do
-    # dono é de UM olho por vez — 'puxa' = pegar a vez (ocupada: ok=False 'a vez é de X', você entra na fila; mande de novo depois),
-    # 'solta' = devolver. Pegue a vez só para o que precisa do app de verdade e solte ao terminar (2 min parado com fila = perde a vez)
+    # dono é de UM olho por vez e quem a dá é o DONO (v680) — 'puxa' = PEDIR a vez: ele vê "pede a sua tela · Dar ›" e a ordem responde
+    # ok=False na hora; mande puxa de novo depois — ok=True só com o sim dele e a tela livre. SEMPRE mande puxa antes de uma sequência na
+    # tela de verdade (ele pode tirar você a qualquer hora: sem a vez as ordens vão à réplica). 'solta' = devolver ao terminar
     'puxa': ({}, {}), 'solta': ({}, {}),
 }
 ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita
