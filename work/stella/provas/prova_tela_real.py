@@ -40,21 +40,27 @@ with sync_playwright() as pw:
     # 0. sem pedido, a sessão vai e o dono fica: a ordem muda o cômodo dela, não a tela dele
     r0 = pg.evaluate(ORDEM, {'n': 90, 'faz': 'view', 'id': 'clientes', 'sessao': 'ESBOCO'})
     prova('sem puxa: a ordem vai ao cômodo da sessão e a tela do dono fica', r0.get('ok') and r0.get('tela') == 'clientes' and pg.evaluate(COMODOS).get('ESBOCO') == 'clientes' and pg.evaluate("()=>window.__LF.S.view") == 'estoque' and pg.evaluate(OLHOS) == [], json.dumps(r0))
-    for n_, s_ in ((91, 'ESBOCO'), (92, 'APP')): pg.evaluate(ORDEM, {'n': n_, 'faz': 'puxa', 'sessao': s_})
+    # a VEZ da tela do dono é de um olho só: a ESBOCO a pega; a APP entra na fila e continua no cômodo dela
+    rp = pg.evaluate(ORDEM, {'n': 91, 'faz': 'puxa', 'sessao': 'ESBOCO'}); rq = pg.evaluate(ORDEM, {'n': 92, 'faz': 'puxa', 'sessao': 'APP'})
+    prova('a vez: livre = a ESBOCO a pega; ocupada = a APP entra na fila e a ordem diz de quem é', rp.get('ok') and rq.get('ok') is False and 'ESBOCO' in rq.get('erro', '') and 'fila' in rq.get('erro', ''), rq.get('erro', ''))
     antes = pg.evaluate(COMODOS)
-    # 1. puxando (o dono pediu), as ordens são cumpridas na tela do dono
+    # 1. com a vez, as ordens são cumpridas na tela do dono
     r1 = pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'ESBOCO'})
     prova('view: a tela do DONO muda e a resposta diz a tela dele', r1.get('ok') and r1.get('tela') == 'ajustes' and pg.evaluate("()=>window.__LF.S.view") == 'ajustes', json.dumps(r1))
     co = pg.evaluate(ORDEM, {'n': 2, 'faz': 'coleta', 'modo': 'retrato', 'sessao': 'ESBOCO'})
     tit = pg.evaluate("()=>window.__argus.titulo()")
     prova('coleta: o retrato é o da tela do dono', co.get('ok') and co['coleta']['titulo'] == tit and len(co['coleta']['pecas']) > 0, '%s · %d peças' % (tit, len(co.get('coleta', {}).get('pecas', []))))
-    r2 = pg.evaluate(ORDEM, {'n': 3, 'faz': 'view', 'id': 'estoque', 'sessao': 'APP'})
+    prova('só o cômodo de ninguém mudou (a ESBOCO está na tela do dono)', pg.evaluate(COMODOS) == antes, json.dumps(antes))
+    # 2. quem está na fila não mexe na tela do dono; a ESBOCO solta → a vez passa sozinha à APP
+    r2 = pg.evaluate(ORDEM, {'n': 3, 'faz': 'view', 'id': 'vendas', 'sessao': 'APP'})
+    prova('na fila: a ordem da APP vai ao cômodo dela, a tela do dono fica', r2.get('ok') and pg.evaluate(COMODOS).get('APP') == 'vendas' and pg.evaluate("()=>window.__LF.S.view") == 'ajustes' and pg.evaluate(OLHOS) == ['Claude · ESBOCO'], json.dumps(r2))
+    pg.evaluate(ORDEM, {'n': 95, 'faz': 'solta', 'sessao': 'ESBOCO'})
+    r2 = pg.evaluate(ORDEM, {'n': 96, 'faz': 'view', 'id': 'estoque', 'sessao': 'APP'})
     r3 = pg.evaluate(ORDEM, {'n': 4, 'faz': 'rola', 'y': 300, 'sessao': 'APP'}); pg.wait_for_timeout(600)
-    prova('rola: a tela do dono rola', r2.get('ok') and r3.get('ok') and pg.evaluate("()=>scrollY") > 100, 'y %s' % pg.evaluate("()=>scrollY"))
-    prova('nenhum cômodo mudou com as ordens', pg.evaluate(COMODOS) == antes, json.dumps(antes))
-    # 2. um olho por sessão na tela do dono
+    prova('a ESBOCO soltou: a vez passou à APP (a primeira da fila) e a tela do dono rola com ela', r2.get('ok') and r2.get('tela') == 'estoque' and r3.get('ok') and pg.evaluate("()=>scrollY") > 100, 'y %s' % pg.evaluate("()=>scrollY"))
     ol = pg.evaluate(OLHOS)
-    prova('dois olhos juntos na tela do dono, cada um com o nome', ol == ['Claude · APP', 'Claude · ESBOCO'], json.dumps(ol, ensure_ascii=False))
+    prova('um olho só na tela do dono: o de quem tem a vez', ol == ['Claude · APP'], json.dumps(ol, ensure_ascii=False))
+    pg.evaluate(ORDEM, {'n': 97, 'faz': 'solta', 'sessao': 'APP'}); pg.evaluate(ORDEM, {'n': 98, 'faz': 'puxa', 'sessao': 'ESBOCO'})
     # 3. a foto = a tela do dono
     pg.evaluate("()=>window.scrollTo(0,0)"); v0 = pg.evaluate("()=>({v:window.__LF.S.view,y:scrollY})")
     # a conta do relatório já aberta (de mentira) e a subida anotada: o que a casa levaria ao Storage de teste
@@ -80,10 +86,6 @@ with sync_playwright() as pw:
     for n, (faz, alvo) in enumerate((('desfaz', PONTO), ('refaz', DEPOIS), ('desfaz', PONTO))):
         r = pg.evaluate(ORDEM, {'n': 8 + n, 'faz': faz, 'sessao': 'ESBOCO'}); pg.wait_for_timeout(1000)
         prova('%s = %s (a casa e o aparelho)' % (faz, 'o ponto' if alvo is PONTO else 'o depois'), r.get('ok') and pg.evaluate(CASA) == alvo and pg.evaluate(GUARDADO) == alvo, r.get('erro', '') or 'ok')
-    # 4b. solta: a sessão volta ao cômodo dela e o olho dela sai da tela do dono
-    pg.evaluate(ORDEM, {'n': 93, 'faz': 'solta', 'sessao': 'APP'}); va = pg.evaluate("()=>window.__LF.S.view")
-    rs = pg.evaluate(ORDEM, {'n': 94, 'faz': 'view', 'id': 'vendas', 'sessao': 'APP'})
-    prova('solta: o olho dela sai, a ordem volta ao cômodo e a tela do dono fica', rs.get('ok') and pg.evaluate(COMODOS).get('APP') == 'vendas' and pg.evaluate("()=>window.__LF.S.view") == va and pg.evaluate(OLHOS) == ['Claude · ESBOCO'], json.dumps(rs))
     # 5. a sala terminou → os olhos saem
     pg.evaluate("()=>window.__tvEsboco({estado:'terminado'})"); pg.wait_for_timeout(500)
     prova('a sala terminou → os olhos saem da tela do dono', pg.evaluate(OLHOS) == [])
