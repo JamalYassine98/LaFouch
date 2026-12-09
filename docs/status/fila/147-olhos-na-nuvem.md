@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono (A ou B + a chave como segredo)
+FEITO (A, GitHub Actions) — falta o dono pôr o segredo ANTHROPIC_API_KEY
 work/esbocos/olhos-nuvem/ESBOCO.md
