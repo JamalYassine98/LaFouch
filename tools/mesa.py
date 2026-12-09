@@ -22,7 +22,11 @@ Só a IMPRESSÃO DIGITAL (sha256) vai à NUVEM, por recado.
 import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.request
 import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 
-SESSOES = ('APP', 'ESBOCO', 'NUVEM', 'SITE', 'PC')
+# um lugar só: a MESMA lista da nuvem (functions/sala.js; teste-sala.js amarra regras-teste.py a ela) — a lista própria
+# daqui (só 5) deixava de fora o IDEIAS e os robôs que a nuvem já deixa entrar (dono chamou o IDEIAS na mesa 09/12)
+import importlib.util as _iu
+_r = _iu.spec_from_file_location('regras_teste', pathlib.Path(__file__).with_name('regras-teste.py')); _m = _iu.module_from_spec(_r); _r.loader.exec_module(_m)
+SESSOES = tuple(_m.SESSOES)
 
 
 def digital(chave):
