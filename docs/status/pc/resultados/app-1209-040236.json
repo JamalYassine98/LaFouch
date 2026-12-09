@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 04:02:36",
  "comeco": "2026-12-09 01:03:14",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 33.01,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.98,
+  "cinco_horas": 0.41,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-09 01:09:21",
+ "minutos": 5.9,
+ "resumo": "Parei aqui: o disco do PC encheu. Fui eu que enchi, ao extrair o commit inteiro em `/tmp/olho_app/arvore`, e não consegui apagar porque o `rm` foi negado.\n\n**O que vi e fiz:**\n- A v669 (5.77.0) já estava commitada (3f348e9fe) e enviada em app/atualiza-ao-vivo. Nada se perdeu do trabalho de app-1209-005937.\n- Montei o patch aprovado sobre 0047d68df e o commit: o build saiu idêntico, só muda o número da versão (668→669, 5.76.10→5.77.0).\n- Rodei as quatro provas sobre o build da v669, todas verdes: prova_comodos 44/44, prova_diagnostico 19/19, prova_olhos 38/38, prova_mao_anda 5/5.\n\n**Ainda não feito:**\n- `tests/run.py` e a porta rápida.\n- As fotos do montável sobre o meu build, comparadas com `esboco_montavel.jpg` e `esboco_olhos.jpg`.\n- O OK ESBOCO, o push e o publicar-app. **Nada foi publicado**, então version.json não foi conferido.\n- Não fiz nenhum commit nesta vez: a v669 já estava no ramo.\n\n**O que precisa do dono:** liberar espaço no disco. Começar pelo que eu criei, que pode ser apagado: `/tmp/olho_app/arvore`, `/tmp/v669chk`, `/tmp/v669_a`. Ou autorizar o `rm` nessas pastas.\n\nDepois disso, um novo pedido ao PC continua a partir de `tests/run.py`. A pasta precisa estar com app/atualiza-ao-vivo (o `git worktree add` também foi negado), ou o pedido deve dizer como rodar no commit 3f348e9fe. O resto é fotos, OK ESBOCO e publicar no Teste.\n\n**Celular do dono (regra 18b):** nada foi provado no aparelho ainda. Só o simulador, que é filtro.",
+ "voltas": 43,
+ "custo_usd": 1.2514218
 }
