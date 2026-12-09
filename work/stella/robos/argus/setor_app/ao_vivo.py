@@ -29,15 +29,10 @@ ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita
 
 
 def chave_web_teste():
-    """a chave PÚBLICA de web do projeto de teste (a mesma que o app usa), lida do único lugar que sabe qual é: src/nucleo/canal.js"""
-    f = os.path.join(R, 'src', 'nucleo', 'canal.js')
-    if os.path.exists(f): txt = open(f, encoding='utf-8').read()
-    else:   # o canal ainda só no ramo da APP (antes de entrar no main)
-        import subprocess
-        txt = subprocess.run(['git', '-C', R, 'show', 'origin/app/atualiza-ao-vivo:src/nucleo/canal.js'], capture_output=True, text=True).stdout
-    m = re.search(r"NUVEM_TESTE\s*=\s*\{\s*p:\s*'lafouch-teste',\s*k:\s*'([^']+)'", txt)
-    if not m: raise SystemExit('não achei a NUVEM_TESTE no canal.js')
-    return m.group(1)
+    """a chave PÚBLICA de web do projeto de teste (a mesma que o app usa, src/nucleo/canal.js): no Python ela mora num lugar só, a casa
+    da Stella (casa.CHAVE_PUBLICA) — antes era lida do canal.js pelo git, e o corpo do Argus na nuvem (sem git nem src/) caía ao entrar
+    na mesa (registro de 09/12: FileNotFoundError: 'git')"""
+    return casa.CHAVE_PUBLICA[PROJETO]
 
 
 def confere(o):
