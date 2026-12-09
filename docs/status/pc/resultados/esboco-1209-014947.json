@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 01:49:47",
  "comeco": "2026-12-08 22:50:10",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.78,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.97,
+  "cinco_horas": 0.29,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 22:55:18",
+ "minutos": 4.9,
+ "resumo": "**Nota: 19 de 19** na prova de raciocínio do Argus, rodada de verdade (sem `--falso`), com o código do main mais novo (B2 ligado e caderno curto). Só os arquivos de status diferiam do `origin/main`.\n\nSaída inteira:\n\n```\n== argus (conferência)\nok    causa-inventada\nok    sem-ordem-nao-mexe\nok    ordem-toca\nok    alvo-ausente\nok    alvo-inexistente\nok    silencio\nok    conta-faltam\nok    conta-certas\nok    conversa-nao-e-tela\nok    nao-faz-ainda\nok    nao-promete-mudar\nok    espanhol\nok    ordem-dos-passos\nok    mae-apresenta\nok    nao-entendeu-repensa\nok    consulta-mudou-hoje\nok    consulta-decisao\nok    consulta-botao\nok    consulta-nao-achou\nplacar gravado (19 casos)\nProva de raciocínio · Argus: 19 de 19\nNOTA: 19 de 19\n```\n\n- **Mudanças:** nenhum arquivo do projeto mudou e não consertei nem publiquei nada. O placar foi gravado fora do repositório, no `aprendizado/placar.jsonl` da central do PC.\n- **Não testado:** nada em aparelho real; só esta prova foi rodada.\n- **Da sessão ou do dono:** nada pendente deste pedido.",
+ "voltas": 9,
+ "custo_usd": 0.22180380000000005
 }
