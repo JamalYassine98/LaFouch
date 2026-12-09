@@ -12,7 +12,8 @@ R = casa.raiz()
 PROJETO = 'lafouch-teste'      # SÓ o projeto de teste: a loja real nunca tem salas
 REGIAO = 'southamerica-east1'
 VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao-vivo.js); campos obrigatórios e opcionais
-    'aba': ({'n': int}, {}), 'view': ({'id': str}, {}), 'toca': ({'nome': str}, {'k': int}), 'rola': ({'y': (int, float)}, {}),
+    'aba': ({'aba': int}, {}),   # qual aba de baixo (0…); 'n' é só o número da ordem (a regra da nuvem o exige igual ao nome)
+    'view': ({'id': str}, {}), 'toca': ({'nome': str}, {'k': int}), 'rola': ({'y': (int, float)}, {}),
     'digita': ({'campo': str, 'texto': str}, {}), 'espera': ({'ms': int}, {}), 'coleta': ({'modo': str}, {}), 'foto': ({}, {}),
     'fim': ({'total': int, 'difs': int}, {}),
 }

@@ -101,12 +101,12 @@ with sync_playwright() as pw:
     # 4. o nome cabe perto da borda: a sessão de nome mais longo ("Claude · RETRATOS") toca a última aba (na borda direita) e a primeira
     rp = comodo(pg, 'RETRATOS'); rp.evaluate(GRAVA)
     na = rp.evaluate("()=>document.querySelectorAll('#mainnav .mn').length")
-    pg.evaluate(ORDEM, {'faz': 'aba', 'n': na - 1, 'sessao': 'RETRATOS'}); pg.wait_for_timeout(300)
+    pg.evaluate(ORDEM, {'faz': 'aba', 'aba': na - 1, 'sessao': 'RETRATOS'}); pg.wait_for_timeout(300)
     g = rp.evaluate("()=>__G.q"); rp.evaluate("()=>{__G.q=[]}")
     perto = [x for x in g if x['p'][0] > W * 0.75]
     prova('perto da borda direita o nome passa para a esquerda e cabe inteiro (olho e seta)', perto and all('esq' in x['c'] and x['em'][0] >= 0 and x['em'][1] <= W for x in perto) and any('seta' in x['c'] for x in perto),
           '%d quadros perto · em %s' % (len(perto), perto[-1]['em'] if perto else None))
-    pg.evaluate(ORDEM, {'faz': 'aba', 'n': 0, 'sessao': 'RETRATOS'}); pg.wait_for_timeout(300)
+    pg.evaluate(ORDEM, {'faz': 'aba', 'aba': 0, 'sessao': 'RETRATOS'}); pg.wait_for_timeout(300)
     g = rp.evaluate("()=>__G.q"); longe = [x for x in g if x['p'][0] < W * 0.3]
     prova('longe da borda o nome fica à direita do olho, inteiro', longe and all('esq' not in x['c'] and x['em'][0] > x['p'][0] and x['em'][1] <= W for x in longe), '%d quadros' % len(longe))
     prova('a tela do dono não mudou com nada disto', pg.evaluate("()=>window.__LF.S.view") == 'estoque')

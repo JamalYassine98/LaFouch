@@ -216,8 +216,10 @@
   var TV_FAZ = {
     // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
     aba: function (o) {
-      if (typeof o.n !== 'number') throw new Error('falta n');
-      var e = document.querySelectorAll('#mainnav .mn')[o.n]; if (!e) throw new Error('aba não existe');
+      // qual aba = o.aba (não o.n: 'n' é o número da ordem, que a regra da nuvem exige igual ao nome — os dois no mesmo campo, a
+      // aba pedida era sempre o número da ordem: "aba não existe" no celular, achado na mesa em 09/12)
+      if (typeof o.aba !== 'number') throw new Error('falta aba');
+      var e = document.querySelectorAll('#mainnav .mn')[o.aba]; if (!e) throw new Error('aba não existe');
       return tvOlhoToca(e);
     },
     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); return tvOlhoPisca(); },
