@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1209-001625",
+ "papel": "ESBOCO",
+ "tarefa": "Rode a prova de raciocínio do Argus (o cérebro da Stella) com o main mais novo: cd work/stella/provas && python3 prova_raciocinio.py argus --grava. A cota do dia do Groq virou. Não conserte nada: só rode e devolva a SAÍDA INTEIRA (cada caso ok/FALHA com o que ele disse) e a nota.",
+ "commit": "fd8fc0ab3196278f8de3a0fd160df4207a307ea7",
+ "quem": "ESBOCO",
+ "em": "2026-12-09 00:16:25",
+ "modelo": "sonnet"
+}
