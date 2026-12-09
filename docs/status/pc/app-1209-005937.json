@@ -1,0 +1,9 @@
+{
+ "id": "app-1209-005937",
+ "papel": "APP",
+ "tarefa": "Você é a APP (no PC). IMPLEMENTAR o PACOTE DA MESA aprovado pelo dono (08/12; regra 6 — UM pacote): Filas 142 (o escritório do Argus) + 144 (a Reunião nova: cômodos, foto própria, ponto/desfaz/refaz, a ordem diagnostico, o aviso 'venha ver') + 145 (os olhos ⇄ seta ⇄ barrinha I, a câmera de quem constrói), que já trazem o chat único e a reunião única. O que fazer = EXATAMENTE work/esbocos/reuniao-nova/mudanca.patch (o patch inteiro sobre 0047d68df, com arquivos/ e a maos.py que já está no main) aplicado ao ramo app/atualiza-ao-vivo — nada a mais. Leia antes: CLAUDE.md, work/esbocos/reuniao-nova/ESBOCO.md, docs/APP-MAPA.md §1 (chat-único, reunião-nova, olhos-e-ponteiro) e as linhas do escritório. Suba a versão (lafouch-v669 no www/sw.js + docs/novidades.json), atualize docs/APP-COMO-FUNCIONA.md e o mapa (Estado) no mesmo commit; rode tests/run.py, a porta rápida e as provas: prova_comodos, prova_diagnostico, prova_olhos, prova_mao_anda; tire as fotos do montável sobre o teu build (fotos_montavel.py/fotos_olhos.py com ARGUS_COMMIT) e compare com esboco_montavel.jpg/esboco_olhos.jpg — diferença sem motivo = não publica. Com tudo verde e as fotos iguais: OK ESBOCO dado pela ESBOCO para ESTE pacote exatamente como o patch — publique no TESTE (git push sem forçar em app/atualiza-ao-vivo + o robô publicar-app por workflow_dispatch nesse ramo; NUNCA o main nem o oficial) e confira https://lafouch-teste.web.app/version.json = 669. As regras da nuvem (diagnostico, andamento) são da NUVEM (pedido dela em paralelo): sem elas a ordem diagnostico e a obra ficam sem resposta — anote, não bloqueia. Resumo: o que entrou, as provas, as fotos, a versão no ar, o que falta provar no celular do dono (regra 18b).",
+ "commit": "c5139d7c623c5f552f937299dc4ecb2b3a201d1d",
+ "quem": "APP",
+ "em": "2026-12-09 00:59:37",
+ "modelo": "opus"
+}
