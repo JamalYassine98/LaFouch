@@ -7,8 +7,20 @@
  "pedido_em": "2026-12-09 00:59:35",
  "comeco": "2026-12-08 22:05:07",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 24.78,
- "gasto_hoje_usd": 0.41
+ "gasto_hoje_usd": 0.41,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.96,
+  "cinco_horas": 0.27,
+  "estado": "allowed_warning"
+ },
+ "saiu": 0,
+ "fim": "2026-12-08 22:40:57",
+ "minutos": 35.5,
+ "resumo": "**Feito e no `main` (`c8bc8e3cd`), mas as regras ainda não estão publicadas no TESTE.** Neste modo o `publicar-nuvem` é proibido, mesmo com `onde=teste`.\n\n**O que mudou**\n- **Item 5:** a resposta da sala aceita `diagnostico`, texto de até 30.000 letras, só nas regras do teste.\n- **Item 6:** `stellaMaquinas` aceita `olhos`, com `faz, tela, nome, passo, de, estado` por sessão. A mudança está em `firestore.rules`, então irá à loja na próxima publicação de regras dela.\n- **Defeito pego na prova:** minha primeira versão recusava a partir de 3 olhos (limite de 1000 contas do Firestore). Corrigi, e os 8 cheios passam.\n- **Itens 1–4:** não precisam de mudança. O limite opcional do item 1 não entrou, e as portas do item 2 só saem depois que o APP implementar.\n- **Arquivos:** `firestore.rules`, `firestore.teste.rules`, `tools/regras-teste.py`, `regras.mjs`, `teste_vivo.mjs` e `docs/NUVEM-COMO-FUNCIONA.md`. Foi junto o commit de status \"rodando\" deste pedido.\n\n**Provas (emulador local)**\n\n| Prova | Resultado |\n|---|---|\n| Regras do teste, só Firestore | 275/275, com os 11 casos novos |\n| `stellaMaquinas` | 90/90, e os 2 estragos de propósito foram vistos |\n| Casa da Stella e `teste-regras-teste.js` | passaram |\n| Funções (`teste-*.js`) | 34/36; `endpoint` e `portas` não rodaram por falta de dependência nesta pasta |\n\n**Não rodou:** a conferência completa da loja (todas as coleções e estragos) passou de 30 minutos e eu parei. Storage e presença também não rodaram, e não mudaram. Nada foi testado em celular.\n\n**Precisa da sessão ou do dono**\n1. Publicar as regras no TESTE (o robô roda todos os testes das funções antes):\n```\ngh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f \"inputs[o_que]=regras\" -f \"inputs[onde]=teste\" -f \"inputs[ramo]=main\"\n```\n2. Publicar antes de o APP usar o `diagnostico`; sem isso a resposta é recusada.\n3. PC/ESBOCO: a ponte (`ponte_stella.py`) ainda não envia `olhos`. Ela deve mandá-lo em toda escrita e usar `RETRATOS` no lugar de `PLANTAS`.",
+ "voltas": 16,
+ "custo_usd": 1.7256571000000003
 }
