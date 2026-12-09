@@ -202,7 +202,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'números da mensagem) · regra (lógica ou o seu trabalho) · língua · pessoas (a gentileza) · consulta (o que a consulta achou). Não invente botão, número nem causa. '
          'Por exemplo: '
          '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
-         'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}} — telas: ' + ', '.join(_telas()) + '.'
+         'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}}, ou, para VÁRIOS passos de uma ordem só (ir a uma tela E tocar lá), {"resposta": "…", "certeza": 0.9, "acoes": [{"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão de lá>"}]} (até 4, em ordem; o seu aparelho confere cada um e para no que não der) — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', (mensagem or '')[:500], ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
     minimo = escada.cfg()['certeza_minima']; n_cons = [0]   # B3: quantas consultas nesta mensagem
@@ -236,6 +236,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     a = j.get('acao') if j else None
     a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
                                       or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
+    # B2 (ligado 09/12, a nota do cérebro 19/19 no PC): VÁRIOS PASSOS num pedido — a lista em ordem, cada gesto na mesma forma do "acao"
+    gesto = lambda x: isinstance(x, dict) and ((x.get('faz') == 'toca' and isinstance(x.get('texto'), str) and x['texto'].strip())
+                                               or (x.get('faz') == 'vai' and isinstance(x.get('tela'), str) and x['tela'].strip()))
+    acoes = [x for x in (j.get('acoes') or []) if gesto(x)] if j and isinstance(j.get('acoes'), list) else []
+    if len(acoes) == 1 and not a: a, acoes = acoes[0], []   # um passo só é o "acao" de sempre
     ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
     ch = {'sessao': ch['sessao'].upper(), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
           and ch['sessao'].upper() in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
@@ -245,5 +250,5 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': a, 'chama': ch, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

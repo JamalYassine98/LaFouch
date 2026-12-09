@@ -159,7 +159,7 @@ def nao_toquei(mensagem, acao, textos):
     return ('Não toquei, senhor: não achei "%s" na minha tela.' % alvo) if alvo else 'Não toquei, senhor: não entendi em qual botão.'
 
 
-# B2 · VÁRIOS PASSOS NUM PEDIDO (work/esbocos/cerebro-final, dono 08/12; ainda NÃO ligado na conversa — entra depois da nota do B3 no PC).
+# B2 · VÁRIOS PASSOS NUM PEDIDO (work/esbocos/cerebro-final, dono 08/12; LIGADO na conversa 09/12, com a nota do cérebro 19/19 no PC).
 # O cérebro pode pedir até MAX_PASSOS gestos em ordem ({"acoes": [{"faz": "vai", "tela": "Despesas"}, {"faz": "toca", "texto": "Nova"}]});
 # o aparelho faz UM de cada vez e o CÓDIGO confere cada um (o "vai" só vale se chegou; o toque, se não falhou): no primeiro que não deu,
 # PARA e conta onde parou. O "Feito" só sai quando TUDO deu — antes saía "Feito: parei…" mesmo quando o caminho não chegava.
@@ -242,14 +242,24 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         try: r = (pensa or pensa_argus)(texto, tl, tx, h + [{'de': 'dono', 'texto': texto, 'em': em}])
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         rp.update(r or {})
-        quis = rp.get('acao'); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
+        acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
+        quis = rp.get('acao') or (acoes[0] if acoes else None); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
+        if not rp['acao']: acoes = []
         rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None)   # nunca dizer que fez o que não fez
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
         else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')
         if rp.get('chama'):   # o Argus chamou o olho certo: o pedido vai ao PC agora e a resposta chega na mesa quando a sessão conferir
             threading.Thread(target=chama_olho, args=(rp['chama'], texto, fala, log), daemon=True).start()
-        if rp.get('acao'):   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
+        if rp.get('acao') and len(acoes) > 1:   # B2: os passos em ordem, cada um conferido; o "Feito" só quando todos deram
+            import queue
+            def um(g):
+                volta = queue.Queue(); pedidos.put((g, volta))
+                try: return volta.get(timeout=20)
+                except queue.Empty: return 'não achei: as minhas mãos não responderam a tempo'
+            rp['resultado'], _, rp['passos'] = executa(acoes, um); rp['acao'] = acoes
+            diz(rp['resultado'])
+        elif rp.get('acao'):   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
             import queue; volta = queue.Queue(); pedidos.put((rp['acao'], volta))
             try: rp['resultado'] = 'Feito: %s.' % volta.get(timeout=20)
             except queue.Empty: rp['resultado'] = 'Tentei, senhor, mas as minhas mãos não responderam a tempo.'
