@@ -52,5 +52,5 @@ caso('o teto do dia atingido: nenhum pedido começa', O.main('/x', '/tmp/x') == 
 O.TETO_USD = 10; FEZ = []; O.roda = lambda raiz, p, pasta: FEZ.append(p['id']) or 'pronto'; T.resultado = lambda raiz, p: None
 caso('abaixo do teto: roda o pedido (um por vez)', O.main('/x', '/tmp/x') == [('app-1209-010000', 'pronto')] and FEZ == ['app-1209-010000'])
 y = open(os.path.join(L, '.github/workflows/olho-nuvem.yml'), encoding='utf-8').read()
-caso('o robô: a chave LIDA do cofre da casa pela ponte (nunca guardada no GitHub, mascarada), espera do PC no push, rede de 15 min, um de cada vez', 'secrets.ANTHROPIC_API_KEY' not in y and 'google-github-actions/auth' in y and 'add-mask' in y and 'id-token: write' in y and 'sleep 390' in y and 'cron' in y and 'cancel-in-progress: false' in y)
+caso('o robô: a chave LIDA do cofre da casa pela ponte (nunca guardada no GitHub, mascarada), espera do PC no push, rede de 15 min, um de cada vez', 'secrets.ANTHROPIC_API_KEY' not in y and 'google-github-actions/auth' in y and 'add-mask' in y and 'id-token: write' in y and 'sleep 390' in y and 'cron' in y and 'cancel-in-progress: false' in y and 'playwright install' in y and 'ARGUS_CHROMIUM' in y)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

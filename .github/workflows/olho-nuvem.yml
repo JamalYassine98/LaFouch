@@ -49,6 +49,12 @@ jobs:
           echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config --global user.name "Argus nuvem"; git config --global user.email "argus-nuvem@lafouch"
+      - name: O navegador das provas (Playwright + Chromium, como no PC — o olho não instala nada sozinho)
+        if: steps.chave.outcome == 'success'
+        run: |
+          pip install -q playwright pillow --break-system-packages
+          python3 -m playwright install --with-deps chromium >/dev/null
+          echo "ARGUS_CHROMIUM=$(python3 -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
       - name: Os pedidos que o PC não pegou
         if: steps.chave.outcome == 'success'
         env:
