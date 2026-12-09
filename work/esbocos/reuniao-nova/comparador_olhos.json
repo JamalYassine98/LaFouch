@@ -1,0 +1,1146 @@
+{
+ "1. Ajustes com a sessão trabalhando (Hoje 1, a tela do dono × Proposta 1, o cômodo da ESBOCO na visita)": [
+  {
+   "peça": "“TESTE · v668”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    0,
+    0,
+    407,
+    16.5
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    127,
+    285,
+    34,
+    20
+   ]
+  },
+  {
+   "peça": "“Claude · ESBOCO”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    168,
+    303,
+    130.4,
+    20
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "a partir daqui, 11 peças deslocadas +0.0 px (lado) -80.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  }
+ ],
+ "2. o escritório do Argus (Hoje 2 × Proposta 4, com a obra da APP)": [
+  {
+   "peça": "“Ajustes”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    24,
+    26,
+    81.3,
+    44
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“entre na nuvem em Ajustes para ver o Arg”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    113.2,
+    73.4,
+    269.8,
+    17.4
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Em repouso”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    41,
+    282.3,
+    120.3,
+    32.8
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Olho 1”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    41,
+    331.2,
+    325,
+    17.4
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“livre”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    335.9,
+    331.2,
+    30.1,
+    17.4
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Olho 8”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    26,
+    552.2,
+    106,
+    25.4
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Olho 1”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    140.5,
+    570.2,
+    126,
+    25.4
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Olho 2”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    275,
+    552.2,
+    106,
+    25.4
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Pendências”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    41,
+    635.6,
+    84.9,
+    40.6
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    173.5,
+    646.9,
+    18,
+    18
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Mesa de trabalho”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    220,
+    635.6,
+    130.3,
+    40.6
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Ajustes”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    220,
+    657.3,
+    130.3,
+    18.8
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“TESTE · v668 · CLAUDE TESTANDO 0/0”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    0,
+    0,
+    407,
+    16.5
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Claude · ESBOCO”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    220,
+    364,
+    130.4,
+    20
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Fale com o Argus…”",
+   "o que": "falta (está no retrato, não está no app)",
+   "hoje": [
+    16,
+    768,
+    319,
+    48
+   ],
+   "proposta": null
+  },
+  {
+   "peça": "“Câmera”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    24,
+    26,
+    79.3,
+    44
+   ]
+  },
+  {
+   "peça": "“Trabalhando”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    179.5,
+    93,
+    91.7,
+    23.4
+   ]
+  },
+  {
+   "peça": "“olho trabalhando”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    105,
+    120.4,
+    166.2,
+    18.8
+   ]
+  },
+  {
+   "peça": "“1”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    105,
+    121.4,
+    9,
+    15
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    42,
+    325.8,
+    35.7,
+    2
+   ]
+  },
+  {
+   "peça": "“APP · 2 de 5”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    42,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    140.2,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "“Esboço”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    141.2,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    239.4,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "“Site”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    240.4,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    338.6,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "“Nuvem”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    339.6,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    437.8,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    469.4,
+    240,
+    28,
+    28
+   ]
+  },
+  {
+   "peça": "“PC”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    438.8,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    537,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    568.6,
+    240,
+    28,
+    28
+   ]
+  },
+  {
+   "peça": "“Plantas”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    538,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    542,
+    336.6,
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    636.2,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    667.8,
+    240,
+    28,
+    28
+   ]
+  },
+  {
+   "peça": "“Ideias”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    637.2,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    641.2,
+    336.6,
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    735.4,
+    155.2,
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "ícone",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    767,
+    240,
+    28,
+    28
+   ]
+  },
+  {
+   "peça": "“Ajudante”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    736.4,
+    329.3,
+    89.2,
+    22.5
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    740.4,
+    336.6,
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“Pendências · 1”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    41,
+    391.8,
+    108.8,
+    40.6
+   ]
+  },
+  {
+   "peça": "“TESTE · v668”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    0,
+    0,
+    407,
+    16.5
+   ]
+  },
+  {
+   "peça": "“Chame pelo nome…”",
+   "o que": "sobra (está no app, não está no retrato)",
+   "hoje": null,
+   "proposta": [
+    16,
+    768,
+    319,
+    48
+   ]
+  },
+  {
+   "peça": "“Argus”",
+   "o que": "tamanho",
+   "hoje": [
+    73.2,
+    32.2
+   ],
+   "proposta": [
+    66.5,
+    32.2
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    359,
+    4
+   ],
+   "proposta": [
+    91.2,
+    197.6
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(22, 48, 77)",
+   "proposta": "rgb(13, 17, 23)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "",
+   "proposta": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "4px",
+   "proposta": "14px"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    359,
+    468.4
+   ],
+   "proposta": [
+    89.2,
+    164.8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(8, 20, 38)",
+   "proposta": "rgb(4, 10, 21)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "1px rgb(22, 48, 77) / 0px rgb(230, 240, 251)",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "20px 20px 0px 0px",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    341,
+    156
+   ],
+   "proposta": [
+    359,
+    375.4
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(18, 22, 26)",
+   "proposta": "rgb(4, 10, 21)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "",
+   "proposta": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "16px",
+   "proposta": "20px"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    108,
+    204
+   ],
+   "proposta": [
+    357,
+    57.6
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "cor",
+   "hoje": "rgb(230, 240, 251)",
+   "proposta": "rgb(127, 151, 181)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(13, 17, 23)",
+   "proposta": "color(srgb 0.0313726 0.0784314 0.14902 / 0.6)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+   "proposta": "1px rgb(22, 48, 77) / 0px rgb(127, 151, 181)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "14px",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    8,
+    8
+   ],
+   "proposta": [
+    407,
+    64
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(92, 200, 255)",
+   "proposta": "rgb(4, 10, 21)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "50%",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    128,
+    240
+   ],
+   "proposta": [
+    6,
+    6
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(13, 17, 23)",
+   "proposta": "rgb(22, 48, 77)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "1px rgb(92, 200, 255) / 1px rgb(92, 200, 255)",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "14px",
+   "proposta": "50%"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    8,
+    8
+   ],
+   "proposta": [
+    6,
+    6
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(92, 200, 255)",
+   "proposta": "rgb(191, 139, 169)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    108,
+    204
+   ],
+   "proposta": [
+    6,
+    6
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(13, 17, 23)",
+   "proposta": "rgb(22, 48, 77)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "1px rgb(22, 48, 77) / 1px rgb(22, 48, 77)",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "14px",
+   "proposta": "50%"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    8,
+    8
+   ],
+   "proposta": [
+    6,
+    6
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(92, 200, 255)",
+   "proposta": "rgb(22, 48, 77)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(92, 200, 255)",
+   "proposta": "rgb(22, 48, 77)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    6,
+    6
+   ],
+   "proposta": [
+    48,
+    48
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "cor",
+   "hoje": "rgb(230, 240, 251)",
+   "proposta": "rgb(4, 10, 21)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(22, 48, 77)",
+   "proposta": "rgb(92, 200, 255)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    6,
+    6
+   ],
+   "proposta": [
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(22, 48, 77)",
+   "proposta": "rgb(92, 200, 255)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    6,
+    6
+   ],
+   "proposta": [
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(22, 48, 77)",
+   "proposta": "rgb(92, 200, 255)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    6,
+    6
+   ],
+   "proposta": [
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "rgb(22, 48, 77)",
+   "proposta": "rgb(92, 200, 255)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    359,
+    58.6
+   ],
+   "proposta": [
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "",
+   "proposta": "rgb(191, 139, 169)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "1px color(srgb 0.168627 0.367059 0.511373) / 1px rgb(22, 48, 77)",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "0px 0px 20px 20px",
+   "proposta": "50%"
+  },
+  {
+   "peça": "“1 coisa”",
+   "o que": "tamanho",
+   "hoje": [
+    84.9,
+    18.8
+   ],
+   "proposta": [
+    108.8,
+    18.8
+   ]
+  },
+  {
+   "peça": "“›”",
+   "o que": "tamanho",
+   "hoje": [
+    6,
+    21.8
+   ],
+   "proposta": [
+    8,
+    29
+   ]
+  },
+  {
+   "peça": "“›”",
+   "o que": "cor",
+   "hoje": "rgb(92, 200, 255)",
+   "proposta": "rgb(127, 151, 181)"
+  },
+  {
+   "peça": "“›”",
+   "o que": "letra",
+   "hoje": [
+    "15px",
+    "400",
+    "Segoe UI",
+    "normal",
+    "none"
+   ],
+   "proposta": [
+    "20px",
+    "400",
+    "Segoe UI",
+    "normal",
+    "none"
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    28,
+    28
+   ],
+   "proposta": [
+    89.2,
+    2
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "fundo",
+   "hoje": "color(srgb 0.74902 0.545098 0.662745 / 0.3)",
+   "proposta": "color(srgb 0.901961 0.941176 0.984314 / 0.12)"
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "borda",
+   "hoje": "2px rgb(191, 139, 169) / 2px rgb(191, 139, 169)",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "raio",
+   "hoje": "50%",
+   "proposta": ""
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "tamanho",
+   "hoje": [
+    48,
+    48
+   ],
+   "proposta": [
+    8,
+    8
+   ]
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "cor",
+   "hoje": "rgb(4, 10, 21)",
+   "proposta": "rgb(230, 240, 251)"
+  },
+  {
+   "peça": "“Argus”",
+   "o que": "posição +81.0 px (lado) +17.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +17.0 px (lado) +31.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +18.0 px (lado) +13.4 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -9.0 px (lado) -101.2 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -148.0 px (lado) -12.2 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +12.0 px (lado) +12.2 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -24.5 px (lado) -5.8 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +0.0 px (lado) +8.2 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "posição +56.2 px (lado) -222.6 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "posição +81.5 px (lado) -222.6 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "ícone",
+   "o que": "posição +106.8 px (lado) -222.6 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -47.5 px (lado) -192.1 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -34.0 px (lado) +199.1 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +17.0 px (lado) -210.1 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição -90.3 px (lado) -268.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +22.9 px (lado) -268.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "a partir daqui, 4 peças deslocadas +28.0 px (lado) -235.8 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +94.1 px (lado) -268.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +135.5 px (lado) +163.4 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +22.0 px (lado) -290.0 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“›”",
+   "o que": "posição -2.0 px (lado) -247.4 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“1 coisa”",
+   "o que": "posição +0.0 px (lado) -243.7 px (altura)",
+   "hoje": null,
+   "proposta": null
+  },
+  {
+   "peça": "“caixa”",
+   "o que": "posição +99.8 px (lado) -431.4 px (altura)",
+   "hoje": null,
+   "proposta": null
+  }
+ ]
+}

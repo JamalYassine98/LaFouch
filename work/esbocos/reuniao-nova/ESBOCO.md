@@ -170,3 +170,57 @@ base 0047d68df; entra `src/nucleo/relatorio.js`).
   tela do dono parada · relatorios.py lê · o ao_vivo.py aceita. O pacote leva ~10 ms (2.013 vendas). prova_comodos continua 44/44.
 - **Precisa da NUVEM** (NUVEM.md item 5): o campo `diagnostico` na regra das respostas da sala — sem ele a resposta é recusada.
 - Não visto no celular do dono: tudo (simulador). No aparelho: pedir o diagnóstico de um cômodo e conferir o tamanho e o tempo.
+
+## FILA 145 — OS OLHOS E A OBRA (ESBOCO no PC, 09/12) — dentro do montável (aprovada 08/12 noite: work/esbocos/camera-construindo v2 + v3.1)
+`mudanca.patch` refeito (25 arquivos, a mesma base 0047d68df). Fotos: `esboco_olhos.jpg` (fotos_olhos.py — o app de verdade, nada
+desenhado por cima; Hoje v668 × Proposta). O MP4 (`esboco_olhos.mp4`) sai do MESMO fotos_olhos.py onde houver ffmpeg (o PC não tem;
+a folha de quadros lado a lado vale pela regra 11). O desenho seguido: video2.py/video3.py (a curva .46 s lux-in).
+- **O OLHO, um lugar só** (teste-ao-vivo.js, a família `tvOlho*`; CSS `.tvOlho`): UM elemento por sessão, três jeitos que se
+  transformam: OLHANDO = o olho dos olhos do ARO do Argus (contorno #a9cde0, íris de luz branca → #8fdcff com o brilho), igual para
+  todas as sessões, o nome ao lado; a íris olha para onde ele vai; ao LER (a ordem `coleta`) ele passa pelo título e pelas peças à vista e
+  PISCA · TOCAR (aba, toca, e o arrasto `rola`) = vira a SETA do navegador, a ponta EXATA no centro do alvo (o ponto 0,0 é o mesmo nos
+  três jeitos), a onda, SÓ ENTÃO o toque, e volta a ser olho (`tvOlhoToca`, um caminho para tudo que é dedo) · ESCREVER (`digita`) = a
+  barrinha I FIRME (não pisca), letra por letra, andando com o texto (cada letra é um `input`, como o dedo). Perto da borda o nome passa
+  para a esquerda — medido pelo nome de verdade, não um número fixo (L4). Mora no CÔMODO: por isso aparece no cômodo, na câmera (o cômodo
+  em miniatura) e na tela do dono quando ele entra (a visita). Reduzir movimento = a regra ÚNICA do app (style.css, o `*` do
+  prefers-reduced-motion) + as pausas do JS em 0: troca sem animar.
+- **SAI (12d)**: o `.tvRato` inteiro (CSS: a bolinha, a etiqueta, o azul do Argus `.argus`, o apagado), `tvRato/tvRatoVai/tvRatoToque/
+  tvRatoHtml/TV_RATOS`, `__tvRato`; `tvRatoNomeDe` → `tvOlhoNome`, `cmdRato` → `cmdOlho`, `__lfComodo.rato` → `.olho`. Nenhum
+  `tvRato` sobra no app montado. O Argus no PC (work/stella/robos/argus/maos/maos.py) usa o olho do app (`__tvOlho.toca`) e, num app de
+  antes da 145, o ponteiro velho — funciona com os dois (prova_mao_anda 5/5).
+- **CAUSA achada no caminho**: a ordem `digita` escrevia no PRIMEIRO campo com aquele nome — a busca do Inventário existe também em telas
+  escondidas, e ela escrevia lá (nada mudava na tela). Agora: o campo À VISTA com esse nome.
+- **A OBRA — a câmera de quem implementa** (comodos.js `cmdObra*`, 89a `olhoObraDiz/olhoObraLinha`, 97 a visita): o PC conta o
+  andamento de verdade em stellaMaquinas/pc → `olhos.<SESSÃO> = {faz, tela, nome, passo, de, estado}` (NUVEM.md item 6). Com a tela e o
+  estado, a câmera da sessão "no PC" vira um CÔMODO na OBRA: a tela nasce com as peças de verdade, na ordem do desenho (a marca → o
+  título → cada bloco: o rótulo, a linha que se desenha da esquerda, o ícone, o texto, o valor — a ordem do próprio documento, a mesma
+  regra para toda tela), acesas até o passo (2 de 5 = 40% das peças); as que chegam entram uma depois da outra (o passo inteiro em até
+  ~1,4 s); um redesenho do app no meio refaz a marcação sem piscar (o observador). A câmera: "APP · 2 de 5" na fila, "APP · construindo
+  Ajustes · passo 2 de 5" na grade, a linha do andamento no pé; tocar = entrar na obra (a visita) com a etiqueta "APP · construindo
+  Ajustes   passo 3 de 5" e a linha. "testando" = a tela inteira, "APP · testando". "pronto" = o aviso do topo "Senhor, venha ver:
+  Ajustes · Ir ›" (o mesmo do chama), fica até ele tocar; Ir › = a visita. A obra acabou = o cômodo fecha. L4: a etiqueta da obra e a
+  da fila entram no lfCabe (a letra desce, nunca corta) — achado pela foto: "APP · 2 de" saía cortado na fila.
+  Contagem (montável anterior → este): teste-ao-vivo 350→406 · comodos 224→281 · 89a +6 · 89b +2 · 97 +2 · 98z 0 (a lista) · style.css
+  +16 (−10 do .tvRato, +26 do olho e da obra).
+
+### A PROVA (12e) — work/stella/provas/prova_olhos.py: 38/38 no simulador (só filtro)
+Ler = o olho o tempo todo, a íris anda, pisca, anda pelas peças · as cores do aro (#a9cde0, #8fdcff) e o nome · nenhum .tvRato (cômodo,
+casa, CSS) · tocar = a seta, a onda antes, a PONTA a 0,5 px do centro do alvo, volta a olho · escrever = a barrinha I, firme, andando a
+cada letra (7 letras = 7 input), o campo à vista com o texto, volta a olho · o nome perto da borda passa para a esquerda e cabe (olho e
+seta), longe fica à direita · a tela do dono parada · a obra: abre o cômodo na tela certa, a marca primeiro, 42 de 105 peças em 2/5 na
+ordem, 4/5 anda sem apagar as de antes, testando = 105/105, sem aviso enquanto testa, pronto = o aviso + Ir › = a visita com a etiqueta
+que cabe, um nome comprido cabe, acabou = fecha · reduzir movimento (o olho, a seta, a obra sem animar; a ponta no centro) · sem erro.
+Continuam: prova_comodos 44/44 · prova_diagnostico 19/19 · prova_mao_anda 5/5.
+
+### O comparador (comparador_olhos.json)
+1. Ajustes com a sessão trabalhando (Hoje, a tela do dono com o ponteiro redondo × Proposta, o cômodo da ESBOCO na visita): 4 — a faixa
+   TESTE e os −80 px (o cômodo da Fila 144, já explicados acima) e o OLHO com o nome ("caixa" + "Claude · ESBOCO") = a mudança.
+2. O escritório (Hoje v668 × Proposta com a obra): 125 — o escritório do Argus v4 aprovado (escritorio-b) inteiro + a câmera da obra.
+
+### Para o dono decidir / falta
+- A obra usa as peças da TELA DO APP QUE RODA no Teste. O aprovado diz "as peças do ESBOÇO APROVADO montado": no simulador o cômodo é o
+  montável (= a Proposta); no celular, o esboço é OUTRO pacote (esbAbre troca o app inteiro) e não entra num cômodo. Para a obra mostrar a
+  Proposta no celular, o pacote do esboço teria que abrir DENTRO do cômodo — peça grande; fica para o senhor dizer se vale.
+- O lado do PC (anotar o andamento e levá-lo à nuvem) e a regra da nuvem: NUVEM.md item 6. Sem eles a câmera fica "no PC" como hoje.
+- Não visto no celular do dono: nada disto (simulador). No aparelho: o olho, a seta e a barrinha na visita a um cômodo; a obra com um
+  pedido de verdade da APP.
