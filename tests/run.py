@@ -6025,14 +6025,16 @@ async def main():
             disco = {}; pedidos = []; versao = {'v': V0 + 1}
             MIME = {'html': 'text/html', 'js': 'text/javascript', 'png': 'image/png', 'jpg': 'image/jpeg', 'json': 'application/json'}
             async def gh(route):
-                rel = route.request.url.split('/LaFouch/loja/')[1].split('?')[0]; pedidos.append(rel)
+                rel = route.request.url.split('.web.app/loja/')[1].split('?')[0]; pedidos.append(rel)
                 if rel == 'manifest.json': await route.fulfill(json={'v': versao['v'], 'files': mfl['files']}, headers={'access-control-allow-origin': '*'})
                 else: await route.fulfill(body=open(os.path.join(LJD, rel), 'rb').read(), content_type=MIME.get(rel.rsplit('.', 1)[-1], 'application/octet-stream'), headers={'access-control-allow-origin': '*'})
             async def arq(route):
                 rel = route.request.url.split('/_capacitor_file_/data/files/')[1].split('?')[0]
                 if rel in disco: await route.fulfill(body=disco[rel], content_type=MIME.get(rel.rsplit('.', 1)[-1], 'application/octet-stream'))
                 else: await route.fulfill(status=404, body='')
-            await pg.context.route(re.compile(r'jamalyassine98\.github\.io/LaFouch/loja/'), gh)
+            # 10/12: desde a v668 a cópia da loja vem do Firebase Hosting do canal (UPD_URL = CANAL.atualiza, src/nucleo/canal.js), como o
+            # APK logo abaixo — este teste ainda imitava o endereço antigo (github.io) e a busca de verdade falhava ("Failed to fetch")
+            await pg.context.route(re.compile(r'lafouch-2f6bd\.web\.app/loja/'), gh)
             await pg.context.route(re.compile(r'/_capacitor_file_/'), arq)
             import base64 as _b64
             async def py_grava(path, data, enc): disco[path] = data.encode('utf8') if enc == 'utf8' else _b64.b64decode(data)
