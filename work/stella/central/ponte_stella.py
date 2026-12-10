@@ -13,6 +13,7 @@ ROBOS_COM_VOZ = {'argus': ('qwen-argus-1/argus.wav', '¿Podés leer la frase ac�
 _TOK = {}
 _MT = globals().get('_MT') or {}   # a hora de cada arquivo da Stella já carregado (o reload da ponte mantém o dicionário)
 _INICIO = globals().get('_INICIO') or time.time()   # quando a ponte ligou: arquivo mais novo que isso e ainda não visto = carregar o novo
+_MT[__name__] = time.time()   # a ponte se carrega de novo a cada volta (laco): esta é a hora do código dela em uso (vigia.quem_sou lê)
 
 
 def recarrega(log=print, raiz=None):
@@ -421,8 +422,23 @@ def ensina(CX, doc):
 # cria stellaPedidos {para: <robô>, acao: 'conversa', dados: {texto ≤ 500, lugar: 'sala' | 'mesa'}}; a ponte responde pela STELLA no
 # jeito do robô (a ficha dele, onde está, a conversa recente de cada lugar guardada na caixa) e devolve {texto, degrau}. Com conversa
 # acontecendo a ponte olha a cada 3 s (por 2 min); parada, a cada 15 s (as leituras da nuvem de teste ficam no grátis).
-CONVERSANDO = [0.0]
+# a ponte se carrega de novo a CADA volta (laco): o que precisa durar entre as voltas tem de ser guardado assim. Sem isso (até 10/12) o
+# "conversando" voltava a zero a cada volta e a espera era SEMPRE 15 s — toda resposta ficava ~13 s na fila antes de o PC a pegar.
+CONVERSANDO = globals().get('CONVERSANDO') or [0.0]
 def espera(): return 3 if time.time() < CONVERSANDO[0] else 15
+
+
+# O PC SAI DA CONVERSA POR ORDEM ("um Argus só", parte 3 — dono 10/12 09:24: simular o PC desligado para ver a nuvem atender): por um
+# prazo, o PC não pega conversa e se marca AUSENTE (o mesmo "sai" do presenca.mjs) — a nuvem acorda sozinha na próxima mensagem, pelo
+# caminho de verdade. O trabalho pesado do PC continua. Volta sozinho quando o prazo acaba (o arquivo <caixa>/fora.json).
+def sai_da_conversa(CX, minutos=15):
+    ate = time.time() + max(1, min(int(minutos), 120)) * 60
+    json.dump({'ate': ate}, open(os.path.join(CX, 'fora.json'), 'w')); return ate
+
+
+def fora(CX):
+    try: return float(json.load(open(os.path.join(CX, 'fora.json'))).get('ate') or 0) > time.time()
+    except Exception: return False
 
 
 def conversa(CX, doc, robo, pensa=None, log=print):
@@ -525,6 +541,12 @@ def ciclo(CX, ff, log):
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
     for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
+        if fora(CX):   # fora da conversa: marca ausente (uma vez) e não religa a presença até o prazo acabar
+            p = _pres(robo)['proc']
+            if p is not None and p.poll() is None:
+                try: p.stdin.write(json.dumps({'sai': True}) + '\n'); p.stdin.flush(); log('presença: o PC saiu da conversa por ordem do dono (a nuvem atende)')
+                except Exception as e: log('presença (sair, segue): %s' % str(e)[:160])
+            continue
         try: presenca(log, passe(robo), robo)
         except Exception as e:
             if str(e) != _pres(robo)['erro']: _pres(robo)['erro'] = str(e); log('presença %s (segue): %s' % (robo, str(e)[:200]))
@@ -535,6 +557,7 @@ def ciclo(CX, ff, log):
             try:
                 tok = cracha(robo)
                 for doc in novos(robo, tok):
+                    if doc['acao'] in ACOES_CONVERSA and fora(CX): continue   # o PC está fora da conversa: não pega — fica para a nuvem
                     if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
                     log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:

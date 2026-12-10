@@ -126,4 +126,16 @@ os.utime(A.__file__, (time.time() + 60, time.time() + 60))
 v('mais velho que o arquivo do disco: aprende' in vigia.quem_sou(), 'arquivo mais novo no disco que o código em uso: ele denuncia qual parte ("atualizou mas usou o antigo")')
 os.utime(A.__file__, None)
 v(vigia.ONDE_ORDEM.match('Argus, onde fica o inventário?') is None and vigia.ONDE_ORDEM.match('qual a sua versão?'), 'pergunta comum com "onde" continua conversa; "qual a sua versão?" também vale')
+# UM ARGUS SÓ, parte 3 (começo, dono 10/12 09:24): "Argus, vai para a nuvem" — o PC sai da conversa por um prazo e volta sozinho
+import importlib, json, ponte_stella
+F = []; vigia.atende('Argus, vai pra nuvem por 5 min', '2026-12-10T12:00:00Z', [], F.append, CXp, lambda t: None, pensa=lambda *a: 1 / 0)
+v(len(F) == 1 and F[0].startswith('Saindo da conversa') and ponte_stella.fora(CXp), '"Argus, vai pra nuvem": o PC sai da conversa (sem pensar) e diz até que horas')
+ate = json.load(open(os.path.join(CXp, 'fora.json')))['ate']
+v(4 * 60 < ate - time.time() <= 5 * 60, 'o prazo é o que o dono disse (5 min); sem dizer, 15')
+json.dump({'ate': time.time() - 1}, open(os.path.join(CXp, 'fora.json'), 'w'))
+v(ponte_stella.fora(CXp) is False and ponte_stella.fora(tempfile.mkdtemp()) is False, 'acabou o prazo: o PC volta sozinho (sem arquivo = nunca saiu)')
+v(vigia.NUVEM_ORDEM.match('Argus, a nuvem está ligada?') is None and vigia.NUVEM_ORDEM.match('argus passa pra nuvem'), 'pergunta sobre a nuvem continua conversa')
+ponte_stella.CONVERSANDO[0] = time.time() + 100; importlib.reload(ponte_stella)
+v(ponte_stella.espera() == 3, 'a ponte que se carrega de novo a cada volta NÃO esquece que está conversando (a espera fica 3 s, não 15)')
+v('ponte_stella' not in vigia.quem_sou().split('disco')[-1] or 'Todo o meu código' in vigia.quem_sou(), 'a ponte recarregada não é mais denunciada como velha')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

@@ -224,6 +224,18 @@ _NASCI = globals().get('_NASCI') or time.time()   # quando ESTE corpo ficou de p
 ONDE_ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(?:onde\s+(?:voc[eê]|vc|c[eê])\s+(?:est[aá]|t[aá])|qual\s+(?:[eé]\s+)?(?:a\s+)?(?:sua|tua)\s+vers[aã]o)\b', re.I)
 
 
+NUVEM_ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(?:vai|v[aá]|muda|passa|troca)\s+(?:para|pra|pro)\s+(?:a\s+)?nuvem\b(?:.*?\b(\d{1,3})\s*min)?', re.I)
+
+
+def vai_para_a_nuvem(CX, minutos=None):
+    """'Argus, vai para a nuvem [por N minutos]': o corpo do PC sai da conversa pelo prazo (ponte_stella.sai_da_conversa) e a nuvem atende."""
+    if os.environ.get('STELLA_TRABALHO'): return 'Já estou na nuvem, senhor. O PC volta sozinho quando o prazo dele acabar.'
+    import ponte_stella
+    ate = ponte_stella.sai_da_conversa(CX, minutos or 15)
+    return ('Saindo da conversa, senhor: até as %s quem atende é a nuvem (a primeira resposta demora um pouco, ela precisa acordar). '
+            'Volto sozinho nessa hora.' % time.strftime('%H:%M', time.localtime(ate)))
+
+
 def quem_sou():
     import platform, subprocess
     nuvem = bool(os.environ.get('STELLA_TRABALHO')); stella = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -250,6 +262,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': []}
     if ONDE_ORDEM.match(texto or ''): diz(quem_sou()); return rp
+    mn = NUVEM_ORDEM.match(texto or '')
+    if mn: diz(vai_para_a_nuvem(CX, int(mn.group(1)) if mn.group(1) else None)); return rp
     try:
         import estuda
         if estuda.PARA_ORDEM.match(texto or ''):   # "Stella, para os estudos" (pedido-estudar, dono 08/12): a placa livre na hora
