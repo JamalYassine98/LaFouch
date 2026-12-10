@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | limpeza passo 3: a resposta viva usa as consultas que já existiam (sai o aprende.VIVAS); 'onde_estou' vira consulta — a IA também pode consultar em vez de inventar | work/stella/cerebro/aprende.py, work/stella/cerebro/ferramentas.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py, work/stella/provas/prova_ferramentas.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

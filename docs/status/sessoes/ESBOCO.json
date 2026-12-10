@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza passo 3: a resposta viva usa as consultas que já existiam (sai o aprende.VIVAS); 'onde_estou' vira consulta — a IA também pode consultar em vez de inventar",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/cerebro/ferramentas.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py",
+  "work/stella/provas/prova_ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1796908808.580217,
@@ -44,7 +50,7 @@
    "r": "um Argus só parte 1: o corpo diz quem é; prova_aprende 48/48"
   }
  ],
- "leu": 1796908746.6066546,
+ "leu": 1796908913.7234998,
  "bateria": {
   "C": 381637,
   "B": 95305,
