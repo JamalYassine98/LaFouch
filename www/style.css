@@ -3312,6 +3312,13 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a cai
 .cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:92%}
 .cvz .cvL .tvB{max-width:none;flex:1;border:1px solid var(--line);background:var(--panel)}
 .cvz .cvRosto{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600}
+.cvz .cvVoz,.cvz .cvSom{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%}
+.cvz .cvL.comVoz{max-width:none}
+.cvz .cvVoz{margin:-6px 0 0 -8px;opacity:.8}
+.cvz .cvVoz.on{color:var(--accent-fg);opacity:1}
+.cvz .cvVoz.esp{color:var(--mute);opacity:.5}
+.cvz .cvSom{margin-left:auto}
+.cvz .cvSom[aria-pressed="false"]{color:var(--mute)}
 .cvz .tvB.err{color:var(--bad)}
 .cvz .tvB small{color:var(--mute);font-size:12px}
 .cvz .tvQuem{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}

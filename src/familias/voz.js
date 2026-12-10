@@ -59,9 +59,7 @@
     ACT.vozToca = function () {
       var r = vozS().res; if (!r || !r.audio) return;
       if (r.url) { try { new Audio(r.url).play(); } catch (e) {} return; }
-      nvToken().then(function (t) { return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(r.audio) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } }); })
-        .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.blob(); })
-        .then(function (b) { r.url = URL.createObjectURL(b); new Audio(r.url).play(); }, function () { lfToast('Não consegui tocar o áudio', 'erro'); });
+      bfBaixa(r.audio).then(function (u) { r.url = u; new Audio(r.url).play(); }, function () { lfToast('Não consegui tocar o áudio', 'erro'); });   // o mesmo jeito de baixar do banco de falas (nucleo/falas.js)
     };
     document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-voz'); if (k) vozS()[k] = e.target.value; });
   });

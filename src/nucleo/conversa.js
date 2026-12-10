@@ -12,7 +12,9 @@
   var CV_MIC = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
   // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
   //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), nomes() (quem pode ser chamado no modo conversa),
-  //      ouve(nível 0–1, ligado) (o modo conversa: a tela reage à voz), envia(texto) }
+  //      ouve(nível 0–1, ligado) (o modo conversa: a tela reage à voz), envia(texto),
+  //      voz(m) (o estado da fala do banco: preparando · pronta · falando · sem), vozToque(m), som() / somMuda() (a chave de som) }
+  var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
@@ -69,6 +71,7 @@
     if (c && c._cv) return c._cv;
     c = document.createElement('div'); c.id = o.id; c.className = 'cvz';
     c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
+      (o.som ? '<button type="button" class="cvSom"></button>' : '') +
       '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
       '<div class="cvUlt" aria-live="polite"></div>' +
       '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
@@ -97,13 +100,16 @@
     var fala = function (m) {
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
-      return '<div class="cvL">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
-        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em)].filter(Boolean).join(' · ')) + '</small>' +
-        (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p></div>';
+      var v = m.fala && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
+      return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em), vt].filter(Boolean).join(' · ')) + '</small>' +
+        (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p>' +
+        (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
       if (lista) api.msgs = lista;
-      var L = c.querySelector('.tvLista'), hoje = cvDia(), dias = {}, ordem = [];
+      var L = c.querySelector('.tvLista'), hoje = cvDia(), dias = {}, ordem = [], sm = c.querySelector('.cvSom');
+      if (sm) { var lig = o.som(), ih = CV_ICO(lig ? CV_SOM : CV_MUDO); sm.setAttribute('aria-pressed', lig); sm.setAttribute('aria-label', lig ? 'Desligar a voz dos robôs' : 'Ligar a voz dos robôs'); if (sm.innerHTML !== ih) sm.innerHTML = ih; }
       api.msgs.forEach(function (m) { var d = cvDia(m.em); if (!dias[d]) { dias[d] = []; ordem.push(d); } dias[d].push(m); });
       var ant = ordem.filter(function (d) { return d !== hoje; }).reverse();
       var h = !api.msgs.length ? '<p class="tvVazio">' + esc(o.vazio) + '</p>' :
@@ -134,7 +140,9 @@
     };
     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
     c.querySelector('.cvHist').onclick = function () { api.abre(true); };
-    c.addEventListener('click', function (e) {   // o Copiar de cada bloco (um ouvinte só para a conversa inteira)
+    c.addEventListener('click', function (e) {   // o Copiar de cada bloco, o alto-falante de cada fala e a chave de som (um ouvinte só para a conversa inteira)
+      var z = e.target.closest && e.target.closest('.cvVoz, .cvSom');
+      if (z) { e.stopPropagation(); if (z.classList.contains('cvSom')) o.somMuda(); else if (api.msgs[z.dataset.i]) o.vozToque(api.msgs[z.dataset.i]); return; }
       var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
       e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
       var velho = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (x) {} a.remove(); r ? ok() : lfToast('Não deu para copiar', 'erro'); };
@@ -184,13 +192,14 @@
     api.para = para;
     if (!OUV) mic.hidden = true;
     else mic.onclick = function () { if (ouv) para(); else liga(); };
-    // as respostas faladas, só com o modo conversa ligado (a voz do aparelho; as vozes do Argus e do Claude vêm depois, regra 23)
+    // as respostas faladas pela voz do APARELHO, só com o modo conversa ligado e a chave de som ligada — para quem ainda não tem voz
+    // própria; a fala que tem etiqueta no banco (m.fala: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
     api.diz = function (txt) {
-      if (!ouv || !window.speechSynthesis || !txt) return;
+      if (!ouv || !window.speechSynthesis || !txt || (o.som && !o.som())) return;
       var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
     };
     var falou = {};
-    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; api.diz(m.texto); };
+    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.fala) api.diz(m.texto); };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
     c._cv = api; document.body.appendChild(c); api.desenha();

@@ -1,8 +1,9 @@
 {
- "nome": "5.81.2",
+ "nome": "5.82.0",
  "notas": [
-  "O microfone do chat não fecha mais o app.",
-  "No aplicativo, o microfone passa a usar o ouvido do próprio Android: ele volta a aparecer depois de instalar o APK novo."
+  "O Argus fala: a resposta dele no chat ganha um alto-falante — a voz chega um pouco depois do texto e toca sozinha.",
+  "Frase que ele já falou fica guardada no banco de falas e toca na hora.",
+  "A chave de som fica no topo das Conversas."
  ],
- "build": 682
+ "build": 683
 }
