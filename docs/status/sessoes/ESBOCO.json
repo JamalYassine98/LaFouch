@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza passo 1: tirar do caderno.py só o que é morto de verdade (_escolhe e a 1ª _palavras, apagada pela 2ª)",
+ "arquivos": [
+  "work/stella/cerebro/caderno.py"
+ ],
  "ultimas": [
   {
    "t": 1796908021.6000998,
@@ -44,7 +46,7 @@
    "r": "conhecimento organizado parte 3: contador de uso; prova_aprende 44/44"
   }
  ],
- "leu": 1796908441.1038716,
+ "leu": 1796908524.6056252,
  "bateria": {
   "C": 381637,
   "B": 95305,
