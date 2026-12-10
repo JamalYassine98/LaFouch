@@ -9,6 +9,7 @@ import os, sys, json, csv, re, collections
 import numpy as np
 csv.field_size_limit(10 ** 8)
 AQUI = os.path.dirname(os.path.abspath(__file__)); GAB = os.path.join(AQUI, '..', 'gabarito_entonacao.json')
+LETRAS = r'[a-záàâãéêíóôõúüçñ]+'   # as letras das duas línguas
 N = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 8
 LG = 'pt' if '--pt' in sys.argv else 'es'   # as DUAS aulas (dono 07/12): o português com o professor DELE (os pares do Tatoeba)
 QW = {'es': r'^(qu[eé]|c[oó]mo|d[oó]nde|cu[aá]nd|cu[aá]l|qui[eé]n|por qu[eé]|cu[aá]nt|ad[oó]nde)\b',
@@ -56,7 +57,7 @@ for tipo, nome in ((1, 'pergunta'), (2, 'exclama')):
         (pt, _), (pa, _) = P[c][tipo][0], P[c][0][0]
         for audio, tp in ((pt, nome), (pa, 'afirma')):
             if ('cv:' if LG == 'es' else 'cvpt:') + audio in ja: continue
-            frase = T[audio]; palavras = ' '.join(re.findall(r'[a-záéíóúüñ]+', frase.lower()))
+            frase = T[audio]; palavras = ' '.join(re.findall(LETRAS, frase.lower()))   # 10/12: sem ã õ ç ê â à, "você" virava "voc" e "não" "n o" — o pedaço ficava sem medida
             novos.append({'fonte': 'bom professor do livro', 'lingua': LG, 'nota': 'nota %.2f (a régua do professor; %s)' % (nota[c], 'o ' + nome + ' dela' if tp != 'afirma' else 'a afirmação dela'),
                           'audio': ('cv:' if LG == 'es' else 'cvpt:') + audio, 'frase': frase, 'pedacos': [[palavras, tp]]})
 print('novos no gabarito: %d' % len(novos))

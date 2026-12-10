@@ -447,3 +447,23 @@ novo ainda acredita na subida; o do dono ouve mais) · 9 "Buenos días." → afi
 (a pergunta com palavra pode descer — o dono não julgou). Lição: no português o ouvido novo quase gabaritou a prova difícil; no espanhol
 ficou igual (80%) — os erros que sobram são os mesmos com qualquer ouvido (o gabarito desses grupos a conferir com o dono). O caso D
 vira gabarito do dono: "subir muito não basta" — o ouvido aprende com ele na próxima rodada.
+
+## ENTONAÇÃO · O LIVRO INTEIRO — o resultado (medir/estudo_livro.py, na placa do PC, 10/12 13:07–13:09; a prova de sempre, os exemplos a
+## mais dos bons professores do livro em degraus; ninguém da prova entra no estudo a mais). Pedido do dono 10/12: "terminar a ferramenta de voz"
+| o que ela estudou além do gabarito | es: pedaço · a mesma frase | pt: pedaço · a mesma frase |
+|---|---|---|
+| 0 · só o gabarito (hoje) | 73% · 44 de 55 (80%) | 74% · 25 de 29 (86%) |
+| os 8 melhores de cada tipo (+59 / +63) | 70% · 46 de 55 (84%) | 74% · 24 de 29 (83%) |
+| os 50 melhores (+265 / +363) | 67% · 46 de 55 | 71% · 24 de 29 |
+| os 150 melhores (+710 / +968) | 61% · 44 de 55 | 67% · 25 de 29 |
+| TODOS os bons (≥ 0,5) (+936 / +1.280) | 60% · 44 de 55 | 68% · 25 de 29 |
+Lição: MUITOS exemplos do livro NÃO melhoram — pioram o pedaço sozinho (es 73 → 60%, pt 74 → 68%) e não mexem no "qual é qual". O livro
+(Common Voice) é gente LENDO: mesmo os "bons" não soam como o professor que diz a frase com intenção. Confirma 08/12 ("era o ouvido, não
+a prática") e fecha a pergunta de 07/12: o que falta não é quantidade de leitores, é PROFESSOR BOM — a mesma frase dita de 2–3 jeitos
+por quem fala com intenção (hoje: 1 professor no espanhol, 2 no português). É onde entram vozes de atores (ElevenLabs, com o teto do dono):
+a prova continua HUMANA; se o exemplo novo sobe a nota na prova humana, é bom professor — senão, sai.
+ACHADOS no caminho: (1) a régua do professor (regra_pergunta.npy) e a melodia das aulas (melodia_lugar.jsonl) só existiam no contêiner
+de 07/12 — refeitas no PC (exercicio_entonacao.py 6 de 6; entonacao_lugar.py); por isso os bons professores do ESPANHOL nunca tinham
+rodado no PC. (2) No espanhol do livro quase ninguém EXCLAMA de verdade: 20 de 641 pessoas com nota ≥ 0,5 (pergunta: 203 de 614).
+(3) bons_professores cortava ã õ ç ê â ("você" → "voc", "não" → "n o"): os pedaços do português entravam no gabarito SEM MEDIDA — a
+letra consertada e os pedaços do gabarito refeitos a partir da frase. (4) estuda_gabarito não cai mais por um clipe que não está na máquina.
