@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto: a língua da fala é a da RESPOSTA inteira (frase espanhola saiu como português)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796934350.4875865,
+   "r": "conserto no main: a língua da fala = a da resposta inteira (entra na etiqueta); prova 25/25"
+  },
   {
    "t": 1796933807.2426393,
    "r": "a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz"
@@ -40,10 +42,6 @@
   {
    "t": 1796923769.002146,
    "r": "voz: veredito do dono nas dez frases do estúdio — a mesma voz, mais humano que robô; às vezes dificuldade no S e no R (próxima matéria da escola: pronúncia)"
-  },
-  {
-   "t": 1796923430.2724357,
-   "r": "voz: o ESTÚDIO na ferramenta (pedido 'fala') rodando no PC — 10 frases novas do Argus, todas prontas na 1ª tomada, 10–15 s cada com o motor quente; o corte da sobra consertado (não come mais o fim da palavra); esperando o ouvido do dono nas dez"
   }
  ],
  "leu": 1796934329.7282662,
