@@ -93,8 +93,27 @@ def exemplos(robo, pergunta, n=3):
 ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(aprende|aprenda|esquece|esqueça|esqueca)\s*[:,\-–]?\s*(.+)$', re.I | re.S)
 
 
+MUDOU = re.compile(r'^\s*(?:argus[\s,:]+)?mudou\s*[:\-–]\s*(.+)$', re.I | re.S)   # com os dois-pontos: "o que mudou hoje?" é conversa
+
+
+def _mudou(o_que):
+    """'Argus, mudou: o descubra seu formato virou provador virtual' (dono 10/12): todo ASSUNTO estudado cujo nome está inteiro na
+    frase cai e volta ao estudo (estudo.mudou) — de todos os robôs, a memória é uma só. Sempre diz o que caiu."""
+    import estudo
+    q = palavras(o_que); A = [a for a in estudo.assuntos() if palavras(a) and palavras(a) <= q]
+    if not A: return 'Não tenho nada estudado com esse nome, senhor. Os assuntos que estudei: %s.' % (', '.join(estudo.assuntos()[:20]) or 'nenhum ainda')
+    R = [(a, estudo.mudou(a, o_que)) for a in A]
+    n, v = sum(len(r['aposentadas']) for _, r in R), sum(len(r['voltam']) for _, r in R)
+    suas = [l['texto'][:100] for _, r in R for l in r['do_dono']]
+    return ('Anotado, senhor: mudou %s. Aposentei %d lição(ões) e %d item(ns) voltam ao estudo; o resto da memória fica como está.'
+            % (', '.join('"%s"' % a for a in A), n, v)
+            + (' O que o senhor mesmo me ensinou continua valendo: %s — diga "esquece: …" se também mudou.' % '; '.join(suas)[:300] if suas else ''))
+
+
 def comando(robo, texto):
-    """'Argus, aprende: X' / 'Argus, esquece: X' → a resposta para o dono; None = não é um desses."""
+    """'Argus, aprende: X' / 'Argus, esquece: X' / 'Argus, mudou: X' → a resposta para o dono; None = não é um desses."""
+    mu = MUDOU.match(texto or '')
+    if mu and len(mu.group(1).strip()) >= 3: return _mudou(mu.group(1).strip()[:400])
     m = ORDEM.match(texto or '')
     if not m or len(m.group(2).strip()) < 3: return None
     verbo, o_que = m.group(1).lower(), m.group(2).strip()[:400]

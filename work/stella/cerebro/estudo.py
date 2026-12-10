@@ -52,13 +52,43 @@ def grava(fila):
     import guarda; guarda.grava('stellaAprendizado', 'estudo', _arq(), fila)
 
 
-def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de=''):
-    """um item novo na lista do que ela NÃO sabe (o mesmo pergunta+área não entra duas vezes)."""
+def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de='', assunto=''):
+    """um item novo na lista do que ela NÃO sabe (o mesmo pergunta+área não entra duas vezes). assunto = o nome curto da coisa que
+    o item estuda, nas palavras do dono ("descubra seu formato", "formato de rosto"): a lição herda o nome, e é por ele que
+    mudou() sabe o que cai quando a coisa muda."""
     if dificuldade not in PREFERE: raise ValueError('dificuldade: %s' % ', '.join(PREFERE))
     if any(x['area'] == area and x['pergunta'] == pergunta and x['estado'] != 'feito' for x in fila): return None
     it = {'id': '%s-%d' % (area, int(time.time() * 1000) % 10 ** 9 + len(fila)), 'area': area, 'pergunta': pergunta, 'dificuldade': dificuldade,
-          'prioridade': prioridade, 'de': de, 'estado': 'fila', 'tentativas': 0, 'onde_parou': None}
+          'prioridade': prioridade, 'de': de, 'assunto': assunto, 'estado': 'fila', 'tentativas': 0, 'onde_parou': None}
     fila.append(it); return it
+
+
+def assuntos():
+    """os nomes de assunto que a Stella tem (na fila do estudo e nas lições)"""
+    import aprende
+    return sorted({x['assunto'] for x in le() + aprende._le('licoes.jsonl') if isinstance(x, dict) and x.get('assunto')})
+
+
+def mudou(assunto, nota=''):
+    """O ASSUNTO MUDOU (dono 10/12: "se mudar esse estudo, ela reaprende somente esse assunto"; o "descubra seu formato" virou o
+    provador virtual): as lições DELE que a Stella estudou saem de uso — 'aposentada', guardadas como a 'aprimorada' (o bruto fica) —
+    e os itens dele voltam à fila levando a nota do que mudou. Só esse assunto: o resto da memória não é tocado. A lição que o DONO
+    ensinou não cai sozinha (ele manda): volta na lista 'do_dono' para ele decidir. → {'aposentadas', 'do_dono', 'voltam'}"""
+    import aprende
+    a = _normal(assunto); L = aprende._le('licoes.jsonl'); fila = le(); sai, dono, voltam = [], [], []
+    if not a: return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
+    for l in L:
+        if _normal(l.get('assunto')) != a or l.get('estado') not in ('aprovada', 'provada', 'pendente'): continue
+        if l.get('de') == 'dono': dono.append(l); continue
+        l['estado_antes'], l['estado'] = l['estado'], 'aposentada'
+        l['aposentada_em'], l['mudou'] = time.strftime('%Y-%m-%dT%H:%M:%S'), (nota or '')[:200]; sai.append(l)
+    for x in fila:
+        if _normal(x.get('assunto')) != a: continue
+        if nota: x['mudou'] = nota[:200]
+        if x['estado'] in ('feito', 'dono'): x['estado'], x['tentativas'], x['onde_parou'] = 'fila', 0, None; voltam.append(x)
+    if sai: aprende._grava('licoes.jsonl', L)
+    if voltam or (nota and any(_normal(x.get('assunto')) == a for x in fila)): grava(fila)
+    return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
 
 
 # ---- o CLAUDE no estudo: a sobra do mês repartida pelos dias -------------------------------------------------------------------------
@@ -250,7 +280,8 @@ def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
     import escada, aprende
     F = (fontes_ or fontes)(item)
     if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
-    texto = PERGUNTA_ESTUDO % (item['area'], item['pergunta'], '\n---\n'.join(F))
+    pergunta = item['pergunta'] + (' (ATENÇÃO — isto MUDOU, o que valia antes não vale mais: %s)' % item['mudou'] if item.get('mudou') else '')
+    texto = PERGUNTA_ESTUDO % (item['area'], pergunta, '\n---\n'.join(F))
     try: antes = cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0)
     except IOError: antes = None
     pen = pensa or (lambda t: escada.pensa(t, (), ordem=degraus, aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
@@ -273,7 +304,7 @@ def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
     licao = R[0]['licao'].strip()[:300]
     toca = [a for a in (R[0].get('toca') or []) if isinstance(a, str) and a in AREAS and a != item['area']][:3]   # outra área só se TOCA
     nova = {'robo': item['area'], 'toca': toca, 'texto': licao, 'de': 'stella', 'estado': 'pendente', 'fonte': R[0]['trecho'][:300],
-            'item': item['id'], 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+            'item': item['id'], 'assunto': item.get('assunto', ''), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
     # (c) A LIÇÃO NOVA APRIMORA A VELHA (dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): a parecida da MESMA
     # área é juntada — fica o que a velha tinha de certo + o novo; sai só o que a fonte prova errado. A do DONO manda: nunca é trocada.
     L = aprende._le('licoes.jsonl')

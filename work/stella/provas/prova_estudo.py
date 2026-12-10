@@ -154,6 +154,34 @@ F2 = estudo.le(); estudo.poe(F2, 'titan', 'nova?')
 EX = [_j.loads(l) for l in open(os.path.join(estudo.PASTA, 'exercicios.jsonl'), encoding='utf-8')]
 caso('a fila mista não quebra o poe, e a nota do exercício volta ao placar dele (exercicios.jsonl)',
      len(F2) == 2 and all('pergunta' in x for x in F2) and EX and EX[0]['exercicio'] == 'ex-1' and all('pergunta' in x for x in estudo.le()), (F2, EX))
+# O ASSUNTO MUDOU (dono 10/12: "se mudar esse estudo, ela reaprende somente esse assunto"): só as lições dele caem e só ele volta à fila
+aprende.PASTA = tempfile.mkdtemp(prefix='aprende_mudou_'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_mudou_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
+FM = []
+i1 = estudo.poe(FM, 'lulinet', 'como funciona a tela descubra seu formato?', 'medio', 2, assunto='descubra seu formato')
+i2 = estudo.poe(FM, 'lulinet', 'qual armação combina com rosto redondo?', 'medio', 2, assunto='formato de rosto')
+estudo.grava(FM)
+def estuda_um(it, licao, trecho):
+    return estudo.faz(it, 'groq', ('Groq',), pensa=lambda t: (VISTO.append(t), {'resposta': {'licao': licao, 'trecho': trecho, 'certeza': 0.9}})[1], exame=lambda a: 1.0, fontes_=lambda x: [trecho])
+VISTO = []
+estuda_um(i1, 'No descubra seu formato o cliente responde três perguntas e vê as armações do rosto dele.', 'o cliente responde três perguntas')
+estuda_um(i2, 'Rosto redondo pede armação quadrada ou retangular, que alonga.', 'rosto redondo pede armação quadrada')
+for x in FM: x['estado'] = 'feito'
+estudo.grava(FM); guarda._VISTO.clear()
+aprende.comando('argus', 'Argus, aprende: no descubra seu formato nunca peça foto do cliente')
+Ld = aprende._le('licoes.jsonl'); Ld[-1]['assunto'] = 'descubra seu formato'; aprende._grava('licoes.jsonl', Ld)
+caso('a lição estudada herda o assunto do item', sorted(l.get('assunto') for l in aprende._le('licoes.jsonl') if l.get('de') == 'stella') == ['descubra seu formato', 'formato de rosto'])
+caso('"o que mudou hoje?" continua conversa (não é a ordem)', aprende.comando('argus', 'Argus, o que mudou hoje?') is None and aprende.comando('argus', 'mudou algo hoje?') is None)
+r = aprende.comando('argus', 'Argus, mudou: o descubra seu formato virou o provador virtual')
+Lm = aprende._le('licoes.jsonl'); Fm = estudo.le()
+caso('"mudou: …" aposenta SÓ as lições desse assunto (guardadas, fora de uso)', [l['estado'] for l in Lm if l.get('de') == 'stella' and l['assunto'] == 'descubra seu formato'] == ['aposentada'] and 'três perguntas' not in aprende.licoes('lulinet', 'descubra seu formato'), Lm)
+caso('o conhecimento que não mudou (formato de rosto) continua valendo', 'rosto redondo' in aprende.licoes('lulinet', 'rosto redondo').lower() and [x['estado'] for x in Fm if x['assunto'] == 'formato de rosto'] == ['feito'])
+caso('só o item desse assunto volta à fila, levando o que mudou', [(x['estado'], 'provador virtual' in x.get('mudou', '')) for x in Fm if x['assunto'] == 'descubra seu formato'] == [('fila', True)], Fm)
+caso('a lição que o DONO ensinou não cai sozinha, e ele é avisado', any(l.get('de') == 'dono' and l['estado'] == 'aprovada' for l in Lm) and 'nunca peça foto' in r and 'Aposentei 1' in r, r)
+VISTO.clear(); it = next(x for x in Fm if x['assunto'] == 'descubra seu formato')
+estuda_um(it, 'No provador virtual o cliente experimenta a armação pela câmera.', 'o cliente experimenta a armação pela câmera')
+Ln = aprende._le('licoes.jsonl')
+caso('ao reestudar, a pergunta leva o que mudou e a lição nova entra sem se juntar com a aposentada', 'MUDOU' in VISTO[0] and 'provador virtual' in VISTO[0] and any(l['estado'] == 'provada' and 'câmera' in l['texto'] and not l.get('aprimora') for l in Ln) and sum(l['estado'] == 'aposentada' for l in Ln) == 1, Ln)
+caso('assunto que ela nunca estudou: diz que não tem, e lista os que tem', 'Não tenho nada estudado' in aprende.comando('argus', 'mudou: a política de troca') and 'formato de rosto' in aprende.comando('argus', 'mudou: a política de troca'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'robos', 'argus', 'estudo')); import exercicio as _ex
 caso('o exercício do Argus escreve no placar DELE, nunca no nome da fila do estudo', _ex.ARQ == 'exercicios.jsonl' and _ex.ARQ != os.path.basename(estudo._arq()))
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
