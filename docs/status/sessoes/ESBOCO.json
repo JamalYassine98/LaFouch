@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto: a voz não sai — o motor de voz perde a saída quando o plantão religa (Errno 22)",
+ "arquivos": [
+  "work/stella/ferramentas/voz/motor.py"
+ ],
  "ultimas": [
   {
    "t": 1796935852.3306985,
@@ -44,7 +46,7 @@
    "r": "esboço argus-fala (o Argus fala no laboratório, banco de falas): pronto — esperando o dono"
   }
  ],
- "leu": 1796935354.3017752,
+ "leu": 1796942176.587281,
  "bateria": {
   "C": 381637,
   "B": 95305,
