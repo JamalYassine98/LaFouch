@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "um Argus só, parte 1: o corpo diz quem é",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/central/nuvem/sobe.sh",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796902785.3730142,
