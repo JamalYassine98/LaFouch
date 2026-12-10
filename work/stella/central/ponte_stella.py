@@ -538,7 +538,8 @@ def ciclo(CX, ff, log):
                     if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
                     log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:
-                        res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo) if doc['acao'] in ACOES_CONVERSA else
+                        res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo, log=log) if doc['acao'] in ACOES_CONVERSA else   # com o registro: "cérebro sem resposta … <o caminho>" fica no ponte.log (10/12: ia só para a janela do plantão)
+                              
                                gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
                         if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
                     except Exception as e:
