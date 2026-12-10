@@ -1,6 +1,6 @@
 # O Argus fala no laboratório — com o BANCO DE FALAS (ESBOCO, 10/12/2026)
 
-Estado: **esboço pronto — esperando o dono**. Só o LaFouch Teste. Base: `esboco/tela-real` v681 (`base.txt`); mudança montável: `mudanca.patch`; fotos: `fotos.py`.
+Estado: **APROVADO pelo dono 10/12 15:08 ("Aprovado")** — na Fila (`argus-fala`). Só o LaFouch Teste. Base: `esboco/tela-real` v681 (`base.txt`); mudança montável: `mudanca.patch`; fotos: `fotos.py`.
 
 ## O pedido do dono (10/12)
 - "Recomendo primeiro o laboratório por que assim podemos ver se ele melhora depois."
@@ -38,3 +38,7 @@ Estado: **esboço pronto — esperando o dono**. Só o LaFouch Teste. Base: `esb
 - NÃO visto: som de verdade no celular (tocar sozinha depende do aparelho deixar — prova na mesa, 18b); o banco real (o cérebro ainda não grava); **o Argus falando PORTUGUÊS** — as falas que o dono ouviu e aprovou são em espanhol, e no chat ele responde em português; o estúdio aceita `lingua: pt`, mas ninguém ouviu ainda; frases longas (só frases curtas foram julgadas).
 - O comparador Hoje × Proposta não foi rodado nesta rodada.
 - Na Mesa da Stella a resposta do robô vai ao balão da cena 3D: lá a voz toca, mas o alto-falante não aparece (fica para depois).
+
+## Depois do esboço (10/12)
+- 15:05 · duas frases em PORTUGUÊS pelo estúdio no PC (`voz-argus-pt-01/02`, FALA PRONTA na 1ª tomada, 9,5 s e 16 s). Veredito do dono: o português "falta muito para melhorar", R e S piores que no espanhol, palavras mal pronunciadas — normal, a escola estudou quase só espanhol. A escola tem duas línguas separadas; o português fica para depois.
+- 15:08 · APROVADO.
