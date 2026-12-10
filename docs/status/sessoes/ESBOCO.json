@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a memória responde por PEDAÇOS (as 11 frases do dono): cumprimento + pergunta = duas respostas juntadas; a resposta viva",
- "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796908021.6000998,
+   "r": "a memória responde por pedaços + resposta viva; as 11 frases do dono na prova (prova_aprende 78/78)"
+  },
   {
    "t": 1796907666.7009342,
    "r": "a memória responde primeiro (resposta pronta antes do cérebro) + 'resposta: pergunta = resposta'; prova_aprende 64/64"
@@ -42,10 +42,6 @@
   {
    "t": 1796901982.6046755,
    "r": "conhecimento organizado parte 3: contador de uso; prova_aprende 44/44"
-  },
-  {
-   "t": 1796901867.9902408,
-   "r": "conhecimento organizado parte 2: fatos da loja na ficha + resposta pronta; prova_aprende 38/38"
   }
  ],
  "leu": 1796907916.176071,
