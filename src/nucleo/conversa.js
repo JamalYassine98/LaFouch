@@ -100,7 +100,7 @@
     var fala = function (m) {
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
-      var v = m.fala && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
+      var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
       return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em), vt].filter(Boolean).join(' · ')) + '</small>' +
         (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p>' +
@@ -193,13 +193,13 @@
     if (!OUV) mic.hidden = true;
     else mic.onclick = function () { if (ouv) para(); else liga(); };
     // as respostas faladas pela voz do APARELHO, só com o modo conversa ligado e a chave de som ligada — para quem ainda não tem voz
-    // própria; a fala que tem etiqueta no banco (m.fala: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
+    // própria; a fala que tem etiquetas no banco (m.falas: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
     api.diz = function (txt) {
       if (!ouv || !window.speechSynthesis || !txt || (o.som && !o.som())) return;
       var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
     };
     var falou = {};
-    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.fala) api.diz(m.texto); };
+    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.falas) api.diz(m.texto); };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
     c._cv = api; document.body.appendChild(c); api.desenha();

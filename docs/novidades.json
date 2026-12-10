@@ -1,9 +1,8 @@
 {
- "nome": "5.82.0",
+ "nome": "5.82.1",
  "notas": [
-  "O Argus fala: a resposta dele no chat ganha um alto-falante — a voz chega um pouco depois do texto e toca sozinha.",
-  "Frase que ele já falou fica guardada no banco de falas e toca na hora.",
-  "A chave de som fica no topo das Conversas."
+  "A voz do Argus ficou mais rápida: cada frase é guardada separada no banco de falas e reaproveitada em outras respostas.",
+  "A primeira frase já toca enquanto as outras são gravadas."
  ],
- "build": 683
+ "build": 684
 }

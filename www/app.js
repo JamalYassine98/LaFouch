@@ -198,9 +198,10 @@
   function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
-    var fim = function (texto, erro, fala) {   // fala = a etiqueta da fala no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
-      delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1; if (fala) ele.fala = fala;
-      saveSoon(); chatDesenha(); if (fala) bfBusca(para, fala, true);
+    var fim = function (texto, erro, falas) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
+      delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
+      if (Array.isArray(falas) && falas.length) ele.falas = falas;
+      saveSoon(); chatDesenha(); if (ele.falas) bfNova(ele);
     };
     if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
     chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala').then(function (id) {
@@ -210,7 +211,7 @@
       (function olha() {
         nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
           var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
-          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.fala); }
+          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.falas); }
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
           if (Date.now() - t0 > CHAT_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
           setTimeout(olha, 3000);
@@ -619,7 +620,7 @@
     var fala = function (m) {
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
-      var v = m.fala && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
+      var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
       return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em), vt].filter(Boolean).join(' · ')) + '</small>' +
         (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p>' +
@@ -712,58 +713,71 @@
     if (!OUV) mic.hidden = true;
     else mic.onclick = function () { if (ouv) para(); else liga(); };
     // as respostas faladas pela voz do APARELHO, só com o modo conversa ligado e a chave de som ligada — para quem ainda não tem voz
-    // própria; a fala que tem etiqueta no banco (m.fala: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
+    // própria; a fala que tem etiquetas no banco (m.falas: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
     api.diz = function (txt) {
       if (!ouv || !window.speechSynthesis || !txt || (o.som && !o.som())) return;
       var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
     };
     var falou = {};
-    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.fala) api.diz(m.texto); };
+    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.falas) api.diz(m.texto); };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
     c._cv = api; document.body.appendChild(c); api.desenha();
     return api;
   }
   // ===== O BANCO DE FALAS: A VOZ DOS ROBÔS NA CONVERSA (esboço argus-fala, dono 10/12: "será que não tem um banco de voz?") =====
-  // A resposta do robô chega em TEXTO, na hora, como sempre. Quando ela traz a ETIQUETA da fala (m.fala = robô + frase + versão da voz,
-  // feita pelo cérebro), o SOM mora no banco: stellaVozes/<robô>/<etiqueta>.mp3 (o mesmo lugar e a mesma regra das vozes da tela Voz),
+  // A resposta do robô chega em TEXTO, na hora, como sempre. Quando ela traz as ETIQUETAS das falas (m.falas: uma por FRASE da resposta,
+  // na ordem — dono 10/12 16:09; etiqueta = robô + frase + versão da voz, feita pelo cérebro), o SOM de cada frase mora no banco: stellaVozes/<robô>/<etiqueta>.mp3 (o mesmo lugar e a mesma regra das vozes da tela Voz),
   // gravado UMA vez pelo estúdio do PC. O app só busca e toca:
   //   frase que já está no banco = toca na hora (mesmo com o PC desligado); frase nova = "preparando a voz" até o estúdio gravar.
   // A versão da voz faz parte da etiqueta: voz melhorada pela escola = etiqueta nova = o banco regrava sozinho; aqui nada muda.
   // UMA chave de som para tudo o que fala na conversa (S.somRobos; a voz do aparelho do modo conversa obedece à mesma — conversa.js).
-  var BF = { st: {}, som: {}, el: null, tocando: '' }, BF_PRAZO = 90000;
+  var BF = { st: {}, som: {}, vindo: {}, el: null, tocando: '', vez: 0 }, BF_PRAZO = 90000;
   // UM jeito de baixar um som das vozes (o banco de falas e a tela Voz): o arquivo do Storage, com o login do dono → o endereço para tocar
   function bfBaixa(cam) {
     return nvToken().then(function (t) { return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(cam) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } }); })
       .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.blob(); }).then(function (b) { return URL.createObjectURL(b); });
   }
   function bfLigada() { return S.somRobos !== false; }
-  function bfEstado(m) { return BF.tocando === m.fala ? 'falando' : BF.st[m.fala] || 'pronta'; }   // preparando · pronta · falando · sem
+  function bfId(m) { return m.falas.join('+'); }   // a fala inteira de uma resposta = as frases dela, na ordem
+  function bfEstado(m) { var id = bfId(m); return BF.tocando === id ? 'falando' : BF.st[id] || 'pronta'; }   // preparando · pronta · falando · sem
   // o aparelho só deixa tocar som depois de um TOQUE do dono: o tocador nasce no toque de Enviar (chatEnvia) e é o mesmo para todas as falas
-  function bfAbre() {
-    if (!BF.el) { BF.el = new Audio(); BF.el.onended = BF.el.onerror = function () { BF.tocando = ''; chatDesenha(); }; }
-    return BF.el;
-  }
-  function bfPara() { if (BF.el) BF.el.pause(); BF.tocando = ''; chatDesenha(); }
-  function bfToca(ch) {
-    var a = bfAbre(); a.src = BF.som[ch]; BF.tocando = ch; chatDesenha();
-    var p = a.play(); if (p && p.catch) p.catch(function () { if (BF.tocando === ch) { BF.tocando = ''; chatDesenha(); } });
-  }
-  // busca a fala no banco; sozinha = toca quando chegar (a resposta que acabou de chegar, ou o toque no alto-falante)
-  function bfBusca(robo, ch, sozinha) {
-    var pronta = function () { BF.st[ch] = 'pronta'; if (sozinha && bfLigada()) bfToca(ch); else chatDesenha(); };
-    if (BF.som[ch]) return pronta();
-    if (BF.st[ch] === 'preparando') return;
-    BF.st[ch] = 'preparando'; chatDesenha();
+  function bfAbre() { return BF.el || (BF.el = new Audio()); }
+  function bfPara() { BF.vez++; if (BF.el) BF.el.pause(); BF.tocando = ''; chatDesenha(); }
+  // UMA frase do banco → o endereço para tocar. Ainda não está lá = o estúdio do PC está gravando: olha de novo a cada 3 s (o mesmo passo
+  // da resposta), até 90 s. Quem pede a mesma frase ao mesmo tempo espera a mesma busca; frase já baixada não é baixada de novo.
+  function bfUma(robo, et) {
+    if (BF.som[et]) return Promise.resolve(BF.som[et]);
+    if (BF.vindo[et]) return BF.vindo[et];
     var t0 = Date.now();
-    (function olha() {   // ainda não está no banco = o estúdio do PC está gravando: olha de novo a cada 3 s (o mesmo passo da resposta), até 90 s
-      bfBaixa('stellaVozes/' + robo + '/' + ch + '.mp3').then(function (u) { BF.som[ch] = u; pronta(); },
-        function () { if (Date.now() - t0 > BF_PRAZO) { BF.st[ch] = 'sem'; return chatDesenha(); } setTimeout(olha, 3000); });
+    return BF.vindo[et] = new Promise(function (ok, nao) {
+      (function olha() {
+        bfBaixa('stellaVozes/' + robo + '/' + et + '.mp3').then(function (u) { BF.som[et] = u; delete BF.vindo[et]; ok(u); },
+          function () { if (Date.now() - t0 > BF_PRAZO) { delete BF.vindo[et]; return nao(); } setTimeout(olha, 3000); });
+      })();
+    });
+  }
+  // fala a resposta: frase por frase, na ordem; a que ainda não chegou ao banco = "preparando a voz" até chegar (a seguinte já vem vindo
+  // enquanto esta toca). Outra fala (ou parar) no meio = esta desiste (BF.vez).
+  function bfFala(m) {
+    var id = bfId(m), L = m.falas, vez = ++BF.vez, i = 0, a = bfAbre(), minha = function () { return BF.vez === vez; };
+    var fim = function (st) { BF.st[id] = st; BF.tocando = ''; chatDesenha(); };
+    (function proxima() {
+      if (i >= L.length) return fim('pronta');
+      if (!BF.som[L[i]]) { BF.st[id] = 'preparando'; BF.tocando = ''; chatDesenha(); }
+      bfUma(m.de, L[i]).then(function (u) {
+        if (!minha()) return;
+        if (L[i + 1]) bfUma(m.de, L[i + 1]).catch(function () {});
+        BF.st[id] = 'pronta'; BF.tocando = id; chatDesenha(); i++;
+        a.onended = function () { if (minha()) proxima(); }; a.onerror = function () { if (minha()) fim('pronta'); };
+        a.src = u; var p = a.play(); if (p && p.catch) p.catch(function () { if (minha()) fim('pronta'); });
+      }, function () { if (minha()) fim(i ? 'pronta' : 'sem'); });
     })();
   }
-  function bfToque(m) { if (BF.tocando === m.fala) bfPara(); else bfBusca(m.de, m.fala, true); }   // o alto-falante do balão: toca de novo / para
+  function bfNova(m) { if (bfLigada()) bfFala(m); }   // a resposta que acabou de chegar: fala sozinha, se a chave de som está ligada
+  function bfToque(m) { var id = bfId(m); if (BF.tocando === id || BF.st[id] === 'preparando') { BF.st[id] = 'pronta'; bfPara(); } else bfFala(m); }   // o alto-falante do balão: ouvir de novo / parar
   function bfChave() { S.somRobos = !bfLigada(); if (!bfLigada()) { bfPara(); if (window.speechSynthesis) speechSynthesis.cancel(); } saveSoon(); chatDesenha(); }
-  if (/(^|[#&])test\b/.test(location.hash)) window.__falaEsboco = function (ch, st) { BF.tocando = st === 'falando' ? ch : ''; BF.st[ch] = st === 'falando' ? 'pronta' : st; chatDesenha(); };
+  if (/(^|[#&])test\b/.test(location.hash)) window.__falaEsboco = function (id, st) { BF.tocando = st === 'falando' ? id : ''; BF.st[id] = st === 'falando' ? 'pronta' : st; chatDesenha(); };
   // ===== O GRAVADOR DE BORDO (06/12, aprovado pelo dono 00:32; esboço work/esbocos/gravador/ESBOCO.md) =====
   // Cresceu do RELATÓRIO DE ERRO do Teste (28/11) — um lugar só (regra 7). Vale nos DOIS canais (decisão do dono 06/12 00:20, que
   // trocou a de 28/11 "o oficial nunca liga"): grava SEMPRE os últimos minutos, só na memória do aparelho (um anel: o mais velho sai):
@@ -2688,9 +2702,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 683;
+  var APP_BUILD = 684;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.82.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.82.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
