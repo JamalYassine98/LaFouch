@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a busca do estudo: procura pela frase do caso (não pelo molde), o saber (conhecimentos e lições) uma ideia por trecho e com lugar garantido, sem repetidos, trecho inteiro | work/stella/memoria/indice.py, work/stella/cerebro/estudo.py, work/stella/provas/prova_estudo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

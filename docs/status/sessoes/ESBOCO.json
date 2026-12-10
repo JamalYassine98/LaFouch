@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a busca do estudo: procura pela frase do caso (não pelo molde), o saber (conhecimentos e lições) uma ideia por trecho e com lugar garantido, sem repetidos, trecho inteiro",
+ "arquivos": [
+  "work/stella/memoria/indice.py",
+  "work/stella/cerebro/estudo.py",
+  "work/stella/provas/prova_estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1796914934.9023123,
@@ -44,7 +48,7 @@
    "r": "limpeza passo 1: caderno.py sem o morto de verdade (130→121 linhas, a base responde igual); o livro dos vereditos fica (regra 12d) até o dono decidir"
   }
  ],
- "leu": 1796914838.6024227,
+ "leu": 1796915268.439833,
  "bateria": {
   "C": 381637,
   "B": 95305,
