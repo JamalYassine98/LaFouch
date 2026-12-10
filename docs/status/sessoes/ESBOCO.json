@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conhecimento organizado, parte 3: o contador de uso das lições",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/cerebro/estudo.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796901867.9902408,
@@ -44,7 +48,7 @@
    "r": "Esboço 0 (chat único no celular) PARADO: o Pages só publica do main e do ramo app, e o ramo app está na v668, que aponta as atualizações para o Hosting do teste — fora do ar (404). Publicar agora deixaria o celular sem atualizações. Os 8 esboços montam sobre a 667 (conferido). Recados à APP e à NUVEM. Ficou um ramo teste/v667-esbocos no GitHub (não consegui apagar: 403), igual a 3d3cb713f."
   }
  ],
- "leu": 1796901842.2359385,
+ "leu": 1796901917.669698,
  "bateria": {
   "C": 381637,
   "B": 95305,
