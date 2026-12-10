@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "voz: o teste do gerador pela troca de timbre com fala-fonte de paraguaios (o resultado do ouvido do dono)",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796920897.7913942,
+   "r": "voz: teste do gerador pela troca de timbre com fala-fonte de paraguaios (ElevenLabs, 120 créditos) — o dono, às cegas: 'melhorou DEMAIS'; falta confirmar a identidade, medir com a régua e decidir o livro de falas"
+  },
   {
    "t": 1796920169.6395686,
    "r": "voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1796914021.2484696,
    "r": "aprender com o uso: resposta pensada igual 3 vezes vira resposta da memória (só cortesia e resposta viva; reclamação desfaz); ciclo do cérebro confirmado no PC; prova_aprende 99/99 — falta ver no celular do dono"
-  },
-  {
-   "t": 1796913534.9831815,
-   "r": "achado e consertado: o ciclo do cérebro morria no 1º passo desde 08/12; prova_estudo 54/54"
   }
  ],
  "leu": 1796920891.6511943,
