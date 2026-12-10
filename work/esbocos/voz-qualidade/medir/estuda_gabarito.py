@@ -40,7 +40,10 @@ def pedacos(frase, a, partes, lingua='es'):
 
 X, Y, Q, D, LG, A = [], [], [], [], [], []   # melodia, tipo certo, grupo (o que sai junto na prova), descrição, língua, o áudio do pedaço
 for q, it in enumerate(G['itens']):
-    lg = it.get('lingua', 'es'); a = ouvir(it['audio'])
+    lg = it.get('lingua', 'es')
+    try: a = ouvir(it['audio'])
+    except (FileNotFoundError, OSError) as e:   # 10/12: um clipe do gabarito que não está nesta máquina (o acervo do sotaque ficou no contêiner de 07/12) não derruba a prova inteira
+        print('   (sem o áudio nesta máquina, fica fora) %s' % it['audio'], flush=True); continue
     for (texto, tipo), (_, pa) in zip(it['pedacos'], pedacos(it['frase'], a, it['pedacos'], lg)):
         m = el.melodia_lugar(texto, pa, lingua=lg) if pa is not None else None
         if m is None: print('   (sem medida) %s · "%s"' % (it['audio'], texto)); continue
