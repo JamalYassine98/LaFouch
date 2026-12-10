@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "voz: o ESTÚDIO na ferramenta (pedido 'fala'): gera no jeito da voz nova do robô → corta a sobra → a régua confere as palavras → sai UMA fala",
+ "arquivos": [
+  "work/stella/ferramentas/voz/geracao/fala.py",
+  "work/stella/ferramentas/voz/porta.py",
+  "work/stella/ferramentas/voz/LEIA.md",
+  "work/stella/robos/argus/voz/argus-novo.wav",
+  "work/stella/robos/argus/provas/parteV1_voz.py"
+ ],
  "ultimas": [
   {
    "t": 1796922483.3855906,
@@ -44,7 +50,7 @@
    "r": "aprende.ensina (caminho único de ensinar: dono e professor), prova_aprende 107/107; as 4 lições do professor ainda NÃO estão na memória — falta o caminho da aula até o cérebro (esperando o dono)"
   }
  ],
- "leu": 1796922479.6409101,
+ "leu": 1796922722.8855653,
  "bateria": {
   "C": 381637,
   "B": 95305,

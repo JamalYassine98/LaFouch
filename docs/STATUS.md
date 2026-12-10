@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | voz: o ESTÚDIO na ferramenta (pedido 'fala'): gera no jeito da voz nova do robô → corta a sobra → a régua confere as palavras → sai UMA fala | work/stella/ferramentas/voz/geracao/fala.py, work/stella/ferramentas/voz/porta.py, work/stella/ferramentas/voz/LEIA.md, work/stella/robos/argus/voz/argus-novo.wav, work/stella/robos/argus/provas/parteV1_voz.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
