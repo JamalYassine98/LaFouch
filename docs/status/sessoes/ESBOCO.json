@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a memória responde primeiro: a conversa pergunta à memória (resposta pronta) antes de pensar",
- "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796907666.7009342,
+   "r": "a memória responde primeiro (resposta pronta antes do cérebro) + 'resposta: pergunta = resposta'; prova_aprende 64/64"
+  },
   {
    "t": 1796906335.8119233,
    "r": "tirada a tarefa morta 'subir-mesa' do stella-argus.yml (backup no ramo backup-2026-12-10-antes-tirar-subir-mesa)"
@@ -42,10 +42,6 @@
   {
    "t": 1796901867.9902408,
    "r": "conhecimento organizado parte 2: fatos da loja na ficha + resposta pronta; prova_aprende 38/38"
-  },
-  {
-   "t": 1796901279.771403,
-   "r": "regras da casa: o cérebro aceita o caderno 'assuntos'; casa_vivo 65/65; publicado só no lafouch-stella"
   }
  ],
  "leu": 1796907599.0488262,
