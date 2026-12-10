@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o cérebro reage por MOTIVO, não por tempo (1ª parte): os livros quando um livro muda, a fila do estudo quando há caso novo | work/stella/cerebro/ciclo.py, work/stella/central/plantao.py, work/stella/provas/prova_ciclo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

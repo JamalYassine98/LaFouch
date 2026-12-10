@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o cérebro reage por MOTIVO, não por tempo (1ª parte): os livros quando um livro muda, a fila do estudo quando há caso novo",
+ "arquivos": [
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/central/plantao.py",
+  "work/stella/provas/prova_ciclo.py"
+ ],
  "ultimas": [
   {
    "t": 1796915891.3818996,
@@ -44,7 +48,7 @@
    "r": "limpeza passo 3: consulta viva num mecanismo só; 'onde_estou' é consulta"
   }
  ],
- "leu": 1796915781.2430308,
+ "leu": 1796916097.1757214,
  "bateria": {
   "C": 381637,
   "B": 95305,
