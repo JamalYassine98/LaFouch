@@ -287,6 +287,12 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         tl, tx = (tela() if tela else None) or (None, [])
         rp['tela'], rp['textos'] = tl, tx
+        # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
+        # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
+        if ap:   # antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
+            try: pr = ap.pronta(QUEM.lower(), texto)
+            except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
+            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'caminho': ['a memória respondeu (resposta pronta), sem pensar']}
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         try: r = (pensa or pensa_argus)(texto, tl, tx, h + [{'de': 'dono', 'texto': texto, 'em': em}])

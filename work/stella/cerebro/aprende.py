@@ -142,7 +142,8 @@ def _mudou(o_que):
 
 
 def comando(robo, texto):
-    """'Argus, aprende: X' / 'esquece: X' / 'mudou: X' / 'fato: nome = valor' → a resposta para o dono; None = não é um desses."""
+    """'Argus, aprende: X' / 'esquece: X' / 'mudou: X' / 'fato: nome = valor' / 'resposta: pergunta = resposta' → a resposta para o
+    dono; None = não é um desses."""
     mu = MUDOU.match(texto or '')
     if mu and len(mu.group(1).strip()) >= 3: return _mudou(mu.group(1).strip()[:400])
     if PARADAS.match(texto or ''):
@@ -150,6 +151,10 @@ def comando(robo, texto):
         if not P: return 'Nenhuma lição parada, senhor: todas as que estudei foram usadas nos últimos 60 dias (ou são novas).'
         return ('Senhor, %d lição(ões) que estudei e ninguém usou em 60 dias: %s. Não tirei nenhuma: diga "esquece: …" para a que não serve.'
                 % (len(P), '; '.join('"%s"' % l['texto'][:90] for l in P[:8]) + (' … e mais %d' % (len(P) - 8) if len(P) > 8 else '')))[:900]
+    rpt = RESPOSTA.match(texto or '')
+    if rpt:
+        l = ensina_pronta(robo, rpt.group(1), rpt.group(2))
+        return 'Aprendi, senhor: a "%s" respondo "%s" — direto da memória, sem pensar.' % (l['perguntas'][-1][:80], l['resposta'][:160])
     fa = FATO.match(texto or '')
     if fa:
         import unicodedata
@@ -285,13 +290,17 @@ def pronta(robo, pergunta, minimo=0.6):
     """→ {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     nomes = do_assunto(pergunta); A = [_chave(a) for a in nomes]
     if not A: return None
-    q = _entende(pergunta) | {w for a in nomes for w in palavras(a)}   # o cliente disse "frete": vale como o nome do assunto ("entrega")
+    q0 = _entende(pergunta); nomes_w = {w for f in fichas() if _chave(f['assunto']) in A for n in [f['assunto']] + list(f.get('nomes') or []) for w in palavras(n)}
+    q = q0 | {w for a in nomes for w in palavras(a)}   # o cliente disse "frete": vale como o nome do assunto ("entrega")
     melhor = None
     for l in _valendo(robo):
         if not l.get('resposta') or not l.get('assunto') or _chave(l['assunto']) not in A: continue
         for p in l.get('perguntas') or []:
             w = palavras(p); nota = len(q & w) / len(w) if w else 0
-            if nota >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l)
+            # nos DOIS sentidos: a pergunta de quem fala não pode trazer muito mais que a da lição ("bom dia, onde você tá?" não é só
+            # um "bom dia" — a outra metade ficaria sem resposta): as palavras dele também têm de estar, na maior parte, na da lição
+            cabe = len(q0 & (w | nomes_w)) / len(q0) if q0 else 0
+            if nota >= minimo and cabe >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l)
     if not melhor: return None
     l = melhor[1]; F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []; _usou([l])
     def poe(m):
@@ -353,6 +362,25 @@ def _escolhe(robo, pergunta='', n=6):
     if A: L = [l for l in L if dele(l) or comum(l)]   # achou o assunto: só ele e o que fala da mesma coisa (o pedido à IA vai curto)
     L.sort(key=lambda l: (dele(l), comum(l), l.get('em', '')), reverse=True)
     return L[:n], sum(1 for l in L[:n] if dele(l) or comum(l))
+
+
+RESPOSTA = re.compile(r'^\s*(?:argus[\s,:]+)?resposta\s*[:\-–]\s*([^=]{2,120}?)\s*=\s*(.+)$', re.I | re.S)
+
+
+def ensina_pronta(robo, pergunta, resposta, oficio=None):
+    """O DONO ENSINA A RESPOSTA PRONTA ("Argus, resposta: bom dia = Bom dia, senhor."): a lição dele, já valendo, com a pergunta e a
+    resposta escritas; a mesma resposta ensinada de novo com outra pergunta soma a pergunta. O assunto é o que a pergunta acha — ou a
+    própria pergunta vira o assunto (a ficha nasce com ela)."""
+    pergunta, resposta = pergunta.strip()[:120], resposta.strip()[:400]
+    a = next(iter(do_assunto(pergunta)), None)
+    if not a: a = ficha(pergunta, oficio or robo)['assunto']
+    L = _le('licoes.jsonl')
+    l = next((x for x in L if x.get('de') == 'dono' and x.get('robo') == (oficio or robo) and x.get('resposta') == resposta and _chave(x.get('assunto')) == _chave(a)), None)
+    if not l:
+        l = {'robo': oficio or robo, 'texto': 'Quando disserem "%s", responda: %s' % (pergunta, resposta), 'de': 'dono', 'estado': 'aprovada', 'assunto': a,
+             'perguntas': [], 'resposta': resposta, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; L.append(l)
+    if not any(_chave(p) == _chave(pergunta) for p in l['perguntas']): l['perguntas'].append(pergunta)
+    _grava('licoes.jsonl', L); return l
 
 
 def licoes(robo, pergunta='', n=6, conta=False):

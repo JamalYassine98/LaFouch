@@ -138,4 +138,15 @@ v(vigia.NUVEM_ORDEM.match('Argus, a nuvem está ligada?') is None and vigia.NUVE
 ponte_stella.CONVERSANDO[0] = time.time() + 100; importlib.reload(ponte_stella)
 v(ponte_stella.espera() == 3, 'a ponte que se carrega de novo a cada volta NÃO esquece que está conversando (a espera fica 3 s, não 15)')
 v('ponte_stella' not in vigia.quem_sou().split('disco')[-1] or 'Todo o meu código' in vigia.quem_sou(), 'a ponte recarregada não é mais denunciada como velha')
+# A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59): o dono ensina a resposta pronta; a conversa pergunta à memória antes de pensar
+A.PASTA = tempfile.mkdtemp(); CXm = os.path.dirname(A.PASTA) if False else tempfile.mkdtemp(); A2 = vigia._aprende(CXm)
+r = A2.comando('argus', 'Argus, resposta: bom dia = Bom dia, senhor.')
+v(r.startswith('Aprendi') and A2.pronta('argus', 'Bom dia Argus')['resposta'] == 'Bom dia, senhor.', '"Argus, resposta: bom dia = Bom dia, senhor." — o dono ensina a resposta pronta')
+A2.comando('argus', 'resposta: bom diaa = Bom dia, senhor.'); A2.comando('argus', 'resposta: buen dia = Bom dia, senhor.')
+v(sum(1 for l in A2._le('licoes.jsonl') if l.get('resposta') == 'Bom dia, senhor.') >= 1 and A2.pronta('argus', 'buen dia argus'), 'outra pergunta para a mesma resposta soma (não duplica a lição do mesmo assunto)')
+v(A2.pronta('argus', 'Bom dia Argus, onde você tá?') is None, '"bom dia, onde você tá?" NÃO é só um bom-dia: a memória não responde pela metade (vai pensar)')
+F = []; R = vigia.atende('Bom dia Argus', '2026-12-10T13:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: 1 / 0)   # como a ponte do chat: com o cérebro dela passado
+v(F == ['Bom dia, senhor.'] and R.get('degrau') == 'Memória', 'na conversa: o bom-dia sai da MEMÓRIA, sem cérebro nenhum (degrau "Memória")')
+chamou = []; F = []; vigia.atende('Argus, quanto vendi hoje?', '2026-12-10T13:00:01Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: (chamou.append(1), {'texto': 'Não sei ainda, senhor.', 'degrau': 'Groq'})[1])
+v(chamou == [1], 'o que a memória não sabe continua indo ao cérebro')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
