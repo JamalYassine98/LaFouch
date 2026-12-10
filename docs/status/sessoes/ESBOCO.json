@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "tirar a tarefa morta 'subir-mesa' do robô stella-argus.yml (o dono: 'tira se tiver certeza')",
- "arquivos": [
-  ".github/workflows/stella-argus.yml"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796906335.8119233,
+   "r": "tirada a tarefa morta 'subir-mesa' do stella-argus.yml (backup no ramo backup-2026-12-10-antes-tirar-subir-mesa)"
+  },
   {
    "t": 1796905848.7424746,
    "r": "um Argus só parte 2: a nuvem nasce do main; o PC pergunta pelo código novo a cada 30 s"
@@ -40,10 +42,6 @@
   {
    "t": 1796901279.771403,
    "r": "regras da casa: o cérebro aceita o caderno 'assuntos'; casa_vivo 65/65; publicado só no lafouch-stella"
-  },
-  {
-   "t": 1796901121.2936292,
-   "r": "conhecimento organizado parte 1: ficha do assunto + busca por assunto; prova_aprende 28/28; falta a casa aceitar o caderno 'assuntos'"
   }
  ],
  "leu": 1796906305.8264945,
