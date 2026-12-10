@@ -1,0 +1,15 @@
+{
+ "id": "app-1210-091513-085",
+ "papel": "APP",
+ "quem": "ARGUS",
+ "commit": "2a56ce49fc296e9887dd9d3ec63e9635f147e5ad",
+ "ramo": "pc/app/app-1210-091513-085",
+ "pedido_em": "2026-12-10 09:15:13",
+ "comeco": "2026-12-10 09:15:57",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 41.24,
+ "gasto_hoje_usd": 0.0
+}
