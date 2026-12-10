@@ -309,7 +309,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'caminho': ['a memória respondeu (resposta pronta), sem pensar']}
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
-        try: r = (pensa or pensa_argus)(texto, tl, tx, h + [{'de': 'dono', 'texto': texto, 'em': em}])
+        dito = ap.por_extenso(texto) if ap else texto   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
+        try: r = (pensa or pensa_argus)(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         rp.update(r or {})
         if not rp.get('texto'):   # A FALHA DIZ O MOTIVO (dono 09/12): o caminho da escada (quem foi pulado, quem estourou o prazo, quem respondeu ilegível) vai ao registro

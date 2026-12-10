@@ -55,6 +55,16 @@ def _lista(t):
 def palavras(t): return set(_lista(t))
 
 
+def por_extenso(t):
+    """a frase de quem fala, com as abreviações escritas por inteiro e o resto como veio ("Kd vc?" → "cade voce?"): é assim que ela vai ao
+    CÉREBRO — a memória já entendia o "kd"; o cérebro lia "Kd você?" como um "como vai" (10/12 11:14). O que fica guardado é o original."""
+    import unicodedata
+    def um(m):
+        w = m.group(0); k = ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(c) != 'Mn')
+        return _ABREV.get(k, w)
+    return re.sub(r'[^\W_]+', um, t or '')
+
+
 def _perto(a, b):
     """a e b diferem em UMA letra (trocada, a mais, a menos) ou em duas vizinhas invertidas: "entrga", "entregga", "entrgea" = "entrega" """
     if a == b or abs(len(a) - len(b)) > 1: return False

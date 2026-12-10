@@ -172,4 +172,8 @@ v(F == ['Tudo certo, senhor.'], 'na conversa de verdade a fala do cérebro chega
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'robos', 'argus', 'motor')); import pede_stella
 fch = pede_stella._ficha('cade você?')
 v('ONDE VOCÊ ESTÁ AGORA' in fch and 'Estou no PC' in fch, 'toda pergunta ao cérebro leva ONDE ELE ESTÁ como fato deste instante (não chuta mais "na nuvem")')
+# O CÉREBRO TAMBÉM RECEBE A FRASE POR EXTENSO (10/12 11:14: "Kd você?" → "Bem, senhor. De vigia, como sempre.")
+v(A.por_extenso('Kd você?') == 'cade você?' and A.por_extenso('Vc ta no pc ou na nuvem?') == 'voce esta no pc ou na nuvem?' and A.por_extenso('Abre a tela de Despesas') == 'Abre a tela de Despesas', 'por extenso: só a abreviação muda; o resto da frase vai como veio')
+viu = []; F = []; vigia.atende('Argus, kd vc hj?', '2026-12-10T14:20:00Z', [], F.append, tempfile.mkdtemp(), lambda t: None, pensa=lambda m, *a: (viu.append(m), {'texto': 'ok', 'degrau': 'Groq'})[1])
+v(viu == ['Argus, cade voce hoje?'], 'o cérebro recebe "cade voce hoje?" quando o dono escreve "kd vc hj?"')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
