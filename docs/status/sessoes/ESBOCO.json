@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o assunto mudou: a lição se aposenta e o assunto volta ao estudo",
+ "arquivos": [
+  "work/stella/cerebro/estudo.py",
+  "work/stella/cerebro/aprende.py",
+  "work/stella/provas/prova_estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1796898182.073329,
@@ -44,7 +48,7 @@
    "r": "escada inteligente feita por dentro (9b1f20bac): rota de menor gasto, consulta só nos de baixo, subir sem recomeçar, conta por pergunta; prova 15/15; falta a prova no PC"
   }
  ],
- "leu": 1796898081.5857744,
+ "leu": 1796898502.0844674,
  "bateria": {
   "C": 381637,
   "B": 95305,
