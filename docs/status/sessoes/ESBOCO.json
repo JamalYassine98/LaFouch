@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o saber escrito passa para a memória: o cérebro lê as páginas de regras (os livros) uma vez e guarda como lições do ofício; lição sem relação com a pergunta só entra se for do dono",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/conhecimentos/gera.py",
+  "work/stella/provas/prova_aprende.py",
+  "work/stella/provas/prova_ciclo.py"
+ ],
  "ultimas": [
   {
    "t": 1796915384.443936,
@@ -44,7 +50,7 @@
    "r": "limpeza passo 2 (começo): o caderno BASE com a função única; lições coladas por pergunta 3,2 → 1,3 nos 57 pedidos reais"
   }
  ],
- "leu": 1796915268.439833,
+ "leu": 1796915781.2430308,
  "bateria": {
   "C": 381637,
   "B": 95305,

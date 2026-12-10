@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o saber escrito passa para a memória: o cérebro lê as páginas de regras (os livros) uma vez e guarda como lições do ofício; lição sem relação com a pergunta só entra se for do dono | work/stella/cerebro/aprende.py, work/stella/cerebro/ciclo.py, work/stella/conhecimentos/gera.py, work/stella/provas/prova_aprende.py, work/stella/provas/prova_ciclo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
