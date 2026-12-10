@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a falha do cérebro no chat diz o motivo no ponte.log (a ponte não passava o registro à conversa) | work/stella/central/ponte_stella.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -320,6 +319,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 08:39 — ESBOCO: ponte: o motivo do 'não consegui pensar' no chat passa a ficar no ponte.log
 - 10/12 08:26 — ESBOCO: conhecimento organizado parte 3: contador de uso; prova_aprende 44/44
 - 10/12 08:24 — ESBOCO: conhecimento organizado parte 2: fatos da loja na ficha + resposta pronta; prova_aprende 38/38
 - 10/12 08:14 — ESBOCO: regras da casa: o cérebro aceita o caderno 'assuntos'; casa_vivo 65/65; publicado só no lafouch-stella
@@ -329,7 +329,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 06:58 — ESBOCO: memória sem teto: guarda.py em páginas (sai o corte de 1.500 linhas); prova_cerebro_nuvem 19/19; recado à NUVEM para as regras aceitarem as páginas
 - 08/12 19:38 — ESBOCO: v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando
 - 08/12 16:32 — ESBOCO: Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono.
-- 08/12 16:21 — ESBOCO: Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele).
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

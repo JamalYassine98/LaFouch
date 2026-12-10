@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a falha do cérebro no chat diz o motivo no ponte.log (a ponte não passava o registro à conversa)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796902785.3730142,
+   "r": "ponte: o motivo do 'não consegui pensar' no chat passa a ficar no ponte.log"
+  },
   {
    "t": 1796901982.6046755,
    "r": "conhecimento organizado parte 3: contador de uso; prova_aprende 44/44"
@@ -40,10 +42,6 @@
   {
    "t": 1796758334.4241643,
    "r": "Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono."
-  },
-  {
-   "t": 1796757688.4921923,
-   "r": "Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele)."
   }
  ],
  "leu": 1796902576.0844758,
