@@ -64,9 +64,9 @@ def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de='', assunto=
 
 
 def assuntos():
-    """os nomes de assunto que a Stella tem (na fila do estudo e nas lições)"""
+    """os nomes de assunto que a Stella tem (as fichas, a fila do estudo e as lições)"""
     import aprende
-    return sorted({x['assunto'] for x in le() + aprende._le('licoes.jsonl') if isinstance(x, dict) and x.get('assunto')})
+    return sorted({x['assunto'] for x in aprende.fichas() + le() + aprende._le('licoes.jsonl') if isinstance(x, dict) and x.get('assunto')})
 
 
 def mudou(assunto, nota=''):
@@ -335,7 +335,7 @@ def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
 
 
-AREAS = ('argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet', 'app', 'site', 'nuvem', 'pc', 'esboco')   # os robôs e os olhos (a área de cada lição)
+AREAS = ('argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet', 'app', 'site', 'nuvem', 'pc', 'esboco', 'todos')   # os robôs, os olhos e o saber de todos (o ofício de cada lição)
 JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TUDO o que a velha tinha de certo e com o novo; tire só o que a fonte '
          'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
 

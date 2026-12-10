@@ -167,12 +167,49 @@ def decide(robo, texto):
     L.remove(l); _grava('licoes.jsonl', L); return 'Recusada, senhor. Não vale.'
 
 
+# ── parte 4 · OS TRÊS ANDARES DO CONHECIMENTO (aprovado pelo dono 10/12 08:07): OFÍCIO (de quem é; 'todos' = saber comum, como óculos e
+# lentes) → ASSUNTO (o nome da coisa, com a FICHA) → LIÇÃO. A ficha do assunto (assuntos.jsonl): {assunto, oficio, nomes (os outros nomes
+# que o cliente usa: frete = entrega = envio), muda (a coisa muda ou é fixa), fonte}. A busca acha primeiro o ASSUNTO — pelo nome ou por
+# um dos outros nomes, sem IA — e só depois escolhe entre as lições dele: a lição certa não se perde entre milhares.
+TODOS = 'todos'
+
+
+def _chave(nome): return ' '.join(sorted(palavras(nome)))   # o mesmo assunto, escrito de qualquer jeito ("Formato de Rosto" = "formato do rosto")
+
+
+def fichas(): return [a for a in _le('assuntos.jsonl') if isinstance(a, dict) and a.get('assunto')]
+
+
+def ficha(nome, oficio=TODOS, nomes=(), muda=False, fonte=''):
+    """a FICHA do assunto: cria, ou completa a que já existe (o mesmo assunto não entra duas vezes; os outros nomes se somam)."""
+    if not _chave(nome): raise ValueError('o assunto precisa de um nome')
+    A = fichas(); f = next((a for a in A if _chave(a['assunto']) == _chave(nome)), None)
+    if not f: f = {'assunto': nome.strip()[:60], 'nomes': [], 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
+    f['oficio'], f['muda'], f['fonte'] = oficio, bool(muda), (fonte or f.get('fonte', ''))[:300]
+    f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + list(nomes) if _chave(n) and _chave(n) != _chave(nome)})
+    _grava('assuntos.jsonl', A); return f
+
+
+def do_assunto(pergunta):
+    """os assuntos de que a pergunta fala: o nome da ficha, ou um dos outros nomes, está INTEIRO na pergunta. O que casa mais palavras
+    vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação')."""
+    q = palavras(pergunta); achou = []
+    for a in fichas():
+        m = max((len(p) for p in (palavras(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if p and p <= q), default=0)
+        if m: achou.append((m, a['assunto']))
+    return [n for _, n in sorted(achou, key=lambda x: -x[0])]
+
+
 def licoes(robo, pergunta='', n=6):
-    """as lições valendo (aprovadas pelo dono ou provadas pelo app): as n que mais têm a ver com a mensagem; sem palavra em comum, as
-    mais novas (uma lição do dono vale sempre um pouco)."""
-    L = [l for l in _le('licoes.jsonl') if (l.get('robo') == robo or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]   # a área dela, ou a que ela TOCA (08/12: as áreas não se misturam)
-    q = palavras(pergunta)
-    L.sort(key=lambda l: (len(q & palavras(l.get('texto'))), l.get('em', '')), reverse=True)
+    """as lições valendo (aprovadas pelo dono ou provadas) do ofício do robô, das que o TOCAM e do saber de todos: primeiro as do
+    ASSUNTO de que a pergunta fala, depois as que têm palavra em comum. Sem assunto achado: as que mais têm a ver e, sem palavra em
+    comum, as mais novas (uma lição do dono vale sempre um pouco)."""
+    L = [l for l in _le('licoes.jsonl') if (l.get('robo') in (robo, TODOS) or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]   # a área dela, a que ela TOCA (08/12: as áreas não se misturam) ou o saber de todos
+    q = palavras(pergunta); A = [_chave(a) for a in do_assunto(pergunta)]
+    dele = lambda l: bool(l.get('assunto')) and _chave(l['assunto']) in A
+    comum = lambda l: len(q & palavras(l.get('texto')))
+    if A: L = [l for l in L if dele(l) or comum(l)]   # achou o assunto: só ele e o que fala da mesma coisa (o pedido à IA vai curto)
+    L.sort(key=lambda l: (dele(l), comum(l), l.get('em', '')), reverse=True)
     return '\n'.join('- ' + l['texto'] for l in L[:n])
 
 
