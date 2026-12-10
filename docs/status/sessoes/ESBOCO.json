@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "voz: o veredito do dono nas dez frases do estúdio",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796923430.2724357,
@@ -44,7 +46,7 @@
    "r": "a busca do estudo consertada (frase do caso, saber por linha e com lugar garantido, trecho inteiro); prova_estudo 58/58 — falta: currículo na fila e o 1º livro do professor"
   }
  ],
- "leu": 1796923134.2490642,
+ "leu": 1796923762.661789,
  "bateria": {
   "C": 381637,
   "B": 95305,
