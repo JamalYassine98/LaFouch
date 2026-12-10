@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto: o APK 684 saiu com assinatura nova (conflito ao instalar) — forçar a chave fixa e travar",
+ "arquivos": [
+  ".github/workflows/build-apk.yml"
+ ],
  "ultimas": [
   {
    "t": 1796934350.4875865,
@@ -44,7 +46,7 @@
    "r": "voz: veredito do dono nas dez frases do estúdio — a mesma voz, mais humano que robô; às vezes dificuldade no S e no R (próxima matéria da escola: pronúncia)"
   }
  ],
- "leu": 1796934329.7282662,
+ "leu": 1796935354.3017752,
  "bateria": {
   "C": 381637,
   "B": 95305,
