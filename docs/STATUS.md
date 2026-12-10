@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o Argus não inventa onde está nem diz 'Conferido' sem conferência: o corpo vai como fato em toda pergunta e a regra da ficha é cumprida pelo código | work/stella/robos/argus/motor/pede_stella.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -324,6 +323,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 11:12 — ESBOCO: Argus: corpo como fato em toda pergunta; 'Conferido' fora da conversa; prova_aprende 82/82
 - 10/12 11:05 — ESBOCO: guardado o APROVADO do plano dos seis robôs (lista viva, caderno da Stella, Fila stella-seis-robos)
 - 10/12 10:22 — ESBOCO: limpeza passo 3: consulta viva num mecanismo só; 'onde_estou' é consulta
 - 10/12 10:20 — ESBOCO: limpeza passo 2 (começo): o caderno BASE com a função única; lições coladas por pergunta 3,2 → 1,3 nos 57 pedidos reais
@@ -333,7 +333,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 09:38 — ESBOCO: tirada a tarefa morta 'subir-mesa' do stella-argus.yml (backup no ramo backup-2026-12-10-antes-tirar-subir-mesa)
 - 10/12 09:30 — ESBOCO: um Argus só parte 2: a nuvem nasce do main; o PC pergunta pelo código novo a cada 30 s
 - 10/12 09:26 — ESBOCO: um Argus só parte 3 (começo): 'vai para a nuvem' + espera da fila; prova_aprende 59/59
-- 10/12 09:06 — ESBOCO: entender o cliente passo 1: abreviações + erro de digitação; prova_aprende 53/53
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o Argus não inventa onde está nem diz 'Conferido' sem conferência: o corpo vai como fato em toda pergunta e a regra da ficha é cumprida pelo código",
- "arquivos": [
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796911939.2238247,
+   "r": "Argus: corpo como fato em toda pergunta; 'Conferido' fora da conversa; prova_aprende 82/82"
+  },
   {
    "t": 1796911549.9485292,
    "r": "guardado o APROVADO do plano dos seis robôs (lista viva, caderno da Stella, Fila stella-seis-robos)"
@@ -42,10 +42,6 @@
   {
    "t": 1796905602.7034032,
    "r": "um Argus só parte 3 (começo): 'vai para a nuvem' + espera da fila; prova_aprende 59/59"
-  },
-  {
-   "t": 1796904405.858875,
-   "r": "entender o cliente passo 1: abreviações + erro de digitação; prova_aprende 53/53"
   }
  ],
  "leu": 1796911868.4965622,
