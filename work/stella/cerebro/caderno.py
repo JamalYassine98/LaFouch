@@ -84,7 +84,8 @@ def anota(robo, linha, dono, frase, stella=None, foto=None, assunto=''):
     return L
 
 
-def _palavras(t): return {w for w in re.findall(r'[\wáéíóúâêôãõç]+', (t or '').lower()) if len(w) > 2}
+def _palavras(t):   # UMA função só de limpar a frase, a do Conhecimento (limpeza 10/12: havia dez, cada uma com a sua lista de palavras vazias): sem acento,
+    import aprende; return aprende.palavras(t)   # sem plural, abreviação por extenso (tá, kd, vc), sem as palavras vazias
 
 
 def exemplos(robo, linha, k=3):

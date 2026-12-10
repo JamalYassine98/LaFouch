@@ -212,7 +212,6 @@ NAO_SEI = ('não sei', 'nao sei', 'não possuo', 'nao possuo', 'não tenho dados
            'nao tenho certeza', 'no estoy seguro', 'no sé')   # (g) a dúvida dita ao dono também vira estudo
 
 
-def _norma(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 
 
 def lista(fila, casos=None):
@@ -231,7 +230,7 @@ def lista(fila, casos=None):
             entra(c, 'ruim', 'O dono pediu "%s" e eu respondi "%s"; ele disse: "%s". O que ele queria e como eu devia ter respondido?'
                   % (pedido[:160], resp[:160], c.get('porque', '')[:120]), 'dificil', 1)
         ant = next((x for x in reversed(C[:i]) if x.get('robo') == c.get('robo')), None)
-        if ant and resp and _norma(ant.get('resposta')) == _norma(resp):
+        if ant and resp and _normal(ant.get('resposta')) == _normal(resp):
             entra(c, 'repetiu', 'Respondi a mesma coisa duas vezes ("%s") — primeiro a "%s", depois a "%s". Por que o dono repetiu e o que eu não entendi?'
                   % (resp[:140], ant.get('pedido', '')[:120], pedido[:120]), 'dificil', 1)
         for f in (c.get('estudar') or [])[:3]:   # PENSAR E CONFERIR = EXERCÍCIO (07/12): o fato que a conferência estranhou → o ESTUDO QUIETO
