@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto: a voz não sai — o motor de voz perde a saída quando o plantão religa (Errno 22)",
- "arquivos": [
-  "work/stella/ferramentas/voz/motor.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796942317.1042109,
+   "r": "a voz voltou: o motor de voz escreve o próprio registro (antes, Errno 22 em toda fala desde as 17:26, quando o plantão religou); provado no PC: motor novo, 'Buenos días, señor.' FALA PRONTA"
+  },
   {
    "t": 1796935852.3306985,
    "r": "APK 685 do Teste com a chave fixa (SHA1 D4:73…62:E9, conferida no arquivo) + trava da assinatura na construção; o 684 tinha saído com chave nova (conflito ao instalar)"
@@ -40,10 +42,6 @@
   {
    "t": 1796926246.4466834,
    "r": "argus-fala APROVADO e guardado (mapa, lista viva, Fila, recado à APP); microfone: causa provável achada (o app Android não tem o reconhecimento de fala do navegador nem a permissão do microfone) — falta o esboço do conserto"
-  },
-  {
-   "t": 1796925730.731818,
-   "r": "esboço argus-fala (o Argus fala no laboratório, banco de falas): pronto — esperando o dono"
   }
  ],
  "leu": 1796942176.587281,

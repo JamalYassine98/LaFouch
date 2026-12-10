@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | conserto: a voz não sai — o motor de voz perde a saída quando o plantão religa (Errno 22) | work/stella/ferramentas/voz/motor.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -326,6 +325,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 19:38 — ESBOCO: a voz voltou: o motor de voz escreve o próprio registro (antes, Errno 22 em toda fala desde as 17:26, quando o plantão religou); provado no PC: motor novo, 'Buenos días, señor.' FALA PRONTA
 - 10/12 17:50 — ESBOCO: APK 685 do Teste com a chave fixa (SHA1 D4:73…62:E9, conferida no arquivo) + trava da assinatura na construção; o 684 tinha saído com chave nova (conflito ao instalar)
 - 10/12 17:25 — ESBOCO: conserto no main: a língua da fala = a da resposta inteira (entra na etiqueta); prova 25/25
 - 10/12 17:16 — ESBOCO: a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz
@@ -335,7 +335,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 16:13 — ESBOCO: banco de falas por frase: cérebro no main + app v684 mandado publicar no Teste (simulação 21/21 e 8/8); demora do pensar: achado — quase toda resposta sai pelo Haiku (o degrau PC ficou doente desde que a voz começou a usar a placa, 15:41)
 - 10/12 15:42 — ESBOCO: v682 (microfone não fecha mais o app; ouvido do Android no APK novo — o APK FALHOU no teste 'modo loja atualização', sem compilar) · v683 (o Argus fala: tela + banco de falas; cérebro no main 1506c2e22) — falta ouvir no celular do dono
 - 10/12 15:10 — ESBOCO: argus-fala APROVADO e guardado (mapa, lista viva, Fila, recado à APP); microfone: causa provável achada (o app Android não tem o reconhecimento de fala do navegador nem a permissão do microfone) — falta o esboço do conserto
-- 10/12 15:02 — ESBOCO: esboço argus-fala (o Argus fala no laboratório, banco de falas): pronto — esperando o dono
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
