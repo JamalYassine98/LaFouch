@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | um Argus só, parte 3 (começo): 'Argus, vai para a nuvem' — o PC sai da conversa por um prazo; e a espera de 15 s da fila (CONVERSANDO zerado a cada volta) | work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

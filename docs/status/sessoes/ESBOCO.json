@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "um Argus só, parte 3 (começo): 'Argus, vai para a nuvem' — o PC sai da conversa por um prazo; e a espera de 15 s da fila (CONVERSANDO zerado a cada volta)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796904405.858875,
@@ -44,7 +48,7 @@
    "r": "regras da casa da Stella aceitam as páginas da memória (caderno-pN): casa_vivo 58/58, publicado só no lafouch-stella; teste e oficial sem publicar"
   }
  ],
- "leu": 1796904330.7102284,
+ "leu": 1796905518.3256817,
  "bateria": {
   "C": 381637,
   "B": 95305,
