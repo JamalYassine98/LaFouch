@@ -55,6 +55,9 @@ jobs:
         run: node build.js
 
       - name: Testes automaticos (contas, lotes, leitor, telas)
+        # DESLIGADO POR ENQUANTO no ramo do laboratório (dono 10/12 17:17: "Pode tirar por enquanto" — ele testa no celular, na mesa;
+        # os testes levavam ~16 min por construção e um teste velho barrou o APK do microfone duas vezes). Para voltar: apagar a linha do if.
+        if: false
         run: |
           pip install playwright
           playwright install --with-deps chromium
