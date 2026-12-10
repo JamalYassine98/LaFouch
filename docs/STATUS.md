@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a cópia estragada do PC (zeros) derrubava o pensar: a cópia que não se lê não é cópia, a nuvem a refaz | work/stella/cerebro/guarda.py, work/stella/provas/prova_cerebro_nuvem.py, work/stella/central/vigia.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a cópia estragada do PC (zeros) derrubava o pensar: a cópia que não se lê não é cópia, a nuvem a refaz",
+ "arquivos": [
+  "work/stella/cerebro/guarda.py",
+  "work/stella/provas/prova_cerebro_nuvem.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1796903561.7890341,
@@ -44,7 +48,7 @@
    "r": "v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando"
   }
  ],
- "leu": 1796903490.3817282,
+ "leu": 1796904000.7626963,
  "bateria": {
   "C": 381637,
   "B": 95305,
