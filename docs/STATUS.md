@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | tirar a lição de teste da Memória do Argus (dono 16:21 'pode tirar') | work/stella/memoria/tira_licao.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

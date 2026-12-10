@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar a lição de teste da Memória do Argus (dono 16:21 'pode tirar')",
+ "arquivos": [
+  "work/stella/memoria/tira_licao.py"
+ ],
  "ultimas": [
   {
    "t": 1796929980.204199,
@@ -44,7 +46,7 @@
    "r": "voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)"
   }
  ],
- "leu": 1796929647.4188085,
+ "leu": 1796930510.1359017,
  "bateria": {
   "C": 381637,
   "B": 95305,
