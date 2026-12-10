@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "um Argus só, parte 2: o mesmo nascimento — a nuvem nasce do main; o PC sabe do código novo em ~30 s",
+ "arquivos": [
+  "work/stella/central/nuvem/mesa.py",
+  "work/stella/central/nuvem/Dockerfile",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1796905602.7034032,
@@ -44,7 +48,7 @@
    "r": "estudo: o assunto mudou — lições do assunto aposentadas e só ele volta à fila (\"Argus, mudou: …\"); prova_estudo 53/53"
   }
  ],
- "leu": 1796905518.3256817,
+ "leu": 1796905734.0467508,
  "bateria": {
   "C": 381637,
   "B": 95305,

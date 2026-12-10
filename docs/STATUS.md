@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | um Argus só, parte 2: o mesmo nascimento — a nuvem nasce do main; o PC sabe do código novo em ~30 s | work/stella/central/nuvem/mesa.py, work/stella/central/nuvem/Dockerfile, work/stella/central/plantao.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
