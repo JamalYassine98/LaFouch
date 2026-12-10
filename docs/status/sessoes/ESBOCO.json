@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o Argus fala no laboratório (banco de falas)",
+ "arquivos": [
+  "work/esbocos/argus-fala"
+ ],
  "ultimas": [
   {
    "t": 1796923769.002146,
@@ -44,7 +46,7 @@
    "r": "os livros passam para a memória (aprende.le_livros no ciclo; 7 páginas com ofício = 41 lições); prova_aprende 114/114 — falta ver o ciclo do PC gravar de verdade; as páginas não foram cortadas"
   }
  ],
- "leu": 1796923762.661789,
+ "leu": 1796925336.3778777,
  "bateria": {
   "C": 381637,
   "B": 95305,
