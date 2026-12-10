@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o Argus não inventa onde está nem diz 'Conferido' sem conferência: o corpo vai como fato em toda pergunta e a regra da ficha é cumprida pelo código | work/stella/robos/argus/motor/pede_stella.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

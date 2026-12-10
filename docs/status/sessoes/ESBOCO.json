@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Argus não inventa onde está nem diz 'Conferido' sem conferência: o corpo vai como fato em toda pergunta e a regra da ficha é cumprida pelo código",
+ "arquivos": [
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796911549.9485292,
@@ -44,7 +48,7 @@
    "r": "entender o cliente passo 1: abreviações + erro de digitação; prova_aprende 53/53"
   }
  ],
- "leu": 1796911513.1204078,
+ "leu": 1796911868.4965622,
  "bateria": {
   "C": 381637,
   "B": 95305,
