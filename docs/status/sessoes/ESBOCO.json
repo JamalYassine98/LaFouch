@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796901279.771403,
+   "r": "regras da casa: o cérebro aceita o caderno 'assuntos'; casa_vivo 65/65; publicado só no lafouch-stella"
+  },
+  {
    "t": 1796901121.2936292,
    "r": "conhecimento organizado parte 1: ficha do assunto + busca por assunto; prova_aprende 28/28; falta a casa aceitar o caderno 'assuntos'"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1796756897.5714753,
    "r": "Garantia do plano→créditos (996630aab): o limite vem do próprio Claude Code (rate_limit_event) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC 19:05: esboco-1208-190536 pelo plano, semana 87%. Próximo: a corrente de publicação no Teste (APP-PC → OK de outro olho → plantão publica) para testar o chat único no celular do dono."
-  },
-  {
-   "t": 1796756253.9924386,
-   "r": "Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado)."
   }
  ],
  "leu": 1796901229.2339973,
