@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | limpeza passo 1: tirar do caderno.py só o que é morto de verdade (_escolhe e a 1ª _palavras, apagada pela 2ª) | work/stella/cerebro/caderno.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -323,6 +322,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 10:16 — ESBOCO: limpeza passo 1: caderno.py sem o morto de verdade (130→121 linhas, a base responde igual); o livro dos vereditos fica (regra 12d) até o dono decidir
 - 10/12 10:07 — ESBOCO: a memória responde por pedaços + resposta viva; as 11 frases do dono na prova (prova_aprende 78/78)
 - 10/12 10:01 — ESBOCO: a memória responde primeiro (resposta pronta antes do cérebro) + 'resposta: pergunta = resposta'; prova_aprende 64/64
 - 10/12 09:38 — ESBOCO: tirada a tarefa morta 'subir-mesa' do stella-argus.yml (backup no ramo backup-2026-12-10-antes-tirar-subir-mesa)
@@ -332,7 +332,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 09:00 — ESBOCO: achada a causa do 'não consegui pensar' do PC (cópias de zeros) e consertada no guarda.py; prova_cerebro_nuvem 23/23
 - 10/12 08:52 — ESBOCO: um Argus só parte 1: o corpo diz quem é; prova_aprende 48/48
 - 10/12 08:39 — ESBOCO: ponte: o motivo do 'não consegui pensar' no chat passa a ficar no ponte.log
-- 10/12 08:26 — ESBOCO: conhecimento organizado parte 3: contador de uso; prova_aprende 44/44
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
