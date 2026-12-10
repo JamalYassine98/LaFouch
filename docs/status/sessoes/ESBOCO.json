@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "os dois ouvidos (dono 20:00 'gostei'): ler como o ouvido está guardado hoje e medir no PC (língua em frase curta, tempo)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/medir/ouvido_gente.py"
+ ],
  "ultimas": [
   {
    "t": 1796943171.0786095,
@@ -44,7 +46,7 @@
    "r": "v682 (microfone não fecha mais o app; ouvido do Android no APK novo — o APK FALHOU no teste 'modo loja atualização', sem compilar) · v683 (o Argus fala: tela + banco de falas; cérebro no main 1506c2e22) — falta ouvir no celular do dono"
   }
  ],
- "leu": 1796943053.0637882,
+ "leu": 1796943624.5535738,
  "bateria": {
   "C": 381637,
   "B": 95305,
