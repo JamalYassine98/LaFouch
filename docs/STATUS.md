@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a memória responde por PEDAÇOS (as 11 frases do dono): cumprimento + pergunta = duas respostas juntadas; a resposta viva | work/stella/cerebro/aprende.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
