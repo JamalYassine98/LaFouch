@@ -469,3 +469,25 @@ rodado no PC. (2) No espanhol do livro quase ninguém EXCLAMA de verdade: 20 de 
 letra consertada e os pedaços do gabarito refeitos a partir da frase. (4) estuda_gabarito não cai mais por um clipe que não está na máquina.
 - O PORTUGUÊS DE NOVO, com os 25 pedaços consertados (13:14): o gabarito passou de 95 para 119 pedaços medidos; hoje 76% (90 de 119) ·
   a mesma frase 25 de 29 (86%); com o livro: 8 melhores 77% · 50 → 74% · 150 → 70% · todos 69%. A mesma lição: o livro em volume piora.
+
+## ENTONAÇÃO · OS PROFESSORES DE FORA — o 1º lote de teste (ElevenLabs; dono 10/12 13:13–13:20: "Concordo, vou te passar a chave" · "Sim",
+## teto 8.000 créditos; gasto 4.573). medir/estudo_professores.py na placa do PC, 13:25–13:28. A chave só na conversa (restrita a gerar
+## fala e ler vozes/usuário/modelos); nada dela no projeto.
+O lote: 15 frases curtas de loja por língua × 3 jeitos (afirma · pergunta · exclama) × 4 vozes × 2 modelos = 720 áudios, em
+<escola>/professores-eleven/ (indice.json). Vozes — espanhol: Cristhian, Rafael Alejandro e Nico (os três PARAGUAIOS da biblioteca,
+clones profissionais; não há mulher paraguaia) + Norah (latina); português: Gabriel Neutro, Diego (locutor), Raquel, Roberta.
+A PROVA É A DE SEMPRE, DE GENTE (o gabarito); o lote só entra no estudo:
+| o que ela estudou além do gabarito | es: pedaço · a mesma frase | pt: pedaço · a mesma frase |
+|---|---|---|
+| 0 · só o gabarito (hoje) | 73% · 44 de 55 (80%) | 76% · 25 de 29 (86%) |
+| + o lote do modelo antigo (multilingual v2) | 69% · 80% | 70% · 86% |
+| + o lote do modelo novo (v4) | **79%** (144 de 183) · 46 de 55 (84%) | 77% · 26 de 29 (90%) |
+| + os dois modelos | 77% · 84% | 73% · 90% |
+| + só os áudios que o ouvido de hoje reconhece como o tipo pedido | **79%** · 84% | **82%** (97 de 119) · 86% |
+O OUVIDO DE HOJE ouvindo o lote (soa como o tipo pedido?): v2 — es 65%, pt 52% (quase não exclama: es 12 de 58); v4 — es 75%, pt 65%.
+Lições: (1) é a PRIMEIRA prática que sobe a nota do pedaço sozinho (o livro inteiro baixava): professor que fala com intenção ensina,
+leitor não. (2) O modelo importa mais que a voz: o v4 ensina, o v2 atrapalha — o lote seguinte é só v4. (3) Filtrar pelo ouvido de
+hoje (só o que "fez" a entonação) dá o melhor resultado nas duas línguas — a régua escolhe os professores, como já escolhia no livro.
+(4) CUIDADO: a prova é pequena (183 e 119 pedaços; +11 e +7 acertos) e o lote também (15 frases) — é sinal, não certeza; a nota por
+voz isolada (Raquel v4 81%) não se usa para escolher (seria escolher pelo acaso). Próximo: lote maior só v4 + os DOIS ouvidos (o Whisper
+deu 80% sozinho em 08/12) na mesma prova.
