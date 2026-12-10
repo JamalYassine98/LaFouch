@@ -405,9 +405,18 @@ def etiqueta(robo, frase):
     return hashlib.sha1(('%s|%d|%s' % (robo, v, f.lower())).encode('utf-8')).hexdigest()
 
 
+_ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí'.split())
+_PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())
+
+
 def lingua_da(frase):
-    """em que língua o estúdio fala esta frase: o robô responde ao dono em português; espanhol só quando a frase tem a escrita dele"""
-    return 'es' if re.search('[¿¡ñ]', frase) else 'pt'
+    """em que língua o estúdio fala esta frase — pelas PALAVRAS dela (10/12 16:19: "Preséntemela cuando quiera." foi ao estúdio como
+    português, porque eu decidia só pela escrita ¿ ¡ ñ). Conta as palavras que só o espanhol tem contra as que só o português tem;
+    a escrita própria de cada um também conta. Empate = português (a língua em que o dono mais fala com os robôs)."""
+    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f))
+    es = len(P & (_ES - _PT)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
+    pt = len(P & (_PT - _ES)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
+    return 'es' if es > pt else 'pt'
 
 
 def banco_le(CX):

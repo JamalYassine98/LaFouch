@@ -153,6 +153,7 @@ def voz_python():
     return sys.executable
 
 
+FALA_PRAZO = 180   # segundos: o teto de UMA frase do chat no motor de voz (o normal medido é 10–48 s); além disso = travou
 MOTORES = {}   # nome -> processo do motor quente (ferramentas/voz/motor.py) que ESTE plantão ligou
 
 
@@ -255,12 +256,25 @@ def faz_voz(p, pid, saida):
         if m:
             sai = os.path.join(m, 'sai', pid + '.json')
             json.dump({'pedido': cam(ped), 'saida': cam(saida)}, open(os.path.join(m, 'entra', pid + '.json'), 'w', encoding='utf-8'))
+            t2 = time.time(); limite = FALA_PRAZO if p.get('fala') else 1500
             while not os.path.exists(sai):
-                if time.time() - t > 1500: break
+                if time.time() - t2 > limite: break
                 time.sleep(1)
             if os.path.exists(sai):
                 time.sleep(0.2); o = json.load(open(sai, encoding='utf-8')); os.remove(sai)
                 rc = 0 if o.get('ok') else 1; log.write('motor: %s\n' % o)
+            elif p.get('fala'):
+                # A FALA TRAVADA NÃO SEGURA A FILA (10/12 16:19, no PC do dono: o motor parou no meio de "Preséntemela cuando quiera." e
+                # o plantão ficou mais de 10 min esperando, com as outras falas e um estudo atrás): uma frase do chat leva 10–48 s
+                # (medido); passou do teto, o motor está travado — desliga-o (o próximo pedido liga um novo, limpo) e esta frase fica
+                # sem voz. Não se tenta de novo pelo caminho de uma vez só: a conversa já seguiu.
+                v = _batida(m)
+                if v and v.get('pid'): mata(v['pid'], _no_windows(v))
+                for x in (os.path.join(m, 'entra', pid + '.json'), os.path.join(m, 'vivo'), os.path.join(m, 'fazendo')):
+                    try: os.remove(x)
+                    except OSError: pass
+                log.write('motor %s travado nesta fala (mais de %d s): desligado pelo plantão\n' % (nome, limite))
+                return {'minutos': round((time.time() - t) / 60, 1), 'saiu': 1, 'estado': 'não rodou', 'motivo': 'o motor de voz travou nesta fala (mais de %d s) e foi desligado' % limite}
         if rc is None:
             rc = subprocess.run([py, cam(porta), cam(ped), cam(saida)], stdout=log, stderr=subprocess.STDOUT).returncode
     r = {'minutos': round((time.time() - t) / 60, 1), 'saiu': rc}

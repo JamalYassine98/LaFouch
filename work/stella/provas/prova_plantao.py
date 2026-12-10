@@ -375,7 +375,18 @@ if S:
     r1 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Oi Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))
     r2 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Tudo certo?', 'lugar': 'sala'}}, 'argus', pensa=ST))
     caso('21 conversa é ação da ponte', 'conversa' in PS.ACOES_DA_PONTE)
-    caso('21 a resposta vem da Stella e diz quem pensou', r1 == {'texto': 'Boa tarde, senhor.', 'degrau': 'Groq'})
+    caso('21 a resposta vem da Stella e diz quem pensou', r1.get('texto') == 'Boa tarde, senhor.' and r1.get('degrau') == 'Groq')
+    caso('21 a resposta leva as etiquetas das frases para o banco de falas (10/12)', r1.get('falas') == PS.etiquetas('argus', 'Boa tarde, senhor.') and set(r1) == {'texto', 'degrau', 'falas'})
+    # a FALA TRAVADA não segura a fila (10/12 16:19): passou do teto, o plantão desliga o motor e segue (sem tentar de novo de uma vez só)
+    import plantao as PLT
+    cxv = os.path.join(T, 'caixa_fala'); mt = os.path.join(cxv, 'motores', 'voz'); os.makedirs(os.path.join(mt, 'entra')); os.makedirs(os.path.join(mt, 'sai')); sd = os.path.join(cxv, 'saida'); os.makedirs(sd)
+    json.dump({'em': time.time(), 'pid': 4242, 'codigo': 'x', 'so': 'posix'}, open(os.path.join(mt, 'vivo'), 'w')); open(os.path.join(mt, 'fazendo'), 'w').write('{}')
+    g = dict(CX=PLT.CX, motor=PLT.motor, mata=PLT.mata, prazo=PLT.FALA_PRAZO, vp=PLT.voz_python, run=PLT.subprocess.run); MORTOS, RODOU = [], []
+    PLT.CX = cxv; PLT.motor = lambda nome, py, cam, log: mt; PLT.mata = lambda pid, win: MORTOS.append(pid); PLT.FALA_PRAZO = 1; PLT.voz_python = lambda: '/usr/bin/python3'
+    t0 = time.time(); rv = PLT.faz_voz({'setor': 'voz', 'fala': {'frase': 'x'}}, 'fala-prova', sd)
+    caso('fala travada: o plantão desiste no teto, desliga o motor e diz por quê', time.time() - t0 < 6 and MORTOS == [4242] and rv.get('estado') == 'não rodou' and 'travou' in rv.get('motivo', ''))
+    caso('fala travada: a batida e o pedido do motor morto saem (o próximo pedido liga um novo)', not os.path.exists(os.path.join(mt, 'vivo')) and not os.path.exists(os.path.join(mt, 'fazendo')) and not os.listdir(os.path.join(mt, 'entra')))
+    PLT.CX, PLT.motor, PLT.mata, PLT.FALA_PRAZO, PLT.voz_python = g['CX'], g['motor'], g['mata'], g['prazo'], g['vp']
     caso('21 a Stella recebe a conversa daquele lugar (lembra o que foi dito)', VISTO[1][1] == ['Oi Argus', 'Boa tarde, senhor.', 'Tudo certo?'])
     PS.conversa(CX8, {'dados': {'texto': 'Reunião', 'lugar': 'mesa'}}, 'argus', pensa=ST)
     # UM ARGUS SÓ (dono 07/12 04:21): a memória é UMA — o que se disse no escritório ele sabe na Mesa (marcado de onde veio)

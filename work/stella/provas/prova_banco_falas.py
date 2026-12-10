@@ -16,6 +16,10 @@ caso('quem ainda não tem voz não ganha etiqueta', PS.etiqueta('titan', 'Bom di
 caso('frase comprida demais fica só no texto', PS.etiqueta('argus', 'a' * (PS.FALA_MAX + 1)) is None)
 caso('resposta com bloco para copiar fica só no texto', PS.etiqueta('argus', 'Cole: ```x```') is None)
 caso('português por padrão; espanhol pela escrita', PS.lingua_da('Bom dia, senhor.') == 'pt' and PS.lingua_da('¿Cómo está, señor?') == 'es')
+ES = ['Preséntemela cuando quiera.', 'Hola, señor.', 'Le diré: buenos días, soy Argus, el fiscal de la casa, un gusto.', 'Hablaré de lo que reviso: pantallas, precios, código y sellos, solo con hechos que veo.', 'Buen día, señor.', 'Aquí estoy, con los ojos abiertos.', 'Entendido, señor.', 'Hablaremos en español.']
+PT = ['Bom dia, senhor.', 'Sem problema, senhor.', 'Foi erro de escrita, e eu entendi o que o senhor quis dizer.', 'Sigo à disposição.', 'Estou no computador do senhor, de pé desde as nove e quarenta.', 'Sou o fiscal da colmeia: confiro o trabalho de todos antes de chegar à cliente.', 'Concordo, senhor.', 'Posso conversar sobre outros assuntos.']
+errou = [f for f in ES if PS.lingua_da(f) != 'es'] + [f for f in PT if PS.lingua_da(f) != 'pt']
+caso('a língua pelas palavras: as 8 frases de hoje em espanhol e 8 em português saem certas %s' % errou, not errou)
 CX = tempfile.mkdtemp(); os.makedirs(CX + '/voz'); os.makedirs(CX + '/resultados')
 PED, SUB, LOG = [], [], []
 def caixa(cx, p, espera=0, passo=0):
