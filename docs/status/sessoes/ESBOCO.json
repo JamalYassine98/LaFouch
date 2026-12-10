@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o ciclo do cérebro morria no 1º passo desde 08/12 (uma linha do estudo.lista) — por isso ela não aprendia",
- "arquivos": [
-  "work/stella/cerebro/estudo.py",
-  "work/stella/provas/prova_estudo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796913534.9831815,
+   "r": "achado e consertado: o ciclo do cérebro morria no 1º passo desde 08/12; prova_estudo 54/54"
+  },
   {
    "t": 1796912173.0750277,
    "r": "o cérebro recebe a frase por extenso; prova_aprende 84/84"
@@ -41,10 +42,6 @@
   {
    "t": 1796906335.8119233,
    "r": "tirada a tarefa morta 'subir-mesa' do stella-argus.yml (backup no ramo backup-2026-12-10-antes-tirar-subir-mesa)"
-  },
-  {
-   "t": 1796905848.7424746,
-   "r": "um Argus só parte 2: a nuvem nasce do main; o PC pergunta pelo código novo a cada 30 s"
   }
  ],
  "leu": 1796913470.458386,
