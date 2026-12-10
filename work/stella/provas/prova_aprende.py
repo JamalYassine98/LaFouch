@@ -1,5 +1,5 @@
 # PROVA: O APRENDIZADO (B5, dono 06/12 23:55) — o diário de casos com o veredito do dono e o "Argus, aprende/esquece"
-import os, sys, tempfile
+import os, re, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'cerebro'), os.path.join(R, 'central')]
 import aprende as A
 A.PASTA = tempfile.mkdtemp()
@@ -176,4 +176,37 @@ v('ONDE VOCÊ ESTÁ AGORA' in fch and 'Estou no PC' in fch, 'toda pergunta ao c�
 v(A.por_extenso('Kd você?') == 'cade você?' and A.por_extenso('Vc ta no pc ou na nuvem?') == 'voce esta no pc ou na nuvem?' and A.por_extenso('Abre a tela de Despesas') == 'Abre a tela de Despesas', 'por extenso: só a abreviação muda; o resto da frase vai como veio')
 viu = []; F = []; vigia.atende('Argus, kd vc hj?', '2026-12-10T14:20:00Z', [], F.append, tempfile.mkdtemp(), lambda t: None, pensa=lambda m, *a: (viu.append(m), {'texto': 'ok', 'degrau': 'Groq'})[1])
 v(viu == ['Argus, cade voce hoje?'], 'o cérebro recebe "cade voce hoje?" quando o dono escreve "kd vc hj?"')
+# APRENDER COM O USO (dono 10/12 11:30: "verificar por que ele não está 'aprendendo' e usando a própria memória")
+A.PASTA = tempfile.mkdtemp(); CXu = tempfile.mkdtemp(); vigia._APRENDE = None if hasattr(vigia, '_APRENDE') else None
+pensou = []
+def conv(t, resp, deg='Groq+PC', em='2026-12-11T09:00:00Z'):
+    F = []; R = vigia.atende(t, em, [], F.append, CXu, lambda x: None, pensa=lambda *a: (pensou.append(t), {'texto': resp, 'degrau': deg})[1]); return ' '.join(F), R.get('degrau')
+ap = vigia._aprende(CXu); A3 = ap
+v(conv('Argus, boa noite', 'Boa noite, senhor.')[1] == 'Groq+PC' and conv('Argus, abre as peças', 'Não achei.')[1] and conv('boa noite argus', 'Boa noite, senhor.')[1] == 'Groq+PC', 'duas vezes: ainda pensa')
+v(not A3.aprendidas('argus'), 'com duas vezes nada foi aprendido')
+conv('Argus, como vai a loja', 'Vai bem, senhor.'); d3 = conv('Boa noite Argus', 'Boa noite, senhor.')
+v(d3[1] == 'Groq+PC' and len(A3.aprendidas('argus')) == 1 and A3.aprendidas('argus')[0]['resposta'] == 'Boa noite, senhor.' and 'prova' in A3.aprendidas('argus')[0], 'na TERCEIRA vez igual e sem reclamação, a resposta vira lição da memória (de=uso, com a prova escrita)')
+n = len(pensou); d4 = conv('Argus, boa noite!', '(pensou de novo)')
+v(d4 == ('Boa noite, senhor.', 'Memória') and len(pensou) == n, 'a quarta vez sai da MEMÓRIA, sem pensar')
+v('boa noite' in A3.comando('argus', 'Argus, o que você aprendeu?').lower(), '"Argus, o que você aprendeu?" mostra o que ele aprendeu sozinho')
+conv('Argus, errado, não é isso', 'Desculpe, senhor.')
+v(not A3.aprendidas('argus') and any(l.get('estado') == 'aposentada' and l.get('de') == 'uso' for l in A3._le('licoes.jsonl')), 'o dono reclamou logo depois da resposta da memória: a lição aprendida sozinha é APOSENTADA (não apagada)')
+n = len(pensou); v(conv('Argus, boa noite', 'Boa noite, senhor.')[1] == 'Groq+PC' and len(pensou) == n + 1, 'e a pergunta volta a ser pensada')
+for i in range(4): conv('Argus, recheio ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, boa noite', 'Boa noite, senhor.')
+v(not A3.aprendidas('argus'), 'pergunta que já levou um "errado" não é reaprendida sozinha (só o dono ensina)')
+for i in range(4): conv('Argus, onde fica a loja?', 'Fica na nuvem, na Sala do Argus, senhor.')
+v(not A3.aprendidas('argus'), 'O SILÊNCIO NÃO É APROVAÇÃO: resposta que afirma um fato sem consulta, repetida quatro vezes sem reclamação, NÃO é guardada (o "estou na nuvem" de 10/12)')
+for i in range(3): conv('Argus, outra ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, quanto vendi', 'Vendeu 3 óculos, senhor.')
+v(not A3.aprendidas('argus'), 'resposta com NÚMERO que não é consulta viva nunca é congelada')
+for i in range(3): conv('Argus, mais ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, quantas telas tem o mapa?', 'Muitas telas, senhor.')
+v(not A3.aprendidas('argus'), 'pergunta que pede consulta (o mapa, o que mudou hoje) não vira resposta pronta')
+for i in range(3): conv('Argus, essa ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, qual o preço', 'Não sei, senhor.')
+v(not A3.aprendidas('argus'), '"não sei" não é aprendido')
+import ferramentas as Fm
+for i, ver in enumerate(('aaa111', 'bbb222', 'ccc333')):
+    conv('Argus, anda ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); viva = Fm.viva('onde estou', 'argus'); conv('Argus, kd tu?', re.sub(r'Vers\S+ \S+', 'Versão %s.' % ver, viva) if 'Vers' in viva else viva)
+U = A3.aprendidas('argus')
+v(len(U) == 1 and U[0]['resposta'] == '{onde estou}', '"kd tu?" respondido três vezes com o fato do corpo (versões diferentes) é aprendido como resposta VIVA {onde estou}, não como texto parado: %s' % [l['resposta'] for l in U])
+r5 = conv('Argus, cade tu', '(pensou)'); v(r5[1] == 'Memória' and r5[0] == Fm.viva('onde estou', 'argus'), 'e a próxima sai da memória com o fato DESTE instante')
+v(all(c.get('degrau') for c in A3._le('casos.jsonl')[-3:]), 'o caso guarda quem respondeu (Memória · Groq+PC…)')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

@@ -341,7 +341,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             diz(rp['resultado'])
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
-            try: ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'))
+            try:
+                ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau'))
+                nova = ap.aprende_do_uso(QUEM.lower(), texto)   # respondi igual em 3 ocasiões e o dono não reclamou: da próxima vez sai da memória
+                if nova: log('aprendi com o uso: "%s" → "%s"' % (' / '.join(nova.get('perguntas') or [])[:80], nova.get('resposta', '')[:80]))
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:
