@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "escola da voz · entonação: os PROFESSORES de fora (lote de teste do ElevenLabs, teto do dono 8.000) entram no estudo — a prova de sempre diz se são bons",
- "arquivos": [
-  "work/esbocos/voz-qualidade/medir/estudo_livro.py",
-  "work/esbocos/voz-qualidade/medir/estudo_professores.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796920169.6395686,
+   "r": "voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)"
+  },
   {
    "t": 1796919151.6628819,
    "r": "voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente"
@@ -41,10 +42,6 @@
   {
    "t": 1796913534.9831815,
    "r": "achado e consertado: o ciclo do cérebro morria no 1º passo desde 08/12; prova_estudo 54/54"
-  },
-  {
-   "t": 1796912173.0750277,
-   "r": "o cérebro recebe a frase por extenso; prova_aprende 84/84"
   }
  ],
  "leu": 1796919840.1263282,

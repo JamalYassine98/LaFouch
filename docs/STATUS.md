@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | escola da voz · entonação: os PROFESSORES de fora (lote de teste do ElevenLabs, teto do dono 8.000) entram no estudo — a prova de sempre diz se são bons | work/esbocos/voz-qualidade/medir/estudo_livro.py, work/esbocos/voz-qualidade/medir/estudo_professores.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -324,6 +323,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 13:29 — ESBOCO: voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)
 - 10/12 13:12 — ESBOCO: voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente
 - 10/12 12:30 — ESBOCO: o cérebro por motivo, 2ª parte (quem atende anota; resumo/Titan na virada; estudo quando dá; plantão renasce com módulo novo); prova_ciclo 23/23, prova_plantao 132/132 — falta ver no PC de verdade
 - 10/12 12:23 — ESBOCO: o cérebro reage por motivo (1ª parte: livros e lista do estudo saíram dos 30 min); prova_ciclo 19/19 — falta ver no PC de verdade; faltam resumo, Titan e estudo por motivo
@@ -333,7 +333,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 11:50 — ESBOCO: aprender com o uso parte 2: fato repetido 3 vezes vira pergunta ao dono (guardo? sim/não); prova_aprende 103/103 — falta ver no celular do dono
 - 10/12 11:47 — ESBOCO: aprender com o uso: resposta pensada igual 3 vezes vira resposta da memória (só cortesia e resposta viva; reclamação desfaz); ciclo do cérebro confirmado no PC; prova_aprende 99/99 — falta ver no celular do dono
 - 10/12 11:38 — ESBOCO: achado e consertado: o ciclo do cérebro morria no 1º passo desde 08/12; prova_estudo 54/54
-- 10/12 11:16 — ESBOCO: o cérebro recebe a frase por extenso; prova_aprende 84/84
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
