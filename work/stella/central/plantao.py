@@ -400,6 +400,9 @@ def placa_ocupada():
     return bool(E.rodando() or (AGORA.get('fazendo') or {}).get('setor') in ('voz', 'gesto') or E.ocupado(CX))
 
 
+MOTIVO = {'linha': None}
+
+
 def estudo_sozinho(log=print, passo=None, cada=60):
     """a cada minuto, se não há uma volta rodando: uma volta do ciclo, numa linha ao lado. passo = a prova troca o ciclo."""
     if time.time() - CICLO['olhou'] < cada or P.pausado('estudo') or (CICLO['linha'] and CICLO['linha'].is_alive()): return None
@@ -417,6 +420,19 @@ def estudo_sozinho(log=print, passo=None, cada=60):
         log('ciclo do cérebro: ' + json.dumps(r, ensure_ascii=False, default=str)[:600])
     CICLO['linha'] = threading.Thread(target=volta, daemon=True); CICLO['linha'].start()
     return CICLO['linha']
+
+
+def por_motivo(log=print, motivos=None):
+    """a cada batida: o que do cérebro roda por MOTIVO (cerebro/ciclo.motivos — um livro mudou, há caso novo), numa linha ao lado; uma de
+    cada vez. motivos = a prova troca."""
+    if MOTIVO['linha'] and MOTIVO['linha'].is_alive(): return None
+    if motivos is None: sys.path.insert(0, casa.cerebro()); import ciclo; motivos = ciclo.motivos
+    def volta():
+        try: r = motivos()
+        except Exception as e: r = {'erro': '%s: %s' % (type(e).__name__, str(e)[:200])}
+        if r: log('o cérebro reagiu (por motivo): ' + json.dumps(r, ensure_ascii=False, default=str)[:600])
+    MOTIVO['linha'] = threading.Thread(target=volta, daemon=True); MOTIVO['linha'].start()
+    return MOTIVO['linha']
 
 
 if __name__ == '__main__':
@@ -459,6 +475,8 @@ if __name__ == '__main__':
             if not P.pausado('trabalho'):
                 try: T.olha(R, avisa=lambda t: print(t, flush=True))
                 except Exception as e: print('trabalho (segue):', e, flush=True)
+        try: por_motivo(lambda t: print(t, flush=True))   # os livros e a lista do que ela não sabe: quando o motivo acontece, não de 30 em 30 min
+        except Exception as e: print('o cérebro por motivo (segue):', e, flush=True)
         try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (ele mesmo só age de 30 em 30 min)
         except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)

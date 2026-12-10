@@ -17,8 +17,21 @@ aprende._grava('casos.jsonl', [{'id': 'argus-2', 'robo': 'argus', 'pedido': 'Que
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); DIA = time.mktime((2026, 12, 9, 15, 0, 0, 0, 0, -1))
 FEZ = []
 fazer = lambda it, fx, d: FEZ.append((it['area'], fx)) or {'estado': 'feito'}
+# POR MOTIVO, NÃO POR TEMPO (dono 10/12 12:20): a lista nasce quando há caso novo; os livros, quando um livro muda
+LV = tempfile.mkdtemp(); ciclo.LIVROS = LV
+m1 = ciclo.motivos()
+caso('há caso novo: a lista do que ela não sabe nasce NA HORA (sem esperar o período)', (m1.get('casos') or {}).get('novos', 0) >= 1 and len(estudo.le()) >= 1, m1)
+caso('nada mudou: a batida seguinte não faz nada (nem lê a nuvem)', ciclo.motivos() == {})
+open(os.path.join(LV, '11-gente.md'), 'w', encoding='utf-8').write('# CONVERSAR COM GENTE\n_Ofício: todos — livro._\n\n- Quem reclama quer ser ouvido antes de ser corrigido.  _(fonte: professor)_\n')
+m2 = ciclo.motivos()
+caso('um livro novo chegou: é lido NA HORA e a linha vira lição', (m2.get('livros') or {}).get('novas') == 1 and any(l.get('de') == 'livro' for l in aprende._le('licoes.jsonl')), m2)
+caso('o livro não mudou: não lê de novo', 'livros' not in ciclo.motivos())
+def _quebra(): raise IOError('sem internet')
+T0 = time.time(); r_e = ciclo.motivos(T0, quais=(('x', lambda: 1, _quebra),)); r_e2 = ciclo.motivos(T0 + 5, quais=(('x', lambda: 1, _quebra),)); OKs = []
+r_e3 = ciclo.motivos(T0 + 61, quais=(('x', lambda: 1, lambda: OKs.append(1) or {'ok': 1}),))
+caso('a reação falhou (sem internet): avisa, não martela a cada batida e tenta de novo depois', 'erro' in str(r_e.get('x')) and r_e2 == {} and r_e3 == {'x': {'ok': 1}}, (r_e, r_e2, r_e3))
 r = ciclo.passo(NOITE, fazer=fazer, pc=True, forca=True)
-caso('de noite: a lista nasce do caso da mãe e ela estuda', r['novos'] >= 1 and FEZ and FEZ[0][0] == 'argus', (r, FEZ))
+caso('de noite: ela estuda o item que nasceu do caso da mãe', 'novos' not in r and FEZ and FEZ[0][0] == 'argus', (r, FEZ))
 caso('o Titan deixou a conferência da semana', any(k.startswith('titan-confere-') for k in C.pend), list(C.pend))
 FEZ.clear(); r = ciclo.passo(NOITE + 60, fazer=fazer, pc=True)
 caso('o período (30 min) não deixa o ciclo repetir a cada batida do plantão', not r['agiu'] and not FEZ)
