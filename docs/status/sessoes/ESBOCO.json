@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "banco de falas por FRASE (dono 16:09 'Concordo') + por que o Argus demora a pensar",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "src/nucleo/falas.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796929980.204199,
+   "r": "banco de falas por frase: cérebro no main + app v684 mandado publicar no Teste (simulação 21/21 e 8/8); demora do pensar: achado — quase toda resposta sai pelo Haiku (o degrau PC ficou doente desde que a voz começou a usar a placa, 15:41)"
+  },
   {
    "t": 1796928179.6891742,
    "r": "v682 (microfone não fecha mais o app; ouvido do Android no APK novo — o APK FALHOU no teste 'modo loja atualização', sem compilar) · v683 (o Argus fala: tela + banco de falas; cérebro no main 1506c2e22) — falta ouvir no celular do dono"
@@ -41,10 +42,6 @@
   {
    "t": 1796920169.6395686,
    "r": "voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)"
-  },
-  {
-   "t": 1796919151.6628819,
-   "r": "voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente"
   }
  ],
  "leu": 1796929647.4188085,
