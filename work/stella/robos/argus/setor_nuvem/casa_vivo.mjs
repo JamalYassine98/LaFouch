@@ -38,6 +38,16 @@ const casos = [
     ['argus no PC', 'TRAVA: ' + d + ' com campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), Object.assign(cer('argus'), { x: 1 }))],
   ]),
   ['argus no PC', 'TRAVA: documento do cérebro fora da lista (exercicios)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'exercicios'), cer('argus'))],
+  // o caderno em páginas (10/12): <caderno>-pN vale como o caderno; fora disso, trava
+  ['argus no PC', 'grava a página 2 das lições', true, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'licoes-p2'), cer('argus'))],
+  ['argus na nuvem', 'grava a página 12 da memória', true, null, (c) => setDoc(doc(c.firestore(), 'stellaMemoria', 'argus-p12'), cer('argus'))],
+  ['argus no PC', 'grava a página 3 das atas', true, null, (c) => setDoc(doc(c.firestore(), 'stellaMemoria', 'atas-p3'), cer('argus'))],
+  ['argus na nuvem', 'lê uma página que ainda não existe', true, null, (c) => getDoc(doc(c.firestore(), 'stellaAprendizado', 'casos-p2'))],
+  ['argus no PC', 'TRAVA: página de caderno fora da lista (exercicios-p2)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'exercicios-p2'), cer('argus'))],
+  ['argus no PC', 'TRAVA: página sem número (licoes-px)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'licoes-px'), cer('argus'))],
+  ['argus no PC', 'TRAVA: página zero (licoes-p0)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'licoes-p0'), cer('argus'))],
+  ['argus no PC', 'TRAVA: página em nome de outro robô', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'licoes-p2'), cer('semp'))],
+  ['alguém com login', 'TRAVA: login comum grava uma página', false, null, (c) => setDoc(doc(c.firestore(), 'stellaMemoria', 'argus-p2'), cer('argus'))],
   ['argus vencido', 'TRAVA: crachá vencido grava', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'casos'), cer('argus'))],
   ['argus no PC', 'TRAVA: apaga o cérebro', false, null, (c) => deleteDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   // o livro das cotas e a REGRA A

@@ -187,6 +187,8 @@ service cloud.firestore {
     // O CÉREBRO DA STELLA (dono 07/12 04:47: "a Stella é a colmeia, mora na nuvem; o PC potencializa"): UM cérebro só para os seis
     // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos, /licoes, /estudo, /placar, /roteador, /saude) e o que lembra (stellaMemoria/<robô>).
     // Cada documento: {robo (quem gravou por último), linhas (uma linha JSON por linha)}; qualquer crachá da Stella lê e grava; o dono lê e apaga.
+    // O caderno não tem teto (dono 10/12; cerebro/guarda.py): quando enche, segue em páginas — <caderno>-p2, <caderno>-p3… —, com as mesmas regras.
+    function caderno(n) { return n.replace('-p[1-9][0-9]*$', ''); }
     function cerebro() {
       return request.resource.data.keys().hasOnly(['robo', 'linhas']) && request.resource.data.keys().hasAll(['robo', 'linhas'])
         && request.resource.data.robo == request.auth.token.robo
@@ -195,12 +197,12 @@ service cloud.firestore {
     match /stellaAprendizado/{d} {
       allow read: if dono() || cracha();
       // estudo = a fila do estudo; placar, roteador e saude = o placar da prova, o roteador que aprende e a saúde dos degraus (08/12)
-      allow create, update: if cracha() && d in ['casos', 'licoes', 'estudo', 'placar', 'roteador', 'saude'] && cerebro();
+      allow create, update: if cracha() && caderno(d) in ['casos', 'licoes', 'estudo', 'placar', 'roteador', 'saude'] && cerebro();
       allow delete: if dono();
     }
     match /stellaMemoria/{r} {
       allow read: if dono() || cracha();
-      allow create, update: if cracha() && (r in robos() || r == 'atas') && cerebro();   // atas = as atas da reunião (cerebro/ata.py, 07/12)
+      allow create, update: if cracha() && (caderno(r) in robos() || caderno(r) == 'atas') && cerebro();   // atas = as atas da reunião (cerebro/ata.py, 07/12)
       allow delete: if dono();
     }
     // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina
