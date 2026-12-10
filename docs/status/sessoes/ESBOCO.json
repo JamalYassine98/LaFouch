@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "voz: o corte da sobra comia o fim da última palavra (cuaren|ta) — a fala acaba na 1ª PAUSA de verdade depois de a última palavra começar, não no 1º silêncio",
- "arquivos": [
-  "work/stella/ferramentas/voz/geracao/fala.py",
-  "work/stella/robos/argus/provas/parteV1_voz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796923430.2724357,
+   "r": "voz: o ESTÚDIO na ferramenta (pedido 'fala') rodando no PC — 10 frases novas do Argus, todas prontas na 1ª tomada, 10–15 s cada com o motor quente; o corte da sobra consertado (não come mais o fim da palavra); esperando o ouvido do dono nas dez"
+  },
   {
    "t": 1796922483.3855906,
    "r": "voz: o defeito da sobra do gerador achado pelo dono, medido e cortado (à mão); o dono: 'os áudios estão muito bons' — falta o corte e a escolha morarem na ferramenta de voz"
@@ -41,10 +42,6 @@
   {
    "t": 1796915384.443936,
    "r": "a busca do estudo consertada (frase do caso, saber por linha e com lugar garantido, trecho inteiro); prova_estudo 58/58 — falta: currículo na fila e o 1º livro do professor"
-  },
-  {
-   "t": 1796914934.9023123,
-   "r": "aprende.ensina (caminho único de ensinar: dono e professor), prova_aprende 107/107; as 4 lições do professor ainda NÃO estão na memória — falta o caminho da aula até o cérebro (esperando o dono)"
   }
  ],
  "leu": 1796923134.2490642,
