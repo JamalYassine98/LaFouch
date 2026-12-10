@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o assunto mudou: a lição se aposenta e o assunto volta ao estudo | work/stella/cerebro/estudo.py, work/stella/cerebro/aprende.py, work/stella/provas/prova_estudo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -318,6 +317,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 07:30 — ESBOCO: estudo: o assunto mudou — lições do assunto aposentadas e só ele volta à fila ("Argus, mudou: …"); prova_estudo 53/53
 - 10/12 07:23 — ESBOCO: regras da casa da Stella aceitam as páginas da memória (caderno-pN): casa_vivo 58/58, publicado só no lafouch-stella; teste e oficial sem publicar
 - 10/12 06:58 — ESBOCO: memória sem teto: guarda.py em páginas (sai o corte de 1.500 linhas); prova_cerebro_nuvem 19/19; recado à NUVEM para as regras aceitarem as páginas
 - 08/12 19:38 — ESBOCO: v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando
@@ -328,7 +328,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 15:57 — ESBOCO: Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado).
 - 08/12 15:41 — ESBOCO: Mesa: a conversa VOLTA (c97c5fff0) — pergunta de lado ao Argus não rouba o fio; sessão com quem o dono já conversava retoma a mensagem sem nome. prova_conversa_grupo 19/19. Teste Stella→Argus: olho ajudante-1208-183648 rodou pelos CRÉDITOS da API (aviso do Claude Code: a chave tem prioridade sobre o login), US$ 0,0045; o 1º olho do dia (145840) rodou pelo plano. Argus respondeu 58 telas em 23 s.
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
-- 08/12 11:44 — ESBOCO: escada inteligente feita por dentro (9b1f20bac): rota de menor gasto, consulta só nos de baixo, subir sem recomeçar, conta por pergunta; prova 15/15; falta a prova no PC
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
 - 08/12 05:30 — NUVEM: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
