@@ -80,6 +80,34 @@ v(A.pronta('laulinet', 'qual armação combina com meu rosto redondo?')['respost
 v(A.pronta('lulinet', 'vocês entregam no domingo de manhã cedo?') is None and A.pronta('lulinet', 'bom dia') is None, 'pergunta que não é a da lição: não há pronta (vai à IA com as lições do assunto)')
 v(A.pronta('laulinet', 'qual o prazo de entrega?') is None, 'a resposta pronta de um ofício não vaza para outro robô')
 v(A.comando('argus', 'Argus, é fato que 2 + 2 = 4?') is None, '"é fato que…" continua conversa (a ordem começa por "fato:")')
+# o CONTADOR DE USO (dono 10/12 08:10) e os três cuidados: grava juntando · mostra uso, não qualidade · nunca apaga sozinho
+import guarda
+class Conta:
+    def __init__(s): s.n = 0; s._g = A._grava
+    def __call__(s, nome, linhas): s.n += nome == 'licoes.jsonl'; s._g(nome, linhas)
+A.guarda_usos(); C = Conta(); A._grava = C
+usos = lambda t: next((l.get('usos', 0) for l in A._le('licoes.jsonl') if t in l['texto']), None)
+u0 = usos('passe para o WhatsApp')
+for _ in range(5): A.para_o_cerebro('lulinet', 'quanto é o frete?')
+v(C.n == 0 and usos('passe para o WhatsApp') == u0, 'cinco respostas seguidas não gravam nada (a contagem fica juntando)')
+A.para_o_cerebro('lulinet', 'e o frete?', conta=False)
+A.guarda_usos()
+v(C.n == 1 and usos('passe para o WhatsApp') == u0 + 5, 'ao juntar, UMA gravação leva as 5 (o estudo lendo as fontes não conta)')
+v(usos('Lição 3 sobre a vitrine') == 0 and usos('nunca diga') == 0, 'lição que não tinha a ver com a pergunta não conta uso')
+A.JUNTA = 3; r0 = usos('Rosto redondo: armação quadrada')
+for _ in range(3): A.pronta('laulinet', 'qual armação combina com rosto redondo?')
+v(usos('Rosto redondo: armação quadrada') == r0 + 3, 'a resposta pronta dada conta uso, e ao chegar ao limite grava sozinha')
+A.JUNTA = 20
+LL = A._le('licoes.jsonl')
+for l in LL:
+    if 'vitrine' in l['texto']: l['em'] = '2026-09-01T10:00:00'
+    if 'nunca diga' in l['texto']: l['em'] = '2026-01-01T10:00:00'
+A._grava('licoes.jsonl', LL); antes = len(A._le('licoes.jsonl'))
+P = A.paradas()
+v(len(P) == 40 and all('vitrine' in l['texto'] for l in P), 'paradas(): só as que a Stella estudou e ninguém usou em 60 dias (a do dono e as usadas ficam de fora)')
+r = A.comando('argus', 'Argus, lições paradas')
+v('40 lição' in r and 'Não tirei nenhuma' in r and len(A._le('licoes.jsonl')) == antes and 'vitrine' in A.licoes('lulinet', 'a vitrine e as cores'), '"lições paradas": ele lista e NÃO tira nem apaga nenhuma')
+A._grava = C._g
 import vigia
 CXp = tempfile.mkdtemp(); v(vigia._aprende(CXp) is A and A.PASTA == os.path.join(CXp, 'aprendizado'), 'o vigia liga o aprendizado na caixa DELE (a prova nunca escreve no PC)')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

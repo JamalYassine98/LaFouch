@@ -114,6 +114,11 @@ def comando(robo, texto):
     """'Argus, aprende: X' / 'esquece: X' / 'mudou: X' / 'fato: nome = valor' → a resposta para o dono; None = não é um desses."""
     mu = MUDOU.match(texto or '')
     if mu and len(mu.group(1).strip()) >= 3: return _mudou(mu.group(1).strip()[:400])
+    if PARADAS.match(texto or ''):
+        guarda_usos(); P = paradas()
+        if not P: return 'Nenhuma lição parada, senhor: todas as que estudei foram usadas nos últimos 60 dias (ou são novas).'
+        return ('Senhor, %d lição(ões) que estudei e ninguém usou em 60 dias: %s. Não tirei nenhuma: diga "esquece: …" para a que não serve.'
+                % (len(P), '; '.join('"%s"' % l['texto'][:90] for l in P[:8]) + (' … e mais %d' % (len(P) - 8) if len(P) > 8 else '')))[:900]
     fa = FATO.match(texto or '')
     if fa:
         import unicodedata
@@ -257,7 +262,7 @@ def pronta(robo, pergunta, minimo=0.6):
             w = palavras(p); nota = len(q & w) / len(w) if w else 0
             if nota >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l)
     if not melhor: return None
-    l = melhor[1]; F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []
+    l = melhor[1]; F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []; _usou([l])
     def poe(m):
         v = F.get(_chave(m.group(1)))
         if v is None: falta.append(m.group(1).strip())
@@ -266,23 +271,71 @@ def pronta(robo, pergunta, minimo=0.6):
     return {'resposta': None, 'falta': falta, 'licao': l} if falta else {'resposta': texto, 'licao': l}
 
 
-def licoes(robo, pergunta='', n=6):
+# O CONTADOR DE USO (dono 10/12 08:10, com os três cuidados): cada lição sabe quantas vezes foi para uma resposta (`usos`) e quando
+# (`usada_em`). (1) GRAVA JUNTANDO: as contagens ficam na máquina e vão ao caderno de uma vez (JUNTA usos ou ESPERA segundos) — o corpo
+# que cai antes perde só esses minutos de contagem, nunca uma lição. (2) Mostra USO, não qualidade: muito usada não quer dizer certa (o
+# "acertou" é o veredito do dono). (3) NUNCA apaga nem tira de uso sozinho: paradas() só LISTA as que ninguém usou, para o dono olhar.
+_USOS = {}      # (ofício, texto) → vezes ainda não gravadas
+_DESDE = [0]    # quando a primeira dessas contagens chegou
+JUNTA, ESPERA = 20, 600
+
+
+def _usou(L):
+    for l in L: k = (l.get('robo'), l.get('texto')); _USOS[k] = _USOS.get(k, 0) + 1
+    if L and not _DESDE[0]: _DESDE[0] = time.time()
+    if sum(_USOS.values()) >= JUNTA or (_DESDE[0] and time.time() - _DESDE[0] >= ESPERA): guarda_usos()
+
+
+def guarda_usos():
+    """as contagens juntadas vão para as lições (a que foi esquecida no meio do caminho só deixa de contar)"""
+    import guarda
+    if not _USOS: return 0
+    with guarda._TRAVA:
+        L = _le('licoes.jsonl'); hoje = time.strftime('%Y-%m-%d'); n = 0
+        for l in L:
+            v = _USOS.get((l.get('robo'), l.get('texto')))
+            if v: l['usos'], l['usada_em'] = l.get('usos', 0) + v, hoje; n += 1
+        _USOS.clear(); _DESDE[0] = 0
+        if n: _grava('licoes.jsonl', L)
+    return n
+
+
+def paradas(dias=60, agora=None):
+    """as lições em uso que a Stella estudou e NINGUÉM usou há `dias` (nem desde que nasceram): só a lista, para o dono olhar — nada
+    muda aqui. A do dono nunca entra (ele ensinou, ela vale)."""
+    corte = time.strftime('%Y-%m-%d', time.localtime((agora or time.time()) - dias * 86400))
+    return [l for l in _le('licoes.jsonl') if l.get('estado') in ('aprovada', 'provada') and l.get('de') != 'dono'
+            and (l.get('usada_em') or l.get('em', '')[:10] or '9999') < corte]
+
+
+PARADAS = re.compile(r'^\s*(?:argus[\s,:]+)?(?:quais\s+)?(?:as\s+)?li[cç][oõ]es\s+paradas\b', re.I)
+
+
+def _escolhe(robo, pergunta='', n=6):
     """as lições valendo (aprovadas pelo dono ou provadas) do ofício do robô, das que o TOCAM e do saber de todos: primeiro as do
     ASSUNTO de que a pergunta fala, depois as que têm palavra em comum. Sem assunto achado: as que mais têm a ver e, sem palavra em
-    comum, as mais novas (uma lição do dono vale sempre um pouco)."""
+    comum, as mais novas (uma lição do dono vale sempre um pouco). → (as n lições, quantas delas têm mesmo a ver com a pergunta)"""
     L = _valendo(robo)
     q = palavras(pergunta); A = [_chave(a) for a in do_assunto(pergunta)]
     dele = lambda l: bool(l.get('assunto')) and _chave(l['assunto']) in A
     comum = lambda l: len(q & palavras(l.get('texto')))
     if A: L = [l for l in L if dele(l) or comum(l)]   # achou o assunto: só ele e o que fala da mesma coisa (o pedido à IA vai curto)
     L.sort(key=lambda l: (dele(l), comum(l), l.get('em', '')), reverse=True)
-    return '\n'.join('- ' + l['texto'] for l in L[:n])
+    return L[:n], sum(1 for l in L[:n] if dele(l) or comum(l))
 
 
-def para_o_cerebro(robo, pergunta):
-    """o que vai na ficha a cada pergunta: as lições do dono e os casos parecidos."""
+def licoes(robo, pergunta='', n=6, conta=False):
+    """o texto das lições escolhidas para a pergunta. conta=True (a resposta a alguém): as que têm a ver com a pergunta contam um uso."""
+    L, k = _escolhe(robo, pergunta, n)
+    if conta: _usou(L[:k])
+    return '\n'.join('- ' + l['texto'] for l in L)
+
+
+def para_o_cerebro(robo, pergunta, conta=True):
+    """o que vai na ficha a cada pergunta: as lições do dono e os casos parecidos. conta=False: quem pede não está respondendo a
+    ninguém (o estudo lendo as fontes) — não conta como uso."""
     partes = []
-    l = licoes(robo, pergunta)
+    l = licoes(robo, pergunta, conta=conta)
     if l: partes.append('O QUE O DONO TE ENSINOU (vale sempre):\n' + l)
     F = fatos(pergunta)
     if F: partes.append('OS FATOS DA LOJA (só estes valem; o que está "ainda não sei" você NÃO inventa: diga que vai confirmar e passe para o '

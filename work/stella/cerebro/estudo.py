@@ -259,7 +259,7 @@ def fontes(item, n=6):
         for r in (indice.busca(item['pergunta'], n) or [])[:n]: out.append(str(r)[:600])
     except Exception: pass
     try:
-        import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'])
+        import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'], conta=False)   # o estudo lendo as fontes não é uso
         if t: out.append(t[:1200])
     except Exception: pass
     return out
