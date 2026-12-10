@@ -169,7 +169,7 @@ v(sc('Bom dia, senhor. Presente, senhor. Conferido.') == 'Bom dia, senhor. Prese
 v(sc('Bom dia, senhor. Encontrei isto: mensagem recebida.') == 'Bom dia, senhor.' and sc('Conferido.') == 'Conferido.' and sc('O preço foi conferido ontem, senhor.') == 'O preço foi conferido ontem, senhor.', '"Encontrei isto: …" sai; a fala que era SÓ a expressão fica; a palavra no meio de uma frase não é tocada')
 F = []; vigia.atende('Argus, tudo certo por aí?', '2026-12-10T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Conferido.', 'degrau': 'Groq'})
 v(F == ['Tudo certo, senhor.'], 'na conversa de verdade a fala do cérebro chega sem o "Conferido."')
-sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'robos', 'argus', 'motor')); import pede_stella
 fch = pede_stella._ficha('cade você?')
 v('ONDE VOCÊ ESTÁ AGORA' in fch and 'Estou no PC' in fch, 'toda pergunta ao cérebro leva ONDE ELE ESTÁ como fato deste instante (não chuta mais "na nuvem")')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
