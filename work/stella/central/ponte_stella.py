@@ -374,9 +374,27 @@ def caixa_local(CX, p, espera=1500, passo=5):
 # a resposta do robô no chat leva a ETIQUETA da fala (robô + versão da voz + frase); o SOM mora em stellaVozes/<robô>/<etiqueta>.mp3
 # (o lugar e a regra das vozes, Fila 124), gravado UMA vez pelo estúdio da ferramenta de voz (geracao/fala.py). Frase que já está no
 # banco não é gravada de novo; versão nova da voz = etiqueta nova = o banco regrava sozinho (as antigas ficam: trava T4).
+# POR FRASE (dono 10/12 16:09, "Concordo"): cada FRASE da resposta é uma fala do banco — "Buen día, señor." gravada uma vez serve a
+# toda resposta que a tiver, e a primeira frase já toca enquanto as outras são gravadas (medido no PC: a resposta inteira levava 22–32 s
+# e uma quase igual era gravada inteira de novo). A resposta leva a LISTA das etiquetas, na ordem; o app toca uma atrás da outra.
 VOZ_VERSAO = {'argus': 1}   # a versão da voz de cada robô que já fala: SOBE quando a escola melhora o gerador
 FALA_MAX = 240              # letras: frase maior ainda não foi julgada pelo dono → fica só no texto
+FRASES_MAX = 6              # resposta com mais frases que isso fica só no texto
 _GRAVANDO = set()
+
+
+def frases(texto):
+    """a resposta em frases (corta depois de . ! ? … seguidos de espaço; "9.40" e "¿…?" ficam inteiros)"""
+    return [f for f in re.split(r'(?<=[.!?…])\s+', ' '.join(str(texto or '').split())) if f]
+
+
+def etiquetas(robo, texto):
+    """as etiquetas das frases da resposta, na ordem — ou None: se UMA frase não pode ter voz, a resposta fica só no texto
+    (meia resposta falada confunde mais do que ajuda)"""
+    F = frases(texto)
+    if not F or len(F) > FRASES_MAX: return None
+    E = [etiqueta(robo, f) for f in F]
+    return E if all(E) else None
 
 
 def etiqueta(robo, frase):
@@ -398,13 +416,18 @@ def banco_le(CX):
 
 
 def banco_fala(CX, robo, res, ff, log=print):
-    """depois de a resposta ir ao dono: a fala dela já está no banco? Não → o estúdio grava, noutra linha (a conversa não espera a voz)."""
+    """depois de a resposta ir ao dono: as frases dela já estão no banco? As que faltam o estúdio grava, na ordem da fala e noutra
+    linha (a conversa não espera a voz)."""
     try: r = json.loads(res)
     except (TypeError, ValueError): return None
-    et = r.get('fala')
-    if not et or et in _GRAVANDO or et in banco_le(CX): return None
-    _GRAVANDO.add(et)
-    t = threading.Thread(target=_grava_fala, args=(CX, robo, et, ' '.join(str(r.get('texto') or '').split()), ff, log), daemon=True); t.start()
+    E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX)
+    if len(E) != len(F): return None
+    falta = [(e, f) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
+    if not falta: return None
+    _GRAVANDO.update(e for e, f in falta)
+    def todas():
+        for e, f in falta: _grava_fala(CX, robo, e, f, ff, log)
+    t = threading.Thread(target=todas, daemon=True); t.start()
     return t
 
 
@@ -531,8 +554,8 @@ def conversa(CX, doc, robo, pensa=None, log=print):
         except Exception as e:
             falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
-    et = etiqueta(robo, o['texto'])
-    if et: o['fala'] = et   # a etiqueta da fala no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
+    E = etiquetas(robo, o['texto'])
+    if E: o['falas'] = E   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
     return json.dumps(o, ensure_ascii=False)
 
 
