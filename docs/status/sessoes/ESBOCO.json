@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "os dois ouvidos (dono 20:00 'gostei'): ler como o ouvido está guardado hoje e medir no PC (língua em frase curta, tempo)",
- "arquivos": [
-  "work/esbocos/voz-qualidade/medir/ouvido_gente.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796944663.5442896,
+   "r": "os dois ouvidos: lido e medido no PC (língua 120/120 sem ninguém dizer; placa 0,21 s por frase com 0,58 GB; CPU como a régua usa 6,5 s); escada: conversa com o dono em curso (o voto do PC), nada implementado"
+  },
   {
    "t": 1796943171.0786095,
    "r": "v686 mandada publicar: o microfone ouve na língua da conversa (cérebro manda 'lingua'); a regra do NOME no microfone (05/12) ficou como está — perguntei ao dono"
@@ -40,10 +42,6 @@
   {
    "t": 1796929980.204199,
    "r": "banco de falas por frase: cérebro no main + app v684 mandado publicar no Teste (simulação 21/21 e 8/8); demora do pensar: achado — quase toda resposta sai pelo Haiku (o degrau PC ficou doente desde que a voz começou a usar a placa, 15:41)"
-  },
-  {
-   "t": 1796928179.6891742,
-   "r": "v682 (microfone não fecha mais o app; ouvido do Android no APK novo — o APK FALHOU no teste 'modo loja atualização', sem compilar) · v683 (o Argus fala: tela + banco de falas; cérebro no main 1506c2e22) — falta ouvir no celular do dono"
   }
  ],
  "leu": 1796943624.5535738,
