@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza passo 2: uma só função de limpar a frase (começo: o caderno BASE e o estudo)",
+ "arquivos": [
+  "work/stella/cerebro/caderno.py",
+  "work/stella/cerebro/estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1796908581.9426112,
