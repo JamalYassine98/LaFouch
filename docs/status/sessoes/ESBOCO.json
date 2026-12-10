@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "escola da voz · entonação: o estudo do LIVRO INTEIRO (muitos exemplos dos bons professores, a prova de sempre) — pedido à placa do PC",
- "arquivos": [
-  "work/esbocos/voz-qualidade/medir/estudo_livro.py",
-  "work/esbocos/voz-qualidade/medir/bons_professores.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796919151.6628819,
+   "r": "voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente"
+  },
   {
    "t": 1796916606.8461864,
    "r": "o cérebro por motivo, 2ª parte (quem atende anota; resumo/Titan na virada; estudo quando dá; plantão renasce com módulo novo); prova_ciclo 23/23, prova_plantao 132/132 — falta ver no PC de verdade"
@@ -41,10 +42,6 @@
   {
    "t": 1796912173.0750277,
    "r": "o cérebro recebe a frase por extenso; prova_aprende 84/84"
-  },
-  {
-   "t": 1796911939.2238247,
-   "r": "Argus: corpo como fato em toda pergunta; 'Conferido' fora da conversa; prova_aprende 82/82"
   }
  ],
  "leu": 1796918434.0527923,
