@@ -1,21 +1,15 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# O CICLO DO CÉREBRO DA STELLA (08/12 — a última peça do cérebro "praticamente final"; o dono: "quanto antes, melhor"). O plantão do PC
-# chama passo() a cada volta (ele já bate a cada 10 s; o ciclo só age de PERÍODO em período). Num passo, na ordem:
-#   1 · (a LISTA do que ela não sabe e os LIVROS saíram do período em 10/12: rodam por MOTIVO — motivos(), abaixo)
-#   2 · O TITAN: a conferência da semana (cotas.semanal — uma pendência por semana) e a sobra do mês (cotas.sobra_estudo — pergunta ao
-#       dono; esquecido e sem pendências, libera).
-#   3 · O ESTUDO: se PODE estudar agora (a hora do estudo, o dono parado, ninguém usando a placa) — algumas rodadas das faixas abertas
-#       (estudo.estuda com estudo.faz), guardando a fila; o dono chamou = para.
-# Tudo o que decide é injetável (a prova troca); nada aqui gasta sem passar pelas cotas. QUEM CHAMA: o plantão do PC (central/plantao.py
-# estudo_sozinho, numa linha ao lado — o plantão nunca espera o estudo), com as funções de verdade (central/dono.py, a placa, as cotas).
+# O CICLO DO CÉREBRO DA STELLA (08/12; POR MOTIVO desde 10/12 — ver abaixo). O plantão do PC chama motivos() a cada batida e passo() de
+# minuto em minuto, numa linha ao lado (central/plantao.py por_motivo e estudo_sozinho — o plantão nunca espera o cérebro), com as
+# funções de verdade (central/dono.py, a placa, as cotas). Tudo o que decide é injetável (a prova troca); nada aqui gasta sem passar
+# pelas cotas.
 # Prova: work/stella/provas/prova_ciclo.py
 import os, time, datetime
 sys.path.insert(0, casa.cerebro()); import cotas, estudo
 
-PERIODO = 30 * 60          # o ciclo age no máximo a cada 30 min (o plantão chama mais vezes; o resto é ignorado)
+PERIODO = 30 * 60          # só a pergunta da SOBRA ao Titan é de 30 em 30 min (a regra dela conta horas); o resto roda por MOTIVO (abaixo)
 NOITE = (0, 7)             # a hora do estudo grande: da meia-noite às 7 (hora do PC); de dia, só a SOBRA que o dono liberou
 RODADAS = 6                # rodadas por passo (cada rodada = um item por faixa aberta): o estudo é em passos pequenos que guardam onde pararam
-_ULTIMO = [0.0]
 
 
 def hora_do_estudo(agora=None, liberado=False):
@@ -36,72 +30,93 @@ def memoria_do_dia(agora=None, pensa=None):
 
 
 # POR MOTIVO, NÃO POR TEMPO (dono 10/12 12:20: "por que por tempo e não por lógica?" — o intervalo de 30 min não protege cota nenhuma,
-# quem protege são as cotas; ele só fazia tudo esperar até meia hora sem razão). Cada coisa LEVE do cérebro roda quando o MOTIVO dela
-# acontece — o plantão chama motivos() a cada batida, e ela só age se o estado mudou:
+# quem protege são as cotas; ele só fazia tudo esperar até meia hora sem razão). Cada coisa do cérebro roda quando o MOTIVO dela acontece:
+#   · A LISTA do que ela não sabe (estudo.lista) e os exercícios (placar): quando uma conversa acaba de ser GUARDADA — quem atendeu
+#     anota (conversa_guardada, chamada pelo atendimento, central/vigia.atende: vale igual no PC e na nuvem);
 #   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
-#   · A LISTA do que ela não sabe (estudo.lista) e os exercícios (placar): quando há CASO novo (uma conversa acabou de ser guardada).
-# O que é de fato sobre tempo continua no passo(): o resumo de ontem (o dia virou), o Titan (a semana virou) e a hora do estudo.
-# FALTA (as próximas linhas da tabela aprovada): o resumo, o Titan e o estudo também saírem do período.
+#   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
+#   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e é a hora (de noite, ou de dia com a sobra).
+# O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
+# do dia e da semana, "o dono parou" (olhado de minuto em minuto pelo plantão) e a pergunta da SOBRA (a regra dela conta horas).
 _VISTO = {}      # motivo → a marca do estado já atendido
 _DEPOIS = {}     # motivo → quando tentar de novo (falhou: sem internet) — não martela a cada batida
+_FALHAS = {}     # motivo → quantas vezes seguidas falhou (a espera dobra: 1 min, 2, 4… até o PERÍODO)
 TENTA_DE_NOVO = 60
 LIVROS = None     # a pasta dos livros (a prova troca); None = work/stella/conhecimentos
+_TRAVA_LISTA = __import__('threading').Lock()
 
 
-def _marca_livros():
+def _marca_livros(agora):
     import glob
     return tuple((os.path.basename(p), os.path.getsize(p), int(os.path.getmtime(p))) for p in sorted(glob.glob(os.path.join(LIVROS or casa.stella('conhecimentos'), '*.md'))))
 
 
-def _marca_casos():
-    import aprende
-    try: st = os.stat(aprende.pasta('casos.jsonl')); return (st.st_size, int(st.st_mtime))
-    except OSError: return None
-
-
-def _livros():
+def _livros(agora):
     import aprende; r = aprende.le_livros(LIVROS); return r if r['novas'] or r['sairam'] else None
 
 
-def _lista():
-    fila = estudo.le(); r = {'novos': estudo.lista(fila)}
-    try:
-        import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
-    except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
-    if r['novos'] or r['exercicios']: estudo.grava(fila)
-    return r if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)) else None
+def _titan(agora): cotas.semanal(agora); return None   # a pendência da semana tem id fixo: não repete
 
 
-MOTIVOS = (('livros', _marca_livros, _livros), ('casos', _marca_casos, _lista))
+MOTIVOS = (('livros', _marca_livros, _livros),                                                             # qualquer corpo
+           ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
+           ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan))
 
 
-def motivos(agora=None, quais=MOTIVOS):
+def motivos(agora=None, quais=None):
     """uma batida: para cada motivo, se o estado mudou desde a última vez, reage. Volta só o que de fato fez ({} = nada mudou)."""
     agora = agora or time.time(); feito = {}
-    for nome, marca, reage in quais:
-        try: m = marca()
+    for nome, marca, reage in (quais if quais is not None else MOTIVOS):
+        try: m = marca(agora)
         except Exception: continue
         if m == _VISTO.get(nome, ()) or agora < _DEPOIS.get(nome, 0): continue
-        try: r = reage(); _VISTO[nome] = m; _DEPOIS.pop(nome, None)
-        except Exception as e: r = 'erro (tento de novo em %d s): %s' % (TENTA_DE_NOVO, str(e)[:80]); _DEPOIS[nome] = agora + TENTA_DE_NOVO
+        try: r = reage(agora); _VISTO[nome] = m; _DEPOIS.pop(nome, None); _FALHAS.pop(nome, None)
+        except Exception as e:
+            espera = min(TENTA_DE_NOVO * 2 ** _FALHAS.get(nome, 0), PERIODO); _FALHAS[nome] = _FALHAS.get(nome, 0) + 1
+            r = 'erro (tento de novo em %d s): %s' % (espera, str(e)[:80]); _DEPOIS[nome] = agora + espera
         if r: feito[nome] = r
     return feito
 
 
+def conversa_guardada(pasta=None):
+    """QUEM ATENDEU ANOTA (dono 10/12 12:26): uma conversa acabou de ser guardada nos casos → a lista do que ela não sabe e os exercícios,
+    na hora, no corpo que atendeu (PC ou nuvem). pasta = a caixa do aprendizado de quem atendeu (a mesma dos casos)."""
+    with _TRAVA_LISTA:
+        if pasta and estudo.PASTA != pasta: estudo.PASTA = pasta
+        fila = estudo.le(); r = {'novos': estudo.lista(fila)}
+        try:
+            import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
+        except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
+        if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)): estudo.grava(fila)
+        return r
+
+
+def tem_fila():
+    """há o que estudar? — pela cópia desta máquina (não vai à nuvem a cada minuto). Sem cópia legível: deixa o estudo olhar."""
+    import json
+    try: return any(json.loads(l).get('estado') == 'fila' for l in open(estudo._arq(), encoding='utf-8') if l.strip())
+    except (OSError, ValueError, AttributeError): return True
+
+
+_SOBRA = {'quando': 0.0, 's': None}   # a pergunta da sobra ao Titan: no máximo de PERÍODO em PERÍODO (a regra dela conta horas de espera)
+_DISSE = [None]                       # o último motivo de NÃO estudar que foi ao registro (só vai de novo quando muda)
+
+
 def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, pendencias_do_dono=lambda: 0,
           resposta_sobra=lambda: (None, None, 0), fazer=None, pc=None, forca=False):
-    """UMA volta do ciclo. Volta o que fez (para o registro e a prova)."""
+    """O ESTUDO, QUANDO DÁ (o plantão olha de minuto em minuto, uma volta de cada vez): há item na fila, o dono parou, a placa está livre
+    e é a hora — então estuda algumas rodadas e, continuando a dar, a volta seguinte segue dali (sem esperar 30 min entre elas).
+    'agiu' = estudou, ou o motivo de não estudar MUDOU (o registro não repete a mesma espera a cada minuto). forca = a prova."""
     agora = agora or time.time(); feito = {'agiu': False}
-    if not forca and agora - _ULTIMO[0] < PERIODO: return feito
-    _ULTIMO[0] = agora; feito['agiu'] = True
-    try: feito['memoria'] = memoria_do_dia(agora)                                                     # (f) o resumo de ontem, com link
-    except Exception as e: feito['memoria'] = 'erro: %s' % str(e)[:80]
-    cotas.semanal(agora)                                                                                # 2 · o Titan
-    dono, ultimo, esperou = resposta_sobra()
-    s = cotas.sobra_estudo(agora, pendencias_do_dono(), dono, ultimo, esperou); feito['sobra'] = s
-    liberado = s.get('pode', 0) > 0
-    if dono_ocupado() or placa_ocupada(): feito['estudo'] = 'esperando: o dono ou a placa estão ocupados'; return feito
-    if not hora_do_estudo(agora, liberado): feito['estudo'] = 'fora da hora do estudo (de dia, só com a sobra liberada)'; return feito
+    def nao(m):
+        feito['estudo'] = m; feito['agiu'] = bool(forca) or m != _DISSE[0]; _DISSE[0] = m; return feito
+    if dono_ocupado() or placa_ocupada(): return nao('esperando: o dono ou a placa estão ocupados')
+    if not tem_fila(): return nao('a fila do estudo está vazia')
+    if forca or _SOBRA['s'] is None or agora - _SOBRA['quando'] >= PERIODO:
+        dono, ultimo, esperou = resposta_sobra()
+        _SOBRA.update(quando=agora, s=cotas.sobra_estudo(agora, pendencias_do_dono(), dono, ultimo, esperou))
+    s = _SOBRA['s']; feito['sobra'] = s
+    if not hora_do_estudo(agora, s.get('pode', 0) > 0): return nao('fora da hora do estudo (de dia, só com a sobra liberada)')
     r = estudo.estuda(fazer or estudo.faz, agora, tudo=False, pc=pc, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS,
-                      pagos=s.get('pode', 0))   # 3 · o estudo — o Claude só com a sobra que o dono liberou; de noite sem ela, só o grátis
-    feito['estudo'] = r['fim']; return feito
+                      pagos=s.get('pode', 0))   # o Claude só com a sobra que o dono liberou; de noite sem ela, só o grátis
+    feito['agiu'] = True; feito['estudo'] = r['fim']; _DISSE[0] = None; return feito

@@ -118,6 +118,14 @@ def _aprende(CX=None):   # o aprendizado da Stella (cerebro/aprende.py), na caix
     except Exception: return None
 
 
+def _anota(pasta, log):   # POR MOTIVO (10/12): a conversa foi guardada → a lista do que ela não sabe, na hora, no corpo que atendeu
+    try:
+        sys.path.insert(0, casa.cerebro()); import ciclo
+        r = ciclo.conversa_guardada(pasta)
+        if r.get('novos'): log('fila do estudo: %d item(ns) novo(s) desta conversa' % r['novos'])
+    except Exception as e: log('fila do estudo (segue): %s' % str(e)[:160])
+
+
 EXERCICIO = re.compile(r'^\s*(?:argus[\s,:]+)?(?:faz|faça|faca|começa|comece)?\s*(?:o|um)?\s*(exerc[ií]cio|estuda|estude)\b', re.I)
 
 
@@ -347,6 +355,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
                 if nova and nova.get('estado') == 'pendente':   # um fato que repeti: não guardo sozinho, pergunto (o silêncio não é aprovação)
                     diz('Senhor, a "%s" já respondi %d vezes "%s". Guardo essa resposta na memória? (sim ou não)' % (nova['pergunta'][:80], ap.APRENDE_EM, nova['resposta'][:200]))
                 elif nova: log('aprendi com o uso: "%s" → "%s"' % (' / '.join(nova.get('perguntas') or [])[:80], nova.get('resposta', '')[:80]))
+                threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:

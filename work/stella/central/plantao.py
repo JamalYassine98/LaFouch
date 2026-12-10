@@ -99,12 +99,23 @@ def ha_codigo_novo():
     return bool(r) and bool(REDE.get('commit')) and not r[0].startswith(str(REDE['commit']))
 
 
+def carregados():
+    """os arquivos da Stella (work/stella) que este processo já carregou como módulo — o que ele só volta a ler se recomeçar."""
+    raiz = os.path.abspath(casa.stella()) + os.sep; eu = os.path.abspath(__file__); out = set()
+    for m in list(sys.modules.values()):
+        f = getattr(m, '__file__', None)
+        if f and os.path.abspath(f).startswith(raiz) and os.path.abspath(f) != eu and os.path.isfile(f): out.add(os.path.abspath(f))
+    return sorted(out)
+
+
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
     # o plantão recomeça quando ELE ou um módulo que ele carrega uma vez só muda no main (08/12 noite: a lista nova do olho–PC — o que
     # ele pode publicar no Teste — chegou ao disco, mas o trabalho.py já carregado seguia com a velha)
-    eu = os.path.abspath(__file__); meus = [eu, os.path.abspath(T.__file__)]; antes = [open(f, 'rb').read() for f in meus]
+    # (10/12: valia só para o trabalho.py; o ciclo do cérebro — ciclo, estudo, aprende, cotas — também é carregado uma vez e o código
+    # novo dele só valia no próximo religar. Agora: TODO módulo da Stella que este processo carregou.)
+    eu = os.path.abspath(__file__); meus = [eu] + carregados(); antes = [open(f, 'rb').read() for f in meus]
     entra('buscando o código')
     r = S.busca_codigo(R)   # com prazo: rede caída = desiste e conta por quê (05/12: um fetch sem prazo prendeu o plantão por horas)
     REDE.clear(); REDE.update({'online': r['online'], 'atualizado': r['atualizado'], 'commit': r['commit'], 'motivo_rede': r['motivo']})
