@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o cérebro por motivo, 2ª parte: quem atende anota a fila (PC e nuvem), o resumo quando o dia vira, o Titan quando a semana vira, o estudo quando dá (sem o período de 30 min) | work/stella/cerebro/ciclo.py, work/stella/central/vigia.py, work/stella/provas/prova_ciclo.py, work/stella/provas/prova_plantao.py |
+| ESBOCO | o plantão recomeça quando QUALQUER módulo da Stella que ele carregou uma vez muda (o ciclo novo valia só no próximo religar) | work/stella/central/plantao.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
