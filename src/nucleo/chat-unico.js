@@ -52,6 +52,10 @@
       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
       fala: chatFala,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
+      lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
+        var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
+        return u && u.lingua === 'es' ? 'es-US' : 'pt-BR';
+      },
       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
       envia: rep ? function () {} : chatEnvia });
@@ -153,9 +157,10 @@
   function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
-    var fim = function (texto, erro, falas) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
+    var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
       delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
       if (Array.isArray(falas) && falas.length) ele.falas = falas;
+      if (lingua) ele.lingua = lingua;
       saveSoon(); chatDesenha(); if (ele.falas) bfNova(ele);
     };
     if (para !== 'argus') return fim(RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.', true);   // a 112b; a regra da NUVEM só aceita o Argus
@@ -166,7 +171,7 @@
       (function olha() {
         nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
           var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
-          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.falas); }
+          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.falas, r.lingua); }
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
           if (Date.now() - t0 > CHAT_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
           setTimeout(olha, 3000);

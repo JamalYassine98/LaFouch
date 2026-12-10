@@ -1,8 +1,7 @@
 {
- "nome": "5.82.2",
+ "nome": "5.82.3",
  "notas": [
-  "O APK do Teste volta a sair com a chave de sempre: instala por cima, sem conflito.",
-  "No aplicativo novo, o microfone do chat usa o ouvido do próprio Android."
+  "O microfone ouve na língua da conversa: se o Argus respondeu em espanhol, ele passa a ouvir em espanhol."
  ],
- "build": 685
+ "build": 686
 }

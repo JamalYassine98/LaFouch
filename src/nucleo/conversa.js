@@ -13,7 +13,8 @@
   // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
   //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), nomes() (quem pode ser chamado no modo conversa),
   //      ouve(nível 0–1, ligado) (o modo conversa: a tela reage à voz), envia(texto),
-  //      voz(m) (o estado da fala do banco: preparando · pronta · falando · sem), vozToque(m), som() / somMuda() (a chave de som) }
+  //      voz(m) (o estado da fala do banco: preparando · pronta · falando · sem), vozToque(m), som() / somMuda() (a chave de som),
+  //      lingua() (a língua em que o microfone ouve: a da conversa) }
   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -23,7 +24,8 @@
   //   no APLICATIVO = o reconhecimento do próprio Android (o plugin LfOuve, android-extra/LfOuvePlugin.java: pede a permissão e ouve);
   //                   aplicativo de antes do plugin = não sabe ouvir (o microfone não aparece — nunca mais o caminho do navegador);
   //   no NAVEGADOR  = o reconhecimento do navegador, como sempre.
-  // null = este aparelho não sabe ouvir. liga(h) → { para() }, com h.texto(frase, terminou) · h.nivel(0–1) (opcional) · h.erro('permissao' | 'parou').
+  // null = este aparelho não sabe ouvir. liga(h) → { para() }, com h.lingua ('pt-BR' · 'es-US': a língua em que se ouve) · h.texto(frase, terminou) ·
+  // h.nivel(0–1) (opcional) · h.erro('permissao' | 'parou').
   function cvOuvido() {
     var C = window.Capacitor;
     if (C && C.isNativePlatform && C.isNativePlatform()) return C.Plugins && C.Plugins.LfOuve ? cvOuvidoApp(C.Plugins.LfOuve) : null;
@@ -37,7 +39,7 @@
       ouve('final', function (d) { h.texto(String(d.texto || '').trim(), true); });
       if (h.nivel) ouve('nivel', function (d) { h.nivel(+d.n || 0); });
       ouve('erro', function (d) { h.erro(d.motivo === 'permissao' ? 'permissao' : 'parou'); });
-      P.liga({ lingua: 'pt-BR' }).catch(function (e) { if (vivo) h.erro(e && e.code === 'NEGADO' ? 'permissao' : 'parou'); });
+      P.liga({ lingua: h.lingua || 'pt-BR' }).catch(function (e) { if (vivo) h.erro(e && e.code === 'NEGADO' ? 'permissao' : 'parou'); });
       return { para: function () {
         vivo = false; L.forEach(function (x) { Promise.resolve(x).then(function (k) { if (k && k.remove) k.remove(); }, function () {}); });
         P.desliga().catch(function () {});
@@ -46,7 +48,7 @@
   }
   function cvOuvidoNav(Rec) {
     return { liga: function (h) {
-      var r = new Rec(), vivo = true, med = null; r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true;
+      var r = new Rec(), vivo = true, med = null; r.lang = h.lingua || 'pt-BR'; r.continuous = true; r.interimResults = true;
       r.onresult = function (e) {
         var fim = '', meio = '';
         for (var i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fim += e.results[i][0].transcript) : (meio += e.results[i][0].transcript));
@@ -161,7 +163,7 @@
     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
     // aparelho, grátis). O nível da sua voz vai para o.ouve(0–1) (a Stella: o globo pulsa). Desliga sozinho quando a conversa sai da
     // tela, o app vai para o fundo ou depois de 2 min sem nenhuma fala. Aparelho que não sabe ouvir = o microfone não aparece.
-    var OUV = cvOuvido(), mic = c.querySelector('.cvMic'), ouv = null, quieto = 0, fala0 = 0;
+    var OUV = cvOuvido(), mic = c.querySelector('.cvMic'), ouv = null, ouvL = '', quieto = 0, fala0 = 0;
     var semAcento = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     api.chamado = function (txt) {   // a frase começa com um nome? (só ela vira mensagem)
       var n = semAcento(txt).replace(/^[^a-z]+/, ''), L = (o.nomes ? o.nomes() : []).map(semAcento);
@@ -179,7 +181,11 @@
     };
     var liga = function () {
       fala0 = Date.now(); api.ouvindo(true, 0, '');
+      // OUVE NA LÍNGUA DA CONVERSA (dono 10/12 19:50: falou "buen día" e o aparelho escreveu "bom dia" — ouvia sempre em português):
+      // o.lingua() = a língua da última resposta do robô; se ela mudar com o microfone ligado, ele religa na língua nova (respostaNova)
+      ouvL = o.lingua ? o.lingua() : 'pt-BR';
       var eu = ouv = OUV.liga({
+        lingua: ouvL,
         texto: function (t, terminou) {   // parou de falar: vai, se chamou alguém
           if (ouv !== eu) return; fala0 = Date.now(); api.ouvindo(true, api.nivel || 0.5, t);
           if (terminou && t) { inp.value = ''; if (api.chamado(t)) o.envia(t, api); }
@@ -199,7 +205,10 @@
       var u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
     };
     var falou = {};
-    api.respostaNova = function (m) { var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.falas) api.diz(m.texto); };
+    api.respostaNova = function (m) {
+      var k = (m.em || '') + '|' + m.texto; if (falou[k]) return; falou[k] = 1; if (!m.falas) api.diz(m.texto);
+      if (ouv && o.lingua && o.lingua() !== ouvL) { para(); liga(); }   // a conversa mudou de língua: o ouvido muda junto
+    };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
     c._cv = api; document.body.appendChild(c); api.desenha();
