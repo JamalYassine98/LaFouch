@@ -111,9 +111,16 @@ def _mudou(o_que):
 
 
 def comando(robo, texto):
-    """'Argus, aprende: X' / 'Argus, esquece: X' / 'Argus, mudou: X' → a resposta para o dono; None = não é um desses."""
+    """'Argus, aprende: X' / 'esquece: X' / 'mudou: X' / 'fato: nome = valor' → a resposta para o dono; None = não é um desses."""
     mu = MUDOU.match(texto or '')
     if mu and len(mu.group(1).strip()) >= 3: return _mudou(mu.group(1).strip()[:400])
+    fa = FATO.match(texto or '')
+    if fa:
+        import unicodedata
+        v = fa.group(2).strip(); cru = ''.join(c for c in unicodedata.normalize('NFD', v.lower()) if unicodedata.category(c) != 'Mn').strip(' .!')
+        f, k = fato(fa.group(1), None if cru in _NAO_SEI else v)
+        if f['fatos'][k]['valor'] is None: return 'Anotado, senhor: "%s" eu ainda não sei (assunto "%s"). Não invento: digo que vou confirmar e passo para o senhor.' % (k, f['assunto'])
+        return 'Anotado, senhor: %s = %s (assunto "%s"). Vale para todos os robôs a partir de agora.' % (k, f['fatos'][k]['valor'][:200], f['assunto'])
     m = ORDEM.match(texto or '')
     if not m or len(m.group(2).strip()) < 3: return None
     verbo, o_que = m.group(1).lower(), m.group(2).strip()[:400]
@@ -180,12 +187,18 @@ def _chave(nome): return ' '.join(sorted(palavras(nome)))   # o mesmo assunto, e
 def fichas(): return [a for a in _le('assuntos.jsonl') if isinstance(a, dict) and a.get('assunto')]
 
 
-def ficha(nome, oficio=TODOS, nomes=(), muda=False, fonte=''):
-    """a FICHA do assunto: cria, ou completa a que já existe (o mesmo assunto não entra duas vezes; os outros nomes se somam)."""
+def _ficha(A, nome): return next((a for a in A if _chave(a['assunto']) == _chave(nome)), None)
+
+
+def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
+    """a FICHA do assunto: cria, ou completa a que já existe (o mesmo assunto não entra duas vezes; os outros nomes se somam; o que
+    não foi dito fica como estava). Nova: de todos, fixa."""
     if not _chave(nome): raise ValueError('o assunto precisa de um nome')
-    A = fichas(); f = next((a for a in A if _chave(a['assunto']) == _chave(nome)), None)
-    if not f: f = {'assunto': nome.strip()[:60], 'nomes': [], 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
-    f['oficio'], f['muda'], f['fonte'] = oficio, bool(muda), (fonte or f.get('fonte', ''))[:300]
+    A = fichas(); f = _ficha(A, nome)
+    if not f: f = {'assunto': nome.strip()[:60], 'oficio': TODOS, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
+    if oficio is not None: f['oficio'] = oficio
+    if muda is not None: f['muda'] = bool(muda)
+    if fonte: f['fonte'] = fonte[:300]
     f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + list(nomes) if _chave(n) and _chave(n) != _chave(nome)})
     _grava('assuntos.jsonl', A); return f
 
@@ -200,11 +213,64 @@ def do_assunto(pergunta):
     return [n for _, n in sorted(achou, key=lambda x: -x[0])]
 
 
+def _valendo(robo):   # as lições em uso para este robô: a área dele, a que ele TOCA (08/12: as áreas não se misturam) ou o saber de todos
+    return [l for l in _le('licoes.jsonl') if (l.get('robo') in (robo, TODOS) or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]
+
+
+# OS FATOS DA LOJA NUM LUGAR SÓ (dono 10/12 08:10): o fato (prazo de entrega, troca, pagamento, garantia) mora na FICHA do assunto dele
+# — {nome: {valor, em}} —, é o dono quem diz ("Argus, fato: troca = até 7 dias com a nota") e as lições APONTAM para ele ({troca}) em
+# vez de copiar: mudou o fato, troca-se num lugar e nada se reestuda. valor None = AINDA NÃO SEI (dono: "alguns fatos não dá para saber
+# ainda" — o prazo e o frete dependem da API das transportadoras): ninguém inventa; a resposta é confirmar e passar ao WhatsApp dele.
+FATO = re.compile(r'^\s*(?:argus[\s,:]+)?fato\s*[:\-–]\s*([^=]{2,60}?)\s*=\s*(.+)$', re.I | re.S)
+_NAO_SEI = ('nao sei', 'ainda nao sei', 'nao sei ainda', '?', '')
+
+
+def fato(nome, valor=None, assunto=None):
+    """guarda UM fato na ficha do assunto dele (o assunto dito; senão o que o nome do fato acha; senão um assunto com o nome do fato).
+    valor None = ainda não sei. Volta (ficha, nome do fato)."""
+    a = assunto or next(iter(do_assunto(nome)), None) or nome
+    if not _ficha(fichas(), a): ficha(a)
+    A = fichas(); f = _ficha(A, a); F = f.setdefault('fatos', {})
+    k = next((n for n in F if _chave(n) == _chave(nome)), nome.strip().lower()[:60])
+    F[k] = {'valor': (str(valor).strip()[:300] or None) if valor is not None else None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    _grava('assuntos.jsonl', A); return f, k
+
+
+def fatos(pergunta):
+    """{nome do fato: valor ou None (ainda não sei)} dos assuntos de que a pergunta fala"""
+    A = [_chave(a) for a in do_assunto(pergunta)]
+    return {n: v.get('valor') for f in fichas() if _chave(f['assunto']) in A for n, v in (f.get('fatos') or {}).items()}
+
+
+# A RESPOSTA PRONTA (dono 10/12 08:10: "Gostei"): a lição pode guardar as PERGUNTAS que ela responde e a RESPOSTA já escrita — a pergunta
+# de todo dia é respondida da memória, sem IA. Só vale quando a pergunta do cliente é mesmo uma das dela (a maior parte das palavras), do
+# assunto achado; e se a resposta aponta para um fato que a loja ainda não sabe, ela NÃO responde (volta o que falta).
+def pronta(robo, pergunta, minimo=0.6):
+    """→ {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
+    nomes = do_assunto(pergunta); A = [_chave(a) for a in nomes]
+    if not A: return None
+    q = palavras(pergunta) | {w for a in nomes for w in palavras(a)}   # o cliente disse "frete": vale como o nome do assunto ("entrega")
+    melhor = None
+    for l in _valendo(robo):
+        if not l.get('resposta') or not l.get('assunto') or _chave(l['assunto']) not in A: continue
+        for p in l.get('perguntas') or []:
+            w = palavras(p); nota = len(q & w) / len(w) if w else 0
+            if nota >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l)
+    if not melhor: return None
+    l = melhor[1]; F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []
+    def poe(m):
+        v = F.get(_chave(m.group(1)))
+        if v is None: falta.append(m.group(1).strip())
+        return str(v or '')
+    texto = re.sub(r'\{([^{}]+)\}', poe, l['resposta'])
+    return {'resposta': None, 'falta': falta, 'licao': l} if falta else {'resposta': texto, 'licao': l}
+
+
 def licoes(robo, pergunta='', n=6):
     """as lições valendo (aprovadas pelo dono ou provadas) do ofício do robô, das que o TOCAM e do saber de todos: primeiro as do
     ASSUNTO de que a pergunta fala, depois as que têm palavra em comum. Sem assunto achado: as que mais têm a ver e, sem palavra em
     comum, as mais novas (uma lição do dono vale sempre um pouco)."""
-    L = [l for l in _le('licoes.jsonl') if (l.get('robo') in (robo, TODOS) or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]   # a área dela, a que ela TOCA (08/12: as áreas não se misturam) ou o saber de todos
+    L = _valendo(robo)
     q = palavras(pergunta); A = [_chave(a) for a in do_assunto(pergunta)]
     dele = lambda l: bool(l.get('assunto')) and _chave(l['assunto']) in A
     comum = lambda l: len(q & palavras(l.get('texto')))
@@ -218,6 +284,9 @@ def para_o_cerebro(robo, pergunta):
     partes = []
     l = licoes(robo, pergunta)
     if l: partes.append('O QUE O DONO TE ENSINOU (vale sempre):\n' + l)
+    F = fatos(pergunta)
+    if F: partes.append('OS FATOS DA LOJA (só estes valem; o que está "ainda não sei" você NÃO inventa: diga que vai confirmar e passe para o '
+                        'WhatsApp do dono):\n' + '\n'.join('- %s: %s' % (n, v if v is not None else 'ainda não sei') for n, v in sorted(F.items())))
     e = exemplos(robo, pergunta)
     if e: partes.append('CASOS PARECIDOS QUE VOCÊ JÁ VIVEU:\n' + e)
     return '\n\n'.join(partes)
