@@ -1,8 +1,8 @@
 {
- "nome": "5.82.1",
+ "nome": "5.82.2",
  "notas": [
-  "A voz do Argus ficou mais rápida: cada frase é guardada separada no banco de falas e reaproveitada em outras respostas.",
-  "A primeira frase já toca enquanto as outras são gravadas."
+  "O APK do Teste volta a sair com a chave de sempre: instala por cima, sem conflito.",
+  "No aplicativo novo, o microfone do chat usa o ouvido do próprio Android."
  ],
- "build": 684
+ "build": 685
 }

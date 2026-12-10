@@ -142,12 +142,28 @@ jobs:
           GSJT: ${{ secrets.GOOGLE_SERVICES_JSON_TESTE }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleOficialDebug
+          # A CHAVE FIXA VAI DITA AO GRADLE (10/12: o APK 684 saiu assinado com uma chave NOVA, "CN=Android Debug" criada na hora da
+          # compilação — o Gradle não usou a ~/.android/debug.keystore que o passo "Chave fixa" abriu — e o celular do dono recusou
+          # instalar por cima: "conflito com um pacote já existente"). Agora a chave não depende de o Gradle achá-la sozinho.
+          ls -la ~/.android/ || true; env | grep -i '^ANDROID' | sed 's/=.*/=…/' || true
+          ASSINA=""
+          if [ "$CHAVE_FIXA" = "1" ]; then ASSINA="-Pandroid.injected.signing.store.file=$HOME/.android/debug.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android"; fi
+          ./gradlew assembleOficialDebug $ASSINA
           rm -f app/google-services.json
           if [ -n "$GSJT" ]; then if printf '%s' "$GSJT" | grep -q '"project_info"'; then printf '%s' "$GSJT" > app/google-services.json; else echo "$GSJT" | base64 -d > app/google-services.json; fi; else echo "::warning::Sem GOOGLE_SERVICES_JSON_TESTE: o LaFouch Teste sai sem avisos de pedido"; fi
           S=$(python3 ../tools/patch-android-canal.py --sabor)   # o nome do sabor do teste mora só lá (nunca começa com "test")
-          ./gradlew assemble${S^}Debug
+          ./gradlew assemble${S^}Debug $ASSINA
           ls app/build/outputs/apk/oficial/debug/app-oficial-debug.apk app/build/outputs/apk/$S/debug/app-$S-debug.apk
+          # A TRAVA: com a chave fixa, os dois APKs têm de sair com a impressão digital DELA — senão a construção para aqui e nenhum
+          # APK que não instala por cima chega ao botão de atualização.
+          if [ "$CHAVE_FIXA" = "1" ]; then
+            FIXA=$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA256:' | tr -d ' \t')
+            for A in app/build/outputs/apk/oficial/debug/app-oficial-debug.apk app/build/outputs/apk/$S/debug/app-$S-debug.apk; do
+              DELE=$(keytool -printcert -jarfile "$A" | grep -m1 'SHA256:' | tr -d ' \t')
+              echo "$A · $DELE"
+              [ -n "$FIXA" ] && [ "$DELE" = "$FIXA" ] || { echo "::error::o APK $A não saiu com a chave fixa (chave: $FIXA)"; exit 1; }
+            done
+          fi
           cp app/build/outputs/apk/$S/debug/app-$S-debug.apk app/build/outputs/apk/LaFouch-Teste-debug.apk
 
       - name: Guardar os APKs
