@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto: fala travada não segura a fila + a língua da fala",
+ "arquivos": [
+  "work/stella/central/plantao.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796930754.2848535,
@@ -44,7 +47,7 @@
    "r": "voz: teste do gerador pela troca de timbre com fala-fonte de paraguaios (ElevenLabs, 120 créditos) — o dono, às cegas: 'melhorou DEMAIS'; falta confirmar a identidade, medir com a régua e decidir o livro de falas"
   }
  ],
- "leu": 1796930510.1359017,
+ "leu": 1796931086.99735,
  "bateria": {
   "C": 381637,
   "B": 95305,
