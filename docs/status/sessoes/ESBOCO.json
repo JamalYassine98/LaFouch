@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "tirar a lição de teste da Memória do Argus (dono 16:21 'pode tirar')",
- "arquivos": [
-  "work/stella/memoria/tira_licao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796930754.2848535,
+   "r": "lição de teste: programa pronto e pedido na caixa do PC, ESPERANDO — o motor de voz do PC travou às 16:19 na fala 'Preséntemela cuando quiera.' (parado no passo 81/1000, fila do plantão presa); defeitos meus achados: sem limite por fala, língua errada (espanhol sem ¿¡ñ vira pt), disputa da placa"
+  },
   {
    "t": 1796929980.204199,
    "r": "banco de falas por frase: cérebro no main + app v684 mandado publicar no Teste (simulação 21/21 e 8/8); demora do pensar: achado — quase toda resposta sai pelo Haiku (o degrau PC ficou doente desde que a voz começou a usar a placa, 15:41)"
@@ -40,10 +42,6 @@
   {
    "t": 1796920897.7913942,
    "r": "voz: teste do gerador pela troca de timbre com fala-fonte de paraguaios (ElevenLabs, 120 créditos) — o dono, às cegas: 'melhorou DEMAIS'; falta confirmar a identidade, medir com a régua e decidir o livro de falas"
-  },
-  {
-   "t": 1796920169.6395686,
-   "r": "voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)"
   }
  ],
  "leu": 1796930510.1359017,
