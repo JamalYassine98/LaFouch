@@ -6,7 +6,7 @@
 # Ninguém do gabarito entra como exemplo a mais (a pessoa da prova nunca é ouvida no estudo). Nada é gravado no gabarito.
 #   python3 estudo_livro.py <língua: es|pt> [--whisper]     (--whisper: os dois ouvidos; ouve os clipes dos 150 melhores — demora)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)
-import os, json, itertools
+import os, json
 import numpy as np
 LG = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('es', 'pt') else 'es'
 COM_WHISPER = '--whisper' in sys.argv
@@ -14,9 +14,6 @@ _argv = sys.argv; sys.argv = ['bons_professores.py'] + (['--pt'] if LG == 'pt' e
 import bons_professores as bp   # a régua do professor e as notas de cada pessoa do livro (sem --grava: o gabarito não muda)
 sys.argv = _argv
 import estuda_gabarito as eg    # o gabarito: os pedaços, a melodia de cada um, os grupos da prova (ele roda a prova de hoje ao carregar)
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
 print('\n===== O LIVRO INTEIRO · %s =====' % LG, flush=True)
 M = {x['id'][3:]: x['m'] for x in bp.D if x.get('cv') and x.get('m') is not None}          # o clipe → a melodia inteira dele (a mesma medida do gabarito)
 DONO = {x['id'][3:]: x['cid'] for x in bp.D if x.get('cv')}
@@ -40,30 +37,8 @@ def exemplos(n):
     return np.array(X, dtype=float).reshape(-1, largura), np.array(Y, dtype=int), gente
 
 
-nova = lambda C: make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=5000, class_weight='balanced'))
-
-
-def prova(Xg, Xe, Ye, C=0.05):
-    """a prova de sempre nesta língua, estudando também os exemplos a mais → (pedaços certos, pedaços, trios certos, trios)"""
-    s = eg.LG == LG; ok = n = trio_ok = trio_n = 0
-    for g in sorted(set(eg.Q[s])):
-        te = s & (eg.Q == g); tr = s & (eg.Q != g)
-        if len(set(eg.Y[tr])) < 2: continue
-        clf = nova(C).fit(np.vstack([Xg[tr], Xe]) if len(Xe) else Xg[tr], np.concatenate([eg.Y[tr], Ye]) if len(Xe) else eg.Y[tr])
-        col = {c: i for i, c in enumerate(clf.classes_)}; P = clf.predict_proba(Xg[te])
-        for i, p in zip(np.where(te)[0], P):
-            ok += clf.classes_[int(p.argmax())] == eg.Y[i]; n += 1
-        tipos = list(eg.Y[te])
-        if str(g).startswith('tat-') and len(set(tipos)) == len(tipos) >= 2 and all(t in col for t in tipos):   # a MESMA frase de 2–3 jeitos: qual é qual
-            melhor = max(itertools.permutations(tipos), key=lambda pm: sum(np.log(P[j, col[pm[j]]] + 1e-9) for j in range(len(tipos))))
-            trio_n += 1; trio_ok += list(melhor) == tipos
-    return ok, n, trio_ok, trio_n
-
-
-def linha(nome, r, Ye):
-    ok, n, to, tn = r
-    print('%-40s cada pedaço %3d de %3d (%2.0f%%) · a mesma frase de 2–3 jeitos %2d de %2d (%2.0f%%) · exemplos a mais: %d (afirma %d · pergunta %d · exclama %d)'
-          % (nome, ok, n, 100 * ok / max(n, 1), to, tn, 100 * to / max(tn, 1), len(Ye), (Ye == 0).sum(), (Ye == 1).sum(), (Ye == 2).sum()), flush=True)
+from prova_extra import prova as _prova, linha
+prova = lambda Xg, Xe, Ye, C=0.05: _prova(eg, LG, Xg, Xe, Ye, C)
 
 
 print('pessoas com nota ≥ 0,5 fora da prova: pergunta %d · exclama %d · pessoas do gabarito (ficam fora do estudo a mais): %d'
