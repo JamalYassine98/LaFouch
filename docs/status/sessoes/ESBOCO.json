@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "banco de falas por FRASE (dono 16:09 'Concordo') + por que o Argus demora a pensar",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "src/nucleo/falas.js"
+ ],
  "ultimas": [
   {
    "t": 1796928179.6891742,
@@ -44,7 +47,7 @@
    "r": "voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente"
   }
  ],
- "leu": 1796927909.8901093,
+ "leu": 1796929647.4188085,
  "bateria": {
   "C": 381637,
   "B": 95305,
