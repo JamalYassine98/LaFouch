@@ -221,7 +221,7 @@ def _memoria(CX=None):   # a MEMÓRIA DA STELLA (cerebro/memoria.py): o cérebro
 # respondido nem com que código. "Argus, onde você está?" → o lugar, a versão, desde quando está de pé e — o que denuncia o "atualizou
 # mas usou código antigo" — que partes em uso são mais velhas que o arquivo do disco. Sem cérebro: responde na hora, sempre.
 _NASCI = globals().get('_NASCI') or time.time()   # quando ESTE corpo ficou de pé (a troca de código sem religar mantém a hora)
-ONDE_ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(?:onde\s+(?:voc[eê]|vc)\s+est[aá]|qual\s+(?:[eé]\s+)?(?:a\s+)?(?:sua|tua)\s+vers[aã]o)\b', re.I)
+ONDE_ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(?:onde\s+(?:voc[eê]|vc|c[eê])\s+(?:est[aá]|t[aá])|qual\s+(?:[eé]\s+)?(?:a\s+)?(?:sua|tua)\s+vers[aã]o)\b', re.I)
 
 
 def quem_sou():

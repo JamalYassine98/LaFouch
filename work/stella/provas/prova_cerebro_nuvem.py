@@ -84,6 +84,17 @@ caso('e volta a crescer por cima delas sem misturar', aprende._le('licoes.jsonl'
 N3.fora = True; aprende._grava('licoes.jsonl', MUITAS); N3.fora = False; corpo(A); aprende._le('licoes.jsonl'); corpo(B)
 caso('sem internet, o caderno grande fica por mandar e sobe inteiro depois', aprende._le('licoes.jsonl') == MUITAS)
 guarda.PAGINA = 400000
+# 8 · A CÓPIA ESTRAGADA (10/12: no PC, licoes.jsonl virou só zeros numa queda e o Argus do PC não pensava mais): não é cópia — a nuvem refaz
+N4 = NuvemFalsa(); guarda.NUVEM = N4; Z = tempfile.mkdtemp(); corpo(Z)
+aprende._grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'a lição boa'}]); arqz = os.path.join(Z, 'aprendizado', 'licoes.jsonl')
+open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear()
+caso('a cópia de zeros não derruba a leitura: vale a nuvem', aprende._le('licoes.jsonl') == [{'robo': 'argus', 'licao': 'a lição boa'}])
+caso('e a cópia é refeita, inteira', 'a lição boa' in open(arqz, encoding='utf-8').read())
+regz = open(os.path.join(Z, 'sala', 'vigia.log'), encoding='utf-8').read()
+caso('fica escrito no registro que a cópia estava estragada', 'a cópia licoes.jsonl desta máquina estava estragada' in regz, regz)
+open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear(); N4.fora = True
+caso('estragada E sem internet: segue sem as lições, sem estourar', aprende._le('licoes.jsonl') == [])
+N4.fora = False
 # 5 · prova nunca escreve na nuvem de verdade
 guarda.NUVEM = None
 caso('uma caixa de prova (fora do cérebro de verdade) não fala com a nuvem', isinstance(guarda._nuvem(os.path.join(PC, 'x.jsonl')), guarda.SoCopia))

@@ -56,14 +56,21 @@ def _nuvem(arq=''): return NUVEM if NUVEM is not None else (Firestore() if _de_v
 
 
 def _copia(arq):
+    """a cópia desta máquina. None = não há — ou está ESTRAGADA (10/12: no PC, licoes.jsonl e roteador.jsonl viraram só zeros, de uma
+    queda no meio da gravação em 09/12, e toda leitura estourava: o Argus do PC dizia "não consegui pensar" a tudo, com a nuvem inteira).
+    Cópia que não se lê não é cópia: fica escrito no registro, a nuvem manda e le() a refaz."""
     try: return [json.loads(l) for l in open(arq, encoding='utf-8') if l.strip()]
     except OSError: return None
+    except ValueError as e:
+        _registra(arq, 'cérebro: a cópia %s desta máquina estava estragada (%s) — não uso; refaço da nuvem' % (os.path.basename(arq), type(e).__name__))
+        return None
 
 
 def _guarda_copia(arq, linhas, por_mandar):
     os.makedirs(os.path.dirname(arq), exist_ok=True); t = '%s.novo-%d-%d' % (arq, os.getpid(), threading.get_ident())   # cada um com o seu rascunho
     with open(t, 'w', encoding='utf-8') as o:
         for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
+        o.flush(); os.fsync(o.fileno())   # no disco ANTES de trocar: a máquina que cai no meio não deixa um arquivo de zeros no lugar da cópia
     os.replace(t, arq)
     if por_mandar: open(arq + '.por-mandar', 'w').write(str(time.time()))
     elif os.path.exists(arq + '.por-mandar'): os.remove(arq + '.por-mandar')
@@ -82,10 +89,13 @@ def _avisa(o_que, col, doc, arq, e):
     """O CÉREBRO NUNCA FALHA CALADO (dono 07/12 11:23): todo erro com a nuvem fica escrito no registro do corpo onde ele está — a pasta
     da cópia é <caixa>/<parte>/<arquivo>, o registro é <caixa>/sala/vigia.log (no PC: a central; na nuvem: o trabalho; numa prova: a
     caixa dela). Só a coleção, o documento e o motivo."""
+    _registra(arq, 'cérebro: não %s %s/%s na nuvem (%s) — sigo com a cópia%s' % (o_que, col, doc, _motivo(e), ', fica por mandar' if o_que == 'mandou' else ''))
+
+
+def _registra(arq, texto):   # o registro do corpo onde a cópia está: <caixa>/sala/vigia.log
     try:
         reg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(arq))), 'sala', 'vigia.log'); os.makedirs(os.path.dirname(reg), exist_ok=True)
-        open(reg, 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + 'cérebro: não %s %s/%s na nuvem (%s) — sigo com a cópia%s\n'
-                                               % (o_que, col, doc, _motivo(e), ', fica por mandar' if o_que == 'mandou' else ''))
+        open(reg, 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + texto + '\n')
     except Exception: pass
 
 
