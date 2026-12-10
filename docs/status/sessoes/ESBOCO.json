@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aprender com o uso, parte 2: o fato repetido 3 vezes vira PERGUNTA ao dono (guardo?) pelo aprova/recusa que já existe",
- "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796914249.93787,
+   "r": "aprender com o uso parte 2: fato repetido 3 vezes vira pergunta ao dono (guardo? sim/não); prova_aprende 103/103 — falta ver no celular do dono"
+  },
   {
    "t": 1796914021.2484696,
    "r": "aprender com o uso: resposta pensada igual 3 vezes vira resposta da memória (só cortesia e resposta viva; reclamação desfaz); ciclo do cérebro confirmado no PC; prova_aprende 99/99 — falta ver no celular do dono"
@@ -42,10 +42,6 @@
   {
    "t": 1796908021.6000998,
    "r": "a memória responde por pedaços + resposta viva; as 11 frases do dono na prova (prova_aprende 78/78)"
-  },
-  {
-   "t": 1796907666.7009342,
-   "r": "a memória responde primeiro (resposta pronta antes do cérebro) + 'resposta: pergunta = resposta'; prova_aprende 64/64"
   }
  ],
  "leu": 1796914168.0543523,
