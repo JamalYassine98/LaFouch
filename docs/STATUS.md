@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | um Argus só, parte 3 (começo): 'Argus, vai para a nuvem' — o PC sai da conversa por um prazo; e a espera de 15 s da fila (CONVERSANDO zerado a cada volta) | work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -322,6 +321,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 09:26 — ESBOCO: um Argus só parte 3 (começo): 'vai para a nuvem' + espera da fila; prova_aprende 59/59
 - 10/12 09:06 — ESBOCO: entender o cliente passo 1: abreviações + erro de digitação; prova_aprende 53/53
 - 10/12 09:00 — ESBOCO: achada a causa do 'não consegui pensar' do PC (cópias de zeros) e consertada no guarda.py; prova_cerebro_nuvem 23/23
 - 10/12 08:52 — ESBOCO: um Argus só parte 1: o corpo diz quem é; prova_aprende 48/48
@@ -331,7 +331,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 08:14 — ESBOCO: regras da casa: o cérebro aceita o caderno 'assuntos'; casa_vivo 65/65; publicado só no lafouch-stella
 - 10/12 08:12 — ESBOCO: conhecimento organizado parte 1: ficha do assunto + busca por assunto; prova_aprende 28/28; falta a casa aceitar o caderno 'assuntos'
 - 10/12 07:30 — ESBOCO: estudo: o assunto mudou — lições do assunto aposentadas e só ele volta à fila ("Argus, mudou: …"); prova_estudo 53/53
-- 10/12 07:23 — ESBOCO: regras da casa da Stella aceitam as páginas da memória (caderno-pN): casa_vivo 58/58, publicado só no lafouch-stella; teste e oficial sem publicar
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

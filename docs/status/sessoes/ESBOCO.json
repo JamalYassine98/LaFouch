@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "um Argus só, parte 3 (começo): 'Argus, vai para a nuvem' — o PC sai da conversa por um prazo; e a espera de 15 s da fila (CONVERSANDO zerado a cada volta)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796905602.7034032,
+   "r": "um Argus só parte 3 (começo): 'vai para a nuvem' + espera da fila; prova_aprende 59/59"
+  },
   {
    "t": 1796904405.858875,
    "r": "entender o cliente passo 1: abreviações + erro de digitação; prova_aprende 53/53"
@@ -42,10 +42,6 @@
   {
    "t": 1796898628.7398455,
    "r": "estudo: o assunto mudou — lições do assunto aposentadas e só ele volta à fila (\"Argus, mudou: …\"); prova_estudo 53/53"
-  },
-  {
-   "t": 1796898182.073329,
-   "r": "regras da casa da Stella aceitam as páginas da memória (caderno-pN): casa_vivo 58/58, publicado só no lafouch-stella; teste e oficial sem publicar"
   }
  ],
  "leu": 1796905518.3256817,
