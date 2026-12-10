@@ -530,6 +530,54 @@
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  // O OUVIDO do modo conversa — um jeito só para a conversa, o aparelho certo por baixo (conserto 10/12, dono: "apertar [o microfone]
+  // fecha o app": o reconhecimento de fala do navegador não existe dentro de aplicativo Android, e o app nem tinha a permissão do microfone):
+  //   no APLICATIVO = o reconhecimento do próprio Android (o plugin LfOuve, android-extra/LfOuvePlugin.java: pede a permissão e ouve);
+  //                   aplicativo de antes do plugin = não sabe ouvir (o microfone não aparece — nunca mais o caminho do navegador);
+  //   no NAVEGADOR  = o reconhecimento do navegador, como sempre.
+  // null = este aparelho não sabe ouvir. liga(h) → { para() }, com h.texto(frase, terminou) · h.nivel(0–1) (opcional) · h.erro('permissao' | 'parou').
+  function cvOuvido() {
+    var C = window.Capacitor;
+    if (C && C.isNativePlatform && C.isNativePlatform()) return C.Plugins && C.Plugins.LfOuve ? cvOuvidoApp(C.Plugins.LfOuve) : null;
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    return Rec ? cvOuvidoNav(Rec) : null;
+  }
+  function cvOuvidoApp(P) {
+    return { liga: function (h) {
+      var vivo = true, L = [], ouve = function (ev, f) { L.push(P.addListener(ev, function (d) { if (vivo) f(d || {}); })); };
+      ouve('parcial', function (d) { h.texto(String(d.texto || '').trim(), false); });
+      ouve('final', function (d) { h.texto(String(d.texto || '').trim(), true); });
+      if (h.nivel) ouve('nivel', function (d) { h.nivel(+d.n || 0); });
+      ouve('erro', function (d) { h.erro(d.motivo === 'permissao' ? 'permissao' : 'parou'); });
+      P.liga({ lingua: 'pt-BR' }).catch(function (e) { if (vivo) h.erro(e && e.code === 'NEGADO' ? 'permissao' : 'parou'); });
+      return { para: function () {
+        vivo = false; L.forEach(function (x) { Promise.resolve(x).then(function (k) { if (k && k.remove) k.remove(); }, function () {}); });
+        P.desliga().catch(function () {});
+      } };
+    } };
+  }
+  function cvOuvidoNav(Rec) {
+    return { liga: function (h) {
+      var r = new Rec(), vivo = true, med = null; r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true;
+      r.onresult = function (e) {
+        var fim = '', meio = '';
+        for (var i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fim += e.results[i][0].transcript) : (meio += e.results[i][0].transcript));
+        h.texto((fim || meio).trim(), !!fim.trim());
+      };
+      r.onend = function () { if (vivo) try { r.start(); } catch (e) { h.erro('parou'); } };   // o aparelho fecha sozinho de tempos em tempos: reabre
+      r.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') h.erro('permissao'); };
+      try { r.start(); } catch (e) { setTimeout(function () { if (vivo) h.erro('parou'); }, 0); }
+      // o NÍVEL da voz (para o globo): o mesmo microfone, só o volume — nada é gravado nem sai do aparelho
+      if (h.nivel && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+        if (!vivo) { st.getTracks().forEach(function (k) { k.stop(); }); return; }
+        var ac = new AudioContext(), an = ac.createAnalyser(), d = new Uint8Array(256), mede = true; an.fftSize = 512; ac.createMediaStreamSource(st).connect(an);
+        (function passo() { if (!mede) return; an.getByteTimeDomainData(d); var s = 0; for (var i = 0; i < d.length; i++) { var v = (d[i] - 128) / 128; s += v * v; }
+          h.nivel(Math.min(1, Math.sqrt(s / d.length) * 4)); requestAnimationFrame(passo); })();
+        med = function () { mede = false; st.getTracks().forEach(function (k) { k.stop(); }); ac.close(); };
+      }).catch(function () {});
+      return { para: function () { vivo = false; try { r.abort(); } catch (e) {} if (med) med(); } };
+    } };
+  }
   function cvCria(o) {
     var c = document.getElementById(o.id);
     if (c && c._cv) return c._cv;
@@ -619,7 +667,7 @@
     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
     // aparelho, grátis). O nível da sua voz vai para o.ouve(0–1) (a Stella: o globo pulsa). Desliga sozinho quando a conversa sai da
     // tela, o app vai para o fundo ou depois de 2 min sem nenhuma fala. Aparelho que não sabe ouvir = o microfone não aparece.
-    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition, mic = c.querySelector('.cvMic'), ouv = null, quieto = 0, fala0 = 0;
+    var OUV = cvOuvido(), mic = c.querySelector('.cvMic'), ouv = null, quieto = 0, fala0 = 0;
     var semAcento = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     api.chamado = function (txt) {   // a frase começa com um nome? (só ela vira mensagem)
       var n = semAcento(txt).replace(/^[^a-z]+/, ''), L = (o.nomes ? o.nomes() : []).map(semAcento);
@@ -632,34 +680,23 @@
       if (o.ouve) o.ouve(sim ? Math.max(0, Math.min(1, +nivel || 0)) : 0, !!sim);
     };
     var para = function () {
-      if (!ouv) return; var r = ouv; ouv = null; clearInterval(quieto); try { r.abort(); } catch (e) {}
-      if (api.medidor) { api.medidor.parar(); api.medidor = null; }
+      if (!ouv) return; var r = ouv; ouv = null; clearInterval(quieto); r.para();
       api.ouvindo(false); inp.value = '';
     };
     var liga = function () {
-      var r = new Rec(); r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true; ouv = r; fala0 = Date.now();
-      api.ouvindo(true, 0, '');
-      r.onresult = function (e) {
-        var fim = '', meio = '';
-        for (var i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fim += e.results[i][0].transcript) : (meio += e.results[i][0].transcript));
-        fala0 = Date.now(); api.ouvindo(true, api.nivel || 0.5, (fim || meio).trim());
-        if (fim.trim()) { var t2 = fim.trim(); inp.value = ''; if (api.chamado(t2)) o.envia(t2, api); }   // parou de falar: vai, se chamou alguém
-      };
-      r.onend = function () { if (ouv === r) try { r.start(); } catch (e) { para(); } };   // o aparelho fecha sozinho de tempos em tempos: reabre
-      r.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { para(); lfToast('Sem permissão para o microfone', 'erro'); } };
-      try { r.start(); } catch (e) { para(); return; }
-      // o NÍVEL da voz (para o globo): o mesmo microfone, só o volume — nada é gravado nem sai do aparelho
-      if (o.ouve && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.AudioContext) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
-        if (!ouv) { st.getTracks().forEach(function (k) { k.stop(); }); return; }
-        var ac = new AudioContext(), an = ac.createAnalyser(), d = new Uint8Array(256), vivo = true; an.fftSize = 512; ac.createMediaStreamSource(st).connect(an);
-        (function mede() { if (!vivo) return; an.getByteTimeDomainData(d); var s = 0; for (var i = 0; i < d.length; i++) { var v = (d[i] - 128) / 128; s += v * v; }
-          api.nivel = Math.min(1, Math.sqrt(s / d.length) * 4); if (ouv) o.ouve(api.nivel, true); requestAnimationFrame(mede); })();
-        api.medidor = { parar: function () { vivo = false; st.getTracks().forEach(function (k) { k.stop(); }); ac.close(); } };
-      }).catch(function () {});
+      fala0 = Date.now(); api.ouvindo(true, 0, '');
+      var eu = ouv = OUV.liga({
+        texto: function (t, terminou) {   // parou de falar: vai, se chamou alguém
+          if (ouv !== eu) return; fala0 = Date.now(); api.ouvindo(true, api.nivel || 0.5, t);
+          if (terminou && t) { inp.value = ''; if (api.chamado(t)) o.envia(t, api); }
+        },
+        nivel: o.ouve ? function (n) { if (ouv !== eu) return; api.nivel = n; o.ouve(n, true); } : null,
+        erro: function (m) { if (ouv !== eu) return; para(); if (m === 'permissao') lfToast('Sem permissão para o microfone', 'erro'); }
+      });
       quieto = setInterval(function () { if (Date.now() - fala0 > 120000 || document.hidden || !c.isConnected) para(); }, 2000);
     };
     api.para = para;
-    if (!Rec) mic.hidden = true;
+    if (!OUV) mic.hidden = true;
     else mic.onclick = function () { if (ouv) para(); else liga(); };
     // as respostas faladas, só com o modo conversa ligado (a voz do aparelho; as vozes do Argus e do Claude vêm depois, regra 23)
     api.diz = function (txt) {
@@ -2599,9 +2636,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 681;
+  var APP_BUILD = 682;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.81.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.81.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
