@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796922483.3855906,
+   "r": "voz: o defeito da sobra do gerador achado pelo dono, medido e cortado (à mão); o dono: 'os áudios estão muito bons' — falta o corte e a escolha morarem na ferramenta de voz"
+  },
+  {
    "t": 1796922189.1765811,
    "r": "voz: falas ilimitadas no PC (Chatterbox no jeito das falas novas do Argus, grátis) — o dono na frase 1: 'literalmente um humano'; faltam as outras 3 frases no ouvido dele e a régua escolher sozinha"
   },
@@ -38,13 +42,9 @@
   {
    "t": 1796914934.9023123,
    "r": "aprende.ensina (caminho único de ensinar: dono e professor), prova_aprende 107/107; as 4 lições do professor ainda NÃO estão na memória — falta o caminho da aula até o cérebro (esperando o dono)"
-  },
-  {
-   "t": 1796914249.93787,
-   "r": "aprender com o uso parte 2: fato repetido 3 vezes vira pergunta ao dono (guardo? sim/não); prova_aprende 103/103 — falta ver no celular do dono"
   }
  ],
- "leu": 1796922184.976657,
+ "leu": 1796922479.6409101,
  "bateria": {
   "C": 381637,
   "B": 95305,
