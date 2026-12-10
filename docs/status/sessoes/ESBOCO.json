@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a falha do cérebro no chat diz o motivo no ponte.log (a ponte não passava o registro à conversa)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796901982.6046755,
@@ -44,7 +46,7 @@
    "r": "Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele)."
   }
  ],
- "leu": 1796901917.669698,
+ "leu": 1796902576.0844758,
  "bateria": {
   "C": 381637,
   "B": 95305,
