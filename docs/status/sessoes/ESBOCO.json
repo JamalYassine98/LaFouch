@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "voz: o veredito do dono nas dez frases do estúdio",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796923769.002146,
+   "r": "voz: veredito do dono nas dez frases do estúdio — a mesma voz, mais humano que robô; às vezes dificuldade no S e no R (próxima matéria da escola: pronúncia)"
+  },
   {
    "t": 1796923430.2724357,
    "r": "voz: o ESTÚDIO na ferramenta (pedido 'fala') rodando no PC — 10 frases novas do Argus, todas prontas na 1ª tomada, 10–15 s cada com o motor quente; o corte da sobra consertado (não come mais o fim da palavra); esperando o ouvido do dono nas dez"
@@ -40,10 +42,6 @@
   {
    "t": 1796915891.3818996,
    "r": "os livros passam para a memória (aprende.le_livros no ciclo; 7 páginas com ofício = 41 lições); prova_aprende 114/114 — falta ver o ciclo do PC gravar de verdade; as páginas não foram cortadas"
-  },
-  {
-   "t": 1796915384.443936,
-   "r": "a busca do estudo consertada (frase do caso, saber por linha e com lugar garantido, trecho inteiro); prova_estudo 58/58 — falta: currículo na fila e o 1º livro do professor"
   }
  ],
  "leu": 1796923762.661789,
