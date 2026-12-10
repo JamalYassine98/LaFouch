@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "voz: teste das falas ilimitadas no PC — o gerador fala no jeito das falas novas do Argus (estudo na placa)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/medir/gera_no_jeito.py"
+ ],
  "ultimas": [
   {
    "t": 1796920897.7913942,
