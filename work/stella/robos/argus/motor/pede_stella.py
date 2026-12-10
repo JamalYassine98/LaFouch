@@ -90,6 +90,13 @@ def _ficha(pergunta=''):
         import aprende; ap = aprende.para_o_cerebro('argus', pergunta)
         if ap: t += '\n\n' + ap[:1600]
     except Exception: pass
+    # O CORPO É UM FATO DESTE INSTANTE (10/12 11:09: logo depois do atalho dizer "Estou no PC", o cérebro respondeu três vezes "estou na
+    # nuvem. Conferido." — lia a conversa antiga e chutava): onde ele está vai em TODA pergunta, numa linha, e vale mais que a conversa.
+    try:
+        import ferramentas; v = ferramentas.viva('onde estou', 'argus')
+        if v: t += ('\n\nONDE VOCÊ ESTÁ AGORA (fato deste instante — vale mais que qualquer coisa dita antes na conversa; se perguntarem onde '
+                    'você está, cadê você, se está no PC ou na nuvem ou qual a sua versão, responda SÓ com isto): ' + v)
+    except Exception: pass
     return t
 
 

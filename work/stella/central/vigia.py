@@ -140,6 +140,20 @@ ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|cl
                      r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando)\b', re.I)
 
 
+# A FICHA DIZ, O CÓDIGO CUMPRE (PERSONALIDADE-ARGUS, aprovada 02/12: "Nunca diz 'Conferi' sem uma conferência que rodou agora"): as
+# expressões de conferência dele — "Conferido.", "Selo dado.", "Sem selo.", "Confiro de novo.", "Encontrei isto:" — só cabem no fim de uma
+# conferência. Na CONVERSA nenhuma conferência roda, e o cérebro pequeno as colava em tudo (10/12: "Bom dia, senhor. Presente, senhor.
+# Conferido." · "Encontrei isto: mensagem recebida."): saem da fala, o resto fica.
+_DE_CONFERENCIA = ('conferido', 'selo dado', 'sem selo', 'confiro de novo')
+
+
+def sem_conferencia(texto):
+    """tira da fala as FRASES que são só uma expressão de conferência (e o "Encontrei isto: …"); a palavra no meio de outra frase fica."""
+    F = [f for f in re.split(r'(?<=[.!?])\s+', (texto or '').strip()) if f]
+    fica = [f for f in F if f.strip(' .!').lower() not in _DE_CONFERENCIA and not f.lower().startswith('encontrei isto')]
+    return ' '.join(fica) if fica else texto   # se a fala era SÓ a expressão, fica como veio (melhor que mudo)
+
+
 def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da NUVEM na prova de raciocínio 10/12): a trava das mãos só
     troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
@@ -303,7 +317,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
         quis = rp.get('acao') or (acoes[0] if acoes else None); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
         if not rp['acao']: acoes = []
-        rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None)   # nunca dizer que fez o que não fez
+        rp['texto'] = sem_conferencia(fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None))   # nunca dizer que fez o que não fez
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
         else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')

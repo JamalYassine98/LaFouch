@@ -163,4 +163,13 @@ for t, quer in ONZE.items():
 v(fala('Boa tarde, kd vc?')[1] == 'Groq' and fala('Bom dia, quanto vendi ontem?')[1] == 'Groq', 'pedaço que a memória não conhece ("boa tarde", "quanto vendi") → a frase vai pensar, não responde pela metade')
 A2.comando('argus', 'resposta: boa tarde = Boa tarde, senhor.')
 v(fala('Boa tarde, kd vc?')[1] == 'Memória' and fala('boa tarde argus onde vc ta agora')[0].startswith('Boa tarde, senhor. Estou no PC'), 'ensinou o pedaço que faltava: as combinações novas já saem da memória (sem ensinar frase por frase)')
+# A FICHA DIZ, O CÓDIGO CUMPRE (10/12 11:08: "Bom dia, senhor. Presente, senhor. Conferido."): na conversa não há conferência
+sc = vigia.sem_conferencia
+v(sc('Bom dia, senhor. Presente, senhor. Conferido.') == 'Bom dia, senhor. Presente, senhor.' and sc('Estou na nuvem, senhor. Conferido.') == 'Estou na nuvem, senhor.', '"Conferido." colado no fim de uma conversa sai; o resto fica')
+v(sc('Bom dia, senhor. Encontrei isto: mensagem recebida.') == 'Bom dia, senhor.' and sc('Conferido.') == 'Conferido.' and sc('O preço foi conferido ontem, senhor.') == 'O preço foi conferido ontem, senhor.', '"Encontrei isto: …" sai; a fala que era SÓ a expressão fica; a palavra no meio de uma frase não é tocada')
+F = []; vigia.atende('Argus, tudo certo por aí?', '2026-12-10T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Conferido.', 'degrau': 'Groq'})
+v(F == ['Tudo certo, senhor.'], 'na conversa de verdade a fala do cérebro chega sem o "Conferido."')
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella
+fch = pede_stella._ficha('cade você?')
+v('ONDE VOCÊ ESTÁ AGORA' in fch and 'Estou no PC' in fch, 'toda pergunta ao cérebro leva ONDE ELE ESTÁ como fato deste instante (não chuta mais "na nuvem")')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
