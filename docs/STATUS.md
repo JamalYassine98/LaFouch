@@ -216,7 +216,7 @@
 - **argus-aprende** — esboço pronto — esperando o dono (carga inicial já feita, por dentro)
 - **argus-completa-rapida** — FEITO (ESBOCO, Argus) — A·B·C·D aprovados 02/12 15:56–16:02; prova parteA7 10/10; falta a 1ª completa medida (no commit v642 + conserto do 12 + só escuro, pela APP)
 - **argus-conferencia-inteligente** — partes 2 e 3 FEITAS 08/12 (provas 13/13 e 13/13) — falta a prova de ponta a ponta no PC (uma completa = o chão; depois uma inteligente com defeito plantado)
-- **argus-fala** — IMPLEMENTAR — APROVADO pelo dono 10/12 15:08 (APP: a tela, mudanca.patch · ESBOCO: o cérebro e o banco · NUVEM: só conferir)
+- **argus-fala** — FEITO no Teste v683 (10/12) — falta a prova no celular do dono (18b): ouvir a voz no chat
 - **argus-inteligente** — IMPLEMENTAR — APROVADO 06/12 21:13 (pacote). B1 feito; B2 (o ciclo) em andamento (ESBOCO)
 - **argus-novo** — Partes 0–8 PRONTAS 26/11 — falta só o que depende do dono
 - **argus-nuvem-b2-presenca** — IMPLEMENTAR (NUVEM + PC) — aprovado 05/12 23:54 — presença ao vivo do PC (Realtime Database), 1º da ordem B2→B8→B1
