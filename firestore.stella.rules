@@ -23,8 +23,8 @@ service cloud.firestore {
     }
     match /stellaAprendizado/{d} {
       allow read: if dono() || cracha();
-      // estudo = a fila do estudo; placar, roteador e saude = o placar da prova, o roteador que aprende e a saúde dos degraus (08/12)
-      allow create, update: if cracha() && caderno(d) in ['casos', 'licoes', 'estudo', 'placar', 'roteador', 'saude'] && cerebro();
+      // assuntos = as fichas dos assuntos (os três andares do conhecimento, dono 10/12); estudo = a fila do estudo; placar, roteador e saude = o placar da prova, o roteador que aprende e a saúde dos degraus (08/12)
+      allow create, update: if cracha() && caderno(d) in ['casos', 'licoes', 'assuntos', 'estudo', 'placar', 'roteador', 'saude'] && cerebro();
       allow delete: if dono();
     }
     match /stellaMemoria/{r} {

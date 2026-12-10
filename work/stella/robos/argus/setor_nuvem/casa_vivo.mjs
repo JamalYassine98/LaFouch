@@ -28,7 +28,7 @@ const casos = [
   ['sem login', 'TRAVA: lê o cérebro', false, null, (c) => getDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   ['alguém com login', 'TRAVA: lê o cérebro', false, null, (c) => getDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   // o placar da prova, o roteador e a saúde dos degraus (08/12): o crachá grava e lê; login comum e sem login não; nome fora da lista não
-  ...['placar', 'roteador', 'saude'].flatMap((d) => [
+  ...['placar', 'roteador', 'saude', 'assuntos'].flatMap((d) => [   // + as fichas dos assuntos (10/12)
     ['argus no PC', 'grava ' + d, true, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
     ['argus na nuvem', 'lê ' + d, true, (e) => e.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))), (c) => getDoc(doc(c.firestore(), 'stellaAprendizado', d))],
     ['alguém com login', 'TRAVA: login comum grava ' + d, false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
