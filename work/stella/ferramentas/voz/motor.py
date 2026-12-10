@@ -14,9 +14,24 @@ import porta, motor_codigo   # porta: prepara o caminho das divisões e o HF_HOM
 def escreve(arq, dados):
     tmp = arq + '.tmp'; json.dump(dados, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, arq)
 
+def registro(pasta):
+    """O REGISTRO É DO PRÓPRIO MOTOR (10/12 19:34, dono: "a voz dele agora não sai"): quem liga o motor é o plantão, e o que o motor
+    escrevia (os avisos, a barra de progresso do gerador) ia por um cano até o plantão. O plantão religa sozinho a cada código novo e o
+    motor continua vivo — com o cano quebrado: no Windows, escrever nele dá "OSError: [Errno 22] Invalid argument", e desde as 17:26
+    TODA fala falhava assim ("não gravou"). Agora o motor abre ele mesmo o motor.log da pasta dele e escreve lá: a saída não depende
+    de quem o ligou continuar vivo."""
+    f = open(os.path.join(pasta, 'motor.log'), 'a', buffering=1, encoding='utf-8', errors='replace')
+    for n in (1, 2):   # também o que as bibliotecas escrevem direto, por baixo do Python
+        try: os.dup2(f.fileno(), n)
+        except OSError: pass
+    sys.stdout = sys.stderr = f
+    return f
+
+
 def main(pasta, meu=None):
     entra, sai = os.path.join(pasta, 'entra'), os.path.join(pasta, 'sai')
     os.makedirs(entra, exist_ok=True); os.makedirs(sai, exist_ok=True)
+    registro(pasta)
     meu = meu or motor_codigo.codigo(AQUI)   # o código com que foi ligado
     print('motor ligado em %s (código %s)' % (pasta, meu), flush=True)
     para, fazendo = threading.Event(), threading.Event()

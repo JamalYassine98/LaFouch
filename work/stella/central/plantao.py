@@ -226,7 +226,7 @@ def motor(nome, py, cam, log):
         except subprocess.TimeoutExpired: pr.kill(); pr.wait(5)
     if pr is None or pr.poll() is not None:
         MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(casa.ferramenta('voz'), 'motor.py')), cam(pasta), hoje],
-                                         stdout=open(os.path.join(pasta, 'motor.log'), 'a'), stderr=subprocess.STDOUT)
+                                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)   # o registro é do motor (motor.registro): ele não depende de o plantão continuar vivo
         log.write('motor %s ligado (código %s)\n' % (nome, hoje)); log.flush()
     t = time.time()
     while time.time() - t < 90:
