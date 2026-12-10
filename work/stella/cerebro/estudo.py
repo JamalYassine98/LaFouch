@@ -15,7 +15,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   · RODÍZIO DAS ÁREAS: dentro da mesma prioridade, a área que estudou há mais tempo vai primeiro (nenhum robô fica sem estudar).
 #   · O DONO CHAMOU: para na hora (o item volta à fila, guardando onde parou).
 #   · A LIÇÃO SÓ ENTRA SE A PROVA DA ÁREA NÃO PIORAR (quem faz o item devolve 'feito' só depois do exame; 'caiu' = volta mais difícil).
-import os, re, json, time, threading, datetime
+import os, re, json, time, threading, datetime, zlib
 sys.path.insert(0, casa.cerebro()); import cotas
 
 # + a FAIXA DO PLANO (dono 08/12: "se vocês são parte do Argus, são parte da STELLA — os robôs podem aprender usando o limite de uso da
@@ -233,8 +233,11 @@ def lista(fila, casos=None):
         if ant and resp and _normal(ant.get('resposta')) == _normal(resp):
             entra(c, 'repetiu', 'Respondi a mesma coisa duas vezes ("%s") — primeiro a "%s", depois a "%s". Por que o dono repetiu e o que eu não entendi?'
                   % (resp[:140], ant.get('pedido', '')[:120], pedido[:120]), 'dificil', 1)
+        # (10/12: esta linha tinha um "%" a mais e ESTOURAVA em todo caso com fato estranho — o ciclo do cérebro morria aqui, no 1º passo, desde
+        # 08/12 15:08: nem a lista, nem o estudo, nem o resumo do dia, nem o Titan. E o hash() muda a cada vez que o programa nasce: o número do
+        # sinal agora é estável (crc32), para o mesmo fato não entrar de novo na fila a cada religada.)
         for f in (c.get('estudar') or [])[:3]:   # PENSAR E CONFERIR = EXERCÍCIO (07/12): o fato que a conferência estranhou → o ESTUDO QUIETO
-            entra(c, 'estranho-%s' % abs(hash(str(f.get('diz')))) % 997, 'Eu disse "%s" (fonte: %s) ao responder "%s". De onde veio isso de verdade? '
+            entra(c, 'estranho-%d' % (zlib.crc32(str(f.get('diz')).encode()) % 997), 'Eu disse "%s" (fonte: %s) ao responder "%s". De onde veio isso de verdade? '
                   'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2)
         if any(n in resp.lower() for n in NAO_SEI):
             entra(c, 'nao_sei', 'Não soube responder "%s". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'

@@ -154,6 +154,10 @@ F2 = estudo.le(); estudo.poe(F2, 'titan', 'nova?')
 EX = [_j.loads(l) for l in open(os.path.join(estudo.PASTA, 'exercicios.jsonl'), encoding='utf-8')]
 caso('a fila mista não quebra o poe, e a nota do exercício volta ao placar dele (exercicios.jsonl)',
      len(F2) == 2 and all('pergunta' in x for x in F2) and EX and EX[0]['exercicio'] == 'ex-1' and all('pergunta' in x for x in estudo.le()), (F2, EX))
+# O CASO COM FATO ESTRANHO não derruba a lista (10/12: derrubava o ciclo inteiro do cérebro desde 08/12 — ela não aprendia nada)
+FE = []; CE = [{'id': 'argus-9', 'robo': 'argus', 'pedido': 'onde você está?', 'resposta': 'Estou na nuvem. Conferido.', 'estudar': [{'diz': 'estou na nuvem', 'fonte': None}]}]
+n1 = estudo.lista(FE, CE); n2 = estudo.lista(FE, CE)
+caso('o caso com fato estranho vira item do estudo (sem estourar) e não entra duas vezes', n1 == 1 and n2 == 0 and 'De onde veio isso' in FE[0]['pergunta'], (n1, n2, FE))
 # O ASSUNTO MUDOU (dono 10/12: "se mudar esse estudo, ela reaprende somente esse assunto"): só as lições dele caem e só ele volta à fila
 aprende.PASTA = tempfile.mkdtemp(prefix='aprende_mudou_'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_mudou_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
 FM = []
