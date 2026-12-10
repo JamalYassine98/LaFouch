@@ -5,7 +5,8 @@ espero ver isso no laboratório de testes"). Junta num pedido só o que em 10/12
      (robos/<robô>/voz/<robô>-novo.wav — a fala de um paraguaio com o timbre dele, geracao/troca.py; a voz antiga não é apagada).
   2. O EDITOR corta a SOBRA: este gerador termina a frase e não para (segue fazendo som sem palavra até ser forçado a encerrar — o dono
      ouviu "um barulho estranho" do segundo 2 ao 5; medido: 0,3 a 2,6 s em todas as tomadas, pior nas frases curtas). A fala acaba na
-     última palavra do TEXTO (a hora que o ouvido da régua dá) + o tempo de a voz se apagar; o que vem depois não é fala.
+     última palavra do TEXTO: depois de ela começar (a hora que o ouvido da régua dá), a 1ª PAUSA DE VERDADE (0,20 s) é o fim; o que vem
+     depois não é fala. (O silêncio curto do "t"/"p"/"k" dentro da palavra não é pausa — 10/12 14:17, o dono: cortava "cuaren|ta".)
   3. O DIRETOR confere as PALAVRAS (a régua: sons.ouvir + confere.texto_ok, a mesma nota de sempre): trocou palavra → grava de novo.
   4. Só a que passou vai ao ar: UMA fala (fala.wav), com o acabamento do perfil (pontas, volume, pico).
 Uma tomada por vez — a 2ª só existe se a 1ª não passar (em 10/12, 10 de 12 passaram de primeira). Quando a escola ensinar mais ouvidos à
@@ -15,7 +16,7 @@ Pedido: {"setor": "voz", "id": "...", "fala": {"frase": "…", "lingua": "es", "
 Sai: fala.wav + resultado.json {escolhida, falas: [{arquivo, ok, nota_texto, ouviu, sobra_cortada_s, segundos}], segundos, estado}."""
 import os, sys, json, time, shutil
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache, lugares   # o modelo na RAM (motor quente)
-QUEDA_DB, ANDA_S, FOLGA_S, APAGA_S = 35.0, 0.45, 0.08, 0.06   # a voz "apagou" 35 dB abaixo do pico; anda no máximo 0,45 s depois da última palavra
+QUEDA_DB, PAUSA_S, FOLGA_S, APAGA_S = 35.0, 0.20, 0.08, 0.06   # silêncio = 35 dB abaixo do pico; PAUSA de verdade = 0,20 s seguidos (ver fim_da_fala)
 
 
 def _modelo():
@@ -30,22 +31,27 @@ def _norm(t):
 
 
 def ultima_palavra(frase, ts):
-    """a hora em que acaba a última palavra do TEXTO, pelas horas que o ouvido deu ([(palavra, começo, fim)]). O ouvido pode escrever
-    a sobra como palavras a mais: conta só as do texto (o ouvido às vezes junta duas numa — por isso nunca passa do que ele ouviu)."""
+    """a hora em que COMEÇA a última palavra do TEXTO, pelas horas que o ouvido deu ([(palavra, começo, fim)]). O ouvido pode escrever
+    a sobra como palavras a mais: conta só as do texto (ele às vezes junta duas numa — por isso nunca passa do que ele ouviu)."""
     if not ts: return None
-    n = len(_norm(frase)); return float(ts[min(n, len(ts)) - 1][2])
+    n = len(_norm(frase)); return float(ts[min(n, len(ts)) - 1][1])
 
 
-def fim_da_fala(y, sr, fim_palavra):
-    """onde cortar (em segundos): da última palavra, anda até a voz se apagar (QUEDA_DB abaixo do pico), no máximo ANDA_S — e uma folga."""
+def fim_da_fala(y, sr, comeco_ultima):
+    """onde cortar (em segundos): depois de a última palavra COMEÇAR, a fala acaba na primeira PAUSA DE VERDADE (PAUSA_S seguidos de
+    silêncio) — e uma folga. NÃO no primeiro silêncio (dono 10/12 14:17: o corte comia o fim da frase, "cuaren|ta"): o "t", o "p" e o
+    "k" são 30–120 ms de silêncio DENTRO da palavra; a sobra do gerador vem depois de uma pausa de 0,3 s ou mais (medido nas 12 tomadas).
+    E não a partir do FIM que o ouvido dá para a palavra: ele erra esse fim para menos (o "ta" ficava de fora) e para mais."""
     import numpy as np
     total = len(y) / sr
-    if fim_palavra is None or fim_palavra >= total: return total
+    if comeco_ultima is None or comeco_ultima >= total: return total
     passo = max(int(sr * 0.01), 1); jan = max(int(sr * 0.025), 1)
     E = np.array([np.sqrt(np.mean(np.square(y[i:i + jan]))) for i in range(0, max(len(y) - jan, 1), passo)]); dB = 20 * np.log10(E + 1e-6)
-    k = int(fim_palavra * 100); lim = min(len(dB) - 1, k + int(ANDA_S * 100)); pico = dB.max()
-    while k < lim and dB[k] > pico - QUEDA_DB: k += 1
-    return min(k / 100 + FOLGA_S, total)
+    mudo = dB <= dB.max() - QUEDA_DB; precisa = int(PAUSA_S * 100); seguidos = 0
+    for k in range(int(comeco_ultima * 100), len(mudo)):
+        seguidos = seguidos + 1 if mudo[k] else 0
+        if seguidos >= precisa: return min((k - seguidos + 1) / 100 + FOLGA_S, total)
+    return total   # não houve pausa depois da última palavra: não há sobra separada — não corta no escuro
 
 
 def corta_sobra(arq, frase, ts):

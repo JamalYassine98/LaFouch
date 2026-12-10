@@ -525,3 +525,12 @@ EOS / token_repetition" em 3 das 12 e a mesma frase saiu com durações diferent
   palavras ("¿Quieres que debís el inventario…") e f01-t2 soou "doce errores" (a que o dono NÃO escolheu) — a régua de palavras
   (sons.py) reprova as duas.
 - O OUVIDO DO DONO nas 12 já sem a sobra (14:07): "Perfeito, os áudios estão muito bons, e olha que a gente nem terminou a escola."
+- O CORTE COMIA O FIM DA FRASE (o dono 14:17, no arquivo "limpo 4": a 2ª e a 3ª tomadas diziam "…las nueve y cuaren", sem o "ta").
+  CAUSA (medida nos áudios crus): o corte parava no PRIMEIRO silêncio depois do fim que o ouvido dava para a última palavra — e o "t" de
+  "cuarenta" são 30 ms de silêncio DENTRO da palavra (o ouvido ainda dava o fim dela cedo, antes do "ta"). CONSERTO (geracao/fala.py
+  fim_da_fala): depois de a última palavra COMEÇAR, a fala acaba na primeira PAUSA DE VERDADE (0,20 s seguidos de silêncio) — a sobra
+  do gerador vem sempre depois de uma pausa de 0,3 s ou mais; sem pausa, não corta no escuro. Nos 12 crus: f04-t2 4,06 → 4,25 s e
+  f04-t3 3,53 → 3,71 s (o "ta" de volta); os outros 10 iguais. Prova: parteV1_voz (o caso "cuaren|ta").
+- O ESTÚDIO NA FERRAMENTA (geracao/fala.py, pedido de voz "fala"; a voz nova em robos/argus/voz/argus-novo.wav, a antiga intacta):
+  1ª prova no PC 14:15 — "¿Quiere que revise el inventario ahora?" FALA PRONTA na 1ª tomada (nota 1,0; sobra cortada 1,31 s) em 48 s
+  com o motor frio; "Señor, el pedido de hoy ya está listo." em 13,8 s com o motor quente (gerar 6,1 s + ouvir, cortar e acabar 7,7 s).

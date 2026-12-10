@@ -29,15 +29,19 @@ prova('ritmo da v4 dentro do nativo', r['ok'])
 import numpy as np, tempfile
 sys.path.insert(0, os.path.join(casa.ferramenta('voz'), 'geracao')); import fala
 sr = 24000; t = np.arange(int(sr * 5.0)) / sr
-y = np.where(t < 2.3, 0.4 * np.sin(2 * np.pi * 150 * t), 0.0) + np.where(t >= 2.6, 0.25 * np.random.RandomState(1).randn(len(t)), 0.0)   # 2,3 s de "voz", pausa, 2,4 s de barulho
-ts = [('Quiere', 0.0, 0.3), ('que', 0.3, 0.5), ('revise', 0.5, 1.0), ('el', 1.0, 1.3), ('inventario', 1.3, 1.9), ('ahora', 1.9, 2.3), ('mmm', 2.7, 3.5), ('eh', 3.6, 4.8)]
-prova('a última palavra do TEXTO acaba em 2,3 s (as "palavras" da sobra não contam)', fala.ultima_palavra('¿Quiere que revise el inventario ahora?', ts) == 2.3)
-c = fala.fim_da_fala(y, sr, 2.3)
-prova('a fala acaba logo depois da última palavra (2,3–2,5 s), antes do barulho', 2.3 <= c <= 2.5)
-prova('frase sem sobra não é cortada', abs(fala.fim_da_fala(y[:int(sr * 2.3)], sr, 2.3) - 2.3) < 0.01)
+voz = lambda a, b: np.where((t >= a) & (t < b), 0.4 * np.sin(2 * np.pi * 150 * t), 0.0)
+# "…a-ho-ra" 1,9–2,3 s com o silêncio curto de uma consoante (30 ms) no meio, pausa de 0,3 s, e 2,4 s de barulho (a sobra)
+y = voz(0, 2.10) + voz(2.13, 2.30) + np.where(t >= 2.6, 0.25 * np.random.RandomState(1).randn(len(t)), 0.0)
+ts = [('Quiere', 0.0, 0.3), ('que', 0.3, 0.5), ('revise', 0.5, 1.0), ('el', 1.0, 1.3), ('inventario', 1.3, 1.9), ('ahora', 1.9, 2.05), ('mmm', 2.7, 3.5), ('eh', 3.6, 4.8)]
+prova('a última palavra do TEXTO começa em 1,9 s (as "palavras" da sobra não contam)', fala.ultima_palavra('¿Quiere que revise el inventario ahora?', ts) == 1.9)
+c = fala.fim_da_fala(y, sr, 1.9)
+prova('a fala acaba na PAUSA de verdade (2,3–2,45 s), antes do barulho', 2.3 <= c <= 2.45)
+prova('o silêncio curto de uma consoante DENTRO da última palavra não corta a palavra ("cuaren|ta", dono 10/12 14:17) — mesmo com o ouvido dando o fim dela cedo (2,05 s)', c >= 2.3)
+prova('frase sem sobra não é cortada', abs(fala.fim_da_fala(y[:int(sr * 2.3)], sr, 1.9) - 2.3) < 0.01)
+prova('barulho colado na fala, sem pausa: não corta no escuro', fala.fim_da_fala(voz(0, 2.3) + np.where(t >= 2.3, 0.25 * np.random.RandomState(2).randn(len(t)), 0.0), sr, 1.9) == 5.0)
 import soundfile as sf
 arq = os.path.join(tempfile.mkdtemp(), 'x.wav'); sf.write(arq, y.astype('float32'), sr)
 cortou = fala.corta_sobra(arq, '¿Quiere que revise el inventario ahora?', ts); y2, _ = sf.read(arq)
-prova('o arquivo fica só com a fala: cortou ~2,6 s e o fim se apaga', 2.4 <= cortou <= 2.7 and len(y2) / sr <= 2.5 and abs(y2[-1]) < 1e-3)
+prova('o arquivo fica só com a fala: cortou ~2,6 s e o fim se apaga', 2.5 <= cortou <= 2.7 and 2.3 <= len(y2) / sr <= 2.45 and abs(y2[-1]) < 1e-3)
 prova('sem as horas do ouvido, não corta nada (nunca corta no escuro)', fala.corta_sobra(arq, 'x', []) == 0.0)
 print('%d/%d' % (ok, tot)); sys.exit(0 if ok == tot else 1)
