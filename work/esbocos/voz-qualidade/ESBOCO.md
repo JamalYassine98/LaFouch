@@ -503,3 +503,16 @@ TESTE ÀS CEGAS (trava T2): 5 pares A/B (a fala de 07/12 pelo Qwen × a nova com
 FALTA: ele confirmar a chave dos pares e se a nova AINDA SOA COMO O ARGUS (identidade); medir as 15 com os ouvidos da régua (identidade
 pela família, sotaque "sh", som limpo/metal, soar humano, entonação); decidir como isso vira o jeito de o Argus falar (o LIVRO DE FALAS
 do plano B: cada frase gerada uma vez — fonte → troca de timbre → a régua confere → fica guardada).
+- A CHAVE DOS PARES confirmada pelo dono (13:42–13:43): "Sim! Melhorou demais". O QUE ELE QUER (13:46–13:50): o ElevenLabs é PROFESSOR,
+  não gerador — "as frases servem para a régua finalmente entender como soa um paraguaio; uma vez terminado eu posso gerar a frase que
+  eu quiser"; "você me deu uma voz nova que é do Argus… eu AMEI o resultado, agora só precisamos de uma forma de gerar falas ILIMITADAS".
+  NÃO se copia a voz do ator (pessoa de verdade, licenciada na biblioteca) — a voz nova é a do Argus (o timbre dele sobre a fala paga).
+
+## O GERADOR · FALAS ILIMITADAS NO PC, NO JEITO DAS FALAS NOVAS (medir/gera_no_jeito.py, estudo `estudo-argus-ilimitado-1`, 13:55–14:00)
+O áudio-modelo: quatro das falas novas do Argus juntas (7,3 s; <escola>/argus-ilimitado/argus-novo-modelo.wav). O Chatterbox multilíngue
+(0.1.7, MIT, no python das vozes do PC — o venv próprio dele nunca terminou de se instalar: o pkuseg não se monta no Windows; fica para a
+PC) disse 4 frases que o Argus NUNCA tinha dito, 3 tomadas de cada, só na placa: 4–8 s por tomada, custo zero. O gerador avisou "forcing
+EOS / token_repetition" em 3 das 12 e a mesma frase saiu com durações diferentes (f02: 3,2–5,0 s) — olhar sobras no fim.
+- O OUVIDO DO DONO, frase 1 "Señor, encontré dos errores en la pantalla de ventas." (14:02): "gostei muito do primeiro e do terceiro";
+  "no geral os três soam como um humano, limpo, polido, literalmente um humano". (As outras 3 frases: esperando o ouvido dele.)
+  → gabarito do dono para a régua escolher: f01 = t1 e t3 boas; t2 humana mas não a preferida.
