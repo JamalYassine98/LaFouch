@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a cópia estragada do PC (zeros) derrubava o pensar: a cópia que não se lê não é cópia, a nuvem a refaz",
- "arquivos": [
-  "work/stella/cerebro/guarda.py",
-  "work/stella/provas/prova_cerebro_nuvem.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796904048.9385247,
+   "r": "achada a causa do 'não consegui pensar' do PC (cópias de zeros) e consertada no guarda.py; prova_cerebro_nuvem 23/23"
+  },
   {
    "t": 1796903561.7890341,
    "r": "um Argus só parte 1: o corpo diz quem é; prova_aprende 48/48"
@@ -42,10 +42,6 @@
   {
    "t": 1796896707.1646123,
    "r": "memória sem teto: guarda.py em páginas (sai o corte de 1.500 linhas); prova_cerebro_nuvem 19/19; recado à NUVEM para as regras aceitarem as páginas"
-  },
-  {
-   "t": 1796769532.2272527,
-   "r": "v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando"
   }
  ],
  "leu": 1796904000.7626963,
