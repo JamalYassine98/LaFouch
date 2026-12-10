@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprender com o uso, parte 2: o fato repetido 3 vezes vira PERGUNTA ao dono (guardo?) pelo aprova/recusa que já existe",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796914021.2484696,
@@ -44,7 +48,7 @@
    "r": "a memória responde primeiro (resposta pronta antes do cérebro) + 'resposta: pergunta = resposta'; prova_aprende 64/64"
   }
  ],
- "leu": 1796913655.667093,
+ "leu": 1796914168.0543523,
  "bateria": {
   "C": 381637,
   "B": 95305,
