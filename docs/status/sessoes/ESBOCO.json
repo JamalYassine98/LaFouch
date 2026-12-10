@@ -1,10 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "a tela real, passo 1: as ordens de tela voltam à tela do dono (decisão 09/12 16:39); ramo esboco/tela-real, sem publicar",
+ "agora": "memória sem teto: o caderno em páginas (guarda.py)",
  "arquivos": [
-  "src/nucleo/teste-ao-vivo.js",
-  "tests/run.py",
-  "work/stella/provas/prova_comodos.py"
+  "work/stella/cerebro/guarda.py",
+  "work/stella/provas/prova_cerebro_nuvem.py"
  ],
  "ultimas": [
   {
@@ -48,7 +47,7 @@
    "r": "v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta"
   }
  ],
- "leu": 1796849868.9383135,
+ "leu": 1796896369.8372085,
  "bateria": {
   "C": 381637,
   "B": 95305,
