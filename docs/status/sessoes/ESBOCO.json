@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "um Argus só, parte 1: o corpo diz quem é",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/nuvem/sobe.sh",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796903561.7890341,
+   "r": "um Argus só parte 1: o corpo diz quem é; prova_aprende 48/48"
+  },
   {
    "t": 1796902785.3730142,
    "r": "ponte: o motivo do 'não consegui pensar' no chat passa a ficar no ponte.log"
@@ -42,10 +42,6 @@
   {
    "t": 1796769532.2272527,
    "r": "v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando"
-  },
-  {
-   "t": 1796758334.4241643,
-   "r": "Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono."
   }
  ],
  "leu": 1796903490.3817282,
