@@ -8,8 +8,20 @@
  "comeco": "2026-12-10 09:15:57",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.24,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.13,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-10 09:16:57",
+ "minutos": 0.8,
+ "resumo": "O app está na **v641** (5.60.0), e o PC e a nuvem têm a mesma.\n\n- **No PC (este ramo):** `www/sw.js` traz `lafouch-v641`, e `docs/novidades.json` diz nome \"5.60.0\", build 641. A nota dessa versão é o conserto do Voltar (seta da tela, Android e navegador).\n- **Na nuvem (`origin/main`, depois de `git fetch`, último commit 2a56ce49f de 10/12 09:06):** `www/sw.js` também traz `lafouch-v641`. Este ramo só soma o commit de abertura do olho, que não mexe no app.\n- O Argus não tem um número de versão próprio: procurei em `work/stella/robos/argus` e não achei nenhum. O `package.json` diz 1.0.0 nos dois lados, um número genérico que não é a versão do app. A versão que vale é a do app.\n\nNão mudei nenhum arquivo, não fiz commit e não rodei provas: foi só leitura e o `git fetch`. Não conferi qual versão o Firebase Hosting do LaFouch Teste está servindo agora, porque isso precisaria do firebase direto. Se o dono quiser essa confirmação também, a sessão pode olhar pela mesa no celular dele.\n\nPARA O DONO: Minha versão é a v641 (5.60.0), tirada do `www/sw.js` e do `docs/novidades.json`. O PC e a nuvem (`origin/main`) estão na mesma.",
+ "voltas": 4,
+ "custo_usd": 0.29007
 }
