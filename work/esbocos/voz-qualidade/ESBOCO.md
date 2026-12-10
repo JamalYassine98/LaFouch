@@ -467,3 +467,5 @@ de 07/12 — refeitas no PC (exercicio_entonacao.py 6 de 6; entonacao_lugar.py);
 rodado no PC. (2) No espanhol do livro quase ninguém EXCLAMA de verdade: 20 de 641 pessoas com nota ≥ 0,5 (pergunta: 203 de 614).
 (3) bons_professores cortava ã õ ç ê â ("você" → "voc", "não" → "n o"): os pedaços do português entravam no gabarito SEM MEDIDA — a
 letra consertada e os pedaços do gabarito refeitos a partir da frase. (4) estuda_gabarito não cai mais por um clipe que não está na máquina.
+- O PORTUGUÊS DE NOVO, com os 25 pedaços consertados (13:14): o gabarito passou de 95 para 119 pedaços medidos; hoje 76% (90 de 119) ·
+  a mesma frase 25 de 29 (86%); com o livro: 8 melhores 77% · 50 → 74% · 150 → 70% · todos 69%. A mesma lição: o livro em volume piora.
