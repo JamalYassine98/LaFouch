@@ -1,0 +1,52 @@
+# O OUVIDO QUE ENTENDE GENTE — a 1ª medida (dono 10/12 19:55–20:00: "a laulinet e a lulinet vão ser expostas constantemente a pessoas que
+# falam diferentes idiomas" · "dois ouvidos de uma pessoa normal, gostei"). Hoje o ouvido da régua (Whisper small, na CPU) só ouve na
+# língua que lhe DIZEM. Pergunta: a MESMA peça, sem ninguém dizer a língua, acerta a língua de uma frase CURTA e escreve as palavras?
+# Quanto tempo leva? Só LÊ os áudios dos professores (frase e língua conhecidas) e mede — não grava nada, não muda a régua.
+#   pedido 'estuda' → script work/esbocos/voz-qualidade/medir/ouvido_gente.py   (args: quantos por língua, padrão 60)
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
+import os, re, json, time, unicodedata, collections
+import torch, librosa
+from transformers import WhisperProcessor, WhisperForConditionalGeneration
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+PASTA = casa.pc_escola('professores-eleven'); I = json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
+def escolhe(lg):   # v4, afirmação e pergunta, as vozes alternadas: frases de 2 a 6 palavras
+    L = [x for x in I if x['lingua'] == lg and x['modelo'] == 'eleven_v4' and x['tipo'] in ('afirma', 'pergunta')]
+    L.sort(key=lambda x: (x['arquivo'].split('/')[-1], x['voz'])); return L[::max(1, len(L) // N)][:N]
+def limpa(s): return re.sub(r'[^a-z0-9ñ ]', '', ''.join(c for c in unicodedata.normalize('NFD', s.lower().replace('ñ', '\0')) if unicodedata.category(c) != 'Mn').replace('\0', 'ñ')).split()
+proc = WhisperProcessor.from_pretrained('openai/whisper-small'); tok = proc.tokenizer
+LG_ID = {l: tok.convert_tokens_to_ids('<|%s|>' % l) for l in ('pt', 'es', 'en', 'gl', 'ca', 'it', 'fr', 'gn')}; LG_ID = {l: i for l, i in LG_ID.items() if i is not None and i != tok.unk_token_id}
+def roda(nome, model, dev, A, fios=None):
+    if fios: torch.set_num_threads(fios)
+    R = []; t_tudo = time.time()
+    for x, y in A:
+        t = time.time()
+        f = proc(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev)
+        if dev == 'cuda': f = f.half()
+        with torch.no_grad():
+            lg = model(f, decoder_input_ids=torch.tensor([[model.config.decoder_start_token_id]], device=dev)).logits[0, -1].float()
+            livre = max(LG_ID, key=lambda l: lg[LG_ID[l]].item()); dois = 'es' if lg[LG_ID['es']] > lg[LG_ID['pt']] else 'pt'
+            ids = model.generate(f, language={'pt': 'portuguese', 'es': 'spanish'}[dois], task='transcribe', max_new_tokens=48)
+        txt = proc.batch_decode(ids, skip_special_tokens=True)[0].strip()
+        R.append({'x': x, 'livre': livre, 'dois': dois, 'txt': txt, 's': time.time() - t})
+    print('\n== %s == (%d áudios, %.0f s no total)' % (nome, len(R), time.time() - t_tudo))
+    for lgc in ('es', 'pt'):
+        S = [r for r in R if r['x']['lingua'] == lgc]
+        if not S: continue
+        igual = [r for r in S if limpa(r['txt']) == limpa(r['x']['frase'])]
+        pal = sum(len(set(limpa(r['txt'])) & set(limpa(r['x']['frase']))) for r in S) / max(1, sum(len(set(limpa(r['x']['frase']))) for r in S))
+        print(' %s: língua certa (só pt×es) %d/%d · língua certa (entre %d línguas) %d/%d · frase escrita igual %d/%d · palavras certas %.0f%% · tempo por frase: mediana %.2f s, pior %.2f s' % (
+            lgc, sum(r['dois'] == lgc for r in S), len(S), len(LG_ID), sum(r['livre'] == lgc for r in S), len(S), len(igual), len(S), 100 * pal, sorted(r['s'] for r in S)[len(S) // 2], max(r['s'] for r in S)))
+        print('   confundiu com:', dict(collections.Counter(r['livre'] for r in S if r['livre'] != lgc)))
+        for r in [r for r in S if r['dois'] != lgc or limpa(r['txt']) != limpa(r['x']['frase'])][:8]:
+            print('   · %-34s → [%s] %s' % (r['x']['frase'], r['dois'], r['txt']))
+    return R
+A = []
+for x in escolhe('es') + escolhe('pt'):
+    y, _ = librosa.load(os.path.join(PASTA, x['arquivo']), sr=16000); A.append((x, y))
+print('áudios: %d · segundos de fala: mediana %.1f, maior %.1f' % (len(A), sorted(len(y) / 16000 for _, y in A)[len(A) // 2], max(len(y) / 16000 for _, y in A)))
+m = WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval()
+roda('a peça de hoje (Whisper small) na CPU com 2 fios, como a régua usa', m, 'cpu', A, fios=2)
+roda('a mesma, na CPU com todos os fios (%d)' % (os.cpu_count() or 2), m, 'cpu', A[::4], fios=os.cpu_count() or 2)
+if torch.cuda.is_available():
+    livre0 = torch.cuda.mem_get_info()[0] / 2**30; mg = m.half().to('cuda')
+    roda('a mesma, na placa', mg, 'cuda', A[::4]); print(' memória da placa que ela ocupou: %.2f GB' % (livre0 - torch.cuda.mem_get_info()[0] / 2**30))
