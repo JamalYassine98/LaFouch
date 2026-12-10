@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar a tarefa morta 'subir-mesa' do robô stella-argus.yml (o dono: 'tira se tiver certeza')",
+ "arquivos": [
+  ".github/workflows/stella-argus.yml"
+ ],
  "ultimas": [
   {
    "t": 1796905848.7424746,
@@ -44,7 +46,7 @@
    "r": "conhecimento organizado parte 1: ficha do assunto + busca por assunto; prova_aprende 28/28; falta a casa aceitar o caderno 'assuntos'"
   }
  ],
- "leu": 1796905734.0467508,
+ "leu": 1796906305.8264945,
  "bateria": {
   "C": 381637,
   "B": 95305,
