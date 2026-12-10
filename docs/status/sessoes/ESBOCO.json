@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o cérebro reage por MOTIVO, não por tempo (1ª parte): os livros quando um livro muda, a fila do estudo quando há caso novo",
- "arquivos": [
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/central/plantao.py",
-  "work/stella/provas/prova_ciclo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796916208.6477053,
+   "r": "o cérebro reage por motivo (1ª parte: livros e lista do estudo saíram dos 30 min); prova_ciclo 19/19 — falta ver no PC de verdade; faltam resumo, Titan e estudo por motivo"
+  },
   {
    "t": 1796915891.3818996,
    "r": "os livros passam para a memória (aprende.le_livros no ciclo; 7 páginas com ofício = 41 lições); prova_aprende 114/114 — falta ver o ciclo do PC gravar de verdade; as páginas não foram cortadas"
@@ -42,10 +42,6 @@
   {
    "t": 1796911549.9485292,
    "r": "guardado o APROVADO do plano dos seis robôs (lista viva, caderno da Stella, Fila stella-seis-robos)"
-  },
-  {
-   "t": 1796908957.7238605,
-   "r": "limpeza passo 3: consulta viva num mecanismo só; 'onde_estou' é consulta"
   }
  ],
  "leu": 1796916097.1757214,

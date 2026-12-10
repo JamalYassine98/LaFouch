@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o cérebro reage por MOTIVO, não por tempo (1ª parte): os livros quando um livro muda, a fila do estudo quando há caso novo | work/stella/cerebro/ciclo.py, work/stella/central/plantao.py, work/stella/provas/prova_ciclo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -324,6 +323,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 12:23 — ESBOCO: o cérebro reage por motivo (1ª parte: livros e lista do estudo saíram dos 30 min); prova_ciclo 19/19 — falta ver no PC de verdade; faltam resumo, Titan e estudo por motivo
 - 10/12 12:18 — ESBOCO: os livros passam para a memória (aprende.le_livros no ciclo; 7 páginas com ofício = 41 lições); prova_aprende 114/114 — falta ver o ciclo do PC gravar de verdade; as páginas não foram cortadas
 - 10/12 12:09 — ESBOCO: a busca do estudo consertada (frase do caso, saber por linha e com lugar garantido, trecho inteiro); prova_estudo 58/58 — falta: currículo na fila e o 1º livro do professor
 - 10/12 12:02 — ESBOCO: aprende.ensina (caminho único de ensinar: dono e professor), prova_aprende 107/107; as 4 lições do professor ainda NÃO estão na memória — falta o caminho da aula até o cérebro (esperando o dono)
@@ -333,7 +333,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 11:16 — ESBOCO: o cérebro recebe a frase por extenso; prova_aprende 84/84
 - 10/12 11:12 — ESBOCO: Argus: corpo como fato em toda pergunta; 'Conferido' fora da conversa; prova_aprende 82/82
 - 10/12 11:05 — ESBOCO: guardado o APROVADO do plano dos seis robôs (lista viva, caderno da Stella, Fila stella-seis-robos)
-- 10/12 10:22 — ESBOCO: limpeza passo 3: consulta viva num mecanismo só; 'onde_estou' é consulta
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
