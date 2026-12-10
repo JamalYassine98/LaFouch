@@ -56,12 +56,27 @@ def arquivos():
     return vistos + [p for p in da_casa() if p not in vistos]
 
 def assinatura(lista):
-    h = hashlib.sha1()
+    h = hashlib.sha1(b'trechos-2')   # muda quando o jeito de cortar os trechos muda (o índice guardado é refeito)
     for p in lista: st = os.stat(p); h.update(('%s|%d|%d' % (p, st.st_size, int(st.st_mtime))).encode())
     return h.hexdigest()
 
+# O SABER × A HISTÓRIA (10/12, a busca do estudo: a regra "com pessoas: educado e caloroso" vinha em 6º de 6, atrás de cinco registros da
+# DISCUSSÃO do caso). As páginas de SABER — os conhecimentos e as lições que valem — dizem O QUE FAZER, uma ideia por linha; o resto é
+# a HISTÓRIA do projeto (o que foi dito, decidido, feito). No saber, cada linha é um trecho (com o título da página na frente), para a
+# linha certa não se diluir entre as vizinhas; e quem busca pode pedir só um dos dois (busca(..., onde='saber' | 'historia')).
+SABER = ('work/stella/conhecimentos/',)
+def e_saber(arq): return arq.startswith(SABER) or arq.startswith('casa da Stella: ')
+
+def _nome(p): return os.path.relpath(p, RAIZ) if os.path.abspath(p).startswith(RAIZ + os.sep) else 'casa da Stella: ' + os.path.basename(p)
+
 def trechos(p):
     L = open(p, encoding='utf-8', errors='replace').read().split('\n'); out = []; i = 0
+    if e_saber(_nome(p).replace(os.sep, '/')):   # uma ideia por linha, com o título da página
+        titulo = ''
+        for k, l in enumerate(L):
+            if l.startswith('#'): titulo = l.lstrip('# ').strip()
+            elif l.startswith('- ') and len(l) > 12: out.append((k + 1, ('%s — %s' % (titulo, l[2:].strip()) if titulo else l[2:].strip())[:TAM]))
+        if out: return out
     while i < len(L):
         j = i + 1
         tam = len(L[i])
@@ -83,7 +98,7 @@ def monta(forca=False):
             tf = {}
             for w in palavras(txt): tf[w] = tf.get(w, 0) + 1
             for w in tf: df[w] = df.get(w, 0) + 1
-            arq = os.path.relpath(p, RAIZ) if os.path.abspath(p).startswith(RAIZ + os.sep) else 'casa da Stella: ' + os.path.basename(p)
+            arq = _nome(p)
             docs.append({'arq': arq, 'linha': ln, 'texto': txt, 'tf': tf, 'n': sum(tf.values())})
     json.dump({'assinatura': ass, 'df': df, 'docs': docs, 'media': sum(d['n'] for d in docs) / max(1, len(docs))},
               open(ARQ, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -101,7 +116,8 @@ def citados_no_mapa():
     return _C['s']
 
 _I = None
-def busca(texto, n=6):
+def busca(texto, n=6, onde=None):
+    """onde: None = tudo · 'saber' = só as páginas de saber (o que fazer) · 'historia' = só o resto (o que foi dito e feito)."""
     global _I
     monta()
     if _I is None or _I['assinatura'] != json.load(open(ARQ, encoding='utf-8'))['assinatura']:
@@ -109,6 +125,7 @@ def busca(texto, n=6):
     N, df, med, k1, b = len(_I['docs']), _I['df'], _I['media'], 1.4, 0.75
     q = set(palavras(texto)); res = []
     for d in _I['docs']:
+        if onde and (onde == 'saber') != e_saber(d['arq'].replace(os.sep, '/')): continue
         s = 0.0
         for w in q:
             f = d['tf'].get(w)
@@ -120,8 +137,11 @@ def busca(texto, n=6):
     if res:   # o que vale primeiro: a linha do mapa, se ela está entre os achados que importam
         corte = res[0][0] / 2
         res = [x for x in res if x[1]['arq'] == MAPA and x[0] >= corte] + [x for x in res if not (x[1]['arq'] == MAPA and x[0] >= corte)]
-    cit = citados_no_mapa(); out = []
-    for s, d in res[:n]:
+    cit = citados_no_mapa(); out = []; vistos = set()
+    for s, d in res:
+        if len(out) >= n: break
+        if d['texto'] in vistos: continue   # a mesma linha guardada em dois arquivos (a memória e a lista viva) conta uma vez
+        vistos.add(d['texto'])
         r = {'arq': d['arq'], 'linha': d['linha'], 'texto': d['texto'], 'nota': round(s, 2)}
         p = d['arq'].split('/')
         if p[:2] == ['work', 'esbocos'] and len(p) > 3 and p[2] not in cit: r['aviso'] = 'não está no mapa'

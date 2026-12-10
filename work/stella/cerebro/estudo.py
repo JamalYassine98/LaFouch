@@ -219,11 +219,12 @@ def lista(fila, casos=None):
     import aprende
     C = casos if casos is not None else aprende._le('casos.jsonl')
     ja = {x.get('de') for x in fila}; novos = 0
-    def entra(c, sinal, pergunta, dif, pri):
+    def entra(c, sinal, pergunta, dif, pri, busca=''):
         nonlocal novos
         de = 'caso:%s:%s' % (c.get('id'), sinal)
         if de in ja: return
-        if poe(fila, c.get('robo') or 'argus', pergunta, dif, pri, de): novos += 1; ja.add(de)
+        it = poe(fila, c.get('robo') or 'argus', pergunta, dif, pri, de)
+        if it: it['busca'] = (busca or c.get('pedido') or '')[:300]; novos += 1; ja.add(de)   # o que procurar: a frase do caso
     for i, c in enumerate(C):
         pedido, resp = c.get('pedido', ''), c.get('resposta', '')
         if c.get('veredito') == 'ruim':
@@ -238,7 +239,7 @@ def lista(fila, casos=None):
         # sinal agora é estável (crc32), para o mesmo fato não entrar de novo na fila a cada religada.)
         for f in (c.get('estudar') or [])[:3]:   # PENSAR E CONFERIR = EXERCÍCIO (07/12): o fato que a conferência estranhou → o ESTUDO QUIETO
             entra(c, 'estranho-%d' % (zlib.crc32(str(f.get('diz')).encode()) % 997), 'Eu disse "%s" (fonte: %s) ao responder "%s". De onde veio isso de verdade? '
-                  'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2)
+                  'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2, '%s %s' % (pedido, f.get('diz')))
         if any(n in resp.lower() for n in NAO_SEI):
             entra(c, 'nao_sei', 'Não soube responder "%s". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'
                   % pedido[:200], 'medio', 2)
@@ -253,12 +254,26 @@ def lista(fila, casos=None):
 VEZES = 3
 
 
+def do_que_fala(item):
+    """o que procurar nas fontes: a FRASE do caso (o que o dono disse, o que ela respondeu), não o molde da pergunta do estudo — as
+    palavras do molde ("a casa, o cérebro, os dados da área") puxavam o próprio desenho do estudo em vez da resposta (10/12)."""
+    if item.get('busca'): return item['busca']
+    ditos = re.findall(r'"([^"]{3,})"', item.get('pergunta') or '')
+    return ' '.join(ditos) if ditos else (item.get('pergunta') or '')
+
+
+SABER_N = 3   # dos n trechos, até SABER_N vêm das páginas de SABER (os conhecimentos, as lições que valem): a regra tem lugar garantido
+
+
 def fontes(item, n=6):
-    """os trechos de DENTRO que podem responder: a memória do projeto (o índice) e o que o cérebro já sabe da área."""
+    """os trechos de DENTRO que podem responder: o SABER (o que fazer), a HISTÓRIA do projeto (o que foi dito e feito) e o que o
+    cérebro já sabe da área. O trecho vai INTEIRO (o estudo precisa copiá-lo palavra por palavra)."""
     out = []
     try:
         sys.path.insert(0, casa.memoria()); import indice
-        for r in (indice.busca(item['pergunta'], n) or [])[:n]: out.append(str(r)[:600])
+        q = do_que_fala(item)
+        S = indice.busca(q, SABER_N, onde='saber') or []
+        for r in S + (indice.busca(q, n - len(S), onde='historia') or []): out.append('[%s:%s] %s' % (r['arq'], r['linha'], r['texto'][:indice.TAM]))
     except Exception: pass
     try:
         import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'], conta=False)   # o estudo lendo as fontes não é uso

@@ -188,4 +188,12 @@ caso('ao reestudar, a pergunta leva o que mudou e a lição nova entra sem se ju
 caso('assunto que ela nunca estudou: diz que não tem, e lista os que tem', 'Não tenho nada estudado' in aprende.comando('argus', 'mudou: a política de troca') and 'formato de rosto' in aprende.comando('argus', 'mudou: a política de troca'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'robos', 'argus', 'estudo')); import exercicio as _ex
 caso('o exercício do Argus escreve no placar DELE, nunca no nome da fila do estudo', _ex.ARQ == 'exercicios.jsonl' and _ex.ARQ != os.path.basename(estudo._arq()))
+# A BUSCA DO ESTUDO (10/12: a regra existia nos conhecimentos e vinha em 6º de 6 — o estudo procurava pelo MOLDE da pergunta)
+_it = {'area': 'argus', 'pergunta': 'Não soube responder "Quero lhe apresentar a minha mãe". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'}
+caso('o estudo procura pela FRASE do caso (o campo busca, ou o que está entre aspas), não pelo molde', estudo.do_que_fala(_it) == 'Quero lhe apresentar a minha mãe' and estudo.do_que_fala(dict(_it, busca='a frase do caso')) == 'a frase do caso')
+_F = estudo.fontes(_it)
+caso('a regra do SABER vem primeiro ("com pessoas: educado e caloroso")', bool(_F) and 'conhecimentos/01-jeito-de-pensar.md' in _F[0] and 'educado e caloroso' in _F[0])
+caso('a história do projeto continua entre as fontes, sem trecho repetido', any('conhecimentos/' not in f.split(']')[0] for f in _F) and len({f.split('] ', 1)[-1] for f in _F}) == len(_F))
+_fila = []; estudo.lista(_fila, [{'id': 'c1', 'robo': 'argus', 'pedido': 'Argus, qual o prazo?', 'resposta': 'Não sei, senhor.'}])
+caso('o item novo já nasce com o que procurar (a frase do caso)', bool(_fila) and _fila[0].get('busca') == 'Argus, qual o prazo?')
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
