@@ -44,7 +44,7 @@
    "r": "Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono."
   }
  ],
- "leu": 1796902576.0844758,
+ "leu": 1796903490.3817282,
  "bateria": {
   "C": 381637,
   "B": 95305,
