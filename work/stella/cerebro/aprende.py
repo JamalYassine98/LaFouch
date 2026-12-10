@@ -228,14 +228,29 @@ def rascunha(robo, c, pensa):
 DECIDE = re.compile(r'^\s*(?:argus[\s,:]+)?(aprova|aprovo|aprovada|recusa|recuso|recusada)\b', re.I)
 
 
+SIM_NAO = re.compile(r'^\s*(?:argus[\s,:]+)?(sim|guarda|pode|isso|n[aã]o|nunca)\b[\s\w,]{0,25}[.!]*\s*$', re.I)
+
+
 def decide(robo, texto):
     """'Argus, aprova' / 'Argus, recusa' → a lição pendente mais nova dele: aprovada passa a valer sempre; recusada sai."""
     m = DECIDE.match(texto or '')
-    if not m: return None
     L = _le('licoes.jsonl'); pend = [l for l in L if l.get('robo') == robo and l.get('estado') == 'pendente']
+    sim = None
+    if not m and pend and pend[-1].get('de') == 'uso' and SIM_NAO.match(texto or ''):   # o "guardo?" que ACABEI de fazer: "sim"/"não" bastam
+        C = [c for c in _le('casos.jsonl') if c.get('robo') == robo]
+        if C and C[-1].get('id') == pend[-1].get('caso'): sim = not SIM_NAO.match(texto).group(1).lower().startswith('n')
+    if not m and sim is None: return None
     if not pend: return 'Não há lição minha esperando o senhor.'
     l = pend[-1]
-    if m.group(1).lower().startswith('aprov'):
+    if sim is None: sim = m.group(1).lower().startswith('aprov')
+    if l.get('de') == 'uso' and l.get('pergunta'):   # a resposta repetida que perguntei se guardava (aprende_do_uso)
+        if not sim:
+            l['estado'], l['recusada_em'] = 'recusada', time.strftime('%Y-%m-%dT%H:%M:%S'); _grava('licoes.jsonl', L)   # fica anotada: não pergunto de novo
+            return 'Certo, senhor, não guardo.'
+        L.remove(l); _grava('licoes.jsonl', L)
+        n = ensina_pronta(robo, l['pergunta'], l['resposta'], de='uso', prova='respondi igual %d vezes e o dono mandou guardar' % APRENDE_EM)
+        return 'Guardado, senhor: a "%s" respondo "%s" direto da memória.' % (l['pergunta'][:80], n['resposta'][:160])
+    if sim:
         l['estado'], l['aprovada_em'] = 'aprovada', time.strftime('%Y-%m-%dT%H:%M:%S'); _grava('licoes.jsonl', L)
         return 'Aprovada, senhor. Vale a partir de agora: %s' % l['texto'][:200]
     L.remove(l); _grava('licoes.jsonl', L); return 'Recusada, senhor. Não vale.'
@@ -466,16 +481,22 @@ def aprende_do_uso(robo, pedido):
     if any(n in cru for n in _NAO_SOUBE): return None
     import ferramentas, confere
     if ferramentas.antecipa(pedido): return None   # a resposta depende de uma consulta (muda com o dia, com a tela)
+    limpo = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (pedido or '').strip(), flags=re.I).strip(' ?!.') or pedido
     diz = set(confere.palavras(_sem_numero(r)))
     if not diz: return None
     if not re.search(r'\d', r) and diz <= (set(confere.palavras(por_extenso(pedido))) | _CORTESIA): resposta = r   # cortesia: nada além do que foi dito
     else:   # afirma alguma coisa: só se for o que uma consulta viva diz AGORA
         viva = next((n for n in VIVAS_SEM_BUSCA if confere.tem_fonte(_sem_numero(r), ferramentas.viva(n, robo) or '', 0.8)), None)
-        if not viva: return None
+        if not viva:   # um FATO sem consulta: não guardo sozinha — PERGUNTO ao dono, uma vez só (número parado nem pergunto: envelhece)
+            if re.search(r'\d', r) or pronta(robo, pedido): return None
+            L = _le('licoes.jsonl')
+            if any(l.get('de') == 'uso' and l.get('chave') == k and l.get('robo') == robo for l in L): return None   # já perguntei (esperando, recusada)
+            l = {'robo': robo, 'texto': 'Quando disserem "%s", responda: %s' % (limpo, r), 'de': 'uso', 'estado': 'pendente', 'chave': k, 'pergunta': limpo,
+                 'resposta': r, 'caso': U[-1].get('id'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+            L.append(l); _grava('licoes.jsonl', L); return l
         resposta = '{%s}' % viva
     ja = pronta(robo, pedido)
     if ja: return None   # a memória já responde (o dono ensinou, ou aprendi antes)
-    limpo = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (pedido or '').strip(), flags=re.I).strip(' ?!.') or pedido
     return ensina_pronta(robo, limpo, resposta, de='uso', prova='respondi igual %d vezes (a última em %s) e o dono não reclamou' % (APRENDE_EM, U[-1].get('em', '')[:16]))
 
 
