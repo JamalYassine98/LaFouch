@@ -1,9 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto: o microfone do chat fecha o app (o ouvido do aplicativo)",
+ "agora": "implementar argus-fala: o cérebro (etiqueta + banco de falas) e a tela no laboratório",
  "arquivos": [
-  "src/nucleo/conversa.js",
-  "android-extra/LfOuvePlugin.java"
+  "work/stella/central/ponte_stella.py",
+  "src/nucleo/falas.js"
  ],
  "ultimas": [
   {
@@ -47,7 +47,7 @@
    "r": "o cérebro por motivo, 2ª parte (quem atende anota; resumo/Titan na virada; estudo quando dá; plantão renasce com módulo novo); prova_ciclo 23/23, prova_plantao 132/132 — falta ver no PC de verdade"
   }
  ],
- "leu": 1796926311.7733521,
+ "leu": 1796927909.8901093,
  "bateria": {
   "C": 381637,
   "B": 95305,

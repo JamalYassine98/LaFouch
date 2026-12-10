@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | conserto: o microfone do chat fecha o app (o ouvido do aplicativo) | src/nucleo/conversa.js, android-extra/LfOuvePlugin.java |
+| ESBOCO | implementar argus-fala: o cérebro (etiqueta + banco de falas) e a tela no laboratório | work/stella/central/ponte_stella.py, src/nucleo/falas.js |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
