@@ -29,13 +29,44 @@ def _grava(nome, linhas):
 def _soma(nome, x): _grava(nome, _le(nome) + [x])
 
 
+# ENTENDER O JEITO DE ESCREVER (dono 10/12 09:02: o "tá" no lugar de "está" quebrou a ordem — "exemplo PERFEITO de como o atendimento da
+# Lulinet pode facilmente ser quebrado"): a lista de palavras é ATALHO, nunca porta. Num lugar só, sem IA: as abreviações de quem escreve
+# rápido viram a palavra inteira; e _entende() perdoa o erro de digitação contra os nomes que as fichas conhecem.
+_ABREV = {'vc': 'voce', 'vcs': 'voce', 'ce': 'voce', 'q': 'que', 'pq': 'porque', 'ta': 'esta', 'to': 'estou', 'tava': 'estava', 'qnto': 'quanto',
+          'qto': 'quanto', 'qnt': 'quanto', 'qnd': 'quando', 'qdo': 'quando', 'tb': 'tambem', 'tbm': 'tambem', 'hj': 'hoje', 'pra': 'para',
+          'pro': 'para', 'obg': 'obrigado', 'blz': 'beleza', 'msg': 'mensagem', 'td': 'tudo', 'n': 'nao', 'eh': 'e', 'cmg': 'comigo', 'mt': 'muito',
+          'mto': 'muito', 'vlw': 'valeu', 'add': 'adicionar', 'info': 'informacao', 'tel': 'telefone', 'zap': 'whatsapp', 'wpp': 'whatsapp', 'whats': 'whatsapp'}
+
+
 _PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela argus senhor '
               'por favor aperte aperta toque toca abre abra'.split())
 _PARADA_SA = {__import__('unicodedata').normalize('NFD', w).encode('ascii', 'ignore').decode() for w in _PARADA}
-def palavras(t):   # sem o plural ("ajuste" = "ajustes") e sem acento ("inventário" = "inventario"): o dono escreve rápido
+def palavras(t):   # sem o plural ("ajuste" = "ajustes"), sem acento ("inventário" = "inventario") e com a abreviação por extenso ("qnto" = "quanto")
     import unicodedata
     t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
-    return {(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in re.findall(r'[a-z0-9]+', t) if len(w) > 2 and w not in _PARADA_SA}
+    W = (_ABREV.get(w, w) for w in re.findall(r'[a-z0-9]+', t))
+    return {(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in W if len(w) > 2 and w not in _PARADA_SA}
+
+
+def _perto(a, b):
+    """a e b diferem em UMA letra (trocada, a mais, a menos) ou em duas vizinhas invertidas: "entrga", "entregga", "entrgea" = "entrega" """
+    if a == b or abs(len(a) - len(b)) > 1: return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    if len(a) > len(b): a, b = b, a
+    i = next((k for k in range(len(a)) if a[k] != b[k]), len(a))
+    return a[i:] == b[i + 1:]
+
+
+def _entende(pergunta):
+    """as palavras da pergunta, com o ERRO DE DIGITAÇÃO perdoado: a palavra de 5+ letras que não é de nenhuma ficha mas está a uma letra
+    de um nome das fichas vale como ele. Só contra os nomes das fichas (poucas palavras: barato) e nunca palavra curta ("sem" ≠ "som")."""
+    q = palavras(pergunta); V = {w for a in fichas() for n in [a['assunto']] + list(a.get('nomes') or []) for w in palavras(n) if len(w) >= 5}
+    for w in [w for w in q if len(w) >= 5 and w not in V]:
+        v = next((v for v in sorted(V) if _perto(w, v)), None)
+        if v: q = (q - {w}) | {v}
+    return q
 
 
 # ── parte 1 · o diário de casos ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -211,7 +242,7 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
 def do_assunto(pergunta):
     """os assuntos de que a pergunta fala: o nome da ficha, ou um dos outros nomes, está INTEIRO na pergunta. O que casa mais palavras
     vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação')."""
-    q = palavras(pergunta); achou = []
+    q = _entende(pergunta); achou = []
     for a in fichas():
         m = max((len(p) for p in (palavras(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if p and p <= q), default=0)
         if m: achou.append((m, a['assunto']))
@@ -254,7 +285,7 @@ def pronta(robo, pergunta, minimo=0.6):
     """→ {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     nomes = do_assunto(pergunta); A = [_chave(a) for a in nomes]
     if not A: return None
-    q = palavras(pergunta) | {w for a in nomes for w in palavras(a)}   # o cliente disse "frete": vale como o nome do assunto ("entrega")
+    q = _entende(pergunta) | {w for a in nomes for w in palavras(a)}   # o cliente disse "frete": vale como o nome do assunto ("entrega")
     melhor = None
     for l in _valendo(robo):
         if not l.get('resposta') or not l.get('assunto') or _chave(l['assunto']) not in A: continue

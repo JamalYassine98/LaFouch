@@ -108,6 +108,13 @@ v(len(P) == 40 and all('vitrine' in l['texto'] for l in P), 'paradas(): só as q
 r = A.comando('argus', 'Argus, lições paradas')
 v('40 lição' in r and 'Não tirei nenhuma' in r and len(A._le('licoes.jsonl')) == antes and 'vitrine' in A.licoes('lulinet', 'a vitrine e as cores'), '"lições paradas": ele lista e NÃO tira nem apaga nenhuma')
 A._grava = C._g
+# ENTENDER O JEITO DE ESCREVER (dono 10/12 09:02–09:05: o "tá"): abreviações e erro de digitação, sem IA — a lista é atalho, nunca porta
+v(A.palavras('qnto sai pra hj?') == A.palavras('quanto sai para hoje?') and 'whatsapp' in A.palavras('me chama no zap'), 'as abreviações de quem escreve rápido viram a palavra inteira (qnto, pra, hj, zap)')
+v(A.do_assunto('vcs fazem entrga pra assuncion?') == ['entrega'] and A.do_assunto('qual o przo de entrgea?') == ['entrega'], 'erro de digitação: "entrga" e "entrgea" acham o assunto "entrega"')
+v(A.do_assunto('tenho o rsto redondo') == [] and A.do_assunto('sem som no vídeo') == [], 'palavra curta nunca é "corrigida" (rsto, som): não inventa assunto')
+p = A.pronta('lulinet', 'qual o prazo de entrgea?')
+v(p and p['resposta'] and p['resposta'].startswith('Chega em 5 dias'), 'a resposta pronta sai mesmo com o erro de digitação')
+v(A._perto('entrega', 'entrega') is False and A._perto('frete', 'fretes') and not A._perto('frete', 'frota1') and not A._perto('rosto', 'resta'), 'perto = uma letra só de diferença (ou duas vizinhas invertidas)')
 import vigia
 CXp = tempfile.mkdtemp(); v(vigia._aprende(CXp) is A and A.PASTA == os.path.join(CXp, 'aprendizado'), 'o vigia liga o aprendizado na caixa DELE (a prova nunca escreve no PC)')
 # UM ARGUS SÓ, parte 1 (dono 10/12 08:51): o corpo diz quem é — lugar, versão, desde quando, e o código em uso mais velho que o do disco
