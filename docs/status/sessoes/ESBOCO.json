@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aprender com o uso: a resposta repetida 3 vezes e não reclamada vira resposta da memória (a viva fica viva; a reclamação desfaz)",
- "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/cerebro/ferramentas.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796914021.2484696,
+   "r": "aprender com o uso: resposta pensada igual 3 vezes vira resposta da memória (só cortesia e resposta viva; reclamação desfaz); ciclo do cérebro confirmado no PC; prova_aprende 99/99 — falta ver no celular do dono"
+  },
   {
    "t": 1796913534.9831815,
    "r": "achado e consertado: o ciclo do cérebro morria no 1º passo desde 08/12; prova_estudo 54/54"
@@ -43,10 +42,6 @@
   {
    "t": 1796907666.7009342,
    "r": "a memória responde primeiro (resposta pronta antes do cérebro) + 'resposta: pergunta = resposta'; prova_aprende 64/64"
-  },
-  {
-   "t": 1796906335.8119233,
-   "r": "tirada a tarefa morta 'subir-mesa' do stella-argus.yml (backup no ramo backup-2026-12-10-antes-tirar-subir-mesa)"
   }
  ],
  "leu": 1796913655.667093,
