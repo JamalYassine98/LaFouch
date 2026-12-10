@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "escola da voz · entonação: o estudo do LIVRO INTEIRO (muitos exemplos dos bons professores, a prova de sempre) — pedido à placa do PC",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/medir/estudo_livro.py",
+  "work/esbocos/voz-qualidade/medir/bons_professores.py"
+ ],
  "ultimas": [
   {
    "t": 1796916606.8461864,
@@ -44,7 +47,7 @@
    "r": "Argus: corpo como fato em toda pergunta; 'Conferido' fora da conversa; prova_aprende 82/82"
   }
  ],
- "leu": 1796916394.473953,
+ "leu": 1796918434.0527923,
  "bateria": {
   "C": 381637,
   "B": 95305,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | escola da voz · entonação: o estudo do LIVRO INTEIRO (muitos exemplos dos bons professores, a prova de sempre) — pedido à placa do PC | work/esbocos/voz-qualidade/medir/estudo_livro.py, work/esbocos/voz-qualidade/medir/bons_professores.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
