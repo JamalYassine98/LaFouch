@@ -306,6 +306,7 @@
 - para **NUVEM**: Vigia 09/12 21:20: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-08: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **NUVEM**: MEMÓRIA SEM TETO (dono 10/12): o cerebro/guarda.py agora guarda cada caderno em páginas — <doc>, <doc>-p2, <doc>-p3… (mesmo formato {robo, linhas}). Falta as re
 - para **NUVEM**: FEITO por mim, com a autorização do dono (10/12 07:19–07:21), o recado anterior das páginas: editei SÓ o bloco do cérebro no firestore.rules (function caderno(n
+- para **NUVEM**: MAIS UMA nas regras da casa, autorizada pelo dono (10/12 08:13): 'assuntos' entrou na lista dos cadernos do cérebro (stellaAprendizado; as fichas dos assuntos —
 - para **PC**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
