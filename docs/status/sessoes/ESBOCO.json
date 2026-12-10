@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "implementar argus-fala: o cérebro (etiqueta + banco de falas) e a tela no laboratório",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "src/nucleo/falas.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796928179.6891742,
+   "r": "v682 (microfone não fecha mais o app; ouvido do Android no APK novo — o APK FALHOU no teste 'modo loja atualização', sem compilar) · v683 (o Argus fala: tela + banco de falas; cérebro no main 1506c2e22) — falta ouvir no celular do dono"
+  },
   {
    "t": 1796926246.4466834,
    "r": "argus-fala APROVADO e guardado (mapa, lista viva, Fila, recado à APP); microfone: causa provável achada (o app Android não tem o reconhecimento de fala do navegador nem a permissão do microfone) — falta o esboço do conserto"
@@ -41,10 +42,6 @@
   {
    "t": 1796919151.6628819,
    "r": "voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente"
-  },
-  {
-   "t": 1796916606.8461864,
-   "r": "o cérebro por motivo, 2ª parte (quem atende anota; resumo/Titan na virada; estudo quando dá; plantão renasce com módulo novo); prova_ciclo 23/23, prova_plantao 132/132 — falta ver no PC de verdade"
   }
  ],
  "leu": 1796927909.8901093,
