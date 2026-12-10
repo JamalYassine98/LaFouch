@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | conhecimento organizado, parte 1: a ficha do assunto e a busca por assunto | work/stella/cerebro/aprende.py, work/stella/cerebro/estudo.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -319,6 +318,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 08:12 — ESBOCO: conhecimento organizado parte 1: ficha do assunto + busca por assunto; prova_aprende 28/28; falta a casa aceitar o caderno 'assuntos'
 - 10/12 07:30 — ESBOCO: estudo: o assunto mudou — lições do assunto aposentadas e só ele volta à fila ("Argus, mudou: …"); prova_estudo 53/53
 - 10/12 07:23 — ESBOCO: regras da casa da Stella aceitam as páginas da memória (caderno-pN): casa_vivo 58/58, publicado só no lafouch-stella; teste e oficial sem publicar
 - 10/12 06:58 — ESBOCO: memória sem teto: guarda.py em páginas (sai o corte de 1.500 linhas); prova_cerebro_nuvem 19/19; recado à NUVEM para as regras aceitarem as páginas
@@ -328,7 +328,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 16:14 — ESBOCO: Esboço 0 (chat único no celular) PARADO: o Pages só publica do main e do ramo app, e o ramo app está na v668, que aponta as atualizações para o Hosting do teste — fora do ar (404). Publicar agora deixaria o celular sem atualizações. Os 8 esboços montam sobre a 667 (conferido). Recados à APP e à NUVEM. Ficou um ramo teste/v667-esbocos no GitHub (não consegui apagar: 403), igual a 3d3cb713f.
 - 08/12 16:08 — ESBOCO: Garantia do plano→créditos (996630aab): o limite vem do próprio Claude Code (rate_limit_event) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC 19:05: esboco-1208-190536 pelo plano, semana 87%. Próximo: a corrente de publicação no Teste (APP-PC → OK de outro olho → plantão publica) para testar o chat único no celular do dono.
 - 08/12 15:57 — ESBOCO: Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado).
-- 08/12 15:41 — ESBOCO: Mesa: a conversa VOLTA (c97c5fff0) — pergunta de lado ao Argus não rouba o fio; sessão com quem o dono já conversava retoma a mensagem sem nome. prova_conversa_grupo 19/19. Teste Stella→Argus: olho ajudante-1208-183648 rodou pelos CRÉDITOS da API (aviso do Claude Code: a chave tem prioridade sobre o login), US$ 0,0045; o 1º olho do dia (145840) rodou pelo plano. Argus respondeu 58 telas em 23 s.
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

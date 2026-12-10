@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conhecimento organizado, parte 1: a ficha do assunto e a busca por assunto",
- "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/cerebro/estudo.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796901121.2936292,
+   "r": "conhecimento organizado parte 1: ficha do assunto + busca por assunto; prova_aprende 28/28; falta a casa aceitar o caderno 'assuntos'"
+  },
   {
    "t": 1796898628.7398455,
    "r": "estudo: o assunto mudou — lições do assunto aposentadas e só ele volta à fila (\"Argus, mudou: …\"); prova_estudo 53/53"
@@ -42,10 +42,6 @@
   {
    "t": 1796756253.9924386,
    "r": "Olho–PC: PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (726752e1d, dono 08/12). prova_trabalho 29/29. No PC: esboco-1208-185618 rodou pelo plano (fonte_chave none); o 185354 ainda saiu pelos créditos (código antigo carregado)."
-  },
-  {
-   "t": 1796755310.210544,
-   "r": "Mesa: a conversa VOLTA (c97c5fff0) — pergunta de lado ao Argus não rouba o fio; sessão com quem o dono já conversava retoma a mensagem sem nome. prova_conversa_grupo 19/19. Teste Stella→Argus: olho ajudante-1208-183648 rodou pelos CRÉDITOS da API (aviso do Claude Code: a chave tem prioridade sobre o login), US$ 0,0045; o 1º olho do dia (145840) rodou pelo plano. Argus respondeu 58 telas em 23 s."
   }
  ],
  "leu": 1796901053.863382,
