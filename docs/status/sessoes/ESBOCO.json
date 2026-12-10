@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "entender o cliente, passo 1: abreviações e erro de digitação na busca por assunto",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796904048.9385247,
