@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "escola da voz · entonação: os PROFESSORES de fora (lote de teste do ElevenLabs, teto do dono 8.000) entram no estudo — a prova de sempre diz se são bons",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/medir/estudo_livro.py",
+  "work/esbocos/voz-qualidade/medir/estudo_professores.py"
+ ],
  "ultimas": [
   {
    "t": 1796919151.6628819,
@@ -44,7 +47,7 @@
    "r": "o cérebro recebe a frase por extenso; prova_aprende 84/84"
   }
  ],
- "leu": 1796918434.0527923,
+ "leu": 1796919840.1263282,
  "bateria": {
   "C": 381637,
   "B": 95305,
