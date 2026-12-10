@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto: fala travada não segura a fila + a língua da fala",
- "arquivos": [
-  "work/stella/central/plantao.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796931194.561589,
+   "r": "conserto no main: fala travada não segura a fila (teto 180 s) + língua pelas palavras; o PC ainda está preso na fala das 16:19 até religar com o código novo"
+  },
   {
    "t": 1796930754.2848535,
    "r": "lição de teste: programa pronto e pedido na caixa do PC, ESPERANDO — o motor de voz do PC travou às 16:19 na fala 'Preséntemela cuando quiera.' (parado no passo 81/1000, fila do plantão presa); defeitos meus achados: sem limite por fala, língua errada (espanhol sem ¿¡ñ vira pt), disputa da placa"
@@ -41,10 +42,6 @@
   {
    "t": 1796922189.1765811,
    "r": "voz: falas ilimitadas no PC (Chatterbox no jeito das falas novas do Argus, grátis) — o dono na frase 1: 'literalmente um humano'; faltam as outras 3 frases no ouvido dele e a régua escolher sozinha"
-  },
-  {
-   "t": 1796920897.7913942,
-   "r": "voz: teste do gerador pela troca de timbre com fala-fonte de paraguaios (ElevenLabs, 120 créditos) — o dono, às cegas: 'melhorou DEMAIS'; falta confirmar a identidade, medir com a régua e decidir o livro de falas"
   }
  ],
  "leu": 1796931086.99735,
