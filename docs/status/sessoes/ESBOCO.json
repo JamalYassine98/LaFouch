@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "medir a placa do PC: a voz e o motor de pensar cabem juntos?",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/medir/placa_disputa.py"
+ ],
  "ultimas": [
   {
    "t": 1796931194.561589,
@@ -44,7 +46,7 @@
    "r": "voz: falas ilimitadas no PC (Chatterbox no jeito das falas novas do Argus, grátis) — o dono na frase 1: 'literalmente um humano'; faltam as outras 3 frases no ouvido dele e a régua escolher sozinha"
   }
  ],
- "leu": 1796931086.99735,
+ "leu": 1796933434.2277408,
  "bateria": {
   "C": 381637,
   "B": 95305,
