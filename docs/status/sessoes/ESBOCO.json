@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "limpeza passo 2: uma só função de limpar a frase (começo: o caderno BASE e o estudo)",
- "arquivos": [
-  "work/stella/cerebro/caderno.py",
-  "work/stella/cerebro/estudo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796908808.580217,
+   "r": "limpeza passo 2 (começo): o caderno BASE com a função única; lições coladas por pergunta 3,2 → 1,3 nos 57 pedidos reais"
+  },
   {
    "t": 1796908581.9426112,
    "r": "limpeza passo 1: caderno.py sem o morto de verdade (130→121 linhas, a base responde igual); o livro dos vereditos fica (regra 12d) até o dono decidir"
@@ -41,10 +42,6 @@
   {
    "t": 1796903561.7890341,
    "r": "um Argus só parte 1: o corpo diz quem é; prova_aprende 48/48"
-  },
-  {
-   "t": 1796902785.3730142,
-   "r": "ponte: o motivo do 'não consegui pensar' no chat passa a ficar no ponte.log"
   }
  ],
  "leu": 1796908746.6066546,
