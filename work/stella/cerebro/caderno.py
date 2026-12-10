@@ -49,15 +49,6 @@ def _blocos(secao, pergunta, n=5):
     return [x for x in [topo] + sempre if x], outras
 
 
-def _escolhe(secao, pergunta, n=5):
-    """MUITO conhecimento sem afogar o cérebro pequeno (dono 06/12 20:47): da seção vai SEMPRE o texto antes do 1º "###" e os blocos
-    "### Sempre: …"; das LIÇÕES (os outros "###") vão só as n que mais têm a ver com a mensagem (palavras em comum; o título vale o
-    dobro). Mensagem sem palavra em comum com nenhuma lição = nenhuma lição (só o sempre)."""
-    f, p = _blocos(secao, pergunta, n); return '\n'.join(f + p).strip()
-
-
-_PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela'.split())
-def _palavras(t): return {w for w in re.findall(r'[a-zà-ú0-9]+', (t or '').lower()) if len(w) > 2 and w not in _PARADA}
 def do_mapa(pergunta, n=4, teto=2400):
     """as n linhas do mapa aprovado que mais têm a ver com a pergunta (palavras em comum; a 1ª coluna — o nome da tela — vale o dobro)"""
     q = _palavras(pergunta)
