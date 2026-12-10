@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto: a língua da fala é a da RESPOSTA inteira (frase espanhola saiu como português)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796933807.2426393,
@@ -44,7 +46,7 @@
    "r": "voz: o ESTÚDIO na ferramenta (pedido 'fala') rodando no PC — 10 frases novas do Argus, todas prontas na 1ª tomada, 10–15 s cada com o motor quente; o corte da sobra consertado (não come mais o fim da palavra); esperando o ouvido do dono nas dez"
   }
  ],
- "leu": 1796933627.1830409,
+ "leu": 1796934329.7282662,
  "bateria": {
   "C": 381637,
   "B": 95305,
