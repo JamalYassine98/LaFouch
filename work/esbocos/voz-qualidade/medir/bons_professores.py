@@ -42,10 +42,12 @@ for x in D:
     if x['tipo'] == 1 and re.search(QW, fr.strip().lstrip('¿ ').lower()): continue   # só a pergunta de sim/não (a com palavra pode descer)
     P[x['cid']][x['tipo']].append((p, MEL(x['m'])))
 g = json.load(open(GAB, encoding='utf-8')); ja = {it['audio'] for it in g['itens']}; novos = []
+NOTAS = {}   # tipo → {pessoa: nota} — para quem estuda o livro inteiro (estudo_livro.py) usar a MESMA régua do professor
 for tipo, nome in ((1, 'pergunta'), (2, 'exclama')):
     # a régua do professor: na pergunta, a das 4 aulas (exercicio_entonacao.py, a que o dono validou); na exclamação, o "Hace calor"
     R = np.load(casa.pc_escola('regra_pergunta.npy')) if tipo == 1 and LG == 'es' else np.mean(prof[tipo], 0) - np.mean(prof[0], 0)
     nota = {c: float((np.mean([m for _, m in v[tipo]], 0) - np.mean([m for _, m in v[0]], 0)) @ R / (R @ R)) for c, v in P.items() if v[tipo] and v[0]}
+    NOTAS[tipo] = nota
     o = sorted(nota, key=nota.get, reverse=True)
     print('%s: %d pessoas · ≥ 0,5: %d · ≤ 0 (leram chapado): %d · os melhores: %s' % (nome, len(nota), sum(v >= .5 for v in nota.values()),
           sum(v <= 0 for v in nota.values()), ' '.join('%.2f' % nota[c] for c in o[:N])))
