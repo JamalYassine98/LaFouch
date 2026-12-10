@@ -5,7 +5,7 @@
 # VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
 # e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, json, time, glob, shutil, subprocess, threading, urllib.request, urllib.error, urllib.parse
+import os, re, json, time, glob, shutil, hashlib, subprocess, threading, urllib.request, urllib.error, urllib.parse
 PROJ = casa.ESCRITORIO   # a conversa com o app (pedidos, máquinas, vozes); o cérebro mora na casa (casa.CASA_NUVEM)
 FS = casa.firestore(PROJ)
 BALDE = PROJ + '.firebasestorage.app'
@@ -361,13 +361,71 @@ def atende(CX, doc, liga=None):
     raise ValueError('a ponte não faz "%s" pela máquina' % a)
 
 
-def caixa_local(CX, p, espera=1500):
+def caixa_local(CX, p, espera=1500, passo=5):
     json.dump(p, open(os.path.join(CX, 'pedidos', p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     r = os.path.join(CX, 'resultados', p['id'], 'resultado.json'); t = time.time()
     while not os.path.exists(r):
         if time.time() - t > espera: raise RuntimeError('o plantão não terminou %s em %d min' % (p['id'], espera // 60))
-        time.sleep(5)
-    time.sleep(2); return json.load(open(r, encoding='utf-8')).get('voz') or {}
+        time.sleep(passo)
+    time.sleep(min(2, passo)); return json.load(open(r, encoding='utf-8')).get('voz') or {}
+
+
+# O BANCO DE FALAS (aprovado pelo dono 10/12 15:08, work/esbocos/argus-fala — "será que não tem um banco de voz?"):
+# a resposta do robô no chat leva a ETIQUETA da fala (robô + versão da voz + frase); o SOM mora em stellaVozes/<robô>/<etiqueta>.mp3
+# (o lugar e a regra das vozes, Fila 124), gravado UMA vez pelo estúdio da ferramenta de voz (geracao/fala.py). Frase que já está no
+# banco não é gravada de novo; versão nova da voz = etiqueta nova = o banco regrava sozinho (as antigas ficam: trava T4).
+VOZ_VERSAO = {'argus': 1}   # a versão da voz de cada robô que já fala: SOBE quando a escola melhora o gerador
+FALA_MAX = 240              # letras: frase maior ainda não foi julgada pelo dono → fica só no texto
+_GRAVANDO = set()
+
+
+def etiqueta(robo, frase):
+    """a etiqueta da fala no banco (40 letras/números, o nome que a regra das vozes aceita) — ou None: quem ainda não tem voz,
+    frase comprida demais ou com bloco para copiar. A mesma conta no PC e na nuvem (o corpo da nuvem responde com a mesma função)."""
+    v = VOZ_VERSAO.get(robo); f = ' '.join(str(frase or '').split())
+    if not v or not f or len(f) > FALA_MAX or '```' in f: return None
+    return hashlib.sha1(('%s|%d|%s' % (robo, v, f.lower())).encode('utf-8')).hexdigest()
+
+
+def lingua_da(frase):
+    """em que língua o estúdio fala esta frase: o robô responde ao dono em português; espanhol só quando a frase tem a escrita dele"""
+    return 'es' if re.search('[¿¡ñ]', frase) else 'pt'
+
+
+def banco_le(CX):
+    try: return json.load(open(os.path.join(CX, 'voz', 'banco-falas.json'), encoding='utf-8'))
+    except (OSError, ValueError): return {}
+
+
+def banco_fala(CX, robo, res, ff, log=print):
+    """depois de a resposta ir ao dono: a fala dela já está no banco? Não → o estúdio grava, noutra linha (a conversa não espera a voz)."""
+    try: r = json.loads(res)
+    except (TypeError, ValueError): return None
+    et = r.get('fala')
+    if not et or et in _GRAVANDO or et in banco_le(CX): return None
+    _GRAVANDO.add(et)
+    t = threading.Thread(target=_grava_fala, args=(CX, robo, et, ' '.join(str(r.get('texto') or '').split()), ff, log), daemon=True); t.start()
+    return t
+
+
+def _grava_fala(CX, robo, et, frase, ff, log):
+    try:
+        pid = 'fala-%s-%d' % (et[:12], int(time.time()))
+        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': {'frase': frase, 'lingua': lingua_da(frase), 'robo': robo, 'tentativas': 3, 'semente': 1}}, espera=300, passo=1)
+        if g.get('estado') != 'FALA PRONTA': raise RuntimeError(g.get('estado') or 'o estúdio não respondeu')
+        wav = os.path.join(CX, 'resultados', pid, 'fala.wav'); mp3 = os.path.join(CX, 'resultados', pid, 'fala.mp3')
+        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)
+        cam = 'stellaVozes/%s/%s.mp3' % (robo, et)
+        _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')),
+              tok=cracha(robo), cab={'Content-Type': 'audio/mpeg'}, cru=open(mp3, 'rb').read())
+        B = banco_le(CX); B[et] = {'robo': robo, 'versao': VOZ_VERSAO.get(robo), 'frase': frase, 'lingua': lingua_da(frase), 'quando': time.strftime('%Y-%m-%d %H:%M:%S'),
+                                   'segundos': g.get('segundos'), 'pedido': pid}
+        arq = os.path.join(CX, 'voz', 'banco-falas.json'); json.dump(B, open(arq + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(arq + '.tmp', arq)
+        log('banco de falas: gravei "%s" (%s, %s s)' % (frase[:60], et[:8], g.get('segundos')))
+    except Exception as e:
+        log('banco de falas (segue, a conversa fica só no texto): %s' % str(e)[:200])
+    finally:
+        _GRAVANDO.discard(et)
 
 
 def acabamento(ff, ent, sai):
@@ -472,7 +530,10 @@ def conversa(CX, doc, robo, pensa=None, log=print):
             _pendente(CX, doc, [{'sessao': rc['sessao'], 'id': i}]); log('recado → pedido ao PC: %s' % i)
         except Exception as e:
             falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
-    return json.dumps({'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}, ensure_ascii=False)
+    o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
+    et = etiqueta(robo, o['texto'])
+    if et: o['fala'] = et   # a etiqueta da fala no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
+    return json.dumps(o, ensure_ascii=False)
 
 
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
@@ -565,6 +626,7 @@ def ciclo(CX, ff, log):
                               
                                gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
                         if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
+                        if res is not None and doc['acao'] in ACOES_CONVERSA: banco_fala(CX, robo, res, ff, log)   # o texto já foi: agora a voz
                     except Exception as e:
                         responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo)); log('ponte falhou: %s' % e)
             except Exception as e: log('ponte (segue): %s' % str(e)[:200])
