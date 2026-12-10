@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto do microfone: a frase falada segue a regra da digitada + ouve na língua da conversa",
+ "arquivos": [
+  "src/nucleo/conversa.js",
+  "src/nucleo/chat-unico.js",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796942317.1042109,
@@ -44,7 +48,7 @@
    "r": "argus-fala APROVADO e guardado (mapa, lista viva, Fila, recado à APP); microfone: causa provável achada (o app Android não tem o reconhecimento de fala do navegador nem a permissão do microfone) — falta o esboço do conserto"
   }
  ],
- "leu": 1796942176.587281,
+ "leu": 1796943053.0637882,
  "bateria": {
   "C": 381637,
   "B": 95305,
