@@ -5,7 +5,7 @@
 FROM python:3.12-slim-bookworm
 RUN pip install --no-cache-dir playwright==1.63.0 pillow websocket-client \
     && playwright install --with-deps --only-shell chromium \
-    && apt-get update -qq && apt-get install -y -qq --no-install-recommends fonts-inter fonts-roboto fonts-liberation fonts-dejavu-core \
+    && apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates fonts-inter fonts-roboto fonts-liberation fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/* /root/.cache/pip
 COPY work/stella /argus-hoje/work/stella
 COPY work/kit /argus-hoje/work/kit

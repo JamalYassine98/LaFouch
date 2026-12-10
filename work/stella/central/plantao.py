@@ -91,6 +91,14 @@ def recomeco(mudou, rodando):
     return None if not mudou else ('espera' if rodando else 'agora')
 
 
+def ha_codigo_novo():
+    """o main mudou? Uma pergunta LEVE ao projeto (git ls-remote, com prazo): o PC sabe do código novo em ~30 s, em vez de esperar a
+    volta dos 5 min ("um Argus só", parte 2 — dono 10/12: "por que precisamos esperar 5 minutos?"). Na dúvida (sem rede), não."""
+    try: r = subprocess.run(['git', '-C', R, 'ls-remote', 'origin', 'refs/heads/main'], capture_output=True, text=True, timeout=10).stdout.split()
+    except Exception: return False
+    return bool(r) and bool(REDE.get('commit')) and not r[0].startswith(str(REDE['commit']))
+
+
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
@@ -423,8 +431,11 @@ if __name__ == '__main__':
     try: E.arruma(CX)   # um estudo que ficou "rodando" de antes de religar: a placa fica livre e o estado conta por quê
     except Exception as e: print('estudos (arrumar, segue):', e, flush=True)
     threading.Thread(target=coracao, daemon=True).start()
-    ultima = 0; PONTE = []; ULTIMO_TRABALHO = [0]
+    ultima = 0; PONTE = []; ULTIMO_TRABALHO = [0]; olhou = time.time()
     while True:
+        if time.time() - olhou > 30:   # a cada 30 s, a pergunta leve: há código novo no main? → atualiza já
+            olhou = time.time()
+            if ha_codigo_novo(): ultima = 0
         if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo
             ultima = time.time()
             try: atualiza_argus()
