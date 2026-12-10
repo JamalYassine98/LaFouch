@@ -18,3 +18,5 @@ A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); que
   caixa/pedidos/, os áudios em caixa/voz/<id>/. O plantão usa o python das vozes do PC (D:\Backup LaFouch Voices\
   LaFouch-voz\venv-voz) pelo próprio Windows; na nuvem, o python da máquina.
 - Falta: a régua na nuvem (imagem do stella-argus com Whisper e wav2vec2) — junto com a Fase B.
+- O ESTÚDIO (10/12): pedido {"fala": {"frase", "lingua", "robo"}} → UMA fala pronta na voz nova do robô (`geracao/fala.py`: o Chatterbox no jeito de
+  robos/<robô>/voz/<robô>-novo.wav → corta a sobra depois da última palavra → a régua confere as palavras → fala.wav). A voz antiga (argus.wav) não foi apagada.

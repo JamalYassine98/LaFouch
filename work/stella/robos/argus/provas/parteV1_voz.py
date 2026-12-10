@@ -25,4 +25,19 @@ r = porta.confere({'arquivo': os.path.join(P, 'ruim-pausas-longas.wav'), 'texto'
 prova('pausas de 560–690 ms (v1) reprovadas', any('pausa de' in x for x in r['problemas']))
 r = porta.confere({'arquivo': os.path.join(P, 'bom-v4-santa.wav'), 'texto': T, 'esperado': ''}, P)
 prova('ritmo da v4 dentro do nativo', r['ok'])
+# O ESTÚDIO (10/12): a SOBRA depois da última palavra é cortada; o que é fala fica (sem carregar gerador nem ouvidos)
+import numpy as np, tempfile
+sys.path.insert(0, os.path.join(casa.ferramenta('voz'), 'geracao')); import fala
+sr = 24000; t = np.arange(int(sr * 5.0)) / sr
+y = np.where(t < 2.3, 0.4 * np.sin(2 * np.pi * 150 * t), 0.0) + np.where(t >= 2.6, 0.25 * np.random.RandomState(1).randn(len(t)), 0.0)   # 2,3 s de "voz", pausa, 2,4 s de barulho
+ts = [('Quiere', 0.0, 0.3), ('que', 0.3, 0.5), ('revise', 0.5, 1.0), ('el', 1.0, 1.3), ('inventario', 1.3, 1.9), ('ahora', 1.9, 2.3), ('mmm', 2.7, 3.5), ('eh', 3.6, 4.8)]
+prova('a última palavra do TEXTO acaba em 2,3 s (as "palavras" da sobra não contam)', fala.ultima_palavra('¿Quiere que revise el inventario ahora?', ts) == 2.3)
+c = fala.fim_da_fala(y, sr, 2.3)
+prova('a fala acaba logo depois da última palavra (2,3–2,5 s), antes do barulho', 2.3 <= c <= 2.5)
+prova('frase sem sobra não é cortada', abs(fala.fim_da_fala(y[:int(sr * 2.3)], sr, 2.3) - 2.3) < 0.01)
+import soundfile as sf
+arq = os.path.join(tempfile.mkdtemp(), 'x.wav'); sf.write(arq, y.astype('float32'), sr)
+cortou = fala.corta_sobra(arq, '¿Quiere que revise el inventario ahora?', ts); y2, _ = sf.read(arq)
+prova('o arquivo fica só com a fala: cortou ~2,6 s e o fim se apaga', 2.4 <= cortou <= 2.7 and len(y2) / sr <= 2.5 and abs(y2[-1]) < 1e-3)
+prova('sem as horas do ouvido, não corta nada (nunca corta no escuro)', fala.corta_sobra(arq, 'x', []) == 0.0)
 print('%d/%d' % (ok, tot)); sys.exit(0 if ok == tot else 1)

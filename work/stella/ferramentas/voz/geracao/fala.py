@@ -1,0 +1,90 @@
+"""O ESTÚDIO: UMA FALA PRONTA, NA VOZ NOVA DO ROBÔ (dono 10/12 14:10–14:11: "implementamos e ela vai melhorando graças à escola"; "mal
+espero ver isso no laboratório de testes"). Junta num pedido só o que em 10/12 foi feito peça por peça e aprovado pelo ouvido do dono
+("literalmente um humano"; "os áudios estão muito bons"):
+  1. O LOCUTOR grava: o Chatterbox multilíngue (MIT, na placa, grátis) diz a frase NO JEITO DO ÁUDIO-MODELO do robô
+     (robos/<robô>/voz/<robô>-novo.wav — a fala de um paraguaio com o timbre dele, geracao/troca.py; a voz antiga não é apagada).
+  2. O EDITOR corta a SOBRA: este gerador termina a frase e não para (segue fazendo som sem palavra até ser forçado a encerrar — o dono
+     ouviu "um barulho estranho" do segundo 2 ao 5; medido: 0,3 a 2,6 s em todas as tomadas, pior nas frases curtas). A fala acaba na
+     última palavra do TEXTO (a hora que o ouvido da régua dá) + o tempo de a voz se apagar; o que vem depois não é fala.
+  3. O DIRETOR confere as PALAVRAS (a régua: sons.ouvir + confere.texto_ok, a mesma nota de sempre): trocou palavra → grava de novo.
+  4. Só a que passou vai ao ar: UMA fala (fala.wav), com o acabamento do perfil (pontas, volume, pico).
+Uma tomada por vez — a 2ª só existe se a 1ª não passar (em 10/12, 10 de 12 passaram de primeira). Quando a escola ensinar mais ouvidos à
+régua (entonação, identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
+Pedido: {"setor": "voz", "id": "...", "fala": {"frase": "…", "lingua": "es", "robo": "argus", "tentativas": 3, "semente": 1}}
+  ("modelo": "x.wav" na pasta do pedido troca o áudio-modelo; "exagero" e "cfg" como no chatterbox_fala)
+Sai: fala.wav + resultado.json {escolhida, falas: [{arquivo, ok, nota_texto, ouviu, sobra_cortada_s, segundos}], segundos, estado}."""
+import os, sys, json, time, shutil
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache, lugares   # o modelo na RAM (motor quente)
+QUEDA_DB, ANDA_S, FOLGA_S, APAGA_S = 35.0, 0.45, 0.08, 0.06   # a voz "apagou" 35 dB abaixo do pico; anda no máximo 0,45 s depois da última palavra
+
+
+def _modelo():
+    import torch
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    return ChatterboxMultilingualTTS.from_pretrained(device='cuda' if torch.cuda.is_available() else 'cpu')
+
+
+def _norm(t):
+    import re, unicodedata
+    t = unicodedata.normalize('NFD', (t or '').lower()); return re.findall(r'[a-z0-9]+', ''.join(c for c in t if unicodedata.category(c) != 'Mn'))
+
+
+def ultima_palavra(frase, ts):
+    """a hora em que acaba a última palavra do TEXTO, pelas horas que o ouvido deu ([(palavra, começo, fim)]). O ouvido pode escrever
+    a sobra como palavras a mais: conta só as do texto (o ouvido às vezes junta duas numa — por isso nunca passa do que ele ouviu)."""
+    if not ts: return None
+    n = len(_norm(frase)); return float(ts[min(n, len(ts)) - 1][2])
+
+
+def fim_da_fala(y, sr, fim_palavra):
+    """onde cortar (em segundos): da última palavra, anda até a voz se apagar (QUEDA_DB abaixo do pico), no máximo ANDA_S — e uma folga."""
+    import numpy as np
+    total = len(y) / sr
+    if fim_palavra is None or fim_palavra >= total: return total
+    passo = max(int(sr * 0.01), 1); jan = max(int(sr * 0.025), 1)
+    E = np.array([np.sqrt(np.mean(np.square(y[i:i + jan]))) for i in range(0, max(len(y) - jan, 1), passo)]); dB = 20 * np.log10(E + 1e-6)
+    k = int(fim_palavra * 100); lim = min(len(dB) - 1, k + int(ANDA_S * 100)); pico = dB.max()
+    while k < lim and dB[k] > pico - QUEDA_DB: k += 1
+    return min(k / 100 + FOLGA_S, total)
+
+
+def corta_sobra(arq, frase, ts):
+    """corta o áudio onde a fala acaba, com a voz se apagando em APAGA_S. Volta os segundos cortados."""
+    import numpy as np, soundfile as sf
+    y, sr = sf.read(arq)
+    if y.ndim > 1: y = y.mean(1)
+    total = len(y) / sr; corte = fim_da_fala(y, sr, ultima_palavra(frase, ts))
+    if total - corte < 0.05: return 0.0
+    y = y[:int(corte * sr)].astype(np.float32); n = min(int(APAGA_S * sr), len(y))
+    if n: y[-n:] *= np.linspace(1.0, 0.0, n, dtype=np.float32)
+    sf.write(arq, y, sr); return round(total - corte, 2)
+
+
+def roda(pedido, saida, base='.'):
+    import torch, torchaudio as ta
+    import sons, prosodia
+    R = lugares.regua(); d = pedido['fala']; os.makedirs(saida, exist_ok=True); t0 = time.time()
+    frase, lg = d['frase'], d.get('lingua', 'es')
+    modelo = os.path.join(base, d['modelo']) if d.get('modelo') else os.path.join(lugares.casa.robo_voz(d.get('robo', 'argus')), '%s-novo.wav' % d.get('robo', 'argus'))
+    res = {'setor': 'voz', 'fala': d, 'falas': [], 'escolhida': None, 'selo': False}
+    with cache.modelo('chatterbox-mtl', _modelo, troca=False) as m:
+        for k in range(int(d.get('tentativas', 3))):
+            arq = 'tomada-%02d.wav' % (k + 1); cam = os.path.join(saida, arq); t = time.time(); f = {'arquivo': arq, 'ok': False, 'problemas': []}
+            try:
+                torch.manual_seed(int(d.get('semente', 1)) + k)
+                w = m.generate(frase, language_id=lg, audio_prompt_path=modelo, exaggeration=float(d.get('exagero', 0.5)), cfg_weight=float(d.get('cfg', 0.5)))
+                ta.save(cam, w.cpu() if hasattr(w, 'cpu') else w, m.sr); f['gerar_s'] = round(time.time() - t, 1)
+                _, ouviu, _ = sons.ouvir(cam, lg); ts = list(sons._cache.get('ts') or [])
+                n = len(_norm(frase)); so_texto = ' '.join(w_ for w_, _, _ in ts[:n]) if ts else ouviu   # sem as "palavras" da sobra
+                f['ouviu'] = ouviu; f['nota_texto'] = round(max(R.texto_ok(frase, ouviu), R.texto_ok(frase, so_texto)), 2)
+                f['sobra_cortada_s'] = corta_sobra(cam, frase, ts)
+                prosodia.acabamento(cam)   # as pontas, o volume e o pico do perfil
+                f['ok'] = f['nota_texto'] >= R.NOTA_TEXTO
+                if not f['ok']: f['problemas'].append('palavras: ouviu "%s"' % ouviu)
+            except Exception as e: f['problemas'].append('não gravou: %s: %s' % (type(e).__name__, e))
+            f['segundos'] = round(time.time() - t, 1); res['falas'].append(f)
+            if f['ok']: res['escolhida'] = arq; break
+    if res['escolhida']: shutil.copyfile(os.path.join(saida, res['escolhida']), os.path.join(saida, 'fala.wav'))
+    res['estado'] = 'FALA PRONTA' if res['escolhida'] else 'SEM FALA BOA'; res['segundos'] = round(time.time() - t0, 1); res['minutos'] = round((time.time() - t0) / 60, 1)
+    json.dump(res, open(os.path.join(saida, 'resultado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return res
