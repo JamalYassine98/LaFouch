@@ -393,19 +393,24 @@ def etiquetas(robo, texto):
     (meia resposta falada confunde mais do que ajuda)"""
     F = frases(texto)
     if not F or len(F) > FRASES_MAX: return None
-    E = [etiqueta(robo, f) for f in F]
+    # A LÍNGUA É A DA RESPOSTA INTEIRA (dono 10/12 17:24: "ele tenta falar português como se fosse espanhol" — a 3ª frase de uma resposta
+    # em espanhol, "Quedo atento por si necesita algo de mí.", foi julgada sozinha e saiu como português): uma frase curta sozinha não
+    # tem palavras que cheguem para decidir; a resposta inteira tem. Todas as frases de uma resposta são faladas na mesma língua.
+    L = lingua_da(texto)
+    E = [etiqueta(robo, f, L) for f in F]
     return E if all(E) else None
 
 
-def etiqueta(robo, frase):
+def etiqueta(robo, frase, lingua='pt'):
     """a etiqueta da fala no banco (40 letras/números, o nome que a regra das vozes aceita) — ou None: quem ainda não tem voz,
-    frase comprida demais ou com bloco para copiar. A mesma conta no PC e na nuvem (o corpo da nuvem responde com a mesma função)."""
+    frase comprida demais ou com bloco para copiar. A LÍNGUA em que a frase é falada faz parte dela (a mesma escrita dita em
+    português e em espanhol são duas falas). A mesma conta no PC e na nuvem (o corpo da nuvem responde com a mesma função)."""
     v = VOZ_VERSAO.get(robo); f = ' '.join(str(frase or '').split())
     if not v or not f or len(f) > FALA_MAX or '```' in f: return None
-    return hashlib.sha1(('%s|%d|%s' % (robo, v, f.lower())).encode('utf-8')).hexdigest()
+    return hashlib.sha1(('%s|%d|%s|%s' % (robo, v, lingua, f.lower())).encode('utf-8')).hexdigest()
 
 
-_ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí'.split())
+_ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí quedo atento necesita necesite algo usted saludo respeto nombre conocer amiga amigo'.split())
 _PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())
 
 
@@ -429,28 +434,28 @@ def banco_fala(CX, robo, res, ff, log=print):
     linha (a conversa não espera a voz)."""
     try: r = json.loads(res)
     except (TypeError, ValueError): return None
-    E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX)
+    E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX); L = lingua_da(r.get('texto'))   # a língua da resposta inteira
     if len(E) != len(F): return None
     falta = [(e, f) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
     if not falta: return None
     _GRAVANDO.update(e for e, f in falta)
     def todas():
-        for e, f in falta: _grava_fala(CX, robo, e, f, ff, log)
+        for e, f in falta: _grava_fala(CX, robo, e, f, ff, log, L)
     t = threading.Thread(target=todas, daemon=True); t.start()
     return t
 
 
-def _grava_fala(CX, robo, et, frase, ff, log):
+def _grava_fala(CX, robo, et, frase, ff, log, lingua):
     try:
         pid = 'fala-%s-%d' % (et[:12], int(time.time()))
-        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': {'frase': frase, 'lingua': lingua_da(frase), 'robo': robo, 'tentativas': 3, 'semente': 1}}, espera=300, passo=1)
+        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': {'frase': frase, 'lingua': lingua, 'robo': robo, 'tentativas': 3, 'semente': 1}}, espera=300, passo=1)
         if g.get('estado') != 'FALA PRONTA': raise RuntimeError(g.get('estado') or 'o estúdio não respondeu')
         wav = os.path.join(CX, 'resultados', pid, 'fala.wav'); mp3 = os.path.join(CX, 'resultados', pid, 'fala.mp3')
         subprocess.run([ff, '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)
         cam = 'stellaVozes/%s/%s.mp3' % (robo, et)
         _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')),
               tok=cracha(robo), cab={'Content-Type': 'audio/mpeg'}, cru=open(mp3, 'rb').read())
-        B = banco_le(CX); B[et] = {'robo': robo, 'versao': VOZ_VERSAO.get(robo), 'frase': frase, 'lingua': lingua_da(frase), 'quando': time.strftime('%Y-%m-%d %H:%M:%S'),
+        B = banco_le(CX); B[et] = {'robo': robo, 'versao': VOZ_VERSAO.get(robo), 'frase': frase, 'lingua': lingua, 'quando': time.strftime('%Y-%m-%d %H:%M:%S'),
                                    'segundos': g.get('segundos'), 'pedido': pid}
         arq = os.path.join(CX, 'voz', 'banco-falas.json'); json.dump(B, open(arq + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(arq + '.tmp', arq)
         log('banco de falas: gravei "%s" (%s, %s s)' % (frase[:60], et[:8], g.get('segundos')))
