@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "memória sem teto: o caderno em páginas (guarda.py)",
- "arquivos": [
-  "work/stella/cerebro/guarda.py",
-  "work/stella/provas/prova_cerebro_nuvem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796896707.1646123,
+   "r": "memória sem teto: guarda.py em páginas (sai o corte de 1.500 linhas); prova_cerebro_nuvem 19/19; recado à NUVEM para as regras aceitarem as páginas"
+  },
   {
    "t": 1796769532.2272527,
    "r": "v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando"
@@ -41,10 +42,6 @@
   {
    "t": 1796710766.940403,
    "r": "Duas contas Anthropic (17500a357): plano = conta pessoal (US$ 100 Max ligados; chave stella-plano, org ca9c54e9…, vence 15/12/2027) em ANTHROPIC_API_KEY/stella-anthropic; reserva US$ 10 = conta da loja (org baa6ee95…) em ANTHROPIC_RESERVA_API_KEY/stella-anthropic-reserva. A chave segue o bolso; prova_duas_contas 7/7, demais provas sem queda. Dono conferiu PC e nuvem (200 nas duas); Stella reinstalada no PC (o stella.pyw tinha sumido da casa oficial — PC investiga)."
-  },
-  {
-   "t": 1796587678.405807,
-   "r": "v655: conhecidos da Stella + sino + esperas + trava da limpeza no main (43f4d7700); APP roda a porta"
   }
  ],
  "leu": 1796896369.8372085,

@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | memória sem teto: o caderno em páginas (guarda.py) | work/stella/cerebro/guarda.py, work/stella/provas/prova_cerebro_nuvem.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -317,6 +316,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 06:58 — ESBOCO: memória sem teto: guarda.py em páginas (sai o corte de 1.500 linhas); prova_cerebro_nuvem 19/19; recado à NUVEM para as regras aceitarem as páginas
 - 08/12 19:38 — ESBOCO: v668 no ar no teste (dono confirmou); mesa nova parte (a) esboço pronto (Fila 143); na mesa 532769 escutando
 - 08/12 16:32 — ESBOCO: Bateria dos olhos partes 1–2 (77377aeeb + este): tools/bateria.py (C, B, N) + status.py guarda a bateria de cada sessão e avisa no fim; o Argus lê no andamento. prova_bateria 6/6. FENIX-ESBOCO.md pronto; a tarefa 'Fênix — ESBOCO' precisa de uma mensagem do dono.
 - 08/12 16:21 — ESBOCO: Argus chama o olho (972bcd916): falta fato do projeto → o Argus pede ao olho–PC da sessão certa e fala na mesa o que ela conferiu. prova 10/10. No PC real (esboco-1208-191943, plano, 0,8 min, US$ 0,02): o olho respondeu 'PARA O DONO: O mapa tem 58 telas aprovadas…'. Falta: o dono perguntar ao Argus na mesa (o vigia só reage a ele).
@@ -341,4 +341,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 02:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
 - 08/12 02:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
 - 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
-- 07/12 17:11 — PC: cartilha da entonação: 28 áudios + cartilha.json; recado à ESBOCO
