@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a vez da placa: a voz e o motor de pensar do PC não ficam juntos na placa (dono 17:13 'Sim') | work/stella/cerebro/placa.py, work/stella/cerebro/escada.py, work/stella/central/plantao.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -326,6 +325,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 17:16 — ESBOCO: a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz
 - 10/12 17:11 — ESBOCO: placa do PC medida: 8 GB; voz quente + programas = 4,2 GB; com o Qwen (5,4 GB na placa) sobra 0,1 GB — não cabem juntos; falta a vez da placa
 - 10/12 16:33 — ESBOCO: conserto no main: fala travada não segura a fila (teto 180 s) + língua pelas palavras; o PC ainda está preso na fala das 16:19 até religar com o código novo
 - 10/12 16:25 — ESBOCO: lição de teste: programa pronto e pedido na caixa do PC, ESPERANDO — o motor de voz do PC travou às 16:19 na fala 'Preséntemela cuando quiera.' (parado no passo 81/1000, fila do plantão presa); defeitos meus achados: sem limite por fala, língua errada (espanhol sem ¿¡ñ vira pt), disputa da placa
@@ -335,7 +335,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 15:02 — ESBOCO: esboço argus-fala (o Argus fala no laboratório, banco de falas): pronto — esperando o dono
 - 10/12 14:29 — ESBOCO: voz: veredito do dono nas dez frases do estúdio — a mesma voz, mais humano que robô; às vezes dificuldade no S e no R (próxima matéria da escola: pronúncia)
 - 10/12 14:23 — ESBOCO: voz: o ESTÚDIO na ferramenta (pedido 'fala') rodando no PC — 10 frases novas do Argus, todas prontas na 1ª tomada, 10–15 s cada com o motor quente; o corte da sobra consertado (não come mais o fim da palavra); esperando o ouvido do dono nas dez
-- 10/12 14:08 — ESBOCO: voz: o defeito da sobra do gerador achado pelo dono, medido e cortado (à mão); o dono: 'os áudios estão muito bons' — falta o corte e a escolha morarem na ferramenta de voz
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
