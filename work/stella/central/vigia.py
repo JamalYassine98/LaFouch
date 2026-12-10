@@ -289,7 +289,6 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         rp['tela'], rp['textos'] = tl, tx
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
-        if ap: ap.VIVAS[ap._chave('onde estou')] = quem_sou   # a resposta viva deste corpo ("Argus, resposta: onde você está = {onde estou}")
         if ap:   # antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto)
             except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])

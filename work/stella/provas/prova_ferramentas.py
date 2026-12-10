@@ -51,4 +51,5 @@ ok('a personalidade não leva as frases de exemplo compridas (o modelo pequeno a
 ok('pergunta de CAUSA ("por que o botão Salvar sumiu?") não pré-consulta o botao', ferramentas.antecipa('Argus, por que o botão Salvar sumiu dos Ajustes?') == [])
 ok('"para que serve o botão…" e "o que faz o botão…" continuam pré-consultando o botao', [c['onde'] for c in ferramentas.antecipa('Argus, para que serve o botão + redondo ao lado do título?')] == ['botao'] and [c['onde'] for c in ferramentas.antecipa('Argus, o que faz o botão Exportar?')] == ['botao'])
 ok('uma ordem ("conserta o botão Salvar") não pré-consulta', ferramentas.antecipa('Argus, conserta o botão Salvar') == [])
+ok('a RESPOSTA VIVA é uma consulta como as outras (limpeza 10/12: um mecanismo só): "onde_estou" diz o corpo e a versão, e o cérebro também pode consultá-la', 'onde_estou' in ferramentas.lista() and ferramentas.consulta({'onde': 'onde_estou', 'busca': ''}).startswith('Estou no PC') and ferramentas.viva('onde estou').startswith('Estou no PC') and ferramentas.viva('zebra azul') is None)
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

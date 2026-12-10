@@ -62,7 +62,12 @@ def _botao(busca, robo):
     return '\n'.join(t for s, t in sorted(achou, key=lambda x: -x[0])[:6])
 
 
+def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
+    sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
+
+
 FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase para todos os robôs; a função)
+    'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou),
     'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos),
     'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje),
@@ -79,6 +84,15 @@ _ANTES = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\bhoje\b
           # 09/12, causa-inventada). Pergunta de causa não tem pré-consulta: sem fonte da causa, a regra é "Não sei a causa, senhor."
           (re.compile(r'(?=.*\b(bot[aã]o|bot[oõ]es)\b)(?=.*(para\s+que\s+serve|pra\s+que\s+serve|serve\s+para|serve\s+pra|o\s+que\s+(ele\s+|o\s+bot[aã]o\s+)?faz|para\s+que\s+é|pra\s+que\s+é|como\s+funciona))', re.I), 'botao', re.compile(r'bot[aã]o\s+(?:de\s+|do\s+|da\s+)?["“]?([^"”?,.]{1,40})', re.I)),
           (re.compile(r'\b(telas?|mapa|aprovad[oa]s?|esbo[cç]os?|decid|aprovou|recusou)\b', re.I), 'memoria', None))
+
+
+def viva(nome, robo='argus'):
+    """A RESPOSTA VIVA da memória (aprende.pronta: "{onde estou}" numa resposta pronta): a consulta com esse nome, feita na hora — o
+    MESMO lugar das consultas do cérebro (um mecanismo só; aqui entrará o prazo/frete das transportadoras). None = não há essa consulta."""
+    k = re.sub(r'[\s_]+', '_', (nome or '').strip().lower())
+    if k not in FERRAMENTAS: return None
+    try: return (FERRAMENTAS[k][1]('', robo) or '').strip()[:TAM] or None
+    except Exception: return None
 
 
 def antecipa(mensagem):

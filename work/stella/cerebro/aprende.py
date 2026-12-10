@@ -300,7 +300,6 @@ def fatos(pergunta):
 # A RESPOSTA PRONTA (dono 10/12 08:10: "Gostei"): a lição pode guardar as PERGUNTAS que ela responde e a RESPOSTA já escrita — a pergunta
 # de todo dia é respondida da memória, sem IA. Só vale quando a pergunta do cliente é mesmo uma das dela (a maior parte das palavras), do
 # assunto achado; e se a resposta aponta para um fato que a loja ainda não sabe, ela NÃO responde (volta o que falta).
-VIVAS = {}   # a RESPOSTA VIVA: {nome} que não é fato da loja mas se consulta NA HORA (onde estou, a versão; depois: o prazo da transportadora)
 _ENCHE = palavras('agora então entao hein mesmo viu favor pfv aqui cara mano amigo querido querida')   # o que não muda o pedido
 
 
@@ -329,7 +328,8 @@ def pronta(robo, pergunta, minimo=0.6):
     F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []
     def poe(m):
         k = _chave(m.group(1)); v = F.get(k)
-        if v is None and k in VIVAS: v = VIVAS[k]()
+        if v is None:   # não é fato da loja: é uma RESPOSTA VIVA? (as consultas do cérebro, ferramentas.py — um mecanismo só)
+            import ferramentas; v = ferramentas.viva(m.group(1), robo)
         if v is None: falta.append(m.group(1).strip())
         return str(v or '')
     texto = ' '.join(re.sub(r'\{([^{}]+)\}', poe, l['resposta']) for l in usadas)
