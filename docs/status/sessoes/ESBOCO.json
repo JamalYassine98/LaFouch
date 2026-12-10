@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar o aprovado: o plano dos seis robôs (nove decisões, o time e as passagens)",
- "arquivos": [
-  "docs/FALTA-APROVAR-15-11.md",
-  "work/stella/CADERNO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796911549.9485292,
+   "r": "guardado o APROVADO do plano dos seis robôs (lista viva, caderno da Stella, Fila stella-seis-robos)"
+  },
   {
    "t": 1796908957.7238605,
    "r": "limpeza passo 3: consulta viva num mecanismo só; 'onde_estou' é consulta"
@@ -41,10 +42,6 @@
   {
    "t": 1796904405.858875,
    "r": "entender o cliente passo 1: abreviações + erro de digitação; prova_aprende 53/53"
-  },
-  {
-   "t": 1796904048.9385247,
-   "r": "achada a causa do 'não consegui pensar' do PC (cópias de zeros) e consertada no guarda.py; prova_cerebro_nuvem 23/23"
   }
  ],
  "leu": 1796911513.1204078,
