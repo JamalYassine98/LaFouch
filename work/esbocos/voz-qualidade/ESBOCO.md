@@ -534,3 +534,9 @@ EOS / token_repetition" em 3 das 12 e a mesma frase saiu com durações diferent
 - O ESTÚDIO NA FERRAMENTA (geracao/fala.py, pedido de voz "fala"; a voz nova em robos/argus/voz/argus-novo.wav, a antiga intacta):
   1ª prova no PC 14:15 — "¿Quiere que revise el inventario ahora?" FALA PRONTA na 1ª tomada (nota 1,0; sobra cortada 1,31 s) em 48 s
   com o motor frio; "Señor, el pedido de hoy ya está listo." em 13,8 s com o motor quente (gerar 6,1 s + ouvir, cortar e acabar 7,7 s).
+- AS DEZ FRASES DO ESTÚDIO (pedidos voz-argus-dezb-01…10, 14:20–14:23): as dez FALA PRONTA na 1ª tomada; 10–15 s cada com o motor quente
+  (a 1ª 34 s, fria); sobra cortada 0,3–1,2 s em todas. O OUVIDO DO DONO (14:29): "Ele soa a MESMA VOZ, mas às vezes ele tem dificuldade
+  com o S e o R"; "a qualidade da voz está boa, eu acho que se ele terminar os estudos fica perfeito. Do jeito que tá agora continua
+  mais HUMANO do que robô." Frase 8: o ouvido da régua escreveu "por sabor"; o dono ouviu "por favor" — quem errou foi o OUVIDO (f × s),
+  não o gerador: gabarito do dono. → IDENTIDADE: aprovada pelo dono na voz gerada no PC. → PRÓXIMA MATÉRIA: a PRONÚNCIA do "s" e do "r"
+  (a mesma queixa de 03/12 "esfuerxo/fraxe" e 07/12 "díaX", agora mais leve) — a escola, com os professores paraguaios.
