@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o professor: lições ensinadas pela sessão (de=professor), aprovadas pelo dono — pelo mesmo caminho do 'aprende:'",
- "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796914934.9023123,
+   "r": "aprende.ensina (caminho único de ensinar: dono e professor), prova_aprende 107/107; as 4 lições do professor ainda NÃO estão na memória — falta o caminho da aula até o cérebro (esperando o dono)"
+  },
   {
    "t": 1796914249.93787,
    "r": "aprender com o uso parte 2: fato repetido 3 vezes vira pergunta ao dono (guardo? sim/não); prova_aprende 103/103 — falta ver no celular do dono"
@@ -41,10 +42,6 @@
   {
    "t": 1796908581.9426112,
    "r": "limpeza passo 1: caderno.py sem o morto de verdade (130→121 linhas, a base responde igual); o livro dos vereditos fica (regra 12d) até o dono decidir"
-  },
-  {
-   "t": 1796908021.6000998,
-   "r": "a memória responde por pedaços + resposta viva; as 11 frases do dono na prova (prova_aprende 78/78)"
   }
  ],
  "leu": 1796914838.6024227,
