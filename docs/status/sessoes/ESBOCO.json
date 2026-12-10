@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a vez da placa: a voz e o motor de pensar do PC não ficam juntos na placa (dono 17:13 'Sim')",
+ "arquivos": [
+  "work/stella/cerebro/placa.py",
+  "work/stella/cerebro/escada.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1796933495.9507225,
@@ -44,7 +48,7 @@
    "r": "voz: o defeito da sobra do gerador achado pelo dono, medido e cortado (à mão); o dono: 'os áudios estão muito bons' — falta o corte e a escolha morarem na ferramenta de voz"
   }
  ],
- "leu": 1796933434.2277408,
+ "leu": 1796933627.1830409,
  "bateria": {
   "C": 381637,
   "B": 95305,

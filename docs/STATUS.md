@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a vez da placa: a voz e o motor de pensar do PC não ficam juntos na placa (dono 17:13 'Sim') | work/stella/cerebro/placa.py, work/stella/cerebro/escada.py, work/stella/central/plantao.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
