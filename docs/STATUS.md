@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço: o Argus fala no laboratório (banco de falas) | work/esbocos/argus-fala |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -324,6 +323,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 15:02 — ESBOCO: esboço argus-fala (o Argus fala no laboratório, banco de falas): pronto — esperando o dono
 - 10/12 14:29 — ESBOCO: voz: veredito do dono nas dez frases do estúdio — a mesma voz, mais humano que robô; às vezes dificuldade no S e no R (próxima matéria da escola: pronúncia)
 - 10/12 14:23 — ESBOCO: voz: o ESTÚDIO na ferramenta (pedido 'fala') rodando no PC — 10 frases novas do Argus, todas prontas na 1ª tomada, 10–15 s cada com o motor quente; o corte da sobra consertado (não come mais o fim da palavra); esperando o ouvido do dono nas dez
 - 10/12 14:08 — ESBOCO: voz: o defeito da sobra do gerador achado pelo dono, medido e cortado (à mão); o dono: 'os áudios estão muito bons' — falta o corte e a escolha morarem na ferramenta de voz
@@ -333,7 +333,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 13:12 — ESBOCO: voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente
 - 10/12 12:30 — ESBOCO: o cérebro por motivo, 2ª parte (quem atende anota; resumo/Titan na virada; estudo quando dá; plantão renasce com módulo novo); prova_ciclo 23/23, prova_plantao 132/132 — falta ver no PC de verdade
 - 10/12 12:23 — ESBOCO: o cérebro reage por motivo (1ª parte: livros e lista do estudo saíram dos 30 min); prova_ciclo 19/19 — falta ver no PC de verdade; faltam resumo, Titan e estudo por motivo
-- 10/12 12:18 — ESBOCO: os livros passam para a memória (aprende.le_livros no ciclo; 7 páginas com ofício = 41 lições); prova_aprende 114/114 — falta ver o ciclo do PC gravar de verdade; as páginas não foram cortadas
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: o Argus fala no laboratório (banco de falas)",
- "arquivos": [
-  "work/esbocos/argus-fala"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796925730.731818,
+   "r": "esboço argus-fala (o Argus fala no laboratório, banco de falas): pronto — esperando o dono"
+  },
   {
    "t": 1796923769.002146,
    "r": "voz: veredito do dono nas dez frases do estúdio — a mesma voz, mais humano que robô; às vezes dificuldade no S e no R (próxima matéria da escola: pronúncia)"
@@ -40,10 +42,6 @@
   {
    "t": 1796916208.6477053,
    "r": "o cérebro reage por motivo (1ª parte: livros e lista do estudo saíram dos 30 min); prova_ciclo 19/19 — falta ver no PC de verdade; faltam resumo, Titan e estudo por motivo"
-  },
-  {
-   "t": 1796915891.3818996,
-   "r": "os livros passam para a memória (aprende.le_livros no ciclo; 7 páginas com ofício = 41 lições); prova_aprende 114/114 — falta ver o ciclo do PC gravar de verdade; as páginas não foram cortadas"
   }
  ],
  "leu": 1796925336.3778777,
