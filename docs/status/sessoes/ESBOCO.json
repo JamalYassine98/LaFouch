@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "voz: o teste do gerador pela troca de timbre com fala-fonte de paraguaios (o resultado do ouvido do dono)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796920169.6395686,
@@ -44,7 +46,7 @@
    "r": "achado e consertado: o ciclo do cérebro morria no 1º passo desde 08/12; prova_estudo 54/54"
   }
  ],
- "leu": 1796919840.1263282,
+ "leu": 1796920891.6511943,
  "bateria": {
   "C": 381637,
   "B": 95305,
