@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto: o microfone do chat fecha o app (o ouvido do aplicativo)",
+ "arquivos": [
+  "src/nucleo/conversa.js",
+  "android-extra/LfOuvePlugin.java"
+ ],
  "ultimas": [
   {
    "t": 1796926246.4466834,
@@ -44,7 +47,7 @@
    "r": "o cérebro por motivo, 2ª parte (quem atende anota; resumo/Titan na virada; estudo quando dá; plantão renasce com módulo novo); prova_ciclo 23/23, prova_plantao 132/132 — falta ver no PC de verdade"
   }
  ],
- "leu": 1796926141.648701,
+ "leu": 1796926311.7733521,
  "bateria": {
   "C": 381637,
   "B": 95305,
