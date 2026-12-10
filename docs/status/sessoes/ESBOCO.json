@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conhecimento organizado, parte 1: a ficha do assunto e a busca por assunto",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/cerebro/estudo.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796898628.7398455,
