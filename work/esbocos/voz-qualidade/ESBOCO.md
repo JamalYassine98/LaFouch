@@ -491,3 +491,15 @@ hoje (só o que "fez" a entonação) dá o melhor resultado nas duas línguas �
 (4) CUIDADO: a prova é pequena (183 e 119 pedaços; +11 e +7 acertos) e o lote também (15 frases) — é sinal, não certeza; a nota por
 voz isolada (Raquel v4 81%) não se usa para escolher (seria escolher pelo acaso). Próximo: lote maior só v4 + os DOIS ouvidos (o Whisper
 deu 80% sozinho em 08/12) na mesma prova.
+
+## O GERADOR · A FALA DE UM PARAGUAIO COM O TIMBRE DO ARGUS (10/12 13:33–13:41; dono: "o ouvido dela está quase perfeito, mas a voz
+## continua trabalhando mal, agora é a hora de melhorar o gerador de voz")
+A peça já existia (geracao/troca.py, 03/12: o Chatterbox VC troca SÓ o timbre; os sons, o ritmo e a melodia ficam os da fonte). O que
+mudou foi a FONTE: em vez do Kokoro/Mochi em português, a fala de um ator PARAGUAIO (ElevenLabs v4: Nico, Rafael Alejandro, Cristhian)
+dizendo as MESMAS frases da prova do Argus de 07/12 (8–12). Pedido de voz `voz-argus-troca-1` na placa do PC: 15 falas em 38 s, grátis;
+as 15 falas-fonte custaram 120 créditos. Alvo do timbre: robos/argus/voz/argus.wav.
+TESTE ÀS CEGAS (trava T2): 5 pares A/B (a fala de 07/12 pelo Qwen × a nova com a fonte Rafael), ordem sorteada, mesma altura de som.
+- O OUVIDO DO DONO (13:41): "Eu sei EXATAMENTE qual é a nova, e melhorou DEMAIS."
+FALTA: ele confirmar a chave dos pares e se a nova AINDA SOA COMO O ARGUS (identidade); medir as 15 com os ouvidos da régua (identidade
+pela família, sotaque "sh", som limpo/metal, soar humano, entonação); decidir como isso vira o jeito de o Argus falar (o LIVRO DE FALAS
+do plano B: cada frase gerada uma vez — fonte → troca de timbre → a régua confere → fica guardada).
