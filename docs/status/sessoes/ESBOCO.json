@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o professor: lições ensinadas pela sessão (de=professor), aprovadas pelo dono — pelo mesmo caminho do 'aprende:'",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796914249.93787,
@@ -44,7 +47,7 @@
    "r": "a memória responde por pedaços + resposta viva; as 11 frases do dono na prova (prova_aprende 78/78)"
   }
  ],
- "leu": 1796914168.0543523,
+ "leu": 1796914838.6024227,
  "bateria": {
   "C": 381637,
   "B": 95305,
