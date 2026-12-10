@@ -35,17 +35,24 @@ def _soma(nome, x): _grava(nome, _le(nome) + [x])
 _ABREV = {'vc': 'voce', 'vcs': 'voce', 'ce': 'voce', 'q': 'que', 'pq': 'porque', 'ta': 'esta', 'to': 'estou', 'tava': 'estava', 'qnto': 'quanto',
           'qto': 'quanto', 'qnt': 'quanto', 'qnd': 'quando', 'qdo': 'quando', 'tb': 'tambem', 'tbm': 'tambem', 'hj': 'hoje', 'pra': 'para',
           'pro': 'para', 'obg': 'obrigado', 'blz': 'beleza', 'msg': 'mensagem', 'td': 'tudo', 'n': 'nao', 'eh': 'e', 'cmg': 'comigo', 'mt': 'muito',
-          'mto': 'muito', 'vlw': 'valeu', 'add': 'adicionar', 'info': 'informacao', 'tel': 'telefone', 'zap': 'whatsapp', 'wpp': 'whatsapp', 'whats': 'whatsapp'}
+          'mto': 'muito', 'vlw': 'valeu', 'add': 'adicionar', 'info': 'informacao', 'tel': 'telefone', 'zap': 'whatsapp', 'wpp': 'whatsapp', 'whats': 'whatsapp',
+          'kd': 'cade', 'cd': 'cade', 'tu': 'voce', 'aonde': 'onde', 'ond': 'onde', 'oq': 'que', 'oie': 'oi', 'oii': 'oi', 'ola': 'oi'}
+_CURTAS = {'oi', 'ok'}   # as palavras de 2 letras que dizem alguma coisa (as outras são ruído)
 
 
 _PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela argus senhor '
               'por favor aperte aperta toque toca abre abra'.split())
 _PARADA_SA = {__import__('unicodedata').normalize('NFD', w).encode('ascii', 'ignore').decode() for w in _PARADA}
-def palavras(t):   # sem o plural ("ajuste" = "ajustes"), sem acento ("inventário" = "inventario") e com a abreviação por extenso ("qnto" = "quanto")
+def _lista(t):
+    """as palavras da frase NA ORDEM: sem o plural ("ajuste" = "ajustes"), sem acento ("inventário" = "inventario") e com a abreviação
+    por extenso ("qnto" = "quanto", "kd vc" = "cade voce")"""
     import unicodedata
     t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
     W = (_ABREV.get(w, w) for w in re.findall(r'[a-z0-9]+', t))
-    return {(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in W if len(w) > 2 and w not in _PARADA_SA}
+    return [(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in W if (len(w) > 2 or w in _CURTAS) and w not in _PARADA_SA]
+
+
+def palavras(t): return set(_lista(t))
 
 
 def _perto(a, b):
@@ -59,14 +66,15 @@ def _perto(a, b):
     return a[i:] == b[i + 1:]
 
 
-def _entende(pergunta):
-    """as palavras da pergunta, com o ERRO DE DIGITAÇÃO perdoado: a palavra de 5+ letras que não é de nenhuma ficha mas está a uma letra
-    de um nome das fichas vale como ele. Só contra os nomes das fichas (poucas palavras: barato) e nunca palavra curta ("sem" ≠ "som")."""
-    q = palavras(pergunta); V = {w for a in fichas() for n in [a['assunto']] + list(a.get('nomes') or []) for w in palavras(n) if len(w) >= 5}
-    for w in [w for w in q if len(w) >= 5 and w not in V]:
-        v = next((v for v in sorted(V) if _perto(w, v)), None)
-        if v: q = (q - {w}) | {v}
-    return q
+def _entende_lista(pergunta):
+    """as palavras da pergunta, na ordem, com o ERRO DE DIGITAÇÃO perdoado: a palavra de 5+ letras que não é de nenhuma ficha mas está a
+    uma letra de um nome das fichas vale como ele. Só contra os nomes das fichas (poucas palavras: barato) e nunca palavra curta."""
+    V = {w for a in fichas() for n in [a['assunto']] + list(a.get('nomes') or []) for w in palavras(n) if len(w) >= 5}
+    perto = lambda w: next((v for v in sorted(V) if _perto(w, v)), w) if len(w) >= 5 and w not in V else w
+    return [perto(w) for w in _lista(pergunta)]
+
+
+def _entende(pergunta): return set(_entende_lista(pergunta))
 
 
 # ── parte 1 · o diário de casos ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -244,14 +252,20 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
     _grava('assuntos.jsonl', A); return f
 
 
+def _achados(pergunta):
+    """os PEDAÇOS da frase que a memória reconhece, na ordem em que foram ditos → [(posição, ficha, as palavras do nome que casou)].
+    Cada ficha entra uma vez, pelo nome mais comprido dela que está INTEIRO na frase."""
+    L = _entende_lista(pergunta); q = set(L); out = []
+    for a in fichas():
+        p = max((p for p in (palavras(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if p and p <= q), key=len, default=None)
+        if p: out.append((min(L.index(w) for w in p), a, p))
+    return sorted(out, key=lambda x: x[0])
+
+
 def do_assunto(pergunta):
     """os assuntos de que a pergunta fala: o nome da ficha, ou um dos outros nomes, está INTEIRO na pergunta. O que casa mais palavras
     vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação')."""
-    q = _entende(pergunta); achou = []
-    for a in fichas():
-        m = max((len(p) for p in (palavras(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if p and p <= q), default=0)
-        if m: achou.append((m, a['assunto']))
-    return [n for _, n in sorted(achou, key=lambda x: -x[0])]
+    return [a['assunto'] for _, a, p in sorted(_achados(pergunta), key=lambda x: -len(x[2]))]
 
 
 def _valendo(robo):   # as lições em uso para este robô: a área dele, a que ele TOCA (08/12: as áreas não se misturam) ou o saber de todos
@@ -286,29 +300,41 @@ def fatos(pergunta):
 # A RESPOSTA PRONTA (dono 10/12 08:10: "Gostei"): a lição pode guardar as PERGUNTAS que ela responde e a RESPOSTA já escrita — a pergunta
 # de todo dia é respondida da memória, sem IA. Só vale quando a pergunta do cliente é mesmo uma das dela (a maior parte das palavras), do
 # assunto achado; e se a resposta aponta para um fato que a loja ainda não sabe, ela NÃO responde (volta o que falta).
+VIVAS = {}   # a RESPOSTA VIVA: {nome} que não é fato da loja mas se consulta NA HORA (onde estou, a versão; depois: o prazo da transportadora)
+_ENCHE = palavras('agora então entao hein mesmo viu favor pfv aqui cara mano amigo querido querida')   # o que não muda o pedido
+
+
 def pronta(robo, pergunta, minimo=0.6):
-    """→ {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
-    nomes = do_assunto(pergunta); A = [_chave(a) for a in nomes]
-    if not A: return None
-    q0 = _entende(pergunta); nomes_w = {w for f in fichas() if _chave(f['assunto']) in A for n in [f['assunto']] + list(f.get('nomes') or []) for w in palavras(n)}
-    q = q0 | {w for a in nomes for w in palavras(a)}   # o cliente disse "frete": vale como o nome do assunto ("entrega")
-    melhor = None
-    for l in _valendo(robo):
-        if not l.get('resposta') or not l.get('assunto') or _chave(l['assunto']) not in A: continue
-        for p in l.get('perguntas') or []:
-            w = palavras(p); nota = len(q & w) / len(w) if w else 0
-            # nos DOIS sentidos: a pergunta de quem fala não pode trazer muito mais que a da lição ("bom dia, onde você tá?" não é só
-            # um "bom dia" — a outra metade ficaria sem resposta): as palavras dele também têm de estar, na maior parte, na da lição
-            cabe = len(q0 & (w | nomes_w)) / len(q0) if q0 else 0
-            if nota >= minimo and cabe >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l)
-    if not melhor: return None
-    l = melhor[1]; F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []; _usou([l])
+    """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
+    um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
+    a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra
+    solta = não é com a memória: vai pensar). {nome} na resposta = um fato da loja ou uma resposta viva.
+    → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
+    achados = _achados(pergunta)
+    if not achados: return None
+    q0 = _entende(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
+    V = _valendo(robo); usadas, cobre = [], set()
+    for _, f, p in achados:
+        k = _chave(f['assunto']); melhor = None
+        for l in V:
+            if not l.get('resposta') or _chave(l.get('assunto')) != k: continue
+            P = [w for w in (palavras(x) for x in l.get('perguntas') or []) if w]
+            nota, w = max(((len(q & w) / len(w), w) for w in P), key=lambda x: x[0]) if P else (minimo, set())   # sem perguntas: a resposta geral do assunto
+            if nota >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l, w)
+        if not melhor: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
+        cobre |= p | melhor[2]
+        if melhor[1] not in usadas: usadas.append(melhor[1])
+    resto = q0 - cobre - _ENCHE
+    if len(resto) > 1 or len(resto) > 0.25 * len(q0): return None   # sobrou coisa que a memória não entendeu
+    F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []
     def poe(m):
-        v = F.get(_chave(m.group(1)))
+        k = _chave(m.group(1)); v = F.get(k)
+        if v is None and k in VIVAS: v = VIVAS[k]()
         if v is None: falta.append(m.group(1).strip())
         return str(v or '')
-    texto = re.sub(r'\{([^{}]+)\}', poe, l['resposta'])
-    return {'resposta': None, 'falta': falta, 'licao': l} if falta else {'resposta': texto, 'licao': l}
+    texto = ' '.join(re.sub(r'\{([^{}]+)\}', poe, l['resposta']) for l in usadas)
+    if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
+    _usou(usadas); return {'resposta': texto, 'licao': usadas[0]}
 
 
 # O CONTADOR DE USO (dono 10/12 08:10, com os três cuidados): cada lição sabe quantas vezes foi para uma resposta (`usos`) e quando
@@ -371,14 +397,13 @@ def ensina_pronta(robo, pergunta, resposta, oficio=None):
     """O DONO ENSINA A RESPOSTA PRONTA ("Argus, resposta: bom dia = Bom dia, senhor."): a lição dele, já valendo, com a pergunta e a
     resposta escritas; a mesma resposta ensinada de novo com outra pergunta soma a pergunta. O assunto é o que a pergunta acha — ou a
     própria pergunta vira o assunto (a ficha nasce com ela)."""
-    pergunta, resposta = pergunta.strip()[:120], resposta.strip()[:400]
-    a = next(iter(do_assunto(pergunta)), None)
-    if not a: a = ficha(pergunta, oficio or robo)['assunto']
-    L = _le('licoes.jsonl')
-    l = next((x for x in L if x.get('de') == 'dono' and x.get('robo') == (oficio or robo) and x.get('resposta') == resposta and _chave(x.get('assunto')) == _chave(a)), None)
+    pergunta, resposta = pergunta.strip()[:120], resposta.strip()[:400]; L = _le('licoes.jsonl')
+    l = next((x for x in L if x.get('de') == 'dono' and x.get('robo') == (oficio or robo) and x.get('resposta') == resposta), None)
+    a = l['assunto'] if l else (next(iter(do_assunto(pergunta)), None) or pergunta)   # a mesma resposta = o mesmo assunto, dito de outro jeito
+    ficha(a, None if _ficha(fichas(), a) else (oficio or robo), nomes=[pergunta])     # o jeito de dizer vira um nome da ficha
     if not l:
-        l = {'robo': oficio or robo, 'texto': 'Quando disserem "%s", responda: %s' % (pergunta, resposta), 'de': 'dono', 'estado': 'aprovada', 'assunto': a,
-             'perguntas': [], 'resposta': resposta, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; L.append(l)
+        l = {'robo': oficio or robo, 'texto': 'Quando disserem "%s", responda: %s' % (pergunta, resposta), 'de': 'dono', 'estado': 'aprovada',
+             'assunto': a, 'perguntas': [], 'resposta': resposta, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; L.append(l)
     if not any(_chave(p) == _chave(pergunta) for p in l['perguntas']): l['perguntas'].append(pergunta)
     _grava('licoes.jsonl', L); return l
 

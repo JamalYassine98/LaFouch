@@ -149,4 +149,18 @@ F = []; R = vigia.atende('Bom dia Argus', '2026-12-10T13:00:00Z', [], F.append, 
 v(F == ['Bom dia, senhor.'] and R.get('degrau') == 'Memória', 'na conversa: o bom-dia sai da MEMÓRIA, sem cérebro nenhum (degrau "Memória")')
 chamou = []; F = []; vigia.atende('Argus, quanto vendi hoje?', '2026-12-10T13:00:01Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: (chamou.append(1), {'texto': 'Não sei ainda, senhor.', 'degrau': 'Groq'})[1])
 v(chamou == [1], 'o que a memória não sabe continua indo ao cérebro')
+# A MEMÓRIA RESPONDE POR PEDAÇOS — as ONZE frases do dono (10/12 10:03: "tudo isso são interações que um ser humano faz")
+for e in ('bom dia = Bom dia, senhor.', 'oi = Olá, senhor.', 'hola = Olá, senhor.', 'salve = Olá, senhor.', 'tudo bem = Tudo bem, senhor. E o senhor?',
+          'que tal = Tudo bem, senhor. E o senhor?', 'onde você está = {onde estou}', 'cade você = {onde estou}'): A2.comando('argus', 'Argus, resposta: ' + e)
+v(len(A2.fichas()) == 4 and sum(1 for l in A2._le('licoes.jsonl') if l.get('resposta')) == 4, 'oito jeitos de dizer ensinados = QUATRO assuntos e quatro lições (a mesma resposta = o mesmo assunto, dito de outro jeito)')
+def fala(t):
+    F = []; R = vigia.atende(t, '2026-12-10T13:10:00Z', [], F.append, CXm, lambda x: None, pensa=lambda *a: {'texto': '(pensou)', 'degrau': 'Groq'}); return ' '.join(F), R.get('degrau')
+ONZE = {'Bom dia': ['Bom dia, senhor.'], 'Bom dia, tudo bem?': ['Bom dia, senhor.', 'Tudo bem, senhor.'], 'Bom dia, onde você ta?': ['Bom dia, senhor.', 'Estou no PC'],
+        'Hola, que tal?': ['Olá, senhor.', 'Tudo bem, senhor.'], 'Oi, tudo bem?': ['Olá, senhor.', 'Tudo bem, senhor.'], 'Oi, cade você?': ['Olá, senhor.', 'Estou no PC'],
+        'Salve, kd vc?': ['Olá, senhor.', 'Estou no PC'], 'Salve, cade tu?': ['Olá, senhor.', 'Estou no PC'], 'Cade tu?': ['Estou no PC'], 'Kd tu?': ['Estou no PC'], 'Onde tu ta?': ['Estou no PC']}
+for t, quer in ONZE.items():
+    r, d = fala(t); v(d == 'Memória' and all(x in r for x in quer) and (len(quer) < 2 or r.index(quer[0]) < r.index(quer[1])), '"%s" → da memória, sem pensar: %s' % (t, r[:70]))
+v(fala('Boa tarde, kd vc?')[1] == 'Groq' and fala('Bom dia, quanto vendi ontem?')[1] == 'Groq', 'pedaço que a memória não conhece ("boa tarde", "quanto vendi") → a frase vai pensar, não responde pela metade')
+A2.comando('argus', 'resposta: boa tarde = Boa tarde, senhor.')
+v(fala('Boa tarde, kd vc?')[1] == 'Memória' and fala('boa tarde argus onde vc ta agora')[0].startswith('Boa tarde, senhor. Estou no PC'), 'ensinou o pedaço que faltava: as combinações novas já saem da memória (sem ensinar frase por frase)')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
