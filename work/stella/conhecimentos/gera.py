@@ -102,8 +102,16 @@ def telas_pagina():
     return ti, [(conta, 'docs/APP-MAPA.md §2, contado por conhecimentos/gera.py')] + L
 
 
+# DE QUEM É CADA PÁGINA DE REGRAS (10/12, dono: as páginas eram "um manual na gaveta" — o robô só via se pedisse a consulta). A página
+# com OFÍCIO é um LIVRO: o cérebro lê uma vez e guarda cada linha como lição daquele ofício, na Memória da Stella (aprende.le_livros).
+# Sem ofício = página de CONSULTA (sai do código ou é história: 02 caminhos, 08 defeitos, 10 casos resolvidos), como sempre.
+OFICIO = {'01-jeito-de-pensar': 'todos', '03-botoes': 'argus', '04-telas': 'argus', '05-design': 'argus', '06-loja': 'todos',
+          '07-quem-conserta': 'argus', '09-vocabulario': 'todos'}
+
+
 def escreve(nome, titulo, linhas):
-    t = '# %s\n_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._\n\n' % titulo
+    t = '# %s\n_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._\n' % titulo
+    t += ('_Ofício: %s — livro: cada linha vira lição desse ofício na Memória da Stella._\n\n' % OFICIO[nome]) if nome in OFICIO else '\n'
     t += '\n'.join('- %s  _(fonte: %s)_' % (l, f) for l, f in linhas) + '\n'
     open(os.path.join(AQUI, nome + '.md'), 'w', encoding='utf-8').write(t)
 

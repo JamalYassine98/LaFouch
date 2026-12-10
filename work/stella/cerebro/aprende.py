@@ -162,16 +162,60 @@ def _mudou(o_que):
             + (' O que o senhor mesmo me ensinou continua valendo: %s — diga "esquece: …" se também mudou.' % '; '.join(suas)[:300] if suas else ''))
 
 
-def ensina(robo, texto, de='dono', assunto='', fonte=''):
+def ensina(robo, texto, de='dono', assunto='', fonte='', L=None, **mais):
     """UMA LIÇÃO ENSINADA, já valendo — o caminho único de quem ensina: o DONO ("Argus, aprende: …") e o PROFESSOR (dono 10/12 11:58:
     "seus conhecimentos de IA… você ser como uma espécie de professor para ele" — a sessão escreve a lição a partir de um caso real da
     fila do estudo e o dono aprova o texto antes: de='professor', com a fonte). A mesma lição ensinada de novo troca a anterior."""
-    texto = (texto or '').strip()[:400]
-    L = [l for l in _le('licoes.jsonl') if not (l.get('robo') == robo and l.get('texto', '').lower() == texto.lower())]
-    l = {'robo': robo, 'texto': texto, 'de': de, 'estado': 'aprovada', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    texto = (texto or '').strip()[:400]; junto = L is not None   # L dado = várias de uma vez: quem chamou grava no fim
+    if not junto: L = _le('licoes.jsonl')
+    L[:] = [l for l in L if not (l.get('robo') == robo and l.get('texto', '').lower() == texto.lower())]
+    l = dict({'robo': robo, 'texto': texto, 'de': de, 'estado': 'aprovada', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}, **mais)
     if assunto: l['assunto'] = assunto
     if fonte: l['fonte'] = fonte[:300]
-    L.append(l); _grava('licoes.jsonl', L); return l
+    L.append(l)
+    if not junto: _grava('licoes.jsonl', L)
+    return l
+
+
+# OS LIVROS PASSAM PARA A MEMÓRIA (dono 10/12 12:15: "isso" — as páginas de conhecimento eram um manual na gaveta: 102 regras escritas
+# que o robô só via se pedisse a consulta, e a memória, que vai sozinha a cada pergunta, com 2 lições; a regra da mãe ficou dois dias
+# escrita sem ser usada). O LIVRO é a página que diz o OFÍCIO (conhecimentos/gera.py OFICIO; amanhã, os livros do professor): o cérebro
+# lê e guarda cada linha como LIÇÃO daquele ofício — de='livro', com a fonte da linha, no assunto da página (a ficha nasce junto).
+# Uma vez só: a ficha do assunto anota as linhas já lidas (`lidas`) — a lição que o dono mandar esquecer NÃO volta. A linha que mudou
+# no livro é lição nova, e a que saiu do livro sai de uso (aposentada). Quem chama: o ciclo do cérebro (ciclo.passo), no corpo de verdade.
+LIVRO_OFICIO = re.compile(r'^_Of[ií]cio:\s*([a-z]+)', re.I | re.M)
+LIVRO_LINHA = re.compile(r'^- (.*?)\s*(?:_\(fonte: (.*)\)_)?\s*$')
+
+
+def le_livros(pasta_=None):
+    """→ {'novas': n, 'sairam': n, 'livros': n}"""
+    import glob, zlib
+    feito = {'novas': 0, 'sairam': 0, 'livros': 0}; L = None; A = None
+    for p in sorted(glob.glob(os.path.join(pasta_ or casa.stella('conhecimentos'), '*.md'))):
+        t = open(p, encoding='utf-8').read(); m = LIVRO_OFICIO.search(t)
+        if not m: continue
+        feito['livros'] += 1; nome = os.path.basename(p)[:-3]; oficio = m.group(1).lower()
+        titulo = next((l.lstrip('# ').strip() for l in t.splitlines() if l.startswith('#')), nome)
+        assunto = (titulo.split('(')[0].strip().lower() or nome)[:60]
+        linhas = {}
+        for l in t.splitlines():
+            x = LIVRO_LINHA.match(l)
+            if x and len(x.group(1)) > 10: linhas[str(zlib.crc32(x.group(1).encode()))] = (x.group(1), x.group(2) or '')
+        if A is None: A = fichas(); L = _le('licoes.jsonl')
+        f = _ficha(A, assunto)
+        if not f: f = {'assunto': assunto, 'oficio': oficio, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
+        f['oficio'], f['fonte'] = oficio, 'livro: %s' % nome
+        lidas = set(f.get('lidas') or [])
+        for h, (txt, fonte) in linhas.items():
+            if h in lidas: continue
+            ensina(oficio, txt, de='livro', assunto=assunto, fonte=('%s — %s' % (nome, fonte)).strip(' —'), L=L, livro=nome, linha=h)
+            lidas.add(h); feito['novas'] += 1
+        for l in L:
+            if l.get('livro') == nome and l.get('linha') not in linhas and l.get('estado') in ('aprovada', 'provada'):
+                l['estado'], l['aposentada_em'], l['motivo'] = 'aposentada', time.strftime('%Y-%m-%dT%H:%M:%S'), 'a linha saiu do livro'; feito['sairam'] += 1
+        f['lidas'] = sorted(lidas)
+    if feito['novas'] or feito['sairam']: _grava('assuntos.jsonl', A); _grava('licoes.jsonl', L)
+    return feito
 
 
 def comando(robo, texto):
@@ -428,7 +472,7 @@ def _escolhe(robo, pergunta='', n=6):
     q = palavras(pergunta); A = [_chave(a) for a in do_assunto(pergunta)]
     dele = lambda l: bool(l.get('assunto')) and _chave(l['assunto']) in A
     comum = lambda l: len(q & palavras(l.get('texto')))
-    if A: L = [l for l in L if dele(l) or comum(l)]   # achou o assunto: só ele e o que fala da mesma coisa (o pedido à IA vai curto)
+    L = [l for l in L if dele(l) or comum(l) or (l.get('de') == 'dono' and not A)]   # o que tem a ver; sem relação, só a lição do DONO (vale sempre um pouco) — a dos livros e do estudo não entra à toa
     L.sort(key=lambda l: (dele(l), comum(l), l.get('em', '')), reverse=True)
     return L[:n], sum(1 for l in L[:n] if dele(l) or comum(l))
 
