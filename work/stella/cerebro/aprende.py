@@ -162,6 +162,18 @@ def _mudou(o_que):
             + (' O que o senhor mesmo me ensinou continua valendo: %s — diga "esquece: …" se também mudou.' % '; '.join(suas)[:300] if suas else ''))
 
 
+def ensina(robo, texto, de='dono', assunto='', fonte=''):
+    """UMA LIÇÃO ENSINADA, já valendo — o caminho único de quem ensina: o DONO ("Argus, aprende: …") e o PROFESSOR (dono 10/12 11:58:
+    "seus conhecimentos de IA… você ser como uma espécie de professor para ele" — a sessão escreve a lição a partir de um caso real da
+    fila do estudo e o dono aprova o texto antes: de='professor', com a fonte). A mesma lição ensinada de novo troca a anterior."""
+    texto = (texto or '').strip()[:400]
+    L = [l for l in _le('licoes.jsonl') if not (l.get('robo') == robo and l.get('texto', '').lower() == texto.lower())]
+    l = {'robo': robo, 'texto': texto, 'de': de, 'estado': 'aprovada', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    if assunto: l['assunto'] = assunto
+    if fonte: l['fonte'] = fonte[:300]
+    L.append(l); _grava('licoes.jsonl', L); return l
+
+
 def comando(robo, texto):
     """'Argus, aprende: X' / 'esquece: X' / 'mudou: X' / 'fato: nome = valor' / 'resposta: pergunta = resposta' → a resposta para o
     dono; None = não é um desses."""
@@ -192,9 +204,7 @@ def comando(robo, texto):
     if not m or len(m.group(2).strip()) < 3: return None
     verbo, o_que = m.group(1).lower(), m.group(2).strip()[:400]
     if verbo.startswith('aprend'):
-        L = [l for l in _le('licoes.jsonl') if not (l.get('robo') == robo and l.get('texto', '').lower() == o_que.lower())]
-        L.append({'robo': robo, 'texto': o_que, 'de': 'dono', 'estado': 'aprovada', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
-        _grava('licoes.jsonl', L); return 'Aprendi, senhor: %s' % o_que[:200]
+        ensina(robo, o_que); return 'Aprendi, senhor: %s' % o_que[:200]
     q = palavras(o_que); L = _le('licoes.jsonl'); fica, saiu = [], []
     for l in L:
         p = palavras(l.get('texto'))

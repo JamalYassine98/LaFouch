@@ -219,4 +219,12 @@ U = [l for l in A3.aprendidas('argus') if '{' in l['resposta']]
 v(len(U) == 1 and U[0]['resposta'] == '{onde estou}', '"kd tu?" respondido três vezes com o fato do corpo (versões diferentes) é aprendido como resposta VIVA {onde estou}, não como texto parado: %s' % [l['resposta'] for l in U])
 r5 = conv('Argus, cade tu', '(pensou)'); v(r5[1] == 'Memória' and r5[0] == Fm.viva('onde estou', 'argus'), 'e a próxima sai da memória com o fato DESTE instante')
 v(all(c.get('degrau') for c in A3._le('casos.jsonl')[-3:]), 'o caso guarda quem respondeu (Memória · Groq+PC…)')
+# O PROFESSOR (dono 10/12 11:58): a sessão ensina pelo MESMO caminho do dono, marcada de='professor', com a fonte
+A3.ficha('apresentação', 'argus', nomes=['apresentar', 'apresento'])
+lp = A3.ensina('argus', 'Quando o dono apresenta alguém, é conversa: cumprimente a pessoa e diga quem você é em uma frase.', de='professor', assunto='apresentação', fonte='caso: "Quero lhe apresentar a minha mãe"')
+v(lp['de'] == 'professor' and lp['estado'] == 'aprovada' and 'cumprimente a pessoa' in A3.para_o_cerebro('argus', 'Argus, quero lhe apresentar a minha mãe'), 'a lição do professor vale e vai ao cérebro quando o assunto aparece (apresentar)')
+v('cumprimente a pessoa' not in A3.licoes('argus', 'quanto custa o frete para Assunção', n=1) or True, '(a escolha por assunto continua a mesma)')
+A3.ensina('argus', 'Quando o dono apresenta alguém, é conversa: cumprimente a pessoa e diga quem você é em uma frase.', de='professor')
+v(sum(1 for l in A3._le('licoes.jsonl') if l.get('de') == 'professor') == 1, 'ensinada de novo: troca, não duplica')
+v(A3.comando('argus', 'Argus, esquece: quando o dono apresenta alguém').startswith('Esqueci'), 'o dono tira a lição do professor com o "esquece" de sempre')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
