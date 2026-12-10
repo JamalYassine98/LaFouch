@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conserto do microfone: a frase falada segue a regra da digitada + ouve na língua da conversa",
- "arquivos": [
-  "src/nucleo/conversa.js",
-  "src/nucleo/chat-unico.js",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796943171.0786095,
+   "r": "v686 mandada publicar: o microfone ouve na língua da conversa (cérebro manda 'lingua'); a regra do NOME no microfone (05/12) ficou como está — perguntei ao dono"
+  },
   {
    "t": 1796942317.1042109,
    "r": "a voz voltou: o motor de voz escreve o próprio registro (antes, Errno 22 em toda fala desde as 17:26, quando o plantão religou); provado no PC: motor novo, 'Buenos días, señor.' FALA PRONTA"
@@ -42,10 +42,6 @@
   {
    "t": 1796928179.6891742,
    "r": "v682 (microfone não fecha mais o app; ouvido do Android no APK novo — o APK FALHOU no teste 'modo loja atualização', sem compilar) · v683 (o Argus fala: tela + banco de falas; cérebro no main 1506c2e22) — falta ouvir no celular do dono"
-  },
-  {
-   "t": 1796926246.4466834,
-   "r": "argus-fala APROVADO e guardado (mapa, lista viva, Fila, recado à APP); microfone: causa provável achada (o app Android não tem o reconhecimento de fala do navegador nem a permissão do microfone) — falta o esboço do conserto"
   }
  ],
  "leu": 1796943053.0637882,
