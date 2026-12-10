@@ -103,6 +103,9 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
     if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
         if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)
+            # A VEZ DA PLACA (10/12, cerebro/placa.py): a voz e este modelo não cabem juntos nos 8 GB — a voz está gerando = espera ela sair
+            import placa
+            if not placa.espera_a_voz(prazo or 60): raise Pula(PLACA_COM_A_VOZ)
             r = _post(d['url'] + '/api/generate', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
                       'keep_alive': MANTEM_PC, 'prompt': conversa_qwen(texto), 'images': [_b64(i) for i in imagens],
                       'raw': not imagens},   # sem foto, a conversa vai CRUA (o Ollama não põe nada por cima): JSON em ~3 s, parando no fim;
@@ -168,6 +171,8 @@ def aquece_pc():
     Não pensa nada; se o PC não responde, não faz mal. Volta True se o PC aceitou."""
     d = next((x for x in cfg()['degraus'] if x['tipo'] == 'ollama'), None)
     if not d: return False
+    import placa
+    if placa.com_a_voz(): return False   # a vez da placa: a voz está gerando, não se carrega o modelo por cima dela
     try: _post(d['url'] + '/api/generate', {'model': d['modelo'], 'keep_alive': MANTEM_PC}, {}, tempo=120); return True
     except Exception: return False
 
@@ -200,6 +205,9 @@ def _saude_grava(nome, ate):
         guarda.grava('stellaAprendizado', 'saude', _saude_arq(), L + ([{'degrau': nome, 'ate': ate}] if ate else []))
         _SAUDE_NUVEM[1][nome] = ate; _SAUDE_NUVEM[1] = {k: v for k, v in _SAUDE_NUVEM[1].items() if v}
     except Exception: pass
+PLACA_COM_A_VOZ = 'a placa está com a voz'   # o PC não pensou porque a voz usava a placa: não é defeito dele
+def _culpa(nome, e):   # a falha conta para a saúde do degrau? (sem a chave neste computador, ou a placa ocupada pela voz = não é doença)
+    if 'sem a chave' not in str(e) and PLACA_COM_A_VOZ not in str(e): _falhou(nome)
 def _doente(nome):
     s = _SAUDE.get(nome) or {}
     return s.get('ate', 0) > time.time() or _saude_le().get(nome, 0) > time.time()
@@ -243,7 +251,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu'], 'gasto': g}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
-            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _falhou(d['nome']) if 'sem a chave' not in str(e) else None
+            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _culpa(d['nome'], e)
             except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
         if ate and d['nome'] == ate and not ordem: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
@@ -434,7 +442,7 @@ def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haik
         try:
             txt, uso = _pergunta_degrau(d, texto, [], prazo); j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); _acertou(nome)
             if isinstance(j, dict): R[nome] = j
-        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); _falhou(nome) if 'sem a chave' not in str(e) else None
+        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); _culpa(nome, e)
         except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler' % nome); _falhou(nome)
     T = [threading.Thread(target=um, args=(n,)) for n in baixo]
     for x in T: x.start()
