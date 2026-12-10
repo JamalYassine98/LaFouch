@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprovado: argus-fala (guardar) + microfone que fecha o app (causa)",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md",
+  "work/esbocos/argus-fala"
+ ],
  "ultimas": [
   {
    "t": 1796925730.731818,
@@ -44,7 +48,7 @@
    "r": "o cérebro reage por motivo (1ª parte: livros e lista do estudo saíram dos 30 min); prova_ciclo 19/19 — falta ver no PC de verdade; faltam resumo, Titan e estudo por motivo"
   }
  ],
- "leu": 1796925336.3778777,
+ "leu": 1796926141.648701,
  "bateria": {
   "C": 381637,
   "B": 95305,
