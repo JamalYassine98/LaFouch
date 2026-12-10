@@ -66,6 +66,24 @@ caso('e a cópia fica "por mandar" (nada se perde)', os.path.exists(arq + '.por-
 os.remove(arq + '.por-mandar'); guarda._VISTO.clear(); aprende._le('licoes.jsonl')
 txt = open(reg, encoding='utf-8').read()
 caso('a recusa ao ler também fica no registro (e a Stella segue com a cópia)', 'não leu stellaAprendizado/licoes' in txt and 'HTTP 403' in txt, txt)
+# 7 · O CADERNO NÃO TEM TETO (dono 10/12): enche uma página, segue na próxima; nada cai, e só a página que mudou é mandada
+guarda.PAGINA = 2000; N3 = NuvemFalsa(); guarda.NUVEM = N3; A, B = tempfile.mkdtemp(), tempfile.mkdtemp()
+MUITAS = [{'robo': 'argus', 'licao': 'lição número %d, com acento e ção' % i} for i in range(5000)]
+corpo(A); aprende._grava('licoes.jsonl', MUITAS)
+pags = sorted(d for (c, d) in N3.docs if d.startswith('licoes'))
+caso('5.000 lições (mais que o teto antigo de 1.500) ficam todas na nuvem, em páginas', len(pags) > 3 and sum(len(N3.docs[('stellaAprendizado', d)]) for d in pags) == 5000, len(pags))
+caso('nenhuma página passa do que um documento da nuvem aceita', all(guarda._tam(N3.docs[('stellaAprendizado', d)]) < guarda.PAGINA + 200 for d in pags))
+corpo(B); caso('o outro corpo lê as 5.000, na mesma ordem', aprende._le('licoes.jsonl') == MUITAS)
+antes = N3.escritas; aprende._soma('licoes.jsonl', {'robo': 'argus', 'licao': 'mais uma'})
+caso('uma lição nova manda só a última página (não o caderno inteiro)', N3.escritas - antes == 1, N3.escritas - antes)
+corpo(A); caso('e o primeiro corpo vê a lição nova no fim', aprende._le('licoes.jsonl') == MUITAS + [{'robo': 'argus', 'licao': 'mais uma'}])
+aprende._grava('licoes.jsonl', MUITAS[:3]); corpo(B)
+caso('o caderno que encolheu não traz de volta as páginas velhas', aprende._le('licoes.jsonl') == MUITAS[:3])
+aprende._grava('licoes.jsonl', MUITAS[:3] + MUITAS[100:160]); corpo(A)
+caso('e volta a crescer por cima delas sem misturar', aprende._le('licoes.jsonl') == MUITAS[:3] + MUITAS[100:160])
+N3.fora = True; aprende._grava('licoes.jsonl', MUITAS); N3.fora = False; corpo(A); aprende._le('licoes.jsonl'); corpo(B)
+caso('sem internet, o caderno grande fica por mandar e sobe inteiro depois', aprende._le('licoes.jsonl') == MUITAS)
+guarda.PAGINA = 400000
 # 5 · prova nunca escreve na nuvem de verdade
 guarda.NUVEM = None
 caso('uma caixa de prova (fora do cérebro de verdade) não fala com a nuvem', isinstance(guarda._nuvem(os.path.join(PC, 'x.jsonl')), guarda.SoCopia))

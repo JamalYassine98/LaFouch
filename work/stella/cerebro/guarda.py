@@ -3,16 +3,18 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # PC desligar ela enfraquece mas continua trabalhando"; "o cérebro é dela, o Argus é só um pedaço"). O que ela aprende (aprende.py) e
 # lembra (memoria.py) passa SÓ por aqui. A casa é a CASA DA STELLA na nuvem (casa.CASA_NUVEM, 08/12; antes o teste) — Firestore:
 # <coleção>/<documento> {linhas}, com o crachá do robô para a casa —
-# o mesmo no PC e na nuvem. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
+# o mesmo no PC e na nuvem. O CADERNO NÃO TEM TETO (dono 10/12: a Stella estuda sem parar e nada do que aprendeu pode cair): quando
+# enche uma página (PAGINA), continua na seguinte — <documento>, <documento>-p2, <documento>-p3… —, e só a página que mudou é mandada. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
 # perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
 # Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
 import json, os, time, threading, urllib.request, urllib.error
 _TRAVA = threading.RLock()   # duas linhas ao mesmo tempo (a conversa e a conferência em segundo plano) não se atropelam
 
 NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
-MAX = 1500            # a nuvem guarda as últimas N linhas de cada documento (o documento tem limite de tamanho)
+PAGINA = 400000       # bytes: a página fecha quando chega aqui (um documento da nuvem aceita ~900 mil letras) e o caderno segue na próxima
 FS = casa.firestore(casa.CASA_NUVEM)
 _VISTO = {}           # (coleção, documento) → (hora, linhas): várias leituras na mesma resposta não vão à nuvem de novo
+_NA_NUVEM = {}        # (coleção, documento) → (hora, páginas): o que a nuvem tem, visto agora há pouco — para mandar só a página que mudou
 FRESCO = 3            # segundos
 NAO_EXISTE = ()       # a nuvem ainda não tem o documento (≠ documento vazio: o dono pode ter apagado tudo)
 
@@ -87,8 +89,47 @@ def _avisa(o_que, col, doc, arq, e):
     except Exception: pass
 
 
+def _nome(doc, n): return doc if n == 1 else '%s-p%d' % (doc, n)   # a página 1 é o documento de sempre: o que já estava guardado continua onde está
+
+
+def _tam(pagina): return sum(len(json.dumps(x, ensure_ascii=False).encode()) + 1 for x in pagina)
+
+
+def _paginas(linhas):
+    """as linhas, na ordem, em páginas: cada página fecha quando chega a PAGINA — por isso só a ÚLTIMA pode estar abaixo de PAGINA
+    (é assim que quem lê sabe onde o caderno acaba) e uma linha nova só mexe na última página."""
+    P = [[]]
+    for x in linhas:
+        if _tam(P[-1]) >= PAGINA: P.append([])
+        P[-1].append(x)
+    return P
+
+
+def _le_paginas(nv, col, doc):
+    """as páginas que a nuvem tem: None = sem nuvem; NAO_EXISTE = o caderno nunca foi criado"""
+    P = []
+    while True:
+        p = nv.le(col, _nome(doc, len(P) + 1))
+        if p is None: return None
+        if p is NAO_EXISTE and not P: return NAO_EXISTE
+        if p is not NAO_EXISTE and (p or not P): P.append(list(p))
+        if p is NAO_EXISTE or _tam(p) < PAGINA: return P
+
+
+def _tem(nv, col, doc):   # as páginas da nuvem vistas agora há pouco (FRESCO); senão olha de novo — outro corpo pode ter escrito
+    v = _NA_NUVEM.get((col, doc))
+    if v and time.time() - v[0] < FRESCO: return v[1]
+    P = _le_paginas(nv, col, doc); return [] if P is None or P is NAO_EXISTE else P
+
+
 def _manda(col, doc, linhas, arq=''):
-    try: return bool(_nuvem(arq).grava(col, doc, linhas[-MAX:]))
+    """manda o caderno INTEIRO, página por página, só as que mudaram; a página que sobrou de um caderno que encolheu fica vazia"""
+    try:
+        nv = _nuvem(arq); tem = _tem(nv, col, doc); novas = _paginas(linhas); _NA_NUVEM.pop((col, doc), None)
+        for i in range(max(len(novas), len(tem))):
+            p = novas[i] if i < len(novas) else []
+            if (i >= len(tem) or tem[i] != p) and not nv.grava(col, _nome(doc, i + 1), p): return False
+        _NA_NUVEM[(col, doc)] = (time.time(), novas); return True
     except Exception as e: _avisa('mandou', col, doc, arq, e); return False   # fica "por mandar" na cópia (a Stella enfraquece, não perde)
 
 
@@ -100,7 +141,9 @@ def le(col, doc, arq):
     if copia is not None and os.path.exists(arq + '.por-mandar'):   # a cópia tem coisa nova que a nuvem ainda não tem: manda antes
         if _manda(col, doc, copia, arq): _guarda_copia(arq, copia, False)
         _VISTO[k] = (time.time(), copia); return list(copia)
-    try: L = _nuvem(arq).le(col, doc)
+    try:
+        L = _le_paginas(_nuvem(arq), col, doc)
+        if L is not None and L is not NAO_EXISTE: _NA_NUVEM[(col, doc)] = (time.time(), L); L = [x for p in L for x in p]
     except Exception as e: _avisa('leu', col, doc, arq, e); L = None
     if L is None: _VISTO[k] = (time.time(), copia or []); return copia or []   # sem a nuvem: a cópia (e não insiste a cada leitura)
     if L is NAO_EXISTE:                                                # a primeira vez: o que estava no arquivo sobe
