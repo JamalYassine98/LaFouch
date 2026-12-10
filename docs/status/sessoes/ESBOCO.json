@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "medir a placa do PC: a voz e o motor de pensar cabem juntos?",
- "arquivos": [
-  "work/esbocos/voz-qualidade/medir/placa_disputa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796933495.9507225,
+   "r": "placa do PC medida: 8 GB; voz quente + programas = 4,2 GB; com o Qwen (5,4 GB na placa) sobra 0,1 GB — não cabem juntos; falta a vez da placa"
+  },
   {
    "t": 1796931194.561589,
    "r": "conserto no main: fala travada não segura a fila (teto 180 s) + língua pelas palavras; o PC ainda está preso na fala das 16:19 até religar com o código novo"
@@ -40,10 +42,6 @@
   {
    "t": 1796922483.3855906,
    "r": "voz: o defeito da sobra do gerador achado pelo dono, medido e cortado (à mão); o dono: 'os áudios estão muito bons' — falta o corte e a escolha morarem na ferramenta de voz"
-  },
-  {
-   "t": 1796922189.1765811,
-   "r": "voz: falas ilimitadas no PC (Chatterbox no jeito das falas novas do Argus, grátis) — o dono na frase 1: 'literalmente um humano'; faltam as outras 3 frases no ouvido dele e a régua escolher sozinha"
   }
  ],
  "leu": 1796933434.2277408,
