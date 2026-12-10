@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o ciclo do cérebro morria no 1º passo desde 08/12 (uma linha do estudo.lista) — por isso ela não aprendia",
+ "arquivos": [
+  "work/stella/cerebro/estudo.py",
+  "work/stella/provas/prova_estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1796912173.0750277,
@@ -44,7 +47,7 @@
    "r": "um Argus só parte 2: a nuvem nasce do main; o PC pergunta pelo código novo a cada 30 s"
   }
  ],
- "leu": 1796912150.2353551,
+ "leu": 1796913470.458386,
  "bateria": {
   "C": 381637,
   "B": 95305,
