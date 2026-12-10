@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | voz: teste das falas ilimitadas no PC — o gerador fala no jeito das falas novas do Argus (estudo na placa) | work/esbocos/voz-qualidade/medir/gera_no_jeito.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -324,6 +323,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 14:03 — ESBOCO: voz: falas ilimitadas no PC (Chatterbox no jeito das falas novas do Argus, grátis) — o dono na frase 1: 'literalmente um humano'; faltam as outras 3 frases no ouvido dele e a régua escolher sozinha
 - 10/12 13:41 — ESBOCO: voz: teste do gerador pela troca de timbre com fala-fonte de paraguaios (ElevenLabs, 120 créditos) — o dono, às cegas: 'melhorou DEMAIS'; falta confirmar a identidade, medir com a régua e decidir o livro de falas
 - 10/12 13:29 — ESBOCO: voz: 1º lote de teste do ElevenLabs (4.573 créditos de 8.000 autorizados) na escola — a entonação subiu na prova de gente (es 73→79%, pt 76→82% com o filtro); o modelo v4 ensina, o v2 atrapalha; próximo: lote maior só v4 + os dois ouvidos (esperando o teto do dono)
 - 10/12 13:12 — ESBOCO: voz: o estudo da entonação com o livro inteiro rodou na placa do PC (es e pt) — muitos leitores NÃO melhoram (es 73→60%, pt 76→69%); falta professor bom; consertos: régua do professor e aulas no PC, letras do português no gabarito (25 pedaços), prova não cai por clipe ausente
@@ -333,7 +333,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 12:09 — ESBOCO: a busca do estudo consertada (frase do caso, saber por linha e com lugar garantido, trecho inteiro); prova_estudo 58/58 — falta: currículo na fila e o 1º livro do professor
 - 10/12 12:02 — ESBOCO: aprende.ensina (caminho único de ensinar: dono e professor), prova_aprende 107/107; as 4 lições do professor ainda NÃO estão na memória — falta o caminho da aula até o cérebro (esperando o dono)
 - 10/12 11:50 — ESBOCO: aprender com o uso parte 2: fato repetido 3 vezes vira pergunta ao dono (guardo? sim/não); prova_aprende 103/103 — falta ver no celular do dono
-- 10/12 11:47 — ESBOCO: aprender com o uso: resposta pensada igual 3 vezes vira resposta da memória (só cortesia e resposta viva; reclamação desfaz); ciclo do cérebro confirmado no PC; prova_aprende 99/99 — falta ver no celular do dono
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
