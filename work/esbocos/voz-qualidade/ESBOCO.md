@@ -516,3 +516,12 @@ EOS / token_repetition" em 3 das 12 e a mesma frase saiu com durações diferent
 - O OUVIDO DO DONO, frase 1 "Señor, encontré dos errores en la pantalla de ventas." (14:02): "gostei muito do primeiro e do terceiro";
   "no geral os três soam como um humano, limpo, polido, literalmente um humano". (As outras 3 frases: esperando o ouvido dele.)
   → gabarito do dono para a régua escolher: f01 = t1 e t3 boas; t2 humana mas não a preferida.
+- O DEFEITO DA SOBRA (o dono 14:03–14:05: "nos segundos 1 a 2 ele fala normal, termina a frase; no segundo 2 a 5 sai um barulho estranho"):
+  o Chatterbox termina a frase e NÃO PARA — segue fazendo som sem palavra até ser forçado a encerrar (o aviso "forcing EOS /
+  token_repetition"). Medido com a hora de cada palavra (transcrição): a sobra depois da última palavra vai de 0,3 a 2,6 s, em TODAS as
+  tomadas, maior nas frases curtas (a pergunta: 1,3–2,6 s). CONSERTO: cortar onde a fala acaba (a última palavra + a queda da energia) —
+  a mesma regra que a régua já usa para a melodia (entonacao.nucleo: "a fala acaba no último som + 0,15 s"). Feito à mão nas 12 para o
+  dono ouvir; FALTA morar na ferramenta (geracao: o acabamento depois de gerar). Outros dois achados da transcrição: f02-t3 trocou
+  palavras ("¿Quieres que debís el inventario…") e f01-t2 soou "doce errores" (a que o dono NÃO escolheu) — a régua de palavras
+  (sons.py) reprova as duas.
+- O OUVIDO DO DONO nas 12 já sem a sobra (14:07): "Perfeito, os áudios estão muito bons, e olha que a gente nem terminou a escola."
