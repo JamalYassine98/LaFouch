@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "conhecimento organizado, parte 2: os fatos da loja num lugar só e a resposta pronta",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796901279.771403,
@@ -44,7 +47,7 @@
    "r": "Garantia do plano→créditos (996630aab): o limite vem do próprio Claude Code (rate_limit_event) + rede de segurança (qualquer falha do plano segue 1 vez pelos créditos). prova_trabalho 34/34. No PC 19:05: esboco-1208-190536 pelo plano, semana 87%. Próximo: a corrente de publicação no Teste (APP-PC → OK de outro olho → plantão publica) para testar o chat único no celular do dono."
   }
  ],
- "leu": 1796901229.2339973,
+ "leu": 1796901842.2359385,
  "bateria": {
   "C": 381637,
   "B": 95305,
