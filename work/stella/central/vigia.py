@@ -217,10 +217,39 @@ def _memoria(CX=None):   # a MEMÓRIA DA STELLA (cerebro/memoria.py): o cérebro
     return memoria
 
 
+# O CORPO DIZ QUEM É (dono 10/12 08:51, "um Argus só" parte 1): o Argus vive em dois lugares (o PC e a nuvem) e ninguém sabia qual tinha
+# respondido nem com que código. "Argus, onde você está?" → o lugar, a versão, desde quando está de pé e — o que denuncia o "atualizou
+# mas usou código antigo" — que partes em uso são mais velhas que o arquivo do disco. Sem cérebro: responde na hora, sempre.
+_NASCI = globals().get('_NASCI') or time.time()   # quando ESTE corpo ficou de pé (a troca de código sem religar mantém a hora)
+ONDE_ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(?:onde\s+(?:voc[eê]|vc)\s+est[aá]|qual\s+(?:[eé]\s+)?(?:a\s+)?(?:sua|tua)\s+vers[aã]o)\b', re.I)
+
+
+def quem_sou():
+    import platform, subprocess
+    nuvem = bool(os.environ.get('STELLA_TRABALHO')); stella = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try: versao = open(os.path.join(stella, 'VERSAO')).read().strip()   # a imagem da nuvem traz a versão escrita (central/nuvem/sobe.sh)
+    except OSError:
+        try: versao = subprocess.run(['git', '-C', stella, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception: versao = ''
+    ponte = sys.modules.get('ponte_stella'); visto = getattr(ponte, '_MT', {}); inicio = getattr(ponte, '_INICIO', _NASCI)
+    velhos = []
+    for nome, m in list(sys.modules.items()):
+        f = getattr(m, '__file__', None)
+        if not f or not os.path.abspath(f).startswith(stella + os.sep): continue
+        try:
+            if os.path.getmtime(f) > visto.get(nome, inicio) + 1: velhos.append(nome)
+        except OSError: pass
+    return ('Estou %s, senhor: versão %s, de pé desde %s. ' % ('na nuvem' if nuvem else 'no PC (%s)' % platform.node(), versao or 'desconhecida',
+                                                               time.strftime('%d/%m %H:%M', time.localtime(_NASCI)))
+            + ('Em uso, mais velho que o arquivo do disco: %s — preciso nascer de novo para ficar inteiro.' % ', '.join(sorted(velhos)[:12]) if velhos
+               else 'Todo o meu código em uso é o do disco.'))
+
+
 def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None):
     disse = []
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': []}
+    if ONDE_ORDEM.match(texto or ''): diz(quem_sou()); return rp
     try:
         import estuda
         if estuda.PARA_ORDEM.match(texto or ''):   # "Stella, para os estudos" (pedido-estudar, dono 08/12): a placa livre na hora

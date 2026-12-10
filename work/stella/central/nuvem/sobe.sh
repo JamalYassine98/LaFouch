@@ -16,6 +16,7 @@ tar -C "$R" --exclude=__pycache__ --exclude=work/esbocos --exclude=saida --exclu
 # o SABER DO PROJETO (UMA Stella, dono 07/12 05:07): o mesmo que o Argus do PC lê — o que o time faz (docs/STATUS.md), o mapa aprovado
 # (docs/APP-MAPA.md), o andamento de cada sessão (docs/status/sessoes, 08/12) e os caminhos das telas (só os .json dos retratos do app, ~1 MB; as fotos ficam fora). É o retrato da hora da montagem.
 tar -C "$R" -cf - docs/STATUS.md docs/APP-MAPA.md docs/status/sessoes $(cd "$R" && ls work/stella/robos/argus/retratos/app/*.json) | tar -C "$CTX" -xf -
+git -C "$R" rev-parse --short HEAD > "$CTX/work/stella/VERSAO"   # o corpo diz quem é (vigia.quem_sou): a imagem não leva o git
 cp "$R/work/stella/central/nuvem/Dockerfile" "$CTX/Dockerfile"
 gcloud builds submit "$CTX" --tag "$IMG" --project "$P"
 # as chaves dos cérebros (dono 07/12 05:04: "eu dei as chaves para a Stella da nuvem"): o trabalho lê do COFRE da casa (Secret Manager),

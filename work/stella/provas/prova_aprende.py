@@ -110,4 +110,13 @@ v('40 lição' in r and 'Não tirei nenhuma' in r and len(A._le('licoes.jsonl'))
 A._grava = C._g
 import vigia
 CXp = tempfile.mkdtemp(); v(vigia._aprende(CXp) is A and A.PASTA == os.path.join(CXp, 'aprendizado'), 'o vigia liga o aprendizado na caixa DELE (a prova nunca escreve no PC)')
+# UM ARGUS SÓ, parte 1 (dono 10/12 08:51): o corpo diz quem é — lugar, versão, desde quando, e o código em uso mais velho que o do disco
+import os, time
+F = []; vigia.atende('Argus, onde você está?', '2026-12-10T12:00:00Z', [], F.append, CXp, lambda t: None, pensa=lambda *a: 1 / 0)
+v(len(F) == 1 and F[0].startswith('Estou no PC (') and 'versão' in F[0] and 'de pé desde' in F[0] and 'Todo o meu código em uso é o do disco' in F[0], '"Argus, onde você está?": diz o lugar, a versão e desde quando — sem pensar (responde sempre)')
+os.environ['STELLA_TRABALHO'] = CXp; v(vigia.quem_sou().startswith('Estou na nuvem'), 'no corpo da nuvem diz "na nuvem"'); del os.environ['STELLA_TRABALHO']
+os.utime(A.__file__, (time.time() + 60, time.time() + 60))
+v('mais velho que o arquivo do disco: aprende' in vigia.quem_sou(), 'arquivo mais novo no disco que o código em uso: ele denuncia qual parte ("atualizou mas usou o antigo")')
+os.utime(A.__file__, None)
+v(vigia.ONDE_ORDEM.match('Argus, onde fica o inventário?') is None and vigia.ONDE_ORDEM.match('qual a sua versão?'), 'pergunta comum com "onde" continua conversa; "qual a sua versão?" também vale')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
