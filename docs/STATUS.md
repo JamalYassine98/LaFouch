@@ -277,7 +277,7 @@
 - **stella-cerebro-nuvem** — FAZENDO (ESBOCO + NUVEM) — regra do dono 07/12 04:47 (a Stella mora na nuvem)
 - **stella-conhecimento-organizado** — APROVADO (ESBOCO) — partes 1, 2 e 3 FEITAS e provadas em simulação (10/12); faltam 4 (a fonte do conhecimento de fora) e 5 (o estudo pesado); nada visto ainda com o Argus na mesa
 - **stella-entender-o-cliente** — APROVADO (ESBOCO) — dono 10/12 09:05: a busca não pode depender de palavra escrita igual (o 'tá' do dono: 'exemplo PERFEITO de como o atendimento da Lulinet pode facilmente ser quebrado'); FAZENDO o passo 1
-- **stella-limpeza-conhecimento** — ESTUDO PRONTO (ESBOCO) — esperando o dono dizer sai/fica (10/12 10:13: 'antigamente as sessões criavam novas organizações… a forma antiga gerava conflito ou era lixo')
+- **stella-limpeza-conhecimento** — FAZENDO (ESBOCO) — passo 1 feito; o livro dos vereditos FICA (dono 10/12 10:18: 'vai ser útil pro futuro, vai ser nossa ferramenta para construirmos o app; agora estamos construindo o Argus porque ele precisa dessa inteligência e eficiência')
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
 - **stella-raciocinio** — FAZENDO (ESBOCO) — 1 prova ✓ · 2 pensar e conferir = exercício (ramo, esperando a nota da PC) · estudo automático APROVADO 07/12 (PC em passos pequenos + sobra do Groq) · 3 a ata ✓ no cérebro (tela na APP)
 - **stella-um-argus-so** — APROVADO (ESBOCO) — dono 10/12 08:51: UM Argus que vive no PC e na nuvem; PC ligado = mais forte, desligado = continua normal
