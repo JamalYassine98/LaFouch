@@ -568,6 +568,7 @@ def conversa(CX, doc, robo, pensa=None, log=print):
         except Exception as e:
             falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
+    o['lingua'] = lingua_da(o['texto'])   # a língua da resposta: o microfone do app passa a ouvir nela (dono 10/12 19:50)
     E = etiquetas(robo, o['texto'])
     if E: o['falas'] = E   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
     return json.dumps(o, ensure_ascii=False)

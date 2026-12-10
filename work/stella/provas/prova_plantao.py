@@ -376,7 +376,7 @@ if S:
     r2 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Tudo certo?', 'lugar': 'sala'}}, 'argus', pensa=ST))
     caso('21 conversa é ação da ponte', 'conversa' in PS.ACOES_DA_PONTE)
     caso('21 a resposta vem da Stella e diz quem pensou', r1.get('texto') == 'Boa tarde, senhor.' and r1.get('degrau') == 'Groq')
-    caso('21 a resposta leva as etiquetas das frases para o banco de falas (10/12)', r1.get('falas') == PS.etiquetas('argus', 'Boa tarde, senhor.') and set(r1) == {'texto', 'degrau', 'falas'})
+    caso('21 a resposta leva as etiquetas das frases para o banco de falas (10/12)', r1.get('falas') == PS.etiquetas('argus', 'Boa tarde, senhor.') and set(r1) == {'texto', 'degrau', 'falas', 'lingua'} and r1['lingua'] == 'pt')
     # a FALA TRAVADA não segura a fila (10/12 16:19): passou do teto, o plantão desliga o motor e segue (sem tentar de novo de uma vez só)
     import plantao as PLT
     cxv = os.path.join(T, 'caixa_fala'); mt = os.path.join(cxv, 'motores', 'voz'); os.makedirs(os.path.join(mt, 'entra')); os.makedirs(os.path.join(mt, 'sai')); sd = os.path.join(cxv, 'saida'); os.makedirs(sd)
