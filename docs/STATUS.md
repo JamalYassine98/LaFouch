@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | aprender com o uso: a resposta repetida 3 vezes e não reclamada vira resposta da memória (a viva fica viva; a reclamação desfaz) | work/stella/cerebro/aprende.py, work/stella/cerebro/ferramentas.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
