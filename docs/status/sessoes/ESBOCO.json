@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o cérebro também recebe a frase por extenso ('Kd você?' foi lido como 'como vai')",
+ "arquivos": [
+  "work/stella/cerebro/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1796911939.2238247,
@@ -44,7 +48,7 @@
    "r": "um Argus só parte 3 (começo): 'vai para a nuvem' + espera da fila; prova_aprende 59/59"
   }
  ],
- "leu": 1796911868.4965622,
+ "leu": 1796912150.2353551,
  "bateria": {
   "C": 381637,
   "B": 95305,
