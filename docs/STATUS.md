@@ -275,6 +275,7 @@
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
 - **stella-central** — APROVADO 02/12 12:49 — ESPERA o LaFouch Teste instalado no celular do dono (dono 13:26, opção A: a mais segura); depois implementar em fatias, só no teste
 - **stella-cerebro-nuvem** — FAZENDO (ESBOCO + NUVEM) — regra do dono 07/12 04:47 (a Stella mora na nuvem)
+- **stella-conhecimento-organizado** — APROVADO (ESBOCO) — dono 10/12 08:07: os NOMES e os TRÊS ANDARES do conhecimento
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
 - **stella-raciocinio** — FAZENDO (ESBOCO) — 1 prova ✓ · 2 pensar e conferir = exercício (ramo, esperando a nota da PC) · estudo automático APROVADO 07/12 (PC em passos pequenos + sobra do Groq) · 3 a ata ✓ no cérebro (tela na APP)
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)

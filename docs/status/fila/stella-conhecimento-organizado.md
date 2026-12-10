@@ -1,0 +1,5 @@
+APROVADO (ESBOCO) — dono 10/12 08:07: os NOMES e os TRÊS ANDARES do conhecimento
+NOMES (um por coisa): Memória da Stella = tudo o que ela guarda · Conhecimento = as lições · Experiência = os casos e o veredito · Conversas = o que foi dito com cada robô · Estudo = o que ela ainda não sabe · Livro das cotas = os gastos · 'caderno' = só o arquivo onde cada parte é guardada · a 'memória do projeto' (docs/MEMORIA-PROJETO.md) = Histórico do projeto. Os nomes no código trocam aos poucos, quando cada parte for refeita (sem troca geral).
+TRÊS ANDARES do Conhecimento: Ofício (de quem é; ou 'de todos') → Assunto (com FICHA: os outros nomes que o cliente usa, se muda ou é fixo, de onde veio) → Lição (regra curta, fonte, estado). A busca acha primeiro o assunto e só depois escolhe entre as lições dele.
+JÁ FEITO (10/12): a memória sem teto (guarda.py em páginas; regras da casa publicadas) e 'Argus, mudou: …' (o assunto cai e volta ao estudo).
+ORDEM: 1 a ficha do assunto + a busca por assunto, testadas com o Argus na mesa → 2 a fonte do conhecimento de fora → 3 o estudo pesado (o dono liberou os US$ 82 da outra conta, que vencem sábado 12/12).
