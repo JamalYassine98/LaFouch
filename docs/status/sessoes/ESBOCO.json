@@ -1,18 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "tirar de vez o motor de pensar do PC (dono 11/12: 'pode remover'; 20:18: 'EU SOLICITEI A REMOÇÃO DO PC na escada')",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/cerebro/placa.py",
-  "work/stella/central/plantao.py",
-  "work/stella/provas/prova_placa.py",
-  "work/stella/provas/prova_cerebro.py",
-  "work/obsoletos/motor-do-pc-11-12",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md",
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797031284.6561518,
+   "r": "o motor de pensar do PC saiu de vez da escada (degrau, conversa_qwen, tetos, a vez da placa → obsoletos); só compilado, nenhuma prova rodada; falas 284–292 guardadas (os olhos são ferramentas do Argus e não nascem)"
+  },
   {
    "t": 1797029852.8772328,
    "r": "o novo Argus parte 2: IDEIAS fora das listas (casa.OLHOS, pede_stella), olhos-ferramenta num lugar (ferramentas.py), nota-pc/notas, tokens do olho parado, interpretações dos 18 assuntos (todas a confirmar), mapa sem a linha velha; só compilado, nenhuma prova rodada; falta juntar a 1b (pede o PC e o teste do dono)"
@@ -48,10 +42,6 @@
   {
    "t": 1797020333.5704315,
    "r": "o circuito da Stella atualizado e enviado ao dono (sessoes-potenciadas/circuito.png, pelo circuito_gera.py): a faixa nova do caminho de uma frase + o que mudou desde 08/12; falas 218–222 guardadas; esboço, esperando o dono"
-  },
-  {
-   "t": 1797019554.502799,
-   "r": "falas 207–217 do dono guardadas (PROPOSTAS 11/12 parte 14) e 8 planos (o leitor da frase, o spam, as três coisas); nada implementado"
   }
  ],
  "leu": 1797031121.7265854,
