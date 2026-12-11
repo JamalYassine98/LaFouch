@@ -732,3 +732,32 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 197 · 14:18 · Contexto: a colheita ia escrever também as frases da Elia.
 > Elia deixa a parte e depois conectamos ela, pq o jeito dela interagir é diferente dos outros.
+
+## PARTE 13 · A COLHEITA POR CATEGORIA E A FERRAMENTA QUE SEPARA (11/12, 15:46 a 16:41)
+
+198 · 15:46 · Contexto: a colheita estava sendo feita por robô (a 1ª volta pronta, a 2ª rodando sem a Elia).
+> Pensando melhor de como a colheita é feita pode ser dividida em categorias não?
+
+199 · 15:47 · Contexto: a sessão propôs a categoria acima da situação, pelo tipo da fala (cumprimento, pergunta, ordem, sentimento, não entendi).
+> E tem mais, por que pensa comigo, se a gente dividir exemplo: o cumprimento - todos os robôs podem cumprimentar, incluindo a Elia, não?
+
+200 · 15:48 · Contexto: a sessão disse que então cada categoria tem dono (de todos ou do ofício) e perguntou se parava a volta em curso para pedir a próxima por categoria.
+> Proponho organizar a colheita atual por categoria
+
+201 · 15:49 · Contexto: a sessão começou a juntar e ler a colheita para organizar; o dono interrompeu.
+> Vamos elaborar antes, por favor
+
+202 · 16:33 · Contexto: a sessão contou o que havia (2.631 situações, 39.465 jeitos, 26.310 respostas; 115 situações repetidas entre os robôs em português) e perguntou como ele imaginava as categorias.
+> Que legal, e podemos sim organizar tudo, o meu erro foi não ter dado uma organização previa para a lists
+
+203 · 16:36 · Contexto: a sessão propôs seis categorias: de todos — cumprimento, sentimento, não entendi, dia a dia, ordem geral; do ofício — o trabalho do robô.
+> Concordo, você não acha que deviamos abranger mais categorias?
+
+204 · 16:39 · Contexto: a sessão leu uma amostra e acrescentou: sobre o próprio robô · reclamação e elogio ao robô · jeito de responder · momentos delicados · fora do limite · datas; e os grupos dentro do trabalho de cada robô.
+> Como ficaria nossa estrutura com essas categorias
+
+205 · 16:40 · Contexto: a sessão mostrou a estrutura (de todos: onze categorias · do ofício: por robô · dentro: língua, para quem, situação, jeitos e respostas) e como entra na memória que existe (a situação = a ficha; os jeitos = os nomes; as respostas = lições colhidas).
+> Concordo e só tem mais um detalhe que vai ficar perfeito, proponho fazer a ferramenta que separa tudo isso, e aqui vai a chave: como o claude vai separar a ferramenta já vai aprendendo no processo, o que acha?
+
+206 · 16:41 · Contexto: a sessão concordou (as etiquetas do Claude = o gabarito; guardar 20% que a ferramenta nunca viu; ela saber dizer "dúvida"; as dúvidas do Claude vão ao dono) e propôs a ordem: 1 o Claude separa pelas sessões do PC · 2 a ferramenta aprende · 3 medir na parte guardada · 4 o dono testa na mesa.
+> Aprovado

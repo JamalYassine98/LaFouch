@@ -168,3 +168,31 @@ e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia)
 ## 4 · O que o dono decide
 1. A conta do "as 3 concordam" passa a ser "dizem a mesma coisa" (1b)?  2. A lista do que colher (2) está certa?
 3. Começar a colheita hoje pelos olhos–PC, antes das 02:00?
+
+# A COLHEITA POR CATEGORIA + A FERRAMENTA QUE SEPARA (APROVADO pelo dono 11/12 16:41 — falas 198–206 em PROPOSTAS-DO-DONO-11-12.md)
+## A estrutura (fala 204 → 205 "Concordo")
+- DE TODOS (colhe uma vez, os seis usam — fala 199: "o cumprimento - todos os robôs podem cumprimentar, incluindo a Elia"): cumprimento ·
+  sentimento · não entendi · dia a dia · datas · ordem geral · sobre o próprio robô · reclamação e elogio ao robô · jeito de responder ·
+  momentos delicados · fora do limite.
+- DO OFÍCIO (colhe por robô): o trabalho de cada um, em grupos — Argus: app e conferências, publicar, avisos · Titan: preços e descontos,
+  contas e gastos, decisões da loja · Semp: posts e legendas, campanhas, ideias e público · Lulinet/Laulinet: o que o cliente procura, o
+  pedido (trocar, cancelar, reservar), as dúvidas, receber e encerrar · Elia: depois, do jeito dela (fala 197).
+- DENTRO de cada categoria, sempre igual: a língua (pt · es) → para quem (dono · cliente) → a SITUAÇÃO → os jeitos de dizer (o nome do
+  robô em aberto) e as respostas.
+- NA MEMÓRIA QUE JÁ EXISTE: o dono da categoria ("todos" ou o robô) = o ofício das lições · a situação = a FICHA do assunto · os jeitos
+  = os `nomes` da ficha · as respostas = lições com `resposta`, colhidas e não julgadas. A ÚNICA peça nova é a CATEGORIA (entre o ofício
+  e a situação).
+- Regra de quando algo vira categoria: só o que MUDA O JEITO DE RESPONDER ou muda de quem ela é.
+## A ferramenta que separa (fala 205: "como o claude vai separar a ferramenta já vai aprendendo no processo")
+1. O CLAUDE SEPARA as 2.631 situações colhidas (olho–PC, opus): uma etiqueta por situação — categoria, de quem, grupo, a chave da
+   situação (igual entre robôs e línguas: junta as repetidas), `fato` (só se responde com fato da loja) e `duvida` com o porquê. Sai em
+   `work/esbocos/stella-estudo/colheita/separacao/` no ramo do pedido. Os 39 mil jeitos herdam a etiqueta da situação = o GABARITO.
+2. A FERRAMENTA APRENDE com o gabarito — a MELHORIA da medida de "é a mesma coisa" que a Memória já tem (estudo.parecida / os nomes da
+   ficha), não uma segunda ao lado. Ainda não se sabe se contar palavras basta para onze categorias: mede-se.
+3. MEDIR numa parte GUARDADA (~20% dos jeitos, que ela nunca viu) — o método da escola do ouvido; ela precisa saber dizer "dúvida" (aí
+   vai ao Claude, e a resposta vira mais um exemplo).
+4. As dúvidas do Claude vão ao DONO; o teste que vale é o dele, na mesa.
+## Estado (11/12 16:4x)
+- Colhido: 30 arquivos em dois ramos (`pc/esboco/esboco-1211-134734` e `…-142016`): 2.631 situações, 39.465 jeitos, 26.310 respostas
+  (a Elia: 174 situações, guardadas à parte). A 2ª sessão parou aos 60 min (teto): faltou a 3ª volta de lulinet-pt e laulinet-pt.
+- Passo 1 pedido ao olho–PC (ver docs/STATUS). Passos 2–4: por fazer. Achado a conferir: situações de `fato` com resposta pronta.
