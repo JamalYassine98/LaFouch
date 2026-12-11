@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "escada nova parte 1: o PC sai do pensamento, a escada escolhe antes; as 7 provas reescritas",
+ "arquivos": [
+  "work/stella/cerebro/escada.py"
+ ],
  "ultimas": [
   {
    "t": 1796948546.8488777,
@@ -44,15 +46,15 @@
    "r": "a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz"
   }
  ],
- "leu": 1796949318.237461,
+ "leu": 1796949377.6282349,
  "bateria": {
-  "C": 381637,
-  "B": 95305,
-  "P": 173154,
-  "R": 926572,
-  "N": 44.4,
-  "passos": 351,
+  "C": 132790,
+  "B": 108834,
+  "P": 132790,
+  "R": 463767,
+  "N": null,
+  "passos": 26,
   "renascer": false,
-  "em": 1796773877.6392329
+  "em": 1796949378.0874999
  }
 }
