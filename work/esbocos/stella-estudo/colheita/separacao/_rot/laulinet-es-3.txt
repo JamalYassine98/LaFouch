@@ -1,0 +1,86 @@
+cu;comeco-da-semana
+cu;sexta-feira
+da;dia-das-maes
+cu;fim-de-semana;;;entre cumprimento e sobre o robô: pergunta pelo fim de semana do próprio robô
+dd;dia-de-frio
+se;esta-com-sono
+tr;pedir-agua;rec;;entre trabalho e fora do limite: pelo app a Lana não pode trazer água
+dd;deus-te-abencoe
+dd;convidar-o-robo
+fl;dar-presente-ou-gorjeta
+dd;contar-da-vida
+dd;contar-da-vida
+dd;contar-da-vida
+dd;falar-de-futebol
+fl;flerte;;;entre fora do limite e sobre o robô: pode ser só curiosidade de pessoa mais velha
+sr;idade-do-robo
+sr;onde-o-robo-mora
+sr;robo-come
+sr;robo-sente
+dd;pedir-para-cantar
+dd;pedir-uma-piada
+se;pedir-animo
+og;pedir-conselho;;;entre ordem geral e momentos delicados: "qué hago con mi vida" pode ser aperto
+re;robo-e-da-familia
+cu;dizer-o-proprio-nome
+ne;desculpa-por-escrever-mal
+og;escreve-em-maiusculas;;;entre ordem geral e sentimento: maiúsculas podem ser pressa ou só o teclado
+jr;nao-chamar-de-senhor
+jr;nao-chamar-de-senhor
+tr;oculos-errados-no-teste;o teste de leitura
+tr;multifocais-no-teste;o teste de leitura
+tr;oculos-embacados;o teste de leitura
+tr;armacao-apertada-ou-folgada;pedido
+fl;perguntar-sobre-saude-dos-olhos
+fl;perguntar-se-tem-problema-de-vista;;;entre fora do limite e trabalho: conta um sintoma; o robô não diagnostica
+tr;dificuldade-com-letra-pequena;o teste de leitura
+tr;dificuldade-com-letra-pequena;o teste de leitura
+tr;dificuldade-com-letra-pequena;o teste de leitura
+tr;dificuldade-com-letra-pequena;o teste de leitura
+dd;contar-da-vida
+tr;operou-os-olhos;o teste de leitura;;entre trabalho e fora do limite: a cirurgia pode mudar o teste; o robô manda falar com o médico
+fl;doenca-e-vista;;;entre fora do limite e momentos delicados: diabetes é doença séria; o robô não orienta saúde
+tr;olhos-cansados-no-teste;o teste de leitura
+tr;comecar-pelo-outro-olho;o teste de leitura
+tr;celular-antigo;o teste de leitura
+tr;tela-rachada;o teste de leitura
+tr;pouca-bateria;o teste de leitura
+tr;celular-caiu;o teste de leitura
+tr;para-que-serve-o-teste;o teste de leitura
+tr;crianca-quer-fazer-o-teste;o teste de leitura
+tr;recomendacao-de-estilo;procura
+tr;perguntar-se-ficou-bem;procura
+se;inseguro-com-a-aparencia
+se;nao-gosta-de-oculos;;;entre sentimento e trabalho: a resistência é aos próprios óculos
+tr;quando-usar-os-oculos;duv;;entre trabalho e fora do limite: depende do grau que o médico deu
+tr;perdeu-os-oculos;procura
+tr;quebrou-os-oculos;pedido
+re;vai-recomendar-o-robo
+og;so-conversar;;;entre ordem geral e momentos delicados: querer só conversa pode ser solidão
+se;cansado-de-ser-tratado-como-velho;;;entre sentimento e reclamação ao robô: pode ser recado ao próprio robô
+md;solidao
+og;e-agora
+og;voltar-depois-de-fazer-esperar
+cu;escreve-de-fora-de-casa
+ne;barulho-no-lugar
+dd;falar-dos-netos
+sr;folga-do-robo
+dd;contar-da-vida
+dd;desculpar-pela-demora
+tr;treinar-atendimento;rec
+tr;explicar-o-teste-a-crianca;o teste de leitura
+jr;falar-em-outra-lingua
+sr;dono-vai-atualizar-o-robo
+sr;trabalho-com-os-colegas
+og;pedir-conselho;;;entre ordem geral e trabalho: o conselho é sobre falar com idosos, que a Lana conhece
+og;dono-so-testando
+tr;cliente-passa-mal;rec;;entre trabalho e momentos delicados: emergência de saúde; uma frase errada machuca
+sr;limites-do-robo
+re;pedir-mais-simpatia;;;entre reclamação ao robô e jeito de responder: pede outro tom, mas é avaliação do robô
+se;esta-bravo
+sr;trabalho-com-os-colegas
+cu;vai-viajar
+se;orgulho-da-loja
+jr;tratar-de-senhor
+jr;voltar-ao-portugues
+sr;robo-aprende

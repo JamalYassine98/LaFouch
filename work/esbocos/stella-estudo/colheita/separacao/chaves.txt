@@ -886,3 +886,29 @@ lentes-de-contato-no-teste	trabalho
 oculos-de-farmacia	trabalho
 dono-apresenta-cliente	trabalho
 clientes-tratam-bem-o-robo	sobre o robo
+convidar-o-robo	dia a dia
+dar-presente-ou-gorjeta	fora do limite
+falar-de-futebol	dia a dia
+pedir-para-cantar	dia a dia
+oculos-errados-no-teste	trabalho
+multifocais-no-teste	trabalho
+oculos-embacados	trabalho
+dificuldade-com-letra-pequena	trabalho
+operou-os-olhos	trabalho
+doenca-e-vista	fora do limite
+olhos-cansados-no-teste	trabalho
+comecar-pelo-outro-olho	trabalho
+celular-antigo	trabalho
+tela-rachada	trabalho
+pouca-bateria	trabalho
+celular-caiu	trabalho
+nao-gosta-de-oculos	sentimento
+quando-usar-os-oculos	trabalho
+so-conversar	ordem geral
+cansado-de-ser-tratado-como-velho	sentimento
+escreve-de-fora-de-casa	cumprimento
+treinar-atendimento	trabalho
+explicar-o-teste-a-crianca	trabalho
+cliente-passa-mal	trabalho
+limites-do-robo	sobre o robo
+tratar-de-senhor	jeito de responder
