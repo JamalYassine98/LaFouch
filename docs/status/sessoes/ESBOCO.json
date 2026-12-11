@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o segundo ouvido: as fichas das matérias (uma por matéria) e a 1ª sessão curta — só o ouvido (dono 11/12)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/fichas"
+ ],
  "ultimas": [
   {
    "t": 1796988192.1731522,
@@ -44,15 +46,15 @@
    "r": "parte 1 da escada nova REVERTIDA a pedido do dono: código e provas iguais ao de antes (diferença vazia; 68 provas iguais à linha de base); o refazer será elaborado com ele"
   }
  ],
- "leu": 1796988179.734363,
+ "leu": 1796989388.8264976,
  "bateria": {
-  "C": 697096,
+  "C": 711569,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 8.2,
-  "passos": 424,
+  "N": 8.0,
+  "passos": 457,
   "renascer": true,
-  "em": 1796988192.2102153
+  "em": 1796989389.8760602
  }
 }
