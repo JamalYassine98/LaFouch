@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: o ESTUDO no novo molde da memória + o super estudo (dono 11/12 13:37); as falas de 13:05–13:38 guardadas | work/esbocos/stella-estudo/ESBOCO.md, work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/stella/memoria/planos/argus.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

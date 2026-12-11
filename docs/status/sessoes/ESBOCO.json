@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o ESTUDO no novo molde da memória + o super estudo (dono 11/12 13:37); as falas de 13:05–13:38 guardadas",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797005294.7315664,
@@ -44,7 +48,7 @@
    "r": "o segundo ouvido usa a regra única de quem foi chamado (central/quem.py); saiu a cópia de dentro dele"
   }
  ],
- "leu": 1797005169.3813374,
+ "leu": 1797007132.962034,
  "bateria": {
   "C": 289930,
   "B": 131652,
