@@ -18,4 +18,7 @@ Com o acervo que já está no PC: dada a impressão de UMA pessoa (poucos segund
 ouvido nunca ouviu? Medir o limite de segundos de fala para acertar e o ponto da "dúvida". Só números; nenhum áudio guardado.
 
 ## MEDIDAS
-(nenhuma desta frente ainda)
+- 11/12 · PASSO 1 NA FILA (ainda sem número): `identidade_passo1.py` melhorado (v2: gente do livro do Common Voice, 300 pessoas por língua,
+  cadastro de 1·2·3·5·8·15 s, prova = frase curta inteira e cortada em 2 s, cortes na metade A e prova na B, 1º lugar entre 20 e 100 outras).
+  Pedido `estuda-identidade-c1-1211` (commit dc268bef9) na caixa do plantão; ao conferir, o resultado ainda não existia
+  (`resultados/estuda-identidade-c1-1211.log`). Quando sair: copiar aqui o menor T com erro ≤ 1% e o ponto da dúvida.
