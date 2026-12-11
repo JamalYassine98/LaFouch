@@ -7,6 +7,8 @@ Uma régua só, a mesma no PC do dono e na nuvem. Dois ouvidos (IA) e um veredit
 Uso:  python porta.py pedido.json pasta_saida
   pedido = {"audios": [{"arquivo": "x.wav", "texto": "Conferido. Selo dado.", "esperado": "kõfeˈɾidu ˈselu ˈdadu", "lingua": "pt"}]}
   (arquivo relativo = relativo à pasta do pedido)
+  {"arquivo": "x.wav", "entender": true} = a fala de uma PESSOA: a mesma régua responde a outra pergunta (regua/confere.py entende:
+  idioma, palavras, sotaque, entonação, sentimento — o que ainda não se aprendeu sai só medido, escrito "ainda não aprendeu").
 DIVISÕES (desenho aprovado 03/12 22:30): a porta SÓ despacha; a régua mora em regua/confere.py (lugares.py diz onde fica cada coisa).
 Sai: pasta_saida/resultado.json  ·  selo = todas as falas passaram em tudo."""
 import os, sys, json, time
@@ -45,7 +47,7 @@ def roda(pedido, saida):
     os.makedirs(saida, exist_ok=True); t = time.time()
     R = lugares.regua(); res = {'setor': 'voz', 'faixa': R.FAIXA, 'espelho': R.ESP['fonte'], 'falas': []}
     for it in p['audios']:
-        try: res['falas'].append(R.confere(it, base))
+        try: res['falas'].append(R.entende(it, base) if it.get('entender') else R.confere(it, base))   # a mesma régua, a outra pergunta: entender GENTE
         except Exception as e: res['falas'].append({'arquivo': it.get('arquivo'), 'ok': False, 'problemas': ['não ouviu: %s: %s' % (type(e).__name__, e)]})
     res['selo'] = bool(res['falas']) and all(f['ok'] for f in res['falas'])
     res['estado'] = 'SELO DADO' if res['selo'] else 'SEM SELO'

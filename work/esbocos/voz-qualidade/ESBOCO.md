@@ -460,6 +460,22 @@ TRÊS PONTOS PARA O DONO DECIDIR:
     de fora é preciso acervo (custo e termos a conferir).
 ORDEM PROPOSTA: a língua desde a 1ª frase → reconhecer a voz do dono → chamado × citação → sotaques e ruído.
 
+#### FEITO 11/12 (tarde) NO RAMO esboco/ouvido-entende — só compilado; o dono: "não rode na placa nem teste, vou te dar instruções depois"
+A proposta dele (11/12 10:45): "já existe uma régua que separa de certa forma os sotaques… Podemos reutilizar essa mesma régua para ele
+justamente entender o que escuta, e nisso seriam: idioma, sotaque, entonação, sentimento"; o resultado esperado: "o robô escuta o cliente,
+se faz uma pergunta, se está bravo, feliz, e gera uma voz de acordo com essas variáveis, e nela também influi o pensamento do robô"
+("de acordo" = o jeito que serve ao cliente: bravo → calmo e firme, nunca bravo igual; o sotaque da resposta é sempre o neutro). A ordem
+dele: aprimorar a ferramenta atual → os estudos para ela aprender → deixar eficiente e rápida.
+O QUE ENTROU (passo 1, só o ouvido): `regua/confere.py entende(item, base)` — a mesma entrada da régua (os `audios` do pedido), o item com
+`"entender": true`. Usa só peças que existiam: a língua (sons.lingua_da_fala, com a folga → "dúvida" abaixo de 1,0), o ouvir completo
+(sons.ouvir), as marcas do sotaque (português: confere.marcas sobre o que o texto ouvido pede no neutro; espanhol: a conta do "sh",
+verdade/sotaque.conta_sh), a melodia (espelho_fala.melodia) e o jeito (ritmo.medir + o tamanho da melodia). Julgado hoje: só o idioma. Qual
+sotaque, se é pergunta e o sentimento saem MEDIDOS e escritos "ainda não aprendeu" — é o que os estudos vão ensinar.
+Três contas passaram a morar num lugar só, sem mudar o que fazem: a língua de uma fala (sons.lingua_da_fala; lingua_ouvida usa ela), a
+conta do "sh" (sotaque.conta_sh; a separação do Paraguai usa ela) e os sons esperados de um texto (confere.esperado_do_texto). sons.medir
+aceita o que já foi ouvido (não ouve duas vezes). NÃO entrou: o ouvir na placa (espera a palavra do dono), o "para quem é" (é da conversa),
+o pensamento dizer o jeito da resposta e os jeitos de cada robô no estúdio. NADA rodou: nem na placa, nem em simulação — só compila.
+
 #### COMO O ORIGINAL PASSA A ENTENDER GENTE — as mesmas peças, a outra pergunta (o app enviar o áudio de cada frase: dono 11/12 "Sim")
 A régua (work/stella/ferramentas/voz/regua) é uma fila de OUVIDOS PEQUENOS, cada um mede UMA coisa com nota mínima, e no fim sai um
 resultado só. Para julgar a voz gerada a pergunta é "esta voz está boa?"; para entender gente, as MESMAS peças respondem "o que esta pessoa

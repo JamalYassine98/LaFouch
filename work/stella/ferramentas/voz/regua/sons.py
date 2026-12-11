@@ -79,11 +79,17 @@ def lingua_das_feicoes(modelo, feicoes):
     return max(nota, key=nota.get), abs(nota["pt"] - nota["es"])
 
 
+def lingua_da_fala(y):
+    """(a língua em que a fala SOOU, a folga entre as duas) do som já carregado a 16 kHz — para quem precisa também da folga: abaixo
+    de um ponto a resposta certa é "dúvida" (confere.entende)."""
+    p = ouvidos()["asr"]
+    return lingua_das_feicoes(p.model, p.feature_extractor(y, sampling_rate=16000, return_tensors="pt").input_features)
+
+
 def lingua_ouvida(wav):
     """em que língua a fala gerada SOOU, para o estúdio conferir (medido: 120/120 nos professores, 10/12; 27/27 nas falas do Argus,
     11/12 — o espanhol lido como português soa português)."""
-    p = ouvidos()["asr"]; y, _ = librosa.load(wav, sr=16000)
-    return lingua_das_feicoes(p.model, p.feature_extractor(y, sampling_rate=16000, return_tensors="pt").input_features)[0]
+    return lingua_da_fala(librosa.load(wav, sr=16000)[0])[0]
 
 
 def ouvir(wav, lingua="pt"):
@@ -122,8 +128,9 @@ def forca_vogal(y, ini, fim):
     return rms, f0, fim - ini
 
 
-def medir(wav, esperado, lingua="pt", texto=None):
-    y, palavras, seq = ouvir(wav, lingua)
+def medir(wav, esperado, lingua="pt", texto=None, ouvido=None):
+    """ouvido = o que ouvir() já devolveu para ESTA fala (quem já ouviu não ouve de novo); sem ele, ouve aqui, como sempre."""
+    y, palavras, seq = ouvido or ouvir(wav, lingua)
     import regua_forte  # mesma pasta
     fortes2 = regua_forte.medir(y, 16000, _cache["ts"], texto or palavras, esperado)
     ouv = [s for s, _, _ in seq]

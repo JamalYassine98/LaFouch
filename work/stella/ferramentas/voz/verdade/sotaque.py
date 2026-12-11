@@ -36,6 +36,11 @@ def ouvidos_fon(y):
     return out
 
 
+def conta_sh(frase, s):
+    """(quantos "ll"/"y" antes de vogal a frase tem, quantos [ʃ]/[ʒ] o ouvido fonético ouviu) — o "ch" = [tʃ] não conta."""
+    return len(LLY.findall(frase)), sum(1 for i, c in enumerate(s) if c in ('ʃ', 'ʒ') and not (i and s[i - 1] == 't'))
+
+
 def roda(pedido, saida, base='.'):
     import sons, librosa
     d = pedido['sotaque']; os.makedirs(saida, exist_ok=True); t = time.time()
@@ -50,8 +55,7 @@ def roda(pedido, saida, base='.'):
             try: s = ouvidos_fon(librosa.load(os.path.join(pasta, 'clips', r['path']), sr=16000)[0])
             except Exception as e:
                 amostras.append({'arquivo': r['path'], 'erro': str(e)[:80]}); continue
-            n_sh = sum(1 for i, c in enumerate(s) if c in ('ʃ', 'ʒ') and not (i and s[i - 1] == 't'))
-            n_esp = len(LLY.findall(r['sentence']))
+            n_esp, n_sh = conta_sh(r['sentence'], s)
             esp += n_esp; sh += min(n_sh, n_esp)
             amostras.append({'arquivo': r['path'], 'frase': r['sentence'], 'll_y': n_esp, 'sh': n_sh})
         if esp: out.append({'pessoa': cid[:10], 'id': cid, 'falas': len(L), 'idade': L[0]['age'], 'parte_sh': round(sh / esp, 2), 'll_y': esp, 'amostras': amostras})

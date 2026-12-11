@@ -20,3 +20,6 @@ A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); que
 - Falta: a régua na nuvem (imagem do stella-argus com Whisper e wav2vec2) — junto com a Fase B.
 - O ESTÚDIO (10/12): pedido {"fala": {"frase", "lingua", "robo"}} → UMA fala pronta na voz nova do robô (`geracao/fala.py`: o Chatterbox no jeito de
   robos/<robô>/voz/<robô>-novo.wav → corta a sobra depois da última palavra → a régua confere as palavras → fala.wav). A voz antiga (argus.wav) não foi apagada.
+- ENTENDER GENTE (11/12): a MESMA régua, a outra pergunta — `regua/confere.py entende`. No pedido da régua, o áudio com `"entender": true`
+  (a fala de uma pessoa, sem texto) volta com o idioma (ou "dúvida"), as palavras, as marcas do sotaque, a melodia e o jeito de falar. O que
+  a escola ainda não ensinou (qual sotaque, se é pergunta, o sentimento) sai só medido, escrito "ainda não aprendeu". Só compilado: nunca rodou.

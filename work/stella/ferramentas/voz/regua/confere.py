@@ -76,6 +76,12 @@ def marcas(rel):
     return out
 
 
+def esperado_do_texto(texto, lingua):
+    """os sons que o texto pede no sotaque NEUTRO da língua, pelo mesmo caminho da geração (fonemas.py: dicionário + eSpeak)."""
+    import fonemas; corr = fonemas.dicionario(lingua)
+    return ' '.join(fonemas.fonemas_ipa(w, corr, lingua) for w in fonemas.palavras(texto) if w not in '.,?!;:¿¡')
+
+
 def confere(item, base):
     import librosa, sons, ritmo
     import numpy as np
@@ -83,8 +89,7 @@ def confere(item, base):
     r = {'arquivo': os.path.basename(arq), 'problemas': []}
     # 1. sons — o "esperado" sai do texto pelo mesmo caminho da geração (fonemas.py: dicionário + eSpeak), quando o pedido não traz
     if item.get('esperado') is None:   # só quando o pedido não traz (vazio = o pedido quis assim)
-        import fonemas; L_ = item.get('lingua', 'pt'); corr = fonemas.dicionario(L_)
-        item['esperado'] = ' '.join(fonemas.fonemas_ipa(w, corr, L_) for w in fonemas.palavras(item['texto']) if w not in '.,?!;:¿¡')
+        item['esperado'] = esperado_do_texto(item['texto'], item.get('lingua', 'pt'))
     palavras, rel = sons.medir(arq, item['esperado'], item.get('lingua', 'pt'), item.get('texto'))
     r['palavras'] = palavras; r['sons'] = rel
     r['nota_texto'] = round(texto_ok(item.get('texto', ''), palavras), 2) if item.get('texto') else None
@@ -174,5 +179,53 @@ def confere(item, base):
             import ouvido
             for w, p in ouvido.julga(arq, item['texto'], item.get('lingua', 'pt')): r['problemas'].append('robótico em "%s": o ouvido aprendido com o dono (%.2f)' % (w, p))
         except Exception as e: r['problemas'].append('ouvido aprendido não ouviu: %s' % type(e).__name__)
+    r['ok'] = not r['problemas']
+    return r
+
+
+# A MESMA RÉGUA, A OUTRA PERGUNTA — ENTENDER GENTE (dono 11/12: "já existe uma régua que separa de certa forma os sotaques… podemos
+# reutilizar essa mesma régua para ele justamente entender o que escuta, e nisso seriam: idioma, sotaque, entonação, sentimento";
+# "a ideia é aprimorarmos nossa ferramenta atual. E dali fazemos os estudos para a ferramenta aprender"). confere() pergunta "esta voz
+# gerada está boa?"; entende() pergunta, às MESMAS peças, "o que esta pessoa disse, e como?". Não há peça, modelo nem pasta nova.
+# O que já se aprendeu sai julgado, com "dúvida" quando não há certeza; o que ainda não se aprendeu sai só MEDIDO e escrito
+# "ainda não aprendeu" — nunca um chute. Quem ensina cada julgamento é a escola (work/esbocos/voz-qualidade/fichas), com o ouvido do dono.
+# O ALVO NEUTRO NÃO É TOCADO: aqui só se LÊ a verdade/ (o neutro serve de comparação); ouvir gente nunca escreve nela.
+# O áudio de uma pessoa não se guarda (dono 07/12: "sem gravações"): quem o recebe apaga depois de ouvido — a régua só mede.
+DUVIDA_LINGUA = 1.0   # a folga entre as duas línguas abaixo da qual a resposta é "dúvida" (estudo-ouvido-livro-1, 11/12, 600 pessoas:
+                      # com 1,0 acerta 99,5% do que responde e fica em dúvida em 2,8% das frases)
+NAO_APRENDEU = 'ainda não aprendeu'
+
+
+def entende(item, base):
+    """item = {"arquivo": "x.wav", "entender": true} → {'entendeu': {lingua, lingua_certeza, lingua_folga, texto, sotaque, entonacao, sentimento}}."""
+    import librosa, sons, ritmo, espelho_fala
+    arq = item['arquivo'] if os.path.isabs(item['arquivo']) else os.path.join(base, item['arquivo'])
+    r = {'arquivo': os.path.basename(arq), 'problemas': []}; e = r['entendeu'] = {}
+    y, _ = librosa.load(arq, sr=ritmo.SR)
+    # 1. IDIOMA — pelo que SOOU, sem ninguém dizer (a mesma conta que confere a língua da fala gerada)
+    lg, folga = sons.lingua_da_fala(y)
+    e['lingua'] = lg; e['lingua_folga'] = round(folga, 1); e['lingua_certeza'] = 'certa' if folga >= DUVIDA_LINGUA else 'dúvida'
+    # 2. AS PALAVRAS — o ouvir completo da régua (palavras, a hora de cada uma e os sons), na língua que soou
+    ouvido = sons.ouvir(arq, lg); texto = ouvido[1]; e['texto'] = texto
+    if not _norm(texto): r['problemas'].append('não ouviu palavras')
+    # 3. SOTAQUE — o mesmo saber, usado ao contrário: o que o texto pede no NEUTRO × o que a pessoa disse. Saem as MARCAS medidas
+    # (português: as do brasileiro neutro, marcas(); espanhol: o "sh" do rio da Prata no "ll"/"y", verdade/sotaque.py). Dizer QUAL
+    # sotaque é ainda não se aprendeu (matéria A da escola).
+    st = e['sotaque'] = {'qual': NAO_APRENDEU}
+    try:
+        if _norm(texto) and lg == 'pt':
+            st['marcas'] = marcas(sons.medir(arq, esperado_do_texto(texto, lg), lg, texto, ouvido=ouvido)[1])
+        elif _norm(texto) and lg == 'es':
+            import sotaque
+            if not sotaque.SH_TEXTO.search(texto): st['ll_y'], st['sh'] = sotaque.conta_sh(texto, [c for c, _, _ in ouvido[2]])
+    except Exception as x: st['marcas_nao_medidas'] = '%s: %s' % (type(x).__name__, str(x)[:100])
+    # 4. ENTONAÇÃO — a medida de melodia da régua (quanto sobe no fim, quanto cai, o tamanho). Julgar "é pergunta?" numa PESSOA ainda
+    # não se aprendeu: nos paraguaios reais a pergunta e a afirmação quase se igualam no fim (matéria B).
+    m = espelho_fala.melodia(y)
+    e['entonacao'] = {'tipo': NAO_APRENDEU, 'melodia': m or 'não deu para medir'}
+    # 5. SENTIMENTO — o espelho da matéria 7 (o jeito de falar): as mesmas medidas, ouvidas na PESSOA — a velocidade, as pausas e o
+    # tamanho da melodia. Dizer COMO a pessoa está (com pressa · irritada · insegura · contente · calma) ainda não se aprendeu.
+    d = ritmo.medir(y)
+    e['sentimento'] = {'qual': NAO_APRENDEU, 'jeito': {'silabas_por_s': round(d['sil_s'], 2), 'pausas_ms': d['pausas'], 'melodia_tamanho_st': (m or {}).get('faixa_st')} if d else 'fala curta demais para medir'}
     r['ok'] = not r['problemas']
     return r
