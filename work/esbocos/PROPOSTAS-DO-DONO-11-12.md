@@ -1007,3 +1007,35 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 272 · 19:15 · Contexto: a sessão disse que faltava decidir o que fazer com a interpretação não confirmada.
 > ta mas sou eu quem decide se essa interpretação esta correta, e é decidido com o argus antes da implementação
 
+## Parte 16 · o novo Argus: estudar o de hoje e implementar (19:18–19:41)
+
+273 · 19:18
+> comparando com o gasto que temos agora, quanto isso vai me economizar de verdade?
+
+274 · 19:21
+> Mas com a memória vazia agora economiza algo?
+
+275 · 19:23
+> Muito bem vamos fazer logo, agora que temos a estratégia para implementação, quero que aplique isso - Argus com 8 sessões e os olhos como ferramenta, e melhore o sistema de fénix que atualmente não funciona corretamente. Antes diga o que foi planejado
+
+276 · 19:27 · Contexto: a sessão disse o que foi planejado (quatro partes) e pediu para começar pelo Fênix.
+> Antes preciso que analize algumas coisas extras:
+> As versões PC e nuvem da stella e como funcionaria as ferramentas do Argus.
+> E as ferramentas que o Argus já possui, além das ferramentas da Stella que serviriam para o Argus atual. Sem duplicados
+
+277 · 19:29
+> Lembra de tudo que propomos para o Argus?
+
+278 · 19:31 · Contexto: a sessão listou tudo o que estava na memória dos planos.
+> Me refiro a somente o Argus 8 sessões, os 8 olhos como ferramentas e como as sessões renasceriam de forma eficiente. Se você notou temos que analizar justamente o Argus ATUAL como ele é construido agora, e ver como implementar os ajustes, sem duplicados, e se tiver como, o que fica imprestável, é removido. Por isso quero analize. E Também você tem que saber o que todas as ferramentas do Argus atual fazem
+
+279 · 19:36
+> E a ferramenta de conferencia completa e conferência inteligente do Argus? E vocês sessões que utilizam os olhos do Argus para entrar na mesa?
+
+280 · 19:41
+> Excelente e o ultimo detalhe - existe um mapa atualmente quero que estude esse mapa, por que acho que ficou obsoleto (posso estar errado).
+>
+> E vai ter que fazer o mapa dos planos e o como fazer, alem de dar as interpretações exatas para cada vez que uma sessão precisa ler, e a bateria nova (o que diz que o momento de renascer chegou e o Argus faz ativa o sistema fenix).
+>
+> Considerando todos estes pontos: pode implementar tudo - quero ver o novo Argus para os testes, NÃO faça conferências ou simulações, ao terminar eu irei abrir a mesa, e iremos testar juntos
+

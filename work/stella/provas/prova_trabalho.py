@@ -81,9 +81,9 @@ json.dump(d, open(os.path.join(RAIZ, T.PASTA, 'site-1208-100200.json'), 'w')); g
 f = olha(); r = T.resultado(RAIZ, T.valida(d))
 caso('o dono mandou parar: o olho para e o ramo diz "parado"', ('site-1208-100200', 'parado') in f and r and r['estado'] == 'parado', (f, r))
 # 4 · o órfão: ficou "rodando" de antes de o plantão religar
-pede('plantas-1208-100300', papel='PLANTAS', tarefa='DEMORA: fotografa'); olha(); time.sleep(0.5)
-e = T._RODANDO.pop('plantas-1208-100300'); e['proc'].kill(); e['log'].close()   # o plantão "religou": ninguém mais o acompanha
-olha(); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'plantas-1208-100300.json')))))
+pede('retratos-1208-100300', papel='RETRATOS', tarefa='DEMORA: fotografa'); olha(); time.sleep(0.5)
+e = T._RODANDO.pop('retratos-1208-100300'); e['proc'].kill(); e['log'].close()   # o plantão "religou": ninguém mais o acompanha
+olha(); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'retratos-1208-100300.json')))))
 caso('o órfão: o ramo passa a dizer "erro" e por quê (e não roda de novo)', r and r['estado'] == 'erro' and 'religou' in r.get('motivo', ''), r)
 # 5 · o pedido torto é recusado
 for bruto, n in (({'id': 'x-1', 'papel': 'ESBOCO', 'tarefa': 't', 'commit': BASE}, 'id curto'), ({'id': 'hacker-1208', 'papel': 'ROOT', 'tarefa': 't', 'commit': BASE}, 'papel'),

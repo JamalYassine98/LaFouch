@@ -1,4 +1,4 @@
-# PROVA · A BATERIA DA SESSÃO (tools/bateria.py): a conta do dono — R (renascer = o que custou se ligar) × E (o a mais por passo de continuar); o resumo conta como nascer de novo.
+# PROVA · A BATERIA DA SESSÃO (tools/bateria.py): a conta do dono — R (renascer = o que custou se ligar) × G (o que já gastou a mais relendo o que cresceu); a pausa; o resumo conta como nascer de novo.
 import os, sys, json, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/tools'); import bateria as B
@@ -8,7 +8,12 @@ def caso(n, c, d=''):
 m = B.mede([100000, 150000, 200000, 210000], ligou=2)
 caso('acabou de se ligar (200k) e está em 210k: renascer custa mais que continuar → seguir (o dono 08/12: "a gente acabou de começar?")', m['P'] == 200000 and not m['renascer'] and m['N'] > 100, m)
 m = B.mede([100000, 150000, 200000] + [200000 + 20000 * k for k in range(1, 16)], ligou=2)
-caso('ligada em 200k, cresceu até 500k: os 30k a mais por passo pagam o renascer (~210k) em ~7 passos → renascer', m['renascer'] and 5 < m['N'] < 10, m)
+caso('ligada em 200k, cresceu até 500k: o que gastou relendo o que cresceu (120k) ainda não pagou o nascer (412k) → seguir (11/12: o ponto certo)', not m['renascer'] and m['G'] < m['R'], m)
+m = B.mede([100000, 150000, 200000] + [200000 + 20000 * k for k in range(1, 31)], ligou=2)
+caso('a mesma, até 800k: já gastou relendo o que cresceu mais do que custa nascer → renascer, com o motivo', m['renascer'] and m['G'] >= m['R'] and 'cresceu' in m['motivo'], m)
+m = B.mede([100000, 150000, 200000, 300000], ligou=2, parada=7200)
+caso('parada 2 h com 300k: acordar (tudo pelo preço cheio) custa mais que nascer → renascer; sem a pausa, seguir', m['renascer'] and 'parada' in m['motivo'] and not B.mede([100000, 150000, 200000, 300000], ligou=2)['renascer'], m)
+caso('sem o registro da conversa: só a pausa fala (2 h → renascer; 10 min → nada a dizer)', B.sem_medida(1000, agora=1000 + 7200)['renascer'] and B.sem_medida(1000, agora=1600) is None)
 m = B.mede([300000, 80000, 90000, 100000])
 caso('o resumo (queda de mais da metade) é o nascer de novo: B = 80k', m['B'] == 80000 and not m['renascer'], m)
 caso('conversa que ainda não cresceu: leve, seguir', 'leve' in B.linha(B.mede([50000])))

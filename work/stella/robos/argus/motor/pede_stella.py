@@ -116,8 +116,8 @@ def _andamento(mensagem=''):
         except Exception: continue
         ult = (s.get('ultimas') or [{}])[0].get('r', '')
         b = s.get('bateria') or {}   # a bateria dos olhos: a conversa pesada (medida há menos de 3 h) = renascer no próximo intervalo
-        cansada = (' (CONVERSA PESADA: relê %dk por passo, renascer se paga em %s passos — precisa renascer; o dono diz "fênix" no chat dela)'
-                   % (b.get('C', 0) // 1000, b.get('N')) if b.get('renascer') and time.time() - b.get('em', 0) < 3 * 3600 else '')
+        cansada = (' (CONVERSA PESADA: %s — precisa renascer; o dono diz "fênix" no chat dela)'
+                   % (b.get('motivo') or 'relê %dk por passo' % (b.get('C', 0) // 1000)) if b.get('renascer') and time.time() - b.get('em', 0) < 3 * 3600 else '')
         if s.get('agora') or ult: out.append('%s: %s%s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora'][:90]) if s.get('agora') else ('terminou: ' + ult[:90]), cansada))
     return ' · '.join(out)[:700]
 

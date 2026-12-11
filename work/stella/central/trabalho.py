@@ -11,7 +11,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o olho–PC nunca escreve no main. Um pedido por papel; no máximo MAX_JUNTOS ao mesmo tempo; TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess
 
-PAPEIS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'PLANTAS', 'IDEIAS', 'AJUDANTE')
+PAPEIS = casa.OLHOS + ('AJUDANTE',)   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como olho–PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 2, 60 * 60
@@ -146,7 +146,7 @@ def valida(p):
 # O PEDIDO QUE VEM DO CHAT DO APP (o chat único, aprovado 08/12: "APP, …" com a mesa fechada): a ponte do PC recebe a conversa e põe o
 # pedido AQUI, na pasta local (sem passar pelo main); o resto é o mesmo caminho (o olho–PC, o ramo pc/<papel>/<id>, o resultado no ramo).
 LOCAIS = os.path.join(SESSOES, 'pedidos')
-CHAMADA = {'esboco': 'ESBOCO', 'app': 'APP', 'site': 'SITE', 'nuvem': 'NUVEM', 'pc': 'PC', 'plantas': 'PLANTAS', 'ideias': 'IDEIAS', 'ajudante': 'AJUDANTE'}
+CHAMADA = {p.lower(): p for p in PAPEIS}   # o nome dito no chat → o papel (a mesma lista)
 _SEP = re.compile(r'\s*(?:,|\be\b|\by\b|&|/)\s*')
 
 
@@ -212,7 +212,9 @@ def instrucao(p):
     return ('Você é o olho %s–PC do Argus (parte da Stella): o músculo da sessão %s, que mora na nuvem e conversa com o dono. Ela te '
             'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto; e, se existir, '
             'work/esbocos/FENIX-%s.md — a memória viva da SUA sessão (quem você é, o cargo que o dono deu, o feito e o aberto): você e ela '
-            'são a MESMA sessão (dono 08/12), só o lugar muda.\n\nO TRABALHO:\n%s\n\n'
+            'são a MESMA sessão (dono 08/12), só o lugar muda. O que o dono decidiu, assunto por assunto (a interpretação curta e o endereço do '
+            'como fazer; "A CONFIRMAR" não é decisão): python3 work/stella/memoria/planos.py cartao — leia o assunto do seu trabalho; as '
+            'palavras exatas dele: planos.py falas "<assunto>".\n\nO TRABALHO:\n%s\n\n'
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você É a '
             'sessão: faça o trabalho inteiro do papel, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'

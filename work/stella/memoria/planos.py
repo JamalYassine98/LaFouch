@@ -17,12 +17,19 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   - [estado] tipo (quando · origem[ · toca: a, b]) “as palavras do dono” · fonte: <arquivo e fala>
 # Quando os planos passarem a nascer no app (dono 11/12 12:59: "o Argus teria 8 sessões… então os planos ficariam no app"), quem grava
 # é a Stella, por esta mesma porta; o caminho dela até aqui (a nuvem) ainda não existe.
-# Uso (sessões):  python3 work/stella/memoria/planos.py busca "voz pendentes"      ·  lista [ofício] [estado]
+# Uso (sessões):  python3 work/stella/memoria/planos.py busca "voz pendentes"  ·  lista [ofício] [estado]  ·  mapa [ofício]  ·
+#                 cartao [ofício] ["assunto"]  (o que a sessão lê ao nascer)  ·  falas "assunto"  (as palavras exatas do dono)
 import os, re
 PASTA = casa.memoria('planos')
 OFICIOS = casa.oficios()   # os seis robôs e 'todos': a lista é a da casa, uma só
 ESTADOS = ('ideia', 'elaborada', 'esboço', 'aprovada', 'implementada', 'publicada', 'decidida', 'vale', 'espera', 'recusada', 'superada')
-TIPOS = ('proposta', 'correção', 'decisão', 'princípio')
+TIPOS = ('proposta', 'correção', 'decisão', 'princípio', 'interpretação', 'como-fazer')
+# As quatro primeiras são AS PALAVRAS DO DONO. As duas últimas (dono 11/12 18:34 e 19:15–19:41) são o que a sessão lê ao nascer, no lugar
+# da conversa inteira:  interpretação = o que foi entendido do assunto, curto — [vale] = o dono confirmou · [espera] = A CONFIRMAR com ele
+# ("sou eu quem decide se essa interpretação esta correta, e é decidido com o argus antes da implementação");
+# como-fazer = o ENDEREÇO do esboço com o "como fazer" (regra 11), nunca a cópia dele. As falas exatas ficam por trás, na fonte.
+DO_DONO = TIPOS[:4]
+FECHADO = ('implementada', 'publicada', 'recusada', 'superada')
 LINHA = re.compile(r'^- \[(?P<estado>[^\]]+)\] (?P<tipo>\S+) \((?P<quando>[^·)]*)(?: · (?P<origem>[^·)]*))?(?: · toca: (?P<toca>[^)]*))?\) “(?P<texto>.*)”(?: · fonte: (?P<fonte>.*))?$')
 
 
@@ -87,6 +94,38 @@ def muda(oficio, assunto, trecho, estado):
     L[achadas[0]] = re.sub(r'^- \[[^\]]+\]', '- [%s]' % estado, L[achadas[0]]); _grava(oficio, L); return L[achadas[0]]
 
 
+def mapa(oficio=None):
+    """O MAPA DOS PLANOS: um por assunto — as falas do dono, o estado, se já tem interpretação (confirmada ou a confirmar) e o como fazer."""
+    out = {}
+    for d in lista(oficio):
+        m = out.setdefault((d['oficio'], d['assunto']), {'oficio': d['oficio'], 'assunto': d['assunto'], 'falas': 0, 'estados': {}, 'aberto': False,
+                                                         'confirmada': 0, 'a_confirmar': 0, 'como_fazer': 0, 'de': d['quando'], 'ate': d['quando']})
+        if d['tipo'] == 'interpretação': m['confirmada' if d['estado'] == 'vale' else 'a_confirmar'] += 1
+        elif d['tipo'] == 'como-fazer': m['como_fazer'] += 1
+        else:
+            m['falas'] += 1; m['estados'][d['estado']] = m['estados'].get(d['estado'], 0) + 1; m['ate'] = d['quando']
+            if d['estado'] not in FECHADO: m['aberto'] = True
+    return list(out.values())
+
+
+def cartao(oficio=None, assunto=None):
+    """O QUE A SESSÃO LÊ AO NASCER (no lugar da conversa): por assunto ABERTO, a interpretação e o endereço do como fazer; o que ainda
+    não tem interpretação aparece como falta — ali a sessão lê as falas exatas (planos.py falas "assunto"), nunca adivinha."""
+    L = []
+    for m in mapa(oficio):
+        if not m['aberto'] or (assunto and m['assunto'] != assunto): continue
+        L.append('## %s · %s (%d falas do dono, %s → %s)' % (m['oficio'], m['assunto'], m['falas'], m['de'], m['ate']))
+        for d in lista(m['oficio'], assunto=m['assunto']):
+            if d['tipo'] == 'interpretação':
+                L.append('- %s: %s%s' % ('ENTENDIDO (o dono confirmou)' if d['estado'] == 'vale' else 'A CONFIRMAR COM O DONO (não é decisão)', d['texto'],
+                                         (' · ' + d['fonte']) if d['fonte'] else ''))
+            elif d['tipo'] == 'como-fazer': L.append('- COMO FAZER: %s' % d['texto'])
+        if not m['confirmada'] and not m['a_confirmar']: L.append('- SEM INTERPRETAÇÃO GUARDADA: leia as falas exatas — planos.py falas "%s"' % m['assunto'])
+        if not m['como_fazer']: L.append('- sem como fazer guardado')
+        L.append('')
+    return '\n'.join(L)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['busca'] and len(a) > 1:
@@ -95,4 +134,15 @@ if __name__ == '__main__':
     elif a[:1] == ['lista']:
         of = next((x for x in a[1:] if x in OFICIOS), None); es = next((x for x in a[1:] if x in ESTADOS), None)
         for d in lista(of, es): print('%s · %s · [%s] %s (%s) “%s”' % (d['oficio'], d['assunto'], d['estado'], d['tipo'], d['quando'], d['texto'][:160]))
-    else: print('uso: planos.py busca "palavras"  ·  planos.py lista [ofício] [estado]')
+    elif a[:1] == ['mapa']:
+        for m in mapa(next((x for x in a[1:] if x in OFICIOS), None)):
+            print('%s · %s — %d falas (%s) · %s · interpretação: %s · como fazer: %s' % (
+                m['oficio'], m['assunto'], m['falas'], ', '.join('%d %s' % (n, e) for e, n in m['estados'].items()), 'ABERTO' if m['aberto'] else 'fechado',
+                ('%d confirmada(s)' % m['confirmada'] if m['confirmada'] else '') + (' %d a confirmar' % m['a_confirmar'] if m['a_confirmar'] else '') or 'FALTA',
+                'tem' if m['como_fazer'] else 'FALTA'))
+    elif a[:1] == ['cartao']:
+        print(cartao(next((x for x in a[1:] if x in OFICIOS), None), next((x for x in a[1:] if x not in OFICIOS), None)))
+    elif a[:1] == ['falas'] and len(a) > 1:
+        for d in lista(assunto=a[1]):
+            if d['tipo'] in DO_DONO: print('[%s] %s (%s) “%s”%s\n' % (d['estado'], d['tipo'], d['quando'], d['texto'], (' · ' + d['fonte']) if d['fonte'] else ''))
+    else: print('uso: planos.py busca "palavras"  ·  lista [ofício] [estado]  ·  mapa [ofício]  ·  cartao [ofício] ["assunto"]  ·  falas "assunto"')

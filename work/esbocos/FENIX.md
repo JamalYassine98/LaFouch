@@ -2,17 +2,26 @@
 Por quê: cada resposta relê a conversa INTEIRA; depois de um dia, cada resposta custa muito (o gasto de tokens que o dono viu).
 A fênix é a MESMA sessão (o mesmo nome, a mesma chave da mesa, o mesmo papel) numa conversa nova e leve.
 
-## Quando
-Quando a conversa ficar longa (muitas horas de trabalho, respostas lentas, o resumo automático já entrou) — ou quando o dono pedir
-"fênix". Nunca no meio de um passo: termine o que está fazendo, publique, e então renasça.
+## Quando (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix")
+Quem diz a hora é a BATERIA (`tools/bateria.py`, mostrada pelo `status.py comeco` e `fim`): quando o que a conversa já gastou relendo
+o que cresceu iguala o custo de nascer, ou depois de mais de 1 h parada — ou quando o dono pedir "fênix". Nunca no meio de um passo:
+termine o que está fazendo, publique, avise o dono numa linha ("a bateria mandou renascer: <motivo>") e então renasça.
+Onde a bateria não consegue medir (a sessão da nuvem sem o registro da conversa), ela diz isso e só a pausa fala.
 
 ## Como (cada sessão, sozinha)
-1. **O renascer:** escreva `work/esbocos/FENIX-<SESSÃO>.md` (substitui o anterior) — quem você é e o papel; como usar a mesa
-   (o código da mesa aberta NÃO vai: a nova entra pela chave); o que foi feito (com os commits); o que está ABERTO, em ordem, com o
-   que o dono ainda não respondeu; onde fica cada coisa. Nada de chave, senha ou código de mesa. Commit + push.
+0. **Guardar NA HORA, não no fim (dono 11/12 18:22):** cada fala do dono vai com as palavras exatas para o arquivo das falas do dia e
+   para a memória dos planos (`work/stella/memoria/planos.py`: guarda) quando acontece — a Stella aprende e nada se perde. A
+   interpretação do assunto (curta) entra como `interpretação` [espera] e só vira [vale] quando o dono confirma (11/12 19:15: "sou eu
+   quem decide se essa interpretação esta correta"); o "como fazer" entra como o ENDEREÇO do esboço (`como-fazer`).
+1. **O renascer:** o cartão NÃO é mais um resumo escrito à mão na hora do peso (a sessão de 11/12 errou por trabalhar a partir dele).
+   `work/esbocos/FENIX-<SESSÃO>.md` fica CURTO e fixo — quem você é e o papel; como o dono quer que se trabalhe; como usar a mesa (o
+   código da mesa aberta NÃO vai: a nova entra pela chave). O feito e o ABERTO saem da memória: `python3 work/stella/memoria/planos.py
+   cartao` (por assunto: a interpretação — confirmada ou "A CONFIRMAR" — e o endereço do como fazer) e `planos.py mapa` (o que falta).
+   Antes de sair, confira que nada desta conversa ficou só nela (as falas, as decisões, o que o dono ainda não respondeu → planos, como
+   `espera`). Nada de chave, senha ou código de mesa. Commit + push.
 2. **Nascer:** crie uma tarefa agendada de UMA vez (create_trigger com run_once_at = daqui a 1–2 min; nome "Fênix — <SESSÃO>")
    cujo texto é:
-   `Você é a sessão <SESSÃO> do LaFouch, renascida (fênix). Leia work/esbocos/FENIX-<SESSÃO>.md inteiro e o CLAUDE.md, faça os passos
+   `Você é a sessão <SESSÃO> do LaFouch, renascida (fênix). Leia o CLAUDE.md, work/esbocos/FENIX-<SESSÃO>.md e rode `python3 work/stella/memoria/planos.py cartao` (leia o assunto do trabalho que continua; as palavras exatas: `planos.py falas "<assunto>"`), faça os passos
    de "Para a <SESSÃO> nova se ligar" e continue de onde a anterior parou.`
 3. **Avise na mesa:** "<SESSÃO>: renascendo — a nova chega em 2 minutos."
 4. **A nova, ao nascer:** git pull; `status.py ler <SESSÃO>`; cria o SEU "Cofre da Mesa — <SESSÃO>" com a mesma chave do Cofre antigo

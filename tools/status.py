@@ -82,10 +82,12 @@ def grava(n,o):
   os.makedirs(os.path.join(D,'sessoes'),exist_ok=True);json.dump(o,open(os.path.join(D,'sessoes',n+'.json'),'w'),ensure_ascii=False,indent=1)
 def bateria(o):
   """A BATERIA DOS OLHOS (dono 08/12): a cada comeco/fim, o peso da conversa desta sessão (tools/bateria.py) vai no estado dela —
-  o Argus lê e diz quem deve renascer; e a própria sessão já vê o conselho no fim. Sem a conversa (PC, outro lugar) = nada muda."""
+  o Argus lê e diz quem deve renascer; e a própria sessão vê o conselho no comeco e no fim (11/12: a bateria nova ativa a Fênix).
+  Sem o registro da conversa aqui, só a pausa fala (bateria.sem_medida)."""
   try:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import bateria as B
-    a=B.conversa();m=B.mede(*B.leitura(a)) if a else None
+    a=B.conversa()
+    m=B.mede(*B.leitura(a),parada=B.pausa(a)) if a else B.sem_medida(max([u.get('t',0) for u in o.get('ultimas') or []]+[0]))
     if m: o['bateria']=dict(m,em=time.time())
     return m and B.linha(m)
   except Exception: return None
@@ -150,7 +152,9 @@ def main(a):
     n,ass,arqs=a[1],a[2],a[3:];m=marcados(n)
     bate=[(x,y) for x in arqs for y in m if cruza(x,y)]
     if bate: print('PARE: já marcado por outra sessão:',', '.join('%s × %s (%s)'%(x,y,m[y]) for x,y in bate));return 2
-    o=sess(n);o['agora']=ass;o['arquivos']=arqs;bateria(o);grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado');return 0
+    o=sess(n);o['agora']=ass;o['arquivos']=arqs;b=bateria(o);grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado')
+    if b and o.get('bateria',{}).get('renascer'): print(b+' — work/esbocos/FENIX.md')
+    return 0
   if c=='fim':
     n,res=a[1],a[2];o=sess(n);r=recados(n)
     if r and o.get('leu',0)<max(os.path.getmtime(p) for p in r): print('BARRADO: há %d recado(s) para %s que ainda não foram lidos. Rode: status.py ler %s'%(len(r),n,n));return 3
