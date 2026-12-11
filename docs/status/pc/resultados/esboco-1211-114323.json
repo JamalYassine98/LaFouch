@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 08:44:23",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 82.35,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.37,
+  "cinco_horas": 0.08,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 08:46:24",
+ "minutos": 1.8,
+ "resumo": "O passo 1 está pronto, mas o estudo não terminou. Ainda não há número de português nem de espanhol, nem dúvidas ou erros.\n\n- **O que fiz:** acrescentei a fonte `livro` ao `ouvido_gente.py`, sem criar outro script. Ela sorteia 300 frases curtas (2 a 8 palavras) por língua do Common Voice, com no máximo 2 frases por pessoa, e não diz a língua ao ouvido. Imprime o acerto por língua, a folga entre as duas línguas, a tabela do ponto de \"dúvida\" e a lista dos erros. O arquivo compila; não o rodei.\n- **Commit no main:** `54ca3439`, e `f364bd27` com a ficha.\n- **Fila:** o pedido `estudo-ouvido-livro-1` (args `livro 300`) está em `D:\\Stella\\central\\pedidos`. Na única conferência, o plantão ainda não o tinha pego e não havia `resultados/estudo-ouvido-livro-1.log`. O PC pode estar desligado ou ocupado com outro estudo.\n- **Ficha:** a seção MEDIDAS da `A-lingua-e-sotaque.md` diz que o id ficou na fila.\n- **Falta:** ler o `resultados/estudo-ouvido-livro-1.log` quando sair. Só vale com ≥ 99% das respondidas, contando as \"dúvidas\" à parte.\n\nNão rodei o conjunto de provas, não mexi em mais nada e não gastei nada pago.",
+ "voltas": 25,
+ "custo_usd": 0.3917537
 }
