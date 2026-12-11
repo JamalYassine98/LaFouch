@@ -745,3 +745,7 @@ quando-publicar	trabalho
 evitar-exagero	trabalho
 responder-comentario-de-cliente	trabalho
 o-que-o-robo-faria-hoje	trabalho
+o-que-tem-para-hoje	trabalho
+reagir-a-leitura	trabalho
+parente-doente	momentos delicados
+chorando	momentos delicados
