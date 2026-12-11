@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796983379.8517392,
+   "r": "tirar fala do banco: regra de teste (o PC apaga o .mp3 do robô dele) + ponte_stella.banco_tira + pedido {setor voz, tira} no plantão; falta publicar a regra no teste e o dono permitir a escrita na pasta do PC para o pedido das falas 9 e 12"
+  },
+  {
    "t": 1796982038.2840815,
    "r": "esboço do ouvido real: o sotaque do 1º ouvido usado pelo 2º para entender — esperando o dono; nenhum código"
   },
@@ -38,21 +42,17 @@
   {
    "t": 1796958646.8793623,
    "r": "PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados"
-  },
-  {
-   "t": 1796954473.7159312,
-   "r": "cartão da Fênix e recado à ESBOCO renascida apontando para as palavras do dono sobre a escada nova (PROPOSTAS-DO-DONO, 20:11–21:18)"
   }
  ],
- "leu": 1796982207.6689126,
+ "leu": 1796983325.8034678,
  "bateria": {
-  "C": 606258,
+  "C": 652131,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 9.8,
-  "passos": 321,
+  "N": 8.9,
+  "passos": 373,
   "renascer": true,
-  "em": 1796982038.316938
+  "em": 1796983379.8873212
  }
 }
