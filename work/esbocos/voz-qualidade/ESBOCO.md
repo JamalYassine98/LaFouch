@@ -403,6 +403,40 @@ e da F "mais perto do português". A pronúncia precisa da mesma escola da enton
   as pessoas que ELE conheceu (a voz da mãe do dono que o Argus conheceu é memória do Argus; sem gravação, só o aprendido) e como ele
   responde a elas. Como pessoas diferentes: a mesma escola, cada aluno com a sua voz e os seus conhecidos.
 - 1º o ARGUS. Implementar = esboço → aprovação → a sessão de cada área (o app é da APP; a ESBOCO não mexe em src/).
+### MELHORIA DO OUVIDO REAL (10–11/12) — o mesmo desenho de cima, com o que o dono decidiu depois. ESBOÇO, esperando o dono; nada implementado.
+O que NÃO muda (07/12, acima e na lista viva): a ferramenta é da Stella, uma para os seis; de cada robô são as pessoas que ele conheceu;
+quem está falando = a voz; o que a pessoa quer = a entonação; "sem gravações" — guarda o aprendido, nunca o áudio; primeiro o Argus.
+Princípio dito em 11/12: "as ferramentas da stella são ferramentas do robô, já que o robô é uma parte da stella, o que muda é o ofício dele".
+O QUE ENTRA DE NOVO:
+1. SÃO DOIS OUVIDOS (10/12 20:00: "dois ouvidos de uma pessoa normal, gostei"). O JUIZ DA VOZ = a régua de hoje: fica no PC com o
+   gerador e não aprende com clientes. O QUE ENTENDE GENTE = o ouvido real: "tem que treinar a forma que ela ENTENDE as pessoas, e não a
+   voz que tivemos tanto trabalho de construir"; mora na nuvem e o PC acelera.
+2. A LÍNGUA DESDE A 1ª FRASE (10/12 19:55: "este limite não deve acontecer… a laulinet e a lulinet vão ser expostas constantemente a
+   pessoas que falam diferentes idiomas"). Hoje o app ouve pelo reconhecimento do celular, na língua da última resposta: "buen dia" vira
+   "bom dia". Medido 10/12 (medir/ouvido_gente.py): sem ninguém dizer a língua, língua certa 120/120; 0,21 s por frase na placa (0,58 GB);
+   6,5 s na CPU de 2 fios. Limite da medida: vozes de estúdio.
+3. SOTAQUES E MICROFONE RUIM (10/12 19:58: "espanhol da espanha, argentina, venezuela, português de nordestinos, paulistas e sulistas";
+   "se um cliente com um microfone ruim falar com a Luna, ela vai entender perfeitamente") — matéria de estudo, pelo método da escola.
+4. CHAMADO × CITAÇÃO (11/12: "eu quero poder interagir de forma livre… o Argus saber quando realmente estou chamando ele? E quando estou
+   citando o nome dele mas falando com outra pessoa?"; "eu chamo um robô e fico falando com ele, se eu chamar outro robô, aí ele troca…
+   se eu chamar vários robôs ao mesmo tempo, eles me escutam… similar ao 'acordar' de vocês"). Sai a regra do app de só enviar a frase
+   que começa com um nome. O julgamento "é comigo?" nasce de: quem fala (a voz) + o tom (a entonação) + a forma da frase + o fio da
+   conversa; a correção do dono ("não era com você") vira caso de estudo. Só o nome dito sozinho acorda o robô e não é enviado.
+O CAMINHO (novo): o celular só CAPTA → o ouvido entende e entrega {texto, língua, quem falou, para qual robô, com certeza ou "dúvida"}
+→ a Memória / a escada → a voz. O áudio é jogado fora depois de entendido.
+O QUE JÁ EXISTE PARA APROVEITAR (só estudos, nada ligado ao app): a assinatura de voz (medir/identidade_passo1.py: mesma pessoa 0,62 ×
+pessoas diferentes 0,08 — nunca usada para reconhecer o dono); a classe de entonação (acima: 80% es, 78% pt; comparar versões 80–86%).
+O MÉTODO DE ENSINO é o da escola (acima): nativos sem regra → uma pista medida → um controle → prova em quem nunca ouviu, com "dúvida" →
+o ouvido do dono por último (T5: o juiz final é ele).
+TRÊS PONTOS PARA O DONO DECIDIR:
+ a) COMO A VOZ CHEGA AO OUVIDO — hoje não há caminho: o reconhecedor do Android devolve só texto e o app não envia áudio a lugar nenhum
+    (a única regra de áudio na nuvem é a das falas dos robôs, PC → app). É preciso o app mandar o pedaço de áudio de cada frase.
+ b) ONDE RODA PRIMEIRO — no PC está medido e é grátis, mas só com o PC ligado; na nuvem não há medida, e um ouvido pronto de fora pede
+    ler termos e limites antes. Recomendação: começar no PC; PC desligado = o reconhecimento do celular de hoje (nunca fica surdo).
+ c) DE ONDE VÊM AS VOZES PARA ESTUDAR SOTAQUE — do dono e dos parentes fica só a impressão (números), nunca a gravação; para os sotaques
+    de fora é preciso acervo (custo e termos a conferir).
+ORDEM PROPOSTA: a língua desde a 1ª frase → reconhecer a voz do dono → chamado × citação → sotaques e ruído.
+
 A ESCOLA COM A CARTILHA 2 (07/12 noite; o gabarito: 245 pedaços — espanhol 184, português 61; cada língua com o seu professor):
 - ESPANHOL: 73% dos pedaços · a MESMA frase dita de 2–3 jeitos (qual é qual): 44 de 55 (80%) · o trio "Hace calor" 6 de 8 · o exercício
   do Jorge 8 de 10. PORTUGUÊS: 70% dos pedaços · a mesma frase de 2–3 jeitos: 25 de 29 (86%).
