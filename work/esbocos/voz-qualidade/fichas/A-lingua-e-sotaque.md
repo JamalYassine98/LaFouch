@@ -30,6 +30,7 @@ Como: acrescentar ao `ouvido_gente.py` a fonte "o livro do Common Voice" (como j
 ## MEDIDAS (cada sessão acrescenta aqui, com a data, o id do estudo e o número; nada se apaga)
 - 10/12 · estudo-ouvido-gente-1 · professores: língua 120/120.
 - 11/12 · estudo-ouvido-falas-1 · falas geradas do Argus: 27/27 (13 es, 14 pt); o espanhol lido como português SOA português (folga 9–11).
+- 11/12 · estudo-ouvido-livro-1 · PASSO 1 NA FILA (ainda sem resultado): `ouvido_gente.py livro 300` (commit 54ca343, 300 frases curtas por língua do Common Voice, ≤ 2 por pessoa). Confira `resultados/estudo-ouvido-livro-1.log` na caixa do plantão e escreva aqui o número por língua, as dúvidas e os erros.
 
 ## Depois do passo 1 (não começar sem o passo 1 medido)
 2. o sotaque de quem fala, com o que o 1º ouvido já sabe · 3. o microfone ruim (ruído por cima das mesmas frases) · 4. o português do 1º
