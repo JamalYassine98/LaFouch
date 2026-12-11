@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "guardar as falas do dono desta sessão (11/12, 10:26–13:02) no arquivo das falas e o que ficou decidido na lista viva",
+ "arquivos": [
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1796998072.0938547,
@@ -44,7 +47,7 @@
    "r": "fichas das matérias do ouvido escritas (A, B, C); a matéria A vai à 1ª sessão curta no PC, em Sonnet"
   }
  ],
- "leu": 1796997807.186753,
+ "leu": 1797004977.781241,
  "bateria": {
   "C": 289930,
   "B": 131652,

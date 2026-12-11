@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | guardar as falas do dono desta sessão (11/12, 10:26–13:02) no arquivo das falas e o que ficou decidido na lista viva | work/esbocos/PROPOSTAS-DO-DONO-11-12.md, docs/FALTA-APROVAR-15-11.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
