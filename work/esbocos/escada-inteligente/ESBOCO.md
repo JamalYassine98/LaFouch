@@ -67,3 +67,65 @@ Falta: a prova de raciocínio no PC (nota não cai; os pedaços pagos por pergun
 ## O dono decidiu (08/12): "não sou eu quem decide, você tem que ver a rota de maior eficiência"
 1. A tabela dos pesos (o Opus só para programação e lógica pesada — certo?). 2. Os de baixo fazem as consultas e o rascunho; o Claude só
 decide. 3. Começo pela peça 2 + 3 (a economia maior) e depois a triagem que aprende?
+
+---
+## A ESCADA NOVA (ESBOCO, 10/12/2026 21:1x) — esboço, ESPERANDO O DONO. Por dentro (não muda tela). Nada implementado.
+É um AJUSTE da escada inteligente de 08/12 (este documento), não uma máquina nova — o dono, 10/12 20:56: "é uma melhoria da máquina que
+já temos… se a máquina for suficientemente inteligente, ela vai fazer a gente economizar token".
+
+### O que o dono disse hoje (as palavras dele)
+- 20:17 "para que meu pc vai gastar memória com pensamento se no final o resultado do pensamento é igual, com ou sem groq"
+- 20:19 "originalmente era PC pensa → groq → claude… extremamente ineficiente… o pc não está ajudando vocês, nem para economizar token, o
+  que realmente ajuda são as FERRAMENTAS" · 20:24 "tem ferramentas que ficam na nuvem, o pc realmente ajuda como potenciador"
+- 20:14 o Groq é "para coisas bobas"; "minha preocupação é a cota do groq ser gasta tentando resolver um problema complexo"
+- 20:46 "a escada decidir antes mesmo de gastar o token… não faz sentido gastar um sonnet ou opus numa conversa com a lulinet e laulinet. E não
+  faz sentido escolher groq para coisas complexas de programação que eu solicitar pro Argus"
+- 21:01 "o sistema de voz também não sabia nada, e errava, para isso serve o gabarito e os estudos"
+
+### O que foi medido hoje (o fundamento)
+- A placa do PC tem 8 GB; o motor de pensar (qwen3-vl:8b) ocupa 5,4 GB e fica 5 min; com a voz quente sobram 0,1 GB (estudo-placa-disputa-1).
+- No `soma` de hoje o pensamento do PC NUNCA é a resposta: concorda = a do Groq; discorda = sobe ao Claude. Ele dá um voto.
+- De tarde, com o PC doente (a placa na voz), 18 de 44 respostas com registro saíram pelo Haiku, até "Buen dia Argus" (casos.jsonl do PC).
+- O ouvido (Whisper small) na placa: 0,21 s por frase, 0,58 GB — cabe com a voz se o motor de pensar não estiver lá.
+
+### As quatro mudanças
+| # | Hoje (08/12) | Escada nova |
+|---|---|---|
+| 1 | Conversa: Groq + PC juntos; concordam = vale | **O PC sai do par.** Conversa: Memória → Groq sozinho (aceita = vale) → Claude. O motor do PC fica para VER IMAGEM (a conferência de telas), o ESTUDO (placa parada) e de RESERVA (Groq fora ou sem cota) |
+| 2 | O peso só escolhe o degrau do Claude; o par de baixo entra em TODO peso (no pesado, como suporte) | **O peso decide também quem NÃO entra:** "muito" (programação, lógica pesada) não passa pelo Groq — vai direto ao Claude da rota; as consultas dele saem da pré-consulta (código, grátis) |
+| 3 | Não há limite por robô (o `cima` é igual para todos; só o `ate` de quem pede) | **Piso e teto na ficha de cada robô** (o trilho). Passou do teto = NÃO sobe: o robô diz que vai confirmar e deixa a pendência para o dono |
+| 4 | Aprende só para CIMA (subidas e a amostra conferida pelo degrau de cima, de dia, paga) | **Aprende também para BAIXO, com GABARITO e ESTUDO** (como a escola da voz): o gabarito da escada (pergunta → resposta certa → o motor mais barato que a resolve bem) é passado pelos motores no estudo; o juiz final é o dono |
+
+### Os trilhos — PROPOSTA para o dono ajustar
+| Robô · situação | Começa | Teto | Passou do teto |
+|---|---|---|---|
+| Laulinet, Lulinet · cliente | Memória → Groq | Haiku | "vou confirmar e já volto" + pendência |
+| Argus, Titan, Semp, Elia · conversa com o dono | Memória → Groq | Haiku | diz a dúvida e deixa a pendência |
+| Argus · pedido pesado ("por quê", causa, comparar) | Sonnet | Opus | — |
+| Argus · programação e lógica pesada | Sonnet (a rota escolhe Sonnet ou Opus pelo gasto esperado) | Opus | — |
+Só aprende de caso LIMPO: subida por placa ocupada, motor fora do ar ou cota não conta como "pergunta difícil" (hoje à tarde contaria).
+
+### O que MUDA numa regra do dono de 08/12 (ele precisa dizer "sim" a isto)
+08/12: "usa PC + Groq + Claude; se o Groq cair, continua com PC + Claude, e vice-versa" — por ela, quando só UM dos dois de baixo responde,
+o Claude confere (pago). Na escada nova o Groq que respondeu e foi aceito VALE sozinho na conversa simples; a proteção contra o erro dele
+passa a ser: a conferência que a resposta já tem (confere.py), a amostra auditada (que continua) e o gabarito do estudo.
+O que se perde: a segunda opinião grátis em cada conversa. O que se ganha: a placa livre (voz em ~5 s por frase, o ouvido em 0,2 s), sem
+os 5 s de troca de vez e sem as subidas ao Haiku por culpa do PC.
+
+### Como fazer (regra 12: um lugar só, apaga o que substitui)
+- `cerebro/escada.py`: `PENSAR = ('Groq',)` para a conversa (o `soma` já aceita `baixo=`); o ramo "só um respondeu → o Claude confere" sai
+  para o peso simples/normal; `peso == 'muito'` → `sobe` direto (sem o `um` do Groq); `_anota_subida` ignora a subida sem culpa (`_culpa`).
+- A ficha do robô ganha `escada: {piso, teto}`; `pede_stella.conversa` passa `cima` = os degraus do Claude até o teto do robô (hoje o padrão).
+- `cerebro/placa.py` continua valendo para a IMAGEM e o ESTUDO (o PC ainda usa a placa neles), não mais a cada conversa.
+- Mudança 4 (gabarito + estudo) é a frente A dos estudos — esboço próprio, com a conta dos créditos, antes de gastar.
+
+### A PROVA (escrita antes)
+1. "bom dia" com a Memória vazia: 1 chamada (Groq), nenhuma ao PC, nenhuma ao Claude. 2. Groq fora: o PC responde de reserva (grátis).
+3. "programa uma função…" ao Argus: 0 chamadas ao Groq; começa no Sonnet/Opus pela rota. 4. Lulinet com pergunta que o Haiku não resolve:
+não chama Sonnet; responde que vai confirmar; a pendência existe. 5. Subida por placa ocupada não entra no placar. 6. As provas de hoje
+(escada inteligente 15/15, raciocínio, plantão, cérebro) sem queda. 7. A ECONOMIA medida: as mesmas perguntas reais de 10/12, a conta
+(US$ e pedaços, que a escada já devolve) antes × depois.
+
+### O que NÃO sei ainda
+- Quanto da cota diária do Groq uma conversa gasta (ler o Livro das cotas) — se o Groq sozinho aguenta o dia.
+- Se a qualidade do Groq sozinho empata com a de hoje nas conversas que o dono "está amando" (foram do Haiku): é o teste às cegas / o gabarito.
