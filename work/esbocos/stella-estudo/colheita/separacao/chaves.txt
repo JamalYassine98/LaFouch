@@ -925,3 +925,25 @@ cobrar-cliente-que-deve	trabalho
 guardar-comprovantes	trabalho
 preco-para-atacado	trabalho
 gasto-inesperado	trabalho
+feriado-patrio	datas
+esta-dirigindo	jeito de responder
+comecou-dieta	dia a dia
+talvez-solto	ordem geral
+nao-sei-solto	ordem geral
+robo-recebe-salario	sobre o robo
+robo-acredita-em-sorte	sobre o robo
+conseguiu-economizar	trabalho
+custo-real-de-uma-peca	trabalho
+pagar-a-vista-ou-parcelado	trabalho
+dar-aumento	trabalho
+edicao-limitada	trabalho
+custo-das-devolucoes	trabalho
+vale-presente	trabalho
+vender-para-o-brasil	trabalho
+trocar-de-contador	trabalho
+preco-site-e-loja	trabalho
+inflacao	trabalho
+tirar-peca-do-catalogo	trabalho
+comissao-para-vendedores	trabalho
+cobrar-o-estojo	trabalho
+gastar-com-decoracao	trabalho
