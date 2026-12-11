@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o caminho da escada passa a ir ao registro em TODA conversa (para ver por que o Groq é pulado)",
- "arquivos": [
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796964184.3193336,
+   "r": "o caminho da escada passa a ir ao registro do PC em toda conversa (uma linha); espera uma mensagem do dono ao Argus para ler por que o Groq é pulado"
+  },
   {
    "t": 1796963154.2780137,
    "r": "o modelo de pensar do PC saiu das conversas, da entrada da sala, dos casos e da opinião sobre a foto (o estudo fica); enviado para o dono testar no app de verdade"
@@ -40,10 +42,6 @@
   {
    "t": 1796948546.8488777,
    "r": "fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)"
-  },
-  {
-   "t": 1796948396.6999028,
-   "r": "escada nova APROVADA e guardada (lista viva, Fila, memória viva FENIX-ESBOCO); implementação ainda não começou"
   }
  ],
  "leu": 1796964171.5179572,
@@ -55,6 +53,6 @@
   "N": 10.8,
   "passos": 273,
   "renascer": true,
-  "em": 1796964181.7131608
+  "em": 1796964184.3379853
  }
 }
