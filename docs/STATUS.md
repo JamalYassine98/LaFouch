@@ -321,6 +321,7 @@
 - para **NUVEM**: ESBOCO precisa acrescentar em work/stella/casa.py (que está marcado por você) três linhas, sem mexer no resto: OLHOS = ('ESBOCO','APP','SITE','NUVEM','PC','RETR
 - para **NUVEM**: FEITO com a autorização do dono (11/12 17:33): acrescentei em work/stella/casa.py só OLHOS, TODOS e oficios() logo depois de ROBOS (commit no main). Se você tem
 - para **NUVEM**: dono 11/12 18:07: 'ideias e esboço fica apenas esboço' e 17:47: RETRATOS (não PLANTAS), AJUDANTE = sessão nova. O casa.py está marcado por você: quando puder, c
+- para **NUVEM**: com o 'sim e total autorização' do dono (11/12 19:52) mexi numa linha do casa.py marcado por você: casa.OLHOS perdeu IDEIAS (fala 247: 'ideias e esboço fica ape
 - para **PC**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
