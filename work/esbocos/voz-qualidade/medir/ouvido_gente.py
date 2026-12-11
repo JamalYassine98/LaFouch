@@ -8,12 +8,15 @@
 # estúdio). Pergunta: sem ninguém dizer a língua, ela ouve espanhol nas falas boas em espanhol, português nas boas em português — e o
 # quê nas duas erradas de 10/12 (texto em espanhol lido como português: 'La saludo con respeto…' e 'Quedo atento…')? Só lê e mede.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
-import os, re, json, time, unicodedata, collections
+# A 3ª MEDIDA (matéria A, passo 1, 11/12): args ['livro', N] = PESSOAS DE VERDADE: o livro do Common Voice (<escola>/entonacao/{pt,es}.tsv + clips/),
+# N frases CURTAS (2 a 8 palavras) por língua (padrão 300), de pessoas diferentes (no máximo 2 frases por pessoa), sem dizer a língua. Mede: a língua
+# certa por língua, a 'folga' entre es e pt nos acertos e nos erros, o ponto de 'DÚVIDA' (≥ 99% nas respondidas) e a lista dos erros. Só lê; não grava áudio.
+import os, re, json, time, random, unicodedata, collections
 import torch, librosa
 from transformers import WhisperProcessor, WhisperForConditionalGeneration
-FALAS = sys.argv[1:2] == ['falas']
-N = int(sys.argv[1]) if len(sys.argv) > 1 and not FALAS else 60
-PASTA = casa.pc_escola('professores-eleven'); I = [] if FALAS else json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
+FALAS = sys.argv[1:2] == ['falas']; LIVRO = sys.argv[1:2] == ['livro']
+N = int(sys.argv[1]) if len(sys.argv) > 1 and not (FALAS or LIVRO) else 60
+PASTA = casa.pc_escola('professores-eleven'); I = [] if (FALAS or LIVRO) else json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
 def escolhe(lg):   # v4, afirmação e pergunta, as vozes alternadas: frases de 2 a 6 palavras
     L = [x for x in I if x['lingua'] == lg and x['modelo'] == 'eleven_v4' and x['tipo'] in ('afirma', 'pergunta')]
     L.sort(key=lambda x: (x['arquivo'].split('/')[-1], x['voz'])); return L[::max(1, len(L) // N)][:N]
@@ -64,6 +67,48 @@ if FALAS:   # a 2ª medida: as falas geradas do Argus, uma linha por fala — o 
             folga = abs(lg[LG_ID['es']].item() - lg[LG_ID['pt']].item())
             txt = proc.batch_decode(m.generate(f, language={'pt': 'portuguese', 'es': 'spanish'}[dois], task='transcribe', max_new_tokens=64), skip_special_tokens=True)[0].strip()
         print('%s | %s (folga %.1f) | %s | %s → %s' % (x['lingua'], dois, folga, livre, x['frase'][:70], txt[:80]))
+    sys.exit(0)
+if LIVRO:
+    import csv
+    NL = int(sys.argv[2]) if len(sys.argv) > 2 else 300; A = []; MAXP = 2
+    for lg in ('pt', 'es'):
+        por = collections.defaultdict(list)
+        for r in csv.reader(open(casa.pc_escola('entonacao/%s.tsv' % lg), encoding='utf-8'), delimiter='\t', quotechar=None):
+            if len(r) >= 3 and 2 <= len(limpa(r[2])) <= 8 and int(r[3] or 0) >= 2: por[r[0]].append(r)
+        pessoas = sorted(por); random.Random(7).shuffle(pessoas); esc = []
+        for rodada in range(MAXP):   # uma frase por pessoa na 1ª rodada, a 2ª só se faltar
+            for p in pessoas:
+                if len(esc) < NL and len(por[p]) > rodada: esc.append(random.Random(p + str(rodada)).choice(por[p]))
+        for r in esc:
+            try: y, _ = librosa.load(os.path.join(casa.pc_escola('entonacao/%s/clips' % lg), r[1]), sr=16000)
+            except Exception: continue
+            A.append(({'frase': r[2], 'lingua': lg, 'pessoa': r[0][:8], 'sotaque': (r[8] if len(r) > 8 else '') or '?', 'arq': r[1]}, y[:16000 * 12]))
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    m = WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval(); m = m.half().to('cuda') if dev == 'cuda' else m
+    R = []
+    for x, y in A:
+        f = proc(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev); f = f.half() if dev == 'cuda' else f
+        with torch.no_grad():
+            lg = m(f, decoder_input_ids=torch.tensor([[m.config.decoder_start_token_id]], device=dev)).logits[0, -1].float()
+        R.append({'x': x, 'dois': 'es' if lg[LG_ID['es']] > lg[LG_ID['pt']] else 'pt', 'livre': max(LG_ID, key=lambda l: lg[LG_ID[l]].item()), 'folga': abs(lg[LG_ID['es']].item() - lg[LG_ID['pt']].item()), 'seg': len(y) / 16000})
+    print('livro do Common Voice · onde rodou: %s · frases: %d · pessoas diferentes: %d' % (dev, len(R), len({r['x']['pessoa'] for r in R})))
+    for lgc in ('pt', 'es'):
+        S = [r for r in R if r['x']['lingua'] == lgc]; c = [r['folga'] for r in S if r['dois'] == lgc]; e = [r['folga'] for r in S if r['dois'] != lgc]
+        print(' %s: %d frases, %d pessoas · língua certa (só pt×es) %d/%d = %.1f%% · (entre %d línguas) %d/%d · segundos: mediana %.1f' % (
+            lgc, len(S), len({r['x']['pessoa'] for r in S}), len(c), len(S), 100 * len(c) / max(1, len(S)), len(LG_ID), sum(r['livre'] == lgc for r in S), len(S), sorted(r['seg'] for r in S)[len(S) // 2] if S else 0))
+        print('   folga nos acertos: mediana %.1f, mínima %.1f · folga nos erros: %s' % (sorted(c)[len(c) // 2] if c else 0, min(c) if c else 0, ' '.join('%.1f' % v for v in sorted(e))))
+        print('   confundiu (entre as línguas) com:', dict(collections.Counter(r['livre'] for r in S if r['livre'] != lgc)))
+    print('\nO PONTO DE DÚVIDA: abaixo da folga T a resposta é "dúvida" (conta como não-resposta); T · respondidas · certas · % das respondidas · dúvidas · % de dúvidas')
+    for T in (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6):
+        for lgc in ('pt', 'es', 'as duas'):
+            S = [r for r in R if lgc == 'as duas' or r['x']['lingua'] == lgc]; Re = [r for r in S if r['folga'] >= T]; ok = sum(r['dois'] == r['x']['lingua'] for r in Re)
+            print(' T=%-3s %-8s respondidas %4d · certas %4d · %6.2f%% · dúvidas %3d (%.1f%%)' % (T, lgc, len(Re), ok, 100 * ok / max(1, len(Re)), len(S) - len(Re), 100 * (len(S) - len(Re)) / max(1, len(S))))
+    print('\nOS ERROS (língua certa ≠ ouvida): língua | ouviu | folga | segundos | sotaque | frase')
+    for r in sorted((r for r in R if r['dois'] != r['x']['lingua']), key=lambda r: -r['folga']):
+        print(' %s | %s | %.1f | %.1fs | %s | %s' % (r['x']['lingua'], r['dois'], r['folga'], r['seg'], r['x']['sotaque'][:40], r['x']['frase'][:80]))
+    print('\nACERTOS COM FOLGA PEQUENA (< 2): língua | folga | segundos | sotaque | frase')
+    for r in sorted((r for r in R if r['dois'] == r['x']['lingua'] and r['folga'] < 2), key=lambda r: r['folga'])[:40]:
+        print(' %s | %.1f | %.1fs | %s | %s' % (r['x']['lingua'], r['folga'], r['seg'], r['x']['sotaque'][:40], r['x']['frase'][:80]))
     sys.exit(0)
 A = []
 for x in escolhe('es') + escolhe('pt'):
