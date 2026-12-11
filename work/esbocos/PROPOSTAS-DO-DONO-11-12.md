@@ -1050,3 +1050,12 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 284 · 20:07 · Contexto: a sessão tinha mandado a um olho do PC a tarefa de dar ao Argus do app (o programa) a ferramenta de entrar na tela do dono, sem sessão.
 > Olhos como ferramenta é o Argus usar esses olhos para mexer e tocar nas telas, onde cada olho é a sessão do propio Argus - como combinamos originalmente
+
+285 · 20:08 · Contexto: a sessão ia responder à fala 284; o dono interrompeu.
+> Espera por que do jeito que esta agora não estamos em sintonia, você cometeu erros graves
+
+286 · 20:09 · Contexto: a sessão disse que parou tudo e listou os erros dela.
+> Ai Meu Deus do que adiantou elaborarmos tudo isso?
+
+287 · 20:11 · Contexto: a sessão disse o que entendeu em seis pontos (um Argus só no app · o Argus são as sessões do Claude, até 8, com a mesma memória · cada olho é uma sessão do próprio Argus, sem motor próprio, que segue os comandos dele · o Argus usa os olhos para ver, mexer e tocar nas telas, a do dono incluída, como a sessão faz hoje · "entra na aba ajustes" dito ao Argus do app → um olho faz na tela e o Argus responde o que viu · a memória e o Fênix mantêm as sessões leves) e perguntou se estavam certos.
+> Sim
