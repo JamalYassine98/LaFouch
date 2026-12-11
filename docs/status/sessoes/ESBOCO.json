@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: o ESTUDO no novo molde da memória + o super estudo (dono 11/12 13:37); as falas de 13:05–13:38 guardadas",
- "arquivos": [
-  "work/esbocos/stella-estudo/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797007317.6212857,
+   "r": "esboço do estudo no novo molde + super estudo escrito (stella-estudo/ESBOCO.md), esperando o dono; falas 175–191 guardadas; só leitura do código e do PC, nada implementado"
+  },
   {
    "t": 1797005294.7315664,
    "r": "a 3ª parte da memória da Stella feita: os PLANOS do dono (work/stella/memoria/planos.py + planos/argus.md, 31 planos de 11/12 com as palavras dele); o índice lê os planos (onde='planos'); conferido aqui (guardar, listar, buscar), não visto rodando no PC"
@@ -42,10 +42,6 @@
   {
    "t": 1796991319.8091223,
    "r": "retoque: o ouvido de entender gente usa as peças da régua, sem modelo próprio; falta provar de novo no PC"
-  },
-  {
-   "t": 1796990782.3866649,
-   "r": "o segundo ouvido usa a regra única de quem foi chamado (central/quem.py); saiu a cópia de dentro dele"
   }
  ],
  "leu": 1797007132.962034,
