@@ -61,21 +61,12 @@ def base(s):
 
 
 def lingua_das_feicoes(modelo, feicoes):
-    """a língua em que a fala SOOU (pt × es) e a FOLGA entre as duas, sem ninguém dizer — a conta num lugar só. Quem usa escolhe onde a
-    peça roda: o ouvido que JULGA a voz gerada (aqui, na CPU) e o ouvido que ENTENDE gente (ouvido/entende.py, na placa) usam a MESMA
-    peça (dono 11/12: "as ferramentas podem ser reutilizadas… por 'ouvido' eu me refiro ao que ele faz")."""
+    """a língua em que a fala SOOU (pt × es) e a FOLGA entre as duas, sem ninguém dizer — a conta num lugar só."""
     tok = ouvidos()["asr"].tokenizer
     with torch.no_grad():
         lg = modelo(feicoes, decoder_input_ids=torch.tensor([[modelo.config.decoder_start_token_id]], device=feicoes.device)).logits[0, -1].float()
     nota = {l: lg[tok.convert_tokens_to_ids("<|%s|>" % l)].item() for l in ("pt", "es")}
     return max(nota, key=nota.get), abs(nota["pt"] - nota["es"])
-
-
-def palavras(modelo, feicoes, lingua):
-    """as PALAVRAS da fala, na língua dada, no lugar onde o modelo está — o ouvir rápido, sem o tempo de cada palavra (quem julga a voz
-    gerada precisa do tempo e dos sons: ouvir(), abaixo; quem entende gente só precisa do texto)."""
-    with torch.no_grad(): ids = modelo.generate(feicoes, language={"pt": "portuguese", "es": "spanish"}[lingua], task="transcribe", max_new_tokens=96)
-    return ouvidos()["asr"].tokenizer.batch_decode(ids, skip_special_tokens=True)[0].strip()
 
 
 def lingua_ouvida(wav):
