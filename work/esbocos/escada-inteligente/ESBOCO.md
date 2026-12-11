@@ -185,3 +185,11 @@ quando o Groq não resolve" está ERRADO como método. O certo:
   antes (é o gabarito, mudança 4); (2) o placar antigo na nuvem (stellaAprendizado/roteador) foi anotado para o par e agora é lido como
   do Groq sozinho; (3) a prova 7 (a economia com as perguntas reais de 10/12) não foi feita; (4) a página de conhecimento que cita o
   `soma` (conhecimentos/gera.py) só sai com o "sai" do dono.
+
+### PARA A PARTE 2 E DEPOIS — o dono, 11/12 (guardado; NADA implementado)
+- "O Groq pode dar respostas simples em vez de responder pesado; para isso iremos futuramente elaborar as regras de cada robô": com o
+  Claude fora, o Groq não tenta o pesado, mas pode dar uma resposta SIMPLES no lugar (ex.: dizer que acabou a cota). O que cada robô diz,
+  e onde (app = dono · site = cliente), vem das REGRAS DE CADA ROBÔ, que ainda serão escritas. Hoje (parte 1): ninguém responde no lugar
+  do Claude e o robô diz "não consegui pensar agora".
+- "Existem meios de contornar o limite de cota, que será elaborado mais pra frente": assunto futuro, sem esboço.
+
