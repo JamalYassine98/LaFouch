@@ -20,6 +20,10 @@ régua — estava). O dono: "você cometeu MAIS erros do que a sessão anterior 
 7. Não renascer por conta própria (a "bateria" do status não manda); perguntar a ele.
 
 ## ONDE ESTÃO AS PALAVRAS DELE (valem mais que este cartão)
+- A MEMÓRIA DOS PLANOS (a 3ª parte da memória da Stella, feita em 11/12 13:1x a pedido dele): `work/stella/memoria/planos/<ofício>.md` — o que
+  ele planejou e decidiu, com as palavras dele, por OFÍCIO → ASSUNTO, cada plano com o ESTADO. Antes de propor qualquer coisa:
+  `python3 work/stella/memoria/planos.py busca "assunto"` (ou `lista argus`). Plano novo dele = guardar lá na hora (planos.guarda), não no fim.
+  Hoje só tem os planos da 2ª sessão de 11/12 (31 linhas, ofício argus); as falas de 07 a 11/12 de antes ainda não foram passadas para lá.
 - `work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md` — falas 0 a 690 (a sessão que "fez perfeito"). A escada nova: falas 603–682.
 - `work/esbocos/PROPOSTAS-DO-DONO-11-12.md` — as 117 falas da 1ª sessão de 11/12 e, em seguida, as falas 118 a 174 da 2ª sessão (10:26–13:02).
 Ler as duas por inteiro ANTES de propor qualquer coisa.

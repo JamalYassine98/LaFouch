@@ -1,0 +1,98 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# A MEMÓRIA DOS PLANOS — a 3ª parte da memória da Stella (dono 11/12 12:53: "Falta então uma terceira parte: a memória dos PLANOS: e a que
+# vocês podem usar"; 13:05: "Proponho primeiro fazer a 3ª parte de planos, assim você já pode guardar lá"). As outras duas: o que ela
+# APRENDE (cerebro/aprende.py) e o que ela LEMBRA (cerebro/memoria.py). Aqui fica o que o dono PLANEJOU, PROPÔS, CORRIGIU e DECIDIU, com
+# AS PALAVRAS DELE — nunca o resumo de quem ouviu (11/12 11:41: "perdemos todas as informações que passei, e agora tenho que explicar de
+# novo, e além disso vocês estão interpretando completamente errado").
+# A DIVISÃO (dono 11/12 13:02, "Excelente isso resolve tudo") é a mesma dos três andares das lições, mais o estado:
+#   OFÍCIO   de quem é o trabalho: da loja = o robô que faz aquilo (semp, titan, lulinet, laulinet, elia); do app e da manutenção = argus;
+#            'todos' = vale para os seis. `toca` = os outros ofícios que o plano também mexe (uma proposta só, dois ofícios).
+#   ASSUNTO  o nome da coisa ("a régua das frases", "fornecedores").
+#   ESTADO   em que ponto da vida o plano está — ESTADOS, abaixo. O plano da loja: ideia → decidida → vale. O do app: ideia → elaborada →
+#            esboço → aprovada → implementada → publicada. Mudou de estado = a MESMA linha muda (regra 7: só a última versão).
+#   TIPO     o que a fala é: proposta · correção · decisão · princípio.
+# ONDE MORA: work/stella/memoria/planos/<ofício>.md — no projeto, porque é a parte que as SESSÕES usam (leem e gravam pelo git) e a
+# Stella lê pelo ÍNDICE da memória (indice.py busca(..., onde='planos')). Um plano por linha, debaixo do título do assunto:
+#   ## <assunto>
+#   - [estado] tipo (quando · origem[ · toca: a, b]) “as palavras do dono” · fonte: <arquivo e fala>
+# Quando os planos passarem a nascer no app (dono 11/12 12:59: "o Argus teria 8 sessões… então os planos ficariam no app"), quem grava
+# é a Stella, por esta mesma porta; o caminho dela até aqui (a nuvem) ainda não existe.
+# Uso (sessões):  python3 work/stella/memoria/planos.py busca "voz pendentes"      ·  lista [ofício] [estado]
+import os, re
+PASTA = casa.memoria('planos')
+OFICIOS = tuple(casa.robos()) + ('todos',)
+ESTADOS = ('ideia', 'elaborada', 'esboço', 'aprovada', 'implementada', 'publicada', 'decidida', 'vale', 'espera', 'recusada', 'superada')
+TIPOS = ('proposta', 'correção', 'decisão', 'princípio')
+LINHA = re.compile(r'^- \[(?P<estado>[^\]]+)\] (?P<tipo>\S+) \((?P<quando>[^·)]*)(?: · (?P<origem>[^·)]*))?(?: · toca: (?P<toca>[^)]*))?\) “(?P<texto>.*)”(?: · fonte: (?P<fonte>.*))?$')
+
+
+def _arq(oficio):
+    if oficio not in OFICIOS: raise ValueError('ofício: %s' % ', '.join(OFICIOS))
+    return os.path.join(PASTA, oficio + '.md')
+
+
+def _le(oficio):
+    try: return open(_arq(oficio), encoding='utf-8').read().split('\n')
+    except OSError: return ['# OS PLANOS DO DONO · ofício: %s (a memória dos planos — work/stella/memoria/planos.py)' % oficio, '']
+
+
+def _grava(oficio, L):
+    os.makedirs(PASTA, exist_ok=True)
+    open(_arq(oficio), 'w', encoding='utf-8').write('\n'.join(L).rstrip('\n') + '\n')
+
+
+def _uma_linha(t): return re.sub(r'\s*\n\s*', ' / ', (t or '').strip()).replace('“', '"').replace('”', '"')   # a fala numa linha; a quebra vira " / "
+
+
+def guarda(oficio, assunto, texto, tipo='proposta', estado='ideia', quando='', origem='', fonte='', toca=()):
+    """um plano novo, com as palavras do dono, no ofício e no assunto dele. A mesma fala no mesmo assunto não entra duas vezes."""
+    if estado not in ESTADOS: raise ValueError('estado: %s' % ', '.join(ESTADOS))
+    if tipo not in TIPOS: raise ValueError('tipo: %s' % ', '.join(TIPOS))
+    toca = [t for t in toca if t in OFICIOS and t != oficio]
+    texto = _uma_linha(texto); assunto = assunto.strip()
+    if not texto or not assunto: raise ValueError('falta o texto ou o assunto')
+    linha = '- [%s] %s (%s%s%s) “%s”%s' % (estado, tipo, quando.strip(), (' · ' + origem.strip()) if origem else '',
+                                           (' · toca: ' + ', '.join(toca)) if toca else '', texto, (' · fonte: ' + fonte.strip()) if fonte else '')
+    L = _le(oficio); titulo = '## ' + assunto
+    if titulo not in L: L = [x for x in L] + ([''] if L and L[-1] != '' else []) + [titulo]
+    i = L.index(titulo); j = i + 1
+    while j < len(L) and not L[j].startswith('## '): j += 1   # o fim do assunto
+    if any('“%s”' % texto in x for x in L[i:j]): return None
+    while j > i + 1 and L[j - 1] == '': j -= 1
+    L.insert(j, linha); _grava(oficio, L); return linha
+
+
+def lista(oficio=None, estado=None, assunto=None):
+    """os planos guardados: [{oficio, assunto, estado, tipo, quando, origem, toca, texto, fonte}]"""
+    out = []
+    for o in ([oficio] if oficio else OFICIOS):
+        a = ''
+        for l in _le(o):
+            if l.startswith('## '): a = l[3:].strip(); continue
+            m = LINHA.match(l)
+            if not m: continue
+            d = dict(m.groupdict(), oficio=o, assunto=a); d['toca'] = [t.strip() for t in (d['toca'] or '').split(',') if t.strip()]
+            if (not estado or d['estado'] == estado) and (not assunto or a == assunto): out.append(d)
+    return out
+
+
+def muda(oficio, assunto, trecho, estado):
+    """o plano mudou de estado: a MESMA linha muda (a que tem o trecho, dentro do assunto). Volta a linha nova; erro se não achar UMA só."""
+    if estado not in ESTADOS: raise ValueError('estado: %s' % ', '.join(ESTADOS))
+    L = _le(oficio); a = ''; achadas = []
+    for k, l in enumerate(L):
+        if l.startswith('## '): a = l[3:].strip()
+        elif a == assunto and LINHA.match(l) and trecho in l: achadas.append(k)
+    if len(achadas) != 1: raise ValueError('achei %d planos com esse trecho em "%s" (precisa ser um só)' % (len(achadas), assunto))
+    L[achadas[0]] = re.sub(r'^- \[[^\]]+\]', '- [%s]' % estado, L[achadas[0]]); _grava(oficio, L); return L[achadas[0]]
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['busca'] and len(a) > 1:
+        sys.path.insert(0, casa.memoria()); import indice
+        for r in indice.busca(' '.join(a[1:]), 8, onde='planos'): print('%s:%s\n   %s\n' % (r['arq'], r['linha'], r['texto'][:700]))
+    elif a[:1] == ['lista']:
+        of = next((x for x in a[1:] if x in OFICIOS), None); es = next((x for x in a[1:] if x in ESTADOS), None)
+        for d in lista(of, es): print('%s · %s · [%s] %s (%s) “%s”' % (d['oficio'], d['assunto'], d['estado'], d['tipo'], d['quando'], d['texto'][:160]))
+    else: print('uso: planos.py busca "palavras"  ·  planos.py lista [ofício] [estado]')

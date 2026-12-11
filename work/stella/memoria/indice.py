@@ -18,7 +18,8 @@ FONTES = ['CLAUDE.md', 'docs/*.md', 'work/stella/robos/argus/*/provas/**/*.json'
           'work/esbocos/*/COMO-FAZER*.md',
           # B4 (08/12): os 10 conhecimentos, o caderno, a ficha comum dos robôs e as personalidades — a mesma porta para robôs e olhos
           'work/stella/conhecimentos/*.md', 'work/stella/CADERNO.md', 'work/stella/robos/COMO-SAO-OS-ROBOS.md', 'work/stella/robos/*/identidade/PERSONALIDADE-*.md',
-          'work/stella/memoria/camadas/*.md']   # os resumos do dia (a memória em camadas)
+          'work/stella/memoria/camadas/*.md',   # os resumos do dia (a memória em camadas)
+          'work/stella/memoria/planos/*.md']    # a memória dos PLANOS (planos.py): o que o dono planejou e decidiu, com as palavras dele
 TAM = 1500             # tamanho do trecho em letras (as linhas da memória são longas: um trecho = uma ideia, não uma página)
 VAZIAS = set('a o e de da do das dos em no na nos nas um uma para por com que se ao à os as é foi ser não sim mais como ou'.split())
 
@@ -56,7 +57,7 @@ def arquivos():
     return vistos + [p for p in da_casa() if p not in vistos]
 
 def assinatura(lista):
-    h = hashlib.sha1(b'trechos-2')   # muda quando o jeito de cortar os trechos muda (o índice guardado é refeito)
+    h = hashlib.sha1(b'trechos-3')   # muda quando o jeito de cortar os trechos muda (o índice guardado é refeito)
     for p in lista: st = os.stat(p); h.update(('%s|%d|%d' % (p, st.st_size, int(st.st_mtime))).encode())
     return h.hexdigest()
 
@@ -66,12 +67,17 @@ def assinatura(lista):
 # linha certa não se diluir entre as vizinhas; e quem busca pode pedir só um dos dois (busca(..., onde='saber' | 'historia')).
 SABER = ('work/stella/conhecimentos/',)
 def e_saber(arq): return arq.startswith(SABER) or arq.startswith('casa da Stella: ')
+# OS PLANOS (dono 11/12: a 3ª parte da memória — memoria/planos.py): o que o dono quer construir e decidiu, um plano por linha debaixo do
+# título do assunto. Nem saber (o que fazer ao responder) nem história (o que foi dito e feito): quem busca pede onde='planos'.
+PLANOS = ('work/stella/memoria/planos/',)
+def e_plano(arq): return arq.startswith(PLANOS)
+def parte(arq): return 'saber' if e_saber(arq) else 'planos' if e_plano(arq) else 'historia'
 
 def _nome(p): return os.path.relpath(p, RAIZ) if os.path.abspath(p).startswith(RAIZ + os.sep) else 'casa da Stella: ' + os.path.basename(p)
 
 def trechos(p):
     L = open(p, encoding='utf-8', errors='replace').read().split('\n'); out = []; i = 0
-    if e_saber(_nome(p).replace(os.sep, '/')):   # uma ideia por linha, com o título da página
+    if parte(_nome(p).replace(os.sep, '/')) != 'historia':   # o saber e os planos: uma ideia por linha, com o título (o assunto) na frente
         titulo = ''
         for k, l in enumerate(L):
             if l.startswith('#'): titulo = l.lstrip('# ').strip()
@@ -117,7 +123,8 @@ def citados_no_mapa():
 
 _I = None
 def busca(texto, n=6, onde=None):
-    """onde: None = tudo · 'saber' = só as páginas de saber (o que fazer) · 'historia' = só o resto (o que foi dito e feito)."""
+    """onde: None = tudo · 'saber' = só as páginas de saber (o que fazer) · 'planos' = só os planos do dono · 'historia' = só o resto
+    (o que foi dito e feito)."""
     global _I
     monta()
     if _I is None or _I['assinatura'] != json.load(open(ARQ, encoding='utf-8'))['assinatura']:
@@ -125,7 +132,7 @@ def busca(texto, n=6, onde=None):
     N, df, med, k1, b = len(_I['docs']), _I['df'], _I['media'], 1.4, 0.75
     q = set(palavras(texto)); res = []
     for d in _I['docs']:
-        if onde and (onde == 'saber') != e_saber(d['arq'].replace(os.sep, '/')): continue
+        if onde and onde != parte(d['arq'].replace(os.sep, '/')): continue
         s = 0.0
         for w in q:
             f = d['tf'].get(w)
