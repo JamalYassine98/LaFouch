@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 10:17:35",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.18,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.39,
+  "cinco_horas": 0.14,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 10:18:37",
+ "minutos": 0.7,
+ "resumo": "criado /mnt/d/Stella/central/pedidos/estudo-ouvir-placa-1.json",
+ "voltas": 2,
+ "custo_usd": 0.006832960000000001
 }
