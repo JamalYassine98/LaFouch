@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o novo Argus: bateria nova, cartão/mapa dos planos, nascer leve, lista dos olhos (dono 19:41: pode implementar tudo) | tools/bateria.py, tools/status.py, work/stella/memoria/planos.py, work/stella/memoria/planos/argus.md, work/stella/central/trabalho.py, work/esbocos/FENIX.md, CLAUDE.md, work/stella/provas/prova_bateria.py, work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/esbocos/sessoes-potenciadas/ESBOCO.md |
+| ESBOCO | o novo Argus: bateria nova, cartão/mapa dos planos, nascer leve, lista dos olhos (dono 19:41: pode implementar tudo) | tools/bateria.py, tools/status.py, work/stella/memoria/planos.py, work/stella/memoria/planos/argus.md, work/stella/central/trabalho.py, work/esbocos/FENIX.md, CLAUDE.md, work/stella/provas/prova_bateria.py, work/stella/provas/prova_trabalho.py, work/stella/robos/argus/motor/pede_stella.py, work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/esbocos/sessoes-potenciadas/ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
