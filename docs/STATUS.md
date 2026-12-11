@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | medida de precaução: o ouvido (sem dizer a língua) escuta as falas que o Argus gerou, as boas e as duas erradas — melhora da medida de ontem | work/esbocos/voz-qualidade/medir/ouvido_gente.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

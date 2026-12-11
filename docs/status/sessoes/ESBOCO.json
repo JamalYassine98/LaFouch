@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "medida de precaução: o ouvido (sem dizer a língua) escuta as falas que o Argus gerou, as boas e as duas erradas — melhora da medida de ontem",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/medir/ouvido_gente.py"
+ ],
  "ultimas": [
   {
    "t": 1796983379.8517392,
@@ -44,15 +46,15 @@
    "r": "PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados"
   }
  ],
- "leu": 1796983325.8034678,
+ "leu": 1796987438.636246,
  "bateria": {
-  "C": 652131,
+  "C": 669773,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 8.9,
-  "passos": 373,
+  "N": 8.6,
+  "passos": 402,
   "renascer": true,
-  "em": 1796983379.8873212
+  "em": 1796987439.6089559
  }
 }
