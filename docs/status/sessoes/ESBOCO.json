@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "apontar no cartão da Fênix para as palavras do dono (PROPOSTAS-DO-DONO)",
+ "arquivos": [
+  "work/esbocos/FENIX-ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796953953.8631365,
@@ -44,7 +46,7 @@
    "r": "a voz voltou: o motor de voz escreve o próprio registro (antes, Errno 22 em toda fala desde as 17:26, quando o plantão religou); provado no PC: motor novo, 'Buenos días, señor.' FALA PRONTA"
   }
  ],
- "leu": 1796953452.2911048,
+ "leu": 1796954432.5087938,
  "bateria": {
   "C": 279150,
   "B": 108834,
