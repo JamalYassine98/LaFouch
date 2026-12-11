@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "escada nova parte 1: o PC sai do pensamento, a escada escolhe antes; as 7 provas reescritas",
- "arquivos": [
-  "work/stella/cerebro/escada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796950798.511893,
+   "r": "escada nova PARTE 1 feita por dentro (escolhe + responde; PC fora da conversa); 6 provas reescritas, as 68 da Stella sem queda nova; só simulação — falta o PC com os motores de verdade; partes 2 e 3 esperam o dono"
+  },
   {
    "t": 1796948546.8488777,
    "r": "fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)"
@@ -40,21 +42,17 @@
   {
    "t": 1796934350.4875865,
    "r": "conserto no main: a língua da fala = a da resposta inteira (entra na etiqueta); prova 25/25"
-  },
-  {
-   "t": 1796933807.2426393,
-   "r": "a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz"
   }
  ],
  "leu": 1796949377.6282349,
  "bateria": {
-  "C": 132790,
+  "C": 228550,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": null,
-  "passos": 26,
+  "N": 48.4,
+  "passos": 61,
   "renascer": false,
-  "em": 1796949378.0874999
+  "em": 1796950798.5181215
  }
 }
