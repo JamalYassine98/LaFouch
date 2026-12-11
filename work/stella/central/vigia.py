@@ -315,8 +315,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         try: r = (pensa or pensa_argus)(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         rp.update(r or {})
-        if not rp.get('texto'):   # A FALHA DIZ O MOTIVO (dono 09/12): o caminho da escada (quem foi pulado, quem estourou o prazo, quem respondeu ilegível) vai ao registro
-            log('cérebro sem resposta a "%s": %s' % (str(texto)[:60], ' | '.join(str(x)[:160] for x in (rp.get('caminho') or ['(a escada não disse o caminho)']))[:1200]))
+        # O CAMINHO VAI AO REGISTRO EM TODA CONVERSA (dono 09/12: a falha diz o motivo; 11/12: "talvez a cota do groq acabou, temos que
+        # verificar" — um "bom dia" saía pelo Haiku e o registro só dizia QUEM respondeu, não por quê): quem foi pulado, quem subiu, quem resolveu
+        log('cérebro %s a "%s": %s' % ('respondeu (%s)' % rp.get('degrau') if rp.get('texto') else 'sem resposta', str(texto)[:60],
+                                       ' | '.join(str(x)[:160] for x in (rp.get('caminho') or ['(a escada não disse o caminho)']))[:1200]))
         acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
         quis = rp.get('acao') or (acoes[0] if acoes else None); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
         if not rp['acao']: acoes = []
