@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "estudo do Argus de hoje, peça por peça (para os 3 ajustes)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797028429.7384703,
+   "r": "estudo do Argus de hoje peça por peça guardado no esboço sessoes-potenciadas (só leitura, nada mudou)"
+  },
   {
    "t": 1797027405.4780583,
    "r": "guardei as falas 233–272 (Parte 15: olhos do Argus, Fênix, contas), os planos do Argus e as contas medidas no esboço sessoes-potenciadas; nada implementado"
@@ -40,10 +42,6 @@
   {
    "t": 1797007931.9192398,
    "r": "proposta da escada como única que escolhe o motor escrita (escada-inteligente/ESBOCO.md), esperando o dono; a colheita de frases rodando no olho–PC (esboco-1211-134734, opus); nada implementado no código"
-  },
-  {
-   "t": 1797007317.6212857,
-   "r": "esboço do estudo no novo molde + super estudo escrito (stella-estudo/ESBOCO.md), esperando o dono; falas 175–191 guardadas; só leitura do código e do PC, nada implementado"
   }
  ],
  "leu": 1797028316.0959451,
