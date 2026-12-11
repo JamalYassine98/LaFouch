@@ -3,17 +3,16 @@
 Pedido do dono (10/12 22:42): "Escreva em work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md TODAS as propostas, correções e decisões do dono
 desta conversa, nas palavras dele, com a hora e o contexto de cada uma (o que ele estava respondendo), sem resumir e sem interpretar."
 
-ESTADO: INCOMPLETO (10/12 ~23:50). Falta reler da conversa: a fala 449 e as falas 463 a 689 (10/12, de ~13:35 em diante). A releitura
-parou porque a ferramenta que relê a conversa tem um teto de leituras por hora; continua quando o teto abrir. Do trecho que falta, as
-falas das 15:04 às 22:42 já estão no fim deste arquivo (parte B), com a hora, mas ainda SEM o número da fala e sem conferir contra a
-conversa. As falas de ~13:35 a 15:04 ainda NÃO estão aqui.
+ESTADO: COMPLETO (11/12 ~00:40). Todas as falas do dono desta conversa, da fala 0 à fala 690 (o pedido deste arquivo), relidas da
+própria conversa uma a uma, mais as que ele escreveu depois do pedido.
 
 Como este arquivo foi feito (para quem ler saber o que vale):
-- A fonte é a PRÓPRIA CONVERSA, relida fala por fala (690 ao todo). Na parte A estão TODAS as falas do dono até a fala 461, na ordem,
-  copiadas como ele escreveu (com os erros de digitação dele). Não escolhi quais são "proposta" e quais não: escolher já seria interpretar.
+- A fonte é a PRÓPRIA CONVERSA, relida fala por fala. Estão aqui TODAS as falas do dono, na ordem, copiadas como ele escreveu (com os
+  erros de digitação dele). Não escolhi quais são "proposta" e quais não: escolher já seria interpretar. O número é o da fala na
+  conversa (as falas da sessão também contam, por isso os números pulam).
 - "Contexto" é só o que a sessão tinha acabado de dizer ou perguntar antes da fala dele, sem opinião. Onde a fala da sessão era longa
   demais para a releitura, está escrito "não relido" — não escrevi contexto de memória.
-- A HORA só aparece onde a conversa a registrou. Onde não há hora, está escrito "sem hora na conversa" — não inventei nenhuma.
+- A HORA só aparece onde a conversa a registrou (das 15:04 de 10/12 em diante a sessão anotou a hora de cada fala). Onde não há hora, está escrito "sem hora na conversa" — não inventei nenhuma.
 - O DIA entre parênteses é leitura minha: a conversa não marca a virada do dia. Ela virou de 09/12 para 10/12 entre as falas 129 e 156
   (a primeira hora registrada do dia 10 é 07:19, na fala 158); as falas 131 a 153 podem ser da noite de 09 ou da manhã de 10.
 - A conversa começou em 09/12/2026 (o cartão de passagem). O nome do arquivo (07 a 10/12) é o que o dono pediu; falas de 07 e 08/12
@@ -21,7 +20,6 @@ Como este arquivo foi feito (para quem ler saber o que vale):
 - Fala sem texto = ele mandou só imagem (a conversa relida não traz as imagens).
 - NÃO copiados (regra 22): a chave do ElevenLabs (fala 451) e um código de login do Google (fala 81).
 
-# PARTE A — relida da conversa, fala por fala (até a fala 461)
 
 ## Fala 0 · sem hora na conversa
 Contexto: a primeira mensagem da conversa.
@@ -1010,7 +1008,7 @@ Contexto: não relido — a fala da sessão que veio antes (fala 446) é longa d
 
 ## Fala 449 · sem hora na conversa (10/12)
 Contexto: não relido — a fala da sessão que veio antes (fala 448) é longa demais para a releitura; ver a conversa.
-> [FALTA RELER — esta fala ainda não foi relida da conversa]
+> Que acessos te dou para os creditos?
 
 ## Fala 451 · 13:18 (10/12)
 Contexto: não relido — a fala da sessão que veio antes (fala 450) é longa demais para a releitura; ver a conversa.
@@ -1038,351 +1036,511 @@ Contexto: não relido — a fala da sessão que veio antes (fala 458) é longa d
 Contexto: não relido — a fala da sessão que veio antes (fala 460) é longa demais para a releitura; ver a conversa.
 > Isso, por que o ouvido dela esta quase perfeito, mas a voz continua trabalhando mal, agora é a hora de melhorar o gerador de voz
 
-# PARTE B — 10/12, das 15:04 às 22:42 (AINDA NÃO RELIDA da conversa)
+## Fala 463 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 462) é longa demais para a releitura; ver a conversa.
+> A primeira voz é ele?
 
-Estas falas vêm das anotações que a sessão guardou durante a conversa (texto e hora), não da releitura fala por fala. Por isso ainda
-não têm o número da fala nem o contexto, e podem faltar falas curtas. Serão conferidas contra a conversa e ganharão número e contexto
-quando a releitura continuar. Entre a fala 461 (parte A) e as 15:04 há um trecho (~13:35 a 15:04) que ainda NÃO está neste arquivo.
+## Fala 465 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 464) é longa demais para a releitura; ver a conversa.
+> Eu sei EXATAMENTE qual é a nova, e melhorou DEMAIS
 
-## 15:04 (10/12)
-Contexto: não relido ainda.
+## Fala 467 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 466) é longa demais para a releitura; ver a conversa.
+> Perai pode me passar somente a voz que eu acho que é a nova?
+
+## Fala 469 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 468) é longa demais para a releitura; ver a conversa.
+> Sim! Melhorou demais, me diz esse o meu pc gerou?
+
+## Fala 471 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 470) é longa demais para a releitura; ver a conversa.
+> Calma mas aí eu preciso ficar gastando o elevenlabs?
+
+## Fala 473 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 472) é longa demais para a releitura; ver a conversa.
+> Me permita entender, essas 5 falas novas, eu posso gerar infinitamente?
+
+## Fala 475 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 474) é longa demais para a releitura; ver a conversa.
+> Não é bem isso que eu quero, e vou te explicar
+
+## Fala 477 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 476) é longa demais para a releitura; ver a conversa.
+> As frases servem para a regua finalmente emtender como soa um paraguaio, uma vez terminado eu posso gerar a frase que eu quizer que o Argus vai soar humano e todos os robôs também
+
+## Fala 479 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 478) é longa demais para a releitura; ver a conversa.
+> Exatamente, então só para ver se a gente entendeu direito, se você gerar agora uma frase aleatoria pro Argus, ele não vai soar como essas 5 frases novas que você me mandou?
+
+## Fala 481 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 480) é longa demais para a releitura; ver a conversa.
+> É possível replicar esse ator do timbre?
+
+## Fala 483 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 482) é longa demais para a releitura; ver a conversa.
+> Não entendeu, não é replicar a voz, você me deu uma voz nova que é do Argus, foram 5 falas, e eu AMEI o resultado, agora só precisamos de uma forma de gerar falas ilimitadas.
+
+## Fala 485 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 484) é longa demais para a releitura; ver a conversa.
+> Pode me dizer, o seu progresso e sua interpretação do que eu disse?
+
+## Fala 487 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 486) é longa demais para a releitura; ver a conversa.
+> Pode me passar essas falas?
+
+## Fala 489 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 488) é longa demais para a releitura; ver a conversa.
+> Por que ele fala 3 vezes? Señor encontré dos errores en la pantalla de ventas? Quer que eu diga qual é melhor?
+
+## Fala 491 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 490) é longa demais para a releitura; ver a conversa.
+> Eu gostei muito do primeiro e do terceiro que ele fala "señor encontré dos errores en la pantalla d ventas".
+>
+> Mas no geral os três soam como um humano, limpo, polido, literalmente um humano
+
+## Fala 493 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 492) é longa demais para a releitura; ver a conversa.
+> Mas tem um detalhe e eu preciso te relatar, parece ser alguma espécie de bug
+
+## Fala 495 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 494) é longa demais para a releitura; ver a conversa.
+> Tem como voce ouvir.
+> Argus pc 2 do segundo 2 a 5, por favor?
+
+## Fala 497 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 496) é longa demais para a releitura; ver a conversa.
+> Vou te explicar: nos segundos 1 a 2 ele fala normal termina a frase, no segundo 2 a 5 sai um barulho estranho.
+
+## Fala 499 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 498) é longa demais para a releitura; ver a conversa.
+> Perfeito os audios estão muito bons, e olha que a gente nem terminou a escola
+
+## Fala 501 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 500) é longa demais para a releitura; ver a conversa.
+> Precisamos elaborar só mais uns últimos detalhes referente a toda essa questão da voz dos robôs
+
+## Fala 503 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 502) é longa demais para a releitura; ver a conversa.
+> Primeiro: As vozes estão boas, mas a gente nem terminou a escola, você recomenda terminar a escola primeiro, e depois implementar, OU, implementamos e ela vai melhorando graças a escola? 
+>
+> Segundo: Agora que as vozes estão ótimas, podemos já ver como gerar isso de forma rápida e eficiente?
+>
+> Terceiro: sua proposta, não entendi muito bem, mas eu confio no seu trabalho
+
+## Fala 505 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 504) é longa demais para a releitura; ver a conversa.
+> Concordo, mal espero ver isso no laboratório de testes
+
+## Fala 507 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 506) é longa demais para a releitura; ver a conversa.
+> Ah um detalhe que não prestei atenção:
+> Na voz argus pc limpo 4:
+> 1° frase fala: estoy en la computadora de pié desde las nueve y quarenta
+> 2° frase fala: estoy en la computadora de pié desde las nueve y quaren (corta antes de terminar a frase do segundo 8 a 9)
+> 3° frase: estoy en la computadora de pié desde las nueve y quaren (no segundo 12 a 13)
+
+## Fala 509 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 508) é longa demais para a releitura; ver a conversa.
+> Ele soa a mesma voz, mas as vezes ele tem dificuldade com o S e o R.
+> Escutei: por favor e não por sabor.
+> A qualidade da voz está boa, eu acho que se ele terminar os estudos fica perfeito. Do jeito que ta agora continua mais humano do que robô.
+>
+> Mais alguma dúvida?
+
+## Fala 511 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 510) é longa demais para a releitura; ver a conversa.
+> Recomendo primeiro o laboratório por que assim podemos ver se ele melhora depois
+
+## Fala 513 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 512) é longa demais para a releitura; ver a conversa.
+> Sim, mas tem mais um detalhe
+
+## Fala 515 · sem hora na conversa (10/12)
+Contexto: não relido — a fala da sessão que veio antes (fala 514) é longa demais para a releitura; ver a conversa.
+> Será que não tem um banco de voz?
+
+## Fala 520 · 15:04 (10/12)
+Contexto: a sessão tinha mostrado o esboço do Argus falando no laboratório com o banco de falas (alto-falante ao lado do balão, chave de som no topo, "preparando a voz" → "falando") e perguntado: "Posso gerar essas duas frases em português no seu PC agora?"
 > Sim, e aproveitando por que não consertamos o microfone?
 
-## 15:07 (10/12)
-Contexto: não relido ainda.
+## Fala 522 · 15:07 (10/12)
+Contexto: a sessão tinha mandado o áudio com duas frases do Argus em português geradas no PC dele ("Bom dia, senhor." e "Estou no computador do senhor, de pé desde as nove e quarenta.") e dito: "Se soa humano e se o sotaque em português está bom, o juiz é o senhor."
 > Realmente o português falta muito para melhorar, ele tem muita dificuldade no R e no S (mais do que no espanhol), ele também tem dificuldade de pronunciar corretamente as palavras, mas isso é normal quase todo o estudo da escola foi para espanhol
 
-## 15:08 (10/12)
-Contexto: não relido ainda.
+## Fala 524 · 15:08 (10/12)
+Contexto: a sessão tinha anotado o veredito dele e proposto um teste: trocar o timbre das falas em português dos professores para o do Argus e usar como modelo português; "Posso fazer esse teste do modelo em português no seu PC agora?"
 > Tecnicamente eu separei em duas categorias, a escola com duas linguas, uma de espanhol e outra de português,  vamos aprofundar isso depois, justamente por que te falei que a Stella não terminou a escola ainda.
 
-## 15:08 (10/12)
-Contexto: não relido ainda.
+## Fala 526 · 15:08 (10/12)
+Contexto: a sessão tinha respondido que não faria o teste do português agora, que o esboço do laboratório estava "pronto, esperando o seu 'aprovado'" e que esperava ele dizer o que o microfone faz de errado.
 > Aprovado. Sobre o microfone: apertar ele fecha o app.
 
-## 15:09 (10/12)
-Contexto: não relido ainda.
+## Fala 528 · 15:09 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Quer que eu abra a mesa para você testar?
 
-## 15:11 (10/12)
-Contexto: não relido ainda.
+## Fala 530 · 15:11 (10/12)
+Contexto: a sessão tinha dito que a mesa ainda não era precisa, que o microfone do chat foi escrito com o reconhecimento de fala do navegador (que não existe dentro de aplicativo Android) e que o app nunca pede a permissão do microfone; conserto recomendado: o reconhecimento do próprio Android; "só chega com um APK novo instalado, não pela atualização automática"; próximo passo dito: "eu desenho o esboço do conserto do microfone".
 > Não precisa de esboço. Ja que seria um conserto - sobre gerar o apk, a atualização também gera apk
 
-## 15:19 (10/12)
-Contexto: não relido ainda.
+## Fala 532 · 15:19 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Quer ajuda?
 
-## 15:20 (10/12)
-Contexto: não relido ainda.
+## Fala 534 · 15:20 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Sem testes automáticos, é melhor testar na mesa do app
 
-## 15:27 (10/12)
-Contexto: não relido ainda.
+## Fala 536 · 15:27 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > O apk ja subiu não precisa pensar muito
 
-## 15:31 (10/12)
-Contexto: não relido ainda.
+## Fala 539 · 15:31 (10/12)
+Contexto: a sessão tinha parado ("Parei, senhor. Fico esperando a sua instrução.") e contado: v682 no ar no Teste, a construção do APK ainda rodando na última conferida.
 > Pode me informar por que esta esperando a construção do apk terminar?
 
-## 15:37 (10/12)
-Contexto: não relido ainda.
-> [imagem: v682, conversa com o Argus]
+## Fala 541 · 15:37 (10/12)
+Contexto: [com imagem: v682, a conversa com o Argus]
 > Só queria dizer que estou emocionado
 
-## 15:38 (10/12)
-Contexto: não relido ainda.
+## Fala 543 · 15:38 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Sim
 
-## 16:06 (10/12)
-Contexto: não relido ainda.
-> [imagem: v683 com alto-falantes, espanhol]
+## Fala 545 · 16:06 (10/12)
+Contexto: [com imagem: v683 com os alto-falantes, respostas em espanhol]
 > Funciona muito bem, agora é só deixar mais eficiente. E consertar o microfone
 
-## 16:09 (10/12)
-Contexto: não relido ainda.
+## Fala 547 · 16:09 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Concordo, e também deveriamos ver por que ele ainda demora um pouquinho para pensar
 
-## 16:15 (10/12)
-Contexto: não relido ainda.
+## Fala 549 · 16:15 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Sobre a escada, eu concordo, mas com um detalhe
 
-## 16:16 (10/12)
-Contexto: não relido ainda.
+## Fala 551 · 16:16 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Estou amando as respostas dele agora, quero essa mesma qualidade, e teríamos que ver se ele usa a memória
 
-## 16:17 (10/12)
-Contexto: não relido ainda.
+## Fala 553 · 16:17 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Sim
 
-## 16:21 (10/12)
-Contexto: não relido ainda.
+## Fala 555 · 16:21 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Que lição você vai tirar?
 
-## 16:21 (10/12)
-Contexto: não relido ainda.
+## Fala 557 · 16:21 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Ah sim, pode tirar, e continue
 
-## 16:29 (10/12)
-Contexto: não relido ainda.
+## Fala 559 · 16:29 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Peonto religuei a Stella
 
-## 17:07 (10/12)
-Contexto: não relido ainda.
+## Fala 562 · 17:07 (10/12)
+Contexto: a sessão tinha dito que a construção do APK falhou de novo no teste "modo loja atualização" e que esperava duas coisas dele: "religar a Stella mais uma vez, para a fila da voz andar e a lição de teste sair, e dizer se quer que eu investigue aquele teste para o APK conseguir ser construído."
 > A stela em teoria se atualiza sozinha, sem a necessidade de religar, e sim
 
-## 17:10 (10/12)
-Contexto: não relido ainda.
+## Fala 564 · 17:10 (10/12)
+Contexto: a sessão tinha dito: "O senhor tinha razão: a Stella se atualizou sozinha, sem religar de novo"; a lição de teste saiu às 16:58; o teste que barrava o APK imitava o endereço antigo e foi acertado; aberto: por que o motor de voz travou às 16:19.
 > Continue
 
-## 17:13 (10/12)
-Contexto: não relido ainda.
+## Fala 566 · 17:13 (10/12)
+Contexto: a sessão tinha medido a placa do PC (8 GB; voz quente + programas = 4,2 GB; com o motor de pensar = 7,8 GB, 0,1 livre) e perguntado: "Posso fazer a vez da placa?"
 > Sim
 
-## 17:17 (10/12)
-Contexto: não relido ainda.
+## Fala 568 · 17:17 (10/12)
+Contexto: a sessão tinha feito e provado no PC a vez da placa e dito: "Se quiser testar agora: converse com o Argus como antes."
 > Sem teste automático vou testar
 
-## 17:17 (10/12)
-Contexto: não relido ainda.
+## Fala 570 · 17:17 (10/12)
+Contexto: a sessão tinha perguntado: "Quer que eu tire esses testes automáticos da construção do APK do laboratório, para o APK sair direto e o senhor testar o microfone no celular?"
 > Pode tirar por enquanto
 
-## 17:24 (10/12)
-Contexto: não relido ainda.
+## Fala 572 · 17:24 (10/12)
+Contexto: a sessão tinha tirado os testes automáticos da construção do APK (só no ramo do laboratório) e dito que o teste dele da conversa com voz podia seguir.
 > Alguma coisa, deu errado, ele tenta falar português como se fosse espanhol
 
-## 17:28 (10/12)
-Contexto: não relido ainda.
+## Fala 575 · 17:28 (10/12)
+Contexto: a sessão tinha achado o erro da língua (a 3ª frase de uma resposta em espanhol foi falada como português; a língua passou a ser a da resposta inteira) e avisado que o APK 684 do microfone saiu.
 > Pode só fazer uma coisinha pra mim rapidinho
 
-## 17:29 (10/12)
-Contexto: não relido ainda.
+## Fala 577 · 17:29 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Entra na mesa rapidinho que eu quero mostrar para minha amiga
 
-## ~17:30 (na mesa do app, não nesta conversa) (10/12)
-Contexto: não relido ainda.
+(Entre as falas 577 e 583 ele abriu a mesa do app e escreveu LÁ, não nesta conversa. O que a sessão leu na mesa:)
+
+## Na mesa do app · ~17:30 (10/12)
+Contexto: dito na mesa do LaFouch Teste, lido pela sessão lá.
 > Pode vir à minha tela na aba início, quero mostrar você clicando as coisas.
 
-## 17:32 (na mesa do app) (10/12)
-Contexto: não relido ainda.
+## Na mesa do app · 17:32 (10/12)
+Contexto: dito na mesa do LaFouch Teste, lido pela sessão lá.
 > Aperta a aba de ajustes
 
-## ~17:33 (na mesa do app) (10/12)
-Contexto: não relido ainda.
+## Na mesa do app · ~17:33 (10/12)
+Contexto: dito na mesa do LaFouch Teste, lido pela sessão lá.
 > Obrigado, vou fechar a mesa
 
-## 17:42 (10/12)
-Contexto: não relido ainda.
-> [imagem: erro "Como o pacote tem um conflito com um pacote já existente, o app não foi instalado"]
+## Fala 583 · 17:42 (10/12)
+Contexto: a sessão tinha devolvido a tela dele na mesa e listado o que esperava o teste dele (instalar o APK 684, a voz em espanhol, a voz mais rápida). [só imagem: o erro "Como o pacote tem um conflito com um pacote já existente, o app não foi instalado"]
+> [fala sem texto — só a imagem]
 
-## 19:34 (10/12)
-Contexto: não relido ainda.
+## Fala 585 · 19:34 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > A voz dele agora não sai
 
-## 19:47 (10/12)
-Contexto: não relido ainda.
-> [2 imagens: v685, "pensando…", "preparando a voz"]
+## Fala 587 · 19:47 (10/12)
+Contexto: [com 2 imagens: v685, "pensando…", "preparando a voz"]
 > Consegui mas, eu não entendo eu pensei que já tinha esta frase e esta voz
 
-## 19:50 (10/12)
-Contexto: não relido ainda.
-> o microfone ainda não funciona corretamente, quando eu falo: ele não pega a frase corretamente: eu falo: buen dia - ele escreve bom dia e dali a frase desaparece e não envia, e dali ele não envia mais nada
+## Fala 589 · 19:50 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
+> o microfone ainda não funciona corretamente, quando eu falo: ele não pega a frase corretamente:
+>
+> eu falo: buen dia - ele escreve bom dia
+> e dali a frase desaparece e não envia, e dali ele não envia mais nada
 
-## 19:54 (10/12)
-Contexto: não relido ainda.
+## Fala 591 · 19:54 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > concordo, mas tem detalhes importantes
 
-## 19:55 (10/12)
-Contexto: não relido ainda.
+## Fala 593 · 19:55 (10/12)
+Contexto: (a primeira frase desta fala é ele citando o limite que a sessão tinha escrito)
 > Limite: a primeira frase em espanhol, com a conversa ainda em português, sai como português. Depois que ele responder em espanhol, o ouvido muda sozinho. Este limite não deve acontecer, lembre-se a laulinet e a lulinet vão ser expostas constantemente a pessoas que falam diferentes idiomas
 
-## 19:56 (10/12)
-Contexto: não relido ainda.
+## Fala 595 · 19:56 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > vamos por sua recomendação, mas quero detalhes sobre, seria um unico ouvido?
 
-## 19:58 (10/12)
-Contexto: não relido ainda.
-> me tira uma duvida antes, esse ouvido so serve para "ouvir" né? ele não faz nada a parte de ouvir? Te estou consultado por que depois eu quero que a Stella aprenda a entender diferentes sotaques, como espanhol da espanha, argentina, venezuela, portugues de nordestinos, paulistas e sulistas. Mas esse ouvido tem que treinar a forma que ela ENTENDE as pessoas, e não a voz que tivemos tanto trabalho de construir
+## Fala 597 · 19:58 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
+> me tira uma duvida antes, esse ouvido so serve para "ouvir" né? ele não faz nada a parte de ouvir? Te estou consultado por que depois eu quero que a Stella aprenda a entender diferentes sotaques, como espanhol da espanha, argentina, venezuela, portugues de nordestinos, paulistas e sulistas. 
+>
+> Mas esse ouvido tem que treinar a forma que ela ENTENDE as pessoas, e não a voz que tivemos tanto trabalho de construir
 
-## 19:59 (10/12)
-Contexto: não relido ainda.
+## Fala 599 · 19:59 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > resumindo você propõe um segundo ouvido? é isso?
 
-## 20:00 (10/12)
-Contexto: não relido ainda.
+## Fala 601 · 20:00 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > dois ouvidos de uma pessoa normal, gostei
 
-## 20:11 (10/12)
-Contexto: não relido ainda.
+## Fala 603 · 20:11 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > excelente, outro ponto que eu agora posso elaborar com mais calma, é sobre a escada, realmente o fato do meu computador ser tão limitado, é um problema, mas basicamente, ele pensa primeiro, depois gera a voz, correto?
 
-## 20:12 (10/12)
-Contexto: não relido ainda.
+## Fala 605 · 20:12 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > quase perfeito, nossa escada tem uma falha grave que agora podemos elaborar com calma
 
-## 20:12 (10/12)
-Contexto: não relido ainda.
+## Fala 607 · 20:12 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > o groq ele vai ser ativado para qualquer coisa mais elaborada que uma simples conversa?
 
-## 20:14 (10/12)
-Contexto: não relido ainda.
+## Fala 609 · 20:14 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > ao contrário, para coisas bobas, é para isso que o groq serve, depois elaborariamos melhor para o trabalho da lulinet, minha preocupação é a cota do groq ser gasta tentando resolver um problema complexo. então talvez o gargalo seja apenas meu PC
 
-## 20:16 (10/12)
-Contexto: não relido ainda.
+## Fala 611 · 20:16 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > exatamente, você diz que o PC usa quase todo o espaço para pensar correto? ELE sequer ajuda o groq?
 
-## 20:16 (10/12)
-Contexto: não relido ainda.
+## Fala 613 · 20:16 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > resumindo meu pc é imprestavel agora para pensamento, já que o resultado seria basicamente o mesmo
 
-## 20:16 (10/12)
-Contexto: não relido ainda.
+## Fala 615 · 20:16 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > calma, já vou te dizer onde ta o problema
 
-## 20:17 (10/12)
-Contexto: não relido ainda.
+## Fala 617 · 20:17 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > para que meu pc vai gastar memória com pensamento se no final o resultado do pensamento é igual, com ou sem groq
 
-## 20:17 (10/12)
-Contexto: não relido ainda.
+## Fala 620 · 20:17 (10/12)
+Contexto: a sessão tinha respondido: "Do jeito que a escada funciona hoje, o pensamento do PC nunca é a resposta" (concorda = a do Groq; discorda = sobe ao Haiku; "a única coisa que ele produz é um voto") e proposto: o PC para de pensar nas conversas, o Groq responde o simples, o motor do PC "só de reserva"; "É esse o problema que o senhor estava vendo?" — e, em seguida, a medida do ouvido (língua certa em 120/120; 0,2 s por frase na placa, 0,58 GB).
 > podiamos usar o pc para ele gerar rapidamente a voz, enquanto o groq elabora a resposta, OU fazer o pc realmente funcionar no pensamento para economizar tokens do groq
 
-## 20:19 (10/12)
-Contexto: não relido ainda.
+## Fala 622 · 20:19 (10/12)
+Contexto: a sessão tinha recomendado a primeira opção ("o PC cuida da voz e dos ouvidos, e o Groq pensa"), a segunda só no estudo, e perguntado: "Sigo por esse caminho: PC na voz e nos ouvidos, Groq pensando, e o motor do PC só no estudo e de reserva?"
 > originalmente era para ser PC pensa (se insuficiente) -> groq (se insuficiente) -> claude (haiku -> sonnet -> opus), o problema é que é extremamente ineficiente desta forma, a resposta demora DEMAIS, e faz gastar todas as escadas até chegar no mesmo resultado. por isso descartei a idéia, o pc não esta ajudando vocês, nem para economizar token, o que realmente ajuda são as FERRAMENTAS
 
-## 20:21 (10/12)
-Contexto: não relido ainda.
+## Fala 624 · 20:21 (10/12)
+Contexto: a sessão tinha entendido "ferramentas" como "ter onde buscar a resposta pronta" (a Memória, as consultas, o estúdio e os ouvidos) e perguntado: "É isso que o senhor quer dizer com 'o que realmente ajuda são as ferramentas'?"
 > quando disse o que ajuda são as ferramentas é um exemplo, a ferramenta de aprendizado da stella do ouvido dela que aprende como ajustar a voz para um ser humano, essa ferramenta facilmente economizou milhões de tokens
 
-## 20:24 (10/12)
-Contexto: não relido ainda.
+## Fala 626 · 20:24 (10/12)
+Contexto: a sessão tinha dito: "ferramenta é um trabalho que a Stella aprendeu a fazer sozinha, no PC, sem pedir a um motor que pense" e "PC: a casa das ferramentas. Não pensa nas conversas"; "Entendi certo desta vez?"
 > Quase perfeito sua analogia, tem ferramentas que ficam na nuvem, o pc realmente ajuda como potenciador
 
-## 20:25 (10/12)
-Contexto: não relido ainda.
+## Fala 628 · 20:25 (10/12)
+Contexto: a sessão tinha corrigido: "As ferramentas moram onde servem melhor, e várias ficam na nuvem… O PC é o potenciador"; a escada nova em três linhas (Pensar: Memória, depois Groq, depois Claude só para o complexo; Ferramentas; PC potenciador) e perguntado se podia escrever o esboço.
 > Que outras utilidades reais podemos dar ao pc? Ele tem uma rtx 4060 ti 8gb, 64 gb de memória ram e um Ryzen 7 5700x
 
-## 20:27 (10/12)
-Contexto: não relido ainda.
+## Fala 630 · 20:27 (10/12)
+Contexto: a sessão tinha listado 7 usos para o PC (1 voz e os dois ouvidos; 2 ouvir os áudios dos clientes; 3 a Memória achar pelo sentido; 4 os olhos; 5 fotos das peças; 6 o músculo das sessões; 7 a escola e os estudos à noite).
 > Suas propostas são muito boas, mas temos que analizar duas coisas
 
-## 20:28 (10/12)
-Contexto: não relido ainda.
+## Fala 632 · 20:28 (10/12)
+Contexto: a sessão tinha respondido: "Pode dizer, senhor. Quais são as duas coisas?"
 > Uma se não é proposta repetida, e se for vamos melhorar. Dois: ter a versão da nuvem caso o computador fique desligado e também verificar se já não tem isso na nuvem e melhorar
 
-## 20:33 (10/12)
-Contexto: não relido ainda.
+## Fala 634 · 20:33 (10/12)
+Contexto: a sessão tinha analisado as sete propostas contra o projeto: quatro repetidas; "O 'PC potenciador' de hoje não é ideia nova: é essa regra" (a dele, de 07/12); as novas de verdade são os ouvidos.
 > Concordo mas tem dois pontos importantes. Ponto 4 e 7, eles tem na nuvem também?
 
-## 20:35 (10/12)
-Contexto: não relido ainda.
+## Fala 636 · 20:35 (10/12)
+Contexto: a sessão tinha respondido o ponto 4 chamando de "os olhos" a capacidade de ver imagem ("três degraus que enxergam imagem": motor do PC, Groq, Claude) e o ponto 7 (o estudo do cérebro só roda no PC; a escola da voz precisa da placa).
 > Espera ta me falando dos OLHOS, os olhos do Argus tem claude e groq?
 
-## 20:36 (10/12)
-Contexto: não relido ainda.
+## Fala 638 · 20:36 (10/12)
+Contexto: a sessão tinha se corrigido: "os olhos do Argus" são as sessões; o que ela descrevia é "a capacidade de enxergar uma imagem" (a câmera da Stella).
 > Espera então a ferramenta OLHOS a que faz o Argus ver, e permite vocês verem, é a mesma e roda no meu pc, isso?
 
-## 20:36 (10/12)
-Contexto: não relido ainda.
+## Fala 640 · 20:36 (10/12)
+Contexto: a sessão tinha separado: tirar a foto da tela (a câmera, igual para todos) × entender a foto (as sessões veem por conta própria; o Argus manda a imagem para a escada).
 > E no final como ficou a tabela de ferramentas?
 
-## 20:37 (10/12)
-Contexto: não relido ainda.
+## Fala 642 · 20:37 (10/12)
+Contexto: a sessão tinha dado a tabela de ferramentas (na nuvem × o PC potencia), com três buracos na nuvem (o ouvido que entende gente, o áudio de cliente, o estudo do cérebro) e a linha "Juiz da voz: só no PC".
 > Esse juiz pode ficar na nuvem?
 
-## 20:38 (10/12)
-Contexto: não relido ainda.
+## Fala 644 · 20:38 (10/12)
+Contexto: a sessão tinha respondido que o juiz pode, tecnicamente, mas que recomendava deixar o juiz no PC ao lado do estúdio e guardar na Memória da Stella, na nuvem, o que ele aprendeu.
 > Não pensando melhor, não faz sentido o juiz ser para a nuvem pq ele depende do propio gerador de voz do pc
 
-## 20:39 (10/12)
-Contexto: não relido ainda.
+## Fala 646 · 20:39 (10/12)
+Contexto: a sessão tinha fechado: "O juiz da voz: no PC, junto do estúdio… O que ele aprendeu: cópia na Memória da Stella."
 > E o ouvido que faz entender os clientes? E o estudo de noite?
 
-## 20:40 (10/12)
-Contexto: não relido ainda.
+## Fala 648 · 20:40 (10/12)
+Contexto: a sessão tinha resumido os três: "Juiz da voz e escola da voz: PC. Ouvido que entende clientes: nuvem, e o PC acelera. Estudo do cérebro: nuvem, e o PC acelera."
 > Gostei. Então fica a nova escada, e esses três pontos que você falou, é isso? Então so falta o último detalhe
 
-## 20:46 (10/12)
-Contexto: não relido ainda.
-> Na verdade dois: 1. a escada decidir antes mesmo de gastar o token para ver qual é o nivel que tem que usar. E neste caso precisa ter certas regras também - não faz sentido gastar um sonnet ou opus numa conversa com a lulinet e laulinet. E não faz sentido escolher groq para coisas complexas de programação que eu solicitar pro Argus. 2. O que acontece se 100 pessoas falarem ao mesmo tempo e precisa gerar varias coisas ao mesmo tempo?
+## Fala 650 · 20:46 (10/12)
+Contexto: a sessão tinha escrito "A escada nova: 1. Memória primeiro. 2. Depois o Groq, que responde o que é simples. 3. Depois o Claude, só para o que é complexo. 4. O motor do PC sai das conversas. Fica para ver imagem, estudar e de reserva." e perguntado: "Qual é o último detalhe?"
+> Na verdade dois:
+> 1. a escada decidir antes mesmo de gastar o token para ver qual é o nivel que tem que usar. E neste caso precisa ter certas regras também - não faz sentido gastar um sonnet ou opus numa conversa com a lulinet e laulinet. E não faz sentido escolher groq para coisas complexas de programação que eu solicitar pro Argus.
+>
+> 2. O que acontece se 100 pessoas falarem ao mesmo tempo e precisa gerar varias coisas ao mesmo tempo?
 
-## 20:48 (10/12)
-Contexto: não relido ainda.
+## Fala 652 · 20:48 (10/12)
+Contexto: a sessão tinha proposto decidir o nível "por regra e pela Memória, sem motor nenhum" (quem é o robô — piso e teto na ficha —, quem está falando, que tipo de pedido), com a tabela (Laulinet e Lulinet com cliente: Memória, depois Groq, teto Haiku; Argus em programação complexa: Sonnet, teto Opus, nunca Groq), "Passou do teto, não sobe: chama o senhor", e o "limite honesto: decidir 'isto é complexo' sem pensar vai errar às vezes"; e, para 100 pessoas, que gerar voz nova "não aguenta" (o PC gera uma frase por vez).
 > Agora tenho duas propostas que vai resolver suas preocupações
 
-## 20:50 (10/12)
-Contexto: não relido ainda.
-> Uma lembra dos estudos? Podemos aplicar para geração de vozes a noite. Se uma voz não pode ser gerada por causa de sobrecarga no momento ele fica como estudo para gerar. Assim o cliente não estranha. Resolve 100% o problema da falta de voz. Dois o seu limite honesto pode ser resolvido se a maquina aprender, se fizemos uma ferramenta que sabe que voz é humana e literalmente já não dependemos de apis pagas para gerar voz, O QUE impede da gente fazer uma maquina que decide de forma inteligente qual motor usar?
+## Fala 654 · 20:50 (10/12)
+Contexto: a sessão tinha respondido: "Estou ouvindo, senhor. Quais são as duas propostas?"
+> Uma lembra dos estudos? Podemos aplicar para geração de vozes a noite. Se uma voz não pode ser gerada por causa de sobrecarga no momento ele fica como estudo para gerar. Assim o cliente não estranha. Resolve 100% o problema da falta de voz.
+>
+> Dois o seu limite honesto pode ser resolvido se a maquina aprender, se fizemos uma ferramenta que sabe que voz é humana e literalmente já não dependemos de apis pagas para gerar voz, O QUE impede da gente fazer uma maquina que decide de forma inteligente qual motor usar?
 
-## 20:53 (10/12)
-Contexto: não relido ainda.
+## Fala 656 · 20:53 (10/12)
+Contexto: a sessão tinha concordado com as duas e descrito "uma máquina que aprende qual motor usar" (o gabarito na Experiência; à noite refazer uma amostra das perguntas nos motores mais baratos; piso e teto como trilho).
 > A máquina qual a diferença dela para a maquina que decide que motor usar agora?
 
-## 20:56 (10/12)
-Contexto: não relido ainda.
+## Fala 658 · 20:56 (10/12)
+Contexto: a sessão tinha se corrigido: "a máquina que eu propus já existe em boa parte. É a 'escada inteligente' que o senhor desenhou em 08/12"; "Não é uma máquina nova. São quatro melhorias na que já existe: 1. O peso também decide pular o Groq no que é programação. 2. Piso e teto por robô, como trilho. 3. Aprender também para baixo, refazendo perguntas à noite nos motores mais baratos. 4. O motor do PC sair do par".
 > Exatamente, é uma melhoria da maquina que já temos, com um detalhe: se a máquina for suficientemente inteligente, ela vai fazer a gente economizar token
 
-## 21:00 (10/12)
-Contexto: não relido ainda.
+## Fala 660 · 21:00 (10/12)
+Contexto: a sessão tinha dito de onde vem a economia e acrescentado: "Uma honestidade sobre o 'suficientemente inteligente': ela só fica assim com casos para aprender. Nos primeiros dias, quem segura o gasto são os trilhos".
 > Elabore seu ponto "uma honestidade"
 
-## 21:01 (10/12)
-Contexto: não relido ainda.
+## Fala 662 · 21:01 (10/12)
+Contexto: a sessão tinha elaborado quatro riscos (com poucos casos aprende devagar; pode aprender errado; o gabarito é raro; a Lulinet e a Laulinet começam do zero) e concluído: "Eu não prometeria ao senhor uma máquina esperta na primeira semana."
 > Errado, o sistema de voz de robo também não sabia nada, e errava, para isso serve o gabarito e os estudos
 
-## 21:03 (10/12)
-Contexto: não relido ainda.
+## Fala 664 · 21:03 (10/12)
+Contexto: a sessão tinha dado razão a ele ("Tratei a falta de casos como um limite para esperar passar. O senhor está dizendo que é um trabalho a fazer, do mesmo jeito que foi feito na voz") e proposto o gabarito da escada, usando os créditos de API que vencem sábado.
 > Eu posso ir ALÉM sobre seu ponto, podemos fazer varias sessões simultaneas para todos esses estudos, e assim atingirmos a eficiência maxima até o sabado
 
-## 21:04 (10/12)
-Contexto: não relido ainda.
+## Fala 666 · 21:04 (10/12)
+Contexto: a sessão tinha listado as frentes de estudo (A gabarito da escada; B entender o cliente; C estudo do cérebro na nuvem; D livros do professor; E ouvido que entende gente; F escola da voz; G gravar à noite as vozes prováveis) e perguntado: "O senhor quer começar por quais?"
 > Primeiro quero começar com a escada nova
 
-## 21:07 (10/12)
-Contexto: não relido ainda.
+## Fala 668 · 21:07 (10/12)
+Contexto: a sessão tinha escrito o esboço da escada nova (4 mudanças: o PC sai do par — fica para ver imagem, estudar e de reserva; o peso decide quem não entra; piso e teto por robô; aprende para baixo com gabarito e estudo), avisado que muda a regra dele de 08/12 ("usa PC + Groq + Claude; se o Groq cair, continua com PC + Claude") e perguntado: "O senhor aprova as mudanças 1, 2 e 3, com esses trilhos?"
 > Últimas duvidas: e se quando o groq acaba, o pc toma o lugar? Meu pc se quer faz respostas boas?
 
-## 21:08 (10/12)
-Contexto: não relido ainda.
+## Fala 670 · 21:08 (10/12)
+Contexto: a sessão tinha respondido que, pelo único número que existe (08/12), o PC não faz respostas boas, e proposto a ordem de reserva quando o Groq acabar: "1. A Memória… 2. O Haiku entra… 3. O PC só como último recurso"; "Ajusto o esboço com essa ordem de reserva (Memória, Haiku, e o PC por último)?"
 > Tira o Pc tive uma idéia melhor, o Haiku custa quanto?
 
-## 21:10 (10/12)
-Contexto: não relido ainda.
+## Fala 672 · 21:10 (10/12)
+Contexto: a sessão tinha dito "Tirado, senhor: o PC sai do pensamento por inteiro" e dado o preço do Haiku (US$ 0,10 / 0,50 por milhão; perto de US$ 0,0004 por resposta; um dólar paga umas 2.500 respostas — estimativa); "Qual é a ideia melhor?"
 > Justamente, 1 dólar por dia de haiku, isso também ajuda nos estudos da stella, e TEM  mais uma, que eu esqueci completamente e essa é a mais eficiente e a melhor de todas
 
-## 21:10 (10/12)
-Contexto: não relido ainda.
+## Fala 674 · 21:10 (10/12)
+Contexto: a sessão tinha dito: "Entendi a primeira, senhor: um teto de 1 dólar por dia para o Haiku… o Haiku vira o lugar natural de reserva quando o Groq acabar, e o PC não precisa pensar nunca. Qual é a outra, a melhor de todas?"
 > O plano do claude
 
-## 21:11 (10/12)
-Contexto: não relido ainda.
+## Fala 676 · 21:11 (10/12)
+Contexto: a sessão tinha separado "os créditos de API que vêm com o plano" e "o uso do plano em si, pelas sessões" (o olho–PC), levantado um cuidado sobre os termos para atender o público pelo plano, e perguntado: "Qual é a ideia do senhor para o plano: o trabalho pesado do Argus, os estudos da Stella, ou as duas coisas?"
 > Você não entende ja tem o plano do claude embutido no sistema stella
 
-## 21:14 (10/12)
-Contexto: não relido ainda.
+## Fala 678 · 21:14 (10/12)
+Contexto: a sessão tinha lido o livro das cotas ("o plano do mês": os degraus pagos gastam primeiro os créditos do ciclo; a reserva só em emergência; uma cota própria para o estudo) e escrito a escada "mais simples": "1. Memória. 2. Groq, para o simples. 3. Claude pelo plano do mês: Haiku como reserva e para o que o Groq não resolve, Sonnet e Opus para o pesado, dentro do teto de cada robô. 4. A sobra do mês vira estudo. 5. O PC é só potenciador"; "Ajusto o esboço com isso?"
 > Sim, e me diz ai eu pensei em tudo né?
 
-## 21:16 (10/12)
-Contexto: não relido ainda.
+## Fala 680 · 21:16 (10/12)
+Contexto: a sessão tinha ajustado o esboço ("3. Claude pelo plano do mês: Haiku quando o Groq não resolve, acaba ou cai…") e perguntado: "O senhor aprova a escada nova como está no esboço, para eu implementar as mudanças 1, 2 e 3?"
 > Sua escada nova precisa de ajustes, você disse groq para quando não resolve, sendo que a escada decide antes mesmo qual motor usar
 
-## 21:18 (10/12)
-Contexto: não relido ainda.
+## Fala 682 · 21:18 (10/12)
+Contexto: a sessão tinha corrigido: "O certo: a máquina escolhe um motor antes de gastar. Não tenta um depois do outro." (1. Memória; 2. a máquina escolhe um motor, sem pensar, com o trilho do robô, quem está falando, o peso e o tipo da pergunta, o que o gabarito e a Experiência ensinaram; 3. esse motor responde); "Sobram duas exceções, e nenhuma é o método": o motor escolhido está fora → entra o seguinte que o trilho permite; o motor escolhido respondeu sem certeza → sobe um degrau dentro do trilho, ou pendência no teto, e vira caso de estudo. "Essa segunda exceção eu mantive por conta própria… Se o senhor preferir que ela nunca suba e só registre o erro para o estudo, eu tiro. Está certo assim?"
 > Sim
 
-## 21:21 (10/12)
-Contexto: não relido ainda.
+## Fala 684 · 21:21 (10/12)
+Contexto: a sessão tinha guardado a aprovação e perguntado: "O senhor quer que eu renasça numa conversa nova para implementar, ou que comece agora aqui?"
 > Concordo em renascer, você fez um ótimo trabalho
 
-## 21:24 (10/12)
-Contexto: não relido ainda.
+## Fala 686 · 21:24 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Tem como você fazer ela herdar? Por favor
 
-## 21:34 (10/12)
-Contexto: não relido ainda.
+## Fala 688 · 21:34 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Posso excluir essa sessão ou ainda não?
 
-## 22:42 (10/12)
-Contexto: não relido ainda.
+## Fala 690 · 22:42 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
 > Escreva em work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md TODAS as propostas, correções e decisões do dono desta conversa, nas palavras dele, com a hora e o contexto de cada uma (o que ele estava respondendo), sem resumir e sem interpretar. Commit e push no main.
+
+# DEPOIS DO PEDIDO (10/12 22:54 em diante) — as falas dele enquanto este arquivo era escrito
+
+## 22:54 (10/12)
+Contexto: a sessão tinha avisado que o arquivo estava incompleto e que tinha agendado uma continuação para dali a cerca de uma hora.
+> espera por que você fez esse agendamento? isso não vai criar outra sessão?
+
+## 22:55 (10/12)
+Contexto: a sessão tinha respondido que o agendamento é um recado para esta mesma conversa, não uma sessão nova.
+> ah entendi, pode continuar
+
+## 22:58 (10/12)
+Contexto: não relido — a fala da sessão que veio antes é longa demais para a releitura; ver a conversa.
+> duvida: não era mas facil um documento no github? (
+
+## 22:59 (10/12)
+Contexto: a sessão tinha respondido que o arquivo já está no GitHub e que as palavras exatas dele só existem nesta conversa.
+> e conseguiu passar tudo para eu continuar o projeto na outra sessão?
+
+## 22:59 (10/12)
+Contexto: a sessão tinha listado o que passou para a outra sessão (o cartão da Fênix, a escada nova no esboço, a lista viva, o caderno) e o que não passou.
+> ela interpretou errado, por isso meu pedido
+
+## 23:00 (10/12)
+Contexto: a sessão tinha perguntado: "o que ela interpretou errado?"
+> ela já mexeu e fez errado, por isso estou pedindo para você passar as informações, assim ela corrigir
+
+## 23:01 (10/12)
+Contexto: a sessão tinha deixado um recado no status e um aviso no topo do cartão da Fênix apontando para as falas dele sobre a escada nova (20:11–21:18).
+> então ja posso continuar no projeto? se bem que o da voz é importante também
+
+## 00:05 (11/12)
+Contexto: a sessão tinha recomendado continuar com a escada e deixar a voz para depois de o arquivo fechar.
+> eu fiz besteira, arquivei sua sessão e isso impediu de você passar a outra sessão a conversa
