@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "medida de precaução: o ouvido (sem dizer a língua) escuta as falas que o Argus gerou, as boas e as duas erradas — melhora da medida de ontem",
- "arquivos": [
-  "work/esbocos/voz-qualidade/medir/ouvido_gente.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796987442.529075,
+   "r": "medida de precaução do ouvido pronta para rodar na placa do PC (as falas geradas do Argus); falta o pedido 'estuda' e ler o resultado"
+  },
   {
    "t": 1796983379.8517392,
    "r": "tirar fala do banco: regra de teste (o PC apaga o .mp3 do robô dele) + ponte_stella.banco_tira + pedido {setor voz, tira} no plantão; falta publicar a regra no teste e o dono permitir a escrita na pasta do PC para o pedido das falas 9 e 12"
@@ -40,10 +42,6 @@
   {
    "t": 1796960313.2096944,
    "r": "estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir"
-  },
-  {
-   "t": 1796958646.8793623,
-   "r": "PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados"
   }
  ],
  "leu": 1796987438.636246,
@@ -55,6 +53,6 @@
   "N": 8.6,
   "passos": 402,
   "renascer": true,
-  "em": 1796987439.6089559
+  "em": 1796987442.5802605
  }
 }
