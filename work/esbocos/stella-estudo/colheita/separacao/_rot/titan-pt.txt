@@ -1,0 +1,86 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+cu;reencontro-depois-de-muito-tempo
+cu;comeco-da-semana
+cu;fim-de-semana
+cu;perguntar-se-esta-bem
+cu;chamar-so-pelo-nome
+cu;perguntar-se-esta-ai
+cu;despedir-ate-ja
+cu;despedir-ate-amanha
+cu;vai-dormir
+cu;vai-viajar
+dd;agradecer-de-leve
+dd;agradecer-muito
+dd;agradecer-por-um-trabalho
+re;elogiar-o-robo
+re;reclamar-do-robo
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+og;pedir-um-momento
+og;voltar-depois-de-fazer-esperar
+og;confirmar-ordem
+og;cancelar-ordem
+og;perguntar-se-terminou
+fl;pedir-o-que-o-robo-nao-consegue
+ne;pedir-mais-detalhe
+sr;o-que-o-robo-faz
+cu;chamar-sem-pedido;;;entre cumprimento e ordem geral: o dono só chama e se põe ali, sem pedido
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "dia ruim" sem motivo dito fica sentimento
+se;esta-preocupado
+se;esta-feliz
+se;esta-animado
+se;esta-com-pressa
+sr;quem-e-o-robo
+sr;nome-do-robo
+sr;como-o-robo-esta;;;entre sobre o robô e cumprimento: "e você, como está?" é parte do cumprimento
+dd;responder-de-nada
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;silencio-ou-hesitacao
+og;ok-solto
+dd;dono-ri
+jr;ser-franco
+tr;vale-dar-desconto;preco;f
+tr;baixar-um-preco;preco;f
+tr;subir-um-preco;preco;f
+tr;fazer-promocao;preco
+se;preocupado-com-dinheiro;;;entre sentimento e trabalho: a aflição é com as contas da loja, que são o ofício do Titan
+tr;mes-foi-bom;contas;f
+tr;como-foi-o-dia-de-vendas;contas;f
+tr;conselho-para-uma-compra;decis
+tr;gastar-por-impulso;contas
+tr;segurar-gastos;contas
+tr;cambio-ajuda;contas;f
+tr;comemorar-venda-boa;contas;;entre trabalho e sentimento: é alegria, mas sobre a venda (o Titan comenta o número)
+tr;reclamar-de-custo;contas;f
+tr;revisar-uma-conta;contas;f
+tr;nao-mudar-nada-sem-o-dono;decis
+tr;dono-da-o-sim;decis
+tr;perguntar-a-margem;preco;f
+tr;criar-um-cupom;preco
+tr;cliente-pediu-desconto;preco;f
+tr;fornecedor-cobrando-mais;contas;f
+tr;lembrar-de-conta-a-pagar;contas
+tr;peca-da-lucro;preco;f
+og;dono-discorda;;;entre ordem geral e trabalho: o dono discorda de um conselho do ofício; a resposta acata sem brigar
+tr;opiniao-sobre-ideia-de-colega;decis
+tr;medo-de-perder-clientes-pelo-preco;preco;f
+tr;melhor-esperar-ou-fazer-ja;decis
+jr;pedir-para-tranquilizar;;;entre jeito de responder e sentimento: o dono pede um tom (tranquilizar), por trás há preocupação
+tr;cuidar-do-ar-de-luxo;preco
+tr;resumo-das-contas;contas;f
+tr;pode-contratar-alguem;decis;f
+tr;vender-mais-barato-para-girar-estoque;preco;f

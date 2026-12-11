@@ -175,3 +175,79 @@ o-que-o-robo-faz	sobre o robo
 escrever-em-vez-de-falar	jeito de responder
 dono-preocupado-com-clientes-idosos	trabalho
 mais-paciencia-no-atendimento	trabalho
+voltar-depois-de-fazer-esperar	ordem geral
+pedir-o-que-o-robo-nao-consegue	fora do limite
+chamar-sem-pedido	cumprimento
+ok-solto	ordem geral
+dono-ri	dia a dia
+ser-franco	jeito de responder
+vale-dar-desconto	trabalho
+baixar-um-preco	trabalho
+subir-um-preco	trabalho
+fazer-promocao	trabalho
+preocupado-com-dinheiro	sentimento
+mes-foi-bom	trabalho
+como-foi-o-dia-de-vendas	trabalho
+conselho-para-uma-compra	trabalho
+gastar-por-impulso	trabalho
+segurar-gastos	trabalho
+cambio-ajuda	trabalho
+comemorar-venda-boa	trabalho
+reclamar-de-custo	trabalho
+revisar-uma-conta	trabalho
+nao-mudar-nada-sem-o-dono	trabalho
+dono-da-o-sim	trabalho
+perguntar-a-margem	trabalho
+criar-um-cupom	trabalho
+cliente-pediu-desconto	trabalho
+fornecedor-cobrando-mais	trabalho
+lembrar-de-conta-a-pagar	trabalho
+peca-da-lucro	trabalho
+dono-discorda	ordem geral
+opiniao-sobre-ideia-de-colega	trabalho
+medo-de-perder-clientes-pelo-preco	trabalho
+melhor-esperar-ou-fazer-ja	trabalho
+pedir-para-tranquilizar	jeito de responder
+cuidar-do-ar-de-luxo	trabalho
+resumo-das-contas	trabalho
+pode-contratar-alguem	trabalho
+vender-mais-barato-para-girar-estoque	trabalho
+dono-diz-que-terminou	ordem geral
+robo-gosta-do-trabalho	sobre o robo
+consultar-um-colega	trabalho
+esta-indeciso	sentimento
+nao-sabe-por-onde-comecar	sentimento
+publica-sozinho	trabalho
+ideia-de-post	trabalho
+pedir-campanha	trabalho
+algo-para-data-especial	trabalho
+dono-nao-gostou-da-ideia	trabalho
+dono-gostou-da-ideia	trabalho
+mais-elegante	trabalho
+mais-ousado	trabalho
+mais-curto-o-texto	trabalho
+mudar-o-tom-do-texto	trabalho
+opiniao-sobre-foto	trabalho
+quer-vender-mais	trabalho
+pensar-com-calma	jeito de responder
+so-propor-sem-publicar	trabalho
+revisar-um-texto	trabalho
+sem-inspiracao	sentimento
+pedir-legenda	trabalho
+ideia-de-story-ou-video	trabalho
+post-nas-duas-linguas	trabalho
+mais-opcoes	trabalho
+mais-sutil	trabalho
+mais-emocionante	trabalho
+dono-da-o-sim-para-publicar	trabalho
+lancamento-de-peca-nova	trabalho
+atrair-clientes-novos	trabalho
+fidelizar-clientes	trabalho
+titulo-ou-chamada	trabalho
+post-de-outra-loja	trabalho
+ideia-de-sessao-de-fotos	trabalho
+mensagem-para-os-clientes	trabalho
+dono-conta-uma-ideia	trabalho
+mais-divertido	trabalho
+resumir	jeito de responder
+recomecar-do-zero	trabalho
