@@ -1078,3 +1078,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > EU SOLICITEI A REMOÇÃO DO PC na escada, o ARGUS NÃO TEM MAIS O MOTOR DO PC, precisamos terminar urgente esse Argus. 
 >
 > O Argus do Pc e o Argus da nuvem são O MESMO ARGUS
+
+293 · 20:25 · Contexto: a sessão disse que a parte do app e da nuvem (o canal até o celular fora da mesa; o app aceitar o Argus pedindo a vez) não era dela pela regra 1b, e perguntou: a APP e a NUVEM respondem os recados, ou o dono autoriza por escrito a ESBOCO a ler e mexer no app e na nuvem para isso?
+> Não existe sessão app e nuvem, te dou autorização
