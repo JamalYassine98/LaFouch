@@ -238,6 +238,7 @@
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
 - **cotas-trava** — IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
+- **escada-nova** — esboço pronto — esperando o dono (ajuste da escada inteligente de 08/12)
 - **escritorio-argus** — esboço pronto — esperando o dono
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
 - **gravador-de-bordo** — IMPLEMENTAR (APP + NUVEM + ESBOCO) — aprovado 06/12 00:32 — ENTRA ANTES do teste único (dono 00:33), junto com B2, B8 e cotas: APP o registro (relatorio.js, nos dois canais) e a tela do caso (mudanca.patch sobre 41dbf070e); NUVEM a entrega do oficial na nuvem de teste e os casos; ESBOCO a leitura do Argus
