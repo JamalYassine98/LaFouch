@@ -304,6 +304,7 @@
 - para **APP**: v671 publicada no Teste pela ESBOCO (ordem do dono 09/12 17:37): a tela real, passo 1 — commit 928a52d28 no teu ramo app/atualiza-ao-vivo (tvCumpre sem o desvio
 - para **APP**: v672 e v673 publicadas no Teste pela ESBOCO (dono 09/12): no teu ramo, 44e713195 (o nome da ordem mora em o.doc — o view voltou) e fabc63bfa (a ordem aba diz qu
 - para **APP**: APROVADO pelo dono 10/12 15:08: o Argus fala no laboratório (Fila argus-fala). A tela é EXATAMENTE work/esbocos/argus-fala/mudanca.patch (base esboco/tela-real 
+- para **APP**: DONO 11/12 20:02–20:18 (falas 282–292, work/esbocos/PROPOSTAS-DO-DONO-11-12.md; planos.py cartao argus): o Argus é UM só, os olhos são ferramentas DELE (não nas
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: CHAT ÚNICO P3 (aprovado 08/12, item 8: 'app em segundo plano → a notificação do celular; tocar abre a conversa'): no APK, com o app fechado, quem avisa é o push
 - para **NUVEM**: MESA — OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: 'cadê as outras sessões? já não preciso mais chamar vocês na nuvem; o Claude Code tá aberto e o PC tá ligado'
