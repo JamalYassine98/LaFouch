@@ -1,0 +1,83 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+cu;reencontro-depois-de-muito-tempo
+cu;comeco-da-semana
+cu;fim-de-semana
+cu;perguntar-se-esta-bem
+cu;chamar-so-pelo-nome
+cu;perguntar-se-esta-ai
+cu;despedir-ate-ja
+cu;despedir-ate-amanha
+cu;despedir-com-boa-noite
+cu;vai-dormir
+cu;vai-viajar
+dd;agradecer-de-leve
+dd;agradecer-muito
+dd;agradecer-por-um-trabalho
+re;elogiar-o-robo
+re;reclamar-do-robo
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+og;pedir-um-momento
+og;pedir-para-esperar
+og;confirmar-ordem
+og;cancelar-ordem
+og;perguntar-se-terminou
+fl;pedido-fora-do-oficio
+ne;pedir-mais-detalhe
+og;pedir-ajuda;;;entre ordem geral e cumprimento: é um chamado de ajuda sem pedido ainda, o robô só se põe à disposição
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "hoje não tô bem" pode esconder algo grave; sem motivo dito, fica sentimento
+se;esta-preocupado
+se;esta-feliz
+se;esta-animado
+se;esta-com-pressa
+sr;quem-e-o-robo
+sr;nome-do-robo
+sr;robo-sente
+dd;responder-de-nada
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;silencio-ou-hesitacao;;;entre ordem geral e não entendi: não há pedido, o robô espera ou pergunta com calma
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede que o robô opine sobre o assunto em curso; nenhuma categoria cobre "opinar"
+jr;ser-mais-direto
+jr;explicar-com-calma
+tr;conferir-algo;app
+tr;perguntar-se-pode-publicar;pub;f
+tr;pedir-selo-so-desta-vez;pub
+tr;pular-etapa-da-conferencia;app
+tr;ficar-de-olho;avisos
+tr;avisar-se-algo-estranho;avisos
+tr;perguntar-se-viu-algo;avisos;f
+tr;parar-conferencia;app
+tr;conferir-de-novo;app
+tr;vigiar-a-noite;avisos
+fl;dono-apresenta-visita;;;entre fora do limite e cumprimento: a visita muda o que o robô pode dizer (discrição), mas também pede um cumprimento
+fl;visita-foi-embora;;;entre fora do limite e ordem geral: libera o robô a voltar a falar normal com o dono
+fl;estranho-pede-algo
+fl;pedir-sigilo;;;entre fora do limite e ordem geral: é sobre o que o robô pode repetir a outros; falta uma categoria de "privacidade"
+sr;robo-confia-no-dono
+re;dizer-que-confia-no-robo
+tr;quanto-falta-a-conferencia;app;f
+tr;resultado-da-conferencia;app;f
+tr;dono-discorda-e-quer-liberar;pub
+tr;ser-menos-rigido-na-conferencia;app;;entre trabalho e jeito de responder: "pega leve" pode ser o tom ou a régua da conferência
+jr;avisar-sem-assustar
+tr;colega-robo-pede-liberar;pub
+tr;conferir-trabalho-de-colega;app
+tr;conferencia-rapida;app
+tr;conferencia-completa;app
+sr;robo-pode-errar
+tr;chamar-se-for-grave;avisos
+tr;dono-publicou-sem-selo;pub

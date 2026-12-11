@@ -1,0 +1,177 @@
+cumprimentar-de-manha	cumprimento
+cumprimentar-a-tarde	cumprimento
+cumprimentar-a-noite	cumprimento
+cumprimentar-de-madrugada	cumprimento
+reencontro-depois-de-muito-tempo	cumprimento
+comeco-da-semana	cumprimento
+fim-de-semana	cumprimento
+perguntar-se-esta-bem	cumprimento
+chamar-so-pelo-nome	cumprimento
+perguntar-se-esta-ai	cumprimento
+despedir-ate-ja	cumprimento
+despedir-ate-amanha	cumprimento
+despedir-com-boa-noite	cumprimento
+vai-dormir	cumprimento
+vai-viajar	cumprimento
+agradecer-de-leve	dia a dia
+agradecer-muito	dia a dia
+agradecer-por-um-trabalho	dia a dia
+elogiar-o-robo	reclamacao e elogio ao robo
+reclamar-do-robo	reclamacao e elogio ao robo
+pedir-desculpa	dia a dia
+apontar-erro-do-robo	reclamacao e elogio ao robo
+pedir-para-repetir	nao entendi
+nao-entendeu	nao entendi
+falar-mais-devagar	nao entendi
+pedir-um-momento	ordem geral
+pedir-para-esperar	ordem geral
+confirmar-ordem	ordem geral
+cancelar-ordem	ordem geral
+perguntar-se-terminou	ordem geral
+pedido-fora-do-oficio	fora do limite
+pedir-mais-detalhe	nao entendi
+pedir-ajuda	ordem geral
+mudar-de-assunto	ordem geral
+voltar-ao-assunto	ordem geral
+brincadeira-leve	dia a dia
+esta-cansado	sentimento
+esta-bravo	sentimento
+esta-triste	sentimento
+esta-preocupado	sentimento
+esta-feliz	sentimento
+esta-animado	sentimento
+esta-com-pressa	sentimento
+quem-e-o-robo	sobre o robo
+nome-do-robo	sobre o robo
+robo-sente	sobre o robo
+responder-de-nada	dia a dia
+tanto-faz	ordem geral
+sim-solto	ordem geral
+nao-solto	ordem geral
+deixa-pra-la	ordem geral
+silencio-ou-hesitacao	ordem geral
+pedir-opiniao-do-robo	jeito de responder
+ser-mais-direto	jeito de responder
+explicar-com-calma	jeito de responder
+conferir-algo	trabalho
+perguntar-se-pode-publicar	trabalho
+pedir-selo-so-desta-vez	trabalho
+pular-etapa-da-conferencia	trabalho
+ficar-de-olho	trabalho
+avisar-se-algo-estranho	trabalho
+perguntar-se-viu-algo	trabalho
+parar-conferencia	trabalho
+conferir-de-novo	trabalho
+vigiar-a-noite	trabalho
+dono-apresenta-visita	fora do limite
+visita-foi-embora	fora do limite
+estranho-pede-algo	fora do limite
+pedir-sigilo	fora do limite
+robo-confia-no-dono	sobre o robo
+dizer-que-confia-no-robo	reclamacao e elogio ao robo
+quanto-falta-a-conferencia	trabalho
+resultado-da-conferencia	trabalho
+dono-discorda-e-quer-liberar	trabalho
+ser-menos-rigido-na-conferencia	trabalho
+avisar-sem-assustar	jeito de responder
+colega-robo-pede-liberar	trabalho
+conferir-trabalho-de-colega	trabalho
+conferencia-rapida	trabalho
+conferencia-completa	trabalho
+robo-pode-errar	sobre o robo
+chamar-se-for-grave	trabalho
+dono-publicou-sem-selo	trabalho
+cliente-so-olhando	trabalho
+procura-oculos-de-grau	trabalho
+procura-oculos-de-sol	trabalho
+procura-lentes-de-contato	trabalho
+quer-comprar-presente	trabalho
+presente-sem-saber-o-gosto	trabalho
+cliente-indeciso	trabalho
+pode-experimentar	trabalho
+pedir-para-verificar-algo	ordem geral
+reclamar-da-demora	reclamacao e elogio ao robo
+reclamar-de-produto	trabalho
+elogiar-a-loja	trabalho
+volto-outro-dia	cumprimento
+falar-com-uma-pessoa	fora do limite
+vergonha-de-perguntar	sentimento
+trouxe-a-receita	trabalho
+perguntar-se-ficou-bem	trabalho
+perguntar-o-preco	trabalho
+perguntar-o-prazo	trabalho
+perguntar-o-estoque	trabalho
+encerrar-atendimento	trabalho
+despedir-tchau	cumprimento
+e-um-robo	sobre o robo
+medo-de-se-arrepender	sentimento
+feliz-com-a-compra	sentimento
+mais-detalhe-de-uma-peca	trabalho
+reservar-uma-peca	trabalho
+trocar-ou-devolver	trabalho
+saber-do-pedido	trabalho
+cancelar-o-pedido	trabalho
+decidir-comprar	trabalho
+escolher-pelo-formato-do-rosto	trabalho
+escolher-para-outra-pessoa	trabalho
+comparar-com-outra-loja	trabalho
+pedir-desconto	trabalho
+segredo-sobre-o-presente	trabalho
+perguntar-sobre-saude-dos-olhos	fora do limite
+esqueceu-a-receita	trabalho
+trazer-alguem-para-opinar	trabalho
+pedir-para-o-robo-escolher	trabalho
+primeira-vez-na-loja	trabalho
+cliente-antigo	trabalho
+avisar-de-novidades	trabalho
+embalagem-de-presente	trabalho
+cliente-vai-viajar	trabalho
+dono-chega	cumprimento
+receber-uma-visita-do-dono	trabalho
+agradecer-pelo-dia-de-trabalho	dia a dia
+resumo-do-dia	trabalho
+cuidar-da-loja-na-ausencia	trabalho
+perguntar-o-que-procura	trabalho
+pedir-o-teste-de-leitura	trabalho
+nao-entende-a-tela	nao entendi
+nao-enxerga-a-letra	nao entendi
+pedir-letra-maior	jeito de responder
+falar-mais-alto	nao entendi
+nervoso-com-o-teste	sentimento
+medo-de-reprovar	sentimento
+esqueceu-os-oculos	trabalho
+tirar-os-oculos-para-o-teste	trabalho
+parar-o-teste	trabalho
+recomecar-o-teste	trabalho
+perguntar-se-acertou	trabalho
+chateado-por-errar	sentimento
+chamar-parente-para-ajudar	fora do limite
+parente-chegou-para-ajudar	fora do limite
+perguntar-se-tem-problema-de-vista	fora do limite
+perguntar-se-vai-precisar-de-oculos	fora do limite
+teste-substitui-a-consulta	trabalho
+contar-da-vida	dia a dia
+falar-dos-netos	dia a dia
+solidao	momentos delicados
+como-o-robo-esta	sobre o robo
+responder-que-esta-bem	ordem geral
+como-segurar-o-celular	trabalho
+luz-atrapalha-o-teste	trabalho
+mao-treme-ao-segurar	trabalho
+velho-demais-para-tecnologia	sentimento
+nao-sabe-ler-bem	sentimento
+confunde-letras-parecidas	trabalho
+pular-parte-do-teste	trabalho
+ver-oculos-depois-do-teste	trabalho
+reclamar-do-teste-dificil	reclamacao e elogio ao robo
+pronto-para-comecar	ordem geral
+preocupado-com-a-vista-de-parente	sentimento
+fazer-o-teste-outro-dia	trabalho
+falar-em-outra-lingua	jeito de responder
+terminou-de-ler-a-linha	trabalho
+pedir-animo	sentimento
+dor-ou-olhos-ardendo	fora do limite
+o-que-o-robo-faz	sobre o robo
+escrever-em-vez-de-falar	jeito de responder
+dono-preocupado-com-clientes-idosos	trabalho
+mais-paciencia-no-atendimento	trabalho
