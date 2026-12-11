@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 20:29:59",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.02,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.56,
+  "cinco_horas": 0.23,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 20:44:24",
+ "minutos": 14.1,
+ "resumo": "Terminei o estudo, o como fazer e a mudança no ramo, sem publicar nada. Só compilei: `py_compile` e `node --check` passaram. Nenhuma prova nem simulação rodou e nada foi visto no celular.\n\n**Fonte do Teste de hoje:** é o ramo `app/atualiza-ao-vivo`, v686, commit 0f68e7046 (10/12 19:52). O main não tem `src/nucleo`: o condutor e o chat do app só existem nesse ramo. Não confirmei a versão no ar porque o acesso ao endereço foi negado daqui. A nuvem de teste é a do main: `functions/sala.js`, `mesa.js`, `stellamesa.js` e as regras em `firestore.rules`, que geram `firestore.teste.rules`.\n\n**Por que hoje ele não vê:** as ordens só correm numa sala, e a sala só nasce quando o senhor liga o laboratório. Mesmo na mesa, as mãos dele tocam o aparelho dele no PC, não o seu celular.\n\n**Como fazer, em 5 linhas:**\n1. \"Argus, entra na aba ajustes\" → ele responde, sem gastar cérebro: \"Posso ir até a sua tela, senhor?\".\n2. O app mostra o mesmo pedido da sessão: \"Argus · Posso ir até a sua tela? · Pode ›\".\n3. No \"Pode ›\", o app abre uma sala só dele (sem a janela Mesa) e reenvia a mesma mensagem com o código.\n4. O Argus entra e usa as mesmas ordens da sessão: puxa → coleta → aba/toca → solta → fim. A sala dele apaga no fim.\n5. Ele diz no chat o que viu ou fez. As travas não mudam: só com ordem sua, nunca botão de perigo (agora conferido também pela ação do botão), um \"Pode\" vale uma vez, só no Teste.\n\n**O que mudou no ramo `pc/esboco/esboco-1211-202713`:**\n- **Stella:** `maos/aparelho.py` (o mesmo jeito de ver e tocar para o aparelho dele e para a sua tela), `setor_app/ao_vivo.py`, `central/vigia.py` (sai o \"não tenho as minhas mãos\"), `central/ponte_stella.py`, `motor/pede_stella.py`. Acertei à mão `prova_maos_gesto` e `prova_b2_ciclo`.\n- **Nuvem:** em `firestore.rules`, a conversa passa a aceitar o código da sala. Remontei `firestore.teste.rules` com `tools/regras-teste.py`.\n- **App:** o patch `work/esbocos/argus-tela-do-dono/mudanca.patch`, sobre o commit 0f68e7046, mexe em `teste-ao-vivo.js` e `chat-unico.js`.\n- O como fazer completo está no fim de `work/esbocos/sessoes-potenciadas/ESBOCO.md`.\n\n**Provas que a mudança toca e não rodaram:** `prova_maos_gesto`, `prova_b2_ciclo`, `prova_varios_passos`, `prova_vigia_entra`, `prova_mesa_argus`, `prova_chat_pc`, as do `ao_vivo`, e `functions/teste-regras-teste.js` e `teste-sala.js`.\n\n**O que falta para publicar, nesta ordem:**\n1. **Precisa do senhor:** publicar as regras do teste pelo robô `publicar-nuvem.yml` (onde=teste, o_que=regras). Sem elas, o reenvio leva recusa (403). O `firestore.rules` também é o do oficial, que só muda com o seu PUBLICAR.\n2. A Stella entrar no main, porque o plantão do PC e a nuvem pegam dali.\n3. Aplicar o patch no `app/atualiza-ao-vivo`, subir a versão e rodar o `publicar-app` desse ramo.\n\n**Fica para o senhor decidir:** com a mesa aberta, o escritório não abre outra sala, porque derrubaria o Argus da mesa. O chat responde \"feche a mesa…\".\n\n**Frases para testar (no escritório, com a mesa fechada):**\n- \"Argus, entra na minha tela\" → Pode › → ele diz o que vê.\n- \"Argus, entra na aba ajustes\" → o olho dele anda e toca Ajustes.\n- \"Argus, abre o câmbio\".\n- \"Argus, toca em apagar\" → tem de recusar.\n- Tocar \"Tirar da minha tela\" no meio.",
+ "voltas": 145,
+ "custo_usd": 7.913540200000002,
+ "tokens": {
+  "input_tokens": 214,
+  "cache_creation_input_tokens": 277063,
+  "cache_read_input_tokens": 20295201,
+  "output_tokens": 1407,
+  "falas": 107
+ }
 }
