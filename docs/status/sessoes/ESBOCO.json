@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a colheita por categoria (aprovado 11/12 16:41): a estrutura no esboço, as falas guardadas e a separação pedida ao olho–PC",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
+ ],
  "ultimas": [
   {
    "t": 1797008970.2761834,
@@ -44,7 +47,7 @@
    "r": "excluído o segundo ouvido da ferramenta de voz (backup feito); fica um ouvido só, o original"
   }
  ],
- "leu": 1797009491.0065048,
+ "leu": 1797018104.277911,
  "bateria": {
   "C": 289930,
   "B": 131652,
