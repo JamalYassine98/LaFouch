@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do ouvido real: o SENTIMENTO pela entonação (pedido do dono) — só o esboço",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796981685.467229,
+   "r": "esboço do ouvido real: acrescentado o sentimento pela entonação — esperando o dono; nenhum código"
+  },
   {
    "t": 1796981126.651792,
    "r": "esboço do ouvido real elaborado pelo molde do primeiro ouvido — esperando o dono; nenhum código"
@@ -40,10 +42,6 @@
   {
    "t": 1796953953.8631365,
    "r": "PROPOSTAS-DO-DONO-07-a-10-12.md no main (a57d2cf66): falas do dono relidas da conversa até a 461 + 15:04–22:42 das anotações; INCOMPLETO (falta reler 449 e 463–689) — continua quando o teto de leituras abrir"
-  },
-  {
-   "t": 1796952420.7414923,
-   "r": "parte 1 da escada nova CORRIGIDA depois do estudo: saiu o que eu tinha acrescentado e o aquecimento do PC; código +83 −105; as 68 provas sem queda nova; só simulação"
   }
  ],
  "leu": 1796981682.070569,
@@ -55,6 +53,6 @@
   "N": 9.9,
   "passos": 318,
   "renascer": true,
-  "em": 1796981682.9099302
+  "em": 1796981685.4970455
  }
 }
