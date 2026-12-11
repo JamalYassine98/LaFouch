@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "reversão da parte 1 da escada nova (o código volta ao de antes; pedido do dono)",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796961217.5590773,
+   "r": "parte 1 da escada nova REVERTIDA a pedido do dono: código e provas iguais ao de antes (diferença vazia; 68 provas iguais à linha de base); o refazer será elaborado com ele"
+  },
   {
    "t": 1796960313.2096944,
    "r": "estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir"
@@ -42,21 +42,17 @@
   {
    "t": 1796948115.9824698,
    "r": "esboço da escada nova ajustado (o PC sai do pensamento; Claude pelo plano do mês; US$ 1/dia de Haiku) — esperando o 'aprovado' do dono"
-  },
-  {
-   "t": 1796947561.2981033,
-   "r": "esboço da escada nova escrito (no documento da escada inteligente) — esperando o dono"
   }
  ],
  "leu": 1796960654.6464162,
  "bateria": {
-  "C": 476329,
+  "C": 477836,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 13.5,
-  "passos": 191,
+  "N": 13.4,
+  "passos": 192,
   "renascer": true,
-  "em": 1796960666.6682472
+  "em": 1796961217.5754478
  }
 }
