@@ -834,3 +834,38 @@ mudar-endereco-de-entrega	trabalho
 avisa-que-chega-tarde	trabalho
 vai-recomendar-a-loja	trabalho
 veio-por-indicacao	trabalho
+pedir-agua	trabalho
+entrar-com-animal	trabalho
+veio-com-bebe	trabalho
+dizer-o-proprio-nome	cumprimento
+chamar-por-apelido	jeito de responder
+cliente-grosseiro	reclamacao e elogio ao robo
+mandar-saudacoes-ao-dono	cumprimento
+esta-surpreso	sentimento
+escreve-em-maiusculas	ordem geral
+escolher-entre-cores	trabalho
+cor-pelo-tom-de-pele	trabalho
+cor-pelo-cabelo	trabalho
+oculos-para-esporte	trabalho
+acessorios-dos-oculos	trabalho
+varios-pares	trabalho
+nada-agradou	trabalho
+peca-masculina-ou-feminina	trabalho
+esta-na-moda	trabalho
+surpreender-o-par	trabalho
+lembrar-compra-antiga	trabalho
+nao-estara-para-receber	trabalho
+outra-pessoa-retira	trabalho
+cartao-com-mensagem	trabalho
+esconder-o-preco-do-presente	trabalho
+esqueceu-a-senha	trabalho
+apagar-a-conta	trabalho
+parar-de-receber-mensagens	trabalho
+guardar-a-receita	trabalho
+deixar-avaliacao	trabalho
+sugestao-para-a-loja	trabalho
+vaga-de-emprego	fora do limite
+oferecer-servico-a-loja	fora do limite
+chegar-cedo	cumprimento
+mudar-algo-na-loja	fora do limite
+mandar-saudacoes-a-cliente	trabalho
