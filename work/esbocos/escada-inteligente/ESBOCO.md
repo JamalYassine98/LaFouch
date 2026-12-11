@@ -148,3 +148,15 @@ A ESCADA NOVA, como fica:
 Sai do "Como fazer" acima: o PC como reserva. `PENSAR = ('Groq',)`; Groq fora ou sem cota → `sobe` começa no Haiku (se `cotas.bolso` = 'mes');
 sem Groq e sem créditos → o robô diz que não pôde pensar agora (não inventa). A PROVA 2 muda: "Groq fora: o Haiku responde; nenhuma chamada ao PC".
 Falta ler: quanto do plano do mês o caderno das cotas mostra gasto neste ciclo (o dono vê ~US$ 70–82 de sobra, que vence sáb. 12/12 12:00).
+
+### CORREÇÃO DO DONO (10/12 21:16): a escada ESCOLHE antes — não é uma fila de tentativas
+"você disse groq para quando não resolve, sendo que a escada decide antes mesmo qual motor usar". O que está acima como "Groq → Claude
+quando o Groq não resolve" está ERRADO como método. O certo:
+1. **Memória**: a resposta já existe → nenhum motor.
+2. **A máquina ESCOLHE UM motor antes de gastar**, com o que já sabe sem pensar: o trilho do robô (piso e teto) · quem fala (dono ou cliente)
+   · o peso e o tipo da pergunta · o que o gabarito e a Experiência ensinaram para aquele tipo. Sai UM nome: Groq, Haiku, Sonnet ou Opus.
+3. **Esse motor responde.** Não se tenta um mais barato "para ver se dá".
+4. **Só duas exceções**, e nenhuma é o método: (a) o motor escolhido está FORA (caiu, sem cota, sem crédito) → o seguinte permitido pelo
+   trilho — é disponibilidade, não dificuldade, e não ensina nada à máquina; (b) o motor escolhido respondeu SEM CERTEZA → sobe UM degrau,
+   dentro do trilho (ou a pendência ao dono, no teto) — e isso vira um CASO para o estudo: a máquina escolheu baixo demais, da próxima
+   vez começa certo. Subir é o erro que ensina, não o caminho normal.
