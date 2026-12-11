@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "retoque da estrutura dos ouvidos (dono 11/12): as ferramentas são uma só e reutilizadas; 'ouvido' é a FUNÇÃO — o de entender gente usa as peças do de gerar voz, sem modelo próprio",
- "arquivos": [
-  "work/stella/ferramentas/voz/ouvido/entende.py",
-  "work/stella/ferramentas/voz/regua/sons.py",
-  "work/stella/ferramentas/voz/geracao/fala.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796991319.8091223,
+   "r": "retoque: o ouvido de entender gente usa as peças da régua, sem modelo próprio; falta provar de novo no PC"
+  },
   {
    "t": 1796990782.3866649,
    "r": "o segundo ouvido usa a regra única de quem foi chamado (central/quem.py); saiu a cópia de dentro dele"
@@ -42,10 +42,6 @@
   {
    "t": 1796981126.651792,
    "r": "esboço do ouvido real elaborado pelo molde do primeiro ouvido — esperando o dono; nenhum código"
-  },
-  {
-   "t": 1796965803.6802864,
-   "r": "esboço do ouvido real (07/12) melhorado com as decisões de 10–11/12 — esperando o dono; nenhum código"
   }
  ],
  "leu": 1796991316.3658094,
@@ -57,6 +53,6 @@
   "N": 7.2,
   "passos": 517,
   "renascer": true,
-  "em": 1796991317.1119452
+  "em": 1796991319.8500202
  }
 }
