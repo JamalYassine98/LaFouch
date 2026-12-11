@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar as falas 233+ do dono (olhos, Fênix, contas medidas)",
- "arquivos": [
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md",
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797027405.4780583,
+   "r": "guardei as falas 233–272 (Parte 15: olhos do Argus, Fênix, contas), os planos do Argus e as contas medidas no esboço sessoes-potenciadas; nada implementado"
+  },
   {
    "t": 1797021921.1533344,
    "r": "proposta dos 8 olhos ligados ao Argus escrita (sessoes-potenciadas/ESBOCO.md), esperando o dono; a reestruturação 1b/1c rodando no olho–PC (esboco-1211-173801); nada implementado"
@@ -42,10 +42,6 @@
   {
    "t": 1797007317.6212857,
    "r": "esboço do estudo no novo molde + super estudo escrito (stella-estudo/ESBOCO.md), esperando o dono; falas 175–191 guardadas; só leitura do código e do PC, nada implementado"
-  },
-  {
-   "t": 1797005294.7315664,
-   "r": "a 3ª parte da memória da Stella feita: os PLANOS do dono (work/stella/memoria/planos.py + planos/argus.md, 31 planos de 11/12 com as palavras dele); o índice lê os planos (onde='planos'); conferido aqui (guardar, listar, buscar), não visto rodando no PC"
   }
  ],
  "leu": 1797027326.4427712,
