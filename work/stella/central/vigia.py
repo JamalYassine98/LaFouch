@@ -138,9 +138,9 @@ def _exercicio(S, CX, log):
         log('estudo: %s: %s' % (type(e).__name__, str(e)[:200])); S.fala('O exercício parou no meio, senhor: %s' % str(e)[:200])
 
 
-def _pensa_licao(p):   # a Stella pensa a lição (o mesmo cérebro, o grátis: o Groq)
+def _pensa_licao(p):   # a Stella pensa a lição (trabalho de dentro: a escada diz o motor)
     sys.path.insert(0, casa.cerebro()); import escada
-    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('licao'), str) and bool(j['licao'].strip()), ordem=escada.PENSAR, prazo=25)
+    r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('licao'), str) and bool(j['licao'].strip()), uso='dentro', prazo=25)
     return r['resposta']
 
 

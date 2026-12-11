@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # A ATA DA REUNIÃO (ponto 3 da Stella, aprovado pelo dono 07/12; desenho work/esbocos/reuniao-atas): quando a mesa fecha, a Stella escreve
 # o que foi DECIDIDO (com a hora), o que ficou PENDENTE (de quem) e o que cada um FEZ — e guarda no cérebro dela, na nuvem
-# (stellaMemoria/atas, pela guarda), onde o app lê "Reuniões anteriores". Ela pensa a ata (a escada grátis) e a conferência é a mesma do
+# (stellaMemoria/atas, pela guarda), onde o app lê "Reuniões anteriores". Ela pensa a ata (trabalho de dentro: a escada diz o motor) e a conferência é a mesma do
 # ponto 2: cada item tem de estar na conversa da mesa (palavras dela) — item sem fonte sai da ata. Nada inventado chega ao dono.
 # Prova: work/stella/provas/prova_ata.py
 import json, os, time
@@ -17,7 +17,7 @@ def _quem(m): return 'Senhor' if m.get('de') == 'dono' else ('Argus' if (m.get('
 def _pensa_padrao(p):
     sys.path.insert(0, casa.cerebro()); import escada
     ok = lambda j: isinstance(j.get('titulo'), str) and all(isinstance(j.get(k, []), list) for k in ('decidido', 'pendente', 'feito'))
-    return escada.pensa(p, (), aceita=ok, ordem=escada.PENSAR, prazo=40)['resposta']
+    return escada.pensa(p, (), aceita=ok, uso='dentro', prazo=40)['resposta']
 
 
 def _confere(itens, conversa, chave='t'):

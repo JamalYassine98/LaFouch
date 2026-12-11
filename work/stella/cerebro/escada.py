@@ -5,8 +5,8 @@
 #   Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
 # O MODELO DE PENSAR DO PC (Ollama, qwen3-vl:8b) SAIU da escada de sempre (dono 11/12: "em vez de economizar o esforço, ele aumenta, e
 # ainda por cima é 'burro', realmente não compensa manter, pode remover"; 10/12, falas 613, 617, 622 e 670): não pensa as conversas, não é
-# reserva, não é o primeiro a olhar a foto. O degrau dele continua existindo só para quem o NOMEIA: a faixa 'pc' do estudo
-# (cerebro/estudo.py, ordem=('PC',)) e o teste de um degrau só (de='PC') — o estudo espera o dono decidir qual motor estuda.
+# reserva, não é o primeiro a olhar a foto, e não estuda (11/12: a sessão de estudo é do Claude — USO, abaixo). O degrau dele continua
+# existindo só para quem o NOMEIA: o teste de um degrau só (de='PC', ordem=('PC',)).
 # Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
 # CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
@@ -215,18 +215,30 @@ def _acertou(nome):
 # plano (cotas.bolso; sem plano ou sem créditos, são pulados sozinhos; a reserva nunca na conversa). A CONVERSA começa no Groq e SÓ SOBE
 # quando ele não tem certeza ou está fora (soma(), mais abaixo). Quem fala com o dono continua sendo o robô; o degrau fica por baixo.
 PENSAR = ('Groq',)
-CONVERSA = PENSAR + ('Haiku', 'Sonnet', 'Opus')
-def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False):
+# A PORTA ÚNICA DOS MOTORES (dono 11/12 13:45: "POR isso eu solicitei a escada inteligente, para essa escada ser responsável do uso correto
+# de cada motor"; 13:44: "as sessões de estudo, que não adianta usar groq, por que vai acabar a cota e assim o cliente não consegue falar
+# com a IA sem ser pelo claude"). Quem precisa de um motor diz o USO — o que aquilo É —, nunca o nome do motor; quais motores servem a
+# cada uso, e em que ordem, está escrito SÓ AQUI:
+#   conversa        o robô falando com o dono ou com o cliente: o Groq (soma() decide quando o Claude entra por cima);
+#   dentro          o trabalho de dentro da Stella (a ata, o resumo do dia, o rascunho de lição, a leitura de um caso de erro): o Claude
+#                   barato; o Groq só se o Claude estiver FORA (sem créditos, caído) — é disponibilidade, não o caminho;
+#   estudo          a SESSÃO DE ESTUDO: o Claude, nunca o Groq (a cota do Groq é a do cliente);
+#   estudo difícil  o item que o estudo marcou difícil: começa um degrau acima.
+# (O que o Groq e o Haiku respondem NA CONVERSA já é estudo — o caso fica guardado; isso não passa por aqui.)
+USO = {'conversa': PENSAR, 'dentro': ('Haiku', 'Groq'), 'estudo': ('Haiku', 'Sonnet', 'Opus'), 'estudo difícil': ('Sonnet', 'Opus')}
+def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False, uso=None):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido
     (None = até o Opus: só com o dono autorizando o gasto); de = o degrau onde começa (para testar um degrau só); prazo = segundos que
     cada degrau pode demorar (a conversa ao vivo não espera 3 min: passou do prazo, sobe). Os degraus pagos gastam os créditos do mês
-    do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados."""
+    do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados. uso = o que este pensamento É
+    (USO, acima): é ele que diz os motores; `ordem` é só da própria escada (soma, sobe) e de quem testa um degrau pelo nome."""
+    if uso: ordem = USO[uso]
     c = cfg(); caminho = []; ultima = None; g = {'usd': 0.0, 'pedacos': 0}   # g = a CONTA desta pergunta (escada inteligente, peça 4)
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     if not ordem and not de: fila_ = [d for d in fila_ if d['tipo'] != 'ollama']   # o modelo de pensar do PC só entra para quem o nomeia
-    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR; a faixa 'pc' do estudo); sem ordem, a escada de sempre
+    for d in fila_:   # ordem = os degraus nesta ordem e só eles (os do USO); sem ordem, a escada de sempre
         b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
         if d.get('usd_mtok') and not b:
             caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
@@ -424,7 +436,7 @@ def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 
     """A conversa: o Groq responde; com certeza = vale (uma amostra vai ao Claude conferir em segundo plano); sem certeza, fora, ou num
     tipo em que ele costuma errar com certeza = o Claude decide, começando no degrau que a rota escolhe (o peso + o tipo que o Groq disse)."""
     nome = PENSAR[0]; zero = {'usd': 0.0, 'pedacos': 0}
-    r0 = pensa(texto, (), aceita=aceita, prazo=prazo, ordem=PENSAR); caminho = list(r0['caminho'])
+    r0 = pensa(texto, (), aceita=aceita, prazo=prazo, uso='conversa'); caminho = list(r0['caminho'])
     j = r0['resposta'] or (r0.get('ultima') or (None,))[0]; j = j if isinstance(j, dict) else None   # o que o Groq disse (None = fora)
     serviu = bool(r0['resposta']); tipo = j.get('tipo') if j else None
     if serviu and isinstance(j.get('consulta'), dict):   # peça 2: a consulta que o Groq pede é feita sem o Claude

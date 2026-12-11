@@ -65,6 +65,9 @@ Ler as duas por inteiro ANTES de propor qualquer coisa.
 | A conta da língua na régua (`regua/sons.py` `lingua_das_feicoes`, `lingua_ouvida`) e a conferência da língua no estúdio (`geracao/fala.py`) | em uso no PC; nunca vista rodando; no espanhol de gente mediu 97,3% (abaixo dos 99% da trava) |
 | `sons.na_placa` (o ouvir do original na placa) | NÃO ligado em lugar nenhum — ver abaixo |
 | Créditos de API das sessões do PC até sábado 12/12 ~02:00 | `central/trabalho.py` CREDITO_ATE |
+| A PORTA ÚNICA da escada (`escada.USO`, `pensa(uso=)`; o estudo sem faixas; o Groq só na conversa) — 11/12 14:3x | só provas rápidas; nunca vista rodando no PC nem na mesa |
+| A memória dos PLANOS (`work/stella/memoria/planos.py`, `planos/argus.md`; o índice com `onde='planos'`) — 11/12 13:1x | usada pela sessão; a Stella no PC ainda não a leu |
+| A COLHEITA de frases no olho–PC (`esboco-1211-134734`, opus; sai em `work/esbocos/stella-estudo/colheita/` no ramo `pc/esboco/esboco-1211-134734`) | rodando; nenhuma frase vista ainda |
 A parte 1 da "escada nova" foi implementada errado e REVERTIDA (commit de volta a 6a77d16bd); não há nada dela no main.
 Backups de 11/12: ramos `backup-2026-12-11-antes-*` (correcao-escada-parte1, reversao-parte1, tirar-o-pc, excluir-segundo-ouvido).
 

@@ -133,10 +133,10 @@ cotas.fecha('groq'); CHAMADAS.clear()   # a cota do Groq acabou e não há Claud
 r1 = pede_stella.conversa('oi', 'ajustes', [], [])
 cotas.abre('groq')
 ok('sem a cota do Groq e sem o Claude, o modelo do PC NÃO responde a conversa: ninguém é chamado', r1['degrau'] is None and r1['texto'] is None and CHAMADAS == [], str(r1) + str(CHAMADAS))
-# o CANAL do PC (o Ollama) continua o mesmo para quem o nomeia na ordem (a faixa 'pc' do estudo): provado direto no degrau
+# o CANAL do PC (o Ollama) continua o mesmo para quem o nomeia na ordem: provado direto no degrau
 rp = escada.pensa('oi', (), ordem=('PC',), prazo=20)
 S.do_POST = _srv_ant2
-ok('o canal do PC responde quando é nomeado na ordem (a faixa do estudo)', rp['degrau'] == 'PC', str(rp))
+ok('o canal do PC responde quando é nomeado na ordem', rp['degrau'] == 'PC', str(rp))
 ok('o Ollama recebe contexto de 8 mil (o padrão de 4096 não cabia a foto) e um teto do que escreve (sem teto passava dos 3 min)', any('"num_ctx": 8192' in p and '"num_predict": 500' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
 ok('o canal do PC: a pergunta de texto vai montada com o pensamento JÁ FECHADO (o molde do modelo do PC é cru: o think falso não valia e a resposta vinha vazia) — e mantém o modelo na placa',
    any(json.loads(p).get('prompt', '').endswith('</think>' + chr(10) * 2) and json.loads(p).get('keep_alive') == '30m' for p in PERGUNTAS), PERGUNTAS[-1][:120])

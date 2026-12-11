@@ -1,31 +1,22 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# O ESTUDO DA STELLA · AS TRÊS FAIXAS (dono 08/12: "nada impede a Stella de estudar TUDO, tudo que os 6 robôs precisam, ao mesmo tempo…
-# Claude (Haiku, Sonnet, Opus, alternando conforme necessário) + Groq + PC… acabou o Groq, usa Claude + PC… mas não pode ficar presa no PC
-# quando o Groq e o Claude voltam — tem que ser algo SUPER inteligente, não uma escada travada"; "a STELLA é o cérebro").
-# O estudo é DELA; os robôs são as ÁREAS dela (Argus = conferências e conversa · Titan = finanças · Semp = marketing · Elia · Lulinet e
-# Laulinet = atendimento). Desenho: work/esbocos/stella-estudo/ESBOCO.md §AS TRÊS FAIXAS. Prova: work/stella/provas/prova_estudo.py.
-#   · TRÊS FAIXAS AO MESMO TEMPO: claude (Haiku → Sonnet → Opus, sobe só na dúvida) · groq · pc — cada uma pega um item por vez.
-#   · NADA FICA PRESO: a cada item, ela olha de novo o que está ABERTO agora (o Groq voltou no dia novo, o Claude no ciclo novo ou no
-#     orçamento do dia: já usa). Nenhuma decisão vale "até o fim".
-#   · CADA ITEM NA FAIXA CERTA: difícil → claude (se fechado, groq; por último, pc) · médio → groq → claude → pc · repetitivo → pc → groq
-#     → claude. Fechou a faixa no meio do item: o item VOLTA à fila (sem contar como tentativa) e outra faixa pega.
+# O ESTUDO DA STELLA · AS SESSÕES DE ESTUDO (dono 08/12: "nada impede a Stella de estudar TUDO, tudo que os 6 robôs precisam"; "a STELLA é
+# o cérebro"). O estudo é DELA; os robôs são as ÁREAS dela (Argus = conferências e conversa · Titan = finanças · Semp = marketing · Elia ·
+# Lulinet e Laulinet = atendimento). Desenho: work/esbocos/stella-estudo/ESBOCO.md. Prova: work/stella/provas/prova_estudo.py.
+#   · QUEM ESCOLHE O MOTOR É A ESCADA (dono 11/12 13:44–13:45: "as sessões de estudo, que não adianta usar groq, por que vai acabar a cota e
+#     assim o cliente não consegue falar com a IA sem ser pelo claude"; "essa escada ser responsável do uso correto de cada motor"). O
+#     estudo só diz o USO — 'estudo', ou 'estudo difícil' para o item difícil (escada.USO) — e não tem mais faixas nem lista de motores.
+#     O que o Groq e o Haiku respondem NA CONVERSA já é estudo (o caso guardado: lista(), abaixo); a sessão de estudo é outra coisa.
+#   · UM ITEM POR VEZ, o de maior prioridade; no empate, o RODÍZIO DAS ÁREAS (a que estudou há mais tempo vai primeiro).
 #   · O CLAUDE REPARTIDO PELOS DIAS: o estudo só usa a SOBRA dos créditos do mês (o que o dono ainda deve usar fica guardado, pelo ritmo
 #     do ciclo, com folga; o último pedaço é dele), dividida pelos dias até renovar — não acaba na segunda e deixa a semana sem estudo.
-#     O dono mandou "usa tudo": a sobra inteira, sem dividir. A reserva NUNCA estuda.
-#   · RODÍZIO DAS ÁREAS: dentro da mesma prioridade, a área que estudou há mais tempo vai primeiro (nenhum robô fica sem estudar).
+#     O dono mandou "usa tudo": a sobra inteira, sem dividir. A reserva NUNCA estuda. E só estuda com o SIM dele à sobra (pagos).
 #   · O DONO CHAMOU: para na hora (o item volta à fila, guardando onde parou).
 #   · A LIÇÃO SÓ ENTRA SE A PROVA DA ÁREA NÃO PIORAR (quem faz o item devolve 'feito' só depois do exame; 'caiu' = volta mais difícil).
-import os, re, json, time, threading, datetime, zlib
+# O plano do dono (a semana do Claude Code) estuda pelas SESSÕES DO PC (central/trabalho.py: o plano primeiro, depois os créditos) — não por aqui.
+import os, re, json, time, datetime, zlib
 sys.path.insert(0, casa.cerebro()); import cotas
-
-# + a FAIXA DO PLANO (dono 08/12: "se vocês são parte do Argus, são parte da STELLA — os robôs podem aprender usando o limite de uso da
-# semana também"): o próprio Claude Code no PC (os olhos do Argus — work/esbocos/argus-claude-code), com a SOBRA da semana do plano.
-# Já está paga e expira na virada: no difícil vem antes do Claude da API. Só abre quando a leitura da página de uso diz quanto sobra.
-FAIXAS = ('plano', 'claude', 'groq', 'pc')
-PREFERE = {'dificil': ('plano', 'claude', 'groq', 'pc'), 'medio': ('groq', 'plano', 'claude', 'pc'), 'repetitivo': ('pc', 'groq', 'plano', 'claude')}
 SOBE = {'repetitivo': 'medio', 'medio': 'dificil', 'dificil': 'dificil'}   # caiu no exame: na próxima vez, mais cabeça
-DEGRAUS = {'plano': ('Claude Code',), 'claude': ('Haiku', 'Sonnet', 'Opus'), 'groq': ('Groq',), 'pc': ('PC',)}
-SEMANA_DONO = 0.15   # da semana do plano, o fim é sempre do dono (as sessões trabalham para ele) — o estudo só usa o que passa disso
+DIFICULDADES = tuple(SOBE)
 TENTATIVAS = 3
 PASTA = None   # a prova troca por uma pasta de mentira
 
@@ -56,7 +47,7 @@ def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de='', assunto=
     """um item novo na lista do que ela NÃO sabe (o mesmo pergunta+área não entra duas vezes). assunto = o nome curto da coisa que
     o item estuda, nas palavras do dono ("descubra seu formato", "formato de rosto"): a lição herda o nome, e é por ele que
     mudou() sabe o que cai quando a coisa muda."""
-    if dificuldade not in PREFERE: raise ValueError('dificuldade: %s' % ', '.join(PREFERE))
+    if dificuldade not in DIFICULDADES: raise ValueError('dificuldade: %s' % ', '.join(DIFICULDADES))
     if any(x['area'] == area and x['pergunta'] == pergunta and x['estado'] != 'feito' for x in fila): return None
     it = {'id': '%s-%d' % (area, int(time.time() * 1000) % 10 ** 9 + len(fila)), 'area': area, 'pergunta': pergunta, 'dificuldade': dificuldade,
           'prioridade': prioridade, 'de': de, 'assunto': assunto, 'estado': 'fila', 'tentativas': 0, 'onde_parou': None}
@@ -112,93 +103,60 @@ def gasto_estudo_hoje(agora=None):
     except IOError: return None
 
 
-# ---- as faixas abertas AGORA (sempre de novo; nada fica decidido) ---------------------------------------------------------------------
-def pc_vivo():
-    """o PC responde? (o Ollama do PC do dono)"""
-    import escada
-    d = next((x for x in escada.cfg()['degraus'] if x['tipo'] == 'ollama'), None)
-    if not d: return False
-    try:
-        import urllib.request; urllib.request.urlopen(d['url'] + '/api/tags', timeout=3); return True
-    except Exception: return False
-
-
+# ---- a sessão de estudo pode rodar AGORA? (perguntado de novo a cada item; nada fica decidido) --------------------------------------
 SEM_SIM = 'sem o sim do dono (os pagos só estudam com a sobra que ele liberou)'
-def abertas(agora=None, tudo=False, pc=None, semana=None, pagos=None):
-    """{faixa: motivo} das ABERTAS agora e {faixa: por que fechada} das fechadas — perguntado de novo a cada item.
-    pagos = os US$ do Claude que o dono LIBEROU para o estudo (cotas.sobra_estudo 'pode'; 0 = sem o sim dele: o Claude e o plano
-    fecham — os pagos NUNCA estudam sem o sim, dono 07–08/12); None = quem chama já decidiu (as provas da faixa).
-    semana = a leitura da página de uso do plano: {'livre': fração da semana que sobra, 'dias': dias até virar, 'dono_ocupado': bool}
-    (None = não lida — a faixa do plano fica fechada: sem ler, não usa)."""
-    a, f = {}, {}; sem_sim = pagos is not None and pagos <= 0
-    if sem_sim: f['plano'] = SEM_SIM
-    elif not semana: f['plano'] = 'a semana do plano não foi lida (o Argus lê a página de uso no PC)'
-    elif semana.get('dono_ocupado'): f['plano'] = 'o dono e as sessões estão usando o plano agora (eles primeiro)'
-    elif semana.get('dias', 9) > 2: f['plano'] = 'a sobra da semana só perto da virada (faltam %d dias)' % semana['dias']
-    elif (semana.get('livre') or 0) <= SEMANA_DONO: f['plano'] = 'não sobra da semana além da parte do dono'
-    elif not (pc_vivo() if pc is None else pc): f['plano'] = 'o PC está desligado (o Claude Code roda nele)'
-    else: a['plano'] = '%d%% da semana sobrando' % int((semana['livre'] - SEMANA_DONO) * 100)
+def aberto(agora=None, tudo=False, pagos=None):
+    """→ (True, quanto há para hoje) | (False, por que não). pagos = os US$ do Claude que o dono LIBEROU para o estudo (cotas.sobra_estudo
+    'pode'; 0 = sem o sim dele — os pagos NUNCA estudam sem o sim, dono 07–08/12); None = quem chama já decidiu (as provas)."""
+    if pagos is not None and pagos <= 0: return False, SEM_SIM
     orc, gasto = orcamento_claude(agora, tudo), gasto_estudo_hoje(agora)
     if pagos: orc = min(orc, pagos)
-    if sem_sim: f['claude'] = SEM_SIM
-    elif gasto is None: f['claude'] = 'sem o caderno das cotas'
-    elif orc <= gasto: f['claude'] = 'o Claude do estudo de hoje acabou (sobra do mês repartida pelos dias)' if orc else 'sem sobra dos créditos do mês'
-    else: a['claude'] = 'US$ %.2f para hoje' % (orc - gasto)
-    if cotas.pode('groq', 0, agora): a['groq'] = 'aberto'
-    else: f['groq'] = 'a cota do Groq de hoje acabou (volta no dia novo)'
-    if (pc_vivo() if pc is None else pc): a['pc'] = 'aberto'
-    else: f['pc'] = 'o PC está desligado'
-    return a, f
+    if gasto is None: return False, 'sem o caderno das cotas'
+    if orc <= gasto: return False, 'o Claude do estudo de hoje acabou (sobra do mês repartida pelos dias)' if orc else 'sem sobra dos créditos do mês'
+    return True, 'US$ %.2f para hoje' % (orc - gasto)
 
 
-def escolhe(fila, faixa, abertas_, ocupados=()):
-    """o próximo item para ESTA faixa: o de maior prioridade cuja PRIMEIRA faixa aberta (pela dificuldade dele) é esta; no empate, a área
-    que estudou há mais tempo (o rodízio)."""
+def uso(item):
+    """o que o estudo diz à escada (escada.USO): é sessão de estudo; o item difícil começa um degrau acima."""
+    return 'estudo difícil' if item['dificuldade'] == 'dificil' else 'estudo'
+
+
+def escolhe(fila):
+    """o próximo item: o de maior prioridade; no empate, a área que estudou há mais tempo (o rodízio)."""
     ult = {}
     for x in fila:
         if x.get('quando'): ult[x['area']] = max(ult.get(x['area'], 0), x['quando'])
-    cand = [x for x in fila if x['estado'] == 'fila' and x['id'] not in ocupados
-            and next((fx for fx in PREFERE[x['dificuldade']] if fx in abertas_), None) == faixa]
-    return min(cand, key=lambda x: (x['prioridade'], ult.get(x['area'], 0), x['id']), default=None)
+    return min((x for x in fila if x['estado'] == 'fila'), key=lambda x: (x['prioridade'], ult.get(x['area'], 0), x['id']), default=None)
 
 
-def rodada(fila, fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, semana=None, pagos=None):
-    """UMA rodada: cada faixa aberta pega o seu item e as três trabalham AO MESMO TEMPO (threads). fazer(item, faixa, degraus) →
-    {'estado': 'feito' | 'caiu' | 'pulou', 'onde_parou': …, 'gasto_usd': …}. Volta {faixa: id} do que rodou e as fechadas."""
-    if dono_chamou(): return {'rodou': {}, 'fechadas': {'todas': 'o dono chamou — o estudo para na hora'}}
-    a, f = abertas(agora, tudo, pc, semana, pagos)
-    pega, ocup = {}, set()
-    for fx in FAIXAS:
-        if fx in a:
-            it = escolhe(fila, fx, a, ocup)
-            if it: pega[fx] = it; ocup.add(it['id']); it['estado'] = 'estudando'
-    res = {}
-    def roda(fx, it):
-        try: res[fx] = fazer(it, fx, DEGRAUS[fx]) or {'estado': 'pulou'}
-        except Exception as e: res[fx] = {'estado': 'pulou', 'erro': str(e)[:120]}
-    T = [threading.Thread(target=roda, args=(fx, it)) for fx, it in pega.items()]
-    for t in T: t.start()
-    for t in T: t.join()
-    for fx, it in pega.items():
-        r = res.get(fx, {'estado': 'pulou'}); it['onde_parou'] = r.get('onde_parou', it.get('onde_parou'))
-        if fx == 'claude' and r.get('gasto_usd'): cotas.gastou('estudo_claude_usd', r['gasto_usd'], agora)
-        if r['estado'] == 'feito': it['estado'] = 'feito'; it['quando'] = agora or time.time(); it['faixa'] = fx
-        elif r['estado'] == 'dono': it['estado'] = 'dono'; it['quando'] = agora or time.time()   # bate com uma lição do dono: ele decide
-        elif r['estado'] == 'caiu':   # a lição piorou a prova: volta com mais cabeça; 3 vezes = fica para o dono olhar
-            it['tentativas'] += 1; it['dificuldade'] = SOBE[it['dificuldade']]; it['quando'] = agora or time.time()
-            it['estado'] = 'dono' if it['tentativas'] >= TENTATIVAS else 'fila'
-        else: it['estado'] = 'fila'   # a faixa fechou no meio (cota, PC caiu, o dono chamou): volta sem contar tentativa
-    return {'rodou': {fx: it['id'] for fx, it in pega.items()}, 'fechadas': f}
+def rodada(fila, fazer, agora=None, tudo=False, dono_chamou=lambda: False, pagos=None):
+    """UMA rodada = um item. fazer(item) → {'estado': 'feito' | 'caiu' | 'pulou' | 'dono', 'onde_parou': …, 'gasto_usd': …}.
+    Volta {'rodou': o id do item (ou None), 'fechado': por que não rodou (ou None)}."""
+    if dono_chamou(): return {'rodou': None, 'fechado': 'o dono chamou — o estudo para na hora'}
+    pode, motivo = aberto(agora, tudo, pagos)
+    if not pode: return {'rodou': None, 'fechado': motivo}
+    it = escolhe(fila)
+    if not it: return {'rodou': None, 'fechado': None}
+    it['estado'] = 'estudando'
+    try: r = fazer(it) or {'estado': 'pulou'}
+    except Exception as e: r = {'estado': 'pulou', 'onde_parou': 'erro: %s' % str(e)[:120]}
+    it['onde_parou'] = r.get('onde_parou', it.get('onde_parou'))
+    if r.get('gasto_usd'): cotas.gastou('estudo_claude_usd', r['gasto_usd'], agora)
+    if r['estado'] in ('feito', 'dono'): it['estado'] = r['estado']; it['quando'] = agora or time.time()   # 'dono' = bate com uma lição dele: ele decide
+    elif r['estado'] == 'caiu':   # a lição piorou a prova: volta com mais cabeça; 3 vezes = fica para o dono olhar
+        it['tentativas'] += 1; it['dificuldade'] = SOBE[it['dificuldade']]; it['quando'] = agora or time.time()
+        it['estado'] = 'dono' if it['tentativas'] >= TENTATIVAS else 'fila'
+    else: it['estado'] = 'fila'   # o motor fechou no meio (cota, caiu, o dono chamou): volta sem contar tentativa
+    return {'rodou': it['id'], 'fechado': None}
 
 
-def estuda(fazer, agora=None, tudo=False, pc=None, dono_chamou=lambda: False, rodadas=1000, espera=lambda s: None, semana=None, pagos=None):
-    """estuda até acabar a fila ou até nenhuma faixa poder (aí diz quando tentar de novo) — guardando a fila a cada rodada."""
+def estuda(fazer, agora=None, tudo=False, dono_chamou=lambda: False, rodadas=1000, pagos=None):
+    """estuda até acabar a fila ou até não poder (aí diz por quê) — guardando a fila a cada rodada."""
     fila = le()
     for _ in range(rodadas):
         if not any(x['estado'] == 'fila' for x in fila): grava(fila); return {'fim': 'a fila acabou', 'fila': fila}
-        r = rodada(fila, fazer, agora, tudo, pc, dono_chamou, semana, pagos); grava(fila)
-        if 'todas' in r['fechadas']: return {'fim': r['fechadas']['todas'], 'fila': fila}
-        if not r['rodou']: return {'fim': 'nenhuma faixa pode agora: ' + '; '.join('%s — %s' % kv for kv in r['fechadas'].items()), 'fila': fila}
+        r = rodada(fila, fazer, agora, tudo, dono_chamou, pagos); grava(fila)
+        if r['fechado']: return {'fim': r['fechado'] if dono_chamou() else 'o estudo não pode agora: ' + r['fechado'], 'fila': fila}
     return {'fim': 'o teto de rodadas', 'fila': fila}
 
 
@@ -248,7 +206,7 @@ def lista(fila, casos=None):
 
 # ---- P3 · COMO ESTUDAR UM ITEM (o esboço §3; o dono 07/12: o estudo VALE SOZINHO, segurado pelas TRAVAS) ----------------------------------
 #   a) a pergunta do item · b) as FONTES de dentro (a casa: o índice da memória; o cérebro: as lições e os casos) · c) responde 3 VEZES
-#   pela faixa (os degraus dela) — só vale se as 3 concordarem e o trecho que ela cita EXISTE nas fontes (sem fonte não vira lição)
+#   pelo motor que a escada dá ao uso dele — só vale se as 3 concordarem e o trecho que ela cita EXISTE nas fontes (sem fonte não vira lição)
 #   · d) a LIÇÃO ("Quando …, …, porque …") · e) o EXAME: a prova da área antes × depois — piorou, a lição cai ('caiu'); igual ou melhor,
 #   entra VALENDO ('provada'); sem prova da área, fica PENDENTE para o dono (de manhã).
 VEZES = 3
@@ -292,8 +250,8 @@ PERGUNTA_ESTUDO = ('Você é a Stella, o cérebro de seis robôs, estudando a á
 def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 
 
-def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
-    """estuda UM item na faixa (degraus = os dela). Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
+def faz(item, pensa=None, exame=None, fontes_=None):
+    """estuda UM item. Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
     import escada, aprende
     F = (fontes_ or fontes)(item)
     if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
@@ -301,11 +259,11 @@ def faz(item, faixa, degraus, pensa=None, exame=None, fontes_=None):
     texto = PERGUNTA_ESTUDO % (item['area'], pergunta, '\n---\n'.join(F))
     try: antes = cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0)
     except IOError: antes = None
-    pen = pensa or (lambda t: escada.pensa(t, (), ordem=degraus, aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
+    pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
     R = []
     for _ in range(VEZES):
         r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
-        if not j: return {'estado': 'pulou', 'onde_parou': 'a faixa não respondeu (%s)' % ' | '.join((r or {}).get('caminho', [])[-2:]) if isinstance(r, dict) else ''}
+        if not j: return {'estado': 'pulou', 'onde_parou': 'o motor não respondeu (%s)' % ' | '.join((r or {}).get('caminho', [])[-2:]) if isinstance(r, dict) else ''}
         R.append(j)
     gasto = 0.0
     if antes is not None:

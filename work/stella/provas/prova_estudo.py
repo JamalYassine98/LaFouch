@@ -1,9 +1,9 @@
-# PROVA · O ESTUDO DA STELLA, AS TRÊS FAIXAS (dono 08/12: "não uma escada travada"): três faixas ao mesmo tempo, cada item na faixa certa,
-# nada fica preso (o que reabre volta a ser usado), o Claude repartido pelos dias, o rodízio das áreas, o dono chamou = para.
+# PROVA · O ESTUDO DA STELLA, AS SESSÕES DE ESTUDO (dono 11/12: quem escolhe o motor é a ESCADA; a sessão de estudo nunca usa o Groq): o
+# estudo só diz o USO, um item por vez, o Claude repartido pelos dias, o rodízio das áreas, o dono chamou = para.
 # Sem rede: o caderno das cotas em memória, a fila numa pasta de mentira, quem estuda é de mentira.
-import os, sys, time, tempfile, threading
+import os, sys, time, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, estudo, guarda
+sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, estudo, guarda, escada
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
@@ -23,68 +23,51 @@ estudo.poe(F, 'argus', 'por que respondi "não possuo dados sobre sua mãe"?', '
 estudo.poe(F, 'titan', 'o câmbio vale o da Lamoneda ou o do banco?', 'medio', 2)
 estudo.poe(F, 'argus', 'treinar: a tela Ajustes tem o botão Contas?', 'repetitivo', 3)
 caso('o mesmo item não entra duas vezes', estudo.poe(F, 'titan', 'o câmbio vale o da Lamoneda ou o do banco?') is None and len(F) == 3)
-QUEM = {}; JUNTOS = []; ativo = [0]; trava = threading.Lock()
-def fazer(it, fx, degraus):
-    with trava: ativo[0] += 1; JUNTOS.append(ativo[0])
-    time.sleep(0.05); QUEM[it['area'] + ':' + it['dificuldade']] = (fx, degraus)
-    with trava: ativo[0] -= 1
-    return {'estado': 'feito', 'gasto_usd': 0.5 if fx == 'claude' else 0}
-r = estudo.rodada(F, fazer, T, pc=True)
-caso('cada item na faixa certa: difícil → Claude (Haiku→Sonnet→Opus) · médio → Groq · repetitivo → PC',
-     QUEM == {'argus:dificil': ('claude', ('Haiku', 'Sonnet', 'Opus')), 'titan:medio': ('groq', ('Groq',)), 'argus:repetitivo': ('pc', ('PC',))}, QUEM)
-caso('as três faixas trabalham AO MESMO TEMPO', max(JUNTOS) == 3, JUNTOS)
-caso('o gasto do Claude no estudo é contado (US$ 0,50 hoje)', abs(estudo.gasto_estudo_hoje(T) - 0.5) < 1e-9)
-# o Groq acaba: o médio vai para o Claude; o Claude acaba (a parte de hoje): o difícil vai para o Groq/PC; nada fica preso
-F = []; estudo.poe(F, 'semp', 'como a La Fouch fala nos comerciais?', 'medio', 2); QUEM.clear()
-cotas.regua('groq', 0, 1000, T)
-estudo.rodada(F, fazer, T, pc=True)
-caso('acabou o Groq: o médio vai para o Claude (o próximo da preferência)', QUEM.get('semp:medio', ('',))[0] == 'claude', QUEM)
+QUEM = []
+def fazer(it):
+    QUEM.append((it['area'] + ':' + it['dificuldade'], estudo.uso(it))); return {'estado': 'feito', 'gasto_usd': 0.5}
+r = estudo.rodada(F, fazer, T); estudo.rodada(F, fazer, T); estudo.rodada(F, fazer, T)
+caso('um item por rodada, o de maior prioridade primeiro', [q for q, _ in QUEM] == ['argus:dificil', 'titan:medio', 'argus:repetitivo'] and r['rodou'] == F[0]['id'], QUEM)
+caso('o estudo só diz o USO à escada: o difícil = "estudo difícil", o resto = "estudo"', [u for _, u in QUEM] == ['estudo difícil', 'estudo', 'estudo'], QUEM)
+caso('A SESSÃO DE ESTUDO NUNCA USA O GROQ nem o PC (a cota do Groq é a do cliente): os motores do uso são só o Claude',
+     all(set(escada.USO[u]) <= {'Haiku', 'Sonnet', 'Opus'} for u in ('estudo', 'estudo difícil')) and escada.USO['estudo difícil'][0] == 'Sonnet', escada.USO)
+caso('o estudo não tem mais faixas nem lista de motores (a escada é a única que escolhe)', not any(hasattr(estudo, n) for n in ('FAIXAS', 'PREFERE', 'DEGRAUS', 'abertas', 'pc_vivo')))
+caso('o gasto do Claude no estudo é contado (3 itens × US$ 0,50)', abs(estudo.gasto_estudo_hoje(T) - 1.5) < 1e-9)
 F = []; estudo.poe(F, 'elia', 'o contexto de João 3', 'dificil', 2); QUEM.clear()
 cotas.gastou('estudo_claude_usd', 10, T)   # a parte de hoje do Claude acabou
-a, f = estudo.abertas(T, pc=True)
-caso('a parte de hoje do Claude acabou e o Groq também: só o PC aberto, e diz por quê', list(a) == ['pc'] and 'repartida pelos dias' in f['claude'] and 'dia novo' in f['groq'], (a, f))
-estudo.rodada(F, fazer, T, pc=True)
-caso('sem Claude e sem Groq: o difícil vai para o PC (até onde der)', QUEM.get('elia:dificil', ('',))[0] == 'pc', QUEM)
-F = []; estudo.poe(F, 'argus', 'por que repeti a mesma frase?', 'dificil', 1); QUEM.clear()
+pode, motivo = estudo.aberto(T)
+r = estudo.rodada(F, fazer, T)
+caso('a parte de hoje do Claude acabou: não estuda, diz por quê e o item fica na fila (não vai ao Groq)', not pode and 'repartida pelos dias' in motivo and not QUEM and r['fechado'] == motivo and F[0]['estado'] == 'fila', (motivo, r))
 AMANHA = T + 86400
-estudo.rodada(F, fazer, AMANHA, pc=True)
-caso('NÃO FICA PRESA NO PC: no dia seguinte o Groq e a parte do Claude voltaram e o difícil já vai para o Claude', QUEM.get('argus:dificil', ('',))[0] == 'claude', QUEM)
-# a faixa fecha no meio do item: volta à fila sem contar tentativa; o exame reprova: volta mais difícil; 3 vezes: fica para o dono
+estudo.rodada(F, fazer, AMANHA)
+caso('NADA FICA PRESO: no dia seguinte a parte do Claude voltou e o item estuda', [q for q, _ in QUEM] == ['elia:dificil'], QUEM)
+# o motor fecha no meio do item: volta à fila sem contar tentativa; o exame reprova: volta mais difícil; 3 vezes: fica para o dono
 F = []; it = estudo.poe(F, 'lulinet', 'o prazo de entrega para Encarnación', 'repetitivo', 2)
-estudo.rodada(F, lambda i, fx, d: {'estado': 'pulou', 'onde_parou': 'achei a tabela de prazos'}, AMANHA, pc=True)
-caso('a faixa fechou no meio: o item volta à fila, guarda onde parou e não conta tentativa', it['estado'] == 'fila' and it['tentativas'] == 0 and it['onde_parou'] == 'achei a tabela de prazos', it)
-estudo.rodada(F, lambda i, fx, d: {'estado': 'caiu'}, AMANHA, pc=True)
+estudo.rodada(F, lambda i: {'estado': 'pulou', 'onde_parou': 'achei a tabela de prazos'}, AMANHA)
+caso('o motor fechou no meio: o item volta à fila, guarda onde parou e não conta tentativa', it['estado'] == 'fila' and it['tentativas'] == 0 and it['onde_parou'] == 'achei a tabela de prazos', it)
+estudo.rodada(F, lambda i: {'estado': 'caiu'}, AMANHA)
 caso('a lição piorou a prova: volta MAIS difícil (repetitivo → médio)', it['estado'] == 'fila' and it['dificuldade'] == 'medio' and it['tentativas'] == 1, it)
-estudo.rodada(F, lambda i, fx, d: {'estado': 'caiu'}, AMANHA, pc=True); estudo.rodada(F, lambda i, fx, d: {'estado': 'caiu'}, AMANHA, pc=True)
+estudo.rodada(F, lambda i: {'estado': 'caiu'}, AMANHA); estudo.rodada(F, lambda i: {'estado': 'caiu'}, AMANHA)
 caso('3 vezes reprovada: fica para o dono olhar (não insiste para sempre)', it['estado'] == 'dono', it)
 # o rodízio: com a mesma prioridade, a área que estudou há mais tempo vai primeiro
 F = [{'id': 'a1', 'area': 'argus', 'pergunta': 'x', 'dificuldade': 'medio', 'prioridade': 2, 'estado': 'feito', 'quando': T + 50},
      {'id': 'a2', 'area': 'argus', 'pergunta': 'y', 'dificuldade': 'medio', 'prioridade': 2, 'estado': 'fila', 'tentativas': 0},
      {'id': 't1', 'area': 'titan', 'pergunta': 'z', 'dificuldade': 'medio', 'prioridade': 2, 'estado': 'fila', 'tentativas': 0}]
-caso('o rodízio: o Titan (que não estudou) vai antes do Argus (que acabou de estudar)', estudo.escolhe(F, 'groq', {'groq': 1})['id'] == 't1')
+caso('o rodízio: o Titan (que não estudou) vai antes do Argus (que acabou de estudar)', estudo.escolhe(F)['id'] == 't1')
 F = []; estudo.poe(F, 'argus', 'x', 'medio')
-r = estudo.rodada(F, fazer, AMANHA, pc=True, dono_chamou=lambda: True)
+r = estudo.rodada(F, fazer, AMANHA, dono_chamou=lambda: True)
 caso('o dono chamou: o estudo para na hora e nada roda', not r['rodou'] and F[0]['estado'] == 'fila')
+caso('sem o sim do dono à sobra (pagos = 0): não estuda, e o motivo é o sim', estudo.aberto(AMANHA, pagos=0) == (False, estudo.SEM_SIM))
 cotas.poe_plano('pro', 12, 10)
-caso('plano sem créditos do mês: o Claude não estuda (a reserva NUNCA estuda)', 'claude' not in estudo.abertas(AMANHA, pc=True)[0])
+caso('plano sem créditos do mês: o Claude não estuda (a reserva NUNCA estuda)', not estudo.aberto(AMANHA)[0])
 # estuda() inteiro: guarda a fila na nuvem a cada rodada e diz por que parou
 cotas.poe_plano('max', 12, 10); estudo.grava([]); F = estudo.le(); estudo.poe(F, 'argus', 'a', 'medio'); estudo.poe(F, 'titan', 'b', 'repetitivo'); estudo.grava(F)
-r = estudo.estuda(fazer, AMANHA + 86400, pc=True)
+r = estudo.estuda(fazer, AMANHA + 86400)
 caso('estuda(): acaba a fila e guarda tudo na nuvem do cérebro', r['fim'] == 'a fila acabou' and all(x['estado'] == 'feito' for x in guarda.NUVEM.d[('stellaAprendizado', 'estudo')]), r['fim'])
-F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); cotas.poe_plano('pro', 12, 10); cotas.regua('groq', 0, 1000, AMANHA + 86400)
-r = estudo.estuda(fazer, AMANHA + 86400, pc=False)
-caso('nenhuma faixa pode: para, guarda o item na fila e diz o porquê de cada uma', r['fim'].startswith('nenhuma faixa pode') and 'PC está desligado' in r['fim'] and 'dia novo' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
-# A FAIXA DO PLANO (08/12): o Claude Code no PC com a sobra da semana — só lida, só perto da virada, o dono primeiro
+F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); cotas.poe_plano('pro', 12, 10)
+r = estudo.estuda(fazer, AMANHA + 86400)
+caso('não pode estudar: para, guarda o item na fila e diz o porquê', r['fim'].startswith('o estudo não pode agora') and 'créditos do mês' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
 cotas.poe_plano('max', 12, 10)
-caso('sem ler a semana do plano: a faixa do plano fica fechada (sem ler, não usa)', 'plano' in estudo.abertas(AMANHA, pc=True)[1])
-S_LIVRE = {'livre': 0.5, 'dias': 1, 'dono_ocupado': False}
-caso('perto da virada e sobrando 50%: a faixa do plano abre (os 15% finais são do dono)', estudo.abertas(AMANHA, pc=True, semana=S_LIVRE)[0].get('plano') == '35% da semana sobrando', estudo.abertas(AMANHA, pc=True, semana=S_LIVRE)[0])
-caso('o dono usando o plano agora: fechada (eles primeiro)', 'plano' not in estudo.abertas(AMANHA, pc=True, semana=dict(S_LIVRE, dono_ocupado=True))[0])
-caso('longe da virada (5 dias): fechada', 'plano' not in estudo.abertas(AMANHA, pc=True, semana=dict(S_LIVRE, dias=5))[0])
-caso('PC desligado: a faixa do plano fecha (o Claude Code roda nele)', 'plano' not in estudo.abertas(AMANHA, pc=False, semana=S_LIVRE)[0])
-F = []; estudo.poe(F, 'argus', 'por que não entendi a apresentação?', 'dificil', 1); QUEM.clear()
-estudo.rodada(F, fazer, AMANHA, pc=True, semana=S_LIVRE)
-caso('com a sobra da semana aberta, o difícil vai para o PLANO antes do Claude da API (já está pago e expira)', QUEM.get('argus:dificil', ('',))[0] == 'plano', QUEM)
 # P1 · a lista nasce sozinha dos casos (o print da mãe, 08/12 19:50)
 import aprende
 MAE = [{'id': 'argus-1', 'robo': 'argus', 'pedido': 'Bom dia Argus', 'resposta': 'Bom dia, senhor.', 'veredito': None},
@@ -103,22 +86,22 @@ IT = {'id': 'argus-x', 'area': 'argus', 'pergunta': 'o dono apresentou a mãe: o
 FON = lambda it: ['Ficha do Argus: quando o dono apresenta alguém da família, cumprimente com educação e calor; não peça tela nem dados.']
 BOA = {'licao': 'Quando o dono apresentar alguém da família, cumprimente com calor, sem pedir tela nem dados.', 'trecho': 'quando o dono apresenta alguém da família, cumprimente com educação e calor', 'certeza': 0.9}
 NOTAS = iter([10 / 12, 12 / 12])
-r = estudo.faz(IT, 'claude', ('Haiku',), pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
+r = estudo.faz(IT, pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
 caso('a lição com fonte, 3 vezes igual e a prova melhorou (10 → 12): entra VALENDO', r['estado'] == 'feito' and any(l.get('estado') == 'provada' and 'família' in l['texto'] for l in aprende._le('licoes.jsonl')), r)
 caso('a lição guarda a FONTE (o trecho) e de qual item veio', any(l.get('fonte', '').startswith('quando o dono apresenta') and l.get('item') == 'argus-x' for l in aprende._le('licoes.jsonl')))
 DIF = iter([{'resposta': BOA}, {'resposta': dict(BOA, licao='Peça a tela correspondente.')}, {'resposta': BOA}])
-r = estudo.faz(dict(IT, id='argus-y'), 'groq', ('Groq',), pensa=lambda t: next(DIF), exame=lambda a: 1, fontes_=FON)
+r = estudo.faz(dict(IT, id='argus-y'), pensa=lambda t: next(DIF), exame=lambda a: 1, fontes_=FON)
 caso('as 3 respostas não concordaram: não vira lição', r['estado'] == 'caiu' and 'concordaram' in r['onde_parou'])
-r = estudo.faz(dict(IT, id='argus-z'), 'pc', ('PC',), pensa=lambda t: {'resposta': dict(BOA, trecho='o senhor sempre quer ver a tela')}, exame=lambda a: 1, fontes_=FON)
+r = estudo.faz(dict(IT, id='argus-z'), pensa=lambda t: {'resposta': dict(BOA, trecho='o senhor sempre quer ver a tela')}, exame=lambda a: 1, fontes_=FON)
 caso('o trecho citado NÃO está nas fontes (inventou): não vira lição', r['estado'] == 'caiu' and 'não está nas fontes' in r['onde_parou'])
 NOTAS = iter([12 / 12, 9 / 12])
-r = estudo.faz(dict(IT, id='argus-w'), 'claude', ('Haiku',), pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
+r = estudo.faz(dict(IT, id='argus-w'), pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
 caso('a prova PIOROU (12 → 9): a lição sai e o item cai', r['estado'] == 'caiu' and not any(l.get('item') == 'argus-w' for l in aprende._le('licoes.jsonl')), r)
-r = estudo.faz(dict(IT, id='titan-1', area='titan'), 'groq', ('Groq',), pensa=lambda t: {'resposta': BOA}, exame=lambda a: None, fontes_=FON)
+r = estudo.faz(dict(IT, id='titan-1', area='titan'), pensa=lambda t: {'resposta': BOA}, exame=lambda a: None, fontes_=FON)
 caso('a área sem prova (Titan): a lição fica PENDENTE para o dono', r['estado'] == 'feito' and any(l.get('item') == 'titan-1' and l['estado'] == 'pendente' for l in aprende._le('licoes.jsonl')))
-caso('sem fonte de dentro nenhuma: nem pergunta (não inventa)', estudo.faz(IT, 'groq', ('Groq',), pensa=lambda t: 1 / 0, fontes_=lambda it: [])['estado'] == 'caiu')
-r = estudo.faz(dict(IT, id='argus-v'), 'groq', ('Groq',), pensa=lambda t: {'resposta': None, 'caminho': ['Groq: pulado (a cota de hoje acabou)']}, fontes_=FON)
-caso('a faixa não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
+caso('sem fonte de dentro nenhuma: nem pergunta (não inventa)', estudo.faz(IT, pensa=lambda t: 1 / 0, fontes_=lambda it: [])['estado'] == 'caiu')
+r = estudo.faz(dict(IT, id='argus-v'), pensa=lambda t: {'resposta': None, 'caminho': ['Groq: pulado (a cota de hoje acabou)']}, fontes_=FON)
+caso('o motor não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
 # (c) A LIÇÃO NOVA APRIMORA A VELHA · a do DONO manda · as ÁREAS não se misturam (08/12)
 aprende.PASTA = tempfile.mkdtemp(prefix='aprende2_')
 aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, responda com cortesia e diga o prazo de entrega.', 'de': 'stella', 'estado': 'provada', 'fonte': 'ficha da Lulinet'}])
@@ -126,15 +109,15 @@ FON2 = lambda it: ['Ficha da Lulinet: ao cliente, responda com cortesia, diga o 
 NOVA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e a transportadora.', 'trecho': 'diga o prazo de entrega e o nome da transportadora', 'certeza': 0.9}
 JUNTADA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e o nome da transportadora.'}
 RESP = iter([{'resposta': NOVA}] * 3 + [{'resposta': JUNTADA}])
-r = estudo.faz({'id': 'lu-1', 'area': 'lulinet', 'pergunta': 'o que dizer da entrega?'}, 'groq', ('Groq',), pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=FON2)
+r = estudo.faz({'id': 'lu-1', 'area': 'lulinet', 'pergunta': 'o que dizer da entrega?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=FON2)
 L = aprende._le('licoes.jsonl')
 caso('a parecida da mesma área é APRIMORADA: a nova junta a velha + o novo, a velha sai de uso mas fica guardada', r['estado'] == 'feito' and any(l.get('aprimora', '').startswith('Ao cliente') and l['estado'] == 'provada' for l in L) and any(l['estado'] == 'aprimorada' for l in L), [(l['texto'][:40], l['estado']) for l in L])
 aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, diga o prazo de entrega só depois de conferir o estoque.', 'de': 'dono', 'estado': 'aprovada'}])
 RESP = iter([{'resposta': dict(NOVA, licao='Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.', trecho='diga o prazo de entrega na hora')}] * 3)
-r = estudo.faz({'id': 'lu-2', 'area': 'lulinet', 'pergunta': 'quando dizer o prazo?'}, 'groq', ('Groq',), pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=lambda it: ['Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.'])
+r = estudo.faz({'id': 'lu-2', 'area': 'lulinet', 'pergunta': 'quando dizer o prazo?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=lambda it: ['Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.'])
 caso('bate com uma lição do DONO: a dele manda — a da Stella não entra e o item vai para o dono', r['estado'] == 'dono' and len(aprende._le('licoes.jsonl')) == 1, r)
 F3 = [{'id': 'lu-3', 'area': 'lulinet', 'pergunta': 'x', 'dificuldade': 'medio', 'prioridade': 1, 'estado': 'fila', 'tentativas': 0}]
-estudo.rodada(F3, lambda i, fx, d: {'estado': 'dono'}, AMANHA, pc=True)
+estudo.rodada(F3, lambda i: {'estado': 'dono'}, AMANHA)
 caso('na fila, o item "dono" fica para ele decidir (não insiste)', F3[0]['estado'] == 'dono')
 aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, cortesia sempre.', 'de': 'stella', 'estado': 'provada'},
                                 {'robo': 'argus', 'toca': ['titan'], 'texto': 'Preço diferente do aprovado na tela: avise o Titan.', 'de': 'stella', 'estado': 'provada'}])
@@ -143,7 +126,7 @@ caso('a lição que TOCA outra área (o preço na tela: conferência E finanças
 aprende._grava('licoes.jsonl', [])
 NOT = {'argus': iter([12 / 12, 12 / 12]), 'titan': iter([10 / 12, 8 / 12])}
 RESP = iter([{'resposta': dict(BOA, toca=['titan'])}] * 3)
-r = estudo.faz(dict(IT, id='argus-t'), 'claude', ('Haiku',), pensa=lambda t: next(RESP), exame=lambda a: next(NOT[a]), fontes_=FON)
+r = estudo.faz(dict(IT, id='argus-t'), pensa=lambda t: next(RESP), exame=lambda a: next(NOT[a]), fontes_=FON)
 caso('a lição que toca o Titan piorou a prova DELE (10 → 8): sai, mesmo sem piorar a do Argus', r['estado'] == 'caiu' and 'titan' in r['onde_parou'] and not aprende._le('licoes.jsonl'), r)
 # 08/12 (achado do PC): as notas dos exercícios do Argus caíam na fila (os dois usavam estudo.jsonl na mesma pasta) e o ciclo
 # quebrava (KeyError 'area' em estudo.poe). A fila só aceita itens dela; as notas voltam ao placar deles, sem perder nenhuma.
@@ -165,7 +148,7 @@ i1 = estudo.poe(FM, 'lulinet', 'como funciona a tela descubra seu formato?', 'me
 i2 = estudo.poe(FM, 'lulinet', 'qual armação combina com rosto redondo?', 'medio', 2, assunto='formato de rosto')
 estudo.grava(FM)
 def estuda_um(it, licao, trecho):
-    return estudo.faz(it, 'groq', ('Groq',), pensa=lambda t: (VISTO.append(t), {'resposta': {'licao': licao, 'trecho': trecho, 'certeza': 0.9}})[1], exame=lambda a: 1.0, fontes_=lambda x: [trecho])
+    return estudo.faz(it, pensa=lambda t: (VISTO.append(t), {'resposta': {'licao': licao, 'trecho': trecho, 'certeza': 0.9}})[1], exame=lambda a: 1.0, fontes_=lambda x: [trecho])
 VISTO = []
 estuda_um(i1, 'No descubra seu formato o cliente responde três perguntas e vê as armações do rosto dele.', 'o cliente responde três perguntas')
 estuda_um(i2, 'Rosto redondo pede armação quadrada ou retangular, que alonga.', 'rosto redondo pede armação quadrada')

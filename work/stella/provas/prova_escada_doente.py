@@ -5,7 +5,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert
 import escada, caderno
 T = []
 def ok(n, c, d=''): T.append(bool(c)); print(('ok    ' if c else 'FALHA ') + n + (' · ' + d if d else ''), flush=True)
-chamadas = []; DOIS = ('PC', 'Groq')   # 11/12: o modelo do PC saiu da escada de sempre; o degrau doente se prova com ele NOMEADO na ordem (como o estudo faz)
+chamadas = []; DOIS = ('PC', 'Groq')   # 11/12: o modelo do PC saiu da escada de sempre; o degrau doente se prova com ele NOMEADO na ordem
 def falso(d, texto, imagens, prazo=None, **k):
     chamadas.append(d['nome'])
     if d['nome'] == 'PC': return 'isto não é json', None
@@ -41,6 +41,26 @@ escada._SAUDE.clear(); escada._pergunta_degrau = bom; chamadas.clear(); escada.p
 ok('sem ordem e só texto: o modelo do PC não entra, vai ao Groq', chamadas == ['Groq'], str(chamadas))
 chamadas.clear(); escada.pensa('x', [b'foto'], ate='Groq')
 ok('sem ordem e COM foto: o modelo do PC também não entra — o Groq é o primeiro a olhar', chamadas == ['Groq'], str(chamadas))
+# A PORTA ÚNICA (dono 11/12 13:44–13:45: "as sessões de estudo, que não adianta usar groq… o cliente não consegue falar com a IA sem ser pelo
+# claude"; "essa escada ser responsável do uso correto de cada motor"): quem pede diz o USO, a escada diz os motores
+TODOS = [{'nome': 'Groq', 'tipo': 'openai'}, {'nome': 'Haiku', 'tipo': 'anthropic', 'usd_mtok': [0.1, 0.5]}, {'nome': 'Sonnet', 'tipo': 'anthropic', 'usd_mtok': [2, 10]}, {'nome': 'Opus', 'tipo': 'anthropic', 'usd_mtok': [4, 20]}]
+_cfg, _bolso = escada.cfg, escada.cotas.bolso
+escada.cfg = lambda: {'degraus': TODOS}; escada.cotas.bolso = lambda *a, **k: 'mes'; escada.custo = lambda d, uso: 0.0
+nao = lambda j: False   # ninguém "resolve": a escada anda por TODOS os motores que o uso permite
+def anda(uso): chamadas.clear(); escada.pensa('x', aceita=nao, uso=uso); return list(chamadas)
+ok('a SESSÃO DE ESTUDO nunca chama o Groq: só o Claude, de baixo para cima', anda('estudo') == ['Haiku', 'Sonnet', 'Opus'], str(chamadas))
+ok('o item difícil do estudo começa um degrau acima (e também sem Groq)', anda('estudo difícil') == ['Sonnet', 'Opus'], str(chamadas))
+ok('o trabalho de DENTRO (ata, resumo, rascunho, caso) vai ao Claude barato primeiro', anda('dentro')[0] == 'Haiku', str(chamadas))
+ok('a CONVERSA continua no Groq', anda('conversa') == ['Groq'], str(chamadas))
+escada.cotas.bolso = lambda *a, **k: None; chamadas.clear(); r = escada.pensa('x', uso='dentro')
+ok('de dentro, com o Claude FORA (sem créditos): o Groq entra só por disponibilidade', chamadas == ['Groq'] and r['degrau'] == 'Groq', str(r['caminho']))
+chamadas.clear(); r = escada.pensa('x', uso='estudo')
+ok('estudo com o Claude fora: NINGUÉM responde (não cai no Groq)', chamadas == [] and r['resposta'] is None, str(r['caminho']))
+import glob, re as _re
+soltos = [os.path.relpath(p, R) for p in glob.glob(os.path.join(R, '**', '*.py'), recursive=True) if os.sep + 'provas' + os.sep not in p and not p.endswith(os.path.join('cerebro', 'escada.py'))
+          and _re.search(r'escada\.pensa\([^\n]*\bordem\s*=', open(p, encoding='utf-8', errors='replace').read())]
+ok('fora da escada ninguém escolhe motor pelo nome (nenhum escada.pensa(…ordem=…) solto)', not soltos, str(soltos))
+escada.cfg, escada.cotas.bolso = _cfg, _bolso
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import inspect, pede_stella
-ok('a conversa do Argus pede a escada.soma, e a escada da conversa é Groq → Claude, sem o PC', 'escada.soma(' in inspect.getsource(pede_stella.conversa) and escada.CONVERSA == ('Groq', 'Haiku', 'Sonnet', 'Opus') and not hasattr(escada, 'aquece_pc'))
+ok('a conversa do Argus pede a escada.soma, e a escada da conversa é Groq → Claude, sem o PC', 'escada.soma(' in inspect.getsource(pede_stella.conversa) and escada.USO['conversa'] == ('Groq',) and not hasattr(escada, 'aquece_pc'))
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

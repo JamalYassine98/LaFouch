@@ -34,7 +34,7 @@ os.environ['GROQ_API_KEY'] = 'mentira'; os.environ['ANTHROPIC_API_KEY'] = 'menti
 serve = lambda j: float(j.get('certeza', 1)) >= 0.7
 def roda(groq, **k):
     DIZ['Groq'] = groq; CH.clear(); escada._SAUDE.clear(); return escada.soma('x', aceita=serve, **k)
-caso('o modelo do PC não está entre os que pensam a conversa', escada.PENSAR == ('Groq',) and 'PC' not in escada.CONVERSA, escada.CONVERSA)
+caso('o modelo do PC não está entre os que pensam a conversa', escada.PENSAR == ('Groq',) and all('PC' not in m for m in escada.USO.values()), escada.USO)
 # 1 · sem o plano (o Claude fechado)
 r = roda(BOA)
 caso('"bom dia", sem plano: UMA chamada (o Groq), nenhuma ao PC, nenhuma ao Claude', CH == ['Groq'] and r['degrau'] == 'Groq' and r['resposta'] == BOA, (CH, r))

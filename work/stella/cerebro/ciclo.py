@@ -8,14 +8,7 @@ import os, time, datetime
 sys.path.insert(0, casa.cerebro()); import cotas, estudo
 
 PERIODO = 30 * 60          # só a pergunta da SOBRA ao Titan é de 30 em 30 min (a regra dela conta horas); o resto roda por MOTIVO (abaixo)
-NOITE = (0, 7)             # a hora do estudo grande: da meia-noite às 7 (hora do PC); de dia, só a SOBRA que o dono liberou
-RODADAS = 6                # rodadas por passo (cada rodada = um item por faixa aberta): o estudo é em passos pequenos que guardam onde pararam
-
-
-def hora_do_estudo(agora=None, liberado=False):
-    """de noite, sempre; de dia, só com a sobra liberada (o dono disse sim, ou esqueceu e as pendências acabaram)."""
-    h = datetime.datetime.fromtimestamp(agora or time.time()).hour
-    return NOITE[0] <= h < NOITE[1] or liberado
+RODADAS = 6                # rodadas por passo (cada rodada = um item): o estudo é em passos pequenos que guardam onde pararam
 
 
 def memoria_do_dia(agora=None, pensa=None):
@@ -23,7 +16,7 @@ def memoria_do_dia(agora=None, pensa=None):
     sys.path.insert(0, casa.memoria()); import camadas, escada
     d = datetime.date.fromtimestamp((agora or time.time()) - 86400); data = d.strftime('%d/%m/%Y')
     if os.path.exists(os.path.join(camadas.PASTA, 'dia-%s.md' % d.isoformat())): return 'o dia %s já está resumido' % data
-    pen = pensa or (lambda p: escada.pensa(p, (), ordem=escada.CONVERSA, aceita=lambda j: bool(j.get('topicos')), prazo=120)['resposta'])
+    pen = pensa or (lambda p: escada.pensa(p, (), uso='dentro', aceita=lambda j: bool(j.get('topicos')), prazo=120)['resposta'])
     texto, faltam = camadas.resume_dia(data, pen)
     if not texto: return 'o dia %s não tem decisões no bruto' % data
     camadas.grava_dia(data, texto); return 'o dia %s resumido (%d linhas entraram inteiras)' % (data, len(faltam))
@@ -103,7 +96,7 @@ _DISSE = [None]                       # o último motivo de NÃO estudar que foi
 
 
 def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, pendencias_do_dono=lambda: 0,
-          resposta_sobra=lambda: (None, None, 0), fazer=None, pc=None, forca=False):
+          resposta_sobra=lambda: (None, None, 0), fazer=None, forca=False):
     """O ESTUDO, QUANDO DÁ (o plantão olha de minuto em minuto, uma volta de cada vez): há item na fila, o dono parou, a placa está livre
     e é a hora — então estuda algumas rodadas e, continuando a dar, a volta seguinte segue dali (sem esperar 30 min entre elas).
     'agiu' = estudou, ou o motivo de não estudar MUDOU (o registro não repete a mesma espera a cada minuto). forca = a prova."""
@@ -116,7 +109,7 @@ def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, p
         dono, ultimo, esperou = resposta_sobra()
         _SOBRA.update(quando=agora, s=cotas.sobra_estudo(agora, pendencias_do_dono(), dono, ultimo, esperou))
     s = _SOBRA['s']; feito['sobra'] = s
-    if not hora_do_estudo(agora, s.get('pode', 0) > 0): return nao('fora da hora do estudo (de dia, só com a sobra liberada)')
-    r = estudo.estuda(fazer or estudo.faz, agora, tudo=False, pc=pc, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS,
-                      pagos=s.get('pode', 0))   # o Claude só com a sobra que o dono liberou; de noite sem ela, só o grátis
+    if not s.get('pode', 0) > 0: return nao(estudo.SEM_SIM)   # a sessão de estudo é do Claude (11/12: sem Groq, sem o PC): a qualquer hora, mas só com a sobra liberada
+    r = estudo.estuda(fazer or estudo.faz, agora, tudo=False, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS,
+                      pagos=s.get('pode', 0))   # a sessão de estudo é do Claude e só com a sobra que o dono liberou (sem ela, não estuda)
     feito['agiu'] = True; feito['estudo'] = r['fim']; _DISSE[0] = None; return feito

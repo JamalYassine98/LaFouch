@@ -267,3 +267,23 @@ do pensamento (11/12) · a amostra conferida pelo degrau de cima.
 - A cota do Groq vira no dia de Greenwich (21:00 daqui) e, marcada como acabada, não é perguntada de novo até virar: se isso é certo
   ou se o Groq devolve antes, só olhando a resposta dele quando fecha.
 - Como ensinar o peso (parte 4): é a escola, a desenhar com o dono.
+
+### PARTE 1 FEITA (11/12 14:3x, com o "Sim" do dono às 14:03) — A PORTA ÚNICA · só conferência rápida; a prova é a do dono na mesa
+- `escada.USO` (um lugar só): conversa = Groq · dentro = Haiku, e o Groq só se o Claude estiver fora · estudo = Haiku → Sonnet → Opus ·
+  estudo difícil = Sonnet → Opus. `escada.pensa(…, uso=…)`: quem pede diz o uso; `ordem` ficou só para a própria escada e para testar um degrau.
+- Passaram a dizer o USO: o rascunho de lição (`vigia._pensa_licao`), a ata (`ata.py`), o resumo do dia (`ciclo.memoria_do_dia`), a
+  leitura do caso de erro (`casos.py`) → 'dentro'; o estudo (`estudo.faz`) → 'estudo' / 'estudo difícil'; a conversa (`soma`) → 'conversa'.
+- SAIU do estudo, no mesmo passo: FAIXAS, PREFERE, DEGRAUS, SEMANA_DONO, `abertas`, `pc_vivo`, as três linhas ao mesmo tempo e a faixa do
+  plano (que nunca teve motor). Ficou: `aberto()` (a sobra liberada pelo dono e a parte do dia), `uso(item)`, um item por rodada, o rodízio.
+  Saiu do ciclo a regra "de noite, sempre" (`hora_do_estudo`, `NOITE`): ela existia para o estudo grátis (Groq e PC), que não existe mais.
+- O QUE MUDA NO COMPORTAMENTO (o dono precisa saber): (1) a sessão de estudo SÓ roda com a sobra dos créditos liberada por ele — sem o
+  sim, não estuda a hora nenhuma (antes estudava de noite no Groq e no PC, e foi assim que a cota do cliente se gastou); (2) a ata, o
+  resumo do dia, o rascunho de lição e a leitura de caso passam a gastar créditos do mês (Haiku, centavos) em vez da cota do Groq.
+- NÃO MEXIDO, de propósito: a OPINIÃO SOBRE A FOTO da conferência (`pede_stella.olha`, `olha_foto`) continua no Groq — ela tem a trava
+  própria de gasto (`ate`, regra 23) e leva imagem (não sei quanto custa por foto no Haiku); a conferência está parada (regra 20b). Fica
+  para o dono decidir. O modelo do olho–PC (`escada.modelo_sessao`) já morava na escada.
+- Conferido (uma vez cada, como filtro): prova_estudo 53/53, prova_ciclo 23/23, prova_escada_doente 19/19 (com a trava nova: o estudo
+  nunca chama o Groq; ninguém fora da escada nomeia motor), prova_ata 8/8, prova_soma_sem_claude 10/10. NÃO rodado: prova_plantao
+  (ajustada, só compilada) e o conjunto inteiro. NÃO visto rodando no PC nem na mesa.
+- Backup de antes: ramo `backup-2026-12-11-antes-porta-unica-da-escada`. Faltam as partes 2 (escolher antes na conversa), 3 (sem motor,
+  volta à Memória) e 4 (a escola da escada).

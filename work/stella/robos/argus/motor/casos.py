@@ -61,7 +61,7 @@ PERGUNTA = ('Você é a Stella, lendo um erro do app LaFouch (loja de óculos) p
 
 
 def le(caso, pensa=None):
-    """a leitura do caso pela Stella (só os grátis). Sem certeza = fica o que as regras fixas sabem, dito "sem causa ainda"."""
+    """a leitura do caso pela Stella (trabalho de dentro: a escada diz o motor). Sem certeza = fica o que as regras fixas sabem, dito "sem causa ainda"."""
     base = {'titulo': ('Erro em %s' % _nome_tela(caso['tela']))[:28], 'causa': 'sem causa provável ainda',
             'porque': 'O registro completo está com a sessão que for chamada.'}
     reg = {'erro': caso['erro'], 'ponto': caso['ponto'], 'tela': caso['tela'], 'ultimo_toque': caso['acao'], 'vezes': caso['vezes'],
@@ -69,7 +69,7 @@ def le(caso, pensa=None):
     try:
         if pensa is None:
             import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'cerebro')); import escada
-            pensa = lambda t: escada.pensa(t, aceita=lambda r: float(r.get('certeza', 0)) >= 0.7, prazo=60)   # ate = só o grátis (padrão)
+            pensa = lambda t: escada.pensa(t, aceita=lambda r: float(r.get('certeza', 0)) >= 0.7, prazo=60, uso='dentro')
         r = (pensa(PERGUNTA % reg) or {}).get('resposta')
     except Exception: r = None
     if not r: return base
