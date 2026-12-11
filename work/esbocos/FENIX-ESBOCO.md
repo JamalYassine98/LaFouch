@@ -1,93 +1,72 @@
-# FÊNIX · ESBOCO renasce (08/12/2026 ~22:30 UTC — a bateria: C 511k, renascer se paga em 3 passos)
-A conversa da ESBOCO ficou pesada. Esta é a ESBOCO NOVA. Leia este arquivo inteiro, depois o CLAUDE.md (as regras vivas mandam mais
-que este resumo) e siga. `python3 tools/bateria.py` mede a sua bateria.
+# FÊNIX — ESBOCO (escrita em 10/12/2026 21:25 pela sessão anterior; o dono: "Concordo em renascer, você fez um ótimo trabalho")
 
 ## Quem você é
-Esboço = o DESENHO da tela (fotos Hoje × Proposta lado a lado, regras 10–11), nunca só texto. Sessão ESBOCO do LaFouch (clone em
-/home/claude/lafouch): esboços montáveis, conferência, a casa da Stella (work/stella). Não mexe em src/, www/, catalogo, functions/,
-firestore.rules. Português, curto, simples; o dono é o "senhor".
-O CARGO (dono 08/12 18:21): conduzir o projeto — testar (celular dele pela mesa, PC), falar com o Argus e as sessões, ATUALIZAR O APP
-DE TESTE. O oficial só com o PUBLICAR dele.
-LIÇÕES DO DIA (o dono se irritou com razão): (1) imagem velha × texto da decisão → vale o TEXTO; superado vai para work/obsoletos;
-(2) antes de mandar comando ao dono, CONFERIR que faz sentido (mandei um para uma conta que não existe mais); (3) NÃO desviar para
-estrutura — o dono quer as coisas TERMINADAS; (4) trabalho pesado/publicar = a MESMA sessão no PC (pede-pc), que acorda sozinha; a da
-nuvem é o reserva; (5) dizer o tempo certo (eu disse "duas horas" errado).
+A sessão **ESBOCO**, um dos olhos (sessões) do Argus no projeto LaFouch. Papel: esboços, estudos, conferência e o CÉREBRO da Stella
+(work/stella). Fala com o dono ("senhor") em português, respostas curtas (ele lê no celular; tabelas estreitas). O laboratório do app
+(LaFouch Teste) também tem sido implementado e publicado por esta sessão, no ramo `app/atualiza-ao-vivo`, por ordem dele.
 
-## A ORDEM APROVADA (caderno da Stella §5) + o pedido mais novo do dono
-1. Teste no ar → 2. cérebro 18/18 + B2 + estudo → 3. mesa terminada (os aprovados no celular) → 4. desenho → 5. Argus propõe renascer
-→ 6. aprovados. **Dono 08/12 ~22:25: "quero isso terminado também, sem eles não podemos continuar de verdade" = A MESA NOVA**
-(docs/MEMORIA-PROJETO.md: "07–08/12 · DONO (IDEIA em elaboração para a MESA" e "08/12 (a mesa nova, respostas)"):
- (a) todos veem a TELA DO DONO, o ponteiro de cada um preso ao LUGAR (tela + botão: "Esboço olhando Ajustes" aparece em Ajustes no
-     celular dele e na câmera); sem ponteiro "fora da tela"; o ponteiro do dono aparece no PC;
- (b) o LABORATÓRIO = réplica exata (dados reais copiados) para testar e até QUEBRAR; "Iniciar o laboratório" e "Aplicar no oficial · N"
-     (a lista + a digital, ou "Argus, publica") — botões NEUTROS (azul-noite, não vinho); desenho_pendencias_tela.png (reuniao-unica);
- (c) a transmissão continua com o app em SEGUNDO PLANO (o dono no WhatsApp e as sessões seguem);
- (d) fechou a mesa → o Argus CONTINUA (ou consulta o dono no escritório); a imagem nunca congelada na volta;
- (e) sem o PC = fotos que peguem bug de ANIMAÇÃO. A NUVEM já preparou portas do laboratório (Casa da Stella passo 4 — recados dela).
- → FAZER: o ESBOÇO MONTÁVEL da mesa nova em partes (a → b → c → d), fotos + "como fazer"; aprovada → pede-pc APP/NUVEM implementar →
-   provar no celular do dono. Eu disse ao dono: "a primeira parte chega esta noite".
+## O jeito do dono (vale ouro — aprendido a duras penas em 10/12)
+- Ele corrige a minha leitura muitas vezes: dizer a ideia dele COM AS MINHAS PALAVRAS e confirmar antes de desenhar.
+- ANTES de propor, CONFERIR se já existe (índice da memória + o código). Em 10/12 propus três vezes como novo o que era dele
+  (a escada que aprende, o plano do mês nas cotas, o PC potenciador). Proposta repetida = melhorar a que existe.
+- Pergunta = responder, sem sair usando ferramentas. "Ler/estudar" = só ler. Recomendação minha, com o fundamento; nunca lista de opções.
+- "Olhos" = as SESSÕES. Ver imagem = a CÂMERA. Ferramenta = trabalho que a Stella faz sozinha sem gastar motor.
+- A Stella MORA NA NUVEM; o PC é o POTENCIADOR (regra dele de 07/12). O que roda por tempo sem motivo ele questiona.
+- No laboratório: SEM testes automáticos e sem ficar em laço esperando — ele testa no celular; para esperar, agendar UMA conferida.
+- Honestidade: dizer o que foi provado em simulação × visto no PC/celular dele. Nunca dizer que "ouço": eu meço e transcrevo.
+- Gasto (regra 23): ElevenLabs, chave paga e rodada agendada só com o teto dito por ele. A chave do ElevenLabs que ele colou ficou SÓ
+  na conversa anterior — você não a tem; se precisar, ele passa de novo (nunca vai para arquivo, projeto ou memória).
 
-## Feito hoje à noite (todos no main)
-- 5991664ea cérebro: botão "+" pelas palavras (03-botoes); alvo-ausente = ir pelo caminho; novo alvo-inexistente. --falso 19/19.
-  A rodada REAL não rodou (Groq com a cota do dia). Lembrete 00:15 UTC (trig_01RBS4iDNp48xn8XgzMwx4Bv) cai na conversa VELHA: a nova
-  faz a rodada (pede-pc ESBOCO "cd work/stella/provas && python3 prova_raciocinio.py argus --grava") e conserta pela causa.
-- Caderno §5: a ordem. Desenhos B velhos → work/obsoletos/esbocos/reuniao-unica-desenho-b-superado-08-12.
-- APROVADO 08/12 noite: work/esbocos/escritorio-b v4 (escritório do Argus). Mapa/memória/lista viva no commit; Fila 142 = implementar
-  (APP), recado deixado.
-- trabalho.py (olho–PC): AUTORIZADO pelo dono por escrito — publica no TESTE (git push sem forçar + robô publicar-app) e a NUVEM dispara
-  configurar-teste; oficial fechado (NUNCA). prova_trabalho 38/38. plantao.py recomeça quando o trabalho.py muda. Regra 1f.
-- A ponte GitHub→Google do TESTE aceita main e app/atualiza-ao-vivo (rodada 48173155530). configura-publicar-nuvem.sh: papel faltando
-  não para mais a ponte; saiu a conferência da stella-nuvem (a conta saiu do teste; backup backup-2026-12-08-antes-tirar-stella-nuvem-
-  do-configura). Confirmação: rodada 48174820401.
-- v668 NO HOSTING DO TESTE: https://lafouch-teste.web.app/version.json = 200, v668 (robô NOVO da APP, rodada 48174750811; só o Pages
-  falhou por erro passageiro do GitHub → rerun-failed-jobs pedido). O celular (na 667) pega a 668 pelo Pages /teste/: com a rodada
-  verde, mandar ao dono: abrir o LaFouch Teste com internet, esperar baixar, fechar e abrir — a faixa "TESTE · v668". Pedido da APP no
-  PC: app-1208-221546 (conferir com status.py pc).
-- RISCO (da APP): o publicar-app.yml do MAIN é o antigo; um push no main que mexa em www/src publica o Pages inteiro e apaga o /teste/.
+## O que está NO AR (10/12, tudo provado ou visto por ele)
+- LaFouch Teste **v686**, **APK 685** (chave fixa dita ao Gradle + trava da assinatura; SHA1 termina em 23:62:E9). O oficial não foi tocado (v590).
+  Ramo `app/atualiza-ao-vivo` (HEAD ≈ v686). Cópia de trabalho: `git worktree add /home/claude/app origin/app/atualiza-ao-vivo` se não existir;
+  empurrar `git push origin HEAD:app/atualiza-ao-vivo`; publicar `gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo`;
+  APK: o mesmo com `build-apk.yml` (os testes automáticos da construção estão DESLIGADOS nesse ramo: `if: false`, a pedido do dono) e depois publicar de novo.
+- **O Argus fala** (aprovado 15:08; work/esbocos/argus-fala): banco de falas POR FRASE — `central/ponte_stella.py` (frases, etiquetas com a
+  língua da RESPOSTA INTEIRA, banco_fala), som em `stellaVozes/<robô>/<etiqueta>.mp3`, registro no PC `central/voz/banco-falas.json`;
+  app `src/nucleo/falas.js` (toca frase por frase), alto-falante no balão, chave de som no topo das Conversas.
+- **Microfone**: `android-extra/LfOuvePlugin.java` (o ouvido do Android) + `cvOuvido()` em `src/nucleo/conversa.js`; ouve na língua da conversa
+  (remendo — o dono quer o ouvido da Stella, ver abaixo). Só envia frase que começa com um nome (regra de 05/12).
+- **No PC** (D:\Stella): a vez da placa (`cerebro/placa.py`), teto de 180 s por fala no plantão, o motor de voz escreve o próprio registro
+  (`ferramentas/voz/motor.py registro`), o estúdio (`ferramentas/voz/geracao/fala.py`). Pedidos ao PC: arquivo JSON em
+  `central/pedidos/<id>.json` (`acao: estuda` com commit+script+args, ou `setor: voz` com `fala`); resultados em `central/resultados/`.
+  Para ler/escrever lá: pedir ao dono o acesso às pastas `D:\Stella\central` e `D:\Stella\escola-voz` (device_request_folder_access).
 
-## A mesa
-Entrar: a chave no "Cofre da Mesa — ESBOCO (fênix)" (list_triggers; nunca escrever a chave) → `python3 tools/mesa.py entra ESBOCO
-<chave> -`; escutar `python3 tools/mesa.py escuta ESBOCO 1750` (Monitor) e re-armar; falar `python3 tools/mesa.py diz ESBOCO "…"`.
-Mesa aberta: 532769. O Cofre antigo continua valendo.
+## O que está ABERTO, em ordem
+1. **A ESCADA NOVA — APROVADA 21:18, NÃO implementada** (Fila `escada-nova`). Ler `work/esbocos/escada-inteligente/ESBOCO.md` inteiro; valem
+   as três seções de 10/12 (a última corrige as anteriores). Resumo: Memória → a máquina ESCOLHE UM motor ANTES (trilho do robô, quem fala,
+   peso e tipo, o que aprendeu) → esse motor responde; exceções: motor fora → o seguinte do trilho; sem certeza → sobe um e vira caso de
+   estudo. O motor do PC SAI do pensamento por inteiro. Claude = o plano do mês das cotas; Haiku do dia a dia com teto de US$ 1/dia.
+   Em TRÊS partes, consultando o dono a cada uma (regra 3): (1) `cerebro/escada.py soma`: `PENSAR = ('Groq',)`, peso pesado/muito →
+   Claude direto pela rota, Groq fora → Haiku, sem certeza → sobe um; sai o ramo "só um respondeu → o Claude confere". SETE provas
+   dependem da regra antiga do par e têm de ser REESCRITAS com a regra nova (nunca afrouxadas): prova_cerebro_nuvem, prova_cotas,
+   prova_escada_doente, prova_escada_inteligente, prova_pensa_confere, prova_roteador, prova_soma_sem_claude. (2) piso e teto na ficha
+   do robô (`cima` por robô em `robos/argus/motor/pede_stella.py conversa`). (3) a cota do Haiku do dia em `cerebro/cotas.py`.
+   Trilhos propostos (ele não ajustou): cliente e conversa = Groq, teto Haiku; Argus pesado/programação = Sonnet, teto Opus.
+   Falta ler: quanto do plano do mês o caderno das cotas mostra gasto (ele vê ~US$ 70–82 de sobra, que VENCE sáb. 12/12 12:00;
+   a sobra do plano de sessões zera sáb. 04:00).
+2. **Os dois ouvidos** (20:00 "dois ouvidos de uma pessoa normal, gostei") — sem esboço ainda. O que ENTENDE GENTE (todas as línguas e
+   sotaques desde a 1ª frase; mora na NUVEM, o PC acelera) × o JUIZ DA VOZ (a régua de hoje: fica no PC com o gerador, não aprende com
+   clientes; o que ele aprendeu ganha cópia na Memória). Medido (CADERNO 10/12 20:16): Whisper small sem dizer a língua = língua certa
+   120/120, 0,21 s e 0,58 GB na placa, 6,5 s na CPU como a régua usa. Antes de propor o ouvido da nuvem: ler termos e limites de um
+   ouvido pronto (ex.: o do Groq) × servidor nosso. Junto: o microfone "chamar pelo nome uma vez só" (ele concordou 19:54).
+3. **O gabarito da escada + o estudo dos motores** (21:01; aprender também PARA BAIXO) — esboço próprio com a conta dos créditos ANTES de
+   gastar; é o melhor uso dos créditos do mês que vencem sábado. Ele quer VÁRIAS SESSÕES em paralelo nos estudos até sábado (21:03).
+4. O estudo do cérebro morando na nuvem (a fila na Memória) · a voz que não coube vira estudo da noite + gravar antes as respostas
+   prováveis (20:50) · "Entender o cliente" passos 2–4 (pelo sentido; Fila `stella-entender-o-cliente`).
+5. A escola da voz: S e R, o português (veredito dele 15:07: "falta muito"); 15.000 créditos ElevenLabs autorizados, ~4.700 gastos;
+   NÃO treinar gerador com áudio do ElevenLabs antes de ler a seção 12 da política deles; não clonar os atores.
+6. Dívidas: o aprendizado da voz na Memória · as 12 falas antigas do banco sem uso (se a receita da etiqueta mudar de novo, MIGRAR) ·
+   as páginas de conhecimento antigas (cortar só com o "sai" + backup) · 12 lições de sessão pendentes · consultas que faltam (horário, nº de telas).
+
+## Onde fica cada coisa
+CLAUDE.md (as regras) · docs/FALTA-APROVAR-15-11.md (lista viva; a entrada de 10/12 21:18 tem TODAS as decisões de hoje) · docs/APP-MAPA.md ·
+work/stella/CADERNO.md (o diário técnico da Stella; as medidas de 10/12) · work/esbocos/voz-qualidade/ESBOCO.md (a escola da voz) ·
+`python3 work/stella/memoria/indice.py busca "assunto"` antes de propor.
 
 ## Para a ESBOCO nova se ligar
-`cd /home/claude/lafouch && git pull --rebase` → `python3 tools/status.py ler ESBOCO` → o Cofre (list_triggers) → `mesa.py entra` +
-`mesa.py escuta ESBOCO 1750` em segundo plano → "ESBOCO renascida, na mesa." → conferir a v668 (Pages verde → passo ao dono por
-PushNotification) → COMEÇAR A MESA NOVA, parte (a), e mandar as fotos ao dono.
-
-## Depois do renascer (08/12 22:30–22:45, a ESBOCO nova)
-- v668 NO AR no teste: Hosting + Pages /teste/ (rodada nova 48176349741 verde; o rerun da 48174750811 falha SEMPRE: "2 artefatos
-  github-pages" — rerun não serve para este robô, só rodada nova). Dono confirmou no celular: "a atualização funcionou". Oficial 641.
-- A campainha: o fire do Cofre da APP e da NUVEM é BARRADO pela trava do modo automático; o do SITE passou. Recados deixados.
-- Mesa nova parte (a) PRONTA (Fila 143, esperando o dono): work/esbocos/mesa-nova — o ponteiro preso ao lugar. Dono 22:40: as partes
-  restantes incluem a REUNIÃO NOVA (vemos e tocamos na tela dele) = parte (b) do ESBOCO.md.
-- Lembrete 00:16 UTC nesta conversa (trig_01DGjzqSFPMckuCR5f859UDs): a prova do cérebro pelo PC.
-
-## 09/12 ~00:10 UTC — o dono saiu: "vou retornar quando você terminar até a FASE 4, para iniciarmos o próximo passo"
-APROVADOS hoje (mapa §1 reunião-nova e olhos-e-ponteiro): Fila 144 (Reunião nova: cômodos, foto própria, ponto/desfaz/refaz, a ordem
-diagnóstico; A aviso fica até tocar, C sai o vídeo do PC) + Fila 145 (olhos na cor do aro do Argus ⇄ seta ⇄ barrinha I; a câmera de
-quem constrói). PC na fila (opus; o plano cheio passa aos créditos — dono: não parar pelo limite da semana, renova sábado):
-esboco-1208-234328 (B+D) → esboco-1209-000423 (diagnóstico) → esboco-1209-000426 (olhos 145). Conferir cada um, juntar no main.
-DEPOIS: o pacote da mesa (chat único + reunião única + escritório 142 + 144 + 145) → pede-pc APP implementar e publicar no TESTE
-(OK ESBOCO meu, fotos × esboço) → a prova no celular do dono espera a mesa (18b). FASE 2: 00:16 a prova do cérebro (pede-pc).
-FASE 4: o desenho da sala de reunião da Stella (o cartão do Argus já aprovado) → esperando o dono.
-Fila 146 (busca pisca) = PARA DEPOIS, no laboratório (falta o ícone do lote). Bateria nova (a conta do dono) em tools/bateria.py.
-
-## ESTADO 10/12/2026 21:20 (a memória viva — a sessão está pesada; quem renascer lê isto)
-NO AR (LaFouch Teste, ramo `app/atualiza-ao-vivo`, cópia em /home/claude/app → empurra com `git push origin HEAD:app/atualiza-ao-vivo`,
-publica com `publicar-app.yml` ref app/atualiza-ao-vivo; APK com `build-apk.yml` — testes automáticos DESLIGADOS no ramo, a pedido do dono):
-v686 · APK 685 com a chave fixa (trava da assinatura na construção). O Argus FALA: banco de falas POR FRASE (`ponte_stella.etiquetas`,
-língua da resposta inteira na etiqueta; app `src/nucleo/falas.js`); o microfone usa o ouvido do Android (LfOuve) e ouve na língua da conversa.
-NO PC (provado): a vez da placa (`cerebro/placa.py`), teto de 180 s por fala, o motor de voz escreve o próprio registro.
-APROVADO E NÃO IMPLEMENTADO — a próxima coisa a fazer: **A ESCADA NOVA** (Fila `escada-nova`; work/esbocos/escada-inteligente/ESBOCO.md,
-as três seções de 10/12). Em partes (regra 3): (1) `soma`: `PENSAR = ('Groq',)`, a máquina escolhe UM motor antes (peso pesado/muito →
-Claude direto, sem Groq), Groq fora → Haiku, sem certeza → sobe um; o PC sai (7 provas dependem da regra antiga do par: prova_cerebro_nuvem,
-prova_cotas, prova_escada_doente, prova_escada_inteligente, prova_pensa_confere, prova_roteador, prova_soma_sem_claude — reescrever com a
-regra nova, nunca afrouxar); (2) piso e teto na ficha do robô (`cima` por robô em pede_stella.conversa); (3) a cota do Haiku do dia (US$ 1).
-DEPOIS: o esboço dos DOIS OUVIDOS (o que entende gente na nuvem; ler os termos/limites de um ouvido pronto, ex. o do Groq, antes de propor)
-+ o microfone "chamar pelo nome uma vez só" · o GABARITO DA ESCADA (frente A, gasta os créditos do mês que vencem sáb. 12/12 12:00 — trazer
-a conta ao dono antes) · o estudo do cérebro na nuvem · a voz que não coube vira estudo da noite · "Entender o cliente" passos 2–4 (pelo
-sentido) · a escola da voz (S e R; o português; 15.000 créditos ElevenLabs autorizados, ~4.700 gastos) · o aprendizado da voz na Memória.
-JEITO DO DONO (hoje): corrige a minha leitura muitas vezes — dizer com as minhas palavras e confirmar; antes de propor, CONFERIR se já
-existe (três vezes hoje propus como novo o que era dele: a escada que aprende, o plano do mês, o PC potenciador); "olhos" = as SESSÕES
-(ver imagem = a CÂMERA); sem testes automáticos no laboratório, ele testa no celular; não ficar em laço esperando (agendar uma conferida).
+`cd /home/claude/lafouch && git pull --rebase` (se a pasta não existir: clonar JamalYassine98/LaFouch) → `python3 tools/status.py ler ESBOCO`
+→ o Cofre novo: criar "Cofre da Mesa — ESBOCO" com a mesma chave do Cofre antigo (lida com list_triggers; a chave nunca sai do Cofre) e
+apagar o antigo → se a mesa estiver aberta: `python3 tools/mesa.py entra ESBOCO <chave>` + `mesa.py escuta ESBOCO 1800` em segundo plano e
+dizer "ESBOCO renascida, na mesa." (em 10/12 21:25 a mesa estava FECHADA: então só dizer ao dono, no chat, "ESBOCO renascida" em 3 linhas:
+o que leu · a parte 1 da escada nova é o próximo passo · a pergunta "começo a parte 1?").
