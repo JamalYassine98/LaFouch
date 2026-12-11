@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "excluir o segundo ouvido (dono 11/12: um ouvido só, melhorar o original): sai a pasta ouvido/, o pedido ouve e o ouvir rápido",
- "arquivos": [
-  "work/stella/ferramentas/voz/ouvido/entende.py",
-  "work/stella/ferramentas/voz/regua/sons.py",
-  "work/stella/ferramentas/voz/porta.py",
-  "work/stella/ferramentas/voz/lugares.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796994599.8983116,
+   "r": "excluído o segundo ouvido da ferramenta de voz (backup feito); fica um ouvido só, o original"
+  },
   {
    "t": 1796992611.7619407,
    "r": "função de entender gente: palavras num lugar só (régua) e entonação pela medida da régua; só compilado, falta provar no PC"
@@ -43,21 +42,17 @@
   {
    "t": 1796982038.2840815,
    "r": "esboço do ouvido real: o sotaque do 1º ouvido usado pelo 2º para entender — esperando o dono; nenhum código"
-  },
-  {
-   "t": 1796981685.467229,
-   "r": "esboço do ouvido real: acrescentado o sentimento pela entonação — esperando o dono; nenhum código"
   }
  ],
  "leu": 1796994577.9263124,
  "bateria": {
-  "C": 217160,
+  "C": 222283,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 19.2,
-  "passos": 70,
+  "N": 18.2,
+  "passos": 73,
   "renascer": true,
-  "em": 1796994579.1596239
+  "em": 1796994599.9093766
  }
 }
