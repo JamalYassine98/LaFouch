@@ -412,3 +412,77 @@ mensagem-por-engano	nao entendi
 ansioso-com-o-movimento-da-loja	trabalho
 opiniao-sobre-a-vitrine	trabalho
 cuidado-com-cliente-dificil	trabalho
+dia-de-frio	dia a dia
+pascoa	datas
+tosse	dia a dia
+esta-com-sono	sentimento
+pedir-boa-sorte	dia a dia
+desejar-boa-viagem	dia a dia
+interromper-o-robo	ordem geral
+robo-tem-irma	sobre o robo
+idade-do-robo	sobre o robo
+robo-come	sobre o robo
+dor-nas-costas	sentimento
+vai-recomendar-o-robo	reclamacao e elogio ao robo
+reclamar-da-voz-de-robo	reclamacao e elogio ao robo
+tela-apagou	trabalho
+trata-como-crianca	reclamacao e elogio ao robo
+desconfia-de-maquina	sobre o robo
+medo-de-perder-a-visao	momentos delicados
+ouve-mal	nao entendi
+enxerga-melhor-de-um-olho	trabalho
+olhos-lacrimejando	fora do limite
+letras-embacadas	trabalho
+letras-dobradas	trabalho
+usar-lupa	trabalho
+fazer-o-teste-deitado	trabalho
+ajuda-com-o-brilho	trabalho
+corrigir-a-leitura	trabalho
+chutar-a-letra	trabalho
+o-teste-doi	trabalho
+para-que-serve-o-teste	trabalho
+outra-pessoa-quer-fazer-o-teste	trabalho
+fazer-o-teste-por-outra-pessoa	trabalho
+crianca-quer-fazer-o-teste	trabalho
+terminou-o-teste	trabalho
+deus-te-abencoe	dia a dia
+cuidar-de-um-parente-do-dono	trabalho
+dono-so-testando	ordem geral
+dono-vai-atualizar-o-robo	sobre o robo
+nao-prometer-aos-clientes	trabalho
+contar-elogio-de-cliente	reclamacao e elogio ao robo
+robo-cuidadoso-demais	reclamacao e elogio ao robo
+robo-tinha-razao	reclamacao e elogio ao robo
+comparar-com-colega	reclamacao e elogio ao robo
+robo-pessimista-demais	reclamacao e elogio ao robo
+robo-pao-duro	reclamacao e elogio ao robo
+agradecer-por-ter-impedido	reclamacao e elogio ao robo
+explicar-termo-de-financas	trabalho
+preco-de-peca-nova	trabalho
+arredondar-um-preco	trabalho
+preco-quebrado-e-luxo	trabalho
+parcelar-compra-da-loja	trabalho
+pegar-emprestimo	trabalho
+guardar-reserva	trabalho
+separar-dinheiro-pessoal	trabalho
+investir-na-vitrine	trabalho
+comprar-estoque-pelo-desconto	trabalho
+pagar-em-outra-moeda	trabalho
+repassar-taxa-do-cartao	trabalho
+dar-brinde	trabalho
+frete-gratis	trabalho
+cliente-quer-pagar-depois	trabalho
+presente-de-natal-a-equipe	trabalho
+aumentar-a-propria-retirada	trabalho
+sonhar-com-segunda-loja	trabalho
+comparar-fornecedores	trabalho
+cobranca-estranha	trabalho
+esqueceu-de-anotar-venda	trabalho
+conferir-o-caixa	trabalho
+preco-especial-para-amigo	trabalho
+cobrar-pelo-ajuste	trabalho
+patrocinar-evento	trabalho
+preocupacao-com-impostos	trabalho
+preparar-conversa-com-contador	trabalho
+desistir-de-um-gasto	trabalho
+avisar-quando-gastar-demais	trabalho
