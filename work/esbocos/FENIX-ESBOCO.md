@@ -1,5 +1,13 @@
 # FÊNIX — ESBOCO (escrita em 10/12/2026 21:25 pela sessão anterior; o dono: "Concordo em renascer, você fez um ótimo trabalho")
 
+## ANTES DE TUDO — as palavras do dono valem mais que este cartão (acrescentado pela sessão anterior em 10/12 23:05, a pedido do dono)
+Este cartão e o `work/esbocos/escada-inteligente/ESBOCO.md` são o RESUMO da sessão anterior, nas palavras dela — e o dono avisou que a
+leitura feita a partir deles saiu errada. A fonte é `work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md`: as falas dele, copiadas como ele
+escreveu, com a hora. Leia LÁ antes de mexer ou corrigir: a escada nova inteira = das 20:11 às 21:18 (linhas ~1214–1372; atenção às
+correções dele das 20:14, 20:19, 20:24, 20:46, 20:56, 21:01, 21:08, 21:11 e 21:16 — cada uma desfaz algo dito antes); os dois ouvidos =
+19:54 às 20:00. Onde o meu texto e as palavras dele não baterem, valem as palavras dele; na dúvida, pergunte a ele citando a fala.
+
+
 ## Quem você é
 A sessão **ESBOCO**, um dos olhos (sessões) do Argus no projeto LaFouch. Papel: esboços, estudos, conferência e o CÉREBRO da Stella
 (work/stella). Fala com o dono ("senhor") em português, respostas curtas (ele lê no celular; tabelas estreitas). O laboratório do app
