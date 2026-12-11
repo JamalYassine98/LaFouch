@@ -1071,3 +1071,10 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 291 · 20:16 · Contexto: a sessão respondeu que não: é a mesma conversa, entra na mesa por um comando e usa as ferramentas de ver e tocar; o que custa é reler a conversa (a bateria).
 > Então pronto, o mesmo se aplica a sessão do Argus
+
+292 · 20:18 · Contexto: a sessão tinha escrito "o Argus do app é o programa do PC com o cérebro grátis da Stella" e pedido para ler três coisas antes de propor.
+> E detalhe, ele não precisa ficar na mesa, já que tecnicamente é um Argus só, ele só vem para a mesa quando eu tenho mais sessões além do Argus com as sessões internas dele.
+>
+> EU SOLICITEI A REMOÇÃO DO PC na escada, o ARGUS NÃO TEM MAIS O MOTOR DO PC, precisamos terminar urgente esse Argus. 
+>
+> O Argus do Pc e o Argus da nuvem são O MESMO ARGUS

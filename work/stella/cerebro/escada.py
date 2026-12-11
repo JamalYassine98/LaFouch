@@ -3,10 +3,10 @@
 # Quem pede manda a pergunta (com a identidade e o ofício dele) e diz o que conta como resposta certa; a escada sobe só quando o
 # degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
 #   Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
-# O MODELO DE PENSAR DO PC (Ollama, qwen3-vl:8b) SAIU da escada de sempre (dono 11/12: "em vez de economizar o esforço, ele aumenta, e
-# ainda por cima é 'burro', realmente não compensa manter, pode remover"; 10/12, falas 613, 617, 622 e 670): não pensa as conversas, não é
-# reserva, não é o primeiro a olhar a foto, e não estuda (11/12: a sessão de estudo é do Claude — USO, abaixo). O degrau dele continua
-# existindo só para quem o NOMEIA: o teste de um degrau só (de='PC', ordem=('PC',)).
+# O MODELO DE PENSAR DO PC (Ollama, qwen3-vl:8b) SAIU DE VEZ (dono 11/12: "em vez de economizar o esforço, ele aumenta, e ainda por cima
+# é 'burro', realmente não compensa manter, pode remover"; 11/12 20:18: "EU SOLICITEI A REMOÇÃO DO PC na escada, o ARGUS NÃO TEM MAIS O
+# MOTOR DO PC"). Saíram o degrau, a conversa no formato dele, os tetos dele e a "vez da placa" (cerebro/placa.py → work/obsoletos/
+# motor-do-pc-11-12/). O PC continua sendo o CORPO onde a Stella roda quando está ligado (um Argus só, no PC e na nuvem) — não um motor.
 # Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
 # CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
@@ -20,7 +20,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cotas   #
 CFG_ARQ = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
 PADRAO = {
     'degraus': [
-        {'nome': 'PC', 'tipo': 'ollama', 'modelo': 'qwen3-vl:8b', 'url': 'http://localhost:11434'},
         {'nome': 'Groq', 'tipo': 'openai', 'modelo': 'qwen/qwen3.8-27b',   # o único do Groq que enxerga (lista do Groq no PC, 05/12 14:35; plano Free = sem cobrança)
          'modelo_texto': 'openai/gpt-oss-120b',   # pergunta sem imagem (a conversa): o de visão recusou no plano grátis (429 'request too large', 05/12 15:23)
          'url': 'https://api.groq.com/openai/v1', 'chave': 'GROQ_API_KEY'},
@@ -66,10 +65,6 @@ def avisos(hoje=None):
 
 
 AGENTE = 'LaFouch-Stella/1.0'
-MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; o item seguinte do estudo não espera de novo)
-CONTEXTO_PC = 8192   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — PC, 05/12 15:09); 8 mil cabe com folga e
-#   deixa mais camadas na placa de 8 GB (com 16 mil só 25 de 37 couberam e ele escrevia a 11,5 palavras-pedaço/s — PC, 15:34)
-TETO_PC = 500   # o máximo que o modelo do PC escreve por resposta (sem teto ele escrevia 1.000+ pedaços e passava dos 3 min)
 
 
 def _post(url, corpo, cab, tempo=90, resp=None):
@@ -85,14 +80,6 @@ def _b64(img): return base64.b64encode(_bytes(img)).decode()
 def _tipo(img): return 'image/jpeg' if _bytes(img)[:3] == b'\xff\xd8\xff' else 'image/png'   # a foto marcada do relatório é JPG
 
 
-def conversa_qwen(texto):
-    """A conversa no formato do Qwen, com o PENSAMENTO JÁ FECHADO. O qwen3-vl:8b do PC é o de pensar, importado com o molde cru
-    ({{ .Prompt }}): o Ollama não monta a conversa e o 'think': False não vale — ele pensava alto até o teto (500 pedaços), a
-    resposta vinha VAZIA ('resposta que não deu para ler') e levava ~26 s (teste da v655, 06/12; achado do PC 19:05). Com o
-    <think> vazio já escrito, ele responde direto: JSON legível em ~5 s (com foto, ~20 s)."""
-    return '<|im_start|>user\n' + texto + '<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
-
-
 RESERVA_CHAVE = 'ANTHROPIC_RESERVA_API_KEY'
 def chave_do_bolso(d, b):
     """o NOME da chave de um degrau: o pago que sai da reserva usa a chave da conta da reserva; o resto, a do degrau."""
@@ -106,15 +93,6 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
     chave = (os.environ.get(nome_chave) or os.environ.get('STELLA_' + nome_chave)) if nome_chave else None
     if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
-        if d['tipo'] == 'ollama':   # o modelo fica na placa entre as perguntas (keep_alive)
-            # A VEZ DA PLACA (10/12, cerebro/placa.py): a voz e este modelo não cabem juntos nos 8 GB — a voz está gerando = espera ela sair
-            import placa
-            if not placa.espera_a_voz(prazo or 60): raise Pula(PLACA_COM_A_VOZ)
-            r = _post(d['url'] + '/api/generate', {'model': d['modelo'], 'stream': False, 'format': 'json', 'options': {'num_ctx': CONTEXTO_PC, 'num_predict': TETO_PC},
-                      'keep_alive': MANTEM_PC, 'prompt': conversa_qwen(texto), 'images': [_b64(i) for i in imagens],
-                      'raw': not imagens},   # sem foto, a conversa vai CRUA (o Ollama não põe nada por cima): JSON em ~3 s, parando no fim;
-                     {}, tempo=prazo or 180)   # com foto o modo cru não aceita a imagem ('Failed to tokenize prompt'): vai pelo normal (~20 s)
-            return r['response'], None
         if d['tipo'] == 'openai':
             cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
             h = {}
@@ -198,9 +176,8 @@ def _saude_grava(nome, ate):
         guarda.grava('stellaAprendizado', 'saude', _saude_arq(), L + ([{'degrau': nome, 'ate': ate}] if ate else []))
         _SAUDE_NUVEM[1][nome] = ate; _SAUDE_NUVEM[1] = {k: v for k, v in _SAUDE_NUVEM[1].items() if v}
     except Exception: pass
-PLACA_COM_A_VOZ = 'a placa está com a voz'   # o PC não pensou porque a voz usava a placa: não é defeito dele
-def _culpa(nome, e):   # a falha conta para a saúde do degrau? (sem a chave neste computador, ou a placa ocupada pela voz = não é doença)
-    if 'sem a chave' not in str(e) and PLACA_COM_A_VOZ not in str(e): _falhou(nome)
+def _culpa(nome, e):   # a falha conta para a saúde do degrau? (sem a chave neste computador = não é doença)
+    if 'sem a chave' not in str(e): _falhou(nome)
 def _doente(nome):
     s = _SAUDE.get(nome) or {}
     return s.get('ate', 0) > time.time() or _saude_le().get(nome, 0) > time.time()
@@ -237,7 +214,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     c = cfg(); caminho = []; ultima = None; g = {'usd': 0.0, 'pedacos': 0}   # g = a CONTA desta pergunta (escada inteligente, peça 4)
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
-    if not ordem and not de: fila_ = [d for d in fila_ if d['tipo'] != 'ollama']   # o modelo de pensar do PC só entra para quem o nomeia
+    if not ordem and not de: fila_ = [d for d in fila_ if d['tipo'] in ('openai', 'anthropic')]   # um degrau antigo que ficou no escada.json do PC (o modelo do PC, tirado em 11/12) não entra na escada
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (os do USO); sem ordem, a escada de sempre
         b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
         if d.get('usd_mtok') and not b:

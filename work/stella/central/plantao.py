@@ -238,18 +238,6 @@ def motor(nome, py, cam, log):
 
 
 def faz_voz(p, pid, saida):
-    """A VEZ DA PLACA (10/12, cerebro/placa.py): enquanto um pedido de voz roda, a placa é da voz — o motor de pensar do PC sai dela antes
-    (não cabem juntos nos 8 GB) e só volta quando a voz terminar."""
-    sys.path.insert(0, casa.cerebro()); import placa
-    saiu = placa.voz_entra(FALA_PRAZO if p.get('fala') else 1500)
-    try:
-        r = _faz_voz(p, pid, saida)
-        if saiu: r['placa'] = 'o motor de pensar saiu da placa para a voz: %s' % ', '.join(saiu)
-        return r
-    finally: placa.voz_sai()
-
-
-def _faz_voz(p, pid, saida):
     """Pedido de VOZ: os áudios ficam em caixa/voz/<id>/ (junto com o pedido); o setor voz devolve o resultado.
     Roda no motor quente do venv certo; se ele não ligar, roda a porta.py uma vez só (o pedido nunca se perde)."""
     base = os.path.join(CX, 'voz', pid); os.makedirs(base, exist_ok=True)
