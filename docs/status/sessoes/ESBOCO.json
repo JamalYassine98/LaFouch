@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "correção da parte 1 da escada nova (sai o que acrescentei; o PC sai do pensar texto fora do estudo)",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796952420.7414923,
+   "r": "parte 1 da escada nova CORRIGIDA depois do estudo: saiu o que eu tinha acrescentado e o aquecimento do PC; código +83 −105; as 68 provas sem queda nova; só simulação"
+  },
   {
    "t": 1796950798.511893,
    "r": "escada nova PARTE 1 feita por dentro (escolhe + responde; PC fora da conversa); 6 provas reescritas, as 68 da Stella sem queda nova; só simulação — falta o PC com os motores de verdade; partes 2 e 3 esperam o dono"
@@ -41,21 +42,17 @@
   {
    "t": 1796935852.3306985,
    "r": "APK 685 do Teste com a chave fixa (SHA1 D4:73…62:E9, conferida no arquivo) + trava da assinatura na construção; o 684 tinha saído com chave nova (conflito ao instalar)"
-  },
-  {
-   "t": 1796934350.4875865,
-   "r": "conserto no main: a língua da fala = a da resposta inteira (entra na etiqueta); prova 25/25"
   }
  ],
  "leu": 1796951712.9199617,
  "bateria": {
-  "C": 266085,
+  "C": 279150,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 34.8,
-  "passos": 91,
+  "N": 31.7,
+  "passos": 103,
   "renascer": false,
-  "em": 1796951803.8043404
+  "em": 1796952420.749695
  }
 }
