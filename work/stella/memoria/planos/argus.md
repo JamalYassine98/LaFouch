@@ -62,3 +62,7 @@
 ## o super estudo junto com o novo molde: moldar primeiro o estudo
 - [esboço] proposta (11/12/2026 13:37 · sessão ESBOCO, no app do Claude · toca: todos) “Proponho isto: eu ACHO que podemos fazer o "super estudo" ao mesmo tempo que você já coloca o novo molde, só precisa moldar primeiro o estudo, o que acha?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 190
 - [esboço] decisão (11/12/2026 13:38 · sessão ESBOCO, no app do Claude · toca: todos) “Sim, estuda direitinho” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 191
+
+## a escada inteligente: a única que escolhe o motor
+- [esboço] correção (11/12/2026 13:44 · sessão ESBOCO, no app do Claude · toca: todos) “Calma, eu expliquei muito errado. Vou te explicar direitinho: / As interações e falas que o groq gera É UM estudo. Só que ele já acontece no momento de interagir com os usuários e comigo. / Depois tem as sessões de estudo, que não adianta usar groq, por que vai acabar a cota e assim o cliente não consegue falar com a IA sem ser pelo claude. (Aqui o groq ajudaria na economia). Entende?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 192
+- [vale] princípio (11/12/2026 13:45 · sessão ESBOCO, no app do Claude · toca: todos) “Sim, POR isso eu solicitei a escada inteligente, para essa escada ser responsável do uso correto de cada motor” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 193

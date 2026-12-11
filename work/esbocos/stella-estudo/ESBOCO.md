@@ -131,7 +131,7 @@ P3 FEITO (estudo.faz: as fontes de dentro — o índice da memória + o que o c�
 - A MESMA DIVISÃO TEM QUATRO NOMES: `robo` (lições) · `oficio` (fichas, planos) · `area` (estudo; estudo.AREAS repete a lista) ·
   escritório (a tela). E "Caderno" no código é o livro da Stella (cerebro/caderno.py, dono 06/12 "é um CADERNO SÓ"), não a lista do estudo.
 - CORREÇÃO da sessão: eu disse ao dono (13:37) que ele tinha pedido para tirar o Groq do estudo. NÃO achei essa fala; o que ele disse
-  é o contrário — "O groq e o Haiku são os geradores" (fala 164). O Groq fica.
+  e o Haiku geram NA CONVERSA já é estudo ("O groq e o Haiku são os geradores", fala 164). Quem decide o motor é a ESCADA (escada-inteligente/ESBOCO.md, a proposta de 11/12).
 ## 1 · O molde do estudo (o que muda — pouco, e tudo em cima do que existe)
 a) UM LUGAR PARA A DIVISÃO: a lista dos ofícios (os seis robôs, os olhos, "todos") escrita uma vez em casa.py; estudo.AREAS e
    planos.OFICIOS passam a ler de lá. Os campos guardados (`robo`, `oficio`, `area`) NÃO mudam agora — mexer no que já está gravado fica

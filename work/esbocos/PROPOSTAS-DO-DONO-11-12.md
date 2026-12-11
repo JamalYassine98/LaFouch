@@ -710,3 +710,16 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 191 · 13:38 · Contexto: a sessão concordou e pediu para fazer o esboço só do estudo.
 > Sim, estuda direitinho
+
+192 · 13:44 · Contexto: a sessão tinha trazido o esboço do estudo e dito que o Groq ficava no estudo.
+> Calma, eu expliquei muito errado. Vou te explicar direitinho:
+> As interações e falas que o groq gera É UM estudo. Só que ele já acontece no momento de interagir com os usuários e comigo.
+>
+> Depois tem as sessões de estudo, que não adianta usar groq, por que vai acabar a cota e assim o cliente não consegue falar com a IA sem ser pelo claude. (Aqui o groq ajudaria na economia). Entende?
+
+193 · 13:45 · Contexto: a sessão disse o que entendeu (dois estudos: o da conversa e as sessões de estudo, estas sem o Groq).
+> Sim, POR isso eu solicitei a escada inteligente, para essa escada ser responsável do uso correto de cada motor
+
+194 · 13:46 · Contexto: a sessão propôs (1) reler o que ele aprovou da escada antes de tocar nela e (2) começar a colheita hoje pelas sessões do PC, sem esperar a reforma.
+> 1. Isso, releia e depois me de uma proposta.
+> 2. Concordo

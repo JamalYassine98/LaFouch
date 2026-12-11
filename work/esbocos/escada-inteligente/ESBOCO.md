@@ -219,3 +219,51 @@ um passo por vez. O texto abaixo é o registro do que tinha sido feito e NÃO va
   depois dos últimos ajustes). A PROVA é a do dono no app de verdade. escada.py: 483 → 446 linhas. Backup de antes: ramo
   `backup-2026-12-11-antes-tirar-o-pc`.
 
+
+## PROPOSTA (ESBOCO 11/12 14:0x) — A ESCADA É A ÚNICA QUE ESCOLHE O MOTOR · esperando o dono · nada implementado
+### As palavras do dono que mandam aqui
+- 10/12 20:46 (650): "a escada decidir antes mesmo de gastar o token para ver qual é o nível que tem que usar… não faz sentido gastar um sonnet
+  ou opus numa conversa com a lulinet e laulinet. E não faz sentido escolher groq para coisas complexas de programação que eu solicitar pro Argus."
+- 10/12 20:14 (609): "para coisas bobas, é para isso que o groq serve… minha preocupação é a cota do groq ser gasta tentando resolver um problema complexo."
+- 10/12 20:50 (654): "O QUE impede da gente fazer uma máquina que decide de forma inteligente qual motor usar?" · 20:56 (658): "é uma melhoria da
+  máquina que já temos" · 11/12 (25): "essa máquina é responsável por saber assignar a pergunta ao motor correspondente… O mesmo princípio [da
+  escola do ouvido] seria para esta nova máquina".
+- 11/12 (16): "'não consegui pensar agora' está errado, era para ele acessar a memória… [sem cota + sem groq + sem informação na memória] se for
+  no app, os robôs me avisam, e se for no site, a lulinet encaminha o cliente para o meu atendimento".
+- 11/12 13:44 (192): "As interações e falas que o groq gera É UM estudo. Só que ele já acontece no momento de interagir com os usuários e comigo.
+  Depois tem as sessões de estudo, que não adianta usar groq, por que vai acabar a cota e assim o cliente não consegue falar com a IA sem ser
+  pelo claude." · 13:45 (193): "POR isso eu solicitei a escada inteligente, para essa escada ser responsável do uso correto de cada motor".
+### O que o código faz hoje (lido 11/12 13:5x)
+- OITO lugares escolhem motor por conta própria, cada um com a sua `ordem`: a conversa (`escada.soma`: começa SEMPRE no Groq, qualquer
+  peso), o estudo (`estudo.py`: a escada própria dele — FAIXAS, PREFERE, DEGRAUS; item médio vai primeiro ao Groq, 3 perguntas por item),
+  o rascunho de lição (`vigia.py`: Groq), a ata da reunião (`ata.py`: Groq), o resumo do dia (`ciclo.py`: Groq primeiro), os casos de erro
+  do app (`casos.py`: Groq), a opinião sobre a foto (`pede_stella.py`: Groq) e o modelo do olho–PC (`escada.modelo_sessao`).
+- Ninguém pesa que a cota do Groq é uma só e é a do CLIENTE: hoje a cota do dia já estava marcada como acabada à 01:43 e toda conversa
+  da manhã subiu ao Haiku (o teste de 12:15). A lista do estudo tinha 108 itens que passaram pelas faixas.
+- A escolha "antes" que existe é só o degrau do Claude (`rota`, pelo `peso` — que é uma lista de palavras) e só depois de o Groq já ter gasto.
+- Sem motor nenhum, o atendimento diz "não consegui pensar agora" (`vigia.atende`), sem voltar à Memória.
+### A proposta — quatro partes, uma de cada vez, cada uma testada na mesa
+1. **UMA PORTA SÓ.** Quem precisa de motor não diz mais QUAL: diz O QUE É — quem pede (o robô), para quem (dono · cliente · ninguém, é
+   trabalho de dentro) e o USO (conversa · sessão de estudo · trabalho de dentro: ata, resumo, rascunho, caso). A escada devolve UM motor.
+   Os oito lugares acima passam a chamar essa porta; as `ordem` soltas e a escada própria do estudo SAEM no mesmo passo (regra 12d).
+   A regra do Groq fica escrita uma vez: **o Groq é da CONVERSA** (com o dono e com o cliente). Sessão de estudo e trabalho de dentro
+   NÃO usam o Groq: vão pelo plano e pelos créditos (o olho–PC, o Haiku), dentro das cotas que já existem.
+2. **ESCOLHER ANTES, NA CONVERSA** (a 650 e a 682, já aprovadas e por fazer): Memória → a máquina dá UM nome com o que sabe sem pensar (o
+   robô, quem fala, o peso, o tipo) → ele responde. Programação e lógica pesada do Argus não passam pelo Groq; conversa da Lulinet e da
+   Laulinet com cliente não passa do Haiku. As duas exceções da 682 (motor fora → o seguinte do trilho, sem aprender; sem certeza → sobe um
+   e vira caso de estudo).
+3. **SEM MOTOR, VOLTA À MEMÓRIA** (fala 16): o motor escolhido e os seguintes estão fora → a Memória tenta de novo com a resposta simples
+   que tiver; não tendo, a REGRA DO ROBÔ: no app ele avisa o dono que acabou a cota; no site a Lulinet encaminha o cliente ao atendimento
+   do dono. Sai o "não consegui pensar agora".
+4. **A ESCOLA DA ESCADA** (654, 658, 25): a máquina aprende como o ouvido aprendeu — gabarito (pergunta → o motor mais barato que a
+   resolve bem), estudo e o dono como juiz final. Cada conversa já deixa o caso (o peso, o tipo, o motor, se precisou subir): é o
+   "estudo que acontece na hora" (192). O `peso` por lista de palavras é o primeiro aluno a melhorar.
+### O que NÃO muda
+A Memória primeiro · as cotas e o plano do mês (cotas.py) · a rota e a chance (a máquina de 08/12 é a base, não é trocada) · o PC fora
+do pensamento (11/12) · a amostra conferida pelo degrau de cima.
+### O que ainda NÃO sei
+- As regras de cada robô para a parte 3 ("iremos futuramente elaborar as regras de cada robô" — o dono, 11/12 fala 6): não estão escritas.
+- O teto do Haiku por dia (US$ 1, fala 672) ainda não é linha das cotas.
+- A cota do Groq vira no dia de Greenwich (21:00 daqui) e, marcada como acabada, não é perguntada de novo até virar: se isso é certo
+  ou se o Groq devolve antes, só olhando a resposta dele quando fecha.
+- Como ensinar o peso (parte 4): é a escola, a desenhar com o dono.
