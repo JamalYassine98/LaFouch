@@ -1047,3 +1047,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 283 · 20:04 · Contexto: a sessão disse que o que fez foi só para as sessões e que o Argus do app continua sem ver nem tocar a tela do dono (decisões de 05–06/12), e perguntou se ele queria isso.
 > Ué e por que se decidimos que vai ser o Argus sendo as 8 sessoes e ele tem os olhos como ferramenta do jeito que você faz agora?
+
+284 · 20:07 · Contexto: a sessão tinha mandado a um olho do PC a tarefa de dar ao Argus do app (o programa) a ferramenta de entrar na tela do dono, sem sessão.
+> Olhos como ferramenta é o Argus usar esses olhos para mexer e tocar nas telas, onde cada olho é a sessão do propio Argus - como combinamos originalmente
