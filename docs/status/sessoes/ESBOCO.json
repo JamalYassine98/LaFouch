@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o caminho da escada passa a ir ao registro em TODA conversa (para ver por que o Groq é pulado)",
+ "arquivos": [
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1796963154.2780137,
@@ -44,15 +46,15 @@
    "r": "escada nova APROVADA e guardada (lista viva, Fila, memória viva FENIX-ESBOCO); implementação ainda não começou"
   }
  ],
- "leu": 1796963128.0745797,
+ "leu": 1796964171.5179572,
  "bateria": {
-  "C": 530405,
+  "C": 561312,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 11.7,
-  "passos": 247,
+  "N": 10.8,
+  "passos": 273,
   "renascer": true,
-  "em": 1796963154.2973237
+  "em": 1796964181.7131608
  }
 }
