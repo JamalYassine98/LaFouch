@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do ouvido real: como ele é construído pelo molde do primeiro ouvido (só o esboço)",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796981126.651792,
+   "r": "esboço do ouvido real elaborado pelo molde do primeiro ouvido — esperando o dono; nenhum código"
+  },
   {
    "t": 1796965803.6802864,
    "r": "esboço do ouvido real (07/12) melhorado com as decisões de 10–11/12 — esperando o dono; nenhum código"
@@ -40,10 +42,6 @@
   {
    "t": 1796952420.7414923,
    "r": "parte 1 da escada nova CORRIGIDA depois do estudo: saiu o que eu tinha acrescentado e o aquecimento do PC; código +83 −105; as 68 provas sem queda nova; só simulação"
-  },
-  {
-   "t": 1796950798.511893,
-   "r": "escada nova PARTE 1 feita por dentro (escolhe + responde; PC fora da conversa); 6 provas reescritas, as 68 da Stella sem queda nova; só simulação — falta o PC com os motores de verdade; partes 2 e 3 esperam o dono"
   }
  ],
  "leu": 1796981080.424635,
@@ -55,6 +53,6 @@
   "N": 10.0,
   "passos": 313,
   "renascer": true,
-  "em": 1796981122.7223957
+  "em": 1796981126.6828752
  }
 }
