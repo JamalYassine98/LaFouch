@@ -41,16 +41,16 @@ ok('sem gestos: nada a dizer, nada feito', vigia.executa([], faz)[:2] == ('', Fa
 import tempfile, threading, queue
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); sys.path.insert(0, os.path.join(R, 'cerebro'))
 import pede_stella as PS, escada, ferramentas
-_s, _a = escada.soma, ferramentas.antecipa; ferramentas.antecipa = lambda m: []
+_s, _a = escada.responde, ferramentas.antecipa; ferramentas.antecipa = lambda m: []
 def conv(j, msg='Argus, abre Despesas e toca em Nova despesa'):
-    escada.soma = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
+    escada.responde = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
     return PS.conversa(msg, 'Início', APP['Início'], [], lugar='reuniao')
 r = conv({'resposta': 'Abrindo Despesas e tocando em Nova despesa.', 'certeza': 0.9, 'acoes': [{'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'toca', 'texto': 'Nova despesa'}, {'faz': 'apaga', 'x': 1}]})
 ok('a conversa devolve os passos válidos em ordem (o gesto fora do vocabulário sai)', r['acoes'] == [{'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'toca', 'texto': 'Nova despesa'}] and r['acao'] is None, r)
 r = conv({'resposta': 'Abrindo Despesas.', 'certeza': 0.9, 'acoes': [{'faz': 'vai', 'tela': 'Despesas'}]})
 ok('um passo só na lista = o "acao" de sempre', r['acao'] == {'faz': 'vai', 'tela': 'Despesas'} and r['acoes'] is None, r)
 ok('a pergunta ensina o "acoes" (até 4, em ordem)', '"acoes"' in open(PS.__file__, encoding='utf-8').read())
-escada.soma, ferramentas.antecipa = _s, _a
+escada.responde, ferramentas.antecipa = _s, _a
 def mesa(texto, acoes):
     faz_, E = mentira(); PED = queue.Queue(); FALAS = []
     def maos():

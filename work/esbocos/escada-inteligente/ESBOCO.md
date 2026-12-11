@@ -160,3 +160,20 @@ quando o Groq não resolve" está ERRADO como método. O certo:
    trilho — é disponibilidade, não dificuldade, e não ensina nada à máquina; (b) o motor escolhido respondeu SEM CERTEZA → sobe UM degrau,
    dentro do trilho (ou a pendência ao dono, no teto) — e isso vira um CASO para o estudo: a máquina escolheu baixo demais, da próxima
    vez começa certo. Subir é o erro que ensina, não o caminho normal.
+
+### PARTE 1 FEITA (11/12, ESBOCO renascida; o dono: "Sim") — provada em SIMULAÇÃO; falta o PC e os motores de verdade
+- `cerebro/escada.py`: sai o `soma` (o par Groq+PC) e entram `escolhe` (sai UM nome antes de gastar: simples e normal = Groq; pesado e
+  muito = o Claude da rota, sem passar pelo Groq) e `responde` (esse motor responde). `PENSAR = ('Groq',)`; `CONVERSA` = Groq + Claude.
+  Exceções: (a) o escolhido FORA → o seguinte (Groq fora → Haiku; Claude fora → Groq), com `sobe(..., ensina=False)`: nada vai ao placar
+  nem à amostra; (b) sem certeza → sobe UM degrau com o rascunho, e o caminho anota "caso para o estudo". Saiu o ramo "só um respondeu →
+  o Claude confere". A amostra auditada e o tipo arriscado continuam, agora sobre o Groq sozinho.
+- Provas reescritas com a regra nova (nenhuma afrouxada): prova_escolhe_sem_claude (era prova_soma_sem_claude) 13/13 · prova_roteador 6/6 ·
+  prova_escada_doente 11/11 · prova_escada_inteligente 24/24 · prova_pensa_confere 6/6 (caía antes, KeyError 'gasto') · prova_cerebro 47/47
+  (dependia do par e não estava na lista). prova_cerebro_nuvem e prova_cotas não dependiam: passam sem mexer. As 68 provas da Stella:
+  antes 9 caíam, depois 8 — as mesmas 8 de antes, de outros assuntos (argus_obedece, busca_pisca, casa, fechar_mesa, mesa_argus,
+  mesa_reinicia, olhos, video).
+- O que NÃO foi feito e fica para o dono dizer: (1) o motor do PC ainda pensa TEXTO fora da conversa — `aquece_pc` ao entrar na sala
+  (central/vigia.py: carrega os 5,4 GB na placa), os casos do Argus (robos/argus/motor/casos.py) e a conversa pedida com `ate` pago
+  (pede_stella.conversa) usam a escada de olhar, que começa no PC; (2) o tipo da pergunta só é conhecido DEPOIS da resposta, então o que
+  a máquina aprendeu por tipo ainda não entra na escolha de antes — é o gabarito (mudança 4); (3) a prova 7 (a economia com as perguntas
+  reais de 10/12) — a pasta do PC não estava ligada a esta conversa.

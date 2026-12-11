@@ -25,20 +25,21 @@ ok('um acerto zera a conta (2 falhas + acerto + 2 falhas ≠ doente)', not escad
 b = caderno.base('argus', 'como funciona a Reunião e a mesa?')
 ok('o Argus recebe do mapa aprovado o que fala da Reunião', 'Reunião' in b and 'O QUE O DONO APROVOU' in b)
 ok('pergunta sem assunto não puxa o mapa', 'O QUE O DONO APROVOU' not in caderno.base('argus', 'oi'))
-# B1 (dono 06/12 20:52): o Groq PENSA a conversa, o PC é a reserva; para OLHAR fotos o PC continua primeiro
+# A ESCADA NOVA (dono 10/12 21:08 "Tira o PC"; antes B1, 06/12: o PC era a reserva): quem PENSA a conversa é o Groq e o motor do PC
+# não é reserva; para OLHAR fotos o PC continua primeiro
 escada._SAUDE.clear(); chamadas.clear()
 def bom(d, texto, imagens, prazo=None, **k): chamadas.append(d['nome']); return '{"resposta": "%s"}' % d['nome'], None
 escada._pergunta_degrau = bom
 r = escada.pensa('x', ordem=escada.PENSAR)
-ok('B1: a conversa vai primeiro ao Groq', chamadas == ['Groq'] and r['degrau'] == 'Groq', str(chamadas))
+ok('o pensar grátis vai ao Groq — e só a ele', chamadas == ['Groq'] and r['degrau'] == 'Groq' and escada.PENSAR == ('Groq',), str(chamadas))
 def sem_cota(d, texto, imagens, prazo=None, **k):
     chamadas.append(d['nome'])
     if d['nome'] == 'Groq': raise escada.Pula('a cota do Groq acabou hoje')
     return '{"resposta": "do PC"}', None
 escada._pergunta_degrau = sem_cota; chamadas.clear(); r = escada.pensa('x', ordem=escada.PENSAR)
-ok('B1: sem cota do Groq, o PC responde (o Argus nunca some)', chamadas == ['Groq', 'PC'] and r['degrau'] == 'PC', str(r['caminho']))
+ok('sem cota do Groq, o PC NÃO responde de reserva (o seguinte do trilho é o Claude — prova_escolhe_sem_claude)', chamadas == ['Groq'] and r['resposta'] is None, str(r['caminho']))
 escada._SAUDE.clear(); escada._pergunta_degrau = bom; chamadas.clear(); escada.pensa('x', ate='Groq')
-ok('B1: sem ordem (olhar fotos), a escada de sempre: o PC primeiro', chamadas[0] == 'PC', str(chamadas))
+ok('sem ordem (olhar fotos), a escada de sempre: o PC primeiro', chamadas[0] == 'PC', str(chamadas))
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import inspect, pede_stella
-ok('a conversa do Argus usa A ESCADA QUE SOMA (o Groq e o PC juntos; o Claude decide quando discordam)', 'escada.soma(' in inspect.getsource(pede_stella.conversa) and escada.CONVERSA[:2] == escada.PENSAR)
+ok('a conversa do Argus usa A ESCADA NOVA (escolhe um motor antes; o PC fora do pensamento)', 'escada.responde(' in inspect.getsource(pede_stella.conversa) and escada.CONVERSA == ('Groq', 'Haiku', 'Sonnet', 'Opus') and not hasattr(escada, 'soma'))
 print('RESULTADO: %d/%d' % (sum(T), len(T))); sys.exit(0 if all(T) else 1)

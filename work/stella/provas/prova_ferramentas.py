@@ -22,10 +22,10 @@ ok('cada consulta devolve pouco (a pergunta continua curta)', len(ferramentas.co
 ok('as ferramentas só LEEM (nenhuma escreve, apaga ou toca)', not any(w in open(ferramentas.__file__, encoding='utf-8').read() for w in ('.write(', 'os.remove', 'guarda.grava', 'shutil.')))
 # o laço, com um cérebro de mentira
 P = []; ROTEIRO = []
-def soma_mentira(q, aceita=None, prazo=None, compara=None, **k):
+def responde_mentira(q, aceita=None, prazo=None, compara=None, **k):
     P.append(q); j = ROTEIRO.pop(0)
     return {'resposta': j if (aceita is None or aceita(j)) else None, 'degrau': 'Groq+PC', 'caminho': ['mentira'], 'ultima': (j, 'Groq')}
-escada.soma = soma_mentira
+escada.responde = responde_mentira
 ROTEIRO[:] = [{'consulta': {'onde': 'memoria', 'busca': 'chat único aprovado'}},
               {'resposta': 'O chat único foi aprovado em 08/12, senhor.', 'certeza': 0.9, 'fatos': [{'diz': 'chat único aprovado 08/12', 'fonte': 'consulta'}]}]
 r = pede_stella.conversa('Argus, quando o chat único foi aprovado?', 'Início', ['Início'], [])
