@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | fênix: renascer numa conversa nova (dono 21:21 'concordo em renascer') | work/esbocos/FENIX-ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -327,6 +326,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 10/12 21:22 — ESBOCO: fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)
 - 10/12 21:19 — ESBOCO: escada nova APROVADA e guardada (lista viva, Fila, memória viva FENIX-ESBOCO); implementação ainda não começou
 - 10/12 21:15 — ESBOCO: esboço da escada nova ajustado (o PC sai do pensamento; Claude pelo plano do mês; US$ 1/dia de Haiku) — esperando o 'aprovado' do dono
 - 10/12 21:06 — ESBOCO: esboço da escada nova escrito (no documento da escada inteligente) — esperando o dono
@@ -336,7 +336,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 17:50 — ESBOCO: APK 685 do Teste com a chave fixa (SHA1 D4:73…62:E9, conferida no arquivo) + trava da assinatura na construção; o 684 tinha saído com chave nova (conflito ao instalar)
 - 10/12 17:25 — ESBOCO: conserto no main: a língua da fala = a da resposta inteira (entra na etiqueta); prova 25/25
 - 10/12 17:16 — ESBOCO: a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz
-- 10/12 17:11 — ESBOCO: placa do PC medida: 8 GB; voz quente + programas = 4,2 GB; com o Qwen (5,4 GB na placa) sobra 0,1 GB — não cabem juntos; falta a vez da placa
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

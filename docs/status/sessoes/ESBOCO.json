@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "fênix: renascer numa conversa nova (dono 21:21 'concordo em renascer')",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796948546.8488777,
+   "r": "fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)"
+  },
   {
    "t": 1796948396.6999028,
    "r": "escada nova APROVADA e guardada (lista viva, Fila, memória viva FENIX-ESBOCO); implementação ainda não começou"
@@ -40,10 +42,6 @@
   {
    "t": 1796933807.2426393,
    "r": "a vez da placa no main e PROVADA no PC (placa cheia com o Qwen → pedido de fala: 'o motor de pensar saiu da placa para a voz', fala em 11,8 s, placa volta a 4,2 GB); falta ver numa conversa de verdade o pensar esperando a voz"
-  },
-  {
-   "t": 1796933495.9507225,
-   "r": "placa do PC medida: 8 GB; voz quente + programas = 4,2 GB; com o Qwen (5,4 GB na placa) sobra 0,1 GB — não cabem juntos; falta a vez da placa"
   }
  ],
  "leu": 1796948489.617818,
