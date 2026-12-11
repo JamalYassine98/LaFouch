@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a escada nova (dono 21:04 'primeiro a escada nova') — ler a regra inteira de hoje",
+ "arquivos": [
+  "work/esbocos/escada-inteligente/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796944663.5442896,
@@ -44,7 +46,7 @@
    "r": "banco de falas por frase: cérebro no main + app v684 mandado publicar no Teste (simulação 21/21 e 8/8); demora do pensar: achado — quase toda resposta sai pelo Haiku (o degrau PC ficou doente desde que a voz começou a usar a placa, 15:41)"
   }
  ],
- "leu": 1796943624.5535738,
+ "leu": 1796947502.249682,
  "bateria": {
   "C": 381637,
   "B": 95305,
