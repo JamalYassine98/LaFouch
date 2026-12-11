@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1211-114930",
+ "papel": "ESBOCO",
+ "tarefa": "Você é uma sessão CURTA do ouvido da Stella, na matéria A (a língua e o sotaque). Leia SÓ estes dois arquivos e siga-os à risca: work/esbocos/voz-qualidade/fichas/LEIA.md (as regras) e work/esbocos/voz-qualidade/fichas/A-lingua-e-sotaque.md (a ficha; o passo 1 já está medido). Faça UM passo e nada além dele — o começo do passo 2 (o sotaque de quem fala): (1) faça o INVENTÁRIO do acervo que já está neste PC (D:\\Stella\\escola-voz): quantas frases e quantas pessoas têm o sotaque MARCADO, por língua e por sotaque (Portugal, Brasil e as regiões; Espanha, Argentina/rio da Prata, Venezuela, Paraguai, México…); (2) com o estudo que já existe (work/esbocos/voz-qualidade/medir/ouvido_gente.py, fonte 'livro' — melhore-o, NÃO crie outro), meça o acerto da LÍNGUA (português × espanhol, sem dizer a língua) SEPARADO POR SOTAQUE, só nas frases que têm o sotaque marcado, para ver em qual sotaque o ouvido erra mais. Commit + push no main; deixe o pedido 'estuda' na caixa do plantão (/mnt/d/Stella/central/pedidos) com o commit enviado; confira UMA vez (resultados/<id>.log). Escreva o inventário e os números na seção MEDIDAS da ficha (commit + push) e responda em até 6 linhas simples. Se o estudo não terminou, escreva na ficha o id que ficou na fila. Não rode o conjunto de provas, não mexa em mais nada, não gaste nada pago.",
+ "commit": "6228f8133c0e6826fae208853252a3878499a93a",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 11:49:30",
+ "modelo": "sonnet"
+}
