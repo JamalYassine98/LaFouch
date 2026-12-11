@@ -2,8 +2,9 @@
 # recebe: /teste/version.json → www-<v>.zip + soma sha256) baixado, conferido, servido no próprio PC com o nome lafouch-teste e aberto
 # num navegador do Argus, dentro da cerca (maos.cerca: só o teste). Entra na mesa pela MESMA porta das sessões
 # (window.__lfMesa.entra(código, 'ARGUS'), o código vem no pedido sala_entra que o Argus já recebe) e pede a sincronização: quem
-# aprova é o DONO, no celular. As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
-import hashlib, io, json, os, re, sys, urllib.request, zipfile
+# aprova é o DONO, no celular. As mãos (maos.Maos) mexem só aqui — nunca no app oficial. A TELA DO DONO (TelaDoDono, dono 11/12) é o
+# outro lugar: o celular dele, só com a vez que ele dá ("Pode ›"), pelas ordens da sala — nunca por estas mãos.
+import hashlib, io, json, os, re, sys, time, urllib.request, zipfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, '..', 'motor'))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', '..', 'kit'))
@@ -70,7 +71,26 @@ def letras_do_celular(ctx):
       F.forEach(([fam, arq, d]) => { try { document.fonts.add(new FontFace(fam, 'url(/__letras__/' + encodeURIComponent(arq) + ')', d)); } catch (e) {} }); }''' + ')(' + J.dumps(faces) + ')')
 
 
-class Aparelho:
+class Tela:
+    """UMA TELA ONDE ELE VÊ E TOCA (dono 11/12 20:02–20:25: "o Argus ver a minha tela do jeito que você faz"): o que o cérebro usa de um
+    lugar — olha · aba · toca · tela · espera. Dois lugares, o mesmo jeito: o APARELHO DELE (aqui: o navegador, pelas mãos) e a TELA DO
+    DONO (TelaDoDono: o celular dele, pelas ordens da sala). O ciclo (vai) e o gesto (faz) valem para os dois — um lugar só."""
+    def olha(self):
+        """OS OLHOS DELE (dono 06/12 20:37: "o botão Ajustes não está visível" — ele lia a tela do DONO, que estava na visita mostrando
+        ele mesmo): o que está nesta tela — a tela aberta, o título e tudo o que dá para tocar, a barra de baixo inclusive. É a mesma tela
+        em que as mãos tocam e que a câmera mostra."""
+        v = self.pg.evaluate("()=>[__LF.S.view, ((document.querySelector('.view:not([hidden]) h1')||{}).innerText||'').trim()]")
+        nomes = []
+        for t in self.pg.evaluate(maos.ALVOS, ''):
+            if t['nome'] and t['nome'] not in nomes: nomes.append(t['nome'])
+        return {'tela': v[0], 'textos': ([v[1]] if v[1] else []) + nomes[:30]}
+    def aba(self, nome): self.maos.aba(nome)
+    def toca(self, parte): return self.maos.toca(parte)   # pelas MÃOS (maos.toca: as travas e o ponteiro que a câmera mostra), nunca um clique solto
+    def tela(self): return self.pg.evaluate("()=>__LF.S.view")
+    def espera(self, ms): self.pg.wait_for_timeout(ms)
+
+
+class Aparelho(Tela):
     """abre(www) → o app rodando; entra(código, quem) → na mesa como quem (ARGUS ou a sessão) e pede a sincronização. self.maos = as mãos."""
     def __init__(self, pw, perfil=None):
         import sim, aparelhos
@@ -111,18 +131,70 @@ class Aparelho:
         (self.b or self.ctx).close()
 
 
-# AS MÃOS DO ARGUS NO APARELHO DELE (dono 05/12 15:48: aparelho e mãos próprios — ele mexe no LaFouch Teste DELE, nunca no do dono;
-# 06/12 18:28: "combinamos dar braços a ele"). Um gesto por pedido, só o que se vê: tocar o botão/linha com aquele texto. Volta o que
-# aconteceu em palavras (a tela antes → depois), para o cérebro contar ao dono sem inventar.
-def olha(A):
-    """OS OLHOS DELE (dono 06/12 20:37: "o botão Ajustes não está visível" — ele lia a tela do DONO, que estava na visita mostrando
-    ele mesmo): o que está na tela do aparelho DELE — a tela aberta, o título e tudo o que dá para tocar, a barra de baixo inclusive.
-    É a mesma tela em que as mãos tocam e que a câmera mostra."""
-    v = A.pg.evaluate("()=>[__LF.S.view, ((document.querySelector('.view:not([hidden]) h1')||{}).innerText||'').trim()]")
-    nomes = []
-    for t in A.pg.evaluate(maos.ALVOS, ''):
-        if t['nome'] and t['nome'] not in nomes: nomes.append(t['nome'])
-    return {'tela': v[0], 'textos': ([v[1]] if v[1] else []) + nomes[:30]}
+class TelaDoDono(Tela):
+    """A TELA DO DONO (dono 11/12 20:02–20:25: "o Argus não consegue ver minha tela do jeito que você faz"; fala 291: "o mesmo se aplica
+    a sessão do Argus"): o celular dele pela SALA, com as MESMAS ordens da sessão (setor_app/ao_vivo.py: a porta salaEntra, o
+    vocabulário conferido antes de sair) — nada nasce, nenhum navegador abre. Só com a vez que ELE deu ("Pode ›": entra() pede com
+    puxa); ao sair, solta e termina (a sala do escritório apaga). O perigo é conferido AQUI, antes do toque (maos.trava, com o nome e a
+    ação que a coleta traz). Só o LaFouch Teste: a sala só existe na nuvem de teste."""
+    PRAZO = 15   # s por ordem (o celular cumpre na ronda de 2 s; o olho anda antes de tocar)
+    def __init__(self, codigo, sessao='ARGUS', sala=None):
+        sys.path.insert(0, os.path.join(AQUI, '..', 'setor_app')); import ao_vivo
+        self.A = ao_vivo; self.S = sala or ao_vivo.SalaNuvem(codigo, sessao=sessao); self.n, self.toques = 0, None
+    def _ordem(self, o):
+        motivo = self.A.confere(o)
+        if motivo: raise maos.Recusa(motivo)   # fora do vocabulário nunca sai daqui
+        self.n = max(self.n, getattr(self.S, 'inicio', 0)) + 1; n = self.n
+        self.S.manda(n, o); fim = time.time() + self.PRAZO
+        while time.time() < fim:
+            r = self.S.resposta(n)
+            if r: return r
+            time.sleep(0.5)
+        raise maos.Recusa('o celular do senhor não respondeu a tempo')
+    def entra(self, espera=20):
+        """entra na sala e pega a vez. O dono já disse "Pode ›" (o app só manda o código depois): o puxa entra na hora; a tela ocupada
+        por outro = tenta de novo por até `espera` s. True = está na tela dele."""
+        self.S.entra(); fim = time.time() + espera
+        while True:
+            if self._ordem({'faz': 'puxa'}).get('ok'): return True
+            if time.time() > fim: return False
+            time.sleep(2)
+    def sai(self):
+        """devolve a vez e termina (a sala só do escritório apaga no celular ao receber o fim). Nunca falha calado nem prende."""
+        for o in ({'faz': 'solta'}, {'faz': 'fim', 'total': self.n + 2, 'difs': 0}):
+            try: self._ordem(o)
+            except BaseException: pass
+    def olha(self):
+        r = self._ordem({'faz': 'coleta', 'modo': 'retrato'})
+        if not r.get('ok'): raise maos.Recusa(r.get('erro') or 'não consegui ver a tela')
+        c = r.get('coleta') or {}; self.toques = c.get('toques') or []
+        titulo, textos = self.A.tela_da_coleta(c)
+        nomes = []
+        for t in [x.get('nome') for x in self.toques] + textos:
+            if t and t not in nomes and t != titulo: nomes.append(t)
+        return {'tela': r.get('tela'), 'textos': ([titulo] if titulo else []) + nomes[:30]}
+    def aba(self, nome):
+        sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+        if nome not in caminhos.ABAS: raise maos.Recusa('não há a aba "%s"' % nome)
+        r = self._ordem({'faz': 'aba', 'aba': caminhos.ABAS.index(nome)}); self.toques = None
+        if not r.get('ok'): raise maos.Recusa(r.get('erro') or 'a aba não abriu')
+    def toca(self, parte, qual=0):
+        """o 1º (ou o qual-ésimo) botão cujo nome CONTÉM a parte (sem acento, sem maiúscula) — o mesmo jeito das mãos (maos.toca)."""
+        sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+        if self.toques is None: self.olha()
+        achados = [t for t in self.toques if caminhos._n(parte) in caminhos._n(t.get('nome'))]
+        if len(achados) <= qual: raise maos.Recusa('não achei "%s" na tela' % parte)
+        a = achados[qual]; m = maos.trava(a)
+        if m: raise maos.Recusa('"%s": %s' % (a['nome'], m))
+        k = sum(1 for t in self.toques[:self.toques.index(a)] if t.get('nome') == a['nome'])   # qual dos de nome igual (a ordem toca conta assim)
+        r = self._ordem({'faz': 'toca', 'nome': a['nome'], 'k': k}); self.toques = None
+        if not r.get('ok'): raise maos.Recusa(r.get('erro') or 'o toque falhou')
+        return a['nome']
+    def tela(self): return self._ordem({'faz': 'espera', 'ms': 0}).get('tela')   # a resposta de toda ordem diz a tela em que o celular está
+    def espera(self, ms): self._ordem({'faz': 'espera', 'ms': int(ms)})
+
+
+def olha(A): return A.olha()   # o que o lugar mostra agora (o aparelho dele ou a tela do dono)
 
 
 def vai(A, destino):
@@ -136,11 +208,11 @@ def vai(A, destino):
     for tipo, alvo in p['passos']:
         antes = olha(A)
         try:
-            if tipo == 'aba': A.maos.aba(alvo)
-            else: A.maos.toca(alvo)
+            if tipo == 'aba': A.aba(alvo)
+            else: A.toca(alvo)
         except maos.Recusa as e: return 'parei antes de "%s": %s (fiz: %s)' % (alvo, e, ' → '.join(feitos) or 'nada')
         except Exception as e: return 'o toque em "%s" falhou (%s; fiz: %s)' % (alvo, type(e).__name__, ' → '.join(feitos) or 'nada')
-        A.pg.wait_for_timeout(700); depois = olha(A)
+        A.espera(700); depois = olha(A)
         if depois == antes and not (tipo == 'aba' and antes['tela'] == depois['tela'] and feitos == []):
             return 'parei: tocar em "%s" não mudou a tela (fiquei em %s; fiz: %s)' % (alvo, depois['tela'], ' → '.join(feitos) or 'nada')
         feitos.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
@@ -173,18 +245,27 @@ def exercicio(pasta, log=print):
 
 
 def faz(A, o):
-    """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
-    ponteiro que a câmera mostra), nunca por um clique solto na página."""
+    """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) no lugar A (o aparelho dele ou a tela do dono) — com as travas de
+    cada um. Volta o que aconteceu em palavras (a tela antes → depois), para o cérebro contar ao dono sem inventar."""
     if (o or {}).get('faz') == 'olha': return olha(A)
     if (o or {}).get('faz') == 'vai': return vai(A, o.get('tela'))
     alvo = str((o or {}).get('texto') or '').strip()
     if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
-    antes = A.pg.evaluate("()=>__LF.S.view")
-    try: nome = A.maos.toca(alvo)
-    except maos.Recusa as e: return '%s (%s)' % (e, antes)
+    try:
+        antes = A.tela(); nome = A.toca(alvo)
+    except maos.Recusa as e: return 'recusei: %s' % e   # "recus" = não deu (vigia.deu): nunca um "Feito" para o que a trava barrou
     except Exception as e: return 'achei "%s", mas o toque falhou (%s)' % (alvo, type(e).__name__)
-    A.pg.wait_for_timeout(700); depois = A.pg.evaluate("()=>__LF.S.view")
+    A.espera(700); depois = A.tela()
     return 'toquei em "%s": %s' % (nome, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
+
+
+def serve(A, pedidos):
+    """AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele"): cumpre os gestos que o cérebro pôs na fila (vigia.atende), no lugar A.
+    Devolve quantos cumpriu (o laço da mesa mostra a câmera depois de um gesto)."""
+    n = 0
+    while pedidos is not None and not pedidos.empty():
+        o, volta = pedidos.get(); volta.put(faz(A, o)); n += (o or {}).get('faz') != 'olha'
+    return n
 
 
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
@@ -196,7 +277,7 @@ def na_mesa(S, log, para, quem='ARGUS', teste=None, pedidos=None):
     regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
     15 s parada). Roda até a sala acabar ou para.is_set(); acabou o turno da sessão = a câmera fica na última foto ("parado = mais
     apagado", 04/12 01:43). teste = {'pasta': www já baixado, 'rotas': função(contexto)} (as provas)."""
-    import time, camera, threading
+    import camera, threading
     from playwright.sync_api import sync_playwright
     # UM APARELHO SÓ POR QUEM (dono 06/12 22:21: as câmeras 'sem imagem' — o aparelho da mesa anterior seguia aberto e prendia o perfil
     # do navegador): o novo manda o velho parar e espera ele soltar o perfil antes de abrir
@@ -227,9 +308,7 @@ def na_mesa(S, log, para, quem='ARGUS', teste=None, pedidos=None):
                     try: viva = (S.sala() or {}).get('estado') == 'ligada'
                     except SystemExit: viva = False
                     if not viva: log('mãos: a mesa acabou (a sala disse)'); break
-                while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
-                    o, volta = pedidos.get(); volta.put(faz(A, o))
-                    if (o or {}).get('faz') != 'olha': C.mostra(forca=True)
+                if serve(A, pedidos): C.mostra(forca=True)   # as mãos cumpriram um gesto: a câmera mostra já
                 agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
                 if agora != ultimo or time.time() - t_ult > 15:
                     if C.mostra(forca=True): ultimo, t_ult = agora, time.time()

@@ -42,8 +42,7 @@ def _tela(S, n, prazo=3, falas=()):   # 3 s no máximo (06/12 18:41: a mesa lent
             time.sleep(0.5)
     except BaseException: return None, []
     if not r: return None, []
-    ps = (r.get('coleta') or {}).get('pecas') or []
-    tx = [p['texto'].strip() for p in sorted(ps, key=lambda p: (p.get('caixa') or [0, 0])[1]) if (p.get('texto') or '').strip() and not p.get('fixo')]
+    import ao_vivo; tx = ao_vivo.tela_da_coleta(r.get('coleta'))[1]   # a leitura da coleta mora num lugar só
     conversa = [(m.get('texto') or '').strip().lower() for m in falas if (m.get('texto') or '').strip()]
     # a CONVERSA não é a tela (dono 06/12 20:00): sai o que é uma fala da mesa (os rótulos curtos, como 'Reunião', ficam)
     tx = [t for t in tx if not (len(t) >= 12 and any(t.lower() in c or c in t.lower() for c in conversa))]
@@ -110,6 +109,23 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     return acao
 
 
+VER = ('vê', 've', 'veja', 'ver', 'olha', 'olhe', 'olhar', 'leia', 'ler', 'enxerga')
+# A TELA DO DONO (dono 11/12 20:02–20:25): do escritório, sem a mesa, o Argus PEDE a vez como a sessão pede (o "Pode ›" no celular dele);
+# o app devolve a mesma mensagem com o lugar (ponte_stella.conversa: dados.sala) e ele vê e toca lá. Esta é a fala do pedido — no lugar
+# do antigo "daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião)".
+PEDE_TELA = 'Posso ir até a sua tela, senhor? Toque em "Pode ›" no aviso lá em cima.'
+
+
+def quer_a_tela(mensagem):
+    """O DONO QUER QUE EU VEJA OU MEXA NA TELA DELE ("Entra na minha tela", "Entra na aba ajustes"): um verbo de ver ou de tocar E a
+    tela dele — a palavra "tela" ou o nome de uma tela que o caminho conhece (cerebro/caminhos.py). Quem decide é o código, não o cérebro."""
+    p = set(_palavras(mensagem))
+    if not p & (set(TOQUE) | set(VER)): return False
+    if 'tela' in p: return True
+    sys.path.insert(0, casa.cerebro()); import caminhos
+    return bool(caminhos.plano(mensagem or ''))
+
+
 def _aprende(CX=None):   # o aprendizado da Stella (cerebro/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
     try:
         sys.path.insert(0, casa.cerebro()); import aprende
@@ -169,7 +185,7 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     if not quis or acao: return texto
     mandou = bool(set(_palavras(mensagem)) & set(TOQUE))
     if not mandou and not ANUNCIA.search(texto or ''): return texto
-    if sem_maos: return 'Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião).'
+    if sem_maos: return PEDE_TELA   # sem a tela dele agora: peço a vez (o app pede o "Pode ›" e me traz de volta com o lugar)
     return nao_toquei(mensagem, quis, textos)
 
 
@@ -203,7 +219,7 @@ def executa(acoes, faz_um):
     return ('Feito: %s.' % '; '.join(str(x) for _, x in feitos)) if feitos else '', bool(feitos), feitos
 
 
-def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
+def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', dono=False):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira · dono = a tela é a do DONO (a vez)
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella, importlib
     # o código novo do cérebro vale na PRÓXIMA resposta, sem religar (09/12: o conserto "menos rígido" chegou ao disco do PC, mas o Argus
     # seguia respondendo com o módulo de antes — "não sei a causa" à luz que caiu): mudou o arquivo, recarrega
@@ -212,7 +228,7 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a S
         if getattr(pensa_argus, 'mtime', m) != m: pede_stella = importlib.reload(pede_stella)
         pensa_argus.mtime = m
     except OSError: pass
-    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar)
+    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, dono=dono)
 
 
 def maos_na_mesa(S, log, para, teste=None, pedidos=None):
@@ -301,6 +317,9 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
                 lic = ap.rascunha(QUEM.lower(), ap.ultimo_ruim(QUEM.lower()), _pensa_licao)
                 if lic: diz('Anotei o meu erro, senhor. Lição para o senhor aprovar: "%s" — diga "Argus, aprova" ou "Argus, recusa".' % lic)
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
+        sem_maos = pedidos is None and S is None   # nem a tela do dono (a vez) nem a mesa: o escritório sozinho
+        if sem_maos and quer_a_tela(texto):   # quer que eu veja ou mexa na tela dele: peço a vez antes de pensar (nada de cérebro à toa)
+            diz(PEDE_TELA); rp.update(texto=PEDE_TELA, pede_tela=True); return rp
         tl, tx = (tela() if tela else None) or (None, [])
         rp['tela'], rp['textos'] = tl, tx
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
@@ -322,7 +341,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
         quis = rp.get('acao') or (acoes[0] if acoes else None); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
         if not rp['acao']: acoes = []
-        rp['texto'] = sem_conferencia(fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None))   # nunca dizer que fez o que não fez
+        rp['texto'] = sem_conferencia(fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=sem_maos))   # nunca dizer que fez o que não fez
+        if rp['texto'] == PEDE_TELA: rp['pede_tela'] = True   # o cérebro quis tocar e o dono mandou: o app pede a vez
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))

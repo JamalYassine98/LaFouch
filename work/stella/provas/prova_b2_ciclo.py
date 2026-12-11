@@ -27,8 +27,7 @@ with sync_playwright() as pw:
     pg = c.new_page(); base = 'http://lafouch-teste:%d/' % aparelho.PORTA
     d = loja.cenario('normal'); pg.goto(base + 'version.json'); pg.evaluate(loja.POE, [loja.CHAVE, d['ls'], d['big']])
     pg.evaluate("u=>location.replace(u)", base + 'index.html#test'); pg.wait_for_function('window.__LF', timeout=60000); pg.wait_for_timeout(1500)
-    class A: pass
-    A.pg = pg; A.maos = maos.Maos(pg)
+    A = aparelho.Tela(); A.pg = pg; A.maos = maos.Maos(pg)   # o lugar (a base do aparelho e da tela do dono)
     r = aparelho.vai(A, 'Despesas'); ok('vai Despesas: %s' % r, r.startswith('cheguei em Despesas') and pg.evaluate('()=>__LF.S.view') != 'inicio')
     r = aparelho.vai(A, 'Câmbio'); ok('vai Câmbio (de outra tela): %s' % r, r.startswith('cheguei em Câmbio'))
     r = aparelho.vai(A, 'Ajustes'); ok('vai Ajustes (um passo só, a aba): %s' % r, r.startswith('cheguei em Ajustes'))

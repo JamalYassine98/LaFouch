@@ -553,6 +553,20 @@ def fora(CX):
     except Exception: return False
 
 
+def tela_do_dono(sala, log=print, abre=None):
+    """A TELA DO DONO pelo escritório (dono 11/12 20:02–20:25; fala 291: "o mesmo se aplica a sessão do Argus"): o código que o app
+    mandou depois do "Pode ›" → o Argus entra na sala só dele (salaEntra, como ARGUS) e pega a vez. Volta a tela (olha · aba · toca…)
+    ou None (código estranho, a sala recusou, a vez não veio)."""
+    if not (sala.isdigit() and len(sala) == 6): return None
+    sys.path.insert(0, casa.robo('argus', 'maos')); import aparelho
+    T = (abre or aparelho.TelaDoDono)(sala)
+    try:
+        if T.entra(): return T
+        log('tela do dono: a vez não veio (sala %s)' % sala); T.sai()
+    except BaseException as e: log('tela do dono: %s: %s' % (type(e).__name__, str(e)[:200]))   # SystemExit = a sala recusou (ao_vivo)
+    return None
+
+
 def conversa(CX, doc, robo, pensa=None, log=print):
     """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
     (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
@@ -570,10 +584,24 @@ def conversa(CX, doc, robo, pensa=None, log=print):
         return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
     import vigia, datetime
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
+    T = tela_do_dono(str(d.get('sala') or ''), log) if d.get('sala') else None   # o dono deu a vez ("Pode ›"): a tela dele, com as ordens da sala
+    if d.get('sala') and T is None:
+        return json.dumps({'texto': 'Senhor, não consegui chegar à sua tela agora. Peça de novo daqui a pouco.', 'lingua': 'pt'}, ensure_ascii=False)
     if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
-    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar)
+    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar, dono=T is not None)
     falas = []
-    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
+    if T is None: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
+    else:   # AS MÃOS NA TELA DELE: a mesma fila de gestos da mesa (vigia.atende → aparelho.serve), cumprida pelas ordens da sala
+        import queue, threading, aparelho
+        pedidos, para = queue.Queue(), threading.Event()
+        def maos():
+            while not para.is_set(): aparelho.serve(T, pedidos); para.wait(0.2)
+        threading.Thread(target=maos, daemon=True).start()
+        def tela():
+            try: o = T.olha(); return o['tela'], o['textos']
+            except Exception as e: log('tela do dono (sem ver): %s' % str(e)[:160]); return None, []
+        try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, pedidos=pedidos, tela=tela)
+        finally: para.set(); T.sai()   # devolve a vez e a sala do escritório apaga
     rc = r.get('recado')
     if rc:   # O RECADO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu): vai à
         # sessão de verdade — o pedido ao olho–PC dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta dela
@@ -585,6 +613,7 @@ def conversa(CX, doc, robo, pensa=None, log=print):
         except Exception as e:
             falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
+    if r.get('pede_tela'): o['tela'] = 'pede'   # o app mostra "Posso ir até a sua tela? · Pode ›" e, no sim, manda esta mensagem de novo com o lugar
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
     o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)

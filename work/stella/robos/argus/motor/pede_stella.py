@@ -173,12 +173,20 @@ PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar)|respond
 OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
-def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
-    """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
+# DE QUEM É A TELA que ele vê (dono 11/12 20:02–20:25): a do aparelho DELE (a mesa: o dono vê pela câmera) ou a do DONO (a vez que o
+# dono deu pelo escritório: maos/aparelho.TelaDoDono) — [como se chama, o que ele já faz com ela]
+QUAL_TELA = {False: ['A tela do SEU aparelho (a que o dono vê pela tua câmera)',
+                     'ler a tela do SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera — o celular dele só quando ele te dá a vez)'],
+             True: ['A TELA DO DONO (o celular dele: ele te deu a vez agora; o que você toca acontece lá e ele vê o teu olho andando)',
+                    'ler a TELA DO DONO quando ele te dá a vez (agora você está nela)']}
+
+
+def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', dono=False):
+    """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar.
+    dono = a tela é a do DONO (a vez que ele deu), não a do aparelho do Argus."""
     sys.path.insert(0, casa.cerebro()); import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
-    p = ('%s\n\nVocê está %s. A tela do SEU aparelho (a que '
-         'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
+    p = ('%s\n\nVocê está %s. ' + QUAL_TELA[bool(dono)][0] + ' agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas. PENSE COMO UMA PESSOA LÓGICA (dono 09/12: "por que você dá regras que impedem o Argus de '
          'ter raciocínio lógico?"): deduza, faça contas, junte o que o dono disse com o que você vê, explique, converse. Os limites DUROS '
          'não são seus — o CÓDIGO os garante: o selo e a conferência das telas são das suas regras fixas; um toque sem ordem do dono é '
@@ -186,8 +194,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, chame a sessão, ou diga "acho" / '
          '"não sei". O que o DONO te conta (a casa, a luz, o PC, o que ele fez) é fato: acredite. Gente (a mãe, um cliente, um '
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
-         'diferente. O QUE VOCÊ JÁ FAZ: ler a tela do SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera — nunca o '
-         'celular dele), conversar, TOCAR quando o dono MANDAR ("acao": {"faz": "toca", "texto": "<o texto do botão>"}, e diga '
+         'diferente. O QUE VOCÊ JÁ FAZ: ' + QUAL_TELA[bool(dono)][1] + ', conversar, TOCAR quando o dono MANDAR ("acao": {"faz": "toca", "texto": "<o texto do botão>"}, e diga '
          'em "resposta" o que vai tocar), avisar e chamar as sessões (abaixo). O QUE AINDA NÃO FAZ: mudar o app de verdade, ensinar — diga '
          'isso numa frase, sem inventar motivo. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
          'silêncio = só "Sim, senhor." '

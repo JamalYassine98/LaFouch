@@ -23,7 +23,7 @@ class Maos:
         if s.recusa: raise maos.Recusa(s.recusa)
         s.tocou.append(parte); s.pg.view = 'ajustes'; return 'Ajustes'
 
-class A:
+class A(aparelho.Tela):   # o aparelho dele: a mesma base da tela do dono (olha · toca · tela · espera)
     def __init__(s, recusa=None): s.pg = Pg(); s.maos = Maos(s.pg, recusa)
 
 a = A(); r = aparelho.faz(a, {'faz': 'toca', 'texto': 'ajustes'})

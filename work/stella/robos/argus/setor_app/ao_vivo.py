@@ -48,6 +48,14 @@ def confere(o):
     return ''
 
 
+def tela_da_coleta(c):
+    """a resposta de uma 'coleta' em palavras → (o título, [os textos de cima para baixo]) — sem o que é fixo (a barra, o topo). Um
+    lugar só: o vigia (a mesa) e a tela do dono (maos/aparelho.TelaDoDono) leem a coleta por aqui."""
+    ps = (c or {}).get('pecas') or []
+    tx = [p['texto'].strip() for p in sorted(ps, key=lambda p: (p.get('caixa') or [0, 0])[1]) if (p.get('texto') or '').strip() and not p.get('fixo')]
+    return re.sub(r' \[[^\]]*\]$', '', (c or {}).get('titulo') or '').strip(), tx
+
+
 def _n(n): return '%04d' % n   # ordens/0001, 0002… em ordem
 
 
