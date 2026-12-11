@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o segundo ouvido passa a usar a regra ÚNICA que já existe para 'a quem é a frase' (central/quem.py) — sai a cópia que eu tinha escrito dentro do ouvido",
- "arquivos": [
-  "work/stella/central/quem.py",
-  "work/stella/ferramentas/voz/ouvido/entende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796990782.3866649,
+   "r": "o segundo ouvido usa a regra única de quem foi chamado (central/quem.py); saiu a cópia de dentro dele"
+  },
   {
    "t": 1796990119.4758203,
    "r": "o segundo ouvido existe como ferramenta da Stella (pedido 'ouve' na porta da voz); falta a prova no PC com um áudio de verdade e ligá-lo ao app"
@@ -41,21 +42,17 @@
   {
    "t": 1796965803.6802864,
    "r": "esboço do ouvido real (07/12) melhorado com as decisões de 10–11/12 — esperando o dono; nenhum código"
-  },
-  {
-   "t": 1796964184.3193336,
-   "r": "o caminho da escada passa a ir ao registro do PC em toda conversa (uma linha); espera uma mensagem do dono ao Argus para ler por que o Groq é pulado"
   }
  ],
  "leu": 1796990730.1526961,
  "bateria": {
-  "C": 765872,
+  "C": 771910,
   "B": 108834,
   "P": 132790,
   "R": 463767,
   "N": 7.3,
-  "passos": 508,
+  "passos": 511,
   "renascer": true,
-  "em": 1796990731.0824997
+  "em": 1796990782.428619
  }
 }
