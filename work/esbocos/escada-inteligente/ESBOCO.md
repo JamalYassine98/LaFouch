@@ -129,3 +129,22 @@ não chama Sonnet; responde que vai confirmar; a pendência existe. 5. Subida po
 ### O que NÃO sei ainda
 - Quanto da cota diária do Groq uma conversa gasta (ler o Livro das cotas) — se o Groq sozinho aguenta o dia.
 - Se a qualidade do Groq sozinho empata com a de hoje nas conversas que o dono "está amando" (foram do Haiku): é o teste às cegas / o gabarito.
+
+### AJUSTE DO DONO (10/12 21:07–21:14) — vale no lugar do que está acima onde for diferente
+- 21:08 "Tira o PC": o motor do PC sai do PENSAMENTO por inteiro — não é par, não é suporte e não é reserva. (O único número que há: 08/12,
+  com o PC respondendo sozinho a prova de raciocínio caiu de 12/12 para 7–10 de 14; "o modelo pequeno se dá certeza alta".)
+  O PC é só POTENCIADOR: voz, os dois ouvidos, a escola da voz, ver imagem na conferência de telas.
+- 21:10 "1 dólar por dia de haiku, isso também ajuda nos estudos da Stella" + "O plano do Claude… já tem o plano do claude embutido no
+  sistema stella": a reserva e o degrau de cima são o CLAUDE PELO PLANO DO MÊS, que já existe (cotas.py, aprovado 07/12, construído 08/12:
+  os degraus pagos gastam primeiro os créditos do ciclo; a reserva só em emergência; os créditos não passam de um ciclo para o outro;
+  a cota `estudo_claude_usd` = a parte da sobra que o estudo usa por dia).
+- O preço (conferido 10/12 na tabela da Anthropic; é o que já está na escada): Haiku 5.5 US$ 0,10 / 0,50 por milhão (entrada / saída), até
+  100 mil pedaços; lote = metade; leitura de cache = 10%. Pela medida de 08/12 (≈ 2.500 pedaços de pergunta, ≈ 300 de resposta): ≈ US$ 0,0004
+  por resposta, ≈ 2.500 respostas por dólar (ESTIMATIVA — conferir com a conta real que a escada devolve).
+A ESCADA NOVA, como fica:
+1. Memória → 2. Groq (o simples; poupa os créditos) → 3. Claude pelo plano do mês (Haiku: quando o Groq não resolve, acabou ou caiu; Sonnet e
+   Opus: o pesado), sempre dentro do piso e do teto do robô → 4. a sobra do mês vira ESTUDO (o gabarito da escada, em lote).
+   Teto proposto pelo dono para o Haiku do dia a dia: US$ 1 por dia (uma linha nova na TABELA das cotas, período 'dia').
+Sai do "Como fazer" acima: o PC como reserva. `PENSAR = ('Groq',)`; Groq fora ou sem cota → `sobe` começa no Haiku (se `cotas.bolso` = 'mes');
+sem Groq e sem créditos → o robô diz que não pôde pensar agora (não inventa). A PROVA 2 muda: "Groq fora: o Haiku responde; nenhuma chamada ao PC".
+Falta ler: quanto do plano do mês o caderno das cotas mostra gasto neste ciclo (o dono vê ~US$ 70–82 de sobra, que vence sáb. 12/12 12:00).
