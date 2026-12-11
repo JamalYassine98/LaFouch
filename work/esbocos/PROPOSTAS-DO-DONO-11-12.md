@@ -761,3 +761,49 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 206 · 16:41 · Contexto: a sessão concordou (as etiquetas do Claude = o gabarito; guardar 20% que a ferramenta nunca viu; ela saber dizer "dúvida"; as dúvidas do Claude vão ao dono) e propôs a ordem: 1 o Claude separa pelas sessões do PC · 2 a ferramenta aprende · 3 medir na parte guardada · 4 o dono testa na mesa.
 > Aprovado
+
+## PARTE 14 · POUCAS FERRAMENTAS, MUITO ÚTEIS: O LEITOR DA FRASE, O SPAM E AS TRÊS COISAS (11/12, 16:52 a 17:05)
+
+207 · 16:52 · Contexto: a separação da colheita rodando no olho–PC.
+> o que podemos fazer em paralelo?
+
+208 · 16:53 · Contexto: a sessão listou: 1 o dono testar a parte 1 da escada na mesa · 2 conferir o "achado ruim" · 3 preparar a ferramenta que separa.
+> 1. a gente nào testou?
+
+209 · 16:54 · Contexto: a sessão respondeu que não (a parte 1 foi enviada 14:15, só com provas rápidas; nenhuma conversa com o Argus desde então no registro do PC).
+> o que seria o achado ruim?
+
+210 · 16:55 · Contexto: a sessão explicou (situações que só se respondem com um fato da loja podem ter resposta que afirma algo sem número).
+> precisamos analizar mais um detalhe: o que acontece se eu ficar "spamando" no atendimento da Luna jldksajkldasjlkdjklasjlkdsa
+
+211 · 16:58 · Contexto: a sessão disse o que acontece hoje (sem proteção: cada mensagem vai ao Groq, vira caso, item de estudo e voz) e propôs: 1 a ferramenta que separa como primeira barreira · 2 limite por pessoa na escada · 3 cota de motor por cliente por dia · 4 lixo não vira memória · 5 na porta do site: tamanho máximo e o App Check.
+> sobre isso a gente não tem duas ferramentas que separa então?
+>
+> 1. separa a frase e escolhe o motor
+> 2. separa a lista de como fica a categoria de cada palavra, é isso?
+> 3. um limite podia ser um "time out" em caso de spam
+> 4. concordo
+> 5. concordo também
+>
+> vamos elaborar mais
+
+212 · 16:59 · Contexto: a sessão disse que deve ser UMA leitura da frase com dois usos (a Memória e a escada).
+> sobre as ferramentas percebe que justamente a minha idéia é não ter TANTAS ferramentas, e sim poucas mas MUITO uteis? assim elas se reaproveitam. Como no caso do ouvido em vez de criar um ouvido inteiro a mais, a gente reaproveita as peças do ouvido e coloca outra utilidade para não gerar tanta ineficiencia
+
+213 · 17:00 · Contexto: a sessão propôs cinco ferramentas (o ouvido · o leitor da frase · a escada · a escola · a memória) e o que o leitor absorve.
+> 2. esse leitor também tecnicamente devia funcionar para a voz não acha?
+
+214 · 17:01 · Contexto: a sessão concordou (na entrada: o texto do ouvido passa pelo mesmo leitor · na saída: a ficha diz como a voz soa · no banco de áudio: frase + sentimento).
+> e outra, por que o leitor da frase e a escada não podem estar juntas (é uma consulta)
+
+215 · 17:03 · Contexto: a sessão respondeu: juntas na parte que PENSA (o motor que serve vira um campo da ficha do leitor); separadas na que EXECUTA (a escada só sabe o estado dos motores e chama).
+> então melhor deixar separado o leitor da escada?
+
+216 · 17:04 · Contexto: a sessão recomendou separado (a leitura é sempre a mesma; o estado dos motores muda). Antes tinha dito que o leitor precisava aguentar os erros de escrita do ouvido.
+> sabe por que o ouvido escreve errado? pq não terminou a escola
+
+217 · 17:05
+> no final de tudo, todas essas ferramentas se resolvem com tres coisas simples:
+> 1.ser devidamente estruturado em vez de ficar ponta solta
+> 2.testar o funcionamento da ferramenta para ver se cumpre com o seu proposito
+> 3.escola
