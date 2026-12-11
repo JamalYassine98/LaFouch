@@ -132,7 +132,7 @@ cotas.fecha('groq'); CHAMADAS.clear()   # a cota do Groq acabou e não há Claud
 r1 = pede_stella.conversa('oi', 'ajustes', [], [])
 cotas.abre('groq')
 ok('sem a cota do Groq e sem o Claude, o motor do PC NÃO responde a conversa: ninguém é chamado e o robô não inventa', r1['degrau'] is None and r1['texto'] is None and CHAMADAS == [], str(r1) + str(CHAMADAS))
-# o CANAL do PC (o Ollama) continua o mesmo para quem o chama (olhar imagem; a escada de sempre): provado direto no degrau
+# o CANAL do PC (o Ollama) continua o mesmo para quem o nomeia na ordem (a faixa 'pc' do estudo): provado direto no degrau
 rp = escada.pensa('oi', (), ordem=('PC',), prazo=20)
 S.do_POST = _srv_ant2
 ok('o canal do PC responde quando é chamado direto', rp['degrau'] == 'PC', str(rp))
@@ -164,16 +164,6 @@ r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
 ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a resposta do Groq, sem chamar o PC', r4['texto'] == 'Acho que falta pouco.' and CHAMADAS == ['groq'], str(r4) + str(CHAMADAS))
 ok('a reserva nunca é tocada na conversa', not any(k.endswith('-tocada') for k in CAD.pend), str(list(CAD.pend)))
 S.do_POST = _srv_ant2; cotas.poe_plano('max', 1, 10)
-GER = []
-class SG(http.server.BaseHTTPRequestHandler):
-    def log_message(self, *a): pass
-    def do_POST(self):
-        n = int(self.headers['content-length']); GER.append((self.path, json.loads(self.rfile.read(n)))); b = b'{}'
-        self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
-sg = socketserver.ThreadingTCPServer(('127.0.0.1', 0), SG); threading.Thread(target=sg.serve_forever, daemon=True).start()
-c['degraus'][0]['url'] = 'http://127.0.0.1:%d' % sg.server_address[1]; json.dump(c, open(escada.CFG_ARQ, 'w'))
-ok('o vigia aquece o modelo do PC ao entrar (a 1ª resposta não espera a carga)', escada.aquece_pc() and GER[0][0] == '/api/generate' and GER[0][1].get('keep_alive') == '30m', str(GER))
-sg.shutdown(); c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
 ok('um cérebro só: a escada mora na casa da Stella, e não no Argus', os.path.isfile(casa.cerebro('escada.py')) and not os.path.exists(casa.robo('argus', 'motor', 'escada.py')))
 srv.shutdown()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

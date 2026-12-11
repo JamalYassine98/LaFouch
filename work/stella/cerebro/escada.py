@@ -4,7 +4,8 @@
 # A CONVERSA (a escada nova, dono 10/12 21:18): a máquina ESCOLHE UM motor antes de gastar e esse responde — responde(), mais abaixo:
 #   Groq (grátis, o simples) · Haiku · Sonnet · Opus (pagos pelos créditos do mês do plano). O motor do PC NÃO pensa conversa.
 # OLHAR IMAGEM (a conferência de telas): pensa() com as fotos, na ordem PC (Ollama no PC do dono, qwen3-vl:8b, grátis) → Groq → Claude,
-#   subindo quando o de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar).
+#   subindo quando o de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar). Pergunta só de texto não entra
+#   no PC, a não ser que quem pede o nomeie na ordem (a faixa 'pc' do estudo, cerebro/estudo.py).
 # Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
 # CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
@@ -64,7 +65,7 @@ def avisos(hoje=None):
 
 
 AGENTE = 'LaFouch-Stella/1.0'
-MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; a conversa não espera de novo)
+MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; a foto seguinte não espera de novo)
 CONTEXTO_PC = 8192   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — PC, 05/12 15:09); 8 mil cabe com folga e
 #   deixa mais camadas na placa de 8 GB (com 16 mil só 25 de 37 couberam e ele escrevia a 11,5 palavras-pedaço/s — PC, 15:34)
 TETO_PC = 500   # o máximo que o modelo do PC escreve por resposta (sem teto ele escrevia 1.000+ pedaços e passava dos 3 min)
@@ -168,17 +169,6 @@ def espera_429(headers, corpo):
     return max(1, int((int(m.group(1) or 0) * 60) + float(m.group(2)) + 0.999)) if m else 10
 
 
-def aquece_pc():
-    """carrega o modelo do PC na placa ANTES da primeira pergunta (o vigia chama ao entrar na sala: a 1ª resposta não espera a carga).
-    Não pensa nada; se o PC não responde, não faz mal. Volta True se o PC aceitou."""
-    d = next((x for x in cfg()['degraus'] if x['tipo'] == 'ollama'), None)
-    if not d: return False
-    import placa
-    if placa.com_a_voz(): return False   # a vez da placa: a voz está gerando, não se carrega o modelo por cima dela
-    try: _post(d['url'] + '/api/generate', {'model': d['modelo'], 'keep_alive': MANTEM_PC}, {}, tempo=120); return True
-    except Exception: return False
-
-
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
@@ -236,7 +226,8 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     c = cfg(); caminho = []; ultima = None; g = {'usd': 0.0, 'pedacos': 0}   # g = a CONTA desta pergunta (escada inteligente, peça 4)
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
-    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
+    if not ordem and not imagens: fila_ = [d for d in fila_ if d['tipo'] != 'ollama']   # o motor do PC só OLHA (dono 10/12 "Tira o PC"): texto não começa nele
+    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR; a faixa 'pc' do estudo); sem ordem, a escada de sempre
         b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
         if d.get('usd_mtok') and not b:
             caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
@@ -434,16 +425,13 @@ def modelo_sessao(pedido):
 # antes mesmo qual motor usar": (1) a máquina ESCOLHE UM motor antes de gastar — o peso da pergunta (pelo código, grátis): simples e
 # normal = o Groq; pesado e muito (o "por quê", programação, lógica pesada) = o Claude da rota de menor gasto, sem passar pelo Groq;
 # (2) ESSE motor responde — não se tenta um mais barato "para ver se dá". Só duas exceções, e nenhuma é o método:
-# (a) o escolhido está FORA (caiu, sem cota, sem crédito) → o seguinte do trilho; é disponibilidade, não dificuldade: não ensina nada;
+# (a) o Groq escolhido está FORA (caiu, sem cota) → o seguinte do trilho, o Haiku; é disponibilidade, não dificuldade: não ensina nada.
+#     O Claude escolhido fora NÃO desce ao Groq: o que o robô diz aí depende do robô e de onde ele está (o trilho da ficha, parte 2);
 # (b) o escolhido respondeu SEM CERTEZA → sobe UM degrau, com o rascunho dele — a máquina escolheu baixo demais (um caso para o estudo).
-LEVE = ('simples', 'normal')
-
-
 def escolhe(texto, peso_='normal', cima=CLAUDE, baixo=PENSAR):
     """o motor que responde esta pergunta, escolhido ANTES de gastar → (o nome, {degrau do Claude: US$ esperado} quando veio da rota)."""
-    if peso_ in LEVE and baixo: return baixo[0], {}
-    m, C = rota(texto, cima, peso_)
-    return m or (baixo[0] if baixo else None), C
+    if peso_ in ('simples', 'normal') and baixo: return baixo[0], {}
+    return rota(texto, cima, peso_)
 
 
 def responde(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=CLAUDE, peso=None):
@@ -454,20 +442,12 @@ def responde(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=CL
     nada = lambda cam, g=zero, ultima=None: {'resposta': None, 'degrau': None, 'caminho': cam, 'ultima': ultima, 'gasto': g}
     if not motor: return nada(['nenhum motor na escada'])
     caminho = ['escolha: %s (peso %s%s)' % (motor, peso, '; esperado ' + ' · '.join('%s US$ %.4f' % (k, C[k]) for k in cima if k in C) if C else '')]
-    def gratis():   # o Groq responde → (o que ele disse ou None = FORA, serviu?, o caminho dele)
-        r = pensa(texto, (), aceita=aceita, prazo=prazo, ordem=(baixo[0],))
-        j = r['resposta'] or (r.get('ultima') or (None,))[0]
-        return (j if isinstance(j, dict) else None), bool(r['resposta']), r['caminho']
-    if motor in cima:   # pesado / muito: o Claude da rota, direto
-        r = sobe(texto, [], aceita, prazo, cima, motor, None, compara)
-        if r['resposta'] or r.get('ultima') or not baixo: return dict(r, caminho=caminho + r['caminho'])
-        # (a) o Claude está FORA (sem créditos, fora do ar): o seguinte do trilho é o Groq
-        caminho += r['caminho'] + ['o Claude está fora — responde o %s (disponibilidade, não dificuldade)' % baixo[0]]
-        j, serviu, cam = gratis()
-        if serviu: return {'resposta': j, 'degrau': baixo[0], 'caminho': caminho + cam, 'gasto': zero}
-        return nada(caminho + cam, ultima=(j, baixo[0]) if j else None)
-    j, serviu, cam = gratis(); caminho += cam
-    if j is None:   # (a) o Groq está FORA (a cota do dia, a pausa do minuto, doente, sem chave): o seguinte do trilho, sem ensinar nada
+    if motor in cima:   # pesado / muito: o Claude da rota, direto — e nunca o Groq no lugar dele (dono 10/12: "não faz sentido escolher groq
+        r = sobe(texto, [], aceita, prazo, cima, motor, None, compara)   # para coisas complexas"); o Claude fora = o robô diz que não pôde pensar
+        return dict(r, caminho=caminho + r['caminho'])
+    r = pensa(texto, (), aceita=aceita, prazo=prazo, ordem=(motor,)); caminho += r['caminho']
+    j = r['resposta'] or (r.get('ultima') or (None,))[0]; serviu = bool(r['resposta'])
+    if not isinstance(j, dict):   # (a) o Groq está FORA (a cota do dia, a pausa do minuto, doente, sem chave): o seguinte do trilho, sem ensinar nada
         if not cima: return nada(caminho)
         caminho.append('o %s está fora — responde o %s (disponibilidade, não dificuldade)' % (motor, cima[0]))
         r = sobe(texto, [], aceita, prazo, cima, cima[0], None, compara, ensina=False)

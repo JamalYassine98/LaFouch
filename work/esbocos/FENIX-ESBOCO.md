@@ -33,8 +33,10 @@ A sessão **ESBOCO**, um dos olhos (sessões) do Argus no projeto LaFouch. Papel
   Para ler/escrever lá: pedir ao dono o acesso às pastas `D:\Stella\central` e `D:\Stella\escola-voz` (device_request_folder_access).
 
 ## O que está ABERTO, em ordem
-1. **A ESCADA NOVA — APROVADA 21:18; PARTE 1 FEITA 11/12 (só simulação; ver §PARTE 1 FEITA no esboço — falta provar no PC com os
-   motores de verdade e o dono responder as 3 pendências de lá); faltam as partes 2 e 3** (Fila `escada-nova`). Ler `work/esbocos/escada-inteligente/ESBOCO.md` inteiro; valem
+1. **A ESCADA NOVA — APROVADA 21:18; PARTE 1 FEITA e CORRIGIDA 11/12 (só simulação; ver §PARTE 1 FEITA no esboço). LIÇÃO: implementei
+   antes de estudar tudo e o dono cobrou — ESTUDAR a lista viva e o esboço INTEIROS antes de mexer; não acrescentar nada que ele não
+   pediu. Para a PARTE 2 (a ficha): o que o robô diz com o motor fora depende do robô e de ONDE ele está (app = dono: diz que acabou a
+   cota; site = cliente). Faltam as partes 2 e 3** (Fila `escada-nova`). Ler `work/esbocos/escada-inteligente/ESBOCO.md` inteiro; valem
    as três seções de 10/12 (a última corrige as anteriores). Resumo: Memória → a máquina ESCOLHE UM motor ANTES (trilho do robô, quem fala,
    peso e tipo, o que aprendeu) → esse motor responde; exceções: motor fora → o seguinte do trilho; sem certeza → sobe um e vira caso de
    estudo. O motor do PC SAI do pensamento por inteiro. Claude = o plano do mês das cotas; Haiku do dia a dia com teto de US$ 1/dia.

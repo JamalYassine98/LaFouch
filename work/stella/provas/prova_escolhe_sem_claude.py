@@ -46,7 +46,9 @@ caso('…e o PC não foi chamado para desempatar (com certeza 0,95 ele respondia
 r = roda(None)
 caso('o Groq fora e o Claude fechado: ninguém responde — e o PC NÃO vira reserva', r['resposta'] is None and not r.get('ultima') and 'PC' not in CH, (r, CH))
 r = roda(BOA, peso='pesado')
-caso('pesado com o Claude fechado: o seguinte do trilho é o Groq (o robô não fica mudo)', r['degrau'] == 'Groq' and CH[-1] == 'Groq' and any('o Claude está fora' in c for c in r['caminho']), (CH, r['caminho']))
+caso('pesado com o Claude fechado: o Groq NÃO entra no lugar dele (nunca Groq no pesado); ninguém responde e o robô diz que não pôde', r['resposta'] is None and not r.get('ultima') and CH == [], (CH, r))
+r = roda(BOA, peso='muito')
+caso('programação com o Claude fechado: zero chamadas ao Groq e ao PC', r['resposta'] is None and CH == [], (CH, r))
 # 3 · com o plano do mês
 cotas.poe_plano('max', 1, 10)
 r = roda(BOA)

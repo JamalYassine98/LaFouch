@@ -215,12 +215,6 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a S
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar)
 
 
-def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não espera a carga)
-    try:
-        sys.path.insert(0, casa.cerebro()); import escada; escada.aquece_pc()
-    except Exception: pass
-
-
 def maos_na_mesa(S, log, para, teste=None, pedidos=None):
     """O APARELHO DO ARGUS NA MESA (Mesa parte 3): o mesmo aparelho.na_mesa das sessões, como ARGUS e com o crachá do vigia."""
     sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
@@ -426,7 +420,6 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
         pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
-    threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
     n = 0; ultimas, fechou = [], False
     while True:
         try:
