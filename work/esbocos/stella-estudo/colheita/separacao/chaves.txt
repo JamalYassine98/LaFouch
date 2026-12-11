@@ -817,3 +817,20 @@ ver-video-do-esboco	trabalho
 testar-com-biometria	trabalho
 tocar-cada-botao	trabalho
 conferir-no-pc	trabalho
+esqueceu-o-que-ia-dizer	nao entendi
+desculpa-por-escrever-mal	nao entendi
+escreve-de-outro-celular	ordem geral
+primeira-vez-de-oculos	trabalho
+ver-de-novo-uma-peca	trabalho
+mais-fotos-de-uma-peca	trabalho
+conselho-sem-pressao	trabalho
+experiencia-ruim-em-outra-otica	trabalho
+o-mais-elegante	trabalho
+atender-sem-pressa	jeito de responder
+nao-acha-no-site	trabalho
+ninguem-respondeu-antes	trabalho
+pedir-comprovante	trabalho
+mudar-endereco-de-entrega	trabalho
+avisa-que-chega-tarde	trabalho
+vai-recomendar-a-loja	trabalho
+veio-por-indicacao	trabalho
