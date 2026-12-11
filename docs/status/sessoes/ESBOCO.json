@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "guardar as falas 233+ do dono (olhos, Fênix, contas medidas)",
+ "arquivos": [
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md",
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797021921.1533344,
@@ -44,7 +48,7 @@
    "r": "a 3ª parte da memória da Stella feita: os PLANOS do dono (work/stella/memoria/planos.py + planos/argus.md, 31 planos de 11/12 com as palavras dele); o índice lê os planos (onde='planos'); conferido aqui (guardar, listar, buscar), não visto rodando no PC"
   }
  ],
- "leu": 1797021853.3088748,
+ "leu": 1797027326.4427712,
  "bateria": {
   "C": 289930,
   "B": 131652,
