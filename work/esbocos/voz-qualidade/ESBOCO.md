@@ -437,6 +437,36 @@ TRÊS PONTOS PARA O DONO DECIDIR:
     de fora é preciso acervo (custo e termos a conferir).
 ORDEM PROPOSTA: a língua desde a 1ª frase → reconhecer a voz do dono → chamado × citação → sotaques e ruído.
 
+#### COMO ELE É CONSTRUÍDO — pelo molde do primeiro ouvido, que deu certo (dono 11/12: "proponho você primeiro elaborar o segundo ouvido baseado no primeiro que deu certo"; o app enviar o áudio de cada frase: "Sim")
+O primeiro (a régua, work/stella/ferramentas/voz/regua) é uma fila de OUVIDOS PEQUENOS, cada um mede UMA coisa com nota mínima, e no fim
+sai um resultado só. O segundo tem a mesma forma; muda a pergunta: o primeiro julga "esta voz gerada está boa?", o segundo responde "o
+que esta pessoa disse, e para quem?".
+| O ouvido pequeno do PRIMEIRO (existe) | O mesmo ouvido no SEGUNDO |
+|---|---|
+| Palavras (Whisper small, na língua que lhe dizem) | Palavras + a LÍNGUA, sem ninguém dizer (o mesmo modelo; medido 120/120) |
+| Identidade (a impressão da voz × a voz aprovada) | QUEM FALA (a impressão × as pessoas que o robô conheceu; só números) |
+| Melodia / entonação (afirma · pergunta · exclama) | O QUE A PESSOA QUER + um tipo novo: CHAMADO × CITAÇÃO |
+| Sons e sotaque (os fonemas; o sotaque da frase) | ENTENDER O SOTAQUE de quem fala |
+| Acabamento (silêncio, volume, pico) | MICROFONE RUIM (ruído demais = "dúvida", pede para repetir) |
+| O ouvido aprendido (dorme até ter casos bastantes) | O "é comigo?" aprendido com as correções do dono |
+O QUE VEM IGUAL DO PRIMEIRO:
+- O GABARITO é dado, não regra escrita; tem o campo do ouvido do dono; quando ela erra, é ela que estuda — o gabarito só muda se o dono disser.
+- Cada matéria nos CINCO PASSOS: nativos sem regra → uma pista medida no lugar certo → um controle (prova que não inventa) → prova em
+  quem nunca ouviu, com "DÚVIDA" quando não tem certeza → o ouvido do dono por último.
+- AS TRAVAS: T1 só passa a valer com ≥ 99% em quem nunca ouviu · T2 piloto curto com o dono · T3 examina-se a cada etapa · T4 o de hoje
+  nunca é apagado (aqui: o reconhecimento do celular continua existindo, de reserva) · T5 o juiz final é o dono. E a catraca: uma
+  mudança só fica se concordar MAIS com o ouvido do dono.
+- Os ESTUDOS rodam de graça na placa do PC, pelo pedido "estuda", um por vez, com a voz e a conversa do dono na frente.
+- "DÚVIDA" é resposta certa: na dúvida o robô não chuta — pergunta ("É comigo, senhor?" / "Não entendi, pode repetir?").
+O QUE É DIFERENTE, por ser ouvido de gente:
+- O que ele aprende vai para a MEMÓRIA da Stella (nuvem), não para uma pasta do PC — o primeiro guarda os seus casos no PC porque só
+  serve ao gerador de lá.
+- Ele nunca guarda o áudio: o primeiro guarda os áudios bons e ruins que o dono julgou (são vozes GERADAS); este ouve PESSOAS.
+- Precisa ser rápido (uma conversa): na placa 0,21 s; na CPU de 2 fios do primeiro, 6,5 s — por isso placa ou nuvem, não a CPU.
+O QUE O PRIMEIRO ENSINA DE AVISO: a língua já sai forte (120/120); o tom julgado SOZINHO ainda é fraco (~70–80%) e só fica bom
+COMPARANDO versões (80–86%). Então o "chamado × citação" não pode nascer apoiado só no tom: começa pela forma da frase, pelo fio da
+conversa e por quem fala, e o tom entra quando passar na trava T1.
+
 A ESCOLA COM A CARTILHA 2 (07/12 noite; o gabarito: 245 pedaços — espanhol 184, português 61; cada língua com o seu professor):
 - ESPANHOL: 73% dos pedaços · a MESMA frase dita de 2–3 jeitos (qual é qual): 44 de 55 (80%) · o trio "Hace calor" 6 de 8 · o exercício
   do Jorge 8 de 10. PORTUGUÊS: 70% dos pedaços · a mesma frase de 2–3 jeitos: 25 de 29 (86%).
