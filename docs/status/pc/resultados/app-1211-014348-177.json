@@ -1,0 +1,15 @@
+{
+ "id": "app-1211-014348-177",
+ "papel": "APP",
+ "quem": "ARGUS",
+ "commit": "eafbf32f723c4f18df23e8259ed54a7eb73ca26a",
+ "ramo": "pc/app/app-1211-014348-177",
+ "pedido_em": "2026-12-11 01:43:48",
+ "comeco": "2026-12-11 01:44:25",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 82.35,
+ "gasto_hoje_usd": 0.0
+}
