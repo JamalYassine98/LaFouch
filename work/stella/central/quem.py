@@ -4,8 +4,10 @@
 import re
 NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
 OUTROS = {'ARGUS': ('argus',), 'STELLA': ('stella',), 'CLAUDE': ('claude',), 'SEMP': ('semp',), 'TITAN': ('titan',), 'ELIA': ('elia',),
-          'LULINET': ('lulinet',), 'LAULINET': ('laulinet',), 'IDEIAS': ('ideias',), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
-PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma'}
+          'LULINET': ('lulinet', 'luna'), 'LAULINET': ('laulinet', 'lana'), 'IDEIAS': ('ideias',), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
+PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma',
+        'el', 'la', 'los', 'las', 'del', 'al', 'con', 'sin', 'en', 'y', 'un', 'una'}   # o espanhol (11/12: os robôs ouvem as duas línguas desde a 1ª frase)
+SAUDA = ('oi', 'ola', 'olá', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde', 'hola', 'ey', 'buen', 'buenos', 'buenas', 'día', 'días', 'dias', 'tardes', 'noches')
 def chamados(texto):
     """quem o dono CHAMOU pelo nome (UM lugar só para as sessões e para o Argus — o vigia usa esta mesma regra):
     (1) os nomes que ABREM a frase ("App, …", "Nuvem e site: …", "Oi esboço …"); "todos"/"todo mundo" = todas as sessões;
@@ -14,17 +16,28 @@ def chamados(texto):
     import re, unicodedata
     t = unicodedata.normalize('NFC', (texto or '').lower())
     dono = {x: k for k, v in list(NOMES.items()) + list(OUTROS.items()) for x in v}
-    cab = re.split(r'[,:;\-–—!?.]', t, maxsplit=1)[0]; pal = re.findall(r'[a-zçáéíóúâêôãõ]+', cab)
+    # o começo da frase = o 1º pedaço que não é só cumprimento ("Oi, Luna e Titan: …" abre com os nomes — 11/12)
+    P = [re.findall(r'[a-zçñáéíóúüâêôãõ]+', x) for x in re.split(r'[,:;\-–—!?.]', t)]
+    pal = next((x for x in P if any(w not in SAUDA for w in x)), P[0] if P else [])
     if {'todos', 'todas'} & set(pal) or ('todo' in pal and 'mundo' in pal): return set(NOMES)
-    while pal and pal[0] in ('oi', 'ola', 'olá', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde'): pal = pal[1:]
+    while pal and pal[0] in SAUDA: pal = pal[1:]
     quem = set()
     for w in pal:   # os nomes que ABREM a frase; a 1ª palavra que não é nome encerra
         if w in dono: quem.add(dono[w])
         elif w != 'e' or not quem: break
     if quem: return quem
-    tudo = re.findall(r'[a-zçáéíóúâêôãõ]+', t)
+    tudo = re.findall(r'[a-zçñáéíóúüâêôãõ]+', t)
     if len(tudo) >= 2 and tudo[-1] in dono and tudo[-2] not in PREP: return {dono[tudo[-1]]}   # o vocativo do fim
     return set()
+
+
+def so_chamou(texto):
+    """a frase é SÓ o chamado — só os nomes ("Argus", "Luna e Titan")? É o "acordar" (dono 11/12: "chamar o
+    robô para ele começar a me escutar"): quem ouve acorda o robô e NÃO manda a frase como pergunta a um motor."""
+    import unicodedata
+    dono = {x for v in list(NOMES.values()) + list(OUTROS.values()) for x in v}
+    pal = re.findall(r'[a-zçñáéíóúüâêôãõ]+', unicodedata.normalize('NFC', (texto or '').lower()))
+    return bool(pal) and any(w in dono for w in pal) and all(w in dono or w in ('e', 'y') for w in pal)   # "Bom dia, Argus" é um cumprimento: merece resposta
 
 
 def para_quem(m, todas):

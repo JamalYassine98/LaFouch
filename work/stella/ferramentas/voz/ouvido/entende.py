@@ -8,20 +8,20 @@ voz gerada está boa?"; este responde "o que esta pessoa disse, em que língua, 
   1. A LÍNGUA e AS PALAVRAS — a mesma peça do primeiro (o Whisper small de regua/sons.py), aqui SEM ninguém dizer a língua, na placa.
      Medido: 120/120 em vozes de estúdio (10/12) · 27/27 nas falas do Argus · 600 pessoas reais: pt 99,7%, es 97,3% (11/12); com a
      dúvida (folga < 1 entre as duas línguas) acerta 99,5% do que responde e fica em dúvida em 2,8% das frases.
-  2. PARA QUEM — chamado × citação × continuação (dono 11/12: "eu chamo um robô e fico falando com ele, se eu chamar outro robô, aí ele
+  2. QUEM FOI CHAMADO — chamado × citação (dono 11/12: "eu chamo um robô e fico falando com ele, se eu chamar outro robô, aí ele
      troca… se eu chamar vários robôs ao mesmo tempo, eles me escutam… similar ao 'acordar' de vocês"; "o Argus saber quando realmente
-     estou chamando ele? E quando estou citando o nome dele mas falando com outra pessoa?"). Por enquanto só pela FORMA DA FRASE e pelo FIO
-     DA CONVERSA (quem já está acordado); a voz e o tom entram quando a escola os ensinar (matérias B e C). O nome dito sozinho acorda.
+     estou chamando ele? E quando estou citando o nome dele mas falando com outra pessoa?"). NÃO é regra nova: usa a REGRA ÚNICA que já
+     existe (central/quem.py chamados — a mesma das sessões e do Argus); o fio da conversa fica com quem conversa (quem.para_quem). Por
+     enquanto só pela FORMA DA FRASE; a voz e o tom entram quando a escola os ensinar (matérias B e C). O nome dito sozinho só acorda.
   3. QUEM FALA · 4. O SENTIMENTO · 5. O SOTAQUE — ainda não aprendeu (matérias C, B e A da escola).
 NUNCA GUARDA O ÁUDIO (dono 07/12: "sem gravações"): depois de ouvido, o arquivo é apagado.
-Pedido: {"setor": "voz", "id": "...", "ouve": {"audio": "x.wav", "robos": ["argus", …], "acordados": ["argus"]}}   (o áudio na pasta do pedido)
-Sai: resultado.json {estado: "OUVIDO", ouviu: {texto, lingua, lingua_certeza, folga, para, tipo, quem, sentimento, sotaque, segundos}}."""
-import os, re, sys, json, time, unicodedata
+Pedido: {"setor": "voz", "id": "...", "ouve": {"audio": "x.wav"}}   (o áudio na pasta do pedido)
+Sai: resultado.json {estado: "OUVIDO", ouviu: {texto, lingua, lingua_certeza, folga, chamados, so_chamou, quem, sentimento, sotaque, segundos}}."""
+import os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache   # o modelo na RAM (motor quente)
 LINGUAS = {'pt': 'portuguese', 'es': 'spanish'}
 DUVIDA_LINGUA = 1.0   # a folga entre as duas línguas abaixo da qual a resposta é "dúvida" (medido 11/12, estudo-ouvido-livro-1)
 NAO_APRENDEU = 'ainda não aprendeu'
-APELIDOS = {'luna': 'lulinet', 'lana': 'laulinet'}   # dono 09/12: Lulinet, "carinhosamente conhecida como Luna"; Laulinet, a Lana
 _P = {}
 
 
@@ -47,37 +47,17 @@ def lingua_e_palavras(wav):
             'lingua_certeza': 'certa' if folga >= DUVIDA_LINGUA else 'dúvida'}
 
 
-def _cru(t): return ''.join(c for c in unicodedata.normalize('NFD', (t or '').lower()) if unicodedata.category(c) != 'Mn')
-_DELE = r'(?:o|a|os|as|el|la|do|da|del|de|ao|al|no|na|pro|pra|para|com|con|que|e|y|sobre)'   # antes do nome = fala-se DELE, não com ele
+def chamou(texto):
+    """quem a pessoa CHAMOU nesta frase — pela REGRA ÚNICA que já existe (central/quem.py, aprovada 07/12: o nome que abre ou fecha a
+    frase é chamado; depois de "o/do/el/con…" é falar DELE, citação). O FIO da conversa (com quem ela segue falando sem dizer o nome)
+    continua sendo de quem conversa (quem.para_quem, no vigia): o ouvido só entrega o que ouviu NESTA frase."""
+    import lugares; sys.path.insert(0, lugares.casa.central()); import quem
+    return {'chamados': sorted(quem.chamados(texto)), 'so_chamou': quem.so_chamou(texto)}
 
 
-def para_quem(texto, robos=(), acordados=()):
-    """pela FORMA DA FRASE e pelo FIO DA CONVERSA → {'tipo', 'para'}:
-       acorda (só o nome: acorda e não é mensagem) · chamado (o nome no começo ou no fim da frase, como quem chama) · citação (o nome no meio,
-       depois de "o/do/el/con…": fala-se dele) · continuação (sem nome, e já há robô acordado: segue com ele) · ninguém · dúvida."""
-    t = _cru(texto); P = re.findall(r'[a-z0-9]+', t); nome = lambda w: APELIDOS.get(w, w)
-    R = [r.lower() for r in robos]; A = [a.lower() for a in acordados]
-    onde = [(i, nome(w)) for i, w in enumerate(P) if nome(w) in R]
-    if not P: return {'tipo': 'ninguém', 'para': []}
-    if not onde: return {'tipo': 'continuação', 'para': A} if A else {'tipo': 'ninguém', 'para': []}
-    nomes = list(dict.fromkeys(n for _, n in onde))
-    if all(nome(w) in R or w in ('e', 'y', 'oi', 'ola', 'hola', 'ei', 'ey') for w in P): return {'tipo': 'acorda', 'para': nomes}
-    chamados, citados = [], []
-    for i, n in onde:
-        antes = P[i - 1] if i else ''
-        comeco = all(nome(w) in R or w in ('e', 'y', 'oi', 'ola', 'hola', 'ei', 'ey', 'bom', 'boa', 'buen', 'buenos', 'buenas', 'dia', 'dias', 'tarde', 'tardes', 'noite', 'noches') for w in P[:i])
-        fim = all(nome(w) in R or w in ('e', 'y') for w in P[i + 1:]) and bool(re.search(r',\s*[^,]*$', t))   # "…, Argus" no fim, depois de vírgula
-        if re.fullmatch(_DELE, antes) and not comeco: citados.append(n)
-        elif comeco or fim: chamados.append(n)
-    chamados = list(dict.fromkeys(chamados))
-    if chamados: return {'tipo': 'chamado', 'para': chamados}
-    if citados and len(citados) == len(onde): return {'tipo': 'citação', 'para': A}   # falou DELE: quem recebe é quem já estava acordado (ou ninguém)
-    return {'tipo': 'dúvida', 'para': nomes}
-
-
-def ouve(wav, robos=(), acordados=()):
-    """a fila dos ouvidos pequenos → o que a pessoa disse, em que língua e para quem; o resto, honesto: ainda não aprendeu."""
-    t = time.time(); o = lingua_e_palavras(wav); o.update(para_quem(o['texto'], robos, acordados))
+def ouve(wav):
+    """a fila dos ouvidos pequenos → o que a pessoa disse, em que língua e quem ela chamou; o resto, honesto: ainda não aprendeu."""
+    t = time.time(); o = lingua_e_palavras(wav); o.update(chamou(o['texto']))
     o.update({'quem': NAO_APRENDEU, 'sentimento': NAO_APRENDEU, 'sotaque': NAO_APRENDEU, 'segundos': round(time.time() - t, 2)})
     return o
 
@@ -85,7 +65,7 @@ def ouve(wav, robos=(), acordados=()):
 def roda(pedido, saida, base='.'):
     d = pedido['ouve']; os.makedirs(saida, exist_ok=True); wav = os.path.join(base, d['audio'])
     res = {'setor': 'voz', 'ouve': {k: v for k, v in d.items() if k != 'audio'}, 'falas': [], 'selo': False}
-    try: res['ouviu'] = ouve(wav, d.get('robos') or (), d.get('acordados') or ()); res['estado'] = 'OUVIDO'
+    try: res['ouviu'] = ouve(wav); res['estado'] = 'OUVIDO'
     except Exception as e: res['estado'] = 'NÃO OUVIU'; res['motivo'] = '%s: %s' % (type(e).__name__, e)
     finally:
         try: os.remove(wav); res['audio'] = 'apagado'   # nunca guarda o áudio de uma pessoa
