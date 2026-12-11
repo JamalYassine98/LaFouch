@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "proposta: a escada como ÚNICA que escolhe o motor (conversa × sessão de estudo) — dono 11/12 13:45",
- "arquivos": [
-  "work/esbocos/escada-inteligente/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797007931.9192398,
+   "r": "proposta da escada como única que escolhe o motor escrita (escada-inteligente/ESBOCO.md), esperando o dono; a colheita de frases rodando no olho–PC (esboco-1211-134734, opus); nada implementado no código"
+  },
   {
    "t": 1797007317.6212857,
    "r": "esboço do estudo no novo molde + super estudo escrito (stella-estudo/ESBOCO.md), esperando o dono; falas 175–191 guardadas; só leitura do código e do PC, nada implementado"
@@ -40,10 +42,6 @@
   {
    "t": 1796992611.7619407,
    "r": "função de entender gente: palavras num lugar só (régua) e entonação pela medida da régua; só compilado, falta provar no PC"
-  },
-  {
-   "t": 1796991319.8091223,
-   "r": "retoque: o ouvido de entender gente usa as peças da régua, sem modelo próprio; falta provar de novo no PC"
   }
  ],
  "leu": 1797007616.0282066,
