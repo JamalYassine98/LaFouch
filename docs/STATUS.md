@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | tirar o modelo de pensar do PC (Qwen) das conversas, da entrada da sala, dos casos e da opinião sobre a foto — o estudo fica (dono: 'pode remover') | work/stella/cerebro/escada.py, work/stella/central/vigia.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -328,6 +327,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 04:25 — ESBOCO: o modelo de pensar do PC saiu das conversas, da entrada da sala, dos casos e da opinião sobre a foto (o estudo fica); enviado para o dono testar no app de verdade
 - 11/12 03:53 — ESBOCO: parte 1 da escada nova REVERTIDA a pedido do dono: código e provas iguais ao de antes (diferença vazia; 68 provas iguais à linha de base); o refazer será elaborado com ele
 - 11/12 03:38 — ESBOCO: estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir
 - 11/12 03:10 — ESBOCO: PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados
@@ -337,7 +337,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 00:59 — ESBOCO: escada nova PARTE 1 feita por dentro (escolhe + responde; PC fora da conversa); 6 provas reescritas, as 68 da Stella sem queda nova; só simulação — falta o PC com os motores de verdade; partes 2 e 3 esperam o dono
 - 11/12 00:22 — ESBOCO: fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)
 - 11/12 00:19 — ESBOCO: escada nova APROVADA e guardada (lista viva, Fila, memória viva FENIX-ESBOCO); implementação ainda não começou
-- 11/12 00:15 — ESBOCO: esboço da escada nova ajustado (o PC sai do pensamento; Claude pelo plano do mês; US$ 1/dia de Haiku) — esperando o 'aprovado' do dono
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

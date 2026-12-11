@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "tirar o modelo de pensar do PC (Qwen) das conversas, da entrada da sala, dos casos e da opinião sobre a foto — o estudo fica (dono: 'pode remover')",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796963154.2780137,
+   "r": "o modelo de pensar do PC saiu das conversas, da entrada da sala, dos casos e da opinião sobre a foto (o estudo fica); enviado para o dono testar no app de verdade"
+  },
   {
    "t": 1796961217.5590773,
    "r": "parte 1 da escada nova REVERTIDA a pedido do dono: código e provas iguais ao de antes (diferença vazia; 68 provas iguais à linha de base); o refazer será elaborado com ele"
@@ -41,21 +42,17 @@
   {
    "t": 1796948396.6999028,
    "r": "escada nova APROVADA e guardada (lista viva, Fila, memória viva FENIX-ESBOCO); implementação ainda não começou"
-  },
-  {
-   "t": 1796948115.9824698,
-   "r": "esboço da escada nova ajustado (o PC sai do pensamento; Claude pelo plano do mês; US$ 1/dia de Haiku) — esperando o 'aprovado' do dono"
   }
  ],
- "leu": 1796962073.4523664,
+ "leu": 1796963128.0745797,
  "bateria": {
-  "C": 493178,
+  "C": 530405,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 12.9,
-  "passos": 217,
+  "N": 11.7,
+  "passos": 247,
   "renascer": true,
-  "em": 1796962073.980901
+  "em": 1796963154.2973237
  }
 }
