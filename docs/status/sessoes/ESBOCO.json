@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o SEGUNDO OUVIDO como ferramenta da Stella (ferramentas/voz/ouvido/entende.py), no molde do primeiro — dono 11/12: 'Só faça o segundo ouvido'",
- "arquivos": [
-  "work/stella/ferramentas/voz/porta.py",
-  "work/stella/ferramentas/voz/lugares.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796990119.4758203,
+   "r": "o segundo ouvido existe como ferramenta da Stella (pedido 'ouve' na porta da voz); falta a prova no PC com um áudio de verdade e ligá-lo ao app"
+  },
   {
    "t": 1796989392.671954,
    "r": "fichas das matérias do ouvido escritas (A, B, C); a matéria A vai à 1ª sessão curta no PC, em Sonnet"
@@ -41,21 +42,17 @@
   {
    "t": 1796964184.3193336,
    "r": "o caminho da escada passa a ir ao registro do PC em toda conversa (uma linha); espera uma mensagem do dono ao Argus para ler por que o Groq é pulado"
-  },
-  {
-   "t": 1796963154.2780137,
-   "r": "o modelo de pensar do PC saiu das conversas, da entrada da sala, dos casos e da opinião sobre a foto (o estudo fica); enviado para o dono testar no app de verdade"
   }
  ],
  "leu": 1796990098.4435432,
  "bateria": {
-  "C": 742681,
+  "C": 751369,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 7.6,
-  "passos": 487,
+  "N": 7.5,
+  "passos": 491,
   "renascer": true,
-  "em": 1796990099.0395463
+  "em": 1796990119.5263522
  }
 }
