@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | escada parte 1: a porta única dos motores (o USO) — o estudo deixa de ter as faixas; o Groq só na conversa (dono 11/12 14:03 'Sim') | work/stella/cerebro/escada.py, work/stella/cerebro/estudo.py, work/stella/cerebro/ciclo.py, work/stella/cerebro/ata.py, work/stella/central/vigia.py, work/stella/robos/argus/motor/casos.py, work/stella/provas/prova_estudo.py, work/stella/provas/prova_ciclo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

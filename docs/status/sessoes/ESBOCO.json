@@ -1,7 +1,16 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "escada parte 1: a porta única dos motores (o USO) — o estudo deixa de ter as faixas; o Groq só na conversa (dono 11/12 14:03 'Sim')",
+ "arquivos": [
+  "work/stella/cerebro/escada.py",
+  "work/stella/cerebro/estudo.py",
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/cerebro/ata.py",
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/motor/casos.py",
+  "work/stella/provas/prova_estudo.py",
+  "work/stella/provas/prova_ciclo.py"
+ ],
  "ultimas": [
   {
    "t": 1797007931.9192398,
@@ -44,7 +53,7 @@
    "r": "função de entender gente: palavras num lugar só (régua) e entonação pela medida da régua; só compilado, falta provar no PC"
   }
  ],
- "leu": 1797007616.0282066,
+ "leu": 1797008650.6949072,
  "bateria": {
   "C": 289930,
   "B": 131652,
