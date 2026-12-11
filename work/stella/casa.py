@@ -32,6 +32,14 @@ LUGAR = {
     'obsoletos': ('work', 'obsoletos'),
 }
 ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella, UM de cada (dono 07/12 05:07) — a lista única; todo o resto lê daqui
+# A DIVISÃO, ESCRITA UMA VEZ (dono 11/12 13:26: "não da para reaproveitar essa mesma divisão?"; 13:34: "tomar cuidado com os nomes para não
+# gerar duplicadas do que já existe"). É a mesma coisa com quatro nomes no código — `robo` (nas lições), `oficio` (nas fichas e nos
+# planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
+OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')   # os olhos do Argus (as sessões que vão à mesa)
+TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
+def oficios(olhos=False):
+    """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
+    return ROBOS + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)
 
 def raiz():
     if _RAIZ is None: raise RuntimeError('esta cópia da casa está fora do projeto: só os endereços do PC (pc_*) valem aqui')

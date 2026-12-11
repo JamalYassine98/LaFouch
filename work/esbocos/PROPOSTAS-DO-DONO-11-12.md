@@ -834,3 +834,9 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 226 · 17:24 · Contexto: a sessão pediu para estudar e trazer o desenho da etapa 1 (a reestruturação).
 > sim pode
+
+227 · 17:29 · Contexto: a sessão trouxe o desenho da etapa 1 (o padrão das ferramentas; quatro partes) e perguntou se começava pela parte 1, os nomes.
+> concordo
+
+228 · 17:33 · Contexto: a sessão parou porque o casa.py estava marcado pela sessão NUVEM e deixou um recado para ela.
+> peço perdão caiu a internet de novo, sobre a marcação eu te dou total autorização

@@ -314,7 +314,7 @@ def decide(robo, texto):
 # lentes) → ASSUNTO (o nome da coisa, com a FICHA) → LIÇÃO. A ficha do assunto (assuntos.jsonl): {assunto, oficio, nomes (os outros nomes
 # que o cliente usa: frete = entrega = envio), muda (a coisa muda ou é fixa), fonte}. A busca acha primeiro o ASSUNTO — pelo nome ou por
 # um dos outros nomes, sem IA — e só depois escolhe entre as lições dele: a lição certa não se perde entre milhares.
-TODOS = 'todos'
+TODOS = casa.TODOS   # o que vale para os seis: a palavra é a da casa, uma só
 
 
 def _chave(nome): return ' '.join(sorted(palavras(nome)))   # o mesmo assunto, escrito de qualquer jeito ("Formato de Rosto" = "formato do rosto")

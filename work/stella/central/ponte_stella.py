@@ -252,7 +252,6 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
 # Code tá aberto e o PC tá ligado"): a mesa abriu chamando sessões → o PC abre o olho–PC de cada uma (central/trabalho.py, pelos créditos),
 # que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: NUVEM), ouve (mesa.py escuta) e responde (mesa.py
 # diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
-OLHOS_DA_MESA = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')
 # O OUVIDO DA MESA (dono 09/12 09:12, na mesa: "a sessão FÊNIX é justamente isso" + "a escada INTELIGENTE: por que você não muda seus
 # modelos automaticamente?"). Antes, cada olho chamado era UM `claude -p` que passava 50 min escutando — sempre em Opus (a ordem dele
 # dizia "Mudança no código" e a escada lia isso como programar) e relendo a conversa inteira, cada vez maior, a cada resposta. Agora a
@@ -318,7 +317,7 @@ def olhos_na_mesa(cod, chama, ouvir=None):
     """os olhos chamados (sem o Argus e sem robôs) → um OUVIDO por sessão (o que já escuta não ganha outro). Devolve as sessões."""
     ouvir = ouvir or (lambda c, s: threading.Thread(target=ouvido, args=(c, s), kwargs=dict(log=lambda t: print(t, flush=True)), daemon=True))
     out = []
-    for x in [c for c in chama if c in OLHOS_DA_MESA]:
+    for x in [c for c in chama if c in casa.OLHOS]:
         t = _OUVIDOS.get(x)
         if t is not None and t.is_alive(): continue
         t = _OUVIDOS[x] = ouvir(cod, x); t.start(); out.append(x)

@@ -62,3 +62,13 @@ e o teste que vale: o dono fala com o Argus na mesa e vê se continua igual. Bac
 - Se o PC (que puxa o main sozinho) aceita a troca de pastas sem religar o plantão — a conferir antes da 1b.
 - Quais dos 54 estudos do ouvido já são a medida que vale e quais são tentativa: preciso ler um por um antes da 1d.
 - A parte 1 da escada (a porta única, 11/12 14:15) ainda não foi testada na mesa: convém testar antes de mover a escada (1c).
+
+## FEITO · 1a OS NOMES (11/12 17:4x, com o "concordo" do dono 17:29 e a autorização dele sobre a marcação da NUVEM no casa.py, 17:33)
+- `casa.py`: OLHOS, TODOS e `oficios(olhos=False)` — a divisão escrita uma vez. Leem de lá: `estudo.AREAS`, `aprende.TODOS`,
+  `planos.OFICIOS` e a ponte da mesa (saiu `ponte_stella.OLHOS_DA_MESA`). Nenhum dado guardado mudou; os campos continuam `robo`,
+  `oficio` e `area`.
+- Única diferença de comportamento: o estudo passa a aceitar também os olhos RETRATOS e IDEIAS como dono de uma lição (faltavam na lista dele).
+- Os arquivos de nome repetido (aprende, estudo, confere) NÃO foram renomeados agora: trocam de nome JUNTO com a mudança de pasta
+  (1b e 1c), para mexer uma vez só em cada um.
+- Conferido: compila; prova_estudo 53/53, prova_ciclo 23/23 (uma vez). NÃO visto no PC nem na mesa. Backup: ramo
+  `backup-2026-12-11-antes-nomes-num-lugar`.

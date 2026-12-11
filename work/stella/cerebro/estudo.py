@@ -310,7 +310,7 @@ def faz(item, pensa=None, exame=None, fontes_=None):
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
 
 
-AREAS = ('argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet', 'app', 'site', 'nuvem', 'pc', 'esboco', 'todos')   # os robôs, os olhos e o saber de todos (o ofício de cada lição)
+AREAS = casa.oficios(olhos=True)   # os robôs, os olhos e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
 JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TUDO o que a velha tinha de certo e com o novo; tire só o que a fonte '
          'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
 

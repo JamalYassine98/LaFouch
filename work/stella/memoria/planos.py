@@ -20,7 +20,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Uso (sessões):  python3 work/stella/memoria/planos.py busca "voz pendentes"      ·  lista [ofício] [estado]
 import os, re
 PASTA = casa.memoria('planos')
-OFICIOS = tuple(casa.robos()) + ('todos',)
+OFICIOS = casa.oficios()   # os seis robôs e 'todos': a lista é a da casa, uma só
 ESTADOS = ('ideia', 'elaborada', 'esboço', 'aprovada', 'implementada', 'publicada', 'decidida', 'vale', 'espera', 'recusada', 'superada')
 TIPOS = ('proposta', 'correção', 'decisão', 'princípio')
 LINHA = re.compile(r'^- \[(?P<estado>[^\]]+)\] (?P<tipo>\S+) \((?P<quando>[^·)]*)(?: · (?P<origem>[^·)]*))?(?: · toca: (?P<toca>[^)]*))?\) “(?P<texto>.*)”(?: · fonte: (?P<fonte>.*))?$')
