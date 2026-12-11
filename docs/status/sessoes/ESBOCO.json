@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar as falas do dono de 16:52–17:05 (poucas ferramentas muito úteis; o leitor da frase; spam; as três coisas)",
- "arquivos": [
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797019554.502799,
+   "r": "falas 207–217 do dono guardadas (PROPOSTAS 11/12 parte 14) e 8 planos (o leitor da frase, o spam, as três coisas); nada implementado"
+  },
   {
    "t": 1797018154.6712153,
    "r": "aprovado 16:41 guardado (estrutura da colheita por categoria + a ferramenta que separa em stella-estudo/ESBOCO.md; falas 198–206; lista viva); passo 1 pedido ao olho–PC (esboco-1211-164228, opus): o Claude etiqueta as 2.631 situações; nada visto pronto ainda"
@@ -41,10 +42,6 @@
   {
    "t": 1796995507.20782,
    "r": "passagem pronta: cartão novo (work/esbocos/FENIX-ESBOCO.md), as falas de 11/12 (PROPOSTAS-DO-DONO-11-12.md); o ouvir na placa provado e NÃO ligado"
-  },
-  {
-   "t": 1796994939.943604,
-   "r": "textos do esboço da voz e das fichas: um ouvido só, o original"
   }
  ],
  "leu": 1797019548.1440356,
