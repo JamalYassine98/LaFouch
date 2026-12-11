@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | retoque da estrutura dos ouvidos (dono 11/12): as ferramentas são uma só e reutilizadas; 'ouvido' é a FUNÇÃO — o de entender gente usa as peças do de gerar voz, sem modelo próprio | work/stella/ferramentas/voz/ouvido/entende.py, work/stella/ferramentas/voz/regua/sons.py, work/stella/ferramentas/voz/geracao/fala.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
