@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 13:32:05",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.03,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.43,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 13:35:53",
+ "minutos": 3.6,
+ "resumo": "Não mudei nada no projeto e não fiz nenhum commit.\n\n**Resposta: a versão em uso só consulta a memória. A régua das frases e a memória que a Stella alimenta sozinha ainda não existem em código.**\n\n- **Data da versão:** a 5b6653c81 é de 08/12, ou seja, anterior às propostas da ESBOCO de 11/12. No arquivo `work/stella/memoria/planos/argus.md`, as duas linhas pedidas estão marcadas como **[elaborada]**, que quer dizer proposta e não feita: a linha 25 (\"a Stella estuda… alimenta a própria memória\") e a linha 34 (\"a régua das frases\"). Procurei a régua no código Python e não existe nada dela.\n- **Como a memória é usada na 5b6653c81:** só para busca. Em `work/stella/cerebro/estudo.py:208`, o estudo procura no índice (`indice.busca`) e usa o que acha. Nada é escrito de volta na memória e nenhuma frase é montada a partir dela.\n- **Depois dessa versão:** a ferramenta de memória na conversa (`work/stella/cerebro/ferramentas.py`, commit acec91cee de 08/12) também só consulta; o próprio commit diz \"consultar, não decorar\". A memória dos PLANOS (planos.py, commit a89b81de0 de 11/12, a única parte marcada como [implementada]) não está na 5b6653c81.\n\n**O que conferi:** li o arquivo dos planos, comparei os commits pela data e pela ordem e procurei no código o uso da memória e da régua. Não rodei o Argus nem fui à mesa.\n\nNa pasta, o git mostra o arquivo de resultado deste pedido como apagado e de novo como novo, sem eu ter mexido nele. Deixei como estava, para o plantão cuidar.\n\nPARA O DONO: É impressão, sim. A versão em uso (5b6653c81, de 08/12) só procura na memória durante o estudo (`estudo.py:208`), e a régua das frases e a memória que se alimenta sozinha estão marcadas como \"elaborada\", não feita, em `work/stella/memoria/planos/argus.md` (linhas 25 e 34).",
+ "voltas": 10,
+ "custo_usd": 0.4590562
 }
