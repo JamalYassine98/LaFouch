@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | tirar o modelo de pensar do PC (Qwen) das conversas, da entrada da sala, dos casos e da opinião sobre a foto — o estudo fica (dono: 'pode remover') | work/stella/cerebro/escada.py, work/stella/central/vigia.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
