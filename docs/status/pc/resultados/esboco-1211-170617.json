@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 17:06:27",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.03,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.5,
+  "cinco_horas": 0.04,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 17:14:32",
+ "minutos": 7.9,
+ "resumo": "Os 30 arquivos da colheita estão etiquetados: os 20 da sessão anterior e os 10 que faltavam. Tudo está commitado e enviado no ramo `pc/esboco/esboco-1211-170617`, sem push forçado.\n\n**O que fiz:** copiei a pasta `separacao/` do ramo `esboco-1211-164228` e etiquetei os 10 que faltavam, lendo cada situação: argus-es-2/3, lulinet-es-2/3, laulinet-es-2/3, titan-es-2/3 e semp-es-2/3. Reaproveitei as chaves que já existiam e fiz um commit a cada arquivo.\n\n**O que mudou** (em `work/esbocos/stella-estudo/colheita/separacao/`):\n- os 10 `.jsonl` novos;\n- as etiquetas à mão em `_rot/*.txt`;\n- `chaves.txt`, que passou de 751 para 986 chaves;\n- `_rot/salva.py`, que agora envia para o meu ramo;\n- dois scripts novos: `_rot/cmp.py` e `_rot/resumo.py`.\n\nOs arquivos da colheita não foram tocados.\n\n**Os 30 juntos:** 2.631 situações, 319 com dúvida, 155 com fato. Nenhuma ficou em \"outra\".\n\n| Categoria | Situações |\n|---|---|\n| trabalho | 773 |\n| sentimento | 330 |\n| cumprimento | 266 |\n| sobre o robo | 250 |\n| ordem geral | 240 |\n| dia a dia | 206 |\n| reclamacao e elogio ao robo | 133 |\n| nao entendi | 128 |\n| jeito de responder | 104 |\n| fora do limite | 82 |\n| datas | 74 |\n| momentos delicados | 45 |\n\n**Conferência:** rodei `resumo.py` sobre os 30. Há uma linha por situação, na ordem, todas JSON válido, com categoria da lista e grupo quando é trabalho; nenhuma chave caiu em duas categorias; não falta nenhum arquivo. Não rodei provas nem testes do app, como o pedido mandava.\n\n**Para a sessão / o dono:**\n- Muitas dúvidas apontam a mesma falta: não há categoria para \"opinar\" nem para \"privacidade/sigilo\". O dono pode querer decidir isso.\n- Três chaves juntam situações parecidas:\n  - `aniversario-do-dono`: vale também para o aniversário do cliente;\n  - `confiar-no-relato`: o dono já testou, ou o colega que fez pede confiança;\n  - `dificuldade-com-letra-pequena`: reúne quatro jeitos do mesmo problema.\n\nSe o dono preferir separar, é só trocar a chave e rodar `_rot/renomeia.py`.",
+ "voltas": 41,
+ "custo_usd": 2.6372223999999997
 }
