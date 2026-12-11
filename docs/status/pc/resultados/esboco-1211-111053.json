@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 08:11:13",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 82.35,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.36,
+  "cinco_horas": 0.05,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 08:12:13",
+ "minutos": 0.8,
+ "resumo": "Gravado: `/mnt/d/Stella/central/pedidos/estudo-ouvido-falas-1.json` (equivale a `D:\\Stella\\central\\pedidos\\estudo-ouvido-falas-1.json`), com o conteúdo pedido, sem rodar o script nem mexer em git.",
+ "voltas": 5,
+ "custo_usd": 0.008653750000000002
 }
