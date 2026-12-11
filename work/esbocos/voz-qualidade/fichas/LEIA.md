@@ -1,5 +1,6 @@
-# AS FICHAS DAS MATÉRIAS DO OUVIDO (método aprovado pelo dono em 11/12: "Sim, faça o segundo ouvido agora, só faz o ouvido")
-Uma ficha por MATÉRIA, não por ouvido: "o ensinamento é apenas um, mas já serve para os dois ouvidos" (dono 11/12). O desenho inteiro está em
+# AS FICHAS DAS MATÉRIAS DO OUVIDO — UM OUVIDO SÓ, o original melhorado (decisão do dono 11/12, noite; o "segundo ouvido" foi excluído)
+Uma ficha por MATÉRIA: o ensinamento é um só e serve aos dois usos do mesmo ouvido — julgar a voz gerada e entender gente (dono 11/12:
+"por 'ouvido' eu me refiro ao que ele faz"). O alvo neutro (`ferramentas/voz/verdade`) nunca é tocado por ouvir gente. O desenho inteiro está em
 `../ESBOCO.md`, seção "MELHORIA DO OUVIDO REAL (10–11/12)". Cada sessão curta lê SÓ a ficha da matéria dela, faz UM passo, escreve o
 resultado na própria ficha (seção MEDIDAS) e termina.
 

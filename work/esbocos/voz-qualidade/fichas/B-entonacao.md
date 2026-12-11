@@ -1,4 +1,4 @@
-# MATÉRIA B · A ENTONAÇÃO (1º ouvido: julgar pergunta/exclamação e o jeito de falar do robô · 2º: o que a pessoa quer, o SENTIMENTO, e
+# MATÉRIA B · A ENTONAÇÃO (o mesmo ouvido, dois usos — julgar: pergunta/exclamação e o jeito de falar do robô · entender: o que a pessoa quer, o SENTIMENTO, e
 # CHAMADO × CITAÇÃO). Leia antes `LEIA.md`. Estado: NÃO iniciada — espera a matéria A provar o método das sessões curtas.
 
 ## As palavras do dono
@@ -13,13 +13,13 @@
 ## O que já existe
 A MEDIDA da melodia na régua em uso: `work/stella/ferramentas/voz/verdade/espelho_fala.py` `melodia()` (sobe no fim, cai, tamanho, em semitons)
 e o desenho da pergunta e da afirmação em cada espelho (`verdade/espelho_es*.json`); `regua/confere.py` cobra a pergunta da voz gerada;
-`regua/estudo.py` dá o tom de cada palavra. Desde 11/12 a função de entender gente (`ouvido/entende.py`) devolve essa mesma medida
-(`entonacao`); o julgamento (`pergunta`, `sentimento`) sai "ainda não aprendeu". Aviso dos números: nos paraguaios reais a pergunta e a
+`regua/estudo.py` dá o tom de cada palavra. O julgamento numa PESSOA ("é pergunta?", o sentimento) ainda não
+foi aprendido. Aviso dos números: nos paraguaios reais a pergunta e a
 afirmação quase se igualam (sobem 1,6 × 2,0 semitons) — a melodia do fim, sozinha, não separa pergunta em gente.
 A escola da entonação em `../ESBOCO.md` (o gabarito por pedaço em `../gabarito_entonacao.json`, com o campo do ouvido do dono; os estudos
 `estuda_gabarito.py`, `estudo_ouvidos_base.py`, `estudo_dois_ouvidos.py`): julgar um pedaço SOZINHO ~58–80%; COMPARAR versões 80–86%;
 a exclamação só 11%. A matéria 7 (o jeito de falar: velocidade, energia, tamanho da melodia, pausas, calor/firmeza).
-Aviso que o 1º ouvido deixa: o "chamado × citação" não pode nascer apoiado só no tom — começa pela forma da frase, pelo fio da conversa e
+Aviso que a escola já deixou: o "chamado × citação" não pode nascer apoiado só no tom — começa pela forma da frase, pelo fio da conversa e
 por quem fala; o tom entra quando passar na trava T1.
 
 ## PASSO 1 (quando for iniciada) — o gabarito de CHAMADO × CITAÇÃO em texto

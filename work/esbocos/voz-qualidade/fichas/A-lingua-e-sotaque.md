@@ -1,4 +1,4 @@
-# MATÉRIA A · A LÍNGUA E O SOTAQUE (serve ao 1º ouvido para JULGAR a voz gerada e ao 2º para ENTENDER quem fala)
+# MATÉRIA A · A LÍNGUA E O SOTAQUE (o mesmo ouvido, dois usos: JULGAR a voz gerada e ENTENDER quem fala)
 Leia antes `LEIA.md` (as regras). Estado: PASSO 1 MEDIDO em 11/12 (ver MEDIDAS); o passo 2 é o próximo.
 
 ## As palavras do dono (valem mais que este texto; os números são das falas em work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md)
@@ -9,7 +9,9 @@ Leia antes `LEIA.md` (as regras). Estado: PASSO 1 MEDIDO em 11/12 (ver MEDIDAS);
 - 443: "se um cliente com um microfone ruim falar com a Luna, ela vai entender perfeitamente".
 - 11/12: "os sotaques em um ouvido, ele pega o sotaque para diferenciar entre um 'neutro' e um 'sotaque', um 'portugal' e um 'brasileiro',
   isso no primeiro ouvido. No segundo ouvido ele pegaria isso para ENTENDER o que a pessoa está falando."
-- 10/12 15:07 (o que falta do 1º ouvido): o português "falta muito… muita dificuldade no R e no S".
+- 11/12 (noite): UM ouvido só, o original melhorado; o que falta para entender gente: "imagina um argentino: 'Sho creo va shover' = 'Yo creo
+  que va llover' (ele tem que entender), e também o sentimento da pessoa, é só isso". O alvo neutro (verdade/) nunca é tocado por ouvir gente.
+- 10/12 15:07 (o que falta ao julgar a voz gerada): o português "falta muito… muita dificuldade no R e no S".
 
 ## O que já existe (melhorar isto, não fazer outro)
 - `../medir/ouvido_gente.py` — o Whisper small SEM ninguém dizer a língua. Medido: língua certa 120/120 nas vozes dos professores (10/12);
@@ -40,8 +42,8 @@ Como: acrescentar ao `ouvido_gente.py` a fonte "o livro do Common Voice" (como j
   gabarito as frases em inglês? (o gabarito só muda com a palavra dele). Sotaque: quase todo o acervo veio sem o sotaque marcado ("?").
 
 ## Depois do passo 1 (não começar sem o passo 1 medido)
-2. o sotaque de quem fala, com o que o 1º ouvido já sabe · 3. o microfone ruim (ruído por cima das mesmas frases) · 4. o português do 1º
-ouvido (o S e o R).
+2. o sotaque de quem fala, com o que a régua já sabe · 3. o microfone ruim (ruído por cima das mesmas frases) · 4. o português da voz
+gerada (o S e o R).
 - 11/12 · PASSO 2 (começo) · INVENTÁRIO do acervo (D:\Stella\escola-voz\entonacao, o campo de sotaque é texto livre do Common Voice; pt 7.339 frases, es 11.443): 
   PORTUGUÊS — sem sotaque marcado 6.272 frases (1.385 pessoas) · com sotaque marcado só ~1.067 frases: "Portuguese (Brasil)" 401 frases/105 pessoas · "Portuguese (Portugal)" 65/15
   + Lisboa/Porto/Douro/Alentejo/Minho (~60 frases, ~10 pessoas) · paulista (~190, ~25 pessoas) · nordestino (~90, ~12) · sul/gaúcho/catarinense (~110, ~12) · carioca (~45, ~10) ·

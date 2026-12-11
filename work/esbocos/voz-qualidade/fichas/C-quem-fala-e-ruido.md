@@ -1,4 +1,4 @@
-# MATÉRIA C · QUEM ESTÁ FALANDO (1º ouvido: a identidade da voz do robô · 2º: reconhecer a PESSOA) — leia antes `LEIA.md`.
+# MATÉRIA C · QUEM ESTÁ FALANDO (o mesmo ouvido, dois usos — julgar: a identidade da voz do robô · entender: reconhecer a PESSOA) — leia antes `LEIA.md`.
 # Estado: NÃO iniciada — espera a matéria A provar o método das sessões curtas.
 
 ## As palavras do dono

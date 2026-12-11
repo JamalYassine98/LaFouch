@@ -403,14 +403,32 @@ e da F "mais perto do português". A pronúncia precisa da mesma escola da enton
   as pessoas que ELE conheceu (a voz da mãe do dono que o Argus conheceu é memória do Argus; sem gravação, só o aprendido) e como ele
   responde a elas. Como pessoas diferentes: a mesma escola, cada aluno com a sua voz e os seus conhecidos.
 - 1º o ARGUS. Implementar = esboço → aprovação → a sessão de cada área (o app é da APP; a ESBOCO não mexe em src/).
-### MELHORIA DO OUVIDO REAL (10–11/12) — o mesmo desenho de cima, com o que o dono decidiu depois. ESBOÇO, esperando o dono; nada implementado.
+### MELHORIA DO OUVIDO REAL (10–11/12) — o mesmo desenho de cima, com o que o dono decidiu depois: UM ouvido só, o original, melhorado.
 O que NÃO muda (07/12, acima e na lista viva): a ferramenta é da Stella, uma para os seis; de cada robô são as pessoas que ele conheceu;
 quem está falando = a voz; o que a pessoa quer = a entonação; "sem gravações" — guarda o aprendido, nunca o áudio; primeiro o Argus.
 Princípio dito em 11/12: "as ferramentas da stella são ferramentas do robô, já que o robô é uma parte da stella, o que muda é o ofício dele".
 O QUE ENTRA DE NOVO:
-1. SÃO DOIS OUVIDOS (10/12 20:00: "dois ouvidos de uma pessoa normal, gostei"). O JUIZ DA VOZ = a régua de hoje: fica no PC com o
-   gerador e não aprende com clientes. O QUE ENTENDE GENTE = o ouvido real: "tem que treinar a forma que ela ENTENDE as pessoas, e não a
-   voz que tivemos tanto trabalho de construir"; mora na nuvem e o PC acelera.
+1. UM OUVIDO SÓ — o ORIGINAL, MELHORADO (decisão do dono 11/12, noite; substitui "são dois ouvidos"). O dono definiu: "As ferramentas podem
+ser reutilizadas, assim 1 ensinamento já vale para os dois ouvidos, por 'ouvido' eu me refiro ao que ele faz. Um ouvido ele escuta para
+saber como é uma linguagem de português e espanhol neutro sem sotaque — para gerar as vozes. O outro ouvido é para escutar a voz da pessoa,
+para entender o sentimento dela, as palavras, a entonação (se estou fazendo uma pergunta). Ou seja as ferramentas praticamente todas podem
+ser reutilizadas mas para funções diferentes." E, perguntado se era melhor um segundo ouvido ou melhorar o original ("QUE ESTAVA
+funcionando perfeitamente"), concordou em MELHORAR O ORIGINAL e deixá-lo mais eficiente. Então: UMA ferramenta, UMA régua
+(work/stella/ferramentas/voz/regua), DOIS USOS — julgar a voz gerada · entender gente. Não existe peça, pasta nem pedido de "segundo ouvido".
+- O QUE FALTA AO ORIGINAL PARA ENTENDER GENTE (dono 11/12: "é só isso"): entender as palavras apesar do sotaque — "imagina um argentino:
+  'Sho creo va shover' = 'Yo creo que va llover' (ele tem que entender)" — e o SENTIMENTO da pessoa. Mais: ser rápido (uma conversa não
+  espera) e descobrir a língua sozinho. "Ele já tem a lista dos sotaques."
+- O MEDO DO DONO, que é regra: "A régua para gerar voz finalmente tem a voz que eu tanto desejo, soa como um humano com sotaque neutro.
+  Meu medo é que se ele escutar argentinos e outros sotaques ele acaba poluindo o sotaque que tive tanto trabalho de construir." COMO O
+  ORIGINAL JÁ SE PROTEGE: o alvo mora à parte, em verdade/ (o neutro da Rádio Câmara, os paraguaios, o áudio-modelo de cada robô); o
+  gerador fala no jeito do áudio-modelo e não aprende com o que o ouvido escuta; os outros sotaques sempre entraram com a etiqueta "o que
+  NÃO deve ser" (foi assim que ele aprendeu a recusar o "sh" do rio da Prata). Ouvir gente NUNCA escreve em verdade/, nos limites que o
+  dono ensinou nem na voz de um robô; todo sotaque aprendido entra com o NOME dele.
+- O QUE FOI FEITO E DESFEITO EM 11/12: um "segundo ouvido" chegou a ser construído como peça própria (pasta ouvido/, pedido "ouve", um
+  ouvir rápido dentro da régua) e foi EXCLUÍDO no mesmo dia por ordem do dono (backup: ramo backup-2026-12-11-antes-excluir-segundo-ouvido;
+  o texto antigo desta seção: work/obsoletos/voz-segundo-ouvido-11-12.md). Ficaram, como melhoria do original: a conta da língua
+  (regua/sons.py lingua_das_feicoes / lingua_ouvida) e a conferência da língua da fala gerada no estúdio (geracao/fala.py).
+- PRÓXIMO: o ouvir completo do original (sons.ouvir: palavras + a hora de cada palavra + os sons) rodar mais rápido, com a MESMA resposta.
 2. A LÍNGUA DESDE A 1ª FRASE (10/12 19:55: "este limite não deve acontecer… a laulinet e a lulinet vão ser expostas constantemente a
    pessoas que falam diferentes idiomas"). Hoje o app ouve pelo reconhecimento do celular, na língua da última resposta: "buen dia" vira
    "bom dia". Medido 10/12 (medir/ouvido_gente.py): sem ninguém dizer a língua, língua certa 120/120; 0,21 s por frase na placa (0,58 GB);
@@ -437,11 +455,11 @@ TRÊS PONTOS PARA O DONO DECIDIR:
     de fora é preciso acervo (custo e termos a conferir).
 ORDEM PROPOSTA: a língua desde a 1ª frase → reconhecer a voz do dono → chamado × citação → sotaques e ruído.
 
-#### COMO ELE É CONSTRUÍDO — pelo molde do primeiro ouvido, que deu certo (dono 11/12: "proponho você primeiro elaborar o segundo ouvido baseado no primeiro que deu certo"; o app enviar o áudio de cada frase: "Sim")
-O primeiro (a régua, work/stella/ferramentas/voz/regua) é uma fila de OUVIDOS PEQUENOS, cada um mede UMA coisa com nota mínima, e no fim
-sai um resultado só. O segundo tem a mesma forma; muda a pergunta: o primeiro julga "esta voz gerada está boa?", o segundo responde "o
-que esta pessoa disse, e para quem?".
-| O ouvido pequeno do PRIMEIRO (existe) | O mesmo ouvido no SEGUNDO |
+#### COMO O ORIGINAL PASSA A ENTENDER GENTE — as mesmas peças, a outra pergunta (o app enviar o áudio de cada frase: dono 11/12 "Sim")
+A régua (work/stella/ferramentas/voz/regua) é uma fila de OUVIDOS PEQUENOS, cada um mede UMA coisa com nota mínima, e no fim sai um
+resultado só. Para julgar a voz gerada a pergunta é "esta voz está boa?"; para entender gente, as MESMAS peças respondem "o que esta pessoa
+disse, e para quem?".
+| A peça da régua (existe), ao JULGAR a voz gerada | A mesma peça, ao ENTENDER gente |
 |---|---|
 | Palavras (Whisper small, na língua que lhe dizem) | Palavras + a LÍNGUA, sem ninguém dizer (o mesmo modelo; medido 120/120) |
 | Identidade (a impressão da voz × a voz aprovada) | QUEM FALA (a impressão × as pessoas que o robô conheceu; só números) |
@@ -450,7 +468,7 @@ que esta pessoa disse, e para quem?".
 | Acabamento (silêncio, volume, pico) | MICROFONE RUIM (ruído demais = "dúvida", pede para repetir) |
 | A matéria 7, o JEITO DE FALAR do robô (velocidade, energia, tamanho da melodia, pausas, calor/firmeza) | O SENTIMENTO de quem fala — as mesmas medidas, ouvidas na PESSOA |
 | O ouvido aprendido (dorme até ter casos bastantes) | O "é comigo?" aprendido com as correções do dono |
-O QUE VEM IGUAL DO PRIMEIRO:
+O QUE VALE IGUAL NOS DOIS USOS:
 - O GABARITO é dado, não regra escrita; tem o campo do ouvido do dono; quando ela erra, é ela que estuda — o gabarito só muda se o dono disser.
 - Cada matéria nos CINCO PASSOS: nativos sem regra → uma pista medida no lugar certo → um controle (prova que não inventa) → prova em
   quem nunca ouviu, com "DÚVIDA" quando não tem certeza → o ouvido do dono por último.
@@ -459,23 +477,18 @@ O QUE VEM IGUAL DO PRIMEIRO:
   mudança só fica se concordar MAIS com o ouvido do dono.
 - Os ESTUDOS rodam de graça na placa do PC, pelo pedido "estuda", um por vez, com a voz e a conversa do dono na frente.
 - "DÚVIDA" é resposta certa: na dúvida o robô não chuta — pergunta ("É comigo, senhor?" / "Não entendi, pode repetir?").
-O QUE É DIFERENTE, por ser ouvido de gente:
-- O que ele aprende vai para a MEMÓRIA da Stella (nuvem), não para uma pasta do PC — o primeiro guarda os seus casos no PC porque só
-  serve ao gerador de lá.
-- Ele nunca guarda o áudio: o primeiro guarda os áudios bons e ruins que o dono julgou (são vozes GERADAS); este ouve PESSOAS.
-- Precisa ser rápido (uma conversa): na placa 0,21 s; na CPU de 2 fios do primeiro, 6,5 s — por isso placa ou nuvem, não a CPU.
+O QUE MUDA QUANDO ELE OUVE GENTE:
+- O que ele aprende sobre PESSOAS (quem ele conheceu, as correções "não era com você") vai para a MEMÓRIA da Stella (nuvem); os casos da
+  voz gerada continuam no PC, com o gerador.
+- Nunca guarda o áudio de uma pessoa (dono 07/12: "sem gravações"); os áudios bons e ruins que o dono julgou são vozes GERADAS.
+- Precisa ser rápido (uma conversa) — por isso a melhoria é o ouvir do original rodar na placa, e não um segundo ouvir ao lado.
 O SOTAQUE: O MESMO SABER, USADO AO CONTRÁRIO (proposta do dono 11/12: "os sotaques em um ouvido, ele pega o sotaque para diferenciar entre um
-'neutro' e um 'sotaque', um 'portugal' e um 'brasileiro', isso no primeiro ouvido. No segundo ouvido ele pegaria isso para ENTENDER o que a
-pessoa está falando"). No primeiro, o sotaque serve para JULGAR (esta voz saiu neutra? saiu de Portugal?). No segundo, o mesmo saber
-serve para DECIFRAR: primeiro ele reconhece de onde é o jeito de falar; depois lê os sons pela regra DAQUELE sotaque — o som que num
-sotaque seria erro, no outro é a palavra certa (ex.: o "sh" do rio da Prata em "yo/calle", já estudado no sheísmo; as vogais engolidas de
-Portugal). O que já existe do primeiro para aproveitar: as marcas do sotaque neutro do português, o ouvido de sons (os fonemas), o
-sotaque da frase inteira (1º exame 82,7%; faltava acervo de Portugal e do rio da Prata/Espanha) e o estudo do sheísmo. Não se ensina o
-sotaque duas vezes: a lição é uma só, na escola da Stella, e os dois ouvidos a usam — um para julgar, o outro para entender.
-POR QUE DOIS (dono 11/12, confirmando): "o motivo de serem dois ouvidos é que assim um não disputa com o outro, garantindo o bom
-funcionamento, um gera a voz, o outro entende o contexto, se complementam. Assim quando a Stella terminar os estudos, o ensinamento é
-apenas um, mas já serve para os dois ouvidos."
-
+'neutro' e um 'sotaque', um 'portugal' e um 'brasileiro'… No segundo ouvido ele pegaria isso para ENTENDER o que a pessoa está falando").
+Ao JULGAR a voz gerada, o sotaque serve para recusar (esta voz saiu neutra? saiu de Portugal?). Ao ENTENDER gente, o mesmo saber serve
+para DECIFRAR: o som que num sotaque seria erro, no outro é a palavra certa (o "sh" do rio da Prata em "yo/llover", já estudado no
+sheísmo; as vogais engolidas de Portugal). O que já existe: as marcas do sotaque neutro do português (regua/confere.py marcas), o ouvido de
+sons (os fonemas), o sotaque da frase inteira (1º exame 82,7%) e o estudo do sheísmo (verdade/sotaque.py). A lição é uma só, na escola da
+Stella. NÃO MEDIDO ainda: se a peça das palavras já escreve "yo creo que va a llover" para um argentino (ela escreve a palavra, não o som).
 O SENTIMENTO (dono 11/12: "esse segundo ouvido precisa de mais detalhes na entonação, assim o sistema consegue identificar o 'sentimento'
 da pessoa, isso vai ser importante para os atendimentos ao público"). Não é matéria nova: é o espelho da MATÉRIA 7 (acima) e o "ânimo" do
 ouvido real de 07/12 ("a entonação = O QUE a pessoa quer: pergunta, exclamação, ânimo"). Na matéria 7 a Stella aprende a FAZER um jeito de
@@ -488,7 +501,7 @@ falar; aqui ela aprende a OUVIR o jeito de quem fala, com as mesmas medidas (vel
 - O que guarda: o sentimento é do MOMENTO; não fica preso ao nome do cliente (plano dos seis, decisão 3: ao time vai só a contagem).
 - Aviso honesto: é a matéria mais difícil — no exame da entonação a exclamação acertou só 11% e o julgamento sozinho ficou em 58%
   ("FRACO", acima). Até passar na trava T1, o robô não age só pelo sentimento que ela diz ouvir.
-O QUE O PRIMEIRO ENSINA DE AVISO: a língua já sai forte (120/120); o tom julgado SOZINHO ainda é fraco (~70–80%) e só fica bom
+O QUE A ESCOLA JÁ ENSINOU DE AVISO: a língua já sai forte (120/120); o tom julgado SOZINHO ainda é fraco (~70–80%) e só fica bom
 COMPARANDO versões (80–86%). Então o "chamado × citação" não pode nascer apoiado só no tom: começa pela forma da frase, pelo fio da
 conversa e por quem fala, e o tom entra quando passar na trava T1.
 
