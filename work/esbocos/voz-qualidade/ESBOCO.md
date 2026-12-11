@@ -464,6 +464,15 @@ O QUE É DIFERENTE, por ser ouvido de gente:
   serve ao gerador de lá.
 - Ele nunca guarda o áudio: o primeiro guarda os áudios bons e ruins que o dono julgou (são vozes GERADAS); este ouve PESSOAS.
 - Precisa ser rápido (uma conversa): na placa 0,21 s; na CPU de 2 fios do primeiro, 6,5 s — por isso placa ou nuvem, não a CPU.
+O SOTAQUE: O MESMO SABER, USADO AO CONTRÁRIO (proposta do dono 11/12: "os sotaques em um ouvido, ele pega o sotaque para diferenciar entre um
+'neutro' e um 'sotaque', um 'portugal' e um 'brasileiro', isso no primeiro ouvido. No segundo ouvido ele pegaria isso para ENTENDER o que a
+pessoa está falando"). No primeiro, o sotaque serve para JULGAR (esta voz saiu neutra? saiu de Portugal?). No segundo, o mesmo saber
+serve para DECIFRAR: primeiro ele reconhece de onde é o jeito de falar; depois lê os sons pela regra DAQUELE sotaque — o som que num
+sotaque seria erro, no outro é a palavra certa (ex.: o "sh" do rio da Prata em "yo/calle", já estudado no sheísmo; as vogais engolidas de
+Portugal). O que já existe do primeiro para aproveitar: as marcas do sotaque neutro do português, o ouvido de sons (os fonemas), o
+sotaque da frase inteira (1º exame 82,7%; faltava acervo de Portugal e do rio da Prata/Espanha) e o estudo do sheísmo. Não se ensina o
+sotaque duas vezes: a lição é uma só, na escola da Stella, e os dois ouvidos a usam — um para julgar, o outro para entender.
+
 O SENTIMENTO (dono 11/12: "esse segundo ouvido precisa de mais detalhes na entonação, assim o sistema consegue identificar o 'sentimento'
 da pessoa, isso vai ser importante para os atendimentos ao público"). Não é matéria nova: é o espelho da MATÉRIA 7 (acima) e o "ânimo" do
 ouvido real de 07/12 ("a entonação = O QUE a pessoa quer: pergunta, exclamação, ânimo"). Na matéria 7 a Stella aprende a FAZER um jeito de
