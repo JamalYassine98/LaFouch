@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | escada parte 1: a porta única dos motores (o USO) — o estudo deixa de ter as faixas; o Groq só na conversa (dono 11/12 14:03 'Sim') | work/stella/cerebro/escada.py, work/stella/cerebro/estudo.py, work/stella/cerebro/ciclo.py, work/stella/cerebro/ata.py, work/stella/central/vigia.py, work/stella/robos/argus/motor/casos.py, work/stella/provas/prova_estudo.py, work/stella/provas/prova_ciclo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -329,6 +328,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 14:09 — ESBOCO: escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)
 - 11/12 13:52 — ESBOCO: proposta da escada como única que escolhe o motor escrita (escada-inteligente/ESBOCO.md), esperando o dono; a colheita de frases rodando no olho–PC (esboco-1211-134734, opus); nada implementado no código
 - 11/12 13:41 — ESBOCO: esboço do estudo no novo molde + super estudo escrito (stella-estudo/ESBOCO.md), esperando o dono; falas 175–191 guardadas; só leitura do código e do PC, nada implementado
 - 11/12 13:08 — ESBOCO: a 3ª parte da memória da Stella feita: os PLANOS do dono (work/stella/memoria/planos.py + planos/argus.md, 31 planos de 11/12 com as palavras dele); o índice lê os planos (onde='planos'); conferido aqui (guardar, listar, buscar), não visto rodando no PC
@@ -338,7 +338,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 10:25 — ESBOCO: passagem pronta: cartão novo (work/esbocos/FENIX-ESBOCO.md), as falas de 11/12 (PROPOSTAS-DO-DONO-11-12.md); o ouvir na placa provado e NÃO ligado
 - 11/12 10:15 — ESBOCO: textos do esboço da voz e das fichas: um ouvido só, o original
 - 11/12 10:09 — ESBOCO: excluído o segundo ouvido da ferramenta de voz (backup feito); fica um ouvido só, o original
-- 11/12 09:36 — ESBOCO: função de entender gente: palavras num lugar só (régua) e entonação pela medida da régua; só compilado, falta provar no PC
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

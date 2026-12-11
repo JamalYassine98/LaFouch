@@ -1,17 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "escada parte 1: a porta única dos motores (o USO) — o estudo deixa de ter as faixas; o Groq só na conversa (dono 11/12 14:03 'Sim')",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/cerebro/estudo.py",
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/cerebro/ata.py",
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/motor/casos.py",
-  "work/stella/provas/prova_estudo.py",
-  "work/stella/provas/prova_ciclo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797008970.2761834,
+   "r": "escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)"
+  },
   {
    "t": 1797007931.9192398,
    "r": "proposta da escada como única que escolhe o motor escrita (escada-inteligente/ESBOCO.md), esperando o dono; a colheita de frases rodando no olho–PC (esboco-1211-134734, opus); nada implementado no código"
@@ -47,10 +42,6 @@
   {
    "t": 1796994599.8983116,
    "r": "excluído o segundo ouvido da ferramenta de voz (backup feito); fica um ouvido só, o original"
-  },
-  {
-   "t": 1796992611.7619407,
-   "r": "função de entender gente: palavras num lugar só (régua) e entonação pela medida da régua; só compilado, falta provar no PC"
   }
  ],
  "leu": 1797008650.6949072,
