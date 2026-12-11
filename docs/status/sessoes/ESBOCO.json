@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da escada nova: ajuste das 21:14 (o PC sai do pensamento; o plano do mês; US$ 1/dia de Haiku)",
+ "arquivos": [
+  "work/esbocos/escada-inteligente/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796947561.2981033,
@@ -44,7 +46,7 @@
    "r": "lição de teste: programa pronto e pedido na caixa do PC, ESPERANDO — o motor de voz do PC travou às 16:19 na fala 'Preséntemela cuando quiera.' (parado no passo 81/1000, fila do plantão presa); defeitos meus achados: sem limite por fala, língua errada (espanhol sem ¿¡ñ vira pt), disputa da placa"
   }
  ],
- "leu": 1796947502.249682,
+ "leu": 1796948106.311533,
  "bateria": {
   "C": 381637,
   "B": 95305,
