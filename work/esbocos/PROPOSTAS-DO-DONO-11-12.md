@@ -1059,3 +1059,15 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 287 · 20:11 · Contexto: a sessão disse o que entendeu em seis pontos (um Argus só no app · o Argus são as sessões do Claude, até 8, com a mesma memória · cada olho é uma sessão do próprio Argus, sem motor próprio, que segue os comandos dele · o Argus usa os olhos para ver, mexer e tocar nas telas, a do dono incluída, como a sessão faz hoje · "entra na aba ajustes" dito ao Argus do app → um olho faz na tela e o Argus responde o que viu · a memória e o Fênix mantêm as sessões leves) e perguntou se estavam certos.
 > Sim
+
+288 · 20:13 · Contexto: a sessão propôs o fio: o Argus do app chamar um olho (um Claude à parte, que nasce no PC) para ver e tocar a tela.
+> Sobre isso precisamos também ter um modo eficiente de uso de olhos
+
+289 · 20:14 · Contexto: a sessão respondeu com "cada ordem faria nascer um olho", "um olho por visita", "10 a 55 segundos".
+> Meu Deus que bagunça! Primeiro de tudo, os olhos são parte dele eu não entendo a necessidade deles nascerem? Pq ele precisam se quer nascer se são apenas ferramentss
+
+290 · 20:15 · Contexto: a sessão disse que misturou duas coisas com o nome "olho": a ferramenta de ver e tocar (não nasce) e uma conversa separada do Claude aberta no PC (essa nasce).
+> Você fica nascendo toda vez que vem na mesa?
+
+291 · 20:16 · Contexto: a sessão respondeu que não: é a mesma conversa, entra na mesa por um comando e usa as ferramentas de ver e tocar; o que custa é reler a conversa (a bateria).
+> Então pronto, o mesmo se aplica a sessão do Argus
