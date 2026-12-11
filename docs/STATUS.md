@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | organização do ouvido de entender gente: ouvir as palavras num lugar só (régua) e ligar a medida de entonação que já existe | work/stella/ferramentas/voz/ouvido/entende.py, work/stella/ferramentas/voz/regua/sons.py, work/esbocos/voz-qualidade/fichas/B-entonacao.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
