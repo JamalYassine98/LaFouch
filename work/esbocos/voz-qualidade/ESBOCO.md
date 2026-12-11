@@ -448,6 +448,7 @@ que esta pessoa disse, e para quem?".
 | Melodia / entonação (afirma · pergunta · exclama) | O QUE A PESSOA QUER + um tipo novo: CHAMADO × CITAÇÃO |
 | Sons e sotaque (os fonemas; o sotaque da frase) | ENTENDER O SOTAQUE de quem fala |
 | Acabamento (silêncio, volume, pico) | MICROFONE RUIM (ruído demais = "dúvida", pede para repetir) |
+| A matéria 7, o JEITO DE FALAR do robô (velocidade, energia, tamanho da melodia, pausas, calor/firmeza) | O SENTIMENTO de quem fala — as mesmas medidas, ouvidas na PESSOA |
 | O ouvido aprendido (dorme até ter casos bastantes) | O "é comigo?" aprendido com as correções do dono |
 O QUE VEM IGUAL DO PRIMEIRO:
 - O GABARITO é dado, não regra escrita; tem o campo do ouvido do dono; quando ela erra, é ela que estuda — o gabarito só muda se o dono disser.
@@ -463,6 +464,18 @@ O QUE É DIFERENTE, por ser ouvido de gente:
   serve ao gerador de lá.
 - Ele nunca guarda o áudio: o primeiro guarda os áudios bons e ruins que o dono julgou (são vozes GERADAS); este ouve PESSOAS.
 - Precisa ser rápido (uma conversa): na placa 0,21 s; na CPU de 2 fios do primeiro, 6,5 s — por isso placa ou nuvem, não a CPU.
+O SENTIMENTO (dono 11/12: "esse segundo ouvido precisa de mais detalhes na entonação, assim o sistema consegue identificar o 'sentimento'
+da pessoa, isso vai ser importante para os atendimentos ao público"). Não é matéria nova: é o espelho da MATÉRIA 7 (acima) e o "ânimo" do
+ouvido real de 07/12 ("a entonação = O QUE a pessoa quer: pergunta, exclamação, ânimo"). Na matéria 7 a Stella aprende a FAZER um jeito de
+falar; aqui ela aprende a OUVIR o jeito de quem fala, com as mesmas medidas (velocidade, energia, tamanho da melodia, pausas, calor/firmeza).
+- O que sai: além de afirma · pergunta · exclama, COMO a pessoa está — os sentimentos que mudam o atendimento (exemplos para o dono
+  ajustar: com pressa · irritada · insegura/confusa · contente · calma) — sempre com certeza ou "dúvida".
+- Para que serve: o robô ajusta o JEITO de responder pela ficha dele (a Lulinet não pressiona; a Laulinet vai sem pressa) e sabe a hora de
+  passar a uma pessoa — é o estudo de atendimento do plano dos seis robôs (10/12: "o cliente que acha caro, quando passar a uma pessoa").
+- Como aprende: igual à matéria 7 — de EXEMPLOS (pessoas reais; acervos de fala com emoção), "nunca regra minha"; o dono julga pelo ouvido.
+- O que guarda: o sentimento é do MOMENTO; não fica preso ao nome do cliente (plano dos seis, decisão 3: ao time vai só a contagem).
+- Aviso honesto: é a matéria mais difícil — no exame da entonação a exclamação acertou só 11% e o julgamento sozinho ficou em 58%
+  ("FRACO", acima). Até passar na trava T1, o robô não age só pelo sentimento que ela diz ouvir.
 O QUE O PRIMEIRO ENSINA DE AVISO: a língua já sai forte (120/120); o tom julgado SOZINHO ainda é fraco (~70–80%) e só fica bom
 COMPARANDO versões (80–86%). Então o "chamado × citação" não pode nascer apoiado só no tom: começa pela forma da frase, pelo fio da
 conversa e por quem fala, e o tom entra quando passar na trava T1.
