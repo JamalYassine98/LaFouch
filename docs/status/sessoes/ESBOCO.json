@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a escada nova (dono 21:04 'primeiro a escada nova') — ler a regra inteira de hoje",
- "arquivos": [
-  "work/esbocos/escada-inteligente/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796947561.2981033,
+   "r": "esboço da escada nova escrito (no documento da escada inteligente) — esperando o dono"
+  },
   {
    "t": 1796944663.5442896,
    "r": "os dois ouvidos: lido e medido no PC (língua 120/120 sem ninguém dizer; placa 0,21 s por frase com 0,58 GB; CPU como a régua usa 6,5 s); escada: conversa com o dono em curso (o voto do PC), nada implementado"
@@ -40,10 +42,6 @@
   {
    "t": 1796930754.2848535,
    "r": "lição de teste: programa pronto e pedido na caixa do PC, ESPERANDO — o motor de voz do PC travou às 16:19 na fala 'Preséntemela cuando quiera.' (parado no passo 81/1000, fila do plantão presa); defeitos meus achados: sem limite por fala, língua errada (espanhol sem ¿¡ñ vira pt), disputa da placa"
-  },
-  {
-   "t": 1796929980.204199,
-   "r": "banco de falas por frase: cérebro no main + app v684 mandado publicar no Teste (simulação 21/21 e 8/8); demora do pensar: achado — quase toda resposta sai pelo Haiku (o degrau PC ficou doente desde que a voz começou a usar a placa, 15:41)"
   }
  ],
  "leu": 1796947502.249682,
