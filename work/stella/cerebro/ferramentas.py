@@ -118,3 +118,34 @@ def consulta(pedido, robo='argus', quais=None):
     try: t = (FERRAMENTAS[onde][1](busca, robo) or '').strip()
     except Exception as e: t = ''
     return t[:TAM] if t else 'não achei nada sobre "%s" em %s.' % (busca, onde)
+
+
+# OS OLHOS-FERRAMENTA DO ARGUS (dono 11/12 18:50: "1 argus com 8 sessoes e olhos de ferramentas"; 19:31: "sem duplicados"). A sessão É o
+# Argus e estes são os olhos e as mãos dele: cada um JÁ EXISTE — aqui fica só a LISTA, num lugar só, para a sessão que nasce achar o
+# caminho sem procurar (nome · para que serve · o comando). As consultas acima (só leitura) são as mesmas do robô, agora também para as
+# sessões:  python3 work/stella/cerebro/ferramentas.py            (a lista inteira)
+#           python3 work/stella/cerebro/ferramentas.py consulta <nome> "<o quê>"
+OLHOS_FERRAMENTA = (
+    ('memória', 'o que o dono decidiu (a interpretação e o como fazer por assunto, as palavras exatas, o mapa dos planos) e a busca em tudo',
+     'python3 work/stella/memoria/planos.py cartao | mapa | falas "<assunto>" | busca "<palavras>"  ·  python3 work/stella/memoria/indice.py busca "<assunto>"'),
+    ('status', 'quem faz o quê, a Fila, os recados; marcar antes de mexer', 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
+    ('ver e tocar', 'o LaFouch Teste com a mesa aberta: o cômodo da sessão e, com a vez dada pelo dono (puxa/solta), a tela dele. Ordens: view, aba, toca, rola, digita, coleta, foto, espera, puxa, solta, diagnostico',
+     'python3 tools/mesa.py entra <SESSÃO> -   (a chave vem do Cofre; falar: mesa.py diz · o fio: mesa.py ultimas)  ·  laboratório por código: python3 work/stella/robos/argus/setor_app/ao_vivo.py <código> --sessao <SESSÃO>'),
+    ('conferir o app', 'a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido) e a completa (tudo; só ela dá o selo)',
+     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
+    ('conferir o site', 'a porta do site (conferências próprias, retratos, toques, medidor)', 'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa'),
+    ('esboço montável', 'a mudança do esboço aplicada numa cópia do app (o src/ real não muda)', 'work/stella/robos/argus/motor/esboco.py (prepara) · na mesa: python3 tools/esbocos_mesa.py'),
+    ('bateria', 'o peso da conversa: diz quando renascer e por quê', 'python3 tools/bateria.py'),
+    ('olho com motor', 'o trabalho PESADO ou MECÂNICO num olho do PC (ou da nuvem, com o PC desligado): o mecânico vai no haiku; depois, a nota do resultado',
+     'python3 tools/status.py pede-pc <PAPEL> "<a tarefa completa>" [haiku|sonnet|opus]  ·  pc <id>  ·  para-pc <id>  ·  nota-pc <id> certo|corrigido ["o quê"]  ·  notas'),
+)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['consulta'] and len(a) > 2: print(consulta({'onde': a[1], 'busca': ' '.join(a[2:])}))
+    else:
+        print('CONSULTAS (só leitura): python3 work/stella/cerebro/ferramentas.py consulta <nome> "<o quê>"')
+        for n in FERRAMENTAS: print('  %s — %s' % (n, FERRAMENTAS[n][0][:150]))
+        print('\nOS OLHOS-FERRAMENTA DO ARGUS:')
+        for n, serve, cmd in OLHOS_FERRAMENTA: print('  %s — %s\n      %s' % (n, serve, cmd))

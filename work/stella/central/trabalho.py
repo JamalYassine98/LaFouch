@@ -146,7 +146,7 @@ def valida(p):
 # O PEDIDO QUE VEM DO CHAT DO APP (o chat único, aprovado 08/12: "APP, …" com a mesa fechada): a ponte do PC recebe a conversa e põe o
 # pedido AQUI, na pasta local (sem passar pelo main); o resto é o mesmo caminho (o olho–PC, o ramo pc/<papel>/<id>, o resultado no ramo).
 LOCAIS = os.path.join(SESSOES, 'pedidos')
-CHAMADA = {p.lower(): p for p in PAPEIS}   # o nome dito no chat → o papel (a mesma lista)
+CHAMADA = dict({p.lower(): p for p in PAPEIS}, ideias='ESBOCO')   # o nome dito no chat → o papel (a mesma lista); "Ideias" = a ESBOCO (dono 11/12 18:07)
 _SEP = re.compile(r'\s*(?:,|\be\b|\by\b|&|/)\s*')
 
 
@@ -214,7 +214,8 @@ def instrucao(p):
             'work/esbocos/FENIX-%s.md — a memória viva da SUA sessão (quem você é, o cargo que o dono deu, o feito e o aberto): você e ela '
             'são a MESMA sessão (dono 08/12), só o lugar muda. O que o dono decidiu, assunto por assunto (a interpretação curta e o endereço do '
             'como fazer; "A CONFIRMAR" não é decisão): python3 work/stella/memoria/planos.py cartao — leia o assunto do seu trabalho; as '
-            'palavras exatas dele: planos.py falas "<assunto>".\n\nO TRABALHO:\n%s\n\n'
+            'palavras exatas dele: planos.py falas "<assunto>". As ferramentas do Argus (ver, tocar, conferir, a memória — os olhos dele, num '
+            'lugar só): python3 work/stella/cerebro/ferramentas.py.\n\nO TRABALHO:\n%s\n\n'
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você É a '
             'sessão: faça o trabalho inteiro do papel, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'
@@ -272,6 +273,21 @@ def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
     _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'claude': claude, 'sessoes': pasta_sessoes}
 
 
+def _tokens(saida):
+    """os tokens que o trabalho gastou, somados das falas do Claude Code na saída (uma por id; a última linha de cada fala vale). Serve
+    ao olho PARADO pelo dono ou pelo tempo, que não deixa o resumo com o custo (11/12: as duas colheitas, de 30 e 60 min, ficaram com
+    custo 0 no registro). É a conta crua — entrada, escrita e leitura da guarda, saída e quantas falas —, sem preço inventado."""
+    por = {}
+    for l in saida.splitlines():
+        try: x = json.loads(l)
+        except ValueError: continue
+        m = x.get('message') if isinstance(x, dict) and x.get('type') == 'assistant' else None
+        u = m.get('usage') if isinstance(m, dict) else None
+        if isinstance(u, dict): por[m.get('id') or len(por)] = u
+    k = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
+    return dict({n: sum(int(u.get(n) or 0) for u in por.values()) for n in k}, falas=len(por)) if por else None
+
+
 def _fecha(pid, estado=None, motivo=None):
     e = _RODANDO.pop(pid); e['log'].close(); info = e['info']
     saida = open(e['log'].name, encoding='utf-8', errors='ignore').read()
@@ -307,6 +323,8 @@ def _fecha(pid, estado=None, motivo=None):
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
                 minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],
                 voltas=j.get('num_turns'), custo_usd=custo)
+    tk = _tokens(saida)
+    if tk: info['tokens'] = tk   # o gasto cru, mesmo quando o custo não veio (o olho parado)
     if info.get('conta') == 'api' and custo:   # o gasto dos créditos: no caderno das cotas (o bolso 'mes') e no diário de hoje
         try: _cotas().gastou('claude_mes_usd', custo)
         except Exception: pass

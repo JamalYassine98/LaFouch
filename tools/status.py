@@ -15,6 +15,8 @@ Comandos:
   status.py pede-pc <PAPEL> "tarefa" [haiku|sonnet|opus]   o olho–PC faz o trabalho (sessões potenciadas, aprovado 08/12)
   status.py pc <id>                              o andamento/resultado do pedido (o que mudou no ramo dele)
   status.py para-pc <id>                         para o pedido no PC
+  status.py nota-pc <id> certo|corrigido ["o que foi corrigido"]   a NOTA do resultado do olho (dono 11/12: o acerto precisa de número)
+  status.py notas                                quantos resultados de olho saíram certos e quantos foram corrigidos
 SESSÕES: APP (APP · implementa, S436) · SITE (SITE · implementa, S429) · NUVEM (NUVEM · implementa) · ESBOCO (Esboço · famílias, S435); 'todas' = recado para todas.
 Cada comando: git fetch + rebase antes; commit + push depois (tenta de novo se der conflito).\nSe não der para juntar ou enviar, PARA com 'PAROU:' e sai com código 2 (nunca fica pela metade nem em silêncio).
 O 'fim' é BARRADO se houver recado para a sessão que ela não leu, ou se um arquivo dela estiver marcado por outra."""
@@ -183,6 +185,25 @@ def main(a):
     if mod: o['modelo']=mod
     os.makedirs(os.path.join(D,'pc'),exist_ok=True);json.dump(o,open(os.path.join(D,'pc',pid+'.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     envia('status: %s pede ao PC %s'%(papel,pid));print('ok, pedido ao PC:',pid);return 0
+  if c=='nota-pc':
+    pid,nota=a[1],a[2].lower();f=os.path.join(D,'pc',pid+'.json')
+    if nota not in ('certo','corrigido'): print('a nota é: certo ou corrigido');return 2
+    try: o=json.load(open(f,encoding='utf-8'))
+    except Exception: print('não achei o pedido',pid);return 2
+    o['nota']={'nota':nota,'porque':a[3] if len(a)>3 else '','em':time.strftime('%Y-%m-%d %H:%M:%S')}
+    json.dump(o,open(f,'w',encoding='utf-8'),ensure_ascii=False,indent=1);envia('status: nota do pedido %s — %s'%(pid,nota));print('ok, anotado:',nota);return 0
+  if c=='notas':
+    N={'certo':[],'corrigido':[]};sem=0
+    for f in sorted(glob.glob(os.path.join(D,'pc','*.json'))):
+      try: o=json.load(open(f,encoding='utf-8'))
+      except Exception: continue
+      n=(o.get('nota') or {}).get('nota')
+      if n in N: N[n].append((o.get('id'),(o.get('nota') or {}).get('porque','')))
+      else: sem+=1
+    t=len(N['certo'])+len(N['corrigido'])
+    print('olhos com nota: %d · certo %d · corrigido %d%s · sem nota %d'%(t,len(N['certo']),len(N['corrigido']),(' (%d%% de acerto)'%round(100*len(N['certo'])/t)) if t else '',sem))
+    for i,p in N['corrigido']: print('  corrigido %s: %s'%(i,p))
+    return 0
   if c in ('pc','para-pc'):
     pid=a[1];f=os.path.join(D,'pc',pid+'.json')
     try: o=json.load(open(f,encoding='utf-8'))

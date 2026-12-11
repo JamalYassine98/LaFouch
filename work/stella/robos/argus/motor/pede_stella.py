@@ -170,7 +170,7 @@ def _mesma_resposta(a, b):
 
 
 PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar)|respondo assim que', re.I)   # a promessa de buscar o fato
-OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')   # os olhos que o Argus pode chamar (as sessões)
+OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio'):
@@ -201,7 +201,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'mesa com o nome dela e a acorda. CHAMAR O OLHO (dono 08/12: "o exemplo PERFEITO"): se o que falta é coisa do time que se acha lendo o projeto ou '
          'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: chame você mesmo a sessão '
          'certa — ESBOCO (esboços, mapa, aprovados) · APP (o código do app) · SITE · NUVEM (functions, regras) · PC (o computador, Android) · '
-         'RETRATOS · IDEIAS — pondo {"chama": {"sessao": "<SESSÃO>", "tarefa": "<o que ela deve achar, uma frase>"}, "resposta": "Vou pedir '
+         'RETRATOS — pondo {"chama": {"sessao": "<SESSÃO>", "tarefa": "<o que ela deve achar, uma frase>"}, "resposta": "Vou pedir '
          'à <SESSÃO>, senhor; respondo assim que ela conferir.", "certeza": 0.9}. Só para FATO do projeto, nunca para conversa. '
          'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
          'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '

@@ -35,7 +35,7 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # A DIVISÃO, ESCRITA UMA VEZ (dono 11/12 13:26: "não da para reaproveitar essa mesma divisão?"; 13:34: "tomar cuidado com os nomes para não
 # gerar duplicadas do que já existe"). É a mesma coisa com quatro nomes no código — `robo` (nas lições), `oficio` (nas fichas e nos
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
-OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS')   # os olhos do Argus (as sessões que vão à mesa)
+OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS')   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""

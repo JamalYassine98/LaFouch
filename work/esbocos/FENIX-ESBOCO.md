@@ -17,7 +17,14 @@ régua — estava). O dono: "você cometeu MAIS erros do que a sessão anterior 
    do arquivo mexido). Nunca rodar as 68 provas em laço (8 min cada).
 5. Respostas CURTAS, palavras simples, português; ele lê no celular. "Não me dê muitos detalhes." Uma pergunta por vez.
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
-7. Não renascer por conta própria (a "bateria" do status não manda); perguntar a ele.
+7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
+
+## DESDE 11/12 À NOITE — O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO (dono 19:41 e 19:52)
+`python3 work/stella/memoria/planos.py cartao` (por assunto: a interpretação — TODAS "a confirmar" até o dono dizer — e o endereço do
+como fazer) · `planos.py mapa` (o que falta) · `planos.py falas "<assunto>"` (as palavras exatas) · `python3
+work/stella/cerebro/ferramentas.py` (os olhos-ferramenta do Argus). O que foi feito no "novo Argus" e o que NÃO foi: o fim de
+work/esbocos/sessoes-potenciadas/ESBOCO.md ("FEITO 11/12"). As seções abaixo (de "A 2ª SESSÃO" em diante) são da manhã de 11/12: só consulta.
+A PRIMEIRA COISA A LEVAR AO DONO NA MESA: ele ler as interpretações e dizer quais estão certas (planos.muda … 'vale').
 
 ## ONDE ESTÃO AS PALAVRAS DELE (valem mais que este cartão)
 - A MEMÓRIA DOS PLANOS (a 3ª parte da memória da Stella, feita em 11/12 13:1x a pedido dele): `work/stella/memoria/planos/<ofício>.md` — o que

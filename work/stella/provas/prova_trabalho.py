@@ -91,8 +91,8 @@ for bruto, n in (({'id': 'x-1', 'papel': 'ESBOCO', 'tarefa': 't', 'commit': BASE
     try: T.valida(bruto); caso('recusa o pedido com %s torto' % n, False)
     except ValueError: caso('recusa o pedido com %s torto' % n, True)
 # 6 · sem o Claude Code instalado: erro honesto no ramo
-pede('ideias-1208-100400', papel='IDEIAS', tarefa='pesquisa')
-p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ideias-1208-100400.json'))))
+pede('ajudante-1208-100400', papel='AJUDANTE', tarefa='pesquisa')
+p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ajudante-1208-100400.json'))))
 os.environ.pop('STELLA_CLAUDE', None); _w, _a = T.shutil.which, T.os.access; T.shutil.which = lambda x: None; T.os.access = lambda *x: False; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which, T.os.access = _w, _a
 r = T.resultado(RAIZ, p6)
 caso('sem o Claude Code no Ubuntu: o ramo diz "erro" e o que falta (nada fica mudo)', r and r['estado'] == 'erro' and 'não está instalado' in r.get('motivo', ''), r)
@@ -116,7 +116,7 @@ E, r = roda('site-1208-100600', 'SITE', 'conta as telas')
 caso('com o plano no limite (menos de 1 h): o próximo já começa pelos créditos', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
 caso('passada 1 h, o plano é tentado de novo', T.conta(time.time() + T.PLANO_DESCANSA + 5) == 'plano')
 T.teto_hoje = lambda agora=None: 0.005; os.remove(T.PLANO_CHEIO)   # passou do teto de hoje e o plano também acaba
-E, r = roda('ideias-1208-100650', 'IDEIAS', 'LIMITE: pesquisa')
+E, r = roda('ajudante-1208-100650', 'AJUDANTE', 'LIMITE: pesquisa')
 caso('plano no limite E créditos de hoje acabados: para com o motivo (nunca gasta além do teto)', not E['chave'] and r and r['estado'] == 'erro' and 'limite' in r.get('motivo', ''), r)
 os.remove(T.PLANO_CHEIO) if os.path.exists(T.PLANO_CHEIO) else None; T.teto_hoje = lambda agora=None: 25.0
 E, r = roda('app-1208-100700', 'APP', 'conta os botões')

@@ -8,7 +8,7 @@ def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
 # 1 · a mesma regra do nome do app (chat-unico.js chatPara)
 for t, e in (('APP, olha a tela', ['APP']), ('APP e Esboço, vejam isso', ['APP', 'ESBOCO']), ('APP, Esboço, vejam', ['APP', 'ESBOCO']),
-             ('Argus, bom dia', []), ('Titan e APP, vendas?', []), ('app me diz', ['APP']), ('olá, tudo bem?', []), ('Ideias y Nuvem, pensem', ['IDEIAS', 'NUVEM'])):
+             ('Argus, bom dia', []), ('Titan e APP, vendas?', []), ('app me diz', ['APP']), ('olá, tudo bem?', []), ('Ideias y Nuvem, pensem', ['ESBOCO', 'NUVEM'])):
     caso('as sessões chamadas em "%s" = %s' % (t, e), T.chamadas(t) == e, T.chamadas(t))
 # 2 · a conversa com sessão vira pedido local e fica pendente (não responde agora)
 CX = tempfile.mkdtemp(); PED = []

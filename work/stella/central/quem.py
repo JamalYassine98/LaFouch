@@ -2,9 +2,9 @@
 # usada pelas sessões (tools/mesa.py) e pela Stella/Argus (central/vigia.py) — mora na casa da Stella porque ela roda no PC e na nuvem
 # (onde tools/ não existe: 07/12 04:59 o Argus calou no PC ao buscar a regra em tools/). Prova: work/stella/provas/prova_conversa_grupo.py
 import re
-NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço')}
+NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço', 'ideias')}   # "Ideias" chama a ESBOCO (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
 OUTROS = {'ARGUS': ('argus',), 'STELLA': ('stella',), 'CLAUDE': ('claude',), 'SEMP': ('semp',), 'TITAN': ('titan',), 'ELIA': ('elia',),
-          'LULINET': ('lulinet', 'luna'), 'LAULINET': ('laulinet', 'lana'), 'IDEIAS': ('ideias',), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
+          'LULINET': ('lulinet', 'luna'), 'LAULINET': ('laulinet', 'lana'), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
 PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma',
         'el', 'la', 'los', 'las', 'del', 'al', 'con', 'sin', 'en', 'y', 'un', 'una'}   # o espanhol (11/12: os robôs ouvem as duas línguas desde a 1ª frase)
 SAUDA = ('oi', 'ola', 'olá', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde', 'hola', 'ey', 'buen', 'buenos', 'buenas', 'día', 'días', 'dias', 'tardes', 'noches')

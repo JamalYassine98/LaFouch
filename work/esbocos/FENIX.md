@@ -21,7 +21,7 @@ Onde a bateria não consegue medir (a sessão da nuvem sem o registro da convers
    `espera`). Nada de chave, senha ou código de mesa. Commit + push.
 2. **Nascer:** crie uma tarefa agendada de UMA vez (create_trigger com run_once_at = daqui a 1–2 min; nome "Fênix — <SESSÃO>")
    cujo texto é:
-   `Você é a sessão <SESSÃO> do LaFouch, renascida (fênix). Leia o CLAUDE.md, work/esbocos/FENIX-<SESSÃO>.md e rode `python3 work/stella/memoria/planos.py cartao` (leia o assunto do trabalho que continua; as palavras exatas: `planos.py falas "<assunto>"`), faça os passos
+   `Você é a sessão <SESSÃO> do LaFouch, renascida (fênix). Leia o CLAUDE.md, work/esbocos/FENIX-<SESSÃO>.md e rode `python3 work/stella/memoria/planos.py cartao` (leia o assunto do trabalho que continua; as palavras exatas: `planos.py falas "<assunto>"`) e `python3 work/stella/cerebro/ferramentas.py` (os olhos-ferramenta do Argus, num lugar só), faça os passos
    de "Para a <SESSÃO> nova se ligar" e continue de onde a anterior parou.`
 3. **Avise na mesa:** "<SESSÃO>: renascendo — a nova chega em 2 minutos."
 4. **A nova, ao nascer:** git pull; `status.py ler <SESSÃO>`; cria o SEU "Cofre da Mesa — <SESSÃO>" com a mesma chave do Cofre antigo

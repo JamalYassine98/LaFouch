@@ -1039,3 +1039,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 >
 > Considerando todos estes pontos: pode implementar tudo - quero ver o novo Argus para os testes, NÃO faça conferências ou simulações, ao terminar eu irei abrir a mesa, e iremos testar juntos
 
+281 · 19:52 · Contexto: a sessão contou o que entrou do novo Argus e o que NÃO fez (o caminho único dos olhos-ferramenta, IDEIAS no casa.py, a Fênix sozinha, a nota e o custo dos olhos parados, os suspeitos de imprestável).
+> Te dou sim e total autorização, so volte se precisar de alguma coisa, caso contrário termine.

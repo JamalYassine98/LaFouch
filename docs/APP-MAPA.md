@@ -7,7 +7,7 @@ O mapa de 19/11 tinha parado na v563. Ele está em `work/obsoletos/APP-MAPA-19-1
 - **Toda aprovação do dono atualiza este mapa no MESMO commit.** Também atualiza a lista viva (`docs/FALTA-APROVAR-15-11.md`), que é o histórico completo, e a memória. Este mapa é o retrato de agora.
 - **Aprovado novo substitui o antigo nesta linha.** O antigo vai para `work/obsoletos/` (regra 7).
 - **Regra da base (dono 25/11 10:29):** o que está APROVADO, mesmo ainda não implementado, é a base; onde não há esboço aprovado, a base é o app real. Nem o app de hoje nem um esboço antigo são a verdade sozinhos: cada diferença é decidida pelo aprovado mais novo + regras 13–17 (dono 25/11 08:15).
-- **Ordem de implementação:** não mora aqui. Está na Fila (docs/STATUS.md) e no plano geral (`work/ideias/PLANO-IMPLEMENTACAO-GERAL.md`). Hoje: Fase 2/3 (v642, APP) → Fase 4 modularização → consertos do Início → Titan câmbio → … → Fila 108 (desvios).
+- **Ordem de implementação:** não mora aqui. Está na Fila (docs/STATUS.md) e no plano geral (`work/ideias/PLANO-IMPLEMENTACAO-GERAL.md`). A ordem de HOJE está só na Fila (a linha que estava aqui, "Fase 2/3 (v642, APP) → …", era de 29/11 e saiu em 11/12).
 - **Quem implementa** abre a linha da tela e faz EXATAMENTE o esboço dela + as regras do §1.
 - **Quem confere** compara a foto com o esboço da linha.
 - **O índice do plano de 23/11** (`work/s435/implementar/PLANO-IMPLEMENTAR-APP-23-11.md`) aponta para cá. A cópia antiga dele está em obsoletos.
@@ -135,6 +135,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 | Segurança, Atualização | 83, 86 v2 | v632 | D06 (4e, 4f) |
 
 ## 3. Aprovado como caminho, sem tela ainda (não é para implementar sem o dono)
+> **Desde 11/12/2026 (dono 12:53–13:02 e 18:34):** plano NOVO que não é tela (o sistema, a Stella, o Argus, as sessões) mora na **memória dos planos** — `python3 work/stella/memoria/planos.py mapa | cartao | falas "<assunto>"` —, com as palavras exatas do dono, a interpretação e o endereço do como fazer. As linhas abaixo (e as das seções 3b e 5) ficam como REGISTRO do que foi aprovado até 10/12; não se acrescenta plano novo aqui. Passá-las para lá, uma a uma, com backup e contagem (regra 8), espera o dono.
 - STELLA inteligente (o Argus primeiro; dono 20:57) + Reunião perfeita (DIREÇÃO APROVADA 06/12 20:56, em partes B1–B7): `work/esbocos/argus-aprende/PLANO.md`.
 - **AS SESSÕES MORAM NA NUVEM E SÃO POTENCIADAS PELO PC (APROVADO 08/12, dono: "ficou PERFEITO, aprovado")**: os 8 olhos são parte do ARGUS, que é parte da STELLA; cada um dos 8 olhos tem o MESMO nome em dois lugares — o olho – nuvem (a casa: o chat que o dono vê, aqui ou no app LaFouch depois do chat único) e o olho – PC (o músculo, por pedido: Claude Code sem janela numa pasta só do olho, ramo próprio; o olho – nuvem confere e junta no main); a MARCHA AUTOMÁTICA (PC disponível = ligado + batida da Stella, e a placa livre para trabalho de placa → PC; senão, nuvem; o PC caiu no meio → refaz pela nuvem o que dá); uma conversa por olho; o código fica no GitHub PRIVADO (grátis); SUBSTITUI os 8 olhos colados à mão e a TRAVA (work/esbocos/argus-claude-code P2/P3): `work/esbocos/sessoes-potenciadas/` (ESBOCO.md + ponte.png), 4 partes com prova e o ok do dono.
 - Conferência inteligente do Argus (APROVADA 06/12 20:22, 3 partes, cada uma com o ok do dono): `work/argus/esbocos/conferencia-inteligente/ESBOCO.md`.
@@ -171,6 +172,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Toque de dedo (25/11 08:13: `work/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `motor/mapa.py`) · versão montada (29/11, `setor_app/versao.py`).
 
 ## 5b. Ferramentas de hoje
+- **A lista viva das ferramentas (11/12):** `python3 work/stella/cerebro/ferramentas.py` — as consultas e os olhos-ferramenta do Argus, com o comando de cada um. As três linhas abaixo são de 24–29/11 (a 2ª e a 3ª apontam ferramentas antigas).
 - Simulador e retratos: Argus (`work/stella/robos/argus/LEIA.md`; abrir o app: `work/stella/robos/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
 - Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
 - Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).
