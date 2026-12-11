@@ -1,0 +1,90 @@
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;vespera-de-feriado
+dd;dia-de-chuva
+da;aniversario-do-dono
+da;natal
+da;ano-novo
+dd;dia-de-calor
+cu;sexta-feira
+se;acordou-cedo-demais;;;entre sentimento e cumprimento: conta um estado (perdeu o sono) ao chegar
+cu;chegar-tarde-do-trabalho
+cu;voltar-de-viagem
+cu;voltar-depois-de-doente;;;entre cumprimento e momentos delicados: a doença já passou; é reencontro com cuidado
+cu;vai-almocar
+da;comeco-do-mes;;;entre datas e cumprimento: é todo mês, não um dia do ano
+dd;com-licenca
+dd;espirro
+se;contar-uma-conquista
+md;perda-de-alguem
+dd;bom-apetite
+dd;desejar-boa-sorte-ao-robo
+dd;desejar-bom-trabalho
+re;sentiu-falta-do-robo;;;entre elogio ao robô e sentimento: é carinho pelo robô
+sr;pode-contar-com-o-robo
+dd;agradecer-pela-paciencia
+dd;propor-um-brinde
+cu;mandar-um-abraco
+sr;robo-precisa-de-algo
+re;orgulho-do-robo
+og;licenca-para-interromper
+jr;pedir-paciencia;;;entre jeito de responder e sentimento: pede calma ao robô porque está com dificuldade
+og;foi-interrompido-por-alguem
+ne;falar-mais-baixo
+ne;falar-mais-alto
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;so-sim-ou-nao
+og;lembrar-depois
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;robo-se-cansa
+sr;do-que-o-robo-gosta
+sr;robo-tem-medo
+sr;por-que-o-robo-e-serio
+re;pedir-mais-simpatia;;;entre reclamação ao robô e jeito de responder: pede outro tom, mas é avaliação do robô
+sr;robo-sonha
+sr;robo-lembra-do-dono
+se;esta-distraido
+se;esta-emocionado
+se;esta-nostalgico
+se;orgulho-da-loja
+tr;ansioso-antes-de-publicar;pub;;entre trabalho e sentimento: a ansiedade é com a versão a publicar
+se;frustrado-com-tecnologia
+se;dor-de-cabeca;;;entre sentimento e momentos delicados: dor leve, não grave
+se;esta-com-fome;;;entre sentimento e dia a dia: estado do corpo dito de leve
+md;nao-esta-bem-de-saude
+dd;brincadeira-leve
+se;esta-entediado
+se;sobrecarregado
+se;saudade-da-familia
+se;esta-indeciso
+re;elogiar-o-robo
+re;elogiar-o-robo
+re;elogiar-o-robo
+re;reclamar-que-e-lento
+re;reclamar-que-avisa-demais
+re;reclamar-que-nao-explicou
+re;reclamar-que-falou-demais
+re;robo-esta-estranho
+re;brincar-de-trocar-o-robo;;;entre reclamação ao robô e dia a dia: é brincadeira, mas mexe com o robô
+sr;robo-ficou-chateado
+og;pedir-para-relaxar;;;entre ordem geral e jeito de responder: "relaxa" pede outro tom; nenhuma ficou melhor
+tr;o-que-a-conferencia-olha;app
+tr;por-que-nao-da-o-selo-por-pedido;pub
+tr;explicar-um-aviso;avisos;f
+jr;so-informar-sem-opinar
+tr;erro-pequeno-impede-publicar;pub
+sr;robo-desconfia-de-alguem;;;entre sobre o robô e trabalho: a desconfiança é parte do ofício de guarda do Argus
+tr;avisar-de-qualquer-mudanca;avisos
+tr;comparar-com-versao-anterior;app;f
+tr;olhar-uma-tela;app
+tr;dono-achou-um-problema;avisos
+tr;confiar-no-relato;app
+tr;passar-recado-a-colega;avisos;;entre trabalho e ordem geral: recado entre robôs, serviria a qualquer um
+sr;trabalho-com-os-colegas
+sr;informar-ou-decidir;;;entre sobre o robô e trabalho: o papel dele (só informa) explicado
+fl;decidir-pelo-dono

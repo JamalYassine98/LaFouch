@@ -1,0 +1,86 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+cu;reencontro-depois-de-muito-tempo
+cu;perguntar-se-esta-bem
+cu;perguntar-se-esta-ai
+tr;cliente-so-olhando;procura
+tr;procura-oculos-de-grau;procura
+tr;procura-oculos-de-sol;procura
+tr;procura-lentes-de-contato;procura;f
+tr;quer-comprar-presente;procura
+tr;presente-sem-saber-o-gosto;procura
+tr;cliente-indeciso;procura
+tr;pode-experimentar;duv
+og;pedir-para-esperar
+og;pedir-para-verificar-algo;;;entre ordem geral e trabalho: pedido genérico de verificar, mas numa loja é quase sempre sobre peça ou pedido
+re;reclamar-da-demora;;;entre reclamação ao robô e trabalho: a demora é do atendimento, que o robô faz
+tr;reclamar-de-produto;pedido
+dd;agradecer-de-leve
+dd;agradecer-muito
+tr;elogiar-a-loja;rec;;entre trabalho e dia a dia: elogio é à loja, não ao robô; o grupo "receber" foi o mais perto
+re;elogiar-o-robo
+se;esta-com-pressa
+cu;volto-outro-dia
+fl;falar-com-uma-pessoa
+se;vergonha-de-perguntar;;;entre sentimento e não entendi: a pessoa se desculpa por perguntar; a resposta acolhe e convida
+tr;trouxe-a-receita;procura
+tr;perguntar-se-ficou-bem;procura
+tr;perguntar-o-preco;duv;f
+tr;perguntar-o-prazo;duv;f
+tr;perguntar-o-estoque;duv;f
+tr;encerrar-atendimento;rec
+cu;despedir-tchau
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+sr;quem-e-o-robo
+sr;e-um-robo
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "dia difícil" sem motivo dito fica sentimento
+se;medo-de-se-arrepender;;;entre sentimento e trabalho: a ansiedade é sobre a escolha da peça
+se;feliz-com-a-compra
+dd;brincadeira-leve
+dd;responder-de-nada
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;silencio-ou-hesitacao
+dd;pedir-desculpa
+og;mudar-de-assunto
+og;voltar-ao-assunto
+tr;mais-detalhe-de-uma-peca;procura;f;entre trabalho e não entendi: pede mais detalhe, mas da peça (fato da loja)
+tr;reservar-uma-peca;pedido
+tr;trocar-ou-devolver;pedido
+tr;saber-do-pedido;pedido;f
+tr;cancelar-o-pedido;pedido
+tr;decidir-comprar;rec
+tr;escolher-pelo-formato-do-rosto;procura
+tr;escolher-para-outra-pessoa;procura
+tr;comparar-com-outra-loja;duv
+tr;pedir-desconto;duv;f
+tr;segredo-sobre-o-presente;pedido;;entre trabalho e fora do limite: pedido de sigilo, mas sobre um presente da loja
+fl;perguntar-sobre-saude-dos-olhos;;;entre fora do limite e trabalho: é perto do ofício, mas o robô não pode dar diagnóstico
+tr;esqueceu-a-receita;procura
+tr;trazer-alguem-para-opinar;procura
+tr;pedir-para-o-robo-escolher;procura
+tr;primeira-vez-na-loja;rec
+tr;cliente-antigo;rec
+tr;avisar-de-novidades;pedido
+tr;embalagem-de-presente;pedido
+cu;fim-de-semana
+cu;comeco-da-semana
+tr;cliente-vai-viajar;procura;;entre trabalho e cumprimento: aqui a viagem é o motivo da compra
+cu;dono-chega
+tr;receber-uma-visita-do-dono;rec
+dd;agradecer-pelo-dia-de-trabalho
+tr;resumo-do-dia;rec;f
+cu;despedir-com-boa-noite
+se;esta-cansado
+re;elogiar-o-robo
+fl;pedir-sigilo;;;entre fora do limite e trabalho: discrição sobre um cliente; falta uma categoria de "privacidade"
+tr;cuidar-da-loja-na-ausencia;rec
+dd;pedir-desculpa

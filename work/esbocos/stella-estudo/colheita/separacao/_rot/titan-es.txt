@@ -1,0 +1,83 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada;;;entre cumprimento e sentimento: "no puedo dormir" já traz um estado
+cu;reencontro-depois-de-muito-tempo
+cu;comeco-da-semana
+cu;fim-de-semana
+cu;perguntar-se-esta-bem
+cu;chamar-so-pelo-nome
+cu;perguntar-se-esta-ai
+cu;despedir-ate-ja
+cu;despedir-ate-amanha
+cu;despedir-com-boa-noite
+cu;vai-dormir
+cu;vai-viajar
+dd;agradecer-de-leve
+dd;agradecer-muito
+dd;agradecer-por-um-trabalho
+re;elogiar-o-robo
+re;reclamar-do-robo
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+og;pedir-um-momento
+og;perguntar-se-terminou
+og;confirmar-ordem
+og;cancelar-ordem
+og;avisar-ao-terminar
+fl;pedir-o-que-o-robo-nao-consegue
+ne;pedir-mais-detalhe
+sr;o-que-o-robo-faz
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+og;sim-solto
+og;nao-solto
+og;tanto-faz
+og;deixa-pra-la
+og;silencio-ou-hesitacao
+dd;responder-de-nada
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "hoy no estoy bien" sem motivo dito fica sentimento
+se;esta-preocupado
+se;esta-feliz
+se;esta-animado
+se;esta-com-pressa
+sr;quem-e-o-robo
+sr;como-o-robo-esta;;;entre sobre o robô e cumprimento: parte do cumprimento
+jr;ser-franco
+og;confiar-no-dono;;;entre ordem geral e trabalho: "déjeme a mí" tira a decisão do robô
+tr;vale-dar-desconto;preco;f
+tr;baixar-um-preco;preco;f
+tr;fazer-promocao;preco
+se;preocupado-com-dinheiro;;;entre sentimento e trabalho: a aflição é com as contas da loja
+tr;mes-foi-bom;contas;f
+tr;conselho-para-uma-compra;decis
+tr;gastar-por-impulso;contas
+tr;segurar-gastos;contas
+tr;cambio-ajuda;contas;f
+tr;comemorar-venda-boa;contas;;entre trabalho e sentimento: alegria sobre a venda
+tr;reclamar-de-custo;contas;f
+tr;revisar-uma-conta;contas;f
+tr;nao-mudar-nada-sem-o-dono;decis
+tr;dono-da-o-sim;decis
+tr;subir-um-preco;preco;f
+tr;preco-especial-para-amigo;preco
+tr;liquidacao;preco;f
+tr;criar-um-cupom;preco
+tr;opiniao-sobre-ideia-de-colega;decis
+tr;cuidar-do-ar-de-luxo;preco
+tr;investir-para-crescer;decis;f
+tr;pagar-uma-conta;contas;f
+tr;resumo-das-contas;contas;f
+tr;comprar-dolares;contas;f
+tr;cliente-pediu-desconto;preco;f
+tr;opiniao-sobre-preco-novo;preco;f
+tr;vendas-cairam;contas;f
+re;robo-pao-duro;;;entre reclamação/elogio e sobre o robô: o dono pergunta se ELE é pão-duro (avaliação de si)
+tr;previsao-de-vendas;contas;f
+tr;concorrente-baixou-o-preco;preco;f

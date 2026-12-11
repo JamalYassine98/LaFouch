@@ -1,0 +1,89 @@
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;vespera-de-feriado
+dd;dia-de-chuva
+da;aniversario-do-dono
+da;natal
+da;ano-novo
+dd;com-licenca
+dd;espirro
+re;elogiar-o-robo
+md;perda-de-alguem
+dd;bom-apetite
+dd;pedir-boa-sorte
+dd;dia-de-calor
+cu;sexta-feira
+jr;pedir-paciencia;;;entre jeito de responder e sentimento: pede calma ao robô
+og;interromper-o-robo
+og;voltar-ao-assunto
+ne;falar-mais-baixo
+ne;falar-mais-alto
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;resposta-curta
+jr;explicacao-mais-completa;;;entre jeito de responder e não entendi: pede mais detalhe na forma da resposta
+og;lembrar-depois
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;e-um-robo
+sr;do-que-o-robo-gosta
+se;esta-distraido
+se;esta-emocionado
+se;esta-nostalgico
+se;orgulho-da-loja
+se;esta-ansioso
+se;frustrado-com-tecnologia
+se;dor-de-cabeca
+se;esta-com-fome
+md;nao-esta-bem-de-saude;;;entre momentos delicados e sentimento: "peguei uma gripe" é leve
+dd;brincadeira-leve
+se;esta-entediado
+se;sobrecarregado
+re;elogiar-o-robo
+re;elogiar-o-robo
+re;reclamar-que-e-lento
+re;reclamar-que-falou-demais
+tr;ideia-repetida;ideias;;entre trabalho e reclamação ao robô: a queixa é sobre a ideia de marketing
+re;reclamar-que-e-formal-demais
+jr;menos-elogios-ao-dono;;;entre jeito de responder e reclamação ao robô: pede tirar a bajulação da resposta
+sr;testar-se-o-robo-e-esperto
+sr;trabalho-com-os-colegas
+sr;robo-se-cansa
+dd;agradecer-pela-paciencia
+fl;pedido-fora-do-oficio;;;entre fora do limite e trabalho: escrever é do ofício do Semp, mas a mensagem é pessoal
+og;vai-pensar-e-volta
+sr;pode-contar-com-o-robo
+re;comparar-com-colega;;;entre reclamação ao robô e sobre o robô: comparado com outro assistente
+tr;slogan-da-loja;ideias
+tr;ideia-para-dia-das-maes;camp;;entre trabalho e datas: a data é tema da campanha
+tr;ideia-para-dia-dos-namorados;camp;;entre trabalho e datas: a data é tema da campanha
+tr;campanha-de-natal;camp;;entre trabalho e datas: a data é tema da campanha
+tr;convite-para-evento;posts
+tr;ideia-para-a-vitrine;ideias
+tr;hashtags;posts
+tr;responder-comentario-negativo;posts
+tr;responder-comentario-elogioso;posts
+tr;parceria-com-influenciadora;camp
+tr;publico-jovem;ideias
+tr;publico-mais-velho;ideias
+tr;post-cuidar-dos-oculos;posts
+tr;post-exame-de-vista;posts
+tr;bio-do-perfil;posts
+tr;post-de-bastidores;posts
+tr;historia-da-loja;posts
+tr;depoimento-de-cliente;posts
+tr;cores-da-campanha;camp
+tr;evitar-cliche;posts
+tr;loja-parada;ideias;f;entre trabalho e sentimento: preocupação com o movimento da loja
+tr;ideia-de-sorteio;camp
+tr;aviso-de-horario-especial;posts;f
+tr;campanha-de-verao;camp
+tr;adaptar-ao-publico-paraguaio;ideias
+tr;onde-publicar;ideias
+tr;guardar-ideia-para-depois;ideias
+tr;agradecer-clientes-no-fim-do-ano;posts
+tr;post-oculos-infantis;posts
+tr;video-com-o-dono;ideias

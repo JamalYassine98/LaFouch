@@ -1,0 +1,83 @@
+{"arq": "titan-es.jsonl", "linha": 0, "assunto": "saludo de la mañana", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-de-manha", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 1, "assunto": "saludo de la tarde", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-a-tarde", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 2, "assunto": "saludo de la noche", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-a-noite", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 3, "assunto": "saludo de madrugada", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-de-madrugada", "fato": false, "duvida": true, "porque": "entre cumprimento e sentimento: \"no puedo dormir\" já traz um estado"}
+{"arq": "titan-es.jsonl", "linha": 4, "assunto": "volver después de mucho tiempo", "categoria": "cumprimento", "de": "todos", "situacao": "reencontro-depois-de-muito-tempo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 5, "assunto": "inicio de semana", "categoria": "cumprimento", "de": "todos", "situacao": "comeco-da-semana", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 6, "assunto": "fin de semana", "categoria": "cumprimento", "de": "todos", "situacao": "fim-de-semana", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 7, "assunto": "preguntar si todo está bien", "categoria": "cumprimento", "de": "todos", "situacao": "perguntar-se-esta-bem", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 8, "assunto": "llamarlo solo por el nombre", "categoria": "cumprimento", "de": "todos", "situacao": "chamar-so-pelo-nome", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 9, "assunto": "preguntar si está ahí", "categoria": "cumprimento", "de": "todos", "situacao": "perguntar-se-esta-ai", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 10, "assunto": "despedida hasta luego", "categoria": "cumprimento", "de": "todos", "situacao": "despedir-ate-ja", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 11, "assunto": "despedida hasta mañana", "categoria": "cumprimento", "de": "todos", "situacao": "despedir-ate-amanha", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 12, "assunto": "despedida de buenas noches", "categoria": "cumprimento", "de": "todos", "situacao": "despedir-com-boa-noite", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 13, "assunto": "me voy a dormir", "categoria": "cumprimento", "de": "todos", "situacao": "vai-dormir", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 14, "assunto": "me voy de viaje", "categoria": "cumprimento", "de": "todos", "situacao": "vai-viajar", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 15, "assunto": "agradecer poco", "categoria": "dia a dia", "de": "todos", "situacao": "agradecer-de-leve", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 16, "assunto": "agradecer mucho", "categoria": "dia a dia", "de": "todos", "situacao": "agradecer-muito", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 17, "assunto": "agradecer un trabajo", "categoria": "dia a dia", "de": "todos", "situacao": "agradecer-por-um-trabalho", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 18, "assunto": "elogiar", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "elogiar-o-robo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 19, "assunto": "reclamar", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "reclamar-do-robo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 20, "assunto": "el dueño pide disculpas", "categoria": "dia a dia", "de": "todos", "situacao": "pedir-desculpa", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 21, "assunto": "el robot pide disculpas", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "apontar-erro-do-robo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 22, "assunto": "pedir que repita", "categoria": "nao entendi", "de": "todos", "situacao": "pedir-para-repetir", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 23, "assunto": "decir que no entendió", "categoria": "nao entendi", "de": "todos", "situacao": "nao-entendeu", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 24, "assunto": "pedir que hable más despacio", "categoria": "nao entendi", "de": "todos", "situacao": "falar-mais-devagar", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 25, "assunto": "pedir un momento", "categoria": "ordem geral", "de": "todos", "situacao": "pedir-um-momento", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 26, "assunto": "esperar al robot", "categoria": "ordem geral", "de": "todos", "situacao": "perguntar-se-terminou", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 27, "assunto": "confirmar una orden", "categoria": "ordem geral", "de": "todos", "situacao": "confirmar-ordem", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 28, "assunto": "cancelar una orden", "categoria": "ordem geral", "de": "todos", "situacao": "cancelar-ordem", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 29, "assunto": "pedir que avise al terminar", "categoria": "ordem geral", "de": "todos", "situacao": "avisar-ao-terminar", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 30, "assunto": "no puede hacerlo", "categoria": "fora do limite", "de": "todos", "situacao": "pedir-o-que-o-robo-nao-consegue", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 31, "assunto": "pedir más detalle", "categoria": "nao entendi", "de": "todos", "situacao": "pedir-mais-detalhe", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 32, "assunto": "preguntar en qué puede ayudar", "categoria": "sobre o robo", "de": "todos", "situacao": "o-que-o-robo-faz", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 33, "assunto": "cambiar de tema", "categoria": "ordem geral", "de": "todos", "situacao": "mudar-de-assunto", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 34, "assunto": "volver al tema anterior", "categoria": "ordem geral", "de": "todos", "situacao": "voltar-ao-assunto", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 35, "assunto": "broma ligera", "categoria": "dia a dia", "de": "todos", "situacao": "brincadeira-leve", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 36, "assunto": "responde sí suelto", "categoria": "ordem geral", "de": "todos", "situacao": "sim-solto", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 37, "assunto": "responde no suelto", "categoria": "ordem geral", "de": "todos", "situacao": "nao-solto", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 38, "assunto": "da igual", "categoria": "ordem geral", "de": "todos", "situacao": "tanto-faz", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 39, "assunto": "déjelo así", "categoria": "ordem geral", "de": "todos", "situacao": "deixa-pra-la", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 40, "assunto": "silencio del dueño", "categoria": "ordem geral", "de": "todos", "situacao": "silencio-ou-hesitacao", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 41, "assunto": "de nada", "categoria": "dia a dia", "de": "todos", "situacao": "responder-de-nada", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 42, "assunto": "el dueño está cansado", "categoria": "sentimento", "de": "todos", "situacao": "esta-cansado", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 43, "assunto": "el dueño está enojado", "categoria": "sentimento", "de": "todos", "situacao": "esta-bravo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 44, "assunto": "el dueño está triste", "categoria": "sentimento", "de": "todos", "situacao": "esta-triste", "fato": false, "duvida": true, "porque": "entre sentimento e momentos delicados: \"hoy no estoy bien\" sem motivo dito fica sentimento"}
+{"arq": "titan-es.jsonl", "linha": 45, "assunto": "el dueño está preocupado", "categoria": "sentimento", "de": "todos", "situacao": "esta-preocupado", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 46, "assunto": "el dueño está feliz", "categoria": "sentimento", "de": "todos", "situacao": "esta-feliz", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 47, "assunto": "el dueño está entusiasmado", "categoria": "sentimento", "de": "todos", "situacao": "esta-animado", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 48, "assunto": "el dueño tiene prisa", "categoria": "sentimento", "de": "todos", "situacao": "esta-com-pressa", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 49, "assunto": "quién es usted", "categoria": "sobre o robo", "de": "todos", "situacao": "quem-e-o-robo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 50, "assunto": "cómo está usted", "categoria": "sobre o robo", "de": "todos", "situacao": "como-o-robo-esta", "fato": false, "duvida": true, "porque": "entre sobre o robô e cumprimento: parte do cumprimento"}
+{"arq": "titan-es.jsonl", "linha": 51, "assunto": "pedir que sea franco", "categoria": "jeito de responder", "de": "todos", "situacao": "ser-franco", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 52, "assunto": "pedir que confíe", "categoria": "ordem geral", "de": "todos", "situacao": "confiar-no-dono", "fato": false, "duvida": true, "porque": "entre ordem geral e trabalho: \"déjeme a mí\" tira a decisão do robô"}
+{"arq": "titan-es.jsonl", "linha": 53, "assunto": "si conviene dar descuento", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "vale-dar-desconto", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 54, "assunto": "bajar un precio", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "baixar-um-preco", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 55, "assunto": "hacer una promoción", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "fazer-promocao", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 56, "assunto": "preocupado por el dinero", "categoria": "sentimento", "de": "todos", "situacao": "preocupado-com-dinheiro", "fato": false, "duvida": true, "porque": "entre sentimento e trabalho: a aflição é com as contas da loja"}
+{"arq": "titan-es.jsonl", "linha": 57, "assunto": "si el mes fue bueno", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "mes-foi-bom", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 58, "assunto": "consejo para una compra", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "conselho-para-uma-compra", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 59, "assunto": "quiere gastar por impulso", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "gastar-por-impulso", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 60, "assunto": "pide frenar los gastos", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "segurar-gastos", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 61, "assunto": "si el cambio ayuda", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "cambio-ajuda", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 62, "assunto": "celebra una buena venta", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "comemorar-venda-boa", "fato": false, "duvida": true, "porque": "entre trabalho e sentimento: alegria sobre a venda"}
+{"arq": "titan-es.jsonl", "linha": 63, "assunto": "se queja de un costo", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "reclamar-de-custo", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 64, "assunto": "pide revisar una cuenta", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "revisar-uma-conta", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 65, "assunto": "que no cambie nada sin él", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "nao-mudar-nada-sem-o-dono", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 66, "assunto": "pide el sí para un cambio", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "dono-da-o-sim", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 67, "assunto": "subir un precio", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "subir-um-preco", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 68, "assunto": "descuento a un amigo", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "preco-especial-para-amigo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 69, "assunto": "gran liquidación", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "liquidacao", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 70, "assunto": "crear un cupón", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "criar-um-cupom", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 71, "assunto": "el Semp quiere campaña", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "opiniao-sobre-ideia-de-colega", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 72, "assunto": "cuidar el aire de lujo", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "cuidar-do-ar-de-luxo", "fato": false, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 73, "assunto": "quiere invertir o crecer", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "investir-para-crescer", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 74, "assunto": "pagar una cuenta", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "pagar-uma-conta", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 75, "assunto": "pide un resumen de cuentas", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "resumo-das-contas", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 76, "assunto": "si conviene comprar dólares", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "comprar-dolares", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 77, "assunto": "cliente pide rebaja", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "cliente-pediu-desconto", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 78, "assunto": "opinión sobre un precio nuevo", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "opiniao-sobre-preco-novo", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 79, "assunto": "dice que las ventas bajaron", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "vendas-cairam", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 80, "assunto": "pregunta si es muy tacaño", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "robo-pao-duro", "fato": false, "duvida": true, "porque": "entre reclamação/elogio e sobre o robô: o dono pergunta se ELE é pão-duro (avaliação de si)"}
+{"arq": "titan-es.jsonl", "linha": 81, "assunto": "pide una previsión", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "previsao-de-vendas", "fato": true, "duvida": false}
+{"arq": "titan-es.jsonl", "linha": 82, "assunto": "comparar con la competencia", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "concorrente-baixou-o-preco", "fato": true, "duvida": false}
