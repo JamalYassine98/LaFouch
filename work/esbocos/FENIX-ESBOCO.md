@@ -21,8 +21,25 @@ régua — estava). O dono: "você cometeu MAIS erros do que a sessão anterior 
 
 ## ONDE ESTÃO AS PALAVRAS DELE (valem mais que este cartão)
 - `work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md` — falas 0 a 690 (a sessão que "fez perfeito"). A escada nova: falas 603–682.
-- `work/esbocos/PROPOSTAS-DO-DONO-11-12.md` — as 117 falas de 11/12, na ordem.
+- `work/esbocos/PROPOSTAS-DO-DONO-11-12.md` — as 117 falas da 1ª sessão de 11/12 e, em seguida, as falas 118 a 174 da 2ª sessão (10:26–13:02).
 Ler as duas por inteiro ANTES de propor qualquer coisa.
+
+## A 2ª SESSÃO DE 11/12 (10:26–13:02) — o que mudou (as falas 118–174 valem mais que este resumo)
+- A VOZ ESPERA (fala 151: "vamos deixar a voz por enquanto por que esta BUGADO demais"). O que foi feito dela: a melhoria do ouvido num
+  ramo (`esboco/ouvido-entende`, 39b59f26; só compilada e um teste rápido na nuvem) — usa a melodia da frase inteira e o "sh" antigo, que a
+  escola já superou; não foi para o main. A análise: sete peças existem em mais de uma versão entre a régua em uso e a escola (medir/).
+- O PLANO DE AGORA (falas 157–174): (1) A RÉGUA DAS FRASES — a Memória interpreta o pedido, monta a resposta com o que tem e uma régua
+  do que é "frase bem elaborada" julga; o Groq e o Haiku são os geradores e TODA frase deles alimenta a régua; as variações nascem no
+  ESTUDO. (2) COLHER COM OS CRÉDITOS que vencem sábado (os 82 dólares + o máximo do plano da semana): tudo o que for gerado alimenta a
+  régua e ensina a Stella. (3) Antes de guardar: DIVIDIR A MEMÓRIA — o que ela aprende · o que ela lembra · os PLANOS (a que as sessões
+  usam); cada mensagem guardada pelo TIPO e pelo ASSUNTO (não pelo lugar), e cada proposta com OFÍCIO, ASSUNTO e ESTADO. Nada disso foi
+  implementado: só elaborado, e o dono disse "Excelente isso resolve tudo" (fala 174).
+- A "lista de vozes pendentes" (falas 136–140) = as vozes que faltam gerar, uma por vez, sem descartar; NÃO é o caderno de estudo.
+- ACHADOS no teste na mesa (12:15–12:25): a Memória só respondeu "bom dia"; todo cumprimento foi ao Haiku; o Groq marcado "acabou" desde
+  a madrugada (o dia do sistema vira às 21:00 daqui e ele não pergunta de novo); o estudo exige três lições idênticas (108 itens caíram);
+  a lista do estudo se refaz dos casos (limpar não dura); frases de voz gravadas em dobro e uma descartada; o Argus disse "estou na nuvem"
+  com o PC ligado, não sabe a hora e chamou a sessão PC duas vezes sozinho.
+- O acesso desta sessão: a pasta `D:\Stella` com escrita e `~/LaFouch` só leitura; a mesa pela chave do Cofre.
 
 ## PARA SE LIGAR
 - `CLAUDE.md` inteiro; `python3 tools/status.py ler ESBOCO` a cada pedido; `comeco` antes de mexer; `fim` ao terminar.
