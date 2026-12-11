@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | excluir o segundo ouvido (dono 11/12: um ouvido só, melhorar o original): sai a pasta ouvido/, o pedido ouve e o ouvir rápido | work/stella/ferramentas/voz/ouvido/entende.py, work/stella/ferramentas/voz/regua/sons.py, work/stella/ferramentas/voz/porta.py, work/stella/ferramentas/voz/lugares.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

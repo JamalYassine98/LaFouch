@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "excluir o segundo ouvido (dono 11/12: um ouvido só, melhorar o original): sai a pasta ouvido/, o pedido ouve e o ouvir rápido",
+ "arquivos": [
+  "work/stella/ferramentas/voz/ouvido/entende.py",
+  "work/stella/ferramentas/voz/regua/sons.py",
+  "work/stella/ferramentas/voz/porta.py",
+  "work/stella/ferramentas/voz/lugares.py"
+ ],
  "ultimas": [
   {
    "t": 1796992611.7619407,
@@ -44,15 +49,15 @@
    "r": "esboço do ouvido real: acrescentado o sentimento pela entonação — esperando o dono; nenhum código"
   }
  ],
- "leu": 1796992569.7187495,
+ "leu": 1796994577.9263124,
  "bateria": {
-  "C": 158080,
+  "C": 217160,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 62.3,
-  "passos": 23,
-  "renascer": false,
-  "em": 1796992611.7714257
+  "N": 19.2,
+  "passos": 70,
+  "renascer": true,
+  "em": 1796994579.1596239
  }
 }
