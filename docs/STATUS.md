@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | reestruturação 1a: a divisão (os ofícios, os olhos, 'todos') escrita uma vez em casa.py — com a autorização do dono (17:33) sobre a marcação da NUVEM no casa.py | work/stella/cerebro/estudo.py, work/stella/cerebro/aprende.py, work/stella/memoria/planos.py, work/stella/central/ponte_stella.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

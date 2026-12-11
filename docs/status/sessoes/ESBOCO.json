@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "reestruturação 1a: a divisão (os ofícios, os olhos, 'todos') escrita uma vez em casa.py — com a autorização do dono (17:33) sobre a marcação da NUVEM no casa.py",
+ "arquivos": [
+  "work/stella/cerebro/estudo.py",
+  "work/stella/cerebro/aprende.py",
+  "work/stella/memoria/planos.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797020833.6856353,
