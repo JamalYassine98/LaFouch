@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | guardar as falas do dono desta sessão (11/12, 10:26–13:02) no arquivo das falas e o que ficou decidido na lista viva | work/esbocos/PROPOSTAS-DO-DONO-11-12.md, docs/FALTA-APROVAR-15-11.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -328,6 +327,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 13:04 — ESBOCO: guardadas as falas do dono da 2ª sessão de 11/12 (118–174) e o plano novo no cartão e na lista viva; nada implementado
 - 11/12 11:07 — ESBOCO: teste rápido do ouvido que entende gente (ramo esboco/ouvido-entende): rodou aqui na nuvem, no processador, em 6 áudios pela porta da voz — funciona; achado: palavra de uma letra ('é') dá marca de sotaque falsa; não rodou no PC nem na placa
 - 11/12 10:57 — ESBOCO: o ouvido original também entende gente (regua/confere.py entende: idioma, palavras, sotaque, entonação, sentimento) — no ramo esboco/ouvido-entende (39b59f26), só compilado; nada rodou, espera as instruções do dono
 - 11/12 10:25 — ESBOCO: passagem pronta: cartão novo (work/esbocos/FENIX-ESBOCO.md), as falas de 11/12 (PROPOSTAS-DO-DONO-11-12.md); o ouvir na placa provado e NÃO ligado
@@ -337,7 +337,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 09:15 — ESBOCO: retoque: o ouvido de entender gente usa as peças da régua, sem modelo próprio; falta provar de novo no PC
 - 11/12 09:06 — ESBOCO: o segundo ouvido usa a regra única de quem foi chamado (central/quem.py); saiu a cópia de dentro dele
 - 11/12 08:55 — ESBOCO: o segundo ouvido existe como ferramenta da Stella (pedido 'ouve' na porta da voz); falta a prova no PC com um áudio de verdade e ligá-lo ao app
-- 11/12 08:43 — ESBOCO: fichas das matérias do ouvido escritas (A, B, C); a matéria A vai à 1ª sessão curta no PC, em Sonnet
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

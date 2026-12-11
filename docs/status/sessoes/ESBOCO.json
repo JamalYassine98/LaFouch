@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar as falas do dono desta sessão (11/12, 10:26–13:02) no arquivo das falas e o que ficou decidido na lista viva",
- "arquivos": [
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797005065.6928928,
+   "r": "guardadas as falas do dono da 2ª sessão de 11/12 (118–174) e o plano novo no cartão e na lista viva; nada implementado"
+  },
   {
    "t": 1796998072.0938547,
    "r": "teste rápido do ouvido que entende gente (ramo esboco/ouvido-entende): rodou aqui na nuvem, no processador, em 6 áudios pela porta da voz — funciona; achado: palavra de uma letra ('é') dá marca de sotaque falsa; não rodou no PC nem na placa"
@@ -41,10 +42,6 @@
   {
    "t": 1796990119.4758203,
    "r": "o segundo ouvido existe como ferramenta da Stella (pedido 'ouve' na porta da voz); falta a prova no PC com um áudio de verdade e ligá-lo ao app"
-  },
-  {
-   "t": 1796989392.671954,
-   "r": "fichas das matérias do ouvido escritas (A, B, C); a matéria A vai à 1ª sessão curta no PC, em Sonnet"
   }
  ],
  "leu": 1797004977.781241,
