@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 16:48:08",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.03,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.5,
+  "cinco_horas": 0.02,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 16:56:11",
+ "minutos": 7.8,
+ "resumo": "**Feito: 20 dos 30 arquivos etiquetados, 1.748 das 2.631 situações.** Todos os 20 estão commitados e enviados no ramo `pc/esboco/esboco-1211-164228`, em `work/esbocos/stella-estudo/colheita/separacao/`. Parei aqui para não passar dos 60 minutos.\n- **Prontos:** os 15 em português (argus, lulinet, laulinet, titan, semp, elia, os -2 e os -3) e 5 em espanhol (argus-es, lulinet-es, laulinet-es, titan-es, semp-es); elia-es também está pronto.\n- **Faltam 10:** argus-es-2/-3, lulinet-es-2/-3, laulinet-es-2/-3, titan-es-2/-3, semp-es-2/-3.\n- **Por categoria:** trabalho 493 · sentimento 223 · cumprimento 219 · ordem geral 183 · sobre o robô 136 · dia a dia 134 · reclamação e elogio 100 · não entendi 89 · jeito de responder 59 · fora do limite 52 · momentos delicados 27 · datas 33. Ficaram 235 com dúvida, 112 com fato e 751 chaves no `chaves.txt`.\n- **Prova:** a cada arquivo, uma conferência em python (uma linha por situação, na ordem, JSON válido, categoria da lista) — passou nos 20. Não rodei outras provas, porque o pedido não mandava.\n\n**O que o dono precisa decidir:**\n- **Grupos novos que criei:** \"o teste de leitura\" para a Laulinet, porque nenhum dos quatro servia. Para a Elia, \"leituras\", \"oracao\" e \"acompanhar\", já que o jeito dela ainda está aberto.\n- **Categorias que parecem faltar:** \"pedir conselho de vida\" e \"privacidade/sigilo\" (por exemplo \"isso fica entre nós\"). Não usei \"outra\": pus \"ordem geral\" e \"fora do limite\" com dúvida, e o porquê diz qual falta. \"Pedir a opinião do robô\" ficou em \"jeito de responder\", também com dúvida.\n\n**Para continuar:** a próxima sessão deve continuar deste ramo, onde estão as minhas etiquetas em `separacao/_rot/` (e o script `etq.py`). A cópia da colheita que usei em `separacao/_fonte/` não foi commitada: ela se tira de novo dos dois ramos da colheita.",
+ "voltas": 64,
+ "custo_usd": 3.1706094000000005
 }
