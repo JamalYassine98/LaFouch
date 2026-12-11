@@ -1,0 +1,15 @@
+{
+ "id": "pc-1211-114933",
+ "papel": "PC",
+ "quem": "PC",
+ "commit": "0ca7c8ca7d9c2556c3bc997d8c59de792ba5d48f",
+ "ramo": "pc/pc/pc-1211-114933",
+ "pedido_em": "2026-12-11 11:49:33",
+ "comeco": "2026-12-11 08:50:10",
+ "onde": "pc",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 41.18,
+ "gasto_hoje_usd": 0.0
+}
