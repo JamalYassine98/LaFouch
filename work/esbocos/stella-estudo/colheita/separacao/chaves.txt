@@ -947,3 +947,12 @@ tirar-peca-do-catalogo	trabalho
 comissao-para-vendedores	trabalho
 cobrar-o-estojo	trabalho
 gastar-com-decoracao	trabalho
+recuperar-clientes-sumidos	trabalho
+chamada-para-acao	trabalho
+nome-para-colecao	trabalho
+estetica-do-perfil	trabalho
+post-de-agradecimento	trabalho
+cartaz-para-a-loja	trabalho
+texto-do-cupom	trabalho
+dicas-de-foto	trabalho
+campanha-sem-orcamento	trabalho
