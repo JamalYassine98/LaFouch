@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1211-105815",
+ "papel": "ESBOCO",
+ "tarefa": "Tarefa única e pequena, sem mexer em código nem em git. Na caixa do plantão deste PC (a pasta central da Stella: D:\\Stella\\central no Windows, /mnt/d/Stella/central no Ubuntu), grave o arquivo pedidos/tira-falas-9-12.json com exatamente este conteúdo JSON: {\"id\": \"tira-falas-9-12\", \"setor\": \"voz\", \"tira\": {\"robo\": \"argus\", \"etiquetas\": [\"9af9953c5cbfa108b7138b69f1d66513e52b46a7\", \"d120684831a250e11b2a959b485ebe8d5291210e\"]}}  — é o pedido para o plantão tirar do banco de falas do Argus duas falas erradas (pedido do dono em 11/12; o plantão já sabe atender {setor: voz, tira} desde o commit b12c8faf9). Não rode provas, não altere mais nada. Responda em uma linha: o caminho completo do arquivo gravado, ou por que não conseguiu.",
+ "commit": "b12c8faf9c29ab77edb36c9af498e386996b0bdf",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 10:58:15",
+ "modelo": "haiku"
+}
