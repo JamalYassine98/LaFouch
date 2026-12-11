@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a 3ª parte da memória: os PLANOS (work/stella/memoria/planos + o índice passa a lê-los) — dono 11/12 13:05",
- "arquivos": [
-  "work/stella/memoria/indice.py",
-  "work/stella/memoria/planos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797005294.7315664,
+   "r": "a 3ª parte da memória da Stella feita: os PLANOS do dono (work/stella/memoria/planos.py + planos/argus.md, 31 planos de 11/12 com as palavras dele); o índice lê os planos (onde='planos'); conferido aqui (guardar, listar, buscar), não visto rodando no PC"
+  },
   {
    "t": 1797005065.6928928,
    "r": "guardadas as falas do dono da 2ª sessão de 11/12 (118–174) e o plano novo no cartão e na lista viva; nada implementado"
@@ -41,10 +42,6 @@
   {
    "t": 1796990782.3866649,
    "r": "o segundo ouvido usa a regra única de quem foi chamado (central/quem.py); saiu a cópia de dentro dele"
-  },
-  {
-   "t": 1796990119.4758203,
-   "r": "o segundo ouvido existe como ferramenta da Stella (pedido 'ouve' na porta da voz); falta a prova no PC com um áudio de verdade e ligá-lo ao app"
   }
  ],
  "leu": 1797005169.3813374,
