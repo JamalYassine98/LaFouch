@@ -1,0 +1,87 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada;;;entre cumprimento e sentimento: "não consigo dormir" já traz um estado
+cu;reencontro-depois-de-muito-tempo
+cu;comeco-da-semana
+cu;fim-de-semana
+cu;domingo-de-descanso
+cu;chamar-so-pelo-nome
+cu;perguntar-se-esta-ai
+cu;perguntar-se-esta-bem
+sr;quem-e-o-robo
+og;responder-que-esta-bem;;;entre ordem geral e cumprimento: resposta ao "tudo bem?" do robô
+cu;despedir-ate-ja
+cu;despedir-ate-amanha
+cu;vai-dormir
+cu;vai-viajar
+dd;agradecer-de-leve
+dd;agradecer-muito
+re;elogiar-o-robo
+re;reclamar-do-robo
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+og;pedir-um-momento
+og;voltar-depois-de-fazer-esperar
+og;sim-solto
+og;nao-solto
+og;tanto-faz
+og;deixa-pra-la
+og;silencio-ou-hesitacao
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+dd;responder-de-nada
+jr;so-escutar
+tr;pedir-a-leitura-do-dia;leituras
+tr;aceitar-a-leitura;leituras
+tr;recusar-a-leitura;leituras
+tr;ler-de-novo;leituras
+tr;conversar-sobre-a-leitura;leituras
+tr;momento-de-silencio;oracao
+tr;momento-de-oracao;oracao
+tr;orar-pelo-dono;oracao
+tr;orar-pela-familia;oracao
+se;esta-cansado
+se;esta-triste;;;entre sentimento e momentos delicados: "tô pra baixo" sem motivo dito fica sentimento
+se;esta-com-medo
+se;esta-agradecido
+se;esta-feliz
+se;esta-bravo
+tr;sem-fe-hoje;acompanhar;;entre trabalho e momentos delicados: crise de fé é delicada, mas é o ofício da Elia
+se;sente-culpa;;;entre sentimento e momentos delicados: culpa pode ser funda; sem motivo dito fica sentimento
+se;esta-com-saudade;;;entre sentimento e momentos delicados: saudade pode ser de alguém que partiu
+se;preocupado-com-a-familia
+se;preocupado-com-o-trabalho
+se;pedir-forca;;;entre sentimento e trabalho: na Elia, "me dá força" pode virar oração
+se;esta-ansioso
+md;solidao
+se;esta-desanimado;;;entre sentimento e momentos delicados: "sem vontade de nada" pode ser sinal grave
+se;dia-dificil
+se;contar-uma-conquista
+se;nao-consegue-dormir
+md;nao-esta-bem-de-saude
+md;perda-de-alguem
+og;decisao-dificil;;;outra: falta uma categoria "pedir conselho de vida" (ficou entre ordem geral e momentos delicados)
+md;brigou-com-alguem;;;entre momentos delicados e sentimento: briga feia é aperto, uma frase errada machuca
+tr;querer-perdoar;acompanhar;;entre trabalho e momentos delicados: perdão é tema do ofício da Elia
+md;desabafar
+og;pedir-conselho;;;outra: falta uma categoria "pedir conselho de vida"; ficou em ordem geral
+tr;alguem-escuta-as-oracoes;oracao
+sr;robo-tem-fe;;;entre sobre o robô e trabalho: pergunta sobre ela, mas a resposta é do ofício (fé)
+tr;palavra-de-esperanca;acompanhar
+tr;comecar-o-dia-com-gratidao;oracao
+tr;fechar-o-dia;oracao
+se;esta-com-pressa
+se;sobrecarregado
+se;orgulho-de-alguem
+da;aniversario-do-dono
+da;natal
+md;fique-comigo
+tr;respirar-junto;acompanhar
+tr;acabou-de-rezar;oracao
+tr;vai-a-igreja;oracao
+sr;o-que-o-robo-faz

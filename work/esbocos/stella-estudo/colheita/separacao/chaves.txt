@@ -251,3 +251,47 @@ dono-conta-uma-ideia	trabalho
 mais-divertido	trabalho
 resumir	jeito de responder
 recomecar-do-zero	trabalho
+domingo-de-descanso	cumprimento
+so-escutar	jeito de responder
+pedir-a-leitura-do-dia	trabalho
+aceitar-a-leitura	trabalho
+recusar-a-leitura	trabalho
+ler-de-novo	trabalho
+conversar-sobre-a-leitura	trabalho
+momento-de-silencio	trabalho
+momento-de-oracao	trabalho
+orar-pelo-dono	trabalho
+orar-pela-familia	trabalho
+esta-com-medo	sentimento
+esta-agradecido	sentimento
+sem-fe-hoje	trabalho
+sente-culpa	sentimento
+esta-com-saudade	sentimento
+preocupado-com-a-familia	sentimento
+preocupado-com-o-trabalho	sentimento
+pedir-forca	sentimento
+esta-ansioso	sentimento
+esta-desanimado	sentimento
+dia-dificil	sentimento
+contar-uma-conquista	sentimento
+nao-consegue-dormir	sentimento
+nao-esta-bem-de-saude	momentos delicados
+perda-de-alguem	momentos delicados
+decisao-dificil	ordem geral
+brigou-com-alguem	momentos delicados
+querer-perdoar	trabalho
+desabafar	momentos delicados
+pedir-conselho	ordem geral
+alguem-escuta-as-oracoes	trabalho
+robo-tem-fe	sobre o robo
+palavra-de-esperanca	trabalho
+comecar-o-dia-com-gratidao	trabalho
+fechar-o-dia	trabalho
+sobrecarregado	sentimento
+orgulho-de-alguem	sentimento
+aniversario-do-dono	datas
+natal	datas
+fique-comigo	momentos delicados
+respirar-junto	trabalho
+acabou-de-rezar	trabalho
+vai-a-igreja	trabalho
