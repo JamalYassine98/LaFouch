@@ -3,10 +3,14 @@
 # · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
 # (a escada que soma) · cotas.py (o Titan) · guarda.py (uma porta) · work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md (central, crachá, digital)
 # · work/esbocos/casa-stella/ESBOCO.md · work/esbocos/sessoes-potenciadas/ESBOCO.md · os LEIA de cada robô (só o Argus implementado).
+# ATUALIZADO 11/12/2026 (dono 17:16: "pegue a foto do circuito… e acrescente todo o fluxograma nele e atualize tudo"): a faixa O CAMINHO DE
+# UMA FRASE (as cinco ferramentas e os fios — work/esbocos/PROPOSTAS-DO-DONO-11-12.md, falas 205–217; stella-estudo/ESBOCO.md e
+# escada-inteligente/ESBOCO.md) e o que mudou desde 08/12: o modelo do PC fora do pensamento (escada.py, 11/12), a porta única dos
+# motores (escada.USO), a memória dos planos (memoria/planos.py), o olho RETRATOS no lugar de PLANTAS (docs/status/sessoes).
 #   python3 circuito_gera.py [--png]
 import os, sys, html
 AQUI = os.path.dirname(os.path.abspath(__file__))
-W, H = 1800, 1380
+W, H = 1800, 1920
 O = []
 def a(x): O.append(x)
 def esc(t): return html.escape(t)
@@ -43,7 +47,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">tudo é parte dela · os robôs e os olhos moram na nuvem e o PC os potencia · '
-  'o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer</text>')
+  'o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer · atualizado em 11/12/2026</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -79,8 +83,6 @@ trilha('M1021 792 V812', ROSA, seta=False)
 # a escada: o cérebro → o Groq e o Claude (de fora)
 trilha('M895 460 V400 H1140 V180 H1150', OURO); trilha('M1140 260 H1150', OURO); trilha('M1140 340 H1150', OURO, tracejado=True)
 via(1140, 260, OURO); via(1140, 340, OURO); rotulo(1010, 393, 'a escada', '#e9dcb5', 'middle')
-# o PC no cérebro (Ollama) → o cérebro
-trilha('M1372 515 H1012', OURO); rotulo(1250, 508, 'o PC pensa junto e enxerga', '#e9dcb5', 'middle', 11.5)
 # a batida do PC → a presença
 trilha('M1372 190 H1352 V445 H1012', VERDE); rotulo(1250, 438, 'a batida: PC presente', '#b9f3c6', 'middle', 11.5)
 # o plantão e a ponte ↔ a central (os pedidos)
@@ -104,7 +106,7 @@ chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
 chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
 
 chip(470, 152, 440, 90, CIANO, 'ARGUS', ('o segurança e o gerente dos olhos · o 6º robô', 'vê tudo e só informa · as regras dele, ninguém muda'), 22, fundo='url(#argus)')
-for i, n in enumerate(('ESBOÇO', 'APP', 'SITE', 'NUVEM', 'PC', 'PLANTAS', 'IDEIAS', 'AJUDANTE')):
+for i, n in enumerate(('ESBOÇO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE')):
     x = 300 + i * 100
     a(f'<rect x="{x}" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="{CIANO}" stroke-width="1.8"/>')
     a(f'<text x="{x + 47}" y="316" class="h" font-size="12.5" text-anchor="middle">{n}</text><text x="{x + 47}" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>')
@@ -114,8 +116,8 @@ a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" str
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
 chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'os pedidos (as ordens)', 'o crachá (stellaPasse)', 'a presença: PC · nuvem', 'a digital (5 min)'), 15, fundo='#0c0814')
-chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA porta (a busca)', 'as decisões do dono', 'os 10 conhecimentos', 'casos e lições por ÁREA', '(as áreas não se misturam)', 'os resumos do dia', 'cópia em cada máquina'), 15, fundo='#0c0814')
-chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a escada que soma', '(sem o Claude: o mais forte)', 'CONSULTA antes de responder', 'vários passos, conferidos', 'o roteador · a auditoria', 'o estudo sozinho'), 15, fundo='#0c0814')
+chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA porta (a busca)', 'lições e fichas por OFÍCIO', '(os ofícios não se misturam)', 'as conversas · as atas', 'os PLANOS do dono (11/12)', 'os 10 conhecimentos', 'a categoria: a fazer'), 15, fundo='#0c0814')
+chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a escada: UMA porta (11/12)', 'o Groq só na conversa', 'CONSULTA antes de responder', 'o estudo: só com o sim', 'a escola (hoje: a do ouvido)', 'o leitor da frase: a fazer'), 15, fundo='#0c0814')
 
 silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · CONVERSAM PELA CENTRAL')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
@@ -140,8 +142,8 @@ for i, l in enumerate(('PC presente (a batida da Stella) → os robôs e os olho
                        'mudar a loja (preço, cupom, publicar, dinheiro, apagar) só com o "sim" do dono pela DIGITAL')):
     a(f'<text x="316" y="{1162 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
 
-chip(1150, 150, 170, 62, OURO, 'GROQ', ('grátis · com o PC',), 14)
-chip(1150, 230, 170, 62, OURO, 'CLAUDE · PLANO', ('conta pessoal · o mês',), 13)
+chip(1150, 150, 170, 62, OURO, 'GROQ', ('grátis · só a conversa',), 14)
+chip(1150, 230, 170, 62, OURO, 'CLAUDE · PLANO', ('o estudo · o de dentro',), 13)
 chip(1150, 310, 170, 62, OURO, 'CLAUDE · RESERVA', ('conta da loja · emergência',), 12, tracejado=True)
 
 a('<rect x="1150" y="1060" width="180" height="180" rx="10" fill="#0a1016" stroke="#5c6b7d" stroke-width="2"/>')
@@ -154,16 +156,66 @@ for j, (n, t) in enumerate((('PEDIDO', 'o olho pede'), ('RAMO', 'o PC devolve'),
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 470, 390, 90, OURO, '⚙ O PC NO CÉREBRO (Ollama)', ('qwen3-vl: pensa junto com o Groq', 'e ENXERGA as telas · o degrau grátis de casa'), 14)
-chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'os estudos (a escola · o "estuda")', 'o modelo do PC (o cérebro)', 'a voz tem a vez · um de cada vez', '"Stella, para os estudos" = para'), 15, fundo='#0b1a10', pinos=True)
+chip(1372, 470, 390, 90, CINZA, '⚙ O MODELO DO PC (Ollama)', ('fora do pensamento e do estudo desde 11/12', 'só responde a quem o chama pelo nome'), 14, glow=False)
+chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'os estudos (a escola · o "estuda")', 'a voz tem a vez · um de cada vez', '"Stella, para os estudos" = para'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS – PC (Claude Code)', ('o plano do dono · sem janela, por pedido', 'uma pasta e um ramo só de cada olho', 'provas · Android · builds'), 14, fundo='url(#argus)', tracejado=True)
 
-a(f'<rect x="20" y="1286" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
-a('<text x="40" y="1310" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o olho pede ao PC pelo código · o PC puxa · devolve no ramo · o olho confere e junta no main · '
+# ---------- O CAMINHO DE UMA FRASE · as cinco ferramentas e os fios (dono 11/12, falas 205–217) ----------
+regiao(20, 1280, W - 40, 520, 'O CAMINHO DE UMA FRASE · AS CINCO FERRAMENTAS E OS FIOS (11/12)')
+FA, FB, FC, FD = 1336, 1446, 1556, 1666   # as quatro linhas da faixa; cada chip 190 × 64
+CW, CH = 190, 64
+def cx(c): return 300 + c * 240           # a coluna c (0–5)
+# as trilhas (embaixo dos chips): tracejada = passa pelo leitor, que ainda não existe
+trilha(f'M{cx(0) + CW} {FA + 32} H{cx(1)}', VERDE)                                  # a fala → o ouvido
+trilha(f'M{cx(1) + 95} {FA + CH} V{FB}', OURO, tracejado=True)                       # o ouvido → o leitor
+trilha(f'M{cx(0) + CW} {FB + 32} H{cx(1)}', OURO, tracejado=True)                    # o texto → o leitor
+trilha(f'M{cx(1) + CW} {FB + 32} H{cx(2)}', OURO, tracejado=True)                    # o leitor → a memória
+trilha(f'M{cx(2) + CW} {FB + 32} H{cx(3)}', ROXO)                                    # a memória não sabe → a escada
+trilha(f'M{cx(3) + CW} {FB + 32} H{cx(4)}', OURO)                                    # a escada → o motor
+trilha(f'M{cx(4) + 95} {FB} V{FA + CH}', OURO)                                       # o motor → a resposta
+trilha(f'M{cx(2) + 95} {FB} V{FA + 32} H{cx(4)}', ROXO)                              # a memória sabe → a resposta (sem motor)
+rotulo(cx(3) + 95, FA + 24, 'sabe: responde sem motor', '#e2c3ff', 'middle', 11.5)
+trilha(f'M{cx(4) + CW} {FA + 32} H{cx(5)}', VERDE)                                   # a resposta → a voz
+trilha(f'M{cx(4) + CW} {FB + 32} H{cx(5)}', CIANO)                                   # a ordem → as mãos
+trilha(f'M{cx(1) + 60} {FB + CH} V{FC + 32} H{cx(0) + CW}', CINZA, tracejado=True)   # o leitor → para aqui (spam)
+trilha(f'M{cx(2) + 95} {FB + CH} V{FC}', OURO)                                       # a memória consulta os dados da loja
+trilha(f'M{cx(3) + 95} {FB + CH} V{FC}', CINZA, tracejado=True)                      # a escada sem motor
+trilha(f'M{cx(0) + CW} {FD + 32} H{cx(1)}', OURO)                                    # o dono julga → a escola
+trilha(f'M{cx(2)} {FD + 32} H{cx(1) + CW}', ROXO, tracejado=True)                    # as colhidas → a escola
+trilha(f'M{cx(4) + 95} {FB + CH} V{FD + 32} H{cx(2) + CW}', ROXO)                    # o que o motor respondeu vira caso
+trilha(f'M{cx(1) + 130} {FD} V{FB + CH}', ROXO, tracejado=True)                      # a escola ensina o leitor
+trilha(f'M{cx(1) + 95} {FD + CH} V{FD + CH + 18} H{cx(0) - 26} V{FA - 16} H{cx(1) + 95} V{FA}', ROXO)   # a escola ensina o ouvido (existe)
+chip(cx(0), FA, CW, CH, CINZA, 'A FALA (o som)', ('pelo microfone',), 13, glow=False)
+chip(cx(1), FA, CW, CH, VERDE, '1 · O OUVIDO', ('o som vira texto e sentimento',), 13)
+chip(cx(0), FB, CW, CH, CINZA, 'O TEXTO DIGITADO', ('o chat único',), 13, glow=False)
+chip(cx(1), FB, CW, CH, OURO, '2 · O LEITOR DA FRASE', ('faz a FICHA · a fazer',), 13, tracejado=True)
+chip(cx(2), FB, CW, CH, ROXO, '3 · A MEMÓRIA', ('tem resposta pronta?',), 13)
+chip(cx(3), FB, CW, CH, OURO, '4 · A ESCADA', ('o motor está aberto?',), 13)
+chip(cx(4), FB, CW, CH, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=False)
+chip(cx(5), FB, CW, CH, CIANO, 'AS MÃOS DO ROBÔ', ('quando a ordem é FAZER',), 13)
+chip(cx(4), FA, CW, CH, CINZA, 'A RESPOSTA', ('com a ficha dela',), 13, glow=False)
+chip(cx(5), FA, CW, CH, VERDE, 'A VOZ', ('no tom da ficha · pausada',), 13)
+chip(cx(0), FC, CW, CH, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · pausa · a fazer',), 13, tracejado=True)
+chip(cx(2), FC, CW, CH, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
+chip(cx(3), FC, CW, CH, CINZA, 'SEM MOTOR', ('volta à memória · a fazer',), 13, tracejado=True)
+chip(cx(0), FD, CW, CH, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
+chip(cx(1), FD, CW, CH, ROXO, '5 · A ESCOLA', ('gabarito · dúvida · o dono',), 13)
+chip(cx(2), FD, CW, CH, ROXO, 'CASOS E FRASES COLHIDAS', ('2.631 situações · não julgadas',), 12)
+a('<rect x="40" y="1318" width="216" height="462" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
+silk(54, 1340, 'O FIO É A FICHA')
+for i, l in enumerate(('o leitor lê a frase UMA vez', 'e faz a ficha: a categoria,', 'a situação, para quem,', 'o sentimento, o motor que', 'serve e a certeza.', '', 'TRÊS REGRAS', 'só o leitor lê a frase', 'só a escada chama motor', 'só a memória guarda', '', 'TRÊS COISAS (o dono)', '1 estruturar, sem ponta solta', '2 testar o propósito', '3 a escola', '', 'HOJE: a frase vai direto à', 'memória; o leitor é a peça', 'que falta. A voz está pausada.')):
+    a(f'<text x="54" y="{1364 + i * 21}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
+silk(cx(4) + 126, FC + 14, 'POUCAS FERRAMENTAS, MUITO ÚTEIS')
+for i, l in enumerate(('o leitor serve à memória, à escada, à barreira de spam,', 'à voz e a separar plano, ordem e pergunta', 'a escola ensina o ouvido e o leitor e, pelo leitor,',
+                       'a escolha do motor', 'o que os motores respondem na conversa já é estudo')):
+    a(f'<text x="{cx(4) + 126}" y="{FC + 38 + i * 20}" class="t" font-size="12.5">{esc(l)}</text>')
+
+a(f'<rect x="20" y="1826" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
+a('<text x="40" y="1850" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o olho pede ao PC pelo código · o PC puxa · devolve no ramo · o olho confere e junta no main · '
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
-a('<text x="40" y="1330" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
+a('<text x="40" y="1870" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="1350" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, central/lugar.py, ponte_stella.py, cerebro/escada.py, casa-stella, sessoes-potenciadas</text>')
+a('<text x="40" y="1890" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, central/lugar.py, ponte_stella.py, cerebro/escada.py, casa-stella, sessoes-potenciadas, PROPOSTAS-DO-DONO-11-12 (falas 205–217)</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>

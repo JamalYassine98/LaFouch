@@ -83,6 +83,8 @@
 - [elaborada] decisão (11/12/2026 17:03 · sessão ESBOCO, no app do Claude · toca: todos) “então melhor deixar separado o leitor da escada?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 215
 - [vale] correção (11/12/2026 17:04 · sessão ESBOCO, no app do Claude · toca: todos) “sabe por que o ouvido escreve errado? pq não terminou a escola” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 216
 - [vale] princípio (11/12/2026 17:05 · sessão ESBOCO, no app do Claude · toca: todos) “no final de tudo, todas essas ferramentas se resolvem com tres coisas simples: / 1.ser devidamente estruturado em vez de ficar ponta solta / 2.testar o funcionamento da ferramenta para ver se cumpre com o seu proposito / 3.escola” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 217
+- [esboço] proposta (11/12/2026 17:10 · sessão ESBOCO, no app do Claude · toca: todos) “entendo, agora precisamos planejar a organização da estrutura E como as ferramentas podem reaproveitar entre elas, E TAMBÉM casos como usar duas ferramentas uma atrás da outra, ou seja, como fica a estrutura no final e os fios que conectam elas.” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 219
+- [esboço] proposta (11/12/2026 17:16 · sessão ESBOCO, no app do Claude · toca: todos) “agora eu proponho o seguinte pegue a foto do circuito que temos de como é a stella e acrescente todo o fluxograma nele e atualize tudo” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 222
 
 ## o spam no atendimento
 - [elaborada] proposta (11/12/2026 16:55 · sessão ESBOCO, no app do Claude · toca: todos) “precisamos analizar mais um detalhe: o que acontece se eu ficar "spamando" no atendimento da Luna jldksajkldasjlkdjklasjlkdsa” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 210

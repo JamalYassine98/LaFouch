@@ -807,3 +807,18 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > 1.ser devidamente estruturado em vez de ficar ponta solta
 > 2.testar o funcionamento da ferramenta para ver se cumpre com o seu proposito
 > 3.escola
+
+218 · 17:08 · Contexto: a sessão tinha posto as três coisas como conferência de cada ferramenta.
+> ultima duvida: a escada inteligente ja esta terminado ou ainda não foi feita? ( a melhoria onde ele decide automaticamente o motor antes mesmo de colocar no motor? )
+
+219 · 17:10 · Contexto: a sessão respondeu que não (só a parte 1 está feita; decidir antes é a parte 2, que agora depende do leitor).
+> entendo, agora precisamos planejar a organização da estrutura E como as ferramentas podem reaproveitar entre elas, E TAMBÉM casos como usar duas ferramentas uma atrás da outra, ou seja, como fica a estrutura no final e os fios que conectam elas.
+
+220 · 17:11 · Contexto: a sessão desenhou o caminho de uma conversa (ouvido → leitor → memória → escada → resposta → voz; a escola ensina) e as três regras dos fios (só o leitor lê a frase · só a escada chama motor · só a memória guarda).
+> gostei, e esse fluxograma você considerou tudo?
+
+221 · 17:12 · Contexto: a sessão listou onze coisas que o desenho não mostrava (as saídas, os fios de volta, os dados da loja, as mãos do robô, quem fala, os seis robôs, o banco de áudio) e propôs três desenhos.
+> proponho considerar o fluxograma inteiro primeiro, assim temos uma visão clara
+
+222 · 17:16 · Contexto: a sessão pôs o fluxograma inteiro num quadro.
+> agora eu proponho o seguinte pegue a foto do circuito que temos de como é a stella e acrescente todo o fluxograma nele e atualize tudo
