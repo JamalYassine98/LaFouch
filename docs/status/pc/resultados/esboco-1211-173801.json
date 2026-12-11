@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 17:38:56",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.03,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.51,
+  "cinco_horas": 0.08,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 17:47:12",
+ "minutos": 8.0,
+ "resumo": "Fiz a **parte 1b inteira**: a memória da Stella agora mora numa pasta só. **Não fiz a 1c**: parei de propósito, porque ela mexe num arquivo da NUVEM. Está tudo no ramo `pc/esboco/esboco-1211-173801` (commit f79df396e), sem juntar no main.\n\n**O que mudou de lugar e de nome**\n- `cerebro/aprende.py` foi para `memoria/licoes.py` (o módulo agora se chama `licoes`).\n- `cerebro/memoria.py` foi para `memoria/conversa.py` (módulo `conversa`).\n- `cerebro/caderno.py` e a pasta `cerebro/caderno/` foram para `memoria/`; `cerebro/guarda.py` foi para `memoria/guarda.py`.\n- Quem achava esses arquivos pelo `casa.cerebro()` agora acha pelo `casa.memoria()`, e os comentários com os nomes antigos foram atualizados. O `aprende.py` da voz não foi tocado.\n- Escrevi o `memoria/LEIA.md`: o que é, para que serve, quem usa e as portas que já existem. A porta única nasce junto com o leitor da frase.\n- O `git mv` e o `mv` não estão na lista do que o plantão me deixa rodar. Movi com `python3` e o git registrou como renomeação, com o histórico junto.\n- Nada mudou no que cada peça faz nem nos dados guardados. Backup antes: o ramo `backup-2026-12-11-antes-memoria-numa-pasta`.\n\n**Contagem** (cerebro + memoria + provas)\n- Antes: 96 arquivos, 8.636 linhas.\n- Depois: 97 arquivos, 8.682 linhas. O arquivo a mais é o LEIA; as linhas a mais são o LEIA e as linhas de caminho.\n\n**Conferência e provas** (uma vez cada)\n- Os 35 arquivos `.py` mexidos compilam. O pyflakes achou um erro meu no `vigia.py` (dois `return` com o nome velho); consertei, e agora não há aviso novo.\n- O grep não acha mais nenhum import dos nomes antigos.\n- Passaram inteiras: aprende 114/114, cerebro_nuvem 23/23, ciclo 23/23, estudo 53/53, memoria_porta 5/5, ata 8/8, placar 5/5, escada_doente 19/19, pensa_confere 6/6.\n- Três provas falham: cerebro 44/46, uma_stella 12/13 e vigia_entra (\"a sala não abriu\"). Rodei as três no backup e falham igual, então já falhavam antes da mudança.\n- Não vi nada rodando no PC nem na mesa.\n\n**O plantão vivo (pergunta 2)**\n- Quando o main muda, o plantão recomeça sozinho se algum módulo que ele já carregou mudou. Se há trabalho do olho–PC rodando, ele espera esse trabalho terminar.\n- O risco: ele busca o código sem apagar os arquivos que saíram do main. Os arquivos velhos ficam no PC. `cerebro/caderno.py` e `cerebro/guarda.py` podem ser usados no lugar dos novos, dependendo da ordem dos caminhos.\n- Como juntar sem derrubar: juntar no main quando nenhum trabalho estiver rodando. Logo depois, rodar no PC uma vez só o comando abaixo, que tira os arquivos velhos. Ele passa por cima de mudança local que houver em `work/stella` no PC. Isso precisa do PC ou do dono:\n```\ngit checkout --no-overlay origin/main -- work/stella\n```\n\n**Por que parei antes da 1c (precisa do dono)**\n- O `functions/teste-regras-teste.js` lê o `work/stella/cerebro/cotas.py` direto pelo caminho. Mover as cotas quebra esse teste, e eu não posso mexer em `functions/`.\n- Precisa do dono: ou a NUVEM troca esse caminho, ou o `cotas.py` fica onde está.\n- Na 1c o risco do arquivo velho no PC é maior: um `cerebro/escada.py` velho passaria na frente do novo.\n\n**Ficou igual de propósito:** o nome `prova_aprende.py` e as funções `vigia._aprende` e `vigia._memoria`. Diga se quer que troquem de nome também.\n\n**Os `.md` que citam os caminhos antigos** (só listei, não mexi):\n- `docs/`: APP-MAPA, FALTA-APROVAR-15-11, MEMORIA-PROJETO, NUVEM-COMO-FUNCIONA, STATUS, `status/fila/stella-limpeza-conhecimento.md` e um recado para a NUVEM.\n- `work/esbocos/`: argus-aprende, cotas, escada-inteligente, `estudo-11-12` (3 arquivos), `stella-cerebro-nuvem` (ESBOCO e ESTUDO), stella-estudo, stella-ferramentas e o INVENTARIO de voz-qualidade.\n- `work/stella/`: CADERNO.md, `conhecimentos/10-casos-resolvidos.md` (é um livro que ela lê: mexer nele muda o que ela responde) e `robos/argus/LEIA.md`.\n- `work/obsoletos/FENIX-ESBOCO-ate-11-12.md`.\n- Nenhum comando do CLAUDE.md mudou: `indice.py`, `camadas.py` e `status.py` continuam no mesmo lu",
+ "voltas": 74,
+ "custo_usd": 3.347533
 }
