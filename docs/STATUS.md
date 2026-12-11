@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: a reestruturação das ferramentas da Stella (etapa 1: o padrão, o que se junta, o que não muda) — dono 17:24 | work/esbocos/stella-ferramentas/ESBOCO.md, work/esbocos/PROPOSTAS-DO-DONO-11-12.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
