@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "fênix: renascer numa conversa nova (dono 21:21 'concordo em renascer')",
+ "arquivos": [
+  "work/esbocos/FENIX-ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796948396.6999028,
@@ -44,7 +46,7 @@
    "r": "placa do PC medida: 8 GB; voz quente + programas = 4,2 GB; com o Qwen (5,4 GB na placa) sobra 0,1 GB — não cabem juntos; falta a vez da placa"
   }
  ],
- "leu": 1796948350.3772836,
+ "leu": 1796948489.617818,
  "bateria": {
   "C": 381637,
   "B": 95305,
