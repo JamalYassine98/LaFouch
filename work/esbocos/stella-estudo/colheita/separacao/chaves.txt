@@ -586,3 +586,123 @@ passar-a-senha	fora do limite
 conferir-mais-tarde	trabalho
 o-que-o-robo-faz-parado	sobre o robo
 robo-aprende-com-erros	sobre o robo
+chegar-atrasado	cumprimento
+vai-ao-medico	cumprimento
+vai-a-festa	cumprimento
+robo-sente-saudade	sobre o robo
+robo-aprende	sobre o robo
+sonhou-com-o-robo	dia a dia
+so-interrogacao	nao entendi
+e-agora	ordem geral
+esquecer-um-assunto	ordem geral
+voltar-ao-portugues	jeito de responder
+nao-chamar-de-senhor	jeito de responder
+pedir-uma-piada	dia a dia
+nao-entendeu-a-piada	reclamacao e elogio ao robo
+agradecer-pela-companhia	dia a dia
+culpa-por-ter-gastado	trabalho
+medo-do-futuro	sentimento
+confuso-com-os-numeros	trabalho
+desconfiado-de-todos	sentimento
+sem-dormir-pelas-contas	trabalho
+vergonha-de-um-erro	sentimento
+novo-meio-de-pagamento	trabalho
+cobrar-sinal	trabalho
+cliente-quer-dinheiro-de-volta	trabalho
+cliente-quer-trocar-a-peca	trabalho
+programa-de-fidelidade	trabalho
+desconto-de-aniversario	trabalho
+ponto-de-equilibrio	trabalho
+custos-fixos	trabalho
+cortar-despesa	trabalho
+renegociar-aluguel	trabalho
+seguro-da-loja	trabalho
+vender-pela-internet	trabalho
+comprar-equipamento	trabalho
+alugar-ou-comprar	trabalho
+trocar-de-banco	trabalho
+faltou-dinheiro-no-caixa	trabalho
+sobrou-dinheiro-no-caixa	trabalho
+cliente-pagou-a-mais	trabalho
+furto-na-loja	trabalho
+peca-quebrada-na-loja	trabalho
+consignacao	trabalho
+fornecedor-atrasou	trabalho
+fornecedor-quer-adiantado	trabalho
+orcamento-do-mes	trabalho
+planejar-o-ano	trabalho
+meta-de-vendas	trabalho
+loja-da-lucro	trabalho
+usar-a-reserva	trabalho
+carro-para-a-loja	trabalho
+doar-para-caridade	trabalho
+proposta-de-sociedade	trabalho
+querem-comprar-a-loja	trabalho
+parente-pede-emprestimo	fora do limite
+funcionario-pede-adiantamento	trabalho
+funcionario-pede-aumento	trabalho
+concorrente-baixou-o-preco	trabalho
+cliente-achou-mais-barato	trabalho
+domingo-a-noite	cumprimento
+voltar-de-compromisso-chato	sentimento
+noticia-boa-na-familia	sentimento
+aniversario-de-casamento	datas
+mudou-de-casa	dia a dia
+chamar-no-dia-de-folga	cumprimento
+atender-o-telefone	ordem geral
+reuniao-boa	sentimento
+entendeu-a-piada	dia a dia
+nao-inventar	jeito de responder
+palavra-dificil	nao entendi
+humor-do-robo	sobre o robo
+nao-interromper	ordem geral
+por-que-da-sugestao	nao entendi
+mudar-de-ideia-depois	ordem geral
+robo-faz-uma-pergunta	ordem geral
+estou-incomodando	ordem geral
+mensagem-sem-sentido	nao entendi
+robo-tem-opiniao	sobre o robo
+robo-queria-ser-humano	sobre o robo
+como-o-robo-se-imagina	sobre o robo
+inseguro-consigo	sentimento
+raiva-de-si-mesmo	sentimento
+esta-curioso	sentimento
+surpresa-boa	sentimento
+robo-e-da-familia	reclamacao e elogio ao robo
+gosta-de-conversar-com-o-robo	reclamacao e elogio ao robo
+ideia-cara-demais	trabalho
+post-sem-curtidas	trabalho
+elogiar-a-equipe	reclamacao e elogio ao robo
+ensinar-marketing	trabalho
+contratar-alguem-de-marketing	trabalho
+sem-vontade-de-trabalhar	sentimento
+no-lugar-do-dono	ordem geral
+campanha-de-inverno	trabalho
+cartao-de-agradecimento	trabalho
+aniversario-de-clientes	trabalho
+post-de-segunda-feira	trabalho
+post-classico-e-moderno	trabalho
+post-formato-de-rosto	trabalho
+post-antes-e-depois	trabalho
+cliente-famoso-comprou	trabalho
+foto-de-cliente-sem-autorizacao	fora do limite
+frase-para-a-porta	trabalho
+anuncio-pago	trabalho
+musica-do-video	trabalho
+live	trabalho
+ideia-para-dia-do-amigo	trabalho
+desculpas-publicas-da-loja	trabalho
+calendario-de-posts	trabalho
+por-que-um-post-deu-certo	trabalho
+imitar-outra-marca	trabalho
+mensagem-de-boas-vindas	trabalho
+parceria-com-loja-vizinha	trabalho
+foto-da-equipe	trabalho
+post-atendimento-personalizado	trabalho
+menos-texto-mais-imagem	trabalho
+preco-nos-comentarios	trabalho
+copiar-o-concorrente	trabalho
+post-polemico	trabalho
+opiniao-politica-no-perfil	fora do limite
+trazer-ideias-sem-pedir	trabalho
+apagar-post-antigo	trabalho
