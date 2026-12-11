@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "melhoria do ouvido original: a régua também entende gente (idioma, sotaque, entonação, sentimento) — num ramo, sem rodar nem testar",
- "arquivos": [
-  "work/stella/ferramentas/voz/regua/confere.py",
-  "work/stella/ferramentas/voz/regua/sons.py",
-  "work/stella/ferramentas/voz/verdade/sotaque.py",
-  "work/stella/ferramentas/voz/porta.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796997427.4257352,
+   "r": "o ouvido original também entende gente (regua/confere.py entende: idioma, palavras, sotaque, entonação, sentimento) — no ramo esboco/ouvido-entende (39b59f26), só compilado; nada rodou, espera as instruções do dono"
+  },
   {
    "t": 1796995507.20782,
    "r": "passagem pronta: cartão novo (work/esbocos/FENIX-ESBOCO.md), as falas de 11/12 (PROPOSTAS-DO-DONO-11-12.md); o ouvir na placa provado e NÃO ligado"
@@ -43,10 +42,6 @@
   {
    "t": 1796988192.1731522,
    "r": "a língua da fala vem do motor que escreveu a resposta (reserva: a contagem de palavras) e o ouvido confere a língua da fala gerada; enviado para o dono testar no app"
-  },
-  {
-   "t": 1796987442.529075,
-   "r": "medida de precaução do ouvido pronta para rodar na placa do PC (as falas geradas do Argus); falta o pedido 'estuda' e ler o resultado"
   }
  ],
  "leu": 1796997345.5265977,
