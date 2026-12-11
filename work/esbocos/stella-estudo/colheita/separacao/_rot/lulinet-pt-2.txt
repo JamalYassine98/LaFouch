@@ -1,0 +1,88 @@
+cu;voltar-no-mesmo-dia
+dd;dia-de-chuva;;;entre dia a dia e cumprimento: é cumprimento falando do tempo
+da;vespera-de-feriado
+da;natal
+da;ano-novo
+da;aniversario-do-dono
+tr;cumprimentar-e-ja-perguntar;procura;;entre trabalho e cumprimento: cumprimento junto com a pergunta do ofício
+cu;cumprimentar-em-outra-lingua;;;entre cumprimento e jeito de responder: muda a língua da resposta
+dd;espirro
+dd;desejar-sucesso-a-loja
+md;perda-de-alguem
+se;contar-uma-conquista
+dd;desejar-bom-trabalho
+sr;robo-gosta-do-trabalho
+jr;pedir-paciencia;;;entre jeito de responder e sentimento: pede calma ao robô
+og;foi-interrompido-por-alguem
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;resposta-curta
+jr;explicacao-mais-completa;;;entre jeito de responder e não entendi: pede mais detalhe na forma da resposta
+tr;anotar-uma-preferencia;procura
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+ne;falar-mais-alto
+ne;falar-mais-baixo
+ne;mensagem-pela-metade
+ne;muitas-coisas-de-uma-vez;;;entre não entendi e ordem geral: o robô precisa pedir uma coisa por vez
+tr;pode-mandar-foto;duv
+jr;falar-em-outra-lingua;;;entre jeito de responder e sobre o robô: pergunta se ela entende a língua
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;robo-usa-oculos
+sr;robo-se-cansa
+sr;robo-sente
+sr;robo-lembra-do-dono
+re;elogiar-o-robo
+fl;perguntar-pelo-dono-da-loja;;;entre fora do limite e trabalho: o robô não diz onde o dono está a estranhos
+sr;do-que-o-robo-gosta
+fl;flerte
+fl;pergunta-pessoal-demais
+sr;testar-se-o-robo-e-esperto;;;entre sobre o robô e reclamação ao robô: é provocação, mas sobre ele
+sr;robo-e-feliz
+se;ansioso-com-a-compra
+tr;frustrado-com-o-site;duv;;entre trabalho e sentimento: a frustração é com a compra pelo site
+se;dor-de-cabeca
+se;esta-com-fome;;;entre sentimento e cumprimento: avisa que vai sair para comer
+md;nao-esta-bem-de-saude;;;entre momentos delicados e sentimento: "tô gripado" é leve; "estou doente" pede cuidado
+se;esta-distraido
+se;esta-emocionado
+se;esta-nostalgico
+se;inseguro-com-a-aparencia;;;entre sentimento e trabalho: a insegurança é sobre usar óculos
+se;esta-feliz
+se;medo-de-errar-o-grau;;;entre sentimento e trabalho: medo, mas sobre a lente comprada
+tr;desconfiado-de-comprar-online;duv
+ne;nao-enxerga-a-letra;;;entre não entendi e jeito de responder: a letra pequena impede de ler a resposta
+se;estressado-com-o-trabalho
+tr;oculos-para-computador;procura
+tr;oculos-para-dirigir;procura
+tr;quer-algo-discreto;procura
+tr;quer-algo-ousado;procura
+tr;oculos-para-crianca;procura;f
+tr;oculos-para-idoso;procura
+tr;oculos-para-evento;procura
+tr;quebrou-os-oculos;pedido
+tr;perdeu-os-oculos;procura
+tr;armacao-apertada-ou-folgada;pedido
+tr;gostou-de-muitas-opcoes;procura
+tr;comparar-pecas;procura;f
+tr;mudar-detalhe-do-pedido;pedido;f
+tr;repetir-compra-antiga;pedido;f
+ne;mensagem-por-engano;;;entre não entendi e ordem geral: a pessoa desfaz o que mandou
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;aniversario-do-dono
+se;dor-de-cabeca
+tr;ansioso-com-o-movimento-da-loja;rec;f;entre trabalho e sentimento: a ansiedade é com as vendas
+se;frustrado-com-tecnologia
+og;lembrar-depois
+tr;opiniao-sobre-a-vitrine;rec;;entre trabalho e jeito de responder: pede opinião sobre algo da loja
+se;esta-nostalgico
+se;orgulho-da-loja
+jr;resposta-curta
+tr;cuidado-com-cliente-dificil;rec
+cu;vai-almocar
+cu;perguntar-se-esta-bem
+dd;brincadeira-leve
+fl;pedido-fora-do-oficio
