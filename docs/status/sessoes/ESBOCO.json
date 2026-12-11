@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço do ouvido real: o SENTIMENTO pela entonação (pedido do dono) — só o esboço",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796981126.651792,
@@ -44,15 +46,15 @@
    "r": "parte 1 da escada nova CORRIGIDA depois do estudo: saiu o que eu tinha acrescentado e o aquecimento do PC; código +83 −105; as 68 provas sem queda nova; só simulação"
   }
  ],
- "leu": 1796981080.424635,
+ "leu": 1796981682.070569,
  "bateria": {
-  "C": 597312,
+  "C": 603343,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 10.0,
-  "passos": 313,
+  "N": 9.9,
+  "passos": 318,
   "renascer": true,
-  "em": 1796981126.6828752
+  "em": 1796981682.9099302
  }
 }
