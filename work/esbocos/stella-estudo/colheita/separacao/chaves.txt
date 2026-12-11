@@ -869,3 +869,20 @@ oferecer-servico-a-loja	fora do limite
 chegar-cedo	cumprimento
 mudar-algo-na-loja	fora do limite
 mandar-saudacoes-a-cliente	trabalho
+perdeu-o-fio	nao entendi
+medo-da-consulta	sentimento
+medo-de-tocar-errado	sentimento
+como-tapar-o-olho	trabalho
+distancia-da-tela	trabalho
+ler-em-voz-alta	trabalho
+pulou-uma-linha	trabalho
+nao-reconhece-a-letra	trabalho
+decorou-as-letras	trabalho
+robo-e-medico	sobre o robo
+como-ajudar-no-teste	trabalho
+oculos-emprestados	trabalho
+oculos-riscados	trabalho
+lentes-de-contato-no-teste	trabalho
+oculos-de-farmacia	trabalho
+dono-apresenta-cliente	trabalho
+clientes-tratam-bem-o-robo	sobre o robo
