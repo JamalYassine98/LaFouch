@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "reestruturação 1a: a divisão (os ofícios, os olhos, 'todos') escrita uma vez em casa.py — com a autorização do dono (17:33) sobre a marcação da NUVEM no casa.py",
- "arquivos": [
-  "work/stella/cerebro/estudo.py",
-  "work/stella/cerebro/aprende.py",
-  "work/stella/memoria/planos.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797021293.2189763,
+   "r": "reestruturação 1a feita: a divisão (ofícios, olhos, 'todos') escrita uma vez em casa.py, com a autorização do dono sobre a marcação da NUVEM; provas rápidas ok; não visto no PC nem na mesa"
+  },
   {
    "t": 1797020833.6856353,
    "r": "esboço da reestruturação das ferramentas escrito (stella-ferramentas/ESBOCO.md), esperando o dono; a separação da colheita terminou no PC (30 arquivos, ramo pc/esboco/esboco-1211-170617); nada implementado"
@@ -43,10 +42,6 @@
   {
    "t": 1797005065.6928928,
    "r": "guardadas as falas do dono da 2ª sessão de 11/12 (118–174) e o plano novo no cartão e na lista viva; nada implementado"
-  },
-  {
-   "t": 1796998072.0938547,
-   "r": "teste rápido do ouvido que entende gente (ramo esboco/ouvido-entende): rodou aqui na nuvem, no processador, em 6 áudios pela porta da voz — funciona; achado: palavra de uma letra ('é') dá marca de sotaque falsa; não rodou no PC nem na placa"
   }
  ],
  "leu": 1797020969.7476134,
