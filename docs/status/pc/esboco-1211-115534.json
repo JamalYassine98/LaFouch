@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1211-115534",
+ "papel": "ESBOCO",
+ "tarefa": "Tarefa única e pequena, sem mexer em código nem em git. Na caixa do plantão deste PC (D:\\Stella\\central no Windows, /mnt/d/Stella/central no Ubuntu) prepare DOIS pedidos de prova do segundo ouvido, usando falas que o próprio Argus gerou (não são vozes de pessoas): (1) crie a pasta voz/ouve-prova-1 e COPIE para ela, com o nome frase.wav, o arquivo resultados/fala-37455e220c3f-1796963291/fala.wav; depois grave pedidos/ouve-prova-1.json com exatamente: {\"id\": \"ouve-prova-1\", \"setor\": \"voz\", \"ouve\": {\"audio\": \"frase.wav\", \"robos\": [\"argus\", \"semp\", \"titan\", \"elia\", \"lulinet\", \"laulinet\"], \"acordados\": [\"argus\"]}}  (2) crie a pasta voz/ouve-prova-2 e COPIE para ela, com o nome frase.wav, o arquivo resultados/fala-0f72b1427ec0-1796942705/fala.wav; depois grave pedidos/ouve-prova-2.json com exatamente: {\"id\": \"ouve-prova-2\", \"setor\": \"voz\", \"ouve\": {\"audio\": \"frase.wav\", \"robos\": [\"argus\", \"semp\", \"titan\", \"elia\", \"lulinet\", \"laulinet\"], \"acordados\": []}}  Copie (não mova) os arquivos de resultados. Grave primeiro o áudio e só depois o pedido. Não rode nada você mesmo. Responda em duas linhas: os caminhos gravados, ou por que não conseguiu.",
+ "commit": "3579f2d6ffea262084a2cb5c237510ccb060aacf",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 11:55:34",
+ "modelo": "haiku"
+}
