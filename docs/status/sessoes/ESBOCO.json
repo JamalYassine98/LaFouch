@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "melhorar o desenho do OUVIDO REAL de 07/12 (esboço da voz) com o que o dono decidiu em 10–11/12 — só o esboço",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796964184.3193336,
@@ -44,15 +46,15 @@
    "r": "fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)"
   }
  ],
- "leu": 1796964874.3380766,
+ "leu": 1796965800.1398525,
  "bateria": {
-  "C": 561312,
+  "C": 593020,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 10.8,
-  "passos": 273,
+  "N": 10.1,
+  "passos": 308,
   "renascer": true,
-  "em": 1796964184.3379853
+  "em": 1796965800.9715784
  }
 }
