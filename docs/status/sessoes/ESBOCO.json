@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço do ouvido real: como ele é construído pelo molde do primeiro ouvido (só o esboço)",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796965803.6802864,
@@ -44,15 +46,15 @@
    "r": "escada nova PARTE 1 feita por dentro (escolhe + responde; PC fora da conversa); 6 provas reescritas, as 68 da Stella sem queda nova; só simulação — falta o PC com os motores de verdade; partes 2 e 3 esperam o dono"
   }
  ],
- "leu": 1796965800.1398525,
+ "leu": 1796981080.424635,
  "bateria": {
-  "C": 593020,
+  "C": 597312,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 10.1,
-  "passos": 308,
+  "N": 10.0,
+  "passos": 313,
   "renascer": true,
-  "em": 1796965803.6996028
+  "em": 1796981122.7223957
  }
 }
