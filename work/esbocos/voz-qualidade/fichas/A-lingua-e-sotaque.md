@@ -42,3 +42,13 @@ Como: acrescentar ao `ouvido_gente.py` a fonte "o livro do Common Voice" (como j
 ## Depois do passo 1 (não começar sem o passo 1 medido)
 2. o sotaque de quem fala, com o que o 1º ouvido já sabe · 3. o microfone ruim (ruído por cima das mesmas frases) · 4. o português do 1º
 ouvido (o S e o R).
+- 11/12 · PASSO 2 (começo) · INVENTÁRIO do acervo (D:\Stella\escola-voz\entonacao, o campo de sotaque é texto livre do Common Voice; pt 7.339 frases, es 11.443): 
+  PORTUGUÊS — sem sotaque marcado 6.272 frases (1.385 pessoas) · com sotaque marcado só ~1.067 frases: "Portuguese (Brasil)" 401 frases/105 pessoas · "Portuguese (Portugal)" 65/15
+  + Lisboa/Porto/Douro/Alentejo/Minho (~60 frases, ~10 pessoas) · paulista (~190, ~25 pessoas) · nordestino (~90, ~12) · sul/gaúcho/catarinense (~110, ~12) · carioca (~45, ~10) ·
+  mineiro (~25, ~8). Portugal inteiro é pouco: ~125 frases, ~25 pessoas.
+  ESPANHOL — sem sotaque marcado 4.621 frases (1.092 pessoas) · marcado 6.822: México 2.283/274 pessoas · Andino (Colômbia, Peru, Equador, Venezuela andina) 861/152 · Espanha norte 677/123 ·
+  Espanha centro-sul (Madrid) 623/103 · Rio da Prata (Argentina, Uruguai, Paraguai, leste da Bolívia) 581/113 · Caribe (Cuba, Venezuela, P. Rico, Rep. Dominicana, Panamá) 481/87 ·
+  Chile 295/53 · Espanha sul (Andaluzia) 285/47 · Canárias 279/65 · América central 276/53 · restos (Catalunha, Valência, Filipinas, EUA…) ~120. Espanha inteira ≈ 1.900 frases/340 pessoas.
+  ATENÇÃO: Venezuela e Paraguai NÃO têm marca própria — vêm dentro do "Caribe" e do "Rio da Prata"; Argentina só dentro do Rio da Prata. Marcas misturadas (2+ sotaques) ficam de fora.
+- 11/12 · estudo-ouvido-sotaque-1 · NA FILA DO PLANTÃO (não tinha terminado na 1ª conferência): commit 0e3926d, script ouvido_gente.py, args ["sotaque","150"] (até 150 frases por sotaque,
+  ≤ 3 por pessoa; imprime o inventário exato, o acerto pt×es por sotaque e os erros). Resultado em D:\Stella\central\resultados\estudo-ouvido-sotaque-1.log — preencher aqui os números quando sair.
