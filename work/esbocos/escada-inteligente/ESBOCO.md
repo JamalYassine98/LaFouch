@@ -161,7 +161,15 @@ quando o Groq não resolve" está ERRADO como método. O certo:
    dentro do trilho (ou a pendência ao dono, no teto) — e isso vira um CASO para o estudo: a máquina escolheu baixo demais, da próxima
    vez começa certo. Subir é o erro que ensina, não o caminho normal.
 
-### PARTE 1 FEITA (11/12, ESBOCO renascida; o dono: "Sim") e CORRIGIDA no mesmo dia depois do estudo — só SIMULAÇÃO; falta o PC e os motores de verdade
+### A PARTE 1 DE 11/12 FOI REVERTIDA (dono 11/12: "proponho você reverter, e dali refazer" → "faça a reversão e depois vamos elaborar")
+O código e as provas voltaram EXATAMENTE ao de antes da parte 1 (commit 6a77d16bd: o `soma`, o par Groq+PC, o `aquece_pc`), conferido:
+diferença de código vazia e as 68 provas iguais à linha de base (as mesmas 9 quedas de antes, incluída a prova_pensa_confere). O que
+tinha sido feito está no ramo `backup-2026-12-11-antes-reversao-parte1`. POR QUÊ: a parte 1 foi feita lendo só o resumo e tinha dois
+erros apontados por ele — "você esqueceu de considerar a máquina inteligente que escolhe o motor" e "não consegui pensar agora está
+errado, era para ele acessar a memória". A escada nova (falas 603 a 682) continua APROVADA e por fazer; o refazer é elaborado COM ele,
+um passo por vez. O texto abaixo é o registro do que tinha sido feito e NÃO vale mais como estado do código.
+
+### (registro, revertido) PARTE 1 FEITA (11/12) e CORRIGIDA no mesmo dia — só simulação
 - `cerebro/escada.py`: sai o `soma` (o par Groq+PC) e entram `escolhe` (sai UM nome antes de gastar: simples e normal = Groq; pesado e
   muito = o Claude da rota, sem passar pelo Groq) e `responde` (esse motor responde). `PENSAR = ('Groq',)`; `CONVERSA` = Groq + Claude.
   Exceções: (a) o Groq escolhido FORA → o Haiku, com `sobe(..., ensina=False)`: nada vai ao placar nem à amostra; (b) sem certeza → sobe

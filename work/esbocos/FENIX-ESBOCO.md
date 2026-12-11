@@ -65,11 +65,14 @@ ESBOCOS-E-CADERNO.md, este com a linha do tempo e 19 contradições entre os doc
   a conta da sobra em dois lugares. A página de conhecimento que cita o `soma` só sai com o "sai" dele.
 - O placar antigo na nuvem (stellaAprendizado/roteador) foi anotado para o par Groq+PC e hoje é lido como do Groq sozinho.
 
-### O que a parte 1 deixou no código (backup de antes da correção: ramo `backup-2026-12-11-antes-correcao-escada-parte1`)
-`escolhe` + `responde` no lugar do `soma`; o PC fora da conversa; saíram `aquece_pc` e `vigia.aquece`; texto sem foto e sem `ordem` não
-entra no PC (a faixa 'pc' do estudo continua); Groq fora → Haiku sem ensinar; com o Claude fora no pesado ninguém responde. Só SIMULAÇÃO.
-O DONO DISSE QUE ESTÁ ERRADO EM DOIS PONTOS (11/12): (1) "você esqueceu de considerar a máquina inteligente que escolhe o motor";
-(2) "não consegui pensar agora está errado, era para ele acessar a memória". NADA disso foi corrigido ainda: ele pediu só estudo.
+### A parte 1 de 11/12 foi REVERTIDA (dono: "proponho você reverter, e dali refazer"; "faça a reversão e depois vamos elaborar")
+O código e as provas estão EXATAMENTE como antes da parte 1 (commit 6a77d16bd): `escada.soma` (o par Groq+PC; o tipo vem dos rascunhos
+e a `rota` começa pelo que foi aprendido naquele tipo), `aquece_pc`, o trio. O que foi desfeito está no ramo
+`backup-2026-12-11-antes-reversao-parte1` (serve de consulta, não de base). Os dois erros que ele apontou na parte 1 desfeita:
+(1) "você esqueceu de considerar a máquina inteligente que escolhe o motor"; (2) "não consegui pensar agora está errado, era para ele
+acessar a memória". O REFAZER é elaborado COM ele, um passo por vez, cada passo dito antes com a fala dele. Atenção ao ler a seção
+"O que o CÓDIGO faz hoje" acima: o BURACO 2 descrevia a parte 1; com a reversão, a máquina voltou a receber o tipo — mas o Groq continua
+fora de `rota`/`chance`, e o BURACO 1 (não há volta à Memória) continua igual.
 
 ### O RENASCER está quebrado — FICA NO FUTURO (dono 11/12)
 "Precisaríamos uma melhor 'bateria' e metodologia de como fazer vocês renascerem CORRETAMENTE, pois o Argus vai precisar saber disso."
@@ -112,13 +115,10 @@ A sessão **ESBOCO**, um dos olhos (sessões) do Argus no projeto LaFouch. Papel
   Para ler/escrever lá: pedir ao dono o acesso às pastas `D:\Stella\central` e `D:\Stella\escola-voz` (device_request_folder_access).
 
 ## O que está ABERTO, em ordem
-1. **A ESCADA NOVA — aprovada 10/12 21:18 (falas 603 a 682). A parte 1 foi feita em 11/12 (só simulação) e o dono apontou DOIS ERROS
-   nela, ainda NÃO corrigidos: a máquina inteligente que escolhe o motor ficou de fora, e com o motor fora o robô tem de ir à Memória
-   em vez de dizer "não consegui pensar agora".** Tudo o que se sabe está acima, em "O ESTUDO DE 11/12" — ler lá e nas falas dele; o
-   resumo que estava aqui foi tirado porque a leitura feita a partir dele saiu errada. NÃO propor correção sem antes dizer a ele, com as
-   próprias palavras e citando a fala, o que entendeu, e ouvir o "sim". Depois da parte 1 certa: (2) as regras de cada robô e de onde
-   ele está (ele vai elaborar: "futuramente") e (3) a cota do Haiku do dia. Os trilhos escritos no esboço são proposta da sessão; ele
-   não os ajustou. A sobra do plano do mês vence sáb. 12/12 12:00.
+1. **A ESCADA NOVA — aprovada 10/12 21:18 (falas 603 a 682), POR FAZER. A parte 1 feita em 11/12 foi REVERTIDA a pedido do dono; o
+   código está como antes.** Tudo o que se sabe está acima, em "O ESTUDO DE 11/12" — ler lá e nas falas dele. O refazer é elaborado COM
+   ele: dizer com as próprias palavras, citando a fala, o que vai fazer em cada passo, e só mexer depois do "sim". Os trilhos escritos no
+   esboço são proposta da sessão; ele não os ajustou. As regras de cada robô e de onde ele está: ele vai elaborar ("futuramente").
 2. **Os dois ouvidos** (20:00 "dois ouvidos de uma pessoa normal, gostei") — sem esboço ainda. O que ENTENDE GENTE (todas as línguas e
    sotaques desde a 1ª frase; mora na NUVEM, o PC acelera) × o JUIZ DA VOZ (a régua de hoje: fica no PC com o gerador, não aprende com
    clientes; o que ele aprendeu ganha cópia na Memória). Medido (CADERNO 10/12 20:16): Whisper small sem dizer a língua = língua certa

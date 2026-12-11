@@ -10,9 +10,9 @@ def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
 # 1 · o cérebro pede o olho: a conversa devolve o "chama" (só sessão conhecida, tarefa curta)
 def com_resposta(j):
-    PS.escada.responde = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
+    PS.escada.soma = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
     return PS.conversa('Argus, quantas telas aprovadas tem o mapa?', lugar='reuniao')
-_responde = escada.responde
+_soma = escada.soma
 import ferramentas; _ant = ferramentas.antecipa; ferramentas.antecipa = lambda m: []
 r = com_resposta({'resposta': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'certeza': 0.9, 'tipo': 'andamento',
                   'chama': {'sessao': 'esboco', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'}})
@@ -23,7 +23,7 @@ r = com_resposta({'resposta': 'Bom dia, senhor.', 'certeza': 0.9})
 caso('conversa comum: nenhum olho é chamado', r['chama'] is None)
 r = com_resposta({'resposta': 'Ainda não conferi, senhor. Vou pedir ao PC para verificar as sessões agora e respondo assim que ele conferir.', 'certeza': 0.8})
 caso('prometeu pedir ao PC sem chamar ninguém (mesa 08/12 20:10): a promessa falsa sai, ele diz a verdade', r['chama'] is None and 'não chamei' in r['texto'], r['texto'])
-escada.responde = _responde; ferramentas.antecipa = _ant
+escada.soma = _soma; ferramentas.antecipa = _ant
 caso('a instrução do cérebro manda chamar sem perguntar (e diz quem cuida de quê)', 'NÃO pergunte se pode' in open(PS.__file__, encoding='utf-8').read())
 # 2 · o vigia: pede ao PC, espera e fala o que a sessão achou
 FALAS, PED = [], []
@@ -52,13 +52,13 @@ V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', []
 time.sleep(0.2); V.chama_olho = _co
 caso('na mesa: o Argus diz que vai pedir e chama o olho', FALAS and 'Vou pedir à ESBOCO' in FALAS[0] and CHAMOU == [{'sessao': 'ESBOCO', 'tarefa': 'contar'}], (FALAS, CHAMOU))
 # 4 · O RECADO (dono 09/12 04:44: "Argus, você consegue avisar a Esboço que acabou a luz?" → ele dizia que não chama as sessões)
-escada.responde = lambda q, **k: {'resposta': {'resposta': 'Avisei a ESBOCO, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'esboco', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
+escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei a ESBOCO, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'esboco', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
 ferramentas.antecipa = lambda m: []
 r = PS.conversa('Argus, avisa a Esboço que acabou a luz aqui em casa', lugar='reuniao')
 caso('a conversa devolve o recado (sessão conhecida, texto curto)', r['recado'] == {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'} and 'Avisei' in r['texto'], r)
-escada.responde = lambda q, **k: {'resposta': {'resposta': 'Avisei, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'ROOT', 'texto': 'x'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
+escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'ROOT', 'texto': 'x'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
 caso('recado para quem não é sessão é ignorado', PS.conversa('Argus, avisa o root', lugar='reuniao')['recado'] is None)
-escada.responde = _responde; ferramentas.antecipa = _ant
+escada.soma = _soma; ferramentas.antecipa = _ant
 FALAS.clear()
 V.atende('Argus, avisa a Esboço que acabou a luz', '2026-12-09T04:44:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao',
          S=object(), pensa=lambda *a: {'texto': 'Avisei a ESBOCO, senhor.', 'recado': {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor'}, 'degrau': 'Groq', 'caminho': []})   # S = a mesa (no chat quem entrega é a ponte)
