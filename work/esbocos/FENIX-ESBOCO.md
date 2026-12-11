@@ -74,6 +74,20 @@ acessar a memória". O REFAZER é elaborado COM ele, um passo por vez, cada pass
 "O que o CÓDIGO faz hoje" acima: o BURACO 2 descrevia a parte 1; com a reversão, a máquina voltou a receber o tipo — mas o Groq continua
 fora de `rota`/`chance`, e o BURACO 1 (não há volta à Memória) continua igual.
 
+### DEPOIS DA REVERSÃO — o refazer, passo a passo com o dono (11/12)
+- PASSO FEITO: o modelo de pensar do PC (`qwen3-vl:8b`, Ollama) saiu das conversas, da entrada da sala, dos casos de erro do app e da
+  opinião sobre a foto; fica só no estudo. `escada.soma` = o Groq sozinho embaixo; a rota e o tipo continuam como eram. Detalhe no fim do
+  esboço da escada. Enviado ao main para ELE testar no app de verdade — o resultado do teste dele ainda não chegou.
+- A MÁQUINA QUE ESCOLHE O MOTOR (nas palavras dele, 11/12): "é uma máquina que vamos desenvolver, essa máquina é responsável por saber
+  assignar a pergunta ao motor correspondente… existe uma ferramenta, um 'ouvido' que ensinou a Stella como uma voz humana precisa soar,
+  mas essa ferramenta precisou aprender. O mesmo princípio seria para esta nova máquina." E: "o que vamos utilizar é a metodologia de
+  ensino, a ferramenta seria teoricamente uma melhoria da ferramenta que escolhe atualmente qual motor usar." ANTES de propor: estudar a
+  escola do ouvido (o método: gabarito, matérias, travas, quem julga) — ele disse "ainda não"; esperar ele pedir.
+- TESTES (11/12): "não precisa fazer testes de simulação a menos que sejam conferências rápidas, porque a maioria você vai testar no app
+  real"; "os testes são feitos no app verdadeiro". NÃO rodar o conjunto das 68 provas em laço (8 min cada vez — foi o que deixou esta
+  sessão lenta); só a prova do arquivo mexido, uma vez, como filtro.
+- VOCABULÁRIO que confundiu: há DOIS Qwen no PC — o Qwen3-TTS (as vozes) e o qwen3-vl:8b (pensar e olhar foto). Dizer sempre qual.
+
 ### O RENASCER está quebrado — FICA NO FUTURO (dono 11/12)
 "Precisaríamos uma melhor 'bateria' e metodologia de como fazer vocês renascerem CORRETAMENTE, pois o Argus vai precisar saber disso."
 O que aconteceu: a renascida leu só o resumo e errou; e o medidor (`status.py`) mandou renascer de novo horas depois, porque mede o

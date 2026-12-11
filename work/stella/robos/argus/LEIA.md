@@ -203,7 +203,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   A caixa de entrada, por enquanto, é a pasta D:\Argus\caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
   pausa.json; estado.json). A da nuvem de testes espera a sessão NUVEM (as regras são dela, regra 1b). O commit pedido é montado numa
   pasta própria (git worktree) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/plantao.py = a pausa.
-- A6 ESCADA DE IA — hoje o CÉREBRO DA STELLA, work/stella/cerebro/escada.py (o Argus pede por motor/pede_stella.py; dono 05/12 14:33): PC (Ollama qwen3-vl:8b) → Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
+- A6 ESCADA DE IA — hoje o CÉREBRO DA STELLA, work/stella/cerebro/escada.py (o Argus pede por motor/pede_stella.py; dono 05/12 14:33): (desde 11/12 o modelo de pensar do PC, Ollama qwen3-vl:8b, saiu da escada de sempre — fica só para o estudo, que o nomeia) Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
   "não sei"/pouca certeza/sem chave/sem crédito/fora do ar; soma o gasto do Claude (preços de 02/12) e avisa em 80% do crédito; avisa
   chave vencendo (≤ 15 dias); NUNCA mexe no selo. Config sem segredo em ~/.argus/escada.json; chaves só nas variáveis do PC.
   Prova: provas/parteA6_escada.py 13/13 (servidores de mentira, nada gasto).

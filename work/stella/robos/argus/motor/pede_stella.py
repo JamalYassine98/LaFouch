@@ -219,8 +219,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
         try: return j.get('certeza') is None or float(j['certeza']) >= minimo
         except (TypeError, ValueError): return True
-    # 08/12: os degraus por pergunta + A ESCADA QUE SOMA (07/12): o Groq e o PC respondem JUNTOS; concordam (o mesmo toque, os mesmos
-    # números) com certeza = vale; discordam ou sem certeza = o Claude (pelo plano do mês) recebe os FATOS + os rascunhos e DECIDE
+    # 08/12: os degraus por pergunta. O Groq responde; com certeza = vale; sem certeza ou fora = o Claude (pelo plano do mês) recebe os
+    # FATOS + o rascunho dele e DECIDE, começando no degrau que a rota escolhe (11/12: o modelo de pensar do PC saiu da conversa)
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem)) if ate == escada.GRATIS else escada.pensa(q, (), aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     for c in ferramentas.antecipa(mensagem):   # a PRÉ-CONSULTA: a pergunta comum já chega com o fato (cada uma conta como uma consulta)

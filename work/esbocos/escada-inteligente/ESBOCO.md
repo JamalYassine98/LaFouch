@@ -201,3 +201,21 @@ um passo por vez. O texto abaixo é o registro do que tinha sido feito e NÃO va
   do Claude e o robô diz "não consegui pensar agora".
 - "Existem meios de contornar o limite de cota, que será elaborado mais pra frente": assunto futuro, sem esboço.
 
+### 11/12 — O MODELO DE PENSAR DO PC SAIU DA ESCADA (o primeiro passo do refazer; dono: "Antes quero que tire o computador no 'pensamento', quero que atualize primeiro a escada" → "em vez de economizar o esforço, ele aumenta, e ainda por cima é 'burro', realmente não compensa manter, pode remover")
+- O que é "o modelo de pensar do PC": o `qwen3-vl:8b` do Ollama. NÃO é o Qwen3-TTS das vozes (esse não foi tocado), nem os olhos (as sessões,
+  pelo Claude Code), nem a câmera e as mãos do Argus (código).
+- Saiu de quatro lugares: (1) das CONVERSAS — `escada.soma` agora é o Groq sozinho embaixo: com certeza = vale (uma amostra continua indo
+  ao Claude em segundo plano); sem certeza ou fora = o Claude decide, começando no degrau que a ROTA escolhe com o peso e o TIPO que o Groq
+  disse (a máquina de 08/12 NÃO foi cortada); sem o Claude, fala a resposta do Groq; (2) da ENTRADA DA SALA — saíram `escada.aquece_pc` e
+  `vigia.aquece` (carregavam os 5,4 GB na placa, no lugar da voz); (3) dos CASOS de erro do app (`robos/argus/motor/casos.py`) e (4) da
+  OPINIÃO SOBRE A FOTO na conferência — em `escada.pensa`, sem `ordem` e sem `de`, o degrau do PC não entra: tudo começa no Groq.
+- Ficou: o ESTUDO (a faixa 'pc' nomeia o PC na `ordem`) — espera o dono decidir qual motor estuda (ele também quer o Groq fora dos estudos,
+  fala 139). O degrau do PC continua existindo para quem o nomeia.
+- Muda uma regra de 08/12, com o "sim" dele (10/12 21:18 e 11/12): quando só um de baixo respondia, o Claude conferia; agora o Groq com
+  certeza vale sozinho.
+- NÃO feito aqui (fica para elaborar com ele): a máquina que escolhe o motor ANTES (toda conversa ainda começa no Groq), a volta à Memória
+  quando o motor falha, as regras de cada robô, o teto do Haiku por dia.
+- Conferido só em simulação, como filtro (as provas dos arquivos mexidos, uma a uma, antes de enviar; o conjunto inteiro NÃO foi rodado
+  depois dos últimos ajustes). A PROVA é a do dono no app de verdade. escada.py: 483 → 446 linhas. Backup de antes: ramo
+  `backup-2026-12-11-antes-tirar-o-pc`.
+

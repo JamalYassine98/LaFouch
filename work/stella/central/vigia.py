@@ -138,7 +138,7 @@ def _exercicio(S, CX, log):
         log('estudo: %s: %s' % (type(e).__name__, str(e)[:200])); S.fala('O exercício parou no meio, senhor: %s' % str(e)[:200])
 
 
-def _pensa_licao(p):   # a Stella pensa a lição (o mesmo cérebro, os degraus grátis: Groq, e o PC de reserva)
+def _pensa_licao(p):   # a Stella pensa a lição (o mesmo cérebro, o grátis: o Groq)
     sys.path.insert(0, casa.cerebro()); import escada
     r = escada.pensa(p, (), aceita=lambda j: isinstance(j.get('licao'), str) and bool(j['licao'].strip()), ordem=escada.PENSAR, prazo=25)
     return r['resposta']
@@ -213,12 +213,6 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a S
         pensa_argus.mtime = m
     except OSError: pass
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar)
-
-
-def aquece():   # o modelo do PC na placa antes da 1ª pergunta (a conversa não espera a carga)
-    try:
-        sys.path.insert(0, casa.cerebro()); import escada; escada.aquece_pc()
-    except Exception: pass
 
 
 def maos_na_mesa(S, log, para, teste=None, pedidos=None):
@@ -426,7 +420,6 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
         pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
-    threading.Thread(target=aquece, daemon=True).start()   # a Stella carrega o modelo do PC enquanto o dono ainda nem escreveu
     n = 0; ultimas, fechou = [], False
     while True:
         try:

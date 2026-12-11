@@ -1,5 +1,7 @@
 # PROVA · A ESCADA INTELIGENTE (08/12, work/esbocos/escada-inteligente; dono: "ele decide exatamente o que precisa"; "aproveita os
 # níveis anteriores como suporte"; "rotas de maior eficiência — o menor gasto para os mesmos resultados"). Tudo de mentira, sem gastar.
+# 11/12 (dono: "não compensa manter, pode remover"): o modelo de pensar do PC saiu da conversa. O PC de mentira continua respondendo
+# aqui de propósito: os casos conferem que ele NUNCA é chamado. A rota, o peso e o que se aprende por tipo não mudaram.
 import os, sys, tempfile, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, escada, guarda
@@ -29,14 +31,14 @@ def roda(**r):
 # 1 · a triagem dá o peso (grátis, pelo código)
 P = [escada.peso(m) for m in ('Argus, falta muito?', 'Argus, por que o Salvar some na tela Ajustes?', 'Argus, escreve a função em python', 'Argus, o que faz o botão +?')]
 caso('o peso: simples · pesado · muito · normal', P == ['simples', 'pesado', 'muito', 'normal'], P)
-# 2 · simples e o par concorda → o Claude não entra (R$ 0)
+# 2 · simples e o Groq resolve → o Claude não entra (R$ 0) e o PC não é chamado
 roda(Groq={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9}, PC={'resposta': 'Falta pouco, senhor.', 'certeza': 0.9}, Haiku={'resposta': 'x'})
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='simples')
-caso('simples + o par concorda: o Claude nem é chamado e a conta é zero', not any(n in CH for n in ('Haiku', 'Sonnet', 'Opus')) and r['gasto']['usd'] == 0, (CH, r.get('gasto')))
-# 3 · a consulta pedida pelos de baixo nunca vai ao Claude
+caso('simples + o Groq resolve: UMA chamada (o Groq); o Claude e o PC nem são chamados e a conta é zero', CH == ['Groq'] and r['degrau'] == 'Groq' and r['gasto']['usd'] == 0, (CH, r.get('gasto')))
+# 3 · a consulta pedida pelo Groq nunca vai ao Claude
 roda(Groq={'consulta': {'onde': 'memoria', 'busca': 'chat único'}}, PC={'resposta': 'Não sei, senhor.', 'certeza': 0.4}, Haiku={'resposta': 'x', 'certeza': 0.9})
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='normal')
-caso('a consulta é pedida no Groq/PC e o Claude não paga por ela', r['resposta'].get('consulta') and 'Haiku' not in CH, (r, CH))
+caso('a consulta é pedida no Groq e o Claude não paga por ela', r['resposta'].get('consulta') and CH == ['Groq'], (r, CH))
 # 4 · a rota de menor gasto: normal/pesado começam no Haiku (o mais barato que ainda resolve); muito pesado vai direto ao Opus
 for pe, esperado in (('normal', 'Haiku'), ('pesado', 'Haiku'), ('muito', 'Opus')):
     comeca, Cx = escada.rota('x' * 8000, peso_=pe)
@@ -46,7 +48,8 @@ caso('o gasto esperado sai dos pedaços contados ANTES (mais texto = mais caro)'
 # 5 · subir sem recomeçar: o Sonnet recebe o que o Haiku disse
 roda(Groq={'resposta': 'A', 'certeza': 0.5}, PC={'resposta': 'B', 'certeza': 0.5}, Haiku={'resposta': 'Talvez C, senhor.', 'certeza': 0.4}, Sonnet={'resposta': 'C, senhor.', 'certeza': 0.9}, Opus={'resposta': 'x'})
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='pesado')
-caso('discordaram → Haiku sem certeza → Sonnet resolve (o Opus não é chamado)', r['degrau'] == 'Sonnet' and 'Opus' not in CH and CH.index('Haiku') < CH.index('Sonnet'), (r.get('degrau'), CH))
+caso('o Groq sem certeza → Haiku sem certeza → Sonnet resolve (o Opus e o PC não são chamados)', r['degrau'] == 'Sonnet' and CH == ['Groq', 'Haiku', 'Sonnet'], (r.get('degrau'), CH))
+caso('o Haiku recebeu o rascunho do Groq para conferir', '- Groq:' in PERG[CH.index('Haiku')].split('RASCUNHOS DOS COLEGAS')[-1])
 caso('o Sonnet recebeu o rascunho do Haiku para conferir (não recomeça do zero)', 'Haiku (sem certeza' in PERG[CH.index('Sonnet')] and 'Talvez C' in PERG[CH.index('Sonnet')])
 caso('os rascunhos sobem RESUMIDOS (sem os "fatos" inteiros)', '"fatos"' not in PERG[CH.index('Haiku')].split('RASCUNHOS DOS COLEGAS')[-1])
 caso('a conta da pergunta soma o Haiku e o Sonnet (US$ e pedaços)', r['gasto']['usd'] > 0 and r['gasto']['pedacos'] > 0, r.get('gasto'))
@@ -56,14 +59,14 @@ caso('o Haiku subiu 12 vezes no tipo "causa": a rota começa no Sonnet', escada.
 for _ in range(12): escada._anota_subida('conta', 'Haiku', False)
 caso('o Haiku resolveu 12 vezes no tipo "conta": a rota fica no Haiku', escada.rota('x' * 8000, peso_='pesado', tipo='conta')[0] == 'Haiku')
 caso('as subidas não sujam o placar da auditoria do par', escada.placar('causa') is None and escada.placar('conta') is None, escada.placar())
-# 7 · a regra do trio continua: caiu o Groq → PC + Claude
+# 7 · caiu o Groq → o Claude responde; o PC não entra de reserva (antes: a regra do trio, PC + Claude)
 def sem_groq(d, texto, imagens, prazo=None, _de_novo=False, **k):
     CH.append(d['nome'])
     if d['tipo'] == 'openai': raise escada.Pula('o Groq pediu 12 s de pausa')
     return json.dumps({'resposta': 'ok, senhor.', 'certeza': 0.9}), ((10, 10) if d.get('usd_mtok') else None)
 escada._pergunta_degrau = sem_groq; CH.clear(); escada._SAUDE.clear()
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='normal')
-caso('o trio: caiu o Groq → o PC + o Claude (o Haiku confere)', r['degrau'] == 'Haiku' and 'PC' in CH, (r.get('degrau'), CH))
+caso('caiu o Groq → o Haiku responde; nenhuma chamada ao PC', r['degrau'] == 'Haiku' and CH == ['Groq', 'Haiku'], (r.get('degrau'), CH))
 # 8 · o Haiku também erra: a amostra do Sonnet confere; errou com certeza = falha na chance dele → o tipo passa a começar no Sonnet
 import threading, time
 roda(Groq={'resposta': 'A', 'certeza': 0.5}, PC={'resposta': 'B', 'certeza': 0.5}, Haiku={'resposta': 'Errado, senhor.', 'certeza': 0.95}, Sonnet={'resposta': 'Certo, senhor.', 'certeza': 0.95}, Opus={'resposta': 'x'})

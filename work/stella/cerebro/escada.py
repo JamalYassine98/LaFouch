@@ -2,7 +2,11 @@
 # só": a Stella é a IA e os seis robôs pedem a ela, cada um do seu jeito; uma escada, uma fila, um caderno, um gasto).
 # Quem pede manda a pergunta (com a identidade e o ofício dele) e diz o que conta como resposta certa; a escada sobe só quando o
 # degrau de baixo não resolve ("não sei", pouca certeza, sem chave, sem crédito, fora do ar):
-#   PC (Ollama no PC do dono, qwen3-vl:8b, grátis) → Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
+#   Groq (grátis) → Haiku → Sonnet → Opus (pagos, conta da LOJA, crédito pré-pago).
+# O MODELO DE PENSAR DO PC (Ollama, qwen3-vl:8b) SAIU da escada de sempre (dono 11/12: "em vez de economizar o esforço, ele aumenta, e
+# ainda por cima é 'burro', realmente não compensa manter, pode remover"; 10/12, falas 613, 617, 622 e 670): não pensa as conversas, não é
+# reserva, não é o primeiro a olhar a foto. O degrau dele continua existindo só para quem o NOMEIA: a faixa 'pc' do estudo
+# (cerebro/estudo.py, ordem=('PC',)) e o teste de um degrau só (de='PC') — o estudo espera o dono decidir qual motor estuda.
 # Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
 # CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
@@ -62,7 +66,7 @@ def avisos(hoje=None):
 
 
 AGENTE = 'LaFouch-Stella/1.0'
-MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; a conversa não espera de novo)
+MANTEM_PC = '30m'   # quanto o modelo fica na placa depois de responder (a 1ª carga leva segundos; o item seguinte do estudo não espera de novo)
 CONTEXTO_PC = 8192   # o Ollama usa só 4096 se ninguém pedir mais: a foto marcada passa disso (4246 — PC, 05/12 15:09); 8 mil cabe com folga e
 #   deixa mais camadas na placa de 8 GB (com 16 mil só 25 de 37 couberam e ele escrevia a 11,5 palavras-pedaço/s — PC, 15:34)
 TETO_PC = 500   # o máximo que o modelo do PC escreve por resposta (sem teto ele escrevia 1.000+ pedaços e passava dos 3 min)
@@ -166,17 +170,6 @@ def espera_429(headers, corpo):
     return max(1, int((int(m.group(1) or 0) * 60) + float(m.group(2)) + 0.999)) if m else 10
 
 
-def aquece_pc():
-    """carrega o modelo do PC na placa ANTES da primeira pergunta (o vigia chama ao entrar na sala: a 1ª resposta não espera a carga).
-    Não pensa nada; se o PC não responde, não faz mal. Volta True se o PC aceitou."""
-    d = next((x for x in cfg()['degraus'] if x['tipo'] == 'ollama'), None)
-    if not d: return False
-    import placa
-    if placa.com_a_voz(): return False   # a vez da placa: a voz está gerando, não se carrega o modelo por cima dela
-    try: _post(d['url'] + '/api/generate', {'model': d['modelo'], 'keep_alive': MANTEM_PC}, {}, tempo=120); return True
-    except Exception: return False
-
-
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
@@ -218,13 +211,10 @@ def _acertou(nome):
     if _SAUDE.pop(nome, None) is not None or _saude_le().get(nome): _saude_grava(nome, 0)
 
 
-# B1 · O CÉREBRO (dono 06/12 20:52: "o meu PC potenciar junto com o Groq"): quem PENSA a conversa é o Groq (o modelo grande, grátis);
-# o PC (com visão, em casa) é a reserva quando a cota acaba ou a internet cai — e continua o primeiro para OLHAR fotos.
-PENSAR = ('Groq', 'PC')
-# OS DEGRAUS POR PERGUNTA (dono 08/12: "o Opus faz a programação e a lógica pesada; se pergunto algo simples — 'falta muito?' — o
-# Haiku ou até o Groq responde"): a CONVERSA começa no grátis (o Groq E o PC juntos — a escada que soma, soma()) e SÓ SOBE quando não tem
-# certeza — Haiku → Sonnet → Opus, pagos pelos CRÉDITOS DO MÊS do plano (cotas.bolso; sem plano ou sem créditos, são pulados sozinhos;
-# a reserva nunca na conversa). Quem fala com o dono continua sendo o robô; o degrau fica por baixo.
+# QUEM PENSA O GRÁTIS: o Groq (o modelo grande, grátis). Os de cima são o Claude — Haiku → Sonnet → Opus, pagos pelos CRÉDITOS DO MÊS do
+# plano (cotas.bolso; sem plano ou sem créditos, são pulados sozinhos; a reserva nunca na conversa). A CONVERSA começa no Groq e SÓ SOBE
+# quando ele não tem certeza ou está fora (soma(), mais abaixo). Quem fala com o dono continua sendo o robô; o degrau fica por baixo.
+PENSAR = ('Groq',)
 CONVERSA = PENSAR + ('Haiku', 'Sonnet', 'Opus')
 def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
@@ -235,7 +225,8 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     c = cfg(); caminho = []; ultima = None; g = {'usd': 0.0, 'pedacos': 0}   # g = a CONTA desta pergunta (escada inteligente, peça 4)
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
-    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR); sem ordem, a escada de sempre
+    if not ordem and not de: fila_ = [d for d in fila_ if d['tipo'] != 'ollama']   # o modelo de pensar do PC só entra para quem o nomeia
+    for d in fila_:   # ordem = os degraus nesta ordem e só eles (ex.: PENSAR; a faixa 'pc' do estudo); sem ordem, a escada de sempre
         b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
         if d.get('usd_mtok') and not b:
             caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
@@ -257,20 +248,18 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
 
 
-# A ESCADA QUE SOMA (dono 07/12 noite: "dois pensam melhor que um… três cérebros potenciados"; feita 08/12 — work/esbocos/stella-raciocinio
-# §A ESCADA QUE SOMA): (1) os de baixo TRABALHAM JUNTOS — o Groq e o PC respondem ao mesmo tempo, cada um SOZINHO; (2) a CONCORDÂNCIA vira
-# certeza — os dois concordam (compara) e com certeza = vale, sem gastar nada; (3) discordam, ou ninguém tem certeza = o de CIMA (o Claude,
-# pelos créditos do mês) recebe os FATOS (a pergunta inteira) + os rascunhos MARCADOS como rascunhos (podem estar errados: conferir com os
-# fatos, nunca copiar) e DECIDE; (4) sem o Claude, fala a melhor resposta (a de mais certeza) — o robô nunca fica mudo.
+# O QUE SOBE COM A PERGUNTA (da "escada que soma", dono 07/12 noite; work/esbocos/stella-raciocinio): o Claude recebe os FATOS (a pergunta
+# inteira) + o rascunho do Groq MARCADO como rascunho (pode estar errado: conferir com os fatos, nunca copiar) e DECIDE; sem o Claude,
+# fala a resposta do Groq — o robô nunca fica mudo.
 RASCUNHOS = ('\n\nRASCUNHOS DOS COLEGAS (podem estar ERRADOS — confira cada coisa com os fatos acima; não copie a opinião deles):\n%s\n'
              'Decida a resposta certa e responda no MESMO formato JSON pedido acima.')
 
 
-# (d) O ROTEADOR QUE APRENDE + A AUDITORIA POR AMOSTRA (dono 08/12: "e se o PC e o Groq concordam mas estão errados?"; "o degrau agora é
-# usar Groq + PC + Claude juntos, atualizando de acordo com a disponibilidade"): cada resposta diz o seu TIPO (pessoas, conta, tela, toque,
-# regra, andamento, outro). Uma AMOSTRA das que o par concordou vai ao Claude conferir (em segundo plano, só com os créditos do mês); o
-# placar por tipo mora no cérebro (stellaAprendizado/roteador). O tipo em que o par erra JUNTO (< 80% em 10+ conferências) passa a subir
-# SEMPRE para o Claude conferir — quando há créditos; sem eles, vale o par e a resposta diz a dúvida.
+# (d) O ROTEADOR QUE APRENDE + A AUDITORIA POR AMOSTRA (dono 08/12: "e se … concordam mas estão errados?"): cada resposta diz o seu TIPO
+# (pessoas, conta, tela, toque, regra, andamento, outro). Uma AMOSTRA das que o Groq resolveu vai ao Claude conferir (em segundo plano,
+# só com os créditos do mês); o placar por tipo mora no cérebro (stellaAprendizado/roteador). O tipo em que o Groq erra com certeza
+# (< 80% em 10+ conferências) passa a subir SEMPRE para o Claude conferir — quando há créditos; sem eles, vale o Groq.
+# (O placar guardado até 11/12 foi anotado quando o Groq e o PC respondiam juntos.)
 AUDITA, MINIMO_AUDITADAS, ACERTO_MINIMO = 0.10, 10, 0.80
 SORTE = __import__('random').random
 _ARQ_ROT = None
@@ -282,7 +271,7 @@ def _rot_arq():
 
 
 def placar(tipo=None):
-    """{tipo: (conferidas, acerto do par)} — da auditoria guardada no cérebro."""
+    """{tipo: (conferidas, acerto do Groq)} — da auditoria guardada no cérebro."""
     import guarda
     P = {}
     for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
@@ -297,7 +286,7 @@ def arriscado(tipo):
 
 
 def _audita(texto, j, rasc, aceita, prazo, compara, cima):
-    """o Claude confere uma resposta em que o par concordou; anota no placar do tipo se o par estava certo."""
+    """o Claude confere uma resposta que o Groq resolveu; anota no placar do tipo se o Groq estava certo."""
     import guarda
     r = pensa(texto + RASCUNHOS % '\n'.join(rasc), (), aceita=aceita, prazo=prazo, ordem=cima)
     if not r['resposta']: return
@@ -306,11 +295,11 @@ def _audita(texto, j, rasc, aceita, prazo, compara, cima):
 
 
 # A ESCADA INTELIGENTE (dono 08/12: "ele decide exatamente o que precisa"; "quanto mais sobe, aproveita os níveis anteriores como suporte,
-# economizando tokens"; "o Claude alterna Haiku, Sonnet e Opus de forma inteligente, usando o Groq e o PC como suporte"; "os tokens já são
+# economizando tokens"; "o Claude alterna Haiku, Sonnet e Opus de forma inteligente, usando o Groq e o PC como suporte" (o PC saiu em 11/12); "os tokens já são
 # calculados antes: rotas de maior eficiência — o menor gasto para os mesmos resultados"; work/esbocos/escada-inteligente). Quatro peças:
 # (1) a ROTA: antes de pagar, conta os pedaços da pergunta e escolhe o degrau do Claude onde COMEÇAR pelo menor gasto esperado
 #     (o preço de cada degrau × a chance de ele resolver, que vem do peso da pergunta e é corrigida pelo que já aconteceu neste tipo);
-# (2) os de baixo como SUPORTE: a consulta que eles pedem é feita sem o Claude, e o que sobe são os rascunhos RESUMIDOS;
+# (2) o de baixo como SUPORTE: a consulta que o Groq pede é feita sem o Claude, e o que sobe é o rascunho RESUMIDO;
 # (3) SUBIR SEM RECOMEÇAR: quem sobe recebe o que o degrau pago de baixo disse e confere;
 # (4) a CONTA de cada pergunta (US$ e pedaços) volta na resposta.
 _MUITO = re.compile(r'(c[oó]digo|programa[rç]|programaci|\bfun[cç][aã]o\b|\bfunci[oó]n\b|algoritmo|l[oó]gica|refator|\bscript\b|python|javascript|\bdebug)', re.I)
@@ -431,53 +420,27 @@ def modelo_sessao(pedido):
     return MODELO_SESSAO[p], p
 
 
-def soma(texto, aceita=None, prazo=None, compara=None, baixo=PENSAR, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):
-    import threading
-    c = cfg(); D = {d['nome']: d for d in c['degraus']}; R, caminho = {}, []
-    def um(nome):
-        d = D.get(nome)
-        if not d: return
-        if d['tipo'] == 'openai' and not cotas.pode('groq'): caminho.append('%s: pulado (a cota de hoje acabou)' % nome); return
-        if _doente(nome): caminho.append('%s: pulado (doente)' % nome); return
-        try:
-            txt, uso = _pergunta_degrau(d, texto, [], prazo); j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); _acertou(nome)
-            if isinstance(j, dict): R[nome] = j
-        except Pula as e: caminho.append('%s: pulado (%s)' % (nome, e)); _culpa(nome, e)
-        except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler' % nome); _falhou(nome)
-    T = [threading.Thread(target=um, args=(n,)) for n in baixo]
-    for x in T: x.start()
-    for x in T: x.join()
-    serve = [n for n in baixo if n in R and (aceita is None or aceita(R[n]))]
-    zero = {'usd': 0.0, 'pedacos': 0}
-    pede = [n for n in serve if isinstance(R[n].get('consulta'), dict)]   # peça 2: a consulta pedida pelos de baixo é feita sem o Claude
-    if pede: return {'resposta': R[pede[0]], 'degrau': pede[0], 'caminho': caminho + ['%s pediu uma consulta — os de baixo consultam (o Claude não paga por isso)' % pede[0]], 'gasto': zero}
-    rasc = ['- %s: %s' % (n, _resumo(R[n])) for n in baixo if n in R]
-    if len(R) >= 2 and len(serve) == len(R) and (compara is None or compara(*[R[n] for n in baixo if n in R])):
-        n = serve[0]; tipo = R[n].get('tipo')
-        if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o par costuma errar JUNTO neste tipo: o Claude confere (se há créditos)
-            caminho.append('%s: concordaram, mas o tipo "%s" é arriscado — o Claude confere' % (' e '.join(serve), tipo))
+def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):
+    """A conversa: o Groq responde; com certeza = vale (uma amostra vai ao Claude conferir em segundo plano); sem certeza, fora, ou num
+    tipo em que ele costuma errar com certeza = o Claude decide, começando no degrau que a rota escolhe (o peso + o tipo que o Groq disse)."""
+    nome = PENSAR[0]; zero = {'usd': 0.0, 'pedacos': 0}
+    r0 = pensa(texto, (), aceita=aceita, prazo=prazo, ordem=PENSAR); caminho = list(r0['caminho'])
+    j = r0['resposta'] or (r0.get('ultima') or (None,))[0]; j = j if isinstance(j, dict) else None   # o que o Groq disse (None = fora)
+    serviu = bool(r0['resposta']); tipo = j.get('tipo') if j else None
+    if serviu and isinstance(j.get('consulta'), dict):   # peça 2: a consulta que o Groq pede é feita sem o Claude
+        return {'resposta': j, 'degrau': nome, 'caminho': caminho + ['%s pediu uma consulta (o Claude não paga por isso)' % nome], 'gasto': zero}
+    rasc = ['- %s: %s' % (nome, _resumo(j))] if j else []
+    if serviu:
+        if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o Groq costuma errar com certeza neste tipo: o Claude confere (se há créditos)
+            caminho.append('o tipo "%s" é arriscado — o Claude confere' % tipo)
         else:
             if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
-                import threading; threading.Thread(target=_audita, args=(texto, R[n], rasc, aceita, prazo, compara, cima), daemon=True).start()
-            return {'resposta': R[n], 'degrau': '+'.join(serve), 'caminho': caminho + ['%s: concordaram' % ' e '.join(serve)], 'gasto': zero}
-    if len(R) == 1 and serve:   # só um pôde responder (o outro fora)
-        n = serve[0]
-        # A REGRA DO DONO (08/12: "usa PC + Groq + Claude; se o Groq cair, continua normalmente usando PC + Claude, e vice-versa"): os
-        # três trabalham juntos; caiu um dos dois de baixo (pausa do minuto, a cota do dia, doente, sem chave — qualquer motivo), o que
-        # sobrou + o Claude seguem: o Claude confere o rascunho dele. Só sem o Claude (sem créditos) o que sobrou vale sozinho.
-        if cotas.bolso(0) != 'mes':
-            return {'resposta': R[n], 'degrau': n, 'caminho': caminho + ['%s: resolveu (o outro fora)' % n], 'gasto': zero}
-        caminho.append('só o %s respondeu (o outro fora) — o Claude confere com o rascunho' % n)
-    if not caminho or not ('arriscado' in caminho[-1] or 'o Claude confere com o rascunho' in caminho[-1]):
-        caminho.append(('discordaram' if len(R) >= 2 else 'sem certeza') + ' — sobe para o Claude com os fatos e os rascunhos')
-    tipo = next((R[n].get('tipo') for n in baixo if n in R and R[n].get('tipo')), None)
+                import threading; threading.Thread(target=_audita, args=(texto, j, rasc, aceita, prazo, compara, cima), daemon=True).start()
+            return {'resposta': j, 'degrau': nome, 'caminho': caminho, 'gasto': zero}
+    else: caminho.append(('sem certeza' if j else '%s fora' % nome) + ' — sobe para o Claude com os fatos' + (' e o rascunho' if j else ''))
     comeca, C = rota(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), cima, peso or 'normal', tipo)   # peça 1: a rota de menor gasto
     if comeca: caminho.append('rota: começa no %s (peso %s%s; esperado %s)' % (comeca, peso or 'normal', ', tipo ' + tipo if tipo else '', ' · '.join('%s US$ %.4f' % (k, C[k]) for k in cima if k in C)))
     r = sobe(texto, rasc, aceita, prazo, cima, comeca, tipo, compara)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
-    # o Claude não pôde decidir (sem créditos, fora do ar): vale o MAIS FORTE dos de baixo, na ordem da escada (o Groq antes do PC) —
-    # nunca a "certeza" que cada um diz de si: o modelo pequeno se dá certeza alta e respondia por cima do Groq (a prova de raciocínio
-    # caiu de 12/12 para 7–10 de 14 no PC, 08/12, sem o plano gravado: era sempre este caminho). O que serve vem antes do que não serve.
-    ordem = [n for n in baixo if n in serve] + [n for n in baixo if n in R and n not in serve]
-    melhor = ordem[0] if ordem else None
-    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (R[melhor], melhor) if melhor else r.get('ultima'), 'gasto': r['gasto']}
+    # o Claude não pôde decidir (sem créditos, fora do ar): fala a resposta do Groq, mesmo sem certeza — o robô nunca fica mudo
+    return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (j, nome) if j else r.get('ultima'), 'gasto': r['gasto']}

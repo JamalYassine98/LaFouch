@@ -41,12 +41,13 @@ c['vence'] = {'ANTHROPIC_API_KEY': (datetime.date.today() + datetime.timedelta(d
 os.makedirs(os.path.dirname(escada.CFG_ARQ), exist_ok=True); json.dump(c, open(escada.CFG_ARQ, 'w'))
 PNG = b'\x89PNG\r\n\x1a\n' + b'0' * 64   # as fotos (o conteúdo não importa para os servidores de mentira)
 os.environ['GROQ_API_KEY'] = 'gsk_mentira'; os.environ.pop('ANTHROPIC_API_KEY', None)
-MODO['pc'] = ('defeito', 0.9); CHAMADAS.clear(); r = pede_stella.olha('o botão saiu do lugar', PNG, PNG)
-ok('o PC resolve sozinho quando tem certeza (não gasta nada)', r['degrau'] == 'PC' and CHAMADAS == ['pc'], str(r['caminho']))
-MODO['pc'] = ('nao_sei', 0.3); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG)
-ok('PC não sabe → sobe para o Groq', r['degrau'] == 'Groq' and CHAMADAS == ['pc', 'groq'], str(r['caminho']))
+# 11/12 (dono: "não compensa manter, pode remover"): o modelo de pensar do PC saiu da escada de sempre — a foto começa no Groq
+MODO['pc'] = ('igual', 0.99); MODO['groq'] = ('defeito', 0.9); CHAMADAS.clear(); r = pede_stella.olha('o botão saiu do lugar', PNG, PNG)
+ok('o Groq olha a foto e resolve sozinho quando tem certeza (não gasta nada); o modelo do PC não é chamado', r['degrau'] == 'Groq' and r['veredito'] == 'defeito' and CHAMADAS == ['groq'], str(r['caminho']))
+MODO['groq'] = ('nao_sei', 0.3); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG)
+ok('o Groq não sabe e o padrão é só o grátis: fica para o dono olhar — o PC não entra de reserva', r['veredito'] == 'nao_sei' and CHAMADAS == ['groq'], str(r['caminho']))
 MODO['groq'] = ('defeito', 0.5); CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
-ok('sem a chave do Claude no computador: os degraus pagos são pulados', r['veredito'] == 'nao_sei' and CHAMADAS == ['pc', 'groq'] and 'sem a chave' in r['caminho'][2], ' | '.join(r['caminho']))
+ok('sem a chave do Claude no computador: os degraus pagos são pulados', r['veredito'] == 'nao_sei' and CHAMADAS == ['groq'] and 'sem a chave' in r['caminho'][1], ' | '.join(r['caminho']))
 os.environ['ANTHROPIC_API_KEY'] = 'sk-ant-mentira'; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('com a chave: sobe para o Haiku (o mais barato primeiro)', r['degrau'] == 'Haiku' and CHAMADAS[-1] == 'claude:claude-haiku-5-5', ' | '.join(r['caminho']))
 ok('o gasto do Claude é somado NO CADERNO ÚNICO, nos créditos do mês do plano (1 M entrada + 0,1 M saída no Haiku = US$ 0,15)', abs(CAD.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.15) < 1e-6, str(CAD.pag))
@@ -71,12 +72,12 @@ CAD.fora = True; MODO['sem_credito'] = False; MODO['claude'] = ('defeito', 0.9);
 ok('sem acesso ao caderno: os pagos FECHAM (na dúvida não gasta) e o Groq segue', all(not x.startswith('claude') for x in CHAMADAS) and 'groq' in CHAMADAS, str(CHAMADAS))
 CAD.fora = False
 MODO['pc'] = ('nao_sei', 0.2); MODO['groq'] = ('nao_sei', 0.2); MODO['sem_credito'] = False; CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG)
-ok('o padrão do Argus é só o grátis (regra 23): sem autorização, nunca chama os pagos', all(not x.startswith('claude') for x in CHAMADAS) and CHAMADAS == ['pc', 'groq'], str(CHAMADAS))
+ok('o padrão do Argus é só o grátis (regra 23): sem autorização, nunca chama os pagos', all(not x.startswith('claude') for x in CHAMADAS) and CHAMADAS == ['groq'], str(CHAMADAS))
 JPG = b'\xff\xd8\xff\xe0' + b'0' * 64
 FOTO['pc'] = [{'n': 1, 'veredito': 'nao_sei', 'certeza': 0.3, 'motivo': 'pc'}, {'n': 2, 'veredito': 'igual', 'certeza': 0.9, 'motivo': 'pc'}]
 FOTO['groq'] = [{'n': 1, 'veredito': 'defeito', 'certeza': 0.9, 'motivo': 'o botão saiu do lugar'}, {'n': 2, 'veredito': 'igual', 'certeza': 0.8, 'motivo': 'um pixel na borda'}]
 CHAMADAS.clear(); r = pede_stella.olha_foto(JPG, ['1 · Salvar · posição', '2 · borda · 1 px'])
-ok('foto marcada: o PC sem certeza num número → o Groq olha a foto inteira', r['degrau'] == 'Groq' and CHAMADAS == ['pc:foto', 'groq:foto'] and [x['n'] for x in r['itens']] == [1, 2], str(r))
+ok('foto marcada: o Groq olha a foto inteira (o modelo do PC, mesmo respondendo, não é chamado)', r['degrau'] == 'Groq' and CHAMADAS == ['groq:foto'] and [x['n'] for x in r['itens']] == [1, 2], str(r))
 ok('a frase diz o que ela acha, a certeza e quem olhou', pede_stella.frase(r['itens'][0], r['degrau']) == '1: a Stella acha que parece DEFEITO (certeza 0,9 · Groq): o botão saiu do lugar', pede_stella.frase(r['itens'][0], r['degrau']))
 FOTO['groq'] = [{'n': 1, 'veredito': 'nao_sei', 'certeza': 0.4, 'motivo': 'não dá para ver'}]
 CHAMADAS.clear(); r = pede_stella.olha_foto(JPG, ['1 · Salvar · posição'])
@@ -119,7 +120,7 @@ def _conv(self):
 S.do_POST = _conv; PERGUNTAS.clear(); CHAMADAS.clear()
 r = pede_stella.conversa('Argus, o que você vê?', 'ajustes', ['Ajustes', 'Contas ligadas'], [{'de': 'dono', 'texto': 'Oi'}])
 S.do_POST = _srv_ant
-ok('conversa: A ESCADA QUE SOMA (07/12) — o Groq e o PC pensam JUNTOS; concordaram = vale, sem gastar', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq+PC' and sorted(CHAMADAS) == ['groq:conversa', 'pc:conversa'], str(r))
+ok('conversa: o Groq responde sozinho, sem gastar; o modelo de pensar do PC não é chamado (11/12)', r['texto'] == 'Boa tarde, senhor. Vejo a tela Ajustes.' and r['degrau'] == 'Groq' and CHAMADAS == ['groq:conversa'], str(r) + str(CHAMADAS))
 ok('conversa: a pergunta leva a ficha do Argus, a tela, o que aparece nela e a mensagem', all(x in PERGUNTAS[-1] for x in ('Ficha de personalidade do Argus', 'ajustes', 'Contas ligadas', 'Argus, o que você vê?', 'dono: Oi')), PERGUNTAS[-1][:160])
 ok('conversa: cada degrau tem prazo curto (o dono não espera minutos)', 0 < pede_stella.PRAZO_CONVERSA <= 30)
 # os dois defeitos achados no PC de verdade (15:09–15:10): a Stella não disse nada em 8 tentativas
@@ -128,21 +129,24 @@ ok('o pedido leva o nome LaFouch-Stella (o Cloudflare do Groq barrava o nome do 
 PERGUNTAS.clear(); _srv_ant2 = S.do_POST; S.do_POST = _conv; MODO_PC_LENTO = None
 os.environ['GROQ_API_KEY'] = 'gsk_mentira'
 cotas.poe_plano('sem', 1, 10)   # estes casos provam o canal do Groq e do PC SEM o Claude (o plano volta abaixo)
-cotas.fecha('groq')   # a cota do Groq acabou: a RESERVA (o PC) responde
+cotas.fecha('groq'); CHAMADAS.clear()   # a cota do Groq acabou e não há Claude: o PC NÃO é reserva da conversa (dono 10/12, fala 670: "Tira o Pc")
 r1 = pede_stella.conversa('oi', 'ajustes', [], [])
-S.do_POST = _srv_ant2; cotas.abre('groq')
-ok('B1: sem a cota do Groq e sem o Claude, o PC responde a conversa sozinho (o robô nunca some)', r1['degrau'] == 'PC', str(r1))
+cotas.abre('groq')
+ok('sem a cota do Groq e sem o Claude, o modelo do PC NÃO responde a conversa: ninguém é chamado', r1['degrau'] is None and r1['texto'] is None and CHAMADAS == [], str(r1) + str(CHAMADAS))
+# o CANAL do PC (o Ollama) continua o mesmo para quem o nomeia na ordem (a faixa 'pc' do estudo): provado direto no degrau
+rp = escada.pensa('oi', (), ordem=('PC',), prazo=20)
+S.do_POST = _srv_ant2
+ok('o canal do PC responde quando é nomeado na ordem (a faixa do estudo)', rp['degrau'] == 'PC', str(rp))
 ok('o Ollama recebe contexto de 8 mil (o padrão de 4096 não cabia a foto) e um teto do que escreve (sem teto passava dos 3 min)', any('"num_ctx": 8192' in p and '"num_predict": 500' in p for p in PERGUNTAS if '"model": "qwen3-vl:8b"' in p))
-ok('conversa: o PC responde direto — a conversa vai montada com o pensamento JÁ FECHADO (o molde do modelo do PC é cru: o think falso não valia e a resposta vinha vazia) — e mantém o modelo na placa',
+ok('o canal do PC: a pergunta de texto vai montada com o pensamento JÁ FECHADO (o molde do modelo do PC é cru: o think falso não valia e a resposta vinha vazia) — e mantém o modelo na placa',
    any(json.loads(p).get('prompt', '').endswith('</think>' + chr(10) * 2) and json.loads(p).get('keep_alive') == '30m' for p in PERGUNTAS), PERGUNTAS[-1][:120])
 ok('conversa sem foto vai crua (o Ollama não monta nada por cima: para no fim do JSON)', any(json.loads(p).get('raw') is True and not json.loads(p).get('images') for p in PERGUNTAS))
 ok('conversa_qwen: a mensagem do dono vai inteira, entre o começo do usuário e o assistente com o pensamento vazio',
    escada.conversa_qwen('oi') == '<|im_start|>user' + chr(10) + 'oi<|im_end|>' + chr(10) + '<|im_start|>assistant' + chr(10) + '<think>' + chr(10) * 2 + '</think>' + chr(10) * 2)
-c = escada.cfg(); c['degraus'][0]['url'] = 'http://127.0.0.1:9'   # o PC fora: a conversa vai ao Groq
-json.dump(c, open(escada.CFG_ARQ, 'w')); PERGUNTAS.clear(); S.do_POST = _conv
+PERGUNTAS.clear(); S.do_POST = _conv
 r2 = pede_stella.conversa('oi', 'ajustes', [], [])
-S.do_POST = _srv_ant2; c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
-ok('conversa: no Groq vai o modelo de texto (gpt-oss), nunca o de visão', r2['degrau'] == 'Groq' and any('"model": "openai/gpt-oss-120b"' in p for p in PERGUNTAS) and not any('qwen3.8' in p for p in PERGUNTAS), str(r2))
+S.do_POST = _srv_ant2
+ok('conversa: no Groq vai o modelo de texto (gpt-oss), nunca o de visão — e nada vai ao modelo do PC', r2['degrau'] == 'Groq' and any('"model": "openai/gpt-oss-120b"' in p for p in PERGUNTAS) and not any('qwen3.8' in p or 'qwen3-vl' in p for p in PERGUNTAS), str(r2))
 # OS DEGRAUS POR PERGUNTA (08/12): o grátis responde; sem certeza, sobe para os pagos do plano; sem créditos, fala o melhor que tem
 def _conv_duvida(self):
     n = int(self.headers['content-length']); corpo = json.loads(self.rfile.read(n)); PERGUNTAS.append(json.dumps(corpo, ensure_ascii=False))
@@ -154,23 +158,13 @@ def _conv_duvida(self):
     CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
 escada._SAUDE.clear(); S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
 r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
-ok('a escada que soma: o Groq e o PC sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + os rascunhos e decide', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and sorted(CHAMADAS[:2]) == ['groq', 'pc'] and CHAMADAS[2:] == ['claude:claude-haiku-5-5'] and 'RASCUNHOS DOS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
+ok('o Groq sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + o rascunho e decide (o PC não entra)', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and CHAMADAS == ['groq', 'claude:claude-haiku-5-5'] and 'RASCUNHOS DOS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
 ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
 cotas.poe_plano('sem', 1, 10); CHAMADAS.clear()
 r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
-ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a melhor resposta que tem', r4['texto'] == 'Acho que falta pouco.' and sorted(CHAMADAS) == ['groq', 'pc'], str(r4) + str(CHAMADAS))
+ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a resposta do Groq, sem chamar o PC', r4['texto'] == 'Acho que falta pouco.' and CHAMADAS == ['groq'], str(r4) + str(CHAMADAS))
 ok('a reserva nunca é tocada na conversa', not any(k.endswith('-tocada') for k in CAD.pend), str(list(CAD.pend)))
 S.do_POST = _srv_ant2; cotas.poe_plano('max', 1, 10)
-GER = []
-class SG(http.server.BaseHTTPRequestHandler):
-    def log_message(self, *a): pass
-    def do_POST(self):
-        n = int(self.headers['content-length']); GER.append((self.path, json.loads(self.rfile.read(n)))); b = b'{}'
-        self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
-sg = socketserver.ThreadingTCPServer(('127.0.0.1', 0), SG); threading.Thread(target=sg.serve_forever, daemon=True).start()
-c['degraus'][0]['url'] = 'http://127.0.0.1:%d' % sg.server_address[1]; json.dump(c, open(escada.CFG_ARQ, 'w'))
-ok('o vigia aquece o modelo do PC ao entrar (a 1ª resposta não espera a carga)', escada.aquece_pc() and GER[0][0] == '/api/generate' and GER[0][1].get('keep_alive') == '30m', str(GER))
-sg.shutdown(); c['degraus'][0]['url'] = U; json.dump(c, open(escada.CFG_ARQ, 'w'))
 ok('um cérebro só: a escada mora na casa da Stella, e não no Argus', os.path.isfile(casa.cerebro('escada.py')) and not os.path.exists(casa.robo('argus', 'motor', 'escada.py')))
 srv.shutdown()
 print('RESULTADO: %d/%d' % (sum(c for _, c, _ in R), len(R))); sys.exit(0 if all(c for _, c, _ in R) else 1)

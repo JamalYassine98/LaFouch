@@ -94,7 +94,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     c = {'id': '%s-%d' % (robo, int(time.time() * 1000)), 'robo': robo, 'em': em or time.strftime('%Y-%m-%dT%H:%M:%S'), 'pedido': (pedido or '')[:300],
          'tela': tela, 'resposta': (resposta or '')[:300], 'acao': acao, 'resultado': (resultado or '')[:200], 'veredito': None}
     if estranhos: c['estudar'] = list(estranhos)[:6]
-    if degrau: c['degrau'] = str(degrau)[:40]   # quem respondeu (Memória · Groq+PC · Haiku…): o aprender com o uso só conta o que foi PENSADO
+    if degrau: c['degrau'] = str(degrau)[:40]   # quem respondeu (Memória · Groq · Haiku…): o aprender com o uso só conta o que foi PENSADO
     _soma('casos.jsonl', c); return c['id']
 
 
