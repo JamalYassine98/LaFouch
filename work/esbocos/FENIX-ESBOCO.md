@@ -71,6 +71,11 @@ entra no PC (a faixa 'pc' do estudo continua); Groq fora → Haiku sem ensinar; 
 O DONO DISSE QUE ESTÁ ERRADO EM DOIS PONTOS (11/12): (1) "você esqueceu de considerar a máquina inteligente que escolhe o motor";
 (2) "não consegui pensar agora está errado, era para ele acessar a memória". NADA disso foi corrigido ainda: ele pediu só estudo.
 
+### O RENASCER está quebrado — FICA NO FUTURO (dono 11/12)
+"Precisaríamos uma melhor 'bateria' e metodologia de como fazer vocês renascerem CORRETAMENTE, pois o Argus vai precisar saber disso."
+O que aconteceu: a renascida leu só o resumo e errou; e o medidor (`status.py`) mandou renascer de novo horas depois, porque mede o
+tamanho da conversa e não o que se perde ao renascer. NÃO renascer só porque o medidor mandou: perguntar ao dono. Sem esboço ainda.
+
 ### O que NÃO foi lido com os próprios olhos (só pelo relatório dos leitores)
 A lista viva de 02 a 06/12 · a memória do projeto entrada por entrada · cada esboço em detalhe · as falas 449 a 601 com o contexto novo.
 
