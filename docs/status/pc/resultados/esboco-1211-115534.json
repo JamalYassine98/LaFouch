@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 08:56:13",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.18,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.38,
+  "cinco_horas": 0.1,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 08:57:13",
+ "minutos": 0.8,
+ "resumo": "Não consegui gravar os dois pedidos: a pasta do plantão (`/mnt/d/Stella/central`) está fora das pastas que esta sessão pode acessar, e o `ls` foi bloqueado. Não tentei contornar esse bloqueio; o `fala.wav` de origem existe, mas copiar e gravar `pedidos/ouve-prova-1.json` e `ouve-prova-2.json` precisa de acesso à pasta, que só o dono ou o plantão pode liberar.",
+ "voltas": 6,
+ "custo_usd": 0.009441380000000001
 }
