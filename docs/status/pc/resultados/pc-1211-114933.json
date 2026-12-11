@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 08:50:10",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.18,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.37,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 08:52:02",
+ "minutos": 1.7,
+ "resumo": "O estudo da matéria C está na fila do plantão, mas ainda não tem número. Quando conferi, `resultados/estuda-identidade-c1-1211.log` não existia.\n\n- **O que mudou:** melhorei o `identidade_passo1.py` em vez de criar outro. Ele agora usa 300 pessoas reais por língua, do livro do Common Voice. Cada cadastro tem 1, 2, 3, 5, 8 ou 15 s de fala. A prova é uma frase curta dela, inteira e cortada em 2 s.\n- **O que ele vai medir:** os cortes e a \"dúvida\" saem da metade A das pessoas e são provados na metade B, que o corte nunca viu. Ele também mede o 1º lugar entre 20 e 100 outras pessoas. Nenhum áudio é guardado.\n- **Prova que rodei:** só a conferência de que o arquivo compila (ok). O estudo em si ainda não rodou, e não rodei o conjunto de provas.\n- **Commits no main:** `dc268bef9` (o estudo) e o da ficha, que registra o id `estuda-identidade-c1-1211` na seção MEDIDAS.\n- **Falta:** quando o log sair, copiar para a ficha o menor tempo de cadastro com erro ≤ 1% e o ponto da dúvida.",
+ "voltas": 20,
+ "custo_usd": 0.34952240000000007
 }
