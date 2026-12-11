@@ -8,8 +8,21 @@
  "comeco": "2026-12-11 13:48:26",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "parado",
  "conta": "plano",
  "teto_hoje_usd": 41.03,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.46,
+  "cinco_horas": 0.27,
+  "estado": "allowed"
+ },
+ "saiu": -9,
+ "fim": "2026-12-11 14:18:25",
+ "minutos": 29.8,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "motivo": "o dono mandou parar"
 }
