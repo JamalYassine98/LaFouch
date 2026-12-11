@@ -229,6 +229,7 @@
 - **argus-repartido** — SUPERADO pelo Argus novo (Fase A aprovada 02/12 00:59; Fase B aprovada 02/12 07:16)
 - **argus-retratos-app** — APROVADO 26/11 12:28 — lote 1 gravado como aprovado; as outras 17 telas do mapa (retrato = hoje) e o Início (= esboço) o ESBOCO grava em seguida
 - **argus-retratos-site** — APROVADAS e gravadas nas 59 (30/11 03:08, OK do dono)
+- **as ferramentas da Stella no padrão (a reestruturação)** — esboço pronto — esperando o dono (work/esbocos/stella-ferramentas/ESBOCO.md)
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
 - **b4-testlab-nuvem** — APROVADO 02/12 13:22 — implementar depois da central da Stella
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
