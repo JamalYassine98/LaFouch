@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "apontar no cartão da Fênix para as palavras do dono (PROPOSTAS-DO-DONO)",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796954473.7159312,
+   "r": "cartão da Fênix e recado à ESBOCO renascida apontando para as palavras do dono sobre a escada nova (PROPOSTAS-DO-DONO, 20:11–21:18)"
+  },
   {
    "t": 1796953953.8631365,
    "r": "PROPOSTAS-DO-DONO-07-a-10-12.md no main (a57d2cf66): falas do dono relidas da conversa até a 461 + 15:04–22:42 das anotações; INCOMPLETO (falta reler 449 e 463–689) — continua quando o teto de leituras abrir"
@@ -40,13 +42,9 @@
   {
    "t": 1796943171.0786095,
    "r": "v686 mandada publicar: o microfone ouve na língua da conversa (cérebro manda 'lingua'); a regra do NOME no microfone (05/12) ficou como está — perguntei ao dono"
-  },
-  {
-   "t": 1796942317.1042109,
-   "r": "a voz voltou: o motor de voz escreve o próprio registro (antes, Errno 22 em toda fala desde as 17:26, quando o plantão religou); provado no PC: motor novo, 'Buenos días, señor.' FALA PRONTA"
   }
  ],
- "leu": 1796954432.5087938,
+ "leu": 1796954473.1981533,
  "bateria": {
   "C": 279150,
   "B": 108834,
