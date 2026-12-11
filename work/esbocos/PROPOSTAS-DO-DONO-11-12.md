@@ -1081,3 +1081,18 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 293 · 20:25 · Contexto: a sessão disse que a parte do app e da nuvem (o canal até o celular fora da mesa; o app aceitar o Argus pedindo a vez) não era dela pela regra 1b, e perguntou: a APP e a NUVEM respondem os recados, ou o dono autoriza por escrito a ESBOCO a ler e mexer no app e na nuvem para isso?
 > Não existe sessão app e nuvem, te dou autorização
+
+294 · 20:30 · Contexto: a sessão disse que não sabia se o PC estava ligado (a ligação dela com o PC tinha caído).
+> O pc esta ligado, continue
+
+295 · 20:31
+> me passe o prompt para repassar
+
+296 · 20:52
+> só para recaptular e garantir que você sabe o que esta fazendo:
+> A stella é o cerébro, o argus é parte da stella, as sessões são parte do argus, logo as sessões são parte da Stella.
+>
+> duvida: por que as sessões precisam renascer, mas o argus e os robôs não?
+
+297 · 20:53 · Contexto: a sessão respondeu que a diferença é onde a memória fica: o robô não carrega a conversa (pergunta curta + a memória da Stella); a sessão guarda tudo na própria conversa e relê tudo.
+> então tecnicamente tem uma forma de deixar mais eficiente para as sessões baseando na mesma forma dos robôs?
