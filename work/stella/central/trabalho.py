@@ -48,7 +48,7 @@ _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
 # (o rate_limit_event do stream-json; sem a hora, PLANO_DESCANSA). Qualquer outra falha do plano também segue uma vez pelos créditos.
 # Os créditos têm o TETO DO DIA = o que sobra ÷ os dias que faltam até CREDITO_ATE ("com calma, que eu quero ver os progressos");
 # passou do teto, acabou ou passou a data → sem créditos, o trabalho para com o motivo. Cada trabalho anota o custo (caderno + resultado).
-CREDITO_ATE = '2026-12-11 23:59'
+CREDITO_ATE = '2026-12-12 02:00'   # dono 11/12: "ele termina sábado mais ou menos 2 da manhã" (antes: 11/12 23:59)
 GASTOS = os.path.join(SESSOES, 'gasto-api.jsonl')
 PLANO_CHEIO = os.path.join(SESSOES, 'plano.json')   # o que o Claude Code disse do plano na última vez (o uso e até quando está cheio)
 PLANO_DESCANSA = 3600   # s: limite sem a hora da volta (só pela frase) → os novos trabalhos vão aos créditos por este tempo
