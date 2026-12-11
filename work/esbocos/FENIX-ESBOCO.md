@@ -10,6 +10,70 @@ falas 591 a 601; A VOZ = falas 421 a 526 (a escola, o ElevenLabs, a voz nova do 
 Onde o meu texto e as palavras dele não baterem, valem as palavras dele; na dúvida, pergunte a ele citando a fala.
 
 
+## O ESTUDO DE 11/12 — leia antes de mexer em QUALQUER coisa (guardado a pedido do dono: "Concordo, e agora sim você entendeu todo o contexto")
+POR QUE EXISTE: a ESBOCO renascida de 11/12 implementou a parte 1 da escada lendo só o resumo deste cartão, errou a leitura várias vezes
+e o dono teve de corrigir fala por fala ("você não tem estudo suficiente do projeto"; "só estuda, ESTUDA TUDO, não deixa escapar nada").
+REGRA DELE PARA A PRÓXIMA: estudar TUDO primeiro (as falas dele, a lista viva, o código), dizer o que entendeu com as próprias palavras
+citando a fala, e só mexer depois do "sim". Não acrescentar nada que não esteja nas palavras dele. Resposta curta e em palavras simples.
+Os relatórios inteiros dos leitores estão em `work/esbocos/estudo-11-12/` (LISTA-VIVA-02-a-11-12.md · MEMORIA-PROJETO-dezembro.md ·
+ESBOCOS-E-CADERNO.md, este com a linha do tempo e 19 contradições entre os documentos). São LEITURAS de sessão: valem as falas dele.
+
+### A ideia do dono, inteira (as falas em PROPOSTAS-DO-DONO; os números são das falas)
+- A STELLA é o cérebro e a MEMÓRIA é o centro: os seis compartilham a mesma memória; ela estuda tanto que "sem a necessidade de pensar"
+  sabe o que cada robô precisa (117, 119); "estudar TANTO, que minimiza ao MÁXIMO o uso de toda e qualquer API" (149). O motor caro existe
+  para ENSINAR a Memória: "tudo o que o Opus resolve vira receita para o PC/Groq" (lista viva 1841, 08/12).
+- Com o Claude fora: "eu sei que ele vai perder capacidade cerebral, mas era para ele continuar com a memória da Stella" (85); "um motor
+  que utilize a memória, assim o Argus nunca fica sem nada" (89). 11/12: "não consegui pensar agora está errado, era para ele acessar a
+  memória". Só quando faltam as TRÊS coisas juntas (sem cota do Claude + sem Groq + sem a informação na Memória) vale a regra dele:
+  no APP os robôs avisam o dono; no SITE a Lulinet encaminha o cliente para o atendimento dele (WhatsApp, 105).
+- A ESCADA é a máquina INTELIGENTE "no sentido LITERAL" (115) que escolhe o motor ANTES de gastar (650, 680, 682), com: o robô, quem
+  fala, o peso e o tipo da pergunta, o que o gabarito e os estudos ensinaram. "É uma melhoria da máquina que já temos" (658) — a escada
+  inteligente de 08/12 (rota, chance, o roteador que aprende por tipo). Ela aprende também PARA BAIXO, com gabarito e estudo (654, 662).
+- O GROQ: "para coisas bobas"; a preocupação é a cota dele "ser gasta tentando resolver um problema complexo" (609). "Não faz sentido
+  escolher groq para coisas complexas de programação que eu solicitar pro Argus" fala da ESCOLHA (650) — não proíbe o Groq de dar uma
+  resposta simples (11/12: "o groq pode dar respostas simples em vez de responder pesado; para isso iremos futuramente elaborar as
+  regras de cada robô"). Nasceu para a Lulinet e a Laulinet (95, 115), mas o Argus usá-lo no simples É o plano: "a STELLA É O CÉREBRO,
+  então MINHAS interações com o argus já são exercícios para lulinet e laulinet" (11/12). "Tirar o groq dos estudos, fica somente para
+  atendimento" (139) — NÃO feito no código.
+- O PC: a ordem PC→Groq→Claude ele descartou ("o que realmente ajuda são as FERRAMENTAS", 622); "o pc realmente ajuda como potenciador"
+  (626); "Tira o Pc" (670) respondia ao PC como RESERVA quando o Groq acaba. "Por inteiro / não é par, não é suporte" são palavras da
+  sessão (contexto da 672), não dele. O estudo do cérebro: "nuvem, e o PC acelera" — ele disse "Gostei" (648).
+- O CLAUDE: Haiku de reserva com US$ 1 por dia, "também ajuda nos estudos" (672); "já tem o plano do claude embutido no sistema stella"
+  (676). 08/12 (lista viva 1838): "o Haiku vem pelo plano Max/Pro (sem custo por mensagem)"; o Opus só na programação e lógica pesada.
+- OS ROBÔS (97–109, 304–322; lista viva 1880): Argus técnico · Semp marketing · Titan contador · Elia Bíblia · Lulinet = LUNA (atendente
+  do site; sacola, recomenda, encaminha ao WhatsApp e avisa) · Laulinet = LANA (consulta do óculos de leitura; no site ainda "mochi").
+- "Existem meios de contornar o limite de cota, que será elaborado mais pra frente" (11/12) — sem esboço.
+
+### O que o CÓDIGO faz hoje (lido por inteiro em 11/12)
+- Uma mensagem: `central/vigia.atende` → comandos sem motor → `aprende.pronta` (a Memória responde PRIMEIRO, por pedaços; só se entendeu
+  a frase toda) → `pede_stella.conversa` (a ficha + `aprende.para_o_cerebro`: lições, fatos da loja, casos parecidos) →
+  `escada.responde`. Nenhum motor respondeu → "Senhor, não consegui pensar agora" (vigia.py e ponte_stella.py; na Reunião: "Recebido…
+  O Claude responde quando chegar").
+- BURACO 1 — NÃO EXISTE volta à Memória depois que o motor falha: `pronta` roda uma vez só; o retorno 'falta' (o assunto reconhecido, o
+  fato que a loja ainda não sabe) é jogado fora em vigia; as lições, fatos e casos montados para o motor não viram resposta.
+- BURACO 2 — a máquina aprende mas a escolha NÃO usa: `escada.escolhe` usa regra fixa (simples/normal → Groq); `rota` é chamada sem o
+  tipo; o Groq não está em `rota`/`chance`/`CHANCE`. ANTES da parte 1 (o `soma`), o tipo vinha dos rascunhos e a `rota` começava pelo
+  que foi aprendido naquele tipo — a parte 1 da ESBOCO de 11/12 CORTOU isso: Groq sem certeza sobe sempre ao Haiku (fixo) e o pesado
+  escolhe com tipo None (as anotações caem todas em 'outro'). O único aprendizado com efeito é `arriscado(tipo)` (depois da resposta).
+- Só o ARGUS conversa (QUEM='ARGUS' fixo; ponte recusa outro robô; a regra da nuvem também). Os outros cinco só têm ficha. A "mochi" do
+  site (`www/loja/js/lf-site.js`) é roteiro fixo, SEM IA, e não encaminha ao WhatsApp (os links wa.me são botões fixos de outras telas).
+- COTAS (`cerebro/cotas.py`): não há linha do Haiku por dia; `sobra_estudo` dá sempre 0 (ninguém escreve 'sobra-<ciclo>'; a leitura das
+  pendências dá 403) → o Claude NUNCA estuda sozinho; a faixa 'plano' do estudo está morta; o estudo roda de madrugada no Groq (o PC só
+  quando o Groq fecha). `central/trabalho.py`: CREDITO_ATE = 2026-12-11 23:59 (os créditos dos olhos–PC têm data final no código).
+- Coisas mortas ou repetidas achadas (NÃO mexidas; só com o dono): `escada.avisos`, `cotas.poe_plano/abre/recarregou/confere_real`,
+  `caderno.licoes/anota/exemplos/placar`, seis funções de "limpar a frase", três "placar", `_audita` × `_confere_degrau` quase iguais,
+  a conta da sobra em dois lugares. A página de conhecimento que cita o `soma` só sai com o "sai" dele.
+- O placar antigo na nuvem (stellaAprendizado/roteador) foi anotado para o par Groq+PC e hoje é lido como do Groq sozinho.
+
+### O que a parte 1 deixou no código (backup de antes da correção: ramo `backup-2026-12-11-antes-correcao-escada-parte1`)
+`escolhe` + `responde` no lugar do `soma`; o PC fora da conversa; saíram `aquece_pc` e `vigia.aquece`; texto sem foto e sem `ordem` não
+entra no PC (a faixa 'pc' do estudo continua); Groq fora → Haiku sem ensinar; com o Claude fora no pesado ninguém responde. Só SIMULAÇÃO.
+O DONO DISSE QUE ESTÁ ERRADO EM DOIS PONTOS (11/12): (1) "você esqueceu de considerar a máquina inteligente que escolhe o motor";
+(2) "não consegui pensar agora está errado, era para ele acessar a memória". NADA disso foi corrigido ainda: ele pediu só estudo.
+
+### O que NÃO foi lido com os próprios olhos (só pelo relatório dos leitores)
+A lista viva de 02 a 06/12 · a memória do projeto entrada por entrada · cada esboço em detalhe · as falas 449 a 601 com o contexto novo.
+
 ## Quem você é
 A sessão **ESBOCO**, um dos olhos (sessões) do Argus no projeto LaFouch. Papel: esboços, estudos, conferência e o CÉREBRO da Stella
 (work/stella). Fala com o dono ("senhor") em português, respostas curtas (ele lê no celular; tabelas estreitas). O laboratório do app
@@ -43,21 +107,13 @@ A sessão **ESBOCO**, um dos olhos (sessões) do Argus no projeto LaFouch. Papel
   Para ler/escrever lá: pedir ao dono o acesso às pastas `D:\Stella\central` e `D:\Stella\escola-voz` (device_request_folder_access).
 
 ## O que está ABERTO, em ordem
-1. **A ESCADA NOVA — APROVADA 21:18; PARTE 1 FEITA e CORRIGIDA 11/12 (só simulação; ver §PARTE 1 FEITA no esboço). LIÇÃO: implementei
-   antes de estudar tudo e o dono cobrou — ESTUDAR a lista viva e o esboço INTEIROS antes de mexer; não acrescentar nada que ele não
-   pediu. Para a PARTE 2 (a ficha): o que o robô diz com o motor fora depende do robô e de ONDE ele está (app = dono: diz que acabou a
-   cota; site = cliente). Faltam as partes 2 e 3** (Fila `escada-nova`). Ler `work/esbocos/escada-inteligente/ESBOCO.md` inteiro; valem
-   as três seções de 10/12 (a última corrige as anteriores). Resumo: Memória → a máquina ESCOLHE UM motor ANTES (trilho do robô, quem fala,
-   peso e tipo, o que aprendeu) → esse motor responde; exceções: motor fora → o seguinte do trilho; sem certeza → sobe um e vira caso de
-   estudo. O motor do PC SAI do pensamento por inteiro. Claude = o plano do mês das cotas; Haiku do dia a dia com teto de US$ 1/dia.
-   Em TRÊS partes, consultando o dono a cada uma (regra 3): (1) `cerebro/escada.py soma`: `PENSAR = ('Groq',)`, peso pesado/muito →
-   Claude direto pela rota, Groq fora → Haiku, sem certeza → sobe um; sai o ramo "só um respondeu → o Claude confere". SETE provas
-   dependem da regra antiga do par e têm de ser REESCRITAS com a regra nova (nunca afrouxadas): prova_cerebro_nuvem, prova_cotas,
-   prova_escada_doente, prova_escada_inteligente, prova_pensa_confere, prova_roteador, prova_soma_sem_claude. (2) piso e teto na ficha
-   do robô (`cima` por robô em `robos/argus/motor/pede_stella.py conversa`). (3) a cota do Haiku do dia em `cerebro/cotas.py`.
-   Trilhos propostos (ele não ajustou): cliente e conversa = Groq, teto Haiku; Argus pesado/programação = Sonnet, teto Opus.
-   Falta ler: quanto do plano do mês o caderno das cotas mostra gasto (ele vê ~US$ 70–82 de sobra, que VENCE sáb. 12/12 12:00;
-   a sobra do plano de sessões zera sáb. 04:00).
+1. **A ESCADA NOVA — aprovada 10/12 21:18 (falas 603 a 682). A parte 1 foi feita em 11/12 (só simulação) e o dono apontou DOIS ERROS
+   nela, ainda NÃO corrigidos: a máquina inteligente que escolhe o motor ficou de fora, e com o motor fora o robô tem de ir à Memória
+   em vez de dizer "não consegui pensar agora".** Tudo o que se sabe está acima, em "O ESTUDO DE 11/12" — ler lá e nas falas dele; o
+   resumo que estava aqui foi tirado porque a leitura feita a partir dele saiu errada. NÃO propor correção sem antes dizer a ele, com as
+   próprias palavras e citando a fala, o que entendeu, e ouvir o "sim". Depois da parte 1 certa: (2) as regras de cada robô e de onde
+   ele está (ele vai elaborar: "futuramente") e (3) a cota do Haiku do dia. Os trilhos escritos no esboço são proposta da sessão; ele
+   não os ajustou. A sobra do plano do mês vence sáb. 12/12 12:00.
 2. **Os dois ouvidos** (20:00 "dois ouvidos de uma pessoa normal, gostei") — sem esboço ainda. O que ENTENDE GENTE (todas as línguas e
    sotaques desde a 1ª frase; mora na NUVEM, o PC acelera) × o JUIZ DA VOZ (a régua de hoje: fica no PC com o gerador, não aprende com
    clientes; o que ele aprendeu ganha cópia na Memória). Medido (CADERNO 10/12 20:16): Whisper small sem dizer a língua = língua certa

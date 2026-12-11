@@ -1,0 +1,647 @@
+# Relatório: entradas de 02/12/2026 a 11/12/2026 em /home/claude/lafouch/docs/FALTA-APROVAR-15-11.md
+
+Li as linhas 1655 a 1883 (a última; o arquivo tem 1884 linhas). São todas as entradas desse período, e li cada uma inteira. Não modifiquei nem executei nada.
+
+**Formato:**
+- Cada item traz o número da linha, a data/hora e um resumo fiel. O que está entre aspas é transcrição literal do arquivo.
+- Quando o próprio arquivo diz que uma entrada substitui ou supera outra, aparece como **[SUPERAÇÃO segundo o arquivo]**.
+- As linhas 1672, 1675, 1676, 1678 e 1680 usam o formato "03/12 HH:MM", sem o ano.
+- As linhas 1801 a 1874 trazem só a data, sem hora (ou "manhã", "noite").
+- Entradas fora do escopo pedido (site, tema claro) aparecem marcadas como tais, em uma linha.
+
+---
+
+## 02/12/2026
+
+- **1655 · 02/12 17:28 (Argus, rosto):** aprovado o MAPA DAS CENAS DO ARGUS (quando cada rosto e o aro aparecem). A tabela está em work/argus/esbocos/mesa-stella/PERSONALIDADE-ARGUS.md §Cenas.
+  - Comemorar reaproveita "Assentindo sorrindo + onda verde".
+  - O alerta do aro tem 2 degraus (amarelo → vermelho, em código).
+  - No Flow: Negando, Virando-direita e Desculpar-se (novo). Dono: "pode fazer no flow".
+- **1656 · 02/12 18:03 (Argus):** aprovada ("perfeito") a FOTO DE FIM do Desculpar-se: work/argus/esbocos/argus-aro-3d/flow/argus-fim-desculpar-v4.png (Nano Banana Pro, 0 créditos).
+  - Regras do arrependimento leve: olhar foge um pouco; pálpebras naturais; sobrancelhas no lugar; boca solta; cabeça 3–5°.
+  - As tentativas v1, v2 e v3 estão em work/obsoletos/esbocos/argus-desculpar-02-12.
+  - Próximo: elaborar o vídeo (6 s) antes de gastar.
+  - Também feitos: Virando-direita (4 s) e Negando (4 s, virou só para a esquerda, "refazer"), na conta jamalaliyassine.
+- **1657 · 02/12 18:12 (Argus):** aprovado ("agora sim, perfeito") o vídeo DESCULPAR-SE: flow/rostos/desculpar-flow.mp4 (Flow Omni 1.2 Flash, 720p, 6 s, 18 créditos da jamalaliyassine98).
+  - Lições: "nunca nomear o sorriso no texto"; pedir movimento de mão única; conferir os 2 primeiros segundos de 0,2 em 0,2 s.
+  - Falta: pôr o aro (rosto.py) e o Negando.
+- **1658 · 02/12 18:31 (Argus):** aprovado o vídeo VIRANDO PARA A DIREITA (Flow, 4 s). Falta baixar para flow/rostos/ e pôr o aro. Dos vídeos do Flow só falta o NEGANDO (plano em 3 pedaços A1, A2, B).
+- **1659 · 02/12 18:33 (Argus):** aprovados DOIS NEGANDOS, com A1 comum e A2/B próprios (~48 créditos na lafouch.eyewear):
+  - FIRME: regra, selo, pular etapa, visita educada; olhos abertos, rosto neutro.
+  - COM PESAR: quando não consegue fazer algo; piscada lenta, lábios apertados.
+
+## 03/12/2026
+
+- **1660 · 03/12 05:35 (Argus):** o Negando (com pesar) ainda RODA a cabeça e fica POR ÚLTIMO. Arquivos em flow/rostos/negando/. Próximo: vozes.
+- **1661 · 03/12 05:59 (vozes, PC × nuvem):** a voz pode ser GERADA no PC ou na NUVEM. A RÉGUA é a mesma nos dois, então o resultado é o mesmo.
+  - PRIORIDADE: gera no PC (mais rápido); com o PC indisponível, gera na nuvem.
+  - Vale para vozes leves (Kokoro). Vozes pesadas (Chatterbox) e boca seguem só no PC ("placa na nuvem custa — regra 23").
+  - O banco de falas fica guardado na nuvem. A régua liga primeiro no plantão do PC; a régua na nuvem vem com a Fase B.
+  - **[SUPERAÇÃO segundo o arquivo]** "Substitui, para vozes leves, a regra de 28/11 'frase nova sem PC sai em texto'".
+- **1662 · 03/12 06:10–06:20 (ESBOCO, setor voz do Argus):** work/argus/setor_voz/ com régua integrada, selo próprio e prova parteV1_voz 8/8. O plantão aceita pedido de voz e se atualiza sozinho do main.
+  - Achado: o sotaque caiu por gerar as palavras SEM o ponto final.
+  - v4: cada frase com o seu ponto e as pausas do nativo. Backup: backup-2026-12-03-antes-setor-voz.
+- **1663 · 03/12 06:24 (ideia do dono):** CENTRAL DO ARGUS NO PC.
+  - Dois cliques no escudinho abrem uma janela (estado, ao vivo, últimos resultados, Pausar, Conferir o app agora).
+  - O plantão roda escondido.
+  - Esboço: work/argus/esbocos/central-pc/esboco.png.
+- **1664 · 03/12 06:27–06:28:** aprovada a CENTRAL DO ARGUS NO PC.
+  - Papel: no APP (Sala do Argus) ele confere o app; na CENTRAL do PC faz DIAGNÓSTICO de outras coisas (vozes, falha do plantão).
+  - "Conferir o app agora" fica por enquanto.
+- **1665 · 03/12 07:57 (Mesa da Stella):** aprovados cinco pontos.
+  - (1) Sem o topo dentro da Stella.
+  - (2) O GLOBO abre a CENTRAL STELLA (Pendências | Máquinas).
+  - (3) CAIXA DE MENSAGENS embaixo ("Fale com a Stella…", microfone, enviar), "funciona com a 112b".
+  - (4) Sino = opção a.
+  - (5) Máquinas = opção A: retratos com bolinha verde (bem), amarela (estudando/atenção) ou vermelha (erro).
+  - A Central do PC abre a MESMA tela.
+  - **[SUPERAÇÃO segundo o arquivo]** "Supera a janela própria da Central do Argus (06:27) e o esboco.png de 03/12".
+- **1666 · 03/12 08:40:** CAIXA DE CONVERSA ÚNICA para a Stella, os 6 robôs e a SALA DO ARGUS. "Um componente só, num lugar só."
+  - **[SUPERAÇÃO segundo o arquivo]** Substitui o botão único estilo WhatsApp da Sala do Argus (01/12 21:50).
+  - Também: conversa NA MESA DE REUNIÃO (balão no lugar de cada robô, quem fala cresce), mesa_reuniao.mp4.
+- **1667 · 03/12 08:55:** aprovada a CONVERSA NA MESA DE REUNIÃO.
+  - A mensagem do dono some quando respondem.
+  - Texto grande: a caixa cresce até 4 linhas.
+  - "A conversa funciona com a 112b (IA)."
+- **1668 · 03/12 09:09:** aprovados 4 pontos.
+  - (1) O balão nunca cobre outro retrato.
+  - (2) CONVERSAS = opção A (ícone de dois balões; janela "Conversas").
+  - (3) Central no PC = Pendências e Máquinas lado a lado.
+  - (4) O sim pedido no balão do robô + trava AZULADA.
+  - Aberto: o teclado.
+- **1669 · 03/12 10:14:** aprovado o TECLADO (opção A): teclado, Mesa e holograma num movimento só; a caixa fica 16 px acima do teclado.
+- **1670 · 03/12 10:21:** a S.T.E.L.L.A é um espaço especial, SEM a barra de baixo e sem o topo.
+  - PC/tablet da Mesa fica para o futuro ("trabalhamos tudo no PC quando chegar a hora").
+  - LaFouch Teste pronto, o que libera a central da Stella na nuvem.
+  - Ordem: montável da Mesa + Central → APP no Teste; Máquinas depois do plantão na nuvem; conversa com a 112b.
+- **1672 · 03/12 12:08 (fora do escopo, site):** o site continua na Cloudflare Pages, publicado do PC. Também o pedido de a porta do Argus retomar de onde parou ("já caiu 4×").
+- **1673 · 03/12 12:36–12:40 (réguas / Argus):** a ferramenta de gestos é "da casa" (os seis e o marketing do Semp).
+  - As RÉGUAS (voz e gesto) todos usam para MEDIR. O Argus é o DONO delas: "só ele dá o selo e guarda a versão oficial, que só o dono altera" ("assim a função real do Argus fica melhor definida").
+  - Falta o nome do estúdio (sugestão "Estúdio da Stella").
+- **1675 · 03/12 14:12:** aprovado o fundamento da organização da casa.
+  - Stella = reunião.
+  - Central = diagnóstico/estudos/arquivo das pendências.
+  - Botões = mesa de trabalho.
+  - Início B: Finanças·Titan, Marketing·Semp, Pessoas·Luna.
+  - Sala de cada robô: "o trabalho é a cena".
+  - Primeiro a implementar: a SALA DO ARGUS.
+- **1676 · 03/12 14:17:** aprovada a Sala do Argus no celular. A Mesa de trabalho do Argus = Ajustes até ser elaborada.
+- **1678 · 03/12 14:41:** o ARGUS NOVO (Fase A: roda no PC do dono, retoma se cair, reserva na nuvem do Google com o PC desligado) fica pronto o mais rápido possível, ANTES DE QUALQUER MUDANÇA.
+  - Dono: "Droga! E é esse que eu quero que fique pronto o mais rápido possível antes de qualquer mudança".
+  - Até lá, nenhuma publicação nem mudança nova.
+- **1680 · 03/12 17:39:** aprovado o Teste ao vivo no celular (Fila 123), prioridade máxima. Ordem: NUVEM → ESBOCO → APP.
+- **1681 · 03/12 21:59 (sessões entram no Teste):** ícone COPIAR na janela do código, que copia "Claude, entra no Teste ao vivo do LaFouch Teste (vNNN) com o código NNNNNN — vale até HH:MM.". Também o conserto de src/97-janela.js.
+- **1682 · 03/12 22:30 (ferramenta de voz):** aprovado o desenho da FERRAMENTA DE VOZ nova (DESENHO-FERRAMENTA-VOZ.md).
+  - UMA ferramenta com divisões: porta · verdade · geração · régua em 3 perguntas · escolha · provas.
+  - "a verdade é a voz humana".
+  - Toda medida só entra se acertar os casos julgados pelo ouvido do dono. Feita em 6 partes, cada uma com o dono.
+- **1683 · 03/12 22:43–22:45 (princípio da voz):** "A FERRAMENTA é a chave para gerar as vozes, NÃO as correções da sessão".
+  - A ferramenta = verdade humana + BANCO DE ERROS ("o que não deve ser"), alimentado pelo OUVIDO do dono.
+  - "ninguém conserta a voz à mão".
+- **1684 · 03/12 23:05 (ideia):** o AJUDANTE DE VOZ mora na CENTRAL STELLA, junto dos estudos dos robôs. A ponte hoje: D:\Argus\VOZ.bat + regua/aprende.py (banco de erros em D:\Argus\caixa\erros).
+- **1685 · 03/12 23:13–23:20 (voz):** o Guardião "ainda soa robótico". O teste com o timbre de um PARAGUAIO REAL (Common Voice CC0, paraguaio-b0be) deu semelhança 0,88. Dono: "surpreendente, eu gostei como ficou". A ferramenta usa 6 números.
+- **1686 · 03/12 23:31:** decidido o timbre do ARGUS = voz escolhe-7: "essa voz eu gostei e fica pro argus". Guardada como verdade/vozes/argus.wav. Próximo: a mesma voz no Qwen3-TTS.
+- **1687 · 03/12 23:31–23:52:** o Qwen3-TTS clonando a voz passou pela 1ª vez a naturalidade 4,0.
+  - A tomada 04 "esfuerXo, fraXe" entrou no banco; nova medida s_centro_hz.
+  - Tomada 07: "melhorou, mas ainda soa robótico, extremamente sutil".
+  - VOZ.bat agora gera pelo Qwen (8 tomadas) e a régua escolhe.
+
+## 04/12/2026
+
+- **1688 · 04/12 00:24:** aprovadas as partes 1 e 2 do super patch da Stella ("só me ajuda a terminar isto").
+  - (1) O MOUSE do Claude + FALE COM O CLAUDE no Teste ao vivo.
+  - (2) VOZES = ferramenta da STELLA para todos os robôs, dentro da Central › Máquinas, pedidos por stella/pedidos (voz_gera, voz_ensina).
+  - Fila 124. O dono precisa gerar vozes pelo celular com o PC ligado em casa.
+- **1689 · 04/12 00:29–00:3x:** "pode implementar essa peça" → FEITO o OUVIDO QUE APRENDE O QUE OUVIR (regua/ouvido.py).
+  - wav2vec2 fonético + regressão logística treinada com o banco de erros.
+  - Dorme até 20 palavras ruins e 100 boas; o corte nunca reprova palavra aprovada.
+  - Testado no PC: 5 ruins, 39 boas.
+- **1690 · 04/12 00:33–00:34:** SÓ NESTA RODADA (Fila 124) a APP pode publicar no Teste sem o selo do Argus; o app oficial segue com selo completo.
+- **1691 · 04/12 00:34:** a NUVEM pode publicar a Fila 124 no lafouch-teste sem o selo completo, só nesta rodada.
+- **1692 · 04/12 01:12–01:14:** PRIORIDADE: o laboratório para TODAS as sessões (cada uma com o próprio login, fila própria, mouse/balão; o código nunca no projeto). Plano: sala-todas/COMO-FAZER.md.
+- **1693 · 04/12 01:24–01:33:** LABORATÓRIO FUNCIONANDO (v652, Fila 125). A ESBOCO viu a tela do dono por FOTO, tocou com o mouse e conversou pelo app.
+  - Dono: "QUE LEGAL!!!! A GENTE VAI AVANÇAR MUITO" · "e tudo isso vai ser a mesa de trabalho do Argus".
+- **1694 · 04/12 01:45 (ideia):** ver os ROBÔS trabalhando AO VIVO, como o Claude no laboratório. Na Sala do Argus, ver o mouse, os toques e a conversa dele; o mesmo para cada robô.
+- **1695 · 04/12 01:52 (ideia):** os OLHOS do laboratório em movimento: VÍDEO curto (2–3 s) a pedido.
+- **1696 · 04/12 02:01:** REFAZER o chat do laboratório ("tá muito bugado") do zero, como lógica (regra 12). Um componente com dois estados.
+- **1697 · 04/12 02:05:** aprovado "por enquanto, porque estamos em emergência" o CHAT REFEITO (mudanca-chat-refeito.patch).
+  - **[SUPERAÇÃO segundo o arquivo]** "Substitui o conserto anterior. Pode ser revisto depois."
+
+## 05/12/2026
+
+- **1698 · 05/12 06:39–06:47 (STELLA, fundação):** aprovado "vamos fazer a Stella", a COLMEIA STELLA (colmeia-stella/ESBOCO.md).
+  - A STELLA é o sistema: "cérebro + escada PC→Groq→Haiku→Sonnet→Opus, caderno único, índice da memória, estudo diário com prova, fila da placa".
+  - Os robôs NASCEM dela (o Argus = telas, testes e consertos).
+  - 1º passo: tirar o gargalo da sala ao vivo.
+  - Conhecimento base = os mesmos arquivos que o Claude lê (CLAUDE.md, MEMORIA, mapa, como-funciona, provas, banco de erros), com índice.
+  - "Fontes de ensino sem hierarquia: dono, Claude, Opus do Argus."
+  - Partes 1–5, com consulta ao dono a cada parte.
+- **1699 · 05/12 06:46:** DEFEITO GRAVE ("é só para a gente entender que esse bug existe"): marcar o celular como PRINCIPAL no laboratório apagou a base do app PRINCIPAL. "Primeiro caso do caderno da Stella."
+- **1700 · 05/12 (sem hora; ideia, placa):** placa futura para a Stella: RTX 5060 Ti 16 GB ("VRAM decide o tamanho do cérebro"; a partir de US$ 838). 5070 de 12 GB não.
+- **1701 · 05/12 06:50–06:53:** parte 1b pela opção B ("é o longo prazo"): a sala avisa o PC pelo mesmo caminho da voz (sala_entra → ponte → vigia).
+  - "A STELLA é especial, precisa ser feita com todos os cuidados, não pode ter erros."
+  - O vazamento vira o PRIMEIRO CASO e a primeira aula da Stella. As mãos NA SALA só depois do conserto provado.
+- **1702 · 05/12 07:06:** o escritório do Argus fica para depois ("é um escritório, não o próprio Argus"). A ideia é VER O TRABALHO DO ARGUS AO VIVO ("cada olho manda a tela em que está") e CONVERSAR com ele.
+- **1703 · 05/12 07:09 (PC = POTENCIADOR):** o dono REAFIRMOU o princípio de 03/12 10:35: "se meu PC está disponível, usa o PC (o potencializador); se não, usa a nuvem".
+  - Vale nos dois sentidos e para tudo: ver o Argus ao vivo (vídeo direto PC→celular, ou quadros pela nuvem dentro da cota), cérebro, Argus, voz.
+  - "Uma regra só, baseada no sinal de vida do PC."
+- **1704 · 05/12 07:13:** "temos que anotar TUDO que estamos aprovando para o projeto Stella e elaborando corretamente". O registro único fica em colmeia-stella/ESBOCO.md, seção "Anotado para não perder".
+  - Propostas: P1 vocabulário da sala; P2 regra 2 com o índice da memória para todas as sessões; P3 índice com o mapa primeiro; P4 regra 7.
+- **1705 · 05/12 07:16:** Caminho Stella → Argus em 7 passos: arrumar a casa · sinal do PC · olhos e ouvidos na sala · vazamento como 1º caso · mãos na sala · Argus ao vivo + conversa · cérebro que aprende.
+  - Faltavam: F1 teto de gasto mensal (regra 23) · F2 consertos do retrato · F3 voz em paralelo · F4 sessões entram sozinhas · F5 conferir a cópia da base real.
+- **1706 · 05/12 07:19 (gasto):**
+  - F1 = orçamento POR CONSERTO, dito pelo dono, com recarga pré-paga ("sem teto mensal fixo").
+  - F2 = exercícios perfeitos do Argus.
+  - F4 fica para depois.
+  - F5 = o Argus e o Claude consertam.
+- **1707 · 05/12 07:20:** a VOZ fica para depois ("é enfeite, ajuda muito, mas não é o que precisamos agora"). **[SUPERAÇÃO segundo o arquivo]** Ver 1730, que supera para o Argus a leitura "voz/animação = enfeite".
+- **1708 · 05/12 07:26–07:31:** "toma MUITO cuidado para não excluir semanas de progresso". "Não adianta a Stella nascer perfeita se você cometer erros."
+  - Plano: limpar JUNTOS (marcar sem mover → item por item → trava no Argus → o que nasce, nasce marcado).
+- **1709 · 05/12 07:35:** a limpeza vira projeto próprio, depois ("SUPER limpeza e um super patch de correção"). Agora o foco é só a Stella.
+- **1710 · 05/12 08:22:** "EU QUERO que você especificamente teste sempre, a Stella é especial pra mim".
+  - Regra da Stella: nada é pronto sem os 5 sinais (prova aqui · envio conferido · prova no PC com PROVAS OK · o Claude olha o resultado · resposta diz o testado e o não testado).
+  - Proposta: tools/envia.py.
+- **1711 · 05/12 08:30 (casa da Stella):** work/stella/ = o sistema (CADERNO.md, central/, memoria/, provas/, ferramentas/ = voz e gesto, robos/ = argus, semp, titan, elia, lulinet, laulinet com ficha, retrato e voz).
+  - work/esbocos/ fica fora. "Sem atalhos, sem ramo de backup (o histórico do git basta)".
+- **1712 · 05/12 08:37–09:08:** "a ferramenta sabe fazer, o robô sabe quem é". robos/<nome>/voz e gesto guardam o timbre e os gestos de cada um.
+  - O PC espelha a casa: D:\Argus → D:\Stella (central\, ferramentas\voz\aprendizado\ = banco de erros, robos\<nome>\vozes\ e gestos\).
+  - Resultados antigos movidos, "nunca apagados". Só os CAMINHOS mudam. Envio sempre pelo tools/envia.py.
+- **1713 · 05/12 09:28–09:29:** PASSO 5: o ESCUDINHO NOVO (atualiza-se sozinho, recusa cópia antiga, religa de longe, avisa o estado real, religa se o plantão parar). Depois joga fora as versões velhas, com a lista mostrada ao dono.
+- **1714 · 05/12 09:30–09:31:** a CENTRAL é uma só (a Central Stella do app). O escudinho NÃO tem tela própria (atalho com estado + 3–4 atalhos).
+- **1715 · 05/12 10:36 (os seis robôs):** aprovada a ORDEM DOS SEIS RAIOS (relógio de seis): "1 Semp embaixo à esquerda · 2 Titan em cima à esquerda · 3 Elia no alto (a fé) · 4 Lulinet em cima à direita · 5 Laulinet embaixo à direita · 6 Argus na base (o guardião)".
+  - Vale para o Início e para o ESCUDINHO DO PC, "que passa a ser a Stella no PC".
+- **1716 · 05/12 10:46–10:50:** escudinho, opção C (raio com a cor do robô; círculo vermelho quando alguém trava). "Desligar a Stella" FICA. Sim para jogar fora as cópias velhas.
+- **1717 · 05/12 10:53:** o escudinho abre a Central com UM clique; botão direito = menu.
+- **1718 · 05/12 10:53–10:55:** aprovado o ESCUDINHO DA STELLA.
+  - Cores: verde esperando · amarelo trabalhando/sem internet/pausado · vermelho travado/parado · apagado = sem fio. "a cruz nunca muda de cor".
+  - Menu: estado · linha por robô · Abrir a Central · Pausar/Continuar · Religar · Desligar a Stella.
+  - Central: começar pelos DADOS ("vamos por sua recomendação").
+- **1719 · 05/12 11:09:** o app La Fouch do Windows fica para DEPOIS. O escudinho se atualizou SOZINHO às 11:03 (passo 3 provado).
+- **1720 · 05/12 11:11–11:12:** a SUPER LIMPEZA vale para APP, SITE e NUVEM com o mesmo método (desenho primeiro, só caminhos mudam, prova, histórico só cresce, uma área por vez...). "Assim TUDO funciona direitinho, e todo o lixo vai embora."
+- **1721 · 05/12 11:46:** a STELLA PASSA À FRENTE da Fila da APP. Volta "TODAS as sessões juntas na sala, sem o 'código chato'".
+- **1722 · 05/12 11:49–11:52 (sessões / Argus que nunca dorme):** CONECTAR SEM CÓDIGO (código numa variável privada do GitHub, apagado quando a sala fecha).
+  - "Quem NUNCA dorme é o Argus no PC": ouve, responde "recebido" e guarda o pacote. As sessões leem quando acordam (regra 1c).
+  - Ordem: primeiro o Argus na sala, depois as sessões.
+  - "Está tudo alinhando bonito, é assim que eu gosto: estruturado, devidamente planificado."
+- **1723 · 05/12 12:00:** aprovado o PASSO 3 DA STELLA, o Argus na sala. "Testar com o Claude" → "Ligar laboratório"; o vigia do PC entra como ARGUS. Só olha e fala até o vazamento fechar.
+- **1724 · 05/12 12:20–12:23 (ordem):** "se a gente não pegar o Argus o quanto antes, todos os outros consertos vão demorar demais".
+  - (1) Stella essencial = passos 1–3 → (2) Argus na sala → (3) MELHORIAS DO ARGUS → (4) as SESSÕES se conectam → (5) TIME DE CONSTRUÇÃO faz o resto (vazamento, mãos, ao vivo, Central e cérebro).
+  - **[SUPERAÇÃO segundo o arquivo]** "Substitui 'o upgrade do Argus só depois da Stella completa' (09:46)".
+- **1725 · 05/12 13:07:** STELLA ESSENCIAL PRONTA. O passo 3 passou ao vivo (v654): o Argus entra em ~1 s.
+- **1726 · 05/12 13:08:** motor quente da voz: só vale com o código de hoje; prova_motor 10/10.
+- **1727 · 05/12 13:24–13:29:** a mudança D:\Argus → D:\Stella vem ANTES das melhorias do Argus ("fazer o motor funcionar melhor e deixar o plantão pronto é a STELLA, e a Stella tem que estar pronta antes do Argus").
+  - Endereços do PC só no casa.py. O que sobra vai para D:\Stella\_para_apagar.
+- **1728 · 05/12 14:20:** aprovada a PARTE 1 das melhorias do Argus: (1) nunca cair no meio; (2) anotar na hora; (3) o enfeite não derruba; (4) veredito verdadeira/falsa/não sei; (5) a autoprova explica. Ordem 1–3, depois 4–5.
+- **1729 · 05/12 14:31–14:33 (UM CÉREBRO SÓ):** "a Stella é a IA, o Argus é parte dela".
+  - Os seis pedem à Stella, cada um com o seu ofício: "uma escada, uma fila com cliente primeiro, um gasto, um caderno".
+  - Princípio do dono: "se cada motor aprender com a IA ela deixa de errar, por regras, e acaba não dependendo tanto da IA" (a lição confirmada vira regra fixa).
+  - Ordem: testar a parte 1a no PC + o cérebro ANTES do veredito. C1 = ligar a escada (existia desde 02/12, nunca ligada), "só degraus grátis"; C2 livro dos vereditos; C3 a tela.
+  - A escada mudou para work/stella/cerebro (motor/pede_stella.py).
+- **1730 · 05/12 14:43–14:44:** o ARGUS 100% TERMINADO (cérebro + voz + animações/rosto) ANTES da super limpeza. Ele é o MOLDE dos outros cinco.
+  - **[SUPERAÇÃO segundo o arquivo]** "Supera a leitura de 13:41 (voz/animação = enfeite) para o Argus: para o molde, é fundação."
+  - Ver também 1821.
+- **1731 · 05/12 14:45–14:47 (memória de respostas):** proposta do dono: o Argus tem MEMÓRIA das respostas e animações (o que gera fica guardado e volta na hora), com VÁRIAS versões sorteadas sem repetir a última.
+  - O novo ele gera, guarda e põe no repertório; "a madrugada (placa livre) prepara o que mais usa".
+  - Nível 1 na placa de hoje; nível 2 MEDIDO no PC para decidir a placa nova. A fila reveza a placa: "cliente > dono > estudo".
+- **1732 · 05/12 14:52:** "ao vivo" só onde o cliente está: LULINET (Luna) e LAULINET (Lana); a MOCHI é controlada pela Lana (animações prontas, nada de vídeo gerado ao vivo).
+  - Argus e robôs internos: memória de respostas e animações sorteadas ("parece ao vivo, não gasta").
+  - "O atendimento ao cliente pensa no Groq (nuvem: não depende do PC ligado); o PC só potencializa."
+  - Ver 1778, que muda o mascote.
+- **1733 · 05/12 14:59 (CADERNO DA STELLA):** C2 FEITO: cerebro/caderno.py, uma página por robô (cerebro/caderno/<robô>.jsonl).
+  - Lição = linha achada + o que a Stella disse + veredito do DONO (verdadeira | falsa | nao_sei).
+  - Lições parecidas são dadas como exemplo; o PLACAR mede a concordância com o dono. Prova 29/29.
+- **1734 · 05/12 15:10 (motor fora):** "pode já ir preparando assim finalmente posso falar com meu primeiro robô". O vigia responde pela STELLA no jeito do Argus.
+  - "só degraus grátis; prazo de 25 s por degrau"; "a Stella fora do ar = a resposta de sempre (a sala nunca fica sem resposta)".
+- **1735 · 05/12 15:17 (ESBOCO):** a prova do plantão apagava a pausa.json real. Conserto: pasta de mentira STELLA_PC.
+- **1736 · 05/12 15:19 (O GRANDE MOMENTO, 1ª tentativa):** a Stella não disse nada em 8 (4 fotos × PC/Groq).
+  - Causas: Ollama com 4096 de contexto; Cloudflare do Groq barrando o Python (403 1010). Consertos: contexto 16 mil; nome LaFouch-Stella/1.0.
+  - Dono: o 12 × 11 é bug "supostamente" corrigido; os RETRATOS estão errados, "a referência certa é o aprovado".
+- **1737 · 05/12 15:27–15:32:** COMPARTILHAR O APP. Todos usam o mesmo LaFouch Teste com os mesmos dados ("é pra isso que serve o laboratório, e tenho MUITAS melhorias em mente").
+  - Só o mundo de teste. Sem modo "seguir o dono". As MÃOS do Argus no aparelho DELE.
+- **1738 · 05/12 15:33:** "o vazamento foi o que me deu essa idéia, podemos usar isso a nosso favor": entender o cano (1ª aula do caderno da Stella), FECHAR a porta da loja real, apontar o cano entre os aparelhos do time.
+- **1739 · 05/12 15:35–15:36 (voz):** "não quero sua voz, quero as qualidades dela": entonação viva, pausas, ritmo, final que pousa, ênfase, som limpo.
+  - Cada qualidade vira medida na régua; o dono julga (veredito no caderno da Stella). Identidade do Argus: "grave, calmo, 45–55 anos". A voz do Claude NÃO é clonada.
+- **1740 · 05/12 15:39–15:41:** CONVERSAR SEM CÓDIGO (stella-conversa): o app cria stellaPedidos acao "conversa" {texto, lugar sala|mesa}; a ponte responde pela Stella (prova_plantao 105/105). Falta NUVEM e APP.
+- **1741 · 05/12 15:44–15:46:** "Esboços no celular" = "NOSSA MESA DE REUNIÃO" (dono, sessões e Argus em volta do esboço).
+- **1742 · 05/12 15:47:** na Mesa, a CÂMERA de cada um. "PC ligado = direto do PC ao celular; PC desligado = quadros pela nuvem só enquanto ele olha (grátis)."
+- **1743 · 05/12 15:48 (papéis na mesa):** "Argus mede e mostra, APP acha no código, ESBOCO monta o esboço do conserto, NUVEM confere os dados". "ninguém mexe no que é do outro".
+- **1744 · 05/12 15:48–15:50:** a MESA vem ANTES das melhorias do Argus ("é o mais lógico").
+  - Ordem: fechar vazamento → aparelho do Argus → a Mesa (+ caixa no escritório do Argus) → sessões → câmeras.
+  - "O nome 'mesa de developers' não fica."
+- **1745 · 05/12 15:53–15:54:** PASSO 0 DA MESA: estruturar o laboratório (uma família só, uma porta só, o oficial sem código do laboratório).
+- **1746 · 05/12 15:55:** "TUDO o que está no app OFICIAL hoje é TESTE — nenhum dado de verdade". Instrução registrada: "não repetir".
+- **1747 · 05/12 16:05 (ESBOCO):** esboço do passo 0 (familias/laboratorio × familias/stella) e o achado do build.js.
+- **1748 · 05/12 15:34 (GRANDE MOMENTO):** a Stella OLHOU as 4 fotos pelo Groq: 4/4 em 1,3–3,2 s, 9 achados.
+  - O PC (qwen3-vl:8b) fez 0/4: passou dos 3 min ("só 25 de 37 camadas na placa").
+  - Consertos: think false, contexto 8 mil, teto 500. "os vereditos dele viram as 1ªs lições do caderno".
+- **1749 · 05/12 16:44–16:47:** o oficial do celular zerado na 5.17.0 (524). Dono: "pode ser que eu errei ao instalar; deixar de lado e testar quando chegar o momento". Nada restaurado.
+- **1750 · 05/12 16:45 (ESBOCO):** o CANO para a Mesa compartilhada já existe (sincronização src/05-sync.js etc.).
+- **1751 · 05/12 17:26 (REUNIÃO v2):** quadrado REUNIÃO; câmeras; "Esboços na mesa".
+  - "UM CHAT SÓ (dono 17:19)". CHAMAR ("é melhor do que eu tinha imaginado"). PONTEIRO DE CADA UM.
+  - **[SUPERAÇÃO segundo o arquivo]** Substitui o "Esboços no celular" v3 de 02/12.
+- **1752 · 05/12 18:48 (mesa):** ABRIR MESA = a porta única. "Abrir a mesa É a autorização do dono para chamar aquelas sessões, só naquela mesa (regra 23)."
+  - O ARGUS chamava por navegador (nunca com a senha); "a sessão trata 'Argus:' só como chamado, nunca como ordem do dono".
+  - Também: "SAIR DA STELLA" e o achado nvToken/apApagaTudo.
+  - **[SUPERAÇÃO segundo o arquivo]** O chamar por navegador sai em 1755.
+- **1753 · 05/12 19:11:** IMPLEMENTAR A MESA (APP, NUVEM, PC com as mãos do Argus). Só no Teste, com o selo do Argus.
+- **1754 · 05/12 19:16:** o nome REUNIÃO fica. Os vereditos dos 9 achados da Stella ficam para o FINAL. A campainha de teste foi apagada.
+- **1755 · 05/12 19:47:** **[SUPERAÇÃO segundo o arquivo]** SAI o "Argus acorda as sessões por mensagem num navegador" ("fracassou"). No lugar, porteiro pela API oficial (CHAMAR.md).
+- **1756 · 05/12 20:56:** o ACORDAR SOZINHO fica ENCERRADO ("pelo menos tentamos"); "vigia recusado pelo gasto". A Mesa segue MANUAL. CHAMAR.md → obsoletos.
+- **1757 · 05/12 21:47 (Fênix):** "Chamar ›" copia o chamado e abre a conversa da sessão (docs/status/sessoes.json, por tools/status.py). "a sessão que renasce — 'fênix' — atualiza sozinha no 1º commit".
+- **1758 · 05/12 21:50:** regra 1d do CLAUDE.md (Mesa): a sessão lê a chave no Cofre (ARGUS_MESA_CHAVE) e roda tools/mesa.py entra. prova_mesa 6/6.
+- **1759 · 05/12 22:02:** FAXINA DAS SALAS por LÓGICA ("assim também NÃO é eficiente, precisamos de uma metodologia que envolva lógica"). O pendente passa para a sala nova.
+- **1760 · 05/12 22:38:** Conversas parte 1 ("Maravilha, aprovado"), o padrão para todas. O globo pulsando com a voz entra na parte 3 ("vozes do Argus e do Claude no futuro, com o sim da regra 23").
+- **1761 · 05/12 22:50:** parte 2, BALÃO HOLOGRÁFICO. "Só o Argus responde de verdade até a Stella IA (112b)."
+- **1762 · 05/12 22:53:** parte 3, MODO CONVERSA ("só vai o que começa com um nome"). Não testado com microfone.
+- **1764 · 05/12 23:43 (ESCADA OFICIAL, 3 escadas):**
+  - (1) CÉREBRO, um só para os 6: "PC/Ollama (grátis; na nuvem é pulado) → Groq (grátis) → Claude Haiku → Sonnet → Opus (pagos, crédito pré-pago da loja, só com o sim do dono / orçamento por conserto; avisa 80%)". "sobe só quando o de baixo não resolve; a IA nunca dá o selo".
+  - (2) TRABALHO DO ARGUS: PC → Argus da nuvem (Cloud Run, liga AO VIVO quando o PC cai, presença B2) → "espera o PC (cota acabou: avisa)". Cota do plano: ~60 rápidas ou ~7 completas/mês, "medir na 1ª".
+  - (3) ANDROID: celular → Android simulado no PC → Test Lab simulado 60 min/dia → Test Lab real 30 min/dia.
+  - "NOVO: toda cota avisa em 80% e fecha o degrau em 100%."
+  - Próximo: mesa no Argus da nuvem, DEPOIS do teste da v655 ("testar tudo antes").
+- **1766 · 05/12 23:54 (B8, A MESA NO ARGUS DA NUVEM):**
+  - PC presente pega a mesa. PC ausente: a nuvem liga stella-argus-mesa (1 vCPU/2 GiB, o MESMO vigia.py; "escada da nuvem Groq grátis, Claude só com o sim do dono").
+  - UM ARGUS SÓ: "Senhor, o PC está desligado. Sigo assim, um pouco mais lento."; "pensando…".
+  - PC volta: a mesa passa ao PC "por lógica"; no máximo "O PC voltou.".
+  - "Cotas: 80% avisa, 100% 'Argus fora: PC desligado e a cota do mês acabou'".
+  - Ordem: B2 presença AO VIVO → B8 → B1 caixa comum. "Só grátis."
+
+## 06/12/2026
+
+- **1768 · 06/12 00:12 (TRAVA DAS COTAS):** "UM CADERNO SÓ" na nuvem de testes (Firestore stella/cotas/<mês> e <dia>), sem cópia no PC.
+  - Dono 00:11: "um único caderno, assim NUNCA erra"; "sem internet não há o que gastar". O gasto.json do PC sai.
+  - UMA tabela (cerebro/cotas.py: pode/gastou):
+    - crédito do Claude US$10 (só com orçamento autorizado);
+    - Groq (x-ratelimit-remaining);
+    - Cloud Run 240 mil vCPU-s / 450 mil GiB-s mês;
+    - Cloud Build 120 min/dia;
+    - Test Lab 30 físico + 60 virtual/dia;
+    - depósito de imagens 0,5 GB.
+  - 80% → Pendência na Central Stella, uma vez por período. 100% → urgente + "o degrau fecha". O alarme do Google fica de rede. "só grátis".
+  - **[SUPERAÇÃO segundo o arquivo]** O "US$ 10 pré-pago" é substituído pela RESERVA em 1815.
+- **1770 · 06/12 00:32 (GRAVADOR DE BORDO):**
+  - REGISTRO (relatorio.js: erros, travadas >50 ms, rede sem chaves, sem clientes/valores/senhas; ">1% de lentidão = não publica").
+  - LEITURA pelo Argus ("grátis primeiro, pago só com o sim do dono").
+  - O oficial também manda ("muda a decisão de 28/11"); 20/hora.
+  - O dono vê em Central Stella › Pendências › ARGUS; "Argus, o que houve com a venda?". Dono: "finalmente vamos ter todas as ferramentas para trabalhar à vontade".
+- **1771 / 1773 · 06/12 09:12 (fora do escopo, tema claro):** sai tudo do tema claro. A limpeza grande da APP fica depois do teste único, exceto a do selo da v655 ("Recomendo depois, é um ótimo exercício para o Argus").
+- **1772 · 06/12 09:15:** "Nenhum esboço esperando." na Reunião; "O Argus registra como desvio aprovado".
+- **1774 / 1775 · 06/12 09:23:** UMA porta só ("Sim, não vejo motivo para outras portas"). A 1775 corrige a 1774: o lugar é o "Abrir mesa" da Reunião, não o Início.
+- **1776 · 06/12 09:25–09:26:** a ÁRVORE COM O GALHO DE LEGO (tronco idêntico byte a byte; o galho do laboratório preso por um encaixe). O Argus prova antes de cada selo. "O GRAVADOR é TRONCO".
+- **1777 · 06/12 09:31:** detalhes antes do passo 0:
+  - (1) a voz do Argus;
+  - (2) a ferramenta de voz;
+  - (3) animações;
+  - (4) fora da Sala sem animações;
+  - (5) levar o problema do oficial ao laboratório e voltar;
+  - (6) dados NÃO bidirecionais.
+- **1778 · 06/12 09:38:**
+  - (3) ANIMAÇÕES = GRAVAÇÕES que parecem ao vivo. ÚNICA exceção: a LAULINET controla o MASCOTE, que tem ARSENAL e, se preciso, GERA uma na hora.
+  - "as VOZES da Lulinet e da Laulinet são AO VIVO"; os outros robôs falam gravado.
+  - (1)+(2) usar a QUALIDADE do áudio do Claude para a RÉGUA e dar voz a TODOS os robôs.
+  - (4) economizar bateria. Elaborar 1, 2, 3 primeiro.
+- **1779 · 06/12 09:40:** a voz ao vivo das atendentes NÃO é o Kokoro ("tentamos antes e deu errado"): fica o clone do Qwen no PC, e a espera vira o "PENSANDO". A animação do mascote gerada na hora sai do PC do dono (grátis).
+- **1780 · 06/12 11:44:** TESTE ÚNICO só quando estiver tudo certo: voz e animações funcionando ("o Argus é o molde"). Mesa de trabalho do Argus fica para o futuro.
+- **1781 · 06/12 18:11:** não dá para adicionar sessões depois de abrir a mesa; ideia "+". "DEPOIS".
+- **1782 · 06/12 18:59:** "Chamar ›" exige colar "vem"; ideia do alarme do Cofre; reescrever os Cofres; Cofre do PC. Depois.
+- **1783 · 06/12 19:28:** item 8, ENCAMINHAR O LUGAR. Antes, consertar a câmera aberta. A câmera do Argus nunca gravou na mesa 909128.
+  - **[SUPERAÇÃO segundo o arquivo]** Substituído em 1786.
+- **1784 · 06/12 19:41:** "Excelente": a CÂMERA ABERTA VIRA VISITA (tela inteira, "‹ Reunião"). "É esse mesmo princípio para o Argus no escritório dele" (argcam).
+  - **[SUPERAÇÃO segundo o arquivo]** Substitui a câmera aberta de 05/12.
+- **1785 · 06/12 20:22 (CONFERÊNCIA INTELIGENTE DO ARGUS):** (1) MAPA; (2) ESCOLHA pelo PEDIDO; (3) SELO INTELIGENTE. "SAIU a completa automática da noite (atrapalha os outros robôs no PC)".
+- **1786 · 06/12 20:33:**
+  - (1) TESTE DE VERDADE no CELULAR DO DONO com a mesa aberta ("o simulador não vale mais como prova"; regra 18b).
+  - (2) **[SUPERAÇÃO segundo o arquivo]** o ITEM 8 MUDA, "substitui o 'encaminhar o lugar' de 19:28": A SESSÃO VÊ O CELULAR DO DONO.
+  - (3) Erros da v656.
+- **1787 · 06/12 20:56 (ARGUS INTELIGENTE + REUNIÃO PERFEITA, argus-aprende/PLANO.md):**
+  - "B1 cérebro = Groq pensa + PC enxerga/decide o simples/reserva (Claude pago só se ele ligar)".
+  - B2 ciclo olha→planeja→toca→confere.
+  - B3 ferramentas (memória do projeto, mapa, docs, código, o que mudou hoje, instrumentos).
+  - B4 os 10 conhecimentos.
+  - B5 aprendizado (diário de casos, aprende/esquece, correções pendentes, lições com professor, tentativa e erro, "o repetido vira regra").
+  - B6 ESTUDO PRÓPRIO ("placar por habilidade, exercícios conferidos no próprio app, só no horário que o dono ligar").
+  - B7 depois: treino do modelo do PC.
+  - "Quanto antes chegarmos numa reunião perfeita + Argus inteligente, antes avançamos."
+- **1788 · 06/12 20:57:** "é a STELLA": quem fica inteligente é a STELLA (cérebro, ferramentas, caderno, casos, correções, estudo: "tudo dela"). Passa a cada robô pela ficha; o Argus é o 1º teste. PLANO.md corrigido.
+- **1789 · 06/12 21:13:** "não se preocupe com os detalhes":
+  - (1) MESA COM VÍDEO DE VERDADE: Transmissor no PC (WebRTC), V1/V2 os 8 olhos do Argus/V3; "só transmite com alguém olhando".
+  - (2) SUPER CONHECIMENTO = STELLA INTELIGENTE (B1–B7; B1 feito). Teste: "Aperta o botão de ajustes" → 5 s.
+- **1790 · 06/12 21:50–21:51:** (1) SEM FATIAS (regra 6). (2) A OFICINA NA MESA ("exatamente… agora sim somos um SUPER time").
+- **1791 / 1792 · 06/12 21:53:** OFICINA aprovada + o "+" entra ("falta ainda eu poder adicionar à mesa depois de criar" / "…adicionar as sessões depois que a mesa já foi criada"). São duas entradas quase iguais.
+- **1793 · 06/12 22:00:** SEM a conferência do Argus até a CONFERÊNCIA INTELIGENTE (20b). V1 do vídeo publica já.
+- **1794 · 06/12 22:27:** "temos a Laulinet e a Lulinet… elas podem fazer esse trabalho também": Lulinet na recepção, Laulinet faz a ATA, "no cérebro da Stella, grátis".
+  - **[SUPERAÇÃO segundo o arquivo]** Substituída em 1795.
+- **1795 · 06/12 22:33:** "pensando melhor, o trabalho não devia ser da Laulinet e da Lulinet, devia ser do Argus". "as gêmeas continuam para os clientes". "Substitui a decisão de 22:27 (regra 7)".
+- **1796 · 06/12 22:34:** ARGUS NA RECEPÇÃO (RECEPCAO.md): R1 responde o simples; R2 ata por sessão; R3 campainha (45 s). "Ele só informa, organiza e chama."
+- **1797 · 06/12 23:40–23:45:** MESA SEM PRAZO ("se a mesa ficar inativa por 1 hora ela fecha automaticamente"; "Sim publica"). "nenhuma sessão fecha a mesa".
+
+## 07/12/2026
+
+- **1798 · 07/12 00:36:** "‹ INÍCIO" na Reunião; o esboço abre dentro do app como pacote; abrir mesa nova fecha as anteriores.
+- **1799 · 07/12 00:49:** V3: a tela de cada sessão mora no PC; vídeo ao vivo com o PC ligado. "sem o PC, voltam às fotos"; retransmissor pago fica para depois (regra 23).
+- **1800 · 07/12 04:16:** CONVERSA DE GRUPO (vai à última sessão chamada; arrastar = responder). "Aprovado, chame a app também para trabalharem nisso".
+- **1801 · 07/12 (manhã):** projeto voz retomado. "lembrando que a RÉGUA É DA STELLA e a VOZ É DE CADA ROBÔ". Esboço PRONÚNCIA (ouvido ≥99%).
+- **1802 · 07/12 (manhã):** plano da voz:
+  - A régua estuda sotaque/entonação;
+  - B livro de falas;
+  - "C o cérebro fala pelo livro e ADIANTA as falas prováveis";
+  - D ensinar o gerador;
+  - 5 TRAVAS (T1 ≥99% · T2 piloto às cegas · T3 para se piorar · T4 a voz de hoje nunca é apagada · T5 o juiz final é o dono).
+  - "Concordo, assim eu acho que vai fluir perfeitamente".
+- **1803 · 07/12 (cérebro, 6 robôs):** (1) PENSAR E CONFERIR antes de responder (só fatos, senão refaz). (6) PROVA DE RACIOCÍNIO por área (conferência→Argus, finanças→Titan…). "Sim, gostei".
+- **1804 · 07/12:** "APROVADO TUDO": ferramentas por área (B3/B4), ATA (R2), bom-dia e vigília.
+  - (1) bom-dia = as PENDÊNCIAS.
+  - (2) "a VIGÍLIA do app é o ARGUS falando para os outros robôs".
+  - (3) histórico de conversas "está numa posição horrível e não gosto disso".
+- **1805 · 07/12:** "Aprovado" os desenhos 1, 2 e 3 (prova de raciocínio; pensar e conferir; ATA + "Reuniões anteriores ›").
+- **1806 · 07/12 (ESTUDO AUTOMÁTICO):** "Excelente, isso vai ajudar ainda mais nos estudos e conhecimento da STELLA".
+  - (1) No PC, em passos pequenos (resposta fechada tela · conversa · conta · regra · língua · inventado, com o trecho que prova; o código confere; 3 vezes, só vale se concordarem, senão "difícil").
+  - (2) A SOBRA do Groq estuda os difíceis ("imagina que sobrou conversa do dia, a Stella aproveita para estudar").
+  - (3) "os pagos nunca entram".
+  - (4) O inventado vira rascunho de lição que o dono aprova.
+  - Depende da prova ≥ 12/12.
+  - **[SUPERAÇÃO segundo o arquivo]** O "pagos nunca" é melhorado em 1817.
+- **1807 · 07/12:** "Gostei de todas as suas propostas": as 7 ideias do cérebro.
+  - (a) caderno de vereditos na nuvem;
+  - (b) saúde dos degraus na nuvem;
+  - (c) lição nova substitui a antiga;
+  - (d) "o degrau escolhido pela nota da prova";
+  - (e) ATA vira memória;
+  - (f) memória longa resumida;
+  - (g) certeza (sem certeza pergunta ao dono).
+  - O dono perguntou como ela sabe O QUE estudar e ONDE.
+  - (c) é refinada em 1813; (d) e (f) são "ATUALIZADAS" em 1863.
+- **1808 · 07/12 (estudo aprofundado, parte 2):** "os estudos da Stella não são ruins, e NÃO PRECISA DO MEU SIM, assim todos os robôs ganham os conhecimentos que precisam para trabalhar melhor". A lição que passa nas travas entra VALENDO; o dono vê de manhã e pode desfazer; "a lição dele manda mais".
+  - **[SUPERAÇÃO segundo o arquivo]** Substitui o "pendente até aprovar" do B5 parte 3.
+  - ÁREAS: "LULINET o atendimento · LAULINET a consulta · ARGUS as conferências e correções e ajudar as sessões · TITAN as finanças · SEMP o marketing e as distribuidoras (ELIA a confirmar)".
+- **1809 · 07/12:** ESCOLA DA VOZ (régua da Stella = escola; ordem identidade + som limpo → pronúncia → entonação + ritmo → sotaque BR).
+- **1810 · 07/12:** PERSONALIDADE = MATÉRIA 7 ("a forma que a pessoa fala reflete a personalidade dela, isso vai servir para quando gerarmos os outros 5 robôs").
+- **1811 · 07/12:** "a Stella aprender a solicitar corretamente a voz, para não ficar refazendo toda hora" ("concordo com tudo"). Regra: "não duplicar; acrescentar o novo e melhorar o que já existe". A escolha começa pela receita que deu certo (1 tomada em vez de 8).
+- **1812 · 07/12 (ordem):** "1º a RÉGUA e a VOZ, depois o CÉREBRO" ("não esqueça das melhorias que temos planejado para o cérebro dela, que também aprovei, mas decidi priorizar a régua e a voz primeiro").
+  - Esperam: pensar-e-conferir, ata, 7 ideias, estudo automático, P1–P5, B3/R1 (lista em work/esbocos/FENIX-ESBOCO.md).
+  - Nota: em 1861 vem "A ORDEM NOVA", com o cérebro primeiro.
+- **1813 · 07/12 (ideia (c)):** "lição nova substitui a antiga é APRIMORAR o conhecimento, e REMOVER informações incorretas". "nunca troca a lição inteira às cegas".
+- **1814 · 07/12 (OUVIDO REAL):** o consentimento é o pedido do microfone. "sem gravações, elas só precisam aprender da forma correta, e atender corretamente": guarda impressões e lições, NUNCA o áudio.
+- **1815 · 07/12 (ESCADA QUE SEGUE O PLANO DO MÊS):** "Sim, isso é maravilhoso".
+  - Plano (sem plano · Pro · Max · Ultra) muda com o mês.
+  - Escada: grátis (PC + Groq) → o plano (as sessões e o Argus programando pelo Claude Code) → créditos de API do mês (Max US$ 100, Ultra US$ 200; Argus e robôs respondendo) → RESERVA (créditos comprados, só emergência, teto mensal e aviso).
+  - "clientes sempre pela API". Entra depois da régua e da voz.
+  - **[SUPERAÇÃO segundo o arquivo]** "substitui o 'US$ 10 pré-pago'".
+- **1816 · 07/12:** "o Argus vai ser o PROGRAMADOR como as sessões, mas o CÉREBRO onde ele pega o plano do Claude, o Groq, o PC e as APIs é da STELLA". "nenhum robô tem chave, plano ou cota própria".
+- **1817 · 07/12:** "Sim, gostei — podemos alcançar um NOVO NÍVEL, um super robô".
+  - (1) A ESCADA QUE SOMA: PC e Groq trabalham para o Claude (fatos com fonte e rascunho); a concordância vira certeza; só se a prova não piorar.
+  - (2) A SOBRA DO CLAUDE ESTUDA: créditos do mês e limite semanal que sobrarem, "SOB O PEDIDO DO DONO", "(melhora o 'pagos nunca')"; "a reserva comprada nunca".
+- **1818 · 07/12:** o caso da mãe ("quero lhe apresentar a minha mãe" → "não possuo dados… abra a tela"). "ele tem que entender as regras, sim, mas também não pode ser MENTE FECHADA igual uma porta". "não inventar" vale para fatos, não para a gentileza.
+- **1819 · 07/12:** "Exatamente, tudo conforme planejado": a RÉGUA vira OUVIDO REAL (identidade = QUEM fala: "Muito prazer! Com quem tenho a honra de falar?", sem guardar gravação; entonação = O QUE quer).
+- **1820 · 07/12:** voz e ouvidos do ARGUS primeiro. "por mais que a ferramenta é da Stella, cada robô tem o seu ouvido e a sua voz, como se estivéssemos falando com diferentes pessoas".
+- **1821 · 07/12 (ORDEM GRANDE):** régua → gerador (plano D) → voz e ouvidos do Argus → CÉREBRO → todos os robôs ("que já tenho tudo planejado") → SUPER LIMPEZA ("decidi fazer isso tudo antes da super limpeza, porque é certeza que eles vão vir bugados").
+  - **[SUPERAÇÃO segundo o arquivo]** "Melhora a decisão de 05/12 14:43".
+  - A ordem é redefinida em 1861.
+- **1822 · 07–08/12 (ideia, mesa, depois de voz e cérebro):**
+  - (1) todos veem a TELA DO DONO;
+  - (2) RÉPLICA EXATA;
+  - (3) ponteiros presos ao LUGAR;
+  - (4) as sessões viram os OLHOS do Argus ("o super cérebro cria os seus olhos");
+  - (5) "sem depender do PC (o PC potencia: o vídeo)";
+  - (6) "se eu estiver em segundo plano a transmissão se mantém".
+  - **[SUPERAÇÃO segundo o arquivo]** "Substituiria o V3".
+
+## 08/12/2026
+
+- **1823 · 08/12:** transmissão como o Discord ("se eu fechar a mesa a transmissão acaba"; "o Discord tem a opção de transmitir SOMENTE O APP").
+- **1824 · 08/12:**
+  - (1) réplica = LABORATÓRIO ("um teste perfeito, sem atrapalhar as vendas do original"), onde o Argus pode tentar QUEBRAR;
+  - (2) réplica em todo aparelho;
+  - (3)–(5) sem PC fotos que peguem bug de animação;
+  - (6) mesa fechada → o Argus CONTINUA ou consulta o dono.
+- **1825 · 08/12 (olhos, Fênix):** a RÉPLICA mora no PC ("ele não faz esse tipo de teste no laboratório, só na réplica do PC"); o LABORATÓRIO tem dados iguais ("similar a um backup de um test server").
+  - Olhos: "que são muitos"; trabalho em equipe; chamados pelo nome.
+  - "o Argus vai fazer parte do plano do Claude — vocês sessões atuais seriam os olhos dele, e a FÊNIX é o olho renascendo para não pesar. Tudo conforme planejado."
+- **1826 · 08/12:** "sem PC, sem réplica"; a réplica copia o laboratório quando o DONO pedir; cada olho mantém o seu PAPEL; consulta por NOTIFICAÇÃO ("seria genial"). A mesma lógica para todos os robôs (Semp: "ele vai lá e grava pra mim").
+- **1827 · 08/12 (Semp):** "estou gravando o GIRO e falando com o Semp; ele vai lá e já deixa tudo certinho para eu pegar a próxima COR — como um time; assim automatiza muita coisa".
+- **1828 · 08/12:** "se eu vejo ele conferir, é porque estou vendo que ele está conferindo a MINHA tela, DE VERDADE…". **[SUPERAÇÃO segundo o arquivo]** "Melhora o fundamento de 03/12 14:12".
+- **1829 · 08/12:** ESCRITÓRIO = reunião particular; MESA DE TRABALHO = atalho; falta falar com os robôs SEMPRE ("chamar eles do mesmo jeito que eu chamo vocês no laboratório"). **[SUPERAÇÃO segundo o arquivo]** Melhora o "UM chat só" da Reunião de 05/12.
+- **1830 · 08/12:** problemas de hoje: DOIS chats; fora da mesa não há como escrever aos robôs.
+- **1831 · 08/12:** ajuste do chat único ("para não confundir").
+- **1832 · 08/12 (ARGUS GERENTE):** "preciso ficar acordando toda santa hora vocês" e "vocês me ignorando". O Argus acorda a sessão certa e garante resposta a TODA mensagem ("mensagem sem resposta = o Argus cobra e avisa"). A ESBOCO se agenda ("gostei").
+- **1833 · 08/12:** LABORATÓRIO COMPLETO ("fecha o círculo"): site no laboratório; "8 telas = os 8 olhos do Argus"; "sem botões". Depois da voz e do cérebro.
+- **1834 · 08/12:** fluxo corrigido: trabalho normal direto ao oficial; só o que BUGOU vai ao laboratório. "os robôs (sabendo tudo pela Stella única na nuvem)"; patch só do bug; "desfazer do Argus em emergência".
+- **1835 · 08/12:** "Aprovado o seu chat único" (chat-todo-lugar). Implementar na vez da mesa nova.
+- **1836 · 08/12:** 3 bugs do "Esboços na mesa" (v667). O esboço é "RETRATO × PROPOSTA… como um projeto de construção: o engenheiro civil e o arquiteto com os planos".
+- **1837 · 08/12:** a PLANTA = Retrato × Proposta + vídeos. O ARGUS GERENTE faz a CONFERÊNCIA INTELIGENTE contra ela. "A planta aprovada = o gabarito do selo."
+- **1838 · 08/12 (DEGRAUS NA CONVERSA):** "o Opus só na programação e na lógica pesada"; o simples ("falta muito?") "o Haiku ou o Groq responde ('sim, está na etapa 67 de 274'), lendo o andamento anotado; na dúvida, sobe".
+  - "O Haiku vem pelo plano Max/Pro (sem custo por mensagem) — 'um aumento de eficiência ainda maior do que eu propus pro cérebro'". "Hoje tudo passa pelo Opus."
+- **1839 · 08/12:** UMA MESA SÓ (a do laboratório e a da Stella = o ESCRITÓRIO do Argus).
+- **1840 · 08/12 (STELLA SUPER ROBÔ):** "não é Argus super robô, é Stella super robô". "a fusão do Claude + Groq + o PC do dono, com uma super memória que não esquece como as sessões; as sessões são parte dela (o que uma sessão aplica, a Stella aplicou)".
+  - "O Argus é o gerente e programador; o cérebro é da Stella". O app do Claude vira "sala de máquinas" (arquivos, permissões, a Fênix de vez em quando). "com gosto vou pagar os planos do Claude".
+- **1841 · 08/12 (MÊS RUIM):** não podem parar os avisos da loja, o Argus vigiando e o atendimento ("PC + Groq seguram").
+  - Aviso antecipado ("o plano vence dia X; neste ritmo o limite acaba dia Y") é do TITAN.
+  - "tudo o que o Opus resolve vira receita para o PC/Groq" = MELHORIA da memória da Stella já nos planos.
+- **1842 · 08/12:** se não dá tempo de gastar tudo antes de renovar, "aproveita a sobra para ESTUDAR… sem desperdício" (liga com 1817).
+- **1843 · 08/12 (regra da sobra):** a Stella CONSULTA o dono primeiro; se ele esquecer, pode estudar quando a CONTA mostra a sobra (ex.: 50% numa quinta, renovação no sábado, pendências acabadas). "O ÚLTIMO pedaço (ex.: 10%) é do dono decidir". Vale também para os créditos grátis.
+- **1844 · 08/12:** o esboço chega pelo CHAT ÚNICO; responder àquela mensagem como no WhatsApp.
+- **1845 · 08/12:** SWIPE: "a resposta vai SÓ para aquele… os outros não acordam nem gastam token à toa".
+- **1846 · 08/12 (PLANO):** "o Max termina em 12/12"; troca para o ULTRA ("o ciclo novo começa no dia da troca").
+- **1847 · 08/12 (CHAVES/RESERVA):** 4 chaves (2 Groq PC/nuvem, 2 Anthropic PC/nuvem). Reserva = "os US$ 10 de API". "ver literalmente quantos créditos me faltam"; a Anthropic não tem endpoint de saldo; Usage and Cost API só com chave ADMIN (a decidir).
+- **1848 · 08/12:** Google Cloud com US$ 298,06 de US$ 300, até 31/01/2027. O Titan avisa antes.
+- **1849 · 08/12:** "AMOU": O ARGUS LÊ AS PÁGINAS DE COBRANÇA uma vez por dia no navegador do PC ("nunca clica em nada numa página de cobrança"): Anthropic, Google, plano Claude (5 h e semana), domínio.
+  - Conta ao TITAN, "que compara com a conta da Stella e só chama o dono se não bater". "sem PC = vale a conta da Stella; não conseguiu ler = avisa, nunca inventa". Entra depois da parte 2.
+- **1850 · 08/12:** UM LUGAR SÓ para os gastos no app ("para a Stella saber quanto pode estudar antes de gastar tudo, ou… gastar tudo para não ter desperdício"). A área é do Titan.
+- **1851 · 08/12 (ESTUDO COM PODER):** "não uma escada travada". A Stella estuda TUDO dos 6 AO MESMO TEMPO, inclusive INTERAÇÕES (caso da mãe).
+  - "com Claude (Haiku/Sonnet/Opus alternando conforme a necessidade) + Groq + PC; acabou um, segue com os outros; e NUNCA fica presa: se o Groq ou o Claude voltam (dia novo, ciclo novo), ela volta a usá-los sozinha — 'tem que ser algo SUPER inteligente'".
+- **1852 · 08/12:** "AMOU": AS SESSÕES SÃO PARTE DO ARGUS. O Argus roda o CLAUDE CODE no PC e abre os OLHOS como subagentes ("olho parado não gasta, a memória é da Stella nos arquivos. Sem PC, sem olhos"). P1–P5. "eu não usei o Claude Code porque não conhecia".
+- **1853 · 08/12 (4ª FAIXA do estudo):** "se vocês são parte do Argus, são parte da STELLA — os robôs podem aprender usando o limite de uso da semana também…".
+  - Regras: só perto da virada (≤ 2 dias), com a página de uso LIDA, dono e sessões primeiro, "os últimos 15% da semana são do dono".
+  - Vem antes dos créditos de API. Feito em cerebro/estudo.py (prova_estudo 29/29).
+- **1854 · 08/12 (PC, espaço):** C com 38 GB livres. "quando tudo isto terminar, deixar tudo no D"; "agora é arriscado fazer isso". Só no FIM (CLAUDE_CONFIG_DIR, OLLAMA_MODELS, HF_HOME, pip).
+- **1855 · 08/12:** trocar de conta "fica pro futuro".
+- **1856 · 08/12 (poderes das sessões):**
+  - (2) "estudos pesados no PC — 'claro que pode'";
+  - (3) liberar os sites de estudo — "claro";
+  - (4) fazer SEM perguntar — "pode ser";
+  - (5) modelo certo por olho — "sim";
+  - (6) lote — "sim";
+  - (1) a Fênix passa a renascer "do caderno + da lista viva… não só do resumo".
+- **1857 · 08/12 (ideia):** as SESSÕES usam a MEMÓRIA DA STELLA como ferramenta (renasce quantas vezes quiser; gasta só a LEITURA: indice.py + caderno + lista viva).
+  - C:\Users\jamal\LaFouch = pasta da sessão APP; o Ubuntu (~/lafouch) = Stella e sessão PC. Rede Full.
+- **1858 · 08/12 (UMA MEMÓRIA SÓ):** "tudo fica como memória Stella — algo BEM organizado e fácil, em vez de caderno, lista e tantas tranqueiras". (1) já UMA PORTA (indice.py); (2) na super limpeza juntar tudo.
+- **1859 · 08/12:** D:\Stella liberada; o Ubuntu não. A ponte é uma VM pequena SEM placa; "Os estudos na placa = o Claude Code do PC".
+- **1860 · 08/12:** "o seu método é perfeito": PEDIDO "ESTUDAR". As sessões usam a PLACA do PC "de forma livre" (script só sob work/, no main; resultado em D:\Stella\central\resultados). "um estudo por vez, a voz e a conversa do dono primeiro".
+- **1861 · 08/12 (ORDEM NOVA):** "quanto antes fizermos essa melhoria do cérebro, melhor — a versão praticamente final": (1) CÉREBRO → (2) TODOS os robôs → (3) MESA → (4) VOZES (régua em paralelo) → (5) ANIMAÇÕES → super limpeza.
+- **1862 · 08/12 (8 OLHOS DO ARGUS):** ESBOÇO · APP · SITE · NUVEM · AJUDANTE (barato, só lê) · PC · PLANTAS (o CONFERENTE; "já tinha kkkk") · IDEIAS. Vão para .claude/agents/.
+- **1863 · 08/12 (ideias (d) e (f) ATUALIZADAS):**
+  - (d) "o degrau agora é o modelo Groq + PC + Claude JUNTOS… → o ROTEADOR QUE APRENDE por tipo de pergunta (só o par grátis · o par + o Claude conferindo · o Claude direto)".
+  - (f) "MUITO bem elaborada, para não esquecer partes essenciais — as sessões serão parte da memória e as Fênix precisam dos detalhes" → MEMÓRIA EM CAMADAS: bruto para sempre + resumos com link + PROVA DA MEMÓRIA + a Fênix busca no bruto.
+  - "e se o PC e o Groq concordam mas estão errados?" → AUDITORIA POR AMOSTRA.
+  - **[SUPERAÇÃO segundo o arquivo]** A 1882 diz que MUDA a regra "PC + Groq + Claude juntos".
+- **1864 · 08/12 ((h)):** "que vocês (as sessões) vão ser parte da memória e parte do Argus" → os 8 olhos leem e escrevem na MESMA memória; "as Fênix renascem dela".
+- **1865 · 08/12:** autorizou apagar C:\Users\jamal\.argus\escada.json estragado e a chamada MÍNIMA ao Claude para conferir as chaves.
+- **1866 · 08/12 (PLANO AUTOMÁTICO):** "lembra que o Argus iria fazer essas conferências de forma automática?" → o plano é LIDO pelo Argus e escrito no cérebro; o TITAN avisa ("o seu plano agora é Ultra, renova dia X").
+  - **[SUPERAÇÃO segundo o arquivo]** "Ajusta a regra da NUVEM de 08/12 ('só o dono escreve o plano')".
+- **1867 · 08/12:** o Argus lê também Google FLOW e Cloudflare; "PC desligado = a conta da Stella (a última leitura + o custo de cada resposta)".
+- **1868 · 08/12:** créditos grátis. Console: US$ 10, recarga automática DESLIGADA. Para os US$ 100/mês (US$ 200 Ultra): "Link organization" (só UMA organização).
+  - "os créditos do mês são gastos ANTES dos comprados; não passam para o mês seguinte; cobrem a API e o `claude -p` com chave, NÃO o Claude Code interativo".
+- **1869 · 08/12:** "caramba que desenho LINDO, ficou PERFEITO, aprovado": AS SESSÕES MORAM NA NUVEM E SÃO POTENCIADAS PELO PC.
+  - 8 olhos em dois lugares ("– nuvem = a casa/o chat; – PC = o músculo por pedido, claude -p").
+  - "a marcha automática"; uma conversa por olho; GitHub privado.
+  - **[SUPERAÇÃO segundo o arquivo]** "Substitui os olhos colados à mão e a trava".
+  - 4 partes.
+- **1870 · 08/12 (TETO DA RESERVA = REGRA A):** "se eu estou disponibilizando esses créditos é porque pode usar; eu falo no momento quanto é para usar, como no ElevenLabs".
+  - teto_reserva = SALDO do Console, lido pelo Argus; o Titan aplica; "usa só X" vale por cima.
+  - Hoje gravado à mão: "max · dia 12 · teto 10".
+- **1871 · 08/12:**
+  - (1) CONFERÊNCIA INTELIGENTE parte 2 liberada;
+  - (2) ORDEM DOS ROBÔS: "Titan → Lulinet → Semp → Laulinet → Elia";
+  - (3) a ELIA usa Almeida (pt) e Reina-Valera (es), domínio público, texto exato.
+- **1872 · 08/12:** "vamos começar": cerebro-final (B3 → B2 → B4 → memória com uma porta → ligar tudo; B7 por último e opcional). B3 FEITO: cerebro/ferramentas.py (memoria · casos · mudou_hoje · tela · botao, só leitura, máximo 2 por mensagem, "'não achei' = diz que não sabe"). 18 casos; prova_ferramentas 14/14.
+- **1873 · 08/12 ("sim"):** AS SESSÕES NO CHAT ÚNICO. Regra do nome ("Titan, …" = robô; "APP, …" = olho; fora da mesa vira pedido ao olho–PC; "sem nome = o Argus; PC desligado = o chat avisa e a mensagem fica com a sessão").
+- **1874 · 08/12:** UMA REUNIÃO SÓ + CADA OLHO É UMA SESSÃO ("a câmera grátis; o cérebro só quando há diferença, pela escada"; "a Plantas junta… o selo é do Argus"). Cartão com 5 estados.
+  - **[SUPERAÇÃO segundo o arquivo]** "SAEM a tela Reunião, o 'Olho 1…8' e as duas grades".
+  - O escritório desta entrada é substituído em 1876.
+- **1875 · 08/12 18:21:** "Fique à vontade para testar tudo… eu te dou o cargo para continuar o projeto, só vou interferir quando necessário." A ESBOCO conduz e pode atualizar o Teste; o OFICIAL só com o PUBLICAR do dono. "Os créditos de API (US$ 100, até 11/12 à noite) podem ser usados pelos olhos–PC com o teto do dia que se ajusta."
+- **1876 · 08/12 noite:** "Aprovado": ESCRITÓRIO DO ARGUS (escritorio-b v4; Mesa de trabalho SAI; Pendências com tela própria). **[SUPERAÇÃO segundo o arquivo]** "Substitui o escritório da 'Uma reunião só'". Fila 142.
+- **1877 · 08/12 23:1x:** "Excelente, aprovado": REUNIÃO NOVA (cada um no SEU cômodo; "Senhor, venha ver: … · Ir ›"). Fila 144.
+- **1878 · 08/12 23:2x:** "a casa e a geladeira foi só para te dar a minha ideia, para passar o CONCEITO".
+- **1879 · 08/12 (noite):** "Aprovado tudo": olhos/ponteiro/câmera de quem constrói ("passo N de M"). **[SUPERAÇÃO segundo o arquivo]** "Substitui o ponteiro redondo de hoje (.tvRato)". Fila 145.
+
+## 10/12/2026 (não há entradas datadas de 09/12)
+
+- **1880 · 10/12 11:05 (O PLANO DOS SEIS ROBÔS):** "Sim, agora sim… a gente consegue ir"; "assim não precisamos refazer toda a estrutura". Fila `stella-seis-robos`.
+  - **O QUE É DA STELLA:**
+    - "a Memória (conhecimento, experiência, conversas, estudo)";
+    - "o Entender";
+    - "a Escada (memória primeiro; IA só no que ela não souber)";
+    - "as Consultas";
+    - "as MÃOS e a CÂMERA ('se os 6 têm, a Stella devia ter')";
+    - "o Livro das cotas".
+  - **FICHAS:**
+    - Argus = técnico de informática (app E site);
+    - Semp = assessor de marketing;
+    - Titan = contador;
+    - Elia = professora da Bíblia;
+    - Luna = vendedora e atendente (app com o dono, site com clientes);
+    - Lana = consultora do óculos de leitura.
+  - **NOVE DECISÕES:**
+    - 1 nome do robô é dado;
+    - 2 no app o login é o dono (ensina e manda); no site é cliente, "NUNCA muda a memória";
+    - 3 conversa de cliente separada, ao time só CONTAGEM;
+    - 4 corpo no app + corpo leve no site para Luna e Lana;
+    - 5 mãos e câmera da Stella, a ficha diz onde olha;
+    - 6 "teto de gasto por robô, e por visitante na Luna e na Lana";
+    - 7 A PASSAGEM;
+    - 8 reestudo com prazo, fonte e data, "a verificar";
+    - 9 todo robô pode PERGUNTAR ("PODEROSÍSSIMA").
+  - **TIME:** Semp → Titan (custo posto na loja "como FATOS com data, nunca chutados") → dono (ex.: US$ 4 × US$ 6). Luna passa ao Semp e ao Titan; Lana avisa a Luna o grau.
+  - **ESTUDO:** atendimento e vendas primeiro, "aprovado pelo dono antes de ir ao ar".
+  - **ORDEM** "(por causa dos créditos que vencem sábado 12/12)": fonte de fora → lista de estudo (o dono vê antes de gastar) → limpeza depois. "NADA disto é tela nova ainda".
+- **1881 · 10/12 15:08 (O ARGUS FALA NO LABORATÓRIO, banco de falas):** "Aprovado". Fila `argus-fala`.
+  - Dono: "Recomendo primeiro o laboratório por que assim podemos ver se ele melhora depois" + "Será que não tem um banco de voz?".
+  - Fora do banco = pedido ao estúdio do PC e gravação em stellaVozes/argus/<etiqueta>.mp3; registro na Memória da Stella.
+  - Veredito sobre o português: "falta muito para melhorar… muita dificuldade no R e no S (mais do que no espanhol)… dificuldade de pronunciar corretamente as palavras". A escola tem duas línguas separadas ("a Stella não terminou a escola ainda").
+  - Defeito: "apertar [o microfone] fecha o app".
+- **1882 · 10/12 21:18 (A ESCADA NOVA):** "Sim". Fila `escada-nova`; "por dentro, não muda tela".
+  - (1) Memória.
+  - (2) "a máquina ESCOLHE UM motor ANTES de gastar (trilho do robô — piso e teto —, quem fala, peso e tipo, o que o gabarito e a Experiência ensinaram): Groq (o simples), Haiku, Sonnet ou Opus".
+  - (3) "esse motor responde — não se tenta um mais barato antes".
+  - Exceções: "o motor fora → o seguinte do trilho (não ensina); respondeu sem certeza → sobe UM dentro do trilho ou pendência ao dono no teto, e vira caso de estudo".
+  - "O MOTOR DO PC SAI DO PENSAMENTO por inteiro ('Tira o PC', 21:08): só potenciador (voz, os dois ouvidos, escola da voz, ver imagem)".
+  - "O Claude sai do PLANO DO MÊS que já existe nas cotas; teto do Haiku do dia a dia: US$ 1 por dia (21:10); a sobra do mês vira estudo".
+  - Trilhos propostos ("o dono não ajustou"): Laulinet/Lulinet com cliente e qualquer robô em conversa = Groq, teto Haiku; Argus pesado/programação = Sonnet, teto Opus; "nunca Groq em programação, nunca Sonnet/Opus com cliente".
+  - **[SUPERAÇÃO segundo o arquivo]** "MUDA a regra de 08/12 'PC + Groq + Claude juntos' (o dono disse sim de olhos abertos, 21:07–21:18)".
+  - Também decidido no mesmo dia:
+    - OS DOIS OUVIDOS ("dois ouvidos de uma pessoa normal, gostei"): o que entende gente mora na NUVEM e o PC acelera (0,21 s, 0,58 GB, 120/120); o juiz da voz fica no PC, não aprende com clientes, com cópia na Memória;
+    - "o ESTUDO DO CÉREBRO vai para a nuvem (a fila na Memória), a escola da voz fica no PC";
+    - a VOZ QUE NÃO COUBE vira estudo da noite + gravar antes as respostas prováveis;
+    - "a máquina aprende também PARA BAIXO com GABARITO e ESTUDO (21:01 'para isso serve o gabarito e os estudos')";
+    - "várias sessões em paralelo nos estudos até sábado (21:03), começando pela escada (21:04)";
+    - MICROFONE: "chamar pelo nome uma vez só", "com detalhes" (entender qualquer língua desde a 1ª frase).
+
+## 11/12/2026
+
+- **1883 · 11/12 (sem hora; parte 1 da escada nova, feita e corrigida pela ESBOCO, §PARTE 1 FEITA):**
+  - (1) O robô com o motor fora "depende do robô e depende onde ele está"; "no app os robôs podem dizer simplesmente que acabou a cota".
+  - (2) "o Groq pode dar respostas simples em vez de responder pesado; para isso iremos futuramente elaborar as regras de cada robô".
+  - (3) "existem meios de contornar o limite de cota, que será elaborado mais pra frente".
+  - (4) Tirar o motor do PC "é a proposta original, é para remover". Já feito na conversa e nos casos do Argus; "a faixa 'pc' do estudo não foi mexida — espera o dono".
+  - "Nada disto é tela."
+
+---
+
+## Decisões por tema
+
+**(a) O que o robô faz quando o motor de IA está fora ou sem cota**
+- **1734:** "a Stella fora do ar = a resposta de sempre (a sala nunca fica sem resposta)".
+- **1764:** "espera o PC (cota acabou: avisa)"; 80% avisa, 100% fecha o degrau.
+- **1766:** "Senhor, o PC está desligado. Sigo assim, um pouco mais lento."; "Argus fora: PC desligado e a cota do mês acabou".
+- **1768:** 80% vira Pendência; 100% vira urgente e "o degrau fecha".
+- **1732:** o atendimento pensa no Groq e não depende do PC.
+- **1841:** mês ruim, "PC + Groq seguram"; o Titan avisa antes.
+- **1851:** "NUNCA fica presa", volta a usar o motor quando ele volta.
+- **1873:** com o PC desligado, o chat avisa.
+- **1882:** "o motor fora → o seguinte do trilho (não ensina)"; sem certeza, sobe um ou vira pendência.
+- **1883 (1)–(3):** "depende do robô e depende onde ele está"; "no app… acabou a cota"; Groq com respostas simples; contornar a cota "mais pra frente".
+
+**(b) A Memória responder sem IA**
+- **1729:** "acaba não dependendo tanto da IA"; a lição confirmada vira regra fixa.
+- **1731 / 1732:** memória de respostas e animações sorteadas ("parece ao vivo, não gasta").
+- **1802 C:** o cérebro fala pelo livro de falas.
+- **1838:** Haiku/Groq respondem "lendo o andamento anotado".
+- **1841:** "tudo o que o Opus resolve vira receita para o PC/Groq".
+- **1872:** ferramentas de memória; "não achei" = diz que não sabe.
+- **1857 / 1858:** a memória da Stella como porta única.
+- **1880:** "a Escada (memória primeiro; IA só no que ela não souber)".
+- **1881:** banco de falas.
+- **1882:** o degrau (1) é a Memória.
+
+**(c) A máquina que escolhe o motor**
+- **1698:** escada PC→Groq→Haiku→Sonnet→Opus.
+- **1729:** C1, ligar a escada, só degraus grátis.
+- **1764:** "sobe só quando o de baixo não resolve".
+- **1807 (d):** "o degrau escolhido pela nota da prova".
+- **1817 (1):** a escada que soma.
+- **1838:** degraus por pergunta.
+- **1863 (d):** o ROTEADOR QUE APRENDE.
+- **1869:** "a marcha automática" das sessões.
+- **1882:** "a máquina ESCOLHE UM motor ANTES de gastar"; trilhos com piso e teto; sem tentar o mais barato antes; Haiku com teto de US$ 1/dia. Muda a 1863.
+- **1883:** parte 1 feita.
+
+**(d) O papel do PC**
+- **1661:** voz gerada no PC como prioridade.
+- **1703:** "PC = potenciador"; "se meu PC está disponível, usa o PC… se não, usa a nuvem".
+- **1732:** "o PC só potencializa".
+- **1736 / 1748:** o PC falhou na visão (qwen3-vl).
+- **1764:** PC/Ollama como 1º degrau, pulado na nuvem.
+- **1766:** B8, a nuvem assume a mesa sem o PC.
+- **1779:** clone Qwen e mascote no PC.
+- **1787 B1:** "PC enxerga/decide o simples/reserva".
+- **1799:** vídeo só com o PC.
+- **1822 (5):** "o PC potencia: o vídeo".
+- **1825 / 1826:** a réplica mora no PC; "sem PC, sem réplica".
+- **1840:** a Stella como fusão de Claude + Groq + PC.
+- **1852:** "Sem PC, sem olhos".
+- **1854:** espaço em disco.
+- **1859 / 1860:** a ponte não tem placa; pedido "estudar" na placa.
+- **1863:** "Groq + PC + Claude JUNTOS".
+- **1869:** "PC = o músculo por pedido".
+- **1882:** "Tira o PC", só potenciador (voz, ouvidos, escola da voz, ver imagem).
+- **1883 (4):** "é a proposta original, é para remover"; a faixa 'pc' do estudo ainda não foi mexida.
+- Escudinho/plantão: 1713 a 1719.
+- Placa futura: 1700.
+
+**(e) O estudo da Stella e quais motores estudam**
+- **1698:** estudo diário com prova.
+- **1731:** a madrugada prepara o repertório.
+- **1787 B6:** estudo próprio "só no horário que o dono ligar".
+- **1806:** estudo no PC + sobra do Groq; "os pagos nunca entram".
+- **1808:** a lição entra sem o sim do dono; áreas de cada robô.
+- **1812:** o estudo automático fica esperando.
+- **1817 (2):** a sobra do Claude (créditos do mês e limite semanal) estuda "SOB O PEDIDO DO DONO"; "a reserva comprada nunca".
+- **1842 / 1843:** a sobra estuda; consulta o dono primeiro; o último ~10% é do dono.
+- **1851:** "Claude (Haiku/Sonnet/Opus alternando…) + Groq + PC", nunca preso.
+- **1853:** 4ª faixa, o limite da semana (≤ 2 dias, últimos 15% do dono), em cerebro/estudo.py.
+- **1856 (2) / 1859 / 1860:** estudos pesados na placa do PC pelo pedido "ESTUDAR".
+- **1880:** estudo de atendimento e vendas primeiro; o dono vê antes de gastar; créditos vencem 12/12.
+- **1882:** "a sobra do mês vira estudo"; "o ESTUDO DO CÉREBRO vai para a nuvem…, a escola da voz fica no PC"; voz que não coube vira estudo da noite; aprende "PARA BAIXO com GABARITO e ESTUDO"; várias sessões até sábado.
+- **1883 (4):** faixa 'pc' do estudo intacta, à espera do dono.
+
+**Memória do usuário:** não li nem usei a memória do usuário; tudo acima vem do arquivo.
