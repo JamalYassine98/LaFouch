@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "organização do ouvido de entender gente: ouvir as palavras num lugar só (régua) e ligar a medida de entonação que já existe",
- "arquivos": [
-  "work/stella/ferramentas/voz/ouvido/entende.py",
-  "work/stella/ferramentas/voz/regua/sons.py",
-  "work/esbocos/voz-qualidade/fichas/B-entonacao.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796992611.7619407,
+   "r": "função de entender gente: palavras num lugar só (régua) e entonação pela medida da régua; só compilado, falta provar no PC"
+  },
   {
    "t": 1796991319.8091223,
    "r": "retoque: o ouvido de entender gente usa as peças da régua, sem modelo próprio; falta provar de novo no PC"
@@ -42,21 +42,17 @@
   {
    "t": 1796981685.467229,
    "r": "esboço do ouvido real: acrescentado o sentimento pela entonação — esperando o dono; nenhum código"
-  },
-  {
-   "t": 1796981126.651792,
-   "r": "esboço do ouvido real elaborado pelo molde do primeiro ouvido — esperando o dono; nenhum código"
   }
  ],
  "leu": 1796992569.7187495,
  "bateria": {
-  "C": 156429,
+  "C": 158080,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 66.4,
-  "passos": 22,
+  "N": 62.3,
+  "passos": 23,
   "renascer": false,
-  "em": 1796992583.5219195
+  "em": 1796992611.7714257
  }
 }
