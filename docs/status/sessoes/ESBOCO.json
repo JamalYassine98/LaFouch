@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a reestruturação das ferramentas da Stella (etapa 1: o padrão, o que se junta, o que não muda) — dono 17:24",
- "arquivos": [
-  "work/esbocos/stella-ferramentas/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797020833.6856353,
+   "r": "esboço da reestruturação das ferramentas escrito (stella-ferramentas/ESBOCO.md), esperando o dono; a separação da colheita terminou no PC (30 arquivos, ramo pc/esboco/esboco-1211-170617); nada implementado"
+  },
   {
    "t": 1797020333.5704315,
    "r": "o circuito da Stella atualizado e enviado ao dono (sessoes-potenciadas/circuito.png, pelo circuito_gera.py): a faixa nova do caminho de uma frase + o que mudou desde 08/12; falas 218–222 guardadas; esboço, esperando o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1796998072.0938547,
    "r": "teste rápido do ouvido que entende gente (ramo esboco/ouvido-entende): rodou aqui na nuvem, no processador, em 6 áudios pela porta da voz — funciona; achado: palavra de uma letra ('é') dá marca de sotaque falsa; não rodou no PC nem na placa"
-  },
-  {
-   "t": 1796997427.4257352,
-   "r": "o ouvido original também entende gente (regua/confere.py entende: idioma, palavras, sotaque, entonação, sentimento) — no ramo esboco/ouvido-entende (39b59f26), só compilado; nada rodou, espera as instruções do dono"
   }
  ],
  "leu": 1797020707.7323666,
