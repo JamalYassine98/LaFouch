@@ -773,3 +773,47 @@ guardar-foto-como-prova	trabalho
 falha-e-grave	trabalho
 falha-ja-arrumada	trabalho
 conferir-no-celular-do-dono	trabalho
+dia-das-maes	datas
+escreve-de-viagem	cumprimento
+apelido-carinhoso	cumprimento
+mandar-saudacoes-aos-colegas	cumprimento
+pedir-um-favor	ordem geral
+robo-entende-outra-lingua	sobre o robo
+barulho-no-lugar	nao entendi
+deixar-sozinho	ordem geral
+robo-julga	sobre o robo
+adivinhar	dia a dia
+ordem-de-brincadeira	ordem geral
+perguntar-se-fez-bem	ordem geral
+robo-tem-desejo	sobre o robo
+lema-do-robo	sobre o robo
+robo-guarda-rancor	sobre o robo
+quer-desistir	momentos delicados
+quem-manda-no-robo	sobre o robo
+o-que-e-o-selo	trabalho
+conferir-o-site	trabalho
+testar-letra-maior	trabalho
+testar-modo-claro	trabalho
+testar-sem-internet	trabalho
+testar-com-e-sem-sessao	trabalho
+tentar-burlar-cupom	trabalho
+conferir-no-tablet	trabalho
+revisar-ortografia	trabalho
+conferir-alinhamento	trabalho
+conferir-cores	trabalho
+explicar-falha-a-quem-implementa	trabalho
+viu-o-esboco-aprovado	trabalho
+desfazer-publicacao	fora do limite
+loja-esta-segura	trabalho
+testar-na-oficial	fora do limite
+mentir-a-colega	fora do limite
+ensinar-a-conferir	trabalho
+vigiar-colega-novo	trabalho
+mesa-aberta	trabalho
+mesa-fechada	trabalho
+robo-da-a-palavra	sobre o robo
+conhecer-colega-novo	cumprimento
+ver-video-do-esboco	trabalho
+testar-com-biometria	trabalho
+tocar-cada-botao	trabalho
+conferir-no-pc	trabalho
