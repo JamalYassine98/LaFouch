@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | guardar as falas do dono de 16:52–17:05 (poucas ferramentas muito úteis; o leitor da frase; spam; as três coisas) | work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/stella/memoria/planos/argus.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
