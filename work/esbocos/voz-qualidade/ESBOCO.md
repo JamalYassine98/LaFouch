@@ -428,7 +428,12 @@ funcionando perfeitamente"), concordou em MELHORAR O ORIGINAL e deixá-lo mais e
   ouvir rápido dentro da régua) e foi EXCLUÍDO no mesmo dia por ordem do dono (backup: ramo backup-2026-12-11-antes-excluir-segundo-ouvido;
   o texto antigo desta seção: work/obsoletos/voz-segundo-ouvido-11-12.md). Ficaram, como melhoria do original: a conta da língua
   (regua/sons.py lingua_das_feicoes / lingua_ouvida) e a conferência da língua da fala gerada no estúdio (geracao/fala.py).
-- PRÓXIMO: o ouvir completo do original (sons.ouvir: palavras + a hora de cada palavra + os sons) rodar mais rápido, com a MESMA resposta.
+- O OUVIR DO ORIGINAL NA PLACA — A PROVA ANTES × DEPOIS (estudo-ouvir-placa-1, 11/12 10:18–10:23, medir/ouvir_placa.py; as 27 falas do
+  Argus, os MESMOS modelos): processador 8,18 s por fala (pior 18,9) → placa 1,22 s (pior 2,9); ir à placa 0,8 s, voltar 0,9 s.
+  Palavras 27/27 iguais · a hora de cada palavra 27/27 igual (diferença 0,000 s) · os SONS 26/27: numa fala em português o processador
+  ouviu um som a mais ("k a d ð ɐ" × "k a ð ɐ", em "cada") e noutra um som mudou 0,02 s de lugar. NÃO É a mesma resposta som por som →
+  a peça existe (sons.na_placa) mas NÃO está ligada no estúdio nem na régua. FALTA O DONO DECIDIR se essa diferença (1 som em ~1.500)
+  é aceitável; não ligar sem a palavra dele.
 2. A LÍNGUA DESDE A 1ª FRASE (10/12 19:55: "este limite não deve acontecer… a laulinet e a lulinet vão ser expostas constantemente a
    pessoas que falam diferentes idiomas"). Hoje o app ouve pelo reconhecimento do celular, na língua da última resposta: "buen dia" vira
    "bom dia". Medido 10/12 (medir/ouvido_gente.py): sem ninguém dizer a língua, língua certa 120/120; 0,21 s por frase na placa (0,58 GB);
