@@ -4,7 +4,7 @@ Mostra, para cada palavra: sons esperados × ouvidos, nota, e se a sílaba mais 
 (soma de volume, tom e duração da vogal) caiu onde devia.
 Os "ouvidos" (Whisper e wav2vec2 fonético) são IA; o veredito é regra fixa.
 """
-import sys, json, itertools, difflib, re
+import sys, json, itertools, difflib, re, contextlib
 import numpy as np, librosa, torch
 from transformers import pipeline, Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
 from huggingface_hub import hf_hub_download
@@ -29,6 +29,16 @@ def ouvidos():
         _cache["m"] = Wav2Vec2ForCTC.from_pretrained(FON).eval()
         _cache["v"] = {v: k for k, v in json.load(open(hf_hub_download(FON, "vocab.json"))).items()}
     return _cache
+
+
+@contextlib.contextmanager
+def na_placa():
+    """os dois ouvidos (palavras e sons) NA PLACA enquanto ouvem, de volta à RAM ao sair — o mesmo motor quente dos outros modelos
+    (cache.py). São os MESMOS modelos e as MESMAS contas: só o lugar muda (dono 11/12: melhorar o ouvir original para ser mais rápido,
+    em vez de um segundo ouvir ao lado). Sem placa, não muda nada. A prova antes × depois: esbocos/voz-qualidade/medir/ouvir_placa.py."""
+    import cache
+    o = ouvidos()
+    with cache.modelo('ouvido-palavras', lambda: o["asr"]), cache.modelo('ouvido-sons', lambda: o["m"]): yield o
 
 
 def sons(txt):
@@ -83,7 +93,7 @@ def ouvir(wav, lingua="pt"):
     palavras = r["text"].strip()
     _cache["ts"] = [(c["text"].strip(), c["timestamp"][0], c["timestamp"][1] or c["timestamp"][0] + 0.3) for c in r["chunks"]]
     with torch.no_grad():
-        ids = o["m"](o["fe"](y, sampling_rate=16000, return_tensors="pt").input_values).logits.argmax(-1)[0].tolist()
+        ids = o["m"](o["fe"](y, sampling_rate=16000, return_tensors="pt").input_values.to(next(o["m"].parameters()).device)).logits.argmax(-1)[0].tolist()
     seq, t = [], 0
     for k, g in itertools.groupby(ids):
         n = len(list(g))
