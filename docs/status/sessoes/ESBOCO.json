@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "estudo: conferência completa/inteligente e as sessões na mesa",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797028652.8542342,
+   "r": "estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)"
+  },
   {
    "t": 1797028429.7384703,
    "r": "estudo do Argus de hoje peça por peça guardado no esboço sessoes-potenciadas (só leitura, nada mudou)"
@@ -40,10 +42,6 @@
   {
    "t": 1797008970.2761834,
    "r": "escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)"
-  },
-  {
-   "t": 1797007931.9192398,
-   "r": "proposta da escada como única que escolhe o motor escrita (escada-inteligente/ESBOCO.md), esperando o dono; a colheita de frases rodando no olho–PC (esboco-1211-134734, opus); nada implementado no código"
   }
  ],
  "leu": 1797028592.4683437,
