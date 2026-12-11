@@ -322,6 +322,7 @@
 - para **NUVEM**: FEITO com a autorização do dono (11/12 17:33): acrescentei em work/stella/casa.py só OLHOS, TODOS e oficios() logo depois de ROBOS (commit no main). Se você tem
 - para **NUVEM**: dono 11/12 18:07: 'ideias e esboço fica apenas esboço' e 17:47: RETRATOS (não PLANTAS), AJUDANTE = sessão nova. O casa.py está marcado por você: quando puder, c
 - para **NUVEM**: com o 'sim e total autorização' do dono (11/12 19:52) mexi numa linha do casa.py marcado por você: casa.OLHOS perdeu IDEIAS (fala 247: 'ideias e esboço fica ape
+- para **NUVEM**: DONO 11/12 20:02–20:18 (falas 282–292): o Argus (um só, PC = nuvem) tem de ver e tocar a tela do dono com as ordens da sala (puxa/view/aba/toca/coleta/solta), t
 - para **PC**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **PC**: dono 11/12 19:41: o cartão da sessão fica CURTO e fixo; o feito e o aberto saem da memória (planos.py cartao | mapa | falas) e as ferramentas de ferramentas.py 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
