@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar o estudo de 11/12 no cartão da Fênix (só documentos; nenhum código)",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796960313.2096944,
+   "r": "estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir"
+  },
   {
    "t": 1796958646.8793623,
    "r": "PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados"
@@ -40,21 +42,17 @@
   {
    "t": 1796947561.2981033,
    "r": "esboço da escada nova escrito (no documento da escada inteligente) — esperando o dono"
-  },
-  {
-   "t": 1796944663.5442896,
-   "r": "os dois ouvidos: lido e medido no PC (língua 120/120 sem ninguém dizer; placa 0,21 s por frase com 0,58 GB; CPU como a régua usa 6,5 s); escada: conversa com o dono em curso (o voto do PC), nada implementado"
   }
  ],
  "leu": 1796960252.9997985,
  "bateria": {
-  "C": 462900,
+  "C": 468600,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 14.0,
-  "passos": 176,
+  "N": 13.8,
+  "passos": 178,
   "renascer": true,
-  "em": 1796960298.8848896
+  "em": 1796960313.2243946
  }
 }
