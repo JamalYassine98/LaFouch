@@ -88,6 +88,24 @@ fora de `rota`/`chance`, e o BURACO 1 (não há volta à Memória) continua igua
   sessão lenta); só a prova do arquivo mexido, uma vez, como filtro.
 - VOCABULÁRIO que confundiu: há DOIS Qwen no PC — o Qwen3-TTS (as vozes) e o qwen3-vl:8b (pensar e olhar foto). Dizer sempre qual.
 
+### OS OUVIDOS — em elaboração com o dono (11/12, depois do teste dele no app)
+- O teste dele: o Argus respondeu certo com a escada sem o PC. Três queixas: (1) um "bom dia" sai pelo Haiku ("talvez a cota do groq
+  acabou, temos que verificar" — o caminho agora vai ao registro do PC, ponte.log, em toda conversa: LER lá depois da próxima mensagem
+  dele) "e também significa que não está usando a memória corretamente"; (2) o microfone exige o nome toda hora; (3) pensar + gerar a voz
+  + enviar demora demais. MEDIDO no registro do PC (D:\Stella\central, só leitura): a Memória tem UMA resposta pronta ("Bom dia"); o
+  "buen dia" foi dito 7 vezes e nunca aprendido porque `aprende_do_uso` exige as 3 últimas respostas IDÊNTICAS e o motor variou (ele já
+  tinha aprovado respostas com variações sorteadas — lista viva 1731); tempos: pegar a mensagem até 15 s (3 s nas seguintes) · pensar
+  ~7 s (Haiku) · voz 9–14 s por frase nova · 85–95 s na 1ª frase com o motor de voz parado · frase do banco = na hora.
+- APROVADO por ele ("sim"): o áudio só toca quando a resposta INTEIRA estiver pronta (hoje a frase do banco sai na hora e depois fica
+  o silêncio da geração). Por fazer: é no app (ramo `app/atualiza-ao-vivo`, `src/nucleo/falas.js`) — ler antes.
+- O MICROFONE: ele recusou "chamar pelo nome uma vez" como regra ("não é muito inteligente"; com os seis quebra): quer "interagir de
+  forma livre" — chamar um robô e seguir falando; chamar outro troca; chamar vários = todos escutam ("similar ao 'acordar' de vocês") —
+  e que o robô saiba quando é chamado de verdade e quando só é citado. Isso é do SEGUNDO OUVIDO. PRINCÍPIO dele: "as ferramentas da
+  stella são ferramentas do robô, já que o robô é uma parte da stella, o que muda é o ofício dele, aí ele tem ferramentas referentes ao
+  ofício dele". Hoje o Argus ouve pelo reconhecimento do celular (`android-extra/LfOuvePlugin.java`, `cvOuvido` em conversa.js: ouve na
+  língua da última resposta e só envia frase que começa com um nome); nenhum ouvido da Stella escuta o dono. Regra de 07/12: nunca
+  guardar o áudio. AINDA NÃO LIDO com os próprios olhos: o código das ferramentas de voz (a régua, o estúdio, medir/ouvido_gente.py).
+
 ### O RENASCER está quebrado — FICA NO FUTURO (dono 11/12)
 "Precisaríamos uma melhor 'bateria' e metodologia de como fazer vocês renascerem CORRETAMENTE, pois o Argus vai precisar saber disso."
 O que aconteceu: a renascida leu só o resumo e errou; e o medidor (`status.py`) mandou renascer de novo horas depois, porque mede o
