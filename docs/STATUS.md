@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | proposta: ligar os 8 olhos ao Argus por um caminho só (dono 17:42–17:44) — só o esboço | work/esbocos/sessoes-potenciadas/ESBOCO.md, work/esbocos/PROPOSTAS-DO-DONO-11-12.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
