@@ -8,8 +8,28 @@
  "comeco": "2026-12-11 20:06:31",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "parado",
  "conta": "plano",
  "teto_hoje_usd": 41.02,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.55,
+  "cinco_horas": 0.18,
+  "estado": "allowed"
+ },
+ "saiu": -9,
+ "fim": "2026-12-11 20:08:36",
+ "minutos": 1.9,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "tokens": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 119731,
+  "cache_read_input_tokens": 3060482,
+  "output_tokens": 418,
+  "falas": 30
+ },
+ "motivo": "o dono mandou parar"
 }
