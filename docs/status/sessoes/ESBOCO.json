@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço do ouvido real: o sotaque que o 1º ouvido distingue serve ao 2º para ENTENDER (proposta do dono) — só o esboço",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796981685.467229,
@@ -44,15 +46,15 @@
    "r": "PROPOSTAS-DO-DONO-07-a-10-12.md no main (a57d2cf66): falas do dono relidas da conversa até a 461 + 15:04–22:42 das anotações; INCOMPLETO (falta reler 449 e 463–689) — continua quando o teto de leituras abrir"
   }
  ],
- "leu": 1796981682.070569,
+ "leu": 1796982034.7368102,
  "bateria": {
-  "C": 603343,
+  "C": 606258,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 9.9,
-  "passos": 318,
+  "N": 9.8,
+  "passos": 321,
   "renascer": true,
-  "em": 1796981685.4970455
+  "em": 1796982035.622543
  }
 }
