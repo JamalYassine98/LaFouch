@@ -1,7 +1,18 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Argus: bateria nova, cartão/mapa dos planos, nascer leve, lista dos olhos (dono 19:41: pode implementar tudo)",
+ "arquivos": [
+  "tools/bateria.py",
+  "tools/status.py",
+  "work/stella/memoria/planos.py",
+  "work/stella/memoria/planos/argus.md",
+  "work/stella/central/trabalho.py",
+  "work/esbocos/FENIX.md",
+  "CLAUDE.md",
+  "work/stella/provas/prova_bateria.py",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797028652.8542342,
@@ -44,7 +55,7 @@
    "r": "escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)"
   }
  ],
- "leu": 1797028592.4683437,
+ "leu": 1797028963.8739192,
  "bateria": {
   "C": 289930,
   "B": 131652,
