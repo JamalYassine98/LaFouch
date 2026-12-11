@@ -852,3 +852,158 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 232 · 17:44
 > ainda não vamos desfazer da mesa por que não esta completo, primeiro temos que implementar e deixar o Argus completamente funcional
+
+## Parte 15 · os olhos do Argus, o Fênix e as contas (17:47–19:15)
+
+233 · 17:47 · Contexto: a sessão trocou PLANTAS por RETRATOS no circuito e perguntou qual era o certo.
+> o correto é RETRATOS, o ajudante seria uma nova sessão, inclusive podemos elaborar justamente isso, já que é o grande momento, elaborar DIREITO o que cada olho tem que fazer para certificar de tudo funcionar
+
+234 · 17:51 · Contexto: a sessão listou o que cada olho faz hoje e disse que a ESBOÇO faz mais do que devia.
+> esboço é eu sei que você ta fazendo mais do que deveria, mas é que não tive tempo de criar mais sessões.
+> ajudante é justamente o que você pensa, um ajudante, ele é a chave para que tudo fique BARATO, o ajudante ele faz as tarefas simples no modelo barato, o haiku, assim os outros não precisam gastar token com bobagem.
+>
+> a unica coisa que eu não gostei é que esboço e ideias são praticamente a mesma coisa, quero propostas
+>
+> o motor é a stella -> argus -> os olhos atuam como sessões sem motor propio, apenas seguem os comandos do Argus que controla eles.
+>
+> alguma duvida?
+
+235 · 17:53 · Contexto: a sessão propôs juntar IDEIAS e ESBOÇO e abrir um olho novo.
+> para que serviria esse olho novo, entào ai fecha bonito
+
+236 · 17:54 · Contexto: a sessão propôs um olho "OFICINA" para cuidar da Stella.
+> não concordo, por que tudo que esse olho faz em teoria, tem ferramentas que fazem de graça
+>
+> o cuida a stella ja tem ferramentas referentes a isso
+
+237 · 17:55
+> é isso que te digo, proponho pensarmos no oitavo olho, DEVE TER alguma tarefa que ele pode fazer
+
+238 · 17:57 · Contexto: a sessão propôs o teste dentro do RETRATOS e um implementador para a casa da Stella.
+> o teste das ferramentas é justamente trabalho do app implementa ou site implementa.
+>
+> implementar a casa da stella, tecnicamente, a nuvem implementa na nuvem, o pc implementa no pc
+
+239 · 17:59
+> tenho uma que acho que é perfeito
+
+240 · 17:59
+> tecnicamente o Argus fica ocupado quando trabalha ne?
+
+241 · 18:00
+> sim mas se ele esta usando os olhos, TECNICAMENTE ele não consegue falar comigo ne? Tipo ele ta comandando 8 olhos e verificando cada um o que precisa fazer
+
+242 · 18:01
+> esta é minha proposta, um olho que fala comigo sobre as coisas, assim eu não interrompo o trabalho de ninguém
+
+243 · 18:02 · Contexto: a sessão disse que o olho da conversa precisaria de um modelo forte.
+> para isso ele seria o haiku, o mais barato, e para isso existe a memoria, imagina que maravilha a economia que vai ser vocês sessões com uma super memoria para economizar token?
+
+244 · 18:03 · Contexto: a sessão disse que para criticar a ideia do dono o olho precisaria de modelo forte.
+> 2. Não se eu criticar e ele só repassar ao argus
+
+245 · 18:05 · Contexto: a sessão perguntou se o olho da conversa e o AJUDANTE eram o mesmo.
+> são dois olhos diferentes e vou te explicar por que:
+>
+> O ajudante ele justamente ajuda os outros olhos, imagina um olho app implementa: nivel opus ou até mesmo no futuro nivel FABLE, gastar um fable para abrir uma tela é desperdicio, não acha?
+
+246 · 18:06 · Contexto: a sessão disse que passar a tarefa ao AJUDANTE custa a explicação.
+> seu cuidado esta errado, por que: existe um mapa, e com ele o ajudante facilmente abre todas as portas de acordo com os planos da esboço
+
+247 · 18:07
+> ideias e esboço fica apenas esboço.
+>
+> mas agora precisamos analizar se realmente isso vai ser economia, se esse ajudante REALMENTE economiza na pratica
+
+248 · 18:13 · Contexto: a sessão respondeu pela tabela de preços (Haiku 40× mais barato que o Opus) e contou o resultado da parte 1b.
+> nova proposta, e se o argus for as 8 sessões, tipo você, e os olhos só são as suas multiplas mãos? o que acha?
+
+249 · 18:17 · Contexto: a sessão disse que era a melhor proposta e listou 4 riscos (Argus pesado · mão sem contexto · alguém confere · duas mãos por vez).
+> quero que compare estas duas possibilidades:
+>
+> 1. Argus quando fica pesado ganha um sistema fenix (um que realmente funcione) OU Argus cria uma nova sessão (um olho com um proposito e depois que esse olho começa a pesar ele basicamente faz um olho novo)
+> 2. melhor não chamar de mão e sim de olho, concordo quanto mais a memória saber menos trabalho 
+> 3. concordo
+> 4. por que deveria ter duas mãos ao mesmo tempo?
+
+250 · 18:22 · Contexto: a sessão disse que o "Fênix que funciona" é guardar na memória na hora em que acontece, não resumir no fim.
+> Qual a diferença do Argus com 8 sessões, e ter o Argus com 8 olhos e cada olho é uma sessão? 
+>
+> Concordo sistema fenix guardae na memória, assim a Stella também pode aprender algo e vocês não perdem informações e ficam leves
+
+251 · 18:24
+> Não eu preciso saber três coisas:
+> Qual economiza mais, qual faz o trabalho melhor e qual faz o trabalho mais rápido
+
+252 · 18:26
+> E o que podemos fazer para ter as 3 coisas
+
+253 · 18:27
+> Mas você não falou que Argus  com 8 sessoes era mais economia que Argus com 8 olhos onde cada olho é sessão? Explics
+
+254 · 18:29
+> Esquece o que eu propus, eu quero numeros, como ter a maior velocidade, maior economia E o melhor resultado (menor margem de erro), tudo junto
+
+255 · 18:32 · Contexto: a sessão trouxe os números dos registros do PC.
+> Não, o que eu quero saber é que metodologia pode ter o menor custo, maior eficiência de tempo e maior probabilidade de acerto, se o Argus pega da memória o projeto, tecnicamente não precisa gastar o plano, certo?
+
+256 · 18:34 · Contexto: a sessão disse que a memória tem os planos mas quase nenhum "como se faz".
+> E dentro de planos vocês guardam o como se faz com a esboço
+
+257 · 18:35
+> Mas então se decide por favor:
+>
+> Argus com 8 sessões -> e 8 olhos são usados como olhos e mãos 
+> Ou Argus com 8 olhos e cada olho é uma sessão?
+>
+> Considere a maior rota de eficiencia das três coisas que pedi
+
+258 · 18:36
+> Meu DEUS isso não responde a pergunta:
+>
+> Voce sabe que existe a memória, o sistema fenix, as ferramentas, você tem que considerar isso no calculo
+
+259 · 18:39
+> Só para comprovar: se por algum acaso no 8 sessões Argus + olhos (e esses olhos são ferramentas que já sabem como obedecer o Argus) ainda é melhor o Argus + 8 olhos sessão?
+
+260 · 18:41
+> Por último: e se os 8 olhos sessão conseguem usar ferramentas que economizam o seu próprio uso? Quero numeros de todas essas possibilidades que falei
+
+261 · 18:43 · Contexto: a sessão trouxe a tabela de custo de cada possibilidade.
+> Então? Qual seria?
+
+262 · 18:45 · Contexto: a sessão decidiu: o Argus são as sessões e os olhos são as ferramentas dele.
+> Resumindo: eu falo com o argus nos planos, ideias, esboços, como fazer, planejo tudo com ele, e ele usa as ferramentas certo? Se ficar pesado uma sessão ele já implementa na memória para aliviar?
+
+263 · 18:46
+> Ta mas, agora tem mais um detalhe
+
+264 · 18:47
+> Se ele guarda toda vez que termina a sessão isso não gasta mais do que esperar a sessão realmente pesar o suficiente onde guardar é mais economia do que seguir com essa sessão?
+
+265 · 18:48
+> E se ao guardar na memória tudo ele destruir uma sessão e faz uma nova?
+
+266 · 18:50
+> É muita volta ta ja sabemos que 1 argus com 8 sessoes e olhos de ferramentas é mais barato.
+>
+> A ideia agora é saber se: fazer sessões curtas e guardar na memória e limpar a sessão é mais caro ou mais barato que esperar a sessão começar a pesar e ela guarda na memória e se limpa ou é destruida e inicia uma nova sessão automáticamente. QUAL desses dois métodos é melhor? E me diz se não tem uma versão ainda melhor que essa, precisamos analizar números
+
+267 · 18:54 · Contexto: a sessão mostrou que há um ponto no meio (limpar pela conta).
+> Entao supondo que renascer custa 1 dolar (pq também delende do quão gigante é a memória), você ta me dizendo que a partir de quanto o custo para manter a conversa vale a pena renascer em numeros?
+
+268 · 18:56
+> por ultimo sera que não existe uma forma de que a sessão ao ser limpada ela pega de volta da memória sem ter os gastos de releitura? maximizando a eficiencia?
+
+269 · 19:00
+> esse nascer leve não compromete o funcionamento da propia IA? de ela fazer certo?
+
+270 · 19:02
+> e se ao guardar na memória, ele guarda justamente a linguagem da própia IA para diminuir o uso de tokens na proxima?
+
+271 · 19:14
+> e se você fazer uma copia da propia interpretação na hora de repassar? em vez de repassar toda a conversa? não é a rota mais eficiente?
+
+272 · 19:15 · Contexto: a sessão disse que faltava decidir o que fazer com a interpretação não confirmada.
+> ta mas sou eu quem decide se essa interpretação esta correta, e é decidido com o argus antes da implementação
+

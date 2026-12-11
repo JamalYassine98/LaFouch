@@ -141,3 +141,22 @@ olho–PC agora) está ajustando. Para não colidir: implementar só DEPOIS de a
 ### O que ainda NÃO sei
 - Quais são os 8 olhos de hoje (PLANTAS ou RETRATOS? o AJUDANTE existe como sessão?).
 - Com o PC desligado, se o Argus da nuvem consegue acordar uma sessão do Claude sozinho (hoje não: o pedido espera).
+
+## AS CONTAS MEDIDAS (ESBOCO 11/12 18:30–19:15) — em discussão com o dono · nada aprovado · nada implementado
+A proposta acima (17:5x) ficou VELHA: foi escrita antes das falas 233–272 (PROPOSTAS-DO-DONO-11-12.md, Parte 15). Reescrever só com o "sim" do dono.
+
+**De onde vêm os números:** os registros dos olhos–PC (docs/status/pc/resultados/*.json e *.log; os de 11/12 estão nos ramos pc/esboco/esboco-1211-*). O custo é o valor equivalente (saiu do plano).
+- 8 olhos em Opus que terminaram (08/12–11/12): média US$ 4,90 (2,64–8,51) · 14 min (8–23) · 93 voltas · ~US$ 0,05 por volta · ~9 s por volta. Nascer: 10–55 s (pedido → começo). Haiku: 1 olho, 2 voltas, US$ 0,0068.
+- 5 registros com o detalhe (08–09/12), tarefa média US$ 6,00 · 114 voltas · 18 min: reler a própria conversa 46% · ler coisa nova 29% · escrever 25%. Preços que saem dos registros (Opus, por milhão): escrever 20 · ler novo 8 · reler 0,20 → ler novo = reler 40 vezes.
+- Um olho nasce com ~20 mil e cresce ~1.750 por volta; a releitura cresce com o QUADRADO das voltas (a fórmula dá US$ 2,73; o medido é 2,75).
+- Olho parado pelo limite fica com custo 0 no registro (as duas colheitas, 30 e 60 min): falha a consertar.
+- O acerto NÃO tem número: nenhum registro diz se o olho acertou (falta a nota "certo ou corrigido").
+
+**O que o dono decidiu ou aceitou nesta conversa (falas):** RETRATOS, não PLANTAS; AJUDANTE = sessão nova no Haiku, com o mapa e os planos da ESBOÇO (233, 234, 246) · IDEIAS + ESBOÇO = ESBOÇO (247) · quem implementa testa; a casa da Stella: NUVEM na nuvem, PC no PC (238) · chamar de olho, não de mão (249) · o Fênix guarda na memória (250) · o "como se faz" fica nos planos, com a ESBOÇO (256) · "1 argus com 8 sessoes e olhos de ferramentas é mais barato" (266) · ele fala com o Argus (planos, ideias, esboços, como fazer) e o Argus usa as ferramentas (262) · quem decide se a interpretação está certa é o dono, com o Argus, antes da implementação (272).
+
+**As contas feitas (preços medidos; o resto é conta):**
+- O repasse Argus → olho custa ~US$ 0,05 por tarefa (<1%); o que dobra o custo é a sessão que carrega a tarefa anterior (US$ 11–12,70 em vez de 6,00).
+- Limpar/renascer tem um ponto certo: quando o gasto de reler o que cresceu iguala o custo de nascer (≈ cada volta custando o dobro da primeira). Com nascer a US$ 1 (125 mil): ~75 voltas; folga larga (50–110 voltas = +4%; 30 voltas +23%; 300 voltas +57%). Depois de pausa maior que a guarda do serviço (1 h nos registros do PC): renascer sempre.
+- Nascer leve (regras fixas iguais em toda sessão, pelo preço de releitura — NÃO conferido nos nossos registros — + só o trecho do assunto): nascer ~US$ 0,05, ~US$ 0,011 por volta (≈5× menos), ponto ~17 voltas; preço: 6–35% mais lento.
+- Riscos para o acerto do nascer leve: a IA só acha o que procura; a busca pode falhar; perde o fio. Proteções propostas: regras inteiras no começo fixo; a ferramenta (leitor) busca os planos do assunto; conferência no fim; a nota em cada resultado.
+- Guardar curto (ficha) com o endereço da fala exata por trás; repassar a interpretação que o dono confirmou (fala 272).
