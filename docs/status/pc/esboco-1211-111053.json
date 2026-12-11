@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1211-111053",
+ "papel": "ESBOCO",
+ "tarefa": "Tarefa única e pequena, sem mexer em código nem em git. Na caixa do plantão deste PC (a pasta central da Stella: D:\\Stella\\central no Windows, /mnt/d/Stella/central no Ubuntu), grave o arquivo pedidos/estudo-ouvido-falas-1.json com exatamente este conteúdo JSON: {\"id\": \"estudo-ouvido-falas-1\", \"acao\": \"estuda\", \"dados\": {\"commit\": \"0cb606148c4a54fd1665b92cc3592d6d469c94b3\", \"script\": \"work/esbocos/voz-qualidade/medir/ouvido_gente.py\", \"args\": [\"falas\"], \"quem\": \"ESBOCO\", \"porque\": \"medida de precaução pedida pelo dono em 11/12: o ouvido, sem ninguém dizer a língua, escuta as falas que o Argus gerou\"}}  — é um pedido 'estuda' para o plantão rodar na placa. Não rode o script você mesmo, não rode provas, não altere mais nada. Responda em uma linha: o caminho completo do arquivo gravado, ou por que não conseguiu.",
+ "commit": "067390f11f8b5489540fa162b9d40985e5b49bf4",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 11:10:53",
+ "modelo": "haiku"
+}
