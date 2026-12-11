@@ -822,3 +822,15 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 222 · 17:16 · Contexto: a sessão pôs o fluxograma inteiro num quadro.
 > agora eu proponho o seguinte pegue a foto do circuito que temos de como é a stella e acrescente todo o fluxograma nele e atualize tudo
+
+223 · 17:21 · Contexto: a sessão entregou o circuito da Stella atualizado, com a faixa do caminho de uma frase.
+> excelente, por que assim temos uma visão clara de como fica o fluxograma, agora com esse fluxograma podemos fazer a reestruturação da ordem das ferramentas, correto?
+
+224 · 17:23 · Contexto: a sessão propôs a ordem (testar a parte 1 · o gabarito · o leitor · a memória · a escada · a régua das frases · a voz).
+> antes disso faltam duas ferramentas a serem feitas, proponho estruturar para ja deixar organizado, depois integrar as melhorias, já no padrão organizado, assim não fica ponta solta, nem duplicadas.
+
+225 · 17:24 · Contexto: a sessão perguntou se as duas eram o leitor da frase e a escola como ferramenta geral.
+> não necessariamente - leitor da frase E a melhoria da escada inteligente - a escola como ferramenta geral é parte da propia reestruturação para que fique organizado
+
+226 · 17:24 · Contexto: a sessão pediu para estudar e trazer o desenho da etapa 1 (a reestruturação).
+> sim pode

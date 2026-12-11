@@ -89,3 +89,7 @@
 ## o spam no atendimento
 - [elaborada] proposta (11/12/2026 16:55 · sessão ESBOCO, no app do Claude · toca: todos) “precisamos analizar mais um detalhe: o que acontece se eu ficar "spamando" no atendimento da Luna jldksajkldasjlkdjklasjlkdsa” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 210
 - [elaborada] proposta (11/12/2026 16:58 · sessão ESBOCO, no app do Claude · toca: todos) “sobre isso a gente não tem duas ferramentas que separa então? / 1. separa a frase e escolhe o motor / 2. separa a lista de como fica a categoria de cada palavra, é isso? / 3. um limite podia ser um "time out" em caso de spam / 4. concordo / 5. concordo também / vamos elaborar mais” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 211
+
+## a reestruturação das ferramentas no padrão
+- [esboço] proposta (11/12/2026 17:23 · sessão ESBOCO, no app do Claude · toca: todos) “antes disso faltam duas ferramentas a serem feitas, proponho estruturar para ja deixar organizado, depois integrar as melhorias, já no padrão organizado, assim não fica ponta solta, nem duplicadas.” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 224
+- [esboço] correção (11/12/2026 17:24 · sessão ESBOCO, no app do Claude · toca: todos) “não necessariamente - leitor da frase E a melhoria da escada inteligente - a escola como ferramenta geral é parte da propia reestruturação para que fique organizado” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 225
