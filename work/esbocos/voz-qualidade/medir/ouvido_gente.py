@@ -3,12 +3,17 @@
 # língua que lhe DIZEM. Pergunta: a MESMA peça, sem ninguém dizer a língua, acerta a língua de uma frase CURTA e escreve as palavras?
 # Quanto tempo leva? Só LÊ os áudios dos professores (frase e língua conhecidas) e mede — não grava nada, não muda a régua.
 #   pedido 'estuda' → script work/esbocos/voz-qualidade/medir/ouvido_gente.py   (args: quantos por língua, padrão 60)
+# A 2ª MEDIDA, DE PRECAUÇÃO (dono 11/12: "o que acha de fazermos mais uma medida extra de precaução?"): args ['falas'] = em vez dos
+# professores, ela escuta AS FALAS QUE O ARGUS GEROU (a caixa do PC, resultados/fala-*/fala.wav, com a frase e a língua PEDIDA ao
+# estúdio). Pergunta: sem ninguém dizer a língua, ela ouve espanhol nas falas boas em espanhol, português nas boas em português — e o
+# quê nas duas erradas de 10/12 (texto em espanhol lido como português: 'La saludo con respeto…' e 'Quedo atento…')? Só lê e mede.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 import os, re, json, time, unicodedata, collections
 import torch, librosa
 from transformers import WhisperProcessor, WhisperForConditionalGeneration
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 60
-PASTA = casa.pc_escola('professores-eleven'); I = json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
+FALAS = sys.argv[1:2] == ['falas']
+N = int(sys.argv[1]) if len(sys.argv) > 1 and not FALAS else 60
+PASTA = casa.pc_escola('professores-eleven'); I = [] if FALAS else json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
 def escolhe(lg):   # v4, afirmação e pergunta, as vozes alternadas: frases de 2 a 6 palavras
     L = [x for x in I if x['lingua'] == lg and x['modelo'] == 'eleven_v4' and x['tipo'] in ('afirma', 'pergunta')]
     L.sort(key=lambda x: (x['arquivo'].split('/')[-1], x['voz'])); return L[::max(1, len(L) // N)][:N]
@@ -40,6 +45,26 @@ def roda(nome, model, dev, A, fios=None):
         for r in [r for r in S if r['dois'] != lgc or limpa(r['txt']) != limpa(r['x']['frase'])][:8]:
             print('   · %-34s → [%s] %s' % (r['x']['frase'], r['dois'], r['txt']))
     return R
+if FALAS:   # a 2ª medida: as falas geradas do Argus, uma linha por fala — o que foi pedido × o que ela ouviu
+    import glob
+    A = []
+    for d in sorted(glob.glob(os.path.join(casa.pc_central('resultados'), 'fala-*'))):
+        try: p = json.load(open(os.path.join(d, 'resultado.json'), encoding='utf-8'))['pedido']['fala']; y, _ = librosa.load(os.path.join(d, 'fala.wav'), sr=16000)
+        except Exception: continue
+        A.append(({'frase': p['frase'], 'lingua': p['lingua']}, y))
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    m = WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval(); m = m.half().to('cuda') if dev == 'cuda' else m
+    print('falas geradas do Argus: %d · onde rodou: %s' % (len(A), dev))
+    print('pedida | ouviu (só pt×es) | ouviu (entre %d línguas) | a frase pedida → o que ela escreveu' % len(LG_ID))
+    for x, y in A:
+        f = proc(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev); f = f.half() if dev == 'cuda' else f
+        with torch.no_grad():
+            lg = m(f, decoder_input_ids=torch.tensor([[m.config.decoder_start_token_id]], device=dev)).logits[0, -1].float()
+            livre = max(LG_ID, key=lambda l: lg[LG_ID[l]].item()); dois = 'es' if lg[LG_ID['es']] > lg[LG_ID['pt']] else 'pt'
+            folga = abs(lg[LG_ID['es']].item() - lg[LG_ID['pt']].item())
+            txt = proc.batch_decode(m.generate(f, language={'pt': 'portuguese', 'es': 'spanish'}[dois], task='transcribe', max_new_tokens=64), skip_special_tokens=True)[0].strip()
+        print('%s | %s (folga %.1f) | %s | %s → %s' % (x['lingua'], dois, folga, livre, x['frase'][:70], txt[:80]))
+    sys.exit(0)
 A = []
 for x in escolhe('es') + escolhe('pt'):
     y, _ = librosa.load(os.path.join(PASTA, x['arquivo']), sr=16000); A.append((x, y))
