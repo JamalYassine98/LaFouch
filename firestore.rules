@@ -128,8 +128,10 @@ service cloud.firestore {
              && (!('chama' in p.dados) || (p.dados.chama is list && p.dados.chama.size() <= 8
                  && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']))))
         : p.acao == 'conversa'  // conversar com o Argus sem código (dono 05/12 15:41): na Sala ou na Mesa
-          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar'])
-             && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa'])
+          // + sala (dono 11/12 20:25): o código da vez que o dono deu ("Pode ›") — o Argus vai à tela dele por ela, com as ordens da sala
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar', 'sala'])
+             && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa']
+             && (!('sala' in p.dados) || (p.dados.sala is string && p.dados.sala.matches('^[0-9]{6}$'))))
         : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
