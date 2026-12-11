@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "correção da parte 1 da escada nova (sai o que acrescentei; o PC sai do pensar texto fora do estudo)",
+ "arquivos": [
+  "work/stella/cerebro/escada.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1796950798.511893,
@@ -44,15 +47,15 @@
    "r": "conserto no main: a língua da fala = a da resposta inteira (entra na etiqueta); prova 25/25"
   }
  ],
- "leu": 1796951558.956264,
+ "leu": 1796951712.9199617,
  "bateria": {
-  "C": 228550,
+  "C": 266085,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 48.4,
-  "passos": 61,
+  "N": 34.8,
+  "passos": 91,
   "renascer": false,
-  "em": 1796950798.5181215
+  "em": 1796951803.8043404
  }
 }
