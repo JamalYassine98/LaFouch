@@ -1044,3 +1044,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 282 · 20:02 · Contexto: o dono testou no app (foto da conversa com o Argus, 20:00–20:02): "Entra na minha tela" → o Argus: "eu não entro na sua tela. Vejo só a tela do meu aparelho"; "Entra na aba ajustes" → "Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião)".
 > Temos problemas: o Argus não consegue ver minha tela do jeito que você faz, sinto que você não fez nada do solicitado
+
+283 · 20:04 · Contexto: a sessão disse que o que fez foi só para as sessões e que o Argus do app continua sem ver nem tocar a tela do dono (decisões de 05–06/12), e perguntou se ele queria isso.
+> Ué e por que se decidimos que vai ser o Argus sendo as 8 sessoes e ele tem os olhos como ferramenta do jeito que você faz agora?
