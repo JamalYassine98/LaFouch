@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o ouvir do original mais rápido (na placa), com a mesma resposta: a peça roda onde os modelos estão + a prova antes × depois",
+ "arquivos": [
+  "work/stella/ferramentas/voz/regua/sons.py",
+  "work/esbocos/voz-qualidade/medir/ouvir_placa.py"
+ ],
  "ultimas": [
   {
    "t": 1796994939.943604,
@@ -46,13 +49,13 @@
  ],
  "leu": 1796994882.4067261,
  "bateria": {
-  "C": 237778,
+  "C": 254733,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 15.5,
-  "passos": 82,
+  "N": 13.4,
+  "passos": 91,
   "renascer": true,
-  "em": 1796994939.9550126
+  "em": 1796995015.2950962
  }
 }
