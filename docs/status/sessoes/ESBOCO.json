@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "melhorar o desenho do OUVIDO REAL de 07/12 (esboço da voz) com o que o dono decidiu em 10–11/12 — só o esboço",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796965803.6802864,
+   "r": "esboço do ouvido real (07/12) melhorado com as decisões de 10–11/12 — esperando o dono; nenhum código"
+  },
   {
    "t": 1796964184.3193336,
    "r": "o caminho da escada passa a ir ao registro do PC em toda conversa (uma linha); espera uma mensagem do dono ao Argus para ler por que o Groq é pulado"
@@ -40,10 +42,6 @@
   {
    "t": 1796950798.511893,
    "r": "escada nova PARTE 1 feita por dentro (escolhe + responde; PC fora da conversa); 6 provas reescritas, as 68 da Stella sem queda nova; só simulação — falta o PC com os motores de verdade; partes 2 e 3 esperam o dono"
-  },
-  {
-   "t": 1796948546.8488777,
-   "r": "fênix: FENIX-ESBOCO.md reescrito e no main; a ESBOCO renasce numa conversa nova para implementar a escada nova (parte 1)"
   }
  ],
  "leu": 1796965800.1398525,
@@ -55,6 +53,6 @@
   "N": 10.1,
   "passos": 308,
   "renascer": true,
-  "em": 1796965800.9715784
+  "em": 1796965803.6996028
  }
 }
