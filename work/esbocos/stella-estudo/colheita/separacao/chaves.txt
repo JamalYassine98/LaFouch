@@ -956,3 +956,31 @@ cartaz-para-a-loja	trabalho
 texto-do-cupom	trabalho
 dicas-de-foto	trabalho
 campanha-sem-orcamento	trabalho
+dia-do-trabalhador	datas
+balanco-do-ano	trabalho
+voltar-da-feira	cumprimento
+bateria-acabando	ordem geral
+pedir-para-discordar	jeito de responder
+escrever-como-o-dono	trabalho
+contar-um-sonho	dia a dia
+dono-desconfia-da-ideia	trabalho
+copiaram-a-ideia	trabalho
+mais-alegre	trabalho
+mais-misterioso	trabalho
+estilo-retro	trabalho
+mais-romantico	trabalho
+traduzir-um-texto	trabalho
+outra-palavra	trabalho
+texto-para-embalagem	trabalho
+perguntas-frequentes	trabalho
+pedir-avaliacoes	trabalho
+campanha-de-indicacao	trabalho
+criar-expectativa	trabalho
+post-de-dicas	trabalho
+enquete	trabalho
+seguir-tendencia	trabalho
+mudar-o-logo	trabalho
+criticar-post-publicado	trabalho
+agendar-post	trabalho
+juntar-ideias	trabalho
+retomar-ideia-descartada	trabalho
