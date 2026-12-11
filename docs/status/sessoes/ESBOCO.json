@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito da Stella atualizado (11/12): o caminho de uma frase (as cinco ferramentas e os fios) + o que mudou desde 08/12 — dono 17:16",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito.html",
+  "work/esbocos/sessoes-potenciadas/circuito.png"
+ ],
  "ultimas": [
   {
    "t": 1797019554.502799,
@@ -44,7 +48,7 @@
    "r": "passagem pronta: cartão novo (work/esbocos/FENIX-ESBOCO.md), as falas de 11/12 (PROPOSTAS-DO-DONO-11-12.md); o ouvir na placa provado e NÃO ligado"
   }
  ],
- "leu": 1797019548.1440356,
+ "leu": 1797020187.602806,
  "bateria": {
   "C": 289930,
   "B": 131652,

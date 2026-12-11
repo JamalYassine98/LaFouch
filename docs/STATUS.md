@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o circuito da Stella atualizado (11/12): o caminho de uma frase (as cinco ferramentas e os fios) + o que mudou desde 08/12 — dono 17:16 | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.html, work/esbocos/sessoes-potenciadas/circuito.png |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
