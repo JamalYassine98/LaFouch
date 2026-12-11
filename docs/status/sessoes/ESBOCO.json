@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a colheita por categoria (aprovado 11/12 16:41): a estrutura no esboço, as falas guardadas e a separação pedida ao olho–PC",
- "arquivos": [
-  "work/esbocos/stella-estudo/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797018154.6712153,
+   "r": "aprovado 16:41 guardado (estrutura da colheita por categoria + a ferramenta que separa em stella-estudo/ESBOCO.md; falas 198–206; lista viva); passo 1 pedido ao olho–PC (esboco-1211-164228, opus): o Claude etiqueta as 2.631 situações; nada visto pronto ainda"
+  },
   {
    "t": 1797008970.2761834,
    "r": "escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)"
@@ -41,10 +42,6 @@
   {
    "t": 1796994939.943604,
    "r": "textos do esboço da voz e das fichas: um ouvido só, o original"
-  },
-  {
-   "t": 1796994599.8983116,
-   "r": "excluído o segundo ouvido da ferramenta de voz (backup feito); fica um ouvido só, o original"
   }
  ],
  "leu": 1797018104.277911,
