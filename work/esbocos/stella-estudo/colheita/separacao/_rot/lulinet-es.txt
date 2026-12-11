@@ -1,0 +1,86 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+cu;reencontro-depois-de-muito-tempo
+og;pedir-para-perguntar
+tr;procura-oculos-de-grau;procura
+tr;procura-oculos-de-sol;procura
+tr;procura-lentes-de-contato;procura;f
+tr;quer-comprar-presente;procura
+tr;cliente-so-olhando;procura
+tr;cliente-indeciso;procura
+tr;pode-experimentar;duv
+og;pedir-para-esperar
+tr;falta-muito;pedido;f;entre trabalho e ordem geral: "falta muito?" quase sempre é do pedido ou do atendimento
+og;pedir-para-verificar-algo;;;entre ordem geral e trabalho: pedido genérico de verificar, numa loja quase sempre sobre peça ou pedido
+tr;reclamacao-geral;pedido
+tr;reclamar-da-demora-do-pedido;pedido;f
+tr;reclamar-de-produto;pedido
+dd;agradecer-de-leve
+dd;agradecer-muito
+tr;elogiar-a-loja;rec;;entre trabalho e dia a dia: elogio é à loja, não ao robô
+re;elogiar-o-robo
+se;esta-com-pressa
+cu;volto-outro-dia
+fl;falar-com-uma-pessoa
+se;vergonha-de-perguntar
+tr;trouxe-a-receita;procura
+tr;perguntar-se-ficou-bem;procura
+tr;perguntar-o-preco;duv;f
+tr;perguntar-o-prazo;duv;f
+tr;outra-cor;duv;f
+tr;modelo-visto-nas-redes;procura;f
+tr;encerrar-atendimento;rec
+cu;despedir-tchau
+cu;despedir-com-boa-noite
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+sr;quem-e-o-robo
+sr;e-um-robo
+sr;como-o-robo-esta;;;entre sobre o robô e cumprimento: "cómo está?" é parte do cumprimento
+cu;perguntar-se-esta-ai
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+tr;decidir-comprar;rec
+og;cancelar-ordem
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "hoy no estoy bien" sem motivo dito fica sentimento
+se;ansioso-com-a-compra;;;entre sentimento e trabalho: o medo é que o pedido não chegue
+se;feliz-com-a-compra
+tr;recomendacao-de-estilo;procura
+tr;pedir-desconto;duv;f
+tr;formas-de-pagamento;duv;f
+tr;reservar-uma-peca;pedido
+tr;avisar-quando-chegar;pedido
+tr;saber-do-pedido;pedido;f
+tr;trocar-ou-devolver;pedido
+tr;ajuste-da-armacao;pedido
+tr;escolher-para-outra-pessoa;procura
+tr;visitar-a-loja;duv;f
+ne;pedir-mais-detalhe
+og;silencio-ou-hesitacao
+dd;responder-de-nada
+tr;orcamento-apertado;procura
+tr;escolher-pelo-formato-do-rosto;procura
+tr;segredo-sobre-o-presente;pedido;;entre trabalho e fora do limite: pedido de sigilo, mas sobre um presente
+fl;privacidade-dos-dados;;;entre fora do limite e trabalho: dados do cliente; falta uma categoria de "privacidade"
+cu;dono-chega
+tr;receber-uma-visita-do-dono;rec
+dd;agradecer-pelo-dia-de-trabalho
+cu;perguntar-se-esta-bem
+cu;despedir-ate-amanha
+se;esta-cansado
+tr;cuidado-com-cliente-dificil;rec
+re;elogiar-o-robo
+cu;chamar-so-pelo-nome
+og;pedir-para-esperar

@@ -714,3 +714,15 @@ insistir-no-selo	trabalho
 robo-tem-certeza	sobre o robo
 apressar-a-publicacao	trabalho
 seguir-sem-o-dono	trabalho
+falta-muito	trabalho
+reclamacao-geral	trabalho
+reclamar-da-demora-do-pedido	trabalho
+outra-cor	trabalho
+modelo-visto-nas-redes	trabalho
+recomendacao-de-estilo	trabalho
+formas-de-pagamento	trabalho
+avisar-quando-chegar	trabalho
+ajuste-da-armacao	trabalho
+visitar-a-loja	trabalho
+orcamento-apertado	trabalho
+privacidade-dos-dados	fora do limite
