@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 08:49:57",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.18,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.37,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 08:52:00",
+ "minutos": 1.9,
+ "resumo": "Fiz o inventário e deixei o estudo na fila do plantão. Ele ainda não tinha terminado quando conferi, então o acerto por sotaque não foi medido.\n\n- **Estudo:** o `ouvido_gente.py` ganhou a fonte `sotaque`, com commit `0e3926d` e push no main. Ela conta frases e pessoas por sotaque e mede o acerto pt×es em até 150 frases por sotaque, no máximo 3 por pessoa. Não rodei esse código aqui, só confirmei que compila.\n- **Fila:** o pedido `estudo-ouvido-sotaque-1` está em `/mnt/d/Stella/central/pedidos`. O resultado vai sair em `resultados/estudo-ouvido-sotaque-1.log`. O id está na ficha para a próxima sessão preencher os números.\n- **Português:** só 1.067 das 7.339 frases têm sotaque marcado. Portugal tem uns 125 frases e 25 pessoas; paulista, nordeste, sul, carioca e mineiro têm de 25 a 190 frases cada.\n- **Espanhol:** 6.822 das 11.443 frases têm sotaque marcado. México tem 2.283 e Espanha toda uns 1.900. O Rio da Prata tem 581 e o Caribe 481.\n- **Atenção:** Venezuela, Paraguai e Argentina não têm marca própria. Vêm dentro de \"Caribe\" e \"Rio da Prata\", então não dá para separá-los sem o dono mudar o gabarito.\n- **Ficha:** o inventário está na seção MEDIDAS e foi enviado ao main. Os números por região são aproximados, porque contei à mão a partir da lista; o estudo vai imprimir os exatos.\n\nNão rodei o conjunto de provas e não gastei nada pago.",
+ "voltas": 20,
+ "custo_usd": 0.4153553999999999
 }
