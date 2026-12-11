@@ -1,11 +1,15 @@
-"""O SEGUNDO OUVIDO DA STELLA — O QUE ENTENDE GENTE (dono 10/12 20:00: "dois ouvidos de uma pessoa normal, gostei"; 11/12: "o motivo de
+"""O OUVIDO QUE ENTENDE GENTE (dono 10/12 20:00: "dois ouvidos de uma pessoa normal, gostei"; 11/12: "o motivo de
 serem dois ouvidos é que assim um não disputa com o outro… um gera a voz, o outro entende o contexto, se complementam"; "as ferramentas
 da stella são ferramentas do robô"; "Só faça o segundo ouvido"). O desenho: work/esbocos/voz-qualidade/ESBOCO.md, "MELHORIA DO OUVIDO
 REAL (10–11/12)"; as matérias e o que já foi medido: work/esbocos/voz-qualidade/fichas/.
-O MOLDE É O DO PRIMEIRO (regua/): uma fila de OUVIDOS PEQUENOS, cada um responde UMA coisa, e sai um resultado só. O primeiro julga "esta
-voz gerada está boa?"; este responde "o que esta pessoa disse, em que língua, e para quem?". Quando não tem certeza, a resposta certa é
+A ESTRUTURA (dono 11/12): "As ferramentas podem ser reutilizadas, assim 1 ensinamento já vale para os dois ouvidos, por 'ouvido' eu me
+refiro ao que ele faz. Um ouvido ele escuta para saber como é uma linguagem de português e espanhol neutro sem sotaque — para gerar as
+vozes. O outro ouvido é para escutar a voz da pessoa, para entender o sentimento dela, as palavras, a entonação (se estou fazendo uma
+pergunta). Ou seja as ferramentas praticamente todas podem ser reutilizadas mas para funções diferentes." → este arquivo NÃO tem peça
+própria: é a FUNÇÃO "entender gente", feita com as peças de regua/ (as mesmas que a função "gerar as vozes" usa para julgar). Uma fila de
+ouvidos pequenos, cada um responde UMA coisa, e sai um resultado só: "o que esta pessoa disse, em que língua, e quem ela chamou?". Quando não tem certeza, a resposta certa é
 "dúvida" — nunca o chute. O que ainda não aprendeu sai escrito "ainda não aprendeu" (não se inventa).
-  1. A LÍNGUA e AS PALAVRAS — a mesma peça do primeiro (o Whisper small de regua/sons.py), aqui SEM ninguém dizer a língua, na placa.
+  1. A LÍNGUA e AS PALAVRAS — a peça de palavras de regua/sons.py (uma cópia só), aqui SEM ninguém dizer a língua, na placa.
      Medido: 120/120 em vozes de estúdio (10/12) · 27/27 nas falas do Argus · 600 pessoas reais: pt 99,7%, es 97,3% (11/12); com a
      dúvida (folga < 1 entre as duas línguas) acerta 99,5% do que responde e fica em dúvida em 2,8% das frases.
   2. QUEM FOI CHAMADO — chamado × citação (dono 11/12: "eu chamo um robô e fico falando com ele, se eu chamar outro robô, aí ele
@@ -22,28 +26,20 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))));
 LINGUAS = {'pt': 'portuguese', 'es': 'spanish'}
 DUVIDA_LINGUA = 1.0   # a folga entre as duas línguas abaixo da qual a resposta é "dúvida" (medido 11/12, estudo-ouvido-livro-1)
 NAO_APRENDEU = 'ainda não aprendeu'
-_P = {}
-
-
-def _modelo():
-    from transformers import WhisperProcessor, WhisperForConditionalGeneration
-    _P['proc'] = WhisperProcessor.from_pretrained('openai/whisper-small')
-    return WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval()
 
 
 def lingua_e_palavras(wav):
-    """→ {texto, lingua, folga, lingua_certeza}: a língua sai do que SOOU, sem ninguém dizer; depois as palavras, nessa língua."""
-    import torch, librosa
-    y, _ = librosa.load(wav, sr=16000)
-    with cache.modelo('whisper-ouvido', _modelo) as m:
-        proc = _P['proc']; tok = proc.tokenizer; dev = next(m.parameters()).device
-        f = proc(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev)
-        with torch.no_grad():
-            lg = m(f, decoder_input_ids=torch.tensor([[m.config.decoder_start_token_id]], device=dev)).logits[0, -1].float()
-            nota = {l: lg[tok.convert_tokens_to_ids('<|%s|>' % l)].item() for l in LINGUAS}
-            lingua = max(nota, key=nota.get); folga = abs(nota['pt'] - nota['es'])
-            ids = m.generate(f, language=LINGUAS[lingua], task='transcribe', max_new_tokens=96)
-    return {'texto': proc.batch_decode(ids, skip_special_tokens=True)[0].strip(), 'lingua': lingua, 'folga': round(folga, 1),
+    """→ {texto, lingua, folga, lingua_certeza}: a língua sai do que SOOU, sem ninguém dizer; depois as palavras, nessa língua.
+    A peça é a do primeiro ouvido (regua/sons.py) — UMA cópia só na memória; aqui ela vai à placa enquanto ouve (uma conversa não espera
+    os 6 s da CPU) e volta para a RAM em seguida."""
+    import torch, librosa, lugares, sons
+    y, _ = librosa.load(wav, sr=16000); p = sons.ouvidos()["asr"]
+    with cache.modelo('whisper-da-regua', lambda: p.model) as m:
+        dev = next(m.parameters()).device
+        f = p.feature_extractor(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev)
+        lingua, folga = sons.lingua_das_feicoes(m, f)
+        with torch.no_grad(): ids = m.generate(f, language=LINGUAS[lingua], task='transcribe', max_new_tokens=96)
+    return {'texto': p.tokenizer.batch_decode(ids, skip_special_tokens=True)[0].strip(), 'lingua': lingua, 'folga': round(folga, 1),
             'lingua_certeza': 'certa' if folga >= DUVIDA_LINGUA else 'dúvida'}
 
 

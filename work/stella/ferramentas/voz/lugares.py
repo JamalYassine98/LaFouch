@@ -1,8 +1,8 @@
 """ONDE FICA CADA DIVISÃO da ferramenta de voz (desenho aprovado 03/12 22:30): um lugar só para os caminhos.
   verdade/  como humanos falam (espelhos, dicionários, vozes aprovadas, o preparo deles)
   geracao/  texto → voz do Guardião
-  regua/    só mede (confere.py = a régua inteira) — o PRIMEIRO ouvido: julga a voz gerada
-  ouvido/   o SEGUNDO ouvido: entende gente (entende.py) — dono 11/12
+  regua/    só mede (confere.py = a régua inteira) — AS PEÇAS que ouvem; servem às duas funções (dono 11/12: "'ouvido' é o que ele faz")
+  ouvido/   a função ENTENDER GENTE (entende.py): as palavras, a língua, quem foi chamado — com as peças de regua/, sem peça própria
   provas/   os casos julgados pelo ouvido do dono"""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, sys, importlib.util

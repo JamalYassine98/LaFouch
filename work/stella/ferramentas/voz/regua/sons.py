@@ -60,14 +60,22 @@ def base(s):
     return "".join(IGUAL.get(c, c) for c in s)
 
 
-def lingua_ouvida(wav):
-    """em que língua a fala SOOU (pt × es), sem ninguém dizer — a 1ª peça do ouvido que entende gente, usada aqui para conferir a fala
-    gerada (medido: 120/120 nos professores, 10/12; 27/27 nas falas do Argus, 11/12 — o espanhol lido como português soa português)."""
-    o = ouvidos(); p = o["asr"]; y, _ = librosa.load(wav, sr=16000)
-    f = p.feature_extractor(y, sampling_rate=16000, return_tensors="pt").input_features
+def lingua_das_feicoes(modelo, feicoes):
+    """a língua em que a fala SOOU (pt × es) e a FOLGA entre as duas, sem ninguém dizer — a conta num lugar só. Quem usa escolhe onde a
+    peça roda: o ouvido que JULGA a voz gerada (aqui, na CPU) e o ouvido que ENTENDE gente (ouvido/entende.py, na placa) usam a MESMA
+    peça (dono 11/12: "as ferramentas podem ser reutilizadas… por 'ouvido' eu me refiro ao que ele faz")."""
+    tok = ouvidos()["asr"].tokenizer
     with torch.no_grad():
-        lg = p.model(f, decoder_input_ids=torch.tensor([[p.model.config.decoder_start_token_id]])).logits[0, -1]
-    return max(("pt", "es"), key=lambda l: lg[p.tokenizer.convert_tokens_to_ids("<|%s|>" % l)].item())
+        lg = modelo(feicoes, decoder_input_ids=torch.tensor([[modelo.config.decoder_start_token_id]], device=feicoes.device)).logits[0, -1].float()
+    nota = {l: lg[tok.convert_tokens_to_ids("<|%s|>" % l)].item() for l in ("pt", "es")}
+    return max(nota, key=nota.get), abs(nota["pt"] - nota["es"])
+
+
+def lingua_ouvida(wav):
+    """em que língua a fala gerada SOOU, para o estúdio conferir (medido: 120/120 nos professores, 10/12; 27/27 nas falas do Argus,
+    11/12 — o espanhol lido como português soa português)."""
+    p = ouvidos()["asr"]; y, _ = librosa.load(wav, sr=16000)
+    return lingua_das_feicoes(p.model, p.feature_extractor(y, sampling_rate=16000, return_tensors="pt").input_features)[0]
 
 
 def ouvir(wav, lingua="pt"):
