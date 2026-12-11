@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 01:44:25",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 82.35,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.34,
+  "cinco_horas": 0.22,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 01:45:24",
+ "minutos": 0.8,
+ "resumo": "O motor de cada conversa do Argus é escolhido no código, e a resposta que o dono vê não diz qual foi. Só li o código; não mudei nada nem rodei provas, porque o pedido era só achar o fato.\n\n**Onde se escolhe:**\n- **A entrada:** `work/stella/central/vigia.py:206` (`pensa_argus`) chama `pede_stella.conversa`.\n- **O desvio:** `work/stella/robos/argus/motor/pede_stella.py:224` manda a conversa para `escada.soma(...)`.\n- **A ordem:** em `work/stella/cerebro/escada.py:423-446`, o **Groq** responde primeiro (é grátis; modelo `openai/gpt-oss-120b`, ou `qwen/qwen3.8-27b` quando há imagem). Se ele não tem certeza, está fora do ar ou o tipo de pergunta é arriscado, sobe para o **Claude**: **Haiku → Sonnet → Opus**. A função `rota()` escolhe em qual dos três começar, pelo menor gasto esperado.\n- **Antes da escada:** uma resposta pronta da memória vence tudo, e aí o motor fica marcado como \"Memória\" (`vigia.py:311`).\n- **O modelo do PC:** o qwen3-vl (Ollama) saiu da conversa em 11/12; `escada.py:228` só o usa quando alguém o chama pelo nome.\n- **Configuração:** os nomes dos modelos estão em `PADRAO`, `escada.py:21-30`; o arquivo `~/.argus/escada.json` pode trocá-los.\n\n**Se aparece na resposta:**\n- A resposta guarda `degrau` (quem respondeu) e `caminho` (quem foi pulado e por quê), mas o texto falado (`vigia.py:325-326`) não usa nenhum dos dois.\n- O motor só fica gravado:\n  - no registro do vigia (`vigia.py:320`), em toda conversa desde a mudança de 11/12;\n  - no arquivo de cada mesa (`vigia.py:441`);\n  - no caso do aprendizado (`vigia.py:349`).\n\n**Para a sessão:** se o dono quiser ver o motor na própria resposta, isso muda o texto da mesa e precisa de esboço e \"implementar\".\n\nPARA O DONO: Cada conversa começa no Groq (grátis) e só sobe para o Claude (Haiku → Sonnet → Opus) quando o Groq não tem certeza ou está fora, ou quando uma resposta pronta da memória já resolve; escolho isso em `work/stella/cerebro/escada.py` (função `soma`), chamada por `pede_stella.py`. O motor que respondeu não aparece na minha fala: fica só no registro do vigia, no arquivo da mesa e no caso do aprendizado (`work/stella/central/vigia.py`).",
+ "voltas": 11,
+ "custo_usd": 0.5415572
 }
