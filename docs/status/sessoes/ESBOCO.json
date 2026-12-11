@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "textos: um ouvido só (o original, melhorado) no esboço da voz e nas fichas",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md",
-  "work/esbocos/voz-qualidade/fichas/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796994939.943604,
+   "r": "textos do esboço da voz e das fichas: um ouvido só, o original"
+  },
   {
    "t": 1796994599.8983116,
    "r": "excluído o segundo ouvido da ferramenta de voz (backup feito); fica um ouvido só, o original"
@@ -41,21 +42,17 @@
   {
    "t": 1796983379.8517392,
    "r": "tirar fala do banco: regra de teste (o PC apaga o .mp3 do robô dele) + ponte_stella.banco_tira + pedido {setor voz, tira} no plantão; falta publicar a regra no teste e o dono permitir a escrita na pasta do PC para o pedido das falas 9 e 12"
-  },
-  {
-   "t": 1796982038.2840815,
-   "r": "esboço do ouvido real: o sotaque do 1º ouvido usado pelo 2º para entender — esperando o dono; nenhum código"
   }
  ],
  "leu": 1796994882.4067261,
  "bateria": {
-  "C": 223962,
+  "C": 237778,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 17.8,
-  "passos": 77,
+  "N": 15.5,
+  "passos": 82,
   "renascer": true,
-  "em": 1796994883.4554355
+  "em": 1796994939.9550126
  }
 }
