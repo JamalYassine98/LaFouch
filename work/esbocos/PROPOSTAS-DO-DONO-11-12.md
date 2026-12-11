@@ -1096,3 +1096,9 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 297 · 20:53 · Contexto: a sessão respondeu que a diferença é onde a memória fica: o robô não carrega a conversa (pergunta curta + a memória da Stella); a sessão guarda tudo na própria conversa e relê tudo.
 > então tecnicamente tem uma forma de deixar mais eficiente para as sessões baseando na mesma forma dos robôs?
+
+298 · 20:54 · Contexto: a sessão disse que as sessões podem trabalhar do jeito dos robôs (memória fora da conversa, cada trabalho começa limpo).
+> então para ir além, é possivel mediante o propio argus ele reler apenas uma vez o que precisa ser feito, e os 8 "olhos" ja saberem ja que compartilham o mesmo cerébro?
+
+299 · 20:58 · Contexto: a sessão respondeu que as conversas do Claude não dividem o pensamento, mas a memória da Stella é o cérebro em comum: o Argus lê e entende uma vez, escreve curto, e os olhos leem só isso.
+> tem coisa estranha, os robôs conseguem de forma eficiente fazer seu trabalho, apenas os olhos do Argus que tem esse problema de renascimento. Se encontrarmos uma forma de que o Argus leia apenas uma vez, e dali fragmente em 8 partes assignando cada tarefa com o respectivo olho em sua determinada função, tecnicamente, os olhos não precisariam renascer nunca mais. Além disso, existe a possibilidade de concluir uma parte do projeto e continuar de forma eficiente.
