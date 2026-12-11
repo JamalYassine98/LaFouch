@@ -1,9 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "o ouvir do original mais rápido (na placa), com a mesma resposta: a peça roda onde os modelos estão + a prova antes × depois",
+ "agora": "preparar a passagem para a próxima sessão ESBOCO (pedido do dono, sem agendamento): cartão novo e curto, as falas de 11/12, o resultado da prova do ouvir na placa",
  "arquivos": [
-  "work/stella/ferramentas/voz/regua/sons.py",
-  "work/esbocos/voz-qualidade/medir/ouvir_placa.py"
+  "work/esbocos/FENIX-ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
  ],
  "ultimas": [
   {
@@ -49,13 +49,13 @@
  ],
  "leu": 1796994882.4067261,
  "bateria": {
-  "C": 254733,
+  "C": 284584,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 13.4,
-  "passos": 91,
+  "N": 10.8,
+  "passos": 116,
   "renascer": true,
-  "em": 1796995015.2950962
+  "em": 1796995460.696262
  }
 }

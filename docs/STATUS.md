@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o ouvir do original mais rápido (na placa), com a mesma resposta: a peça roda onde os modelos estão + a prova antes × depois | work/stella/ferramentas/voz/regua/sons.py, work/esbocos/voz-qualidade/medir/ouvir_placa.py |
+| ESBOCO | preparar a passagem para a próxima sessão ESBOCO (pedido do dono, sem agendamento): cartão novo e curto, as falas de 11/12, o resultado da prova do ouvir na placa | work/esbocos/FENIX-ESBOCO.md, work/esbocos/PROPOSTAS-DO-DONO-11-12.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
