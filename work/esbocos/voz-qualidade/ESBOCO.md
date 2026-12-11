@@ -472,6 +472,9 @@ sotaque seria erro, no outro é a palavra certa (ex.: o "sh" do rio da Prata em 
 Portugal). O que já existe do primeiro para aproveitar: as marcas do sotaque neutro do português, o ouvido de sons (os fonemas), o
 sotaque da frase inteira (1º exame 82,7%; faltava acervo de Portugal e do rio da Prata/Espanha) e o estudo do sheísmo. Não se ensina o
 sotaque duas vezes: a lição é uma só, na escola da Stella, e os dois ouvidos a usam — um para julgar, o outro para entender.
+POR QUE DOIS (dono 11/12, confirmando): "o motivo de serem dois ouvidos é que assim um não disputa com o outro, garantindo o bom
+funcionamento, um gera a voz, o outro entende o contexto, se complementam. Assim quando a Stella terminar os estudos, o ensinamento é
+apenas um, mas já serve para os dois ouvidos."
 
 O SENTIMENTO (dono 11/12: "esse segundo ouvido precisa de mais detalhes na entonação, assim o sistema consegue identificar o 'sentimento'
 da pessoa, isso vai ser importante para os atendimentos ao público"). Não é matéria nova: é o espelho da MATÉRIA 7 (acima) e o "ânimo" do
