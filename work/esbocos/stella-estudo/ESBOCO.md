@@ -130,8 +130,9 @@ P3 FEITO (estudo.faz: as fontes de dentro — o índice da memória + o que o c�
   deles é "o que sobra ÷ os dias que faltam".
 - A MESMA DIVISÃO TEM QUATRO NOMES: `robo` (lições) · `oficio` (fichas, planos) · `area` (estudo; estudo.AREAS repete a lista) ·
   escritório (a tela). E "Caderno" no código é o livro da Stella (cerebro/caderno.py, dono 06/12 "é um CADERNO SÓ"), não a lista do estudo.
-- CORREÇÃO da sessão: eu disse ao dono (13:37) que ele tinha pedido para tirar o Groq do estudo. NÃO achei essa fala; o que ele disse
-  e o Haiku geram NA CONVERSA já é estudo ("O groq e o Haiku são os geradores", fala 164). Quem decide o motor é a ESCADA (escada-inteligente/ESBOCO.md, a proposta de 11/12).
+- O GROQ NO ESTUDO (corrigido pelo dono 13:44, falas 192–193): as SESSÕES DE ESTUDO não usam o Groq (a cota é do cliente); o que o Groq
+  e o Haiku geram NA CONVERSA já é estudo ("O groq e o Haiku são os geradores", fala 164). Quem decide o motor é a ESCADA
+  (escada-inteligente/ESBOCO.md, a proposta de 11/12) — o estudo deixa de ter as faixas dele.
 ## 1 · O molde do estudo (o que muda — pouco, e tudo em cima do que existe)
 a) UM LUGAR PARA A DIVISÃO: a lista dos ofícios (os seis robôs, os olhos, "todos") escrita uma vez em casa.py; estudo.AREAS e
    planos.OFICIOS passam a ler de lá. Os campos guardados (`robo`, `oficio`, `area`) NÃO mudam agora — mexer no que já está gravado fica
@@ -153,7 +154,7 @@ e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia)
    por conversa. (A conta exata do "é só conversa" = a mesma função de (c).)
 ## 2 · O super estudo (a colheita) — com o que o dono liberou (fala 169: "82 dolares e o máximo que puder do plano da semana"; "Pode ser tudo")
 - QUEM COLHE: os olhos–PC (o caminho que já funciona e gasta na ordem que o dono mandou: o plano primeiro, depois os créditos), dois
-  por vez (MAX_JUNTOS), cada pedido com um lote de situações; e o Groq/Haiku da escada como geradores (fala 164) quando abertos.
+  por vez (MAX_JUNTOS), cada pedido com um lote de situações. O Groq NÃO entra na colheita (fala 192). PEDIDA 11/12 13:47: esboco-1211-134734.
 - O QUE COLHER (proposta, a confirmar): as situações de conversa de cada ofício, em português e espanhol — cumprimentos, despedidas,
   agradecer, pedir para repetir, "não entendi", "um momento", confirmar uma ordem, perguntar como ajudar; e por ofício o jeito de
   ATENDER (Luna/Lana: receber o cliente, perguntar o que procura…), sem nenhum fato da loja (preço, estoque, prazo ficam de fora: são
