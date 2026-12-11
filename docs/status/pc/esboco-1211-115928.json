@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1211-115928",
+ "papel": "ESBOCO",
+ "tarefa": "Tarefa única e pequena, sem mexer em código nem em git. Use SÓ o python3 (nada de ls, cp ou outros comandos). Rode UM comando python3 -c que faça, na caixa do plantão deste PC (/mnt/d/Stella/central): import os, json, shutil; C=\"/mnt/d/Stella/central\"; para cada par (id, origem) em [(\"ouve-prova-1\", \"fala-37455e220c3f-1796963291\"), (\"ouve-prova-2\", \"fala-0f72b1427ec0-1796942705\")]: os.makedirs(C+\"/voz/\"+id, exist_ok=True); shutil.copyfile(C+\"/resultados/\"+origem+\"/fala.wav\", C+\"/voz/\"+id+\"/frase.wav\"); depois json.dump({\"id\": id, \"setor\": \"voz\", \"ouve\": {\"audio\": \"frase.wav\", \"robos\": [\"argus\", \"semp\", \"titan\", \"elia\", \"lulinet\", \"laulinet\"], \"acordados\": ([\"argus\"] if id == \"ouve-prova-1\" else [])}}, open(C+\"/pedidos/\"+id+\".json\", \"w\", encoding=\"utf-8\"), ensure_ascii=False). São dois pedidos de prova do segundo ouvido com falas que o próprio Argus gerou (não são vozes de pessoas); o plantão os atende sozinho. Não rode mais nada. Responda em uma linha: gravou os dois pedidos, ou o erro exato do python.",
+ "commit": "d33d143a908377fb148b29b5608850efebb5b0dd",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 11:59:28",
+ "modelo": "haiku"
+}
