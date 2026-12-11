@@ -840,3 +840,15 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 228 · 17:33 · Contexto: a sessão parou porque o casa.py estava marcado pela sessão NUVEM e deixou um recado para ela.
 > peço perdão caiu a internet de novo, sobre a marcação eu te dou total autorização
+
+229 · 17:36 · Contexto: a sessão terminou a parte 1a (a divisão escrita uma vez) e disse que a seguinte era a memória numa pasta só.
+> muito bem continue até terminar a proposta, e quando puder fale comigo que tenho mais uma para o Argus para fazermos em paralelo
+
+230 · 17:42 · Contexto: a sessão mandou as partes 1b e 1c ao olho–PC e pediu a proposta para o Argus.
+> ja conectar os 8 olhos, se fizermos corretamente, a mesa ficaria desnecessaria, sabe por que?
+
+231 · 17:43 · Contexto: a sessão disse por quê (o dono fala só com o Argus, que passa o trabalho ao olho certo) e que a mesa ainda segura o celular dele como aparelho de teste.
+> o caminho é o propio argus
+
+232 · 17:44
+> ainda não vamos desfazer da mesa por que não esta completo, primeiro temos que implementar e deixar o Argus completamente funcional

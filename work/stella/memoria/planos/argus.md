@@ -93,3 +93,8 @@
 ## a reestruturação das ferramentas no padrão
 - [esboço] proposta (11/12/2026 17:23 · sessão ESBOCO, no app do Claude · toca: todos) “antes disso faltam duas ferramentas a serem feitas, proponho estruturar para ja deixar organizado, depois integrar as melhorias, já no padrão organizado, assim não fica ponta solta, nem duplicadas.” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 224
 - [esboço] correção (11/12/2026 17:24 · sessão ESBOCO, no app do Claude · toca: todos) “não necessariamente - leitor da frase E a melhoria da escada inteligente - a escola como ferramenta geral é parte da propia reestruturação para que fique organizado” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 225
+
+## os 8 olhos ligados ao Argus (a mesa só sai depois)
+- [esboço] proposta (11/12/2026 17:42 · sessão ESBOCO, no app do Claude) “ja conectar os 8 olhos, se fizermos corretamente, a mesa ficaria desnecessaria, sabe por que?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 230
+- [esboço] decisão (11/12/2026 17:43 · sessão ESBOCO, no app do Claude) “o caminho é o propio argus” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 231
+- [vale] decisão (11/12/2026 17:44 · sessão ESBOCO, no app do Claude) “ainda não vamos desfazer da mesa por que não esta completo, primeiro temos que implementar e deixar o Argus completamente funcional” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 232

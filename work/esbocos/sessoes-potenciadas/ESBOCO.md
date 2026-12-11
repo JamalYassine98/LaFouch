@@ -100,3 +100,44 @@ Código: robos/argus/motor/pede_stella.py (conversa → chama) · central/vigia.
 2. status.py comeco/fim guarda a bateria no estado da sessão (docs/status/sessoes/<S>.json) e, no fim, mostra o conselho à própria sessão;
    o Argus a lê no andamento ("conversa pesada: renascer no próximo intervalo", só medida de menos de 3 h). Prova: prova_bateria 6/6.
 Falta (parte 3): a Fênix numa volta agendada precisa de uma mensagem do dono (a tarefa "Fênix — <S>" não pode ser criada sozinha ali).
+
+## PROPOSTA (ESBOCO 11/12 17:5x) — OS 8 OLHOS LIGADOS AO ARGUS POR UM CAMINHO SÓ · esperando o dono · nada implementado
+As palavras do dono (PROPOSTAS-DO-DONO-11-12.md, falas 229–232): 17:42 "ja conectar os 8 olhos, se fizermos corretamente, a mesa ficaria
+desnecessaria" · 17:43 "o caminho é o propio argus" · 17:44 "ainda não vamos desfazer da mesa por que não esta completo, primeiro temos que
+implementar e deixar o Argus completamente funcional". E de manhã (fala 172): "o Argus teria 8 sessões (os olhos) ao dispor dele, já
+que ele seria o próprio claude. Então os planos ficariam no app."
+### O que o código faz hoje (lido 11/12 17:5x)
+- CINCO ENTRADAS levam trabalho a um olho, e TODAS acabam na mesma porta (`trabalho.pede_local` → o olho–PC): (1) a sessão da nuvem pede
+  pelo projeto (`status.py pede-pc`) · (2) o Argus precisa de um FATO e chama o olho (`vigia.chama_olho`, só leitura) · (3) o dono
+  escreve "APP, …" no chat com a mesa fechada (`trabalho.chamadas`, pelo NOME no começo) · (4) o recado que o Argus leva a uma sessão
+  · (5) a mesa aberta: um "ouvido" por sessão chamada, cada mensagem do dono vira um pedido (`ponte_stella.ouvido`). E uma sexta, por
+  fora: a sessão da nuvem entra na mesa com a chave do cofre (`tools/mesa.py entra`).
+- Cada entrada escreve a tarefa do SEU jeito (quatro textos diferentes) e devolve a resposta por um caminho próprio (fala na mesa · o
+  chat "pendente" · o resumo no ramo).
+- QUEM ESCOLHE O OLHO: o nome no começo da frase, ou o motor quando o Argus responde (os campos `chama` e `recado`). Não há um lugar
+  que diga o que cada olho faz para o Argus escolher.
+- A LISTA DOS OLHOS ESTÁ EM TRÊS LUGARES, E NÃO BATEM: `casa.OLHOS` (7: ESBOCO, APP, SITE, NUVEM, PC, RETRATOS, IDEIAS — veio da ponte da
+  mesa) · `trabalho.PAPEIS` (8: … PC, PLANTAS, IDEIAS, AJUDANTE) e `trabalho.CHAMADA` (os nomes que o chat reconhece) · `docs/status/sessoes`
+  (7, com RETRATOS). O circuito de 08/12 dizia PLANTAS; a ESBOCO trocou por RETRATOS em 11/12 sem ter certeza — O DONO DECIDE quais são os 8.
+- AS MÃOS E A CÂMERA DO ARGUS no celular do dono só existem com a MESA aberta (a sala do Teste ao vivo). Um olho–PC não tem como
+  pedir "abre a tela, toca, tira a foto" ao Argus: hoje só a sessão que entrou na mesa com a chave faz isso.
+- Os limites: dois olhos–PC ao mesmo tempo, um por papel, 60 min cada; com o PC desligado o pedido espera.
+### A proposta — quatro partes, uma por vez, cada uma testada pelo dono; a mesa FICA até o Argus fazer tudo
+1. **UMA LISTA DOS OLHOS** (a mesma regra da divisão, feita hoje para os robôs): os 8 escritos uma vez em casa.py, com o que cada um
+   faz em uma linha; a ponte, o trabalho e o chat leem de lá. Saem as três listas.
+2. **UM CAMINHO SÓ: "o Argus passa o trabalho ao olho".** As cinco entradas chamam a mesma função: um texto de tarefa só (com de onde
+   veio e para onde a resposta volta) e uma volta só (a resposta chega ao dono pelo Argus, no chat único). Saem os quatro textos.
+3. **O ARGUS ESCOLHE O OLHO** pelo que o trabalho É (a linha de cada olho da parte 1), não só pelo nome no começo; o dono continua
+   podendo chamar pelo nome. Quando o leitor da frase existir, a escolha vem da ficha dele.
+4. **AS MÃOS PARA OS OLHOS:** o olho pede ao Argus "abre esta tela, toca aqui, tira a foto" e recebe a foto de volta — o teste de
+   verdade (regra 18b) pelo próprio Argus. Precisa que o app aceite as mãos do Argus sem a mesa aberta: é trabalho da sessão APP
+   (src/), com esboço próprio. Só com esta parte pronta e provada a mesa pode sair — e só com a palavra do dono.
+### O que NÃO muda
+O olho–PC (a pasta, o ramo, o que pode e o que nunca pode) · o plano primeiro e os créditos depois · a mesa, as chaves e os cofres,
+enquanto o dono não mandar tirar · o oficial fechado.
+### Cuidado de ordem
+As partes 1–3 mexem em `central/vigia.py`, `ponte_stella.py` e `trabalho.py` — os mesmos arquivos que a reestruturação (1b/1c, no
+olho–PC agora) está ajustando. Para não colidir: implementar só DEPOIS de a reestruturação estar junta no main.
+### O que ainda NÃO sei
+- Quais são os 8 olhos de hoje (PLANTAS ou RETRATOS? o AJUDANTE existe como sessão?).
+- Com o PC desligado, se o Argus da nuvem consegue acordar uma sessão do Claude sozinho (hoje não: o pedido espera).
