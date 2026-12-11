@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "preparar a passagem para a próxima sessão ESBOCO (pedido do dono, sem agendamento): cartão novo e curto, as falas de 11/12, o resultado da prova do ouvir na placa",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796995507.20782,
+   "r": "passagem pronta: cartão novo (work/esbocos/FENIX-ESBOCO.md), as falas de 11/12 (PROPOSTAS-DO-DONO-11-12.md); o ouvir na placa provado e NÃO ligado"
+  },
   {
    "t": 1796994939.943604,
    "r": "textos do esboço da voz e das fichas: um ouvido só, o original"
@@ -41,21 +42,17 @@
   {
    "t": 1796987442.529075,
    "r": "medida de precaução do ouvido pronta para rodar na placa do PC (as falas geradas do Argus); falta o pedido 'estuda' e ler o resultado"
-  },
-  {
-   "t": 1796983379.8517392,
-   "r": "tirar fala do banco: regra de teste (o PC apaga o .mp3 do robô dele) + ponte_stella.banco_tira + pedido {setor voz, tira} no plantão; falta publicar a regra no teste e o dono permitir a escrita na pasta do PC para o pedido das falas 9 e 12"
   }
  ],
  "leu": 1796994882.4067261,
  "bateria": {
-  "C": 284584,
+  "C": 289930,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 10.8,
-  "passos": 116,
+  "N": 10.4,
+  "passos": 119,
   "renascer": true,
-  "em": 1796995460.696262
+  "em": 1796995507.2249796
  }
 }
