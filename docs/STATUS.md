@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a língua da fala: o motor que escreveu a resposta diz a língua (a lista de palavras fica de reserva) + o ouvido confere que a fala gerada soou na língua pedida | work/stella/robos/argus/motor/pede_stella.py, work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/ferramentas/voz/geracao/fala.py, work/stella/ferramentas/voz/regua/sons.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

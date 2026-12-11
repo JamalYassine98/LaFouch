@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a língua da fala: o motor que escreveu a resposta diz a língua (a lista de palavras fica de reserva) + o ouvido confere que a fala gerada soou na língua pedida",
+ "arquivos": [
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/vigia.py",
+  "work/stella/ferramentas/voz/geracao/fala.py",
+  "work/stella/ferramentas/voz/regua/sons.py"
+ ],
  "ultimas": [
   {
    "t": 1796987442.529075,
@@ -44,15 +50,15 @@
    "r": "estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir"
   }
  ],
- "leu": 1796987438.636246,
+ "leu": 1796988179.734363,
  "bateria": {
-  "C": 669773,
+  "C": 693075,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 8.6,
-  "passos": 402,
+  "N": 8.3,
+  "passos": 421,
   "renascer": true,
-  "em": 1796987442.5802605
+  "em": 1796988180.527165
  }
 }
