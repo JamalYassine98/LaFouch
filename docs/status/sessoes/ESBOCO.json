@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "guardar o estudo de 11/12 no cartão da Fênix (só documentos; nenhum código)",
+ "arquivos": [
+  "work/esbocos/FENIX-ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796958646.8793623,
@@ -44,15 +46,15 @@
    "r": "os dois ouvidos: lido e medido no PC (língua 120/120 sem ninguém dizer; placa 0,21 s por frase com 0,58 GB; CPU como a régua usa 6,5 s); escada: conversa com o dono em curso (o voto do PC), nada implementado"
   }
  ],
- "leu": 1796958702.6660326,
+ "leu": 1796960252.9997985,
  "bateria": {
-  "C": 279150,
+  "C": 462900,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 31.7,
-  "passos": 103,
-  "renascer": false,
-  "em": 1796952420.749695
+  "N": 14.0,
+  "passos": 176,
+  "renascer": true,
+  "em": 1796960298.8848896
  }
 }
