@@ -1,7 +1,19 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Argus, parte 2 (dono 19:52: sim e total autorização): IDEIAS sai das listas, a lista das ferramentas-olho, a nota e os tokens do olho, o mapa, as interpretações",
+ "arquivos": [
+  "work/stella/central/quem.py",
+  "work/stella/central/trabalho.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/cerebro/ferramentas.py",
+  "tools/status.py",
+  "docs/APP-MAPA.md",
+  "work/stella/memoria/planos/argus.md",
+  "work/stella/provas/prova_trabalho.py",
+  "work/stella/provas/prova_chat_pc.py",
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
+ ],
  "ultimas": [
   {
    "t": 1797029445.346507,
@@ -44,7 +56,7 @@
    "r": "aprovado 16:41 guardado (estrutura da colheita por categoria + a ferramenta que separa em stella-estudo/ESBOCO.md; falas 198–206; lista viva); passo 1 pedido ao olho–PC (esboco-1211-164228, opus): o Claude etiqueta as 2.631 situações; nada visto pronto ainda"
   }
  ],
- "leu": 1797028963.8739192,
+ "leu": 1797029571.9721887,
  "bateria": {
   "C": 289930,
   "B": 131652,

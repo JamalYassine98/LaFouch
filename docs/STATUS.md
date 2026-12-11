@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Argus, parte 2 (dono 19:52: sim e total autorização): IDEIAS sai das listas, a lista das ferramentas-olho, a nota e os tokens do olho, o mapa, as interpretações | work/stella/central/quem.py, work/stella/central/trabalho.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/cerebro/ferramentas.py, tools/status.py, docs/APP-MAPA.md, work/stella/memoria/planos/argus.md, work/stella/provas/prova_trabalho.py, work/stella/provas/prova_chat_pc.py, work/esbocos/sessoes-potenciadas/ESBOCO.md, work/esbocos/PROPOSTAS-DO-DONO-11-12.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
