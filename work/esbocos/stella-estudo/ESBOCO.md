@@ -109,3 +109,61 @@ P3 FEITO (estudo.faz: as fontes de dentro — o índice da memória + o que o c�
   do plano. Abre só quando o Argus LEU a página de uso (sem ler, não usa), perto da virada (≤ 2 dias), com o PC ligado, sem o dono nem as
   sessões usando, e deixa os últimos 15% da semana para o dono. Já está paga e expira: no difícil vem ANTES do Claude da API.
   prova_estudo 29/29.
+
+# O ESTUDO NO NOVO MOLDE + O SUPER ESTUDO (ESBOCO 11/12 13:5x — ESBOÇO, esperando o dono; nada implementado)
+# Dono 11/12 13:36: "tem muitas pontas 'soltas', a proposta é justamente reformular para este novo molde, e testarmos na mesa se continua
+# funcionando tudo"; 13:37: "podemos fazer o 'super estudo' ao mesmo tempo que você já coloca o novo molde, só precisa moldar primeiro o
+# estudo"; 13:34: "tomar cuidado com os nomes para não gerar duplicadas do que já existe". As falas inteiras: PROPOSTAS-DO-DONO-11-12.md,
+# 151–191; a régua das frases: 158–169; os planos: work/stella/memoria/planos/argus.md.
+## 0 · O que foi LIDO (o código de hoje, 11/12 13:40) — os fatos em que o esboço se apoia
+- O MOLDE DAS FRASES JÁ EXISTE (aprende.py, os três andares aprovados 10/12): a FICHA do assunto guarda os `nomes` = os outros jeitos de
+  DIZER a mesma coisa ("Hola Argus" = "Argus, hola": fala 161); a LIÇÃO guarda `perguntas` + `resposta` = a resposta pronta; `pronta()`
+  responde por pedaços, sem motor; `{nome}` na resposta = fato da loja ou resposta viva (nunca fato parado).
+- Mas está quase vazio: 8 fichas, todas com 0 nomes; 54 lições, 1 só com resposta pronta ("Bom dia"). Por isso a Memória só respondeu o
+  "bom dia" no teste de hoje e o resto foi ao Haiku.
+- O ESTUDO NUNCA PRODUZIU UMA LIÇÃO: das 109 que estavam na lista antes da limpeza, 108 pararam em "as 3 respostas não concordaram"
+  (estudo.faz exige as 3 lições IGUAIS letra por letra; um motor que escreve livre não repete a frase). Lições `de: stella` = 0.
+- A lista volta a encher sozinha dos casos (estudo.lista): 131 itens agora, todos do Argus, todos iriam cair na mesma trava.
+- A faixa "plano" do estudo NÃO TEM MOTOR: DEGRAUS['plano'] = ('Claude Code',) e a escada não tem degrau com esse nome. O plano do dono
+  só trabalha de verdade pelo olho–PC (central/trabalho.py: o login do plano primeiro, depois os créditos de API).
+- OS CRÉDITOS DE API ACABAM SÁBADO 12/12 ~02:00 (trabalho.py CREDITO_ATE, palavra do dono) — ~12 h depois deste esboço. O teto do dia
+  deles é "o que sobra ÷ os dias que faltam".
+- A MESMA DIVISÃO TEM QUATRO NOMES: `robo` (lições) · `oficio` (fichas, planos) · `area` (estudo; estudo.AREAS repete a lista) ·
+  escritório (a tela). E "Caderno" no código é o livro da Stella (cerebro/caderno.py, dono 06/12 "é um CADERNO SÓ"), não a lista do estudo.
+- CORREÇÃO da sessão: eu disse ao dono (13:37) que ele tinha pedido para tirar o Groq do estudo. NÃO achei essa fala; o que ele disse
+  é o contrário — "O groq e o Haiku são os geradores" (fala 164). O Groq fica.
+## 1 · O molde do estudo (o que muda — pouco, e tudo em cima do que existe)
+a) UM LUGAR PARA A DIVISÃO: a lista dos ofícios (os seis robôs, os olhos, "todos") escrita uma vez em casa.py; estudo.AREAS e
+   planos.OFICIOS passam a ler de lá. Os campos guardados (`robo`, `oficio`, `area`) NÃO mudam agora — mexer no que já está gravado fica
+   para depois da colheita (o cuidado do dono: testar na mesa se continua funcionando).
+b) DOIS TIPOS DE ITEM NA LISTA DO ESTUDO (campo novo `tipo`; item sem ele = 'regra', os de hoje continuam valendo):
+   · 'regra' — o de hoje: uma regra/fato, com as travas aprovadas em 07/12 (fonte provada · as 3 concordam · a prova não piora · a do
+     dono manda). MUDA SÓ a conta do "concordam": as 3 dizem A MESMA COISA pela medida que já existe (estudo.parecida, palavras em
+     comum), não as mesmas letras. Fundamento: 108 de 109 caíram por isso; a trava continua, só para de exigir o impossível.
+   · 'frase' — NOVO (a régua das frases, falas 158–166): o item é uma SITUAÇÃO de conversa (assunto) num ofício e numa língua. Aqui
+     respostas DIFERENTES são o que se quer (fala 162: "eu gosto quando geram algumas frases variadas") — a trava das 3 iguais não se aplica.
+c) O QUE O MOTOR DEVOLVE NUM ITEM 'frase': os JEITOS de dizer aquilo (vão para os `nomes` da ficha) e N RESPOSTAS bem elaboradas e
+   diferentes (viram lições com `resposta`). TRAVA DO FATO (fala 169, "4. Concordo"): resposta com número, ou que afirma algo que não é
+   cortesia nem {resposta viva}, NÃO entra — a mesma conta que aprende_do_uso já faz, tirada para UMA função que os dois usam; a lista
+   de cortesia ganha o espanhol (hoje só português — uma das raízes achadas no teste).
+d) COLHIDA ≠ APRENDIDA (dono 13:09: "ela vai aprender se vocês injetarem diretamente?" — não): o que a colheita traz fica NO PRÓPRIO
+   ITEM do estudo (`colhido`, estado 'colhido'), como material. Não entra nas lições nem em uso. Quem promove a lição é a RÉGUA DAS
+   FRASES (a parte seguinte, as "Aulas"). Assim a colheita não mexe no formato das lições enquanto o resto é arrumado.
+e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia) vira item 'frase' da situação — um por situação, não um
+   por conversa. (A conta exata do "é só conversa" = a mesma função de (c).)
+## 2 · O super estudo (a colheita) — com o que o dono liberou (fala 169: "82 dolares e o máximo que puder do plano da semana"; "Pode ser tudo")
+- QUEM COLHE: os olhos–PC (o caminho que já funciona e gasta na ordem que o dono mandou: o plano primeiro, depois os créditos), dois
+  por vez (MAX_JUNTOS), cada pedido com um lote de situações; e o Groq/Haiku da escada como geradores (fala 164) quando abertos.
+- O QUE COLHER (proposta, a confirmar): as situações de conversa de cada ofício, em português e espanhol — cumprimentos, despedidas,
+  agradecer, pedir para repetir, "não entendi", "um momento", confirmar uma ordem, perguntar como ajudar; e por ofício o jeito de
+  ATENDER (Luna/Lana: receber o cliente, perguntar o que procura…), sem nenhum fato da loja (preço, estoque, prazo ficam de fora: são
+  'regra' com fonte, não frase).
+- ONDE CAI: num arquivo por ofício no ramo do pedido (o resultado do olho–PC), e dali para a lista do estudo como itens 'frase'
+  colhidos. AINDA NÃO CONFERI como um script do PC grava na nuvem do cérebro com o crachá — é o primeiro passo a ver antes de implementar.
+## 3 · O que NÃO muda / o que fica para depois
+- Não muda: as lições de hoje, as fichas, os casos, a conversa (memoria.py), o Caderno, as travas do estudo de regra, a escada.
+- Depois, com a régua das frases: escolher entre várias respostas valendo do mesmo assunto (hoje `pronta()` pega sempre a mesma);
+  montar por palavras (falas 163–166); juntar os três lugares do que ela sabe (livros, base do Caderno, lições); os nomes dos campos.
+## 4 · O que o dono decide
+1. A conta do "as 3 concordam" passa a ser "dizem a mesma coisa" (1b)?  2. A lista do que colher (2) está certa?
+3. Começar a colheita hoje pelos olhos–PC, antes das 02:00?

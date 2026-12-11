@@ -641,3 +641,72 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 174 · 13:02 · Contexto: a sessão respondeu: pelo OFÍCIO (de quem é o trabalho: loja = o robô daquele trabalho; app e manutenção = o Argus), o ASSUNTO e o ESTADO (a da loja: ideia → decidida → vale; a do app: ideia → esboço → aprovada → implementada → publicada); proposta das duas coisas = uma só, com dois ofícios.
 > Excelente isso resolve tudo
+
+## PARTE 12 · A MEMÓRIA NO MOLDE DO ESCRITÓRIO E O SUPER ESTUDO (11/12, 13:05 a 13:38)
+
+175 · 13:05 · Contexto: a divisão por ofício, assunto e estado tinha sido aceita (fala 174).
+> Proponho primeiro fazer a 3° parte de planos, assim você já pode guardar lá
+
+176 · 13:09 · Contexto: a sessão fez a memória dos planos (work/stella/memoria/planos) e propôs, em seguida, o lugar das frases.
+> Sim, como você propõe? Quantas sessões podem escrever nessa memória? E ela vai aprender se vocês injetarem diretamente?
+
+177 · 13:10
+> So me tira uma dúvida:
+> A memoria tem 3 divisões correto?
+
+178 · 13:11
+> Então a memória de aprende: é quando ela esta estudando, correto?
+> E a memória lembra: é o que ela já aprendeu e reutiliza? Isso?
+
+179 · 13:12 · Contexto: a sessão respondeu que a "aprende" tem as duas coisas juntas (o que estuda e o que já sabe) e a "lembra" é o diário das conversas.
+> Então o lembra e os planos é a divisão perfeita: as minhas conversas na reunião dos assuntos esclarecidos.
+> Planos: projetos e consertos do app, e isso?
+
+180 · 13:13
+> Entendo, antes de iniciarmos proponho melhorarmos ainda mais esses conceitos, sinto que esta bagunçado
+
+181 · 13:22 · Contexto: a sessão propôs quatro partes (o que ela sabe · o que estuda · o que aconteceu · o que o dono quer).
+> Sabe: memória das coisas aprendidas.
+> Estuda: lista do que ela precisa aprender.
+> Raciocinio: é o desenvolvimento de aprendizado usando a lista que vai guardar no sabe.
+> Conversas: justamente o que é falado da reuniao. E dali ele em um dos três para estuda ou ofícios.
+> Oficios dividido em três grupos:
+> 1.pode ser o Argus (planejamentos de conserto, manutenção, ou novos planos para o app e o que vai para o laboratório)
+> 2. Os meus assuntos com Elia
+> 3. Os assuntos de marketing (semp) e preços (titan) e atendimento (luna e lana)
+>
+> O que acha? Quero sua análise crítica
+
+182 · 13:25 · Contexto: a sessão apontou: 1 o Raciocínio não guarda nada (é trabalho) · 2 falta a seta Ofícios → Sabe · 3 os assuntos com a Elia não podem morar no projeto.
+> 1. Sim é uma ferramenta esqueci de dizer.
+> 2. Entendi. Eu pensei que era o contrario Sabe -> oficios (talvez eu me enganei)
+> 3. Ah sim por isso eu dividi em 3 casas, assim o da Elia fica separado.
+>
+> Vamos aprofundar mais
+
+183 · 13:26 · Contexto: a sessão disse que o Sabe também precisa das três casas.
+> Concordo que sabe precisa de uma divisão, mas não da para reaproveitar essa mesma divisão?
+
+184 · 13:26
+> Tem alguma falha que não encontramos ainda?
+
+185 · 13:27 · Contexto: as falhas ditas: as Conversas também precisam da divisão · falta o lugar do que vale para os seis · falta a saída do Sabe · as conversas dos clientes sem lugar.
+> Entendi então só precisamos organizar melhor a estrutura e dar uma divisão mais elaborada
+
+186 · 13:28 · Contexto: a sessão pediu para guardar o desenho.
+> Antes disso quero que entre na mesa e depois na Stella você vai entender quando ver, é uma divisão muito similar a sua proposta e acho que vai nos ajudar.
+
+187 · 13:34 · Contexto: a sessão viu a tela da Stella (os seis, cada um com o escritório: a conversa só com ele, Pendências, Hoje · Lições · Caderno · Aulas — aprovado 29/11 20:11) e perguntou se era essa a divisão.
+> Só precisamos tomar cuidado com os nomes para não gerar duplicadas do que já existe, mas sim eu queria te mostrar isso
+
+188 · 13:34 · Contexto: a sessão propôs uma tabela de nomes.
+> Quase, estuda no código como ele está só para termos certeza
+
+189 · 13:36 · Contexto: o achado no código: "Caderno" é o livro da Stella (não a lista do estudo) · "ofício" já é nome do código · a mesma divisão tem quatro nomes (robô, ofício, área, escritório) · o que ela sabe mora em três lugares.
+> Exatamente tem muitas pontas "soltas", a proposta é justamente reformular para este novo molde, e testarmos na mesa se continua funcionando tudo, o que acha?
+
+190 · 13:37 · Contexto: a sessão propôs fazer em partes (nomes → o que ela sabe → planos → frases) e começar a colheita depois da parte 1.
+> Proponho isto: eu ACHO que podemos fazer o "super estudo" ao mesmo tempo que você já coloca o novo molde, só precisa moldar primeiro o estudo, o que acha?
+
+191 · 13:38 · Contexto: a sessão concordou e pediu para fazer o esboço só do estudo.
+> Sim, estuda direitinho
