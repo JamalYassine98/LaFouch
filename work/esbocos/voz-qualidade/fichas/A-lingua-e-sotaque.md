@@ -1,5 +1,5 @@
 # MATÉRIA A · A LÍNGUA E O SOTAQUE (serve ao 1º ouvido para JULGAR a voz gerada e ao 2º para ENTENDER quem fala)
-Leia antes `LEIA.md` (as regras). Estado: PASSO 1 por fazer.
+Leia antes `LEIA.md` (as regras). Estado: PASSO 1 MEDIDO em 11/12 (ver MEDIDAS); o passo 2 é o próximo.
 
 ## As palavras do dono (valem mais que este texto; os números são das falas em work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md)
 - 593: "a primeira frase em espanhol, com a conversa ainda em português, sai como português… Este limite não deve acontecer, lembre-se a
@@ -30,7 +30,14 @@ Como: acrescentar ao `ouvido_gente.py` a fonte "o livro do Common Voice" (como j
 ## MEDIDAS (cada sessão acrescenta aqui, com a data, o id do estudo e o número; nada se apaga)
 - 10/12 · estudo-ouvido-gente-1 · professores: língua 120/120.
 - 11/12 · estudo-ouvido-falas-1 · falas geradas do Argus: 27/27 (13 es, 14 pt); o espanhol lido como português SOA português (folga 9–11).
-- 11/12 · estudo-ouvido-livro-1 · PASSO 1 NA FILA (ainda sem resultado): `ouvido_gente.py livro 300` (commit 54ca343, 300 frases curtas por língua do Common Voice, ≤ 2 por pessoa). Confira `resultados/estudo-ouvido-livro-1.log` na caixa do plantão e escreva aqui o número por língua, as dúvidas e os erros.
+- 11/12 · estudo-ouvido-livro-1 · PASSO 1 MEDIDO (commit 54ca343; 46 s na placa): 600 PESSOAS de verdade do Common Voice (300 pt + 300 es,
+  frases de 2 a 8 palavras, uma por pessoa), sem ninguém dizer a língua. Língua certa: pt 299/300 (99,7%) · es 292/300 (97,3%) · as duas
+  591/600 (98,5%). Com a "DÚVIDA" (folga entre as duas línguas abaixo de T = não responde): T=0,5 → 99,2% das respondidas, 1,2% de dúvidas ·
+  T=1 → 99,5%, 2,8% · T=1,5 → 99,65%, 4,3% · T=3 → 100%, 9,2%. OS ERROS do espanhol: 6 dos 8 são frases em INGLÊS dentro do acervo
+  espanhol ("Why Me?", "My Soul!!", "Hey Now!", "Where is the love?", "Is Justified True Belief Knowledge?", "You are in the jungle…") — o
+  gabarito é que está errado nelas; erros de verdade: "capítulo veintiséis." e "lo significas todo." (es) e "Ela nunca confiou em mim!"
+  (pt). Entre 7 línguas, o que ela mais confunde é com o inglês (títulos e nomes em inglês dentro da frase). A PASSAR AO DONO: tirar do
+  gabarito as frases em inglês? (o gabarito só muda com a palavra dele). Sotaque: quase todo o acervo veio sem o sotaque marcado ("?").
 
 ## Depois do passo 1 (não começar sem o passo 1 medido)
 2. o sotaque de quem fala, com o que o 1º ouvido já sabe · 3. o microfone ruim (ruído por cima das mesmas frases) · 4. o português do 1º
