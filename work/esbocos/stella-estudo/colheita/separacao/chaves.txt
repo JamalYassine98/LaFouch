@@ -706,3 +706,11 @@ post-polemico	trabalho
 opiniao-politica-no-perfil	fora do limite
 trazer-ideias-sem-pedir	trabalho
 apagar-post-antigo	trabalho
+perguntar-se-esta-tudo-em-ordem	ordem geral
+desconhecido-cumprimenta	fora do limite
+estranho-pergunta-do-trabalho	fora do limite
+nao-avisar-falhas-pequenas	trabalho
+insistir-no-selo	trabalho
+robo-tem-certeza	sobre o robo
+apressar-a-publicacao	trabalho
+seguir-sem-o-dono	trabalho
