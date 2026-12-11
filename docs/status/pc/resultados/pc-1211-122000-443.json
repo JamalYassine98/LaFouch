@@ -1,0 +1,15 @@
+{
+ "id": "pc-1211-122000-443",
+ "papel": "PC",
+ "quem": "ARGUS",
+ "commit": "854c478e69e232d7ff4f1bd8c9a7c40377f44a1c",
+ "ramo": "pc/pc/pc-1211-122000-443",
+ "pedido_em": "2026-12-11 12:20:00",
+ "comeco": "2026-12-11 12:23:33",
+ "onde": "pc",
+ "modelo": "opus",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 41.11,
+ "gasto_hoje_usd": 0.0
+}
