@@ -72,3 +72,22 @@ DEPOIS: o pacote da mesa (chat único + reunião única + escritório 142 + 144 
 (OK ESBOCO meu, fotos × esboço) → a prova no celular do dono espera a mesa (18b). FASE 2: 00:16 a prova do cérebro (pede-pc).
 FASE 4: o desenho da sala de reunião da Stella (o cartão do Argus já aprovado) → esperando o dono.
 Fila 146 (busca pisca) = PARA DEPOIS, no laboratório (falta o ícone do lote). Bateria nova (a conta do dono) em tools/bateria.py.
+
+## ESTADO 10/12/2026 21:20 (a memória viva — a sessão está pesada; quem renascer lê isto)
+NO AR (LaFouch Teste, ramo `app/atualiza-ao-vivo`, cópia em /home/claude/app → empurra com `git push origin HEAD:app/atualiza-ao-vivo`,
+publica com `publicar-app.yml` ref app/atualiza-ao-vivo; APK com `build-apk.yml` — testes automáticos DESLIGADOS no ramo, a pedido do dono):
+v686 · APK 685 com a chave fixa (trava da assinatura na construção). O Argus FALA: banco de falas POR FRASE (`ponte_stella.etiquetas`,
+língua da resposta inteira na etiqueta; app `src/nucleo/falas.js`); o microfone usa o ouvido do Android (LfOuve) e ouve na língua da conversa.
+NO PC (provado): a vez da placa (`cerebro/placa.py`), teto de 180 s por fala, o motor de voz escreve o próprio registro.
+APROVADO E NÃO IMPLEMENTADO — a próxima coisa a fazer: **A ESCADA NOVA** (Fila `escada-nova`; work/esbocos/escada-inteligente/ESBOCO.md,
+as três seções de 10/12). Em partes (regra 3): (1) `soma`: `PENSAR = ('Groq',)`, a máquina escolhe UM motor antes (peso pesado/muito →
+Claude direto, sem Groq), Groq fora → Haiku, sem certeza → sobe um; o PC sai (7 provas dependem da regra antiga do par: prova_cerebro_nuvem,
+prova_cotas, prova_escada_doente, prova_escada_inteligente, prova_pensa_confere, prova_roteador, prova_soma_sem_claude — reescrever com a
+regra nova, nunca afrouxar); (2) piso e teto na ficha do robô (`cima` por robô em pede_stella.conversa); (3) a cota do Haiku do dia (US$ 1).
+DEPOIS: o esboço dos DOIS OUVIDOS (o que entende gente na nuvem; ler os termos/limites de um ouvido pronto, ex. o do Groq, antes de propor)
++ o microfone "chamar pelo nome uma vez só" · o GABARITO DA ESCADA (frente A, gasta os créditos do mês que vencem sáb. 12/12 12:00 — trazer
+a conta ao dono antes) · o estudo do cérebro na nuvem · a voz que não coube vira estudo da noite · "Entender o cliente" passos 2–4 (pelo
+sentido) · a escola da voz (S e R; o português; 15.000 créditos ElevenLabs autorizados, ~4.700 gastos) · o aprendizado da voz na Memória.
+JEITO DO DONO (hoje): corrige a minha leitura muitas vezes — dizer com as minhas palavras e confirmar; antes de propor, CONFERIR se já
+existe (três vezes hoje propus como novo o que era dele: a escada que aprende, o plano do mês, o PC potenciador); "olhos" = as SESSÕES
+(ver imagem = a CÂMERA); sem testes automáticos no laboratório, ele testa no celular; não ficar em laço esperando (agendar uma conferida).
