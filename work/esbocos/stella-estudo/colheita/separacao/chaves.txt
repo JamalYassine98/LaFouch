@@ -729,3 +729,12 @@ privacidade-dos-dados	fora do limite
 resultado-do-teste	trabalho
 desejar-bom-dia	dia a dia
 guiar-passo-a-passo	jeito de responder
+avisar-ao-terminar	ordem geral
+confiar-no-dono	ordem geral
+liquidacao	trabalho
+investir-para-crescer	trabalho
+pagar-uma-conta	trabalho
+comprar-dolares	trabalho
+opiniao-sobre-preco-novo	trabalho
+vendas-cairam	trabalho
+previsao-de-vendas	trabalho
