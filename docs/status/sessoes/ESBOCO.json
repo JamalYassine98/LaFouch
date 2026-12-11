@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo do Argus de hoje, peça por peça (para os 3 ajustes)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797027405.4780583,
@@ -44,7 +46,7 @@
    "r": "esboço do estudo no novo molde + super estudo escrito (stella-estudo/ESBOCO.md), esperando o dono; falas 175–191 guardadas; só leitura do código e do PC, nada implementado"
   }
  ],
- "leu": 1797027326.4427712,
+ "leu": 1797028316.0959451,
  "bateria": {
   "C": 289930,
   "B": 131652,
