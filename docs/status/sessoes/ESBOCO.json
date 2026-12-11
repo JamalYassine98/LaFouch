@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprovado: a escada nova (guardar na lista viva, Fila e memória viva)",
+ "arquivos": [
+  "docs/FALTA-APROVAR-15-11.md",
+  "work/esbocos/FENIX-ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1796948115.9824698,
@@ -44,7 +47,7 @@
    "r": "conserto no main: fala travada não segura a fila (teto 180 s) + língua pelas palavras; o PC ainda está preso na fala das 16:19 até religar com o código novo"
   }
  ],
- "leu": 1796948106.311533,
+ "leu": 1796948350.3772836,
  "bateria": {
   "C": 381637,
   "B": 95305,

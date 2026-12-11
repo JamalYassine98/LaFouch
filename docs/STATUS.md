@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | aprovado: a escada nova (guardar na lista viva, Fila e memória viva) | docs/FALTA-APROVAR-15-11.md, work/esbocos/FENIX-ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
