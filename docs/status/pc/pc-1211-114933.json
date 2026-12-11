@@ -1,0 +1,9 @@
+{
+ "id": "pc-1211-114933",
+ "papel": "PC",
+ "tarefa": "Você é uma sessão CURTA do ouvido da Stella, na matéria C (quem está falando). Leia SÓ estes dois arquivos e siga-os à risca: work/esbocos/voz-qualidade/fichas/LEIA.md (as regras) e work/esbocos/voz-qualidade/fichas/C-quem-fala-e-ruido.md (a ficha). Faça o PASSO 1 da ficha e nada além dele: com o estudo que já existe (work/esbocos/voz-qualidade/medir/identidade_passo1.py — melhore-o, NÃO crie outro) e o acervo de pessoas reais que já está neste PC (D:\\Stella\\escola-voz), meça: dada a impressão da voz de UMA pessoa tirada de poucos segundos, em frases CURTAS ela é reconhecida entre outras pessoas que o ouvido nunca ouviu? Quantos segundos de fala bastam, e qual é o ponto da 'dúvida'? Só números — nenhum áudio de pessoa é copiado nem guardado. Commit + push no main; deixe o pedido 'estuda' na caixa do plantão (/mnt/d/Stella/central/pedidos) com o commit enviado; confira UMA vez (resultados/<id>.log). Escreva o resultado na seção MEDIDAS da ficha (commit + push) e responda em até 6 linhas simples. Se o estudo não terminou, escreva na ficha o id que ficou na fila. Não rode o conjunto de provas, não mexa em mais nada, não gaste nada pago.",
+ "commit": "0ca7c8ca7d9c2556c3bc997d8c59de792ba5d48f",
+ "quem": "PC",
+ "em": "2026-12-11 11:49:33",
+ "modelo": "sonnet"
+}
