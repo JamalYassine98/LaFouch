@@ -738,3 +738,10 @@ comprar-dolares	trabalho
 opiniao-sobre-preco-novo	trabalho
 vendas-cairam	trabalho
 previsao-de-vendas	trabalho
+o-que-os-clientes-buscam	trabalho
+texto-para-uma-peca	trabalho
+edicao-de-temporada	trabalho
+quando-publicar	trabalho
+evitar-exagero	trabalho
+responder-comentario-de-cliente	trabalho
+o-que-o-robo-faria-hoje	trabalho
