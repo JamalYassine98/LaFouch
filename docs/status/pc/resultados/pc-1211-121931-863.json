@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 12:20:01",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.13,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.42,
+  "cinco_horas": 0.04,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 12:23:31",
+ "minutos": 3.3,
+ "resumo": "O Argus não está na nuvem: ele está rodando no PC. A frase \"Estou na nuvem\" foi um erro do cérebro dele, que respondeu sem olhar onde estava.\n\n**O que encontrei** (só li, não mudei nada e não fiz commit):\n- **O Argus do PC está ligado.** O plantão roda desde 10/12, e o programa que avisa \"o PC está aqui\" roda desde 09:07 de hoje. O registro da sala mostra que o aparelho do Argus entrou na mesa às 12:15:20.\n- **Quem respondeu foi o PC.** No registro do PC, cada mensagem do dono desde as 12:15 foi atendida aqui, inclusive a pergunta \"Por que você esta na nuvem?\" às 12:19:31.\n- **Nada mandou o Argus para a nuvem.** A ordem \"vai para a nuvem\" deixa um arquivo com prazo, e o último prazo acabou ontem (10/12) às 09:55.\n- **De onde veio a frase.** A pergunta do dono não bate com a resposta pronta do \"onde você está?\" (aquela que olha de verdade o lugar), então foi para o cérebro. O Groq já tinha gastado a cota do dia; o Haiku escreveu sozinho \"Estou na nuvem, senhor: versão 5b6653c81…\", copiando o jeito daquela resposta pronta. Depois o Sonnet deu a resposta final (está em `D:\\Stella\\central\\ponte.log`, 12:19:31).\n\n**Provas:** só leituras. Vi os programas que estão rodando, o `vigia.log`, o `ponte.log`, o arquivo do prazo da nuvem e o código da troca PC↔nuvem (`lugar.py`, `vigia.py`, `ponte_stella.py`). Não testei nada no celular do dono.\n\n**Para a sessão decidir:** perguntas sobre \"onde você está\" escritas de outro jeito (como \"por que você está na nuvem?\") deveriam ir para a resposta pronta, e não para o cérebro. Isso é conserto para a ESBOCO esboçar.\n\nPARA O DONO: O Argus está no PC, e não na nuvem. O registro do PC (`D:\\Stella\\central\\ponte.log`) mostra que foi o PC que respondeu a todas as suas mensagens desde as 12:15, e a frase \"estou na nuvem\" foi um engano do cérebro (o Haiku), que não conferiu onde estava.",
+ "voltas": 13,
+ "custo_usd": 0.7909124000000001
 }
