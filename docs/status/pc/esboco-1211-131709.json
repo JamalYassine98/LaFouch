@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1211-131709",
+ "papel": "ESBOCO",
+ "tarefa": "Use SÓ python3 (nada de ls, cp, cat nem outro comando). Tarefa única: criar o arquivo de pedido de estudo na caixa do PC. Rode exatamente: python3 -c \"import json,os,sys; sys.path.insert(0,'work/stella'); import casa; p=os.path.join(casa.pc_central('pedidos'),'estudo-ouvir-placa-1.json'); json.dump({'id':'estudo-ouvir-placa-1','acao':'estuda','dados':{'commit':'e5f4a163e63bc2616dee6b09700633d05c9a0b1e','script':'work/esbocos/voz-qualidade/medir/ouvir_placa.py','args':['30'],'quem':'ESBOCO','porque':'prova antes x depois: o ouvir do original na placa da a mesma resposta? (dono 11/12)'}}, open(p,'w',encoding='utf-8')); print('criado', p)\"  Depois responda só: criado ou o erro. Não espere o estudo, não mexa em mais nada, não faça commit.",
+ "commit": "e5f4a163e63bc2616dee6b09700633d05c9a0b1e",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 13:17:09",
+ "modelo": "haiku"
+}
