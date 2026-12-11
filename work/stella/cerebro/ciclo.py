@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # pelas cotas.
 # Prova: work/stella/provas/prova_ciclo.py
 import os, time, datetime
-sys.path.insert(0, casa.cerebro()); import cotas, estudo
+sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas, estudo
 
 PERIODO = 30 * 60          # só a pergunta da SOBRA ao Titan é de 30 em 30 min (a regra dela conta horas); o resto roda por MOTIVO (abaixo)
 RODADAS = 6                # rodadas por passo (cada rodada = um item): o estudo é em passos pequenos que guardam onde pararam
@@ -26,7 +26,7 @@ def memoria_do_dia(agora=None, pensa=None):
 # quem protege são as cotas; ele só fazia tudo esperar até meia hora sem razão). Cada coisa do cérebro roda quando o MOTIVO dela acontece:
 #   · A LISTA do que ela não sabe (estudo.lista) e os exercícios (placar): quando uma conversa acaba de ser GUARDADA — quem atendeu
 #     anota (conversa_guardada, chamada pelo atendimento, central/vigia.atende: vale igual no PC e na nuvem);
-#   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
+#   · OS LIVROS (licoes.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e é a hora (de noite, ou de dia com a sobra).
 # O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
@@ -45,7 +45,7 @@ def _marca_livros(agora):
 
 
 def _livros(agora):
-    import aprende; r = aprende.le_livros(LIVROS); return r if r['novas'] or r['sairam'] else None
+    import licoes; r = licoes.le_livros(LIVROS); return r if r['novas'] or r['sairam'] else None
 
 
 def _titan(agora): cotas.semanal(agora); return None   # a pendência da semana tem id fixo: não repete

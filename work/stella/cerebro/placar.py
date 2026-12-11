@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O placar diz, por robô e por habilidade, quanto ela acerta; a habilidade MAIS FRACA vira EXERCÍCIO no estudo (o caso que falhou, para
 # ela treinar até passar) — e o dono vê a nota subir. Só MEDE: não muda o jeito de responder.
 import os, time
-sys.path.insert(0, casa.cerebro())
+sys.path[:0] = [casa.cerebro(), casa.memoria()]   # o estudo · a memória (guarda)
 MINIMO = 0.8   # abaixo disto a habilidade vira exercício prioridade 1
 
 

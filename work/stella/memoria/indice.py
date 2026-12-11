@@ -39,8 +39,8 @@ def da_casa():
     if time.time() - _CASA[0] > CASA_SEG:
         _CASA[0] = time.time()
         try:
-            sys.path.insert(0, casa.cerebro()); import aprende
-            L = [l for l in aprende._le('licoes.jsonl') if isinstance(l, dict) and l.get('estado') in ('aprovada', 'provada') and l.get('texto')]
+            sys.path.insert(0, casa.memoria()); import licoes
+            L = [l for l in licoes._le('licoes.jsonl') if isinstance(l, dict) and l.get('estado') in ('aprovada', 'provada') and l.get('texto')]
             t = '# AS LIÇÕES QUE VALEM (a casa da Stella, stellaAprendizado/licoes)\n' + ''.join(
                 '- [%s%s] %s (%s; fonte: %s)\n' % (l.get('robo'), (' · toca ' + ', '.join(l['toca'])) if l.get('toca') else '', re.sub(r'\s+', ' ', l['texto'])[:400],
                                                    l.get('de') or '?', (l.get('fonte') or l.get('estado'))[:120]) for l in L)

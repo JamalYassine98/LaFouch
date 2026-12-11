@@ -4,7 +4,7 @@
 # aqui de propósito: os casos conferem que ele NUNCA é chamado. A rota, o peso e o que se aprende por tipo não mudaram.
 import os, sys, tempfile, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, escada, guarda
+sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/memoria']; import cotas, escada, guarda
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))

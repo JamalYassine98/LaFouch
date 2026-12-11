@@ -16,7 +16,8 @@
 # Os nomes dos modelos e as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
 # Prova: work/stella/provas/prova_cerebro.py
 import os, re, sys, json, time, base64, datetime, urllib.request, urllib.error
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cotas   # o caderno único das cotas (06/12 00:12)
+import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas   # o caderno único das cotas (06/12 00:12) · a memória (guarda)
 CFG_ARQ = os.path.join(os.path.expanduser('~'), '.argus', 'escada.json')
 PADRAO = {
     'degraus': [

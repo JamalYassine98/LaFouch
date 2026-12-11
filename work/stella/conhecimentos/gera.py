@@ -57,7 +57,7 @@ FIXAS = {
   ('O dono mistura português e espanhol na mesma frase ("pantalla", "señor", "acá"): entender os dois.', 'robos/COMO-SAO-OS-ROBOS.md §4'),
   ('"Senhor" para o dono; os robôs: Semp, Titan, Elia, Lulinet (a Luna), Laulinet (a Lana), Argus.', 'robos/COMO-SAO-OS-ROBOS.md §1')]),
 '10-casos-resolvidos': ('OS CASOS RESOLVIDOS (o que já deu errado e como ficou)', [
-  ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'cerebro/aprende.py'),
+  ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'memoria/licoes.py'),
   ('A trava das mãos apagava a resposta certa ("Não toquei" no lugar de "9"): consertada em 07/12 — a trava só troca a resposta quando ela anuncia um gesto que não aconteceu.', 'central/vigia.fala_final; c81bd6fed'),
   ('O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"): agora só entra quando a pergunta é de andamento.', 'pede_stella._andamento (08/12)'),
   ('Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.', 'cerebro/escada.soma (08/12)'),
@@ -103,7 +103,7 @@ def telas_pagina():
 
 
 # DE QUEM É CADA PÁGINA DE REGRAS (10/12, dono: as páginas eram "um manual na gaveta" — o robô só via se pedisse a consulta). A página
-# com OFÍCIO é um LIVRO: o cérebro lê uma vez e guarda cada linha como lição daquele ofício, na Memória da Stella (aprende.le_livros).
+# com OFÍCIO é um LIVRO: o cérebro lê uma vez e guarda cada linha como lição daquele ofício, na Memória da Stella (licoes.le_livros).
 # Sem ofício = página de CONSULTA (sai do código ou é história: 02 caminhos, 08 defeitos, 10 casos resolvidos), como sempre.
 OFICIO = {'01-jeito-de-pensar': 'todos', '03-botoes': 'argus', '04-telas': 'argus', '05-design': 'argus', '06-loja': 'todos',
           '07-quem-conserta': 'argus', '09-vocabulario': 'todos'}

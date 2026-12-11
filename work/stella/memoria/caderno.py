@@ -12,7 +12,7 @@ DONO = ('verdadeira', 'falsa', 'nao_sei')
 CASA_DA_STELLA = {'defeito': 'verdadeira', 'igual': 'falsa'}   # o que a Stella disse ↔ o veredito do dono que concorda
 
 
-RAIZ = casa.cerebro('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
+RAIZ = casa.memoria('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
 def pasta(*m): return os.path.join(RAIZ, *m)
 def pagina(robo): return pasta('%s.jsonl' % robo)
 
@@ -85,7 +85,7 @@ def anota(robo, linha, dono, frase, stella=None, foto=None, assunto=''):
 
 
 def _palavras(t):   # UMA função só de limpar a frase, a do Conhecimento (limpeza 10/12: havia dez, cada uma com a sua lista de palavras vazias): sem acento,
-    import aprende; return aprende.palavras(t)   # sem plural, abreviação por extenso (tá, kd, vc), sem as palavras vazias
+    import licoes; return licoes.palavras(t)   # sem plural, abreviação por extenso (tá, kd, vc), sem as palavras vazias
 
 
 def exemplos(robo, linha, k=3):

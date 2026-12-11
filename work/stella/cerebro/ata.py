@@ -59,6 +59,6 @@ def _arq(CX=None):
 def guarda_ata(ata, CX=None):
     """a ata vai para o cérebro da Stella (a nuvem; a cópia na máquina): a mais nova primeiro; a mesma mesa substitui a anterior"""
     if not ata: return
-    sys.path.insert(0, casa.cerebro()); import guarda
+    sys.path.insert(0, casa.memoria()); import guarda
     L = [a for a in guarda.le('stellaMemoria', 'atas', _arq(CX)) if a.get('cod') != ata['cod']]
     guarda.grava('stellaMemoria', 'atas', _arq(CX), ([ata] + L)[:MAX_ATAS])

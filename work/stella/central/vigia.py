@@ -110,11 +110,11 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     return acao
 
 
-def _aprende(CX=None):   # o aprendizado da Stella (cerebro/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
+def _aprende(CX=None):   # o aprendizado da Stella (memoria/licoes.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
     try:
-        sys.path.insert(0, casa.cerebro()); import aprende
-        if CX: aprende.PASTA = os.path.join(CX, 'aprendizado')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
-        return aprende
+        sys.path.insert(0, casa.memoria()); import licoes
+        if CX: licoes.PASTA = os.path.join(CX, 'aprendizado')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
+        return licoes
     except Exception: return None
 
 
@@ -225,12 +225,12 @@ def maos_na_mesa(S, log, para, teste=None, pedidos=None):
 # UM ARGUS SÓ (dono 07/12 04:21: "EU FALEI desde o princípio que é um Argus só"). O atendimento de UMA mensagem do dono, igual em todo
 # lugar onde ele está — a Reunião (o vigia, com a sala) e o escritório dele (a ponte, pelo pedido de conversa): os comandos de aprender
 # ("Argus, aprende/esquece/aprova…"), o veredito do caso anterior, a lição que ele mesmo rascunha quando errou, o exercício, o cérebro,
-# as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA — a da Stella (cerebro/memoria.py): o que se falou num lugar ele sabe no outro.
+# as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA — a da Stella (memoria/conversa.py): o que se falou num lugar ele sabe no outro.
 # fala(texto) = como ele responde ali (S.fala na sala; a resposta do pedido no escritório). Volta a resposta do cérebro (rp).
-def _memoria(CX=None):   # a MEMÓRIA DA STELLA (cerebro/memoria.py): o cérebro é dela, o Argus é um pedaço (dono 07/12 04:45)
-    sys.path.insert(0, casa.cerebro()); import memoria
-    if CX: memoria.PASTA = os.path.join(CX, 'memoria')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
-    return memoria
+def _memoria(CX=None):   # a MEMÓRIA DA STELLA (memoria/conversa.py): o cérebro é dela, o Argus é um pedaço (dono 07/12 04:45)
+    sys.path.insert(0, casa.memoria()); import conversa
+    if CX: conversa.PASTA = os.path.join(CX, 'memoria')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
+    return conversa
 
 
 # O CORPO DIZ QUEM É (dono 10/12 08:51, "um Argus só" parte 1): o Argus vive em dois lugares (o PC e a nuvem) e ninguém sabia qual tinha
@@ -304,7 +304,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         tl, tx = (tela() if tela else None) or (None, [])
         rp['tela'], rp['textos'] = tl, tx
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
-        # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
+        # nuvem cada um custava o Claude): a resposta pronta da memória (licoes.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
         if ap:   # antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto)
             except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])

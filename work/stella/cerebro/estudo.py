@@ -14,7 +14,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   · A LIÇÃO SÓ ENTRA SE A PROVA DA ÁREA NÃO PIORAR (quem faz o item devolve 'feito' só depois do exame; 'caiu' = volta mais difícil).
 # O plano do dono (a semana do Claude Code) estuda pelas SESSÕES DO PC (central/trabalho.py: o plano primeiro, depois os créditos) — não por aqui.
 import os, re, json, time, datetime, zlib
-sys.path.insert(0, casa.cerebro()); import cotas
+sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas   # a escada e as cotas · a memória (guarda, lições)
 SOBE = {'repetitivo': 'medio', 'medio': 'dificil', 'dificil': 'dificil'}   # caiu no exame: na próxima vez, mais cabeça
 DIFICULDADES = tuple(SOBE)
 TENTATIVAS = 3
@@ -56,8 +56,8 @@ def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de='', assunto=
 
 def assuntos():
     """os nomes de assunto que a Stella tem (as fichas, a fila do estudo e as lições)"""
-    import aprende
-    return sorted({x['assunto'] for x in aprende.fichas() + le() + aprende._le('licoes.jsonl') if isinstance(x, dict) and x.get('assunto')})
+    import licoes
+    return sorted({x['assunto'] for x in licoes.fichas() + le() + licoes._le('licoes.jsonl') if isinstance(x, dict) and x.get('assunto')})
 
 
 def mudou(assunto, nota=''):
@@ -65,8 +65,8 @@ def mudou(assunto, nota=''):
     provador virtual): as lições DELE que a Stella estudou saem de uso — 'aposentada', guardadas como a 'aprimorada' (o bruto fica) —
     e os itens dele voltam à fila levando a nota do que mudou. Só esse assunto: o resto da memória não é tocado. A lição que o DONO
     ensinou não cai sozinha (ele manda): volta na lista 'do_dono' para ele decidir. → {'aposentadas', 'do_dono', 'voltam'}"""
-    import aprende
-    a = _normal(assunto); L = aprende._le('licoes.jsonl'); fila = le(); sai, dono, voltam = [], [], []
+    import licoes
+    a = _normal(assunto); L = licoes._le('licoes.jsonl'); fila = le(); sai, dono, voltam = [], [], []
     if not a: return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
     for l in L:
         if _normal(l.get('assunto')) != a or l.get('estado') not in ('aprovada', 'provada', 'pendente'): continue
@@ -77,7 +77,7 @@ def mudou(assunto, nota=''):
         if _normal(x.get('assunto')) != a: continue
         if nota: x['mudou'] = nota[:200]
         if x['estado'] in ('feito', 'dono'): x['estado'], x['tentativas'], x['onde_parou'] = 'fila', 0, None; voltam.append(x)
-    if sai: aprende._grava('licoes.jsonl', L)
+    if sai: licoes._grava('licoes.jsonl', L)
     if voltam or (nota and any(_normal(x.get('assunto')) == a for x in fila)): grava(fila)
     return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
 
@@ -161,7 +161,7 @@ def estuda(fazer, agora=None, tudo=False, dono_chamou=lambda: False, rodadas=100
 
 
 # ---- P1 · A LISTA DO QUE ELA NÃO SABE nasce SOZINHA das conversas (dono 08/12: "para não ter essas interações burrinhas como no print do
-# Argus" — "Não possuo dados sobre sua mãe… abra a tela correspondente", duas vezes). Três sinais, do diário de casos (aprende.py):
+# Argus" — "Não possuo dados sobre sua mãe… abra a tela correspondente", duas vezes). Três sinais, do diário de casos (licoes.py):
 #   · o dono disse que foi RUIM ("você não entendeu", "errado"…) ............................... difícil · prioridade 1
 #   · ela respondeu A MESMA COISA duas vezes seguidas (o dono repetiu porque não foi entendido) .. difícil · prioridade 1
 #   · ela disse que NÃO SABE / não tem os dados ..................................................... médio · prioridade 2
@@ -174,8 +174,8 @@ NAO_SEI = ('não sei', 'nao sei', 'não possuo', 'nao possuo', 'não tenho dados
 
 def lista(fila, casos=None):
     """põe na fila o que os casos mostram que ela não sabe; volta quantos itens novos entraram."""
-    import aprende
-    C = casos if casos is not None else aprende._le('casos.jsonl')
+    import licoes
+    C = casos if casos is not None else licoes._le('casos.jsonl')
     ja = {x.get('de') for x in fila}; novos = 0
     def entra(c, sinal, pergunta, dif, pri, busca=''):
         nonlocal novos
@@ -234,7 +234,7 @@ def fontes(item, n=6):
         for r in S + (indice.busca(q, n - len(S), onde='historia') or []): out.append('[%s:%s] %s' % (r['arq'], r['linha'], r['texto'][:indice.TAM]))
     except Exception: pass
     try:
-        import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'], conta=False)   # o estudo lendo as fontes não é uso
+        import licoes; t = licoes.para_o_cerebro(item['area'], item['pergunta'], conta=False)   # o estudo lendo as fontes não é uso
         if t: out.append(t[:1200])
     except Exception: pass
     return out
@@ -252,7 +252,7 @@ def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 
 def faz(item, pensa=None, exame=None, fontes_=None):
     """estuda UM item. Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
-    import escada, aprende
+    import escada, licoes
     F = (fontes_ or fontes)(item)
     if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
     pergunta = item['pergunta'] + (' (ATENÇÃO — isto MUDOU, o que valia antes não vale mais: %s)' % item['mudou'] if item.get('mudou') else '')
@@ -282,7 +282,7 @@ def faz(item, pensa=None, exame=None, fontes_=None):
             'item': item['id'], 'assunto': item.get('assunto', ''), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
     # (c) A LIÇÃO NOVA APRIMORA A VELHA (dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): a parecida da MESMA
     # área é juntada — fica o que a velha tinha de certo + o novo; sai só o que a fonte prova errado. A do DONO manda: nunca é trocada.
-    L = aprende._le('licoes.jsonl')
+    L = licoes._le('licoes.jsonl')
     velha = parecida(L, item['area'], licao)
     if velha and velha.get('de') == 'dono':
         return {'estado': 'dono', 'onde_parou': 'parece com uma lição do dono ("%s") — ela manda; o dono decide' % velha['texto'][:80], 'gasto_usd': gasto}
@@ -295,17 +295,17 @@ def faz(item, pensa=None, exame=None, fontes_=None):
     areas = [item['area']] + toca
     antes_n = {a: ex(a) for a in areas}
     if all(v is None for v in antes_n.values()):        # nenhuma área tocada tem prova: fica pendente para o dono olhar de manhã
-        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova', 'gasto_usd': gasto}
+        licoes._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova', 'gasto_usd': gasto}
     nova['estado'] = 'provada'
     if velha: velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
-    aprende._grava('licoes.jsonl', L + [nova])
+    licoes._grava('licoes.jsonl', L + [nova])
     depois_n = {a: ex(a) for a in areas if antes_n[a] is not None}
     piorou = [a for a, d in depois_n.items() if d is None or d < antes_n[a]]
     if piorou:                                           # piorou a prova de ALGUMA área que ela toca: a lição sai e a velha volta
-        L2 = [l for l in aprende._le('licoes.jsonl') if l.get('item') != item['id'] or l.get('texto') != nova['texto']]
+        L2 = [l for l in licoes._le('licoes.jsonl') if l.get('item') != item['id'] or l.get('texto') != nova['texto']]
         for l in L2:
             if velha and l.get('texto') == velha['texto'] and l.get('estado') == 'aprimorada': l['estado'] = l.pop('estado_antes', 'provada')
-        aprende._grava('licoes.jsonl', L2)
+        licoes._grava('licoes.jsonl', L2)
         return {'estado': 'caiu', 'onde_parou': 'a prova piorou em %s' % ', '.join('%s (%s → %s)' % (a, antes_n[a], depois_n[a]) for a in piorou), 'gasto_usd': gasto}
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
 
@@ -317,10 +317,10 @@ JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TU
 
 def parecida(L, area, texto, minimo=0.5):
     """a lição VALENDO da mesma área que fala da mesma coisa (palavras em comum) — a candidata a ser aprimorada."""
-    import aprende
-    q = aprende.palavras(texto)
+    import licoes
+    q = licoes.palavras(texto)
     if not q: return None
-    cands = [(len(q & aprende.palavras(l.get('texto'))) / max(len(q), 1), l) for l in L
+    cands = [(len(q & licoes.palavras(l.get('texto'))) / max(len(q), 1), l) for l in L
              if l.get('robo') == area and l.get('estado') in ('aprovada', 'provada', 'pendente')]
     cands = [c for c in cands if c[0] >= minimo]
     return max(cands, key=lambda c: c[0])[1] if cands else None

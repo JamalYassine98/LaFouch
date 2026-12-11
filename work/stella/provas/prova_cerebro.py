@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # (nenhuma chamada de verdade: nada se gasta).
 import os, sys, json, threading, http.server, socketserver, tempfile, datetime
 CASA = tempfile.mkdtemp(prefix='argus_escada_'); os.environ['HOME'] = os.environ['USERPROFILE'] = CASA   # no Windows o '~' é o USERPROFILE: só o HOME deixava a prova gravar na escada de verdade (08/12)
-sys.path[:0] = [casa.cerebro(), casa.robo('argus', 'motor')]
+sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.robo('argus', 'motor')]
 R = []
 def ok(nome, cond, d=''): R.append((nome, bool(cond), d)); print(('ok    ' if cond else 'FALHA ') + nome + (' · ' + d if d else ''), flush=True)
 FOTO = {'pc': [], 'groq': []}; PERGUNTAS = []; AGENTES = []
@@ -109,7 +109,7 @@ r = pede_stella.olha_foto(JPG, ['1 · Início · borda 1 px mais clara'])
 ok('C2 na próxima olhada a Stella recebe a lição do dono ANTES da pergunta', r['licoes'] == 1 and 'NÃO É DEFEITO: um pixel na borda' in PERGUNTAS[-1], PERGUNTAS[-1][:200])
 pl = caderno.placar('argus')
 ok('C2 o placar mede quantas vezes ela concordou com o dono', pl == {'julgadas': 2, 'concordou': 1, 'pct': 50, 'erros': ['argus-0001']}, str(pl))
-ok('C2 a prova nunca escreve no caderno de verdade', caderno.pagina('argus').startswith(CASA) and not caderno.pagina('argus').startswith(casa.cerebro()))
+ok('C2 a prova nunca escreve no caderno de verdade', caderno.pagina('argus').startswith(CASA) and not caderno.pagina('argus').startswith(casa.memoria()))
 # CONVERSAR com o Argus (dono 15:10): a Stella responde no jeito dele, com a ficha, a tela e a conversa; prazo curto por degrau
 _srv_ant = S.do_POST
 def _conv(self):

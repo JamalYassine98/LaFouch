@@ -1,7 +1,7 @@
 # PROVA · B6 O PLACAR POR HABILIDADE (08/12): a prova grava cada caso; o placar soma por habilidade; a fraca vira exercício (uma vez só).
 import os, sys, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/cerebro'); import guarda, placar, estudo
+sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/memoria']; import guarda, placar, estudo
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))

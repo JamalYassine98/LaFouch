@@ -3,7 +3,7 @@
 # primeiro, e o vigia escreve a ata quando a mesa FECHA.
 import os, sys, tempfile, time
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central']
+sys.path[:0] = [L + '/work/stella', L + '/work/stella/memoria', L + '/work/stella/cerebro', L + '/work/stella/central']
 import ata, guarda
 ok = 0; casos = []
 

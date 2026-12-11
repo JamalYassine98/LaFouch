@@ -2,7 +2,7 @@
 # dono ou a placa ocupados; o período não deixa repetir. Sem rede: tudo de mentira.
 import os, sys, time, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, estudo, guarda, aprende, ciclo
+sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/memoria']; import cotas, estudo, guarda, licoes, ciclo
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
@@ -10,25 +10,25 @@ class NuvemMentira:
     def __init__(s): s.d = {}
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
-guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = tempfile.mkdtemp()
+guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); licoes.PASTA = tempfile.mkdtemp()
 sys.path.insert(0, L + '/work/stella/memoria'); import camadas; camadas.PASTA = tempfile.mkdtemp()   # a camada do dia vai para uma pasta de mentira
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
-aprende._grava('casos.jsonl', [{'id': 'argus-2', 'robo': 'argus', 'pedido': 'Quero lhe apresentar a minha mãe', 'resposta': 'Não possuo dados sobre sua mãe.', 'veredito': 'ruim', 'porque': 'Você não entendeu'}])
+licoes._grava('casos.jsonl', [{'id': 'argus-2', 'robo': 'argus', 'pedido': 'Quero lhe apresentar a minha mãe', 'resposta': 'Não possuo dados sobre sua mãe.', 'veredito': 'ruim', 'porque': 'Você não entendeu'}])
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); DIA = time.mktime((2026, 12, 9, 15, 0, 0, 0, 0, -1))
 FEZ = []; SIM = lambda: ('sim', None, 0)   # o dono liberou a sobra (sem o sim dele a sessão de estudo não roda: é do Claude)
 fazer = lambda it: FEZ.append((it['area'], estudo.uso(it))) or {'estado': 'feito'}
 # POR MOTIVO, NÃO POR TEMPO (dono 10/12 12:20): a lista nasce quando há caso novo; os livros, quando um livro muda
 LV = tempfile.mkdtemp(); ciclo.LIVROS = LV
-c1 = ciclo.conversa_guardada(aprende.PASTA)
-caso('QUEM ATENDEU ANOTA: a conversa foi guardada → a lista do que ela não sabe nasce NA HORA (sem esperar período nenhum)', c1['novos'] >= 1 and len(estudo.le()) >= 1 and estudo.PASTA == aprende.PASTA, c1)
-caso('a mesma conversa não entra duas vezes na fila', ciclo.conversa_guardada(aprende.PASTA)['novos'] == 0)
+c1 = ciclo.conversa_guardada(licoes.PASTA)
+caso('QUEM ATENDEU ANOTA: a conversa foi guardada → a lista do que ela não sabe nasce NA HORA (sem esperar período nenhum)', c1['novos'] >= 1 and len(estudo.le()) >= 1 and estudo.PASTA == licoes.PASTA, c1)
+caso('a mesma conversa não entra duas vezes na fila', ciclo.conversa_guardada(licoes.PASTA)['novos'] == 0)
 m0 = ciclo.motivos(NOITE)
 caso('o corpo nasceu: o Titan deixa a conferência da semana (a semana "virou" para ele)', any(k.startswith('titan-confere-') for k in C.pend), list(C.pend))
 caso('e o resumo de ONTEM é feito porque o dia virou', os.listdir(camadas.PASTA) == ['dia-2026-12-08.md'] or 'dia' in m0, (m0, os.listdir(camadas.PASTA)))
 caso('nada mudou: a batida seguinte não faz nada', ciclo.motivos(NOITE + 3) == {})
 open(os.path.join(LV, '11-gente.md'), 'w', encoding='utf-8').write('# CONVERSAR COM GENTE\n_Ofício: todos — livro._\n\n- Quem reclama quer ser ouvido antes de ser corrigido.  _(fonte: professor)_\n')
 m2 = ciclo.motivos(NOITE + 6)
-caso('um livro novo chegou: é lido NA HORA e a linha vira lição', (m2.get('livros') or {}).get('novas') == 1 and any(l.get('de') == 'livro' for l in aprende._le('licoes.jsonl')), m2)
+caso('um livro novo chegou: é lido NA HORA e a linha vira lição', (m2.get('livros') or {}).get('novas') == 1 and any(l.get('de') == 'livro' for l in licoes._le('licoes.jsonl')), m2)
 caso('o livro não mudou: não lê de novo', 'livros' not in ciclo.motivos(NOITE + 9))
 VIROU = []; q = (('dia', lambda a: time.strftime('%Y-%m-%d', time.localtime(a)), lambda a: VIROU.append(a) or {'ok': 1}),)
 ciclo.motivos(NOITE, quais=q); ciclo.motivos(NOITE + 3600, quais=q); ciclo.motivos(NOITE + 86400, quais=q)

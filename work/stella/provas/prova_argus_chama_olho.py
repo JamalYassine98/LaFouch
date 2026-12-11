@@ -69,7 +69,7 @@ caso('a escuta das sessões acorda com o Argus chamando pelo nome', "(m.get('ses
 # 5 · O CADERNO NÃO DESMENTE (mesa 09/12 09:05: o BASE.md ainda dizia "Ainda NÃO faz: chamar ou acordar sessões" e o Haiku obedecia ao
 # caderno — "ainda não chamo as sessões" — em vez da instrução de chamar)
 import re
-B = open(L + '/work/stella/cerebro/caderno/BASE.md', encoding='utf-8').read().split('## argus', 1)[-1].split('\n## ', 1)[0]
+B = open(L + '/work/stella/memoria/caderno/BASE.md', encoding='utf-8').read().split('## argus', 1)[-1].split('\n## ', 1)[0]
 caso('o caderno do Argus diz que ele chama as sessões e não diz o contrário',
      'CHAMA as sessões' in B and not re.search(r'N[ÃA]O faz:[^\n]*(chamar|acordar) (ou acordar )?sess', B, re.I), B[:300])
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

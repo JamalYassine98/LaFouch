@@ -465,12 +465,12 @@ if S:   # 24 · O ESTUDO SOZINHO (cerebro-final §5, dono 08/12): o plantão de 
     roda24 = r'''
 import sys, os, json, time, tempfile, importlib.util as U
 s = U.spec_from_file_location("plantao_central", %r); PL = U.module_from_spec(s); s.loader.exec_module(PL)
-import casa; sys.path.insert(0, casa.cerebro()); import cotas, estudo, guarda, aprende, ciclo, dono
+import casa; sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas, estudo, guarda, licoes, ciclo, dono
 class NuvemMentira:
     def __init__(s): s.d = {}
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
-guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = tempfile.mkdtemp()
+guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); licoes.PASTA = tempfile.mkdtemp()
 cotas.usar(cotas.CadernoMemoria()); cotas.poe_plano('max', 12, 10)
 ciclo.memoria_do_dia = lambda agora=None: 'a prova não resume o dia'
 PL.E.placa = lambda: None   # a placa de mentira: livre (a de verdade nunca é lida pela prova)

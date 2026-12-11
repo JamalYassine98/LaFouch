@@ -151,7 +151,7 @@ MUDOU = re.compile(r'^\s*(?:argus[\s,:]+)?mudou\s*[:\-–]\s*(.+)$', re.I | re.S
 def _mudou(o_que):
     """'Argus, mudou: o descubra seu formato virou provador virtual' (dono 10/12): todo ASSUNTO estudado cujo nome está inteiro na
     frase cai e volta ao estudo (estudo.mudou) — de todos os robôs, a memória é uma só. Sempre diz o que caiu."""
-    import estudo
+    sys.path.insert(0, casa.cerebro()); import estudo
     q = palavras(o_que); A = [a for a in estudo.assuntos() if palavras(a) and palavras(a) <= q]
     if not A: return 'Não tenho nada estudado com esse nome, senhor. Os assuntos que estudei: %s.' % (', '.join(estudo.assuntos()[:20]) or 'nenhum ainda')
     R = [(a, estudo.mudou(a, o_que)) for a in A]
@@ -533,7 +533,7 @@ def aprende_do_uso(robo, pedido):
     import unicodedata
     cru = ''.join(x for x in unicodedata.normalize('NFD', r.lower()) if unicodedata.category(x) != 'Mn')
     if any(n in cru for n in _NAO_SOUBE): return None
-    import ferramentas, confere
+    sys.path.insert(0, casa.cerebro()); import ferramentas, confere
     if ferramentas.antecipa(pedido): return None   # a resposta depende de uma consulta (muda com o dia, com a tela)
     limpo = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (pedido or '').strip(), flags=re.I).strip(' ?!.') or pedido
     diz = set(confere.palavras(_sem_numero(r)))

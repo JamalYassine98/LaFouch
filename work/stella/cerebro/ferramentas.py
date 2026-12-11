@@ -16,7 +16,7 @@ def _memoria(busca, robo):
 
 
 def _casos(busca, robo):
-    import aprende; return aprende.para_o_cerebro(robo, busca or '')
+    sys.path.insert(0, casa.memoria()); import licoes; return licoes.para_o_cerebro(robo, busca or '')
 
 
 def _mudou_hoje(busca, robo):
@@ -87,7 +87,7 @@ _ANTES = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\bhoje\b
 
 
 def viva(nome, robo='argus'):
-    """A RESPOSTA VIVA da memória (aprende.pronta: "{onde estou}" numa resposta pronta): a consulta com esse nome, feita na hora — o
+    """A RESPOSTA VIVA da memória (licoes.pronta: "{onde estou}" numa resposta pronta): a consulta com esse nome, feita na hora — o
     MESMO lugar das consultas do cérebro (um mecanismo só; aqui entrará o prazo/frete das transportadoras). None = não há essa consulta."""
     k = re.sub(r'[\s_]+', '_', (nome or '').strip().lower())
     if k not in FERRAMENTAS: return None
