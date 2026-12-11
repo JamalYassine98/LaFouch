@@ -723,3 +723,12 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 194 · 13:46 · Contexto: a sessão propôs (1) reler o que ele aprovou da escada antes de tocar nela e (2) começar a colheita hoje pelas sessões do PC, sem esperar a reforma.
 > 1. Isso, releia e depois me de uma proposta.
 > 2. Concordo
+
+195 · 14:03 · Contexto: a sessão trouxe a proposta da escada em quatro partes e perguntou se podia implementar a parte 1 (a porta única).
+> Sim
+
+196 · 14:17 · Contexto: a sessão disse o que fez na parte 1 (o Groq só na conversa; a sessão de estudo só no Claude e só com a sobra liberada) e o começo da colheita.
+> Excelente, é exatamente isso
+
+197 · 14:18 · Contexto: a colheita ia escrever também as frases da Elia.
+> Elia deixa a parte e depois conectamos ela, pq o jeito dela interagir é diferente dos outros.
