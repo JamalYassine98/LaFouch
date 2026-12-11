@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | tirar de vez o motor de pensar do PC (dono 11/12: 'pode remover'; 20:18: 'EU SOLICITEI A REMOÇÃO DO PC na escada') | work/stella/cerebro/escada.py, work/stella/cerebro/placa.py, work/stella/central/plantao.py, work/stella/provas/prova_placa.py, work/stella/provas/prova_cerebro.py, work/obsoletos/motor-do-pc-11-12, work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/stella/memoria/planos/argus.md, work/esbocos/sessoes-potenciadas/ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
