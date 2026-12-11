@@ -388,7 +388,7 @@ def frases(texto):
     return [f for f in re.split(r'(?<=[.!?…])\s+', ' '.join(str(texto or '').split())) if f]
 
 
-def etiquetas(robo, texto):
+def etiquetas(robo, texto, lingua=None):
     """as etiquetas das frases da resposta, na ordem — ou None: se UMA frase não pode ter voz, a resposta fica só no texto
     (meia resposta falada confunde mais do que ajuda)"""
     F = frases(texto)
@@ -396,7 +396,7 @@ def etiquetas(robo, texto):
     # A LÍNGUA É A DA RESPOSTA INTEIRA (dono 10/12 17:24: "ele tenta falar português como se fosse espanhol" — a 3ª frase de uma resposta
     # em espanhol, "Quedo atento por si necesita algo de mí.", foi julgada sozinha e saiu como português): uma frase curta sozinha não
     # tem palavras que cheguem para decidir; a resposta inteira tem. Todas as frases de uma resposta são faladas na mesma língua.
-    L = lingua_da(texto)
+    L = lingua or lingua_da(texto)
     E = [etiqueta(robo, f, L) for f in F]
     return E if all(E) else None
 
@@ -434,7 +434,7 @@ def banco_fala(CX, robo, res, ff, log=print):
     linha (a conversa não espera a voz)."""
     try: r = json.loads(res)
     except (TypeError, ValueError): return None
-    E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX); L = lingua_da(r.get('texto'))   # a língua da resposta inteira
+    E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX); L = r.get('lingua') or lingua_da(r.get('texto'))   # a língua da resposta inteira (a que a conversa decidiu)
     if len(E) != len(F): return None
     falta = [(e, f) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
     if not falta: return None
@@ -586,8 +586,10 @@ def conversa(CX, doc, robo, pensa=None, log=print):
         except Exception as e:
             falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
-    o['lingua'] = lingua_da(o['texto'])   # a língua da resposta: o microfone do app passa a ouvir nela (dono 10/12 19:50)
-    E = etiquetas(robo, o['texto'])
+    # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
+    # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
+    o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)
+    E = etiquetas(robo, o['texto'], o['lingua'])
     if E: o['falas'] = E   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
     return json.dumps(o, ensure_ascii=False)
 

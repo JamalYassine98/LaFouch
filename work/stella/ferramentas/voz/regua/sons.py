@@ -60,6 +60,16 @@ def base(s):
     return "".join(IGUAL.get(c, c) for c in s)
 
 
+def lingua_ouvida(wav):
+    """em que língua a fala SOOU (pt × es), sem ninguém dizer — a 1ª peça do ouvido que entende gente, usada aqui para conferir a fala
+    gerada (medido: 120/120 nos professores, 10/12; 27/27 nas falas do Argus, 11/12 — o espanhol lido como português soa português)."""
+    o = ouvidos(); p = o["asr"]; y, _ = librosa.load(wav, sr=16000)
+    f = p.feature_extractor(y, sampling_rate=16000, return_tensors="pt").input_features
+    with torch.no_grad():
+        lg = p.model(f, decoder_input_ids=torch.tensor([[p.model.config.decoder_start_token_id]])).logits[0, -1]
+    return max(("pt", "es"), key=lambda l: lg[p.tokenizer.convert_tokens_to_ids("<|%s|>" % l)].item())
+
+
 def ouvir(wav, lingua="pt"):
     o = ouvidos()
     y, _ = librosa.load(wav, sr=16000)

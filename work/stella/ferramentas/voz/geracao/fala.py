@@ -85,8 +85,10 @@ def roda(pedido, saida, base='.'):
                 f['ouviu'] = ouviu; f['nota_texto'] = round(max(R.texto_ok(frase, ouviu), R.texto_ok(frase, so_texto)), 2)
                 f['sobra_cortada_s'] = corta_sobra(cam, frase, ts)
                 prosodia.acabamento(cam)   # as pontas, o volume e o pico do perfil
-                f['ok'] = f['nota_texto'] >= R.NOTA_TEXTO
-                if not f['ok']: f['problemas'].append('palavras: ouviu "%s"' % ouviu)
+                f['soou'] = sons.lingua_ouvida(cam)   # a REDE (11/12): pediu-se uma língua e a fala soou na outra → não vai ao ar, grava de novo
+                f['ok'] = f['nota_texto'] >= R.NOTA_TEXTO and f['soou'] == lg
+                if f['nota_texto'] < R.NOTA_TEXTO: f['problemas'].append('palavras: ouviu "%s"' % ouviu)
+                if f['soou'] != lg: f['problemas'].append('língua: pedi %s e soou %s' % (lg, f['soou']))
             except Exception as e: f['problemas'].append('não gravou: %s: %s' % (type(e).__name__, e))
             f['segundos'] = round(time.time() - t, 1); res['falas'].append(f)
             if f['ok']: res['escolhida'] = arq; break
