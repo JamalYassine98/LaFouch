@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 07:58:46",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 82.35,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.36,
+  "cinco_horas": 0.05,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 07:59:47",
+ "minutos": 0.8,
+ "resumo": "Gravado: `/mnt/d/Stella/central/pedidos/tira-falas-9-12.json` (conteúdo conferido por leitura, igual ao pedido).\n\nNão rodei provas nem mexi em git ou código; não há commit porque o arquivo fica na caixa do plantão, fora do repositório. O plantão deve pegar o pedido e tirar as duas falas do banco do Argus.",
+ "voltas": 6,
+ "custo_usd": 0.01071832
 }
