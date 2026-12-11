@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a língua da fala: o motor que escreveu a resposta diz a língua (a lista de palavras fica de reserva) + o ouvido confere que a fala gerada soou na língua pedida | work/stella/robos/argus/motor/pede_stella.py, work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/ferramentas/voz/geracao/fala.py, work/stella/ferramentas/voz/regua/sons.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -328,6 +327,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 11:23 — ESBOCO: a língua da fala vem do motor que escreveu a resposta (reserva: a contagem de palavras) e o ouvido confere a língua da fala gerada; enviado para o dono testar no app
 - 11/12 11:10 — ESBOCO: medida de precaução do ouvido pronta para rodar na placa do PC (as falas geradas do Argus); falta o pedido 'estuda' e ler o resultado
 - 11/12 10:02 — ESBOCO: tirar fala do banco: regra de teste (o PC apaga o .mp3 do robô dele) + ponte_stella.banco_tira + pedido {setor voz, tira} no plantão; falta publicar a regra no teste e o dono permitir a escrita na pasta do PC para o pedido das falas 9 e 12
 - 11/12 09:40 — ESBOCO: esboço do ouvido real: o sotaque do 1º ouvido usado pelo 2º para entender — esperando o dono; nenhum código
@@ -337,7 +337,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 04:43 — ESBOCO: o caminho da escada passa a ir ao registro do PC em toda conversa (uma linha); espera uma mensagem do dono ao Argus para ler por que o Groq é pulado
 - 11/12 04:25 — ESBOCO: o modelo de pensar do PC saiu das conversas, da entrada da sala, dos casos e da opinião sobre a foto (o estudo fica); enviado para o dono testar no app de verdade
 - 11/12 03:53 — ESBOCO: parte 1 da escada nova REVERTIDA a pedido do dono: código e provas iguais ao de antes (diferença vazia; 68 provas iguais à linha de base); o refazer será elaborado com ele
-- 11/12 03:38 — ESBOCO: estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

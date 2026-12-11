@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a língua da fala: o motor que escreveu a resposta diz a língua (a lista de palavras fica de reserva) + o ouvido confere que a fala gerada soou na língua pedida",
- "arquivos": [
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/vigia.py",
-  "work/stella/ferramentas/voz/geracao/fala.py",
-  "work/stella/ferramentas/voz/regua/sons.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796988192.1731522,
+   "r": "a língua da fala vem do motor que escreveu a resposta (reserva: a contagem de palavras) e o ouvido confere a língua da fala gerada; enviado para o dono testar no app"
+  },
   {
    "t": 1796987442.529075,
    "r": "medida de precaução do ouvido pronta para rodar na placa do PC (as falas geradas do Argus); falta o pedido 'estuda' e ler o resultado"
@@ -44,21 +42,17 @@
   {
    "t": 1796961217.5590773,
    "r": "parte 1 da escada nova REVERTIDA a pedido do dono: código e provas iguais ao de antes (diferença vazia; 68 provas iguais à linha de base); o refazer será elaborado com ele"
-  },
-  {
-   "t": 1796960313.2096944,
-   "r": "estudo de 11/12 guardado no cartão da Fênix (só documentos); a parte 1 da escada tem dois erros apontados pelo dono, ainda por corrigir"
   }
  ],
  "leu": 1796988179.734363,
  "bateria": {
-  "C": 693075,
+  "C": 697096,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 8.3,
-  "passos": 421,
+  "N": 8.2,
+  "passos": 424,
   "renascer": true,
-  "em": 1796988180.527165
+  "em": 1796988192.2102153
  }
 }
