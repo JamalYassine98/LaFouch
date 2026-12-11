@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "reversão da parte 1 da escada nova (o código volta ao de antes; pedido do dono)",
+ "arquivos": [
+  "work/stella/cerebro/escada.py",
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1796960313.2096944,
@@ -44,15 +48,15 @@
    "r": "esboço da escada nova escrito (no documento da escada inteligente) — esperando o dono"
   }
  ],
- "leu": 1796960545.3741353,
+ "leu": 1796960654.6464162,
  "bateria": {
-  "C": 468600,
+  "C": 476329,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 13.8,
-  "passos": 178,
+  "N": 13.5,
+  "passos": 191,
   "renascer": true,
-  "em": 1796960313.2243946
+  "em": 1796960666.6682472
  }
 }
