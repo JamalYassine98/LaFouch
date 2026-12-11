@@ -17,10 +17,15 @@ ouvidos pequenos, cada um responde UMA coisa, e sai um resultado só: "o que est
      estou chamando ele? E quando estou citando o nome dele mas falando com outra pessoa?"). NÃO é regra nova: usa a REGRA ÚNICA que já
      existe (central/quem.py chamados — a mesma das sessões e do Argus); o fio da conversa fica com quem conversa (quem.para_quem). Por
      enquanto só pela FORMA DA FRASE; a voz e o tom entram quando a escola os ensinar (matérias B e C). O nome dito sozinho só acorda.
-  3. QUEM FALA · 4. O SENTIMENTO · 5. O SOTAQUE — ainda não aprendeu (matérias C, B e A da escola).
+  3. A ENTONAÇÃO — a medida de melodia da régua (verdade/espelho_fala.melodia: sobe, cai, tamanho). A medida sai; o JULGAMENTO numa
+     pessoa ("é pergunta?", o sentimento) ainda não se aprendeu — matéria B.
+  4. O SOTAQUE — as peças já existem na régua (confere.marcas: o brasileiro neutro; verdade/sotaque.py: o "sh" do rio da Prata; um
+     espelho por língua), feitas para JULGAR a voz gerada; usá-las ao contrário, para ENTENDER a pessoa, ainda não se aprendeu — matéria A.
+  5. QUEM FALA — a semelhança de voz da régua (confere.semelhanca) compara com a voz aprovada do robô; reconhecer uma PESSOA ainda não
+     se aprendeu — matéria C.
 NUNCA GUARDA O ÁUDIO (dono 07/12: "sem gravações"): depois de ouvido, o arquivo é apagado.
 Pedido: {"setor": "voz", "id": "...", "ouve": {"audio": "x.wav"}}   (o áudio na pasta do pedido)
-Sai: resultado.json {estado: "OUVIDO", ouviu: {texto, lingua, lingua_certeza, folga, chamados, so_chamou, quem, sentimento, sotaque, segundos}}."""
+Sai: resultado.json {estado: "OUVIDO", ouviu: {texto, lingua, lingua_certeza, folga, chamados, so_chamou, entonacao, pergunta, quem, sentimento, sotaque, segundos}}."""
 import os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache   # o modelo na RAM (motor quente)
 LINGUAS = {'pt': 'portuguese', 'es': 'spanish'}
@@ -28,19 +33,24 @@ DUVIDA_LINGUA = 1.0   # a folga entre as duas línguas abaixo da qual a resposta
 NAO_APRENDEU = 'ainda não aprendeu'
 
 
-def lingua_e_palavras(wav):
-    """→ {texto, lingua, folga, lingua_certeza}: a língua sai do que SOOU, sem ninguém dizer; depois as palavras, nessa língua.
-    A peça é a do primeiro ouvido (regua/sons.py) — UMA cópia só na memória; aqui ela vai à placa enquanto ouve (uma conversa não espera
-    os 6 s da CPU) e volta para a RAM em seguida."""
-    import torch, librosa, lugares, sons
-    y, _ = librosa.load(wav, sr=16000); p = sons.ouvidos()["asr"]
+def lingua_e_palavras(y):
+    """→ {texto, lingua, folga, lingua_certeza}: a língua sai do que SOOU, sem ninguém dizer; depois as palavras, nessa língua. As duas
+    contas são da régua (sons.lingua_das_feicoes, sons.palavras); aqui só se escolhe ONDE a peça roda: na placa enquanto ouve (uma
+    conversa não espera os 6 s da CPU), de volta à RAM em seguida. UMA cópia só do modelo na memória."""
+    import lugares, sons
+    p = sons.ouvidos()["asr"]
     with cache.modelo('whisper-da-regua', lambda: p.model) as m:
-        dev = next(m.parameters()).device
-        f = p.feature_extractor(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev)
-        lingua, folga = sons.lingua_das_feicoes(m, f)
-        with torch.no_grad(): ids = m.generate(f, language=LINGUAS[lingua], task='transcribe', max_new_tokens=96)
-    return {'texto': p.tokenizer.batch_decode(ids, skip_special_tokens=True)[0].strip(), 'lingua': lingua, 'folga': round(folga, 1),
-            'lingua_certeza': 'certa' if folga >= DUVIDA_LINGUA else 'dúvida'}
+        f = p.feature_extractor(y, sampling_rate=16000, return_tensors='pt').input_features.to(next(m.parameters()).device)
+        lingua, folga = sons.lingua_das_feicoes(m, f); texto = sons.palavras(m, f, lingua)
+    return {'texto': texto, 'lingua': lingua, 'folga': round(folga, 1), 'lingua_certeza': 'certa' if folga >= DUVIDA_LINGUA else 'dúvida'}
+
+
+def entonacao(y):
+    """a MELODIA da fala, pela medida que a régua já tem (verdade/espelho_fala.melodia — a mesma que julga a pergunta da voz gerada):
+    quanto sobe no fim, quanto cai, o tamanho da melodia, em semitons. Só a MEDIDA: dizer "é pergunta" numa pessoa ainda não se aprendeu
+    (no espelho dos paraguaios reais a pergunta e a afirmação quase se igualam: sobem 1,6 × 2,0 semitons) — matéria B da escola."""
+    import lugares, espelho_fala
+    return espelho_fala.melodia(y) or 'não deu para medir'
 
 
 def chamou(texto):
@@ -52,9 +62,10 @@ def chamou(texto):
 
 
 def ouve(wav):
-    """a fila dos ouvidos pequenos → o que a pessoa disse, em que língua e quem ela chamou; o resto, honesto: ainda não aprendeu."""
-    t = time.time(); o = lingua_e_palavras(wav); o.update(chamou(o['texto']))
-    o.update({'quem': NAO_APRENDEU, 'sentimento': NAO_APRENDEU, 'sotaque': NAO_APRENDEU, 'segundos': round(time.time() - t, 2)})
+    """a fila dos ouvidos pequenos → o que a pessoa disse, em que língua, quem ela chamou e a melodia; o resto, honesto: ainda não aprendeu."""
+    import librosa
+    t = time.time(); y, _ = librosa.load(wav, sr=16000); o = lingua_e_palavras(y); o.update(chamou(o['texto'])); o['entonacao'] = entonacao(y)
+    o.update({'pergunta': NAO_APRENDEU, 'quem': NAO_APRENDEU, 'sentimento': NAO_APRENDEU, 'sotaque': NAO_APRENDEU, 'segundos': round(time.time() - t, 2)})
     return o
 
 

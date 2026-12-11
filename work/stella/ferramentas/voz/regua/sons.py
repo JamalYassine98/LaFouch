@@ -71,6 +71,13 @@ def lingua_das_feicoes(modelo, feicoes):
     return max(nota, key=nota.get), abs(nota["pt"] - nota["es"])
 
 
+def palavras(modelo, feicoes, lingua):
+    """as PALAVRAS da fala, na língua dada, no lugar onde o modelo está — o ouvir rápido, sem o tempo de cada palavra (quem julga a voz
+    gerada precisa do tempo e dos sons: ouvir(), abaixo; quem entende gente só precisa do texto)."""
+    with torch.no_grad(): ids = modelo.generate(feicoes, language={"pt": "portuguese", "es": "spanish"}[lingua], task="transcribe", max_new_tokens=96)
+    return ouvidos()["asr"].tokenizer.batch_decode(ids, skip_special_tokens=True)[0].strip()
+
+
 def lingua_ouvida(wav):
     """em que língua a fala gerada SOOU, para o estúdio conferir (medido: 120/120 nos professores, 10/12; 27/27 nas falas do Argus,
     11/12 — o espanhol lido como português soa português)."""
