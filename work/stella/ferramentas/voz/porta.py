@@ -36,6 +36,8 @@ def roda(pedido, saida):
         import troca; return troca.roda(p, saida, base)
     if p.get('desenho'):   # voz nova por descrição (dono 03/12 16:42): Qwen3-TTS VoiceDesign, no venv dele (desenho.py)
         import desenho; return desenho.roda(p, saida, base)
+    if p.get('ouve'):   # O SEGUNDO OUVIDO, o que entende gente (dono 11/12): o que a pessoa disse, em que língua e para quem (ouvido/entende.py)
+        import entende; return entende.roda(p, saida, base)
     if p.get('fala'):   # O ESTÚDIO (dono 10/12 14:11): gera no jeito da voz nova do robô, corta a sobra, a régua confere as palavras → UMA fala (fala.py)
         import fala; return fala.roda(p, saida, base)
     if p.get('chatterbox'):   # fala pelo Chatterbox multilíngue no jeito de um modelo (dono 06/12 15:00; chatterbox_fala.py)
