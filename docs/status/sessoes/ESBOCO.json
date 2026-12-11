@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o SEGUNDO OUVIDO como ferramenta da Stella (ferramentas/voz/ouvido/entende.py), no molde do primeiro — dono 11/12: 'Só faça o segundo ouvido'",
+ "arquivos": [
+  "work/stella/ferramentas/voz/porta.py",
+  "work/stella/ferramentas/voz/lugares.py"
+ ],
  "ultimas": [
   {
    "t": 1796989392.671954,
@@ -44,15 +47,15 @@
    "r": "o modelo de pensar do PC saiu das conversas, da entrada da sala, dos casos e da opinião sobre a foto (o estudo fica); enviado para o dono testar no app de verdade"
   }
  ],
- "leu": 1796989752.165125,
+ "leu": 1796990098.4435432,
  "bateria": {
-  "C": 711569,
+  "C": 742681,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 8.0,
-  "passos": 457,
+  "N": 7.6,
+  "passos": 487,
   "renascer": true,
-  "em": 1796989392.7114894
+  "em": 1796990099.0395463
  }
 }

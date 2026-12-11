@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o SEGUNDO OUVIDO como ferramenta da Stella (ferramentas/voz/ouvido/entende.py), no molde do primeiro — dono 11/12: 'Só faça o segundo ouvido' | work/stella/ferramentas/voz/porta.py, work/stella/ferramentas/voz/lugares.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
