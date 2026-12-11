@@ -465,6 +465,24 @@ def _grava_fala(CX, robo, et, frase, ff, log, lingua):
         _GRAVANDO.discard(et)
 
 
+def banco_tira(CX, robo, ets, log=print):
+    """TIRAR FALAS ERRADAS DO BANCO (dono 11/12: "remova as falas 9 e 12, elas são lixo… ver para excluir frases erradas"): apaga o som de
+    cada etiqueta na nuvem (stellaVozes/<robô>/<etiqueta>.mp3, com o crachá do robô no PC) e a linha dela no registro. Antes, a cópia de
+    segurança do registro (banco-falas.antes-<hora>.json). O som que já não existe na nuvem conta como tirado. A frase volta a ser
+    gerada sozinha se o robô precisar dela de novo. → {'estado', 'tiradas': [frases], 'falhou': [motivos]}"""
+    arq = os.path.join(CX, 'voz', 'banco-falas.json'); B = banco_le(CX); tiradas, falhou = [], []
+    shutil.copyfile(arq, arq[:-5] + '.antes-%s.json' % time.strftime('%Y%m%d-%H%M%S'))
+    for et in ets:
+        if et not in B: falhou.append('%s: não está no registro' % et[:8]); continue
+        try: _http('DELETE', 'https://firebasestorage.googleapis.com/v0/b/%s/o/%s' % (BALDE, urllib.parse.quote('stellaVozes/%s/%s.mp3' % (robo, et), safe='')), tok=cracha(robo))
+        except urllib.error.HTTPError as e:
+            if e.code != 404: falhou.append('%s: a nuvem respondeu %d' % (et[:8], e.code)); continue
+        tiradas.append(B.pop(et).get('frase'))
+    json.dump(B, open(arq + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(arq + '.tmp', arq)
+    for f in tiradas: log('banco de falas: tirei "%s"' % str(f)[:60])
+    return {'estado': 'FALAS TIRADAS' if tiradas and not falhou else 'não tirou tudo' if tiradas else 'não tirou', 'tiradas': tiradas, 'falhou': falhou}
+
+
 def acabamento(ff, ent, sai):
     """o acabamento da ferramenta (geracao/prosodia.py) só com o ffmpeg: −19 LUFS e pico 0,5, sem o 'auto level' do limitador"""
     g = 0.0

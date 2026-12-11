@@ -125,6 +125,12 @@ const CASOS = [
   ['st', 'argus no PC', 'o Argus apaga a foto', false, 'stellaArgus/app/2-agora.jpg', (c) => deleteObject(ref(c.storage(), 'stellaArgus/app/2-agora.jpg'))],
   ['st', 'sem login', 'sem login grava foto no relatório de outro', false, null, (c) => uploadBytes(ref(c.storage(), 'relatorios/x/x_123456_1.jpg'), jpg(5), { contentType: 'image/jpeg' })],
   // VOZES (Fila 124): o áudio do voz_gera — só o crachá daquele robô no PC grava; só o dono ouve
+  ['st', 'semp no PC', 'o Semp do PC tira uma fala dele do banco (11/12)', true, 'stellaVozes/semp/p123.mp3', (c) => deleteObject(ref(c.storage(), 'stellaVozes/semp/p123.mp3'))],
+  ['st', 'semp no PC', 'o Semp apaga uma fala do Argus', false, 'stellaVozes/argus/p123.mp3', (c) => deleteObject(ref(c.storage(), 'stellaVozes/argus/p123.mp3'))],
+  ['st', 'argus na nuvem', 'o Argus da nuvem apaga uma fala (só o PC)', false, 'stellaVozes/argus/p123.mp3', (c) => deleteObject(ref(c.storage(), 'stellaVozes/argus/p123.mp3'))],
+  ['st', 'argus vencido', 'crachá vencido apaga uma fala', false, 'stellaVozes/argus/p123.mp3', (c) => deleteObject(ref(c.storage(), 'stellaVozes/argus/p123.mp3'))],
+  ['st', 'cliente', 'cliente apaga uma fala', false, 'stellaVozes/argus/p123.mp3', (c) => deleteObject(ref(c.storage(), 'stellaVozes/argus/p123.mp3'))],
+  ['st', 'dono do teste', 'o dono apaga uma fala pelo app (quem tira é o PC)', false, 'stellaVozes/argus/p123.mp3', (c) => deleteObject(ref(c.storage(), 'stellaVozes/argus/p123.mp3'))],
   ['st', 'semp no PC', 'o Semp do PC grava a voz dele', true, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/semp/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
   ['st', 'semp no PC', 'o Semp grava na pasta do Argus', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],
   ['st', 'argus na nuvem', 'o Argus da nuvem grava voz (só o PC)', false, null, (c) => uploadBytes(ref(c.storage(), 'stellaVozes/argus/p123.mp3'), jpg(300), { contentType: 'audio/mpeg' })],

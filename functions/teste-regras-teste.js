@@ -28,10 +28,13 @@ ok((stSala.match(/allow /g) || []).length === 2 && /allow create:/.test(stSala) 
   && /firestore\.get\(/.test(stSala) && /token\.get\('sala', ''\) == c/.test(stSala) && /400 \* 1024/.test(stSala) && /image\/jpeg/.test(stSala), 'fotos da sala: só o aparelho dono da sala grava (até 400 KB, JPEG), só a sessão da marca lê; ninguém apaga nem lista outra sala');
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stArg) && /token\.get\('robo', ''\) == 'argus'/.test(stArg)
   && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stArg) && /400 \* 1024/.test(stArg) && /image\/jpeg/.test(stArg)
-  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 9, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + câmera 2 + Argus 2 + vozes 2)');
+  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 10, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + câmera 2 + Argus 2 + vozes 3)');
 const stVoz = st.slice(st.indexOf('match /stellaVozes/'));
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stVoz) && /token\.get\('robo', ''\) == robo/.test(stVoz)
   && /token\.get\('onde', ''\) == 'pc'/.test(stVoz) && /2 \* 1024 \* 1024/.test(stVoz) && /audio\/mpeg/.test(stVoz), 'áudio das vozes: só o crachá daquele robô no PC grava (até 2 MB, MP3), só o dono do teste ouve');
+const stDel = stVoz.slice(stVoz.indexOf('allow delete:'));
+ok(stVoz.indexOf('allow delete:') > 0 && /token\.get\('robo', ''\) == robo/.test(stDel) && /token\.get\('onde', ''\) == 'pc'/.test(stDel) && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stDel) && /\[\.\]mp3\$/.test(stDel),
+  'tirar uma fala do banco (11/12): só o crachá daquele robô no PC, ainda válido, apaga — e só um .mp3 da pasta dele');
 const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
 ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
 const sal = teste.slice(teste.indexOf('match /salas/'), teste.indexOf('// TESTE (05/12/2026): MESA'));

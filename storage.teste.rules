@@ -58,6 +58,13 @@ service firebase.storage {
         && request.resource != null
         && request.resource.size < 2 * 1024 * 1024
         && request.resource.contentType == 'audio/mpeg';
+      // TIRAR UMA FALA ERRADA DO BANCO (dono 11/12: "remova as falas 9 e 12, elas são lixo… ver para excluir frases erradas"): só o
+      // crachá DAQUELE robô no PC apaga, e só um .mp3 da pasta dele — o mesmo que pode gravar
+      allow delete: if request.auth != null && request.auth.token.get('robo', '') == robo
+        && robo in ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
+        && request.auth.token.get('onde', '') == 'pc'
+        && request.auth.token.get('ate', 0) > request.time.toMillis()
+        && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$');
     }
   }
 }

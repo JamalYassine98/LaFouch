@@ -377,6 +377,8 @@ def faz(arq):
     try:
         atualiza_argus()
         entra({'app': 'conferindo o app', 'site': 'conferindo o site'}.get(setor, setor))
+        if setor == 'voz' and p.get('tira'):   # tirar falas erradas do banco (dono 11/12): {"setor": "voz", "tira": {"robo": …, "etiquetas": […]}}
+            import ponte_stella; res.update(ponte_stella.banco_tira(CX, p['tira']['robo'], p['tira']['etiquetas'], lambda t: print(t, flush=True))); raise StopIteration
         if setor == 'voz':
             res.update(faz_voz(p, pid, saida)); raise StopIteration
         if setor == 'gesto':
