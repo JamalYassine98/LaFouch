@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 09:00:17",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.18,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.38,
+  "cinco_horas": 0.1,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 09:01:18",
+ "minutos": 0.8,
+ "resumo": "Gravei os dois pedidos de prova do segundo ouvido (`ouve-prova-1` com o Argus acordado e `ouve-prova-2` sem ninguém acordado) em `/mnt/d/Stella/central`, com as falas copiadas para `voz/<id>/frase.wav`. Não rodei mais nada.",
+ "voltas": 4,
+ "custo_usd": 0.00959775
 }
