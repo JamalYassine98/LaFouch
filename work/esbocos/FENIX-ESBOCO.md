@@ -3,9 +3,11 @@
 ## ANTES DE TUDO — as palavras do dono valem mais que este cartão (acrescentado pela sessão anterior em 10/12 23:05, a pedido do dono)
 Este cartão e o `work/esbocos/escada-inteligente/ESBOCO.md` são o RESUMO da sessão anterior, nas palavras dela — e o dono avisou que a
 leitura feita a partir deles saiu errada. A fonte é `work/esbocos/PROPOSTAS-DO-DONO-07-a-10-12.md`: as falas dele, copiadas como ele
-escreveu, com a hora. Leia LÁ antes de mexer ou corrigir: a escada nova inteira = das 20:11 às 21:18 (linhas ~1214–1372; atenção às
-correções dele das 20:14, 20:19, 20:24, 20:46, 20:56, 21:01, 21:08, 21:11 e 21:16 — cada uma desfaz algo dito antes); os dois ouvidos =
-19:54 às 20:00. Onde o meu texto e as palavras dele não baterem, valem as palavras dele; na dúvida, pergunte a ele citando a fala.
+escreveu, com a hora e o número da fala — COMPLETO desde 11/12 00:40. Leia LÁ antes de mexer ou corrigir: A ESCADA NOVA = falas 603 a 682
+(20:11–21:18), e ali o "Contexto" de cada fala traz o que a sessão tinha dito antes — dá para ver o que ele estava corrigindo (atenção às
+falas 609, 622, 626, 650, 658, 662, 670, 676 e 680: cada uma desfaz algo dito antes; a 680 e a 682 são a forma final); OS DOIS OUVIDOS =
+falas 591 a 601; A VOZ = falas 421 a 526 (a escola, o ElevenLabs, a voz nova do Argus, o banco de falas, o português) e 541 a 589.
+Onde o meu texto e as palavras dele não baterem, valem as palavras dele; na dúvida, pergunte a ele citando a fala.
 
 
 ## Quem você é
