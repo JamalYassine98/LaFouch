@@ -1041,3 +1041,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 281 · 19:52 · Contexto: a sessão contou o que entrou do novo Argus e o que NÃO fez (o caminho único dos olhos-ferramenta, IDEIAS no casa.py, a Fênix sozinha, a nota e o custo dos olhos parados, os suspeitos de imprestável).
 > Te dou sim e total autorização, so volte se precisar de alguma coisa, caso contrário termine.
+
+282 · 20:02 · Contexto: o dono testou no app (foto da conversa com o Argus, 20:00–20:02): "Entra na minha tela" → o Argus: "eu não entro na sua tela. Vejo só a tela do meu aparelho"; "Entra na aba ajustes" → "Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião)".
+> Temos problemas: o Argus não consegue ver minha tela do jeito que você faz, sinto que você não fez nada do solicitado
