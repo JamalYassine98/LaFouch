@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono (ajuste da escada inteligente de 08/12)
-work/esbocos/escada-inteligente/ESBOCO.md, seção 'A ESCADA NOVA (10/12)'
+IMPLEMENTAR — APROVADO pelo dono 10/12 21:18 (por dentro; em 3 partes: soma sem o PC e escolhendo antes · piso e teto por robô · cota do Haiku do dia)
+work/esbocos/escada-inteligente/ESBOCO.md (as 3 seções de 10/12)
