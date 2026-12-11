@@ -1,0 +1,89 @@
+{"arq": "titan-es-2.jsonl", "linha": 0, "assunto": "vuelve del almuerzo", "categoria": "cumprimento", "de": "todos", "situacao": "voltar-do-almoco", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 1, "assunto": "vuelve de vacaciones", "categoria": "cumprimento", "de": "todos", "situacao": "voltar-de-ferias", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 2, "assunto": "víspera de feriado", "categoria": "datas", "de": "todos", "situacao": "vespera-de-feriado", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 3, "assunto": "día de lluvia", "categoria": "dia a dia", "de": "todos", "situacao": "dia-de-chuva", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 4, "assunto": "cumpleaños del dueño", "categoria": "datas", "de": "todos", "situacao": "aniversario-do-dono", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 5, "assunto": "Navidad", "categoria": "datas", "de": "todos", "situacao": "natal", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 6, "assunto": "Año Nuevo", "categoria": "datas", "de": "todos", "situacao": "ano-novo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 7, "assunto": "con permiso", "categoria": "dia a dia", "de": "todos", "situacao": "com-licenca", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 8, "assunto": "salud tras un estornudo", "categoria": "dia a dia", "de": "todos", "situacao": "espirro", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 9, "assunto": "pésame", "categoria": "momentos delicados", "de": "todos", "situacao": "perda-de-alguem", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 10, "assunto": "se va a comer", "categoria": "cumprimento", "de": "todos", "situacao": "vai-almocar", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 11, "assunto": "desear buena suerte", "categoria": "dia a dia", "de": "todos", "situacao": "pedir-boa-sorte", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 12, "assunto": "día de mucho calor", "categoria": "dia a dia", "de": "todos", "situacao": "dia-de-calor", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 13, "assunto": "viernes por la tarde", "categoria": "cumprimento", "de": "todos", "situacao": "sexta-feira", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 14, "assunto": "pedir paciencia", "categoria": "jeito de responder", "de": "todos", "situacao": "pedir-paciencia", "fato": false, "duvida": true, "porque": "entre jeito de responder e sentimento: pede calma ao robô porque está com dificuldade"}
+{"arq": "titan-es-2.jsonl", "linha": 15, "assunto": "interrumpir al robot", "categoria": "ordem geral", "de": "todos", "situacao": "interromper-o-robo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 16, "assunto": "retomar después de una interrupción", "categoria": "ordem geral", "de": "todos", "situacao": "foi-interrompido-por-alguem", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 17, "assunto": "pedir que hable más bajo", "categoria": "nao entendi", "de": "todos", "situacao": "falar-mais-baixo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 18, "assunto": "pedir que hable más alto", "categoria": "nao entendi", "de": "todos", "situacao": "falar-mais-alto", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 19, "assunto": "corregir lo que dijo", "categoria": "nao entendi", "de": "todos", "situacao": "corrigir-o-que-disse", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 20, "assunto": "se equivocó de palabra", "categoria": "nao entendi", "de": "todos", "situacao": "errou-a-palavra", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 21, "assunto": "preguntar si lo escuchó", "categoria": "nao entendi", "de": "todos", "situacao": "perguntar-se-ouviu", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 22, "assunto": "pedir respuesta corta", "categoria": "jeito de responder", "de": "todos", "situacao": "resposta-curta", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 23, "assunto": "pedir que explique con calma", "categoria": "jeito de responder", "de": "todos", "situacao": "explicar-com-calma", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 24, "assunto": "pedir que lo recuerde después", "categoria": "ordem geral", "de": "todos", "situacao": "lembrar-depois", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 25, "assunto": "pregunta qué opina de algo vago", "categoria": "jeito de responder", "de": "todos", "situacao": "pedir-opiniao-do-robo", "fato": false, "duvida": true, "porque": "entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre \"opinar\""}
+{"arq": "titan-es-2.jsonl", "linha": 26, "assunto": "piensa en voz alta", "categoria": "ordem geral", "de": "todos", "situacao": "pensar-em-voz-alta", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 27, "assunto": "pide que lo deje terminar", "categoria": "ordem geral", "de": "todos", "situacao": "nao-interromper", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 28, "assunto": "pedir que lo explique de otra forma", "categoria": "nao entendi", "de": "todos", "situacao": "explicar-de-outro-jeito", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 29, "assunto": "pregunta si duerme", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-dorme", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 30, "assunto": "si le gusta su nombre", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-gosta-do-nome", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 31, "assunto": "si tiene amigos", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-tem-amigos", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 32, "assunto": "si se cansa de los números", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-se-cansa", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 33, "assunto": "qué le gusta", "categoria": "sobre o robo", "de": "todos", "situacao": "do-que-o-robo-gosta", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 34, "assunto": "si tiene miedo de algo", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-tem-medo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 35, "assunto": "si sueña", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-sonha", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 36, "assunto": "si se lleva bien con Semp", "categoria": "sobre o robo", "de": "todos", "situacao": "trabalho-com-os-colegas", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 37, "assunto": "por qué es tan serio", "categoria": "sobre o robo", "de": "todos", "situacao": "por-que-o-robo-e-serio", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 38, "assunto": "si alguna vez se equivoca", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-pode-errar", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 39, "assunto": "si le gusta el lujo", "categoria": "sobre o robo", "de": "todos", "situacao": "do-que-o-robo-gosta", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 40, "assunto": "si se aburre", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-se-entedia", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 41, "assunto": "le pide que se relaje", "categoria": "ordem geral", "de": "todos", "situacao": "pedir-para-relaxar", "fato": false, "duvida": true, "porque": "entre ordem geral e jeito de responder: \"relaxa\" pede outro tom; nenhuma ficou melhor"}
+{"arq": "titan-es-2.jsonl", "linha": 42, "assunto": "le pregunta su edad", "categoria": "sobre o robo", "de": "todos", "situacao": "idade-do-robo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 43, "assunto": "le pregunta si lo extrañó", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-sente-saudade", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 44, "assunto": "el dueño está distraído", "categoria": "sentimento", "de": "todos", "situacao": "esta-distraido", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 45, "assunto": "el dueño está conmovido", "categoria": "sentimento", "de": "todos", "situacao": "esta-emocionado", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 46, "assunto": "el dueño está nostálgico", "categoria": "sentimento", "de": "todos", "situacao": "esta-nostalgico", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 47, "assunto": "el dueño está orgulloso", "categoria": "sentimento", "de": "todos", "situacao": "orgulho-da-loja", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 48, "assunto": "el dueño está ansioso por una decisión", "categoria": "sentimento", "de": "todos", "situacao": "esta-ansioso", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 49, "assunto": "frustrado con la tecnología", "categoria": "sentimento", "de": "todos", "situacao": "frustrado-com-tecnologia", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 50, "assunto": "el dueño tiene dolor de cabeza", "categoria": "sentimento", "de": "todos", "situacao": "dor-de-cabeca", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 51, "assunto": "el dueño tiene hambre", "categoria": "sentimento", "de": "todos", "situacao": "esta-com-fome", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 52, "assunto": "el dueño está enfermo", "categoria": "momentos delicados", "de": "todos", "situacao": "nao-esta-bem-de-saude", "fato": false, "duvida": true, "porque": "entre momentos delicados e sentimento: gripe é leve; doença pede cuidado"}
+{"arq": "titan-es-2.jsonl", "linha": 53, "assunto": "el dueño bromea de buen humor", "categoria": "sentimento", "de": "todos", "situacao": "esta-feliz", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 54, "assunto": "el dueño está aburrido", "categoria": "sentimento", "de": "todos", "situacao": "esta-entediado", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 55, "assunto": "el dueño está indeciso", "categoria": "sentimento", "de": "todos", "situacao": "esta-indeciso", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 56, "assunto": "el dueño duda de sí mismo", "categoria": "sentimento", "de": "todos", "situacao": "inseguro-consigo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 57, "assunto": "el dueño durmió mal", "categoria": "sentimento", "de": "todos", "situacao": "nao-consegue-dormir", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 58, "assunto": "agradece al equipo", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "elogiar-a-equipe", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 59, "assunto": "elogia su prudencia", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "elogiar-o-robo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 60, "assunto": "elogia su claridad", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "elogiar-o-robo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 61, "assunto": "se queja de que es lento", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "reclamar-que-e-lento", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 62, "assunto": "se queja de que es demasiado cauto", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "robo-cuidadoso-demais", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 63, "assunto": "dice que habla demasiado", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "reclamar-que-falou-demais", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 64, "assunto": "le reprocha no haber avisado", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "reclamar-que-nao-avisou", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 65, "assunto": "pide explicar qué es el margen", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "explicar-termo-de-financas", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 66, "assunto": "pide explicar cómo funciona el cambio", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "explicar-termo-de-financas", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 67, "assunto": "cómo se piensa un precio de lujo", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "preco-de-luxo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 68, "assunto": "por qué no rebajar seguido", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "por-que-nao-fazer-liquidacao", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 69, "assunto": "ordenar las prioridades de gasto", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "prioridade-de-gastos", "fato": true, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 70, "assunto": "separar el dinero personal del negocio", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "separar-dinheiro-pessoal", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 71, "assunto": "negociar con un proveedor", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "negociar-com-fornecedor", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 72, "assunto": "un proveedor sube el precio", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "fornecedor-cobrando-mais", "fato": true, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 73, "assunto": "tener un fondo de reserva", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "guardar-reserva", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 74, "assunto": "regalar un producto a un cliente especial", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "dar-brinde", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 75, "assunto": "redondear los precios", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "arredondar-um-preco", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 76, "assunto": "precios psicológicos", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "preco-quebrado-e-luxo", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 77, "assunto": "Luna trae una queja de precio", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "queixa-de-preco", "fato": true, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 78, "assunto": "presupuesto para fotos de producto", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "gastar-com-fotos", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 79, "assunto": "ofrecer pago en cuotas", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "parcelar-para-o-cliente", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 80, "assunto": "cobrar a un cliente que debe", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "cobrar-cliente-que-deve", "fato": true, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 81, "assunto": "comisiones de la tarjeta", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "repassar-taxa-do-cartao", "fato": true, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 82, "assunto": "guardar comprobantes", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "guardar-comprovantes", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 83, "assunto": "dudas sobre impuestos", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "preocupacao-com-impostos", "fato": true, "duvida": true, "porque": "entre trabalho e fora do limite: impostos pedem o contador; o Titan só organiza"}
+{"arq": "titan-es-2.jsonl", "linha": 84, "assunto": "precio para mayorista", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "preco-para-atacado", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 85, "assunto": "gasto inesperado", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "gasto-inesperado", "fato": true, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 86, "assunto": "pide que lo frene si se entusiasma", "categoria": "trabalho", "de": "titan", "grupo": "contas e gastos", "situacao": "avisar-quando-gastar-demais", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 87, "assunto": "planear el año que viene", "categoria": "trabalho", "de": "titan", "grupo": "decisoes da loja", "situacao": "planejar-o-ano", "fato": false, "duvida": false}
+{"arq": "titan-es-2.jsonl", "linha": 88, "assunto": "aceptar pago en dólares", "categoria": "trabalho", "de": "titan", "grupo": "precos e descontos", "situacao": "pagar-em-outra-moeda", "fato": true, "duvida": false}

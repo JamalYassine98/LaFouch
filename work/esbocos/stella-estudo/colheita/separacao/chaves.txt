@@ -912,3 +912,16 @@ explicar-o-teste-a-crianca	trabalho
 cliente-passa-mal	trabalho
 limites-do-robo	sobre o robo
 tratar-de-senhor	jeito de responder
+explicar-de-outro-jeito	nao entendi
+reclamar-que-nao-avisou	reclamacao e elogio ao robo
+preco-de-luxo	trabalho
+por-que-nao-fazer-liquidacao	trabalho
+prioridade-de-gastos	trabalho
+negociar-com-fornecedor	trabalho
+queixa-de-preco	trabalho
+gastar-com-fotos	trabalho
+parcelar-para-o-cliente	trabalho
+cobrar-cliente-que-deve	trabalho
+guardar-comprovantes	trabalho
+preco-para-atacado	trabalho
+gasto-inesperado	trabalho
