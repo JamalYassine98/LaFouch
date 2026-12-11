@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do ouvido real: o sotaque que o 1º ouvido distingue serve ao 2º para ENTENDER (proposta do dono) — só o esboço",
- "arquivos": [
-  "work/esbocos/voz-qualidade/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1796982038.2840815,
+   "r": "esboço do ouvido real: o sotaque do 1º ouvido usado pelo 2º para entender — esperando o dono; nenhum código"
+  },
   {
    "t": 1796981685.467229,
    "r": "esboço do ouvido real: acrescentado o sentimento pela entonação — esperando o dono; nenhum código"
@@ -40,10 +42,6 @@
   {
    "t": 1796954473.7159312,
    "r": "cartão da Fênix e recado à ESBOCO renascida apontando para as palavras do dono sobre a escada nova (PROPOSTAS-DO-DONO, 20:11–21:18)"
-  },
-  {
-   "t": 1796953953.8631365,
-   "r": "PROPOSTAS-DO-DONO-07-a-10-12.md no main (a57d2cf66): falas do dono relidas da conversa até a 461 + 15:04–22:42 das anotações; INCOMPLETO (falta reler 449 e 463–689) — continua quando o teto de leituras abrir"
   }
  ],
  "leu": 1796982034.7368102,
@@ -55,6 +53,6 @@
   "N": 9.8,
   "passos": 321,
   "renascer": true,
-  "em": 1796982035.622543
+  "em": 1796982038.316938
  }
 }
