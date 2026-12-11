@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1796958646.8793623,
+   "r": "PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados"
+  },
+  {
    "t": 1796954473.7159312,
    "r": "cartão da Fênix e recado à ESBOCO renascida apontando para as palavras do dono sobre a escada nova (PROPOSTAS-DO-DONO, 20:11–21:18)"
   },
@@ -38,13 +42,9 @@
   {
    "t": 1796944663.5442896,
    "r": "os dois ouvidos: lido e medido no PC (língua 120/120 sem ninguém dizer; placa 0,21 s por frase com 0,58 GB; CPU como a régua usa 6,5 s); escada: conversa com o dono em curso (o voto do PC), nada implementado"
-  },
-  {
-   "t": 1796943171.0786095,
-   "r": "v686 mandada publicar: o microfone ouve na língua da conversa (cérebro manda 'lingua'); a regra do NOME no microfone (05/12) ficou como está — perguntei ao dono"
   }
  ],
- "leu": 1796957318.6340342,
+ "leu": 1796958646.3276122,
  "bateria": {
   "C": 279150,
   "B": 108834,

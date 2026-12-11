@@ -328,6 +328,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 00:10 — ESBOCO: PROPOSTAS-DO-DONO-07-a-10-12.md COMPLETO no main (falas 0–690 relidas, número e hora; a escada nova com o contexto relido); cartão da Fênix e recado à ESBOCO renascida atualizados
 - 10/12 23:01 — ESBOCO: cartão da Fênix e recado à ESBOCO renascida apontando para as palavras do dono sobre a escada nova (PROPOSTAS-DO-DONO, 20:11–21:18)
 - 10/12 22:52 — ESBOCO: PROPOSTAS-DO-DONO-07-a-10-12.md no main (a57d2cf66): falas do dono relidas da conversa até a 461 + 15:04–22:42 das anotações; INCOMPLETO (falta reler 449 e 463–689) — continua quando o teto de leituras abrir
 - 10/12 22:27 — ESBOCO: parte 1 da escada nova CORRIGIDA depois do estudo: saiu o que eu tinha acrescentado e o aquecimento do PC; código +83 −105; as 68 provas sem queda nova; só simulação
@@ -337,7 +338,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 10/12 21:15 — ESBOCO: esboço da escada nova ajustado (o PC sai do pensamento; Claude pelo plano do mês; US$ 1/dia de Haiku) — esperando o 'aprovado' do dono
 - 10/12 21:06 — ESBOCO: esboço da escada nova escrito (no documento da escada inteligente) — esperando o dono
 - 10/12 20:17 — ESBOCO: os dois ouvidos: lido e medido no PC (língua 120/120 sem ninguém dizer; placa 0,21 s por frase com 0,58 GB; CPU como a régua usa 6,5 s); escada: conversa com o dono em curso (o voto do PC), nada implementado
-- 10/12 19:52 — ESBOCO: v686 mandada publicar: o microfone ouve na língua da conversa (cérebro manda 'lingua'); a regra do NOME no microfone (05/12) ficou como está — perguntei ao dono
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
