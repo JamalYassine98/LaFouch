@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o segundo ouvido passa a usar a regra ÚNICA que já existe para 'a quem é a frase' (central/quem.py) — sai a cópia que eu tinha escrito dentro do ouvido",
+ "arquivos": [
+  "work/stella/central/quem.py",
+  "work/stella/ferramentas/voz/ouvido/entende.py"
+ ],
  "ultimas": [
   {
    "t": 1796990119.4758203,
@@ -44,15 +47,15 @@
    "r": "o caminho da escada passa a ir ao registro do PC em toda conversa (uma linha); espera uma mensagem do dono ao Argus para ler por que o Groq é pulado"
   }
  ],
- "leu": 1796990098.4435432,
+ "leu": 1796990730.1526961,
  "bateria": {
-  "C": 751369,
+  "C": 765872,
   "B": 108834,
   "P": 132790,
   "R": 463767,
-  "N": 7.5,
-  "passos": 491,
+  "N": 7.3,
+  "passos": 508,
   "renascer": true,
-  "em": 1796990119.5263522
+  "em": 1796990731.0824997
  }
 }

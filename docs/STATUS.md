@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o segundo ouvido passa a usar a regra ÚNICA que já existe para 'a quem é a frase' (central/quem.py) — sai a cópia que eu tinha escrito dentro do ouvido | work/stella/central/quem.py, work/stella/ferramentas/voz/ouvido/entende.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
