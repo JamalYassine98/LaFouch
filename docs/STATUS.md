@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o novo Argus: bateria nova, cartão/mapa dos planos, nascer leve, lista dos olhos (dono 19:41: pode implementar tudo) | tools/bateria.py, tools/status.py, work/stella/memoria/planos.py, work/stella/memoria/planos/argus.md, work/stella/central/trabalho.py, work/esbocos/FENIX.md, CLAUDE.md, work/stella/provas/prova_bateria.py, work/stella/provas/prova_trabalho.py, work/stella/robos/argus/motor/pede_stella.py, work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/esbocos/sessoes-potenciadas/ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -333,6 +332,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 19:50 — ESBOCO: o novo Argus parte 1: bateria nova (G≥R ou pausa), planos com interpretação/como-fazer/mapa/cartão, nascer pelo cartão (instrucao, FENIX.md, regra 1e), PAPEIS/CHAMADA da casa; só compilado, nenhuma prova rodada; falta o caminho único dos olhos-ferramenta
 - 11/12 19:37 — ESBOCO: estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)
 - 11/12 19:33 — ESBOCO: estudo do Argus de hoje peça por peça guardado no esboço sessoes-potenciadas (só leitura, nada mudou)
 - 11/12 19:16 — ESBOCO: guardei as falas 233–272 (Parte 15: olhos do Argus, Fênix, contas), os planos do Argus e as contas medidas no esboço sessoes-potenciadas; nada implementado
@@ -342,7 +342,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 17:18 — ESBOCO: o circuito da Stella atualizado e enviado ao dono (sessoes-potenciadas/circuito.png, pelo circuito_gera.py): a faixa nova do caminho de uma frase + o que mudou desde 08/12; falas 218–222 guardadas; esboço, esperando o dono
 - 11/12 17:05 — ESBOCO: falas 207–217 do dono guardadas (PROPOSTAS 11/12 parte 14) e 8 planos (o leitor da frase, o spam, as três coisas); nada implementado
 - 11/12 16:42 — ESBOCO: aprovado 16:41 guardado (estrutura da colheita por categoria + a ferramenta que separa em stella-estudo/ESBOCO.md; falas 198–206; lista viva); passo 1 pedido ao olho–PC (esboco-1211-164228, opus): o Claude etiqueta as 2.631 situações; nada visto pronto ainda
-- 11/12 14:09 — ESBOCO: escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

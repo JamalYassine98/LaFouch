@@ -1,21 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Argus: bateria nova, cartão/mapa dos planos, nascer leve, lista dos olhos (dono 19:41: pode implementar tudo)",
- "arquivos": [
-  "tools/bateria.py",
-  "tools/status.py",
-  "work/stella/memoria/planos.py",
-  "work/stella/memoria/planos/argus.md",
-  "work/stella/central/trabalho.py",
-  "work/esbocos/FENIX.md",
-  "CLAUDE.md",
-  "work/stella/provas/prova_bateria.py",
-  "work/stella/provas/prova_trabalho.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797029445.346507,
+   "r": "o novo Argus parte 1: bateria nova (G≥R ou pausa), planos com interpretação/como-fazer/mapa/cartão, nascer pelo cartão (instrucao, FENIX.md, regra 1e), PAPEIS/CHAMADA da casa; só compilado, nenhuma prova rodada; falta o caminho único dos olhos-ferramenta"
+  },
   {
    "t": 1797028652.8542342,
    "r": "estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)"
@@ -51,10 +42,6 @@
   {
    "t": 1797018154.6712153,
    "r": "aprovado 16:41 guardado (estrutura da colheita por categoria + a ferramenta que separa em stella-estudo/ESBOCO.md; falas 198–206; lista viva); passo 1 pedido ao olho–PC (esboco-1211-164228, opus): o Claude etiqueta as 2.631 situações; nada visto pronto ainda"
-  },
-  {
-   "t": 1797008970.2761834,
-   "r": "escada parte 1 feita por dentro: a porta única dos motores (escada.USO; o Groq só na conversa; o estudo sem faixas, só com a sobra liberada); provas rápidas ok (estudo 53/53, ciclo 23/23, escada_doente 19/19, ata 8/8); NÃO visto no PC nem na mesa; a opinião da foto ficou no Groq (decisão do dono)"
   }
  ],
  "leu": 1797028963.8739192,
