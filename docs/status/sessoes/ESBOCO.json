@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "textos: um ouvido só (o original, melhorado) no esboço da voz e nas fichas",
+ "arquivos": [
+  "work/esbocos/voz-qualidade/ESBOCO.md",
+  "work/esbocos/voz-qualidade/fichas/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1796994599.8983116,
@@ -44,15 +47,15 @@
    "r": "esboço do ouvido real: o sotaque do 1º ouvido usado pelo 2º para entender — esperando o dono; nenhum código"
   }
  ],
- "leu": 1796994577.9263124,
+ "leu": 1796994882.4067261,
  "bateria": {
-  "C": 222283,
+  "C": 223962,
   "B": 131652,
   "P": 131652,
   "R": 164565,
-  "N": 18.2,
-  "passos": 73,
+  "N": 17.8,
+  "passos": 77,
   "renascer": true,
-  "em": 1796994599.9093766
+  "em": 1796994883.4554355
  }
 }
