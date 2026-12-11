@@ -8,15 +8,18 @@
 # estúdio). Pergunta: sem ninguém dizer a língua, ela ouve espanhol nas falas boas em espanhol, português nas boas em português — e o
 # quê nas duas erradas de 10/12 (texto em espanhol lido como português: 'La saludo con respeto…' e 'Quedo atento…')? Só lê e mede.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
+# A 4ª MEDIDA (matéria A, passo 2, 11/12): args ['sotaque', N] = o INVENTÁRIO do sotaque marcado (frases e pessoas por língua e por sotaque) e a
+# língua certa (pt×es, sem dizer a língua) SEPARADA POR SOTAQUE, só nas frases que têm o sotaque marcado (até N por sotaque, padrão 150; até 3 por pessoa).
+# O texto livre do campo 'sotaque' do Common Voice é agrupado por palavras-chave (sotaque_grupos); marcas misturadas ('misto') ficam de fora.
 # A 3ª MEDIDA (matéria A, passo 1, 11/12): args ['livro', N] = PESSOAS DE VERDADE: o livro do Common Voice (<escola>/entonacao/{pt,es}.tsv + clips/),
 # N frases CURTAS (2 a 8 palavras) por língua (padrão 300), de pessoas diferentes (no máximo 2 frases por pessoa), sem dizer a língua. Mede: a língua
 # certa por língua, a 'folga' entre es e pt nos acertos e nos erros, o ponto de 'DÚVIDA' (≥ 99% nas respondidas) e a lista dos erros. Só lê; não grava áudio.
 import os, re, json, time, random, unicodedata, collections
 import torch, librosa
 from transformers import WhisperProcessor, WhisperForConditionalGeneration
-FALAS = sys.argv[1:2] == ['falas']; LIVRO = sys.argv[1:2] == ['livro']
-N = int(sys.argv[1]) if len(sys.argv) > 1 and not (FALAS or LIVRO) else 60
-PASTA = casa.pc_escola('professores-eleven'); I = [] if (FALAS or LIVRO) else json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
+FALAS = sys.argv[1:2] == ['falas']; LIVRO = sys.argv[1:2] == ['livro']; SOT = sys.argv[1:2] == ['sotaque']
+N = int(sys.argv[1]) if len(sys.argv) > 1 and not (FALAS or LIVRO or SOT) else 60
+PASTA = casa.pc_escola('professores-eleven'); I = [] if (FALAS or LIVRO or SOT) else json.load(open(os.path.join(PASTA, 'indice.json'), encoding='utf-8'))
 def escolhe(lg):   # v4, afirmação e pergunta, as vozes alternadas: frases de 2 a 6 palavras
     L = [x for x in I if x['lingua'] == lg and x['modelo'] == 'eleven_v4' and x['tipo'] in ('afirma', 'pergunta')]
     L.sort(key=lambda x: (x['arquivo'].split('/')[-1], x['voz'])); return L[::max(1, len(L) // N)][:N]
@@ -67,6 +70,62 @@ if FALAS:   # a 2ª medida: as falas geradas do Argus, uma linha por fala — o 
             folga = abs(lg[LG_ID['es']].item() - lg[LG_ID['pt']].item())
             txt = proc.batch_decode(m.generate(f, language={'pt': 'portuguese', 'es': 'spanish'}[dois], task='transcribe', max_new_tokens=64), skip_special_tokens=True)[0].strip()
         print('%s | %s (folga %.1f) | %s | %s → %s' % (x['lingua'], dois, folga, livre, x['frase'][:70], txt[:80]))
+    sys.exit(0)
+def sotaque_grupos(lg, t):   # texto livre do Common Voice → grupos (uma frase pode estar num sotaque e na sua região)
+    t = t.lower(); g = set()
+    if lg == 'pt':
+        if re.search(r'portugal|lisb|duriense|porto|portuense|alentejo|minhoto|galiza', t): return ['Portugal']
+        if re.search(r'paulist|são paulo|sao paulo|santista', t): g.add('Brasil: paulista')
+        if re.search(r'nordest|baiano|ceará|fortaleza|potiguar|paraíb|alagoan|sertanej|paraense', t): g.add('Brasil: nordeste')
+        if re.search(r'gaúcho|gaucho|sul do|sulista|catarinense|manezinho|curitibano|paranaense|região sul|southern', t): g.add('Brasil: sul')
+        if 'carioca' in t: g.add('Brasil: carioca')
+        if re.search(r'mineiro|minas', t): g.add('Brasil: mineiro')
+        if len(g) > 1: return ['misto']
+        return (['Brasil'] + list(g)) if (g or 'brasil' in t or 'brasiliense' in t) else ['outro']
+    ks = {'Espanha: norte': 'norte peninsular', 'Espanha: centro-sul (Madrid)': 'centro-sur peninsular', 'Espanha: sul (Andaluzia)': 'sur peninsular', 'Espanha: Canárias': 'canarias', 'Espanha: Catalunha/Valência/Galiza': r'catalu|cataluña|valencia|galicia|catalan',
+          'México': r'méxico|mexico|norteño', 'Andino (Colômbia, Peru, Equador)': 'andino|colombia|bogot|perú', 'Caribe (Cuba, Venezuela, Porto Rico…)': r'caribe|cuba|panamá|panameño', 'Rio da Prata (Argentina, Uruguai, Paraguai)': r'rioplatense|argentina|cordob', 'Chile': 'chile', 'América central': r'américa central|costa rica'}
+    for k, rx in ks.items():
+        if re.search(rx, t): g.add(k)
+    if len(g) != 1: return ['misto' if g else 'outro']
+    return [next(iter(g))] + (['Espanha (todas)'] if next(iter(g)).startswith('Espanha') else [])
+if SOT:
+    import csv; NS = int(sys.argv[2]) if len(sys.argv) > 2 else 150; MAXP = 3; G = collections.defaultdict(list); INV = collections.defaultdict(lambda: [0, set(), 0, set()])
+    for lg in ('pt', 'es'):
+        for r in csv.reader(open(casa.pc_escola('entonacao/%s.tsv' % lg), encoding='utf-8'), delimiter='\t', quotechar=None):
+            if len(r) < 9: continue
+            rot = (r[7] if r[7] and not r[7].startswith(('male', 'female')) else '') or r[8]
+            gs = sotaque_grupos(lg, rot) if rot else ['sem sotaque marcado']
+            for g in gs:
+                k = (lg, g); INV[k][0] += 1; INV[k][1].add(r[0])
+                if 2 <= len(limpa(r[2])) <= 8 and int(r[3] or 0) >= 2: INV[k][2] += 1; INV[k][3].add(r[0]); G[k].append(r)
+    print('INVENTÁRIO (língua | sotaque | frases | pessoas | frases curtas 2-8 palavras | pessoas delas)')
+    for k, v in sorted(INV.items(), key=lambda kv: (kv[0][0], -kv[1][0])): print(' %s | %s | %d | %d | %d | %d' % (k[0], k[1], v[0], len(v[1]), v[2], len(v[3])))
+    A = []
+    for k in sorted(G):
+        if k[1] in ('sem sotaque marcado', 'misto', 'outro'): continue
+        por = collections.defaultdict(list)
+        for r in G[k]: por[r[0]].append(r)
+        pessoas = sorted(por); random.Random(7).shuffle(pessoas); esc = []
+        for rodada in range(MAXP):
+            for p in pessoas:
+                if len(esc) < NS and len(por[p]) > rodada: esc.append(random.Random(p + str(rodada)).choice(por[p]))
+        for r in esc:
+            try: y, _ = librosa.load(os.path.join(casa.pc_escola('entonacao/%s/clips' % k[0]), r[1]), sr=16000)
+            except Exception: continue
+            A.append(({'frase': r[2], 'lingua': k[0], 'sotaque': k[1], 'pessoa': r[0][:8]}, y[:16000 * 12]))
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    m = WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval(); m = m.half().to('cuda') if dev == 'cuda' else m
+    R = []
+    for x, y in A:
+        f = proc(y, sampling_rate=16000, return_tensors='pt').input_features.to(dev); f = f.half() if dev == 'cuda' else f
+        with torch.no_grad(): lg = m(f, decoder_input_ids=torch.tensor([[m.config.decoder_start_token_id]], device=dev)).logits[0, -1].float()
+        R.append({'x': x, 'dois': 'es' if lg[LG_ID['es']] > lg[LG_ID['pt']] else 'pt', 'livre': max(LG_ID, key=lambda l: lg[LG_ID[l]].item()), 'folga': abs(lg[LG_ID['es']].item() - lg[LG_ID['pt']].item())})
+    print('\nACERTO DA LÍNGUA POR SOTAQUE · onde rodou: %s · (língua | sotaque | frases | pessoas | certas pt×es | %% | certas entre %d línguas | %% | erros com folga ≥ 1)' % (dev, len(LG_ID)))
+    for k in sorted({(r['x']['lingua'], r['x']['sotaque']) for r in R}, key=lambda k: (k[0], k[1])):
+        S = [r for r in R if (r['x']['lingua'], r['x']['sotaque']) == k]; c = sum(r['dois'] == k[0] for r in S); l = sum(r['livre'] == k[0] for r in S)
+        print(' %s | %s | %d | %d | %d | %.1f%% | %d | %.1f%% | %d' % (k[0], k[1], len(S), len({r['x']['pessoa'] for r in S}), c, 100 * c / len(S), l, 100 * l / len(S), sum(r['dois'] != k[0] and r['folga'] >= 1 for r in S)))
+    print('\nOS ERROS (língua | sotaque | ouviu | folga | frase)')
+    for r in sorted((r for r in R if r['dois'] != r['x']['lingua']), key=lambda r: (r['x']['lingua'], r['x']['sotaque'])): print(' %s | %s | %s | %.1f | %s' % (r['x']['lingua'], r['x']['sotaque'], r['dois'], r['folga'], r['x']['frase'][:70]))
     sys.exit(0)
 if LIVRO:
     import csv
