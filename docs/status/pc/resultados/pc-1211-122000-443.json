@@ -8,8 +8,20 @@
  "comeco": "2026-12-11 12:23:33",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 41.11,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.42,
+  "cinco_horas": 0.05,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 12:27:37",
+ "minutos": 3.9,
+ "resumo": "O Argus já está no PC: o rótulo \"na nuvem\" que ele dá está errado. Ninguém precisa movê-lo. Só li arquivos, não mudei nada, não fiz commit e não rodei nenhuma prova.\n\n**O que achei:**\n- **\"Versão 5b6653c81\" é a cópia do PC.** Esse é o commit em que está a cópia do projeto no PC (`~/lafouch`, ramo main). A Stella se atualiza com `git checkout origin/main -- work/stella tools` (passo \"religar\" da `FENIX-PC.md`): os arquivos ficam novos, mas o número fica parado no de 08/12. A imagem da nuvem traz a versão escrita num arquivo próprio; o PC não tem esse arquivo e por isso mostra esse número velho.\n- **O PC está mesmo na mesa.** O registro do vigia mostra que ele entrou na sala hoje às 08:27, 08:49, 09:07 e 10:34 (`/mnt/d/Stella/central/sala/vigia.log`).\n- **Por que ele diz \"nuvem\" (causa provável, que li no código e não reproduzi):**\n  - O Argus decide \"nuvem ou PC\" olhando uma marca que só a máquina da nuvem deveria ter (`work/stella/central/vigia.py:257`).\n  - Desde 09/12 (commit 9c918b573), essa marca é ligada só por carregar o arquivo `work/stella/central/lugar.py` (linha 21).\n  - O PC carrega esse arquivo toda vez que volta a uma sala onde já falou (`vigia.py:483` chama `respondido_ate`, que o importa em `vigia.py:396`).\n  - Daí em diante o PC se acha a nuvem. Pelo código, também \"Argus, vai para a nuvem\" deixa de funcionar (ele responde \"já estou na nuvem\"), a memória vai para `/tmp/stella-mesa` e o crachá do cérebro passa a ser pedido pelo caminho do Google, que só existe na nuvem (`cerebro/guarda.py:26`).\n\n**Para consertar (é com a ESBOCO, dona de `work/stella`, pela regra 6b \"por dentro\"):**\n- `lugar.py` não deve mais ligar essa marca ao ser carregado; quem liga é só a entrada da máquina da nuvem (`central/nuvem/mesa.py`).\n- O PC deve informar a versão real do código e não o número do git, que fica parado.\n- Uma prova nova no Argus, para o erro não voltar.\n\nPARA O DONO: O Argus já está no PC (o registro do vigia mostra que ele entrou na mesa hoje às 10:34); ele só se diz \"na nuvem\" porque o código o marca como nuvem ao voltar a uma sala, e \"5b6653c81\" é o número parado da cópia do PC, não da nuvem (tirei de `work/stella/central/lugar.py:21`, `vigia.py:257/396/483` e `~/lafouch`). Não precisa movê-lo: é preciso só o conserto \"por dentro\" da ESBOCO em `lugar.py`, mais a versão certa e uma prova no Argus.",
+ "voltas": 25,
+ "custo_usd": 0.8375574000000002
 }
