@@ -581,3 +581,16 @@ arquivos) — errado: a Stella é uma só (falas 336–339).
 6. O QUE ELA SABE NUM LUGAR: os livros já viram lições; o Caderno FICA (dono 10/12); resumos do dia e cartões da Fênix = cópias geradas.
 ### O que o dono decide (uma de cada vez)
 1. A ordem das partes (1 → 6)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?
+
+## ESTUDO — A CONFERÊNCIA DO ARGUS POR DENTRO (dono 12/12 14:59: "analisar a ferramenta de conferência… depois melhorar para ele ter certas lógicas") — EM ANDAMENTO
+Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · motor/rodada.py · motor/escolha.py.
+Falta ler: motor/fila.py, compara, toques, familia, autoprova, mapa_telas, limpeza, retrato, pede_stella, relatorio, conhecidos, explorador, setor_nuvem/seguranca, setor_site/etapas.
+Achados (só o que foi lido; nada mudado):
+- A. DUAS conferências que não se falam: a das TELAS (as portas: rodada, fila, comparador, toques, medidor, selo — pesada, navegador, minutos) e a do TEXTO (confere.py: tem_fonte, números, parte — leve). A parte só chama a porta rápida quando o olho mexeu em src/www/catalogo.
+- B. Os NÚMEROS da parte comparam TEXTO, nunca MEDEM: o número da resposta é procurado em qualquer lugar da fonte. Furo duplo: (1) passa errado — "26 telas" passaria se houvesse um 26 qualquer no APP-MAPA; (2) sobe à toa — a contagem certa ("11") não está escrita, então sobe ao degrau de cima (teste 6).
+- C. As FONTES são passadas pelo próprio Argus (quem é conferido escolhe a prova); sem fonte, todo número sobe.
+- D. O que o código JÁ SABE e a conferência não usa: as telas aprovadas estão nos retratos (argus/retratos/app/*.json, a consulta "tela" do ferramentas.py já lê) e no mapa das telas (dados/mapa_telas_app.json). "Quantas telas" é resposta de código, sem sessão.
+- E. Duplicados na porta do app: as partes 2 e 3 da conferência inteligente repetem as mesmas 4 linhas (mapa_telas.le, telas_do_pedido, mexidas, pelo_pedido); "import limpeza" 2×, "import mapa_telas" 3×, playwright 2× dentro da mesma função; _r(…, vazio) com parâmetro que nunca é usado.
+- F. Duplicados entre as duas portas (app × site): retratos_validos (a mesma função, só muda a pasta), e os blocos fotos → a Stella olha → vídeos → limpeza → segurança → selo copiados quase iguais. A rodada.py unificou só o _etapa.
+- G. Ponta solta: o cabeçalho da escolha.py diz "falta: as telas cujo código o commit mexeu", mas isso já existe (escolha.mexidas, parte 2) — só não é usado pela rápida sem --pedido.
+- H. Duas listas no ferramentas.py com papéis diferentes (FERRAMENTAS = consultas dos robôs; OLHOS_FERRAMENTA = comandos das sessões) — não é duplicado, mas a conferência do texto não tem nenhuma consulta própria.
