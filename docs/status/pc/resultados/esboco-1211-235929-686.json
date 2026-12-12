@@ -5,11 +5,30 @@
  "commit": "256ac8b59af254ad3b66857b9f068f217da17b3e",
  "ramo": "pc/esboco/esboco-1211-235929-686",
  "pedido_em": "2026-12-11 23:59:29",
- "comeco": "2026-12-12 03:14:45",
- "onde": "nuvem",
+ "comeco": "2026-12-12 00:13:45",
+ "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
- "conta": "api",
- "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 0.0
+ "estado": "pronto",
+ "conta": "plano",
+ "teto_hoje_usd": 99.93,
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.38,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:16:45",
+ "minutos": 2.8,
+ "resumo": "Conferi os dois arquivos inteiros, mas só em amostra de olho: li as 10 respostas de cada situação e marquei o que me pareceu errado. O script de dígitos e valores achou zero casos, então toda a seleção foi por leitura. O commit está feito. O `git push` não imprimiu nada, e não conferi se subiu.\n\n**Resultado**\n- **Situações lidas:** 181 (92 do `lulinet-pt-3`, 89 do `laulinet-pt-3`).\n- **Linhas gravadas:** 43, em `work/esbocos/stella-estudo/colheita/conferido/novo-voltas-3.jsonl`.\n- **Respostas tiradas:** 62.\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 0.\n- **Jeitos apontados (`tira_jeitos`):** 0.\n- **Ao dono:** 2.\n\n**Por que tirei respostas**\n- **Promessa ou estado do sistema:** \"aprendo com isso\", \"não vai se repetir\", \"não esquecerei\", \"eu guardo o nosso lugar\", \"com discrição\". É a maior parte.\n- **Gênero presumido:** \"o senhor\" ou \"ela\" onde a frase não diz.\n- **Conselho de saúde ou de pagamento:** médico e alergia, calor e frio, \"prefira se informar antes de pagar\".\n- **Frase que soa errada ou falsa:** \"Boa ida!\", \"Boa tarefa\", \"Posso ser ouvido amigo\". Inclui piadas sem graça e \"Seu rosto tem charme\", que a Luna não tem como ver.\n- **Presume o que não foi dito:** \"lives\" no videogame, time que ganhou no futebol, a hora do dia.\n\n**O que precisa do dono**\n- **Luna, foto de referência (linha 17 do `lulinet-pt-3`):** ela consegue receber e ver a foto? Cinco respostas (0, 1, 3, 7, 8) pedem para enviar ou olhar.\n- **Lana, acompanhante (linha 32 do `laulinet-pt-3`):** pode vir alguém junto? As 10 respostas dizem que sim, e essa regra é do dono.\n\nDeixei passar, de propósito, os \"bem-vindo\" e \"fique tranquilo\" no masculino, para não tirar quase tudo. Se você quiser que isso conte como erro de gênero, é uma segunda passada.\n\nNão rodei provas nem testes, e não mexi fora da pasta `conferido/`. Ela também tem os scripts que usei para ler e gravar (`ver.py`, `add.py`, `b_*.py`), que entraram no commit.",
+ "voltas": 31,
+ "custo_usd": 0.9356604999999999,
+ "tokens": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 136303,
+  "cache_read_input_tokens": 1788965,
+  "output_tokens": 1124,
+  "falas": 23
+ }
 }
