@@ -1236,3 +1236,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 328 · 12/12 (a fênix da ESBOCO) · Contexto: o recado da conversa antiga (falas 324–327: a comunicação é uma só; o leitor da frase é o entendimento; a escola é a régua; a JUNÇÃO é peça nova) chegou; a sessão confirmou o que entendeu, disse que o esboço da parte 2 tem de ser refeito para a memória usar a ficha do leitor (e não separar língua e para quem por conta própria) e perguntou se a junção vem antes da colheita na memória.
 > Recomendo atualizar, antes da colheita
+
+329 · 12/12 (a fênix da ESBOCO) · Contexto: o esboço da colheita na memória refeito pela ficha; a 1ª pergunta: Luna e Lana falando com o dono na mesa usam só as situações "para o dono" e as de todos (as de cliente ficam para o atendimento de verdade)?
+> Assim no app elas podem usar tudo, no site é o atendimento para cliente

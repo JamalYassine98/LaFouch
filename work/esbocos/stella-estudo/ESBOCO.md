@@ -348,8 +348,9 @@ h) UM caminho de entrada: a colheita e o estudo de frases (`faz_frase`) põem na
    deixa de existir (com backup, regra 8) — e o recado à NUVEM sobre 'colhido' no firestore.rules não é mais preciso.
 i) Quem roda a entrada na nuvem: o PC (tem o crachá), num pedido só; daqui só o código e as provas. Antes, a cópia: ramo de backup.
 ## O que o senhor decide
-1. Para quem: Luna e Lana falando com o SENHOR na mesa usam só as situações "para o dono" e as de todos (as de cliente ficam para o
-   atendimento de verdade)? 2. O que o senhor ensinou manda: se a situação tem resposta sua, só a sua? 3. O caderno "colhido" sai (h)?
+1. DECIDIDO (fala 329: "no app elas podem usar tudo, no site é o atendimento para cliente"): o "para quem" da ficha vem do LUGAR —
+   no APP, Luna e Lana usam as situações para o dono E para o cliente (e as de todos); no SITE, só as de cliente. Os outros robôs
+   (Argus, Titan, Semp) só falam com o dono. 2. O que o senhor ensinou manda: se a situação tem resposta sua, só a sua? 3. O caderno "colhido" sai (h)?
 ## Como se confere
 Aqui: a prova do aprende com uma amostra da colheita (pt, es, dono, cliente, {robo}, jeito ambíguo) e a medida do peso de novo (com a
 colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a primeira vez que a colheita responde de verdade.
