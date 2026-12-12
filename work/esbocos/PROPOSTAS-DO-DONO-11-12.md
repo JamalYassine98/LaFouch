@@ -1350,3 +1350,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Como assim 4500 alternativas?
 > Ta me da um exemplo da prova que ele fez
 > As 3 primeiras, como a frase ficaria então?
+> Ta, espera um segundinho
