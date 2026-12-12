@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:59:10",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.6,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 02:03:07",
+ "minutos": 3.8,
+ "resumo": "Conferi as duas línguas inteiras, 121 situações em cada uma (242 no total). Só gravei o arquivo de conferido e fiz o push do ramo. Não rodei provas nem testes, e não mexi em nada fora da pasta indicada.\n\n**Arquivo:** `work/esbocos/stella-estudo/colheita/conferido/novo6-semp-trabalho.jsonl`, com 76 linhas.\n- 74 linhas são situações que mudam: 36 do PT e 38 do ES.\n- 2 linhas só trazem `ao_dono`, uma em cada arquivo.\n\n**Números**\n- **Respostas a tirar:** 96, sem contar as 3 que o `ao_dono` só comenta.\n- **Situações para sair inteiras:** nenhuma.\n- **Categorias corrigidas:** nenhuma. Todas continuam `trabalho`.\n- **Jeitos de dizer a tirar:** nenhum.\n\n**O que mais tirei (96 respostas)**\n- **Frase cortada:** \"Só um detalhe: …\" (índice 8) nas situações 45–72, nas duas línguas.\n- **Fato inventado:** respostas que afirmam o que o vídeo mostra ou o que acabou de ser mostrado, sem saberem.\n- **Tratamento do cliente:**\n  - PT 106 pergunta se trata o cliente por \"senhor ou senhora\".\n  - ES 82 chama o casal de \"clienta\".\n- **Registro misturado no ES:** \"Pásame\", \"Pégueme\" e \"el señor elija\" no meio do \"usted\".\n- **Palavra errada ou torta:**\n  - \"apelo\" (português) no ES 68.\n  - \"sin exagero\" no ES 9.\n  - \"El en vivo\" no ES 46.\n  - \"estilo de quien recibe en casa\" nas situações 102 (PT e ES).\n  - \"aprovada por gosto\" nas situações 118 (PT e ES).\n  - \"Feito o pedido\" na PT 119.\n  - Outras frases que soam tortas, listadas na coluna `porque` de cada linha.\n\n**Ao dono**\n- **Modelos repetidos:** as situações 11–34, 45–72 e 79–120 usam 10 modelos iguais, e a mesma pergunta aparece em 3 respostas da mesma situação. Não tirei por isso, para não esvaziar as situações. Se quiser menos repetição, bastaria manter uma de cada.\n- **Pontuação no ES:** em todo o arquivo espanhol as perguntas vêm sem o \"¿\" de abertura. É erro de escrita e não muda nada na voz.\n- **Tradução estranha:** a situação 31 (campanha de bastidores) saiu \"campaña de entre bastidores\" no ES.\n- **Tratamento do dono:** \"senhor\" e \"señor\" para o dono estão certos, pelas regras dos robôs (seção 3). Só tirei o tratamento do cliente.\n\nO push foi para `lf-pc/esboco/esboco-1212-015411-946`, não para `pc/esboco/…`; o plantão deve cuidar disso.",
+ "voltas": 30,
+ "custo_usd": 1.3060765,
+ "tokens": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 201343,
+  "cache_read_input_tokens": 3026785,
+  "output_tokens": 1173,
+  "falas": 29
+ }
 }
