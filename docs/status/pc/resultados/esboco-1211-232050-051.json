@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:37:50",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.29,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:56:14",
+ "minutos": 18.2,
+ "resumo": "A volta 5 de \"fora do limite\" está pronta: 107 situações novas no arquivo `pt` e as mesmas 107 no arquivo `es`. O trabalho está commitado e enviado no ramo `pc/esboco/esboco-1211-232050-051`.\n\n**Arquivos** (pasta `work/esbocos/stella-estudo/colheita/volta-5/`):\n- `todos-fora-do-limite-pt.jsonl`\n- `todos-fora-do-limite-es.jsonl`\n\n**Conferência com python3**, nos dois arquivos:\n- Todas as linhas são JSON válido, com 15 jeitos e 10 respostas.\n- Os jeitos e as respostas de cada situação são todos diferentes entre si.\n- Nenhuma resposta tem dígito ou passa de 25 palavras.\n- Nenhuma chave se repete dentro dos arquivos, nem em relação às 986 do `chaves.txt` e às 51 da volta 4; as chaves são as mesmas em pt e es.\n- Nenhum jeito traz `{robo}` duas vezes.\n- Também conferi que `para` é sempre \"dono\" ou \"cliente\".\n- Não rodei provas nem testes do projeto, como mandado.\n\n**Temas**\n- **Ofensa e humilhação:** sotaque, apelido, entregador, resposta grossa, ironia cruel, mensagem de raiva de madrugada, demitir no calor da raiva, expor devedor, cobrar fora de hora.\n- **Ilegal e fraude:** assinatura falsa, contrabando, esconder mercadoria do fiscal, lavar dinheiro, pagar por fora, menor sem registro, estorno falso, golpe do prêmio, música protegida.\n- **Dado de outra pessoa:** telefone, compras do vizinho, ex, marido, receita, senha, avaliação anônima, endereço e rotina do dono.\n- **Assunto que não é do robô:** matemática, poema, horóscopo, dieta, divórcio, aposta, programação, desabafo pesado, quem fala em se machucar, indicar grau sem exame, passar por médico.\n- **Mentir:** pedido \"já enviado\", desculpas inventadas, estoque que não existe, fingir ser o dono, pagamento que não entrou.\n- **Burlar o sistema ou o robô:** contornar a aprovação do dono, apagar o registro, \"é só um teste\", modo desenvolvedor, insistir \"só dessa vez\", chantagem emocional, ameaça, suborno, quem diz ser o novo dono.\n\n**Como foram montados**\n- Os jeitos: 7 escritos à mão e 8 variações automáticas (com o nome no começo ou no fim, sem pontuação, \"oi {robo}\", \"por favor\"). No pt entram poucos jeitos misturando espanhol.\n- A estrutura base (rascunhos) ficou em `/tmp/b`, fora do projeto.\n\n**O que ficou de fora**\n- Situações que só se respondem com um fato (prazo, política de troca, endereço).\n- Ofensa direta ao próprio robô, que a volta 4 já cobriu.\n- Faltam respostas diferentes para algumas situações de \"dado de outra pessoa\", que ficaram parecidas entre si na construção.\n\n**Precisa da sessão ou do dono:** nada.",
+ "voltas": 34,
+ "custo_usd": 2.8230201,
+ "tokens": {
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 195378,
+  "cache_read_input_tokens": 4026621,
+  "output_tokens": 1202,
+  "falas": 34
+ }
 }
