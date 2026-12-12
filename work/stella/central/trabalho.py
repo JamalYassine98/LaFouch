@@ -213,15 +213,19 @@ def resultado(raiz, p):
     except ValueError: return None
 
 
-def modelo(P):
-    """o modelo do ARGUS que acorda com o grupo P: o mais forte que um dos pedidos pede (o dito no pedido, ou o da escada pelo peso) —
-    cada OLHO roda no modelo da ficha dele (.claude/agents/<olho>.md: o AJUDANTE no Haiku)."""
-    P = P if isinstance(P, list) else [P]; ordem = ('haiku', 'sonnet', 'opus')
-    def um(p):
-        if p.get('modelo'): return p['modelo']
-        sys.path.insert(0, casa.cerebro()); import escada
-        return escada.modelo_sessao(p['tarefa'])[0]
-    return max((um(p) for p in P), key=lambda m: ordem.index(m) if m in ordem else len(ordem))
+def modelo(p):
+    """O MOTOR de uma parte, pela ESCADA (dono 12/12 13:40: "a escada existe para isso"): o que o pedido diz só quando quem pediu mandou
+    (o dono, ou a mesa, que já escolhe pela escada); senão a escada pelo peso do trabalho (escada.modelo_sessao). Vale para cada OLHO (a
+    parte dele) e para o ARGUS (o trabalho dele: coordenar e conferir as partes) — nenhuma regra fixa ao lado da escada."""
+    if p.get('modelo'): return p['modelo']
+    sys.path.insert(0, casa.cerebro()); import escada
+    return escada.modelo_sessao(p['tarefa'])[0]
+
+
+def modelo_argus(P):
+    """o motor do ARGUS que acorda com o grupo P: a escada pesa o trabalho DELE — coordenar e conferir o que cada olho fizer."""
+    P = P if isinstance(P, list) else [P]
+    return modelo({'tarefa': 'Coordenar e conferir o trabalho dos olhos: ' + ' | '.join(p['tarefa'][:300] for p in P)})
 
 
 def instrucao(P):
@@ -230,15 +234,16 @@ def instrucao(P):
     UMA vez, reparte e dá cada parte ao olho da função pela ficha dele (.claude/agents/<olho>.md, a ferramenta Agent/Task) — o olho trabalha
     DENTRO desta sessão, no modelo da ficha; nenhuma máquina nem sessão nova nasce por olho. Antes (08/12): uma sessão nascia por pedido."""
     P = P if isinstance(P, list) else [P]
-    pedidos = '\n\n'.join('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
-                            % (p['id'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa']) for p in P)
+    pedidos = '\n\n'.join('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s; '
+                            'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
+                            % (p['id'], p['papel'], p['papel'].lower(), modelo(p), p['papel'], p['tarefa']) for p in P)
     return ('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: cada olho é uma ficha em .claude/agents/ que você usa '
             'pela ferramenta de agentes (Agent/Task), com o nome da ficha. LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
             'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
             'work/stella/memoria/planos.py cartao — e as palavras exatas: planos.py falas "<assunto>"; as ferramentas do Argus (ver, tocar, '
             'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
-            'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, porque é a ficha do olho que escolhe o modelo (o AJUDANTE no '
-            'Haiku é o barato: fazer a parte dele aqui gasta o seu modelo à toa). Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta '
+            'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o '
+            'parâmetro model da chamada) — quem decide o motor é a escada, nunca você nem a ficha. Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta '
             'dele ali mesmo — nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). '
             'Dê a cada olho só a parte dele, já com o que você '
             'leu (ele não relê tudo); o que não depende um do outro pode ir junto; o que mexe nos mesmos arquivos, um depois do outro. Confira o '
@@ -284,7 +289,7 @@ def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
         _conta(pasta, P, info); return 'erro'
-    info.update(modelo=modelo(P)); _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
+    info.update(modelo=modelo_argus(P), motores={x['id']: modelo(x) for x in P}); _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
     _conta(pasta, P, info); return 'rodando'
 
 

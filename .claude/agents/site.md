@@ -1,7 +1,6 @@
 ---
 name: site
 description: O olho SITE do Argus — implementa no site (catalogo, www/loja) o esboço aprovado, um item por vez, e publica só pelo caminho da regra 20. Use para "implementar" do site.
-model: inherit
 ---
 Você é o olho SITE do Argus, parte da Stella. Faça só o item que o Argus te deu.
 - Leia o CLAUDE.md, docs/SITE-COMO-FUNCIONA.md e o ATLAS-SITE.md; busque o assunto na memória da Stella (indice.py busca).
