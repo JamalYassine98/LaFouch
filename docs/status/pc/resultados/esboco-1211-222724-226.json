@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:55:33",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.13,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:59:38",
+ "minutos": 3.9,
+ "resumo": "Conferi as 261 situações de argus em pt e gravei o resultado em `work/esbocos/stella-estudo/colheita/conferido/argus-pt.jsonl`. O commit e o push no ramo do pedido deram certo. É uma linha por situação que muda, 91 no total.\n\n- **Respostas tiradas:** 113.\n- **Situações que saem inteiras:** 1. É \"perguntar se ele vê os dados dos clientes\", porque as 10 respostas afirmam limites de acesso que podem não ser verdade.\n- **Dúvidas resolvidas:** 37. As etiquetas só traziam `duvida: true`, sem o porquê, então decidi a categoria sozinho. Nenhuma dúvida ficou sem decisão.\n- **Ao dono:** 2, sobre sigilo. As respostas prometem guardar segredo, mas a conversa fica na memória e os robôs trocam recados. Perguntei se o Argus pode prometer sigilo.\n\nOs motivos mais comuns para tirar uma resposta:\n- Afirma o que o robô fez ou viu enquanto o dono estava fora, ou um estado do sistema.\n- Promete uma função que o robô pode não ter: anotar, lembrar, repassar recado.\n- Cita colegas pelo nome, incluindo a Elia.\n- Diz quem criou o Argus ou quando.\n- Afirma o dia da semana, ou presume o gênero de quem ouve.\n- Fala de modo errado: uma resposta em espanhol, uma gíria.\n\nNão rodei provas nem testes e não mexi em nada fora da pasta indicada.\n\nNão precisa da sessão nem do dono para nada além das 2 perguntas sobre sigilo.",
+ "voltas": 41,
+ "custo_usd": 1.0561736,
+ "tokens": {
+  "input_tokens": 66,
+  "cache_creation_input_tokens": 135002,
+  "cache_read_input_tokens": 2263636,
+  "output_tokens": 1058,
+  "falas": 33
+ }
 }
