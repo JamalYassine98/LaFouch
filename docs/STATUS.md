@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço do chat: as animações | work/esbocos/chat-novo |
 
 ## Fila
 
