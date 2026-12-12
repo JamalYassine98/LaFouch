@@ -16,8 +16,27 @@
   "ajudante-1212-164100-001": "haiku",
   "esboco-1212-164100-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 7.06
+ "gasto_hoje_usd": 7.06,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.04,
+  "cinco_horas": 0.04,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 16:43:31",
+ "minutos": 0.4,
+ "resumo": "há 7 fichas em .claude/agents/: ajudante, app, esboco, nuvem, pc, retratos e site. Não mudei nada. A contagem veio só da listagem do olho AJUDANTE (Haiku); não conferi com um comando próprio.",
+ "voltas": 3,
+ "custo_usd": 0.08785798000000002,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 76188,
+  "cache_read_input_tokens": 67787,
+  "output_tokens": 28,
+  "falas": 5
+ }
 }

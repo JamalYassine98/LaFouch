@@ -16,8 +16,27 @@
   "ajudante-1212-164100-001": "haiku",
   "esboco-1212-164100-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 7.06
+ "gasto_hoje_usd": 7.06,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.04,
+  "cinco_horas": 0.04,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 16:43:31",
+ "minutos": 0.4,
+ "resumo": "o docs/APP-MAPA.md lista 26 telas do app, na tabela de retratos da §6. A mesma seção aponta outras telas com desvio que ainda não têm retrato. Não mudei nada. O olho ESBOCO (Haiku) leu o arquivo, e eu não recontei as telas.",
+ "voltas": 3,
+ "custo_usd": 0.08785798000000002,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 76188,
+  "cache_read_input_tokens": 67787,
+  "output_tokens": 28,
+  "falas": 5
+ }
 }
