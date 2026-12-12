@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | APROVADO 12/12 19:55: a mesa dentro do Argus + o Argus sem a reunião | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
+| ESBOCO | parte 1 por dentro: o Argus atende sem a reunião (marca viva, saída limpa, um corpo até o fim) | work/stella/central/lugar.py, functions/stellamesa.js, functions/index.js, tools/regras-teste.py, database.teste.rules.json |
 
 ## Fila
 
