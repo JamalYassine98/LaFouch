@@ -238,6 +238,32 @@ Lido por inteiro até agora: casa.py · CADERNO.md · robos/argus/LEIA.md · cer
 - P7 · motor/perigo.py barra "salvar, enviar, confirmar, vender…" para TODA mão do Argus (maos.py usa): quando o Argus/Semp tiverem de trabalhar como as sessões (cadastrar um produto), a trava é a mesma da conferência.
 - P2 · O ARGUS QUE CONVERSA NÃO É UMA SESSÃO: uma pergunta solta à escada por mensagem (6 falas cortadas em 200 letras, 3 frases, 2 consultas só de leitura); a sessão de verdade (trabalho.py, claude -p) ele só chama para buscar FATO ("NÃO mude nada") e ela nasce a cada pedido.
 
+**10 · O DESENHO DA CASA ARRUMADA (dono 11/12 21:44: "proponho você organizar TUDO" — "por que não estruturam dessa forma para as coisas de cada robô?") · esperando o "sim" do dono · nada movido**
+O método é o da casa da Stella (05/12, CADERNO §4): o desenho primeiro · PARTE 1 só caminhos (git mv + a linha no casa.py + os imports; o que o código faz não muda) · prova antes e depois · histórico só cresce · backup. PARTE 2 (depois de terminar a leitura do item 9): juntar os duplicados família por família, cada saída com o "sai" do dono.
+```
+work/stella/
+  casa.py            o endereço de tudo + AS listas únicas (ROBOS, OLHOS) — todo o resto lê daqui (as regras da nuvem e as funções: lista GERADA daqui)
+  CADERNO.md
+  central/           o corpo que roda no PC e na nuvem: plantão, ponte, lugar, saúde, presença, quem, dono, estuda, olho com motor (trabalho,
+                     olho_nuvem), vídeo, escudinho, nuvem/
+  cerebro/           o pensar: escada, cotas, ciclo, estudo, aprende, consultas (ferramentas), guarda, conversas (memoria), ata, caderno,
+                     caminhos, confere, placar
+  memoria/           o que se guarda e se busca: índice, camadas, planos/<ofício>.md, os livros (hoje work/stella/conhecimentos)
+  sentidos/          DA STELLA, para os seis (plano dos seis robôs, aprovado 10/12 11:05: "mãos e câmera da Stella"): as mãos, o aparelho,
+                     a câmera, o dedo, a sala ao vivo — hoje em robos/argus/maos, motor/dedo.py, setor_app/ao_vivo.py
+  ferramentas/       voz, gesto (como hoje)
+  provas/            as provas da Stella (as de cada robô vão para a pasta dele)
+  robos/<robô>/      O MOLDE, igual para os seis:
+     identidade/       a ficha, o rosto, os vídeos (como hoje)
+     voz/  gesto/      o timbre e os gestos DELE (como hoje)
+     corpo/            como ele atende: o jeito de pensar (pede_stella) e a conversa (o vigia, hoje em central/)
+     oficio/           as ferramentas do ofício DELE — Argus: a conferência (motor, setores app/site/nuvem, retratos, selos, dados, estudo);
+                       Semp: o estúdio e o marketing; Titan: os preços e o câmbio…
+     provas/           as provas dele (a de raciocínio, hoje em cerebro/prova/argus.json; as do ofício, hoje em robos/argus/provas)
+```
+O que NÃO sai do cérebro: as lições, os casos e as conversas de cada robô — a memória é da Stella, compartilhada pelos seis (dono 09/12 21:13); lá cada linha diz de qual robô é.
+Fora da casa: os esboços de tela do Semp (robos/semp/esboco_*.jpg, p1.py, hoje.py…) → work/esbocos/semp/ · .claude/agents = um arquivo por olho da casa.OLHOS (ESBOÇO, APP, SITE, NUVEM, PC, RETRATOS, AJUDANTE + o olho que fala com o dono, quando o dono der o nome); plantas.md e ideias.md saem (o que plantas.md diz vai para retratos.md).
+
 ## FEITO 11/12 20:xx — O NOVO ARGUS, o que entrou (dono 19:41: "pode implementar tudo… NÃO faça conferências ou simulações") · backup: backup-2026-12-11-antes-novo-argus
 - **A bateria nova** (tools/bateria.py, a mesma função `mede`, sem cópia): renascer quando G ≥ R (o que já gastou relendo o que cresceu ≥ o custo de nascer) ou parada > 1 h com acordar mais caro que nascer; preços medidos (LER 0,05 · ESCREVER 2); diz o MOTIVO. Saiu o limite fixo N ≤ 20. Sem o registro da conversa (esta sessão da nuvem: "não achei a conversa", visto 19:45), só a pausa fala (`sem_medida`). O `status.py` mostra o conselho também no `comeco`; o Argus lê o motivo (pede_stella._andamento).
 - **O mapa dos planos, o como fazer e a interpretação** (memoria/planos.py): tipos novos `interpretação` ([espera] = a confirmar · [vale] = o dono confirmou) e `como-fazer` (o endereço do esboço); `planos.py mapa` · `cartao` (o que a sessão lê ao nascer) · `falas "assunto"` (as palavras exatas). Preenchidos os dois assuntos do Argus: 11 interpretações, TODAS [espera] (só o dono confirma), 2 como-fazer. Os outros 16 assuntos aparecem no mapa como FALTA.
