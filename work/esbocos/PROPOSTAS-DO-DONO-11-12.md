@@ -1272,3 +1272,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Quase la, concordo com seus pontos (ESPERA NÃO FAÇA NADA AINDA), mas você esqueceu de analizar o sistema de memória também que o Argus e os robôs irão utilizar
 (Contexto: a sessão analisou a memória: três partes em três casas que não se falam — aprende e conversa na nuvem, planos no git — mais seis lugares de saber; os robôs não leem os planos; a 1b não junta mais com o main; o ponto central: um lugar só que todos alcancem.)
 > Concordo, por isso eu quero juntar
+
+336 · 12/12 (a fênix da ESBOCO) · Contexto: o esboço "a memória junta" tinha três casas (Argus · Elia separada, só na nuvem · a loja) e o achado de que os planos da Elia estavam no projeto.
+> Pensando bem não faz sentido a elia ficar de fora, ela só vai ter o oficio dela, simples, assim ela pode se comunicar comigo
