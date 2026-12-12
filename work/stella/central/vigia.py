@@ -353,6 +353,15 @@ OLHO_TAREFA = ('O Argus está na mesa com o dono e precisa de um FATO do projeto
                '"PARA O DONO: <a resposta em até 2 frases, em português, dizendo de onde tirou>".')
 
 
+def fala_do_olho(s, r):
+    """o que o Argus diz quando o olho `s` termina (r = o resultado dele), num lugar só: na mesa (chama_olho) e no chat (as pendentes
+    do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
+    if r.get('estado') == 'pronto':
+        txt = str(r.get('resumo') or ''); m = re.search(r'PARA O DONO:\s*(.+)', txt)
+        return ('A %s conferiu, senhor: %s' % (s, (m.group(1) if m else txt).strip().strip('"')))[:500]
+    return 'Senhor, a %s não conseguiu conferir: %s' % (s, str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
+
+
 def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
     """O ARGUS CHAMA O OLHO (dono 08/12 18:17: "o exemplo PERFEITO"): o pedido ao olho–PC da sessão (pelo plano primeiro; o plantão
     roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
@@ -367,12 +376,7 @@ def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=No
         time.sleep(espera)
         r = (resultado or T.resultado)(raiz or casa.raiz(), {'id': pid, 'papel': s})
         if not r or r.get('estado') not in T.ESTADOS_FIM: continue
-        if r['estado'] == 'pronto':
-            txt = str(r.get('resumo') or '')
-            m = re.search(r'PARA O DONO:\s*(.+)', txt)
-            fala(('A %s conferiu, senhor: %s' % (s, (m.group(1) if m else txt).strip().strip('"')))[:500])
-        else: fala('Senhor, a %s não conseguiu conferir: %s' % (s, str(r.get('motivo') or r.get('resumo') or r['estado'])[:300]))
-        return pid
+        fala(fala_do_olho(s, r)); return pid
     fala('Senhor, a %s ainda não terminou de conferir (o PC pode estar ocupado ou desligado). Pergunte de novo daqui a pouco.' % s)
     return pid
 

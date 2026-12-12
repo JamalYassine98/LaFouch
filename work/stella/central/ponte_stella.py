@@ -580,7 +580,7 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
-            _pendente(CX, doc, T); log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
+            _pendente(CX, doc, T, argus=True); log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
             return None   # a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
@@ -597,9 +597,11 @@ def conversa(CX, doc, robo, pensa=None, log=print):
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
 
 
-def _pendente(CX, doc, trabalhos):
+def _pendente(CX, doc, trabalhos, argus=False):
+    """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
+    'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id') if k in doc}, 'trabalhos': trabalhos, 'em': time.time()})
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id') if k in doc}, 'trabalhos': trabalhos, 'em': time.time(), 'argus': argus})
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -627,7 +629,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None):
             elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
             falas.append({'sessao': t['sessao'], 'texto': txt[:640]})
-        try: responde(c['doc'], 'feito', json.dumps({'falas': falas}, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
+        import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
+        res = {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': falas}
+        try: responde(c['doc'], 'feito', json.dumps(res, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
         except urllib.error.HTTPError as e:
             if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)
             else: log('conversa do PC RECUSADA pela nuvem (%s): %s — não adianta tentar de novo' % (e, c['doc'].get('_id')))   # 4xx não muda repetindo
