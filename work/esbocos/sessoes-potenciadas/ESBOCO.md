@@ -343,6 +343,14 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
 8. O leitor da frase (absorve D4) — com a outra ESBOCO.
 9. Quem paga — por último (dono 06:53).
 
+**C · O INVENTÁRIO DE TODOS OS ARQUIVOS (12/12 09:2x, por programa; nada mexido)** — sessoes-potenciadas/inventario.tsv: os 3.508
+arquivos de work/stella, tools, .github/workflows, functions, .claude/agents, docs e work/esbocos, cada um com a CAIXA do fluxograma e
+quantos arquivos apontam para ele. 540 sem ninguém apontando (nem pelo nome nem por uma pasta que o código lê) = CANDIDATOS, não lixo
+provado: a conta é grosseira (ex.: 34 retratos do app aparecem sem ninguém, mas o código os lê pela pasta) — cada um se confere por dentro na
+família dele, e só sai com o dono. Os maiores grupos: docs/status 190 (o andamento antigo das sessões) · esbocos/argus-aro-banco 85 ·
+argus-sala 45 · voz-fonemas 40 · voz-fala 24 · central-pc 22 · robos/argus 54 · work/stella/casa_antes.json (o mapa de antes da casa, 05/12).
+Ainda SEM caixa decidida (a ler por dentro na família): tools/ (41), functions/ (72), os robôs do GitHub (25) e docs/ (58).
+
 **C · O QUE AINDA NÃO LI POR DENTRO** (leio a família inteira antes de mexer nela): setor_app, setor_site e setor_nuvem por dentro · maos
 por dentro · robos/semp · os 4 jeitos do crachá · as provas · functions/ e as regras · o corpo de tools/status.py e tools/bateria.py.
 
