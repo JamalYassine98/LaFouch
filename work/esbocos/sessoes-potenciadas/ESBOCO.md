@@ -435,27 +435,27 @@ Os problemas: (1) três casas que não se falam — o robô não escreve nos pla
 (2) as falas do dono em três lugares (a conversa dos robôs na nuvem, a mesa no app, as PROPOSTAS); (3) o que ela sabe repetido (livros,
 Caderno, lições); (4) os robôs não leem os planos; (5) a reestruturação 1b ("a memória numa pasta só", ramo pc/esboco/esboco-1211-173801:
 aprende → memoria/licoes.py, memoria.py → memoria/conversa.py, guarda → memoria/) NÃO junta mais com o main (mexido hoje): precisa ser
-refeita por cima do de hoje; (6) o molde do dono de 11/12 (falas 180–189) não foi feito. (O (7) de antes — a Elia fora do projeto — foi
-SUPERADO pelo dono, fala 336: "não faz sentido a elia ficar de fora, ela só vai ter o oficio dela, simples".)
-### O molde (as palavras do dono, falas 181–189) com os NOMES QUE JÁ EXISTEM (fala 187: "tomar cuidado com os nomes")
-- SABE = o que ela aprendeu → as LIÇÕES e as FICHAS (aprende) · ESTUDA = a lista do que falta → a FILA DO ESTUDO (estudo) · RACIOCÍNIO = a
-  ferramenta que estuda a lista e guarda no Sabe → a ESCOLA (estudo.faz e as travas), não guarda nada · CONVERSAS = o que é falado (chat,
-  mesa, reunião, sessões) → a CONVERSA (memoria.py), e dali vai para o Estuda ou para os Ofícios · OFÍCIOS = os PLANOS, UM POR ROBÔ (o
-  ofício que o código já usa): argus (app, conserto, manutenção, laboratório) · elia · semp · titan · lulinet · laulinet — e "todos".
-  A ELIA É COMO OS OUTROS (dono 12/12, fala 336: "ela só vai ter o oficio dela, simples, assim ela pode se comunicar comigo"): nada de
-  casa separada. O mesmo corte por ofício vale para o Sabe e as Conversas (falas 183, 185).
+refeita por cima do de hoje; (6) o molde do dono de 11/12 (falas 180–189) não foi feito; (7) a sessão separou a memória por LUGAR (casas,
+arquivos) — errado: a Stella é uma só (falas 336–339).
+### A CORREÇÃO DO DONO (12/12, falas 336–339): a Stella é UMA, então a memória é UMA — nada de casas nem de separar por lugar
+- UM LUGAR SÓ: o que ela sabe, o que estuda, as conversas e os planos ficam no mesmo caderno (a porta da nuvem; o git é cópia de leitura).
+- O OFÍCIO É UMA ETIQUETA, não uma casa: cada linha leva ofício · assunto · tipo · estado ("cada mensagem guardada pelo TIPO e pelo
+  ASSUNTO, não pelo lugar" — 11/12). A Elia é só a etiqueta "elia", como o Semp é "semp" (fala 336: "ela só vai ter o oficio dela").
+- QUEM LÊ FILTRA PELA ETIQUETA: cada robô lê o do ofício dele e o de "todos" — "assim cada robô sabe exatamente qual é seu trabalho".
+- OS ROBÔS SE FALAM PELO SISTEMA DE COMUNICAÇÃO ÚNICO (fala 339: "o sistema de comunicação, que tem o fluxograma" — a faixa "O caminho de
+  uma frase" do circuito, fala 326: "o sistema de comunicação é um só"): a mensagem de um robô a outro entra pelo MESMO caminho de uma
+  frase do dono (o leitor → a memória → a escada → a junção → a resposta), com a etiqueta de quem fala e para quem; o dono vê tudo (o
+  "quem conversa com quem" do mapa, §3). Nada de ferramenta à parte.
+- O molde de 11/12 (Sabe · Estuda · Raciocínio · Conversas · Ofícios, falas 181–189) fica como os NOMES das partes do mesmo caderno, com os
+  nomes que já existem no código; os "três grupos" eram uma forma de olhar, não lugares separados.
 ### A proposta, em partes (cada uma: backup em ramo → mudar → a prova dos arquivos mexidos → o dono testa na mesa)
-1. UMA PASTA: refazer a 1b por cima do main de hoje (o carimbo, o mapa, a junção já estão lá): a memória inteira em `work/stella/memoria/`,
-   com uma porta só. Só os caminhos mudam; nada do que ela responde.
-2. UMA CASA: tudo passa pela porta da nuvem (guarda.py) — os PLANOS também (a regra nova liberada pelo dono, fala 334) e as FALAS do dono
-   (a Conversa ganha o lugar "sessão"; as PROPOSTAS viram a cópia gerada). O projeto (git) fica com a CÓPIA que as sessões leem. O ponto
-   técnico: a sessão na nuvem do Claude não tem o crachá — quem leva o que ela escreveu no git para a nuvem é o plantão do PC (que tem), ou
-   um robô do GitHub com o segredo; a decidir no estudo da parte.
-3. O OFÍCIO EM TUDO: os planos, as lições e as conversas guardam o ofício (um por robô + todos) — já é assim nas lições e nos planos;
-   falta nas conversas. A Elia entra igual (o `planos/elia.md` fica onde está).
-4. QUEM LÊ: os robôs e o Argus leem o cartão do assunto (Ofícios) junto das 12 falas e das lições; as sessões e os olhos, o mesmo cartão.
-   (É o "os robôs guardam na hora", que entra aqui como a parte do uso.)
-5. O QUE ELA SABE NUM LUGAR: os livros já viram lições (le_livros); o Caderno FICA (dono 10/12 10:18: "vai ser útil pro futuro"); os
-   resumos do dia e os cartões da Fênix continuam cópias de leitura, gerados da memória.
+1. UMA PASTA: refazer a 1b por cima do main de hoje: a memória inteira em `work/stella/memoria/`, com uma porta só. Só os caminhos mudam.
+2. UM CADERNO NA NUVEM: tudo pela porta da nuvem (guarda.py) — também os planos (regra liberada, fala 334) e as falas do dono (a conversa
+   ganha o lugar "sessão"; as PROPOSTAS viram cópia gerada). O git fica com a cópia que as sessões leem. Quem leva o que a sessão escreveu
+   no git para a nuvem: o plantão do PC ou um robô do GitHub (a decidir no estudo da parte).
+3. A ETIQUETA EM TUDO: ofício · assunto · tipo · estado nas lições (já têm), nos planos (já têm) e nas conversas (falta o assunto e o tipo).
+4. QUEM LÊ: os robôs, o Argus e as sessões leem pelo filtro da etiqueta (o cartão do assunto + as 12 falas + as lições do ofício).
+5. A CONVERSA ENTRE ROBÔS pelo caminho de uma frase, com a etiqueta de quem fala e para quem (depende do leitor da frase).
+6. O QUE ELA SABE NUM LUGAR: os livros já viram lições; o Caderno FICA (dono 10/12); resumos do dia e cartões da Fênix = cópias geradas.
 ### O que o dono decide (uma de cada vez)
-1. A ordem das partes (1 → 5)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?  (A 3 — a Elia — RESPONDIDA, fala 336.)
+1. A ordem das partes (1 → 6)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?

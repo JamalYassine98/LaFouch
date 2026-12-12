@@ -1275,3 +1275,14 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 336 · 12/12 (a fênix da ESBOCO) · Contexto: o esboço "a memória junta" tinha três casas (Argus · Elia separada, só na nuvem · a loja) e o achado de que os planos da Elia estavam no projeto.
 > Pensando bem não faz sentido a elia ficar de fora, ela só vai ter o oficio dela, simples, assim ela pode se comunicar comigo
+
+337 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão anotou a fala 336 marcando como "superada" a fala de 11/12 14:18 (sobre o jeito da Elia conversar) e trocou os três grupos por "um por robô, nada de casa separada".
+> NÃO sua anotação ta errada
+> Vamos lá, por isso eu te falei para juntar, esta mal organizado, primeiro me diga o que é a stella
+(Contexto: a sessão disse: o cérebro; mora na nuvem e fica mais forte com o PC; central + memória + cérebro; os seis robôs são as áreas dela.)
+338 · 12/12
+> Exatamente, então por que você ta separando?
+(Contexto: a sessão disse que separou por lugar e que o certo é uma memória só: o ofício é etiqueta, quem lê filtra; desfazer o "superada".)
+339 · 12/12
+> Exato, assim cada robô sabe exatamente qual é seu trabalho, mas também tem a ferramenta de COMUNICAÇÃO para eles comunicarem entre si
+> O sistema de comunicação, que tem o fluxograma
