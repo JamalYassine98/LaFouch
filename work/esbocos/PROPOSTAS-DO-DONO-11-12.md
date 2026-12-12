@@ -1373,3 +1373,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Vamos analizar. Que metodologia usamos para o ouvido que funcionou, que não aplicamos no leitor?
 > Exatamente, assim ele tem a mesma capacidade inicial, também tem mais um detalhe muito importante, que pode ajudar
 > Existe um monte de informação que explica os contextod, atualmente você só esta dando o gabarito certo? No ouvido ele dava o contexto também
+> Isso, por que palavra solta tem um significado, mas uma frase completa tem outro
