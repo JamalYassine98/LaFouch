@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 15:50:48",
  "onde": "nuvem",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 5.83
+ "gasto_hoje_usd": 5.83,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.03,
+  "cinco_horas": 0.01,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 15:51:08",
+ "minutos": 0.2,
+ "resumo": "ok",
+ "voltas": 1,
+ "custo_usd": 0.0036076100000000002,
+ "tokens": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 17104,
+  "cache_read_input_tokens": 13511,
+  "output_tokens": 4,
+  "falas": 1
+ }
 }
