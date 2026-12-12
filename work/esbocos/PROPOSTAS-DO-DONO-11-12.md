@@ -1267,3 +1267,8 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 334 · 12/12 (a fênix da ESBOCO) · Contexto: a 2ª pergunta do esboço "os robôs guardam na hora": os planos passam a morar na nuvem e isso pede uma regra nova no firestore.rules; a ESBOCO só tinha a autorização da regra de teste do banco de falas — "O senhor me libera esta também, só para a coleção dos planos?"
 > Sim
+
+335 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão analisou o Argus (o que falta para ser usado como uma sessão); o dono:
+> Quase la, concordo com seus pontos (ESPERA NÃO FAÇA NADA AINDA), mas você esqueceu de analizar o sistema de memória também que o Argus e os robôs irão utilizar
+(Contexto: a sessão analisou a memória: três partes em três casas que não se falam — aprende e conversa na nuvem, planos no git — mais seis lugares de saber; os robôs não leem os planos; a 1b não junta mais com o main; o ponto central: um lugar só que todos alcancem.)
+> Concordo, por isso eu quero juntar

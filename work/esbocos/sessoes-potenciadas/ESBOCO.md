@@ -420,3 +420,41 @@ O olho do PC nasce com ~20 mil e cresce ~1.750 por volta (medido 11/12); o peso 
 Claude. Então a "opção 3" do Argus NÃO é 30× mais cara (a conta de antes estava errada). O que pesa no Argus: (a) cada olho paga o "se ligar"
 de novo (CLAUDE.md inteiro + papel + cartão) — o "ler uma vez" ataca isso; (b) um olho que trabalha muito numa tarefa grande (até 60 min,
 a releitura cresce com o quadrado) — repartir em partes ataca isso.
+
+## A MEMÓRIA JUNTA (ESBOCO 12/12 — o dono: "Concordo, por isso eu quero juntar") — ESBOÇO, ESPERANDO O DONO · nada mexido
+### O que foi visto (só lendo)
+| Parte | Código | Onde mora | Quem escreve | Quem lê |
+|---|---|---|---|---|
+| o que ela APRENDE (lições, fichas e fatos, casos, a fila do estudo) | cerebro/aprende.py, estudo.py | nuvem (guarda.py) | robôs, comandos do dono, o estudo | robôs, a cada mensagem |
+| o que ela LEMBRA (cada fala com cada robô) | cerebro/memoria.py | nuvem | robôs | robôs (só as 12 últimas) |
+| os PLANOS (as palavras do dono por ofício e assunto) | memoria/planos.py | projeto (git) | só as sessões | só sessões e olhos |
+E mais seis lugares de "saber" fora das três: os 10 livros (conhecimentos/), o Caderno (vereditos, no projeto), os resumos do dia
+(memoria/camadas/), as falas do dono (PROPOSTAS-DO-DONO-*.md, escritas à mão pelas sessões), os cartões FENIX-*.md, o índice da busca
+(~/.stella, só na máquina).
+Os problemas: (1) três casas que não se falam — o robô não escreve nos planos (git), a sessão não grava na nuvem (o 403 do "colhido");
+(2) as falas do dono em três lugares (a conversa dos robôs na nuvem, a mesa no app, as PROPOSTAS); (3) o que ela sabe repetido (livros,
+Caderno, lições); (4) os robôs não leem os planos; (5) a reestruturação 1b ("a memória numa pasta só", ramo pc/esboco/esboco-1211-173801:
+aprende → memoria/licoes.py, memoria.py → memoria/conversa.py, guarda → memoria/) NÃO junta mais com o main (mexido hoje): precisa ser
+refeita por cima do de hoje; (6) o molde do dono de 11/12 (falas 180–189) não foi feito; (7) os planos da ELIA estão no projeto
+(`memoria/planos/elia.md`), e o dono disse que os assuntos com a Elia não podem morar no projeto (fala 182: "por isso eu dividi em 3 casas").
+### O molde (as palavras do dono, falas 181–189) com os NOMES QUE JÁ EXISTEM (fala 187: "tomar cuidado com os nomes")
+- SABE = o que ela aprendeu → as LIÇÕES e as FICHAS (aprende) · ESTUDA = a lista do que falta → a FILA DO ESTUDO (estudo) · RACIOCÍNIO = a
+  ferramenta que estuda a lista e guarda no Sabe → a ESCOLA (estudo.faz e as travas), não guarda nada · CONVERSAS = o que é falado (chat,
+  mesa, reunião, sessões) → a CONVERSA (memoria.py), e dali vai para o Estuda ou para os Ofícios · OFÍCIOS = os PLANOS, em três casas: o
+  ARGUS (app, conserto, manutenção, laboratório) · a ELIA (separada, fora do projeto) · a LOJA (Semp, Titan, Luna, Lana) — e "todos".
+  O mesmo corte de três casas vale para o Sabe e as Conversas (falas 183, 185).
+### A proposta, em partes (cada uma: backup em ramo → mudar → a prova dos arquivos mexidos → o dono testa na mesa)
+1. UMA PASTA: refazer a 1b por cima do main de hoje (o carimbo, o mapa, a junção já estão lá): a memória inteira em `work/stella/memoria/`,
+   com uma porta só. Só os caminhos mudam; nada do que ela responde.
+2. UMA CASA: tudo passa pela porta da nuvem (guarda.py) — os PLANOS também (a regra nova liberada pelo dono, fala 334) e as FALAS do dono
+   (a Conversa ganha o lugar "sessão"; as PROPOSTAS viram a cópia gerada). O projeto (git) fica com a CÓPIA que as sessões leem. O ponto
+   técnico: a sessão na nuvem do Claude não tem o crachá — quem leva o que ela escreveu no git para a nuvem é o plantão do PC (que tem), ou
+   um robô do GitHub com o segredo; a decidir no estudo da parte.
+3. AS TRÊS CASAS: os planos, as lições e as conversas guardam a casa (argus · elia · loja · todos); a casa da ELIA mora só na nuvem
+   (o `planos/elia.md` sai do projeto, com backup).
+4. QUEM LÊ: os robôs e o Argus leem o cartão do assunto (Ofícios) junto das 12 falas e das lições; as sessões e os olhos, o mesmo cartão.
+   (É o "os robôs guardam na hora", que entra aqui como a parte do uso.)
+5. O QUE ELA SABE NUM LUGAR: os livros já viram lições (le_livros); o Caderno FICA (dono 10/12 10:18: "vai ser útil pro futuro"); os
+   resumos do dia e os cartões da Fênix continuam cópias de leitura, gerados da memória.
+### O que o dono decide (uma de cada vez)
+1. A ordem das partes (1 → 5)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?  3. A casa da Elia só na nuvem?
