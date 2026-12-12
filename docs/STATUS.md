@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço visual: esboços nas Pendências | work/esbocos/mesa-no-argus |
 
 ## Fila
 
