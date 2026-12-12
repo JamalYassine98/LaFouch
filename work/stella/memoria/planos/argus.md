@@ -208,3 +208,4 @@
 - [decidida] decisão (11/12 22:11 · chat ESBOCO) “te dei autorização para acessar a pasta stella, você também tem autorização total da nuvem, app implementa”
 - [vale] correção (11/12 22:16 · chat ESBOCO) “e lembre-se TESTE TUDO NO APP DE VERDADE, nada de simulações, a mesa vai ficar aberta até você terminar tudo, entendeu?”
 - [vale] decisão (11/12 22:20 · chat ESBOCO) “Sobre a sessão pc certifique-se de que ela te responde, eu não vou poder verificar. Preciso dormir”
+- [vale] decisão (12/12 05:39 · chat ESBOCO) “Esse é o objetivo, juntar tudo, deixar bem estruturado”
