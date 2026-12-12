@@ -105,7 +105,9 @@
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
       return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em), vt].filter(Boolean).join(' · ')) + '</small>' +
-        (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p>' +
+        // A STELLA TRABALHANDO (dono 12/12 18:30: "algo assim mas com a stella no lugar"): o globo com a cruz respirando e o passo em que o
+        // pedido está (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+        (m.pensando ? '<span class="cvTrab"><svg class="cvStella" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg><small>' + esc(m.passo || 'pensando…') + '</small></span>' : cvTexto(m.texto)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {

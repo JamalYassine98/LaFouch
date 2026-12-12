@@ -3322,6 +3322,9 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a cai
 .cvz .tvB.err{color:var(--bad)}
 .cvz .tvB small{color:var(--mute);font-size:12px}
 .cvz .tvQuem{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.cvz .cvTrab{display:flex;align-items:center;gap:8px}
+.cvz .cvStella{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.6;stroke-linecap:round;animation:cvRespira 1.6s var(--ease) infinite alternate}
+@keyframes cvRespira{from{opacity:.45;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
 .cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
 .cvz .cvAnt{border-bottom:1px solid var(--line)}
 .cvz .cvAnt summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}

@@ -1,7 +1,7 @@
 {
- "nome": "5.82.5",
+ "nome": "5.82.6",
  "notas": [
-  "O Argus espera a resposta de verdade: com o PC desligado ele não some em 1 minuto — a resposta chega quando o trabalho termina, inclusive a de quem ele chamou."
+  "Com o PC desligado, a Stella mostra o que está fazendo: no lugar do \"pensando…\", o globo dela e o passo (chamando a Esboço, lendo, conferindo)."
  ],
- "build": 688
+ "build": 689
 }
