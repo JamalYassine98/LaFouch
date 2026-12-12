@@ -8,8 +8,10 @@
  "comeco": "2026-12-11 22:27:23",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "motivo": "o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)",
+ "fim": "2026-12-11 22:40:00"
 }
