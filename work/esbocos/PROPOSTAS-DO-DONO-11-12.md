@@ -1331,3 +1331,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 345 · 12/12 (a 4ª fênix da ESBOCO) · Contexto: a sessão contou a junção das repetidas e a medida com números demais.
 > Não entendi nada
+> Você recomenda?
