@@ -1328,3 +1328,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > 1. Concordo. Mas atualmente não é uma unica ferramenta? / 2. concordo e você facilmente pode ajudar com isso. / 3. concordo
 (Contexto: a sessão: hoje são duas peças em dois lugares — o leitor (cerebro/leitor) e a junção (dentro de memoria/aprende.py, lugar errado); são as duas pontas do sistema de comunicação e devem morar juntas, no cérebro; o material: as conversas reais, listas abertas, e colher com o Claude só com a autorização e o teto do dono.)
 > Excelente, então o plano esta decidido, pode começar
+
+345 · 12/12 (a 4ª fênix da ESBOCO) · Contexto: a sessão contou a junção das repetidas e a medida com números demais.
+> Não entendi nada
