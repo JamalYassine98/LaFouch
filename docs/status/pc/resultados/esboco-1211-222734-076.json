@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:58:39",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.14,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:03:42",
+ "minutos": 4.8,
+ "resumo": "Conferi todo o \"titan\" em \"es\" (`titan-es`, `-2` e `-3`): 259 situações lidas, 35 respostas tiradas, nenhuma situação sai inteira, 14 dúvidas resolvidas e 2 vão ao dono. Não rodei provas nem testes. Só gravei o arquivo da conferência.\n\n- **Situações lidas:** 83 em `titan-es`, 89 em `-2` e 87 em `-3`.\n- **Linhas gravadas:** 42 situações mudam. O script de dígitos, moeda e hora só achou ruído, então a decisão veio da leitura de cada situação.\n- **Respostas tiradas:** 35. Os motivos principais são estas afirmações:\n  - estado do sistema que o robô não sabe (\"nada urgente\", \"todo en orden\");\n  - fato inventado;\n  - promessa que a frase não pediu;\n  - resposta sem sentido;\n  - Elia citada como colega ou com função errada.\n- **Situações que saem inteiras:** nenhuma. As respostas do Titan sobre preço, câmbio e contas só dizem \"vou conferir os números\", sem afirmar valor. A regra da digital, de não mudar nada sem o \"sim\" do dono, está documentada no `COMO-SAO-OS-ROBOS.md`. Luna e Lana são apelidos válidos de Lulinet e Laulinet.\n- **Dúvidas resolvidas:** 14.\n\n| Categoria decidida | Linhas |\n|---|---|\n| cumprimento | madrugada, \"cómo está usted\", voltar do médico |\n| sentimento | está triste |\n| ordem geral | confiar no dono |\n| trabalho | preocupado com dinheiro, comemorar venda boa, \"o dono é pão-duro\", impostos |\n| jeito de responder | pedir paciência, pedir opinião, pedir para relaxar |\n| momentos delicados | não está bem de saúde |\n| reclamação e elogio ao robô | brincar de trocar o robô |\n\n- **Ao dono (2):** as linhas 18 (contar um segredo) e 19 (não contar ao Semp), ambas em `titan-es-3`. Faltam categoria de sigilo e a decisão sobre se os robôs podem prometer calar. Isso depende de a memória ser compartilhada entre eles.\n- **Aviso:** a situação `do-que-o-robo-gosta` aparece com o mesmo nome em três linhas de assuntos diferentes (33 e 39 em `titan-es-2`, 41 em `titan-es-3`). Quem usar o nome como chave vai misturá-las.\n\nArquivo: `work/esbocos/stella-estudo/colheita/conferido/titan-es.jsonl`. Está commitado e enviado no ramo `lf-pc/esboco/esboco-1211-222734-076`. O ramo que a tarefa nomeava (`pc/esboco/esboco-1211-222734-076`) não foi usado, porque o ramo atual já era outro.",
+ "voltas": 39,
+ "custo_usd": 1.0950819,
+ "tokens": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 148443,
+  "cache_read_input_tokens": 2618059,
+  "output_tokens": 1322,
+  "falas": 31
+ }
 }
