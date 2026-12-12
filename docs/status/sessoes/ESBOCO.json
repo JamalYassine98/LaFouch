@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "decisão do dono: libera a regra dos planos na nuvem",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797073250.2795324,
@@ -44,17 +46,17 @@
    "r": "a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)"
   }
  ],
- "leu": 1797073247.0529394,
+ "leu": 1797073368.543369,
  "bateria": {
-  "C": 386479,
+  "C": 388070,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1250217,
-  "E": 10817,
-  "N": 41.9,
+  "G": 1282901,
+  "E": 10897,
+  "N": 41.6,
   "F": 4,
-  "passos": 219,
+  "passos": 222,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +75,9 @@
    0,
    0,
    2,
+   0,
    0
   ],
-  "em": 1797073250.3290207
+  "em": 1797073369.0185182
  }
 }
