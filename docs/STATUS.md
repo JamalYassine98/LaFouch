@@ -277,6 +277,7 @@
 - **reuniao-unica** — implementar — APROVADO 08/12 (uma reunião só + cada olho é uma sessão); ESBOCO monta o montável sobre o chat único, depois a prova no celular na mesa
 - **reuniao-voltar-e-esboco-no-app** — IMPLEMENTAR — aprovado pelo dono 07/12 00:34–00:36 (APP: '‹ INÍCIO' na Reunião + esboço abre no app pelo pacote · NUVEM: mesa nova fecha as anteriores · ESBOCO: pacote dos esboços feito, f14d35608)
 - **reuniao** — OK ESBOCO 22:04 (fb25dd914) — APP sobe v655, selo, publica só no Teste
+- **robos-guardam-na-hora** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'OS ROBÔS GUARDAM NA HORA')
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
 - **sala-argus-2** — IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
