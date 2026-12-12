@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:54:55",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.6,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 02:00:07",
+ "minutos": 5.0,
+ "resumo": "Conferi as 210 situações da volta 6 (105 em pt, 105 em es), mas a leitura do es não foi igual nas duas metades. O resultado está commitado e enviado ao ramo `lf-pc/esboco/esboco-1212-015358-361`, no arquivo `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-momentos-delicados.jsonl` (210 linhas).\n\n**Como li:**\n- O pt eu li inteiro, resposta por resposta.\n- O es eu li inteiro até a situação 60. Daí em diante li só as respostas, sem os jeitos.\n- No es o texto é tradução 1:1 do pt. Por isso reaproveitei os achados do pt e corrigi o que muda na língua. Isso vale para o es 26–104, onde li as respostas e não os jeitos, que foram checados só por script.\n- Não rodei nenhuma prova nem teste, e nada fora da pasta foi tocado.\n\n**Totais:**\n\n| | pt | es |\n|---|---|---|\n| Situações lidas | 105 | 105 |\n| Respostas a tirar | 85 | 130 |\n| Situações inteiras fora | 0 | 0 |\n| Categorias corrigidas | 0 | 0 |\n\n- **Jeitos a tirar:** 105 no total, um por situação, nos dois arquivos. Em quase toda situação um dos 15 jeitos está na outra língua (espanhol dentro do pt, português dentro do es). Detectei por script, com checagem manual dos casos que falharam. Os achados do es são os mais incertos.\n- **Por que tirei as respostas:**\n  - Afirmam fato que ninguém sabe, como \"ele sabia que o senhor o amava\".\n  - Supõem detalhe que só um jeito traz: irmã, mãe viva, \"criado como filho\".\n  - Dão conselho ou empurram decisão, como as de sacrificar o pet.\n  - Soam frias, estranhas ou erradas: \"Seja rápido\", \"Graças a Deus\", \"Meus sentimentos pelo susto\".\n  - Tratam o cliente por \"senhor\", ou por \"senhora\" quando o jeito não diz o gênero.\n- **Só no es:**\n  - \"Mi pésame\" fora de morte, nas situações 34–104. Marquei só os não-luto.\n  - \"Con confianza\" como tradução errada de \"fique à vontade\".\n  - \"Respeto e ánimo\" e \"cuide su pareja\", que estão erradas.\n\n**Ao dono:**\n- O jeito em outra língua em todas as situações parece vir do gerador. Se for de propósito (troca de língua), ignore os `tira_jeitos`. Se não for, o gerador precisa de ajuste.\n- Nas linhas com `para: dono`, \"senhor\" fica, porque o dono é quem fala. Só tirei \"senhor\"/\"señor\" nas linhas de cliente. O dono decide se quer outra regra.\n\nApaguei os arquivos temporários de trabalho antes do commit.",
+ "voltas": 40,
+ "custo_usd": 1.4076014999999997,
+ "tokens": {
+  "input_tokens": 70,
+  "cache_creation_input_tokens": 174103,
+  "cache_read_input_tokens": 3774695,
+  "output_tokens": 1251,
+  "falas": 35
+ }
 }
