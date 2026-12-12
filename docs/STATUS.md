@@ -258,7 +258,7 @@
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
 - **mesa-gemeas** — SUBSTITUÍDO 06/12 22:33 por argus-recepcao (regra 7)
 - **mesa-mais-sessoes** — esboço a fazer (ESBOCO) — dono 21:53: adicionar sessões depois que a mesa já foi criada (o '+')
-- **mesa-no-argus** — IMPLEMENTANDO — feito: o Argus sem a reunião (1–3, nuvem de teste) e os esboços nas Pendências (v690, Teste); falta: a mesa abre pelo Pode › e o cartão Mesa sai da Stella; o 4 (quem pegou)
+- **mesa-no-argus** — IMPLEMENTADO no TESTE v691 (12/12 20:3x) — o pacote inteiro: Stella sem o cartão Mesa, a mesa pelo pedido no chat + Pode ›, os esboços nas Pendências; o Argus sem a reunião (nuvem). Esperando o teste do dono na mesa. Falta o 4 (quem pegou).
 - **mesa-sem-prazo** — IMPLEMENTAR — aprovado pelo dono 06/12 23:40–23:45 (um pacote: NUVEM última atividade + regras + faxina · APP sem fim pelo vence + Fechar com confirmação + sai o 'até HH:MM' · ESBOCO/PC feito no main d697307be)
 - **mesa-sessao-ve-celular** — APROVADO 06/12 20:33 — esboço refinado a fazer (ESBOCO), depois IMPLEMENTAR
 - **mesa-video** — IMPLEMENTAR — APROVADO 06/12 21:13 (pacote com a Stella inteligente). V1 primeiro: ESBOCO faz o Transmissor + o montável do <video> e a regra; depois PC/NUVEM/APP

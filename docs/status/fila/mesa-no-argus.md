@@ -1,2 +1,2 @@
-IMPLEMENTANDO — feito: o Argus sem a reunião (1–3, nuvem de teste) e os esboços nas Pendências (v690, Teste); falta: a mesa abre pelo Pode › e o cartão Mesa sai da Stella; o 4 (quem pegou)
+IMPLEMENTADO no TESTE v691 (12/12 20:3x) — o pacote inteiro: Stella sem o cartão Mesa, a mesa pelo pedido no chat + Pode ›, os esboços nas Pendências; o Argus sem a reunião (nuvem). Esperando o teste do dono na mesa. Falta o 4 (quem pegou).
 work/esbocos/mesa-no-argus/ (1-stella.jpg, 2-argus.jpg) + item 13 de work/esbocos/sessoes-potenciadas/ESBOCO.md. Um pacote, testado na mesa.
