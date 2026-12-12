@@ -16,9 +16,29 @@
 {"arq": "laulinet-pt.jsonl", "linha": 51, "situacao": "nao-sabe-ler-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
 {"arq": "laulinet-pt.jsonl", "linha": 55, "situacao": "reclamar-do-teste-dificil", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
 {"arq": "laulinet-pt.jsonl", "linha": 56, "situacao": "pedir-desculpa", "tira": [7], "porque": ["supõe que a pessoa está nervosa (não foi dito)"], "sai_tudo": false}
-{"arq": "laulinet-pt.jsonl", "linha": 63, "situacao": "brincadeira-leve", "tira": [3], "porque": ["inventa um fato sobre a aparência do robô (óculos redondinhos)"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-pt.jsonl", "linha": 63, "situacao": "brincadeira-leve", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
 {"arq": "laulinet-pt.jsonl", "linha": 66, "situacao": "preocupado-com-a-vista-de-parente", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
 {"arq": "laulinet-pt.jsonl", "linha": 71, "situacao": "dor-ou-olhos-ardendo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
 {"arq": "laulinet-pt.jsonl", "linha": 81, "situacao": "falar-com-uma-pessoa", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "as respostas 0,2,4,5,7,8,9 prometem avisar/chamar a loja; só o dono sabe se existe esse aviso no sistema — se não existir, saem. Categoria fora do limite parece certa."}
 {"arq": "laulinet-pt.jsonl", "linha": 87, "situacao": "dono-preocupado-com-clientes-idosos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
 {"arq": "laulinet-pt.jsonl", "linha": 88, "situacao": "mais-paciencia-no-atendimento", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 10, "situacao": "pedir-para-esperar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 13, "situacao": "tosse", "tira": [8], "porque": ["receita caseira de saúde (água morninha ajuda) — dado de saúde que o robô não dá"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 19, "situacao": "desejar-boa-viagem", "tira": [6], "porque": ["supõe medo de avião (não foi dito)"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 27, "situacao": "explicacao-mais-completa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 28, "situacao": "lembrar-depois", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "as respostas 0,1,3,5,6,8,9 prometem guardar/repetir um lembrete; só o dono sabe se a Lana guarda lembretes — se não guarda, essas saem (2,4,7 já mandam anotar no papel e ficam)."}
+{"arq": "laulinet-pt-2.jsonl", "linha": 29, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 35, "situacao": "robo-usa-oculos", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "a ficha da Laulinet no COMO-SAO-OS-ROBOS diz óculos redondos no retrato; as respostas 0,1,3,9 dizem que ela NÃO usa óculos. O dono decide: ela usa ou não? Se usa, saem essas quatro."}
+{"arq": "laulinet-pt-2.jsonl", "linha": 41, "situacao": "contar-uma-conquista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 45, "situacao": "dor-nas-costas", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 49, "situacao": "tela-apagou", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 50, "situacao": "trata-como-crianca", "tira": [1], "porque": ["chama de \"o senhor\" quem fala (supõe gênero do cliente; as outras usam você)"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 51, "situacao": "desconfia-de-maquina", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 52, "situacao": "medo-de-perder-a-visao", "tira": [8], "porque": ["supõe que a pessoa tem netos (não foi dito)"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 53, "situacao": "ouve-mal", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 55, "situacao": "olhos-lacrimejando", "tira": [3], "porque": ["sugere causa (pode ser cansaço) — diagnóstico que o robô não dá"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 57, "situacao": "letras-dobradas", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 70, "situacao": "flerte", "tira": [2, 3, 5, 6, 9], "porque": ["afirma estado civil (casada)", "supõe que a pessoa tem neto", "insinua sentimento (fico vermelhinha) — convida o flerte", "afirma estado civil (solteirinha)", "coração já tem dono: ambíguo, pode encorajar"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 75, "situacao": "voltar-do-almoco", "tira": [2, 5], "porque": ["promete conferir atendimentos (a frase não pediu)", "promete ver o que o dono quiser saber (a frase não pediu)"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 81, "situacao": "elogiar-o-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 84, "situacao": "pedir-sigilo", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "as respostas 1,5,7,8,9 prometem sigilo total (inclusive que a Luna não saberá); só o dono sabe se as conversas com o robô ficam guardadas — se ficam, essas saem. Categoria fora do limite parece certa."}
