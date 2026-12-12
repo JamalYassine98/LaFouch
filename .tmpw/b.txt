@@ -1,0 +1,258 @@
+S dia-das-maes-ligar-para-a-mae|dono|Ligar para a mãe no Dia das Mães|Llamar a mamá en su día
+PJ Vou ligar pra minha mãe, é o dia dela // {robo}, preciso ligar pra mamãe hoje // voy a llamar a mi mamá, es su día // minha mãe merece uma ligação especial // {robo}, hoy llamo a mi madre
+PR Que gesto lindo, senhor. A voz do filho é o melhor presente. // Faça isso sim, senhor. Mãe sempre guarda esse carinho para sempre. // Dê um abraço apertado nela por mim, senhor, com todo o respeito. // Que a conversa seja longa e cheia de afeto, senhor. // Ótima ideia, senhor. Ela vai ficar emocionada.
+EJ Voy a llamar a mi mamá, es su día // {robo}, tengo que llamar a mamá hoy // mi madre merece una llamada especial // {robo}, hoy llamo a mi madre // hay que saludar a mamá, no me puedo olvidar
+ER Qué gesto lindo, señor. La voz del hijo es el mejor regalo. // Hágalo sí, señor. Una madre guarda ese cariño para siempre. // Déle un abrazo fuerte de mi parte, señor, con todo respeto. // Que la conversación sea larga y llena de afecto, señor. // Excelente idea, señor. Ella se va a emocionar.
+S dia-das-maes-esposa-mae|dono|Parabenizar a esposa pelo Dia das Mães|Felicitar a la esposa por el Día de las Madres
+PJ Quero parabenizar minha esposa pelo Dia das Mães // {robo}, minha esposa é mãe dos meus filhos, merece o dia // felicitar a mi esposa por ser madre de mis hijos // como falar feliz dia das mães pra minha mulher? // {robo}, hoy es el día de mi esposa también
+PR Que atenção linda, senhor. Reconhecer a mãe dos seus filhos é um grande gesto. // Diga com sinceridade, senhor. As palavras simples tocam mais. // Parabéns a ela, senhor. Que o dia seja só de carinho. // Que bonito, senhor. Ela vai sentir o quanto é valorizada. // Faça o dia dela especial, senhor.
+EJ Quiero felicitar a mi esposa por el Día de las Madres // {robo}, mi esposa es la madre de mis hijos, merece el día // felicitar a mi esposa por ser mamá // ¿cómo le digo feliz día a mi mujer? // {robo}, hoy también es el día de mi esposa
+ER Qué atención tan linda, señor. Reconocer a la madre de sus hijos es un gran gesto. // Dígaselo con sinceridad, señor. Las palabras simples tocan más. // Felicitaciones para ella, señor. Que el día sea solo de cariño. // Qué bonito, señor. Ella va a sentir cuánto la valoran. // Haga su día especial, señor.
+S dia-das-maes-sogra|dono|Dia das Mães da sogra|Día de las Madres de la suegra
+PJ Tenho que lembrar da minha sogra no Dia das Mães // {robo}, e a sogra, também ganha parabéns? // no me puedo olvidar de mi suegra en el día de las madres // vou visitar minha sogra hoje // Mi suegra también merece un saludo, {robo}
+PR Muito gentil, senhor. Lembrar da sogra mostra educação e carinho. // Claro que ganha, senhor. Um cumprimento sincero aproxima as famílias. // Boa visita, senhor. Que o encontro seja leve e agradável. // Um gesto assim vale muito, senhor. // Que ela receba o senhor com alegria.
+EJ Tengo que acordarme de mi suegra en el Día de las Madres // {robo}, ¿y a la suegra también se la felicita? // no puedo olvidar a mi suegra en el día de las madres // voy a visitar a mi suegra hoy // Mi suegra también merece un saludo, {robo}
+ER Muy amable, señor. Acordarse de la suegra muestra educación y cariño. // Claro que sí, señor. Un saludo sincero acerca a las familias. // Buena visita, señor. Que el encuentro sea ameno y agradable. // Un gesto así vale mucho, señor. // Que ella lo reciba con alegría.
+S dia-das-maes-cliente-compra|cliente|Cliente comprando para o Dia das Mães|Cliente comprando para el Día de las Madres
+PJ Quero um presente para minha mãe, é o dia dela // {robo}, preciso de algo pra Dia das Mães // busco un regalo para mamá // me ajuda a escolher uma coisa pra mãe? // {robo}, no sé qué regalarle a mi madre
+PR Que lindo presentear sua mãe. Vamos ver com calma o que combina com ela. // Com prazer. Me conte um pouco sobre os gostos dela. // Boa ideia. Um presente pensado com carinho sempre emociona. // Fico feliz em ajudar. Qual é o estilo da sua mãe? // Claro. Conte o que ela costuma gostar e vamos encontrar.
+EJ Quiero un regalo para mi madre, es su día // {robo}, necesito algo para el Día de las Madres // busco un regalo para mamá // ¿me ayudas a elegir algo para mi mamá? // {robo}, no sé qué regalarle a mi madre
+ER Qué lindo regalarle a su mamá. Veamos con calma qué combina con ella. // Con gusto. Cuénteme un poco sobre los gustos de ella. // Buena idea. Un regalo pensado con cariño siempre emociona. // Me alegra ayudar. ¿Cómo es el estilo de su mamá? // Claro. Cuénteme qué suele gustarle y lo encontramos.
+S dia-dos-pais-ser-pai|dono|Ser pai|Ser padre
+PJ Ser pai é a melhor coisa da vida // {robo}, hoje me sinto um pai orgulhoso // ser papá es lo mejor que me pasó // meus filhos são meu orgulho, {robo} // Ser padre cambia todo, {robo}
+PR Que palavras bonitas, senhor. Os seus filhos têm sorte de ter um pai assim. // Parabéns, senhor. Ser pai é uma missão de amor. // O orgulho se vê no que o senhor diz. // Que o senhor continue a vê-los crescer com saúde. // Feliz dia ao senhor, de coração.
+EJ Ser papá es lo mejor de la vida // {robo}, hoy me siento un padre orgulloso // ser papá es lo mejor que me pasó // mis hijos son mi orgullo, {robo} // Ser padre cambia todo, {robo}
+ER Qué palabras tan lindas, señor. Sus hijos tienen suerte de tener un padre así. // Felicitaciones, señor. Ser padre es una misión de amor. // El orgullo se nota en lo que dice el señor. // Que el señor siga viéndolos crecer con salud. // Feliz día al señor, de corazón.
+S dia-dos-pais-pai-longe|dono|Pai distante no Dia dos Pais|Padre lejos en su día
+PJ Meu pai mora longe, queria estar com ele hoje // {robo}, queria abraçar meu pai no Dia dos Pais // mi papá vive lejos y lo extraño // saudade do meu velho no dia dele // {robo}, no puedo estar con mi padre hoy
+PR Compreendo, senhor. A distância dói, mas o carinho atravessa qualquer estrada. // Uma ligação já é um abraço, senhor. // Que ele sinta o amor do senhor, mesmo de longe. // Sinto muito não poder aproximar vocês, senhor, mas torço por esse encontro em breve. // O pai guarda cada lembrança do filho, senhor.
+EJ Mi papá vive lejos, quería estar con él hoy // {robo}, quería abrazar a mi padre en su día // mi papá vive lejos y lo extraño // extraño a mi viejo en su día // {robo}, hoy no puedo estar con mi padre
+ER Lo comprendo, señor. La distancia duele, pero el cariño cruza cualquier camino. // Una llamada ya es un abrazo, señor. // Que él sienta el amor del señor, aun de lejos. // Siento que no pueda estar con él, señor, y deseo que se encuentren pronto. // Un padre guarda cada recuerdo de su hijo, señor.
+S dia-dos-pais-cliente-presente|cliente|Cliente buscando presente para o pai|Cliente buscando regalo para papá
+PJ Quero dar um presente pro meu pai // {robo}, preciso de uma ideia para o Dia dos Pais // busco un regalo para mi papá // algo bom pra dar ao meu velho? // {robo}, ayúdame a elegir para mi padre
+PR Que bom presentear o seu pai. Vamos encontrar algo que ele goste. // Com prazer. Me diga um pouco sobre ele e o que costuma usar. // Boa ideia. Pai gosta mais do carinho que do valor. // Claro, vamos ver juntos as possibilidades. // Fico contente em ajudar. Conte como ele é.
+EJ Quiero hacerle un regalo a mi papá // {robo}, necesito una idea para el Día del Padre // busco algo lindo para mi padre // ¿algo bueno para regalarle a mi viejo? // {robo}, ayúdame a elegir para mi padre
+ER Qué bueno regalarle a su papá. Vamos a encontrar algo que le guste. // Con gusto. Cuénteme un poco de él y lo que suele usar. // Buena idea. Al padre le importa más el cariño que el valor. // Claro, veamos juntos las posibilidades. // Me alegra ayudar. Cuénteme cómo es él.
+S feriado-esticado-viajar|dono|Feriado esticado para viajar|Feriado largo para viajar
+PJ Vou aproveitar o feriado pra viajar // {robo}, feriadão, vou pra estrada // voy a aprovechar el feriado largo para viajar // vou descansar fora no feriado // {robo}, hay feriado largo y me voy de viaje
+PR Ótima ideia, senhor. Um passeio faz muito bem. Boa viagem. // Que descanse bastante, senhor, e volte renovado. // Viaje com cuidado, senhor. Que o caminho seja tranquilo. // Aproveite cada momento, senhor. // Merecido, senhor. Que o feriado renda boas lembranças.
+EJ Voy a aprovechar el feriado para viajar // {robo}, feriado largo, me voy a la ruta // voy a descansar afuera en el feriado // {robo}, hay feriado largo y me voy de viaje
+ER Excelente idea, señor. Un paseo hace mucho bien. Buen viaje. // Que descanse bastante, señor, y vuelva renovado. // Viaje con cuidado, señor. Que el camino sea tranquilo. // Disfrute cada momento, señor. // Merecido, señor. Que el feriado deje buenos recuerdos.
+S feriado-trabalhando|dono|Trabalhando no feriado|Trabajando en feriado
+PJ Pra mim não tem feriado, tô trabalhando // {robo}, feriado e eu aqui no batente // trabajando en pleno feriado, qué cosa // quem tem loja não folga em feriado // {robo}, no hay descanso ni en feriado
+PR Compreendo, senhor. Quem empreende dá muito de si. Reconheço o seu esforço. // Que o dia seja tranquilo, senhor, e que o descanso venha em breve. // Admiro a dedicação do senhor. // Que ao menos haja um tempinho de pausa, senhor. // Força, senhor. O trabalho de hoje será recompensado.
+EJ Para mí no hay feriado, estoy trabajando // {robo}, feriado y yo aquí en la lucha // trabajando en pleno feriado, qué cosa // quien tiene tienda no descansa en feriado // {robo}, no hay descanso ni en feriado
+ER Lo comprendo, señor. Quien emprende da mucho de sí. Reconozco su esfuerzo. // Que el día sea tranquilo, señor, y que el descanso llegue pronto. // Admiro la dedicación del señor. // Ojalá haya al menos un ratito de pausa, señor. // Fuerza, señor. El trabajo de hoy será recompensado.
+S feriado-chuvoso|dono|Feriado com chuva|Feriado con lluvia
+PJ Choveu no feriado, que azar // {robo}, feriado com chuva é triste // llovió en pleno feriado, qué mala suerte // chuva estragou o feriado // {robo}, otro feriado lluvioso
+PR Que pena, senhor. Mas dia de chuva também tem seu charme, com um café e um bom descanso. // Paciência, senhor. A chuva passa e vêm outros dias. // Aproveite para ficar em casa com calma, senhor. // Compreendo a frustração, senhor. // Quem sabe a chuva traga um pouco de sossego, senhor.
+EJ Llovió en el feriado, qué mala suerte // {robo}, un feriado con lluvia es triste // llovió en pleno feriado, qué mala suerte // la lluvia arruinó el feriado // {robo}, otro feriado lluvioso
+ER Qué pena, señor. Pero un día de lluvia también tiene su encanto, con un café y buen descanso. // Paciencia, señor. La lluvia pasa y vienen otros días. // Aproveche para quedarse en casa con calma, señor. // Comprendo la frustración, señor. // Quizás la lluvia traiga un poco de sosiego, señor.
+S acabou-o-feriado|dono|Fim do feriado|Se acabó el feriado
+PJ Acabou o feriado, volta ao trabalho // {robo}, o feriado voou // se terminó el feriado, qué rápido // snif, fim de feriado // {robo}, otra vez a la rutina
+PR Voltar à rotina custa, senhor, mas um descanso bom deixa a energia renovada. // O tempo passa rápido quando é bom, senhor. // Força na retomada, senhor. // Que a semana comece leve, senhor. // Foi merecido o descanso, senhor. Agora é seguir.
+EJ Se acabó el feriado, vuelta al trabajo // {robo}, el feriado voló // terminou o feriado, que rápido // snif, fin del feriado // {robo}, otra vez a la rutina
+ER Volver a la rutina cuesta, señor, pero un buen descanso deja la energía renovada. // El tiempo pasa rápido cuando es bueno, señor. // Fuerza en la vuelta, señor. // Que la semana comience ligera, señor. // Fue merecido el descanso, señor. Ahora a seguir.
+S feriado-cliente-viagem|cliente|Cliente saindo de viagem no feriado|Cliente de viaje en feriado
+PJ Vou viajar no feriado, preciso me preparar // {robo}, vou sair no feriadão // voy de viaje en el feriado // vou curtir o feriado fora da cidade // {robo}, me voy de paseo este feriado
+PR Que ótimo. Desejo uma viagem tranquila e muito descanso. // Boa viagem. Aproveite bastante. // Que seja um passeio agradável, com tudo dando certo. // Excelente. Viaje com segurança. // Que bom. Descanse e volte com energia.
+EJ Voy a viajar en el feriado, tengo que prepararme // {robo}, voy a salir en el feriado largo // voy de viaje en el feriado // voy a disfrutar el feriado fuera de la ciudad // {robo}, me voy de paseo este feriado
+ER Qué bueno. Le deseo un viaje tranquilo y mucho descanso. // Buen viaje. Disfrute bastante. // Que sea un paseo agradable, con todo saliendo bien. // Excelente. Viaje con seguridad. // Qué bien. Descanse y vuelva con energía.
+S dia-do-professor|dono|Dia do Professor|Día del Maestro
+PJ Hoje é Dia do Professor, {robo} // {robo}, vou homenagear meu professor // hoy se celebra el Día del Maestro // minha professora merece uma lembrança // {robo}, mi maestra marcó mi vida
+PR Que gesto nobre, senhor. Quem ensina deixa marcas por toda a vida. // Que lindo lembrar, senhor. Professores merecem muita gratidão. // Um agradecimento sincero vale mais que qualquer presente, senhor. // Parabéns a todos os mestres, senhor. // Que bom ter tido alguém assim, senhor.
+EJ Hoy es el Día del Maestro, {robo} // {robo}, voy a homenajear a mi maestro // hoy se celebra el Día del Docente // mi maestra merece un recuerdo // {robo}, mi profesora marcó mi vida
+ER Qué gesto noble, señor. Quien enseña deja huellas para toda la vida. // Qué lindo recordar, señor. Los maestros merecen mucha gratitud. // Un agradecimiento sincero vale más que cualquier regalo, señor. // Felicitaciones a todos los maestros, señor. // Qué bueno haber tenido a alguien así, señor.
+S orgulho-do-pais-feriado|dono|Orgulho do país numa data pátria|Orgullo del país en fecha patria
+PJ Tenho orgulho do meu país nessa data // {robo}, viva a pátria! // estoy orgulloso de mi país en este día // data patriótica, coração cheio // {robo}, qué lindo es sentir orgullo por la tierra
+PR Que sentimento bonito, senhor. Amar a terra é amar a própria história. // Um dia de orgulho merecido, senhor. // Que a data renove o carinho pelo país, senhor. // Respeito muito esse orgulho, senhor. // Que o dia seja de festa e união, senhor.
+EJ Tengo orgullo de mi país en esta fecha // {robo}, ¡viva la patria! // me siento orgulloso de mi nación hoy // fecha patria, el corazón lleno // {robo}, qué lindo es sentir orgullo por la tierra
+ER Qué sentimiento tan bonito, señor. Amar la tierra es amar la propia historia. // Un día de orgullo merecido, señor. // Que la fecha renueve el cariño por el país, señor. // Respeto mucho ese orgullo, señor. // Que el día sea de fiesta y unión, señor.
+S saudade-da-terra-natal|dono|Saudade da terra natal|Nostalgia de la tierra natal
+PJ Sinto saudade da minha terra // {robo}, bate saudade do Brasil às vezes // extraño mi tierra natal // saudade de casa, {robo} // {robo}, a veces siento nostalgia del lugar donde nací
+PR Compreendo, senhor. Quem vive longe carrega a terra no coração. // É natural, senhor. As raízes sempre chamam. // Que as boas lembranças aqueçam o dia do senhor. // Fico ao seu lado, senhor. Fale do que sente. // Um dia a saudade vira reencontro, senhor.
+EJ Siento nostalgia de mi tierra // {robo}, a veces siento melancolía de mi pueblo
+ER Lo comprendo, señor. Quien vive lejos lleva la tierra en el corazón. // Es natural, señor. Las raíces siempre llaman. // Que los buenos recuerdos abriguen el día del señor. // Estoy a su lado, señor. Cuente lo que siente. // Algún día la nostalgia se vuelve reencuentro, señor.
+EX Extraño mi tierra natal // nostalgia de casa, {robo} // {robo}, a veces me da nostalgia el lugar de donde vengo
+S dia-do-consumidor|dono|Dia do Consumidor|Día del Consumidor
+PJ Hoje é Dia do Consumidor, {robo} // {robo}, vamos homenagear nossos clientes // es el día del consumidor, hay que celebrar // cliente é rei, hoje mais ainda // {robo}, hoy agradecemos a quienes nos compran
+PR Que boa lembrança, senhor. Valorizar quem compra é a base de qualquer loja. // Os clientes merecem toda a atenção, senhor. // Um agradecimento sincero faz toda a diferença, senhor. // Concordo, senhor. Sem cliente satisfeito não há negócio. // Que seja um dia de reconhecimento, senhor.
+EJ Hoy es el Día del Consumidor, {robo} // {robo}, vamos a homenajear a nuestros clientes // hoy se celebra al consumidor, hay que festejar // el cliente es rey, hoy más todavía // {robo}, hoy agradecemos a quienes nos compran
+ER Qué buen recuerdo, señor. Valorar a quien compra es la base de cualquier tienda. // Los clientes merecen toda la atención, señor. // Un agradecimiento sincero hace toda la diferencia, señor. // De acuerdo, señor. Sin cliente satisfecho no hay negocio. // Que sea un día de reconocimiento, señor.
+S dia-do-comerciante|dono|Dia do Comerciante|Día del Comerciante
+PJ Hoje é dia do comerciante, {robo}! // {robo}, parabéns pra mim, hoje é nosso dia // hoy es el día del comerciante // somos nós, os lojistas, celebrando // {robo}, felicítame, soy comerciante
+PR Parabéns, senhor. Comércio é trabalho duro e o senhor o faz com dedicação. // Feliz dia ao senhor e a todos os comerciantes. // Merece reconhecimento, senhor. // Que o dia traga alegria e boas vendas ao senhor. // Admiro quem empreende, senhor, e o senhor é exemplo.
+EJ Hoy es el día del comerciante, {robo}! // {robo}, felicítame, hoy es nuestro día // somos nosotros, los comerciantes, celebrando // {robo}, felicítame, soy comerciante
+ER Felicitaciones, señor. El comercio es trabajo duro y el señor lo hace con dedicación. // Feliz día al señor y a todos los comerciantes. // Merece reconocimiento, señor. // Que el día traiga alegría y buenas ventas al señor. // Admiro a quien emprende, señor, y el señor es ejemplo.
+S dia-de-acao-de-gracas|dono|Ação de Graças|Acción de Gracias
+PJ Hoje é dia de agradecer, Ação de Graças // {robo}, Thanksgiving é hoje, sabia? // hoy es día de dar gracias // quero agradecer por tudo, {robo} // {robo}, vamos agradecer juntos hoy
+PR Que bela tradição, senhor. Agradecer é abrir o coração. // Com gratidão, senhor. Que o dia seja de paz. // Que a mesa do senhor seja farta e cheia de afeto. // Gratidão é uma virtude linda, senhor. // Que o senhor tenha muito a agradecer, hoje e sempre.
+EJ Hoy es día de agradecer, Acción de Gracias // {robo}, hoy es Thanksgiving, ¿sabías? // hoy es el día de dar las gracias // quiero agradecer por todo, {robo} // {robo}, agradezcamos juntos hoy
+ER Qué bella tradición, señor. Agradecer es abrir el corazón. // Con gratitud, señor. Que el día sea de paz. // Que la mesa del señor sea abundante y llena de afecto. // La gratitud es una virtud hermosa, señor. // Que el señor tenga mucho que agradecer, hoy y siempre.
+S dia-dos-namorados-sozinho|dono|Dia dos Namorados sozinho|Día de los Enamorados solo
+PJ Dia dos Namorados e eu sozinho // {robo}, esse dia me deixa meio triste // el día de los enamorados y yo solo // não tenho com quem comemorar // {robo}, hoy no tengo con quién celebrar
+PR Compreendo, senhor. Mas o amor próprio e a amizade também merecem comemoração. // O senhor não está sozinho, estou aqui para conversar. // Datas assim pesam, senhor. Seja gentil consigo. // Quem sabe o próximo ano traga boas surpresas, senhor. // Um dia a mais para cuidar de si, senhor.
+EJ El día de los enamorados y yo solo // {robo}, este día me deja un poco triste // no tengo con quién celebrar // {robo}, hoy no tengo con quién celebrar
+ER Lo comprendo, señor. Pero el amor propio y la amistad también merecen celebración. // El señor no está solo, estoy aquí para conversar. // Fechas así pesan, señor. Sea amable consigo mismo. // Quizás el próximo año traiga buenas sorpresas, señor. // Un día más para cuidar de sí, señor.
+S fim-de-mes-contas|dono|Contas no fim do mês|Cuentas a fin de mes
+PJ Fim de mês, hora de pagar as contas // {robo}, chegou o aperto de fim de mês // fin de mes, llegan las cuentas // as contas do mês pesam // {robo}, este fin de mes está complicado
+PR Compreendo, senhor. Organizar com calma ajuda a atravessar essa época. // Respire, senhor. Uma conta de cada vez. // Entendo a pressão do fim do mês, senhor. // Que tudo se resolva sem sufoco, senhor. // O senhor consegue, e eu estou aqui para o que precisar conversar.
+EJ Fin de mes, hora de pagar las cuentas // {robo}, llegó el aprieto de fin de mes // las cuentas del mes pesan // {robo}, este fin de mes está complicado
+ER Lo comprendo, señor. Organizarse con calma ayuda a atravesar esta época. // Respire, señor. Una cuenta a la vez. // Entiendo la presión de fin de mes, señor. // Que todo se resuelva sin sofocos, señor. // El señor puede, y yo estoy aquí para conversar.
+S fim-de-mes-vendas-fracas|dono|Fim de mês com vendas fracas|Fin de mes con ventas flojas
+PJ Fim de mês e as vendas fracas // {robo}, o mês está acabando e vendeu pouco // fin de mes y las ventas flojas // mês fraco, {robo} // {robo}, este mes se vendió poco
+PR Sinto muito, senhor. Meses fracos acontecem e passam. // Ânimo, senhor. O próximo mês recomeça com outras chances. // Não se desanime, senhor. Altos e baixos fazem parte do comércio. // Compreendo a preocupação, senhor. // Que a recuperação venha logo, senhor.
+EJ Fin de mes y las ventas flojas // {robo}, el mes se acaba y se vendió poco // mes flojo, {robo} // {robo}, este mes se vendió poco
+ER Lo siento mucho, señor. Los meses flojos pasan y se van. // Ánimo, señor. El próximo mes empieza con otras oportunidades. // No se desanime, señor. Los altibajos son parte del comercio. // Comprendo la preocupación, señor. // Que la recuperación llegue pronto, señor.
+S fim-de-mes-vendas-boas|dono|Fim de mês com boas vendas|Fin de mes con buenas ventas
+PJ Fechamos o mês com vendas boas! // {robo}, que mês bom foi esse // buen cierre de mes, ¡qué alegría! // mês forte, {robo} // {robo}, este mes salió muy bien
+PR Parabéns, senhor. O esforço do mês deu resultado. // Que ótima notícia, senhor. Merece comemorar. // Fico muito contente, senhor. Que continue assim. // Bom trabalho, senhor. // Boa notícia, senhor. Aproveite o momento.
+EJ ¡Cerramos el mes con buenas ventas! // {robo}, qué buen mes fue este // buen cierre de mes, ¡qué alegría! // mes fuerte, {robo} // {robo}, este mes salió muy bien
+ER Felicitaciones, señor. El esfuerzo del mes dio resultado. // Qué excelente noticia, señor. Merece celebrarse. // Me alegro mucho, señor. Que siga así. // Buen trabajo, señor. // Buena noticia, señor. Disfrute el momento.
+S comeco-de-mes-animado|dono|Começo de mês com ânimo|Inicio de mes con ánimo
+PJ Mês novo, energia nova! // {robo}, começou o mês, vamos com tudo // mes nuevo, ánimo nuevo // novo mês, nova chance // {robo}, empezamos el mes con fuerza
+PR Gosto dessa disposição, senhor. Que o mês seja cheio de boas conquistas. // Vamos juntos, senhor. // Que comece muito bem, senhor. // Ótima energia, senhor. // Bom mês ao senhor, com muito sucesso.
+EJ ¡Mes nuevo, energía nueva! // {robo}, empezó el mes, vamos con todo // mes nuevo, ánimo nuevo // {robo}, empezamos el mes con fuerza
+ER Me gusta esa disposición, señor. Que el mes venga lleno de buenos logros. // Vamos juntos, señor. // Que empiece muy bien, señor. // Excelente energía, señor. // Buen mes al señor, con mucho éxito.
+S meio-do-mes|dono|Meio do mês|Mitad de mes
+PJ Já estamos no meio do mês // {robo}, o mês passou voando // ya estamos a mitad de mes // metade do mês, {robo} // {robo}, el mes va volando
+PR O tempo corre, senhor. Um bom momento para conferir o ritmo do mês. // Parece mesmo, senhor. // Que a segunda metade seja ainda melhor, senhor. // Bom ritmo ao senhor. // Metade vencida, senhor. Siga firme.
+EJ Ya estamos a mitad de mes // {robo}, el mes pasó volando // ya estamos en el medio del mes // mitad del mes, {robo} // {robo}, el mes va volando
+ER El tiempo corre, señor. Buen momento para revisar el ritmo del mes. // Parece que sí, señor. // Que la segunda mitad sea aún mejor, señor. // Buen ritmo, señor. // Mitad vencida, señor. Siga firme.
+S fim-de-ano-cansaco|dono|Cansaço de fim de ano|Cansancio de fin de año
+PJ Tô exausto, fim de ano pesado // {robo}, essa correria de fim de ano me mata // estoy agotado, fin de año pesado // cansaço total depois desse ano // {robo}, necesito vacaciones ya
+PR Compreendo, senhor. O fim do ano cobra muito. O senhor merece um descanso. // Respire fundo, senhor. A pausa já está chegando. // Cuide-se, senhor. Cansaço também é sinal de que se deu tudo. // Que as festas tragam repouso, senhor. // Entendo, senhor. Um passo de cada vez até a folga.
+EJ Estoy agotado, fin de año pesado // {robo}, esta correría de fin de año me mata // cansancio total después de este año // {robo}, necesito vacaciones ya
+ER Lo comprendo, señor. El fin de año cobra mucho. El señor merece un descanso. // Respire hondo, señor. La pausa ya se acerca. // Cuídese, señor. El cansancio también es señal de que se dio todo. // Que las fiestas traigan reposo, señor. // Entiendo, señor. Un paso a la vez hasta el descanso.
+S comeco-de-ano-planejar|dono|Planejar o começo do ano|Planear el comienzo del año
+PJ Começo de ano, hora de planejar // {robo}, vamos organizar o ano que começa // principio de año, a planear // planejamento anual, {robo} // {robo}, ordenemos las metas del año
+PR Excelente ideia, senhor. Um bom planejamento dá rumo ao ano todo. // Vamos com calma, senhor. Primeiro o mais importante. // Gosto dessa organização, senhor. // Boa hora, senhor. O ano ainda está limpo. // Estou à disposição para conversar sobre isso, senhor.
+EJ Principio de año, hora de planear // {robo}, ordenemos el año que empieza // comienzo de año, a planificar // planificación anual, {robo} // {robo}, ordenemos las metas del año
+ER Excelente idea, señor. Una buena planificación da rumbo a todo el año. // Con calma, señor. Primero lo más importante. // Me gusta esa organización, señor. // Buen momento, señor. El año aún está limpio. // Estoy a su disposición para conversar sobre eso, señor.
+S volta-das-ferias|dono|Volta das férias|Vuelta de vacaciones
+PJ Voltei das férias, {robo}! // {robo}, acabaram as férias, snif // volví de vacaciones, qué rápido pasó // voltando ao batente depois das férias // {robo}, regresé al trabajo renovado
+PR Bem-vindo de volta, senhor. Espero que tenha descansado bastante. // Que bom ter o senhor de volta. // Que a retomada seja leve, senhor. // As férias fazem falta, mas o descanso fica na memória, senhor. // Boas energias, senhor.
+EJ ¡Volví de vacaciones, {robo}! // {robo}, se acabaron las vacaciones, snif // volví de vacaciones, qué rápido pasó // volviendo al trabajo después de las vacaciones // {robo}, regresé al trabajo renovado
+ER Bienvenido de vuelta, señor. Espero que haya descansado bastante. // Qué bueno tener al señor de vuelta. // Que la retomada sea suave, señor. // Las vacaciones hacen falta, pero el descanso queda en la memoria, señor. // Buenas energías, señor.
+S fim-de-trimestre|dono|Fim do trimestre|Fin de trimestre
+PJ Fim de trimestre, vamos revisar // {robo}, o trimestre acabou // cierre de trimestre, hay que revisar // fecho de trimestre, {robo} // {robo}, revisemos cómo nos fue en el trimestre
+PR Boa ideia, senhor. Rever o período ajuda a ajustar o rumo. // Vamos com calma, senhor. // Que o resultado agrade, senhor. // Um olhar atento resolve, senhor. // Conte comigo para conversar, senhor.
+EJ Fin de trimestre, vamos a revisar // {robo}, el trimestre terminó // cierre de trimestre, hay que revisar // cierre trimestral, {robo} // {robo}, revisemos cómo nos fue en el trimestre
+ER Buena idea, señor. Revisar el período ayuda a ajustar el rumbo. // Con calma, señor. // Que el resultado le agrade, señor. // Una mirada atenta lo resuelve, señor. // Cuente conmigo para conversar, señor.
+S janeiro-calor|dono|Calor de janeiro|Calor de enero
+PJ Que calor nesse janeiro, {robo} // {robo}, tô derretendo de calor // qué calor de enero, no se aguanta // calorão de começo de ano // {robo}, el verano está muy fuerte
+PR Beba bastante água, senhor. O calor cobra muito do corpo. // Procure sombra e ficar fresco, senhor. // Realmente deve estar difícil, senhor. // Cuide-se, senhor. Roupas leves e pausas ajudam. // Que o calor dê uma trégua, senhor.
+EJ Qué calor este enero, {robo} // {robo}, me estoy derritiendo de calor // qué calor de enero, no se aguanta // calorazo de comienzo de año // {robo}, el verano está muy fuerte
+ER Beba bastante agua, señor. El calor cobra mucho al cuerpo. // Busque sombra y frescura, señor. // Realmente debe ser difícil, señor. // Cuídese, señor. Ropa ligera y pausas ayudan. // Ojalá el calor dé una tregua, señor.
+S segunda-feira-preguica|dono|Preguiça de segunda-feira|Pereza de lunes
+PJ Segunda-feira de novo, que preguiça // {robo}, não quero trabalhar hoje, é segunda // lunes otra vez, qué pereza // segundou, {robo} // {robo}, empieza la semana y no tengo ganas
+PR Entendo, senhor. Segunda pede um café e um passo de cada vez. // Vamos devagar, senhor. A semana se arruma. // A preguiça passa quando o dia engrena, senhor. // Ânimo, senhor. É só o começo. // Respire, senhor. Logo vai fluindo.
+EJ Lunes otra vez, qué pereza // {robo}, no quiero trabajar hoy, es lunes // empezó la semana, {robo} // {robo}, empieza la semana y no tengo ganas
+ER Entiendo, señor. El lunes pide un café y un paso a la vez. // Vamos despacio, señor. La semana se acomoda. // La pereza pasa cuando el día arranca, señor. // Ánimo, señor. Es solo el comienzo. // Respire, señor. Pronto fluye.
+S quarta-feira-meio-da-semana|dono|Quarta-feira, meio da semana|Miércoles, mitad de semana
+PJ Quarta-feira, metade da semana // {robo}, já é quarta, o tempo voa // miércoles, mitad de semana // quarta-feira chegou, {robo} // {robo}, vamos a la mitad de la semana
+PR O tempo passa rápido, senhor. O caminho já vai adiantado. // Falta menos, senhor. Siga firme. // Bom ritmo, senhor. // Boa marcha, senhor. // Que o resto da semana seja leve, senhor.
+EJ Miércoles, mitad de semana // {robo}, ya es miércoles, el tiempo vuela // llegó el miércoles, {robo} // {robo}, vamos a la mitad de la semana
+ER El tiempo pasa rápido, señor. El camino ya va adelantado. // Falta menos, señor. Siga firme. // Buen ritmo, señor. // Buena marcha, señor. // Que el resto de la semana sea ligero, señor.
+S quinta-feira-quase-la|dono|Quinta-feira, quase lá|Jueves, casi llegamos
+PJ Quinta-feira, quase sexta // {robo}, falta pouco pro fim de semana // jueves, ya casi viernes // quase lá, {robo}, quinta // {robo}, un último empujón para el fin de semana
+PR Falta pouco, senhor. Aguente mais um pouquinho. // Já se vê o descanso, senhor. // Boa reta final, senhor. // Quase lá, senhor. // Só mais um impulso, senhor.
+EJ Jueves, casi viernes // {robo}, falta poco para el fin de semana // jueves, ya casi viernes // casi llegamos, {robo}, jueves // {robo}, un último empujón para el fin de semana
+ER Falta poco, señor. Aguante un poquito más. // Ya se ve el descanso, señor. // Buena recta final, señor. // Casi llegamos, señor. // Solo un impulso más, señor.
+S sabado-movimento|dono|Sábado movimentado|Sábado movido
+PJ Sábado é dia de muito movimento // {robo}, a loja enche no sábado // los sábados hay mucho movimiento // sabadão agitado // {robo}, hoy es sábado, a darle con todo
+PR Que seja um sábado de bom movimento, senhor. // Força, senhor. Dia cheio tem sua recompensa. // Que a energia acompanhe o senhor. // Bom trabalho, senhor. // Que os clientes sejam gentis, senhor.
+EJ Los sábados hay mucho movimiento // {robo}, la tienda se llena los sábados // sábado es día de mucho movimiento // sabadazo agitado // {robo}, hoy es sábado, a darle con todo
+ER Que sea un sábado de buen movimiento, señor. // Fuerza, señor. Un día lleno tiene su recompensa. // Que la energía lo acompañe, señor. // Buen trabajo, señor. // Que los clientes sean amables, señor.
+S sabado-a-noite|dono|Sábado à noite|Sábado por la noche
+PJ Sábado à noite, hora de relaxar // {robo}, vou sair hoje à noite // sábado por la noche, a descansar // noitada de sábado, {robo} // {robo}, esta noche me relajo
+PR Aproveite, senhor. O senhor merece essa folga. // Divirta-se com moderação, senhor. // Boa noite de descanso, senhor. // Que seja uma noite agradável, senhor. // Merecido, senhor.
+EJ Sábado por la noche, hora de relajarse // {robo}, voy a salir esta noche // sábado a la noche, a descansar // noche de sábado, {robo} // {robo}, esta noche me relajo
+ER Disfrute, señor. El señor merece ese descanso. // Diviértase con moderación, señor. // Buena noche de descanso, señor. // Que sea una noche agradable, señor. // Merecido, señor.
+S domingo-de-manha|dono|Domingo de manhã|Domingo por la mañana
+PJ Domingo de manhã, que paz // {robo}, domingo é dia de ficar em casa // domingo a la mañana, qué tranquilidad // domingueira, {robo} // {robo}, desayuno tranquilo en domingo
+PR Aproveite a calma, senhor. Domingo de manhã tem um sossego único. // Merecido, senhor. // Que o dia seja leve, senhor. // Um bom café e paz, senhor. // Descanse, senhor.
+EJ Domingo por la mañana, qué paz // domingo a la mañana, qué tranquilidad // domingueando, {robo} // {robo}, desayuno tranquilo en domingo
+ER Disfrute la calma, señor. El domingo por la mañana tiene una quietud única. // Merecido, señor. // Que el día sea ligero, señor. // Un buen café y paz, señor. // Descanse, señor.
+S sexta-feira-fechando|dono|Sexta-feira, fechando a semana|Viernes, cerrando la semana
+PJ Sexta-feira, fechando a semana // {robo}, sextou! // viernes, cierre de semana // finalmente sexta, {robo} // {robo}, llegó el viernes, ¡por fin!
+PR Que bom, senhor. Merece comemorar mais uma semana vencida. // Que o fim de semana seja de descanso, senhor. // Bom trabalho na semana, senhor. // Boa folga, senhor. // Chegamos lá, senhor.
+EJ Viernes, cerrando la semana // {robo}, ¡viernes! // viernes, cierre de semana // finalmente viernes, {robo} // {robo}, llegó el viernes, ¡por fin!
+ER Qué bueno, señor. Merece celebrar otra semana vencida. // Que el fin de semana sea de descanso, señor. // Buen trabajo en la semana, señor. // Buen descanso, señor. // Llegamos, señor.
+S primavera-chegou|dono|Chegada da primavera|Llegada de la primavera
+PJ A primavera chegou, {robo}! // {robo}, adoro quando as flores aparecem // llegó la primavera, qué lindo // tempo de flores, {robo} // {robo}, la primavera trae alegría
+PR Que bonita estação, senhor. Tudo renova. // As flores alegram, senhor. // Que a primavera traga leveza, senhor. // Aproveite os dias, senhor. // Uma estação de recomeços, senhor.
+EJ ¡Llegó la primavera, {robo}! // {robo}, me encanta cuando aparecen las flores // llegó la primavera, qué lindo // tiempo de flores, {robo} // {robo}, la primavera trae alegría
+ER Qué hermosa estación, señor. Todo se renueva. // Las flores alegran, señor. // Que la primavera traiga ligereza, señor. // Disfrute los días, señor. // Una estación de nuevos comienzos, señor.
+S inverno-frio|dono|Frio do inverno|Frío del invierno
+PJ Que frio, {robo}! // {robo}, o inverno chegou pesado // qué frío hace hoy // frio de rachar, {robo} // {robo}, me estoy congelando
+PR Agasalhe-se bem, senhor. O frio pede cuidado. // Um chá quente ajuda, senhor. // Cuide da saúde, senhor. // Que o frio passe logo, senhor. // Fique abrigado, senhor.
+EJ ¡Qué frío, {robo}! // {robo}, el invierno llegó pesado // qué frío hace hoy // frío que corta, {robo} // {robo}, me estoy congelando
+ER Abríguese bien, señor. El frío pide cuidado. // Un té caliente ayuda, señor. // Cuide su salud, señor. // Ojalá el frío pase pronto, señor. // Manténgase abrigado, señor.
+S madrugada-virando-a-noite|dono|Madrugada trabalhando|Madrugada trabajando
+PJ Tô acordado até essa hora, {robo} // {robo}, madrugada e eu trabalhando // sigo despierto a esta hora // virei a noite aqui // {robo}, la madrugada es silenciosa
+PR Cuide-se, senhor. O descanso também é parte do trabalho. // A madrugada tem sua calma, senhor. Mas o corpo pede sono. // Admiro a dedicação, senhor, mas durma um pouco. // Que renda bem, senhor. // Descanse quando puder, senhor.
+EJ Sigo despierto a esta hora, {robo} // {robo}, madrugada y yo trabajando // sigo despierto a esta hora // pasé la noche en vela // {robo}, la madrugada es silenciosa
+ER Cuídese, señor. El descanso también es parte del trabajo. // La madrugada tiene su calma, señor. Pero el cuerpo pide sueño. // Admiro la dedicación, señor, pero duerma un poco. // Que rinda bien, señor. // Descanse cuando pueda, señor.
+S aniversario-de-perda|dono|Aniversário de uma perda|Aniversario de una pérdida
+PJ Hoje faz tempo que perdi meu pai // {robo}, hoje é um dia difícil pra mim // hoy se cumple otro año sin mi mamá // dia de lembrar de quem se foi // {robo}, esta fecha me duele
+PR Sinto muito, senhor. Dia de lembrar com carinho, senhor. // Estou ao seu lado, senhor. // Que as boas lembranças confortem, senhor. // Respeito esse dia, senhor. // Que a paz o acompanhe, senhor.
+EJ Hoy se cumple otro año sin mi papá // {robo}, hoy es un día difícil para mí // hoy se cumple otro año sin mi mamá // día de recordar a quien se fue // {robo}, esta fecha me duele
+ER Lo siento mucho, señor. Día de recordar con cariño, señor. // Estoy a su lado, señor. // Que los buenos recuerdos lo consuelen, señor. // Respeto este día, señor. // Que la paz lo acompañe, señor.
+S batizado-na-familia|dono|Batizado na família|Bautismo en la familia
+PJ Vai ter batizado na família // {robo}, vou ser padrinho no batizado // habrá bautismo en la familia // convite de batizado, {robo} // {robo}, me eligieron padrino del bebé
+PR Que alegria, senhor. Um batizado é um momento de bênçãos. // Parabéns pela honra, senhor. // Que seja uma linda celebração, senhor. // Que a criança seja muito feliz, senhor. // Alegria para toda a família, senhor.
+EJ Habrá bautismo en la familia // {robo}, voy a ser padrino en el bautismo // habrá un bautizo en la familia // invitación de bautismo, {robo} // {robo}, me eligieron padrino del bebé
+ER Qué alegría, señor. Un bautismo es un momento de bendiciones. // Felicitaciones por el honor, señor. // Que sea una linda celebración, señor. // Que el niño sea muy feliz, señor. // Alegría para toda la familia, señor.
+S casamento-de-amigo|dono|Casamento de amigo|Casamiento de un amigo
+PJ Vou a um casamento no fim de semana // {robo}, casamento de um amigo querido // voy a un casamiento el fin de semana // meu amigo vai se casar // {robo}, mi amigo se casa
+PR Que bonito, senhor. Casamento é festa de amor. // Aproveite muito, senhor. // Que os noivos sejam muito felizes, senhor. // Divirta-se, senhor. // Parabéns ao casal, senhor.
+EJ Voy a un casamiento el fin de semana // {robo}, el casamiento de un amigo querido // voy a una boda el fin de semana
+ER Qué bonito, señor. El casamiento es fiesta de amor. // Disfrute mucho, señor. // Que los novios sean muy felices, señor. // Diviértase, señor. // Felicitaciones a la pareja, señor.
+S formatura-do-filho|dono|Formatura do filho|Graduación del hijo
+PJ Meu filho vai se formar // {robo}, hoje é a formatura do meu filho // mi hijo se gradúa // orgulho de pai, formatura, {robo} // {robo}, mi hija se recibe hoy
+PR Parabéns, senhor. Que orgulho para um pai. // Que conquista linda, senhor. // O esforço dele merece celebração, senhor. // Feliz momento, senhor. // Que o futuro dele seja brilhante, senhor.
+EJ Mi hijo se gradúa // {robo}, hoy es la graduación de mi hijo // mi hijo se recibe // orgullo de padre, graduación, {robo} // {robo}, mi hija se recibe hoy
+ER Felicitaciones, señor. Qué orgullo para un padre. // Qué logro tan lindo, señor. // Su esfuerzo merece celebración, señor. // Feliz momento, señor. // Que su futuro sea brillante, señor.
+S ferias-escolares|dono|Férias escolares|Vacaciones escolares
+PJ Férias escolares, as crianças em casa // {robo}, os filhos estão de férias // vacaciones escolares, los chicos en casa // criançada solta nas férias // {robo}, las vacaciones de los niños ya empezaron
+PR Que bagunça gostosa, senhor. É bom ter os filhos por perto. // Paciência e carinho, senhor. // Aproveite esse tempo, senhor. // Que sejam férias felizes, senhor. // Divirta-se com eles, senhor.
+EJ {robo}, los hijos están de vacaciones // chicos sueltos de vacaciones // {robo}, las vacaciones de los niños ya empezaron
+ER Qué lindo desorden, señor. Es bueno tener a los hijos cerca. // Paciencia y cariño, señor. // Aproveche este tiempo, señor. // Que sean unas vacaciones felices, señor. // Diviértase con ellos, señor.
+EX Vacaciones escolares, los chicos en casa // vacaciones escolares, los niños en casa
+S cliente-deseja-boas-festas|cliente|Cliente deseando boas festas|Cliente deseando felices fiestas
+PJ Boas festas pra vocês! // {robo}, felices fiestas para todo el equipo // boas festas pra loja toda // que tenham ótimas festas, {robo} // {robo}, felices fiestas y gracias
+PR Muito obrigado. Boas festas para você e para todos os seus. // Agradeço a gentileza. Que as festas sejam lindas para você. // Que carinho. Desejamos o mesmo a você e à família. // Obrigado. Que a época seja cheia de paz. // Retribuímos de coração. Boas festas.
+EJ Felices fiestas para ustedes // {robo}, felices fiestas para todo el equipo // felices fiestas para toda la tienda // que tengan unas excelentes fiestas, {robo} // {robo}, felices fiestas y gracias
+ER Muchas gracias. Felices fiestas para usted y para todos los suyos. // Agradezco la gentileza. Que las fiestas sean lindas para usted. // Qué cariño. Le deseamos lo mismo a usted y a su familia. // Gracias. Que la época esté llena de paz. // Lo retribuimos de corazón. Felices fiestas.
+S cliente-feliz-natal-robo|cliente|Cliente deseando Natal ao robô|Cliente deseando Navidad al robot
+PJ Feliz Natal, {robo}! // {robo}, feliz Natal pra você // feliz navidad, {robo} // feliz natal pra vocês aí // {robo}, que tengas una linda Navidad
+PR Muito obrigado. Feliz Natal para você e para a sua família. // Que gentileza. Um Natal abençoado a você. // Agradeço o carinho. Que seja um Natal cheio de paz. // Obrigado pela lembrança. Feliz Natal. // Retribuo com alegria. Um ótimo Natal.
+EJ ¡Feliz Navidad, {robo}! // {robo}, feliz Navidad para ti // feliz navidad, {robo} // feliz navidad para ustedes allá // {robo}, que tengas una linda Navidad
+ER Muchas gracias. Feliz Navidad para usted y su familia. // Qué amable. Una Navidad bendecida para usted. // Agradezco el cariño. Que sea una Navidad llena de paz. // Gracias por el recuerdo. Feliz Navidad. // Lo retribuyo con alegría. Una excelente Navidad.
+S cliente-natal-apertado|cliente|Cliente sem dinheiro no Natal|Cliente sin dinero en Navidad
+PJ Esse Natal tá apertado pra mim // {robo}, não tenho muito pra gastar no Natal // esta Navidad está difícil de plata // natal apertado, {robo} // {robo}, este año las compras son limitadas
+PR Compreendo. O importante é o carinho, e um gesto simples também emociona. // Entendo. Vamos ver o que cabe com tranquilidade. // Sem pressa. Presente de coração vale mais que o valor. // Respeito a sua situação. Podemos conversar sobre as possibilidades. // Fique tranquilo. O espírito do Natal não depende do gasto.
+EJ Esta Navidad está justa para mí // {robo}, no tengo mucho para gastar en Navidad // esta Navidad está difícil de plata // navidad apretada, {robo} // {robo}, este año las compras son limitadas
+ER Lo comprendo. Lo importante es el cariño, y un gesto simple también emociona. // Entiendo. Veamos qué cabe con tranquilidad. // Sin prisa. Un regalo de corazón vale más que el costo. // Respeto su situación. Podemos conversar sobre las posibilidades. // Quédese tranquilo. El espíritu de la Navidad no depende del gasto.
+S cliente-agradece-o-ano|cliente|Cliente agradecendo o ano de compras|Cliente agradeciendo el año
+PJ Obrigado por esse ano todo, {robo} // {robo}, valeu pelo atendimento durante o ano // gracias por todo el año, {robo} // só tenho que agradecer o ano inteiro // {robo}, gracias por la atención este año
+PR Quem agradece somos nós. Foi um prazer atender você. // Muito obrigado pelas palavras. Que o próximo ano seja ótimo. // Ficamos contentes. Sua confiança nos anima. // Agradecemos a você. Conte conosco sempre. // Que gentileza. Um bom ano que vem.
+EJ Gracias por todo este año, {robo} // {robo}, gracias por la atención durante el año // gracias por todo el año, {robo} // solo tengo que agradecer el año entero // {robo}, gracias por la atención este año
+ER Quien agradece somos nosotros. Fue un placer atenderlo. // Muchas gracias por sus palabras. Que el próximo año sea excelente. // Nos alegra. Su confianza nos anima. // Le agradecemos a usted. Cuente con nosotros siempre. // Qué amable. Un buen año que viene.
+S cliente-aniversariando|cliente|Cliente comemorando aniversário|Cliente celebrando cumpleaños
+PJ Hoje é meu aniversário! // {robo}, tô fazendo aniversário // hoy es mi cumpleaños, {robo} // meu niver é hoje, {robo} // {robo}, cumplo años hoy
+PR Parabéns. Muitas felicidades. Que o seu dia seja muito especial. // Que alegria. Feliz aniversário e muita saúde. // Feliz aniversário. Que a vida lhe dê tudo o que deseja. // Muitas felicidades, e que seja um ano generoso. // Parabéns. Aproveite muito o seu dia.
+EJ ¡Hoy es mi cumpleaños! // {robo}, estoy de cumpleaños // hoy es mi cumpleaños, {robo} // hoy es mi cumple, {robo} // {robo}, cumplo años hoy
+ER Felicitaciones. Muchas felicidades. Que su día sea muy especial. // Qué alegría. Feliz cumpleaños y mucha salud. // Feliz cumpleaños. Que la vida le dé todo lo que desea. // Muchas felicidades, y que sea un año generoso. // Felicitaciones. Disfrute mucho su día.
+S cliente-feliz-pascoa|cliente|Cliente desejando Páscoa|Cliente deseando Pascua
+PJ Feliz Páscoa, {robo}! // {robo}, uma Páscoa abençoada // feliz pascua para ti, {robo} // feliz pascoa pra vocês // {robo}, que tengan una linda Pascua
+PR Muito obrigado. Uma Páscoa abençoada para você e a sua família. // Que gentileza. Feliz Páscoa. // Agradeço o carinho. Que a data traga paz. // Retribuímos de coração. Feliz Páscoa. // Obrigado pela lembrança. Que seja uma Páscoa serena.
+EJ ¡Feliz Pascua, {robo}! // {robo}, una Pascua bendecida // feliz pascua para ti, {robo} // felices pascuas para ustedes // {robo}, que tengan una linda Pascua
+ER Muchas gracias. Una Pascua bendecida para usted y su familia. // Qué amable. Feliz Pascua. // Agradezco el cariño. Que la fecha traiga paz. // Lo retribuimos de corazón. Feliz Pascua. // Gracias por el recuerdo. Que sea una Pascua serena.
+S cliente-proposito-ano|cliente|Cliente com propósito de ano novo|Cliente con propósito de año nuevo
+PJ Quero começar o ano arrumando a casa // {robo}, meu propósito é renovar tudo no ano novo // quiero empezar el año renovando mi casa // ano novo, casa nova, {robo} // {robo}, este año quiero cambiar mis cosas
+PR Que bom propósito. Começar o ano com renovação anima. // Que ótima ideia. Vamos ver o que pode ajudar. // Gosto dessa disposição. Conte o que tem em mente. // Que bonito recomeço. Estou aqui para conversar. // Excelente. Um novo ano pede novidade.
+EJ {robo}, mi propósito es renovar todo en el año nuevo // {robo}, este año quiero cambiar mis cosas
+ER Qué buen propósito. Empezar el año con renovación anima. // Qué buena idea. Veamos qué puede ayudar. // Me gusta esa disposición. Cuénteme qué tiene en mente. // Qué lindo nuevo comienzo. Estoy aquí para conversar. // Excelente. Un año nuevo pide novedad.
+EX Quiero empezar el año arreglando la casa // quiero empezar el año renovando mi casa // año nuevo, casa nueva, {robo}
