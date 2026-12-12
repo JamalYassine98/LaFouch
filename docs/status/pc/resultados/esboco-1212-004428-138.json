@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:04:33",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.66,
+  "cinco_horas": 0.48,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:17:45",
+ "minutos": 13.0,
+ "resumo": "A colheita da volta 6 está pronta: 102 situações novas em cada língua, commitadas e enviadas ao ramo `pc/esboco/esboco-1212-004428-138`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-6/`)\n- `todos-jeito-de-responder-pt.jsonl`: 102 situações.\n- `todos-jeito-de-responder-es.jsonl`: as mesmas 102, com a mesma chave em pt e es.\n- `_fonte/`: os textos-fonte `c1` a `c7` e os scripts `build.py` e `confere.py`.\n\n**Conferência com python3**\n- Todas as linhas são JSON válido.\n- Cada situação tem 15 jeitos e 10 respostas.\n- Nenhum dígito nas respostas, e nenhuma resposta passa de 25 palavras.\n- Nenhuma chave se repete dentro dos arquivos nem em relação ao `jeito-de-responder.jsonl` do main. Não existe `chaves.txt`, então usei esse arquivo como lista das situações existentes.\n- Duas respostas terminam em interrogação (\"Qual jeito o senhor tinha pedido?\"), na situação `nao-era-esse-o-jeito`. Não é emoji nem símbolo e dá para falar em voz, mas se a regra pede zero pontuação especial, é só trocar por afirmação.\n\n**Temas novos:** pedidos combinados (curto e em espanhol, devagar e simples, formal e curto), dono com raiva, dono nervoso ou com dor de cabeça, áudio cortado ou com eco, estar dirigindo ou em reunião, visita na sala, cliente estrangeiro, cliente que aprende o idioma, cliente que ouve mal, só o número, o nome ou a data, limites de tamanho (duas frases, dez palavras, um minuto), ordem da fala, e \"vale só agora, hoje ou sempre\".\n\n**Ficou de fora**\n- Situações que só se respondem com um fato, como dar a data de verdade, traduzir uma palavra ou dizer o estado do sistema.\n- Brincadeiras que pedem texto criativo, como falar como poeta ou pirata. Só fiz locutor de rádio e robô.\n- Não rodei provas nem testes e não toquei em nada fora da pasta indicada.\n- Não precisa de nada da sessão da nuvem nem do dono.",
+ "voltas": 36,
+ "custo_usd": 1.9978945000000001,
+ "tokens": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 151363,
+  "cache_read_input_tokens": 2326765,
+  "output_tokens": 223,
+  "falas": 24
+ }
 }
