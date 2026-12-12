@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "medir.py conta só as frases nunca vistas (dono: sim)",
- "arquivos": [
-  "work/stella/cerebro/leitor/medir.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797108467.368682,
+   "r": "medir.py: a prova justa (só frases nunca vistas). Perfil 28,3→29,8%, memória 17,3→17,6%. Próximo: matéria 2"
+  },
   {
    "t": 1797106331.7998285,
    "r": "um Argus para mesa e chat (funções no teste) + a fala do olho no chat + B14 no app v688 (Teste)"
@@ -40,28 +42,25 @@
   {
    "t": 1797087549.764693,
    "r": "a memória e a escola numa pasta só (provadas no app); o fuso do dono: o celular manda o fuso (app v687 no Teste, regra no Teste) e o Argus fala na hora dele — provado no celular 11:56; B14 estudado (o app desiste por relógio de 60 s)"
-  },
-  {
-   "t": 1797076086.0186124,
-   "r": "o método do dono guardado (fala 341)"
   }
  ],
  "leu": 1797100947.3037195,
  "bateria": {
-  "C": 184072,
+  "C": 186961,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 95660,
-  "E": 2480,
-  "N": 154.7,
-  "F": 54,
-  "passos": 86,
+  "G": 111143,
+  "E": 2624,
+  "N": 146.2,
+  "F": 30,
+  "passos": 92,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   54
+   54,
+   7
   ],
-  "em": 1797107624.7740574
+  "em": 1797108467.384066
  }
 }
