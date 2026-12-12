@@ -6,5 +6,10 @@
  "quem": "ESBOCO",
  "em": "2026-12-11 23:59:06",
  "modelo": "sonnet",
- "estudo": true
+ "estudo": true,
+ "nota": {
+  "nota": "certo",
+  "porque": "conferido pela ESBOCO: arquivos e contas do resumo batem; no titan/semp o espanhol foi lido por amostra e script (dito no resumo)",
+  "em": "2026-12-12 00:41:33"
+ }
 }
