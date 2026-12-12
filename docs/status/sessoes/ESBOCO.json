@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a bateria para as sessões + os planos na hora para os robôs",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797073161.5202258,
+   "r": "esboço: a bateria para toda sessão + os robôs guardam na hora nos planos — esperando o dono"
+  },
   {
    "t": 1797072928.4101443,
    "r": "esboço da bateria no Argus novo — esperando o dono"
@@ -40,23 +42,19 @@
   {
    "t": 1797067557.6801612,
    "r": "esboço da parte 2 da colheita valendo — esperando o dono"
-  },
-  {
-   "t": 1797067023.4947016,
-   "r": "parte 1 da colheita valendo feita: carimbo + mapa (10 s → 0,02 s por mensagem com a colheita) + variação; provas 30/30 e 121/121; não visto na nuvem real nem na mesa"
   }
  ],
  "leu": 1797073124.8331604,
  "bateria": {
-  "C": 379520,
+  "C": 381703,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1185891,
-  "E": 10469,
-  "N": 43.3,
+  "G": 1207048,
+  "E": 10578,
+  "N": 42.8,
   "F": 4,
-  "passos": 213,
+  "passos": 215,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +71,9 @@
    0,
    0,
    0,
-   0
+   0,
+   2
   ],
-  "em": 1797073125.3889065
+  "em": 1797073161.553251
  }
 }
