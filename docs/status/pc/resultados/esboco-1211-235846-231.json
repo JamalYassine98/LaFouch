@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:00:25",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.33,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:06:32",
+ "minutos": 5.9,
+ "resumo": "Conferi as 328 situações. Cada uma é a mesma situação em pt e em es. O resultado está em `work/esbocos/stella-estudo/colheita/conferido/novo-todos-sentimento.jsonl`, e o commit já foi enviado ao ramo do pedido.\n\n**Lidas:** 328 situações. A volta‑4 tem 52 em pt e 52 em es. A volta‑5 tem 112 em pt e 112 em es.\n\n**Leitura:** li o pt inteiro, respostas e jeitos. O es é tradução fiel do pt, na mesma ordem, e não passa nenhum português para dentro dele. Por isso as marcas do pt valem para o es. Conferi cada resposta marcada nos dois lados, mas não li o es linha por linha.\n\n**Resultado (163 linhas no arquivo):**\n- **Respostas tiradas:** 221, no total de pt+es.\n  - Os motivos mais comuns são fato inventado sobre a vida do dono (\"já fez muita coisa\", \"ninguém lembra amanhã\"), promessa que ninguém pediu (\"já já termina\", \"vai dar certo\") e conselho médico.\n  - Também saíram resposta que afirma o que o robô não pode ver (\"brilho nos olhos\"), crendice e frase torta.\n  - Há ainda cinco repetidas, de quase igual a outra.\n  - Há um erro só no pt: \"dividir aliviar\", na situação `esta-pesado-por-dentro` da volta‑5 (índice 18).\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 10 linhas (5 situações, pt+es). `esta-com-calor` e `esta-com-frio` iriam para \"dia a dia\". `esta-doente`, `sem-esperanca` e `esta-de-luto` iriam para \"momentos delicados\".\n- **Ao dono:** 10 linhas (5 situações, pt+es). Todas dependem de uma regra que só o dono decide. Um caso é \"aperto no peito\" ou \"coração disparado\": o robô avisa \"procure um médico\" ou nunca opina sobre sintoma? Outro é \"sem esperança\" e \"sumir do mundo\": toda resposta deve apontar para alguém de confiança? A última é se luto é \"sentimento\" ou \"momentos delicados\".\n- **Jeitos:** nenhum marcado como errado. Mas em quase toda situação os jeitos 9 a 14 repetem os 0 a 5 com pequenas trocas, e há jeitos em espanhol dentro dos arquivos pt. Pode ser proposital. Não marquei.\n\n**Limites:**\n- Não rodei prova nem teste.\n- Não mexi fora da pasta `conferido/`.\n- Deixei nela os scripts `_achar.py` e `_monta.py` e as notas em `_notas.txt`, que geram o arquivo final. Se não forem úteis, é só apagar.\n\n**Pendente da sessão ou do dono:** as decisões acima em \"Ao dono\".",
+ "voltas": 46,
+ "custo_usd": 1.6459806000000001,
+ "tokens": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 203212,
+  "cache_read_input_tokens": 4183746,
+  "output_tokens": 1274,
+  "falas": 37
+ }
 }
