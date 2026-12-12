@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | decisão do dono: a Elia com o ofício dela, como os outros | work/esbocos/sessoes-potenciadas/ESBOCO.md, work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/stella/memoria/planos/argus.md, work/stella/memoria/planos/elia.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -346,6 +345,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 11:32 — ESBOCO: decisão guardada: a Elia com o ofício dela (fala 336)
 - 12/12 11:29 — ESBOCO: esboço: a memória junta (o molde do dono, uma pasta, uma casa, três casas) — esperando o dono
 - 12/12 11:18 — ESBOCO: análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)
 - 12/12 11:02 — ESBOCO: decisão guardada: a regra dos planos na nuvem liberada (fala 334)
@@ -355,7 +355,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 10:48 — ESBOCO: a bateria olha para frente (os passos que faltam × o a mais por passo vs o custo de nascer); prova_bateria 15/15
 - 12/12 10:34 — ESBOCO: decisão 2 guardada: a resposta do dono entra no sorteio
 - 12/12 10:32 — ESBOCO: decisão 1 (para quem) guardada: app = tudo para Luna e Lana; site = cliente
-- 12/12 10:25 — ESBOCO: esboço da colheita na memória refeito pela ficha — esperando o dono
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

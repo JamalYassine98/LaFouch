@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "decisão do dono: a Elia com o ofício dela, como os outros",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md",
-  "work/stella/memoria/planos/elia.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797075128.860241,
+   "r": "decisão guardada: a Elia com o ofício dela (fala 336)"
+  },
   {
    "t": 1797074948.551803,
    "r": "esboço: a memória junta (o molde do dono, uma pasta, uma casa, três casas) — esperando o dono"
@@ -43,10 +42,6 @@
   {
    "t": 1797071565.8582592,
    "r": "decisão 1 (para quem) guardada: app = tudo para Luna e Lana; site = cliente"
-  },
-  {
-   "t": 1797071155.6063025,
-   "r": "esboço da colheita na memória refeito pela ficha — esperando o dono"
   }
  ],
  "leu": 1797075125.6933844,
@@ -84,6 +79,6 @@
    4,
    0
   ],
-  "em": 1797075126.4636827
+  "em": 1797075128.8977027
  }
 }
