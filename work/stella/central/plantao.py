@@ -496,6 +496,8 @@ if __name__ == '__main__':
                 # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio
                 try:
                     import ponte_stella
+                    try: import vigia; vigia._memoria(CX).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
+                    except Exception as e: print('fuso: não li o último (%s) — sigo no relógio da máquina' % e, flush=True)
                     sys.path.insert(0, os.path.join(A, 'motor')); import mundo
                     # o CADERNO ÚNICO das cotas (aprovado 06/12 00:12), na nuvem de testes, com o crachá do Argus (ele cuida das máquinas)
                     sys.path.insert(0, casa.cerebro()); import cotas; cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))

@@ -128,8 +128,10 @@ service cloud.firestore {
              && (!('chama' in p.dados) || (p.dados.chama is list && p.dados.chama.size() <= 8
                  && p.dados.chama.hasOnly(['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']))))
         : p.acao == 'conversa'  // conversar com o Argus sem código (dono 05/12 15:41): na Sala ou na Mesa
-          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar'])
-             && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa'])
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar', 'fuso'])
+             && p.dados.keys().hasAll(['texto', 'lugar']) && texto(p.dados.texto, 500) && p.dados.lugar in ['sala', 'mesa']
+             // O FUSO DO DONO (dono 12/12 10:09: "se algum dia eu viajo, ele acompanha"): o celular diz onde ele está — um fuso IANA, opcional
+             && (!('fuso' in p.dados) || (p.dados.fuso is string && p.dados.fuso.size() <= 40 && p.dados.fuso.matches('^[A-Za-z_]+(/[A-Za-z0-9_+-]+){0,2}$'))))
         : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }

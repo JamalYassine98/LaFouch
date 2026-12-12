@@ -77,6 +77,8 @@ def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
             S = A.SalaNuvem(codigo, sessao=robo.upper())
         S.entra(); (getattr(S, 'chegou', None) or S.fala)(NAO_CONVERSA); return 0
     corpo = __import__(nome)
+    try: import vigia; vigia._memoria(TRAB).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
+    except Exception as e: log('fuso: não li o último (%s) — sigo no relógio da máquina' % e)
     S = S or corpo.abre_sala(codigo); olhado = [0]; t0 = time.time()
     def troca():   # o PC deste robô está presente? (lido no máximo a cada 3 s)
         if time.time() - olhado[0] < cada: return False
@@ -103,6 +105,8 @@ def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     import cotas, ponte_stella as P
     if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único das cotas
     os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
+    try: import vigia; vigia._memoria(TRAB).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
+    except Exception as e: log('fuso: não li o último (%s) — sigo no relógio da máquina' % e)
     try:
         while time.time() - ultimo < ESPERA_ESCRITORIO:
             if (rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'): log('o PC voltou: a ponte dele atende o escritório'); break

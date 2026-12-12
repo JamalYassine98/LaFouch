@@ -565,6 +565,7 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
     if not texto.strip(): raise ValueError('conversa sem texto')
     if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
+    casa.fuso(str(d.get('fuso') or ''))   # o fuso do celular do dono (12/12): o que esta máquina mostrar daqui em diante sai na hora dele
     CONVERSANDO[0] = time.time() + 120
     import dono; dono.falou(CX, 'chat' if lugar == 'sala' else 'mesa')   # o dono está trabalhando (o estudo sozinho espera)
     import trabalho

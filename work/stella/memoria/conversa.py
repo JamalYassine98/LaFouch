@@ -44,5 +44,21 @@ def recente(robo, lugar, n=12):
 
 def lembra(robo, lugar, em, texto, fala):
     import guarda
-    novas = [{'em': em, 'robo': robo, 'lugar': lugar, 'de': 'dono', 'texto': texto}] + ([{'em': em, 'robo': robo, 'lugar': lugar, 'de': robo, 'texto': fala}] if fala else [])
+    eu = {'em': em, 'robo': robo, 'lugar': lugar, 'de': 'dono', 'texto': texto}
+    if casa.fuso(): eu['fuso'] = casa.fuso()   # onde o dono estava quando falou (o fuso do celular dele: casa.fuso)
+    novas = [eu] + ([{'em': em, 'robo': robo, 'lugar': lugar, 'de': robo, 'texto': fala}] if fala else [])
     guarda.grava('stellaMemoria', robo, _arq(robo), _todas(robo) + novas)
+
+
+def fuso():
+    """O ÚLTIMO FUSO DO DONO (dono 12/12 10:09): o da fala mais nova dele com fuso, entre os robôs que conversam (casa.CORPOS) — e esta
+    máquina passa a falar nele (casa.fuso). O corpo chama ao nascer: o que ele mostra antes da 1ª conversa já sai na hora do dono."""
+    em, z = '', ''
+    for robo in casa.CORPOS:
+        try: L = _todas(robo)
+        except Exception: continue
+        for x in reversed(L):
+            if x.get('de') == 'dono' and x.get('fuso'):
+                if x.get('em', '') > em: em, z = x.get('em', ''), x['fuso']
+                break
+    return casa.fuso(z)
