@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:44:18",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.11,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:54:29",
+ "minutos": 10.0,
+ "resumo": "Fiz os dois arquivos da colheita, com 54 situações novas em cada um, e os dois estão commitados e enviados ao ramo `pc/esboco/esboco-1211-222704-333`.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-4/semp-trabalho-pt.jsonl` e `semp-trabalho-es.jsonl`.\n- **Situações:** as mesmas chaves, na mesma ordem, nas duas línguas. São 18 em posts e legendas, 18 em campanhas e 18 em ideias e público.\n- **Conferência:** rodei um script em Python que checou o seguinte, e deu 0 problemas nos dois arquivos:\n  - toda linha é JSON válido;\n  - cada situação tem 15 jeitos e 10 respostas;\n  - nenhuma resposta tem dígito nem passa de 25 palavras;\n  - nenhuma chave se repete, nem entre as dos arquivos nem em relação às das `chaves.txt`.\n- **Pontos que o script não cobre:** que as respostas não tragam fato inventado e que o texto sirva para voz. Escrevi com esse cuidado, mas não tive como conferir por programa.\n- **Ficou de fora:** as situações que só se respondem com um fato. Nos casos de preço, prazo, peça específica e resultado de campanha, a resposta pede o dado ao dono em vez de inventá-lo.\n- **Fora do pedido:** só mexi na pasta `volta-4`. Não rodei provas nem testes.\n- **Sobra na pasta:** ficaram arquivos temporários sem commit (`d-pt-*.txt`, `d-es-*.txt`, `conv.py`, `chaves_prev.txt`), porque o `rm` precisou de aprovação que este modo não dá. Dá para apagar à mão, e não foram para o ramo.\n- **Precisa da sessão ou do dono:** nada.",
+ "voltas": 29,
+ "custo_usd": 1.5002742,
+ "tokens": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 117665,
+  "cache_read_input_tokens": 1895302,
+  "output_tokens": 1036,
+  "falas": 26
+ }
 }
