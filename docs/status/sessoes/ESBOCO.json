@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "leitor na escola, matéria 2: as expressões (dono: sim)",
- "arquivos": [
-  "work/stella/cerebro/leitor/entende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797109164.5346742,
+   "r": "matéria 2 (expressões) feita e medida: perfil 29,8→30,2%, ganho pequeno; esperando o dono"
+  },
   {
    "t": 1797108467.368682,
    "r": "medir.py: a prova justa (só frases nunca vistas). Perfil 28,3→29,8%, memória 17,3→17,6%. Próximo: matéria 2"
@@ -40,29 +42,26 @@
   {
    "t": 1797095407.6602173,
    "r": "a colheita na memória: estrutura feita e provada; a entrada na nuvem espera (PC desligado + o achado dos jeitos comuns)"
-  },
-  {
-   "t": 1797087549.764693,
-   "r": "a memória e a escola numa pasta só (provadas no app); o fuso do dono: o celular manda o fuso (app v687 no Teste, regra no Teste) e o Argus fala na hora dele — provado no celular 11:56; B14 estudado (o app desiste por relógio de 60 s)"
   }
  ],
  "leu": 1797100947.3037195,
  "bateria": {
-  "C": 188336,
+  "C": 208398,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 119206,
-  "E": 2693,
-  "N": 142.5,
-  "F": 30,
-  "passos": 95,
+  "G": 198002,
+  "E": 3696,
+  "N": 103.8,
+  "F": 28,
+  "passos": 119,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    54,
-   7
+   7,
+   24
   ],
-  "em": 1797108524.4943619
+  "em": 1797109164.5535495
  }
 }
