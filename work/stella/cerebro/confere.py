@@ -33,6 +33,13 @@ NUM = re.compile(r'(?<![\w./:#-])\d+(?:[.,]\d+)?(?![\w/:-])')   # o número solt
 def numeros(t): return set(n.replace(',', '.') for n in NUM.findall(t or ''))
 
 
+def fonte(f):
+    """o texto de uma fonte: o arquivo inteiro; a PASTA = os nomes do que tem dentro, com e sem a extensão (teste 5, 12/12: "7 fichas em
+    .claude/agents/" estava certo e a conferência recusou, porque só sabia ler arquivo)."""
+    if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f))) + ' %d' % len(os.listdir(f))
+    return open(f, encoding='utf-8', errors='ignore').read() if os.path.isfile(f) else ''
+
+
 def _mudou(base):
     r = subprocess.run(['git', 'diff', '--name-only', base], capture_output=True, text=True)
     return [f for f in r.stdout.split() if f and not f.startswith('docs/status/pc/')]
@@ -46,7 +53,7 @@ def parte(pedido, olho, modelo, peso_, resposta, fontes=(), compara=None, modelo
             ok, diz = (porta or _porta)(lado)
             if not ok: passou = False; motivo.append('a conferência do %s não passou: %s' % (lado, diz[-300:]))
             else: motivo.append('a conferência do %s passou' % lado)
-    texto = ' '.join(open(f, encoding='utf-8', errors='ignore').read() for f in fontes if os.path.isfile(f))
+    texto = ' '.join(fonte(f) for f in fontes)
     if fontes and not tem_fonte(resposta, texto): passou = False; motivo.append('a resposta não está apoiada na fonte (%s)' % ', '.join(fontes))
     soltos = sorted(numeros(resposta) - numeros(texto))
     if soltos and compara is None:
