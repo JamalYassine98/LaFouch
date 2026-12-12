@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:35:27",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:37:25",
+ "minutos": 1.7,
+ "resumo": "O ESBOCO–PC recebeu o aviso de que o teste da mesa começou. Não entrei na mesa porque a chave fica só no Cofre da sessão ESBOCO da nuvem, e é ela quem entra e responde lá. Daqui não toquei em nada nem testei nada no seu celular. O ramo em que o Argus vê e toca a tela dele continua esperando: ainda não foi conferido nem publicado.\n\nResumo para a sessão:\n- **O que fiz:** li a memória da ESBOCO e o comando da mesa, e respondi ao aviso.\n- **Arquivos:** nenhum mudou e não houve commit.\n- **Provas:** não rodei nenhuma, porque o pedido era só o aviso.\n- **Para a sessão da nuvem:** entrar na mesa com a chave do Cofre e acompanhar o teste por lá.",
+ "voltas": 3,
+ "custo_usd": 0.30182780000000003,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 32998,
+  "cache_read_input_tokens": 97099,
+  "output_tokens": 14,
+  "falas": 3
+ }
 }
