@@ -19,6 +19,11 @@ régua — estava). O dono: "você cometeu MAIS erros do que a sessão anterior 
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
+## ONDE PARAMOS — 12/12/2026 (a 2ª fênix, a bateria mandou): o assunto que continua é "colher com os créditos antes de sábado"
+`python3 work/stella/memoria/planos.py cartao argus "colher com os créditos antes de sábado"` — a última interpretação [espera] diz o feito
+(parte 1 e junção, só simulados), as decisões 329–330 e a PERGUNTA 3 que espera o dono (o caderno "colhido" sai?). As palavras: falas
+323–330 de PROPOSTAS-DO-DONO-11-12.md. O resto abaixo é da sessão de 11/12 — consulta.
+
 ## ONDE PARAMOS — 11/12/2026 21:10 (o dono: "você esta pesado, quero que guarde na memória, e dali eu vou criar uma nova sessão para continuar, não se esqueça dos detalhes")
 O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO. Leia, nesta ordem, ANTES de responder qualquer coisa:
 1. `python3 work/stella/memoria/planos.py cartao argus "o Argus lê uma vez e reparte entre os olhos (as sessões do jeito dos robôs)"` — a
