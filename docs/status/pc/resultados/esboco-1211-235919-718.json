@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:10:44",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.36,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:13:40",
+ "minutos": 2.7,
+ "resumo": "Conferi os quatro arquivos, 322 situações no total, e li as respostas de cada uma. Todos os resultados estão commitados e enviados no ramo `pc/esboco/esboco-1211-235919-718`.\n\nO arquivo é `work/esbocos/stella-estudo/colheita/conferido/novo-argus-trabalho.jsonl`, com 43 linhas, uma para cada situação que muda.\n\n| Arquivo | Situações lidas | Situações que mudam | Respostas a tirar |\n|---|---|---|---|\n| volta-4 PT | 53 | 9 | 14 |\n| volta-4 ES | 53 | 8 | 13 |\n| volta-5 PT | 108 | 14 | 20 |\n| volta-5 ES | 108 | 12 | 16 |\n| **Total** | **322** | **43** | **63** |\n\n- **Situações que saem inteiras:** nenhuma.\n- **Categorias corrigidas:** nenhuma.\n- **Jeitos a tirar:** nenhum. Em todas as situações há um jeito em espanhol dentro do arquivo PT. Tratei isso como mistura de língua proposital.\n- **Ao dono:** nada. Nenhuma situação ficou sem decisão minha.\n\nO que mais pesou nas respostas tiradas:\n- **\"Respire\", \"Calma\" e \"Descanse\"** em dúvida simples ou pedido de pausa, que soam condescendentes ou presumem que o dono vai descansar.\n- **Fato ou promessa sobre o sistema:** \"oficial protegido\", \"nada se perde\", \"desfazer é possível\", \"o Teste é uma cópia\", \"o Teste vem primeiro na minha fila\".\n- **Papel invertido ou promessa contra a regra:**\n  - o robô diz qual é a tela (só no PT da volta 4);\n  - promete resolver o pequeno em silêncio.\n- **Frases vagas ou estranhas** e um tom seco.\n\nFiz o script que acha dígitos, moeda, horas e nomes próprios só no ES da volta 5. Ele só achou \"sempre\" e \"nunca\", sem fato inventado. Nos outros três arquivos e no resto do ES da volta 5, a leitura foi só a minha.\n\nNão rodei provas nem testes e não toquei em nada fora da pasta indicada. Minha pasta temporária `tmp-conf/` ficou fora dos commits.",
+ "voltas": 31,
+ "custo_usd": 0.8968002,
+ "tokens": {
+  "input_tokens": 56,
+  "cache_creation_input_tokens": 127600,
+  "cache_read_input_tokens": 2277282,
+  "output_tokens": 1050,
+  "falas": 28
+ }
 }

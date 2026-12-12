@@ -1,0 +1,16 @@
+[
+{"linha":42,"tira":[2,9],"porque":["frase estranha (não aposto com o erro)","afirma estado da fila do robô"]},
+{"linha":46,"tira":[1,9],"porque":["Calma soa condescendente para uma dúvida simples","afirma como fato que o Teste é uma cópia"]},
+{"linha":47,"tira":[1,4],"porque":["Respire soa condescendente","promessa absoluta (nada vai ao oficial por engano)"]},
+{"linha":54,"tira":[3,4,7],"porque":["afirma como fato que desfazer é possível","promete que nada se perde","Calma + afirma que o Teste aceita voltar atrás"]},
+{"linha":56,"tira":[1],"porque":["dá causa da demora como fato sem ter olhado"]},
+{"linha":62,"tira":[4],"porque":["Calma soa condescendente"]},
+{"linha":65,"tira":[8],"porque":["frase confusa e afirma regra que ninguém pediu"]},
+{"linha":70,"tira":[1,5],"porque":["presume que o dono vai descansar","presume que o dono vai descansar"]},
+{"linha":72,"tira":[2,8],"porque":["Calma soa condescendente","afirma estado do sistema (oficial protegido)"]},
+{"linha":73,"tira":[1],"porque":["promete resolver coisas sozinho, contra a regra de avisar antes de mexer"]},
+{"linha":91,"tira":[9],"porque":["construção estranha (decidir por si)"]},
+{"linha":99,"tira":[0],"porque":["Imagina é coloquial demais para o robô"]},
+{"linha":101,"tira":[4],"porque":["garante ausência de risco, promessa que não se pode fazer"]},
+{"linha":107,"tira":[5],"porque":["tom seco, soa fria"]}
+]
