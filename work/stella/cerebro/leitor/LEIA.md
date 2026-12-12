@@ -43,3 +43,8 @@ o perfil 28,3% → 29,8% · a memória 17,3% → 17,6%. Esta é a medida de refe
 **A matéria 2 — as EXPRESSÕES (entende.py, Perfis.aprende_expressoes, 12/12 noite):** as duas formas vizinhas que andam juntas nos jeitos
 (5 vezes ou mais, ~7× mais que o acaso) viram uma unidade a mais ("direto ponto", "boa tarde", "abaixar voz"): 8.277 aprendidas da colheita.
 Na prova justa: o perfil 29,8% → 30,2% · com a régua da dúvida, certo 7,8% → 8,7% (errado 3,5% → 3,9%). Ganho pequeno.
+**O GABARITO DAS GAVETAS CERTAS (dono 12/12 noite: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta"):**
+colheita/juntado/_gabarito-1.jsonl — as 3.493 situações em português com gaveta parecida, cada uma com as certas e as erradas lidas uma a uma
+(critério do dono: certa = as respostas dela servem para aquelas frases; na dúvida, errada): 1.448 têm outra certa, 2.487 certas, 250 dúvidas.
+Medida (português, 13.005 frases nunca vistas, amostra fora do medir.py): uma certa só 36,6% → qualquer certa 40,9%; pegando tantas quantas
+são as certas, pegou 35% delas e 12.826 erradas. O espanhol ainda não tem gabarito; o medir.py ainda não usa o gabarito.

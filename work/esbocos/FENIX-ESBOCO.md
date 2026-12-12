@@ -37,7 +37,8 @@ nomes diferentes) numa só, com as etiquetas — limpar o material, não o leito
 FEITO 12/12 noite (a 4ª fênix): (1) as repetidas viraram uma (juntar.py repetidas; 10.739 → 9.476) e (2) medido: o medir.py baixou (29,0%) porque o
 gabarito velho tinha 19,7% de frases repetidas no treino; nas nunca vistas, 33,3% → 36,4% (categoria 59,6%). O dono disse "Sim": o medir.py conta só
 as nunca vistas (a prova justa): perfil 28,3% → 29,8%, memória 17,3% → 17,6%. (3) a matéria 2 feita (as expressões, entende.py): perfil
-29,8% → 30,2%, ganho pequeno — ver LEIA.md; o dono decide o próximo passo.
+29,8% → 30,2%, ganho pequeno — ver LEIA.md; o gabarito das gavetas certas (todas as certas,
+não uma) completo em português (_gabarito-1.jsonl; LEIA.md); falta o espanhol e o medir.py usar o gabarito.
 O MÉTODO (fala 341): estudar as funções antes, depois juntar; atualizar o que existe, nunca criar ao lado; a base organizada antes.
 Outra sessão (a da organização, "item 10" em sessoes-potenciadas/ESBOCO.md) arruma a estrutura: o leitor é a família 8 dela, "com a outra ESBOCO".
 
