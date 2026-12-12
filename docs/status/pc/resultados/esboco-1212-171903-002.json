@@ -1,0 +1,23 @@
+{
+ "id": "esboco-1212-171903-002",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "01e58e895f398f87dc284908d137dbbdf0345013",
+ "ramo": "pc/esboco/esboco-1212-171903-002",
+ "pedido_em": "2026-12-12 14:19:03",
+ "comeco": "2026-12-12 17:21:09",
+ "onde": "nuvem",
+ "argus": [
+  "ajudante-1212-171903-001",
+  "esboco-1212-171903-002"
+ ],
+ "modelo": "sonnet",
+ "motores": {
+  "ajudante-1212-171903-001": "haiku",
+  "esboco-1212-171903-002": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 7.8
+}
