@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:47:41",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.12,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:58:35",
+ "minutos": 10.7,
+ "resumo": "Entreguei os dois arquivos, com 57 situações novas em cada um (o mínimo pedido era 50). As mesmas situações estão em português e em espanhol, e ambos foram enviados ao ramo `pc/esboco/esboco-1211-222710-990`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-4/`):\n- `laulinet-trabalho-pt.jsonl`\n- `laulinet-trabalho-es.jsonl`\n\n**Divisão por grupo** (ofício `laulinet`, categoria `trabalho`, para `cliente`):\n\n| Grupo | Situações |\n|---|---|\n| o teste de leitura | 16 |\n| cuidar dos mais velhos com paciência | 15 |\n| receber e encerrar | 12 |\n| as dúvidas do cliente | 14 |\n\n**Conferência com python3**, rodada nos dois arquivos:\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas, todos diferentes entre si.\n- Nenhum dígito nas respostas, nenhuma com mais de 25 palavras e nenhuma com \"senhor\" ou \"señor\".\n- Nenhuma chave repetida, nem das 986 do `chaves.txt` nem dentro dos arquivos.\n- As situações estão na mesma ordem em pt e es.\n\nNão rodei provas nem testes do projeto, e não mexi em nada fora da pasta indicada.\n\n**Pontos de atenção:**\n- Os 15 jeitos de cada situação são 9 frases escritas à mão mais 6 variações de posição do `{robo}`. Esses 6 jeitos repetem o conteúdo de 6 das frases base.\n- No es, o 8º jeito de cada situação é a 1ª frase sem acento nem pontuação. Fiz assim para não deixar português misturado no espanhol.\n- Ficaram de fora as situações que só se respondem com fato: preço, prazo, estoque, o que acontece com os dados do teste, se o teste é grátis e se precisa de cadastro.\n- Não consegui apagar a pasta de apoio `_fonte/`: o `rm` foi negado. Ela guarda os scripts que geraram os arquivos e **não foi commitada**. Se quiser, apague com `rm -rf work/esbocos/stella-estudo/colheita/volta-4/_fonte`.\n- O trabalho levou bem menos que os 50 min, então nada ficou pela metade.\n\nNão precisa de nada do dono.",
+ "voltas": 42,
+ "custo_usd": 1.6541910999999996,
+ "tokens": {
+  "input_tokens": 56,
+  "cache_creation_input_tokens": 129890,
+  "cache_read_input_tokens": 2711491,
+  "output_tokens": 1179,
+  "falas": 28
+ }
 }

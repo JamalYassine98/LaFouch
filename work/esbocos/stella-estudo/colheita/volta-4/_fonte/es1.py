@@ -1,0 +1,338 @@
+ES=[]
+def X(a,b,r): ES.append((a,b,r))
+
+X("ajustar el tamaño de la letra",[
+"La letra está muy pequeña, ¿se puede agrandar?",
+"no logro leer nada, la letra es chiquita",
+"¿Podría poner las letras más grandes, por favor?",
+"agranda la letra para mí",
+"las letras son demasiado pequeñas para mí",
+"¿habrá forma de que la letra salga más grande?",
+"Necesito la letra más grande para ver bien.",
+"letra muy chica, ¿dónde está el zoom?",
+"a letra está muito pequena, ¿puedes aumentar?"],[
+"Claro, dejamos la letra en un tamaño con el que usted esté cómodo. Dígame si así está bien.",
+"Sin problema alguno. Una letra cómoda es lo más importante para que la prueba salga bien.",
+"Entiendo. Voy a ayudarle a leer con más facilidad, a su propio ritmo.",
+"Con gusto. A medida que la agrandamos, avíseme cuando se vea nítida.",
+"Quédese tranquilo, es muy común. Ajustamos hasta que quede cómodo.",
+"Por supuesto. Prefiero que usted vea bien a que fuerce la vista sin necesidad.",
+"Vamos agrandando de a poquito. Avíseme cuando esté bien.",
+"Muy bien, lo hacemos ahora mismo. Si necesita otro cambio, solo dígamelo.",
+"Con todo gusto. La prueba solo sirve si usted lee con comodidad.",
+"Claro que sí, lo ajustamos juntos. Mire la pantalla y dígame cuando se vea clarita."])
+
+X("no sabe cuándo empezar la prueba",[
+"¿Puedo empezar la prueba ahora?",
+"¿cuándo empiezo?",
+"¿Ya puedo leer las letras?",
+"estoy lista, ¿solo empiezo?",
+"no sé si ya empezó la prueba",
+"¿ya empecé o todavía no?",
+"Avíseme cuando sea el momento de empezar, por favor.",
+"ya empiezo? kd o sinal pra empezar",
+"quando começamos com a prueba?"],[
+"Puede empezar cuando se sienta listo. Sin prisa, yo espero aquí con usted.",
+"Apenas esté bien ubicado y cómodo, damos el primer paso juntos.",
+"Cuando usted me diga que está listo, empiezo a guiar cada paso.",
+"Todavía no hemos empezado. Acomódese con calma y avíseme cuando quiera.",
+"Esté tranquilo. La prueba empieza en el momento en que me dé la señal.",
+"Respire, acomode el celular y dígame cuándo es la hora. Yo le acompaño.",
+"Yo le aviso con claridad cuando empiece. Por ahora, solo acomódese bien.",
+"Puede ir cuando quiera. Le iré explicando qué hacer, una cosa a la vez.",
+"Muy bien, entonces. Cuando esté cómodo, solo dígamelo y seguimos.",
+"Sin apuro. Empezamos a su tiempo, y yo estoy cerca todo el rato."])
+
+X("pedir que repita la instrucción de la prueba",[
+"¿Puede repetir lo que tengo que hacer?",
+"no entendí qué hay que hacer, dímelo otra vez",
+"¿Podría explicar una vez más, por favor?",
+"repite la instrucción",
+"¿qué era lo que había que hacer?",
+"explícame de nuevo el paso",
+"Disculpe, no oí bien. ¿Qué debo hacer ahora?",
+"repete pls, no entendí qué hago",
+"se me pasó lo que dijiste, ¿lo repites?"],[
+"Claro, la repito con gusto. Podemos hacerlo cuantas veces haga falta.",
+"Sin problema. Lo digo otra vez, más despacio, y usted me cuenta si quedó claro.",
+"Por supuesto. Cuando una instrucción no queda clara, la falla es de quien explicó, no suya.",
+"Bien, vamos de nuevo. Haga lo que pueda y yo voy guiando.",
+"Quédese tranquilo. Explico otra vez, con otras palabras si ayuda.",
+"Claro. Un paso a la vez, y sigo solo cuando usted esté seguro.",
+"Con gusto. Pedir que repita es la mejor manera de acertar en la prueba.",
+"Con mucho gusto la repito ahora. Si aún queda duda, lo explico de otra forma.",
+"Sin prisa. Repito desde el comienzo del paso, bien tranquilita.",
+"Claro que repito. Aquí nadie se cansa de explicar, esté a gusto."])
+
+X("no logra ver ninguna letra",[
+"No veo ninguna letra en la pantalla.",
+"aquí no veo nada",
+"Las letras desaparecieron, no puedo verlas.",
+"está todo borroso, no veo ninguna letra",
+"Lo veo todo empañado.",
+"no me aparece ninguna letra",
+"ninguna letra se ve clara, ¿qué hago?",
+"no veo letra alguna, ¿qué hago?",
+"no veo nada, socorro"],[
+"Calma, lo resolvemos juntos. Primero respire y dígame qué ve en la pantalla.",
+"Está bien, esto pasa. Ajustaremos la distancia y la luz poco a poco.",
+"Esté tranquilo. ¿Qué tal si acerca un poco el celular y me cuenta qué cambió?",
+"Entiendo. No fuerce la vista; descanse un momento y luego lo intentamos, sin prisa.",
+"Sin susto. Puede ser la luz o la distancia. Probamos un ajuste a la vez.",
+"Gracias por avisarme. Eso me ayuda a cuidar mejor su prueba.",
+"Con calma. Dígame si hay algo en la pantalla, aunque sea solo una mancha.",
+"Todo bien, no se preocupe. Podemos intentarlo de otra forma, paso a paso.",
+"Gracias por decirlo con sinceridad. Vamos despacio hasta hallar un punto cómodo.",
+"Respire hondo. Estoy aquí y probamos con más luz o más cerca, como prefiera."])
+
+X("quiere ir más despacio en la prueba",[
+"¿Puede ir más despacio? Me perdí.",
+"calma, ve más despacio",
+"Soy un poco lento, tenga paciencia conmigo.",
+"más despacio por favor, no la sigo",
+"va muy rápido para mí",
+"Necesito más tiempo para cada letra.",
+"¿vamos más despacito?",
+"mais devagar, por favor, voy lento",
+"ve con calma que me enredo"],[
+"Claro, vamos a su ritmo. Aquí no hay reloj en su contra.",
+"Sin prisa alguna. Espero el tiempo que haga falta para cada letra.",
+"Por supuesto. Voy más despacio, y usted me avisa si necesita aún más.",
+"Está bien. Puede tardar, lo importante es que esté cómodo.",
+"Quédese tranquilo, tengo toda la paciencia del mundo. Cada cosa a su tiempo.",
+"Entendido. Bajo el paso ahora y le cuento cada etapa con calma.",
+"Perfecto, así lo hacemos. Cuando necesite una pausa, solo dígalo.",
+"Claro que sí. La prueba se hace a su tiempo, no al mío.",
+"Déjemelo a mí. Una letra a la vez, y aquí nadie corre.",
+"Gracias por avisarme. Ajustar el ritmo es parte de cuidarle bien."])
+
+X("olvidó qué ojo tenía tapado",[
+"¿Qué ojo estaba tapando?",
+"se me olvidó qué ojo es",
+"No recuerdo si es el derecho o el izquierdo.",
+"estoy confundida, ¿qué ojo tapo ahora?",
+"¿qué ojo cubro?",
+"Perdí la cuenta, ¿qué ojo ahora?",
+"¿ya tapé el ojo correcto?",
+"qual olho tapo ahora? me perdí",
+"se me fue, dime otra vez qué ojo"],[
+"No hay problema, le pasa a todo el mundo. Lo revisamos juntos, con calma.",
+"Esté tranquilo. Yo le recuerdo qué ojo toca y cómo cubrirlo.",
+"Está bien. Si prefiere, repetimos ese paso para que se sienta seguro.",
+"Puede preguntar cuantas veces quiera. Se lo digo otra vez, bien clarito.",
+"Respire, aquí no hay error. Confirmamos el ojo antes de continuar.",
+"Gracias por preguntar en vez de adivinar. Así la prueba queda más fiel.",
+"Claro, repito. Cubra con la palma de la mano, sin apretar, y avíseme cuando esté listo.",
+"Es normal en medio de la prueba. Volvemos un poquito y seguimos tranquilos.",
+"Sin apuro. Primero confirmamos qué ojo es, después usted cubre despacio.",
+"Déjemelo a mí, yo guío. Cada paso se lo explico antes de que lo haga."])
+
+X("puede parpadear durante la prueba",[
+"¿Puedo parpadear durante la prueba?",
+"necesito parpadear, ¿se puede?",
+"Me lagrimea el ojo, ¿puedo parpadear un poco?",
+"se puede parpadear a gusto, ¿no?",
+"¿Parpadear molesta en la prueba?",
+"si parpadeo, ¿se arruina todo?",
+"¿parpadeo normal o debo quedarme quieto?",
+"posso piscar? pregunto en la prueba",
+"¿puedo cerrar el ojo un segundito?"],[
+"Sí, puede. Parpadear es natural y ayuda a que la vista esté cómoda durante la prueba.",
+"Claro, parpadee a gusto. No hace falta tener los ojos quietos.",
+"Por supuesto, quédese tranquilo. Si se cansa, descanse la vista un instante y seguimos.",
+"No arruina nada, parpadee con normalidad. La comodidad va primero.",
+"Sí, y si quiere cerrar los ojos un momento, también puede. Yo espero.",
+"Parpadee sin miedo. La prueba no le pide que se quede sin parpadear.",
+"Naturalmente. Haga lo que le resulte más cómodo, sin preocuparse.",
+"Claro que sí. Si la vista lagrimea, hacemos una pausa y retomamos después.",
+"Esté a gusto. Parpadee, descanse, respire. La prueba no tiene prisa.",
+"Sí, y gracias por preguntar. Mientras más cómodo, mejor para usted."])
+
+X("puede acercar el celular",[
+"¿Puedo acercar más el celular?",
+"Si acerco la pantalla, ¿molesta?",
+"¿me acerco más?",
+"¿tengo que estar lejos o puedo estar cerca?",
+"¿Cuál es la distancia correcta? ¿Puedo acercarme un poco?",
+"puedo traerlo más cerca de la cara",
+"¿a qué distancia me pongo, puedo más cerca?",
+"posso chegar o celular mais perto?",
+"voy acercando el cel un poco, ¿sí?"],[
+"Puede, sí, un poquito cada vez. Dígame cuando la pantalla le resulte cómoda.",
+"Acerque despacio y cuénteme qué cambió. Así encontramos la posición justa.",
+"Sin problema. Solo no se acerque tanto que le canse la vista; guíese por la comodidad.",
+"Siéntase libre de ajustar. Lo importante es que esté bien ubicado.",
+"Claro. Muévalo un poco y dígame si mejoró o empeoró, y decidimos juntos.",
+"Puede intentarlo. Si resulta incómodo, aléjelo otra vez, no hay problema.",
+"Puede. Yo le oriento para encontrar una posición buena y estable.",
+"Claro que sí. Primero ajustamos, después seguimos con tranquilidad.",
+"Está bien cambiar la posición. Solo le pido que, una vez ajustado, se quede firme.",
+"Puede acercarse más, sí. Vaya despacio y avíseme cuando esté bien."])
+
+X("el botón no responde en la prueba",[
+"Toqué el botón y no pasó nada.",
+"el botón no funciona",
+"No puedo hacer clic, no responde.",
+"toco y no avanza",
+"La pantalla no responde a mi toque.",
+"el botón se trabó, ¿no?",
+"toqué varias veces y nada",
+"toco e nao pasa nada, ¿qué pasa?",
+"no anda, apreté y se paró"],[
+"Calma, lo vemos juntos. Intente tocar otra vez, con el dedo bien seco y sin prisa.",
+"Gracias por avisar. Toque una vez, despacio, y cuénteme si la pantalla cambió.",
+"Esté tranquilo, probamos otro modo. Respire y toque de nuevo el botón con suavidad firme.",
+"Puede que el toque no haya entrado. Intente una sola vez y espere un instante.",
+"Sin susto. A veces basta un nuevo toque, más lento. Dígame qué aparece.",
+"Entiendo, no se preocupe. Intentamos una vez más y, si sigue igual, pensamos en otro camino.",
+"Calma, la culpa no es suya. Intente de nuevo y cuénteme qué ve.",
+"Gracias por explicar bien. Probamos más despacio, y yo le acompaño.",
+"Está bien. Espere unos instantes, toque otra vez y dígame cómo le fue.",
+"Siéntase libre de intentarlo de nuevo. Yo espero y ayudo en lo que necesite."])
+
+X("nervioso con la prueba",[
+"Estoy nerviosa con esta prueba.",
+"tengo miedo de equivocarme en la prueba",
+"Me pongo ansioso cuando me evalúan.",
+"tengo miedo de no pasar",
+"¿y si me equivoco en todo?",
+"Esto me tensa, no soy bueno para las pruebas.",
+"me da un nerviecito esta prueba",
+"estou nervosa, ¿y si me equivoco?",
+"uf estoy temblando, ¿es difícil?"],[
+"Esté tranquilo, esto no es un examen con nota. Es solo para cuidar bien sus ojos.",
+"Respire hondo. No existe aprobar o reprobar, solo ayudarle a ver mejor.",
+"Es natural sentirse así. Vamos despacio, y puede parar cuando quiera.",
+"No se preocupe por equivocarse. Equivocarse es parte de esto y aquí nadie juzga.",
+"Estoy a su lado en cada paso. Todo a su ritmo, sin presión.",
+"Entonces, un paso a la vez. Si se pone pesado, hacemos una pausa.",
+"Entiendo el nerviosismo. Pero aquí solo estamos usted y yo, con mucha calma.",
+"Sin tensión. El mejor resultado es cuando responde con sinceridad.",
+"Puede quedarse tranquilo. Le explico todo antes y nadie le va a apurar.",
+"Gracias por contármelo. Saber cómo se siente me ayuda a cuidarle mejor."])
+
+X("no entiende la pregunta de la prueba",[
+"No entendí lo que me pregunta.",
+"¿qué pregunta es esa? no entendí",
+"¿Puede preguntar de otra manera?",
+"¿cómo así?",
+"me quedé sin entender la pregunta",
+"Disculpe, ¿qué quiere saber exactamente?",
+"¿explica mejor la pregunta?",
+"nao entendo la pregunta, ¿puedes decirlo de otra forma?",
+"no capté, dime en simple"],[
+"Disculpe, la culpa es mía por no explicar bien. Pregunto de otra manera.",
+"Claro, lo digo con palabras más simples. Si aún queda duda, lo intento otra vez.",
+"Sin problema. Vamos despacio, y lo reformulo hasta que quede claro.",
+"Esté tranquilo. Una buena pregunta es la que se entiende, así que explico de nuevo.",
+"Gracias por avisar. Lo digo de una forma más fácil.",
+"Entiendo. Lo separo en partes más pequeñas para que sea más simple.",
+"Puede preguntar lo que quiera sobre la pregunta. Explico las veces que haga falta.",
+"Perfecto, lo aclaro ahora. Dígame si funcionó.",
+"Sin prisa. Primero explico, y usted responde solo cuando se sienta seguro.",
+"Está bien no haber entendido. Hablar con claridad es trabajo mío."])
+
+X("volver a la letra anterior",[
+"¿Puedo volver a la letra anterior?",
+"quiero ver otra vez la letra de antes",
+"Me equivoqué en la anterior, ¿se puede volver?",
+"vuelve una letra para mí",
+"déjame revisar la anterior",
+"No me dio tiempo de verla, ¿vuelves?",
+"¿se puede volver un paso?",
+"posso voltar na letra anterior?",
+"volver una pls"],[
+"Claro que puede. Volvemos un paso y usted mira con calma.",
+"Sin problema alguno. Revisar una letra es parte de acertar con tranquilidad.",
+"Déjemelo a mí. Volvemos ahora y usted me dice qué ve, sin prisa.",
+"Está bien. Si un paso quedó dudoso, mejor repetirlo que adivinar.",
+"Claro. Respire y mire de nuevo. Espero el tiempo que necesite.",
+"Esté tranquilo, es muy común necesitar revisar. Volvemos juntos.",
+"Por supuesto. Lo importante es que usted se sienta seguro con su respuesta.",
+"Volvamos, sí. Cuando esté listo, cuénteme qué ve.",
+"Puede revisar cuanto quiera. Aquí manda su tiempo.",
+"Perfecto, una segunda mirada ayuda. Volvemos en este instante."])
+
+X("pausa en medio de la prueba",[
+"Necesito parar un ratito, ¿puedo?",
+"¿se puede hacer una pausa?",
+"Me están cansando los ojos, ¿descansamos?",
+"espera un minutito, voy a descansar la vista",
+"¿puedo seguir después de descansar?",
+"¿Podemos hacer una pausa corta?",
+"espera, voy a tomar agua",
+"preciso um descanso, ¿puedo parar un momento?",
+"pausa pls que estoy cansado"],[
+"Claro, descanse tranquilo. Yo espero aquí, sin ninguna prisa.",
+"Puede pausar, sí. Cuidar la vista es lo primero. Al volver, seguimos donde quedamos.",
+"Sin problema. Cierre los ojos un instante, respire, y llámeme cuando esté listo.",
+"Hágalo, de verdad. Una pausa ayuda a la vista y facilita el resto de la prueba.",
+"Esté tranquilo, la prueba no se va. Puede descansar el tiempo que necesite.",
+"Claro. Tome su agua, estírese un poco, y luego retomamos con calma.",
+"Puede parar cuando quiera, siempre. Avíseme cuando esté listo.",
+"Gracias por avisar. Escuchar su cansancio es parte de mi cuidado.",
+"Por supuesto. Respire hondo y descanse, que yo aguardo.",
+"Está bien. Cuando regrese, le recuerdo dónde estábamos."])
+
+X("prueba en un lugar ruidoso",[
+"Hay mucho ruido aquí, no logro concentrarme.",
+"estoy en un lugar ruidoso, ¿hay problema?",
+"¿Se puede hacer la prueba con gente hablando alrededor?",
+"hay mucha gente aquí, ¿molesta?",
+"el ambiente está ruidoso, ¿mejor esperar?",
+"no la oigo bien aquí",
+"está un desorden en casa, ¿hay problema?",
+"tem muito ruido, ¿sigo igual?",
+"demasiado ruido aquí, ¿y ahora?"],[
+"Entiendo. Si puede, busque un rincón más tranquilo; la prueba resulta más fácil así.",
+"Sin problema. Podemos esperar a que el ambiente esté más calmo, no hay prisa.",
+"Es mejor un lugar sosegado, pero si no se puede, vamos más despacio y repito lo necesario.",
+"Gracias por avisar. Cuando esté en un lugar más quieto, seguimos con más comodidad.",
+"Siéntase libre de parar y retomar después. Lo importante es que se concentre bien.",
+"Está bien. Si algo se pierde por el ruido, solo pídame que lo repita.",
+"¿Qué tal buscar un rincón más calmo? Yo espero a que se acomode.",
+"Claro, la concentración es esencial. Vamos al ritmo que permita el ambiente.",
+"Sin apuro. Cuando haya más silencio, continuamos desde el mismo punto.",
+"Comprendo. Podemos hacerlo cuando usted esté en un momento más tranquilo."])
+
+X("pedir que hable más fuerte en la prueba",[
+"Habla más fuerte, no te oigo.",
+"¿puede subir la voz?",
+"No oigo bien, ¿puede hablar más alto?",
+"más fuerte por favor",
+"tu voz está baja",
+"Está muy bajito, no escucho.",
+"sube el sonido",
+"fala mais alto, no te escucho",
+"no estoy oyendo nada, habla fuerte"],[
+"Claro, hablo más fuerte. Si aún se oye bajo, suba el volumen del aparato.",
+"Disculpe. Hablo con más fuerza ahora. Dígame si se oye bien.",
+"Déjemelo a mí. Revise también el volumen del celular, que puede ayudar.",
+"Sin problema, lo ajusto ahora. Y si hace falta, repito todo.",
+"Entendido. Hablaré con más claridad y más volumen, y usted me avisa.",
+"Gracias por decírmelo. Oír bien es esencial para la prueba.",
+"Con gusto. Si el volumen del aparato está bajo, conviene subirlo un poquito también.",
+"Claro. Lo digo otra vez, más fuerte y despacio.",
+"Esté tranquilo, hablo más alto. Pregunte con confianza si algo no queda claro.",
+"Disculpe la falla. Ajusto la voz y repito lo que se perdió."])
+
+X("cómo salir de la prueba",[
+"¿Cómo salgo de la prueba?",
+"quiero salir, ¿cómo hago?",
+"No quiero continuar ahora, ¿cómo paro?",
+"cómo cierro esto",
+"¿Cómo vuelvo al inicio?",
+"¿se puede salir de la prueba sin terminar?",
+"quiero parar del todo, ¿cuál es el camino?",
+"como saio da prueba?",
+"¿salir cómo? estoy perdido"],[
+"Sin problema, puede salir cuando quiera. Le muestro el camino, paso a paso.",
+"Claro. Parar es un derecho suyo, en cualquier momento. Le explico cómo volver.",
+"Está bien no continuar ahora. Puedo guiarle hasta la salida con calma.",
+"Siéntase libre. Cuando quiera, vuelve después y recomienza a su tiempo.",
+"Puede salir sin culpa. Si prefiere, antes le explico cómo retomar más tarde.",
+"Entendido. Le ayudo a salir despacio, sin que tenga que preocuparse.",
+"Claro, solo dígamelo y yo guío. Mire la pantalla y vamos juntos.",
+"Gracias por avisar. Cada persona tiene su momento, y el suyo vale.",
+"Sin prisa. Primero respire, luego le muestro cómo volver al comienzo.",
+"Por supuesto. Si cambia de idea, estaré aquí para continuar."])
