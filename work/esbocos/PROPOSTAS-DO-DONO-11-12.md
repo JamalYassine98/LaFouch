@@ -1345,3 +1345,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Sim
 (Contexto: estudar por que o leitor confunde situações parecidas, antes da próxima matéria.)
 > Calma ai, como assim juntar as quase iguais?
+> Perai, eu acho que você é que ta ensinando errado e não a ferramenta, me explica essa história de "erra" na hora de escolher, se as duas estão certas, logo ele esta acertando, o ideal neste caso é ele escolher as duas, além disso esse tipo de exercícios é perfeito, talvez é seu metodo de ensino que ta errado
