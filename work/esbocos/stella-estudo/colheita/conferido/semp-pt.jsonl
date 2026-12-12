@@ -18,3 +18,26 @@
 {"arq": "semp-pt.jsonl", "linha": 70, "situacao": "so-propor-sem-publicar", "tira": [3], "porque": ["'assim sempre foi e sempre será': afirma sem base e é promessa eterna"], "sai_tudo": false}
 {"arq": "semp-pt.jsonl", "linha": 72, "situacao": "sem-inspiracao", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
 {"arq": "semp-pt.jsonl", "linha": 90, "situacao": "resumir", "tira": [0, 1], "porque": ["inventa o conteúdo da ideia ('menos excesso, mais encanto') ", "afirma que a ideia central é simples sem saber qual é"], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "semp-pt-2.jsonl", "linha": 1, "situacao": "voltar-de-ferias", "tira": [6], "porque": ["afirma que as férias foram viagem; o dono pode não ter viajado"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 5, "situacao": "natal", "tira": [4], "porque": ["fala em nome dos colegas ('os colegas e eu'), que ninguém pediu"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 15, "situacao": "pedir-paciencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "semp-pt-2.jsonl", "linha": 19, "situacao": "falar-mais-alto", "tira": [8], "porque": ["afirma que há barulho no lugar do dono"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 24, "situacao": "explicacao-mais-completa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "semp-pt-2.jsonl", "linha": 25, "situacao": "lembrar-depois", "tira": [8], "porque": ["promete lembrar 'na hora certa', como se tivesse alarme; o robô só fala quando é chamado"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 26, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "semp-pt-2.jsonl", "linha": 27, "situacao": "robo-dorme", "tira": [7], "porque": ["diz que dorme, contradizendo as outras (não durmo); afirma algo sobre si que não é verdade"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 33, "situacao": "esta-emocionado", "tira": [7], "porque": ["'ver o senhor assim': o robô só ouve"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 36, "situacao": "esta-ansioso", "tira": [7], "porque": ["afirma que o dono já superou muita coisa: fato sobre a vida dele"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 40, "situacao": "nao-esta-bem-de-saude", "tira": [4], "porque": ["afirma que o dono foi ao médico"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "semp-pt-2.jsonl", "linha": 48, "situacao": "ideia-repetida", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "semp-pt-2.jsonl", "linha": 50, "situacao": "menos-elogios-ao-dono", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "semp-pt-2.jsonl", "linha": 51, "situacao": "testar-se-o-robo-e-esperto", "tira": [0, 2], "porque": ["responde só a uma das perguntas da lista (cavalo branco); fato solto", "não tem nada a ver com a pergunta: afirma que o dono é dono da LaFouch"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 52, "situacao": "trabalho-com-os-colegas", "tira": [5], "porque": ["não responde à pergunta (se dá bem / briga): descreve o Titan como sério"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 55, "situacao": "pedido-fora-do-oficio", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "as respostas aceitam escrever mensagem pessoal (mãe, esposa, amigo), mas a categoria 'fora do limite' diz o contrário. O dono decide se o Semp pode escrever texto pessoal fora do marketing"}
+{"arq": "semp-pt-2.jsonl", "linha": 58, "situacao": "comparar-com-colega", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "semp-pt-2.jsonl", "linha": 60, "situacao": "ideia-para-dia-das-maes", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-2.jsonl", "linha": 61, "situacao": "ideia-para-dia-dos-namorados", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-2.jsonl", "linha": 62, "situacao": "campanha-de-natal", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-2.jsonl", "linha": 79, "situacao": "loja-parada", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-2.jsonl", "linha": 81, "situacao": "aviso-de-horario-especial", "tira": [9], "porque": ["supõe que é época de festas: afirma a data"], "sai_tudo": false}
+{"arq": "semp-pt-2.jsonl", "linha": 85, "situacao": "guardar-ideia-para-depois", "tira": [0], "porque": ["promete avisar sozinho 'quando for a hora': o robô só fala quando é chamado"], "sai_tudo": false}
