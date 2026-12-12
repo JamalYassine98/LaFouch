@@ -1334,3 +1334,7 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Você recomenda?
 > Sim
 (Contexto: a sessão recomendou o medir.py contar só as frases nunca vistas no treino.)
+> Sim
+(Contexto: começar a matéria 2, as expressões — palavras que só fazem sentido juntas.)
+> Eu to achando que ele não ta inventando
+(Contexto: dito no meio da matéria 2; a sessão perguntou o que ele quis dizer.)
