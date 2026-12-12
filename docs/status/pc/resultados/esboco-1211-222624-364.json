@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:27:07",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:34:31",
+ "minutos": 7.2,
+ "resumo": "Escrevi e enviei os dois arquivos, `todos-sentimento-pt.jsonl` e `todos-sentimento-es.jsonl`, com 52 situações novas em cada. Ficaram em `work/esbocos/stella-estudo/colheita/volta-4/` e foram para o ramo `pc/esboco/esboco-1211-222624-364`, sem forçar o push.\n\n- **Conferência:** rodei `confere.py` nos dois arquivos, e ele passou. Toda linha é JSON válido, com 15 jeitos e 10 respostas, e nenhuma resposta tem dígito ou passa de 25 palavras. Não há chave repetida dentro dos arquivos nem em relação às 986 de `chaves.txt`, e as chaves de pt e es são as mesmas, na mesma ordem. Não rodei outras provas nem testes.\n- **Cliente × dono:** só 2 situações têm `para: cliente` (`grato-pela-ajuda` e `impaciente-esperando`). As outras 50 são `dono`. Dá para marcar mais como cliente, se a Stella quiser.\n- **Idioma:**\n  - Alguns jeitos do es ficaram em portunhol, como \"tô nervioso\". Isso imita o dono bilíngue, mas o pedido só previa mistura no pt, então a Stella pode querer filtrar essas linhas.\n  - O campo `grupo` ficou vazio, porque você disse que ele só vale no trabalho.\n  - As respostas à cliente também usam \"senhor\".\n- **Para conferir:** vale checar `situacao-sem-esperanca` e `esta-de-luto`. As respostas são acolhedoras e sem promessa de ação, mas o tema é delicado.\n- **Fora do ramo:** `confere.py` ficou na pasta `volta-4`. Os scripts geradores ficaram só em `/tmp`.\n\nNão precisa de nada da sessão nem do dono.",
+ "voltas": 22,
+ "custo_usd": 1.1220537,
+ "tokens": {
+  "input_tokens": 32,
+  "cache_creation_input_tokens": 93298,
+  "cache_read_input_tokens": 1137577,
+  "output_tokens": 840,
+  "falas": 16
+ }
 }
