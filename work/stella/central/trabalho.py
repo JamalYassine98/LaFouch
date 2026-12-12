@@ -236,7 +236,9 @@ def instrucao(P):
             'pela ferramenta de agentes (Agent/Task), com o nome da ficha. LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
             'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
             'work/stella/memoria/planos.py cartao — e as palavras exatas: planos.py falas "<assunto>"; as ferramentas do Argus (ver, tocar, '
-            'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. Depois REPARTA: dê a cada olho só a parte dele, já com o que você '
+            'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
+            'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, porque é a ficha do olho que escolhe o modelo (o AJUDANTE no '
+            'Haiku é o barato: fazer a parte dele aqui gasta o seu modelo à toa). Dê a cada olho só a parte dele, já com o que você '
             'leu (ele não relê tudo); o que não depende um do outro pode ir junto; o que mexe nos mesmos arquivos, um depois do outro. Confira o '
             'que cada olho devolveu antes de dar por feito.\n\nOS PEDIDOS DESTA VEZ:\n%s\n\n'
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você e os '
@@ -369,7 +371,7 @@ def _fecha(pid, estado=None, motivo=None):
 def resumos(texto):
     """o resumo de CADA pedido, das linhas "PEDIDO <id>: …" que o Argus escreve no fim (instrucao) → {id: {'resumo': …}}; o pedido
     sem a linha dele fica com o resumo inteiro do Argus."""
-    return {m.group(1): {'resumo': m.group(2).strip()[:4000]} for m in re.finditer(r'(?m)^\W*PEDIDO\s+([a-z0-9][a-z0-9-]{3,60})\W*[:—-]\s*(.+)$', texto or '')}
+    return {m.group(1): {'resumo': m.group(2).strip().lstrip('*_ ').strip()[:4000]} for m in re.finditer(r'(?m)^\W*PEDIDO\s+([a-z0-9][a-z0-9-]{3,60})\W*[:—-]\s*(.+)$', texto or '')}
 
 
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
