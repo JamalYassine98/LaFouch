@@ -57,19 +57,22 @@
     f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
   }
   // A MESA NA SALA DE REUNIÃO DA STELLA (embaixo da mesa redonda): fechada = "Abrir mesa" (Quem vem); aberta = quantos na mesa, o "+"
-  // (chamar mais), as câmeras (o Argus e os olhos dele) e "Fechar mesa"; e os esboços para aprovar. O mesmo de antes, num lugar só.
+  // (chamar mais), as câmeras (o Argus e os olhos dele) e "Fechar mesa". (Os esboços foram para as Pendências do Argus, 12/12.)
   function reuPainelHtml() {
     if (!reuTeste()) return '';
-    var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
+    var M = reuNaMesa(), nA = M.filter(function (p) { return !p.vem; }).length;
     var h = '<section class="reuSala"><div class="saCab reuCabSala"><b>Mesa</b><div class="saDir"><span class="saNums">' +
       (REU.sala ? '<b>' + nA + '</b> na mesa' : 'mesa fechada') + '</span>' +
       (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
     h += REU.sala ? '<div class="reuGrade">' + M.map(function (p) { return olhoCartao(p.id, 'grade'); }).join('') + '</div><button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>'
       : '<p class="hint">Abra a mesa e escolha quem vem: o Argus e os olhos dele (as sessões) sentam aqui com a tela de cada um.</p><div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
-    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
-      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
-    }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
     return h + '</section>';
+  }
+  // OS ESBOÇOS PARA APROVAR moram nas PENDÊNCIAS do Argus (aprovado 12/12 19:55; dono 19:52: "tecnicamente é uma pendência a ser
+  // feita") — a lista e a linha de cada um num lugar só; a mesa não os mostra mais
+  function reuEsbocos() { return reuTeste() ? (REU.lista || []) : []; }
+  function reuEsbocoLinha(e) {
+    return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
   }
   // A VISITA (aprovada 06/12 19:41; a reunião nova 08/12): o CÔMODO da pessoa na tela inteira (html.visita, emVisita) — a vaga da tela
   // inteira; o cômodo cresce da câmera até ela na curva do app (comodos.js, cmdTroca) e o dedo do dono entra nele. Por cima só o que é

@@ -74,7 +74,8 @@
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
     var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
-    var tot = pend.length + novos, parado = !nt && !roda;
+    var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+    var tot = pend.length + novos + esb, parado = !nt && !roda;
     var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
     var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
     var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
@@ -83,7 +84,7 @@
           .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
         '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div>';
     var pe = '<button type="button" class="saPend" data-act="view" data-id="argpend"><span>Pendências' + (tot ? ' · ' + tot : '') +
-      '<small>' + (tot ? (novos ? '<b>' + novos + ' novo</b>' + (pend.length ? ' · ' : '') : '') + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : '') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
+      '<small>' + (tot ? [novos ? '<b>' + novos + ' novo</b>' : '', esb ? esb + (esb === 1 ? ' esboço' : ' esboços') : '', pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : ''].filter(Boolean).join(' · ') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
     el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
   }
   // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
@@ -92,12 +93,13 @@
   function renderArgPend() {
     var el = $('v-argpend');
     if (!el || S.view !== 'argpend') return;
-    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus;
-    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · fale com ele para mostrar um problema</p></div></div>';
+    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus, esb = typeof reuEsbocos === 'function' ? reuEsbocos() : [];
+    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · ' + (esb.length ? 'esboços para aprovar e avisos' : 'fale com ele para mostrar um problema') + '</p></div></div>';
     if (av) h += '<section class="nvLista"><div class="saGr">Novos · 1</div><button type="button" class="nvL ntL" data-act="saFotos" data-id="0"><span class="nvIc"><i class="ntPt" style="background:var(--warn)"></i></span>' +
       '<span class="nvTx"><b>' + esc(av.texto || '') + '</b><small>' + esc(saNomeOlho(av.olho || 1)) + ' achou · agora × aprovado</small></span><i aria-hidden="true">›</i></button></section>';
-    if (pend.length) h += '<section class="nvLista">' + (av ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
-    if (!av && !pend.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
+    if (esb.length) h += '<section class="nvLista"><div class="saGr">Esboços para aprovar · ' + esb.length + '</div>' + esb.map(reuEsbocoLinha).join('') + '</section>';
+    if (pend.length) h += '<section class="nvLista">' + (av || esb.length ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
+    if (!av && !pend.length && !esb.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
     el.innerHTML = h;
   }
   // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)
