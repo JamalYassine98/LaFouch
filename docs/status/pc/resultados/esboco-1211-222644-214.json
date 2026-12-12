@@ -1,0 +1,15 @@
+{
+ "id": "esboco-1211-222644-214",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "5f178fe8fa7c8732910186b24a17324a24ab2f75",
+ "ramo": "pc/esboco/esboco-1211-222644-214",
+ "pedido_em": "2026-12-11 22:26:44",
+ "comeco": "2026-12-12 01:43:29",
+ "onde": "nuvem",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "api",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 0.0
+}
