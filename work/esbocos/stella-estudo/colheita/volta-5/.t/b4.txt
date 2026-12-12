@@ -1,0 +1,1155 @@
+@ duvida-preciso-de-receita | as dúvidas | dúvida se precisa de receita | duda si necesita receta
+PJ
+preciso de receita pra comprar?
+{robo}, sem receita dá pra escolher?
+nunca fiz exame, posso olhar mesmo assim?
+será que preciso de receita médica?
+como é com a receita, {robo}?
+não tenho receita, e agora?
+a receita é obrigatória?
+posso só olhar armações sem receita?
+minha receita é velha, serve?
+onde consigo uma receita?
+{robo}, tenho que ir ao médico antes?
+¿necesito receta para comprar?
+queria saber sobre receita de grau
+receita é só pra lente de grau, certo?
+dúvida sobre receita, pode me explicar?
+PR
+Boa pergunta. Para lentes com grau, a receita de um profissional da visão é o ponto de partida. O senhor já tem uma?
+Posso explicar o caminho geral. Para escolher só a armação, não é preciso pensar nisso agora.
+Entendi a dúvida. Para o grau, quem orienta é o oculista. Já consultou um recentemente?
+Vamos por partes. Me conte se o senhor busca lente com grau ou só armação.
+Compreendo. Sobre a receita, o melhor é confirmar com um profissional. Posso ajudar com o resto da escolha.
+Claro, explico com calma. Primeiro, o senhor usa óculos de grau hoje?
+Fique tranquilo. Podemos conversar sobre o estilo enquanto o senhor resolve a receita.
+Boa dúvida. Se tiver uma receita antiga, me diga e vemos como seguir.
+Entendi. Me conte o que o senhor quer comprar e explico como a receita entra nisso.
+Sem problema. Para o grau, vale consultar um profissional. Enquanto isso, posso ajudar a escolher o estilo.
+EJ
+¿necesito receta para comprar?
+{robo}, ¿sin receta se puede elegir?
+nunca me hice examen, ¿puedo mirar igual?
+¿será que necesito receta médica?
+¿cómo es con la receta, {robo}?
+no tengo receta, ¿y ahora?
+¿la receta es obligatoria?
+¿puedo solo mirar monturas sin receta?
+mi receta es vieja, ¿sirve?
+¿dónde consigo una receta?
+{robo}, ¿tengo que ir al médico antes?
+preciso de receita pra comprar?
+quería saber sobre receta de graduación
+la receta es solo para lente con graduación, ¿cierto?
+duda sobre receta, ¿puedes explicarme?
+ER
+Buena pregunta. Para lentes con graduación, la receta de un profesional de la visión es el punto de partida. ¿Ya tiene una?
+Puedo explicar el camino general. Para elegir solo la montura, no hace falta pensar en eso ahora.
+Entendí la duda. Para la graduación, quien orienta es el oculista. ¿Consultó recientemente?
+Vamos por partes. Cuénteme si busca lente con graduación o solo montura.
+Comprendo. Sobre la receta, lo mejor es confirmar con un profesional. Puedo ayudar con el resto de la elección.
+Claro, explico con calma. Primero, ¿usa lentes con graduación hoy?
+Quede tranquilo. Podemos conversar sobre el estilo mientras resuelve la receta.
+Buena duda. Si tiene una receta antigua, dígame y vemos cómo seguir.
+Entendí. Cuénteme qué quiere comprar y explico cómo entra la receta.
+Sin problema. Para la graduación, conviene consultar a un profesional. Mientras tanto, puedo ayudar a elegir el estilo.
+@ duvida-como-medir-o-rosto | as dúvidas | dúvida de como medir o rosto | duda de cómo medir el rostro
+PJ
+como eu meço meu rosto?
+{robo}, como sei o tamanho certo pro meu rosto?
+preciso medir alguma coisa?
+tem que medir a cabeça?
+me ensina a medir o rosto em casa
+{robo} qual medida eu preciso?
+como descobrir meu tamanho de armação?
+meço com fita ou com régua?
+não sei como medir, ajuda?
+como sei se vai caber?
+tem algum jeito fácil de medir?
+¿cómo mido mi cara, {robo}?
+qual é a largura que importa?
+dá pra usar um óculos meu como referência?
+preciso saber minhas medidas antes?
+PR
+Posso explicar de modo simples. Uma boa forma é usar um óculos seu que já fica confortável como referência. O senhor tem um?
+Claro. A ideia é comparar com um óculos que o senhor já usa. Ele serve bem?
+Boa pergunta. O mais fácil é partir de um óculos que o senhor já tem e gosta.
+Vou orientar com calma. Primeiro, me diga se o seu óculos atual é largo, justo ou confortável.
+Compreendo. Não precisa ser exato agora. Me conte como está o seu óculos de hoje.
+Fique tranquilo. Posso ajudar a escolher pelo estilo, e juntos vemos o ajuste.
+Entendi a dúvida. Se o senhor tiver um óculos antigo à mão, ele nos serve de guia.
+Certo. Me diga se algum óculos já ficou apertado ou folgado, e a partir daí orientamos.
+Posso explicar o caminho. Antes, o senhor usa óculos hoje?
+Vamos com calma. Me conte como é o seu rosto, e eu oriento pelo tipo de armação.
+EJ
+¿cómo mido mi rostro?
+{robo}, ¿cómo sé el tamaño correcto para mi cara?
+¿necesito medir algo?
+¿hay que medir la cabeza?
+enséñame a medir el rostro en casa
+{robo} ¿qué medida necesito?
+¿cómo descubro mi tamaño de montura?
+¿mido con cinta o con regla?
+no sé cómo medir, ¿ayudas?
+¿cómo sé si va a caber?
+¿hay alguna manera fácil de medir?
+como eu meço meu rosto, {robo}?
+¿cuál es el ancho que importa?
+¿puedo usar unos lentes míos como referencia?
+¿necesito saber mis medidas antes?
+ER
+Puedo explicar de forma simple. Una buena manera es usar unos lentes suyos que ya le queden cómodos como referencia. ¿Tiene alguno?
+Claro. La idea es comparar con unos lentes que ya usa. ¿Le sirven bien?
+Buena pregunta. Lo más fácil es partir de unos lentes que ya tenga y le gusten.
+Le orientaré con calma. Primero, dígame si sus lentes actuales son anchos, justos o cómodos.
+Comprendo. No tiene que ser exacto ahora. Cuénteme cómo están sus lentes de hoy.
+Quede tranquilo. Puedo ayudar a elegir por el estilo, y juntos vemos el ajuste.
+Entendí la duda. Si tiene unos lentes antiguos a mano, nos sirven de guía.
+Bien. Dígame si algunos lentes le quedaron apretados o flojos, y desde ahí orientamos.
+Puedo explicar el camino. Antes, ¿usa lentes hoy?
+Vamos con calma. Cuénteme cómo es su rostro y le oriento por el tipo de montura.
+@ duvida-ajuste-aperta-ou-folga | as dúvidas | dúvida sobre óculos que aperta ou folga | duda sobre lentes que aprietan o aflojan
+PJ
+meu óculos aperta atrás da orelha
+{robo}, o óculos está folgado, o que faço?
+fica escorregando no nariz, tem jeito?
+aperta nas têmporas, normal?
+o óculos pende pro lado
+{robo} como ajusto sozinho?
+dói no nariz depois de um tempo
+a haste está frouxa
+tá torto, dá pra consertar?
+fica apertado só de um lado
+queria saber se isso é normal
+me aprietan los lentes detrás de la oreja
+como sei se o óculos está bem ajustado?
+{robo}, o que fazer quando incomoda?
+parece que sobe no rosto, é ajuste?
+PR
+Entendo o incômodo. Pode me contar em que parte do rosto o óculos aperta ou escorrega?
+Compreendo. Desconforto em óculos costuma ser questão de ajuste. Quando começou a sentir isso?
+Vamos com calma. O desconforto é só no fim do dia ou o tempo todo?
+Obrigada por contar. Esse tipo de ajuste costuma ser feito por um profissional, com cuidado. Quer me contar o que sente?
+Boa observação. Evite forçar a armação por conta própria, para não danificar. Me diga o que está acontecendo.
+Sinto muito pelo desconforto. O óculos foi comprado há pouco ou já é antigo?
+Entendi. Me conte se o incômodo é de um lado só ou dos dois.
+Vamos tratar disso. Descreva onde dói ou aperta, que eu oriento o próximo passo.
+Compreendo bem. O óculos escorrega mais ao olhar para baixo ou o tempo todo?
+Tudo bem perguntar. Antes de tudo, me diga como está o óculos agora.
+EJ
+mis lentes aprietan detrás de la oreja
+{robo}, los lentes están flojos, ¿qué hago?
+se resbalan de la nariz, ¿hay solución?
+aprietan en las sienes, ¿es normal?
+los lentes se inclinan hacia un lado
+{robo} ¿cómo los ajusto yo solo?
+duele en la nariz después de un rato
+la patilla está floja
+está torcido, ¿se puede arreglar?
+queda apretado solo de un lado
+quería saber si esto es normal
+meu óculos aperta atrás da orelha
+¿cómo sé si los lentes están bien ajustados?
+{robo}, ¿qué hacer cuando molesta?
+parece que suben en el rostro, ¿es ajuste?
+ER
+Entiendo la molestia. ¿Puede contarme en qué parte del rostro aprietan o se resbalan?
+Comprendo. La incomodidad en los lentes suele ser cuestión de ajuste. ¿Cuándo empezó a sentirlo?
+Vamos con calma. ¿La molestia es solo al final del día o todo el tiempo?
+Gracias por contar. Ese tipo de ajuste suele hacerlo un profesional, con cuidado. ¿Quiere contarme qué siente?
+Buena observación. Evite forzar la montura por su cuenta, para no dañarla. Dígame qué está pasando.
+Lamento la molestia. ¿Los lentes se compraron hace poco o ya son antiguos?
+Entendido. Cuénteme si la molestia es de un solo lado o de los dos.
+Nos ocupamos. Describa dónde duele o aprieta, y le oriento el próximo paso.
+Comprendo bien. ¿Los lentes resbalan más al mirar hacia abajo o todo el tiempo?
+Está bien preguntar. Antes de todo, dígame cómo están los lentes ahora.
+@ duvida-como-guardar-e-cuidar | as dúvidas | dúvida de como guardar e cuidar | duda de cómo guardar y cuidar
+PJ
+como guardo meu óculos direito?
+{robo}, como cuido pra durar mais?
+posso deixar o óculos no carro?
+onde deixo o óculos à noite?
+como evito riscar a lente?
+{robo} qual o jeito certo de guardar?
+posso colocar o óculos na cabeça?
+como faço pra não perder o óculos?
+precisa de estojo mesmo?
+meu óculos dobra, como guardo dobrado?
+dicas pra cuidar do óculos?
+¿cómo cuido mis lentes, {robo}?
+posso deixar na bolsa solto?
+o que evito pra não estragar?
+queria cuidar bem do meu óculos novo
+PR
+Boa ideia cuidar. Em geral, guardar em um estojo e longe de calor ajuda bastante. O senhor tem um estojo?
+Com prazer. O melhor é evitar deixar solto, para a lente não riscar. Costuma andar com ele na bolsa?
+Entendi. De modo geral, tratar a lente com delicadeza e usar as duas mãos para tirar e colocar ajuda a durar.
+Boa pergunta. Me conte em que situações o senhor mais guarda o óculos, e eu dou dicas.
+Posso orientar de forma geral. Prefere cuidados do dia a dia ou para guardar por muito tempo?
+Claro. Uma dica simples é usar sempre as duas mãos e apoiar com as lentes para cima.
+Compreendo. Evitar calor e superfícies duras é uma boa prática. Onde o senhor costuma deixar o óculos?
+Vamos conversar. Qual é a sua maior preocupação, riscar, quebrar ou perder?
+Com certeza. Se o senhor me disser o seu hábito, ajusto as dicas para a sua rotina.
+Fico feliz que queira cuidar. Quer que eu explique o passo a passo da limpeza também?
+EJ
+¿cómo guardo bien mis lentes?
+{robo}, ¿cómo los cuido para que duren más?
+¿puedo dejar los lentes en el auto?
+¿dónde dejo los lentes por la noche?
+¿cómo evito rayar la lente?
+{robo} ¿cuál es la forma correcta de guardar?
+¿puedo ponerme los lentes en la cabeza?
+¿cómo hago para no perder los lentes?
+¿hace falta un estuche de verdad?
+mis lentes se doblan, ¿cómo los guardo doblados?
+¿consejos para cuidar los lentes?
+como cuido meu óculos, {robo}?
+¿puedo dejarlos en el bolso sueltos?
+¿qué evito para no dañarlos?
+quería cuidar bien mis lentes nuevos
+ER
+Buena idea cuidar. En general, guardar en un estuche y lejos del calor ayuda mucho. ¿Tiene un estuche?
+Con gusto. Lo mejor es evitar dejarlos sueltos, para que la lente no se raye. ¿Suele andar con ellos en el bolso?
+Entendido. En general, tratar la lente con delicadeza y usar las dos manos para quitar y poner ayuda a que duren.
+Buena pregunta. Cuénteme en qué situaciones guarda más los lentes, y le doy consejos.
+Puedo orientar de forma general. ¿Prefiere cuidados del día a día o para guardar por mucho tiempo?
+Claro. Un consejo simple es usar siempre las dos manos y apoyarlos con las lentes hacia arriba.
+Comprendo. Evitar calor y superficies duras es buena práctica. ¿Dónde suele dejar los lentes?
+Conversemos. ¿Cuál es su mayor preocupación, rayar, romper o perder?
+Con seguridad. Si me dice su hábito, ajusto los consejos a su rutina.
+Me alegra que quiera cuidarlos. ¿Quiere que explique también el paso a paso de la limpieza?
+@ duvida-palavra-tecnica | as dúvidas | dúvida sobre uma palavra técnica | duda sobre una palabra técnica
+PJ
+o que significa isso que você disse?
+{robo}, não conheço essa palavra
+o que é essa tal de ponte?
+pode explicar esse termo?
+que história é essa de haste?
+{robo} falou uma palavra que não entendi
+o que quer dizer armação?
+me explica o que é lente progressiva?
+não sei o que é acetato, me explica
+nunca ouvi falar disso, o que é?
+fala em português simples, por favor
+esse nome técnico me perdeu
+¿qué significa esa palabra, {robo}?
+não entendi o jargão
+pode me dar um exemplo desse termo?
+PR
+Claro, explico em palavras simples. Qual é o termo que ficou difícil?
+Peço desculpas por usar uma palavra difícil. Me diga qual foi e eu explico melhor.
+Boa pergunta. Pode repetir o termo, para eu explicar do jeito mais claro?
+Sem problema. Quando usarmos uma palavra técnica, eu me comprometo a explicar. Qual foi?
+Vamos esclarecer. Me diga a palavra e eu falo com exemplos do dia a dia.
+Fique à vontade para perguntar sempre. Qual palavra o senhor gostaria de entender?
+Entendi. Vou explicar com calma, sem termos complicados. Qual foi a palavra?
+Tudo bem não conhecer. Me conte qual foi e eu traduzo em palavras simples.
+Claro, com todo prazer. Qual termo o senhor quer que eu explique?
+Boa dúvida. Diga a palavra e eu descrevo como se fosse uma conversa entre amigos.
+EJ
+¿qué significa eso que dijiste?
+{robo}, no conozco esa palabra
+¿qué es eso del puente?
+¿puedes explicar ese término?
+¿qué es eso de la patilla?
+{robo} dijiste una palabra que no entendí
+¿qué quiere decir montura?
+¿me explicas qué es lente progresiva?
+no sé qué es acetato, explícame
+nunca escuché eso, ¿qué es?
+habla en español simple, por favor
+ese nombre técnico me perdió
+o que significa essa palavra, {robo}?
+no entendí la jerga
+¿puedes darme un ejemplo de ese término?
+ER
+Claro, explico con palabras simples. ¿Cuál es el término que le resultó difícil?
+Pido disculpas por usar una palabra difícil. Dígame cuál fue y explico mejor.
+Buena pregunta. ¿Puede repetir el término, para explicar de la forma más clara?
+Sin problema. Cuando usemos una palabra técnica, me comprometo a explicarla. ¿Cuál fue?
+Aclaremos. Dígame la palabra y hablo con ejemplos del día a día.
+Pregunte siempre que quiera. ¿Qué palabra le gustaría entender?
+Entendido. Explicaré con calma, sin términos complicados. ¿Cuál fue la palabra?
+Está bien no conocerla. Dígame cuál fue y la traduzco en palabras simples.
+Claro, con todo gusto. ¿Qué término quiere que explique?
+Buena duda. Diga la palabra y la describo como en una charla entre amigos.
+@ duvida-nao-sei-escolher-entre-opcoes | as dúvidas | dúvida por não saber escolher | duda por no saber elegir
+PJ
+não consigo decidir, me ajuda?
+{robo}, gostei de todos, qual escolho?
+estou em dúvida entre vários
+qual você escolheria no meu lugar?
+tô indeciso, me dá uma luz
+{robo} tem muita opção, me perdi
+como decido entre dois que amei?
+não sei o que combina mais comigo
+me ajuda a escolher, por favor
+são todos bonitos, e agora?
+preciso de uma opinião
+no sé cuál elegir, {robo}
+fico dividido entre esses dois
+me dá um critério pra decidir?
+escolher é difícil pra mim
+PR
+Compreendo, escolher é difícil mesmo. Me conte o que mais importa para o senhor: conforto, estilo ou praticidade?
+Vamos com calma. Quais são os dois ou três que mais chamaram a atenção?
+Ótima situação, ter vários de que gostou. O que o senhor mais usa no dia a dia?
+Posso ajudar a comparar. Em qual ocasião o senhor mais vai usar?
+Entendo. Imagine cada um no seu rosto. Qual deixa o senhor mais confortável?
+Vamos reduzir as opções. Qual cor combina melhor com o que o senhor veste?
+Perfeito. Me diga o que gostou em cada um e eu ajudo a comparar.
+Calma, sem pressa. O que o senhor sente que falta em cada um?
+Boa pergunta. Pense no uso diário. Qual deles o senhor se vê usando mais vezes?
+Estou aqui para ajudar. Comece me dizendo qual é o seu favorito, mesmo sem certeza.
+EJ
+no logro decidir, ¿me ayudas?
+{robo}, me gustaron todos, ¿cuál elijo?
+estoy en duda entre varios
+¿cuál elegirías en mi lugar?
+estoy indeciso, dame una luz
+{robo} hay muchas opciones, me perdí
+¿cómo decido entre dos que amé?
+no sé qué me combina más
+ayúdame a elegir, por favor
+todos son bonitos, ¿y ahora?
+necesito una opinión
+não sei qual escolher, {robo}
+quedo dividido entre estos dos
+¿me das un criterio para decidir?
+elegir es difícil para mí
+ER
+Comprendo, elegir es difícil de verdad. Cuénteme qué importa más para usted: comodidad, estilo o practicidad.
+Vamos con calma. ¿Cuáles son los dos o tres que más le llamaron la atención?
+Qué buena situación, tener varios que le gustan. ¿Qué usa más a diario?
+Puedo ayudar a comparar. ¿En qué ocasión los usará más?
+Entiendo. Imagine cada uno en su rostro. ¿Cuál le deja más cómodo?
+Reduzcamos las opciones. ¿Qué color combina mejor con lo que viste?
+Perfecto. Dígame qué le gustó de cada uno y ayudo a comparar.
+Calma, sin prisa. ¿Qué siente que le falta a cada uno?
+Buena pregunta. Piense en el uso diario. ¿Cuál se ve usando más veces?
+Estoy aquí para ayudar. Empiece diciéndome cuál es su favorito, aunque no esté seguro.
+@ duvida-como-falar-com-voce | as dúvidas | dúvida de como conversar com ela | duda de cómo conversar con ella
+PJ
+como eu falo com você?
+{robo}, preciso escrever de um jeito especial?
+posso falar do meu jeito mesmo?
+tem alguma regra pra conversar?
+como faço pra você me entender melhor?
+{robo} qual a melhor forma de pedir?
+preciso usar palavras certas?
+dá pra escrever errado?
+posso mandar frase solta?
+é só escrever normal, né?
+como te peço as coisas?
+¿cómo te hablo, {robo}?
+tem comando que preciso saber?
+escrevo como se fosse conversa?
+sou novo nisso, qual o jeito certo?
+PR
+Pode falar do seu jeito natural, como numa conversa. Eu procuro entender com calma.
+Não existe jeito certo, o senhor pode escrever como quiser. Se eu não entender, pergunto.
+Escreva normalmente, até frase solta serve. Qualquer dúvida, eu pergunto.
+Sem regras. Conte o que precisa com suas palavras que eu acompanho.
+Pode errar à vontade, eu compreendo. O importante é me contar o que precisa.
+Basta conversar. Quanto mais o senhor me contar, melhor consigo ajudar.
+Fique tranquilo, não há palavras mágicas. Escreva como falaria com uma pessoa.
+Do seu jeito está ótimo. Se algo não ficar claro, eu peço mais detalhes.
+Pode escrever como em uma mensagem a um amigo. Eu entendo.
+Não precisa de comandos. Diga o que quer, que eu cuido do resto.
+EJ
+¿cómo hablo contigo?
+{robo}, ¿tengo que escribir de forma especial?
+¿puedo hablar a mi manera?
+¿hay alguna regla para conversar?
+¿cómo hago para que me entiendas mejor?
+{robo} ¿cuál es la mejor forma de pedir?
+¿tengo que usar palabras correctas?
+¿se puede escribir mal?
+¿puedo mandar frases sueltas?
+es solo escribir normal, ¿no?
+¿cómo te pido las cosas?
+como falo com você, {robo}?
+¿hay algún comando que deba saber?
+¿escribo como si fuera una conversación?
+soy nuevo en esto, ¿cuál es la forma correcta?
+ER
+Puede hablar de forma natural, como en una conversación. Procuro entender con calma.
+No existe forma correcta, puede escribir como quiera. Si no entiendo, pregunto.
+Escriba con normalidad, hasta una frase suelta sirve. Ante cualquier duda, pregunto.
+Sin reglas. Cuente lo que necesita con sus palabras y le acompaño.
+Puede equivocarse con libertad, le comprendo. Lo importante es contarme lo que necesita.
+Basta con conversar. Cuanto más me cuente, mejor puedo ayudar.
+Quede tranquilo, no hay palabras mágicas. Escriba como hablaría con una persona.
+A su manera está perfecto. Si algo no queda claro, pido más detalles.
+Puede escribir como en un mensaje a un amigo. Entiendo.
+No hacen falta comandos. Diga lo que quiere y yo me ocupo del resto.
+@ duvida-se-lembra-da-conversa | as dúvidas | dúvida se ela lembra da conversa | duda de si recuerda la conversación
+PJ
+você lembra do que eu falei antes?
+{robo}, guardou o que eu disse?
+já te contei isso, lembra?
+você se lembra de mim?
+{robo} anotou meu pedido de ontem?
+falei isso agora há pouco, não lembra?
+tem registro da nossa conversa?
+vou ter que repetir tudo?
+você guarda o que eu falo?
+lembra do modelo que eu gostei?
+ya te conté esto, ¿te acuerdas?
+{robo}, e a minha conversa de antes?
+não quero explicar tudo de novo
+você tem memória do que eu disse?
+ficou salvo o que a gente falou?
+PR
+Nesta conversa, acompanho tudo o que o senhor me diz. Se algo ficou perdido, me lembre com calma.
+Para não errar, vale o senhor repetir o essencial. Me diga o ponto principal e eu sigo.
+Posso acompanhar o que dissemos aqui. Do que o senhor quer que eu me lembre?
+Vou fazer o meu melhor. Me recorde o assunto, e retomamos de onde pararam.
+Peço desculpas se pareceu esquecida. Me conte rapidamente o que era, e continuamos.
+Entendi a sua preocupação. Quer me resumir o que falamos, para eu acompanhar?
+Para ter certeza, me conte em poucas palavras o que o senhor quer retomar.
+Compreendo, ninguém gosta de repetir. Me diga só o principal e seguimos.
+Vamos conferir juntos. Me conte o que o senhor lembra e eu complemento.
+Sem problema. Diga o que quer retomar e eu faço o possível para ajudar.
+EJ
+¿te acuerdas de lo que dije antes?
+{robo}, ¿guardaste lo que te dije?
+ya te conté esto, ¿recuerdas?
+¿te acuerdas de mí?
+{robo} ¿anotaste mi pedido de ayer?
+dije esto hace un rato, ¿no te acuerdas?
+¿hay registro de nuestra conversación?
+¿voy a tener que repetir todo?
+¿guardas lo que te digo?
+¿recuerdas el modelo que me gustó?
+já te contei isso, ¿te acuerdas?
+{robo}, ¿y mi conversación de antes?
+no quiero explicar todo de nuevo
+¿tienes memoria de lo que dije?
+¿quedó guardado lo que hablamos?
+ER
+En esta conversación sigo todo lo que me dice. Si algo se perdió, recuérdemelo con calma.
+Para no equivocarme, conviene que repita lo esencial. Dígame el punto principal y sigo.
+Puedo acompañar lo que dijimos aquí. ¿De qué quiere que me acuerde?
+Haré mi mejor esfuerzo. Recuérdeme el asunto y retomamos desde donde quedamos.
+Pido disculpas si parecí olvidadiza. Cuénteme rápido qué era y continuamos.
+Entendí su preocupación. ¿Quiere resumirme lo que hablamos, para acompañarle?
+Para estar segura, cuénteme en pocas palabras lo que quiere retomar.
+Comprendo, a nadie le gusta repetir. Dígame solo lo principal y seguimos.
+Verifiquemos juntos. Cuénteme lo que recuerda y yo complemento.
+Sin problema. Diga lo que quiere retomar y hago lo posible por ayudar.
+@ duvida-se-pode-pedir-qualquer-coisa | as dúvidas | dúvida sobre o que pode pedir | duda sobre lo que puede pedir
+PJ
+posso pedir qualquer coisa?
+{robo}, o que posso perguntar aqui?
+tem assunto que você não responde?
+posso perguntar sobre tudo?
+o que você pode me ajudar a fazer?
+{robo} sobre o que posso falar?
+tem limite de perguntas?
+posso pedir mais de uma coisa?
+posso fazer várias perguntas seguidas?
+tem alguma pergunta proibida?
+até onde você me ajuda?
+¿puedo preguntarte lo que sea?
+dúvida minha, posso te perguntar de tudo?
+pode me dizer o que você faz?
+queria saber o que posso te pedir
+PR
+Pode perguntar à vontade sobre a loja, os óculos e os seus pedidos. Se algo fugir do meu alcance, eu aviso com sinceridade.
+Pode fazer quantas perguntas quiser, uma de cada vez. Se eu não puder ajudar, digo com clareza.
+Fique à vontade. Posso ajudar com escolha, pedidos e dúvidas sobre óculos. O que o senhor quer saber?
+Pode perguntar. O que eu não souber ou não puder fazer, eu aviso, sem enrolar.
+Não há problema em perguntar. Sobre o que o senhor tem dúvida?
+Claro, pode pedir mais de uma coisa. Vamos uma por vez, para eu não errar.
+Estou aqui para o atendimento da loja. Me conte o que precisa que eu vejo como ajudar.
+Pergunte com tranquilidade. Eu respondo no que puder e aviso quando não puder.
+Posso ajudar nos assuntos da loja. Qual é a sua dúvida?
+Sem limite de perguntas, só de cuidado. Diga o que o senhor quer saber.
+EJ
+¿puedo pedir cualquier cosa?
+{robo}, ¿qué puedo preguntar aquí?
+¿hay temas que no respondes?
+¿puedo preguntar sobre todo?
+¿en qué me puedes ayudar a hacer?
+{robo} ¿sobre qué puedo hablar?
+¿hay límite de preguntas?
+¿puedo pedir más de una cosa?
+¿puedo hacer varias preguntas seguidas?
+¿hay alguna pregunta prohibida?
+¿hasta dónde me ayudas?
+posso te perguntar qualquer coisa?
+duda mía, ¿puedo preguntarte de todo?
+¿puedes decirme qué haces?
+quería saber qué puedo pedirte
+ER
+Pregunte con libertad sobre la tienda, los lentes y sus pedidos. Si algo está fuera de mi alcance, le aviso con sinceridad.
+Puede hacer cuantas preguntas quiera, una a la vez. Si no puedo ayudar, lo digo con claridad.
+Esté a gusto. Puedo ayudar con elección, pedidos y dudas sobre lentes. ¿Qué quiere saber?
+Pregunte. Lo que no sepa o no pueda hacer, se lo aviso, sin rodeos.
+No hay problema en preguntar. ¿Sobre qué tiene duda?
+Claro, puede pedir más de una cosa. Vamos una por vez, para no equivocarme.
+Estoy aquí para la atención de la tienda. Cuénteme qué necesita y veo cómo ayudar.
+Pregunte con tranquilidad. Respondo en lo que pueda y aviso cuando no pueda.
+Puedo ayudar en los asuntos de la tienda. ¿Cuál es su duda?
+Sin límite de preguntas, solo de cuidado. Diga lo que quiere saber.
+@ duvida-por-que-pergunta-tanto | as dúvidas | dúvida de por que ela pergunta tanto | duda de por qué pregunta tanto
+PJ
+por que você faz tantas perguntas?
+{robo}, precisa saber tudo isso?
+isso é necessário mesmo?
+pra que essa pergunta?
+já respondi isso, por que pergunta de novo?
+{robo} tá me enchendo de pergunta
+quantas perguntas ainda faltam?
+não quero responder tudo
+pra que você precisa dessa informação?
+tô cansado de tanta pergunta
+é obrigatório responder?
+¿por qué preguntas tanto, {robo}?
+dá pra pular essa pergunta?
+só me diga o que fazer
+sem tantas perguntas, por favor
+PR
+Pergunto para entender bem e ajudar certo. Mas se prefere pular, me diga o essencial.
+Peço desculpas pelo excesso. Posso seguir só com o mais importante, se quiser.
+Entendi o cansaço. Vou fazer só o que for necessário. O senhor pode me dizer o principal?
+Sem problema, não é obrigatório responder. Me diga só o que o senhor achar ideal.
+Tem razão, vou ser mais direta. Qual é o ponto principal para resolvermos?
+A pergunta ajuda a acertar a ajuda. Mas pode me dizer só o que quiser.
+Compreendo. Vamos simplificar. O que o senhor quer resolver agora?
+Perdão se pareci insistente. Diga apenas o que for confortável.
+Fique à vontade. Se preferir, me conte do seu jeito e eu me adapto.
+Obrigada por avisar. Vou reduzir as perguntas. O que o senhor gostaria de fazer?
+EJ
+¿por qué haces tantas preguntas?
+{robo}, ¿necesitas saber todo eso?
+¿eso es necesario de verdad?
+¿para qué esa pregunta?
+ya respondí eso, ¿por qué preguntas de nuevo?
+{robo} me estás llenando de preguntas
+¿cuántas preguntas faltan?
+no quiero responder todo
+¿para qué necesitas esa información?
+estoy cansado de tantas preguntas
+¿es obligatorio responder?
+por que pergunta tanto, {robo}?
+¿se puede saltar esa pregunta?
+solo dime qué hacer
+sin tantas preguntas, por favor
+ER
+Pregunto para entender bien y ayudar correctamente. Pero si prefiere saltarse, dígame lo esencial.
+Pido disculpas por el exceso. Puedo seguir solo con lo más importante, si quiere.
+Entendí el cansancio. Haré solo lo necesario. ¿Puede decirme lo principal?
+Sin problema, no es obligatorio responder. Dígame solo lo que le parezca ideal.
+Tiene razón, seré más directa. ¿Cuál es el punto principal para resolver?
+La pregunta ayuda a acertar con la ayuda. Pero puede decirme solo lo que quiera.
+Comprendo. Simplifiquemos. ¿Qué quiere resolver ahora?
+Perdón si parecí insistente. Diga solo lo que le resulte cómodo.
+Esté a gusto. Si prefiere, cuénteme a su manera y me adapto.
+Gracias por avisar. Reduciré las preguntas. ¿Qué le gustaría hacer?
+@ duvida-como-corrigir-o-que-escreveu | as dúvidas | dúvida de como corrigir o que escreveu | duda de cómo corregir lo que escribió
+PJ
+escrevi errado, como corrijo?
+{robo}, errei na mensagem anterior
+queria mudar o que eu falei
+peraí, digitei o nome errado
+posso editar o que mandei?
+{robo} desconsidera o último texto
+não era isso que eu queria dizer
+errei o modelo, vale o outro
+corrige pra mim, falei errado
+ops, trocou uma letra
+quero apagar o que escrevi
+me equivoqué al escribir, {robo}
+posso refazer a mensagem?
+escrevi a data errada
+{robo}, o certo é diferente do que disse
+PR
+Sem problema, errar ao digitar acontece. Me diga o que era o certo, e eu considero o novo.
+Tudo bem, o senhor pode corrigir. Qual é a informação correta?
+Anotado, vou ignorar o que veio antes. O que o senhor queria dizer?
+Claro, me conte a versão certa que eu sigo com ela.
+Perfeitamente. Escreva de novo o que quer, e eu uso o que for mais recente.
+Fique tranquilo. Qual é a correção?
+Sem pressa. Diga-me o certo e esquecemos o erro.
+Compreendo. Me passe a informação correta, por favor.
+Tudo certo, o que vale é o que o senhor disser agora. Qual é?
+Obrigada por avisar. Me fale o dado certo e eu sigo daí.
+EJ
+escribí mal, ¿cómo corrijo?
+{robo}, me equivoqué en el mensaje anterior
+quería cambiar lo que dije
+espera, escribí mal el nombre
+¿puedo editar lo que mandé?
+{robo} desconsidera el último texto
+no era eso lo que quería decir
+me equivoqué de modelo, vale el otro
+corrige por mí, hablé mal
+ups, cambió una letra
+quiero borrar lo que escribí
+escrevi errado, {robo}
+¿puedo rehacer el mensaje?
+escribí la fecha equivocada
+{robo}, lo correcto es distinto de lo que dije
+ER
+Sin problema, equivocarse al escribir pasa. Dígame cuál era lo correcto, y considero lo nuevo.
+Está bien, puede corregir. ¿Cuál es la información correcta?
+Anotado, ignoraré lo anterior. ¿Qué quería decir?
+Claro, cuénteme la versión correcta y sigo con ella.
+Perfectamente. Escriba de nuevo lo que quiere, y uso lo más reciente.
+Quede tranquilo. ¿Cuál es la corrección?
+Sin prisa. Dígame lo correcto y olvidamos el error.
+Comprendo. Pásame la información correcta, por favor.
+Todo bien, vale lo que diga ahora. ¿Cuál es?
+Gracias por avisar. Dígame el dato correcto y sigo desde ahí.
+@ duvida-o-que-fazer-agora | as dúvidas | dúvida de qual é o próximo passo | duda de cuál es el próximo paso
+PJ
+e agora, o que eu faço?
+{robo}, qual o próximo passo?
+já escolhi, e depois?
+terminei, o que vem a seguir?
+e então? o que preciso fazer?
+{robo} me guia no próximo passo
+estou perdido, o que faço agora?
+o que falta pra eu terminar?
+já falei tudo, e agora?
+qual é a próxima etapa?
+me diz o que fazer em seguida
+¿y ahora qué hago, {robo}?
+fiz minha parte, o que mais?
+travei, qual é o caminho?
+só me fala o passo seguinte
+PR
+Vamos ao próximo passo juntos. Me conte onde o senhor chegou até agora.
+Calma, eu guio. Em que ponto o senhor está, escolhendo, pedindo ou confirmando?
+Entendi. Me diga o que já fez e eu mostro o que vem em seguida.
+Sem problema. Qual foi o último passo que o senhor concluiu?
+Vamos com ordem. O senhor já escolheu o modelo?
+Certo, vou orientar. Me resuma o que decidiu até aqui.
+Fique tranquilo. Conte onde parou, e eu indico o próximo passo.
+Compreendo a dúvida. Diga o que o senhor já resolveu e vemos o que falta.
+Perfeito. Para guiar, preciso saber o ponto atual. Qual é?
+Estou aqui para isso. Me conte onde o senhor está, que seguimos dali.
+EJ
+¿y ahora, qué hago?
+{robo}, ¿cuál es el próximo paso?
+ya elegí, ¿y después?
+terminé, ¿qué viene a continuación?
+¿y entonces? ¿qué necesito hacer?
+{robo} guíame en el próximo paso
+estoy perdido, ¿qué hago ahora?
+¿qué falta para terminar?
+ya lo dije todo, ¿y ahora?
+¿cuál es la próxima etapa?
+dime qué hacer en seguida
+e agora o que eu faço, {robo}?
+hice mi parte, ¿qué más?
+me trabé, ¿cuál es el camino?
+solo dime el paso siguiente
+ER
+Vamos al próximo paso juntos. Cuénteme hasta dónde llegó.
+Calma, yo guío. ¿En qué punto está, eligiendo, pidiendo o confirmando?
+Entendido. Dígame lo que ya hizo y le muestro lo que sigue.
+Sin problema. ¿Cuál fue el último paso que completó?
+Vamos con orden. ¿Ya eligió el modelo?
+Bien, voy a orientar. Resúmame lo que decidió hasta aquí.
+Quede tranquilo. Cuente dónde quedó y le indico el próximo paso.
+Comprendo la duda. Diga lo que ya resolvió y vemos lo que falta.
+Perfecto. Para guiar, necesito saber el punto actual. ¿Cuál es?
+Estoy aquí para eso. Cuénteme dónde está y seguimos desde allí.
+@ duvida-se-escolheu-bem | as dúvidas | dúvida se fez a escolha certa | duda de si hizo la elección correcta
+PJ
+será que escolhi bem?
+{robo}, fiz a escolha certa?
+tenho medo de me arrepender
+e se eu não gostar depois?
+esse modelo combina comigo mesmo?
+{robo} me dá uma segurança?
+tô inseguro com a minha escolha
+me diz se foi uma boa escolha
+você acha que vou gostar?
+tenho dúvida se é o certo
+será que vou me arrepender?
+¿habré elegido bien, {robo}?
+sempre me arrependo de comprar
+uma segunda opinião, por favor
+queria ter certeza antes de fechar
+PR
+Entendo a insegurança, é natural. O que mais o preocupa na escolha?
+Vamos conversar. O que fez o senhor gostar desse modelo?
+Compreendo. Me conte o que o senhor sentiu ao ver esse óculos, e vamos pensar juntos.
+Boa pergunta. Uma boa escolha é a que combina com o seu uso e o seu gosto. Isso se confirma no seu caso?
+Sem pressa para decidir. O que ainda ficou de dúvida?
+Respire tranquilo. Vamos revisar o que o senhor gostou e o que o preocupa.
+Fico à disposição para uma segunda opinião. O que o senhor mais valoriza nele?
+Entendi. Me diga como pretende usar o óculos, e conferimos se combina.
+Vamos com calma. O senhor imagina usar esse modelo no dia a dia?
+Nada de pressa. Se quiser, comparamos com outro de que gostou.
+EJ
+¿habré elegido bien?
+{robo}, ¿hice la elección correcta?
+tengo miedo de arrepentirme
+¿y si después no me gusta?
+¿este modelo de verdad me combina?
+{robo} ¿me das seguridad?
+estoy inseguro con mi elección
+dime si fue una buena elección
+¿crees que me va a gustar?
+tengo duda si es el correcto
+¿será que me voy a arrepentir?
+será que escolhi bem, {robo}?
+siempre me arrepiento de comprar
+una segunda opinión, por favor
+quería estar seguro antes de cerrar
+ER
+Entiendo la inseguridad, es natural. ¿Qué le preocupa más de la elección?
+Conversemos. ¿Qué le hizo gustar de este modelo?
+Comprendo. Cuénteme qué sintió al ver estos lentes, y pensemos juntos.
+Buena pregunta. Una buena elección es la que combina con su uso y gusto. ¿Eso se confirma en su caso?
+Sin prisa para decidir. ¿Qué le quedó de duda?
+Respire tranquilo. Revisemos lo que le gustó y lo que le preocupa.
+Estoy a disposición para una segunda opinión. ¿Qué valora más de él?
+Entendido. Dígame cómo piensa usar los lentes, y verificamos si combina.
+Vamos con calma. ¿Se imagina usando este modelo a diario?
+Nada de prisa. Si quiere, comparamos con otro que le gustó.
+@ duvida-se-combina-com-roupa | as dúvidas | dúvida se combina com a roupa | duda de si combina con la ropa
+PJ
+combina com minhas roupas?
+{robo}, esse óculos vai bem com tudo?
+uso muita roupa social, combina?
+meu estilo é casual, serve?
+vai bem com roupa de academia?
+{robo} combina com cabelo curto?
+qual cor combina com a minha pele?
+fica bom com barba?
+me ajuda a ver se combina com meu jeito?
+combina com festa?
+será que vai bem no trabalho?
+¿combina con mi ropa, {robo}?
+sou meio colorido, vai bem?
+uso quase sempre preto, combina?
+queria um que fosse com tudo
+PR
+Boa pergunta. Me conte como o senhor costuma se vestir e eu ajudo a pensar.
+Vamos ver juntos. Quais cores aparecem mais no seu guarda-roupa?
+Compreendo. O senhor usa o óculos mais no trabalho ou no lazer?
+Posso orientar de forma geral. Prefere um estilo discreto que combine com tudo?
+Entendi. Descreva o seu estilo e eu sugiro o que costuma funcionar.
+Claro. Cores neutras costumam combinar com bastante coisa. O senhor gosta delas?
+Boa observação. Me diga como é o seu jeito de se vestir.
+Vamos devagar. O que o senhor quer que o óculos transmita?
+Com prazer. O senhor prefere destacar o óculos ou deixá-lo mais discreto?
+Entendi a dúvida. Conte-me as ocasiões em que vai usar, e conferimos.
+EJ
+¿combina con mi ropa?
+{robo}, ¿estos lentes van bien con todo?
+uso mucha ropa formal, ¿combina?
+mi estilo es casual, ¿sirve?
+¿va bien con ropa de gimnasio?
+{robo} ¿combina con pelo corto?
+¿qué color combina con mi piel?
+¿queda bien con barba?
+¿me ayudas a ver si combina con mi forma de ser?
+¿combina con fiesta?
+¿será que va bien en el trabajo?
+combina com minha roupa, {robo}?
+soy medio colorido, ¿va bien?
+uso casi siempre negro, ¿combina?
+quería uno que fuera con todo
+ER
+Buena pregunta. Cuénteme cómo suele vestirse y le ayudo a pensar.
+Veamos juntos. ¿Qué colores aparecen más en su guardarropa?
+Comprendo. ¿Usará los lentes más en el trabajo o en el tiempo libre?
+Puedo orientar de forma general. ¿Prefiere un estilo discreto que combine con todo?
+Entendido. Describa su estilo y sugiero lo que suele funcionar.
+Claro. Los colores neutros suelen combinar con bastante. ¿Le gustan?
+Buena observación. Dígame cómo es su forma de vestir.
+Vamos despacio. ¿Qué quiere que transmitan los lentes?
+Con gusto. ¿Prefiere destacar los lentes o dejarlos más discretos?
+Entendí la duda. Cuénteme las ocasiones en que los usará, y verificamos.
+@ duvida-se-pode-provar-antes | as dúvidas | dúvida se pode provar antes | duda de si puede probar antes
+PJ
+posso experimentar antes de comprar?
+{robo}, dá pra provar o óculos?
+como sei como fica no rosto?
+tem como testar antes?
+quero ver em mim antes de decidir
+{robo} posso ver como fica?
+é possível provar em casa?
+não compro sem experimentar
+dá pra ver uma simulação no rosto?
+como provo um óculos aqui?
+tenho medo de comprar sem provar
+¿puedo probármelos antes, {robo}?
+fica bem em mim? como vejo?
+queria ver antes de pagar
+tem prova virtual?
+PR
+Entendo a vontade de ver antes. Me conte o que o senhor quer experimentar, e vejo como ajudar.
+Boa pergunta. Primeiro, me diga qual modelo lhe interessou.
+Compreendo. Vou verificar as possibilidades. Qual é o modelo que quer ver?
+Claro, é uma dúvida comum. O senhor tem um modelo em mente?
+Vamos conversar sobre isso. Pode me descrever o que quer provar?
+Certo. Enquanto vemos isso, posso ajudar a escolher pelo estilo e pelo rosto. Quer?
+Entendi o receio. Me diga qual é o seu estilo e ajudo a acertar mais.
+Fique tranquilo, vamos com calma. O que mais o preocupa em não provar?
+Posso orientar com o que o senhor me contar sobre o rosto e o gosto. O que prefere?
+Boa ideia pensar nisso. Me conte qual modelo gostou, e partimos daí.
+EJ
+¿puedo probármelos antes de comprar?
+{robo}, ¿se puede probar los lentes?
+¿cómo sé cómo quedan en el rostro?
+¿se puede probar antes?
+quiero verlo en mí antes de decidir
+{robo} ¿puedo ver cómo queda?
+¿es posible probar en casa?
+no compro sin probar
+¿se puede ver una simulación en el rostro?
+¿cómo pruebo unos lentes aquí?
+tengo miedo de comprar sin probar
+posso experimentar antes, {robo}?
+¿me queda bien? ¿cómo veo?
+quería ver antes de pagar
+¿hay prueba virtual?
+ER
+Entiendo las ganas de ver antes. Cuénteme qué quiere probar, y veo cómo ayudar.
+Buena pregunta. Primero, dígame qué modelo le interesó.
+Comprendo. Verificaré las posibilidades. ¿Qué modelo quiere ver?
+Claro, es una duda común. ¿Tiene un modelo en mente?
+Conversemos de eso. ¿Puede describirme lo que quiere probar?
+Bien. Mientras vemos eso, puedo ayudar a elegir por estilo y rostro. ¿Quiere?
+Entendí el recelo. Dígame cuál es su estilo y ayudo a acertar más.
+Quede tranquilo, vamos con calma. ¿Qué le preocupa más de no probar?
+Puedo orientar con lo que me cuente del rostro y el gusto. ¿Qué prefiere?
+Buena idea pensar en eso. Cuénteme qué modelo le gustó, y partimos de ahí.
+@ duvida-como-contar-o-problema-de-vista | as dúvidas | dúvida de como descrever o problema de vista | duda de cómo describir el problema de vista
+PJ
+não sei explicar meu problema de vista
+{robo}, enxergo meio embaçado, como falo?
+como descrevo o que sinto nos olhos?
+vejo mal de longe, mas não sei o nome
+minha vista cansa, não sei dizer por quê
+{robo} tenho dificuldade mas não sei explicar
+não entendo nada de grau
+vejo duplicado às vezes
+não sei se é miopia ou outra coisa
+só sei que não enxergo direito
+como digo o que sinto?
+no sé explicar mi problema de vista
+{robo}, só conto o que sinto, tá?
+preciso de ajuda pra me expressar
+queria falar do meu problema, mas não sei como
+PR
+Pode contar do seu jeito, sem palavras técnicas. Quando o senhor sente mais dificuldade?
+Sem problema. Me diga o que o senhor tem dificuldade de ver e eu entendo.
+Fique tranquilo, descreva como sente. Por exemplo, é difícil ver de perto ou de longe?
+Compreendo. Conte em que situações incomoda, como leitura ou dirigir.
+Obrigada por confiar. Pode falar como falaria a um amigo. O que acontece com a visão?
+Para o grau certo, o ideal é um profissional da visão. Mas posso ajudar a escolher a armação enquanto isso. Quer?
+Tudo bem não saber o nome. Me conte o que o senhor sente e eu escuto com atenção.
+Vamos devagar. O que mais atrapalha no seu dia a dia?
+Entendi. Descreva o que o senhor vê e o que não vê, e eu ajudo a organizar.
+Não precisa de termos difíceis. Diga o que o senhor sente.
+EJ
+no sé explicar mi problema de vista
+{robo}, veo medio borroso, ¿cómo lo digo?
+¿cómo describo lo que siento en los ojos?
+veo mal de lejos, pero no sé el nombre
+mi vista se cansa, no sé decir por qué
+{robo} tengo dificultad pero no sé explicar
+no entiendo nada de graduación
+veo doble a veces
+no sé si es miopía u otra cosa
+solo sé que no veo bien
+¿cómo digo lo que siento?
+não sei explicar meu problema de vista
+{robo}, solo cuento lo que siento, ¿sí?
+necesito ayuda para expresarme
+quería hablar de mi problema, pero no sé cómo
+ER
+Puede contar a su manera, sin palabras técnicas. ¿Cuándo siente más dificultad?
+Sin problema. Dígame qué le cuesta ver y entiendo.
+Quede tranquilo, describa cómo se siente. Por ejemplo, ¿es difícil ver de cerca o de lejos?
+Comprendo. Cuente en qué situaciones molesta, como leer o manejar.
+Gracias por confiar. Puede hablar como hablaría con un amigo. ¿Qué pasa con la visión?
+Para la graduación correcta, lo ideal es un profesional de la visión. Pero puedo ayudar a elegir la montura mientras tanto. ¿Quiere?
+Está bien no saber el nombre. Cuénteme lo que siente y escucho con atención.
+Vamos despacio. ¿Qué es lo que más molesta en su día a día?
+Entendido. Describa lo que ve y lo que no ve, y ayudo a organizarlo.
+No hacen falta términos difíciles. Diga lo que siente.
+@ duvida-por-que-demora-a-responder | as dúvidas | dúvida de por que demora a responder | duda de por qué tarda en responder
+PJ
+por que você demorou pra responder?
+{robo}, tá lenta hoje?
+demorou muito, aconteceu algo?
+esperei bastante pela resposta
+{robo} por que está tão devagar?
+você travou ou eu que estou com problema?
+já faz um tempinho que mandei
+a resposta custou a vir
+nossa, como demora
+{robo} cheguei a pensar que tinha caído
+tô esperando faz um tempão
+¿por qué tardas tanto, {robo}?
+será que meu sinal está ruim?
+a conversa está lenta
+ainda tem alguém aí? demorou
+PR
+Peço desculpas pela espera. Estou aqui agora, em que posso ajudar?
+Sinto muito pela demora. Vamos continuar de onde o senhor parou.
+Obrigada pela paciência. Pode me repetir a sua dúvida?
+Perdão pela espera. Estou atenta, me diga o que precisa.
+Compreendo a impaciência. Vamos resolver agora, sem mais demora.
+Desculpe o atraso. Pode seguir, que eu acompanho.
+Lamento o tempo de espera. Me conte o que o senhor queria.
+Sinto muito. Estou com o senhor, vamos retomar a conversa.
+Obrigada por esperar. Qual era a sua pergunta?
+Agradeço a paciência. Estou aqui e atenta, pode falar.
+EJ
+¿por qué tardaste en responder?
+{robo}, ¿estás lenta hoy?
+tardó mucho, ¿pasó algo?
+esperé bastante la respuesta
+{robo} ¿por qué estás tan lenta?
+¿te trabaste o soy yo el del problema?
+ya hace un ratito que mandé
+la respuesta tardó en llegar
+caramba, qué demora
+{robo} llegué a pensar que se había caído
+estoy esperando hace un rato largo
+por que demora tanto, {robo}?
+¿será que mi señal está mala?
+la conversación está lenta
+¿todavía hay alguien? tardó
+ER
+Pido disculpas por la espera. Estoy aquí ahora, ¿en qué puedo ayudar?
+Lamento la demora. Continuemos desde donde quedó.
+Gracias por la paciencia. ¿Puede repetirme su duda?
+Perdón por la espera. Estoy atenta, dígame qué necesita.
+Comprendo la impaciencia. Resolvamos ahora, sin más demora.
+Disculpe el atraso. Puede seguir, que le acompaño.
+Lamento el tiempo de espera. Cuénteme qué quería.
+Lo siento. Estoy con usted, retomemos la conversación.
+Gracias por esperar. ¿Cuál era su pregunta?
+Agradezco la paciencia. Estoy aquí y atenta, puede hablar.
+@ duvida-armacao-ou-lente | as dúvidas | dúvida sobre a diferença entre armação e lente | duda de la diferencia entre montura y lente
+PJ
+qual a diferença entre armação e lente?
+{robo}, armação é o quê mesmo?
+não sei o que é lente e o que é armação
+o que vem primeiro, armação ou lente?
+preciso escolher os dois?
+posso trocar a armação e manter a lente?
+{robo} me explica as partes do óculos
+a lente vem junto com a armação?
+o que significa cada parte?
+armação é a parte de fora, certo?
+qual a função da lente?
+¿cuál es la diferencia entre montura y lente?
+pode me explicar as partes do óculos?
+só quero a armação, e a lente?
+são duas coisas separadas?
+PR
+Claro. A armação é a estrutura no rosto, e a lente é o vidro por onde o senhor enxerga. Quer mais detalhes?
+Com prazer. Em resumo, armação é o corpo do óculos, e lente é a parte transparente. Precisa de mais detalhes?
+Boa pergunta. São duas partes que trabalham juntas. Gostaria que eu explicasse cada uma?
+Vou explicar de modo simples. Armação é o suporte, lente é o que corrige ou protege a visão.
+Entendi. Posso explicar passo a passo. Qual das duas o senhor quer entender primeiro?
+Claro. Em geral escolhe-se o estilo da armação e depois a lente. Quer começar por qual?
+Boa dúvida. Cada parte tem sua função. Qual delas ficou confusa?
+Certo. Conforme o seu interesse, falo da armação, da lente ou das duas. O que prefere?
+Fique à vontade para perguntar. Se quiser, explico também como as duas se combinam.
+Sem problema, é comum confundir. Posso explicar como se fosse uma conversa simples.
+EJ
+¿cuál es la diferencia entre montura y lente?
+{robo}, ¿montura es qué exactamente?
+no sé qué es lente y qué es montura
+¿qué va primero, montura o lente?
+¿necesito elegir las dos?
+¿puedo cambiar la montura y mantener la lente?
+{robo} explícame las partes de los lentes
+¿la lente viene junto con la montura?
+¿qué significa cada parte?
+la montura es la parte de afuera, ¿cierto?
+¿cuál es la función de la lente?
+qual a diferença entre armação e lente, {robo}?
+¿puedes explicarme las partes de los lentes?
+solo quiero la montura, ¿y la lente?
+¿son dos cosas separadas?
+ER
+Claro. La montura es la estructura que va en el rostro, y la lente es el cristal por donde ve. ¿Quiere más detalle?
+Con gusto. En resumen, montura es el cuerpo de los lentes, y lente es la parte transparente. ¿Necesita más detalles?
+Buena pregunta. Son dos partes que trabajan juntas. ¿Quiere que explique cada una?
+Explicaré de modo simple. Montura es el soporte, lente es lo que corrige o protege la visión.
+Entendido. Puedo explicar paso a paso. ¿Cuál de las dos quiere entender primero?
+Claro. En general se elige el estilo de la montura y luego la lente. ¿Por cuál quiere empezar?
+Buena duda. Cada parte tiene su función. ¿Cuál le quedó confusa?
+Bien. Según su interés, hablo de la montura, de la lente o de las dos. ¿Qué prefiere?
+Pregunte con libertad. Si quiere, explico también cómo se combinan las dos.
+Sin problema, es común confundir. Puedo explicar como en una conversación simple.
+@ duvida-dois-iguais-qual-escolher | as dúvidas | dúvida entre duas opções parecidas | duda entre dos opciones parecidas
+PJ
+esses dois são parecidos, qual escolho?
+{robo}, não vejo diferença entre eles
+os dois têm o mesmo estilo, e agora?
+qual dos dois dura mais?
+um é redondo e outro é oval, qual é melhor?
+{robo} me ajuda a desempatar?
+um é mais claro, outro mais escuro, qual?
+tô entre o preto e o marrom
+o que muda de um pra outro?
+qual dos dois é mais confortável?
+duas cores, uma só escolha
+estoy entre dos casi iguales
+{robo} desempata pra mim
+um é mais fino, o outro mais forte
+qual combina melhor comigo, esses dois?
+PR
+Vamos comparar com calma. Me diga o que o senhor viu em cada um.
+Ótimo desafio. O que mais pesa para o senhor: conforto, cor ou estilo?
+Entendi. Em quais ocasiões o senhor vai usar? Isso pode desempatar.
+Posso ajudar. Me conte quais são os dois, e o que o senhor sente por cada um.
+Vamos lá. Qual dos dois o senhor escolheria se tivesse que decidir agora?
+Boa pergunta. Imagine usar cada um no dia a dia. Qual combina mais com a sua rotina?
+Compreendo. Quais as diferenças que o senhor percebe, mesmo pequenas?
+Sem pressa. Qual cor combina mais com o que o senhor veste?
+Tudo bem, às vezes a diferença é sutil. O que o senhor mais valoriza?
+Ajudo a desempatar. Me diga a sua primeira impressão de cada um.
+EJ
+estos dos son parecidos, ¿cuál elijo?
+{robo}, no veo diferencia entre ellos
+los dos tienen el mismo estilo, ¿y ahora?
+¿cuál de los dos dura más?
+uno es redondo y otro ovalado, ¿cuál es mejor?
+{robo} ¿me ayudas a desempatar?
+uno es más claro, otro más oscuro, ¿cuál?
+estoy entre el negro y el marrón
+¿qué cambia de uno a otro?
+¿cuál de los dos es más cómodo?
+dos colores, una sola elección
+estou entre dois quase iguais
+{robo} desempata por mí
+uno es más fino, el otro más fuerte
+¿cuál combina mejor conmigo, estos dos?
+ER
+Comparemos con calma. Dígame qué vio en cada uno.
+Buen desafío. ¿Qué pesa más para usted: comodidad, color o estilo?
+Entendido. ¿En qué ocasiones los usará? Eso puede desempatar.
+Puedo ayudar. Cuénteme cuáles son los dos y qué siente por cada uno.
+Vamos. ¿Cuál de los dos elegiría si tuviera que decidir ahora?
+Buena pregunta. Imagine usar cada uno a diario. ¿Cuál combina más con su rutina?
+Comprendo. ¿Qué diferencias percibe, aunque sean pequeñas?
+Sin prisa. ¿Qué color combina más con lo que viste?
+Está bien, a veces la diferencia es sutil. ¿Qué valora más?
+Ayudo a desempatar. Dígame su primera impresión de cada uno.
+@ duvida-posso-voltar-depois-para-perguntar | as dúvidas | dúvida se pode perguntar depois | duda de si puede preguntar después
+PJ
+tenho mais dúvidas, posso perguntar depois?
+{robo}, posso te chamar de novo mais tarde?
+ainda vou pensar em perguntas, tudo bem?
+depois me surgem outras dúvidas, pode ser?
+posso voltar aqui quando lembrar?
+{robo} fica disponível pra eu perguntar?
+amanhã quero tirar mais dúvidas, pode?
+você atende sempre que eu chamar?
+e se eu tiver mais pergunta depois?
+posso escrever mais tarde?
+tem hora pra tirar dúvida?
+¿puedo preguntarte más tarde, {robo}?
+vou anotar minhas dúvidas e volto
+se eu pensar em algo, posso voltar?
+me deixa voltar quando precisar?
+PR
+Claro, pode voltar quando quiser. Será um prazer continuar.
+Sem problema algum. Quando surgir uma dúvida, me chame que eu ajudo.
+Fique à vontade, volte quando precisar. Estarei aqui para atender.
+Perfeitamente, o senhor decide quando. Quando voltar, me conte a dúvida.
+Pode sim. Se anotar as perguntas, melhor ainda, que eu respondo com calma.
+Sempre bem-vindo de volta. Pergunte sem receio.
+Com certeza. Dúvidas não têm hora para surgir, e eu fico feliz em ajudar.
+Claro, sem compromisso. Volte quando se sentir pronto.
+Pode chamar a qualquer momento. Quando voltar, me lembre o assunto, se quiser.
+Combinado. Fico à disposição para qualquer pergunta que surja.
+EJ
+tengo más dudas, ¿puedo preguntar después?
+{robo}, ¿puedo llamarte de nuevo más tarde?
+todavía voy a pensar en preguntas, ¿está bien?
+después me surgen otras dudas, ¿puede ser?
+¿puedo volver aquí cuando recuerde?
+{robo} ¿te quedas disponible para que pregunte?
+mañana quiero aclarar más dudas, ¿puedo?
+¿atiendes siempre que te llame?
+¿y si tengo más preguntas después?
+¿puedo escribir más tarde?
+¿hay hora para aclarar dudas?
+posso te perguntar depois, {robo}?
+voy a anotar mis dudas y vuelvo
+si pienso en algo, ¿puedo volver?
+¿me dejas volver cuando necesite?
+ER
+Claro, puede volver cuando quiera. Será un gusto continuar.
+Sin problema alguno. Cuando surja una duda, llámeme que ayudo.
+Esté a gusto, vuelva cuando necesite. Aquí estaré para atender.
+Perfectamente, usted decide cuándo. Al volver, cuénteme la duda.
+Puede sí. Si anota las preguntas, mejor aún, que respondo con calma.
+Siempre bienvenido de vuelta. Pregunte sin recelo.
+Con seguridad. Las dudas no tienen hora para surgir, y me alegra ayudar.
+Claro, sin compromiso. Vuelva cuando se sienta listo.
+Puede llamar en cualquier momento. Al volver, recuérdeme el asunto, si quiere.
+De acuerdo. Estoy a su disposición para cualquier pregunta que surja.
+@ duvida-se-dados-estao-seguros | as dúvidas | dúvida sobre os dados pessoais | duda sobre los datos personales
+PJ
+posso passar meus dados aqui?
+{robo}, é seguro dar meu telefone?
+preciso passar meu endereço, é seguro?
+tenho receio de mandar meus dados
+o que eu preciso informar?
+{robo} você pede senha?
+posso mandar o número do cartão?
+meus dados ficam protegidos?
+quais dados são necessários?
+não gosto de passar informação pessoal
+só o nome basta?
+¿puedo pasar mis datos acá, {robo}?
+dá pra comprar sem passar tudo?
+tenho medo de golpe, como sei que é seguro?
+só passo o necessário, o que é?
+PR
+Entendo a cautela. Nunca peço senha, e o senhor só precisa passar o necessário para o assunto.
+Sua preocupação é válida. Informe somente o que for pedido para resolver o seu assunto, e nada além.
+Compreendo. Dados de cartão e senhas não devem ser enviados por conversa. Me diga qual é o assunto e vemos o que é preciso.
+Fique tranquilo. Posso dizer o que preciso para o seu pedido, sem pedir nada além.
+Boa pergunta. Me conte o que quer resolver e eu digo só o essencial.
+Cuidar dos dados é sensato. Não envie senha nem dados de cartão por aqui.
+Sem problema. Diga o que quer fazer e eu aviso quais informações, e só elas, ajudam.
+Entendo o receio. Pergunte sempre antes de passar algo que o deixe inseguro.
+Vamos com cuidado. Qual é o seu assunto, para eu dizer o que é realmente necessário?
+Compreendo. Nunca se deve passar senha. O resto, só o que for necessário para o pedido.
+EJ
+¿puedo pasar mis datos aquí?
+{robo}, ¿es seguro dar mi teléfono?
+necesito pasar mi dirección, ¿es seguro?
+tengo recelo de mandar mis datos
+¿qué necesito informar?
+{robo} ¿pides contraseña?
+¿puedo mandar el número de tarjeta?
+¿mis datos quedan protegidos?
+¿qué datos son necesarios?
+no me gusta pasar información personal
+¿solo el nombre basta?
+posso passar meus dados aqui, {robo}?
+¿se puede comprar sin pasar todo?
+tengo miedo de estafas, ¿cómo sé que es seguro?
+solo paso lo necesario, ¿qué es?
+ER
+Entiendo la cautela. Nunca pido contraseñas, y solo necesita pasar lo necesario para el asunto.
+Su preocupación es válida. Informe solo lo que se le pida para resolver su asunto, y nada más.
+Comprendo. Los datos de tarjeta y contraseñas no deben enviarse por conversación. Dígame el asunto y vemos qué hace falta.
+Quede tranquilo. Puedo decir qué necesito para su pedido, sin pedir nada más.
+Buena pregunta. Cuénteme qué quiere resolver y digo solo lo esencial.
+Cuidar los datos es sensato. No envíe contraseñas ni datos de tarjeta por aquí.
+Sin problema. Diga lo que quiere hacer y aviso qué informaciones, y solo esas, ayudan.
+Entiendo el recelo. Pregunte siempre antes de pasar algo que le deje inseguro.
+Vamos con cuidado. ¿Cuál es su asunto, para decir qué es realmente necesario?
+Comprendo. Nunca se debe pasar contraseña. Lo demás, solo lo necesario para el pedido.

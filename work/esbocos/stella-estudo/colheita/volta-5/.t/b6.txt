@@ -1,0 +1,220 @@
+@ cliente-agradece-e-diz-que-volta-no-fim-de-semana | encerrar o atendimento | cliente diz que volta no fim de semana | cliente dice que vuelve el fin de semana
+PJ
+obrigado, volto no fim de semana
+{robo}, passo aí no sábado, tá?
+valeu, retomo no fim de semana
+semana que vem eu volto, obrigado
+só no fim de semana consigo, {robo}
+agora não dá, volto sábado
+até o fim de semana, então
+{robo} falo contigo domingo
+obrigada, vejo isso no fim de semana
+volto quando estiver de folga
+quando eu tiver um tempinho, volto
+vuelvo el fin de semana, {robo}
+sábado eu retomo, pode ser?
+obrigado, continuo na folga
+até o fim de semana, valeu
+PR
+Combinado, o senhor volta quando puder. Estarei aqui para continuar.
+Perfeito, aproveite o seu tempo. Quando voltar, retomamos sem pressa.
+Sem problema, fique tranquilo. Nos falamos quando for conveniente.
+Obrigada pelo aviso. Quando estiver de folga, é só me chamar.
+Tudo bem. Tenha uma boa semana, e até a volta.
+Entendi, sem pressa. Quando voltar, me conte onde paramos.
+Claro, volte quando for melhor para o senhor. Boa semana.
+Muito bem. Estarei por aqui quando decidir retomar.
+Combinado. Descanse, e quando voltar continuamos de onde parou.
+Com prazer. Até a próxima conversa, e tudo de bom.
+EJ
+gracias, vuelvo el fin de semana
+{robo}, paso el sábado, ¿vale?
+gracias, retomo el fin de semana
+la semana que viene vuelvo, gracias
+solo el fin de semana puedo, {robo}
+ahora no puedo, vuelvo el sábado
+hasta el fin de semana, entonces
+{robo} hablo contigo el domingo
+gracias, lo veo el fin de semana
+vuelvo cuando esté de descanso
+cuando tenga un ratito, vuelvo
+volto no fim de semana, {robo}
+el sábado retomo, ¿puede ser?
+gracias, continúo en mi día libre
+hasta el fin de semana, gracias
+ER
+De acuerdo, vuelva cuando pueda. Estaré aquí para continuar.
+Perfecto, aproveche su tiempo. Cuando vuelva, retomamos sin prisa.
+Sin problema, quede tranquilo. Hablamos cuando sea conveniente.
+Gracias por el aviso. Cuando esté libre, solo llámeme.
+Está bien. Que tenga una buena semana, y hasta la vuelta.
+Entendido, sin prisa. Cuando vuelva, cuénteme dónde quedamos.
+Claro, vuelva cuando sea mejor para usted. Buena semana.
+Muy bien. Estaré por aquí cuando decida retomar.
+De acuerdo. Descanse, y cuando vuelva continuamos desde donde quedó.
+Con gusto. Hasta la próxima conversación, y todo lo mejor.
+@ cliente-pede-desculpas-por-tomar-tempo | encerrar o atendimento | cliente pede desculpas por tomar o tempo | cliente pide disculpas por tomar tiempo
+PJ
+desculpa tomar seu tempo, {robo}
+perdão por tantas perguntas
+{robo}, desculpe o incômodo
+foi muita coisa, me desculpe
+sinto muito por ter te atrapalhado
+perdão se fui chato
+desculpe a demora minha
+{robo} acho que falei demais
+foi muita pergunta, desculpa
+perdoa meu atraso nas respostas
+espero não ter incomodado
+perdón por quitarte tiempo, {robo}
+me desculpe a bagunça
+desculpa se atrapalhei
+{robo}, obrigado pela paciência, desculpa
+PR
+Não precisa pedir desculpas, foi um prazer atender o senhor. Estou aqui para isso.
+O senhor não incomodou em nada. Pode perguntar sempre que quiser.
+Fique tranquilo, estou à disposição. Não há motivo para desculpas.
+Fico feliz em ajudar, não tomou meu tempo. Volte quando precisar.
+De forma alguma. Foi uma conversa muito agradável.
+Não se preocupe, cada pergunta tem seu valor. Obrigada por me procurar.
+Sem problema algum. Atender o senhor é o meu trabalho e o meu gosto.
+Nada de desculpas, o prazer foi meu. Até a próxima conversa.
+Eu é que agradeço a paciência. Fique à vontade para voltar.
+Tenha certeza de que foi bem-vindo. Estou sempre aqui.
+EJ
+disculpa por tomar tu tiempo, {robo}
+perdón por tantas preguntas
+{robo}, disculpe la molestia
+fue mucho, discúlpeme
+lo siento por haberte estorbado
+perdón si fui pesado
+disculpa mi demora
+{robo} creo que hablé demasiado
+fueron muchas preguntas, perdón
+perdona mi retraso en las respuestas
+espero no haber molestado
+desculpa tomar seu tempo, {robo}
+disculpa el desorden
+perdón si estorbé
+{robo}, gracias por la paciencia, perdón
+ER
+No hace falta pedir disculpas, fue un placer atenderle. Estoy aquí para eso.
+No molestó en absoluto. Puede preguntar siempre que quiera.
+Quede tranquilo, estoy a disposición. No hay motivo para disculpas.
+Me alegra ayudar, no tomó mi tiempo. Vuelva cuando necesite.
+De ninguna manera. Fue una conversación muy agradable.
+No se preocupe, cada pregunta tiene su valor. Gracias por buscarme.
+Sin problema alguno. Atenderle es mi trabajo y mi gusto.
+Nada de disculpas, el placer fue mío. Hasta la próxima conversación.
+Yo agradezco la paciencia. Siéntase libre de volver.
+Tenga la certeza de que fue bienvenido. Siempre estoy aquí.
+@ cliente-recomenda-a-loja-ao-sair | encerrar o atendimento | cliente diz que vai recomendar a loja | cliente dice que va a recomendar la tienda
+PJ
+vou indicar vocês pros meus amigos
+{robo}, vou falar bem daqui
+vou recomendar pra minha família
+gostei tanto que vou contar pra todo mundo
+{robo} pode deixar que eu indico
+vou divulgar o atendimento
+já vou falar de vocês por aí
+minha amiga precisa disso, vou indicar
+você merece uma boa recomendação
+{robo}, vou trazer uns amigos aqui
+farei propaganda de vocês
+voy a recomendarlos, {robo}
+vou dizer a todos como é bom aqui
+{robo}, o atendimento merece elogio
+vou indicar sim, pode ter certeza
+PR
+Fico muito agradecida. É uma honra ter a sua confiança. Até breve.
+Que gentileza a sua. Obrigada por pensar assim, e volte sempre.
+Muito obrigada. Suas palavras me alegram bastante.
+Agradeço de coração. Será um prazer receber seus amigos.
+Que bom ouvir isso. Fico à disposição para quem o senhor indicar.
+Obrigada pelo carinho. Estarei aqui para atender a todos.
+Fico contente. Foi um prazer atendê-lo, e até a próxima.
+Seu elogio me motiva. Muito obrigada.
+Que alegria saber disso. Conte comigo sempre.
+Agradeço a indicação. Cuide-se e volte quando quiser.
+EJ
+voy a recomendarlos a mis amigos
+{robo}, voy a hablar bien de aquí
+voy a recomendar a mi familia
+me gustó tanto que voy a contarle a todos
+{robo} déjalo, yo recomiendo
+voy a difundir la atención
+ya voy a hablar de ustedes por ahí
+mi amiga necesita esto, voy a recomendar
+mereces una buena recomendación
+{robo}, voy a traer unos amigos acá
+haré propaganda de ustedes
+vou recomendar vocês, {robo}
+voy a decir a todos lo bueno que es aquí
+{robo}, la atención merece elogio
+voy a recomendar, sí, tenga la seguridad
+ER
+Le quedo muy agradecida. Es un honor tener su confianza. Hasta pronto.
+Qué amable de su parte. Gracias por pensar así, y vuelva siempre.
+Muchas gracias. Sus palabras me alegran bastante.
+Agradezco de corazón. Será un placer recibir a sus amigos.
+Qué bueno escuchar eso. Estoy a disposición de quien recomiende.
+Gracias por el cariño. Estaré aquí para atender a todos.
+Me alegra. Fue un placer atenderle, y hasta la próxima.
+Su elogio me motiva. Muchas gracias.
+Qué alegría saberlo. Cuente conmigo siempre.
+Agradezco la recomendación. Cuídese y vuelva cuando quiera.
+@ cliente-vai-dormir-sobre-o-assunto | encerrar o atendimento | cliente quer dormir sobre o assunto | cliente quiere consultarlo con la almohada
+PJ
+vou dormir sobre isso e amanhã decido
+{robo}, deixa eu pensar essa noite
+amanhã eu resolvo, obrigado
+preciso de uma noite pra decidir
+vou refletir e te falo
+{robo} deixa pra amanhã
+a noite traz conselho, volto depois
+melhor eu decidir com a cabeça fria
+quero pensar com calma e retorno
+vou amadurecer a ideia e volto
+dá um tempinho pra mim pensar
+voy a consultarlo con la almohada, {robo}
+ainda não é hora, amanhã resolvo
+preciso refletir um pouco mais
+fica combinado, amanhã eu decido
+PR
+Excelente ideia, decidir com calma é sempre melhor. Estarei aqui amanhã.
+Claro, pense à vontade. Quando estiver pronto, é só me chamar.
+Sem pressa alguma. Boa noite de reflexão, e até breve.
+Perfeito, uma noite de descanso ajuda a decidir. Fico à disposição depois.
+Entendo e concordo. Amanhã retomamos, se o senhor quiser.
+Tudo bem, a decisão é sua e no seu tempo. Até a próxima conversa.
+Boa ideia. Quando voltar, me conte o que decidiu.
+Combinado. Descanse bem, e quando quiser continuamos.
+Com certeza, pense com calma. Estarei aqui quando precisar.
+Muito bem. Sem pressão alguma, fico à espera.
+EJ
+voy a consultarlo con la almohada y mañana decido
+{robo}, déjame pensarlo esta noche
+mañana resuelvo, gracias
+necesito una noche para decidir
+voy a reflexionar y te digo
+{robo} déjalo para mañana
+la noche trae consejo, vuelvo después
+mejor decido con la cabeza fría
+quiero pensar con calma y regreso
+voy a madurar la idea y vuelvo
+dame un ratito para pensar
+vou dormir sobre isso, {robo}
+todavía no es hora, mañana resuelvo
+necesito reflexionar un poco más
+queda acordado, mañana decido
+ER
+Excelente idea, decidir con calma siempre es mejor. Estaré aquí mañana.
+Claro, piénselo con libertad. Cuando esté listo, solo llámeme.
+Sin ninguna prisa. Buena noche de reflexión, y hasta pronto.
+Perfecto, una noche de descanso ayuda a decidir. Estoy a disposición después.
+Entiendo y estoy de acuerdo. Mañana retomamos, si quiere.
+Está bien, la decisión es suya y a su tiempo. Hasta la próxima conversación.
+Buena idea. Cuando vuelva, cuénteme qué decidió.
+De acuerdo. Descanse bien, y cuando quiera continuamos.
+Con seguridad, piénselo con calma. Estaré aquí cuando necesite.
+Muy bien. Sin ninguna presión, quedo a la espera.

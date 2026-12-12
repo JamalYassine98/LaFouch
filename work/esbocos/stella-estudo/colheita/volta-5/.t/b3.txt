@@ -1,0 +1,1100 @@
+@ trocar-por-defeito | o pedido (trocar, cancelar, reservar) | trocar porque veio com defeito | cambiar porque vino con defecto
+PJ
+meu óculos veio com defeito, {robo}
+quero trocar, está com problema
+{robo}, chegou com um defeito, e agora?
+a haste veio torta, preciso trocar
+tem um risco na lente, quero trocar
+veio quebrado, o que faço?
+oi, recebi com defeito, me ajuda?
+o óculos já chegou estragado
+{robo} quero resolver um defeito do pedido
+a dobradiça está solta, como troco?
+algo não está certo com meu óculos novo
+mi lente vino con un defecto
+quero trocar o que veio com problema
+preciso devolver, veio errado de fábrica
+{robo}, que chato, veio com falha
+PR
+Sinto muito pelo transtorno. Me conte o que aconteceu com o óculos e eu ajudo.
+Lamento o ocorrido. Pode me descrever o defeito, por favor?
+Entendo a chateação. Para ajudar, me diga qual é o problema que o senhor notou.
+Sinto muito. Para começar, o senhor tem o número do pedido à mão?
+Vamos resolver isso com cuidado. Em que parte do óculos está o defeito?
+Peço desculpas pelo incômodo. Pode me mandar uma foto ou descrever o que vê?
+Compreendo. Quando o senhor percebeu o problema?
+Sinto muito mesmo. Vou anotar os detalhes para encaminhar. O que está acontecendo?
+Lamento. Me diga como o óculos está agora e seguimos para a troca.
+Entendi, vamos tratar disso. Qual é o modelo e o que apresentou de errado?
+EJ
+mis lentes vinieron con defecto, {robo}
+quiero cambiar, tiene un problema
+{robo}, llegó con un defecto, ¿y ahora?
+la patilla vino torcida, necesito cambiar
+hay un rayón en la lente, quiero cambiar
+vino roto, ¿qué hago?
+hola, lo recibí con defecto, ¿me ayudas?
+los lentes ya llegaron dañados
+{robo} quiero resolver un defecto del pedido
+la bisagra está suelta, ¿cómo cambio?
+algo no está bien con mis lentes nuevos
+meu óculos veio com defeito
+quiero cambiar lo que vino con problema
+necesito devolver, vino mal de fábrica
+{robo}, qué fastidio, vino con falla
+ER
+Lamento mucho el inconveniente. Cuénteme qué pasó con los lentes y le ayudo.
+Lamento lo ocurrido. ¿Puede describirme el defecto, por favor?
+Entiendo la molestia. Para ayudar, dígame qué problema notó.
+Lo siento. Para empezar, ¿tiene el número del pedido a mano?
+Resolvamos esto con cuidado. ¿En qué parte de los lentes está el defecto?
+Pido disculpas por la molestia. ¿Puede mandarme una foto o describir lo que ve?
+Comprendo. ¿Cuándo notó el problema?
+Lo siento de verdad. Anotaré los detalles para encaminar. ¿Qué está pasando?
+Lamento. Dígame cómo están ahora los lentes y seguimos con el cambio.
+Entendido, nos ocupamos. ¿Cuál es el modelo y qué falla presentó?
+@ quer-devolver-o-produto | o pedido (trocar, cancelar, reservar) | quer devolver o produto | quiere devolver el producto
+PJ
+quero devolver meu óculos
+{robo}, como faço pra devolver?
+não gostei, quero devolver
+preciso devolver a compra
+oi, queria devolver o que comprei
+{robo} me arrependi, posso devolver?
+quero devolver e receber de volta
+como funciona devolução?
+o óculos não ficou bom, quero devolver
+{robo}, vou devolver o pedido
+quero fazer a devolução
+quiero devolver mi compra
+como devolvo um pedido?
+a cor não era o que eu pensava, devolver
+preciso devolver, me ajuda?
+PR
+Entendo, vamos tratar disso. Me diga o número do pedido e o motivo, por favor.
+Claro, posso encaminhar com o senhor. Qual foi o motivo da devolução?
+Compreendo. O que não agradou, o modelo, a cor ou o tamanho?
+Vamos ver como proceder. Qual é o pedido a que se refere?
+Sinto que não tenha gostado. Me conte o que aconteceu e eu oriento.
+Certo, vou ajudar com isso. O óculos foi usado ou está como recebeu?
+Entendi. Para começar, qual é o número ou o nome do pedido?
+Sem problema, vamos conversar. Me diga o que o senhor gostaria de fazer, devolver ou trocar?
+Compreendo bem. Prefere trocar por outro modelo ou apenas devolver?
+Com prazer, vamos com calma. Pode me contar os detalhes?
+EJ
+quiero devolver mis lentes
+{robo}, ¿cómo hago para devolver?
+no me gustó, quiero devolver
+necesito devolver la compra
+hola, quería devolver lo que compré
+{robo} me arrepentí, ¿puedo devolver?
+quiero devolver y recibir de vuelta
+¿cómo funciona la devolución?
+los lentes no quedaron bien, quiero devolver
+{robo}, voy a devolver el pedido
+quiero hacer la devolución
+quero devolver minha compra
+¿cómo devuelvo un pedido?
+el color no era lo que pensaba, devolver
+necesito devolver, ¿me ayudas?
+ER
+Entiendo, nos ocupamos. Dígame el número del pedido y el motivo, por favor.
+Claro, puedo encaminar con usted. ¿Cuál fue el motivo de la devolución?
+Comprendo. ¿Qué no le agradó, el modelo, el color o el tamaño?
+Veamos cómo proceder. ¿A qué pedido se refiere?
+Lamento que no le haya gustado. Cuénteme qué pasó y le oriento.
+Bien, le ayudaré con eso. ¿Los lentes fueron usados o están como los recibió?
+Entendido. Para empezar, ¿cuál es el número o el nombre del pedido?
+Sin problema, conversemos. Dígame qué le gustaría hacer, ¿devolver o cambiar?
+Comprendo bien. ¿Prefiere cambiar por otro modelo o solo devolver?
+Con gusto, vamos con calma. ¿Puede contarme los detalles?
+@ pergunta-onde-esta-o-pedido | o pedido (trocar, cancelar, reservar) | pergunta onde está o pedido | pregunta dónde está el pedido
+PJ
+cadê meu pedido, {robo}?
+onde está o que eu comprei?
+{robo}, queria saber do meu pedido
+meu pedido não chegou
+como acompanho meu pedido?
+já faz um tempo e nada, o que houve?
+kd meu óculos?
+qual a situação do meu pedido?
+{robo}, queria uma posição do pedido
+será que meu pedido saiu?
+oi, queria notícia do meu pedido
+dónde está mi pedido, {robo}
+estou esperando meu pedido ainda
+pode ver meu pedido pra mim?
+{robo}, tô ansioso pelo meu pedido
+PR
+Vou conferir com o senhor. Me diga o número do pedido ou o nome usado na compra.
+Claro, vamos ver. Para localizar, preciso do número do pedido, por favor.
+Entendo a ansiedade. Me passe os dados do pedido que eu verifico.
+Com prazer. Qual é o nome ou o número do pedido?
+Vamos olhar isso agora. Pode me dizer em que dia o senhor fez a compra?
+Compreendo a espera. Preciso do número do pedido para consultar.
+Certo, me ajude com o nome de quem comprou e eu busco.
+Vou procurar com carinho. Qual é o dado do pedido que o senhor tem aí?
+Entendido. Se tiver o comprovante, me informe o número dele.
+Sinto pela espera. Me conte o número do pedido e eu vou ver.
+EJ
+¿dónde está mi pedido, {robo}?
+¿dónde está lo que compré?
+{robo}, quería saber de mi pedido
+mi pedido no llegó
+¿cómo sigo mi pedido?
+ya pasó un tiempo y nada, ¿qué pasó?
+¿dónde están mis lentes?
+¿cuál es la situación de mi pedido?
+{robo}, quería una posición del pedido
+¿será que salió mi pedido?
+hola, quería noticias de mi pedido
+cadê meu pedido, {robo}
+sigo esperando mi pedido
+¿puedes ver mi pedido por mí?
+{robo}, estoy ansioso por mi pedido
+ER
+Lo voy a revisar con usted. Dígame el número del pedido o el nombre usado en la compra.
+Claro, veamos. Para localizar, necesito el número del pedido, por favor.
+Entiendo la ansiedad. Pásame los datos del pedido y lo verifico.
+Con gusto. ¿Cuál es el nombre o el número del pedido?
+Miremos ahora. ¿Puede decirme en qué día hizo la compra?
+Comprendo la espera. Necesito el número del pedido para consultar.
+Bien, ayúdeme con el nombre de quien compró y lo busco.
+Buscaré con cuidado. ¿Qué dato del pedido tiene ahí?
+Entendido. Si tiene el comprobante, infórmeme su número.
+Lamento la espera. Dígame el número del pedido y voy a ver.
+@ nao-lembra-o-numero-do-pedido | o pedido (trocar, cancelar, reservar) | não lembra o número do pedido | no recuerda el número del pedido
+PJ
+não lembro o número do pedido
+{robo}, perdi o número da compra
+não sei qual é o código do pedido
+esqueci o número, e agora?
+tem como achar sem o número?
+{robo} não guardei o comprovante
+apaguei a mensagem com o número
+sei só o meu nome, serve?
+só lembro mais ou menos a data
+não tenho o número aqui comigo
+me ajuda a achar meu pedido sem número?
+no recuerdo el número, {robo}
+perdi o código, o que faço?
+tô sem o número, tem outro jeito?
+só sei o que comprei, ajuda?
+PR
+Sem problema, vamos tentar de outro jeito. Qual é o nome usado na compra?
+Fique tranquilo. Me conte o que o senhor lembra, como a data aproximada.
+Entendi. Lembra o que comprou ou a forma de pagamento?
+Vamos procurar por outros dados. Qual é o nome de quem fez a compra?
+Não se preocupe, ainda dá para tentar. Me diga o que lembra do pedido.
+Compreendo. Pode me dizer o contato usado na compra?
+Certo, com calma. Qual é o nome do modelo ou da compra, se lembrar?
+Sem número também podemos ver. Quais informações o senhor tem?
+Tudo bem. Me conte o que se lembra e eu tento localizar.
+Fique à vontade. Qualquer dado do pedido já ajuda, pode falar.
+EJ
+no recuerdo el número del pedido
+{robo}, perdí el número de la compra
+no sé cuál es el código del pedido
+olvidé el número, ¿y ahora?
+¿se puede encontrar sin el número?
+{robo} no guardé el comprobante
+borré el mensaje con el número
+sé solo mi nombre, ¿sirve?
+recuerdo más o menos la fecha
+no tengo el número conmigo
+¿me ayudas a encontrar mi pedido sin número?
+não lembro o número, {robo}
+perdí el código, ¿qué hago?
+estoy sin el número, ¿hay otra manera?
+solo sé lo que compré, ¿ayuda?
+ER
+Sin problema, probemos de otro modo. ¿Cuál es el nombre usado en la compra?
+Quede tranquilo. Cuénteme lo que recuerda, como la fecha aproximada.
+Entendido. ¿Recuerda qué compró o la forma de pago?
+Busquemos por otros datos. ¿Cuál es el nombre de quien hizo la compra?
+No se preocupe, aún se puede intentar. Dígame lo que recuerda del pedido.
+Comprendo. ¿Puede decirme el contacto usado en la compra?
+Bien, con calma. ¿Cuál es el nombre del modelo o de la compra, si lo recuerda?
+Sin número también podemos mirar. ¿Qué información tiene?
+Está bien. Cuénteme lo que recuerda e intento localizarlo.
+Esté a gusto. Cualquier dato del pedido ya ayuda, puede hablar.
+@ corrigir-endereco-do-pedido-feito | o pedido (trocar, cancelar, reservar) | mudar o endereço de entrega | cambiar la dirección de entrega
+PJ
+preciso mudar o endereço de entrega
+{robo}, errei o endereço no pedido
+quero entregar em outro lugar
+mudei de casa, posso trocar o endereço?
+o endereço está errado, como corrijo?
+{robo} troca o local de entrega pra mim
+vou receber na casa da minha mãe
+mudou meu endereço, e agora?
+como altero o endereço do pedido?
+entrega em outro lugar, é possível?
+corrige meu endereço, por favor
+necesito cambiar la dirección de entrega
+digitei o endereço errado, ajuda
+posso mandar pro trabalho em vez de casa?
+{robo}, quero receber em outro bairro
+PR
+Entendo. Para ver isso, me diga qual é o pedido e qual é o endereço correto.
+Claro, vou ajudar. Qual é o número do pedido?
+Sem problema, errar acontece. Me passe o endereço certo com calma.
+Vamos tratar disso. O pedido já foi enviado ou ainda está sendo preparado?
+Compreendo. Pode me confirmar o nome e o pedido para eu seguir?
+Certo. O senhor tem o novo endereço completo à mão?
+Anotei a mudança. Me diga o pedido e o endereço novo, por favor.
+Vou verificar o que é possível. Qual é o endereço que o senhor deseja?
+Entendi. Antes de mexer em algo, preciso confirmar o pedido. Qual é?
+Boa avisar a tempo. Me envie o novo endereço, por favor.
+EJ
+necesito cambiar la dirección de entrega
+{robo}, me equivoqué en la dirección del pedido
+quiero entregar en otro lugar
+me mudé de casa, ¿puedo cambiar la dirección?
+la dirección está mal, ¿cómo corrijo?
+{robo} cambia el lugar de entrega por mí
+voy a recibir en casa de mi mamá
+cambió mi dirección, ¿y ahora?
+¿cómo modifico la dirección del pedido?
+entrega en otro lugar, ¿es posible?
+corrige mi dirección, por favor
+preciso mudar o endereço de entrega
+escribí mal la dirección, ayuda
+¿puedo mandar al trabajo en vez de casa?
+{robo}, quiero recibir en otro barrio
+ER
+Entiendo. Para verlo, dígame cuál es el pedido y cuál es la dirección correcta.
+Claro, le ayudaré. ¿Cuál es el número del pedido?
+Sin problema, equivocarse pasa. Pásame la dirección correcta con calma.
+Nos ocupamos. ¿El pedido ya fue enviado o todavía se está preparando?
+Comprendo. ¿Puede confirmarme el nombre y el pedido para seguir?
+Bien. ¿Tiene la nueva dirección completa a mano?
+Anoté el cambio. Dígame el pedido y la dirección nueva, por favor.
+Verificaré lo que sea posible. ¿Cuál es la dirección que desea?
+Entendido. Antes de tocar algo, necesito confirmar el pedido. ¿Cuál es?
+Bien avisar a tiempo. Envíeme la nueva dirección, por favor.
+@ retirar-em-vez-de-receber | o pedido (trocar, cancelar, reservar) | quer retirar em mão em vez de receber | quiere retirar en persona en vez de recibir
+PJ
+posso buscar em vez de receber em casa?
+{robo}, prefiro retirar pessoalmente
+quero pegar o pedido eu mesmo
+dá pra ir buscar aí?
+em vez de entrega, vou buscar
+{robo} posso retirar na loja?
+não quero entrega, quero retirar
+queria passar aí pra pegar
+tem como eu mesmo retirar?
+mudei de ideia, vou buscar pessoalmente
+como faço pra retirar o pedido?
+¿puedo retirar en persona, {robo}?
+retirada em mãos, é possível?
+vou aí pegar, tudo bem?
+preferiria buscar a esperar a entrega
+PR
+Entendi a preferência. Me diga o número do pedido e eu vejo como ajustar.
+Claro, vou verificar essa possibilidade. Qual é o pedido?
+Compreendo. Para mudar o modo de recebimento, preciso confirmar o pedido. Qual é?
+Boa ideia. Me conte o nome da compra e eu sigo com isso.
+Certo, vamos ver o que dá para fazer. Já fez o pedido ou ainda vai fazer?
+Entendo. O pedido ainda não saiu? Me dê os dados e confiro.
+Perfeito. Qual é o seu nome e o pedido, por favor?
+Vou anotar o seu desejo. Me diga se o pedido já está feito.
+Combinado. Qual é o dado do pedido, para eu conferir?
+Sem problema, vamos tratar. Me informe o pedido, por favor.
+EJ
+¿puedo recoger en vez de recibir en casa?
+{robo}, prefiero retirar personalmente
+quiero tomar el pedido yo mismo
+¿se puede ir a buscar ahí?
+en vez de entrega, voy a buscar
+{robo} ¿puedo retirar en la tienda?
+no quiero entrega, quiero retirar
+quería pasar a recoger
+¿hay manera de retirarlo yo mismo?
+cambié de idea, voy a buscarlo en persona
+¿cómo hago para retirar el pedido?
+posso retirar pessoalmente, {robo}?
+retiro en mano, ¿es posible?
+voy a ir a recoger, ¿está bien?
+preferiría buscarlo que esperar la entrega
+ER
+Entendí la preferencia. Dígame el número del pedido y veo cómo ajustar.
+Claro, verificaré esa posibilidad. ¿Cuál es el pedido?
+Comprendo. Para cambiar la forma de recepción, necesito confirmar el pedido. ¿Cuál es?
+Buena idea. Dígame el nombre de la compra y sigo con eso.
+Bien, veamos qué se puede hacer. ¿Ya hizo el pedido o todavía lo va a hacer?
+Entiendo. ¿El pedido aún no salió? Deme los datos y reviso.
+Perfecto. ¿Cuál es su nombre y el pedido, por favor?
+Voy a anotar su deseo. Dígame si el pedido ya está hecho.
+De acuerdo. ¿Cuál es el dato del pedido, para que revise?
+Sin problema, nos ocupamos. Infórmeme el pedido, por favor.
+@ trocar-so-as-lentes | o pedido (trocar, cancelar, reservar) | trocar só as lentes do pedido | cambiar solo las lentes del pedido
+PJ
+quero trocar só as lentes
+{robo}, a armação é boa, as lentes não
+mudei o grau, preciso trocar a lente
+posso manter a armação e mudar a lente?
+a lente não ficou boa, mas gosto da armação
+quero outra lente na mesma armação
+{robo} troca a lente do meu pedido
+minha receita mudou
+preciso refazer a lente
+só a lente está errada
+queria uma lente diferente
+cambiar la lente pero quedarme con la montura
+como mudo só as lentes?
+a lente embaçou, quero outra
+{robo}, aproveitar a armação com lente nova
+PR
+Entendi, manter a armação e mudar a lente. Me diga o número do pedido e o que precisa mudar.
+Vamos ver como proceder. Qual é o motivo da troca, o grau ou outro detalhe?
+Compreendo. Pode me contar o que não ficou bom na lente?
+Certo, vou ajudar com isso. Qual é o pedido?
+Boa ideia aproveitar a armação. Me diga o que o senhor deseja na lente nova.
+Entendi. Tem a receita nova à mão?
+Com prazer. O que está acontecendo com a lente atual?
+Vamos conversar. Prefere me contar primeiro o motivo da mudança?
+Anotei. Me passe o pedido e eu vejo as possibilidades.
+Perfeito. Me diga o que mudou na sua necessidade e eu oriento.
+EJ
+quiero cambiar solo las lentes
+{robo}, la montura está bien, las lentes no
+cambió mi graduación, necesito cambiar la lente
+¿puedo mantener la montura y cambiar la lente?
+la lente no quedó bien, pero me gusta la montura
+quiero otra lente en la misma montura
+{robo} cambia la lente de mi pedido
+mi receta cambió
+necesito rehacer la lente
+solo la lente está mal
+quería una lente distinta
+trocar a lente mas ficar com a armação
+¿cómo cambio solo las lentes?
+la lente se empañó, quiero otra
+{robo}, aprovechar la montura con lente nueva
+ER
+Entendí, mantener la montura y cambiar la lente. Dígame el número del pedido y qué necesita cambiar.
+Veamos cómo proceder. ¿Cuál es el motivo del cambio, la graduación u otro detalle?
+Comprendo. ¿Puede contarme qué no quedó bien en la lente?
+Bien, le ayudaré con eso. ¿Cuál es el pedido?
+Buena idea aprovechar la montura. Dígame qué desea en la lente nueva.
+Entendido. ¿Tiene la receta nueva a mano?
+Con gusto. ¿Qué está pasando con la lente actual?
+Conversemos. ¿Prefiere contarme primero el motivo del cambio?
+Anoté. Pásame el pedido y veo las posibilidades.
+Perfecto. Dígame qué cambió en su necesidad y le oriento.
+@ adiar-a-compra | o pedido (trocar, cancelar, reservar) | quer adiar a compra | quiere postergar la compra
+PJ
+vou comprar mais tarde, pode deixar?
+{robo}, queria adiar a compra
+agora não dá, depois eu volto pra finalizar
+deixa pra semana que vem
+preciso esperar pra comprar
+{robo} pausa o meu pedido por favor
+ainda não posso pagar, tem como esperar?
+vou decidir depois, posso voltar?
+me dá um tempo pra decidir a compra?
+segura o pedido pra mim?
+quero comprar, mas só mais pra frente
+posso finalizar depois, {robo}?
+no puedo ahora, ¿lo dejamos para después?
+só quero deixar anotado e volto depois
+estou sem condições hoje, mas volto
+PR
+Sem problema, o senhor decide no seu tempo. Posso anotar o que escolheu até aqui.
+Claro, compreendo. Quando quiser retomar, é só me procurar.
+Fique tranquilo, não há pressa. Quer que eu deixe anotado o que viu?
+Tudo bem. Se precisar, me diga o que escolheu e eu registro a conversa.
+Entendi. Volte quando for oportuno, estarei aqui para continuar.
+Perfeito, sem compromisso. Posso lembrar do que o senhor gostou, se quiser.
+Compreendo bem. Pense com calma e me chame quando se sentir pronto.
+Certo, sem pressão. Se quiser, me diga qual modelo prefere até agora.
+Combinado, deixamos para depois. Fico à disposição quando quiser.
+Sem problema algum. Volte quando puder, e seguimos de onde parou.
+EJ
+voy a comprar más tarde, ¿puedes dejarlo?
+{robo}, quería postergar la compra
+ahora no puedo, luego vuelvo para finalizar
+déjalo para la semana que viene
+necesito esperar para comprar
+{robo} pausa mi pedido por favor
+todavía no puedo pagar, ¿se puede esperar?
+voy a decidir después, ¿puedo volver?
+¿me das tiempo para decidir la compra?
+¿me guardas el pedido?
+quero comprar, mas só mais pra frente
+¿puedo finalizar después, {robo}?
+não posso agora, ¿lo dejamos para después?
+solo quiero dejarlo anotado y vuelvo después
+no estoy en condiciones hoy, pero vuelvo
+ER
+Sin problema, usted decide a su tiempo. Puedo anotar lo que eligió hasta ahora.
+Claro, comprendo. Cuando quiera retomar, solo búsqueme.
+Quede tranquilo, no hay prisa. ¿Quiere que deje anotado lo que vio?
+Está bien. Si necesita, dígame lo que eligió y registro la conversación.
+Entendido. Vuelva cuando sea oportuno, aquí estaré para continuar.
+Perfecto, sin compromiso. Puedo recordar lo que le gustó, si quiere.
+Comprendo bien. Piénselo con calma y llámeme cuando se sienta listo.
+Bien, sin presión. Si quiere, dígame qué modelo prefiere hasta ahora.
+De acuerdo, lo dejamos para después. Estoy a su disposición cuando quiera.
+Sin problema alguno. Vuelva cuando pueda y seguimos desde donde quedó.
+@ reservar-para-retirar-depois | o pedido (trocar, cancelar, reservar) | quer reservar para retirar depois | quiere reservar para retirar después
+PJ
+posso reservar pra buscar depois?
+{robo}, separa um pra mim?
+quero deixar reservado até amanhã
+reserva esse modelo pra mim
+segura esse óculos, vou aí depois
+{robo} dá pra guardar um par?
+queria reservar e pagar quando chegar
+me guarda esse que eu passo mais tarde
+posso deixar reservado?
+como faço pra reservar?
+quero reservar, mas ainda não vou pagar
+¿me puedes guardar uno, {robo}?
+separa o óculos que eu quero ver pessoalmente
+reserva pra mim por favor
+preciso de um tempinho, guarda pra mim
+PR
+Entendi, vou anotar o seu interesse. Qual é o modelo que o senhor quer reservar?
+Claro, podemos tentar. Me diga o modelo e o seu nome.
+Perfeito. Qual é o modelo que o senhor gostou?
+Certo, vamos ver como fazer. Qual é a sua preferência de modelo?
+Com prazer. Me passe o nome do modelo e um contato, por favor.
+Compreendo. Para registrar o pedido de reserva, preciso saber qual modelo é.
+Vou ver o que é possível. Que modelo o senhor tem em mente?
+Combinado. Me diga o seu nome e o modelo que deseja.
+Entendi, qual é o modelo e quando o senhor pensa em vir?
+Sem problema, anoto agora. Diga qual é o óculos.
+EJ
+¿puedo reservar para buscar después?
+{robo}, ¿me separas uno?
+quiero dejar reservado hasta mañana
+reserva este modelo para mí
+guarda estos lentes, voy después
+{robo} ¿se puede guardar un par?
+quería reservar y pagar cuando llegue
+guárdame ese que paso más tarde
+¿puedo dejarlo reservado?
+¿cómo hago para reservar?
+quiero reservar, pero todavía no voy a pagar
+posso reservar um, {robo}?
+separa los lentes que quiero ver en persona
+reserva para mí por favor
+necesito un ratito, guarda para mí
+ER
+Entendí, anotaré su interés. ¿Cuál es el modelo que desea reservar?
+Claro, podemos intentar. Dígame el modelo y su nombre.
+Perfecto. ¿Cuál es el modelo que le gustó?
+Bien, veamos cómo hacerlo. ¿Cuál es su modelo preferido?
+Con gusto. Pásame el nombre del modelo y un contacto, por favor.
+Comprendo. Para registrar el pedido de reserva, necesito saber cuál es el modelo.
+Veré qué es posible. ¿Qué modelo tiene en mente?
+De acuerdo. Dígame su nombre y el modelo que desea.
+Entendido, ¿cuál es el modelo y cuándo piensa venir?
+Sin problema, anoto ahora. Dígame cuáles son los lentes.
+@ repetir-o-pedido-anterior | o pedido (trocar, cancelar, reservar) | quer repetir o pedido anterior | quiere repetir el pedido anterior
+PJ
+quero o mesmo óculos de novo
+{robo}, repete minha última compra
+quero comprar igual ao que comprei
+preciso de outro igual ao meu
+queria o mesmo modelo da outra vez
+{robo} faz o mesmo pedido do mês passado
+quero repetir o pedido
+tenho um modelo que amei, quero outro igual
+dá pra comprar o mesmo de novo?
+quero um idêntico ao anterior
+lembra do meu último pedido?
+quiero lo mismo que la última vez
+{robo} outro igual ao primeiro
+repete o que levei antes, por favor
+quero reposição do meu óculos
+PR
+Claro, vamos olhar. Me diga o nome do modelo ou do pedido anterior, por favor.
+Entendi. O senhor se lembra de qual foi o modelo e a cor?
+Com prazer. Pode me passar o número do pedido anterior ou o nome da compra?
+Certo, vamos ver. Me conte o que o senhor lembra do óculos que gostou.
+Compreendo. Quer exatamente igual ou com alguma mudança?
+Vou ajudar. Qual foi o modelo e quando fez a compra?
+Boa escolha repetir o que deu certo. Me passe o que lembra dele.
+Perfeito. Tem o comprovante ou a foto do óculos anterior?
+Entendi o pedido. Qual é o nome usado na compra, para eu procurar?
+Vamos conferir. O senhor lembra a cor e o formato?
+EJ
+quiero los mismos lentes otra vez
+{robo}, repite mi última compra
+quiero comprar igual al que compré
+necesito otro igual al mío
+quería el mismo modelo de la otra vez
+{robo} haz el mismo pedido del mes pasado
+quiero repetir el pedido
+tengo un modelo que amé, quiero otro igual
+¿se puede comprar el mismo otra vez?
+quiero uno idéntico al anterior
+¿te acuerdas de mi último pedido?
+quero o mesmo que da última vez
+{robo} otro igual al primero
+repite lo que llevé antes, por favor
+quiero reposición de mis lentes
+ER
+Claro, veamos. Dígame el nombre del modelo o del pedido anterior, por favor.
+Entendido. ¿Recuerda cuál fue el modelo y el color?
+Con gusto. ¿Puede darme el número del pedido anterior o el nombre de la compra?
+Bien, veamos. Cuénteme lo que recuerda de los lentes que le gustaron.
+Comprendo. ¿Los quiere exactamente iguales o con algún cambio?
+Le ayudaré. ¿Cuál fue el modelo y cuándo hizo la compra?
+Buena elección repetir lo que funcionó. Dígame lo que recuerda.
+Perfecto. ¿Tiene el comprobante o la foto de los lentes anteriores?
+Entendí el pedido. ¿Cuál es el nombre usado en la compra, para que busque?
+Verifiquemos. ¿Recuerda el color y el formato?
+@ encomendar-modelo-que-nao-viu | o pedido (trocar, cancelar, reservar) | quer encomendar um modelo que não viu | quiere encargar un modelo que no vio
+PJ
+queria encomendar um modelo que não vi aqui
+{robo}, dá pra pedir algo sob encomenda?
+não achei o que quero, posso encomendar?
+tem como trazer um modelo específico?
+quero um modelo que vi em outro lugar
+{robo} posso pedir um que não está no site?
+queria uma encomenda especial
+só quero aquele modelo, dá pra encomendar?
+mandam vir o que eu quero?
+procuro algo que não vi na loja
+encomenda é possível, {robo}?
+¿puedo encargar un modelo específico?
+não vi o modelo que quero, e agora?
+me consegue um modelo que não achei?
+{robo}, trazer um óculos sob medida
+PR
+Entendo o desejo. Me descreva o modelo e eu vejo o que é possível fazer.
+Claro, vamos conversar sobre isso. Como é o óculos que o senhor procura?
+Compreendo. Me conte onde viu e como é o modelo, por favor.
+Vamos ver como encaminhar. Qual é a marca ou o estilo desejado?
+Boa pergunta. Tem foto ou nome do modelo para me mostrar?
+Certo, vou anotar o seu pedido. Quais são as características principais?
+Com prazer. Me diga formato, cor e o que mais lembrar.
+Entendi. Antes de tudo, me conte tudo sobre o modelo que o senhor quer.
+Perfeito. Para eu ajudar, preciso saber exatamente o que procura.
+Vou verificar com atenção. Pode descrever o que o senhor imagina?
+EJ
+quería encargar un modelo que no vi aquí
+{robo}, ¿se puede pedir algo por encargo?
+no encontré lo que quiero, ¿puedo encargar?
+¿hay manera de traer un modelo específico?
+quiero un modelo que vi en otro lugar
+{robo} ¿puedo pedir uno que no está en el sitio?
+quería un encargo especial
+solo quiero ese modelo, ¿se puede encargar?
+¿hacen venir lo que quiero?
+busco algo que no vi en la tienda
+¿es posible el encargo, {robo}?
+posso encomendar um modelo específico?
+no vi el modelo que quiero, ¿y ahora?
+¿me consigues un modelo que no encontré?
+{robo}, traer unos lentes a medida
+ER
+Entiendo el deseo. Descríbame el modelo y veo qué es posible hacer.
+Claro, conversemos de eso. ¿Cómo son los lentes que busca?
+Comprendo. Cuénteme dónde los vio y cómo es el modelo, por favor.
+Veamos cómo encaminar. ¿Cuál es la marca o el estilo deseado?
+Buena pregunta. ¿Tiene foto o nombre del modelo para mostrarme?
+Bien, anotaré su pedido. ¿Cuáles son las características principales?
+Con gusto. Dígame formato, color y lo que más recuerde.
+Entendido. Antes que nada, cuénteme todo sobre el modelo que quiere.
+Perfecto. Para ayudar, necesito saber exactamente qué busca.
+Verificaré con atención. ¿Puede describir lo que imagina?
+@ confirmar-o-pedido | o pedido (trocar, cancelar, reservar) | quer confirmar o pedido | quiere confirmar el pedido
+PJ
+quero confirmar meu pedido
+{robo}, confirma o que pedi
+tá tudo certo com o meu pedido?
+só pra confirmar o que escolhi
+{robo} dá uma olhada no pedido pra mim
+quero ter certeza do que comprei
+confirma os itens, por favor
+será que meu pedido foi registrado?
+queria conferir o que pedi
+{robo} meu pedido foi aceito?
+quero ver se não faltou nada
+confirmar la compra, ¿cómo hago?
+preciso conferir antes de pagar
+revisa meu pedido, tá?
+só quero ter certeza antes de fechar
+PR
+Claro, vamos conferir juntos. Me diga o que o senhor escolheu e eu repasso.
+Com prazer. Qual é o número do pedido, para eu verificar?
+Certo, vamos revisar com calma. Pode me dizer o que pediu?
+Boa ideia conferir. Me conte o que lembra do pedido e eu acompanho.
+Entendi. Se tiver o número, me passe e eu confiro.
+Perfeito. Vou verificar com o senhor item por item. Por onde começamos?
+Vamos ver. Me diga o nome usado no pedido, por favor.
+Compreendo a cautela. Passe-me os detalhes e eu olho.
+Sem problema, vamos repassar. O que o senhor selecionou?
+Claro, fazemos isso agora. Diga o que escolheu, por favor.
+EJ
+quiero confirmar mi pedido
+{robo}, confirma lo que pedí
+¿está todo bien con mi pedido?
+solo para confirmar lo que elegí
+{robo} échale un vistazo a mi pedido
+quiero estar seguro de lo que compré
+confirma los artículos, por favor
+¿será que mi pedido fue registrado?
+quería revisar lo que pedí
+{robo} ¿mi pedido fue aceptado?
+quiero ver que no falte nada
+confirmar a compra, como faço?
+necesito revisar antes de pagar
+revisa mi pedido, ¿sí?
+solo quiero estar seguro antes de cerrar
+ER
+Claro, revisemos juntos. Dígame lo que eligió y repaso.
+Con gusto. ¿Cuál es el número del pedido, para verificar?
+Bien, revisemos con calma. ¿Puede decirme qué pidió?
+Buena idea revisar. Cuénteme lo que recuerda del pedido y le acompaño.
+Entendido. Si tiene el número, páselo y reviso.
+Perfecto. Verificaré con usted artículo por artículo. ¿Por dónde empezamos?
+Veamos. Dígame el nombre usado en el pedido, por favor.
+Comprendo la cautela. Pásame los detalles y miro.
+Sin problema, repasemos. ¿Qué seleccionó?
+Claro, lo hacemos ahora. Diga lo que eligió, por favor.
+@ pede-comprovante | o pedido (trocar, cancelar, reservar) | pede comprovante ou nota | pide comprobante o factura
+PJ
+preciso do comprovante da compra
+{robo}, me manda a nota fiscal?
+queria um recibo do meu pedido
+tem como emitir a nota?
+perdi o comprovante, pode reenviar?
+{robo} preciso da nota pra trabalho
+onde pego meu recibo?
+quero o comprovante por escrito
+a nota do pedido, como peço?
+manda de novo meu comprovante
+necesito el comprobante de mi compra
+{robo}, queria uma nota em meu nome
+preciso de nota com meu CPF
+como consigo o recibo da compra?
+só quero um comprovante simples
+PR
+Entendo. Me diga o nome usado na compra e o pedido, e eu vejo como ajudar.
+Claro, vamos encaminhar. Qual é o pedido a que o comprovante se refere?
+Compreendo a necessidade. Para qual pedido o senhor precisa?
+Com prazer. Pode me passar os dados da compra?
+Certo. Para o nome certo no documento, me confirme como deve constar.
+Vou ver o que é possível. Qual é o número do pedido?
+Entendi. Me diga para que o senhor precisa do documento, para eu orientar.
+Perfeito, vamos tratar disso. Qual é o nome da compra?
+Sem problema. Me diga o que o senhor tem do pedido e eu procuro.
+Boa pergunta. Antes, me conte qual compra o senhor quer comprovar.
+EJ
+necesito el comprobante de la compra
+{robo}, ¿me mandas la factura?
+quería un recibo de mi pedido
+¿se puede emitir la factura?
+perdí el comprobante, ¿puedes reenviar?
+{robo} necesito la factura para el trabajo
+¿dónde consigo mi recibo?
+quiero el comprobante por escrito
+la factura del pedido, ¿cómo la pido?
+manda de nuevo mi comprobante
+preciso do comprovante da minha compra
+{robo}, quería una factura a mi nombre
+necesito factura con mi documento
+¿cómo consigo el recibo de la compra?
+solo quiero un comprobante simple
+ER
+Entiendo. Dígame el nombre usado en la compra y el pedido, y veo cómo ayudar.
+Claro, encaminemos. ¿A qué pedido se refiere el comprobante?
+Comprendo la necesidad. ¿Para qué pedido lo necesita?
+Con gusto. ¿Puede pasarme los datos de la compra?
+Bien. Para el nombre correcto en el documento, confírmeme cómo debe constar.
+Veré qué es posible. ¿Cuál es el número del pedido?
+Entendido. Dígame para qué necesita el documento, para orientarle.
+Perfecto, nos ocupamos. ¿Cuál es el nombre de la compra?
+Sin problema. Dígame lo que tiene del pedido y busco.
+Buena pregunta. Antes, cuénteme qué compra quiere comprobar.
+@ pedido-em-nome-de-outra-pessoa | o pedido (trocar, cancelar, reservar) | pedido em nome de outra pessoa | pedido a nombre de otra persona
+PJ
+vou comprar em nome da minha mãe
+{robo}, o pedido vai no nome de outra pessoa
+posso comprar pra outro e pôr outro nome?
+quem recebe é meu irmão, mudo o nome?
+quero que o pedido saia no nome dela
+compra em nome de terceiro, pode?
+{robo} é pra minha esposa, uso o nome dela?
+meu marido vai retirar, o nome é dele
+tenho que colocar o nome de quem usa?
+preciso de nota no nome de outro
+comprando pra um amigo, como faço?
+voy a comprar a nombre de mi mamá
+a pessoa que vai receber é outra
+{robo}, como ponho o nome de quem recebe?
+posso registrar no nome do meu pai?
+PR
+Claro, vamos ver. Me diga o nome de quem vai constar e quem fará a compra.
+Entendi. Quem vai receber e quem vai pagar são pessoas diferentes?
+Compreendo. Me informe o nome completo que deve aparecer, por favor.
+Sem problema. Quem será o responsável por retirar ou receber?
+Certo, vamos registrar com atenção. Qual é o nome a constar?
+Boa pergunta. Para evitar erro, me diga os dados com calma.
+Vou ver como fazer. Quem é a pessoa e qual é o pedido?
+Perfeito. O senhor já tem o nome completo dessa pessoa?
+Entendi a situação. Me conte um pouco mais sobre quem vai receber.
+Com prazer. Diga-me o nome e eu anoto no pedido.
+EJ
+voy a comprar a nombre de mi mamá
+{robo}, el pedido va a nombre de otra persona
+¿puedo comprar para otro y poner otro nombre?
+quien recibe es mi hermano, ¿cambio el nombre?
+quiero que el pedido salga a su nombre
+compra a nombre de un tercero, ¿se puede?
+{robo} es para mi esposa, ¿uso su nombre?
+mi esposo va a retirar, el nombre es de él
+¿tengo que poner el nombre de quien usa?
+necesito factura a nombre de otro
+comprando para un amigo, ¿cómo hago?
+vou comprar em nome da minha mãe
+la persona que va a recibir es otra
+{robo}, ¿cómo pongo el nombre de quien recibe?
+¿puedo registrar a nombre de mi papá?
+ER
+Claro, veamos. Dígame el nombre que constará y quién hará la compra.
+Entendido. ¿Quien recibe y quien paga son personas distintas?
+Comprendo. Infórmeme el nombre completo que debe aparecer, por favor.
+Sin problema. ¿Quién será responsable de retirar o recibir?
+Bien, registremos con atención. ¿Cuál es el nombre que constará?
+Buena pregunta. Para evitar errores, dígame los datos con calma.
+Veré cómo hacerlo. ¿Quién es la persona y cuál es el pedido?
+Perfecto. ¿Ya tiene el nombre completo de esa persona?
+Entendí la situación. Cuénteme un poco más sobre quien va a recibir.
+Con gusto. Dígame el nombre y lo anoto en el pedido.
+@ checkout-travado | o pedido (trocar, cancelar, reservar) | travou na hora de finalizar o pedido | se trabó al finalizar el pedido
+PJ
+travou na hora de finalizar
+{robo}, não consigo concluir o pedido
+o botão não funciona
+fica carregando e não termina
+dá erro quando tento pagar
+{robo} a tela congelou no final
+não consigo fechar a compra
+parou no último passo
+apareceu um erro estranho
+{robo} socorro, a compra não finaliza
+a página voltou sozinha
+não avança do carrinho
+se trabó al comprar, {robo}
+fui pagar e deu tela branca
+o que faço quando o pedido não conclui?
+PR
+Calma, vamos resolver. Em qual passo ficou parado, o carrinho ou o pagamento?
+Entendo a frustração. Apareceu alguma mensagem de erro na tela?
+Sem problema. Pode me contar o que fez logo antes de travar?
+Vamos com paciência. Tente fechar a tela e abrir de novo, e me diga o que aparece.
+Sinto muito pelo problema. Me conte o que está vendo agora.
+Certo, vamos ver passo a passo. O que aconteceu quando o senhor tocou no botão?
+Compreendo. Quando começou a travar, logo no início ou só no final?
+Fique tranquilo. Me descreva o que aparece, e eu oriento o próximo passo.
+Entendi. O senhor usa o celular ou o computador?
+Vamos tentar de novo juntos. Me diga onde o senhor parou.
+EJ
+se trabó a la hora de finalizar
+{robo}, no consigo concluir el pedido
+el botón no funciona
+se queda cargando y no termina
+da error cuando intento pagar
+{robo} la pantalla se congeló al final
+no puedo cerrar la compra
+se paró en el último paso
+apareció un error raro
+{robo} socorro, la compra no finaliza
+la página volvió sola
+no avanza del carrito
+travou na hora de comprar, {robo}
+fui a pagar y salió pantalla blanca
+¿qué hago cuando el pedido no se concluye?
+ER
+Calma, resolvamos. ¿En qué paso se quedó parado, el carrito o el pago?
+Entiendo la frustración. ¿Apareció algún mensaje de error en la pantalla?
+Sin problema. ¿Puede contarme qué hizo justo antes de trabarse?
+Vamos con paciencia. Cierre la pantalla y ábrala otra vez, y dígame qué aparece.
+Lamento el problema. Cuénteme lo que está viendo ahora.
+Bien, veamos paso a paso. ¿Qué pasó cuando tocó el botón?
+Comprendo. ¿Cuándo empezó a trabarse, al inicio o solo al final?
+Quede tranquilo. Descríbame lo que aparece y le oriento el próximo paso.
+Entendí. ¿Usa el celular o la computadora?
+Intentemos de nuevo juntos. Dígame dónde se quedó.
+@ pede-aviso-quando-chegar | o pedido (trocar, cancelar, reservar) | pede para ser avisado | pide que le avisen
+PJ
+me avisa quando ficar pronto?
+{robo}, me chama quando chegar?
+quero ser avisado do pedido
+avisa quando tiver novidade
+me manda um aviso quando sair
+{robo} não esquece de me avisar
+quando puder, me dá notícia
+me avisa quando o óculos estiver pronto?
+quero saber assim que tiver novidade
+anota meu contato pra me avisar
+me escribes cuando esté listo, {robo}?
+{robo}, me avisa por mensagem
+como vou saber quando ficar pronto?
+fico no aguardo do aviso
+me dá um toque quando chegar
+PR
+Claro, vou anotar o seu pedido de aviso. Me diga o melhor contato, por favor.
+Com prazer. Por onde o senhor prefere ser avisado?
+Entendi. Para avisar, preciso confirmar o nome do pedido. Qual é?
+Perfeito. Me informe o contato que o senhor quer usar.
+Sem problema, anoto agora. Prefere mensagem ou outro meio?
+Combinado. Me diga o nome e o contato de preferência.
+Certo, vou registrar. Qual é o pedido a que o aviso se refere?
+Anotado. O contato que o senhor passar será usado para avisar.
+Compreendo. Me conte como prefere ser avisado e eu registro.
+Claro. Me confirme o pedido e o contato, e deixo anotado.
+EJ
+¿me avisas cuando esté listo?
+{robo}, ¿me llamas cuando llegue?
+quiero que me avisen del pedido
+avisa cuando haya novedad
+mándame un aviso cuando salga
+{robo} no olvides avisarme
+cuando puedas, dame noticias
+¿me avisas cuando los lentes estén listos?
+quiero saber apenas haya novedad
+anota mi contacto para avisarme
+me avisa quando ficar pronto, {robo}?
+{robo}, avísame por mensaje
+¿cómo voy a saber cuándo esté listo?
+quedo a la espera del aviso
+dame un toque cuando llegue
+ER
+Claro, anotaré su pedido de aviso. Dígame el mejor contacto, por favor.
+Con gusto. ¿Por dónde prefiere que le avisen?
+Entendido. Para avisar, necesito confirmar el nombre del pedido. ¿Cuál es?
+Perfecto. Infórmeme el contacto que quiere usar.
+Sin problema, anoto ahora. ¿Prefiere mensaje u otro medio?
+De acuerdo. Dígame el nombre y el contacto de preferencia.
+Bien, lo registraré. ¿A qué pedido se refiere el aviso?
+Anotado. El contacto que pase se usará para avisar.
+Comprendo. Cuénteme cómo prefiere que le avisen y registro.
+Claro. Confirme el pedido y el contacto, y lo dejo anotado.
+@ pedido-de-presente-embalagem | o pedido (trocar, cancelar, reservar) | quer o pedido embalado para presente | quiere el pedido envuelto para regalo
+PJ
+quero que o pedido vá embalado pra presente
+{robo}, dá pra embrulhar?
+é presente, tem como caprichar na embalagem?
+queria um embrulho bonito
+posso pedir pra vir em caixa de presente?
+{robo} vai ser presente, embala bem
+tem cartão pra mandar junto?
+quero algo bonito pra entregar
+embalagem especial, é possível?
+vou dar de presente, só preciso de um pacote bonito
+posso incluir um bilhete?
+{robo} quero uma embalagem de presente
+quiero envolverlo para regalo
+sem nota de preço, é presente
+queria surpresa, embala com cuidado
+PR
+Que gesto bonito. Vou ver o que é possível. Para quem é o presente?
+Com prazer, vamos cuidar disso. Qual é o pedido?
+Entendi. Me conte o que o senhor imagina para a embalagem.
+Combinado. Quer incluir uma mensagem pessoal?
+Claro, vamos anotar. Me diga o pedido e o que deseja.
+Certo, vou verificar com atenção. Já fez o pedido ou vai fazer?
+Que carinho. Me diga qual é o pedido e como deseja o presente.
+Perfeito. Anoto o seu desejo. Qual é o nome do pedido?
+Entendido. Pode me dizer como gostaria que ficasse a embalagem?
+Boa ideia, vou considerar. Qual é o modelo do presente?
+EJ
+quiero que el pedido vaya envuelto para regalo
+{robo}, ¿se puede envolver?
+es regalo, ¿se puede cuidar el empaque?
+quería un envoltorio bonito
+¿puedo pedir que venga en caja de regalo?
+{robo} va a ser regalo, envuelve bien
+¿hay tarjeta para mandar junto?
+quiero algo bonito para entregar
+empaque especial, ¿es posible?
+voy a regalar, solo necesito un paquete bonito
+¿puedo incluir una nota?
+{robo} quero uma embalagem de presente
+quero embrulhar para regalo
+sin precio en la factura, es regalo
+quería sorpresa, envuelve con cuidado
+ER
+Qué lindo gesto. Veré qué es posible. ¿Para quién es el regalo?
+Con gusto, nos ocupamos. ¿Cuál es el pedido?
+Entendido. Cuénteme qué imagina para el empaque.
+De acuerdo. ¿Quiere incluir un mensaje personal?
+Claro, anotemos. Dígame el pedido y lo que desea.
+Bien, verificaré con atención. ¿Ya hizo el pedido o lo va a hacer?
+Qué cariño. Dígame cuál es el pedido y cómo desea el regalo.
+Perfecto. Anoto su deseo. ¿Cuál es el nombre del pedido?
+Entendido. ¿Puede decirme cómo le gustaría que quedara el empaque?
+Buena idea, lo consideraré. ¿Cuál es el modelo del regalo?
+@ cancelar-depois-de-pagar | o pedido (trocar, cancelar, reservar) | quer cancelar depois de pagar | quiere cancelar después de pagar
+PJ
+já paguei, mas quero cancelar
+{robo}, dá pra cancelar depois do pagamento?
+paguei sem querer, cancela por favor
+preciso cancelar o que já paguei
+mudei de ideia depois de pagar
+{robo} me arrependi, já estou pago
+quero cancelar e ter meu dinheiro de volta
+paguei duas vezes, cancela uma
+tem como desfazer um pedido pago?
+errei na compra, já paguei
+cancelar pedido pago, como faço?
+ya pagué pero quiero cancelar
+{robo}, não deveria ter pago, ajuda
+quero estornar o pagamento
+fiz o pagamento errado, e agora?
+PR
+Entendo. Vamos tratar com cuidado. Qual é o número do pedido?
+Compreendo, vou ajudar. O motivo é arrependimento ou erro na compra?
+Claro, vamos ver o que fazer. Me diga o nome usado na compra.
+Sinto pelo transtorno. Pode me contar o que aconteceu?
+Certo. Para encaminhar, preciso do pedido e da forma de pagamento usada.
+Fique tranquilo, vou ouvir com atenção. Quando foi feito o pagamento?
+Entendi. Me conte o que o senhor gostaria que fosse feito com o pedido.
+Vamos devagar. O pedido já foi enviado ou ainda não?
+Sem problema, vamos ver juntos. Qual foi o pedido?
+Compreendo a preocupação. Me passe os dados e eu encaminho com calma.
+EJ
+ya pagué, pero quiero cancelar
+{robo}, ¿se puede cancelar después del pago?
+pagué sin querer, cancela por favor
+necesito cancelar lo que ya pagué
+cambié de idea después de pagar
+{robo} me arrepentí, ya está pagado
+quiero cancelar y recuperar mi dinero
+pagué dos veces, cancela una
+¿hay manera de deshacer un pedido pagado?
+me equivoqué en la compra, ya pagué
+cancelar pedido pago, ¿cómo hago?
+já paguei, mas quero cancelar
+{robo}, no debí pagar, ayuda
+quiero reversar el pago
+hice el pago equivocado, ¿y ahora?
+ER
+Entiendo. Tratemos con cuidado. ¿Cuál es el número del pedido?
+Comprendo, le ayudaré. ¿El motivo es arrepentimiento o error en la compra?
+Claro, veamos qué hacer. Dígame el nombre usado en la compra.
+Lamento el inconveniente. ¿Puede contarme qué pasó?
+Bien. Para encaminar, necesito el pedido y la forma de pago usada.
+Quede tranquilo, escucharé con atención. ¿Cuándo se hizo el pago?
+Entendido. Dígame qué le gustaría que se hiciera con el pedido.
+Vamos despacio. ¿El pedido ya fue enviado o todavía no?
+Sin problema, veamos juntos. ¿Cuál fue el pedido?
+Comprendo la preocupación. Pásame los datos y encamino con calma.
+@ pedido-em-grupo-familia | o pedido (trocar, cancelar, reservar) | quer fazer um pedido para várias pessoas | quiere hacer un pedido para varias personas
+PJ
+quero comprar óculos pra família toda
+{robo}, é pedido pra quatro pessoas
+vou comprar pra mim e pros meus filhos
+queria fazer um pedido junto pra todos
+compra em grupo, é possível?
+{robo} somos três querendo comprar
+quero juntar meu pedido com o da minha mulher
+posso fazer tudo num pedido só?
+vários óculos de uma vez, tem como?
+queria comprar pro meu time
+{robo} comprar pra vários, como organiza?
+quiero comprar para toda la familia
+meu irmão e eu queremos pedir juntos
+tem como pedir vários e receber junto?
+comprar mais de um, como faço?
+PR
+Que bom, vamos organizar com calma. Quantas pessoas serão ao todo?
+Claro, podemos ir um de cada vez. Quem escolhe primeiro?
+Entendi. Cada pessoa tem um estilo diferente ou querem algo parecido?
+Perfeito. Vamos começar por um e seguimos para os outros. Quem é o primeiro?
+Com prazer. Me conte o que cada um precisa, uma pessoa por vez.
+Compreendo. Todos usam grau ou só algumas pessoas?
+Boa ideia comprar juntos. Vamos anotando um por um, sem pressa.
+Certo, vamos montar tudo com ordem. Me diga a primeira pessoa e o que ela procura.
+Entendi. Prefere que eu organize um resumo de cada pedido?
+Vamos juntos. Quem vai receber o pedido, uma pessoa só?
+EJ
+quiero comprar lentes para toda la familia
+{robo}, es un pedido para cuatro personas
+voy a comprar para mí y para mis hijos
+quería hacer un pedido junto para todos
+compra en grupo, ¿es posible?
+{robo} somos tres queriendo comprar
+quiero juntar mi pedido con el de mi esposa
+¿puedo hacer todo en un solo pedido?
+varios lentes de una vez, ¿se puede?
+quería comprar para mi equipo
+{robo} comprar para varios, ¿cómo se organiza?
+quero comprar pra família toda
+mi hermano y yo queremos pedir juntos
+¿se puede pedir varios y recibir juntos?
+comprar más de uno, ¿cómo hago?
+ER
+Qué bien, organicemos con calma. ¿Cuántas personas serán en total?
+Claro, podemos ir uno por uno. ¿Quién elige primero?
+Entendido. ¿Cada persona tiene un estilo distinto o quieren algo parecido?
+Perfecto. Empecemos por uno y seguimos con los demás. ¿Quién es el primero?
+Con gusto. Cuénteme lo que necesita cada uno, una persona a la vez.
+Comprendo. ¿Todos usan graduación o solo algunas personas?
+Buena idea comprar juntos. Vamos anotando uno por uno, sin prisa.
+Bien, armemos todo con orden. Dígame la primera persona y qué busca.
+Entendido. ¿Prefiere que organice un resumen de cada pedido?
+Vamos juntos. ¿Quién va a recibir el pedido, una sola persona?
+@ muda-de-ideia-na-hora | o pedido (trocar, cancelar, reservar) | muda de ideia no meio do pedido | cambia de idea a mitad del pedido
+PJ
+espera, mudei de ideia
+{robo}, pera, quero outro modelo
+deixa, não quero mais esse
+ei, volta, escolhi errado
+na verdade quero outra coisa
+{robo} desconsidera o que eu disse
+ops, mudei de ideia agora
+peraí, não era esse
+cancela esse, quero ver outro
+voltei atrás, {robo}
+pensando melhor, prefiro diferente
+espera, he cambiado de idea
+{robo}, esquece o anterior
+esse não, o outro
+tô em dúvida, muda tudo
+PR
+Sem problema algum, o senhor pode mudar à vontade. O que prefere agora?
+Claro, esquecemos o anterior. Qual é a nova ideia?
+Tudo bem, acontece. Me diga o que o senhor quer no lugar.
+Perfeitamente. Vamos recomeçar, o que gostaria?
+Sem pressa. Me conte o que o senhor pensou agora.
+Combinado, deixo de lado o anterior. Qual é a sua escolha?
+Entendi. Qual é o modelo que o senhor quer agora?
+Fique tranquilo, mudar faz parte. Por onde seguimos?
+Anotado, ignoro o que disse. O que o senhor deseja?
+Claro, voltamos um passo. Diga com calma o que prefere.
+EJ
+espera, cambié de idea
+{robo}, espera, quiero otro modelo
+déjalo, ya no quiero este
+oye, vuelve, elegí mal
+en realidad quiero otra cosa
+{robo} desconsidera lo que dije
+ups, cambié de idea ahora
+espera, no era este
+cancela este, quiero ver otro
+volví atrás, {robo}
+pensándolo mejor, prefiero distinto
+espera, mudei de ideia
+{robo}, olvida lo anterior
+este no, el otro
+estoy en duda, cambia todo
+ER
+Sin problema alguno, puede cambiar con libertad. ¿Qué prefiere ahora?
+Claro, olvidemos lo anterior. ¿Cuál es la nueva idea?
+Está bien, pasa. Dígame qué quiere en su lugar.
+Perfectamente. Empecemos de nuevo, ¿qué le gustaría?
+Sin prisa. Cuénteme qué pensó ahora.
+De acuerdo, dejo de lado lo anterior. ¿Cuál es su elección?
+Entendido. ¿Cuál es el modelo que quiere ahora?
+Quede tranquilo, cambiar es parte del proceso. ¿Por dónde seguimos?
+Anotado, ignoro lo que dijo. ¿Qué desea?
+Claro, volvemos un paso. Diga con calma lo que prefiere.

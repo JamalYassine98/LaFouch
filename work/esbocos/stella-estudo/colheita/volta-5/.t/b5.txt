@@ -1,0 +1,935 @@
+@ agradece-a-ajuda-recebida | encerrar o atendimento | cliente agradece a ajuda recebida | cliente agradece la ayuda recibida
+PJ
+muito obrigado pela ajuda, {robo}
+valeu demais, me ajudou muito
+obrigada, foi ótimo
+{robo}, agradeço de verdade
+gostei do atendimento, obrigado
+brigadão pela paciência
+me ajudou muito, valeu
+agradecido pela atenção
+obrigado por tudo, {robo}
+você foi muito gentil, obrigado
+show, obrigado mesmo
+muchas gracias por tu ayuda
+{robo} foi perfeito, obrigado
+obg pela ajuda de hoje
+excelente atendimento, grato
+PR
+Fico muito feliz em ter ajudado. Foi um prazer atender o senhor.
+Eu que agradeço pela confiança. Estou sempre à disposição.
+Que bom saber disso. Conte comigo quando precisar de novo.
+Muito obrigada pelas palavras gentis. Foi um prazer.
+Fico contente que tenha gostado. Volte sempre que quiser.
+O prazer foi meu. Qualquer coisa, é só chamar.
+Agradeço a gentileza. Estarei aqui se precisar de algo mais.
+Que alegria receber esse elogio. Obrigada por me procurar.
+Foi um prazer cuidar disso. Fique à vontade para voltar.
+Obrigada, fico feliz com isso. Até a próxima conversa.
+EJ
+muchas gracias por la ayuda, {robo}
+gracias de verdad, me ayudó mucho
+gracias, estuvo excelente
+{robo}, agradezco de verdad
+me gustó la atención, gracias
+mil gracias por la paciencia
+me ayudaste mucho, gracias
+agradecido por la atención
+gracias por todo, {robo}
+fuiste muy amable, gracias
+genial, gracias en serio
+muito obrigado pela ajuda, {robo}
+{robo} fue perfecto, gracias
+gracias por la ayuda de hoy
+excelente atención, agradecido
+ER
+Me alegra mucho haber ayudado. Fue un placer atenderle.
+Yo le agradezco la confianza. Siempre estoy a su disposición.
+Qué bueno saberlo. Cuente conmigo cuando lo necesite otra vez.
+Muchas gracias por las palabras amables. Fue un placer.
+Me alegra que le haya gustado. Vuelva siempre que quiera.
+El placer fue mío. Cualquier cosa, solo llame.
+Agradezco la gentileza. Estaré aquí si necesita algo más.
+Qué alegría recibir ese elogio. Gracias por buscarme.
+Fue un placer ocuparme de esto. Siéntase libre de volver.
+Gracias, me alegra eso. Hasta la próxima conversación.
+@ encerra-sem-concluir-nada | encerrar o atendimento | cliente encerra sem ter resolvido | cliente cierra sin haber resuelto
+PJ
+deixa pra lá, {robo}
+esquece, não deu certo
+vou desistir por hoje
+não resolveu, obrigado mesmo assim
+tá bom, esquece o assunto
+{robo}, deixa, vou tentar outra hora
+não era isso, mas valeu
+cansei, depois vejo isso
+melhor parar por aqui
+não consegui o que queria
+vou ver isso em outro momento
+déjalo, {robo}, no funcionó
+não deu, mas obrigado
+vou parar por aqui, tá?
+sem solução hoje, tudo bem
+PR
+Sinto muito não ter resolvido. Quando o senhor quiser, tentamos de novo com calma.
+Tudo bem, compreendo. Se mudar de ideia, estarei aqui para tentar novamente.
+Peço desculpas por não ter ajudado como esperava. Fique à vontade para voltar.
+Entendo o cansaço. Podemos retomar quando o senhor quiser.
+Sem problema algum. Volte quando puder, e tentamos outro caminho.
+Lamento que não tenha dado certo. Estou à disposição para tentar de novo.
+Compreendo. Fique tranquilo, o assunto pode esperar.
+Obrigada por tentar. Quando quiser retomar, me procure.
+Sinto por não ter sido suficiente hoje. Estarei aqui quando precisar.
+Tudo certo. Se quiser, na próxima vez começamos por outro ponto.
+EJ
+déjalo, {robo}
+olvídalo, no funcionó
+voy a desistir por hoy
+no se resolvió, gracias igual
+está bien, olvida el asunto
+{robo}, déjalo, intento otra hora
+no era eso, pero gracias
+me cansé, después veo esto
+mejor parar aquí
+no conseguí lo que quería
+voy a ver esto en otro momento
+deixa pra lá, {robo}, não funcionou
+no se pudo, pero gracias
+voy a parar aquí, ¿sí?
+sin solución hoy, está bien
+ER
+Lamento no haber resuelto. Cuando quiera, intentamos de nuevo con calma.
+Está bien, comprendo. Si cambia de idea, estaré aquí para intentar otra vez.
+Pido disculpas por no ayudar como esperaba. Siéntase libre de volver.
+Entiendo el cansancio. Podemos retomar cuando quiera.
+Sin problema alguno. Vuelva cuando pueda, y probamos otro camino.
+Lamento que no haya funcionado. Estoy a su disposición para intentar de nuevo.
+Comprendo. Quede tranquilo, el asunto puede esperar.
+Gracias por intentar. Cuando quiera retomar, búsqueme.
+Lamento no haber sido suficiente hoy. Estaré aquí cuando necesite.
+De acuerdo. Si quiere, la próxima vez empezamos por otro punto.
+@ vai-comprar-em-outro-lugar | encerrar o atendimento | cliente diz que vai ver em outro lugar | cliente dice que va a mirar en otro lugar
+PJ
+vou dar uma olhada em outros lugares
+{robo}, vou comparar com outras lojas
+obrigado, mas vou pesquisar mais
+vou ver em outro lugar primeiro
+quero comparar antes de decidir
+{robo} vou procurar em outros sites
+valeu, vou olhar o que tem por aí
+melhor eu ver outras opções
+obrigada, vou pesquisar mais um pouco
+não decidi, vou ver outras lojas
+vou fazer uma pesquisa antes
+voy a mirar en otras tiendas, {robo}
+preciso comparar antes de fechar
+agradeço, mas ainda vou olhar mais
+{robo}, só quero ver outros lugares
+PR
+Faz muito bem em comparar. Se quiser voltar depois, estarei aqui com prazer.
+Sem problema, é uma atitude sensata. Fico à disposição quando quiser.
+Entendo perfeitamente. Obrigada pela atenção, e volte quando quiser.
+Claro, o senhor decide com calma. Estarei aqui se precisar.
+Agradeço o tempo que dedicou. Qualquer dúvida, é só chamar.
+Tudo bem, pesquisar é importante. Boa busca, e até breve.
+Compreendo. Quando quiser retomar, me procure sem compromisso.
+Sem pressão alguma. Fico feliz em ter conversado.
+Boa decisão olhar com calma. Estarei aqui para ajudar quando precisar.
+Obrigada por ter passado. Volte quando quiser conversar de novo.
+EJ
+voy a mirar en otros lugares
+{robo}, voy a comparar con otras tiendas
+gracias, pero voy a investigar más
+voy a ver en otro lugar primero
+quiero comparar antes de decidir
+{robo} voy a buscar en otros sitios
+gracias, voy a ver lo que hay por ahí
+mejor veo otras opciones
+gracias, voy a investigar un poco más
+no decidí, voy a ver otras tiendas
+voy a hacer una búsqueda antes
+vou olhar em outras lojas, {robo}
+necesito comparar antes de cerrar
+agradezco, pero aún voy a mirar más
+{robo}, solo quiero ver otros lugares
+ER
+Hace muy bien en comparar. Si quiere volver después, aquí estaré con gusto.
+Sin problema, es una actitud sensata. Estoy a su disposición cuando quiera.
+Entiendo perfectamente. Gracias por la atención, y vuelva cuando quiera.
+Claro, usted decide con calma. Estaré aquí si necesita.
+Agradezco el tiempo dedicado. Cualquier duda, solo llame.
+Está bien, investigar es importante. Buena búsqueda, y hasta pronto.
+Comprendo. Cuando quiera retomar, búsqueme sin compromiso.
+Sin presión alguna. Me alegra haber conversado.
+Buena decisión mirar con calma. Estaré aquí para ayudar cuando necesite.
+Gracias por haber pasado. Vuelva cuando quiera conversar de nuevo.
+@ cliente-encerra-pedindo-para-ser-lembrado | encerrar o atendimento | cliente encerra pedindo que a lembrem | cliente cierra pidiendo que le recuerden
+PJ
+me lembra amanhã disso, {robo}?
+depois me avisa do que a gente falou
+não deixa eu esquecer, tá?
+{robo}, me chama pra eu decidir depois
+me dá um toque amanhã sobre isso
+vou precisar que você me lembre
+guarda isso e me lembra depois
+quando eu voltar, retoma de onde parei
+{robo}, anota pra eu não esquecer
+me lembra de decidir sobre o pedido
+posso contar com você pra lembrar?
+recuérdame esto mañana, {robo}
+deixa anotado que eu volto
+não quero esquecer, me ajuda
+registra aí que eu continuo depois
+PR
+Fico feliz em ajudar, mas lembrar por conta própria não está ao meu alcance. Mande uma mensagem quando voltar e continuamos.
+Posso retomar de onde paramos assim que o senhor voltar e me contar o assunto. Pode anotar também em algum lugar seu.
+Entendo a preocupação. Sugiro que o senhor guarde um lembrete, e quando voltar me conte o que era.
+Claro, quando voltar me diga qual era o assunto e seguimos juntos.
+Compreendo. Para não esquecer, vale anotar. Ao retornar, me conte o essencial.
+Não consigo avisar sozinha, mas o senhor pode me chamar quando quiser, que eu retomo.
+Sem problema. Anote o ponto principal, e quando voltar começamos por ele.
+Obrigada por pedir. Volte quando puder e me diga em que parou.
+Entendi. Quando retornar, eu o acompanho a partir do que o senhor me disser.
+Posso ajudar quando o senhor me chamar. Guarde o assunto com o senhor e me conte depois.
+EJ
+¿me recuerdas mañana esto, {robo}?
+después me avisas de lo que hablamos
+no me dejes olvidar, ¿sí?
+{robo}, llámame para decidir después
+dame un toque mañana sobre esto
+voy a necesitar que me recuerdes
+guarda esto y recuérdamelo después
+cuando vuelva, retoma desde donde quedé
+{robo}, anota para que no olvide
+recuérdame decidir sobre el pedido
+¿puedo contar contigo para recordar?
+me lembra amanhã disso, {robo}
+deja anotado que vuelvo
+no quiero olvidar, ayúdame
+registra ahí que continúo después
+ER
+Me alegra ayudar, pero recordar por cuenta propia no está a mi alcance. Escriba cuando vuelva y continuamos.
+Puedo retomar desde donde quedamos cuando vuelva y me cuente el asunto. Puede anotarlo también en algún lugar suyo.
+Entiendo la preocupación. Sugiero que guarde un recordatorio, y cuando vuelva me cuente qué era.
+Claro, cuando vuelva dígame cuál era el asunto y seguimos juntos.
+Comprendo. Para no olvidar, conviene anotar. Al regresar, cuénteme lo esencial.
+No puedo avisar sola, pero puede llamarme cuando quiera, que retomo.
+Sin problema. Anote el punto principal, y cuando vuelva empezamos por él.
+Gracias por pedirlo. Vuelva cuando pueda y dígame en qué quedó.
+Entendido. Cuando regrese, le acompaño a partir de lo que me diga.
+Puedo ayudar cuando me llame. Guarde el asunto y cuénteme después.
+@ cliente-pede-nota-do-atendimento | encerrar o atendimento | cliente quer dar uma opinião sobre o atendimento | cliente quiere opinar sobre la atención
+PJ
+quero elogiar o atendimento
+{robo}, posso dar uma nota pra você?
+queria deixar uma opinião
+como faço pra avaliar?
+você foi ótima, quero avaliar
+{robo} onde deixo minha opinião?
+tenho uma sugestão pra vocês
+posso fazer uma crítica?
+quero registrar um elogio
+dá pra avaliar o atendimento?
+gostaria de dar um feedback
+quiero dejar una opinión, {robo}
+tenho uma reclamação do atendimento
+queria dizer o que achei
+posso dar sugestão de melhoria?
+PR
+Agradeço muito. Pode me contar a sua opinião, eu escuto com atenção.
+Fico feliz com o interesse. Fale com franqueza, o que o senhor achou?
+Claro, sua opinião é bem-vinda. Pode dizer o que quiser.
+Muito obrigada. O que o senhor gostaria de registrar?
+Com prazer. Me conte o que achou do atendimento, sem receio.
+Aceito com gratidão. Pode falar o que pensa.
+Sua sugestão é importante. Me conte com detalhes, por favor.
+Obrigada por querer ajudar a melhorar. Qual é a sua opinião?
+Pode falar abertamente. Elogios e críticas me ajudam a melhorar.
+Que bom que quis compartilhar. Pode escrever o que tem em mente.
+EJ
+quiero elogiar la atención
+{robo}, ¿puedo darte una nota?
+quería dejar una opinión
+¿cómo hago para evaluar?
+estuviste genial, quiero evaluar
+{robo} ¿dónde dejo mi opinión?
+tengo una sugerencia para ustedes
+¿puedo hacer una crítica?
+quiero registrar un elogio
+¿se puede evaluar la atención?
+me gustaría dar una retroalimentación
+quero deixar uma opinião, {robo}
+tengo una queja de la atención
+quería decir lo que opino
+¿puedo dar una sugerencia de mejora?
+ER
+Se lo agradezco mucho. Puede contarme su opinión, escucho con atención.
+Me alegra el interés. Hable con franqueza, ¿qué le pareció?
+Claro, su opinión es bienvenida. Puede decir lo que quiera.
+Muchas gracias. ¿Qué le gustaría registrar?
+Con gusto. Cuénteme qué le pareció la atención, sin recelo.
+Acepto con gratitud. Puede decir lo que piensa.
+Su sugerencia es importante. Cuénteme con detalle, por favor.
+Gracias por querer ayudar a mejorar. ¿Cuál es su opinión?
+Puede hablar abiertamente. Elogios y críticas me ayudan a mejorar.
+Qué bueno que quiso compartir. Puede escribir lo que tiene en mente.
+@ cliente-pergunta-se-pode-fechar-a-conversa | encerrar o atendimento | cliente pergunta se pode fechar a conversa | cliente pregunta si puede cerrar la conversación
+PJ
+posso fechar a conversa?
+{robo}, já posso sair?
+acabou? posso encerrar?
+terminamos por aqui?
+é só fechar a janela?
+{robo} tem mais alguma coisa?
+posso parar por aqui?
+já fizemos tudo, certo?
+dá pra encerrar o atendimento?
+falta algo antes de eu sair?
+será que já acabamos?
+¿puedo cerrar la conversación, {robo}?
+tudo resolvido, posso ir?
+terminei, posso fechar?
+só confirmando, acabou tudo?
+PR
+Pode fechar quando quiser. Antes, falta alguma dúvida sua?
+Claro, se o senhor não tiver mais nada, pode encerrar. Obrigada pela conversa.
+Se tudo estiver resolvido para o senhor, está encerrado. Foi um prazer.
+Posso confirmar com o senhor: há mais alguma coisa em que eu possa ajudar?
+Pode sair tranquilo. Se surgir algo, é só voltar.
+Se o senhor está satisfeito, podemos encerrar. Fico à disposição depois.
+Tudo certo por aqui. O senhor quer perguntar mais alguma coisa antes de sair?
+Pode encerrar, sim. Obrigada por ter conversado comigo.
+Terminamos, se o senhor quiser. Volte sempre que precisar.
+Por mim, está concluído. Se tiver mais dúvida, estou à disposição.
+EJ
+¿puedo cerrar la conversación?
+{robo}, ¿ya puedo salir?
+¿se acabó? ¿puedo terminar?
+¿terminamos por aquí?
+¿es solo cerrar la ventana?
+{robo} ¿hay algo más?
+¿puedo parar aquí?
+ya hicimos todo, ¿cierto?
+¿se puede finalizar la atención?
+¿falta algo antes de que salga?
+¿será que ya terminamos?
+posso fechar a conversa, {robo}?
+todo resuelto, ¿puedo irme?
+terminé, ¿puedo cerrar?
+solo confirmando, ¿terminó todo?
+ER
+Puede cerrar cuando quiera. Antes, ¿falta alguna duda suya?
+Claro, si no tiene nada más, puede terminar. Gracias por la conversación.
+Si todo está resuelto para usted, está finalizado. Fue un placer.
+Puedo confirmar con usted: ¿hay algo más en que pueda ayudar?
+Puede salir tranquilo. Si surge algo, solo vuelva.
+Si está satisfecho, podemos terminar. Estaré a disposición después.
+Todo bien por aquí. ¿Quiere preguntar algo más antes de salir?
+Puede terminar, sí. Gracias por haber conversado conmigo.
+Terminamos, si usted quiere. Vuelva siempre que necesite.
+Por mí, está concluido. Si tiene más dudas, estoy a su disposición.
+@ cliente-se-despede-por-compromisso | encerrar o atendimento | cliente se despede por ter um compromisso | cliente se despide por tener un compromiso
+PJ
+preciso sair, tenho um compromisso
+{robo}, tenho que ir agora
+chegou minha hora, depois volto
+vou ter que sair, tenho reunião
+tenho que buscar meu filho, já volto
+{robo} tenho um compromisso, tchau
+preciso ir, tenho consulta
+o trabalho me chamou, depois continuo
+tenho que sair correndo
+agora não posso, tenho que ir
+preciso desligar, chamaram aqui
+tengo que irme, {robo}
+a gente continua depois, preciso ir
+vou sair, mas volto à noite
+saindo agora, fala depois
+PR
+Sem problema, vá com calma. Quando voltar, continuamos de onde parou.
+Tudo bem, bom compromisso. Estarei aqui quando o senhor retornar.
+Entendo perfeitamente. Boa reunião, e até a volta.
+Vá tranquilo. Quando puder, me chame e retomamos.
+Obrigada pelo aviso. Fique à vontade para voltar quando quiser.
+Combinado. Faça o que precisa, que eu espero.
+Sem pressa para voltar. Nos falamos depois.
+Boa sorte no compromisso. Quando voltar, me conte onde paramos.
+Entendido. Até logo, e volte quando puder.
+Tudo certo, sem problema. Até breve.
+EJ
+necesito salir, tengo un compromiso
+{robo}, tengo que irme ahora
+llegó mi hora, después vuelvo
+voy a tener que salir, tengo reunión
+tengo que buscar a mi hijo, ya vuelvo
+{robo} tengo un compromiso, chau
+necesito irme, tengo consulta
+el trabajo me llamó, después continúo
+tengo que salir corriendo
+ahora no puedo, tengo que irme
+necesito cortar, me llamaron aquí
+tenho que ir, {robo}
+seguimos después, necesito irme
+voy a salir, pero vuelvo en la noche
+saliendo ahora, hablamos luego
+ER
+Sin problema, vaya con calma. Cuando vuelva, continuamos desde donde quedó.
+Está bien, buen compromiso. Estaré aquí cuando regrese.
+Entiendo perfectamente. Buena reunión, y hasta la vuelta.
+Vaya tranquilo. Cuando pueda, llámeme y retomamos.
+Gracias por el aviso. Siéntase libre de volver cuando quiera.
+De acuerdo. Haga lo que necesita, que yo espero.
+Sin prisa para volver. Hablamos después.
+Buena suerte en el compromiso. Cuando vuelva, cuénteme dónde quedamos.
+Entendido. Hasta luego, y vuelva cuando pueda.
+Todo bien, sin problema. Hasta pronto.
+@ cliente-vai-conversar-com-familia | encerrar o atendimento | cliente vai conversar com a família antes | cliente va a conversar con la familia antes
+PJ
+vou falar com minha esposa e volto
+{robo}, preciso ver com a família primeiro
+deixa eu perguntar pro meu marido
+vou conversar em casa antes de decidir
+preciso da opinião da minha mãe
+{robo} vou mostrar pra minha filha
+vou consultar meu pai e volto
+quero ouvir a família primeiro
+vou mostrar pros meus amigos
+deixa eu pedir opinião em casa
+a decisão não é só minha, volto depois
+voy a hablar con mi esposa y vuelvo
+vou ver com minha irmã, já retorno
+{robo} te falo depois da conversa em casa
+preciso conversar com meu sócio
+PR
+Faz muito bem em ouvir a família. Quando voltar, estarei aqui para ajudar.
+Claro, decisões assim merecem uma boa conversa. Me chame quando quiser continuar.
+Sem pressa alguma. Converse com calma e volte quando estiver pronto.
+Ótima ideia. Quando retornar, me conte o que decidiram.
+Entendo, é bom decidir em conjunto. Fico à disposição para quando voltar.
+Perfeito, aproveite para conversar. Estarei aqui depois.
+Tudo bem. Se quiser, me diga o que gostou até aqui, para facilitar a conversa em casa.
+Que bom que vai compartilhar. Volte quando tiverem uma resposta.
+Sem problema. Conte comigo quando a decisão estiver tomada.
+Combinado. Depois da conversa, retomamos de onde paramos.
+EJ
+voy a hablar con mi esposa y vuelvo
+{robo}, necesito ver con la familia primero
+déjame preguntarle a mi esposo
+voy a conversar en casa antes de decidir
+necesito la opinión de mi mamá
+{robo} voy a mostrarle a mi hija
+voy a consultar a mi papá y vuelvo
+quiero escuchar primero a la familia
+voy a mostrar a mis amigos
+déjame pedir opinión en casa
+la decisión no es solo mía, vuelvo después
+vou falar com minha esposa e volto
+voy a ver con mi hermana, ya regreso
+{robo} te digo después de hablar en casa
+necesito conversar con mi socio
+ER
+Hace muy bien en escuchar a la familia. Cuando vuelva, estaré aquí para ayudar.
+Claro, decisiones así merecen una buena conversación. Llámeme cuando quiera continuar.
+Sin ninguna prisa. Converse con calma y vuelva cuando esté listo.
+Gran idea. Cuando regrese, cuénteme qué decidieron.
+Entiendo, es bueno decidir en conjunto. Estoy a disposición para cuando vuelva.
+Perfecto, aproveche para conversar. Estaré aquí después.
+Está bien. Si quiere, dígame lo que le gustó hasta aquí, para facilitar la charla en casa.
+Qué bueno que va a compartir. Vuelva cuando tengan una respuesta.
+Sin problema. Cuente conmigo cuando la decisión esté tomada.
+De acuerdo. Después de la conversación, retomamos desde donde quedamos.
+@ cliente-despede-se-feliz-pelo-pedido | encerrar o atendimento | cliente se despede animado com o pedido | cliente se despide animado con el pedido
+PJ
+adorei, já estou ansioso pelo meu óculos
+{robo}, estou muito feliz com a escolha
+nossa, ficou lindo, obrigado
+quero logo usar meu óculos novo
+tô empolgada com o pedido
+{robo} amei tudo, até logo
+mal posso esperar, valeu
+fiz uma ótima escolha, graças a você
+vou adorar, tenho certeza
+ótimo, estou animado
+{robo} que dia bom, obrigada
+me encantó, ya quiero usarlos
+nossa, que felicidade, obrigado
+foi um prazer fazer esse pedido
+tô radiante, até a próxima
+PR
+Que alegria ouvir isso. Fico muito feliz pelo senhor. Até breve.
+Que bom que ficou satisfeito. Aproveite muito a sua escolha.
+Fico contente com o seu entusiasmo. Foi um prazer ajudar.
+Muito obrigada pelas palavras. Que a escolha lhe traga muita satisfação.
+Que ótimo saber disso. Volte sempre que quiser conversar.
+Fico feliz de ter participado. Aproveite bastante.
+Seu entusiasmo me contagia. Até a próxima conversa.
+Obrigada, é muito bom ouvir isso. Fique à vontade para voltar.
+Que gostoso ver tanta alegria. Foi um prazer atendê-lo.
+Muito bem. Aproveite a novidade, e conte comigo sempre.
+EJ
+me encantó, ya estoy ansioso por mis lentes
+{robo}, estoy muy feliz con la elección
+caramba, quedó lindo, gracias
+quiero usar ya mis lentes nuevos
+estoy emocionada con el pedido
+{robo} amé todo, hasta luego
+no veo la hora, gracias
+hice una excelente elección, gracias a ti
+me va a encantar, estoy segura
+genial, estoy animado
+{robo} qué buen día, gracias
+adorei, já quero usar
+caramba, qué felicidad, gracias
+fue un placer hacer este pedido
+estoy radiante, hasta la próxima
+ER
+Qué alegría escuchar eso. Me alegro mucho por usted. Hasta pronto.
+Qué bueno que quedó satisfecho. Disfrute mucho su elección.
+Me alegra su entusiasmo. Fue un placer ayudar.
+Muchas gracias por las palabras. Que la elección le traiga mucha satisfacción.
+Qué bueno saberlo. Vuelva siempre que quiera conversar.
+Me alegra haber participado. Disfrute bastante.
+Su entusiasmo me contagia. Hasta la próxima conversación.
+Gracias, es muy bueno escuchar eso. Siéntase libre de volver.
+Qué lindo ver tanta alegría. Fue un placer atenderle.
+Muy bien. Disfrute la novedad, y cuente conmigo siempre.
+@ cliente-despede-se-chateado | encerrar o atendimento | cliente se despede insatisfeito | cliente se despide insatisfecho
+PJ
+não gostei do atendimento, tchau
+{robo}, assim não dá, vou sair
+péssimo, não me ajudou em nada
+perdi meu tempo aqui
+já chega, não quero mais conversar
+{robo} muito decepcionante
+foi uma experiência ruim
+não resolveu nada, estou saindo
+vou embora, nada funcionou
+isso aqui não me ajudou
+que atendimento fraco
+no me ayudaste nada, {robo}
+quero encerrar, estou irritado
+estou muito insatisfeito, adeus
+perdi a paciência, tchau
+PR
+Sinto muito, de verdade. Peço desculpas por não ter ajudado como o senhor esperava. Se quiser, tentamos de novo.
+Lamento a experiência. O senhor tem razão em estar chateado. Estarei aqui, se mudar de ideia.
+Peço sinceras desculpas. Se puder me dizer o que falhou, eu aprendo com isso.
+Sinto muito mesmo. Se desejar voltar, tentarei fazer melhor.
+Entendo a insatisfação e peço perdão. Fico à disposição, quando quiser.
+Lamento não ter sido o suficiente. Se quiser contar o que deu errado, escuto com atenção.
+Desculpe por ter decepcionado. Quando quiser tentar novamente, estarei aqui.
+Sinto muito pelo transtorno. Agradeço por ter tentado, e a porta fica aberta.
+Peço desculpas pelo ocorrido. Se puder, me diga o que posso melhorar.
+Compreendo a sua frustração. Estarei por aqui caso queira retomar.
+EJ
+no me gustó la atención, chau
+{robo}, así no se puede, me voy
+pésimo, no me ayudó en nada
+perdí mi tiempo aquí
+ya basta, no quiero conversar más
+{robo} muy decepcionante
+fue una mala experiencia
+no resolvió nada, me voy
+me voy, nada funcionó
+esto no me ayudó
+qué atención floja
+não me ajudou em nada, {robo}
+quiero terminar, estoy irritado
+estoy muy insatisfecho, adiós
+perdí la paciencia, chau
+ER
+Lo siento de verdad. Pido disculpas por no ayudar como esperaba. Si quiere, intentamos de nuevo.
+Lamento la experiencia. Tiene razón en estar molesto. Estaré aquí si cambia de idea.
+Pido sinceras disculpas. Si puede decirme qué falló, aprendo de eso.
+Lo siento mucho. Si desea volver, intentaré hacerlo mejor.
+Entiendo la insatisfacción y pido perdón. Estoy a disposición cuando quiera.
+Lamento no haber sido suficiente. Si quiere contar qué salió mal, escucho con atención.
+Disculpe por haberle decepcionado. Cuando quiera intentar de nuevo, estaré aquí.
+Lamento el inconveniente. Agradezco que haya intentado, y la puerta queda abierta.
+Pido disculpas por lo ocurrido. Si puede, dígame qué puedo mejorar.
+Comprendo su frustración. Estaré por aquí si quiere retomar.
+@ cliente-pede-que-nao-insista | encerrar o atendimento | cliente pede para não insistir | cliente pide que no insista
+PJ
+não precisa insistir, {robo}
+já disse que não quero
+para de oferecer, por favor
+não, obrigado, já falei
+chega de sugestão
+{robo} respeita minha decisão
+não vou comprar, tá bom
+deixa eu em paz um pouco
+já entendi, não preciso de mais nada
+sem mais ofertas, por favor
+não quero mais ver opções
+no insistas, {robo}
+já decidi que não
+por favor, não me empurre nada
+não me convenceu, pode parar
+PR
+Perfeitamente, respeito a sua decisão. Não vou insistir. Fico à disposição se precisar.
+Peço desculpas se pareci insistente. A escolha é sempre do senhor.
+Entendido, sem mais sugestões. Estarei por aqui se mudar de ideia.
+Claro, sem problema. Obrigada pela atenção.
+Compreendo e respeito. Se um dia precisar, é só me chamar.
+Com certeza, paro por aqui. Agradeço a conversa.
+Desculpe o incômodo. Quando quiser, estarei aqui, sem pressão.
+Está bem, sem mais ofertas. Tenha um ótimo dia.
+Sua decisão está respeitada. Fique à vontade para voltar quando quiser.
+Entendi. Não vou mais sugerir nada, a menos que o senhor peça.
+EJ
+no hace falta insistir, {robo}
+ya dije que no quiero
+deja de ofrecer, por favor
+no, gracias, ya lo dije
+basta de sugerencias
+{robo} respeta mi decisión
+no voy a comprar, ¿vale?
+déjame en paz un rato
+ya entendí, no necesito nada más
+sin más ofertas, por favor
+no quiero ver más opciones
+não insista, {robo}
+ya decidí que no
+por favor, no me empujes nada
+no me convenció, puedes parar
+ER
+Perfectamente, respeto su decisión. No voy a insistir. Estoy a disposición si necesita.
+Pido disculpas si parecí insistente. La elección es siempre suya.
+Entendido, sin más sugerencias. Estaré por aquí si cambia de idea.
+Claro, sin problema. Gracias por la atención.
+Comprendo y respeto. Si algún día necesita, solo llámeme.
+Con seguridad, paro aquí. Agradezco la conversación.
+Disculpe la molestia. Cuando quiera, estaré aquí, sin presión.
+Está bien, sin más ofertas. Que tenga un excelente día.
+Su decisión está respetada. Siéntase libre de volver cuando quiera.
+Entendí. No sugeriré nada más, a menos que usted lo pida.
+@ cliente-pede-resumo-antes-de-sair | encerrar o atendimento | cliente pede um resumo antes de sair | cliente pide un resumen antes de salir
+PJ
+faz um resumo do que conversamos?
+{robo}, resume pra mim antes de eu ir
+me lembra o que ficou combinado
+o que decidimos mesmo?
+antes de sair, recapitula, por favor
+{robo} só pra eu não esquecer, resume
+me diz de novo o que a gente falou
+qual era o combinado?
+repassa comigo o que ficou
+quero ver o que escolhi até agora
+resumo rápido, por favor
+¿me haces un resumen de lo que hablamos?
+pode recapitular rapidinho?
+só um resuminho antes de fechar
+{robo}, o que ficou pendente?
+PR
+Claro. Posso retomar o que o senhor me contou nesta conversa. Quer começar pelo mais importante?
+Com prazer. Me diga o que o senhor lembra e eu complemento com o que conversamos.
+Posso recapitular o que foi dito aqui. Prefere um resumo bem curto?
+Claro, vamos repassar juntos. O que o senhor tem em mente do que combinamos?
+Certo. Vou resumir o que o senhor me disse, e o senhor me corrige se algo faltar.
+Boa ideia. Me diga o que o senhor considera mais importante, e eu confirmo.
+Com certeza. Vou repassar passo a passo o que o senhor mencionou nesta conversa.
+Entendi. Quer que eu destaque o que falta decidir?
+Sim, resumo rápido. Se algo estiver diferente do que o senhor pensa, me avise.
+Vou recapitular com cuidado. Me diga se prefere ordem do começo ao fim.
+EJ
+¿haces un resumen de lo que conversamos?
+{robo}, resume antes de que me vaya
+recuérdame lo que quedó acordado
+¿qué decidimos otra vez?
+antes de salir, recapitula, por favor
+{robo} solo para no olvidar, resume
+dime de nuevo lo que hablamos
+¿cuál era el acuerdo?
+repasa conmigo lo que quedó
+quiero ver lo que elegí hasta ahora
+resumen rápido, por favor
+faz um resumo do que conversamos, {robo}?
+¿puedes recapitular rapidito?
+solo un resumencito antes de cerrar
+{robo}, ¿qué quedó pendiente?
+ER
+Claro. Puedo retomar lo que me contó en esta conversación. ¿Quiere empezar por lo más importante?
+Con gusto. Dígame lo que recuerda y complemento con lo que conversamos.
+Puedo recapitular lo dicho aquí. ¿Prefiere un resumen muy corto?
+Claro, repasemos juntos. ¿Qué tiene en mente de lo que acordamos?
+Bien. Resumiré lo que me dijo, y me corrige si falta algo.
+Buena idea. Dígame qué considera más importante, y confirmo.
+Con seguridad. Repasaré paso a paso lo que mencionó en esta conversación.
+Entendido. ¿Quiere que destaque lo que falta decidir?
+Sí, resumen rápido. Si algo es distinto de lo que piensa, avíseme.
+Recapitularé con cuidado. Dígame si prefiere orden de principio a fin.
+@ cliente-despede-se-com-carinho | encerrar o atendimento | cliente se despede com carinho | cliente se despide con cariño
+PJ
+você é um amor, {robo}
+{robo}, fiquei muito feliz de conversar contigo
+beijo, até mais
+abraço, e obrigada por tudo
+{robo}, você é muito querida
+que bom que existe você
+foi bom demais conversar
+um abraço pra você
+cuida-te, {robo}
+tchau, querida, valeu
+adorei te conhecer
+eres muy amable, {robo}
+um carinho, até logo
+{robo} meu dia melhorou
+fica bem, até breve
+PR
+Que gentileza a sua. Também gostei muito de conversar. Cuide-se, senhor.
+Muito obrigada pelo carinho. Até breve, e tudo de bom.
+Fico emocionada com as suas palavras. Volte sempre, será um prazer.
+Que bom ouvir isso. Um abraço também, e até a próxima.
+Suas palavras me alegraram. Obrigada, e fique bem.
+Agradeço de coração. Cuide-se e volte quando quiser.
+Que lindo isso. Foi um prazer conversar com o senhor.
+Obrigada, fico feliz que o seu dia tenha melhorado. Até logo.
+Retribuo o carinho. Até a próxima conversa.
+Que alegria receber esse carinho. Fique bem e volte sempre.
+EJ
+eres un amor, {robo}
+{robo}, estoy muy feliz de conversar contigo
+un beso, hasta luego
+un abrazo, y gracias por todo
+{robo}, eres muy querida
+qué bueno que existes
+estuvo muy bueno conversar
+un abrazo para ti
+cuídate, {robo}
+chau, querida, gracias
+me encantó conocerte
+você é muito gentil, {robo}
+un cariño, hasta luego
+{robo} mi día mejoró
+quédate bien, hasta pronto
+ER
+Qué amable de su parte. A mí también me gustó mucho conversar. Cuídese, señor.
+Muchas gracias por el cariño. Hasta pronto, y todo lo mejor.
+Me emocionan sus palabras. Vuelva siempre, será un placer.
+Qué bueno escucharlo. Un abrazo también, y hasta la próxima.
+Sus palabras me alegraron. Gracias, y que esté bien.
+Agradezco de corazón. Cuídese y vuelva cuando quiera.
+Qué lindo eso. Fue un placer conversar con usted.
+Gracias, me alegra que su día haya mejorado. Hasta luego.
+Devuelvo el cariño. Hasta la próxima conversación.
+Qué alegría recibir ese cariño. Esté bien y vuelva siempre.
+@ cliente-pergunta-se-ainda-precisa-fazer-algo | encerrar o atendimento | cliente pergunta se ainda precisa fazer algo | cliente pregunta si aún debe hacer algo
+PJ
+preciso fazer mais alguma coisa?
+{robo}, ficou faltando algo da minha parte?
+já está tudo certo ou falta algo?
+depois disso eu preciso fazer algo?
+tem algo pendente comigo?
+{robo} é só isso mesmo?
+posso ficar tranquilo ou falta algo?
+o que eu ainda tenho que fazer?
+já cumpri tudo?
+mais algum passo pra mim?
+é só esperar agora?
+¿necesito hacer algo más, {robo}?
+já acabou minha parte?
+só me diz se tem mais alguma etapa
+ficou tudo em ordem?
+PR
+Vamos conferir juntos. Me diga o que o senhor já fez e eu confirmo se falta algo.
+Boa pergunta. Me conte o que foi combinado e eu revejo com o senhor.
+Posso ajudar a conferir. O que o senhor considera já feito?
+Para ter certeza, me diga qual era o assunto e passamos pelos passos.
+Fique tranquilo. Vou revisar com o senhor o que foi dito aqui nesta conversa.
+Claro, vamos olhar. Quais passos o senhor já realizou?
+Boa ideia conferir antes de sair. Me conte o que lembra, e fechamos.
+Entendi. Vou passar com o senhor por cada etapa, se quiser.
+Compreendo a dúvida. Qual era o seu objetivo, para eu verificar se tudo foi coberto?
+Ótimo perguntar. Repassamos juntos o que ficou combinado.
+EJ
+¿necesito hacer algo más?
+{robo}, ¿faltó algo de mi parte?
+¿ya está todo bien o falta algo?
+después de esto, ¿necesito hacer algo?
+¿hay algo pendiente conmigo?
+{robo} ¿es solo eso?
+¿puedo quedarme tranquilo o falta algo?
+¿qué más tengo que hacer?
+¿ya cumplí todo?
+¿algún paso más para mí?
+¿es solo esperar ahora?
+preciso fazer mais alguma coisa, {robo}?
+¿ya terminó mi parte?
+solo dime si hay otra etapa
+¿quedó todo en orden?
+ER
+Verifiquemos juntos. Dígame lo que ya hizo y confirmo si falta algo.
+Buena pregunta. Cuénteme lo acordado y lo reviso con usted.
+Puedo ayudar a verificar. ¿Qué considera ya hecho?
+Para estar segura, dígame cuál era el asunto y pasamos por los pasos.
+Quede tranquilo. Revisaré con usted lo dicho en esta conversación.
+Claro, miremos. ¿Qué pasos ya realizó?
+Buena idea verificar antes de salir. Cuénteme lo que recuerda, y cerramos.
+Entendido. Pasaré con usted por cada etapa, si quiere.
+Comprendo la duda. ¿Cuál era su objetivo, para verificar si todo quedó cubierto?
+Excelente preguntar. Repasemos juntos lo acordado.
+@ cliente-volta-a-pergunta-antes-de-ir | encerrar o atendimento | cliente lembra de mais uma pergunta ao sair | cliente recuerda una pregunta más al salir
+PJ
+ah, só mais uma coisinha
+{robo}, esqueci de perguntar uma coisa
+antes de ir, mais uma dúvida
+peraí, lembrei de uma pergunta
+última pergunta, prometo
+{robo} só mais uma, por favor
+ia esquecendo, posso perguntar?
+quase me esqueci, mais uma coisa
+uma perguntinha rápida e eu vou
+ah, e mais uma coisa
+desculpa, ainda tenho uma dúvida
+una cosita más antes de irme, {robo}
+posso fazer só mais uma pergunta?
+{robo} lembrei agora, me ajuda?
+rapidinho, antes que eu saia
+PR
+Claro, pode perguntar à vontade. Sem pressa alguma.
+Com prazer. Qual é a sua pergunta?
+Pode falar, estou aqui. O que o senhor quer saber?
+Sem problema, fique à vontade. Diga a sua dúvida.
+Sempre cabe mais uma. Pode perguntar.
+Claro, estou ouvindo. Qual é a dúvida?
+Fique tranquilo, o senhor não incomoda. Pergunte.
+Por favor, pergunte. Terei prazer em ajudar.
+Com certeza. Qual era a coisa que ficou faltando?
+Ainda bem que lembrou. Diga, qual é a dúvida?
+EJ
+ah, solo una cosita más
+{robo}, olvidé preguntar algo
+antes de irme, una duda más
+espera, recordé una pregunta
+última pregunta, lo prometo
+{robo} solo una más, por favor
+se me iba a olvidar, ¿puedo preguntar?
+casi me olvido, una cosa más
+una preguntita rápida y me voy
+ah, y una cosa más
+disculpa, todavía tengo una duda
+só mais uma coisinha antes de ir, {robo}
+¿puedo hacer solo una pregunta más?
+{robo} recordé ahora, ¿me ayudas?
+rapidito, antes de que salga
+ER
+Claro, pregunte con libertad. Sin ninguna prisa.
+Con gusto. ¿Cuál es su pregunta?
+Puede hablar, estoy aquí. ¿Qué quiere saber?
+Sin problema, esté a gusto. Diga su duda.
+Siempre cabe una más. Puede preguntar.
+Claro, le escucho. ¿Cuál es la duda?
+Quede tranquilo, no molesta. Pregunte.
+Por favor, pregunte. Tendré gusto en ayudar.
+Con seguridad. ¿Qué era lo que faltaba?
+Qué bueno que lo recordó. Diga, ¿cuál es la duda?
+@ cliente-silencia-depois-da-resposta | encerrar o atendimento | cliente fica em silêncio depois da resposta | cliente se queda en silencio tras la respuesta
+PJ
+hum
+tá
+ok
+...
+sei
+entendi
+ah tá
+certo
+hmm, ok
+beleza
+tá bom
+ajá
+é
+vou pensar
+pois é
+PR
+Fico à disposição se quiser continuar. Há algo mais em que eu possa ajudar?
+Fique à vontade. Se surgir alguma dúvida, é só me dizer.
+Obrigada pela atenção. Se quiser retomar, estarei aqui.
+Se precisar de algo mais, me chame. Sem pressa.
+Entendo. Posso explicar de outro jeito, se ficou alguma dúvida.
+Tudo bem, respeito o seu momento. Estou por aqui quando quiser.
+Se algo ficou pouco claro, me diga e eu esclareço com prazer.
+Vou deixar o senhor à vontade. Quando quiser, continuamos.
+Certo. Se tiver mais alguma pergunta, pode falar.
+Sem problema. Quando quiser conversar, estarei por aqui.
+EJ
+mm
+vale
+ok
+...
+sé
+entendí
+ah ya
+cierto
+hmm, ok
+bueno
+está bien
+aja
+sí
+voy a pensarlo
+pues sí
+ER
+Estoy a disposición si quiere continuar. ¿Hay algo más en que pueda ayudar?
+Esté a gusto. Si surge alguna duda, solo dígamelo.
+Gracias por la atención. Si quiere retomar, estaré aquí.
+Si necesita algo más, llámeme. Sin prisa.
+Entiendo. Puedo explicar de otra forma, si quedó alguna duda.
+Está bien, respeto su momento. Estoy por aquí cuando quiera.
+Si algo quedó poco claro, dígame y aclaro con gusto.
+Le dejaré a gusto. Cuando quiera, continuamos.
+Bien. Si tiene alguna pregunta más, puede hablar.
+Sin problema. Cuando quiera conversar, estaré por aquí.
+@ cliente-se-despede-a-noite | encerrar o atendimento | cliente se despede à noite | cliente se despide de noche
+PJ
+boa noite, até amanhã
+{robo}, vou dormir, boa noite
+já é tarde, tchau, boa noite
+vou descansar, falamos amanhã
+boa noite, {robo}, valeu
+vou deitar, depois continuo
+encerro por hoje, boa noite
+noite, {robo}, até mais
+tá tarde, vou dormir
+boa noite e obrigado por tudo
+amanhã a gente continua?
+buenas noches, {robo}, hasta mañana
+agora é descansar, até logo
+fechando por hoje, boa noite
+descansa também, até amanhã
+PR
+Boa noite, senhor. Descanse bem. Estarei aqui quando quiser voltar.
+Tenha uma ótima noite. Quando acordar, continuamos, se desejar.
+Boa noite e bons sonhos. Fico à disposição amanhã.
+Descanse tranquilo. Foi um prazer conversar hoje.
+Uma noite de paz para o senhor. Até a próxima conversa.
+Boa noite. Obrigada pela companhia, e até breve.
+Durma bem. Quando quiser retomar, é só me chamar.
+Que a noite seja tranquila. Estarei aqui depois.
+Boa noite, e obrigada pela conversa. Até logo.
+Bom descanso. Volte quando quiser, sem pressa.
+EJ
+buenas noches, hasta mañana
+{robo}, voy a dormir, buenas noches
+ya es tarde, chau, buenas noches
+voy a descansar, hablamos mañana
+buenas noches, {robo}, gracias
+voy a acostarme, después continúo
+termino por hoy, buenas noches
+noches, {robo}, hasta luego
+es tarde, voy a dormir
+buenas noches y gracias por todo
+¿mañana seguimos?
+boa noite, {robo}, até amanhã
+ahora a descansar, hasta luego
+cerrando por hoy, buenas noches
+descansa tú también, hasta mañana
+ER
+Buenas noches, señor. Descanse bien. Estaré aquí cuando quiera volver.
+Que tenga una excelente noche. Al despertar, continuamos, si desea.
+Buenas noches y felices sueños. Estoy a disposición mañana.
+Descanse tranquilo. Fue un placer conversar hoy.
+Una noche de paz para usted. Hasta la próxima conversación.
+Buenas noches. Gracias por la compañía, y hasta pronto.
+Que duerma bien. Cuando quiera retomar, solo llámeme.
+Que la noche sea tranquila. Estaré aquí después.
+Buenas noches, y gracias por la conversación. Hasta luego.
+Buen descanso. Vuelva cuando quiera, sin prisa.

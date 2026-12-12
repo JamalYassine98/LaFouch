@@ -1,0 +1,1210 @@
+@ procura-oculos-para-esporte | o que o cliente procura | procura óculos para esporte | busca lentes para deporte
+PJ
+{robo}, quero um óculos pra praticar esporte
+preciso de um que não caia quando corro
+procuro óculos pra academia
+oi, tem algo pra quem joga bola?
+quero um óculos firme pra pedalar
+{robo} sou corredor, o que indica?
+algo que aguente movimento, por favor
+óculos pra caminhada de manhã
+preciso de um modelo pra esporte
+tô procurando algo pra treino
+me ajuda a achar um pra jogar vôlei?
+busco unos lentes para hacer deporte
+que não escorregue no suor, tem?
+{robo} é pra atividade física
+quero um óculos que acompanhe meu ritmo
+PR
+Boa escolha pensar nisso. Me conte qual esporte pratica, para eu entender o que precisa.
+Vamos achar algo firme para o movimento. Qual atividade o senhor faz?
+Para esporte, o encaixe importa bastante. Pratica em ambiente aberto ou fechado?
+Certo, entendi a ideia. Quanto tempo costuma treinar por vez?
+Posso ajudar a escolher. Me diga se prefere algo bem seguro no rosto.
+Perfeito. Quer algo discreto ou que chame a atenção durante o treino?
+Entendi. O senhor usa grau, ou é só proteção?
+Vamos com calma. Qual é o esporte e com que frequência pratica?
+Ótimo, vou ajudar com isso. Prefere um estilo mais esportivo ou mais neutro?
+Entendi o objetivo. Me conte o que mais incomoda nos óculos que já usou.
+EJ
+{robo}, quiero unos lentes para hacer deporte
+necesito uno que no se caiga cuando corro
+busco lentes para el gimnasio
+hola, ¿hay algo para quien juega fútbol?
+quiero unos lentes firmes para pedalear
+{robo} soy corredor, ¿qué me recomiendas?
+algo que aguante el movimiento, por favor
+lentes para la caminata de la mañana
+necesito un modelo para deporte
+estoy buscando algo para entrenar
+¿me ayudas a encontrar uno para jugar vóley?
+procuro óculos pra esporte
+que no resbale con el sudor, ¿hay?
+{robo} es para actividad física
+quiero unos lentes que acompañen mi ritmo
+ER
+Buena idea pensar en eso. Cuénteme qué deporte practica, para entender lo que necesita.
+Busquemos algo firme para el movimiento. ¿Qué actividad hace?
+Para deporte, el ajuste importa bastante. ¿Practica al aire libre o en lugar cerrado?
+Bien, entendí la idea. ¿Cuánto tiempo suele entrenar cada vez?
+Puedo ayudar a elegir. Dígame si prefiere algo muy seguro en el rostro.
+Perfecto. ¿Quiere algo discreto o que llame la atención al entrenar?
+Entendido. ¿Usa graduación, o es solo protección?
+Vamos con calma. ¿Cuál es el deporte y con qué frecuencia lo practica?
+Genial, le ayudaré con eso. ¿Prefiere un estilo más deportivo o más neutro?
+Entendí el objetivo. Cuénteme qué le molesta de los lentes que ya usó.
+@ procura-presente-para-alguem | o que o cliente procura | procura presente para alguém | busca un regalo para alguien
+PJ
+quero dar um óculos de presente
+{robo}, preciso de uma ideia de presente
+é pra presentear minha mãe
+vou dar de presente, me ajuda a escolher?
+quero surpreender meu marido
+procuro um presente pra minha namorada
+{robo} é presente, não sei o que escolher
+algo bonito pra dar a um amigo
+preciso de um presente de aniversário
+quero presentear meu pai
+me ajuda com uma ideia de presente?
+busco un regalo para mi hermana
+vou dar de presente, como faço?
+é pra uma pessoa especial
+{robo}, presente pra minha avó, o que sugere?
+PR
+Que gesto bonito. Me conte para quem é, e como é essa pessoa, que vou ajudando.
+Presentear é um prazer. A pessoa já usa óculos ou seria o primeiro par?
+Vamos acertar na escolha. Como é o estilo dela, mais clássico ou mais moderno?
+Muito bem. Qual é a ocasião do presente?
+Ótimo, vou ajudar. Sabe se ela prefere algo discreto ou marcante?
+Que carinho. Me diga o que a pessoa gosta e eu oriento a escolha.
+Entendi. Ela costuma usar óculos todos os dias?
+Lindo gesto. O senhor sabe se ela tem alguma cor preferida?
+Certo, vamos pensar juntos. Como o senhor descreveria o jeito dela?
+Perfeito, vamos com calma. Me conte um pouco sobre a pessoa para acertar.
+EJ
+quiero regalar unos lentes
+{robo}, necesito una idea de regalo
+es para regalarle a mi mamá
+voy a regalar, ¿me ayudas a elegir?
+quiero sorprender a mi esposo
+busco un regalo para mi novia
+{robo} es regalo, no sé qué elegir
+algo lindo para dar a un amigo
+necesito un regalo de cumpleaños
+quiero regalarle a mi papá
+¿me ayudas con una idea de regalo?
+procuro um presente pra minha irmã
+voy a dar de regalo, ¿cómo hago?
+es para una persona especial
+{robo}, regalo para mi abuela, ¿qué sugieres?
+ER
+Qué lindo gesto. Cuénteme para quién es y cómo es esa persona, y voy ayudando.
+Regalar es un placer. ¿La persona ya usa lentes o sería el primer par?
+Acertemos en la elección. ¿Cómo es su estilo, más clásico o más moderno?
+Muy bien. ¿Cuál es la ocasión del regalo?
+Genial, le ayudaré. ¿Sabe si prefiere algo discreto o llamativo?
+Qué cariño. Dígame lo que le gusta a la persona y le oriento en la elección.
+Entendido. ¿Suele usar lentes todos los días?
+Hermoso gesto. ¿Sabe si tiene algún color preferido?
+Bien, pensemos juntos. ¿Cómo describiría su forma de ser?
+Perfecto, vamos con calma. Cuénteme un poco de la persona para acertar.
+@ procura-oculos-escuros-para-o-verao | o que o cliente procura | procura óculos de sol | busca lentes de sol
+PJ
+quero um óculos de sol
+{robo}, procuro óculos escuros
+o sol me incomoda muito, preciso de um escuro
+algo pra usar na praia
+óculos de sol, o que você sugere?
+preciso de proteção pro sol
+{robo} quero um modelo escuro e elegante
+procuro um pra dirigir de dia
+tem óculos de sol bonitos?
+quero um que escureça bem
+me ajuda a escolher um de sol?
+busco unos lentes oscuros
+quero ficar de óculos escuros no verão
+um escuro pra usar na rua
+{robo} sol forte, preciso de ajuda
+PR
+Claro, vamos ver. Quer algo mais clássico ou com um estilo diferente?
+Ótimo. Pretende usar mais na cidade ou em passeios ao ar livre?
+Entendi. Prefere formato arredondado ou mais anguloso?
+Vamos escolher com calma. Precisa de grau no óculos de sol?
+Perfeito. O senhor tem alguma cor de lente em mente?
+Certo. Pensa em usar para dirigir, passear ou os dois?
+Com prazer. Me diga o estilo que gosta e eu oriento.
+Entendi. Quer algo discreto ou marcante?
+Vamos lá. Já tem um modelo de que gosta, ou começamos do zero?
+Muito bem. Conte como é o seu rosto e o seu gosto, e seguimos.
+EJ
+quiero unos lentes de sol
+{robo}, busco lentes oscuros
+el sol me molesta mucho, necesito uno oscuro
+algo para usar en la playa
+lentes de sol, ¿qué sugieres?
+necesito protección para el sol
+{robo} quiero un modelo oscuro y elegante
+busco uno para manejar de día
+¿hay lentes de sol bonitos?
+quiero uno que oscurezca bien
+¿me ayudas a elegir uno de sol?
+procuro óculos escuros
+quiero andar con lentes oscuros en verano
+uno oscuro para usar en la calle
+{robo} sol fuerte, necesito ayuda
+ER
+Claro, veamos. ¿Quiere algo más clásico o con un estilo distinto?
+Genial. ¿Piensa usarlos más en la ciudad o en paseos al aire libre?
+Entendido. ¿Prefiere forma redondeada o más angulosa?
+Elijamos con calma. ¿Necesita graduación en los de sol?
+Perfecto. ¿Tiene algún color de lente en mente?
+Bien. ¿Piensa usarlos para manejar, pasear o ambos?
+Con gusto. Dígame el estilo que le gusta y le oriento.
+Entendido. ¿Quiere algo discreto o llamativo?
+Vamos. ¿Ya tiene un modelo que le guste, o empezamos de cero?
+Muy bien. Cuénteme cómo es su rostro y su gusto, y seguimos.
+@ procura-para-rosto-pequeno | o que o cliente procura | procura óculos para rosto pequeno | busca lentes para rostro pequeño
+PJ
+tenho o rosto pequeno, o que combina?
+{robo}, óculos grandes ficam enormes em mim
+meu rosto é miúdo, me ajuda?
+preciso de algo que não engula meu rosto
+rosto pequeno, o que você indica?
+os óculos sempre escorregam, rosto fino
+{robo} quero um modelo proporcional
+algo mais delicado pro meu rosto
+nada muito pesado pro meu rosto pequeno
+sou pequena de rosto, que tamanho serve?
+me ajuda a achar um modelo pequeno?
+tengo la cara chica, ¿qué me queda?
+queria algo proporcional ao meu rosto
+tudo fica grande em mim, socorro
+{robo}, óculos pequenos, existem?
+PR
+Entendo bem. Me conte se prefere algo bem discreto ou com um pouco de presença.
+Vamos buscar proporção. Os óculos antigos ficavam folgados ou só grandes demais?
+Perfeito, o tamanho certo faz diferença. Qual estilo mais agrada o senhor?
+Certo. Já tem um modelo de que gosta, mas que ficou grande?
+Vamos cuidar disso. Me diga se prefere armação fina ou um pouco mais marcada.
+Entendi. Prefere linhas suaves ou retas?
+Boa observação. O ajuste no rosto é essencial, e eu ajudo a encontrar o que combina.
+Com prazer. Que cor costuma usar no dia a dia?
+Vamos com calma. Costuma usar por muitas horas seguidas?
+Entendido. Me conte como são os seus óculos de hoje, e partimos daí.
+EJ
+tengo la cara pequeña, ¿qué combina?
+{robo}, los lentes grandes me quedan enormes
+mi rostro es chiquito, ¿me ayudas?
+necesito algo que no se coma mi cara
+rostro pequeño, ¿qué indicas?
+los lentes siempre se me resbalan, cara fina
+{robo} quiero un modelo proporcional
+algo más delicado para mi rostro
+nada muy pesado para mi cara pequeña
+soy chica de rostro, ¿qué tamaño sirve?
+¿me ayudas a encontrar un modelo pequeño?
+tenho o rosto pequeno, o que me serve?
+quería algo proporcional a mi rostro
+todo me queda grande, socorro
+{robo}, lentes pequeños, ¿existen?
+ER
+Entiendo bien. Cuénteme si prefiere algo muy discreto o con un poco de presencia.
+Busquemos proporción. ¿Los lentes anteriores quedaban flojos o solo demasiado grandes?
+Perfecto, el tamaño correcto marca la diferencia. ¿Qué estilo le agrada más?
+Bien. ¿Ya tiene un modelo que le guste, pero que le quedó grande?
+Nos ocupamos. Dígame si prefiere montura fina o algo más marcado.
+Entendido. ¿Prefiere líneas suaves o rectas?
+Buena observación. El ajuste en el rostro es esencial, y ayudo a encontrar lo que combine.
+Con gusto. ¿Qué color suele usar a diario?
+Vamos con calma. ¿Suele usarlos muchas horas seguidas?
+Entendido. Cuénteme cómo son sus lentes de hoy, y partimos de ahí.
+@ procura-para-rosto-largo | o que o cliente procura | procura óculos para rosto largo | busca lentes para rostro ancho
+PJ
+tenho o rosto largo, qual modelo combina?
+{robo}, meu rosto é grande, ajuda?
+óculos apertam do lado, rosto largo
+preciso de algo folgado nas têmporas
+o que fica bem em rosto redondo e largo?
+{robo} sou de rosto grande
+os óculos sempre apertam minha cabeça
+quero um modelo que não aperte
+rosto largo, o que recomenda?
+algo mais largo pra mim, por favor
+me ajuda a achar confortável pra rosto grande?
+tengo la cara ancha, ¿qué me queda?
+dói nas orelhas, preciso de algo maior
+tudo fica pequeno em mim
+{robo}, quero um que acompanhe meu rosto
+PR
+Entendo. O conforto nas laterais é o ponto principal, vamos cuidar disso.
+Perfeito, vamos buscar um bom encaixe. Prefere um formato arredondado ou reto?
+Compreendo bem a queixa. Me conte como são os que o senhor usa hoje.
+Vamos achar algo confortável. Gosta de armação mais marcada ou discreta?
+Certo. O que mais incomoda, a pressão nas têmporas ou nas orelhas?
+Entendido. Pretende usar por muitas horas por dia?
+Boa informação. Já usou algum modelo que ficou confortável?
+Com prazer. Me diga o estilo que gosta e conduzo a escolha.
+Perfeito, o ajuste é a prioridade. Qual cor prefere?
+Vamos com calma. Costuma usar para trabalho, passeio ou os dois?
+EJ
+tengo el rostro ancho, ¿qué modelo combina?
+{robo}, mi rostro es grande, ¿ayudas?
+los lentes aprietan a los lados, rostro ancho
+necesito algo holgado en las sienes
+¿qué queda bien en un rostro redondo y ancho?
+{robo} soy de rostro grande
+los lentes siempre me aprietan la cabeza
+quiero un modelo que no apriete
+rostro ancho, ¿qué recomiendas?
+algo más ancho para mí, por favor
+¿me ayudas a encontrar uno cómodo para rostro grande?
+tenho o rosto largo, o que combina?
+duele en las orejas, necesito algo más grande
+todo me queda pequeño
+{robo}, quiero uno que acompañe mi rostro
+ER
+Entiendo. La comodidad en los laterales es el punto principal, nos ocupamos.
+Perfecto, busquemos un buen ajuste. ¿Prefiere formato redondeado o recto?
+Comprendo bien la queja. Cuénteme cómo son los que usa hoy.
+Busquemos algo cómodo. ¿Le gusta montura más marcada o discreta?
+Bien. ¿Qué le molesta más, la presión en las sienes o en las orejas?
+Entendido. ¿Piensa usarlos muchas horas al día?
+Buena información. ¿Ya usó algún modelo que le quedara cómodo?
+Con gusto. Dígame el estilo que le gusta y conduzco la elección.
+Perfecto, el ajuste es la prioridad. ¿Qué color prefiere?
+Vamos con calma. ¿Suele usar para trabajo, paseo o ambos?
+@ procura-algo-colorido | o que o cliente procura | procura óculos coloridos | busca lentes coloridos
+PJ
+quero um óculos colorido
+{robo}, procuro algo com cor
+queria sair do preto, tem algo alegre?
+um modelo vibrante, por favor
+quero um vermelho, o que acha?
+algo que chame atenção, colorido
+{robo} gosto de cor forte
+cansei do preto, me ajuda?
+quero algo divertido pro dia a dia
+um azul bonito, tem ideia?
+cor viva, sem medo
+quiero unos lentes con color
+me mostra opções com cor?
+queria ousar um pouco, {robo}
+algo alegre, que combine com minhas roupas
+PR
+Que ótimo, vamos soltar a criatividade. Quais cores o senhor mais gosta?
+Gosto da ideia. Prefere um tom forte ou algo suave com um toque de cor?
+Vamos sair do comum. Para usar em que ocasiões?
+Excelente. Pensa em combinar com as roupas que usa?
+Certo, me conte um pouco do seu estilo para eu sugerir cores.
+Entendi. Quer só um detalhe colorido ou a armação toda?
+Muito bem. Qual cor costuma aparecer nas suas roupas?
+Com prazer. Prefere um estilo mais divertido ou mais elegante?
+Boa escolha. Já usou óculos com cor antes?
+Vamos achar algo com personalidade. Me diga o que o senhor imagina.
+EJ
+quiero unos lentes coloridos
+{robo}, busco algo con color
+quería salir del negro, ¿hay algo alegre?
+un modelo vibrante, por favor
+quiero uno rojo, ¿qué opinas?
+algo que llame la atención, colorido
+{robo} me gusta el color fuerte
+me cansé del negro, ¿me ayudas?
+quiero algo divertido para todos los días
+un azul bonito, ¿tienes idea?
+color vivo, sin miedo
+quero um óculos com cor
+¿me muestras opciones con color?
+quería atreverme un poco, {robo}
+algo alegre que combine con mi ropa
+ER
+Qué bueno, soltemos la creatividad. ¿Qué colores le gustan más?
+Me gusta la idea. ¿Prefiere un tono fuerte o algo suave con un toque de color?
+Salgamos de lo común. ¿Para usar en qué ocasiones?
+Excelente. ¿Piensa combinarlos con la ropa que usa?
+Bien, cuénteme un poco de su estilo para sugerir colores.
+Entendido. ¿Quiere solo un detalle de color o toda la montura?
+Muy bien. ¿Qué color suele aparecer en su ropa?
+Con gusto. ¿Prefiere un estilo más divertido o más elegante?
+Buena elección. ¿Ya usó lentes con color antes?
+Busquemos algo con personalidad. Dígame lo que imagina.
+@ procura-algo-discreto | o que o cliente procura | procura óculos discretos | busca lentes discretos
+PJ
+quero algo discreto, que ninguém note
+{robo}, procuro um óculos sem chamar atenção
+nada chamativo, por favor
+um modelo neutro pro dia a dia
+queria um óculos que passe despercebido
+algo sóbrio, tem?
+{robo} gosto de coisa simples
+prefiro óculos fino e discreto
+quero um que combine com tudo
+não gosto de óculos chamativos
+discreto, mas bonito
+busco unos lentes discretos
+preciso de algo formal e neutro
+um óculos que não apareça muito
+só quero algo simples, sem exagero
+PR
+Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras?
+Perfeito, a simplicidade tem muita elegância. Gosta de armação fina?
+Certo. Pensa em usar para o trabalho ou no dia a dia?
+Vamos buscar um modelo neutro. Que cores o senhor costuma usar?
+Boa escolha. Quer algo mais redondo ou mais reto?
+Compreendo. Já tem um modelo de que gosta, só que mais simples?
+Muito bem. Me diga o que mais o incomoda em óculos chamativos.
+Com prazer. Prefere formato clássico ou um pouco mais atual?
+Entendi o estilo. Quer que a armação seja bem leve também?
+Vamos com calma. Descreva o seu jeito de se vestir e eu oriento.
+EJ
+quiero algo discreto, que nadie note
+{robo}, busco unos lentes sin llamar la atención
+nada llamativo, por favor
+un modelo neutro para todos los días
+quería unos lentes que pasen desapercibidos
+algo sobrio, ¿hay?
+{robo} me gustan las cosas simples
+prefiero lentes finos y discretos
+quiero uno que combine con todo
+no me gustan los lentes llamativos
+discreto, pero lindo
+procuro óculos discretos
+necesito algo formal y neutro
+unos lentes que no se noten mucho
+solo quiero algo simple, sin exagerar
+ER
+Entendido, algo sobrio y que combine con todo. ¿Prefiere colores oscuros o más claros?
+Perfecto, la simplicidad tiene mucha elegancia. ¿Le gusta la montura fina?
+Bien. ¿Piensa usarlos para el trabajo o a diario?
+Busquemos un modelo neutro. ¿Qué colores suele usar?
+Buena elección. ¿Quiere algo más redondo o más recto?
+Comprendo. ¿Ya tiene un modelo que le guste, pero más simple?
+Muy bien. Dígame qué le molesta de los lentes llamativos.
+Con gusto. ¿Prefiere formato clásico o algo más actual?
+Entendí el estilo. ¿Quiere que la montura sea muy liviana también?
+Vamos con calma. Describa su manera de vestir y le oriento.
+@ procura-segundo-par | o que o cliente procura | procura um segundo par | busca un segundo par
+PJ
+quero um segundo par de óculos
+{robo}, já tenho um, quero outro
+preciso de um reserva
+queria um par extra pra trocar
+quebrei o meu, preciso de outro igual
+{robo} quero um par pra usar em casa
+um par pra trabalho e outro pra passear
+quero ter dois, tem como?
+vou querer mais um par
+tenho um mas queria variar
+me ajuda a escolher o segundo?
+quiero un segundo par de lentes
+preciso de um extra pra emergência
+quero um diferente do que já tenho
+{robo}, mais um óculos pra coleção
+PR
+Boa ideia ter um par extra. Quer parecido com o atual ou algo bem diferente?
+Entendi. Esse par seria para uso diário ou para ocasiões especiais?
+Certo. O que o senhor gosta no par que já tem?
+Com prazer. Prefere manter o estilo ou experimentar outro?
+Ótimo, vamos escolher com calma. Em que situação vai usar esse segundo par?
+Me conte o que o primeiro faz bem e o que poderia ser melhor.
+Vamos nessa. Pensa em uma cor diferente?
+Combinado. Quer um par igual em estilo ou um contraste?
+Perfeito. Me diga como são os que usa agora e seguimos a partir deles.
+Muito bem. O novo par será para algo específico, como trabalho ou descanso?
+EJ
+quiero un segundo par de lentes
+{robo}, ya tengo uno, quiero otro
+necesito uno de repuesto
+quería un par extra para cambiar
+rompí el mío, necesito otro igual
+{robo} quiero un par para usar en casa
+un par para trabajo y otro para pasear
+quiero tener dos, ¿se puede?
+voy a querer un par más
+tengo uno pero quería variar
+¿me ayudas a elegir el segundo?
+quero um segundo óculos
+necesito uno extra para emergencias
+quiero uno distinto al que ya tengo
+{robo}, otros lentes más para la colección
+ER
+Buena idea tener un par extra. ¿Lo quiere parecido al actual o muy distinto?
+Entendido. ¿Ese par sería para uso diario o para ocasiones especiales?
+Bien. ¿Qué le gusta del par que ya tiene?
+Con gusto. ¿Prefiere mantener el estilo o probar otro?
+Genial, elijamos con calma. ¿En qué situación usará ese segundo par?
+Cuénteme qué hace bien el primero y qué podría mejorar.
+Vamos. ¿Piensa en un color diferente?
+De acuerdo. ¿Quiere un par igual en estilo o un contraste?
+Perfecto. Dígame cómo son los que usa ahora y seguimos desde ahí.
+Muy bien. ¿El nuevo par será para algo específico, como trabajo o descanso?
+@ procura-para-tela-do-computador | o que o cliente procura | procura óculos para a tela do computador | busca lentes para la pantalla
+PJ
+passo o dia no computador, o que me serve?
+{robo}, meus olhos cansam na tela
+preciso de óculos pra trabalhar no pc
+tem algo contra cansaço visual?
+fico muitas horas no celular, me ajuda?
+meus olhos ardem de tanto olhar tela
+{robo} quero proteção pra tela
+algo pra home office
+uso computador o dia todo, e agora?
+me indica óculos pra quem fica sentado trabalhando
+dor de cabeça depois da tela, ajuda?
+paso todo el día en la compu, ¿qué me sirve?
+quero um óculos pra ler no tablet
+vista cansada com a tela, o que faço?
+{robo}, sugestão pra quem trabalha em escritório?
+PR
+Entendo a rotina. Quantas horas por dia, mais ou menos, o senhor fica diante da tela?
+Vamos buscar algo confortável para o trabalho. Já usa grau ou é a primeira vez?
+Certo, o cansaço é comum. Sente mais ardência nos olhos ou dor de cabeça?
+Perfeito, vou ajudar. Prefere um modelo leve para usar o dia todo?
+Entendi. Me conte se já usou óculos antes e como foi.
+Compreendo. Para esse uso, o conforto é essencial. Quer algo discreto?
+Muito bem. Costuma trabalhar em casa ou no escritório?
+Vamos com calma. Que tipo de armação o senhor prefere?
+Boa pergunta. Para isso, o melhor é conhecer o seu dia. Me conte como é.
+Vou ajudar a escolher. Antes, diga se também usa para ler ou só para a tela.
+EJ
+paso el día en la computadora, ¿qué me sirve?
+{robo}, mis ojos se cansan con la pantalla
+necesito lentes para trabajar en la pc
+¿hay algo contra el cansancio visual?
+estoy muchas horas en el celular, ¿me ayudas?
+me arden los ojos de tanto mirar pantalla
+{robo} quiero protección para la pantalla
+algo para home office
+uso la computadora todo el día, ¿y ahora?
+indícame lentes para quien trabaja sentado
+dolor de cabeza después de la pantalla, ¿ayuda?
+passo o dia no computador, o que serve?
+quiero unos lentes para leer en la tablet
+vista cansada con la pantalla, ¿qué hago?
+{robo}, ¿sugerencia para quien trabaja en oficina?
+ER
+Entiendo la rutina. ¿Cuántas horas al día, más o menos, está frente a la pantalla?
+Busquemos algo cómodo para el trabajo. ¿Ya usa graduación o es la primera vez?
+Bien, el cansancio es común. ¿Siente más ardor en los ojos o dolor de cabeza?
+Perfecto, le ayudaré. ¿Prefiere un modelo liviano para usar todo el día?
+Entendido. Cuénteme si ya usó lentes antes y cómo le fue.
+Comprendo. Para ese uso, la comodidad es esencial. ¿Quiere algo discreto?
+Muy bien. ¿Suele trabajar en casa o en la oficina?
+Vamos con calma. ¿Qué tipo de montura prefiere?
+Buena pregunta. Para eso, lo mejor es conocer su día. Cuénteme cómo es.
+Voy a ayudar a elegir. Antes, dígame si también usa para leer o solo para la pantalla.
+@ procura-para-pessoa-idosa | o que o cliente procura | procura óculos para uma pessoa idosa | busca lentes para una persona mayor
+PJ
+é pra minha avó, ela tem dificuldade de enxergar
+{robo}, procuro um óculos pro meu pai idoso
+preciso de algo fácil pra minha mãe
+é pra uma senhora de idade
+quero um que seja leve pro meu avô
+ele é idoso e não gosta de peso
+{robo} óculos pra pessoa de idade
+algo simples pra minha tia
+meu pai não vê bem, me ajuda a escolher?
+queria um que não escorregue no nariz dela
+procuro unos lentes para mi abuelo
+mi madre mayor necesita algo cómodo
+pra uma pessoa de oitenta anos, o que serve?
+quero algo fácil de usar pra ela
+{robo}, é pro meu sogro
+PR
+Fico feliz em ajudar. O conforto vem primeiro, então me conte como é a pessoa.
+Entendi. Ela costuma reclamar de peso ou de escorregar?
+Vamos com carinho. Ela prefere algo clássico ou mais moderno?
+Certo. Para quem é o óculos, e em que momentos será usado?
+Com prazer. A pessoa já usa óculos ou será a primeira vez?
+Boa observação. Facilidade de colocar e tirar também importa, vamos considerar isso.
+Perfeito. Qual cor ela costuma preferir?
+Muito bem. Ela vai usar para ler, para ver de longe ou para tudo?
+Entendido. Conte-me o que a pessoa mais valoriza e eu oriento.
+Vamos no ritmo dela. Me diga o que já foi difícil nos óculos de antes.
+EJ
+es para mi abuela, ella tiene dificultad para ver
+{robo}, busco lentes para mi papá mayor
+necesito algo fácil para mi mamá
+es para una señora mayor
+quiero uno liviano para mi abuelo
+es mayor y no le gusta el peso
+{robo} lentes para persona mayor
+algo simple para mi tía
+mi papá no ve bien, ¿me ayudas a elegir?
+quería uno que no se le resbale de la nariz
+procuro óculos pro meu avô
+mi madre mayor necesita algo cómodo
+para una persona de ochenta años, ¿qué sirve?
+quiero algo fácil de usar para ella
+{robo}, es para mi suegro
+ER
+Me alegra ayudar. La comodidad va primero, cuénteme cómo es la persona.
+Entendido. ¿Suele quejarse del peso o de que se resbala?
+Vamos con cariño. ¿Prefiere algo clásico o más moderno?
+Bien. ¿Para quién son los lentes y en qué momentos se usarán?
+Con gusto. ¿La persona ya usa lentes o será la primera vez?
+Buena observación. La facilidad para ponerlos y quitarlos también importa, lo consideraremos.
+Perfecto. ¿Qué color suele preferir?
+Muy bien. ¿Los usará para leer, ver de lejos o para todo?
+Entendido. Dígame lo que más valora y le oriento.
+Vamos a su ritmo. Cuénteme qué fue difícil en los lentes anteriores.
+@ procura-para-crianca | o que o cliente procura | procura óculos para criança | busca lentes para niño
+PJ
+preciso de óculos pro meu filho pequeno
+{robo}, é pra uma criança
+minha filha precisa de óculos, e agora?
+algo resistente pra criança
+meu menino é muito agitado
+quero um óculos infantil
+{robo} procuro um que aguente brincadeira
+ele não gosta de usar óculos, ajuda?
+minha filha é birrenta com óculos
+algo colorido pro meu pequeno
+pra criança de escola, o que serve?
+necesito lentes para mi hijo chico
+quero que meu filho goste de usar
+a criança perde tudo, preciso de ajuda
+{robo}, óculos pra uma criança de cinco anos
+PR
+Claro, vou ajudar. A criança já usou óculos antes?
+Entendi. Ela prefere cores fortes ou algo mais discreto?
+Vamos com paciência. Me conte como ela é, mais agitada ou mais calma?
+Perfeito. O mais importante é ela gostar, então o gosto dela conta muito.
+Certo. Ela mesma pode participar da escolha?
+Com prazer. O senhor se preocupa mais com a resistência ou com o conforto?
+Boa ideia pensar nisso. Que personagem ou cor ela gosta?
+Compreendo. Me diga como é o dia dela, escola e brincadeiras, para eu orientar.
+Entendi a necessidade. Prefere algo que seja bem firme?
+Vamos escolher juntos. Conte-me um pouco sobre ela.
+EJ
+necesito lentes para mi hijo pequeño
+{robo}, es para un niño
+mi hija necesita lentes, ¿y ahora?
+algo resistente para el niño
+mi niño es muy inquieto
+quiero unos lentes infantiles
+{robo} busco uno que aguante los juegos
+no le gusta usar lentes, ¿ayudas?
+mi hija es berrinchuda con los lentes
+algo colorido para mi pequeño
+para niño de escuela, ¿qué sirve?
+preciso de óculos pro meu filho chico
+quiero que mi hijo disfrute usarlos
+el niño pierde todo, necesito ayuda
+{robo}, lentes para un niño de cinco años
+ER
+Claro, voy a ayudar. ¿El niño ya usó lentes antes?
+Entendido. ¿Prefiere colores fuertes o algo más discreto?
+Vamos con paciencia. Cuénteme cómo es, ¿más inquieto o más tranquilo?
+Perfecto. Lo más importante es que le gusten, así que su gusto cuenta mucho.
+Bien. ¿Puede participar él mismo de la elección?
+Con gusto. ¿Le preocupa más la resistencia o la comodidad?
+Buena idea pensar en eso. ¿Qué personaje o color le gusta?
+Comprendo. Dígame cómo es su día, escuela y juegos, para orientarle.
+Entendí la necesidad. ¿Prefiere algo muy firme?
+Elijamos juntos. Cuénteme un poco sobre él.
+@ procura-para-dirigir | o que o cliente procura | procura óculos para dirigir | busca lentes para manejar
+PJ
+preciso de óculos pra dirigir
+{robo}, dirijo à noite e vejo mal
+quero um óculos pra estrada
+uso o carro todo dia, o que indica?
+a luz dos faróis me incomoda
+algo pra motorista
+{robo} trabalho dirigindo, me ajuda?
+tenho dificuldade pra ver placa de longe
+quero ver melhor ao volante
+óculos pra viagem longa de carro
+me ajuda a escolher pra dirigir?
+necesito lentes para manejar
+vejo embaçado quando dirijo
+{robo}, dirigir de dia com sol, o que serve?
+sou motorista e preciso de óculos novos
+PR
+Entendo, segurança é prioridade. Dirige mais de dia, à noite ou nos dois?
+Vamos achar algo confortável. O senhor já usa grau?
+Certo. A viagem costuma ser longa ou curta?
+Compreendo bem. Me conte o que mais atrapalha, sol, faróis ou distância.
+Perfeito, vou ajudar. Quer algo leve para usar por muitas horas?
+Muito bem. Prefere armação discreta que não atrapalhe a visão lateral?
+Entendido. Já foi ao oculista recentemente?
+Com prazer. Dirige como trabalho ou no dia a dia comum?
+Vamos devagar. Conte-me como vê hoje ao volante.
+Boa pergunta. Antes de escolher, preciso entender como é o seu uso.
+EJ
+necesito lentes para manejar
+{robo}, manejo de noche y veo mal
+quiero unos lentes para la ruta
+uso el auto todos los días, ¿qué indicas?
+la luz de los faros me molesta
+algo para conductor
+{robo} trabajo manejando, ¿me ayudas?
+me cuesta ver carteles de lejos
+quiero ver mejor al volante
+lentes para viaje largo en auto
+¿me ayudas a elegir para manejar?
+preciso de óculos pra dirigir
+veo borroso cuando manejo
+{robo}, manejar de día con sol, ¿qué sirve?
+soy conductor y necesito lentes nuevos
+ER
+Entiendo, la seguridad es prioridad. ¿Maneja más de día, de noche o ambos?
+Busquemos algo cómodo. ¿Ya usa graduación?
+Bien. ¿El viaje suele ser largo o corto?
+Comprendo bien. Cuénteme qué molesta más, el sol, los faros o la distancia.
+Perfecto, le ayudaré. ¿Quiere algo liviano para usar muchas horas?
+Muy bien. ¿Prefiere montura discreta que no moleste la visión lateral?
+Entendido. ¿Fue al oculista recientemente?
+Con gusto. ¿Maneja por trabajo o en el día a día común?
+Vamos despacio. Cuénteme cómo ve hoy al volante.
+Buena pregunta. Antes de elegir, necesito entender cómo es su uso.
+@ procura-algo-moderno | o que o cliente procura | procura óculos modernos | busca lentes modernos
+PJ
+quero algo moderno e atual
+{robo}, o que está na moda?
+procuro um modelo da moda
+queria algo estiloso, fora do comum
+algo jovem pro meu estilo
+{robo} me mostra algo diferente
+quero um óculos descolado
+algo que esteja em alta
+queria um visual mais atual
+me ajuda a achar um estiloso?
+tendência, o que você sugere?
+busco algo moderno, {robo}
+quero mudar o visual com um óculos novo
+um óculos com personalidade
+algo fashion, por favor
+PR
+Gosto do pedido. Que estilo o senhor imagina, mais arrojado ou mais elegante?
+Vamos buscar algo com personalidade. O que o senhor usa hoje?
+Perfeito. Pensa em formato mais geométrico ou arredondado?
+Certo. Com que roupas costuma combinar o óculos?
+Entendi. Prefere cores fortes ou tons neutros?
+Com prazer. Para que ocasião seria esse visual novo?
+Boa ideia mudar. Quer algo que chame atenção ou que seja sutil?
+Compreendo. Me conte um pouco sobre o seu estilo e eu oriento.
+Vamos nessa. O que o senhor viu e gostou, mesmo que de longe?
+Muito bem. Já pensou em que tipo de armação gostaria?
+EJ
+quiero algo moderno y actual
+{robo}, ¿qué está de moda?
+busco un modelo de moda
+quería algo con estilo, fuera de lo común
+algo joven para mi estilo
+{robo} muéstrame algo diferente
+quiero unos lentes con onda
+algo que esté en alza
+quería un look más actual
+¿me ayudas a encontrar uno con estilo?
+tendencia, ¿qué sugieres?
+procuro algo moderno, {robo}
+quiero cambiar el look con unos lentes nuevos
+unos lentes con personalidad
+algo fashion, por favor
+ER
+Me gusta el pedido. ¿Qué estilo imagina, más atrevido o más elegante?
+Busquemos algo con personalidad. ¿Qué usa hoy?
+Perfecto. ¿Piensa en formato más geométrico o redondeado?
+Bien. ¿Con qué ropa suele combinar los lentes?
+Entendido. ¿Prefiere colores fuertes o tonos neutros?
+Con gusto. ¿Para qué ocasión sería este nuevo look?
+Buena idea cambiar. ¿Quiere algo que llame la atención o sutil?
+Comprendo. Cuénteme un poco de su estilo y le oriento.
+Vamos. ¿Qué vio y le gustó, aunque sea de lejos?
+Muy bien. ¿Ya pensó qué tipo de montura le gustaría?
+@ procura-com-aro-fino | o que o cliente procura | procura armação fina | busca montura fina
+PJ
+quero uma armação bem fina
+{robo}, gosto de aro fininho
+nada grosso, por favor
+procuro algo de aro delicado
+armação grossa me cansa, quero fina
+algo bem delicado no rosto
+{robo} prefiro armação metálica fininha
+que quase não apareça na face
+um aro leve e fino
+queria o mais fino possível
+me ajuda a achar uma armação delicada?
+busco montura delgada
+elegante e fino, tem ideia?
+quero que fique elegante, de aro fino
+fininho, de preferência
+PR
+Entendo, a delicadeza combina com muitos estilos. Prefere formato redondo ou retangular?
+Perfeito. A armação fina costuma ser elegante. Quer uma cor discreta?
+Certo. Já usou armação fina antes e gostou?
+Boa escolha. Costuma usar por muitas horas?
+Com prazer. Gosta de brilho metálico ou prefere algo mais fosco?
+Vamos buscar algo delicado. Já tem alguma cor em mente?
+Compreendo. Tem preferência por algum formato?
+Muito bem. Prefere algo simples ou com um detalhe sutil?
+Entendi o estilo. Pode me dizer como são os que usa hoje?
+Perfeito, vou ajudar. Quer que seja bem leve também?
+EJ
+quiero una montura bien fina
+{robo}, me gusta el aro finito
+nada grueso, por favor
+procuro algo de aro delicado
+la montura gruesa me cansa, quiero fina
+algo muy delicado en el rostro
+{robo} prefiero montura metálica finita
+que casi no se note en la cara
+un aro liviano y fino
+quería la más fina posible
+¿me ayudas a encontrar una montura delicada?
+procuro armação delgada
+elegante y fino, ¿tienes idea?
+quiero que quede elegante, de aro fino
+finito, de preferencia
+ER
+Entiendo, la delicadeza combina con muchos estilos. ¿Prefiere formato redondo o rectangular?
+Perfecto. La montura fina suele ser elegante. ¿Quiere un color discreto?
+Bien. ¿Ya usó montura fina antes y le gustó?
+Buena elección. ¿Suele usarla muchas horas?
+Con gusto. ¿Le gusta el brillo metálico o prefiere algo más opaco?
+Busquemos algo delicado. ¿Ya tiene algún color en mente?
+Comprendo. ¿Tiene preferencia por algún formato?
+Muy bien. ¿Prefiere algo simple o con un detalle sutil?
+Entendí el estilo. ¿Puede decirme cómo son los que usa hoy?
+Perfecto, le ayudaré. ¿Quiere que sea muy liviana también?
+@ procura-com-armacao-grossa | o que o cliente procura | procura armação grossa | busca montura gruesa
+PJ
+quero uma armação grossa e marcante
+{robo}, gosto de óculos com presença
+algo bem encorpado, por favor
+procuro um modelo robusto no rosto
+armação grande, preta, tem?
+quero que seja bem visível
+{robo} aquele estilo intelectual, grosso
+gosto de aro grosso
+algo ousado, com personalidade
+queria um modelo bem marcante
+me ajuda a achar um estilo marcante?
+busco una montura gruesa
+quanto mais grosso, melhor
+um óculos de impacto, pode ser?
+quero destaque no rosto
+PR
+Gosto do estilo. Prefere formato quadrado, redondo ou algo diferente?
+Perfeito, a armação marcante dá muita personalidade. Que cor o senhor imagina?
+Entendi. Costuma usar o dia todo?
+Vamos achar algo com presença. Quer que seja bem grande ou só marcado?
+Certo. Já usou armação assim antes?
+Com prazer. Para qual ocasião seria?
+Compreendo o desejo. Prefere cores escuras ou um tom diferente?
+Muito bem. Quer combinar com roupas formais ou casuais?
+Excelente escolha. Me diga o que mais gostou em óculos assim.
+Vamos nessa. Algum modelo que viu e gostou?
+EJ
+quiero una montura gruesa y llamativa
+{robo}, me gustan los lentes con presencia
+algo bien robusto, por favor
+procuro un modelo robusto en el rostro
+montura grande, negra, ¿hay?
+quiero que se vea bien
+{robo} ese estilo intelectual, grueso
+me gusta el aro grueso
+algo atrevido, con personalidad
+quería un modelo muy llamativo
+¿me ayudas a encontrar un estilo llamativo?
+procuro armação grossa
+cuanto más grueso, mejor
+unos lentes de impacto, ¿puede ser?
+quiero destacar en el rostro
+ER
+Me gusta el estilo. ¿Prefiere formato cuadrado, redondo o algo distinto?
+Perfecto, la montura llamativa da mucha personalidad. ¿Qué color imagina?
+Entendido. ¿Suele usarlos todo el día?
+Busquemos algo con presencia. ¿Quiere que sea muy grande o solo marcado?
+Bien. ¿Ya usó una montura así antes?
+Con gusto. ¿Para qué ocasión sería?
+Comprendo el deseo. ¿Prefiere colores oscuros o un tono distinto?
+Muy bien. ¿Quiere combinar con ropa formal o casual?
+Excelente elección. Dígame qué le gustó más de lentes así.
+Vamos. ¿Algún modelo que vio y le gustó?
+@ procura-lente-que-escurece-no-sol | o que o cliente procura | procura lente que escurece no sol | busca lente que oscurece con el sol
+PJ
+tem lente que escurece no sol?
+{robo}, queria uma lente que muda de cor
+óculos que escurecem sozinhos, existe?
+uma lente que serve pra dentro e pra fora
+quero um só óculos pra tudo, que escureça no sol
+lente fotossensível, o que é isso?
+{robo} ouvi falar de lente que escurece
+queria um óculos que dispensa o de sol
+me explica a lente que muda no sol?
+quero evitar ter dois óculos, ajuda?
+lente transição, como funciona?
+¿hay lentes que se oscurecen con el sol?
+um óculos que ajuste com a luz
+{robo} me indica uma lente assim?
+será que vale a pena lente que escurece?
+PR
+Boa pergunta. Posso explicar o conceito, mas primeiro me diga em que situações o senhor usa o óculos.
+Entendo o interesse. O senhor passa muito tempo ao ar livre?
+Claro, vamos conversar sobre isso. Já usou esse tipo de lente?
+Compreendo, a ideia é ter um óculos só. Costuma sair muito durante o dia?
+Vamos com calma. O que o senhor espera dessa lente no dia a dia?
+Perfeito. Me conte se precisa de grau, para eu orientar melhor.
+Certo, vou ajudar com a explicação. Antes, diga se dirige muito de dia.
+Boa ideia pesquisar. Me diga o que mais o incomoda: sol ou trocar de óculos.
+Entendi a vontade. Prefere uma lente discreta ou que escureça bastante?
+Com prazer. Vamos primeiro ver o que serve ao seu uso.
+EJ
+¿hay lentes que se oscurezcan con el sol?
+{robo}, quería una lente que cambie de color
+lentes que se oscurecen solos, ¿existen?
+una lente que sirva para adentro y para afuera
+quiero uno solo para todo, que oscurezca con el sol
+lente fotosensible, ¿qué es eso?
+{robo} escuché de una lente que oscurece
+quería unos lentes que reemplacen los de sol
+¿me explicas la lente que cambia con el sol?
+quiero evitar tener dos lentes, ¿ayudas?
+lente transition, ¿cómo funciona?
+tem lente que escurece no sol?
+unos lentes que se ajusten con la luz
+{robo} ¿me indicas una lente así?
+¿será que vale la pena una lente que oscurece?
+ER
+Buena pregunta. Puedo explicar el concepto, pero primero dígame en qué situaciones usa los lentes.
+Entiendo el interés. ¿Pasa mucho tiempo al aire libre?
+Claro, conversemos de eso. ¿Ya usó este tipo de lente?
+Comprendo, la idea es tener uno solo. ¿Suele salir mucho durante el día?
+Vamos con calma. ¿Qué espera de esta lente a diario?
+Perfecto. Cuénteme si necesita graduación, para orientarle mejor.
+Bien, ayudaré con la explicación. Antes, dígame si maneja mucho de día.
+Buena idea investigar. Dígame qué le molesta más: el sol o cambiar de lentes.
+Entendí el deseo. ¿Prefiere una lente discreta o que oscurezca bastante?
+Con gusto. Veamos primero qué sirve para su uso.
+@ procura-lente-anti-reflexo | o que o cliente procura | procura lente com anti-reflexo | busca lente antirreflejo
+PJ
+quero lente com anti-reflexo
+{robo}, o reflexo atrapalha nas fotos
+tem tratamento pra não refletir luz?
+a luz reflete muito no meu óculos
+me explica o antirreflexo, por favor
+{robo} quero lente que não brilhe
+vivo em videochamada, o óculos reflete
+como evitar reflexo nas lentes?
+queria tirar o brilho da lente
+o antirreflexo vale a pena?
+tratamento nas lentes, o que existe?
+quiero lentes sin reflejo
+os faróis refletem no vidro, ajuda?
+{robo} lente transparente, sem brilho
+reflexo me incomoda, como faço?
+PR
+Entendo o incômodo. Pode me contar em que momento ele aparece mais?
+Boa pergunta. Me diga se é mais em videochamadas, à noite ou em fotografias.
+Claro, posso explicar o que é esse tratamento. O senhor já teve lentes com ele?
+Compreendo. Quanto tempo por dia o senhor usa o óculos?
+Vamos conversar sobre isso. Já tem a armação escolhida?
+Perfeito. Diga-me primeiro para quê usa o óculos, e eu oriento.
+Certo, entendi. O reflexo incomoda mais no trabalho ou na rua?
+Boa observação. Costuma usar lente com ou sem grau?
+Com prazer. Me conte como é o seu dia, e vou explicando.
+Entendi o pedido. Para escolher bem, preciso saber o seu uso principal.
+EJ
+quiero lente con antirreflejo
+{robo}, el reflejo molesta en las fotos
+¿hay tratamiento para que no refleje luz?
+la luz se refleja mucho en mis lentes
+explícame el antirreflejo, por favor
+{robo} quiero lente que no brille
+vivo en videollamada, los lentes reflejan
+¿cómo evitar el reflejo en las lentes?
+quería quitar el brillo de la lente
+¿vale la pena el antirreflejo?
+tratamiento en las lentes, ¿qué hay?
+quero lente sem reflexo
+los faros reflejan en el cristal, ¿ayuda?
+{robo} lente transparente, sin brillo
+el reflejo me molesta, ¿qué hago?
+ER
+Entiendo la molestia. ¿Puede contarme en qué momento aparece más?
+Buena pregunta. Dígame si es más en videollamadas, de noche o en fotografías.
+Claro, puedo explicar qué es ese tratamiento. ¿Ya tuvo lentes con él?
+Comprendo. ¿Cuánto tiempo al día usa los lentes?
+Conversemos de eso. ¿Ya tiene la montura elegida?
+Perfecto. Dígame primero para qué usa los lentes, y le oriento.
+Bien, entendí. ¿El reflejo molesta más en el trabajo o en la calle?
+Buena observación. ¿Suele usar lente con o sin graduación?
+Con gusto. Cuénteme cómo es su día, y voy explicando.
+Entendí el pedido. Para elegir bien, necesito saber su uso principal.
+@ procura-uma-cor-especifica | o que o cliente procura | procura uma cor específica | busca un color específico
+PJ
+quero um óculos preto
+{robo}, procuro um na cor dourada
+tem em azul?
+só aceito vermelho, ajuda?
+queria um transparente
+me mostra os marrons?
+{robo} quero verde escuro
+cor de tartaruga, tem ideia?
+tenho que ser prateado, sabe?
+o mais claro possível
+só quero na cor rosa
+busco unos lentes en color negro
+{robo} cor neutra, bege talvez
+queria vinho, o que acha?
+me interessa cinza, vamos ver
+PR
+Entendi a cor que o senhor quer. Para acompanhar, me diga o formato que prefere.
+Vamos ver o que combina com a sua preferência de cor. Pretende usar em que ocasiões?
+Perfeito, vou olhar com essa cor em mente. O estilo é mais clássico ou moderno?
+Certo, a cor é o ponto de partida. Que tamanho de armação prefere?
+Anotado, a cor já ajuda bastante. Prefere armação fina ou marcante?
+Vou ver o que existe nessa cor. Antes, diga como é o seu estilo.
+Boa escolha de cor. O óculos será para dia a dia ou para algo especial?
+Certo, vou considerar isso. Qual formato o senhor imagina?
+Entendi o desejo. Já tem algum modelo parecido em mente?
+Muito bem. Dessa cor, o que mais importa para o senhor, discrição ou presença?
+EJ
+quiero unos lentes negros
+{robo}, busco uno en color dorado
+¿hay en azul?
+solo acepto rojo, ¿ayudas?
+quería uno transparente
+¿me muestras los marrones?
+{robo} quiero verde oscuro
+color carey, ¿tienes idea?
+tiene que ser plateado, ¿sabes?
+el más claro posible
+solo quiero en color rosa
+procuro óculos na cor preta
+{robo} color neutro, beige quizás
+quería vino, ¿qué opinas?
+me interesa gris, veamos
+ER
+Entendí el color que quiere. Para acompañar, dígame el formato que prefiere.
+Veamos qué combina con su preferencia de color. ¿Piensa usarlos en qué ocasiones?
+Perfecto, miraré con ese color en mente. ¿El estilo es más clásico o moderno?
+Bien, el color es el punto de partida. ¿Qué tamaño de montura prefiere?
+Anotado, el color ya ayuda bastante. ¿Prefiere montura fina o marcada?
+Voy a ver qué hay en ese color. Antes, dígame cómo es su estilo.
+Buena elección de color. ¿Los lentes serán para a diario o para algo especial?
+Bien, lo consideraré. ¿Qué formato imagina?
+Entendí el deseo. ¿Ya tiene algún modelo parecido en mente?
+Muy bien. De ese color, ¿qué importa más, discreción o presencia?
+@ procura-modelo-que-viu-em-alguem | o que o cliente procura | procura o modelo que viu em alguém | busca el modelo que vio en alguien
+PJ
+vi um óculos numa pessoa e adorei
+{robo}, queria igual ao da minha amiga
+vi um modelo na rua, como acho igual?
+um ator usava um óculos lindo, quero igual
+queria o óculos daquela pessoa
+{robo} gostei do óculos de um colega
+vi no filme e quero um parecido
+não sei o nome, mas é assim e assado
+quero aquele modelo que vi num anúncio
+parecido com o do meu chefe
+é aquele tipo de óculos que usam no verão
+vi unos lentes que me encantaron
+{robo} não sei descrever, mas eu reconheço
+queria aquele estilo da foto que vi
+posso te descrever o que vi?
+PR
+Claro, me descreva com calma o que viu: formato, cor e o que mais lembrar.
+Com prazer. O óculos era redondo, quadrado ou de outra forma?
+Vamos tentar achar algo parecido. Lembra da cor da armação?
+Certo. A armação era fina ou grossa?
+Entendi a ideia. Se tiver uma foto, pode me mostrar, se não, conte o que lembra.
+Perfeito. O que mais chamou a atenção, o formato, a cor ou o brilho?
+Ótimo, me conte o que gravou e eu ajudo a achar algo parecido.
+Boa. Era óculos de grau ou de sol?
+Vamos por partes. O que o senhor lembra primeiro do óculos?
+Sem problema não saber o nome. Descreva do seu jeito, que eu entendo.
+EJ
+vi unos lentes en una persona y me encantaron
+{robo}, quería igual al de mi amiga
+vi un modelo en la calle, ¿cómo encuentro igual?
+un actor usaba unos lentes lindos, quiero igual
+quería los lentes de esa persona
+{robo} me gustaron los lentes de un colega
+vi en la película y quiero uno parecido
+no sé el nombre, pero es así y asá
+quiero ese modelo que vi en un anuncio
+parecido al de mi jefe
+es ese tipo de lentes que usan en verano
+vi um óculos que me encantou
+{robo} no sé describir, pero lo reconozco
+quería ese estilo de la foto que vi
+¿puedo describirte lo que vi?
+ER
+Claro, descríbame con calma lo que vio: formato, color y lo que más recuerde.
+Con gusto. ¿Los lentes eran redondos, cuadrados o de otra forma?
+Intentemos encontrar algo parecido. ¿Recuerda el color de la montura?
+Bien. ¿La montura era fina o gruesa?
+Entendí la idea. Si tiene una foto, puede mostrármela; si no, cuénteme lo que recuerda.
+Perfecto. ¿Qué llamó más la atención, el formato, el color o el brillo?
+Genial, cuénteme lo que guardó y le ayudo a encontrar algo parecido.
+Bien. ¿Eran lentes de graduación o de sol?
+Vamos por partes. ¿Qué es lo primero que recuerda de los lentes?
+No hay problema en no saber el nombre. Describa a su manera, que entiendo.
+@ procura-oculos-para-leitura-do-celular | o que o cliente procura | procura óculos para ler no celular | busca lentes para leer en el celular
+PJ
+tenho dificuldade de ler mensagens no celular
+{robo}, a letra do celular é pequena pra mim
+preciso de óculos pra ler de perto
+queria algo pra ver o celular melhor
+não consigo ler cardápio, ajuda?
+{robo} vista cansada, o que faço?
+leio de longe e piora a vista
+preciso afastar o celular pra ler
+algo pra ler livro e celular
+me indica um óculos de perto?
+tengo dificultad para leer de cerca
+queria ler sem forçar a vista
+{robo}, letra miúda não consigo mais
+óculos pra leitura, como começo?
+a vista cansa quando leio muito
+PR
+Entendo, é bem comum. Há quanto tempo o senhor sente essa dificuldade?
+Vamos com calma. Já consultou um oculista sobre isso?
+Certo. Para ler de perto, o conforto é importante. Prefere algo leve?
+Entendi. Costuma ler muito durante o dia?
+Posso orientar com o que sei, mas o ideal é ter a receita de um profissional da visão. Já tem?
+Perfeito. Quer um óculos só para leitura ou para usar o dia todo?
+Boa pergunta. Me conte em que momentos sente mais a dificuldade.
+Compreendo. Prefere uma armação discreta ou algo com estilo?
+Vamos conversar sobre isso. O senhor já usou óculos antes?
+Com prazer. Antes de escolher, preciso entender a sua rotina de leitura.
+EJ
+tengo dificultad para leer mensajes en el celular
+{robo}, la letra del celular es pequeña para mí
+necesito lentes para leer de cerca
+quería algo para ver mejor el celular
+no puedo leer el menú, ¿ayudas?
+{robo} vista cansada, ¿qué hago?
+leo de lejos y empeora la vista
+tengo que alejar el celular para leer
+algo para leer libro y celular
+¿me indicas unos lentes de cerca?
+tenho dificuldade para ler de perto
+quería leer sin forzar la vista
+{robo}, letra chica ya no puedo
+lentes para lectura, ¿cómo empiezo?
+la vista se cansa cuando leo mucho
+ER
+Entiendo, es bastante común. ¿Hace cuánto siente esta dificultad?
+Vamos con calma. ¿Ya consultó con un oculista sobre esto?
+Bien. Para leer de cerca, la comodidad es importante. ¿Prefiere algo liviano?
+Entendido. ¿Suele leer mucho durante el día?
+Puedo orientar con lo que sé, pero lo ideal es tener la receta de un profesional de la visión. ¿Ya la tiene?
+Perfecto. ¿Quiere unos lentes solo para lectura o para usar todo el día?
+Buena pregunta. Cuénteme en qué momentos siente más la dificultad.
+Comprendo. ¿Prefiere montura discreta o algo con estilo?
+Conversemos de eso. ¿Ya usó lentes antes?
+Con gusto. Antes de elegir, necesito entender su rutina de lectura.
+@ procura-sem-saber-o-nome | o que o cliente procura | procura sem saber o nome do que quer | busca sin saber el nombre
+PJ
+queria aquele óculos que é meio assim
+{robo}, não sei como chama, é tipo uma lupa
+sabe aquele óculos de aviador?
+quero um daqueles de artista
+{robo} aquele meio quadradão
+o de vovô, redondinho
+queria o óculos igual de filme antigo
+não sei o nome, é um estilo retrô
+como se chama o que parece de professor?
+{robo} sabe o que quero? aquele de cientista
+um de mulher estilosa, sabe?
+no sé cómo se llama, es medio redondito
+aquele que fica meio caído no nariz
+tipo os dos anos oitenta, sabe?
+{robo} deu branco no nome do modelo
+PR
+Sem problema, não precisa saber o nome. Descreva o formato e eu entendo.
+Vamos descobrir juntos. Me conte como ele é, redondo ou quadrado?
+Entendi mais ou menos a ideia. Era de armação fina ou grossa?
+Certo. Em que cor o senhor lembra dele?
+Tudo bem, eu ajudo. Lembra onde viu ou quem usava?
+Perfeito, vamos por partes. O que mais chamou a atenção nele?
+Posso orientar pelo estilo. Era um modelo clássico ou diferente?
+Com prazer. Me diga como ele ficava no rosto de quem usava.
+Boa descrição. Era grande ou pequeno em relação ao rosto?
+Fique tranquilo, o nome não faz falta. Conte o que lembra e vamos montando a imagem.
+EJ
+quería ese lente que es medio así
+{robo}, no sé cómo se llama, es como una lupa
+¿sabes esos lentes de aviador?
+quiero uno de esos de artista
+{robo} ese medio cuadradón
+el de abuelito, redondito
+quería los lentes igual de película antigua
+no sé el nombre, es un estilo retro
+¿cómo se llama el que parece de profesor?
+{robo} ¿sabes lo que quiero? el de científico
+uno de mujer con estilo, ¿sabes?
+não sei como chama, é meio redondinho
+ese que queda medio caído en la nariz
+tipo los de los años ochenta, ¿sabes?
+{robo} se me olvidó el nombre del modelo
+ER
+Sin problema, no hace falta saber el nombre. Describa el formato y entiendo.
+Descubramos juntos. Cuénteme cómo es, ¿redondo o cuadrado?
+Entendí más o menos la idea. ¿Era de montura fina o gruesa?
+Bien. ¿En qué color lo recuerda?
+Está bien, le ayudo. ¿Recuerda dónde lo vio o quién lo usaba?
+Perfecto, vamos por partes. ¿Qué llamó más la atención?
+Puedo orientar por el estilo. ¿Era un modelo clásico o distinto?
+Con gusto. Dígame cómo le quedaba a quien lo usaba.
+Buena descripción. ¿Era grande o pequeño en relación con el rostro?
+Quede tranquilo, el nombre no hace falta. Cuente lo que recuerda y armamos la imagen.
+@ procura-algo-barato-ou-em-conta | o que o cliente procura | procura algo que caiba no bolso | busca algo que se ajuste al bolsillo
+PJ
+quero algo que não pese no bolso
+{robo}, preciso de um modelo econômico
+tem algo mais em conta?
+não quero gastar muito
+procuro um bom e barato
+algo simples e acessível
+{robo} meu orçamento é curto
+queria um modelo mais em conta
+sem luxo, só algo que funcione
+quero gastar pouco, como faço?
+me indica algo econômico?
+busco algo económico
+o mais simples que tiver
+{robo} que caiba no meu bolso
+queria pagar pouco, tem jeito?
+PR
+Entendo, podemos buscar com esse cuidado. Que tipo de estilo prefere?
+Claro, o orçamento conta. Me diga o que é indispensável para o senhor.
+Vamos achar um bom equilíbrio. Qual é o uso principal do óculos?
+Compreendo. Prefere algo simples e discreto?
+Certo. Vamos conversar sobre o que importa mais, conforto ou estilo?
+Muito bem, cuidar do orçamento é sensato. Que cor prefere?
+Perfeito. Quanto o senhor pretende investir, se quiser me dizer?
+Vou ajudar com isso. Me conte como é o óculos de hoje.
+Entendido. Para qual ocasião seria?
+Sem problema. Me diga o que o senhor valoriza mais e começamos por aí.
+EJ
+quiero algo que no pese en el bolsillo
+{robo}, necesito un modelo económico
+¿hay algo más accesible?
+no quiero gastar mucho
+procuro uno bueno y barato
+algo simple y accesible
+{robo} mi presupuesto es corto
+quería un modelo más económico
+sin lujo, solo algo que funcione
+quiero gastar poco, ¿cómo hago?
+¿me indicas algo económico?
+procuro algo barato
+lo más simple que tengas
+{robo} que quepa en mi bolsillo
+quería pagar poco, ¿hay manera?
+ER
+Entiendo, podemos buscar con ese cuidado. ¿Qué tipo de estilo prefiere?
+Claro, el presupuesto cuenta. Dígame qué es indispensable para usted.
+Busquemos un buen equilibrio. ¿Cuál es el uso principal de los lentes?
+Comprendo. ¿Prefiere algo simple y discreto?
+Bien. Conversemos sobre lo que importa más, comodidad o estilo.
+Muy bien, cuidar el presupuesto es sensato. ¿Qué color prefiere?
+Perfecto. ¿Cuánto pretende invertir, si quiere decírmelo?
+Le ayudaré con eso. Cuénteme cómo son los lentes de hoy.
+Entendido. ¿Para qué ocasión serían?
+Sin problema. Dígame qué valora más y empezamos por ahí.

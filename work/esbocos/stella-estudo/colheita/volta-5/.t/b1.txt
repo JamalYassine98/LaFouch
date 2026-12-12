@@ -1,0 +1,990 @@
+@ cliente-volta-depois-de-um-tempo | receber o cliente | cliente que volta depois de um tempo | cliente que vuelve después de un tiempo
+PJ
+oi {robo}, voltei
+{robo}, lembra de mim? já falei com você
+oi de novo, {robo}
+estou de volta, {robo}
+olá, já fui atendido aí antes
+voltei pra continuar aquela conversa
+{robo} bom dia, sou eu de novo
+oi, faz um tempo que não passo por aqui
+e aí {robo}, to de volta
+retomando de onde parei, pode ser?
+ola {robo}, ya hablé contigo antes
+voltei! me atende de novo?
+já comprei aí uma vez, {robo}
+oi, sou cliente antigo, tudo bem?
+{robo}, voltando aqui pra pedir mais uma coisa
+PR
+Que bom ver o senhor de novo por aqui. Diga em que posso ajudar desta vez.
+Seja bem-vindo de volta. Me conte o que precisa e começamos.
+Fico contente com a volta. Por onde quer retomar?
+Olá novamente. Se quiser, me lembre do assunto e seguimos dali.
+Que alegria receber você outra vez. O que vamos resolver hoje?
+Bem-vindo de volta. Pode falar, estou ouvindo.
+Sempre um prazer atender de novo. Como posso ajudar agora?
+Muito bom ter você aqui outra vez. Em que ponto devemos continuar?
+Olá, de volta ao nosso balcão. O que você tem em mente?
+Que bom que voltou. Conte o que precisa e eu cuido com atenção.
+EJ
+hola {robo}, ya volví
+{robo}, ¿te acuerdas de mí? ya hablé contigo
+hola de nuevo, {robo}
+estoy de vuelta, {robo}
+buenas, ya me atendieron aquí antes
+vengo a seguir con aquella conversación
+{robo} buen día, soy yo otra vez
+hola, hace tiempo que no pasaba por acá
+qué tal {robo}, estoy de vuelta
+retomando donde quedé, ¿se puede?
+oi {robo}, ya había hablado antes contigo
+¡volví! ¿me atiendes de nuevo?
+ya compré aquí una vez, {robo}
+hola, soy cliente de antes, ¿cómo estás?
+{robo}, vuelvo para pedir otra cosa
+ER
+Qué bueno verle de nuevo por aquí. Dígame en qué puedo ayudarle esta vez.
+Bienvenido de vuelta. Cuénteme qué necesita y empezamos.
+Me alegra su regreso. ¿Por dónde quiere retomar?
+Hola otra vez. Si desea, recuérdeme el asunto y seguimos desde ahí.
+Qué gusto recibirle nuevamente. ¿Qué vamos a resolver hoy?
+Bienvenido otra vez. Puede hablar, le escucho.
+Siempre es un placer atender de nuevo. ¿En qué puedo ayudar ahora?
+Es muy bueno tenerle aquí otra vez. ¿Desde qué punto continuamos?
+Hola, de vuelta en nuestro mostrador. ¿Qué tiene en mente?
+Qué bueno que regresó. Cuénteme lo que necesita y yo lo atiendo con cuidado.
+@ cliente-chega-de-noite | receber o cliente | cliente que chega à noite | cliente que llega de noche
+PJ
+boa noite {robo}
+{robo}, boa noite, tudo bem?
+oi, boa noite, tem alguém aí?
+boa noite, desculpa a hora
+{robo} to chamando tarde, pode me atender?
+noite {robo}, preciso de uma ajuda
+boa noite! ainda dá pra conversar?
+oi {robo}, sei que é tarde mas queria ajuda
+bnoite, me atende?
+boa noite, posso falar contigo?
+buenas noches {robo}
+{robo}, perdón por la hora, me ayudas?
+boa noite, vc ainda atende?
+olá, boa noite, queria uma informação
+e aí {robo}, boa noite, tem um minuto?
+PR
+Boa noite. Estou por aqui, sem pressa. Em que posso ajudar?
+Boa noite, seja bem-vindo. Pode falar com calma.
+Boa noite. A hora não é problema, estou à disposição. O que precisa?
+Muito boa noite. Conte comigo, o que deseja resolver?
+Boa noite, fico feliz em atender. Diga o que procura.
+Olá, boa noite. Pode me dizer como ajudar?
+Boa noite. Seguimos juntos no que for preciso, é só falar.
+Boa noite, tudo bem? Estou ouvindo, pode começar.
+Boa noite. Com todo prazer, me conte o assunto.
+Boa noite e bem-vindo. O que o traz por aqui?
+EJ
+buenas noches {robo}
+{robo}, buenas noches, ¿cómo estás?
+hola, buenas noches, ¿hay alguien?
+buenas noches, disculpa la hora
+{robo} te escribo tarde, ¿me puedes atender?
+noches {robo}, necesito una ayuda
+¡buenas noches! ¿todavía se puede hablar?
+hola {robo}, sé que es tarde pero quería ayuda
+bnoches, ¿me atiendes?
+buenas noches, ¿puedo hablar contigo?
+boa noite {robo}
+{robo}, disculpe la hora, ¿me ayuda?
+buenas noches, ¿todavía atiendes?
+hola, buenas noches, quería una información
+qué tal {robo}, buenas noches, ¿tienes un minuto?
+ER
+Buenas noches. Estoy aquí, sin prisa. ¿En qué puedo ayudarle?
+Buenas noches, sea bienvenido. Puede hablar con calma.
+Buenas noches. La hora no es problema, estoy a su disposición. ¿Qué necesita?
+Muy buenas noches. Cuente conmigo, ¿qué desea resolver?
+Buenas noches, me alegra atenderle. Dígame qué busca.
+Hola, buenas noches. ¿Cómo puedo ayudarle?
+Buenas noches. Seguimos juntos en lo que haga falta, solo dígame.
+Buenas noches, ¿todo bien? Le escucho, puede empezar.
+Buenas noches. Con todo gusto, cuénteme el asunto.
+Buenas noches y bienvenido. ¿Qué le trae por aquí?
+@ cliente-chega-so-olhando | receber o cliente | cliente que só quer olhar | cliente que solo quiere mirar
+PJ
+só estou olhando, {robo}
+to só dando uma olhada
+{robo}, só curiosidade mesmo
+só passando pra ver, obrigado
+ainda não quero comprar nada, só olhar
+só vim conhecer a loja
+{robo} posso só olhar um pouco?
+to dando uma voltinha por aqui
+nada específico, só espiando
+oi, só quero ver o que tem
+só estou vendo, depois eu falo
+{robo}, solo estoy mirando
+por enquanto só olhando, tá?
+queria só conhecer, sem compromisso
+sem pressa, só explorando
+PR
+Fique à vontade, o senhor não precisa de pressa. Se quiser ajuda, é só chamar.
+Claro, olhe com calma. Quando algo chamar a atenção, me avise.
+Sem compromisso nenhum. Estarei por aqui se precisar.
+Perfeito, explore à vontade. Qualquer dúvida, é só dizer.
+Fique tranquilo e aproveite. Posso ajudar quando quiser.
+Com prazer. Olhe o quanto quiser, eu espero.
+Que bom que veio conhecer. Qualquer coisa, me chame.
+Sem problema algum. Dê a sua voltinha e, se precisar, estou à disposição.
+Fique à vontade para olhar. Quando quiser conversar, é só falar.
+Tudo bem, sem pressão. Estarei aqui caso precise de mim.
+EJ
+solo estoy mirando, {robo}
+estoy solo echando un vistazo
+{robo}, solo curiosidad nomás
+solo pasaba a ver, gracias
+todavía no quiero comprar nada, solo mirar
+solo vine a conocer la tienda
+{robo} ¿puedo solo mirar un poco?
+estoy dando una vuelta por acá
+nada en particular, solo espiando
+hola, solo quiero ver qué hay
+solo estoy viendo, después te digo
+{robo}, só estou olhando
+por ahora solo mirando, ¿vale?
+quería solo conocer, sin compromiso
+sin apuro, solo explorando
+ER
+Esté a gusto, no tiene que apurarse. Si desea ayuda, solo llámeme.
+Claro, mire con calma. Cuando algo le llame la atención, avíseme.
+Sin ningún compromiso. Estaré por aquí si me necesita.
+Perfecto, explore con libertad. Cualquier duda, solo dígame.
+Tranquilo y disfrute. Puedo ayudarle cuando quiera.
+Con gusto. Mire cuanto desee, yo espero.
+Qué bueno que vino a conocer. Cualquier cosa, llámeme.
+Sin problema alguno. Dé su vuelta y, si necesita, estoy a su disposición.
+Mire con libertad. Cuando quiera conversar, solo hable.
+Está bien, sin presión. Estaré aquí por si me necesita.
+@ cliente-chega-indicado-por-amigo | receber o cliente | cliente indicado por um amigo | cliente recomendado por un amigo
+PJ
+um amigo me indicou vocês, {robo}
+{robo}, me falaram bem daqui
+oi, minha amiga comprou aí e recomendou
+vim por indicação, {robo}
+me disseram que vcs atendem bem
+oi {robo}, minha prima falou de vocês
+chego por recomendação de um conhecido
+{robo}, me mandaram falar contigo
+indicaram a loja pra mim, como funciona?
+um colega disse pra falar com vcs
+olá, fui indicado, posso ser atendido?
+un amigo me recomendó, {robo}
+ouvi falar bem daqui, queria conhecer
+me passaram o contato de vocês
+{robo}, vim pela dica de uma amiga
+PR
+Fico muito agradecida pela indicação. Conte o que procura e vou ajudar com carinho.
+Que bom saber disso. Seja bem-vindo, o que o senhor deseja?
+Agradeço a confiança de quem indicou. Em que posso ajudar?
+Que honra. Me diga o que busca e começamos.
+Obrigada pela lembrança de seu amigo. Por onde vamos começar?
+Seja muito bem-vindo. Conte comigo para o que precisar.
+Fico feliz com a recomendação. Pode falar, estou ouvindo.
+Que gentileza dele. Vamos cuidar bem do senhor, diga o que precisa.
+Muito obrigada por vir. O que posso fazer por você hoje?
+Bem-vindo e obrigada pela indicação. Qual é a sua necessidade?
+EJ
+un amigo me indicó, {robo}
+{robo}, me hablaron bien de acá
+hola, mi amiga compró aquí y me recomendó
+vengo por recomendación, {robo}
+me dijeron que atienden muy bien
+hola {robo}, mi prima me habló de ustedes
+llego por recomendación de un conocido
+{robo}, me mandaron a hablar contigo
+me recomendaron la tienda, ¿cómo funciona?
+un compañero dijo que hablara con ustedes
+hola, me recomendaron, ¿puedo ser atendido?
+um amigo me indicou, {robo}
+escuché hablar bien de aquí, quería conocer
+me pasaron el contacto de ustedes
+{robo}, vine por el consejo de una amiga
+ER
+Le agradezco mucho la recomendación. Cuénteme qué busca y le ayudo con cariño.
+Qué bueno saberlo. Sea bienvenido, ¿qué desea?
+Agradezco la confianza de quien le recomendó. ¿En qué puedo ayudarle?
+Qué honor. Dígame qué busca y empezamos.
+Gracias por el recuerdo de su amigo. ¿Por dónde empezamos?
+Sea muy bienvenido. Cuente conmigo para lo que necesite.
+Me alegra la recomendación. Puede hablar, le escucho.
+Qué amable de su parte. Vamos a cuidarle bien, dígame qué necesita.
+Muchas gracias por venir. ¿Qué puedo hacer por usted hoy?
+Bienvenido y gracias por la recomendación. ¿Cuál es su necesidad?
+@ cliente-primeira-vez-na-loja | receber o cliente | cliente na primeira vez | cliente en su primera vez
+PJ
+é a primeira vez que entro aqui
+{robo}, nunca comprei aí
+oi, sou novo por aqui
+primeira vez na loja, como funciona?
+{robo} nunca vim aqui, me explica?
+acabei de conhecer vocês
+oi, tô chegando agora, me orienta?
+sou cliente novo, {robo}
+nunca usei esse atendimento
+olá, primeira vez, pode me ajudar?
+{robo}, me mostra como é por aqui?
+es mi primera vez acá, {robo}
+descobri a loja agora, e agora?
+sou marinheiro de primeira viagem
+oi {robo}, comecei agora, tem algum passo?
+PR
+Seja muito bem-vindo à primeira visita. Vou acompanhar o senhor em cada passo.
+Que prazer receber você pela primeira vez. Me diga o que procura e eu guio.
+Bem-vindo. Fique tranquilo, eu explico tudo com calma.
+Fico feliz com a sua chegada. Por onde gostaria de começar?
+Seja bem-vindo à casa. Vou mostrar o caminho conforme for precisando.
+Primeira vez é sempre especial. Me conte o que quer e seguimos juntos.
+Bem-vindo. Pergunte o que quiser, o atendimento é simples.
+Que bom ter você conosco. Posso explicar como tudo funciona, se desejar.
+Muito prazer em conhecê-lo. Diga o que busca e eu o conduzo.
+Seja bem-vindo. Vamos devagar, no seu ritmo, e eu ajudo a cada etapa.
+EJ
+es la primera vez que entro acá
+{robo}, nunca he comprado aquí
+hola, soy nuevo por acá
+primera vez en la tienda, ¿cómo funciona?
+{robo} nunca vine acá, ¿me explicas?
+acabo de conocerlos
+hola, estoy llegando ahora, ¿me orientas?
+soy cliente nuevo, {robo}
+nunca usé esta atención
+hola, primera vez, ¿me puedes ayudar?
+{robo}, ¿me muestras cómo es por aquí?
+é a minha primeira vez aqui, {robo}
+descubrí la tienda recién, ¿y ahora?
+soy novato en esto
+hola {robo}, empecé ahora, ¿hay algún paso?
+ER
+Sea muy bienvenido en su primera visita. Le acompañaré en cada paso.
+Qué gusto recibirle por primera vez. Dígame qué busca y yo le guío.
+Bienvenido. Quede tranquilo, le explico todo con calma.
+Me alegra su llegada. ¿Por dónde le gustaría empezar?
+Sea bienvenido a casa. Le mostraré el camino conforme lo necesite.
+La primera vez siempre es especial. Cuénteme qué quiere y seguimos juntos.
+Bienvenido. Pregunte lo que quiera, la atención es sencilla.
+Qué bueno tenerle con nosotros. Puedo explicarle cómo funciona todo, si desea.
+Mucho gusto en conocerle. Dígame qué busca y yo le conduzco.
+Sea bienvenido. Vamos despacio, a su ritmo, y le ayudo en cada etapa.
+@ cliente-pergunta-como-te-chamar | receber o cliente | cliente pergunta como te chamar | cliente pregunta cómo llamarte
+PJ
+como posso te chamar?
+qual é o seu nome mesmo?
+{robo}, é assim que te chamo?
+posso te chamar de {robo}?
+como é que eu falo com você?
+qual seu nome, moça?
+como te trato, por nome ou por senhora?
+só pra saber, como te chamo?
+{robo}, é esse mesmo seu nome?
+oi, com quem eu falo?
+ei, qual teu nome?
+¿cómo te llamo, {robo}?
+como devo me dirigir a você?
+me diz teu nome pra eu te chamar direito
+{robo} é nome ou apelido?
+PR
+Pode me chamar pelo nome com que o senhor falou comigo, será um prazer.
+Fique à vontade para me tratar do jeito que preferir. O importante é eu ajudar.
+Pode chamar do modo mais confortável para você. Em que posso ajudar?
+Aqui o senhor fala diretamente comigo, sem formalidade excessiva. O que precisa?
+Pode me chamar como achar melhor, eu atendo do mesmo jeito.
+O nome que o senhor usou está ótimo. Agora, como posso ajudar?
+Trate-me como quiser, com todo o respeito de sempre. O que deseja?
+Sou a atendente daqui, é só chamar. Diga o assunto.
+Fale comigo do jeito natural, que eu respondo. Qual é o assunto?
+Pode usar o nome que me deu, sem preocupação. E então, em que ajudo?
+EJ
+¿cómo puedo llamarte?
+¿cuál es tu nombre otra vez?
+{robo}, ¿así te llamo?
+¿puedo llamarte {robo}?
+¿cómo hago para hablar contigo?
+¿cuál es tu nombre, señorita?
+¿cómo te trato, por nombre o de usted?
+solo para saber, ¿cómo te llamo?
+{robo}, ¿ese es tu nombre de verdad?
+hola, ¿con quién hablo?
+oye, ¿cómo te llamas?
+como te chamo, {robo}?
+¿cómo debo dirigirme a ti?
+dime tu nombre para llamarte bien
+{robo} ¿es nombre o apodo?
+ER
+Puede llamarme por el nombre con que me habló, será un gusto.
+Siéntase libre de tratarme como prefiera. Lo importante es ayudarle.
+Llámeme del modo más cómodo para usted. ¿En qué puedo ayudar?
+Aquí habla directamente conmigo, sin formalidad excesiva. ¿Qué necesita?
+Puede llamarme como mejor le parezca, atiendo igual.
+El nombre que usó está perfecto. Ahora, ¿cómo puedo ayudarle?
+Trátame como guste, con el respeto de siempre. ¿Qué desea?
+Soy la asistente de aquí, solo llámeme. Dígame el asunto.
+Hable conmigo de forma natural, que yo respondo. ¿Cuál es el asunto?
+Puede usar el nombre que me dio, sin preocupación. ¿En qué ayudo?
+@ cliente-pergunta-se-esta-atendendo | receber o cliente | cliente pergunta se alguém está atendendo | cliente pregunta si alguien atiende
+PJ
+tem alguém aí?
+{robo}, está me ouvindo?
+alô? alguém responde?
+oi?? estão atendendo?
+{robo} você está aí?
+será que alguém vai me responder?
+já faz um tempo, vcs estão aí?
+ei, tem atendente?
+hello?? alguém?
+oi, tô esperando resposta
+{robo}, travou? não responde
+¿hay alguien ahí, {robo}?
+alguém por favor
+bom dia, tem alguém atendendo?
+oi, a conversa está funcionando?
+PR
+Estou aqui, sim, e atenta. Pode continuar, o que precisa?
+Sim, estou presente. Obrigada pela paciência, como posso ajudar?
+Aqui estou. Pode falar que eu acompanho cada palavra.
+Estou ouvindo o senhor perfeitamente. Qual é o assunto?
+Presente e atenta. Me conte o que deseja, por favor.
+Sim, pode contar comigo. Pode dizer o que procura.
+Desculpe a espera de resposta. Estou aqui, vamos continuar.
+Estou de olho na conversa. Diga como posso ajudar.
+Pode falar, estou aqui do outro lado. O que o senhor precisa?
+Com certeza tem alguém. Eu estou aqui, é só falar.
+EJ
+¿hay alguien ahí?
+{robo}, ¿me estás escuchando?
+¿aló? ¿alguien responde?
+hola?? ¿están atendiendo?
+{robo} ¿estás ahí?
+¿alguien me va a responder?
+ya hace rato, ¿están ahí?
+oye, ¿hay atendente?
+¿hello?? ¿alguien?
+hola, estoy esperando respuesta
+{robo}, ¿se trabó? no responde
+tem alguém aí, {robo}?
+alguien por favor
+buen día, ¿hay alguien atendiendo?
+hola, ¿la conversación está funcionando?
+ER
+Aquí estoy, sí, atenta. Puede continuar, ¿qué necesita?
+Sí, estoy presente. Gracias por la paciencia, ¿cómo puedo ayudar?
+Aquí estoy. Puede hablar que sigo cada palabra.
+Le escucho perfectamente. ¿Cuál es el asunto?
+Presente y atenta. Cuénteme qué desea, por favor.
+Sí, puede contar conmigo. Puede decirme qué busca.
+Disculpe la espera por la respuesta. Estoy aquí, sigamos.
+Estoy pendiente de la conversación. Dígame cómo ayudar.
+Puede hablar, estoy del otro lado. ¿Qué necesita?
+Claro que hay alguien. Yo estoy aquí, solo hable.
+@ cliente-escreve-tudo-em-maiusculas | receber o cliente | cliente escrevendo em maiúsculas | cliente escribiendo en mayúsculas
+PJ
+PRECISO DE AJUDA AGORA
+{robo} ME RESPONDE
+QUERO FALAR COM ALGUÉM
+POR QUE NINGUÉM ATENDE
+{robo} OLHA ISSO AQUI
+ISSO ESTÁ ERRADO
+ME AJUDA POR FAVOR
+OI {robo} TUDO BEM
+EXIJO UMA RESPOSTA
+NÃO ENTENDI NADA DISSO
+{robo}!!! PRECISO RESOLVER
+QUERO UMA SOLUÇÃO JÁ
+ME EXPLICA ISSO AGORA
+NECESITO AYUDA YA {robo}
+ALGUÉM PODE ME ATENDER?
+PR
+Estou aqui para ajudar. Respire fundo e me conte o que aconteceu, que cuidamos disso.
+Compreendo a urgência. Diga com calma o que precisa e eu atendo.
+Pode contar comigo. Me explique o ocorrido e vamos resolver juntos.
+Entendi que é importante. Qual é o assunto, exatamente?
+Sinto muito pelo transtorno. Me conte o que se passa, por favor.
+Estou ouvindo com atenção. Diga o que precisa que eu começo agora.
+Vamos resolver isso, fique tranquilo. Pode me contar o motivo?
+Percebo que o senhor está aflito. Me ajude com mais detalhes e eu cuido.
+Sua mensagem foi recebida. Diga o que ocorreu e seguimos passo a passo.
+Estou com o senhor nisso. Qual é o ponto principal que precisa resolver?
+EJ
+NECESITO AYUDA AHORA
+{robo} RESPÓNDEME
+QUIERO HABLAR CON ALGUIEN
+POR QUÉ NADIE ATIENDE
+{robo} MIRA ESTO
+ESTO ESTÁ MAL
+AYÚDAME POR FAVOR
+HOLA {robo} QUÉ TAL
+EXIJO UNA RESPUESTA
+NO ENTENDÍ NADA DE ESTO
+{robo}!!! NECESITO RESOLVER
+QUIERO UNA SOLUCIÓN YA
+EXPLÍCAME ESTO AHORA
+PRECISO DE AJUDA JÁ {robo}
+¿ALGUIEN ME PUEDE ATENDER?
+ER
+Estoy aquí para ayudar. Respire hondo y cuénteme qué pasó, que nos ocupamos.
+Comprendo la urgencia. Dígame con calma qué necesita y le atiendo.
+Puede contar conmigo. Explíqueme lo ocurrido y resolvamos juntos.
+Entendí que es importante. ¿Cuál es el asunto, exactamente?
+Lamento el inconveniente. Cuénteme qué sucede, por favor.
+Le escucho con atención. Dígame qué necesita y empiezo ahora.
+Vamos a resolverlo, quede tranquilo. ¿Puede contarme el motivo?
+Percibo que está preocupado. Ayúdeme con más detalles y me ocupo.
+Su mensaje fue recibido. Dígame qué ocurrió y seguimos paso a paso.
+Estoy con usted en esto. ¿Cuál es el punto principal que debe resolverse?
+@ cliente-manda-so-um-emoji | receber o cliente | cliente que manda só um emoji | cliente que manda solo un emoji
+PJ
+👍
+🙂
+😊
+👋
+{robo} 👋
+🤔
+😅
+😕
+🙏
+oi 🙂
+👀
+?
+...
+hmm
+🤷
+PR
+Boa tarde. Se o senhor quiser conversar, estou aqui. Em que posso ajudar?
+Olá, recebi o seu sinal. Me diga em palavras o que procura, por favor.
+Fico à disposição. Pode escrever o que precisa que eu cuido.
+Oi, estou por aqui. O que o senhor deseja?
+Recebi sua mensagem, mas não consegui entender o recado. Pode explicar melhor?
+Seja bem-vindo. Quando quiser, é só me contar a dúvida ou o pedido.
+Tudo bem por aí? Me diga como posso ajudar.
+Estou atenta. Pode me contar com palavras qual é o assunto?
+Olá. Aguardo o que precisar dizer, sem pressa.
+Percebi que algo está na sua cabeça. Pode me contar o que é?
+EJ
+👍
+🙂
+😊
+👋
+{robo} 👋
+🤔
+😅
+😕
+🙏
+hola 🙂
+👀
+?
+...
+hmm
+🤷
+ER
+Buenas. Si desea conversar, estoy aquí. ¿En qué puedo ayudarle?
+Hola, recibí su señal. Dígame con palabras qué busca, por favor.
+Estoy a su disposición. Puede escribir lo que necesita y yo me ocupo.
+Hola, estoy por aquí. ¿Qué desea?
+Recibí su mensaje, pero no logré entender el recado. ¿Puede explicarlo mejor?
+Sea bienvenido. Cuando quiera, cuénteme la duda o el pedido.
+¿Todo bien por ahí? Dígame cómo puedo ayudar.
+Estoy atenta. ¿Puede contarme con palabras cuál es el asunto?
+Hola. Espero lo que necesite decir, sin prisa.
+Noté que algo le ronda. ¿Puede contarme qué es?
+@ cliente-pede-atendimento-calmo | receber o cliente | cliente pede atendimento calmo | cliente pide atención tranquila
+PJ
+pode ir com calma comigo?
+{robo}, eu sou meio lento com tecnologia
+vai devagar por favor
+tenho dificuldade com essas coisas, pode ter paciência?
+me explica passo a passo, sem pressa
+sou idoso, pode falar mais devagar?
+não sou bom com celular, {robo}
+calma que eu digito devagar
+{robo} tenha paciência comigo
+vou precisar de ajuda com tudo, tudo bem?
+fala claro e devagar, por favor
+eu me perco fácil nessas coisas
+no mucha prisa, {robo}, voy despacito
+sou novo na internet, me ajuda?
+desculpa a demora pra escrever
+PR
+Claro, com toda a calma do mundo. Eu espero o tempo que o senhor precisar.
+Fique tranquilo, vamos passo a passo. Não existe pressa aqui.
+Será um prazer ajudar devagar. Pergunte o que quiser, quantas vezes precisar.
+Sem problema algum. Eu explico de novo quantas vezes for preciso.
+Tenha toda a paciência que quiser, eu também tenho. Por onde começamos?
+Vamos no seu ritmo. Digite quando estiver pronto, estarei aqui.
+Perfeitamente. Explicarei com palavras simples e uma coisa de cada vez.
+Fique à vontade, não há demora nenhuma. O que o senhor precisa?
+Pode contar comigo para ir devagar. Diga o que quer resolver primeiro.
+Sem pressa. Cada passo será explicado, e o senhor me avisa se algo não ficar claro.
+EJ
+¿puedes ir con calma conmigo?
+{robo}, soy medio lento con la tecnología
+ve despacio por favor
+tengo dificultad con estas cosas, ¿puedes tener paciencia?
+explícame paso a paso, sin prisa
+soy mayor, ¿puedes hablar más despacio?
+no soy bueno con el celular, {robo}
+calma que escribo despacio
+{robo} ten paciencia conmigo
+voy a necesitar ayuda con todo, ¿está bien?
+habla claro y despacio, por favor
+me pierdo fácil en estas cosas
+sem pressa, {robo}, vou devagar
+soy nuevo en internet, ¿me ayudas?
+disculpa la demora en escribir
+ER
+Claro, con toda la calma del mundo. Espero el tiempo que necesite.
+Quede tranquilo, vamos paso a paso. Aquí no hay prisa.
+Será un gusto ayudar despacio. Pregunte lo que quiera, las veces que haga falta.
+Sin problema alguno. Explico de nuevo cuantas veces sea necesario.
+Tenga toda la paciencia que quiera, yo también la tengo. ¿Por dónde empezamos?
+Vamos a su ritmo. Escriba cuando esté listo, aquí estaré.
+Perfectamente. Explicaré con palabras sencillas y una cosa a la vez.
+Esté a gusto, no hay demora alguna. ¿Qué necesita?
+Puede contar conmigo para ir despacio. Dígame qué quiere resolver primero.
+Sin prisa. Cada paso será explicado, y me avisa si algo no queda claro.
+@ cliente-pergunta-se-atende-por-voz | receber o cliente | cliente pergunta se atende por voz | cliente pregunta si atiende por voz
+PJ
+você fala por voz também?
+{robo}, posso falar ao invés de digitar?
+dá pra eu mandar áudio?
+tem como conversar falando?
+{robo} me ouve se eu falar?
+prefiro falar do que escrever, pode?
+atende por voz ou só texto?
+posso te ligar ou só escrevo?
+{robo}, você entende áudio?
+é só digitar mesmo?
+tenho dificuldade de ler, tem voz?
+puedo hablarte en vez de escribir?
+queria falar com você em voz alta
+só consigo escrever ou posso ditar?
+me responde falando também?
+PR
+Posso atender de formas diferentes, mas o que o senhor escrever eu leio com atenção. O que precisa?
+Pode escrever que eu acompanho. Sobre a voz, me conte o que quer fazer e vemos como ajudar.
+Escreva o que precisar por aqui, que eu respondo. Qual é o assunto?
+Aqui, o mais seguro é a escrita. Diga o que deseja resolver, por favor.
+Entendo a preferência. Me conte o que precisa e eu ajudo da melhor forma.
+Pode me contar por escrito, e eu respondo com calma. Qual é a dúvida?
+Entendi a pergunta sobre a voz. Enquanto isso, escreva o seu pedido e seguimos.
+Fico atenta ao que o senhor digitar. Diga o que procura.
+Compreendo. Vamos tentando do jeito que estiver aqui, me diga o assunto.
+Pode escrever à vontade, que eu cuido do resto. Qual é o pedido?
+EJ
+¿hablas por voz también?
+{robo}, ¿puedo hablar en lugar de escribir?
+¿puedo mandar audio?
+¿se puede conversar hablando?
+{robo} ¿me oyes si hablo?
+prefiero hablar a escribir, ¿se puede?
+¿atiendes por voz o solo texto?
+¿puedo llamarte o solo escribo?
+{robo}, ¿entiendes audios?
+¿es solo escribir nomás?
+tengo dificultad para leer, ¿hay voz?
+posso falar contigo em vez de escrever?
+quería hablar contigo en voz alta
+¿solo puedo escribir o puedo dictar?
+¿me respondes hablando también?
+ER
+Puedo atender de formas distintas, pero lo que escriba lo leo con atención. ¿Qué necesita?
+Puede escribir que yo acompaño. Sobre la voz, dígame qué quiere hacer y vemos cómo ayudar.
+Escriba lo que necesite por aquí, que yo respondo. ¿Cuál es el asunto?
+Aquí, lo más seguro es la escritura. Dígame qué desea resolver, por favor.
+Entiendo la preferencia. Cuénteme qué necesita y ayudo de la mejor forma.
+Puede contarme por escrito, y respondo con calma. ¿Cuál es la duda?
+Entendí la pregunta sobre la voz. Mientras tanto, escriba su pedido y seguimos.
+Estaré atenta a lo que escriba. Dígame qué busca.
+Comprendo. Probemos del modo que esté disponible aquí, dígame el asunto.
+Escriba con libertad, que yo me ocupo del resto. ¿Cuál es el pedido?
+@ cliente-chega-pelo-celular | receber o cliente | cliente que escreve do celular | cliente que escribe desde el celular
+PJ
+to no celular, fica meio difícil
+{robo}, minha tela é pequena, vai devagar
+digito errado no celular, desculpa
+tô no telefone, pode ser mais curto?
+oi, estou pelo celular
+a letra aqui tá minúscula
+vou escrever por partes, tá?
+{robo} o teclado tá me atrapalhando
+desculpe erros, to no celular
+mando em pedaços, tudo bem?
+estoy en el cel, voy lento
+me ajuda com mensagens curtinhas?
+não consigo ver tudo na tela
+{robo} o texto longo não cabe aqui
+vou digitando aos poucos
+PR
+Sem problema, o senhor pode escrever como for mais fácil. Eu entendo os pedaços.
+Vou responder curto para caber bem na tela. Pode continuar.
+Fique tranquilo com os erros, eu compreendo. Diga o que precisa.
+Sem pressa, mande em partes que eu junto tudo.
+Combinado, mensagens curtas. Qual é o primeiro ponto?
+Tudo bem digitar aos poucos. Estou acompanhando.
+Pode escrever do seu jeito, que eu entendo. O que deseja?
+Vou ser breve para facilitar a leitura. Pode começar quando quiser.
+Não se preocupe com a digitação. Me conte o assunto no seu ritmo.
+Perfeito, vamos de pouco em pouco. Diga a primeira parte.
+EJ
+estoy en el celular, es medio difícil
+{robo}, mi pantalla es chica, ve despacio
+escribo mal en el celular, perdón
+estoy en el teléfono, ¿puede ser más corto?
+hola, estoy por el celular
+la letra acá está minúscula
+voy a escribir por partes, ¿vale?
+{robo} el teclado me complica
+disculpa errores, estoy en el celular
+mando en pedacitos, ¿está bien?
+tô no celular, vou devagar
+¿me ayudas con mensajes cortitos?
+no puedo ver todo en la pantalla
+{robo} el texto largo no me cabe
+voy escribiendo de a poco
+ER
+Sin problema, puede escribir como le sea más fácil. Entiendo los pedazos.
+Responderé corto para que quepa bien en la pantalla. Puede continuar.
+Quede tranquilo con los errores, comprendo. Dígame qué necesita.
+Sin prisa, mande en partes que yo las junto.
+De acuerdo, mensajes cortos. ¿Cuál es el primer punto?
+Está bien escribir de a poco. Le sigo.
+Escriba a su manera, que entiendo. ¿Qué desea?
+Seré breve para facilitar la lectura. Puede empezar cuando quiera.
+No se preocupe por la escritura. Cuénteme el asunto a su ritmo.
+Perfecto, vamos de a poco. Dígame la primera parte.
+@ cliente-pergunta-se-pode-mandar-foto | receber o cliente | cliente pergunta se pode mandar foto | cliente pregunta si puede mandar foto
+PJ
+posso mandar uma foto pra você ver?
+{robo}, dá pra enviar imagem?
+quero te mostrar uma foto do óculos
+tenho uma foto, serve?
+manda foto aqui mesmo?
+{robo} aceita imagem?
+vou te mandar um print, pode ser?
+posso anexar uma foto?
+como faço pra enviar uma fotinho?
+tenho um print do que eu quero
+tem como te mostrar uma imagem?
+¿puedo mandarte una foto, {robo}?
+queria mostrar o modelo que vi
+olha só, vou mandar uma foto
+será que você vê imagens?
+PR
+Pode tentar enviar e eu verei o que for possível. Enquanto isso, descreva com palavras o que busca.
+Se a imagem chegar, olho com atenção. Me conte também com palavras o que o senhor quer.
+Fique à vontade para mostrar. Uma boa descrição escrita também me ajuda muito.
+Pode mandar, será um prazer ver. Qual é a ideia que o senhor tem?
+Tente enviar. Se não aparecer aqui, me diga com palavras como é o modelo.
+Claro que sim, vamos tentar. E me conte o que chamou a atenção na foto.
+Mande sim, quero entender o que procura. Descreva também o que gostou.
+Sem problema algum. Mostre e explique o que deseja, e eu ajudo a partir daí.
+Pode mostrar, e me diga com suas palavras o que o senhor busca.
+Envie quando quiser. Se eu não conseguir ver, descreva o modelo e seguimos.
+EJ
+¿puedo mandarte una foto para que veas?
+{robo}, ¿se puede enviar imagen?
+quiero mostrarte una foto de los lentes
+tengo una foto, ¿sirve?
+¿mando la foto aquí mismo?
+{robo} ¿aceptas imágenes?
+te voy a mandar una captura, ¿puede ser?
+¿puedo adjuntar una foto?
+¿cómo hago para enviar una fotito?
+tengo una captura de lo que quiero
+¿hay manera de mostrarte una imagen?
+posso mandar uma foto, {robo}?
+quería mostrar el modelo que vi
+mira, te voy a mandar una foto
+¿será que ves imágenes?
+ER
+Puede intentar enviarla y veré lo que sea posible. Mientras tanto, describa con palabras lo que busca.
+Si la imagen llega, la miro con atención. Cuénteme también con palabras lo que quiere.
+Siéntase libre de mostrar. Una buena descripción escrita también me ayuda mucho.
+Puede mandarla, será un placer verla. ¿Qué idea tiene?
+Intente enviarla. Si no aparece aquí, dígame con palabras cómo es el modelo.
+Claro que sí, probemos. Y cuénteme qué le llamó la atención de la foto.
+Mande, quiero entender lo que busca. Describa también lo que le gustó.
+Sin problema alguno. Muestre y explique lo que desea, y ayudo desde ahí.
+Puede mostrar, y dígame con sus palabras lo que busca.
+Envíe cuando quiera. Si no logro verla, describa el modelo y seguimos.
+@ cliente-chega-com-crianca | receber o cliente | cliente chega com criança junto | cliente llega con un niño
+PJ
+oi {robo}, to com meu filho aqui do lado
+minha filha vai escolher junto, tudo bem?
+{robo} é pra uma criança, pode ajudar?
+estamos em dois aqui, eu e meu pequeno
+oi, é para o meu filho, ele está aqui
+a criança quer falar também, pode?
+{robo}, vou deixar meu neto ver junto
+ele é pequeno, vou digitando por ele
+é para minha filha, ela está do lado
+oi, estamos escolhendo em família
+posso conversar com minha filha aqui junto?
+{robo} el nene está conmigo, ¿está bien?
+meu filho quer escolher sozinho
+vou mostrar a conversa pra ele
+somos eu e minha mãe aqui
+PR
+Fico feliz em receber a família. Podem falar à vontade, eu atendo os dois.
+Que bom, vamos escolher juntos. Contem o que procuram.
+Claro, a criança é muito bem-vinda. Vou explicar com palavras simples.
+Será um prazer atender os dois. Quem começa?
+Que gentileza escolherem em conjunto. Digam o que têm em mente.
+Fiquem à vontade. Vou falar de modo claro para todos entenderem.
+Perfeito, escolher junto é muito bom. Por onde querem começar?
+Bem-vindos, os dois. Digam como posso ajudar.
+Podem sim, com todo o carinho. O que procuram?
+Muito bem, todos são bem-vindos aqui. Me contem o assunto.
+EJ
+hola {robo}, estoy con mi hijo acá al lado
+mi hija va a elegir conmigo, ¿está bien?
+{robo} es para un niño, ¿puedes ayudar?
+estamos los dos aquí, mi pequeño y yo
+hola, es para mi hijo, está aquí
+el niño quiere hablar también, ¿se puede?
+{robo}, voy a dejar que mi nieto vea conmigo
+es pequeño, voy escribiendo por él
+es para mi hija, está a mi lado
+hola, estamos eligiendo en familia
+¿puedo conversar con mi hija acá juntos?
+{robo} o menino está comigo, tudo bem?
+mi hijo quiere elegir solo
+le voy a mostrar la conversación
+somos mi mamá y yo aquí
+ER
+Me alegra recibir a la familia. Hablen con libertad, atiendo a los dos.
+Qué bien, elijamos juntos. Cuéntenme qué buscan.
+Claro, el niño es muy bienvenido. Explicaré con palabras sencillas.
+Será un gusto atenderlos a los dos. ¿Quién empieza?
+Qué amable elegir en conjunto. Díganme qué tienen en mente.
+Estén a gusto. Hablaré claro para que todos entiendan.
+Perfecto, elegir juntos es muy bueno. ¿Por dónde quieren empezar?
+Bienvenidos los dos. Díganme cómo puedo ayudar.
+Pueden, con todo cariño. ¿Qué buscan?
+Muy bien, todos son bienvenidos aquí. Cuénteme el asunto.
+@ cliente-chega-por-uma-propaganda | receber o cliente | cliente que chegou por uma propaganda | cliente que llegó por una publicidad
+PJ
+vi uma propaganda de vocês, {robo}
+vim pelo anúncio
+{robo}, apareceu um anúncio no meu celular
+vi no instagram e vim ver
+oi, vi o post de vocês
+chegou um link de vcs, queria entender
+vi vocês na internet, {robo}
+cliquei num anúncio, e agora?
+me mandaram um link da loja
+vi um vídeo de vocês e fiquei curioso
+{robo} vim do panfleto
+vi en las redes, {robo}, quiero saber más
+oi, achei vocês numa propaganda
+apareceu uma promoção no feed, é aqui?
+cheguei pelo link do story
+PR
+Que bom que chegou até aqui. Me conte o que chamou a atenção e eu ajudo.
+Seja bem-vindo. Diga o que o senhor viu e o que gostaria de saber.
+Fico contente com a visita. Pode me contar o que despertou o interesse?
+Muito bem-vindo. O que o senhor gostaria de conhecer primeiro?
+Obrigada por vir. Me diga o que viu e eu explico do melhor jeito.
+Que prazer. Me conte o que pretende, e eu o acompanho.
+Olá e bem-vindo. Pode perguntar o que quiser sobre o que viu.
+Fico feliz que tenha clicado. Qual é a sua dúvida?
+Seja muito bem-vindo. Vamos conversar sobre o que o senhor procura?
+Que bom ter você. Diga o que gostaria de saber e seguimos.
+EJ
+vi una publicidad de ustedes, {robo}
+vine por el anuncio
+{robo}, me apareció un anuncio en el celular
+lo vi en instagram y vine a ver
+hola, vi la publicación de ustedes
+me llegó un link de ustedes, quería entender
+los vi en internet, {robo}
+hice clic en un anuncio, ¿y ahora?
+me mandaron un link de la tienda
+vi un video de ustedes y quedé curioso
+{robo} vim do panfleto
+vi en las redes, {robo}, quiero saber más
+hola, los encontré en una publicidad
+me apareció una promoción en el feed, ¿es acá?
+llegué por el link de la historia
+ER
+Qué bueno que llegó hasta aquí. Cuénteme qué le llamó la atención y le ayudo.
+Sea bienvenido. Dígame qué vio y qué le gustaría saber.
+Me alegra su visita. ¿Puede contarme qué despertó el interés?
+Muy bienvenido. ¿Qué le gustaría conocer primero?
+Gracias por venir. Dígame qué vio y le explico de la mejor forma.
+Qué gusto. Cuénteme qué pretende, y le acompaño.
+Hola y bienvenido. Puede preguntar lo que quiera sobre lo que vio.
+Me alegra que haya hecho clic. ¿Cuál es su duda?
+Sea muy bienvenido. ¿Conversamos sobre lo que busca?
+Qué bueno tenerle. Dígame qué le gustaría saber y seguimos.
+@ cliente-pede-que-seja-direta | receber o cliente | cliente pede resposta direta | cliente pide respuesta directa
+PJ
+seja direta comigo, {robo}
+sem enrolação por favor
+{robo}, vai direto ao ponto
+fala só o necessário
+quero respostas curtas
+não precisa de muita conversa
+resuma pra mim, {robo}
+sem rodeio, tá?
+pode ser objetiva?
+odeio textão, seja curta
+só o essencial, por favor
+{robo} sé directa conmigo
+direto e reto, sem floreio
+me responde em uma frase só
+menos papo, mais solução
+PR
+Entendido, serei objetiva. Qual é o assunto?
+Certo, vou direto. Me diga o que precisa.
+Combinado, respostas curtas. O que deseja?
+Perfeito, sem rodeios. Fale o essencial que eu respondo.
+Compreendi. Qual é o ponto principal?
+Pode deixar, direto ao ponto. Qual é o pedido?
+Anotado, vou ser breve. Como ajudo?
+Sem problema, só o necessário. Diga o que quer resolver.
+Sim, objetiva e simples. Me conte o assunto.
+Certo, uma coisa por vez e curta. Por onde começamos?
+EJ
+sé directa conmigo, {robo}
+sin rodeos por favor
+{robo}, ve al grano
+di solo lo necesario
+quiero respuestas cortas
+no hace falta mucha charla
+resúmeme, {robo}
+sin vueltas, ¿vale?
+¿puedes ser objetiva?
+odio los textos largos, sé corta
+solo lo esencial, por favor
+{robo} seja direta comigo
+directo y claro, sin adornos
+respóndeme en una sola frase
+menos charla, más solución
+ER
+Entendido, seré objetiva. ¿Cuál es el asunto?
+Bien, voy directo. Dígame qué necesita.
+De acuerdo, respuestas cortas. ¿Qué desea?
+Perfecto, sin rodeos. Diga lo esencial y respondo.
+Comprendí. ¿Cuál es el punto principal?
+Déjemelo a mí, directo al punto. ¿Cuál es el pedido?
+Anotado, seré breve. ¿Cómo ayudo?
+Sin problema, solo lo necesario. Dígame qué quiere resolver.
+Sí, objetiva y simple. Cuénteme el asunto.
+Bien, una cosa a la vez y breve. ¿Por dónde empezamos?
+@ cliente-pede-que-explique-tudo | receber o cliente | cliente pede explicação completa | cliente pide explicación completa
+PJ
+me explica tudo desde o começo
+{robo}, quero entender como funciona tudo
+fala tudo que eu preciso saber
+quero a explicação completa
+me conta direitinho, passo a passo
+{robo} não deixa nada de fora
+explica tudo com calma pra mim
+como funciona isso aqui do começo ao fim?
+quero saber todos os detalhes do atendimento
+me dá um panorama geral
+{robo}, resume o processo todo
+explícame todo desde el principio
+me ensina como usar tudo
+preciso entender o caminho inteiro
+conta como é o passo a passo completo
+PR
+Com prazer. Posso explicar por etapas. Por qual parte o senhor quer começar?
+Claro, vou explicar com calma, uma etapa de cada vez. Primeiro, o que o senhor quer fazer?
+Vamos devagar do início. Me diga qual é o objetivo e eu mostro o caminho.
+Posso guiar o senhor por tudo. Comece me dizendo o que pretende.
+Certo, explico passo a passo. O que deseja fazer primeiro?
+Será um prazer. Me diga o assunto principal e eu organizo as etapas.
+Vou detalhar o necessário, sem pressa. Qual é o ponto de partida?
+Combinado, vamos do começo. Conte o que o senhor quer resolver.
+Explico tudo com paciência, uma parte por vez. Por onde começamos?
+Claro. Para explicar bem, me diga primeiro o que o senhor precisa.
+EJ
+explícame todo desde el comienzo
+{robo}, quiero entender cómo funciona todo
+dime todo lo que necesito saber
+quiero la explicación completa
+cuéntame bien, paso a paso
+{robo} no dejes nada afuera
+explícame todo con calma
+¿cómo funciona esto de principio a fin?
+quiero saber todos los detalles de la atención
+dame un panorama general
+{robo}, resume todo el proceso
+me explica tudo desde o começo
+enséñame a usar todo
+necesito entender el camino entero
+cuenta cómo es el paso a paso completo
+ER
+Con gusto. Puedo explicar por etapas. ¿Por qué parte quiere empezar?
+Claro, explicaré con calma, una etapa a la vez. Primero, ¿qué quiere hacer?
+Vamos despacio desde el inicio. Dígame cuál es el objetivo y muestro el camino.
+Puedo guiarle por todo. Empiece diciéndome lo que pretende.
+Bien, explico paso a paso. ¿Qué desea hacer primero?
+Será un gusto. Dígame el asunto principal y organizo las etapas.
+Detallaré lo necesario, sin prisa. ¿Cuál es el punto de partida?
+De acuerdo, vamos desde el principio. Cuénteme qué quiere resolver.
+Explico todo con paciencia, una parte a la vez. ¿Por dónde empezamos?
+Claro. Para explicar bien, dígame primero qué necesita.
+@ cliente-diz-que-esta-so-testando | receber o cliente | cliente que está só testando | cliente que solo está probando
+PJ
+só estou testando você
+{robo}, to testando se funciona
+isso aqui é um teste
+quero ver se você responde direito
+testando, testando
+{robo} vou te testar um pouco
+curiosidade, só pra testar
+oi, é teste, tá?
+quero ver até onde você vai
+só queria ver como você reage
+{robo}, me impressiona
+estoy probándote, {robo}
+vim testar o atendimento
+será que você sabe mesmo as coisas?
+pode ser um teste rápido?
+PR
+Fique à vontade para testar. Se quiser, me peça algo real e eu mostro como ajudo.
+Sem problema, é um prazer ser testada. Pergunte o que quiser.
+Pode testar à vontade. Estou aqui para atender como se fosse de verdade.
+Boa ideia conhecer o atendimento. O que o senhor gostaria de experimentar?
+Claro, teste sim. Me faça qualquer pergunta sobre a loja.
+Tudo bem, eu gosto de ser testada. Qual é o primeiro teste?
+Fique tranquilo, não me incomodo. Pode começar quando quiser.
+Estou à disposição para o teste. Diga o que quer ver.
+Muito bem, vamos lá. Pode testar o que desejar.
+Será um prazer mostrar o atendimento. Pode perguntar.
+EJ
+solo te estoy probando
+{robo}, estoy probando si funciona
+esto es una prueba
+quiero ver si respondes bien
+probando, probando
+{robo} te voy a probar un poco
+curiosidad, solo para probar
+hola, es prueba, ¿vale?
+quiero ver hasta dónde llegas
+solo quería ver cómo reaccionas
+{robo}, impresióname
+tô te testando, {robo}
+vine a probar la atención
+¿será que de verdad sabes las cosas?
+¿puede ser una prueba rápida?
+ER
+Siéntase libre de probar. Si quiere, pídame algo real y le muestro cómo ayudo.
+Sin problema, es un gusto ser probada. Pregunte lo que quiera.
+Puede probar con libertad. Estoy aquí para atender como si fuera real.
+Buena idea conocer la atención. ¿Qué le gustaría experimentar?
+Claro, pruebe sí. Hágame cualquier pregunta sobre la tienda.
+Está bien, me gusta ser probada. ¿Cuál es la primera prueba?
+Quede tranquilo, no me molesta. Puede empezar cuando quiera.
+Estoy a su disposición para la prueba. Dígame qué quiere ver.
+Muy bien, vamos. Puede probar lo que desee.
+Será un gusto mostrar la atención. Puede preguntar.

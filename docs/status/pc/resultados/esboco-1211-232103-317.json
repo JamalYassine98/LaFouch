@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:49:08",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.32,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:04:30",
+ "minutos": 15.2,
+ "resumo": "Entreguei as 102 situações novas de Lulinet/trabalho, nas duas línguas, e já subi tudo no ramo `pc/esboco/esboco-1211-232103-317`.\n\n**Arquivos** (os dois em `work/esbocos/stella-estudo/colheita/volta-5/`):\n- `lulinet-trabalho-pt.jsonl` — 102 situações\n- `lulinet-trabalho-es.jsonl` — as mesmas 102, com as mesmas chaves\n\n**Por grupo:**\n- Receber o cliente: 18\n- O que o cliente procura: 22\n- O pedido: 20\n- As dúvidas: 20\n- Encerrar o atendimento: 22\n\n**Conferência com python3**, nos dois arquivos:\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas.\n- Nenhum dígito nas respostas e nenhuma resposta com mais de 25 palavras.\n- Nenhuma chave repetida dentro dos arquivos, nem em relação às 986 de `chaves.txt` ou às 57 da volta 4. Duas chaves colidiram e eu as renomeei.\n- As chaves são iguais em pt e es.\n- Não rodei nenhuma prova ou teste do app, como o pedido mandava.\n\n**Limites:**\n- **Em pé, sem commit:** a pasta `.t/` (rascunhos e montador) ficou na minha cópia de trabalho e não foi para o ramo. Pode apagar.\n- **Sem fato:** as respostas pedem o que falta (número do pedido, modelo, contato) ou explicam o passo. Não afirmam estoque, preço, prazo, horário nem estado do sistema. Pulei o que só se responde com um fato, como formas de pagamento, prazo de entrega e política de troca.\n- **Gênero e tratamento:** as respostas do pt tratam o cliente como \"o senhor\", e as do es como \"usted\" no masculino. Elas não sabem o gênero de quem escreve; vale revisar se isso incomoda.\n- **Não rodei revisão por segunda sessão.**\n\nNão preciso de nada da sessão nem do dono.",
+ "voltas": 45,
+ "custo_usd": 2.2286458000000002,
+ "tokens": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 162327,
+  "cache_read_input_tokens": 3002138,
+  "output_tokens": 1036,
+  "falas": 31
+ }
 }
