@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | parte 1 da colheita valendo: o peso (carimbo + mapa) e a variação | work/stella/cerebro/guarda.py, work/stella/cerebro/aprende.py, work/stella/provas/prova_aprende.py, work/stella/provas/prova_cerebro_nuvem.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
