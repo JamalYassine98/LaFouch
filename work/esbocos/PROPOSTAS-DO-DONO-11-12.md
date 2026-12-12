@@ -1338,3 +1338,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 (Contexto: começar a matéria 2, as expressões — palavras que só fazem sentido juntas.)
 > Eu to achando que ele não ta inventando
 (Contexto: dito no meio da matéria 2; a sessão perguntou o que ele quis dizer.)
+> Peço perdão devia ter mandado este print para você entender
+(Print do app 17:49: Argus respondeu "Meu motor é uma IA hospedada na nuvem, com teto de US$10 por mês. Está na versão ad0fd17, em operação desde 12/12 17:43. Não altero código nem regras, apenas vejo e relato"; antes: "Ta de brincadeira?", "Esboço venha imediatamente", "Me diz qual é a hierarquia de uso do seu motor?".)
