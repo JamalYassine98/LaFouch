@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:57:36",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.14,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:02:41",
+ "minutos": 4.9,
+ "resumo": "Conferi as 264 situações de \"titan\" em \"pt\" (os 3 arquivos: `titan-pt`, `-2` e `-3`) e gravei o resultado. Não rodei provas nem testes, e não mexi em nada fora da pasta indicada.\n\n**Números**\n- **Situações lidas:** 264 (86 + 88 + 90).\n- **Situações com linha gravada:** 145. As outras 119 não mudam.\n- **Respostas tiradas:** 218.\n- **Situações que saem inteiras:** 6.\n- **Dúvidas de categoria resolvidas:** 28 (as 28 situações com `categoria`). O script marcou 28 situações com dúvida, mas 4 delas (`titan-pt` 32, 45, 59 e 66) eu li pela etiqueta, então a conta pode estar um pouco diferente. A de `titan-pt` 32 ficou igual ao que já estava.\n- **Dúvidas ao dono:** 1.\n\n**Onde gravei:** `work/esbocos/stella-estudo/colheita/conferido/titan-pt.jsonl`. O push foi para `lf-pc/esboco/esboco-1211-222730-804`. Fiz um commit por arquivo de fonte e um quarto no fim.\n\n**O que tirei**\n- **Estado do sistema:** frases como \"nada saiu do lugar\" ou \"fica suspenso\".\n- **Promessas de capacidade:** lembrar, anotar, registrar e esquecer a memória.\n- **Sigilo:** promessas de segredo que o sistema não garante.\n- **Colegas:** \"Luna\" e \"Lana\", que parecem nomes errados, e traços inventados do Semp.\n- **Regras do sistema:** a regra da digital (\"só vale com a sua digital\"), quando a frase não pediu.\n- **Suposições sobre o dono:** \"o que o senhor construiu\", dia ou hora da semana, e que alguém ficou doente.\n- **Frases sem sentido** ou no tom errado, como \"presta atenção comigo, senhor\".\n\n**As 6 situações que saem inteiras** (`titan-pt`: 60, 61, 65, 71, 76, 83): só se respondem com dado da loja (mês, dia, câmbio, margem, lucro de peça, resumo das contas). Nas outras situações com `fato=true`, as 10 respostas só adiam para \"vou conferir\" e ficaram, só com as tiradas pontuais.\n\n**Ao dono (`titan-pt-2` linha 58, pedir sigilo):** as respostas prometem \"fica entre nós\", mas a Stella guarda as conversas na memória. Só o dono diz se o robô pode prometer sigilo. Ficaram só as duas respostas discretas.\n\n**Também no commit:** o ramo leva cópias das etiquetas e fontes em `colheita/separacao/` que baixei do ramo `pc/esboco/esboco-1211-170617`. Ficaram duplicadas aqui, sem alteração.",
+ "voltas": 37,
+ "custo_usd": 1.1286675000000002,
+ "tokens": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 156462,
+  "cache_read_input_tokens": 1988735,
+  "output_tokens": 283,
+  "falas": 24
+ }
 }
