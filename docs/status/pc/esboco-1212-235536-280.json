@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1212-235536-280",
+ "papel": "ESBOCO",
+ "tarefa": "O TREINO DO LEITOR NA BASE JÁ TREINADA (dono 12/12 noite: a metodologia do ouvido; o dono confere depois). Rode na PLACA do PC: python3 work/esbocos/stella-estudo/leitor-treino/treina.py (leia o topo do arquivo primeiro). Antes: pip install sentence-transformers datasets accelerate simplemma wn (torch com CUDA se ainda não houver) e o Wordnet aberto em ~/.stella/wn (wn.download('omw-pt:1.4') e 'omw-es:1.4'), se faltar. Passo 1: 'treina.py piloto' — exame ANTES e DEPOIS na mesma prova; se o DEPOIS não passar do ANTES, PARE e relate. Passo 2 (só se o piloto melhorou): 'treina.py completo'. O modelo treinado fica FORA do projeto (~/.stella/leitor, o script já faz); nada de commit de modelo, não mexa no leitor (work/stella/cerebro/leitor) nem na colheita. Na nuvem (2 CPUs) o piloto não coube na memória: 11 s por passo — por isso vem à placa. Relate: as notas ANTES/DEPOIS do piloto e do completo, o tempo de cada um e onde o modelo ficou. Se o script der erro, corrija SÓ o treina.py (no ramo de vocês) e diga o que mudou.",
+ "commit": "bef6f228190458fc55b4b805136a743051129205",
+ "quem": "ESBOCO",
+ "em": "2026-12-12 23:55:36",
+ "modelo": "sonnet"
+}
