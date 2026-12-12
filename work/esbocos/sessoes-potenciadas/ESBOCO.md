@@ -337,3 +337,27 @@ Fora da casa: os esboços de tela do Semp (robos/semp/esboco_*.jpg, p1.py, hoje.
 - **O Argus ver e tocar a tela do dono sem mesa** — pronto no ramo `pc/esboco/esboco-1211-202713` (14 min, Opus; `python3 tools/status.py pc esboco-1211-202713` mostra o resumo): a fonte do LaFouch Teste de hoje é o ramo `app/atualiza-ao-vivo` (v686, commit 0f68e7046) — o main não tem `src/nucleo`; o como fazer está no fim deste arquivo NAQUELE ramo; mudou a Stella (maos/aparelho.py, setor_app/ao_vivo.py, central/vigia.py, central/ponte_stella.py, motor/pede_stella.py), as regras (firestore.rules → firestore.teste.rules) e o app por patch (work/esbocos/argus-tela-do-dono/mudanca.patch). A ESBOCO SÓ LEU O RESUMO: não conferiu linha por linha, não juntou, não publicou. Publicar: 1 o dono, as regras do TESTE pelo robô publicar-nuvem.yml · 2 a Stella no main · 3 o patch no app/atualiza-ao-vivo + publicar-app. Pendente do dono: com a mesa aberta, o escritório não abre outra sala.
 - **A elaboração em curso (falas 296–305):** as sessões do jeito dos robôs — o Argus lê uma vez, reparte em partes e dá cada uma ao olho da função; os olhos não renascem; os benefícios das 8 sessões com as economias da proposta. NÃO há como fazer aprovado; o dono: "eu sinto que não estamos vendo tudo que precisa". Na memória: `planos.py cartao argus "o Argus lê uma vez e reparte entre os olhos (as sessões do jeito dos robôs)"`.
 - **Pequeno conserto junto:** `planos.py mapa/cartao` não mostram mais a interpretação superada ou recusada.
+
+## A BATERIA NO ARGUS NOVO (ESBOCO 12/12, falas 331–33x) — ESBOÇO, ESPERANDO O DONO · DEPENDE da elaboração "o Argus lê uma vez e reparte entre os olhos" (as interpretações ainda A CONFIRMAR)
+O que já está feito (12/12, fala 331): a bateria OLHA PARA FRENTE — renascer quando os passos que faltam × o a mais de cada passo passam do
+custo de nascer (`tools/bateria.py`, prova 15/15); o gráfico medido nesta conversa: `bateria-medida.png` (`bateria_gera.py`).
+### O que o desenho novo muda (planos: "um Argus só, olhos como ferramentas…" e "o Argus lê uma vez e reparte…")
+- Os olhos são ferramentas, não carregam conversa e NÃO renascem. Quem cresce é a conversa do ARGUS com o dono (a que planeja — como esta).
+  Então a bateria mede a conversa do Argus; nos olhos ela não tem o que medir.
+### As três melhorias
+1. OS PASSOS QUE FALTAM VÊM DO PLANO: o Argus reparte o trabalho em partes (até 8); o que falta = as partes que faltam × o tamanho de uma
+   parte, medido nas que ele já fez (cada parte começa num `status.py comeco` e acaba no `fim` — o que a bateria já conta). Some a média
+   das tarefas, que hoje sai baixa (registrar uma decisão do dono conta como tarefa: média 5, quando a colheita vai passar de 60). Enquanto
+   o plano não existir: a sessão diz `--faltam N`, e no `fim` a bateria compara o que ela disse com o que foi — a escola dela.
+2. O PREÇO DE VERDADE: os preços (reler 0,05 · escrever 2 vezes a entrada) foram estimados em 08–09/12. Os registros dos olhos–PC trazem o
+   CUSTO real de cada tarefa e os tokens por tipo (reler, escrever, novo); a bateria refaz os preços a partir deles, uma conta só, sempre
+   que chega registro novo. O que o modelo escreve (a resposta) não entra: é o mesmo renascendo ou não. (Medido nesta conversa: 54 milhões
+   relidos, 534 mil escritos no cache, 244 mil de resposta — reler é quase tudo.)
+3. O ARGUS RENASCE SOZINHO: no intervalo entre duas partes, se a bateria dele disser "renascer", ele guarda tudo na memória (falas,
+   decisões, o plano e a parte em que está — FENIX.md passo 0–1), cria a tarefa "Fênix — ARGUS" e avisa o dono numa linha. Nunca no meio
+   de uma parte. O dono pode dizer "não renasce agora" (a bateria anota e pergunta de novo só no próximo intervalo).
+### O que o dono decide
+1. A bateria mede só a conversa do Argus (os olhos não renascem) — é isso?  2. O Argus renasce sozinho, avisando numa linha, ou pergunta antes?
+### Como se confere
+A prova da bateria (as três: o plano, o preço refeito, o renascer só no intervalo) e o gráfico refeito. O que vale: a próxima vez que a
+conversa do Argus pesar, o dono vê o aviso e a nova chegando.
