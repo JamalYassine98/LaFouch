@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: o chat novo (fechado e aberto)",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797118626.1448016,
+   "r": "esboço do chat novo pronto (esperando o dono)"
+  },
   {
    "t": 1797117345.1335797,
    "r": "a mesa dentro do Argus publicada no Teste (v691), esperando o teste do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797109164.5346742,
    "r": "matéria 2 (expressões) feita e medida: perfil 29,8→30,2%, ganho pequeno; esperando o dono"
-  },
-  {
-   "t": 1797108467.368682,
-   "r": "medir.py: a prova justa (só frases nunca vistas). Perfil 28,3→29,8%, memória 17,3→17,6%. Próximo: matéria 2"
   }
  ],
  "leu": 1797100947.3037195,
