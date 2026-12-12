@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:27:17",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.54,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:32:00",
+ "minutos": 4.5,
+ "resumo": "Conferi as duas línguas inteiras da volta 6 (103 situações em pt e 103 em es) e gravei o resultado. O commit e o push foram feitos nos dois arquivos. Rodei só leitura e checagens de consistência, sem provas nem testes, e não mexi em nada fora da pasta indicada.\n\n**Resultado**\n- **Lidas:** 206 situações (103 pt e 103 es), 10 respostas cada.\n- **Respostas a tirar:** 140 (70 em pt e 70 em es), em 120 linhas que mudam (58 pt e 62 es).\n- **Situações inteiras fora:** nenhuma.\n- **Categorias corrigidas:** 16 em cada língua, 32 no total. Segui o mesmo critério nas duas línguas.\n  - `sobre o robo`: perguntar se sentiu falta, se dorme, se está de bom humor, o nome errado, mandar o robô descansar, parabéns ao robô, e \"você é robô?\".\n  - `ordem geral`: falar baixo e falar alto.\n  - `datas`: começo e fim do mês, bom feriado e bom domingo.\n  - `nao entendi`: áudio ruim e pedir para repetir.\n  - `reclamacao e elogio ao robo`: cumprimentar elogiando o robô.\n- **Jeitos a tirar:**\n  - **Língua trocada:** \"buen día…\" em pt e \"bom dia…\" em es no cumprimento com pressa, e \"salve\" e \"atendente\" no es.\n  - **Nome vazio:** \"obrigado, , tchau\" na linha 97.\n  - **Árabe:** \"marhaba/ahlan\" responde \"wa alaikum assalam\".\n  - **Nome do robô:** \"como é seu nome?\" sem resposta.\n\n**Por que tirei**\n- **Cliente tratado por \"senhor\":** tirado nas situações de cliente. Com o dono mantive, porque COMO-SAO-OS-ROBOS.md manda chamar o dono de \"senhor\".\n- **\"Bem-vindo\" e \"tranquilo\" no masculino:** tirei para visitante, criança e cliente.\n- **Fato inventado:** estado do sistema (\"tudo pronto do meu lado\"), \"inventa o que disse antes\" (pedir para repetir), viagem ou direção supostas, e família suposta.\n- **Aconselhamento:** conselho de saúde (\"beba água\", \"tome o remédio\", \"frio traz resfriado\", \"estômago vazio atrapalha\").\n- **Promessas e fórmulas estranhas:** promessa que o robô não cumpre (\"passo o seu cumprimento a todos\") e fórmula que soa errada (\"Salve\" em espanhol, \"boa madrugada\", \"o senhor nunca incomoda\" fora de lugar).\n- **Repetições:** tirei as que repetiam outra quase igual.\n\n**Ao dono (decisão dele)**\n1. **\"Amém\" (linhas 75 e 76):** dá fé religiosa ao robô. Deixei sem tirar.\n2. **\"Senhor\" para funcionário (linhas 49 e 50):** as duas misturam funcionário e dono, e o \"senhor\" presume gênero do funcionário.\n3. **\"Bom dia / boa tarde / boa noite\" fixos:** aparecem em quase todas as situações e podem estar errados conforme a hora. Só tirei os casos claros. Marquei a dúvida na linha 102.\n\n**Arquivo gravado:** `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-cumprimento.jsonl` (pt primeiro, depois es).",
+ "voltas": 32,
+ "custo_usd": 1.1493852,
+ "tokens": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 152048,
+  "cache_read_input_tokens": 2439572,
+  "output_tokens": 1199,
+  "falas": 29
+ }
 }
