@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "decisão do dono: libera a regra dos planos na nuvem",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797073371.4748027,
+   "r": "decisão guardada: a regra dos planos na nuvem liberada (fala 334)"
+  },
   {
    "t": 1797073250.2795324,
    "r": "decisão guardada: o robô anota sozinho (fala 333)"
@@ -40,10 +42,6 @@
   {
    "t": 1797068302.8964715,
    "r": "esboço da junção — esperando o dono"
-  },
-  {
-   "t": 1797068192.4896998,
-   "r": "a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)"
   }
  ],
  "leu": 1797073368.543369,
@@ -78,6 +76,6 @@
    0,
    0
   ],
-  "em": 1797073369.0185182
+  "em": 1797073371.5228386
  }
 }
