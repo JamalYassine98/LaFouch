@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a ordem nova: a junção antes da colheita (registro)",
- "arquivos": [
-  "work/esbocos/stella-estudo/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797068192.4896998,
+   "r": "a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)"
+  },
   {
    "t": 1797067557.6801612,
    "r": "esboço da parte 2 da colheita valendo — esperando o dono"
@@ -42,10 +42,6 @@
   {
    "t": 1797034187.997226,
    "r": "Fênix pedida pelo dono: tudo guardado (falas 233–305, planos, cartão FENIX-ESBOCO.md com onde paramos); a sessão nova continua a elaboração 'o Argus lê uma vez e reparte'; ramo pc/esboco/esboco-1211-202713 pronto, não conferido, não juntado, não publicado"
-  },
-  {
-   "t": 1797031284.6561518,
-   "r": "o motor de pensar do PC saiu de vez da escada (degrau, conversa_qwen, tetos, a vez da placa → obsoletos); só compilado, nenhuma prova rodada; falas 284–292 guardadas (os olhos são ferramentas do Argus e não nascem)"
   }
  ],
  "leu": 1797068165.8058329,
@@ -59,6 +55,6 @@
   "passos": 87,
   "renascer": false,
   "motivo": null,
-  "em": 1797068185.9764538
+  "em": 1797068192.508677
  }
 }
