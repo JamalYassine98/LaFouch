@@ -1322,3 +1322,9 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > OU SEJA, gíria não é problema por que da pra estudar tudo isso, tem um dicionário inteiro delas. / e o contexto também não é problema, TUDO isso da pra estudar
 > Exatamente!!! ta vendo aonde quero chegar?
 > Isso, assim a memória NÃO SOMENTE pega as palavras ou escuta as vozes, ela também separa as palavras, o significado delas e contexto da frase, e dali pode retornar como formular as frases com as palavras que ela pegou da colheita, VOCÊ TEM IDÉIA DO QUÃO INCRIVEL é isso? E TOTALMENTE possivel
+
+344 · 12/12 (a fênix da ESBOCO) · Contexto: o fluxograma (o caminho de uma frase): o leitor é a porta única, faz a ficha, a escola o ensina. A sessão: entender e formular são duas peças (leitor e junção), cada matéria precisa do seu material, primeiro entender.
+> Exatamente, assim ele vai saber exatamente o que é spam, o que não é, se foi um erro de digitação, o contexto da frase, significado das palavras, e formular a frase perfeita para o cliente, com uma grande variedade de vocabulário, O que acha?
+> 1. Concordo. Mas atualmente não é uma unica ferramenta? / 2. concordo e você facilmente pode ajudar com isso. / 3. concordo
+(Contexto: a sessão: hoje são duas peças em dois lugares — o leitor (cerebro/leitor) e a junção (dentro de memoria/aprende.py, lugar errado); são as duas pontas do sistema de comunicação e devem morar juntas, no cérebro; o material: as conversas reais, listas abertas, e colher com o Claude só com a autorização e o teto do dono.)
+> Excelente, então o plano esta decidido, pode começar
