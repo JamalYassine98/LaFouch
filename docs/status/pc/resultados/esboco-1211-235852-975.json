@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:04:41",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.34,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:09:36",
+ "minutos": 4.7,
+ "resumo": "Conferi as 346 situações da volta 4 e da volta 5 (PT e ES). O resultado está em `work/esbocos/stella-estudo/colheita/conferido/novo-todos-dia-a-dia.jsonl`, com 120 linhas. Cada arquivo de fonte teve seu commit e push, e o último é `6fa5ca928`.\n\n| Fonte | Situações lidas | Situações com mudança | Respostas tiradas |\n|---|---|---|---|\n| volta-4 PT | 56 | 16 | 23 |\n| volta-4 ES | 56 | 16 | 20 |\n| volta-5 PT | 117 | 47 | 57 |\n| volta-5 ES | 117 | 41 | 49 |\n| **Total** | **346** | **120** | **149** |\n\n- **Situações que saem inteiras:** nenhuma.\n- **Categorias corrigidas:** nenhuma.\n- **Jeitos a tirar:** 4 situações (já contadas nas 120). São v4 #18 (PT e ES: \"meu dia foi tranquilo\"), v5 #51 (a pergunta \"qual é o seu prato preferido?\") e v5 #99 (\"conta uma notícia boa\"). As respostas não combinam com esses jeitos.\n- **Ao dono:** nenhuma linha leva `ao_dono`. Mas há três pontos que valem a decisão dele:\n  - **\"senhor\":** todas as respostas dizem \"senhor\", mesmo nas situações com `para: todos`. A sessão pode querer uma versão neutra.\n  - **Tratamento neutro do cliente:** \"a senhora ou o senhor\" aparece em várias respostas de cliente. Marquei as que soavam rebuscadas ou erradas, mas o dono pode preferir outra forma neutra.\n  - **Jeitos duplicados:** na volta 4, situação 25 (PT e ES), os jeitos 12–14 repetem os de 0–2 sem `{robo}`.\n\nOs motivos mais comuns das respostas tiradas:\n- Afirma estado do sistema: \"sempre disponível\", \"tudo em ordem\", \"estou funcionando bem\".\n- Faz promessa, previsão ou garantia de sigilo que a frase não pediu.\n- Afirma um fato sobre o dia, o tempo ou a hora.\n- Promete resolver um problema de visão.\n- Repete \"senhor\", ou traz erro de gramática ou de tradução.\n\nPassei primeiro um script que acha dígitos, moeda e horários. Não achou nada relevante, porque a categoria quase não tem números, então a conferência foi toda por leitura minha. Não rodei provas nem testes e não mexi em nenhum arquivo fora de `work/esbocos/stella-estudo/colheita/conferido/`. Não precisa de nada da sessão ou do dono para fechar este passo.",
+ "voltas": 43,
+ "custo_usd": 1.3328185999999997,
+ "tokens": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 163823,
+  "cache_read_input_tokens": 3451686,
+  "output_tokens": 1252,
+  "falas": 37
+ }
 }
