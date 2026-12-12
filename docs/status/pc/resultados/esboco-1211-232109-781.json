@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:53:16",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.29,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:57:16",
+ "minutos": 3.8,
+ "resumo": "Estudei os 30 itens das linhas 1 a 30 e gravei um veredito para cada um. O arquivo está commitado e enviado no ramo `lf-pc/esboco/esboco-1211-232109-781`. Não rodei provas nem testes e não mexi em mais nada.\n\nArquivo: `work/esbocos/stella-estudo/colheita/estudo/argus-1.jsonl`. Conferi que as 30 linhas são JSON válido.\n\n**Vereditos:**\n- **fonte:** 15\n- **conversa:** 7\n- **invencao:** 7\n- **nao-sei:** 1\n\n**O que apareceu nos itens:**\n- **Contagem de telas, \"renascer\" e \"ocupada\" (fonte):** têm resposta viva, e as lições usam `{…}` em vez do número.\n  - Telas: `conhecimentos/gera.py:91`, que conta o mapa.\n  - Renascer: `tools/bateria.py`.\n  - Ocupada: `pede_stella._andamento`.\n- **\"Não chamo as sessões\" e \"não consigo avisar\" (invenção):** a ficha não diz isso. O prompt atual manda chamar e avisar as sessões.\n- **Itens 1 e 20:** o primeiro copiou o texto-reserva do prompt como se fosse uma leitura da tela. O segundo afirmou uma ausência na tela, que a conferência não consegue provar.\n- **\"O dono falou com o ESBOCO\", \"a mensagem do dono confirma…\" e \"a luz veio do dono\" (falso positivo):** `sem_fonte` compara palavras com a mensagem e não conta o dono como quem fala. Os fatos eram verdadeiros e só ficaram abaixo do corte. O item \"o Argus deve ficar em silêncio\" ficou como invenção, porque o histórico daquele caso não está no projeto.\n- **nao-sei (a hora):** nenhuma ferramenta nem o prompt dão a hora, e falta uma resposta viva `{hora}`.\n\nO que não pude conferir:\n- O histórico das conversas dos casos fica na nuvem do cérebro, então não li as mensagens anteriores de nenhum deles.\n- Algumas frases (\"ainda não chamo as sessões\") podem ter vindo de uma versão antiga do prompt, de 08 a 09/12. Julguei só pelos arquivos de hoje e deixei isso dito no campo `porque`.\n\nNão precisa de nada da sessão nem do dono. Nada foi aplicado e nada entrou na lista nem nas lições da Stella.",
+ "voltas": 34,
+ "custo_usd": 0.9601854999999999,
+ "tokens": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 108766,
+  "cache_read_input_tokens": 2400315,
+  "output_tokens": 1223,
+  "falas": 30
+ }
 }
