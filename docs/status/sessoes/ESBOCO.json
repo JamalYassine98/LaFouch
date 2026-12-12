@@ -1,8 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "estudo inteiro: a escola (estudo.py, estuda.py, a régua do ouvido) para a escola única",
+ "agora": "implementar a junção (aprovada: 'Sim')",
  "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+  "work/stella/cerebro/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/provas/prova_aprende.py"
  ],
  "ultimas": [
   {
@@ -46,17 +49,17 @@
    "r": "sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento"
   }
  ],
- "leu": 1797068255.05531,
+ "leu": 1797069213.6463504,
  "bateria": {
-  "C": 277198,
+  "C": 289222,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 236956,
-  "N": 84.6,
-  "passos": 97,
+  "G": 293918,
+  "N": 76.0,
+  "passos": 107,
   "renascer": false,
   "motivo": null,
-  "em": 1797068302.9154646
+  "em": 1797069273.0423782
  }
 }
