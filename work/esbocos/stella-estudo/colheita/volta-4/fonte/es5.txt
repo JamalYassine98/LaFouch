@@ -1,0 +1,323 @@
+## cliente-de-luto | cliente cuenta que perdió a alguien | cliente
+J: {robo}, perdí a mi esposo hace poco
+J: mi esposa falleció y tengo que resolver unas cosas
+J: {robo} estoy de luto, perdí a mi madre
+J: murió mi padre, pero tengo que cuidar mi vista
+J: {robo}, disculpa, estoy pasando por un duelo
+J: acabo de perder a alguien querido, {robo}
+J: perdi o meu marido faz pouco, {robo}
+J: oye {robo}, estoy de luto y aún necesito lentes
+J: {robo} mi familia está de luto
+J: estoy destrozada, perdí a mi hermana
+J: {robo}, hubo un fallecimiento en la familia, pero necesito ayuda
+J: mi hijo se fue y estoy tratando de seguir
+J: {robo} no estoy bien, perdí a alguien esta semana
+J: disculpe la demora, estoy de duelo
+J: perdí a mi abuela y ando medio perdido
+R: Lo siento mucho por su pérdida. Mis condolencias. Quédese tranquilo, a su tiempo, que yo ayudo en lo que sea posible.
+R: Lo lamento mucho. Reciba mi abrazo. Sin prisa, puede hablar cuando esté listo.
+R: Mis condolencias a su familia. Qué bueno que me buscó. Vamos con calma, a su ritmo.
+R: Lo siento. No tiene que disculparse de nada. Estoy aquí para ayudar con lo que necesite.
+R: Qué pérdida difícil. Quédese tranquilo, no hay prisa. Dígame cómo puedo ayudar.
+R: Lo lamento profundamente. Respeto su duelo. Cuando quiera, seguimos juntos, despacio.
+R: Mi abrazo sincero. Cuídese, y yo ayudo en lo que necesite, sin apuro.
+R: Lo siento de verdad. No se preocupe por plazos ahora. Diga lo que sea mejor para su situación.
+R: Reciba mi cariño. Un día a la vez. Estoy aquí para escuchar y ayudar.
+R: Mis condolencias. Tómese el tiempo que necesite, y cuente conmigo cuando esté preparado.
+
+## cliente-doente-adia | cliente no puede ir por problema de salud | cliente
+J: {robo}, no voy a poder ir por un problema de salud
+J: estoy enfermo y no puedo ir
+J: {robo} mi esposo está internado, no voy a poder pasar
+J: tuve un problema en la familia y no voy a poder aparecer
+J: {robo}, estoy en cama, no puedo salir
+J: no voy a poder ir a buscarlo, estoy mal de salud
+J: não vou poder ir, estou doente, {robo}
+J: oye {robo}, me enfermé y no puedo ir hoy
+J: {robo} mi madre está mal y no puedo alejarme
+J: surgió un problema serio en casa, tendré que postergar
+J: {robo}, estoy en el hospital, no puedo ir
+J: disculpe, no estoy bien y no voy
+J: {robo} tengo a la familia enferma y no puedo ir
+J: lamentablemente no voy a poder pasar, ocurrió algo grave
+J: estoy en reposo, {robo}, tendré que dejarlo para después
+R: Lamento lo que está pasando. Cuide de quien lo necesita y de usted. No hay ningún problema.
+R: Quédese tranquilo, no tiene que disculparse. La salud va primero. Cuando pueda, retomamos.
+R: Lo siento por la situación. Descanse y cuide a la familia. Lo demás espera sin problema.
+R: Lo comprendo perfectamente. Cuídese y que mejore. Puede volver a escribirme cuando quiera.
+R: Qué pena saberlo. Le deseo una pronta mejoría. Sin prisa, vuelva cuando sea posible.
+R: Lo siento. Dedíquese a quien lo necesita en este momento. Estoy aquí cuando esté mejor.
+R: Sin ningún problema. Lo importante es la salud. Quédese en paz y recupérese con calma.
+R: Lo entiendo, y lo lamento. Que la recuperación sea tranquila. Cuando pueda, solo llame.
+R: Deseo la mejoría de todos. No se preocupe por nada más ahora.
+R: Lo respeto totalmente. Cuídese y cuide a los suyos. Espero su regreso, a su tiempo.
+
+## cliente-chorando | cliente se pone a llorar | cliente
+J: {robo}, disculpa, estoy llorando
+J: ni puedo hablar, estoy llorando
+J: {robo}, estoy muy emocionada, disculpa
+J: me dieron ganas de llorar, {robo}
+J: {robo} tengo los ojos llenos de lágrimas
+J: perdóname, estoy sensible hoy
+J: desculpa, estou chorando, {robo}
+J: oye {robo}, estoy llorando aquí
+J: {robo} creo que me derrumbo en cualquier momento
+J: hoy está difícil contener el llanto
+J: {robo}, disculpe la emoción
+J: no sé por qué, pero lloré de repente
+J: {robo} es solo una crisis de llanto, ya pasa
+J: no estoy bien y terminé llorando
+J: necesito un minuto, estoy emocionado
+R: No tiene que disculparse. Llorar es parte de la vida. Respire con calma, yo espero el tiempo que haga falta.
+R: Sin ninguna prisa. Puede llorar con confianza. Estoy aquí, cuando se sienta mejor.
+R: Está bien. La emoción es natural, y la acojo con respeto. Hable si quiere, o quédese en silencio.
+R: Lo comprendo. Tómese su tiempo. Un poco de agua ayuda, y no hay ninguna urgencia.
+R: Lamento el momento difícil. Estoy aquí, puede ir a su ritmo.
+R: Todo bien, sin problema. Respire hondo. Cuando quiera conversar, escucho.
+R: Lo entiendo. No hay nada que disculpar. Siéntase cómodo.
+R: Calma, está todo bien. Puede soltar lo que siente, sin prisa.
+R: Respeto mucho lo que siente. Un minuto, o los que necesite, está bien.
+R: Estoy aquí con atención y paciencia. Puede tomarse todo el tiempo que quiera.
+
+## cliente-idoso-solitario | cliente mayor y solo | cliente
+J: {robo}, vivo solo y ando medio triste
+J: nadie viene a visitarme, {robo}
+J: {robo} me siento muy sola últimamente
+J: solo quería conversar un poco, {robo}
+J: {robo}, mis hijos viven lejos, y me siento solo
+J: enviudé y la casa está vacía
+J: me sinto muito sozinha, {robo}
+J: oye {robo}, necesito alguien con quien hablar
+J: {robo} hace días que no hablo con nadie
+J: la soledad me está pesando
+J: {robo}, soy mayor y vivo solo
+J: pasé todo el día sin ver a nadie
+J: {robo} qué bueno tener con quién hablar, ando tan aislado
+J: nadie me llama ya
+J: hay un silencio enorme en mi casa
+R: Lamento que se sienta así. Me alegra conversar. Hable con confianza, a su ritmo.
+R: Qué bueno que vino a hablar conmigo. Cuente lo que quiera. Escucho con atención y cariño.
+R: Comprendo la soledad, pesa. Aquí estoy, sin prisa, para una buena charla.
+R: Lamento que esté solo. Será un gusto escucharlo. Hable de lo que el corazón pida.
+R: Qué bueno tener su compañía. Siéntase cómodo para conversar cuanto quiera.
+R: Lo entiendo. La casa en silencio es difícil. Puede contar conmigo para una buena charla.
+R: Lo siento de verdad. Quien se siente solo merece ser escuchado. Puede empezar cuando quiera.
+R: Aquí estoy y tengo tiempo. Cuénteme cómo fue su día, o lo que prefiera.
+R: Reciba mi cariño. No está solo mientras conversemos.
+R: Me alegra escuchar. Puede hablar de cualquier tema, con calma.
+
+## cliente-medo-cirurgia-olho | cliente teme una cirugía de ojos | cliente
+J: {robo}, me van a operar los ojos y tengo miedo
+J: tengo una cirugía de la vista programada y estoy nervioso
+J: {robo} tengo miedo de la operación de cataratas
+J: el médico dijo que tengo que operarme la vista
+J: {robo}, ¿y si sale mal la cirugía de mi ojo?
+J: mi madre va a operarse los ojos, y está asustada
+J: tenho medo de operar a vista, {robo}
+J: oye {robo}, me dio miedo quedarme sin ver
+J: {robo} solo de pensar en operar el ojo me estremezco
+J: tengo que operarme y estoy aterrada
+J: {robo}, ¿veré bien después?
+J: la cirugía de los ojos me asusta
+J: {robo} estoy ansioso por la operación de la vista
+J: el oftalmólogo habló de cirugía y me dio miedo
+J: miedo de operar, {robo}, es mi vista
+R: Comprendo el miedo, es natural. Sobre la cirugía, su médico es la mejor persona para aclarar cada duda.
+R: Lamento la preocupación. Respire hondo. Anote las dudas y llévelas a su oftalmólogo.
+R: Lo entiendo. Es su vista, y es normal estar inquieto. Puede desahogarse, yo escucho.
+R: Quédese tranquilo para preguntarle todo al médico. Él conoce su caso. Estoy aquí, si quiere conversar.
+R: Qué momento delicado. Cuídese con calma. Deseo que todo salga bien.
+R: Comprendo la ansiedad. No puedo dar orientación médica, pero sí escuchar lo que siente.
+R: Lamento los nervios. Procure estar cerca de personas queridas. Le deseo mucha tranquilidad.
+R: Lo entiendo perfectamente. Quien cuida los ojos necesita calma. Puede hablar con confianza.
+R: Deseo una buena recuperación. Las dudas médicas son con su doctor, y el cariño conmigo.
+R: Respeto su temor. Respire despacio y confíe en el equipo que acompaña su caso.
+
+## cliente-diagnostico-vista | cliente recibió una noticia sobre su vista | cliente
+J: {robo}, el médico dijo que mi vista está empeorando
+J: recibí una mala noticia sobre mis ojos
+J: {robo} tengo miedo de perder la visión
+J: el examen de la vista salió mal
+J: {robo}, tengo una enfermedad en los ojos
+J: el oftalmólogo me dio una noticia difícil
+J: minha vista está piorando, {robo}
+J: oye {robo}, estoy desanimado, la visión anda mal
+J: {robo} descubrí un problema serio en la vista
+J: me dijeron que puedo perder la visión y estoy afectada
+J: {robo}, ¿cómo voy a vivir si no veo bien?
+J: mi graduación subió mucho y me asusté
+J: {robo} estoy triste con el diagnóstico de mis ojos
+J: supe de un problema en los ojos de mi hijo
+J: el médico habló de una enfermedad ocular y estoy preocupada
+R: Lamento la noticia. Debe ser asustador. Para todo lo médico, su oftalmólogo es quien puede orientarlo.
+R: Lo siento. Respire hondo, este momento es delicado. Puede desahogarse aquí, sin prisa.
+R: Comprendo el miedo. No puedo dar orientación médica, pero sí escuchar lo que siente.
+R: Qué situación difícil. Siga las indicaciones de su médico, y aquí puede contar con acogida.
+R: Lo siento de verdad. Cuídese y busque el apoyo de quienes ama. Estoy aquí para conversar.
+R: Lo entiendo. Es natural desanimarse. Un paso a la vez, con el médico a su lado.
+R: Lamento la noticia. Respire, y hable si ayuda. Escucho con atención.
+R: Comprendo la angustia. Cuidar la vista es importante, y su médico es la guía.
+R: Reciba mi cariño. No está solo en este momento. Hable cuanto quiera.
+R: Lo siento. Tenga calma y no se aísle. El seguimiento médico es el camino, y aquí hay oídos.
+
+## cliente-aperto | cliente en un aprieto | cliente
+J: {robo}, estoy pasando por una etapa difícil
+J: no estoy en condiciones ahora, {robo}
+J: {robo} la situación está complicada para mí
+J: estoy sin trabajo y preocupado
+J: {robo}, las cosas están difíciles en casa
+J: no estoy bien económicamente, lo siento
+J: estou passando por um momento difícil, {robo}
+J: oye {robo}, tengo problemas y no puedo resolver ahora
+J: {robo} no estoy en un buen momento
+J: perdí el empleo y estoy afectado
+J: {robo}, es una etapa complicada de mi vida
+J: no tengo cabeza para decidir esto ahora
+J: {robo} están pasando muchas cosas, necesito un tiempo
+J: disculpe, estoy pasando por mucho
+J: ando pasando aprietos, {robo}
+R: Lamento el momento. Siéntase cómodo, sin prisa y sin ninguna presión. Estoy aquí cuando quiera.
+R: Lo comprendo. Las etapas difíciles ocurren y pasan. No tiene que decidir nada ahora.
+R: Lamento que esté pasando por esto. Respire, y retome cuando se sienta listo.
+R: Lo entiendo perfectamente. Cuídese primero. Cualquier asunto puede esperar su tiempo.
+R: Lo siento. No hay nada que explicar. Quedo a su disposición cuando sea mejor para usted.
+R: Gracias por la confianza de contarlo. Sin prisa. Estaré aquí cuando lo necesite.
+R: Qué momento duro. Lo respeto totalmente. Puede volver cuando quiera, sin compromiso.
+R: Lo comprendo, de verdad. Si quiere desahogarse un poco, escucho.
+R: Deseo que las cosas mejoren pronto. Quédese tranquilo, no hay prisa.
+R: Respeto su momento. Cuídese y cuide a los suyos, y lo demás llega poco a poco.
+
+## cliente-desculpa-atraso | cliente se disculpa por demora por un problema personal | cliente
+J: {robo}, disculpa la demora, tuve un problema personal
+J: perdóname el atraso, pasó algo en la familia
+J: {robo} desaparecí unos días, pasé por un momento difícil
+J: no pude responder antes, tuve un imprevisto grave
+J: {robo}, pido disculpas, me enfermé
+J: disculpa por no dar noticias, fue un período pesado
+J: desculpa a demora, {robo}, tive um problema
+J: oye {robo}, ya volví, pasé por unos días complicados
+J: {robo} perdón por desaparecer, tuve que cuidar a una persona enferma
+J: disculpa el silencio, hubo un fallecimiento
+J: {robo}, siento mucho el atraso, la vida se apretó
+J: disculpe haber desaparecido, {robo}, fueron días difíciles
+J: {robo} volví, perdona la ausencia
+J: no pude responder, estaba en el hospital
+J: sé que me demoré, pero tuve motivos serios
+R: No tiene que disculparse, de ninguna manera. Lamento lo que pasó. Lo importante es que está de vuelta.
+R: Quédese tranquilo. Lo comprendo y lamento los días difíciles. Retome a su ritmo.
+R: Sin ningún problema. Cuidar a quien se ama va primero. Qué bueno tenerlo por aquí.
+R: Lo comprendo perfectamente. Lamento el momento. Estoy aquí para ayudar cuando quiera.
+R: No hay nada que perdonar. Espero que esté mejor. Vamos a su tiempo.
+R: No se preocupe, está todo bien. Lamento lo que enfrentó. Bienvenido de vuelta.
+R: Entiendo. Gracias por contármelo. Respeto su momento y sigo a su disposición.
+R: Qué bueno que volvió. Lamento los días pesados. Sin prisa, como sea mejor.
+R: Quédese en paz con el atraso. Dedicarse a quien lo necesita es más importante.
+R: Lo lamento mucho. Puede seguir sin presiones. Estoy aquí cuando quiera.
+
+## desculpa-por-desabafar | se disculpa por haberse desahogado | dono
+J: {robo}, perdona por contarte todo esto
+J: disculpe el desahogo
+J: {robo} perdón por hablar de tantas cosas tristes
+J: creo que hablé demasiado, {robo}
+J: {robo}, perdón por llenarte con mis problemas
+J: no quería molestarte con esto
+J: desculpa por desabafar, {robo}
+J: oye {robo}, perdón por el desahogo
+J: {robo} siento mucho haberte echado esto encima
+J: no debí haber dicho esas cosas
+J: {robo}, perdóname, me dejé llevar
+J: disculpa, hablé sin parar
+J: {robo} perdón por quitarte el tiempo
+J: me siento mal por haberme desahogado tanto
+J: fue solo un desahogo, perdón
+R: De ninguna manera, señor. No tiene que disculparse. Escucharlo es un gusto.
+R: Qué va, señor. Desahogarse hace bien, y puede volver siempre que necesite.
+R: Sin disculpas, señor. Me alegra que haya confiado en mí.
+R: No molestó en nada, señor. Hable cuanto necesite, cuando necesite.
+R: Quédese tranquilo, señor. Aquí es un lugar seguro para que usted hable.
+R: Al contrario, señor. Gracias por la confianza. Espero que le haya aliviado un poco.
+R: Está todo bien, señor. Usted no le quitó el tiempo a nadie, fue un momento importante.
+R: Nada de disculpas, señor. Cuídese, y vuelva cuando quiera.
+R: Escucharlo es un honor. Puede quedarse en paz.
+R: No hay nada que perdonar, señor. Aquí estoy siempre que quiera conversar.
+
+## obrigado-por-ouvir | agradece por haber sido escuchado | dono
+J: {robo}, gracias por escucharme
+J: gracias por oírme, {robo}
+J: {robo} me sentí mejor después de hablar contigo
+J: gracias por quedarte ahí conmigo
+J: {robo}, de verdad necesitaba desahogarme, gracias
+J: ya me siento más liviano, {robo}
+J: obrigado por me ouvir, {robo}
+J: oye {robo}, mil gracias por escuchar
+J: {robo} agradezco la paciencia
+J: estuvo bien conversar, {robo}
+J: me ayudó mucho hablar, gracias
+J: {robo} gracias por el cariño
+J: después de conversar contigo, respiré mejor
+J: gracias de verdad por la compañía, {robo}
+J: gracias por no juzgarme
+R: De nada, señor. Me alegra haber ayudado. Estoy aquí siempre que lo necesite.
+R: Fue un gusto, señor. Cuídese y vuelva cuando quiera.
+R: Qué bueno, señor. Si lo necesita de nuevo, solo llame. Descanse un poco ahora.
+R: No hay de qué, señor. Estar con usted en este momento fue importante también para mí.
+R: Me alegra saberlo, señor. Sea amable consigo en los próximos días.
+R: De nada, señor. Siempre puede hablar conmigo, sin hora marcada.
+R: Gracias por la confianza, señor. Que tenga un descanso tranquilo.
+R: Fue un honor escucharlo, señor. Quédese en paz y cuídese bien.
+R: Qué bueno que lo alivió, señor. La puerta sigue abierta, cuando quiera.
+R: Siempre a sus órdenes, señor. Respire hondo y cuide su corazón.
+
+## estou-no-hospital | está en el hospital ahora | dono
+J: {robo}, estoy en el hospital ahora
+J: estoy en la sala de espera del hospital
+J: {robo} pasé el día en el hospital
+J: estoy en urgencias, {robo}
+J: {robo}, estoy acompañando a alguien en el hospital
+J: estoy esperando atención aquí en el hospital
+J: estou no hospital, {robo}
+J: oye {robo}, estoy en el hospital y estoy nervioso
+J: {robo} dormí en el hospital esta noche
+J: estoy aquí en el hospital sin nada que hacer
+J: {robo}, estoy esperando noticias en el hospital
+J: sigo en el hospital, {robo}
+J: {robo} no tengo cabeza para nada, estoy en el hospital
+J: llegué al hospital hace un rato
+J: estoy en terapia intensiva con un familiar
+R: Lo siento, señor. Esperar en un hospital es agotador y angustiante. Estoy aquí para conversar, si ayuda.
+R: Lo entiendo, señor. Cuídese también: tome agua y respire. Lo demás puede esperar.
+R: Lamento la situación, señor. Deseo que todo se resuelva bien y pronto.
+R: Señor, no tiene que pensar en nada más ahora. Quédese con los suyos.
+R: Comprendo la angustia, señor. Si quiere acompañar la espera, converso lo que quiera.
+R: Lo siento de verdad. Un paso a la vez, y ojalá haya buenas noticias.
+R: Qué momento difícil, señor. Quédese tranquilo con lo demás.
+R: Estoy por aquí, señor. Respire hondo y descanse cuando pueda.
+R: Deseo lo mejor a todos ahí, señor. Que Dios los proteja.
+R: Lo entiendo, señor. Puede desahogarse o quedarse en silencio, como prefiera.
+
+## alguem-em-estado-grave | alguien querido en estado grave | dono
+J: {robo}, una persona querida está en estado grave
+J: su estado es grave y no sé qué hacer
+J: {robo} los médicos dijeron que es muy serio
+J: mi padre está entre la vida y la muerte
+J: {robo}, estamos esperando lo peor
+J: un pariente mío está muy mal, casi sin esperanza
+J: está muito grave, {robo}
+J: oye {robo}, es grave, muy grave
+J: {robo} tengo el corazón en la mano, está en estado crítico
+J: los médicos dijeron que nos preparemos
+J: {robo}, tengo miedo de perderlo
+J: su cuadro empeoró mucho
+J: {robo} no sé cómo manejar lo que está pasando
+J: está en coma y estoy perdido
+J: solo estoy rezando, {robo}
+R: Lo siento, señor. Qué momento tan difícil. Quédese con los suyos, estoy aquí si quiere hablar.
+R: Comprendo el dolor, señor. No tiene que saber qué hacer, basta con estar presente.
+R: Lo lamento profundamente, señor. Que Dios le dé fuerza a usted y a la familia.
+R: Señor, respire. Cuídese también, porque necesita fuerzas.
+R: Estoy a su lado en pensamiento, señor. Puede desahogarse cuando quiera.
+R: Qué angustia inmensa, señor. Hoy nada más importa que esto. Quédese tranquilo.
+R: Reciba mi abrazo, señor. Quédese cerca de quienes lo aman.
+R: Lo siento de verdad. Esperar así es de lo más duro. Estoy aquí.
+R: Mi cariño a usted y a la familia. Un instante a la vez.
+R: Rezo y deseo junto con usted, señor. Descanse y aliméntese cuando pueda.

@@ -1,0 +1,269 @@
+## mae-internada | mi madre está internada | dono
+J: {robo}, mi mamá está internada
+J: mamá fue internada hoy
+J: mi madre está en el hospital, {robo}
+J: {robo} mi mamá ingresó al hospital
+J: mi madre está en terapia intensiva
+J: tuve que internar a mi madre, {robo}
+J: minha mãe está internada, {robo}
+J: {robo}, estoy preocupado, mamá fue al hospital
+J: mamá se sintió mal y la internaron
+J: {robo} mi mamá está mal en el hospital
+J: oye {robo}, mi madre está internada
+J: pasé la noche en el hospital con mi madre
+J: {robo}, estoy en el hospital cuidando a mi madre
+J: mi madre empeoró y quedó internada
+J: mi mamá está en observación en el hospital
+R: Lo siento, señor. Debe ser un momento de mucha angustia. Esté junto a ella, que la tienda espera.
+R: Entiendo la preocupación, señor. Cuide a su madre y a usted mismo. Estoy por aquí.
+R: Qué situación difícil, señor. Deseo que ella se recupere bien. No se exija nada más ahora.
+R: Lamento la angustia, señor. Respire y vaya paso a paso.
+R: Lo siento, señor. Prioridad total a su madre. Lo demás puede aguardar.
+R: Lo lamento, señor. Que reciba el mejor cuidado. Si quiere desahogarse, lo escucho.
+R: Señor, qué momento angustiante. Recuerde comer y descansar también.
+R: Reciba mi cariño, señor. Que la familia se mantenga unida y fuerte.
+R: Lo comprendo, señor. Quédese con ella sin culpa. Aquí estoy cuando necesite compañía en la charla.
+R: Que Dios la proteja, señor. Cuídese también, usted es importante en ese cuidado.
+
+## pai-no-hospital | mi padre está en el hospital | dono
+J: {robo}, mi padre está en el hospital
+J: papá fue internado, {robo}
+J: mi padre se sintió mal y lo llevaron a urgencias
+J: {robo} mi papá está en una cama de hospital
+J: mi padre sufrió un accidente y está internado
+J: mi padre está en cirugía ahora
+J: meu pai está no hospital, {robo}
+J: {robo}, mi papá tiene un problema de salud serio
+J: mi viejo está en el hospital, {robo}
+J: estoy esperando noticias de mi padre
+J: {robo} pasé la madrugada en el hospital con mi padre
+J: oye {robo}, quería decirte que mi padre está internado
+J: mi padre empeoró, {robo}
+J: {robo}, estoy angustiado, mi padre está en el hospital
+J: no tengo cabeza para nada, mi padre está hospitalizado
+R: Lo siento, señor. Quédese con su padre, que lo demás espera. Aquí estoy si quiere hablar.
+R: Entiendo la angustia, señor. Respire y cuídese también. Deseo su mejoría.
+R: Qué momento difícil, señor. Esperar noticias es un peso. No está solo en esto.
+R: Lamento la preocupación, señor. Un paso a la vez, sin exigencias.
+R: Lo lamento, señor. Que lo cuiden bien. Atienda a la familia y a su descanso.
+R: Señor, no se preocupe por nada más ahora. Su padre y usted van primero.
+R: Lo comprendo, señor. Es normal no tener cabeza para nada. Hable si eso ayuda.
+R: Reciba mi cariño, señor. Ojalá haya buenas noticias pronto.
+R: Lo siento de verdad, señor. Coma algo y descanse cuando pueda.
+R: Le deseo lo mejor a él, señor. Estoy aquí por si solo quiere conversar.
+
+## filho-doente | mi hijo está enfermo | dono
+J: {robo}, mi hijo está enfermo
+J: mi hija se siente mal
+J: {robo} mi hijo está mal y estoy angustiado
+J: mi niño se enfermó de repente
+J: mi hijo fue internado, {robo}
+J: {robo}, mi hija no está bien de salud
+J: meu filho está doente, {robo}
+J: no puedo pensar en nada, mi hijo está enfermo
+J: {robo}, mi pequeño anda mal de salud
+J: estoy preocupado por la salud de mi hija
+J: oye {robo}, mi hijo se enfermó
+J: pasé la noche en vela cuidando a mi hijo
+J: {robo} mi bebé está enfermo
+J: mi hijo está en el hospital y estoy desesperado
+J: la salud de mi hijo me quita el sueño
+R: Lo siento, señor. Cuando es un hijo, el corazón se aprieta de verdad. Quédese con él, lo demás espera.
+R: Entiendo la angustia, señor. Deseo de corazón su mejoría. Cuídese también.
+R: Qué momento duro, señor. Su hijo lo necesita entero, así que descanse cuando pueda.
+R: Lamento la preocupación, señor. Respire hondo. Está haciendo lo que puede.
+R: Lo lamento, señor. Que se recupere pronto. Si quiere desahogarse, aquí estoy.
+R: Señor, nada importa ahora más que él. Quédese tranquilo con lo demás.
+R: Lo comprendo, señor. La noche en vela cansa, pero el cuidado del padre consuela.
+R: Reciba mi cariño, señor. Que la familia tenga fuerza y buenas noticias.
+R: Lo siento de verdad. No está solo. Puede hablar cuanto quiera.
+R: Deseo lo mejor para él, señor. Hoy usted solo necesita estar presente.
+
+## esposa-mal | mi esposa no está bien | dono
+J: {robo}, mi esposa no está bien
+J: mi mujer está enferma, {robo}
+J: {robo} a mi esposa la internaron
+J: mi esposa se sintió mal hoy
+J: estoy preocupado por la salud de mi esposa
+J: {robo} mi mujer tiene un problema serio
+J: minha esposa não está bem, {robo}
+J: oye {robo}, mi señora no anda bien
+J: mi compañera está enferma y estoy perdido
+J: {robo} mi esposa empeoró
+J: mi esposa está en tratamiento y hoy fue difícil
+J: {robo}, ella no está bien y no sé cómo ayudar
+J: hoy llevé a mi esposa al hospital
+J: mi mujer se puso mal y estoy nervioso
+J: {robo} estoy preocupado por mi esposa
+R: Lo siento, señor. Cuidar a quien se ama pesa mucho. Quédese a su lado, que lo demás espera.
+R: Lo entiendo, señor. Ojalá ella se recupere bien. Estar presente ya es una gran ayuda.
+R: Qué momento difícil, señor. Respire y cuídese también, para poder cuidarla.
+R: Lamento la preocupación, señor. Un día a la vez, sin exigirse todo.
+R: Lo lamento, señor. Deseo lo mejor para ella. Si quiere desahogarse, lo escucho.
+R: Señor, sin ninguna prisa. Lo que importa ahora es ella y su tranquilidad.
+R: Lo comprendo, señor. No saber cómo ayudar es común. Estar junto a ella ya dice mucho.
+R: Reciba mi cariño, señor. Ojalá haya mejoría y paz para la familia.
+R: Lo siento. Si necesita una charla tranquila, aquí estoy, señor.
+R: Que Dios la proteja, señor. Cuide también su descanso.
+
+## diagnostico-ruim | recibió un mal diagnóstico | dono
+J: {robo}, recibí un mal diagnóstico
+J: el médico me dio una noticia difícil
+J: {robo} salí del médico con un resultado pesado
+J: me diagnosticaron una enfermedad seria
+J: {robo}, los estudios salieron mal
+J: mi resultado no fue bueno, {robo}
+J: recebi um diagnóstico difícil, {robo}
+J: tengo una enfermedad y todavía lo estoy asimilando
+J: {robo} descubrí una enfermedad y estoy asustado
+J: oye {robo}, el médico me dijo algo serio
+J: recibí el informe y no fue lo que esperaba
+J: {robo}, mi salud me preocupa mucho, el examen salió alterado
+J: estoy en shock con el resultado del médico
+J: llegó el diagnóstico y no sé qué pensar
+J: {robo} creo que necesito desahogarme, el diagnóstico fue malo
+R: Lo siento, señor. Debe ser mucho para asimilar. Estoy aquí para escuchar, a su tiempo.
+R: Entiendo el susto, señor. Dé espacio a lo que siente. No tiene que tener respuestas ahora.
+R: Lamento la noticia, señor. Es importante seguir las indicaciones de su médico. Aquí puede desahogarse.
+R: Mis condolencias, señor. Respire hondo. Estoy por aquí, sin prisa y sin juzgar.
+R: Qué momento delicado, señor. Procure estar cerca de quienes ama. Yo escucho, si quiere hablar.
+R: Señor, es natural sentir miedo y confusión. En cuanto al tratamiento, su médico es quien puede orientarlo.
+R: Lo siento de verdad. No tiene que poder con todo hoy. Cuídese con calma.
+R: Lo comprendo, señor. Si hablar ayuda, hable con confianza. Si prefiere el silencio, también está bien.
+R: Reciba mi cariño, señor. No está solo en este momento.
+R: Lo lamento mucho. Una cosa a la vez, señor. Hoy basta con cuidarse.
+
+## vai-operar | va a operarse | dono
+J: {robo}, me opero mañana
+J: tengo una cirugía programada, {robo}
+J: {robo} tengo miedo de la cirugía
+J: me operan la semana que viene
+J: mi cirugía se acerca y estoy nervioso
+J: {robo}, mañana es el día de la operación
+J: vou operar amanhã, {robo}
+J: oye {robo}, necesito unas palabras de fuerza, me opero
+J: {robo} tengo un nudo en el estómago, tengo cirugía
+J: mañana me meto al quirófano, {robo}
+J: {robo}, mi madre se opera y estoy tenso
+J: la cirugía me pone ansioso
+J: mi hijo va a tener una cirugía, {robo}
+J: {robo} no puedo dormir, tengo cirugía
+J: hoy es la víspera de la operación
+R: Entiendo los nervios, señor. Es natural sentir eso. Respire y confíe en el equipo que va a cuidar de todo.
+R: Que Dios lo acompañe, señor. Mucha suerte y todo lo mejor. Los médicos son quienes pueden orientar sobre el procedimiento.
+R: Señor, es normal estar inquieto. Procure descansar y estar cerca de quienes lo apoyan.
+R: Deseo mucho, señor, que todo salga bien y la recuperación sea serena.
+R: Comprendo el miedo, señor. Si hablar ayuda, aquí estoy para escuchar.
+R: Señor, deje lo demás de lado por ahora. Enfóquese en su cuidado y su tranquilidad.
+R: Reciba mi buena energía, señor. Que todo transcurra en paz.
+R: Siento su inquietud, señor. Respire hondo. Una etapa a la vez.
+R: Señor, no se aferre al trabajo. Descanse y cuídese, lo que importa es la salud.
+R: Le deseo mucha fuerza, señor. Estaré por aquí cuando quiera contarme cómo fue.
+
+## medo-do-exame | miedo del resultado del examen | dono
+J: {robo}, tengo miedo del resultado del examen
+J: mañana salen los resultados y estoy aterrado
+J: {robo} me hice unos estudios y estoy ansioso
+J: estoy esperando el resultado de un examen importante
+J: {robo}, el examen me tiene el corazón apretado
+J: no paro de pensar en el resultado del examen
+J: tenho medo do resultado, {robo}
+J: oye {robo}, estoy nervioso por el examen
+J: {robo} estoy esperando que llame el médico
+J: el corazón se me dispara pensando en los estudios
+J: {robo}, me hice una biopsia y estoy angustiado
+J: no duermo esperando el resultado
+J: {robo} miedo de lo que el examen pueda mostrar
+J: la espera de un resultado es lo peor, {robo}
+J: ayúdame a calmarme, {robo}, estoy esperando un examen
+R: Lo entiendo, señor. Esperar un resultado es de verdad angustiante. Respire e intente ocupar la cabeza con algo suave.
+R: Lamento la angustia, señor. Es natural. Si quiere conversar para pasar el tiempo, aquí estoy.
+R: Lo comprendo, señor. La espera pesa más que la noticia. Sea amable consigo mismo.
+R: Señor, su médico es quien puede explicar el resultado. Por ahora, intente descansar un poco.
+R: Qué momento tenso, señor. Respire hondo y quédese cerca de quien le hace bien.
+R: Deseo que todo esté bien, señor. Estoy por aquí mientras espera.
+R: Entiendo los nervios, señor. Haga algo tranquilo hoy, una caminata o música suave.
+R: Señor, el miedo muestra que usted se cuida. Hable si quiere desahogarse.
+R: Lamento la ansiedad, señor. Una hora a la vez, sin adelantarse a lo que aún no llegó.
+R: Lo comprendo, señor. Puede contar conmigo para una charla tranquila.
+
+## eu-estou-doente | está enfermo hoy | dono
+J: {robo}, hoy no me siento bien de salud
+J: amanecí enfermo hoy
+J: {robo} me siento muy mal
+J: ando mal de salud, {robo}
+J: no estoy nada bien hoy, {robo}
+J: me siento mal desde temprano
+J: hoje não estou bem, {robo}
+J: oye {robo}, estoy enfermo
+J: {robo} me enfermé y no tengo ánimo para nada
+J: mi cuerpo no me está ayudando hoy
+J: {robo}, estoy enfermo desde ayer
+J: estoy en cama, {robo}
+J: no ando bien hoy, {robo}, mi cuerpo pide descanso
+J: me enfermé de repente, {robo}
+J: {robo} siento una debilidad hoy
+R: Lo siento, señor. Descanse sin culpa. Si el malestar continúa, lo ideal es consultar a su médico.
+R: Qué lástima, señor. Cuídese y deje lo demás para cuando mejore.
+R: Lo lamento, señor. Hoy el cuerpo pide calma. Désela.
+R: Que mejore, señor. Tome agua, repose y, si persiste, hable con un profesional de la salud.
+R: Lo siento, señor. No fuerce las cosas hoy. La salud va primero.
+R: Ojalá se recupere pronto. Descanse sin prisa y cuídese bien.
+R: Señor, respete su cuerpo hoy. El trabajo espera, la salud no.
+R: Deseo su mejoría, señor. Si solo necesita conversar un poco, aquí estoy.
+R: Lo entiendo, señor. Días así pasan. Guarde reposo y pida ayuda a quien esté cerca.
+R: Lamento el malestar, señor. Cuídese, y si empeora, busque atención.
+
+## com-dor | tiene dolor | dono
+J: {robo}, tengo mucho dolor
+J: hoy tengo dolor y no sé qué hacer
+J: {robo} el dolor no se me pasa
+J: siento un dolor fuerte, {robo}
+J: estou com muita dor, {robo}
+J: {robo}, un dolor de cabeza terrible hoy
+J: oye {robo}, me duele la espalda
+J: el dolor me está molestando mucho, {robo}
+J: {robo} llevo días sufriendo con este dolor
+J: ya no aguanto este dolor
+J: dolor aquí en el pecho, {robo}...
+J: {robo}, hoy el dolor es demasiado
+J: siento mucho dolor y estoy cansado de esto
+J: {robo} tengo un dolor molesto desde hace días
+J: tengo dolor y cero paciencia
+R: Lo siento, señor. El dolor es difícil de soportar. Si es fuerte o persistente, consulte pronto a su médico.
+R: Lo lamento, señor. No puedo orientar sobre medicamentos, pero un profesional de salud puede ayudar. Cuídese.
+R: Qué situación incómoda, señor. Si el dolor no cede, conviene buscar atención médica.
+R: Lo siento de verdad. Descanse lo que pueda y no deje de consultar a quien sabe de salud.
+R: Lo entiendo, señor. Vivir con dolor cansa. Pida ayuda a un médico, usted merece alivio.
+R: Señor, su salud va primero. Si es dolor en el pecho o muy intenso, busque auxilio ya.
+R: Comprendo la irritación, señor. Respire y cuídese. Un médico es el mejor camino para el dolor.
+R: Que mejore, señor. Quédese tranquilo para reposar, lo demás puede esperar.
+R: Lamento el dolor, señor. Busque atención si continúa. Estoy aquí para escucharlo, si quiere.
+R: Lo siento, señor. Preste atención a lo que su cuerpo dice y busque ayuda de salud.
+
+## sem-dormir | no puede dormir | dono
+J: {robo}, no logro dormir
+J: hace días que no duermo bien
+J: {robo} otra vez toda la noche en vela
+J: no puedo dormir de tanta preocupación
+J: tengo insomnio, {robo}
+J: {robo}, mi cabeza no se apaga de noche
+J: não consigo dormir, {robo}
+J: oye {robo}, pasé la madrugada despierto
+J: {robo} llevo tiempo sin dormir y estoy agotado
+J: me acosté y me quedé pensando en todo hasta el amanecer
+J: {robo}, se me fue el sueño
+J: duermo mal y despierto cansado
+J: {robo} ya ni puedo descansar
+J: la preocupación no me deja dormir
+J: otra noche sin dormir, {robo}
+R: Lo siento, señor. Noches así desgastan. Si persiste, conviene hablar con un profesional de la salud.
+R: Lo entiendo, señor. Cuando la cabeza está llena, el sueño se escapa. Sea amable consigo hoy.
+R: Lo lamento, señor. Hoy no necesita rendir tanto. Respire y vaya a su ritmo.
+R: Comprendo el cansancio, señor. Si quiere desahogar lo que pesa, lo escucho.
+R: Qué difícil, señor. Dele al cuerpo pausas durante el día, sin exigirse demasiado.
+R: Lo siento de verdad. No puedo orientar sobre tratamientos, pero un médico puede ayudarlo a dormir mejor.
+R: Señor, quizá hablar de lo que le preocupa alivie un poco. Estoy aquí para escuchar.
+R: Lo entiendo, señor. El descanso es importante. Cuídelo como cuida lo demás.
+R: Ojalá pueda reposar pronto. Hoy, vaya con calma.
+R: Lo lamento, señor. El cansancio de tantas noches pesa. Quédese tranquilo, el día puede ser más ligero.

@@ -1,0 +1,377 @@
+## fui-assaltado | fue asaltado | dono
+J: {robo}, me asaltaron
+J: me asaltaron hoy
+J: {robo} sufrí un asalto hace un momento
+J: me llevaron mis cosas en la calle, {robo}
+J: {robo}, pasé por un asalto y estoy temblando
+J: asaltaron mi carro
+J: fui assaltado, {robo}
+J: oye {robo}, me robaron en la calle
+J: {robo} hoy me apuntaron con un arma
+J: estoy en shock, me asaltaron
+J: {robo}, acabo de ser asaltado
+J: me robaron el celular y estoy afectado
+J: {robo} me llevé un susto enorme, un asalto
+J: fue horrible, me asaltaron en la puerta de mi casa
+J: estoy vivo, {robo}, pero me asaltaron
+R: Lo siento, señor. Lo importante es que usted está bien. Respire y siéntese un momento.
+R: Qué susto, señor. Es normal temblar después de algo así. Tome agua y cálmese.
+R: Lo lamento, señor. Si aún no lo hizo, acuda a las autoridades y pida a alguien de confianza que lo acompañe.
+R: Comprendo el golpe, señor. Dese un tiempo. Puede desahogarse cuando quiera.
+R: Qué alivio saber que usted está entero. Cuídese y descanse, lo demás puede esperar.
+R: Lo siento de verdad, señor. Respire hondo y quédese en un lugar seguro.
+R: Aquí estoy, señor. Si quiere contarme cómo fue, escucho con calma.
+R: Lamento la violencia, señor. El impacto es natural. No tiene que exigirse nada hoy.
+R: Señor, usted pasó por mucho. Procure estar cerca de quienes lo apoyan.
+R: Lo entiendo, señor. Días así marcan. Cuide su cuerpo y su corazón.
+
+## acidente-familia | accidente con alguien de la familia | dono
+J: {robo}, hubo un accidente con alguien de la familia
+J: mi hermano sufrió un accidente
+J: {robo} mi hija tuvo un accidente
+J: un pariente mío chocó el carro
+J: {robo}, acabo de enterarme de un accidente de mi padre
+J: mi primo sufrió un accidente grave
+J: houve um acidente na família, {robo}
+J: oye {robo}, le pasó un accidente a mi madre
+J: {robo} voy corriendo al hospital, un accidente
+J: me llamaron avisando de un accidente con mi hijo
+J: {robo}, estoy desesperado, un accidente en la familia
+J: un familiar mío fue atropellado
+J: {robo} tengo que salir, un pariente sufrió un accidente
+J: estoy sin rumbo, el accidente fue feo
+J: me enteré de un accidente y estoy temblando
+R: Lo siento, señor. Vaya con los suyos ahora. Aquí lo demás espera, sin ningún problema.
+R: Qué noticia angustiante, señor. Respire y vaya con cuidado. Le deseo lo mejor.
+R: Lo lamento, señor. Quédese con su familia. Cuando quiera conversar, aquí estaré.
+R: Comprendo la desesperación, señor. Pida ayuda a quien esté cerca y vaya con calma.
+R: Señor, que Dios proteja a todos. No se preocupe por nada más ahora.
+R: Lo siento de verdad. Cuídese en el camino, su seguridad también importa.
+R: Estoy por aquí, señor. Prioridad total a su familia.
+R: Entiendo la angustia, señor. Un paso a la vez, sin prisa y con atención.
+R: Mis pensamientos están con usted y los suyos. Vaya tranquilo.
+R: Lo lamento, señor. Ojalá haya buenas noticias pronto.
+
+## casa-alagou | la casa se inundó o se incendió | dono
+J: {robo}, mi casa se inundó
+J: llovió fuerte y entró agua a mi casa
+J: {robo} tuve un problema grave en casa, un incendio
+J: mi casa se incendió
+J: {robo}, perdí muchas cosas en una inundación
+J: el temporal se llevó parte de mi casa
+J: minha casa alagou, {robo}
+J: oye {robo}, pasó una tragedia en casa
+J: {robo} el agua lo invadió todo
+J: perdí mis muebles, {robo}, todo está destruido
+J: {robo}, el techo se cayó con la tormenta
+J: estoy desolado, la casa fue afectada
+J: {robo} estoy limpiando la casa y no sé por dónde empezar
+J: el fuego tomó la cocina y estoy afectado
+J: está todo revuelto en casa después del temporal
+R: Lo siento, señor. Lo importante es que la familia está bien. Cuide primero de las personas.
+R: Lamento la pérdida, señor. Es mucho de una vez. Respire y vaya con calma.
+R: Qué situación dura, señor. Pida ayuda a quien pueda y descanse cuando logre.
+R: Comprendo el golpe, señor. No tiene que resolverlo todo hoy. Un paso a la vez.
+R: Señor, los bienes se rehacen poco a poco, usted y los suyos son lo que importa. Estoy aquí, si quiere desahogarse.
+R: Mis condolencias, señor. Cuide su seguridad y la salud de la familia.
+R: Lo entiendo, señor. Es natural sentirse perdido. Respire y acepte la ayuda de quien se ofrezca.
+R: Lo siento de verdad. Cuando quiera hablar, escucho con atención.
+R: Estoy por aquí, señor. Deje el trabajo para después y cuide de los suyos.
+R: Qué prueba, señor. Sea paciente consigo y con su corazón.
+
+## roubaram-a-loja | robaron la tienda | dono
+J: {robo}, robaron la tienda
+J: tuvimos un asalto en la tienda
+J: {robo} forzaron mi negocio
+J: entraron a la tienda y se llevaron cosas
+J: {robo}, me robaron en el trabajo
+J: acabo de llegar y la tienda fue robada
+J: roubaram a loja, {robo}
+J: oye {robo}, tocaron la tienda de madrugada
+J: {robo} qué disgusto, el robo en la tienda
+J: está todo revuelto en la tienda, {robo}
+J: {robo}, es la segunda vez que nos roban
+J: forzaron la puerta de la tienda
+J: {robo} me siento violado, tocaron lo que es mío
+J: lo que construí se lo llevaron, {robo}
+J: robo en la tienda, {robo}, estoy destrozado
+R: Lo siento, señor. Qué disgusto. Lo importante es que usted y el equipo están bien.
+R: Lo lamento profundamente, señor. Es una violencia. Respire y no tiene que decidir nada ahora.
+R: Comprendo la rabia, señor. Hable con las autoridades cuando esté listo. Aquí puede desahogarse.
+R: Qué situación cruel, señor. Cuídese primero, lo demás llega poco a poco.
+R: Lo siento de verdad. Si quiere contarme lo que vio, escucho con calma.
+R: Lo entiendo, señor. Es natural sentirse violado. Dele un tiempo al corazón.
+R: Señor, usted construyó todo con esfuerzo, y eso nadie se lo quita. Estoy aquí.
+R: Lo lamento, señor. Respire hondo. Un paso a la vez, sin prisa.
+R: Mis condolencias, señor. Ojalá vuelvan la seguridad y el ánimo.
+R: Estoy por aquí, señor. Desahóguese cuanto necesite.
+
+## envergonhado | está avergonzado | dono
+J: {robo}, me da vergüenza algo
+J: pasé una vergüenza enorme hoy
+J: {robo} estoy avergonzado, metí la pata
+J: me siento pésimo por lo que pasó
+J: {robo}, hice una tontería y me da vergüenza
+J: no puedo mirar a nadie a la cara
+J: tenho vergonha, {robo}
+J: oye {robo}, pasar ese papelón hoy fue demasiado
+J: {robo} dije algo que me avergüenza
+J: me siento humillado
+J: {robo}, quiero desaparecer de la vergüenza
+J: me equivoqué en público y estoy mal
+J: {robo} la vergüenza no me suelta
+J: ando con la cara por el suelo después de hoy
+J: necesito desahogarme sobre una vergüenza
+R: Lo entiendo, señor. A todos nos ha pasado. La vergüenza duele, pero pasa más rápido de lo que parece.
+R: Lo siento, señor. Equivocarse es humano. Si quiere contarme, escucho sin juzgar.
+R: Lo comprendo, señor. Está siendo muy duro consigo mismo. Respire.
+R: Lo lamento, señor. Un error no define a una persona. Hable cuando y como quiera.
+R: Aquí estoy, señor. Nada de lo que me diga cambia el respeto que le tengo.
+R: Señor, la sensación es fuerte ahora, pero disminuye con el tiempo. Sea amable consigo.
+R: Lo entiendo mucho, señor. Dese un tiempo, que la cabeza se enfría.
+R: Lo siento de verdad. Todos tropiezan, y a quien le importa es porque vale.
+R: Puede desahogarse, señor. Lo escucho con cariño y sin comentarios duros.
+R: Lo comprendo, señor. Respire hondo. Mañana será otro día, más liviano.
+
+## sentindo-culpa | siente culpa | dono
+J: {robo}, me siento culpable
+J: la culpa no me deja en paz
+J: {robo} creo que le fallé a alguien
+J: tengo culpa por algo que hice
+J: {robo}, me siento culpable por no haber estado ahí
+J: quisiera haberlo hecho distinto, {robo}
+J: sinto culpa, {robo}
+J: oye {robo}, la culpa me está matando
+J: {robo} no me perdono
+J: cargo una culpa muy pesada
+J: {robo}, si yo hubiera actuado distinto...
+J: la culpa me persigue desde aquel día
+J: {robo} no debí haber dicho eso
+J: siento que les fallé a quienes amo
+J: hoy hay demasiada culpa en el pecho
+R: Lo entiendo, señor. La culpa muestra cuánto le importa. Sea más amable consigo.
+R: Lo siento, señor. Mirando atrás todo parece más claro de lo que era. Usted hizo lo que pudo.
+R: Lo comprendo, señor. Si quiere contarme, escucho sin juzgar nada.
+R: Lo lamento, señor. Cargar esto solo pesa. Puede desahogarse aquí.
+R: Señor, perdonarse lleva tiempo. Dese ese tiempo.
+R: Aquí estoy, señor. Diga lo que necesite, con calma.
+R: Lo entiendo mucho. Quien siente culpa así tiene buen corazón. Respire.
+R: Lo siento de verdad. Si es demasiado pesado, conversar con un profesional puede ayudar mucho.
+R: Lo comprendo, señor. No tiene que condenarse. Hoy, simplemente acójase.
+R: Qué peso, señor. Estoy por aquí, para escuchar lo que quiera contarme.
+
+## familia-longe | nostalgia de la familia lejana | dono
+J: {robo}, extraño a mi familia
+J: mi familia está lejos y duele
+J: {robo} extraño a mis parientes
+J: estoy lejos de casa y me pegó la nostalgia
+J: {robo}, quisiera estar cerca de los míos
+J: hace tiempo que no veo a mi madre, la extraño
+J: tenho saudade da minha família, {robo}
+J: oye {robo}, cuánto extraño a los míos
+J: {robo} la distancia de la familia me pesa
+J: hoy vi una foto de los míos y me puse triste
+J: {robo}, extraño el abrazo de mis padres
+J: vivir lejos de la familia es duro
+J: {robo} en las fechas especiales la nostalgia aprieta
+J: quisiera poder estar con ellos hoy
+J: la nostalgia de la familia me aprieta el pecho
+R: Lo entiendo, señor. La distancia duele, pero la nostalgia muestra lo fuerte que es el lazo.
+R: Lo siento, señor. Si quiere hablar de su familia, me gusta escuchar.
+R: Lo comprendo, señor. Quien ama, extraña. Ojalá pronto haya un reencuentro.
+R: Lo lamento, señor. Días así pesan. Cuide su corazón con cariño.
+R: Señor, qué bueno tener personas tan queridas. Si puede, una llamada o un mensaje puede abrigar el corazón.
+R: Aquí estoy, señor. Cuénteme cómo son, si quiere.
+R: Lo entiendo mucho. La nostalgia viene en olas, y en algún momento pasa.
+R: Lo siento de verdad. No está solo, aunque esté lejos de ellos.
+R: Reciba mi abrazo, señor. El amor acorta cualquier distancia.
+R: Lo comprendo, señor. Sea paciente con la nostalgia, también es una forma de cariño.
+
+## filho-foi-embora | el hijo se fue a vivir lejos | dono
+J: {robo}, mi hijo se fue a vivir lejos
+J: mi hija se mudó a otro país
+J: {robo} la casa quedó vacía sin mi hijo
+J: mi hijo se fue y lo extraño muchísimo
+J: {robo}, me despedí de mi hijo en el aeropuerto
+J: mi muchacho creció y se fue
+J: meu filho foi embora, {robo}
+J: oye {robo}, mi hijo viajó y tengo el corazón apretado
+J: {robo} que se vaya un hijo duele demasiado
+J: extraño a mi hija que se mudó
+J: {robo}, es genial para él pero para mí es difícil
+J: la casa está silenciosa desde que se fue
+J: {robo} nunca pensé que fuera a sentirlo tanto
+J: mi hijo partió en busca de su futuro
+J: ayer se fue mi hijo, {robo}
+R: Lo entiendo, señor. Es orgullo mezclado con nostalgia. Los dos sentimientos caben juntos.
+R: Lo siento, señor. Ver partir a un hijo mueve a cualquier padre. Si quiere hablar, escucho.
+R: Lo comprendo, señor. La casa en silencio pesa. Dele un tiempo al corazón.
+R: Lamento la nostalgia, señor. Que la distancia sea corta en el cariño.
+R: Señor, qué bueno haber criado a alguien con valor para volar. La nostalgia es el precio del amor.
+R: Aquí estoy, señor. Cuénteme cómo es él, si tiene ganas.
+R: Lo entiendo mucho. Sea paciente consigo en estos primeros días.
+R: Lo siento de verdad. La nostalgia aprieta, pero con el tiempo se vuelve orgullo.
+R: Reciba mi abrazo, señor. Seguro lo lleva a usted en el corazón.
+R: Lo comprendo, señor. Un paso a la vez, y hoy vaya con calma.
+
+## esposa-gravida-risco | esposa embarazada y preocupado | dono
+J: {robo}, mi esposa está embarazada y estoy preocupado
+J: el embarazo de mi mujer es delicado
+J: {robo} la gestación de mi esposa tiene complicaciones
+J: estoy angustiado por mi esposa y el bebé
+J: {robo}, mi esposa tuvo que guardar reposo en el embarazo
+J: el bebé va a nacer y tengo miedo
+J: minha esposa está grávida e estou preocupado, {robo}
+J: oye {robo}, su embarazo es de riesgo
+J: {robo} tengo miedo por el parto
+J: mi esposa fue al hospital, va a tener al bebé
+J: {robo}, estoy nervioso por la llegada del bebé
+J: el médico dijo que el embarazo exige cuidado
+J: {robo} solo pienso en ella y en el bebé
+J: ella está en reposo y yo estoy nervioso
+J: tengo miedo de que algo salga mal con mi hijo que va a nacer
+R: Entiendo la angustia, señor. Ojalá ella y el bebé estén bien. Su apoyo ya es un gran cuidado.
+R: Lamento la preocupación, señor. En cuanto al cuidado médico, su equipo es quien orienta. Estoy aquí para escuchar.
+R: Lo comprendo, señor. Respire hondo y quédese a su lado. Lo demás espera.
+R: Deseo mucho, señor, que todo salga bien y la familia crezca en paz.
+R: Señor, es natural sentir miedo. Si quiere desahogarse, escucho con atención.
+R: Qué momento delicado, señor. Descanse también, ella lo va a necesitar entero.
+R: Aquí estoy, señor. No tiene que cargar la preocupación solo.
+R: Lamento la angustia, señor. Una etapa a la vez, con calma.
+R: Reciba mi cariño, señor. Que Dios bendiga a la madre y al bebé.
+R: Lo comprendo, señor. Enfóquese en ella ahora, las demás cosas aguardan.
+
+## perda-de-bebe | perdió un bebé | dono
+J: {robo}, perdimos al bebé
+J: mi esposa perdió el embarazo
+J: {robo} el embarazo no prosperó y estamos destrozados
+J: perdí a mi hijo que aún no había nacido
+J: {robo}, sufrimos un aborto espontáneo
+J: nuestro bebé no resistió
+J: perdemos o bebê, {robo}
+J: oye {robo}, hoy tuvimos una pérdida dolorosa
+J: {robo} el sueño de nuestro bebé se acabó
+J: el embarazo terminó y estoy sin palabras
+J: {robo}, es un dolor que no sé explicar
+J: perdimos a nuestro pequeño
+J: {robo} mi esposa y yo estamos destruidos
+J: el bebé se fue antes de llegar
+J: intento ser fuerte por mi esposa, pero duele
+R: Lo siento mucho, señor. Es un dolor enorme y muy particular. Estoy aquí, sin prisa.
+R: Mis más profundas condolencias, señor, a usted y a su esposa. No hay palabras suficientes.
+R: Lo lamento profundamente, señor. El duelo de un hijo esperado es verdadero. Dé espacio al dolor.
+R: Señor, no tiene que ser fuerte todo el tiempo. Puede llorar, puede quedarse en silencio.
+R: Reciba mi abrazo, señor. Cuídense el uno al otro, con mucha calma.
+R: Qué pérdida dolorosa, señor. Si quiere hablar, escucho con todo respeto.
+R: Lo siento de verdad. Que el amor de ustedes los sostenga en este momento.
+R: Lo comprendo, señor. No hay qué decir, pero hay mucho cariño aquí.
+R: Lo lamento, señor. Respeto lo que sienten y el tiempo que necesiten.
+R: Mi abrazo sincero, señor. Cuide de usted y de su esposa, sin ninguna prisa.
+
+## medo-de-fechar | miedo de perder lo que construyó | dono
+J: {robo}, tengo miedo de perder todo lo que construí
+J: tengo miedo de tener que cerrar
+J: {robo} la incertidumbre del futuro me asusta
+J: miedo de quebrar, {robo}
+J: {robo}, está difícil mantener el sueño vivo
+J: lo que construí en años puede acabarse
+J: tenho medo de perder tudo, {robo}
+J: oye {robo}, tengo mucho miedo del futuro
+J: {robo} pienso en abandonarlo todo
+J: estoy asustado por lo que viene
+J: {robo}, es demasiado peso en mis espaldas
+J: siento que el piso se me está yendo
+J: {robo} el negocio es mi vida y tengo miedo
+J: no sé qué será de mi familia si sale mal
+J: necesito desahogarme sobre el futuro
+R: Lo entiendo, señor. Ese miedo muestra el tamaño de lo que usted construyó. Puede desahogarse aquí, con calma.
+R: Lo siento, señor. La incertidumbre pesa. Respire y recuerde que no tiene que resolver todo hoy.
+R: Lo comprendo, señor. Para decisiones de negocio o de dinero, conviene consultar a un profesional. Aquí, yo escucho.
+R: Señor, usted ya enfrentó días difíciles antes. Diga lo que siente, estoy aquí.
+R: Lo lamento, señor. Cuide el descanso, que la cabeza se aclara después.
+R: Aquí estoy, señor. Puede contarme lo que más lo asusta, sin prisa.
+R: Lo entiendo mucho. El miedo es señal de cuidado. Sea amable consigo hoy.
+R: Lo siento de verdad. Un día a la vez, sin adelantarse a lo que aún no llegó.
+R: Lo comprendo, señor. No está solo en este peso.
+R: Reciba mi respeto, señor. Una dedicación como la suya no se pierde porque sí.
+
+## nao-quero-falar | no quiere hablar hoy | dono
+J: {robo}, hoy no quiero hablar de nada
+J: no tengo cabeza para conversar
+J: {robo} hoy prefiero quedarme callado
+J: no estoy en un buen día para hablar
+J: {robo}, déjame en paz por hoy
+J: hoy solo necesito silencio
+J: hoje não quero falar, {robo}
+J: oye {robo}, pero hoy no tengo ganas de charla
+J: {robo} ahora no, después conversamos
+J: no me preguntes nada hoy, por favor
+J: {robo}, quiero quedarme solo un rato
+J: déjalo, hoy no se puede
+J: {robo} mal día, sin ganas de hablar
+J: necesito un tiempo, {robo}
+J: no es nada, solo no quiero conversar
+R: Está bien, señor. Respeto su silencio. Cuando quiera, aquí estoy.
+R: Claro, señor. Siéntase cómodo, sin prisa y sin explicaciones.
+R: Entendido, señor. Cada uno tiene sus días. Si cambia de idea, solo llámeme.
+R: Sin problema, señor. Descanse la cabeza. Quedo por aquí, en silencio, cuando me necesite.
+R: Lo comprendo, señor. Un tiempo solo suyo es importante. Puede contar conmigo después.
+R: Lo respeto, señor. No tiene que decir nada. Estaré cerca.
+R: Bien, señor. El silencio también es una forma de cuidarse.
+R: Está bien, señor. Cuando llegue la gana de hablar, será un gusto escucharlo.
+R: Entiendo, señor. Sin ninguna exigencia. Usted decide el ritmo.
+R: De acuerdo, señor. Quédese en paz, y llámeme cuando quiera.
+
+## so-quero-ouvir | solo quiere ser escuchado | dono
+J: {robo}, solo quiero que me escuches
+J: no necesito consejos, solo oídos
+J: {robo} escucha un ratito, ¿sí?
+J: quiero desahogarme y que nadie me interrumpa
+J: {robo}, escúchame sin dar opinión
+J: solo necesito hablar, nada más
+J: só quero que você me escute, {robo}
+J: oye {robo}, necesito a alguien que escuche
+J: {robo} no quiero soluciones, quiero ser escuchado
+J: ¿puedo desahogarme un poco?
+J: {robo}, déjame hablar sin juicio
+J: necesito sacar todo afuera
+J: {robo} quédate ahí escuchándome un ratito
+J: ¿hay alguien ahí para escucharme?
+J: escúchame, {robo}, por favor
+R: Claro, señor. Hable con confianza. Escucho con toda atención, sin interrumpir.
+R: Aquí estoy, señor. Sin consejos y sin prisa. Diga lo que necesite.
+R: Con gusto, señor. Puede sacarlo todo, a su manera.
+R: Por supuesto, señor. A veces un buen oído es todo lo que hace falta. Puede empezar.
+R: Cuente, señor. Escucho sin juicio y con calma.
+R: Estoy por aquí, señor. Empiece por donde quiera, o ni empiece, si prefiere.
+R: Quédese tranquilo, señor. Puede hablar el tiempo que necesite.
+R: Claro que sí, señor. Soy todo oídos. Desahogarse hace bien.
+R: Soy todo atención, señor. Hable, sin filtro y sin prisa.
+R: Hable, señor. No tiene que explicar nada, solo decir lo que siente.
+
+## amigo-se-afastou | un amigo se alejó | dono
+J: {robo}, un amigo se alejó de mí
+J: perdí a un amigo por una pelea
+J: {robo} mi mejor amigo ya no me habla
+J: estoy triste, perdí la amistad de alguien querido
+J: {robo}, me bloqueó, no sé por qué
+J: amigos de años se volvieron extraños
+J: um amigo se afastou de mim, {robo}
+J: oye {robo}, estoy dolido con un amigo que desapareció
+J: {robo} extraño a un amigo que se fue de mi vida
+J: la amistad se acabó de la nada
+J: {robo}, estoy herido, ya ni me busca
+J: me alejé de un amigo y duele
+J: {robo} nuestra amistad se enfrió y lo siento mucho
+J: ya nadie me llama, {robo}
+J: me siento traicionado por la distancia de un amigo
+R: Lo siento, señor. Perder una amistad duele casi como otra despedida. Estoy aquí, si quiere hablar.
+R: Lo entiendo, señor. Quien importa así deja un vacío. Dele tiempo al corazón.
+R: Lo lamento, señor. A veces la vida aleja a las personas sin culpa de nadie.
+R: Comprendo el dolor, señor. Puede desahogarse, sin prisa y sin juicio.
+R: Qué pena, señor. Si quiere contarme cómo era esa amistad, escucho con atención.
+R: Señor, usted valoró a esa persona, y eso dice mucho de quién es usted.
+R: Lo siento de verdad. Algunas amistades vuelven, otras se vuelven un buen recuerdo.
+R: Estoy por aquí, señor. No está solo.
+R: Lo entiendo mucho. Sea paciente con lo que siente y cuídese.
+R: Lo comprendo, señor. Respire, y si quiere, conversamos sobre esto.
