@@ -1367,3 +1367,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Excelente, e como a ferramenta se saiu?
 > O pc ta desligado esqueceu?
 > Em termos numéricos qual a vantagem do pc?
+> Eu achava que dava para rodar a escola no pc, então realmente se é pouca diferença continue
