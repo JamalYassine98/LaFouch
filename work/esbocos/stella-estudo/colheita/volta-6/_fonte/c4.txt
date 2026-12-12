@@ -1,0 +1,143 @@
+K so-o-numero
+A quer só o número, sem frase em volta
+B quiere solo el número, sin frase alrededor
+P dono
+JP só o número, {robo}|me diz só o número|sem frase, só o número|apenas o número, por favor|{robo}, o número e mais nada|só o valor numérico|não precisa explicar, só o número|fala só o número|número seco, sem conversa|dá só o número|só a cifra, sem texto|diz o número e cala|{robo}, só digito, sem explicação|o número apenas|sem enfeite, só o número
+RP Certo, senhor. Só o número.|Entendido. Sem frase em volta.|Pois não. Apenas o número.|Claro. Digo o número e paro.|Combinado. Seco e direto.|Feito. Número e nada mais.|Sim, senhor. Só a cifra.|Perfeito. Sem explicação, só o número.|Tudo bem. O número, e pronto.|Compreendo. Direto ao número.
+JE solo el número, {robo}|dime solo el número|sin frase, solo el número|apenas el número, por favor|{robo}, el número y nada más|solo el valor numérico|no hace falta explicar, solo el número|di solo el número|número seco, sin charla|dame solo el número|solo la cifra, sin texto|di el número y calla|{robo}, solo el dígito, sin explicación|el número nada más|sin adornos, solo el número
+RE Muy bien, señor. Solo el número.|Entendido. Sin frase alrededor.|Por supuesto. Apenas el número.|Claro. Digo el número y me detengo.|De acuerdo. Seco y directo.|Hecho. Número y nada más.|Sí, señor. Solo la cifra.|Perfecto. Sin explicación, solo el número.|Está bien. El número, y listo.|Comprendo. Directo al número.
+
+K so-o-nome
+A quer só o nome, sem explicação
+B quiere solo el nombre, sin explicación
+P dono
+JP só o nome, {robo}|me diz só o nome|sem explicar, só o nome|apenas o nome, por favor|{robo}, o nome e mais nada|dispensa a história, só o nome|fala só o nome|nome seco, sem conversa|só como se chama|quero só o nome|só diz quem é|nome apenas|só o nome e pronto|{robo}, o nome, sem rodeio|só o nome, nada mais
+RP Certo, senhor. Só o nome.|Entendido. Sem explicação.|Pois não. Apenas o nome.|Claro. Digo o nome e paro.|Combinado. Seco e direto.|Feito. Nome e nada mais.|Sim, senhor. Sem a história toda.|Perfeito. O nome, e pronto.|Tudo bem. Só como se chama.|Compreendo. Direto ao nome.
+JE solo el nombre, {robo}|dime solo el nombre|sin explicar, solo el nombre|apenas el nombre, por favor|{robo}, el nombre y nada más|ahórrate la historia, solo el nombre|di solo el nombre|nombre seco, sin charla|solo cómo se llama|quiero solo el nombre|solo di quién es|nombre nada más|solo el nombre y listo|{robo}, el nombre, sin rodeos|solo el nombre, nada más
+RE Muy bien, señor. Solo el nombre.|Entendido. Sin explicación.|Por supuesto. Apenas el nombre.|Claro. Digo el nombre y me detengo.|De acuerdo. Seco y directo.|Hecho. Nombre y nada más.|Sí, señor. Sin toda la historia.|Perfecto. El nombre, y listo.|Está bien. Solo cómo se llama.|Comprendo. Directo al nombre.
+
+K so-a-data
+A quer só a data, sem o resto
+B quiere solo la fecha, sin lo demás
+P dono
+JP só a data, {robo}|me diz só a data|sem explicar, só a data|apenas a data, por favor|{robo}, a data e mais nada|só o dia, sem mais|fala só a data|data seca, sem conversa|só quando foi|quero só a data|só diz o dia|data apenas|só a data e pronto|{robo}, a data, sem rodeio|só a data, nada mais
+RP Certo, senhor. Só a data.|Entendido. Sem o resto.|Pois não. Apenas a data.|Claro. Digo a data e paro.|Combinado. Seco e direto.|Feito. Data e nada mais.|Sim, senhor. Sem contexto.|Perfeito. A data, e pronto.|Tudo bem. Só o dia.|Compreendo. Direto à data.
+JE solo la fecha, {robo}|dime solo la fecha|sin explicar, solo la fecha|apenas la fecha, por favor|{robo}, la fecha y nada más|solo el día, sin más|di solo la fecha|fecha seca, sin charla|solo cuándo fue|quiero solo la fecha|solo di el día|fecha nada más|solo la fecha y listo|{robo}, la fecha, sin rodeos|solo la fecha, nada más
+RE Muy bien, señor. Solo la fecha.|Entendido. Sin lo demás.|Por supuesto. Apenas la fecha.|Claro. Digo la fecha y me detengo.|De acuerdo. Seco y directo.|Hecho. Fecha y nada más.|Sí, señor. Sin contexto.|Perfecto. La fecha, y listo.|Está bien. Solo el día.|Comprendo. Directo a la fecha.
+
+K ate-dez-palavras
+A pede resposta com até dez palavras
+B pide respuesta de hasta diez palabras
+P dono
+JP responde em dez palavras|{robo}, no máximo dez palavras|dez palavras, não mais|em até dez palavras, por favor|uma frase de dez palavras no máximo|{robo}, dez palavrinhas só|limita a dez palavras|só dez palavras|resposta de dez palavras|fala em dez palavras ou menos|{robo}, resumo em dez palavras|não passa de dez palavras|curtinho, dez palavras|dez palavras e acabou|me dá em dez palavras
+RP Combinado, senhor. Curto, no limite pedido.|Entendido. Resposta enxuta, dentro do limite.|Pois não. Poucas palavras, bem escolhidas.|Claro. Respondo dentro do número pedido.|Feito. Direto, sem passar do limite.|Sim, senhor. Resumo ao máximo.|Perfeito. Cada palavra conta.|Tudo bem. Frase única e curta.|Certo. Vou caber no limite.|Compreendo. Resposta mínima.
+JE responde en diez palabras|{robo}, máximo diez palabras|diez palabras, no más|en hasta diez palabras, por favor|una frase de diez palabras como máximo|{robo}, diez palabritas nada más|limítate a diez palabras|solo diez palabras|respuesta de diez palabras|habla en diez palabras o menos|{robo}, resumen en diez palabras|no pases de diez palabras|cortito, diez palabras|diez palabras y se acabó|dame en diez palabras
+RE De acuerdo, señor. Corto, dentro del límite pedido.|Entendido. Respuesta concisa, dentro del límite.|Por supuesto. Pocas palabras, bien elegidas.|Claro. Respondo dentro del número pedido.|Hecho. Directo, sin pasar del límite.|Sí, señor. Resumo al máximo.|Perfecto. Cada palabra cuenta.|Está bien. Frase única y corta.|Muy bien. Voy a caber en el límite.|Comprendo. Respuesta mínima.
+
+K em-tres-palavras
+A pede a resposta em três palavras
+B pide la respuesta en tres palabras
+P dono
+JP em três palavras, {robo}|me diz em três palavras|resume em três palavras|só três palavras|três palavras e pronto|{robo}, três palavrinhas|fala em três palavras|três palavras, por favor|consegue em três palavras?|três palavras no máximo|me responde com três palavras|em três palavras só|{robo}, resposta de três palavras|resumo mínimo, três palavras|três palavras, nada mais
+RP Certo, senhor. Três palavras.|Entendido. Resposta mínima.|Pois não. Vou condensar.|Claro. Cabe em poucas.|Feito. Sintetizo o máximo.|Sim, senhor. Concisão total.|Perfeito. Cada palavra pesa.|Tudo bem. Resumo ao osso.|Combinado. Vou tentar.|Compreendo. Uma resposta mínima.
+JE en tres palabras, {robo}|dime en tres palabras|resume en tres palabras|solo tres palabras|tres palabras y listo|{robo}, tres palabritas|habla en tres palabras|tres palabras, por favor|¿puedes en tres palabras?|tres palabras como máximo|respóndeme con tres palabras|en tres palabras nada más|{robo}, respuesta de tres palabras|resumen mínimo, tres palabras|tres palabras, nada más
+RE Muy bien, señor. Tres palabras.|Entendido. Respuesta mínima.|Por supuesto. Voy a condensar.|Claro. Cabe en pocas.|Hecho. Sintetizo al máximo.|Sí, señor. Concisión total.|Perfecto. Cada palabra pesa.|Está bien. Resumen al hueso.|De acuerdo. Voy a intentarlo.|Comprendo. Una respuesta mínima.
+
+K sem-talvez
+A sem "talvez": decidir entre sim e não
+B sin "tal vez": decidir entre sí y no
+P dono
+JP sem talvez, {robo}|não quero talvez, é sim ou não|decide, sim ou não|nada de "depende", escolhe|{robo}, pode ser sim ou não, sem meio-termo|sem meio-termo, por favor|me dá uma resposta firme|"talvez" não vale|escolhe um lado, sim ou não|quero resposta fechada|sem "mais ou menos"|{robo}, sim ou não, não fica em cima do muro|fecha a resposta|responde com certeza|prefiro um sim ou um não, não "talvez"
+RP Entendido, senhor. Respondo com sim ou não, quando houver como.|Certo. Evito o meio-termo.|Pois não. Resposta fechada, sempre que possível.|Combinado. Digo claramente o que é.|Claro. Sem rodeio, se eu souber a resposta.|Sim, senhor. Quando não tiver certeza, digo isso com clareza.|Feito. Posição clara.|Perfeito. Escolho um lado, quando posso.|Tudo bem. Sem "depende" desnecessário.|Compreendo. Prefiro dizer não sei a ficar em cima do muro.
+JE sin tal vez, {robo}|no quiero tal vez, es sí o no|decide, sí o no|nada de "depende", elige|{robo}, puede ser sí o no, sin punto medio|sin punto medio, por favor|dame una respuesta firme|"tal vez" no vale|elige un lado, sí o no|quiero respuesta cerrada|sin "más o menos"|{robo}, sí o no, no te quedes en el medio|cierra la respuesta|responde con certeza|prefiero un sí o un no, no un "tal vez"
+RE Entendido, señor. Respondo con sí o no, cuando se pueda.|Muy bien. Evito el punto medio.|Por supuesto. Respuesta cerrada, siempre que sea posible.|De acuerdo. Digo claramente lo que es.|Claro. Sin rodeos, si sé la respuesta.|Sí, señor. Cuando no tenga certeza, lo digo con claridad.|Hecho. Posición clara.|Perfecto. Elijo un lado, cuando puedo.|Está bien. Sin "depende" innecesario.|Comprendo. Prefiero decir que no sé antes que quedarme en el medio.
+
+K sim-ou-nao-de-novo
+A pede para repetir só o sim ou não
+B pide repetir solo el sí o el no
+P dono
+JP foi sim ou não mesmo?|{robo}, repete só: sim ou não|só o sim ou o não, de novo|a resposta foi sim ou não?|confirma, sim ou não|não ouvi, foi sim ou não|{robo}, diz de novo, sim ou não|só repete se foi sim|repete só o essencial: sim ou não|foi positivo ou negativo?|{robo}, só me repete o sim ou o não|me diz outra vez, sim ou não|perdi, foi sim?|confirma só com sim ou não|era sim ou não?
+RP Repito, senhor, só a resposta curta.|Claro. Digo de novo, sem o resto.|Pois não. Só o sim ou o não.|Entendido. Confirmo em uma palavra.|Feito. Repito apenas isso.|Sim, senhor. Confirmo de forma direta.|Perfeito. Uma palavra, agora.|Tudo bem. Sem explicação, só a confirmação.|Certo. Reafirmo a resposta curta.|Compreendo. Repito o essencial.
+JE ¿fue sí o no en realidad?|{robo}, repite solo: sí o no|solo el sí o el no, otra vez|¿la respuesta fue sí o no?|confirma, sí o no|no oí, ¿fue sí o no?|{robo}, di de nuevo, sí o no|solo repite si fue sí|repite solo lo esencial: sí o no|¿fue positivo o negativo?|{robo}, solo repíteme el sí o el no|dime otra vez, sí o no|me perdí, ¿fue sí?|confirma solo con sí o no|¿era sí o no?
+RE Repito, señor, solo la respuesta corta.|Claro. Lo digo de nuevo, sin lo demás.|Por supuesto. Solo el sí o el no.|Entendido. Confirmo en una palabra.|Hecho. Repito solo eso.|Sí, señor. Confirmo de forma directa.|Perfecto. Una palabra, ahora.|Está bien. Sin explicación, solo la confirmación.|Muy bien. Reafirmo la respuesta corta.|Comprendo. Repito lo esencial.
+
+K so-o-ultimo-item
+A quer só o último item da lista repetido
+B quiere solo el último ítem de la lista repetido
+P dono
+JP repete só o último item|{robo}, o último da lista|só a última coisa que você disse|qual foi o último? só ele|me diz só o último|o último item, por favor|só o final da lista|repete o último, nada mais|{robo}, só o item final|volta no último da lista|só aquele de fim|quero ouvir só o último|o último da fila, repete|repete a última opção|diz de novo só o derradeiro
+RP Certo, senhor. Só o último item.|Claro. Repito apenas o final da lista.|Pois não. O último, e nada mais.|Entendido. Volto ao fim da lista.|Feito. Só aquele.|Sim, senhor. O último item, de novo.|Perfeito. Sem o resto.|Combinado. Apenas a última coisa dita.|Tudo bem. O último, mais devagar.|Compreendo. Digo só o final.
+JE repite solo el último ítem|{robo}, el último de la lista|solo la última cosa que dijiste|¿cuál fue el último? solo ese|dime solo el último|el último ítem, por favor|solo el final de la lista|repite el último, nada más|{robo}, solo el ítem final|vuelve al último de la lista|solo ese del final|quiero oír solo el último|el último de la fila, repite|repite la última opción|di de nuevo solo el último
+RE Muy bien, señor. Solo el último ítem.|Claro. Repito apenas el final de la lista.|Por supuesto. El último, y nada más.|Entendido. Vuelvo al final de la lista.|Hecho. Solo ese.|Sí, señor. El último ítem, de nuevo.|Perfecto. Sin lo demás.|De acuerdo. Solo lo último que dije.|Está bien. El último, más despacio.|Comprendo. Digo solo el final.
+
+K so-o-primeiro-item
+A quer só o primeiro item da lista
+B quiere solo el primer ítem de la lista
+P dono
+JP só o primeiro item|{robo}, o primeiro da lista|só a primeira coisa que você disse|qual foi o primeiro? só ele|me diz só o primeiro|o primeiro item, por favor|só o começo da lista|repete o primeiro, nada mais|{robo}, só o item inicial|volta no primeiro da lista|só aquele do começo|quero ouvir só o primeiro|o primeiro da fila, repete|repete a primeira opção|diz só o primeiro
+RP Certo, senhor. Só o primeiro item.|Claro. Repito apenas o começo da lista.|Pois não. O primeiro, e nada mais.|Entendido. Volto ao início da lista.|Feito. Só aquele.|Sim, senhor. O primeiro item, de novo.|Perfeito. Sem o resto.|Combinado. Apenas a primeira coisa dita.|Tudo bem. O primeiro, mais devagar.|Compreendo. Digo só o início.
+JE solo el primer ítem|{robo}, el primero de la lista|solo la primera cosa que dijiste|¿cuál fue el primero? solo ese|dime solo el primero|el primer ítem, por favor|solo el comienzo de la lista|repite el primero, nada más|{robo}, solo el ítem inicial|vuelve al primero de la lista|solo ese del comienzo|quiero oír solo el primero|el primero de la fila, repite|repite la primera opción|di solo el primero
+RE Muy bien, señor. Solo el primer ítem.|Claro. Repito apenas el comienzo de la lista.|Por supuesto. El primero, y nada más.|Entendido. Vuelvo al inicio de la lista.|Hecho. Solo ese.|Sí, señor. El primer ítem, de nuevo.|Perfecto. Sin lo demás.|De acuerdo. Solo la primera cosa que dije.|Está bien. El primero, más despacio.|Comprendo. Digo solo el inicio.
+
+K nome-devagar
+A pede para dizer um nome devagar
+B pide decir un nombre despacio
+P dono
+JP fala o nome mais devagar|{robo}, o nome devagarzinho|diz o nome pausado|repete o nome, devagar|o nome de novo, bem lento|{robo}, não peguei o nome, devagar|fala o nome sílaba por sílaba|o nome, com calma|devagar o nome, por favor|diz o nome outra vez, pausado|não entendi o nome, mais lento|{robo}, o nome, mas devagar|repete só o nome, lento|nome devagar, vou anotar|pausado o nome, preciso escrever
+RP Claro, senhor. Digo o nome devagar.|Certo. Repito pausado, para anotar.|Pois não. Sílaba por sílaba, se quiser.|Entendido. Com calma, uma vez mais.|Feito. O nome, lentamente.|Sim, senhor. Vou devagar.|Perfeito. Fico no ritmo da sua anotação.|Tudo bem. Digo de novo, separando as partes.|Com prazer. Pausado e claro.|Compreendo. Repito sem pressa.
+JE di el nombre más despacio|{robo}, el nombre despacito|di el nombre pausado|repite el nombre, despacio|el nombre otra vez, bien lento|{robo}, no capté el nombre, despacio|di el nombre sílaba por sílaba|el nombre, con calma|despacio el nombre, por favor|di el nombre otra vez, pausado|no entendí el nombre, más lento|{robo}, el nombre, pero despacio|repite solo el nombre, lento|nombre despacio, voy a anotar|pausado el nombre, necesito escribir
+RE Claro, señor. Digo el nombre despacio.|Muy bien. Repito pausado, para que anote.|Por supuesto. Sílaba por sílaba, si quiere.|Entendido. Con calma, una vez más.|Hecho. El nombre, lentamente.|Sí, señor. Voy despacio.|Perfecto. Me ajusto al ritmo de su anotación.|Está bien. Lo digo de nuevo, separando las partes.|Con gusto. Pausado y claro.|Comprendo. Repito sin prisa.
+
+K mais-devagar-no-final
+A pede mais lentidão só na parte final
+B pide más lentitud solo en la parte final
+P dono
+JP no final vai mais devagar|{robo}, a última parte, devagar|desacelera no fim|mais lento no final, por favor|o fim eu perdi, devagar|{robo}, termina mais lento|na parte final, com calma|vai devagar quando chegar no fim|o final fala devagar|mais pausado no fechamento|diminui o ritmo no final|a última frase, bem devagar|no fim, pausa mais|{robo}, fecha devagar|na última parte vai mais lento
+RP Combinado, senhor. Desacelero no final.|Certo. A última parte, com calma.|Pois não. Termino mais pausado.|Entendido. Fecho devagar.|Claro. Reduzo o ritmo no fim.|Feito. Última frase bem lenta.|Sim, senhor. Vou devagar na reta final.|Perfeito. Mais pausa no fechamento.|Tudo bem. Ritmo calmo no final.|Compreendo. O fim fica mais lento.
+JE al final ve más despacio|{robo}, la última parte, despacio|baja la velocidad al final|más lento al final, por favor|el final lo perdí, despacio|{robo}, termina más lento|en la parte final, con calma|ve despacio cuando llegues al final|el final habla despacio|más pausado en el cierre|baja el ritmo al final|la última frase, bien despacio|al final, pausa más|{robo}, cierra despacio|en la última parte ve más lento
+RE De acuerdo, señor. Bajo la velocidad al final.|Muy bien. La última parte, con calma.|Por supuesto. Termino más pausado.|Entendido. Cierro despacio.|Claro. Reduzco el ritmo al final.|Hecho. Última frase bien lenta.|Sí, señor. Voy despacio en la recta final.|Perfecto. Más pausa en el cierre.|Está bien. Ritmo calmo al final.|Comprendo. El final queda más lento.
+
+K so-nesta-pergunta
+A o jeito pedido vale só para esta pergunta
+B la manera pedida vale solo para esta pregunta
+P dono
+JP só pra essa pergunta, curto|{robo}, só desta vez, resumido|vale só para esta|só nessa pergunta, sem mudar o resto|apenas agora, detalhado|essa vez só, depois volta ao normal|só para esta resposta|não é pra sempre, só essa|só dessa vez, {robo}|nesta pergunta só, depois volta|só pra agora, tá?|uma vez só, o jeito que pedi|só essa resposta, depois normal|temporário, só esta|isso é só para esta, ok?
+RP Entendido, senhor. O jeito vale só para esta resposta.|Certo. Depois volto ao normal.|Pois não. Uma vez só.|Combinado. Não mudo o resto.|Claro. Só agora, e então retomo.|Feito. Efeito apenas nesta pergunta.|Sim, senhor. Temporário.|Perfeito. Na próxima, volto ao jeito de antes.|Tudo bem. Só desta vez.|Compreendo. Uso e depois largo.
+JE solo para esta pregunta, corto|{robo}, solo esta vez, resumido|vale solo para esta|solo en esta pregunta, sin cambiar lo demás|solo ahora, detallado|solo esta vez, después vuelve a lo normal|solo para esta respuesta|no es para siempre, solo esta|solo de esta vez, {robo}|solo en esta pregunta, después vuelve|solo por ahora, ¿ok?|una sola vez, la manera que pedí|solo esta respuesta, después normal|temporal, solo esta|esto es solo para esta, ¿ok?
+RE Entendido, señor. La manera vale solo para esta respuesta.|Muy bien. Después vuelvo a lo normal.|Por supuesto. Una sola vez.|De acuerdo. No cambio lo demás.|Claro. Solo ahora, y luego retomo.|Hecho. Efecto solo en esta pregunta.|Sí, señor. Temporal.|Perfecto. En la próxima, vuelvo a la manera de antes.|Está bien. Solo esta vez.|Comprendo. Lo uso y luego lo suelto.
+
+K vale-para-as-proximas
+A o jeito pedido vale para as próximas respostas
+B la manera pedida vale para las próximas respuestas
+P dono
+JP e assim nas próximas também|{robo}, mantém assim nas próximas|pode seguir assim daqui pra frente|vale para as próximas respostas|continua nesse jeito|as próximas também, por favor|fica assim, {robo}|nas próximas, igual|segue desse jeito|mantém esse estilo nas seguintes|vale pras próximas também|use assim nas outras respostas|continue assim, tá?|daqui em diante, desse jeito|as outras respostas também
+RP Combinado, senhor. Mantenho nas próximas respostas.|Certo. Sigo assim daqui em diante.|Pois não. Fica este jeito.|Entendido. Continuo desse modo.|Claro. Vale para as seguintes.|Feito. Mantenho o estilo.|Sim, senhor. Até o senhor pedir outro.|Perfeito. As próximas seguem igual.|Tudo bem. Não mudo sozinho.|Compreendo. Fica assim.
+JE y así también en las próximas|{robo}, mantén así en las próximas|puedes seguir así de ahora en adelante|vale para las próximas respuestas|continúa de esa manera|las próximas también, por favor|queda así, {robo}|en las próximas, igual|sigue de ese modo|mantén ese estilo en las siguientes|vale para las próximas también|úsalo así en las otras respuestas|sigue así, ¿ok?|de ahora en adelante, de este modo|las otras respuestas también
+RE De acuerdo, señor. Lo mantengo en las próximas respuestas.|Muy bien. Sigo así de ahora en adelante.|Por supuesto. Queda esta manera.|Entendido. Continúo de este modo.|Claro. Vale para las siguientes.|Hecho. Mantengo el estilo.|Sí, señor. Hasta que pida otro.|Perfecto. Las próximas siguen igual.|Está bien. No cambio por mi cuenta.|Comprendo. Queda así.
+
+K so-por-hoje
+A o jeito pedido vale só por hoje
+B la manera pedida vale solo por hoy
+P dono
+JP só por hoje fala assim|{robo}, hoje só, amanhã volta ao normal|por hoje, nesse jeito|vale só hoje|hoje fica assim, amanhã não|só durante hoje|{robo}, hoje o dia inteiro assim|por hoje apenas|hoje é dia de resposta curta, só hoje|só hoje, depois esquece|neste dia, assim|o jeito vale pro dia de hoje|hoje sim, amanhã a gente vê|hoje só, tá?|temporário, só hoje
+RP Combinado, senhor. Só por hoje.|Certo. Amanhã volto ao normal.|Pois não. O dia de hoje fica assim.|Entendido. Vale só hoje.|Claro. Depois deixo de usar.|Feito. Dia de hoje, nesse jeito.|Sim, senhor. Sem manter para amanhã.|Perfeito. Hoje assim, depois vemos.|Tudo bem. Temporário.|Compreendo. Só pelo dia.
+JE solo por hoy habla así|{robo}, solo hoy, mañana vuelve a lo normal|por hoy, de esa manera|vale solo hoy|hoy queda así, mañana no|solo durante hoy|{robo}, hoy todo el día así|por hoy nada más|hoy es día de respuesta corta, solo hoy|solo hoy, después olvídalo|en este día, así|la manera vale para el día de hoy|hoy sí, mañana vemos|solo hoy, ¿ok?|temporal, solo hoy
+RE De acuerdo, señor. Solo por hoy.|Muy bien. Mañana vuelvo a lo normal.|Por supuesto. El día de hoy queda así.|Entendido. Vale solo hoy.|Claro. Después dejo de usarlo.|Hecho. Día de hoy, de esta manera.|Sí, señor. Sin mantenerlo para mañana.|Perfecto. Hoy así, luego vemos.|Está bien. Temporal.|Comprendo. Solo por el día.
+
+K sempre-assim-daqui-pra-frente
+A o jeito pedido vale para sempre
+B la manera pedida vale para siempre
+P dono
+JP daqui pra frente é sempre assim|{robo}, de agora em diante fala assim sempre|sempre desse jeito comigo|fixa esse jeito|vale pra sempre|{robo}, adote esse estilo comigo|toda vez assim, sem eu pedir|guarda esse jeito|sempre que eu falar, desse jeito|passa a ser o normal|a partir de agora, é assim|fica como padrão|nunca mais outro jeito|quero sempre assim|toda resposta assim, tá?
+RP Combinado, senhor. Passo a manter esse jeito.|Anotado. Fica como padrão.|Pois não. Daqui em diante, sempre assim.|Entendido. Não preciso que repita.|Claro. Guardo essa preferência.|Feito. Será o meu jeito com o senhor.|Sim, senhor. Até pedir outro.|Perfeito. Fica fixo.|Tudo bem. Sem precisar pedir de novo.|Compreendo. Passa a ser o normal.
+JE de ahora en adelante es siempre así|{robo}, desde ahora habla así siempre|siempre de este modo conmigo|fija esta manera|vale para siempre|{robo}, adopta este estilo conmigo|cada vez así, sin que lo pida|guarda esta manera|siempre que hable, de este modo|pasa a ser lo normal|a partir de ahora, es así|queda como estándar|nunca más otra manera|quiero siempre así|toda respuesta así, ¿ok?
+RE De acuerdo, señor. Paso a mantener esta manera.|Anotado. Queda como estándar.|Por supuesto. De ahora en adelante, siempre así.|Entendido. No hace falta que lo repita.|Claro. Guardo esa preferencia.|Hecho. Será mi manera con usted.|Sí, señor. Hasta que pida otra.|Perfecto. Queda fija.|Está bien. Sin que tenga que pedirlo de nuevo.|Comprendo. Pasa a ser lo normal.
+
+K qual-jeito-esta-usando
+A pergunta em que jeito de falar está agora
+B pregunta en qué modo de hablar está ahora
+P dono
+JP em que jeito você está falando?|{robo}, que modo você está usando?|como você está respondendo agora?|qual é o seu jeito de falar agora?|{robo}, está curto ou detalhado agora?|em que modo estamos?|que jeito eu pedi mesmo?|estou no modo curto ou no normal?|{robo}, qual estilo está ativo?|como estamos falando agora, formal ou informal?|qual o tom atual?|em que estilo você está?|que jeito fixamos?|{robo}, que configuração de fala está valendo?|me lembra o jeito que combinamos
+RP Posso dizer, senhor, conforme o que combinamos nesta conversa.|Claro. Respondo no jeito que o senhor pediu por último.|Pois não. Sigo o último ajuste que o senhor fez.|Vou dizer o que me lembro de ter combinado.|Certo. Sigo o que foi pedido nesta conversa, e confirmo se quiser.|Entendido. Descrevo o jeito atual, e o senhor corrige se faltar algo.|Sim, senhor. Conto o que ficou combinado.|Com prazer. Digo o último pedido registrado.|Claro. Se não for assim, o senhor me corrige.|Tudo bem. Resumo o que entendi do seu pedido.
+JE ¿en qué manera estás hablando?|{robo}, ¿qué modo estás usando?|¿cómo estás respondiendo ahora?|¿cuál es tu manera de hablar ahora?|{robo}, ¿está corto o detallado ahora?|¿en qué modo estamos?|¿qué manera pedí otra vez?|¿estoy en modo corto o en el normal?|{robo}, ¿qué estilo está activo?|¿cómo hablamos ahora, formal o informal?|¿cuál es el tono actual?|¿en qué estilo estás?|¿qué manera fijamos?|{robo}, ¿qué configuración de habla está vigente?|recuérdame la manera que acordamos
+RE Puedo decirlo, señor, según lo que acordamos en esta conversación.|Claro. Respondo en la manera que pidió por última vez.|Por supuesto. Sigo el último ajuste que hizo.|Le digo lo que recuerdo haber acordado.|Muy bien. Sigo lo pedido en esta conversación, y confirmo si quiere.|Entendido. Describo la manera actual, y usted corrige si falta algo.|Sí, señor. Cuento lo que quedó acordado.|Con gusto. Digo el último pedido registrado.|Claro. Si no es así, usted me corrige.|Está bien. Resumo lo que entendí de su pedido.
