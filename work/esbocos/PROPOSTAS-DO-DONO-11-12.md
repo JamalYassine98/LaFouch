@@ -1222,3 +1222,9 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 325 · 12/12 06:21 · NA CONVERSA ANTIGA · Contexto: a antiga recomendou como a junção pode ficar boa (um tratamento só, mesma língua e tom, responder o que foi pedido na ordem, ligação natural, aprender junções da colheita e do veredito do dono).
 > Sim, mas da para ir além, como você sabe a voz ela vai futuramente ter toda uma interpretação de como é o sentimento da pessoa certo?
 > É o sistema de conversa
+
+326 · 12/12 06:23 · NA CONVERSA ANTIGA · Contexto: a antiga descreveu o sistema de conversa como um entendimento só em quatro etapas (ouvir o sentimento → entender a gaveta → montar pensando no sentimento → falar com a entonação).
+> Sim, se a pessoa escreveu ele justamente interpreta a escrita.
+> Se a pessoa falou no microfone ele usa o ouvido.
+>
+> O sistema de comunicação é um só
