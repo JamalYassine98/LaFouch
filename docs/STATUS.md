@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: o chat novo (fechado e aberto) | work/esbocos/chat-novo |
 
 ## Fila
 
