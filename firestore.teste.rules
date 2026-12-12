@@ -178,6 +178,11 @@ service cloud.firestore {
               || (resource.data.estado == 'recebido' && request.resource.data.estado in ['feito', 'falhou']))
           && (!('resposta' in request.resource.data) || texto(request.resource.data.resposta, 2000))
           && request.resource.data.respondido == request.time)
+        // o ANDAMENTO (dono 12/12 18:30: ver os olhos trabalhando): enquanto o pedido está "recebido", o robô conta o passo em que está
+        // (uma frase curta, sempre trocada); não mexe no estado nem na resposta
+        || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['andamento'])
+          && texto(request.resource.data.andamento, 200))
         || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
           && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
     }

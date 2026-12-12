@@ -333,6 +333,32 @@ def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
     _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'P': P, 'claude': claude, 'sessoes': pasta_sessoes}
 
 
+def passo(pid, olho=''):
+    """o passo em que o trabalho do pedido está, em palavras simples, lido do que o Claude Code já escreve (a última ferramenta que o
+    Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
+    o = (olho or '').upper()
+    e = _RODANDO.get(pid)
+    if not e: return 'chamando a %s…' % o if o else 'chamando…'
+    try:
+        with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000)); txt = f.read()
+    except OSError: return 'o Argus está lendo o pedido…'
+    ult = None
+    for l in txt.splitlines():
+        try: x = json.loads(l)
+        except ValueError: continue
+        m = x.get('message') if isinstance(x, dict) and x.get('type') == 'assistant' else None
+        for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
+            if isinstance(b, dict) and b.get('type') == 'tool_use': ult = b
+    if not ult: return 'o Argus está lendo o pedido…'
+    nome, i = ult.get('name'), ult.get('input') or {}
+    if nome in ('Agent', 'Task'): return 'a %s está trabalhando…' % str(i.get('subagent_type') or o).upper()
+    if nome == 'Read': return 'lendo %s…' % os.path.basename(str(i.get('file_path') or ''))
+    if nome in ('Grep', 'Glob'): return 'procurando no projeto…'
+    if nome == 'Bash' and 'confere.py' in str(i.get('command') or ''): return 'conferindo…'
+    if nome in ('Edit', 'Write'): return 'escrevendo %s…' % os.path.basename(str(i.get('file_path') or ''))
+    return 'trabalhando…'
+
+
 def _tokens(saida):
     """os tokens que o trabalho gastou, somados das falas do Claude Code na saída (uma por id; a última linha de cada fala vale). Serve
     ao olho PARADO pelo dono ou pelo tempo, que não deixa o resumo com o custo (11/12: as duas colheitas, de 30 e 60 min, ficaram com

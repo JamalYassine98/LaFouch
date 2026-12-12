@@ -147,7 +147,7 @@ def escritorio_volta(robo, log=print):
     import ponte_stella as P, trabalho as T
     tok = passe(robo); veio = False
     if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
-        volta(log); P.fecha_pendentes(TRAB, tok, log)
+        volta(log); P.anda_pendentes(TRAB, tok, log); P.fecha_pendentes(TRAB, tok, log)
     for doc in P.novos(robo, tok):
         if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
         veio = True; log('escritório (nuvem): conversa %s' % doc['_id'])

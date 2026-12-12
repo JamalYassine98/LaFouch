@@ -107,6 +107,28 @@ def pega(doc, tok):
         raise
 
 
+def andamento(doc, texto, tok):
+    """o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando) — só enquanto 'recebido' (a regra da nuvem); o app
+    mostra no lugar do "pensando…"."""
+    w = {'update': {'name': doc['_nome'], 'fields': {'andamento': {'stringValue': str(texto)[:200]}}}, 'updateMask': {'fieldPaths': ['andamento']}}
+    _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
+
+
+def anda_pendentes(CX, tok, log=print):
+    """o andamento das conversas que viraram pedido a um olho do Argus: o passo de cada olho (trabalho.passo), escrito só quando muda."""
+    import trabalho
+    f = os.path.join(CX, PENDENTES)
+    if not os.path.exists(f): return
+    L = json.load(open(f, encoding='utf-8')); mudou = False
+    for c in L:
+        if not c.get('argus'): continue
+        p = ' · '.join(trabalho.passo(t['id'], t['sessao']) for t in c['trabalhos'])
+        if p and p != c.get('passo'):
+            try: andamento(c['doc'], p, tok); c['passo'] = p; mudou = True
+            except Exception as e: log('andamento (segue): %s' % str(e)[:160])
+    if mudou: json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+
+
 def responde(doc, estado, resposta, tok):
     w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': estado}, **({'resposta': {'stringValue': resposta[:2000]}} if resposta is not None else {})}},
          'updateMask': {'fieldPaths': ['estado'] + (['resposta'] if resposta is not None else [])},
