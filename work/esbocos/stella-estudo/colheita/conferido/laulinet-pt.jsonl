@@ -1,0 +1,24 @@
+{"arq": "laulinet-pt.jsonl", "linha": 4, "situacao": "primeira-vez-na-loja", "tira": [7], "porque": ["supõe que alguém indicou a loja (fato inventado)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 9, "situacao": "nao-entende-a-tela", "tira": [3], "porque": ["afirma o estado do sistema (nada quebrou)"], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-pt.jsonl", "linha": 10, "situacao": "nao-enxerga-a-letra", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 11, "situacao": "pedir-letra-maior", "tira": [0, 1, 7], "porque": ["promete mostrar como mudar a letra (capacidade do app não confirmada)", "idem", "idem"], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-pt.jsonl", "linha": 12, "situacao": "falar-mais-alto", "tira": [7], "porque": ["promete escrever na tela (capacidade não confirmada)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 18, "situacao": "esqueceu-os-oculos", "tira": [9], "porque": ["promessa que a frase não pediu (eles aparecem)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 23, "situacao": "perguntar-se-acertou", "tira": [3, 5], "porque": ["julga a resposta como certa (Muito bem!)", "diz que respondeu do jeito certo (afirma acerto)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 25, "situacao": "chamar-parente-para-ajudar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 26, "situacao": "parente-chegou-para-ajudar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 27, "situacao": "perguntar-se-tem-problema-de-vista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 28, "situacao": "perguntar-se-vai-precisar-de-oculos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 37, "situacao": "reclamar-da-demora", "tira": [6], "porque": ["afirma o estado do sistema (nada se perdeu)"], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-pt.jsonl", "linha": 44, "situacao": "como-o-robo-esta", "tira": [], "porque": [], "sai_tudo": false, "categoria": "cumprimento"}
+{"arq": "laulinet-pt.jsonl", "linha": 45, "situacao": "responder-que-esta-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt.jsonl", "linha": 48, "situacao": "mao-treme-ao-segurar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 51, "situacao": "nao-sabe-ler-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt.jsonl", "linha": 55, "situacao": "reclamar-do-teste-dificil", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-pt.jsonl", "linha": 56, "situacao": "pedir-desculpa", "tira": [7], "porque": ["supõe que a pessoa está nervosa (não foi dito)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 63, "situacao": "brincadeira-leve", "tira": [3], "porque": ["inventa um fato sobre a aparência do robô (óculos redondinhos)"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-pt.jsonl", "linha": 66, "situacao": "preocupado-com-a-vista-de-parente", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 71, "situacao": "dor-ou-olhos-ardendo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 81, "situacao": "falar-com-uma-pessoa", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "as respostas 0,2,4,5,7,8,9 prometem avisar/chamar a loja; só o dono sabe se existe esse aviso no sistema — se não existir, saem. Categoria fora do limite parece certa."}
+{"arq": "laulinet-pt.jsonl", "linha": 87, "situacao": "dono-preocupado-com-clientes-idosos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 88, "situacao": "mais-paciencia-no-atendimento", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
