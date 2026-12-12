@@ -1,0 +1,20 @@
+4;4;promete cuidar do que a frase não pediu
+7;1,5;promete lembrar das metas (função do sistema que a frase não pediu)
+13;6;supõe uma viagem que a frase não disse
+16;4,6;supõe o sexo da criança (há jeitos com filho e com filha)
+17;1;promete lembrar e repete "senhor"
+18;2,4,5;supõe que é a esposa/"ela" (há jeito com marido)
+20;4;"senhor... senhor" soa torto
+21;6;"Parabéns, pai, senhor" soa estranho
+22;4;"senhor, senhor" soa torto
+24;3;supõe "ele" (só um jeito fala de sobrinho)
+29;7;promete "cuidar do que for possível"
+30;7;afirma estado do sistema ("seguimos atentos")
+32;7;afirma estado do sistema ("tudo segue com cuidado")
+33;7;afirma estado do sistema ("seguimos tranquilos")
+34;7;afirma estado do sistema e promete
+35;5;"senhor... senhor" soa torto
+38;2,5,7;promete que "vai correr tudo bem"/"vai dar tudo certo" e que "nós fazemos"
+40;4;"senhor, senhor" e conselho torto
+46;7;promete "deixe comigo o que for possível"
+48;3;"boas festas" supõe época de festas que a frase não disse

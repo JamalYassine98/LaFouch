@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:04:55",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.34,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:09:39",
+ "minutos": 4.5,
+ "resumo": "Conferi as 320 situações (volta-4 e volta-5, em pt e es) e o resultado está commitado e enviado no ramo `pc/esboco/esboco-1211-235856-293`. O resultado está em `work/esbocos/stella-estudo/colheita/conferido/novo-todos-datas.jsonl`.\n\n- **Situações lidas:** 320 (52 + 52 na volta-4, 108 + 108 na volta-5). Li todas as respostas, não só as que o script achou.\n- **Respostas tiradas:** 1378. A maior parte, 1213, são cópias de outra resposta com \"Entendo.\" ou \"Muito bem.\" na frente. Isso aparece em todas as situações, então todas entram no arquivo, uma linha cada.\n- **Tiradas por mérito:** as outras 165 tiveram motivo próprio:\n  - promessas que a frase não pediu (\"eu cuido do que for possível\", \"tudo vai se ajeitar\");\n  - estado do sistema afirmado (\"seguimos atentos\");\n  - conselho de saúde (água, chá, \"durma um pouco\");\n  - suposições sobre sexo, viagem ou padrinho;\n  - frases tortas (\"senhor… senhor\");\n  - o \"pedacinho\" de chocolate que virou \"traguito\" (bebida) no espanhol.\n- **Situações que saem:** 0.\n- **Categorias corrigidas:** 0.\n- **Jeitos apontados:** 0. Os jeitos que vi combinavam com as situações.\n- **Ao dono:** 0.\n- **Fatos inventados:** o script não achou número, moeda nem hora em nenhuma resposta.\n- **Provas e testes:** nenhum, como o pedido mandava. Não mexi em nada fora da pasta indicada.\n\nOs arquivos de trabalho (cópias das fontes, notas, scripts) ficam em `conferido/_fonte/`. Eles ainda estão fora do commit; pode apagar essa pasta quando quiser. Nada precisa da sessão nem do dono além de usar o arquivo.",
+ "voltas": 65,
+ "custo_usd": 1.3074173000000002,
+ "tokens": {
+  "input_tokens": 86,
+  "cache_creation_input_tokens": 149586,
+  "cache_read_input_tokens": 4163113,
+  "output_tokens": 1273,
+  "falas": 43
+ }
 }

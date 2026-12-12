@@ -1,0 +1,16 @@
+4;4;promete cuidar do que a frase não pediu
+7;1,5;promete lembrar das metas (função do sistema que a frase não pediu)
+13;6;supõe uma viagem que a frase não disse
+16;4,6;supõe o sexo da criança (há jeitos com filho e com filha)
+17;1;promete lembrar sem que a frase peça
+18;2,4;supõe que é a esposa/"ella" (há jeito com marido)
+21;6;"Felicidades, papá, señor" soa estranho
+29;7;promete "ocuparse de lo posible"
+30;7;afirma estado do sistema ("seguimos atentos")
+32;7;afirma estado do sistema ("todo sigue con cuidado")
+33;7;afirma estado do sistema ("seguimos tranquilos")
+34;7;afirma estado do sistema e promete
+38;2,5,7;promete que "todo irá bien"/"todo saldrá bien" e que "lo hacemos"
+46;7;promete "déjeme lo que sea posible"
+48;3;"felices fiestas" supõe época de festas que a frase não disse
+49;0,2;"la confianza de usted"/"el cariño de usted" soa travado

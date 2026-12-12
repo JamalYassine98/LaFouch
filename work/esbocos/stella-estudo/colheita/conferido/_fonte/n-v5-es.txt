@@ -1,0 +1,19 @@
+14;2;receita de ressaca (conselho de saúde)
+15;1;afirma um fato que a frase não disse ("fue un año de mucho trabajo")
+18;0;contraria a decisão do dono e "traguito" fala de bebida (tradução errada de "pedacinho")
+32;3;só serve ao jeito "esqueci" e supõe um esquecimento que os outros não dizem
+38;3,4;robô "siente que no pueda" (soa falso) / afirma o que o pai guarda
+41;4;promete que o trabalho "será recompensado"
+47;4;promete que a saudade "se vuelve reencuentro"
+61;0;receita de saúde (água) que a frase não pediu
+66;1;"con moderación" soa de sermão
+70;1;receita de saúde (chá)
+71;2;manda o dono dormir (conselho de saúde, soa de sermão)
+72;0;"señor... señor" soa torto
+73;1;supõe que o dono é padrinho ("honor")
+90;3;promete "todo se va a acomodar"
+94;3;prediz "le va a ir bien"
+96;0,3;afirma como fato o efeito do aguinaldo nas vendas
+97;0;supõe que o dono está no trânsito
+104;4;afirma estado da loja ("seguimos sin correr")
+105;1;supõe que o amigo é homem e prevê a reação
