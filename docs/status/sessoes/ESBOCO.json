@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço da bateria no desenho novo do Argus",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797072928.4101443,
+   "r": "esboço da bateria no Argus novo — esperando o dono"
+  },
   {
    "t": 1797072500.1475348,
    "r": "a bateria olha para frente (os passos que faltam × o a mais por passo vs o custo de nascer); prova_bateria 15/15"
@@ -40,23 +42,19 @@
   {
    "t": 1797067023.4947016,
    "r": "parte 1 da colheita valendo feita: carimbo + mapa (10 s → 0,02 s por mensagem com a colheita) + variação; provas 30/30 e 121/121; não visto na nuvem real nem na mesa"
-  },
-  {
-   "t": 1797065842.8209028,
-   "r": "esboço da parte 1 da colheita valendo (peso e variação) — esperando o dono; medido: ~10 s por mensagem para ler a memória com a colheita"
   }
  ],
  "leu": 1797072900.851881,
  "bateria": {
-  "C": 371857,
+  "C": 373889,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1061584,
-  "E": 10086,
-  "N": 44.9,
-  "F": 5,
-  "passos": 201,
+  "G": 1081960,
+  "E": 10188,
+  "N": 44.4,
+  "F": 4,
+  "passos": 203,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +70,9 @@
    0,
    0,
    0,
+   0,
    0
   ],
-  "em": 1797072901.3526435
+  "em": 1797072928.4471583
  }
 }
