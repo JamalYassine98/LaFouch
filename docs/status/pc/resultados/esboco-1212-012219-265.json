@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:29:01",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.55,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:34:07",
+ "minutos": 4.9,
+ "resumo": "Conferi a volta 6 (todos, \"nao entendi\"), mas a lista é só do que é óbvio, e o achado principal é que a colheita reaproveitou as mesmas frases em todas as situações. Gravei, commitei e dei push no ramo do plantão (`pc/esboco/esboco-1212-012219-265`). Não rodei prova nem teste, como mandou o pedido, e não mexi em nada fora da pasta indicada.\n\n**Arquivo:** `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-nao-entendi.jsonl`, com 126 linhas: 61 em pt e 65 em es.\n\n**O que li:** 111 situações em cada língua, 222 ao todo, com 10 respostas cada.\n- Li todas as respostas das duas línguas e os jeitos de dizer, mas só os 5 primeiros de cada situação; os outros 10 são variações com \"oi {robo}\" ou \"ei {robo}\" em cima dos primeiros.\n- Nenhuma resposta traz fato inventado, nem conselho médico, jurídico ou financeiro, e nenhuma trata o cliente por \"senhor\" ou \"señor\".\n\n**Respostas tiradas:** 222 em pt e 240 em es.\n- **Gênero:** \"Quando estiver pronto\" e \"Cuando esté listo\" presumem gênero. Também \"Póngase cómodo\" e \"Hable como se sienta más cómodo\" em es.\n- **Erro de fala em es:** \"¿Repite?\" em \"Necesito oírlo otra vez… ¿Repite?\" está errado.\n- **Respostas que não combinam com a situação.** Alguns exemplos:\n  - \"Falhou aqui o som\" quando o barulho é do lado do cliente.\n  - \"Respire\" para quem só ri ou fala baixo.\n  - \"Entendo a pressa\" quando não há pressa.\n  - Perguntar \"foi sem querer?\" a quem já disse que foi.\n  - \"Ficou difícil de ler\" para um texto em inglês legível.\n  - Respostas sobre línguas misturadas em situações de erro de digitação.\n  - Respostas que presumem uma explicação anterior do robô em perguntas novas.\n\n**Jeitos apontados:** 7 situações em pt têm jeito em espanhol dentro da lista em português: 0, 2, 6, 7, 50, 52 e 89. Na situação 24, \"Preciso que o senhor\" trata o robô por senhor.\n\n**Situações fora:** nenhuma marcada `sai_tudo`.\n\n**Categorias corrigidas:**\n- 23 (só risada): sentimento.\n- 110 (palavrão de raiva): sentimento.\n- 67 (testando o microfone): sobre o robo.\n- 75 e 79: reclamacao e elogio ao robo.\n- Nas situações 23, 67 e 110 nenhuma resposta serve, então tirei as 10 de cada.\n\n**Ao dono / à sessão:**\n- **Pool repetido:** só há 160 frases diferentes por língua, repetidas nas 111 situações. Elas foram sorteadas por bloco e não escritas para cada situação, então a colheita da volta 6 precisa ser regerada por situação.\n- **Situações 86 a 90** (\"e agora?\", \"qual botão?\", \"onde clico?\", \"o que significa?\", \"é bom ou ruim?\"): as 10 respostas foram tiradas em cada uma. Como são perguntas novas, as respostas devem pedir o contexto.\n- **Situação 25** (só o nome do robô): talvez seja cumprimento. Deixei para o dono decidir.\n- **Situação 94** (falei sem querer): talvez seja dia a dia. Deixei para o dono decidir.\n- **Situações com poucas respostas sobrando (4 ou menos):** 25, 47, 81, 98, 99 e 102.\n- **Sem repetição:** não marquei respostas quase iguais dentro de uma mesma situação.",
+ "voltas": 26,
+ "custo_usd": 0.9215207,
+ "tokens": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 96657,
+  "cache_read_input_tokens": 1887767,
+  "output_tokens": 1222,
+  "falas": 24
+ }
 }
