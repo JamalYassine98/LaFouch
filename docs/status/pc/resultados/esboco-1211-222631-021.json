@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:27:38",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.05,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:33:28",
+ "minutos": 5.7,
+ "resumo": "Escrevi os dois arquivos, cada um com 56 situações novas e as mesmas chaves nas duas línguas. Estão commitados e enviados no ramo `lf-pc/esboco/esboco-1211-222631-021`. O push foi para esse ramo, não para `pc/esboco/esboco-1211-222631-021`, que você indicou.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-4/todos-dia-a-dia-pt.jsonl` e `todos-dia-a-dia-es.jsonl`.\n- **Conteúdo:** ofício \"todos\", categoria \"dia a dia\". São agradecimentos, desculpas, brincadeiras leves, desejos, clima, pausas e conversa leve.\n- **Conferência por script:** todas as linhas são JSON válido, com 15 jeitos e 10 respostas. Nenhuma resposta tem dígito nem passa de 25 palavras, e nenhuma chave se repete. Nenhuma chave coincide com as 986 do `chaves.txt`.\n- **Troquei 8 situações:** a conferência achou 3 chaves iguais às já colhidas. Outras 5 tinham o mesmo sentido de situações existentes, então tirei as 8 e pus 7 novas no lugar.\n- **Não conferi pessoalmente:** a ausência de fato inventado nas respostas, nem o espanhol. Só olhei uma amostra do pt.\n- **Jeitos:** são 5 frases-base por situação, em três formas de colocar o nome (`{robo}` no começo, no fim ou sem pontuação). Variam pouco entre si. Alguns trazem um pouco de espanhol misturado no pt.\n- **Não fiz:** não rodei provas nem testes, e não mexi fora da pasta `volta-4`. Terminei muito antes do teto de 60 min.\n\nNão preciso de nada da sessão nem do dono.",
+ "voltas": 22,
+ "custo_usd": 0.8253335999999999,
+ "tokens": {
+  "input_tokens": 40,
+  "cache_creation_input_tokens": 72506,
+  "cache_read_input_tokens": 1330196,
+  "output_tokens": 841,
+  "falas": 20
+ }
 }
