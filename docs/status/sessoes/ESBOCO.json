@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da parte 1 (peso e variação) da colheita valendo",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797064820.7673397,
@@ -44,13 +46,17 @@
    "r": "estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)"
   }
  ],
- "leu": 1797064828.7616622,
+ "leu": 1797065720.110802,
  "bateria": {
-  "C": 0,
+  "C": 170133,
+  "B": 100475,
+  "P": 170133,
+  "R": 452806,
+  "G": 0,
   "N": null,
-  "renascer": true,
-  "sem_medida": true,
-  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797064443.8398552
+  "passos": 17,
+  "renascer": false,
+  "motivo": null,
+  "em": 1797065760.9955683
  }
 }
