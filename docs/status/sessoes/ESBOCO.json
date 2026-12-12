@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "um Argus para mesa e chat (a mesa atende o chat; a função não liga o escritório com a nuvem presente)",
- "arquivos": [
-  "work/stella/central/lugar.py",
-  "functions/stellamesa.js",
-  "functions/index.js",
-  "functions/teste-stellamesa.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797106331.7998285,
+   "r": "um Argus para mesa e chat (funções no teste) + a fala do olho no chat + B14 no app v688 (Teste)"
+  },
   {
    "t": 1797102733.170776,
    "r": "colheita: as repetidas viraram uma (10.739 → 9.476, backup-2026-12-12-antes-juntar-repetidas; leitor sem mexer). Medida: medir.py baixou (29,0%) por causa de 19,7% de frases repetidas no treino; nas nunca vistas 33,3% → 36,4%, categoria 59,6%. Espera o dono: medir só as nunca vistas? depois matéria 2"
@@ -43,10 +42,6 @@
   {
    "t": 1797076086.0186124,
    "r": "o método do dono guardado (fala 341)"
-  },
-  {
-   "t": 1797075609.6537445,
-   "r": "o esboço 'a memória junta' marcado como esquecido (fala 340)"
   }
  ],
  "leu": 1797100947.3037195,
