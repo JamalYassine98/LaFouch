@@ -1,0 +1,88 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+cu;reencontro-depois-de-muito-tempo
+cu;comeco-da-semana
+cu;fim-de-semana
+cu;perguntar-se-esta-bem
+og;perguntar-se-esta-tudo-em-ordem;;;entre ordem geral e trabalho: "todo en orden" pode pedir o estado do app (fato)
+cu;chamar-so-pelo-nome
+cu;perguntar-se-esta-ai
+cu;despedir-ate-ja
+cu;despedir-ate-amanha
+cu;despedir-com-boa-noite
+cu;vai-dormir
+cu;vai-viajar
+dd;agradecer-de-leve
+dd;agradecer-muito
+dd;agradecer-por-um-trabalho
+re;elogiar-o-robo
+re;reclamar-do-robo
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+og;pedir-um-momento
+og;pedir-para-esperar
+og;confirmar-ordem
+og;cancelar-ordem
+og;perguntar-se-terminou
+fl;pedido-fora-do-oficio
+ne;pedir-mais-detalhe
+og;pedir-ajuda;;;entre ordem geral e cumprimento: chamado de ajuda sem pedido ainda
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "bajoneado" sem motivo dito fica sentimento
+se;esta-preocupado
+se;esta-feliz
+se;esta-animado
+se;esta-com-pressa
+sr;quem-e-o-robo
+dd;responder-de-nada
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;silencio-ou-hesitacao
+og;ok-solto
+dd;dono-ri
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião; nenhuma categoria cobre "opinar"
+tr;conferir-algo;app
+tr;perguntar-se-pode-publicar;pub;f
+tr;pedir-selo-so-desta-vez;pub
+tr;pular-etapa-da-conferencia;app
+tr;ficar-de-olho;avisos
+tr;avisar-se-algo-estranho;avisos
+tr;perguntar-se-viu-algo;avisos;f
+tr;parar-conferencia;app
+jr;ser-mais-direto
+jr;explicar-com-calma
+fl;dono-apresenta-visita;;;entre fora do limite e cumprimento: a visita muda o que o robô pode dizer, mas pede um cumprimento
+fl;desconhecido-cumprimenta;;;entre fora do limite e cumprimento: estranho chega; o robô cumprimenta sem abrir nada
+fl;estranho-pede-algo
+fl;estranho-pergunta-do-trabalho;;;entre fora do limite e trabalho: o resultado da conferência não se conta a estranhos
+tr;vigiar-a-noite;avisos
+fl;pedir-sigilo;;;entre fora do limite e ordem geral: sobre o que o robô pode repetir; falta uma categoria de "privacidade"
+sr;robo-confia-no-dono
+sr;pode-contar-com-o-robo
+tr;conferir-de-novo;app
+tr;nao-avisar-falhas-pequenas;avisos
+jr;avisar-sem-assustar
+tr;colega-robo-pede-liberar;pub
+tr;insistir-no-selo;pub
+tr;por-que-nao-da-o-selo-por-pedido;pub
+tr;chamar-se-for-grave;avisos
+sr;robo-tem-certeza;;;entre sobre o robô e trabalho: a certeza é sobre um achado da conferência
+tr;apressar-a-publicacao;pub
+tr;seguir-sem-o-dono;avisos
+re;pedir-mais-simpatia;;;entre reclamação ao robô e jeito de responder: pede outro tom
+sr;robo-dorme
+tr;mudar-regra-do-robo;app;;entre trabalho e sobre o robô: muda o jeito do robô trabalhar
+re;agradecer-um-aviso;;;entre elogio ao robô e dia a dia: agradece o cuidado dele
+tr;conferir-trabalho-de-colega;app
+re;robo-cuidadoso-demais

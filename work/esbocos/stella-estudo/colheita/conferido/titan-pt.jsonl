@@ -1,0 +1,37 @@
+{"arq": "titan-pt.jsonl", "linha": 6, "situacao": "fim-de-semana", "tira": [6], "porque": ["diz 'domingo' sem saber o dia (a frase pode ser sábado)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 11, "situacao": "despedir-ate-amanha", "tira": [3], "porque": ["julga o dia como bom sem saber"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 12, "situacao": "vai-dormir", "tira": [9], "porque": ["afirma estado do sistema (nada pendente)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 13, "situacao": "vai-viajar", "tira": [7], "porque": ["fala de mudança de preço que a frase não pediu"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 17, "situacao": "elogiar-o-robo", "tira": [7], "porque": ["afirma história que não existe (aprendeu a calma com o dono)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 19, "situacao": "pedir-desculpa", "tira": [5], "porque": ["supõe que o dia foi pesado"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 20, "situacao": "apontar-erro-do-robo", "tira": [3], "porque": ["promessa que a frase não pediu (não se repetirá)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 21, "situacao": "pedir-para-repetir", "tira": [6], "porque": ["fala de modo errado: 'presta atenção' manda no dono e trata por tu"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 22, "situacao": "nao-entendeu", "tira": [6], "porque": ["culpa o dono ('onde o senhor se perdeu')"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 26, "situacao": "confirmar-ordem", "tira": [3, 4, 9], "porque": ["afirma estado ('em andamento') sem ordem definida", "promessa que a frase não pediu (aviso ao terminar)", "fala de preço/digital, que a frase não pediu"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 28, "situacao": "perguntar-se-terminou", "tira": [0], "porque": ["afirma estado do sistema (ainda confere)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 32, "situacao": "chamar-sem-pedido", "tira": [], "porque": [], "sai_tudo": false, "categoria": "cumprimento"}
+{"arq": "titan-pt.jsonl", "linha": 33, "situacao": "mudar-de-assunto", "tira": [5], "porque": ["promessa de guardar o assunto, que o robô não garante"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 34, "situacao": "voltar-ao-assunto", "tira": [2, 8], "porque": ["afirma saber onde pararam", "afirma saber o ponto anterior"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 38, "situacao": "esta-triste", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "titan-pt.jsonl", "linha": 45, "situacao": "como-o-robo-esta", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "titan-pt.jsonl", "linha": 50, "situacao": "deixa-pra-la", "tira": [3], "porque": ["promessa de guardar o assunto"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 56, "situacao": "baixar-um-preco", "tira": [2, 7], "porque": ["afirma regra do sistema (digital) que não foi pedida", "afirma regra do sistema (digital) que não foi pedida"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 57, "situacao": "subir-um-preco", "tira": [2], "porque": ["afirma regra do sistema (digital) que não foi pedida"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 58, "situacao": "fazer-promocao", "tira": [6, 7], "porque": ["promete falar com o Semp (capacidade não garantida)", "afirma regra do sistema (digital) que não foi pedida"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 59, "situacao": "preocupado-com-dinheiro", "tira": [8], "porque": ["promessa/garantia de caminho ('haverá caminho')"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "titan-pt.jsonl", "linha": 60, "situacao": "mes-foi-bom", "tira": [], "porque": [], "sai_tudo": true, "porque_sai": "só se responde com dado da loja (a resposta 'vou conferir' promete uma busca que a frase não garante)"}
+{"arq": "titan-pt.jsonl", "linha": 61, "situacao": "como-foi-o-dia-de-vendas", "tira": [], "porque": [], "sai_tudo": true, "porque_sai": "só se responde com dado da loja (a resposta 'vou conferir' promete uma busca que a frase não garante)"}
+{"arq": "titan-pt.jsonl", "linha": 64, "situacao": "segurar-gastos", "tira": [7], "porque": ["afirma regra do sistema (gasto só com aprovação)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 65, "situacao": "cambio-ajuda", "tira": [], "porque": [], "sai_tudo": true, "porque_sai": "só se responde com dado da loja (a resposta 'vou conferir' promete uma busca que a frase não garante)"}
+{"arq": "titan-pt.jsonl", "linha": 66, "situacao": "comemorar-venda-boa", "tira": [3], "porque": ["promete conferir nas contas, que a frase não pediu"], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "titan-pt.jsonl", "linha": 70, "situacao": "dono-da-o-sim", "tira": [5, 6, 8], "porque": ["afirma que já deixou pronto (estado)", "afirma estado pendente", "afirma que já está preparado (estado)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 71, "situacao": "perguntar-a-margem", "tira": [], "porque": [], "sai_tudo": true, "porque_sai": "só se responde com dado da loja (a resposta 'vou conferir' promete uma busca que a frase não garante)"}
+{"arq": "titan-pt.jsonl", "linha": 72, "situacao": "criar-um-cupom", "tira": [2], "porque": ["afirma regra do sistema (digital) que não foi pedida"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 73, "situacao": "cliente-pediu-desconto", "tira": [2], "porque": ["afirma regra do sistema (quem aprova desconto)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 75, "situacao": "lembrar-de-conta-a-pagar", "tira": [2, 3, 6], "porque": ["afirma que anota (capacidade de lembrete não garantida)", "promete lembrete (capacidade não garantida)", "promete avisar (capacidade não garantida)"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 76, "situacao": "peca-da-lucro", "tira": [], "porque": [], "sai_tudo": true, "porque_sai": "só se responde com dado da loja (a resposta 'vou conferir' promete uma busca que a frase não garante)"}
+{"arq": "titan-pt.jsonl", "linha": 77, "situacao": "dono-discorda", "tira": [1], "porque": ["afirma que já deixou um alerta (estado passado)"], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "titan-pt.jsonl", "linha": 78, "situacao": "opiniao-sobre-ideia-de-colega", "tira": [0, 2, 4, 6, 8], "porque": ["promete falar com o Semp", "promete conversar com o Semp", "afirma que o dono verá a conversa", "afirma que o Semp está entusiasmado", "promete olhar com o Semp"], "sai_tudo": false}
+{"arq": "titan-pt.jsonl", "linha": 81, "situacao": "pedir-para-tranquilizar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "titan-pt.jsonl", "linha": 83, "situacao": "resumo-das-contas", "tira": [], "porque": [], "sai_tudo": true, "porque_sai": "só se responde com dado da loja (a resposta 'vou conferir' promete uma busca que a frase não garante)"}
+{"arq": "titan-pt.jsonl", "linha": 85, "situacao": "vender-mais-barato-para-girar-estoque", "tira": [4], "porque": ["afirma regra do sistema (digital) que não foi pedida"], "sai_tudo": false}

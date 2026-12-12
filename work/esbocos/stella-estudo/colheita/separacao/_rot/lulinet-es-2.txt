@@ -1,0 +1,87 @@
+dd;dia-de-chuva;;;entre dia a dia e cumprimento: é cumprimento falando do tempo
+da;vespera-de-feriado
+cu;voltar-de-ferias
+da;aniversario-do-dono
+da;natal
+da;ano-novo
+dd;espirro
+dd;com-licenca
+se;contar-uma-conquista
+md;perda-de-alguem
+cu;vai-almocar
+dd;pedir-boa-sorte
+og;interromper-o-robo
+og;voltar-depois-de-fazer-esperar
+ne;falar-mais-baixo
+ne;falar-mais-alto
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;resposta-curta
+jr;explicacao-mais-completa;;;entre jeito de responder e não entendi: pede mais detalhe na forma da resposta
+tr;anotar-uma-preferencia;procura
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;nome-do-robo
+sr;robo-usa-oculos
+se;esta-nostalgico
+se;feliz-com-a-compra
+se;ansioso-com-a-compra
+se;frustrado-com-tecnologia
+se;dor-de-cabeca
+se;esta-com-fome
+md;nao-esta-bem-de-saude;;;entre momentos delicados e sentimento: "ando con gripe" é leve; "estoy enfermo" pede cuidado
+dd;brincadeira-leve
+se;esta-emocionado
+se;esta-distraido
+ne;esqueceu-o-que-ia-dizer
+jr;pedir-paciencia;;;entre jeito de responder e sentimento: pede calma ao robô
+ne;desculpa-por-escrever-mal
+og;escreve-de-outro-celular;;;entre ordem geral e fora do limite: a identidade de quem escreve não está confirmada
+jr;nao-chamar-de-senhor
+jr;falar-em-outra-lingua
+se;inseguro-com-a-aparencia;;;entre sentimento e trabalho: a insegurança é sobre usar óculos
+tr;primeira-vez-de-oculos;procura
+tr;quer-algo-discreto;procura
+tr;quer-algo-ousado;procura
+tr;ver-de-novo-uma-peca;procura
+tr;mais-fotos-de-uma-peca;procura;f
+tr;quebrou-os-oculos;pedido
+tr;perdeu-os-oculos;procura
+tr;oculos-para-evento;procura
+tr;oculos-para-crianca;procura;f
+tr;trazer-alguem-para-opinar;procura
+tr;conselho-sem-pressao;procura
+tr;experiencia-ruim-em-outra-otica;rec
+tr;o-mais-elegante;procura
+jr;atender-sem-pressa;;;entre jeito de responder e trabalho: pede calma no atendimento, não só na resposta
+tr;nao-acha-no-site;duv
+tr;ninguem-respondeu-antes;rec
+tr;reclamacao-geral;rec
+tr;pedir-comprovante;pedido;f
+tr;mudar-endereco-de-entrega;pedido
+tr;mudar-detalhe-do-pedido;pedido;f
+cu;volto-outro-dia
+tr;avisa-que-chega-tarde;rec;f
+og;estou-incomodando
+tr;vai-recomendar-a-loja;rec
+tr;veio-por-indicacao;rec
+se;inseguro-com-a-aparencia
+sr;robo-se-cansa
+tr;desconfiado-de-comprar-online;duv
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;aniversario-do-dono
+dd;espirro
+se;dor-de-cabeca
+se;esta-feliz
+se;frustrado-com-tecnologia
+tr;resumo-do-dia;rec;f
+og;lembrar-depois
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+sr;robo-gosta-do-trabalho
+fl;pedir-sigilo
+da;boas-festas
+se;esta-nostalgico

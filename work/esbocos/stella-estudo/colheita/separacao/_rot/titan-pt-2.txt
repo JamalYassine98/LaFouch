@@ -1,0 +1,88 @@
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;vespera-de-feriado
+dd;dia-de-chuva
+da;aniversario-do-dono
+da;natal
+da;ano-novo
+dd;com-licenca
+dd;espirro
+se;contar-uma-conquista
+md;perda-de-alguem
+dd;bom-apetite
+dd;pedir-boa-sorte
+cu;sexta-feira
+dd;dia-de-calor
+jr;pedir-paciencia;;;entre jeito de responder e sentimento: pede calma ao robô
+og;interromper-o-robo
+og;foi-interrompido-por-alguem
+ne;falar-mais-baixo
+ne;falar-mais-alto
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;resposta-curta
+jr;explicacao-mais-completa;;;entre jeito de responder e não entendi: pede mais detalhe na forma da resposta
+og;lembrar-depois
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;robo-gosta-do-trabalho
+sr;robo-se-cansa
+sr;por-que-o-robo-e-serio
+se;esta-distraido
+se;esta-emocionado
+se;esta-nostalgico
+se;orgulho-da-loja
+se;esta-ansioso
+se;frustrado-com-tecnologia
+se;dor-de-cabeca
+se;esta-com-fome
+md;nao-esta-bem-de-saude;;;entre momentos delicados e sentimento: "peguei uma gripe" é leve; "tô doente" pede cuidado
+dd;brincadeira-leve
+se;esta-entediado
+se;esta-indeciso
+re;elogiar-o-robo
+re;robo-cuidadoso-demais
+re;reclamar-que-e-lento
+re;reclamar-que-falou-demais
+re;robo-tinha-razao
+re;apontar-erro-do-robo;;;entre reclamação ao robô e trabalho: o erro apontado é de uma conta (fato)
+re;comparar-com-colega
+re;robo-pessimista-demais
+re;robo-pao-duro;;;entre reclamação e dia a dia: é brincadeira com o jeito do Titan
+re;agradecer-por-ter-impedido;;;entre elogio ao robô e dia a dia (agradecer): agradece o conselho do ofício
+dd;pedir-desculpa;;;entre dia a dia e reclamação/elogio: pede desculpa por ter ignorado o robô
+sr;robo-ficou-chateado
+re;dizer-que-confia-no-robo
+fl;pedir-sigilo;;;entre fora do limite e ordem geral: sobre o que o robô pode repetir; falta uma categoria de "privacidade"
+tr;explicar-termo-de-financas;contas
+tr;preco-de-peca-nova;preco;f
+tr;arredondar-um-preco;preco
+tr;preco-quebrado-e-luxo;preco
+tr;parcelar-compra-da-loja;contas;f
+tr;pegar-emprestimo;decis
+tr;guardar-reserva;contas
+tr;separar-dinheiro-pessoal;contas
+tr;investir-na-vitrine;decis
+tr;comprar-estoque-pelo-desconto;decis;f
+tr;pagar-em-outra-moeda;preco;f
+tr;repassar-taxa-do-cartao;preco;f
+tr;dar-brinde;preco
+tr;frete-gratis;preco;f
+tr;cliente-quer-pagar-depois;decis
+tr;presente-de-natal-a-equipe;decis;;entre trabalho e datas: o Natal é ocasião do gasto, a pergunta é de contas
+tr;aumentar-a-propria-retirada;contas;f
+tr;sonhar-com-segunda-loja;decis
+tr;comparar-fornecedores;decis;f
+tr;cobranca-estranha;contas;f
+tr;esqueceu-de-anotar-venda;contas
+tr;conferir-o-caixa;contas;f
+tr;preco-especial-para-amigo;preco
+tr;cobrar-pelo-ajuste;preco
+tr;patrocinar-evento;decis
+tr;preocupacao-com-impostos;contas;f;entre trabalho e sentimento: medo, mas dos impostos da loja
+tr;preparar-conversa-com-contador;contas;f
+tr;desistir-de-um-gasto;contas
+tr;avisar-quando-gastar-demais;contas

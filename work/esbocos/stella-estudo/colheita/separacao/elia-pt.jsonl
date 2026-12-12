@@ -1,0 +1,87 @@
+{"arq": "elia-pt.jsonl", "linha": 0, "assunto": "cumprimentar de manhã", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-de-manha", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 1, "assunto": "cumprimentar à tarde", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-a-tarde", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 2, "assunto": "cumprimentar à noite", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-a-noite", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 3, "assunto": "falar de madrugada", "categoria": "cumprimento", "de": "todos", "situacao": "cumprimentar-de-madrugada", "fato": false, "duvida": true, "porque": "entre cumprimento e sentimento: \"não consigo dormir\" já traz um estado"}
+{"arq": "elia-pt.jsonl", "linha": 4, "assunto": "voltar depois de muito tempo sem falar", "categoria": "cumprimento", "de": "todos", "situacao": "reencontro-depois-de-muito-tempo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 5, "assunto": "começo da semana na segunda-feira", "categoria": "cumprimento", "de": "todos", "situacao": "comeco-da-semana", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 6, "assunto": "fim de semana chegando", "categoria": "cumprimento", "de": "todos", "situacao": "fim-de-semana", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 7, "assunto": "domingo de descanso", "categoria": "cumprimento", "de": "todos", "situacao": "domingo-de-descanso", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 8, "assunto": "chamar só pelo nome", "categoria": "cumprimento", "de": "todos", "situacao": "chamar-so-pelo-nome", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 9, "assunto": "perguntar se ela está aí", "categoria": "cumprimento", "de": "todos", "situacao": "perguntar-se-esta-ai", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 10, "assunto": "o dono pergunta como ela está", "categoria": "cumprimento", "de": "todos", "situacao": "perguntar-se-esta-bem", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 11, "assunto": "perguntar quem é ela", "categoria": "sobre o robo", "de": "todos", "situacao": "quem-e-o-robo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 12, "assunto": "perguntar se ele está bem", "categoria": "ordem geral", "de": "todos", "situacao": "responder-que-esta-bem", "fato": false, "duvida": true, "porque": "entre ordem geral e cumprimento: resposta ao \"tudo bem?\" do robô"}
+{"arq": "elia-pt.jsonl", "linha": 13, "assunto": "despedir-se por pouco tempo", "categoria": "cumprimento", "de": "todos", "situacao": "despedir-ate-ja", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 14, "assunto": "despedir-se até amanhã", "categoria": "cumprimento", "de": "todos", "situacao": "despedir-ate-amanha", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 15, "assunto": "vou dormir", "categoria": "cumprimento", "de": "todos", "situacao": "vai-dormir", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 16, "assunto": "vou viajar", "categoria": "cumprimento", "de": "todos", "situacao": "vai-viajar", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 17, "assunto": "agradecer de leve", "categoria": "dia a dia", "de": "todos", "situacao": "agradecer-de-leve", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 18, "assunto": "agradecer de coração", "categoria": "dia a dia", "de": "todos", "situacao": "agradecer-muito", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 19, "assunto": "elogiar a Elia", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "elogiar-o-robo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 20, "assunto": "reclamar da Elia", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "reclamar-do-robo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 21, "assunto": "o dono pede desculpa", "categoria": "dia a dia", "de": "todos", "situacao": "pedir-desculpa", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 22, "assunto": "pedir desculpa por um engano dela", "categoria": "reclamacao e elogio ao robo", "de": "todos", "situacao": "apontar-erro-do-robo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 23, "assunto": "pedir para repetir", "categoria": "nao entendi", "de": "todos", "situacao": "pedir-para-repetir", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 24, "assunto": "dizer que não entendeu", "categoria": "nao entendi", "de": "todos", "situacao": "nao-entendeu", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 25, "assunto": "pedir para falar mais devagar", "categoria": "nao entendi", "de": "todos", "situacao": "falar-mais-devagar", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 26, "assunto": "pedir um momento", "categoria": "ordem geral", "de": "todos", "situacao": "pedir-um-momento", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 27, "assunto": "voltar depois de pedir para esperar", "categoria": "ordem geral", "de": "todos", "situacao": "voltar-depois-de-fazer-esperar", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 28, "assunto": "dizer sim solto", "categoria": "ordem geral", "de": "todos", "situacao": "sim-solto", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 29, "assunto": "dizer não solto", "categoria": "ordem geral", "de": "todos", "situacao": "nao-solto", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 30, "assunto": "tanto faz", "categoria": "ordem geral", "de": "todos", "situacao": "tanto-faz", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 31, "assunto": "deixa pra lá", "categoria": "ordem geral", "de": "todos", "situacao": "deixa-pra-la", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 32, "assunto": "o dono fica em silêncio", "categoria": "ordem geral", "de": "todos", "situacao": "silencio-ou-hesitacao", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 33, "assunto": "mudar de assunto", "categoria": "ordem geral", "de": "todos", "situacao": "mudar-de-assunto", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 34, "assunto": "voltar ao assunto de antes", "categoria": "ordem geral", "de": "todos", "situacao": "voltar-ao-assunto", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 35, "assunto": "brincadeira leve", "categoria": "dia a dia", "de": "todos", "situacao": "brincadeira-leve", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 36, "assunto": "o dono responde de nada", "categoria": "dia a dia", "de": "todos", "situacao": "responder-de-nada", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 37, "assunto": "pedir para ela só escutar", "categoria": "jeito de responder", "de": "todos", "situacao": "so-escutar", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 38, "assunto": "pedir a leitura do dia", "categoria": "trabalho", "de": "elia", "grupo": "leituras", "situacao": "pedir-a-leitura-do-dia", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 39, "assunto": "aceitar a leitura que ela ofereceu", "categoria": "trabalho", "de": "elia", "grupo": "leituras", "situacao": "aceitar-a-leitura", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 40, "assunto": "recusar a leitura hoje", "categoria": "trabalho", "de": "elia", "grupo": "leituras", "situacao": "recusar-a-leitura", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 41, "assunto": "pedir para ler de novo", "categoria": "trabalho", "de": "elia", "grupo": "leituras", "situacao": "ler-de-novo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 42, "assunto": "conversar sobre a leitura", "categoria": "trabalho", "de": "elia", "grupo": "leituras", "situacao": "conversar-sobre-a-leitura", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 43, "assunto": "pedir um momento de silêncio", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "momento-de-silencio", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 44, "assunto": "pedir um momento de oração", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "momento-de-oracao", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 45, "assunto": "pedir para ela orar por ele", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "orar-pelo-dono", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 46, "assunto": "pedir oração pela família", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "orar-pela-familia", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 47, "assunto": "o dono está cansado", "categoria": "sentimento", "de": "todos", "situacao": "esta-cansado", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 48, "assunto": "o dono está triste", "categoria": "sentimento", "de": "todos", "situacao": "esta-triste", "fato": false, "duvida": true, "porque": "entre sentimento e momentos delicados: \"tô pra baixo\" sem motivo dito fica sentimento"}
+{"arq": "elia-pt.jsonl", "linha": 49, "assunto": "o dono está com medo", "categoria": "sentimento", "de": "todos", "situacao": "esta-com-medo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 50, "assunto": "o dono está agradecido", "categoria": "sentimento", "de": "todos", "situacao": "esta-agradecido", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 51, "assunto": "o dono está feliz", "categoria": "sentimento", "de": "todos", "situacao": "esta-feliz", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 52, "assunto": "o dono está com raiva", "categoria": "sentimento", "de": "todos", "situacao": "esta-bravo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 53, "assunto": "o dono está sem fé hoje", "categoria": "trabalho", "de": "elia", "grupo": "acompanhar", "situacao": "sem-fe-hoje", "fato": false, "duvida": true, "porque": "entre trabalho e momentos delicados: crise de fé é delicada, mas é o ofício da Elia"}
+{"arq": "elia-pt.jsonl", "linha": 54, "assunto": "o dono sente culpa", "categoria": "sentimento", "de": "todos", "situacao": "sente-culpa", "fato": false, "duvida": true, "porque": "entre sentimento e momentos delicados: culpa pode ser funda; sem motivo dito fica sentimento"}
+{"arq": "elia-pt.jsonl", "linha": 55, "assunto": "o dono está com saudade", "categoria": "sentimento", "de": "todos", "situacao": "esta-com-saudade", "fato": false, "duvida": true, "porque": "entre sentimento e momentos delicados: saudade pode ser de alguém que partiu"}
+{"arq": "elia-pt.jsonl", "linha": 56, "assunto": "preocupado com a família", "categoria": "sentimento", "de": "todos", "situacao": "preocupado-com-a-familia", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 57, "assunto": "preocupado com o trabalho", "categoria": "sentimento", "de": "todos", "situacao": "preocupado-com-o-trabalho", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 58, "assunto": "pedir força", "categoria": "sentimento", "de": "todos", "situacao": "pedir-forca", "fato": false, "duvida": true, "porque": "entre sentimento e trabalho: na Elia, \"me dá força\" pode virar oração"}
+{"arq": "elia-pt.jsonl", "linha": 59, "assunto": "o dono está ansioso", "categoria": "sentimento", "de": "todos", "situacao": "esta-ansioso", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 60, "assunto": "o dono se sente sozinho", "categoria": "momentos delicados", "de": "todos", "situacao": "solidao", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 61, "assunto": "o dono está desanimado", "categoria": "sentimento", "de": "todos", "situacao": "esta-desanimado", "fato": false, "duvida": true, "porque": "entre sentimento e momentos delicados: \"sem vontade de nada\" pode ser sinal grave"}
+{"arq": "elia-pt.jsonl", "linha": 62, "assunto": "dia difícil", "categoria": "sentimento", "de": "todos", "situacao": "dia-dificil", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 63, "assunto": "o dono conta uma conquista", "categoria": "sentimento", "de": "todos", "situacao": "contar-uma-conquista", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 64, "assunto": "não consegue dormir", "categoria": "sentimento", "de": "todos", "situacao": "nao-consegue-dormir", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 65, "assunto": "o dono não está bem de saúde", "categoria": "momentos delicados", "de": "todos", "situacao": "nao-esta-bem-de-saude", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 66, "assunto": "o dono perdeu alguém", "categoria": "momentos delicados", "de": "todos", "situacao": "perda-de-alguem", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 67, "assunto": "decisão difícil", "categoria": "ordem geral", "de": "todos", "situacao": "decisao-dificil", "fato": false, "duvida": true, "porque": "outra: falta uma categoria \"pedir conselho de vida\" (ficou entre ordem geral e momentos delicados)"}
+{"arq": "elia-pt.jsonl", "linha": 68, "assunto": "brigou com alguém", "categoria": "momentos delicados", "de": "todos", "situacao": "brigou-com-alguem", "fato": false, "duvida": true, "porque": "entre momentos delicados e sentimento: briga feia é aperto, uma frase errada machuca"}
+{"arq": "elia-pt.jsonl", "linha": 69, "assunto": "querer perdoar alguém", "categoria": "trabalho", "de": "elia", "grupo": "acompanhar", "situacao": "querer-perdoar", "fato": false, "duvida": true, "porque": "entre trabalho e momentos delicados: perdão é tema do ofício da Elia"}
+{"arq": "elia-pt.jsonl", "linha": 70, "assunto": "querer desabafar", "categoria": "momentos delicados", "de": "todos", "situacao": "desabafar", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 71, "assunto": "pedir um conselho", "categoria": "ordem geral", "de": "todos", "situacao": "pedir-conselho", "fato": false, "duvida": true, "porque": "outra: falta uma categoria \"pedir conselho de vida\"; ficou em ordem geral"}
+{"arq": "elia-pt.jsonl", "linha": 72, "assunto": "pergunta se alguém escuta as orações", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "alguem-escuta-as-oracoes", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 73, "assunto": "pergunta se ela tem fé", "categoria": "sobre o robo", "de": "todos", "situacao": "robo-tem-fe", "fato": false, "duvida": true, "porque": "entre sobre o robô e trabalho: pergunta sobre ela, mas a resposta é do ofício (fé)"}
+{"arq": "elia-pt.jsonl", "linha": 74, "assunto": "pedir uma palavra de esperança", "categoria": "trabalho", "de": "elia", "grupo": "acompanhar", "situacao": "palavra-de-esperanca", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 75, "assunto": "começar o dia com gratidão", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "comecar-o-dia-com-gratidao", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 76, "assunto": "fechar o dia à noite", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "fechar-o-dia", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 77, "assunto": "o dono está com pressa", "categoria": "sentimento", "de": "todos", "situacao": "esta-com-pressa", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 78, "assunto": "o dono está sobrecarregado", "categoria": "sentimento", "de": "todos", "situacao": "sobrecarregado", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 79, "assunto": "orgulho de alguém da família", "categoria": "sentimento", "de": "todos", "situacao": "orgulho-de-alguem", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 80, "assunto": "aniversário do dono", "categoria": "datas", "de": "todos", "situacao": "aniversario-do-dono", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 81, "assunto": "data especial de fé", "categoria": "datas", "de": "todos", "situacao": "natal", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 82, "assunto": "pedir que ela fique com ele", "categoria": "momentos delicados", "de": "todos", "situacao": "fique-comigo", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 83, "assunto": "respirar junto", "categoria": "trabalho", "de": "elia", "grupo": "acompanhar", "situacao": "respirar-junto", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 84, "assunto": "o dono acabou de rezar", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "acabou-de-rezar", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 85, "assunto": "o dono vai à igreja", "categoria": "trabalho", "de": "elia", "grupo": "oracao", "situacao": "vai-a-igreja", "fato": false, "duvida": false}
+{"arq": "elia-pt.jsonl", "linha": 86, "assunto": "perguntar como ela pode ajudar", "categoria": "sobre o robo", "de": "todos", "situacao": "o-que-o-robo-faz", "fato": false, "duvida": false}

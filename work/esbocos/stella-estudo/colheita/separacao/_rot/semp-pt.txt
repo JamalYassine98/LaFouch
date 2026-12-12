@@ -1,0 +1,92 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+cu;reencontro-depois-de-muito-tempo
+cu;comeco-da-semana
+cu;fim-de-semana
+cu;perguntar-se-esta-bem
+cu;chamar-so-pelo-nome
+cu;perguntar-se-esta-ai
+cu;despedir-ate-ja
+cu;despedir-ate-amanha
+cu;despedir-com-boa-noite
+cu;vai-dormir
+cu;vai-viajar
+dd;agradecer-de-leve
+dd;agradecer-muito
+dd;agradecer-por-um-trabalho
+re;elogiar-o-robo
+re;reclamar-do-robo
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+ne;pedir-para-repetir
+ne;nao-entendeu
+ne;falar-mais-devagar
+og;pedir-um-momento
+og;pedir-para-esperar
+og;confirmar-ordem
+og;cancelar-ordem
+og;dono-diz-que-terminou
+fl;pedido-fora-do-oficio
+ne;pedir-mais-detalhe
+sr;o-que-o-robo-faz
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;brincadeira-leve
+se;esta-cansado
+se;esta-bravo
+se;esta-triste;;;entre sentimento e momentos delicados: "tô pra baixo" sem motivo dito fica sentimento
+se;esta-preocupado
+se;esta-feliz
+se;esta-animado
+se;esta-com-pressa
+sr;quem-e-o-robo
+sr;como-o-robo-esta;;;entre sobre o robô e cumprimento: "e você, como vai?" é parte do cumprimento
+dd;responder-de-nada
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;silencio-ou-hesitacao
+jr;ser-franco
+sr;robo-gosta-do-trabalho
+tr;consultar-um-colega;ideias;;entre trabalho e ordem geral: manda falar com outro robô antes de seguir
+se;esta-indeciso
+fl;pedir-sigilo;;;entre fora do limite e ordem geral: é sobre o que o robô pode repetir; falta uma categoria de "privacidade"
+se;nao-sabe-por-onde-comecar;;;entre sentimento e trabalho: perdido, mas o começo é do trabalho de marketing
+tr;publica-sozinho;posts
+tr;ideia-de-post;posts
+tr;pedir-campanha;camp
+tr;algo-para-data-especial;camp;;entre trabalho e datas: a data é o tema da campanha, não um cumprimento de data
+tr;dono-nao-gostou-da-ideia;ideias
+tr;dono-gostou-da-ideia;ideias
+tr;mais-elegante;posts
+tr;mais-ousado;posts
+tr;mais-curto-o-texto;posts;;entre trabalho e jeito de responder: "mais curto" aqui é do texto do post, não da resposta
+tr;mudar-o-tom-do-texto;posts
+tr;opiniao-sobre-foto;posts
+tr;quer-vender-mais;ideias
+jr;pensar-com-calma
+tr;so-propor-sem-publicar;posts
+tr;revisar-um-texto;posts
+se;sem-inspiracao;;;entre sentimento e trabalho: falta de ideia é para o marketing
+tr;pedir-legenda;posts
+tr;ideia-de-story-ou-video;posts
+tr;post-nas-duas-linguas;posts
+tr;mais-opcoes;ideias
+tr;pedir-para-o-robo-escolher;ideias
+tr;mais-sutil;posts
+tr;mais-emocionante;posts
+tr;dono-da-o-sim-para-publicar;posts
+tr;lancamento-de-peca-nova;camp
+tr;atrair-clientes-novos;ideias
+tr;fidelizar-clientes;ideias
+tr;titulo-ou-chamada;posts
+tr;post-de-outra-loja;ideias
+tr;ideia-de-sessao-de-fotos;camp
+tr;mensagem-para-os-clientes;posts
+tr;dono-conta-uma-ideia;ideias
+tr;mais-divertido;posts
+jr;resumir;;;entre jeito de responder e trabalho: "resume a ideia" é a forma da resposta sobre uma ideia
+tr;recomecar-do-zero;ideias

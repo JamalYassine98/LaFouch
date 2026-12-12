@@ -1,0 +1,92 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;cumprimentar-de-madrugada
+tr;primeira-vez-na-loja;rec
+tr;perguntar-o-que-procura;procura
+tr;pedir-o-teste-de-leitura;o teste de leitura
+sr;quem-e-o-robo
+sr;e-um-robo
+ne;nao-entende-a-tela;;;entre não entendi e trabalho: a pessoa se perdeu na tela do teste; a resposta muda pelo cuidado, não pelo assunto
+ne;nao-enxerga-a-letra;;;entre não entendi e trabalho: é sobre ver a tela do teste, não sobre a fala
+jr;pedir-letra-maior;;;entre jeito de responder e trabalho: pede a forma (letra maior) da tela do teste
+ne;falar-mais-alto
+ne;falar-mais-devagar
+ne;pedir-para-repetir
+ne;nao-entendeu
+se;nervoso-com-o-teste
+se;medo-de-reprovar
+tr;esqueceu-os-oculos;o teste de leitura
+tr;tirar-os-oculos-para-o-teste;o teste de leitura
+se;esta-cansado
+tr;parar-o-teste;o teste de leitura
+tr;recomecar-o-teste;o teste de leitura
+tr;perguntar-se-acertou;o teste de leitura;f
+se;chateado-por-errar
+fl;chamar-parente-para-ajudar;;;entre fora do limite e trabalho: outra pessoa entra no atendimento (como a visita do dono)
+fl;parente-chegou-para-ajudar;;;entre fora do limite e cumprimento: chegou outra pessoa; recebe e segue o teste
+fl;perguntar-se-tem-problema-de-vista;;;entre fora do limite e trabalho: perto do ofício, mas o robô não pode diagnosticar
+fl;perguntar-se-vai-precisar-de-oculos;;;entre fora do limite e trabalho: o teste não substitui o oculista
+tr;teste-substitui-a-consulta;duv
+dd;contar-da-vida
+dd;falar-dos-netos
+md;solidao
+dd;agradecer-de-leve
+dd;agradecer-muito
+re;elogiar-o-robo
+og;pedir-um-momento
+re;reclamar-da-demora;;;entre reclamação ao robô e trabalho: a demora é do atendimento
+cu;perguntar-se-esta-ai
+og;silencio-ou-hesitacao
+tr;encerrar-atendimento;rec
+cu;despedir-tchau
+cu;volto-outro-dia
+cu;vai-dormir
+sr;como-o-robo-esta;;;entre sobre o robô e cumprimento: "e você, como está?" é parte do cumprimento
+og;responder-que-esta-bem;;;entre ordem geral e cumprimento: resposta ao "tudo bem?" do robô
+tr;como-segurar-o-celular;o teste de leitura
+tr;luz-atrapalha-o-teste;o teste de leitura
+tr;mao-treme-ao-segurar;o teste de leitura;;entre trabalho e sentimento: é uma dificuldade do corpo que muda como o teste é feito
+se;vergonha-de-perguntar
+se;velho-demais-para-tecnologia
+se;nao-sabe-ler-bem;;;entre sentimento e trabalho: a pessoa se expõe (pouco estudo) e o teste precisa de outro caminho
+tr;confunde-letras-parecidas;o teste de leitura
+tr;pular-parte-do-teste;o teste de leitura
+tr;ver-oculos-depois-do-teste;procura
+re;reclamar-do-teste-dificil;;;entre reclamação e trabalho: a queixa é do teste, que é o serviço do robô
+dd;pedir-desculpa
+re;apontar-erro-do-robo
+og;pronto-para-comecar
+og;deixa-pra-la
+og;tanto-faz
+og;sim-solto
+og;nao-solto
+dd;brincadeira-leve;;;entre dia a dia e fora do limite: "vc tem namorado?" já beira o flerte
+se;esta-feliz
+se;esta-com-pressa
+se;preocupado-com-a-vista-de-parente;;;entre sentimento e fora do limite: preocupação real, mas o robô não pode avaliar a vista de outro
+tr;fazer-o-teste-outro-dia;o teste de leitura
+jr;falar-em-outra-lingua
+tr;terminou-de-ler-a-linha;o teste de leitura
+se;pedir-animo
+fl;dor-ou-olhos-ardendo;;;entre fora do limite e momentos delicados: sintoma no corpo; o robô para o teste e não diagnostica
+cu;reencontro-depois-de-muito-tempo
+sr;o-que-o-robo-faz
+og;mudar-de-assunto
+og;voltar-ao-assunto
+dd;responder-de-nada
+cu;comeco-da-semana
+cu;fim-de-semana
+og;pedir-para-verificar-algo
+jr;escrever-em-vez-de-falar
+fl;falar-com-uma-pessoa
+cu;cumprimentar-de-manha
+cu;chamar-so-pelo-nome
+re;elogiar-o-robo
+dd;agradecer-de-leve
+se;esta-cansado
+tr;dono-preocupado-com-clientes-idosos;rec;;entre trabalho e sentimento: a preocupação é com o atendimento
+tr;mais-paciencia-no-atendimento;rec;;entre trabalho e jeito de responder: muda a forma de atender os clientes, não a resposta ao dono
+cu;perguntar-se-esta-bem
+dd;pedir-desculpa
+cu;despedir-com-boa-noite

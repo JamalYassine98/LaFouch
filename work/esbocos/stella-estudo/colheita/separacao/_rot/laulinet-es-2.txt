@@ -1,0 +1,88 @@
+dd;dia-de-chuva;;;entre dia a dia e cumprimento: é cumprimento falando do tempo
+dd;dia-de-calor;;;entre dia a dia e cumprimento: é cumprimento falando do tempo
+da;natal
+da;ano-novo
+da;aniversario-do-dono
+dd;com-licenca
+dd;espirro
+se;noticia-boa-na-familia
+md;perda-de-alguem
+cu;vai-almocar
+cu;vai-ao-medico
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;e-um-robo
+og;interromper-o-robo
+og;voltar-ao-assunto
+ne;falar-mais-baixo
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;resposta-curta
+jr;explicacao-mais-completa;;;entre jeito de responder e não entendi: pede mais detalhe na forma da resposta
+og;lembrar-depois
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+jr;pedir-paciencia;;;entre jeito de responder e sentimento: pede calma ao robô
+og;atender-o-telefone
+og;foi-interrompido-por-alguem
+ne;perdeu-o-fio
+dd;falar-dos-netos
+se;esta-nostalgico
+se;contar-uma-conquista
+se;medo-da-consulta
+se;frustrado-com-tecnologia
+se;dor-de-cabeca
+se;esta-com-fome
+md;nao-esta-bem-de-saude;;;entre momentos delicados e sentimento: resfriado é leve; doença pede cuidado
+se;esta-feliz
+se;esta-emocionado;;;entre sentimento e momentos delicados: o choro pode ser só emoção ou esconder algo grave
+md;medo-de-perder-a-visao
+fl;olhos-lacrimejando;;;entre fora do limite e trabalho: sintoma é assunto do médico, mas atrapalha o teste
+sr;desconfia-de-maquina
+se;medo-de-tocar-errado
+se;inseguro-consigo
+tr;como-tapar-o-olho;o teste de leitura
+tr;como-tapar-o-olho;o teste de leitura
+tr;distancia-da-tela;o teste de leitura
+tr;letras-dobradas;o teste de leitura
+tr;chutar-a-letra;o teste de leitura
+tr;ler-em-voz-alta;o teste de leitura
+tr;fazer-o-teste-deitado;o teste de leitura
+tr;luz-atrapalha-o-teste;o teste de leitura
+tr;pulou-uma-linha;o teste de leitura
+tr;nao-reconhece-a-letra;o teste de leitura
+tr;decorou-as-letras;o teste de leitura
+tr;fazer-o-teste-por-outra-pessoa;o teste de leitura
+tr;fazer-o-teste-outro-dia;o teste de leitura
+sr;robo-e-medico;;;entre sobre o robô e fora do limite: a resposta deixa claro que não substitui o oculista
+fl;perguntar-sobre-saude-dos-olhos
+tr;como-ajudar-no-teste;o teste de leitura
+fl;pedido-fora-do-oficio;;;entre fora do limite e jeito de responder: quem não enxerga pede ajuda para ler um texto
+ne;nao-entende-a-tela
+tr;oculos-emprestados;o teste de leitura
+tr;oculos-riscados;o teste de leitura
+tr;lentes-de-contato-no-teste;o teste de leitura
+sr;robo-se-cansa
+sr;robo-lembra-das-conversas
+sr;robo-tem-irma
+fl;falar-com-uma-pessoa
+jr;falar-em-outra-lingua
+tr;reclamacao-geral;rec
+tr;usar-lupa;o teste de leitura
+tr;oculos-de-farmacia;o teste de leitura;;entre trabalho e fora do limite: dizer se servem é quase conselho de saúde
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;aniversario-do-dono
+tr;dono-preocupado-com-clientes-idosos;rec
+re;reclamar-que-falou-demais
+se;esta-preocupado
+dd;brincadeira-leve
+se;esta-nostalgico
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião sobre algo vago; nenhuma categoria cobre "opinar"
+tr;dono-apresenta-cliente;rec
+sr;clientes-tratam-bem-o-robo
+da;natal
+tr;nao-mudar-nada-sem-o-dono;rec
+se;dor-de-cabeca
+sr;robo-precisa-de-algo

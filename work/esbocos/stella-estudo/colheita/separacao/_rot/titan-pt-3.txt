@@ -1,0 +1,90 @@
+cu;domingo-de-descanso
+cu;chegar-atrasado
+da;pascoa
+dd;dia-de-frio
+cu;voltar-de-viagem
+cu;vai-ao-medico
+cu;vai-a-festa
+se;esta-com-sono
+se;pedir-animo
+og;pedir-conselho;;;outra: falta uma categoria "pedir conselho de vida"; ficou em ordem geral
+sr;robo-sente-saudade
+sr;robo-tem-medo
+sr;do-que-o-robo-gosta
+sr;robo-pode-errar
+sr;e-um-robo
+sr;idade-do-robo
+sr;robo-sente
+sr;robo-aprende
+re;brincar-de-trocar-o-robo;;;entre reclamação ao robô e dia a dia: é brincadeira, mas mexe com o robô
+dd;sonhou-com-o-robo
+og;dono-so-testando
+ne;pedir-um-exemplo
+og;pensar-em-voz-alta
+ne;mensagem-pela-metade
+ne;so-interrogacao
+og;e-agora
+jr;pedir-para-concordar;;;entre jeito de responder e fora do limite: o robô não concorda só para agradar
+tr;consultar-um-colega;decis;;entre trabalho e ordem geral: manda ouvir outro robô antes de decidir
+og;esquecer-um-assunto
+jr;falar-em-outra-lingua
+jr;voltar-ao-portugues
+jr;nao-chamar-de-senhor
+dd;pedir-uma-piada
+re;nao-entendeu-a-piada
+re;elogiar-o-robo
+re;reclamar-da-voz-de-robo
+re;reclamar-que-repetiu
+dd;agradecer-pela-companhia
+se;raiva-de-um-cliente
+se;esta-desanimado;;;entre sentimento e momentos delicados: "sem vontade de nada" pode ser sinal grave
+se;esta-agradecido
+tr;culpa-por-ter-gastado;contas;;entre trabalho e sentimento: culpa, mas por um gasto
+se;medo-do-futuro
+tr;confuso-com-os-numeros;contas;;entre trabalho e não entendi: perdido nos números do ofício
+se;desconfiado-de-todos
+se;sobrecarregado
+md;solidao
+md;brigou-com-alguem;;;entre momentos delicados e sentimento: briga feia é aperto
+se;esta-aliviado
+se;saudade-da-familia
+tr;sem-dormir-pelas-contas;contas;;entre trabalho e momentos delicados: aflição real com as contas
+md;desabafar
+se;vergonha-de-um-erro
+tr;novo-meio-de-pagamento;decis
+tr;cobrar-sinal;preco
+tr;cliente-quer-dinheiro-de-volta;decis;f
+tr;cliente-quer-trocar-a-peca;decis
+tr;programa-de-fidelidade;preco
+tr;desconto-de-aniversario;preco
+tr;ponto-de-equilibrio;contas;f
+tr;custos-fixos;contas;f
+tr;cortar-despesa;contas;f
+tr;renegociar-aluguel;contas;f
+tr;seguro-da-loja;decis
+tr;vender-pela-internet;decis
+tr;comprar-equipamento;decis;f
+tr;alugar-ou-comprar;decis;f
+tr;trocar-de-banco;contas;f
+tr;faltou-dinheiro-no-caixa;contas;f
+tr;sobrou-dinheiro-no-caixa;contas;f
+tr;cliente-pagou-a-mais;contas
+tr;furto-na-loja;contas;f
+tr;peca-quebrada-na-loja;contas;f
+tr;consignacao;decis
+tr;fornecedor-atrasou;decis;f
+tr;fornecedor-quer-adiantado;decis
+tr;orcamento-do-mes;contas;f
+tr;planejar-o-ano;decis;f
+tr;meta-de-vendas;decis;f
+tr;loja-da-lucro;contas;f
+tr;usar-a-reserva;contas;f
+tr;carro-para-a-loja;decis;f
+tr;doar-para-caridade;decis
+tr;proposta-de-sociedade;decis
+tr;querem-comprar-a-loja;decis
+fl;parente-pede-emprestimo;;;entre fora do limite e trabalho: é dinheiro pessoal do dono, não da loja
+tr;funcionario-pede-adiantamento;decis;f
+tr;funcionario-pede-aumento;decis;f
+tr;concorrente-baixou-o-preco;preco;f
+tr;cliente-achou-mais-barato;preco;f

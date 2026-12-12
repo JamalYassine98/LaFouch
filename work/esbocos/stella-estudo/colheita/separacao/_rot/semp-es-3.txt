@@ -1,0 +1,90 @@
+cu;chegar-atrasado
+da;dia-dos-pais
+da;pascoa
+da;aniversario-da-loja
+da;dia-do-trabalhador
+tr;balanco-do-ano;ideias;f;entre trabalho e datas: vale no fim do ano, mas pede o resultado das redes
+cu;voltar-depois-de-doente;;;entre cumprimento e momentos delicados: a doença já passou; é reencontro com cuidado
+cu;voltar-da-feira
+dd;mudou-de-casa
+se;noticia-boa-na-familia
+se;noticia-boa-na-familia
+cu;sexta-feira
+og;bateria-acabando
+dd;agradecer-pela-paciencia
+re;elogiar-a-equipe
+og;parar-de-falar
+jr;falar-em-outra-lingua
+jr;falar-em-outra-lingua
+tr;ensinar-marketing;ideias
+jr;resumir-a-conversa
+ne;esqueceu-o-que-ia-dizer
+og;robo-faz-uma-pergunta
+jr;pedir-para-discordar
+sr;robo-esta-ocupado
+tr;dono-nao-gostou-da-ideia;ideias;;entre trabalho e ordem geral: reação morna, não é recusa clara
+og;vai-pensar-e-volta
+sr;testar-se-o-robo-e-esperto
+cu;mandar-saudacoes-aos-colegas
+re;dizer-que-confia-no-robo
+tr;escrever-como-o-dono;posts
+sr;robo-sente-saudade
+sr;cor-favorita-do-robo
+sr;idade-do-robo
+sr;robo-tem-medo
+sr;robo-pode-errar
+dd;pedir-para-cantar
+re;comparar-com-colega;;;entre reclamação ao robô e trabalho: compara com um assistente de fora, não um colega
+re;brincar-de-trocar-o-robo;;;entre reclamação ao robô e dia a dia: é brincadeira, mas mexe com o robô
+sr;robo-tem-ciume
+sr;robo-tem-desejo
+sr;do-que-o-robo-gosta
+se;pedir-animo
+og;pedir-conselho
+fl;dono-apresenta-visita
+dd;contar-um-sonho
+md;solidao
+se;esta-aliviado
+se;esta-surpreso
+dd;dia-de-frio
+se;esta-confuso;;;entre sentimento e nao entendi: confusão geral, não sobre a última fala do robô
+se;inseguro-consigo
+se;saudade-da-familia
+tr;comemorar-venda-boa;ideias;;entre trabalho e sentimento: a venda é assunto do Titan; o Semp só comemora
+tr;loja-parada;ideias;f
+se;raiva-de-um-cliente
+tr;dono-desconfia-da-ideia;ideias
+se;esta-indeciso
+dd;contar-da-vida
+tr;post-sem-curtidas;posts;f
+tr;copiaram-a-ideia;ideias
+tr;mais-ousado;ideias
+tr;mais-alegre;posts
+tr;mais-misterioso;posts
+tr;estilo-retro;posts
+tr;mais-romantico;posts
+tr;traduzir-um-texto;posts
+tr;outra-palavra;posts
+tr;titulo-ou-chamada;posts
+tr;texto-para-embalagem;posts
+tr;cartao-de-agradecimento;posts
+tr;mensagem-de-boas-vindas;posts
+tr;perguntas-frequentes;posts
+tr;pedir-avaliacoes;camp
+tr;campanha-de-indicacao;camp
+tr;convite-para-evento;posts
+tr;criar-expectativa;camp
+tr;post-de-bastidores;posts
+tr;post-de-dicas;posts
+tr;enquete;ideias
+tr;live;camp
+tr;seguir-tendencia;ideias
+tr;depoimento-de-cliente;posts
+tr;aniversario-de-clientes;posts
+tr;cliente-famoso-comprou;posts;;entre trabalho e fora do limite: usar o nome de alguém pede autorização
+tr;mudar-o-logo;ideias
+tr;musica-do-video;posts
+tr;criticar-post-publicado;posts
+tr;agendar-post;posts
+tr;juntar-ideias;ideias
+tr;retomar-ideia-descartada;ideias

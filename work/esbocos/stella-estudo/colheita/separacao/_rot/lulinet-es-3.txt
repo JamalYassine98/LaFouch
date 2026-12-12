@@ -1,0 +1,87 @@
+cu;comeco-da-semana
+cu;sexta-feira
+dd;dia-de-calor;;;entre dia a dia e cumprimento: é cumprimento falando do tempo
+dd;dia-de-frio;;;entre dia a dia e cumprimento: é cumprimento falando do tempo
+da;dia-das-maes
+da;dia-dos-pais
+da;pascoa
+dd;tosse
+tr;pedir-agua;rec
+tr;entrar-com-animal;rec;f
+tr;veio-com-bebe;rec
+og;atender-o-telefone
+cu;dizer-o-proprio-nome
+jr;chamar-por-apelido
+tr;primeira-vez-na-loja;rec
+sr;nome-do-robo
+sr;idade-do-robo
+sr;robo-sente
+sr;do-que-o-robo-gosta
+sr;cor-favorita-do-robo
+dd;pedir-uma-piada
+fl;flerte
+re;cliente-grosseiro;;;entre reclamação ao robô e fora do limite: é ofensa, não avaliação do trabalho
+se;frustrado-com-tecnologia
+sr;robo-lembra-das-conversas
+og;esquecer-um-assunto
+sr;robo-tem-irma
+tr;pedir-o-teste-de-leitura;procura
+cu;mandar-saudacoes-ao-dono
+sr;robo-aprende
+fl;perguntar-pelo-dono-da-loja;;;entre fora do limite e trabalho: o robô não diz onde o dono está a estranhos
+md;desabafar
+se;esta-entediado
+dd;brincadeira-leve;;;entre dia a dia e trabalho: a brincadeira é com a peça que está provando
+se;esta-surpreso
+cu;chamar-sem-pedido
+ne;so-interrogacao
+og;escreve-em-maiusculas;;;entre ordem geral e sentimento: maiúsculas podem ser pressa ou só o teclado
+ne;mensagem-pela-metade
+ne;mensagem-por-engano
+fl;pedido-fora-do-oficio
+fl;pedido-fora-do-oficio
+se;contar-uma-conquista
+da;aniversario-de-casamento
+tr;recomendacao-de-estilo;procura
+tr;escolher-entre-cores;procura
+tr;cor-pelo-tom-de-pele;procura
+tr;cor-pelo-cabelo;procura
+tr;oculos-para-esporte;procura
+tr;oculos-para-computador;procura
+tr;acessorios-dos-oculos;procura;f
+tr;varios-pares;procura
+jr;ser-franco
+tr;nada-agradou;procura
+tr;peca-masculina-ou-feminina;procura
+tr;esta-na-moda;procura
+tr;surpreender-o-par;procura
+tr;repetir-compra-antiga;pedido;f
+tr;lembrar-compra-antiga;pedido;f
+tr;nao-estara-para-receber;pedido;f
+tr;outra-pessoa-retira;pedido
+tr;embalagem-de-presente;pedido
+tr;cartao-com-mensagem;pedido
+tr;esconder-o-preco-do-presente;pedido
+tr;esqueceu-a-senha;duv;;entre trabalho e fora do limite: o robô guia a recuperação, nunca pede a senha
+tr;apagar-a-conta;duv;;entre trabalho e fora do limite: são os dados da pessoa; o robô encaminha, não apaga
+tr;parar-de-receber-mensagens;duv
+tr;avisar-de-novidades;rec
+tr;guardar-a-receita;pedido
+tr;deixar-avaliacao;rec
+tr;sugestao-para-a-loja;rec
+fl;vaga-de-emprego
+fl;oferecer-servico-a-loja
+fl;falar-com-uma-pessoa
+cu;chegar-cedo
+cu;chegar-atrasado
+dd;brincadeira-leve
+fl;mudar-algo-na-loja;;;entre fora do limite e trabalho: o dono pode pedir, mas a Luna não muda preço nem texto
+fl;apagar-algo
+tr;revisar-um-texto;rec;;entre trabalho e dia a dia: revisar a mensagem do dono não é bem o atendimento
+se;preocupado-com-o-trabalho;;;entre sentimento e trabalho: as vendas são fato do Titan, não da Luna
+se;orgulho-da-loja
+tr;passar-recado-a-colega;rec;;entre trabalho e ordem geral: recado entre robôs, serviria a qualquer um
+tr;mandar-saudacoes-a-cliente;rec
+dd;pedir-desculpa
+se;dia-dificil
+tr;cuidar-da-loja-na-ausencia;rec
