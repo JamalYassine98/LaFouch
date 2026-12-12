@@ -1354,3 +1354,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Ele fala "feliz feriado para cliente" OU UMA frase elaborada como a colheita mostra?
 > Ta então, o trabalho não é que ele "errou" neste caso, e sim que ele escolheu uma certa de um monte de certas, é isso?
 > Então a lógica é MUITO simples, é ainda mais simples do que eu imaginava
+> Algo melhor:
+> Supondo que dessas 4500 possibilidades, 1500 são frases corretas? Ele teria que pegar todas as 1500 frases corretas.
+> E o erro seria ele pegar uma frase incorreta
