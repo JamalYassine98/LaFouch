@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "parte 1 da colheita valendo: o peso (carimbo + mapa) e a variação",
- "arquivos": [
-  "work/stella/cerebro/guarda.py",
-  "work/stella/cerebro/aprende.py",
-  "work/stella/provas/prova_aprende.py",
-  "work/stella/provas/prova_cerebro_nuvem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797067023.4947016,
+   "r": "parte 1 da colheita valendo feita: carimbo + mapa (10 s → 0,02 s por mensagem com a colheita) + variação; provas 30/30 e 121/121; não visto na nuvem real nem na mesa"
+  },
   {
    "t": 1797065842.8209028,
    "r": "esboço da parte 1 da colheita valendo (peso e variação) — esperando o dono; medido: ~10 s por mensagem para ler a memória com a colheita"
@@ -43,23 +42,19 @@
   {
    "t": 1797029852.8772328,
    "r": "o novo Argus parte 2: IDEIAS fora das listas (casa.OLHOS, pede_stella), olhos-ferramenta num lugar (ferramentas.py), nota-pc/notas, tokens do olho parado, interpretações dos 18 assuntos (todas a confirmar), mapa sem a linha velha; só compilado, nenhuma prova rodada; falta juntar a 1b (pede o PC e o teste do dono)"
-  },
-  {
-   "t": 1797029445.346507,
-   "r": "o novo Argus parte 1: bateria nova (G≥R ou pausa), planos com interpretação/como-fazer/mapa/cartão, nascer pelo cartão (instrucao, FENIX.md, regra 1e), PAPEIS/CHAMADA da casa; só compilado, nenhuma prova rodada; falta o caminho único dos olhos-ferramenta"
   }
  ],
  "leu": 1797066734.0461066,
  "bateria": {
-  "C": 182035,
+  "C": 235857,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 5209,
-  "N": 760.9,
-  "passos": 32,
+  "G": 76289,
+  "N": 137.8,
+  "passos": 61,
   "renascer": false,
   "motivo": null,
-  "em": 1797066734.7031853
+  "em": 1797067023.508103
  }
 }
