@@ -230,6 +230,7 @@
 - [elaborada] proposta (12/12 06:51 · chat ESBOCO — depois do estudo da escola (item 12) · toca: todos) “Assim como a escola, por que não juntamos tudo e fica tudo bem estruturado? Ao mesmo tempo vocês ja vêem as pontas soltas, funções duplicadas, e conflitos”
 - [decidida] decisão (12/12 06:53 · chat ESBOCO — a ordem das famílias: quem paga por último · toca: todos) “Vamos fazer isso depois, o do quem paga fica por ultimo”
 - [elaborada] proposta (12/12 08:55 · chat ESBOCO — depois do recado preso no "..." com o PC sem internet (a nuvem não tem como chamar uma sessão) · toca: todos) “Exatamente e por que não fazemos uma versão para nuvem? Assim ele tem as mesmas ferramentas?”
+- [vale] princípio (12/12 08:59 · chat ESBOCO — confirmado 09:00 ("Exato."): a nuvem é a casa; o PC não tem caminho próprio, só faz o mesmo mais rápido; cada ferramenta tem de funcionar na nuvem do mesmo jeito · toca: todos) “Na teoria eu já solicitei mil vezes que é um Argus só, tudo que ele faz na nuvem, ele faz no PC, só vai fazer mais rápido, o que vocês não entenderam? Esse conceito é extremamente simples”
 
 ## a bateria e a fênix
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — a bateria olha PARA FRENTE: renascer quando os passos que faltam × o a mais de cada passo passam do custo de nascer (antes: o já gasto ≥ nascer) · toca: todos) “Sim, de essa melhoria na bateria” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 331
