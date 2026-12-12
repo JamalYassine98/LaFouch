@@ -39,3 +39,9 @@ PROPOSTA (e o fundamento de cada escolha):
 
 FICA COMO ESTÁ: o chat único (uma conversa com todos), chamar pelo nome, a voz (alto-falante e chave de som), o microfone, o modo
 conversa, a mesa dentro do Argus.
+
+AS ANIMAÇÕES (dono 12/12 20:49: "proponho animações também para deixar bonito" → "Sim"; animacoes.mp4, gravado no app real):
+uma curva e um tempo só para tudo (regra 17; no app: a curva e o tempo de sempre, --ease); com "reduzir movimento" tudo troca sem animar.
+1. o cartão chegando: sobe 8 px aparecendo · 2. a fala nova: a velha sobe e some, a nova entra por baixo; o não lido "salta" de leve ·
+3. digitando: os três pontinhos em onda (o "digitando…" do WhatsApp) · 4. o botão redondo: o microfone gira e vira a seta do Enviar
+quando há texto, e volta · 5. o cartão cresce e vira as Conversas; fechar = encolhe de volta ao cartão · 6. o balão novo sobe 8 px aparecendo.
