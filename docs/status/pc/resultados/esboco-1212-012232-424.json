@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:35:15",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.57,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:39:20",
+ "minutos": 3.9,
+ "resumo": "Conferi a Volta 6 de reclamação e elogio nas duas línguas, linha por linha: 102 situações em português e 102 em espanhol, 204 no total. As marcas estão gravadas e enviadas ao ramo `pc/esboco/esboco-1212-012232-424`.\n\n- **Respostas a tirar:** 99 no total, 53 em português e 46 em espanhol. Os motivos mais comuns:\n  - \"Foi mal\" ou \"Mal de mi parte\" informal demais junto de \"senhor\".\n  - Afirmação de que algo já foi desfeito, retomado ou respondido.\n  - Promessa que a frase não pediu.\n  - Frase torta ou sem sentido.\n  - Resposta quase igual a outra da mesma situação.\n  - Presunção sobre o dono, como dizer que ele está cansado.\n  - Tratamento \"senhor\" dado a um cliente (situação 98 em português).\n- **Situações fora:** nenhuma, `sai_tudo` é false em todas.\n- **Categorias corrigidas:** nenhuma.\n- **Jeitos a tirar:** 4, nas linhas 48 e 59 de cada língua (\"o que é urgente mesmo?\" e \"socorro, que dia\").\n- **Ao dono:** nada, não houve caso sem decisão. Tratei \"senhor\" como correto só quando `para` é `dono`, porque a ficha dos robôs manda chamar o dono assim. Os `jeitos` que misturam português e espanhol deixei como estão, por parecerem intencionais.\n- **Provas:** nenhuma, como o trabalho mandava.\n- **Arquivo:** `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-reclamacao-e-elogio.jsonl`, com 70 linhas, uma por situação que muda.\n\nFiz dois commits, um por língua. O push de português foi recusado no começo, porque o plantão já tinha avançado o ramo. Integrei com um merge sem forçar, e o segundo push entrou. Esse merge usou `-X ours` e só havia conflito no JSON de resultado do plantão, mas não conferi esse arquivo depois.\n\nNão mexi em mais nada fora da pasta indicada. Não preciso de nada do dono nem da sessão.",
+ "voltas": 41,
+ "custo_usd": 1.2737464,
+ "tokens": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 173284,
+  "cache_read_input_tokens": 3670024,
+  "output_tokens": 1140,
+  "falas": 37
+ }
 }
