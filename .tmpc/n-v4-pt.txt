@@ -1,0 +1,10 @@
+0|tira=4|porque=promessa de manter o ritmo que a frase não pediu
+3|tira=3,5|porque=promete avisar se escapar algo; frase estranha e vazia
+5|tira=8|porque=afirma saber o gosto do dono
+13|tira=2|porque=pergunta fria e errada ("qual é a pergunta mesmo?") a quem reclama de enrolação
+15|tira=0,2|porque=culpa errada (o robô não pediu); "eu atento" não é português correto
+18|tira=9|porque=promessa absoluta que o robô não pode cumprir
+22|tira=2|porque="falo com atenção" é errado para quem não está escutando
+24|tira=7|porque=repete quase igual a resposta 1
+31|tira=1|porque=frase dura e errada ("responde-se na hora")
+37|tira=2|porque=promessa e jeito de dizer estranho ("vou me cuidar")

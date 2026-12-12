@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:06:53",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.35,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:10:37",
+ "minutos": 3.5,
+ "resumo": "Conferi as quatro fontes, gravei o resultado e fiz push em cada arquivo. Ficou só a pasta de rascunho `.tmpc/`: o `rm` foi negado, mas ela não entrou em nenhum commit.\n\n**Resumo**\n- **Lidas:** 310 situações, 3.100 respostas: volta-4 pt (54), volta-4 es (54), volta-5 pt (101) e volta-5 es (101).\n- **Gravado:** `work/esbocos/stella-estudo/colheita/conferido/novo-todos-reclamacao-e-elogio.jsonl`, com 93 linhas, uma para cada situação que muda.\n- **Respostas a tirar:** 114. Os motivos principais:\n  - promessa absoluta (\"sempre\", \"só falo quando chamado\", \"executo sem reconfirmar\");\n  - afirmação de fato que a frase não trouxe (o dia está difícil, o dono está sob pressão);\n  - o robô diz que respira, dorme ou aprende;\n  - frase torta, fria ou errada para o robô;\n  - resposta que repete outra quase igual.\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 0. Todas as situações cabem em reclamação e elogio.\n- **Jeitos a tirar:** 6 situações têm jeitos marcados. Os motivos são {robo} repetido na mesma frase, frase sem sentido (\"a pena vale\") e frase que é do robô, não de quem fala.\n- **Ao dono:** 2, a mesma pergunta em pt e es (situação \"pede um humano\", linha 71 da volta-5). O robô consegue mesmo avisar ou registrar o pedido para a equipe da loja? Se não, as respostas 0, 1, 5 e 8 também precisam sair, além das 3, 4 e 7 que já marquei.\n\n**Limite da conferência:** li todas as respostas das quatro fontes. Mas na volta-5 espanhol eu mirei as marcas do português. Li as respostas em espanhol e ajustei o que era só do idioma, como a 98 e a 44. Os jeitos além dos 8 primeiros de cada situação não li um a um.\n\n**Provas:** não rodei nenhuma prova ou teste, como o pedido mandava. Não toquei em nada fora da pasta indicada. Para você: nada precisa da sessão além dessa pergunta ao dono.",
+ "voltas": 35,
+ "custo_usd": 1.2418246,
+ "tokens": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 180869,
+  "cache_read_input_tokens": 2641606,
+  "output_tokens": 1084,
+  "falas": 27
+ }
 }

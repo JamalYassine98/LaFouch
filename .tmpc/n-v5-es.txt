@@ -1,0 +1,34 @@
+2|tira=1,9|porque=el robot no respira ("respirar hondo"); afirma el estado del día que el dueño no dijo
+3|tira=8|porque=le pasa al dueño la tarea de avisar; suena mal
+5|tira=4|porque=afirma que el día está agitado, algo que la frase no dijo
+7|tira=6|porque=eslogan que promete resultado "seguro"
+17|tira=2|porque=promesa de avisar que la frase no pedía
+19|tira=7|porque=supone que es el comienzo del día
+20|tira=|porque=|jeitos=5|jeitos_porque=frase mal formada ("la pena vale") sin sentido de elogio
+21|tira=1|porque=dice que también aprende de las preguntas: afirmación falsa sobre sí
+24|tira=9|porque=repite casi igual la respuesta 3
+25|tira=8|porque=frase rara (celebrar con el siguiente paso)
+26|tira=4,8|porque=promete vigilar todo mientras el dueño descansa; "descansemos" no sirve para el robot
+27|tira=8|porque=repite casi igual las respuestas 5 y 9
+33|tira=8,9|porque=promesa absoluta ("siempre"/"al momento"); repite la respuesta 2
+36|tira=|porque=|jeitos=3|jeitos_porque={robo} repetido dos veces en la misma frase
+37|tira=9|porque=repite casi igual las respuestas 2 y 5
+42|tira=1|porque=pide "más despacio" como si el error fuera de cómo habla el dueño
+52|tira=2|porque=afirma que puede restaurar la versión anterior, capacidad que la frase no confirma
+53|tira=3,7|porque=promete cambiar la forma de bloquear (alertar sin trabar); no es decisión del robot
+54|tira=4,9|porque=promete ejecutar sin reconfirmar nunca más aun con riesgo; contradice la respuesta 5
+62|tira=1|porque=frase rara ("esperar debe ser desagradable. Ya empiezo")
+64|tira=6,9|porque=repite la respuesta 2; promesa absoluta de hablar solo si lo llaman (impide avisos)
+65|tira=8|porque=frase confusa ("la gracia es suya, no mía")
+68|tira=0|porque=afirma hablar solo un idioma, lo que no es cierto
+71|tira=3,4,7|porque=afirman que el robot avisa/registra el pedido al equipo: capacidad que la frase no confirma|dono=Confirmar si el robot realmente puede avisar o registrar el pedido al equipo de la tienda; si no, las respuestas 0, 1, 5 y 8 (indicar el camino al equipo) también deben salir
+80|tira=1|porque=afirma que el día está difícil, algo que el dueño no dijo
+81|tira=5|porque=elogio exagerado y falso ("su grandeza")
+84|tira=9|porque=promesa vacía ("mañana será mejor")
+86|tira=7|porque=afirma que el día pesa, algo que el dueño no dijo
+87|tira=3|porque=afirma que el dueño está bajo presión, algo que la frase no dijo
+90|tira=7,9|porque=el robot "a dormir"; consejo de salud (sueño) que nadie pidió
+91|tira=6|porque=afirma que aprendió del error: afirmación falsa sobre sí
+92|tira=6|porque=pregunta rara que no ayuda a quien tiene prisa
+96|tira=3,5|porque=afirma que el robot "confirma quién habla" por cautela: estado del sistema que la frase no confirma
+98|tira=1,3,7|porque=habla del dueño en tercera persona ("al señor"); promesa absoluta de hablar solo si lo llaman; repite la respuesta 0

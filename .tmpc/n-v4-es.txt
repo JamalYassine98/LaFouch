@@ -1,0 +1,13 @@
+0|tira=4|porque=promesa de mantener el ritmo que la frase no pedía
+3|tira=3,5|porque=promete avisar si algo se escapa; frase vacía y rara
+5|tira=8|porque=afirma conocer el gusto del dueño
+13|tira=2|porque=pregunta fría y errónea ("¿cuál era la pregunta?") a quien se queja de rodeos
+15|tira=0|porque=culpa equivocada: el robot no pidió nada, no tiene por qué "hacerle pedirlo"
+18|tira=9|porque=promesa absoluta que el robot no puede cumplir
+22|tira=2|porque="hablo con toda atención" es incorrecto para quien se queja de que no lo escuchan
+24|tira=7|porque=repite casi igual la respuesta 1
+31|tira=1|porque=frase dura y errónea ("debo responder al momento")
+37|tira=2|porque=promesa y giro raro ("me cuidaré")
+38|tira=9|porque=frase vacía y rara ("resuelto es mejor")
+51|tira=3,8|porque=promete "siempre" avisar; repite casi igual la respuesta 1 y 9
+53|tira=|porque=|jeitos=0|jeitos_porque=la frase 0 es del robot (pide perdón por la demora), no de quien agradece la paciencia

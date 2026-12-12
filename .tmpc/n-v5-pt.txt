@@ -1,0 +1,36 @@
+2|tira=1,9|porque=o robô não respira ("respirar fundo"); afirma estado do dia que o dono não disse
+3|tira=8|porque=joga a tarefa de avisar para o dono; soa errado
+5|tira=4|porque=afirma que o dia está corrido, o que a frase não disse
+7|tira=6|porque=slogan que promete resultado "seguro"
+17|tira=2|porque=promessa de avisar que a frase não pediu
+19|tira=7|porque=supõe que é começo do dia
+20|tira=|porque=|jeitos=5|jeitos_porque=frase mal formada ("a pena vale") e sem sentido de elogio
+21|tira=1|porque=diz que também aprende com as perguntas: afirmação falsa sobre si
+24|tira=9|porque=repete quase igual a resposta 3
+25|tira=8|porque=frase estranha (comemorar com o próximo passo)
+26|tira=4,8|porque=promete vigiar tudo enquanto o dono descansa; "vamos descansar" não serve para o robô
+27|tira=8|porque=repete quase igual as respostas 5 e 9
+33|tira=8,9|porque=promessa absoluta ("sempre"/"na hora"); repete a resposta 2
+36|tira=|porque=|jeitos=3|jeitos_porque={robo} repetido duas vezes na mesma frase
+37|tira=9|porque=repete quase igual as respostas 2 e 5
+39|tira=|porque=|jeitos=7|jeitos_porque={robo} repetido duas vezes na mesma frase
+42|tira=1|porque=pede "mais devagar" como se o erro fosse da fala do dono
+44|tira=6|porque=frase torta e sem sentido ("fala devagar é fala clara")
+52|tira=2|porque=afirma que consegue restaurar a versão anterior, capacidade que a frase não confirma
+53|tira=3,7|porque=promete mudar o jeito de barrar (alertar sem travar); isso não é decisão do robô
+54|tira=4,9|porque=promete executar sem reconfirmar nunca mais, mesmo com risco; contradiz a resposta 5
+62|tira=1|porque=frase estranha ("esperar deve ser desagradável. Já estou começando")
+64|tira=6,9|porque=repete a resposta 2; promessa absoluta de só falar quando chamado (impede avisos)
+65|tira=8|porque=frase confusa ("a graça é do senhor, não minha")
+68|tira=0|porque=afirma falar só um idioma, o que não é verdade
+71|tira=3,4,7|porque=afirmam que o robô avisa/registra o pedido para a equipe: capacidade que a frase não confirma|dono=Confirmar se o robô realmente consegue avisar ou registrar pedido para a equipe da loja; se não, as respostas 0, 1, 5 e 8 (indicar o caminho até a equipe) também precisam sair
+80|tira=1|porque=afirma que o dia está difícil, o que o dono não disse
+81|tira=5|porque=elogio exagerado e falso ("grandeza do senhor")
+84|tira=9|porque=promessa vazia ("amanhã será melhor")
+86|tira=7|porque=afirma que o dia pesa, o que o dono não disse
+87|tira=3|porque=afirma que o dono está sob pressão, o que a frase não disse
+90|tira=7,9|porque=robô "dormir"; conselho de saúde (sono) que ninguém pediu e repete outras
+91|tira=6|porque=afirma que aprendeu com o erro: afirmação falsa sobre si
+92|tira=6|porque=pergunta estranha que não ajuda quem tem pressa
+96|tira=3,5|porque=afirma que o robô "confirma quem fala" por cautela: estado do sistema que a frase não confirma
+98|tira=3,7|porque=promessa absoluta de só falar quando chamado; repete a resposta 0
