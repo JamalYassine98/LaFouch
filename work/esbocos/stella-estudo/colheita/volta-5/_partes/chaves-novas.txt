@@ -1,0 +1,118 @@
+posts e legendas|legenda-sem-emoji|legenda sem emoji
+posts e legendas|legenda-com-assinatura-da-loja|legenda com assinatura da loja
+posts e legendas|post-de-segunda-chance-para-uma-peca|post dando nova vida a uma peça
+posts e legendas|post-de-dia-chuvoso|post de dia chuvoso
+posts e legendas|post-de-dia-de-sol-forte|post de dia de sol forte
+posts e legendas|post-de-feriado-nacional|post de feriado nacional
+posts e legendas|post-de-agradecimento-aos-seguidores|post de agradecimento aos seguidores
+posts e legendas|post-de-bom-dia|post de bom dia
+posts e legendas|post-de-boa-noite|post de boa noite
+posts e legendas|post-de-dica-de-estilo|post de dica de estilo
+posts e legendas|post-sobre-tempo-de-tela|post sobre tempo de tela
+posts e legendas|post-de-pausa-para-descansar-os-olhos|post de pausa para descansar os olhos
+posts e legendas|legenda-para-foto-de-detalhe-da-armacao|legenda para foto de detalhe da armação
+posts e legendas|legenda-para-reels|legenda para reels
+posts e legendas|legenda-para-foto-em-preto-e-branco|legenda para foto em preto e branco
+posts e legendas|titulo-de-capa-do-carrossel|título de capa do carrossel
+posts e legendas|texto-da-ultima-pagina-do-carrossel|texto da última página do carrossel
+posts e legendas|post-de-pergunta-do-dia|post de pergunta do dia
+posts e legendas|post-de-curiosidade-sobre-lentes|post de curiosidade sobre lentes
+posts e legendas|post-de-boas-vindas-a-novos-seguidores|post de boas-vindas a novos seguidores
+posts e legendas|legenda-com-rima|legenda com rima
+posts e legendas|legenda-de-uma-palavra-so|legenda de uma palavra só
+posts e legendas|legenda-mais-poetica|legenda mais poética
+posts e legendas|legenda-para-foto-do-dono|legenda para foto do dono
+posts e legendas|legenda-para-foto-da-vitrine|legenda para foto da vitrine
+posts e legendas|post-de-quarta-feira|post de quarta-feira
+posts e legendas|post-de-domingo-tranquilo|post de domingo tranquilo
+posts e legendas|post-de-inicio-de-mes|post de início de mês
+posts e legendas|post-de-retrospectiva-do-ano|post de retrospectiva do ano
+posts e legendas|encurtar-legenda-que-ficou-longa|encurtar legenda que ficou longa
+posts e legendas|trocar-uma-palavra-da-legenda|trocar uma palavra da legenda
+posts e legendas|legenda-sem-repetir-palavras|legenda sem repetir palavras
+posts e legendas|legenda-que-passe-confianca|legenda que passe confiança
+posts e legendas|chamada-para-o-site-da-loja|chamada para o site da loja
+posts e legendas|legenda-so-em-espanhol|legenda só em espanhol
+posts e legendas|revisar-ortografia-do-post|revisar ortografia do post
+posts e legendas|avisar-que-o-post-esta-pronto|avisar que o post está pronto
+posts e legendas|lembrar-de-agendar-o-post|lembrar de agendar o post
+posts e legendas|legenda-que-nao-pareca-propaganda|legenda que não pareça propaganda
+posts e legendas|post-com-citacao-de-livro|post com citação de livro
+campanhas|campanha-de-pascoa|campanha de Páscoa
+campanhas|campanha-de-carnaval|campanha de Carnaval
+campanhas|campanha-de-dia-dos-avos|campanha de Dia dos Avós
+campanhas|campanha-de-dia-do-cliente|campanha de Dia do Cliente
+campanhas|campanha-de-primavera|campanha de primavera
+campanhas|campanha-de-outono|campanha de outono
+campanhas|campanha-de-formatura|campanha de formatura
+campanhas|campanha-de-casamentos|campanha de casamentos
+campanhas|campanha-de-fim-de-semana-prolongado|campanha de fim de semana prolongado
+campanhas|campanha-so-com-fotos|campanha só com fotos
+campanhas|campanha-so-com-videos|campanha só com vídeos
+campanhas|campanha-de-indicacao-de-amigos|campanha de indicação de amigos
+campanhas|campanha-de-primeira-compra|campanha de primeira compra
+campanhas|campanha-para-clientes-antigos|campanha para clientes antigos
+campanhas|campanha-de-oculos-de-sol-para-viagem|campanha de óculos de sol para viagem
+campanhas|campanha-de-cuidado-com-a-vista|campanha de cuidado com a vista
+campanhas|campanha-de-segundo-par|campanha de segundo par
+campanhas|campanha-para-quem-trabalha-no-escritorio|campanha para quem trabalha no escritório
+campanhas|campanha-de-esporte-e-aventura|campanha de esporte e aventura
+campanhas|campanha-de-moda-e-estilo|campanha de moda e estilo
+campanhas|campanha-em-tres-etapas|campanha em três etapas
+campanhas|campanha-sem-desconto|campanha sem desconto
+campanhas|planejar-o-calendario-da-campanha|planejar o calendário da campanha
+campanhas|revisar-o-texto-da-campanha|revisar o texto da campanha
+campanhas|mudar-o-nome-da-campanha|mudar o nome da campanha
+campanhas|adiar-a-campanha|adiar a campanha
+campanhas|pausar-a-campanha|pausar a campanha
+campanhas|retomar-a-campanha|retomar a campanha
+campanhas|juntar-duas-campanhas|juntar duas campanhas
+campanhas|campanha-com-tema-de-cor|campanha com tema de cor
+campanhas|campanha-de-meio-de-ano|campanha de meio de ano
+campanhas|conferir-a-campanha-antes-de-publicar|conferir a campanha antes de publicar
+campanhas|campanha-por-mensagem-direta|campanha por mensagem direta
+campanhas|aprender-com-a-campanha-passada|aprender com a campanha passada
+campanhas|campanha-de-baixo-custo|campanha de baixo custo
+campanhas|campanha-de-despedida-de-colecao|campanha de despedida de coleção
+campanhas|campanha-que-conte-uma-historia|campanha que conte uma história
+campanhas|campanha-so-para-seguidores|campanha só para seguidores
+ideias e público|publico-de-casais|público de casais
+ideias e público|publico-de-avos|público de avós
+ideias e público|publico-de-jovens-profissionais|público de jovens profissionais
+ideias e público|publico-que-vive-no-celular|público que vive no celular
+ideias e público|publico-que-pratica-esporte|público que pratica esporte
+ideias e público|publico-fiel|público fiel
+ideias e público|publico-que-nao-conhece-a-loja|público que não conhece a loja
+ideias e público|publico-que-compra-online|público que compra online
+ideias e público|publico-de-presentes|público de presentes
+ideias e público|publico-de-turistas|público de turistas
+ideias e público|publico-de-pais|público de pais
+ideias e público|publico-exigente|público exigente
+ideias e público|publico-que-so-olha|público que só olha
+ideias e público|descobrir-o-que-o-publico-gosta|descobrir o que o público gosta
+ideias e público|perguntar-aos-clientes-o-que-querem|perguntar aos clientes o que querem
+ideias e público|ideia-de-caixinha-de-perguntas|ideia de caixinha de perguntas
+ideias e público|ideia-de-desafio-nos-stories|ideia de desafio nos stories
+ideias e público|ideia-de-serie-de-posts|ideia de série de posts
+ideias e público|ideia-de-mini-tutorial|ideia de mini tutorial
+ideias e público|ideia-de-video-curto-de-dicas|ideia de vídeo curto de dicas
+ideias e público|ideia-de-colaboracao-com-cliente|ideia de colaboração com cliente
+ideias e público|ideia-de-votacao-de-modelos|ideia de votação de modelos
+ideias e público|ideia-de-semana-tematica|ideia de semana temática
+ideias e público|ideia-de-concurso-de-fotos|ideia de concurso de fotos
+ideias e público|ideia-de-mito-ou-verdade|ideia de mito ou verdade
+ideias e público|ideia-de-curiosidade-da-semana|ideia de curiosidade da semana
+ideias e público|ideia-de-responder-duvidas-comuns|ideia de responder dúvidas comuns
+ideias e público|ideia-de-conteudo-para-feriado|ideia de conteúdo para feriado
+ideias e público|ideia-de-cartao-digital|ideia de cartão digital
+ideias e público|ideia-de-lembrete-de-revisao|ideia de lembrete de revisão dos óculos
+ideias e público|ideia-de-conversa-com-especialista|ideia de conversa com especialista
+ideias e público|ideia-ousada-demais|ideia ousada demais
+ideias e público|ideia-simples-e-barata|ideia simples e barata
+ideias e público|repetir-ideia-que-deu-certo|repetir ideia que deu certo
+ideias e público|escolher-entre-duas-ideias|escolher entre duas ideias
+ideias e público|organizar-as-ideias-guardadas|organizar as ideias guardadas
+ideias e público|ideia-para-o-dia-a-dia|ideia para o dia a dia
+ideias e público|ideia-sem-tempo-para-fazer|ideia sem tempo para fazer
+ideias e público|transformar-ideia-em-post|transformar ideia em post
+ideias e público|ideia-vaga-do-dono|ideia ainda vaga do dono
