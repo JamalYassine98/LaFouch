@@ -268,3 +268,6 @@
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
 - [aprovada] correção (12/12/2026 19:52 · chat ESBOCO) “Ainda não, os esboços ficam dentro de pendências, pq tecnicamente é uma pendência a ser feita.” · fonte: dono
 - [aprovada] proposta (12/12/2026 19:40 · chat ESBOCO) “Faz sentido, aproveitando sabe a mesa de reunião? Ela era para ser dentro do argus, concorda?” · fonte: dono
+
+## o chat novo
+- [aprovada] decisão (12/12/2026 20:52 · chat ESBOCO — o chat no jeito do WhatsApp (work/esbocos/chat-novo) · toca: todos) “aprovado, só tem um detalhe pequeno” · fonte: dono
