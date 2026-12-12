@@ -1349,3 +1349,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Cara é mais fácil do que você imagina, pensa comigo, você faz uma pergunta de multipla escolha certo?
 > Como assim 4500 alternativas?
 > Ta me da um exemplo da prova que ele fez
+> As 3 primeiras, como a frase ficaria então?
