@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:21:10",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.61,
+  "cinco_horas": 0.18,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:29:37",
+ "minutos": 8.3,
+ "resumo": "Terminei a colheita de cumprimento: **89 situações novas em cada língua**, com as mesmas chaves em pt e es. Os dois arquivos estão commitados e enviados no ramo.\n\n**Arquivos:**\n- `work/esbocos/stella-estudo/colheita/volta-4/todos-cumprimento-pt.jsonl`\n- `work/esbocos/stella-estudo/colheita/volta-4/todos-cumprimento-es.jsonl`\n\n**Conferência (script em Python, nos dois arquivos):**\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas, todos diferentes entre si.\n- Nenhum dígito e nenhuma resposta com mais de 25 palavras.\n- Nenhuma chave repetida, dentro dos arquivos ou contra as 986 do `chaves.txt`.\n- Uma chave colidia com o `chaves.txt` (`desejar-bom-trabalho`); troquei por `desejar-bom-servico-ao-robo`. Outra, `vai-a-igreja`, virou `vai-ao-culto`.\n- Não rodei provas nem testes do projeto, e não mexi em nada fora da pasta indicada.\n\n**O que cobrem:**\n- Cumprimentos por humor e por jeito de falar.\n- Votos: Natal, Ano Novo, semana, fim de semana, feriado, aniversário.\n- Despedidas e saídas: banco, mercado, jantar, igreja, jogo, aeroporto, entre outras.\n- Voltas, chegadas e reaparecimentos.\n- O dono contando como foi o dia, dizendo que sentiu saudade ou que fica fora uns dias.\n- Seis situações de cliente da ótica, com respostas sem \"senhor\".\n\n**Como ficou o texto:**\n- Os 15 jeitos são 8 escritos à mão e 7 variações montadas pelo script, com e sem {robo}, sem pontuação e em maiúsculas. Há mistura de espanhol em alguns jeitos do pt, mas poucos.\n- As respostas não trazem fatos, números nem promessas. Em \"perguntar se dormiu bem\" o robô diz que não dorme, o que é verdade sobre ele.\n\n**O que ficou de fora:**\n- Não li os documentos de desenho (`ESBOCO.md`, `COMO-SAO-OS-ROBOS.md`) nem o cartão da memória. Segui só a descrição do pedido.\n- Pulei saudações que só se respondem com um fato (por exemplo \"como foi seu dia?\" dirigido ao robô).\n\n**O que precisa da sessão ou do dono:** nada. O ramo em que o trabalho subiu foi `lf-pc/esboco/esboco-1211-232016-043` (o ramo atual do worktree), não `pc/esboco/...` como o pedido dizia. A sessão precisa conferir isso ao juntar. O `git status` mostrou o `.json` de resultado do pedido (`docs/status/pc/resultados/esboco-1211-232016-043.json`) apagado no índice e untracked na árvore. Não mexi nele.",
+ "voltas": 35,
+ "custo_usd": 1.266649,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 103059,
+  "cache_read_input_tokens": 1460190,
+  "output_tokens": 1106,
+  "falas": 21
+ }
 }
