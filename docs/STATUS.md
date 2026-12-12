@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço do chat: fora da Stella | work/esbocos/chat-novo |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço do chat: fora da Stella",
+ "arquivos": [
+  "work/esbocos/chat-novo"
+ ],
  "ultimas": [
   {
    "t": 1797119124.7336118,
