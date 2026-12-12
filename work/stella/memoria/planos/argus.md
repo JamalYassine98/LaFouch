@@ -48,6 +48,7 @@
 - [vale] como-fazer (11/12/2026 20:1x · sessão ESBOCO, a interpretação é da sessão) “work/esbocos/stella-estudo/ESBOCO.md (a colheita) · o colhido: ramos pc/esboco/esboco-1211-134734 e pc/esboco/esboco-1211-142016”
 - [elaborada] proposta (11/12/2026 22:05 · sessão ESBOCO, no app do Claude · toca: todos) “A COLHEITA, isso mesmo, como você sabe temos exatamente 6 horas para gastar todo o credito de uso da semana, e os creditos restantes, tem como você criar MUITAS sessões, alimentar MUITO o maximo que puder a memória da Stella? Estudos que normalmente ela faria?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 312
 - [elaborada] decisão (11/12/2026 22:07 · sessão ESBOCO, no app do Claude · toca: todos) “tem como você me dar uma sessão nova para eu continuar exatamente isto? a colheita” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 313
+- [decidida] decisão (11/12/2026 22:20 · sessão ESBOCO, no app do Claude — o sim aos três pontos: olhos do PC 2→5 (mais de um por papel só no estudo) · teto da nuvem US$ 10→70/dia · a fila longa · toca: todos) “Sim” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 314
 
 ## a memória em três partes e a memória dos planos
 - [implementada] proposta (11/12/2026 12:53 · sessão ESBOCO, no app do Claude · toca: todos) “Falta então uma terceira parte: a memória dos PLANOS: e a que vocês podem usar” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 170

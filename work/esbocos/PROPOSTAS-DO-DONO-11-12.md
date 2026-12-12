@@ -1167,3 +1167,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 313 · 22:07 · (logo depois da 312)
 > tem como você me dar uma sessão nova para eu continuar exatamente isto? a colheita
+
+314 · 22:20 · Contexto: a sessão nova da colheita (nascida 22:11) perguntou de uma vez os três pontos: (1) olhos do PC de 2 para 5 ao mesmo tempo, mais de um por papel só para o estudo · (2) teto da nuvem de US$ 10 para US$ 70/dia · (3) fila longa de tarefas fechadas (< 60 min, ramo próprio, Sonnet/Haiku), na ordem colheita sem a Elia → lista de estudo → conferir → juntar na memória.
+> Sim
