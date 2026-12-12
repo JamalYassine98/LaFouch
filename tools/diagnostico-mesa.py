@@ -19,14 +19,16 @@ mask = lambda c: '****' + str(c)[-2:]
 print('agora (UTC):', time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime()))
 def pedidos(acao):   # os pedidos de uma ação, do mais velho ao mais novo
     q = {'structuredQuery': {'from': [{'collectionId': 'stellaPedidos'}], 'where': {'fieldFilter': {'field': {'fieldPath': 'acao'}, 'op': 'EQUAL', 'value': {'stringValue': acao}}}}}
-    return sorted((d['document'] for d in pede(BASE + ':runQuery', q) if 'document' in d), key=lambda d: d.get('createTime', ''))
+    return sorted((d['document'] for d in pede(BASE + ':runQuery', q) if 'document' in d), key=lambda d: d.get('createTime') or d.get('updateTime') or '')
 # as conversas com o robô (o escritório): quem pegou, o estado e a resposta — o erro do corpo da nuvem aparece aqui (o texto do dono NÃO:
 # o registro do GitHub é público)
 conv = pedidos('conversa')
 print('== pedidos conversa (%d no total; os 8 mais novos):' % len(conv))
 for d in conv[-8:]:
     f = {k: val(v) for k, v in d.get('fields', {}).items()}
-    print('  ', d['name'].split('/')[-1], 'criado', d.get('createTime'), '| para', f.get('para'), '| estado', f.get('estado'), '| resposta', str(f.get('resposta', ''))[:300])
+    try: dg = json.loads(f.get('resposta') or '{}').get('degrau')   # QUEM respondeu (dono 12/12 17:57: "ele usa ou não a memória?")
+    except (ValueError, AttributeError): dg = None
+    print('  ', d['name'].split('/')[-1], 'criado', d.get('createTime'), '| para', f.get('para'), '| estado', f.get('estado'), '| degrau', dg, '| resposta', str(f.get('resposta', ''))[:300])
 docs = pedidos('sala_entra')
 print('== pedidos sala_entra (%d no total; os 6 mais novos):' % len(docs))
 codigos = []
