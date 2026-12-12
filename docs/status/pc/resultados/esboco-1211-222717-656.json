@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:51:27",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.13,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:59:36",
+ "minutos": 7.9,
+ "resumo": "Escrevi `work/esbocos/stella-estudo/colheita/laulinet-pt-3.jsonl` com 89 situações novas, acima das 80 pedidas, e fiz o commit `1364db64f` e o push.\n\n- **O que conferi (python3):**\n  - Toda linha é JSON válido, com 15 jeitos e 10 respostas.\n  - Nenhum dígito nas respostas e nenhuma resposta acima de 25 palavras.\n  - Nenhum assunto repete os dois arquivos anteriores (`laulinet-pt` e `laulinet-pt-2`, que busquei com `git fetch`) nem outro do próprio arquivo.\n  - Jeitos e respostas não se repetem dentro de cada situação.\n- **O que não conferi:** o arquivo `chaves.txt` não existe nesta pasta, então só conferi as chaves repetidas dentro do próprio arquivo.\n- **Arquivos:** só criei esse arquivo na pasta indicada. Os rascunhos temporários foram apagados antes do commit. Não rodei provas, não mexi em `src/`, `www/`, `functions/`, `catalogo` nem `work/stella/`, não rodei `status.py` e não publiquei no Teste.\n- **O que ficou de fora:** pulei as situações que só se respondem com um fato, como preço, prazo, \"é grátis\" e \"a conversa é gravada\". Não toquei na Elia.\n- **Cobertura:** são 52 situações de cliente de teste de leitura (pessoas mais velhas, medos, histórias de vida, pedidos de companhia, língua, ambiente) e 14 do dono.\n- **Para a sessão:** o push foi para o ramo `lf-pc/esboco/esboco-1211-222717-656`, que é o ramo desta pasta. O prompt dizia `pc/esboco/esboco-1211-222717-656`, e a sessão precisa conferir se o plantão pega esse nome.",
+ "voltas": 21,
+ "custo_usd": 1.1432653000000002,
+ "tokens": {
+  "input_tokens": 32,
+  "cache_creation_input_tokens": 97584,
+  "cache_read_input_tokens": 1173753,
+  "output_tokens": 212,
+  "falas": 16
+ }
 }
