@@ -6,5 +6,10 @@
  "quem": "ESBOCO",
  "em": "2026-12-12 00:44:07",
  "modelo": "sonnet",
- "estudo": true
+ "estudo": true,
+ "nota": {
+  "nota": "certo",
+  "porque": "conferido pela ESBOCO: JSON, 15/10, sem dígito; quase nenhuma situação repetida do juntado (0 a 2)",
+  "em": "2026-12-12 01:21:59"
+ }
 }
