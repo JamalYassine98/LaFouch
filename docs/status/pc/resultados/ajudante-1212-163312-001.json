@@ -1,0 +1,19 @@
+{
+ "id": "ajudante-1212-163312-001",
+ "papel": "AJUDANTE",
+ "quem": "ESBOCO",
+ "commit": "ad8cad593e8aa42c60e5239917e7b5061f078c98",
+ "ramo": "pc/ajudante/ajudante-1212-163312-001",
+ "pedido_em": "2026-12-12 13:33:12",
+ "comeco": "2026-12-12 16:35:06",
+ "onde": "nuvem",
+ "argus": [
+  "ajudante-1212-163312-001",
+  "esboco-1212-163312-002"
+ ],
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 6.57
+}
