@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "decisão do dono: a Elia com o ofício dela, como os outros",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md",
+  "work/stella/memoria/planos/elia.md"
+ ],
  "ultimas": [
   {
    "t": 1797074948.551803,
@@ -44,17 +49,17 @@
    "r": "esboço da colheita na memória refeito pela ficha — esperando o dono"
   }
  ],
- "leu": 1797074909.6545866,
+ "leu": 1797075125.6933844,
  "bateria": {
-  "C": 437038,
+  "C": 441003,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1955334,
-  "E": 13345,
-  "N": 33.9,
+  "G": 1995929,
+  "E": 13544,
+  "N": 33.4,
   "F": 4,
-  "passos": 278,
+  "passos": 281,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +81,9 @@
    0,
    0,
    7,
-   4
+   4,
+   0
   ],
-  "em": 1797074948.6059556
+  "em": 1797075126.4636827
  }
 }
