@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:21:53",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.61,
+  "cinco_horas": 0.21,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:37:46",
+ "minutos": 15.7,
+ "resumo": "Fiz a volta 5 de \"todos\" / \"sentimento\": 112 situações novas em cada língua, e as duas listas têm as mesmas situações. Os arquivos estão commitados e o push do ramo foi feito.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-5/`)\n- `todos-sentimento-pt.jsonl`: 112 situações\n- `todos-sentimento-es.jsonl`: 112 situações\n\n14 das 112 são do cliente (`para: cliente`). Nessas, as respostas não usam \"senhor\" nem \"señor\".\n\n**Conferência** (um script Python, só validação de formato; nenhuma prova do projeto foi rodada)\n- Toda linha é JSON válido.\n- Cada situação tem 15 jeitos diferentes e 10 respostas.\n- Nenhum dígito nas respostas e nenhuma resposta passa de 25 palavras.\n- Nenhuma chave se repete dentro dos arquivos. Nenhuma coincide com as 986 do `chaves.txt`.\n- Eu comparei as chaves da volta 4 só com a lista de 52 que li na tela, não por script. Não achei repetição.\n\n**Como os jeitos foram feitos**\n- Escrevi à mão uns 8 ou 9 jeitos por situação. O montador completou até 15 com variações: nome do robô no começo ou no fim, sem pontuação, abreviado.\n- As variações são mecânicas, então parte dos 15 se parece com os jeitos escritos à mão. Se quiser mais variedade, dá para reescrever.\n- No pt, uma frase por situação mistura espanhol. No es, tirei o português que escapou.\n\n**Respostas:** evitei fatos, números, preços e prazos, e promessa de fazer o que a frase não pediu. Em saúde e emoções fortes (coração acelerado, vontade de sumir, cabeça nublada, espera de exame), só sugeri conversar com alguém de confiança ou procurar um médico.\n\n**Ficou de fora**\n- Situações que só se respondem com um fato.\n- Qualquer coisa ligada à Elia.\n- Não usei Groq.\n- Não mexi em nada fora da pasta da volta 5.\n\nNão precisa de nada da sessão nem do dono. Para ficar de olho: o push foi do ramo `lf-pc/esboco/esboco-1211-232026-748`, e não de `pc/esboco/esboco-1211-232026-748`, que é o que o plantão envia. O plantão pode precisar espelhar o commit.",
+ "voltas": 31,
+ "custo_usd": 2.2663941,
+ "tokens": {
+  "input_tokens": 56,
+  "cache_creation_input_tokens": 165233,
+  "cache_read_input_tokens": 2850201,
+  "output_tokens": 1128,
+  "falas": 28
+ }
 }
