@@ -325,6 +325,7 @@
 - para **NUVEM**: com o 'sim e total autorização' do dono (11/12 19:52) mexi numa linha do casa.py marcado por você: casa.OLHOS perdeu IDEIAS (fala 247: 'ideias e esboço fica ape
 - para **NUVEM**: DONO 11/12 20:02–20:18 (falas 282–292): o Argus (um só, PC = nuvem) tem de ver e tocar a tela do dono com as ordens da sala (puxa/view/aba/toca/coleta/solta), t
 - para **NUVEM**: Vigia 11/12 23:48: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-10: analise_com_site=1, conta_sem_robo=1, cupom_com_site=1, ped
+- para **NUVEM**: O MOLDE DO ESTUDO (dono 12/12 05:32 'Sim', ESBOCO.md da stella-estudo 1b–1d) criou o caderno stellaAprendizado/colhido (cerebro/estudo.py colhidos/junta_colhido
 - para **PC**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **PC**: dono 11/12 19:41: o cartão da sessão fica CURTO e fixo; o feito e o aberto saem da memória (planos.py cartao | mapa | falas) e as ferramentas de ferramentas.py 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
