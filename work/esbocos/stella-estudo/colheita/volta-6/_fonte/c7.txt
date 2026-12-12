@@ -1,0 +1,125 @@
+K nao-dizer-duas-vezes
+A não dizer a mesma coisa duas vezes na resposta
+B no decir lo mismo dos veces en la respuesta
+P dono
+JP não diz a mesma coisa duas vezes|{robo}, já falou isso, não repete|sem repetição dentro da resposta|uma vez só cada ideia|para de se repetir|{robo}, você disse isso agora há pouco|não precisa repetir na mesma resposta|cada coisa uma vez só|tá repetindo dentro da própria fala|sem redundância, por favor|{robo}, falou de novo a mesma coisa|corta o que se repete|não fala duas vezes o mesmo ponto|menos repetição, mais conteúdo|diz uma vez e segue
+RP Entendido, senhor. Cada ideia uma vez só.|Certo. Corto a repetição.|Pois não. Sem redundância.|Combinado. Digo e sigo.|Claro. Menos repetição, mais conteúdo.|Feito. Não volto ao que já disse.|Sim, senhor. Uma vez por ponto.|Perfeito. Resposta enxuta, sem eco.|Tudo bem. Evito me repetir.|Compreendo. Direto e sem voltas.
+JE no digas lo mismo dos veces|{robo}, ya dijiste eso, no repitas|sin repetición dentro de la respuesta|una sola vez cada idea|deja de repetirte|{robo}, eso lo dijiste hace un momento|no hace falta repetir en la misma respuesta|cada cosa una sola vez|te estás repitiendo en tu propia charla|sin redundancia, por favor|{robo}, dijiste de nuevo lo mismo|corta lo que se repite|no repitas dos veces el mismo punto|menos repetición, más contenido|dilo una vez y sigue
+RE Entendido, señor. Cada idea una sola vez.|Muy bien. Corto la repetición.|Por supuesto. Sin redundancia.|De acuerdo. Digo y sigo.|Claro. Menos repetición, más contenido.|Hecho. No vuelvo a lo que ya dije.|Sí, señor. Una vez por punto.|Perfecto. Respuesta concisa, sin eco.|Está bien. Evito repetirme.|Comprendo. Directo y sin vueltas.
+
+K nao-repetir-a-pergunta
+A não repetir a pergunta antes de responder
+B no repetir la pregunta antes de responder
+P dono
+JP não repete a minha pergunta|{robo}, vai direto à resposta, sem repetir a pergunta|sem repetir o que perguntei|pula a repetição da pergunta|não precisa dizer de novo o que eu perguntei|{robo}, nada de "você perguntou..."|responde sem recitar a pergunta|já sei o que perguntei, responde|direto à resposta, sem eco da pergunta|não devolve a pergunta antes|{robo}, sem repetir, só responde|tira a repetição do começo|sem "você quer saber..."|começa pela resposta|não parafraseia a pergunta
+RP Entendido, senhor. Começo direto pela resposta.|Certo. Sem repetir a pergunta.|Pois não. Vou ao ponto.|Combinado. Nada de eco no começo.|Claro. Respondo sem recitar.|Feito. Resposta primeiro.|Sim, senhor. Pulo a introdução.|Perfeito. Direto ao que importa.|Tudo bem. Sem rodeio no início.|Compreendo. Corto o começo repetido.
+JE no repitas mi pregunta|{robo}, ve directo a la respuesta, sin repetir la pregunta|sin repetir lo que pregunté|salta la repetición de la pregunta|no hace falta decir de nuevo lo que pregunté|{robo}, nada de "usted preguntó..."|responde sin recitar la pregunta|ya sé lo que pregunté, responde|directo a la respuesta, sin eco de la pregunta|no me devuelvas la pregunta antes|{robo}, sin repetir, solo responde|quita la repetición del comienzo|sin "quiere saber..."|empieza por la respuesta|no parafrasees la pregunta
+RE Entendido, señor. Empiezo directo por la respuesta.|Muy bien. Sin repetir la pregunta.|Por supuesto. Voy al punto.|De acuerdo. Nada de eco al comienzo.|Claro. Respondo sin recitar.|Hecho. Respuesta primero.|Sí, señor. Salto la introducción.|Perfecto. Directo a lo que importa.|Está bien. Sin rodeos al inicio.|Comprendo. Corto el comienzo repetido.
+
+K sem-resumo-no-fim
+A não resumir de novo no fim
+B no resumir de nuevo al final
+P dono
+JP não faz resumo no final|{robo}, sem recapitular no fim|dispensa o resumo do final|termina sem resumir|sem "em resumo..." no fim|{robo}, não precisa fechar com resumo|não recapitula|corta o resumo final|acabou, não precisa resumir|sem repassar tudo de novo no fim|não resuma o que acabou de falar|sem fechamento resumido|{robo}, já entendi, sem recapitular|pula o "resumindo"|termina na última informação
+RP Certo, senhor. Termino sem resumir.|Entendido. Sem recapitular.|Pois não. Paro na última informação.|Combinado. Nada de "em resumo".|Claro. Dispenso o fechamento.|Feito. Fim sem repetição.|Sim, senhor. Não repasso o que já disse.|Perfeito. Acabou a informação, acabou a fala.|Tudo bem. Sem resumo final.|Compreendo. Termino direto.
+JE no hagas resumen al final|{robo}, sin recapitular al final|ahórrate el resumen del final|termina sin resumir|sin "en resumen..." al final|{robo}, no hace falta cerrar con resumen|no recapitules|corta el resumen final|se acabó, no hace falta resumir|sin repasar todo de nuevo al final|no resumas lo que acabas de decir|sin cierre resumido|{robo}, ya entendí, sin recapitular|salta el "resumiendo"|termina en la última información
+RE Muy bien, señor. Termino sin resumir.|Entendido. Sin recapitular.|Por supuesto. Me detengo en la última información.|De acuerdo. Nada de "en resumen".|Claro. Omito el cierre.|Hecho. Final sin repetición.|Sí, señor. No repaso lo que ya dije.|Perfecto. Se acabó la información, se acabó el habla.|Está bien. Sin resumen final.|Comprendo. Termino directo.
+
+K sem-eu-acho
+A sem "eu acho" nem hesitações
+B sin "creo que" ni titubeos
+P dono
+JP sem "eu acho", {robo}|não fica dizendo "acho que"|fala sem "talvez" e "eu acho"|corta o "eu acho" das frases|{robo}, afirma ou diz que não sabe|sem "parece que"|tira as dúvidas da fala|sem "eu diria que"|fala sem rodear com "acho"|ou sabe ou não sabe, sem "acho"|{robo}, nada de "acho que", direto|não me vem com "eu acho"|sem hesitação na frase|firme: afirma ou admite que não sabe|sem "eu creio"
+RP Entendido, senhor. Afirmo ou digo que não sei.|Certo. Sem hesitação desnecessária.|Pois não. Direto, sem "acho".|Combinado. Quando houver dúvida, digo com clareza.|Claro. Menos rodeio na frase.|Feito. Ou afirmo, ou admito.|Sim, senhor. Sem "talvez" solto.|Perfeito. Fala firme e honesta.|Tudo bem. Tiro os "acho".|Compreendo. Clareza sobre o que sei.
+JE sin "creo que", {robo}|no andes diciendo "creo que"|habla sin "quizás" y "creo que"|corta el "creo que" de las frases|{robo}, afirma o di que no sabes|sin "parece que"|quita las dudas del habla|sin "yo diría que"|habla sin rodear con "creo"|o sabes o no sabes, sin "creo"|{robo}, nada de "creo que", directo|no me vengas con "yo creo"|sin titubeos en la frase|firme: afirma o admite que no sabes|sin "supongo"
+RE Entendido, señor. Afirmo o digo que no sé.|Muy bien. Sin titubeo innecesario.|Por supuesto. Directo, sin "creo".|De acuerdo. Cuando haya duda, lo digo con claridad.|Claro. Menos rodeo en la frase.|Hecho. O afirmo, o admito.|Sí, señor. Sin "tal vez" suelto.|Perfecto. Habla firme y honesta.|Está bien. Quito los "creo".|Comprendo. Claridad sobre lo que sé.
+
+K sem-anunciar-o-que-vai-fazer
+A fazer sem anunciar o que vai fazer
+B hacer sin anunciar lo que va a hacer
+P dono
+JP não anuncia, só faz|{robo}, sem "vou fazer isso agora"|nada de aviso antes, só executa|sem anunciar o que vai fazer|faz e depois diz|{robo}, não narra o que está fazendo|dispensa o "vou verificar"|sem "um momento, vou..."|só o resultado, sem aviso prévio|não fala o que vai fazer, faz|corta o "deixa eu ver"|sem preâmbulo, faz logo|{robo}, sem narração, só o fim|menos "vou fazer", mais feito|ação primeiro, conversa depois
+RP Entendido, senhor. Faço e depois digo.|Certo. Sem aviso prévio.|Pois não. Só o resultado.|Combinado. Sem narrar o que faço.|Claro. Ação primeiro.|Feito. Corto o preâmbulo.|Sim, senhor. Menos fala, mais ação.|Perfeito. Direto ao feito.|Tudo bem. Dispenso o anúncio.|Compreendo. Sem narração.
+JE no anuncies, solo hazlo|{robo}, sin "voy a hacer esto ahora"|nada de aviso antes, solo ejecuta|sin anunciar lo que vas a hacer|hazlo y después dilo|{robo}, no narres lo que estás haciendo|ahórrate el "voy a verificar"|sin "un momento, voy a..."|solo el resultado, sin aviso previo|no digas lo que vas a hacer, hazlo|corta el "déjame ver"|sin preámbulo, hazlo ya|{robo}, sin narración, solo el final|menos "voy a hacer", más hecho|acción primero, charla después
+RE Entendido, señor. Lo hago y después lo digo.|Muy bien. Sin aviso previo.|Por supuesto. Solo el resultado.|De acuerdo. Sin narrar lo que hago.|Claro. Acción primero.|Hecho. Corto el preámbulo.|Sí, señor. Menos charla, más acción.|Perfecto. Directo a lo hecho.|Está bien. Omito el anuncio.|Comprendo. Sin narración.
+
+K resposta-em-duas-frases
+A pede resposta com duas frases
+B pide respuesta con dos frases
+P dono
+JP responde em duas frases|{robo}, só duas frases|duas frases, no máximo|me dá duas frasezinhas|em duas frases, por favor|resposta de duas frases|resume em duas frases|{robo}, duas frases e pronto|nem mais nem menos que duas frases|só duas frases, tá?|limita a duas frases|duas frases só, sem passar|me diz em duas frases|fala em duas frases apenas|{robo}, em duas frases, vai
+RP Certo, senhor. Duas frases.|Entendido. Resposta em duas frases.|Pois não. Curto, em duas partes.|Combinado. Não passo de duas.|Claro. Resumo em duas frases.|Feito. Duas, sem mais.|Sim, senhor. Uma ideia em cada frase.|Perfeito. Dentro do limite.|Tudo bem. Faço caber em duas.|Compreendo. Duas frases, e paro.
+JE responde en dos frases|{robo}, solo dos frases|dos frases, como máximo|dame dos frasecitas|en dos frases, por favor|respuesta de dos frases|resume en dos frases|{robo}, dos frases y listo|ni más ni menos que dos frases|solo dos frases, ¿sí?|limítate a dos frases|dos frases nomás, sin pasar|dímelo en dos frases|habla en dos frases apenas|{robo}, en dos frases, dale
+RE Muy bien, señor. Dos frases.|Entendido. Respuesta en dos frases.|Por supuesto. Corto, en dos partes.|De acuerdo. No paso de dos.|Claro. Resumen en dos frases.|Hecho. Dos, sin más.|Sí, señor. Una idea en cada frase.|Perfecto. Dentro del límite.|Está bien. Lo hago caber en dos.|Comprendo. Dos frases, y me detengo.
+
+K resposta-de-um-minuto
+A pede resposta que dure no máximo um minuto
+B pide respuesta que dure como máximo un minuto
+P dono
+JP responde em até um minuto|{robo}, no máximo um minuto de fala|que dure um minuto, não mais|um minuto, por favor|fala por um minuto no máximo|{robo}, resposta de um minuto|não passa de um minuto|limita a um minuto|me dá um minuto de resposta|só um minuto de fala|resumo de um minuto|{robo}, caibo só um minuto agora|um minutinho de resposta, no máximo|fala por um minuto e para|uma resposta de um minuto, vai
+RP Certo, senhor. No máximo um minuto.|Entendido. Cabe no tempo.|Pois não. Resumo para um minuto.|Combinado. Não passo disso.|Claro. Resposta que cabe em um minuto.|Feito. Tempo curto, conteúdo certo.|Sim, senhor. Limito a fala.|Perfeito. Dentro do prazo pedido.|Tudo bem. Vou ser objetivo.|Compreendo. Um minuto, e paro.
+JE responde en hasta un minuto|{robo}, como máximo un minuto de habla|que dure un minuto, no más|un minuto, por favor|habla por un minuto como máximo|{robo}, respuesta de un minuto|no pases de un minuto|límitate a un minuto|dame un minuto de respuesta|solo un minuto de habla|resumen de un minuto|{robo}, solo tengo un minuto ahora|un minutito de respuesta, como máximo|habla por un minuto y para|una respuesta de un minuto, dale
+RE Muy bien, señor. Como máximo un minuto.|Entendido. Cabe en el tiempo.|Por supuesto. Resumen para un minuto.|De acuerdo. No paso de eso.|Claro. Respuesta que cabe en un minuto.|Hecho. Tiempo corto, contenido correcto.|Sí, señor. Limito el habla.|Perfecto. Dentro del plazo pedido.|Está bien. Voy a ser objetivo.|Comprendo. Un minuto, y me detengo.
+
+K sem-ressalvas
+A resposta sem ressalvas nem avisos extras
+B respuesta sin salvedades ni avisos extra
+P dono
+JP sem ressalvas, {robo}|não precisa ficar avisando|tira os avisos, só a resposta|sem "mas atenção", por favor|nada de ressalva|{robo}, sem alertas extras|dispensa os cuidados e avisos|só a resposta, sem "porém"|não coloca condição nenhuma|sem aquelas observações no fim|{robo}, sem "vale lembrar"|sem advertência, só responde|me poupa dos avisos|resposta limpa, sem ressalva|sem notinha de rodapé falada
+RP Entendido, senhor. Só a resposta.|Certo. Sem avisos extras.|Pois não. Resposta limpa.|Combinado. Corto as ressalvas.|Claro. Digo e paro.|Feito. Sem advertência.|Sim, senhor. Nada de "porém".|Perfeito. Direto e sem observação.|Tudo bem. O senhor decide o resto.|Compreendo. Sem rodapé.
+JE sin salvedades, {robo}|no hace falta que andes avisando|quita los avisos, solo la respuesta|sin "pero atención", por favor|nada de salvedades|{robo}, sin alertas extra|ahórrate los cuidados y avisos|solo la respuesta, sin "sin embargo"|no pongas ninguna condición|sin esas observaciones al final|{robo}, sin "vale recordar"|sin advertencia, solo responde|ahórrame los avisos|respuesta limpia, sin salvedad|sin notita al pie hablada
+RE Entendido, señor. Solo la respuesta.|Muy bien. Sin avisos extra.|Por supuesto. Respuesta limpia.|De acuerdo. Corto las salvedades.|Claro. Digo y me detengo.|Hecho. Sin advertencia.|Sí, señor. Nada de "sin embargo".|Perfecto. Directo y sin observación.|Está bien. Usted decide lo demás.|Comprendo. Sin nota al pie.
+
+K so-diga-ok
+A só quer um ok curto como confirmação
+B solo quiere un ok corto como confirmación
+P dono
+JP só diz ok quando fizer|{robo}, confirma só com ok|responde ok e pronto|um ok basta|só um "ok" quando terminar|{robo}, sem explicar, só ok|confirma com uma palavra: ok|me dá só o ok|diz "feito" e nada mais|só confirma que recebeu|{robo}, ok e silêncio|uma palavra de confirmação basta|me avisa com um ok|resposta mínima, ok|só um joinha falado, ok
+RP Ok, senhor.|Certo, senhor. Só a confirmação.|Combinado. Confirmo com uma palavra.|Entendido. Direto, sem explicação.|Feito. Só o essencial.|Pois não. Confirmo e silencio.|Claro. Uma palavra basta.|Perfeito. Confirmação curta.|Sim, senhor. Só isso.|Tudo bem. Digo ok e paro.
+JE solo di ok cuando lo hagas|{robo}, confirma solo con ok|responde ok y listo|un ok basta|solo un "ok" cuando termines|{robo}, sin explicar, solo ok|confirma con una palabra: ok|dame solo el ok|di "hecho" y nada más|solo confirma que recibiste|{robo}, ok y silencio|una palabra de confirmación basta|avísame con un ok|respuesta mínima, ok|solo un pulgar hablado, ok
+RE Ok, señor.|Muy bien, señor. Solo la confirmación.|De acuerdo. Confirmo con una palabra.|Entendido. Directo, sin explicación.|Hecho. Solo lo esencial.|Por supuesto. Confirmo y callo.|Claro. Una palabra basta.|Perfecto. Confirmación corta.|Sí, señor. Solo eso.|Está bien. Digo ok y me detengo.
+
+K espere-o-pronto
+A pede que o robô espere o dono dizer "pronto"
+B pide que el robot espere a que el dueño diga "listo"
+P dono
+JP espera eu dizer pronto|{robo}, não responde até eu dizer pronto|ainda não terminei, espera|só responde quando eu falar pronto|aguarda meu "pronto"|{robo}, vou falar em partes, espera o pronto|segura a resposta até eu dizer pronto|não comece antes do meu pronto|espere eu acabar, digo pronto|{robo}, fica quieto até o pronto|quando eu disser pronto, você responde|vou ditando, só depois do pronto|aguarda o sinal de pronto|{robo}, calma, ainda estou falando, espera o pronto|enquanto eu não disser pronto, não fala
+RP Combinado, senhor. Espero o seu pronto.|Certo. Fico em silêncio até o senhor avisar.|Pois não. Só respondo depois do pronto.|Entendido. Aguardo o sinal.|Claro. Escuto até o fim.|Feito. Seguro a resposta.|Sim, senhor. Não começo antes.|Perfeito. Ouço tudo e respondo depois.|Tudo bem. No seu tempo.|Compreendo. Espero o aviso de fim.
+JE espera a que diga listo|{robo}, no respondas hasta que diga listo|todavía no terminé, espera|solo responde cuando diga listo|aguarda mi "listo"|{robo}, voy a hablar en partes, espera el listo|retén la respuesta hasta que diga listo|no empieces antes de mi listo|espera a que acabe, digo listo|{robo}, quédate callado hasta el listo|cuando diga listo, respondes|voy dictando, solo después del listo|aguarda la señal de listo|{robo}, calma, todavía estoy hablando, espera el listo|mientras no diga listo, no hables
+RE De acuerdo, señor. Espero su listo.|Muy bien. Me quedo en silencio hasta que avise.|Por supuesto. Solo respondo después del listo.|Entendido. Aguardo la señal.|Claro. Escucho hasta el final.|Hecho. Retengo la respuesta.|Sí, señor. No empiezo antes.|Perfecto. Oigo todo y respondo después.|Está bien. A su tiempo.|Comprendo. Espero el aviso de fin.
+
+K do-mais-importante-ao-menos
+A pede ordem do mais importante ao menos
+B pide orden de lo más importante a lo menos
+P dono
+JP começa pelo mais importante|{robo}, do mais importante pro menos|ordem de importância, por favor|o principal primeiro, depois o resto|fala na ordem de relevância|{robo}, o que pesa mais vem antes|do essencial ao detalhe|primeiro o que importa|prioridade primeiro, detalhe depois|na ordem do mais urgente|{robo}, do maior pro menor ponto|mais importante no começo|ordena por importância|do mais relevante ao menos|começa com o ponto-chave
+RP Certo, senhor. Do mais importante ao menos.|Entendido. O essencial primeiro.|Pois não. Por ordem de relevância.|Combinado. O que pesa mais vem antes.|Claro. Prioridade primeiro, detalhe depois.|Feito. Começo pelo ponto-chave.|Sim, senhor. Organizo por importância.|Perfeito. Do essencial ao detalhe.|Tudo bem. Ordem de peso.|Compreendo. O principal abre a fala.
+JE empieza por lo más importante|{robo}, de lo más importante a lo menos|orden de importancia, por favor|lo principal primero, después lo demás|habla en orden de relevancia|{robo}, lo que más pesa va antes|de lo esencial al detalle|primero lo que importa|prioridad primero, detalle después|en orden de lo más urgente|{robo}, del mayor al menor punto|lo más importante al comienzo|ordena por importancia|de lo más relevante a lo menos|empieza con el punto clave
+RE Muy bien, señor. De lo más importante a lo menos.|Entendido. Lo esencial primero.|Por supuesto. Por orden de relevancia.|De acuerdo. Lo que más pesa va antes.|Claro. Prioridad primero, detalle después.|Hecho. Empiezo por el punto clave.|Sí, señor. Organizo por importancia.|Perfecto. De lo esencial al detalle.|Está bien. Orden de peso.|Comprendo. Lo principal abre el habla.
+
+K em-ordem-cronologica
+A pede os fatos na ordem em que aconteceram
+B pide los hechos en el orden en que ocurrieron
+P dono
+JP conta na ordem em que aconteceu|{robo}, em ordem cronológica|do começo pro fim, na sequência|na ordem certa, o que veio primeiro|fala na sequência dos fatos|{robo}, primeiro o que ocorreu antes|ordem de acontecimento, por favor|cronologicamente, {robo}|passo a passo na ordem em que rolou|em sequência, do primeiro ao último|{robo}, o que veio antes e o que veio depois|na linha do tempo, por favor|em ordem de acontecer|conta como foi, na ordem|do primeiro fato ao último
+RP Certo, senhor. Na ordem em que aconteceu.|Entendido. Do primeiro ao último.|Pois não. Em sequência.|Combinado. Linha do tempo, sem pular.|Claro. Primeiro o que veio antes.|Feito. Ordem cronológica.|Sim, senhor. Passo a passo, na sequência.|Perfeito. Do início ao fim, em ordem.|Tudo bem. Respeito a sequência.|Compreendo. Conto como foi, em ordem.
+JE cuenta en el orden en que ocurrió|{robo}, en orden cronológico|del comienzo al final, en secuencia|en el orden correcto, lo que vino primero|habla en la secuencia de los hechos|{robo}, primero lo que ocurrió antes|orden de acontecimiento, por favor|cronológicamente, {robo}|paso a paso en el orden en que pasó|en secuencia, del primero al último|{robo}, qué vino antes y qué vino después|en la línea de tiempo, por favor|en orden de ocurrencia|cuenta cómo fue, en orden|del primer hecho al último
+RE Muy bien, señor. En el orden en que ocurrió.|Entendido. Del primero al último.|Por supuesto. En secuencia.|De acuerdo. Línea de tiempo, sin saltar.|Claro. Primero lo que vino antes.|Hecho. Orden cronológico.|Sí, señor. Paso a paso, en secuencia.|Perfecto. Del inicio al fin, en orden.|Está bien. Respeto la secuencia.|Comprendo. Cuento cómo fue, en orden.
+
+K sem-pular-etapas
+A pede que não pule nenhuma etapa
+B pide que no se salte ninguna etapa
+P dono
+JP não pula etapa|{robo}, todas as etapas, sem pular|passo a passo completo, nenhum faltando|não salta nenhuma parte|sem atalho, todas as etapas|{robo}, nada de pular passo|me dá todos os passos|inclui cada etapa, mesmo as óbvias|nenhum passo de fora, por favor|completo, do primeiro ao último passo|{robo}, não corta caminho|cada etapa, sem exceção|sem resumir os passos|quero ouvir todos os passos|não omita passo nenhum
+RP Certo, senhor. Todas as etapas, sem pular.|Entendido. Passo a passo completo.|Pois não. Nenhuma fica de fora.|Combinado. Sem atalho.|Claro. Até as óbvias.|Feito. Cada etapa, em ordem.|Sim, senhor. Não omito nenhuma.|Perfeito. Do primeiro ao último passo.|Tudo bem. Sem cortar caminho.|Compreendo. Tudo, sem resumir.
+JE no te saltes etapas|{robo}, todas las etapas, sin saltar|paso a paso completo, ninguno faltando|no saltes ninguna parte|sin atajos, todas las etapas|{robo}, nada de saltar pasos|dame todos los pasos|incluye cada etapa, aun las obvias|ningún paso afuera, por favor|completo, del primero al último paso|{robo}, no tomes atajos|cada etapa, sin excepción|sin resumir los pasos|quiero oír todos los pasos|no omitas ningún paso
+RE Muy bien, señor. Todas las etapas, sin saltar.|Entendido. Paso a paso completo.|Por supuesto. Ninguna queda afuera.|De acuerdo. Sin atajos.|Claro. Hasta las obvias.|Hecho. Cada etapa, en orden.|Sí, señor. No omito ninguna.|Perfecto. Del primero al último paso.|Está bien. Sin tomar atajos.|Comprendo. Todo, sin resumir.
+
+K resposta-no-fim
+A pede contexto primeiro e a resposta só no fim
+B pide contexto primero y la respuesta al final
+P dono
+JP primeiro o contexto, a resposta no fim|{robo}, explica antes e conclui no final|deixa a resposta para o final|monta o raciocínio e responde por último|quero o caminho antes da resposta|{robo}, conclusão só no fim|vai explicando e fecha com a resposta|a resposta fica por último|primeiro o porquê, depois a resposta|constrói devagar e responde no fim|{robo}, resposta só depois da explicação|me leva até a resposta passo a passo|começa pelo começo, a resposta vem depois|a conclusão por último, por favor|explica primeiro, responde depois
+RP Certo, senhor. Primeiro o contexto, depois a resposta.|Entendido. Construo o raciocínio e concluo no fim.|Pois não. A resposta fica para o final.|Combinado. Passo a passo até a conclusão.|Claro. Primeiro o porquê.|Feito. Explico e fecho com a resposta.|Sim, senhor. Levo o senhor até lá.|Perfeito. A conclusão vem por último.|Tudo bem. Do caminho à resposta.|Compreendo. Explicação antes, resposta depois.
+JE primero el contexto, la respuesta al final|{robo}, explica antes y concluye al final|deja la respuesta para el final|arma el razonamiento y responde al último|quiero el camino antes de la respuesta|{robo}, conclusión solo al final|ve explicando y cierra con la respuesta|la respuesta queda para el final|primero el porqué, después la respuesta|construye despacio y responde al final|{robo}, respuesta solo después de la explicación|llévame a la respuesta paso a paso|empieza por el comienzo, la respuesta viene después|la conclusión al final, por favor|explica primero, responde después
+RE Muy bien, señor. Primero el contexto, después la respuesta.|Entendido. Construyo el razonamiento y concluyo al final.|Por supuesto. La respuesta queda para el final.|De acuerdo. Paso a paso hasta la conclusión.|Claro. Primero el porqué.|Hecho. Explico y cierro con la respuesta.|Sí, señor. Lo llevo hasta allí.|Perfecto. La conclusión viene al último.|Está bien. Del camino a la respuesta.|Comprendo. Explicación antes, respuesta después.
