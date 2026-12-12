@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "análise do Argus (estrutura, o que falta, o que melhorar)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797073371.4748027,
@@ -44,17 +46,17 @@
    "r": "esboço da junção — esperando o dono"
   }
  ],
- "leu": 1797074116.84444,
+ "leu": 1797074231.0987408,
  "bateria": {
-  "C": 388070,
+  "C": 408671,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1282901,
-  "E": 10897,
-  "N": 41.6,
+  "G": 1634729,
+  "E": 11927,
+  "N": 38.0,
   "F": 4,
-  "passos": 222,
+  "passos": 253,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,6 +78,6 @@
    0,
    0
   ],
-  "em": 1797073371.5228386
+  "em": 1797074231.588884
  }
 }
