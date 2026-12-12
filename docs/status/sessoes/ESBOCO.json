@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "decisão 1 do dono (para quem) no esboço",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797071155.6063025,
@@ -44,17 +48,17 @@
    "r": "mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app"
   }
  ],
- "leu": 1797071129.6654522,
+ "leu": 1797071562.643816,
  "bateria": {
-  "C": 307123,
+  "C": 310046,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 411654,
-  "N": 66.1,
-  "passos": 125,
+  "G": 432611,
+  "N": 64.7,
+  "passos": 128,
   "renascer": false,
   "motivo": null,
-  "em": 1797071155.6383514
+  "em": 1797071563.380816
  }
 }
