@@ -374,6 +374,29 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
   plano e o Argus esperando num laço (12 min); teste 3 = os dois olhos chamados e respondidos ali (24 s, certo).
 - PEÇA SOLTA (dono 12/12 13:11): o PC usa o mesmo código (um pedido por vez = um Argus com um olho) e é provado quando ele voltar.
 
+**A CONFERÊNCIA DO ARGUS + A ESCADA ÚNICA DOS OLHOS — esboço, esperando o dono (12/12 13:40–13:55; dono: "a escada existe para isso",
+"tem uma ferramenta de conferência do Argus", "o mesmo sistema de conferências pode pegar os diagnósticos")**
+- O QUE O TESTE 4 MOSTROU: a escada mandou "leia o mapa e diga quantas telas" ao Haiku, que disse 26 (são 59), e o Argus repassou sem
+  conferir. São duas falhas de CONFERÊNCIA: a escolha errada da escada só aparece quando alguém confere.
+- A RAIZ (lido por inteiro: cerebro/escada.py): hoje há DUAS ESCADAS. A da conversa (rota/chance) é a inteligente: o palpite pelo peso,
+  corrigido por cada conferência (stellaAprendizado/roteador; o tipo em que o Haiku erra passa a começar no Sonnet sozinho). A dos olhos
+  (modelo_sessao) é uma lista de palavras ("conte", "leia" → Haiku) que não aprende. Duas para a mesma coisa = o duplicado.
+- A PROPOSTA (melhorar o que existe; nada novo ao lado):
+  1. UMA ESCADA: o motor de cada olho (e do Argus) sai da MESMA rota/chance da conversa, com o tipo = o olho + o peso do trabalho; a lista
+     de palavras vira só o palpite inicial (o CHANCE que já existe). Sai o modelo_sessao como decisão.
+  2. A CONFERÊNCIA OBRIGATÓRIA, POR CÓDIGO (não pelo modelo, que pode pular — pulou no teste 4): cada parte que um olho devolve passa pela
+     ferramenta da parte, no trabalho.py (o Argus não tem como esquecer):
+     a) mexeu no app/site → a porta do Argus (setor_app/porta.py rapida --telas …; o site: setor_site/porta.py);
+     b) resposta/fato → a conferência da fonte (cerebro/confere.py), MELHORADA: o número afirmado tem de estar na fonte ou ser confirmado
+        pelo degrau de cima (o _confere_degrau que a escada já tem); hoje ela deixa os números livres e o "26" passaria;
+     c) publicou no Teste → o GRAVADOR DE BORDO (aprovado 06/12 00:32; o leitor tools/relatorios.py pacote e a ordem 'diagnostico' da mesa):
+        apareceu erro ou travada que não havia antes da mudança = não passou.
+  3. NÃO PASSOU → a escada sobe um degrau e a MESMA parte volta ao olho no motor maior; e anota no caderno (o _anota_subida que já existe):
+     é assim que a escada aprende a pesar os olhos, como já aprende a conversa.
+- Fundamento: as falas do dono acima + 11/12 21:07 ("o todo é conferido pelas conferências do próprio Argus") + 10/12 20:56 (a máquina que
+  escolhe o motor "é uma melhoria da máquina que já temos") + regra 12 (raiz, um lugar só, apaga o que substitui).
+- Pendente à parte: o gravador ainda não está inteiro (STATUS: "gravador-de-bordo — IMPLEMENTAR"); o (c) usa o que existir dele.
+
 **B14 · A RAIZ DO "FORA AGORA" (estudo 12/12 10:06–10:20, dono: "Concordo, continue") — esboço, esperando o dono**
 - O QUE ACONTECE (medido 12/12 no celular do dono + o diagnóstico da mesa, que agora lê as conversas): o escritório da nuvem acorda em
   ~80 s (pedido 12:36:48 → de pé 12:38 · 12:50:58 → 12:52 · 13:00:42 → 13:02); acordado, responde em segundos. As três respostas
