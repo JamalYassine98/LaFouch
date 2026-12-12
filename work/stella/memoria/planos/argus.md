@@ -242,3 +242,6 @@
 - [elaborada] decisão (12/12/2026 · sessão ESBOCO (fênix) — os robôs guardam na hora nos planos e leem o cartão do assunto antes de responder (esboço em sessoes-potenciadas/ESBOCO.md, OS ROBÔS GUARDAM NA HORA) · toca: todos) “Sim, é uma boa idéia” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 332
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — o robô anota sozinho nos planos, sem perguntar (palavras exatas, como ideia; decisão só quando o dono disser; esquece isso tira) · toca: todos) “Boa pergunta, qual recomenda? / Sim” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 333
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — o dono libera a ESBOCO para a regra nova do firestore.rules só para a coleção dos planos (os robôs guardam na hora) · toca: todos) “Sim” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 334
+
+## testar para aprender a função
+- [vale] princípio (12/12/2026 09:44 · sessão ESBOCO) “Vou além: você pode testar o que precisar, assim você ja vai aprendendo como a função funciona, isso é excelente para você saber exatamente o que precisa para organizar” · fonte: dono
