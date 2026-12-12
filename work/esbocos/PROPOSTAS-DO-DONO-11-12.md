@@ -1170,3 +1170,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 314 · 22:20 · Contexto: a sessão nova da colheita (nascida 22:11) perguntou de uma vez os três pontos: (1) olhos do PC de 2 para 5 ao mesmo tempo, mais de um por papel só para o estudo · (2) teto da nuvem de US$ 10 para US$ 70/dia · (3) fila longa de tarefas fechadas (< 60 min, ramo próprio, Sonnet/Haiku), na ordem colheita sem a Elia → lista de estudo → conferir → juntar na memória.
 > Sim
+
+315 · 12/12 05:32 · Contexto: a sessão fechou A COLHEITA (99 pedidos; 10.909 situações conferidas, juntadas em colheita/juntado, "colhido, não julgado") e disse: nada entrou na memória da Stella, porque a lição com resposta já responde em uso; falta o molde do estudo (1b–1d do ESBOCO.md da stella-estudo), que espera o dono; "O próximo passo é você aprovar o molde. Com ele, junto o colhido à memória da Stella numa tarefa só."
+> Sim
