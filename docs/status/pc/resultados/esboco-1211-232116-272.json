@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 02:58:21",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 03:00:52",
+ "minutos": 2.4,
+ "resumo": "Terminei os 30 itens (linhas 61 a 90) e gravei o estudo. O commit foi para o ramo `pc/esboco/esboco-1211-232116-272`, sem push forçado.\n\n**Vereditos:**\n- **fonte:** 17\n- **conversa:** 8\n- **invencao:** 5\n- **nao-sei:** 0\n\nO arquivo é `work/esbocos/stella-estudo/colheita/estudo/argus-3.jsonl`, com uma linha por item. Não rodei provas nem testes e não toquei em nada fora dessa pasta.\n\n**O que descobri:**\n- **Falso alarme por paráfrase.** A função `sem_fonte` (`work/stella/robos/argus/motor/pede_stella.py:143-163`) só compara palavras. Uma paráfrase em 3ª pessoa (\"O dono pediu…\") cai abaixo de 60% e vira \"estranho\", mesmo sendo fiel à mensagem do dono. Isso explica a maior parte dos itens \"fonte\" e \"conversa\".\n- **Fonte que a conferência não conhece.** Os itens que citam `memoria` ou `onde_estou` como fonte são falsos alarmes: essas fontes não estão entre as aceitas (`pede_stella.py:209`). O texto de \"Estou no PC… versão… de pé desde…\" é exatamente o de `quem_sou()` (`work/stella/central/vigia.py:255-273`), ou seja, era verdadeiro.\n- **Invenção de verdade (5 itens).** São estados do próprio Argus ou de conferências passadas: \"ainda não cheguei à aba Ajustes\", \"ainda não conferi a tela\", \"a conferência anterior não rodou\", \"o aprovado não é o da tela\" e \"ir à aba Ajustes por ordem do dono\". Nenhum tinha lastro. Em cada um, a lição manda consultar o andamento vivo ou dizer \"não sei\".\n- **Limites que ficaram marcados:**\n  - **Inglês:** a ficha só cobre português e espanhol, então o cumprimento em inglês (`argus-2149137`) não tem regra própria.\n  - **Segundo \"Bom dia\" (`argus-2149136`):** não achei a causa no código. Deixei como cumprimento repetido e a causa exata só o dono diria.\n  - **\"A saudação pode ser em português\" (`argus-2149155`):** não achei isso escrito na ficha; é inferência.\n\nNão precisa de nada da sessão nem do dono.",
+ "voltas": 21,
+ "custo_usd": 0.40985360000000004,
+ "tokens": {
+  "input_tokens": 40,
+  "cache_creation_input_tokens": 52070,
+  "cache_read_input_tokens": 1004686,
+  "output_tokens": 1120,
+  "falas": 20
+ }
 }
