@@ -1,0 +1,10 @@
+{
+ "id": "esboco-1211-222717-656",
+ "papel": "ESBOCO",
+ "tarefa": "A COLHEITA (dono 11/12 22:05-22:20, falas 312-314 em work/esbocos/PROPOSTAS-DO-DONO-11-12.md; o desenho: as duas últimas partes de work/esbocos/stella-estudo/ESBOCO.md; o jeito e o ofício de cada robô: work/stella/robos/COMO-SAO-OS-ROBOS.md — leia os três antes). É material de ESTUDO para a memória da Stella: não entra em uso, nada é aplicado. NÃO mexa em nenhum arquivo fora da pasta indicada, NÃO rode provas nem testes, NÃO toque em src/, www/, functions/, catalogo nem work/stella/. A ELIA FICA DE FORA (dono 11/12 14:18). Sem Groq.\nA 3ª VOLTA QUE FALTOU (11/12: a 2ª sessão parou no teto antes de laulinet-pt-3). O formato e a régua são EXATAMENTE os da 2ª volta: leia o pedido dela, git show origin/main:docs/status/pc/esboco-1211-142016.json (o campo tarefa), e siga-o — só que você escreve UM arquivo, work/esbocos/stella-estudo/colheita/laulinet-pt-3.jsonl, com pelo menos 80 situações NOVAS. Não repita nenhuma que já está em git show origin/pc/esboco/esboco-1211-134734:work/esbocos/stella-estudo/colheita/laulinet-pt.jsonl nem em git show origin/pc/esboco/esboco-1211-142016:work/esbocos/stella-estudo/colheita/laulinet-pt-2.jsonl (faça git fetch dos dois ramos antes).\nCOMO TRABALHAR: um arquivo por vez. Ao terminar CADA arquivo, confira com python3: toda linha é JSON válido, 15 jeitos, 10 respostas, nenhum dígito nas respostas, nenhuma chave repetida (nem das chaves.txt nem dentro dos seus arquivos); então git add, commit e push do ramo. O teto é 60 min: aos 50 min pare, commite o que tiver e escreva o resumo. No fim, um resumo curto: quantas situações por arquivo e o que ficou de fora.\n",
+ "commit": "7b247e1644f9141e8e3b717b4b24b2194d08cf1b",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 22:27:17",
+ "modelo": "sonnet",
+ "estudo": true
+}
