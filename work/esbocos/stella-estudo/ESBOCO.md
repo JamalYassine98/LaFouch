@@ -402,3 +402,8 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
 - MELHORAR O ENSINO (dono 12/12 noite; só testes em rascunho, nada mudado; português, 4.000 frases nunca vistas, qualquer certa vale): hoje
   (o perfil de cada gaveta) 41,5% · ensinando cada gaveta também com as frases das gavetas certas 40,1% · a frase já vista mais parecida
   (vizinho mais perto) 40,5%. Nenhum dos dois melhorou: o teto é o jeito de aprender (contar palavras e sentidos). O dono ofereceu ajuda.
+- A METODOLOGIA DO OUVIDO (dono 12/12 noite: "assim ele tem a mesma capacidade inicial"; "no ouvido ele dava o contexto também"; "palavra
+  solta tem um significado, mas uma frase completa tem outro"): uma BASE JÁ TREINADA que entende frases (como o Whisper/wav2vec2 no ouvido) +
+  a colheita e o gabarito como as aulas, COM o contexto (descrição, categoria, quem fala, respostas, o porquê do gabarito).
+  1º teste em rascunho (paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0, pequena, sem treino nosso; a mesma prova): a frase já vista mais
+  parecida 48,9% (hoje 41,5%) · somando a descrição e as respostas sem treino, 47%. O contexto só ajuda quando a base é TREINADA com ele.
