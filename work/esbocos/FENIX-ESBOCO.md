@@ -25,10 +25,17 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
-## ONDE PARAMOS — 12/12/2026 (a 2ª fênix, a bateria mandou): o assunto que continua é "colher com os créditos antes de sábado"
-`python3 work/stella/memoria/planos.py cartao argus "colher com os créditos antes de sábado"` — a última interpretação [espera] diz o feito
-(parte 1 e junção, só simulados), as decisões 329–330 e a PERGUNTA 3 que espera o dono (o caderno "colhido" sai?). As palavras: falas
-323–330 de PROPOSTAS-DO-DONO-11-12.md. O resto abaixo é da sessão de 11/12 — consulta.
+## ONDE PARAMOS — 12/12/2026 tarde (a 3ª fênix): O LEITOR DA FRASE NA ESCOLA
+O plano DECIDIDO pelo dono (falas 343–344 de PROPOSTAS-DO-DONO-11-12.md): o leitor aprende na ESCOLA — os dicionários e a colheita são o
+MATERIAL ESCOLAR, como os áudios treinaram o ouvido; ele aprende as formas, as gírias, os sentidos, o contexto (o sentido de cada palavra na
+frase), as expressões, o spam e o erro de digitação, e faz a ficha; primeiro ENTENDER (medível com a colheita), depois FORMULAR (a junção).
+FEITO hoje (só simulação): cerebro/leitor/ (LEIA.md — leia primeiro) = o sistema de comunicação: porta.py (as palavras, a língua),
+juncao.py (a junção, saiu do aprende), entende.py (matéria 1: as formas e os sentidos, o perfil de cada situação), medir.py (a prova nos
+20% guardados). A medida: a situação exata 31,8% (antes 22,6%), a categoria certa 59,9%. A colheita NÃO entrou na nuvem.
+A SEGUIR (o dono aprovou a ordem): (1) juntar as situações REPETIDAS da colheita (a mesma situação em vários ofícios/línguas/para quem com
+nomes diferentes) numa só, com as etiquetas — limpar o material, não o leitor; (2) medir de novo; (3) a matéria 2, as EXPRESSÕES.
+O MÉTODO (fala 341): estudar as funções antes, depois juntar; atualizar o que existe, nunca criar ao lado; a base organizada antes.
+Outra sessão (a da organização, "item 10" em sessoes-potenciadas/ESBOCO.md) arruma a estrutura: o leitor é a família 8 dela, "com a outra ESBOCO".
 
 ## ONDE PARAMOS — 11/12/2026 21:10 (o dono: "você esta pesado, quero que guarde na memória, e dali eu vou criar uma nova sessão para continuar, não se esqueça dos detalhes")
 O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO. Leia, nesta ordem, ANTES de responder qualquer coisa:
