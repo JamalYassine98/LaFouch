@@ -1304,3 +1304,21 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Excelente, estude, SOMENTE estude, nada mais
 > Excelente agora que você tem as informações você não vai criar função duplicada, vai aprimorar a estrutura SOMENTE SE FOR NECESSÁRIO, e colocar a colheita na memória devidamente organizado, NÃO FAÇA NADA AINDA, apenas leia estas instruções
 > Pode fazer agora
+
+343 · 12/12 (a fênix da ESBOCO) · Contexto: o leitor da frase parte 1 medido no gabarito (certo 22,6%, errado 9,8%, não respondeu 67,6%); a sessão propôs limpar o gabarito e um perfil por situação (BM25) e disse que o dicionário tinha limites (expressão, gíria, "frases perfeitas" do zero).
+> Significa que a ferramenta não recebeu suficiente informação?
+> Então qual o problema e o que propõe?
+> Tenho uma proposta mais limpa, na verdade era uma idéia que me veio a cabeça hoje de manhã
+> E se pegamos um dicionário para a ferramenta entender o contexto?
+> Tenho uma SUPER proposta então
+> Você sabe que tem a escola, certo? E essa ferramenta precisa aprender, correto?
+> Tudo que precisamos fazer é justamente uma melhora na escola para essa ferramenta aprender corretamente, e isso vai ter DUAS vantagens enormes. Vou te falar logo em seguida
+> Se a gente colocar justamente o CONTEXTO, o significado de cada palavra, e o significado dela em casa frase. NÃO APENAS a ferramenta vai formular frases perfeitas, como o cérebro da Stella passaria a entender o significado das palavras também, é possível algo assim?
+> Seu limite esta errado, e vou te provar
+> Pensa comigo, já viu como a ferramenta do ouvido agora entende quase perfeitamente as palavras que escuta?
+> Esquece o dicionário, o dicionário seria apenas um material escolar, do mesmo jeito que os audios treinaram o ouvido
+> Então pensa comigo: / O que o leitor faz agora e o que ele aprende? Diz ai
+> 1. Ou SEJA as gírias kd, vc, td: se transformam em Cadê, você, e tudo, CORRETO?
+> OU SEJA, gíria não é problema por que da pra estudar tudo isso, tem um dicionário inteiro delas. / e o contexto também não é problema, TUDO isso da pra estudar
+> Exatamente!!! ta vendo aonde quero chegar?
+> Isso, assim a memória NÃO SOMENTE pega as palavras ou escuta as vozes, ela também separa as palavras, o significado delas e contexto da frase, e dali pode retornar como formular as frases com as palavras que ela pegou da colheita, VOCÊ TEM IDÉIA DO QUÃO INCRIVEL é isso? E TOTALMENTE possivel
