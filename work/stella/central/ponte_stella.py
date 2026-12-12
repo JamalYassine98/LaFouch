@@ -582,6 +582,8 @@ def conversa(CX, doc, robo, pensa=None, log=print):
             i = trabalho.pede_local(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça '
                                     'o que couber ao seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto), 'chat')
             _pendente(CX, doc, [{'sessao': rc['sessao'], 'id': i}]); log('recado → pedido ao PC: %s' % i)
+            return None   # o MESMO caminho do "APP, …": a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
+            # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
             falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
@@ -627,6 +629,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None):
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
             falas.append({'sessao': t['sessao'], 'texto': txt[:640]})
         try: responde(c['doc'], 'feito', json.dumps({'falas': falas}, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
+        except urllib.error.HTTPError as e:
+            if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)
+            else: log('conversa do PC RECUSADA pela nuvem (%s): %s — não adianta tentar de novo' % (e, c['doc'].get('_id')))   # 4xx não muda repetindo
         except Exception as e: log('conversa do PC (responder, tenta de novo): %s' % str(e)[:200]); fica.append(c)
     json.dump(fica, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
     return n
