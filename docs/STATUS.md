@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço visual: a mesa dentro do Argus | work/esbocos/mesa-no-argus |
 
 ## Fila
 
@@ -345,6 +344,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 19:48 — ESBOCO: esboço visual da mesa dentro do Argus (esperando o dono)
 - 12/12 19:41 — ESBOCO: esboço 13 escrito (esperando o dono)
 - 12/12 19:11 — ESBOCO: guardada a decisão: os 6 robôs no Google
 - 12/12 19:08 — ESBOCO: gabarito das gavetas certas completo em português (3.493). Leitor: uma certa 36,6% → qualquer certa 40,9%. Falta espanhol e o medir.py usar
@@ -355,7 +355,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 17:12 — ESBOCO: um Argus para mesa e chat (funções no teste) + a fala do olho no chat + B14 no app v688 (Teste)
 - 12/12 16:12 — ESBOCO: colheita: as repetidas viraram uma (10.739 → 9.476, backup-2026-12-12-antes-juntar-repetidas; leitor sem mexer). Medida: medir.py baixou (29,0%) por causa de 19,7% de frases repetidas no treino; nas nunca vistas 33,3% → 36,4%, categoria 59,6%. Espera o dono: medir só as nunca vistas? depois matéria 2
 - 12/12 15:20 — ESBOCO: conferência do Argus parte 1: mede os números pelo código (teste 8 na nuvem: 11 e 59 contados, sem subir, US$ 0,01); o chama do Argus na nuvem não chega ao olho (pede_local sem caixa na nuvem)
-- 12/12 15:17 — ESBOCO: matéria 1 do leitor: formas e sentidos; a situação exata 31,8% (antes 22,6%), a categoria certa 59,9%; o que segura: o gabarito repetido e as palavras soltas
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
