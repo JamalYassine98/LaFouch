@@ -7,10 +7,16 @@
 # UMA FRASE (as cinco ferramentas e os fios — work/esbocos/PROPOSTAS-DO-DONO-11-12.md, falas 205–217; stella-estudo/ESBOCO.md e
 # escada-inteligente/ESBOCO.md) e o que mudou desde 08/12: o modelo do PC fora do pensamento (escada.py, 11/12), a porta única dos
 # motores (escada.USO), a memória dos planos (memoria/planos.py), o olho RETRATOS no lugar de PLANTAS (docs/status/sessoes).
+# 12/12/2026 06:40 (dono "Atualiza por favor"): saíram o olho IDEIAS (os olhos agora vêm de casa.OLHOS) e o modelo do PC (Ollama, que saiu
+# da escada de vez em 11/12 — escada.py).
 # 12/12/2026 06:27 (dono "Sim", falas 324–327): A JUNÇÃO entre a memória/os motores e a resposta (um tratamento, o tom da ficha, a ordem
 # do que foi pedido) e a colheita de 11/12 (10.909 situações conferidas, várias respostas cada — stella-estudo/ESBOCO.md).
 #   python3 circuito_gera.py [--png]
-import os, sys, html
+import os, sys, html, pathlib
+sys.path.insert(0, str(next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
+# OS OLHOS VÊM DA CASA (12/12: IDEIAS ainda aparecia aqui, escrita à mão): casa.OLHOS + o AJUDANTE (só olho–PC, trabalho.PAPEIS)
+OLHOS = [{'ESBOCO': 'ESBOÇO'}.get(o, o) for o in casa.OLHOS] + ['AJUDANTE']
+PASSO = 794 // len(OLHOS); LARG = PASSO - 6
 AQUI = os.path.dirname(os.path.abspath(__file__))
 W, H = 1800, 1920
 O = []
@@ -49,7 +55,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">tudo é parte dela · os robôs e os olhos moram na nuvem e o PC os potencia · '
-  'o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer · atualizado em 11/12/2026</text>')
+  'o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer · atualizado em 12/12/2026</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -70,7 +76,7 @@ rotulo(330, 942, 'clientes: sempre pela API', '#f6c6d6', 'start', 11.5)
 trilha('M372 600 H262 V590 H244', OURO, tracejado=True); rotulo(296, 592, 'só lê', '#e9dcb5', 'start', 11); rotulo(296, 616, 'muda: digital', '#e9dcb5', 'start', 11)
 trilha('M372 680 H262 V760 H244', VERDE, tracejado=True); rotulo(296, 672, 'livre', '#b9f3c6', 'start', 11)
 # Argus → olhos
-trilha('M690 242 V268 M347 268 H1047 ' + ' '.join(f'M{347 + i * 100} 268 V290' for i in range(8)), CIANO, seta=False)
+trilha(f'M690 242 V268 M{300 + LARG // 2} 268 H{300 + (len(OLHOS) - 1) * PASSO + LARG // 2} ' + ' '.join(f'M{300 + i * PASSO + LARG // 2} 268 V290' for i in range(len(OLHOS))), CIANO, seta=False)
 via(690, 268, CIANO)
 # o ciclo: os olhos leem a memória (A) e devolvem o que aprenderam (B)
 trilha('M650 352 V418', ROXO); num(650, 385, 'A', ROXO); rotulo(636, 390, 'lê a memória', '#e2c3ff', 'end')
@@ -108,11 +114,11 @@ chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
 chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
 
 chip(470, 152, 440, 90, CIANO, 'ARGUS', ('o segurança e o gerente dos olhos · o 6º robô', 'vê tudo e só informa · as regras dele, ninguém muda'), 22, fundo='url(#argus)')
-for i, n in enumerate(('ESBOÇO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE')):
-    x = 300 + i * 100
-    a(f'<rect x="{x}" y="290" width="94" height="62" rx="8" fill="url(#chip)" stroke="{CIANO}" stroke-width="1.8"/>')
-    a(f'<text x="{x + 47}" y="316" class="h" font-size="12.5" text-anchor="middle">{n}</text><text x="{x + 47}" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>')
-silk(300, 372, 'OS 8 OLHOS DO ARGUS')
+for i, n in enumerate(OLHOS):
+    x = 300 + i * PASSO
+    a(f'<rect x="{x}" y="290" width="{LARG}" height="62" rx="8" fill="url(#chip)" stroke="{CIANO}" stroke-width="1.8"/>')
+    a(f'<text x="{x + LARG / 2}" y="316" class="h" font-size="12.5" text-anchor="middle">{n}</text><text x="{x + LARG / 2}" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>')
+silk(300, 372, 'OS %d OLHOS DO ARGUS' % len(OLHOS))
 
 a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
@@ -158,7 +164,6 @@ for j, (n, t) in enumerate((('PEDIDO', 'o olho pede'), ('RAMO', 'o PC devolve'),
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 470, 390, 90, CINZA, '⚙ O MODELO DO PC (Ollama)', ('fora do pensamento e do estudo desde 11/12', 'só responde a quem o chama pelo nome'), 14, glow=False)
 chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'os estudos (a escola · o "estuda")', 'a voz tem a vez · um de cada vez', '"Stella, para os estudos" = para'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS – PC (Claude Code)', ('o plano do dono · sem janela, por pedido', 'uma pasta e um ramo só de cada olho', 'provas · Android · builds'), 14, fundo='url(#argus)', tracejado=True)
 
