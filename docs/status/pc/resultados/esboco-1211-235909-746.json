@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:07:37",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.35,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:10:40",
+ "minutos": 2.9,
+ "resumo": "Conferi as 4 colheitas novas (334 situações, 3.340 respostas) e gravei o resultado. Tudo está commitado e enviado no ramo pc/esboco/esboco-1211-235909-746.\n\n- **Lidas:** 334 situações: v4 pt 55, v4 es 55, v5 pt 112, v5 es 112.\n- **Respostas tiradas:** 57, contando as variantes com prefixo (\"Pois não. …\"), que repetem as respostas 0–3 e saem junto com a base.\n- **Situações com mudança:** 30.\n- **Situações que saem inteiras:** nenhuma.\n- **Categorias corrigidas:** nenhuma.\n- **Ao dono:** 4 casos.\n  - **`tem-mais-algo-importante` (pt e es):** a situação só se responde bem sabendo o conteúdo. Sobraram só a resposta 2 e a variante 8. Talvez saia.\n  - **`cliente-mais-alto` (pt e es):** duplica `subir-o-volume-da-voz`, da volta-4.\n- **Jeitos apontados:** o 10 e o 11 de `confirmar-que-entendeu-o-jeito` (pt e es) não combinam com a situação.\n- **Fato inventado:** o script não achou nenhum (dígitos, moeda, horas, preço, prazo). A leitura também não achou número, preço, nome de pessoa ou conselho médico, jurídico ou financeiro.\n- **Motivos principais das 57 tiradas:**\n  - Soa condescendente: \"conversa de criança\", \"palavras de criança\".\n  - Tem sentido errado ou estranho: \"nada de volta\", \"aceleremos\", \"sem graça\".\n  - Tem \"apenas\" em espanhol, que soa como \"quase não\".\n  - Promete esquecer algo (\"esqueço as outras\").\n  - Afirma sem saber que não há mais nada importante.\n- **Arquivo gravado:** `work/esbocos/stella-estudo/colheita/conferido/novo-todos-jeito-de-responder.jsonl`. Tem 30 linhas e foi commitado a cada arquivo de fonte.\n- **Pasta temporária:** `tmp-col/` (scripts e cópias das fontes) fica sem versionar. Pode apagar.\n- **Nada rodado:** não rodei provas nem testes, não mexi fora da pasta indicada e não usei o status.\n\n**Fica com a sessão ou o dono:** os 4 casos \"ao dono\". A mesma frase da resposta 6–9 repetir a 0–3 é desenho da colheita, então não marquei isso como defeito.",
+ "voltas": 32,
+ "custo_usd": 0.9469714,
+ "tokens": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 136125,
+  "cache_read_input_tokens": 1994454,
+  "output_tokens": 1090,
+  "falas": 24
+ }
 }
