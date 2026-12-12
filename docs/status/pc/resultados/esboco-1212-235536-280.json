@@ -1,0 +1,22 @@
+{
+ "id": "esboco-1212-235536-280",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "bef6f228190458fc55b4b805136a743051129205",
+ "ramo": "pc/esboco/esboco-1212-235536-280",
+ "pedido_em": "2026-12-12 23:55:36",
+ "comeco": "2026-12-12 20:56:15",
+ "onde": "pc",
+ "argus": [
+  "esboco-1212-235536-280"
+ ],
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "esboco-1212-235536-280": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 0.0,
+ "gasto_hoje_usd": 0.0
+}
