@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:37:29",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:38:27",
+ "minutos": 0.8,
+ "resumo": "Recado recebido. O conserto do recado está na minha cópia aqui no PC: o nome \"Esboço\" com acento é aceito (antes ele era recusado e o recado sumia sem aviso), e a conversa agora espera a resposta da sessão em vez de travar com erro. Esta resposta chegar ao chat do app é a primeira prova de que o caminho funciona do começo ao fim. Não mexi em nenhum arquivo e não precisa de nada seu.",
+ "voltas": 4,
+ "custo_usd": 0.266548,
+ "tokens": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 27903,
+  "cache_read_input_tokens": 138960,
+  "output_tokens": 190,
+  "falas": 4
+ }
 }
