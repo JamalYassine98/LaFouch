@@ -366,6 +366,27 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
   voz importar a peça errada. Ordem: a memória (com a outra ESBOCO avisada) → a escola → os olhos → os sentidos (com o PC ligado) → o Semp.
   Cada um num commit com backup, a conferência rápida (importar tudo) e o teste no app (a nuvem nasce do main).
 
+**B14 · A RAIZ DO "FORA AGORA" (estudo 12/12 10:06–10:20, dono: "Concordo, continue") — esboço, esperando o dono**
+- O QUE ACONTECE (medido 12/12 no celular do dono + o diagnóstico da mesa, que agora lê as conversas): o escritório da nuvem acorda em
+  ~80 s (pedido 12:36:48 → de pé 12:38 · 12:50:58 → 12:52 · 13:00:42 → 13:02); acordado, responde em segundos. As três respostas
+  ficaram "feito" na nuvem e NENHUMA apareceu no app; com o corpo já acordado (09:45, 09:56, 10:04) apareceram todas.
+- A RAIZ (app, chatRobo → olha(), no montável argus-fala/chat-todo-lugar): o app consulta o pedido a cada 3 s e, passado CHAT_PRAZO
+  = 60 s, ENCERRA a conversa com "<robô> está fora agora (o PC pode estar desligado)" e PARA de olhar. A resposta que chega aos 80 s
+  nunca é lida. Ou seja: o app decide "fora" POR TEMPO, não pelo motivo — e o texto culpa o PC quando é a nuvem acordando.
+- O QUE JÁ EXISTE E DÁ O MOTIVO (sem nada novo): o pedido já passa por estados — novo (ninguém pegou) → recebido (ponte_stella.pega:
+  o corpo pegou, está pensando) → feito | falhou. O "falhou" já vem da nuvem com a razão quando não dá (a cota acabou: stellaMesa.recusa;
+  erro no atendimento: lugar.no_escritorio responde 'falhou').
+- A PROPOSTA (um passo só, por lógica — regra do dono 10/12 "por que por tempo e não por lógica?"):
+  1. APP — olha() segue até o pedido dizer o fim: feito → a resposta · falhou → "<robô> não respondeu agora" + a razão que a nuvem deu.
+     Enquanto espera, o balão diz o estado: novo = "acordando na nuvem…", recebido = "pensando…". SAI o CHAT_PRAZO e o texto
+     "o PC pode estar desligado" (apaga o que substitui, 12d). A conversa que ficou esperando (o dono saiu da tela) volta a olhar
+     quando a tela abre de novo (o pedido tem o id).
+  2. NUVEM — o único buraco do "por motivo": se ligar o corpo falhar (stellaMesa → liga), hoje o pedido fica "novo" para sempre.
+     Passa a responder 'falhou' com a razão ("não consegui acordar o Argus na nuvem"), pelo mesmo recusa() que já existe.
+  Fundamento: as medidas acima (o corpo responde sempre; quem perde a resposta é o relógio do app) + a regra do dono (lógica, não tempo)
+  + regra 12 (raiz, jeito natural, um lugar só, apaga o substituído). Quem implementa: APP (o 1) e NUVEM (o 2); ESBOCO faz o montável
+  com o "aprovado". Fica de fora (outro assunto): deixar o corpo acordar mais rápido que 80 s.
+
 **C · O INVENTÁRIO DE TODOS OS ARQUIVOS (12/12 09:2x, por programa; nada mexido)** — sessoes-potenciadas/inventario.tsv: os 3.508
 arquivos de work/stella, tools, .github/workflows, functions, .claude/agents, docs e work/esbocos, cada um com a CAIXA do fluxograma e
 quantos arquivos apontam para ele. 540 sem ninguém apontando (nem pelo nome nem por uma pasta que o código lê) = CANDIDATOS, não lixo
