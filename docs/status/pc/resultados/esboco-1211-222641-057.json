@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 01:34:38",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 01:43:28",
+ "minutos": 8.7,
+ "resumo": "Escrevi 53 situações novas de \"sobre o robo\" (ofício \"todos\"), nas duas línguas, e fiz o push do ramo (`lf-pc/esboco/esboco-1211-222641-057`).\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-4/`):\n- `todos-sobre-o-robo-pt.jsonl`: 53 situações.\n- `todos-sobre-o-robo-es.jsonl`: 53 situações, com as mesmas chaves, na mesma ordem.\n\nQuatro situações estão marcadas como \"cliente\" (rosto, gênero, sotaque, confiável). Nelas as respostas não usam \"senhor\". As outras 49 são \"dono\".\n\n**Provas rodadas** (só um script em python, nada mais):\n- Todas as linhas são JSON válido.\n- Cada situação tem 15 jeitos diferentes e 10 respostas diferentes.\n- Nenhuma resposta tem dígito.\n- Nenhuma chave repete as 986 de `chaves.txt` nem se repete dentro dos arquivos.\n- Os dois arquivos têm as mesmas 53 chaves.\n\n**Ressalvas:**\n- Dos 15 jeitos de cada situação, 10 foram escritos à mão. Os outros 5 saíram de um script que acrescenta o nome do robô antes ou depois, tira a pontuação ou põe \"ei\", \"oi\", \"olha\" ou \"psiu\". Por isso o mistura-espanhol do pt aparece pouco.\n- Cada resposta tem até 25 palavras, mas só foi checado o tamanho e a ausência de dígitos. Sem fato, sem promessa e sem emoji, isso eu conferi lendo, não por teste automático.\n- Troquei duas respostas que citavam \"equipe da casa\" e \"já tive de recusar um pedido\", por soarem como fato inventado.\n- Nenhum arquivo fora da pasta foi alterado e nenhuma prova do projeto foi rodada.\n- Os arquivos auxiliares que usei foram apagados.\n\nNão precisa de nada da sessão nem do dono.",
+ "voltas": 31,
+ "custo_usd": 1.1820153,
+ "tokens": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 99688,
+  "cache_read_input_tokens": 1674033,
+  "output_tokens": 247,
+  "falas": 23
+ }
 }
