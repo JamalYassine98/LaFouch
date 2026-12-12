@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "conferência do Argus com lógica própria, parte 1: medir os números",
- "arquivos": [
-  "work/stella/cerebro/confere.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797099431.0831833,
+   "r": "matéria 1 do leitor: formas e sentidos; a situação exata 31,8% (antes 22,6%), a categoria certa 59,9%; o que segura: o gabarito repetido e as palavras soltas"
+  },
   {
    "t": 1797098042.1540282,
    "r": "a junção e a língua da frase moram no leitor (o sistema de comunicação num lugar só); os materiais conferidos: o dicionário de formas (simplemma, MIT) e o de sentidos (Wordnet aberto pt 54 mil palavras CC BY-SA, es 37 mil CC BY)"
@@ -40,23 +42,19 @@
   {
    "t": 1797075128.860241,
    "r": "decisão guardada: a Elia com o ofício dela (fala 336)"
-  },
-  {
-   "t": 1797074948.551803,
-   "r": "esboço: a memória junta (o molde do dono, uma pasta, uma casa, três casas) — esperando o dono"
   }
  ],
  "leu": 1797099203.71517,
  "bateria": {
-  "C": 668515,
+  "C": 682042,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 7297413,
-  "E": 24919,
-  "N": 18.2,
+  "G": 7601848,
+  "E": 25595,
+  "N": 17.7,
   "F": 5,
-  "passos": 556,
+  "passos": 568,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -86,8 +84,9 @@
    38,
    16,
    0,
-   13
+   13,
+   12
   ],
-  "em": 1797098475.538714
+  "em": 1797099431.2166023
  }
 }
