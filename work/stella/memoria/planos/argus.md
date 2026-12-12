@@ -259,3 +259,6 @@
 
 ## a conferência do Argus com lógica própria
 - [ideia] proposta (12/12 14:57-14:59 · chat ESBOCO) “Conferência: melhorar para nem precisar chamar sessão para algo tão simples. Por mais que agora ele usa haiku, sinto que é fácil demais e nem do haiku precisava para determinar que no menu de início são 11 telas. Minha proposta é analisarmos as melhorias da própria ferramenta de conferência do Argus, que provavelmente tá toda solta e desorganizada, e depois melhorarmos para ele ter certas lógicas, onde coisas simples demais se tornam melhorias da própria ferramenta.”
+
+## ver os olhos trabalhando
+- [ideia] proposta (12/12 18:30 · chat ESBOCO) “Proponho duas coisas então: Um sabe a animação legal quando você trabalha? Aqui no claude app, quando ta pensando e fazendo as coisas? Algo assim mas com a stella no lugar, o icone da stella ou algo de loading. Dois: eu ver os ponteiros dos olhos trabalhando. Pelas cameras”
