@@ -236,7 +236,7 @@
 - **bateria-argus-novo** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'A BATERIA NO ARGUS NOVO'); depende da elaboração do Argus
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **colheita-valendo-1-peso** — feito por dentro (só simulação) — falta ver na nuvem de verdade e na mesa
-- **colheita-valendo-2-memoria** — esboço refeito pela ficha — esperando o dono (ESBOCO.md da stella-estudo, 'REFEITA PELA FICHA')
+- **colheita-valendo-2-memoria** — estrutura feita (6aacd9e38, só simulação); a colheita NÃO entrou na nuvem (PC desligado) — achado: jeitos comuns em várias situações; espera o dono
 - **colheita-valendo-juncao** — feito por dentro (só simulação) — falta ver na mesa
 - **colmeia-stella** — APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
 - **conversa-grupo** — IMPLEMENTAR — aprovado pelo dono 07/12 04:16 (APP + ESBOCO)
